@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909972;
-	b=N4ydxvXEroh5VOh282FpbbS1gm/IHjxKDkad9592ebyG3p7bLO4tk5k924qSRZwQqJqV
-	 i6KHhhCij9LuCOyxjfBF84YgGPcPbfXhBUgbALjnxt6SAfy4AQdH0KQeZr7mlGWon9e8p
-	 Xh8+Vo3RR30crsb83yVXhpxmRBEj/J2LbK5VWtG4Fuy5ItG0NPBe7kY7aokYNpDZ9PK0F
-	 hpFvWRXf7xVtRF6wE8EE28Idi9Bu92uH2pKn8pBXzZ29978jaEPsP4Q9pRomGT9poM8w2
-	 Q8EqlZLF2eLoN9xS3JJ6KIpFhjxxmSoKfF4uwcBqrvIdXQUw0uAnaRzvmPXKfBWJR8g==
+	t=1796910044;
+	b=vn28cU08dACz7ITLBU//OOxhP4/nIVamXa/VaEQXBiKxjgx/iNnvU13ltvmOqQVX5agX
+	 D4QymJiAxedhX7O5NHUrgcKlixDahAeYkKC8JidfJJUru9D2OJcm2VboAOWJAGp9wIaqP
+	 McbX24D4/eCeIWWJYcT7NwBoDSnquwn2KSr0B97eQdiyUmS3S07TeaMkF2lCf/RHPeJNK
+	 FSb1MKtg+DwVY615TPjUuVN9RMGe0uZ6JrECDPRpMx3j18IihXg/vC+Yj/Z7Lo1404LH9
+	 UZmz2P1pye5ABE/ln+LIyDSOLSXFJj3nELTTBDemeUrpDNNd0SgRGm+r33Lxi58d3QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909972;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
-	b=zBwPOBhgTHHeEI6v2tZ3JCVIRREeCStB+W46kC5d1VAOeZYBKiKEErMttRpW3h5dFGUx
-	 SDBpuHiIIDevLB+q3N4PCjXO7JNHHZkGJt4UrzR+vsoURZRmiFUadW0Ag6g15RjCn5/qo
-	 f0uZFQJLmA4roE4+hTfsXcfxbMcnbkm1vIoBtGYZa16Sk9oOpw5dJhgdWcUsHRtxkIKqQ
-	 YTvOFy1vWVjCmbaYqlseXQyqgdMa2zFz5v1J18bDOvl/pUBTXyglL8xNsje+zL6Wxs3yB
-	 3Dwgot8E2qjy3+rk8Fly17+/39WAPQEwbUNP2OMskNrf9wwZr0c2biPEOsfRpMjFiRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910044;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=/wcvSzk4dIZ/Jz8tsoJw4Dz4D7G0YFwDAmxnVO5W7Zs=;
+	b=3n9pV5bgLCcME+aX+W8aCdhkIblEf2VYoj38ceebyXU8WWMv0VUUwdaZ71CVrSIQ7OHF
+	 rAui+xqwvoXdYEfu8uuaFZ5itx7W1MpIOQQ55eTqi04bLkl7NnweNrPD/pqgCFF5a/eLa
+	 OfVHSFcMud5I4CqqXa05OykY52KQCyN9jCaGFSITbY/tNKRZE0tFwYJzpCLI9ikSfQjY9
+	 8ZxUtaguJyFFLkHTsQQ620s4uQgiKXhitWIo45v0ilu2xTUdBiIXt8Slsk85AtYp858bI
+	 gMPvVgT+bNk1PXkzmKCVPhysbMjCHF040jJg9xHOSV4dBF+5Otq1cOFnIcisuxjpStQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/F5AQLI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F4YCqc0p;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=go53Tl7X;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C83606A31D;
-	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CC6606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17CC6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/F5AQLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB4B1F0092B;
-	Thu, 10 Dec 2026 13:39:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909971;
-	bh=3dyYDfqRJadkhHaytS8IUVEtd8+lq6/efmJ1QUwg0ww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k/F5AQLI5t0t4VA6AmqEkZyYcFxIjFKQhjMBm6R/wHDKxoG+l0InnTQ6avr5yNvkW
-	 gfqOkOOc1nIBQeEavPz+b9qCRiDMzZiXCK0O2JNYk7BHsCJlwjwEObGkAOohHPv6KL
-	 C/kbrSpqhbaIuWIRTj1A/knP7DeRE9k82CmTMeITeOvZoVKm7f4iKDczSLqb+aT068
-	 MVpqNE0G86j1Z1hX4xH2A7K0RYxh6Y7/KU2ZAx9aQoJ27TGnZxrsoKf1kjG0P/m+Ku
-	 iul87qiCYKJhJqXQ99TnoCgLfVJ/3q7dZnQlqju483T7CsL+TpSrwhOEvCDS5OffsG
-	 PIU8/CoVkzi1Q==
-Message-ID: <sashiko-outbox-261175@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] ASoC: nau8810: Turn the PLL on when it is
- programmed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mehmet Fide" <mehmet.fide@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210132317.3605139-2-mehmet.fide@gmail.com>
-References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
- <20261210132317.3605139-2-mehmet.fide@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F4YCqc0p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=go53Tl7X
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BACwoBK3900656
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:40:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=/wcvSzk4dIZ/Jz8tsoJw4D
+	z4D7G0YFwDAmxnVO5W7Zs=; b=F4YCqc0prmkAqMs6sNKLC5VUxQyI6ERSTFyjwr
+	GU88OYLh+SxDTTmaFXe3C06/TTyk5WM6+8JpGUAFxGgvbepO8s91yUghUJh+z5JE
+	ZSwDGwycdPyhYnZGTkd5b1WjKaY7LBWcmo2BHrRQw08mLybp9PTjLYF8wjZV+mR7
+	xh7N99mvRPduBXtDgqY503YRp5BCZw0NUPDcYzfFB6hz9D+iJR1wDvguCHC9iPyh
+	8dzV/dAYju2sGbWwNrPwLRtjueYNHNp+uDLj8i0kfxkMYUY6EDubbwsUJwFUXozO
+	agumc66bx1MBqvE/qpIXoUIxJU3eJ+vEYnr6qyHTF+XJD1iQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqqjhbve-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:40:42 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f20fbb4420so10006295ad.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796910042; x=1797514842; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/wcvSzk4dIZ/Jz8tsoJw4Dz4D7G0YFwDAmxnVO5W7Zs=;
+        b=go53Tl7XHRop/h62h3JQdzEMrwX11jIf2WCWsdtBpkVp8FjJ864LQPQkiZDXxpTWe7
+         PV7FrNQd7N/DDrEkqBH9OFwAGY4n3l0oWkNq6U+HnUiTKPiT1Ck76Q4VKdva1n17EMkW
+         rzIT78Y3Oa3E5uIihs1AZtA4mYMaxiu87kPnppFo09dLs8y7Gy3x9CDI85hz961dAkAC
+         IXkdYOFntypKMun1Q/VaUZlEgjdfn2GNi7LrxVsm6cZZZt+JliQzhms8Nz8crH2/0WYr
+         YBcGR2+FCGGtwhLQFpQRZLGOJiCrZskTImpOB6rAcAqWedy+6tDCq63b4CUV5PQU4It2
+         JjqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796910042; x=1797514842;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/wcvSzk4dIZ/Jz8tsoJw4Dz4D7G0YFwDAmxnVO5W7Zs=;
+        b=YnsJGLc+j6cW/du9iotTneDWdBtdfpIHsfWSI2CuGHimUbcVQjOJDZaIIcEk/knxuw
+         CBEVWCL2SRKNdDj+4xEgbHYRwRoaEPSpVpJwg4eZfDhHpyrL9Ua8kjZ0fzNHjNbDy+eE
+         uSIBNzYeFkIsjoak37ZlXxx1jr02eksQsj1xIwMng2iFcuWc6EsXOQnjfRkReh+SPFyn
+         poPv/kNmX+6+wwNhRhuJ7YYASXP7ok1PqvJsdJLpUx2sFAkU4tY/5r5BCruj9zdw4y5S
+         pmAHhQFCVAyUes0Dbv7Q17RfN7WhdqLlxEv0HZ8fkYY+KA1yhi9T03+/wfqsyZCkGvgp
+         JhLQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2C3cfrRIZ5yPguePawHi6r6tJM+sM85NMerqishgKYuz+Nu/sxPsRW4iAL57Tzm8CMcr2oUrxCxNC@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmDu2OKlX1kHM+S2CRtpxpcZBRh7u45LC5H/mgAQsNpQueo0A6
+	EO3psaAvdQiifUlr7bxOE/TWTNJXZUR7pv8Eg0KqFVU1e7lGVXODfW2LKlLJXbMiy+t28OufMGk
+	skHNT/T8ugXTLxj9ICRcxXp82UPP3dC0Uw9nqQYx5yJ/nLbYGIo7jCEiMeAiyfaxY
+X-Gm-Gg: AZFdTZdnncELiBUxzsXOO6+OXbwbewWHCLZbakVIBgk+hj6cVBTIiknO/TD+51/ouV2
+	gN/JDj9mR4o9fs+3WRtjfBwx/pj54PD6+4/dGQIkf9YO6n5kzGG25AybrHn8OvrpjOxuvioZfi7
+	uNnCjs7Op0L1lcflQTzn+/lkzav0zVhFqBfAlP0lF8MSN/JrDXJymVR/c4itGn9PsGX/Hxge3nv
+	i2pBsyHKdKKbQomhgb+B+umUb16LCvnadgIl6RPWqHoRCHEfoR44qOXnmyHI+bZc0yKY0PKbD6z
+	7U+7aB6F1NCtlr32zQFYW/TorvxrZ+dpa5rFQALKI62mGu27PBXs7QqO4t7P+RDrUCLbrBWNk7r
+	+TblIpl9CioFGF67TlWQ5E85LzlkCEW6N/yOu+PelqGoE9s1SmAyNyOc7DMJcHoN96aUeJTskSk
+	foMQ==
+X-Received: by 2002:a17:903:26c5:b0:2f3:eff1:1e1b with SMTP id d9443c01a7336-2f457390ecdmr21943085ad.43.1796910041650;
+        Thu, 10 Dec 2026 05:40:41 -0800 (PST)
+X-Received: by 2002:a17:903:26c5:b0:2f3:eff1:1e1b with SMTP id d9443c01a7336-2f457390ecdmr21942945ad.43.1796910041142;
+        Thu, 10 Dec 2026 05:40:41 -0800 (PST)
+Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58eesm40394045ad.34.2026.12.10.05.40.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:40:40 -0800 (PST)
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Subject: [PATCH v3 0/5] phy: qcom: sgmii-eth: add Nord USXGMII support
+Date: Thu, 10 Dec 2026 19:10:22 +0530
+Message-Id: <20261210-nord_ethernet_serdes-v3-0-ea7a25e2b89a@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,132 +115,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:39:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMarGmsC/4XNTQrCMBAF4KtI1qY0SX9SV95DpKTpxAZsokkNS
+ undnXbhSnHz4A28b2YSIViI5LCbSYBko/UOi9jviB6UuwC1PXbCc17lDRfU+dC3MA0QHEwtrnu
+ IVBeyMjUrjZCC4PQWwNjnxp7O2AcbJx9e25fE1usfMDGaUyOVZkjXUvKjjzG7P9RV+3HMMMjqJ
+ v6xGMYPi6PVlF1XMFWzRtdfrGVZ3m7DrZ4LAQAA
+X-Change-ID: 20260923-nord_ethernet_serdes-c486f715f383
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796910036; l=3150;
+ i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
+ bh=G5jBtSpYEDLe+DfAcXo/JE9MjKhEYbMh1k3/LWoAkCU=;
+ b=9p8eqLywrXys/bPEwM6GdiBwoNfBNPv5z7eiAQXupgcJp5gdQgpXZHMR+olvUZtdKA9ttWE9O
+ 4lEbuXjJAp6B/u/w7rYMhpts3GW2qck0/6Rr2b1AoPJvkJSDnGgdrjw
+X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
+ pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
+X-Proofpoint-GUID: JLRhqVpenlzzuv5UuHJvVfdecJUUdESN
+X-Proofpoint-ORIG-GUID: JLRhqVpenlzzuv5UuHJvVfdecJUUdESN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NCBTYWx0ZWRfX9uAYWn5/G/rv
+ PXD03N55Cj0A/zaz6yAnYbbSbb3flQZ4Coe47picV5miIKnvYAXKhCaffFuICWZjDh7/QLTNNhG
+ gLxHtzvdPpmT94wHs2Q39YgpEai2Ugc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NCBTYWx0ZWRfXyOrk+o/Dj0Sn
+ rjagYceoXor693nlRSJjMh5crTt/lvvnq/fM7r8Oi4wSc07qO1XaZFMAB7XCqaKOedywTHEkwSt
+ LHQ11EA4ESTa6Nz0dyxfytXlCrp2n7dkSc50CoYa5hW0CkSJdhu8RZ5Cyij3JjhWkDJ9/+Un9RY
+ Fg2MHumca+TpveLuPOcaJoYX2S3e1Nr+ri5aAO95T4AYEyRjPifmMfad4PiyJV8tNl9CAqad35V
+ +i79NkPoUZqhZpb51y21KeoyDgGqdFes/qQcw+/GFCrx7b9CnJi3APgtz/fPqPNKTwxjImmEjNp
+ gBYXHMVcREaRZpYERZWlYD9f1M1310ltJzl+fQDVEHzqA0JVZ5DIpwQ1f/pO6VqnWILKOavfG5/
+ sl8ctUCaWS971PYHopjzAEobATY3vZiijfGveboNj3nRHD6lOkYahwoTlyLnT0KSTiKqJu5RMDJ
+ ZPLjUVGWUnS0PjqOuIA==
+X-Authority-Analysis: v=2.4 cv=aqsnmiZV c=1 sm=1 tr=0 ts=6b1aabda cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=ZKAgzfahkg70Vzmw0csA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 suspectscore=0 impostorscore=0 malwarescore=0
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100054
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: nau8810: nau8810_set_pll() races with DAPM on
-  NAU8810_PLL_EN
-- [Medium] ASoC: nau8810: nau8810_set_pll() early return leaves PLL_EN
-  disabled
-- [Medium] ASoC: nau8810: nau8810_set_pll() toggles DAPM-owned PLL_EN
-  bit directly
-- [Low] ASoC: nau8810: Fixes trailer cites 04618f0ed2b1 instead of
-  b6970b48e384
---
+This series adds support for the Ethernet SerDes found on the Qualcomm
+Nord SoC.
 
-commit a703d398476c8cef2bae225584eef0fee648fa00
-Author: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Nord uses a QMP v7 SerDes block, which is an updated version of the
+SGMII SerDes PHY IP already handled by phy-qcom-sgmii-eth. The driver
+currently supports the 1.25 Gbaud and 3.125 Gbaud configurations used by
+SGMII, 1000BASE-X and 2500BASE-X. Nord additionally requires the SerDes
+to operate at 10.3125 Gbaud for its 10 Gigabit Ethernet interfaces.
 
-> ASoC: nau8810: Turn the PLL on when it is programmed
->
-> Only the PLL DAPM supply sets PLL_EN. With pmdown_time the codec stays
-> powered after a stream on MCLK, so a stream that needs the PLL and
-> starts within pmdown_time runs from a PLL that is off.
->
-> Turn the PLL off while its dividers are written and on afterwards, as
-> nau8822 does since commit aeca8a329502 ("ASoC: nau8822: Add operation
-> for internal PLL off and on").
->
-> Fixes: 04618f0ed2b1 ("ASoC: nau8810: add MCLK support")
-> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+The series can be broadly divided into three parts:
 
-[Severity: Low]
-Should the Fixes tag cite b6970b48e384 ("ASoC: nau8810: Add driver for
-Nuvoton codec chip NAU88C10") instead?  Commit 04618f0ed2b1 ("ASoC:
-nau8810: add MCLK support") only added optional MCLK handling;
-nau8810_set_pll() and the PLL DAPM supply widget were both introduced in
-b6970b48e384.
+  1. Add the qcom,nord-dwmac-sgmii-phy compatible to the binding.
+  2. Prepare the driver for PHY modes which require different SerDes
+     programming and readiness checks. Existing SA8775P behaviour is
+     unchanged.
+  3. Add the QMP v7 register definitions, 10.3125 Gbaud programming
+     sequence and readiness checks required for USXGMII and 10GBASE-R.
 
-> diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
-> index 311dfa8eea74d..1b462042a1104 100644
-> --- a/sound/soc/codecs/nau8810.c
-> +++ b/sound/soc/codecs/nau8810.c
-> @@ -581,6 +581,7 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
-dai, int pll_id,
->  		pll_param->pll_int, pll_param->pll_frac, pll_param->mclk_scaler,
->  		pll_param->pre_factor);
-> =20
-> +	regmap_update_bits(map, NAU8810_REG_POWER1, NAU8810_PLL_EN, 0);
+This series has been tested on:
+  1. Nord Ride SX platform, which has a MV-Q6223 switch, running in
+     fixed link USXGMII 10G mode. It has the QMP v7 SerDes block.
+  2. IQ 9075 EVK, which has the QMP v5 IP, matched by the existing
+     qcom,sa8775p-dwmac-sgmii-phy compatible.
 
-[Severity: Medium]
-Can nau8810_set_pll() race with DAPM on NAU8810_PLL_EN?
+Changes in v3:
+- Patch 3: directly call the matched init function instead of returning
+  a function pointer; and use the presence of matched init functions to
+  validate the current submode.
+- Patch 5: adjust the patch adding support for USXGMII/10GBASE-R to
+  follow the same pattern as the updated Patch 3.
+- Collect review and ack tags from Lorenzo, Rob and Bartosz.
+- Link to v2: https://patch.msgid.link/20261202-nord_ethernet_serdes-v2-0-95bb41a719c7@oss.qualcomm.com
 
-nau8810_dapm_widgets[] defines SND_SOC_DAPM_SUPPLY("PLL", ...) on the same
-NAU8810_PLL_EN bit in NAU8810_REG_POWER1 and updates it under
-card->dapm_mutex.  soc_pcm_hw_params() only holds card->pcm_mutex when it
-calls nau8810_set_pll(), while a concurrent DAPM mixer control update only
-holds card->dapm_mutex:
+Changes in v2:
+- Group standalone compatibles into a sorted enum; explain why Nord
+  cannot use the SA8775P fallback: Krzysztof.
+- Rename default_interface to interface and fix alignment: Lorenzo.
+- Rework the series to separate out v5 and v7 support. v5 only supports
+  line rates of upto 2.5G. v7, with its different register offsets and
+  programming sequences, has support for upto 10G: Mani, Sashiko.
+- Link to v1: https://patch.msgid.link/20260923-nord_ethernet_serdes-v1-0-f8ac1c487882@oss.qualcomm.com
 
-CPU0                            CPU1
-soc_pcm_hw_params()             snd_soc_dapm_put_volsw()
-  lock(&card->pcm_mutex)          lock(&card->dapm_mutex)
-  nau8810_set_pll()               dapm_power_widgets()
-    NAU8810_PLL_EN =3D 0              ...
-    write PLLN, PLLK1               NAU8810_PLL_EN =3D 1  <-- mid-write
-    write PLLK2, PLLK3, MCLKSEL
-    NAU8810_PLL_EN =3D 1  <-- cached no-op
+Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+---
+Mohd Ayaan Anwar (5):
+      dt-bindings: phy: qcom,sa8775p-dwmac-sgmii-phy: add Nord compatible
+      phy: qcom: sgmii-eth: rename QMP v5 initialization functions
+      phy: qcom: sgmii-eth: select init functions through match data
+      phy: qcom: sgmii-eth: parameterize readiness register offsets
+      phy: qcom: sgmii-eth: add Nord USXGMII support
 
-This allows the remaining PLL dividers to be written while the PLL is
-running, and because NAU8810_REG_POWER1 is cached in REGCACHE_RBTREE, the
-final enable becomes a no-op.  In the reverse order, a concurrent DAPM
-power-down can turn NAU8810_PLL_EN back off right after nau8810_set_pll()
-enables it.
+ .../bindings/phy/qcom,sa8775p-dwmac-sgmii-phy.yaml |   4 +-
+ drivers/phy/qualcomm/phy-qcom-qmp-pcs-sgmii.h      |   5 +
+ drivers/phy/qualcomm/phy-qcom-qmp-qserdes-com-v7.h |   2 +
+ .../phy/qualcomm/phy-qcom-qmp-qserdes-txrx-v7.h    |   9 +
+ drivers/phy/qualcomm/phy-qcom-sgmii-eth.c          | 304 +++++++++++++++++----
+ 5 files changed, 264 insertions(+), 60 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260923-nord_ethernet_serdes-c486f715f383
 
-[ ... ]
+Best regards,
+--  
+Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-> @@ -597,6 +598,8 @@ static int nau8810_set_pll(struct snd_soc_dai *codec_=
-dai, int pll_id,
->  		pll_param->mclk_scaler << NAU8810_MCLKSEL_SFT);
->  	regmap_update_bits(map, NAU8810_REG_CLOCK,
->  		NAU8810_CLKM_MASK, NAU8810_CLKM_PLL);
-> +	regmap_update_bits(map, NAU8810_REG_POWER1,
-> +			   NAU8810_PLL_EN, NAU8810_PLL_EN);
-
-[Severity: Medium]
-Does the early return at the start of nau8810_set_pll() still leave
-NAU8810_PLL_EN disabled when reusing cached PLL frequencies?
-
-sound/soc/codecs/nau8810.c:nau8810_set_pll() {
-	if (freq_in =3D=3D pll_param->freq_in &&
-	    freq_out =3D=3D pll_param->freq_out)
-		return 0;
-
-If a client keeps the Playback PCM device open across hw_params() calls, a
-PLL-rate stream caches freq_in and freq_out and stops via hw_free(); once
-pmdown_time expires, DAPM clears NAU8810_PLL_EN without calling
-simple_util_shutdown().  Playing an MCLK-matched rate and then switching
-back to the cached PLL rate within pmdown_time hits this early return, so
-nau8810_pcm_hw_params() selects NAU8810_CLKM_PLL while NAU8810_PLL_EN stays
-0 and DAPM skips the PLL widget because Playback/DAC is already powered,
-leaving the codec with no internal master clock.
-
-Commit "ASoC: nau8810: Turn the PLL off when freq_out is zero" only clears
-the cached frequencies when simple_util_shutdown() runs on PCM close, so
-hw_free() reconfigurations on an open device still hit this.  Enabling
-NAU8810_PLL_EN on a non-zero cache hit or invalidating the cached
-frequencies when the PLL powers off would close this path.
-
-[Severity: Medium]
-Can toggling NAU8810_PLL_EN directly in nau8810_set_pll() leave the PLL
-powered on in standby after DAPM desynchronizes?
-
-After an MCLK stream, starting a PLL-rate stream within pmdown_time sets
-NAU8810_PLL_EN directly here while the DAPM PLL supply widget remains at
-w->power =3D=3D 0 because Playback/DAC is already powered.  When the stream
-stops via hw_free() on an open PCM device and pmdown_time expires,
-dapm_widget_set_peer_power() sees the PLL widget is already at power 0 and
-never clears NAU8810_PLL_EN.
-
-With idle_bias_on =3D 1, the codec then enters SND_SOC_BIAS_STANDBY and gat=
-es
-MCLK off while NAU8810_PLL_EN stays set indefinitely.  Switching back to an
-MCLK rate on the same open device also leaves NAU8810_PLL_EN enabled
-because nau8810_mclk_clkdiv() only updates NAU8810_REG_CLOCK.  Commit
-"ASoC: nau8810: Turn the PLL off when freq_out is zero" only covers the
-PCM close path via simple_util_shutdown(), not hw_free() or rate changes
-on an open device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210132317.3605=
-139-1-mehmet.fide@gmail.com?part=3D1
