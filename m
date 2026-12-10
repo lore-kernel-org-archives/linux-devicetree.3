@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864610;
-	b=AbUmOZMUDa5sKjLfafewm50hm54Ztc2VdC9U2ChUQ+pw7aw5/d1h/MgY+wnure2lmg1G
-	 Op1DVQFJ6fNIY1K9ofTeKjvFhv3hyDQpAi1SbE8q2h9RHuJ6/41Polb11eo5LMNkGG3cw
-	 /4Mfxf+yumg0WKMBUy9LZ60nnBAWOWZBUOzGbPUBkv2kJiX5uoDVI0Ykz/Oml2wxcql81
-	 kYXDdA+E0YLUsHVORwEBD6nTAq/RZ6ZbVN+WnkwQDXI/+iwsTcGkeNcjTMYlReh/XCcUg
-	 dh12Qwez/mHVpCf9d7GtPXtk+IxOmYkAZ5uazGo3MhWLg16O+CRRKiWhWBV8Rj68dgA==
+	t=1796865069;
+	b=xaxbA+BB4BQMpAIrEsJenregMyUFNWX8GFbh73NpGjJRsRrFvdBC3wxhF+UpaNxmQajR
+	 jK8d7FfHlsgTZKq4tqrjmV6OjVrxE1OB12OK8OsMhx+wnd1wlYu7HL1K3SfppZU6DSg2e
+	 qaGupIqXnSXRxlJRWpL8ybsP3TLLkA+yEJUmQBM259AJ2v/Uulzs2mgqV/SI7kpK43KSz
+	 1uO71D7DFqk6kO1H0zkprkOxrgixYSZVAHMor6MGDtbRoaXmAqqwUAQh7W8EXrzHgDlos
+	 KVVnhGs1CAvpT69zATEjQUgZiaB7HI9/KI5DJg4ABWK9uC6XIY6hOPyeXOoriaccYrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	b=SY4o5STGoH/U0IJWlQMlrdqmrfuqrTQbwK5rSmFNQMMLnD7Q0K04WZ9TOoi6+NWI8vZP
-	 aTMNEwkjeXQWCOPf/HuiBnLK4W7BXSzKgL3Z416TbgpVtC5bswTLhOlhZc/30mg+rPBzh
-	 lVnEUcp1J6yp1aE31RnaClgx/Ed6eZf+UQJ1AXIHFxuXSeaJxDYtOsSrT4xZkxpcbNEv/
-	 KQXNL/XiCzaHsLv0DNtVq8rMJ50sVklJX6huFsOPUa+T7uzH3ElZp/QT47KA7ocdoEPxr
-	 E17IeStSaO5SDE3HjPM2r3IB1RMv4Yh279rZBKFeIYbsvwhMBDFWmSbVALMkkisqofw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865069;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TElV4yvK5DP54p8pTJbqMyDPSzOomHL652K7RzY5OKg=;
+	b=1NiTE89m3SaThK+YYoxtiqGOsfhCC2ZyP2bbFsB8h0dlBI0eZBZiXpqb7lT+nwdDwjxO
+	 G4OWlj8zfhCaWXA9Qv71aQ+FhqTPdcrdqvDyVaVR5ySjJcD3aSFgx9l8aXs94wVYheP9L
+	 Of7AjW47WqMg4As/qpXrHUwYaSALe2DSgBqYm01MGu2w04IFTGHmN+PyK+zfwRiAqb/ZK
+	 IvifwMKkxx39neSEAuIACmgcPzFIxtJHWFrf9tst3LiCUVLjGVE6qQxzsLun7O7uQYhU8
+	 P8OPAra7qD2WyceYiaOyWlgbchRmMj/VLchBWVzVYC/q5cao59PJCZpNcOVZPCmbhNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEPiWwn9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A340D606A31A;
-	Thu, 10 Dec 2026 01:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C0A606A31A;
+	Thu, 10 Dec 2026 01:11:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPebSP+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351351F0092B;
-	Thu, 10 Dec 2026 01:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEPiWwn9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336471F0092B;
+	Thu, 10 Dec 2026 01:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864610;
-	bh=Ck5PVwjMmm0b6rA8ApH9vRKxsM55jh3BTIIdha+QUSs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LPebSP+xlSpXb7b3oCH5Puoeh2BDFmPwYVFtE06aadMa0jxH1t8SOzvNdRRB1+p7u
-	 IWjszWcig/CVoL+XMouPZEneg+ukVGYfjZ4jvFfBiIUoYc3Slkq1AlIc+CO9abTxM5
-	 Ds5xZaEFiLiAOJqC4+DF75azZAVvypUvHUbogDEfqgugx64+JawvVWLIAaj7QU0zoe
-	 Q9uutgcnOFoH6azMNXzxJjJA1UYlji50pX/uHlgcBF2lzOiDi4FzTcUxlVFNcUzT2H
-	 h1Ce8UX4jORfWxm59LAycVAAeCEz8a/Tnac+BBDFWv6Dhm4aS6DbLFz8Ozli0Vx+jo
-	 0+IEPaQEXkYMA==
-Date: Thu, 10 Dec 2026 08:43:04 +0800
-From: Jisheng Zhang <jszhang@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, sebastian.hesselbarth@gmail.com,
-	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
-Message-ID: <axn1mGhbUrqNuncx@xhacker>
-References: <20261204152836.31432-3-jszhang@kernel.org>
- <179648662180.3146.5110527824140503520@kernel.org>
+	s=k20260515; t=1796865069;
+	bh=TElV4yvK5DP54p8pTJbqMyDPSzOomHL652K7RzY5OKg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UEPiWwn9prpJ93qEyy6qnQTnOjd7vz9zML3TKnWfW7m/EwQGTbY57lcHwdsJr5f/t
+	 jes5GcNGNGaVe7KjXZE3569nVBKAf+mPS93iYeb2JSBoI//ve+KcUEj1TT1B6I0iKH
+	 XSz3bBzFwGEdhgdPwjr1E4VlD4ZJxHPTedS/JQUZO2HNqXv2dXLbryRDGtk+G8Cpy2
+	 Mu0Whp4Rd4SeM9c3HnMaysUQO/O/HDNRwNW70gfPX0sG8binuQAC/RTjm+wgOtTVKU
+	 IN1F7FDYy6yBBa5WJEK7OzR/GgDMnXEUi0poPjy8+w5ahGtGbLCVY6qTYrH5YDnx0E
+	 ixL6890kVjFDg==
+Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
+ between mW and uA
+From: netdev-bot+sashiko@kernel.org
+To: kory.maincent@bootlin.com
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Date: Thu, 10 Dec 2026 01:11:07 +0000
+Message-ID: <179686506770.3148.2838849342671972061@kernel.org>
+In-Reply-To: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
+References: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,163 +66,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179648662180.3146.5110527824140503520@kernel.org>
 
-On Sat, Dec 05, 2026 at 04:03:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 2
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] net: stmmac: dwmac-syna: legacy MDIO fallback bypasses shared
->   MDIO guard
-> - [Low] The new driver dwmac-syna.c adds a devicetree ABI that nothing in
->   the tree documents.
-> - [Low] The driver does more than the commit message and Kconfig help
->   describe, and the extra behaviour is not obvious.
-> 
-> --
-> 
-> net: stmmac: Add glue layer for Synaptics SL2610 SoC
-> 
-> This commit adds a dwmac glue driver for the DesignWare GMAC controllers
-> in the Synaptics SL2610 SoC. The driver gets a syscon regmap and a
-> per-MAC interface control register offset from the device tree. It uses
-> them to set the PHY interface and to select the master of the shared
-> MDIO bus.
-> 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> > new file mode 100644
-> > index 0000000000000..b2cb47c0d39e4
-> > --- /dev/null
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> 
-> [ ... ]
-> 
-> > +/* Only one MAC can provide the shared external MDIO bus. */
-> > +static unsigned long syna_mdio_claimed;
-> > +
-> > +static void syna_dwmac_release_mdio(void *data)
-> > +{
-> > +	clear_bit(0, &syna_mdio_claimed);
-> > +}
-> > +
-> > +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-> > +{
-> > +	if (!dwmac->plat->mdio_node ||
-> > +	    !of_device_is_available(dwmac->plat->mdio_node))
-> > +		return 0;
-> > +
-> > +	if (test_and_set_bit(0, &syna_mdio_claimed))
-> > +		return dev_err_probe(dwmac->dev, -EINVAL,
-> > +				     "Shared MDIO bus already claimed\n");
-> 
-> [Severity: Medium]
-> Does this guard cover the case where stmmac falls back to the legacy
-> MDIO bus?
-> 
-> devm_stmmac_probe_config_dt() calls stmmac_mdio_setup(). When the MAC
-> node has no mdio child, no phy-handle and no fixed-link, legacy_mdio is
-> set and plat->mdio_bus_data is allocated, but plat->mdio_node stays
-> NULL.
-> 
-> In that case both syna_dwmac_claim_mdio() and syna_dwmac_init() return
-> 0 early. syna_mdio_claimed is never set, and SYNA_MDIO_MASTER_SEL in
-> SYNA_TW_PORT_CTRL is never written. stmmac_mdio_register() only checks
-> plat->mdio_bus_data, though. It calls of_mdiobus_register() with a
-> NULL node, which registers and scans a live bus on that MAC.
-> 
-> Suppose MAC0 takes the legacy path. It scans the shared external MDIO
-> bus without claiming it. When MAC1 later probes with an available mdio
-> child, the claim succeeds and syna_dwmac_init() switches
-> SYNA_MDIO_MASTER_SEL to MAC1 underneath MAC0's registered bus. MAC0's
-> PHY accesses would then go out through the other MAC. If MAC1 takes
-> the legacy path instead, it scans the bus without selecting itself as
-> master at all.
-> 
-> If the legacy auto-probe isn't supported on SL2610, should the driver
-> clear plat->mdio_bus_data when there is no available mdio node? Or
-> should the claim and the master select key off plat->mdio_bus_data,
-> which is the condition stmmac_mdio_register() uses?
-> 
-> [Severity: Low]
-> The commit message only says this adds glue for the SL2610 GMACs. The
-> Kconfig help says "This configures the PHY interface through the system
-> controller." Could the changelog also describe the shared MDIO handling?
-> 
-> The two MACs appear to share one external MDIO bus. syna_dwmac_init()
-> picks the master by writing SYNA_MDIO_MASTER_SEL in SYNA_TW_PORT_CTRL,
-> and the value depends on which RGMIIx_CTRL offset the DT supplied.
-> 
-> syna_mdio_claimed is module-global. If a second MAC instance has an
-> available mdio child node, its whole probe fails here with -EINVAL. That
-> Ethernet port is then lost, not just its MDIO bus.
-> 
-> The syscon offset is only checked against SYNA_RGMII0_CTRL and
-> SYNA_RGMII1_CTRL on the MAC that owns the MDIO bus. On the other MAC,
-> syna_dwmac_set_phy_intf_sel() writes to whatever offset the DT provides,
-> with no check.
-> 
-> These rules decide how board DTs have to be written. Only one MAC may
-> carry an mdio child, and the other has to use a phy-handle into that
-> bus. Would it make sense to state them in the commit message, and to
-> explain there why the cross-instance global state is needed?
-> 
-> > +
-> > +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-> > +}
-> 
-> [ ... ]
-> 
-> > +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-> > +							     "syna,syscon", 1,
-> > +							     &dwmac->rgmii_ctl);
-> > +	if (IS_ERR(dwmac->regmap))
-> > +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-> > +				     "Failed to get syscon regmap\n");
-> 
-> [ ... ]
-> 
-> > +static const struct of_device_id syna_dwmac_match[] = {
-> > +	{ .compatible = "syna,sl2610-dwmac" },
-> > +	{ /* sentinel */ }
-> > +};
-> 
-> [Severity: Low]
-> This adds the "syna,sl2610-dwmac" compatible. syna_dwmac_probe() also
-> requires the "syna,syscon" property: a phandle plus one argument cell,
-> which is used as the RGMIIx_CTRL offset. Is there a devicetree binding
-> for these?
-> 
-> I couldn't find a schema for syna,sl2610-dwmac under
-> Documentation/devicetree/bindings/net/, and snps,dwmac.yaml doesn't list
-> it. The only sl2610 bindings in the tree seem to be syna,sl2610-uart and
-> syna,sl2610-spi.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This seems a false alarm, the binding is the first patch of this series
+Low priority / nit picks for your consideration:
 
-Other issues should have been addressed in v6.
+- [Low] The commit message names helpers that are not in the patch.
+- [Low] Baseline decision: false positive, resolved later in the series.
 
-> 
-> Without a binding, dtbs_check can't validate board DTs, and checkpatch
-> will warn about an undocumented compatible. Nothing states that the
-> syscon argument cell must be 0xa18 or 0xa3c, as syna_dwmac_init()
-> expects.
-> 
-> Should a binding patch be posted before or alongside this driver?
-> 
-> > +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-> 
-> [ ... ]
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204152836.31432-1-jszhang%40kernel.org
+Pre-existing issues:
+- [Medium] Baseline decision: false (pre-existing, speculative, not
+  introduced by this patch).
+
+--
+
+net: pse-pd: Add helpers to convert between mW and uA
+
+This commit adds two inline helpers to include/linux/pse-pd/pse.h:
+pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
+pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+pse_ethtool_set_pw_limit() now use these helpers.
+
+> The conversion between power in mW and current in uA for a given
+> voltage in uV is done several times in the PSE core and drivers.
+
+[Severity: Low]
+This isn't a bug, but this patch only converts pse_core.c.
+
+The driver sites in si3474_pi_get_actual_pw() and
+tps23881_pi_get_actual_pw() are converted by later patches in this
+series:
+
+  net: pse-pd: si3474: Use new mW/uA conversion helpers
+  net: pse-pd: tps23881: Use new mW/uA conversion helpers
+
+By the end of the series no open-coded conversion is left in
+drivers/net/pse-pd/. Would it help to say in the commit message that the
+drivers are converted in follow-up patches?
+
+> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+> conversion code.
+
+[Severity: Low]
+This isn't a bug, but the patch actually adds pse_uA_to_mW() and
+pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems
+to still use the names from before the v2 "Rename helpers" change. Could
+it be updated to match?
+
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index ae31175921a07..864a7fdc94b21 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+
+[ ... ]
+
+> @@ -1976,12 +1965,7 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+>  			       "Error reading PSE voltage");
+>  		return ret;
+>  	}
+> -	uV = ret;
+> -
+> -	tmp_64 = pw_limit;
+> -	tmp_64 *= 1000000000ull;
+> -	/* uA = mW * 1000000000 / uV */
+> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+> +	uA = pse_mW_to_uA(pw_limit, ret);
+
+[Severity: Medium]
+This is a pre-existing issue, and this patch didn't introduce it. Can the
+result of pse_mW_to_uA() overflow the int uA here?
+
+pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
+rejected above are 0 and negative values. If the voltage is non-zero but
+below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
+and the truncated value can be negative.
+
+For example, tps23881_pi_get_voltage() reports voltage in steps of
+TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
+range.
+
+The truncated uA is then passed as max_uA with min_uA = 0:
+
+pse_ethtool_set_pw_limit()
+    regulator_set_current_limit(psec->ps, 0, uA)
+        regulator_check_current_limit()
+            BUG_ON(*min_uA > *max_uA);
+
+The open-coded version this replaces behaved the same way.
+pse_mW_to_uA() is now a shared helper in include/linux/pse-pd/pse.h.
+Would it make sense to document its valid input range, or clamp the
+result?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-feat_tps23861-v2-0-56cd36af4767%40bootlin.com
