@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875795;
-	b=VHNOY25WLpK0js0p8nU3tw7v00FK0d81phztrLvpA/g7o6DAkE7+eyeTiFyxpf6ZaCyJ
-	 2iVLyg1sWjdzUsdGgcat67lu9iJWIBjem2ehm3L3O3P4fENwMWFNIJ050yMFPj2o0Miqk
-	 nyvDAU+cFTwOkYNqvVJa/b5Ktvy78KTn+Ey+lqFFM/MYmYLkHt5EUx8RviaoAYn87n2D3
-	 lnJsqlcdRT1OzTqDga8jwYLV284mt8I7LG1/V5Gnc7It1K53o44n0rcReVmPUptUd00ct
-	 Wo4DCBpRd+SSzRfBR7q2QveS+fniIj3E3jkHqOlwZMiffVamvkb/Aog29gLJWRX20hA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875795;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ovssuvl+S78lIx7uTOWvpPHrrqUGuaeQBek9qlwKIOo=;
-	b=QUHfLg4HMydyMDmTC3qkudvmRjCaxEFj1ScpyT2Y7mCw/vK08HDDsoEnJFGmlOEYhb4I
-	 UIhgQzc2t0GpECigdLkohgO3sKaoi0a+7t5My/7h3M7gJ7ueuogjwppjFeT4hYrbFX+tL
-	 0FupA3W5f4tOyBwFiBxwv8oEIwVOroTjSNvLX3XprKQCGQpALc27E8m6Z2MpwKv8aahin
-	 yUm98MGARYAofOIVPMRa7SLvMv+14cOy517UEZKIOkqDg8/w3FGEedmWbNZttBKWirgwE
-	 xrf0yzosFHyf10XZbSt4uqImurrJAkczwme5HBuWiVxs8asV2qFjrPS9oFAA+hF17Pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAZZaDTV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796875833;
+	b=yGK4AEfyw8mpgU9oNiKLsuo7obPEGVial9zyTej5FgvO1aY/OuACiws3HfMcZA3RHM2I
+	 9nocrvIG9Qtg7pO9jKdaC5fcyfGFYSyrMbSZ0flDxlybs+8ckMe5ZC2FM2cz8G9cwIcOR
+	 5NI1Nb3xf3m7W/jcmtt50XP68bDYmkE3DijyyVrOaZMqYlYgCvEIhlELYzzocc6d+nIbI
+	 PO5fsJj35h0RvY6O+9PPl9MqC3MTktaoG770vRO223Nak5m67kXURlG9DUbGWFF9hmGbG
+	 MKu1bZ73N/SP2xKi3wYt/FwPaK9WVa7dmhJ3wonekZKd7eslrBZQ2PmvQoUCdOoiruA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875833;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=khJrKFVDJckuLNY2GGB04fS2KrcKLXSC8f3dxvsOUIs=;
+	b=IcqC4ghBJOZkf7d+FP/54VtLZnTb5ur0sV9avKioYFAB1mbKKrD7ReZs4llxyAUa9Sv1
+	 mAHWnU+gQN1dDiopsQ2ayxUqtZVB4wWaX3BHynojQ1yiU2kK6A7KxWgSYKfCY5C0/ivhy
+	 HNLD3aV4BjDP9g9j3DoSTtfzpMA9rtYpy6gQ+3KaR1VFalG83WmKr85sXnX6odzKZ7PAj
+	 GaiPpCTUlQge9qe2VeqaoblOz5fTGKmeg9NHEYuZIxzg/JEacItUvQFtCOs0468cgZig6
+	 4wkenDfSjjBrsJl4zy4D3BC7+1Zs3EHTgR2lE2o/7+5CUIRfkEO0I+UIbAnovz0f1bQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EsW5ohyx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.16
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013016.outbound.protection.outlook.com [52.101.72.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A865606A684
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:09:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8763C606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8763C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAZZaDTV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A1D1F0092B;
-	Thu, 10 Dec 2026 04:09:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875795;
-	bh=Ovssuvl+S78lIx7uTOWvpPHrrqUGuaeQBek9qlwKIOo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UAZZaDTVfgs5xMBhC877bgOrXJ7rwB1Waf83jqeFF9gTKw/maXAxhzyyY6CT+dw32
-	 dyaJtZNN/4sradfCHgH4x4K7379Y+f/P61IGYC41nLgOpqHC8he3X2ylrCaS5zGyoz
-	 EEYjhYkMzQcGZpkU7bc7xGnWyMMqBhf4FmuhE9s+3vQwggolyEDnJQlgiWm0t0kv2K
-	 Z5jmTq1mHZG3KX8aMcN1zee5kzzy5Ryye7WO4EWM5VVXpU150MOWPUc5pKmgVz4rzU
-	 zMxVTBfRlXsXoXSp5vXV91znWGNj9fd1SQrXlyCYgg6txr8SrNMJaH/1epw3oDNjqs
-	 mOaBOKjaGEp/A==
-Message-ID: <sashiko-outbox-260153@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 23/23] net: phy: as21xxx: Avoid firmware
- reset on phy_detach()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-as21xxx-gen2-v1-23-f38c790f65bb@collabora.com>
-References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
- <20261209-as21xxx-gen2-v1-23-f38c790f65bb@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EsW5ohyx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ThFAkDx0Z9Y9FFs76aw4babDtLe0HNPvPLNZX4CBqVXHgiJFQk39izw+ce3knwUD+DdFcwwvw4/w13gFqJGZMxk9K6NHysRFGtmsC5EMg26p3EcTWCOiHXbIOhsX3VXJCDYOQN3VU/qJFNcRbh6djZEvTKaPCJYGGYMVOOZJpbZjFlkK2CwCl2zU/2rI4AixHthtD5E2dGYNmoGvyOAMQayoIrk1xejcU8iTydqCIRqDqt2K4ietw75KMYwdaLItzedRA1XGplUOB+/Xeps5b/7+ijVMKFwnUkHSYnEtEL14HDU9l1tfePl5XUN4rKK3UR2imZF/ShVCidxWh7IuhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=khJrKFVDJckuLNY2GGB04fS2KrcKLXSC8f3dxvsOUIs=;
+ b=Vys5FGShIXZGsDg3unlqSig8PFn0qjUeQDTuF4ImrHvpqrd28sV/cfywRenY7hDC72NhpF3CIXBw/r5epKX5G1NTW0s/fPH5I4Qr9QQ8xzSI+cuQUkozfqzc27/FcAFxs3SymykWiVzLsipUrFWjurz/aDm/xHu99ySx6Xjh6edOW5BAfjbZP6aa0hvvYO79OOWGyA0yVjgHHqT5pIlTkGIv+hxWmFubWfuLcBpvJXAkP0MQqWB0oc9qnLZK6hasPrqGWPkTjMSWQopn2/HnLgHquWbpap1sZBlM7LApto16hBJeW1YoQctX8J8ZIqgvwT6tO7muyel6jm4AXQaQxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=khJrKFVDJckuLNY2GGB04fS2KrcKLXSC8f3dxvsOUIs=;
+ b=EsW5ohyx8N+PiSgaAS7BVcUBZ6yaHrfXkxOmGg+9j8v+2sao6YsuSPRaeM1ewYg05DmL3uLcht6Z2zWJtPkCDCufbdR5Sk+73pb5fh+UQZbm4TOERKTEnprbgGILKdPlmiYqIJMSdgt2Ill6BhVmGIBoahtJI2+8jDMm2UydL6KbUJERp/p4KBgUnP5mD9CXIts3nfi/lhw3+LDZkE0Fx6wNecaXQYydPwlAMuyq8QT2NMXqR0e/R91GpFuBx53X8N4enSXp1gQwH+hEMPhNkOO+8hznOxADD+Uq0yScU7y2SVfCTjCjuh1WCLw9CqwCZTfPD+rWHDaqHT2XLM/3iQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VI1PR04MB5807.eurprd04.prod.outlook.com (2603:10a6:803:ec::21)
+ by VI2PR04MB10835.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 04:10:28 +0000
+Received: from VI1PR04MB5807.eurprd04.prod.outlook.com
+ ([fe80::3da4:2827:d637:37de]) by VI1PR04MB5807.eurprd04.prod.outlook.com
+ ([fe80::3da4:2827:d637:37de%7]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 04:10:28 +0000
+From: Joy Zou <joy.zou@oss.nxp.com>
+Subject: [PATCH 0/3] Add thermal management support
+Date: Thu, 10 Dec 2026 12:15:25 +0800
+Message-Id: <20261210-952-thermal-v1-0-40ad2068ea44@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF0nGmsC/yXMyw5AMBBA0V+RWWtixiPhV8SCmjLilRaRiH9XL
+ M/i3gscW2EHRXCB5UOcLLMHhgHovp47VtJ6A0WUIWGk8pTU1rOd6lElhlCbHHUaJ+CL1bKR87u
+ V1W+3NwPr7V3AfT8Iwrv0bwAAAA==
+X-Change-ID: 20261210-952-thermal-4f21cf91c534
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Ye Li <ye.li@nxp.com>, 
+ Jacky Bai <ping.bai@nxp.com>, Peng Fan <peng.fan@nxp.com>, 
+ Dong Aisheng <aisheng.dong@nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Joy Zou <joy.zou@oss.nxp.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: SG2PR02CA0134.apcprd02.prod.outlook.com
+ (2603:1096:4:188::14) To VI1PR04MB5807.eurprd04.prod.outlook.com
+ (2603:10a6:803:ec::21)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,92 +103,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:09:54 +0000
+X-MS-TrafficTypeDiagnostic: VI1PR04MB5807:EE_|VI2PR04MB10835:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 8a31799c-8e65-4f11-890a-8127c782927f
+request-id: 5f5f323f-f7c1-4da4-9b79-08df567385fd
+X-MS-Office365-Filtering-Correlation-Id: 5f5f323f-f7c1-4da4-9b79-08df567385fd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|11063799006|261009223027099003|921020|18002099003|56012099006|261022075727099003|261021121427099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	4+CeLYmxkr/gESHfzGD+zgzPXe6NgPxVMhQCOTGjMTRDKfr+70jE/IIEzvPSUmOjirYoKVpeYjJsgXtfHt2K/iNGZrjnz9oOe8aG3C1g0jFDC4WEYgae6ac+1bqs0ioYI8u/j1aXG6V0wKJIrKuQsiNfOEMz8kdIdSQs0wuGtiP9VnU3ghZ7Htx3gInuuEp6vST6S+PamLPG40qRQPRRP6YAx26Bd1ceFoINup7K4AayMS4CDZWfteOwE+XK0rese3JGoT7Zr3CiUY9yN7dkEb4tSNS5ZGcCMr17NCsLryeGLBE3w6yDueqUf+ULfr7U9/YNts3kF7G7Lra37ksup6NknwB9VxZERUzbWqMyMFR62lBa7P/4RB0zyiTVOGQB0GZSzEBGGSt9HIuFREMwLpvwxhjLxGVzPlUkSQ36yL2PeR0lHpsMRLDaeRIATXZoLhyc/4Oy1TTNu5l1lMkuXn5VNR8PLgKIf+3Hi0KvsBFuxnUJxU+RmnKh5uyTtt9q3tpgACi2qOPjUrR/ZakxU0sqrxKsIpTanKgYWCLOawrKHFgH/pehAjYmpDAOhVxNIoRVqIzEmBnFrrScy7EZJ3qbek7RtdCtjGKTENHZ6Gj1U/1l2rfhVICX5Lzo+8hvGzrd8pXgrUUW4GTBtmeXGeBfwv1UAQcPLE5IV7tMSwg2+ktzUtY1gu1snl8LW5LRcAXZeu8stJeBeZWnw6LIzA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(921020)(18002099003)(56012099006)(261022075727099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R1NrOURtZktObzBLMzg0M3BRZDZsWnJXT0JIV0hZSWNRbXcwcEFjaEkyYUta?=
+ =?utf-8?B?WkhnaXVTV1hFdXFVVnN1bHhIRGJHb2k3a2ZpejVrVXY2NFNsdGZsUGtiUzNC?=
+ =?utf-8?B?angzbUZZZGtIRjlTeE91R3BVM085YWNQc01oNXdERHBrcHc4UG84Y3dBaW03?=
+ =?utf-8?B?c2EvMnUwZWxXYXBST2Q0d3NwZXlpdk0vd2h5R2tnQm5RbWtjTXExZ1ZDK3NO?=
+ =?utf-8?B?Q3N1MzNFNjgxcTg5ZHUvbUxQV2pEWEhQcmdMalcyOXVQd0VEejFLVWY4Qmhp?=
+ =?utf-8?B?TGhaNitFNHVYT0s0ekdFU2lncHNxTmFYaXJGS1I0ZUVTM2N6anc2dHptRFND?=
+ =?utf-8?B?eTNody9wNkk1ZElsL1loeHBHTGRTN3JBb1F3Z3pHYWY3dUJXUGpaSm1jbHdp?=
+ =?utf-8?B?SjdldWUvaExLMXJhSTQwbVUrdk1zOER4SHVndjMxZWVoeStSWmE0TWRweDlB?=
+ =?utf-8?B?SmtUcnBIYWhRUFJ1MEdlRDZLbGVYN0VkKzFkYS9hT2hrOEw5UGljMTJUNUw2?=
+ =?utf-8?B?V2lRdnhyU2JYNWpVZjBJS1RrdkhMRFEwTWpxZEFOcGtTQmNIbW12WVpHcTJn?=
+ =?utf-8?B?ZTg4TVU4R3hCTHl2V0o2TW9lZ1JYbXdRRlZJKzQyeWxQeFowZmRMS21Bam5C?=
+ =?utf-8?B?ZmdEVDdFUGlOc09qNWFYYnEvTWRVSE5FT0Vvd3dLY0ZLYmFEdzg3UzV2QWFr?=
+ =?utf-8?B?OWl3R1Z2bGhIMjRWRkZiOXl3aFV6cGhBK1hWVTNsWHV0RE8zcDVqTW1FQi9J?=
+ =?utf-8?B?aHBsNHZyTmRBNmlEQmxrckhSU0ljUFg4bjl2UlhSdWo3dzlLemZ1NFVHSnZv?=
+ =?utf-8?B?OFZ4SThBMkQyUUVmVHJpUGlReVAzakZaZlhwUGt2T3FUSzdZektlZVMyMmsv?=
+ =?utf-8?B?VGVKZTZZQWxtZ0dGOEZYdEhEMW45S1ZvUUlHMWd5MWlrQmc5VlQyTmloS2t3?=
+ =?utf-8?B?c0dnUGhscmRObHpEdytGbSs4TC9MTjcrRWlqS1U4T1B4MUxjOHBJWGdPQnBW?=
+ =?utf-8?B?MDRsRnhoSFh2QXZPTTV2TkZpc2tHcDg4VHQ1NXV5dkdPT21neUYxWjlxT1JJ?=
+ =?utf-8?B?alRaazdiK0Fxc3pzOU1Ma2RWbEY0VWduNHV5b0h4L3cwVU5veFZzcjgyeUlj?=
+ =?utf-8?B?akVRMFp4OUNOaks2aVBQcDVBU25ySjhTU0ZURU9pY1hCNm1tTVNON2YzUTc2?=
+ =?utf-8?B?Zks2MVRvWGE1SHZSVi9TdTNITlorbllmMFhUWks3VzFJUi82TEFmZGVpdVhF?=
+ =?utf-8?B?ZG9xY0w2bXNCTWhwMkl3dDJXSzJtYVhWaTdacU03cWpJNFlzTFFnYlZBUUZt?=
+ =?utf-8?B?dC91ZWFsdDVhUHl2aVRkb1cweEVNeEIvZ0NsSTY0aldQTFhFREtXd2xDdUdE?=
+ =?utf-8?B?UFZBeXAwb0xwRkt0Y2tFNUdFVmJZVXFlUGUwYy83MWgvRGs5Y1NKei9vT3di?=
+ =?utf-8?B?Ym9PaHdHRGxGKy9BakxBYUJxWmxMMHBoanRjRE5BTlRsUzR5dVRGRDZqMjdv?=
+ =?utf-8?B?QVRrOVdac3BpdFlrNmJFQUFUcmkvTWVjbU5uYzBPVC9TOGlva0xLaHEvaDRB?=
+ =?utf-8?B?TG04R3Y5T1doWWxtbUVjZmtET3Bld2czRUpBMEV1QjlWTkNpbzBXdkZhcHZJ?=
+ =?utf-8?B?WVk3TFVId3I0RitDQ3pGUVZEbHo3ZnI1RDBHcE56azNkcTRhclg0ZFlqUXVZ?=
+ =?utf-8?B?a0tuMm5LZVFLYjJiNEtpQkt3ZlFka2NxaHptY3E0bzdpcnp1a0gyeHFGM3Zh?=
+ =?utf-8?B?dkhXQjJERlplcExENzJ3RGVNNDI4MlhKV3UxUkF6TE15SmJmK09WSmhQM1Fk?=
+ =?utf-8?B?QzVReTZaajRWS3JHZTA1SjFxaWg1NUhEV0lXZTA3aUkvYmI3TzFqUU5Gb3M2?=
+ =?utf-8?B?RFdiNmh4TlllamRJcFE3NkszOUlLTWRFUTJlZ1QvQTlUNlMydDFETzE0THFs?=
+ =?utf-8?B?bXBTamJMU3BoZ2NwZzY1aGs4OFllelFmOTN2Z0pZYzZBVVNqeHlzbEdPYytp?=
+ =?utf-8?B?OGx0RTJrOXRHdlkzeXVaUmhJMHRxaGQ2enhpVWdMZjlBU0Q5bVk0aG1aVmJx?=
+ =?utf-8?B?MkovNlgrN3c0Rmg5VkMwck80WjdSSHlrWnVRUFFCNElBMzVMK3dmUGhCWFlX?=
+ =?utf-8?B?UU1hTVBvNmJIZkRDRTMvckJPb1BNOWQ4bU42RkNpeTJxYjlQU3BWelNjQ010?=
+ =?utf-8?B?RmlOZTZJdWc1cXA3bWlDOWtKZkZUTDJIZFpxeG91Y083MnorK3VqWWR0MDBR?=
+ =?utf-8?B?TWlxKzVDU0IwMGtnWTQxaXEyTkxjbEtzaTVMaFJIeTR4K1R2K3RBbmE4Y3Z5?=
+ =?utf-8?B?cVo0NnJKdTJGVHI5bnpTZG1LcVlzdm4zTWs3bGhJLzd0dXEwSkhBMTBrbDYy?=
+ =?utf-8?Q?Mxf7M3zHwWWByHwT8+LYvTJ7ZAxkYlDbnk0Dp?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f5f323f-f7c1-4da4-9b79-08df567385fd
+X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB5807.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:10:28.3528
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ao4G1ezCST7kNRcMBxzG4u3D+9KDCOIaJf2PH2DcFcm8E9+C32NpiSkj7nQnUzmZ0bHT5nnCOS3T3QVbFXKH/cD0/ZDgdwhofCoJKiRCLuE8us8kYPr8fQHK0I1tT+nn
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10835
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: phy: as21xxx firmware wiped on phy_attach_direct() error
-  unwind
-- [Medium] net: phy: UAF and NULL deref on phydev->drv after
-  module_put()
---
+This series adds thermal management support for the i.MX952 platform using
+SCMI thermal sensors by introducing thermal zones, thermal trips, CPU
+thermal throttling, and PWM fan cooling.
 
-commit 6f2aad765ac0aef67521504acda3db6385703509
-Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Signed-off-by: Joy Zou <joy.zou@oss.nxp.com>
+---
+Joy Zou (3):
+      arm64: dts: imx952: Add A55 and ANA thermal zones
+      arm64: dts: imx952-evk: Add fan cooling support for the A55 thermal zone
+      arm64: dts: imx952-evk: Add PF09 and PF53 thermal zones
 
-net: phy: as21xxx: Avoid firmware reset on phy_detach()
+ arch/arm64/boot/dts/freescale/imx952-evk.dts | 79 ++++++++++++++++++++++++++++
+ arch/arm64/boot/dts/freescale/imx952.dtsi    | 63 ++++++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261210-952-thermal-4f21cf91c534
 
-This commit sets the PHY_DETACH_NO_HW_RESET flag on all Aeonsemi AS21xxx
-and AS22xxx PHY driver entries so phy_detach() skips asserting the
-hardware reset line.
+Best regards,
+--  
+Joy Zou <joy.zou@oss.nxp.com>
 
-> diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 97e6cc86ecb5d..770fbe1b47ef6 100644
-> --- a/drivers/net/phy/as21xxx.c
-> +++ b/drivers/net/phy/as21xxx.c
-> @@ -1810,6 +1810,7 @@ static const struct aeon_phy_data as22xxx_data =3D {
->  		.led_hw_control_set	=3D aeon_led_hw_control_set,	\
->  		.led_hw_control_get	=3D aeon_led_hw_control_get,	\
->  		.led_polarity_set	=3D aeon_led_polarity_set,	\
-> +		.flags			=3D PHY_DETACH_NO_HW_RESET,	\
->  	}
-> =20
->  static struct phy_driver aeon_drivers[] =3D {
-
-[Severity: Medium]
-Does setting PHY_DETACH_NO_HW_RESET still allow the loaded firmware to be
-wiped when phy_attach_direct() fails?
-
-In commit "net: phy: Add PHY_DETACH_NO_HW_RESET flag",
-phy_detach_internal() gates skipping the reset on notify_bus:
-
-drivers/net/phy/phy_device.c:phy_detach_internal() {
-	...
-	if (!notify_bus || !phydev->drv ||
-	    !(phydev->drv->flags & PHY_DETACH_NO_HW_RESET))
-		phy_device_reset(phydev, 1);
-	...
-}
-
-If phy_attach_direct() fails in phy_init_hw(), its error path calls
-phy_detach_internal(phydev, false), which asserts hardware reset and
-wipes the firmware while phydev->drv remains bound to as21xxx.
-
-Since as21xxx only loads firmware in aeon_match_phy_device() and has no
-config_init(), later attach retries bring the PHY out of reset without
-firmware and leave it non-functional until the driver is rebound.
-
-Dropping the !notify_bus check in phy_detach_internal() would preserve
-the firmware on attach errors too, since phy_probe() and phy_remove()
-already assert reset on probe failure and driver removal.
-
-[Severity: Medium]
-Can phy_detach_internal() dereference phydev->drv after the as21xxx
-module has been unloaded or unbound?
-
-CONFIG_AS21XXX_PHY is tristate, so aeon_drivers[] lives in module memory.
-phy_detach_internal() drops phydev->drv_owner without holding
-device_lock() before checking phydev->drv->flags:
-
-CPU0                              CPU1
-phy_detach_internal()
-  module_put(phydev->drv_owner)
-                                  rmmod as21xxx
-                                    phy_drivers_unregister()
-                                      ...
-                                      phy_remove()
-                                        phydev->drv =3D NULL
-                                    free_module()
-  phydev->drv->flags  <-- use-after-free
-
-If phydev->drv was cached in a register before free_module(), reading
-phydev->drv->flags hits unmapped module memory.  If the compiler reloads
-phydev->drv after phy_remove() clears it (during rmmod or sysfs unbind),
-the same check causes a NULL pointer dereference.
-
-Evaluating PHY_DETACH_NO_HW_RESET before module_put(phydev->drv_owner)
-avoids dereferencing phydev->drv after the module reference is released.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-as21xxx-ge=
-n2-v1-0-f38c790f65bb@collabora.com?part=3D23
