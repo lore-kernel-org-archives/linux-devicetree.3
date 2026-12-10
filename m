@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923888;
-	b=oDZgnoFTtQ7xYMCDguDThrPYfeaou7KSEduFMzJ9fRCk71/h9kH032T+j9sIz8RKtuzL
-	 xUgZ9w34TMtyDN1clgNUACu0499Vg5APr7DTfq2k0f+ZsojTUErVUWIeS+GAVhAu2QD1i
-	 k4Ar5NSZau+3BrcocRy8zk2w2f8hk9zl4o8NPFWenj8K+iyUl882THA56trDFf/+0Oah2
-	 ZnYeP9YCYJOJKWSyQw2E5TdUMHyI9n4InWY6fMYKw+WOh93pdhyzCNOxn3TAkmSXjAUkV
-	 G6OuauxS6fotPv9TiQ4EsteiH9gQpiTOWEvTa8/KansQxE8XXEnrF7TNsz3DsPjTsdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923888;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=mnS1dIhhsZtEQYKW+q8QSu4MWe528s4E/lNKKscM91w=;
-	b=X6UWOFrTt9MxcK5JH+5tawtrRbyDeJjRjsuVqjSIjMBBWal15NzpAIf3MsVYObTjpCoj
-	 T9IROgHbJLkVimwTGvw3VEEUabH5i7ZA9jGUs4osDQbHnFjjAKUPqi+vo+6M0ofyemyUT
-	 PZsGwCN1DyX2HP8YHnzaiMtggfI6AzmwlDgeAmB+JKBOww6Y5GdXit9Wgfupp7Ym0dj4B
-	 0KicA1ffJ6oP651XinHOhFbMtWhLlhONofoi33A17e0YHr7tr+YGHnrLlUY5bqPG/fkls
-	 fpMExw+Wv5Ykr4iBS7Cxiev2lJHSAJOJZfZMGErki+q8GSQ6uuQBCKiVA22C7B7Csmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FoeWpbKQ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796923913;
+	b=oF0OjT7LVEmN51B5gywWqmVemQoFpH/76jUEeBCIobHaRcJqGpL/slMTCtiBmJCP8Y+A
+	 GHa2cAiieE/ZcAQXlC3wwj9CUbOv6SqfVp4WRQzjwJltDmFeOnOLHj5KXuVLx+YDDUfkq
+	 YIdcE3cDbsO+V5acLwyZ6kI256PN8NcFWHihDEQnkbDZOHPtKFWKX6TWCgZG3u4jANWQS
+	 eRsikrQR9JjfaHfEwOpPUbIj4kaKl9P/NVykQ95dUOtQrHIicH4QAABkiMoI3GJLsq+Fs
+	 5ceHtW8xsWtJPKAG0cromdMQOSabTsUGkkxs8T2Nuo8GGm1codf58k2zK82DRCV97vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923913;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=B2+6DyQdtUINlRo8UgP/3Cj3CSB9vBcx1T+39N2eCkk=;
+	b=e8lpN55KYrf3m9GLjKvXDqAIm5GlVNSBIsPzzaLecDX2+FdKlbHrZhZ16cObpRndxPfF
+	 0iAqyuxN06DK3lcauPqY5ldW4imN360r2ETfowM2OTkR9HCl+LIo7UrRRRmmVRdcfgHJu
+	 BwG2YQNqEf227AB6P50exrVPT3dUq/6V1uUW2Oxtg9j/8n8LX2ddYF3P8fbqNJ2OV5LOo
+	 AhDllAyOTeX6hbAGlBc0na+L8DMrVnfmzL8mwW1NP9TbfEj8hTQLkIDX+wRzaX/lpr3Hx
+	 gcPEYtzYN0A4y1JnJeAZ/XPB7ZOBhsAJ78Pr/wGbqbqwC09jFKyasGKzGDJYBSYdKbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zaqzs+ws;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09FC606A31A;
+	Thu, 10 Dec 2026 17:31:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zaqzs+ws
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796923913;
+	b=H0b1nt1ZQzu93Qdi52SxHVBv6Dlb9LZQ1JVjorjDAbWD7X9v1v3ND0Wk6yf0cygGCfZW
+	 EKvX55xwXeRPtY5gVPgrGelvn4bsZDITC8jpFxywe2eTps8tVIMW21OQGIF7NIuF/FjEM
+	 kTXhYRE40acJHGILWF9t6GoWuIlX/Evyot3vm83X+0o3WhscK3MUruL7z97arNEpaFAh0
+	 glHGsADCqqhhk46zwtoSyk/iEzqCX2U/cM/6PMrfJqqWmQB2Lk/6RX8TnX8QrG4leOZZ5
+	 LcKdhuBsjWkkRN0BAGPWCYsAHMrJYOtxRDygRVCz5lCDYredbEYr6jta/VzVlv8DIkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796923913;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=B2+6DyQdtUINlRo8UgP/3Cj3CSB9vBcx1T+39N2eCkk=;
+	b=M2Slerl7/AGT3VADd6Za9W3kVowugrYoupYD1fGOYG5hJx6R1Fozl+DoYKswLuzLUihc
+	 sT2bcMW3Y95S+ICTVxUEuvC53xUBhSgZnhP30sPqk5ikw60aeTmF0IGlK975IEN6oEprc
+	 jT36jWpJmNcku7CNiqy3GPTF5QM/ESnqtNE2EeVrkg2yaHT5mGNJuKFDvBuKnOFq/8m1O
+	 Fdd/cRQmRhmwfpZKisRs/92hKd6FY6xr5aNRtq9hXFoslZZ09UV2QW34T09SsnpnJ8veD
+	 G9S2zKM7yIOvdGKiVziItm1t7AxgGvLcPrlTB1ib7CPbwIEB615AHNHDXXi4ouO9DGA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCB1606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDCB1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FoeWpbKQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 83A59C026DF;
-	Thu, 10 Dec 2026 17:31:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DA5AC60861;
-	Thu, 10 Dec 2026 17:31:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A70311ED1318;
-	Thu, 10 Dec 2026 18:31:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796923881; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=mnS1dIhhsZtEQYKW+q8QSu4MWe528s4E/lNKKscM91w=;
-	b=FoeWpbKQSSq+6uXDw+SGQT5UHuXpKQz7rC1SbCcI5ulTvlxHD4roolBQaNqCywFasPbPO+
-	ZdzaQ2hCgbWYgBCGf0w2w2J+DZU5XEH1uGaY3B5zwxXoYHTBT4rQgLY5ybEkmnQ7bMqwNx
-	lT1gOsYX/2P6CWBP9Lc9RJd//njHyYee+RZilnbh9WNNzuIkQJC+CHVILdaIYcNhPvTzIY
-	2I+f4bo8DJyZrIW2PBrWcYXvH1C20Y2UnJYLA8/WHUrshG9D+uibBW11rm4YQzUbJUGEcb
-	fJGdWR2uRhBCrYvRPj0spoHybzfFYiO8P8ApjPLjIIwgovDXZ9WFqS4U9n88zQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 11/21] phy: cadence-torrent: rework subnode parsing and lane
- validation
-Date: Thu, 10 Dec 2026 18:31:18 +0100
-Message-ID: <ih2vbs7IRUaBaE2l87SMVw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261713@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-11-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261713@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id C05BE1F0092B;
+	Thu, 10 Dec 2026 17:31:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796923913;
+	bh=B2+6DyQdtUINlRo8UgP/3Cj3CSB9vBcx1T+39N2eCkk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Zaqzs+ws7ecZMpVXLNNr+5XsB8ulHyyVnaqU5Anq0TnANXa0QpaMOjHkpFP0MidGd
+	 t3wC5R2/RjJf4sBbKKkfTSF0yDBbP97tYFtI7+yckMVrDO6u5cIMshNqYwdYCGoT3z
+	 E/nLSI8TkkzU5kP2BFdTmZ3gu14is8fznMRq1Fb3jUyAZb0aRchsy/3mG6mcuiOgnj
+	 /DQ1iezuG7t9IG0rbMN0P+EExV4lp88YtXiDw9iuExcMN+u9BOEriLQeZ36sTMdg3e
+	 lUVv3WbNbJlubmN2uMxYxyAzq5JzTDiKQJWnBLcUmgXgZtudyjUEnER5Lf9zTsvV4I
+	 DYDbW7oZ8CoZw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3E76E5221B;
+	Thu, 10 Dec 2026 17:31:52 +0000 (UTC)
+From: Etienne Tomiak via B4 Relay <devnull+etienne.tomiak.etk-conseil.fr@kernel.org>
+Date: Thu, 10 Dec 2026 17:31:52 +0000
+Subject: [PATCH] of: address: Quiet the error when crossing a #size-cells =
+ <0> bus
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,86 +83,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261210-of-address-size-cells-0-v1-1-286b5257db40@etk-conseil.fr>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTtJW42oVzEuoPMXxhAwHTRGw
+ t2tsvwW7y1kyAqjS7VQxktNp7HA7yqKfTN2YJViCi4cfXBnnhI3IhlmbPoBRwyDseM21P4kB0G
+ SPZX6kZH0/T9fb5vt2d4R59+O1vULGrUKhHsAAAA=
+X-Change-ID: 20261209-of-address-size-cells-0-b2718d4defd3
+To: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796923911; l=4809;
+ i=etienne.tomiak@etk-conseil.fr; s=20261209; h=from:subject:message-id;
+ bh=BlnMzw18P7zaa1ndk0a7aJoUKmiL78XDFH7KNXUCBa8=;
+ b=Iuy+ftHKhsWhXgNJAfV/8WdAHrZfzTHnKetCkZL/Nv22oOFeqUU+GNLQp55Fb64CVKgADngyZ
+ r8o4Rbf2gpyBfgnHIiX3AFRE2joxGH9fyh9XK9OxVEqz+MmF+UC6LOn
+X-Developer-Key: i=etienne.tomiak@etk-conseil.fr; a=ed25519;
+ pk=vYV2VVS7RQ0y0K/HmcwUJEhXKIHmz0OzsB1AAMifFmk=
+X-Endpoint-Received: by B4 Relay for etienne.tomiak@etk-conseil.fr/20261209
+ with auth_id=1812
+X-Original-From: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+Reply-To: etienne.tomiak@etk-conseil.fr
+Content-Transfer-Encoding: 7bit
 
-On Thursday, December 10, 2026 at 6:11=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: integer overflow in tp_set_used_lanes()
->   lane check
-> --
->=20
-> commit a24a9b1238e2c1abd7cd1bbefe12fac6023593e8
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rework subnode parsing and lane validation
->=20
-> This commit extracts per-subnode PHY setup into tp_add_phy_from_of_subnod=
-e(),
-> replaces the total lane count check with available and used lane bitmasks,
-> moves max_bit_rate into struct tp_link, and maps the DPTX register resour=
-ce
-> once when a DP link is present.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index a9cc6fef87c7d..05ebed86c5dbd 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -2544,6 +2540,173 @@ static int cdns_torrent_clk(struct tp_data *tp_=
-data)
-> >  	return ret;
-> >  }
-> > =20
-> > +static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 n=
-um_lanes)
-> > +{
-> > +	u8 mask_available_lanes;
-> > +	u8 mask_lanes;
-> > +
-> > +	if (((mlane + num_lanes) > MAX_NUM_LANES) || num_lanes =3D=3D 0)
-> > +		goto invalid_lanes;
-> > +
-> > +	mask_lanes =3D GENMASK_U8(mlane + num_lanes - 1, mlane);
-> > +	mask_available_lanes =3D tp_data->init_data->mask_available_lanes;
-> > +
-> > +	if ((mask_lanes & mask_available_lanes) !=3D mask_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	if (mask_lanes & tp_data->mask_used_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	tp_data->mask_used_lanes |=3D mask_lanes;
-> > +	return 0;
->=20
-> [Severity: Medium]
-> Can mlane + num_lanes overflow u32 and bypass the lane validation here?
->=20
-> tp_add_phy_from_of_subnode() passes the u32 devicetree properties reg and
-> cdns,num-lanes directly to tp_set_used_lanes().  With mlane =3D 2 and
-> num_lanes =3D 0xffffffff, mlane + num_lanes wraps to 1, GENMASK_U8(0, 2)
-> evaluates to 0, and both bitmask checks pass.
->=20
-> The truncated u8 values on struct tp_link (mlane =3D 2, num_lanes =3D 255)
-> then cause out-of-bounds indexing into the 4-element lane register arrays
-> such as tp_data->reg_tx_lane_cdb[] in tp_phy_init().
->=20
-> Checking mlane >=3D MAX_NUM_LANES || num_lanes =3D=3D 0 ||
-> num_lanes > MAX_NUM_LANES - mlane avoids the wrap-around.
+From: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
 
-The user really should not put that in the DTS, however since the fix
-it quite simple, this will be fix in v4
+Devices created by of_platform_populate() below a node that sits on a
+bus with #size-cells = <0> have "reg" values local to that node: the
+functions of an MFD on I2C, SPI or SPMI that describe register windows,
+or MTD partitions below a NAND chip select. of_device_alloc() (through
+of_address_count()) and of_device_make_bus_id() still try to translate
+them to CPU addresses. The translation fails as expected, but the walk
+up the tree reaches the #size-cells = <0> level and logs an error. For
+example, on the ASUS GT-AC5300 (bcm4908-asus-gt-ac5300.dts):
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+  OF: Bad cell count for /bus@ff800000/nand-controller@1800/nand@0/partitions
 
+This is printed twice for each device created from a
+"brcm,bcm4908-firmware" partition, and once more when the NVMEM layout
+device of partition@0 is named with of_device_make_bus_id(). Out of
+tree, the Apple iPad mini 2 prints it nine times at boot for the
+children of its Dialog D2089 PMIC, an I2C device.
+
+The DT is valid. As the comment above __of_translate_address() says,
+crossing a level with #size-cells = 0 means that the address cannot be
+translated. When the node itself sits on such a bus, this is already
+logged at debug level since commit d9c6866be8a1 ("of: kill off
+of_can_translate_address"). Only the check in the upward walk still
+uses pr_err().
+
+Use pr_debug() there too when the parent bus has a valid #address-cells
+and #size-cells = <0>. The translation still returns OF_BAD_ADDR, so
+device names and resources do not change. Other invalid cell counts are
+still reported as errors.
+
+Link: https://lore.kernel.org/all/f4d9a3e1-bb7f-353f-44e1-501fd7985b37@gmail.com/
+Signed-off-by: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+---
+The OrchardLinux maintainer suggested asking here first whether this
+should be quieted in address.c, or whether the creation of MFD child
+devices should skip the translation instead:
+https://github.com/OrchardLinux/orchard/issues/713
+
+This patch does the former. It extends what d9c6866be8a1 did for a node
+sitting directly on a #size-cells = <0> bus, and one change covers all
+callers: of_device_alloc(), of_device_make_bus_id() and the NVMEM layout
+devices. Skipping the translation would need a helper similar to the
+of_can_translate_address() removed by d9c6866be8a1, called from
+of_device_alloc() and of_device_make_bus_id(). I can send that version
+instead if you prefer it.
+
+Testing, on top of robh/for-next:
+- A local OF unittest case (not part of this patch) populates two
+  children of a node on a #size-cells = <0> bus, on QEMU arm64 virt.
+  Without this patch the boot log has 4 "OF: Bad cell count" errors,
+  with it none. The device names and resource counts are the same, and
+  the unittest results are the same.
+- drivers/of/ builds with W=1 for arm64 and x86_64 without new warnings.
+- The BCM4908 numbers above come from the code and the compiled DTB.
+  They are not tested on hardware.
+
+Tested on an Apple iPad mini 2, with the OrchardLinux kernel (7.3-rc1
+based, out of tree) plus this patch, booted from RAM:
+- The 9 "OF: Bad cell count for .../pmic@3c" errors are gone, and
+  the boot log has no other message at error level or above.
+- The same 11 platform devices are created below the PMIC, with the
+  same names and drivers. Lockdep reports nothing.
+- With dyndbg="file drivers/of/address.c +p", the 9 messages are
+  back at debug level, while translating the 4 child nodes. The
+  other debug messages with the same text come from the existing
+  pr_debug() for the PMIC node itself, which this patch does not
+  touch.
+
+The analysis, this patch and its changelog were prepared with the help
+of AI coding assistants: OpenAI Codex (gpt-6.2) for the first analysis,
+and Claude Code (claude-opus-5-5) for this patch, the test case and the
+changelog.
+---
+ drivers/of/address.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/of/address.c b/drivers/of/address.c
+index 499d37cea..4f3c1ce67 100644
+--- a/drivers/of/address.c
++++ b/drivers/of/address.c
+@@ -560,7 +560,14 @@ static u64 __of_translate_address(struct device_node *node,
+ 			return OF_BAD_ADDR;
+ 		pbus->count_cells(dev, &pna, &pns);
+ 		if (!OF_CHECK_COUNTS(pna, pns)) {
+-			pr_err("Bad cell count for %pOF\n", dev);
++			/*
++			 * #size-cells = <0> (I2C, SPI, ...) is valid, it just
++			 * means that the address is not translatable.
++			 */
++			if (OF_CHECK_ADDR_COUNT(pna) && !pns)
++				pr_debug("Bad cell count for %pOF\n", dev);
++			else
++				pr_err("Bad cell count for %pOF\n", dev);
+ 			return OF_BAD_ADDR;
+ 		}
+ 
+
+---
+base-commit: 630003ff92cf170953cbdfa40408eb9b5f24363c
+change-id: 20261209-of-address-size-cells-0-b2718d4defd3
+
+Best regards,
+--  
+Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
 
 
