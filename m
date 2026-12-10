@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908109;
-	b=3eTTfQa5mf6szmPSB7tCyYAue/UaqwuzFvNRqzVp3lBjvQLTeuHqWCTRqprn0JEk+rII
-	 Wv23mMvDEzCTMfgOXSAcYsC3oeeMjbHOYwBNVUhV7qOkax8D74BN17bpgivdaUfwn3YGf
-	 f1Zn0muXMfZh+7iFSOis/1ksQo6AU5InTpOsUFgxESoaCFhavf1uxcjOgqevbjHt1mecu
-	 Gbjpl7dyBCZol5mtr5JLHcIsUFi4hdJrzGr/o5mEOJ1mD7r57eYeYbybmxJYrQXumP9Vg
-	 weMgpbHIdaC9OGxt4GYxQ2trfHikEEfBnKKjZJ2UlHRloYCxRNx5ZzKKeZOkdBf9rzA==
+	t=1796908202;
+	b=Tnq+TfVOveexYyZcDJ+YWsgsYpw0tN3QRuyE7B2Eb/2wmBPUeJ8ewrj0SOaVTcD4vD8Y
+	 b1nPey2Gn3bIs1aninWXUxxKeP6ytrwJI/0aGO7fPpqYQdlXHcJJe3XKY126mippAnuT0
+	 WrYSlQDtQbcf0g87g8UEyVEkdlN8weoKTRWXXyUiPaWxPePEQIWxqawb7EOUr0kFQYXj4
+	 2DXOqQ636lvDvDw0jnBdXuDlliy6G9CJ4jTUscbKRG4bguGSb51gFs1ctpd8NvAtA9+qu
+	 PEAzI5ezpzpM7ZlcjHjALOPvhE7gyl7+PViuwvl4iJXlUpHB2t6aaxwVCSekFh8Ya9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908109;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XAVXvGOHtw9xu9Jul8Nr9m0peYvvFP+l9mMrGHspMZ8=;
-	b=JA+S4nDJFcl/48XWfRN5d2WTguBRcsJsDQBNCurVnTRcmIw/JbQVWpBC5CpUXRcXrz1P
-	 bXCWH4wNIuoe2YeT7wXzJa6oHAzTkIS8LhDwu77gxgh1KN8C1Ri1ZsZtOXNeY0jD59t9a
-	 DTKVhJcylMjVicRUbAQ6xXiEeVtybE+n10m/0/hgRWja0DMvvoNrL3whNP3CMwV8JY7Rw
-	 0piT7BeDiNq4YeqUVwYSZkOKkFIj2fmxRENm7vug990C8RGNoRA2eSKbE2FAq51GaYbOy
-	 9pwi4PakHAReWdtaVoY5ZtlhIXmWeFNIlDZbbnqSmrhljMkZtPwZk3S+OXM0wVg/2kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908202;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=2KK0rxIncvrl6++xR8ixFbJS+kZEG+B2Mz3WaV7KBzs=;
+	b=3d4HFIsW4R08qCDH3+nVPznf8ZZ5nNPpN/emO1LgmtMMz5Pguv3j3Amli2WwyAQMjWTz
+	 dCt+jsZyHEkwk9qHan+e/EoUBNfDaGkF4h9SaTxF8agOJWqxr3BTpRIXjKaXhf/qSD2Ip
+	 8FamKyJoVxDwXsr+ohDfvT3i8e+pG6Q0cAqfWiYM8hO3eE5oaMG8qQQH1bqZ9ata18oaP
+	 Za7kOOxBbmrcJHR5FPwuPt9Raprdj1nzD2QZh2W9KrK8MpeZGPrJBlZA0QZT6HQOrxgxv
+	 bqDMajRIV3lVTiQ3ESBU9wQes5DbWQf6Fyx7culWEJL0MOKiTUQGoIqqujJP02zorUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btsYX2DM;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PchTKqoe;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F323606A680
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F323606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDAB606A329;
+	Thu, 10 Dec 2026 13:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDAB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btsYX2DM
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso5843785e9.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:08:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796908107; x=1797512907; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XAVXvGOHtw9xu9Jul8Nr9m0peYvvFP+l9mMrGHspMZ8=;
-        b=btsYX2DMeYKWEoaEI7txG8RFzaZY4Yw8ZPLTJ0743ft1x+eC+mHkpkDsn6Oe+MZtve
-         0guybqdgbAKjrEfqVjf8skIcII+X6QPMHx6TZXRwvcEL2WjJ6HH+Z1+viqyEkd1NrOJS
-         r1+NLMXCcfTThFfXMkVYoBHURQ2o01/qENr8AShOGTxOFr0C0SBghnzsnfV7vF6YmtvP
-         Tj9BZFPC7ESJjo2fJRo2KMbRQnK/NwYncWHFZT01tZo239LRV8YtU7ZGO2rzAOCxyf89
-         pQOUQkNu4p1zjzEtOQJ1AY7LG0ce9wa+7phLh0XhGBOCgDEiAp7xaVr3aWv3N9+uHYsY
-         FG0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796908107; x=1797512907;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XAVXvGOHtw9xu9Jul8Nr9m0peYvvFP+l9mMrGHspMZ8=;
-        b=l7IjZZjyMAwN/eHXTu80L4GczgPXhalk/vddSMUA7+TYGBiGYW0Jo76VHUODDPAOvC
-         9gA64Fco3Gq80/2IzlnMSXgygD/wnfN5VcxL1WVArDr/qawSSZEmXzNfB4hMmKJ7v+s5
-         MXP9ImKaG0b+ilte4yS3uIbgiBzdckwNY5l4/+LlGLdhHQDgOMg95KSrzLBQ3gO18bJ0
-         IQONmMwtFluhJYlahOEHEMCPhgTlvlN5UTX3UrUEIMpmLxW3I/4SKz+0Hhsv+K7RsYdi
-         m+roJ0L9FXcmaybYGa4T9DJgcI7XADTBQ4ZLQQwj0IMH7uwr24mpJzZ+lFmG8M5ZmNcV
-         0jXg==
-X-Forwarded-Encrypted: i=1; AL+hErFBmtbwi9YL6VeyronuC1pmrsvJRS0Qh3g85X+J/5SholBWrIGOjcJ7vjU39K3rWNSMUq9ADSAH7EQS@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SCGguTsKepzZRnFa3PP2Eyq3N7WidoBNnVal1sMSS75SzUMOJ
-	ItX8lQ+j3FBx/+/lnAEuJLq/heLWnLHp7mMsPvMEGNXnuCVneT6+jnKt
-X-Gm-Gg: AZFdTZdP3fpCdQx3Rckq2GC2+kgwlWZgNfRfEmNtuFa22Al5PIuyOM169SYIu5W0f0w
-	3NQQnSPNAmvGUA5LUZ0UZB64QZVKvqlYY9403iB2sGvFJBVffT/sqlHeGmKSLQ792ah7vxu1vMC
-	JI7RM3332LWcbcXhrDyaL2nhuQWAtlmgPNEePzxtGsvjnQWwBhiu3SUPEfPR4F4dP/DU5H60Ma5
-	QkDKWU8C9yiCLHFDLD3PVOWXV1CZJ/IzhYpAevZ9OhDeirzwrbMftLPai5pFZuSJXoz4xWIPZmr
-	tclsKFfgqb3Gy5YCeP1NYVKnuVHOutohcuL2/MWxQt4GSSuPe3buUciPQ+3/4vSgDO7u2D0kZM5
-	n0uAK0ybU3sUdKV0bZKDw5nj0OYUQKdT2Y/7sdJSUHFymaw9H9FDi29LfCwdFKL2xoLpBWpvfEy
-	IgT1+atnjHOK6S1V68UJmLx0BV6XNDbf8vbctT1Aj/o5KTgPfgV+1ttHamR0Tak7IRR7Ntv436Z
-	thh9NulboIYQ8gPfkMeMWXKSNS56BAHqHLaPBjkarIQ4YPXDBLKOWR813hD12AT6jiA0LBkLTFJ
-	VnpVJ/8ICOEoF/byKbLZBaPOAPn+pCZ8HQUvLFEnt+s3xPBGhR8=
-X-Received: by 2002:a05:600c:524f:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bc0ed3522fmr117303865e9.17.1796908107258;
-        Thu, 10 Dec 2026 05:08:27 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm80900785e9.15.2026.12.10.05.08.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:08:26 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Weihong Guan <weihong.guan@gmail.com>,
-	Simon Glass <sjg@chromium.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 2/2] ARM: dts: rockchip: Add Luckfox Pico Mini A
-Date: Thu, 10 Dec 2026 14:08:21 +0100
-Message-ID: <20261210130821.2029783-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
-References: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PchTKqoe
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8wDxh008777;
+	Thu, 10 Dec 2026 13:09:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2KK0rxIncvrl6++xR8ixFbJS+kZEG+B2Mz3WaV7KBzs=; b=PchTKqoeC3zYjZLY
+	EWGxbsKcBKXP8tMH1ZitknEBc3LIO7bOQQwmnfd5BNuEvla2zoCBvqhVHsQOCmQ0
+	YmuNWjAON+cSFsV3XKiB5ZDKlGfWI6yw3IdP5k9aq2BDRWerXxzQTAvFJmMRUj3b
+	OErgoKdCwlfu18aX8fAIDud0PnlMEMpdL2X1sxDCFPm09OYU6un9i2bMvHs8kQCC
+	+IQhnMpwdKT16mmBLbRF2X+hs01MkA9+VmOO5cdeVQFeMIBojalbgYWB5kWP5wfI
+	BIArpu7pDeewqDz9ctj/RqPO1oWiBxi+m0PTsTI1FDucKFuOhzAIdvM9oq6popxM
+	4VRJeg==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg03pnp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 13:09:58 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAD9POU2270115;
+	Thu, 10 Dec 2026 13:09:55 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-kotarake-hyd.qualcomm.com [10.213.97.140])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BAD9sgf2270739
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 13:09:55 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 2389607)
+	id 5CAB6B6A; Thu, 10 Dec 2026 18:30:24 +0530 (+0530)
+Date: Thu, 10 Dec 2026 18:30:24 +0530
+From: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-pm@vger.kernel.org, raj.aryan@oss.qualcomm.com,
+        kamal.wadhwa@oss.qualcomm.com, jishnu.prakash@oss.qualcomm.com
+Subject: Re: [PATCH v2 1/3] dt-bindings: soc: qcom: pmic-glink: Document
+ battmgr-interfaces property
+Message-ID: <20261210130024.h5algsagmkg2y3ee@hu-kotarake-hyd.qualcomm.com>
+References: <20261201-add_dc_in_support-v2-0-ce0714828365@oss.qualcomm.com>
+ <20261201-add_dc_in_support-v2-1-ce0714828365@oss.qualcomm.com>
+ <179630774680.127483.13867571938163965143.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,79 +89,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179630774680.127483.13867571938163965143.b4-reply@b4>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: fxPQrrk3IVf1-2XHU9g9ArWQUexo4014
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfX2FsQqbnkK6ZQ
+ cd41rdF7QGrxWOqbdElr2TzFtHmJQLCHaacwksxKFYeJwg+neEG4J6tZlEj+4Q3FVCKYu504M9t
+ Z05Nr30aibKQPViOG67ztA+jE2nQsnCpc0Oe9QHKxrIbfrdxwbv3CMou0watfkM/04Nfs6Ka0au
+ IFyfAQFkErUvIr53KaITBUHhF6czQGMSUrt4sjKOrU23B+VjkMPY5XBzj6VNfUqYlsQQayqVyhS
+ za7yCCg5mijlMw1tw54aADHAHt2QVINwyCxazwk1As5q0fQ1Vpwm0Hgn4rf5IHZrM5lQP5+Pr6G
+ fuOWQ7YV/lOY0iNtv8YYzZAkks4CGtWaGWNC7tZXBKOsFR7Gj/o6kTtVN1aeOsG0LDQjEt+ftSd
+ ojmvWHbBgPlM7na3LCIM2iQnFXHgh7mUdrhPVuGHHf4aATuufcRRGXveN636JmATJNlB/ssb2a0
+ vL67gOS/dRxzMACvDPQ==
+X-Proofpoint-ORIG-GUID: fxPQrrk3IVf1-2XHU9g9ArWQUexo4014
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MiBTYWx0ZWRfX72L5y/NvHalT
+ ZF5x1DSL4/Di85YsyA+VCFwczfHvoAttYSQexDDtYbKA5DvmXuOdO23Y0mWc0Ub/N61r8aBG+bJ
+ x8Euhy3OC22ZEqrs2PUf0n1eqd+fPMY=
+X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1aa4a6 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=VwQbUJbxAAAA:8 a=ixFUZ2hSkxWs-K4vMREA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 clxscore=1011 impostorscore=0 adultscore=0
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100052
 
-The Luckfox Pico Mini A is the Pico Mini B without the SPI NAND: it
-boots from the microSD card.
+On Thu, Dec 03, 2026 at 03:22:26PM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-01 11:30 +0530, Rakesh Kota wrote:
+> > Document the "qcom,battmgr-interfaces" device tree property for the
+> > PMIC Glink battery manager node.
+> > 
+> > This optional string-list property names the power-supply interfaces
+> > (ac, battery, usb, wireless) that are actually implemented on a given
+> > board. The pmic-glink firmware is generic across qcs6490-rb3gen2-based
+> > targets and exposes all four interfaces regardless of what hardware is
+> 
+> I don't understand reference to the board name. The board - RB3Gen2 -
+> has FIXED hardware, thus interfaces are also FIXED.
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/rockchip/Makefile           |  1 +
- .../rockchip/rv1103-luckfox-pico-mini-a.dts   | 44 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
+You’re right - RB3Gen2 has a fixed set of power-supply interfaces in its hardware.
+The property does not make those interfaces configurable on RB3Gen2,
+it describes which interfaces are physically present. Customers using
+RB3Gen2 as a reference design can update this string list in their Device Tree
+if their own board design differs, so the driver only exposes the interfaces
+implemented on their hardware.
 
-diff --git a/arch/arm/boot/dts/rockchip/Makefile b/arch/arm/boot/dts/rockchip/Makefile
-index f1cd927e6a118..ed1b54425c9bf 100644
---- a/arch/arm/boot/dts/rockchip/Makefile
-+++ b/arch/arm/boot/dts/rockchip/Makefile
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- dtb-$(CONFIG_ARCH_ROCKCHIP) += \
-+	rv1103-luckfox-pico-mini-a.dtb \
- 	rv1103-luckfox-pico-mini-b.dtb \
- 	rv1103b-omega4-evb.dtb \
- 	rv1108-elgin-r1.dtb \
-diff --git a/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
-new file mode 100644
-index 0000000000000..74fd37804600b
---- /dev/null
-+++ b/arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
-@@ -0,0 +1,44 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2023 Luckfox Electronics Co., Ltd
-+ */
-+
-+/dts-v1/;
-+
-+#include "rv1103.dtsi"
-+
-+/ {
-+	model = "Luckfox Pico Mini A";
-+	compatible = "luckfox,pico-mini-a", "rockchip,rv1103";
-+
-+	aliases {
-+		mmc0 = &sdmmc;
-+		serial2 = &uart2;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial2:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x00000000 0x04000000>;
-+	};
-+};
-+
-+&sdmmc {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	disable-wp;
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart2m1_xfer>;
-+	status = "okay";
-+};
-+
-+&wdt {
-+	status = "okay";
-+};
--- 
-2.53.0
+> 
+> > actually present, so boards need a way to describe their own
+> > configuration. When the property is absent, all four interfaces are
+> > registered, preserving existing behaviour.
+> > 
+> > This replaces the narrower "qcom,batteryless" property: a board with
+> 
+> There is no such property, so how can it be replaced with this?
+> 
+You’re right—there is no existing qcom,batteryless. I’ll correct this in the next patch series.
 
+> > no battery and no wireless charging hardware, powered from a 12V DC
+> > adapter, can now list only "ac" instead of relying on a MAINS-vs-BATTERY
+> > boolean.
+> > 
+> > Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+> > ---
+> >  .../bindings/soc/qcom/qcom,pmic-glink.yaml          | 21 +++++++++++++++++++++
+> >  1 file changed, 21 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+> > index 8ca057c4e3e6..4204df0fa4fc 100644
+> > --- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+> > +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+> > @@ -80,6 +80,27 @@ properties:
+> >        - const: charge_limit_end
+> >        - const: charge_limit_delta
+> >  
+> > +  qcom,battmgr-interfaces:
+> > +    $ref: /schemas/types.yaml#/definitions/string-array
+> > +    minItems: 1
+> > +    maxItems: 4
+> > +    items:
+> > +      enum:
+> > +        - ac
+> > +        - battery
+> > +        - usb
+> > +        - wireless
+> 
+> Don't we need something generic? How other devices handle missing power
+> connectors?
+
+Thanks. I agree that a generic solution would be preferable if there is
+an existing binding for this use case.
+
+In this case, the driver registers the power-supply interfaces independently
+of whether the firmware reports the corresponding hardware as present.
+On RB3Gen2, Batt_ID is hard-wired to ground through a 10 kΩ resistor,
+so the firmware reports the battery interface and provides dummy battery values
+for the Debug_Board configuration. This differs from Hamoa and Glymur,
+where a debug-board DIP switch indicates the configuration.
+
+The proposed Device Tree property lets the board describe which interfaces
+the driver should register. This avoids exposing a battery supply—and creating
+its associated thermal zone—when no battery is present, while preserving
+the firmware’s behavior for the hardware.
+
+I’m not aware of a generic property that controls registration of these
+PMIC-GLINK power-supply interfaces. If there is an existing generic binding
+for this purpose, I’d be happy to use it; otherwise, would a property
+on the PMIC-GLINK node be acceptable ?
+
+regards
+Rakesh kota
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
