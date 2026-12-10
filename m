@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796936374;
-	b=ADFTolZ4ESQgkwWtieqm4/VcLblEvh5eno9nIf8Monr/RzVXBLP4rXKkP5XGrDvCaN2p
-	 JMnxfAST3VpyKoOhnPlRKBGdkewxWuQ55s9H/hheKQJH/KHx0w21OFjGmsR4vEMEjQtR0
-	 4E4djQjDKHozaKU39qNJhmy7qz182rNpvPvWtOrsgb7hndIgtYrAZBjQookbedDv0wvlz
-	 8NyQVSFA7oMm/zrrch39jyYrAwZQhXfULgjufcZqlKHytOkPzmS69vOrOqKvyOWXyikqC
-	 qcRHZ1ccrN7gmRXTlShI3Ht1PcSlxVLlZGZDwO+yJDMb9Hj7Ci6TgfsrNjiLMLH758w==
+	b=5IkGld6B5xvQwIqOilYsimniV90roqEWTy7CdsIc+quceLgzl1gClrQ4lAnepEUIm7mW
+	 2qfeGL9SL1ZNtwGyWggptcLVMagyXktoX8Soe+K2HvD7JGkcgHhoZj/nt7kYJCDZhJBgO
+	 vl85/QPcaKq6kxVD0wlqI2RHBhvkI+A5couVTYQCmLukKfBv9mV+ILHm3A5eAeFzjsSsZ
+	 bq4jw0R9FjABYhsylLlTagUBZeDjzkJzApCy8gSBRaMZXCYxAtrFVGBem55IakwwA9F4F
+	 /C9r5j1TbpuqgLj29/x+AlASbXacKws6Se2gH4cFKKZOk+Nn/WcfAtOdtMqQuNspjjQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796936374;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=d+HLGtFDGxzO1Oqx3+2XcTxos3yjDOC206d/3IazLu8=;
-	b=PFA3onzuV9BqG9v40D0Nt8IBhbPYpJJd2nUXyJ+fSAAKbAVOrzsV+VQ3wdOM4uCmBQFc
-	 1BS1E8hbcBMggeyFRhkNi9A1osLeikD2slYDgU31PutOwAw/H2nXXuiDIICpgWzmfq/GV
-	 PLM/vhaocCxUhQcUS6ayIj/t9oSswA/mkGiQwo/LL4WaAv+eKM/oSQfMHudfXyGqFZLdt
-	 3uzO8nAVswFNPNuDKF8FcxM7IW3cEdJfknOnWsgtpKYd9SIyeuAAkDSHsjOAF5qw6vvfH
-	 5HdmpUzUORSc/+DbD3prbPDHopjwnCr/SsGPyOsTw+YQ6AH5iGxsRDSRIv8lDf3L6ew==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=;
+	b=NE13nHs4O2jF7XjFPIxMYdgjj85jZY2AK1SLpalAa6O7loMVVhxyDLtk1gq9tO386gL5
+	 dimDObpJNL/BzmZf5JjBqhTJvtlLLPOX0NVAShsOfa7J/A9hEyaAZf7ff1xSfeFnjtPeg
+	 vK9ye4jTX5ahqxe0l0wBiiaXpWpEITuWytBDrjZv/fgrvfJEYRlM9wPWYgfdINUuIabbl
+	 1lhsFVgLxHsIMGwnllFjochyG3nXA69LEwXFW1xNbrsDbcMqbOLrnyTMdXChwI2jv2WPp
+	 bA71z1d0qJsBGDMnicc/kfgqkD8TOWNlFXpVv9JzbaTIuu03iuxFlSCA3OcOv7X9xAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erotmNY5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OO29oUm6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C46606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857B7606A33B
 	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:59:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erotmNY5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OO29oUm6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796936373;
-	b=JC/k6euBDhzk1jj2fRkePzy+PkZjOuGHyQsTFpofIxRP3DRjqSnCjG7W+s2AFtUuTSz9
-	 xnY8XUg+hQf6GXc7etLb00MxX3d9mVODcaWfYvp7utQ1NQVwUMACX/e0wW9KNwP85qeL0
-	 sA//vrMECVkMUZQz6mrlMjZNVJ/2lroTMrd04nQUETHYYTY4Jc0TQHFaBwcG92kVqWtwl
-	 FaEyZxEleeIQcLiN+L+xa6umjPn4B5hWQsSckT+oDUfVRxmMhz5jpPAAornsBxRiAwTl8
-	 n62RaqENrmM5S3cqmZne+HDro2L6Oke+BUxt5vJR3FrrTsNBmhzP7k4tw9L3aWYXrtg==
+	t=1796936374;
+	b=A4TI4w+Ljzcvgd+/hdRZq5yEHCY8Uz+LMGBCPwL15aafbv5GDJwXccMhQxLnmR1mIwJF
+	 p+4mRCMVSZ/nYt8r2j4mufvuGMSoM0WZd3cNH6jo8itWDU49tp/D3uirivpF3cAzvscg+
+	 bapb4V3gi/Z1kb/1s8L05fkHyjrRfDBzAk1tLl8U3tAMtXBY+IlMhtHSM4HTroOKDkiWq
+	 j2Vnv3ffu9s1miebdGxmimVux3gJXtSvAvU47M/yRkZHSRGEA5eXkboqUU9kUl01ri3hf
+	 UCyk4JC2+1CcFFndZhpEMyJ80sE4uZqKryTA1Jxc/8J42tDpZA8pzA/2I24TCz/Ik3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796936373;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=d+HLGtFDGxzO1Oqx3+2XcTxos3yjDOC206d/3IazLu8=;
-	b=tpQQo8bciCBQrCMmBC/AE+YfvJNqgjBwp7MhVJVHjRLhcqwK4A8s/W8Y8K1xJOi+ZsPP
-	 di0L5O+nqCYcOthd1uYL2KjEPHJOCEXbxqPuVUqAP5GktEEdO9L8rLrYaGGmY1+7YufxF
-	 a3c6F84ysQQYqgI9rLMn6DAnGv0+rxI3yn4dXM287+cjNaFyFWPo/uqCFgGBunH0QpbEX
-	 mMzhJASn294Z4o8rvPziUCTDYDCpUteECe9GmgiqHS5XQwM38swk1RuFjAI+MgMgKqoWQ
-	 BGX4K0s692TwZgYrYlQQhT0xs+0F6rzG+ckp53RjOrxexaT/C915Z+2lRjwy/z4nKsQ==
+	c=relaxed/relaxed; t=1796936374;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=;
+	b=v89NkPLbywE9x6RIhNCkYQANzWrMS4LZP5WgRdJF7GJ44YEzKffths4N4iUg3xaHKThm
+	 MzA+Rfe2T2DyaNPeJ825mmAPp82AhzY4o2ouPEaKC9HKvSuxrdOi8XNsi+44AI2zHgJIL
+	 qQKVPNp7e9VHD2rEHagmW0mMysU6OcK8oeA1aeBo4//5NLO199yl7nSDTmBRB3ruNOufv
+	 6gdYDyEAQcOP3TU53cGsdqbn9ixAiJxZZ2E+JqgiZm0ZeMuSTU7IhmE1REHC54WcORUbH
+	 RY1Jxg0gHXf3UIw4ty+PqVYYNPIZE0taEyyZ3dw9AzASBTmgK/84CZej+7xVyomWSxA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 55D401F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 86FBE1F00A10;
 	Thu, 10 Dec 2026 20:59:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936373;
-	bh=d+HLGtFDGxzO1Oqx3+2XcTxos3yjDOC206d/3IazLu8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=erotmNY5vKdFXeipS2lCjacwxJk1wy3nBR3oo/34af7ZwKxeP65kkHJM7C76wIdKX
-	 9nb7hFDtVi+Ah9eoLeGb+OGE4uHHbOfwZQ1xlOHT5eSuMblXjXL5+45LvCN7G6UEwp
-	 VjwC8Yaz7eIyVExb1A6dBy6+nvxRGnrgfa8QdOyWHGMnRLmQ9HnvFNFChcXYbS/Tyi
-	 aM3Xw7jUKrhOFYVrQXPrFRGZpIJgslnRecILa1cRPU+HOZYxD0yxfoxhx0naBD3lbK
-	 XXLnftVDZL0VS5vaXby+0FPUqNAHwIy8Ci5YIX3j2MtnsWHQ0qivAbEFvvz9++HUQI
-	 Q2mJN1w06ltFw==
+	s=k20260515; t=1796936374;
+	bh=KkTWJXO/bVcUZ/07o5Y6uokTv5umgdK/FnL86qQ3Eqs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OO29oUm63ZNQUvjV2j7ck/kzEAcpb+C68UOVZHePnhPjccNk2sZPqddHpENanSLQa
+	 OPljP00M1DH7Whovh+oNVRg/55/StdgU0CwNUNdHHKRydBfQP0RYllMUBE+4d2VAKb
+	 +YB9rKD0GR6e9LPQFxaWiDcC6WiduKNzwnNkY/2P2z0xx+csqv0wqKD5W+YlTMAWxI
+	 qRWdR4/bcxtpYYU88paS0+wyGW7zMsGpG6W8WIdteyFAfzw6DXNqLaESuADXHAUU2j
+	 w469zYnjtEjBlpTqGjW3YQIqmproPpIt/BxkfHnwQMiYilVlLSOEzTI3MX1UbwgluL
+	 TtT1IJF5UcPog==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D648E522E5;
-	Thu, 10 Dec 2026 20:59:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12A6152301;
+	Thu, 10 Dec 2026 20:59:33 +0000 (UTC)
 From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Subject: [PATCH v4 0/2] arm64: dts: rockchip: fix hdmi on
+Date: Thu, 10 Dec 2026 21:59:12 +0100
+Subject: [PATCH v4 1/2] arm64: dts: rockchip: fix hdmi ddc on
  rk3588-h96-max-v58
-Date: Thu, 10 Dec 2026 21:59:11 +0100
-Message-Id: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33N0W7CMAyF4VdBuV6QE5c15WrvgdDkJm7raaUs6
- QoT6rsvBU1Dk8blkezvv6jEUTip7eqiIk+SZDjkUTytlO/o0LKWkLeyYJ+NMRsdTroLveiPo66
- jhJZfaRzJd5rQVwVSQR5R5fdj5EbOV3q3v+30Wb+xHxdvuegkjUP8urYns9z9ZNz/mclo0IwlV
- BZqXzb40vYk72s/9GrJTPYXsmAeQDZDBOCRLYKr3F8I76HyAYQZAudCIFttAjf30DzP33sHD2h
- kAQAA
-X-Change-ID: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
+Message-Id: <20261210-dw-hdmi-qp-bridge_attach-v4-1-f68ba87b630a@gmail.com>
+References: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
+In-Reply-To: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
@@ -100,78 +95,51 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, 
  Joachim Eastwood <joachim.eastwood@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796936372; l=2520;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796936372; l=1159;
  i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=+71qUtbXhO96IA4YzqUZLdIQHXuzcZBzwXeHPZqxm38=;
- b=BKTxMw8yp++wC3LfaLFqehteakyFNipdvBpEPrHLD6Luc79A2oOF3zoczBZMhywhqoW0jryjO
- 20tjjxgjIiNBNRGKPUE3vnMW2N8uRX/vKXHOEznQUp8uBQsTYLn3Pyn
+ bh=YvXG9VBoxixQtQihnZoUjUoUule8GYdTq6/jzTaaYPE=;
+ b=Eym2gV41vT52BN/AYTO56rxTKXTt/GcsbPcLFRwqKsg6i4GkkBff9Cz7H4tZZU0NHLjSaIdP8
+ pC81OfwHFcqBWv5TsOQ+niX5A8Xrde0BG+0yUrCyiNcPALv8oiLLWjm
 X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
  pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
 X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
  with auth_id=846
 X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
 Reply-To: joachim.eastwood@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This patch series is an attempt to fix the broken HDMI out on the H96
-MAX V58 board. On this board the on-chip DDC controller doesn't manage
-to read the EDID with the default pinctrl settings on the scl pin. The
-root cause of this is not known.
+From: Joachim Eastwood <joachim.eastwood@gmail.com>
 
-It was noted in the original submission of H96 MAX V58 [1] that HDMI was
-untested but was assumed to be working. This is not the case.
+Fix HDMI EDID reading by removing Schmitt trigger input on DDC SCL pin.
+With Schmitt trigger removed reading EDID works fine on two tested TVs.
+Exactly why this is necessary for this board is not known. But there
+must be some kinda design flaw and/or signal integrity issue.
 
-Patch 1: Remove Schmitt trigger input on scl HDMI pins to make EDID read
-         work.
-Patch 2: Enable HDMI sound on the board.
-
-Tested on both an old Samsung TV and a more recent LG.
-
-Viktor Oreshkin: Could you please test the first patch on your side to
-                 confirm removing smt on scl works for you as well?
-
-Also note that there is no schematics for H96 MAX V58 so it's not
-possible to see where they screwed up the design. No other board in
-mainline require this type of workaround.
-
-Based on linux-rockchip v7.5-armsoc/dts64 branch.
-
-[1]: https://lore.kernel.org/all/20250108-rk3588-h96-max-v58-v2-0-522301b905d6@gmail.com/
-
+Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based on RK3588 SoC")
+Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
 Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
 ---
-Changes in v4:
-- Use label override on scl pin (Heiko and Sashiko)
-- Turns out that pull-up is not what makes the DDC bus work. Just
-  removing Schmitt trigger input makes it possible to read the EDID.
-  There is obviously something wrong with the signal integrity on the
-  DDC bus on this board.
-- Link to v3: https://patch.msgid.link/20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com
+ arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Changes in v3:
-- Drop DRM patches since its possible to use dw-hdmi-qp internal i2c.
-  Thanks to Viktor Oreshkin for figuring out this.
-- Add patch to enable pull-ups on scl/sda.
-- Link to v2: https://patch.msgid.link/20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+index e869f7ecf93ce..94fda3bbfbc69 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts
+@@ -229,6 +229,11 @@ hdmi0_out_con: endpoint {
+ 	};
+ };
+ 
++/* HDMI DDC bus fails on this board if Schmitt trigger is enabled on scl */
++&hdmim0_tx0_scl {
++	rockchip,pins = <4 RK_PB7 5 &pcfg_pull_none_drv_level_5>;
++};
++
+ &hdptxphy0 {
+ 	status = "okay";
+ };
 
-Changes in v2:
-- Select DRM_DISPLAY_CONNECTOR in Kconfig to prevent a possible eternal
-  probe defer (Sashiko).
-- Rebased on drm misc next
-- Link to v1: https://patch.msgid.link/20261118-dw-hdmi-qp-bridge_attach-v1-0-e370920bc7f3@gmail.com
-
----
-Joachim Eastwood (2):
-      arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
-      arm64: dts: rockchip: enable hdmi sound on rk3588-h96-max-v58
-
- arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
----
-base-commit: 3130811628a9e030116ea98c9802da48f3a0ba19
-change-id: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
-
-Best regards,
---  
-Joachim Eastwood <joachim.eastwood@gmail.com>
+-- 
+2.56.1
 
 
