@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908618;
-	b=cClo+MX/VEakIbXnACdAGMk1nxqtn4Akm23pbGeWgDUC8tfO+Z2UrxldrTZoIXZTVKnX
-	 TXLBUctphX4OCXwcKgnEmp+8t2bnvK8LAjrsipY8ZzcF6/9ZL21THNiufdutwhwI9gjqQ
-	 n6G3sdbDmZQB5dqCnuKZGnKZDsp6k0XU9wy31XZTGOO1cWxkcDWgU98txc97MAZs4bPD1
-	 A4RCcGOFUt9QtlzEu6O7t4JsrQ9Xnn4SiwRGik1ioE8SMjgdjIS54w/I5suXbEUuX9RuI
-	 W/BqvONcCwPytx4rW5FVmt4M8F0LliC7wQmcram4w4sG5Qmo6jE8un9AyYO5m+3ctUQ==
+	t=1796908656;
+	b=sQSkPcdw1j/Zt5E/QjoNZky1HUEoBIeee3lp3NNtUKMT18HhXZ0Zxozzl4IstJFU5Wk5
+	 DXnc+MKMhXcAmHB3MM29n0h0V/VtYUuV4m5kaZnTTBrwQ/PTXJSC3/q+rfK13lwv9aVHn
+	 jmhl/ictnTULIX6Ld2XlD/aMRqAupDA5URVqtYsv646RZWv+yufm8EfjZOO6zq7UxA6vw
+	 7/fGZK38TDmptTki7lOeFQEFHPaS8TFTRNwQCX8McLrDLGO3pm2AsFkNuroYFk2B57HMz
+	 KU/9jSCRl6cIT7XPez+S5aXGgYrA8F3Rp1HcU5EsUOStr981z+JmPBXxV67mS5xRV9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908618;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MGGtCIcwN29BqX9av7BVsgb+twmzDEs7909JQ7nmmpc=;
-	b=ipTmxu96bPG8/zyptiHRro3lmn1BPbTp5uC3ZYqGTePmCnlIrrrcsYQik9c0Zpwdjcrm
-	 P9bdJ4Gx7olJhd6vXTPvt8Yp/7X+HwMw98Xfpri58TzfniAiZe2wEDXZqyiwvURt/q3MH
-	 K7h+fVCbeu/GCvVl7aVjCgWaRtCBfB117MHYgMzNWXg9tFNoMzvQrCeYOEMgd+0+7u/lR
-	 VJEo51NNJAB0F4VSVeAGQ5rgqckTT2sZaD4F8UdxcDNTnQw64Q4gh2ety5ub8mO9AmE6k
-	 EEj52y/EawqIgz/kTpxKRe7+V79JK6lb2kUQHIxH4LUNE/NomNeXGi3rycz2+J3c0og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908656;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
+	b=erl5p3wCojzGonGPKIjDGh8Wv4jFLClJ05GuUaH9UIashvqOOytN5sBVhn3COtFWUJEy
+	 dt3/5F6rAbM8GJZo7dVZ6Z8Y2GUfUs7YEzYP3ENoXkwHrt2JFayqtz9Bh7bDDxXDec1iX
+	 emStwo6sWl3aHAgK1R3gb+TFMUEv2BQ0L3tsMBiP8FXK4EWNt2MM/guaYS7JKkb17znmu
+	 uEdchf5lmslhwiBHdvSdqyxR9r3NHmWl08ZrGWramVs2T9js+l2ldHNUWah6pFoSVgDEy
+	 +j0zsyN5ZsPFqSWdah0XAzOcvhY62WJpf8ZJjc5HOKLowzPESNel9bv4PBuox3b82Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Nfh2lgJx;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBD4606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBD4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A014B606A32D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Nfh2lgJx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=MGGtCIcwN29BqX9av7BVsgb+twmzDEs7909JQ7nmmpc=; t=1796908617; x=1798118217; 
-	b=Nfh2lgJx4MfLC2sxHXCfUICAeX4Drmqo9gtZSEFHQCPeIogSwojFkTC54KV5x8UbRE39ibYqu0M
-	2C0j04KPQ4U/GXd06FbJM54FGBrLZTs/jPe9dn44Zg61lu+F2iUTjbvsUwWoovZTBeAMGMpoxP34H
-	9XGSRSfhbirnUdkhBwyGzOFUixzr45WaAggtHAr92EWq4K9iVLu0nF37o7A4hakSYIwraoSkgg0Ui
-	h51439NbPt1qlth2aH7vuf+ULz+1yOfl7mhPKpu2l1Nj/rNTih6eCwgd7AmLpcvXii/878gps2rea
-	k6XpUoK5wvTVL/YVKnqBhbPv12Lrby9laXoA==;
-Date: Thu, 10 Dec 2026 14:16:51 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, imx@lists.linux.dev,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org
-Subject: Re: [PATCH v3 3/5] dt-bindings: timer: fsl,imxgpt: allow to use 32K
- clock input
-Message-ID: <20261210141651.0425ec7f@kemnade.info>
-In-Reply-To: <sashiko-outbox-259679@kernel.org>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
-	<20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
-	<sashiko-outbox-259679@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635341F00A17
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908656;
+	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OpPMH03ZArjmlJp1E0/F8sERpxDna6XFnRYRLPGeuk/TaBuTS4R5kx5meX4cim8Zu
+	 bEY7bkVKv0ikC2CAg7YDGndJcL5VCR9PmRBr+lk7DDrstDP6nFj1WV2S2iyqrq4+bm
+	 zyM+yRcRlqLccVc+plEt5nAOUQ06mX9xLqmS4lB0wyShSMStNa304pZv1nL+C9K/Kb
+	 woRgnWu9fVTthQOWFQlLClxE1V9p/+7mcOPrn4bSRm9AvPOFClGetoRHx9dFRDLmCa
+	 x+G88hs5kPpc0t36KCzl5K3GA0nnki30mAnq77OxijbGC2DSPs/4bVodrKuB2MEzZt
+	 9vUGFwk9TvQTQ==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so1381985e87.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:17:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErESHhMFNuGgjbIArwAqluKDS2skJOX/Kq0bvRJGoG0Ukb3RhPy25OndKxcrme/yU+ikT0INPmVqWsbi@vger.kernel.org
+X-Gm-Message-State: AB4q+uEO/IIhnAk1LoL860KpupaeNIH913uuYdImFYMYIWx43iG1un42
+	r2NodOQtXkCOTHah9gzn44FLl2WDzDZTESQRhru08rLjCG3Iw/qHo/aKQa8BZ+iRv2e6TI8QDwQ
+	bF4+2aiPMRSIIixcHufsSxPDYaHYeIW4=
+X-Received: by 2002:a05:6512:1103:b0:5c3:9bae:198e with SMTP id
+ 2adb3069b0e04-5c3b4c1a817mr1477627e87.29.1796908655178; Thu, 10 Dec 2026
+ 05:17:35 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,75 +59,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261119065249.2425224-1-praagarwal@nvidia.com>
+In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:17:22 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pgZUIf3eQxd_EnuKD64-RjlsD1ldGP9pWyukK7psewj2DktWgvGf0wYyQ
+Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
+To: Prateek Agarwal <praagarwal@nvidia.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>, 
+	Jon Hunter <jonathanh@nvidia.com>, Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 09 Dec 2026 21:01:14 +0000
-sashiko-bot@kernel.org wrote:
+Hi Prateek,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: timer: fsl,imxgpt: mutually exclusive per/32k
->   breaks DT ABI
-> --
-> 
-> commit 0f79b9b4644f56016fc1863eb440b09bfbd1bd8b
-> Author: Andreas Kemnade <andreas@kemnade.info>
-> 
-> dt-bindings: timer: fsl,imxgpt: allow to use 32K clock input
-> 
-> This commit updates the i.MX GPT binding so the second clock entry can be
-> named either "per" or "32k" instead of always being "per".
-> 
-> > diff --git a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > index 6d41fb1203793..df4e28c27f531 100644
-> > --- a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > +++ b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> > @@ -53,14 +53,16 @@ properties:
-> >      minItems: 2
-> >      items:
-> >        - description: SoC GPT ipg clock
-> > -      - description: SoC GPT per clock
-> > +      - description: SoC GPT per or 32k clock
-> >        - description: SoC GPT osc per clock
-> >  
-> >    clock-names:
-> >      minItems: 2
-> >      items:
-> >        - const: ipg
-> > -      - const: per
-> > +      - enum:
-> > +          - per
-> > +          - 32k
-> >        - const: osc_per
-> >  
-> >  required:  
-> 
-> [Severity: Medium]
-> Does replacing "const: per" with an enum of "per" or "32k" break DT ABI
-> backwards compatibility?
-> 
-> mxc_timer_init_dt() in drivers/clocksource/timer-imx-gpt.c looks up
-> "osc_per" and falls back strictly to "per", and _mxc_timer_init() aborts
-> timer initialization when that lookup fails.  Any DTB that omits "per" in
-> favor of "32k" will fail to initialize the GPT timer on existing kernels.
-> 
-> The peripheral clock and 32 kHz clock are also separate physical inputs
-> wired to the timer block simultaneously, so making them mutually exclusive
-> prevents describing both in DT and encodes clock-selection policy in the
-> binding.
+On Thu, Nov 19, 2026 at 7:53=E2=80=AFAM Prateek Agarwal <praagarwal@nvidia.=
+com> wrote:
 
-That is all a bit corner-case here. It is not describing the timer hardware.
-But it is a property of the hardware that such an usage makes sense.
+> This series adds pinctrl support for the three pin controllers (MAIN, UPH=
+Y
+> and AON) found on Tegra268. The pin, function and pin group data is
+> self-contained in the new driver.
+>
+> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
+> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it a=
+s
+> its default. It is kept as a separate patch because drivers/soc/tegra is
+> merged through the Tegra tree rather than the pinctrl tree.
+>
+> Patch 2 documents the three compatible strings and describes the pins and
+> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
+> Kconfig symbol.
+>
+> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
+> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
+> unknown symbol in that position as false, so the driver simply defaults t=
+o
+> off if patch 1 is not present. Patches 2 and 3 can therefore be applied t=
+o
+> the pinctrl tree independently of patch 1, and no temporary build break
+> occurs if the trees are merged in either order.
+>
+> There is no Tegra268 device tree in the tree yet. The device tree nodes f=
+or
+> these controllers will be posted together with the Tegra268 device tree
+> once that work is ready. If it is preferred that the bindings land
+> alongside their first consumer instead, patch 2 can be held back and
+> reposted with the device tree.
+>
+> Changes in v3:
 
-But what about doing the selection via kernel commandline. For doing it in
-userspace it must be done too early.
-That would also be an opt-in and do not need CPUIDLE_FLAG_OFF.
+The v3 patch set applied!
 
-Do we need to specify the 32khz clock here at all? It is always there, and the
-last one alive. Or do we need it here to have 32000 vs 32768 distinction?
-A lot of other devices just assume this clock is there without
-specifying it in devicetree.
+Sashiko have some moanings on the last patch. Look into this
+and if there is something to it, follow-up with additional patches.
 
-Regards,
-Andreas
+Yours,
+Linus Walleij
