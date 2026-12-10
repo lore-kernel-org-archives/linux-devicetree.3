@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925047;
-	b=dWMbygg3F5dLY8gvKjUNWniQDl6TiuUOOP9Vfjz54qm0wT95RiRQG9u1GUL4DOIDBT9o
-	 AMLYDEAcy5JfRDLnlYzsQsrNqqslNn4moWh3P7DAa9gn49T2NNOD0lWtZTYl4GxSAwTyQ
-	 6b/RuYGTHpKqIB3e6G1tzBR8T3cbXRHptvE96OmnM9lfFQ8yMmSpGMkAjy78UYDjmAUxb
-	 NxsIK1pK34ycudTBKg/6mxnCNbMOYSIMJZlnJU5jYeOiHcyTaV+QMcWYlIij+8ubuHWaf
-	 E+IPD7v71toGKb43jxPoRhZBL15wtjq10CM72HzqPZogMICZZ+8uu1fiagWPpNKUkpA==
+	t=1796925049;
+	b=eN25thJshgJXeJbbA6fEOIM2JhNOfr6/AWHItiU5nC57KcOdmiDg3HYBP9DjboBGsWzK
+	 eHUc16RFa5YjY48GryhnQePgnoj3FrldzCQicnVICzx5YdAyiybKf/Dtew2Qf8CBqnWBH
+	 LZApThHf3e6BIgeeoYGshvIFlD1Z8TWdjlI8dU10H3l1lZYklhYQ89d/ZI4KnsneVRjBL
+	 esV1jpcEOdsPHzsKQSccXFnbs3DmmhM1B31Mfbnkl8TTkTK0uSPB7Aq4h2m0BPn+2UfZi
+	 kJH8+LWkqfICjSvtmA/XfWIHHLFlo0lqbQ3xFVdYWk9TI6a4gFYoxCy3q0U6MVjz1YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l4SWdB9vPHv/+nH+JR7oJB+2IeqWCg7OW1hMQS+GXTg=;
-	b=5djQmqcj94kyxfZXfeXKernkkuDO39vxSHkX+Z8r6ymuY+rpqz2UDjPUtl2HaeGNtMjn
-	 bU8zyVeRK0JloypFGGDNwGZq3M12HGUzEKytlTO1nnw32ZgvkC947uPqlMK0g1lPmdoY1
-	 UVVO+vQZTOHtGcREvGoVKEe85z98J+YUaftoU2KXzTdM1UTEIoY5AMuM78xjvfA70R50P
-	 MWchN/k7SmnrEbEdE3YAD+lO3QPAx326tf+ObE4BnRQ/uX6Yg7sMsYnQZ2MBpAFv1EzfH
-	 NIHt/sfSx658AAS0erlGg80FfaZ4cTy85cR02vLfnwUF8pB5nyXeIax5N87U9XdWpNg==
+	bh=uhTbZK9VR+9lJyJedix6iZgyw+ipjxoEXQiIwTZ+IeQ=;
+	b=XLsuB+NOvsmeXeaD4wF90cbjqH/KO/HTFT7NibUK+d22iVoP0i35V9y+btlJl3RyPdnN
+	 SFvHSpICsLSTEIKPCIgITfd+bGXbRGN+jPxQanTSJMPkq+eDZUftU7lYJTtTO7sodsSob
+	 PtiWnH8togyCDpfprXw/X6MOWwikxE2cvYnIAgQ1B2LIxsueex4E5AnDivlxw1QZRqRHo
+	 wcCsZepf6SQ8ovh/LUTFovDJF+Z6Yg4EVHaX8oPHWMPhehoxxHiaTNY3aroeAqkKG5DRd
+	 y8mMEHSXQZt4ZzwLRKfyYubALAgSUjiLjD0Z3xQf6jxtSMlVvbkIj1NPL155b+jV58w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2noVGqY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keu1rozq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B72606A327
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C27606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2noVGqY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C702D1F00A04;
-	Thu, 10 Dec 2026 17:50:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keu1rozq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C58A1F00A06;
+	Thu, 10 Dec 2026 17:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925047;
-	bh=l4SWdB9vPHv/+nH+JR7oJB+2IeqWCg7OW1hMQS+GXTg=;
+	s=k20260515; t=1796925048;
+	bh=uhTbZK9VR+9lJyJedix6iZgyw+ipjxoEXQiIwTZ+IeQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c2noVGqYpZbErfuKCiw7nIPGEXi7Zruieh3R1/4A6ibavtSFDKwhbyJSrYTPie6LU
-	 bFfnEcdv3IRwsEU98aaehAbd6c9iuAbH4xgLdkTPFUr5U99EOmDonIFiKP+hB6MNmk
-	 8VcTP0D1CZQPH0tVOHGveSgh/BROqny+elXxdbUji0N68k95X0diZL/4jmd4kpiIK9
-	 wT26zULsXWTKhJOMMFJozr9AGIUwaIa5n97dNuinQZYbvvJ4WorkOU6loSdk0AvWmg
-	 EPLE4tUAZ5R14wiukZ9RRHWA8nImx2HVHqpCU5Mf5bW+UnSwAF9L8JRybXpKhghpCg
-	 e7ES5P2InG6XA==
-Message-ID: <sashiko-outbox-261782@kernel.org>
+	b=keu1rozqo9zlekjzOvpH0ZX8riM4jzSN7r/7noPntCU+pPwLEqq9WlaX1WjwpqEZe
+	 HeNXEXfhBG1T12SCvzfYUTFXWjAAde5VfxChyGYMSOMbZLvE/yKBg3vjFUuwcYDc8x
+	 xA+8XtpVjWmt2O7D2iMXprujNMJmxgS+MLG+zpRjyOzokfAibfSMb2DlBqPAK7IW+T
+	 7tkmLBjJXqnSJiQnZE9RPbA82O6zto9mhjOR8J3/p7swAIemZQv2UyG8ZMeaT7EUyo
+	 JhtpaaI3Veu61vSW429pjVQWOJCavv4EYOE1Xcc+JcqsfATfPWilxSWTfuUHqQLq6K
+	 RBLzp0sTZnkBA==
+Message-ID: <sashiko-outbox-261783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 2/3] net: pcs: rzn1-miic: Add resets to rzn1
- info structure
+Subject: Re: [PATCH net-next v2 3/3] ARM: dts: renesas: r9a06g032: Add
+ resets to mii converter
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyle Hendry" <khendry@reliablecontrols.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+In-Reply-To: <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
 References: <20261209-miic-reset-consumer-v2-0-6fb77b895200@reliablecontrols.com>
- <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+ <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,60 +61,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:50:46 +0000
+Date: Thu, 10 Dec 2026 17:50:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
 - [Medium] net: pcs: rzn1-miic: miic_reset_control_init() swallows reset
-  lookup errors
+  get errors
+- [Low] dt-bindings: net: pcs: unconstrained per-compatible reset-names
+  in rzn1-miic
 --
 
-commit 7b76cb2ab3071a06d06855cf83325551ff3276f5
+commit 8d37d73ae948de22057cf6177746eef6f205e200
 Author: Kyle Hendry <khendry@reliablecontrols.com>
 
-net: pcs: rzn1-miic: Add resets to rzn1 info structure
+ARM: dts: renesas: r9a06g032: Add resets to mii converter
 
-This commit adds reset IDs to the RZ/N1 MIIC SoC data and introduces a
-reset_required flag so miic_reset_control_init() can succeed when resets
-are absent from the device tree on RZ/N1.
+This commit adds the timestamp selector and converter reset references
+for the MII converter node on r9a06g032.
 
-> diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1-m=
-iic.c
-> index 682a73cf5a87d..af9c6f2a48d84 100644
-> --- a/drivers/net/pcs/pcs-rzn1-miic.c
-> +++ b/drivers/net/pcs/pcs-rzn1-miic.c
-
-[ ... ]
-
-> @@ -766,9 +773,12 @@ static int miic_reset_control_init(struct miic *miic)
-> =20
->  	ret =3D devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
->  						    miic->rsts);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret,
-> -				     "failed to get bulk reset lines\n");
-> +	if (ret) {
-> +		if (of_data->reset_required)
-> +			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
-> +		else
-> +			return 0;
-> +	}
+> diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts=
+/renesas/r9a06g032.dtsi
+> index 9f12697e6c700..6457d232a05cf 100644
+> --- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
+> +++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
+> @@ -463,6 +463,9 @@ eth_miic: eth-miic@44030000 {
+>  				 <&sysctrl R9A06G032_CLK_RMII_REF>,
+>  				 <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
+>  			clock-names =3D "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
+> +			resets =3D <&sysctrl R9A06G032_RST_TS>,
+> +				 <&sysctrl R9A06G032_RST_MIIC>;
 
 [Severity: Medium]
-Does returning 0 here swallow real reset lookup errors on RZ/N1, such as
--EPROBE_DEFER?
+Can adding these resets expose silent error swallowing in
+miic_reset_control_init()?
 
-When DT resets are present but the reset controller has not registered yet,
-devm_reset_control_bulk_get_exclusive() returns -EPROBE_DEFER.  Returning 0
-skips reset_control_bulk_deassert() and lets miic_probe() proceed into
-miic_init_hw() while the MIIC hardware may still be held in reset.
+In commit "net: pcs: rzn1-miic: Add resets to rzn1 info structure",
+rzn1_miic_of_data sets reset_required to false, and
+miic_reset_control_init() ignores any error from the non-optional bulk
+getter:
+
+drivers/net/pcs/pcs-rzn1-miic.c:miic_reset_control_init() {
+	...
+	ret =3D devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
+						    miic->rsts);
+	if (ret) {
+		if (of_data->reset_required)
+			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
+		else
+			return 0;
+	}
+	...
+}
+
+If devm_reset_controller_register() fails in r9a06g032_clocks_probe()
+(which still registers the genpd domain), this swallows -EPROBE_DEFER,
+skips reset_control_bulk_deassert(), and lets miic_probe() initialize
+the PCS with R9A06G032_RST_TS and R9A06G032_RST_MIIC still asserted.
 
 Using devm_reset_control_bulk_get_optional_exclusive() when
-of_data->reset_required is false and always propagating non-zero errors via
-dev_err_probe() would handle absent DT resets while preserving probe deferr=
-al
-and other failures.
+!of_data->reset_required and returning dev_err_probe() on any non-zero
+error would preserve compatibility with older DTBs without resets while
+propagating real acquisition errors.
+
+> +			reset-names =3D "tsrst", "crst";
+
+[Severity: Low]
+Should renesas,rzn1-miic.yaml constrain reset-names per compatible?
+
+Commit "dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1 resets"
+changed the first reset-names item in
+Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml to
+enum: [rst, tsrst] without restricting it in the allOf then/else branches.
+
+Because rzn1_reset_ids expects "tsrst" while rzt2h_reset_ids expects
+"rst", dtbs_check would not reject "rst" on RZ/N1 (skipping reset
+deassertion) or "tsrst" on RZ/T2H and RZ/N2H (failing probe with -ENOENT).
+
+Constraining the first reset-names item to const: tsrst in the
+renesas,rzn1-miic branch and const: rst in the else branch would enforce
+the per-SoC names.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-miic-reset=
--consumer-v2-0-6fb77b895200@reliablecontrols.com?part=3D2
+-consumer-v2-0-6fb77b895200@reliablecontrols.com?part=3D3
