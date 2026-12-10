@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882924;
-	b=Od4y3M2iEz6xEEaLQxS90A7Yc5MuIRqwgBB8dtLng/1zfU15i5MO/iA3tAy7wrS2gMF7
-	 nx/ioTaosdvnoqNCEuNVFQkN31zXlzQN4nV8T+i8oQJCpKL/BEg/Ib3n8C3UBHgaLJ5sp
-	 ok0z0i/SB3oQl3TTCCRlT4c9ShEmIV/Z0/KleJ7zD8MYo2nEvamQ8k0UccUIOr4mGHyOw
-	 yULY8xeBG4HRgvJK/PZQiNR+HNI+2CFq4KIWZkonLzopQcCfiwoYoTBAnFDpeFD5avrEE
-	 D6Ni8rWP8Bh+5imKEGJF88wbFc0xs0RLJQsv5/eNVAEarmXPnSpgQaUbmz7IrbhUU3g==
+	t=1796883275;
+	b=eQTduVmNMS+r2dTWt+lmg9tx9pwQTzonVrCyz308NxZYNblkCnDr7RBhRfuwzEDvI7Or
+	 zhdQO2bUd7HfnZMT3GringlJXhGyzqnq4CBy1p/AxBFaAxf3vMSzsDIbiRkMMFsTRihu5
+	 Y2e6EUvLvajzxE+wddTJPYKo/l2TDPXpe3tG+cSXh6egix9Vvrq5qStkf7Zkq7LXtsygv
+	 B/q2tYZZ8QpxcNbV3HRRXF3gttR7as7xJczNZeRyNys3NZFsumV1UZzJsy6CM9aFwt8Bq
+	 R260txCydJ8KehFz+jTybSej3jacbdu//wPFsn39wltosXBDu1pu+W0sv40H1q0nZmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882924;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=t5zi/tKCBBUGx5nc6KrBYSDZ4D87yMMjypiccTNjEhs=;
-	b=VT/b4+HVg2TAT+KtnAmmPC1PlOm6b9aJfsUAhBfpFg+4OcufUok3ZM2PBRQ8WnAGfHtT
-	 nBx3a8Q05HJeU2ULubam+JrSgv0YvaBfmNz34jKUaHO0PHcj3WizifYlKikd9Qno+R99y
-	 YqMPIulah+MePokPFw8xBgFk9hcYF8cccFXo4Bo8uTFpwNc9n/71poN50GQgx2O7to4Va
-	 BUYKHRJ2KeZ0fcTfm1XK0RSRjd/j42ECrO5g5UPQi9SqUeLEgIyqJVRI4Ukx/Qfj8Yrek
-	 nssF6tB1INGHWcpyP1F3RE8PRPZ8SN7tKt9zfLWXM7FemT4SCJBJJbqgUQLemPFYemA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883275;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=/zcvGK695iCBNURTRP9X3qsQdizshmC8WKGCGN4Z9pE=;
+	b=D69MVes7pVfuVRF+ayJ62zrhYTJyJwSbUg+0Aw8WfdYDg8HCx0z+6AkHneWR0fxNdbMY
+	 7WTiToKyIlqV7ikDsvBfjl9hm04ygnaGY+q4T0MskgZlCM5dCCrvQZLFgtumXzzZmxJDW
+	 /m4CuztJFovYU9GaL4ZevTgJFG+WatB/dBItpWxCrdBPUw4d7q92fyOyGL8UwRN0ZyvoQ
+	 vRxTUO8pkOAoCkE0BnNmBrmnG9AoaYcvldiII+3TWh2Hp5vgtF0gARYnKfTLAvYmlcoqG
+	 ufRJasD0/sAFertv4TC4Jl89MDFBCJvENwXeXYCpCjTBUtm5vFj2GIyo5Cg+8kwqykw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN7c5OFl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=norik.com;
+	spf=pass smtp.mailfrom=norik.com;
+	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=lnbh96Vt;
+	arc=none smtp.remote-ip=46.19.12.180
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB37606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF70606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF70606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN7c5OFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F24C1F00936;
-	Thu, 10 Dec 2026 06:08:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796882923;
-	bh=t5zi/tKCBBUGx5nc6KrBYSDZ4D87yMMjypiccTNjEhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LN7c5OFlwwBj+29Smk9/IBQFCLaHftT9rfoF2kci573wb0kDQpQ+bFfijNcP4Q2tu
-	 20ZcapvOTwQ32DddY6ko0jBdkFtTUSgYzO6nuLrn/ai22Mkuhyo2QHdmD1dKweWmrJ
-	 Kou4DKhRIwWp4CFE3110Sg7HMcTq+pKwDHIur+oNGBDsz9S1kN8MZj7xwWVNuxLn3X
-	 T9YQN56j9anv7jkp5TScIiXYeGj2mgxGAecD2BmHjtW+pFVfBufBVN3wTLgDuiRNSs
-	 k3rF5M7RYl9+trhLXIekrdNs6muc5QO3I8K2yk05oJFVmjDSTcW27HvYuFVrMxKpvj
-	 NtZvL/GSd501w==
-Message-ID: <sashiko-outbox-260298@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] arm64: dts: amlogic: c3: Add tempsensor
- controller node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-c3-thermal-v4-2-ed58dd074bd0@amlogic.com>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-2-ed58dd074bd0@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=lnbh96Vt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=/zcvGK695iCBNURTRP9X3qsQdizshmC8WKGCGN4Z9pE=; b=lnbh96VtrF8s+wJnxVEt+7KW0R
+	kYUcI0Zq7O+8Ux0/WFUQaCa68jCaSsh4hHkDr6Vpl37N9YSjPNU/VnGI8YuWdnYHYX+Q2NBhsJAtW
+	Dxq4XicIc9zWlVJogjaSWHz5cLcqdJBzvH6Z48v9jcErAqzsu3iRu6Xp07bn3OafiAi3xBHOOT3Mx
+	Gmdole8BbGsJxrv2EWSLcKFmD1d8+h9ONZxynizkhez1AX5WBf2xH646kOi1dDnUPXBBlic1wkOX7
+	5ezQVZZZ8s0LdbaC08FJXWrypltJnaf/h6rGBf+FJCbuMRONpc8EFkxYF5+WXp/GlNjKY8CIYBvU5
+	7sCbMAEg==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:58066 helo=[192.168.69.52])
+	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <andrej.picej@norik.com>)
+	id 1xbXQB-00000001VUW-1GxP;
+	Thu, 10 Dec 2026 07:14:27 +0100
+Message-ID: <28038d3a-630f-4ac9-8d8f-6457ea752e67@norik.com>
+Date: Thu, 10 Dec 2026 07:14:26 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,59 +64,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:08:42 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN
+ powered in suspend
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
+ conor+dt@kernel.org, Frank.Li@kernel.org
+References: <20261208123514.1960035-1-andrej.picej@norik.com>
+ <sashiko-outbox-256539@kernel.org>
+Content-Language: en-US
+From: Andrej Picej <andrej.picej@norik.com>
+In-Reply-To: <sashiko-outbox-256539@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
+X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: amlogic: c3: thermal sensor lacks thermal-zones and
-  phandle label
---
+On 8. 12. 26 13:54, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] arm64: dts: imx8mm-phyboard-polis: reg_nvcc_sd1 omits suspend
+>    voltage
+> - [Low] arm64: dts: imx8mm-phyboard-polis-rdk: missing Fixes trailer for
+>    bug fix
+> --
+> 
+> commit ad64602efc476aed4819fd2ff1d78d4725fb506d
+> Author: Andrej Picej <andrej.picej@norik.com>
+> 
+>> arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
+>>
+>> Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
+>> suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
+>> mmc_sdio_suspend() warns and the card stops responding (-110).
+>>
+>> Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
+>> NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on in suspend.
+>>
+>> Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+> 
+> [Severity: Low]
+> This fixes a suspend/resume bug on usdhc1.  Should it include:
+> 
+>    Fixes: ae6847f26ac9 ("arm64: dts: freescale: Add phyBOARD-Polis-i.MX8MM support")
 
-commit 18b89a15491a466dbc970deba40b94d4756b4e64
-Author: Xianwei Zhao <xianwei.zhao@amlogic.com>
+I don't think so, the DT was fine when ae6847f26ac9 was added. The 
+problem appeared with brcmfmac commit 8c3170628a9c, so a Fixes tag 
+pointing to the board introduction would be misleading.
 
-arm64: dts: amlogic: c3: Add tempsensor controller node
+> 
+>> diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+>> index 6043e7d163069..c010585862a72 100644
+>> --- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+>> +++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
+>> @@ -218,6 +218,13 @@ &pcie_phy {
+>>   	status = "okay";
+>>   };
+>>   
+>> +&reg_nvcc_sd1 {
+>> +	regulator-state-mem {
+>> +		/delete-property/ regulator-off-in-suspend;
+>> +		regulator-on-in-suspend;
+>> +	};
+>> +};
+> 
+> [Severity: Medium]
+> Does this leave LDO1_STBY_VOLT on the PF8121A PMIC unprogrammed?
+> 
+> reg_nvcc_sd1 is ldo1 on the PF8121A, which uses a separate LDO_STBY_VOLT
+> register for its standby voltage.  Without regulator-suspend-min-microvolt,
+> of_get_regulation_constraints() leaves suspend_state->uV at 0, so
+> __suspend_set_state() skips pf8x00_set_suspend_voltage().
+> 
+> If the PMIC OTP or bootloader default in LDO1_STBY_VOLT is not 3.3V,
+> NVCC_SD1 will switch to the wrong voltage in suspend while the WLAN card
+> stays powered at 3.3V, risking an I/O voltage mismatch on the usdhc1 pins
+> or dropping WL_REG_ON.
+> 
+> Adding regulator-suspend-min-microvolt = <3300000> and
+> regulator-suspend-max-microvolt = <3300000>, matching the other regulators
+> kept on in suspend in imx8mm-phycore-som.dtsi, would ensure LDO1_STBY_VOLT
+> is programmed to 3.3V.
+> 
 
-This commit adds the CPU temperature sensor node to the Amlogic C3 SoC
-device tree using the amlogic,t7-thermal fallback compatible.
+On this board the OTP default of LDO1_STBY_VOLT is already 3.3 V (0x0b), 
+so NVCC_SD1 stays at 3.3 V in standby. But I agree, the DT should still 
+describe this. I'll send a v3 which adds 
+regulator-suspend-min/max-microvolt = <3300000>.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boo=
-t/dts/amlogic/amlogic-c3.dtsi
-> index 4e6757a57fb9a..7535c7dd4aa90 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-> @@ -757,6 +757,19 @@ clkc_pll: clock-controller@8000 {
->  					      "fix";
->  			};
-> =20
-> +			temperature-sensor@20000 {
-> +				compatible =3D "amlogic,c3-cpu-thermal",
-> +					     "amlogic,t7-thermal";
-> +				reg =3D <0x0 0x20000 0x0 0x50>;
-> +				interrupts =3D <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-> +				clocks =3D <&clkc_periphs CLKID_SYS_TS_PLL>, <&clkc_periphs CLKID_TS=
->;
-> +				clock-names =3D "bus", "core";
-> +				assigned-clocks =3D <&clkc_periphs CLKID_TS>;
-> +				assigned-clock-rates =3D <500000>;
-> +				amlogic,secure-monitor =3D <&sm 1>;
-> +				#thermal-sensor-cells =3D <0>;
-> +			};
-
-[Severity: High]
-Will amlogic_thermal_probe() always fail with -ENODEV for
-temperature-sensor@20000?
-
-The node is enabled by default, but neither amlogic-c3.dtsi nor the C3
-board device trees define a thermal-zones node.  amlogic_thermal_probe()
-calls devm_thermal_of_zone_register() -> of_thermal_zone_find(), which
-returns -ENODEV and aborts probe before enabling the sensor.
-
-The node also has no phandle label, preventing amlogic-c3.dtsi or board
-device trees from referencing it via thermal-sensors.  Adding a phandle
-label and a thermal-zones node (or disabling the node until boards define
-one) would allow the sensor to probe cleanly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-c3-thermal=
--v4-0-ed58dd074bd0@amlogic.com?part=3D2
+Best regards,
+Andrej
