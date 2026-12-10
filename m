@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918083;
-	b=K3drj33MK4T0ExOJxcXoFH2FLoCpRPYHPkfQutVYwNqmvgBaTtNBBNzxkowjZUDar+/t
-	 na9rZcgYiYQxgZTDVrb+Gfy2qqb5ZLG+3UR4Q43JyQvEDdeMifh4S6FmMQrDtkxymq5eo
-	 N6rArorLwkq+ZI1pb8TwEqCMYy5LMq0sr1+8Bz0yMWsmOqUMOvQ5wSSgBgj9y5UCJNcKb
-	 1IGQ1/Z9CF0Uz+ufT5jOH1WJP0Ot8t+5m08H7/mIwRG+cDkd3wYyWAkCcM2cWsTkmulMq
-	 4lXub8YnHNpc6lF/h+y3hbfK9Fp8fjyOFiT7hRI37bLxn4Nh4WnVjCEZyyryo0u0pVQ==
+	b=XBj1vdx5KdMuTNV2heKB+NmH1FrRn2ovv6Qdfkwt5n207GQ/OWth3wftYZg6KcyMIGuO
+	 eARYxpDJKPZlclAtOaW69a3tF/XmjG8a3ROlxhhY0nmWuKInLBC3d1SO3TT8RYw1lks9X
+	 1ZBApdpC6hiQSlUFgbeE+cc63QQATpeXrFDY+6wjlUyaMg5oKwCKA+WG0ccfu+jtzOTLl
+	 LRiMKzLfYSBU47AEJ2PI61FUVFvyP2leKJd0AkAG0JqrX/1vaiHVzIZVwcp5Pg2cUrnRP
+	 xg559AILKpJ/cQCizUm4pJWjSArNlwNrkAiIDDLuNDzlIilK7dQ/pUxzCvqmxhxECiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918083;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HubLJrx73y+NnpE4ZAyPmu4X2dsX588cxIgF9mcgZ34=;
-	b=3aFAdJcb7h1+ESik7Q/RGXCbpuoNCWdK2KPGlqjNG4BQXdUWP/GXtydE1Hzpn9xOBrKQ
-	 NyTJZHc5UxIA4ZqUqbkyVEB4Kg5x3/mE6NdngYInkZ0qE+Irl8Hd/PhZU+t0kuDHVck1m
-	 +9mxZsdwxN009I4WfB901PDLRHq0x9x9uD8oWqeGFB50iJJGhFPy6N5wmjiXD79r0XEb7
-	 +ukbxBeo0NkVd2M7KcbisSUf/V3wQqvFByBC38ov3/ZDLrg3q1J5cYarq7GhI1+KqzaF6
-	 SftqMCyb/Ee8eVccDTYW9Fprw81w4UQIXgA7fRTRfvt03SdJb4dQN1Oui7d/ilStBkQ==
+	bh=FyANXRyh4j6ycClyhUfbR95aVqrkggl5XLd19obG7nI=;
+	b=tuuJmSDsaZiZghhtVvz9i0Mz2sX29nFKHFsSTd+5rjj3I38e37xRygwAzFG7EHUuE7Bj
+	 uc1D+uPlY3oxNJkepSmg/1TwGjGJbejNMEQTM36R+7YZj0pufSN3Hi0sraHYIvC2lXfNK
+	 /zlSSQGSbzkJdNEQe2vWkhTM6Claeod/zUf/MeTZ+yUueYcf9viGzX/jG/R6zjzgCOte8
+	 zUZTTwq6YzDTVZIiusQzt+1jC2UrgEZNktzbtNdG7I5/Ez/trCM+c9sECX504Z2zWB11c
+	 DDB6XuqhtqnRgQBTR8ZweXkhCafQTbwHHJqXO3qGWmhGEbSJ5K5HyPv67tcQFK8xuwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9ud7sjE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iGUssHR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9076606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5836606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:54:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9ud7sjE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1961F00936;
-	Thu, 10 Dec 2026 15:54:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGUssHR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496981F00A04;
+	Thu, 10 Dec 2026 15:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918082;
-	bh=HubLJrx73y+NnpE4ZAyPmu4X2dsX588cxIgF9mcgZ34=;
+	s=k20260515; t=1796918083;
+	bh=FyANXRyh4j6ycClyhUfbR95aVqrkggl5XLd19obG7nI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W9ud7sjEcIBJHBlOI4baeTrWjLVndQGVanaIOtLtMYCSKet9APsjhoRm4ue3TPF3s
-	 o0aHynxMhLBjEqUbYrCjjE6qvSoPd1dDQtRTeqdgW5iaUDXE1So2ZshJPDmDZ4ADwg
-	 LxtXjUseXQ8QzmTZu/1lDuM2+o4qVA5u0bBryKTTw2UaKZYnlbE8spa6XT0SrQHBFb
-	 ebdD4kShtpmJU8KMx9K7CGyr4jxv/jphBjZ92R90Jr4sxgp1BXb8gxOKcZOMGu92AU
-	 SfdZ/5xb6aIBvuCzbNi1p3k9H2j80JwExXT2QBO+ponLL4pXdy53aUx3UbdFH1QMNu
-	 hXxY+YP2X5zcA==
-Message-ID: <sashiko-outbox-261519@kernel.org>
+	b=iGUssHR/Htn4+WThnDGXN7HQS6cYd6ICkqFbgmogLtVpO4eEdBGizDqbHaOCMgjm/
+	 1YRNmBcFD2agOqohj7FG/zP0e1pAWPppGIPDTNcI0MxPgr53w3+QVWa09L/+qvp8k/
+	 nQxlHBZXBRHBW9DfmS8ASTSBXK8B1ECbLa3HDxBKmzl/jw/I3/Gn+s1SsQMWf066vq
+	 tJzjZyJLnZkTds+IWkQkOfnQsdOXRoW0lC6OPxnegibN3AS8x9EX1d0xbpGSVpG6f8
+	 bkzo32nxuZBOkF7cniTw9d++RwEYkB+JXabAXrvcGojTm9O+OVisDTntxAaF021P0e
+	 Bw2p0722+EsBg==
+Message-ID: <sashiko-outbox-261520@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v2 2/3] net: ethernet: mtk_eth_soc: add the
- MT7620A/N frame engine
+Subject: Re: [PATCH RFC net-next v2 3/3] net: ethernet: mtk_eth_soc: expose
+ the MT7620 CPU GDM1 counters
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gleb Pesin" <dormancygrace@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-mt7620-ethernet-rfc-20261208-v2-2-e714c1853dd7@gmail.com>
+In-Reply-To: <20261209-mt7620-ethernet-rfc-20261208-v2-3-e714c1853dd7@gmail.com>
 References: <20261209-mt7620-ethernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com>
- <20261209-mt7620-ethernet-rfc-20261208-v2-2-e714c1853dd7@gmail.com>
+ <20261209-mt7620-ethernet-rfc-20261208-v2-3-e714c1853dd7@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,241 +63,192 @@ Precedence: list
 MIME-Version: 1.0
 Date: Thu, 10 Dec 2026 15:54:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] net: mtk_eth_soc: 32-bit BIT(i) shift wrap breaks MT7620 probe
-  in mtk_probe()
-- [Medium] net: mtk_eth_soc: unguarded mtk_handle_status_irq() on MT7620
-  in mtk_napi_rx()
-- [Medium] net: mtk_eth_soc: clock leak on MT7620 reset error in
-  mtk_hw_init()
-- [Medium] net: mtk_eth_soc: MT7620 FE reset clears GDMA1_FWD_CFG
-  drop/offload state
-- [Low] net: mtk_eth_soc: redundant MT7620 guards instead of
-  rt5350_phylink_ops
-- [Low] net: mtk_eth_soc: avoid uncached DMA readback of txd4 in
-  mtk_tx_map()
+- [Medium] net: mtk_eth_soc: mt7620_stats_work missing cancel in
+  mtk_cleanup() causes UAF
+- [Medium] net: mtk_eth_soc: mtk_get_ethtool_stats() races with
+  mtk_remove() FE reset
+- [Medium] net: mtk_eth_soc: mtk_remove() races with MT7620 stats and
+  leaves work armed
+- [Low] net: mtk_eth_soc: new MT7620 ethtool -S counters duplicate
+  standard uAPIs
 --
 
-commit 18260fc844a4dd9bd962571a05d335231a7ae293
+commit 3b4ccb0eb2186bce7bac477f2f49790ebb981519
 Author: Gleb Pesin <dormancygrace@gmail.com>
 
-net: ethernet: mtk_eth_soc: add the MT7620A/N frame engine
+net: ethernet: mtk_eth_soc: expose the MT7620 CPU GDM1 counters
 
-This commit adds register map, SoC data, and driver support for the
-MediaTek MT7620A/N frame engine, including fixed-link switch handling,
-legacy PDMA descriptor setup, FE reset handling, and software netdev
-statistics.
+This commit exposes twelve MT7620 CPU GDM1 hardware MIB counters via
+ethtool -S, polling them once per second while the interface is open and
+draining them on close and before a forced frame engine reset.
 
-Link: https://github.com/openwrt/openwrt/pull/24557
+Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_201=
+21101.pdf
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
 hernet/mediatek/mtk_eth_soc.c
-> index 21abeccfe094c..7bef3a34ca919 100644
+> index 7bef3a34ca919..fee2371bba0a1 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> @@ -563,6 +590,14 @@ static void mtk_mac_config(struct phylink_config *co=
-nfig, unsigned int mode,
->  	int val, ge_mode, err =3D 0;
->  	u32 i;
-> =20
-> +	/* MT7620 terminates GDMA directly at its integrated switch and has no
-> +	 * standalone GMAC control block at MTK_MAC_MCR().
-> +	 */
-> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-> +		mac->interface =3D state->interface;
-> +		return;
-> +	}
-> +
->  	if (mac->interface !=3D state->interface) {
-
-[Severity: Low]
-Could MT7620 select rt5350_phylink_ops in mtk_add_mac() instead of adding
-six MTK_SOC_MT7620 early-return guards across mtk_phylink_ops?
-
-rt5350_phylink_ops already provides no-op mac_config, mac_link_down, and
-mac_link_up callbacks without mac_finish or LPI hooks.  The only fields
-updated by the new guards are mac->interface and mac->speed, which are only
-read in paths skipped on MT7620 (mtk_mac_config(), mtk_mac_enable_tx_lpi(),
-and the QDMA-only mtk_device_event()).
-
-[ ... ]
-
-> @@ -1619,6 +1691,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct n=
-et_device *dev,
->  		return -ENOMEM;
-> =20
->  	mtk_tx_set_dma_desc(dev, itxd, &txd_info);
-> +	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620))
-> +		WRITE_ONCE(itxd_pdma->txd4, READ_ONCE(itxd->txd4));
-> =20
->  	itx_buf->flags |=3D MTK_TX_FLAGS_SINGLE0;
->  	itx_buf->mac_id =3D mac->id;
-> @@ -1662,6 +1736,9 @@ static int mtk_tx_map(struct sk_buff *skb, struct n=
-et_device *dev,
->  				goto err_dma;
-> =20
->  			mtk_tx_set_dma_desc(dev, txd, &txd_info);
-> +			if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) && new_desc)
-> +				WRITE_ONCE(txd_pdma->txd4,
-> +					   READ_ONCE(txd->txd4));
-> =20
->  			tx_buf =3D mtk_desc_to_tx_buf(ring, txd,
->  						    soc->tx.desc_size);
-
-[Severity: Low]
-Can mtk_tx_map() avoid the uncached DMA readback in READ_ONCE(itxd->txd4)
-and READ_ONCE(txd->txd4)?
-
-On MT7620 (DMA_NONCOHERENT MIPS), mtk_dma_ring_alloc() allocates ring->dma
-with dma_alloc_coherent(), which maps to uncached KSEG1 memory.  Reading
-txd4 back immediately after mtk_tx_set_dma_desc_v1() wrote it forces an
-uncached memory read on every transmitted packet (and on every new
-scatter-gather descriptor, where info->first is false so txd4 is always 0
-on MT7620).  Returning or passing the computed txd4 value directly would
-avoid the readback.
-
-[ ... ]
-
-> @@ -3358,7 +3448,9 @@ static void mtk_tx_timeout(struct net_device *dev, =
-unsigned int txqueue)
->  	if (test_bit(MTK_RESETTING, &eth->state))
->  		return;
-> =20
-> -	if (!mtk_hw_reset_check(eth))
-> +	/* MT7620 FE interrupt status does not contain the NETSYS error bits. */
-> +	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-> +	    !mtk_hw_reset_check(eth))
->  		return;
-> =20
->  	eth->netdev[mac->id]->stats.tx_errors++;
-
-[Severity: Medium]
-Does mtk_napi_rx() also need to skip mtk_handle_status_irq() on MT7620?
-
-Unlike mtk_napi_tx(), which gates mtk_handle_status_irq() on MTK_QDMA,
-mtk_napi_rx() calls it unconditionally on every RX NAPI poll:
-
-drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_handle_status_irq() {
-	u32 status2 =3D mtk_r32(eth, MTK_INT_STATUS2);
-
-	if (unlikely(status2 & (MTK_GDM1_AF | MTK_GDM2_AF))) {
-		mtk_stats_update(eth);
-		mtk_w32(eth, (MTK_GDM1_AF | MTK_GDM2_AF),
-			MTK_INT_STATUS2);
-	}
-}
-
-Since MTK_INT_STATUS2 (offset 0x08) does not carry NETSYS status bits on
-MT7620, every RX poll performs an unnecessary MMIO read, and whenever bit
-28 or 29 is set it calls mtk_stats_update() and writes those bits back,
-potentially clearing unrelated MT7620 status bits.  Guarding the call in
-mtk_napi_rx() with MTK_QDMA (matching mtk_napi_tx()) or excluding
-MTK_SOC_MT7620 avoids this.
-
-[ ... ]
-
-> @@ -3721,6 +3847,13 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 =
-glo_cfg)
->  		}
->  		break;
->  	}
-> +	if (i =3D=3D 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-> +		reset_control_assert(eth->rst_fe);
-> +		usleep_range(60, 120);
-> +		reset_control_deassert(eth->rst_fe);
-> +		usleep_range(1000, 1200);
-> +	}
-> +
->  }
-
-[Severity: Medium]
-Does pulsing eth->rst_fe here wipe the MTK_GDMA_DROP_ALL setting that
-mtk_stop() just wrote to MT7620_GDMA1_FWD_CFG?
-
-Because the phylink callbacks are no-ops on MT7620, MT7620_GDMA1_FWD_CFG
-is the only frame-engine RX gate.  Both this forced reset in mtk_stop_dma()
-and the reset in mtk_hw_init() leave MT7620_GDMA1_FWD_CFG at its hardware
-defaults instead of MTK_GDMA_DROP_ALL, letting frames from the switch enter
-GDMA1 while the interface is closed.
-
-On the next mtk_open(), mtk_start_dma() enables MTK_RX_DMA_EN before
-mtk_gdm_config() programs MT7620_GDMA_CSUM_EN | BIT(16), so early frames
-can be DMA'd before RX checksum verification and CRC stripping are enabled.
-Calling mtk_gdm_config(eth, 0, MTK_GDMA_DROP_ALL) after deasserting
-eth->rst_fe in mtk_hw_init() and mtk_stop_dma() keeps GDMA1 dropping frames
-until mtk_open() completes setup.
-
-[ ... ]
-
-> @@ -4149,6 +4300,27 @@ static int mtk_hw_init(struct mtk_eth *eth, bool r=
-eset)
->  		regmap_update_bits(eth->ethsys, ETHSYS_DMA_AG_MAP, dma_mask,
->  				   of_dma_is_coherent(eth->dma_dev->of_node) * dma_mask);
-> =20
-> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
-> +		ret =3D reset_control_assert(eth->rst_fe);
-> +		if (ret)
-> +			goto err_disable_pm;
-> +		usleep_range(60, 120);
-> +		ret =3D reset_control_deassert(eth->rst_fe);
-> +		if (ret)
-> +			goto err_disable_pm;
-> +		usleep_range(1000, 1200);
-
-[Severity: Medium]
-Do these goto err_disable_pm error paths leak the MTK_CLK_FE clock
-reference if reset_control_assert() or reset_control_deassert() fails?
-
-Earlier in mtk_hw_init(), mtk_clk_enable() prepares and enables
-eth->clks[MTK_CLK_FE] and sets MTK_HW_INIT in eth->state.  Jumping to
-err_disable_pm only unwinds runtime PM without calling mtk_clk_disable() or
-clearing MTK_HW_INIT, and mtk_probe() jumps to err_wed_exit (skipping
-mtk_hw_deinit()), leaving the clock permanently enabled.
-
-Also, mtk_pending_work() ignores the return value of mtk_hw_init(eth, true)
-and proceeds to call mtk_open() even if FE reset deassertion fails.
-
-[ ... ]
-
-> @@ -5676,7 +5896,30 @@ static const struct mtk_soc_data rt5350_data =3D {
->  	},
+> @@ -267,6 +267,28 @@ static const struct mtk_ethtool_stats {
+>  	MTK_ETHTOOL_XDP_STAT(tx_xdp_xmit_errors),
 >  };
 > =20
-> +static const struct mtk_soc_data mt7620_data =3D {
-> +	.reg_map =3D &mt7620_reg_map,
-> +	.caps =3D MT7620_CAPS,
-> +	.required_clks =3D BIT_ULL(MTK_CLK_FE),
-> +	.hw_features =3D NETIF_F_RXCSUM,
+> +#define MT7620_MIB_STAT(x, reg) \
+> +	{ #x, offsetof(struct mtk_hw_stats, x) / sizeof(u64), reg }
+> +
+> +static const struct {
+> +	char str[ETH_GSTRING_LEN];
+> +	u16 offset;
+> +	u16 reg;
+> +} mt7620_mib[] =3D {
+> +	MT7620_MIB_STAT(tx_bytes, 0x00),
+> +	MT7620_MIB_STAT(tx_packets, 0x04),
+> +	MT7620_MIB_STAT(tx_skip, 0x08),
+> +	MT7620_MIB_STAT(tx_collisions, 0x0c),
+> +	MT7620_MIB_STAT(rx_bytes, 0x20),
+> +	MT7620_MIB_STAT(rx_packets, 0x24),
+> +	MT7620_MIB_STAT(rx_overflow, 0x28),
+> +	MT7620_MIB_STAT(rx_fcs_errors, 0x2c),
+> +	MT7620_MIB_STAT(rx_short_errors, 0x30),
+> +	MT7620_MIB_STAT(rx_long_errors, 0x34),
+> +	MT7620_MIB_STAT(rx_checksum_errors, 0x38),
+> +	MT7620_MIB_STAT(rx_flow_control_packets, 0x3c),
+> +};
 
-[Severity: High]
-Does setting .required_clks =3D BIT_ULL(MTK_CLK_FE) cause mtk_probe() to fa=
-il
-with -EINVAL on 32-bit MIPS?
+[Severity: Low]
+Should these MT7620 counters be exposed through standard statistics
+interfaces instead of driver-private ethtool -S?
 
-In mtk_probe(), the clock loop iterates over all MTK_CLK_MAX (44) clocks
-and tests required_clks using 32-bit BIT(i):
+Per Documentation/networking/statistics.rst, counters with a standard
+uAPI should not be added to ethtool -S.  The byte, packet, collision,
+overflow, FCS, length, skip, and checksum error counters map to struct
+rtnl_link_stats64, which mtk_get_stats64() skips on MT7620.
 
-drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_probe() {
-	...
-			if (eth->soc->required_clks & BIT(i)) {
-				dev_err(&pdev->dev, "clock %s not found\n",
-					mtk_clks_source_name[i]);
-				err =3D -EINVAL;
-				goto err_wed_exit;
-			}
-	...
-}
+If rtnetlink counters need to stay in software for the conduit, standard
+ethtool_ops callbacks (get_eth_mac_stats, get_rmon_stats, and
+get_pause_stats or get_eth_ctrl_stats) cover the hardware MAC, length,
+and flow-control counters without adding permanent ethtool -S ABI.
 
-On 32-bit MIPS, BIT(i) shifts a 32-bit unsigned long modulo 32, so when
-devm_clk_get() fails at index 43 (MTK_CLK_TOP_NETSYS_WARP_SEL), BIT(43)
-wraps to BIT(11) and matches BIT_ULL(MTK_CLK_FE).  Every MT7620 boot with a
-standard devicetree will then abort probe with -EINVAL.  Using BIT_ULL(i)
-in mtk_probe() fixes this.
+[ ... ]
+
+> @@ -3848,6 +3895,7 @@ static void mtk_stop_dma(struct mtk_eth *eth, u32 g=
+lo_cfg)
+>  		break;
+>  	}
+>  	if (i =3D=3D 10 && MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620)) {
+> +		mt7620_stats_read(eth);
+>  		reset_control_assert(eth->rst_fe);
+>  		usleep_range(60, 120);
+>  		reset_control_deassert(eth->rst_fe);
+
+[Severity: Medium]
+Can mtk_get_ethtool_stats() read the frame engine MIB registers while
+eth->rst_fe is asserted here during driver removal?
+
+mtk_remove() calls mtk_stop() without rtnl_lock() or MTK_RESETTING, and
+before mtk_cleanup() unregisters the netdev.  Because mtk_stop() leaves
+__LINK_STATE_START set, all guards in mtk_get_ethtool_stats() stay true
+while mtk_stop_dma() sleeps with reset asserted:
+
+CPU0                                CPU1
+mtk_remove()
+  mtk_stop() -> mtk_stop_dma()
+    reset_control_assert(rst_fe)
+    usleep_range(60, 120)
+                                    __dev_ethtool() (rtnl_lock)
+                                      mtk_get_ethtool_stats()
+                                        mt7620_stats_read()
+                                          mtk_r32(...)  <-- FE in reset
+
+The same window stays open after mtk_hw_deinit() disables clocks and
+runtime PM, risking bus errors or corrupted counter reads.
+
+[ ... ]
+
+> @@ -3872,6 +3920,9 @@ static int mtk_stop(struct net_device *dev)
+>  	if (!refcount_dec_and_test(&eth->dma_refcnt))
+>  		return 0;
+> =20
+> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
+> +		cancel_delayed_work_sync(&eth->mt7620_stats_work);
+> +
+>  	for (i =3D 0; i < MTK_MAX_DEVS; i++)
+>  		mtk_gdm_config(eth, i, MTK_GDMA_DROP_ALL);
+
+[Severity: Medium]
+Can eth->mt7620_stats_work remain armed past driver removal and trigger a
+use-after-free in mt7620_stats_poll()?
+
+mtk_open() schedules mt7620_stats_work unconditionally, and
+mt7620_stats_poll() re-arms itself every second, while this is the only
+cancel_delayed_work_sync(&eth->mt7620_stats_work) call in the driver.
+mtk_cleanup() cancels pending_work and reset.monitor_work, but not this.
+
+If eth->dma_refcnt saturates, refcount_dec_and_test() permanently returns
+false and skips the cancel here.  For example, when mtk_open() fails in
+mtk_pending_work(), dev_close() calls mtk_stop() on a zero refcount; a
+later open leaves the work running after mtk_cleanup() frees eth->netdev[0].
+
+Cancelling mt7620_stats_work unconditionally in mtk_stop() on MT7620 and
+also in mtk_cleanup() before freeing netdevs would close this.
+
+[ ... ]
+
+> @@ -4842,9 +4901,20 @@ static void mtk_get_ethtool_stats(struct net_devic=
+e *dev,
+>  	unsigned int start;
+>  	int i;
+> =20
+> -	/* MT7620 has no NETSYS MIB block; rtnetlink uses software counters. */
+> -	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620))
+> +	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
+> +		if (netif_running(dev) && netif_device_present(dev) &&
+> +		    !test_bit(MTK_RESETTING, &mac->hw->state))
+> +			mt7620_stats_read(mac->hw);
+> +
+> +		data_src =3D (u64 *)hwstats;
+> +		do {
+> +			start =3D u64_stats_fetch_begin(&hwstats->syncp);
+> +			for (i =3D 0; i < ARRAY_SIZE(mt7620_mib); i++)
+> +				data[i] =3D data_src[mt7620_mib[i].offset];
+> +		} while (u64_stats_fetch_retry(&hwstats->syncp, start));
+> +
+>  		return;
+> +	}
+
+[Severity: Medium]
+Can mtk_remove() race with this MT7620 stats path after disabling clocks
+and runtime PM, and also leave mt7620_stats_work running past teardown?
+
+mtk_remove() runs mtk_stop() and mtk_hw_deinit() without rtnl_lock()
+before mtk_cleanup() unregisters the netdev.  A concurrent ETHTOOL_GSTATS
+call still passes the guards here and calls mt7620_stats_read() after
+mtk_clk_disable() and pm_runtime_disable():
+
+CPU0                                CPU1
+mtk_remove()
+  mtk_stop(eth->netdev[0])
+  mtk_hw_deinit(eth)
+    mtk_clk_disable(eth)
+    pm_runtime_disable(eth->dev)
+                                    __dev_ethtool() (rtnl_lock)
+                                      mtk_get_ethtool_stats()
+                                        mt7620_stats_read()  <-- post-deinit
+  mtk_cleanup(eth)
+    mtk_unreg_dev(eth)
+
+In the same window before mtk_unreg_dev(), if the device was down,
+mtk_remove()'s mtk_stop() saturates dma_refcnt; a concurrent dev_open()
+then schedules mt7620_stats_work, and unregister_netdev() -> mtk_stop()
+skips cancelling it, causing a use-after-free after mtk_free_dev().
+
+Unregistering and closing netdevs under rtnl_lock() before mtk_stop_dma()
+and mtk_hw_deinit(), and cancelling mt7620_stats_work in mtk_cleanup(),
+would avoid both races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-mt7620-eth=
-ernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com?part=3D2
+ernet-rfc-20261208-v2-0-e714c1853dd7@gmail.com?part=3D3
