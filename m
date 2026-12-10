@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865071;
-	b=Z7+GpUkPEmNpvFFwWEYxpbq2H1/LlKx6XW2Ks4mLspJdh6AXMLznmt6UFRZ+wxFRvTKY
-	 5ahyS8rzhZRc74N37AQC9WPdcuaQuwQUkxeRkntVEAqghuWH7L6dIcvBKuWudqk82hsyJ
-	 c5Xrme2W3GsUc3Uad4USRROdqhqHUaEld4v/aBuuhPNmGLe4lZxCfD386bNI9l2378BzG
-	 NJ4eEqBsVox6deU9bbfdAPhSsaWoufOskDi3QSrutuT/g03ADaSR6/icM3ewlrowWHB9P
-	 dApPtH4gh9VeGP54EcHNUnuiNIEHEsU0Hq/vHFZD7H9SkRRaOmUy6XFEvJ4vmvr6hrQ==
+	t=1796865259;
+	b=ETsCQVd8GvKicGjKXKVWM9YMBsaZWKxwSYjX7Wi9XgCki5XVuJ5jTDy1v7sHGD6QFWj6
+	 98rIKcyXsYswWoMVA1QEXonhZOQj6FOsW7eZIT3E1qRNRpgcO3iGe9BtQc1XpFvWD7dfL
+	 A8dIE3O0b/1AlPILX9X9U5sZ6CY8JYQaGw+o+DN8pjJVoo2ndQsc/aXqOoh+TdlGlmYse
+	 LNb1pkMKNHbsIJT4CeoYjoTA2LpsqKe/g9ZPfpzRisejCGg+G5/uiWsnSypKIMlV8M2J7
+	 Jj7owGIRarXIjjfK+FL4D6XXGdCYQGnibtQy8dKbPvu/09JL4g57OP0ZvBmaVG40dJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865071;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RP+Zk6bc1F1tAQBObNsB4/TzKkwcnKTZQ+bjvZPzHx8=;
-	b=nDC0W43dqMU8bJ5JWkinVCHgbpoNcWRNpg5TOE94b0PFm4DlQh5us/GaBg/a6cMLrkhd
-	 9zC+5ctsiKNRtPw+eodoG2Ic4Dy4pf6co+bCbMe2GoC837qxtXQVwlNYQmE9j7+qmwmeA
-	 QYl2GhQu18GOm8QEBwVbwH6YV05+l4HYapoQGUasrXQ8GPl/Q7cXHz7PCdk5gr1Jt2+Sz
-	 bYglVZD1oOWBNKXnvQQpuKM6Vs1A/a7Z8PpiSy1E/qCUJPqou2QV8WZdWpTG0caF9YBz5
-	 bAcR62xAen4b/CY/h24N9NqP+MaKuBcEpIEslOuoSY2JYEOqbsQRleawCaWdkLqjB6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865259;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/P5DBQK5gHWdKCuK2ROEOAj5EAMBCHpWw7rmkqRkfI4=;
+	b=dZBAo/VJ5yqluB7GQjRYtuDjBAC6uMTRgvIdidW/h9ABMR4S866yM9w6jlPNf8xibzUs
+	 U1NcOTUe+EULe/mv0bjn0iI3tllAGwSM0+gq9pcuDPEMUoWMKitPyl3XcN95reK4eKX5y
+	 SSiPEreXsZpjJdyUYwgOt+CPLs84Yxyg+PCSt/pgF63bw1GaNgUWv+0mC+nF3wj1fVIb8
+	 FvQShG+Dx8eOf7nDS+x8moNonYOs7NEI9zNls2hjEVD9moTWXp/6DJgChtyjNX+jg/6r5
+	 kPlvMQUZ+YzgjJJ/cZGA6KGskyycozXLBtM0wbKBbzuSk2W0xZpYnEOu1k6Sjahsl/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElYBetVU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193CC606A33E;
-	Thu, 10 Dec 2026 01:11:10 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QZPQA2a2;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F53E606A31D;
+	Thu, 10 Dec 2026 01:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F53E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElYBetVU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA79A1F0092B;
-	Thu, 10 Dec 2026 01:11:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796865070;
-	bh=RP+Zk6bc1F1tAQBObNsB4/TzKkwcnKTZQ+bjvZPzHx8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ElYBetVUFCnTbTbCa4hMDk/ancOcpxv51s06ajd0oTv5JpAYdt6vY2VdH/lxNf0jk
-	 7UyVSWWqPWMIzw1gDtk5kIqhkQufjhsJ8iuMdMP7rfqdZapodpda42w5c2WZPzmA5T
-	 j0iXoOOypuha55A2LIQi9ExI5XinJNgj07ngUq97mHHsMz5zQviV6quLn3b+vcKaOw
-	 mJt92bCPRiCkLyi7z5sEybN5fdTjVBo+cQYDucdBiw5UaNfgiWUmutA4LtcnjeHo6T
-	 QpxAoETGI2slupAezIG4V7tjcH6k7JajFBFEOdCG6fez2Noq7AyzZ+XkWMKlfXY33l
-	 rSRO1UCC0rF2Q==
-Subject: Re: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-From: netdev-bot+sashiko@kernel.org
-To: kory.maincent@bootlin.com
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Thu, 10 Dec 2026 01:11:09 +0000
-Message-ID: <179686506930.3148.9071867293891350714@kernel.org>
-In-Reply-To: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
-References: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QZPQA2a2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=/P5DBQK5gHWdKCuK2ROEO
+	Aj5EAMBCHpWw7rmkqRkfI4=; b=QZPQA2a2qEB2CKotZXeN39eWpX2Cl9UB68eFy
+	Klyol3d3rr0CtXgHGwsTigpj1HuR6Fa4vBczK4SR590s24c+cF6FW3joMbDMu02k
+	+glPlSNB6vC84c4Ai4s5LQUfDPN2SsWK9Xp5+6lQkMnh9DwOTe3zloGNSh1BwR86
+	g5nCjk=
+Received: from [127.0.1.1] (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHiDzh_BlrY8VHAQ--.4872S2;
+	Thu, 10 Dec 2026 09:14:09 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: andersson@kernel.org, konradybcio@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ abelvesa@kernel.org
+Subject: Re: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe
+ camera PMIC inputs
+Date: Thu, 10 Dec 2026 09:14:09 +0800
+Message-ID: <179686524918.952331.4912531992509984381@mail.ustc.edu.cn>
+In-Reply-To: <6da2fa7e-0952-4908-8445-33e0b6720417@oss.qualcomm.com>
+References: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261206140441.3420706-2-xiaqinghuan@mail.ustc.edu.cn>
+ <6da2fa7e-0952-4908-8445-33e0b6720417@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,110 +67,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:3pYKCgAHiDzh_BlrY8VHAQ--.4872S2
+X-Coremail-Antispam: 1UD129KBjvdXoWruF17Gr13tr13Kw1rKr4xCrg_yoW3GFb_GF
+	92qrWUKa45Xr1xAanFyF45Wr9aq3y8C34rWFy8J347CryUA395JryFvw1Fvws7Kr1Fk3Wr
+	ZwnYyw18tr1FkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkCwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xK
+	xwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJV
+	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
+	1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
+	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
+	x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnU
+	UI43ZEXa7IU8b4S5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sZ5KQIhAABs5
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Fair point. I tuned it on data: 10,000 recent LKML messages, 2026-12-04 04:55 to 2026-12-08 03:33 UTC
+(cut from 21,208 pulled off lore), split into human / bot / ours.
+Where we were off: cover letters sit at the 86th length percentile of human patches, replies at the 71st
+(median human reply is 7 own lines / 277 characters), comment blocks run 3-6 lines where the median is 1.
+Hard lines now: reply <= 12 own lines, no greeting opener, no "hope this helps" filler;
+comment block <= 2 lines unless it carries register values; cover letter near the median.
+Each rule cites its percentile and msg-style-check.py --reply enforces the mechanical ones (skill upstream-kernel-style, section 7).
+Written by me, reviewed by my coding agent (pi).
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
-  uses devm_regulator_bulk_get_enable() for the "vdd" (3.3V logic) and…
-- [Low] net: pse-pd: tps23881: missing direct linux/regulator/consumer.h
-  include
-
---
-
-net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-
-This commit adds devm-managed enabling of the vdd and vpwr supplies in
-tps23881_i2c_probe(). It also moves the 50ms post-reset delay out of the
-reset GPIO branch, so the delay now also applies after the supplies are
-powered up.
-
-> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 8348545dc7ad0..be65bdf7b5467 100644
-> --- a/drivers/net/pse-pd/tps23881.c
-> +++ b/drivers/net/pse-pd/tps23881.c
-
-[ ... ]
-
-> @@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->  	if (!priv)
->  		return -ENOMEM;
->  
-> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-> +					     regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
-> +
->  	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->  	if (IS_ERR(reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-> @@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->  		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
->  		usleep_range(5, 10);
->  		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
-
-[Severity: Low]
-This adds the first regulator consumer API call to tps23881.c, but
-the file does not include linux/regulator/consumer.h. It only builds
-today through a transitive chain: linux/pse-pd/pse.h includes
-linux/regulator/driver.h, which in turn includes consumer.h.
-
-pse.h only refers to struct regulator_dev, as a pointer member of
-struct pse_pi. A later header cleanup could reasonably replace that
-include with a forward declaration. tps23881.c would then fail to
-build on devm_regulator_bulk_get_enable() in tps23881_i2c_probe().
-
-pse_regulator.c already includes linux/regulator/consumer.h directly,
-next to linux/pse-pd/pse.h. Could tps23881.c add the same include so
-it does not depend on what pse.h happens to pull in?
-
-[Severity: Medium]
-Because this uses devm_regulator_bulk_get_enable(), devres will now turn
-off vpwr and then vdd on driver unbind and on every probe failure after
-this point. Is the chip put into a defined state before that happens?
-
-The reset GPIO is requested after the regulators and de-asserted here.
-Nothing asserts it again before teardown, so the devres release order
-would be roughly:
-
-  pse_controller_unregister()
-  reset GPIO put (line keeps its last, de-asserted value)
-  regulator_bulk_disable()   (vpwr off, then vdd off)
-
-pse_controller_unregister() in pse_core.c only disables the IRQ, cancels
-ntf_work, flushes the power domains and frees the kfifo. It does not power
-down the PIs through the chip either.
-
-Could this leave the host driving the active-low RESET input high after
-VDD has been removed, and back-power the chip through its I/O pins? Could
-VPWR also be cut while the port registers still show ports powering their
-PDs?
-
-This path runs on unbind. It also runs on any probe error after the
-regulators are enabled: -EPROBE_DEFER on the reset GPIO, a wrong DEVID, a
-tps23881_flash_sram_fw() failure, safe mode (FWREV 0xFF), a
-devm_pse_controller_register() failure, or a tps23881_setup_irq()
-failure. It only affects boards whose DT describes real switchable
-vdd/vpwr supplies. DTs without these properties get dummy regulators.
-
-Would it make sense to register a devm action right after the reset GPIO
-is acquired? The action would assert reset, and ideally also turn the
-ports off. Devres runs in reverse order, so it would run before the GPIO
-is released and before the supplies are disabled.
-
->  	}
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-feat_tps23861-v2-0-56cd36af4767%40bootlin.com
