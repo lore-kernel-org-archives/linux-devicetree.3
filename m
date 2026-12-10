@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892966;
-	b=F8IN9SJOntIIcRdyGfqZ+y1Jdum3emshFmCZP3brHJu2SVn9afOK22VCiEbBIPCGfTAa
-	 C+zY8pqvXrc4p5jG7F/sVN7FHeIxxBRuxIbANpf6qZx7AYvLALR7CQQEs+tPjW54YTWbQ
-	 jHaYn2bMVj8X3iS0c39f7GEiqWGQ5dPznFoCuF0dgtxQ4YFbq7BNaXChbS4deNnRjgM0D
-	 ggLRkMrWi6n05wi8Fu+5LpxMOSJYeWwJUjxlLZ7MKxLfKA8iyQbSnmKUSgovyJ/jaCxXQ
-	 EDGOp7rg0LIFuzvXPjoRQmy0W5Aa82QIMYM+nBdQzFN5pIjVM7/pcpAnfx+zAgxjiMw==
+	t=1796893070;
+	b=TVw6HEDfrUgwZ+UfyqXZsNsPn8aNc3gCvsne0LVtqNmXeCVNAtCb6Qe6Lps/N56KP+G6
+	 Ql7CDN0zkUmcmOMHYAq7ZJGNscYGxqFpKfIpkiUrfxHHdgtxmFrxQi2QhIUYTlU++sN++
+	 rjSfwW0Bq/rpI2a4jmbjuWx33KmiMUIBaa92LWCShOwx1RKc6/x7jWssgkkG5pitsApO0
+	 SsATYAY4jFf7tSmX7UqI8DU0gRPDahng3TDBgLTFrp498sqXiUQPmvEzcXRJ2XnG4shBr
+	 gxIDEMsdFTUEDV3tcsPj0lZ9RxPYPwcSOrqKomz7jye8dQgYh9/GPRYMGo7inyGwY/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892966;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efjrLOOUfkF+fqgfHgaQCpxlzVXiNWeza4ZUIuO7cqo=;
-	b=gdQhdx0V+DVfWidrT9qxdvgzQ1+0cFYZVUhbelhjH+7GNCmlSWn3AlVX2/yLNNImiq1O
-	 lthbNSdi2R9q6BjuCXlJgewCtQ61oTm1tXKrVteEB5Y+aoCbsa/yZUtcBaNu4UDKp/yn6
-	 fc10ajADaeOcp7CpBVdqeXbFIMfWzBSmkgU/rF5TlgPIaCQ127W0EgWlLEb7ljAP4kTYo
-	 syuQt+uUalmTzF1r6zhyvMcaIEvJdbJc9ueKhlpIzCAJATrGIFQk7KYlg7HzGdnOcsYTw
-	 n1n2vbcyRp3uf2Fyh4udjyxHsjkUffLYxhi6rl3B8Bo2UJuHoRVlke0klkdlHaGsOGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GPq7uQPqPKPgohCnh2Bp+2kGIalCDKRegstiTGHLe1o=;
+	b=NiKHukRvXFYviLCcBuBmFUcyK8T15M4HoYM20ogiWGmd/hR5ekKQyjYnHJWsY7ZcqWXM
+	 M/Te4Ejk5TI4DHqafjsQDcH8M/v3D5X0SMC6aTv6f60TgglZCJFE1/q34dJ6J19j63ymQ
+	 2gD+2Il6VPKKIQ7NzORUTjuclSWrC95JB9rr7fPTzqzVzNV2vtUio36NPfGOTDK76LYTv
+	 dq9qhlLblOZfViDUK8rZQaMU0mHe6KiJYBxTgfgvKJhSaprWyuCF+xLNgyAkXObpFGSkp
+	 +EeNEvKg3WBXjKbPzsVbhpAl7UDVTjb7zP1ipJvVX9T2QFkjUEZ+cX5L/Zjz/eKrdeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBtZEQLv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA4acA2x;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CF2606A31D;
-	Thu, 10 Dec 2026 08:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BA4606A327
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BA4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBtZEQLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46661F0092B;
-	Thu, 10 Dec 2026 08:56:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892966;
-	bh=efjrLOOUfkF+fqgfHgaQCpxlzVXiNWeza4ZUIuO7cqo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cBtZEQLvX21WPtYzHnnP/dwvzv8m0fw+CzSHeo6BKxEiDqaJbGPIa5H9wyNSQPcsz
-	 PrNiz/Tc5j2JNUM0wr+zw/9sc82Mo8B4fqxkkDdImtayBlJXhPREmsOqZTjL7ReOiS
-	 zdl7lR84q3UxKoD/T/7YaDhv3XJoHeMzKTs2aVHJ4mWII/ZyMY7nlgA8CQedM1I/Q4
-	 YWu8jgh6t4+gg5ZaUH9nNNSEQRCypb/XSMn6WvmDXB1J10FM1vycAAQ87VlrrodeYn
-	 VFcEh9OXMyUhP1fmp+rUPsTJh4h76Df3i9XluzTWkIUWE7neNh40Lb1/k62zWaDFH+
-	 BOE//FT5FNiOg==
-Date: Thu, 10 Dec 2026 09:56:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Charvi Mehta <charvi.mehta@arm.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Rathinavel Sankaralingam <rath.sankaralingam@arm.com>, 
-	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: Re: [PATCH v2 02/27] media: mali-vpu: add Mali VPU platform driver
-Message-ID: <20261210-nippy-indigo-bandicoot-3a7b30@quoll>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-3-charvi.mehta@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA4acA2x
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce14e15a4b4so828510a12.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 00:57:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796893069; x=1797497869; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GPq7uQPqPKPgohCnh2Bp+2kGIalCDKRegstiTGHLe1o=;
+        b=fA4acA2xiAhOGNG0t0uVARSY/apnBW9Y/RB5UdNP2KXzTrp4F7zu5VAsmnSlcCQZ5p
+         1NA7vpkpb0G/7N1aU7mejOMfLBX5D6jjlQAi4NZ02db9cSBfBW80k/E1SO/uzfDyAVTr
+         tQEwItDIkn8LybOZY/Turtqiiybnlceih4ajZHfDWu9vN2Pk3kA8nk4chIniuEZcPO3u
+         eslxfZ/rttFTqng/8vcttT6hZTBms2hxHqN4p5Y2mwSJNIdW2PD/l/Ee2Icg+1onBo0B
+         DkJAOC2JXSWIhcp6vc9VQtp/lS/iHD/Q1/i7mSN40EyuOhQUB7k3IGt24ChXffDOxR/Y
+         MjDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796893069; x=1797497869;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GPq7uQPqPKPgohCnh2Bp+2kGIalCDKRegstiTGHLe1o=;
+        b=CMa+wtpD2f2PcVR5XqzjtQ3bGKLz+eKFS6OoPWGb7oZEswsRd1I8vjx9mBGPudoENZ
+         0iWNyiyzrvFb5HWu3yRYrkv1BKOS8dZJsMBBpTHdx6VJiNbvej29NNc3TwxyvuYCwOnw
+         mQKo8shNVHktFr3BgZZUEaJbUOgGg2RO7Cs9VyBJeVCeq2R+0cBbgrFvju2ehN2lOkYo
+         ybBbZtrx5Ntb0m0ZDu1YpDp42pLUQc276LSfdgBSzP1CMBMiAROl6WXqeriVn35+pWR/
+         dKXMbLc82yAF7pTvkcgdJQtT+Ci45YRHmsumK7FTyYScybxqMwuNoUOMtVtGZRGCyBuU
+         CNig==
+X-Forwarded-Encrypted: i=1; AL+hErELmARcM7N+hlyjvhQ1I600qmTK9kzE9XyTLBrRfhJUiHbHqezGA36qbrp3ZhCHDRqfrT6jCws+7WHO@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYk0HXgjtq8yoGKoNRR1DoZD/xzza6D9wXWwlt9KNvD08yfen/
+	xAnJ4UQFod2r72STGZtBzTC/Wyt6TEOWBNEO51Y506rvIss2Venh/I0K
+X-Gm-Gg: AZFdTZc0y/wnyXRA4qo23aMU6zFqR6pIShH4Crcx/xS0mkwpwNddYZKrNDJyKRrbSvz
+	Vw/WQZ7GoJbRN2aGPdT2dgoGSMwaUQJS8bQuQPAPQ1ZusgxId3azY1mdDUGACp9QISuRunBf2Wi
+	cE77hpd6exST1oeKPrNNmdjcrdTxCqg/NyvcNy+rw1NxiyX7YtkZMIw5Szngk7vg9mk915yK1gl
+	6AvmMDaN57ETaxceJLSknD2/S+w7IvYZd4sYgSBbf9Orb4ByegFnexYOqVXaM1hcpl4hmtftIl+
+	8n/+Oi2VTNyYuAgIXQ2MoJTlCVaDLhxWdp31DImlE2uKCgDkL34NvA/YE/PGuQbKOOuq4AduOti
+	WkdRpTbUdMVHVGoMNimIT5jEZZWHjTEekRN0wRu5qFf4x5pQcUBwI/5ecqZ28XQaw0OYDLKmFeC
+	07h6AuNBQj+x0mwV6J6Wsmkihaxn2Ps5M6IhGrBgcl2H4I1thaXe21BHsNTwrQK90Ab89y6rSms
+	wMUltAQlz9sFR3nrQdrW6tbSSjayAvnhtpI2w7tVCOwRhgFvdYuO+GXPDWsTAQcx2mZbhDlaxPO
+	zeR7o6mwS+0F6oplILcnh9U7NwJeHUcx/9vYnaMRSm5YoeXxO3lQyWXKPXlTlhxCBasywMEtgG6
+	rqPA+
+X-Received: by 2002:a17:903:2289:b0:2ef:d99d:479b with SMTP id d9443c01a7336-2f42c545725mr52109265ad.56.1796893069237;
+        Thu, 10 Dec 2026 00:57:49 -0800 (PST)
+Received: from [172.19.1.51] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f434deb6d6sm30091985ad.56.2026.12.10.00.57.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:57:48 -0800 (PST)
+Message-ID: <0f485390-98d5-4356-ab0d-21af4e7ba0d3@gmail.com>
+Date: Thu, 10 Dec 2026 16:57:44 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,108 +93,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208175752.2626037-3-charvi.mehta@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+To: Markus Elfring <Markus.Elfring@web.de>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
+ Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261210000342.1841100-3-shanchun1218@gmail.com>
+ <b0dc032d-fa43-4f36-86c6-117af5cdcd74@web.de>
+Content-Language: en-US
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+In-Reply-To: <b0dc032d-fa43-4f36-86c6-117af5cdcd74@web.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 05:57:15PM +0000, Charvi Mehta wrote:
-> +static void mali_vpu_assert_reset(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	if (!vpu_dev->rst_count)
-> +		return;
-> +
-> +	reset_control_bulk_assert(vpu_dev->rst_count, vpu_dev->rst_list);
-> +}
-> +
-> +static int mali_vpu_deassert_reset(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	if (!vpu_dev->rst_count)
-> +		return 0;
+Hi Markus,
 
-I don't get why this is needed. Above and entire wrapper. You requested
-optional resets, right?
+Thanks for the review.
 
-> +
-> +	return reset_control_bulk_deassert(vpu_dev->rst_count, vpu_dev->rst_list);
+On 12/10/2026 4:44 PM, Markus Elfring wrote:
+> …
+>> +++ b/drivers/dma/ma35d1-pdma.c
+>> @@ -0,0 +1,685 @@
+> …
+>> +static void ma35d1_issue_pending(struct dma_chan *chan)
+>> +{
+> …
+>> +	spin_lock_irqsave(&ch->vc.lock, flags);
+>> +
+>> +	if (vchan_issue_pending(&ch->vc) && !ch->desc)
+>> +		ma35d1_pdma_start_desc(chan);
+>> +
+>> +	spin_unlock_irqrestore(&ch->vc.lock, flags);
+>> +}
+> …
+> 
+> Under which circumstances would you become interested to apply a statement
+> like “guard(spinlock_irqsave)(&ch->vc.lock);”?
+> https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/spinlock.h#L642-L645
+Thanks, I will use guard(spinlock_irqsave)() in ma35d1_issue_pending() 
+in the next version.
+> 
+> Regards,
+> Markus
 
-Open above function and look what it is doing - what happens if
-num_rstcs is 0?
-
-> +}
-> +
-> +static int mali_vpu_get_resources(struct mali_vpu_dev *vpu_dev)
-> +{
-> +	int ret;
-> +
-> +	ret = mali_vpu_get_clocks(vpu_dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return mali_vpu_get_resets(vpu_dev);
-> +}
-> +
-> +static int mali_vpu_probe(struct platform_device *pdev)
-> +{
-> +	struct mali_vpu_dev *vpu_dev;
-> +	u32 pid, rev, patch;
-> +	int ret;
-> +
-> +	vpu_dev = devm_kzalloc(&pdev->dev, sizeof(*vpu_dev), GFP_KERNEL);
-> +	if (!vpu_dev)
-> +		return -ENOMEM;
-> +	vpu_dev->dev = &pdev->dev;
-> +
-> +	vpu_dev->variant = of_device_get_match_data(&pdev->dev);
-
-You do not have variants, how is this possible?
-
-> +	if (!vpu_dev->variant)
-> +		return -ENODEV;
-> +
-> +	vpu_dev->regs_base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(vpu_dev->regs_base))
-> +		return PTR_ERR(vpu_dev->regs_base);
-> +
-> +	ret = platform_get_irq(pdev, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +	vpu_dev->irq = ret;
-> +
-> +	ret = mali_vpu_get_resources(vpu_dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = clk_bulk_prepare_enable(vpu_dev->clk_count, vpu_dev->clk_list);
-> +	if (ret) {
-> +		dev_err(vpu_dev->dev, "failed to enable core clock\n");
-> +		return ret;
-
-Ddon't upstream 5 year old code. The syntax since long time is return
-dev_err_probe.
-
-> +	}
-> +
-> +	ret = mali_vpu_deassert_reset(vpu_dev);
-> +	if (ret) {
-> +		dev_err(vpu_dev->dev, "failed to deassert reset\n");
-> +		goto err_clk;
-> +	}
-> +
-> +	mali_vpu_read_version(vpu_dev, &pid, &rev, &patch);
-> +	dev_info(&pdev->dev, "Mali VPU device product ID: %#x, revision: %#x, patch: %#x\n",
-> +		 pid, rev, patch);
-
-Drivers should be silent on success. Above also does not look even as
-useful debug, because this is basically static data - deducible from the
-compatible, no?
-
-> +
-> +	if (pid != vpu_dev->variant->expected_hw_pid) {
-> +		dev_err(vpu_dev->dev, "unexpected hardware product ID: %#x (expected %#x)\n",
-> +			pid, vpu_dev->variant->expected_hw_pid);
-
-Hm? How can you probe on unexpected hardware? How is it possible? Drop.
-
-Best regards,
-Krzysztof
+Best Regards,
+Shan-Chun
 
