@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928792;
-	b=JznHFduNBWHfVcsR8sfY9aMalrzjXwCVBMQtbZTKKKggNmqlHvjg3B10yatPPV1PRD47
-	 2RbC2hBDidDqy96huPEOw5ROYAWyMq1V8qlroSdAftFXVLt+rV1NM19EqaTT01vaTyOrX
-	 ehm9oxMWqt6PVNtRwLeRt2V4c/6UoLzdRyaUNnpN5VonwetvhaQs+m2+rotXq2dwE1nVY
-	 AkwcmocdJ0P4LDuaOaOAVbnYqOG7A0eAPB5nU8dqXJgi3sV3BFJ+xFkr08EvX9asbGZ7a
-	 5LcSpS1PLsGmaqHthcDD8ScS/7EhEjWTp2qG4W8XLIJ2wRQBf5FTeB0gwterkwXegwg==
+	t=1796928881;
+	b=rWvUa0PHux+pEQkNq11XrqUuXsH6xpQuoz/b5XUisRhs1ttrdycLCNE1emC0Wt2Md6lT
+	 A09+JERnJsabeWGdrrx5PSCl+SX8ajWdtEiFzqclhNi4IoDQwqbsCoYIPZsw1d+SG0+Km
+	 qq9Ulv2lB5731Nc5WF0Igql1p5SnfSj53ZNvbCCB8Q4J8Layi/EUkGVzmlAvLJEwgCmnk
+	 QO4z/HGNzsbMxPFIlt5/smJAhjSysDSFJNeJTIBT5aZvd0PrdLNdTaddxPrXqMyqDTmri
+	 YwibtZBgUvC/gtYZfOZ2QG16/bi52/uniaZgfzA1logTnbWyA8U4uGKmrF4RI70+eyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928792;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q8XBKGdJwGg1fuJgoUzR/y+FPtjLRdXt33R85GVZyhc=;
-	b=o+Eanx9mt6yI6R4z+pOiGZBHsc9OUtoiN1pxy0qXxeefU/gi08eyqa/vUnWqYH8QNKmb
-	 sHVre32L4KwQKDpdqNY42zom6YrlSzByOBHuf6t4nS7GWw7ixghWiD6n2u7d4NE88qipo
-	 +QJNqBivMfpMIA+Mb5uAvze8UQwV9FH210OZxrZbh/oe69mk6oVBiDrRYqjGNB7+FMAAF
-	 /QDvogEZM7UbcSwnvp9ksbECImMtQgZzgwZrsaGoRuubhzuaeasXO1ekpOe8/nT++fmtR
-	 wdd0sd2mf5eDzz1NO8DypESSjdmRM0wURC2kLqkX62s2oMa9gmqGelV0Q99L6uUaK1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928881;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
+	b=McGFOrzKBf2qk6d8SER+zweIhGFj+sKBNrCKKurm+HNebAxLtyy+vXyU2OKom4z0hGGd
+	 BFh66dZloL7I4+vHIpOfrfsYP/bcR7TS+LElrRIi4miks5YpZOXnPi3eYUcP/H4hHFcco
+	 jpsOZWF8JQjaf2LdKIv+N91wEMqRuS6kAXePuWKocqpgUsShE2B4drBkm6P+FFfTTynbM
+	 cR4h3yIqEx8ITj0m/OdFxBVu+At02iM0+LN8ZmBP6V9uwoayixp3fkzbnU01kM9Im9hab
+	 ZQu6V7pbu0HBUzGSN+0py+6HXjNmEUqbE7KJKW2kkaGKVEB/OFotRWRhqnFRg7izR4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFBm4bZq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2B7606A33B
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43648606A31A;
+	Thu, 10 Dec 2026 18:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFBm4bZq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A93C1F00A15;
-	Thu, 10 Dec 2026 18:53:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maqrMVaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3431F0092B;
+	Thu, 10 Dec 2026 18:54:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928792;
-	bh=Q8XBKGdJwGg1fuJgoUzR/y+FPtjLRdXt33R85GVZyhc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MFBm4bZqaC22fOpTqUPn07nubfOuy1b505gKpddWz0i+VY+5wv5/1QXLaquU2w8Fc
-	 HUAnVmsEFQn3y7iLocpjp5pNLjCOBP4NKrj3YMFz98QQXmi+pXUaijhC/0MY8m8Avw
-	 0t25nN6S2Hz+H+Mzah5MtsmEsdvm/uyAMD1UHwcdNx+3jzcmcggB0mQtHvRSnfIZVN
-	 aK4DalJs2PCihYoZhxyemoA7Rw/QNRaRpXulXWJNThMMN38KBjrPpjEQwHGgeuOsvW
-	 dOAk4/JHgMU5K/AJUcW4uJbGWmf29MxQzRBQoE8R9u4KoOkkAQ5APnFxCbKRpuFvQC
-	 hR1Tz1DY6BjlQ==
-Message-ID: <sashiko-outbox-261880@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 18/21] phy: cadence-torrent: rework suspend/resume to
- restore link config
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796928880;
+	bh=MVv05lSBU+ikcZWNSvGlsxPJKM2wrxelX9tgmcJYACQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=maqrMVaF3XO9wZfz0UEz/G1jLWRMgiEG7Pqe3vX7tO/8FOoBef2vCTazaB8YWgJBh
+	 EjzqjAadozO2Ivc5+5l2G34zyP6yXaY69RQiNvDCtYYUF+kqsuNThn6N4WIAz3zLPb
+	 6nUUYsJjhVU761m8oEGY8r7MZyYSDYehpEBmZY8a8eS7yzDaQDRePRLYrwUpJmLOrr
+	 AXI1jjTVAx3ysOjy0z10RzN1T79F677gk+J/hbbRRKIKrJysn/aJABTlLjGGRrtiCq
+	 EtiVLzjA8fgzt+Ipeua5wA+mBUWf6F4VjkBuRWoPgs/vSW9tbKjkMQu2sv2JdKhykl
+	 F13Ih+e7lx8qA==
+Date: Thu, 10 Dec 2026 18:54:36 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
+Message-ID: <20261210-aviation-catcall-6e911dcccdd3@spud>
+References: <20261210082710.7-1-emfox@debian.org>
+ <20261210082710.7-2-emfox@debian.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,214 +64,152 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:53:11 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Yr3tf83WmYOnmqGd"
+Content-Disposition: inline
+In-Reply-To: <20261210082710.7-2-emfox@debian.org>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] phy: cadence-torrent: tp_resume_noirq() accesses DPTX MMIO
-  while DP PD is off
-- [Medium] phy: cadence-torrent: uninitialized rst_asserted deasserts
-  unpowered links
-- [Medium] phy: cadence-torrent: tp_resume_noirq() error path desyncs
-  rst_asserted
-- [Medium] phy: cadence-torrent: tp_resume_noirq() unconditionally
-  restarts active links
-- [Medium] phy: cadence-torrent: tp_resume_noirq() skips
-  tp_dp_phy_init() on DP restore
-- [Medium] phy: cadence-torrent: tp_suspend_noirq() disables refclks
-  before apb_rst
-- [Medium] phy: cadence-torrent: missing mutex in tp_suspend_noirq() /
-  tp_resume_noirq()
---
+--Yr3tf83WmYOnmqGd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit aed2a1e02c4eadc3e997fcd621cc12f48450b2d5
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
-
-phy: cadence-torrent: rework suspend/resume to restore link config
-
-This commit reworks suspend and resume to track PHY and link reset
-states via rst_asserted flags, keep reference clocks enabled when links
-remain powered on, and reconfigure and restart links on resume when
-needed.
-
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index 6e36a19053dfa..5b159aa156337 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-
-[ ... ]
-
-> @@ -2817,18 +2867,20 @@ static int cdns_torrent_phy_probe(struct platform=
-_device *pdev)
-> =20
->  	tp_data->already_configured =3D tp_is_already_configured(tp_data);
->  	if (!tp_data->already_configured) {
-> -		ret =3D tp_ref_clks_init(tp_data);
-> +		bool ref_clk_changed =3D false;
+On Thu, Dec 10, 2026 at 04:27:09PM +0800, Emfox Zhou wrote:
+> The eMMC PLL on the MStar M7642 (MediaTek MT9652) has no continuous
+> frequency control: it is programmed from a table of sixteen enumerated
+> settings, each an integer part, a 16-bit fractional part and a post
+> divider.
+>=20
+> The gate is not part of the PLL block but lives in CLKGEN0, hence the two
+> register ranges.
+>=20
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+>  .../bindings/clock/mstar,m7642-emmc-pll.yaml  | 71 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 72 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/mstar,m7642-e=
+mmc-pll.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll=
+=2Eyaml b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+> new file mode 100644
+> index 000000000000..03da95b40ba7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+> @@ -0,0 +1,71 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/clock/mstar,m7642-emmc-pll.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +		ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
->  		if (ret)
->  			goto cleanup;
-> =20
->  		/* First be sure that all the links and the torrent PHY are in reset */
->  		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> -			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
-> +			ret =3D tp_control_link_reset(&tp_data->links[i], true);
->  			if (ret)
->  				goto cleanup;
->  		}
-> =20
-> -		ret =3D reset_control_assert(tp_data->phy_rst);
-> +		ret =3D tp_control_phy_reset(tp_data, true);
->  		if (ret)
->  			goto cleanup;
-
-[Severity: Medium]
-Can leaving rst_asserted false when already_configured is true cause
-tp_resume_noirq() to deassert resets for unpowered links?
-
-Because tp_data is zero-allocated and the already_configured branch
-skips tp_control_link_reset() and tp_control_phy_reset(), rst_asserted
-stays false for the PHY and every link even when nb_phy_on is zero.  On
-a multilink PHY where one link is powered on and off while another is
-never used, tp_resume_noirq() restores resets from !rst_asserted and
-deasserts the unused link's lnk_rst while phy_rst stays asserted.  If no
-link was ever powered on, both phy_rst and lnk_rst are deasserted on
-resume and left deasserted when the next tp_suspend_noirq() cuts the ref
-clocks and asserts apb_rst.
-
-[ ... ]
-
-> @@ -3054,52 +3106,100 @@ static int tp_refclk_driver_resume(struct tp_dat=
-a *tp_data)
-> =20
->  static int tp_suspend_noirq(struct device *dev)
->  {
-> +	int ret =3D 0;
->  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
-
-[Severity: Medium]
-Should tp_suspend_noirq() and tp_resume_noirq() acquire tp_data->lock?
-
-All phy_ops callbacks serialize register writes and state updates with
-tp_data->lock.  The DisplayPort consumer cdns-mhdp8546 has no PM
-callbacks and queues hpd_work on the non-freezable system_wq, so a work
-item queued before suspend_device_irqs() can race with noirq suspend or
-resume:
-
-CPU0                              CPU1
-tp_resume_noirq()                 cdns_mhdp_hpd_work()
-  reset_control_assert(phy_rst)     ...
-  tp_configure_links()                phy_configure()
-    tp_reg_set_bits(...)                tp_phy_configure()
-                                          guard(mutex)(&tp_data->lock)
-                                          tp_dp_set_rate(...)  <-- race
-
-Unsynchronized register read-modify-writes, reset toggles, and accesses
-to nb_phy_on and rst_asserted can corrupt PHY configuration or cause
-tp_resume_noirq() to time out and fail resume.
-
->  	tp_data->already_configured =3D false;
-> -	tp_ref_clks_uninit(tp_data);
-> +	if (!tp_data->nb_phy_on) {
-> +		tp_ref_clks_uninit(tp_data);
-> +		ret =3D reset_control_assert(tp_data->apb_rst);
-> +	}
-> =20
-> -	return 0;
-> +	return ret;
->  }
-
-[Severity: Medium]
-Does this leave the reference clocks permanently disabled if
-reset_control_assert(tp_data->apb_rst) fails?
-
-When a suspend_noirq callback returns an error, device_suspend_noirq()
-aborts without setting is_noirq_suspended, so tp_resume_noirq() will not
-run to re-enable the clocks.  Because tp_ref_clks_init() is never called
-from tp_phy_on(), subsequent phy_power_on() calls will time out waiting
-for CMN ready.  Asserting apb_rst before calling tp_ref_clks_uninit()
-and clearing already_configured avoids this.
-
-[ ... ]
-
-> +		/* Then configure all the registers */
-> +		ret =3D tp_configure_links(tp_data);
-> +		if (ret)
-> +			goto failed;
-
-[Severity: Medium]
-Does restoring a DisplayPort link here miss tp_dp_phy_init()?
-
-cdns-mhdp8546 calls phy_init() only during probe and has no PM callbacks
-to re-invoke it on resume.  tp_configure_links() reprograms the SD0801
-CDB registers, but tp_dp_phy_init() is the only place that enables DP
-AUX (PHY_AUX_CTRL), configures active lanes via tp_dp_set_lanes(), and
-deasserts DPTX PHY_RESET.  If the DPTX block lost power during suspend,
-tp_start_link() -> tp_dp_run() will time out and fail resume.
-
-[ ... ]
-
-> +	/* For each link, if it was powered on and not held in reset,
-> +	 * wait for the link to start up.
-> +	 */
-> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> +		const struct tp_link *link =3D &tp_data->links[i];
+> +title: MStar M7642 eMMC PLL
 > +
-> +		if (link->phy->power_count && !link->rst_asserted) {
-> +			ret =3D tp_start_link(tp_data, link);
-> +			if (ret)
-> +				goto failed;
-> +		}
-> +	}
+> +maintainers:
+> +  - Emfox Zhou <emfox@debian.org>
+> +
+> +description: |
+> +  The eMMC PLL on the MStar M7642 (sold by MediaTek as the MT9652).
+> +
+> +  The block has no continuous frequency control: it is programmed from a
+> +  table of enumerated settings, each an integer part, a 16-bit fractional
+> +  part and a post divider.  Only the rates present in that table are
+> +  accepted by the driver.
+> +
+> +properties:
+> +  compatible:
+> +    const: mstar,m7642-emmc-pll
+> +
+> +  reg:
+> +    items:
+> +      - description: eMMC PLL programming registers
+> +      - description: clock gate for the eMMC PLL in CLKGEN0
+> +
+> +  reg-names:
+> +    items:
+> +      - const: pll
+> +      - const: gate
+> +
+> +  clocks:
+> +    items:
+> +      - description: reference oscillator the PLL multiplies
+> +
+> +  clock-names:
+> +    items:
+> +      - const: ref
+> +
+> +  "#clock-cells":
+> +    const: 0
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - clocks
+> +  - clock-names
+> +  - "#clock-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    xtal: oscillator {
+> +        compatible =3D "fixed-clock";
+> +        #clock-cells =3D <0>;
+> +        clock-frequency =3D <12000000>;
+> +    };
 
-[Severity: High]
-Can calling tp_start_link() from tp_resume_noirq() access DPTX MMIO
-registers while the DisplayPort power domain is still powered off?
+Please drop the provider node, the tooling will falsify one for you.
 
-On TI K3 SoCs such as J721E and J784S4, the Torrent PHY's dptx_phy
-region resides in the MHDP power domain, separate from the serdes power
-domain.  Because cdns-mhdp8546 keeps the PHY powered on across suspend
-and has no PM callbacks, genpd_suspend_noirq() powers off the MHDP
-domain during suspend, and on resume the supplier serdes4 runs
-tp_resume_noirq() before consumer mhdp runs genpd_resume_noirq() to
-power it back on.  tp_start_link() -> tp_dp_run() then accesses
-tp_data->base while that power domain is off, which can cause an
-external abort (SError) or hang the interconnect.
+> +
+> +    emmc-pll@1f247e00 {
+> +        compatible =3D "mstar,m7642-emmc-pll";
+> +        reg =3D <0x1f247e00 0x100>, <0x1f201790 0x4>;
 
-[Severity: Medium]
-Should this tp_start_link() loop be inside the reconfiguration if-block
-above?
+This looks wrong, probably the "gate" register region should actually be
+a reference to some other syscon.
 
-When the PHY keeps its configuration across suspend (such as during
-s2idle), the reconfiguration block is skipped, yet this loop still
-runs.  Because tp_suspend_noirq() clears already_configured,
-tp_start_link() calls tp_dp_run() on active DisplayPort links and cycles
-live POWERSTATE_A0 lanes through POWERSTATE_A2 and back without consumer
-link retraining, disrupting active display output.
+Additionally, perhaps the whole model here is wrong and instead of
+having one clock, you actually have two: the pll itself and the gate.
 
-[ ... ]
+Given the name of the region the gate is in, I find that to be probable.
 
-> +failed:
-> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> +		tp_control_link_reset(&tp_data->links[i], true);
-> =20
-> +	tp_control_phy_reset(tp_data, true);
->  	return ret;
->  }
+pw-bot: changes-requested
 
-[Severity: Medium]
-Does updating rst_asserted to true in this error path desynchronize it
-from nb_phy_on and power_count?
+Thanks,
+Conor.
 
-When tp_resume_noirq() fails with nb_phy_on > 0, the PM core logs the
-error and continues resuming.  Leaving phy_rst asserted with
-rst_asserted =3D=3D true while nb_phy_on stays non-zero causes later
-tp_phy_on() calls on sibling links to skip deasserting phy_rst and time
-out, and causes future suspend/resume cycles to leave powered-on links
-permanently stuck in reset.
+> +        reg-names =3D "pll", "gate";
+> +        clocks =3D <&xtal>;
+> +        clock-names =3D "ref";
+> +        #clock-cells =3D <0>;
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..4cc274b02d8b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3328,6 +3328,7 @@ S:	Maintained
+>  W:	http://linux-chenxing.org/
+>  T:	git https://github.com/linux-chenxing/linux.git
+>  F:	Documentation/devicetree/bindings/arm/mstar/*
+> +F:	Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
+>  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
+>  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
+>  F:	arch/arm/boot/dts/sigmastar/
+>=20
+> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
-e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D18
+--Yr3tf83WmYOnmqGd
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxr1bAAKCRB4tDGHoIJi
+0kC8AQDwp8ijFWsBwCGzfsKqcsnhnPRxIc4v64b5/B1FBz8RSgEAlgIa15WeD+WR
+DMCPXLxKV7aog6vchjA4d+VUVRsVRwc=
+=Zwbb
+-----END PGP SIGNATURE-----
+
+--Yr3tf83WmYOnmqGd--
