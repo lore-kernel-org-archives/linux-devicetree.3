@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908079;
-	b=Oz3RpRCyJkGSPSO5L4CMAhd+JAc71LyD4S3hkh5gSmiiDmPAjB0UIXoIpZUBAKAn+TDN
-	 ydzvbpzg/iUV/WAKPYcWELlIvd+CX9S4mqNrp07/dMcHogOCRcLBPM7jUrZ0BPBZvh3aG
-	 aHewRjUAbKce/YurFfaOSmKOvtIOXamfkP/J3N6JEGZ7nEmLBs0jUpVON/tbqyxjHGX8Y
-	 P3hFLsWGjzy0Beaiewgz9azuQ6sKOX1TEAyq7jFtEsUKImX3dVuN33DAPTPLBV5Zx8qah
-	 1kHhXfRfW90Q2sqOgN4M00l7gCgOWunhYx/EYCH8Ux8wwRkTvTRgp0mmC4aIh0BDpOQ==
+	t=1796908106;
+	b=IFAyrbQf4kRCQStqdZHgf1fbTvrYe5R3/7KWK0vMsuObURVxZuWbx1CReeoqHNJaYCCn
+	 17sbEF6bZraFyC7CNHb3d6yiExR+NmCzXlb1dqmHl7OeIwO/bkt8mrGflM0ZdIO97tTTC
+	 9kMTRqte+io3t4RtA1A4yISp38HAefybXVmRlAOKSAYBfZeaV4pcEQPD8WwjRhUndIKzl
+	 A5CMJunCOiDE8EQ5e6//FtUvy79+1m8HCny3qjn58zB3QSZgA7BhLHXe2mY7dMXY0cBG8
+	 NRlTCKPicjBmKUQ/r+JFC1514W0WYFms5UoMIZ/iJ3TaBoPNY0eKdoFhlPxtg47dhjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908079;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
-	b=o32luV9GNLe3kjsoPy2G5/MxYgUTcesUV+SzhCnJZU7FO4u0CnSyr0paGB9KH1pG8lvq
-	 wN6Efbq96r9JPLR2pHgMfJyDzCTpAH2VrYsEfK45q0xTxACpcnGwkxRAQff9gc3cJmN5N
-	 kNh1r8OQ4dGgVMmalqkGdVOVoUJybvNSIqB1S7/UoTCVO0QoNxVxbgbjU8C4j7lPqsqNg
-	 eRU56TJQ4R1dUadJSjQGBb1gp4k4CKTdQzPuA10p0ehzhVclIDNSjSjCkxkrSesw26WYy
-	 oTJ597YrskUl2FqVR5NtSvWGxnnPIf7dCAVbJDJn7vn1V8edbvdzDp0HZXaqetPxMOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+	b=qfBsRVK4Tccp7AHLmvaKfKqt/lSLWk8Twgz6zw0Fzje+WdUfuGI3GUQK0ScDTRTQ0N6O
+	 cTSEA3+rCEkN3QEd3EtTUiElaKuYnG4u5Gs1NVliPaiuYRyp+WD5trRYE2Keom/6gjP58
+	 dJuOGwytT7Zakh+JwJp5rOCfdfXUzMAT0vTv1vPncNES18YGFe5YKQ3VBnkvqnBSE55Bo
+	 VO+Ukd535FNc409j6dcYfOm7KrJ8WbP2KrnmlVvT4W5F305JnT61syUBxwmNYzzAe6Nzj
+	 LzMM1KUxhT4JikxdkbDS0zpk4wHsskHBq1Kf38S0KUgeuP1KLBawEDPRjJUlO3Oqn2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqvfpY7h;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E89606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02B4606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F02B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fkm6ibcE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52C81F00A11
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:07:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908078;
-	bh=xeguEnXyRcEidHyYSxYcqUbTVg3J3hoyoQLYF/LEi2c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fkm6ibcEvuamxZ3xIhiOn89A8q1RUrauc4leWO6g3HjIx018Mkq0AU3ANYDnD7TBV
-	 9NP7PGZQYGmFQnMMI/A3BhBdSaBixA6IJAcUhbLJpJM/riiz+O5xcRd48kOmTK/YxT
-	 0EBKpw0k43LPAV3XJ35HTx8xtcwqcTW1qjxhvS6iQ48+DJFjYXgf7kWdcNlKxO+Gyy
-	 O34Amc7hur1U67HHIvvqO/9/06FfPs6ZDY0u1+3DCAT/OOQmYJwvz4u/CmqpNZ8b9/
-	 DFtnpHjijW+Z5Q2pHEqxLGksocYkAXkDd0YwU6BlIYOxIm+EJ/r5imR9rRgg3szvd2
-	 1gOF7gdkkn0Dw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso382260e87.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:07:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHmXVb2q/h9/0STmgKf/LY8HvLK4H1wRXLgrXY/Y0MlhWbTFTYiCA8pzfL0aEq/g3+2znB5BbTfTqY0@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+HNRty/E+Tw8BpaV0c61iGELG2e2yLR6d5pvkFVJLNRjxiO0m
-	qVIPNkV0KYg8oqNU9E0cQsB8D0PLbt4jxPRHrii9LBXALLciCV5WfdTqAQxG8xORxz8mDFMaUAH
-	M2oTVn3hPf/DTRuLv8dJj37PXRM215+E=
-X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
- 2adb3069b0e04-5c3b4b31822mr1762136e87.13.1796908077677; Thu, 10 Dec 2026
- 05:07:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqvfpY7h
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so6841915e9.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 05:08:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796908104; x=1797512904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=WqvfpY7hXjXUGcPuWzPMdUd1zZYRIpdMJwsHO9ArENpkBzUCoRrob0wG4ghUoDQOOn
+         a/G2oTi2Tsqs/vutslPkcLnzSiFzSV141QV6R4W6mJwS5RqBDVyGYPHB0HcFqhqfU/f0
+         L74lgGGLqQztgOvk8CQHaCPSXiZ8Tw7Ffk8yZKPHX6deqEVt10wAhBk36XNB8eV8F34r
+         RRGT9A+SQVHWB89O+631WmEzyVR3HWyc1tDNOl8TSiRX/cF6kAkvQ5vaF18R46qqoAZf
+         nyr8Lvp3FxMUui1iAf3twO0tDDj3M8W7zuB2WngrmqO/V1Xk5gc8ZlAgaTQ+bwIUtzcN
+         ZCRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908104; x=1797512904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R1Yt0OpUKyvRd1SFwcdgqc+s4gbfywt+EqWgnmWZojY=;
+        b=k7zSWLBPsMXrnOqNKhAJDIwwBo/xN4hKwobJ/gLbfWKRGQJLkRpDtRXq+mZPTcjuKM
+         bavONJn2HXRfO11MAK+uQvCG5UdO+zp+4+CLx02ALKsKmo0WPEuWwvc214CoXVPpCs+v
+         FbSm20qRTEAzhsHDoEf/7wh6MAtVHB5ymaKvpnL1B8M26a8nupAQtf9oG8Hspb10h4p0
+         5troSqCjyBlSkZgaBfZP9Wg7j6MuFU8ktZP6tTAzMUeNZuEGzk8mhn91HY0+fqq0/J2v
+         6N7xBEmUZVmTzigz3GhVGASHc4fjis2BlHG8WlLStvvbUSJSvn1MBB6Fk4olDiBvUQgr
+         BEVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEjC1THWxWKocG4u4FKioLgpHCafch+H/KDleVaEjnBsB1mhrKOSwWYHExCFDTGCHlkMmpO/FX3/DR9@vger.kernel.org
+X-Gm-Message-State: APuU4Z8akmz22SfQcATNWnvu6S7guNfuRlCFrpI79djekEvGDnbsnZtQ
+	QOPHO/OjnaR50C3j+ELB66ao6mOmT3VUzU7ZYDUA7mvbk2anH5h4QMZ9
+X-Gm-Gg: AZFdTZdmsrMtzi7xojJVXA90XAbsO9vjT95/WVTyMnItT7x7inz4RCQPvjzOm/7MzRO
+	F5tSTqZWrGyxPedQ1/kO8ZIm8Ll6V52YSfAX+lv2nvbEWBBD5rF3DvuPU1mpHcjPwZAIxRnKfbs
+	c8h9bvrd/o+0TW+/lkG/fvA8TDaNG1f1Vn0AxNTHmTPX57QVOHtpbjRUZJNbnzWOhT99oXw8OhD
+	7pyzWfCeBt7ny/+fsyk1wPZFtBAaMMeua1bNRQ4H4tKoP8G75xh1R+U5wmv27CtpMvnfjENVue6
+	GHprHx/0F8j9mQ6F9DpF/V9aeYxyPlArtzP7io4SokmJJwu+VwpmBR3ScEMjYAQZ9pCMuupQqs3
+	c+MRNCHzL41FhN4/zU/52H0i2a534Bx1Li7jMIabOLfEd14ZN8Vl5aqIl+YbbuzLfVAbQEyydJW
+	9A1qbuXDR0TGy9KJ/qTTR0IqJkS9z1MjXzixR16J+aAgO89/MBKSMRPmzTKSpUd6QnFxNJZDsMs
+	zlVHUrUq2MeXlcvsoMGZiduYhLtpAE76rSeMAgC1ySJKsZYRgsCbM2A4CCTFc6brBTKKYFtxTME
+	jLw/jxXSBSlXxU9W5gNVVN41evJ1k+pw036HnrVDQ/AxMgw3scA=
+X-Received: by 2002:a05:600c:800e:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc0ed31000mr116421155e9.28.1796908104294;
+        Thu, 10 Dec 2026 05:08:24 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4e5613sm80900785e9.15.2026.12.10.05.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:08:23 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 0/2] ARM: dts: rockchip: Add Luckfox Pico Mini A
+Date: Thu, 10 Dec 2026 14:08:19 +0100
+Message-ID: <20261210130821.2029783-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,74 +103,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261106-egpio_fix-v1-0-569d220a4748@oss.qualcomm.com>
- <20261106-egpio_fix-v1-1-569d220a4748@oss.qualcomm.com> <20261110-modest-significant-ostrich-8dd408@quoll>
- <CAD++jLkpFWWSV55LkhAa4YfckDvzB6PrHWugX0Mth=cQRYkMDg@mail.gmail.com> <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
-In-Reply-To: <6493f02a-5880-4245-86f4-1e1bf00da017@oss.qualcomm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:07:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-X-Gm-Features: Aa3M54rwlnA2B33KzWC9xPS24xhzYG04R-xK9TdBMTrFEptS5y6jDhhZdQXUom8
-Message-ID: <CAD++jL=MEFqXBXiCUuuoJypjaqWbLoNAZfv=cdJr=XsWncuOcg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: Add qcom,remote-owned for
- ownership update
-To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Prasad Sodagudi <quic_psodagud@quicinc.com>, Rajendra Nayak <quic_rjendra@quicinc.com>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Pankaj,
+This series adds the Luckfox Pico Mini A, the Pico Mini B without the
+SPI NAND. It boots from the microSD card.
 
-sorry I have a hard time understanding the patch set but I count
-on Bartosz to give the authoritative advice on this TLMM
-problem.
+It applies on top of v4 of the RV1106/RV1103 series from Weihong Guan
+[1], which adds the SoC devicetree and the Pico Mini B. The binding
+patch turns the Pico Mini B entry of that series into an enum of the
+two boards.
 
-On Wed, Nov 25, 2026 at 12:24=E2=80=AFPM Pankaj Patil
-<pankaj.patil@oss.qualcomm.com> wrote:
+Tested on v7.4-rc6 with that series, on a Pico Mini B with an erased SPI
+NAND: the board boots from the microSD card with the root filesystem on
+ext4, read and write. dt_binding_check and dtbs_check with W=1 are
+clean.
 
-> > We have instances of device trees which are maintained in Linux
-> > being used by e.g. secure world, U-Boot...
-> > So something else is using it perhaps?
-> >
-> > But I don't think the device tree should decide system partitioning
-> > like that. I think the boot loader should set gpio-reserved-ranges =3D =
-...
-> > before passing the devicetree to Linux instead, then pass
-> > other reserved ranges to other operating systems in the
-> > same physical system etc.
-> >
-> > Yours,
-> > Linus Walleij
->
-> It's being used by a downstream driver
+[1] https://lore.kernel.org/r/20261208165948.1280063-1-weihong.guan@gmail.com
 
-We do not care about downstream drivers, all we tell downstream
-drivers is to stop being downstream drivers and work upstream.
+Angelo Compagnucci (2):
+  dt-bindings: arm: rockchip: Add Luckfox Pico Mini A
+  ARM: dts: rockchip: Add Luckfox Pico Mini A
 
-> which cannot update the pin
-> muxing in any way and starts accessing the gpio's assuming the
-> configuration to be as expected and the property is set in the dt node
-> in overlay. More dt nodes will start using this property as the
-> upstreaming of those drivers begins.
+ .../devicetree/bindings/arm/rockchip.yaml     |  6 ++-
+ arch/arm/boot/dts/rockchip/Makefile           |  1 +
+ .../rockchip/rv1103-luckfox-pico-mini-a.dts   | 44 +++++++++++++++++++
+ 3 files changed, 49 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm/boot/dts/rockchip/rv1103-luckfox-pico-mini-a.dts
 
-The this should be discussed together with these upstream
-patches and not in isolation.
+-- 
+2.53.0
 
-> TLMM is a reconfigurable block and the bootloader is common across
-> multiple soc's hence it can't be responsible for platform dependent
-> peripherals enabled in kernel device tree.
-
-So maybe the idea of using a common bootloader across multiple
-SoCs is a really bad idea?
-
-I don't get it really. In U-Boot for example FIT (firmware image tree)
-makes it possible to bake all device trees into a boot loader and
-have it select the relevant one at runtime. Surely you could do this?
-
-Yours,
-Linus Walleij
