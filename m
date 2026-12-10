@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796875793;
-	b=Qm/yGgYX/uvztQ6N/zpgfjBGCg16NHPUYarB1PMBUyFDKHWAeoRkSFOac++pEdlQglHW
-	 4m8JjEN0gbPeFN4b7lkuiOJhNJvtHz6UcieSFrlCRONp/NjHTZqbMQ7jcnpI6yFxBcmyk
-	 kxd+KkxT4Ku8es7VkgbZddzrfOcAOh0d1Mz6dvNQOQke09+dy1uaz9hb9D1BQ5dQqvnhP
-	 /pT6tby/fyklCzSNClPr4UEmv7Yw3uKtLnar6g51z2WepdysRlPqzb/CNpVR+MwRIg4bL
-	 yIE2MKr8bCV4BYEzEzXw0K0nLELjc8+1UU9+9ThnyIGwBskMUXzXsf/CXgWF4q3kjng==
+	b=lUx36skEEFdMRqkUBbwOxvwCWa7K0bePMTvyLq8PmbsYyju9sP4yLMt6SBSKLZkvczoC
+	 uvqDCg1AGyUc1JpUb1Folf6Nb6dmTnTHqH52CuEA5H6AFPoEjkm+ilP/NsqSFSnx5oBzG
+	 8lgHejH3WfzqMZAGoOmrnqSjiY820F/RXUzQlm0tJ0UfwiOzZZKuy8cj4JnICIAt0CbU9
+	 7AYloZAMxrho/KIyh7AMYqVB4UAetfj37UJkEM6kxCjXwXJGDMl3mg6Sv1hrzFoGVxZzI
+	 573cvLUZyA3W8PA+pOabp6wd6in0B4Y1SYL2ZYIeRXcEXtUYIq0RhqZgcOhWPyc3d4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796875793;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0INaEHB8z70Jl5UEq1ChEZf/Fpf7hzFjgLZKIS9srO8=;
-	b=bExVYbVfllmBAWDNeesjwL9WdsKkPxgd05bB5Va55QiWOFWTQioBS5vg/FkVhGEMIKo8
-	 v6tDPnxeGkkrT23KJe+hRS8YBkkmvyFaLfriU/UEHB6bDxzPy+KlWwNPXX40yLx2akHr8
-	 nrM3ArebzGuKw+1KxO6ajImPIdMUAnnMDRdK04LWbs0Gok7VDDZ0LPZA7ubxG0Fp8bg7j
-	 4oCqeKAQqZVuIn136TTUMMgVAwbz1KgUkZ3jEJM4tr0ZWSXMd/w4RSZEn6aHexV5Qyr3e
-	 nVYmnmxCQuIbH+mLMfYYp3pMlogzOqQlVeJ94KE6fdsLQ8Y1viO2QTmg2KVF1FVWwBQ==
+	bh=7MJzk76tW+lXvknWnxyDr4HLizlK/TAQSGz1uSgFE/I=;
+	b=EXxmufAI71+0vrERq9Nl4mT2T3Cvn7FwT3XaJ1muMqvoHTUJPd23SqIxi4NX/QBfpcvs
+	 VdCn1sFaLYFokhbJ78T8rX3l+bY6MQuzgTrxdHb/CmaVRfj5FP6Lnk7u1tHY8fbeXLAB/
+	 ITwTUGjsOsvySEu6f3ChsMeZ1FuJy1D+BqCWAg5/f06u/JcOc12XULRKmuh3hN7CTt5jb
+	 dcU8kMT9e+GU/LB76ASpaevlHssk7eHj6EHt8tqLVrVk25t+oA47OfCIZm8iIXvSuok/T
+	 Y7DOhjXjzfjMkUsam4U0XRyFAUoSdg4HtkmXO1gHEgdZT3VrfWL+eUPBSXasxIi+aAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hQYo/OIX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKTeaENc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636C1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE19A606A32F
 	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:09:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQYo/OIX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB9B1F00A1A;
-	Thu, 10 Dec 2026 04:09:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKTeaENc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 737F11F00A1E;
+	Thu, 10 Dec 2026 04:09:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796875793;
-	bh=0INaEHB8z70Jl5UEq1ChEZf/Fpf7hzFjgLZKIS9srO8=;
+	bh=7MJzk76tW+lXvknWnxyDr4HLizlK/TAQSGz1uSgFE/I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hQYo/OIXouLMJCeBnHMxW6F8jSW2KUOXoMymITMBcLDgcI5v/I+VoGfLfxuSCS+40
-	 Cfv0Fzwa9VBPXM8BqvtdgSesE80x0x3W8HQhUtFOdGD35ho0qVJSGKNACqz9yqTwwy
-	 B9ovH41jJaE6P8hiLQhZbjuZoPPLC5yfMcFQwRVZkkwDuRK4qEg5MRR1sRfK5AD21i
-	 U4POMc8EuLDBigNsnv6sCXkMSWtHt2F4CdUlG9gXOqwiAIDvOzIyM8BRA5kQWuPpR8
-	 BuDUtoUh8b/HDUhRjUqomvIEpPZPXomr95soKYyDEK6nnElAKQ3zgkpmF4pMKRjVMK
-	 CuqA6QLYvZ+fQ==
-Message-ID: <sashiko-outbox-260149@kernel.org>
+	b=JKTeaENckfpwpuefTUyXoBPWFGu+XvMqZ1qBvxzZ0Mby/UCmY/Lh7mj6HiQQj/XUr
+	 LgQtHjCEK0euzG0vtkCMyJz8zT9CmiFvVrQ7bWx59mg4KTc+6H0BXuaSkjXz11G8F3
+	 5dDBu5Yiy/0Y82cY6/FHnonm9Y+B/06sd0aeSpUn5yR1ZGRyLXbMZzdB8q+dsvB2oX
+	 0zTiuhC9YrB50t6tmOZbRJ4BLeI8ShGP8B9KJS8BAi7k2rgywyX8pvrAtDmfESET8I
+	 PoQfyQXkGw9lQLQvJ8WOT7btikVroh17Ud0jQftp2yTs9+67xyQKetOqETPeS3SkiY
+	 ZhaD12ygIvzhw==
+Message-ID: <sashiko-outbox-260151@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 19/23] net: phy: as21xxx: Drive AS22xxx LEDs
- via IPC SET_LED
+Subject: Re: [PATCH net-next 21/23] net: phy: as21xxx: Support reversed MDI
+ pair routing on AS22xxx
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cristian Ciocaltea" <cristian.ciocaltea@collabora.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-as21xxx-gen2-v1-19-f38c790f65bb@collabora.com>
+In-Reply-To: <20261209-as21xxx-gen2-v1-21-f38c790f65bb@collabora.com>
 References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
- <20261209-as21xxx-gen2-v1-19-f38c790f65bb@collabora.com>
+ <20261209-as21xxx-gen2-v1-21-f38c790f65bb@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +61,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:09:52 +0000
+Date: Thu, 10 Dec 2026 04:09:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: phy: as21xxx: as22xxx_post_fw_setup() clobbers LEDs when
-  none registered
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: phy: as21xxx: pair order unapplied when first
+  config_aneg() is forced
+- [Medium] net: phy: as21xxx: missing -ENOSYS check in
+  as22xxx_config_pair_order()
+- [Low] net: phy: as21xxx: as22xxx_config_pair_order() does not ignore
+  -ENOSYS
 --
 
-commit 8c0aa0e7112af01d5e0bae121c1fab9c0fb58ccd
+commit eedda5754ae0a58575241777be15f99a4c2baaf3
 Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-net: phy: as21xxx: Drive AS22xxx LEDs via IPC SET_LED
+net: phy: as21xxx: Support reversed MDI pair routing on AS22xxx
 
-This commit adds IPC-based LED operations for AS22xxx PHYs, keeping a
-shadow copy of the configuration and pushing default LED settings after
-firmware setup when a DT leds child node is present.
+This commit reads the enet-phy-pair-order device tree property during
+AS22xxx post-firmware setup and sends an IPC command to configure
+reversed MDI pair routing when present.
 
 > diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 35b9a39c236f1..7b098460c7ad6 100644
+> index 7b098460c7ad6..97e6cc86ecb5d 100644
 > --- a/drivers/net/phy/as21xxx.c
 > +++ b/drivers/net/phy/as21xxx.c
 
 [ ... ]
 
-> @@ -1503,8 +1677,29 @@ static int as22xxx_dpc_fsm_start(struct phy_device=
- *phydev, bool enable)
-> =20
->  static int as22xxx_post_fw_setup(struct phy_device *phydev)
->  {
-> +	struct aeon_priv *priv =3D phydev->priv;
->  	int ret;
-> =20
-> +	/* The IPC gives no way to read the LED configuration back, so push a
-> +	 * known one to make sure the shadow copy matches the hardware.
-> +	 *
-> +	 * Only do so when the device tree describes the LEDs. Without any
-> +	 * registered LED none of the led_ops can be invoked and the shadow
-> +	 * copy is never used, so the firmware default LED behavior can be
-> +	 * left untouched.
-> +	 */
-> +	struct device_node *leds __free(device_node) =3D
-> +		of_get_child_by_name(phydev->mdio.dev.of_node, "leds");
+> +static int as22xxx_config_pair_order(struct phy_device *phydev)
+> +{
+> +	struct device_node *np =3D phydev->mdio.dev.of_node;
+> +	u32 order;
+> +	int ret;
 > +
-> +	if (leds) {
-> +		memcpy(priv->led_cfg, as22xxx_led_default_cfg,
-> +		       sizeof(priv->led_cfg));
+> +	ret =3D of_property_read_u32(np, "enet-phy-pair-order", &order);
 > +
-> +		ret =3D as22xxx_led_push_cfg(phydev);
-> +		if (ret)
-> +			return ret;
+> +	/* Keep the mapping the firmware defaults to when not described */
+> +	if (ret =3D=3D -EINVAL)
+> +		return 0;
+> +
+> +	if (ret || order > 1) {
+> +		if (!ret)
+> +			ret =3D -EINVAL;
+> +
+> +		phydev_err(phydev, "Failed to get enet-phy-pair-order: %d\n", ret);
+> +		return ret;
 > +	}
 
+[Severity: Low]
+Should as22xxx_config_pair_order() also ignore -ENOSYS from
+of_property_read_u32()?
+
+CONFIG_AS21XXX_PHY does not depend on OF, so with CONFIG_OF disabled
+of_property_read_u32() returns -ENOSYS instead of -EINVAL.
+
+When a PHY with pre-loaded firmware is bound via sysfs bind_store()
+(which treats the -ENOSYS return from aeon_match_phy_device() as a
+match), aeon_probe() fails here instead of keeping the firmware default.
+
+Ignoring both -EINVAL and -ENOSYS, as rtl8226_config_mdi_order() does,
+avoids this failure.
+
 [Severity: Medium]
-Can this overwrite the firmware's LED defaults when phylib registers no LED=
-s?
+Does missing the -ENOSYS check here regress as22xxx_post_fw_setup() on
+CONFIG_OF=3Dn kernels?
 
-phy_probe() skips of_phy_leds() when CONFIG_PHYLIB_LEDS is disabled (for
-example with CONFIG_OF=3Dy and CONFIG_LEDS_CLASS=3Dn).  of_phy_leds() also
-requires CONFIG_OF_MDIO and at least one available child under the leds nod=
-e.
+as22xxx_post_fw_setup() previously tolerated CONFIG_OF=3Dn because
+of_get_child_by_name() returns NULL.  With this change,
+of_property_read_u32() hits the !CONFIG_OF stub and returns -ENOSYS,
+causing aeon_probe() to log an error and fail during sysfs bind_store().
 
-In those cases, pushing as22xxx_led_default_cfg clobbers the firmware's LED
-modes and forces active-high polarity, while led_polarity_set() is never
-called and no LED devices exist in sysfs to fix it.
+Checking ret =3D=3D -EINVAL || ret =3D=3D -ENOSYS, returning early when !np=
+, or
+using device_property_read_u32() preserves !CONFIG_OF support.
 
-Gating this on IS_ENABLED(CONFIG_PHYLIB_LEDS), IS_ENABLED(CONFIG_OF_MDIO),
-and of_get_available_child_count(leds) > 0 would match of_phy_leds() and
-leave the firmware defaults untouched when no LEDs are registered.
+> +
+> +	/* The reverse order exchanges TRD[0]<->TRD[3] and TRD[1]<->TRD[2],
+> +	 * which Auto-MDI/MDI-X cannot produce. The firmware only applies the
+> +	 * mapping when autoneg runs. As it leaves autoneg disabled once loaded,
+> +	 * the first aeon_config_aneg() call always enables and restarts it, so
+> +	 * there is no need to do it here.
+> +	 */
+> +	return as22xxx_set_trd_swap(phydev, order);
+> +}
+
+[Severity: Medium]
+Can the reversed pair mapping remain unapplied if the first
+aeon_config_aneg() call runs in forced mode?
+
+If userspace configures forced speed and duplex while the PHY is attached
+in PHY_READY before phy_start() (for example via ethtool -s eth0 autoneg
+off speed 100 duplex full), phy_ethtool_ksettings_set() sets
+phydev->autoneg =3D AUTONEG_DISABLE and calls _phy_start_aneg().
+
+That reaches aeon_config_aneg(), which returns early via
+genphy_c45_pma_setup_forced() without calling
+aeon_check_and_restart_aneg() or aeon_restart_aneg().
+
+Because auto-negotiation never runs, the firmware never applies the
+TRD[0]<->TRD[3] and TRD[1]<->TRD[2] swap, leaving forced-mode links
+unable to come up on boards with enet-phy-pair-order =3D <1>.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-as21xxx-ge=
-n2-v1-0-f38c790f65bb@collabora.com?part=3D19
+n2-v1-0-f38c790f65bb@collabora.com?part=3D21
