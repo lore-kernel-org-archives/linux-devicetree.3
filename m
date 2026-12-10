@@ -1,117 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919307;
-	b=yT+NcBjmexyjmCZoy3mjW3PCFV1+WglIp5geBPgvuSeGqJBHH0YpqwkThV74zcLPbFh6
-	 SZugt44w9nOC8Zs2xmhb24CyF6ebcoyk/+GIBgAEediq2Aa+y1/gWdzBwpLBMN1I2fn30
-	 zUXYCJqK+JEK8zjwl9m4zrKBflMeTwU7AZK0EHj2T2THDll4SBkX75eCKDSB+vWMC8ZS6
-	 vS6hGiWDyvpCJ87wjDyqcv2E1q6ZNV9Dbtbb7x8Od8qJ7unoDh3F8OC7mO8EI13cOo8q8
-	 1NW8TZF15GOhGuaW9uu/3QsOIpRG00+yOptF4bUfbW0hTxYgD+ihSeORGUXXu4oqANg==
+	t=1796919323;
+	b=XsvAAhFopKqXO6A2sFBr5vJdp1Kk11hoJ4eVHqDaNOILFUFAzbo3D09nGm3emok8yIZo
+	 90JuMdyhwKHlBRvY21mf6JgDj1fy+Mk91MAM47UFKd2IPeD5j8IF9jJY3PUt/bVJgGEgV
+	 4RSfqBqLqhSj83A6sXHbV23vr584YaOuq5x44Vo1CTPwni0GCcZl16j+jgU7fh43HPHO+
+	 OhIK/IaH5nQavJchBOakhO7TEs6E/51KvpZQa8UVAJuBLHQ0i39Zcv6enMJYVGR2WMjEc
+	 GC1le5nkADGfWsYVf/F5zoj8J2yk8ftsDpxUXzjrjy3ppXdfgN27LzLHU/SiDHEhc7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919323;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R1YzSeQoQAvY+xm7vMchXlg7DRqLL3HzWO2nn6Jcrqc=;
-	b=dlV+bv9rpIybIM0uX58FyRub4Kc0XM/TcpqTJpOH6YKl0OtTLuw/jYaSv0w/QpKmaUIm
-	 TuLbT7P/bF7oXipth3Ly3zKUESN9VUVlQgX00reYPnbYzSp8w3QrRqfblQ0fkorgkhAOA
-	 +4VWFEbFir4SieB/WEvF/kc5OsR8uejppNIrddeeFwsYNRTNXAs2gc0DzUxt+guLaVeZl
-	 Yu2ap6/bATegVTyISkywoiXFCKynNXRDXUc/Z6LSJ2gHcNODT7uPC587m7HprFz1upp7c
-	 rVN6nMqZ9+fa/qd89mUSTrc2LNY9LfdFMHZ46CnF0+8eVozyFjmCHd1bcFBlr1nRvLg==
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
+	b=EjNfUhhUjTUZAy6UNxRfBoZFD8/PO9e5ZgJ+avffiP2P83da9zL5yJoZVAY5QzPlT8Rd
+	 Ng23445pA31Y9oSq+if/ZxtvJa3pEPud8YoO8EeTCeADYq1q/0amDpp2atfxaFeiL4gi2
+	 zs6IqQxfsk3iyR1Ipy+OKEuOBm7zWc8aP7n/lRc4z4tGuQ7/ZZMExAujYDohw2EOp9eZw
+	 6dbJg14TA47UDpIrt1xlZy9IpJiDudpaSmgEs3xfKISYMFnqDXYG6b5BiQ8a+rbqcazy4
+	 s18Srm3FpOdJkge6XDwWSg8XPSQXOOFLjsl2Yadxsn4HHnpG++2WTEUTYuk8Gyu9mMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=VzxIg7wS;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvVjwmtk;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1387606A68D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1387606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FA9606A32F
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FA9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=VzxIg7wS
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so6204035e9.3
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:15:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvVjwmtk
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so14806645e9.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:15:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796919305; x=1797524105; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796919321; x=1797524121; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R1YzSeQoQAvY+xm7vMchXlg7DRqLL3HzWO2nn6Jcrqc=;
-        b=VzxIg7wSF0Hvwkd4euOZjz9NxDP19AavAprzfHDcKDAgq+pD0iPpOUEZ0AYCHr/Yd8
-         jqyFPPsxKEhzpirWrMaV0tNOAGF80iH8CxHQGZc/ghP3gG9M4Y5cUdGi55r/OwWkAx7y
-         bgq/m29VR3Qkf0piqQUCioau7YemmdKp27f9Y=
+        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
+        b=rvVjwmtkL56GovMIoHgYXf7B6QtXXPLayiEAOqi+Sv3Jr6Wu8hFrnS1z1c1LUsuxiA
+         kvv3XNEnD3xc/GyfXORBGMil5MLAEgmu8E6rHZ8UfFhIyJaJ3EBf5LE1sKynh6jVWWfA
+         2cwvKUE6YHf8hkt6Kywt7tkI3s2SR+uUAylHl63pVBUyDvPyyovGtARHTkdgtDwC16mg
+         hhTJN4EvUKiUiNBvqQjvlykJTTENotKQK8HzB+fO0k4CFcF/gwYaipRgbyMQafN/oDiY
+         rd0HKe62yNOzy5Qu1jSRh4s2WEgIlF/6kl2s2J13yUy91ehWqi828QAsCfEQk8OvJIs+
+         t0tA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919305; x=1797524105;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R1YzSeQoQAvY+xm7vMchXlg7DRqLL3HzWO2nn6Jcrqc=;
-        b=nsFcSLq+WoEjJU7HCZ3wr5zM5I0+w/2eKpso3Yrhl3b4jXkwe8tc9xfQgLUWhaHC44
-         KIT7P3OmYsBREopcF5LIH7DRXOtShHA0i0MIt0H0tF6txs2Fp6UPOQ4G5Le+PSRw5X0a
-         Wr1M2gDa29KbcTyX9jFLQmvIFlYiGx0Gj/Aqa5HQHACn4JndrtQmraLoV2p0PTcrWfT4
-         L6zknqnR4SaG3ZEEhfPTC9vQWaKPgD6xsvcxI5X0bV8ff5C1HLZTf3TE1MrqyiHGMOKl
-         o75y02xLIh+6u44Pob7R5wDftLmqDufmnk8ddAGwEmXSR9fzuqddfQJ0MSsiX1xPRI+a
-         PHFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrcg5imD70WkjDvbNpzytGc5F2osPkr1Az4zhDBeRtpX0/jxA7o+N4amStw0WybKvUWyjCskl29SFj@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RUBsfWCazsGp9LUgevYyFxu8P7E0TQs7EP5sS9hPS1uYEAw3w
-	mDa5ddRiGmJv0kibelT2Hm8OOu8s4tS6xnN8eKePbf2Yh0BO4ud4A/p7DGptn0n8SjM=
-X-Gm-Gg: AZFdTZd5p266WzL1DHNZwU3NY9e99YmBJuj9T9v/sJgLuxD1k4CuWdZ7iaIxhT/w2JB
-	PmpF0KedbLfZ/lf+AlNfgqLbliQ9JBhpGXxBOD31eEk41uiz+46OauKKx1V1vP/13DsoVzU7k7q
-	AWv/wQqyfXBla4/mK8L7i8vmKCYj7JmY/V4WhKuNNWQa1UywNPROJdBgZGK6UUCclESBwGSVWWD
-	WiyZ4Qf5/WAjQ3P1bLFmwrtUQe9F80ln0FjJHTHV91GMywk8yWEbE4+in0srI4oAXKTMfWbthYM
-	DDd/M+UBgoCBK4cSH0ADgmQNnjMLQEO9Hw6edOnpqR2c5yu7H5PaaJpOGWzfetgqK2xFuAjAhrv
-	uA8+O0mBUmqbxHCNBMOCtaVTc64tNLfyrU2lkTlV30XHTxsNcRAatwuUiKFVNaOte79p3+hqhQ2
-	f5nEU1iGw7kgq0WZkPqyoj7QPmhOcphJ/ySFV2b0tBDGF1IFRmJhVD74vO+cjsyjOSHz3jDCTCM
-	1FtKWj3RvLVGAEQnBKsdOwvg9INH0kju4/IDSB2x1LgWHrslzC3+59kQjU8dubIVMutnTbTJioS
-	YYs+XepKOZDsDzmJhWsVNYXju/JTz5JJ4GXbReWJmou2rQhvTfOgL91x02dv3g==
-X-Received: by 2002:a05:600c:3e8c:b0:4a1:fa27:df7c with SMTP id 5b1f17b1804b1-4bc0ed35848mr119276565e9.34.1796919305176;
-        Thu, 10 Dec 2026 08:15:05 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadb107sm56246965e9.3.2026.12.10.08.15.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:15:04 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Xin Ji <xji@analogixsemi.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: Riccardo Mereu <r.mereu@arduino.cc>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Alexey Klimov <alexey.klimov@linaro.org>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
-Date: Thu, 10 Dec 2026 17:14:57 +0100
-Message-ID: <20261210161459.642000-4-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
-References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
+        d=1e100.net; s=20260707; t=1796919321; x=1797524121;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
+        b=j32KRB5VGZOvNZ+5AcgyyW5ImJ4+DzsZCwuBrCR2tvH9G/BSg91W9JZ8Bm+NwcNeCY
+         feitSNSGDyoTEMjf5T4KyAhiH/kdFCEJBHOtBHo0I2F1AohTfvSjc1CSU5WvySUuoBMh
+         VIRaIol9fgmr0pJVZ5Ay7G9QNh3K12K9cMfdRivSEd4hT3qey4cqCSG34J1XZ3NY+WkR
+         U/3pKqaB4bDs1v7lqAUAqKAIqUPuVj0sI9vSf+sKp+Z5FNZa3uZvTgaoH4V34+WWwymP
+         lScJUITxUnowCCmS6RlmJhe27cvOBmdg+UzHxbEF5rAyvvkquEOYu4oDUTZaDJInsrGq
+         YuYg==
+X-Forwarded-Encrypted: i=1; AL+hErEr7jmsUU4LJ2oNFAwSPcR3FRuPkQ0VkTkJ3Qx9gIzButugOygjdFvA7/UR9gNSRcp1H+wnEGfozUku@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nAXG6ki1WaA3+HWuCgZYfVrsgQfnx/pq7e8SMlnpMp5fKeG19
+	sJPF4e503Yrcj05ut0vixW0t9Lpdg5c/j/Pr4HN16JyO9tNegWEAKC/lEeIbGTy9b9w=
+X-Gm-Gg: AZFdTZdSL/6W/D34Nl8MUxNSO8UwE662pBtqemvic9vn3agX5ajne5F5vWSH/b4mmDf
+	LbD4rB8syLMI43Hg4+8BO4kc+PRqoz+suup6gUVn6o4GXJp8RqGZPk6c4/5RGxHlTBvHHrvKjJ6
+	fSxoKTbT3m7LA6f/HMg6kBvOZNO6hQCeOXG0wlEA6P57ozhdGHAZ/m6zsp40YRGphdvpUr/2lkm
+	2u30k1e1M2QI6ZiF125E0kATwpxazDLsqRjY/KsCHkTz9ykAKk8PL47oauQHw/aDxVK+fONr6Vu
+	X6uFLOJ3qzT+7ouU6Ulr+UZU9Ry3CUcX0POgR47kR1I+LK7uf89wOotH25It/xmCQAe9HBTtAGs
+	VP9o+w8T/y5TTZUAmW/jMYzQwxSF9z85MN1Bxt9A2OLgZcpXfxxvCVvIRaELHTS6iK1ypu0aEQ7
+	a8JLIH5+qtXfmT9Be1Ri9Ai7X/VW3k2DgYvVuYokSQa8nYdg4Qruj2DfVhe4z924MG4memb6bfc
+	dVTjeRd9wRSaT7gDuxHLi0FddYGi0bGJSY930chd91H0wd3V/aGtwxEelelfGJEe0bUzRhITiaf
+	EuP3+Lga0i7BSoTzaiW5FVpFN79dt8Vq3TLulwRt8ZpwArU2fzvrZsWWwhXTcIovAGT9abij5yE
+	7kQlYh9+h4A==
+X-Received: by 2002:a05:600c:83c7:b0:4bc:1ec2:10a3 with SMTP id 5b1f17b1804b1-4bc1ec21176mr34753085e9.14.1796919320568;
+        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268? ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a905444sm41058595e9.0.2026.12.10.08.15.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
+Message-ID: <90f3977a-e7c5-47d4-ae2b-83dd3f169f58@linaro.org>
+Date: Thu, 10 Dec 2026 17:15:19 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,129 +93,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 02/14] ASoC: qcom: sc8280xp: cleanup the WCD headset jack
+ on exit
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
+ <20261210-topic-sm8650-lpass-cpu-fixes-v1-2-b90ed214e5f3@linaro.org>
+ <sashiko-outbox-261385@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-261385@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+On 12/10/26 16:06, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] ASoC: qcom: qcom_snd_wcd_jack_cleanup() calls undefined helper
+> --
+> 
+> commit 28278701ae8d0e5e74a20ff8237e6ae2d4766a5f
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
+> 
+> ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit
+> 
+> This commit adds qcom_snd_wcd_jack_cleanup() to detach the WCD headset
+> jack and reset jack_setup, and calls it from sc8280xp_snd_exit() for
+> links using WCD jack setup.
+> 
+>> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+>> index 9116297429ec3..5a4c4dd1cb1cc 100644
+>> --- a/sound/soc/qcom/common.c
+>> +++ b/sound/soc/qcom/common.c
+>> @@ -521,6 +521,15 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
+>>   }
+>>   EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
+>>
+>> +void qcom_snd_wcd_jack_cleanup(struct snd_soc_pcm_runtime *rtd, bool *jack_setup)
+>> +{
+>> +	if (qcom_snd_is_wcd_jack_link(rtd))
+>> +		qcom_snd_headset_jack_cleanup(rtd);
+>> +
+>> +	*jack_setup = false;
+>> +}
+>> +EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_cleanup);
+> 
+> [Severity: High]
+> Is qcom_snd_is_wcd_jack_link() defined anywhere?
+> 
+> It is neither declared nor defined in the tree, which breaks the build
+> whenever CONFIG_SND_SOC_QCOM_COMMON is enabled.  The link matching logic
+> is still open-coded in qcom_snd_wcd_jack_setup() and can be factored out
+> into a shared helper.
+> 
 
-The UNO Q drives DisplayPort over its USB-C port through an ANX7625
-bridge. The bridge takes audio on an I2S input wired to the LPASS
-Secondary MI2S interface, data on SD0.
+Exact, a change is missing in the previous patch.
 
-Describe that path: make the ANX7625 a DAI provider, give Secondary
-MI2S its data line, select the LPI I2S2 pins, and add a DP playback
-link to the sound card.
+Will fix
 
-The ANX7625 takes standard I2S with its channel length fixed to 32
-bits, so the link sets a 32-bit cpu slot width. The link name matches
-the one used on RB1, and a MultiMedia4 frontend is added because the
-qcm2290 UCM configuration plays HDMI/DP audio on it.
-
-The DSI lanes also go to a panel connector. A panel there takes DSI0
-away from the ANX7625, which then does not register its DAI, and the
-whole sound card fails to probe. Label the DP link and build the DTB
-with symbols, so that a panel overlay can disable the link.
-
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/Makefile             |  1 +
- .../boot/dts/qcom/qrb2210-arduino-imola.dts   | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 5b99987ec2bb..201b77e58a35 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -289,6 +289,7 @@ qcs9100-ride-r3-el2-dtbs := qcs9100-ride-r3.dtb lemans-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-r3-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qdu1000-idp.dtb
-+DTC_FLAGS_qrb2210-arduino-imola := -@
- dtb-$(CONFIG_ARCH_QCOM)	+= qrb2210-arduino-imola.dtb
- 
- qrb2210-arduino-imola-el2-dtbs	:= qrb2210-arduino-imola.dtb agatti-el2.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-index cc0afb63bb6d..518e21323e1d 100644
---- a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-+++ b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-@@ -111,6 +111,8 @@ multi-led {
- 
- 	sound {
- 		compatible = "qcom,qrb2210-sndcard";
-+		pinctrl-0 = <&lpi_i2s2_active>;
-+		pinctrl-names = "default";
- 		model = "Arduino-Imola-HPH-LOUT";
- 		audio-routing =	"IN1_HPHL", "HPHL_OUT",
- 				"IN2_HPHR", "HPHR_OUT",
-@@ -132,6 +134,23 @@ platform {
- 			};
- 		};
- 
-+		dp_audio_link: hdmi-i2s-dai-link {
-+			link-name = "HDMI/I2S Playback";
-+
-+			codec {
-+				sound-dai = <&anx7625 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6afedai SECONDARY_MI2S_RX>;
-+				dai-tdm-slot-width = <32>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6routing>;
-+			};
-+		};
-+
- 		hph-capture-dai-link {
- 			link-name = "Headphones Capture";
- 
-@@ -203,6 +222,14 @@ cpu {
- 				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>;
- 			};
- 		};
-+
-+		mm4-dai-link {
-+			link-name = "MultiMedia4";
-+
-+			cpu {
-+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+			};
-+		};
- 	};
- 
- 	vreg_anx_30: regulator-anx-30 {
-@@ -259,6 +286,7 @@ anx7625: encoder@58 {
- 		vdd10-supply = <&pm4125_l11>;
- 		vdd18-supply = <&pm4125_l15>;
- 		vdd33-supply = <&vreg_anx_30>;
-+		#sound-dai-cells = <1>;
- 		analogix,audio-enable;
- 		analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
- 		analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
-@@ -340,6 +368,21 @@ &pm4125_vbus {
- 	status = "okay";
- };
- 
-+/* Secondary MI2S uses SD0 for audio on the ANX7625 DP bridge */
-+&q6afedai {
-+	dai@18 {
-+		reg = <SECONDARY_MI2S_RX>;
-+		qcom,sd-lines = <0>;
-+	};
-+};
-+
-+/* The qcm2290 UCM plays DP audio on MultiMedia4 */
-+&q6asmdai {
-+	dai@3 {
-+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+	};
-+};
-+
- &qupv3_id_0 {
- 	firmware-name = "qcom/qcm2290/qupv3fw.elf";
- 
--- 
-2.56.1
-
+Neil
