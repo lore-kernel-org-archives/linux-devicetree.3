@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866746;
-	b=oMzCa+QJGeiBGUBiLxajcKbzivPmOHzRyTNlQeCs0FjJdhrYr0FDCLb2TdphmSNLyopL
-	 SZQVuf1NDMfbFxkXHdndRGEnf6guRTJXhJIK1oC7eGdDtB/QMB1a5556cBmuGBX+FPd7o
-	 sLOflLORyFuYquHZT9AdHUZDVX406TSNfrlFaMevFKnLNX1YViITbFfzHkesJOb1ZTIgc
-	 MhYBLtQwhxDvGgVMaex3WTyTFfDHzEuL88lHBeJIT3PMVqp4R5CczlNzeE32KH/J8sSby
-	 K8VWDu2cLSmaldOB9WUR2V+ApkXWMmowdJa1QqWP+O0g5ZBV1n+8Qkr74M2WCRHiodg==
+	t=1796866787;
+	b=VNvtjc6jZGDgfwTYMZrWoP5LCC9zxwiiLpdiYHK+zWmMIIrr4mttiTO2j+Cyg1nWtCUk
+	 Xvh6ElNqNvnoRuU9WqtQKGfAva6od8qTv+EHFGxUJCswVWdfdzgr52Lq8x+NMTKVohBfn
+	 KlkjgBKM8FcIJ8G3KdYRXu5TZYhObfjgoEr7KG2FCBzLfta9p/tW27SOzFKI+FrQ+S4R9
+	 pgmYaC9YB+LKR8K2WSTNbG7b21xXzQeCiq8D0sK6nH6xoYqOEQdjMurLlzujA6qD10dLa
+	 JJGWx37zKA1OUph5mutnn3umPgrNmJHlTg7NkVQMeUIY7KlvnPaszBqqtPC6SAqP3Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866746;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=21tLdZBIN/YB/GctyHHLcI6618cRkousPH3YLlMjVUI=;
-	b=KDZQyebQRuSF1Ymx+nXl44KTQLc01DX8tYdYGSjBgq2PKmlC+XU3ZmF3PYmG2vnGkcBP
-	 06a0nCuolFWSCplYVGlVO17FpvDbP9TUrg/uUvdTgqM7M3Xc1Ww11oIqsqLCxO0LJRTdz
-	 IwEn0Hh7PMQ4F+Ngg+EAcJ+xSMb9MFQPC1O2SloKgEhtkd5nIEx2d6SGvLiXFZoFyAWl2
-	 c+4+QFyumxil75QoTUgsFQIKHneO02IGyRysf1SfDuQwFzUhnzMJSbnRD17tl5+qYaUDo
-	 kMXCgwB583SXveO+SmtaPy01EEFBnfu5qSP2GGdSMrZ/6L/Xma0R3OK17X71eWjYxBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866787;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
+	b=vgVEAHMOjm0wMKfBRE2+I95pdnhxK2BAqWkKTrajBkr+tx6506Cn9fOehGWVnOKA8Etz
+	 Fyy8GYN9+PhkZkMBjsEMdo71RShEKIrvU6AalieqwPOI1U1dZekNuxeWmZwV3UisH+AQu
+	 h/l96LqgN3XMINgAoHE27veWxzmTFzE+fybaAuRd4Fotv03ZclCnD67Jp5hwukiJFql4a
+	 de/9mW/MgyJH4/ucb3eGqdcJSI/p58uyEBQNzBlBkKtsPc1bFPYzAMCHr6rjoZqTp4Yxf
+	 y27m0Ypt18hyIFk1rkar1Ree2xNWcDxTQ2V2F78kk6OFfC9qtxrzSSj3qs7IR8DXmAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RNc7l2Yk;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5A6606A32E;
-	Thu, 10 Dec 2026 01:39:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D5A6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF3606A31A;
+	Thu, 10 Dec 2026 01:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAF3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RNc7l2Yk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=21tLdZBIN/YB/GctyHHLcI6618cRkousPH3YLlMjVUI=; b=RNc7l2YkKwwwV8jdFJCem5WqzJ
-	AQEKCbRlit2TaG5Bjzs8KKHhTkQHhEjGzJKuaLaUTo67DEAtu+8mY7w3n1Q1f3Fz+Ri4SID+v6264
-	Smi4UnLk+Ajzgtiq6YvSVqDzMcbuy0NCt7FORyrd8aRS34IPiAzhr7o826pjDGTPaOVg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xbT7R-004Ff7-JW; Thu, 10 Dec 2026 02:38:49 +0100
-Date: Thu, 10 Dec 2026 02:38:49 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, kernel@collabora.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next 01/23] net: phy: Add .validate_aneg driver
- callback
-Message-ID: <e9032af3-b422-4851-acee-2e126fa14193@lunn.ch>
-References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
- <20261209-as21xxx-gen2-v1-1-f38c790f65bb@collabora.com>
- <31618470-0721-491a-a407-81678f3935f2@lunn.ch>
- <77673913-cf17-484b-ad36-90538e69725b@collabora.com>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796866784;
+	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=BYLXcndZZXv7WeT1fJP11Xpms/psqBCyRnLSCZg7hIJdVr1OSPW/lUwE/PDFbrkZ3
+	 LAvPH3rfj4L/oFCaF9CFrq5D9h9Bv760l7aPl78Yci22sMA3YuNlGr0sLNmTat6N+7
+	 RxhltcXXWFhZCZZJ0jkrr0t6XqknXpKR7h9WnPemgxWlRgq1FuCNKGh4PejVQ53z4u
+	 EKsXd3G3sg+JuJWcVWcNJthap+GTg10dUdZK+dNKvmoNQbGV78sO8dskbkqHD7s2si
+	 9+f92cMSbjES9KKh4GgU/YYb0fnZHaS7mM9MNHQujbQumglT4EybOWtMUHUiW86Mv8
+	 0XmkGB00p1PJQ==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 6BDBC6017F;
+	Thu, 10 Dec 2026 09:39:42 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Zi-Yu Chen <zychennvt@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, linux-watchdog@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20260804070351.1846165-1-zychennvt@gmail.com>
+References: <20260804070351.1846165-1-zychennvt@gmail.com>
+Subject: Re: (subset) [PATCH v3 0/3] watchdog: ma35d1: Add support for
+ MA35D1 Watchdog
+Message-Id: <179686678238.2363143.7633010150326459382.b4-ty@b4>
+Date: Thu, 10 Dec 2026 12:09:42 +1030
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,42 +69,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <77673913-cf17-484b-ad36-90538e69725b@collabora.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-> > -EOPNOTSUPP. User space is passing a perfectly valid request, so
-> > -EINVAL would be wrong. It is that this PHY cannot support it which is
-> > the problem.
+On Tue, 04 Aug 2026 15:03:48 +0800, Zi-Yu Chen wrote:
+> This patch series introduces watchdog timer support for the Nuvoton MA35D1
+> SoC platform.
 > 
-> Thanks for pointing this out.
+> The MA35D1 watchdog timer hardware provides a programmable countdown timer
+> capable of triggering a system reset upon timeout expiration or generating
+> an interrupt to wake up the system from low-power states.
 > 
-> I actually implemented it as you suggested initially:
-> 
->     $ ethtool -s eth1 advertise 0x800000000000
->     netlink error: link settings update failed
->     netlink error: Not supported
-> 
-> Then I wondered whether users might interpret this message as 'advertise' not
-> being supported at all, so I switched to:
-> 
->     $ ethtool -s eth1 advertise 0x800000000000
->     netlink error: link settings update failed
->     netlink error: Invalid argument
-> 
-> which seemed to better indicate that only the argument was being rejected.
-> 
-> Your explanation makes it clear now that -EOPNOTSUPP is the right choice here,
-> so I'll fix this in the next revision.
+> [...]
 
-This is where having extack would be useful.
+Thanks, I've applied this to the BMC tree.
 
-There are however a lot of instances of set_link_ksettings(), so
-adding another parameter is going to be quite invasive.
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
-I wounder if it could be added to struct ethtool_link_ksettings. The k
-is there to differentiate from ethtool_link_settings, which is passed
-over the IOCTL interface. With the k it means it is kernel internal,
-so it should be possible to extend it without issue.
-
-   Andrew
