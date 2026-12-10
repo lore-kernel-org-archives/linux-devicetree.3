@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796871240;
-	b=DtVafxaS2fGtpUxDqkFGXwwzyUehIcQRWqLVqRRdK6HKuEt4mKRfceic7JInDuklaIeP
-	 5oOR28w4boX8YJF7ysp+R2jD+B9K+TJuixU5AICAaw+sd8sWuQXO2QM5gr5yyhK7SeOh0
-	 1T7CGq0ykrICo/Vjpat0Q58J4Q5RlzHADL0FXnG57TvQfMIbGLOLCIyhtQjvT3MSoItjd
-	 OUhX+szxJSVjG1wzxNuaTCemUfnqRJWnYXcJSyQaYWp+XGkIWVDDnWAixuDCE4h+HKvi6
-	 xCl7s08xIW5BJG5LHmJP41GokXCJae7lYWQQQSbEsVuAJaTnUKOu6K8aW2s38UNkQjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871240;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
-	b=Y9QFKhA+F+CHNU5vbqiTRaLa5Tr/epMa2nbuukI3d5VHjHKBdj/KEY1AxHOzgu3nfOmN
-	 dhesdStlotGowWGs3BMfpk29fthCqVqkMVTh5U8tRPnczfyasXFHACulzmCezc8BjLvOT
-	 rE+3hy21oc7+xZe96/+kyZi97B/TrUtCE3ehPUwmOL1wdD5+SWgmPfpBfUa/SkaLYz/hy
-	 blGCwfGxNpp8KEFG0lVAx4hNP/H0pYZUc1bsExXg/O9Q/wkq06bXRMG/252nk3KnHziSr
-	 a05AeyVt9UMX9UgZNd8VKr4WsI5mWbcXVHo8Gcx7OrBovwofunKB8XTK8akHnHaP1YQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.14
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011014.outbound.protection.outlook.com [52.101.70.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796871410;
+	b=sqrLMAWkPjdhLPNx1L0UJfq1NYx1AMvXefrIpC2imr8yRJWsDFri2zuS9hX3kqH1MDV8
+	 pXX2TY2DpmzCE7ntTojj0jaoUCmgs1emFdzyNHaJmMl08tsHkLl/BhXw+yqBLkVCRLqB5
+	 Y/MfRKLG3mSkvKzEufbSxEbLzWDmBuzAIFZk5f5KTsNAzZ/V5LTOv6ldTCLbJ7Z4xG1pu
+	 i3abPagw0ic3woLg+khklC3zmkFlTh0qy0rJuDqMzuFaQbPSat0HaJsu9R8Kcxm/9fOjD
+	 p7Mf51nWlX1JO4qxKNJT9YjwFOq56ZhLfBVKdVJswMom8QCJbukKNdMAiy1cQrpiR0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+	b=D43tJw2vZ8uUHxJS7ICw+qr+EiN8Vhm6J6CG1/QUL9S9d0M6V3TqgZk2RWEcSpj72qne
+	 5E4nlmVaqrfTSd+cB0cocyKTbY/MqNYaE1TKgfNsgmMt610b5A6IjrMwCBXe2olkQDrkE
+	 d02xK8mdgLosl65AsJ6GOwCd9A1igR0GRvCJpSqvDgEwIikvdPtC5/PudygoGjbPo0hL2
+	 4J633awApM553RYZ2n2rOhjMxCKI3AZpom/0F26ur1wF1fU+g/1DBlrJM9KrRjBEKEiy7
+	 BXvwwqsRM/+/PGTJl4IctdaFq6bTvcCiP0DQ3KxnGUClk0kaAhpsDXU3zpf2KPsxihQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhWMEQNs;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F37606A31A;
-	Thu, 10 Dec 2026 02:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F37606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFA2606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 02:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFA2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=u+jZT0CI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uD4QiU9q+ZPeNfv+5j72OuDwqB/w758n6GEh2nGFIsWFLxwLwA5l+g1Jwl0L+8r9jZeZFSG84lOr4yrdvthidwseNoljD8HtNYPb90N7D6fFLTpZa6KHjPkKvkTH4NIn0FK1i46WjtvrGhfENriI1tB/JRG3q3QTx188IO3Ds1TTVpvKNtZxVTge11WpPhXxViQai/riflr08rJTIq4P8QCiRpczK4x9tJtv4Vq/NZsNHFiPcELPGVeUpjYHrctBuyjA9zPp51hTzCMSk+Mnih3cU7VL72nzZPAcxTHly1eRko9OUVnMA5ZbppEVa1P0ugXd0Ert9gbcug7EmreKeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
- b=prGNHkzwqKfMCKqe4J5P/zj5QECQnh6QJx72iy/wv9rs42Lrbho4AG4jHzN63sIv0j6EI1AwJBRa8E2716g4Pcws2kk2rQ1MJsP+OI5bEFIoynmbNkF58d15u4qxl0PiosEi9/UCB6iMbNHCGkBu003Nsea186h1eMF0tpX2V40hX7rFKxbTloGAKyzVYu9WVKz7Mf/bCczIkpjTQzraPl/CShI4Tlih0V488oM1JSNNdi3Vs9D7jQqzaauaxCefZ7iYBTCyoIGdD0ZO6iVN+5z3Y/PvT4uSkgMGVrbx3kzY3lk5YGAdG2MSzl1bmIcFgfmzleJQQL/+8Tcl57TmZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Pk3XluSe/TBzLvhW9PGOLj7HFs5ALmT6vN9CAl2JyaE=;
- b=u+jZT0CIck3ghyHjfLX32L9uCW8fvnuEuXbjVnThEOqUAh11QnWpKg5LyVKsTz99o6RxZ0OBe8fe+EMpXda43HTDlgIYiG2OzO0dHzOXv1GErv10h4tXZs3+Yll2OeSy5/T8MYu2/vmuL4CY3iFI/VbM5znre9uKG8J59MO72/p+hP3l1zPUR3QuxsmNnBtz17NsKUj7AuAi2bPJaNbfp2eqnc9NVa8YNXMJrePGq/CcAvKpjXhF+16g1Jfy1WxJsQzSaHjHbq6GSB4u3Ss+OUBBCvUNjXdbZMoPu0COyf/1r3uAyMJk5kBd0L0mhbRdTSkTYpmT7rQLsSQQMDE/Fg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA4PR04MB7694.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 02:53:55 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:53:55 +0000
-Date: Wed, 9 Dec 2026 20:53:45 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QhWMEQNs
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8bddb1172a4so308429b3a.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 18:56:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796871410; x=1797476210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+        b=QhWMEQNsdTCZPwNFW51peSM/vr0+JgE78JgTIfRMN7zy6yE3wCz/E1OWo0ZG2WWO95
+         2hicgnqoCVBm7gmikpaHez3oW4GpgFdzWDmz1jvXrnsuMg5jmuGkXF7UMk1DI9isnTKA
+         K08YnzTCchciMgH7aiezTdDXSn1WfcrrDR97kqEASKJjd+ZUe0izuFq/jCt94XF3mGtc
+         c1AIE/jSgOnIrnJ394H616+fQi55yNmM12YV3lmCmyT2ovaz+8AwEsY5FTFV203L0aNE
+         RHD9HwDt8oc96tbOOqTEVjkiin3sOdrCloEHyWwMjnlfTuK/vntW61whYCX8xc+I+o0L
+         hZsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796871410; x=1797476210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SDb+k7B71FJUCw4kQRVDYfD863EF1n8sxNrr2PbcHp4=;
+        b=OBiz2ZFcxOHOyvHhSxbi7UqwiNAYnExO7kvBwROq1oNZFAJ+8qusetDabOb6bwC4jr
+         krbgCW3VWuJohI2U1FcFujoAK7r1b3jPfl/WK1se6T58wpERDdoxwNkwW8desdro/D7V
+         Cubi3Mnlqc5H71wCGbj4rTSwQixW6SkFfmhMwPlqel47TMBZTf/uzJ2U/6BMt17O7If0
+         pcIwMATO+Ik28qwgofU7fVxLNQiIDvugdq3zCUMH8nzCKLdUJnzIU+uC9rsC2DyfoHE5
+         iu/QEyzd+Bhn8290likY2IMhbkxAIZoU8e937quEfDnm6LImgIMGHRzjE/Kdf84vbyhu
+         0pug==
+X-Forwarded-Encrypted: i=1; AL+hErGuYmHAt2HP61tnemQSBsccB9LNiP2J+ficLbqJI1h/jZF6nt5CVfht30epd45QPlraSn+FQTsLLak7@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEJ01Z7nr6Uzp6VvnkguxJXKZDu/75FUZjFmFSzEYXNYTPfVBj
+	Ne5wibhCKrLxThMKwW03WiYdL+0fYu4igb/yYfI90GdFpFJdINs2rwqK
+X-Gm-Gg: AZFdTZdn7eGh3HMgh32BNHf1CBk0iiYSTK+GljGomcZc7QO7rm86trshJgozDN8Bgxm
+	QfY7RgrMUA1jc4pVlPxfcX5OsXuUZT/gEJBrnDoChhAxsNRT5EgHqZ+VBuZayEf0i5QwOnV5zF+
+	0rnw3BC4714zRmRNTr6z6XkqY3rpcA7cD070miG4SfsW8fhTzDah4dlQ62E7nBXV1hNwID5KF4J
+	J2k7b7y2BzvNThmBqLjWGtxeTnC8TuMa4BccE3irgVAQL2Ik9DZyiZK3zlwp2KM0Jrx+eXb3d7n
+	FyZ7jA/uFBfG7xJJcUyOMWzGP/MEQv4gPUvZDPf5rKeey1H8iewFX52GfVoLuhApi8J14CLSp7y
+	uIiF4avxbEiBf6L6zXAh5+CCQJ5us706IVhS274swyWtL3EuQPax2GDqZRC9TtqzGFGqarBl9r2
+	smjyhtVDNyzJ/UKfR+3+CuCkF3DVffKAH7mpdozi/EoQ4NHJZIV39LHwkdKAK7BhkYgVI6ydL+9
+	oNf5qk50LkR34ibFDlyFdL8kk2oXRUS6pPxMCzrpumzQOpnNDOQBvD6M7eERtVaMgPzsYjremKr
+	rzNvVVJ4reYhK+QwMCeZb2aloYox6/H+
+X-Received: by 2002:a17:90b:3c05:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3b87f9342f7mr5245261a91.2.1796871409791;
+        Wed, 09 Dec 2026 18:56:49 -0800 (PST)
+Received: from localhost.localdomain ([240e:36d:b0b:7850::a60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f5f2c04sm610627a91.0.2026.12.09.18.56.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:56:49 -0800 (PST)
+From: Jianfeng Liu <liujianfeng1994@gmail.com>
+To: linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: lujianhua000@gmail.com,
+	Jianfeng Liu <liujianfeng1994@gmail.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux@yoavmoshe.com
-Subject: Re: [PATCH v3 4/5] timer-imx-gpt: Allow 32K clock to be used as a
- clock source
-Message-ID: <axoUOfm44WEhGAwr@SMW015318>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
- <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-imx6-idlestop-v3-4-802ae284208c@kemnade.info>
-X-ClientProxiedBy: CPH1EPF00000544.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::650) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Fei Shao <fshao@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Rob Herring <robh@kernel.org>,
+	Rudi Heitbaum <rudi@heitbaum.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] HID: xiaomi-elish: support the detachable keyboard
+Date: Thu, 10 Dec 2026 10:56:08 +0800
+Message-ID: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,170 +115,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB7694:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b142e8df-7269-4ad1-a1ee-7493c81d1808
-request-id: e64868c0-36d2-445d-6899-08df5668d456
-X-MS-Office365-Filtering-Correlation-Id: e64868c0-36d2-445d-6899-08df5668d456
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|7416014|376014|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261028144727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	YVjpYhAbhgUQbFNeq1k+w73BiYWchjGQAoFbiZ/7wwodmbPR1KdkCbu19Qjf+sT2jlslJN8ZDgM9gqtVzTZnr+XFDjeza3bYw5AIrA7Lf5XNMy5v5s1iMib0Nk7QAMpB1E1DgdcyM3p9gJsc9xIoz7pliZtcgphrxbbtX0ll1P4ayG29fcpr5kVTWSODhD8xrTdbWr85B/Ok/sX9PApInYsJjzauua/L3L5lFCm6akqYxUaaHbKvwY5GehTxx1LPGImTHiqdhrCMuOSBNx/QhkIAY3YUBqBQAF/Nbd/AKTOyPXHtQjnDsFH8JrUIzciKG4BWj0jXTjpJnb4Onm1MM4W4NjK+lF3q734JU8PmU4tLc2vSSrz1StS0G1zrJJDvP9Sj03wdyCzipuK6hhiMcwrDEbsZO2iPjQxicBajOphQMT6Ja2y6Z17/bR/gI8GDVX6e4I/sE15yePYygJqnccKt0IYPaCC7Z1Q1bvmFL4K0sBwQ/4lvgm6TDzguWlCZAESrFhvipQlSKqhqDmMWgo0zlEzfbMm1GcFENVh0JerW7+kuDFHsG9SZO+YDzLmCMXeUaQs5hi7aH4ylkv3ZhGUpghY9bne7y3kTYeqyjkxHE4sGP6iIlKpE5e+vfVqr3KVxV1+QrEa5ji7boff5Ej5b5KvXksYu32PStVrqIDE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(7416014)(376014)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?qYJ6nUoR1sseiE/Sh8ZKVR/ZNX25IvUwZlcPIj4opGnpgKA2HWg/EFaz7YgY?=
- =?us-ascii?Q?nu4m3YijWI7o4+5v/uvwmm7ssa84kyvaJ426hOO578Uyxx4TvE/a6XM+yuWv?=
- =?us-ascii?Q?ukIPlNPptI9mIZFJ93K7sryTEPWNXn+u87PIqHHk6HvcsGGb4wZbt7OMNLVQ?=
- =?us-ascii?Q?Xue61QmE3eig8cY7svpez5X2FWjg0jKrhWQ1D3KYQ4h0siPtNMl7kQ7C7/rS?=
- =?us-ascii?Q?y3ZiYLcX6cCKXSka4yW/DjAh3iepOskiksguac6xpjVaiewIOHCUIbcF8wx5?=
- =?us-ascii?Q?kFDWbQFBU3DQFnLcABEcS4IpzigwN3BdCRmIHtSC3c9T/arcoDdJYOI4sRsB?=
- =?us-ascii?Q?x7yoiOZa8wYZZtRlBZLh7C53cD9yj4ih4G/VenjTNJ5W1j5XjQe8BKeLv4tk?=
- =?us-ascii?Q?/+I2Aga83OSyXriC5yXUQ2Q94MY0aacvOKS51XRauxXTauvDQuNDXQnoPTl6?=
- =?us-ascii?Q?EhzRTG6N7zYu5RJ/lYRhXHNUW+dQkFiOKGG09FooiZ6BuXRuhv/F48eN4JN1?=
- =?us-ascii?Q?jTKDHLTLcO4VDkLVKbR4PzWSfuJssL/lPvULcS3/jpsJBoiRZufeaxOTD+ne?=
- =?us-ascii?Q?mVlsezu4RQHYZA1ehSuYnPeEDRJYlH0sSYxVh05sJ7mkmZICfASAxll70pdn?=
- =?us-ascii?Q?pSM+THG78Z60S0yUoEI+cPUZrrP8ljp1ly/PzBFsSjevAoaArPu7HJBodvnZ?=
- =?us-ascii?Q?p604VY6ZJQ/wSz9gTIZ5JKZBVZO9W0xY4hmSzDo/CBApJfXM0EsK7G7RXKSl?=
- =?us-ascii?Q?7sLBHwzPIDIYYEsBOatcdPaCm5A/4Pe+vzxwXX76lWAEy0zINACUOM/LlSog?=
- =?us-ascii?Q?5I2AGYtGHwg4rYT4W05X9ZluQIZbeduEGDt4mXqD9ixhbQikqvdYd5eqyF9F?=
- =?us-ascii?Q?5+na9mRkY8Au/+JsON8GqPPDo1qaZ/muddG8MmNv7LbNCxmPnNyZWyt/BTNv?=
- =?us-ascii?Q?luqP+hEaVuNzwTViMLVBkGg9VWVzbFsHsTlRYWKJf8P3eg8KIijZRdOzbAOv?=
- =?us-ascii?Q?Auz+bOeYVZw/jvvSJbP02vOH84M6tket6rH044hoozG76gYXMH5t8w/gJRcN?=
- =?us-ascii?Q?d6+Uj01uFnoxvJenmDVpcNmvOkiRkk/3PrJ3XfY5XA+Sin8tCZrxPVtaP7ov?=
- =?us-ascii?Q?fZD7an53FH2d7BJowylv+ld3mkri21y8TPkCiyYTD+/zgT9DbBt1cdsxjcnN?=
- =?us-ascii?Q?eB5yeyETP8Kpsb3dhpqRfAlj35ZhieYUnNmh3Ym2bfPquyiRDvRcrh8+MSWv?=
- =?us-ascii?Q?gy3F1F9Dbcvniy5OFsNFPylDSxz1NF9NgRDyr7XAFmseAo0Ri4EISNijHN35?=
- =?us-ascii?Q?xpou/ec3UYNQc8xWlqR+fDSqwpqMopIDpwIYlZTxUMhV5LV1OIBogOBThRnT?=
- =?us-ascii?Q?RhzdYxkVQ8BoZdDWfiCIDldOZUiQ+mNJXvzCL4khCjYwg2+yhYqjZWSw8FOG?=
- =?us-ascii?Q?If2Au6ZNhUekpKjuY6xfTpvNIVBhftoAx/8Y+glRcLvEynp3ZOQ7JSC1m2is?=
- =?us-ascii?Q?PzLlSaxC+r5+dv6rBLatzT7VAmYMSSrUCnHjAA9yT81i05Jo22eixvuUg0Ng?=
- =?us-ascii?Q?ougnOtjiFmtyOFYbsvOdOGO8ssRFj5t8fyh9y4A63QSom10uVA7iasPw0a6g?=
- =?us-ascii?Q?PAdxNzVTog+SEeo5GvpSCybApBFH1PINiCqZtSRJ4wX0IcY296DkikU26Xjh?=
- =?us-ascii?Q?YkKljejxHVF20sVITF0ChImoErIF+I/47o80OR8/a/GXwylbwiHL9zR8KfrZ?=
- =?us-ascii?Q?YVIE3NZX7+8nkh/OgBD/dEBUr/s+/n//fL/bPGVMiHOfrlgrnRAP?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e64868c0-36d2-445d-6899-08df5668d456
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:53:55.1321
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HzUP1Wkcilgq8DWFG0HN52uMdKRm3RgzauDvHWirjb3Pz2XXVl6cWpINR1yqx/ayR/nYV5xO4NegsLgqJ+CQ+64Pc9gHAEhzscjsP1jeFKSwH0wNSvZaX4bG4P8Xser1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7694
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 09:53:50PM +0100, Andreas Kemnade wrote:
-> To avoid depending on PLL infrastructure for timekeeping, prepare for
-> using the 32K clock by configuring the clock source accordingly.
->
-> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> ---
->  drivers/clocksource/timer-imx-gpt.c | 31 ++++++++++++++++++++++++++-----
->  1 file changed, 26 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
-> index 9637bc3551eb3..c0629e87cba5b 100644
-> --- a/drivers/clocksource/timer-imx-gpt.c
-> +++ b/drivers/clocksource/timer-imx-gpt.c
-> @@ -31,6 +31,11 @@ enum imx_gpt_type {
->  	GPT_TYPE_IMX6DL,	/* i.MX6DL/SX/SL */
->  };
->
-> +enum imx_gpt_clksrc {
-> +	GPT_SRC_PER,
-> +	GPT_SRC_32K
-> +};
-> +
->  /* defines common for all i.MX */
->  #define MXC_TCTL		0x00
->  #define MXC_TCTL_TEN		(1 << 0) /* Enable module */
-> @@ -50,8 +55,10 @@ enum imx_gpt_type {
->
->  /* MX31, MX35, MX25, MX5, MX6 */
->  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
-> +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
->  #define V2_TCTL_CLK_IPG		(1 << 6)
->  #define V2_TCTL_CLK_PER		(2 << 6)
-> +#define V2_TCTL_CLK_32K		(4 << 6)
->  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
->  #define V2_TCTL_FRR		(1 << 9)
->  #define V2_TCTL_24MEN		(1 << 10)
-> @@ -71,6 +78,7 @@ struct imx_timer {
->  	struct clk *clk_per;
->  	struct clk *clk_ipg;
->  	const struct imx_gpt_data *gpt;
-> +	enum imx_gpt_clksrc clksrc;
->  	struct clock_event_device ced;
->  };
->
-> @@ -272,6 +280,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
->  {
->  	struct clock_event_device *ced = &imxtm->ced;
->  	int ret;
-> +	unsigned long rate = clk_get_rate(imxtm->clk_per);
->
->  	ced->name = "mxc_timer1";
->  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
-> @@ -288,8 +297,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
->  	if (ret)
->  		return ret;
->
-> -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
-> -					0xff, 0xfffffffe);
-> +	clockevents_config_and_register(ced, rate, rate < 1000000 ? 3 : 0xff, 0xfffffffe);
->
->  	return 0;
->  }
-> @@ -320,14 +328,19 @@ static void imx6dl_gpt_setup_tctl(struct imx_timer *imxtm)
->  	u32 tctl_val;
->
->  	tctl_val = V2_TCTL_FRR | V2_TCTL_WAITEN | MXC_TCTL_TEN;
-> -	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8) {
-> +	if (clk_get_rate(imxtm->clk_per) == V2_TIMER_RATE_OSC_DIV8)  {
->  		tctl_val |= V2_TCTL_CLK_OSC_DIV8;
->  		/* 24 / 8 = 3 MHz */
->  		writel_relaxed(7 << V2_TPRER_PRE24M, imxtm->base + MXC_TPRER);
->  		tctl_val |= V2_TCTL_24MEN;
-> -	} else {
-> +	} else if (imxtm->clksrc == GPT_SRC_32K)
+The Xiaomi Mi Pad 5 Pro keyboard cover connects through a pogo
+connector to a board-level USB MCU, 3206:3ffc. The MCU stays
+enumerated when the cover is removed, so a normal HID bind publishes
+a keyboard that is not there and the desktop hides its on-screen
+keyboard.
 
-Need { } for "else if" above if have {}
+Power the MCU with onboard_usb_dev, then let a HID driver own the
+four physical interfaces and publish native HID children only while
+the cover is connected. Mouse and multitouch collections stay in the
+descriptor. Detach waits for two valid replies a debounce interval
+apart. Autosuspend is refused: runtime resume has been observed to
+leave the MCU reporting a persistent TRX fault.
 
-Frank
+The USB binding describes the MCU supplies, the default pin state
+and the optional notification interrupt. The board device tree
+enables the USB 2.0 host and describes the shared GPIO127 supplies,
+the GPIO155 pull-up and the GPIO83 interrupt.
 
-> +		/*
-> +		 * if powered by that always on clock, it is feasible to let
-> +		 * it run in stop mode, too, allowing lower idle states
-> +		 */
-> +		tctl_val |= V2_TCTL_CLK_32K | V2_TCTL_STOPEN;
-> +	else
->  		tctl_val |= V2_TCTL_CLK_PER;
-> -	}
->
->  	writel_relaxed(tctl_val, imxtm->base + MXC_TCTL);
->  }
-> @@ -457,6 +470,14 @@ static int __init mxc_timer_init_dt(struct device_node *np,  enum imx_gpt_type t
->  	if (IS_ERR(imxtm->clk_per))
->  		imxtm->clk_per = of_clk_get_by_name(np, "per");
->
-> +	if (!IS_ERR(imxtm->clk_per)) {
-> +		imxtm->clksrc = GPT_SRC_PER;
-> +	} else {
-> +		imxtm->clk_per = of_clk_get_by_name(np, "32k");
-> +		if (!IS_ERR(imxtm->clk_per))
-> +			imxtm->clksrc = GPT_SRC_32K;
-> +	}
-> +
->  	imxtm->type = type;
->
->  	ret = _mxc_timer_init(imxtm);
->
-> --
-> 2.47.3
->
->
+On a Xiaomi Mi Pad 5 Pro running a 7.3 kernel, input appears only
+while the cover is attached, the on-screen keyboard returns after
+removal, and holding Shift across removal does not leave the modifier
+stuck. System suspend of the MCU was not tested.
+
+OpenAI Codex helped draft the commit messages, the HID driver, the
+onboard USB device match, the MCU binding and the board DTS. The HID
+work used USB reports captured from the MCU. The binding example was
+checked with dt-schema.
+
+
+Jianfeng Liu (4):
+  dt-bindings: usb: describe the Xiaomi Elish keyboard MCU
+  usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
+  HID: add support for the Xiaomi Elish detachable keyboard
+  arm64: dts: qcom: sm8250-elish: describe the board keyboard MCU
+
+ .../usb/xiaomi,elish-keyboard-mcu.yaml        |  69 +++
+ MAINTAINERS                                   |   8 +
+ .../dts/qcom/sm8250-xiaomi-elish-common.dtsi  |  69 +++
+ drivers/hid/Kconfig                           |  12 +
+ drivers/hid/Makefile                          |   1 +
+ drivers/hid/hid-ids.h                         |   3 +
+ drivers/hid/hid-quirks.c                      |   3 +
+ drivers/hid/hid-xiaomi-elish.c                | 564 ++++++++++++++++++
+ drivers/hid/hid-xiaomi-elish.h                | 104 ++++
+ drivers/usb/misc/onboard_usb_dev.c            |   2 +
+ drivers/usb/misc/onboard_usb_dev.h            |   6 +
+ 11 files changed, 841 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
+ create mode 100644 drivers/hid/hid-xiaomi-elish.c
+ create mode 100644 drivers/hid/hid-xiaomi-elish.h
+
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+branch: elish-keyboard-20261207
+
+-- 
+2.47.3
+
