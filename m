@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796896691;
-	b=ECtt24yvSnrt4KqEVSay1t2bwc3oUlQPZUqX5ZqMwXS3YEjec6Km72n8kf4bEltsKnu4
-	 Rqvfx/UDhYu+35DaXVQ+F8ZkTS8Fr9tHI5Xo8IhhmGek4BqU7EmWLhD3suppdEhx/5dgq
-	 GXBY06fNgt1IN8rmICJzVDVhmADQh4h4QTtAKEGtidXeoEUXBNO8cWG8ScI44Qwxvq15J
-	 rWFCNVcVvdm0V3XZfPUpji0O4XbW9MDuanElrOxWQJAJMh3BIc/DddQwF+K3MGSyl9RWu
-	 E0nTiSkPqQw2xPrjqA99MlsTEB250/t5IAsAe0TseWLi7E0lWCpAzgUh/6lSV8nJN/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896691;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
-	b=PPwX8ieBqSaGqua7gdaySlq+Rqf0tuBRmXw3NB7osXmgdXoTjx9SD54zcy6H84wf8o3f
-	 6eTZLCF53QdtkpfmP2DQ5r3JME8+y1FFsgenh7HrgOZbUMuYHbFPg8Hkjcstm3C/F0JKQ
-	 8l9fscCgfZt9R4Ib1OEzBKURpy/AjV+VjswptqpCAMufaP21aRJ66DaIqs2XIqvBg0FyY
-	 xheDDvYFTxPhR1/Z1wydZxJzS7dFSeMzL0kjV8C0EIOfmh/C6sQ5SpDbtR9vEHFt/UACt
-	 Oxu4pSG7b4b0da0cnDaX/ZJvMmlanf1AfXKe1mdHHe7Tu7KMXL7+QzUUtw+R4JAKPzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.it;
-	spf=pass smtp.mailfrom=outlook.it;
-	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=e0+kO0Tn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.23
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazolkn19010023.outbound.protection.outlook.com [52.103.13.23])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796896911;
+	b=wnsoJ4nifym7wmjCAezPD+pVZdITRfkMttYeippVU7ZDNDu8r+ehCuNmFz9vjl8HwzUP
+	 3jvoMsNvdjxWt74B4Xe297wVgYhjdG1yBPRiggK118aNz9Ba9tryvzsDIjO7n0wmOhi9w
+	 VHOTMsUllby7FP3rPMIwXJ6SdoM1BDDjr/tM74SA4tzZRvixOzh0SYKlOsTfO/DfguAb2
+	 nBPdUyOg4OdbFGfO96T6RbvG73llQIypuwcQZ0VxgBnAhrZcgceJQ7IXxEbW2salfKb0x
+	 ACoRhyp65SicnjYBIQLnma3P/fEYybxpTjJZKv+yHET944Ve+FH7pZkm4R6AueAaBHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896911;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=obefGC9g+0vKnjpREdOy0W0SCxukM9ztAdYTGf9hDvQ=;
+	b=4qiQcES8GGYIfSD+iC8CPAjjJQK30/90S4qVEYifPRv7RgQq01ck3DOLiWFRy6RGB2o8
+	 WkVNbs3iYammiDLdt3p36zMhM7H1oo9PmOkS1kYRcOL/sMararQru/fWOUpZGzhpVh7XU
+	 8DrsE1I7bQRZpvkqSHOJF0Bykn2f3kmhJ5A6pcvyt9COjzNU/Ly+A8+bcPOWFFC/Y9/fG
+	 Wjn176bI77WPVERKWWv5Z+8DCdU0D4PksA7H0g94GRld9fIN8rs5JAo/RMCqe9dijq2F7
+	 gyLSxfIhioJsKE/XY38nF+/45QpGwHPyhkph7FdzTUqgE7/lWZWvjSCxACrmQp6B6DQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19057606A31D;
-	Thu, 10 Dec 2026 09:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19057606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=e0+kO0Tn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cL/DnEr0CN1FeurQX65uZ8v5RpO+qOTRxtNUcffvsn0BKXBOUAVnPaXWt2Q7OSnuSeV+hENw7zQVf0vtsOHBPsvo0/QSe5kiNU9N2yOIyKULB2cVBDFd3+ZqS69Fm2GHTwggSDHQOthMuLp+51a54VK6eQndED7LNoWjzfDrsMEx7BQXsC7nBuv0W96Rv/uu/Dg1P97RFgYCHdw+GfnuaHvJyaD2g2OYSSWHmkQCDesbeein1HGOZYkVxZWLhNlBPAMw2eG/J1QjFPN4bOvc9lemxNaoxsEDmwkDJHQKI6AzUP0BPdONK7TNc5XIiSvHoHTZXDpiGRbGvDV1gvXMnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
- b=uzR2Eh0E9gXg4iYAAbfssRKlpEBcC9TzQj4mu1+K1MHLmFX5K8FvxfbYnjiSYoMFiRsYFXNowRMIDHZW4p2RVYytjkMQnUo0Mvj/50dpZrIB+8sfuIntSrKiFSKPRlY73Pnzr1ic5ljJjhWowNJJ3dIGsaHxAPLCgApmlKnNHcsRhvUpPyp0zbYyax5IXLDOfAfPEYDDjjVtXsgxIfomT8WN2ShdAVpBPyVg/sKHiGiJcmjJUYtr/Hatv4Jyhv6gjs9nlSjzYno7FG1jQfDNYyxVj3+rX8HBnfPNXqeVNfOVTkRnDWVDgNwG8phnQGOTiDTLNFtpvJc1yeYGugipzw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
- b=e0+kO0TnF4CcqrnYW/xuoXOa9kHClYmH1NrhOccNfL+Ox2l1NJLoFNsX2jSkFz9n/EBY81u/VB7zrkV7vpax0NXcZWhjpyOBtjF/tjVsLwB+1S/mz4qd7M77ofFpCnLJWPmMvwPZn+dbScFL9PsnXGiPuXEih+cpm07Yhk26Cn64iKipePS6oVA1Y98uwW1VRJuFy6WNXTlM1VLE9dow1mACmUOPGutteHDjMXgR3HNwlFJZTT25AWrvV+w39MtaSF7TF5em1hlDTfRUcEBL1zsKcf2LKzWxmghts7DqMO1ZtgDWFBFejPbxnLMuzsJWSn4RKsovcKjfQlnt55i2ZA==
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by CH4PR19MB238014.namprd19.prod.outlook.com (2603:10b6:610:522::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 09:58:09 +0000
-Received: from SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
- ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 09:58:08 +0000
-From: Marco Giunta <marco_giunta@outlook.it>
-To: xiaqinghuan@mail.ustc.edu.cn
-Cc: alsa-devel@alsa-project.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	marco_giunta@outlook.it,
-	perex@perex.cz,
-	robh@kernel.org,
-	tiwai@suse.com
-Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-Date: Thu, 10 Dec 2026 10:57:56 +0100
-Message-ID:
- <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
-References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF00000D5E.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::493) To SN6PR19MB2303.namprd19.prod.outlook.com
- (2603:10b6:805:56::19)
-X-Microsoft-Original-Message-ID:
- <20261210095756.12257-1-marco_giunta@outlook.it>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FE2606A31A;
+	Thu, 10 Dec 2026 10:01:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FE2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0egW065765
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
+	(envelope-from randolph@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
+ 2026 18:00:40 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
+ 2026 18:00:40 +0800
+From: Randolph Lin <randolph@andestech.com>
+To: Conor Dooley <conor@kernel.org>
+CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+        Geert Uytterhoeven
+	<geert+renesas@glider.be>,
+        Magnus Damm <magnus.damm@gmail.com>,
+        Lad Prabhakar
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Randolph Lin
+	<randolph.sklin@gmail.com>,
+        <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Mina Hui-Min Chou <minachou@andestech.com>,
+        Randolph Lin <randolph@andestech.com>
+Subject: [PATCH v3 07/16] cache: andes_llcache: clean up cache inv/wback functions
+Date: Thu, 10 Dec 2026 17:59:59 +0800
+Message-ID: <20261210100008.3628967-8-randolph@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
+References: <20261210100008.3628967-1-randolph@andestech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,108 +76,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|CH4PR19MB238014:EE_
-X-MS-Office365-Filtering-Correlation-Id: 44bb2d88-ec67-4701-118f-08df56a41758
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|8060799015|19110799012|23021999003|260925184616899003|15080799012|24021099003|55001999006|25010399006|51005399006|3412199025|440099028|12091999003|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?vQSVuSwACHhM9EHlSBEPHXHbpea/QEzSLZoK+nCkynpSx+4K3UU0VtkZ8aV1?=
- =?us-ascii?Q?717pEbBpH/V4IEZBOzyJn0bQ0Ky6C5c76ZE0Z1ByFOrBQ5fbA9MkVCiwCm28?=
- =?us-ascii?Q?OqXbQasAfLtb/D6cuoN75bopSXq0AkQsfSCNh+/+y/9gg5PmkgcU3ljgoYs6?=
- =?us-ascii?Q?pCehHxKV8R9TfbSrQre7+IWhcobd2n7bO+rowsDKuj38NNTnLLg7GAnkmiLH?=
- =?us-ascii?Q?L41CTGHFOhWvWkCtpsK/kQk8RTUHsQ/qM4rZNGi3i976QigavjT2zlti5mzq?=
- =?us-ascii?Q?T6RBDcyLXTT7ZC7TPENv5Eg/XwYU/1unUH+su8MoC0nuFeSZYm4wNiCyscxh?=
- =?us-ascii?Q?AqqizjvBaSw/OG0KOOaJE0p1uFCIvngZENFyOuh7Ak1QYwYmWZlviIk52Eyn?=
- =?us-ascii?Q?ZYTXE0SRWc+wECJTHDL3T0npSgw7y0++GpuFTcfUkNDmbWyFOg9iy6WCdpRS?=
- =?us-ascii?Q?HNv+ZwYnrZ5cp4IaqyYkzxJsprS5RE95e5BXQRkjsKksSL0w7PkFNv8/Gj7C?=
- =?us-ascii?Q?cHvHANvocUE/23gsQgbO0JEZj50Ri9zDxJNS47UP0ogTfeNX9f7VdZEhO7cq?=
- =?us-ascii?Q?tZJN++pMpf6Nq+ouGmd8umNaSLff34asGQnYP26TymV+SMwkeFgwP9+DSKgS?=
- =?us-ascii?Q?q7KSxAUfaPubEFfX/uX6K1o5D8B6e7lFxWiN4hdZ6SSflBoahDUWjxtcs3pL?=
- =?us-ascii?Q?IkIjSfCzy2ibHWG8LL4z+LEFS/A9bEJSiYC+AKBuPHQRqKS3BhtQ375FVOgt?=
- =?us-ascii?Q?EHw8euAKL2KY5f359RJ9WsEMr6+S9I4JPxndaJoqM3zjWZxAHOYF4Mkp8/Mh?=
- =?us-ascii?Q?O+pKO+jBk4fIzJAKmQ7RDi8ZmoMuRWeLFCnX74XmsDxPj8E9fjLMDUB6sWOX?=
- =?us-ascii?Q?2aIHMMxertcrPqdf4+2laCRzMS+q9qys7D317cVueWuOAbLlkT6FI9HSMoFg?=
- =?us-ascii?Q?1sKCamsU3t6wQ8+bhtMLbRQJxC9seUKuADG8PBSnfj15A0m9OP9q98Me5Skb?=
- =?us-ascii?Q?dgK9pKAKa3T5LeX8no+Q8zUDpw=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?XMafdh2I9aFagIKBuUIe3DyNlPhWBdtPspwnel3xsOkRj2IILj6NeXbGu8/t?=
- =?us-ascii?Q?ZF2mAjqXDPWvZg1G0FZDD24BxVHpWbsh7ik2+CcP9yZQR4h5ljoMT68Y2mfr?=
- =?us-ascii?Q?E+1R9Td9iUDUNiRCDTi40JnShLvD+MLK8E7L408rMAa8e1C63qLDJlxDZsEn?=
- =?us-ascii?Q?NWShOfs0FNSt6Mivywi9Shl2NejVSYHzD4sPPN3GxbZQesieYrSrbzS+YDFh?=
- =?us-ascii?Q?DL+ATdkzD61/t5JKNzmSSAggjb57y+j9JDhBugSGgtYwXmJ55iYXJlVqQg0O?=
- =?us-ascii?Q?nXFzI7qgFe8ivTOe2OpYUezibX35uob0NQ/svVJ2g6cekJUiMOb7TIs1pViC?=
- =?us-ascii?Q?0SCYR33z1OsDpl+TYbvy0Peu7QkppblexCJxisFrQc3HneevNrfnl9tebLqB?=
- =?us-ascii?Q?+uSfVTFUBB90Bhuj//GUQTq4XVZKW7MhDVdlJYdA9w5XBYOS2SNR2WIou9fJ?=
- =?us-ascii?Q?j0yw//+a1lg3pnqU+tkGqKdfhPkYBBFX7FXyHnmzIDFX0l7IT1TP81GCkj4C?=
- =?us-ascii?Q?pCYfOa7QtaCldKXw5YhIjG0XSHM1lfIdOM0fEKpAGWVMXPm/qQG140Ed5Pbt?=
- =?us-ascii?Q?5z0WRZbQtz1Q9n3KrW1lE2X448BB10/ZOCdvSXpkSrEbVUMmMQY5NEmgl2Lt?=
- =?us-ascii?Q?ldkagTuaARaIBX5WpD0/wWQ+hnIlO2lspxo9pcmIrb9kimbb75tN2KeH/jTG?=
- =?us-ascii?Q?NtKokPiAS77POPko4htavxaBAy2hc3OYTqbfVi6OXpoMRyRLyLrJO7CVvAOn?=
- =?us-ascii?Q?wQcGBlGCu2LD+Bj+w4AJZ7cEbmY9kYZw0l9zuy/myZRwFwH7VqBkgHQG3eLe?=
- =?us-ascii?Q?FfFoFKhiGfQ+aJ7wajZ+lbp6GJm0isBUG+JYRryudVR8ULk9Cui9SU0JME71?=
- =?us-ascii?Q?GlcNIP1mFeVNooiAVF4rsiso7PzytQHIWO5zLOQz68KsEppaAQGwlkn4559u?=
- =?us-ascii?Q?k8gZg/+vXPIRGdk/xLRpn6w1hY5DAIkzKFzcSblzDnxvfA+7b2+k2/TawzMo?=
- =?us-ascii?Q?5Bx8Rn2d/20Z/3yAeyYIco3iHTAeuh3kI53QH/qzlcksdrOxj1FEzoV9D3A6?=
- =?us-ascii?Q?RQjErXguE9AqRSw+ng3ISbnSNPhI74HtpoJDSjVSM7s0WZUzwqTudDDhAG4B?=
- =?us-ascii?Q?as+16eoDxWqCFmH2PsJc/zm9vyZege5eDpWeE5E7+wNVnigmw70/X/qj0SLR?=
- =?us-ascii?Q?mikkCNi52uqmzl2qfG93KdYwpVLzwlA+8Ap9FUlwLlHvOKA+SsDkxd3Ew520?=
- =?us-ascii?Q?FTCgrTJcu8KWrxLm8+hktNVwLB4HyPAxDvw+wqlNzsVEqF4FxnrRZCs8Q3Qy?=
- =?us-ascii?Q?42jkxscooA/XC3oRZBMidVxqGHmkKfAuxHGDIKo5ipSmXfQ/WBXTkYz+RDCg?=
- =?us-ascii?Q?vERBfg2O/2wtRfQ78PCkcbId0sC/?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 44bb2d88-ec67-4701-118f-08df56a41758
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:58:08.8463
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR19MB238014
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6BAA0egW065765
 
-Hi Qianhui, good to know we agree. A few remarks.
+From: Mina Hui-Min Chou <minachou@andestech.com>
 
-1. You mentioned using devm_regulator_get_enable_optional() for dvdd.
-Use devm_regulator_get_enable() instead, as aw88261 does. DVDD is always
-present on this chip; the optional variant is for boards where it may be
-absent.
+Replace open-coded cache line alignment with ALIGN_DOWN/ALIGN helpers,
+initialize line_size at declaration site, and use !size instead of
+start == end for the early-out check. Drop redundant blank lines.
 
-2. If you make reset-gpios optional in the binding, switch to
-devm_gpiod_get_optional() for amp->reset for consistency, similarly to
-aw88399. Then you can e.g. skip the reset toggle and its sleep delays when
-the reset GPIO is absent, as aw88399 does.
+Also declare pa in andes_cpu_cache_operation() as phys_addr_t, the type
+virt_to_phys() returns.
 
-3. Finally, another comment about AI usage. I'm not an anti-AI person:
-it's a useful tool and I use it myself. But you clearly replied to me
-by copy-pasting your agent's output: I can't help but notice my *exact*
-wording parroted back, and the classic LLM "you're right" multiple times.
-Your replies read like a chatbot validating its user, not an actual human
-engaging with a review.
-Please don't treat me like Sashiko. Unlike the bot, I spent hours of my
-free time on this review: I cross-compared multiple datasheets,
-upstream and downstream drivers, and went through the commit history
-and LKML for relevant precedents.
-You already admitted there is no source for the register whitelist,
-which means it was invented, i.e. AI hallucination that went unreviewed;
-and the I2SEN/I2SSR mix-up could have been caught by reading the
-datasheet, which any recent model can parse from the PDF. So I'm
-wondering exactly how you used AI, and more importantly how you, in
-your own words, "reviewed every line and checked every claim".
-I'm also surprised by the approach itself: I would have expected you to
-use AI to port the upstream aw88261 driver (with aw882xx as a reference)
-rather than to write a new driver from scratch. This isn't wrong per se;
-it simply means that now there are several things to fix that could have
-been correct from the start.
-Of course you don't owe me (or anyone else in the kernel community)
-anything, but the converse is also true: if future replies read like
-this one, I won't spend more time reviewing your patches.
-If I'm wrong in any part of the above assessment, of course feel free to
-correct me. Please know that this isn't meant as a personal attack or as
-a way to diminish your efforts, just an attempt at an honest conversation.
+No functional change intended.
 
-Best regards,
-Marco
+Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+Signed-off-by: Randolph Lin <randolph@andestech.com>
+---
+ drivers/cache/andes_llcache.c | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
+index bfa22cedbfb8..42c544ed8b4f 100644
+--- a/drivers/cache/andes_llcache.c
++++ b/drivers/cache/andes_llcache.c
+@@ -65,7 +65,7 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+ 	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	void __iomem *base = andes_priv.llc_base;
+ 	int mhartid = smp_processor_id();
+-	unsigned long pa;
++	phys_addr_t pa;
+ 
+ 	while (end > start) {
+ 		csr_write(ANDES_CSR_UCCTLBEGINADDR, start);
+@@ -101,21 +101,17 @@ static void andes_dma_cache_inv(phys_addr_t paddr, size_t size)
+ {
+ 	unsigned long start = (unsigned long)phys_to_virt(paddr);
+ 	unsigned long end = start + size;
+-	unsigned long line_size;
++	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	unsigned long flags;
+ 
+-	if (unlikely(start == end))
++	if (unlikely(!size))
+ 		return;
+ 
+-	line_size = andes_priv.andes_cache_line_size;
+-
+-	start = start & (~(line_size - 1));
+-	end = ((end + line_size - 1) & (~(line_size - 1)));
++	start = ALIGN_DOWN(start, line_size);
++	end = ALIGN(end, line_size);
+ 
+ 	local_irq_save(flags);
+-
+ 	andes_cpu_dcache_inval_range(start, end);
+-
+ 	local_irq_restore(flags);
+ }
+ 
+@@ -123,15 +119,15 @@ static void andes_dma_cache_wback(phys_addr_t paddr, size_t size)
+ {
+ 	unsigned long start = (unsigned long)phys_to_virt(paddr);
+ 	unsigned long end = start + size;
+-	unsigned long line_size;
++	unsigned long line_size = andes_priv.andes_cache_line_size;
+ 	unsigned long flags;
+ 
+-	if (unlikely(start == end))
++	if (unlikely(!size))
+ 		return;
+ 
+-	line_size = andes_priv.andes_cache_line_size;
+-	start = start & (~(line_size - 1));
+-	end = ((end + line_size - 1) & (~(line_size - 1)));
++	start = ALIGN_DOWN(start, line_size);
++	end = ALIGN(end, line_size);
++
+ 	local_irq_save(flags);
+ 	andes_cpu_dcache_wb_range(start, end);
+ 	local_irq_restore(flags);
+-- 
+2.34.1
+
