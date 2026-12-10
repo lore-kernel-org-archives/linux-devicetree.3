@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914580;
-	b=N7aXZ1S47SARcVPzfq1hAvbX6xDXy9M3oaFP31jFGiDgaoNszIdeaMyrMthUTeRrEN/L
-	 GCssKtzHVzTkEAWpku2cHOELk0qFOsvjA7wZe5QPhQu9vXg/Q5yoSaajMu40uyl6olvrt
-	 8njDrZQb/VAvy8VKvxmWWo2LJjc7axdJOUga9qGnxwqovQWAOfDZ0Y2oU+4PTZo4g0SOT
-	 FfUZHvA+MWsXNLgFdF82BIL6Xg5OHYHASVGxhWkYA0u+THImkw1yLfGfX1YjaO4t3T2tv
-	 ObrWqvT9fQkFEwyfB7q01iqsqo3D8bwijpW4tQYhBdiXrIRgWIpy1j++HAlK1guFQgA==
+	t=1796914586;
+	b=04kzOVZkVUEh2mxIiVJ1zgsLta3egyBBciIaJgMxWPqRuSdNuMWJOIcsTQRQw5wZ6pNb
+	 x9StvGUt/xFAtIcldazn7QlohywpNFT8OqkOj/9mBwNufwcjr4GkasCo2idDz6aFfrpmN
+	 UrHd1mXSsHfu1Tm48J40691ZrDHmxiv9ZzGPKdpidODk1QaurRnozeWitfNaoOLf26fCX
+	 4MfaH2E6SKLG5OiloYX8QfOraPq5wN4RvImq3IZ8RTHug+8vlqGcq6ihaFcmykDWjFehW
+	 8rZpuTFC0SGchGnkklw8vs9/yGaSqQTcmNBLtbTOFSKCS4XP/t9E/CWIzxOGhr2XOng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914580;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=+02HxWMY13Yxi6Dw4EH9WLFx/4nBp9t1q+n1OuI5GZU=;
-	b=Ls1B3ut1BqtZBHg3EeTJ7xIUjQ0xhqe0P3/U9xqBMIag4jx3TBkLCdqG8AT0TWtbn3vI
-	 nfse9kuE9OFuCIKFwWTa/nhtyPtHI7v5YOdiz5jQZ2ozNTi7LNX2J6hkQZNkoteAtnRqV
-	 lAy0sKotZzNGdD4x1N9z2D6MuNnWUNutWcZYxDfA4Im3um7tu0G0eiv7Ryvq7zfjbb6O2
-	 c6p8S5aEZhDx0TSuuPmLYSjFADKJ1E0LbU5dp+BZUr1lYDsuHv7aDnh8qCoYTOpS63h7S
-	 uPcbv7CY/ZPUGrajZ+MKsOQPyD6QdsJI4jLUkjR32bVg2fSvmGJqxqnkD6RZfQ4Tkmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=oKGWDYXz2y4kcbEVHcykQqRwlHXVLe4WhXdg9CRupkU=;
+	b=yMvmCu5CqQN9NBIJps7rB8/yBlFvQnXrPROgLHgtKUl0K7xB0BW+dd0o4sxIHcFQg6Kb
+	 1xR/bBww4tSYFaOxov/0cd2nSCDsI+fIoHKiVBZWeSDM6cVrYLVcvBNhMEaZiHhyddlfC
+	 De5MLwWbQiqSG9yKix75SbraPBYd4VkNTFWy/mjR343yd2skyVbEJoBc9ZRHzVycKSYUa
+	 7QtyRi1zGxfDqAVlAhYG7S3DSFwi1cf3RZYyrBoHaiRYrFpLpd0Fuxop/Jg+jh4epXCO8
+	 N8uzbMdA0pQwZwUE5Y/RJXPXWVjdvydT2rQyHYl1Vjfi8LPY2drGlPoBU07EaYeSD9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtYse4Wr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kpJmAXLn;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200C5606A338;
-	Thu, 10 Dec 2026 14:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB8E606A33A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB8E606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtYse4Wr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6236C1F00A04;
-	Thu, 10 Dec 2026 14:56:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914579;
-	bh=+02HxWMY13Yxi6Dw4EH9WLFx/4nBp9t1q+n1OuI5GZU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UtYse4Wrh7U1OuqAhEEhZhI0n+j+8Uhvraop5TZT7Yq355Z9sVy3WQ9S5XT/U4k7+
-	 /PZI8dznMJEL9dEf5Wvb1CHWtRcuSemUPszz2+MzYMcVUkUapPTzEDw20jynhJJxlq
-	 XiLpZPFPzpHLWJ8gjgotiz5jjHkWlCGSKr37v9zjeYovDdYMItrocRF8hdt7v4CCcP
-	 NKNHrMLsgDU+pjlhNGGAqqwRGrOVP3Lcsd38AkIKEsg7p/RM+a+bamnx+yjjSRmMSH
-	 xSMxvGN0q72inn2+OO2upkdBPst7BlOY0ZImoXssqOTXOksirODXJajNpM9Gk8QOu6
-	 iAt6deD1Hpvvw==
-Date: Thu, 10 Dec 2026 09:56:17 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rosen Penev <rosenp@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, Nicolas Thibert <nithibert@gmail.com>
-Subject: Re: [PATCH v6 0/7] clk: add a driver for the ath79 PLL controller
-Message-ID: <axq9kcEs0W_YzvEF@x1g10>
-References: <20261208232309.156415-1-rosenp@gmail.com>
- <axoGL6B8q5x8Teko@x1g10>
- <CAKxU2N_t+w_R2oCh0bZrd-evK7UYrC9LSuSeKXP1KDedMrNsJg@mail.gmail.com>
- <axpuHB45Zt7yZZoj@alpha.franken.de>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kpJmAXLn
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15462765e9.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:56:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796914585; x=1797519385; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oKGWDYXz2y4kcbEVHcykQqRwlHXVLe4WhXdg9CRupkU=;
+        b=kpJmAXLngiH2JLkV26usvVh9Pj2fjvwrcUa2kGLWXcy6fMO/UNjAfCS7DWKLXCV9qL
+         5SvnuUTB3pcWiM3o+AFbmVhXA8+9UkeVzd/EZDmAUo+FSqRDBUCsucjz8DgIHZW8U4ir
+         2pw24IbJ+X9K3zg+2pvCQpmzlKF/zmlwN9S2D9RaIlFIzDZEmtBlVNfi/L11fFhEDttZ
+         bTq0UXRCRDXRlYHxI8EfH1VAawS4vMq6juIwPoaWyWEUtEWxx8UC6t3dEaSdVVLR4xDi
+         40isZgeHKxfj9TVuwwJK1d/q+6ITFf6ePbPFEp8+Epyw6DAdl64BXiD87AJ3ihSmoI7e
+         Mg+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914585; x=1797519385;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oKGWDYXz2y4kcbEVHcykQqRwlHXVLe4WhXdg9CRupkU=;
+        b=eKhK3N9uoKkSouS81P/ZzGDGKFPk5zYBSy1I5FggaPuOnwTE0b206MXiTc9iXym9we
+         EM9+tKgFi+nO6tcuUTR8JurHygBLdWJvsykP/9XvRDlzx1bevOAmon2J1bVEn0j2mBs3
+         D/fkNXKlrUQc6cwjjcCja3aMqc2Ig7v9DCp7MRsp/wE7MlRn7R1hYymF/WogV7qNGieZ
+         3gy2mvQd0/nSL4tA5RGMFh6bWhQgQzab//BXJ+QmjE2IaNhjsSl4RX/SMQZBM6TKd65D
+         QfercbzGSza1/TVC/TQw4v91yi8MsBZdPbKP2jkRppo0RXpRYZQn/aCn/3OgkORUdkyk
+         1PNw==
+X-Forwarded-Encrypted: i=1; AL+hErFr5DCZNgECG/DXw6kSf9x9MEQrFOdcGIUmJ8w2khk/pnYUxzwLqgDfhruEC8i2yYwxfk8nCVWwpdtB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+60ncmkTZLbP0bqpBIRkhIMgByqJ9AAlqFjWh44KXpPTNUh8B
+	4Ll3K0yOAy9UkLkbAYPkWFby9mKQNqrg+qW+nF0aqp9L/nEMMQ3b9LDYe9MGIajpTwI=
+X-Gm-Gg: AZFdTZdOzNhfR/rziOeZPQD/2VJX4aZQE7AWvX0F5NeQCfexpRHrVQiYCyJjRDsJ4p9
+	y1IaUHqys3elgeyZyIj3usA2RyC9ASo3wG+qIdMTnCUIOwtDglVScWfIHA+NNnzvj+Lz6fAN3tW
+	JX8g62PXa+/8+Pbx57spd2TsxnKy1yfkUvbLb0CPI1U8eKsJHbAkwXrHnHl4auM7GefzVMamMzc
+	Dsd2M5q/NQDHly+ZVqOAi5ewxu6S7iwACl8RGb5e9sCo754Xp65+AqgC6+RSNrN+HxOLCluIx0o
+	0m9pQCvaLXJxG5cOMR45d1aYFk4SOTYksCFVSuxWFDp26udUHwjE98WXwOx/4NqljnQ1rbvUmxL
+	3j/kET2oPXnYqVjEUS2wM61B99birQcI4qMZGcvEjRo7ZKtNAMkFUoc1dhZc3NQv77SwBgcq9pB
+	lql142S+XJ6jDArXt/WAxS+sHYPUUPnb698XHPXwa+9aR13SjkfolUDW/6r91kDx8I9/K2xuNLc
+	7TcpdAwuoolotadFkjg8fFFVQU4RcN1ruXT/FxojKDhm6zkSfhE2mfKPH5RC+4Uur6yU0BKSxlQ
+	UGU/r4lTZDKfR1NsaGsN8ookdGAtGUpzttc5CmwdsPYhPoRxg/Q=
+X-Received: by 2002:a05:600c:314a:b0:4bc:ae4:81f2 with SMTP id 5b1f17b1804b1-4bc0ed12538mr113859645e9.9.1796914584537;
+        Thu, 10 Dec 2026 06:56:24 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a019dfdsm72306135e9.8.2026.12.10.06.56.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:56:24 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: [PATCH 0/2] arm64: qcom: sm8650-valve-deckard: enable the MAX34417
+ Power Accumulators
+Date: Thu, 10 Dec 2026 15:56:17 +0100
+Message-Id: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,165 +93,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axpuHB45Zt7yZZoj@alpha.franken.de>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJK9GmsC/yXNTQ6CMBBA4auQWTtJW1pQr0Jc9GfU0UBJBw0J4
+ e5WXX6b9zYQKkwC52aDQm8WzlOFPjQQ7366EXKqBqNMp41WuOSZI8p47JzCRPHpS0LmjKNfW2t
+ 1j860IZyM832wUDtzoSuvv8dw+Vte4UFx+YZh3z9lgjk9hQAAAA==
+X-Change-ID: 20261210-topic-sm8650-deckard-iio-max34417-523bb925a7b4
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=702;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=6QXzGHgOySd6SVOEkEIzkckhMewuOB4w/uBENE483ds=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGr2WvZEWpuUzb4iHXmXbpEmrGw96gfXQKkKUvGpj
+ W3+qpHOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxq9lgAKCRB33NvayMhJ0QdTEA
+ DOx4AZEqVyn5zty53B5AX5pPs1JmORVzF9l0rYJfe7nTRaebF/xXUgXG2IqnRYFBlP2+pi0psFanW3
+ /ktPcU0CvYESrdPN/+StlZCfXVSECykA/PXTlEl+LZTNG8g3Qw7t0NUM7dJNkVYmdylAuSCdpmTqsh
+ m7JewK80f8B2djH36Ac+70goAP3vFKlLe8JfLDNhIZsqtELIo6r8Q7jpqHcMv9Ufu5nz6QzPBXt49k
+ d9T2OrQhEMowwAQ10QzXso1FRJGoGK+03LyDLFBWMaw7XlAn2wmtKCs9q9V7KK8eU3NnMCl9OEpbtc
+ AUC1g2AR30gQXs60fkqXqjlNKpVZhN7EaVXqgDP2YPK8VQUckALcYhsoLTRyQ172cjyWtfKrmFaX7H
+ LeAf/yvkMagPGbClB5dPF7feT73RDP3mh2ViZ6myUtFc8JqULWOHN62PZ7e3N/k8dMtlnvNYikmN0n
+ uBRuVrAp47dJw5KogfFlaobIDzYCtDn/LcTz/Fz3YUVJwOfqR8o5kUmu0w95QqJor7/TvRk7JJLtDf
+ 1t3s/iCwFcqfBCSzloIQ7kcEte8SuvjZTgeoqo6akNHGDl2W3AbhEURcq0Tra5eTARtlVt9J2XXxg9
+ f0X+X6XpHSEwCRe3oE0b+JMI9b65cKEbQozOd3zY9O2wa3OlKfV6aDKU30Rw==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Hi Thomas,
+Add the MAX34417 Power Accumulators nodes and enable
+the driver as module in the arm64 defconfig.
 
-On Thu, Dec 10, 2026 at 10:17:16AM +0100, Thomas Bogendoerfer wrote:
-> On Wed, Dec 09, 2026 at 06:11:46PM -0800, Rosen Penev wrote:
-> > On Wed, Dec 9, 2026 at 5:53 PM Brian Masney <masneyb@kernel.org> wrote:
-> > > On Tue, Dec 08, 2026 at 03:23:02PM -0800, Rosen Penev wrote:
-> > > > The clocks of the Atheros/Qualcomm ath79 MIPS SoCs are set up by
-> > > > arch/mips/ath79/clock.c, a CLK_OF_DECLARE driver that registers every
-> > > > clock before the driver core is up. This series replaces it with a new
-> > > > driver in drivers/clk.
-> > > >
-> > > > Only the reference and CPU clocks are registered early, with
-> > > > CLK_OF_DECLARE_DRIVER(), because the MIPS timer needs the CPU rate from
-> > > > plat_time_init(). A platform driver bound to the same node registers the
-> > > > DDR, AHB, MDIO, UART1 and PCIe clocks. Until it does, the early provider
-> > > > returns -EPROBE_DEFER for them. clk-mt7621 uses the same scheme.
-> > > >
-> > > > Patches 1 and 2 move the two remaining non-clock duties out of the arch
-> > > > clock code, so that it only uses its own registers and the clk API: the
-> > > > QCA956x timer interrupt workaround, and the reference clock that is
-> > > > read from the bootstrap pins when the device tree has no rate. Patches 3
-> > > > and 4 drop ATH79_CLK_END, which is not ABI, from the binding header, and
-> > > > patch 5 adds the UART1 and PCIe PLL clock IDs. Patch 6 adds the new
-> > > > driver, and patch 7 removes the old code.
-> > > >
-> > > > Tested on a TP-Link Archer C7 v2 (QCA9558) with an LLVM build. The CPU,
-> > > > DDR, AHB and reference rates (960, 800, 266.67 and 40 MHz) match those
-> > > > of the old code. The serial console, both GMACs, the PCIe PLL with a
-> > > > QCA9880 behind it, and the WMAC all work, and no devices are left
-> > > > deferred. The debugfs clk_summary, consumers included, is the same as
-> > > > with v2, and stays the same when the clock-frequency of the reference
-> > > > clock node is removed. These results are from v3; v4 only changes the
-> > > > QCA956x rate calculation and v5 the QCA953x one, which the C7 doesn't
-> > > > use. v6 was booted on the C7 again: same rates and clk_summary, no
-> > > > deferred devices, and the PLL and watchdog drivers bound. The other SoCs are
-> > > > not tested on hardware. For each SoC the rate calculation was compiled
-> > > > in userspace together with the old code and fed 2 million random
-> > > > register sets. The results are identical, except where the old code
-> > > > overflowed 32 bits with register values that no real setup uses, and on
-> > > > QCA956x, where v4 fixes the upper fractional part of the PLLs.
-> > > >
-> > > > The series is based on next-20261207, which has commit ee9a78f4e103
-> > > > ("MIPS: ath79: qca953x: use the mean CPU PLL fraction when dithering")
-> > > > from the MIPS tree. That fix is to arch/mips/ath79/clock.c, which patch
-> > > > 7 removes, so patch 6 carries it over to the new driver.
-> > > >
-> > > > Changes in v6:
-> > > > - Make COMMON_CLK_ATH79 impossible to disable on ATH79, so that
-> > > >   COMPILE_TEST can't build an ath79 kernel without a PLL driver, and
-> > > >   make it depend on HAS_IOMEM (review feedback).
-> > > > - Take the early provider down while the platform driver fills in its
-> > > >   clocks, and register it again, so that no lookup races with the
-> > > >   update and orphans of the new clocks are reparented (review feedback).
-> > > > - Register the platform driver at arch_initcall, so that the DDR and
-> > > >   AHB clocks are there before the drivers that use them probe (review
-> > > >   feedback). The ath79 watchdog, which got stuck at -EBUSY after a
-> > > >   deferred probe, is fixed in a separate patch to the watchdog tree.
-> > > > - Register the reference clock from the bootstrap pins only for an
-> > > >   available fixed-clock node without a rate, and skip disabled PLL nodes
-> > > >   (review feedback). A PLL node without the clocks property, which the
-> > > >   binding has always required, is reported and not handled; the commit
-> > > >   message of patch 2 now says so.
-> > > >
-> > > > v5: https://lore.kernel.org/linux-clk/20261207204207.55818-1-rosenp@gmail.com
-> > > >
-> > > > Changes in v5:
-> > > > - Rebase on next-20261207.
-> > > > - Use the mean of the dithered QCA953x CPU PLL fraction in the new
-> > > >   driver, as commit ee9a78f4e103 now does in the arch code. Not tested
-> > > >   on QCA953x hardware.
-> > > >
-> > > > v4: https://lore.kernel.org/all/20261114234222.88337-1-rosenp@gmail.com/
-> > > >
-> > > > Changes in v4:
-> > > > - Fix the upper fractional part of the QCA956x PLLs, which the old
-> > > >   code computed as (hfrac >> 13), always 0, and follow the formula in
-> > > >   the QCA9563 datasheet. NFRAC[17:5] is not zero at reset, so rates now
-> > > >   differ from the old code on QCA956x (review feedback). This part tested on
-> > > >   Archer C7 v4.
-> > > >
-> > > > v3: https://lore.kernel.org/linux-clk/20261111215729.10683-1-rosenp@gmail.com/
-> > > >
-> > > > Changes in v3:
-> > > > - Register the reference clock read from the bootstrap pins as the
-> > > >   provider of the reference clock node instead of with clkdev, so that
-> > > >   its other consumers, such as the AR933x UART, find it and fw_devlink
-> > > >   doesn't hold the platform driver back when the device tree has no
-> > > >   rate. Drop the clk_get_sys() fallbacks (review feedback).
-> > > > - Wait for the PCIe PLL update to finish after each write in unprepare
-> > > >   too (review feedback).
-> > > > - Add the UART1 and PCIe PLL clock IDs in one patch (review feedback).
-> > > > - Drop ATH79_CLK_END from the binding header instead of growing it, as
-> > > >   the number of clocks is not ABI, after moving the old clock code off
-> > > >   it (review feedback).
-> > > >
-> > > > v2: https://lore.kernel.org/linux-clk/20261110013646.1582970-1-rosenp@gmail.com/
-> > > >
-> > > > Changes in v2:
-> > > > - Post the new driver as one patch, instead of moving
-> > > >   arch/mips/ath79/clock.c to drivers/clk and cleaning it up over six
-> > > >   patches (review feedback).
-> > > > - Register only the reference and CPU clocks with CLK_OF_DECLARE, and
-> > > >   the others from a platform driver (review feedback).
-> > > > - Describe the SoCs with match data, and read the CPU, DDR and AHB
-> > > >   selection of AR934x and later with one function.
-> > > > - Keep mapping the AR934x SRIF block from its fixed address. It lies
-> > > >   inside the wireless MAC registers, which ath9k claims, so it can't be
-> > > >   a reg entry of the PLL node.
-> > > > - Drop the clkdev registrations, which have no users.
-> > > >
-> > > > Claude Code (Claude Opus 5.5) was used while preparing this series. It
-> > > > wrote most of the new driver from the old one, together with the
-> > > > userspace test of the rate calculation. I reviewed and tested every
-> > > > change and take responsibility for it.
-> > > >
-> > > > Rosen Penev (7):
-> > > >   MIPS: ath79: apply the QCA956x timer workaround in setup
-> > > >   MIPS: ath79: move the bootstrap reference clock to setup
-> > > >   MIPS: ath79: stop using ATH79_CLK_END
-> > > >   dt-bindings: clock: ath79: drop ATH79_CLK_END
-> > > >   dt-bindings: clock: ath79: add the UART1 and PCIe PLL clocks
-> > > >   clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
-> > > >   MIPS: ath79: remove the old clock code
-> > > >
-> > > >  MAINTAINERS                           |   8 +
-> > > >  arch/mips/ath79/Makefile              |   2 +-
-> > > >  arch/mips/ath79/clock.c               | 688 ---------------------
-> > > >  arch/mips/ath79/setup.c               | 119 ++++
-> > > >  drivers/clk/Kconfig                   |  12 +
-> > > >  drivers/clk/Makefile                  |   1 +
-> > > >  drivers/clk/clk-ath79.c               | 823 ++++++++++++++++++++++++++
-> > > >  include/dt-bindings/clock/ath79-clk.h |   4 +-
-> > > >  8 files changed, 966 insertions(+), 691 deletions(-)
-> > > >  delete mode 100644 arch/mips/ath79/clock.c
-> > > >  create mode 100644 drivers/clk/clk-ath79.c
-> > > >
-> > > >
-> > > > base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-> > >
-> > > This series doesn't apply to my tree, and I don't know which tree the
-> > > commit 065bc586f60ad077f3887e9d1ebf3b8b9600aecf is from.
-> > linux-next
-> > Turns out, it doesn't apply to clk-next since it's missing a commit
-> > from arch/mips . I'll just include it in the new driver.
-> 
-> having the same patch in two trees doesn't sound like a way forward.
-> 
-> As this series also touches arch/mips merging via mips-next might be
-> the better option.
-> 
-> Brian, if you are ok with that, I need your Acked-bys for the clk parts.
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+---
+Neil Armstrong (2):
+      arm64: dts: qcom: sm8650-valve-deckard: Add the MAX34417 nodes
+      arm64: defconfig: enable the MAX34417 Power Accumulator driver
 
-Yes, once the clock driver is cleaned up, I can provide an Acked-by so
-it can go through the MIPS tree.
+ arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts | 101 ++++++++++++++++++++++
+ arch/arm64/configs/defconfig                      |   1 +
+ 2 files changed, 102 insertions(+)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261210-topic-sm8650-deckard-iio-max34417-523bb925a7b4
 
-Brian
+Best regards,
+--  
+Neil Armstrong <neil.armstrong@linaro.org>
+
