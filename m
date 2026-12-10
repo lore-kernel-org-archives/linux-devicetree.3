@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929982;
-	b=vm1Jw0nzGQ9NexUQwuAxQWkja91I0UtSsYOFxuFYX8X4TX6mbhRXg7EdMGCV1YEq/bBd
-	 60K8Dso9cbHc1q46u7q5MP87yxf93kjl7YvzeAOER7Bzp2gE/JU2+gd5Btze5fjp31AIu
-	 88JVMFTePVS46R7dr/Xtu3piDdePNTAW706WXBieVbuAigps/Em+HiWkDJXafAjIfxhxX
-	 Pk2tW27JCVGcvn4Z0kFj1l+egB9MlebJ+N56kzbUFkuBlPzL6RUgW0u1PTxqobGEFgvR9
-	 2woXCNxwF9p2UjCvfPTa+dxp+lj0gG09kH0GOIGtWjYOx3rtfPNCz92sfvPIfw0Sq0w==
+	t=1796929988;
+	b=tW6icIawF3gM+haKlDBBRBB+czkR8XFcZZnOLhz+LzBcmpk8zhYd+YrcprPtAazWoTxo
+	 I09+YlPylxduy2HxjUquvYQqMLECcEsZ0dVKkkFcPZeA16xyXEsyYpDknzTjE9jGxjXZx
+	 P58PUeJvqv5WNtYLGDLdSObDAGbeCExUvFbCoci9a5DABLifoNXjZvQ+ZSiIxBO6QSP/u
+	 l7nfpaluRsrCEtUytGnOQN7GqjYOS++YLEZ4+p7PBac26NpO/SH5g89c0BGqJoo+0ym0H
+	 816GwiDsP5PfCJttx+Qgv3zGiziQljqYn0neHaO/gfP8C/R6ZjVxbtO9CGzYhBZbCAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929982;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=MrCzWCk6wkT98VZdP98ILdYvHIvrgo3DexQjwW4ERSM=;
-	b=WjBKy9CqksW6Id7kOzLriRHGJ6FbP1Z1rcqJTVVAvtiITbUORSCAirmDfHNwL4UyGLfQ
-	 0XDc/dQ9jRvezm4s3grqJUZJc7DY9ba8cPWWe9TluModRRT59lsFmvbSuuAvSdrzH30po
-	 LPoiGiqS/r8otsVViREsODVDeDywdPmJte6hDdq2lMQtFAHYs1kGvgxPngmSAXm0Zmgut
-	 k5VvjYCAIZk9WB9KJCjiHxcU3WNCbTAXAZQedBi5C1xo8MrrzkzF4O3kG4ZO7igmtFiNM
-	 6hhhnPul8zV0T2fYdS7zNujpHGElufHs6DAJ7cP0RO7vt82ST7V+dRaPLxdQblYSH1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929988;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=md76p2rFK4dwoB4fhuDWSAAvQavmKL2TJQtEtAjyOAQ=;
+	b=YBVfYlN6z9h9r5XZNXCOoIQTGhR85CjPvOtpgY0LhwWoRu96ZU/BGtgC5ajPZ67HEI66
+	 A0hWhPIa4TBezHYWX7kSCMqMOzKHR+d42oLm5yN82rB4Z0HkCb0jzUt820ls9k2yze0wR
+	 N/qd7AApqDkihPuhw2oKzlPatG4IIxWOasuYcTGC4QBOn/twU+LcqLtoYrnB9aMhPoLj/
+	 qd7eqNkdgKTgXajq7JW+ew9UrnM4AyWIz2djNi6Bauqsfbk/J95soncOTYn0T0MB3BKmQ
+	 xh9C5YmkL5SjzgWwtJrbfJcuQXttPS/c2vXqMtHDk2knghyGaYnsNQL/F7v2MhHHE+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BJuNUTYj;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5MsQWmY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41264606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41264606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AC1606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BJuNUTYj
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id bharxfar6X1kwbjZdxBiDo; Thu, 10 Dec 2026 19:13:01 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bjZdxJvvGxnYNbjZdxSqZX; Thu, 10 Dec 2026 19:13:01 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b1af9bd
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=KtC3Zy30AAAA:8 a=_jlGtV7tAAAA:8 a=MvuuwTCpAAAA:8 a=emuWYRsoNyjUUvvl0LcA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=ZiCp3jveahJobFVY1DVN:22
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=MrCzWCk6wkT98VZdP98ILdYvHIvrgo3DexQjwW4ERSM=; b=BJuNUTYjzv2n
-	DYDmmPmikRGjdw6r2cAOvfLjunPNNe1hwLToFuJ4P+KBtngG/rS6SVYQhGK3B9hGnNkaKhQHXn9Zx
-	HgWb5EkENZHqShQPOtAoVYrv/PZDOwp5Yzk+g64S95CbAN9BaAn7iw8sbd0tvaxgx4dG0rV+oX6kj
-	IzYVhfHTfyd2KXHkL8cHhKVDGf3CGYXyvBESXtjTtClQEjypbMwmWbyTldH8hKkxRrOvjamrGyRUf
-	btUWIe7Y5vsDowACaTlSa6RnDfRc2APnvaYt2mnf3RRFe6fjVWNa30GfXfp5V96bjk9Uq7Ud4Ervl
-	JzNCKIsD/YBcqATM6NyoLw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54850 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbjZb-00000000VND-3lrd;
-	Fri, 11 Dec 2026 00:42:59 +0530
-Date: Thu, 10 Dec 2026 11:12:58 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Debjit Ghosh <dghosh@juniper.net>
-Cc: Rob Herring <robh@kernel.org>, Charles Hsu <ythsu0511@gmail.com>,
-	"linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v2 2/2] hwmon: pmbus/mpq8785: Add support for MPS mpq8645
- device
-Message-ID: <ab4ad7d2-edba-4309-866f-ac7030749e05@roeck-us.net>
-References: <20261210004134.3463111-1-dghosh@juniper.net>
- <20261210004134.3463111-3-dghosh@juniper.net>
- <bdf866d3-8922-43ee-9418-b4965c7ccaec@roeck-us.net>
- <FDB3E422-F9BD-410B-9594-1E8307B3A94B@juniper.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5MsQWmY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382B41F0092B;
+	Thu, 10 Dec 2026 19:13:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929987;
+	bh=md76p2rFK4dwoB4fhuDWSAAvQavmKL2TJQtEtAjyOAQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e5MsQWmY05JLmhhEspKxq4ep/QptVjFrgMnqYpW68OeDiSMjUunjE59roR9g+3pnk
+	 caVhZ1nnd0ygz6sfyaBfjSPH/bs2rC+Auww3sLCpFf/DFypdNQiHjGkUWP7K+9K10m
+	 e5FdwkbZLoVItF0Znw5gnb8LkIiqy1kk2yZxWYo6b3UGJUHZIbZV/VS8I7r7Knursw
+	 6rnOfw3MNdDQerYUo24KrcJZk/m5PFqsLKgAaFpNJ+SXVH7iaU3J+WLiYjPfr/Ieln
+	 v1Gw8z+Vs8qBNc+p9wDLRuaA9z2zBimliPLrviQ3yBTVa2bOsxxbcqUkBEp6cE1I3D
+	 dgXX4XDQWcCsA==
+Message-ID: <sashiko-outbox-261897@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 19/21] phy: cadence-torrent: rewrite Torrent PHY
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-19-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-19-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,163 +61,213 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <FDB3E422-F9BD-410B-9594-1E8307B3A94B@juniper.net>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbjZb-00000000VND-3lrd
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54850
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfMeaemIFQgte7txXInjhidY0a3H8HZUC5x7q5xnUF25TZpUTeWweexiVpoZTsLJo2rgKkN3WCPASQTA3ajFOj/ClpA/WtXlvFMjYJPuiIZ1EYQSkNzhy
- wdoGaEHDLXW/WcmZln6DVBcJGmss3dNegkm8Vi855BfrklTVRcXKTeGoBKjgXfAQxqtAlDIekAfPLTQuJIcP+gtPYMYDj5RVzSHOBo72EsOD+lOjThZW5Fil
+Date: Thu, 10 Dec 2026 19:13:06 +0000
 
-On Thu, Dec 10, 2026 at 05:22:11PM +0000, Debjit Ghosh wrote:
-> Hi Guenter,
-> 
-> 
-> > On Dec 9, 2026, at 5:15 PM, Guenter Roeck <linux@roeck-us.net> wrote:
-> > 
-> > Hi Debjit,
-> > 
-> > On 12/9/26 16:41, Debjit Ghosh wrote:
-> >> From: Debjit Ghosh <debjit.ghosh@hpe.com>
-> >> MPS MPQ8645 is a fully integrated, high-frequency, synchronous buck
-> >> converter and offers a very compact solution that achieves up to 30A of
-> >> output current per phase. The 'P' variant is PMBus (1.3) complaint.
-> >> Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
-> > 
-> > I have another patch pending for the same driver, adding support for MPQ8746.
-> > It essentially claims (or at least suggests) that scaling of various limit
-> > attributes for mpq8785 is wrong.
-> > 
-> > https://patchwork.kernel.org/project/linux-hwmon/patch/20261209033636.1481658-2-wenswang@yeah.net/  
-> > Assuming (hoping) you have datasheets, can you take a look ?
-> 
-> Unfortunately, I don't have mpq8746 datasheet and it's also not publicly
-> available.
-> 
-> However, I did review the existing mpq8785 (and mpq8746 claims to have similar
-> functionality) and the scaling factor mentioned in the patch seems to be correct
-> - per mpq8785 spec, scaling of PMBUS_VIN_OV_XXX is calculated to be 8 (200/25)
-> and PMBUS_IOUT_OC_XXX is 16 (1000/62.5).
-> 
-> If the submitter is able to share mpq8746 datasheet, I can take a look.
-> 
-I was primarily trying to understand if mpq8785 needs a fix.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] phy: cadence-torrent: wrong PLL for QSGMII rate 1 in
+  tp_link_cfgs
+- [High] phy: cadence-torrent: wrong DR VCO cal count written to PLL1
+- [Medium] phy: cadence-torrent: DP runtime SSC state lost across
+  suspend/resume
+- [Medium] phy: cadence-torrent: tp_ref_clk_init() checks each clock
+  against all links
+- [Medium] phy: cadence-torrent: tp_find_link_cfg() skips std swap when
+  clk1 is set
+- [Low] phy: cadence-torrent: original Cadence copyright and
+  MODULE_AUTHOR removed
+- [Low] phy: cadence-torrent: stale fractional_mode on unused PLL0_MODE1
+--
 
-How about MPQ8645 ?
+commit 35a4b197539e0860b64ed473cfd6b427b7ced93b
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-Thanks,
-Guenter
+phy: cadence-torrent: rewrite Torrent PHY driver
 
+This commit rewrites the Cadence Torrent PHY driver to compute PLL,
+reference clock, and lane register values at run time instead of looking
+them up in static per-configuration tables. It also detects the PHY
+revision and process technology from the identification registers.
 
-> 
-> Regards,
-> —Debjit
-> 
-> 
-> > 
-> > Thanks,
-> > Guenter
-> > 
-> >> ---
-> >> Changes in v2:
-> >> - no change
-> >>  Documentation/hwmon/mpq8785.rst | 7 +++++++
-> >>  drivers/hwmon/pmbus/Kconfig     | 5 +++--
-> >>  drivers/hwmon/pmbus/mpq8785.c   | 6 +++++-
-> >>  3 files changed, 15 insertions(+), 3 deletions(-)
-> >> diff --git a/Documentation/hwmon/mpq8785.rst b/Documentation/hwmon/mpq8785.rst
-> >> index 198d5dfd7c30..cab1c005d578 100644
-> >> --- a/Documentation/hwmon/mpq8785.rst
-> >> +++ b/Documentation/hwmon/mpq8785.rst
-> >> @@ -7,6 +7,7 @@ Supported chips:
-> >>      * MPS MPM3695 family
-> >>    * MPS MPM82504
-> >> +  * MPS MPQ8645P
-> >>    * MPS MPQ8785
-> >>        Prefix: 'mpq8785'
-> >> @@ -32,6 +33,12 @@ The device can also operate in parallel with the MPM3695-100 and additional
-> >>  MPM82504 devices to provide a higher output current. The MPM82504 operates
-> >>  at high efficiency across a wide load range.
-> >>  +The MPQ8645P is a fully integrated, PMBus-compatible, high-frequency, synchronous
-> >> +buck converter. The MPQ8645P offers a very compact solution that achieves up to
-> >> +30A of output current per phase, with excellent load and line regulation over a
-> >> +wide input supply range. The MPQ8645P operates at high efficiency over a wide
-> >> +output current load range.
-> >> +
-> >>  The MPQ8785 is a fully integrated, PMBus-compatible, high-frequency, synchronous
-> >>  buck converter. The MPQ8785 offers a very compact solution that achieves up to
-> >>  40A output current per phase, with excellent load and line regulation over a
-> >> diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-> >> index 0f160593a1b3..206afdc24cf2 100644
-> >> --- a/drivers/hwmon/pmbus/Kconfig
-> >> +++ b/drivers/hwmon/pmbus/Kconfig
-> >> @@ -651,10 +651,11 @@ config SENSORS_MPQ82D00
-> >>    be called mpq82d00.
-> >>    config SENSORS_MPQ8785
-> >> - tristate "MPS MPQ8785"
-> >> + tristate "MPS MPQ8785 and compatibles"
-> >>   help
-> >>    If you say yes here you get hardware monitoring functionality support
-> >> -  for power management IC MPS MPQ8785.
-> >> +  for power management IC MPS MPM3695, MPM3695-25, MPM82504, MPQ8645P
-> >> +  and MPQ8785.
-> >>      This driver can also be built as a module. If so, the module will
-> >>    be called mpq8785.
-> >> diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-> >> index bbde55028290..6fdeb1d1be60 100644
-> >> --- a/drivers/hwmon/pmbus/mpq8785.c
-> >> +++ b/drivers/hwmon/pmbus/mpq8785.c
-> >> @@ -12,12 +12,13 @@
-> >>    #define MPM82504_READ_TEMPERATURE_1_SIGN_POS 9
-> >>  -enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
-> >> +enum chips { mpm3695, mpm3695_25, mpm82504, mpq8645p, mpq8785 };
-> >>    static u16 voltage_scale_loop_max_val[] = {
-> >>   [mpm3695] = GENMASK(9, 0),
-> >>   [mpm3695_25] = GENMASK(11, 0),
-> >>   [mpm82504] = GENMASK(9, 0),
-> >> + [mpq8645p] = GENMASK(9, 0),
-> >>   [mpq8785] = GENMASK(10, 0),
-> >>  };
-> >>  @@ -113,6 +114,7 @@ static const struct i2c_device_id mpq8785_id[] = {
-> >>   { .name = "mpm3695", .driver_data = mpm3695 },
-> >>   { .name = "mpm3695-25", .driver_data = mpm3695_25 },
-> >>   { .name = "mpm82504", .driver_data = mpm82504 },
-> >> + { .name = "mpq8645p", .driver_data = mpq8645p },
-> >>   { .name = "mpq8785", .driver_data = mpq8785 },
-> >>   { }
-> >>  };
-> >> @@ -122,6 +124,7 @@ static const struct of_device_id __maybe_unused mpq8785_of_match[] = {
-> >>   { .compatible = "mps,mpm3695", .data = (void *)mpm3695 },
-> >>   { .compatible = "mps,mpm3695-25", .data = (void *)mpm3695_25 },
-> >>   { .compatible = "mps,mpm82504", .data = (void *)mpm82504 },
-> >> + { .compatible = "mps,mpq8645p", .data = (void *)mpq8645p },
-> >>   { .compatible = "mps,mpq8785", .data = (void *)mpq8785 },
-> >>   {}
-> >>  };
-> >> @@ -148,6 +151,7 @@ static int mpq8785_probe(struct i2c_client *client)
-> >>   case mpm3695:
-> >>   case mpm3695_25:
-> >>   case mpm82504:
-> >> + case mpq8645p:
-> >>   info->format[PSC_VOLTAGE_OUT] = direct;
-> >>   info->m[PSC_VOLTAGE_OUT] = 8;
-> >>   info->b[PSC_VOLTAGE_OUT] = 0;
-> > 
-> 
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 5b159aa156337..eecdc4b49c473 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> @@ -2,7 +2,7 @@
+>  /*
+>   * Cadence Torrent SD0801 PHY driver.
+>   *
+> - * Copyright 2018 Cadence Design Systems, Inc.
+> + * Copyright 2026 Mobileye Vision Technologies Ltd.
+>   *
+>   */
+
+[Severity: Low]
+Should the original Cadence copyright notice (and
+MODULE_AUTHOR("Cadence Design Systems, Inc.") at the bottom of the file)
+be preserved alongside the new ones? Substantial original Cadence code
+remains in this file, including register definitions,
+tp_dp_vltg_coeff_table, DPTX helpers, and refclk provider callbacks.
+
+[ ... ]
+
+> +	{
+> +		/* PLL 0 M0: PCIe (No SSC), PLL 0 M1: PCIe (No SSC), PLL 1: SGMII */
+> +		.std0 =3D STD0_PCIE_SL,	.std1 =3D STD1_SGMII_1G_5G_US,
+> +		.pll_freq =3D { PLL_10_00_GHZ, PLL_8_00_GHZ, PLL_10_00_GHZ },
+> +		.phy_pll_cfg =3D 0x0003,
+> +		.pll_clk_sel =3D { 0x0601, 0x0400, 0x0601 },
+> +		.xcvr_diag_plldrc_ctrl =3D { 0x0012, 0x091B },
+> +		.xcvr_diag_hsclk_sel =3D { 0x0000, 0x0101 },
+> +		.xcvr_diag_hsclk_div =3D { 0x0001, 0x0003 },
+> +	},
+
+[Severity: High]
+Should nibble 1 (bits [7:4]) of xcvr_diag_plldrc_ctrl[1] and
+xcvr_diag_hsclk_sel[1] select PLL1 here (0x099B and 0x0111 instead of
+0x091B and 0x0101)?
+
+For PHY_TYPE_QSGMII, wiz_mode_select() selects LANE_MODE_GEN2 (rate
+index 1), and the previous sgmii_pcie_xcvr_diag_ln_regs table routed
+nibble 1 to PLL1 (0x009B and 0x0011, matching the STD0_USXGMII +
+STD1_SGMII_1G_5G entry). Routing QSGMII to PLL0 instead of PLL1 is a
+regression on boards pairing single-link PCIe with QSGMII (such as
+k3-j7200-common-proc-board.dts), breaking QSGMII when PCIe transitions
+to Gen3 or runs independent SSC on PLL0.
+
+[ ... ]
+
+> +	/* Configure SSC for PLLs */
+> +	std0_ssc =3D (std0->ssc_mode =3D=3D CDNS_SERDES_INTERNAL_SSC);
+> +	std1_ssc =3D (std1->ssc_mode =3D=3D CDNS_SERDES_INTERNAL_SSC);
+> +	tp_data->plls[PLL0_MODE0].ssc =3D std0_ssc;
+> +	tp_data->plls[PLL0_MODE1].ssc =3D std0_ssc;
+> +	tp_data->plls[PLL1_MODE0].ssc =3D has_std1 ? std1_ssc : std0_ssc;
+> +
+> +	tp_calc_pll_fb_div_modes(tp_data);
+> +
+> +	for (u32 i =3D 0; i < TP_NB_PLLS; ++i) {
+> +		struct tp_pll_data *pll =3D &tp_data->plls[i];
+> +
+> +		pll->fractional_mode =3D tp_is_pll_fractional_mode_required(pll);
+> +	}
+
+[Severity: Low]
+Can this leave fractional_mode set to true on an unused PLL0_MODE1?
+
+For STD0_DP, PLL0_MODE1 is PLL_UNUSED (freq_khz =3D=3D 0), yet when DT sets
+CDNS_SERDES_INTERNAL_SSC on std0, tp_init_plls_data() still sets
+plls[PLL0_MODE1].ssc and fractional_mode to true. If DisplayPort later
+disables SSC and switches to an integer-mode rate via
+tp_dp_update_pll_freq(), tp_calc_pll_lock_tmr() checks both PLL0_MODE0
+and PLL0_MODE1 and programs the 10000 ns fractional lock delay timer
+instead of the 1500 ns integer-mode timer on 7nm/5nm nodes. Skipping
+PLLs with freq_khz =3D=3D 0 here avoids the stale flag.
+
+[ ... ]
+
+> +	/* Check if PCIE_SL is used with a reference clock of 100 MHz */
+> +	bool pcie_sl_with_100mhz =3D (ref_clk_hz =3D=3D 100000000U) && (std0->t=
+ype =3D=3D STD_TYPE_PCIE) &&
+> +				   ((std0->flags & STD_FLAG_PCIE_ML) =3D=3D 0);
+
+[ ... ]
+
+> +	/* VCO cal PLL clock counter start */
+> +	if (!pll->ssc && pcie_sl_with_100mhz &&
+> +	    ((tech_tag & (TECH_TSMC_5 | TECH_SS_5 | TECH_SS_7)) ||
+> +	    ((tech_tag & TECH_TSMC_7) && (rev_msk & REV_MSK_R200P)))) {
+> +		/* Special condition */
+> +		val =3D 0x3DDA;
+
+[Severity: High]
+Does this write the 500 MHz DR-mode counter value 0x3DDA to
+CMN_PLL1_VCOCAL_PLLCNT_START even when PLL1 is in 100 MHz FBR mode?
+
+When single-link PCIe is paired with a second protocol,
+tp_calc_pll_fb_div_modes() puts PLL0 in PLL_FB_DIV_MODE_DR (500 MHz)
+but PLL1_MODE0 in PLL_FB_DIV_MODE_FBR (100 MHz). Because
+pcie_sl_with_100mhz does not check pll_id =3D=3D PLL0_MODE0 or
+pll->fb_div_mode =3D=3D PLL_FB_DIV_MODE_DR, programming PLL1_MODE0 at
+100 MHz without SSC on TSMC-5, SS-5, SS-7, or TSMC-7 (rev R200+)
+writes 0x3DDA instead of 0x0C5F. That 5x mismatch breaks PLL1 VCO
+calibration and prevents PLL1 from locking for the secondary protocol.
+
+[ ... ]
+
+> +	/* Reconfigure registers associated with link rate */
+> +	ret =3D tp_dp_update_pll_freq(tp_data, link,
+> +				    (link->std_idx =3D=3D 0) ? PLL0_MODE0 : PLL1_MODE0,
+> +				    dp->link_rate, dp->ssc);
+> +	if (ret)
+> +		return ret;
+> +
+> +	link->bit_rate =3D dp->link_rate;
+
+[Severity: Medium]
+Is the runtime DisplayPort SSC setting lost across suspend/resume?
+
+tp_dp_configure_rate() saves link->bit_rate, and tp_dp_update_pll_freq()
+updates plls[pll_id].ssc, but standards[link->std_idx].ssc_mode is never
+updated. When a consumer such as cdns_mhdp_link_training_init() toggles
+dp.ssc via phy_configure(), tp_resume_noirq() -> tp_configure_links() ->
+tp_init_plls_data() overwrites plls[].ssc from the static DT
+standards[].ssc_mode, causing an SSC mismatch between the PHY PLL and
+the DisplayPort link after resume.
+
+[ ... ]
+
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +		if (!tp_is_ref_freq_supported(tp_data->links[i].type, ref_clk_rate)) {
+> +			dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
+> +			ret =3D -EINVAL;
+> +			goto disable_clk;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does this loop reject valid dual-refclk multi-protocol configurations by
+validating each PLL's reference clock against every link?
+
+tp_ref_clks_init() calls tp_ref_clk_init() separately for refclk (PLL0)
+and pll1_refclk (PLL1), but the loop checks ref_clk_rate against all
+entries in tp_data->links[] regardless of which PLL clocks each link.
+For example, in a supported STD0_SATA + STD1_USXGMII configuration with
+a 100 MHz refclk and a 156.25 MHz pll1_refclk, tp_is_ref_freq_supported()
+rejects 156.25 MHz for SATA, causing probe and resume to fail with
+-EINVAL. When pll1_refclk is present, each clock should be validated only
+against the standard(s) driven by its PLL.
+
+[ ... ]
+
+> +	if (!link_cfg && !tp_data->clk1) {
+> +		link_cfg =3D tp_find_link_cfg_from_standards(std1, std0);
+> +		if (link_cfg) {
+> +			/* Swap the 2 standards */
+> +			swap(tp_data->standards[0], tp_data->standards[1]);
+> +
+> +			for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> +				tp_data->links[i].std_idx ^=3D 1;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does gating this fallback swap on !tp_data->clk1 reject valid
+dual-refclk Device Trees when the lower-lane subnode uses the protocol
+assigned to PLL1?
+
+The DT binding associates refclk with PLL0 and pll1_refclk with PLL1,
+not with child subnode order, while tp_add_phy_from_of_subnode() fills
+standards[] in ascending lane order. In tp_link_cfgs[], the only
+bidirectional pair (SGMII and USXGMII) already matches on the first
+lookup, so this fallback is only reached when (std1, std0) is the
+unique valid PLL0/PLL1 assignment. With the !tp_data->clk1 guard, a
+lane-ordered dual-refclk DT such as phy@0 USXGMII on PLL1 (156.25 MHz
+pll1_refclk) and phy@2 PCIe on PLL0 (100 MHz refclk) fails probe with
+-EINVAL, which is also a regression for 3-subnode lane-ordered
+dual-refclk configurations that worked previously.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D19
