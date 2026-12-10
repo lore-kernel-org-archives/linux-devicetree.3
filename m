@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895091;
-	b=Ez9op/cPMtQ1xSeSWUP8fMAnS0vbEOnV6JhSxuqmsjk/aMlAh8cKUnIssXLtskRDgGnJ
-	 06lyJVQItTM7sUuCgcBPCxMku4U1cWRzcEeH8gUCL7sJeNjotxjDYoDSMlNalu0lnKH2R
-	 bVthQASQcs9WLbuZuuYnrtnNseNnh7Ir46CUnZrNfMEvqGQukheVe9X5fhyR77e2IX0Xd
-	 ZVo9OTdtAK684uGDwDqxVJwv3lDBsw693bMT6M6CYDP/dK1opogODxIR3nJhv2QuD4UQc
-	 VMcjhi1mpl1x/x6zMmXNS5YjleLGHZweEYpU4e65Ga9TA7/aKBLxcVwRATWUVzJJ3Sw==
+	t=1796895143;
+	b=fzpa4Vsh4YsoDOQzEnCMa03bVDj+6qkSdvFQcacD8aI1a2zoIHafu/UhdjgQ1nOUbXuM
+	 n0Uamd4St9Vl7S9mPIMFDOA6jtwECRjNdA+nvQWzjAFfJLIxTYUf6yBnaz7a/am/+/wDW
+	 CwBNuvpCTTneGTi9EaY/i8RAt04D1lYgz4JhJPsazn+XnzssQLouDIlE/rZVcF22VT7JP
+	 2KBpzAee8/qdBdTEljhG2/Aq+P5eCniI5bc3uOsHKu3R8vAkNGoZt471hnVGFDrdTBhNT
+	 xBEtkhKEmQnKE5PSDG7fvmFnS25L4QlPYjDTSpSiyhGd7eo2MrgWAa+Z1xyNBuJtSlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895091;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=;
-	b=DGYlEjnlp397PHj7HxdvAOdRffOE8LeDbY2Ntod9lJlRfBy9t2peGM5U/73oabd2mrNM
-	 zwXJrwiOy1BU73NIMEdDX960q5ewvV6mFxvPFlZq5Faq0gPhS71dwsWiArjuOEjOFGVYH
-	 hwUJYKQsCpt9qoxhhD1OsPkEndk99i8BHaeLd6NGnajnsXDPlUvhWtVKDXL/LTm13EEgh
-	 LZAZ/fMx221vc0JEsvDkeoE1FQEMpdYzDV1kdLJxKeZtJkUtiFdKEHdAq6WcXaF83j3Kk
-	 WGmEs2AAO5lG6zDPPs4GyGzFkVm6nlUTxlP/2mq4LXUCz/LpIJQ0+ImbupgZ7pJP3lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895143;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Bf/+m52YvP4CUlQ3xK0pyCiWRu7Wfc4z1pWWjB9P0jk=;
+	b=paKLjjHq/JMtMj0aY+i3C8+kIZt082uN1b5SLcH23CZY9utssFFRU/i/HSJA84bJyMna
+	 P6FG6jM2fYEmrA+0+GSKmtOpp4gbCy84F9k1J7MDpJRPu20GW4t317VswgKas3py+Kvcu
+	 uYTShphFVo6zhX0X757lhidGzoKiLgWUw6MaeIF0agenQ58rMx7vZ+h0dEI+bN6KWh0/x
+	 wnouYLCXZicJet8qwvBwtKxafrROJO8WNX0JXNE2vJzSviJuayAcXZWpNy9xCZ6NwgP3/
+	 JzueHDiNQ+CGbdCnwnmgwLH7X+KeUP8+RwNpdsj6SoXhk8qcrTIRBLIFwT5b/Rfe3TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkBoVV8r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnG4jBgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C0C606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:31:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B45660A3831
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkBoVV8r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE7B1F0092B;
-	Thu, 10 Dec 2026 09:31:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnG4jBgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D131F00A2E;
+	Thu, 10 Dec 2026 09:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895090;
-	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EkBoVV8rs6JPoQ+/rRmclfX/VzqAOJm4JR6qz+g7g5uYxDMN/lKIoKtEahn9l/ZaR
-	 8+HWpiPrUxIRciMXzFpM+d69yRm1Xmr3telqmza7FoQBH+ye/sidBhqUahIj4A98fH
-	 xDdfXV17DNexwJQzhcu9563slrB7Oe02FOXpSs25L1s02ofvHmfMmfH/gJtaYwpp2g
-	 YMCxEzgjWEogpj+xRDQzZHV6zyTxOAnBM3rN75r6Vdcdxic/L4RoLPchYvi6cpJ/8t
-	 Bgqn7M+0ewMxk03v6P8VOyUwWy5EIDgRbZJ2paL7uacULdKQ9IInP6m3EMsIKQnAvF
-	 3D1m2Rh0cXGOA==
-Date: Thu, 10 Dec 2026 10:31:27 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
-Message-ID: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
-References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-3-weihong.guan@gmail.com>
+	s=k20260515; t=1796895143;
+	bh=Bf/+m52YvP4CUlQ3xK0pyCiWRu7Wfc4z1pWWjB9P0jk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MnG4jBgSl8bCFtAy13n7eJP+vvvCFUAmXcRtWFkMn6evBNS8UfcRp3Y7AjWn3LgUk
+	 hyFcEBalKIiqACDG+7D/htpcTEPkXAPd8jR1I/+mZue2Wxu/o8qdl8fsSKVNu1zixZ
+	 9W0kOzvpwsVoRRrZZS+uNMXg6Qhj4X1+jG0ANOrFeIeXXscMlUHHw27WSgKbCm5aoV
+	 qvvhyKWlDEp4le8UOjLr4Qn+N5hNGu2XmI4I6GnwOH91ko7zlfwXnlGnxMXPz5zLLp
+	 nf3cEDyl4zaqJvWkc6KnM2fVJf8IAsLr6fnTMav2lnxhY/JZrVC/PSUxAs4yAhyV3Q
+	 61N6b8BywCTXg==
+Message-ID: <sashiko-outbox-260673@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 6/8] qcom-tgu: Add support to configure next action
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Songwei Chai" <songwei.chai@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210092122.288828-7-songwei.chai@oss.qualcomm.com>
+References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
+ <20261210092122.288828-7-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,57 +60,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203122416.682071-3-weihong.guan@gmail.com>
+Date: Thu, 10 Dec 2026 09:32:22 +0000
 
-On Thu, Dec 03, 2026 at 12:24:12PM +0000, Weihong Guan wrote:
-> The RV1106's OTP is read as the RK3568's: 16-bit words through the same
-> user-mode sequence, 0x80 bytes, as in Rockchip's own driver for it. It
-> only needs two more clocks, so add its data with its six clocks and the
-> compatible. The RV1103 uses the same block and compatible.
-> 
-> Tested on a Luckfox Pico Plus (RV1103), the node as in the binding: the
-> OTP reads "RV" 0x1103 at offset 0 and again at 0x68.
-> 
-> Assisted-by: Claude:claude-opus-5.5
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
->  drivers/nvmem/rockchip-otp.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
-> index 7eb834516..43712b6f0 100644
-> --- a/drivers/nvmem/rockchip-otp.c
-> +++ b/drivers/nvmem/rockchip-otp.c
-> @@ -387,6 +387,18 @@ static const struct rockchip_data rk3588_data = {
->  	.reg_read = rk3588_otp_read,
->  };
->  
-> +static const char * const rv1106_otp_clocks[] = {
-> +	"otp", "apb_pclk", "phy", "sbpi", "arb", "pmc",
-> +};
-> +
-> +static const struct rockchip_data rv1106_data = {
-> +	.size = 0x80,
-> +	.word_size = sizeof(u16),
-> +	.clks = rv1106_otp_clocks,
-> +	.num_clks = ARRAY_SIZE(rv1106_otp_clocks),
-> +	.reg_read = rk3568_otp_read,
-> +};
-> +
->  static const struct of_device_id rockchip_otp_match[] = {
->  	{
->  		.compatible = "rockchip,px30-otp",
-> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
->  		.compatible = "rockchip,rk3588-otp",
->  		.data = &rk3588_data,
->  	},
-> +	{
-> +		.compatible = "rockchip,rv1106-otp",
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] qcom-tgu: silent 64-to-32-bit truncation via kstrtoul() in
+  tgu_dataset_store()
+--
 
-Undocumented compatible.
+commit ce4fe061a18f43660cb544f648ded8a9c5726024
+Author: Songwei Chai <songwei.chai@oss.qualcomm.com>
 
-Best regards,
-Krzysztof
+qcom-tgu: Add support to configure next action
 
+This commit adds per-step condition_select sysfs attributes (reg0..reg3
+and default) to configure the next action for each TGU step and programs
+the corresponding registers on enable.
+
+> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+> index 99bef7f94026d..373b7d8865a2a 100644
+> --- a/drivers/hwtracing/qcom/tgu.c
+> +++ b/drivers/hwtracing/qcom/tgu.c
+
+[ ... ]
+
+> @@ -121,6 +146,10 @@ static ssize_t tgu_dataset_store(struct device *dev,
+>  		tgu_drvdata->condition_decode[index] =3D val;
+>  		ret =3D size;
+>  		break;
+> +	case TGU_CONDITION_SELECT:
+> +		tgu_drvdata->condition_select[index] =3D val;
+> +		ret =3D size;
+> +		break;
+>  	default:
+>  		ret =3D -EINVAL;
+>  		break;
+
+[Severity: Low]
+Can this silently truncate 64-bit input values written through sysfs?
+
+tgu_dataset_store() parses buf with kstrtoul() into unsigned long val,
+while condition_select[] (and priority[] / condition_decode[]) stores
+32-bit unsigned int values for writel().  On 64-bit kernels, values above
+U32_MAX succeed and drop the upper 32 bits instead of returning -ERANGE.
+
+Switching val to u32 and parsing with kstrtou32() would reject
+out-of-range values.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210092122.2888=
+28-1-songwei.chai@oss.qualcomm.com?part=3D6
