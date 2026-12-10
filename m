@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933441;
-	b=OBCtDx/bI+bPX/CiAXfqf2bH/zusSpYcGVT2dJ3p82/pP0dPuyoq/ZuLRHZiv3D2PCCu
-	 a/Sf91ukqIRZplIDjZqPTkmFDWScuIzbYAgf7eg+a4OSGXkRunl5CULljfiRvXivVq0HZ
-	 xEGgUaV6AJpyNcqNh7B1S9zhTwyA1SFGlSl6wiaYRd9ICWv96MCvUfCIiHKzbQD61XMUW
-	 ox3t45Ew9POG+feeAEfXfNHj2eSrTFMicb/v157gvu5ABQiB6ukYUmHA58wyVrPxrCJMb
-	 l5YsPu5L+Phzm+t6hOcng+CDpqbLn9/sRub0iLt2gI2OOcmh2REM3rD/LF6e+E8nYTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933441;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1PxfgHXn07P/9WkX3cOcCAwAjF/Z8fI2lrRNx/goXdQ=;
-	b=yRLd/jekMLTffeNss34mvUsUBxHFOeIc2x7L1UXbyKFL2/AaFsRSOOKeYc5k7RIIEXAK
-	 TR2JP37H8drUp5MNfHN/ngcD/I7mTNzwuo+c3dZ7P5QfJb5gb35fLea3mUzev2Y65LNPl
-	 EVHLBb0CKC6cJWrpKY8xiUCMNzxofua73DcsuCv8i0eZfvmwwCHGn7YgxPBdgZh4aY3AI
-	 EPxDf4FnrgDFySYhJtilIMncGbpF5D5odUSBKssjOeWXXYT5MMwqHoyZKFCwfbx1agPlf
-	 x7cIBJEAsvhWHNXjs0DVesk1uuiSGixQI37IVTtFU3o8tJRzFoStQcThel3ljdp85hA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqIEIqgs;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796933674;
+	b=0N6Jf0ESOQhj/6Cq70vSBo1HHOKbjW4a5vW1BOiNp8ZIEpMiMNZLlhrR1E0hgnk8QnWH
+	 dGICAyV1aV4aoHDZBencVwUoYRX87b57pNQVCFcExkL6d6j2QEFN1SRrNDqAIeKjFDwTD
+	 ylTF7J1uNao/ZsFtvj4B8PqxBRJs7w0AijW6B+iK7ujxam0SmPrW/W1F/2irXMDCfu3s5
+	 IPAWqVMWpcq+LnVeaIT8aN34Ohq7L3VRVQl7ymsqH2eqGeRm3t17D1aYiVlLZLRZTao/B
+	 RBrt2JbiYBdc0SK4gveorrY6leCb/IrjZLPFJYYzU+17FWL1w55x+Y/XUHWLWnjYiaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933674;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
+	b=FG7z/w4Wiyes/ZY1yyzks8/GFao1rMUrZpRhMQH5Xb5YV5c21FAez/M2nnK/Ff5K09KS
+	 nrbFphrYyWQfen+UKKvVfuBElNGeZiKi49LjEXzZB3HdkcBqmDynae38g/So3EtRCsTMm
+	 jypA9JhCVes0WhdSTc6NSCXQ4OvahBl77uLdMCj29aZcBZFOQIofiy7U0RawBcfM99DWQ
+	 UQTf4HwgvOGg2N0UBzUFNM8hjedBfRNHikbfLlk5Ugu/LPXQXRhYWU39fP8w2Qw37YtZk
+	 MY3jQmfpZ9a+B9HwkbOoBOpC+3QhKQqTmuoQ1MERm7TvmEx/MblAHLSAUeCE/GHJ84A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZN1U36U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8AB606A680
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF752606A31A;
+	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqIEIqgs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 396EC1F00936;
-	Thu, 10 Dec 2026 20:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZN1U36U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796933674;
+	b=FyAGn98H8T0xr9pNjSKYpFkLW2bzdxl2zv08z5LCHdddUnQ5HA1WCsjcjqSnAaI+X+el
+	 07uhwxpahlnVaa6Rn6uRE5FfUk63GKom8SLZ8R25HhE+6J2YoDPXmUpd+dVh92Iux8fN+
+	 Q6jr8zjoieKO10N1/WebwSplP+gKdi+N5SPUoF7KKiEmSa0BT8s61Y/Kf4PTUOTdCiejA
+	 /WgMJ7jbVkVTuxwslpkmwlpKfyBZetMWCi31TLrRq4iNQMR/d3sEblpMX/Cz4BPH0vZbs
+	 LbsClmBO91emjekr5jQMWJymdOCev+epX0IIr4surDmBNNoKAyket7ToLHW3/rCd4IQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796933674;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
+	b=B4m4jRPHL0cLFpcRWTVezy21HhKBbQsiiN66au8Tg5aR2nJOEBx/ugH/T+KnKqTsVg1h
+	 PBM6bXHfQpFMmgcuippzSR3AjORvsS5acNSQRM5J+xtOwo4izncAj/Ky1z//K26zGKczl
+	 bGgtyeEuELO2T069+vnIC4nUfEG28kBt4UCvVntN+SxskESaL9GJUpyveq1sOrwIsKSQQ
+	 yRFhEY5LZdzfA+BTKW9aTZVhh6tVt5n7jMN4tLxhSyYiM9b8TOQ+ltkO9C96X+47foql+
+	 9vmYrowjFKjJF/obOac5O2BgE9Zdsj/fV1Wl+dyCF5bLOT5FRaM+jMdcV/k/XSM+HSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 051E71F00936;
+	Thu, 10 Dec 2026 20:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933441;
-	bh=1PxfgHXn07P/9WkX3cOcCAwAjF/Z8fI2lrRNx/goXdQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DqIEIqgso7pb4OHR8KNVBRKSPSj2VTGax9L6lUZz4ZvJawIK+1KtI7vltsGN/SyRQ
-	 4hDhsS2IFZqwwnbA+A4/zWv9ZKSy13W4Ty2kL7TnVAz5eZ+saFIendR+yywSsH51B/
-	 GZqWqfJjybJjs1s3GklyO7jNPs//Cuk3DlLs0si/1hH1gFW39TiVPdIPMnoa+6zTQJ
-	 RHlGquCPUs4rCl7mBjMPMWJIcjO8UsOFQWhhwlIJf0qqgkRmmkZL4cI27qvHpvhtdh
-	 aWFTxlu0jdUxCIL1xRSxvRYYgpn9T/6FDgQueOTGqathdRxoNad5r6kVy7p/kolcwZ
-	 KZKnxIFMVW78w==
-Message-ID: <sashiko-outbox-261980@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 3/3] drm/tiny: Add a driver for the Securifi Almond+
- LCD
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-3-fe9a4d2abd2f@gmail.com>
-References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
- <20261210-b4-almondplus-drm-gpio-rfc-v1-3-fe9a4d2abd2f@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796933674;
+	bh=eUJ+/ueAcE5t5kxc9gXSv9YhFvycBbuT7e8El69AcJ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jZN1U36Uf8JBNTSWuQfT9CRdYoBMEXZ1EtGuvmz7kEBS/9p5EHaNw+dvE8nwGYY9B
+	 7YSIUGoQ2IBbc0H5+bHP/+tmnhIvbC3IOOTusNW+sIK5SM+8uagZAu/L53EdzrEjLQ
+	 ma7i8zmJsGYiqOOTgAIe5cJqnuSsVHP+qMXGTyyKadI68vccWXhEeTX1q8eMXCvszO
+	 uVNOzGeeHlG8pI91ngXXGoM0uNjSb7YuarnfT1GTimXMEhitAZcxOnLGha+IYeg+5r
+	 FgWZKBQyOSXq4A4FU9OjoUaTubUEkTY/fGAq5eyKxAQPiQoCNZaJ6H5oY36IzdD9Ke
+	 jnQ7cKqrQQRHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5A074522BF;
+	Thu, 10 Dec 2026 20:14:33 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v5 0/3] iommu/arm-smmu-v3: Keep the clock of the RK3588
+ PCIe SMMU running
+Date: Thu, 10 Dec 2026 20:14:32 +0000
+Message-Id: <20261210-smmu-v3-pcie-pd-v5-0-05caafd9401b@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,138 +84,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:10:40 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNzQ7CIBAE4FcxnMV0F2yLJ9/DeGCBKsb+pCjRm
+ L67oJfGxuMk8828WHCjd4HtVi82uuiD77sUtusVM2fdnRz3NmWGBZYAUPDQtnceBR+Md3ywXGM
+ DWFENtm5YUsPoGv/4LB6O3xzudHHmlmdy4+zDrR+fn8sIufd/PQIveIl1DcpoKUntT632143pW
+ 5bXI849Lj0mL3RVEVFJaOSvF3Mvll5krxzJRoHa4uJfzjyWSy+TN0IWBi1ZsDj30zS9Aas1NUC
+ AAQAA
+X-Change-ID: 20261110-smmu-v3-pcie-pd-a2f127b81d8f
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Niklas Cassel <cassel@kernel.org>
+Cc: Pranjal Shrivastava <praan@google.com>, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>, 
+ Finley Xiao <finley.xiao@rock-chips.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796933672; l=3338;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=LuHruAXhaxgqEqW5MKQ7aFcb5RD7nkZbEzEXbSuYKKE=;
+ b=Sm6seSNsTepg+G/wz9aRTjWcpez3nmaxAHDyj5e08dij5kCcy/Wp2uLHQoFjLaKH6SM+S2rRM
+ 6BcLWwepvHIAwImWx3/vYsNWl3p519ZGn79kRHyNqq/QiA4WlVr7buJ
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/tiny: missing drm_dev_enter() guard in
-  almondplus_crtc_disable()
-- [Medium] drm/mipi-dbi: unused mipi_dbi_dcs_read_commands breaks
-  non-SPI builds
-- [Low] drm/tiny: almondplus_command() sends address commands while
-  panel is disabled
---
+On RK3588 boards without an enabled PCIe controller, ACLK_MMU_PCIE is
+gated as unused while arm-smmu-v3 is bound to the PCIe SMMU, and reboot
+hangs in arm_smmu_device_shutdown() until the watchdog fires.
 
-commit 0691aaee7a6f5f692bd5d10c12ddecbc6c02964c
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+Patches 1-2 are for the iommu tree, patch 3 for the Rockchip tree. The
+clock can move into the runtime PM callbacks of Pranjal Shrivastava's
+pending SMMUv3 sleep ops series once it lands.
 
-drm/tiny: Add a driver for the Securifi Almond+ LCD
+Tested on an Orange Pi 5 with the M.2 slot in SATA mode and no PCIe
+controller: ACLK_MMU_PCIE stays enabled, held by fc900000.iommu, and
+reboot is fast (no watchdog hang); 20 boots with no KASAN report. The
+resets property is unused by the driver and untested.
 
-This commit adds a tiny DRM driver for the 480x320 LCD panel on the
-Securifi Almond+ router using MIPI DBI helpers over a 16-bit parallel
-GPIO bus.
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 
-> diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
-> index f0e72d4b6a470..e64ac596d5ca3 100644
-> --- a/drivers/gpu/drm/tiny/Kconfig
-> +++ b/drivers/gpu/drm/tiny/Kconfig
-> @@ -1,5 +1,19 @@
->  # SPDX-License-Identifier: GPL-2.0-only
-> =20
-> +config DRM_ALMONDPLUS_PANEL
-> +	tristate "Securifi Almond+ LCD panel"
-> +	depends on DRM && MMU && OF && GPIOLIB
-> +	select BACKLIGHT_CLASS_DEVICE
-> +	select DRM_CLIENT_SELECTION
-> +	select DRM_GEM_SHMEM_HELPER
-> +	select DRM_MIPI_DBI
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Changes in v5:
+- Rebased on iommu/next.
+- 1/3: moved clocks and resets up, after reg (Sashiko). No other
+  change, so the tags are kept.
+- 1/3, 2/3: Reviewed-by Sebastian Reichel and Heiko Stuebner, given on
+  v4.
+- 2/3: Fixes tag added, so stable gets the driver change with the DTS.
+- Link to v4: https://patch.msgid.link/20261126-smmu-v3-pcie-pd-v4-0-c340c2dbd1d2@gmail.com
 
-[Severity: Medium]
-Does selecting DRM_MIPI_DBI without depending on SPI break non-SPI builds
-of drm_mipi_dbi.c?
+Changes in v4:
+- 1/3: Acked-by Rob Herring
+- 2/3: kept dev_err_probe(): the clk getters do not print, and the
+  message records the deferral reason (Sebastian Reichel)
+- 2/3, 3/3: shorter commit messages; 2/3: shorter comment
+- Rebased
+- Link to v3: https://patch.msgid.link/20261113-smmu-v3-pcie-pd-v3-0-39eb4f919529@gmail.com
 
-mipi_dbi_dcs_read_commands[] is defined unconditionally in
-drivers/gpu/drm/drm_mipi_dbi.c, while its only use in mipi_dbi_spi_init()
-is guarded by #if IS_ENABLED(CONFIG_SPI).
+Changes in v3:
+- Shortened the commit messages and the cover letter, and dropped the
+  "on SoCs where ..." part of the binding's clock description
+  (Sebastian Reichel).
+- Squashed the DTS reset patch into the clock patch (Sebastian Reichel).
+  His Reviewed-by of the clock patch is kept.
+- Dropped the description of the binding's resets property.
+- No code changes.
+- Link to v2: https://patch.msgid.link/20261112-smmu-v3-pcie-pd-v2-0-3a77bbb6b2c4@gmail.com
 
-With -Wunused-const-variable enabled in drivers/gpu/drm/Makefile, building
-with CONFIG_SPI=3Dn warns and fails under CONFIG_WERROR=3Dy or
-CONFIG_DRM_WERROR=3Dy.  Moving mipi_dbi_dcs_read_commands[] inside
-#if IS_ENABLED(CONFIG_SPI) would fix this.
+Changes in v2:
+- Moved the fix for the Tegra CMDQV reference leak on a bad
+  #iommu-cells (Sashiko AI review) to a separate patch.
+- Dropped the power-domain patches: the TRM puts MMU600_PCIE in PD_PHP,
+  which Linux does not control (Sebastian Reichel, Shawn Lin).
+- Binding: one clock instead of up to four (Sashiko, Sebastian Reichel).
+- Driver: one optional clock, got before the firmware probe so a failure
+  cannot leak the CMDQV reference (Sashiko); shorter comment (Sebastian
+  Reichel).
+- Added the reset to the binding and the DTS (Sebastian Reichel).
+- Link to v1: https://patch.msgid.link/20261110-smmu-v3-pcie-pd-v1-0-628819ca44b9@gmail.com
 
-> diff --git a/drivers/gpu/drm/tiny/almondplus-panel.c b/drivers/gpu/drm/ti=
-ny/almondplus-panel.c
-> new file mode 100644
-> index 0000000000000..665ad0cd687d4
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tiny/almondplus-panel.c
+---
+Arun Iyengar (3):
+      dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
+      iommu/arm-smmu-v3: Enable an optional clock
+      arm64: dts: rockchip: Add the clock and reset of the RK3588 PCIe SMMU
 
-[ ... ]
+ Documentation/devicetree/bindings/iommu/arm,smmu-v3.yaml | 8 ++++++++
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi            | 2 ++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c              | 8 ++++++++
+ 3 files changed, 18 insertions(+)
+---
+base-commit: b7c5a37f96f4789a69d6d2612961a244237e2fb7
+change-id: 20261110-smmu-v3-pcie-pd-a2f127b81d8f
 
-> +static int almondplus_command(struct mipi_dbi *dbi, u8 *cmd, u8 *data,
-> +			      size_t len)
-> +{
-> +	struct mipi_dbi_dev *dbidev =3D container_of(dbi, struct mipi_dbi_dev, =
-dbi);
-> +	struct almondplus_panel *panel =3D to_almondplus_panel(&dbidev->drm);
-> +	bool pixels =3D *cmd =3D=3D MIPI_DCS_WRITE_MEMORY_START;
-> +	size_t i;
-> +	int ret, idle;
-> +
-> +	if (pixels && (!panel->enabled || !len || len % 2 ||
-> +		       len > 2 * ALMONDPLUS_WIDTH * ALMONDPLUS_HEIGHT))
-> +		return -EINVAL;
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
-[Severity: Low]
-Should this guard also stop MIPI_DCS_SET_COLUMN_ADDRESS and
-MIPI_DCS_SET_PAGE_ADDRESS from toggling the bus while the panel is in
-reset?
 
-When almondplus_crtc_enable() fails, it asserts panel->reset and leaves
-panel->enabled false, but DRM still runs mipi_dbi_fb_dirty() on plane
-updates.  Each update then copies into dbidev->tx_buf and drives the GPIOs
-for the window-address commands before MIPI_DCS_WRITE_MEMORY_START fails.
-
-Checking panel->enabled in a plane atomic_update wrapper (or for the
-window-address commands) would avoid those copies and bus writes.
-
-[ ... ]
-
-> +static void almondplus_crtc_disable(struct drm_crtc *crtc,
-> +				    struct drm_atomic_commit *state)
-> +{
-> +	struct almondplus_panel *panel =3D to_almondplus_panel(crtc->dev);
-> +
-> +	panel->enabled =3D false;
-> +	backlight_disable(panel->dbidev.backlight);
-> +	gpiod_set_value_cansleep(panel->reset, 1);
-> +}
-
-[Severity: Medium]
-Does almondplus_crtc_disable() need a drm_dev_enter()/drm_dev_exit() guard
-around panel->dbidev.backlight and panel->reset?
-
-Both resources are devres-managed and released by devres_release_all()
-once almondplus_remove() returns, while struct drm_device stays alive
-until open fds close.  Because drm_ioctl() checks drm_dev_is_unplugged()
-without drm_dev_enter(), an in-flight modeset can race with unbind:
-
-CPU0                          CPU1
-                              drm_ioctl()
-                                !drm_dev_is_unplugged()
-almondplus_remove()
-  drm_dev_unplug()
-  drm_atomic_helper_shutdown()
-devres_release_all()
-  devm_backlight_release()
-  devm_gpiod_release()
-                              drm_mode_atomic_ioctl()
-                                /* sets CRTC active, fb attached */
-                              drm_release() -> ... -> atomic_remove_fb()
-                                almondplus_crtc_disable()
-                                  backlight_disable()
-                                    <-- use-after-release
-
-When the fd closes, atomic_remove_fb() retries with CRTC disable and
-invokes almondplus_crtc_disable() after devres_release_all().  This uses
-panel->reset after gpiod_free() cleared its active-low flag, and becomes a
-use-after-free if the backlight or GPIO controller is also unbound first.
-
-Guarding almondplus_crtc_disable() with drm_dev_enter()/drm_dev_exit() and
-disabling the backlight and asserting reset in almondplus_remove() after
-drm_dev_unplug() would keep hardware teardown safe while devm resources
-are still valid.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-almondp=
-lus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com?part=3D3
