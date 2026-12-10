@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922146;
-	b=KWeSuC5XVlZyIrBEw1elOIiwvRiykpfXjKbAiycUNlY9yGDN62opQ5A8yga739PEueyg
-	 9ZlRbws56XDFek5JEUftf73cT3omaYY3KeAtShJ8+5uqhj10et52PJZL8bpv9KHd6kkLi
-	 xFCM1MKG+esYVxxeZKyBC+OGwvRt4dqCspKxd5uKPL9tJRT2nHjkkRmi3OvGGE9LrjVma
-	 IQG8KZqkgLJSCuXdQrzzfjoxk55aneo66IeZ5eyMw1r2uJRO5PjZ9A0MEGAQk2Lz6LiEW
-	 IsvxjMEyMwQqsoZm4Czf1yfHmCgsUCOXHLcR4wOJY/0tG9L8tu1QzyVAYmt+IP0Ug+g==
+	t=1796922263;
+	b=ZBizi82zCB54v1CyJuN6fRp8sT2m0gb8UwqeynltXCRycAUY3vDPefo8wJj9X41NZU3k
+	 AgGDA2du7zrYVDxvAxUxan7ivGYMG3bRZtnNcBGn6r8B3YdswR1OaB0v/4UX+ahw/T1WA
+	 vRgc5Nw9HY9sL86A+ZuMs5ybbhAREkI8aGlWo8xr6eOzLbZLYDg9byzmWwT9j7KI96uHQ
+	 8RFHTn907ElSn18ArrDeTkZ1sjeqrETDV7YaVNWfOmqSbARnlQgf4ZTPZiXUOpUENvSMM
+	 Db24sX3LTv9PzX3lhkw+8Q88T92xZ+HMTsTodpimgeYd3w5O2cYpmoiM4Uz/US+iCAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BjPuJBwEJ/mYGpJFrkI0YfX4NOM+2j2Ec3aN0IPBJkw=;
-	b=n5v7fsJraJDL+kZzituaBhYVWvJwTGkwoJEzuSMMA9v5OWW2QgJTZGSZoQdFKWdbT8Po
-	 l1hctMJNAmAR42lSXmZ0hkeZwrUfA2Lhunj6XmVpLNaFWBjcmqHpIODM135b6EhxyFIbA
-	 t0Ia6cZy2ROCc7Y9OGUBZx1EdFyzEGymFbWjJh4+ALqVl0orPv5O0RoktNjh8NaPJzxf5
-	 Dd+NKVlPp+xLZTLa53qBiGynAJBSuZJ+jBpjWPh5VfTA7+2speJQesXalIvLHXNGK07Y/
-	 5VLXgQ2LJKDsc5sG/8eSpu1mxU0XmfF7HjZYYbbKhjZ5n/y9RojWiIWLD9jSnSituow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922263;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-JNJ;
+	bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=;
+	b=kjnlSxoUY4XhNAKnh0evJ+8yFnIxOhC22fu96PalwYh86x/gKGM6rbixnDe+H2zhk8AT
+	 Lb4t3zu+MmCDKz5Cz/L0HD+g2JCxn5e4HIumDoDW2XR9V4QRfITsZfUZ33ehih/fxLhYg
+	 HADJA8x1E4tKnSrF/RryEdspuK9rK/lliG0CH/+K0uRjQ96BUFx3DSnBEvGZmIQyTl1Kq
+	 jqbrMypzEw0lcQ0R6PgNmo/lxsFke6yTzzamy/VHYvAeoOxPLyylSu0jkVhiI7ECwsRO+
+	 qBFFzPBBFb/5dOrwq4GmP7qH61be+nL5kASyeSdDd5M7VuYGXzaSkbKltzBSrxVZXpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7iXouj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=damex.org;
+	spf=pass smtp.mailfrom=damex.org;
+	arc=none smtp.remote-ip=57.103.91.191
+Received: from outbound.ci.icloud.com (ci-2003f-snip4-11.eps.apple.com [57.103.91.191])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFB5606A31A;
-	Thu, 10 Dec 2026 17:02:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7iXouj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888D81F0092B;
-	Thu, 10 Dec 2026 17:02:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922146;
-	bh=BjPuJBwEJ/mYGpJFrkI0YfX4NOM+2j2Ec3aN0IPBJkw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RF7iXoujfN02Q0BWBd5fwEBY997LdWjxiNxOamfBjafqkD63+G71BG/TMzZ9utsue
-	 FgEinqnjvFTiwBd0Kc8UIP8gUJ5vK7kEythaXCmJMN0zbFO194n9bMe58o0hXe95mj
-	 6Z0OrY2EMSAL5xbgMLqYDuZ0YGcWLndCli+yepTNivzNwFjSga7AO0gmcCu+olB8Ts
-	 hDkb8nkMNPIRaPG7V1c6dBdNl7F+jTskn81+F3UFjuIhy8WEe+VxjZpKgUdv2H2/W0
-	 tFb8uAXgQY/lks2egs325t2FSlPbelYkXWL5zB32wyu2Z2UAsLOtkOC4vY3EQxb3KS
-	 g6JmKF+68pwoA==
-Message-ID: <sashiko-outbox-261701@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/14] ASoC: qcom: lpass-platform: restore the codec DMA
- registers on resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-12-b90ed214e5f3@linaro.org>
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-12-b90ed214e5f3@linaro.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834A1606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 984FF1801789;
+	Thu, 10 Dec 2026 17:04:12 +0000 (UTC)
+X-ICL-RepId: 01a260e9-9ce7-7d84-ab1b-8058872a0e01
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796922256; x=1828458256; bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=; h=Content-Type:From:Mime-Version:Subject:Date:Message-Id:To:x-icloud-hme; b=XVRot4QKhMrFGiIFlTt6xfCPnIY9Kc5dUDBJ0dyR1wunFulNQ0ORP4GpY6kZshpFiVVLRgn12M6+0n+a+L9C3+m4sdnRIAQkzkC9pjCMHt480GONNPq3/5BYP32i9O+w/S0kKh3deXGqyRjCE1DJnWcyEIGLXPQI//s/ZEeXx47EELEBX+IKKSATotBMLyXtAGth+ffxYJq1TV2ZYDSxpnoOlZACrfpf0HpW+YlMTmJi9LbtHDVTRs9Fo09f/m7Xwjp2sn299Z9rbzDXJIEDWu32UeU4iOVHgt/Hwlgi3CGSc5TPGPQkk1gegnl04NE+bPV0cVLy1WArW1SxC5asGA==
+mail-alias-created-date: 1762459955661
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id 940D61800E2A;
+	Thu, 10 Dec 2026 17:04:11 +0000 (UTC)
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+From: Roman Kuzmitskii <roman@damex.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,148 +53,137 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:02:26 +0000
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
+Date: Fri, 11 Dec 2026 00:03:57 +0700
+Message-Id: <0654487A-D8CC-4CCF-A018-104BD84E6D3E@damex.org>
+References: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
+Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, maxime.chevallier@bootlin.com,
+ thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org
+In-Reply-To: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
+X-Authority-Info-Out: v=2.4 cv=G/WJgNk5 c=1 sm=1 tr=0 ts=6b1adb8f
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=_Rz6fQ0WGzhFMRq6gyht:22
+ a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=Hr6m9Eq17M1ek7nxyT0A:9 a=QEXdDO2ut3YA:10
+ a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-ORIG-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfX8D69QSqswLzC
+ 7TcNd4JWJTwhXeyBsGELqSb6Yk+NqlYVzfmexlc8hxUXTpl1TMsf+J2EBmVNHLls17IeGL7bNxS
+ LWzLIrWRo+OM5Uhi49IGJ/mUIWM/vML3Z5wKUaPpblK4m2o3zqD2v1mYBaC2+CiJRhfBim9yCuN
+ 7EZkIeXMpBIbgqAsm9FXNNTI636adtBveZsE7pFNu4uy3wvp6N8bC3ZszDBQcUberTMz0QrkE9g
+ axoLBjd6ldV1hhNW6dq1jEPIOoTeI5/pTd2ViM4wbjDY6X6PvHDh3/utrAbdKU7c1icSY284fKS
+ TJuHJmIeQ+9PPsoBCEtO3CQ5PL8vhqWy/2R/tW13N/Bq+hoDOLUPyCDmP5qHXQ=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfXzwqw3We/udVr
+ d0TYc7mR5fFNjm0neGnkukowKNXZuSJDJmnNVCbycSx99UrCprbfVRu324qqYO567aZe1V6iMRA
+ 6l2FOxlGs7vGZcDR9DHl8r84yy1IgmE=
+X-JNJ: AAAAAAABRRz/C/Ii8OOaoghF8FEgKnG8p30/aZyN1EAJ8VjSPzITrQ5A8+Z3Bvk9UkhtXZ
+ 2QJ9GarC4ds8Hrxk6zbuyiRbklyBplgfwD9V/lxEBGxNo5B215PPYmnp67ta+AJdtOf6c5
+ 5mXYWlosXRe+rvBOXzi+pQ8rbYxG8BiZ5Np6hRuPWybSztT4HEJKKnaNEATvJqfcJ/CMp6
+ hGZVhd7c1/vK1bfl0cUTiyhh1050FZrw6UHGSNBVYT4a7al0bo6qlvKqZB7qazlDzAWrwv
+ Y3CEhS8YEKJFPTeQf6MhGnKaZiqmAtX9DrNuwsswnglLFTvcA1IHaK7alPf0x0FOsNZX71
+ Llk5+4ynuMd4zveYnYj9VDO2kNmHTjL6e4bue4TS/319AIoi4FdF/01WF5DMvUkfvmQGtM
+ kpUF+sNRbTbTN0k9mQ1tG8JQLf+EIibOQccE9aATLLFdU8W1DZebVIVUKAwiFkAbncOQgY
+ xkRBykMK2/ZLTYaIgYZKH5WtlHmOKJvvrTQkRfcpVfr24B/hDq3QB986USogTkl0T1ejNV
+ xCkzyol3PD+3wke8xzJAIgQvGftVf1uefdVtcXbVQzVS+wlJfhMm/pzUzInvNnWwW6sqyE
+ xOrRFdTHShYTNDjHGjAc5pTnvyNaiSP3MZGoG1Wrpu4Ti9kdakfmvqTj63tQ+KBg1Q085J
+ 9+TbCtTdChEN7qI3N6gIRZeO038JcRCeQqHOtKnsDwT0ybV6fePo0i08DvobURvkWt4wJP
+ kd8lPsH1xRQs8Hjj+9xqLB2waWSj8q+XSVLNRoQIPFImoAGP4Fh/MpzHzVVX3HFBePBx1w
+ ABtcyNJ7IUS+YwYOfg6eQEt6px/kXEzhEVS1dslszqx0a3X1cFI3wohEnsHcAvOUZVAbim
+ 2YfXP90WnR7jj0PdYeREXYIKwNY6grQk9MGf1YZ+cqeBqi0cSgqPHhuE+EttLGYiaPXIE8
+ 4wdpokG/rZ/LwfREY9oFFu42ZXElokLrdBjNrQJkJGlIovV7mB9PeqvzNC40gjeKOZ2ZrK
+ /+qq8GOSU50cj+KrL2PySCgAbGkEY7XcLmCY4IU9i5L0+GcTILVG4vVi/4xnfmQVP+S5WY
+ PYYbd8NP6IWM90ZM52a2euwPYDNo5xOr1Ko8pT4ylWH6WclD1nxxHOVi/6i+jzuAYo1Ppf
+ Mr3rVyY3z0bDNA2JWs1mzH/exS+w8sXUrVxbbq5SuScSrtUpkEj/GK4yYL6t4IH2xW+xFH
+ 4n6hClDW1saHO4cohgb9Dvrm7ZuzfbgVgl2nTuvnGMBH9cLwYSkJHNsYqR+oV+h1Y/Vb+5
+ qUdexE3lkIogcJUeLet5aTZiGpZFX+dN5vY93OkkelXev5jexc0OPhWT7hydcZ0QcSb416
+ fsX2Tl3gw1dmpTLV34lQ99fseX2ucFxU1ufje600EzK6Ni1lKNJMGevUpYStwPgcqotQ5q
+ LnIxy2YpY9HuaSvwLPuKbI4htBdTfzOEHXw/S4Q7aut7CR1dW7C3PsuA==
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ASoC: qcom: lpass-platform: regcache_sync() enables codec DMA
-  before DMABASE
-- [Medium] ASoC: qcom: lpass: regcache_sync() clobbers unwritten codec
-  DMA registers
-- [Medium] ASoC: qcom: lpass: suspend races with codec DMA IRQs on
-  cache-only regmaps
-- [Medium] ASoC: qcom: lpass: regcache_sync() scans sparse codec DMA
-  maps with IRQs off
-- [Medium] ASoC: qcom: lpass: regcache_sync() restores DMACTL before
-  base/buff/per
---
+Hi,
 
-commit a637dfb354dcbaf369b74f361ead06dd15f0f30a
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Many devices can function at 44v or lower
 
-ASoC: qcom: lpass-platform: restore the codec DMA registers on resume
+There are also 24v devices
 
-This patch switches the RXTX, VA, and WSA codec DMA regmaps to cache-only
-mode on suspend and syncs them back on resume alongside the HDMI and core
-LPAIF regmaps.
+> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wrote=
+:
+>=20
+> =EF=BB=BF
+>=20
+>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found more severe
+>> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+>> you want to address the nit picks below when you respin.
+>> Low priority / nit picks for your consideration:
+>> - [Low] The commit message names helpers that are not in the patch.
+>> - [Low] Baseline decision: false positive, resolved later in the series.
+>> Pre-existing issues:
+>> - [Medium] Baseline decision: false (pre-existing, speculative, not
+>>   introduced by this patch).
+>> --
+>> net: pse-pd: Add helpers to convert between mW and uA
+>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
+>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
+>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+>> pse_ethtool_set_pw_limit() now use these helpers.
+>>> The conversion between power in mW and current in uA for a given
+>>> voltage in uV is done several times in the PSE core and drivers.
+>> [Severity: Low]
+>> This isn't a bug, but this patch only converts pse_core.c.
+>> The driver sites in si3474_pi_get_actual_pw() and
+>> tps23881_pi_get_actual_pw() are converted by later patches in this
+>> series:
+>>   net: pse-pd: si3474: Use new mW/uA conversion helpers
+>>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
+>> By the end of the series no open-coded conversion is left in
+>> drivers/net/pse-pd/. Would it help to say in the commit message that the
+>> drivers are converted in follow-up patches?
+>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+>>> conversion code.
+>> [Severity: Low]
+>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
+>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems=
 
-> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
-orm.c
-> index a4bfdb15f8bd2..41eac130bddbb 100644
-> --- a/sound/soc/qcom/lpass-platform.c
-> +++ b/sound/soc/qcom/lpass-platform.c
+>> to still use the names from before the v2 "Rename helpers" change. Could
+>> it be updated to match?
+>=20
+> Yes will fix it.
+>=20
+>>> -    tmp_64 =3D pw_limit;
+>>> -    tmp_64 *=3D 1000000000ull;
+>>> -    /* uA =3D mW * 1000000000 / uV */
+>>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+>>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
+>> [Severity: Medium]
+>> This is a pre-existing issue, and this patch didn't introduce it. Can the=
 
-[ ... ]
-
-> @@ -1466,12 +1471,25 @@ static int lpass_platform_pcmops_suspend(struct s=
-nd_soc_component *component)
->  		regcache_mark_dirty(map);
->  	}
-> =20
-> +	for (i =3D 0; i < ARRAY_SIZE(cdc_dma_maps); i++) {
-> +		map =3D cdc_dma_maps[i];
-> +		if (!map)
-> +			continue;
-> +		regcache_cache_only(map, true);
-> +		regcache_mark_dirty(map);
-> +	}
-
-[Severity: Medium]
-Can switching cdc_dma_maps to cache-only mode race with an in-flight codec
-DMA interrupt handler?
-
-During system suspend, snd_soc_suspend() runs before suspend_device_irqs().
-Because lpass_component_driver has no .sync_stop callback and
-lpass_platform_pcmops_suspend() does not call synchronize_irq() on
-rxtxif_irq, vaif_irq, or wsaif_irq, an IRQ handler can still be running.
-
-CPU0                              CPU1
-snd_soc_suspend()
-  snd_pcm_suspend_all()
-                                  lpass_platform_rxtxif_irq()
-  lpass_platform_pcmops_suspend()
-    regcache_cache_only(map, true)
-                                    regmap_read(..., IRQSTAT)  <-- -EBUSY
-
-Because IRQSTAT and IRQCLEAR are volatile, _regmap_read() returns -EBUSY
-once cache_only is set, causing the handler to log an error and return
-IRQ_NONE without clearing IRQCLEAR.  Calling synchronize_irq() on the
-codec DMA IRQs before enabling cache-only mode would close this window.
-
-[ ... ]
-
-> @@ -1493,6 +1511,16 @@ static int lpass_platform_pcmops_resume(struct snd=
-_soc_component *component)
->  			return ret;
->  	}
-> =20
-> +	for (i =3D 0; i < ARRAY_SIZE(cdc_dma_maps); i++) {
-> +		map =3D cdc_dma_maps[i];
-> +		if (!map)
-> +			continue;
-> +		regcache_cache_only(map, false);
-> +		ret =3D regcache_sync(map);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Will regcache_sync() re-enable an idle codec DMA channel before its buffer
-registers are restored?
-
-lpass_platform_pcmops_prepare() sets dmactl->enable to
-LPAIF_DMACTL_ENABLE_ON, and if the stream is closed without being started,
-lpass_platform_pcmops_hw_free() returns early for is_cdc_dma_port(dai_id)
-without clearing DMACTL while shutdown disables the LPM memory clock.
-
-Because REGCACHE_FLAT syncs registers in ascending offset order via
-regcache_default_sync(), regcache_sync() writes DMACTL (+0x00) with enable
-set before DMABASE (+0x04), DMABUFF (+0x08), and DMAPER (+0x10).  This
-enables an idle channel with zeroed buffer registers and a gated LPM clock.
-
-[Severity: Medium]
-Does regcache_sync() overwrite untouched codec DMA registers with zero on
-every resume?
-
-lpass_{rxtx,va,wsa}_regmap_config use REGCACHE_FLAT with no reg_defaults,
-while marking all IRQEN ports (including non-host ports) and all DMA
-channels writeable and non-volatile.  Unlike REGCACHE_FLAT_S,
-regcache_flat_read() warns once and returns 0 for unwritten entries.
-
-As a result, regcache_default_sync() logs "using zero-initialized flat
-cache, this may cause unexpected behavior" and writes zero to non-host
-IRQEN ports and unused DMA channels, clobbering non-zero reset defaults
-such as LPAIF_DMACTL_RESET_STATE.
-
-[Severity: Medium]
-Could syncing these sparse REGCACHE_FLAT regmaps introduce multi-millisecond
-IRQ-disabled latency spikes on every resume?
-
-rxtx_lpaif_map, va_lpaif_map, and wsa_lpaif_map are 0x1000-strided MMIO
-regmaps with reg_stride =3D 4 and max_register up to 0x1e010 (over 90,000
-steps across the three maps on SM8650).  Because regmap_mmio sets
-fast_io =3D true, regcache_sync() holds spin_lock_irqsave() across the walk.
-
-regcache_default_sync() therefore runs the linear-scan accessibility
-callbacks twice on every 4-byte hole with local IRQs off during deferred
-ASoC resume, even when no codec DMA stream is active.  Switching these
-regmaps to REGCACHE_MAPLE or REGCACHE_RBTREE would avoid scanning holes.
-
-[Severity: Medium]
-What happens if a codec DMA stream is suspended in SNDRV_PCM_STATE_PREPARED
-and started after resume?
-
-snd_pcm_do_suspend() skips SNDRV_PCM_TRIGGER_SUSPEND when the stream is not
-running, leaving dmactl->enable set in the regcache.  On resume,
-regcache_default_sync() restores DMACTL (+0x00) with enable set before
-DMABASE (+0x04), DMABUFF (+0x08), and DMAPER (+0x10).
-
-A later SNDRV_PCM_IOCTL_START then calls regmap_fields_write() on
-dmactl->enable, which _regmap_update_bits() elides because the bit is
-already 1 in cache, so hardware sees no fresh enable transition.  Clearing
-dmactl->enable before suspend or restoring buffer registers first fixes it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
-50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D12
+>> result of pse_mW_to_uA() overflow the int uA here?
+>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
+>> rejected above are 0 and negative values. If the voltage is non-zero but
+>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
+>> and the truncated value can be negative.
+>> For example, tps23881_pi_get_voltage() reports voltage in steps of
+>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
+>> range.
+>=20
+> The voltage can't be lower than 44V according to the standard. If it's low=
+er than that it shouldn't be able to function properly.
+> I will add a check on the voltage read by the pi_get_voltage ops in the co=
+re to prevent such overflow case. I thinks this a theoretical bug.
+>=20
+> Regards,
+> --
+> K=C3=B6ry Maincent, Bootlin
+> Embedded Linux and kernel engineering
+> https://bootlin.com
+>=20
