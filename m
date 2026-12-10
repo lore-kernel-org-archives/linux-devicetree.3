@@ -1,141 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.111
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895667;
-	b=iB1BPhrcddkzZrkIz0CWouQoS7SsOA+Sy/tepwgDti7gXepMN1JCyIV28Cb5/7yon8TR
-	 yetWEwu75Kz1tFtNezWOPbWKE5vQdYZP+kStimnlaclen/RZMVZ3r+aqgP3ieWu6yOcse
-	 VlM2wgdmZAccJhBPYGZp/ian7kPCql9A2530tEKAuwUED2XL6cdVq/KbGtXom/CuuBZiM
-	 ZHPnrRtIiScD7mmSxwfAq0hC5MOlzGfCsoFOP/I7hAGQYIvoZ2WKRR3ZiMlrSMq5pPvqT
-	 8tSwx6N5YexA6l9S8+tKm91OsKgjRU5mlxiedoPmWFJw7HgLCnuvUiwU8Fm0XguS7AQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895667;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zmVHpViiJSjI+kkWwWI9RkqbNtLGrTXvl8RNQU+8gNA=;
-	b=W9Q1IDKocFQ+wkulj2G855TPK7yipsI7tGdT8InmxRtMZtOWCL4pBGcbmqiOX1GB/GCy
-	 0u6yM2xm39NgqI15UXNj5YdA0ES745PNZfFXWQTqxQ5+cIwmBfEFDY92dxjgTjTxGB+I5
-	 A6BE6yszfibXhMs2JUzZ53xxbFFVLpDLYctueSk4jmCCPmbqseny/2B8oBJidXWAvS1e4
-	 C5e3RWc7PWQDX1iMwI45rFNCIwGwkZr0wcQHcpKI95OOyviqWVnFZDg00z95m0CY3+IPo
-	 9jXSouzpF0rNiU1Es+aYKciSb/Fa4yTNbSVgsn+vyoA7lJGoWrWz4oevEoKGJ3B3Jyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.111
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2111.outbound.protection.partner.outlook.cn [139.219.17.111])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796895757;
+	b=oCTfZz1i2ejCNjWAuPbL4nn/UxGXmno/1cbOiGG6rM1UWdFU7Yq217anIdYJN9MnnxMM
+	 F5LgYnIGDwnZ9UoEe/S7Lz94GngyCbuOabAxWCpvNpyJykzgHlvYslPy00D9jX5HjpWyE
+	 OUiYJn9BDjkg80ABvkyLh/NYj+d2kXmYBoQ7sxXPrK5sMKvDYck0LhzK6rAkX7HgtgCip
+	 nefsgtuW1/v16p3T1f5y6ujE/M6eIPxu5ZhLCqbzNC0wcg2YBT/eAs/ZYL3U7Kh42S5wK
+	 DfSe80nDrUtAoFJfGJHLPrpp/UaruQUEiL3cmT5BHe6S+Jexl6HDCNmfjr62PQpqdHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895757;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+qHbirnKy5xDBU24rE6OOipzRjvbUL9VmL4ehOi0mtc=;
+	b=cHZqiaoohPHXXWPXK+EaC1DjjnHM18ifejYhZpWsUVG1wJiTmNoN5byJvHW6tpNWuGVe
+	 fZy9Xxtir73/JSo75SXxD2fa/ZQTTfErb7W/TQd26ADuEHgsNRHHCx0Xu48aJ0n1PojxX
+	 a+2X6G/MVDN/H084e+xt4j7OF1WJA3qFIfuwW+ARpA/1JoYc7YEVW7xZEzjCKueqU3wbi
+	 ll+RrehVKP4iSPPOWxT9IcCqNgCW0n8W5krqSyLTDguyQz6LczlkHsu+gPBgXsk7d0ipq
+	 DdgyzVb9V+aSM+/SjEdqLMt0OvB9w5GTZDKY1cgFNUUBm2I5OlZetDYEDH5Eu4pXkTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TD4N5iHB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BrNagShk;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FF3606A31A;
-	Thu, 10 Dec 2026 09:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=ekqL0xLVZeEA9dqfDy42sKtfzcHZ0rhtdnVpRFrT00sZKTV9Rzd3HCe33Epk/YTvLpEeW/zUnyVGw+R6YBeAmB0QAbK0WprYQLxcjmAAacrXiOTQHMbGRLKw0/5OLajbFDDf1HYvegbOst3w5NkAAWCLjPrvdnSP7MIB9lxOP28/8KZeverCBCv1rbMZITBLuC0tHS/T+mLdcrgOVjaUBw07TqNVs91+e5Bb1XCQeNu7GN7RJprUk/lU5tHUY9wVqjieNhqz9ghg7KaS3bTzv0UO6yO+wc+5Ezhcms2ISQvydVX1/jhxw9uKnjbeeWBExv+ZYJcDfb1rYdocOsewwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zmVHpViiJSjI+kkWwWI9RkqbNtLGrTXvl8RNQU+8gNA=;
- b=QD+5+6lNbWNpi+npr9D0Jx0N2KLpzkZSp2lD3QYjEOHS0YdqwifS4suh4sqPRqEV1EZ+Pnyf7KxK01Bs+JtILpC7gX9nXcagfMFs+vT5UxaZv8vf7TQRJKPZFbY84EjD1+y1KUIJDFn3tMNo+dwLkp/Et52imd/AMek4eAlqmUnwVdkzaoYimrg9Z7mm3emiRn/XzImLpcxdyzRVwsQ5kX72ZeKa7GrrwU9oLy9Sai6CkkDouHkTuZMeudw/+pXzo/DFQHwIhwhpW3TD6xb+Uozlqcf/0f41icjvrQ5h2dKmn+JDSCDoVNWElTFxY/w+A3PklwAnkm+qG6vG2iPuoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:7::10) by NT0PR01MB1262.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:e::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 09:40:55 +0000
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- ([fe80::be4a:d29e:5188:b37e]) by
- NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
- with mapi id 15.21.0688.013; Thu, 10 Dec 2026 09:40:55 +0000
-From: Hal Feng <hal.feng@starfivetech.com>
-To: Owen O'Hehir <oo.hehir@gmail.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, "linux-rtc@vger.kernel.org"
-	<linux-rtc@vger.kernel.org>
-CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Emil Renner Berthing <kernel@esmil.dk>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Philipp Zabel
-	<p.zabel@pengutronix.de>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-riscv@lists.infradead.org"
-	<linux-riscv@lists.infradead.org>, Conor Dooley <conor@kernel.org>,
-	=?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>, E Shattow
-	<e@freeshell.de>
-Subject: RE: [PATCH v3 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
-Thread-Topic: [PATCH v3 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
-Thread-Index: AQHdcGFOJDGouIqDEUu3uk7SyUim/7dWMlTQ
-Date: Thu, 10 Dec 2026 09:40:55 +0000
-Message-ID:
- <NT0PR01MB1102A9DE1D1F929CDBFA0A22E6542@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
-References: <20261109154501.63762-1-oo.hehir@gmail.com>
- <20261109154501.63762-2-oo.hehir@gmail.com>
-In-Reply-To: <20261109154501.63762-2-oo.hehir@gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1262:EE_
-x-ms-office365-filtering-correlation-id: b6bef7f5-1e51-4bc8-d74d-08df56a1b05b
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|18002099003|22082099003|38070700021|10067099003|56012099006|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261009221727099003|261009220027099003|261009223027099003|261009223327099003|261009221227099003|4143699003|5023799004|3023799007;
-x-microsoft-antispam-message-info:
- fE38/8knyEfkvVCGYPvw/y/pXVl0lfw0wyjmv50omcctN+IamV9keYzA+8HYfR/BWvTv9rpOolkt/5KXzaxH0DRl3pPga3rItANf+nPp/VJSygnasCO+rLwi0IUJI0cNn3hwx7CsU/DwshD/KriLNh06KcK8sp29zbBdJp7APLnzl9ojXWYazBY+tBIa/Qnro1kEIDESwc96NXwMW083l+kKs6oM6m7F8j+lb/TqoaCRJdb12w5aXB1sllqA8+ZUa8u+Lp+79ICc1275L9tXB2yqXxHSHFbfsVqyG8hNM+IjMw2Af13vdBWP2fYs3FXNySdKCcydig6eOgKiihJK+k8NIndLCG/P2YY2DcgMZR4Ofq93RH5s8LGq5OHI7R1/EsNfZlVmsF9IHuPkMTxpp88LgghRY6r7X3FEhEjnn0AAasqIUpXVF9noEi2zfm7C4/U/Vf0HmsdP+s7zwt5VvYTC3fdF9JurQjzVWBGCPJvU6xUdBqWciqsgPo5hQFb4n+nW+Du5/hSH3pbq5SQi34qlQsxtnYA/ERMAiDIPmutGn2CXV8OJYRfTdWI1B+9s
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009221727099003)(261009220027099003)(261009223027099003)(261009223327099003)(261009221227099003)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?54s6DRGP62tDIETDaPTubb+xs9qjw8pBLYsPSz2ijDtKXVYcXQesQQBvNx?=
- =?iso-8859-1?Q?3TwEt8+hU1OxOB2z17aFF3N2SrKoLw9foo5xsj81VEX/KzPtZkWkyt16xO?=
- =?iso-8859-1?Q?F36k81+wwQoY4K0Loc+3wcqf8j72Ix0pVKjHnQMYaf+p9GkhzOTG+YoSyI?=
- =?iso-8859-1?Q?faPKxt8t8eazlCcgeAZyPYrPUcuGQHCIXjtASYocapdqVv9euriZd2D466?=
- =?iso-8859-1?Q?ozYliwyTJlEDiLZDSY44WJF7EFLrsxr0a0Dtdf346N3/NvjcrbK4SH7ajr?=
- =?iso-8859-1?Q?KjlkHzpqJnx0vgGLrA1XdGSPa626v4oOa9yUu8m29wfJvewBOUajuiRYTL?=
- =?iso-8859-1?Q?nRX4I69pp6NebiQj53lqT6DSXxNrUnIeD/cE7S4UZKmV/LmtuGPllRfy9B?=
- =?iso-8859-1?Q?+dxdd7g7RHEPdT9iaH8Kalf9Vzrt1Fm1t6atWYPByWD99eBbuM/IiayIUA?=
- =?iso-8859-1?Q?5e5kFLOM7dL6k9iZyiaX0lK41SMkd7w/TNGjnlXUNYyaYMewT9ZXY1gHu7?=
- =?iso-8859-1?Q?YlrYw2tTyAHFy8JdIm5LXf7zIJFBPu7SLNNdYSQW+FZmNfcdh4UVnEJ3IU?=
- =?iso-8859-1?Q?hxHxC4LqvBPQ+UsRO5JJFYUrmEmo6BOS4GWMBl0Ynd3Dmhdp9QQAHbx6f4?=
- =?iso-8859-1?Q?sHAFYV9QdBQ2wTrIETA/VouKh5qHu1aUmUp8kURAx+vMd4uQvRM/X0af+u?=
- =?iso-8859-1?Q?7F3tuwNMU0VasV6MeFANb1pe0UwMPrALudTkxeAmHlikxVPNoo2fEHQZtd?=
- =?iso-8859-1?Q?q+Z908zu6G4fy6Egmzy9XfUum99LcdTecmJ3VfwnhLIsQAAdqZJ6PZ3cmD?=
- =?iso-8859-1?Q?3k+kuP8F5nVx/QefLrpFX1bOmj/hHWIjmOAfbM+GsPSKZ6C8c8KmxNBFJY?=
- =?iso-8859-1?Q?c5+IZ+msSkhIkZeyL55Z758FXz7BYH+OkdAG/R9399wljdxd+vSj6Jn5/F?=
- =?iso-8859-1?Q?Lsg3pR/T/ZwcU793FodzK0mFh7g56TQqrLT+AKf+3uW6X9ftOC0Zo2Mpsv?=
- =?iso-8859-1?Q?wuMzbywRIL+UjsURPt9dKMHKx3whJFCiKR09uCO7hZXrr4FjueUiWdy0Qw?=
- =?iso-8859-1?Q?1khJhE7dbtDrGR4TEWBsx7n0MNNALsWutBYjVt+TiCBdMCnNEddm/mygSs?=
- =?iso-8859-1?Q?42tJYXGoxipj3mvwnwZ99yM/CTMhkULI7F5o6LOog8iVgLRtuaRSZPkJ3V?=
- =?iso-8859-1?Q?OhzbGa4NlY8kU+jicU0Q8hJTLhsNg/0acWp2z/zGH3905mFwevqtb/klCw?=
- =?iso-8859-1?Q?nK5UcVWQSmBCK0Aq0O8BS7cxuleJtbpfgvVi269sna88em9Zf98l3uYpCO?=
- =?iso-8859-1?Q?lGecjQVI2U6HJ/ge9YuMUUMERKPvMwND6+eBjubKu2V/TeA9QaXVsAzXYY?=
- =?iso-8859-1?Q?0A2Xv91umMH65+gT+3PYAOb5SoL8c6+uL9u32U7zVJ2A70EN0vvm8wMoil?=
- =?iso-8859-1?Q?qFXKsrGXWUtlY4fwkYeVLXv1yWtTYZ8YwpnNYf0TnJaVoTXQKvdN+IOEt5?=
- =?iso-8859-1?Q?Wqrz7sKsdnM75FtR5WRGIYhIc7EDBRF3viIREh4ZyrLnHQBvx29lXq/h95?=
- =?iso-8859-1?Q?iPh7fF62qtJdtvU94xSejCX9/h2sycxncE62exJ4ElNVg9Cr0cqMBUs5Up?=
- =?iso-8859-1?Q?0SPE0p0rhgyOYpiWoE6fOE8cjo3uMsz6/XqggzU+i4GQksZqqg/4zthSui?=
- =?iso-8859-1?Q?zluEPzD7qM4Z/kY0nrmnrUqrolkLb3wSpnkX/3jTj2u/W5Nx87iAgowgDJ?=
- =?iso-8859-1?Q?u1FmR7AlXflD0yxYlZntz4xYCzElB5EqFT/iS6qDe41Mmrsg1qNdCJyJvn?=
- =?iso-8859-1?Q?XWt1bbsDVw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B2C606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TD4N5iHB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BrNagShk
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6sWuh3135487
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:42:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=+qHbirnKy5xDBU24rE6OOipz
+	RjvbUL9VmL4ehOi0mtc=; b=TD4N5iHBESi8Uy3f4VCzfwaQT5Q6lFh73qotGjOM
+	ussvQdhEjIlIPXI2GICq4sqm7ugNNiK7bAo4i/P9nyuxTX41vk1ATL4zHjf66Iow
+	9hRYJi9PO4honfypHrA6oDSKkCokL9IBaeuV7crCCn+JXQdpVN66pr76rY5Y7nFP
+	LoVDv/RaXFVmO1dswxDPAyT2Yd8rSybcKSzy07K4bG38nmHbi4x0U2f8TQXhW3z+
+	sJqh9+wmQYIgiNmKNNg6L90IsOQzoCv/5PUsisMTEJnMLFSf/1rpD9RGM9MAejva
+	GCR9Sxz+ubISg1nikODRsuDu0AaRP1kkbWs2XN88E81gGQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523hfg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:42:35 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55b9c13273dso35187151cf.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 01:42:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796895755; x=1797500555; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qHbirnKy5xDBU24rE6OOipzRjvbUL9VmL4ehOi0mtc=;
+        b=BrNagShkLOYz/jVOUGp3z0pl+aJAPaqQLNBdoQzgQ2hnF1t2FR6DKqPsLUUKj89WDM
+         bQ1p+E4KI5A3e2lM+dBEnwekl4pj0HKUPEiTo2L7L6/nHCeSNk3ATKiMDZUPz/WM0Za/
+         cLJnc9qWsdfcfO1OTUplJm0FEQ+jgQLBQHc6iINBCIUSNcjdGdouBTuoA5cRnotaEV0L
+         whAPbHEAJ7izeshXceoRpH43P/dceuuSVE5thSSVIlzAZoB05KtjQzstDbr69AkE3ODo
+         ylF1xmdbdx3Z6fnpUcix9m3FGe/UzcfIf8szb1b1EfTf3mmc0NY1I9+rP41KvSCESt4n
+         aegw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796895755; x=1797500555;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qHbirnKy5xDBU24rE6OOipzRjvbUL9VmL4ehOi0mtc=;
+        b=tFE29/7CrsG/fgHAKn1s2Hi5p0eM9xQxlruLcubw1SarfJKOagu6Y//KKd3OKXSB08
+         9MFBp7peH/BTvorM10+Gk4jXGwVTP2PUjGzlmhTbOg77auOGEGkPyR5d1+SqjHYYwXj2
+         tlVqC4Z9xj0aDd89KsGGo96G77NFY2F0ifNxacniDJGR1GeBROQbwnPXRZ0PLGp/lH3m
+         grDmccPmTa1rUxe4er9HsvrsguDDhB7gaNU62MwC7KJMjnl4bZm+SFOsiSi9oDD5Pw6V
+         3p9InerQp2GvgUM5IYAvrDD/1pODV2kYwj7LTFiOBnOcghWD0numh3AUorWqgwlxKrxo
+         UpJg==
+X-Forwarded-Encrypted: i=1; AL+hErFhzeTdEY9gdprCDZGoZUSIa875/wQex5fgGAiv2SEk/T/5plchXYlQ1tW0rz0U/e7TgDsLZKzjgcJq@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zSZ4Q0tuR2dS6Pln7USVTE6Sdj2AJtNQfwcYQ0mmjE72asGQR
+	wEn38SQrOSguYN1zjVGlqxONnBA7cJIOsBhvVzfj6sn8kGWAcVTHpJAmbElsQlfHIZtCx9qynwi
+	gEHx2st99h3+DN+F/oHHGHTcbz8l5U1uJQ3VoyJIEv2C8UzYUip8nyiZcxIAvLsbS
+X-Gm-Gg: AZFdTZevPNa90fLiJiaXRSSXgKiDsj/IiSeBieKYrSSLCJT2AGMw1/Nsn2qe5LOdoVj
+	cVqNKYYokZKd7TdjcAJNrk4gn0MUyhSUN8QMcEY5HETagZC2ZKib63p/ybo2zHNGcUBZ5NqVnqP
+	OSwEOXkZxBWW29aGeTCJIz391sVu4lASRNF6a/r5kJRmGnO2nV7wUm5cSAFMvzhGLNC0isBhi+Y
+	Uibubcv5/0RTnpigEun4d1fIbP95d/KOSEtSA05dcOlCwKSeSZF/5iVDyUEoKG9yrZRO+XQlqwe
+	KlMyNbkhFegDpuaPjjFsLk9lCFAq+NdcJynLpJAatAwtEpRcAcGHalAQ3teZpISlT/qq2AG1FGa
+	jE8Gd/PDvmPCWxqT5UW6b95RyxdpQSmFBm11qjuxgOjgcF6yGIL0HqIXmKO8hEIY=
+X-Received: by 2002:a05:622a:4207:b0:55c:66f0:5bf0 with SMTP id d75a77b69052e-55e7da5f593mr78089001cf.39.1796895755102;
+        Thu, 10 Dec 2026 01:42:35 -0800 (PST)
+X-Received: by 2002:a05:622a:4207:b0:55c:66f0:5bf0 with SMTP id d75a77b69052e-55e7da5f593mr78088861cf.39.1796895754332;
+        Thu, 10 Dec 2026 01:42:34 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d6e31sm41962565e9.14.2026.12.10.01.42.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:42:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:42:32 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: tglx@kernel.org, radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, p.zabel@pengutronix.de,
+        mohd.anwar@oss.qualcomm.com, danielt@kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Daniel Thompson <daniel@riscstar.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: interrupt-controller: introduce
+ toshiba,tc9564-msigen.yaml
+Message-ID: <axp0CMM2LySyWsO_@lore-desk>
+References: <20261209202354.2239914-1-elder@riscstar.com>
+ <20261209202354.2239914-2-elder@riscstar.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -145,125 +123,175 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6bef7f5-1e51-4bc8-d74d-08df56a1b05b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:40:55.8031
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: xwVJp9XcfhyWAxzotuJDA3nKu+fjeLhn/6vnUW6RnPZzwhuL3bxDJi9r0TC0cGNA7UyDmT5MfoISbac+5eEh5Os1+9Tdp+coPK2HdZ/5NCI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1262
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Q3OjxRQ7virXqZ+d"
+Content-Disposition: inline
+In-Reply-To: <20261209202354.2239914-2-elder@riscstar.com>
+X-Proofpoint-GUID: j1Gqd-LZdBSMfRg_rbdmyUp4erf0BuE7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOCBTYWx0ZWRfXw4Q2zkPM6TEf
+ 5E5qN9LccDHQCTMKPJC9837ipVWJIfNK2rd04BgWty7vdu6i0H/KTp5ikSbK2wJpON5vX2c+gjk
+ M3VD8lN2Tn8nD0fjXvDfNrmHY+GNG9o/MsWMkOk3ZGKnUkc8HlBITlGYtEq5lnVMUfJVcInI2Lj
+ SVDobJyql0gHaqKqZepZUbL1QntozQE5Jz+3Uj3jFlT1vrUvdAtmHyDMizuxlQS++pZS3ybC8WJ
+ N4cWJk8PRlCVKuu6QT6HPbqOT/BNISXPyjsGrbi++oMjux2UYpFkvbo1rxnYgprH7KnXeLA2//i
+ mMOCAvVi/bMSaevyfkCeJF96MVSkt/gL/s/up339jvbB6sl4B/2nFw8SNeCGbTXD/HwpZeuC58C
+ JN0de72NKA3YwjSMdDbgn1cMzYTRF8i8WzYLiXR8zBhV09SYA9AawKggPj2DXbVt4loqKmMqEgE
+ T01COcVOlOvM5QPl2Pg==
+X-Proofpoint-ORIG-GUID: j1Gqd-LZdBSMfRg_rbdmyUp4erf0BuE7
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a740b cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=gEfo2CItAAAA:8
+ a=ee_2aqc6AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=A20cEniohcL2LyGIub8A:9
+ a=CjuIK1q_8ugA:10 a=nO58WG8w-XRYWEvZ5HoA:9 a=a_PwQJl-kcHnX1M80qC6:22
+ a=sptkURWiP4Gy88Gu7hUp:22 a=VOpmJXOdbJOWo2YY3GeN:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOCBTYWx0ZWRfXy9UA0IGPLbtF
+ apu33TaccjGijH946XKgNIP+JKnAl0RxZKihSlQ5qya+T82JIqnvz2ioBMnEJ7kxNXbUhKtQ3tZ
+ z6/vyQycMkfILhIuvOy2rEzodgPtgAY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100038
 
-> On 26.11.09 23:45, Owen O'Hehir wrote:
-> Describe the RTC in the always-on domain of the StarFive JH7110 SoC.
+--Q3OjxRQ7virXqZ+d
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+> Define the binding for the MSIGEN interrupt controller present in the
+> Toshiba TC9564 SoC.
 >=20
-> Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
+
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
 > ---
->  .../bindings/rtc/starfive,jh7110-rtc.yaml     | 85 +++++++++++++++++++
->  1 file changed, 85 insertions(+)
->  create mode 100644
-> Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+>  .../toshiba,tc9564-msigen.yaml                | 71 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++
+>  2 files changed, 78 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/interrupt-controlle=
+r/toshiba,tc9564-msigen.yaml
 >=20
-> diff --git a/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.ya=
-ml
-> b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+> diff --git a/Documentation/devicetree/bindings/interrupt-controller/toshi=
+ba,tc9564-msigen.yaml b/Documentation/devicetree/bindings/interrupt-control=
+ler/toshiba,tc9564-msigen.yaml
 > new file mode 100644
-> index 000000000..a88ab91ab
+> index 0000000000000..fa427a5b46709
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
-> @@ -0,0 +1,85 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) %YAML 1.2
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/toshiba,tc95=
+64-msigen.yaml
+> @@ -0,0 +1,71 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
 > +---
-> +$id: http://devicetree.org/schemas/rtc/starfive,jh7110-rtc.yaml#
+> +$id: http://devicetree.org/schemas/interrupt-controller/toshiba,tc9564-m=
+sigen.yaml#
 > +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +title: StarFive JH7110 Real Time Clock
+> +title: Toshiba TC9564 MSIGEN Interrupt Controller
 > +
 > +maintainers:
-> +  - Owen O'Hehir <oo.hehir@gmail.com>
+> +  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> +  - Daniel Thompson < <danielt@kernel.org>
+> +  - Alex Elder <elder@kernel.org>
 > +
-> +description:
-> +  The RTC in the always-on domain of the StarFive JH7110 SoC. It counts
-> +BCD
-> +  time and date from a 32.768 kHz clock and has an alarm, a frequency
-> +offset
-> +  adjustment and millisecond and one-second pulse outputs.
+> +description: >
+> +  The Toshiba TC9564 is an SoC accessed by a host system through the
+> +  upstream PCIe port on the PCIe switch it implements.  The chip includes
+> +  an embedded PCIe endpoint with two PCI functions that provide access
+> +  to various peripherals within the SoC via their BARs.  The peripherals
+> +  include an interrupt controller associated with each PCI function.
+> +
+> +  The TC9564 MSIGEN (MSI Generator) implements an interrupt controller
+> +  with 23 hardware interrupt lines.  It aggregates these internal
+> +  interrupt signals and delivers them as PCIe MSIs to the host.  Each
+> +  PCIe function has an MSIGEN instance.
+> +
+> +  Each MSIGEN uses a gated clock and reset line.  These are provided
+> +  by the clock and reset controllers internal to the TC9564.
 > +
 > +allOf:
-> +  - $ref: rtc.yaml#
+> +  - $ref: /schemas/interrupt-controller.yaml#
 > +
 > +properties:
 > +  compatible:
-> +    const: starfive,jh7110-rtc
+> +    const: toshiba,tc9564-msigen
 > +
 > +  reg:
 > +    maxItems: 1
 > +
-> +  interrupts:
-> +    items:
-> +      - description: Millisecond pulse
-> +      - description: One-second pulse
-> +      - description: Alarm and calibration events
+> +  interrupt-controller: true
 > +
-> +  interrupt-names:
-> +    items:
-> +      - const: ms-pulse
-> +      - const: sec-pulse
-> +      - const: rtc
+> +  '#interrupt-cells':
+> +    const: 1
 > +
 > +  clocks:
-> +    items:
-> +      - description: APB bus clock
-> +      - description: Calibration reference clock
-> +      - description: 32.768 kHz counter clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: apb
-> +      - const: cal
-> +      - const: 32k
+> +    maxItems: 1
+> +    description: Gated clock from the TC9564 clock controller
 > +
 > +  resets:
-> +    items:
-> +      - description: 32.768 kHz counter domain reset
-> +      - description: APB bus reset
-> +      - description: Calibration reset
+> +    maxItems: 1
+> +    description: Reset signal from the TC9564 reset controller
 > +
 > +required:
 > +  - compatible
 > +  - reg
-> +  - interrupts
-> +  - interrupt-names
+> +  - interrupt-controller
+> +  - '#interrupt-cells'
 > +  - clocks
-> +  - clock-names
 > +  - resets
 > +
-> +unevaluatedProperties: false
+> +additionalProperties: false
 > +
 > +examples:
 > +  - |
-> +    #include <dt-bindings/clock/starfive,jh7110-crg.h>
-> +    #include <dt-bindings/reset/starfive,jh7110-crg.h>
-> +
-> +    rtc@17040000 {
-> +        compatible =3D "starfive,jh7110-rtc";
-> +        reg =3D <0x17040000 0x10000>;
-> +        interrupts =3D <10>, <11>, <12>;
-> +        interrupt-names =3D "ms-pulse", "sec-pulse", "rtc";
-> +        clocks =3D <&aoncrg JH7110_AONCLK_RTC_APB>,
-> +                 <&aoncrg JH7110_AONCLK_RTC_CAL>,
-> +                 <&aoncrg JH7110_AONCLK_RTC_32K>;
-> +        clock-names =3D "apb", "cal", "32k";
-> +        resets =3D <&aoncrg JH7110_AONRST_RTC_32K>,
-> +                 <&aoncrg JH7110_AONRST_RTC_APB>,
-> +                 <&aoncrg JH7110_AONRST_RTC_CAL>;
+> +    interrupt-controller@f000 {
+> +        compatible =3D "toshiba,tc9564-msigen";
+> +        reg =3D <0xf000 0x100>;
+> +        interrupt-controller;
+> +        #interrupt-cells =3D <1>;
+> +        clocks =3D <&tc9564_clock0 2>;
+> +        resets =3D <&tc9564_clock0 0>;
 > +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index f6574caff6e43..9c0dc4d77bd46 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28886,6 +28886,13 @@ F:	Documentation/devicetree/bindings/clock/toshi=
+ba,tc9564-clock.yaml
+>  F:	drivers/clk/clk-tc9564.c
+>  F:	include/dt-bindings/clock/toshiba,tc9564.h
+> =20
+> +TOSHIBA TC9564 MSIGEN DRIVER
+> +M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> +M:	Daniel Thompson <danielt@kernel.org>
+> +M:	Alex Elder <elder@kernel.org>
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564=
+-msigen.yaml
+> +
+>  TOSHIBA TC9564 PCI DRIVER
+>  M:	Alex Elder <elder@kernel.org>
+>  M:	Daniel Thompson <danielt@kernel.org>
+> --=20
+> 2.53.0
+>=20
 
-Reviewed-by: Hal Feng <hal.feng@starfivetech.com>
+--Q3OjxRQ7virXqZ+d
+Content-Type: application/pgp-signature; name=signature.asc
 
-Best regards,
-Hal
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxp0CAAKCRA6cBh0uS2t
+rJQ6AQDg+9l34AejbAdQS+CIwf6/QQisetHlQMXtQPUq3diCKAD+LgtwUNZBkq/s
+LsSBgFykcC7MeoxB5nt05o3MRBftKgQ=
+=mUqA
+-----END PGP SIGNATURE-----
+
+--Q3OjxRQ7virXqZ+d--
