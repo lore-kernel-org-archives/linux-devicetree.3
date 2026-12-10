@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897821;
-	b=WWFBpbQgxsuHIA+Kp9CqTnJzgYxCmdlsbyQaLAlm+igBNaCnCYR4OQ/ZfpknATj9UyLd
-	 GVA3rjjn26+phq/nELP3VesCHNg4D8UlU40Fo/Jvj7dh3KWpx+aVd6gt6ON90EpceE3Vg
-	 +0UFQ9jCg+2jZeHCi0LlX4hslm3zg8baE0ALsO2EZMzDBy1vBNUt81LApFDHufJIolypz
-	 UapPatOcsyrQ0StKdX13UtfuqQLHEnzMzyLQH5k5DtPTmAEthObWpkdWtEKk4OpmI4XOL
-	 PbnDGOy5j5OZYTk/qZeVMqB9vbCpMv6rANFRnZyPEYBPxUQ94vtAxD2ieNrjOyWhCMA==
+	t=1796897827;
+	b=Ekele8rWMjyaoIgSJs2uQ9VuBPiuLZve5GA+e9pFDqzYPi01VDGqWrqshpc/fR80RbAH
+	 clpfJhDfaJyvKuTFiKw5ioCZ0k/DOAb+1QjjHxeHGoNFDrtOaqG6CwRzznbtykki669gW
+	 kLJdWp/dBt2zJA2kcdw7xFCbdLPWXxTLL1gmu6XX2a86gknFm/gSx0HTNiWbIz36uk7br
+	 f3uxOvUUnToFLu4mMR0D99MyKXtIHGU62ZLGAIZKjdem8ZPSKXjPS+LL+ZUtoXOuKnsh8
+	 OlQUYfOXs8YwCOxUu4ZW9+Toc/5CPEE12kXwrdHVFWQc8xA0KkZRoEL0aSNwtPjNdTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897821;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X+rNq1PAn3gYEnpAEkkVGrKhwMkYsfp9B1ap9+ulw9o=;
-	b=B17GZa3pOUnGwszGt1G4c7y2g1HLslQpgEMr8QgeIo3aPOBmH10qQkatrsLtJD7dv8Yz
-	 LLmjgJAE6nJNGxvVEo9XWAYHavxgYisaGNPv22FbNvNT0tvnMKWxSbgoW66zUBA2yvKbz
-	 4R155dl6o23ZRDACTnoBrUm+1xGPCYx+wTdHxZxSMl70L8r8K82rqzAVIRrMZe5kQNxyF
-	 sUg/RN655tQuJZmU+tuK+0Z4Bbb/orA2l1b9+6OHdHKH95upEMqm9f9ieJhML2G2U6x8q
-	 sZ6V5sJyPR9qJbowdwAdz82bRl43MCbAs12EW8Q+7EcoDcieSkPqiYuFU/YYEcVORcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897827;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
+	b=CB6w4cOyApO/ZSo2dTjKX9Lp3RZGUrSO9Ys4rMT0qfrmhQXHFOBMLxYG6nnBrMexQ2sS
+	 wTFmt5luS164IzJvDqYjGSmY7bIadXaeAHrwqURhMo4GEOIUtdskse85lxub9BDAvese0
+	 z9qtkEpf2Hyq6npIH27UPJesV8KFkK2dSSR1TGTSWlYwGR2fgBSgK1sJI5HB4iaRWgcTd
+	 RkAsjqa/AuBeyuFU88ds230eO3Xztxfh9EYylcLyhIOUjPbmjlwIRtWhrUunYRe1Lp90e
+	 Bjm7sseLyWJ5qwfdqGHhT61sGZDuuOieQfmCtwEIk7KsNIghX07ldJ/OcmqcaPJdwFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLnuZzyh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5647F606A68E
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9022E606A685
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9022E606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLnuZzyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E048A1F0092B;
-	Thu, 10 Dec 2026 10:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897821;
-	bh=X+rNq1PAn3gYEnpAEkkVGrKhwMkYsfp9B1ap9+ulw9o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nLnuZzyhYh47/3CAMQ94O6NM9jmPmt/6elfjOFCEbpKZK+Q15mV9tBHo4ZIENgPg7
-	 b9i3RNqqRXBZv2OXh1wx4w/13l33R9GcRptVxV77p0iw5WtXVgpysQktT746c/r+kR
-	 Yo5cUsg+tAFyYiP83XxpwzhNwaJlDqPzsi4XtZlFrg1Wg+gPgElrS+rJfqwtC7mSBo
-	 kxuR9bLaroM2Lo/fM3cEwheKMSjWVfaAeCK6v8TRTpYOOkZhPm21oTK0hj0DdExCoN
-	 W66O2eUsyCBR9KiUd6pdYG89jqw1eF+1ObP6lj2VW2VDnWdObr0I9NDCqYQqd9adWf
-	 Ag+2ureeCR/Og==
-Message-ID: <sashiko-outbox-260770@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/16] riscv: errata: andes: probe errata through an
- errata list
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Randolph Lin" <randolph@andestech.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261210100008.3628967-16-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
- <20261210100008.3628967-16-randolph@andestech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s5dYSCCm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 236B31A1905;
+	Thu, 10 Dec 2026 10:17:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E3475604ED;
+	Thu, 10 Dec 2026 10:17:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 842FA11ED1B57;
+	Thu, 10 Dec 2026 11:16:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796897822; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=ieS9O6fSs357iZ1jxeLUfgoc3g3uR6nh8CHVUm1ejXg=;
+	b=s5dYSCCmfSSM4J9U5ioy9EtBlFFLKiOKeivn45PKM8Jl+by2jLoMvbem1L57VvDBJQUzvN
+	bEGoYk/t1QyvPrjgjLQ8AlrXYztEKfm7l61esvZIRV5LdUXUg+bbXfm11KEIT8zZe9CnaF
+	HbmNV1d4O4zRuZRcVUtALcpUQ1gNPZl0VwWtiyDZ/dDf22r06lg7vLP2cGuUUqPhSJLjMK
+	3upHYPEA/WxK0HhoRUfcszQytQCd8uiy7ppruUTK/QbbVwdb93aoPQl4JIpFh0IrWcOAIb
+	uKeoyRFZ80M7GQzkYzsNsJTuhsuTl2U24W1++JKRtpn0vTTvZjqO0Vdyxg+hsQ==
+Message-ID: <e6586ba2-dd3e-4167-a6ef-ebc803209685@bootlin.com>
+Date: Thu, 10 Dec 2026 11:16:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,74 +62,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:16:58 +0000
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
+ <179686506930.3148.9071867293891350714@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179686506930.3148.9071867293891350714@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: errata: andes: unused name field and non-const
-  errata_list table
---
 
-commit ecf3ea5fc25a7685fd6097fd1ff52a729160aa01
-Author: Mina Hui-Min Chou <minachou@andestech.com>
 
-riscv: errata: andes: probe errata through an errata list
+On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
+>    uses devm_regulator_bulk_get_enable() for the "vdd" (3.3V logic) and…
+> - [Low] net: pse-pd: tps23881: missing direct linux/regulator/consumer.h
+>    include
+> 
+> --
+> 
+> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+> 
+> This commit adds devm-managed enabling of the vdd and vpwr supplies in
+> tps23881_i2c_probe(). It also moves the 50ms post-reset delay out of the
+> reset GPIO branch, so the delay now also applies after the supplies are
+> powered up.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 8348545dc7ad0..be65bdf7b5467 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+> 
+> [ ... ]
+> 
+>> @@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>>   	if (!priv)
+>>   		return -ENOMEM;
+>>   
+>> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+>> +					     regulators);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "Failed to enable regulators\n");
+>> +
+>>   	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+>>   	if (IS_ERR(reset))
+>>   		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+>> @@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>>   		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+>>   		usleep_range(5, 10);
+>>   		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
+> 
+> [Severity: Low]
+> This adds the first regulator consumer API call to tps23881.c, but
+> the file does not include linux/regulator/consumer.h. It only builds
+> today through a transitive chain: linux/pse-pd/pse.h includes
+> linux/regulator/driver.h, which in turn includes consumer.h.
 
-This commit introduces an errata list and alternative patching loop for
-Andes errata, and renames ERRATA_ANDES_NO_IOCP to ERRATA_ANDES_CACHE.
+Ok I will update it in the next version.
 
-> diff --git a/arch/riscv/errata/andes/errata.c b/arch/riscv/errata/andes/e=
-rrata.c
-> index 9840a0de9a33a..777e8c111c6eb 100644
-> --- a/arch/riscv/errata/andes/errata.c
-> +++ b/arch/riscv/errata/andes/errata.c
-> @@ -40,23 +40,28 @@ static long ax45mp_iocp_sw_workaround(void)
->  	return ret.error ? 0 : ret.value;
->  }
-> =20
-> -static void errata_probe_iocp(unsigned int stage, unsigned long arch_id,=
- unsigned long impid)
-> +struct errata_info_t {
-> +	char name[32];
-> +	bool (*check_func)(unsigned long arch_id, unsigned long impid);
-> +};
+> [Severity: Medium]
+> Because this uses devm_regulator_bulk_get_enable(), devres will now turn
+> off vpwr and then vdd on driver unbind and on every probe failure after
+> this point. Is the chip put into a defined state before that happens?
+> 
+> The reset GPIO is requested after the regulators and de-asserted here.
+> Nothing asserts it again before teardown, so the devres release order
+> would be roughly:
+> 
+>    pse_controller_unregister()
+>    reset GPIO put (line keeps its last, de-asserted value)
+>    regulator_bulk_disable()   (vpwr off, then vdd off)
+> 
+> pse_controller_unregister() in pse_core.c only disables the IRQ, cancels
+> ntf_work, flushes the power domains and frees the kfifo. It does not power
+> down the PIs through the chip either.
+> 
+> Could this leave the host driving the active-low RESET input high after
+> VDD has been removed, and back-power the chip through its I/O pins? Could
+> VPWR also be cut while the port registers still show ports powering their
+> PDs?
+> 
+> This path runs on unbind. It also runs on any probe error after the
+> regulators are enabled: -EPROBE_DEFER on the reset GPIO, a wrong DEVID, a
+> tps23881_flash_sram_fw() failure, safe mode (FWREV 0xFF), a
+> devm_pse_controller_register() failure, or a tps23881_setup_irq()
+> failure. It only affects boards whose DT describes real switchable
+> vdd/vpwr supplies. DTs without these properties get dummy regulators.
+> 
+> Would it make sense to register a devm action right after the reset GPIO
+> is acquired? The action would assert reset, and ideally also turn the
+> ports off. Devres runs in reverse order, so it would run before the GPIO
+> is released and before the supplies are disabled.
 
-[ ... ]
+I have already replied that the RESET input is fail safe in last version 
+but well, I can implement this devm action anyway to force the port to 
+be turned off.
 
-> +static struct errata_info_t errata_list[ERRATA_ANDES_NUMBER] =3D {
-> +	{
-> +		.name =3D "cache",
-> +		.check_func =3D errata_cache_check_func
-> +	},
-> +};
-> +
-> +static u32 __init_or_module andes_errata_probe(unsigned long archid,
-> +					       unsigned long impid)
-> +{
-> +	u32 cpu_req_errata =3D 0;
-> +	int idx;
-> +
-> +	for (idx =3D 0; idx < ERRATA_ANDES_NUMBER; idx++)
-> +		if (errata_list[idx].check_func(archid, impid))
-> +			cpu_req_errata |=3D (1U << idx);
-> +
-> +	return cpu_req_errata;
->  }
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-[Severity: Low]
-Should errata_list be declared const, and can the unused name field in
-struct errata_info_t be dropped?
-
-errata_list is never modified after initialization, so omitting const
-leaves its check_func pointers in writable .data instead of .rodata,
-where they stay callable on every module load via
-apply_module_alternatives() -> andes_errata_patch_func().
-
-andes_errata_probe() is the only user of errata_list and never reads
-name, making the 32-byte field unused static data.  Making errata_list
-static const and dropping name (or using a static const array of check
-functions) moves the pointers to .rodata and removes the dead data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100008.3628=
-967-1-randolph@andestech.com?part=3D15
