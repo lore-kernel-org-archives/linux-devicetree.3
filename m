@@ -1,120 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900125;
-	b=e+qHB/sgDT6rJJdIotBXvCc9HyPjdQOSVOGeKGz/T8i2qGMXBskt6QVW8lsggptrxPsH
-	 q+B3n2tS+Wdm34Qf9vKC2RQbuqOyhLysvrkDWtTJJBFX8+ZYpnyr4zkBO+6ciPQVzn6cX
-	 qRGn6slw4gWwQooj3FtuFV2qRyDMU7529es3/mcrbZR0QoNiyz8sRMVXuhs6aV0p829aV
-	 Q76bjPP6hTQBOEBdinaA21CmfvoiB1KOL4+2MMBNxzg7DJviSVZePfqSBIPZn2LRl2/4y
-	 W0wmfmtnxOAZ8Vnbx19Cm6CkSRdNCDSUM9am/4/WVAumEJsyDWYeg3OwT5szxzO6ujg==
+	t=1796900287;
+	b=KjPybkLuostiPEHe0azdyTpad3chnlVqz+yio1vwjk9piGyN0a7WpN9xmW+dL3vHfrDR
+	 lRxxwjiWlfaJwDURvgBJy8zyydYyfA+VVSVhHXnclyQ0HdWgpI5VIdBSL5MpNj6Xf8aNG
+	 RT3uGpnZ1TGxiMfa1oqff0uW6QZdfRUAsz9Q+rtzrxbpZgPY90QY0XJ0JVNqwyGQGylFC
+	 YW+KZU4/fhzmqWHgNkf2jvCLIyGdSO4ebTu8UAa5NjYVvMyISqAe+ceQQZKzdAjFtaain
+	 9qO0lal78GV6vTsEYtEopmJG7scrJ4XGtul8g2WXBtSG860Sd2htx2hrHl3MqpeUE+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900125;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
-	b=QUHZcFNqYWG2O1BkKsBYZchy23W7z9LUja5f+KqLjNSkGA7v0ZwzU7hT/f0+O2DTkl86
-	 2kHCIHTtCnQao1IWqyUUrl4wNTlkCqHGFnjs4v6I8SxrFZMR8QGexmxfVIFwUEHHXGyE4
-	 LPsXCi8EC0TDIYeNijKPgPViAjk3FJGHVIxnzQ80de7dbKpbxEWxzqrS+jgT7AWpulvlA
-	 tcjqot6fhfermV6WMw67uci3RmU6aiMKwBl7PIdDRKClxWexj+VpZiT0edojjD9vA0UxS
-	 Cf4Zl19kTTZfJ7+zDjW9LFZJPa9XDeSSUTYQxSlExs0IMqgapVcxtigAf8xZSFD5slw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900287;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=TIMBTDGh2w7n3e9YWKxhOGXgsyDGjJWgULCFrjsXYHU=;
+	b=gRlYNk4kLxrriH7nlr2LLXCKpp/SGh1oF1ScL/XSJtI/p/FqhRdY4dJQM0BsJ71Y7KNe
+	 zkcr3g/LSCYwzh1dYKIqrs3yw3N+0CfegKRJw/6JCnOqa78ZAKSg+IgrY6pl6K7iOHEjM
+	 AYlpogSDrET5pq48t8jq7H4SDN6Xt1rgijjfj3wTIysiQ5ymDzh5dUa62g/PjWds+plze
+	 rW7Pq3+PSVfUGFivKTp82H1cKykQkz+GPDRgEJ6pIV8An0Gy+UHGvLh6VUdb+uCqgT0yA
+	 1rzxSV6LGtxtXkOV/b963dXW77GCpDKEDZ4W7Y8BwqlRSrBJ0GGoR8Bp+oU4rW1a99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QhG2JQWQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AuwbnQth;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJ5BhnGS;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5E6606A684
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A5E6606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E666606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E666606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QhG2JQWQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AuwbnQth
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAEQND2396915
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:55:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=pmm0so2ejWWU2o3kQniSaSrm
-	Tzg5kaALUKaBKl+EpnM=; b=QhG2JQWQRusUFFK5LoSLQhNF1zZ1eU5ryH7xm4t6
-	oIFc5Kfmf+oontxa/A/yLMm9M64IiW5BHRIgHVdo6q7+xCYgiTarPemDwgKoLlq6
-	4vuJQ5IqhJRxiHnyY35oJ8Qr92C6Mn+5IHtfXFdhqi4cmWZqK8LBJxvn7xj4xv/W
-	QjoNP5mc5KGBGhbrXlHkjsQQcR7VZV0qxw0zcpaLJLxVZ9aflEc6iWmG5I+Unw87
-	r6YMOUU7VD+CrXW34PWwoLVon5yQKctrhHJIquRHBrFo2G9AAF3k59LPXNuydehB
-	U8lqEQooCLAEzt9LdqcT9X3Topz3W031/+9jNFr66UmDyA==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfn2n9bfg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:55:24 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55c5caceee8so8074521cf.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 02:55:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796900122; x=1797504922; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
-        b=AuwbnQthdlI1TQStnUkwOTFpaaGjn2f8LJi51lOedvYXFPBXSeJqafj5T30gWo9fYR
-         fWPwkOXQhzOTebyYnG+hxSJ6CYu/Rry68SFkjghgzDpmo7U9152QY/sIeMANveic5SAJ
-         WhcBIK7TJJX9u2BM4PMtYg/y+3fvv7wmVMiJoTaaJLK4XCz9hgARf2mgWDJSavjVbTZy
-         sNcM9CRBwCMHHhf397Xu3Iw4swYNnTzz0pQhdIHgdWouv92a0j2ScAPgLuAUAC2+Dp5r
-         th3ThU3gPLC1iL45ra5tKn7QT3AlqgpOzeBwVLPA9PII3+oJIugkAzSxBboABNCZtuAI
-         VLLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900122; x=1797504922;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pmm0so2ejWWU2o3kQniSaSrmTzg5kaALUKaBKl+EpnM=;
-        b=RROaXOQc2M8yZjxTxMpErt7MFzY08VbB7vmGRuzEcuMDj6deLmvlXrh91ajP9ljmTj
-         OEXvgn68f9hi1np8CDQIqe6UciFNo6+pnDBcfkZ2rc5ik16kr2ORg+f102CqeMz9iBGF
-         8mkcfkHAZQSkkPmRvH/uc6VQq7zFu/crLMJeGzRcoE3BcfdKRu0Qo6YQvnBHNXAWte11
-         5oZsqnzXYWWrNZcolislfDsxucAJVPtAhkSvTRbFfGAHLvOL1mwDGBKWI8anVC6lZF4P
-         0bpkobhs+rNobKuNUq7p8mUm76MepViwBQmcWeVtI9DQ5y8Uuh3fIeEV0gN84RMbPZzi
-         vAqg==
-X-Forwarded-Encrypted: i=1; AL+hErF5jraXx1FO7vKlMY+0MTVID86o98k84P0CPDPOg+gY9/siyzXzY+jHerqUeGeD9YKWYxlCxyCZt1US@vger.kernel.org
-X-Gm-Message-State: APuU4Z/W2aV0tiK8Dac7pLZQOVFW/3E1i03XrZa/syp2Z4IzHy7g4jc7
-	8dklmA1NmV3a4NmlE5y9Tgt7G/sC9abytYJDK8eCtGwXOuFioTC1YkRO4zmgbL+XpoJcWQ2tIoe
-	rMC9kmjnCJMwVRRLz3pd1U09xHkjxk7DQteQDX2+/zVwKMZ6eSP5FZaq0PhWk5i6L
-X-Gm-Gg: AZFdTZfsbtwLbDC9wBehqfrxiJjlkIS7EX78peN7ql1hbaoPkCNiX0jn+cBDC7Wfckk
-	46W8J4euYE/UFfIHnOPPjEB8qk39ytf8wesezQvpg1kvP6uFMYOF83r/TqBew7NTicLvTlievsH
-	UZ2l6+ZMl1UUuD89Z1rVqG8g0Ng6UB7LMiKnecVORwbW4MjKsB9SrYQdnFpBwzzxVZPT9IXVs49
-	Q4UXJ5TxQBh36E1wAW+r53x0gE68bknuV2voSSBPK/K0pXAa/XqE5qkvYYam8VE+BEBmEnDvodz
-	PTHydvzTI6OWTo5KTWQE5IlzUz0/3SBL805P0pG4rWPXJ/vLhFGtIS8HR4HDkqx+CBOm3aKYGBu
-	9eB3U88fOgONsVOoc4oJcrAjn0tAAGEMFGjcSYcR0OTosC4N7x9nVVW6VjBCYzho=
-X-Received: by 2002:a05:622a:301:b0:55b:f621:e7ce with SMTP id d75a77b69052e-55e7da3b915mr81779161cf.25.1796900122277;
-        Thu, 10 Dec 2026 02:55:22 -0800 (PST)
-X-Received: by 2002:a05:622a:301:b0:55b:f621:e7ce with SMTP id d75a77b69052e-55e7da3b915mr81778871cf.25.1796900121672;
-        Thu, 10 Dec 2026 02:55:21 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19de62e7sm49977035e9.1.2026.12.10.02.55.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:55:20 -0800 (PST)
-Date: Thu, 10 Dec 2026 12:55:19 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Tobias Heider <tobias.heider@canonical.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: qcom: Add Kalambo LCD variant of the HP
- EliteBook X G2q 14 AI
-Message-ID: <7kldoyeygflkwu2vefzam4kufiae2gle7ecrz6edpuk3hw5vgb@z7s2mm2gttrd>
-References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
- <20261130-hp-elitebook-split-v1-5-6b44d2dde1a8@canonical.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJ5BhnGS
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0288D1A1A10;
+	Thu, 10 Dec 2026 10:58:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CB218604ED;
+	Thu, 10 Dec 2026 10:58:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C701211ED2759;
+	Thu, 10 Dec 2026 11:57:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796900280; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=TIMBTDGh2w7n3e9YWKxhOGXgsyDGjJWgULCFrjsXYHU=;
+	b=JJ5BhnGSD325ZSMkp4l0/+Nmv8JSpoCKTmalUhyjkSDYgeDwY3doRm5ERhd7h2+ieeG4HP
+	Ww1GVzpvhKpCM+HnM+MzNVN1AcEk2LYqWW2OT3YGMgdvqVDYgIfWm6ixt9PCCtG17aMjpg
+	pPqTgyXL/ce9NOZz+obxmaa9MOJ2WQuxs3T/mgSd3UVyQdg0nHBNc8k2tDYnWzOMYQVLMP
+	ZeaK0ooq4Dg8isT8Y1iqMNyauEuTsF2M03l7MB4W3yRp+hfduzrEk9LnWpMKFi3o69EEe8
+	eYwOBVBnPh15jHRqHq499VvuT6j5VFGCSLGlKcRlweHOnidbuMelkpQUS7EGjA==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Subject: [PATCH 0/4] clk: metanoia: add MT2824 clock support
+Date: Thu, 10 Dec 2026 11:57:31 +0100
+Message-Id: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,43 +62,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-hp-elitebook-split-v1-5-6b44d2dde1a8@canonical.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX5Icvu85cMjrO
- a+q4Fk/Z/XDngFvH6vpcTvFsCFcdcmd0L82BvHg9t1ppA5MWjUYsX0qFtTrP4Iw+ORztT7qA3ak
- RwdS7fPbo5KMeng8vrZOgb6TxUn8ghRVu2MuoSaauDIOwjRxePZP0Sq1mw4NdQdomKQbUJ+atvp
- P0qrQ7FHW5XyoKG0Aue0X7ULCylggD887trIuBKnXZOzACtjM5hUL3JOGHbx5eiOlS5hpNOZ+Qy
- 40IxMfoUEY36tpnpQO7T1R9pqPH1w2YPsli/GeBPBwPXvCYtoV/pHrY1ukELaRoIr20bTM7sr5z
- DgIBRdXy0z1Yhd8rXbM8mwfnn0mYI34/tAvIWfZFHy4vdwWN+bWuDfuotqn5Ui0S1j09PUH/knA
- HZSG4x59eMhsmdFbTRVH09MlBzOOgMFIBOHKh5Nmp0IRTMC8HfkL+8feaG4lpNJ4O00RQOkU9QO
- VmSsJIcKlIfSnJg6+sw==
-X-Proofpoint-ORIG-GUID: iHara8fE3-6Pk8_p0GWraUzd0JOEOrT7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfXzbA3eTTB/nXa
- nvziGYJLvd/XVm8rGWZD11q+sghxKDrqVHWaoHe+nDMITSZM8nUbw6tp+7GISO2GsKvTOXl9Hjb
- 1PadvMizka0fHH/tFCjOgjD/F+RDvCQ=
-X-Authority-Analysis: v=2.4 cv=dd4VTnXe c=1 sm=1 tr=0 ts=6b1a851c cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=DfNHnWVPAAAA:8 a=EUspDBNiAAAA:8 a=R-frHqJ3Gu4wm2PUEFQA:9 a=CjuIK1q_8ugA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=rjTVMONInIDnV1a_A2c_:22
-X-Proofpoint-GUID: iHara8fE3-6Pk8_p0GWraUzd0JOEOrT7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100043
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAJuFGmsC/yXMTQ5AMBBA4avIrDXRQYmriAU1GP9pEYm4u2L5L
+ d67wJJhspB5Fxg62PIyO0jfA92Vc0uCa2fAAJWUqMS0YYqR0OMgAp3GYRIpbCSBC1ZDDZ/fLC9
+ +273qSW/vAe77ATmUomxuAAAA
+X-Change-ID: 20261126-mt2824-clk-0c8537462f1e
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 26-11-30 19:19:14, Tobias Heider wrote:
-> The HP EliteBook X G2q 14 AI is also available with a Kalambo
-> (X2P42100) SoC and an LCD panel. Add a new device tree variant
-> reusing the shared x2-hp-elitebook-x-g2q.dtsi.
-> This model ships with a 1920x1200 eDP LCD (AUO 0x9db9).
-> 
-> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+Add the clock controller support for the Metanoia MT2824 SoC as two
+providers:
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+ - PLL: decodes the platform clock rates from the live PLL
+   registers. It provides pclk, pclk/2, pclk/4 and the PLL out3
+   clock. Rates are read-only because the boot firmware programs the PLL.
+
+ - CFG gates: a sub-block at offset 0x404 of the shared CFG system
+   controller ("metanoia,mt2824-cfg", a syscon/simple-mfd). It consumes
+   pclk/2 and pclk/4 and exposes the peripheral gates.
+
+The rates and gate behaviour were verified on the MT5824 EVB, with pclk
+at 900 MHz and PLL out3 at 180 MHz, from an external reference clock at
+20 MHz.
+
+In the initial series introducing support for the MT2824 [1], the clocks
+were defined as "fixed-clock" and this series sets out to address that,
+by providing a proper clock tree based on the hardware.
+
+The bindings use the "metanoia" vendor prefix and the Kconfig uses
+ARCH_METANOIA, both added by the upcoming SoC DTS series. The drivers
+can be built with COMPILE_TEST until then. The parent CFG syscon
+("metanoia,mt2824-cfg") binding and node are also part of that series;
+this series only carries the clock gate provider.
+
+For reference, the SoC DTS series describes the parent and the gate
+child as:
+
+	system-controller@10010000 {
+		compatible = "metanoia,mt2824-cfg", "simple-mfd",
+			     "syscon";
+		reg = <0x0 0x10010000 0x0 0x9e0>;
+		ranges = <0x0 0x0 0x10010000 0x9e0>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		cfg_clk: clock-controller@404 {
+			compatible = "metanoia,mt2824-cfg-clk";
+			reg = <0x404 0x4>;
+			clocks = <&pll MT2824_PLL_PCLK_DIV2>,
+				 <&pll MT2824_PLL_PCLK_DIV4>;
+			clock-names = "pclk-div2", "pclk-div4";
+			#clock-cells = <1>;
+		};
+	};
+
+A branch with the series is available at [2].
+
+This series is based on v7.4-rc1.
+
+[1]: https://lore.kernel.org/all/20261106-mt2824-v1-0-86087eaf5af4@bootlin.com/
+[2]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-clk
+
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
+---
+Benoît Monin (4):
+      dt-bindings: clock: add Metanoia MT2824 PLL
+      dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
+      clk: metanoia: add MT2824 PLL driver
+      clk: metanoia: add MT2824 CFG gate driver
+
+ .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    |  64 +++++++
+ .../bindings/clock/metanoia,mt2824-pll.yaml        |  55 ++++++
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/metanoia/Kconfig                       |  22 +++
+ drivers/clk/metanoia/Makefile                      |   3 +
+ drivers/clk/metanoia/clk-mt2824-gate.c             | 201 ++++++++++++++++++++
+ drivers/clk/metanoia/clk-mt2824-pll.c              | 208 +++++++++++++++++++++
+ .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    |  37 ++++
+ include/dt-bindings/clock/metanoia,mt2824-pll.h    |  16 ++
+ 10 files changed, 608 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-mt2824-clk-0c8537462f1e
+
+Best regards,
+--  
+Benoît Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
