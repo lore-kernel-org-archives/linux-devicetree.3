@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903450;
-	b=OebVo2uR1wjiGwkG7fmZrNg9VMyTc1xZzb3fS2wCgzZnAPhXTyz1Ks88slD2YvJ27Cik
-	 aPzUIt2UOfTb0bcy5Lj57RAGNniU3P6Z78746WBRz9tDA0NFXY68AUm7wOwTy1uxGOvie
-	 gvdqaoQvchpFveYlMKwR8N/muos4nLkOkI14YBC7Rsmjk7Ut3dN70xvfqYfqk5Qu25J+A
-	 ALIsNzPo8QAuYlWueGGPhpjdlNBa/HNq2Hfta9h/4TX52qRPLvZ310EvzI+mNUjUBuB1W
-	 8lPEvWsuJ5OU1fTaZ76KBMpiU/KdIVEq9RBzD5ylO/5hATlZ/jh0REPMFViHnqezvqg==
+	t=1796903500;
+	b=lc8mAyfZbuNnt5ZAFda2BIxxo77CwnTciXVHj+79AueFvSQTMHR3ZcuVWTSnRRaHGRP4
+	 GJ65ogCIMCs7g+PGICnzLXvehCVQNjEG/zBiI62Kw/Ooizi4itTyt6fuMHYZ5uV27x31G
+	 4paO2MtZyJ8KKmBP4erfUX2KG/UDtay937Dazs/cONUDxRnfgFRj2SUzV2JRLsFp+7v71
+	 YV+RGbCoqI2ySI4IM0O+wavGEwVz3AYnoCdSRISRYgBVOd0wiG10zqcfC1VOKnv8XTtsy
+	 IzgnTxhD4K8LdXbkGyCFt8UhWVkz01p/7cyCbfRdfssUIJ/YHm7AdaH5a2BRpz2DgTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903450;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=u8t3rN9yVRr64rp5912w57N6AafSjeNHQjGiJRcF+VI=;
-	b=ctZBoKPQ5D8RaCXlkZr7M1TGRo5NV1+1x/n4aerhlzSzXIxY3pmbplaUmgRX2ZC2h9jK
-	 eGhX6gAuWfKh2tcDwGPCC/tTl3YT/8Oxt56pzC2qQSq/DBSa2x+KxAJ7EVglJHXUwdccS
-	 +GR56uD3oKh75TJrj2F8ThjiqNV4q+qzmj8ESPznbdpoIUxEObRc7X52L+eJKHUiAPgb4
-	 7Cj75pg8T3VIpc02BC8iUPQcDyuIDMq7QjKzKu8mhUfl88Q1GyGZee61MBXOdJrGzcUsY
-	 Q7+x7jiA51b+5/IbcEvDQj4zBRkSZfmRZrnwD93neYX1+annNKeF9FdFyiRZBz9DrJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903500;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Wdcn55dCSTUTpVkHrSqevNM4tAv2uaNSClMUV5QbrkQ=;
+	b=Pjqh1Ud9gGs0G0645U0cU3lBVTyoMwYjb55TU+dkUq0M0ipjxQxHDmyPaN0i54+oHTZi
+	 qJYgDjdqPvjwLaNxEG5uVutnURIiaeK5486hxWJfpqxKCcrYe4J7Tp7utb7cz5P5SutkQ
+	 /dI70Dh7toJP1Rx7VGEib6ph/6PWssxyjQBzn0T0A07L8qcfsxKYxpKtDSzVHmVuq89Ae
+	 x60dHOGT0dNQjbDvtOB9Lq7s3Jwrfd4zj0P3rx011YiIVtP69E4Yw68qsZZYW3iDD2+sN
+	 kvdNaVsE4lmSuvhxu4TulUch4McQctlfmu/u7cRJieFBXilxVv3peLbQqRdVcubRzCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPt0b50w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMpUZoGO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59E8606A31A;
-	Thu, 10 Dec 2026 11:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B39606A31A;
+	Thu, 10 Dec 2026 11:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPt0b50w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664CF1F0092B;
-	Thu, 10 Dec 2026 11:50:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMpUZoGO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9211C1F0092B;
+	Thu, 10 Dec 2026 11:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903449;
-	bh=u8t3rN9yVRr64rp5912w57N6AafSjeNHQjGiJRcF+VI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CPt0b50wrb4qr/BIR0krfDmYPAAHIh6rEmuQGPxIAKD38sVn/KZPDzx/GVcKO+VXP
-	 1Cb/QcdGO/cYfhwhkJBi83WrdGSnUO4hzT4nf9Kh3syQ8qBiKGvJQWBgnN/4m9oZp/
-	 mk/8ZtgpFLxFW5woVTVMP/KSiM0/HylgHd4tQGXBZwB0aFZoMUmkpUsk9I1rD/S57g
-	 ubYr56R1MfqQu+Jnxp4JzMBge6Ix4fqNtVb+JmL6VC7cfuopCcyQ8T8JFmCKrKAgaU
-	 egf7fjq4X7azOy/g4CA2k4oQtBpVWKLcOnhI7FsAfaUj0IBx1OoT3wkTJ4Mbnd3Ii9
-	 gaHbh/HXLQOtw==
-Message-ID: <sashiko-outbox-260948@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 02/14] clk: divider: Add CLK_DIVIDER_INVALID_ZERO
- flag
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jian Hu" <jian.hu@amlogic.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796903499;
+	bh=Wdcn55dCSTUTpVkHrSqevNM4tAv2uaNSClMUV5QbrkQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aMpUZoGOT44RQ7P/3L/btAZr0yIa4w+Q/E9+DjrP/GY78r6MgKayTj8mgSswA2SE8
+	 /1IpIxGRopbxZCu1RldaKQ5xMa+onjWwKyiIIVO+gy9scwGYHj7nYPv3VTDsvYY5iM
+	 ba5DY7vjJ+ywKoa0fW3o51KEksZ9buzsypsaINEz1jQYPPD2jPrEX/ydNzKgwfrZF9
+	 iK1Lb8snTTQYEI9bqXfcpEI5cgZnee82ixSb5/KQ5PIpj9xW7sJ+kyASrRRJ8OJv2Q
+	 YVHdwZuT6WEp3FLrHhzi2OHxTf/Eb4hgn1PJM/HgDjpolfLkOI77Ga0ci1aD/gJ0xc
+	 vju5VvB4685RA==
+Date: Thu, 10 Dec 2026 11:51:36 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Debjit Ghosh <dghosh@juniper.net>
+Cc: "robh@kernel.org" <robh@kernel.org>,
+	"saravanak@kernel.org" <saravanak@kernel.org>,
+	"linux-spi@vger.kernel.org" <linux-spi@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v2] spi: serialize OF notifier device removal with
+ controller removal
+Message-ID: <bce53a03-b686-4fc7-a1fb-2943a2677051@sirena.org.uk>
+References: <20261129205008.25212-1-dghosh@juniper.net>
+ <4228AF25-46A6-45D1-A8D7-C8E6769C3636@juniper.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,67 +61,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:50:48 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="RI1jMD9pcNfW7536"
+Content-Disposition: inline
+In-Reply-To: <4228AF25-46A6-45D1-A8D7-C8E6769C3636@juniper.net>
+X-Cookie: You are as I am with You.
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] clk: divider: divide-by-zero in divider_get_val() on zero
-  recalc_rate
---
 
-commit 24f67a187b3a43bff680836b43f4d947d5b64bf8
-Author: Jian Hu <jian.hu@amlogic.com>
+--RI1jMD9pcNfW7536
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
+On Thu, Dec 10, 2026 at 09:07:58AM +0000, Debjit Ghosh wrote:
+> Hi Mark,=20
+>=20
+> friendly ping on this v2 patch - please let me know if any additional cha=
+nges are needed.=20
 
-This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider clocks where
-a zero divisor is invalid return 0 from divider_recalc_rate() and -EINVAL
-from divider_ro_determine_rate().
+Please don't send content free pings and please allow a reasonable time
+for review.  People get busy, go on holiday, attend conferences and so=20
+on so unless there is some reason for urgency (like critical bug fixes)
+please allow at least a couple of weeks for review.  If there have been
+review comments then people may be waiting for those to be addressed.
 
-> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-> index 731eb00f7bede..cc9f5cc67d4d3 100644
-> --- a/drivers/clk/clk-divider.c
-> +++ b/drivers/clk/clk-divider.c
-> @@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, =
-unsigned long parent_rate,
-> =20
->  	div =3D _get_div(table, val, flags, width);
->  	if (!div) {
-> +		if (flags & CLK_DIVIDER_INVALID_ZERO)
-> +			return 0;
-> +
->  		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
->  		     clk_hw_get_name(hw));
->  		return parent_rate;
+Sending content free pings adds to the mail volume (if they are seen at
+all) which is often the problem and since they can't be reviewed
+directly if something has gone wrong you'll have to resend the patches
+anyway, so sending again is generally a better approach though there are
+some other maintainers who like them - if in doubt look at how patches
+for the subsystem are normally handled.
 
-[Severity: High]
-Can returning 0 from divider_recalc_rate() trigger a divide-by-zero in
-divider_get_val()?
+Please fix your mail client to word wrap within paragraphs at something
+substantially less than 80 columns.  Doing this makes your messages much
+easier to read and reply to.
 
-When clk_set_rate() updates an ancestor while a writable divider with
-CLK_DIVIDER_INVALID_ZERO (or a writable divider beneath it) has a zero
-divisor, clk_calc_subtree() stores 0 in child->new_rate and
-clk_change_rate() then calls core->ops->set_rate() with rate =3D=3D 0.
+Please don't top post, reply in line with needed context.  This allows
+readers to readily follow the flow of conversation and understand what
+you are talking about and also helps ensure that everything in the
+discussion is being addressed.
 
-clk_divider_set_rate() passes that 0 directly to divider_get_val(), which
-does not guard against a zero rate:
+--RI1jMD9pcNfW7536
+Content-Type: application/pgp-signature; name="signature.asc"
 
-drivers/clk/clk-divider.c:divider_get_val() {
-    ...
-	div =3D DIV_ROUND_UP_ULL((u64)parent_rate, rate);
+-----BEGIN PGP SIGNATURE-----
 
-	if (!_is_valid_div(table, div, flags))
-		return -EINVAL;
-    ...
-}
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsakkcACgkQJNaLcl1U
+h9Ceegf+NTUnspvvCSzcpJBWaLcCL/8OeLvbXm6ttwEg3eNj7TlBNGHXGPCRu2Jz
+UwwRORMErvaoeHINNihUN/1rkAgxA4AaBkec9ftEUiBkfzRL/Dei9Qy7GWuRO4xk
+q7/ewb89LEQTrGsPNaKr26mpPOzjiMcqwakg3wTBTwXbox6D0sQELNK8tOIFrudu
+R4D4W6a0VjJC4+IbmrI9mI5TZ2cIfaGpSJkx0+eaZTqdoZaMM6KLqmGJiAGi5mJB
+wqpN4q+k70D2ouCID1L9uRu6Gf9lX0jcrQYfiWVpjX4iWp5NnlP+AUxQH2WcMT7o
+KG8fI2HhmCuw7NRi9pd//1XYfKj92w==
+=5+/N
+-----END PGP SIGNATURE-----
 
-On architectures that trap on integer division by zero (or with
-CONFIG_UBSAN_DIV_ZERO), this causes a kernel oops.  On arm64 without UBSAN
-trapping, div evaluates to 0 and _is_valid_div() accepts it when table is
-NULL and CLK_DIVIDER_POWER_OF_TWO is unset, corrupting the divider.
-
-Returning -EINVAL from divider_get_val() when !rate (or !div) avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D2
+--RI1jMD9pcNfW7536--
