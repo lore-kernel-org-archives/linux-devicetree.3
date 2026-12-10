@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796869408;
-	b=KtfgaOdAUrgegFY8BcX6SjJU/XSt97DnsXN9t6pDPHlGC1BEFUM+6SFrx3w2skF07z56
-	 wJdFtRvwTbrFmdorl9LEUbOH0ZtKoK1eWJes5Xbk4NwS/Obq/rMqkB9yV7fG+GF6O1qRL
-	 jC4U63CZmrp6nZmWrJo+ibCEZ8IaCe1WwxlmZUdf7EX2f0LivWcMlZpVIE9VTqFvqvxFA
-	 TQg53yL3I3QwcxtoFzkAXFLW1c4JU/z+fyFJky/jy+iStME+lv6jdyB+dnff6ul5shWom
-	 Vih2/yCC4kN4x/qF0pKhk49MhkUo8hMyh/LtYi2dbHiPol61M77zCS8JtRuMGo8qxdw==
+	t=1796869410;
+	b=GRT+3U3kLDnFrF6RRsh6yo/mUrZU+46auM7BBd2h/PUiRxTLnJJmOUm2rI4ht0PNODhq
+	 T/E8fFg22iG+RKUACT61JWtyvNfMa9HCgosgmwhz4AqqAnKVF4sUimHFebpX0P2TK8eXa
+	 7fEiW/DpFzmIc62uErwgLS8EYl0gTetJmv5xqfd3vavay74rdBjOz+xx8GwObEet+8LMn
+	 2MC2vrH//wTYJzhZSWpiYHSCOgHUkujQrF8ju/94AWLTIEqbxlaGIfx3GObZoT4cmR6/r
+	 3XjXrgjZW9NDLg1a7kZ/t/1oj1frSAvn3Am/vH7ydOz0BgB1DbKDmBHDCnzT73b4N7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869408;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DEYcp8Y34iXIMR6SFYGfqV2asCEm1W81Boy5SIJuzvo=;
-	b=QEgdANMLu5yrzfKGPmfRlkUOKSwS+MeK9xSTLRBbSrl56krmkD9ZuTKK4lj2TcigfUYP
-	 5CxqfVPIcp6u9zi28/SqLYF2gOXoe25mJZf6Rdja956C2IkHAbFWKnqJfUA6kxNjGGUVw
-	 KLhmRhrd0zwy7Q6AEFFBegodObe3XrVWLIgTCDPg8FCTaABalI8VkoQrxplV3aoUc1Pbj
-	 9dcnbLYBuvjHn1Ubr7F0P5NQA3SbnWS3WkWxRQ7sbpohn9klUiQJSShRxNcnAlFmhX3KF
-	 PeHQvaHO7b7R80YwG7QX8xv92bj/j6yJ1Fxyv06/Xhe6sD6j/pvQfQ3hoE4oBefrnvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869410;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	b=yR4urTdKYBmL7cVC5/zw0AZd5e9ghTmsSfe0GPWXYzr6uaaxNJUBwTtHeyW7E5IQfkhn
+	 4dLq2FtZ4mfGMpU7EacyyCGNL6aTJpOGOdk/oVMtBuAL6X0iETb112NgRoOll2JlXDA0n
+	 krXEM1EIYGI0a0LVpRDZkyaOd1519lYJtB4/+NcdRYiYKDvpeL7bgaysWGph42ZxlS7lH
+	 hH+3rSOWHMHJcvTLedT/n7bBnF2T8yB5Yju+R1mhG0VlnHc95gITGKV6RsT5qOZdX3Gbv
+	 Z8YVK/lFJu4i4fsR9i2dHNJq+YkSQrwE/bD3rMjXyHuDqLgeOznWX1/Jf76SI7RTGZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0iccFj7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BWkT/Bx8";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F332606A31A;
-	Thu, 10 Dec 2026 02:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC98606A32D;
+	Thu, 10 Dec 2026 02:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0iccFj7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWkT/Bx8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796869407;
-	b=Cu044f9Y8PkLGTBGRb+3y04oaSMJWN4sc1OK4zm+BAcDQm2AfKgq+HSEbD7fgwRXhFWu
-	 L3W1YNk3hshQ3qqWE5Z5BPjfaIAVURENSqyxFINh/uYyzbIuc0v23hv/mMRwotkdSBfd2
-	 WOUOqQ/36ez9GAb37GvFPjOjKx+mvZklP+I8mFdicHwuRVbvUQ2hiCZ+mFiIV0oAjxr1F
-	 lzoAc6khWMkcNazkc5RwSm3oxYRZy/ThpcJFycvpfgXUGpyYkLlTKq2QYbMvagK5/19ng
-	 Nk/+NTaiY/8U1ocKhKonPOsrOP15HYJOPcN67v7GaFnVGcavwEjrvH7vNtKP0tYMUCQ==
+	t=1796869409;
+	b=HB0ZURLlYoGK3kUMpqmkjkFtUe2dnWDseOWK54LJhjmgtDkJaZVSA7jj89WRImqiVh/y
+	 4fiphFgzqg1NcPjDRd+GdxB3bAx8FdbfTgeI+yPJArskRSOB+4hIEBj1SeHRKdhBbD9Ih
+	 lyYrdL9U2TYrv6a3BUF4if9JZPs5D9e1b781znLndfIMRUZabv/42TLv0b03tL9/XdEt9
+	 eDqCScDXF+zOdHSKMoF14o9rvRs6Qqpjb/wG4ii403Jojd8Fui0nl9+l/F4IwEXkMgXCP
+	 LjutH+7LjsZZcUWighWsPkutS3qOc3AuO9J78PsJ7N494r9KmFPvi7GEnyWPuz4o49Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796869407;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DEYcp8Y34iXIMR6SFYGfqV2asCEm1W81Boy5SIJuzvo=;
-	b=laCj7TlV6ecW4wsRluxbzcVY34qL7i+DCBU82RyCuUOi6jt0ev9icTr9J3pn8vdTuo6W
-	 rpQSCdRX/1LYJdH/6pTSnjHKiyFC/cnyqmwun0RRUQPAceXmKHI3oC3jCnvxGYkdQ8+3H
-	 tybxULN6NLM6/OJa498P/lJbOSIpVpoHru+OOaOfxzEn9tKjypO04U++nKI/NkTC04nZk
-	 Gzg27H5hqXlbMTIR/1qvwJhP43I9ymdlWb4k0Ane9+79rZqyoXjg9SHgGni6ecIdMtak9
-	 N9WOgIO3wNY/7ADFtvfXzsZdLsCSe1XCJdPpX8zZ+EU1VRBcC/+ZurMSLQdd8Tyyopg==
+	c=relaxed/relaxed; t=1796869409;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	b=QBl/j4dlyxQJJlSm2zqtZ7UNJfAiP+Aqc29tDpuzG9HQmmdHxQUOSIYfhLCc+eJj8m0n
+	 /UAkMHURNKhrlJNUUx7LNQapzIs5O78lZgTJQzEW/aMDARY87cUX1AunftH4OtoiZjb+q
+	 HN9Nwjspgjy8oq/qJ6ne8n7QbCIMc2rDV2J8mnNQoKTEHjfUezNPlXEoc1IfNDpmGiIgR
+	 YyiRPFlV+3ITWdZfO5dBJ35sQ7C2DCJtfwEQ1Bn0bTSdWVA6qe676SuWCrGZzQ6DqlSvk
+	 /HOGTtohviTKF1fv6Wqp6hR2R6vvPw8Ngp6y3S0gz2uq5V2i0gHPNj5Ti5eNXTKd9Dg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51B2A1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 850311F00A07;
 	Thu, 10 Dec 2026 02:23:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869407;
-	bh=DEYcp8Y34iXIMR6SFYGfqV2asCEm1W81Boy5SIJuzvo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=b0iccFj7dolKimeIkU8cXE9emer0jGND63TWBI2cMQY4Apgjy8Yq0pXpL3IABW6IL
-	 Ti/9Fnxie7/2s3H9AsNb4OdC+tK+AlbdKkvm+KzqBQ4KyVY96Sm2NBIQ18Zf0X19Ir
-	 Ol/4q/D3i+5KKDzyDcgP3G5p8cBeY2ppAwMd71P+cDEkDsBIqoTMc45Y0evhvkeavm
-	 wbzr/hT94SuczIPO1umU3qzpar3yXBIlUDEf7dM+5pauGfm92lcJWfhXkVBb6L6rBp
-	 ZjSdvPvDngn//bgt9Zrwg4lm00BlqfTbhFVubLUKMO27s5N7RGILZt/GSEtGqOJv0F
-	 TlckL9hnSoxUg==
+	s=k20260515; t=1796869409;
+	bh=uBasQJXxrkCZMEY1B5DO1MIloJFy1EtqxZpQvcVn0ik=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BWkT/Bx8usFUIYvzk4nbWs8Dh9/8GobzNeKhZg/MZr174CciC2EAfDUgLbE+H02Zv
+	 ULuyBt9JYkzcLAw1kZTof9j6RLhQa0HMgKXJip9zWeG55nJip/adVWw8eRbn7H9voI
+	 sG26IQdTE5JEb0Aqf0fhlu/pgFyhmGjZ8m7wgRx2DhNNEeyUTmkpjeRsaAuF0YEbGA
+	 q0JT3P4YxIAwvp7/iWihLeWhnCo87/1kfn9oBk965Cqnmi9fNWdVxMAOp8J7wT2JWF
+	 SldpgTEN232IrqrdMUILdQC6iU+C6U8FckFmysRMZ8DBRSJJp/gu014HX6G058fW/h
+	 +2/Zhg24U6mFQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7EE251D15;
-	Thu, 10 Dec 2026 02:23:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1569351D1B;
+	Thu, 10 Dec 2026 02:23:27 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Subject: [PATCH 0/2] ASoC: Convert CS35L35 binding to DT schema and fix
- Class H OF parsing
-Date: Thu, 10 Dec 2026 03:23:24 +0100
-Message-Id: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
+Date: Thu, 10 Dec 2026 03:23:26 +0100
+Subject: [PATCH 2/2] ASoC: cs35l35: Fix classh-bst-overide node lookup and
+ duplicate read
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTtJ6aT+cBXDoi0jjoFCOmA0h
- Ltbdfkt3ttAOQsrNNUGmZ+iMqWC+lBBvPvUM0pXDNbYY23NBaOSG8jh248DBkmdpF7xZJzjSGd
- DgaC0c+abvH7fa/u3ruHBcfnOYN8/BFOtxnkAAAA=
-X-Change-ID: 20261209-cs35l35-yaml-bindings-7055ec3803b3
+Message-Id: <20261210-cs35l35-yaml-bindings-v1-2-cbfa4f687c12@proton.me>
+References: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
+In-Reply-To: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
 To: David Rhodes <david.rhodes@cirrus.com>, 
  Richard Fitzgerald <rf@opensource.cirrus.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -99,52 +96,61 @@ To: David Rhodes <david.rhodes@cirrus.com>,
 Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796869405; l=1538;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796869405; l=1496;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=FnFeNgNqFLjjJz5pwcThGUNIgBY7c7kmTK7mckZQw5w=;
- b=5fXtRDZ84wszoRX4GxR6rjglzpvw/1YKXni/BrVMeLZDif15gu/c5agAowglQGnC4ZlLvgRoL
- ByR4huNNaD/B7DFsfQE5iZ8ee4XAewT3EOcc1JLDxdEC1Z4PdQGNqVr
+ bh=f3LxowWdNHxqVIQXUpIefA+c+rVxsRKMOxaWDH2nrAg=;
+ b=hkKp7eS8VsvydxpmYNGF3Pzdm0vjiZlb+HugSlYkN0VBoIZO/POrkczYaxTqqX7Je0oFehEN7
+ Z46yVBvXE02DCwybg/H2VKnUqTt719tuzCpQifTfVXAMQTFZjZld/H4
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
  auth_id=1792
 X-Original-From: Devon Openheim <devopenm@proton.me>
 Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-This series converts the Cirrus Logic CS35L35 devicetree binding
-from txt to DT schema, and fixes two OF-parsing bugs in the driver
-found while converting:
+From: Devon Openheim <devopenm@proton.me>
 
-1. The new cirrus,cs35l35.yaml binding documents all properties
-   read by cs35l35.c, with ranges derived from the register masks
-   in cs35l35.h. It fixes the cirrus,bst-pdn-fet-on typo from the
-   old txt binding (the driver reads cirrus,boost-pdn-fet-on),
-   the cirrus,classh-headroom-millivolt example typo (the driver
-   reads cirrus,classh-headroom), and the 3-byte cirrus,imon
-   example (the driver reads 4 bytes). It also adds
-   #sound-dai-cells.
+cs35l35_handle_of_data() reads cirrus,classh-bst-overide from
+the parent device node (np) instead of the
+cirrus,classh-internal-algo child node (classh) where the
+binding documents it and where all other Class H properties
+are read from. As a result the property is never found in
+normal device trees. Read it from classh instead.
 
-2. cs35l35_handle_of_data() read cirrus,classh-bst-overide from
-   the parent node instead of the cirrus,classh-internal-algo
-   child node, and read cirrus,classh-bst-max-limit twice.
-   Fix the node lookup and remove the duplicate read.
+Also remove the duplicate back-to-back read of
+cirrus,classh-bst-max-limit, which read and assigned the
+same property twice in a row.
 
+Fixes: 6387f866a2cc ("ASoC: Add support for Cirrus Logic CS35L35 Amplifier")
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Devon Openheim (2):
-      ASoC: dt-bindings: cirrus,cs35l35: Convert to dtschema
-      ASoC: cs35l35: Fix classh-bst-overide node lookup and duplicate read
+ sound/soc/codecs/cs35l35.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
- .../devicetree/bindings/sound/cirrus,cs35l35.yaml  | 320 +++++++++++++++++++++
- .../devicetree/bindings/sound/cs35l35.txt          | 181 ------------
- sound/soc/codecs/cs35l35.c                         |  10 +-
- 3 files changed, 321 insertions(+), 190 deletions(-)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261209-cs35l35-yaml-bindings-7055ec3803b3
+diff --git a/sound/soc/codecs/cs35l35.c b/sound/soc/codecs/cs35l35.c
+index 33b6bca40..00e15437b 100644
+--- a/sound/soc/codecs/cs35l35.c
++++ b/sound/soc/codecs/cs35l35.c
+@@ -1318,15 +1318,7 @@ static int cs35l35_handle_of_data(struct i2c_client *i2c_client,
+ 
+ 	if (classh_config->classh_algo_enable) {
+ 		classh_config->classh_bst_override =
+-			of_property_read_bool(np, "cirrus,classh-bst-overide");
+-
+-		ret = of_property_read_u32(classh,
+-					   "cirrus,classh-bst-max-limit",
+-					   &val32);
+-		if (ret >= 0) {
+-			val32 |= CS35L35_VALID_PDATA;
+-			classh_config->classh_bst_max_limit = val32;
+-		}
++			of_property_read_bool(classh, "cirrus,classh-bst-overide");
+ 
+ 		ret = of_property_read_u32(classh,
+ 					   "cirrus,classh-bst-max-limit",
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+-- 
+2.56.1
 
 
