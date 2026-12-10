@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914727;
-	b=xvbdyF5KQqrKxZvS717JLnPkntt5z6uk1q0pENlupXTclObnP4w51w9NCTdwyXmbKTmd
-	 i8A61wQhJUuxdlx/74j2pmbmPMOAtQgsLQVFnS6PnOs82eZczijp5mgdiJi3WvBd/3pxh
-	 isYFCHaNLbmdCG0pl5m/aIh3myLoFLyJPdhjDrJv616CZiEWcrUvC+XBlpgLsSK1r6W9p
-	 B1SLgvnCPQFtEcRm0Ov1xzS4XimHZPhencLB6h5bMQMOIPGlyaI5cSBE003YRn5hicECn
-	 ZAK6r8AbiUfyDWUu7rQubJS5bX5tt0P+kb8kfkbXglLBIvLDjHS35ZJtnRxldvxA9BA==
+	t=1796914729;
+	b=vnC9cBOT4paVOqTdKF3XJh8AXcaymgeDhnOPNMwBSPyBibqzGS9ogOSygKTwOyIzqn6d
+	 XwX4N4PDEnsMbCcVlcgYRxoZpPt1Ad2CyWDfFngAlkYUQJbEVhJ65TMM66LZAJTpYkbhk
+	 RlhKvydpkZF1acGudmzldcagEVlILNK0qk4aN7xVtcxUcdnQIjPuPskUILrSiDI63G+AL
+	 uUu0ZfEr3prHor28XPgQf+R05pGcwMI6JWeGuqM9XPYgk3EVYJgebt8k3zRQxOLdBcHBe
+	 0sgAwFLErTWMhljogAc10pps6wwpMguMZDE0xB0m8atGHPXjAsbjGybiyIMOmZMlTyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914727;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=IaM6TFuwdxK0LpnaoH6Xbm0Ip4cDvbpWZvQbjJpYdk0=;
-	b=wOgaDY0C3MhnNoUyaxPRDDSWY9SEdNKwuemg1raOJqz015xmBFKL8kAzzeIaXPDo5P45
-	 p0e/UnCetE1he+abpJDdD16cWV0gmOLVvVOOL7mXie0/LR5u4iqzlnHC0lUIKq+un4/HO
-	 bm2av7yi2uj+t2Jes13OJR8gzLiFPMe7pRb6JXtm9bB+U/H0AWxcNEqAUw3p7EtkSR+Me
-	 9Ocrln8Zgk9DuKIIBrBvqAilGQDLCAq8NITARLKZYP+3vYLDaN80sN7XGYYC5RCbHgeA6
-	 UFchr2Qyn0H1vny3EvHxMgFKcBmVg7tKFrAqNvVeCXxCCVNyyZzyNK2LzcYhhG0EQNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=m2npIKI9dH8JvKqvycEOO4s1fZbb7xCgM7G6hn6Bdeg=;
+	b=du9gcPy6XScDJRumRMprEs53/MkLQHROnuwRY0v/hC6YKUkp2dIKLX/Y1JnZuCiv2T2o
+	 fffH1daqyTLWkGEOO/ileTRPlT07LRuefupoCmxIlX3D/5vjyBTrBThkM8niWV/3vYmxj
+	 fK1senT1s8Zio+wslUZM6IUsImtbyYk9lxm5nNRFlsVEMrz8Mxxevu+dTMvHOWWAYMObj
+	 fuvWkairAru0Asr2s67NsJJz1w+Z2eCoWi0bFrV4dQgZtZgqzILzId+keO6gfgv2s+IYT
+	 PTfQxaTscqDkvjBKrzPjDEbpvc8vIfUVFihgv7CoptYL7m3jBubiTrLVQ67Xoy0arcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wLATJBhO;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W08ZLFOg;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C0B606A689
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C0B606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEB5606A338
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FEB5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wLATJBhO
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C32D8C026E3;
-	Thu, 10 Dec 2026 14:58:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3B1C7604ED;
-	Thu, 10 Dec 2026 14:58:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BCBF711ED0BE5;
-	Thu, 10 Dec 2026 15:58:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914721; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IaM6TFuwdxK0LpnaoH6Xbm0Ip4cDvbpWZvQbjJpYdk0=;
-	b=wLATJBhOz7/gD8CY6C2FfsHfhmt7rljbuN+5W2PjFVvNJgktBF0ckLLHbhPqXoTrNRov7u
-	O22sJFoAHT9r7zQsztlqot6QD/3YlO16hhkTBGnNoikNc+/qezJyHb5hPAJTVnxcfXctYD
-	Bqs/5k+uNzHecwMk1ZE1xkZuc3eNI95HNH1opyEiNd2uTI9pp84SAsun58kFWNah1Sgm3U
-	ZEkTQbyVjWL5ANxD7dkg4XEPbLOuD/mdNdQQQKupo+7IbLvdtY5tdqgDGlVNi3MW40z9HL
-	kwZhqbjac7Unmccn4r1+R+Kjcm+9Fu7oel7nI9Xi/AQBjte4zwWqNjfFeP3Mew==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:16 +0100
-Subject: [PATCH v3 08/21] phy: cadence-torrent: drop diag_tx_drv from DP
- voltage coeff
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W08ZLFOg
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1289636f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796914727; x=1797519527; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=m2npIKI9dH8JvKqvycEOO4s1fZbb7xCgM7G6hn6Bdeg=;
+        b=W08ZLFOg1vqU7aHq/41utTB6O97GRFeXwpJ/nKcM5+BZ9D3pp+L1yJLZ4EwNTr7Xtz
+         TzNMI+orU7EdnFYDc5Q9hY6Q7zYyZL1HAHQbOnQpv9JoNqsFPkdF05kExQexhXPy3/Yw
+         HDBmRt0+LUCOxOdydNPelLn0g3f3F0hYIYY39pQpEqV6XXnjZi1ygQQd1IcT8KDPjm3O
+         sBrUDHY+lRzCFw/BAemc4dRbqPXl+JyOVHsZaPUT4slrZ5eVuft3NCKBzRIGaDQRj74y
+         3a7xDt35+FEIjoCzfsvsKnvvGL+5PAm0vV2jT6eCM1/F+Pc9R9uLf/x/qBFW6GkpWpjN
+         Lfww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914727; x=1797519527;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m2npIKI9dH8JvKqvycEOO4s1fZbb7xCgM7G6hn6Bdeg=;
+        b=1jCVqrhfAsvqoUuW49ZusWFgJgGGCF0OQR7N82Z44oi044CGu0ETvDoPbAMKIFQMVb
+         EvM0Sgqnd2ZU98okpCDa/ce+V/QtaSV5fa7ew0SjHEEV/uGT65jP6qjVA9W8wTLBx6Br
+         HIxhQhlTB0aT2vmdVo2BX13e5nwfwHfqEUztmW/CtihGn2cu8QngqUe3SAhfBOdhARqy
+         v10A3E6yCzZveqV/6YGkQZsG8G8At5N58C81QeL2v5Kuu+e48eotT+vSweWCmBkfnDW6
+         JRRI++lH79/Eormskey91yfDVze+kyZnf+prA7DFGSWbLV+FxLu3ldPzs6/jdNcjnZtY
+         DfnQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBi3mfF67XsuF16I3pqxfES2Hh8uJzNZuoBvmfLT8JBOTnByHJ80+3DnvUe4YQUynIRH/lvDkve4bM@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+CDA5svWYUS1+x1oebHqQazB2VhwtjQDsstaTWNp8oRSMdxRz
+	CIrbfaj5PpGU67qEiYi4+ee0Z8zmNL1Yo32Hz2ErE6kxvaFITbIYjbjr7PhJAkQu1GQ=
+X-Gm-Gg: AZFdTZftd7xILt2N8KJLhzrjptWv4fdxeqnT4FSgPOuvA1vR/qrBdSlODNoUH2ZkrBz
+	Otj7pE+nAZMaxM4eyiYX+xJo/eppxJgJ0P+LSCQvwikA3YxiX9J+SBWe27z5pzAsgYHgnU4KUpX
+	oTj2ucvi10NW0HiSoPS/nnMpHhPHV+P4eYJzJCo4nHvk+OfrhtWGz9HUyJDFjV5WoXSogoBtiwM
+	ykLDsdbkqqYScoWoR/jh9XvkkbW+Bf2O/UV4u48ZFEScHbaXPdOW3IzJkDfiG71HIbATl3rykLT
+	eKzoCdKjzdm6P+3UT10713ouWQZf8ugpwunhlBUle9yvjCVKcdoD/KnPU6rwHV/XXH3yLL4H77O
+	Qmn/Y1I9uqXvRAwodvb4zy1oCnsgyzbCsqC4jNY0jvOFUetH5m1ak5kiEdnV9KGVm36KNFrILvQ
+	03DAV8m9hvDEO667Ro3uupP8hno/ltU1RxOVVaJvfXwKwPA9QS+8w6GHBLmDP8EhBVqXSaNlsA3
+	KrBnAWRAreVCYUleDtClfW16Kozn6OtCeD+ut4+IZP33TNGnJdQFS76SVWMjxWQInb2LhMoKSBv
+	x4UataXKQxII1w0KuyjjsC2UkTbGeH5jjssf5XCeCiyWg8nzQVks13P+bBfIr7DghcnVu2v1uHy
+	pG7P/1Ue/UP+Ro6/dIOytdTRXwTXbBX7dpNB/
+X-Received: by 2002:a5d:5f51:0:b0:4aa:d196:f329 with SMTP id ffacd0b85a97d-4e04bf2c0b1mr11477011f8f.27.1796914726921;
+        Thu, 10 Dec 2026 06:58:46 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa84fsm13578901f8f.45.2026.12.10.06.58.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:58:46 -0800 (PST)
+From: Carlo Caione <ccaione@baylibre.com>
+Subject: [PATCH v2 0/3] Describe the Amlogic S7 clock controllers
+Date: Thu, 10 Dec 2026 15:58:36 +0100
+Message-Id: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,154 +94,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-8-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/22Py07DMBREfyXyGiO/81jxH6gLX/uaGpqm2E5EV
+ eXfcRIkFrAcaWbOzINkTBEzGZoHSbjEHKdrFeKpIe5sr29Io6+aCCYMZ6Kj8y2XhHakuaXu8kF
+ 9oUGD0Mpo7NGRGrwlDPFrL309HTrP8I6ubE0/joSfc6WVw/YLq+wDZf6gZAA0QUqjhR8WsRWBz
+ UjdNI6xDI3qPXTWi461lvXOaqmdMGit46B8QC6h89AHso06x1ymdN+PL3zfsIO5kP99XDhltNd
+ BGW9a34F6AXu/REj4XPHktK7rN+f3eCNMAQAA
+X-Change-ID: 20261028-upstream-s7-clk-dt-f5b25465e9ec
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Carlo Caione <ccaione@baylibre.com>
+X-Mailer: b4 0.16.0
 
-Every valid voltage swing and pre-emphasis combination uses 0x0003 for
-DRV_DIAG_TX_DRV. Remove the redundant diag_tx_drv member from the
-DisplayPort voltage coefficient table and write that value directly
-when configuring the transmitter.
+The S7 clocks come from the firmware, over SCMI, and from the PLL and
+peripherals clock controllers. Add the SCMI node and the two clock
+controllers to the S7 device tree.
 
-Rename the coefficient structure and table to tp_dp_vltg_coeff and
-tp_dp_vltg_coeff_table to match the driver's naming scheme.
+This series depends on the S7 clock controllers series [1], which adds
+the bindings and clock IDs used here. Jerome applied it to clk-amlogic.
 
-No functional change intended.
+[1] https://lore.kernel.org/all/20261120-upstream-s7-clk-v2-0-856cece3b9f2@baylibre.com/
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 65 ++++++++++++-------------------
- 1 file changed, 25 insertions(+), 40 deletions(-)
+Changes in v2:
+- Prefix all the SCMI clock IDs with CLKID_SCMI_, so that they can't
+  clash with the clock controller IDs of the same name (e.g. PWM_G to
+  PWM_J are peripherals clock IDs on other Amlogic SoCs). The values
+  don't change, and neither does the DTB.
+- Link to v1: https://patch.msgid.link/20261123-upstream-s7-clk-dt-v1-0-95f46d67d8b4@baylibre.com
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 367e6d82d3ca..383d834e70ea 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -445,9 +445,7 @@ static const struct cdns_torrent_vals *cdns_torrent_get_tbl_vals(const struct cd
-  * coefficients, for particular voltage swing and pre-emphasis level. Values
-  * are shared across all physical lanes.
-  */
--struct coefficients {
--	/* Value of DRV_DIAG_TX_DRV register to use */
--	u16 diag_tx_drv;
-+struct tp_dp_vltg_coeff {
- 	/* Value of TX_TXCC_MGNFS_MULT_000 register to use */
- 	u16 mgnfs_mult;
- 	/* Value of TX_TXCC_CPOST_MULT_00 register to use */
-@@ -458,49 +456,37 @@ struct coefficients {
-  * Array consists of values of voltage-related registers for sd0801 PHY. A value
-  * of 0xFFFF is a placeholder for invalid combination, and will never be used.
-  */
--static const struct coefficients vltg_coeff[4][4] = {
-+static const struct tp_dp_vltg_coeff tp_dp_vltg_coeff_table[4][4] = {
- 	/* voltage swing 0, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x002A,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
--		 .cpost_mult = 0x0014},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0012,
--		 .cpost_mult = 0x0020},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x002A}
-+	{
-+		{ .mgnfs_mult = 0x002A, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0014 },
-+		{ .mgnfs_mult = 0x0012, .cpost_mult = 0x0020 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x002A },
- 	},
- 
- 	/* voltage swing 1, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
--		 .cpost_mult = 0x0012},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x001F},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0012 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x001F },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	},
- 
- 	/* voltage swing 2, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x0013},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0013 },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	},
- 
- 	/* voltage swing 3, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	}
- };
- 
-@@ -1448,11 +1434,10 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
- 		tp_reg_set_bits(reg_base, TX_DIAG_ACYA, TX_DIAG_ACYA_HBDC_MASK);
- 
- 		tp_reg_write(reg_base, TX_TXCC_CTRL, 0x08A4);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].diag_tx_drv;
--		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, val);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
-+		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, 0x0003);
-+		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
- 		tp_reg_write(reg_base, TX_TXCC_MGNFS_MULT_000, val);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
-+		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
- 		tp_reg_write(reg_base, TX_TXCC_CPOST_MULT_00, val);
- 
- 		/*
+---
+Carlo Caione (3):
+      arm64: dts: amlogic: s7: add the SCMI firmware node
+      arm64: dts: amlogic: s7: add the PLL clock controller
+      arm64: dts: amlogic: s7: add the peripherals clock controller
 
--- 
-2.56.1
+ arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 ++++++++
+ arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 80 +++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+---
+base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+change-id: 20261028-upstream-s7-clk-dt-f5b25465e9ec
+prerequisite-change-id: 20261026-upstream-s7-clk-3fbe6f33652d:v2
+prerequisite-patch-id: 9ce04eba818962dbb245b10f1709937eb8054600
+prerequisite-patch-id: a02fe1ec065748194293c458aae0bd6f6e7f152d
+prerequisite-patch-id: c04475f82637c268ace81e969b67c159a1b0ff4a
+prerequisite-patch-id: 8b60ed5e40d0bda09cc368292cdd7cffc621fd8d
+prerequisite-patch-id: 7e4acbe8258ab4bf7b5bfcaa0c7b764b011d8105
+prerequisite-patch-id: b9efe5d77d21ce83acca108e1050c5ae1dfe9701
+
+Best regards,
+--  
+Carlo Caione <ccaione@baylibre.com>
 
