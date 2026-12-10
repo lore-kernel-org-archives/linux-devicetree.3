@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912387;
-	b=4COPIbBXzaHg0KHZuf+3kx4ndp2TFMSysq1IUhtppp5qR9DCtyGCVmU0URo1q8Rq3+Ye
-	 RHVw5Iz6okscjYY8Ruf1+19WgFyVKi9zrX+OAUNkAx84/Ze4OCFzh3KYgHbYI1wtHDyhU
-	 b1JXmp/4pmgdnXU1NU9NTQ2M/J6ZcRLHDSldcuYKkCnwMTeL8fxg2MQOENXiIpIXfvkyB
-	 G3rA1OooBHLHXY/oKaTO+GZf/5yliz1Qvjjc/IrBYq3VhOTwQn+XeK2dWgaiGIQk8Myx0
-	 +PiUmvI+CQvE6Dtv3LWtL1EyZr5NssI9rcHIPdwfFBIZpJEDiorW68aw4w53zhW6KRA==
+	t=1796912423;
+	b=EBBM2xa6kiaGHhN99FcRPiQS2MOWULESCH8JdpNYIMJdENwb9E4jNINgjZ+8hq2+BxLB
+	 n6d5cyZri4GtGzViptKNMj0r2AGCx8+auLgYjpBWA0Zc2YXGoH65vuKjeHBnfYYksJrz3
+	 7vLxixEfsuEC5cCZB38x4OHqd8FH/W6ZwQudOYV5dTI5pMIzmWwyM2mdUtPQB/aOHvJg6
+	 5OhEgYdSF9zAqj8+MGxiv/1WzyaBBZ44yYZXIt9rLVEXzL8F4GgGXp9C76B0kWF7sZkFk
+	 gqJDomIEA2wm5TnlbLvRrxPgodv6AUpGJvVE8pGPwHX5j5c608w3rH0SzRP9R+auCCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912387;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ert5VEVi/RuDWT0+DA+bm7GGl7xn3XOrkl1H0gAERmM=;
-	b=uXBLDG2pz56OIhUnt5hp4qoZUMb5dPHfCWpyNT3tPJnOyRrlxtxssSGlzmDvhZ193t40
-	 pWxwrdf2pL/TbXrm8P8x2316D964+OTxj9RoJewwboENuIgvY4RrIPHY1v2PJaZZgrVMx
-	 au5c0laWdrMSmGYxBx0AG7IpDIKIP3WhN6cuXdSA3U2id+FQHF1cxypUhKklqxon25ViH
-	 5VQdAgIVf6Fc1d+mV8ADFbFLcdlvMGGz0Vtqwn/zczwUD9BSurywMA8ZqtE8KByZdwPJD
-	 DOWN/pwN8cs4myHBIMdc+6AHZ89D19Io88AZL194fu9af2FIVE5lh2pDzrDcAsw/yJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912423;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=OXIUOCtIahwPejQ7Vp9FVR0Uk8wAT3Qs7w1JWikUEDM=;
+	b=nCEkxzD/XwxzyZ86PxLUgPXIuD/OpYhRyrdKlH+5WObv6d3whif1rUUmh5cB7yVKTSqQ
+	 dyKrfioU1tlm0sgEJvunkK/r9yI6LGc6yVMYiPF/ulmB9DccsIUmn+iZKVtqDbSeB4Xzw
+	 iUjh8fx08IPGfpfBf/YQDeKSzwFxZxlcu1iisaCDzgWeKT4E5bFXHGPQV5h/PI8azv6yq
+	 2Kr6ZhP5Um6naZ+i3J2Ahrlmx4bnu0Ql9V9Si8A3uKLEw34exC001R9NrBOLlW3E+5ihv
+	 nLZH7d8CCjwu6eK1wb2ZVXF5gUv7WlKkMA2/8o5vTKT+2EZGDEIGjBY9yNORtZOHz4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fX9Arqjd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Czf4/efA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A05606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90858606A32D;
+	Thu, 10 Dec 2026 14:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fX9Arqjd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D0911F0092B;
-	Thu, 10 Dec 2026 14:19:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Czf4/efA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1390F1F00A07;
+	Thu, 10 Dec 2026 14:20:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912387;
-	bh=ert5VEVi/RuDWT0+DA+bm7GGl7xn3XOrkl1H0gAERmM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fX9Arqjd9fx2tRiEbDAiHbGfmB+4rahN/wdcml+5rdr12yEUto+WOwDhPvEIcYVgj
-	 zkdpJrpmuul7chdduohWDBQp1OcXVfaJugqWdh/N3iVuvk0Wi+eLc3QLnUV3dHNgGb
-	 QHcE6ddAkgo/+BuozNxd7RYXfhKKopZ7ogcYNx09moxiPu0kK7TEiSnwzxhy/MCvkM
-	 A67DAo0T4/IpGkUA5XiNz3OCRgYSaX9hU3tVs/tIQxBU/vDnfmGdfWYlobDzBWFPFA
-	 Lvv1IqKnp8KxR4NxHzCgR6FyTlO2pUg4fD9TjHjpIjx8WDOwAfeaJO6LI7dhxvUFqL
-	 GL+9JHkMaXZ0A==
-Message-ID: <sashiko-outbox-261257@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] spi: dt-bindings: cdns,qspi-nor: Update
- minItems/maxItems of resets for Cadence OSPI controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Amit Kumar Mahapatra" <amit.kumar-mahapatra@amd.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210140802.2406921-1-amit.kumar-mahapatra@amd.com>
-References: <20261210140802.2406921-1-amit.kumar-mahapatra@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796912423;
+	bh=OXIUOCtIahwPejQ7Vp9FVR0Uk8wAT3Qs7w1JWikUEDM=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=Czf4/efABiIN9DAhJWotJWg2d2u3GzX2jFKv1k+YzuWAMsLRaH4fylU2zyDGjkst6
+	 TV7P/gizcTOg4t9U/cPHV4jaIzeYEqb1jK2cD78zNLPbNfoUWW8spJD/sL90SWkn9c
+	 abPA3TjpfOQ4Hdtnhk3MNZDhfNwdgAELAKCrslc7IzTV2RMvhqI4FZvUqnoWECjBIp
+	 sFKQJmVMh/WdGSCRTsADXxmkJdHKY8um7vClUdDNEphO4qNUs3RXFsov+0lf9ckPDU
+	 DGVnrRzqB63Cv0BiKV/+sBGQWP2zI1HSgHEzA9iN8BAw55Yx4eZegbCH9vVmz3AwQg
+	 DInTodyGb9GPg==
+Date: Thu, 10 Dec 2026 08:20:22 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,40 +51,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:19:46 +0000
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Daniel Palmer <daniel@thingy.jp>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Romain Perier <romain.perier@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+In-Reply-To: <20261210085155.7-2-emfox@debian.org>
+References: <20261210085155.7-1-emfox@debian.org>
+ <20261210085155.7-2-emfox@debian.org>
+Message-Id: <179691238851.3053546.2139369289143895920.robh@kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: add the MStar M7642
+ watchdog
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: spi: missing Fixes trailer for commit 13f1033e0758
---
 
-commit b04cb1864ab9fc215064f710fdbeaac97e261bfe
-Author: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+On Thu, 10 Dec 2026 16:51:54 +0800, Emfox Zhou wrote:
+> The watchdog built into the MStar M7642 (MediaTek MT9652) TV SoC runs off
+> the 12 MHz crystal; the timeout is a 32-bit tick count split across two
+> 16-bit registers and the current count cannot be read back.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+>  .../bindings/watchdog/mstar,m7642-wdt.yaml    | 38 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 39 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/watchdog/mstar,m7642-wdt.yaml
+> 
 
-> spi: dt-bindings: cdns,qspi-nor: Update minItems/maxItems of resets for C=
-adence OSPI controller
->
-> The Cadence Octal SPI (OSPI) controller on AMD Versal SoCs has a single
-> reset, but the binding requires at least two "resets" and "reset-names"
-> entries for every compatible, so a Versal DT that describes its reset
-> fails dtbs_check.
->
-> Lower the top-level minItems of "resets" and "reset-names" to 1 so that
-> the top level covers all variants, then constrain each variant in its own
-> if:then: block, listing the compatibles explicitly instead of using an
-> else branch: Versal takes at most one reset, named "qspi", and all other
-> controllers keep their existing limits.
->
-> Acked-by: Mark Brown <broonie@kernel.org>
-> Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+My bot found errors running 'make dt_binding_check' on your patch:
 
-[Severity: Low]
-This fixes the dtbs_check regression introduced when the top-level resets
-and reset-names minItems were raised to 2.  Should this include:
+yamllint warnings/errors:
 
-  Fixes: 13f1033e0758 ("dt-bindings: qspi: cdns,qspi-nor: constrain minItem=
-s/maxItems of resets")
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/watchdog/mstar,m7642-wdt.example.dtb: watchdog@1f006000 (mstar,m7642-wdt): reg: [[0,520118272],[0,64]] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/watchdog/mstar,m7642-wdt.yaml
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140802.2406=
-921-1-amit.kumar-mahapatra@amd.com?part=3D1
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261210085155.7-2-emfox@debian.org
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
