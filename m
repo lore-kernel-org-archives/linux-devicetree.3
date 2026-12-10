@@ -1,71 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891901;
-	b=1Mm9woESdbRz6pQ4/DugumdzcmkpdM4J4WHkuAkkIxuIXJsSHCg21bmPX5EhgEmc9NFF
-	 tIJwFrLPEN5WI/xquk4LTLGyy7reOxKzxfY1QDohhTwT/5qDifiP5ZcbuDwy4W4Uok4ik
-	 EA7aAPDE21JUhdppp9eaEvaFcEEAo4utyEk5qzzz5FzlSh3Ki5ksvqeZiAe/b/bJhaTp4
-	 iJtwMwX9665+lggMdTJN6w8qtPqP1khAWhjKEDjAIlB7Hu2JooFF4VMJskCjCnH4LmsHE
-	 uTNZOLD3t8P9XOzdnuiNaHSjRKdTFxqbK+QF8jNef2+II7y2HkwvIIQof6Ta61ptoOg==
+	t=1796891934;
+	b=jfqN2ofIUFPkI98ynZRZOYtmmtl8p9PQvEqMBtiSCJsVilQNCUpspfBajTVRwVNxriGt
+	 A8qolR+CGCD09SEDAL+rRR8JQKKFpFLHbX91Nn5jK+MBOhMEHP4IOMd2P3DpySy4pFbFh
+	 tYSRxPLd0UMYux/YxJ2nBxu3HOMF1Ijdipp4AR1Fsn0iR7348CDsX88fRDLq7ws+m6gl7
+	 ZiwIEBVTXxsW8ahMALKCjMgRu3KMGeoRGwvKqKCpbMlC0aE1/vveYNJpgXi2UMhjeGqAI
+	 3NX6XC3HqouB/AgtMwolsoYDV8liLbo0tQY8v34dhM+8vzcNJXOBBmLMtxXK6/jeKsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891901;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=ZHXjmq89DYR2zfotOz4zrqpbUnj9C3CP4hGWQtB1Gf4=;
-	b=rugU8ApCNb3rBhTFTZSLFlRkMCzh6UJvjk46oZNzTVaocNvcppLidHDoW4gANfB41sEi
-	 KVqTQmFG1rqIDqCHryLKVy7yRxrRHDww3w7HEc4Zk1G37h6Iv1k2Q+JdAlwCXhNLJc9cF
-	 3m4K7lk2uZa8+0Lbz/hzzu7wAKNvDyr1/3gkpyuHRdeBpmlQKxPWG68Gm9eDp/5gVctqG
-	 AfqHl5hh0qUS3ARZvK8Hv1ldYlnP/7h6Iw5x+1S9eJioZuJbJ+P0XSKCOl4pNC2TIrmNt
-	 rkTe15/7h4evn1sVcq84LMFgAHBGLuOExXuvBJd19ZhltLbLcWf7zwzLg6JxJ9S0MMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891934;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=;
+	b=RcSdotEdqWk7nRhtlrRnsRTCMmvK0a+BDprjCBtgeXgz42LriIzDddP75O8yyrtxDQJT
+	 SAdVhIVwPVVG1A3BDkMA2aMxVoHtz5u6Or/ciBu7C0eH4tzIUmJLD9z0gypYS5yHzk5gF
+	 05DKlZWYT+qoLSxAURiqfbmzZ1+uyUuHMNz2Y87lBeFJJ837A9JKktreIafNtwg3VhQa0
+	 5mMLGcn8EuTl4nqhXPprEQ8TysXGPbdHf7/x8LlyoIW1oqat2aI6UKQOOEQmCCcNElrAT
+	 wyO1CosKfG0wNHbJlqlPUgQwpbxmfLlZ4YXC+LqnaXtUuWi8oMUMgF+/93sVJZqEmwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SE8+TvQi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7wfXIi9W;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB93606A327
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB93606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE66A606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE66A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SE8+TvQi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C01D5C08CB8;
-	Thu, 10 Dec 2026 08:38:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 56795604ED;
-	Thu, 10 Dec 2026 08:38:19 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AFA511ED0AC4;
-	Thu, 10 Dec 2026 09:38:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796891898; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ZHXjmq89DYR2zfotOz4zrqpbUnj9C3CP4hGWQtB1Gf4=;
-	b=SE8+TvQi1Tqmw+j9Dgq61W8Bn+TQq3b35vxCIITxUmOPTfD0mXMKNgddTmxjCEACMrYF1U
-	dxejQh4TQbTqDDaA3ujqqGk2NuMntaw+6dGrH4C7iNnU02M65msxrwLxl4ieveJLf/OtKI
-	ZAwpGYKWOa54JbVBICxjgYnIwKmSKY2vOlv9sqPBiSIOUKRZj/msudXuPBX3JOuzjED09y
-	CVlqzijm3NwRn+f7BGY5BWo//Rxnv/+3PGrK6qkTWhL4Fo11LN48DUeP/lGB2O4OtKGrv1
-	LA9YgVpThzTxZstdTP/eNHlfOgkcPm4R76doE7kHXSYuIw9nwhz6O0KxEKsVaA==
-From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jun Chang <jun.chang@metanoia-comm.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Randolph Sheng-Kai =?UTF-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: reset: add Metanoia MT2824
-Date: Thu, 10 Dec 2026 09:38:12 +0100
-Message-ID: <NBwKo2cxRFWWqWk2jeqYhA@bootlin.com>
-In-Reply-To: <20261209-hamstring-manlike-053fd78f18ec@spud>
-References:
- <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
- <20261209-uncut-elevator-f482e135e013@spud>
- <20261209-hamstring-manlike-053fd78f18ec@spud>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7wfXIi9W
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=; t=1796891933; x=1798101533; 
+	b=7wfXIi9WjVlBCyi1tU4KQVFGnsKcGuYLADbCcZ998znUO/u76vN7AK5ERw4npbPETYtBZtn77Br
+	c/8br+S20f2V4w+uBe64MeRt8Jde5gvQJtEI3Yh+57Y+mPOY8oBIllc0NDn5f/8u5mj7dvHnKyCdU
+	KmMxo9pAGM247LZb7/wvC/R1tEMQhH85qkC9v8lBIbmTn0sTCHPJ81iuTOgVhpk4SQ/xxjb/0CHLZ
+	6h681FVFhcbSPvN0K/xaYlelA2R5v9Mrom5FSB/+eOMFm4ZiVmV7CJIK0qhAmI1i/AMYHzuIGip0R
+	+03Og/5XRCfBq1tweUXgLCFTmdsCqz5vdWpg==;
+Date: Thu, 10 Dec 2026 09:38:46 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org
+Subject: Re: [PATCH v3 2/5] ARM: imx: enable STOP-ON mode in idle if wakeup
+ requirements permit
+Message-ID: <20261210093846.6227ff4e@kemnade.info>
+In-Reply-To: <sashiko-outbox-259703@kernel.org>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+	<20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
+	<sashiko-outbox-259703@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,98 +65,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wednesday, 9 December 2026 at 19:02:45 CET, Conor Dooley wrote:
-> On Wed, Dec 09, 2026 at 06:00:12PM +0000, Conor Dooley wrote:
-> > On Wed, Dec 09, 2026 at 04:28:50PM +0100, Beno=C3=AEt Monin wrote:
-> > > Document the reset block found in the Metanoia MT2824 SoC.
-> > >=20
-> > > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> > > Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
-> > > ---
-> > >  .../bindings/reset/metanoia,mt2824-reset.yaml      | 40 ++++++++++++=
-++++++++++
-> > >  1 file changed, 40 insertions(+)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/reset/metanoia,mt2824-=
-reset.yaml b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.=
-yaml
-> > > new file mode 100644
-> > > index 000000000000..a1cbc0829927
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.y=
-aml
-> > > @@ -0,0 +1,40 @@
-> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/reset/metanoia,mt2824-reset.yaml#
-> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > +
-> > > +title: Metanoia Reset Controller
-> > > +
-> > > +maintainers:
-> > > +  - Jun Chang <jun.chang@metanoia-comm.com>
-> > > +
-> > > +description: |
-> > > +  The Metanoia MT2824 reset controller provides two reset functions:
-> > > +  a system reset request, used to reboot the SoC, and the individual
-> > > +  reset lines of the on-chip controllers.
-> > > +
-> > > +properties:
-> > > +  compatible:
-> > > +    const: metanoia,mt2824-reset
-> > > +
-> > > +  reg:
-> > > +    maxItems: 1
-> > > +
-> > > +  "#reset-cells":
-> > > +    const: 1
-> > > +
-> > > +required:
-> > > +  - compatible
-> > > +  - reg
-> > > +  - "#reset-cells"
-> > > +
-> > > +additionalProperties: false
-> > > +
-> > > +examples:
-> > > +  - |
-> > > +    reset-controller@10000000 {
-> > > +        compatible =3D "metanoia,mt2824-reset";
-> > > +        reg =3D <0x10000000 0x20>;
-> >=20
-> > Suspect region size. Please provide a relatively clean soc dts where I
-> > can see this in use, that demonstrates that this should not actual be a
-> > syscon.
->=20
-> I found one myself, but it's not exactly conclusive.. I assume that
-> there isn't going to be $something-else at 0x1...24?
->=20
-Yes, there is nothing at 0x10000024. The range of the RST block is only 0x20
-bytes. The next block in the memory map starts at 0x10010000.
+On Wed, 09 Dec 2026 21:16:32 +0000
+sashiko-bot@kernel.org wrote:
 
-> >=20
-> > Thanks,
-> > Conor.
-> >=20
-> > > +        #reset-cells =3D <1>;
-> > > +    };
-> > >=20
->=20
->=20
->=20
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] ARM: imx: undisclosed CPUIDLE_FLAG_OFF and i.MX6SLL limit for
+>   STOP ON
+> - [Medium] ARM: imx: imx6sx_enter_wait() returns -EBUSY without WFI
+>   fallback
+> --
+> 
+> commit fbdefef46009e03369356dd0f8012adbee864487
+> Author: Andreas Kemnade <andreas@kemnade.info>
+> 
+> ARM: imx: enable STOP-ON mode in idle if wakeup requirements permit
+> 
+> This commit adds a STOP ON cpuidle state to imx6sx_cpuidle_driver for
+> i.MX6SLL that enters STOP_POWER_ON when no PLL-dependent peripheral
+> clocks are active, and falls back to shallower enabled states otherwise.
+> 
+> > diff --git a/arch/arm/mach-imx/cpuidle-imx6sx.c b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > index 83c5cbd3748e1..ce09452c2ca56 100644
+> > --- a/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > +++ b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > @@ -33,13 +33,38 @@ static int imx6sx_idle_finish(unsigned long val)
+> >  static __cpuidle int imx6sx_enter_wait(struct cpuidle_device *dev,
+> >  				       struct cpuidle_driver *drv, int index)
+> >  {
+> > -	imx6_set_lpm(WAIT_UNCLOCKED);
+> > +	int ret;
+> > +
+> > +	if (index == 3) {
+> > +		if (imx6sll_check_pll_are_used()) {
+> > +			for (index--; index >= 0; index--)
+> > +				if (!dev->states_usage[index].disable) {
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_enter();
+> > +
+> > +					ret = drv->states[index].enter(dev, drv, index);
+> > +
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_exit();
+> > +
+> > +					return ret;
+> > +			}
+> > +
+> > +			return -EBUSY;
+> > +		}  
+> 
+> [Severity: Medium]
+> Can returning -EBUSY here cause do_idle() to busy-spin at 100% CPU?
+> 
+> If states 0 through 2 are disabled via sysfs while state 3 is enabled and
+> a PLL-backed clock is active, the governor keeps selecting state 3.
+> cpuidle_enter_state() records the rejection without idling,
+> cpuidle_reflect() ignores negative returns, and do_idle() loops without WFI.
+> 
+> Falling back to drv->safe_state_index (state 0) instead of returning -EBUSY
+> would avoid the busy-wait.
+> 
+If state 0 is disabled, why should a fallback to that be ok? I think it is the
+intended behaviour to do some busy-waiting then.
 
-
-Best regards,
-=2D-=20
-Beno=C3=AEt Monin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+Regards,
+Andreas
