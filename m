@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889440;
-	b=q1c0YjMe6tujku4Z+qiwVlS3Mt61NwkF5Uml0/mr77bUDWj7wVYPYDWa2gTMi2SRIvtE
-	 oHZDF7EoIaI+NrlfK8zskoeDy5gJ7NiAoo9zCcVFIpSsSjkT2Pz8O5iuuu//oZdR9P2F2
-	 rJ2CG8xcxXBBda75rAq3jq02SWOXLep14FlN1kbKoMUJZhMYGjXGLG42lYWvqOpaQld4a
-	 xlWsu+AyVMU+TqqUFSt6vXI0sP8c+fLp8OVJUaWoBTHprIKo9zIgfB3oACFx3n+BL3DOv
-	 ihdc+t9fAMiXYIpjmkYYdoIvQn7JExgLL/4M6wxT1X2azVnZHW9eV31USl2IpEowljg==
+	t=1796889548;
+	b=lSG0/Pgk9HuhY1NAzXM1uV2k1JswWS68mzOCJbUjTiEHoCwWGVHIkeMo4jqlqzLJZWLS
+	 5cZQK1YEiCQ6jQFArI0H3bseexM9QyNpd6gVf5Q4Q3dddCesWPvm80Ck4AZW0sY0a7j+x
+	 1hTyGkTw2CgHXaSA7DKGsSJnqouxeyf8RbBZsIkOvDh4u5emcaaai7qseQkPtVqEK1xR2
+	 IiIitAtvV1Ur4Brg4rtV57vt3FK47bGQVZnjSFh66CWSuVn60WJZjgDgnSbY+9zDy0+wC
+	 Ty+SE8TldG7EtM9LNJue4eW8yu3div6ce2wysgCGiRzy0f7rAPadEZvE4cjAMUS9urA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889440;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MsA7OMGouK1cNG6dEvEBU0CnVOq1ldBrPdcSpdsbWdI=;
-	b=5nVidUJzHdPXJXU6n3BjF+uk6SngkbYSZgKLoId++V/O37EtxPN37390fE7J4u1gmzBl
-	 WSvJw6xwiKkzZz0hmeiffAuATj+CbrheAsXzss5ZGdcGLPXEfQLDuuqUBQ42G2TDHIIb3
-	 LfhczS3/FbZWnPU4Khz7zelP6n+kUsXegmPbKrkq22uVWXiuMi6r86FBEWKk5aA996CNd
-	 e2xJQ6rARkF+rD7mIPgeX6GpEqs+ilE+/3chT61Xt6hln9FfrY1vVQZuZFzqqQpousJOl
-	 VdC6BBlaUgSc0y7MroKvA7s83E2ytd2ctgz80AMh99Ots1VofQ/rzkmSxiGCL0g92kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889548;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=oMZdV1irxEWEazGHU6UVCRScY7wKexYt+UxFjAszL6g=;
+	b=MhBrH6gsDPfnpxe6lomXqyr7oEmm+OqX0VM2kMFEmr21eDD26jELOB1KpcGVQsP2ZHAd
+	 cGqpUETuTgRkk62mdiQqvgDh/FvFeB682T3cOnQj+jJg1yrD0eI09meRVc3QkUkclkpuY
+	 etTn+xkJWxgYo4TBpi/JaCvdng6T9FhrUwGoUQUhEg3kD+szIIO2xUS+3OMyrBZ1HysSN
+	 URCtnjnSp+dDeIwRSRkPR/nE7t4y1/N6Sn3qWoDNmIqvnHjObqUl+jMNt5C+uGygxnri+
+	 q/ABOGm9X3xa14LZnvnMzr7pxjgD0Ww7ttxUlMKG9ElEoX2qwnTVmdaxmCMEx4k8GNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn4783Qp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MlNRelWS;
+	arc=none smtp.remote-ip=220.197.31.117
+Received: from mail-m19731117.qiye.163.com (mail-m19731117.qiye.163.com [220.197.31.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C978606A31D;
-	Thu, 10 Dec 2026 07:57:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71438606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 07:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71438606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn4783Qp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31411F0092B;
-	Thu, 10 Dec 2026 07:57:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889439;
-	bh=MsA7OMGouK1cNG6dEvEBU0CnVOq1ldBrPdcSpdsbWdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cn4783QpLq662ca5h9dEgT1ZiYdLpjdU6GnCU84/SxwcYVS/SNzneZklpB4Z88Fzt
-	 3VCmSqyM0eWJimTkWxfjsPyH7nukFS0MCVqns4RFo/WuiSwVxlxe5ZLv9k6W/NX2qM
-	 vCypNUbJCnb0B57ezHzdxWn0I1MUuwdfiXtpD68MSK7PPio+FuRk8pK11yIXwuWSF5
-	 AfTec0rG/vgXzb1Z72WHQzFzhTk54qo+5JkzL09xYFTMcqjNf02TPLkcWpxPf6PsCd
-	 T1gm32e9K6+piZwM+V61h7eWO4OvhgCRp9/RXtiepliT2ARSsCDajC4PtFLBJ6uNRj
-	 nXHPz8j6r6uXw==
-Date: Thu, 10 Dec 2026 08:57:16 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Asdlerto Korry <korryasdlerto@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 1/2] dt-bindings: net: nfc: samsung,s3fwrn5:
- Add supply properties
-Message-ID: <20261210-active-lush-mussel-ddc2be@quoll>
-References: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
- <20261210-m52xq-nfc-netdev-v4-1-b757b24adcca@gmail.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MlNRelWS
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d13602;
+	Thu, 10 Dec 2026 15:58:55 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Niklas Cassel <cassel@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH 0/3] Support using internal reference clk in SRNS mode
+Date: Thu, 10 Dec 2026 15:58:18 +0800
+Message-Id: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,79 +62,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-m52xq-nfc-netdev-v4-1-b757b24adcca@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25ef6651403a4kunm0cf6f6ae15331e
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTElIVh8aQ0xNHk0aTEgaHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=MlNRelWSto0Q+lXq/iybhg6WksrTfn+3vd4FMsBJIWuC8Scu6Y/KKmdqRPz2gmE22aIa4M62/afSiDszwrpSXhKYDcHe85r/FE5VAxXEvDF7l8FgdfEfPz+zfeErFGvJtpXD7fXWRkz7Onr33WInmulY1VEUFe6QtYRNIc1bDfQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=oMZdV1irxEWEazGHU6UVCRScY7wKexYt+UxFjAszL6g=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 10, 2026 at 12:32:17AM +0200, Asdlerto Korry wrote:
-> The S3FWRN5 has several power supply pins: AVDD, DVDD, PLLVDD, PVDD,
-> TVDD and VBAT. On some boards, like the Samsung Galaxy M52 5G, the
-> PVDD supply is switched by a SoC GPIO, so it has to be powered before
-> the chip is enabled. Document all of the supplies, so that boards can
-> describe them and the regulators can be handed to the driver instead
-> of being kept always on.
-> 
-> Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
-> ---
->  .../bindings/net/nfc/samsung,s3fwrn5.yaml          | 25 ++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-> index 12baee457..280509dbd 100644
-> --- a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-> +++ b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-> @@ -34,6 +34,30 @@ properties:
->      description:
->        Output GPIO pin used to enter firmware mode and sleep/wakeup control
->  
-> +  avdd-supply:
-> +    description:
-> +      Power supply of the AVDD pin
 
-That's marked as output, so how does it work as input power supply?
+On RK3588 a PCIe3 PHY port takes its reference clock either from the
+external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
+In separate-reference-clock (SRNS) mode, allow a port to select the
+internal ref_alt_clk instead of the external pad clock.
 
-> +
-> +  dvdd-supply:
-> +    description:
-> +      Power supply of the DVDD pin
+Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
+PHY0/PHY1 ref_alt_clk gate clocks. Patch 2 programs ref_use_pad per port
+and rejects a port whose two lanes disagree on the RX common-refclk mode,
+since a port has a single reference-source selection. Patch 3 is a example
+which describes the ref_alt_clk gates and drops PPLL to 100 MHz, the clock
+they feed.
 
-Confusing, how did you actually verify that this is power supply?
 
-> +
-> +  pllvdd-supply:
-> +    description:
-> +      Power supply of the PLLVDD pin
-> +
-> +  pvdd-supply:
-> +    description:
-> +      Power supply of the PVDD pin
 
-It's already there, why are you duplicating it?
+Shawn Lin (3):
+  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+  phy: rockchip: snps-pcie3: support per-port internal refclk
+  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
 
-> +
-> +  tvdd-supply:
-> +    description:
-> +      Power supply of the TVDD pin
-> +
-> +  vbat-supply:
-> +    description:
-> +      Power supply of the VBAT pin
-> +
->    s3fwrn5,en-gpios:
->      maxItems: 1
->      deprecated: true
-> @@ -84,6 +108,7 @@ examples:
->              wake-gpios = <&gpj0 2 GPIO_ACTIVE_HIGH>;
->  
->              clocks = <&rpmcc 20>;
-> +            pvdd-supply = <&nfc_pvdd>;
+ .../bindings/phy/rockchip,pcie3-phy.yaml      | 29 +++++++++++++--
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
+ .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 +++-
+ .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 37 +++++++++++++++++++
+ 4 files changed, 69 insertions(+), 6 deletions(-)
 
-Make the example complete.
+-- 
+2.25.1
 
->          };
->      };
->    # UART example on Raspberry Pi
-> 
-> -- 
-> 2.53.0
-> 
