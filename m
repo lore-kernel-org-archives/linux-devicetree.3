@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903191;
-	b=fWZ43Wyi4+OmOGfenGc2upWzVRGlLa6FQpqCo628MEjiQ11WanryMZhFMV2Ne+oMk4iA
-	 gSXayL/cNZ7LqbssRIFASd71f80TGSwg3uBdw7DotIUnDwGcwlvyUtl4YkSmAfxJRoIBf
-	 xUrGMib4KuteRyDC11KQNE/sdf2jZiVgI4AGNTnsWyBH9wwIpPRUPPDDxnWDtWjpf+6Da
-	 LDS8dqxpjtmLTb1RAo0ROvqMDhBNtxyv3KbB7RSEg6ZfaPG0SZvyZbqu3dseGi2cryzKF
-	 Z2/TgFSgUkRxaehXLwJiMArJR+nd+z1a2jhHPuzDCzxnPu4Y8bgZ/He1bysbsBNkRgQ==
+	t=1796903216;
+	b=e9w0bYSWUZ5ywuw5gij2Kk90RK5q5c/9i0aSXRtiz14L07W2wLlUWI0UsnmSEvPRB4Rq
+	 Yoort+7wd/StEcOTFYRwXqtYyXQ1v8EJsxEQbuzxODv9MAYP0Zm20rtOTKjouG0FVPQbF
+	 TBBbeoQJ97Lri2Av1AS6AS5DfXLaGUJvpFKwXBYt7CEQqcCHvtLFBXfCLs+c3zTulqbN+
+	 c9q5+JykKfzwRiR+Oeo7O59ed3MguQW6HymSGgrjJYn74b+1wmJNIWpafgQXB8gh0KJki
+	 FSkVZ+dxB2QU7B++lfGGesar8cHWNTsvbrWKPQEtM/zjL4LIsX5SiDzS6pa48SQ585A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903216;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AV1zweWoQnWYgTNRU0oQ6HQBDJ4fDdVqr0DsPPAfI7c=;
-	b=SISq6laHNziQcDnOCPBaJ45ZPcKQ0GZlFtvo2MnsoVrXwgdp3fRjuYtuPTfpsaCmlabv
-	 eiOslXR6C6tlkj8Km9LfXV/HFHneTscExP7z0CrZseDXxuYD0iXfVQQhL8GCejSLFdrV7
-	 WdwQihZsQsl4SIF/uAidA3wjd60TBCJMMSBvokqeStpeWo9qWa+G1QUq5Ka8FXdIv+tnh
-	 Wo1OwcfmIinHyvF71wadAB6Wk/tDf50Pv0TZn9e4pYA+OujyV8zuVP+P+eK1C//imPauE
-	 o3mAw4ggOviMwnfX9RlY277QsuzJHJQdkAcA9bO76vpqLl23jYoufGDxnY8/3wO2cBw==
+	bh=x11vTno1MiNq1K3QE1gKvWZEgrRYkTxMetzZ00jo6n0=;
+	b=fVBy/nV+87P8zi0QiarAn+kAofWJfw1OFFO9fuT1LsWHe+lN/FtO8QblpCZpIYqxqUTH
+	 E7Irc4lBcnk99m67otPdzxRE+DLACW5UfS9CkyvVf8Pv8e4UOeEN3QuMT/9ohVXcZnTnY
+	 Au+bR4YAK1nJl/vsJ4dVgOvg/p0AsOdZKOEd6CtDSJlDbOcY8UOxcHQ1tZ+mPEH/lr1lV
+	 kgdijAHrcmSzz2pl8YCr5B31nJ7T6Vsr7PgZmq1gaaKXzxZ4h17GauqDsmHORTa9UVGZ+
+	 S4XRQVhy7TGsSJyLlB/HK2QUQyv2bR84oJKE0DVEP5bF7GAZbOVKzhtQN262bFNNe/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbsoUvNx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rv0T+GOd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C480C606A684;
-	Thu, 10 Dec 2026 11:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840F0606A327
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbsoUvNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CEB1F00A13;
-	Thu, 10 Dec 2026 11:46:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rv0T+GOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4ED1F00A11;
+	Thu, 10 Dec 2026 11:46:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903191;
-	bh=AV1zweWoQnWYgTNRU0oQ6HQBDJ4fDdVqr0DsPPAfI7c=;
+	s=k20260515; t=1796903216;
+	bh=x11vTno1MiNq1K3QE1gKvWZEgrRYkTxMetzZ00jo6n0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TbsoUvNxCYBTEGcHwwReJ+vSWYreodyd137LSNtbS1xCfhnmAJbRJJE2Q9LLfes1R
-	 uMuIBNgDcJo2ZkA7445/s70UtW/TMgWmGVn1Uk+T6NhGfzLis6PH2neR1nzdZwseOf
-	 p82jx3MkN43dDP8avctapMcnHGOvcVMFCIaKwLPT8av+rd6TNdEy1nG7G56mX2jNn3
-	 BSxBt5bwMraSThMiZxX58MTX11UMUfRCYsFR7/FFB2WpVCEcpORkfS4AM6i7BOruVr
-	 lBBa8W51h8TvV9giLINK0xDqYSnb+vlWv+DFLCnZYLnE+LyrnCWDr3lVabcXDVWXmH
-	 Uz6u7xMq4+37w==
-Message-ID: <sashiko-outbox-260941@kernel.org>
+	b=Rv0T+GOd9CBIwmTfeXUjUjQqdfi70V1oszTR5qlSF2UFK5tBjFMIC8iQBvZVBIlIv
+	 aj/5TKseAssrIC2svHpEYns9grjXuGhm9iNNrhxQQ0M1TQvtIZO8pWJwc7/W5ANo/T
+	 Kv68LXnjE0RHQsNqBfWW35xVfuNFMVjF8sKndKevSU7jRkskXcWILmW+IcKqGDUWfV
+	 kd+OOvqcCONxOWx4IR/BJr5WxMaqf0Cbr3+y7yp9E3TlOWkQ96VSStIHMNK8vTgRwy
+	 SSu4NEOSv8ldow5rtHATVysE7UI/Ie9mPxORNkSYSkPq7gJk/0DStAc8cfTKvh4D1f
+	 KkN7KmHv3OcQQ==
+Message-ID: <sashiko-outbox-260943@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 05/14] clk: meson: axg: Model the PLL pre-divider
- as a divider clock
+Subject: Re: [PATCH v7 2/2] mailbox: marvell-mhu: add Marvell MHU driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jian Hu" <jian.hu@amlogic.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-5-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-5-c9c808b4a7ad@amlogic.com>
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210112412.65012-2-paul.cercueil@bootlin.com>
+References: <20261210112412.65012-1-paul.cercueil@bootlin.com>
+ <20261210112412.65012-2-paul.cercueil@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,162 +60,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:46:30 +0000
+Date: Thu, 10 Dec 2026 11:46:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] clk: meson: axg: meson_clk_pll_determine_rate() breaks prediv
-  propagation
-- [Medium] clk: meson: axg: prediv set_rate() writes N before PLL
-  disable/reset
-- [Low] clk: meson: axg: omit CLK_DIVIDER_INVALID_ZERO on fixed and sys
-  pre-dividers
-- [Low] clk: meson: axg: single-entry prediv table misreports non-1 N as
-  0 Hz
+- [Medium] mailbox: marvell-mhu: stale RX status not cleared in
+  mrvl_mhu_startup()
+- [Low] mailbox: marvell-mhu: missing PCI_MSI Kconfig dependency
+- [Low] mailbox: marvell-mhu: redundant pci_free_irq_vectors() devm
+  action
 --
 
-commit 2cf3160c63669c814f5d382146d35b22e06c1fad
-Author: Jian Hu <jian.hu@amlogic.com>
+commit 720609a2964eb7d3ae644b5b88527d32bd242aed
+Author: George Cherian <gcherian@marvell.com>
 
-clk: meson: axg: Model the PLL pre-divider as a divider clock
+mailbox: marvell-mhu: add Marvell MHU driver
 
-This commit models the AXG PLL pre-dividers as standalone clk_regmap divider
-clocks and reparents the PLL DCO clocks to them instead of using the
-dedicated n parameter.  It also replaces the GP0 PLL parameter table with a
-multiplier range and sets n to 1 in the PCIe PLL table.
+This commit adds a PCI mailbox controller driver for the Marvell Message
+Handling Unit on OcteonTx and OcteonTx2 platforms, providing a single
+SCMI communication channel between the AP and SCP.
 
-> diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
-> index 280842e9cb371..9f916a86d3f74 100644
-> --- a/drivers/clk/meson/axg.c
-> +++ b/drivers/clk/meson/axg.c
-> @@ -107,6 +107,24 @@
->  #define HHI_DPLL_TOP_I			0x318
->  #define HHI_DPLL_TOP2_I			0x31C
+> diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+> index ab869769e2789..1a3517b71e7ee 100644
+> --- a/drivers/mailbox/Kconfig
+> +++ b/drivers/mailbox/Kconfig
+> @@ -195,6 +195,17 @@ config MAILBOX_TEST
+>  	  Test client to help with testing new Controller driver
+>  	  implementations.
 > =20
-> +static struct clk_regmap axg_fixed_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset	=3D HHI_MPLL_CNTL,
-> +		.shift	=3D 9,
-> +		.width	=3D 5,
-> +		/* Fixed PLL pre-divider: divide by 1, 24 MHz input, 2 GHz PLL */
-> +		.flags	=3D CLK_DIVIDER_ONE_BASED,
-> +	},
+> +config MARVELL_MHU
+> +	tristate "Marvell Message Handling Unit"
+> +	depends on ARM64 || (COMPILE_TEST && 64BIT)
+> +	depends on PCI && OF
 
 [Severity: Low]
-Should axg_fixed_prediv and axg_sys_prediv also set CLK_DIVIDER_INVALID_ZER=
-O?
+Should this depend on PCI_MSI instead of PCI?
 
-If firmware leaves the 5-bit pre-divider field at 0 (for example in
-HHI_SYS_PLL_CNTL when SCP firmware manages CPU DVFS), divider_recalc_rate()
-emits a WARN(1) during clock registration and returns the undivided 24 MHz
-parent rate instead of 0 Hz.
+mrvl_mhu_setup_irq() unconditionally requests 3 MSI-X vectors via
+pci_alloc_irq_vectors() with PCI_IRQ_MSIX and no INTx fallback.  When
+CONFIG_PCI=3Dy and CONFIG_PCI_MSI=3Dn, the driver still builds, but
+pci_alloc_irq_vectors() always fails with -ENOSPC during probe.
 
-divider_ro_determine_rate() similarly warns and substitutes a divisor of 1
-instead of returning -EINVAL, whereas meson_clk_pll_recalc_rate() previously
-returned 0 cleanly for n =3D=3D 0.
+> diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
+> new file mode 100644
+> index 0000000000000..bf1a7040bd307
+> --- /dev/null
+> +++ b/drivers/mailbox/marvell_mhu.c
 
 [ ... ]
 
-> +/* Force the pre-divider at 1 to minimize PLL jitter */
-> +static const struct clk_div_table axg_pll_prediv_div_table[] =3D {
-> +	{ .val =3D 1, .div =3D 1 },
-> +	{ /* sentinel */ }
-> +};
+> +static int mrvl_mhu_startup(struct mbox_chan *chan)
+> +{
+> +	struct mrvl_mhu *mhu =3D chan->con_priv;
 > +
-> +static struct clk_regmap axg_gp0_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data){
-> +		.offset =3D HHI_GP0_PLL_CNTL,
-> +		.shift	=3D 9,
-> +		.width	=3D 5,
-> +		.table	=3D axg_pll_prediv_div_table,
-> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
-> +	},
-
-[Severity: Low]
-Will a single-entry divider table with CLK_DIVIDER_INVALID_ZERO cause
-axg_gp0_prediv and axg_hifi_prediv to misreport valid bootloader rates as
-0 Hz?
-
-Neither axg_gp0_init_regs nor axg_hifi_pll_init_regs writes HHI_GP0_PLL_CNTL
-or HHI_HIFI_PLL_CNTL.  If firmware leaves bits [13:9] in 2..31, table lookup
-fails and divider_recalc_rate() reports 0 Hz until clk_set_rate() writes
-N =3D 1, whereas meson_clk_pll_recalc_rate() previously handled 1..31.
-
-> +	.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "gp0_prediv",
-> +		.ops =3D &clk_regmap_divider_ops,
-> +		.parent_data =3D &(const struct clk_parent_data) {
-> +			.fw_name =3D "xtal",
-> +		},
-> +		.num_parents =3D 1,
-> +	},
-> +};
+> +	/* Enable interrupts only if there is client for data */
+> +	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
+> +
+> +	enable_irq(mhu->irq);
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can clk_regmap_div_set_rate() update the pre-divider in HHI_GP0_PLL_CNTL or
-HHI_HIFI_PLL_CNTL while the PLL is still enabled and out of reset?
+Can a stale bit in SCP_TO_AP0_MBOX_RINT trigger a spurious RX interrupt
+before the mailbox client finishes initializing?
 
-Previously meson_clk_pll_set_rate() called meson_clk_pll_disable() before
-writing pll->n.  With axg_gp0_prediv and axg_hifi_prediv as separate parent=
-s,
-clk_change_rate() runs clk_regmap_div_set_rate() top-down before descending
-to meson_clk_pll_set_rate().
+mrvl_mhu_shutdown() leaves the hardware interrupt enabled and nothing
+clears SCP_TO_AP0_MBOX_RINT before enable_irq().  A pending bit left from
+firmware or a late reply after shutdown immediately fires
+mrvl_mhu_rx_interrupt() during mbox_request_channel().
 
-If firmware left the PLL enabled with N in 2..31, the first clk_set_rate()
-writes N =3D 1 into the live PLL before disabling and resetting it, transie=
-ntly
-multiplying the PFD reference frequency and risking VCO overshoot or glitch=
-es
-to downstream consumers.
+For SCMI, scmi_probe() calls scmi_channels_setup() before
+scmi_xfer_info_init(), so an early RX callback reaches
+scmi_xfer_lookup_unlocked() with info->tx_minfo.xfer_alloc_table still
+NULL, causing a NULL pointer dereference in hardirq context.
+
+Clearing SCP_TO_AP0_MBOX_RINT before enabling the interrupt avoids this.
 
 [ ... ]
 
-> @@ -300,17 +317,18 @@ static struct clk_regmap axg_gp0_pll_dco =3D {
->  			.shift   =3D 29,
->  			.width   =3D 1,
->  		},
-> -		.table =3D axg_gp0_pll_params_table,
-> +		.range =3D &axg_gp0_pll_mult_range,
->  		.init_regs =3D axg_gp0_init_regs,
->  		.init_count =3D ARRAY_SIZE(axg_gp0_init_regs),
->  	},
->  	.hw.init =3D &(struct clk_init_data){
->  		.name =3D "gp0_pll_dco",
->  		.ops =3D &meson_clk_pll_ops,
-> -		.parent_data =3D &(const struct clk_parent_data) {
-> -			.fw_name =3D "xtal",
-> +		.parent_hws =3D (const struct clk_hw *[]) {
-> +			&axg_gp0_prediv.hw
->  		},
->  		.num_parents =3D 1,
-> +		.flags =3D CLK_SET_RATE_PARENT,
->  	},
->  };
+> +static void mrvl_mhu_free_irq_vector(void *pdev)
+> +{
+> +	pci_free_irq_vectors(pdev);
+> +}
+> +
+> +static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	int ret, nvec;
+> +
+> +	nvec =3D pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
+> +	if (nvec < 0)
+> +		return nvec;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, mrvl_mhu_free_irq_vector, pdev);
+> +	if (ret)
+> +		return ret;
 
-[Severity: Medium]
-Does removing .n and relying on CLK_SET_RATE_PARENT here (and on
-axg_hifi_pll_dco and axg_pcie_pll_dco) break clk_set_rate() until
-meson_clk_pll_determine_rate() negotiates the parent rate?
+[Severity: Low]
+Is mrvl_mhu_free_irq_vector() redundant and against the PCI managed API
+contract?
 
-At this commit, meson_clk_pll_determine_rate() passes req->best_parent_rate
-unchanged to meson_clk_get_pll_settings() without querying
-req->best_parent_hw, so clk_calc_new_rates() never propagates rate changes =
-to
-the pre-divider parent.
-
-When HHI_HIFI_PLL_CNTL[13:9] starts at 0 out of reset, divider_recalc_rate()
-returns 0 Hz.  On clk_set_rate() (e.g. assigned-clock-rates for
-CLKID_HIFI_PLL in meson-axg-s400.dts), rounding fails with -EINVAL and
-clk_core_set_rate_nolock() silently returns 0 without programming hardware.
-
-A subsequent clk_enable() then enables the PLL with N =3D 0 and busy-waits
-100 ms with IRQs disabled in meson_clk_pll_wait_lock() before failing with
--EIO.
-
-This regression is fixed later in the series by commit "clk: meson: pll:
-Remove the dedicated n parameter", so adding parent-rate negotiation in
-clk-pll.c before migrating the SoC drivers would preserve git bisect.
+mrvl_mhu_probe() uses pcim_enable_device(), so pci_alloc_irq_vectors()
+already registers pcim_msi_release() via devres before devm_request_irq().
+pci_free_irq_vectors() warns against calling it on pcim_enable_device()
+devices, and dropping this action keeps the same teardown order.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210112412.6501=
+2-1-paul.cercueil@bootlin.com?part=3D2
