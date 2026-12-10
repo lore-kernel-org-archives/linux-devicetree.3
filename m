@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896239;
-	b=GIkN3usw41YR2PB07Fj1DGO4uJco9P+1INx2Gj3pC4vQgDS4o7tVxn1ZNMkSYkZDGB4J
-	 8RewfWw9wCf3ht136gbFPadSVUuBVMaPYq2G1I2HNAhQMUffyqAfLfgz8VJdNuLxby1D+
-	 Q9fnAf0UoC1nfZ82k0yK5AFNLwryKKD8fhbHuJyKhLn+0cebeiA7c/XfDv4S9+NtAMLu0
-	 k7Njf6+T2xgTcU0gOljQLBP1A2XGpHKLhA9CYJ1Yh6R7UdnE312jPXtL4mvG7rC2WHfwI
-	 N/yoD++Rt4iXpdW+EBUJvgCRjs3XcF2CS2IX/TD0l1tNQcgditoZSGuvTiXBXxLlzOw==
+	t=1796896333;
+	b=1WlqddhxT6aZAqaBR7q5ismmBKd4CJbmaXnq4uQLD/h1gxWAm6rusxavxzXA4F1w6EID
+	 rtjivjDWnup3D7nRDRagYw+gLr4QQ6BLrZnOiWiLz3Xk3UuN5fnkGf9zl8sMAP5aDumYZ
+	 VbDFX53zo+JHx6fe3LPdDmS4V0xp5e2zS9eIRQ3WL/PjrzHHLL+Pk/6Vlp2hfj4JwH8gy
+	 EEYJZaR2GqhuI1fhezHKsOqWojNQV0vLzw8C3ssqF4B2BCVQI/rmfFQ1paVQ9kpbgydvy
+	 Kg88qq5PB0SZ9uV/w2aB/9an9uUqjlOSXbEX4CmRu0yk3hrvAduEFvrYUPaWn68vFaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896239;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/mte36RHp9IIooYmDwfxXkyjsqethPyz11v+e3HPL5U=;
-	b=fCFhM9mMfOFYlucGOOQJjKF0S2YYM1DZB0EeNUaY6WWF1fnyB/e4veKFPyku3ZLvmGOT
-	 yRuiIKE/s0cnhExe++ik1V6bsTxPvcxt6t6PtdS1S1vZpGj7/qcITIXdhG3lFLRTpz5uA
-	 sXIe0MaU718AeltJFMit1qgBAY3yZm6NGkpzTooPNL037kcwx1I8GNYdZqPYJJp8J9P4M
-	 BKu8Uh+hShFlZzlqMb7no2jJVbzUQ9FskdkR3bDneVgNz27SNh0TlWnxPV3U2N6iylQLP
-	 wCwwF+D8v8U9pIKDQCGz3KK7KZsjyGxXgXHnW16rV4QstvHt/u0RZB2aC+248uJzpiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896333;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ls7gA04dmpMjJWq5gDzGFTLRhLd0nGVz64t4QbrKdYw=;
+	b=QhVG3tP6UwQVJkD3jJgBA6A36Qfp7H5B5r8WaGMZQ+dnITmAPAD7RSHwL/IYO1rR8Zmp
+	 ZdDT/VPeVaAanm8vZRIwpusvj0Xjgpg7Sn50Smn9YitZ3mbeZpCTZ+P3NtmutU/Jm1ZI3
+	 6hCS64ElH8xo591q4Xyium/gAx0YkjrNbbQy7ofdC49dYmfC8eaEjxRodetF6stO+dM8Y
+	 T95655vQI5R3ZgUvEmLeU9qRGxqZv2ilqXNVlyFpqKqmmpW7afBSWrzFfYibDWjm5OtLT
+	 lTdRm4TMeKY7p8W2wL84OMetuqT7kbadulhF8bqEl37WCGKoTtlEVY011cmYpOAUlow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNGXFd2w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Lc+Sqg1L;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F90E606A31A;
-	Thu, 10 Dec 2026 09:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22D2606A323
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22D2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNGXFd2w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C701F00A04;
-	Thu, 10 Dec 2026 09:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896239;
-	bh=/mte36RHp9IIooYmDwfxXkyjsqethPyz11v+e3HPL5U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DNGXFd2wa1RYxI5+ny5os0fBOQapYLvOdVhVJd8g0CpMXl66iBzNeCHNVa1lN+lDi
-	 qPPJTemULodeH8O4S2SoyMVHfs99JoqJiUHURTKkXiJkycaJJu9OtwFvW3QtGNAO0k
-	 sSm6ZUE5wmxfti5ZkwQOz6dEqY+/PGx+nidi/nu3EGSVX4tPCLqC4VP91MBQZHGOfI
-	 fhqCoVn0s2PXV0LlhBNfHcgrqw5WqRaMoXAo1LL+2cADaDeQ+ixdAelGUBbe6dDfJI
-	 jF7aWqYdWBf/O2z6f1BrEK2fXjJYH3ebpZE42IaQ8yDWDWqzReraNZxNo759f+JJs2
-	 LmaxTWORqtEvw==
-Message-ID: <sashiko-outbox-260724@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 11/11] serial: 8250_dw: configure RX trigger
- thresholds for Octeon
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-submit-h616-uart-fifo-v1-v11-11-fe3dc3b3570c@gmail.com>
-References: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
- <20261210-submit-h616-uart-fifo-v1-v11-11-fe3dc3b3570c@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Lc+Sqg1L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=ls7g
+	A04dmpMjJWq5gDzGFTLRhLd0nGVz64t4QbrKdYw=; b=Lc+Sqg1LpZNf2Np+wOFq
+	ATnZdepF1oF6wsrx4J97LmCB/w7TGR1a1D7dF1TFJNPffioa5Y0F438ugJfCgMEo
+	AKYZyF8KIfFLYMNnaTjeqIJwgplK0ituBMRmritIiMfwSxYBfQ+7bV2EI9SXwZmH
+	NQVxRKARCVrZ4cmEAuHlG2DAOrPd1dBFiLAhqPS3CcIXhcI/CMnsYhwRnJDKGVFC
+	UUqI5W8HPw3DNQQR/So6XixreZ4Rc+CdaH8WnPNAT3UjIgdZPJbNcP0/WYMRbWWS
+	N0gnY+xTbwCnAiT7ndQWlStoRB9uf9BhdQjYR7ALdhrkOHE1OJBx418lU6P9dhvV
+	IQ==
+Received: (qmail 688659 invoked from network); 10 Dec 2026 10:52:01 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 10:52:01 +0100
+X-UD-Smtp-Session: l3s3148p1@9fjphkRiYqsujnuq
+Date: Thu, 10 Dec 2026 10:52:00 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: khendry@reliablecontrols.com
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/3] dt-bindings: clock: r9a06g032-sysctrl: Document
+ reset cells
+Message-ID: <axp2POETkj0_Xg20@ninjato>
+References: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
+ <20261208-rzn1-miic-resets-v5-1-ed858a6ece8f@reliablecontrols.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,69 +75,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:50:38 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="1t9hFhvsvh2op8nQ"
+Content-Disposition: inline
+In-Reply-To: <20261208-rzn1-miic-resets-v5-1-ed858a6ece8f@reliablecontrols.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: 8250_dw: dw8250_set_rxtrig() writes released
-  PORT_UNKNOWN on Octeon
---
+--1t9hFhvsvh2op8nQ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 0cd758fc10b1486732a47db5fb20c50ee2622a39
-Author: James Hilliard <james.hilliard1@gmail.com>
+On Tue, Dec 08, 2026 at 08:35:59AM -0800, Kyle Hendry via B4 Relay wrote:
+> From: Kyle Hendry <khendry@reliablecontrols.com>
+>=20
+> Update the rzn1 system controller to indicate it can be a reset controller
+> and add defines for miic resets
+>=20
+> Signed-off-by: Kyle Hendry <khendry@reliablecontrols.com>
 
-serial: 8250_dw: configure RX trigger thresholds for Octeon
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-This commit adds dw8250_octeon_setup() to set the default 64-byte FIFO depth
-for Octeon UARTs after DMA selection and call dw8250_setup_rxtrig() so
-rx_trig_bytes is exposed.
 
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index cbaf712afab87..ed1471da648a9 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
-> @@ -663,6 +663,21 @@ static int dw8250_setup(struct uart_port *p)
->  	return dw8250_setup_dma(p);
->  }
-> =20
-> +static int dw8250_octeon_setup(struct uart_port *p)
-> +{
-> +	struct dw8250_data *data =3D to_dw8250_data(p->private_data);
-> +	int ret;
-> +
-> +	/* Preserve DMA selection before supplying the fixed FIFO depth */
-> +	ret =3D dw8250_setup_dma(p);
-> +	if (ret)
-> +		return ret;
-> +
-> +	p->fifosize =3D p->fifosize ?: data->pdata->fifo_size;
-> +
-> +	return dw8250_setup_rxtrig(p);
-> +}
+--1t9hFhvsvh2op8nQ
+Content-Type: application/pgp-signature; name=signature.asc
 
-[Severity: Medium]
-Can dw8250_set_rxtrig() perform an out-of-bounds MMIO access on a released
-Octeon port?
+-----BEGIN PGP SIGNATURE-----
 
-In dw8250_quirks(), DW_UART_QUIRK_OCTEON overwrites p->flags without
-UPF_FIXED_PORT.  TIOCSSERIAL (uart_set_info() -> uart_change_port()) then l=
-ets
-a privileged user set uport->type to PORT_UNKNOWN with an arbitrary
-uport->regshift, releasing the MMIO resource via serial8250_release_port().
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsadjwACgkQFA3kzBSg
+KbZfCxAAl233JWjyvGfiTHmw7bRJ6g6IR2G2fofJfHTkXe614+pKOrzVSoabg0xx
+GX+1Z2z+mFKIbXRjDRfqnfzpP3FHvfkrpyTHemU6IpsoEuLNYY43gQzUE4UwKByJ
+5exb+RcK9hytj5G69Ic2ZT60sl4x6mUiixLfM6wMLYAfmpDZmx0dG1PhpsnM+NCn
+IGTtwV2Po2IPc2O9hAfiJjad/Rgq1RuJBkdbgFoTdU4OYHA0IlY/yG/bkaYsnjyR
+VEMG0ute04U91Wj8bopMWjkwu1qahC383M1HeKF5wZ1G9P1HrU8NMDAR6gNaBRkv
+67itflJN/FjlIiRq821S3QF0FUU11JuNOt3cxRPdWpAaHCoQLwiBHvqRiLMPfGa1
++hpD4T18nq92ATNN5gVZM+4cw0sd/FaOocIqqwAfJnsrXixRWZ3lj2QSZT0QofmF
+lSOtTemE7nfFXmmUJFvU76K2RwWot+jvlDDYbONdOONmuhS0yF2JKbtiCVqdaedG
+dxBWTvZcfslp5oWoMJmFmFKDBHr7c8BWSDsyzFB8p/2x6L0MAPVxGN9Ac4b3AzA0
+IFe8QkUz0mc1baNv18iGDPV5LS07QJ3UFCxDTBQuWxKYjf+UMOHcQV20+c0ZU78M
+6o6x/dC4KhM6rfuK1tfrhmoD2GlvkGZ+DAq3uJoduXm/UbzduuU=
+=v+Ru
+-----END PGP SIGNATURE-----
 
-Unlike do_set_rxtrig(), dw8250_set_rxtrig() does not check for PORT_UNKNOWN=
- or
-UART_CAP_FIFO before calling serial_port_out(p, UART_FCR, up->fcr).
-
-Writing to rx_trig_bytes then runs dw8250_serial_outq() on the released port
-using the modified p->regshift, causing an out-of-bounds MMIO access (or
-undefined shift when regshift >=3D 32) that can panic the kernel or corrupt
-adjacent MMIO registers.
-
-Preserving UPF_FIXED_PORT in dw8250_quirks() or rejecting PORT_UNKNOWN and
-ports without UART_CAP_FIFO in dw8250_set_rxtrig() would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-h61=
-6-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com?part=3D11
+--1t9hFhvsvh2op8nQ--
