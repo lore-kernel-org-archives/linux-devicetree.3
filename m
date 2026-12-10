@@ -1,72 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892749;
-	b=Cmaq9S6BH2DXno2J4Yzlo1m5G+FvDgvLuojAXQhEnDLJnuY7YF1ZFmzpekBq1YKtOR61
-	 QRz81Cxg2S99nO13jlCyNtugrcPKLHalZWd9cFyFtDN/7vuuyar8gEzF+ElAiaC3/kYcY
-	 GD169rIxx47uu+49q/rBMje82VUCGk4L719GFu8oJo0icRe6pz4fs06peCmWKtWj3jG6r
-	 kAcF+ctjId29RXjmohcxWs4BN3nA29mml8LuzlDbk7sdmdaNJOq2FGWH2NNPLPVVUTTJc
-	 5hejg2vV2pNLUwTxNsCV77mAXURrYFaKE0P8+tUEQ8urC1FySgN2pStFJtL3ADPC7tQ==
+	t=1796892770;
+	b=KEb4xSOLu79R8qukSs2mjUS8TW9WveJmMh25VQYftP80Ao9EGTrZwBkV6NxAzHdJcNzI
+	 fwJCcfV1DD2BSLEhOcdfJ/N+xiO30/B9Cf5iVvFobJuXy3UsnGgzzGuKcEKcT2AGJAseS
+	 sGC88z1jjHt8q9KxX/CqZcCUryzxZBDqamkbWf7fsDSZWtURRx9nMDkKd+uCw8bNlOlDA
+	 93JzXtCrODiqffr0lX7GjjRtqKryV/+ri5vfJ4Y/rt/UHZTxDP7VMIrGJtDzWWXNUg0Hh
+	 aWH+kaFTAZwH46gKleJeUs8r4B6LXZoEpBxfoIssuNsdughxMUqaMtq0G5KQnMhpPOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892749;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=RsYMItJDGjrHVpsBae+2Bkubif+cifo7tAY0X9KJLzg=;
-	b=VxofYuS0U4wrNDM6TIa5NfMmpxvVg4k5flnELWzbVtadb5I3FC9yZJQVQtcDmo2teHNQ
-	 FUEAN9jODVya73F+LR3SE7mw3sgtM37BARRS+vJw0gx9aICPSWaZwcnlElNRMmGN2Luet
-	 MQflzYuUn3C9tkpF2dXYvmbrXYP51i62Qv54Uzoa9uPA+KL/Xop02q2XDESnHcvKZpHwI
-	 eApDmXa98fzOe7ynfsP6tRIutxtbhtWq2SwczzPBthlPNVdqh7Ccsv2CPPCIlIxMVLV90
-	 4qyMo3d0tRnXZeeocDlsLwcDd3bAOoAjU/j5ScgekA9DVrzKD1eOpFDxQIUwEjztgeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892770;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BqJRJVs1seoFl1afuEJB1e8PgRDaIUUBpZwuZEMmnXM=;
+	b=ElkSVZMr5Yb5kCPC/J99Un3h1hJc9qR/UoC7reiBorrJJQvEAd8CMeJaOkmIwrck18lb
+	 GmJQbizxbns8mfQlYjfyI4PrroXbDfup4mbaRrDHgkB6jJGR0WJOopFUQQvcquW/5d0io
+	 DUwqEr0VCtmfF5vse5ZlAQQOl2EVjcmhx+NjaU5WzhIfgEpmVR+uJR8zU84jdIBPE26AE
+	 572Xnr6FKiDFMWgG0ZdYP7soyLNNLhls81MFS+NWbxBoMsmBoBilgpIJfkmh5Ds1qSpUB
+	 Vwqvcupe3sYccj9C2clJ3c132PJo9/G5fAJMAJRfMziZhN2O7JAve4fllc1DEsLyoig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=t0oUOFnN;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ThyKWZ3j;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eI6hLJbS;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADEB606A330;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ADEB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAA6606A338
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAA6606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=t0oUOFnN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=RsYMItJDGjrHVpsBae+2Bkubif+cifo7tAY0X9KJLzg=; b=t0oUOFnN0hjft+EzSrk3FIwgJp
-	gbqUOi2HGOhIpZFJYKGsmfA6jEqnsoHaB10uef/VKQMmTBzZU1puFWFRYoraYGPjmJUB4zH5IK1M5
-	EBb8gXUOV7nGtcMFJk5CfcspmnDA53dxp4uPFU6xuSxXuYGStCSu4FHZ9wBX3dMoUDNClXdwxsuPE
-	uvX8UCIj6zCu56WA8G2/+FtpnmmOCdIWV4FNyOCLRuw2edt+G933GlbJucOetBMUMhgReYmoOpXyG
-	u/olkPiy35sGcxY4ZxeLFT891xYpcW8A/LYVePx5I+MwGgSBRBMPB0w/4c8xP276bG6tR2ccgLBWC
-	i539dxMg==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbZt2-000Pp3-0L;
-	Thu, 10 Dec 2026 08:52:24 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-Date: Thu, 10 Dec 2026 16:51:55 +0800
-Message-ID: <20261210085155.7-3-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210085155.7-1-emfox@debian.org>
-References: <20261210085155.7-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ThyKWZ3j;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eI6hLJbS
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7J6eE3177979
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:52:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BqJRJVs1seoFl1afuEJB1e8PgRDaIUUBpZwuZEMmnXM=; b=ThyKWZ3jEqs1WTvn
+	eRI4T+zq5qV13pYCFUjqi1HOkrirXZVYCHkta6QSRFmIRNv0KUzvSXuCFUwfrI7X
+	a7JoPX6PpUjV2kPN/LyzRUvy8E7EkA4aYnzmhoeRbydbeN27N+uno8/LHM210mLp
+	GIP0DNf6lgzrtrGMHPdKLp1lMnQB7SpdygGka/5AZx/+Qupf9CVKxem04YZQahmJ
+	u84/fHIus1seWpB5HuYd3YAwnhDMvgq+Hu90xoHtHq+eDigaXi3FeHDUzndzmcl4
+	e5WgVtWLuD/LXiNWCAY/UI7lxLDU6c3XNhnxUg4V5Ms5WYQenHO1cqh42FkInyjw
+	W0Tasw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqk8gatb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:52:48 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495e11a684so28515785a.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 00:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796892768; x=1797497568; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BqJRJVs1seoFl1afuEJB1e8PgRDaIUUBpZwuZEMmnXM=;
+        b=eI6hLJbSvJLInGdHsv8BD5iEgKKNFnezDkpZkp+sxJQ1ZydCuthzDYO4n8A3DsMBX/
+         MK5X7HtsaX3XlB+CwcGkQlWbuax65SvKY1eZmJCDmthyTxaJBEM4BjVYRt879qqocpaM
+         ltwfpW5qK8UXxNqAoj3zYUObNHDYmX9nxMiidwe7G4oM7J0Q1/tOqAGhhDMWLXZjdWKD
+         fiy58odxd/C3Zp7s6EEA8DxPetvmNui3kspSPTnDxBQgB/eCx6VpDDkHkw7rcWn6OvwT
+         YH5Mkg1K/9pCSBJ5CAGc002cBLK7jMysMfThi3/BUP5WC/bPkGGcqKdadbNAi514s2m2
+         Fy1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796892768; x=1797497568;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BqJRJVs1seoFl1afuEJB1e8PgRDaIUUBpZwuZEMmnXM=;
+        b=fajn3x5z/yp3oE6WGyvXkN9JjwyYLKvIZC7S1eJr3aFK8fTclZ3MSdOH6+BbzIzvak
+         pFCUaEaz9TUmt1Reac+oiMik9tPGWifWkPgxGfObrpKrLirrAIbFncDDSNZNu9F8UXAY
+         SrDwkYCyCX8/SBRG5bvOv6+RImVDs5M8dWVb02MQPtzVTTOORrEit341xjcHHzYmRAVs
+         B5y8KkonVgy9XSKGZCheD6B7MlG4Kd3gPJngOvfP6e8c0feo73mKVvY4v+ZcEBd6CRmo
+         50C5aihnlThuitmFd2PCedqWBNFktytGmgdMmCJPGOXyDauGdY6P8f844XRn/KGK7L1t
+         pWVg==
+X-Forwarded-Encrypted: i=1; AL+hErHM2zLs/+vx6Mc1Uhf/EpqnQJpGjOaO+SDZwA86d/lRo5kufO8yPstsCrroL29Yw+TZXa7A+jGhyuIj@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pKKKOkneh6sO9i4IDeNX9yELMTFGx5tcagMhwOIsykYdToYfm
+	J+RpE0BU3etd2kFGarseF21qCz+KzR+fEavLSVBzRKq9SK7uDWyImrQmiQCGYyn72hpsGv4fzVN
+	MdbjPdZubugdvYdzFap8/ZOoaNBQcTPSNwzOsO7zFvhGzcnX+rSVl90G6aSbRRHZbLWIHArJu
+X-Gm-Gg: AZFdTZeGXCYGsCkDsNKTEZYd5TY3v0q2cn3frihTfAW85J1LrFWyfTw9c3wv526f7d/
+	j+4iM5A0t3qPwssbkxD1nSv1wJQgoxMe0hRrja0Lh7PCZLUm27J1zEmZS8DGLeERn3b7oKIvwQa
+	3lbSp9/kvfvPOxBR6s1AiOfvzpzrYkfm6c9EYUw02lY/POva/R+QdsXSrWqy/SuZd1PTsqiIFyt
+	m63/H/neTBLG+z+XvJxzyUzluanPmtCr6cqjOSQXSv/zwSivxIrGLmeA17crvgtkfCw2Ue15VJd
+	jxhRjWguszXjNVU5h2ZW6xn0ULrRyrKgiFpR1zo6zC8fg98gbO7u5hCcpyfhNvVD0qoYrt4JLT4
+	Ct30mmVJOxcKJTTTjlAn+K3EPJSHYpZhQ0hSAzNqAEdVMbybOIWzgRlvAhjyN5R2rg9eHrkM=
+X-Received: by 2002:a05:622a:e685:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e852b08d2mr59199861cf.3.1796892767938;
+        Thu, 10 Dec 2026 00:52:47 -0800 (PST)
+X-Received: by 2002:a05:622a:e685:b0:54d:2f0d:a83f with SMTP id d75a77b69052e-55e852b08d2mr59199691cf.3.1796892767418;
+        Thu, 10 Dec 2026 00:52:47 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55a8af8383sm78596766b.3.2026.12.10.00.52.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:52:46 -0800 (PST)
+Message-ID: <0f6b71b6-1090-4cac-8884-461ac5e4756b@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 09:52:44 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,215 +115,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] pwm: ipq: Add support for IPQ9650
+To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
+        =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        George Moussalem <george.moussalem@outlook.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261210-ipq9650_pwm-v1-0-0641124dc69b@oss.qualcomm.com>
+ <20261210-ipq9650_pwm-v1-2-0641124dc69b@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261210-ipq9650_pwm-v1-2-0641124dc69b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=UO1Ijyfy c=1 sm=1 tr=0 ts=6b1a6860 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=OP-ERvgGeWBjVY_k52QA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: INED7srcQI4eyVA8FlwNOzxC-5-qdf0d
+X-Proofpoint-ORIG-GUID: INED7srcQI4eyVA8FlwNOzxC-5-qdf0d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNSBTYWx0ZWRfXyNOp2GE37/CR
+ BNGUPGVD2wjC15Xg8KkK6vNDDwQev2IOeiVPy3NcLUQhzGiqvknxaIUOlQrACEfNpHbBCwL5ptB
+ iWjh22PgFySJhP1YnP74O47Mz5tVjCnZUFdZIIE1SeTkozJsdmysAP8eFQ21uQf9ntLdBUQGXX1
+ OGJl1GvnCL/TkUax62kdMvrZR1JKTGnYQZ4bShj7Im4McJW/dGD/GzaVpc9fYhG9F+UKMCvWZk5
+ qBopV6eMh7t/kQaAD5HDB1Yfhu1Mtd8ZrxucrPx75bR2XfnTiymCEUNVuDwlNK4S02BEj8IIcvs
+ vTKAQMMwlacq4ZObu7whDoPsZiTdIr6XJNmGD7x9YT91X6hokQIU2ICREEblGMZRspEIj0omMUa
+ +vhj5EhxxBtlT8XAGhxiM8WLcvwE33FLkHw3n4/jlVSXPlXK0tcWqumrXlYSDFtpg0/f7OgrX/g
+ /RB/F9+Ul1xR6vfbmCw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNSBTYWx0ZWRfX/VzSVC0JshrN
+ 9Lx9IX3x0bajKwtlRTMVlcd533/CDav3XW1sjfcaSnwLLLMaC8CFi7X7J2TiJVJw3SdH1J+vvKg
+ U5VMaM3c3HnL5TK2svQOukEO4NcrjXU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0 adultscore=0
+ spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100035
 
-The block sits at 0x1f006000.  Writing 1 to the kick register loads the
-counter and starts the countdown; a zero timeout disarms it.  The current
-count cannot be read back, so the driver caches the timeout it programmed
-and a ping simply loads the counter again.
+On 12/10/26 5:43 AM, Kathiravan Thirumoorthy wrote:
+> IPQ9650 has six PWM channels instead of four. Introduce the device
+> data and identify the number of channels based on that.
+> 
+> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> ---
 
-The node is already in the SoC devicetree that is under review.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- drivers/watchdog/Kconfig     |  12 +++
- drivers/watchdog/Makefile    |   1 +
- drivers/watchdog/mstar_wdt.c | 156 +++++++++++++++++++++++++++++++++++
- 3 files changed, 169 insertions(+)
- create mode 100644 drivers/watchdog/mstar_wdt.c
-
-diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 9123f72b2fae..f871ba3aa7cb 100644
---- a/drivers/watchdog/Kconfig
-+++ b/drivers/watchdog/Kconfig
-@@ -2328,6 +2328,18 @@ config PCIPCWATCHDOG
- 
- 	  Most people will say N.
- 
-+config MSTAR_M7642_WDT
-+	tristate "MStar M7642 watchdog"
-+	depends on ARCH_MSTAR || COMPILE_TEST
-+	select WATCHDOG_CORE
-+	help
-+	  Watchdog timer built into the MStar M7642 (MediaTek MT9652) TV SoC.
-+	  It is clocked from the 12 MHz crystal and can only be kicked or
-+	  programmed; the current count cannot be read back.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called mstar_wdt.
-+
- config WDTPCI
- 	tristate "ICS PCI-WDT500/501 Watchdog timer"
- 	depends on PCI && HAS_IOPORT
-diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
-index 9ac406677aba..eae24b1d8ab7 100644
---- a/drivers/watchdog/Makefile
-+++ b/drivers/watchdog/Makefile
-@@ -244,3 +244,4 @@ obj-$(CONFIG_MENZ069_WATCHDOG) += menz69_wdt.o
- obj-$(CONFIG_RAVE_SP_WATCHDOG) += rave-sp-wdt.o
- obj-$(CONFIG_STPMIC1_WATCHDOG) += stpmic1_wdt.o
- obj-$(CONFIG_SL28CPLD_WATCHDOG) += sl28cpld_wdt.o
-+obj-$(CONFIG_MSTAR_M7642_WDT)	+= mstar_wdt.o
-diff --git a/drivers/watchdog/mstar_wdt.c b/drivers/watchdog/mstar_wdt.c
-new file mode 100644
-index 000000000000..369f594ffc04
---- /dev/null
-+++ b/drivers/watchdog/mstar_wdt.c
-@@ -0,0 +1,156 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MStar M7642 / MediaTek MT9652 watchdog.
-+ *
-+ * The block sits at 0x1f006000 and is driven by the 12 MHz crystal:
-+ *
-+ *	0x00	byte, write 1 to load the counter
-+ *	0x10	u16, timeout in ticks, low half
-+ *	0x14	u16, timeout in ticks, high half
-+ *
-+ * There is no register that reads the remaining count back, so the driver
-+ * caches the timeout it programmed.  Loading the counter also starts the
-+ * countdown, so a "ping" simply loads it again.
-+ *
-+ * Writing a zero timeout disables it: the block treats itself as stopped while
-+ * both timeout halves are zero.
-+ */
-+
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/watchdog.h>
-+
-+#define MSTAR_WDT_KICK		0x00
-+#define MSTAR_WDT_TIMEOUT_LO	0x10
-+#define MSTAR_WDT_TIMEOUT_HI	0x14
-+
-+/* The counter runs off the 12 MHz crystal. */
-+#define MSTAR_WDT_TICKS_PER_MS	12000u
-+#define MSTAR_WDT_MAX_MS	(U32_MAX / MSTAR_WDT_TICKS_PER_MS)
-+
-+struct mstar_wdt {
-+	void __iomem		*base;
-+	struct watchdog_device	wdd;
-+};
-+
-+static inline void mstar_wdt_write_ticks(struct mstar_wdt *wdt, u32 ticks)
-+{
-+	writew(ticks & 0xffff, wdt->base + MSTAR_WDT_TIMEOUT_LO);
-+	writew(ticks >> 16, wdt->base + MSTAR_WDT_TIMEOUT_HI);
-+}
-+
-+static int mstar_wdt_start(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	mstar_wdt_write_ticks(wdt, wdd->timeout * MSTAR_WDT_TICKS_PER_MS);
-+	writeb(1, wdt->base + MSTAR_WDT_KICK);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_stop(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	mstar_wdt_write_ticks(wdt, 0);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_ping(struct watchdog_device *wdd)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	writeb(1, wdt->base + MSTAR_WDT_KICK);
-+
-+	return 0;
-+}
-+
-+static int mstar_wdt_set_timeout(struct watchdog_device *wdd,
-+				 unsigned int timeout)
-+{
-+	struct mstar_wdt *wdt = watchdog_get_drvdata(wdd);
-+
-+	wdd->timeout = timeout;
-+
-+	/*
-+	 * Only reprogram while the watchdog is running: writing a timeout to a
-+	 * stopped watchdog would start it.
-+	 */
-+	if (watchdog_active(wdd))
-+		mstar_wdt_write_ticks(wdt, timeout * MSTAR_WDT_TICKS_PER_MS);
-+
-+	return 0;
-+}
-+
-+static bool nowayout = WATCHDOG_NOWAYOUT;
-+module_param(nowayout, bool, 0);
-+MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
-+		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
-+
-+static const struct watchdog_info mstar_wdt_info = {
-+	.options	= WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
-+			  WDIOF_MAGICCLOSE,
-+	.identity	= "MStar M7642 watchdog",
-+};
-+
-+static const struct watchdog_ops mstar_wdt_ops = {
-+	.owner		= THIS_MODULE,
-+	.start		= mstar_wdt_start,
-+	.stop		= mstar_wdt_stop,
-+	.ping		= mstar_wdt_ping,
-+	.set_timeout	= mstar_wdt_set_timeout,
-+};
-+
-+static int mstar_wdt_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct watchdog_device *wdd;
-+	struct mstar_wdt *wdt;
-+
-+	wdt = devm_kzalloc(dev, sizeof(*wdt), GFP_KERNEL);
-+	if (!wdt)
-+		return -ENOMEM;
-+
-+	wdt->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(wdt->base))
-+		return PTR_ERR(wdt->base);
-+
-+	wdd = &wdt->wdd;
-+	wdd->info = &mstar_wdt_info;
-+	wdd->ops = &mstar_wdt_ops;
-+	wdd->parent = dev;
-+	wdd->min_timeout = 1;
-+	wdd->max_timeout = MSTAR_WDT_MAX_MS;
-+	wdd->timeout = 10;
-+	watchdog_init_timeout(wdd, 0, dev);
-+	watchdog_set_nowayout(wdd, nowayout);
-+
-+	watchdog_set_drvdata(wdd, wdt);
-+	watchdog_stop_on_reboot(wdd);
-+	watchdog_stop_on_unregister(wdd);
-+
-+	return devm_watchdog_register_device(dev, wdd);
-+}
-+
-+static const struct of_device_id mstar_wdt_of_match[] = {
-+	{ .compatible = "mstar,m7642-wdt" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mstar_wdt_of_match);
-+
-+static struct platform_driver mstar_wdt_driver = {
-+	.probe	= mstar_wdt_probe,
-+	.driver	= {
-+		.name		= "mstar-m7642-wdt",
-+		.of_match_table	= mstar_wdt_of_match,
-+	},
-+};
-+module_platform_driver(mstar_wdt_driver);
-+
-+MODULE_AUTHOR("Emfox Zhou <emfox@debian.org>");
-+MODULE_DESCRIPTION("MStar M7642 watchdog");
-+MODULE_LICENSE("GPL");
+Konrad
