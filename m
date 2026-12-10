@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914719;
-	b=wCBnEA6bC2mg0AH5EL/+2CJTij5jMi4m7mLpgpsEOnJ8nAD/lzPXerpitXpAooVgVLZJ
-	 w9SqQnogux7IqbNpJh7EPlk3wMk+2Yo5y/x3ySGQ688gu3NvHZYLsWrXX9DcWbH76JNCO
-	 fEavrLnjlK8nm7+0z7gs1291RrNfcHc1+N2V4xE57X1iJC2W4qtCFkJfQVbqx0AGC/Hay
-	 E1GqCaRWgKc6a1HtFVfg3Wv6Q1nWaajHlQgIxBX4G++n2KFlEl4g3a5dQPGZy7AqiaCW9
-	 6z+Dj/e7M/RjavfO+gflUMakmu5+FxOWMxtSCs51H4jJrGAsi+pvUhTBSd627nWnXdQ==
+	t=1796914721;
+	b=kawedS6tIID0/+QQaBid0aVHyG1eUVNGUEG0J2hyGuaPuU+MqEi0tNiavjgjn/ZheXrN
+	 S/nsMEcUcVtml1aJIcLRCZyWaTJNSnjigxGOqHYMLtrHMK3/WRDXwwy6SaM/EKWVwmYO6
+	 ppCLevg2Rs9Y7jKUBVSC+srIRJS9h/gYsclf3qDj/l31amyDJzdqI6IuXybMes83BtfUq
+	 NTVLiwU8qVYWyDLMwCmDMzVNxQnU9ERrZvyFo+vEt/GEZ7dt14jaWGLsg5RjK+p9UKaLE
+	 OT69FvQ/hbnj576RGX+G1mPWWkBmllwq+/xVurTwi8GFN9vXfcWgNQ0t5WJD0p3Bhdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914719;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=7yDfBXt1ir+exnhVLlwRv9CCHL4I58QixXc3dG3zKeg=;
-	b=Z6pW4Siep9DgdIu87uh1/JLTeESvpNBfXSJMMhdH/cNdQmFrDy1YYZJvuWQbMTdICGir
-	 IVmtsjvjjUIbxL2uMWZGl/R1goFg+CD/nC3PRs66lXgGcgqDL2if6I4hdY91eQIYXn9bf
-	 n7SxgqgHi6aHBEAkLJ60ev7q7SbNyQDbrazbQcOex0xWOlLmCd3sEj6AedtKz0+uRTkWt
-	 /tsjDj05P+SnzmzkIcW2PJ3QVUvbsFenxZYUuQoSodphZkEziOSC9wPAJ8tq2hGoU/a86
-	 1qgqSCOEF2qT5AkMugD4cZNuYFU5FzJToXBYSEO0VpANg2SFN8A4Z2F2TW3Wp45QwhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914721;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
+	b=WHzCJPP/1/mv0fZz7xB9Tqm0a9umJuVc4gou5bDayfTANtzQtITFFLqP2jjbkTtVaklQ
+	 6T7JOXiKaZhIIhn6XueTlF5eVlF8lZGjCH17clmYUGHAqayFqnBEvO/BL7SO/GJyX1vE7
+	 DQilRaG5cj70pS/XeRsT5LXs5TLz/qJ4m0HeJnn+C0Wbz2nZlai69A7w3G5wy/D/OgqkO
+	 Gw7TJNOYgdcDWYRL+CjYkPz80rHKTGA7YfowjxIFdDGH8Fmt3ewdGYNrkaAyzETumaOXo
+	 DXvRsLuNJzteCC3HY1hv80WKGimFvws1s2zrkBIKTXPz4rQo0Ce7jpTQ7lzD0/QKojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ng3KJuja;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6A6606A699
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E6A6606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76073606A6B9;
+	Thu, 10 Dec 2026 14:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Ng3KJuja
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 05AB34E4194E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A5A1F00A06;
 	Thu, 10 Dec 2026 14:58:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C5A37604ED;
-	Thu, 10 Dec 2026 14:58:37 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 25F8A11ED12CB;
-	Thu, 10 Dec 2026 15:58:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914715; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7yDfBXt1ir+exnhVLlwRv9CCHL4I58QixXc3dG3zKeg=;
-	b=Ng3KJujafl5W3RRYW2eQYQbsJikm8WpF0py9UVw0vx/GW/7I62VYQz3GD9HMa+IRUJbF5d
-	dK8sgFhlNutu0aoMgq2tICjH4OEMPlOLVxSFw3quephkVL9ulgfWSUm2Yzh0exdBexm0aV
-	WVLqzVE5bzfFEq0pZROYBExm+FekzPhIAxoBSWhFx7lk5SWKeGI8EYyxbj/VRK/Oii0cIh
-	JH6BCCCGlC7vrllyC1nEsgPRB/LcIakqs0wqrcjzx6cRWqws5z7JhZQ+sVrchZXXjvkJLY
-	UehpDPv/O5VlOjI8KBYAyuvbWkNID3YvFbiYe6cQOo2sNTDCyxLE5NFFxHX0sg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:15 +0100
-Subject: [PATCH v3 07/21] phy: cadence-torrent: move refclk clk_init_data
- to the stack
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914721;
+	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k5z5Cqby1NilNELBX78Gt6jSdL9m71VJCoSblBdsFO4dkbxoIV2p3QSWcWyJRTdN4
+	 V0tH4mlfLrZN12XWJbmY+KLJrCVBDNW8J6d7tUpYcEqzsuHtjKlxIP5jm448ZTajjT
+	 gnhcGwFKR8zLttiKaO3zl9Lq39dGSjsq+gnSzq4doM2w/K8ijz/oGq78zh1haI00d/
+	 KyWdSleYiI33pm6o6LIEYGb58FNSif/o3NZ+6Jr7WWCuyBOWwHcBXs3CA00OdzdsPK
+	 yMVBdLibZTedH4xxX85nlQjJBadbvjM/XtxOt7s1E+Tf0DMcj/LD3bo4Uqu9HBhqw/
+	 s7aa6Fd5w1Ciw==
+Message-ID: <sashiko-outbox-261374@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: Allow
+ post-init-providers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Simek" <michal.simek@amd.com>
+Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
+ =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>,
+ =?utf-8?b?b3BlbiBsaXN0OlVTQiBTVUJTWVNURU0=?= <linux-usb@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
+References: <cover.1796913299.git.michal.simek@amd.com>
+ <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,349 +63,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-7-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 14:58:38 +0000
 
-Simplify registration of the three refclk-related clocks by building
-their struct clk_init_data on the stack instead of keeping a
-clk_init_data member in each clock structure. Use a fixed-size stack
-array for the refclk driver's parent names instead of allocating it
-with devm_kzalloc().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: usb: microchip,usb5744: misuse of
+  post-init-providers for reset
+- [Low] dt-bindings: usb: microchip,usb5744: post-init-providers allowed
+  on I2C node
+--
 
-Remove the derived and received refclk wrapper structures and embed
-their clk_hw instances directly in struct tp_data. The clock operations
-can then use container_of() to access the register fields in tp_data.
+commit ae1d58a4d2bbd715986601e3fb8ffa39438be569
+Author: Michal Simek <michal.simek@amd.com>
 
-Also reject an out-of-range refclk driver parent index before looking
-it up in the mux table.
+dt-bindings: usb: microchip,usb5744: Allow post-init-providers
 
-No functional change intended.
+This commit adds the post-init-providers property to the Microchip
+USB5744 DT binding schema and shows it on the USB 3.0 peer hub node in
+the example.
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 144 +++++++++++-------------------
- 1 file changed, 51 insertions(+), 93 deletions(-)
+> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
+ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> index c68c04da33998..f35aee2264dc8 100644
+> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> @@ -52,6 +52,8 @@ properties:
+>      description:
+>        phandle of an usb hub connected via i2c bus.
+> =20
+> +  post-init-providers: true
+> +
+>  required:
+>    - compatible
+>    - reg
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 3aaf028e8538..367e6d82d3ca 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -276,32 +276,17 @@ static const u32 tp_refclk_driver_mux_table[] = { 1, 0 };
- struct tp_refclk_driver {
- 	struct clk_hw hw;
- 	struct tp_reg_field fields[TP_REFCLK_OUT_NUM_CMN_CONFIG];
--	struct clk_init_data clk_data;
- 	u8 parent_index;
- };
- 
- #define tp_refclk_driver_to_clk_data(_hw) \
- 	container_of(_hw, struct tp_refclk_driver, hw)
- 
--struct cdns_torrent_derived_refclk {
--	struct clk_hw		hw;
--	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
--	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
--	struct clk_init_data	clk_data;
--};
-+#define tp_derived_refclk_to_tp_data(_hw) \
-+	container_of(_hw, struct tp_data, derived_refclk)
- 
--#define to_cdns_torrent_derived_refclk(_hw) \
--	container_of(_hw, struct cdns_torrent_derived_refclk, hw)
--
--struct cdns_torrent_received_refclk {
--	struct clk_hw		hw;
--	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
--	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
--	struct clk_init_data	clk_data;
--};
--
--#define to_cdns_torrent_received_refclk(_hw)	\
--	container_of(_hw, struct cdns_torrent_received_refclk, hw)
-+#define tp_received_refclk_to_tp_data(_hw) \
-+	container_of(_hw, struct tp_data, received_refclk)
- 
- enum cdns_torrent_phy_type {
- 	TYPE_NONE,
-@@ -394,8 +379,8 @@ struct tp_data {
- 
- 	struct clk_hw_onecell_data *clk_hw_data;
- 	struct tp_refclk_driver refclk_driver;
--	struct cdns_torrent_derived_refclk derived_refclk;
--	struct cdns_torrent_received_refclk received_refclk;
-+	struct clk_hw derived_refclk;
-+	struct clk_hw received_refclk;
- };
- 
- enum phy_powerstate {
-@@ -1699,28 +1684,28 @@ static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
- 
- static int tp_derived_refclk_enable(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 1);
--	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 1);
-+	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 1);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
- 
- 	return 0;
- }
- 
- static void tp_derived_refclk_disable(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 0);
--	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 0);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
-+	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 0);
- }
- 
- static int tp_derived_refclk_is_enabled(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 	u16 val;
- 
--	val = tp_reg_field_read(derived_refclk->cmn_cdiag_refclk_ovrd_4);
-+	val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
- 	return !!val;
- }
- 
-@@ -1732,17 +1717,14 @@ static const struct clk_ops tp_derived_refclk_ops = {
- 
- static int tp_derived_refclk_register(struct tp_data *tp_data)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
- 	const char *parent_name;
- 	char clk_name[100];
- 	struct clk_hw *hw;
- 	struct clk *clk;
- 	int ret;
- 
--	derived_refclk = &tp_data->derived_refclk;
--
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_DERIVED_REFCLK]);
- 
-@@ -1752,23 +1734,16 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
- 		return PTR_ERR(clk);
- 	}
- 
--	init = &derived_refclk->clk_data;
--
- 	if (clk) {
- 		parent_name = __clk_get_name(clk);
--		init->parent_names = &parent_name;
--		init->num_parents = 1;
-+		init_data.parent_names = &parent_name;
-+		init_data.num_parents = 1;
- 	}
--	init->ops = &tp_derived_refclk_ops;
--	init->flags = 0;
--	init->name = clk_name;
-+	init_data.ops = &tp_derived_refclk_ops;
-+	init_data.name = clk_name;
- 
--	derived_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
--	derived_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
--
--	derived_refclk->hw.init = init;
--
--	hw = &derived_refclk->hw;
-+	hw = &tp_data->derived_refclk;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1780,26 +1755,26 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
- 
- static int tp_received_refclk_enable(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 1);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
- 	return 0;
- }
- 
- static void tp_received_refclk_disable(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 0);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
- }
- 
- static int tp_received_refclk_is_enabled(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 	u16 val, cmn_val;
- 
--	val = tp_reg_field_read(received_refclk->phy_pipe_cmn_ctrl1_0);
--	cmn_val = tp_reg_field_read(received_refclk->cmn_cdiag_refclk_ovrd_4);
-+	val = tp_reg_field_read(&tp_data->phy_pipe_cmn_ctrl1_0);
-+	cmn_val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
- 
- 	return val && !cmn_val;
- }
-@@ -1812,17 +1787,14 @@ static const struct clk_ops tp_received_refclk_ops = {
- 
- static int tp_received_refclk_register(struct tp_data *tp_data)
- {
--	struct cdns_torrent_received_refclk *received_refclk;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
- 	const char *parent_name;
- 	char clk_name[100];
- 	struct clk_hw *hw;
- 	struct clk *clk;
- 	int ret;
- 
--	received_refclk = &tp_data->received_refclk;
--
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_RECEIVED_REFCLK]);
- 
-@@ -1832,23 +1804,16 @@ static int tp_received_refclk_register(struct tp_data *tp_data)
- 		return PTR_ERR(clk);
- 	}
- 
--	init = &received_refclk->clk_data;
--
- 	if (clk) {
- 		parent_name = __clk_get_name(clk);
--		init->parent_names = &parent_name;
--		init->num_parents = 1;
-+		init_data.parent_names = &parent_name;
-+		init_data.num_parents = 1;
- 	}
--	init->ops = &tp_received_refclk_ops;
--	init->flags = 0;
--	init->name = clk_name;
-+	init_data.ops = &tp_received_refclk_ops;
-+	init_data.name = clk_name;
- 
--	received_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
--	received_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
--
--	received_refclk->hw.init = init;
--
--	hw = &received_refclk->hw;
-+	hw = &tp_data->received_refclk;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1899,6 +1864,9 @@ static int tp_refclk_driver_set_parent(struct clk_hw *hw, u8 index)
- 	struct tp_refclk_driver *refclk = tp_refclk_driver_to_clk_data(hw);
- 	u16 val;
- 
-+	if (index >= ARRAY_SIZE(tp_refclk_driver_mux_table))
-+		return -EINVAL;
-+
- 	val = tp_refclk_driver_mux_table[index];
- 	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], val);
- 	return 0;
-@@ -1915,23 +1883,16 @@ static const struct clk_ops tp_refclk_driver_ops = {
- 
- static int tp_refclk_driver_register(struct tp_data *tp_data)
- {
--	struct tp_refclk_driver *refclk_driver;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
--	const char **parent_names;
--	unsigned int num_parents;
-+	const char *parent_names[ARRAY_SIZE(tp_refclk_driver_parent_idx)];
-+	u32 num_parents;
- 	char clk_name[100];
- 	struct clk_hw *hw;
--	int i, ret;
--
--	refclk_driver = &tp_data->refclk_driver;
-+	int ret;
- 
- 	num_parents = ARRAY_SIZE(tp_refclk_driver_parent_idx);
--	parent_names = devm_kzalloc(dev, (sizeof(char *) * num_parents), GFP_KERNEL);
--	if (!parent_names)
--		return -ENOMEM;
--
--	for (i = 0; i < num_parents; i++) {
-+	for (u32 i = 0; i < num_parents; ++i) {
- 		hw = tp_data->clk_hw_data->hws[tp_refclk_driver_parent_idx[i]];
- 		if (IS_ERR_OR_NULL(hw)) {
- 			dev_err(dev, "No parent clock for refclk driver clock\n");
-@@ -1943,20 +1904,17 @@ static int tp_refclk_driver_register(struct tp_data *tp_data)
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_REFCLK_DRIVER]);
- 
--	init = &refclk_driver->clk_data;
--
--	init->ops = &tp_refclk_driver_ops;
--	init->flags = CLK_SET_RATE_NO_REPARENT;
--	init->parent_names = parent_names;
--	init->num_parents = num_parents;
--	init->name = clk_name;
-+	init_data.ops = &tp_refclk_driver_ops;
-+	init_data.flags = CLK_SET_RATE_NO_REPARENT;
-+	init_data.parent_names = parent_names;
-+	init_data.num_parents = num_parents;
-+	init_data.name = clk_name;
- 
- 	/* Enable Derived reference clock as default */
--	tp_reg_field_write(&refclk_driver->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
-+	tp_reg_field_write(&tp_data->refclk_driver.fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
- 
--	refclk_driver->hw.init = init;
--
--	hw = &refclk_driver->hw;
-+	hw = &tp_data->refclk_driver.hw;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
+[Severity: Low]
+Should post-init-providers also be set to false in the allOf block for
+microchip,usb5744?
 
--- 
-2.56.1
+Every other USB-hub-only property (reset-gpios, vdd-supply,
+vdd2-supply, peer-hub, i2c-bus) is disallowed there because the I2C
+node cannot reference any providers.  Leaving post-init-providers
+allowed weakens dtbs_check validation for that compatible.
 
+> @@ -106,5 +108,6 @@ examples:
+>              peer-hub =3D <&hub_2_0>;
+>              i2c-bus =3D <&hub>;
+>              reset-gpios =3D <&gpio 3 GPIO_ACTIVE_LOW>;
+> +            post-init-providers =3D <&gpio>;
+>          };
+>      };
+
+[Severity: Medium]
+Is post-init-providers appropriate for the GRST# reset GPIO, and what
+happens if a board puts it on the peer hub that Linux instantiates?
+
+post-init-providers is for breaking dependency cycles with suppliers
+only needed after init, whereas GRST# is a mandatory pre-init reset
+with no hardware cycle.  The dangling fwnode link exists only because
+onboard_dev_create_pdevs() instantiates just one of the two peer nodes.
+
+__fw_devlink_link_to_consumers() then propagates that uninstantiated
+peer's link onto the parent USB controller.  Handling uninstantiated
+peer links belongs in kernel code rather than encoding a Linux
+workaround in the DT binding.
+
+Also, onboard_dev_create_pdevs() ignores post-init-providers and always
+instantiates the lowest-numbered port peer on the primary HCD.  If a DTS
+puts post-init-providers on that peer, fw_devlink_create_devlink() sees
+FWLINK_FLAG_IGNORE and skips creating the device link to the GPIO.
+
+Because gpiolib does not create its own device link, the active
+onboard-usb-dev device then loses probe, suspend/resume
+(onboard_dev_suspend() / onboard_dev_resume()), and unbind ordering
+against the GPIO controller while the other peer's link still dangles.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796913299.gi=
+t.michal.simek@amd.com?part=3D1
