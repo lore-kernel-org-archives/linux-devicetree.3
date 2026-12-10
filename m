@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918754;
-	b=EBTVzg6we5aBvxcNT4j9HkJc0Y7KiaXTz2k5jo6e9p97tGJJi0Nmq114QzVVimePzhFK
-	 V+4ZvHDu1KY5r6tKGr8QD1Y0MwQnOZk7zBXLRYXDQTvAO4cFatIQoHfCGjBk+eqwfOZho
-	 jWaXOSMhHUgBKKgK6JncRTE39myoeqwNf3DhQOw2P/b0Aj+aWd6KTZ9egA1Hp08xR4Z1u
-	 vN1jP3QI4MnS/xxeffovcH/RBG+aO7e+y3JrGXjkKPRBfLG0/GT5aydbm0wOSrTNfTtZ2
-	 yaXmxZJl59YkEaZgfZnJW3aN0PYg+Ah8XQxpReyS1YwMr40H5BqxWe/VD+O/sthn43g==
+	b=Ip+JhwUrdGfpT8r16nGp3WPo6o16POC5riipDc3VZCKUDgevrY4rUSVzHaatpYa7rRpU
+	 DbluNCyop/MbL2EuBBAc8vecL/RD7VeS3BLfG0HJ+ffvzsSG6SXJd5Hivj2+x/GSvMW5J
+	 Ygrye1Wp6HOg0H4d7APsL1nvv/s9MrnwvRe+7kT6Kq0TFILHV7jCSKDHFAWtyT8rlVoG1
+	 v3SeXDujac31pEX9UBQURMKnq9Q5eDyjhemheoDyF+vn+fH+0mb5OG2dVWoQG3Vj5sI+K
+	 yRN9YKRExQAqXUMgr+VrC2gvzPBcdC2/el1+X259cy3gozKcdMwsUQ7fctUHUqHnKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918754;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
@@ -14,12 +14,12 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=mK5yKmWk4QtR0xT/U7WJxd2ve05aI2Joc9rO6iwXf1E=;
-	b=hJpgDPCOqqYJEZHMnMYX4XhG3K0cfph47McLi20ME8lyKDjm9f/7eR2quOvfVAmlGXFC
-	 b2SBtHtqvCt8qJrrMHd4BXmvs0EOo5K+VFBh66DVPWsBIlCnryb2dVSXB9D7R8bqdNsys
-	 86Z3WdDNLJJAPnLazDm93Ju4WNBHrM2nyRRlko0RD6NDfz3/RxD/7zGJFHyOAMgwsB9H7
-	 alRTUdKp4NQUFME47KiKthnPARDwlEKS0gxwIPJZafDq8egoWnYaTnAttHpocQ6xEFIkp
-	 lUDer2gsyd0cHBDYwsuOSb2PZ+0vjqBgswkvdZ6akIhApfs0BzlOcnEcuZLqmRz7aPg==
+	bh=5ZQ0Il6zTCr0L0277/hFmEkkC58ekDUxyuezrSZwxZo=;
+	b=cCi0SzktSY8cBIqfpcYTvA4MWy76ycvSZsSs1CaEShIc16KB0gpltcNFN3G2pQO3+RUX
+	 ZaL/MzvDH6sEF4rzp+p1qTEIIwR7hGFtRmcvyEUH2vcH407IoA3HoIaqZvrVEAJT12t2q
+	 Xs48iLZ24Vjm3V2pO5u+8z085o/cptjW87/WX39ts0I/2rtbuGU4LrozqqLSPXtRxk2G9
+	 svnsvEHc9KIfDFolWZD6wbKbDMGorN5I2O/jMKnUysskdOU/5a9myvlInoNv2TwF3JL2u
+	 RJ7x3dMU0H2mWCouQ8PXGU+Y69A6cvDahtxUXBd7Z2gnzbWQkGtl4Pa/o9P+hFPRjDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
@@ -27,24 +27,24 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B1E606A329;
-	Thu, 10 Dec 2026 16:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B1E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A668606A32E;
+	Thu, 10 Dec 2026 16:05:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A668606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918732tdab10d7d
-X-QQ-Originating-IP: xM2bxRRgjSi8iACfNvmqxD9BwWUnLVLoKQ0jutdQSOU=
+X-QQ-mid: zesmtpip2t1796918721ta202c943
+X-QQ-Originating-IP: 3MNOcKWd0jonRxUh6YcBSTLZNMlM3QPAjgwIwQFgRc8=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:30 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:20 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10912811960336385021
+X-BIZMAIL-ID: 1694824192911397148
 EX-QQ-RecipientCnt: 13
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:12 +0800
-Subject: [PATCH v2 06/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use
- board-specific CDSP firmware
+Date: Fri, 11 Dec 2026 00:05:08 +0800
+Subject: [PATCH v2 02/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
+ Enable UFS controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-6-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-2-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -69,62 +69,78 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1212; i=sophon@radxa.com;
- h=from:subject:message-id; bh=Af9WCKDkZRaod3e0sphPvB8J0NKS/oChF9iXpSucQ6k=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3fa+K6xSX7K2P8zkDtki5ru+RvqvQo6SVtrU4qUV
- lb3TV/YUcrCIMbFICumyKIQzzCXvTL32lOxUj2YOaxMIEMYuDgFYCJf5zIybJfu+NI08/XJH/7n
- 9Kzm17zMlk44sCl4l/Vm2RbruGS9k4wMe8Or86+dt1Xk9exyaGXhas/ev6s7UDZxTgGX9CeVXG9
- 2AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1365; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=f6KsOGVMyfGDMjsAVQ5N/x9HSWM14fPLuJ2zySjsp8A=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3euayr/OvmqDYPeVv0lD386/ZOPj3sS05Xpat6+w
+ 1xDbU59RykLgxgXg6yYIotCPMNc9srca0/FSvVg5rAygQxh4OIUgInsX8/wP3ql0ZyG06zbX+Wm
+ nBLmLHNPqJSbOcNYdnaFwYdsA5HXlowM3Q01JWn+lfPjc/Lq9WyUs7uVjty+6r3+TcmLwIv8YdO
+ 5AQ==
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OO2wLqYBHUeB2+DHc5FhdLPicDHOByYtLKjbMP1zMGJczdq5IJpN38BY
-	tBJHA1YUV/z+iGvJqZiVUMlIG6AnYxaUQb9gpdiSkKJB5sQnAYXMhf3J/iXZwdOx/N9fOdD
-	42KbaUkBO2wTZ1WShVIWWYPjD9QFPfUVjhLTXhEPrB5FpSiLkSK+yNOz3U7wrzCRdR4jiVA
-	fFmoM/jVEPFahdnOsSndJ3G3s8NK2ZW+X4sFy41RExWCES2e6SFW+vAHI8MV6nSPSLi/eZy
-	eyRYKcYEyajWd9LAooJtlwyvGoDe7uhfie3m4b4y2NmHxR9ilfh5jjjbdB6pmoD0sSsckCk
-	o3Bz07QELlS6NtPt9Ck0LqNO/xJGYRXIHJ5+bftFXQw0N21E0Ti7vqJoHdyrpts8gTf0VxJ
-	ZWf+uUk0GBGI/tKgiXOHOBGwUUgD88/csSyyeQBzhgbZa3jWvoyASUR3muDezk/psFm/GrJ
-	1JZb8w5mbCBeWNzVhSBdxZIK13ZEpyKV/SBPHfE+uN4oLyJMDHm3/gcWlV0B5cIk/0ZS4mO
-	GRsLwqlyy6c841oalbxhLaVcdX75tLan4hSx1529ZTP0Ftv9kdNjkHeXSVsmsKVDG/rBKbT
-	eeImvkHudcIFX2zso3NPG+VPzeQUqqf6iBvqk2ebBZIFgEbkU30/9odcVk3+fEcyKrm6OuM
-	eYHuY14YsktwZadrJQUnnDQCsqPHxduwfyGr4Ul9+gi8V7fLjwUsGvMr47WM3O3HI+yP7rV
-	M03j6pXTC3Z+8NYFSL/MN2ujHu0tG+KQFsKaE8o37nolunLNt8pQx3ryFMiQYAl6zVke9n9
-	QBhmXc59+Z/xeQbSQ4io9ImfYUoLPd6Lf08rDeMo9un7fwBlCGiI4hWqZmjl5Doovs+jTWQ
-	B5/7lAzIX88RzT1OybJ9XbhiTE8zliwhdWAyfy4rfQ6yRwzZ7AxchjIJma6p4RxI+xF41Xg
-	3Dcm1nRYli5Ud6slAnz+40zuM1//UIWVoZ/z5ALlQuPpYJ11QkDxk3e/WIfrMOB3zuMZf7g
-	tScXdqk9UF6vN4+EpMehWlKNJV/Sn6eWh4VvQ2KdZDQAPbf3Fb3nxbwqUcsdk=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: MPEorwW6cFo9J3wfy208RlHqJuMrg4yPg9wuehxkPTbBAMp37d3s+h32
+	+jb8EA9eZJQxP4/ABcTI5sHpHLSkMhmaHqXuQU9ymDmef7CCAibfYqGtkHcUN1kCfFGkmK0
+	MoFs7OljvIjjLbgcVHJK9B3MkLJt+kMX/hm05YPHkjDptwi1Rs+LbCzcnBihwUqPGDz66dr
+	I+q9ti0cTYrzPuol9C6UHlcvWww6CH3pVt8LxIbHTkBAgGCOAnHT554gi4k59do9H+k3mOn
+	ESlVuDoIcK90pHcL+7tpuZIzOSqw0ipchVptJtKY5AxBfiPzVutFlRxBh6zFnV5h80neJMT
+	A9apk/k6AhRdqTXqSw8Em2Pkus14hlmDJrLXQ4/jIz6NQbZVEQXJi3N+/sRXFT8NfGf8phS
+	9EzLtADwSBhbK4JAkC6FfdJQ28TIKUEc/YP66YMvWZfMiw448i0Ls5S67C5VSqLIquRc5JS
+	HszMN/oPLVTIVFVBdwCxykEoigIWCxdFY46Dv3Jut6b3h7FeaoZmLT8K0FOiaAg4jxRUt4s
+	3Ehx/ofWOCev42xP85hUiCI/cML14CWXgdueW0uQm+RdBTTkrtDdu6zdZjARHH6Ge2Th1/D
+	AWMos4DZ3vWv9oVvIt7KJk5JNRDf6yaAo1RKZXEgmt/DShgv6sCU2EUgzysED8nmbU1JRnP
+	+8lZnV8cwGOCM9jhUI7Vto15dk+iiLjQCTGCiciNRav+Rv1vHFYmU4ryZltm8c1ijTLv9qQ
+	cIg2HjiynNLHOMfJdwvMufbE08KpO58eood6OyDs26yg+WSAgbhtYg2TejVtX3yFuWO8EoU
+	O9+PtzPN8RUJL9hDtmXvvwaWBC51DmmwVHuBxTuwN/nOaUVKb/t/Af1by+TiBb79/b9ACdF
+	sc11vyvGa/c6G2jbNmDua1srRXo+cQvdE+O4YP5xmq1niRwkEW/Jl98IDgefzmbirbM+rwm
+	FqUNTaVECar9p8d/GXJWdW20F0DilbkiDXY1QUBJQzWrUQKp7wyo2DOTP+itrbTnaVDU0IF
+	KP9vP9KWEWRuW0a2uMNp8j1XJ4Le44lBkTdY0/AbHDgAyUJUd0HrHjfJnn6kk=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 X-QQ-RECHKSPAM: 0
 
-The official boot firmware for Dragon Q6A has been switched to the
-Qualcomm WP (Windows) boot firmware, which is the firmware Radxa ships
-and supports for this board going forward. The generic
-qcom/qcs6490/cdsp.mbn does not match this boot firmware, so use the
-board-specific CDSP firmware, as is already done for the ADSP.
+Add and enable UFS related nodes for this board.
 
-The firmware has been merged into linux-firmware:
-https://gitlab.com/kernel-firmware/linux-firmware/-/commit/a7bd257ea49692c97699dddda8646d9949a46d3b
+Note that UFS Gear-4 Rate-B is unstable due to board and UFS module design
+limitations. UFS on this board is stable when working at Gear-4 Rate-A.
 
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index cd5759d07ec5..efb14702ad5e 100644
+index 45c7b8c2db6a..6372b6a9538e 100644
 --- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
 +++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -798,7 +798,7 @@ &remoteproc_adsp {
- };
- 
- &remoteproc_cdsp {
--	firmware-name = "qcom/qcs6490/cdsp.mbn";
-+	firmware-name = "qcom/qcs6490/radxa/dragon-q6a/cdsp.mbn";
+@@ -975,6 +975,28 @@ &uart5 {
  	status = "okay";
  };
+ 
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 175 GPIO_ACTIVE_LOW>;
++	vcc-supply = <&vreg_l7b_2p96>;
++	vcc-max-microamp = <800000>;
++	vccq-supply = <&vreg_l9b_1p2>;
++	vccq-max-microamp = <900000>;
++	vccq2-supply = <&vreg_l9b_1p2>;
++	vccq2-max-microamp = <1300000>;
++
++	/* Gear-4 Rate-B is unstable due to board and UFS module design limitations */
++	limit-gear-rate = "rate-a";
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l10c_0p88>;
++	vdda-pll-supply = <&vreg_l6b_1p2>;
++
++	status = "okay";
++};
++
+ &usb_2 {
+ 	dr_mode = "host";
  
 
 -- 
