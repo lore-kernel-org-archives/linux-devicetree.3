@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868304;
-	b=MfoL89tbWIQp2gu1syqzhKJG6mfX3kTxyP4Az+osrgs6Gjj6ioPAcyzemD3m6coF7Sb/
-	 BVmxf1IYX2Ea8l3hy/rigH70Kuzal0nI1ywXKjfUbwM+92vPH3T6eC8PvYsG4e933I82P
-	 KDdeNQKnOQSO6hcup2PhTqsV73TwQGS/u+dHrS+sMjDy62gIf+yH72Lhp2TcQSDT+Io11
-	 YEi/24a3GpANwCK/dnP0GMjEbSY2VJ5VqO3uIRDJRsUdHztbXKFg8f7EmrrFd2+bNvo6r
-	 nkxcc3M/RjzAEOvjLoQDPLSc2xwvLvDFiRiVuB4vfvPZAggfcx5Rhfca/tmkqydSIYQ==
+	t=1796868558;
+	b=sDqSWmS+AsEybPZEI38fZ+qlFOX0jwqKSgjS9U524W34zTnDmfz4YhidrFEYbnigl3qY
+	 L++ydOiUKY42izEu07DWQ1+GOZ6n9hcW2oD8qMCg9oDug7jfy1SBWWR8KaClEPGo5XaL6
+	 e8MLGwll4novg6FjLzomeoKNLujOMSYvhEASVCBQDt8iEIycWWO6NXoflNVv0nhNHPGO0
+	 Y69B/7xc5n01AJpjlqLMRluHi1Uqu8A7OfGNmOgXxusZRYjW2ehqiVRxEEuzYM7zAkQWF
+	 oUqfyOY/uqyRcr4fSwRlCm1q08bceSlXZQool7Qy7HpzyqVGY69BsDwTkK8r5G+K5yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868304;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9okvgwfGsnL32VeAcoalNtWY3Fu6gC+TokSbYxrEAE8=;
-	b=HaydN76Ws1D/xNuOX9YlPO40+/ragrucwICvbdAIcm3XSPQA0OtI29ItrgLx4skm5JL6
-	 fxv0g6AOVxWHOCvFMdyDsF997wUWPE89W6dBkbwyi1w/x7w/ZCwspdX2NMUkK0HCSZBpo
-	 KdZlgZqDMv3y4zIoTKTX2D7NbdSkvS2Pw8Fy+sZqnRwZcyVr3gZm/bwYYdIMjk3UeEpds
-	 ncoIUdLhjFTdfJY2WB9YO6wuT0bhbfrxxqsKBab43u3HNeTesU4n8kQN3yofQd+BqJved
-	 VyGNhqhOtfuWmbrExZEkUWTQk8qhrdq5ij+00di4vDhwCQd+dvsagtoVKeRZ7F3v8nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868558;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+	b=jPxNPP0bU849pPeFK1GKZCVeW9cG5oHyiC+FrFrqnkIQxjPLZEti7Jy7nB7LA5Jo7d0H
+	 AK21DYR4LJLKxNx2A6k1C8Rv8Y5mKPMpIPchkelObIMMzZS/pH8jNANAFubvzLE6kNwrD
+	 WmnBDTu7n1Oh/rP2r/Me43Ltoz8qbwR7VROTzo16lO6T/E+N0SgzjoWT8U/e6M9Prhwn0
+	 QFGAFHKwPjfQenT434xIP5fqPV9UIoAihQiEiV2Y5nNgW3llsNHBz7M65wrQT4i2B4COU
+	 drSbi6ZHZDyOZIEaUgzt0js8NA1txOdsu0xJpxVvFmRvxgGGtcOUPVvhfrv39aEgXCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqsUoNsq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W2VcSGSh;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1347606A31A;
-	Thu, 10 Dec 2026 02:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E790606A323
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 02:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E790606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SqsUoNsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A2D1F0092B;
-	Thu, 10 Dec 2026 02:05:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868303;
-	bh=9okvgwfGsnL32VeAcoalNtWY3Fu6gC+TokSbYxrEAE8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SqsUoNsq3Ujjc2YNgs4LmTBXv+OyDF9m5vb17uEmyqNfHbPEXNTKg2VNOfiDxGbJz
-	 6376FrFX/PS7kudqMEEwKJnhUjKobwQkAyyVQ8MRk4bP4pbJLMwAtexm71SEgJsE1S
-	 oh8XTmVy0XQKOSunqsQAs7824JaH23iemErqUwEacq0955p/wchmqCiVXxXUlZT7iM
-	 +zIrNdo0gGCols/O5sCaBWjJxuH0BUwtSM7bMLCLOwbOD2WABDp08TcCqXo/sE0YAh
-	 1ckKIzGR7QmEcxde3DlqSOKJrMa5fV1P0fjXGZnuY3m8CL/+0ENJUW1S8WRXepESmo
-	 fHqZh9eVtWzcg==
-Date: Thu, 10 Dec 2026 02:04:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, andy@kernel.org, dlechner@baylibre.com,
- nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-Message-ID: <20261210020456.686060c2@jic23-hlaptop>
-In-Reply-To: <20261208040902.66513-4-me@jakkapong.dev>
-References: <20261208040902.66513-1-me@jakkapong.dev>
-	<20261208040902.66513-4-me@jakkapong.dev>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W2VcSGSh
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923d292bcb1so8861096d6.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 18:09:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796868557; x=1797473357; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+        b=W2VcSGShf25zD+oHrFUhQYb9kSvyK0bb1GBj2CC2D9q5re5fc9noE2i1oOEwIJoSm7
+         FTf+7m8NAThPLiy7lU5ROu4nktv0CNyzzRQRJuNcKSNVJOhHBjfX9sgzKTkVy/KBY56Q
+         5kErL1dz3Smsc9XCXqoCPLjG2/zpe4bJj3PMyskiNoua1R7SANJkOyso9pMGdUUOCmNm
+         73xeC7CGnx2Bx76DYZUKeVf+3JwHFMVWPlxECHkX2WodnLcwQoTWBItObYVsLki+Fi2E
+         NvWVt2yTAfMzPvRrBU0GwqFkwcdVxMkBywYAto7rqAstcbypYzxu9XYcCjJ2aias2mCe
+         Uujw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796868557; x=1797473357;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+        b=nMsmgNSGUQWFhkC4ibAE/N2Icq3bUXWIl4SAl0qlKcqL/IqZ2ORJhyM4FQ0s0f/rka
+         HYSrwOMVtEuMFSQzOEl1aTwe2fq49R9uXvB60EBBOxtrgh2XSRrm+mXRBr3inLneTsTx
+         0pcNEBPFh71c+qID10w9ogfmsxLxYqOL6mmB3anURdOpFgTTw2Y0BZ9oXnYU9ZI57WKm
+         cG05yJx1bzlkmJ5rsq1O70nSjUqHgCDpq+L0P4Ow0iFibeL52abGVIAKyXRH2zGmbjjU
+         QrEXr/aqXAeJXkiRUmSoNUgVcvOaVnZs4px6Y93O8hByKDDmv0VS3ObAErhgYeTCJ8Ap
+         Lg+g==
+X-Forwarded-Encrypted: i=1; AL+hErFcTTatW6v7z0nWTLvYkYEVGRsGHwV01VVpUCtOqr4p4BpaP9Bl5KVODaZOZqYdiuwa6Mn/cLb8R6Ub@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHa4Z0rnzFLV+qJGVvB/WM4cjoAQtALc77Bi8dp8VNgsaOYQ/t
+	dpH6UofYtREKJBEDj/YlbHhfe7ZwvTz7dNwwJfo9zgzazJ0rnTE1OTQ4S0kVrSyejuUtDFJkvK7
+	Ta+BRNt/DyQ==
+X-Received: from qvbgm15.prod.google.com ([2002:a05:6214:268f:b0:91f:312d:d5c6])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:1bca:b0:923:c21b:d3c8
+ with SMTP id 6a1803df08f44-923d270b36emr22520626d6.12.1796868556959; Wed, 09
+ Dec 2026 18:09:16 -0800 (PST)
+Date: Wed, 09 Dec 2026 21:09:16 -0500
+In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,54 +77,121 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Message-ID: <willemb.17b39b0157e48@google.com>
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and RZ/N2H SoCs
+From: Willem de Bruijn <willemb@google.com>
+To: Prabhakar <prabhakar.csengg@gmail.com>, 
+	"=?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?=" <clement.leger@linux.dev>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
 
-On Tue,  8 Dec 2026 11:09:02 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
-
-> The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-> ADCs with 4 and 8 input channels. They take the same command bits as the
-> MCP3204 and MCP3208, but return two's complement data.
+Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 > 
-> The sign bit is not counted toward resolution, which is set to 12.
+> Hi all,
 > 
-> Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Hi Jakkapong,
+> The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
+> RZ/N1 A5PSW, but with a different port topology, additional clock and
+> reset resources, and different tag control-data semantics.
+> 
+> This series extends the existing A5PSW DSA driver to support the ETHSW
+> variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+> protocol for ETHSW, selects switch topology and tag protocol through
+> SoC match data, handles the ETHSW clock and reset resources, and applies
+> a management-port frame-length workaround for an ETHSW hardware issue.
+> The binding and Kconfig entries are updated to describe and enable the
+> new variants.
+> 
+> v5->v6:
+> - Dropped the fixes patches which were part of v5 as they were posted
+>   separately (and now are merged)
+> - Patch #2 is newely added to fix module alias.
+> - In patch #3
+>   - Squashed the kconfig changes into this patch
+>   - Updated commit message to reflect the Kconfig changes
+> - In patch #4
+>   - Updated the comment to clarify the SWCTRL port speed selection
+>     mechanism
+> -In patch #6
+>   - Added reviewed-by tag
+> - In patch #11
+>   - Squashed patch #15 and #16 from v5 to limit the number of patches
+>   - Updated the commit message
+>   - Added reviewed-by tag
+> - In patch #13
+>   - Squashed patches #18, #19 and #20 from v5 to limit the number
+>     of patches
+>   - Updated the commit message
+>   - Dropped reviewed-by tag as patches were squashed and patch #20 wasn't
+>     reviewed
+> - In patch #14
+>   - Added comment about TX_ENA being kept set on RZ/T2H
+>     of patches
+>   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+> - In patch #15
+>   - Squashed patches #21 and #24 to limit the number of patches in
+>     the series
+>   - Updated commit message
+> 
+> v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+> - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+> - Added RB tag from Rob for patch #5
+> - Updated patch #6
+>   - Replaced the patternProperties expression
+>   - Added maximum constraint for reg values
+>   - Updated commit subject and description
+> - Updated patch #7
+>   - Rebased the patch due to previous changes in the binding
+>   - Replaced the patternProperties expression for ethernet-ports
+>   - Set the maximum constraint for reg values on ethernet-ports
+>   - Restored the RB tag from Rob
+> - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
+> 
+> v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added new patch to DT binding to restrict to use only ethernet ports
+> - Added restriction to validate the reg property in ethernet ports
+> - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2H
+> - Added RB tag from Rob for the DT binding changes
+> - Added return value check for of_device_get_match_data()
+> 
+> v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added new patch to restrict ports beyond port@4
+> - Added a restriction to disallow port@4 on T2H SoC
+> - Updated commit message for patch #5
+> - Fixed typo in commit message: swicth -> switch
+> - Marked of_data as const pointer to avoid build warning
+> 
+> v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added RB tag
+> - Fixed review comments from Vladimir.
+> - Added info about the IP issue and the workaround
+> 
+> v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> 
+> Cheers,
+> Prabhakar
 
-I might have tweaked what follows, but given Andy's comments as well
-it looks like you'll be doing a v3.
-Please drop the two comments below.
+This fails to apply cleanly against current net-next in
+include/net/dsa.h:63.
 
-Jonathan
+Please rebase onto latest net-next
+and repost as v7 (preserving the existing Reviewed-by tags and including
+testing details per the netdev-bot+sinfo query).
 
->  	case mcp3550_50:
->  	case mcp3550_60:
->  	case mcp3551:
-> @@ -343,6 +355,18 @@ static const struct mcp320x_chip_info mcp320x_chip_infos[] = {
->  		.num_channels = ARRAY_SIZE(mcp3201_channels),
->  		.resolution = 12,
->  	},
-> +	[mcp3302] = {
-> +		/* same channel layout as the MCP3204 */
-
-Trivial but why state the thing that is obvious in the code that follows?
-There are a lot of instances of this already in the driver, don't need more that
-I can see.
-
-> +		.channels = mcp3204_channels,
-> +		.num_channels = ARRAY_SIZE(mcp3204_channels),
-> +		.resolution = 12,
-> +	},
-> +	[mcp3304] = {
-> +		/* same channel layout as the MCP3208 */
-
-Drop this comment as well.
-
-> +		.channels = mcp3208_channels,
-> +		.num_channels = ARRAY_SIZE(mcp3208_channels),
-> +		.resolution = 12,
-
+pw-bot: cr
 
