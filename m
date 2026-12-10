@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914765;
-	b=Xj+h6/ELFXDoZro3OKSKOantKkdQnG0MvdfRPVFpO9axe4QJd8oAQWWPlFJY7LT31SSR
-	 ek1S5JHdaWNN9r9WmnM67tOltOOVS/dPRXcgx6cwk0eQED4Dmea0AWiWBk4VQcx/j8PRv
-	 Aa+1S9epco6pB7HWTqduGlRTq96YQNmpQ4zVnZ7g2zhbuV8vDiR0VsgyVnxSeag6pvxl8
-	 WdBf0lJcAyIMyqkS8Tj2DUWRwx20CreVUJwuuSyB0RS0aSKTyQfaJ3x23j2sBA8iG/MGw
-	 d5Xf/r+Gbi4RTeb13lZTiuT9ondc9kB1dK9/GwmImoUm2+WS5x8pfUcfYGszVarZ0Tw==
+	t=1796914774;
+	b=v+aF9ypnUaZ/xfdY4SJoMYqw6fFW9pVsrxNgLAKH2eq1MPEdplceJuixJJbnwqAFADj9
+	 m+X24qzImdqPkLwLxalEeYOC5nI7Y67VpnK3iL5Ongc1mDqINGtASx/i5842AMOUTVauV
+	 eY48GeKzGLIG4SN5Ys+atpG9ox4Jw3a4sKgK0Y48z57L5Wyk4UM2YkFkrCsr3vMhoSn3j
+	 fcJOQtfe+W3K75Aqi6indOlJ7vu0ppyP5XK5BpKgF20ULuLLFMOsNnQfrAe0HsYixw6EN
+	 D/aa/PEnDnmcDW9h3Ai/IOnLrY6VJYjGlzDqfdl2fXGw0orOqnidAO5Jn/vs3DW5SHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914774;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=pcLdvLWo3YXfTOml9skQG2d3jJQDaOfPYz/q7lSDJo8=;
-	b=nXCK7bUo32oXmZKPqRYhv2DfWQn3UiFJ8Y65JJpYsOGyZrUCD1sItYvG/aGJFcJW7jux
-	 6k6Mkv5p9GvHxeHl40o7lxxVvJafSFvk8rc0gjaElgQCpGTkuZ9B0YNgaLhkL2OT471jE
-	 SypAqv5MPUXXKBGDVt4X7Xju0l+e4m5phnhJP/b8kbi7CD917xiHd8OX9GsRH93Szvda3
-	 kxkQR5p1sPUuy+H+7fL7kvfaNPiBe36902J4RDoP/FCIkk5hYJ9TJB0ZtQ/opmAzbB1TY
-	 /J9NDi/nkwPv19G1xo/uQyCyPYy3MIPL68q9Nsz3CfmnMT3bAyD0BXHzm6FlpK1FZCg==
+	bh=RsWsHzJ+zhhDj/dVglmqlrwZAsLWc7t6I5YQWK/Mt6M=;
+	b=SPqjfEL4XHE0OmgfaxIUI2O2MJLzoUX++6XDVOZUzkdMBLddQlOalRxeD2LQXDfPnDTO
+	 w0IwQ4ptrMvn0yEyVTgz4fkp4FSikwGNARjLK4ml/PhVKGcVpMqaAosN9U8jupC8e38ny
+	 VVPdyyyjPXZWxYSVLhmCuX8zfOLIictonKBxlG7UK7fXHRgctTrmvGbZODOzDzQK7ba/E
+	 pFqSID8DHuat2APeFpvzm+xtGJOJ+HmAqWCh7RdwBjT3ZHPmuFx34cDwQA3/jZC0pxit2
+	 4cgtZrAE+T+kmp4ayKEZcQebJKztORv+EyxPQujH/t9G+OcfJNwqJY7ald5EDBq02kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nq9sZCYU;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SKNi9ewj;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0AF606A331
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0AF606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413A0606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413A0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nq9sZCYU
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SKNi9ewj
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 0843E1A1A12;
-	Thu, 10 Dec 2026 14:59:24 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C4CD84E41949;
+	Thu, 10 Dec 2026 14:59:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CED71604ED;
-	Thu, 10 Dec 2026 14:59:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C79EE11ED08DB;
-	Thu, 10 Dec 2026 15:59:11 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 91518604ED;
+	Thu, 10 Dec 2026 14:59:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C523211ED12BB;
+	Thu, 10 Dec 2026 15:59:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=pcLdvLWo3YXfTOml9skQG2d3jJQDaOfPYz/q7lSDJo8=;
-	b=nq9sZCYUHm7iCrRan42HcaqzetTpY+Ga2DqB+PaRhdmN4nHnQ2ef16liFYdFB3F6S738IR
-	JaIWepR7JtBExXLLjPFpedfMs78FYihCAq3rwWegpZ7CiTgrNKFV4MhnWqzNtlN4d/T8NV
-	Ku2kwCtR3m1T4JR2S80ufByKA7n30IQc85nUUlFxBt/lRj9ZiCm/NroYgROmcKSxobd7XI
-	O5mjIMF8zVVBcvxX5wGAefnqWS/bzDlKj0Y/jnPtgxLjjCpoFjT1+7OjVM73EzjnPcaVcx
-	JPREwPnW/a/N42IXF86lbf/02U/ikCj97Sx7FYOMBGEsQ32dFXnGETg/vjpp6w==
+	bh=RsWsHzJ+zhhDj/dVglmqlrwZAsLWc7t6I5YQWK/Mt6M=;
+	b=SKNi9ewjXz4wqGlDBxQtUWPIWdQoQVoi8pW/WT6+nrkytcnGJheBl3ne91/NGCdXD5GO7v
+	QBESNkYAtz+MUX4KrKHL/8fWhuMpjdALI9jpTtNCk0mbQ+pF2OJFmA4yHn1bJ9MADScLAR
+	c8U3bG/z7FBdhXZm9Y7RcMIY2+QDP1ulSg8qaa1DPkS3WKmrw3NQsEalRNf2yyNIx6+V44
+	lT4nz/1jTNFWsLzOQLPRP5DuW6RrwoG3I3MHH1tGrxjNPN0XAOa0qHPaQBIxWCT40xoHLk
+	1RTqPCnQGtGiS8GOyhp5z2ggvL7zxOZUu6eMMMqhZa6pHH6ePcGGMe7DaGyGzQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:21 +0100
-Subject: [PATCH v3 13/21] phy: cadence-torrent: rework ref clock init and
- probe cleanup
+Date: Thu, 10 Dec 2026 15:57:22 +0100
+Subject: [PATCH v3 14/21] phy: cadence-torrent: factor out DP PLL frequency
+ update
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-13-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-14-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -97,351 +97,83 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 
-Rework the reference clock setup and simplify the probe error handling.
+The initial DP PHY configuration and link rate changes both select VCO
+settings based on the reference clock and program the associated lane
+rate registers. Factor this sequence into tp_dp_update_pll_freq() and
+call it from both paths.
 
-Reference clock initialization is factored into tp_ref_clk_init(),
-which enables a single ref clock and validates its rate, called twice
-from tp_ref_clks_init(). The helper takes the clock name ("main" or
-"PLL1") so it can be reported in error messages. A ref_clks_initialized
-flag tracks whether the clocks are currently enabled, letting
-tp_ref_clks_uninit() disable them only when they were previously set up.
-
-The ref clocks are now initialized only after the phy subnodes have been
-parsed successfully, since they are not needed when no subnode is
-present. This also sets up a later step, since the set of allowed
-reference clock frequencies will depend on the selected standards.
-
-All the probe error paths are folded into a single cleanup label that
-uninitializes the ref clocks. The resets are left in their default state
-except for the APB reset, which the probe leaves deasserted.
-
-Finally, the APB reset is now deasserted before tp_is_already_configured()
-reads the registers, so the check runs on a block that is not held in
-reset.
-
-cdns_torrent_phy_remove() first asserts the link resets, then the Torrent
-PHY and APB resets, and finally uninitializes the ref clocks. The order
-matters: the links must be in reset before the Torrent PHY is put in
-reset.
+No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 173 ++++++++++++++----------------
- 1 file changed, 83 insertions(+), 90 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 40 +++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 62fc47e15de7..92f8c7ab55f1 100644
+index 92f8c7ab55f1..2c8971388688 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -363,11 +363,13 @@ struct tp_data {
- 	struct clk *clk1;
- 	enum cdns_torrent_ref_clk ref_clk_rate;
- 	enum cdns_torrent_ref_clk ref_clk1_rate;
-+
-+	bool already_configured;
-+	bool ref_clks_initialized;
- 	u8 mask_used_lanes;
- 
- 	struct tp_link links[MAX_NUM_LANES];
- 	int nb_links;
--	int already_configured;
- 	const struct cdns_torrent_data *init_data;
- 
- 	struct tp_reg_base reg_common_cdb;
-@@ -1472,7 +1474,10 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- 		}
- 	}
- 
--	if (opts->dp.set_rate) {
-+	/* ignore rate configuration if the reference clock frequency is unknown
-+	 * since the clock was not initialized
-+	 */
-+	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
- 		ret = tp_dp_set_rate(tp_data, link, &opts->dp);
- 		if (ret) {
- 			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
-@@ -2461,89 +2466,86 @@ static int tp_of_get_clk(struct tp_data *tp_data)
- 	return 0;
+@@ -1181,6 +1181,23 @@ static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
+ 			     XCVR_DIAG_HSCLK_DIV, hsclk_div_val);
  }
  
--static int cdns_torrent_clk(struct tp_data *tp_data)
-+static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const char *name,
-+			   enum cdns_torrent_ref_clk *p_ref_clk_rate)
- {
--	unsigned long ref_clk1_rate;
--	unsigned long ref_clk_rate;
-+	struct device *dev = tp_data->dev;
-+	u32 ref_clk_rate;
- 	int ret;
- 
--	ret = clk_prepare_enable(tp_data->clk);
-+	ret = clk_prepare_enable(clk);
- 	if (ret) {
--		dev_err(tp_data->dev, "Failed to prepare ref clock: %d\n", ret);
-+		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
- 		return ret;
- 	}
- 
--	ref_clk_rate = clk_get_rate(tp_data->clk);
-+	ref_clk_rate = clk_get_rate(clk);
- 	if (!ref_clk_rate) {
--		dev_err(tp_data->dev, "Failed to get ref clock rate\n");
-+		dev_err(dev, "Failed to get %s ref clock rate\n", name);
- 		ret = -EINVAL;
- 		goto disable_clk;
- 	}
- 
- 	switch (ref_clk_rate) {
- 	case REF_CLK_19_2MHZ:
--		tp_data->ref_clk_rate = CLK_19_2_MHZ;
-+		*p_ref_clk_rate = CLK_19_2_MHZ;
- 		break;
- 	case REF_CLK_25MHZ:
--		tp_data->ref_clk_rate = CLK_25_MHZ;
-+		*p_ref_clk_rate = CLK_25_MHZ;
- 		break;
- 	case REF_CLK_100MHZ:
--		tp_data->ref_clk_rate = CLK_100_MHZ;
-+		*p_ref_clk_rate = CLK_100_MHZ;
- 		break;
- 	case REF_CLK_156_25MHZ:
--		tp_data->ref_clk_rate = CLK_156_25_MHZ;
-+		*p_ref_clk_rate = CLK_156_25_MHZ;
- 		break;
- 	default:
--		dev_err(tp_data->dev, "Invalid ref clock rate\n");
-+		dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
- 		ret = -EINVAL;
- 		goto disable_clk;
- 	}
- 
--	if (tp_data->clk1) {
--		ret = clk_prepare_enable(tp_data->clk1);
--		if (ret) {
--			dev_err(tp_data->dev, "Failed to prepare PLL1 ref clock: %d\n", ret);
--			goto disable_clk;
--		}
--
--		ref_clk1_rate = clk_get_rate(tp_data->clk1);
--		if (!ref_clk1_rate) {
--			dev_err(tp_data->dev, "Failed to get PLL1 ref clock rate\n");
--			ret = -EINVAL;
--			goto disable_clk1;
--		}
--
--		switch (ref_clk1_rate) {
--		case REF_CLK_19_2MHZ:
--			tp_data->ref_clk1_rate = CLK_19_2_MHZ;
--			break;
--		case REF_CLK_25MHZ:
--			tp_data->ref_clk1_rate = CLK_25_MHZ;
--			break;
--		case REF_CLK_100MHZ:
--			tp_data->ref_clk1_rate = CLK_100_MHZ;
--			break;
--		case REF_CLK_156_25MHZ:
--			tp_data->ref_clk1_rate = CLK_156_25_MHZ;
--			break;
--		default:
--			dev_err(tp_data->dev, "Invalid PLL1 ref clock rate\n");
--			ret = -EINVAL;
--			goto disable_clk1;
--		}
--	} else {
--		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
--	}
--
- 	return 0;
- 
--disable_clk1:
--	clk_disable_unprepare(tp_data->clk1);
- disable_clk:
--	clk_disable_unprepare(tp_data->clk);
-+	clk_disable_unprepare(clk);
- 	return ret;
- }
- 
-+static int tp_ref_clks_init(struct tp_data *tp_data)
++static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
++				  u32 bit_rate, bool ssc)
 +{
-+	int ret;
++	/* DP Rate Change - VCO Output settings. */
++	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
++		/* PMA common configuration 19.2MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, bit_rate, ssc);
++	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
++		/* PMA common configuration 25MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, bit_rate, ssc);
++	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
++		/* PMA common configuration 100MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, bit_rate, ssc);
 +
-+	if (tp_data->ref_clks_initialized)
-+		return 0;
-+
-+	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
-+	if (ret)
-+		return ret;
-+
-+	if (!tp_data->clk1) {
-+		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
-+	} else {
-+		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
-+		if (ret) {
-+			clk_disable_unprepare(tp_data->clk);
-+			return ret;
-+		}
-+	}
-+
-+	tp_data->ref_clks_initialized = true;
-+	return 0;
++	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->max_lanes);
 +}
 +
-+static void tp_ref_clks_uninit(struct tp_data *tp_data)
-+{
-+	if (tp_data->ref_clks_initialized) {
-+		clk_disable_unprepare(tp_data->clk1);
-+		clk_disable_unprepare(tp_data->clk);
-+		tp_data->ref_clks_initialized = false;
-+	}
-+}
-+
- static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
- {
- 	u8 mask_available_lanes;
-@@ -2760,21 +2762,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ /*
+  * Perform register operations related to setting link rate, once powerstate is
+  * set and PLL disable request was processed.
+@@ -1221,18 +1238,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ 	}
+ 	ndelay(200);
  
- 	ret = tp_of_get_reset(tp_data);
- 	if (ret)
--		return ret;
-+		goto cleanup;
- 
- 	ret = tp_of_get_clk(tp_data);
- 	if (ret)
--		return ret;
+-	/* DP Rate Change - VCO Output settings. */
+-	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		/* PMA common configuration 19.2MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, dp->link_rate, dp->ssc);
+-	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		/* PMA common configuration 25MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, dp->link_rate, dp->ssc);
+-	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		/* PMA common configuration 100MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
 -
--	tp_data->already_configured = tp_is_already_configured(tp_data);
--	if (!tp_data->already_configured) {
--		ret = cdns_torrent_clk(tp_data);
--		if (ret)
--			return ret;
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->max_lanes);
++	/* Reconfigure registers associated with link rate */
++	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
+ 
+ 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
+ 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
+@@ -1590,14 +1597,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
+ 	 * PHY PMA registers configuration functions
+ 	 * Initialize PHY with max supported link rate, without SSC.
+ 	 */
+-	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
+-	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
+-	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
 -
--		/* Enable APB */
--		reset_control_deassert(tp_data->apb_rst);
--	}
-+		goto cleanup;
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->max_lanes);
++	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
  
- 	for_each_available_child_of_node(dev->of_node, child) {
- 		/* PHY subnode name must be 'phy'. */
-@@ -2783,29 +2775,39 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 
- 		ret = tp_add_phy_from_of_subnode(tp_data, child);
- 		if (ret)
--			goto put_lnk_rst;
-+			goto cleanup;
- 	}
- 	child = NULL;
- 
- 	if (tp_data->nb_links == 0) {
- 		ret = -ENODEV;
--		goto put_lnk_rst;
-+		goto cleanup;
- 	}
- 
- 	ret = tp_dp_reg_base_init(pdev, tp_data);
- 	if (ret)
--		goto put_lnk_rst;
-+		goto cleanup;
-+
-+	/* Enable APB */
-+	reset_control_deassert(tp_data->apb_rst);
-+
-+	tp_data->already_configured = tp_is_already_configured(tp_data);
-+	if (!tp_data->already_configured) {
-+		ret = tp_ref_clks_init(tp_data);
-+		if (ret)
-+			goto cleanup;
-+	}
- 
- 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
- 		ret = cdns_torrent_phy_configure_multilink(tp_data);
- 		if (ret)
--			goto put_lnk_rst;
-+			goto cleanup;
- 	}
- 
- 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
- 	if (IS_ERR(phy_provider)) {
- 		ret = PTR_ERR(phy_provider);
--		goto put_lnk_rst;
-+		goto cleanup;
- 	}
- 
- 	if (tp_data->nb_links > 1)
-@@ -2820,33 +2822,29 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
--put_lnk_rst:
-+cleanup:
- 	if (child)
- 		of_node_put(child);
- 
--	for (u8 i = 0; i < tp_data->nb_links; i++)
-+	for (u8 i = 0; i < tp_data->nb_links; ++i)
- 		reset_control_put(tp_data->links[i].lnk_rst);
- 
--	reset_control_assert(tp_data->apb_rst);
--	clk_disable_unprepare(tp_data->clk1);
--	clk_disable_unprepare(tp_data->clk);
-+	tp_ref_clks_uninit(tp_data);
- 	return ret;
- }
- 
- static void cdns_torrent_phy_remove(struct platform_device *pdev)
- {
- 	struct tp_data *tp_data = platform_get_drvdata(pdev);
--	int i;
- 
--	reset_control_assert(tp_data->phy_rst);
--	reset_control_assert(tp_data->apb_rst);
--	for (i = 0; i < tp_data->nb_links; i++) {
-+	for (u8 i = 0; i < tp_data->nb_links; ++i) {
- 		reset_control_assert(tp_data->links[i].lnk_rst);
- 		reset_control_put(tp_data->links[i].lnk_rst);
- 	}
- 
--	clk_disable_unprepare(tp_data->clk1);
--	clk_disable_unprepare(tp_data->clk);
-+	reset_control_assert(tp_data->phy_rst);
-+	reset_control_assert(tp_data->apb_rst);
-+	tp_ref_clks_uninit(tp_data);
- }
- 
- /* Multilink PCIe and USB Same SSC link configuration */
-@@ -3029,12 +3027,8 @@ static int tp_suspend_noirq(struct device *dev)
- 	for (i = 0; i < tp_data->nb_links; i++)
- 		reset_control_assert(tp_data->links[i].lnk_rst);
- 
--	if (tp_data->already_configured)
--		tp_data->already_configured = 0;
--	else {
--		clk_disable_unprepare(tp_data->clk1);
--		clk_disable_unprepare(tp_data->clk);
--	}
-+	tp_data->already_configured = false;
-+	tp_ref_clks_uninit(tp_data);
- 
- 	return 0;
- }
-@@ -3049,7 +3043,7 @@ static int tp_resume_noirq(struct device *dev)
- 	if (ret)
- 		return ret;
- 
--	ret = cdns_torrent_clk(tp_data);
-+	ret = tp_ref_clks_init(tp_data);
- 	if (ret)
- 		return ret;
- 
-@@ -3069,8 +3063,7 @@ static int tp_resume_noirq(struct device *dev)
- 		reset_control_assert(tp_data->links[i].lnk_rst);
- 	reset_control_assert(tp_data->apb_rst);
- 
--	clk_disable_unprepare(tp_data->clk1);
--	clk_disable_unprepare(tp_data->clk);
-+	tp_ref_clks_uninit(tp_data);
- 
- 	return ret;
- }
+ 	/* take out of reset */
+ 	tp_dptx_deassert_phy_reset(tp_data);
 
 -- 
 2.56.1
