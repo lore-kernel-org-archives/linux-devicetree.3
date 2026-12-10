@@ -1,58 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892531;
-	b=3QF2OZ7yho1zV6V6Rq3l/U5/TpAbdmxTb7r0P2a6JBfh3YNeF/jY8qKw6pE02SGwPfWZ
-	 BoQ/OGmiCVH72ifB1fhQuZe5N/4Sko2aEBIMchU8mXp62Z0Xyu0A9laZxH1zDUuGLkMNa
-	 h/6mUyn/gu7T9xM/06w+1UsQH4GE4SAR2egXcigkPnf8hQs98CWG/RLg2uYMf4chMX1vq
-	 xoRa5maEv+73L8XONbBT1jUdnVBHyx/yk5drPPfWRQs1SYXVQ6G/qazPAatdtn80BBBTs
-	 Mgd4Z5LzgaPDh0DhuwJ7KiDKLBXL/JqOBohKe4IqSI7DKigYBYJcsOdyyBPz18CLJog==
+	t=1796892630;
+	b=k8hG6stO0M/9PDecIVDCB1poZuA+5QYdQ9NjGUYt0h89GxIv7CDXXIbQQ6GBZukC8MJa
+	 ESOvfPfHVKfzBEHQdmz72Ezd10IG0Ob+FgLA+MaMKb+xZRwlcLSYqrTPmuVt1XaUTAGPL
+	 /Ae0ERB9dg6QIy7b3Qof0WIi5uJ5rm8G35Wr6RyvP31/HsKfe+h78PacYtz0FSWj2IgnE
+	 VQ5gZSaXDkOWJzWLusUxU4QFxpydjHE4dA7bQ16+o36gwTSVk4qW31nlbZGB1XZh5a9SF
+	 enoQWJHZ0J114OxUBetm2KImL5Je4f797NkT9MhhE8bbuHeFCj1+4aWLrHYbAdVlzeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892531;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zVrC2sQRWD5meLThyz5j9pW03BCyGVF/83bcqk/fWYY=;
-	b=jslwrHF/P/25DADjyT8B9jBkJKf3Jfiuh0bh7Bv485yPJ4XBUCg+j9qRzqq2Xd86Fdyn
-	 SRvUhLA3MblxPl44iS1sp+btizhTSZj/hAMBa34YKfjdowC1iftbibZpTIb8Yt3nrPKtm
-	 sroSozaWXnLYEOU65ddPpnoeSm3CHVV9gzp983vtrgi81byFVgfLltHZ8aDnakR08HkmK
-	 lyROHg395MIiEPfKXeGzO8SmXmIb3jbvVFBXw8WW9Y/OZM8xBq9CmBwHlcAYE8yOyv4YF
-	 rAfBpbJpafMU6w+XpfXlpU5/WaQNujgRAnLdXz0C1D2J6Nqa8DOuKCuLs5m42An2wvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892630;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=E/Ilo7na869+cXw0OjePSoWBd0KjOfcIywahgAQJ5AY=;
+	b=wLvnH8/ys1BkYrGW84eWvPRDgbGfZ+nByOWFOV2aVfe2MwGSp/+CYeirX72+ymZa2kHx
+	 XBb7+TwQ7Anui50Cr4C5mWI1lb8toSSmveT3+Ry1qfCV6UvopITGtRwqvIV3VhywuFVcX
+	 zryOqTr2VX9UtEenlvpwuHTY/aiL0oy0DmPTCav7LT0RHvQ+Vg1lw2a22VusUJ2AchzUg
+	 jlPWxmkNntaTelRv3LcHUrTUi4bkbj513dY/qAKoVxd/v5vfCpPtqzW9v7o1QzhHloos2
+	 KRV1cdCb6S5JxEPJiAne7/yRfXORA2ALBSYV1JHlJT6b5qPJNzpt8QzqbYUQaChdhhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J835rCpg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=FT0aHhPZ;
+	arc=none smtp.remote-ip=156.224.83.241
+Received: from mail-m83241.xmail.ntesmail.com (mail-m83241.xmail.ntesmail.com [156.224.83.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D706606A31A;
-	Thu, 10 Dec 2026 08:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C447606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C447606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J835rCpg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5731F0092B;
-	Thu, 10 Dec 2026 08:48:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892531;
-	bh=zVrC2sQRWD5meLThyz5j9pW03BCyGVF/83bcqk/fWYY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J835rCpgELdGUQf53KqxL5smcv2dAOkL5GQ4W92PwyIXd4ksG/76OTDmyMC0ixmYq
-	 ddCOxyJgxI20fpX5bvcvKoPEwpCtbMUfE9y5f/+faVahsb0jFRnFQZh13Xso1ZXbHy
-	 4BBxpwIKtahTQvLImImMQO8Ds9e/PAy10/k2T3bEWiW7lg/AwpA0BI+iXqcKKQKXnu
-	 MavyxkoakxB9QKB2TalE+GDcTUbyO8lGnwxjbHpi9qOxvek+tVb4aEwNRnX2U7WC5j
-	 BRpJJuGHEaqzorDZp0KEEzIIk2p4klY6tZGp2wBtknLLoLQjHFDo3ssKo/zMdW34Po
-	 VPOl7wwNVGQ5Q==
-Date: Thu, 10 Dec 2026 09:48:47 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Charvi Mehta <charvi.mehta@arm.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Rathinavel Sankaralingam <rath.sankaralingam@arm.com>, 
-	Shobhit Pandey <shobhit.pandey@arm.com>
-Subject: Re: [PATCH v2 27/27] media: MAINTAINERS: add Arm Mali-V76 VPU driver
-Message-ID: <20261210-sweet-remarkable-stingray-bcce54@quoll>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-28-charvi.mehta@arm.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=FT0aHhPZ
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706f6b397;
+	Thu, 10 Dec 2026 16:50:17 +0800 (GMT+08:00)
+Message-ID: <e96d4cff-b09f-4003-9d98-015ee3181034@rock-chips.com>
+Date: Thu, 10 Dec 2026 16:50:16 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,41 +48,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208175752.2626037-28-charvi.mehta@arm.com>
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject: Re: [PATCH 2/3] phy: rockchip: snps-pcie3: support per-port internal
+ refclk
+To: sashiko-reviews@lists.linux.dev
+References: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+ <20261210075821.3039234-3-shawn.lin@rock-chips.com>
+ <sashiko-outbox-260533@kernel.org>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <sashiko-outbox-260533@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25f256b6603a4kunm3478eedb15d83b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkJPGVYeGhgaSUkZTh
+	lNHxlWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=FT0aHhPZAR1RPbpcpkU8zxP6SDxKfuzirIgbc/klAdOw8qetZaq+B2v49YTy1p1eEPMLSoEY80zEQfecKwEIB3xz7TG8nx9LT328V/EM8tUBJQAMeZX2nWbcCRr5M56nx+kgMOptX9OfrKZH+8HynLmFFwHElM+X2p6wmwLp+mE=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=E/Ilo7na869+cXw0OjePSoWBd0KjOfcIywahgAQJ5AY=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 08, 2026 at 05:57:40PM +0000, Charvi Mehta wrote:
-> Add maintenance contacts and file patterns for Arm Mali-V76 VPU driver.
+在 2026/12/10 星期四 16:30, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] phy: rockchip: probe rejects valid mixed per-lane
+>    rx-common-refclk-mode
+> - [Medium] phy: rockchip: rockchip_p3phy_rk3588_init() never restores
+>    ref_use_pad
+> --
 > 
-> Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
-> ---
->  MAINTAINERS | 10 ++++++++++
->  1 file changed, 10 insertions(+)
+> commit dce75aaf7a0b9cedf75a9c2cc2bd5c0093a2f873
+> Author: Shawn Lin <shawn.lin@rock-chips.com>
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba4249428e522..194ecf797d568 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -2409,6 +2409,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-arm-mali-c55.rst
->  F:	drivers/media/platform/arm/mali-c55/
->  F:	include/uapi/linux/media/arm/mali-c55-config.h
->  
-> +ARM MALI-V76 VPU DRIVER
-> +M:	Charvi Mehta <charvi.mehta@arm.com>
-> +M:	Vincenzo Frascino <vincenzo.frascino@arm.com>
+> phy: rockchip: snps-pcie3: support per-port internal refclk
+> 
+> This commit adds per-port device tree properties on RK3588 to select the
+> internal ref_alt_clk instead of the external pad reference clock by
+> clearing ref_use_pad in PCIE30PHY_GRF_PHY{0,1}_CON6.  It also requires
+> both lanes of each port to agree on rockchip,rx-common-refclk-mode.
+> 
+>> diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+>> index 6bbf4fdb034f3..ed1595ac2eb9a 100644
+>> --- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+>> +++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+> 
+> [ ... ]
+> 
+>> @@ -207,6 +212,14 @@ static int rockchip_p3phy_rk3588_init(struct rockchip_p3phy_priv *priv)
+>>   	u8 mode = RK3588_LANE_AGGREGATION; /* default */
+>>   	int ret;
+>>   
+>> +	if (priv->port0_use_internal_refclk)
+>> +		regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY0_CON6,
+>> +			     RK3588_PHY_CON6_REF_USE_PAD_DIS);
+>> +
+>> +	if (priv->port1_use_internal_refclk)
+>> +		regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY1_CON6,
+>> +			     RK3588_PHY_CON6_REF_USE_PAD_DIS);
+>> +
+>>   	regmap_write(priv->phy_grf, RK3588_PCIE3PHY_GRF_PHY0_LN0_CON1,
+>>   		     priv->rx_cmn_refclk_mode[0] ? RK3588_RX_CMN_REFCLK_MODE_EN :
+>>   		     RK3588_RX_CMN_REFCLK_MODE_DIS);
+> 
+> [Severity: Medium]
+> Should rockchip_p3phy_rk3588_init() also explicitly set ref_use_pad to 1
+> when internal refclk is not requested?
+> 
 
-At least maintainer should ack the nomination, although reviewers co-uld
-as well as this will be obligation on them to keep reviewing this driver
-code.
+Not need for that. ref_use_pad is always default to 1.
 
-> +R:	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>
-> +R:	Shobhit Pandey <shobhit.pandey@arm.com>
+> priv->phy_grf is not cleared when priv->p30phy is asserted, so if the
+> bootloader or a prior kexec kernel cleared ref_use_pad, the PHY stays on
+> ref_alt_clk and fails to lock or runs on the wrong clock source.  Writing
+> both enable and disable values unconditionally avoids stale GRF state.
+> 
+> [ ... ]
+> 
+>> @@ -401,6 +414,30 @@ static int rockchip_p3phy_probe(struct platform_device *pdev)
+>>   		return ret;
+>>   	}
+>>   
+>> +	/*
+>> +	 * A port has a single reference-clock source selection, so the two
+>> +	 * lanes of a port must agree on the RX common-refclk mode.  Reject a
+>> +	 * mixed configuration instead of guessing which lane wins.
+>> +	 */
+>> +	if (priv->rx_cmn_refclk_mode[0] != priv->rx_cmn_refclk_mode[1] ||
+>> +	    priv->rx_cmn_refclk_mode[2] != priv->rx_cmn_refclk_mode[3]) {
+>> +		dev_err(dev, "rockchip,rx-common-refclk-mode must match for the two lanes of a port\n");
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	/*
+>> +	 * An internal reference clock only makes sense together with a
+>> +	 * separate-reference-clock (SRNS) architecture, i.e. when both lanes
+>> +	 * of the port are out of RX common-refclk mode.
+>> +	 */
+>> +	if (!priv->rx_cmn_refclk_mode[0] && !priv->rx_cmn_refclk_mode[1] &&
+>> +	    of_property_read_bool(np, "rockchip,port0-use-internal-refclk"))
+>> +		priv->port0_use_internal_refclk = true;
+>> +
+>> +	if (!priv->rx_cmn_refclk_mode[2] && !priv->rx_cmn_refclk_mode[3] &&
+>> +	    of_property_read_bool(np, "rockchip,port1-use-internal-refclk"))
+>> +		priv->port1_use_internal_refclk = true;
+> 
+> [Severity: Medium]
+> Can this check break existing DTBs with mixed per-lane
+> rockchip,rx-common-refclk-mode settings?
+> 
 
-None of these two addresses ever sent any messages to mailing list, so
-please confirm you understand obligations coming from reviewer status
-and the statement of oversight.
+None DTS mixed per-lane settings. Only rock5b uses it now.
 
-Best regards,
-Krzysztof
+> The binding defines rockchip,rx-common-refclk-mode per lane with
+> minItems: 1, and RK3588 programs each lane independently.  On a
+> bifurcated port using external ref_pad_clk, one lane can use common
+> refclk while the other does not, so returning -EINVAL breaks the PHY.
+> 
+> Because of_property_read_variable_u32_array() accepts 1 to 4 entries and
+> leaves omitted entries at 0, valid 1- or 3-element arrays also fail
+> probe.  The check also runs on RK3568 and when internal refclk is not
+> requested, and this probe rejection is not in the commit message.
+> 
+> Since the internal refclk checks below already require both lanes of a
+> port to be 0, does the pairwise equality check need to reject probe?
+> 
 
