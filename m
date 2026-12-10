@@ -1,106 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902481;
-	b=vVMAlyURVqGBwNnLpO0znqzgvmhtmVHlMAN4F8DD3aF36mJbZQPYOtzcZ5o3+tPzEud/
-	 u4ooNukvGt0pkQgLL5ijbs29PokJU+JlOuRsgmVx64LAscFK0XbZeD8uRjp7n85x6uq1w
-	 KPnw7olPrTtfJRaJFqUEn/aPHMHW/6QEtALwTOptmbkf4qS0EZ7vyYvC1vDJRxaMpf06z
-	 Z+O1gGoCVWPabsvtMX4LRYx9AMuF5r+93tiPPHR84SfvG7Ob4BQegWMM9PaIXLzKMJb1/
-	 5JLgcqlqGkxJ4EBV/HitrM+DMGtIRT+HGAhbseHeIszv0NZn7qynIXL0vUVHKOEEl+g==
+	t=1796902491;
+	b=Y7dOjmXwQYSVVUa7tHYjeDFeotdkeEie/+ESzEMRJq57fihdFBqqVEzP1ulBI7LAY5aH
+	 tw88bdf8YJ47Q5o1zIllE2GLqmMx9zNGLX0r3HVa8RdWGBRF1aEozAicY+4x7CmlyNcxL
+	 6stz3GlbBUYK0/LP+Ih/rnP8CjmogLPQsoWGK4Ya54Hi0sWKcMldn5SgmYzG8nkFldElS
+	 OUXGgchUQoyjLIrS1AhWBeuyaq/zVgvwKmdFXwfLUT9gATztWYMYAvnagGtK2fSLlA0sU
+	 1tjF8O3xT3TYB19xpsdFyef/asLJ9CGUJa4Q2q8s2Gg3Kr/m4HEW5fTsaKNCojDJNsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902491;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VEO1uPmxqfQx+DMm00odI66O2j+lj7AD7bSec8S91oU=;
-	b=cdiR/eKkBCyJoq2/ZvQ8DSRoahZqrFkWWo6vCqLochUDYNrZmPZXY9M9c9XojI2qXGfV
-	 Ye5e1QwwINerJ9a0ieUuc/rHVnzlz30oXhPLd3nGvAlzAfLOehBYSC12Gff2qL9fq1En7
-	 c8Cxns0osTYi27zUZIGpY03qlilIK3Wfrnu/6IRW4fFEgkE7ZEOzlyb46gNTLaiNtCii9
-	 4OR2UdSFLenmt4HNAh9nHefqGl2ZtPXMbMq9aeRH6ttOoraI0VArcAVvqpxUdwMFmrUX7
-	 r+PL409GvxVmaaaAnT0wRR5iB5QAH69JHlfpb3+f5O38JQY4DG5LfjtyQoGW0B3KL5Q==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ROmJkiwAICt5UVhNGr45+jmC1/aFibE0CzHQj7gFSO0=;
+	b=duUO4oTHfB385m1CYcWLkU8dgoS7DD1nrM2aqTYjLfNdlWwGEPU4mY2cAcEzYmdgwPEP
+	 Ocvv652XpaPX9/E8qR30vzrQYaP56zxEY7j/I4w7oBTnkuQL7E6o8zu57ljfcCDvEE8qZ
+	 LM0oi0EwlYLU3CS4360EyM6KjHaM1BCwmzZ96SvuKCXZ/fu5Exk12/knkKVOMhia4BzTF
+	 xdbnLE39j7AfXXTxaYzEwgEccbPMQ7wAgMG3uUqmEz5epg48ikjpQWdoLDQ4/mjYmhZr7
+	 cHsTHLEauBijWmw5GD0qWjdpD27fhGLh7xEPMF3FIQs3DZ3vM3EuTl1spTbS75nDIjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PRGPCwWh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AJfhjsaN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VtuEa2hJ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J8Nj0fN0;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F74606A334
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F74606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEC9606A329
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDEC9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PRGPCwWh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AJfhjsaN
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8srSK008294
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VtuEa2hJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J8Nj0fN0
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAK17j2669097
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=VEO1uPmxqfQ
-	x+DMm00odI66O2j+lj7AD7bSec8S91oU=; b=PRGPCwWhVZ7ah+o0HvhwKtyKXps
-	1nGqzlUPNGKAGUbYSI+REgJue3A1V8tYWkwQUmpx3/cYBZwHNPdVxpDEs2+cRdje
-	CAiCrm30ctqMP6rDp8RF+sVsoTC7DlcBGS6jz+OaMoYsuUNs+DHUy5OQY6yYx2nP
-	mNzJZS2b910V2Er3q/BY8dWcnrQE9VZfmNfe/j5mqTi0G/5wTqd3aw6MTBF+stDF
-	/5c71yWYxzB4trerpDn0I33aOPCyITpViHaq7bgtNq0j0gvGjJXZ+OC+/F1YV9pl
-	3Qw+1DL+FkgasJi4K5YH+QkQ+5296AiFSfqx3W7ImneQ2asHmqCK4Em9Pbw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg03bmk-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=ROmJkiwAICt
+	5UVhNGr45+jmC1/aFibE0CzHQj7gFSO0=; b=VtuEa2hJJ4aYxWING7zkrYAYcDG
+	haw5ECTOhFYtqrR3bu7EJQzHaU6BZG9LPvb2S5YxElo2Z82w2vOVI5yPi14GkUn6
+	P7AvR7rpKV7q87F2Ks1uo/b6q5Y3vmaLSnEKFt5UISQGVdGp81hZbbZP72bcfw1m
+	xnBf6IvBXkUz2yV4k2R1k5CnJxh84k+uVmc795p4PDS9ysqa6rPVBJrnL9MXSmoi
+	Do+D8LdxWPP+gerJCQf0erurOMBCkacP1NRiL4/t+eWQVxu6asI9SbR0tHgrkY8h
+	eIHbeZsvjIJ6h5y8OFsdhpIOC2wDTegEkjwKU4yFZDYAzhXBeI/eVLUh2cQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s07y5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:39 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f3fd180b58so25784305ad.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 03:34:39 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:34:50 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso22403805ad.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 03:34:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796902479; x=1797507279; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796902489; x=1797507289; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VEO1uPmxqfQx+DMm00odI66O2j+lj7AD7bSec8S91oU=;
-        b=AJfhjsaN7KWbEBSN9Z7cbTJA4SPyNeeICegB5twfthSyQIW9nxhtvJw/bOHI74jbs5
-         ugHPju9UYTF2XNsbs2aZldsYP9d/ufAtzSYLxaeIcFSD/bCaDBUxuzVy61md6t3cBeYM
-         n+MXynXixC62fvF07V8UGa5GWCtJL8kKJx0Yy+BGSjVcN1RzBZ6tiosfZgSxlOZjLSeb
-         CvNbeNTe7+VAcyvdwYL2SBNJ56sY7TW7gJVCb3ZOKWkFxP99bxypqNcCCJ2pag5g3iWu
-         8244Utm2418Q6NZJ95aX13o9dyVT9vWamERQ4PWg46w6NJm2iFwiao2CsLe9vM4R3cp2
-         93vg==
+        bh=ROmJkiwAICt5UVhNGr45+jmC1/aFibE0CzHQj7gFSO0=;
+        b=J8Nj0fN035Z/4WV961CMkZpA7IOY/ka/yqzhQ8Kglc/oHl92KX6hpUwT6Z8GybuIZt
+         zzbRcNk0OcY3cm6nvd3+n5PIxB68RJ6ZjD3RxVr8lOW5kRxtgDamm8/jLgRwvBtBhx2K
+         k9q3t0Y0OLWBaF8NLz/hLtaHkExmL2YbWFg9sWe67myTdG7VhZxd+Lx3N9Mag1DijbIO
+         rcEtq5VZ+zv8QV98NjIW3/6SEl1EWZGN7+YmGQRs0aBTxWjFtE4+I9ZhKctXpI7BxAXf
+         ntZTN12HcQT0bGrIPLBsd8TTXLqc1FvQuvJSaKRIF2JLFQlY7FpVROgDFAYtSggarC9b
+         FoMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796902479; x=1797507279;
+        d=1e100.net; s=20260707; t=1796902489; x=1797507289;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VEO1uPmxqfQx+DMm00odI66O2j+lj7AD7bSec8S91oU=;
-        b=E6padvsx12oEEua181UNtudxjAi94wpOortlP6o8xThcQmmJKw2DuWhUaNyx1BMcND
-         EVY6DUu7pYqPowv9aIn5kKOLIHOKkS5vBsMzAkugZlD5FYknJOK6fypnIQ6/Srad7nRz
-         KjH3Rp3//H+j42cyltHI7CJ4P5VBTg76SeurlOidEcKYe4TsxsNB0BKYn5Vn5f2zIcrF
-         tZzhuKsOj/40E9C6c5K+mPLIkRuy39zYmfXlMaaUGFQSgXqUjxo0f0sfN23Dl9BOh7KD
-         EuDJSPfGhzX1ukqkhL47o2IYIddo9YZzp4bWzwtWwUKYMFyOjG4wrO1+h8Y7xN5/EB4j
-         w9vQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPdQptdrTuMrptW+fHmwYJqVJPVL4Sj99IyebI0zViub6PpP2QOgiIMTZaoUgDOLWrkpz6U5YeGC5v@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/YBoyldsOanuTpyHhNxZEgXfVjqLpUBWJerddEVrjPCS9dYp6
-	60+4ZkSCl5NN5wNuM9AxMmE/sEOCK8AcIRLdqpZDX3wbJMcM9hff0FFrdA4c8lpNa4s7OWkx1GY
-	9bo0WgKo4RtQa5A7sbEVeiNQ4f52+O0AGSAdk44CMAIBfk0pQkTx6rXNDaSDT7mI6
-X-Gm-Gg: AZFdTZfh4IfbGFd09Hr+QVwJCE/iPXUbtXAtbh58uI+CGWLflI5qGYdjUGU2xjYi75l
-	eYzxjDZdXh90KBC36P4SqcaNg/xnYP8oV9uT/+6HzoyE93FcEHQBFzA1wEPBw/Eq/iKWXSYTprI
-	qGya4QaM8rpYenogbi5n6syBgRji6jZhQ+vFc1ypVCAIJ9Zy5hi5JZjUIJHev2bh6hD9+BX6SRv
-	2CYGtIYpcXWalUtR8wqx1WLPSojYMXFqj0aMS/pfqgWwFHXv/sUt68zmESmeUUZ12c/EAdpZkMt
-	yZ3F6ybmFb5EzxwZX/0ZPNeiNKBi2D4xjwT4Aj4qQytitN4ooWC+WGSgoTva6VBt5hAfYUQL7A+
-	6EPfwu+Fi+AQl22h33+H4ryNthU/iVvYFUyJUzYJUDAFDq7UJko36H+U3SdMsxCLy5xQONyxNI/
-	UgZYsryg==
-X-Received: by 2002:a17:903:1b6f:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f42c3ebbafmr61969875ad.19.1796902478795;
-        Thu, 10 Dec 2026 03:34:38 -0800 (PST)
-X-Received: by 2002:a17:903:1b6f:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f42c3ebbafmr61969535ad.19.1796902478299;
-        Thu, 10 Dec 2026 03:34:38 -0800 (PST)
+        bh=ROmJkiwAICt5UVhNGr45+jmC1/aFibE0CzHQj7gFSO0=;
+        b=wF25YgjSBdSRNnXa8O6NAXquMrileW6wBZDIXk+Kesijn2d0rlMjfqwxCEgTZNtG7J
+         EZ+lCUB3XJrqhJzkB/kG683k0qniss4JHjUFE6ABEO8LGAtqIDzS8OGYa64/xPl362Uo
+         30+5VNUrH9QgE+wxE8Hz/HUvW/FcNFPFvz5Azf/mHSILLMs1uCl6fcnSsHo3P/8/6kv3
+         /8/FBYvBIodqzkCBn/BCILP3T7dYQQBL+A6DfrOMgwznZCZ+2KGfmM9XxLu4AaYimj2r
+         r4d6pQt5aWWLixpbilw78L+bdLosus0tN/Z1gkhYEK0Shx4Lj8lpVtBa0kSnivGpjjSf
+         2Iew==
+X-Forwarded-Encrypted: i=1; AL+hErH/lq6KOqR1jv2VfXNw8iiqLV13f3sV8zJ2sObesiVWfl9tRnIKFSgCxpjAcefmip2I2B0OgP5RxMcS@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJTZsQTP5AAa513MB1PCMOqsSbnO1uDFEUaPkaC7xatFGcm46K
+	hD1+LooB3eYqeIbW3LJQobarSs7LbdGViKJmFgO6GZDqGcvyjPTn8LIFsr2IXxf2bt9pYrN4tUz
+	x4Us9ZpIvNwsErgYffOADuVC9Ld70hEJGuEIr6ssng1IO/fj/3QkTom9foN7ejPxc
+X-Gm-Gg: AZFdTZcsKC53TnJh4dBb5xO/GgR2c4KkfYWhEFVELef50Ig+ozooY3XJ/gbwy6IpE76
+	wgvz6xsgAeZnbns0Z1SPD1Dbf04GyQrCKywL0DzuENutMBmk7x08jbvwiX5NP9NgTyuNv7Aj/bJ
+	hRAT0/iFGR2vJ6oIojulBq2hJv8xRrkzBv3CenHKG6hByb5KMvHX2z7IkIkoYmkzxEJltSBPXXc
+	q4abVR5JfgP2gBzq/V0deaz7sJv5p3PbS4TP2Hbu/PPHoJjEn4OGoswwKEKgM0jRPy5MVVRdObL
+	GePUno7nm8IhpUOfavqV5E4XlD074c95euKUjzz9yWRfDzKOcoImB3xtqHxDQDO8LkLEzM5UqJU
+	LrZgPWc8DaPcwQOi2AUSxx3TKlMfE0H5ZdSYjxzqPPttMLFSm58NEVSf6eKOL0g7Fv2wmSTN++h
+	Vb55QmfQ==
+X-Received: by 2002:a17:903:24c:b0:2ed:a66:cc7c with SMTP id d9443c01a7336-2f42c4354a6mr56112085ad.40.1796902489299;
+        Thu, 10 Dec 2026 03:34:49 -0800 (PST)
+X-Received: by 2002:a17:903:24c:b0:2ed:a66:cc7c with SMTP id d9443c01a7336-2f42c4354a6mr56110145ad.40.1796902483986;
+        Thu, 10 Dec 2026 03:34:43 -0800 (PST)
 Received: from hyiwei.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c4124bdsm38329545ad.73.2026.12.10.03.34.33
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c4124bdsm38329545ad.73.2026.12.10.03.34.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:34:38 -0800 (PST)
+        Thu, 10 Dec 2026 03:34:43 -0800 (PST)
 From: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
 To: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
         ben.horgan@arm.com, andre.przywara@arm.com
@@ -110,9 +110,9 @@ Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
         linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
         trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
         yin.li@oss.qualcomm.com, Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Subject: [RFC PATCH 2/4] dt-bindings: arm: mpam-msc: Add arm,mpam-fb property
-Date: Thu, 10 Dec 2026 19:34:17 +0800
-Message-ID: <20261210113420.128-3-huang.yiwei@oss.qualcomm.com>
+Subject: [RFC PATCH 3/4] firmware: arm_scmi: Add SCMI protocol support for MPAM-Fb
+Date: Thu, 10 Dec 2026 19:34:18 +0800
+Message-ID: <20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
 References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
@@ -126,97 +126,305 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: cx3cTD2FTYleXnX6PwP6xuVT1LdmT4GR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX8hlm20uuJHbu
- flgZoLVqllF0DgQ3uZ+xCX35BK3EJyE56r/Ev41AvKXVmxqifpsAcKDOxoT72q6lM6eJiLTycAR
- aRw89FGGicgpD0VUY4nj+G+/dxAMGxnkL+EyEm5kbbe7umllio+rNCeasyj00OXHcEyQRCsVZjE
- Xo6b6UNXh/mlp70bthJKGELjNgaHNFPs4DcOJcYhFBjptPJPweqoJqFw1aJIWO/GEqHK/JlyjOP
- 3FHYQuZQokkTkpzc+OobEhtEZZTmdqtt8VyQgKKzTlbWbccfD91FCubxcruiqd73ne7qxrVeo3m
- PiHpwyZCCF2AmPEtbq6UnI1d+6Y0pOQcqctiGznBYp41XzUxymNtOVuKY9O/605Ph/Q6s89VdI8
- dUT9vvNkRTx3OTqeX31xsEIc1rtVkvrsRA1bHWk+JPZrmNiyHOCciEytlsIJyeTzKRKHrVrmV0m
- RECooh/lAFHlAKc7V1w==
-X-Proofpoint-ORIG-GUID: cx3cTD2FTYleXnX6PwP6xuVT1LdmT4GR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX0qx3jw9mquXt
- KOmd8zaIAXSUO0rmyURkGEXBBVBPzADrd1W9y9cufBFKpmCapTNaDJaySH6GaODD6xBhGHucwbw
- LdgK0qZHAqOHcSVekkICr8shkxcr/2E=
-X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1a8e4f cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX0aSnZZdIMNQK
+ njGxqELQKAvYiHk3i/I4ahaCWwzchTKCyvZPrRwbh0BOWvTO1IfnhiaF1WZ7bcdTmLXkw2nXS6F
+ wT+vFjxOLwnqoXXyD+Zuw0/w1OAVHaXJTdvKnp4uT30ok7JPgeXJoy8lLZKOgfXr3eg2xG0EkZH
+ srFSDyZIBZ7YbksOKXShzJVMXVM3Jm1g7pWy5SofEbGK/3xRGZr9MaiZuD7rxInbM/w+S3cfjDW
+ oX/VkKGUSePkHi/egj8GPvAxGA7GCE3l5v7lS+FPsZqVImXxpEBAGrOgUgLJHG3BAsNZnDG5owi
+ rOzaQ8dxCVO5TiAiB84TRZvoLhFoNch1lpNQPTl6WOV4uGTqVLHG5zHDfvroqlYHYIgJIU/DEwo
+ bweive4uHqLyO5e0iLdjqATdMbJ0juh9/hlzN2gydbOsQkeydbvDbFXiIEr4Y+FOzs16xavfeys
+ wox/bzVY/SzlIjtKumQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX1lQZ39yZLmGe
+ s63m2668KMINOkEZj31Ye0XZ6P0j34Zqul7ePQsqzdSiNP+sCD7/1fg/VLZO5mLYbIoMSOrUnt0
+ 0LZ/VI8c6QdQmvBzSmnBLbV1SWj5r88=
+X-Proofpoint-ORIG-GUID: j2AWXXV6XUiFKsz3OyYDG5xhh7DkjXJ5
+X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1a8e5a cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=xHqfYA4cmVth5nbKHggA:9 a=uG9DUKGECoFWVXl0Dc02:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=7CQSdrXTAAAA:8
+ a=EUspDBNiAAAA:8 a=mDgyuMNKrUwgEm03uIUA:9 a=324X-CrmTo6CU4MGRt3R:22
+ a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-GUID: j2AWXXV6XUiFKsz3OyYDG5xhh7DkjXJ5
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1011 impostorscore=0 adultscore=0
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100045
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
+ priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
 
-Add the 'arm,mpam-fb' property to describe an MSC whose registers are
-accessed through the SCMI MPAM protocol. The property contains a phandle
-to the SCMI MPAM protocol node and the MSC identifier used by firmware.
+From: James Morse <james.morse@arm.com>
 
-Allow MPAM MSC nodes to use 'arm,mpam-fb' in place of 'reg', and add an
-example for a firmware-backed MSC.
+The Arm MPAM Firmware-backed (Fb) Profile describes an SCMI based
+protocol to access "Memory System Components" (MSCs) in a "Memory System
+Resource Partitioning And Monitoring" (MPAM) enabled system.
 
+Add SCMI protocol support for MPAM-Fb MSCs. Implement the
+MPAM_MSC_READ and MPAM_MSC_WRITE commands used by the MPAM driver to
+access MSC registers through the SCMI channel. Only version 1.x of the
+protocol is supported, as the message layout is only defined for that
+version. The version advertised by the platform is checked, as the core
+falls back to the version supported by the driver when it can't
+negotiate a version with a platform advertising a newer one.
+
+Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+Signed-off-by: James Morse <james.morse@arm.com>
 Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
 ---
- .../devicetree/bindings/arm/arm,mpam-msc.yaml | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+Huang Yiwei: reworked to provide typed msc_read() and msc_write()
+operations that build the MPAM-Fb payload in the protocol, instead of a
+generic message transfer operation.
 
-diff --git a/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
-index b52599b47a1c..78ce166f6692 100644
---- a/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
-+++ b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
-@@ -27,11 +27,28 @@ properties:
-     description: A memory region containing registers as defined in the MPAM
-       specification.
+ drivers/firmware/arm_scmi/Makefile    |   2 +-
+ drivers/firmware/arm_scmi/driver.c    |   2 +
+ drivers/firmware/arm_scmi/mpam.c      | 157 ++++++++++++++++++++++++++
+ drivers/firmware/arm_scmi/protocols.h |   1 +
+ include/linux/scmi_protocol.h         |  16 +++
+ 5 files changed, 177 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/firmware/arm_scmi/mpam.c
+
+diff --git a/drivers/firmware/arm_scmi/Makefile b/drivers/firmware/arm_scmi/Makefile
+index 780cd62b2f78..caa61f16d12f 100644
+--- a/drivers/firmware/arm_scmi/Makefile
++++ b/drivers/firmware/arm_scmi/Makefile
+@@ -8,7 +8,7 @@ scmi-driver-$(CONFIG_ARM_SCMI_RAW_MODE_SUPPORT) += raw_mode.o
+ scmi-transport-$(CONFIG_ARM_SCMI_HAVE_SHMEM) = shmem.o
+ scmi-transport-$(CONFIG_ARM_SCMI_HAVE_MSG) += msg.o
+ scmi-protocols-y := base.o clock.o perf.o power.o reset.o sensors.o system.o voltage.o powercap.o
+-scmi-protocols-y += pinctrl.o
++scmi-protocols-y += pinctrl.o mpam.o
+ scmi-module-objs := $(scmi-driver-y) $(scmi-protocols-y) $(scmi-transport-y)
  
-+  arm,mpam-fb:
-+    $ref: /schemas/types.yaml#/definitions/phandle-array
-+    items:
-+      - items:
-+          - description: phandle to the SCMI MPAM protocol node
-+          - description: MSC identifier used by the firmware
-+    description:
-+      The MSC registers are not memory mapped, but are accessed through
-+      firmware using the MPAM Firmware-backed (Fb) profile over SCMI. For more
-+      information, see the Arm MPAM-Fb specification (DEN0144).
-+
-   arm,not-ready-us:
-     description: The maximum time in microseconds for monitoring data to be
-       accurate after a settings change. For more information, see the
-       Not-Ready (NRDY) bit description in the MPAM specification.
+ obj-$(CONFIG_ARM_SCMI_PROTOCOL) += transports/
+diff --git a/drivers/firmware/arm_scmi/driver.c b/drivers/firmware/arm_scmi/driver.c
+index b753a02f1358..490f68926ae3 100644
+--- a/drivers/firmware/arm_scmi/driver.c
++++ b/drivers/firmware/arm_scmi/driver.c
+@@ -3629,6 +3629,7 @@ static int __init scmi_driver_init(void)
+ 	scmi_system_register();
+ 	scmi_powercap_register();
+ 	scmi_pinctrl_register();
++	scmi_mpam_register();
  
-+oneOf:
-+  - required:
-+      - reg
-+  - required:
-+      - arm,mpam-fb
-+
- additionalProperties: false
+ 	return platform_driver_register(&scmi_driver);
+ }
+@@ -3647,6 +3648,7 @@ static void __exit scmi_driver_exit(void)
+ 	scmi_system_unregister();
+ 	scmi_powercap_unregister();
+ 	scmi_pinctrl_unregister();
++	scmi_mpam_unregister();
  
- examples:
-@@ -59,4 +76,17 @@ examples:
-         arm,not-ready-us = <10>;
-     };
+ 	platform_driver_unregister(&scmi_driver);
  
-+    L2: cache-controller {
-+        compatible = "foo,a-l2-cache", "cache";
-+        cache-level = <2>;
-+        cache-unified;
+diff --git a/drivers/firmware/arm_scmi/mpam.c b/drivers/firmware/arm_scmi/mpam.c
+new file mode 100644
+index 000000000000..16e357478ad5
+--- /dev/null
++++ b/drivers/firmware/arm_scmi/mpam.c
+@@ -0,0 +1,157 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * System Control and Management Interface (SCMI) MPAM Protocol
++ *
++ * Copyright (C) 2024 ARM Ltd.
++ */
 +
-+        msc {
-+            compatible = "arm,mpam-msc";
-+            arm,mpam-fb = <&scmi_mpam 0>;
-+            arm,not-ready-us = <100>;
-+            /* CPU affinity implied by parent cache node  */
-+        };
-+    };
++#include <linux/module.h>
++#include <linux/scmi_protocol.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
 +
- ...
++#include "protocols.h"
++
++#define SCMI_PROTOCOL_SUPPORTED_VERSION		0x10000
++
++enum scmi_mpam_protocol_cmd {
++	MPAM_MSC_READ = 0x4,
++	MPAM_MSC_WRITE = 0x5,
++};
++
++struct scmi_msg_mpam_msc_read {
++	__le32 msc_id;
++	__le32 flags;
++	__le32 reg;
++};
++
++struct scmi_msg_mpam_msc_write {
++	__le32 msc_id;
++	__le32 flags;
++	__le32 reg;
++	__le32 value;
++};
++
++static int scmi_mpam_msc_read(const struct scmi_protocol_handle *ph,
++			      u32 msc_id, u32 reg, u32 *value)
++{
++	struct scmi_msg_mpam_msc_read *msg;
++	struct scmi_xfer *t;
++	int ret;
++
++	ret = ph->xops->xfer_get_init(ph, MPAM_MSC_READ, sizeof(*msg),
++				      sizeof(__le32), &t);
++	if (ret)
++		return ret;
++
++	msg = t->tx.buf;
++	*msg = (struct scmi_msg_mpam_msc_read) {
++		.msc_id = cpu_to_le32(msc_id),
++		.flags = 0,
++		.reg = cpu_to_le32(reg),
++	};
++
++	ret = ph->xops->do_xfer(ph, t);
++	if (ret)
++		goto put_xfer;
++
++	if (t->rx.len < sizeof(__le32)) {
++		ret = -EPROTO;
++		goto put_xfer;
++	}
++
++	*value = get_unaligned_le32(t->rx.buf);
++
++put_xfer:
++	ph->xops->xfer_put(ph, t);
++
++	return ret;
++}
++
++static int scmi_mpam_msc_write(const struct scmi_protocol_handle *ph,
++			       u32 msc_id, u32 reg, u32 value)
++{
++	struct scmi_msg_mpam_msc_write *msg;
++	struct scmi_xfer *t;
++	int ret;
++
++	ret = ph->xops->xfer_get_init(ph, MPAM_MSC_WRITE, sizeof(*msg), 0, &t);
++	if (ret)
++		return ret;
++
++	msg = t->tx.buf;
++	*msg = (struct scmi_msg_mpam_msc_write) {
++		.msc_id = cpu_to_le32(msc_id),
++		.flags = 0,
++		.reg = cpu_to_le32(reg),
++		.value = cpu_to_le32(value),
++	};
++
++	ret = ph->xops->do_xfer(ph, t);
++
++	ph->xops->xfer_put(ph, t);
++
++	return ret;
++}
++
++static const struct scmi_mpam_proto_ops mpam_proto_ops = {
++	.msc_read = scmi_mpam_msc_read,
++	.msc_write = scmi_mpam_msc_write,
++};
++
++static int scmi_mpam_protocol_init(const struct scmi_protocol_handle *ph)
++{
++	struct scmi_xfer *t;
++	u32 version;
++	int ret;
++
++	/*
++	 * The core falls back to the version supported by this driver when it
++	 * can't negotiate a version with a platform advertising a newer one,
++	 * and ph->version then hides the advertised version. Backward
++	 * compatibility is not assured, so check the version advertised by the
++	 * platform instead.
++	 */
++	ret = ph->xops->xfer_get_init(ph, PROTOCOL_VERSION, 0, sizeof(__le32), &t);
++	if (ret)
++		return ret;
++
++	ret = ph->xops->do_xfer(ph, t);
++	if (ret)
++		goto put_xfer;
++
++	if (t->rx.len < sizeof(__le32)) {
++		ret = -EPROTO;
++		goto put_xfer;
++	}
++
++	version = get_unaligned_le32(t->rx.buf);
++
++put_xfer:
++	ph->xops->xfer_put(ph, t);
++	if (ret)
++		return ret;
++
++	dev_dbg(ph->dev, "MPAM Version %d.%d\n",
++		PROTOCOL_REV_MAJOR(version), PROTOCOL_REV_MINOR(version));
++
++	/* The message layout is only defined for version 1.x */
++	if (PROTOCOL_REV_MAJOR(version) != 1) {
++		dev_err(ph->dev, "Unsupported MPAM protocol version %d.%d\n",
++			PROTOCOL_REV_MAJOR(version),
++			PROTOCOL_REV_MINOR(version));
++		return -EOPNOTSUPP;
++	}
++
++	return 0;
++}
++
++static const struct scmi_protocol scmi_mpam = {
++	.id = SCMI_PROTOCOL_MPAM,
++	.owner = THIS_MODULE,
++	.instance_init = &scmi_mpam_protocol_init,
++	.ops = &mpam_proto_ops,
++	.supported_version = SCMI_PROTOCOL_SUPPORTED_VERSION,
++};
++
++DEFINE_SCMI_PROTOCOL_REGISTER_UNREGISTER(mpam, scmi_mpam)
+diff --git a/drivers/firmware/arm_scmi/protocols.h b/drivers/firmware/arm_scmi/protocols.h
+index 8583159059e6..5de22e49f92a 100644
+--- a/drivers/firmware/arm_scmi/protocols.h
++++ b/drivers/firmware/arm_scmi/protocols.h
+@@ -394,5 +394,6 @@ DECLARE_SCMI_REGISTER_UNREGISTER(sensors);
+ DECLARE_SCMI_REGISTER_UNREGISTER(voltage);
+ DECLARE_SCMI_REGISTER_UNREGISTER(system);
+ DECLARE_SCMI_REGISTER_UNREGISTER(powercap);
++DECLARE_SCMI_REGISTER_UNREGISTER(mpam);
+ 
+ #endif /* _SCMI_PROTOCOLS_H */
+diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
+index 3f7cc35eb861..2f50481efc72 100644
+--- a/include/linux/scmi_protocol.h
++++ b/include/linux/scmi_protocol.h
+@@ -885,6 +885,21 @@ struct scmi_notify_ops {
+ 					 struct notifier_block *nb);
+ };
+ 
++/**
++ * struct scmi_mpam_proto_ops - operations provided by SCMI MPAM Protocol
++ *
++ * @msc_read: read the 32-bit MSC register at offset @reg of the MSC
++ *	      identified by @msc_id.
++ * @msc_write: write @value to the 32-bit MSC register at offset @reg of the
++ *	       MSC identified by @msc_id.
++ */
++struct scmi_mpam_proto_ops {
++	int (*msc_read)(const struct scmi_protocol_handle *ph, u32 msc_id,
++			u32 reg, u32 *value);
++	int (*msc_write)(const struct scmi_protocol_handle *ph, u32 msc_id,
++			 u32 reg, u32 value);
++};
++
+ /**
+  * struct scmi_handle - Handle returned to ARM SCMI clients for usage.
+  *
+@@ -934,6 +949,7 @@ enum scmi_std_protocol {
+ 	SCMI_PROTOCOL_VOLTAGE = 0x17,
+ 	SCMI_PROTOCOL_POWERCAP = 0x18,
+ 	SCMI_PROTOCOL_PINCTRL = 0x19,
++	SCMI_PROTOCOL_MPAM = 0x1a,
+ 	SCMI_PROTOCOL_TELEMETRY = 0x1B,
+ };
+ 
 -- 
 2.43.0
 
