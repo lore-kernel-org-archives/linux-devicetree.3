@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933407;
-	b=DY9cv1z1Y6DiuZdGgoAzHaQOyk5DE3PEyPXji+zroSs1HsH0iZP0NAIoe3wLP8xYCRgC
-	 PQlMcc6i3O9qtBLjhn1+bfnYIVdQ5dee+/9UzOsG7pyewiXQemUCXkGyS+k+RkE69vRgQ
-	 88pWFx7+9HsyLnsICXbTE0cfZRDvApXDBaRxZPcGFpGG5zl6WErh+/+N2Odf3AGDls5Yi
-	 6Xpve6NXozY4ROJHgbfRyowUl75vFT/BpPcQpwCUDPnHgocHVh/s2vnBxnJcf3zjDlt8I
-	 QFCs7OrHykCVgBvEziFZOLgvRl4cNxlvj6iimuc5VhThNkneX20OJA2LDiTbZH/HavA==
+	t=1796933441;
+	b=OBCtDx/bI+bPX/CiAXfqf2bH/zusSpYcGVT2dJ3p82/pP0dPuyoq/ZuLRHZiv3D2PCCu
+	 a/Sf91ukqIRZplIDjZqPTkmFDWScuIzbYAgf7eg+a4OSGXkRunl5CULljfiRvXivVq0HZ
+	 xEGgUaV6AJpyNcqNh7B1S9zhTwyA1SFGlSl6wiaYRd9ICWv96MCvUfCIiHKzbQD61XMUW
+	 ox3t45Ew9POG+feeAEfXfNHj2eSrTFMicb/v157gvu5ABQiB6ukYUmHA58wyVrPxrCJMb
+	 l5YsPu5L+Phzm+t6hOcng+CDpqbLn9/sRub0iLt2gI2OOcmh2REM3rD/LF6e+E8nYTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933407;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
-	b=dVsIXy4Kh1yUZTRF1V4E472MBOqKZjlkyZFIC28Zoh1wjk8M7Dys8iu3IekSkt/TiG+7
-	 XMufEZqejMl1JGcWA010oosVfI6VLa+/+FoD4nyUfCq2ShKUyV3Z5CV2Veg/bC3FqK/oj
-	 GWFGD3XvIUbKUVmGieWxY+czX6q39XTEpRN2tS4nNwLaVWxC33zavtc1Gk3DGe9LWV+ux
-	 0uO0SR4Q51dag9aIUW7as24CVWItRtoKlrcKDBTkxpzN/W790Tj8G1QT70cH+rgUY6zpD
-	 XGMHr6jQV6SVGQXIILhIrHZvPXzxjJ/fT/Ad3knMsF18bMDuq7nSME+pUtIj378eLFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933441;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1PxfgHXn07P/9WkX3cOcCAwAjF/Z8fI2lrRNx/goXdQ=;
+	b=yRLd/jekMLTffeNss34mvUsUBxHFOeIc2x7L1UXbyKFL2/AaFsRSOOKeYc5k7RIIEXAK
+	 TR2JP37H8drUp5MNfHN/ngcD/I7mTNzwuo+c3dZ7P5QfJb5gb35fLea3mUzev2Y65LNPl
+	 EVHLBb0CKC6cJWrpKY8xiUCMNzxofua73DcsuCv8i0eZfvmwwCHGn7YgxPBdgZh4aY3AI
+	 EPxDf4FnrgDFySYhJtilIMncGbpF5D5odUSBKssjOeWXXYT5MMwqHoyZKFCwfbx1agPlf
+	 x7cIBJEAsvhWHNXjs0DVesk1uuiSGixQI37IVTtFU3o8tJRzFoStQcThel3ljdp85hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqIEIqgs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FDF606A336;
-	Thu, 10 Dec 2026 20:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FDF606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8AB606A680
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AF1EC4E41961;
-	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7312C60861;
-	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6731011ED136A;
-	Thu, 10 Dec 2026 21:09:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796933399; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
-	b=fg9x0QfxqAkPmUSlSQav1YhxlMBWycDxrd5fDWPU4ThaUs6cugYUwwfDw16Kf1on22oURm
-	by0eVqgxOmEmEpTjAsIarpnEyTkiZHscft7FIvS/zOYIl3M4Xlah8EgUw0K1xN9hLpofqu
-	vMjz5MaB0ZBZGdKjPKRJiO7ZEZyllNSgtdqjo2u2ExfpzLg1fm512ub4WE5+9PBW2K/Dfm
-	KyQDOpKhdh4m/LmhZIKF5oqLqlHNr/DkEuGHbrS/NQOmdyGDKx6idKaAp1DgAsW52kggsO
-	vFVW+IbILKVhz6QV6JwJIwpWdZIuDBYWeWa/J08wpa6unK9N7+0gqTw6/ib5MA==
-Date: Thu, 10 Dec 2026 21:09:52 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Kieran Bingham <kieran.bingham@ideasonboard.com>
-Cc: David Gibson <david@gibson.dropbear.id.au>, Riccardo Mereu
- <r.mereu.kernel@arduino.cc>, Srinivas Kandagatla <srini@kernel.org>, Loic
- Poulain <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
- Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
- <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
- <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
- devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
- device-trees
-Message-ID: <20261210210952.33997d79@bootlin.com>
-In-Reply-To: <20261210205617.0214da7e@bootlin.com>
-References: <20260826094950.1088288-1-herve.codina@bootlin.com>
-	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
-	<20261210183801.247a46d1@bootlin.com>
-	<179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
-	<20261210205617.0214da7e@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqIEIqgs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 396EC1F00936;
+	Thu, 10 Dec 2026 20:10:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933441;
+	bh=1PxfgHXn07P/9WkX3cOcCAwAjF/Z8fI2lrRNx/goXdQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DqIEIqgso7pb4OHR8KNVBRKSPSj2VTGax9L6lUZz4ZvJawIK+1KtI7vltsGN/SyRQ
+	 4hDhsS2IFZqwwnbA+A4/zWv9ZKSy13W4Ty2kL7TnVAz5eZ+saFIendR+yywSsH51B/
+	 GZqWqfJjybJjs1s3GklyO7jNPs//Cuk3DlLs0si/1hH1gFW39TiVPdIPMnoa+6zTQJ
+	 RHlGquCPUs4rCl7mBjMPMWJIcjO8UsOFQWhhwlIJf0qqgkRmmkZL4cI27qvHpvhtdh
+	 aWFTxlu0jdUxCIL1xRSxvRYYgpn9T/6FDgQueOTGqathdRxoNad5r6kVy7p/kolcwZ
+	 KZKnxIFMVW78w==
+Message-ID: <sashiko-outbox-261980@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 3/3] drm/tiny: Add a driver for the Securifi Almond+
+ LCD
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-3-fe9a4d2abd2f@gmail.com>
+References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
+ <20261210-b4-almondplus-drm-gpio-rfc-v1-3-fe9a4d2abd2f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,56 +61,138 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 20:10:40 +0000
 
-Hi Kieran,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/tiny: missing drm_dev_enter() guard in
+  almondplus_crtc_disable()
+- [Medium] drm/mipi-dbi: unused mipi_dbi_dcs_read_commands breaks
+  non-SPI builds
+- [Low] drm/tiny: almondplus_command() sends address commands while
+  panel is disabled
+--
 
-On Thu, 10 Dec 2026 20:56:17 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+commit 0691aaee7a6f5f692bd5d10c12ddecbc6c02964c
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-...
-> > Well - I guess I should share what I have worked on too.
-> > 
-> >  - https://git.ideasonboard.com/camera/dt-overlays/pulls/25
-> > 
-> > I got stuck for a while with things not compiling, but that pr now has a
-> > compiling dt-addon for the imx708, but I haven't got as far as testing
-> > on hardware or applying yet.  
-> 
-> Be careful, "FATAL ERROR: generation of symbols not supported without a root node"
-> is related to the fact you compile your dtsa with -@ option.
-> 
-> You don't need the -@ option when you compile your dtsa (nor you dts).
-> 
-> The -@ option allows to add the __symbols__ node used in overlay context.
-> No overlay, no -@. New keywords /export/ and /import/ replace overlays
-> mechanism that need a __symbols__ node and so a root node as a parent of
-> this __symbols__ node.
-> 
-> With -@ and so __symbols__ node, you export all possible symbols with a
-> global visibility.
-> 
-> With /export/ you export only the set of symbols you want to export at a given
-> node. On the addon side, you import (/import/) what your really need.
-> 
-> Remove your unneeded root node from your dtsa and remove the -@ option
-> (probably set in DTC_FLAGS when you call dtc).
-> 
-> Best regards,
-> Hervé
+drm/tiny: Add a driver for the Securifi Almond+ LCD
 
-And don't forget the multiple /import/ you need in your dtsa :)
-For each external symbol used by the dtsa, a /import/ is needed.
+This commit adds a tiny DRM driver for the 480x320 LCD panel on the
+Securifi Almond+ router using MIPI DBI helpers over a 16-bit parallel
+GPIO bus.
 
-I use conn_5v symbol:
-https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L31
+> diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
+> index f0e72d4b6a470..e64ac596d5ca3 100644
+> --- a/drivers/gpu/drm/tiny/Kconfig
+> +++ b/drivers/gpu/drm/tiny/Kconfig
+> @@ -1,5 +1,19 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+> =20
+> +config DRM_ALMONDPLUS_PANEL
+> +	tristate "Securifi Almond+ LCD panel"
+> +	depends on DRM && MMU && OF && GPIOLIB
+> +	select BACKLIGHT_CLASS_DEVICE
+> +	select DRM_CLIENT_SELECTION
+> +	select DRM_GEM_SHMEM_HELPER
+> +	select DRM_MIPI_DBI
 
-I import conn_5v symbol:
-https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L10
+[Severity: Medium]
+Does selecting DRM_MIPI_DBI without depending on SPI break non-SPI builds
+of drm_mipi_dbi.c?
 
-Without that the dtba will not apply.
+mipi_dbi_dcs_read_commands[] is defined unconditionally in
+drivers/gpu/drm/drm_mipi_dbi.c, while its only use in mipi_dbi_spi_init()
+is guarded by #if IS_ENABLED(CONFIG_SPI).
 
-Best regards,
-Hervé
+With -Wunused-const-variable enabled in drivers/gpu/drm/Makefile, building
+with CONFIG_SPI=3Dn warns and fails under CONFIG_WERROR=3Dy or
+CONFIG_DRM_WERROR=3Dy.  Moving mipi_dbi_dcs_read_commands[] inside
+#if IS_ENABLED(CONFIG_SPI) would fix this.
+
+> diff --git a/drivers/gpu/drm/tiny/almondplus-panel.c b/drivers/gpu/drm/ti=
+ny/almondplus-panel.c
+> new file mode 100644
+> index 0000000000000..665ad0cd687d4
+> --- /dev/null
+> +++ b/drivers/gpu/drm/tiny/almondplus-panel.c
+
+[ ... ]
+
+> +static int almondplus_command(struct mipi_dbi *dbi, u8 *cmd, u8 *data,
+> +			      size_t len)
+> +{
+> +	struct mipi_dbi_dev *dbidev =3D container_of(dbi, struct mipi_dbi_dev, =
+dbi);
+> +	struct almondplus_panel *panel =3D to_almondplus_panel(&dbidev->drm);
+> +	bool pixels =3D *cmd =3D=3D MIPI_DCS_WRITE_MEMORY_START;
+> +	size_t i;
+> +	int ret, idle;
+> +
+> +	if (pixels && (!panel->enabled || !len || len % 2 ||
+> +		       len > 2 * ALMONDPLUS_WIDTH * ALMONDPLUS_HEIGHT))
+> +		return -EINVAL;
+
+[Severity: Low]
+Should this guard also stop MIPI_DCS_SET_COLUMN_ADDRESS and
+MIPI_DCS_SET_PAGE_ADDRESS from toggling the bus while the panel is in
+reset?
+
+When almondplus_crtc_enable() fails, it asserts panel->reset and leaves
+panel->enabled false, but DRM still runs mipi_dbi_fb_dirty() on plane
+updates.  Each update then copies into dbidev->tx_buf and drives the GPIOs
+for the window-address commands before MIPI_DCS_WRITE_MEMORY_START fails.
+
+Checking panel->enabled in a plane atomic_update wrapper (or for the
+window-address commands) would avoid those copies and bus writes.
+
+[ ... ]
+
+> +static void almondplus_crtc_disable(struct drm_crtc *crtc,
+> +				    struct drm_atomic_commit *state)
+> +{
+> +	struct almondplus_panel *panel =3D to_almondplus_panel(crtc->dev);
+> +
+> +	panel->enabled =3D false;
+> +	backlight_disable(panel->dbidev.backlight);
+> +	gpiod_set_value_cansleep(panel->reset, 1);
+> +}
+
+[Severity: Medium]
+Does almondplus_crtc_disable() need a drm_dev_enter()/drm_dev_exit() guard
+around panel->dbidev.backlight and panel->reset?
+
+Both resources are devres-managed and released by devres_release_all()
+once almondplus_remove() returns, while struct drm_device stays alive
+until open fds close.  Because drm_ioctl() checks drm_dev_is_unplugged()
+without drm_dev_enter(), an in-flight modeset can race with unbind:
+
+CPU0                          CPU1
+                              drm_ioctl()
+                                !drm_dev_is_unplugged()
+almondplus_remove()
+  drm_dev_unplug()
+  drm_atomic_helper_shutdown()
+devres_release_all()
+  devm_backlight_release()
+  devm_gpiod_release()
+                              drm_mode_atomic_ioctl()
+                                /* sets CRTC active, fb attached */
+                              drm_release() -> ... -> atomic_remove_fb()
+                                almondplus_crtc_disable()
+                                  backlight_disable()
+                                    <-- use-after-release
+
+When the fd closes, atomic_remove_fb() retries with CRTC disable and
+invokes almondplus_crtc_disable() after devres_release_all().  This uses
+panel->reset after gpiod_free() cleared its active-low flag, and becomes a
+use-after-free if the backlight or GPIO controller is also unbound first.
+
+Guarding almondplus_crtc_disable() with drm_dev_enter()/drm_dev_exit() and
+disabling the backlight and asserting reset in almondplus_remove() after
+drm_dev_unplug() would keep hardware teardown safe while devm resources
+are still valid.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-almondp=
+lus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com?part=3D3
