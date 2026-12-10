@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924279;
-	b=3mZdzaFQ+GeEh3rKOU/iRaNBOHGfATWVXJl567f7iVWAouTzSKs2wvXhuOMdaugLVe+N
-	 ZtCmRB9qQCc409vPrPESbjnsOgKibi8Pm2DYaEJcEpqPnDTRR5WKzXvFyQooEa5UfU7lu
-	 KwL2J4rYi1KEjAe5p4wvRzMQ+fJUgFS9jrUBn6VixDvSgmvMsFkSLafoQTUJQgu2w6EAT
-	 J8oKbSjkUQPL4R1B9MHKOdfnnVp7HDacw+/EZA0mMYut0IbtOv6Ypz4aVK6ubqqT6Uk3m
-	 KKubr9nXnxv7f74HNwQoZp6U1sn/MrwqUdVe3l+XKER/lyHFp6S4JX2HfK0tON1cdmw==
+	t=1796924296;
+	b=e9Fcgfs08y2ZIlMrbtuetQL73+7crFbgdoaFPUGMdaivGPDTOuGBcgmVVhJYRiTD2Epo
+	 lKkBF+QL+ra0WZKfsY4HQ+hMJqboIUC+7aiApLSAcXVsYRvW2nhnFWOW2jwgAonia0/lb
+	 w6oqw9Lvz4u7blmRKbmnIc2886DUaEndhiEoyXzHQauoGb89h/N3yO6Zu6MtNF6tHtJCr
+	 b3R3m0BiDsiZ4uCG/407owqzaxsUvam8tAyyqr7ogf+Xry+94/KpjyWrOWFuwT18q+MKD
+	 OZs/9BheGoLxSQQCdShjiSSbNy6YZLi3z1SsDs0P4XeXjCj0HW6aMRQd9Gmbu5u2DGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924279;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xK/xRyuBasvAVdtqlH/YlcOx+ReH3AwS8HRzFzQcqa0=;
-	b=WSjW32nJWp3YzEScTRxD9BWblQ4muiFEE3rI02ZZLvC72Dk+f3Hi21lJs6qpRnsymWjF
-	 Sjtanh0DBm90TzqtDwYDphcL+yuP2icpj+J5g3dUZJTWLbslqx37Va2Laqjsj3ZC6sLKn
-	 9J8BdBlEzLgOAVUqGEW0p5hJg7eWGB5bQItzPylrxbFE/K4X7BxfYOWuIl3k4pHpJrvoi
-	 0IupFHFQP6amAAdbslpNsLCGTo+2J0ejcIoaGveWCAJ+yesHq74qPWLWi1HsWR6VzS4Oy
-	 kdTlH+3DpGY76N846YRAYWnGmRtzyFklQkoXzxtr9dUpWB+h9S/KnVYRWUxvaVJqroA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924296;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FcehTf7Gih+XF4uEg55siEzubR7QoryfAYdzOKwlHwY=;
+	b=5QifjV+EhTqF3XdiMYb4t5H/vdiRY04T/ubKxk7q0cCjcHKdrjUqmfb+K2ZnGHTIdDJZ
+	 TJi2qORwJ/zCx4gvWo15nsHIjyolNoXUCOZe2f+2IOxbFPGbSttVWh/3fcxPfqBUl0wov
+	 BWCKMbNLiPHWm5qEyCIlPKbcV0Q13RcXuqJ6wJUPUdf3MafkVaoCHMY0DcVZzBt1Ecd2p
+	 k9oqpWiH3K7aTgyTbAM16Ft69jXtlAT3eMqt7uxz0I8ucL9eS6aQ78PY+5R9VJXwSfkV7
+	 gBuqUAr43PnWWarVjPDWHXROql6qGKQEP0B5z4eAdSn+ca5GuJjgkLJhYYiVspvzD+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7tpAYA7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cxNRsKPM;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55432606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4481606A339
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4481606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7tpAYA7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70EA41F0092B;
-	Thu, 10 Dec 2026 17:37:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796924278;
-	bh=xK/xRyuBasvAVdtqlH/YlcOx+ReH3AwS8HRzFzQcqa0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l7tpAYA7P26BVekPWDchnSRbEUqlmAsORR8OWRK7KUCCkbLB2HBIc+ubcN/QXlxkV
-	 KqkXl28zs2PTavU2zbB1RiN1sQtw2e0eGy2g9zbJXRlqX8bjft+rI8+uf+gDoz2ZWo
-	 EhhxLthVgnWAX88StfR5e6crW5LtxqER9AYvIUg+AzIPJkeS9svHU4zbOaM24PFoEC
-	 MpaKBXgz9B/Zl6P5Hc2DmQM+lKPc7MRi7zZOXE2VlM4mpzB5mkCc+ZXzwGVpXjyfg8
-	 x4ibmTVUgo5Hp1FGnFTVdpK1SPM5FHY/gjrR7Baefoor3E8i4Tfb0APkK+mFlB1Ier
-	 Ceg8pGR0dS28w==
-Message-ID: <sashiko-outbox-261761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] reset: add Synaptics SL2610 reset controller
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210170432.7850-3-jszhang@kernel.org>
-References: <20261210170432.7850-1-jszhang@kernel.org>
- <20261210170432.7850-3-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cxNRsKPM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2D535C026DF;
+	Thu, 10 Dec 2026 17:38:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5498460861;
+	Thu, 10 Dec 2026 17:38:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 173BA11ED131A;
+	Thu, 10 Dec 2026 18:38:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796924290; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=FcehTf7Gih+XF4uEg55siEzubR7QoryfAYdzOKwlHwY=;
+	b=cxNRsKPMeDrWcTq01nkZht9QoX6Js+jICK3SrjSCEPkEiF2S9bpGpaWzrQe3QlDxf3sLLB
+	kn5ETzVCb73CZ8aARxKXwPEwzSIZ1Doh9pdy4ntqXhXkfnBUG5rBMRnQcS4D1JUQDfyqTR
+	/oBKHrtfea8PRwDdY0jiUasuT6UTxbK7qnUv9NHjwjQbhZ1uDZEOZXovbdMwjw9SYbRrog
+	9Z7u7yybAB1vuGMvTHW5FEostbnUiPPkklA6yT/UbgmpyBjdNhBAdnHpZYCXHzjINGP7/m
+	Jubo2IQtXsfD6K8ZLDV1Smh6f9mkejZ18oNlDwEWrZjyBW28bcKAr5fa+omWoQ==
+Date: Thu, 10 Dec 2026 18:38:01 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>, David Gibson
+ <david@gibson.dropbear.id.au>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
+ Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
+ <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
+ device-trees
+Message-ID: <20261210183801.247a46d1@bootlin.com>
+In-Reply-To: <20261210164033.645863-1-r.mereu.kernel@arduino.cc>
+References: <20260826094950.1088288-1-herve.codina@bootlin.com>
+	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,107 +84,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:37:57 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] reset: sl2610: missing MFD_SYSCON dependency in Kconfig
-- [Medium] reset: sl2610_reset_assert() returns -ENOTSUPP on shared
-  pulse lines
---
+Hi Riccardo, Kieran, David,
 
-commit e864b997cf364fc76de7feee39a6e04071f71b43
-Author: Jisheng Zhang <jszhang@kernel.org>
++To Kieran
 
-reset: add Synaptics SL2610 reset controller support
+On Thu, 10 Dec 2026 17:40:31 +0100
+Riccardo Mereu <r.mereu.kernel@arduino.cc> wrote:
 
-This commit adds the reset controller driver for Synaptics SL2610 SoC
-and MCU system controllers, supporting both pulse and sticky reset lines
-through the parent syscon regmap.
+> Hi Herve, all,
+> 
+> A data point from a user of this series.
+> 
+> We use addons for camera modules on two Arduino boards, the UNO Q
+> (QRB2210) and the VENTUNO Q (Monaco). Each board gets a small overlay
+> that adds its camera connectors to the stock mainline dtb and exports
+> the same symbols for every connector: connector, conn_i2c, conn_csi,
+> conn_pwr and conn_clk. One addon per camera module (IMX219, OV5647,
+> IMX577, IMX296, OV9281) then applies to any connector of either board
+> with fdtaddon -t /<connector>. This works on both boards.
 
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index 23ab18cee1527..f1bb18f663c23 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -371,6 +371,18 @@ config RESET_SUNXI
->  	help
->  	  This enables the reset driver for Allwinner SoCs.
-> =20
-> +config RESET_SL2610
-> +	tristate "Synaptics SL2610 Reset Driver"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
+Realy nice!
 
-[Severity: Medium]
-Should RESET_SL2610 select MFD_SYSCON?
+Kieran, "The future" you said when talking about addons at ELCE.
 
-sl2610_reset_probe() unconditionally calls syscon_node_to_regmap(), and on
-arm64 ARCH_BERLIN does not select MFD_SYSCON or REGMAP.  When
-CONFIG_MFD_SYSCON is disabled, syscon_node_to_regmap() compiles to a stub
-returning -ENOTSUPP, so the driver builds cleanly but every probe fails.
+Hum, even if the "future" is not fully completed, it has started :)
 
-[ ... ]
+> 
+> The one piece missing was carrying /export/ symbols through
+> fdtoverlay: fdt_overlay_apply() did not handle the export symbol tags,
+> so the exports of the connectors overlay never reached the merged
+> tree. I added that on top of RFC v2 (2 commits, with a test that runs
+> fdtoverlay and then fdtaddon):
+> 
+>   https://github.com/SuMere/dtc/commit/73d316776d9fceb2804bcad15e4409157b08d883
+> 
+> I know v3 will change the implementation a lot; I'm happy to port this
+> on top of it and to test v3 on these boards.
 
-> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
-> new file mode 100644
-> index 0000000000000..c5b65a176d5b8
-> --- /dev/null
-> +++ b/drivers/reset/reset-sl2610.c
+Yes indeed, I am working on the v3.
 
-[ ... ]
+Once done and sent, I will be happy to help you in rebasing your modifications
+on top of the v3 if you need it.
 
-> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
-> +			       unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
-> +
-> +	if (!cfg->sticky)
-> +		return -ENOTSUPP;
-> +
-> +	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
-> +
-> +static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
-> +				 unsigned long id)
-> +{
-> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
-> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
-> +
-> +	if (!cfg->sticky)
-> +		return 0;
-> +
-> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-> +}
+Thanks a lot for this feedback and your tests with cameras.
 
-[Severity: Medium]
-Does returning -ENOTSUPP from sl2610_reset_assert() break shared-reset
-consumers on non-sticky pulse lines?
+David, I think Riccardo's use case makes sense in overlays and will be 
+probably a must have feature when support for addon is available in libfd/dtc.
 
-For non-sticky lines, sl2610_reset_deassert() returns 0, so a shared-reset
-consumer such as dw_wdt on RST_SOC_APBWDT succeeds in probe with
-deassert_count at 1.  In __reset_control_assert(), the reset core only
-treats a NULL ops->assert pointer as a no-op for shared resets:
-
-drivers/reset/core.c:__reset_control_assert() {
-    ...
-	if (atomic_dec_return(&rstc->deassert_count) !=3D 0)
-		return 0;
-
-	if (!rcdev->ops->assert)
-		return 0;
-    ...
-	return rcdev->ops->assert(rcdev, rstc->id);
-}
-
-Because sl2610_reset_ops.assert is non-NULL, dw_wdt_suspend() calling
-reset_control_assert() decrements deassert_count to 0 and fails with
--ENOTSUPP without rolling back the count.  A later suspend retry or
-unbind then hits WARN_ON(atomic_read(&rstc->deassert_count) =3D=3D 0).
-
-Splitting pulse and sticky lines into separate reset controllers so pulse
-lines leave .assert NULL would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210170432.7850=
--1-jszhang@kernel.org?part=3D2
+Best regards,
+Hervé
