@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921098;
-	b=3AU8I/R2hSMI04EPdNa5afO3j/7qToP41ADMQmps+oQGSlsuODg8PdVJtzbP0+jyV9VN
-	 oR8uzO6N0jTAJk0sg4qHLJC8gxOY7mP80EKlZEr/fUpzZODLJRfjtWeVRLt/wOZhB+v38
-	 7DIBGQrvs8w0wYWgXhEZscRyReAtk8ckSkV+fSt8dyFWPhWmSsximoxzXTswxojV1sqBy
-	 p9p0tvF9hDi8tx6aQNZQpC84nm+aoHWMH5jZbRFJiBs+ADe6xZvDg2k/pmGFUASBTHomE
-	 esVxt83wECqy8tuJAUk3QL5IQWWJYaFV4I5UGeehv9UHuTCcOcWKn3JWT0F6rOoST3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921098;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9byP9rakFRU7Ao+ALG9DiIb26fpO7r9hObz3rcHFUrM=;
-	b=1KieITO7Mol1tW2RC/a263ibjsnKo3yvTJCQ1nXf5J1VsNw0Kij+tSjKkS9f775AcrnZ
-	 r+maDw0iajmTVPUuAEI32eTIlaxpaMch+7mA4nwskuEz6oXmdZNbPX139+TO4w8+8xN4z
-	 NJoaDKKduoPS4bBaIVeycv7iFGZN84QqLojgms7MYLi5aUov7n05QVcWThY05q4c+Qy8B
-	 DM0Sym8pw8BA9LKnvqz/3GReJfLURAcCb19mC1nFi5YU+7Etqh/zkzlaDyYyYGJlB+YPz
-	 H5hb4WsHx7haOWuzZKk6x/e9wMg2/1cBY6+D/wjMypEY/pBSkpkqKvpUXKbPaM5zBvg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR30n846;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796921115;
+	b=V0icOpkhn91iZrpA2QYBI5DyY40727vn44djTUxhfka4NckX+qD9STz2ndWvAKskMqJU
+	 OoZ1NB+T1yOQ+8QPRbgj2VQZas6VmZR3laWqR55Ot4UFRcq7+47EjoUhp9NRmD3bpnEG/
+	 Be1XeBjFqn3Wig+h/khOHe8TRu4uPlhXwo/SpOOnw6lB7cu7CA/m+xtYfuhhfTFerbnOk
+	 /bCDHydADdjF/fthayBhtdJCJwNx0MLZgWygONUE6PINY14vcyG7M8jo6Qb6/T8VRPPGi
+	 cQC3LJtkC3NSwkkVFP4wJOMOD+NvSsXX5P9Y+w8yYrGoUIvdyIbR6aFo2SmEr8KMo+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921115;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
+	b=TlKIoVJ1tpYZV0teg2guRKTO/C+xpK0gPJe5YrI4NbzquZO+azHug4RpmkZYx9rt6Mbm
+	 TvxaPCKR2DLJ3h7DYn7D8gN9m+Y0493cWto8xDxdXx9czi1c9xIuPjbeQFHfGyf3w51P+
+	 BvH9XzEhfEkz8I8tK0wDhS+Fdmrm2p7SKtbLPBRtqwwVMf7BD4xWCnlNUiS0Erimtft4+
+	 K4NgNzIVZjHfmd3otzkNlJxQmY87MQEPNHpWrNQbVHhw3FPDBaJ/EEuCEVVvC5r8pkPv9
+	 pvCmEsZLvMcKVOsO0RhVuIxpbP9/risUOrPIkYVoAZdSaX2xO4L6U2heFMCP7yLPCsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gm1AYz5h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.70
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013070.outbound.protection.outlook.com [52.101.83.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF997606A31A;
-	Thu, 10 Dec 2026 16:44:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE0D606A31A;
+	Thu, 10 Dec 2026 16:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE0D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR30n846
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DCC1F00A04;
-	Thu, 10 Dec 2026 16:44:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921098;
-	bh=9byP9rakFRU7Ao+ALG9DiIb26fpO7r9hObz3rcHFUrM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NR30n8460B1dr+YGsWECXV8ireAbnZxuELD8fNEQaZMHVp5rhBSetGuGuc6O49Tum
-	 3lTHAIGG9pWjOKcNgJVts6viT1o/w2Fzn3NTt8ZEqfMLD/0m1Jie1Wyy02Bv8zQ8Zz
-	 AUc13gXcHlks1NcqEbfTMFEXwOdMioy5ZYpBCrWvHU5nT22lIlQYrN9lB/MCsgrtwE
-	 lGGXErBLKumX7fSm8vfts8KdM7yhx5ob0DbOK+PLW1c2kgHAfknm8gK5Mi6joYwtAm
-	 Jb1Bqu+2a6oMEQonS1Zb4xGTVmTKo09fvXKPq30R4zplA2dHcMnEX/nXRTeEhUQB5v
-	 Px7gB++ynrn1g==
-Message-ID: <sashiko-outbox-261655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/14] ASoC: qcom: lpass-platform: fix the interrupt
- handlers race with close
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-11-b90ed214e5f3@linaro.org>
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-11-b90ed214e5f3@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gm1AYz5h
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xqc73BCmrIX45Qzu7R+fASeaPxxFemtflbD2TKpmBbbBtryJU4erpqSCstlg+BHyWmbqPBeK1bIMKI5VHprZPGkmsw8giu+hlbOT5KFIi/sKjzGn4ZPIsZgXhX1XyATWZqFszAPaPcggmIz8lZw56eAWTIyG/oZCykoLBpFFOqFyjCk+PhAuf2tkbbdopP9Px2WiRGSmu6xzkcngILjmJ1AUXnQP3rOaeuBx4Z2nzYoGrHIt+iRV59w96l9W3dBsLUy+EoIEdSRHbsBKRSmtgcEbX4R2EOArKDhfCPnRU6qzE6ZCuIzSqV7ZkABELMcKcK6vYA6Liu1455vE5fr+7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
+ b=bt+HR23S/REmRV9pJ6EdatisgdGwzGtd7f1oVE8fdCSePmZUsbLxbFaROl96Rj/kK/GOcfcaLkTcnRyE0m4YEJJ2ff9okno0EcfshJkkb+OOXx14y/AfJH5kskwkKHbWyOzFEzh/eDziaxP7NmjK/gnlZ50A/gd68CP3nHp8qukpua+TerdfKRrVvyNIn3LxoZoEOrLKZBDqVm+7Yh1uvbZYKknL6nkzrAdfhMxAHhwXs/LrsZTv+V3lI0K9HeynesSfgijJac0tQfAkLQytJwhqoLKKUWLY/7QFUWQZ2Z9dtQhD5vz5mtO6vl89sKuPiKqm1K9p5mWX6bSC+RkUmw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JRybsg8tL70MjTibpK74939HpIQPe8Vi77/99gR4Gyk=;
+ b=Gm1AYz5hv6FqseoXpvbP3QzLlNTUucHRYHRFvQK27TJBZdVAElqLfrNyzq9MMe6lW6MXq/Ab33Z3rp6fVtssz2JzicszHHsZQozECtmZ6iwyQ6JxsU33X8ah1CVhXlmhh6rHMpDUB8L9QBrcuaJS1z3KyilyYpzYYqh6Y3wdNp/+vyo/u0jY7MOZB5Lw2a2gBiY+VPZbu3p5ahnA0tiGLa0gq8zrYBVPL7gl4GqgYR5FaTDAv5is4v44obGCGsxmbFfO0RvcD4HblabSPPgZx22hu5ZEfU/SqYCN/kkHaimGEJ06DL1fJ2bo/fZUW0Jy/DSrBUk/mtxfhweWjZr6CQ==
+Received: from DUZPR01CA0047.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:469::16) by PA3PR10MB9270.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:4da::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 16:45:10 +0000
+Received: from DB1PEPF000509E9.eurprd03.prod.outlook.com
+ (2603:10a6:10:469:cafe::3d) by DUZPR01CA0047.outlook.office365.com
+ (2603:10a6:10:469::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 10 Dec 2026 16:45:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DB1PEPF000509E9.mail.protection.outlook.com (10.167.242.59) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 16:45:10 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 17:46:21 +0100
+Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 17:45:09 +0100
+From: Christophe Kerello <christophe.kerello@foss.st.com>
+Date: Thu, 10 Dec 2026 17:39:27 +0100
+Subject: [PATCH v3 6/7] mmc: mmci: stm32: fail the probe if the private
+ structure can't be allocated
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,113 +105,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:44:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261210-stm32mp21-sdmmc-remap-v3-6-025f882cf760@foss.st.com>
+References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
+In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com>
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
+ Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
+	<linux@armlinux.org.uk>
+CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>
+X-Mailer: b4 0.17-dev-a1972
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E9:EE_|PA3PR10MB9270:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07cde823-d48a-4949-d1fc-08df56dcf495
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|376014|36860700016|23010399003|7416014|11063799006|18002099003|22082099003|10067099003|261102123227099003|261021123027099003|261022105027099003|261009223027099003|56012099006|261026140227099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	8lMolP5lGOzIJMDJTcIhR7RUpS0v9iYItEXQP2ib7oP80fHflRRwxIRefHG2+vMHSNSXyMsTji6mFs95cjzg0HgPViqFe6OtOylBjF3ver8dMCMUqu2AWTC6cKU53Od9wsRaGBzXE0mOgKjrlqy+15u4CtRWBo6uh+hy/Y5vCiysxHtURieG0kYQeL/btaCd0dWFKU9CyCtoVUsdFxljHkYL79nlfmZCsuLXtQEcUzZR2S3VQ0l49nmJ+R1l290LKyIHL3PoeTcpLn+ynA0PHvR3AwmmUXc25gCzd/uMNysw7hwdxZkMGzHZ5RPpg5XSrhw9cH9pGqQorLSYTdaY5I/HqM/xcMxZmpxlf+D6qgvXgo5sUot0F7fhlQuNVgVqMeFSHYlaMT9NKjQfo5FHjW84PmBBOnQD/Mvfaz6wTiB/MhorwREsGpPrJIkq5L5RQzh8CoIrmcsXZZ9cKKZGWtc9A6sSGncb2nJGvBQouchIMpXh8fhuJlGeKW6ggsDV2cggPIdJ58Dm98V5+y0+LZ/EVUw55lJFeBn+RxjXlFX39nv/4XhmSzOnOT/NO7L0BE0IGsy5uHyaCtGJYxRCMZ6jo1BU2zxL4p6exM/0F5ejM3HxxtH86PX2tn6fWJegDj1hb2OxY8Zld8iktRqaYEJlfBcbfFOQ2zq15Wil73PtlNPmFh3GWPVGvj07xQ54IaddPCrf8GMe5U26en3B2g==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(7416014)(11063799006)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021123027099003)(261022105027099003)(261009223027099003)(56012099006)(261026140227099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hkyWqJUfhFc5hzIj/9ttbVCT2ANVz3q/M3sSUsMkDDWdov3lXTI+Yy8WVnQCSgeney2Li8FfBQ/OmUDtEnsNKjY+1SJEXOS5EfVCIsoelqutTc4RJH7JnnDR9mwK5uPcjhmkBS0MuSLBHKPaBCFL6ojQvtyTzptuQ6W0lMIulS7Rh/RNIgrLtLcXMemM20JB2UMVDFAjwoaQiYOI58/N53LkKXWzu2KxB2yc96lnsmggO10rrqUmPIFpekRX1DKU+8Ad8iVRXE8eoEZ0CFBewyNP8I9gIeg0HgqeCATi4QljTdL0FJ7FNPdE5pxj42x0mvkbab7IfTJE+s309a/TR3t+pU4PKMr9+4AZd2LdWP4owc0Yv0jgpcoNHD3yQjnMb/st4I8Fr/8hbQuk6BbYdV0DnOZ6OpclvFooZ7G50Op7f1TxLitC9iUxIvDfG5Om
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:45:10.4993
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07cde823-d48a-4949-d1fc-08df56dcf495
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509E9.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PR10MB9270
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: qcom: unmarked substream writes in open() race with IRQ
-  READ_ONCE()
-- [Low] ASoC: qcom: missing HDMI and inaccurate core Fixes trailers in
-  commit
---
+When the private structure can't be allocated, sdmmc_variant_init()
+continues without the delay block, so tuning silently stops being
+available.
 
-commit 77b2d0c855bbaf4da6e9a1af24806f3936468cb5
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Now that the variant init can return an error, fail the probe with
+-ENOMEM instead. A missing or unmappable delay block region is still
+silently ignored, as the delay block is optional.
 
-> ASoC: qcom: lpass-platform: fix the interrupt handlers race with close
->
-> The DMA interrupt handlers read the substream pointer twice without any
-> locking while lpass_platform_pcmops_close() clears it, and nothing waits
-> for a running handler before the substream runtime is freed, so a late
-> period interrupt can pass a NULL substream or use a freed runtime.
->
-> Load the substream once in the core LPAIF, HDMI, RXTX, VA and WSA
-> interrupt handlers, clear it with WRITE_ONCE() in close and wait for a
-> running handler with synchronize_irq() before releasing the DMA channel.
->
-> While at it, check the irqstat register read in the RXTX and VA
-> handlers like the other ones.
->
-> Fixes: c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver")
-> Fixes: 7d7209557b67 ("ASoC: qcom: Add support for codec dma driver")
-> Fixes: e3d64d34720b ("ASoC: qcom: lpass: add support for optional WSA int=
-erface")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/r/sashiko-outbox-250234@kernel.org
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+---
+ drivers/mmc/host/mmci_stm32_sdmmc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[Severity: Low]
-Are the Fixes tags complete and accurate?
+diff --git a/drivers/mmc/host/mmci_stm32_sdmmc.c b/drivers/mmc/host/mmci_stm32_sdmmc.c
+index 9c4098ce9b73..322bfe0a0945 100644
+--- a/drivers/mmc/host/mmci_stm32_sdmmc.c
++++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
+@@ -761,7 +761,7 @@ int sdmmc_variant_init(struct mmci_host *host)
+ 
+ 	priv = devm_kzalloc(mmc_dev(host->mmc), sizeof(*priv), GFP_KERNEL);
+ 	if (!priv)
+-		return 0;
++		return -ENOMEM;
+ 
+ 	dlyb = &priv->dlyb;
+ 	dlyb->base = base;
 
-This patch also fixes the HDMI substream race in lpass_platform_hdmiif_irq()
-and lpass_platform_pcmops_close(), so it appears to be missing:
+-- 
+2.43.0
 
-  Fixes: 7cb37b7bd0d3 ("ASoC: qcom: Add support for lpass hdmi driver")
-
-In addition, c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver") had
-neither a substream[] array nor lpass_platform_pcmops_close().
-
-The per-channel substream[] double-read came from 4f629e4b8705 ("ASoC: qcom:
-Add ability to handle interrupts per dma channel"), and clearing it in close
-came from 022d00ee0b55 ("ASoC: lpass-platform: Fix broken pcm data usage").
-
-> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
-orm.c
-> index 7a264b0abf458..a4bfdb15f8bd2 100644
-> --- a/sound/soc/qcom/lpass-platform.c
-> +++ b/sound/soc/qcom/lpass-platform.c
-
-[ ... ]
-
-> @@ -1202,10 +1212,10 @@ static irqreturn_t lpass_platform_lpaif_irq(int i=
-rq, void *data)
-> =20
->  	/* Handle per channel interrupts */
->  	for (chan =3D 0; chan < LPASS_MAX_DMA_CHANNELS; chan++) {
-> -		if (irqs & LPAIF_IRQ_ALL(chan) && lpaif->substream[chan]) {
-> -			rv =3D lpass_dma_interrupt_handler(
-> -						lpaif->substream[chan],
-> -						drvdata, chan, irqs);
-> +		struct snd_pcm_substream *substream =3D READ_ONCE(lpaif->substream[cha=
-n]);
-> +
-> +		if (irqs & LPAIF_IRQ_ALL(chan) && substream) {
-> +			rv =3D lpass_dma_interrupt_handler(substream, drvdata, chan, irqs);
->  			if (rv !=3D IRQ_HANDLED)
->  				return rv;
->  		}
-
-[Severity: Medium]
-Does hoisting READ_ONCE() above the channel interrupt mask check introduce a
-data race with lpass_platform_pcmops_open()?
-
-Previously, the short-circuit && checked LPAIF_IRQ_ALL(chan) first, so an
-interrupt on an active channel did not read inactive channel slots.  Now all
-five handlers (LPAIF, HDMI, RXTX, VA, and WSA) unconditionally load every
-substream[chan] slot on every interrupt.
-
-Meanwhile, lpass_platform_pcmops_open() still writes substream[dma_ch] using
-unmarked plain stores across all five interfaces, and does so before setting
-data->dma_ch, resetting LPAIF_DMACTL_REG, and configuring runtime hwparams:
-
-CPU0                                 CPU1
-lpass_platform_pcmops_open()
-  /* channel B */
-  substream[B] =3D substream;          lpass_platform_lpaif_irq()
-                                       /* IRQ for active channel A */
-                                       READ_ONCE(lpaif->substream[B])
-                                         <-- data race with plain write
-  data->dma_ch =3D B;
-
-Opening a stream while another channel on the same controller is streaming
-triggers a KCSAN data race and permits store tearing.  On HDMI, because
-LPAIF_IRQ_HDMI_METADONE is not channel-specific, a concurrent interrupt can
-pass a torn or uninitialized substream to lpass_dma_interrupt_handler().
-
-Publishing substream[dma_ch] with WRITE_ONCE() after open initialization
-succeeds, and checking the channel IRQ mask before READ_ONCE(), would avoid
-this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
-50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D11
