@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912424;
-	b=TdJEzGNflFk8i2UbH3+VLSsp66D7x9rq0RtPgHMICeXvs2lSLQGg9vC1Q7eGMkwYNwc2
-	 aThUpupi2iR9GL1ODoE79Qp6i1CCDSBjLuNQd7tdusE3CmCt9AXIjOgGElwg7bsl+Ui74
-	 UNv9a0T8xIX8fkobdlbUwzZf7fbVnQnZHhgUw4J0WwhdM/YITSBc2iuEmbsCmGU5G4kEl
-	 1BydmzJ9JwRAUI1A4OGpcDarDsgoniLIApw2BdVHhCDiMXxEdVcSnWUsnNF1gcslP8Li+
-	 7bgjfaR1J6CY4FIRFulEd8wZ+isjaYTrORmbHV/xQSRz00svPfPwf4/cy4kaHcVM03A==
+	t=1796912422;
+	b=BDiAO+mJfXwIB49oOXZFWvWS+l4QLahLG69GP544Ox5IMmUNl51+WqIGp4lJUpO+vGAk
+	 byKSii2QCkxdHSrZAK7Esv26Imv6bYOKQGSZx0vdKaWhxZWVOeeiCQ5Xzf/P/LyK+gwnV
+	 YxQFHdweVr2UH0ejogqn3l0B8GeVqPABnKufUrY/DSIlOGdF5kpcIqhVf74H5ZHagPbcU
+	 Haee3bRozcs2wsxa0acXb/kLX5XKi9+f7q6CPzzHDCGpv+pVgYuIW3TNtUBg+L9BEgp7m
+	 KHm0+FGVdVYDaOZJkHlwCYrSQ1ob/sYvoCpKxxpndbFaS9GtwRjVLyYJmWlNkQ56siw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912422;
 	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
-	b=pyzpflBtMxGhGb/ogr9uT3AcxKB1h3i8a2Neyp/hVCbnD2a7rpE8OYLEJyHE0KzYw81t
-	 aYh1RQLCxiYn8YGO+9PUTAQKd5tsXL7XKKUsxk8lRTil8V+G6WJDgyAKelEWpKUKPYLmO
-	 CVSO8RodFgooF5WN3Hts46UDWsHMeq445nt5I3wTlkPIZ62YBwT6vhVzkhGYH14ra1uqF
-	 qPtSJq13BdFvoOJ9XDVByvWnkdy08DhQFNi5LPdBUrhJmmsrwEgvSYWPE3lFx3nasdV6P
-	 1uhFkbdccRwZJGNYaPGs7wKisKJun2MJgpmLZvAJSgmmB1yEwoKyEhzX1DkvhofD0rg==
+	bh=Wuv88Ylw0s55ad/tACREJZHYLbuKDsRlU4L/bhFP46g=;
+	b=f3rkJ3IlN5GeiFk/38608vZuJywqTAOFB72w2u+SmLJ7ZTcxTDbXkgN1ugYoTsR87q2L
+	 c5fBJLiRDk1/JIzQYCnsDiSkQ6LV+fTlJOv+Qv4FZahN/e76nm9XokZQ8SRGO5iYhwABq
+	 iDkn3vLE4gnmsqxRMUcW9Yfr/w5k93C/asJCYK0Q/nfUGfA+UPTcTkeiKm2Tq9QDhNmd6
+	 FWbCd6XiG3cv0Zv4SYUM2F4eSLS8BBSV8WWGkZPokTr3wxoAER31vHk8TNZBCWqKEKYfg
+	 uUA5c3YjrWzplcXtKe9jOLtf6RnFwz6++Gyo65iujRbjdrTsSP4/gzz7AyxtdZRRd0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIuGWPr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0C4606A687;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDC2606A31D;
+	Thu, 10 Dec 2026 14:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283ED1F00A1D;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIuGWPr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBE01F00A12;
+	Thu, 10 Dec 2026 14:20:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912424;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
+	s=k20260515; t=1796912422;
+	bh=Wuv88Ylw0s55ad/tACREJZHYLbuKDsRlU4L/bhFP46g=;
 	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=k6xBap2rUjnHQVKKLB2NZJ/zgfrMSZwdkgq6JcwT0byZaUEqv2Iknlq8734u/JcnK
-	 l25Yhj8KNKtQiIut+gLXrdPJY7JS84eFkt+omeqq0sQdK86f19U1xTdbRXb2Xlvcco
-	 eBRnMEx8xxL4cC/V+H82fxhMdO2gZU5wCA50valU7SI49Td26+cr7qBeIG9nmiSl1B
-	 pXJSeNAhKmuoEE658L+nzdSjdGid1kziqTWr2iadzGoy9jwKOFUSgFo59dh7oLvY1m
-	 RDo1EkC1tjAPJiBemNFyi9m2AYSllCqRQCxsPmHsO3ka6tM3N5FuCbkqVtB1SmE5ge
-	 U2r7Uu8YeqpIQ==
-Date: Thu, 10 Dec 2026 08:20:23 -0600
+	b=nBIuGWPrpZBRsJQGsuOXFaMzU7F2nD2PZlSen/sg4UpZ0oMVdc9mCio4dMfk/fTQW
+	 iqkv8IC/idjTHaY5PTAWHUm57KT3Qbqrgn0weJTixuIRklsPmPkxMjHapdIFi2IA4Z
+	 uzLSeLckmFrO62DzXXmHGqY9tzI2QMNkXNHpbbddyPbh2KMZjYer5I1RC5x3WjYD1N
+	 UI6aNYA6oRDYDJyhMC0sHMbFmWbHKlBY9+MMshHp79lViynG4Jejz9nNiTnq/XZQLn
+	 zDQuHija0b4YJrHn5GrtOzzTIGnvshdyrAp4+geWNfYQ+jnWS38yt845+YoLFL5O/v
+	 K5P/tloDXHjGQ==
+Date: Thu, 10 Dec 2026 08:20:20 -0600
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -52,101 +52,103 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Michael Riesch <michael.riesch@collabora.com>, 
- Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org, 
- linux-pwm@vger.kernel.org, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, 
- William Breathitt Gray <wbg@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, mfd@lists.linux.dev, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
-To: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
-Message-Id: <179691238994.3053604.12460640284617696113.robh@kernel.org>
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ linux-kernel@vger.kernel.org, Chris Diamand <chris.diamand@arm.com>, 
+ David Airlie <airlied@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+ nd@arm.com, Steven Price <steven.price@arm.com>, 
+ Simona Vetter <simona@ffwll.ch>, Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, devicetree@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Liviu Dudau <liviu.dudau@arm.com>
+To: Karunika Choo <karunika.choo@arm.com>
+In-Reply-To: <20261209161518.3540772-2-karunika.choo@arm.com>
+References: <20261209161518.3540772-1-karunika.choo@arm.com>
+ <20261209161518.3540772-2-karunika.choo@arm.com>
+Message-Id: <179691238722.3053474.3872393807560705820.robh@kernel.org>
+Subject: Re: [PATCH v3 01/17] dt-bindings: gpu: panthor: Add v15
+ virtualization driver schemas
 
 
-On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
+On Wed, 09 Dec 2026 16:14:53 +0000, Karunika Choo wrote:
+> Mali 5th-Gen AM GPUs expose privileged register blocks outside the job
+> submission window. Add a system binding for AM_SYSTEM and for AM_ASSIGN
+> (on partition-capable GPUs). Add an arbitration binding that identifies
+> the PARTITION_CONTROL and RESOURCE_GROUP register ranges and interrupts
+> by hardware index.
 > 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
+> Add a separate binding to describe GPU resource assignments.
 > 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
+> - Static assignment of partition controls, slices, and access windows to
+>   resource groups, as well as the AXI bus for each resource group.
+> - Initial assignment of access windows and slices to partitions.
 > 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
+> The system node references resource group configurations through
+> arm,resource-assignments, and the arbitration node references partition
+> configurations through arm,partition-assignments. Each entry pairs a
+> phandle with the global resource-group or partition-control ID.
 > 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 > ---
+> v3:
+> - Squash the AM_SYSTEM and arbitration binding patches.
+> - Require the Zena CSS compatible followed by the generic Mali
+>   compatible on system and arbitration nodes.
+> - Move resource-group and partition configurations into a separate
+>   arm,mali-gen5-am-assignments binding. Each arm,resource-assignments
+>   or arm,partition-assignments entry pairs a configuration phandle with
+>   a global resource-group or partition-control ID, respectively.
+> - Document that a partition's slices and access windows must belong to
+>   its resource group. Each nonzero partition slice mask must be
+>   contiguous. A zero or omitted slice mask leaves that partition
+>   inactive at boot.
+> - Document that the AM_SYSTEM and GPU nodes must describe the same DMA
+>   coherency, either explicitly or through their DMA parents.
+> - Require matching reg and reg-names counts on the system node. Clarify
+>   that arbitration reg-names and interrupt-names must contain the same
+>   names, but may list them in different orders.
+> - Limit #address-cells and #size-cells on system and arbitration nodes
+>   to one or two. Correct the GIC interrupt specifiers in the examples.
+> - Add a partitioned GPU example showing the system, arbitration and GPU
+>   nodes together.
 > 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+> v2:
+> - Add an optional AM_ASSIGN register range and require it when the
+>   assignments node is present.
+> - Describe resource-group assignments for AXI buses, partition controls,
+>   slices and access windows. Add a four-resource-group example.
+> - Allow gpu-arbitration children under the system node and describe
+>   #address-cells, #size-cells and ranges.
+> - Drop the panthor-system node-name restriction and remove gpu-supply
+>   from the system schema and example.
+> - Use named register and interrupt arrays for arbitration resources,
+>   with pc0 through pc3 and rg0 through rg3 on partition-capable GPUs.
+> - Add partition child nodes for initial access-window and slice masks.
+>   Add a partition-capable arbitration example.
+> - Reference arm,mali-gen5-am.yaml for GPU child nodes and move the
+>   MAINTAINERS update to the GPU binding patch.
 > 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 157 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>  .../gpu/arm,mali-gen5-am-arbitration.yaml     | 167 +++++++++++++
+>  .../gpu/arm,mali-gen5-am-assignments.yaml     | 152 ++++++++++++
+>  .../bindings/gpu/arm,mali-gen5-am-system.yaml | 229 ++++++++++++++++++
+>  3 files changed, 548 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
 > 
 
 My bot found errors running 'make dt_binding_check' on your patch:
 
 yamllint warnings/errors:
-./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+./Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml:102:1: [warning] too many blank lines (2 > 1) (empty-lines)
 
 dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
-	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+See https://patchwork.kernel.org/project/devicetree/patch/20261209161518.3540772-2-karunika.choo@arm.com
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
