@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916841;
-	b=hg/vchOgeLcmBn6vATrIFRdHC5HSG9srB4lYvZLuMww1sSb59E7SUOEE8milgZ3D0uB8
-	 DWDSWqPQToWMhgO8O2hPxJMaLDDpEJxggKAdDoOAAZDOjkiMJu0hKUeQF8EJgQF+cfLn3
-	 aSQjIpR7KZOB7tYfmIIY/hQc8AczOtQLo0ow4G2JH8rA6BWfs6Zdijat5IXSBZdTknbPV
-	 hOGkz2UtlV6KLCcEBhq6vVRaU9iPDTBBxJHpZ+0iExihAmvrwTK/V65kZEWp9BDwHRwRM
-	 PtRugGV6/RDWhr4gxAuQohEX0NphtJmh3HhOWqlakPO3g5dJJ5H4HU39J9cxuMPR5lg==
+	t=1796917040;
+	b=NLKSaBlU18JRBo+O4Z7fbvjC34u16JGBJBfUiFIxtKN4St47K0DvVu8GRHzzRLuH/qGy
+	 fNWXgA0Fl1qUv7F2Rjn1NFchGBXr+eq3ZYsm3CQ+rOmSqZ0Od8o6QmleW5lbVlinYUzU7
+	 eSPj067T1u5isTPh65zBpvT0TpNhLqOAy5iraTnN2PwEjKN1kFiTz837mHjBVtQDc080J
+	 XslbRZJ5Rjs/wzvBF5xLJ09fWsIswv+3aXT8dayrqogehpN7zqmBRRhJq0adK9IxfMAsA
+	 nF9MMt7sk3hvGSdjBjCGv8uPO/uqLk4tngIayWnbpvVOGin1aSDnnC+XZ7ZT5ty3rTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
-	b=BbbkxgGwvtSX9sngNmxqx7tlatuvQsTOPXrRFAj/OhlRWG7ISCLNzs32vtyWcu1toVjP
-	 +Q//rqn5UpV1lllGi8moaK1rF/e4q3ELLPEjDpyd5A+6Q42jcZoTH8wmt5RBoZ+HwuW/I
-	 bfRmq1g0ja4ZiLViVw/Y/CGpn2hJWGuVH+lcOsQ2lb9M3zKTWO2XFo8n4VbFi4rGui9Ue
-	 Rr8rCXhPZrSRWFgWik9ANio3ZDbMTRA+47iUMMHka7LYOE6fTmUVIAEozJLRnyMBPiqBE
-	 lenMd/jG33ehrsIK7hWVD3bgyaiW3pLL6m0gdM+hxTvMrack83yNRD4Z1cDwkbBqm6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917040;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
+	b=f/XoW6zkthDlrf0eTuEOTH3cA01fBIKUYAU/gPf2fzwViAcOy9OlsjdDaygWaIKsMsNk
+	 GSaDrQMo6STPf9XcfVDdsHs+zonXixjp2PtKvIE//avsK4y1wpNfA690IvnfjROPwhwEt
+	 tmcoPQF2xNLDWj+rJVrWGPooRIJr/P77UBTMptaRWiVwwHfQAerM2+iqWF9mMINOUInVm
+	 TCBwtqZlAxtufHANf5cy0xIu5LA4x5m4WjzTcospqerKnSpV44oP5/lYxVtCEBL+8xWHD
+	 56ZDqkmjM0NoEGUyH5o/o9fQbSqYLjC9UxVic8Uzos4WezdbHvyIHUxDsTIc89aSLCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Zi5UFMD+;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sk34Smig;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ahxMjpZE;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF815606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF815606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6D8606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Zi5UFMD+
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so4792505e9.2
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 07:34:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Sk34Smig;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ahxMjpZE
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEWbK53227568
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:37:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=; b=Sk34Smig0/PmrpgH
+	8uEnZbwHDR90Jpa2g9YBoZtCa1VG1pd44UjzqeVp9L3sF0we1yEcIyXJeOWisEVs
+	NCmLp7rr5X0H1vadL4//NFEtIyghSNadFiYzjgzciXPFbTDUOEqm0Vjim6Z1yAgr
+	BgG3ZmyGCsXY0R2iUM/5bGh5ufJ9AdYW9wlXO0a8Cn4zOORNWdjVFNy+m7BeLv4c
+	oDSMipxxeV0MaPqrKTOd3QT2a4O7Qa7HDLV6wJW+U+SE0J9XQKzFkb5dPgsG03cu
+	mI+rXq1WFYRtq94oQ13uNgox5Yunxj39k6cu8L1yhBkFqrnFuVaFo0ilMGA4fs3U
+	UvlQGg==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfwxg8a5c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:37:19 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d3747ef323so67015137.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 07:37:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796916839; x=1797521639; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
-        b=Zi5UFMD+SbNDMVWbPE4MWiHqko/P87Nc/XvHGEMDRKfKmEDhKLou9amYJKVwbgd7C3
-         ZzKqcKQGrwmgMIOjtCCRTYFdn7UbDyuOCvI1R6STbrtI7LYNkxjOQm1gmk9/pXYiGZDn
-         EdMZI3GU7SeR0Ul/1jBzvxaqvrFnHQ4iqb3UtxazX0kYd0UpKQH7Rs5+OU0X1x68Wlck
-         T01p1/ccQVEVW6UyYCkSZke9niKAXOK3jRGVwhoH6AdLnM6wLGpoHUUCq8MHH5+7qi3X
-         +IJia2USfb+Yc+XEeGoLEPqNj8qJdcl6ke4rl6+Tyx77vpi6kzrLpXm8U5bcFzhBJzHf
-         ocSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916839; x=1797521639;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796917038; x=1797521838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZmhWragc0xuxqpFhLXvrNKPcghfFSIv7jLK3vVcDF3o=;
-        b=u3AnHzmXS+YivrAlNV/0hNbVu15+Wa1c9VOWpkbakya1A6XuO5GfwsIVO8iV2WRMaR
-         OsyDBfFhkaXGy1ZKeKTfJptmhfJRphSypliFOJFsK7yEdXRAOBqUZ76y6LdJZYDb/V4K
-         +yjlwlwUvrU0RkBsias5XP0mIesgkzIOme/BhGg8O2erqT6mREW7tFJbYuMepfrGwcR5
-         VVhDGPig+msiXPnLACQZIWnNvUvkOWZWmOdGEbtbWp2J7nxdurecGCym4jxuv2Z28bEc
-         yXpuVTnRj2xundXlkAqs+47ngYRBlSl+s08vXhpLYJ1TvdS3oEViM+DF2gXNZz7Vsptx
-         r+SQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbILt3k+t/pnYYpJXFuAZC/PvkJqpFf00BUv7vAE0ewxhWvk4Bha8qgmRXoN4ye86s1T+9fwE4vX7c@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8c3eR1hBe7+qekn5yxws2ehdmiYyv2ltevrYT1XkKkZqo54+7
-	PlqkX8DQEqTAqOfwOUqjxuacBq5KviBP+Zj4wvIC5JyFCMseEajPZ8kla8Ftv/DInWQ=
-X-Gm-Gg: AZFdTZcLI+vMShj2tt5JC0kjj5L2Asd1423mT/9VJgLTiNCvIod0x5DxzrvE6vUlIuH
-	BVmH2yp545PXly/wwagFxaJXf32CgJU56EkTH99LNe4l9pjKQb5wneKfsfuCiO09xofZC9QT2n0
-	QPMRVWVcLovg/gwI61SBCKH/mE6YZY39E2yjD5ir7zFG1/SrBthnlMvmuVtjBQKxP9aC/5xy9Hu
-	NR1t6Rz2Zmt69uI8aZ+tjzYaFoXEn9DOqQBUfHW78ruVejrW9YXx7/mejEg0DhG3wNMr8XHdZTM
-	RyhPaik5tN+VsRzuIhkdQ/JFz2bv5al5Yf6WIaGuv0H8a0UESXNZ9LiFi0dznj4H1t7oVqfS4Nh
-	GLJb5zj18VjH1I55TwlqW4H0Dk8dE3Ac/CUNMDPOmqx0oW93WiC+1bShY1yj/KHVrbn24IPIaDZ
-	/VBEcb/9qsZ8QSx0nN2O9biwyM37ZqRXs38tsLeELFYGNEVWMktWB0PdIpdxMNp1BXaa50n+sPN
-	FHcp3VofUth/plD03331XxFbFJHXKNiCRnEAqZ+aNgkdl8pB8h8FgIPSKGE4pBIbulEGAcymwnS
-	6oGLRmkTDo0Luk/Yv2Jy3A7EjF4d
-X-Received: by 2002:a05:600c:4e46:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bc0ed27e33mr120338775e9.7.1796916839365;
-        Thu, 10 Dec 2026 07:33:59 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1be4dd2esm64727915e9.10.2026.12.10.07.33.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:33:58 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 16:38:02 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 12/28] dmaengine: bcm2835: pass dma_chan to generic
- functions
-Message-ID: <axrHWrhlrcw-raA-@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-13-andrea.porta@suse.com>
- <axDfCxbRwZRHB3OJ@SMW015318>
+        bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
+        b=ahxMjpZEpGX+FDQW/pN2ncAdHhgs0kx0ROGdOGrX5TnraGZfp//16ma/L2dWL+LEER
+         ZviPwq8VrxmGREfL12NZBTbYTqPigeZXPqNs7SVG1MX5bopNTrPSsLtAtimtA1twsWHF
+         HUbX5J/bpOWNf8XjebYkWW3nki7l5X++pcWurQ8ts8mniB7xQcYKzWnkLiKhCD4V2KH9
+         2KYLKAsutddxPdN0UXPMQGx3ntY4zzY40OEj9M/+N8+O3bbp5XSZBQVyixlcXF/naqNH
+         1HbaWWCQOWQlXCKdLt3nWrU5UzuPWTEwcdQhBuk0XL3oxKtE5phYo6yjtioeHdGRtpQU
+         2+VQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917038; x=1797521838;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FNbUXZYbMSxARCJGgNmsI5XXZ4F/UTQygSnmVABT2Lg=;
+        b=bWRijVrEcE/LAGj8e4Vb8KWmYDen1N1K8poXUe5F0raB5tPrMyuLZiMN0mghB7SdqE
+         Yv2btWU29SZGXiZ/VKnmHrkVlHblwGWCdzCWfVYF5Aa0+AteMN1ivcnva0KTWa/JNmeP
+         sFanPOqo2ofdH2tblVjSweaJmBB9KbQEficPMNlIDe/pMLSfdxRVK8Z5Py74h4AddDhP
+         XUB1bty+T4tfWDv5uAGVbzwAwIFaC80siUcYgFjHT62/kIqqqsFP9nScbSwGqB5XdZMc
+         xDEGbh5ciN+MwKY6rH6Vi/mIyO+Icf/2uIJM9Atvj9h9scGItCyPZLIjPaisAu5l3ivZ
+         UC8A==
+X-Forwarded-Encrypted: i=1; AL+hErEP9j1hj15v0xfRLcxgQAHZ/1oW9X45R0dS4rf26f52pWGv5LGOZWF1onro2tJcduv1Od7GXMvmqSFO@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaYRYKUxLqrOTTK9MqTX60XByXdpWFrPk4Ux1S9/fp9yjDH4QW
+	JLVqYVkzA6n1SIyGCBrU7nRlxGoOEL0wtfJE56sVfJfNnWk8Cjcp7F8rIFisjZkoPSWxygozR0K
+	Aco6smuEtJEdzRIUnWXpXW0O2BFUh5F/Zxc9LHspMj39wqX8ySDTDB1VbuB9K+QRf
+X-Gm-Gg: AZFdTZcSOZJTCgbXScPqyYzkrPUCW5ssT2eJBsKaaY/nUV66DY/X5FMtC9c1uDrHO5l
+	Mq+VhE66mLVOibacmRECvRqLZOVVNjHcR2E8CdxrJjc/cSSindAVXPl5Ni5eqt9oIhD3TLXFKdd
+	unKj7Yap3BBHDCv67hgmt0l0zWD0K010Cga9P8SYHL/M8xkt76r5oRLChYUoimEAXSdrq81l1eK
+	6M8IdIAKPqYW5Rcs/tazlmyugwyC4x8nXHH08xYxNTmG9BgYhjzY5QO7bBLxOakkCy9pweeu2vL
+	NnSQeej+H6eHgQct5SNt1NBjESPcJRVfRWiEhoY3ym/OkLapxV+FA/LQ1X7/AsilWrG0v9f9/Rs
+	y7oOqsUvvS5WB0QZwvodVqYP4pz+rK+FnQso//pHJviyDu7ktlfIy1JWjTW2Qw/LHP24WX4s=
+X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr3266938e0c.5.1796917038437;
+        Thu, 10 Dec 2026 07:37:18 -0800 (PST)
+X-Received: by 2002:a05:6122:2bd9:b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0566bf7fcmr3266915e0c.5.1796917037951;
+        Thu, 10 Dec 2026 07:37:17 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c114f5sm203137366b.52.2026.12.10.07.37.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 07:37:17 -0800 (PST)
+Message-ID: <cddfdf41-0590-48d6-b424-6e978b03e6da@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 16:37:14 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,43 +115,124 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axDfCxbRwZRHB3OJ@SMW015318>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
+ compatibles
+To: David Heidelberg <david@ixit.cz>, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
+ <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
+ <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
+ <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
+ <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
+ <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+ <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
+ <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <e5349413-8d9e-4675-8932-d874937c1e53@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX/mvQFBMBIj7/
+ h088WsCZAFnO3OaENCScRO3JW/z/hP6JXiCKy8Qlk/IRtM8nf86cKfzkLXRvtSPLx/j1AfPiGao
+ 5yOMtk4vgxgxSV/J0ZPTcfe4XrX0y5UJ4/eG6aagyC4VykjGIqDEi/u9dcEZ1xTgn8UDfKebumC
+ kl13coKcPPe1fZkmAiTcDHMqs5a/F1dT9x6f+HPHHr9BlAqU9dvxGIeRQfoAQ3lLM9+Aa3KtUmi
+ 4IHOWJXkM/9qS76rVCpR7U1EAPsn5CBP4GuNFDFzb08yXppva7VPFAUxFNchVpDJ9P7Ap+tOxK0
+ oxfWbqM1kRQFO7SspcZEFWPgjOwug27gLq+Eo+z7Is8v/P+vMCv3Y1HPMPnCkZ0uRFDLZEsFi5U
+ 00aG6R1g9wXWl3P5T3WY9q5o0KA/z8IVJmnKXAScWOPY4mHXcaSHh7O0uIzPmcjB9uGcAdcQA2J
+ N8LXoS8C/3onkb7dBzQ==
+X-Authority-Analysis: v=2.4 cv=RaYFmFtv c=1 sm=1 tr=0 ts=6b1ac72f cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=HjORF-uA023Pm5YzAOwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-ORIG-GUID: jZBuNhzZaM1_ABo8mIipQqyU6fhfOPNk
+X-Proofpoint-GUID: jZBuNhzZaM1_ABo8mIipQqyU6fhfOPNk
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MiBTYWx0ZWRfX/NjJw87unz2r
+ x5vNISrja3cEFp6NTmBiUBM9sklPPs0q79MFlSvGnNt0S1LIPe8yDvGcW8VQAXBiC2s+ghMltVB
+ JSPc1KA10/5aDRys5dykQHtFXhOaBko=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100062
 
-Hi Frank,
-
-On 21:16 Wed 02 Dec     , Frank Li wrote:
-> On Fri, Nov 27, 2026 at 01:22:02PM +0100, Andrea della Porta wrote:
-> > In preparation to support more platforms pass the dma_chan to the
-> > generic functions. This provides access to the DMA device and possible
-> > platform specific data.
-> >
-> > Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
-> >  drivers/dma/bcm2835-dma.c | 26 +++++++++++++++-----------
-> >  1 file changed, 15 insertions(+), 11 deletions(-)
-> >
-> > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > index 416d9882aeb2..42a7e6eaff9f 100644
-> > --- a/drivers/dma/bcm2835-dma.c
-> > +++ b/drivers/dma/bcm2835-dma.c
-> > @@ -305,13 +305,14 @@ static void bcm2835_dma_desc_free(struct virt_dma_desc *vd)
-> >  	bcm2835_dma_free_cb_chain(container_of(vd, struct bcm2835_desc, vd));
-> >  }
-> >
-> > -static bool bcm2835_dma_create_cb_set_length(struct bcm2835_chan *chan,
-> > +static bool bcm2835_dma_create_cb_set_length(struct dma_chan *chan,
+On 12/9/26 10:53 PM, David Heidelberg wrote:
+> On 09/12/2026 15:13, Konrad Dybcio wrote:
+>> On 11/25/26 8:38 PM, David Heidelberg wrote:
+>>> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
+>>>> On 17/09/2026 12:25, David Heidelberg wrote:
+>>
+>> [...]
+>>
+>>> The change would be such as:
+>>>
+>>>         - description: Xiaomi Mi 8 family
+>>>           items:
+>>>             - enum:
+>>>                 - xiaomi,dipper
+>>>                 - xiaomi,equuleus
+>>>                 - xiaomi,ursa
+>>> -          - const: xiaomi,dipper-common
+>>> +          - const: xiaomi,mi8-family
+>>>             - const: qcom,sdm845
+>>>
+>>>
+>>> The files like (because the dipper doesn't imply shared base):
+>>>
+>>> -#include "sdm845-xiaomi-dipper-common.dtsi"
+>>> +#include "sdm845-xiaomi-mi8-common.dtsi"
+>>>
+>>> firmwares would be:
+>>>
+>>> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
+>>> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
+>>>
+>>> but for specific devices inside dipper/equuleus/ursa.
+>>>
+>>> Would be that reasonable from your POV?
+>>
+>> Why do you need to show this lineage in the compatible string in
+>> the first place?
 > 
-> No sure why need this change, dma_chan is embeded field in bcm2835_chan.
-
-I think yu are right, abstracting through the use of dma_chan does not
-buy anything, even in subsequent patches that adds specific platform support.
-I'll drop this patch and adjust accordingly in v5.
-
-Many thanks,
-Andrea 
-
+> Heya,
 > 
-> Frank
+> I would say for userspace, e.g. mostly the middle name (e.g. xiaomi,mi8-family) is here to relief userspace from listing 3 codenames for almost identical phones (maybe some fancy fine-tuning of haptics, firmwares interaction etc.)
+
+But one of them has a 3D IR camera, and others don't
+
+What if one of them has a different fancy-tune of haptics, firmware
+interaction etc.?
+
+I think it's a pointless exercise to be frank
+
+> The facts:
+> 1. all sdm845 using Android codenames (thus introduce one or two different doesn't make that much sense IMHO)
+> 2. I would prefer product market names (thou maybe for new generations of devices? but only when it will be enforced for the majority of devices)
+
+I think codenames make more sense for the individual devices. As
+stated above, I also think that the family codename is an
+attractively-looking tech debt
+
+i.e. I would just expect:
+
+- enum:
+    - xiaomi,dipper
+    - xiaomi,equuleus
+    - xiaomi,ursa
+- const: qcom,sdm845
+
+Konrad
