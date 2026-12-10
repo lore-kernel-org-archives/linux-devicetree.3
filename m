@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796898072;
-	b=YfXUbQBMjJI4LeNI4jym32Az+Bd0rRwq9Df5afghfMdMseFQUStn12XqCCwSYwdLcgws
-	 5mouDzNOIKqFJ5W581Hgc1JuHIAmMqQLzQUOMTSO6zL9lFBm6I3VXFmpBGEDRsEGKe/Z2
-	 KP1VltG7/YbGuWIWgTuwkjw84RgsD4Wz4eedogjutlm1OUXw1+Qn7HITm6+ky++mq7O0p
-	 6yxQhG0qxADAUsTBI4N4jsD4RpqResoTYgFFO0e5Z2Y30jJ1tbSUptawE9e0nNQ3yqXbS
-	 2IcplIkhcawBhWKMS0BcAauV5jfqPPU2Tn5Yg8F2jCexiyx7rRXy67GQFolVx8cjjgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-	b=cTDr+5A96Wf+NGRSRUHy3LS7wyEXFfe8w553NVAhkOfhIY3Qkkb/foxLKnodPNrRS3RV
-	 XIGdJ0YLoXIdHY5w7nbagQLsES9zDBDMtBYetItQm6RQwZVim6ENLRKZzfw0zodkrZNLH
-	 GhEMpzUWbtFoINN/VD9G2vWGEiDAyhz/Ka6EIpZqUsBcAdw9fdkKIhi79xfrECj+dnHV6
-	 +gdavsPCWDjdbMW083UTKEGIUrrijx/2oi1r8d88aDedRYpLVyMpNKCp1mj1GQFvUDcZ2
-	 AOyji0LyFs1Xq/NemZKjQE5vd35/shf4bfsijeG+4LWFaxzP2w6GKmBFeETXmIZU8LQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thingy.jp;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=jjyf8Ks+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796898102;
+	b=EJqLhG7NeisQyxFvL9QDZ77c3UXwEI+uJgFqG4aQW1Ss9JgECbGvkBUPeFd0oV/qABkY
+	 0mRHciAwwjN4/0ML+dkQXppTPhcMZ850vTiDBPJcUTxRdCEZfEhKGuesKHpXugyagdgP0
+	 zGH2iZmoeU0c7XRpj6n8qJpQLmPaZ6J6HCbxJXunKXPlzzfcFH+eQqMW76aovZehEVtYT
+	 QM/mk3B/Et6D3o86b66m7ax3+XSOZ6pDJ3azVPQMs2boCzWCLaDv1+o/YWupEsMryTbAD
+	 Hcn7mKgM//59M6YO8c9Rcnr3JTRKUlJzV7lyfpFy4l4jKBZ9eBmEzJ8sKAY8QyAGHLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898102;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WGdh/souxcqsbRRCnSXRQ/eqvaRpY5CI9/LuEBeDshQ=;
+	b=aOpdsp3nYURRYnyHWNOJgm7YunfaXO4aEZrCSwtpqJTXXQ6ntEt3hYmNyRi1WQVxEGor
+	 D6jMHftFWIxYY6ctbhrOlHZrOIloXM+/y2r+7KoFHZkSNTm3kqhwm9zvnexpo28B8VoMi
+	 8a2/evZARwa2USj5U8cUUWiCEdxQdvdUZ8cHpw0RYnLi9NC7sc6IXAlUD6me+jw8O0F6R
+	 RkjdXls55W94ViMrFtB2gtQgEQGh532nh7o/C15l9FaKz7Gf+dZ2AdTSZvRd5Q2bM9MZ6
+	 mYZVvufGdk8IfhXWrXfHa5ShSTXT5QyOY2MEGacKGJXbyEvFqjR4b3k0kMpVCmFxS3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otrdE7Ye;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE98B606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE98B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6863E606A31A;
+	Thu, 10 Dec 2026 10:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=jjyf8Ks+
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so669489c88.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 02:21:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796898071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aq+Y6y4Q9iIEPUd52Jwyyw2PILKrggiCcLpzvUY1KUiRwLgqJuU91jP1FZ/hunPF/S
-         euI2bknaCM0rZtpiOsqMUZ/GO3aKSah0Web6ZioVOo3kOvuBFKxIb86KkJ3vwT6ksgIL
-         XXH9SlwlSQu729fzg1Ui8SSpgnMbkoc6VKniyve5pp5eGQe1xlu/dYzrXOcs2WnqtdmW
-         blsa0Ow2edtrhnM3Ql/m6cBSpFfWAGpNABPmZw/BWN+EeZvpqQVRgHi0Mmj/i9Y0yR8b
-         xBt98YsoKXjsltCHHQlRKgRZncZtHeG00JcNgM6ohTE84/RQP7fZhZdpVxI6CGwJtygc
-         5r+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        fh=Mkbyii/6vs2FnfPjyGcgsykkrhMawPyaiRT6/hLOSQE=;
-        b=A4/zTPYt3Shkm25wSrjdcx7AvJPZ+pFp1g8JYUvhp9naUmYKdya2Zi7YIX2CpmWYpm
-         wfy4FwxhvkiZJsT2aLpnlQ/Ka5NzX+GoY9cozU4EaIlzPCOuLaMZPzu+EKVPANL8NdeT
-         MrPFxhTZ3/qrpXXHxXbonMG3c3l3zIxz350OmuuHNfnRbDJfwbMyuUBeOJrdofHkTNSK
-         57N6lbfV+Srgl1safTbG1T8ncbExDPEA/aksmEVRoMnapNCG8UlrOszYhQP1k2rs+zor
-         rTiB001xnRc7P+mnmUyXExIeVeWBorHis37by4EVucAwbBpsdTyd6ULVPMSy/2RB3lMY
-         nBoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thingy.jp; s=google; t=1796898071; x=1797502871; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        b=jjyf8Ks+VwnjXOTNGK97PghL6d1PZgl5tHXdSP7gvg9l+WYMLEqPRDDBDBsf9km6VM
-         eMCxS7dJgA/X8ZxnXeaKp3W41qTPNjeLNI/zPRVO1G215vHY/p8MIJsf9JvNpkG2zW7S
-         iEwGy4uRN5QOJl9fu0ReauQJ5NaU6jWsDhIOk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898071; x=1797502871;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7u/XVRrgkFg2gedR0QnrVR0j80Hi5zz/8BnwwaGQOfw=;
-        b=ynOsdgpyMRnv5NZ0HXFUYegQ1ycTJ84IXdpQOVz6fQ4K2St2uwYr7x1mRlwsm5BbRi
-         B6V5Euj3bivZVNltwvNyeKfEqaDu5tnzcwzGog2G/GLcllJesWEAui1U8AKH6TCUuNOV
-         oxGhmWzdi0Me6LQUhbqjEyg8/OEguAB2xY58U2/JvaLLC3kWtekb/p/1+8gmumRtVDyg
-         cc4Y45LTwcWuDXu6qmfT7yCMwnYGWpFUbSOEv5yaVf9c9AJVStm1x3huE3riBCn7bgOy
-         BYdQqjw1f65H0X+8eQtLeKGNGH2BtcUI9oPm9DrYvJpnHkUtM7xw8bybqSwCtn58vB1y
-         fDkg==
-X-Forwarded-Encrypted: i=1; AL+hErFhT+tJLfJ2ZcWec0vVK8nM0h2q9kItdoualDcgAS31abR12AA1xt3rs0PMLFK9PfVRNA8ILlWgjJPP@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+r6VKKgGw9hlCHM4miRdHXH0ZvhXkM1gD/a1km4JzAr80Azo4
-	ldTo0XRdgKMp/r1u7WyfYXLLJZKsAu21ObDLkz6Q1bEmxDgiH6XO2YE/1ynMGjv0qSX/sV2nzHu
-	m4lwyghrKVfKI3wHNjBhnso1dr3PjFU/u1i75YGgHow==
-X-Gm-Gg: AZFdTZdQrPJ3qIIpzjlc9CeDgoRCGbOQ9mCj8dxUNONm6pvmwkk9vlMPk4eKvZvEaNq
-	Qb2JyQ4abibHTYR5EhJolvFRTwUmYI5WBLYKNpGCkGKRcYK9jF3rRbk4l5SijnjWkrQY+TI440w
-	5BZmp8b4ElIOFnSDJ7XgMxCezT8E+1UB/WogXxvtYlBUBeyjx84acEBPm7rKI59K8lk+QJYUdXs
-	BBEtPgqX0R/B5P1X76GfkDnOLbpZnXz+QmuLSMij2SZtzfoZzZz9kQPqD2A65H032hG2KoAyoHn
-	/syFHzVol7W1JlSHc+TlHyT0VKoANOYf+PmdZ2vIQ4P91CjYB4KQeagOAvhHgE6FezYkW7hTk2B
-	jgcXaQRZ5tR8gDJyLhe1P8SfoIA5G7yAsnI2gQA==
-X-Received: by 2002:a05:7022:1309:b0:1b5:2988:eba7 with SMTP id
- a92af1059eb24-1b5fe895817mr4427789c88.41.1796898070762; Thu, 10 Dec 2026
- 02:21:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otrdE7Ye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8111F0092B;
+	Thu, 10 Dec 2026 10:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796898102;
+	bh=WGdh/souxcqsbRRCnSXRQ/eqvaRpY5CI9/LuEBeDshQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=otrdE7YeDSY6zo4OfXoXgsVUzwwUD/VbrtLvNf9gEycfIGffz/9EA1UXlC/bQI8oC
+	 zhqVRd9CNGZzcKYnEo6y0XHbP0HrZ5sEK7FWxvwDX26fgsHHaFZSYeTWSINUkL9bIm
+	 u5bO6bmcsuVUUxF27z+CchT6MS2IyoK6S5Jr0mG8Z2ENOWMNr03sHnpSTpESIEDBpi
+	 Qh7Bf/t4/jeaWpMC68GZJoCYjzY4r4Jyk8Q+/NSKJHdwjxlHiIcKTIRfBySVcfRoIT
+	 0UUnJ7zkiGl6DOQdvJ7hiyZWVjEaFx/H2btt20zK22JBUO7lQg7C28ij4HlsqxfXDg
+	 SIl6BHQEZ+KQw==
+Message-ID: <sashiko-outbox-260793@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 4/5] counter: Add rockchip-pwm-capture driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261210100131.2726134-5-damon.ding@rock-chips.com>
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-5-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,34 +60,286 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210085155.7-1-emfox@debian.org> <20261210085155.7-3-emfox@debian.org>
- <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com> <0ba9bac6e03da2006cec7bc55a10f510@debian.org>
-In-Reply-To: <0ba9bac6e03da2006cec7bc55a10f510@debian.org>
-From: Daniel Palmer <daniel@thingy.jp>
-Date: Thu, 10 Dec 2026 19:20:58 +0900
-X-Gm-Features: Aa3M54oygJN5X1EpADft9yb1bEHgF3URkEOLXxdu7H_fWH8pURnnHem7rbTcsBo
-Message-ID: <CAFr9PXnyeZ5fb_jjP--6XTSK7ut6M3D5KWjMUSAcqb22sQ8aEg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-To: emfox@debian.org
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 10 Dec 2026 10:21:41 +0000
 
-Hi Emfox,
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] counter: rockchip-pwm-capture: IRQ freed before disabling
+  capture on remove
+- [Medium] counter: rockchip-pwm-capture: enable IRQ before setting
+  pc->enabled
+- [Medium] counter: rockchip-pwm-capture: unquiesced IRQ in probe and
+  raw INTSTS check
+- [Medium] counter: rockchip-pwm-capture: missing synchronize_irq() and
+  INTSTS clear
+- [Medium] counter: rockchip-pwm-capture: missing platform MODULE_ALIAS
+  for autoloading
+- [Medium] counter: rockchip-pwm-capture: unconditional IRQs without
+  events_configure
+- [Medium] counter: rockchip: missing PWMV4_CTRL_UPDATE_EN in
+  rkpwmc_enable_write()
+- [Low] counter: rkpwmc_enable_write() mixes guard(mutex) with goto
+  error unwinding
+--
 
-On Thu, 10 Dec 2026 at 18:16, <emfox@debian.org> wrote:
->So it is the same watchdog rather than a second one.
+commit a3adb2e5ce04f4d8550d145eff4964245b21b954
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-I have a feeling you'll have a few things that are the same in the
-same block as the uart, wdt etc.
-It seems like they took the same template for that block of "low speed
-peripherals" and copy and pasted into multiple generations.
-The weird register spacing seems to be because it originally comes
-from an 8051 design. You might even have an 8051 in there :).
+counter: Add rockchip-pwm-capture driver
 
-Cheers,
+This commit adds a Generic Counter driver for the capture function of
+Rockchip's PWMv4 hardware block, exposing low and high polarity cycle
+counts and capture events to userspace.
 
-Daniel
+> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
+kchip-pwm-capture.c
+> new file mode 100644
+> index 0000000000000..850f5f326c296
+> --- /dev/null
+> +++ b/drivers/counter/rockchip-pwm-capture.c
+> @@ -0,0 +1,362 @@
+
+[ ... ]
+
+> +static int rkpwmc_enable_write(struct counter_device *counter,
+> +			       struct counter_count *count,
+> +			       u8 enable)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	int ret;
+> +
+> +	guard(mutex)(&pc->lock);
+> +
+> +	if (enable =3D=3D pc->enabled)
+> +		return 0;
+> +
+> +	if (enable) {
+> +		/*
+> +		 * Capture interrupts require the APB clock to stay enabled, so
+> +		 * keep a reference for as long as capture is running.
+> +		 */
+> +		ret =3D clk_enable(v4->pclk);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D clk_enable(v4->core);
+> +		if (ret)
+> +			goto err_disable_pclk;
+> +
+> +		ret =3D clk_rate_exclusive_get(v4->core);
+> +		if (ret)
+> +			goto err_disable_core;
+> +
+> +		regmap_write(v4->map, PWMV4_REG_INTSTS, RKPWMC_INT_MASK);
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
+> +		regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
+
+[Severity: Medium]
+Does PWMv4 hardware require pulsing PWMV4_CTRL_UPDATE_EN in PWMV4_REG_ENABLE
+to latch PWMV4_REG_CTRL here?
+
+In commit "pwm: rockchip: Add support for PWMv4", rockchip_pwm_v4_write_wf()
+unconditionally writes PWMV4_CTRL_UPDATE_EN right after PWMV4_REG_CTRL even
+when starting from a disabled state.  If capture mode has the same latching
+requirement, omitting it prevents PWMV4_CTRL_CAP_FLAGS from taking effect,
+producing no counts or capture interrupts.
+
+> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +			     PWMV4_INT_LPC_W(true) | PWMV4_INT_HPC_W(true));
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
+> +			     PWMV4_EN(true) | PWMV4_CLK_EN(true));
+> +
+> +		pc->enabled =3D true;
+> +
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Can unmasking interrupts and enabling capture before setting pc->enabled =3D
+true cause initial capture events to report 0?
+
+CPU0                                CPU1
+rkpwmc_enable_write(1)
+  regmap_write(..., PWMV4_REG_INT_EN, ...)
+  regmap_write(..., PWMV4_REG_ENABLE, ...)
+                                    rkpwmc_irq_handler()
+                                      counter_push_event()
+                                        ...
+                                          rkpwmc_count_read()
+                                            if (!pc->enabled) <-- returns 0
+  pc->enabled =3D true
+
+pc->enabled is also read without locking or READ_ONCE() in rkpwmc_count_rea=
+d()
+and rkpwmc_enable_read(), creating a data race with rkpwmc_enable_write().
+
+In addition, PWMV4_REG_INTSTS is cleared before PWMV4_EN(false) stops the
+channel, so an edge arriving in between can latch a stale status bit that
+fires as soon as PWMV4_REG_INT_EN is unmasked.  Stopping the channel first,
+configuring PWMV4_REG_CTRL, clearing PWMV4_REG_INTSTS, publishing
+pc->enabled =3D true with proper ordering, and then unmasking interrupts and
+enabling capture avoids both startup races.
+
+> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(=
+false));
+> +
+> +	clk_rate_exclusive_put(v4->core);
+> +	clk_disable(v4->core);
+> +	clk_disable(v4->pclk);
+> +	pc->enabled =3D false;
+> +
+> +	return 0;
+
+[Severity: Medium]
+Can disabling capture without synchronize_irq(v4->irq) and without clearing
+PWMV4_REG_INTSTS race with an in-flight rkpwmc_irq_handler()?
+
+CPU0                                CPU1
+                                    rkpwmc_irq_handler()
+                                      regmap_read(..., PWMV4_REG_INTSTS, ..=
+.)
+rkpwmc_enable_write(0)
+  regmap_write(..., PWMV4_REG_INT_EN, ...)
+  regmap_write(..., PWMV4_REG_ENABLE, ...)
+  clk_disable(v4->core)
+  clk_disable(v4->pclk)
+  pc->enabled =3D false
+rkpwmc_enable_write(1)
+                                      counter_push_event()
+                                      regmap_write(..., PWMV4_REG_INTSTS, c=
+lr)
+                                        <-- clears new capture IRQ
+
+Any capture edge latched in PWMV4_REG_INTSTS just before PWMV4_EN(false)
+also remains pending and can trigger a spurious 0-valued event on a later
+shared interrupt.  Clearing pc->enabled only after stopping capture and
+disabling v4->core also allows a concurrent rkpwmc_count_read() to read
+hardware registers after capture is stopped.  Clearing pc->enabled first,
+masking interrupts and stopping capture, calling synchronize_irq(v4->irq),
+clearing PWMV4_REG_INTSTS, and only then releasing the clocks avoids these
+races.
+
+> +err_disable_core:
+> +	clk_disable(v4->core);
+> +err_disable_pclk:
+> +	clk_disable(v4->pclk);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+This isn't a bug, but rkpwmc_enable_write() mixes scope-based
+guard(mutex)(&pc->lock) with goto-based error unwinding.  Per
+include/linux/cleanup.h, a routine should either use scope-based cleanup (or
+inline error returns) throughout or use explicit mutex_lock()/mutex_unlock()
+with goto.
+
+[ ... ]
+
+> +static const struct counter_ops rkpwmc_ops =3D {
+> +	.function_read =3D rkpwmc_function_read,
+> +	.action_read =3D rkpwmc_action_read,
+> +	.count_read =3D rkpwmc_count_read,
+> +	.watch_validate =3D rkpwmc_watch_validate,
+> +};
+
+[Severity: Medium]
+Should rkpwmc_ops implement .events_configure instead of unmasking both
+PWMV4_INT_LPC and PWMV4_INT_HPC unconditionally in rkpwmc_enable_write()?
+
+rkpwmc_count_read() reads the hardware registers directly and
+rkpwmc_irq_handler() keeps no software state, so enabling capture without
+active /dev/counterX watches (for example when polling sysfs) triggers two
+wasted hard IRQs on every input period.  Because the parent MFD creates
+v4->map via devm_regmap_init_mmio_clk(), each regmap_read() and
+regmap_write() in hardirq context also calls clk_enable()/clk_disable() and
+contends on the global clock enable_lock spinlock.
+
+[ ... ]
+
+> +	ret =3D devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED,=
+ pdev->name, pc);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Can rkpwmc_irq_handler() fire immediately on capture state left active or
+pending by firmware or kexec?
+
+Neither rockchip_pwm_v4_probe() nor rockchip_pwm_capture_probe() masks
+PWMV4_REG_INT_EN, stops PWMV4_REG_ENABLE, or clears PWMV4_REG_INTSTS before
+requesting the shared IRQ, while pc->enabled starts as false.  Because
+rkpwmc_irq_handler() checks raw PWMV4_REG_INTSTS without checking
+PWMV4_REG_INT_EN or pc->enabled, any pre-existing or stale bit immediately
+pushes spurious 0-valued events without clock references held, cannot be
+stopped via sysfs (since enable =3D=3D pc->enabled returns early), and can
+falsely return IRQ_HANDLED on another device's shared interrupt.  Quiescing
+capture before devm_request_irq() and checking enabled interrupt state in
+rkpwmc_irq_handler() avoids this.
+
+[ ... ]
+
+> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +
+> +	devm_free_irq(&pdev->dev, v4->irq, pc);
+> +	counter_unregister(pc->counter);
+> +
+> +	if (pc->enabled) {
+> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +			     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
+> +			     PWMV4_EN(false) | PWMV4_CLK_EN(false));
+> +
+> +		clk_rate_exclusive_put(v4->core);
+> +		clk_disable(v4->core);
+> +		clk_disable(v4->pclk);
+> +		pc->enabled =3D false;
+> +	}
+> +}
+
+[Severity: Medium]
+Does freeing the shared IRQ before disabling capture and unregistering the
+counter leave hardware interrupts unhandled during remove?
+
+If pc->enabled is true when rockchip_pwm_capture_remove() starts,
+devm_free_irq() detaches the handler while level-triggered
+PWMV4_INT_LPC/PWMV4_INT_HPC interrupts remain unmasked across blocking
+counter_unregister(), risking an unhandled interrupt storm on a shared line.
+Even if pc->enabled is false, sysfs remains live until counter_unregister()
+completes, so a concurrent rkpwmc_enable_write(1) can unmask interrupts and
+start capture after devm_free_irq().
+
+Because counter_chrdev_release() frees counter->events_list without
+events_list_lock once counter_unregister() clears counter->ops, remove
+should serialize under pc->lock to block further enables, mask
+PWMV4_REG_INT_EN, stop PWMV4_REG_ENABLE, and clear PWMV4_REG_INTSTS before
+devm_free_irq(), then call counter_unregister() and release the clocks.
+
+> +static struct platform_driver rockchip_pwm_capture_driver =3D {
+> +	.probe =3D rockchip_pwm_capture_probe,
+> +	.remove =3D rockchip_pwm_capture_remove,
+> +	.driver =3D {
+> +		.name =3D "rockchip-pwm-v4-capture",
+> +	},
+> +};
+> +module_platform_driver(rockchip_pwm_capture_driver);
+
+[Severity: Medium]
+Will rockchip-pwm-capture fail to autoload when built as a module?
+
+The parent MFD registers this child via
+MFD_CELL_NAME("rockchip-pwm-v4-capture") without an OF compatible string, so
+platform_uevent() emits MODALIAS=3Dplatform:rockchip-pwm-v4-capture, but th=
+is
+driver provides neither MODULE_ALIAS("platform:rockchip-pwm-v4-capture") nor
+a platform_device_id table exported with MODULE_DEVICE_TABLE(platform, ...).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100131.2726=
+134-1-damon.ding@rock-chips.com?part=3D4
