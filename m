@@ -1,125 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931319;
-	b=4eNweKYoYFfuB4/1tcEy2u8u704F/2TZkS3G97wpjlgYAdjYqUlA9FB22fhE/BIErWpD
-	 +QRhzofNN2i9IpEY0fK7SdYug5O4asP4CjdLX4n/4YbMtPm/3pbfvgTU7/2UUT7rW7QtP
-	 0rDGQN/LMkGR8GgPp6nIyXH9ds6caSLLrDuNdg2IXGD+kEg7lFPZ2w98+SDDXngSK2JBW
-	 lfUVPSIWs+TvaZIFnEHPDIk4i9cGxpG7Z5Tw2jLO1b7tlaqq6ji2NDxix3jZRspr01hjM
-	 H3A0YyvjMr+sJ66/ELqkACnY2o21c3vdQbEpahHySVYajwQoG8aLSpeifEidDR1n/UQ==
+	t=1796931412;
+	b=T0JQazERqraiw6t5/lfhaY/fooDL/D+iRsRlg1Rw6G8tV5U/fs7MKqmcXmA1fOxIBm6C
+	 7uBANRcvTFJ4lBaE8WXdIt6p460MCZPq6uBJg51EArRzimrMsqbEEGsxKiTnuJpjNNFTN
+	 aBO6PtG3BLe/R0J1POSL0L2TxSKdv89HTuAwf5Uvojv977R+GAI+FkRBELOTrIbZT4SnQ
+	 8/RDWGokOya3tTJq6j/nBtJ99iWFnbCWFGg1cCbue/6mwjqo56Fzv/eFVVOQ66Ne2r1z+
+	 JPqbo+DltbIcE1YMF4dNjbwgy5PqHY1Zt3dxTh88wCinNAqAOl/4TicodVxkXVBMVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931319;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-	b=yyXiUnmQWF01YLD7U1Niw267ONTia+7n46OW+UO7qPKFLB3a20v8T3HdQqt9f8MgQLAj
-	 V5iZPXGafR5ZWwBL9I5/X3AF1qkbC6FZ6ea3qD763y0s37Z7FA841seW0U7u4exjqm+Tj
-	 X3ckKwQL0TRuBNSuLbpudqo0r6t7DKATaOWlnynC9L52tnf/2/Wz4HOSFuGQLxX3UkyOX
-	 Po2yN/V3HOZHYuPmNlU+kvjphpQEXeSK1M7vonvcXP05b3nOJe5GCWuIqEvsUevBFSIHJ
-	 EqxodrfxZkA/ZWF6AlBPCgOEKWNnTK1OaYcn8aCNHTkjFXjFMrf4+98TjVmuvb/ZTnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931412;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+	b=PWBxHLKkbxGBbgkCvCX4Kn/fSJl4M6g2chtuO0vIGeJ+DYbTUwx4Gpyol8FHPuJ8fpj6
+	 JqrbgJWJdvuwHaYHjFKYyQSQJgJtz53vcF0rPBcofFhn9jQnjJP7K07w1/5QOXn0VR5Zl
+	 bDUWz6O/+XgfpY63ZWR+xQhyhcFhQZcKoLis4rB4L59+CSRX9Zgf5seFMTiTzyujqvyjc
+	 lIzZTf63UVy7UdKxI3VNCBlU64ldLHZ+D2gX0rdyGBqA3gdJ2+krtMSOiEX9OWi48lEbI
+	 z2R+aop/bQhhWRjb4s7Z9aTdL68N9yiYQnvAA8RkJDokIRyk7doxPcyc7D8VVnwtSoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UsIZ0SbV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TY/hlepZ";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827D0606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827D0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AC9606A327
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AC9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UsIZ0SbV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TY/hlepZ
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAIGkhS3177846
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:35:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=; b=UsIZ0SbVGGobSHEW
-	xfuSdGDBqcWGwxHnt7dqKymkUNvLRa7UdgF/Llid1z6BPIEIkhJvPgCo3fZfXV+l
-	Vo/yTt6yUSb4g5mPO/W1bJQcBe67nS4L3NLvRxT37z0c8OM7d/CB51KeKu6+2Zud
-	pJl1BvGoNUDLjaJ8BLLMuoA8JKKhxtj2U+YCcpof5yXTgpTTnVABcEuWMwcP7Q+S
-	7NyFPJfnuNJQ4QW0vMTwhDn8BOyAQNcbXXS4jl1w3u4K9hzeUBq5vFrTPK0jHQpb
-	QJIGwdAATEPzocoeYoaKmEFhhmNrbdGziWrJkJTX6uvGu++V4sIoyv2+dcis9YjF
-	lr3qcg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqk8k798-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:35:17 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b58410c467so155763a91.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:35:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so1297485e9.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:36:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796931317; x=1797536117; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-        b=TY/hlepZo0aK8EEMmDGrIY2GCxL4Bpow2qWnPQwgc8l5DPX+bu+a8vw7XA+slqOetf
-         HsizxRlOaDsYn7EfqeDvzoJ0aoUhG9rhjaCXzO+Yx7sbj0jdH7WrOvSiwumAk+7FFFZd
-         yllsTXegD4kCqo3UvIVT2Al2VEsAlN1cayk5mm4sO++bfEZXom3yDolBbzAiKmKhqb+y
-         I0W5ByTq/FTXe1QimKezDcqWQTJF5w7gozbNDz8dKtAWYCZTenlsz9ix1Yn6uhWmTfbd
-         n5rF/gHuaiCHHRTE4N/CIwgjitMrYE4t5F78fvffSOO9zoeapLjbEnDRM7I7Qdke4OF0
-         gsVg==
+        d=gmail.com; s=20260707; t=1796931410; x=1797536210; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+        b=ArCt4VRXIKAgP6XlZLCpxjbunhb/dWXSwvD/YbQW1kocU70UEEJtRpdB74XQQRmVdj
+         3cJu+paT3Lz3gtD89dqsCoXjzQ6H5htN6A9fQwrzc17WAn0/L1EZBkgtHwe4LnAx4cf6
+         nQn4luwsqzEIr8PY33r7GsvdezLtvmW6XukQJDBoJF4Mf1DWLhn9x4lVnBviV3pWB/pz
+         sJqo96t6K1ul4uURZI85TRW5ydMO0g28Rr9bCkMDEsJqBEFbI5Fh3w/EVi0HG6hebEVf
+         dQ42al+rLhkD6GIGLAHmkyRDcBp7Mn9aOEyF5n35gTN0XLEhzaCPvuLkAgJeny6Gzuf4
+         EAeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931317; x=1797536117;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796931410; x=1797536210;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-        b=mJxg4R4DjnAT7p0Lsb9E3qWyJBcAfjfLQ9jpRNK6m4dAoGG6Z2wTqOlc1elSBQDGNu
-         +tX2vDD7+z8HINbqNGjsBSqLnQxfJj4pWV2rsVLmPKR1q+S5n2jr8cZoVqiUUbwxIt1+
-         AyUc0rekKrv7e0c1ojZUxmXRyXdJ47Ee/KYVmRyi3pKBwh34sLI9duFPNEoTjg7Wc/1n
-         yuVNJvNwdLPyydRXhaTI8hgr3mU4R7ur0bjaLKiZRjACfSqi+bhgqSwTf/R2EcYZXrQo
-         S4iWMbKTQ1FKO16ok3wXynyYd6zRi0hR5aAwH1fCe8WRFbfK3Vf4fnCesLgeFR2BlrKz
-         ErPw==
-X-Forwarded-Encrypted: i=1; AL+hErFFlLpltE1RQza7JlIcqkNqvioxDOI26EZ86Er+25EHrIh71Vfnaowe7cyFeOlD6VwTsPElMF0BzEDS@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlprTYGX1Wr4WgxiKNdD3o1Ftc+B+o0QkkNKeksA0c+DGoXO90
-	MeZIgwePrpo8Q6Bys5++QbxndbwDr4GuP6rgHXj1wxUoK1HUms3NsiC0cnvjPUBtwxMwYRtm0kP
-	dTSLfRkH5I5UwPBlzDa/JD365PCtFR1MwQ+QEJ0NPgL6IQc+k9T7A3+CPsSuKVRCK
-X-Gm-Gg: AZFdTZe2AGYkwXu3pALB9+dugGHW7R/1A6IXr3KrdAuTrhXU0JY+K+znBMoahDsCfYL
-	pK4WOg8Um+jfP/yE6mGG88mAFJ+XhbnN9lZiuBif18BCf6llSiJBceI/DEdYCxvaNaSRy2aoILo
-	A6fFugQt3Tx312EGaRvJO3w8k/vosJKgMrAwrfm8Yzlp14Ddi1eFGehazImAV1eXQLCBr91hWTz
-	DlTaYXrMWeGD6VZtsEbRbupIjtt2sED4naN7Ky7b+YWkaMKpl38VyhvkQmsla/kdvg3zSTT1Fyy
-	vH6zAaXsR0WNIo5Ixr73m8HvOfjG8advqrm9dYhY1TpFJqtmhcX6tFah7s/IW0vn32us4r3YckR
-	sqwiL6r94qHz5Znuh0dZyRNrsQyh/r+QAWxCMyDu47ETCMoShBRFkFtWUYT1yf05FYw2GEYdoBQ
-	==
-X-Received: by 2002:a17:90b:2f8c:b0:3b8:a704:782d with SMTP id 98e67ed59e1d1-3b8ba801ca2mr74598a91.34.1796931316987;
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-X-Received: by 2002:a17:90b:2f8c:b0:3b8:a704:782d with SMTP id 98e67ed59e1d1-3b8ba801ca2mr74562a91.34.1796931316463;
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bbf3ad9dsm51785a91.1.2026.12.10.11.35.14
+        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
+        b=jcR2DJD9oxhrGmmZROn9onN0+ETk5JAJk7H7S1ieD8ZPl9mmG46oCqgLcu/3cOkrrO
+         B4WLB+qNH3e7t+tP5ELJMb/+n+ZGYqUrZTl4Fkb3k5J7TQ1nH1FYeiZJ7JWxrXVmenHy
+         ZAg9upg+08XOwCJzsJK2N/v2cpgUIRtw3gKWfWaBpxK3Nb6wnYfDAEwjKJSZQDQismus
+         uBf/3PDKRuWKxVDKzO9Ot+VIa+ZoaszQEzktMUxUy4T9q5sjYcLhKvQq9j0qWJAkauha
+         iD7LSXscH1XjkQ3EK3cqRD24qHidet1T2h+1i4NbRZl3WojDTjfD6+5+PknZfrzPTRur
+         PZrw==
+X-Forwarded-Encrypted: i=1; AL+hErGH5hpHAel17HLoJ+bfrkT8MXIyciLlqE/Bd0uKc182tQLJ8lGPkrhwXBP+ijIBsNGKcqc57BGXP75i@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KbBWtK+5CW87guu/8UvrLiWhxsr+8Rl60oR0xsbM4+CKkERH/
+	miS1RMwUJBz/hwtVUfYnC1WPEVIonPl1XFXvXE0w9VzJ1OOklEHVDC4r
+X-Gm-Gg: AZFdTZe6IskbNUMBYbyz0/nSmQde5uy2EO4uxg+t81c0dBWZT55/MJmQIWdW+dXbDJT
+	UTG7eiJuLizfVK/ZFBN7Y0ZKXutkqYhDXylkiqzT8upWh6rjnGMwxveChku9yihNt/TZC/piVap
+	QuhE+XMM2jzOzguARTyLWs1qMg5zD/Qd9NChb0zSFzqdKISZ39Em7bTrMJysf6HUC/aREvAO1Pp
+	1siBeBqgRvCGBrhWaQFvZUlAy3i5tL7CBzH0vkxklakKgOO0hogJ+VXBx3WUqxYO0rf40gDgZ2w
+	dHLIe81gGM2bRY5lSC3upmSkD7rVj4QHH7whtR7vgsCqoj9rMhvAOGUBmF6xq7JVkcUtPzFf77e
+	J+9KPyOmGDdGoFx0ihNYy2AJLx6YzPGXlNygfEZ1pO4ooY17o8FRY54Y0BZOu6q9FyUja9Jupf/
+	FAA/Gx8pg3QsRK2StXOqUyCqCuAAqeEkjtITMx2vLzFRgM8dJ1tagZIoI1NpW2wI3ejavibcxvj
+	Nu5TGdhfs+r/54VnuQMD8V5+lS09FaN/Bk6kRhRBjfieLw+Dy56TusD/d30iZ6wgYlg2+VBY9WG
+	8ASiigfnZIEzokmmnp8H9ZxEugYQiwhpZ4AENIOIZLkt3zNEFh9CsOkhrcZGTaTjzOaoK8JhZqu
+	x+JAZmghn0WwDBi3STQjCFNvst/yrx11I2PRVok9Mzut0/+2E2iMRjyf4K9FBHB2eeSlb3uTkQZ
+	M07zL43Gag+91qgvGFapaKiS97hIPRIRh6V3P0wpz/WQ+t6ORjyhsWUouQTmiuzB94QPPOwmrqp
+	KGocxaRht+ZI+EJJqgr3dHcFR7u1COMIdy1xQL1Tqs2PpThZFCpgtkpiAn4LWViQg==
+X-Received: by 2002:a05:600c:8715:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc27a152f5mr7136875e9.16.1796931409916;
+        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27f2b355sm5177855e9.9.2026.12.10.11.36.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:35:12 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
-        ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
-        fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
-        aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
-Subject: Re: [RFC PATCH 4/4] arm_mpam: Add MPAM-Fb over SCMI transport
-Message-ID: <20261210113512.000038bd@oss.qualcomm.com>
-In-Reply-To: <20261210113420.128-5-huang.yiwei@oss.qualcomm.com>
-References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
-	<20261210113420.128-5-huang.yiwei@oss.qualcomm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Vinod Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>
+Subject:
+ Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe host
+ controller driver
+Date: Thu, 10 Dec 2026 20:36:48 +0100
+Message-ID: <nXbeYcJ3QgSiJr27JuaJKg@gmail.com>
+In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
+References:
+ <20261130052450.177136-1-alastair@d-silva.org>
+ <20261130052450.177136-5-alastair@d-silva.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -129,108 +116,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=UO1Ijyfy c=1 sm=1 tr=0 ts=6b1afef5 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=70Y_GNq2Di-EjvuNyF0A:9 a=CjuIK1q_8ugA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-GUID: K_KiYNvxVewaTplSxdSjEW-u4GRN113f
-X-Proofpoint-ORIG-GUID: K_KiYNvxVewaTplSxdSjEW-u4GRN113f
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX8mHyLA+M+pv2
- j8wG3r2tdLwIjdVE9mc/m6+dkgrQhcSdAdKWSa6XEXHboSOa8pe3fF64M8q4oTKE8hCykf+QHC7
- lJhE9iIouM8Tz1UbqyEKeIcgzjozw7lNlU9lv1X+8/KQ49/RR6NtmSNMc+vgKPNIj+FlH+TTDbu
- Ob/Z0SlunrQgojjdSYs/l6lhVz6p5jTs7Poe6Pf00wDc3c2uHn0I2MFNL7ZO6Ezezk2v3YNj7xI
- FAEHUI9vgZO/lp87yIVXPigxvtqbQoubzQai/Sn/Ki2ZZMh3bs12aOTA/fIKc4lnVt/ZKioOoDt
- mC1D4vKedLPsXwC0kRccnH3qAWdT3/VyH81gP3ALuFDWUvLQAbTCHNiCYU1Dm1xk7bMO5kqWuAr
- 9mcrAAwG7/BNwdelI3O5pkNLdmIeDeixySPph0wdQbuRdFw2FtLRakjQWEWicuYwXXSSrgVfRaO
- sggyLWw5Jz1a2XjdENw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfX3UbtVd4VVaYN
- BmqCUYTJYhOY0d0zaKGCMobcunndUkcEOUeSmTPruFg7pyfN3iXhuppv2L06i2gx2vS/phu9wdO
- L06B/26FcsKlo+x2SlKJcrE2H97ttSQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0 adultscore=0
- spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100077
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, 10 Dec 2026 19:34:19 +0800
-Huang Yiwei <huang.yiwei@oss.qualcomm.com> wrote:
+Hi Alastair,
 
-> Add support for MPAM-Fb MSCs whose registers are accessed through an
-> SCMI MPAM protocol instance.
-> 
-> Register an SCMI driver for the MPAM protocol and associate an MSC's
-> 'arm,mpam-fb' property with the matching SCMI instance. Defer MSC probing
-> until that instance is available, and create a device link to order MSC
-> removal before the SCMI device is removed.
-> 
-> Route register accesses for SCMI-backed MSCs through the SCMI protocol,
-> while retaining the existing PCC path for ACPI-described MSCs. Errors
-> are handled the same way as for PCC, by disabling MPAM.
-> 
-> As the MPAM driver is always built-in, MPAM-Fb over SCMI is only
-> available when the SCMI core is built-in too.
-> 
-> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Just a few trivial things inline.
+On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
+> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
+> (sun60i) SoCs using dw_pcie_host_init().
 
-> diff --git a/drivers/resctrl/mpam_fb.c b/drivers/resctrl/mpam_fb.c
-> index 54834052cbde..b7aa64826077 100644
-> --- a/drivers/resctrl/mpam_fb.c
-> +++ b/drivers/resctrl/mpam_fb.c
+a few comments on top of what Bjorn and Rob already said. With the
+SerDes node from my reply to 2/9, the syscon goes away from this driver
+too.
+
+> +config PCIE_SUNXI
+> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
+
+The driver provides an INTx irqchip, which can't be safely removed.
+Other DWC drivers with one (pcie-dw-rockchip, pcie-uniphier) are bool
+and use builtin_platform_driver() without .remove.
+
+> +#define SERDES_PCIE_ITS_TAGT_DEFAULT	0x00000345
+
+This is the reset value, and MSIs work without writing it, so it can
+go.
+
+> +#define PCIE_APP_CLK_CTRL		0x0800
+
+The BSP never writes this register. Where do these bits come from?
+
+> +#define PCIE_DEVICE_TYPE_RC		BIT(6)
+
+I'd write the whole register in the init callback, with the device
+type set to Root Port and LTSSM disabled, so the link can't start
+training before the host is set up.
+
+> +enum sunxi_pcie_clk_id {
+> +	CLK_ID_AUX,
+> +	CLK_ID_SLV,
+> +	CLK_ID_MSTR,
+
+These are the ITS clock and reset. They are needed: without the clock,
+every read an endpoint does times out. The DWC binding doesn't allow
+"its" as a name, so I used "pcie_inbound_axi" for the clock (like
+i.MX6SX) and "mstr" for the reset.
+
+> +static void sunxi_pcie_app_irq_handler(struct irq_desc *desc)
+
+The INTx bits in SII_INT_STAS0 latch the Assert_INTx and Deassert_INTx
+messages, they don't show whether the INTx is still asserted. If it
+stays asserted, no new message comes and the interrupt is lost. The
+driver has to track the level from both messages and retrigger the
+interrupt on unmask while the INTx is still asserted.
+
+The Root Port's own events (AER, PME, link bandwidth) come on the same
+interrupt. The Root Port has no MSI capability with the DWC MSI
+controller, so the port services use INTA, and these events need to be
+handled as INTA too.
+
+> +	irq_set_chained_handler_and_data(irq, sunxi_pcie_app_irq_handler,
+> +					 sunxi);
+
+Please install the handler in .init and remove it in .deinit.
+
+The BSP DT also lists the eDMA interrupts (SPI 136-143). Without them
+dw_pcie_host_init() prints "Invalid eDMA IRQs found", so please add them
+to the binding as "dma0" to "dma7".
+
+> +	/* Enable AXI completion timeout response and clear coherency regs */
+
+The BSP doesn't do this. If it's needed, please explain why in the
+commit message.
+
+The Root Port also has a VPD capability with nothing behind it, so
+"lspci -vv" makes the kernel print "VPD access failed". Calling
+dw_pcie_remove_capability(pci, PCI_CAP_ID_VPD) in .init fixes that.
+
+> +static bool sunxi_pcie_link_up(struct dw_pcie *pci)
+
+The manual marks these bits as write 1 to clear, so they probably stay
+set after the link goes down. The default dw_pcie_link_up() is fine,
+please drop this.
+
+> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
+[...]
+> +		gpiod_set_value_cansleep(sunxi->rst_gpio, 0);
+> +		msleep(PCIE_RESET_CONFIG_WAIT_MS);
+
+PERST# doesn't belong in .start_link(), and dw_pcie_wait_for_link()
+already waits PCIE_RESET_CONFIG_WAIT_MS.
+
+As Rob said, PERST#, the PHY and the slot supply belong in the Root
+Port node. I'd move the whole power up sequence (supply, clocks,
+resets, PHY, PERST#) into .init and the power down into .deinit. Then
+the core handles the error paths, and suspend/resume only needs
+dw_pcie_suspend_noirq() and dw_pcie_resume_noirq(). Note that the PHY
+needs the power-up reset deasserted and the aux clock on before
+phy_power_on().
+
+> +	dma-ranges = <0x03000000 0x0 0x40000000 0x0 0x40000000 0x3 0xc0000000>;
+
+(from 5/9) The BSP has no dma-ranges here. Where does this come from?
+My version runs fine without it.
+
+Best regards,
+Jernej
 
 
-> +
-> +static int mpam_fb_send_request(struct mpam_msc *msc, u16 reg, u32 *result,
-> +				int mpam_fb_command)
-> +{
-> +	if (msc->iface == MPAM_IFACE_SCMI)
-
-I'd do this as a switch. Maybe we will get more transports in future
-and in general there is nothing special about SCMI vs PCC to have
-one out of line and one inline.
-
-> +		return mpam_fb_scmi_send_request(msc, reg, result,
-> +						 mpam_fb_command);
-> +
-> +	return mpam_fb_pcc_send_request(msc, msc->fb_id, reg, result,
-> +					mpam_fb_command);
-> +}
-> +
->  int mpam_fb_send_read_request(struct mpam_msc *msc, u16 reg, u32 *result)
->  {
-> -	return mpam_fb_send_request(msc, msc->fb_id, reg, result,
-> -				    MPAM_MSC_READ_CMD);
-> +	return mpam_fb_send_request(msc, reg, result, MPAM_MSC_READ_CMD);
->  }
->  
->  int mpam_fb_send_write_request(struct mpam_msc *msc, u16 reg, u32 value)
->  {
-> -	return mpam_fb_send_request(msc, msc->fb_id, reg, &value,
-> -				    MPAM_MSC_WRITE_CMD);
-> +	return mpam_fb_send_request(msc, reg, &value, MPAM_MSC_WRITE_CMD);
->  }
->  
->  /* We only support MPAM-Fb protocol version 1.x */
-> @@ -227,8 +356,8 @@ int mpam_fb_check_protocol_version(struct mpam_msc *msc)
->  	u32 version;
->  	int ret;
->  
-> -	ret = mpam_fb_send_request(msc, 0, 0, &version,
-> -				   MPAM_PROTOCOL_VERSION_CMD);
-> +	ret = mpam_fb_pcc_send_request(msc, 0, 0, &version,
-> +				       MPAM_PROTOCOL_VERSION_CMD);
-
-Please break out renames and potentially intrdocution of wrappers as
-a precursor patch so we have less noise in here.
-
->  	if (ret)
->  		return ret;
->  
 
