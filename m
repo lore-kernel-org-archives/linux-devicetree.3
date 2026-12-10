@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916401;
-	b=DjYeu1shEqBwr5MC8qVrX9vGDbawIlCqipIk5f3IALrE2d2QjWq+OMgzuZ2arrp3uz4S
-	 HcttOkOJT6cTcxcy7rMLw5SUX0+rxwDm02IbQp4hdJ8h3bC9n6LvkfluLwTd5P5/oPXSb
-	 TAle7Wa6BcYHw+/Se9CXkeYwOVrBd9Iq8dNkYYrLHGMbn4k+mwkyMr6N+H/50szvTbHrQ
-	 Fk27F2XvHKhKKzEzRV0ty/TrIrm5QoxlIVgbOrbq/+8MrN52Mtys15MNLXQttLlKR9b3V
-	 GeJoPSHc/v3tC4MT2/lv4vabhppMmS8zLST0wl65HUxEo5QzMcEngDBQjaLsfjaUmqg==
+	t=1796916462;
+	b=bzShEyk5PPWQA8YAB/FqwwNCZukUnnhS/kp65EuSilILPmmGAcNN+DY7NaKiu4x6qvFk
+	 1gccK9XtBXweVEXwhhD54NTfV3hmS0OnUq+JqWF1Ggxj+GsWUjBXjlz9AJkTAk4TQd7mR
+	 +YZDrFOsxZCrTMo4grt/T8TkOhcQ5WoEAk+VpbP5RnVqvat09NPKkknCPtzKcqj4UAqVc
+	 ohpG2kWNkmCPovbHqe87bjFZUaYZ9BJEYZeXKtLt73edjA/Oa+hdY/od2za12JcEBWMLz
+	 IIgh2/SGtrxZoLStq+8NmyEcJFkdd9HL30dgQZLi5LzkhCMV3W+j1ctkfjq4lMUTxKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-	b=utDAiFU+GFiN//vVJ+jiV006pOWOZ27EOWZT33PADsTi9jX4bvWqD1BbMV8dHOYJ0dBI
-	 qj/tS7CB6+WVKPoMaCUuKcl6GEka7oSmo6eGDts5SdKZZ9vfiOoUVusfieAUXxI1yrJYN
-	 MlSN7TqchNczSPPa6Eafz3fMps3GUuipqt6944/jlifWLCAAcwY9V27Q2k/wGkNr+mEmf
-	 LLG1y20y6jF6wLSdj+L4HRi1i6WHqFzKp3dhxQoxNFvfr+e3vRbDFs0i1kRn+NuL7jmxP
-	 s2MnNa5cYXpzTmq7QRvSImPbvlC8xnBtuc6NhPZFXVTb4xHpJxuHzkJUMV9NSAJ4Wsg==
+	bh=jP+mJ+gTt9bEq4D4MDQ2o13Vede8gKI/SFQfOpT4jgA=;
+	b=0Bwx7EGXB7yHkEv32zFWQ1OYf5I7PqvxAL9u9X2xvn3PKe9eAktnx4wJN5ossHh5idkt
+	 mMs4OTKFEw+xubbf5AG2aKfVU2bJE59uXHsb179oJvcq3OcEcnVi9HhUjgyciwI8Wfdjk
+	 aIlp0h5PTkmf7Ozat4nZTINBLyYpkygGgmTNVKNMvsXtnSmLdUzDpVlU1fdB5HVKueuAT
+	 FQBKdD1996oE4KM5cXnvphcPk89zhDQAZvOPWxac0EA1M1OlRQ0TPaYscY7/WeW+SWkFj
+	 E3nqn10+ksD3M4vFvkwRZXBojRQJEYhIUIgQMOwFptxkWxvMXu9BMKwiWcv2Rd9baiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMQ7vIbQ;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC03606A329
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC03606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78B8606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 15:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78B8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3bvui9c
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so577038f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 07:26:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMQ7vIbQ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f07a960666so20243485ad.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 07:27:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916399; x=1797521199; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796916461; x=1797521261; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-        b=o3bvui9cSS2pkrjetaeCqmr2iTnulnueCW05ACBxVdE70tdAA11qgZYiUXvuzJGRSK
-         1q1dFOkz/JbUpGjQW/XsETVW0l7/Uikt2q6N6pI6kytgNsacQdmIJXifwoiOJ9f2LUs6
-         1f0jUDEKB+yGd63zussu3jYjiqSSgU6ph47kXCCORdidshQwN78i1kpyPaSyJxlHWxrB
-         bQOXe0ekjL9GxhY4C9eKC6oUI+QjUcqIusH2SfsFh9FSoORGoMTeiFEqUe9xkfeF/uXD
-         4amTQU8vV+Mq8YyubcYoeNPysFWRK/Y4LWoB5WKjdnpwkNMK3NaOIV4HQQrxBeknzD52
-         qTKQ==
+        bh=jP+mJ+gTt9bEq4D4MDQ2o13Vede8gKI/SFQfOpT4jgA=;
+        b=CMQ7vIbQ4rt2heVd4/Oofio81gtO+sirlDe/Xsg2CcSiXzv0GJMM7I8xD57s6O5NlG
+         j455nt9O9ywSZMaKn6yKIg2+CmSKY7mzdhE2f2fC7e5bZ3R9Zt0JwzaY0lu7/cSl1e0y
+         3mZtF4rnhBvR0LxAYcRoo0gFuG+mj4bCLHwbGZMdTcH00voXmyiRB5Lofikc9+fBod3J
+         PPBrSPZMPHNl2J7PCZ1eqRl7b60B68Q0x2LbHPrcpOy1NbgH9a4dHzjLilu9SEZMVN1l
+         OpRks7o+nvn5prcTJqOT0gQva5a7nJQ8dJvX6ny+AYGWsmAU2lEFs/3fQZVWmac68qP+
+         1vfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916399; x=1797521199;
+        d=1e100.net; s=20260707; t=1796916461; x=1797521261;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aaYYH0U8wBj+tQloQ+XTHZPXo+UJDG075aC3sSwfHqQ=;
-        b=sFz9sbeV2o3DxcbQ24HNHvJyUuDlqYtHmIw5cTs7EgVCYCQr5c7GC/E37H+q7eUOCf
-         ZwmK+4zBimXRfTYJ7+SsqvP4X4NBivF8FUEDVD8M9O7mx87J9ISazmrEprQR2flV6SkN
-         v3xonpcsmpXDROptFSBE1Ux0LOUG+wB9JKRH7McryIFoNlg0vEhPqHclxVmDLiL7FhOA
-         syF6UyuuywZpDnsnh9Xu1QUlAq6G/IzPQeI/PtFualWsetZ4mFh0465s8bKZTreBM81H
-         ZzSbl9qXbN0AZBvRQxuwm916LNtM/HF/P5lO4XdkMYB6wvqXRCBxl+/tZK9oqzel8wEB
-         f00w==
-X-Forwarded-Encrypted: i=1; AL+hErEZio5ExlMlzcInlK/4xes17TnybQTkD4JbX+zH+G9EnQ/967ESahR4XOEcyR0Fo/ZONTpDxv5yq/Ce@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa/9eDN0WfvFPKt0tcqu86yznUvGiwR0mTE8FZd4Jj72WoICfT
-	3e23DNiVLBDkHSvHDZMRdQafNGi+9F1vOUAm7Xd1rLENXobyq3amz6Fd
-X-Gm-Gg: AZFdTZexAekaql8fOC52pUvYxaXF6fQY1nxFgXaHnAAbCHtRODM1EgHrG6Eg0qH0Qdx
-	2H6FiRnIUgsV8Gxe/pmM9q0z7V+2UgukfHqkD519UJ7FmS62ySelMjCnKg7+DeL/P/mfFmEWinq
-	2LOoHFkMAXZ/Bz3/KnFssiRPc2PN6qXa/ImryE3QJuwHOvMd+w1H7LsWrAzgAn6FE03lrrNVTPj
-	pJH0atQ3LQPG2VNAVVbzQmLaKqONeGozsAlPsxKUYQY/kljd4teyxAodDUc/gEWosMRpIWmf5sd
-	BvxGHHJVWJvV/B4kAh4ykuwJlacJ6t3ENofkPV37Z7MsOWzwSTcxUqNBfQlWQkGqJlFo+V0lTMX
-	UFtx9SKpS2xqc9Q+jfOnHIpfMT2eDMJvmkH5ZBeY2INm2dxTEtqXlGBhxt9JJfAxGIXSucXtqQp
-	eUmv0N5LiotoyELV4DxivUItiA6WvWCQMFccyKVFm6KWK1efFhCjeO9swNXU/rGyefAAyLAJ7Co
-	qpmkYpxTAVQ6q/bvMNCNsSCw5fvQPQqU2ddU/IbWLuOzdaE+MWqFG7fdgy3zRY0HJjaMah0eAzs
-	BQ6bItnms1jz7slBY7R0yxJts/ln0+VFqaj/sY9fMgyifqEdBQPMrFb3xU/BDCPr5Esex6iXbur
-	YyQupT1YX9/3OdvQk6azzaIFtbawVYRHydQ==
-X-Received: by 2002:a05:6000:45ca:b0:4e1:3add:2d60 with SMTP id ffacd0b85a97d-4e13add2d69mr5433549f8f.56.1796916399228;
-        Thu, 10 Dec 2026 07:26:39 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([141.85.150.43])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006aa2sm13975001f8f.37.2026.12.10.07.26.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:26:38 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: lgirdwood@gmail.com,
-	broonie@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
+        bh=jP+mJ+gTt9bEq4D4MDQ2o13Vede8gKI/SFQfOpT4jgA=;
+        b=wzZ15qREUDp9G/+Slg5FJbzgf/S8C1/hSPy6Muw7hRfRpW6zbhcQ6JVaeBUkmTEYGO
+         dPFXpgvFFKD1BVOxU+Dzx4vxGkDMmVxRxGP6BUPnyKkMJtS+ft7N7qtUf/aMu46dy03a
+         22ncUXQhdkw4eiWcrGIGqD4Ck5z8I9E7NjXHwi/eOUZ+wvRiHQp+OSWwJSFkSSpwyG6m
+         WylE9fgMvOQNuMNAaY3YUqV1T3gozCk8GAK43BuPZFI6uxsTBtJh6Ciz9GlgnOevexdy
+         WnegZcqDq+DsZDtqFZIYarFGXB1bhD/G8Fx9YoOyvqF3z4yWTXyeYnS67bLT0F2Wcr+x
+         UKqw==
+X-Forwarded-Encrypted: i=1; AL+hErGlgGurhBtbH/3pB3H5IQikTk1atB9f3QNoI00FUoTVNuRPA3kCIaJX43H/s/E20u0ARxrGHCO04HKW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyrjSedxuWt+mMmlsWYernZM+G44hE0trhX09xcLn5XvtOkTtj
+	IFsUH1o4WKgZO2ohgXsLG46qtQIEBiEwoahCN5Z+JbVKGp+XqTeXOKZK
+X-Gm-Gg: AZFdTZcmZZgKVABi2Bpy0qjnn1dC+sRbjLlv3Tu9cXllGJN5vSJeuwjGJKva2aEd4kF
+	OU4RFdCGo6r3+/HRA8bNVcN8mIAeLFaiBAl+pCsfjQfEvgDXXT6pMMwexqj+csKOPsjvc0z7iS0
+	PGRkUju++L1CsnWPPhH1jiEBYpnHKFPvZhekIQlw1weDokohrHCIms3chbPzvNDTo9GGkYzzG9W
+	7+ID+Uu3MfmzK4J7no/1opGsBHydKRX28wZ52+JdE5wFvXPFAuNPMXP63qA2xn7RX+ADVuQmvpz
+	0heXt8X62JyYLSUr5Jz55s0Ny2MgNrq5QuHdnYWwoK7hTnf1UeWYQprrB1RqSbDo2tDEEGRWMCv
+	Qy+7GQynGNwzMoeBdx/IGbCwak19OHXGq8ycNw/UnSXCGU9C+y+fExQzKI7xmf0eF3pr7eG9spq
+	JzTTjIpAAKpHQsYOiefkwsak+DJIOa7aippsdN9KaWiY1bhI+4mchT1YVREKd/bC2XN91RqwMpA
+	c9DplvxAqki3Bw4QAxboVjx0jXxig6iwOc7Xi2JCpahFI6Vm4T1a8VnXCBhB/cd5+ysA74yA50M
+	iMAxRgq6kwaFqv7qxT8po08=
+X-Received: by 2002:a17:903:1a2f:b0:2ef:e500:3aa0 with SMTP id d9443c01a7336-2f42c2711e9mr69233955ad.0.1796916461105;
+        Thu, 10 Dec 2026 07:27:41 -0800 (PST)
+Received: from m3pro ([192.227.246.212])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm42142135ad.26.2026.12.10.07.27.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 07:27:40 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	soc@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	daniel.baluta@nxp.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH v3] ASoC: dt-bindings: wm8741: Convert to DT schema
-Date: Thu, 10 Dec 2026 17:26:20 +0200
-Message-ID: <20261210152620.11885-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Harry Bit <idleassetsd@gmail.com>
+Subject: [PATCH v4 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1 support
+Date: Thu, 10 Dec 2026 23:27:22 +0800
+Message-ID: <20261210152731.95070-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,157 +110,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert the Wolfson WM8741 audio DAC bindings from txt to DT schema.
+This series introduces initial minimal bootable support for the Phytium
+PE2204 (E2000Q) ARMv8 SoC and the Phytium Pi V2.1 single-board computer,
+following the SoC subsystem upstreaming guidelines
+(Documentation/process/maintainer-soc.rst):
 
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
-Changes since v1:
-* There was no public v1 so numbering starts at v2 (sorry for that)
-Changes since v2:
-* Fix .yaml indentation
-* Add AVDD-supply and DVDD-supply, used by the driver
-* Add #sound-dai-cells and SPI peripheral properties
-* Drop the now unused sound/wm* entry from MAINTAINERS
-* Fix errors reported by dt_binding_check and checkpatch.pl
+  1. Add the 'phytium' vendor prefix binding (Acked-by Krzysztof Kozlowski).
+  2. Document the Phytium FTC310 and FTC664 CPU compatibles (Acked-by Krzysztof).
+  3. Document the Phytium FTC310 and FTC664 PMU compatibles (Acked-by Krzysztof).
+  4. Document the Phytium PE2204 SoC and Phytium Pi V2.1 board bindings
+     (Reviewed-by Krzysztof).
+  5. Add the ARCH_PHYTIUM arm64 platform Kconfig option (Reviewed-by Krzysztof).
+  6. Add FTC310 and FTC664 PMUv3 support to drivers/perf/arm_pmuv3.
+  7. Add minimal bootable PE2204 SoC dtsi and Phytium Pi V2.1 board dts
+     (CPUs, PSCI, one PMU per CPU type with GICv3 PPI partitions,
+     GICv3/ITS, architected timer, memory, firmware reserved-memory,
+     dma-coherent soc bus, and PL011 UART console).
+  8. Enable CONFIG_ARCH_PHYTIUM in arm64 defconfig (Reviewed-by Krzysztof).
+  9. Add the ARM/PHYTIUM ARCHITECTURE MAINTAINERS entry (Reviewed-by Krzysztof).
 
-Link to v2: https://lore.kernel.org/all/20261109165522.6663-1-tanaselorena3@gmail.com/
- .../devicetree/bindings/sound/wlf,wm8741.yaml | 77 +++++++++++++++++++
- .../devicetree/bindings/sound/wm8741.txt      | 29 -------
- MAINTAINERS                                   |  1 -
- 3 files changed, 77 insertions(+), 30 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
- delete mode 100644 Documentation/devicetree/bindings/sound/wm8741.txt
+The series is intended to be merged through the SoC tree once the arm-perf
+maintainers review and ack patches 3 and 6.
 
-diff --git a/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
-new file mode 100644
-index 000000000000..299d1f1ee668
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/wlf,wm8741.yaml
-@@ -0,0 +1,77 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/wlf,wm8741.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: WM8741 audio codec
-+
-+description: |
-+  Wolfson Microelectronics WM8741 audio CODEC
-+
-+maintainers:
-+  - patches@opensource.cirrus.com
-+
-+allOf:
-+  - $ref: dai-common.yaml#
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-+
-+properties:
-+  compatible:
-+    const: wlf,wm8741
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#sound-dai-cells":
-+    const: 0
-+
-+  diff-mode:
-+    description: Differential output mode. 0 = stereo, 1 = mono left,
-+      2 = stereo reversed, 3 = mono right.
-+    $ref: /schemas/types.yaml#/definitions/uint32
-+    enum: [0, 1, 2, 3]
-+    default: 0
-+
-+  AVDD-supply:
-+    description: Analog power supply regulator on the AVDD pin.
-+
-+  DVDD-supply:
-+    description: Digital power supply regulator on the DVDD pin.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        codec@1b {
-+            compatible = "wlf,wm8741";
-+            reg = <0x1b>;
-+            diff-mode = <3>;
-+            #sound-dai-cells = <0>;
-+
-+            AVDD-supply = <&avdd_reg>;
-+            DVDD-supply = <&dvdd_reg>;
-+        };
-+    };
-+  - |
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        codec@0 {
-+            compatible = "wlf,wm8741";
-+            reg = <0>;
-+            spi-max-frequency = <12500000>;
-+
-+            AVDD-supply = <&avdd_reg>;
-+            DVDD-supply = <&dvdd_reg>;
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/sound/wm8741.txt b/Documentation/devicetree/bindings/sound/wm8741.txt
-deleted file mode 100644
-index b69e196c741c..000000000000
---- a/Documentation/devicetree/bindings/sound/wm8741.txt
-+++ /dev/null
-@@ -1,29 +0,0 @@
--WM8741 audio CODEC
--
--This device supports both I2C and SPI (configured with pin strapping
--on the board).
--
--Required properties:
--
--  - compatible : "wlf,wm8741"
--
--  - reg : the I2C address of the device for I2C, the chip select
--          number for SPI.
--
--Optional properties:
--
--  - diff-mode: Differential output mode configuration. Default value for field
--    DIFF in register R8 (MODE_CONTROL_2). If absent, the default is 0, shall be:
--    0 = stereo
--    1 = mono left
--    2 = stereo reversed
--    3 = mono right
--
--Example:
--
--wm8741: codec@1a {
--	compatible = "wlf,wm8741";
--	reg = <0x1a>;
--
--	diff-mode = <3>;
--};
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c5519d67b6f4..62b7bf6e684f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30053,7 +30053,6 @@ F:	Documentation/devicetree/bindings/mfd/wm831x.txt
- F:	Documentation/devicetree/bindings/regulator/wlf,arizona.yaml
- F:	Documentation/devicetree/bindings/sound/trivial-codec.yaml
- F:	Documentation/devicetree/bindings/sound/wlf,*.yaml
--F:	Documentation/devicetree/bindings/sound/wm*
- F:	Documentation/hwmon/wm83??.rst
- F:	arch/arm/mach-s3c/mach-crag6410*
- F:	drivers/clk/clk-wm83*.c
+Boot-tested on Phytium Pi V2.1 (4 GiB, U-Boot 2022.01 / PBF E2000-v1.08 /
+OP-TEE 4.0) on v7.4-rc6.
+
+Changes in v4:
+  - Link to v3: https://lore.kernel.org/lkml/20261204005905.29740-1-idleassetsd@gmail.com/
+  - Rebase onto v7.4-rc6.
+  - Pick up Acked-by from Krzysztof Kozlowski on patches 2 and 3, and
+    Reviewed-by on patches 4, 5, 8, and 9.
+  - Patch 7 (pe2204.dtsi):
+    - Drop the three GICC/GICH/GICV reg entries (0x30840000-0x3086ffff)
+      inherited from the vendor tree; the E2000 programming manual and
+      hardware tests confirm this range is reserved (causing KVM to
+      register vgic-v2 against it).
+    - Add dma-coherent to the soc node (PE2204 has a cache-coherent SoC
+      interconnect).
+    - Drop Krzysztof's Reviewed-by due to these DTS changes.
+
+Changes in v3:
+  - Link to v2: https://lore.kernel.org/lkml/20261202083046.13304-1-idleassetsd@gmail.com/
+  - Pick up Acked-by from Krzysztof Kozlowski on patch 1.
+  - Split pmu.yaml out of the cpus.yaml patch into a separate patch.
+  - Expand the series to a full minimal bootable SoC submission per
+    Krzysztof's review (platform bindings, ARCH_PHYTIUM, minimal
+    PE2204/Phytium Pi V2.1 DTS with GICv3 PPI partitions, arm64
+    defconfig, and MAINTAINERS).
+
+Harry Bit (9):
+  dt-bindings: vendor-prefixes: add phytium
+  dt-bindings: arm: cpus: add Phytium FTC310 and FTC664
+  dt-bindings: arm: pmu: add Phytium FTC310 and FTC664
+  dt-bindings: arm: add Phytium PE2204 platforms
+  arm64: Kconfig.platforms: add ARCH_PHYTIUM platform option
+  perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
+  arm64: dts: phytium: add PE2204 SoC and Phytium Pi V2.1 board dts
+  arm64: defconfig: enable ARCH_PHYTIUM
+  MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
+
+ .../devicetree/bindings/arm/cpus.yaml         |   2 +
+ .../devicetree/bindings/arm/phytium.yaml      |  24 ++
+ .../devicetree/bindings/arm/pmu.yaml          |   2 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/Kconfig.platforms                  |   8 +
+ arch/arm64/boot/dts/Makefile                  |   1 +
+ arch/arm64/boot/dts/phytium/Makefile          |   2 +
+ .../boot/dts/phytium/pe2204-phytiumpi-v2.dts  |  51 ++++
+ arch/arm64/boot/dts/phytium/pe2204.dtsi       | 236 ++++++++++++++++++
+ arch/arm64/configs/defconfig                  |   1 +
+ drivers/perf/arm_pmuv3.c                      |   5 +
+ 12 files changed, 342 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/phytium.yaml
+ create mode 100644 arch/arm64/boot/dts/phytium/Makefile
+ create mode 100644 arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts
+ create mode 100644 arch/arm64/boot/dts/phytium/pe2204.dtsi
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.43.0
+2.47.3
 
