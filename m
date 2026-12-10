@@ -1,82 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902206;
-	b=rbf42BcJJFqng2Buh8WVY4Fe1XLVZXTNnJFPYd4EqJfCiYBOzX7bjWU18qp4aQrJhR6a
-	 QbRQDezweqmfvNttatIVaI5Ik6IlEX7sPVVrVZAGA2Uc/FkZwGfSm+EoRY70rcp8Gs0c0
-	 3pN88t9EzOptG1u2sF20hhJuUwAyCjx/THs2NN+cZkiW3KA1AWKCirtOrb3c9RHV/v2qZ
-	 z1ZfkHbr3QwBWNAXs7KiL2E++qb9FaIzImBaPQDC+KUqMp5mYksREt/Rk/srGmPd6x4pG
-	 DfWmSYwdwxeKPKaFtRncKwLF+Dx+7Y2BGfynsxffzLqUTAiKf1MFrXCzpD6vOAGnxCw==
+	t=1796902237;
+	b=B2pkuPMM+Z0bJ2e0dJ0UnM0OceusqXM+zcEuFulQDYICT44NNAui6eZw9Mg4FXa8G/X5
+	 WfJj56/F7aIeyIAdFtB2R6tdWpfE8Wbd2K7a9PeFAyRa96/eYMuY1GIdREZDfcbDKSXG7
+	 vwH9o9cGP0CjE3Tjsy2VZtbMcBQ5CQTPWyjMc4gjgiRt/qGgOlvt0S6FW4zddL9oOpEuV
+	 Qw49Qoag1Afae+HnvCPLj5AnxJMV/HTZsbCSqdrzfcZJv9n34ewoSrwEu9nxVduOrAyjt
+	 fNm6CUtmZ0YtsWiOX0NlB82EDIUZM5NAbcaSu75p0vjjQ9hauO0Xl4hAsEmwvsHdndw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902206;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=zUF17GQ4k9hgb1H8zaWIbgrDCHSVGQI8I++A2OqIvXDVdHeg1y6mBhlsm/ftnkYnwlXm
-	 TwhpxBk+V6F9h/rqgBeWSvozKEU+D+Jim2wHciZvC8DP4eTEwKoS/OOnyzibsOXetm7Ml
-	 fhGJw0SLn6cXFy7FY5EJuU/p1nN2VSK91YrsDF2Cz3h57UDpSrTrqrjDBuvIlOz1dB9D2
-	 HtPnxY9slaO01UGu6eFsIVaPwONuxpl08+Qk70LXXAD8l0b/wJMWVLM/0HiMqXozXAwq4
-	 HIc2J1n+SQQx8pwguckUKnomQ6lQN8J9YvNntAR5lpwvLLXyJB5KPDrDWzRbuyIbqJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902237;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=vCcUyH4FgWcmykEKUsAcZaxod6W+LRbGzMkW2TKqeco=;
+	b=VwDBh0JW+gusQl3Jo+UuoGJxHjTsNrCnI4pO6DI3UUjtI9/0ynBeSOGVwS4StP/zjsbo
+	 Y0AnZGnYiUT+yPZo/bQzgx5Vyf8KfoYMSqRhqmhZYGCDEZNLlvATm6CVXEtv520nbYbvH
+	 6H1G2c+V49+EIFK42C4vdsYhOxZCK1k7rcHeFf1XRsikZgRcb2CBCmt4g99OiXBMCKWMk
+	 2BUDNz4P0obovqWYBXZtUmSSwT/Ba2iL1RpNdxiD2cQfTM7+R51Bxu62wKAqmmwLIR68e
+	 QlaQGJ0QH1t6tFuD89zb01iFtosVki8uGJtV4VYYXdli6SN24Yrqo5ERV958UMVxptQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39202606A327;
-	Thu, 10 Dec 2026 11:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39202606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Q03FSCiC;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5956A606A31D;
+	Thu, 10 Dec 2026 11:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5956A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A2C4C4E4194C;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6599A604ED;
-	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 428B811ED1A1E;
-	Thu, 10 Dec 2026 12:29:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796902195; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
-	b=PXkHX5ZsYyIZjDHSDPxy/eeS4RjM3n3/oIkrbJt0GDA+sosrGlOgv9pQQp5tHqN6pLUaE1
-	r/LgVhADhDWO3Za/j8iFQrDUMKIkW+2yFMR1rFkW/0lFsUKUDg2SzNmDSMLNa+94AF7j/1
-	Dn0KnOz8ojV2kF5dYR0MM9vjvxrzy6lJm33rga1N73G5dCIbqido74gBzmSAxTcWp0efw1
-	OBIESRVY/HVQmPm6tlAOS2FiqWiQ5HdLPCJHZlMO5AzrUyLK8AZ3OL8QTSbi+zQ9gzjt3V
-	0IkLHw5OBZC5cQXs2uvdP+Mvny2N8HONqQ/FNtPZLsl+X3bI0vcKv/3OxJq6mg==
-Date: Thu, 10 Dec 2026 12:29:40 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
- Kannan <saravanak@kernel.org>, Geert Uytterhoeven
- <geert+renesas@glider.be>, Kalle Niemi <kaleposti@gmail.com>, Matti
- Vaittinen <mazziesaccount@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman
- <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
- <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>
-Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- driver-core@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
- Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v11 0/5] lan966x pci device: Add support for SFPs,
- simple-bus part
-Message-ID: <20261210122940.270dd2c3@bootlin.com>
-In-Reply-To: <20261119113758.603074-1-herve.codina@bootlin.com>
-References: <20261119113758.603074-1-herve.codina@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Q03FSCiC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=Bj5Vybaa3sFp89HXnl/zkS/X/RVhf713+wVw
+	UwcZyaY=; b=Q03FSCiCBCOWHcoPRlnhnQXTa9qrhvrrJObuSNlI8ovsA4Hem/pE
+	hOSgXAkNYSg4LbEcphn1BqZnJ9NJtNA7iFJEDP+rFQyT7QtnOFrCqWo35IdO0F39
+	O/PgFguLCAX5mIvpB9bYJEiGsIaRWhMfaC9BUzrGjNSHlz+QRGFLS9k=
+Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.183.134] ) by
+ ajax-webmail-mailweb2024 (Coremail) ; Thu, 10 Dec 2026 19:30:16 +0800
+ (GMT+08:00)
+Date: Thu, 10 Dec 2026 19:30:16 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+To: "Marco Giunta" <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
+	devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
+	linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
+	perex@perex.cz, robh@kernel.org, tiwai@suse.com
+Subject: Re: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic
+ AW88461 speaker amplifier driver
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
+ 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
+In-Reply-To: <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
+ <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,136 +69,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+X-Coremail-Locale: zh_TW
+X-CM-TRANSID:3ZYKCgDXRZpIjRprTOUWAA--.56178W
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sZ5KQ81g
+	BesA
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Hi Rob, Saravana, Rafael, Danilo, Johan, Greg,
-
-I didn't receive any feedback on this patch.
-
-Is there anything I can do to move forward?
-
-Best regards,
-Hervé
-
-On Thu, 19 Nov 2026 12:37:51 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
-
-> Hi,
-> 
-> Previously, I sent a big picture series adding support for SFP ports
-> available on the LAN966x PCI device [0].
-> 
-> In this series patches touch several parts and sub-system in the kernel.
-> Reviews have be done and it makes sense to split the series and send
-> parts separately.
-> 
-> This current series is the extraction of patches related to the
-> simple-bus driver. It has to be seen as a continuation of the big
-> picture series but related to this specific simple-bus part.
-> 
-> Patch 1 fixes an already existing issue reported by Sashiko.
-> Patch 2 removes the no more useful remove() function.
-> 
-> Patch 3 depopulates devices populated at probe() when the driver is
-> unbound.
-> 
-> Patch 4 prepares TI OMAP bus-only devices to be populated by the
-> simple-pm-bus probe().
-> 
-> Patch 5 makes the simple-bus driver compatible with fw_devlink
-> expectation consisting in creating its child devices at probe.
-> 
-> [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Best regards,
-> Hervé
-> 
-> Changes:
-> 
-> v10 -> v11
->   v10: https://lore.kernel.org/all/20261119110014.582363-6-herve.codina@bootlin.com/
-> 
->   - Patches 1..4
->     No change
-> 
->   - Patch 5
->     Fix commit mentioned in Fixes tag.
-> 
-> v9 -> v10
->   v9: https://lore.kernel.org/all/20261109140916.90625-1-herve.codina@bootlin.com/
-> 
->   - Patches 1..3
->     No change
-> 
->   - Patch 4 (new patch in v10)
->     Prepares TI OMAP bus-only devices to be populated by the
->     simple-pm-bus probe(). This fixes an issue reported by Sashiko
->     related auxdata lookup table dropped in simple_pm_bus_probe().
-> 
->   - Patch 5 (patch 4 in v9)
->     Use of_platform_default_populate() instead of of_platform_populate()
->     for bus-only devices to fix the 'unpopulated grandchildren in
->     simple_pm_bus_populate()' issue reported by Sashiko.
->     Add Fixes tag.
-> 
-> v8 -> v9
->   v8: https://lore.kernel.org/all/20260630102717.413501-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.4-rc1
-> 
->   - Patch 1 (new patch in v9)
->     Fix an issue reported by Sashiko related to possible inconsistencies
->     between operations done at probe() and the ones done at remove().
-> 
->   - Patch 2 (new patch in v9)
->     Fully remove the remove() function.
-> 
->   - Patch 3
->     Changed the way depopulate is performed and use devres feature.
->     Took into account a pm_runtime possible issue (reported by Sashiko)
->     related to async pm_request_idle() triggered when all child devices
->     are removed from the bus.
-> 
->   - Patch 4
->     Use devres feature.
-> 
-> v7 -> v8
->   v7: https://lore.kernel.org/all/20260511155902.34534-1-herve.codina@bootlin.com/
-> 
->   Rebase on top of v7.2-rc1
->   No nother changes
-> 
-> v6 -> v7
-> 
->   Rebase on top of v7.1-rc1
-> 
->   - Patch 1
->     No changes
-> 
->   - Patch 2
->     Fix conflict due to device_has_driver_override() introduction.
-> 
-> Older iterations:
->   Patches 4 and 5 in the big picture series
->   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> 
-> Herve Codina (5):
->   bus: simple-pm-bus: Avoid inconsistencies between probe() and remove()
->   bus: simple-pm-bus: Remove the remove() function
->   bus: simple-pm-bus: Remove child devices when the bus is unbound
->   ARM: OMAP2+: pdata-quirks: Pass auxdata for simple-bus devices
->   bus: simple-pm-bus: Populate child nodes at probe
-> 
->  arch/arm/mach-omap2/pdata-quirks.c |  1 +
->  drivers/bus/simple-pm-bus.c        | 92 ++++++++++++++++++++++--------
->  2 files changed, 70 insertions(+), 23 deletions(-)
-> 
-
-
-
--- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+dW5kZXJzdG9vZCxpJ2xsIGtlZXAgaXQgYnJpZWYgYW5kIGNvbmNpc2UsYW5kIGNoZWNrIHRoZSBk
+cmFmdCB0d2ljZSBiZWZvcmUgc2VuZGluZy50aGFuayBhZ2FpbiBmb3IgeW91ciBlbmdhZ2VtZW50
+IGFuZCBwYXRpZW5jZQoKMjAyNi0xMi0xMCAxNzo1Nzo1NiAiTWFyY28gR2l1bnRhIiA8bWFyY29f
+Z2l1bnRhQG91dGxvb2suaXQ+IOWvq+mBk++8mgo+IEhpIFFpYW5odWksIGdvb2QgdG8ga25vdyB3
+ZSBhZ3JlZS4gQSBmZXcgcmVtYXJrcy4NCj4gDQo+IDEuIFlvdSBtZW50aW9uZWQgdXNpbmcgZGV2
+bV9yZWd1bGF0b3JfZ2V0X2VuYWJsZV9vcHRpb25hbCgpIGZvciBkdmRkLg0KPiBVc2UgZGV2bV9y
+ZWd1bGF0b3JfZ2V0X2VuYWJsZSgpIGluc3RlYWQsIGFzIGF3ODgyNjEgZG9lcy4gRFZERCBpcyBh
+bHdheXMNCj4gcHJlc2VudCBvbiB0aGlzIGNoaXA7IHRoZSBvcHRpb25hbCB2YXJpYW50IGlzIGZv
+ciBib2FyZHMgd2hlcmUgaXQgbWF5IGJlDQo+IGFic2VudC4NCj4gDQo+IDIuIElmIHlvdSBtYWtl
+IHJlc2V0LWdwaW9zIG9wdGlvbmFsIGluIHRoZSBiaW5kaW5nLCBzd2l0Y2ggdG8NCj4gZGV2bV9n
+cGlvZF9nZXRfb3B0aW9uYWwoKSBmb3IgYW1wLT5yZXNldCBmb3IgY29uc2lzdGVuY3ksIHNpbWls
+YXJseSB0bw0KPiBhdzg4Mzk5LiBUaGVuIHlvdSBjYW4gZS5nLiBza2lwIHRoZSByZXNldCB0b2dn
+bGUgYW5kIGl0cyBzbGVlcCBkZWxheXMgd2hlbg0KPiB0aGUgcmVzZXQgR1BJTyBpcyBhYnNlbnQs
+IGFzIGF3ODgzOTkgZG9lcy4NCj4gDQo+IDMuIEZpbmFsbHksIGFub3RoZXIgY29tbWVudCBhYm91
+dCBBSSB1c2FnZS4gSSdtIG5vdCBhbiBhbnRpLUFJIHBlcnNvbjoNCj4gaXQncyBhIHVzZWZ1bCB0
+b29sIGFuZCBJIHVzZSBpdCBteXNlbGYuIEJ1dCB5b3UgY2xlYXJseSByZXBsaWVkIHRvIG1lDQo+
+IGJ5IGNvcHktcGFzdGluZyB5b3VyIGFnZW50J3Mgb3V0cHV0OiBJIGNhbid0IGhlbHAgYnV0IG5v
+dGljZSBteSAqZXhhY3QqDQo+IHdvcmRpbmcgcGFycm90ZWQgYmFjaywgYW5kIHRoZSBjbGFzc2lj
+IExMTSAieW91J3JlIHJpZ2h0IiBtdWx0aXBsZSB0aW1lcy4NCj4gWW91ciByZXBsaWVzIHJlYWQg
+bGlrZSBhIGNoYXRib3QgdmFsaWRhdGluZyBpdHMgdXNlciwgbm90IGFuIGFjdHVhbCBodW1hbg0K
+PiBlbmdhZ2luZyB3aXRoIGEgcmV2aWV3Lg0KPiBQbGVhc2UgZG9uJ3QgdHJlYXQgbWUgbGlrZSBT
+YXNoaWtvLiBVbmxpa2UgdGhlIGJvdCwgSSBzcGVudCBob3VycyBvZiBteQ0KPiBmcmVlIHRpbWUg
+b24gdGhpcyByZXZpZXc6IEkgY3Jvc3MtY29tcGFyZWQgbXVsdGlwbGUgZGF0YXNoZWV0cywNCj4g
+dXBzdHJlYW0gYW5kIGRvd25zdHJlYW0gZHJpdmVycywgYW5kIHdlbnQgdGhyb3VnaCB0aGUgY29t
+bWl0IGhpc3RvcnkNCj4gYW5kIExLTUwgZm9yIHJlbGV2YW50IHByZWNlZGVudHMuDQo+IFlvdSBh
+bHJlYWR5IGFkbWl0dGVkIHRoZXJlIGlzIG5vIHNvdXJjZSBmb3IgdGhlIHJlZ2lzdGVyIHdoaXRl
+bGlzdCwNCj4gd2hpY2ggbWVhbnMgaXQgd2FzIGludmVudGVkLCBpLmUuIEFJIGhhbGx1Y2luYXRp
+b24gdGhhdCB3ZW50IHVucmV2aWV3ZWQ7DQo+IGFuZCB0aGUgSTJTRU4vSTJTU1IgbWl4LXVwIGNv
+dWxkIGhhdmUgYmVlbiBjYXVnaHQgYnkgcmVhZGluZyB0aGUNCj4gZGF0YXNoZWV0LCB3aGljaCBh
+bnkgcmVjZW50IG1vZGVsIGNhbiBwYXJzZSBmcm9tIHRoZSBQREYuIFNvIEknbQ0KPiB3b25kZXJp
+bmcgZXhhY3RseSBob3cgeW91IHVzZWQgQUksIGFuZCBtb3JlIGltcG9ydGFudGx5IGhvdyB5b3Us
+IGluDQo+IHlvdXIgb3duIHdvcmRzLCAicmV2aWV3ZWQgZXZlcnkgbGluZSBhbmQgY2hlY2tlZCBl
+dmVyeSBjbGFpbSIuDQo+IEknbSBhbHNvIHN1cnByaXNlZCBieSB0aGUgYXBwcm9hY2ggaXRzZWxm
+OiBJIHdvdWxkIGhhdmUgZXhwZWN0ZWQgeW91IHRvDQo+IHVzZSBBSSB0byBwb3J0IHRoZSB1cHN0
+cmVhbSBhdzg4MjYxIGRyaXZlciAod2l0aCBhdzg4Mnh4IGFzIGEgcmVmZXJlbmNlKQ0KPiByYXRo
+ZXIgdGhhbiB0byB3cml0ZSBhIG5ldyBkcml2ZXIgZnJvbSBzY3JhdGNoLiBUaGlzIGlzbid0IHdy
+b25nIHBlciBzZTsNCj4gaXQgc2ltcGx5IG1lYW5zIHRoYXQgbm93IHRoZXJlIGFyZSBzZXZlcmFs
+IHRoaW5ncyB0byBmaXggdGhhdCBjb3VsZCBoYXZlDQo+IGJlZW4gY29ycmVjdCBmcm9tIHRoZSBz
+dGFydC4NCj4gT2YgY291cnNlIHlvdSBkb24ndCBvd2UgbWUgKG9yIGFueW9uZSBlbHNlIGluIHRo
+ZSBrZXJuZWwgY29tbXVuaXR5KQ0KPiBhbnl0aGluZywgYnV0IHRoZSBjb252ZXJzZSBpcyBhbHNv
+IHRydWU6IGlmIGZ1dHVyZSByZXBsaWVzIHJlYWQgbGlrZQ0KPiB0aGlzIG9uZSwgSSB3b24ndCBz
+cGVuZCBtb3JlIHRpbWUgcmV2aWV3aW5nIHlvdXIgcGF0Y2hlcy4NCj4gSWYgSSdtIHdyb25nIGlu
+IGFueSBwYXJ0IG9mIHRoZSBhYm92ZSBhc3Nlc3NtZW50LCBvZiBjb3Vyc2UgZmVlbCBmcmVlIHRv
+DQo+IGNvcnJlY3QgbWUuIFBsZWFzZSBrbm93IHRoYXQgdGhpcyBpc24ndCBtZWFudCBhcyBhIHBl
+cnNvbmFsIGF0dGFjayBvciBhcw0KPiBhIHdheSB0byBkaW1pbmlzaCB5b3VyIGVmZm9ydHMsIGp1
+c3QgYW4gYXR0ZW1wdCBhdCBhbiBob25lc3QgY29udmVyc2F0aW9uLg0KPiANCj4gQmVzdCByZWdh
+cmRzLA0KPiBNYXJjbw0K
