@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934683;
-	b=jSCysaYzEtdxWus/BKnVEJtKcs/wVYKLeSY9QiF5CAzl7vtJrA1RxXUem9AM1Ryqf4RS
-	 /pA25OYV0/9IsYwx6Gm5PXyldC9jrvTjubb9pbre3neWMNMeKKz2LCxLT2vpqZKlYh0I6
-	 i9LbZ3iVTgX6aWd1E3YqLO4Sp0dF4zSPCJdM+EjMvLybgDEItSRy324/vwOg5XMD55YZO
-	 E1KV1mTEu26PFgSWA+JKLHRQt/iLNr/wyj2hOpStYK0bKz9TppiJ2udGVQV3qxjh2Tpum
-	 /OtRyEmBlaYtcjPMywedPhCprbGvt1h3fT6UnSAAh/W2g3Q6ozSuSO6wwMDyGrkgEmw==
+	t=1796935202;
+	b=BTm81C5wIZZcvMgLzRfoAGO6jWRhpfkDgbtq+1sBGMRVtDBobu2OlW7j2dd15hor1FW4
+	 8b1WUsTvjnuZrI2/w5SC83Edy5jVRTZX5wLTWLqi+YXtnOBTrcOWGV5kmVmwNAWTjLM5k
+	 ZsqblBabXjs3ywbA/rOzFPJanKi/cCx9D2x18/N5vfaIuZk7rvU8oksGmqU2ZEy9f/ycF
+	 nlwRlTIVe3EWenWJcWQ7/9r6bNNfHGPqIFuY439D8JXS0szjuktL7e0B8Jys+qG3id416
+	 SKjUsDg7Y5mOutparS9Of6uxdSCyZMl8DW2E+XyssnkCUrYS0hBP5nRbf7bo8ukn/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934683;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
-	b=q/NscJnJCxEiX33s0Bw6j69+Fb/QQBzl58moEWyW9n7quynmYttgE7wLOQc9GcOCbvIP
-	 zFZJrR4pos9JZ0U96HuKp6i8tAOExX32Xy5/i8qpyKHIJ2ObcYzTFu3z3WsWwCT/2531h
-	 zuULO3LfsnQzo5sdpO6Bb3hyphLzKFxY2dY8Iw21PUpt+volsyfR8oARipWA5kc5Dtbsn
-	 /MxxMTL8cBW7CShZHaaZoq0+7WIMtJ0L4mImjFTWpPZcmY/PsNNfO/Kw4SvoDJLlyxiaV
-	 nHLWoQ2Av+IdSCLejPXhdigzCWf/fBVhrSU7HkcoKrjhmQMGTPiCUyh2Y1SiQpHnzrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935202;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=O5MA90byD96/evPzRkTvL2GvZsdJIFZjsetOGpikK4c=;
+	b=b3MJ1AsKAGeXgzzk3ph036+vKLuYZ8nhlcbCWQOdDRXrbaJVbJbIcYv0EGp3dFo4WPt2
+	 EF+VUA8OjZIvJS/rCEP1SDljh9Nb3gWzv2LH/AHGZCBRjWHFLQWFymzr+65IMOBq7Mg/2
+	 HsHUCkjhR/zsDRsY2sjY6/lxs19b9nvBuKdxYkPyhnWzBo1vcXHO9XVpdP33mXy/0pDGS
+	 e7aEU1GT9AWAb0L/csL7UrMAojDQnvnF+sHYiN0KGYWKgVAWhwDw0n051UCFzEasOyaDk
+	 6fcSWRyQPIuP0xdWlODgJb4GNPFrrkAY3bv5v+x/CrkFLQBmEuv+3d/7HlC+u2HjDvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEonCRNM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194F4606A31A;
-	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181F7606A32D;
+	Thu, 10 Dec 2026 20:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6493E1F0092B;
-	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEonCRNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B855D1F0092B;
+	Thu, 10 Dec 2026 20:40:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934682;
-	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JxdLS8f4kHSrJbrUqccmrV3UIIi5nQLkQW2IcgM8G52WaZpCtmLe0nrQtwp1vETWC
-	 PfawSIJoKzRR0yXQ59SuIo+kzHjMo6MGCm+JMqEaf3SlUWSuf1kAWFWPPRSysI6IET
-	 wVAKdLNAobfR8UN6RfJt8w18A7Y1EVU82mwvTSDmHKqTm9OsDH+beJ5CKllH3lNuR1
-	 2Xl7iTa+s05Zgnw/j09L6mybEzgIUIJ2iearXTvbpM3jJBdx6wDI7//ZWiX2QprLzJ
-	 nCuEAeSgiXMcjwyvfM082Pm8ahjwybzWtihRYNh//c2t1ZuA9z3JnBmvvmvpX3PaN1
-	 uxMYuLAcCVTOw==
-Date: Thu, 10 Dec 2026 14:31:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-mtd@lists.infradead.org,
-	Markus Elfring <Markus.Elfring@web.de>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 2/4] dt-bindings: mtd: Describe the Cortina CS7542
- flash controller
-Message-ID: <20261210203120.GA1170147-robh@kernel.org>
-References: <20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com>
- <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
+	s=k20260515; t=1796935202;
+	bh=O5MA90byD96/evPzRkTvL2GvZsdJIFZjsetOGpikK4c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eEonCRNMWbWvR8Kx/PQxloi9kJhkY2fj0LZeD8QesElBlsEz95Pmz/sV1qVyO7Ipv
+	 6BitwryScSVVHx17tAP1/C1o0KnHIFwzexlBlZPRPYiozGbXY/Brm2F9EaMe2XfNdC
+	 GWZtsY5dh2wbPTYyUCSIctiZOjV5bmzDOgbPOVDtOi9rrbV5tr8dbJKGMDidIxm0TV
+	 OYiyEMisVP6Wo3vHsAMdxa0TloQKGn8QKVVAh4V8CbpB9M5Fd8nMMqEoCm8eOgGULH
+	 t+Ns2gqAJN28REF8kGo0G+F1/p7ZcCeK0Yi5I6s89DKe8wh3PV0JIJ+uGiGv345z0X
+	 2NJ5D52gjkpqA==
+Message-ID: <sashiko-outbox-262039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 6/7] clk: add a driver for the Atheros/Qualcomm ath79
+ PLL controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210201648.76083-7-rosenp@gmail.com>
+References: <20261210201648.76083-1-rosenp@gmail.com>
+ <20261210201648.76083-7-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,301 +61,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
+Date: Thu, 10 Dec 2026 20:40:00 +0000
 
-On Wed, Dec 09, 2026 at 01:31:18PM +0300, Fil Dunsky wrote:
-> Describe the register bank, banked data aperture, clock, interrupt and
-> reset under a single flash controller node. Its NAND interface has two
-> chip selects and can use the receive and transmit sides of SSP DMA
-> queue 5.
-> 
-> Use the generic memory-controller node name, as the node represents
-> resources shared by multiple flash interfaces.
-> 
-> Describe parallel NOR chip selects and the serial command interface
-> under the same controller. The banked aperture and the mode selector
-> are owned by the shared controller.
-> 
-> Use the common NAND chip properties. The example uses the 256-byte
-> Hamming layout used on Almond+.
-> 
-> Codex assisted with drafting this binding and its validation cases.
-> 
-> Explicitly reject unavailable NAND chip selects so that the common
-> controller schema cannot admit them through its generic child pattern.
-> 
-> The child reg selects a native CE line. GPIO chip selection has no
-> defined role on this interface.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  .../bindings/mtd/cortina,cs7542-flash.yaml         | 221 +++++++++++++++++++++
->  1 file changed, 221 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: ath79: async probe can cause permanent -EBUSY in
+  ath79_wdt_probe()
+--
+
+commit 7696ddbdba503334dc3c8d17e7f24d916e900d0a
+Author: Rosen Penev <rosenp@gmail.com>
+
+clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+
+This commit adds a clock driver in drivers/clk to replace
+arch/mips/ath79/clock.c.  It registers the reference and CPU clocks early
+via CLK_OF_DECLARE_DRIVER(), and registers the remaining clocks from a
+platform driver at arch_initcall.
+
+> diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
 > new file mode 100644
-> index 000000000..b0824d687
+> index 0000000000000..95a2c4302832a
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-> @@ -0,0 +1,221 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mtd/cortina,cs7542-flash.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 flash controller
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description:
-> +  The CS7542 flash controller on the AXI peripheral bus has register space,
-> +  a banked data aperture, an interrupt and a reset shared by the NAND,
-> +  parallel NOR and serial flash interfaces. The controller registers select
-> +  the bank exposed in the aperture. The NAND interface has two chip selects
-> +  and supports 8-bit and 16-bit devices, programmed I/O, hardware Hamming
-> +  ECC with 256-byte or 512-byte steps, and hardware BCH ECC. The parallel
-> +  NOR interface selects one of two chip enables and extends the address
-> +  through a register. The serial flash interface uses its own opcode,
-> +  address and chip-enable fields. The interfaces share the flash type
-> +  selector and must serialize operations that use the shared resources.
-> +
-> +properties:
-> +  $nodename:
-> +    pattern: "^memory-controller@[0-9a-f]+$"
-> +
-> +  compatible:
-> +    const: cortina,cs7542-flash
-> +
-> +  reg:
-> +    items:
-> +      - description: Flash controller registers
-> +      - description: Banked flash data aperture
-> +
-> +  reg-names:
-> +    items:
-> +      - const: regs
-> +      - const: data
-> +
-> +  clocks:
-> +    maxItems: 1
-> +    description: AXI bus clock
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: Flash controller interrupt
-> +
-> +  resets:
-> +    maxItems: 1
-> +    description: Reset shared by the NAND, parallel NOR and serial flash
-> +      interfaces in the flash controller
-> +
-> +  nand-controller:
-> +    type: object
-> +    $ref: /schemas/mtd/nand-controller.yaml#
-> +
-> +    properties:
-> +      cs-gpios: false
-> +
-> +      dmas:
-> +        items:
-> +          - description: Receive channel of SSP DMA queue 5
-> +          - description: Transmit channel of SSP DMA queue 5
-> +
-> +      dma-names:
-> +        items:
-> +          - const: rx
-> +          - const: tx
-> +
-> +    dependencies:
-> +      dmas: [dma-names]
-> +      dma-names: [dmas]
-> +
-> +    patternProperties:
-> +      "^nand@[2-9a-f]$": false
-> +      "^nand@[01]$":
-> +        type: object
-> +        $ref: /schemas/mtd/raw-nand-chip.yaml#
+> +++ b/drivers/clk/clk-ath79.c
 
-blank line
+[ ... ]
 
-> +        properties:
-> +          reg:
-> +            minimum: 0
-> +            maximum: 1
-
-blank line
-
-> +        unevaluatedProperties: false
-
-Move this up after the $ref
-
+> +static struct platform_driver ath79_clk_driver =3D {
+> +	.probe =3D ath79_clk_probe,
+> +	.driver =3D {
+> +		.name =3D "ath79-clk",
+> +		.of_match_table =3D ath79_clk_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
 > +
-> +    unevaluatedProperties: false
+> +/*
+> + * Register early, so that the DDR and AHB clocks are there before the
+> + * device_initcall drivers that use them probe.
+> + */
+> +static int __init ath79_clk_driver_init(void)
+> +{
+> +	return platform_driver_register(&ath79_clk_driver);
+> +}
+> +arch_initcall(ath79_clk_driver_init);
 
-Move this up after the $ref
+[Severity: Medium]
+Should ath79_clk_driver set .probe_type =3D PROBE_FORCE_SYNCHRONOUS to avoid
+a regression in ath79_wdt_probe() when asynchronous probing is enabled?
 
-> +
-> +  nor-controller:
-> +    type: object
-> +    description: Parallel NOR interface on the banked flash aperture.
+ath79_clk_early_init() calls of_clk_add_hw_provider(), which marks the PLL
+fwnode initialized (FWNODE_FLAG_INITIALIZED) while no driver is bound yet.
+fw_devlink_create_devlink() then skips creating a supplier device link from
+the watchdog node to the PLL.
 
-blank line
+With driver_async_probe=3D*, ath79_clk_probe() runs asynchronously and
+ath79_wdt_probe() can execute before ATH79_CLK_AHB is registered:
 
-> +    properties:
-> +      '#address-cells':
-> +        const: 2
-> +        description: Chip select followed by byte offset within that chip.
+drivers/watchdog/ath79_wdt.c:ath79_wdt_probe() {
+	if (wdt_base)
+		return -EBUSY;
 
-blank line
+	wdt_base =3D devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(wdt_base))
+		return PTR_ERR(wdt_base);
 
-> +      '#size-cells':
-> +        const: 1
+	wdt_clk =3D devm_clk_get_enabled(&pdev->dev, "wdt");
+	if (IS_ERR(wdt_clk))
+		return PTR_ERR(wdt_clk);
+}
 
-blank line
+Previously arch/mips/ath79/clock.c registered ATH79_CLK_AHB early, so
+devm_clk_get_enabled() never returned -EPROBE_DEFER.  When it does, devres
+unmaps the region while leaving the static wdt_base non-NULL, so every
+deferred-probe retry fails permanently with -EBUSY.
 
-> +    patternProperties:
-> +      '^flash@[01],0$':
-> +        type: object
-> +        $ref: /schemas/mtd/mtd-physmap.yaml#
-
-blank line
-
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              enum: [cfi-flash, jedec-flash]
-
-blank line. And so on...
-
-> +          reg:
-> +            items:
-> +              - items:
-> +                  - enum: [0, 1]
-> +                  - const: 0
-> +                  - minimum: 1
-> +          bank-width:
-> +            enum: [1, 2]
-> +        required:
-> +          - bank-width
-> +    required:
-> +      - '#address-cells'
-> +      - '#size-cells'
-> +    additionalProperties: false
-
-Move this up before 'properties'.
-
-I assume these devices are MMIO? If so, the 'reg' entry should be 
-translatable and you are missing 'ranges' in both memory-controller and 
-nor-controller nodes. 
-
-> +
-> +  spi:
-> +    type: object
-> +    description: Dedicated serial flash command and data interface.
-> +    $ref: /schemas/spi/spi-controller.yaml#
-> +    properties:
-> +      '#address-cells':
-> +        const: 1
-> +      '#size-cells':
-> +        const: 0
-> +    patternProperties:
-> +      '^flash@[01]$':
-> +        type: object
-> +        $ref: /schemas/mtd/jedec,spi-nor.yaml#
-> +        properties:
-> +          reg:
-> +            maximum: 1
-> +    required:
-> +      - '#address-cells'
-> +      - '#size-cells'
-> +    additionalProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - clocks
-> +  - interrupts
-> +
-> +anyOf:
-> +  - required: [nand-controller]
-> +  - required: [nor-controller]
-> +  - required: [spi]
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        nand-controller {
-> +            #address-cells = <1>;
-> +            #size-cells = <0>;
-> +
-> +            nand@0 {
-> +                reg = <0>;
-> +                nand-ecc-algo = "hamming";
-> +                nand-ecc-step-size = <256>;
-> +                nand-ecc-strength = <1>;
-> +            };
-> +        };
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        nor-controller {
-> +            #address-cells = <2>;
-> +            #size-cells = <1>;
-> +
-> +            flash@0,0 {
-> +                compatible = "cfi-flash";
-> +                reg = <0 0 0x01000000>;
-> +                bank-width = <2>;
-> +            };
-> +        };
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        spi {
-> +            #address-cells = <1>;
-> +            #size-cells = <0>;
-> +
-> +            flash@0 {
-> +                compatible = "jedec,spi-nor";
-> +                reg = <0>;
-> +                spi-max-frequency = <10000000>;
-> +            };
-> +        };
-> +    };
-
-Why 3 examples? Are they mutually exclusive?
-
-Rob
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210201648.7608=
+3-1-rosenp@gmail.com?part=3D6
