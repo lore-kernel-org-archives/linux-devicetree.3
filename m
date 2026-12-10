@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894604;
-	b=Ev9keCY1RcuZFhWYP+kmu7V0Fe/log9rd8Ff4oVeUfReJk+Q8dNJAZGpTOOpIIsIOapN
-	 qgyvAqZxfJ0uylzgl0n5JXt2TDlR6lmcTxTqygf3hdHyKRREJbEmEDa2gFE3glazn0aw8
-	 fe0keiQoBHEG4DyPB2+yimemMZr5/fMQnGzJe3draDvlAdbs1MEaCgWm3vD6UQvYmf666
-	 ZFmcV4GeXf2SWm0hByzsTIaESBRfowUQJamFBvdIl8BNsRblcv/jcc6qjjQAxZv8lXGE3
-	 Oa6rhSXoQeJ3xIxZhrEm3EIivVNWLrXsvsufx++9DjD2Jem2qRV+eq13CDobGfidRZw==
+	t=1796894631;
+	b=zAEVge+3IEb3AMxpPowbT8FCCuRSEsrWxW2cdJdby0HDGKLqm5RQFsdxOn0bZVgJNnch
+	 bSGAZRksW96X6gBYYrJ/j8Bnd/e56KALgBQLDnMhPgkwZ0GCkYgjtRnHujjtf8qb/NqZQ
+	 ZxsA+O8pegiksiXDSHY+1zyzUeNupfs4qj9QIvwnPlmzjexzfoTaDY0wV8WmdHWsffszc
+	 qIkc6Fr0WyUPJbPVnGsPGROzqk3qeK3dz/mrF2lvrTgojdpIoFrkW0bNhTGjSpmHtCUmy
+	 TiC0DJ34oKwK29o4Dlzs5QfOs+C9PTLFmjaycGjaf17J0vm6yQkz85rHOd2pRtemT1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894604;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=UNcwfQiX4+X0ecUK/a0w3m7ok6MfIzapDoZ2QR2hVqw=;
-	b=UuyPLk4tg497lyPMrcYXsBUbFDZGFCi1QPa40Ehztm2uhBM2r6G726vx6mquKH7vC+tR
-	 Fl4ppLEz2AH0itoVKnLzB1F1CzhJfO99T0qRpHRWQ8bBAaAqG2kAVojtHCQ8GCO/oA8yF
-	 AvEKQNG5berMy0y82c7reHlbb+bw2ROSQbacbRY1P5K7StTuup9g4xhJoiH/ooZVbOz+q
-	 BM6OBBDV23cQWlsSv2iQF91TYIoxR1hRiBi6QHehXFgX8ZEX0Bp1fVpSCKQvhUoGxCF/E
-	 Y7YyHMMf7ovuGKPYMgH5IuVFRBjZrxTvTfiQ+FjEd1ofVAlir3GU8qR3aPO9ZyEdFYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=yX+PEmpeW8Z7FggFBLg2hACW+4B/CgFfQsWmC+nKo40=;
+	b=10SSBHcfP19qQPz9q7buXOcXBlHfCys/by/odyHEGl4Vll2dSHPzpw7848/wxguzlOdA
+	 QzSiy8WD9RCS4D8vLFDQduBuea/keu2pt/HT7faEqUU7ahGZ5rF1XUu45dbLPB7jNi455
+	 FKyH+QyIYa9xzSOmlxCAF2V67vgTGZoFUffEYVfCGFc54iCbnjQ30/sBaE/1VQRHonlYK
+	 AeogMepGebUpHRXmmIyRELegkdec1JHGixnFzaYAewNmsLQVYSOA48nZrzOvPP3BJhlx1
+	 Z03MqvSz8f3Mj41/yPVoGmrzPX2dxhnGUHaeQdi7ygag/JS333nirMaJGanO6lAGOSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=bxmtN+Iv;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp8XN7KP;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB95A606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB95A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985BA606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=bxmtN+Iv
-DKIM2-Signature:  i=1; m=1; t=1796894601;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=web.de;
- s=s29768273:rsa-sha256:rS+1b277WAXCN2YsDkc1ZJDwxqb9
-   zmkGi8ATcz9iXrSHQJTgo3+z8qhGItuaxkXkksOKyjLnYNDVTYrrkoaPNYT+ejzQZVL/xyKqgXY
-   jD0OAnBamaXwHHkRObm06HxnYhfydZMv0SNhVnzxrF8McFY0uLTmyxFxgkTwD4B2/d958G8ZtBv
-   dePJP4k6zqIorBCc+hEzkgc24Y6P4rJXc6aSylBvgU/kY1eQoBO5yJkdDha0EL1cKvsnKiWd0Oj
-   q5IKGJTOyo64mQgkPSC+o1bveg5nkmLZUoKobOsf+8e6WBYuNSsG1QDf7765razYnPLYQI79u9v
-   LgrSdrXMCB9dDQ==;
-Message-Instance:  m=1;
- h=sha256:
-   sfcd9h2r49CLP1llIX6f3cbEAvdIFqBAzyuuh9Ah0vQ=:
-   UNcwfQiX4+X0ecUK/a0w3m7ok6MfIzapDoZ2QR2hVqw=,
-  sha512:
-   Q2GTNkvccwdHb8KVb4UbWXoCD653Iq9wquMP+RCS5Wp7WhF6jQvTIj76qJVtHntKOTL7c9DMSiXScoWrjJ5m1Q==:
-   QFhgUt0CkEBz0Yne6oQymY1y/8sZqtRfy9838Zm5xafJFc19s5y+hthQCsZVLIO895sIi0rmNA9JYqtQ83Iygw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796894601; x=1797499401; i=markus.elfring@web.de;
-	bh=UNcwfQiX4+X0ecUK/a0w3m7ok6MfIzapDoZ2QR2hVqw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=bxmtN+IvoT3/SjgPnMOwW09WrzqpWnAxFkwVlAxfQCJBzp+N7dd+dNRe1um8K2f0
-	 uQBvlPbgcKvl3TuONSFn7kQM1E+mGmgNb4MQmgV0jwZWhEMMZ2MqQhFwOF2IOFSYP
-	 rJdFZRgJlamYhzssXh5TIdnfEFeBRF+4h54TcaKyaNruADgBztWyoWhxL1gyOUVk2
-	 XBwbDpLU/I/ye3HRPmg8DunjBeyISPRi9bOF3/nq937yBXpnC0LQ7I88+MUprho/T
-	 gmlP9ajemObz57O3T2F9kD53sy95FckU/qH0/0/66dVhzs2ITX2CNLVP5HRuSDUhW
-	 itwE14jdCzmo6NObuQ==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1N4627-1ybUQi24af-00vRS6; Thu, 10
- Dec 2026 10:23:21 +0100
-Message-ID: <3a5ae17b-1481-48c1-a206-da84d3617753@web.de>
-Date: Thu, 10 Dec 2026 10:23:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wp8XN7KP
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-6e560e00a86so943759eaf.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 01:23:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894629; x=1797499429; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yX+PEmpeW8Z7FggFBLg2hACW+4B/CgFfQsWmC+nKo40=;
+        b=Wp8XN7KPAy7hJcrQlwbIEKG8A9H+SCqDYvd2QR9PIRsrbv3eSiYUntxtAbAzAdaDfm
+         9u2n1YcyB2iUocXEqYbnZaSWYZCuaMUYPsSohFoubKg/2ywOVJxKcBbUNKX5+m0xRL/1
+         IrzCkwbfuHyWZXOhHT/Zha83R1CKOz8cOXDFzE4sOksMO6kBXpwB1jFS7jw55JDWMAjb
+         t2dcVzv7scTw1WEjQH/j8fFUCBumKQl/1InqiYPcg0hCDbB3lWrvZd/u06Ui0TJUNKGh
+         3VDUeCbFDbUbwfLqRLGTDA3ZmaUP/RgdRZafOuRxIMSPJd1iES0laEBOy0JqoJ5Oawh6
+         +zgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894629; x=1797499429;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yX+PEmpeW8Z7FggFBLg2hACW+4B/CgFfQsWmC+nKo40=;
+        b=cnC4QNCOjsOEVnCyLqo7IGSUzKElJS+XWQGsuyFGKLi4iLeKI7ONW8m67WDPVi1qqc
+         0bmqr4wK4LRQ3OsGQEBJM1GYx8s2+wG+8HRpGofmIiVrUOLdh5J3C/ST3kUj52lgNI4O
+         6eVLgz0tn5vXJ9Zz506jdsXkSv50iJxMVFbvYGUHbYofYh+v76Arm+9NCHRESuA8CxVa
+         4IML8/Ia1o+N62URqQMXSMO3NFVNwR6vrIqZtJLfQN8ybCN+MpTITOu9KefkDBlvb/Ba
+         CatvmAtzK6OaqN1KQgh8n48cV7AGb6N83qHvu+pf/XpuMTAxacPUzgikDvuALqyXkFFr
+         bk7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFekkk3oG+o9yuyXJYynONJk7YYkASMylgQZTbza9mx1FFBTjuq94952IYgFIQ+2UKpNq4T8kczmzrU@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Z4qihrBDnH3ou6vjMTxj6vLVetFkWSzeqLMNaURSu5b85YSAA
+	4MwTqqD6F4bfEogR3JwregOS1UWCmhrtOMCF0rwqc8zuAVQ2HrsuICYX
+X-Gm-Gg: AZFdTZdE7uKShQzVI2H+CW395ZcEpyi4PucB16B7QPZd4VguSePMVIIjd3/PG6pBJp7
+	Sz3/UsarJJZTVmWTH4VU3fT39KbviPfRh5cu6jTOr9q2a/pkHxfvE2m89h8v+l2UVmYBrOEgec7
+	8MaxsCG9lPPXydSPmVHWqNje9sEVmgSiF+0Ev20b9M3oN14GB12+OkehmM9M2uNoIivlBQWkZHN
+	Sa08lJAd9Eru/GLdx749KrB8BltcygRLIKbtgxzg9tLqN9yFLzqvlNGNzv88EVoHNVmhocM0lW+
+	whWCN5W/dONvPMT/W9HAav/wLuec3KbA3jBShXa+wnpceH+ZB3kFEC9ncKfRZ8zNoagZwD9DAvN
+	ZwBtDxa2p1Dnlt1XKUramqGU2JI/KTgpVfwOGmF5h2Dmd8Y8vIVBJzr2I5ttU3HBbD0mKru/FUy
+	WPUlAbgJSDLUsfSimIRbLPm8AGtcUe312zJ/wpsEWk78oWv8JeuEnOp0w18XmL6RcBHfaVO6uc9
+	biskDzjb5l4H5BKhAGw9Up7LOfh6UvUrh+F2IKo+58ROtk2DIisK5WLbQssDCfKXrLyeZbNwT/m
+	u9rXajo3mnOIAvO1dto8LLBK1RjinaQV9Ca6nK/W5ETwvpVyaxMCEAatRmpHAfAJKy2lWYwfkQ0
+	BjqsDvTytZUBX8it/1A/5tpMXmFqkXEui5+7LFtaJgVJ20WON6EsLy3COtO5JsC2gzKcYZv84fp
+	qkNVBWZn8OTSQvOUeLbLLPkw/2uK6gNFIERhKctvaxlp/6NfVlEVxKHyT6oP88P9NJtNxgtGYQF
+	+4eDQRP8UD21FfN6oCCSOCc
+X-Received: by 2002:a05:6820:f012:b0:717:da:ba26 with SMTP id 006d021491bc7-71c29b926a5mr4753837eaf.71.1796894629411;
+        Thu, 10 Dec 2026 01:23:49 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55c418sm4588915a34.3.2026.12.10.01.23.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:23:48 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v11 00/11] serial: 8250_dw: share RX trigger setup and
+ describe Allwinner UARTs
+Date: Thu, 10 Dec 2026 02:22:59 -0700
+Message-Id: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,141 +95,261 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-To: Shan-Chun Hung <shanchun1218@gmail.com>, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
- Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
-References: <20261210000342.1841100-3-shanchun1218@gmail.com>
- <b0dc032d-fa43-4f36-86c6-117af5cdcd74@web.de>
- <0f485390-98d5-4356-ab0d-21af4e7ba0d3@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <0f485390-98d5-4356-ab0d-21af4e7ba0d3@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:OIMuhlSfBddn3q3BzNrc2sAGycjJhyoKUW3dfbRHsc+bsY4B2rb
- ZjPsKu2Gb5JUb6hiTCrywzAm4Ptpuk6OaMmdi7NQS1NCk3hdELAQwVZj1cOLEgQXf985YAV
- YPlpIlFm7JM31VHlxHUUjvMSlqPgcz3A7kP0xkk1aCd+sA7gVlr2w7RcjtgNSNe9cDoBtYQ
- FYV2EbQdazNN7LUJpwO7Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:GBKoRwYYqXQ=;7+o3ohpBrIIaJcFlO0XBvLImMDQ
- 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
- 9XM=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43UzY7bIBAA4FeJfC4x/waf+h7VHgAPDt3EyWKSZ
+ rXKu3ecaLWWs7UqWbIw8GFmGD6qEXKCsWo3H1WGSxrTccAGYz82Vdi5oQeSOvxQcco1o5yT8ew
+ PqZCdZpqcXS4kpngkF0aCcjF0EVTwtMLppwwxXe/2r5dHG+f+hlAmbxqxS2M55vf74hc2jftcR
+ vx7GXwoAemEd8DBO/OzP7i034bjoZqWufD/hThCLlJlhaJSC7WExBySK5BAiBsdA/MmiMCWkJx
+ DzQokEepEA5SZ2FGnl5CaQ3YFUggp4aUQDryPTzHSXxBKK5CetjYl1gupPQ1LqJlDa8FuEAoWu
+ DSdNuo5RmYOqRXIIMQkJqTjnhnpl5CdQ2sxsgiJSIXVrHNg3BJi9EvidC3/jE7/5Gz0MjZ2cZJ
+ uj6Of4e2M1VUe9VB5NwLBfhTbDY2Bi850tvMGBOPSNkq5xiqppG4o5pBzb5p7Vd0nlgzQbnaln
+ Ma2rvtUtq+QB9hvj7mvT2dfj+FQ79NwvtaPjmlM3WfoX3d1Ke9bbG7wTQa4lmpe6u1mWTjTBeH
+ 2xHCFZ/MP6RJeEsc87VtFpo2FjipnWjyb3zryOydfS0492acIJR1gwmR0FrNKGweqxdJ7+dyrz
+ 24Iu+nKeESxfkoAq263v0j1MI7JBAAA
+X-Change-ID: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.17-dev
 
->> https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/spinlock=
-.h#L642-L645
-> Thanks, I will use guard(spinlock_irqsave)() in ma35d1_issue_pending() i=
-n=C2=A0the=C2=A0next=C2=A0version.
+DesignWare UART receive thresholds are one byte, one quarter full, one
+half full and two bytes below full. Describe this mapping in dwlib so
+CPR-described DW and LPSS ports use their actual FIFO depth when reporting
+or setting rx_trig_bytes. Widen the 8250 threshold tables, setter byte
+counts and sysfs parser to 16 bits to support larger DW FIFOs, including
+the 2 KiB configuration.
 
-How do you think about to extend applications of scope-based resource mana=
-gement
-any more?
+Enable the same interface for Octeon using its fixed 64-byte FIFO depth.
+Expose rx_trig_bytes for ports supplying both trigger callbacks, including
+port types without a static trigger table. Retain Octeon's special register
+accessors, optional-register probe bypass and existing DMA selection.
 
-Regards,
-Markus
+Reuse the same trigger setup for the Allwinner integrations. H616 has
+fixed 256-byte FIFOs without a readable FIFO-depth register. A523, A527
+and T527 have different depths across their UARTs and report each port's
+depth in the FIFO Clock Control register. Select the fixed platform-data
+depth when provided, otherwise read FCC, and validate the depth before
+building the threshold table.
+
+Dedicated compatibles select the Allwinner configuration without probing
+overlapping optional DesignWare registers. Keep PORT_16550A, configure
+automatic flow control, preserve BUSY-safe integer divisor programming
+and keep the UART clock gate enabled during termios changes. The sunxi
+setup uses PIO.
+
+The series first prepares setup error propagation and platform callbacks,
+then widens and shares the 8250 trigger conversion, enables callback-based
+sysfs controls, and adds common DW setup and Allwinner bindings and driver
+support. The SoC DTS changes are deferred for a separate submission through
+the platform tree.
+
+This series applies to tty-next at 0fc23d8d9db8 with the DesignWare
+BUSY-safe divisor fix v5 [2] and the RX trigger callback-lifetime fix
+v3 [3].
+
+[2] https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+[3] https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v11:
+- Rebase on tty-next with v3 of the RX trigger callback-lifetime fix.
+- Bound Moxa RX trigger writes by the physical 128-byte FIFO as well as
+  the configured FIFO size.
+- Enable runtime PM before publishing the DW port and hold it active
+  through registration so the first sysfs write can program the trigger.
+- Explain why the Allwinner UART setup keeps using PIO.
+- Link to v10: https://patch.msgid.link/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com
+
+Changes in v10:
+- Rebase on current tty-next and the rebased BUSY-safe divisor fix.
+- Kryštof Černý tested the CPR-derived thresholds on RK3328 with v8 [0].
+  Arun Iyengar tested v6 patches 1–7 on H616 [1].
+- Link to v9: https://patch.msgid.link/20261109-submit-h616-uart-fifo-v1-v9-0-3f03961dae8a@gmail.com
+
+[0] https://lore.kernel.org/r/873c22a2-fd3f-4927-a06f-16a73c30de86@gmail.com/
+[1] https://lore.kernel.org/r/179534023971.231108.3039673113639895699@gmail.com/
+
+Changes in v9:
+- Keep the conditional setup call and place its error check outside the
+  conditional in the preparatory patch, following Andy's review.
+- Use FIELD_MODIFY() to update the RX trigger field, converting the FCR
+  encoding back to its field value first.
+- Collect Andy's Reviewed-by for setup error propagation.
+- Link to v8: https://patch.msgid.link/20261105-submit-h616-uart-fifo-v1-v8-0-14024d2b184b@gmail.com
+
+Changes in v8:
+- Defer the H616 and A523 DTS changes for separate submission through the
+  platform tree, following Krzysztof's review.
+- Separate the dw8250_setup_port() return-type conversion and caller error
+  handling into a preparatory patch before the platform setup refactor,
+  following Andy's review.
+- Place the RX trigger table first in the hardware-configuration members
+  of dw8250_port_data, following Andy's review.
+- Group and comment the fixed-depth/FCC selection, and use the conditional
+  operator for Octeon's default FIFO depth, following Andy's review.
+- Carry Andy's Reviewed-by for the H616 driver configuration.
+- Link to v7: https://patch.msgid.link/20261103-submit-h616-uart-fifo-v1-v7-0-c9e248d685c1@gmail.com
+
+Changes in v7:
+- Rebase onto tty-next at 6628e7d4c6b2 (7.4-rc1), keeping the latest
+  posted DW divisor v4 and RX trigger lifetime prerequisites.
+- Keep the shared conversion internal to 8250_base now that both callers
+  are linked there.
+- Move callback-based sysfs exposure ahead of the common DW trigger setup.
+- Expose rx_trig_bytes when a port supplies both trigger callbacks, even
+  when its port type has no static threshold table.
+- Initialize Octeon's FIFO-relative thresholds from its fixed depth while
+  preserving register access and DMA selection.
+- Widen the 8250 RX trigger tables, setter callback and sysfs parser to
+  16-bit byte counts for the larger FIFO depths supported by DesignWare.
+- Move FIFO-relative threshold construction and the trigger callbacks
+  into dwlib, and use them for CPR-described DW and LPSS ports as well
+  as the Allwinner integrations, following Andy's review.
+- Share FIFO-depth validation and propagate setup failures through the
+  DW and LPSS probe paths before registering a port.
+- Keep the existing integer loop in the extracted conversion helper,
+  following Andy's review.
+- Use explicit fixed-depth and FCC-discovery branches in sunxi setup,
+  following Andy's review.
+- Clarify that FIFO-relative RX triggers are shared DesignWare behavior;
+  describe Allwinner FIFO discovery and register-layout details separately.
+- Link to v6: https://patch.msgid.link/20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com
+
+Changes in v6:
+- Export the shared RX trigger conversion in the SERIAL_8250 namespace
+  and explain how driver callbacks avoid new legacy port types.
+- Lead the H616 trigger description with the FIFO-relative mapping
+  and include array_size.h explicitly.
+- Name the trigger divisors and full-FIFO margin, reusing them for
+  FCC depth validation. Explain that the upper bound follows the
+  current byte-sized 8250 interface and can be widened with it.
+- Describe the fixed-depth platform-data field independently of sunxi.
+- Carry Ilpo's setup/helper review tags and Krzysztof's A523 binding ack.
+- Link to v5: https://patch.msgid.link/20261029-submit-h616-uart-fifo-v1-v5-0-53b433aebbf8@gmail.com
+
+Changes in v5:
+- Reject FIFO depths that cannot produce positive, byte-sized RX trigger
+  thresholds, report the invalid size and propagate setup errors to probe.
+- Add the A523 UART compatible and use it for the shared CPUX UART nodes,
+  including those inherited by the A527 and T527 boards.
+- Read the FIFO depth from FCC when sunxi platform data has no fixed
+  depth, preserving the fixed H616 configuration and FCC clock controls.
+- Explain why the per-port trigger table is derived from the FIFO depth;
+  use the same sunxi helper for the FCC-discovered A523-family ports.
+- Move the shared RX trigger conversion helper into 8250_port.c and
+  export it, following Ilpo's review; retain Andy's review tags.
+- Use FIELD_PREP() and an intermediate trigger value when building the
+  sunxi table, following Ilpo's review.
+- Select the DMA setup helper directly for the 64-bit-only Octeon
+  platform and match the single-line comment style, following Andy's review.
+- Carry Krzysztof's Acked-by for the unchanged H616 binding addition.
+- Link to v4: https://patch.msgid.link/20261027-submit-h616-uart-fifo-v1-v4-0-d37e018fd0a6@gmail.com
+
+Changes in v4:
+- Introduce common Allwinner setup helpers with the fixed FIFO depth
+  supplied by compatible-specific platform data.
+- Rebase onto tty-next at 6b4b543fa187 and the posted DW divisor v4 fix,
+  installing the BUSY-safe setter after platform setup.
+- Use an early return for FIFO-less DMA setup, following Andy's review.
+- Default to generic setup when platform data has no setup callback.
+- Select Octeon's optional-register discovery with IS_ENABLED() in its
+  setup helper, preserving the existing 32-bit and 64-bit behavior.
+- Extract the shared 8250 bytes-to-FCR conversion, including the
+  unsupported-table check, into a preparatory patch and use it for
+  H616, following Andy's review.
+- Set the fixed 256-byte FIFO depth in H616 platform data and omit
+  fifo-size from its binding and DTS, following Krzysztof's review.
+- Precompute the Allwinner RX thresholds during setup and retain the
+  sunxi FIFO-depth helper for filling the table. Use named FCR encodings
+  in the helper, following Jiri's review.
+- Share threshold-table initialization and callback assignment through
+  a sunxi RX trigger setup helper.
+- Group and comment the H616 trigger and RS485 setup.
+- Link to v3: https://patch.msgid.link/20261024-submit-h616-uart-fifo-v1-v3-0-286fc1b8c3c1@gmail.com
+
+Changes in v3:
+- Introduce a platform-data setup callback in a preparatory patch,
+  replacing skip_autocfg and preserving the existing Octeon setup.
+- Describe each H616 UART's FIFO capacity with the standard fifo-size DT
+  property and use the value already read by uart_read_port_properties().
+- Derive the Allwinner RX trigger thresholds from the FIFO depth.
+- Use an unsigned trigger index and conditional runtime PM guard,
+  preserving error propagation when the device cannot resume.
+- Rebase onto tty-next, replacing the earlier DMA prerequisites with the
+  posted RX trigger callback-lifetime fix.
+- Separate DMA enablement into follow-up work, retaining PIO operation
+  for the H616 FIFO configuration.
+- Link to v2: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v2-0-af0593504635@gmail.com
+
+Changes in v2:
+- Keep PORT_16550A and set the FIFO size, transmit load and capabilities
+  during setup, following Andy's review.
+- Select H616 setup through the matched platform-data pointer and remove
+  the type and DMA burst-size platform-data members.
+- Use get_rxtrig/set_rxtrig for the 1/64/128/254-byte receive thresholds,
+  with port locking and runtime PM around register updates. Keep the
+  standard half-full FCR default, selecting 128 bytes on H616.
+- Advertise UART_CAP_AFE so CRTSCTS enables hardware automatic flow control.
+- Rebase onto next-20261023 and declare the posted sun6i pause/lifetime
+  fixes and their prerequisites for DMA enablement.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-h616-uart-fifo-v1-v1-0-e4a3bae2eba8@gmail.com
+
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiri Slaby <jirislaby@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+
+---
+James Hilliard (11):
+      serial: 8250_dw: allow port setup to report errors
+      serial: 8250_dw: select port setup through platform data
+      serial: 8250: widen RX trigger byte counts to 16 bits
+      serial: 8250: share the RX trigger conversion helper
+      serial: 8250: expose RX trigger controls for custom callbacks
+      serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616
+      serial: 8250_dw: configure the Allwinner H616 UART
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523
+      serial: 8250_dw: discover Allwinner A523 FIFO depths through FCC
+      serial: 8250_dw: configure RX trigger thresholds for Octeon
+
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   2 +
+ drivers/tty/serial/8250/8250.h                     |   4 +-
+ drivers/tty/serial/8250/8250_dw.c                  | 128 ++++++++++++++++++---
+ drivers/tty/serial/8250/8250_dwlib.c               |  93 ++++++++++++++-
+ drivers/tty/serial/8250/8250_dwlib.h               |   4 +-
+ drivers/tty/serial/8250/8250_lpss.c                |   4 +-
+ drivers/tty/serial/8250/8250_mxpcie.c              |   5 +-
+ drivers/tty/serial/8250/8250_port.c                |  27 +++--
+ include/linux/serial_core.h                        |   2 +-
+ 9 files changed, 235 insertions(+), 34 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-h616-uart-fifo-v1-c5afcdfe5cb0
+prerequisite-change-id: 20261023-submit-serial-8250-dw-divisor-v1-5f1689ed05a8:v5
+prerequisite-patch-id: 17e55383e9d50a46fc5f93a8df2be4a8c7d0d067
+prerequisite-change-id: 20261024-submit-serial-8250-rxtrig-lifetime-v1-4fa940207ae5:v3
+prerequisite-patch-id: 11d3ff7d8296c899d88f7a9d810399040a2c9374
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
