@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897643;
-	b=YzM/9VypUp9A8vnKGYw+d6oj/R5crpXURdvoJTcmFtvd+naipxvO4CWkdxI+7nWlftzZ
-	 CLSkiKo074rFX4wLAitbSzdWBnyLKUYb09YSl7RtakDKlaKGYvu6aCD7jpYmSoSA9t3EX
-	 rrDdCNzXluKTH2qJv+0BAsXAnS7Mrk1t/ZKZoQbrCu0gbEaQnCofEnuDQoNOYnLoaHC/d
-	 JrBLWM3yzv5rBweGmCmdliME0Ort5xsGcqU/8JULxjp9LIo6NQ84rrDz2Q5YZf50eQ5K+
-	 OWy6Cza84uwC5okJjNl3rsjQhRXtfhh0eXS1UU5FoX9gLhiZMXMN+k/03r4z8TICnJQ==
+	t=1796897644;
+	b=z7Eb5gSYxR4xRIDU74qdopeE4ArI8YJVEVAkcRA+6A+GWPyLN7tzCWRDLP7SKEuJvUyM
+	 SLlRz2gddLmhYaa4l8XssYep0JNp740XXuXbPWluO3zTALqI5QpxX0fzdvrcIJ+uGshC5
+	 Baxq+0vRGhV35Y1vwkBROb/VEfIOCWXQlZ1b+n/5ZA7bNi75gFDc0ZEET9wQQS0dT+eTL
+	 bSJvXQmG2KZiH2T8hSChbah07Zg68dkVrWNnub+SnWT6PUGdD2LiKQkTZCPPBvLcqEmvI
+	 OZUMHssQTewubAhknoF0PAU+/scTtSHuOSxS8WGPqKbtM6rRV9tizTM7x6X8c18Z0Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897644;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=IpkJ26INIkcQc2WsaM1eVfd0DC4GYp4x5ATJYhMGQ0M=;
-	b=yfPhc+BvaauceCW4wvFzAsB61TWN87GFBjaVuhQz7/2MhQCBumjwF+DRv4nbVuLh5XoC
-	 6MxPGyCZEpO11H5KmoXPloQpZauGwOWmnDrFUPnkFoBHE4xzo5fiNJH55/qK1o7NcBnB2
-	 cn/lakvnVSog4KUJrBp/Kd8UQsbHw1AtXJD1IPJh+W0OkVNgWBRvckLboaVvT77Re9tAE
-	 M54nOwSssFyrSFWdxxzqwabsRv86WWAcTsRQI2SPt7RlYbLoZgYm8Ronwng4AYJvrklR4
-	 V9iXSpi52SzgHAOkMyijB2OkJCyiZuqxNZLP/+YFclExdoOglL/lEJhyLZ2f4SKecJA==
+	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
+	b=MuAhF6fksHJorlKwrdupARBbivY4bb57VMSxEymJYi1MFscTUwpS4J8j0AKex+Q+XwQS
+	 y2i0HrH54TiHhzQy79WvKUNiZ4nSgyqgykkXHesYR0/Oq1HD4zrAg+AQKXLRsf/viAYfq
+	 GDSg5LkBDSHWDM1B28XYOsN+N8PwZJPr9qB6dgQCwAIK7Dw5G5/wR3zSfAN5fnFPlntSM
+	 H27ugSXtU3j0iST8qzPkTgxHAeZRJRmIo9aKBBN+RrxrAC+iZYnJQEEIbybk/m14Dy4M3
+	 Wg/pB39CHK3gWo3IhrdxPBI3OWbSmuqWezuWUVU6aby8LydYjlG3a0fMaCu6q0VDMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lLgKddO4;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BB3606A334
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40BB3606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D2C606A6A3
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D2C606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lLgKddO4
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v+jkum0C
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D39AE4E41950;
-	Thu, 10 Dec 2026 10:13:58 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 289561A1975;
+	Thu, 10 Dec 2026 10:13:56 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A8662604ED;
-	Thu, 10 Dec 2026 10:13:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0C8111ED2720;
-	Thu, 10 Dec 2026 11:13:54 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F09B1604ED;
+	Thu, 10 Dec 2026 10:13:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DD05D11ED2737;
+	Thu, 10 Dec 2026 11:13:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796897637; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796897634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=IpkJ26INIkcQc2WsaM1eVfd0DC4GYp4x5ATJYhMGQ0M=;
-	b=lLgKddO4JCpLPWcCpTOdmRcbPI9Sjdb4wCnvVm55+QZMqbdVUmuGk2HDDKXxHP3vjzcFaS
-	Pu84q+UW0MGTU81zxjZL4GexPBo2UoBLDr4etcaKQuQWaWG/FWw77Lovu1jz770HSJYboa
-	ZIgrXatBLEAIeOFyWEvA+Ropecqv1K9M9FEwv2MT/ESHHnn4AqxRZ1lND1c9Ds1Nu2dyJ2
-	9axjInK9UiYXjroInCNg/gdMK0aSPN9k7G+P4wGS6g+nS23i1LTIFdBnuJtsnJtNDXQ/js
-	LibxFPqI4PAhRtm5OhlLLhQaGS4PO1gD1GkKH3kDbSrphAW17REc2nZctZHf3A==
+	bh=xHsAjIUfdTWmb7fVertERcBFTSCSwZfc7p9XIW7YTog=;
+	b=v+jkum0CqQOR9Cj0BkR2zjl253syhUEQDY95O7jqANfqGdWbaxoylMSe+0Q2/P6jDVDiKn
+	tTDC2D0b8Tw9lsmO66m1bcptSiiYE9H6565ljkFXoDZfDAp7TcoqIErRhA8H2UZqQwWX9n
+	iFEyHjq7x7VZuYXAkURwwUi6R0LMaD7vmF1tX37UR+9AcGVlMgpGTdmZgOyKrXuyWmusi3
+	7HRawZwy6OyYjfPXJsUJPtt88I28ojvsCwrJcyXt7Rs7bFw5H8FERTHcFUqK+rtMDYVCLa
+	7r/Tsd86xkLqWbTfKU0qPnfdtGl55YRapP4aJ5AqujuLw0InQR0fHsGTizVIRQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Thu, 10 Dec 2026 11:13:41 +0100
-Subject: [PATCH v4 2/2] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
- name
+Date: Thu, 10 Dec 2026 11:13:40 +0100
+Subject: [PATCH v4 1/2] arm64: dts: nuvoton: ma35d1: Add LXT crystal and
+ clock-names
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
+Message-Id: <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
 References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
 In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -80,53 +80,73 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
  openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
+ Miquel Raynal <miquel.raynal@bootlin.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-The clock-output-names property is not useful since there is only one
-output clock, and the naming of that clock would already be clock-hxt
-after the node name if we were not providing that property (so very
-similar). Just drop it.
+The clock controller takes its two crystal oscillator inputs from the
+board: HXT and LXT. The LXT crystal is not described at all: add the
+fixed clock node for it and reference both inputs from the clock
+controller node, with their respective clock-names.
 
-Clean this name so that both HXT and LXT are defined in a similar
-fashion (since from a description point of view they are identical).
-
-Another solution could have been to rename it "hxt", which would have
-been more aligned with the other clock names. Sashiko complained that
-this could break DT compatibility with an -EEXIST error because of
-the colliding names.
-
+Fixes: b69af0984732 ("arm64: dts: nuvoton: Add initial ma35d1 device tree")
+Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
- arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
- 2 files changed, 2 deletions(-)
+---
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 6 ++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-index 3838bdfdab83..7752e85734ac 100644
+index 78534d613486..3838bdfdab83 100644
 --- a/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
 +++ b/arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts
-@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
- 		compatible = "fixed-clock";
- 		#clock-cells = <0>;
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
  		clock-frequency = <24000000>;
--		clock-output-names = "clk_hxt";
+ 		clock-output-names = "clk_hxt";
  	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
  
- 	clk_lxt: clock-lxt {
+ &clk {
 diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-index ae9360f5449f..5c65f1fe5da9 100644
+index a029b660e8dc..ae9360f5449f 100644
 --- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
 +++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-@@ -35,7 +35,6 @@ clk_hxt: clock-hxt {
- 		compatible = "fixed-clock";
- 		#clock-cells = <0>;
+@@ -37,6 +37,12 @@ clk_hxt: clock-hxt {
  		clock-frequency = <24000000>;
--		clock-output-names = "clk_hxt";
+ 		clock-output-names = "clk_hxt";
  	};
++
++	clk_lxt: clock-lxt {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
+ };
  
- 	clk_lxt: clock-lxt {
+ &clk {
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+index 9eec44128d28..28607b4535fd 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+@@ -92,7 +92,8 @@ clk: clock-controller@40460200 {
+ 			compatible = "nuvoton,ma35d1-clk";
+ 			reg = <0x00000000 0x40460200 0x0 0x100>;
+ 			#clock-cells = <1>;
+-			clocks = <&clk_hxt>;
++			clocks = <&clk_hxt>, <&clk_lxt>;
++			clock-names = "hxt", "lxt";
+ 		};
+ 
+ 		pinctrl: pinctrl@40040000 {
 
 -- 
 2.56.0
