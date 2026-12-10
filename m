@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911844;
-	b=SYrn0LE4Bvqs6t3zI+xYaX2xvzwERnz0VzDJoRTcTxiK4/fpxLoHFpxtEGPO80x4AF9n
-	 7ZGND2E9QxUfMEFunJMmMaYH5Nnj4Otl2UxlrXHXWSGewdGLX5gfWce9xtc6FYCDWDo+b
-	 efacNeP0SCPWVDoodlY0DN4DTv9PhRznZdWQzdMjguy8ueWxBKzzreQMRvxyFuE0WCGJe
-	 a0eLmRS7xg5ScrwKUZaIL3Iw5ViKxArUiKTSEXv9LPuloV/9tCvCEIoyapI6Ej1ppsW3i
-	 VAnuSguYcbuFRtJSN8+GPq7eHYqM0Dv8WDLdhot5lmKNnZfKZdpnJwDYvr30rvbFIBA==
+	t=1796912087;
+	b=p3pW3H+Qam7hx6oYlmKsCVy9QcxmUxmQpE7r2DlS6N+vfHBJYZIYnUHASedo8EH+L1r3
+	 u6Okw9BLwjR6oACjzygtiH8y1qWYWw6It1Uc71TuHimL0gZNBw9jZV8+aC21mFWJPyevQ
+	 8rDWs6V2nCtKdyd1I0brQHGZpPlb5zfv78+SM8BiDSSQCr0Iyyxdb3LHCQeQixE/rIh/O
+	 O+XcOun7Ih1uCgX7pV4mmnqdEStWRFtsPjRO1GfYkvQrA5wBR1UTAiGZMoCUQ7BdZbE4U
+	 t/P83pGpulI+GkM/JLwRgFcNCWOM/+iCfOPD5FSWDtes9mqzH05lMoVg0GwZWRH8ThQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911844;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1oBo6lGf1iIETLLWrDL/Iitu3n2qH0ogfmeJrQ4N8Zo=;
-	b=JFybJSoQprB68O3tPzlUab2+gCc/6vdupvx3GTk5CcvANeNbccE/WBb8TaUbnNAKvFBM
-	 ADqBhsA9WAT12MEPcMXLVj60mfXNAW2IFTQj3Sf1HUUL96zAawRTGVqRxGCxgqlY6YFvA
-	 Y5CToBSU/F4QhXmx46agmll8qcEd7ovjbeq66eT5CqPFD8JkVtCjtJNKPszmgGQWoo4aH
-	 OCN/bcFsMV0IaqtX4+nspC4/HbcKNqAX43EQk3JHdwaHI26Fy+PuU0olIPZZ97vdAv6PY
-	 OiPUqyTbZPjBCidtIy6LMPKCAOSKwccQPbNM6LxrR8kQyF+ucTdwbmm8yDeA7T10oUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912087;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FbWW2KpXjvL+RF4tcIFLro24l0cj6NaqervsU5TcjdE=;
+	b=TzIAdjX1hMYnZqtfqX1Hyipy6+kEAkbHRh4+gHVhne101kYoe7DjkTbxpIk8GpcB3NZJ
+	 l9lYpHRPDO4f2gt7Lm4xQ3VvTXNwazeoehPyrmn5enmKxKhYT5knBF1AlFXMHJF8NZRf9
+	 OQcOK4xclFVjhMov+YGrgoYclPwUoDt4fxnEgyXFTuNsfy8H0omfEADA0aQHBeT8VIDrM
+	 7Z7ZmOcgJO8T4g6lmWcgfKDVRKWn1HqT6XU8Z2QTWHVY0RhwwkPpG0FJ/FHB5aXX7V8OZ
+	 uaE4QtubCZaC3U33E8qFI+/igAbyf1ONpVpDjyK7vaKuvqQ4u6Q5vkTGjsPHk8kSYFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTqo7HIG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yWejSjfu;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB9B606A329
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D630606A32E;
+	Thu, 10 Dec 2026 14:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D630606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTqo7HIG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B0F1F00A10
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:10:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911844;
-	bh=1oBo6lGf1iIETLLWrDL/Iitu3n2qH0ogfmeJrQ4N8Zo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mTqo7HIGBt/YjA0NzDxGVk50XAYQ7Rmw5reDnq6zY4h8XYqmxvNIRC/plwNTUl+cr
-	 ofouyi729mPVCGmetPQwziZEtUEApIWTwc4z9DvN70xI0Q/XVNcQ81b6c9Fnc7LkhS
-	 9wI0ArfowLJgVx0sbf332rb8j4R49Ny3k7/O9fx4ArkPblN7blvfm5u+KVthQXBMib
-	 NFKUPeKBIrFh6e/dWxlBozeJzheOoF7bGk01tuzl4y9/zUol2lqQgQ6m6lKPT5J9v1
-	 I4neMRDdqu4lIXa0y8KvdMpDX7AYkqUaC1gzh5ZBLtE5akSg43E+1wTQ1aCknCeSY+
-	 KPwQwnrMyTJJg==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2550832e87.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:10:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEF4JYIpbRF2p4/9JEeqzJwIhNsKAO5PihqYfCOm5BNPqYUs64gpPERsCswyXz4oZKW1HiHchwFmWeZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmq9qCvHJ78fCZLDgYhECQaDy+ppWJMYG41aqg1st6tBaisk6b
-	ZexeesbYNggjMMuDLRYIIq5KS8pA282iGEucimcVrx8+dSPUyC5UR35u33UN3tndNnnBJU0BuDj
-	0K73t07lXO+rftIQv/7B31XBird7Cj4o=
-X-Received: by 2002:a05:6512:1103:b0:5c3:4a63:c4ac with SMTP id
- 2adb3069b0e04-5c3b4bc6759mr1624976e87.21.1796911843163; Thu, 10 Dec 2026
- 06:10:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yWejSjfu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5B5E41A1A13;
+	Thu, 10 Dec 2026 14:14:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2CBCC604ED;
+	Thu, 10 Dec 2026 14:14:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7780111ED125A;
+	Thu, 10 Dec 2026 15:14:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796912083; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=FbWW2KpXjvL+RF4tcIFLro24l0cj6NaqervsU5TcjdE=;
+	b=yWejSjfuSAbxTdeW/sLhEQ4bA7fiHUkdtV6L+gBZstUlB0gLsy5lnnH3Zr/opoRcG6xSZj
+	BJXaqE3i7Jlbykeddulx/ncb2OneaO0WIxKXodBQ88HgoR7u8dwVv3q1FinF0GErM1dvzK
+	HGwngXOBtm5c4uRNEmqpIVOY+5Lthk3akw2lENY0sSKrBdAVToO6rkbpHok3LEd00Klgtj
+	QQiM2tWSI6GVcBaGiRXT9nUko5cTITThJDWlAnDmW+kGFzngp0SvLRIzVs3hae5mmt0xEC
+	yx2RP1skDeLYZ0KlPCjG3f66Tf6Mwl1b/0oAPm0ryFSZtFDXQvVDaY9mfWfvNQ==
+Message-ID: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
+Date: Thu, 10 Dec 2026 15:14:36 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,33 +62,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com> <20261203-mt8196-pcie-pinctrl-v1-2-3ad964dca8a3@collabora.com>
-In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-2-3ad964dca8a3@collabora.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:10:30 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkQvBTeJW3RyJK1KhOMm7VriV3pg4LHqsh9Ptef+E6arg@mail.gmail.com>
-X-Gm-Features: Aa3M54oX9x7krPdnMSDLI_cZQDZM879mEYw1Ix6l6EiptOp4S-weesZgfFOiIOo
-Message-ID: <CAD++jLkQvBTeJW3RyJK1KhOMm7VriV3pg4LHqsh9Ptef+E6arg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] pinctrl: mediatek: mt8196: support PCIe functions for
- pins 169-171
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
+ between mW and uA
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
+ <179686506770.3148.2838849342671972061@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179686506770.3148.2838849342671972061@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 3, 2026 at 2:05=E2=80=AFPM Arnaud Ferraris
-<arnaud.ferraris@collabora.com> wrote:
 
-> GPIOs 169 to 171 can also be used for PCI-Express using function 6.
->
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
-This patch 2/2 applied to the pinctrl tree.
+On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] The commit message names helpers that are not in the patch.
+> - [Low] Baseline decision: false positive, resolved later in the series.
+> 
+> Pre-existing issues:
+> - [Medium] Baseline decision: false (pre-existing, speculative, not
+>    introduced by this patch).
+> 
+> --
+> 
+> net: pse-pd: Add helpers to convert between mW and uA
+> 
+> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
+> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
+> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+> pse_ethtool_set_pw_limit() now use these helpers.
+> 
+>> The conversion between power in mW and current in uA for a given
+>> voltage in uV is done several times in the PSE core and drivers.
+> 
+> [Severity: Low]
+> This isn't a bug, but this patch only converts pse_core.c.
+> 
+> The driver sites in si3474_pi_get_actual_pw() and
+> tps23881_pi_get_actual_pw() are converted by later patches in this
+> series:
+> 
+>    net: pse-pd: si3474: Use new mW/uA conversion helpers
+>    net: pse-pd: tps23881: Use new mW/uA conversion helpers
+> 
+> By the end of the series no open-coded conversion is left in
+> drivers/net/pse-pd/. Would it help to say in the commit message that the
+> drivers are converted in follow-up patches?
+> 
+>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+>> conversion code.
+> 
+> [Severity: Low]
+> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
+> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems
+> to still use the names from before the v2 "Rename helpers" change. Could
+> it be updated to match?
 
-Yours,
-Linus Walleij
+Yes will fix it.
+
+>> -	tmp_64 = pw_limit;
+>> -	tmp_64 *= 1000000000ull;
+>> -	/* uA = mW * 1000000000 / uV */
+>> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+>> +	uA = pse_mW_to_uA(pw_limit, ret);
+> 
+> [Severity: Medium]
+> This is a pre-existing issue, and this patch didn't introduce it. Can the
+> result of pse_mW_to_uA() overflow the int uA here?
+> 
+> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
+> rejected above are 0 and negative values. If the voltage is non-zero but
+> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
+> and the truncated value can be negative.
+> 
+> For example, tps23881_pi_get_voltage() reports voltage in steps of
+> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
+> range.
+
+The voltage can't be lower than 44V according to the standard. If it's 
+lower than that it shouldn't be able to function properly.
+I will add a check on the voltage read by the pi_get_voltage ops in the 
+core to prevent such overflow case. I thinks this a theoretical bug.
+
+Regards,
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
