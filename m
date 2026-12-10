@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926591;
-	b=lAumvQDC2SKOgQeqdY/SEPcHLGnBL6b5I8p9RxFlDuO+JOZ4cXrZ8rXxExD/YxUaZzVW
-	 /6Sn4sC4hEZdqVXtqZTQE07yluZGPJxoNIMEAlaJ+ItetLRbRDNFhAGrsQmz+IN2MwPRv
-	 yJW0teTmoTO5S+S/BLboV5gPdO4O6LhRCVsQGXzAQFhNRWMhY/y2XLk+3AFARoRKuUf7S
-	 JYHJYZ3WkYR7VWefB228SlhLCP7EtKfu8G4gbQ0Taw8OUN5hKGsN7k0T9FBEzdkcq/Mco
-	 HBNwSAT6X9G8GVoCybfO0murq9p2+8Hqy6CQQ77gf3S9glIDzINejQy5rWSq9Co6heg==
+	t=1796926863;
+	b=CzTDfNvtqQXPkpmg73AXvBP9Eck4PLHldNQ3Hoc4KGOhVZhPLm3WNwoNZC7COHZZbjCK
+	 LQDPD4HE1uW6zNyo/14eulemaPkx0OowJlIrqccSiSejW4dE2SR48n7wtj05pH7M7wged
+	 aQsK99jEQQcyYrhHJLSZ2NsEfE6SbfoIfo7ORIPfoisdrwkC/piXTRn8aN0gL61LFA5FX
+	 cIooKfhemGRIDkdtABab78XsSP+Kv4VcU11D5r5isT3+twwJIxESEbLoyXyO3QScNYD5Q
+	 0vARwvSeoMlHhVdMBolUHq36H1JWYN5aheDk715b9sdaAhHcTqaAIejZFpqSvKLADxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926591;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp9yRkDn1vUBM=;
-	b=Y771gGcihd/QECHnUmvUblwKkv2VS+L4QLjSl56CFY2x4YxjSSSaoqhsTBQVrD7w3Q4f
-	 vegGLuUqQB/GDudld/Jk8F8PScm/Uq3+wjAhLQI9RIFZ6mv20uI7jeqm0rNK4vPMilaG7
-	 +fy/b8kkrJfQPo2wCMOHMHX/ZoirS1E/btm7MphK1btpdtm9DI87PgILVINfujtA3JEaK
-	 te9ePgbK29ONDaf1W5gLBsmb0n0LwhZe+J1g3HnXncHceuUnunZlZ2pvY2z7Ax9Auw11N
-	 aLd7fg165VUCinq3CIteOq0j4ltsCMGzoPCCAGNq5SIPFTp7RYPvDFcqn7QSmQu2x0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926863;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AML4IN5EH4RfVgLeKaCr9V6bUR6WSKMl7IDY5PCmdEo=;
+	b=wHQK8AmSRK9MGVqqneJqdQvjXT3jb8s8OxDL58EyX5Op/CX9mpkpacMze4b1dM3AF78O
+	 VK4JcVjv8Tsvs+C3lExxFVnI0LsXR3g53XLp+B7pqjVChZCuzDw2F8f9wC3Z8M6hCtZv7
+	 Ga81n8VJuNlmpyxTAedoKquUKKHHHH1toysy2bnZJrNS2uB8jip9aofgS66xOrQto7VKm
+	 9BBif0Ij4rlEH/wowAqfr93cr4oftxIFyQAK2wcX5QuGZDvCRDjPtAYBsZ6kjo/1jY7Cx
+	 nm/2c7IjNjhV4YzcRR/K4SdUOkcoyHiqJ8UqkfFbHjKflbExYEnbzGWY9VPQUhQPZLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mantly.vip;
-	spf=pass smtp.mailfrom=mantly.vip;
-	dkim=pass header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq;
-	arc=none smtp.remote-ip=144.172.75.126
-Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CtO9n/IS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0607C606A682
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0607C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2748A606A33B
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq
-Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
-	by mail.wgnode.com (Postfix) with ESMTP id 4jlgrN3lvWz3Nt7
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:16:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
-	content-transfer-encoding:content-type:mime-version:references
-	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
-	 t=1796926580; x=1799518581; bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp
-	9yRkDn1vUBM=; b=SK85nncqnrDKoqMYQnNgQ1wxrzkIo50RTEZAMVG35cl7g2/E
-	KQ31360hEhOJcf1f4z6yQx/yJHBDLz2Utk0u8H1aMl6xauP9WeMVWgT4ADekjO1n
-	+QdxMwVZ+g0aBmTVXQbXwdKiTjm2+RgV6HifLd3wjQAgfW7zajZnyZiDQH7TN3De
-	F6Ppy4spOoyyHiwbGTmFfiLht6Ys+lX2SaNNqTqRB/CG46LflOUmc87mEWI+8Za1
-	JKZbbYv39tYDWRwr7NaeRoDP9+jygXq+bobJlJrHvai6tRcPPG74S6crlWG04jlD
-	e/5Q2j41sam+uebuyM38JEVafAkpDqBkfIZr7Q==
-X-Virus-Scanned: Debian amavis at mail.wgnode.com
-Received: from mail.wgnode.com ([127.0.0.1])
- by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id 7E1IvpESGKyx for <devicetree@vger.kernel.org>;
- Thu, 10 Dec 2026 18:16:20 +0000 (UTC)
-Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
-	by mail.wgnode.com (Postfix) with ESMTPSA id 4jlgrL4Lvvz2JqV;
-	Thu, 10 Dec 2026 18:16:18 +0000 (UTC)
-From: William Mantly <william@mantly.vip>
-To: srinivas.kandagatla@oss.qualcomm.com
-Cc: abelvesa@kernel.org,
-	alsa-devel@alsa-project.org,
-	andersson@kernel.org,
-	broonie@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	devicetree@vger.kernel.org,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	kuninori.morimoto.gx@renesas.com,
-	lgirdwood@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	pierre-louis.bossart@linux.dev,
-	rdunlap@infradead.org,
-	robh@kernel.org,
-	skhan@linuxfoundation.org,
-	tiwai@suse.com
-Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
-Date: Thu, 10 Dec 2026 13:16:18 -0500
-Message-ID: <20261210181618.29458-1-william@mantly.vip>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtO9n/IS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0326F1F0092B;
+	Thu, 10 Dec 2026 18:21:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796926863;
+	bh=AML4IN5EH4RfVgLeKaCr9V6bUR6WSKMl7IDY5PCmdEo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CtO9n/ISfzIWNl/OvzMiY0QApvlCwEzh8P2oMl7+424ls1sVNzr+Qvlb3G5KzqA21
+	 iGIx6QjdWj+YNej47lhz+Rk2+CHeVtJ616sc3w3ybmdq/6g3DwrKwpnD49OFvXsZVv
+	 fbQA/6tdZH9116Gz1HCodiaVhbEsyQ0myPsNO1adIaweWRNSQtIt/lMzLjRg324aKJ
+	 zEjuS5IQzFFFl/2hSvOV1Au7npZkkhXeZr+iPP0WPom99DYek8HpX8ZcGIbCZ8At84
+	 S956exbE9Es9M2rKF+jK9dJ0dTwBR9sgV2yN/dfbSWMeyQuZY3mdHeacQP4hBrBE9s
+	 0JuKDXdU6Cb+g==
+Message-ID: <sashiko-outbox-261830@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 16/21] phy: cadence-torrent: allow config on an
+ already-configured DP link
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,27 +61,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 18:21:01 +0000
 
-Hi Srinivas,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] phy: cadence-torrent: unpowered DPTX PHY_RESET read during
+  probe
+- [Medium] phy: cadence-torrent: tp_dp_find_used_lanes() can store
+  invalid num_lanes
+--
 
-A data point from a retail Glymur machine: ASUS Zenbook A16 (UX3607OA),
-4x WSA8845 (woofer + tweeter per side), x1e80100 machine driver.
+commit bb1430d76586f3c3bcfa50cb993fa295bcbd3d24
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-Without SP, the speaker digital volume limit of 81 (-3 dB) in the machine
-driver is the loudness ceiling. Even with a host-side port of the Windows
-Dolby tuning, the output stays well short of Windows. Raising
-platform_max to 87 gets roughly to Windows level, but needs a software
-bass limiter to avoid low-frequency over-excursion. That's exactly what
-SP should handle properly.
+phy: cadence-torrent: allow config on an already-configured DP link
 
-I'm happy to test the series on this machine, including calibration. Is
-the glymur branch of your linux / audioreach-topology / alsa-ucm-conf
-trees the right base, and does a 4-speaker Glymur retail board need
-anything beyond the CRD DT changes?
+This commit allows DisplayPort phy_configure() calls when the PHY was
+already configured by the bootloader, and recovers the active DP lane
+count from PHY_RESET during probe.
 
-Notes and configs: https://github.com/wmantly/asus-zenbook-a16
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 40ebddcce821a..f9ca0d1f6699d 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> @@ -1338,6 +1338,27 @@ static int tp_dp_verify_config(const struct tp_lin=
+k *link,
+>  	return 0;
+>  }
+> =20
+> +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struct =
+tp_link *link)
+> +{
+> +	u32 mlane =3D link->mlane;
+> +	u32 used_lanes_mask;
+> +	u32 all_lane_mask;
+> +	u32 value;
+> +
+> +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
+> +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
+> +
+> +	/* only keep the lanes not in reset */
+> +	used_lanes_mask =3D value & all_lane_mask;
+> +
+> +	/* only keep the lanes with Tx differential output not into electrical =
+idle */
+> +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_ma=
+sk;
+> +
+> +	/* update the number of used lanes */
+> +	used_lanes_mask >>=3D mlane;
+> +	link->num_lanes =3D __ffs(~used_lanes_mask);
+> +}
 
-Thanks,
-William
+[Severity: Medium]
+Can tp_dp_find_used_lanes() store an invalid lane count in link->num_lanes?
+
+tp_is_already_configured() checks the controller-wide PHY_PMA_CMN_CTRL1[0]
+bit, so a multilink SERDES where the bootloader only brought up a non-DP
+link leaves all DP lanes in reset or electrical idle.  __ffs(~0U) then
+overwrites link->num_lanes with 0 (or 3 for partial masks).
+
+If the system suspends and resumes before phy_configure() sets lanes,
+tp_dp_phy_init() calls tp_dp_set_lanes(tp_data, link, 0), leaving all DP
+lanes in electrical idle, and tp_dp_run() enables 0 lanes while returning 0.
+
+In that same multilink case, tp_phy_init() also skips tp_dp_phy_init() when
+already_configured is true, so PHY_AUX_CTRL and PHY_RESET bit 8 (0x0100) are
+never programmed before tp_phy_configure() runs.
+
+[ ... ]
+
+> @@ -2803,6 +2831,9 @@ static int cdns_torrent_phy_probe(struct platform_d=
+evice *pdev)
+>  		ret =3D tp_configure_links(tp_data);
+>  		if (ret)
+>  			goto cleanup;
+> +	} else {
+> +		dev_dbg(dev, "already configured\n");
+> +		tp_init_already_configured_links_opts(tp_data);
+>  	}
+
+[Severity: High]
+Is it safe to read PHY_RESET from tp_data->base during
+cdns_torrent_phy_probe()?
+
+On TI K3 J721E (arch/arm64/boot/dts/ti/k3-j721e-main.dtsi), dptx_phy at
+0x0a030a00 sits inside the mhdp/DSS_EDP0 block under exclusive power domain
+k3_pds 151 and clock k3_clks 151 36, separate from serdes_wiz4 (k3_pds 297).
+
+cdns_mhdp_probe() calls devm_of_phy_get_by_index() before
+pm_runtime_enable() and pm_runtime_resume_and_get(), so Torrent PHY probe
+must finish while MHDP is still powered off.
+
+When tp_is_already_configured() is true because the bootloader initialized a
+sibling non-DP link without powering on MHDP,
+tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() reads
+PHY_RESET unpowered and unclocked, risking an external abort or bus hang.
+
+Deferring the PHY_RESET read to a phy_ops callback, after cdns-mhdp8546 has
+powered on MHDP, would avoid touching the register window during probe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D16
