@@ -1,65 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866787;
-	b=VNvtjc6jZGDgfwTYMZrWoP5LCC9zxwiiLpdiYHK+zWmMIIrr4mttiTO2j+Cyg1nWtCUk
-	 Xvh6ElNqNvnoRuU9WqtQKGfAva6od8qTv+EHFGxUJCswVWdfdzgr52Lq8x+NMTKVohBfn
-	 KlkjgBKM8FcIJ8G3KdYRXu5TZYhObfjgoEr7KG2FCBzLfta9p/tW27SOzFKI+FrQ+S4R9
-	 pgmYaC9YB+LKR8K2WSTNbG7b21xXzQeCiq8D0sK6nH6xoYqOEQdjMurLlzujA6qD10dLa
-	 JJGWx37zKA1OUph5mutnn3umPgrNmJHlTg7NkVQMeUIY7KlvnPaszBqqtPC6SAqP3Wg==
+	t=1796866922;
+	b=EUa91x6qQECK0zwqa0ru3kiaa831LCZ+ll1wze2xrlw40u23wK1rKMv7Bsvfw/BbqAr6
+	 jXfwQ3dt7Bx8mP2gwAauRzFDv3rIH1xNB+KBU5W+GouJN6a99GoMH1q5zfeoPVsDxFI1k
+	 UGbgc01JvCjdSMHZ72iarPKvXZDC9+2cDvs/SZHh2K3OfyQhsEqEFM1oGGWa/V80NOQBh
+	 9K3lq0Hk7esXo/Kcd7X+8/6dfji8hfvu7iEZbR8b6fKYyLjsrLMzRa5HAMs+oujMUNZCJ
+	 kumqtVW2uRIifkMTLrpwU+LUKFDed/lm2iDLlLA74+yTUGYVnZx0CNVGTKTiBY7Jl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866787;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
-	b=vgVEAHMOjm0wMKfBRE2+I95pdnhxK2BAqWkKTrajBkr+tx6506Cn9fOehGWVnOKA8Etz
-	 Fyy8GYN9+PhkZkMBjsEMdo71RShEKIrvU6AalieqwPOI1U1dZekNuxeWmZwV3UisH+AQu
-	 h/l96LqgN3XMINgAoHE27veWxzmTFzE+fybaAuRd4Fotv03ZclCnD67Jp5hwukiJFql4a
-	 de/9mW/MgyJH4/ucb3eGqdcJSI/p58uyEBQNzBlBkKtsPc1bFPYzAMCHr6rjoZqTp4Yxf
-	 y27m0Ypt18hyIFk1rkar1Ree2xNWcDxTQ2V2F78kk6OFfC9qtxrzSSj3qs7IR8DXmAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866922;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=ieMplnS5HrY39vxoqK7Zrfrvge0oZSjt4eirxOSm8ds=;
+	b=nOUwbpLwjNX9DPR4DTvufVish7unruJayVxEB0eI/wUduuHX2oFQwkUbZyzFfqmjkcNo
+	 VY125uZ0+uopVfXDhWgbBnkLejFsi0eTEFJM3+8820/tygI7Q8ch7KyYb9TWRU22duroG
+	 9btNauGT9o+qN4T+p9tdtcSwO63SxmxGfICJ0F2yttIXp9rII8C7tMm+pZdeF7yCIkHqg
+	 r5y6hwoBPOkRB5//z/DtTCBQJkBT2W/pDFhvdnSZS7FQ9T2CaTRw22OwqlkmFg850IWwV
+	 1J9juHTXs04sWyDr3AEouuf5HV+zR35QokRYECYVhiqAuAdoGcF+W1sqsiL4ffk/AiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="keeEy/UH";
+	arc=none smtp.remote-ip=220.197.32.73
+Received: from mail-m3273.qiye.163.com (mail-m3273.qiye.163.com [220.197.32.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF3606A31A;
-	Thu, 10 Dec 2026 01:39:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA48606A31A;
+	Thu, 10 Dec 2026 01:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BYLXcndZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796866784;
-	bh=QQydr7GsSgxQHiHBWCJynGx8rXIYKfB0oxe/jc/H4Cw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BYLXcndZZXv7WeT1fJP11Xpms/psqBCyRnLSCZg7hIJdVr1OSPW/lUwE/PDFbrkZ3
-	 LAvPH3rfj4L/oFCaF9CFrq5D9h9Bv760l7aPl78Yci22sMA3YuNlGr0sLNmTat6N+7
-	 RxhltcXXWFhZCZZJ0jkrr0t6XqknXpKR7h9WnPemgxWlRgq1FuCNKGh4PejVQ53z4u
-	 EKsXd3G3sg+JuJWcVWcNJthap+GTg10dUdZK+dNKvmoNQbGV78sO8dskbkqHD7s2si
-	 9+f92cMSbjES9KKh4GgU/YYb0fnZHaS7mM9MNHQujbQumglT4EybOWtMUHUiW86Mv8
-	 0XmkGB00p1PJQ==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 6BDBC6017F;
-	Thu, 10 Dec 2026 09:39:42 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Zi-Yu Chen <zychennvt@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, linux-watchdog@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20260804070351.1846165-1-zychennvt@gmail.com>
-References: <20260804070351.1846165-1-zychennvt@gmail.com>
-Subject: Re: (subset) [PATCH v3 0/3] watchdog: ma35d1: Add support for
- MA35D1 Watchdog
-Message-Id: <179686678238.2363143.7633010150326459382.b4-ty@b4>
-Date: Thu, 10 Dec 2026 12:09:42 +1030
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=keeEy/UH
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 705f39562;
+	Thu, 10 Dec 2026 09:41:51 +0800 (GMT+08:00)
+Message-ID: <88b1fa1d-7ad3-4ad0-9cc1-06ce6b6166d8@rock-chips.com>
+Date: Thu, 10 Dec 2026 09:41:47 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,22 +48,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Koichiro Den <den@valinux.co.jp>, Heiko Stuebner <heiko@sntech.de>,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 5/5] arm64: dts: rockchip: Set refclk-mode in the ROCK 5B
+ PCIe overlays
+To: Niklas Cassel <cassel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+References: <20261206222606.2922399-7-cassel@kernel.org>
+ <20261206222606.2922399-12-cassel@kernel.org>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261206222606.2922399-12-cassel@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25d9d299003a4kunmf7ef9b2f112a3c
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx8ZVk8ZT0lDGB4eS0xDSFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=keeEy/UHRDmK21DNQFmMqm0c4JZggmf4WnvOSsg4ocO533c0aFirU9itQ3NBOKSIAVlSeqQ/iH3X5EGpzKPnz9MRTyV74QFxq3hfPvxLrWmBfT6V2Zy8/Y3kU7bTiM3L/u5LvcIGiK/JUTFZJSm7Fvx6GBl/ktA17/TR52Zau0g=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=ieMplnS5HrY39vxoqK7Zrfrvge0oZSjt4eirxOSm8ds=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, 04 Aug 2026 15:03:48 +0800, Zi-Yu Chen wrote:
-> This patch series introduces watchdog timer support for the Nuvoton MA35D1
-> SoC platform.
+Hi Niklas,
+
+在 2026/12/07 星期一 6:26, Niklas Cassel 写道:
+> Both overlays configure the PCIe3_4L controller for SRNS, but only for
+> the PHY, using the vendor specific rockchip,rx-common-refclk-mode
+> property. Also describe the Link with the generic refclk-mode property,
+> so that e.g. the Slot Clock Configuration bit gets cleared.
 > 
-> The MA35D1 watchdog timer hardware provides a programmable countdown timer
-> capable of triggering a system reset upon timeout expiration or generating
-> an interrupt to wake up the system from low-power states.
+> Keep rockchip,rx-common-refclk-mode until the PHY driver can derive the
+> receiver mode from refclk-mode.
+> r
+
+Just another flaw I noticed for pcie30phy in supporting SRNS.
+For this mode, there is two common structures.
+
+1.  RC<-- 100MHz external OSC,     whatever 100MHz source for EP --> EP
+2.  RC<-- internal 100MHz from PLL,whatever 100MHz source for EP --> EP
+
+Currently, rockchip,rx-common-refclk-mode only implies structure 1. For
+structure 2, ref_use_pad(bit 2) of PCIE30PHY_GRF_PHY0_CON6 and
+PCIE30PHY_GRF_PHY1_CON6 should be set to zero.
+
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> ---
+>   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   | 1 +
+>   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso | 4 ++++
+>   2 files changed, 5 insertions(+)
 > 
-> [...]
-
-Thanks, I've applied this to the BMC tree.
-
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> index f229cb49da68..8e3df994a40c 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> @@ -20,6 +20,7 @@ &pcie3x4 {
+>   };
+>   
+>   &pcie3x4_ep {
+> +	refclk-mode = "srns";
+>   	vpcie3v3-supply = <&vcc3v3_pcie30>;
+>   	status = "okay";
+>   };
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> index 1a0f1af65c43..f2a82a323322 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> @@ -14,3 +14,7 @@
+>   &pcie30phy {
+>   	rockchip,rx-common-refclk-mode = <0 0 0 0>;
+>   };
+> +
+> +&pcie3x4 {
+> +	refclk-mode = "srns";
+> +};
 
