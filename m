@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914692;
-	b=vsU5EuvlgrTKE7HYboms2sFzCfB+3gNjBrx1pg7M6jW8+ivHwm8mjOZzMWgIf4aoTj14
-	 1CaTXYZggXSAugNocK9ocu7/vC8ODG3Psy2cbIyhWUEUddLAB+alvAuFeh7RpV8+A7X0p
-	 aa0zhvYfYu2G0zftlVnaES1SjJqoz7wvOAvfiXisuTIV5mBWz/v47DlVzAHx4cvBRoMgY
-	 7w5JQUob1lHjYPL7jmGpdIATR3OiFH2mjuqVLdrJl+/PygwXk9yUxnLrFlhjOKAozDUMS
-	 PwX4zVWINFprkViv98Uk7cf3zkdcAFJgO+1XruKPS7FMumfZyCD5tb4msz5ewRqiTIQ==
+	t=1796914697;
+	b=DZJi201X7wC1s7743k+7Tk/0vsbe3Pa/eAsEQpfHC/5o80GwI2WUFlsMaRzp3V0F8Vmb
+	 2ZxKfkNMYmr1+esDLz0YrQsV1ghhQt/fC+gH21y6KO+D9xxRGagu6ARnQF1tmpfpkqBuk
+	 R3Bj7TdAphup67DCdPxmQ7zbWc5vGjaIHjsdN1HYqu9w2nIBgFDvH/Wis1Ivbb3gOn/5g
+	 VeUUjFquoM0W7Cd7B8T5I9u/W6IG4w+vUSggzTEaNJEGyp18lJXK0GukzJNTzop/t2qDE
+	 m4/Ns94e7z0HNYpfZbxKgQPF7IVxZaQuhtvDQeNMq+zqy1eYt9e8lre7K7jWjgWa8Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914697;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
-	b=um36ik00+mwPjM3KjSkm2y0dKwdkal5zg1YrF2AsDNy+FnhmJfbJG2+GwOTcmgd5N8Jt
-	 qQ09h6OtNlwmH8h8syFOpiIZlIxMMI6d5JhowSBCrBmhYjb0ezkzK2ZXl5bcP2UCEeSAb
-	 ki1hCmb5n1XhnCi1Ht+N/6VSqNs7RC3ydkIH9IOF3N1wPLMPPfCEVRuLHgJSPyO7gXYwT
-	 PAwx7FsTC1dZ01CfsEfFpf4oAYS2H2/6IED5+5CFoBRLoKTuyCD0zfvMb++6kkItorLvi
-	 NGOraZPaeWjubDi7SnPB8Lxi6p9Ck/c/R3yxJUVgP4NSbIgt7rXB4gTu1ScRfF/tB/w==
+	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
+	b=BNAR21mwDDiVf3WK5TU0XufOeON3wqj8644blbhb59J8Xwh9z6Sjd4E1HqW0GjFaCYx/
+	 wW/tXYvmo09bvSwv+UEjd6fBI+raqtjXyTF70KtVfmUk7PK6fHfauAgcpEIgWouFsHLvY
+	 rMhdk8mSBa5hix0pqesUpXa5wuhUZNbFnbpx8/ealg9rMHEUDOlnPOjoytyj1JsSuugiv
+	 JwuTNoMy+sim5Vfrrl+Q+HpIdu5qy+DKYPw+kQdI3t9UCUqXLYu78jgL323kdKCAjpqDb
+	 d1J1n9ntqAvgO7K3LKOp+10axnrh0mKw4zLqO11OjARO9Ay5sWvCHayrk1CbZEbXO0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDc8d0SK;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73380606A327;
-	Thu, 10 Dec 2026 14:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73380606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19966606A6BC;
+	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19966606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDc8d0SK
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 10909C026DF;
-	Thu, 10 Dec 2026 14:58:24 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C0C7F4E41949;
+	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E646604ED;
-	Thu, 10 Dec 2026 14:58:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6FFF711ED12CC;
-	Thu, 10 Dec 2026 15:58:01 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A25F604ED;
+	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67F8511ED0BE5;
+	Thu, 10 Dec 2026 15:58:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914686; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
-	b=lDc8d0SKFyONTffU/fnH8QDtiKZA3qNNJxlSN2xJVTktZmmW7sCiahJV4gVUnSEG7sagWq
-	37Qy41XD35VDAtFKFSMFNNU6KlNtfEHbmEJkG3g8SzkaA8gz8svGFu8EQk9PxbtNeSnQqv
-	SHvC41WNw42WcDsvhg9T9u+pQT07KeokQUmRTVl1QbRyDOoZSsc0R+++ceJHBJdsxCw/v5
-	WB1/D70mLgQrSyd8GdqFLWXn7rgW9TsrR/EauwCRlWQLoNeLaMT/jTPuzwIXBgPtcNouAL
-	5/tCWT018Rhkd7Tln4NUGPTfSXhME1CjTw3/3KbmHMwnhp/EAjp4gwAZ2PPeOQ==
+	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
+	b=ch9OP21F6qay7QnqB6mr1K7jqs0SeW0jtr2chXzexMrD61OVQIr37uz5TEYMxUd/3UHpWV
+	am9E0hEE+BJYXG+/U40eV42k773q4nrpbUpUxw74YFqVbvNJVV7FfGgt/WNKP6rYabbzPF
+	sWUR1NktTrTl1Kk2uK+theEhxMlaGtAeGae8C1AhN3t6CiZQwFiwKAxrneshAy1AZHb914
+	Cj+QAgOiX2v/JE53m1C8p5KRJB5XTYD6lNP8oByS2zdsL8g0e1aetORwb9O5MxlV14edxy
+	T1diONIK39Ix7dp/s5zvmVgd4rjLYZ9sUJ5atXxGmULTrjEt2OiFScwPg3fBNQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:10 +0100
-Subject: [PATCH v3 02/21] drm/bridge: cdns-mhdp8546: Power on/off the PHY
- in probe/remove
+Date: Thu, 10 Dec 2026 15:57:11 +0100
+Subject: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
+ cdns,num-lanes optional again
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-2-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -94,69 +94,38 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+ stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 
-From: Abhash Kumar Jha <a-kumar2@ti.com>
+The binding originally allowed cdns,num-lanes to be omitted and specified
+a default of four lanes. A later change, as specified by the "Fixes" tag,
+made the property required (while leaving the default in place) causing
+probe to fail for device trees lacking this property.
 
-The driver currently calls phy_init()/phy_exit() but never
-phy_power_on()/phy_power_off().
+Remove cdns,num-lanes from the required properties to restore the
+previous binding for PHY child nodes that omit it. The default remains
+four lanes; a corresponding driver change restores that behavior.
 
-Follow the PHY API guide's recommendation to call phy_power_on and
-phy_power_off along with phy_init and phy_exit respectively to be
-compatible with different PHYs.
-
-Signed-off-by: Abhash Kumar Jha <a-kumar2@ti.com>
-Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Cc: stable@vger.kernel.org
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-index f47717bd1079..86e850a4752d 100644
---- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-+++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
-@@ -2369,6 +2369,12 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 		goto plat_fini;
- 	}
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 9af39b33646a..827f76e5edba 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -129,7 +129,6 @@ patternProperties:
+       - resets
+       - "#phy-cells"
+       - cdns,phy-type
+-      - cdns,num-lanes
  
-+	ret = phy_power_on(mhdp->phy);
-+	if (ret < 0) {
-+		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
-+		goto phy_exit;
-+	}
-+
- 	/* Initialize the work for modeset in case of link train failure */
- 	INIT_WORK(&mhdp->modeset_retry_work, cdns_mhdp_modeset_retry_fn);
- 	INIT_WORK(&mhdp->hpd_work, cdns_mhdp_hpd_work);
-@@ -2378,7 +2384,7 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+     additionalProperties: false
  
- 	ret = cdns_mhdp_load_firmware(mhdp);
- 	if (ret)
--		goto phy_exit;
-+		goto power_off;
- 
- 	if (mhdp->hdcp_supported)
- 		cdns_mhdp_hdcp_init(mhdp);
-@@ -2387,6 +2393,8 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+power_off:
-+	phy_power_off(mhdp->phy);
- phy_exit:
- 	phy_exit(mhdp->phy);
- plat_fini:
-@@ -2424,6 +2432,7 @@ static void cdns_mhdp_remove(struct platform_device *pdev)
- 				ERR_PTR(ret));
- 	}
- 
-+	phy_power_off(mhdp->phy);
- 	phy_exit(mhdp->phy);
- 
- 	if (mhdp->info && mhdp->info->ops && mhdp->info->ops->exit)
 
 -- 
 2.56.1
