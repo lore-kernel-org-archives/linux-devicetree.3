@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921731;
-	b=kt5KlkjiGFdPKUTujaymxbS1qyWbSHuvWPojBfM9Mk/Ad8LsYjerb6VvjqSA3UnOsskx
-	 +kRRcoweDe0/fqXuLAuwHyQOQnzdaegyVezBbQTxlhi1wOW+EbyWqCfQdL7Zk3d1KhxR6
-	 TeeXHnEOriSGw/zPTfKTfRmLr5fs3nqwcFEs9LW8VCSlo+Tpn43+FOFQVpCISxJ1aYv6R
-	 cmrG3cbAP8Kz2ZFKTI6s27DlfkboKCeh6FeqnKFc76MCwRBoFQ5VJZkliCliWtlVnDJN4
-	 npIA7Bd8epWHVnGfrmmZfi4lkDtJwoU0zC/WmpFsTkrqnAlygzGpRLAS8N7Ix2rFIgw==
+	t=1796921735;
+	b=cW3ucAI8R3CjWtVytt4MB3dOzKNDAcb/GR9dk2mCKxPS4NfYBG7oYZfcxQLz2P4DYTQY
+	 uQoOD/qofwkpMtAaED8yqZ5L4F9PY9y6yVTR1Ndk8ep0olaV//ZR/2/tPp55/qWvqdcKI
+	 ifa8XymEQrdXf3Von7whnwzw+mIjns9DFTzd3zqwg4Kx5H101X1zlV5JlDK/LseAFMtmT
+	 rFBxWcOvftsZvZUPH8Qj0oiMFfuerHiM8JWKFtRsvj4SXGHiVt9tcVpulmlvW4gjPWCGQ
+	 j4ugY6pMfUk0rLggnXPKpdFrDEzvv9UBJVKmv01txsqWGXmSBZ0cUE9IOLIkm6IO1jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921735;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=Imzfbr3tCvRbtPnexgaomunz5CVdbeAvfRPEpevE9q4=;
-	b=yvWCXq5VgN9dYjN29aB1LJCq4+I9EGkJyVXb+Rq6fTY5bqMVWdZaXEvsf0EmLtZH7k9g
-	 EHFvrjz2W5C41jKuBdgaMIv1LqxvBFTAZRJmHjuGRR7/ta7tKxpiNJMc9SXo9TJLi+1IL
-	 +pjFgD8PM5eRdfwqsCVsrnTVs7BM+R7i4nc85X2fy33bTIhsYE90whOqOOpqfKcjLuN+L
-	 fLM2WJnTWRAW5AksdpGKd+SQKH7UbqHz7EcZsLnZmOLj0irbo3ZnM+ISwjrNaG05fvOXB
-	 AANvEqAnLOonvG/AVatIttA8OkyYk7BOaKuTA81KPY9egJVze21UnhfQABDxNFMQILg==
+	bh=N559qP37dkUFnWdstvHCWGFew14YZlw4MQeVuQUoFPI=;
+	b=FzNQ4fvyfhIMIlvSe/JpKksPYVxq4IHbg1qtwFrGgzqTsvHslwPaYvIfaUjOnBBnohYE
+	 joqSZxDYRil8VCYD6ia3yjPC3ecqbB8ToSRGWwea9y4ueOJtAASMQMksdt10GLppkO1Aq
+	 rl68iGb+BQcUbP3H5yjuYXrZpCiQwW24haNvynVN2TEx/mM1dMGIl/RaZUvoqSbVZq5T8
+	 JZKl0plQcuVoC9f5MgOHhVR14/92leUWd7Rbni/i7GrXaFdV5k8rsEDRtu84Z5oul6+7C
+	 cvqwG4IHoMmLJ1bHE58oXDjIF4SLdMGACXYmrpuVJ0OUyw4kf3b5L4CWn1/mtX83apg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ALkR7RKA;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rddykLGI;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84184606A680
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84184606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867D9606A334;
+	Thu, 10 Dec 2026 16:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867D9606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ALkR7RKA
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rddykLGI
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 33EA94E41946;
-	Thu, 10 Dec 2026 16:55:29 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 36D44C026E9;
+	Thu, 10 Dec 2026 16:55:47 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0734460861;
-	Thu, 10 Dec 2026 16:55:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 101D411ED12E9;
-	Thu, 10 Dec 2026 17:55:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9E8DE60861;
+	Thu, 10 Dec 2026 16:55:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 720CC11ED1318;
+	Thu, 10 Dec 2026 17:55:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921726; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796921730; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Imzfbr3tCvRbtPnexgaomunz5CVdbeAvfRPEpevE9q4=;
-	b=ALkR7RKA617oj30PaMNOfjtDI1+Lqturmo7dHTMFS9oELtgS4fFl7+zJ8SkcZiAaMdHRKI
-	NeXTK25UGM/O67id6zcHYcAULekcmozg79VkrhiMQQVcU4vKCIYMbfIF/1CCejOKvSPPVy
-	vXbisbI/Vk0hikQEG2Hpb74jczhUz9afjvE+HxqEIzr1v0Q2b/w37RGnnLHGRpYsvZAu7W
-	ClDvvLNteyyQzco5WVGYwfr6n+dFypgvrHuKHa7dTcdsxjIwSSj0Cd7x1RjL5meDasZyUv
-	5FPCa7RqYbcbxsz++kAbsDV7eXazpxU0sO8WVaX31Z2u/TyuanuFWwmIEETdUg==
+	bh=N559qP37dkUFnWdstvHCWGFew14YZlw4MQeVuQUoFPI=;
+	b=rddykLGIkIoKMFbocDXwd3sO9m7Sl16Mt4jlvh+pNGJaA7dci7qOS8LeBGKEmoXvwBWj0R
+	D9oiQzuREA26wMYUJvahydXNDyrrEzpFcOzpIqd/zAeWJuot7cZdE4n+RcixQeW6cZGQti
+	3xJRlefdQ9yUBDSWyRHRgdlseCiL/B59Bfif9qtaPN5ApPBivjqR7V3YBUlhHjWI9sY/in
+	WueCdvIAR+L8LBIY0qQAXtfRDU8LJ0JgSO0j9L0P/mywgZiXGnNBDAnplY0IuTXK8H7+gE
+	fVpBXQJywYM7F6VSo5cX14lpjMD05zg9304bFQJ3BZLrVkgbs6GtF4yII3JCeA==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Thu, 10 Dec 2026 17:55:04 +0100
-Subject: [PATCH net-next 1/4] dt-bindings: net: dsa: lan9303: document LED
- subnodes
+Date: Thu, 10 Dec 2026 17:55:05 +0100
+Subject: [PATCH net-next 2/4] leds: trigger: netdev: flush pending sw work
+ before calling hw_control_set()
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
+Message-Id: <20261210-lan9303-leds-feature-v1-2-9919377d2b93@bootlin.com>
 References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
 In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
 To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
@@ -86,129 +86,42 @@ Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>,
  linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
  "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=3563;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=1146;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=zNUndRFD868W2f1cswf7+keolcTjPhGyJdGFZczEVLs=;
- b=UTNrbJzaXpdYXXU0I48inYDhEzFxf7v4Eq0dObcziUe97toIwRez5Cp+zshUvpYyrlmnHjX9Q
- g8hNHXljCLkBe9OOIIc3G8xZRDZ79v8tCLRxCBbh7wrDn30QwN+5bCD
+ bh=aZ6NDmAS6lWaqXr87aeKJHXHUa7etSL0zkc4HVYuS4Q=;
+ b=3gVsKprZQJlINNwLTfa/Z44wuXDnOVdbYafQFOcablOpkEbeSY+0+05eEfhg6H+IRYIzm8+vP
+ w4JSbvrr28EA0skr9Yj2f6+JgMXS9Ey2WMTWQHZBQ2PklFGhFny07zd
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-Describe the LEDs in the Device Tree bindings and add leds node in the
-existing example.
+Before an LED was offloaded to hardware, it might have controlled via
+software and scheduled a brigthness work.
+If a driver use the same bit for enabling hardware offload or gpio for
+software control, it might execute just after hw_control_set() has been
+called, and erase the setting.
+
+Disable software blink and flush any remaining work before calling
+hw_control_set().
 
 Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
 ---
- .../devicetree/bindings/net/dsa/smsc,lan9303.yaml  | 76 ++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
+ drivers/leds/trigger/ledtrig-netdev.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-index 42f8473538a0..afb67b03823f 100644
---- a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-+++ b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-@@ -47,6 +47,42 @@ unevaluatedProperties: false
- allOf:
-   - $ref: dsa.yaml#
+diff --git a/drivers/leds/trigger/ledtrig-netdev.c b/drivers/leds/trigger/ledtrig-netdev.c
+index 870b374fd9c4..21543303a715 100644
+--- a/drivers/leds/trigger/ledtrig-netdev.c
++++ b/drivers/leds/trigger/ledtrig-netdev.c
+@@ -88,6 +88,8 @@ static void set_baseline_state(struct led_netdev_data *trigger_data)
  
-+patternProperties:
-+  "^(ethernet-)?ports$":
-+    type: object
-+    additionalProperties: true
-+    patternProperties:
-+      "^(ethernet-)?port@[1-2]$":
-+        type: object
-+        description: Ethernet switch ports
-+
-+        $ref: dsa-port.yaml#
-+
-+        properties:
-+          leds:
-+            type: object
-+
-+            properties:
-+              '#address-cells':
-+                const: 1
-+              '#size-cells':
-+                const: 0
-+
-+            patternProperties:
-+              "^led@[0-2]$":
-+                type: object
-+                $ref: /schemas/leds/common.yaml#
-+                properties:
-+                  reg:
-+                    enum: [0, 1, 2]
-+                required:
-+                  - reg
-+                unevaluatedProperties: false
-+
-+            additionalProperties: false
-+
-+        unevaluatedProperties: false
-+
- examples:
-   - |
-     #include <dt-bindings/gpio/gpio.h>
-@@ -87,6 +123,7 @@ examples:
+ 	/* Already validated, hw control is possible with the requested mode */
+ 	if (trigger_data->hw_control) {
++		led_stop_software_blink(led_cdev);
++		flush_work(&led_cdev->set_brightness_work);
+ 		led_cdev->hw_control_set(led_cdev, trigger_data->mode);
  
-   - |
-     #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/leds/common.h>
- 
-     /* MDIO managed mode */
-     mdio {
-@@ -112,11 +149,50 @@ examples:
-                 port@1 {
-                     reg = <1>;
-                     label = "lan1";
-+
-+                    leds {
-+                      #address-cells = <1>;
-+                      #size-cells = <0>;
-+
-+                      led@0 {
-+                        reg = <0>;
-+                        color = <LED_COLOR_ID_GREEN>;
-+                        function = LED_FUNCTION_LAN;
-+                        linux,default-trigger = "netdev";
-+                        active-high;
-+                      };
-+
-+                      led@2 {
-+                        reg = <2>;
-+                        color = <LED_COLOR_ID_YELLOW>;
-+                        function = LED_FUNCTION_LAN;
-+                        linux,default-trigger = "netdev";
-+                      };
-+                    };
-                 };
- 
-                 port@2 {
-                     reg = <2>;
-                     label = "lan2";
-+
-+                    leds {
-+                      #address-cells = <1>;
-+                      #size-cells = <0>;
-+
-+                      led@0 {
-+                        reg = <0>;
-+                        color = <LED_COLOR_ID_GREEN>;
-+                        function = LED_FUNCTION_LAN;
-+                        linux,default-trigger = "netdev";
-+                      };
-+
-+                      led@2 {
-+                        reg = <2>;
-+                        color = <LED_COLOR_ID_YELLOW>;
-+                        function = LED_FUNCTION_LAN;
-+                        linux,default-trigger = "netdev";
-+                      };
-+                    };
-                 };
-             };
-         };
+ 		return;
 
 -- 
 2.56.1
