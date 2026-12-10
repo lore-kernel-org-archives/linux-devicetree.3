@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861269;
-	b=OT0QQfE18NuiAnFVaxnZbQOHFVZZCkZNY1A4PhaVgKwtdjN3nPRI2S2KjlaHd6JvFdIj
-	 f/UicTnEfAFFUZgQEEYAYEAtF8YnFsh8lZzcHOM4sjDOs7sMyVcjnarxbp2mMpNoLOQSs
-	 DBFLgUxMSSGbj8m8mwEKPs0ggBXxUxi2FCD6q6afmBOR2CV3wicF9rjejl++tfRZ2BHKj
-	 /Lnned2iW5kgoQ06/pN2ytWN0nuMXjfNGLB0w7rSyxnTAt0pLGgp+Do7tR+FM43lmWY5O
-	 qUlQyH0EK5HOfHJJZsCayxituYKK/eoxVwehOOPXIPp3okbU2O2dyjhO8pVQe+bTfdw==
+	t=1796861513;
+	b=iyNWjiGlsV6g+YneLrrUY27dAOHO5Bqco07grMeGLDbz+WbTZD5JFtgMwiYeHVoFVw5q
+	 KdzKCNESWNl2abZ4PQW9hNQ74vij1/0n6XqXFz6sMQJwdn/lE3jfFI9prFSathjxZvDQa
+	 FhZbJp5dGYLpBDQwj3KhJ8WGwzOZHqBPEZIMNVW38PXUzE6mUeB2n8vEuqpesu1N1d1Ic
+	 Qr974ku17WIUcTVYzRttq6ygubGUR8BizYiqUpfmSYLUIDghaSa65CKCjpY+36Jm7KLTi
+	 mqS88uRJ8cjUkBVi92N5v3ZmhlTKpd8wb9ZalEx6vHXYxDzwyxkqbxcaXjN/lQN+AUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861269;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
-	b=zosQMK8aFhwHyj4Xu7p3j0+oPdcdSIIydXzuE1LrSIzLFc0lp7Q8i60/kbClyQyDRCGH
-	 hHs/o+nFxGrzTTbkABEVReuffEonFMCSevcwzNMbh9VWIH3/DER+dMjnJafiD8uwkXSSh
-	 ClhFf/TwL1EGfjHcKGp3Z7LggrDWS5o1R/a8wSnj5yuQL4Rlvr5CYDkuCY1CY/17M7dhb
-	 nZx0MF3rZudCx0zv2BM8T0FgstrOyOT9kAfVzRFJhHdG4PrQs315QjI5NpEjSFt8L1915
-	 wS+etD0j2kzeTinzkVUxLngSeVIVEFJfesNr689aGmSejnq4AE9Rbi6sJUwpI9fBdLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861513;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eJNzJTOOVqtwfa7ZmnGoWDzt94+DsQGSc5swzseWksE=;
+	b=KO8WOY6bk0XiuqKGYEAAnzVxZFIvCkd7SrxjAG8aPuTq8QZ6kO2xQZwHy3IjzUXWr0DA
+	 pzCTDvsB3M2uEtjNOpn80DdNfMOxekmF+XELS2p33+6pLxU8lbM6MjHgRQwhYxRNP7wiv
+	 yzVJHnRMAouQ59yRCDQrEdbUvaG9RAm+6NU5F33u2coWOEyf6K64aXrPyqOUzRNOLTmmp
+	 PblBGqU1ZqSWk/0c3aPGG4HA/9hi4P/pRoiIKTVsv46dQ5Ti83x8jpEnJUNcMxMKHDZg8
+	 wooB7D2OL58HRLHv5ZnPi0GOV0vK+iJ+qxvSI7s0t+oIKZc17f6PSRl5JvbMAIjLTcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VgF8Foz+;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56090606A31A;
-	Thu, 10 Dec 2026 00:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DE1606A31A;
+	Thu, 10 Dec 2026 00:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DE1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C1A1F0092B;
-	Thu, 10 Dec 2026 00:07:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861269;
-	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OXjFxBtUvaRX3i9iMOAavZgYAslD1xORkPCeiF5xqC8UIKMqcCv2vcgcYyLNLTVxX
-	 vi2LFro7DExIWPaOoEluY65T/ILPrIRXd7NGnrTV67gfUtAaWI1vmL0Q/CTuMfSMT5
-	 rBEIbE51FwnxdldmSLecN6K6CG2eS5yWyMBqiO4QskM7wQf0hmzIrL90ppbQgw9k89
-	 96olxBVSCU9SinWtY4sGJJdh04hk9C9TmWTb1DRT2zWOvdzMkKoZjUiYq7uMURhXZ5
-	 oAhW70xwA4JnbZQ3cpgSjj/dEbyF3ZPfTIq5iTtzB5Q7LqZJyTG+3LIlutVm5bEpgI
-	 UZmDSr7w4eIrQ==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261128151643.16934-1-sinha.aryan03@gmail.com>
-References: <20261128151643.16934-1-sinha.aryan03@gmail.com>
-Subject: Re: [PATCH v2] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
-Message-Id: <179685756049.65207.12777824727867572737.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:06:00 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VgF8Foz+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796861511;
+	bh=XssDPOgtozbEh9+GPiOj9dGqxg2c+jGl7FbKoOC9xPM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VgF8Foz+02aXQ1IQgQqtO8/kNfPH25lRYoQQNpaReYQViWF4EjhczgeKlmXYoY+6x
+	 YuzUtbElzYTydfF5PwGJA5Mpd26m+Mld15EQ0+buikWAn5W44NtnDaep2dRk+tbhmP
+	 E14ZKh1iwvAuSmXCeEfGZP8RB/MsbLzd/uXsdFFLGpyKDQch8H9igKqcbfeaLoQhMo
+	 VwJzhrTjfc5z2Ylkb56JHnjTdet2AX4FMpsDn2yavhwFLZyZ873fAVAODU4W+Qg0wl
+	 xuC8J++KU3NxG17nJ/kAZEWZ1i3dHD+vgeeGS2BYZkFvbnemT76UsWas5QCPP5sezu
+	 GxMzkiCfRCyIw==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B86EB17E0048;
+	Thu, 10 Dec 2026 01:11:50 +0100 (CET)
+Message-ID: <77673913-cf17-484b-ad36-90538e69725b@collabora.com>
+Date: Thu, 10 Dec 2026 02:11:50 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,46 +61,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 01/23] net: phy: Add .validate_aneg driver
+ callback
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, kernel@collabora.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261209-as21xxx-gen2-v1-0-f38c790f65bb@collabora.com>
+ <20261209-as21xxx-gen2-v1-1-f38c790f65bb@collabora.com>
+ <31618470-0721-491a-a407-81678f3935f2@lunn.ch>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <31618470-0721-491a-a407-81678f3935f2@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=broonie@kernel.org;
- h=from:subject:message-id; bh=pYKcpYEae4H1UVJJHC3B/2UhNg/OnNweBykmiQVjPWY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl3wY+VRQwelNcHjJxtszOTr5tHKbsj65Os/RnvOZ8P
- oTn4qzVHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIOm5Ghv+SC7nmLz1+Lm1n
- 8ZeaudNtVDY8XX1+C99vpgnHWf/8/ljI8D/Va+qKyPtHLYzlvZ4ph7H7V4j8V33iI/7t3487mYF
- 7J/EAAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 28 Nov 2026 20:46:41 +0530, Aryan Sinha wrote:
-> spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
+On 12/10/26 12:31 AM, Andrew Lunn wrote:
+> On Wed, Dec 09, 2026 at 06:09:02AM +0200, Cristian Ciocaltea wrote:
+>> Some PHYs cannot advertise an arbitrary combination of their supported
+>> link modes.  For example, the firmware of the Aeonsemi AS21xxx PHYs can
+>> only be told the highest speed to advertise, while every slower speed
+>> the PHY supports is implicitly advertised along with it.
+>>
+>> phy_ethtool_ksettings_set() accepts any non-empty subset of the
+>> supported link modes, so a driver has no way to report such a limitation
+>> to userspace.  .config_aneg() only runs afterwards, and failing there
+>> may put the PHY into the PHY_ERROR state.
+>>
+>> Add a .validate_aneg() callback, which phy_ethtool_ksettings_set() calls
+>> when autoneg is enabled
+> 
+> Does this PHY correctly support all forced link modes? There is only
+> one mode active, so a lot less to get wrong, but given how bad this
+> firmware is...
 
-Applied to
+Sadly, the forced modes are another unsolved mystery.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+I successfully validated 100/1000/2500/5000/10000 with autoneg on.  However,
+turning autoneg off seems to bring the link down, and it only occasionally comes
+back up, despite the peer having a matching configuration.
 
-Thanks!
+> I'm just thinking it might not be so simple to later make this method
+> callable in the forced case, if that is ever needed. So we might want
+> to think about that now.
 
-[1/1] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
-      https://git.kernel.org/broonie/spi/c/ba3188296138
+Most likely we'll end up with something like PHY_BROKEN_FORCED, but I haven't
+included a patch for that yet, as I'd like to investigate further, at least to
+rule out any potential flaws in my test setup.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+>> +	 * Return: 0 if the advertisement can be honoured, or a negative
+>> +	 * errno (e.g. -EINVAL) otherwise.
+> 
+> -EOPNOTSUPP. User space is passing a perfectly valid request, so
+> -EINVAL would be wrong. It is that this PHY cannot support it which is
+> the problem.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+Thanks for pointing this out.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+I actually implemented it as you suggested initially:
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+    $ ethtool -s eth1 advertise 0x800000000000
+    netlink error: link settings update failed
+    netlink error: Not supported
 
-Thanks,
-Mark
+Then I wondered whether users might interpret this message as 'advertise' not
+being supported at all, so I switched to:
 
+    $ ethtool -s eth1 advertise 0x800000000000
+    netlink error: link settings update failed
+    netlink error: Invalid argument
+
+which seemed to better indicate that only the argument was being rejected.
+
+Your explanation makes it clear now that -EOPNOTSUPP is the right choice here,
+so I'll fix this in the next revision.
+
+Cristian
