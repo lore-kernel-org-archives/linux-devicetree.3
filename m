@@ -1,52 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931540;
-	b=a8FTOu+pO9GOKHrEcU/W2THtguRM0ws4fl/4KyUSTb6RIioUg/2C9u9GyQjhKMK+pcZn
-	 r14oLeT1BHYBnu/Cz4FFgoVv4HoC5yFYw8zExSQU6pUxi403+yn0m6xpyD9Yq0+AGV/K6
-	 QAANWOSYe+MSemaA4BrY0pJ3zsR+ITjIZP8I9NFu4VekriWoFNYvYpiu6QKMTgnx+cn7h
-	 T/5gLNscmt4uRx8WxI1uENSvexolxWk8SbhjOoQLcIExwQrkAmFwkwAbY2vVhz+b/oUH4
-	 CxAC/aEMle0Wf67tXuoZMCBxxtOF5KuIHcQOYeBx9afcpt95XGP/Lbgy0imYxVHRpPg==
+	t=1796931542;
+	b=RAcGcJ96Ba3ZJwexcXydOC2Cu1QU760LUBiKoJPIC2x1QS3ixRr6lXRKBwvQs4HFPLFe
+	 ZEJCgHOVGccb26nS5TYrl7t47RL9JQCAE7qbWKlKYkcqUu+JlEnZz3u8ht2U7wgmPVvEG
+	 Llokyy5Rc7jzkF4Sb2qmL+Zqu0ES0uqYSZgLLUmF5Cym190Xlg7PQQAd/pqDb3x8nvuf5
+	 /pWbY31CFD9yRfqw+Jm2Jy3hCIMKPt9VSoXIs8PSmOFq0dChYA8CXvqx0kNw6LGFeUFT2
+	 brdZ2RnzJhQTb01RkuYc00D+WSfQuBcoWzojOBzV66Y8DY03VMXEBSWG6cxQdYsVRPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931540;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:From:In-Reply-To:Cc:
-	 Date:Message-Id:References:To:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
-	bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=;
-	b=RZecfl0legahVbYd5faA/bw1mY2FlL4X2NLIIt4HoDLYBqt/U5oAuwsPDURdDje6hvTQ
-	 h1C6XKcMxv9aSoroY/RmFpZ24LXuex8xiwBCo+uY7qIPMoPz6DXdEdRbbbD0j4wubxW+7
-	 5TDa19Hgo+6lMDsy7nPZfwson60rHQqCeseFD7XHZ+iYIBvtnDOzy0OMTFiqWP7r18qEU
-	 0mJfjG+nL6J0u0Vl9W0pMlCDQiH4DFwQ7gm2+PGMGYKy/ICHy/A9YMdKY/nEHM5yJDpKk
-	 37xa18uVaLv4QvEeKWp+Z00tejmmAURB0g7xAW2cpxxCrdZQu3B6MuCQ4+5PqeWfurg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931542;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=b4BV22sbDhTRIaGPKQa01ufyDl1UDJ97Qt8B0q2lXIo=;
+	b=2j7WW6nQgpqsRDMgVlVmbCCWQ9jGu0h4/UX9O1WCcP5gu/Wi9OkrXisBKVnwQJIAIf70
+	 syIuvUAKQSSyElS2JP6GpqbuP7deDqRiBETcIEhcyDwU1quFldiX/S/uva2IQ3TKdvl/c
+	 aXqkMUmvMraawfIp5/Mju+5e9FiJ+PVXry9sA9j7fKNKbsp13BtAjUtsVRLKL8IDPG9Pk
+	 ka97tfq+Ktbvfo4iYQb5Ot8lZZprExeakSG+rGptRrPPAhA965NdOHIMshuZS4tDsLsVI
+	 HhWeVmSadcv/tBzg38FRTqEc1SGM6ScaAuceLb9tEt1A2whmojNQ7M5vO2RPpO6c1pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=damex.org;
-	spf=pass smtp.mailfrom=damex.org;
-	dkim=pass header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541;
-	arc=none smtp.remote-ip=57.103.68.253
-Received: from outbound.mr.icloud.com (mr-2002g-snip4-11.eps.apple.com [57.103.68.253])
+	dmarc=pass header.from=tk154.de;
+	spf=pass smtp.mailfrom=tk154.de;
+	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b="QygfI7/q";
+	arc=none smtp.remote-ip=85.220.189.104
+Received: from smtp9.goneo.de (smtp9.goneo.de [85.220.189.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EDC606A31D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EDC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981D6606A329;
+	Thu, 10 Dec 2026 19:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981D6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tk154.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tk154.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=MjaVI541
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPS id 3425418011CB;
-	Thu, 10 Dec 2026 19:38:58 +0000 (UTC)
-X-ICL-RepId: 01a26177-4cea-774b-9c61-2dbb81ef57cb
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796931539; x=1828467539; bh=b/jMxX18tyH9JR74aGF5q/QtBDassvegRRGPRqIIBJQ=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=MjaVI5418qsx1XD4lZBOAoIWPLQvztiJKY9v0v+wlLupOSPW5N/K3rN+OK+NfynpQaKCXpDNc7YZHkw25YBGT06Gcc51YBozT5H+OGXAvx/lSvZc/JHcTMy6Ok8A32M1KdzUTMdqip/ukxqPXe/XHr62tZ0b7Q7lPXop/s5spnmZF4CovqBVR+dmTQVYJJ6FiZXTPsmdRSU2fQvcdx8hGcVvGbs1uMJERd/Mh7rz/qdL3JsOdxKIntBL46C0YMfruBDTTPqOy8AvQFJ9efMivwPukPcvD+yIMTsb4Sl/mqFeXm0UPy/4eIetJYg/CDNPuwyGEa19aHSW47tZaXksKw==
-mail-alias-created-date: 1762459955661
-Received: from smtpclient.apple (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-6 (Postfix) with ESMTPSA id 9EFCF1801BD6;
-	Thu, 10 Dec 2026 19:38:57 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=QygfI7/q
+Received: from hub2.goneo.de (hub2.goneo.de [85.220.129.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by smtp9.goneo.de (Postfix) with ESMTPS id 7D0562404A6;
+	Thu, 10 Dec 2026 20:38:52 +0100 (CET)
+Received: from hub2.goneo.de (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPS id 7E191240118;
+	Thu, 10 Dec 2026 20:38:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tk154.de; s=DKIM001;
+	t=1796931530;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=b4BV22sbDhTRIaGPKQa01ufyDl1UDJ97Qt8B0q2lXIo=;
+	b=QygfI7/qH/+fn5ietKi2fVevwaRpZ1C/+hRFVdOZOMd5rK93YUUr4b0u2k2s76SKtWsv2K
+	DxLqbtt6vCvGB7zdfXPX+LkD4Cupo//Frz0DtVAKP1UX9nXb2IBT4TCbz32euA5ovsTE+5
+	VeyfGNFiCaKGOzIlJ4o9PKaj2oibefluSvjo/4Vww27YMG3SoV2ex87aqmrtth0uvggoWt
+	6CD9D85FtpS+RIpD6XBPvizX5RXR9fF23fnV9TTVNsBoKlQw7eeNGAQ1+9JBQKDtb5kDgh
+	B6Tcgwlj9KwbOxHmVVzKwZ8utVuyDKf7NsL+5CMvUaHNuoQ6szyqi7YRVa0T7w==
+Received: from CASE (unknown [195.37.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hub2.goneo.de (Postfix) with ESMTPSA id 319B5240090;
+	Thu, 10 Dec 2026 20:38:49 +0100 (CET)
+From: Til Kaiser <mail@tk154.de>
+To: netdev@vger.kernel.org
+Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Lei Wei <quic_leiwei@quicinc.com>,
+	Suruchi Agarwal <quic_suruchia@quicinc.com>,
+	Pavithra R <quic_pavir@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v3 0/8] net: ethernet: qualcomm: ppe: Add IPQ5332 support
+Date: Thu, 10 Dec 2026 20:38:15 +0100
+Message-ID: <20261210193823.1419650-1-mail@tk154.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,158 +96,66 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
-From: Roman Kuzmitskii <roman@damex.org>
-In-Reply-To: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
-Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, maxime.chevallier@bootlin.com,
- thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org
-Date: Fri, 11 Dec 2026 02:38:44 +0700
-Message-Id: <89BDB1B7-5D9D-4948-9B09-E6EEC7370A35@damex.org>
-References: <c13bed0e-4684-4401-a292-f710de933804@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfXxfp9glCRfy8b
- Ar7iVUm5LFCQCpaosEZwZCo8wMsLRMIjr7Eqkju8vEapnUhKMt4Zrrzbbr5g1VAnXCtUmX2HHaj
- JgOZr43QR7Q1B5Z8ah7/exmkeAigM+4=
-X-Authority-Info-Out: v=2.4 cv=R6KWitRX c=1 sm=1 tr=0 ts=6b1affd2
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22
- a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=8cOWpgTQq1IKlTZRfOkA:9 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-ORIG-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3OCBTYWx0ZWRfX++vVJegHgM69
- ZV+PN1QaANmyq7h7/6FbGLI/N+VjChg9g7ecpzn0QWOWvO3HRpiphywAuFlgLyGtv/dtVoL+RvZ
- 4xSPgAqYXchUWOUgjp6s/dQh1tGLIizsLX35BRkvrix4IlXAA+XXh1C+1MI2T39PnxCpChn4rNw
- yYbfB1GAmsB7YdfWEyRX9iPaDLx9Tet+eulfvvWNgekP/o7x/pHUtbzvpDNJykBp8IKFShzDaYy
- eu3dcjyodBXqyNUXwR9puPigjMVAnp/neDahismQriFgcMhASpDp9vs/7ZwH7AaWUbQXHJQ49XD
- T1/9g+SozU68+1Vwdc+IKKRh1lxeF+31WxvogABoWmc06BcCBUpM2+uyP3Ysng=
-X-Proofpoint-GUID: kOYJaNqFKYXohAd-z0Gsg5a_5yTh0nkl
-X-JNJ: AAAAAAABPrpwL6lRX4BURUBf//8YNORP4qmCW1TKymQv+q6mZyvsfoxrhFrXPTQGy+kuBt
- WsPPWucMr3zLetfw6LbraGVvfK7V+W5f/x5+5rTOCRRIgHrCFQLt6Ck5i+i5P9wXeqKdCB
- 7trShomSt7bAkx+JIIF3/0uFaCVsjSSh4Xx7+HG9kPxqzlY/+rFBcSi1qA0q7B7DGGyIr5
- THyO90Q/GDa6x/cB+OuRKyV89NkioZ+0SvU0A0/A0zSIKRR8rZ2D0LWTzrfgAe7hkLpJHJ
- f8OmZQLDthkqeKjAqfyn5iI8IernuPSqYcVHcKIC5SmAtTUeO2dv656KfrHfYWWDhLWHWo
- puH+1MgCTtDo3evmyC8YlTAjVKTOV2ei2gsdwe5E93CdcJJEjYFrQL27Cb/LM1ExvlG1gI
- eCXjOls02zOgdqs3xo9c43qCb7OYvVOErfMG/ny83E5Y6BzCNuD4jQCHCNavVbW+wtnIqA
- hy1nCO8ECETHmjtKoBmu63c4AwBhbZMgHfQN5I4fpvyU/X9qDG431CGFCQZO+XwppV74I8
- zrA0BfIxVK+MM5qLVYLHm/7s+KKt3JldS1+fmZJDKMWeG/GCuyPetboArhAkA27vl9QykD
- rDWLsa1b2zXvqf3htjkbYprM4CADYcoFmf1YSPMzPun8o2zOnMpHwlgJYCSoePRbj+G2Dm
- pAy6tzO7berFiQpSE/R7qjEALLA2fJqOV205fmolwWSjb1BKEN+1/RD3fLCPYyr/pbipf5
- MbuYLck8QwM7Kb8A5wWY23TM8g8INDKZ5GkOqbHN3AomhbeHlXUvk2svuxOcCEvj+6X8bq
- H0j2D+gU3fzIPUnLhzrqotRM/O2SNgu9DuqCMnkwrz5HTF/UXPNUhVKggYb+bHeRFF01E/
- tZhIT/Ge8oGAH3DFne8q5/qjmj4RL3bcEnnkcdVo8o76e4gA6aubNzuLxVMNfTzkrvYWwJ
- 0UsIg59OjsCtsIT4Kved9NmqChcteOATeMbqPTEzhsHBOlOUAXDr69cyzrr1NvGMFhVfAc
- fs/i7kjal4nWnXvB25kE4l4/m1X38ZTtkhPHcDk27dITehQn73VSLxAwqDWqg6Zr8qA5lK
- 9QHB6yjlz77kdE3t0cfIS3rAadNuYHLGGQsjyDHwu6YU4u+29iJlrgYCDjIXc9ird6A32b
- AdWq7aw8t4PaONX5taklmLK6WSaML1skm31bl2JLsRXTOYoAOrVLfihmiPafDun3GOSgyy
- peD26WdkxA9McKOoI61E+uvKkFJ3Bh0SH/2duA79OZ4nlqEh01XJBj9gTRNQxd5c5W0pIj
- jzXnqiBVK/aDCL4fI6qFutz7XriKYYU0GHVnQ+qzQxjmo12huTidbjS/r/vuPEpSvdPKSI
- k/BKm2I652P5cC4KpN3Zmg+LIF8Co0wzw8gba1qPXUbsxvAmwlgVHq2RXeKsaBT3OCUzs+
- XuYQpA+hmnk2KYaZGHTER0/1gDpfjnpt6rgl+wtgce2u5vgxnCvBxqmcoENVjBWwtslrH6
- w0iinBlBigFYtYZ2LDmzrg==
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-UID: d50392
+X-Rspamd-UID: 98be37
 
-Lets ignore passive poe
+IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
+panel ports, a 200 MHz PPE clock and different interconnect, buffer
+and scheduler settings. This series adds support for it using the
+per-SoC configuration introduced for IPQ5424.
 
-Many devices easily handle +/-20% ir similar spikes. I have devices that han=
-dle between 40v and 57v easily.
+The binding describes the four interconnect paths, the GCC IM sleep
+clock in addition to the four NSSCC PPE clocks, and the 49 EDMA
+interrupts. IPQ5332 uses the existing EDMA sys and apb resets. The
+driver changes add the platform configuration, buffer and queue
+management settings, scheduler resources and arbitration tables, and
+limit debugfs counter access to the implemented entries.
 
-Those are rate for 48v on box. 802.3af seem to want 44-57v
+The IPQ5332 NSSCC driver and provider node were posted separately [1].
+They are needed at runtime for the PPE clocks, resets and the ppe and
+ppe_cfg interconnect paths.
 
-> On Dec 11, 2026, at 00:12, Kory Maincent <kory.maincent@bootlin.com> wrote=
-:
-> =EF=BB=BF
->=20
->> On 12/10/26 18:03, Roman Kuzmitskii wrote:
->> Hi,
->> Many devices can function at 44v or lower
->> There are also 24v devices
->=20
-> Are you talking about passive PoE devices?
-> On these devices there are no standard at all and no negotiation.
-> Theses devices are not supported with the current PSE framework.
-> Or are you talking about active PD devices with hardware design out of the=
- standard?
-> If they are out of the standard how can the PSE controller detect them?
->=20
->>>> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wr=
-ote:
->>> =EF=BB=BF
->>>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
->>>> Thank you for your contribution! Sashiko AI review found more severe
->>>> issue(s) in other patches of this series. This mail is only an FYI, in c=
-ase
->>>> you want to address the nit picks below when you respin.
->>>> Low priority / nit picks for your consideration:
->>>> - [Low] The commit message names helpers that are not in the patch.
->>>> - [Low] Baseline decision: false positive, resolved later in the series=
-.
->>>> Pre-existing issues:
->>>> - [Medium] Baseline decision: false (pre-existing, speculative, not
->>>>   introduced by this patch).
->>>> --
->>>> net: pse-pd: Add helpers to convert between mW and uA
->>>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
->>>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
->>>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
->>>> pse_ethtool_set_pw_limit() now use these helpers.
->>>>> The conversion between power in mW and current in uA for a given
->>>>> voltage in uV is done several times in the PSE core and drivers.
->>>> [Severity: Low]
->>>> This isn't a bug, but this patch only converts pse_core.c.
->>>> The driver sites in si3474_pi_get_actual_pw() and
->>>> tps23881_pi_get_actual_pw() are converted by later patches in this
->>>> series:
->>>>   net: pse-pd: si3474: Use new mW/uA conversion helpers
->>>>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
->>>> By the end of the series no open-coded conversion is left in
->>>> drivers/net/pse-pd/. Would it help to say in the commit message that th=
-e
->>>> drivers are converted in follow-up patches?
->>>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
->>>>> conversion code.
->>>> [Severity: Low]
->>>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
->>>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message see=
-ms
->>>> to still use the names from before the v2 "Rename helpers" change. Coul=
-d
->>>> it be updated to match?
->>> Yes will fix it.
->>>>> -    tmp_64 =3D pw_limit;
->>>>> -    tmp_64 *=3D 1000000000ull;
->>>>> -    /* uA =3D mW * 1000000000 / uV */
->>>>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
->>>>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
->>>> [Severity: Medium]
->>>> This is a pre-existing issue, and this patch didn't introduce it. Can t=
-he
->>>> result of pse_mW_to_uA() overflow the int uA here?
->>>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
->>>> rejected above are 0 and negative values. If the voltage is non-zero bu=
-t
->>>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
->>>> and the truncated value can be negative.
->>>> For example, tps23881_pi_get_voltage() reports voltage in steps of
->>>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
->>>> range.
->>> The voltage can't be lower than 44V according to the standard. If it's l=
-ower than that it shouldn't be able to function properly.
->>> I will add a check on the voltage read by the pi_get_voltage ops in the c=
-ore to prevent such overflow case. I thinks this a theoretical bug.
->>> Regards,
->>> --
->>> K=C3=B6ry Maincent, Bootlin
->>> Embedded Linux and kernel engineering
->>> https://bootlin.com
->=20
-> --
-> K=C3=B6ry Maincent, Bootlin
-> Embedded Linux and kernel engineering
-> https://bootlin.com
+This was tested on a Ubiquiti UniFi 7 Pro XGS using the OpenWrt EDMA
+driver, which is not upstream. That board only wires up PPE port 1,
+so the test did not cover port 2.
+
+Changes since v2:
+- Rebase on net-next with IPQ5424 PPE support. Drop the standalone
+  per-SoC refactor and reuse the existing named EDMA resets and the
+  multicast queue table fix (7baaa2bed6fd).
+- Restrict front panel port IDs to 1 and 2 for both DT naming forms.
+- Split the documentation, platform data, BM, QM, scheduler resources
+  and scheduler arbitration into separate patches.
+- Exclude the unavailable GMAC/XGMAC register ranges and add the
+  IPQ5332 debugfs counter limits.
+
+Previous posting (v2):
+https://lore.kernel.org/netdev/20261016152449.934312-1-mail@tk154.de/
+
+[1] https://lore.kernel.org/r/20240829082830.56959-1-quic_varada@quicinc.com
+
+Thanks,
+Til
+
+Til Kaiser (8):
+  dt-bindings: net: qcom,ipq9574-ppe: Add IPQ5332 support
+  docs: networking: Document IPQ5332 as a supported SoC
+  net: ethernet: qualcomm: ppe: Add platform support for IPQ5332
+  net: ethernet: qualcomm: ppe: Add IPQ5332 BM buffer configuration
+  net: ethernet: qualcomm: ppe: Add IPQ5332 QM configuration
+  net: ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource
+    configuration
+  net: ethernet: qualcomm: ppe: Add IPQ5332 scheduler configuration
+  net: ethernet: qualcomm: ppe: Add IPQ5332 counter debugfs support
+
+ .../bindings/net/qcom,ipq9574-ppe.yaml        |  91 ++++++++-
+ .../ethernet/qualcomm/ppe/ppe.rst             |  12 +-
+ drivers/net/ethernet/qualcomm/ppe/ppe.c       |  72 ++++++-
+ drivers/net/ethernet/qualcomm/ppe/ppe.h       |   2 +
+ .../net/ethernet/qualcomm/ppe/ppe_config.c    | 177 ++++++++++++++++++
+ drivers/net/ethernet/qualcomm/ppe/ppe_regs.h  |  46 +++--
+ 6 files changed, 375 insertions(+), 25 deletions(-)
+
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
