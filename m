@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904742;
-	b=cSJ3aTOExbKEbVIwBlWuRgMPvMhv3dvPv46B5iNIO8DNW0z9nu1mbfWBWAi2D4+MuO4n
-	 owq202kzOw/FhP0mL4xSH01sIZpu6q3hRK9vYdIfIy0NpgU/dAnQptTLSPOXx+T4y9aZ7
-	 V3qgvxJDltRazQiZMMuVW5njALPisYeFsLKXr2O9eUq/I9ooDumXRZudxZpcLJAsno3GQ
-	 Xqo3Z4lMh6AhvQCnexJVmE9fnppJ9JPjL0IB5bpFc/yRgEeyIBOTBr1PiXUmwXhmpP7ZL
-	 iB57av9tf1lb5gtV2Icl4tQMHMzqjhW97+tTMYtnnHFY9OOf9atPmF5Y5JIZRFWnY3Q==
+	t=1796904776;
+	b=LUXDnUZmiNZizFJnpdd20dE/f/LJ6d7yUihK+JJJMg73o0+qwN+EgKqLsVMHeJD79S9A
+	 n7eTmVLHZ9CHUAQxz89ZmtSaSzk5HMUZI0FvCrKKQn/pZr68h/UwiZnaLMOSdZ3xLEIWX
+	 gNP03Qnk52Q4bc6OBfhPJDNQ26E/bzFu89Q/9KD1TooYWUdR4b6wuvF1Kig0ZQJbDwkRV
+	 7AjgNJowfAdXdymUFydDylqbhz3ZtWWYXu8KC5eonmqcutLCnFuQbHT2YbTCoB7fGAvxw
+	 JeEyJoqLW5W7N3N3jVhCMrhTxy6suudHow0TU1Z8SuaHuW83JZSaHkqbU7zA8a9drOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-	b=hdEIEWNDhwNc21EKKPfrdTFbscvkxiYoBqacGPcjTDFEDdFkbsUiOuR5wgCMftFncil8
-	 DOhYaLrEsHZqxhcwv3ZZRIkrDJf1TJy87PHVbSNY0izb9fbKN7bw79gBsex+H36M4KxdV
-	 mGv9EKO7DPsZFdvvEfhW06oTisBrh4fpKfyWzfNUxBXK+vSAXvAwxBPvX7sWUEq+dEWii
-	 yHuq5S8fX2gg+c0iOgGeB1+1NNIuN/p564eVsS/Rw3hm/O4BKJa/Av6Dstdsq55LmiDXo
-	 SXjKkXq+oRTsEnJrL+8goKSjI6E+eNHtVasYVhSIFloXd224MIFMr6zkZr1NKRop+QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904776;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=To+w/wcEBuAugKso65WU7i9h3ESc14pMpnI6TE+1f/Y=;
+	b=iu6pzqEf6uHLSe955kjV6KEoT/bGjfGW1mSD4En7G6TRaMjW3IkptIN0C6ako1jL8zx7
+	 y9N0CcjbYY9yF323TlEtpggceVNPBz2AcJh3IR07qrNmYsQyDjCI0hVWxQKBU95vhEakH
+	 kJKhoaBKFXKDVCvvNUgj9+Msvl59nOvjmCnhB+yXNY2k8vsiQZ/6ntGTSsuC6o9Qxuy7F
+	 nEqqBLG+PCMxMvl154/PcM4aLRCUiAoW39q3WMVOdiWUvKhYmz3wrV+evXb0du0FFNMDN
+	 5m+FMHGhbyECpWAuoQ22eH2J+MBLAkrO5FIWkplcKnjFuffDX7xfW9d8CxrchbHDV9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CoQ2RHx4;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrIlbH4G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22475606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22475606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C21A4606A327;
+	Thu, 10 Dec 2026 12:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CoQ2RHx4
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1897021easo310755a12.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:12:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796904741; x=1797509541; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=CoQ2RHx4V1+ndEs7uMvolLzBufFXiU08vhAisYc9JutB0FdwNOjRnguXVHLgUvlIHO
-         L+zgBieI1W78q7LwaVkfDjC7loE7XDKSdraM9iWeKJQ9IUv7qu5kX+Ben3YXoJ+EpsZM
-         euY8W+Di/BxllaBuLljiXBsIIh79Gwdd3SmoS0E7LIPpU0NqClFt/yPlkb8Bdfp0lZXq
-         Qhbg5+w62jg6JIYE2ncZoFbg/5tR68o/eGx5lUBkQmuC+5tFSA2//Ov1wqC2OW6uC6AV
-         gQxmrfDgAnt61ukI+Q1lF09UAPk3GEjc5JbrM/nzKGCB85jpqiLaZaG6uIPyoiR2pQeO
-         ym2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796904741; x=1797509541;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QIaK2LpCLdK4CqekQ74SQ8a6RE8Ce2iPKEggR1edg1A=;
-        b=qmC4qSy/yEmTBRZAGzM0w5A6//zXnU0RskzTVSc76zvn/8J09wLiPpyRjx+VLgyaYx
-         HCCaaNuaZl0Yqs8OmFw6puB9J7fG3SqG5JpjWN9z61cAJ1wvk7QvmVuyezobZwxVkO2n
-         USukZdUZMCyAaWFiEVOmTvBkh6DMR1gSzNLq7cEJUNjJmpplKt6W0oj+ZVegCBVUhHio
-         Le1r8wQ15y7TckttXruWa73aErmSkR9P/mMYp5jP5FyzOatfM19+gGWlSDZCXs1uIrBu
-         VEXKLMGVvQNoE9kLpHDXv2zH2hqEHqffMcV9ErRodc+nwUBl71GmhUjU/kI6s7JHU3wL
-         P07Q==
-X-Forwarded-Encrypted: i=1; AL+hErHNWqftKb9qqhsQxQsk96fIPPahP5Zg93w2q1GadAZexXirtPJQLyZQtkOt0PM4xDFmUTpDr1dkJnZT@vger.kernel.org
-X-Gm-Message-State: APuU4Z8r9OhqFU9ECK0Uk3eAtpDIqefww1rb8/n2Y7HIvhbAvsSeGNaJ
-	qBDZabjvcUi4rHTYGfGJEgoMC/jz8GkCuYT03YlZuoaRsSS2HQxKUvoNNHp8pA==
-X-Gm-Gg: AZFdTZcV+nlYiJ5Y3FaEtexZmZ9rh1Yb9LItylTrzpwMlP6mgvf9yS+A8xqZX7Ed+Z9
-	2Vo9zxs/AMbKKdD/aeiR0YTUAmUpP4oRgUdpWiTZLigcNjIUraPU0lllswsnPfCLt3Mhn0TPokC
-	CkhXf63oLG8os7xu7o++d6go6KTFxTecTd9ATXEWjChAu8Wlje6dN+96Xx7zUIdXVV75iw95laj
-	qj1jOFO+bafsiOmwQGJxBBPJf3OjchERP1QRKNls8RXUXDZzmoZ+CbW5YGwpGMRug+EtFxuiC6Z
-	qgRNfucsZOx42YMt8anhmEesazYJ6Oknd+H64hmTXr0xfa9pVGbeMvwm6AisFEGKRpSBTj8JbOP
-	Bubo5AIucDdBxu5/1VwAH4dJR5LWdQRgjASc+zY68hdhTQtbcmwIkIN8vEQfI3M29AM5v5EbFBR
-	+aGonxUYyuKILq8Ruos8GNHOOJR0Bpew78+9ceRZAIsyisIB2X60WPnzCIHDEXa8S2vdxYMxRj6
-	L9+5YuDzrKmdhqn8uAHigNMBRGGSUQQzvvfkjTqQ32lNZ2D+BLZMFX42zhkFzDqLw9Um1JIjxJv
-	USWrYJPp44soy5yD0rnyKTDrFuCr316gVH2WNjgCYKNIiDT+z1W2oCkhWElzQHDBkrz+gqKeJDR
-	HJuarww==
-X-Received: by 2002:a05:6a20:e20f:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-41c5b0ed859mr6145503637.36.1796904741406;
-        Thu, 10 Dec 2026 04:12:21 -0800 (PST)
-Received: from [172.19.1.42] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174734da3sm3457770a12.19.2026.12.10.04.12.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 04:12:20 -0800 (PST)
-Message-ID: <ba88e05c-32d7-486c-a354-f53f5cc99f77@gmail.com>
-Date: Thu, 10 Dec 2026 20:12:16 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrIlbH4G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CCC81F00A14;
+	Thu, 10 Dec 2026 12:12:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796904776;
+	bh=To+w/wcEBuAugKso65WU7i9h3ESc14pMpnI6TE+1f/Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JrIlbH4GqQt6Fdzxm091WcC/QPUpupqLwtorNhNjaXVqMx9b6utRinylFu/dTYExl
+	 178507r6OBteSbyLLFzrKgLeR7ZqIYhbVryMUbBh0YZHXsqy73SJZdA4vvAnRgsizO
+	 b80B6mTWPjF7uD+xxpLd5wykAz+bXevQKRbHHD86kdNftOR6Gy6xRmDhjjrhxdSLx/
+	 rQfnKKRHkjBTXYSpAYcyOeltImMZtop2I0FMu26hvUA48SLBFO7WBPIfmuuLPDNTxJ
+	 dRvKtGEfArFh9FVJWlr9E0yqlZmkym0gx/aY8VBc6yxp/+9DvHwdUrcPosT9akS6/r
+	 QXQlKZ5AZTWHw==
+Message-ID: <sashiko-outbox-260999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/7] dt-bindings: interrupt-controller: Add NXP
+ S32N79 MRU MSI controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-2-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+ <20261210-b4-s32n79-mru-msi-v2-2-1a6a67d990c8@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,48 +61,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] iio: adc: Add Nuvoton MA35D1 EADC driver
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- chernyakin.victor.j@outlook.com, cwweng@nuvoton.com
-References: <20261117082832.1551574-1-cwweng.linux@gmail.com>
- <20261117082832.1551574-4-cwweng.linux@gmail.com>
- <20261122030647.70b41b61@jic23-hlaptop>
- <c88fd429-025a-406d-ad80-ec464db7d1cd@gmail.com>
- <20261129001728.41b338e1@jic23-hlaptop>
-Content-Language: en-US
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-In-Reply-To: <20261129001728.41b338e1@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 12:12:55 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: nxp,s32n79-mru-msi: synthetic container groups
+  disjoint MRUs
+- [Low] dt-bindings: nxp,s32n79-mru-msi: example lists interrupts before
+  clocks
+--
 
+commit cc8f0bd749ba4a4690b4206c89401156a8bcbf76
+Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Jonathan Cameron 於 2026/11/29 上午 08:17 寫道:
->> Would it make sense to initialize pf->irq to 0 in iio_alloc_pollfunc()
->> and clear it on the attach error paths?
-> 
-> Perfect. I'd written exactly that above before reading down to here.
-> 
-> Thanks,
-> 
-> Jonathan
-> 
+dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
 
-Hi Jonathan,
+This patch adds a Device Tree binding schema for grouping NXP S32N79
+Message Receive Unit (MRU) instances under a parent MSI controller node
+to handle MSI and MSI-X writes from integrated NETC endpoints.
 
-I've sent a separate patch to initialize pf->irq to zero in
-iio_alloc_pollfunc() [1].
+> diff --git a/Documentation/devicetree/bindings/interrupt-controller/nxp,s=
+32n79-mru-msi.yaml b/Documentation/devicetree/bindings/interrupt-controller=
+/nxp,s32n79-mru-msi.yaml
+> new file mode 100644
+> index 0000000000000..59b71d1f7a939
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-m=
+ru-msi.yaml
+> @@ -0,0 +1,103 @@
 
-I'll leave the attach error path for a separate fix and keep the
-iio_buffer_enabled() checks in the EADC driver for now.
+[ ... ]
 
-Thanks,
-Chi-Wen
+> +properties:
+> +  compatible:
+> +    const: nxp,s32n79-mru-msi
+> +
+> +  ranges: true
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +  msi-controller: true
+> +
+> +  "#msi-cells":
+> +    const: 0
+> +
+> +patternProperties:
+> +  "^mailbox@[0-9a-f]+$":
+> +    type: object
+> +    description:
+> +      An MRU instance used as an MSI frame. The first mailbox of each
+> +      channel is an MSI vector.
+> +    $ref: /schemas/mailbox/nxp,s32n79-mru.yaml#
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      "#mbox-cells": false
 
-[1] 
-<https://lore.kernel.org/linux-iio/20261210114936.2437932-1-cwweng.linux@gmail.com/>
+[Severity: Medium]
+Does nxp,s32n79-mru-msi model a real hardware bus, or is it a synthetic
+container built around Linux's single MSI parent domain handling?
+
+The wrapper has no registers, clocks, or interrupts of its own, and
+msi-parent in Documentation/devicetree/bindings/interrupt-controller/msi.txt
+already allows listing multiple independent MSI controllers (only Linux's
+of_check_msi_parent() is currently limited to index 0).
+
+Grouping disjoint MRUs forces a 17 MiB ranges window (0x40a40000 to
+0x41b40000) across separate clock domains and unrelated peripherals,
+overlapping the mailbox-mode MRU at 0x40b00000 in nxp,s32n79-mru.yaml
+whose #mbox-cells property is forbidden here.
+
+Switching an MRU between mailbox and MSI roles also requires moving it
+across parent buses and rewriting reg.  Keeping each MRU on its real bus
+(as a per-instance MSI controller like fsl,mu-msi.yaml or via
+phandle/mboxes) avoids encoding OS limitations into the DT ABI.
+
+[ ... ]
+
+> +        mailbox@0 {
+> +            compatible =3D "nxp,s32n79-mru";
+> +            reg =3D <0x0 0x40000>;
+> +            interrupts =3D <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>;
+> +            clocks =3D <&clks 0x10a>;
+> +            clock-names =3D "ipg";
+> +        };
+> +
+> +        mailbox@40000 {
+> +            compatible =3D "nxp,s32n79-mru";
+> +            reg =3D <0x40000 0x40000>;
+> +            interrupts =3D <GIC_SPI 706 IRQ_TYPE_LEVEL_HIGH>;
+> +            clocks =3D <&clks 0x10a>;
+> +            clock-names =3D "ipg";
+> +        };
+> +
+> +        mailbox@1000000 {
+> +            compatible =3D "nxp,s32n79-mru";
+> +            reg =3D <0x1000000 0x40000>;
+> +            interrupts =3D <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>;
+> +            clocks =3D <&clks 0x12e>;
+> +            clock-names =3D "ipg";
+> +        };
+
+[Severity: Low]
+In the example child nodes (mailbox@0, mailbox@40000, and mailbox@1000000),
+clocks and clock-names should be listed before interrupts to follow the
+canonical property order in dts-coding-style.rst.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-s32n79-=
+mru-msi-v2-0-1a6a67d990c8@oss.nxp.com?part=3D2
