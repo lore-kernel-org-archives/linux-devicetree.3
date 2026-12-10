@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916050;
-	b=BCJIB4NYoFWqopc/w1KaRTzGfi4eRsBHiSdiIsk/dVL0rAhYB09l8Ncyo+Fxh+bR1cqj
-	 J7mlqCr41YkcedXjFEj9bdA2xkgICO8oa1pFKkJOmW3DriewwYD1ULSyWT3kQwKZMiFO7
-	 dr6fx3DoKQ0086YKVHNs/WfghpebyuQZtHd9ziFtE471fERcT8mXS2OC8FpiEJyj84ngO
-	 03u/D/JgPFIWRzNV3g+yj4S7qCuwf3robkYtY5SIlptc04pKQVu4KusZDiiHlrQeBRWjf
-	 S2wh6SAQW2adKObFj8J4Bk/cMMAxczVGm41hQUEIR5bo+cCiqOp9H3mY3rFhOZRtKfg==
+	t=1796916116;
+	b=JBRBVsvXmCJAT7WnrGQBW9s6CXZsYvfcQvUaFkmBW4oaOlnkJrYAI2yMhG4DTiONXAoK
+	 FWsfMTdrLjW+TYW5zqvKNJWJEJJvjZ0l5kbN8Ox5QsKC3sQY92pSysEMoEcYDS4bXCd/a
+	 dMN6BNAsrXLnwYZB298j2EH7NtupRdryWzGF2oxGU0+jfFYCUCA9+orB+gU5O7VV+TcYP
+	 DpEYBymsY/rZA2X0IoB7rWGqXnZwqL4ucqR9Omyc6hK4bV/iRlt0oJ8nhKG+YUmNz3EyG
+	 oXEgRn+bjgGmXYOSVvog6OqpnoPXFakJYwWbfDF+PhnpX1b27NU8/uhUIOelFvs5SwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916050;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MU/wTRVcWi5dvuiFk62JErXoyaDG/TmOiuYPI45KLPs=;
-	b=PUSHHFeCVMJbpB84R1ex06dcQTb6lMtdfppFwxxKvWbEbsnkM1OAv1x6W9pygLaNMzBi
-	 0fgEMszhHu8TrltE2C+yweCOeLgtXjZaQeohO81acFXg2m/gPN2X+5df7nB+UpGqoYQir
-	 bloyhTkn13rjNcmBfAJKq566+IyPOAv6XhRLDJcKgV9yPVmJZZcDeCX/ddekssky46Y0v
-	 hMANwodW41VbLW13F4J55Mtpd5wV4ddR0PLuoehgP0CUY8DDHlI7Tb61FjVWFumKoHabu
-	 P1QEZhBIitqgGtOE2Z0qa5cFQ8tUJHT2xwtqFen3D5IlMYpIWpPjZkp2maWrHh5O0ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=N5rfJh7PBeEgTdhd/XrOW/gPAQ8zwWWIi+sEAPUv9mw=;
+	b=r4pXW2bRvi0rCWehVNXqyCospbgS9i6yqm6p0+aMv+aUZofDqXlVNjWGO2MISfINYoea
+	 7J7+cbQmpk6rw/dr2t3JI2bkwLfd094NN67PI6RpwbDMzuZeaBe9eVZNR6x23EEDZF660
+	 YjhA31H/yrI4WQ8jb2bjTS9QnhvnSN3x6PH88VmFh+pWuiIBhDim8Znq1jBhnJirZ/4s3
+	 0jKReBo1oMXFC/susoFJBbQbS2KtUdUDPYcImTBbkJnvdaMgwL71wtS2L0PD2palzlTJ+
+	 jxDIpt5n4D3k3Qu0BT4XeyrrNuwmo2Xt+T0Zk8LXkdHrmaAWkozgGcoX1tIAgfI1FPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLgzALSZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Zc/Gsbzx";
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9102A606A31A;
-	Thu, 10 Dec 2026 15:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99611606A31A;
+	Thu, 10 Dec 2026 15:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99611606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLgzALSZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD671F00936;
-	Thu, 10 Dec 2026 15:20:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916050;
-	bh=MU/wTRVcWi5dvuiFk62JErXoyaDG/TmOiuYPI45KLPs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DLgzALSZ4fDNhjRV+Bxcf6TDqp82nGKmn3zTEfSwq1BWtkxqAoUHJmBR9YFBeq0xk
-	 zRSuxYihQbDW1G47HoGrH2AtLuZHtUdQKZNv25XzDbhQIrIZDf/iCDSRkHKktgwoV9
-	 YoXQ4l4TDLy73bspOrJwZwPlCkxDv4P57DVs4FejYgMBn84H/XGMvn8LWp2uOZaTGN
-	 pB2tvOsPfLp6XHh+g1CM38hNpKWMhvhGYsJ89/88rYqqpxXM+0zywBuqFlG91LLzUD
-	 I2upT5/TqeCprrx7jn3G8cK/Qo7nOKg0A3XVe2NDl1kT/qTsUg2y87S9CpJkzNXUqd
-	 4LMWD8+RrBE1w==
-Message-ID: <sashiko-outbox-261429@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/14] ASoC: qcom: sc8280xp: cleanup the WCD headset
- jack on lpass-cpu links exit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-topic-sm8650-lpass-cpu-fixes-v1-3-b90ed214e5f3@linaro.org>
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-3-b90ed214e5f3@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zc/Gsbzx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796916116; x=1828452116;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=N5rfJh7PBeEgTdhd/XrOW/gPAQ8zwWWIi+sEAPUv9mw=;
+  b=Zc/GsbzxGd7CdPnk/zhmPW/wCBLGhlc+08N7VRUo1Asr4ANnHLV1inGl
+   rmwXm8iFNORT8ktBIiuRckjTIFcYp9SISy3XqQIcxqjuo1PwlRzFqea7+
+   u0MO4ePRgYhgCbgpeQEaVTyegYQtwwdhXAyX9psxHDd35fLGSSeNkpGXY
+   oGGkBOWSunbshbVx7HujslOwHr8a8jiSXR671J5MAOfvaY4gZkTxawUlO
+   For6/cq1TGjGq+inphEsTdOxssKKubOYeBbcKKZjJxHxPAy/E9M/pW5jj
+   WHy25n6QcXmy+wbX/Ww82xOh5tM3kzxSN9CtQdk4gmG89d8MKBXfrHxua
+   Q==;
+X-CSE-ConnectionGUID: iNKSTliYRm6ZP5Q1t1VsTw==
+X-CSE-MsgGUID: yN6sZ/6VRK+y5a1dPUiHsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5766331"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5766331"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:21:48 -0800
+X-CSE-ConnectionGUID: wV7x7A0NQ8W53DLq6DWtqQ==
+X-CSE-MsgGUID: JecWtXQuS3e8dCKiCVvXTQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15732585"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:21:44 -0800
+Date: Thu, 10 Dec 2026 17:21:42 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Message-ID: <axrDhpzOCwn7SSZg@ashevche-desk.local>
+References: <20261209165318.3819642-1-ynezz@true.cz>
+ <20261210082543.654036-1-ynezz@true.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,57 +86,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:20:49 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210082543.654036-1-ynezz@true.cz>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: qcom: undefined qcom_snd_is_wcd_jack_link() breaks build
---
+On Thu, Dec 10, 2026 at 09:25:41AM +0100, Petr Štetiar wrote:
+> 
+> This series adds Device Tree bindings and an IIO driver for the TDK
+> InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
+> 
+> The driver exposes direct single-shot pressure and temperature reads
+> (raw, scale, and offset) using forced Mode 4 conversions.
+> 
+> Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+> jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+> a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+> Device Tree). The Rev A OTP boot path was exercised via out-of-tree
+> KUnit tests rather than Rev A silicon.
 
-commit 00271626a41bb0660d1d9211151362a476464d15
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Why a brand new driver?
 
-ASoC: qcom: sc8280xp: cleanup the WCD headset jack on lpass-cpu links exit
+-- 
+With Best Regards,
+Andy Shevchenko
 
-This commit adds an exit callback for the lpass-cpu links in the sc8280xp
-machine driver to detach the WCD headset jack and reset jack_setup via
-qcom_snd_wcd_jack_cleanup().
 
-> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-> index e6c95ff3e829c..ac3a807562c7b 100644
-> --- a/sound/soc/qcom/sc8280xp.c
-> +++ b/sound/soc/qcom/sc8280xp.c
-> @@ -638,6 +638,14 @@ static int sc8280xp_lpass_snd_hw_params(struct snd_p=
-cm_substream *substream,
->  	return 0;
->  }
-> =20
-> +static void sc8280xp_lpass_snd_exit(struct snd_soc_pcm_runtime *rtd)
-> +{
-> +	struct sc8280xp_snd_data *data =3D snd_soc_card_get_drvdata(rtd->card);
-> +
-> +	if (data->priv->wcd_jack)
-> +		qcom_snd_wcd_jack_cleanup(rtd, &data->jack_setup);
-> +}
-
-[Severity: High]
-Does qcom_snd_wcd_jack_cleanup() fail to compile because
-qcom_snd_is_wcd_jack_link() is undefined?
-
-qcom_snd_wcd_jack_cleanup(), added in commit "ASoC: qcom: sc8280xp:
-cleanup the WCD headset jack on exit", calls qcom_snd_is_wcd_jack_link():
-
-sound/soc/qcom/common.c:qcom_snd_wcd_jack_cleanup() {
-	if (qcom_snd_is_wcd_jack_link(rtd))
-		qcom_snd_headset_jack_cleanup(rtd);
-
-	*jack_setup =3D false;
-}
-
-qcom_snd_is_wcd_jack_link() is neither declared nor defined anywhere in
-the tree, so building sound/soc/qcom/common.c fails for any config with
-CONFIG_SND_SOC_QCOM_COMMON enabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-topic-sm86=
-50-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org?part=3D3
