@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914703;
-	b=Qp29DRJywS1hmNIDPWewFcyMqq9g01ZJMMg+a8eUBMBAEkhUOa6trX/th3VSmGZbCyjo
-	 TM6+jctJ3KRbZCGJDy1YtfqBzb5KkmKStLBBs1MeBq9hxLW5yKWxDcT4pyGVRyIfWJ0om
-	 rgW9ZTcoGayWZP0PTW7ytuct71kbfpUbg29W85iluorVY+thbepwSmdICetQeciniiorB
-	 pP3DiCWQB5JqlaeeiI6TEANRBF28IcsyipAWkmYUmn6fPo7XPFunG27004muKb2+YRSnL
-	 7oqZ64tZepF+JalnpFGSiFU7QVJQovxAqTswE0cnZ57X5eY/4vV2ItlCOf0Wcg11uuQ==
+	t=1796914706;
+	b=ZmxtrdooPgDNnlvWKECR2sdh47VbU0Rg018gakaGHTYqsrg9prqqDay1pJFphUTxAbUf
+	 F6+3CEScioVs81pmrLXl3QKQQ05ed/adeSBQ4xgHS6M/zVNXNbSzGkQDwcWtc+I/UvR7Q
+	 yCyQ9GzFssiv8Dr+nBNUvXvVTbR0KW2DUQ4+4/ibt5IPULDU3adK3HyLUlc8bdb7dXXnf
+	 Rhu2IhWZJDQaDks1zPwWpF6VPPynnSbcOclFWQFhE2+BNiRs7utV9nYjycQiQP4z3GvHl
+	 01amRSy2XPOgaVo1zskUdijVHRm2xS1S8PZnU+KV+uQHQuMI1IUH9vhmytFCXGmXFdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914703;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=eXdAML5lg/KjvxeaRMeF/IZzRu2Bz2RJZBNucojF9VU=;
-	b=rVCdx9OxoPjCjXxOGloYOYLDhnoGZvXifowgJuXOl3jCy8G/KoKrsgvCdS4rPb4Zw5e+
-	 wd5QcmFD5RxKEEq3WvX49EdRronocont4gUFM/hUoWwXwVeXn+B5Ed7AzC7NFauU+yGzB
-	 QYz1zQm4IKzVkfTcIK/7wR/8yZGx/mBIHuMmsN0l5cpR+Hd9GGgcA3UzjT2InND3BNmG+
-	 sbTFWyya4/2KO03Xeqt5qCMgzlR02fLDMvmL9IN8PEQ9SkFASLpYjBLp83c40mUedW6oC
-	 rvbcxlVNiRK5liJ3FlNeAfxzW6LOsowvyHarQF08HxqN04Ggbb8m9USHeAYSA22oksA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914706;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QLl2gvT3XRbXYQjyYYicl0h5LseJF1KEtwFDUYeTyuc=;
+	b=g5xh00CgHgU3kFSL7biTi63dXhcraOddDhavIhkvuansC6031iIaKjRRZ+DVzaqAjljm
+	 pMNgLQDReMfN8AdRWMbIByMRY/T9MBdTwaDIIh4Jq9iW2Gd6pOF3g1+Ja0RRuwLC8rzHW
+	 6U4X8c/h54snmRweiQiMtff2PstWGRI/qhrpe/En9WSyYL5HRFPc5fJrPpSM/CFWI9lq8
+	 IGx3SDSVEvGshfeonyXSy++IKD2cOlIbgmhhgWZ5C0Z68Lhl8N7N7+hAcs/axodXrZ2CA
+	 dRU+2H5aKoTshbaIIwbzpmSkA75PNWZxhb+C5KqrxUx6yUbro9BTkmfkP3rqqadItVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="a/RZhKjp";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H05alCw/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5C3606A32E
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D5C3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4E9606A6B0
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a/RZhKjp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 308931A1A15;
-	Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EFB8D604ED;
-	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E5C111ED0E13;
-	Thu, 10 Dec 2026 15:58:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=eXdAML5lg/KjvxeaRMeF/IZzRu2Bz2RJZBNucojF9VU=;
-	b=a/RZhKjpx4yTMcWM0acszRwvYuQq+TJbDPsYqR2TnNmHUzYjWYdKRgQOwkURGqSO0a7xgs
-	WqLHmkazVTTLj6CqbYh4AMU8cD/LNXQ8C+rHeL/KLvLDWx23dembL+DsZ7VY3NP5Ij6g1T
-	LUuNb3oUI7pLHPZSl1nLS6A+OcYJm9giJaJzC3qXl8+yUJDyqycQmbNK8tkGqeebp4JN/2
-	xz3ftyMxYhnsY+Z//ygWE4gfYEJN5dU3CeLVnNsdDYPfWLIUWRMuHPkjvK0+tE37ajaAg6
-	UdkSIM4bZhgtthAf22sj1SUPAlYMCHuvO1+DG2nkT62y7AnA1fQLN2cECVptFQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:12 +0100
-Subject: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
- optional again
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H05alCw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8031C1F00A12;
+	Thu, 10 Dec 2026 14:58:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914706;
+	bh=QLl2gvT3XRbXYQjyYYicl0h5LseJF1KEtwFDUYeTyuc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H05alCw/6bC47hBXtL3bAWuicNNJUqLzW3yBxJ/xvxr+brBb7hI8SY90igB22IB7X
+	 h2q9k42lI6wz4MW2HF6YOqunP2xzNENv/dQjlLH0Fuh4avd9hmrtkWXie6r/XBVhDu
+	 fgDUXt3dGN7wUlbSXLoMRit8u46ONP6jDz5GE5dVdGimI6F9QI8gnRFZd8VycSXH+D
+	 6RnBW7d8he0NS5Sq+HwcrEiQEQe44TrFpixcRnFIyVU+HlihIf2yuoSR4IWZi8kswn
+	 RRD7kPWFADNIzMQnJvS1+j/oEeFdzsezqp+VJLNgUb2WIujPh24GCKrIC8jO6IZUMF
+	 OGedyhznQgYjQ==
+Message-ID: <sashiko-outbox-261373@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] arm64: zynqmp: dts: Wire gpio-delay driver for
+ USB hub reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Simek" <michal.simek@amd.com>
+Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
+ =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <c818712987dba8b01a517418acbc797f49e26bf1.1796913299.git.michal.simek@amd.com>
+References: <cover.1796913299.git.michal.simek@amd.com>
+ <c818712987dba8b01a517418acbc797f49e26bf1.1796913299.git.michal.simek@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,85 +62,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 14:58:26 +0000
 
-The driver originally defaulted to four lanes when a PHY child node did
-not specify cdns,num-lanes. A later change, as specified by the "Fixes"
-tag, made the property mandatory, causing probe to fail for device trees
-lacking this property.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: zynqmp: misuse of gpio-delay for USB5744 reset
+  breaks hub bringup
+- [Medium] arm64: zynqmp: dts: 10 ms gpio-delay on KV260 triggers
+  udelay() stall
+--
 
-Initialize the lane count to four before reading cdns,num-lanes, so that
-nodes without the property work again. Explicit lane counts continue to
-be used and checked against the total lane limit.
+commit 7855b629a53913ebbc79be39c215380ebec0d3cc
+Author: Michal Simek <michal.simek@amd.com>
 
-Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+arm64: zynqmp: dts: Wire gpio-delay driver for USB hub reset
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 1e178aa2ffd7..42d60102c0f8 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -27,6 +27,7 @@
- #define REF_CLK_100MHZ		100000000
- #define REF_CLK_156_25MHZ	156250000
- 
-+#define DEFAULT_NUM_LANES	4
- #define MAX_NUM_LANES		4
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
- 
-@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_child;
- 		}
- 
--		if (of_property_read_u32(child, "cdns,num-lanes",
--					 &cdns_phy->phys[node].num_lanes)) {
--			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
--				child->full_name);
--			ret = -EINVAL;
--			goto put_child;
--		}
-+		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
-+		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
- 
- 		total_num_lanes += cdns_phy->phys[node].num_lanes;
- 
+This commit adds gpio-delay nodes to five ZynqMP Kria carrier card
+devicetree overlays and routes the USB5744 hub reset-gpios through them
+with 10000 us delays, marking the USB 3.0 peer hub with
+post-init-providers.
 
--- 
-2.56.1
+> diff --git a/arch/arm64/boot/dts/xilinx/zynqmp-sck-kd-g-revA.dtso b/arch/=
+arm64/boot/dts/xilinx/zynqmp-sck-kd-g-revA.dtso
+> index ffc14b1f871fe..d20b6ea2ad0b1 100644
+> --- a/arch/arm64/boot/dts/xilinx/zynqmp-sck-kd-g-revA.dtso
+> +++ b/arch/arm64/boot/dts/xilinx/zynqmp-sck-kd-g-revA.dtso
 
+[ ... ]
+
+> @@ -43,6 +43,13 @@ clk_25_1: clock5 { /* u92/u91 - GEM3 */
+>  		#clock-cells =3D <0>;
+>  		clock-frequency =3D <25000000>;
+>  	};
+> +
+> +	slg_delay: enable-delay {
+> +		compatible =3D "gpio-delay";
+> +		#gpio-cells =3D <3>;
+> +		gpio-controller;
+> +		gpios =3D <&slg7xl45106 3 GPIO_ACTIVE_LOW>;
+> +	};
+>  };
+> =20
+>  &can0 {
+> @@ -115,7 +122,7 @@ hub_2_0: hub@1 {
+>  		reg =3D <1>;
+>  		peer-hub =3D <&hub_3_0>;
+>  		i2c-bus =3D <&hub>;
+> -		reset-gpios =3D <&slg7xl45106 3 GPIO_ACTIVE_LOW>;
+> +		reset-gpios =3D <&slg_delay 0 10000 10000>;
+>  	};
+
+[Severity: Medium]
+Does routing reset-gpios through gpio-delay across these five carrier
+card overlays break USB5744 hub bringup when CONFIG_GPIO_AGGREGATOR is
+not built in or loaded?
+
+Neither ARCH_ZYNQMP nor USB_ONBOARD_DEV_USB5744 selects
+CONFIG_GPIO_AGGREGATOR, and arm64 defconfig builds it as a module.  When
+the driver is absent (e.g. an older kernel with a new DTB),
+of_get_named_gpiod_flags() returns -EPROBE_DEFER for the unbound node.
+
+devm_gpiod_get_optional() in onboard_dev_probe() propagates
+-EPROBE_DEFER, so hub_2_0 defers indefinitely and never powers on or
+runs onboard_dev_5744_i2c_init().  On KR260, that leaves the USB-SD
+converter for the root filesystem inaccessible.
+
+Also, Documentation/devicetree/bindings/gpio/gpio-delay.yaml is for
+external electrical ramp delays such as an RC circuit, not hub reset
+recovery times.  microchip_usb5744_data in onboard_usb_dev.h already
+provides reset_us and power_on_delay_us (10000 us) in the driver.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/xilinx/zynqmp-sck-kv-g-revA.dtso b/arch/=
+arm64/boot/dts/xilinx/zynqmp-sck-kv-g-revA.dtso
+> index af897c3cd1680..629ef148d6690 100644
+> --- a/arch/arm64/boot/dts/xilinx/zynqmp-sck-kv-g-revA.dtso
+> +++ b/arch/arm64/boot/dts/xilinx/zynqmp-sck-kv-g-revA.dtso
+
+[ ... ]
+
+> @@ -78,6 +78,13 @@ dpcon_in: endpoint {
+>  			};
+>  		};
+>  	};
+> +
+> +	slg_delay: enable-delay {
+> +		compatible =3D "gpio-delay";
+> +		#gpio-cells =3D <3>;
+> +		gpio-controller;
+> +		gpios =3D <&gpio 44 GPIO_ACTIVE_LOW>;
+> +	};
+>  };
+> =20
+>  &i2c1 { /* I2C_SCK C23/C24 - MIO from SOM */
+> @@ -159,7 +166,7 @@ hub_2_0: hub@1 {
+>  		compatible =3D "usb424,2744";
+>  		reg =3D <1>;
+>  		peer-hub =3D <&hub_3_0>;
+> -		reset-gpios =3D <&gpio 44 GPIO_ACTIVE_LOW>;
+> +		reset-gpios =3D <&slg_delay 0 10000 10000>;
+>  	};
+
+[Severity: Medium]
+Does wrapping &gpio 44 with a 10000 us gpio-delay on KV260 revA and revB
+cause a 10 ms udelay() busy-wait on every hub reset?
+
+Unlike &slg7xl45106 on KD240 and KR260, gpio-zynq.c leaves chip->can_sleep
+false for &gpio, and gpiochip_fwd_setup_delay_line() in gpio-aggregator.c
+does not set it.  When onboard_dev_power_on() or onboard_dev_power_off()
+toggles reset-gpios, gpio_fwd_delay() calls udelay(10000), not fsleep().
+
+That stalls a CPU for 10 ms (twice MAX_UDELAY_MS) during KV260 boot and
+revA suspend/resume.  Supporting sleepable delays in gpio-aggregator.c
+(such as marking gpio-delay chips can_sleep or sleeping on long delays)
+would avoid busy-waiting when wiring 10 ms delays onto MMIO GPIOs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796913299.gi=
+t.michal.simek@amd.com?part=3D2
