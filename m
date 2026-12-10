@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.189.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796931543;
-	b=htg0jHGa2gjJtd8iIu2SY2F7PFb66Ej0RvlqPptoP532OV4Z4XMMqLeysfqvGCk8Wgtf
-	 vufetqbPRsOnCujSSY4YHQh52uVIKRw9xsl6TAuBarPOKLRqfifJXh+BEvw+ZrlXmATTE
-	 CYjIf1Du4kZ4RLLHU+NY4Sftq4w8y5ze7vA9kMn1bWOVorecuPs2kCnOEftHMe+GPKU4V
-	 LU+h5ZSXb1fDJt8tOqx4BFCXESz0RQUi1KJCEC7iO6Tbth8rHUQdhdChVfgXt/8lbSU5O
-	 3U26VyQe5J+hOD7Ac5W8tW7y077x1xOz7PQnkerRJD+0vbbDdM0nth6AW9Jcj8hZb2Q==
+	b=ueDjci+Z/aoeX6DCG46vTBQV5+f5LcMLwRuH+CbzjxEol+Hkc39qC+0AVf4Y3bahqFM9
+	 n1Dyv86ZM7kuO81uBQiMXY781OG25BymyigBJMLL0ZtK536a9dj66gUVTKkc0yHdLaYjZ
+	 LHLUjB92dFZoy5mLOMYP8lVVROqotkhiK1rkRH0l5EeUd6RuC5t9i3IORftwHUtyVQkeh
+	 RRUAKjgoX/i8b8Fv3310XNXTdAOyLJNGBWyEkNlsS13VvpcYN8gCWw81InZVMXEzcsFuo
+	 EfT++vkNHGmvdirK8qGy6HYvMFxKQZIcSofen//2t1VgyojsNKYn4b7Q1PEZHKRW62A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796931543;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
-	bh=3EsSCuBoCAaVFesS1c1EFGUjE5tKLWJpPwoY+7R9fWE=;
-	b=4G6Xqm1UhfSZkAehoOHd4R3pA0DJt5Nl72BUYQpxFxf7cPOc5T+lwPCp4+0WRkq9yycP
-	 S3vIyYGUUwSlEse4FvULTaXZ1o921C9Qn1VVFumFXQFVHYxyW7hczX+yjJ0BVMBcyRCZI
-	 pnGRulQHI5sywiUzFDVYPOANvKVE4BBBQHJfg9OEY7iliSmRMn3gi74aPGlp8kiJ7n8vF
-	 uSWArJM2/Bv3XQ3wYaNUnopcl6epd0yoRODOLfIvSlRujPlHuMWCGwflnvxjhdTHqP2N9
-	 JwiCqL1YXrzJOgDgbsovcD7Dkvy+zWBy+5hAvBBHoWnqB4QYMCZMJ2+JlGGAOQKEIRg==
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
+	bh=6jfjnNO81VzthzPFXEbOiFRSDE6FQGc+7k9R69jocJ4=;
+	b=ZXWh7wEbxlF5Jr0uEDrjNaq2LEwxsaXpG4Zft2GbluM02tQi2zGhwmJYzziAUxRPy7cT
+	 xID9QFrhhF36cqKDaUD6MJ11Rc/ItICS2IlQWzVGwoafaWrFHFEeyrPUV1JvrSfh20JXR
+	 9FfdA/I5bX4AlFLAW8Ys82/zWbZfS4mMElgSuGTWZ2gl1Gji/hElIG6Os0XJtY3LknNym
+	 W9R2i+O/a1Mh3Dz6Hi3UtKQuFr9igL3co9TLIgN5xCFSawurd80JzKaW6VYGKe4rt8u5b
+	 EE9UFcaSMb6SatpyC7hHIzbrKt6n625zRt8n0m2qA/iQCZk6QH8OLiNln7TeXPZsSyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tk154.de;
 	spf=pass smtp.mailfrom=tk154.de;
-	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=PzDqgVBq;
+	dkim=pass header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=MiY8F0rI;
 	arc=none smtp.remote-ip=85.220.189.106
 Received: from smtp10.goneo.de (smtp10.goneo.de [85.220.189.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CFC606A33A;
-	Thu, 10 Dec 2026 19:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CFC606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54459606A6B4;
+	Thu, 10 Dec 2026 19:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54459606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tk154.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tk154.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=PzDqgVBq
+	dkim=pass (2048-bit key, unprotected) header.d=tk154.de header.i=@tk154.de header.a=rsa-sha256 header.s=DKIM001 header.b=MiY8F0rI
 Received: from hub2.goneo.de (hub2.goneo.de [85.220.129.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by smtp10.goneo.de (Postfix) with ESMTPS id 2B0542404A6;
-	Thu, 10 Dec 2026 20:38:54 +0100 (CET)
+	by smtp10.goneo.de (Postfix) with ESMTPS id E18952404B5;
+	Thu, 10 Dec 2026 20:38:55 +0100 (CET)
 Received: from hub2.goneo.de (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by hub2.goneo.de (Postfix) with ESMTPS id 86D7524026F;
-	Thu, 10 Dec 2026 20:38:52 +0100 (CET)
+	by hub2.goneo.de (Postfix) with ESMTPS id 12E4F2401EA;
+	Thu, 10 Dec 2026 20:38:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tk154.de; s=DKIM001;
-	t=1796931532;
+	t=1796931534;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3EsSCuBoCAaVFesS1c1EFGUjE5tKLWJpPwoY+7R9fWE=;
-	b=PzDqgVBqoX77Knf69nIHvp8U9p7bscjvHzpc8Ojtk9Bv/W3oViMC+oy7TkIXsoNSDaVPHH
-	1+nVYlwBLCIdWqwrQJfZmr40iC+9MC26mFk16jrnMM1rpraC9cj16h3DVF2BrV8KuGO2CH
-	WwK3yXSdSk/3sMrDetcbQtK8SjZrhbO4runAF/bDn5RV8c5BFGQGsBer7DIYhUzZFpFk7a
-	/DlSx27c3XxVS6a3HctT9jKBV16mPlUEq8yOnHnsImxKRBlKdDQK/JEWKtpd0XhGZEoEgn
-	ZKIDcEdnDBcQW4tFnUjOyisIBlAuUniO8Ko/hkN8iHv9mQswuynAlXgJ1pzpnQ==
+	bh=6jfjnNO81VzthzPFXEbOiFRSDE6FQGc+7k9R69jocJ4=;
+	b=MiY8F0rIQaFTvrtgNB8hDSGhJ5zndRopslkq3jApBjPHZkd8C7T1tMbJ6aT5NRhYaIzboB
+	DCvVdvByfa54l4LG0zjvWeA85R/CBChXwR70IepeUrdj81sPVYm5+ybhyVyLZn69urOXV7
+	kGMS4AxHydiFjIzUbyB4s7Ck+8pXCqKvWTTpap5U4avyorfqxDFcOr7q+tN9ttQT02Clfj
+	rAlQ15Plfke4SD+UKd6sD6dIbe4jIzP1wHEadkBT+Yro8fjzNZRngR+PrG6Avc5tm02BOC
+	rwDoAbwhKI9CCEiDSXIPelVPXGW3MXuU6XCGEf4bzOQQxpmHpWsNjXyBTkI0ig==
 Received: from CASE (unknown [195.37.88.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by hub2.goneo.de (Postfix) with ESMTPSA id 0954C240264;
-	Thu, 10 Dec 2026 20:38:52 +0100 (CET)
+	by hub2.goneo.de (Postfix) with ESMTPSA id 860E1240065;
+	Thu, 10 Dec 2026 20:38:53 +0100 (CET)
 From: Til Kaiser <mail@tk154.de>
 To: netdev@vger.kernel.org
 Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
@@ -86,9 +86,9 @@ Cc: Luo Jie <jie.luo@oss.qualcomm.com>,
 	devicetree@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Til Kaiser <mail@tk154.de>
-Subject: [PATCH net-next v3 3/8] net: ethernet: qualcomm: ppe: Add platform support for IPQ5332
-Date: Thu, 10 Dec 2026 20:38:18 +0100
-Message-ID: <20261210193823.1419650-4-mail@tk154.de>
+Subject: [PATCH net-next v3 6/8] net: ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource configuration
+Date: Thu, 10 Dec 2026 20:38:21 +0100
+Message-ID: <20261210193823.1419650-7-mail@tk154.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210193823.1419650-1-mail@tk154.de>
 References: <20261210193823.1419650-1-mail@tk154.de>
@@ -101,165 +101,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-UID: d476ab
-X-Rspamd-UID: fef038
+X-Rspamd-UID: dd159f
+X-Rspamd-UID: d7c35f
 
-IPQ5332 shares the IPQ9574 PPE architecture, but has only two Ethernet
-ports plus the EDMA FIFO. Its PPE clock runs at 200 MHz, and it needs
-four interconnect paths and the GCC sleep clock.
+The PPE scheduler resources are assigned per port, with the reserved
+pool stored at the end of the table. IPQ5332 needs entries for the CPU
+port and two Ethernet ports, followed by the reserved pool at index 3.
 
-Add IPQ5332 platform data and a PPE type using the hooks introduced for
-IPQ5424. Exclude the unavailable GMAC/XGMAC 2-5 register ranges.
-
-Clarify that the common parent and rate apply to the NSSCC PPE clocks;
-the GCC sleep clock has a separate parent.
+Add an IPQ5332 resource table and select it through the PPE type dispatch.
+Retain the driver’s CPU and reserved queue partition: CPU unicast queues
+0–63 and multicast queues 256–271. Use the IPQ5332 queue, flow, and DRR
+ranges for ports 1 and 2.
 
 Signed-off-by: Til Kaiser <mail@tk154.de>
 ---
- drivers/net/ethernet/qualcomm/ppe/ppe.c | 72 +++++++++++++++++++++++--
- drivers/net/ethernet/qualcomm/ppe/ppe.h |  2 +
- 2 files changed, 71 insertions(+), 3 deletions(-)
+ .../net/ethernet/qualcomm/ppe/ppe_config.c    | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe.c b/drivers/net/ethernet/qualcomm/ppe/ppe.c
-index a374bf014e79..0a98ee7846f4 100644
---- a/drivers/net/ethernet/qualcomm/ppe/ppe.c
-+++ b/drivers/net/ethernet/qualcomm/ppe/ppe.c
-@@ -20,11 +20,14 @@
- 
- #define IPQ9574_PPE_CLK_RATE	353000000
- #define IPQ5424_PPE_CLK_RATE	375000000
-+#define IPQ5332_PPE_CLK_RATE	200000000
- 
- /* 6 physical ports, 1 EDMA FIFO and 1 EIP FIFO. */
- #define IPQ9574_PPE_PORT_MAX		8
- /* 3 physical ports and 1 EDMA FIFO. */
- #define IPQ5424_PPE_PORT_MAX		4
-+/* 2 physical ports and 1 EDMA FIFO. */
-+#define IPQ5332_PPE_PORT_MAX		3
- 
- /**
-  * struct ppe_of_data - PPE private data of IPQ SoC
-@@ -113,6 +116,29 @@ static const struct icc_bulk_data ipq5424_ppe_icc_data[] = {
+diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
+index 4bc6eab376fd..4fe129e51a47 100644
+--- a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
++++ b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
+@@ -1231,6 +1231,53 @@ static const struct ppe_port_schedule_resource ipq5424_ppe_scheduler_res[] = {
  	},
  };
  
-+static const struct icc_bulk_data ipq5332_ppe_icc_data[] = {
-+	{
-+		.name = "ppe",
-+		.avg_bw = 0,
-+		.peak_bw = 0,
++static const struct ppe_port_schedule_resource ipq5332_ppe_scheduler_res[] = {
++	{	.ucastq_start	= 0,
++		.ucastq_end	= 63,
++		.mcastq_start	= 256,
++		.mcastq_end	= 271,
++		.flow_id_start	= 0,
++		.flow_id_end	= 0,
++		.l0node_start	= 0,
++		.l0node_end	= 7,
++		.l1node_start	= 0,
++		.l1node_end	= 0,
 +	},
-+	{
-+		.name = "ppe_cfg",
-+		.avg_bw = 0,
-+		.peak_bw = 0,
++	{	.ucastq_start	= 144,
++		.ucastq_end	= 159,
++		.mcastq_start	= 272,
++		.mcastq_end	= 275,
++		.flow_id_start	= 36,
++		.flow_id_end	= 39,
++		.l0node_start	= 48,
++		.l0node_end	= 63,
++		.l1node_start	= 8,
++		.l1node_end	= 11,
 +	},
-+	{
-+		.name = "qos_gen",
-+		.avg_bw = 6000,
-+		.peak_bw = 6000,
++	{	.ucastq_start	= 160,
++		.ucastq_end	= 175,
++		.mcastq_start	= 276,
++		.mcastq_end	= 279,
++		.flow_id_start	= 40,
++		.flow_id_end	= 43,
++		.l0node_start	= 64,
++		.l0node_end	= 79,
++		.l1node_start	= 12,
++		.l1node_end	= 15,
 +	},
-+	{
-+		.name = "timeout_ref",
-+		.avg_bw = 6000,
-+		.peak_bw = 6000,
++	{	.ucastq_start	= 64,
++		.ucastq_end	= 143,
++		.mcastq_start	= 0,
++		.mcastq_end	= 0,
++		.flow_id_start	= 1,
++		.flow_id_end	= 35,
++		.l0node_start	= 8,
++		.l0node_end	= 47,
++		.l1node_start	= 1,
++		.l1node_end	= 7,
 +	},
 +};
 +
- static const struct regmap_range ppe_readable_ranges[] = {
- 	regmap_reg_range(0x0, 0x1ff),		/* Global */
- 	regmap_reg_range(0x400, 0x5ff),		/* LPI CSR */
-@@ -187,6 +213,36 @@ static const struct regmap_config regmap_config_ipq5424 = {
- 	.max_register = 0xbef800,
- };
- 
-+/* For IPQ5332, there are only two Ethernet ports, the register space of
-+ * GMAC/XGMAC 2-5 is unavailable.
-+ */
-+static const struct regmap_range ppe_reserved_ranges_ipq5332[] = {
-+	regmap_reg_range(0x1400, 0x15ff),	/* GMAC2 */
-+	regmap_reg_range(0x1600, 0x17ff),	/* GMAC3 */
-+	regmap_reg_range(0x1800, 0x19ff),	/* GMAC4 */
-+	regmap_reg_range(0x1a00, 0x1bff),	/* GMAC5 */
-+	regmap_reg_range(0x508000, 0x50bfff),	/* XGMAC2 */
-+	regmap_reg_range(0x50c000, 0x50ffff),	/* XGMAC3 */
-+	regmap_reg_range(0x510000, 0x513fff),	/* XGMAC4 */
-+	regmap_reg_range(0x514000, 0x517fff),	/* XGMAC5 */
-+};
-+
-+static const struct regmap_access_table ppe_reg_table_ipq5332 = {
-+	.yes_ranges = ppe_readable_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(ppe_readable_ranges),
-+	.no_ranges = ppe_reserved_ranges_ipq5332,
-+	.n_no_ranges = ARRAY_SIZE(ppe_reserved_ranges_ipq5332),
-+};
-+
-+static const struct regmap_config regmap_config_ipq5332 = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.rd_table = &ppe_reg_table_ipq5332,
-+	.wr_table = &ppe_reg_table_ipq5332,
-+	.max_register = 0xbef800,
-+};
-+
- static int ppe_clock_init_and_reset(struct ppe_device *ppe_dev,
- 				    const struct ppe_of_data *data)
- {
-@@ -219,9 +275,9 @@ static int ppe_clock_init_and_reset(struct ppe_device *ppe_dev,
- 	if (ret)
- 		return ret;
- 
--	/* The PPE clocks have a common parent clock. Setting the clock
--	 * rate of "ppe" ensures the clock rate of all PPE clocks is
--	 * configured to the same rate.
-+	/* The NSSCC PPE clocks (ppe, apb, ipe and btq) share a parent.
-+	 * Setting the "ppe" rate also sets the rate of the other NSSCC
-+	 * PPE clocks. The optional GCC sleep clock has a separate parent.
- 	 */
- 	clk = devm_clk_get(dev, "ppe");
- 	if (IS_ERR(clk))
-@@ -321,9 +377,19 @@ static const struct ppe_of_data ipq5424_data = {
- 	.num_icc_paths = ARRAY_SIZE(ipq5424_ppe_icc_data),
- };
- 
-+static const struct ppe_of_data ipq5332_data = {
-+	.type = IPQ5332_PPE,
-+	.ppe_rate = IPQ5332_PPE_CLK_RATE,
-+	.num_ports = IPQ5332_PPE_PORT_MAX,
-+	.regmap_config = &regmap_config_ipq5332,
-+	.icc_paths = ipq5332_ppe_icc_data,
-+	.num_icc_paths = ARRAY_SIZE(ipq5332_ppe_icc_data),
-+};
-+
- static const struct of_device_id qcom_ppe_of_match[] = {
- 	{ .compatible = "qcom,ipq9574-ppe", .data = &ipq9574_data },
- 	{ .compatible = "qcom,ipq5424-ppe", .data = &ipq5424_data },
-+	{ .compatible = "qcom,ipq5332-ppe", .data = &ipq5332_data },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, qcom_ppe_of_match);
-diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe.h b/drivers/net/ethernet/qualcomm/ppe/ppe.h
-index 33b876d2e079..ff4c87ae57a0 100644
---- a/drivers/net/ethernet/qualcomm/ppe/ppe.h
-+++ b/drivers/net/ethernet/qualcomm/ppe/ppe.h
-@@ -17,6 +17,7 @@ struct dentry;
-  * enum ppe_type - PPE device type.
-  * @IPQ9574_PPE: PPE device of IPQ9574.
-  * @IPQ5424_PPE: PPE device of IPQ5424.
-+ * @IPQ5332_PPE: PPE device of IPQ5332.
-  *
-  * PPE type is used to identify the PPE device of the different
-  * IPQ platform.
-@@ -24,6 +25,7 @@ struct dentry;
- enum ppe_type {
- 	IPQ9574_PPE,
- 	IPQ5424_PPE,
-+	IPQ5332_PPE,
- };
- 
- /**
+ /* Set the PPE queue level scheduler configuration. */
+ static int ppe_scheduler_l0_queue_map_set(struct ppe_device *ppe_dev,
+ 					  int node_id, int port,
+@@ -1481,6 +1528,10 @@ int ppe_port_resource_get(struct ppe_device *ppe_dev, int port,
+ 		scheduler_res = ipq5424_ppe_scheduler_res;
+ 		scheduler_res_len = ARRAY_SIZE(ipq5424_ppe_scheduler_res);
+ 		break;
++	case IPQ5332_PPE:
++		scheduler_res = ipq5332_ppe_scheduler_res;
++		scheduler_res_len = ARRAY_SIZE(ipq5332_ppe_scheduler_res);
++		break;
+ 	default:
+ 		dev_err(ppe_dev->dev, "Invalid PPE type %d\n", ppe_dev->type);
+ 		return -EINVAL;
 -- 
 2.56.1
 
