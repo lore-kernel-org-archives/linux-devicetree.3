@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896386;
-	b=RKZLVRIqK3/zQQpR+73+cGMGiNAYIGMmGfbnZEYy3sa4oXVFm7+5SXupSARE+OEBXSfD
-	 HtDQSn7FuElzjC7aQUFJsHzmgS5Wy7j6VfTRg2CPHAts2fZ38CYcthjDyIoKvScPNtq40
-	 xbE9yUtKLO8vHIXTRmRZfCSRY8KssD/5sUW23Mg4fe1Avu97WFDuYgMMZPKKBHbEudu7p
-	 3IPU2es3vkL68RUeCd4CFZ9xbM5BmeIENEu9ytyn853vTdGwwL3Xn75AK3SbKpgIsIWEA
-	 ejq9OE8Olw6aA97yhB2YVcvUVUVNktsHRTrLCjcejKGE4Q2NrbYDAuBQhr3Fq1oJ8IQ==
+	t=1796896676;
+	b=JbvvSSkAec9zc+Wa88ERwwSfUWqAXr/h5YSMksSzYKkgL/i5XDD2mj8jZ/4IWD9ju0NX
+	 jBKWqq8tGdskCx3e9IFPQ78+edqmEByyeTaFDIUjFuxQuTKLlQkMaAZweiMFRyRREr618
+	 PSWQq58cL1Sl1RfbNXw/wjEvp2kDRBtkaQRMjvNRn7KwzlUiAZ2X2wh8iDSlq2QW9hr8x
+	 wUZw3bQaH5KNXngXcgnWTImTMIytBeGamofUTpVcP+wwetwOqQW4cZVw36yAoVqWT7QOT
+	 X7KqZ0XkF4ZsKtOwJzYjJxi+GeYzadiVq76CQFLOu9mqhU8jvzzyUaRdY0a4k+/yq6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896386;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h+Wt1WlMUAYg9UN0RXBp5UIXhMv/cxBe2uFuVLAcu2E=;
-	b=kLqtsqqtMwLKdG9a8lzQuapZ4w4BwEodSgE1JE79KNVQCClN9rafBHQnz3UDCxpcWR0K
-	 WEC5Y8Hn2URk8TEFLK66BXU6Kz+9oGctjUxEh0sex5VMPTEuKLu14QT1cKQ9jLK83Wh0k
-	 uK52NiUd9HbLtlTyeEK/+uuh5rWRqc/B2ecxCq+2a5LpYwFDFBzUwzD3+mmX42XtXxDaf
-	 QNLqB+j7ozGCd8pcU45GY3hYwvj0c3rmap+UqCx/MOgPKv7WuqLrXA6Zvp7VIbEl4LChB
-	 KwfY/D3LfrtPKOz1/7KUymtyzSuUwHybtNuZJKYb6cUCLg5QlC26MevLREULoaByJTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896676;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+X50am3oyT/mphlMrI/X0rdDoW1RcT60VLj5Uhp5X5Q=;
+	b=C1omXHKOtZYuOhKzPfB3VzIYZNDqI8bjlLft3YamAYYPHEqmUdwb3Ou4kyJpe72v3Cjm
+	 /cLC+AIKmcFzlzgPdIO2jC4vjq8l0/5p2jgOIyOB0+yNUiZd/QmJAPlkcKWpVwTiDGAHw
+	 BJ4nR1Pqrd9xTcDc8YFEv8WRZuBE030L5hQiipFWb58qwG19cwpgHKBdMQA92mboXnJ26
+	 Y2paNMP7606l+e53t2DvUK7g5DePuxVpdmVovlsNMjIegpXM5fjm3htuw4JQ8QdTr3hyj
+	 Tcp+JkV68L8DtQDcrNos1MylUJhaWKwGoo6rQ7wJyfRL3ovBuJ6AXMRTDnpo8onJDoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv0JWASD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JFwP3Wk3;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 168FC606A31A;
-	Thu, 10 Dec 2026 09:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A87606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv0JWASD
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BE9E41F0092B;
-	Thu, 10 Dec 2026 09:53:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896385;
-	bh=h+Wt1WlMUAYg9UN0RXBp5UIXhMv/cxBe2uFuVLAcu2E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Dv0JWASDxxTzarwf1B2deL93jWsW6Igq4+qY2GcxFtcvlPioKKLhqBv5cSWrNhoti
-	 bMJVTJSYcUw/Hm2Qbud39Ith1x/TBI7H9zbebrpdcATk14NzonERBXqKlR3ZyR6ipv
-	 u+u9v7YoiY1PypIiwJHUpm28m3LTLbalF7+nAmfqoOKJmIMDic+slyYy/6GI6d717n
-	 Ut3A4Bfx3QOYcsoN44Pxt3cxovoz2CL4D1MwfCFBGRUrzvbAiqZ02r8TjAeBrCW3Wz
-	 a9QHWyilSTIKplS2nStWzTGSrAlxSWrQt2o4XKeYewFZ4Jk9E9J/WBLvQd8ArZpfiu
-	 d28Ug/bZ5yyvQ==
-Date: Thu, 10 Dec 2026 10:53:01 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Robert Marko <robimarko@gmail.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: firmware: qcom,scm: Document SCM on
- Seca SoC
-Message-ID: <3u32hq5gm2fo7dexhyycoiw3cz5z6dcpgeqzvg2ltdmsdzrpnm@63oob6paxsop>
-References: <cover.1796846406.git.yadu.mg@oss.qualcomm.com>
- <b3b7c8b6a7200b85e2d321e125833631603eb454.1796846406.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JFwP3Wk3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=+X50
+	am3oyT/mphlMrI/X0rdDoW1RcT60VLj5Uhp5X5Q=; b=JFwP3Wk3otmNGxxIGSaj
+	E0N01RZQjCb4Qd7fEbPpdEgBMxgD7mmUNj8eKpPyuH5cxdmYJwtymYFotI3HPO/j
+	ME3bWESuh8XLCeRtH9ar0sKKdYYdhvezamPWo/hOTUYy0asFHLSAkCjM4Tyj2siA
+	bo/Mspfjx0IY6ZzD+OdXnzr/IINBqLHtgiFBpQnx3KWKQ+tHn5FStj9VSPvCGyD9
+	EAxpJQmfnONFxk5pyGWns61mIBj6kwN+Lx+JCY7U57Y9BIMCtyV8a5kOiVghd7V0
+	vx0MgVzYgh80ibNq5fLuUqfssdPddpVfA+Ri8vFQr3hRENuUJS4DiuCbjxmlderT
+	UQ==
+Received: (qmail 690495 invoked from network); 10 Dec 2026 10:57:52 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 10:57:52 +0100
+X-UD-Smtp-Session: l3s3148p1@OQLUm0RiGOEujnuq
+Date: Thu, 10 Dec 2026 10:57:51 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: khendry@reliablecontrols.com
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/3] clk: renesas: r9a06g032: Add reset controller
+Message-ID: <axp3n52PEkxuI1dG@ninjato>
+References: <20261208-rzn1-miic-resets-v5-0-ed858a6ece8f@reliablecontrols.com>
+ <20261208-rzn1-miic-resets-v5-2-ed858a6ece8f@reliablecontrols.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,15 +74,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="WoH17fUblxOf8bM2"
+Content-Disposition: inline
+In-Reply-To: <20261208-rzn1-miic-resets-v5-2-ed858a6ece8f@reliablecontrols.com>
+
+--WoH17fUblxOf8bM2
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b3b7c8b6a7200b85e2d321e125833631603eb454.1796846406.git.yadu.mg@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 01:30:05AM +0530, Yadu M G wrote:
-> Add qcom,scm-seca compatible string for the secure channel manager
-> in Qualcomm Seca SoC.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> +	error =  devm_reset_controller_register(dev, &clocks->rcdev);
+> +	if (error)
+> +		dev_warn(dev, "couldn't register reset controller (%d)\n", error);
+
+Have you tested this?
+
+A missing 'reset-cells' does not lead to an error here. What will
+fail is the MIIC driver trying to acquire resets. Which would be fine in
+my book. If the DTS has resets for a device but no reset-cells, this is
+simply a bug. If there are no resets, we don't need reset-cells.
+
+That would mean, however, that the above can simply 'return error'.
+Unless I am missing something.
+
+Or did you want to skip registering a reset controller if there are no
+reset-cells in the DT? This would need extra code it seems.
+
+
+--WoH17fUblxOf8bM2
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsad58ACgkQFA3kzBSg
+KbbT3w//QscxAm1YcLZ5o0ZNzFU1GVmhSOZb78NyvlYrcf9sUjmTPhhVDl6r0kNF
+fVSPv1vet0aYypi/8XrJR+wOIH6e8SFonNbYfB7WT9Psr/G8p743oF6osZ5uIzLW
+WgH0hAY8OXVcw6Bonh8GQZD57X1A6uK9WCBktziOjAktC33spuEiouwYuW3D4X8l
+Ad59smxC7iyN7NzPRwqIClI8zn0xTuxd9WT0CU6dfaDVQP47j8dKHSb3+K8qAJIo
+IXeqqFeQyqjH9vBNACIFEcv7d3Ga1nblqbSQJJ6wBSDUzU4nkk5bmV3HM5kGwITZ
+xi9vx+eO3wNdlcajawChKrCdUkLPGf4bcdYfS/twnSRMbQ0DkTnhJoYnqkZ1EG6o
+4S+3sbUIGVICsAOlzId3bUvm7Er8iXFZSQyw7HN9u28hq13amO1QEZrKUclHlBOg
+4harrm0N3EqQCwm9XL1R+nq0ZNEDTLn5mWqq7dESzFsTKdhI0tLlUK96qyryBSs1
+cbt1Vxf/rhVDH8uqjhI/GA+iCQdNTp+vyQQIBUz2pt2qQYy2JcLsf7wiibczAUZT
+O0JDND0VerFOQwduXhYzymgmKBX1UlH71s/S6ppxVgwgaYnAkfb0V1IHVGAdi24c
+YxlC2uaLXe1V23TMK5lEdwwLgBHDCBX8e5k7brxb+sv4fbvHyKA=
+=pwvB
+-----END PGP SIGNATURE-----
+
+--WoH17fUblxOf8bM2--
