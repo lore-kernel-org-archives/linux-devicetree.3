@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914188;
-	b=vD+pJ/1LLGaPmWwOIomRiAkN7mChz9KkVWxBLql36ZqUpFHKUasdfl6fFFOrS09S60zX
-	 9z5Xpv0ovhaBxdoE8UGgydzGps/R4G9DwFRxHMgLZYjsSpwu0P4cPht5hypyB28J1Z/fS
-	 wuV8YZEXGMg9595LUrf6X5DqbfiGLoiBxpEYUJSeDfXEZfGkp5p7p12CAXi5qMkPu667f
-	 LbdLIyTn/0/YWdXSUb99IERalIFt/jWLQ6A0YUNdXxltd/O4ssmbh1w60EDrJQOnO5oMD
-	 WdE/AKWSNYA4aQqoetJlqletd75B15VLTXFJeTWqSGGlc1lWJP1jEpMdS8/1OcZNtFA==
+	t=1796914269;
+	b=Y5nbVggMr8Op6bmNqgAbqTp5ljdnWx3UUcTz2qP+xLg6ePJ/Zb4BWUbTT4/puJNrJtCe
+	 CiG4gBP3Rr93KC+RxY93lw4Z0nagITS2WTYjCJ/YBUnGvcn9oebkXfdXzmTV7rspU9nq2
+	 uwJaeLtny45YOUYXuG2cp7XeMcwC5vBEL42qcHv+PY7NEJZq+/hjx8MjnowWtFQBqlMoM
+	 EQIbt/PpYA2pMQE4xUBm/Xat19jai+DuAF3LxGcGMK72vAkBBweHigdzUs5n6g6lEkXuf
+	 XFwUecM5NX1eyEKuM1BKY1o74fGA05zZI18GPf2O0PclS0dLtgQssp11zHa7mSf+5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914188;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rMCuVWnqp1faxU+NXuSUce5Ht9yJ5oKoexedXQvI0Os=;
-	b=VQJ28cyHLoRISES1KRc/PqNUeml7we1Tc+XjvhsK/DMytOFE1FaIhbUUbR7XXhG63CwF
-	 AP3yO0c8NgFHNhdP57xyO4xXgROkdfEV6t2LRVHrJV0KwG73MQ0EBWL/NOQihWktkzerx
-	 B0fADNUBPbQxY1aa1gviinXCfsV15kJJJu6KM4xrfEP3gmWROenKq4o+w2w9JDP1Dz0CT
-	 W05x2NKMwPNQXU2zrQZy81ixvwfh+Rn636lRrbE9/4PibZLR0djXkwtGY3OppQyF7pEJh
-	 aJrDFpLzWy8ytfuZCP2zC+Wmfi6IcNns6pc6A2WBOzYoFYO/jQ0P2NmAPFz+JlJFSGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	b=q7R8BNeDY/7PXVbYPmKykTjkaeAgzRNE37Zu9zR6bjWkxpLVx9SOPEFSdmQfZmdu9teh
+	 Z4goUvxnIhuW0+u79xrhJwHWVEvv8lXcOd5cXZGeeMCaXxeCByO+rgoundlxuX0/eq2IC
+	 c17BLOdsnMnyuJKMlValOlr8Jvg9tPbhKQg/yyYcMN+YjaJ16wAJFpsHjOeoBa6E6MRlA
+	 +PIXBskaxC9qYcI/4Nfn3SejcjNaz3KTHpUHbTBV+VIKvTkCKdzMMXuytrFgtWs36Trk9
+	 JLDOQ7VmgtAavsb2y3yFr50hFlLJustrzFGitqVXSOIt3qawrXwUKhFga+of/5ora3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jOtjPA/b";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBF3606A32D;
-	Thu, 10 Dec 2026 14:49:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A6606A33A;
+	Thu, 10 Dec 2026 14:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOtjPA/b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6ADB1F00A04;
-	Thu, 10 Dec 2026 14:49:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D71F00A13;
+	Thu, 10 Dec 2026 14:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914188;
-	bh=rMCuVWnqp1faxU+NXuSUce5Ht9yJ5oKoexedXQvI0Os=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jOtjPA/b2ceXAb+yfVdK/vNgPleZV81nvbHGnu4OUOHmsJXRjLaAHBBmQvGSa5mFF
-	 Kd2ENtV2SNR8VsJSBKqOt5wAjMR21WwcvE77Px/q1N4E7/LprSa10hGCzHyS1sQCY0
-	 +h55OvS1otNZmYEmcaAKsvagPfvsR0w9/7sS/HGz2O8QgQO6VbM1cTkzEu/l2alGTD
-	 zEqTGSlcOu7KPhHtYwEKmZ6vvwLJbKybNW09GkqwSdHfT3tmFiRYy/dkgsvBccbOX6
-	 zaHsHmHsz12dnGFOD+5gH/9mwEbLE44vRBbO0brSe5P0p8qHsqfTwSnfAiIcRYF1ZU
-	 vf8pp7WnIXOCw==
-Message-ID: <sashiko-outbox-261351@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] dt-bindings: firmware: ibm,arm64-accel: add yaml
- documentation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sven Schnelle" <svens@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261210144240.351272-3-svens@linux.ibm.com>
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-3-svens@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796914269;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nt2BaprkFQpkKfGAxw3r4gnwB4JoQlWtRufPWvuCtNS/WR+zxCH9tUhX2odLoSAkt
+	 Pibz06Ads91uqIeoitKUc0O2mJJlpIama/Ccz4i3JmnX3je9GVaEbq9oy5j3W+JR3O
+	 7e0V1s/5CBLe37N/CSmBg7JjJfkb6BLhUYW+3ndwtUM0679lZ+7G4dXR2B3Y8QFiBS
+	 EfyeEkC47cin2LK+3BIXEpkMozBd8jlpZOMBrVR2sFKeLBKXTg3j+UJ6KBS7cSOvSW
+	 BHqMele0KRqj82zkJ2x+xgAt47nieXJ0kML3cVqj+qoHJb6vZQFq0ql/MZWqPM9NEX
+	 ZxvmvpYimwfWQ==
+Message-ID: <38eb65a0-222f-468c-a8cd-e822b8297452@kernel.org>
+Date: Thu, 10 Dec 2026 15:51:03 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,67 +51,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:49:47 +0000
+Subject: Re: [PATCH v6 1/4] unaligned: introduce be56 unaligned accessors
+To: Ariana Lazar <ariana.lazar@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Marius Cristea <marius.cristea@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] MAINTAINERS: broken F: entry references nonexistent
-  ibm,arm64-accel.yaml
-- [Low] dt-bindings: commit message uses ibm,arm64-accel not
-  ibm,platform-accel
-- [Low] MAINTAINERS: S390 ARM GUEST ACCELERATION DRIVER out of
-  alphabetical order
---
+On 10-Dec-26 15:34, Ariana Lazar wrote:
+> From: Marius Cristea <marius.cristea@microchip.com>
+> 
+> The MAX34417, IIO driver, is using some unaligned 56-bit registers.
+> Provide some helper accessors in preparation for the new driver.
+> 
+> Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
+> [narmstrong: update commit message and move to include/linux/unaligned.h]
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
+> ---
 
-commit eee10f5c3ac2aac23a58d653efe44f71615f36e1
-Author: Sven Schnelle <svens@linux.ibm.com>
+You can drop this patch now, as it has been merged as part of Neil's series:
+https://lore.kernel.org/linux-iio/20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org/
 
-dt-bindings: firmware: ibm,arm64-accel: add yaml documentation
+-- 
+Kind regards,
+Joshua Crofts
 
-This commit adds the Device Tree binding schema for the s390 ARM guest
-platform acceleration memory region and registers it in MAINTAINERS.
-
-> dt-bindings: firmware: ibm,arm64-accel: add yaml documentation
->
-> ARM guests on s390 provide a memory region which can be used to
-> perform cryptographic/compression acceleration. Add the yaml file
-> describing ibm,arm64-accel. Also add the file to MAINTAINERS.
-
-[Severity: Low]
-Should the commit subject and body refer to ibm,platform-accel instead
-of ibm,arm64-accel?  The added schema is ibm,platform-accel.yaml and
-defines ibm,platform-accel-v1.0-cpacf and
-ibm,platform-accel-v1.0-dfltcc.
-
-[ ... ]
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 29bb1c9a5eb1f..6aff15c96b08d 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24910,6 +24910,12 @@ L:	linux-s390@vger.kernel.org
->  S:	Supported
->  F:	drivers/s390/scsi/zfcp_*
-> =20
-> +S390 ARM GUEST ACCELERATION DRIVER
-
-[Severity: Low]
-Is this entry out of alphabetical order?  MAINTAINERS requires entries
-to be sorted alphabetically, so this section belongs between
-S390 ARCHITECTURE and S390 COMMON I/O LAYER rather than after
-S390 ZFCP DRIVER.
-
-> +M:	Sven Schnelle <svens@linux.ibm.com>
-> +L:	linux-s390@vger.kernel.org
-> +S:	Supported
-> +F:	Documentation/devicetree/bindings/firmware/ibm,arm64-accel.yaml
-
-[Severity: Low]
-Does this F: entry reference the wrong filename?  This patch adds
-Documentation/devicetree/bindings/firmware/ibm,platform-accel.yaml,
-so scripts/get_maintainer.pl will not match the new binding and
---self-test=3Dpatterns will report a dangling pattern.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210144240.3512=
-72-1-svens@linux.ibm.com?part=3D2
