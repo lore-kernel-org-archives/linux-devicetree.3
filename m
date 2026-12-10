@@ -1,81 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918777;
-	b=X4CsazrRMKPNNdrrvFLJEOIK10l/ruJUtyCQfV4YmAWt7FB6FizlAXRUaJxLmdpYSlmT
-	 9NapS+R5kD4ijEsomRsMuHqPQ+N5sV0jJnXP3Y3yKsEkrZeVX6YlfZWuPpest6imiSSth
-	 rBz8c2v9ZzSoYkwQzPKHg109eODHOusuqPiVlcwWVxjbFzOImT4pt9vN3X3+ua66LeZZ0
-	 sRQYNQOza6A3sNuGd48/7d68qvljA2Vj33mnhQ9wgfZA/mvorvKbRd4zqeRsmMKe5gQ8n
-	 AIwiCM6AmVDKTE5l5MJyy0pauzNUeH1ywtgucbvoVs4iApIH2FaxqlY+aLttLp9VbUQ==
+	t=1796918794;
+	b=cuf2fMSAX7exD14ig63JrWFm3orN0JG8aawtUNuL/E0unLHLMh4zZnBgvtf8yAEmYakT
+	 kExpjIZL9b4wf5kCW3+CVUMAi4AtGvDc5QDB7YfbYq98kMiJJcUzvnS4yc+Ax2n+eQMKd
+	 NgFBwuX/SyXAHXrPdTnjGfdzrpEVeHdk+naHNZ7RQsP3CRbqOE3b88yD94HQrC5qSxuz6
+	 orXT8ImizOYB/0mD5DGtoOInR+5z+BzbWa4eGizpOufVDa/ALTcwaMNvax9g5eixqsV/c
+	 DcLJZFTq621ho4Lrffo8ertIUVflCfhaId3UswhIXWtCw/Wc0Me7FYRHhlKda0xp5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918777;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=;
-	b=URO+ZeyEiHjBvkROlZVXBY9hKOusifuIzr71iHMr2gWd1m0Scsc18dPSrVMpF+lkB+L3
-	 pHLSWscR5fHZem39aM0U9eULBh/33E40Wm5aIsehsmf5J+UyPa1sVmL7BQlhMbmDyyG0i
-	 wLdqEp7P/FJojtMoSx7Gph/79LUhNx0UesLVwbN+wMhJqqBqvP8kep/ryNPEL6wu6XEu/
-	 mJ6jfCsj18/zFl3FbzRJ/DeS2pLHp1FLfo9An/FwtsVuZwJjkNYsvWDrL48d0occnb7Hk
-	 2NGyvdAhRLUI6qS/lZh/nLxzibsGAa51SjMTCmYKMKOQ/0MMZp1Uh69DMxKuFXKcBog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918794;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=HB+kOMvJRfNtRvs4/99uDvSoG1n1s3n6Jb8iLhNK0Fw=;
+	b=uyIOU6Ugw0iSdZun0YY7W4bpJfRkVMrdcFyP/WqRek6Ye/CVUX5vS3J8QSrKdCQEuE39
+	 9fLCWtTa3D+DQUJWJXtIUN1WkHj/QFyxZ8XuwE2KfsZ5a04uBbZX3YrjqIIM7N4TxgOd7
+	 idxqt4OCRMSa63BDbeJEmhcchBXdiayYaWSAPNjZj35M9kVIhk42NgzRvCHMBzF3LN90B
+	 TJN7HQA2yFhA0tRQkxKMDSaiOuuQhs0U6AAmFIy7ndbcw90SNmcRT9WsYFQq4eE3r26n7
+	 dhW6UaSDNeU/A3YnHoNsmVP9wv0O88n+IfVLGdKj48Yh54Ua2zKcYNYlP2AujBwRS4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN1vf9eC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7C6606A31D;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN1vf9eC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE41F0092B;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918777;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GN1vf9eCQrg7QTDnDGL1XU+k2IiKhg+gOcaNscbft+nvIEs6g8+2D+Q69IwE097NJ
-	 rRXqZjytvHru66fM2Y/YVqGKAVbB6PZN7MyAxh7A5ZXt4g/I7NblBcX+w2cPWZUXxn
-	 3Kj7Q5XRRPdJejOZ6U/aEkukK0rhZORo3bDlOInPrzPnPGP2XRpTDW/SuRXyhPDftt
-	 WNtYe1nUVDeciGD93AYXVN/DMYdnmhGAx3G0rPp49ko6kTGz9cGXKyzB2q/VD0W896
-	 OyVxLR4GIo3bnHeejsJPfY6aWLQ8nYfpdvTCtxO+nqZ6fnVLLmjGK1TWX5dmnlnCP5
-	 ru/nJ6JgFguaQ==
-Date: Thu, 10 Dec 2026 10:06:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Gavin Shan <gshan@redhat.com>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-	Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-	stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
-	Jinjie Ruan <ruanjinjie@huawei.com>
-Subject: Re: [PATCH v5 0/7] arm-mpam: Add basic device tree support for
- resctrl
-Message-ID: <20261210160615.GA3224857-robh@kernel.org>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3834606A31A;
+	Thu, 10 Dec 2026 16:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3834606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1796918742tc1cba187
+X-QQ-Originating-IP: kL7qHN36yu0ifupOsS7HTa5CHv9M/WENaecyKNJeHS8=
+Received: from [192.168.30.244] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 00:05:40 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 18300458931059552115
+EX-QQ-RecipientCnt: 13
+From: Xilin Wu <sophon@radxa.com>
+Date: Fri, 11 Dec 2026 00:05:16 +0800
+Subject: [PATCH v2 10/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align
+ reserved-memory with latest firmware map
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,176 +54,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-10-213d08b9c7df@radxa.com>
+References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
+In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3113; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=dpNkkcpG7xBX6KxkmTDzcese907+NsqnzfYODPSV+Mo=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3d5R+x7e2He1o8f2++9/f/C3cRTnPfvRYk37pave
+ KvZha20O0pZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAExEx5qR4TaHg9OibVyelb1C
+ 3YWBj3/bbjn0X7b2tI6RzK7Vs2JypzAy3Ftqfka66fZC+SMCCgv9dS6Zqj0znZEi9n7xYanKlVP
+ bGQA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MmpliBmRb3iCn9bncUYXbSBP6Z5Oo2KP7tvieB9IJurXXMC0wzXMjwv/
+	DJANed7CJHBSaZoelC1+RSyZRbuIm46ExrbfPN1eJ2TKScO0xGQ9xnkuTqz+yixmVPomI3+
+	ksN2Py1oTnkeoI8BErSph0lMhDQmhhdcJv2nC6IBKboZvF6ax2HN35ZNfcMQVaq0dN0XR0W
+	VZlisE0pXPkuXPrmyKXJL+M/ULbeEAc1V/nl+KZS4nhTJAoNro3hhao1j8LajdrZoX0JNxr
+	FSfXXlmoZxaB7g11hINia0r+it8EDosoTFNNnldqS2bYVespm1QBhPtMlKuKzZzJddpl4hF
+	/fwhgRUmuuBsOcPMsmOBkO9PCldF3VIpUdzN3uLAi/+fNaP3V5/5t1lTXcHUdfuIcuWgyH1
+	AQw0dtVKcygu7xKaXbsxR1KyxPr4+/9zgwjU9gfRoD31FY9ZOYGdPxrQwHMMKW7Qufce86R
+	7HcYDjpn76pHd5FZpM4hmzGD3+ddg6WILC+N09W3r0vp7vbmMcuq75ARzzTHSc4tfIgb+0Y
+	vekS9zx4y5v3D2bMnc+2wQjf4wzHJhlg+kKatdBRVfjt15VrHf8MBTRxu7oXFEUxLAMUByl
+	ZhhQsayYENlhIbnT7PeJyCqwseBiIM068mxUHGlD3PXqcLwEgBHW1PEWAQvQMj1/lh6eFoP
+	+G38kNJy0koYuoCsCuRrpRccPfeiJ1LYb1s8KwMIacYePSk5Uhp5udjFeKvDVq0/1jHNhHa
+	Ip4rcHv72M6RjmNRFKvKQbIUM5O/NhRjjcrbRPQH1b19pKacIbxQpiiEzy09MLylkiMks9B
+	rfIxpzFUvynsD6jJypUzRuy0URIbmeSlAPg3/7Hso24qdxBhfnlcQ93j1qGxEcoIMIV1XM7
+	eVz3m7gz7bAqjgMxTZwIVx2jb8J103I1EnlMkxNYcnOkluFq4tSzldzLWGPRapiZwiTMOLG
+	dSFv2DiC437MPamVFjdmeotz0XhJRqjX4MuaDOW/u/e4NClP40Qv2kHKx1P0u2y194B/zya
+	KW160gX4UUdpf9mqEqtW/Q9fuDDzkZELg2jqu7VlKMJJXcM4hktg7j8qGHW30=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-On Tue, Dec 08, 2026 at 02:03:20PM +0800, Yin Li wrote:
-> 
-> Hi Rob, Ben,
-> 
-> Gentle reminder for this change.
-> Please let us know if you have any concerns or need additional information.
+The current board DTS no longer matches the reserved-memory carveouts
+used by the latest official Dragon Q6A firmware. Update the memory map
+to keep the DTS in sync with firmware expectations.
 
-Please answer sashiko comments.
+In this memory map the ADSP remote heap is a fixed carveout at
+0xc6500000, reserved by the firmware. Replace the dynamically allocated
+region from kodiak.dtsi with a static one at that address.
 
-> 
-> On 11/9/2026 6:05 PM, Yin Li wrote:
-> > Arm Memory System Resource Partitioning and Monitoring (MPAM) with
-> > resctrl requires device tree (DT) support before it can be enabled on
-> > DT-based platforms. This series provides the foundational DT binding and
-> > parsing support for MPAM.
-> > 
-> > The verification platform has been updated from Kaanapali to Nord.
-> > 
-> > The patches are based on earlier work by James Morse, Shanker Donthineni
-> > and Rob Herring, with fixes and additions on top.
-> > 
-> > Standalone fixes to existing mainline code (placed first, independent
-> > of the DT work):
-> > - arm_mpam: fix the RIS index range check
-> > - arm_mpam: fix the MSC MMIO window size (off-by-one)
-> > 
-> > Inherited (authorship preserved, with fixes noted in each patch):
-> > - dt-bindings: MPAM MSC binding [1]
-> > - cacheinfo: expose cache-id generation from a device_node [2]
-> > - arm_mpam: device tree support for MSC probing [3]
-> > - arm_mpam: memory controller MSC support on DT platforms [4]
-> > 
-> > [1] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=b38bed339681
-> > [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=2af39084438c
-> > [3] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=a6ab8b6c77cb
-> > [4] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=c1be40782ace
-> > 
-> > The verification platform has been updated from Kaanapali to Nord. The
-> > Nord DTS patch adds MSC nodes for the L2 caches as a local verification
-> > example. The MSC register size is 0x2000, as the Nord platform implements
-> > MPAM registers up to offset 0x1FFF (permitted when MPAMCFG_MBW_PBM is
-> > not implemented).
-> > 
-> > Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
-> > ---
-> > Changes in v5:
-> >    - Restore memory controller MSC support: a concrete platform user
-> >      (DDR egress MSC) has been confirmed and verified on hardware.
-> >    - Update binding: restore 'arm,mpam-memory-controller-msc' compatible
-> >      and add a top-level memory controller MSC example.
-> >    - Switch platform DTS from Kaanapali to Nord.
-> >    - Rebase onto next-20261014.
-> >    - Link to v4: https://patch.msgid.link/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com
-> > 
-> > Changes in v4:
-> >    - Reduce binding to minimal set covering only properties in current
-> >      use: remove RIS child node support, memory controller support,
-> >      arm,mpam-device, cpus and interrupt-names.
-> >    - Drop memory controller MSC patch (no concrete platform user).
-> >    - Drop RIS accessibility patch (no concrete platform user).
-> >    - Update DNM Kaanapali DTS: fix node names, compatible, ranges/reg
-> >      format; use 0x2000 register size reflecting platform implementation.
-> >    - Rebase onto next-20261014.
-> >    - Link to v3: https://patch.msgid.link/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com
-> > 
-> > Changes since RFC v2:
-> >    - Fold the binding schema/example fixes into the binding patch.
-> >    - Fold the foundling MSC fix into the DT support patch; remove the
-> >      unnecessary parent cache availability check from
-> >      mpam_dt_create_foundling_msc() to keep it consistent with
-> >      mpam_dt_count_msc().
-> >    - Remove the #ifdef CONFIG_OF guard around the cache_of_calculate_id()
-> >      prototype in cacheinfo.h.
-> >    - Remove the [Yin Li:] annotation from the cacheinfo patch.
-> >    - Rebase onto next-20260918.
-> > 
-> > Changes since RFC v1:
-> >    - Fold fixes to inherited patches into their respective patches with
-> >      [Yin Li: ...] annotations, as requested by Ben and Andre.
-> >    - Move the RIS index range-check and MSC MMIO window size fixes to the
-> >      front as standalone fixes with Fixes: tags.
-> >    - MSC MMIO window size: genuine off-by-one fix; the ">" bounds checks
-> >      include the access width and are kept as-is.
-> >    - ris_idx: validate range after of_property_read_reg() and keep u8
-> >      downstream, instead of widening the call chain to u64.
-> >    - cache-id sentinel: keep ~0U notation, leave cacheinfo.c unchanged,
-> >      replace unsigned long with u32.
-> >    - Convert mpam_get_cpumask_from_cache_id() and the cache/component-id
-> >      variables from unsigned long to u32.
-> >    - Fold the device_node refcount fix (of_node_get()), reviewed by Andre
-> >      Przywara in RFC v1, into the DT support and memory-controller MSC
-> >      patches.
-> >    - Drop the "clear mask on error" patch.
-> > 
-> > Previous versions:
-> >    v4: https://lore.kernel.org/all/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com/
-> >    v3: https://lore.kernel.org/all/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com/
-> >    RFC v2: https://lore.kernel.org/all/20260914-mpam-resctrl-dt-knp-support-v2-0-bf6645bb2f65@oss.qualcomm.com/
-> >    RFC v1: https://lore.kernel.org/all/20260811-mpam-resctrl-dt-knp-support-v1-0-ea6397bead59@oss.qualcomm.com/
-> > 
-> > To: James Morse <james.morse@arm.com>
-> > To: Rob Herring <robh@kernel.org>
-> > To: Shanker Donthineni <sdonthineni@nvidia.com>
-> > To: Ben Horgan <ben.horgan@arm.com>
-> > To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> > To: Conor Dooley <conor+dt@kernel.org>
-> > To: Catalin Marinas <catalin.marinas@arm.com>
-> > To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> > To: "Rafael J. Wysocki" <rafael@kernel.org>
-> > To: Danilo Krummrich <dakr@kernel.org>
-> > To: Reinette Chatre <reinette.chatre@intel.com>
-> > To: Fenghua Yu <fenghuay@nvidia.com>
-> > To: Jonathan Cameron <jic23@kernel.org>
-> > To: Bjorn Andersson <andersson@kernel.org>
-> > To: Konrad Dybcio <konradybcio@kernel.org>
-> > To: Gavin Shan <gshan@redhat.com>
-> > Cc: Andre Przywara <andre.przywara@arm.com>
-> > Cc: Drew Fustini <fustini@kernel.org>
-> > Cc: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> > Cc: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
-> > Cc: trilok.soni@oss.qualcomm.com
-> > Cc: aiqun.yu@oss.qualcomm.com
-> > Cc: ganapatrao.kulkarni@oss.qualcomm.com
-> > Cc: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
-> > Cc: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-> > Cc: linux-arm-kernel@lists.infradead.org
-> > Cc: linux-arm-msm@vger.kernel.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: driver-core@lists.linux.dev
-> > Cc: devicetree@vger.kernel.org
-> > Cc: Ping Li <leeonion.muyu@gmail.com>
-> > 
-> > ---
-> > James Morse (2):
-> >        cacheinfo: Expose the code to generate a cache-id from a device_node
-> >        arm_mpam: Add device tree support for MSC probing
-> > 
-> > Rob Herring (1):
-> >        dt-bindings: arm: Add MPAM MSC binding
-> > 
-> > Shanker Donthineni (1):
-> >        arm_mpam: Add support for memory controller MSC on DT platforms
-> > 
-> > Yin Li (3):
-> >        arm_mpam: Fix the RIS index range check in mpam_ris_create_locked
-> >        arm_mpam: Fix MSC MMIO window size off-by-one with resource_size()
-> >        arm64: dts: qcom: nord: Add MPAM MSC nodes for the L2 caches
-> > 
-> >   .../devicetree/bindings/arm/arm,mpam-msc.yaml      |  62 +++++
-> >   arch/arm64/boot/dts/qcom/nord.dtsi                 |  72 ++++--
-> >   drivers/base/cacheinfo.c                           |  17 +-
-> >   drivers/resctrl/mpam_devices.c                     | 278 +++++++++++++++++++--
-> >   drivers/resctrl/mpam_internal.h                    |   2 +-
-> >   include/linux/cacheinfo.h                          |   1 +
-> >   6 files changed, 389 insertions(+), 43 deletions(-)
-> > ---
-> > base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
-> > change-id: 20260731-mpam-resctrl-dt-knp-support-c15dcc3a4a98
-> > 
-> > Best regards,
-> > --
-> > Yin Li <yin.li@oss.qualcomm.com>
-> > 
-> 
-> -- 
-> Thx and BRs,
-> Yin
-> 
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 43 +++++++++-------------
+ 1 file changed, 17 insertions(+), 26 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+index 2b7b1a5282a8..73b811b1697a 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+@@ -22,7 +22,9 @@
+ #include "qcs6490-audioreach.dtsi"
+ 
+ /delete-node/ &adsp_mem;
++/delete-node/ &adsp_rpc_remote_heap_mem;
+ /delete-node/ &cdsp_mem;
++/delete-node/ &gpu_zap_mem;
+ /delete-node/ &ipa_fw_mem;
+ /delete-node/ &mdmss0_pa_cooling_map;
+ /delete-node/ &mdmss0_modem_cooling_map;
+@@ -41,7 +43,6 @@
+ /delete-node/ &wlan_ce_mem;
+ /delete-node/ &wlan_fw_mem;
+ /delete-node/ &wpss_mem;
+-/delete-node/ &xbl_mem;
+ 
+ / {
+ 	model = "Radxa Dragon Q6A";
+@@ -202,43 +203,33 @@ user-led {
+ 	};
+ 
+ 	reserved-memory {
+-		xbl_mem: xbl@80700000 {
+-			reg = <0x0 0x80700000 0x0 0x100000>;
++		lpass_ml_mem: lpass-ml@81800000 {
++			reg = <0x0 0x81800000 0x0 0xf00000>;
+ 			no-map;
+ 		};
+ 
+-		cdsp_secure_heap_mem: cdsp-secure-heap@81800000 {
+-			reg = <0x0 0x81800000 0x0 0x1e00000>;
++		cdsp_secure_heap_mem: cdsp-secure-heap@82700000 {
++			reg = <0x0 0x82700000 0x0 0x10000>;
+ 			no-map;
+ 		};
+ 
+-		camera_mem: camera@84300000 {
+-			reg = <0x0 0x84300000 0x0 0x500000>;
++		adsp_mem: adsp@8b800000 {
++			reg = <0x0 0x8b800000 0x0 0x2800000>;
+ 			no-map;
+ 		};
+ 
+-		adsp_mem: adsp@84800000 {
+-			reg = <0x0 0x84800000 0x0 0x2800000>;
++		cdsp_mem: cdsp@8e000000 {
++			reg = <0x0 0x8e000000 0x0 0x1e00000>;
+ 			no-map;
+ 		};
+ 
+-		cdsp_mem: cdsp@87000000 {
+-			reg = <0x0 0x87000000 0x0 0x1e00000>;
++		video_mem: video@8fe00000 {
++			reg = <0x0 0x8fe00000 0x0 0x500000>;
+ 			no-map;
+ 		};
+ 
+-		video_mem: video@88e00000 {
+-			reg = <0x0 0x88e00000 0x0 0x700000>;
+-			no-map;
+-		};
+-
+-		cvp_mem: cvp@89500000 {
+-			reg = <0x0 0x89500000 0x0 0x500000>;
+-			no-map;
+-		};
+-
+-		gpu_microcode_mem: gpu-microcode@89a00000 {
+-			reg = <0x0 0x89a00000 0x0 0x2000>;
++		gpu_zap_mem: zap@90300000 {
++			reg = <0x0 0x90300000 0x0 0x5000>;
+ 			no-map;
+ 		};
+ 
+@@ -258,12 +249,12 @@ qtee_mem: qtee@c1300000 {
+ 		};
+ 
+ 		trusted_apps_mem: trusted-apps@c1800000 {
+-			reg = <0x0 0xc1800000 0x0 0x1c00000>;
++			reg = <0x0 0xc1800000 0x0 0x2200000>;
+ 			no-map;
+ 		};
+ 
+-		debug_vm_mem: debug-vm@d0600000 {
+-			reg = <0x0 0xd0600000 0x0 0x100000>;
++		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@c6500000 {
++			reg = <0x0 0xc6500000 0x0 0x800000>;
+ 			no-map;
+ 		};
+ 	};
+
+-- 
+2.56.1
+
