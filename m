@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890399;
-	b=5K0RIa9esoBQU7eTGg5OwamYWdrSZSpbybSdot4LYkr3i4hIR9CkKt7bpX575n7LVIGV
-	 34Uwo2hvfL67f2qSPFjeq4vMLBTRhAREBHKhmaM7KIcM/2tk4Dh7asFaiaHEsVmqOdAla
-	 Z6eilgKZjYMA6pg50YJ0pKHZVAsiaOzEKuBNtREb10KjI09SXWiVbO0pQAv3kzhZNaxdr
-	 aF5ptCkxsrjngsC7TIo5jac2gw0VOy81WxrHkjSWOeRnoBfakhtxwJe+ZJqwjcFw5/WGu
-	 0n/Rcw/imAy+fvFaQO/JxmXbAWJ6yHul1ulMy7m8tU+wLXM5r3QANWNpm3Pd4VexbxA==
+	t=1796890616;
+	b=3Mw8vU0YvEOG/7Lr7NfQDWRyMMeoiR895EQyUeAgYMYQn1foosZqBu81/tMtq9EFEO/Z
+	 nXOsuAwTErzWAU65578EXWu/9u/zCtAmlLKHS0h5DBd/uzIhp3OGqVmtGTG84GDy2FNB4
+	 yy8OHMB2ExTxzcCmlfeDqac+o33r3sNkyjVJCk6wU3RpHA/oDwxJUEbTAmfaBaMutqGW3
+	 Eieq+lMBUCr13N2CR/Ab0UZIYU+zQ+JQ0fm7zSApidQx5zHAzLDhHhMCdDew3rm9oSlw+
+	 FsXl634bW4pLISUuOs4wmdGkW6U9mWopUOAqz0EQmLXRF0DagGimsq1YjShRznPRHXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890399;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nbzrFzeq6U8IW+gTVNkhqdhWKU9O6nXfKGdDc/CgtTM=;
-	b=h+8yrPq45qu6Ptl6Hpobv00nTwe0VJGdhtm+CQaYZwnTvlnPgizYE23OnG/LZKBqHhOf
-	 3b26B/13HEkSjyFZn4Ppi9ycDtqLzFGPrnZK3/nMW63DXI7O2Q5be6yA0Gc05YcgiiuMA
-	 cHjqmN1SsnfK93Qe1bJXD1k9/MSjnUa+Qg+kUWqqK5l5X5ky/46SSDTwEvhX52BDPgdoC
-	 qrYIVRnpyS2G9+zk2bC6Zxt/rvcE7XMYK1H0U85KKNkB10KmLO2/ZAkwcKgp+2maNd1eo
-	 IA+JY9PKov09ErqvCP/SlmwGRBhFaZCOzgEQj4bYWrn4e8oOQvkXDEzSoAXzIRh5lOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890616;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=;
+	b=47L80m/hfWo2qwr3vPZOMFe0E6zJUUv+Dt26173VP6HSPLFeD7ftI69mtNXDBnmzyCbU
+	 dw2wtcyb5JY+Ii0l3DOzibE8GoSknrJeyGs8o1747q2t4L1+Ad+hKUSwuuis25zLU0cYp
+	 ks9ZOgnU/+y/mTAfN3HU9/XTGUtiTZ6aUHnFTrM8Gg9jeAR2+c1mi10a3u7R920wm2Ab5
+	 /DHgMAIWRz5AaWpNYVdHLaphHcCNoCB8tOsc8mNMMerBu05HpGp5WtG9SPa9ivHx39A+k
+	 pDEBE99SbhFoZdTEV7nEIzVbmkZ8/8RAYUUYuA4ZJfSz2WGRWK8pMlg62AbqntkmmSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKGjrxk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LjU9/jt+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95527606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070B3606A31A;
+	Thu, 10 Dec 2026 08:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmKGjrxk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EED1F00936;
-	Thu, 10 Dec 2026 08:13:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjU9/jt+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C691F0092B;
+	Thu, 10 Dec 2026 08:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890399;
-	bh=nbzrFzeq6U8IW+gTVNkhqdhWKU9O6nXfKGdDc/CgtTM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KmKGjrxkdCjyScKkC+lm7eIrufaVGPPXZZRZNFkN7/5BMs4i+GUBaCHjC3JkKP4SY
-	 7yvh7v+TmFmsYtmfcIxwxdgs688R8COvEVDYEnnmobf39a9rDqJAG++AelqsUR9Jw9
-	 Vpj4O4KR8Nqijam0v0vQCbv3h/s64qZgI3Glal5WTdnEP+BKA+FqdUgk8f5Wd+fuF8
-	 nkDIFvJEAe+ltimcrVYXwVSPRrFA7IXsaLhScHlIcVsdTKroADEtJT/xdOWROW3n9E
-	 e9ah3OYZskmrXBS/7kwfjduW7luBCcTha9HUJv9kQdOa5IMtxCrrZoCFECDuWZogKN
-	 Cpo3UXsr1JsFA==
-Message-ID: <sashiko-outbox-260500@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ankit Khushwaha" <ankitkhushwaha.linux@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210080256.479846-1-ankitkhushwaha.linux@gmail.com>
-References: <20261210080256.479846-1-ankitkhushwaha.linux@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796890615;
+	bh=gw47684CurCHKDkzpkTtJUQlTIaex/iQC+hv604s+tI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LjU9/jt+48SgL9kOLU8Bzo0MUhuhx46AimtQODI6eXJj5RZ4Fie6EDke3Dx7yoGNj
+	 iJ5KYJQnvmEGFOHnbqdhILDIBH0jK6ZUcFRIyAHv8859FAIDjAt0ZMIbNGpisgEuHR
+	 0vWl6nNfayTB3EvP4ELVzj6RCOnp8eZeIJyNjkE0iVwyke6+rPGpQ+VmjMMzxlwG8R
+	 GsgFnDfksb/TlX/xNETK/rY+VJdFs6OLn/Jg4IN7HyH4jWoN4IozE1IqxieW4qt9oO
+	 TYSXuYwjzx84Ur46hJuyn/hbFMdkPH9MmICL9xnoiKTqzFSN2v94DnLHq3YDJPNZNo
+	 e+Z+sEE9/JePA==
+Date: Thu, 10 Dec 2026 09:16:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
+	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
+Message-ID: <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
+References: <20261209080629.24676-1-wafgo01@gmail.com>
+ <20261209080629.24676-2-wafgo01@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,69 +64,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:13:18 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209080629.24676-2-wafgo01@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: i2c-cbus-gpio: use items list for fixed 3-entry
-  gpios property
-- [Low] dt-bindings: i2c-cbus-gpio: fix example gpios brackets,
-  whitespace, and flags
---
+On Wed, Dec 09, 2026 at 09:06:26AM +0100, Wadim Mueller wrote:
+> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
+> register window (0x100 instead of 0x4c), so it cannot fall back to
+> brcm,bcm4908-twd.
+> 
+> Reviewed-by: Linus Walleij <linusw@kernel.org>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
-commit 2f037e4ce17216dc1a913a6c4bcc8e8e531c2a21
-Author: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
+Best regards,
+Krzysztof
 
-This commit converts the Nokia CBUS GPIO controller devicetree binding from
-legacy text format to DT schema YAML.
-
-> diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml b/D=
-ocumentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-> new file mode 100644
-> index 0000000000000..b73acebe517df
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-
-[ ... ]
-
-> +  gpios:
-> +    minItems: 3
-> +    maxItems: 3
-> +    description: GPIOs for CLK, DAT and SEL signals, in that order.
-
-[Severity: Low]
-Should gpios use an items list with a description for each entry instead
-of minItems/maxItems and a single free-form description?
-
-Because cbus_i2c_probe() expects three positional entries (clock, data,
-and select), DT binding convention is to document each entry under items,
-which also implies the three-entry count without explicit minItems and
-maxItems.
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    i2c {
-> +        compatible =3D "i2c-cbus-gpio";
-> +        gpios =3D <&gpio 66 0 /* clk */
-> +                 &gpio 65 0 /* dat */
-> +                 &gpio 64 0 /* sel */>;
-
-[Severity: Low]
-Does this gpios example fail dt-check-style in strict mode?
-
-Stripping the /* sel */ comment leaves a trailing space before '>',
-triggering the "extra whitespace inside <...>" check in
-scripts/dtc/dt-check-style.
-
-Per dts-coding-style.rst, each multi-cell entry should be wrapped in its
-own <> separated by commas with comments outside the brackets.  Per
-writing-schema.rst, the raw 0 flags should also use standard defines
-such as GPIO_ACTIVE_HIGH from dt-bindings/gpio/gpio.h.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210080256.4798=
-46-1-ankitkhushwaha.linux@gmail.com?part=3D1
