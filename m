@@ -1,105 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920510;
-	b=wCgi/mcqdoltTVJ8qeN0yYpvjuyymnvrv3TxvQc4Ubz+VIRGRbLW62aMrVySkg0+uTmg
-	 Fp9+z4IMe2TttQfbKArUkGTSBGMWreEtFTqD3jlgGlJyB2W3WARFE6nqhwA9bZpBULWqQ
-	 4K9+F4GPtyQpcF58xkM7KZNHNRkWe2YYFrZU3cwFjAe3JoVRCrlDFTqvNooMPlS7/n2Xk
-	 qosJKIwnjDQx6gcXNdfxmabD0wsGJ/ZXFfsCtAIUkAvfc7n2WMkLeWYL9XjwahFti4HP/
-	 /1dom/SPj2nSciEEOTMVqqGATV7Qy0TTPkWwuiAdkUr91trFu0o/pDunESsZaTkyTcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y0afMtNspxb8LPI7lqZRv/BtNJKKx45QEE4VDEAq4KU=;
-	b=oBv25TydnWpElKrmx8zH46mCe3PFSCBUEgusLkburWDMlwhoC6DXKcydHRNz7KEEtOXc
-	 Y7IYQpL/bF9Zkfxs83dsIKcaM01wkH4fF2KEv9COH/4hayXM+uAzGmw9PBGxp8z7/iRgn
-	 TZIFeXeA/N6SsKIAkVpsT9ceehPt48fcXSoIbvYhNxNBkj2+6nVZkOjcF+moUfRBf7zWF
-	 7KpTB3EPkULb6nSghmJQf8T+PyxJnr3UYNwC7A39PmBf80rltFYAqqP28/s8HSsNcrHmr
-	 o7N+hKkhbfFBg7U6RoW8qodO12QjfmXjwvgdiHC9h30XQVSuiLqWSJ+1i1Z4SDjOosg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBJjbYK6;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920775;
+	b=kKnI/WAXiL+BRHqUxhxdMp4CZEDv5ZgJnRDNCM1fUcqGg0B9uzespOEvf95hBfwqW6h3
+	 es2PoEzSTOORbshPulFe0QdWicFyqhSdhqYcb2nOwgeMAzGBfJMxN2GHCZe5khCzORtKb
+	 t2Uqt+niHgWO8M61mbIk3LiZa7mcHJdqKap3WFuyrJOTF/fDQ6/SEE4LO6C8KwLDOTm65
+	 nX5LcRYTeAHaS7EVDZB8IetrnNC9Y46XFdHv59jgAB5KpkzJ+n8ZeFyVGXbzV1kHP5xVD
+	 JfM0lhCQlOwiyUtZtUekew/cPvwIEqjvvxd5T+3eAgMqm0r1PtR77tQfR8V554yDuZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920775;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=FpuKEWtxt0srSwFPy6LaybwrzHAg1sf9DnwPelW4KcdXNcJoiugr+lZbWWAl3IsXTEGe
+	 XQ6EeNKBKtm5XkASLwD9dQQ1ktQvIpAHl3VQ/NVfXxN1RiDpxY/w6bSAg+9Z+fR0jeXvE
+	 zXJ0CRDwLwyK3nL2teZHKWpfJ+pDl51veM4oPHbad2V8e0QaPEQYs/JqahjYBvgEChzCD
+	 ehbO1llAUa/ZmAytjahNOssLossHEYaiNhsntcX/kmcuoSWOcECJITUQ29ZLGePo3/zlP
+	 tx/XB/jiWfLLoESK3GLsqHM9KHqzDF/cn7FP7xd9LGbwPCs/iyj6mbxKIbnUj4DQZLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Yt0V2hss;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60A6606A339
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B60A6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B79606A31A;
+	Thu, 10 Dec 2026 16:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B79606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBJjbYK6
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso3150672eec.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:35:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920509; x=1797525309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y0afMtNspxb8LPI7lqZRv/BtNJKKx45QEE4VDEAq4KU=;
-        b=sBJjbYK6cwiYusid251aWpdyzccSQPXUG6EgTtkZ3wNcsMQhnvuZIQxw+X6p/UVO1N
-         IvZFf1ek6LWkuXvf0yV5bbyCh2FiFdfk+U1K0kym7FeEqa+joyvgrmSBtJXmom/86BNz
-         HGzkydkvkHi8BMTXC6QXjrC6+Sw8xUg8AAHZU977NUmtEfj3yrs1H/EqdUaLTEWdqBmo
-         W1dX8fG3Ab7fqMaIQv7Pog1wwfQ3s47FtaCtXilYYYquchEUtU9B7n3PxlbFIgy9FLLB
-         JZaqQnjAY3gdwgEhPaQx0pCFyxxZOFdVluyten0xY9IzWpS3OkkMsRco5MBMkhy7lS4+
-         T5bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920509; x=1797525309;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y0afMtNspxb8LPI7lqZRv/BtNJKKx45QEE4VDEAq4KU=;
-        b=VxAAgmORp8a4BnMvqW76eNeFsl6uzuitlFT4mqiTZAEDbu1/WLrJzPygUrhZdIE8Nd
-         sMS1leN5kCeRoqa0VM03C9tW6Fd5SHAVwQURZSN+LB0AC1GcokUVmraWu4U1EpEaZk6T
-         bZgcvngKOyiCqHR2FcRf5Azgd3bv3c7WbSKBOx+Qt1zQFDwREoNcfSFVCMAqfSu4vdXv
-         x20VNY8VYrx1GQvRPFss3iZaIn5zBaZlspEbNcEHrMa14YEZ/pJhu9Qo3qb3hlaHOsRq
-         8Jp0l8AUKCKXZ1+fKNZgBLOi7Fo4IFUoWlzuHI4RxZSitGqEe8EuNNiQvcutl6xJOItQ
-         B1JA==
-X-Forwarded-Encrypted: i=1; AL+hErFVdBhacKhT1PzM4TmhgWJrHrFAVx0kYzlIuRlEyiGNkns4dcQqi1x72LxYC740Kmb3q7cOOX+cpBR6@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRnEfrMkoIrocWGYsZD7tubgrewjgtAUDkzDrgA284v4OWpkV4
-	fKa/VLyfO5yH9Cm7j5OAAYfGEdb8ZgSl7rbAtFXWrJ0/cMZXG18Cihg+
-X-Gm-Gg: AZFdTZfi34EO84wuarlda//1J8iW7r0Xa+QPuL88ReG01PzytHg4rLiz8v5t0pP/gzB
-	U/Ew4+khC+PrhW5JQbvwNv18f/i+89DGSLA3FlcNq42ECe7pXRfGakR7OEXUCiltuMryakCbncc
-	AvF7akiHIOkgwRYScNG6UsJwKiYQH0kA/Hd9Z3YCNquiT9KPQ+z8R6WLlUnGyU0CsmkVIE0dqCm
-	0bbnVWNUq7U0EXMmkr3bC7gF0G/1xL7MRvSukQVQ73+JgVvLwEJoxolyHc/iGVv2zMd2m9rVRid
-	cUWH6pspLinQjg8B6mnJlW77vehs2XKqBrKF0qtDjx2ZVjkIP0xjtm1l2pY+fwDUEa69J4vnnCJ
-	Uf3ZfZAahUfzUT8vJze+I2G34qi9BvymFaO/aZP2AviCg78kjiuVUp07MhDwYrXNszl5nkkqMHl
-	y4xdK4uXz8WVeQGzoAi7cGKrAl6GgYmoDirIWv6dFV6N1Ecc1ckk0SItVtAItYV+ifnIvi7/J+X
-	P7sAmr2fMiPhzNXwWTOaXs2SyjptCMqYAL569pAvHMk3sCkgkSqhsVdPdMk4Hjksf+9TcHN9MM3
-	B5L2mM0bEAmfqpvtE9SHupn/wKffYA37gh3JEtjzzlj6e9Y0nk8N3ijqIap8Ik6bdiu/UksrIWQ
-	=
-X-Received: by 2002:a05:7300:b08f:b0:387:4b48:637c with SMTP id 5a478bee46e88-389bc5ab929mr6375682eec.8.1796920508852;
-        Thu, 10 Dec 2026 08:35:08 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef931a7sm22636391eec.15.2026.12.10.08.35.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:35:08 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 7/8] power: supply: bq257xx: Add platform device ID table
-Date: Thu, 10 Dec 2026 16:34:48 +0000
-Message-ID: <20261210163450.1573095-2-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210150003.853955-8-jerrysteve1101@gmail.com>
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com> <20261210150003.853955-8-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Yt0V2hss
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8942920013F;
+	Thu, 10 Dec 2026 17:39:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796920767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=Yt0V2hssflOvmZYCavY433DbRpFDMtZW0YAsPpLOphGcW5zrzwn3H0Xv1Z5abXwDyV4z3C
+	sso0rw4o3rmLeLVpTSaB/D1obQ2BiLqv09CK1NsLVv8c9mZ5G13x22pWkfJYYPAxDZs/wf
+	ug5V7z0YrMq9X3W0gVZ5JSi/hE4TQ1k7DVRkeuu5+5OR1s/SsF6LKlkyoRXbXNM7Qq8F6C
+	aNBntI7QiAh3MwmXm6ansO0VePi9XYsOws6iIspye0LZomrx07x0YgBayc9fe6/pkgoA85
+	rHD0KXsnWJwKO/y324tBpiD9iWXPBPK6AAxLtl0WXM9z5CD70WTL34675WWodQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796920767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iUSrvYl0fVHXEVVHc7fx0Gf2XtivroujnZg4ekDwQuo=;
+	b=fn9ispQbnNbUnPQlzSIPRscIwHr4/VYbHeUVvpRDm7jkcGdZmIJIvdFVLEOeKOXTYq15zp
+	3JelAYs7ILzPQpbw4r3qfm2fbDw1IIcUEPQ/AOscJKjEDRC1iH4/F43Wh321fmuEeubl2Y
+	FYYNyyk5EFgtt5g3sFK3xVyl3Us90M30rm77nXeGCfmFhfO0KItdmL6LTz9QfRs1c7Ojyl
+	nfIipo0wDSJmJgLNV05o92NxpPnpG4k8Nj+1Oa+I1SbqwzY0+v76/LSYiGP8XlS2OJJ/HX
+	cKMXxH1xLU7fpe0mHKq74HbpEXp1VXdSMIlRr8wppoCAAT6QixNhacFE5ENbIQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796920767; a=rsa-sha256;
+	cv=none;
+	b=fwAnVmzgtSp5tu0owuGXJhpFP5gsPde4YUS6Qvyi+vtr9bOoP77xG3oJwgBtLzB/9da13y
+	makcioecb2ezKzMQQtmzAvYue8XnLLugoNNbFSiv22nDFpCFDoufcpBmxNP4GpFeqfg0Lc
+	qBq3DQnfSse+CLwnoijtauItXiCbK186cp2U1jYaznIhIPlgkIW3v8KUV5EmT2d2PHVKyB
+	LScDmK2DiWeNWJ3z+nh2hoAAZz3D7WgdeNlUhAU3m+Oaw06lII0L+emmDyv0rG22h/WLB9
+	dhUeiWdIlw6JOuVQkgphw1lmQ66fEDGbCnN6nMh8DY5Zs+r/TOpWv9WlCnnNTQ==
+Message-ID: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset
+ handles only on success
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
+  Vignesh Raghavendra	 <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
+ Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli	
+ <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, Andrzej Hajda	
+ <andrzej.hajda@intel.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jonas Karlman	 <jonas@kwiboo.se>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli	
+ <luca.ceresoli@bootlin.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Vinod Koul	 <vkoul@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Swapnil Jakhade	 <sjakhade@cadence.com>,
+ Milind Parab <mparab@cadence.com>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, Thomas
+ Richard <thomas.richard@bootlin.com>, Gregory CLEMENT
+ <gregory.clement@bootlin.com>,  =?ISO-8859-1?Q?Th=E9o?= Lebrun	
+ <theo.lebrun@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-phy@lists.infradead.org
+Date: Thu, 10 Dec 2026 17:39:27 +0100
+In-Reply-To: <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+	 <20261210-phy-cadence-torrent-ng-v3-12-2ccdd4be45dd@bootlin.com>
+	 <0174bdcc48395c8365acaebda66e65ce240dcb8f.camel@pengutronix.de>
+	 <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,27 +116,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Jun,
+On Do, 2026-12-10 at 16:33 +0100, Benjamin Robin wrote:
+> On Thursday, December 10, 2026 at 4:20=E2=80=AFPM, Philipp Zabel wrote:
+> > On Do, 2026-12-10 at 15:57 +0100, Benjamin Robin wrote:
+> > > Retrieve clock and reset handles into local variables in tp_of_get_cl=
+k()
+> > > and tp_of_get_reset(), and store them in tp_data only after a success=
+ful
+> > > lookup. A failed lookup then leaves the corresponding zero-initialize=
+d
+> > > field NULL instead of storing an error pointer, simplifying subsequen=
+t
+> > > error handling.
+> > >=20
+> > > No functional change intended.
+> > >=20
+> > > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+> > > ---
+> > >  drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++----=
+----------
+> > >  1 file changed, 23 insertions(+), 19 deletions(-)
+> > >=20
+> > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/=
+cadence/phy-cadence-torrent.c
+> > > index 05ebed86c5db..62fc47e15de7 100644
+> > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> > > @@ -2422,38 +2422,42 @@ static int tp_clk_register(struct tp_data *tp=
+_data)
+> > >  static int tp_of_get_reset(struct tp_data *tp_data)
+> > >  {
+> > >  	struct device *dev =3D tp_data->dev;
+> > > +	struct reset_control *rst;
+> > > =20
+> > > -	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(dev,=
+ 0);
+> > > -	if (IS_ERR(tp_data->phy_rst)) {
+> > > -		dev_err(dev, "%s: failed to get reset\n",
+> > > -			dev->of_node->full_name);
+> > > -		return PTR_ERR(tp_data->phy_rst);
+> > > +	rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
+> >=20
+> > Is there a reason this reset control is not requested by its name
+> > "torrent_reset"?
+>=20
+> Hello, yes, it is simply for compatibility reasons. In most device
+> trees, the reset has no name since it is the only reset. Only the device
+> trees with "torrent_reset" and "torrent_apb" resets have names specified.
 
-On Thursday, 10 December 2026, Jun Yan wrote:
-> Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-> the driver is auto-loaded when the parent MFD device probes.
+Makes sense, thanks. Could you replace this with:
 
-Tested on an RK3588 laptop whose charger is described as "ti,bq25703a"
-(an SC8886, per its vendor device tree), on 7.4-rc6 with this series
-and CONFIG_CHARGER_BQ257XX=m: the charger module loads by itself
-through the platform:bq257xx-charger modalias, with nothing in
-modules-load.d, and reports what it did before
-(constant_charge_voltage_max 8688000, constant_charge_current_max
-2496000, input_current_limit 3000000, charging). We had carried a
-MODULE_ALIAS() patch for the same thing, as the module didn't load
-without it; it is reverted for this test.
+	rst =3D devm_reset_control_get_exclusive(dev, NULL);
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com>
+? It maps to the same call:
 
-8/8 isn't covered: CONFIG_REGULATOR_BQ257XX is not set in this config.
+	__devm_reset_control_get(dev, NULL, 0, RESET_CONTROL_EXCLUSIVE);
 
-Thanks,
-Weihong
+I'd like to remove the _by_index() API once all users are moved away
+from it.
+
+regards
+Philipp
