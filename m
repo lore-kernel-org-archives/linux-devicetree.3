@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918775;
-	b=Vy/J3Pm0lKVUxl4BTO0INWkkgJt1LHFvJ7C7kvMry+OmeFwcH8YTURDVsbcquw3ppvyq
-	 z2KclKP2QY1/tF6wwfsuZrxn2ZStOHslglDeY3rPsidqyGIh3xu4WZRH1C93lj1XfQbmi
-	 Jy4UOeUGOt07g3sYDxA8RCyqnS9r8fENQH/eUR9wI+Q/5nziPiq57Zo7SPA+HnFP3Qfea
-	 b5g6pwj0F/KeEzEWkZAVOAbxhhIu8Tw1h7dkNG4N1dL2drqtiCzgx+MYoJ7g7GndenubS
-	 m1JD3NcLGsRUbBYcZ7XCU8OfI5joQkoSqsPUz7wnUR1I4MC301qrOFmOx5YLGsjnURA==
+	b=gaQVBEVj11WlHWF6iFeOoGELlF+plTXIjj8PM++gEhFXcx32WugszlhHOFx/1FC/wdTf
+	 1F+Q41Pho1nhF2EPq5Z4hI6+i8Ja741fef2R/BeFVHzBTIBO/rovEJR0a5BjYHKa+Bpb4
+	 hPlD4PTEjR1Gns6sd5UJ+KiyR+0OPhSuh9DX5Vcl4lVs4yTeXEYrD70pFvcX/2AucT811
+	 8SpLFwFuPejQyiZhYNHUHkNahliBOwqu/mraUHeVjJq6uFZ3am+5sjoLU903P4tetqmmV
+	 /koFkOi1ZMggWhkYNEU6gspruY+RVHi8Wfmzxxa4hFY6K7oOYM5JuOByY9GB5HKakJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918775;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
@@ -14,37 +14,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=NlRCWEjIPsvtjtAvNcZeRxaLPiVJ/imkhlVbTSZHK6Y=;
-	b=s6NrNf/eXYHrQrmEf/ja/HCj4GsVV5HBTFi6m1OS6S3KE90okHGXJ1dvY7Hdxn+ffKaJ
-	 qkA2VtDY99zhQmHLYmmqppiV+mpHrH+ni+255R0OlztQQpZZrAfEwuvVXPijaCPAndSgp
-	 YLOzFJ4mKtIx159nirQWGHUaDt0ww+Ec1XA1nYVKzrxteGUqStuXr5ks6+nnlX03GwXfy
-	 J+nENLV28niQtDvP2zd9jpxjrfgVda/50DRRKKWfEgSrEcF4sv+etaLlo9FUMHL8wZeMR
-	 RYbx1lxDYGDZoOQruoFAmAAQVe9jABL4PobR+BuI77MzPPxbfQOEFVkOvJHImovQImQ==
+	bh=e69Ppa9ww8nhl+i2NG6RnySegSZc6mTwbHpmeJdb2vY=;
+	b=VfVbMx084MrWq3a8qzwkuaSRQ5+uV/A6ePWLzppp8UfGPq2Pj5GV5M9QH4x4LWfwYd/Q
+	 KdUN3xB1s1H44+3enoRRYMSVFiixtcECl2rXEE1tX6Pt6AW8erccHOlfQJUMlg1ID8Qsx
+	 iMBqa9XYz+dS9nVvXuVWpql5Xdvnh0e9uOf2v9S3LFNx1vF0Wj/IAPW/B1Xq5TUGTA9IH
+	 fnyWUO0y+sna79ZsD5oDXbQlDavv1KeON2OOaOGlh26WamMC/KAKYQPDiMOTPWD7WNhBj
+	 PKPc8v0pqFQR75/Tl9FIJ2LfzYRMkwu01hLAw+J9jyMOqkrQmLHDVosbzTHtI917xqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 973F6606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24964606A338;
 	Thu, 10 Dec 2026 16:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 973F6606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24964606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918739t00f75923
-X-QQ-Originating-IP: aT0hFfEQR23Dm2gqc165raAsNg2OfmyylGmSD5ybk5E=
+X-QQ-mid: zesmtpip2t1796918737t02a56823
+X-QQ-Originating-IP: 1udz6OltT/MWGN0UuOv+URHMzkSW9MkIB6b9NwvlXoo=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:38 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:35 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 15836488017462685787
+X-BIZMAIL-ID: 6723373052771824454
 EX-QQ-RecipientCnt: 14
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:15 +0800
-Subject: [PATCH v2 09/10] arm64: dts: qcom: kodiak: Mark secondary USB
- controller as wakeup source
+Date: Fri, 11 Dec 2026 00:05:14 +0800
+Subject: [PATCH v2 08/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
+ Correct GPIO_27 label
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-9-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-8-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -70,60 +70,61 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
  Stephen Chen <stephen@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=784; i=sophon@radxa.com;
- h=from:subject:message-id; bh=GfZ9ThSJlXXAPwzoawCMY4yQkaEgOSqhZJjp0z0lNag=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3epsVzY8Knvnsbd+2/uNR9dObewqOCd9KPGaaZvc
- zd9OHp6XUcpC4MYF4OsmCKLQjzDXPbK3GtPxUr1YOawMoEMYeDiFICL1DP8sz/+yCL9uPnpibxH
- Xe97CR95kBxfHhiyb8thgbaJx22PeDP8dwx9vm6VB8esADPNpxcjJ1YfPW776vB56wen16lw1mk
- 7sAAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=995; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=83/FPp5sBcEk0ow9LGcbWNJTuTLI+j+Ez8Em1Jq5YF0=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3cpz/jzVXd/klpofH78/6tZb+bN/TolN8nmXxgn/
+ wR/h4c6HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbSvJqR4TijqYpBrY38lfWX
+ m/1unHpxmWEBf33Q2T8vRGRy1vw7xMLwP/xr16R5FRHxglv50n6vvLJR1qnQvsKsKTjJ/xDbNo5
+ X3AA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NMGzQWUSIfvTpuMr4+rg+0PnIpUnJiwMoO4uXbOKBW27cFNrUvH2EwOd
-	3r7OzouPVGQbn4IG5skVrcNytgPSYo65fY+otQpi5Klh8nHzXegStURPSa4NSiTfO8SsLFj
-	ksL9ZFpCe7S1h2c8q1YtTzu1s/AV+IKxikfkf84GWxY42coUCGMx5+6zOgLCHv1CC/69u85
-	45zUNG9Tc4LiFrGhVuw4B6y7CB76TZv08+Zdr8rgIvqsmB5Kunlw0XOSNTZ9qKfU4wkeEFn
-	xeGJj3qdLYEehWm+cMOzlSP5bd3cuezBEWxUqWTLar/EI32mygKzwecetb0uvuh1l0VxQz+
-	77CxgyEl2u2Wks+9QBkEAyUnIRvITmUYrChsxd6Q1f3TAWaY5Jc0BltA1bdwi3moc4oTCKv
-	OK8G7FeJ6DGbgXhovVFX2snBMSKRGCYCANpTfcDkEjSnk1plO1Pxtm8atIeYY1yAcqXnLe2
-	Tmf0lMG7M7Xaf0YgzNaiSJiuyc4Chirh9KK0IW5vrFWB+67GL/ybmV4kCVg65IalAg4f/Ti
-	7HHRZ7gZgecwM26YBGbAqycdQoBOcmBg3F5OuvK4f6g3emKBtpLEKsvSyx0nl807w8e2TA6
-	uuxoSVtgZNAyP/TIU2j7Zx7gHCk7UOYXJhbZ0Gd6PvJyDIMkrCq/8e3MyKc6TraKH2frIFM
-	EcHpBw1SKj52qqFQyX2WdzdgkU92QrE9+WhNdVfREI03xMydc5CgCh+o2/IoZDSrxI8+NLc
-	Eg596kwifEdeuru5uRYbiHTJoaZo6rFNgeUP64NTljeTyRdT4smVg8EdPsKi671tMIRF0hm
-	gr6CFEbNPpLQPMc62IWWOCjf/h34YcXMf8ABqAR3OmIxyC7D9FOuBqBWa7hEsL9SAcHS3t4
-	dXDSc8TxcASEoY5rc0E+hm2HQhIu3m372a/0tSPjipn4d7pnjj07u7M2pqEn080gSnDfULZ
-	DewrdYtP86LGEnUb5dIGkzw8wBvDCQHhM4VzWCHA6tIw+77WRguuf92gZzTqRIwyApLkJqp
-	ALdXe6Pt0nsqWN+Qhvx3zUYGaQi5jd2MjpuxywqlmCZkxlE85NgXt2ktSE9/VeC5hfRXUSg
-	w==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-XMAILINFO: OJo/U4CJ+9g183FFLcGzHBET59nji17VXNC5SMy4zRXp59KA4wnBdRxH
+	KktvntRNUAagRmeBFb8/lw7AscZLwh8c4CT69zuOAgkRR9JK9vyJDDtJiGsEH6iO6xI/rbW
+	xC9A7C6FC2YGdnhOTX0crteRKd0qVadvN8elyNBQ+ePgbUtSniIg4I6NdcOI0JOOfQ0N7ZI
+	r3eU7SAh3yoJzYENw+32xxEn9nW30ARpJ8Zwsds3P97tx76PgZAnI3PLxyLQ78pDNZYgZn1
+	wO0pqfHNmtfOHr4FyQyy/KUpJKzqVnMlvNjToICvVHGHZ1BfaqB6Aikzd/qtuJpqlu//RX9
+	Dc/jufU+Zcc5sQCtnm+m+tgWRjh84BfKrtbLMzBxTDZsq72hahmIx7HVRKww4MbnmUH32V7
+	8YvvI+fOG7OOe6J0k2PHSC+YAuflFVQKCNJM7/esZw+NAFDc5b0lTfwI80YRfEcBX8xJ8Mz
+	BewRq8YRwvDVCvyJCnxPx3MNac74Usbo0tb7JX/qdRMDjfev6HedJVQNuOkBOyybiGTcYR5
+	2BNtdDzDhsWjAKA03bIOU8qHHHqMYOS3C8Y3KlfXDdiJ3nfHzJ8Ds/eGxje+Y50jVD3xcTn
+	Y0lJed+efjD2ww/4xAXtgvC3IQ3pfqXQxUHOLQAlfVqHoZyDPIK8a3QPK3i7D6OfCKFENE8
+	pSfBLkPd8f7jyTFlNDytT/dKNi1BBzIS3snh7RO9fETGm/u0H2bUpcIdBLH0GlHzvfPaFi8
+	JTbgiP5yvo68/WLVFjzoPNHOoHOhWUyTr/R8LwUeHYxMgYZ7321UJsZ9+vWWWFqmRbfnAT7
+	pq7XDFvYK64naVv9loKWwTrZN/bChU/7biK872/q7P985QH3I3KXHESPLsN+aDKWpDgYMWH
+	kpJAG0nQvpAl3qr172/osAD+LWPn4mEHpJSL6QGrhvlp3cL44DtSwFdhIEro6CZWbVlGzmj
+	8xvlLJzYn4jWVB0NgcThCXa+1mZW3xSUW2QepfYKV7CrCSQOAsjwoKu/MWP00KQP7njcS1/
+	K9KEGyI56zw6zZibO23OyvQ4YftTyftrfC2fH1i860uchXysx/AK2jgvpEBbYaxtASjbinq
+	GP/AjzVKWc1yVA7STzkNX4=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 X-QQ-RECHKSPAM: 0
 
 From: Stephen Chen <stephen@radxa.com>
 
-Mark the secondary USB controller (usb_2) as a wakeup source so that it
-can be used to wake the system from suspend.
+The label of GPIO_27 is wrong. Fix it.
 
+Fixes: ef254b12ec60 ("arm64: dts: qcom: qcs6490: Introduce Radxa Dragon Q6A")
 Signed-off-by: Stephen Chen <stephen@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/kodiak.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-index 5ebaf63312f5..42f28a8c9089 100644
---- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-@@ -4450,6 +4450,7 @@ usb_2: usb@8c00000 {
- 			maximum-speed = "high-speed";
- 			usb-role-switch;
- 			dma-coherent;
-+			wakeup-source;
- 
- 			port {
- 				usb2_role_switch: endpoint {
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+index a31daac54c6a..2b7b1a5282a8 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
+@@ -920,7 +920,7 @@ &tlmm {
+ 		/* GPIO_20 ~ GPIO_23 */
+ 		"", "", "PIN_8", "PIN_10",
+ 		/* GPIO_24 ~ GPIO_27 */
+-		"PIN_3", "PIN_5", "PIN_16", "PIN_27",
++		"PIN_3", "PIN_5", "PIN_16", "PIN_18",
+ 		/* GPIO_28 ~ GPIO_31 */
+ 		"PIN_31", "PIN_11", "PIN_32", "PIN_29",
+ 		/* GPIO_32 ~ GPIO_35 */
 
 -- 
 2.56.1
