@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903040;
-	b=fG21l86fx5mXiCrRrl3LVk1TV7+9W2Y0LMM/SPBh0C+r3mQTNAoqQ51ZgeRcBcvgjb4p
-	 /Zq91vuvzDsgRWZj5aJjMGoeumeSKPiqcS0Z177oKQZZBvhrNu9dYpLsQjX1FtqB/t4UG
-	 n9lR5CRrL57rYgYocBZtQfk3v1al71abIwAEuVXfrYmcKOUdYd38keK1TOAIyMY8v1t3M
-	 suU5CQnwFJ2ipKtakSCz4XrrWh1CirxDGvJUM8Bzy8mbEkbbyW9lR5hwGopHsjDxg0cUc
-	 Nj1TLbUiclcxExP8mcWt1ZUYqokpJO5UrPx0Mb+QSOQX6vsJ7dJoIqE1B8+/4PzvZ2Q==
+	t=1796903113;
+	b=00gR14LXZZT7HlvKDw937BuiEraq64e6ip/fRwYc+3gtLm26dCy03KT9dd3KlcX8iR5t
+	 GdP+h004oNaMOfv8OklYHLB4lhuYwpMaiq3fqOGWYCChF/Vp9PeUS7Asbvkdl8VlW8C77
+	 6I4HKnEIOiJWtnKRtOtwTdmoCVX2AjP0euL6WpgKq5QT9cwQ3Tfmza5fnY3xOu4bkt5wn
+	 1JcXqswDiGm1zw8eArmylLsmiIMYHG6JBOhLPdgQbRxCMc3uBsLXhdqS/wn8QmKRmOUNk
+	 lfYFMJFor8yWbafUsjNc8OIfNC5ABvOofLxlkueytyQ1XWRgjZEY6iYPQQqldFMTOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903040;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TJQn/ki1eoa5eJcqap6oUDHGTMkmDbcKgDM+d6bdod0=;
-	b=nwwUXo4S8DqV4oQUZS3fAAlv/vPCIMfZcF65oWNwcFGoYa/Uc4/Cm3823p6o03pL/W37
-	 1q8nY6d6G7yeoAKYC/cEQiRCtCnIm1h36VKazNxwQEgf43xiQowF37PZQJ7h0k0al6VtS
-	 9LHbh26MmX9KOMrKCZDmJPaw1HOnR/0tHoeKvTuPkVvo1It8tF7lOheNFJXZD4vmztQog
-	 TecI6kr9hSFcG+NsSx4+mJAC4l0a14WIGlErOJPgO6zf38heyuXofgol/5vVe9HiKakVI
-	 oChoe9gjvq+zy+wOasdSHYG5r7lFnXot6d/v5X6WMLFJYBQ0elS6sVcCTf5XxvmLhVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903113;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=DZ5OKnZyO3bwnvdmyMWcpacfqDyQMb0VuwtEeCK/moo=;
+	b=Jx7AGsJ7lGtZ02oIr26HcNw0uMP3ijzlkJA4iWMwD6mNGDdU5w39JEewTCGbwVPNF+OV
+	 C7g4iJvhSuEJJ+OV8994eKbifpU5dLOhXjLWgYAeir+lqReKYto26QOCFbGOKuRbGBbMJ
+	 LKB8rpr0i5okuaI6VV/rAM/5cUGhmnrLbvLgbo2yVPOrcWBCAPHeEMJk43VBSoWFhvyob
+	 vCYGPBOux1v214+Kom+UNBPhlJnH1kiaNKlQJKT7eV/lS0NTvWD486jm5UJrXWSw4Zywg
+	 RUAWTkf8S3cdyYHcltBle7SADG+KnZ93FZ8YRb2JyfkescN3CTL1/a+S0o9DF5H0mkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=En2DQJVK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31697606A325;
-	Thu, 10 Dec 2026 11:43:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=En2DQJVK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F68A1F0092B;
-	Thu, 10 Dec 2026 11:43:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903039;
-	bh=TJQn/ki1eoa5eJcqap6oUDHGTMkmDbcKgDM+d6bdod0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=En2DQJVK60BeSuXc6g/NcVleL+erl5Uk4711VzFOezmwHy8ygKcx9wLuhXUDWDysR
-	 RBLt8VfJsOe25NI0nMqhkCIcKt0QFHYxuaz04zYpcXEEakAmMSIUhpUGGL4KIF5USt
-	 PvzU1F9RDSkovNB4/GrdG57NDBYLqB23lzSiEhn5UTqLjHmuqQG+tjLJHA1dVtwtb/
-	 Ul6qcPb0Wl+nvA9wbL+fGwCw/+uXs6wewL/+Q8Ysbz4ZHEay2rcOaAidtyekOOdf2c
-	 MDoXwCPC3RAyClmFYP+4pts8mILjXM/pjTuJibZnIvzDlmqQMUj4ziZfNbhnn/3FM6
-	 4ukbJZ7La4vqQ==
-Message-ID: <sashiko-outbox-260935@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFT v4 07/14] clk: meson: c3: Model the PLL pre-divider
- as a divider clock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jian Hu" <jian.hu@amlogic.com>
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-meson_refactor_n-v4-7-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-7-c9c808b4a7ad@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0F3606A31A;
+	Thu, 10 Dec 2026 11:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: esmtpsz10t1796903017t7d9287ce
+X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13464666976083004731
+EX-QQ-RecipientCnt: 32
+Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
+Date: Thu, 10 Dec 2026 19:43:32 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,68 +51,137 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:43:59 +0000
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
+To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
+ Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
+ Daniele Briguglio <hello@superkali.me>
+References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
+ <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
+ <179581156894.3905807.15541615145912093878.b4-review@b4>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
+	QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
+	nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
+	UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
+	SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
+	tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
+	7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
+	xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
+	R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
+	jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
+	Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
+	yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
+	0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
+	7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
+	hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
+	sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: meson: c3: 1-entry prediv table reports n>=3D2 as 0 Hz and
-  drops n>1
---
+On 11/28/2026 4:32 AM, Christopher Obbard wrote:
+>> Add initial device tree support for the Radxa Dragon Q8B,
+>> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
+>> SC8280XP platform.
+>>
+>> Describe the following hardware:
+>>
+>> - UFS and microSD storage
+>> - Two M.2 M-key PCIe connectors
+>> - An M.2 E-key connector for Wi-Fi and Bluetooth
+>> - The TC9563 (QPS615) PCIe switch and its downstream topology
+>> - Two USB-C ports with DisplayPort alternate mode
+>> - USB Type-A ports
+>> - HDMI 2.1 output through the Chrontel CH7218A bridge
+>> - WCD9385 headset audio
+>> - GPU, video, ADSP and CDSP remote processors
+>> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
+>>
+>> Co-developed-by: Stephen Chen <stephen@radxa.com>
+>> Signed-off-by: Stephen Chen <stephen@radxa.com>
+>> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
+>> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
+>> Tested-by: Daniele Briguglio <hello@superkali.me>
+>> Signed-off-by: Xilin Wu <sophon@radxa.com>
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+>> index 88230c4e00ea9..cab70c36e420b 100644
+>> --- a/arch/arm64/boot/dts/qcom/Makefile
+>> +++ b/arch/arm64/boot/dts/qcom/Makefile
+>> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
+>>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
+>> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
+>> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
+>> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> new file mode 100644
+>> index 0000000000000..e0fae337ab667
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> @@ -0,0 +1,2053 @@
+>> +// SPDX-License-Identifier: BSD-3-Clause
+>> +/*
+>> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
+>> + */
+>> +
+>> +/dts-v1/;
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/leds/common.h>
+>> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>> +
+>> +#include "sc8280xp.dtsi"
+>> +#include "sc8280xp-pmics.dtsi"
+>> +
+>> +/delete-node/ &pil_video_mem;
+>> +/delete-node/ &pil_nsp1_mem;
+>> +/delete-node/ &remoteproc_nsp1;
+>> +
+>> +/ {
+>> +	model = "Radxa Dragon Q8B";
+>> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
+>> +	chassis-type = "embedded";
+>> +
+>> +	aliases {
+>> +		serial0 = &uart17;
+>> +		serial1 = &uart2;
+>> +	};
+> 
+> It would be good to include stdout-path so that userspace knows the
+> default serial console.
+> 
 
-commit eb6a4d6108872708c017932af1a289ecf826d098
-Author: Jian Hu <jian.hu@amlogic.com>
+I believe that would slow down the boot process even when the serial 
+console is not needed.
 
-clk: meson: c3: Model the PLL pre-divider as a divider clock
-
-This commit removes the dedicated n parameter from the C3 GP0, HIFI, and
-MCLK PLL DCOs and models each pre-divider as a separate divider clock.
-
-> diff --git a/drivers/clk/meson/c3-pll.c b/drivers/clk/meson/c3-pll.c
-> index dd047d17488c1..d1f53f1c7c981 100644
-> --- a/drivers/clk/meson/c3-pll.c
-> +++ b/drivers/clk/meson/c3-pll.c
-> @@ -230,6 +230,30 @@ static struct clk_regmap c3_fclk_div7 =3D {
->  	},
->  };
-> =20
-> +/* Force the pre-divider at 1 to minimize PLL jitter */
-> +static const struct clk_div_table c3_pll_prediv_div_table[] =3D {
-> +	{ .val =3D 1, .div =3D 1 },
-> +	{ /* sentinel */ }
-> +};
-> +
-> +static struct clk_regmap c3_gp0_prediv =3D {
-> +	.data =3D &(struct clk_regmap_div_data) {
-> +		.offset =3D ANACTRL_GP0PLL_CTRL0,
-> +		.shift	=3D 10,
-> +		.width	=3D 5,
-> +		.table	=3D c3_pll_prediv_div_table,
-> +		.flags =3D CLK_DIVIDER_INVALID_ZERO,
-> +	},
-> +	.hw.init =3D &(struct clk_init_data) {
-> +		.name =3D "gp0_prediv",
-> +		.ops =3D &clk_regmap_divider_ops,
-> +		.parent_data =3D &(const struct clk_parent_data) {
-> +			.fw_name =3D "top",
-> +		},
-> +		.num_parents =3D 1,
-> +	},
-> +};
-
-[Severity: Medium]
-Can c3_pll_prediv_div_table with CLK_DIVIDER_INVALID_ZERO cause valid
-hardware pre-divider values to be reported as 0 Hz?
-
-In divider_recalc_rate(), _get_table_div() returns 0 for any register value
-absent from c3_pll_prediv_div_table, not only 0.  If the bootloader leaves
-n in 2..31 on c3_gp0_prediv, c3_hifi_prediv, or c3_mclk_prediv, the PLL
-reports 0 Hz until clk_set_rate() rewrites it to 1.
-
-Previously, meson_clk_pll_recalc_rate() returned 0 only when n =3D=3D 0.
-Forcing the pre-divider to 1 also drops previously reachable n =3D 2 and
-n =3D 3 ratios on the integer-only c3_mclk_pll_dco (which has no fractional
-divider), a behavioral change not mentioned in the commit message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
-ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D7
+-- 
+Best regards,
+Xilin Wu <sophon@radxa.com>
