@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796937781;
-	b=lMFxEd9nCS86mPDkgSN76tg1Q8I4JWgkEr2vyZTDhTDEnz0sYX093vE3ggJPGhjiClPk
-	 rDpGoaDrCOe7rgOKwdST1ZpMsVW3VAEqe8R2cWbVKN4RDiXFUDmBGVxwHz4KW8CN836jF
-	 Kty1rma2jbQ3PNwyXuMO7HGUH5920/RsZ0MwElYOo6NRxcDqTJPkxM/3n+s+C1e7BCoS3
-	 1ExdRzYLt4TIynAiqKz/TI5ghgXeru/BshgU6qbsnBAxsJKO5H/2JIXoguPPyMgIJ79j6
-	 0ui67CgCS2+nKwR8aZTw9M5OgNjKDYiH1nu6+ypYPyKC9nmTOBNlhMmCM7rxdHA9MHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937781;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nAwdzx9yZ1AIAAQPlzysXb4Ijqt6KvYuJExBD9Vy6tU=;
-	b=ab1xsthJRTm4cAmWkdlSYpgIi15G7wns30ORpnvQhBmAtWvetkdHuhbAmw8ADVKANp8s
-	 3GfuFtghu/xXwIDxLbo+sJ0lik2LGakM3rjQmbfpah/20byBTpgEs/hNByVI4k1ZOcX89
-	 gPZas+w+QAChtQ8GNW2g0ifImtTR70eQG2XA1CXxHP/hefSw+RoYXHPDsnf/PQXLJJk4B
-	 z9iRrJneUskjaEJHSceKYpYlHk/wPs9PVVfK6xQ9nd7NAbgtKLjCL6NN3qy/MSbylIP9K
-	 1d70Q3nvGR3Bm08mORcGBXK1EMmrfQEd2UoxLycA+IN0mHOuzycrNn1lpfZf4yVReAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNqdfcSN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796937929;
+	b=5Y5TUGHhVgKwhLjPF8MPWtYXfcWEjnLwQvAzDx/4A5jxLqByI0pHizrBLVkYQ+8X+bMp
+	 HbGAg0KXF24HeCZr5MEoLBUP48BvICGf3yiY4WNVqV2q74WUPxltAp5H+je/YlRfPDXFu
+	 IEhaeenECgqHfXrehJjlypknpvw9Iz703zW+lJ7dAt0OtNx7gu8XrvvSMUb704M3yR902
+	 yNZ9nmYrYCFeDrdLosvhIVgByJcHgIRMT/CriQcqEOyBzRsYPhv4vtUZK+FYcB+Tw3zWn
+	 +1yVfNMbjCdEjt2hRR9jSJJ2q+9KgSAH1flR0xO7WYukoZDY7eC4BrhZd5TKrKznHhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937929;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=33cHNFfN5aZM8uoZxdlMhtEExG/xqh3Sx9BSJtNQxXM=;
+	b=cbkRW6sdENb/4uVJmdhwhyQzAswI3MswYdjvWy9nUVHTUsDT6GdHc/EVx9yCXccHkrOb
+	 xlhvwYzmHlHd2emcCZx1WG8jfAYQmW8El5NqjwJiimg4RqyUwLK5RRN969HU4/kNdNIl5
+	 cB3m/cftj2yplD2+l4oeSMAtyA+KfFS1yIpkjpk5P+YuUDE/W236x4TmKc/9umByVPRxN
+	 rYFSB/4K47ktasUf6ZJalOVbC4hqYblexae1UymERzQoN861XZPub77Dqntw0GjywfbJV
+	 KQTCxl7eDxc+QfiRkb9X2WWdh8P5Q8yPVWGLLFuWfIfe1V6acvhI1R0gm2eAAtb2pCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOo2PBh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CBF606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CBF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81776606A329
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JNqdfcSN
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba85ac95b7so16559a12.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:23:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796937779; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IT1tnPVhDfE6mFf/tqSbcsP0HpYQXYsl3lHYLt2OBl/IREFzN+/aRfMyk4O5GJaU4s
-         7SV23jGatTVxeSUoOF8vFAsooT1q15jMwgrBFRBZ85oSjvj2EyevnTBLJ+l+Hq4m75hp
-         q0tuc8cVs0ss2z6dTK2L6d9oMUlwR5REdCIoJrV17FgZ5tcFHhQzciRjKSXcyKHta4oz
-         b7nG/eb00gqbVWqD6OlSwMHOFpejJOxRpaziU3NRfSSTSFnkpIBPZMBQK+W1Kj7fFi6z
-         FRbG+Vi8kvgvzLmmV4pEf/oggxELFeuruumXWNRHjctUq92lkXy9W5HRlalQNXIY3bLr
-         hs1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nAwdzx9yZ1AIAAQPlzysXb4Ijqt6KvYuJExBD9Vy6tU=;
-        fh=YhU8QgsZdSsMmPbcFSuC8Ls3xHt/MEXfeRJC0ue4sFU=;
-        b=b7+UDhV3Kxk9WyD2hG1bRZiW1EdDmbdpCmOpam4JIgXs+hwSydtJ6JxymOebl4f1Wf
-         XmYsRW6xLigu7K2lrnFHOW4dkMKKp3OCdNAyhLnq2RjbVFCO8nNzlEGarZIct0OSeJTw
-         jYMUSUGdgMrrpOLJaSfuV9+Xetd31t+bcJQnXAMSX1A4qilh5R88Va8ZaPbyey6hh44F
-         hYEhiTXBQNp0XFPnPm3jYF4hL/2c6YZAkO6syk1gKRy/n2dA3FwFKXFL4szem3YdFadP
-         P+PUhHYgJhX+N3hT9unvp9+DKXvTMKApOtqmZlM8o6myk+Aoeyq72NYWO/AJ3PgGHeo/
-         bf+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796937779; x=1797542579; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nAwdzx9yZ1AIAAQPlzysXb4Ijqt6KvYuJExBD9Vy6tU=;
-        b=JNqdfcSNkop08cJPXdQ4TOAF/f3cZ6iTtx9D8cuPWnWTO8cAaxcOVtThynYn/9LJpI
-         ENFlPo8uNQYYav2arQ3EmeEjZgt+WTI99vFoqLvaejgcbnobP8u70/toy2Gp57UJ3QgR
-         m1aadx+R11hPtpX3goxpPu/6B5pAeeVi45WThytG1P2PxppoL74qaoE7P1wzWL91rO1H
-         81PT07RG/UgrubmPi1OFFL+5tVfjlrSFuyiyvHeQJGViijEnEwlZcMRlU3gQE9xtEXPe
-         re/4R1Jc4zHIF48iZBOawfvnxpYiDa/TBwh6yKb8S4gzJhIv/93HlNCImRzwoP/IWrM/
-         5JTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796937779; x=1797542579;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nAwdzx9yZ1AIAAQPlzysXb4Ijqt6KvYuJExBD9Vy6tU=;
-        b=K8m4/wdf/sAYsozAqerloB3Bamclb5GXvjW/2OPAr7/P/yBld9Xymq23Q3qRN8uPSS
-         XTzdup47+F3qOis/SBiI3FWJ6FSw5zEQpIHSPgLkrj9BwWDlHvsfJmMQ8LFNXF/9c0Zt
-         zW+XOVGboYnCeNKjQMa+v2cuQoZEeTd03KmTOEeI+BEx9MWkbGZWOmszlW2T0Dn4i4md
-         16whpNaUp7CJkMGzqGhTluaj66KwE0aG043d+6/WtFfKUWmRZY/nk+VnVN734UY/V8iV
-         9xVeNU4Z1jCg/ztQj1sru/u+3OqGvElaYpUN0m+dNLWc/WZ1byyEX4CZX8XjBSfnfDZR
-         lyUg==
-X-Forwarded-Encrypted: i=1; AL+hErFjNjV2DQ/7opOUHYQ0gZcYvzZ9CKhzEXYTwll0g21iOC4lUkWTP3vU6qC98fyTZ60XxdcfSetDZm9U@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuA5GM2cVDfjxlPA8W0BDRatxm8U1+ydU10GaK2+w5AtCrr/c6
-	hp4SyIlwwT8GeEC9e5nMWJ81VQlDJsZvHX6c5Q4SlLVh7DbyYfWJzf1q5bH+ZFB6yqJrK2hZpVv
-	YgwFVHWH57emZkkdlvEJyR5JKsaHakII=
-X-Gm-Gg: AZFdTZf8Djyl1bEKoGENCqTJGVmYFS8ThO0Vj9KyfFjkG2Mnyb1QzmKcsVni6j5Tu/j
-	05o6YaJV7ZyiFYuGJgL96AbHfV9zKpinUOeFD+fWr4BthXgZ0YPoqZIV+D35vE3MWs7IKp9lXAD
-	qlcOqgGn4BEdwSKsc0ACO7M+xFeKwkxHC6++c9Vcl0ADx0O1GeTlnKRgnem6Zkuf28uYflhgm9X
-	W/qIsssusHB0npl7Ce45Pw6td4HLYgpsqM5PytVlZEh6GtW6V6pPUUbm5xVDKSRDK6To0caLGbT
-	xSU9/+1rWYSRRWM6EHlkxx4wrIcC2FPxl6mj74KnTYb8Lv6BHfp8C6YJMhihlPx0forjF5dYcYq
-	uhTxutlTotV7nvjZ9X2GgwMcXkAsUf/PXZLMXjhsIN/9MYCdQtCEwefx/2aURYUGn4dsrEM4=
-X-Received: by 2002:a17:906:704f:b0:c52:3341:b4f1 with SMTP id
- a640c23a62f3a-c55d0ccf3d5mr32471166b.1.1796937778893; Thu, 10 Dec 2026
- 13:22:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuOo2PBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3313D1F0092B;
+	Thu, 10 Dec 2026 21:25:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937929;
+	bh=33cHNFfN5aZM8uoZxdlMhtEExG/xqh3Sx9BSJtNQxXM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LuOo2PBh2G400zBt+uT9vfnkgsMFx1CLQ0v/ZFBctRHcAibfPPWFW4WED1Z/RhoV2
+	 6jkAlQrB+Zr0OFLL/XQq8vrqnvzWsxf5YVfE0YfwsxG2lTC8VSU0RyvkADSOfnTYCO
+	 onVNIHv1igLNm6hpFJg3adUbihx5SzdwONplc0YopLCVv9y2Hk0OvgQ20WvRhtcWVA
+	 ndX+r6v+w9RLswLMaYUxRIckjmp2RPmYIo0UFFj/EO+rQtTxXr9zhfT6RlN0kc5Zmy
+	 TlXuQfr/f7z8sGwluT3n4RPP6TP47Z+Sr+k74gWEVVSIkZ+Zw8XOG0hya3LOAbHlkm
+	 vv3ub9EFNKZyw==
+Message-ID: <sashiko-outbox-262089@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] dt-bindings: remoteproc: ti,keystone-rproc: Convert
+ to DT schema
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bhargav Joshi" <j.bhargav.u@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
+References: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,66 +60,127 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
- <20261210-ti-omap-dts-fix-v2-5-4b0904c4688b@gmail.com> <20261210-healthy-tricky-loris-fdc2fc@quoll>
-In-Reply-To: <20261210-healthy-tricky-loris-fdc2fc@quoll>
-From: Bhargav Joshi <j.bhargav.u@gmail.com>
-Date: Fri, 11 Dec 2026 02:52:47 +0530
-X-Gm-Features: Aa3M54rr6JgCdDCPHfF24ISwPrIjrglE_vb1-f6Zex7Hyep4nQSUlKzi6eT3YfA
-Message-ID: <CAOWyW_74rf_Bju4+sxUfCKwY63U761GC1tN4qFFmbpq6Ezs6pg@mail.gmail.com>
-Subject: Re: [PATCH v2 5/8] dt-bindings: arm: omap: document missing OMAP3,
- AM35, and OMAP5 boards
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
-	Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-omap@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 10 Dec 2026 21:25:28 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: non-canonical property ordering in schema and
+  example
+- [Low] dt-bindings: fixed-entry reg and interrupts omit per-entry item
+  descriptions
+--
 
-On Thu, Dec 10, 2026 at 2:44=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On Thu, Dec 10, 2026 at 02:45:12AM +0530, Bhargav Joshi wrote:
-> > +      - description: Incostartec board variants based on TI OMAP3630
-> > +        items:
-> > +          - enum:
-> > +              - incostartec,omap3-lilly-dbb056
-> > +          - const: incostartec,omap3-lilly-a83x
-> > +          - const: ti,omap3630
-> > +          - const: ti,omap3
-> > +
-> >        - description: TI AM35 SoC based platforms
-> >          items:
-> >            - enum:
-> > -              - compulab,omap3-sbc-t3517 # CompuLab SBC-T3517 with CM-=
-T3517
->
-> This should be separate change with its own explanation.
-I will split the patch with explanation and send the revision shortly.
+commit 498b9bfeed777ac3a45c6bb75691cd8663e1a905
+Author: Bhargav Joshi <j.bhargav.u@gmail.com>
 
-Thanks,
-bhargav
->
-> > +              - compulab,omap3-cm-t3517
-> >                - teejet,mt_ventoux
-> >                - ti,am3517-craneboard     # TI AM3517 CraneBoard (TMDSE=
-VM3517)
-> >                - ti,am3517-evm            # TI AM3517 EVM (AM3517/05 TM=
-DSEVM3517)
-> >            - const: ti,am3517
-> >            - const: ti,omap3
-> >
-> > +      - description: Compulab board variants based on TI AM35
-> > +        items:
-> > +          - enum:
-> > +              - compulab,omap3-sbc-t3517
-> > +          - const: compulab,omap3-cm-t3517
->
-> Best regards,
-> Krzysztof
->
+dt-bindings: remoteproc: ti,keystone-rproc: Convert to DT schema
+
+This commit converts the TI Keystone DSP remoteproc binding from the
+legacy text format to a DT schema YAML document.
+
+> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rpr=
+oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.ya=
+ml
+> new file mode 100644
+> index 0000000000000..79510abae8ea7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
+> @@ -0,0 +1,126 @@
+
+[ ... ]
+
+> +  reg:
+> +    minItems: 3
+> +    maxItems: 3
+> +
+> +  reg-names:
+> +    items:
+> +      - const: l2sram
+> +      - const: l1pram
+> +      - const: l1dram
+> +
+> +  interrupts:
+> +    minItems: 2
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: vring
+> +      - const: exception
+
+[Severity: Low]
+Should reg and interrupts use items lists with per-entry descriptions
+instead of bare minItems/maxItems?  Both have a fixed set of entries, and
+the per-interrupt descriptions from the legacy binding (vring for virtio
+based IPC, exception for exception notification) were dropped here.
+
+> +  ti,syscon-dev:
+> +    description: Phandle and offset to syscon device
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to Keystone Device State Control node
+> +          - description: offset of the DSP boot address register
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  kick-gpios:
+> +    maxItems: 1
+> +    description:
+> +      GPIO used by the virtio IPC stack to interrupt the remote processo=
+r.
+> +
+> +  memory-region:
+> +    maxItems: 1
+> +    description:
+> +      Reserved memory node can be CMA memory node.
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - interrupt-names
+> +  - ti,syscon-dev
+> +  - resets
+> +  - kick-gpios
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    dsp@10800000 {
+> +      compatible =3D "ti,k2g-dsp";
+> +      reg =3D <0x10800000 0x00100000>,
+> +            <0x10e00000 0x00008000>,
+> +            <0x10f00000 0x00008000>;
+> +      reg-names =3D "l2sram", "l1pram", "l1dram";
+> +      power-domains =3D <&k2g_pds 0x0046>;
+> +      ti,syscon-dev =3D <&devctrl 0x844>;
+> +      resets =3D <&k2g_reset 0x0046 0x1>;
+> +      interrupts =3D <0>, <8>;
+> +      interrupt-names =3D "vring", "exception";
+> +      kick-gpios =3D <&dspgpio0 27 0>;
+> +      memory-region =3D <&dsp_common_memory>;
+> +    };
+
+[Severity: Low]
+Could properties, required, and the example follow the canonical DT
+binding property order?  Here interrupts precedes clocks in properties,
+power-domains precedes interrupts in the example, and vendor-specific
+ti,syscon-dev is placed before standard properties in all three.
+
+The canonical order is compatible, reg, reg-names, clocks, interrupts,
+interrupt-names, power-domains, remaining standard properties (resets,
+kick-gpios, memory-region), and then ti,syscon-dev.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-ti-keyston=
+e-rproc-v3-1-79a2d54db07c@gmail.com?part=3D1
