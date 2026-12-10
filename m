@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925793;
-	b=ytlP80UiZSQEOb+uMGShyGTwM0h64jxLqkzF5Oi4+8jFwnEifD0iM0NScn7MVi0CcyJT
-	 k6kb62el14RqoWQsstV78b5N/opGxJQvJM819Ol/hdpOyTwqVyWoQILs0xIjLG9UwUz0k
-	 vpV7H7iHtcPv/TZhmRHLEkHYHz6oLNC3uDotlDip/fFmSPaGdMsoAByBbSPcogUsb501Y
-	 uK3bg9VtB2WmFiNhM74MTGTXi1wp36PROstuyZm7Fuf4mPHHwT+ZZhMmyKhd0defCyRX3
-	 YfMbHPQWK5+JY6i26BVPNY0nXLevHjpV7HfLAidNtpJTYCVovan++P1qbW6XfvMj2xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925793;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LHWknqXT1kNr+pK6OrXIoLxlR9zhQcchwqk5Yw+M9Dg=;
-	b=ghGtg9KHpd5YwH4f9BHHtwLynXVwhN6XtPmd1a6TzKbao3KYxyW89y1IqaWcxRAudAJP
-	 qE5VwnNn692hclq8fXOyxuaaWv3/u05ABNUx30yxp3ckWNzHZWfsseM20MJpeH9nO3sEU
-	 PBayhT2ozzG9VvJM+K5U8dvfyhBIHBQQOrYWhHGrsTtktkrYyIv9rDIFElFN4anI3ME+V
-	 8qdTGQ7116mM582UzMNv2BwHJ+qfoNIEkl9Sm24svyTCoR480fMzDuNWKyCtK8VHr1t5b
-	 JyiG56kTEY5LB206OM6kmtSnL0qlYN4TUWrIl1bxVkxIblwjOcerYOKhg5pqVXLs5Dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKyY5nnW;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796925852;
+	b=XKQD19ZOVN88LGfjBt3dEVpgpUGl4ZzOe06rD+V2cLqQtRMmAbaCa7inLoY1oRyMXJod
+	 Xk0wAKoq2Zdizn73NqyIjDR6B/QuB4TqFW3O4KMxTPLiqyaflCA70i1AEBABBEijBGJA5
+	 6RgLuPGZ8TXS7iguZEiHoQz7SY67ySTWnv5CeQbZEN0aXrcTvLAAcocLdqfw9JUBVrGk1
+	 VjiKxhdVZtrS5fsI1Hzk0WhO6XFp2fQi8y13REnq4u3Ic6WYv6RP/mtlF9Cup6G2UyDYe
+	 lqEMqaTApwX8eb1FBvLCYgKxmnv90jVgrP1uoD5AG7mALIHgfGs5t23FRFAXWJ3L0fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925852;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
+	b=Ns+WpfvvGw1KpMSymlYJtqf28yIxjTsTvSdo2i7SUsQGeBmjEZ/6bBYP5ABX7ZrbIFDr
+	 9+6flu1W0YYvxtUH1ck7R9Uqgm9QtNvAvio8YCRjmTK8+06KZcSAfQP/e2GG4DggqiN7w
+	 mSv8EWJ9TfwxKWcWoHKCOMjlOQHQ1VtRg9l5uWxqeHiphuS1CwWyvCj2GF0Fiai/Y0IIU
+	 zHeAjG0xy1yJc8abFQ7HoKHMPZIBlMFjU3MWfBjJrDwR+l060yiDNWiC40AGtJdY8J+Ur
+	 4euTOuW7F86/2x3HhoRys6j1BHGCnfP2u+eLxj+L96vN4M/S0KMwrTlEYmrC6C7Ue3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kt8vvP1v;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57894606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70FB606A334;
+	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKyY5nnW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28AA1F0092B;
-	Thu, 10 Dec 2026 18:03:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kt8vvP1v
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796925851;
+	b=A1RVukdPw/mCjtNgNMpaqAKOhvjFIivUOvBLoAk7NJgMTtgJdBjh3zHrAoMdPIi+9oy/
+	 /mGMCUf2tAjGxdSsxDMuRVDBc3eaMZpsgSYx4//MW17H3wpfA/VMg5GTzqjY3Md81DUIs
+	 Orv8NSpL49Ccd04cTWyaxK7OunvN4OC0SsrjFDFk0XMCuwjXkI6/qZAB3R8A9ZU2aJ8p5
+	 v2RhTQo5Rb2I6vT2rttCfwaUMpgmTD0ol6xeBpXxVieybo61No8GEcb2WGE0v55PQkzBK
+	 cTfHQ2lrqfqURfQgJ/FYcj4rsbQwD62txGZFHWpD6E3yNhz+B2OPz3C+1LD59cPLL2g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796925851;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
+	b=knCvUNApjijNCnobXFojADQN8dlMaB7FQX50zNTbGnGRqCGuBMnddDUum+UwUxZQ9T6p
+	 tYedH/IQV7L49yyMG5mGHvts77A5GbOUnxQfYFI7YYqR+1QMJ57WWIQuSCvp3yg4DXKnX
+	 lLQmREIZnPxVW8KuEioOI8RhgL7iZYBuCy2eJWef6ubSDahyc83eHLKmzqT1Et5dEjwdg
+	 ksT5GRLEb/gC0pjx4LJhqXdooQh73Jfioco5X38rKxiuaz+JTX4ZuOUJtvrtA5lVhy6YC
+	 o2XFVLjyPQ4AtqBLYdF/RyuobLDYttzOF+mb1VWCscvPpAQjjbsVW0kcyHenYk9+V/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B76F1F00936;
+	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925793;
-	bh=LHWknqXT1kNr+pK6OrXIoLxlR9zhQcchwqk5Yw+M9Dg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NKyY5nnWyCV+5+V6kBcU60vprm0ySA0nk+JmIUjwfX70QsPNGCQ4kcDkf9SqQpj4p
-	 vnKZj4JOecq6fHkSIvtiyuT+jCcMoeQiIBjhCJVCfyDsjgsmqxjon8S/Q3bvE6kHm+
-	 9JBnAKnS46cduQ2fP8gqJqgwUZenVS4pOQAqxB3ddhhVb8VMsAQGRbtjMbiMtcJcX8
-	 ZIwu7UHq0b7Ii4Qn4AGx/W4jh7UABU0i2qO6UGw8kDHL2woQgmBXCozzfA+DuFWmNP
-	 GmBZJzytrA3GrhtmjzxkkSctkcVIPDklsftMDYwLLOiuOkkUVntLFCkZszZ7MrQ7gq
-	 UvlApdy6xfriw==
-Message-ID: <sashiko-outbox-261802@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/21] phy: cadence-torrent: unify link configuration
- in the probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-15-2ccdd4be45dd@bootlin.com>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-15-2ccdd4be45dd@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796925851;
+	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Kt8vvP1vTJujqttkeeUIr/QZo230P4CIT6gDLcsTDcsErhS8iKEUTrwXN/OwgZZbx
+	 +84w4aGR9+ciAnU0+ESCgETy5fUsMoJugf5DY2hBB8rUtqXDrUx3LQalHDk5ABzpE7
+	 zsQrU2n9880lHmD4gC9Zv14ag00ARbRtnCFhzclR3a39Dcj416pts4HnBNo0Tn2lFx
+	 yT5sm+Taqhb9SoUeroVGPXQNrN/tl4Q+JkgLO8ipgd/u8HEKVcOHL2qFK/lKLeloCG
+	 feR6qKFPO6cHQ9VCWipPoudRGx6L7ocRKAUG0K+qpU8c+uwpcMpdydH5JsqdK+biOd
+	 wEN/1fv3yvcmw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9107852245;
+	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 12:04:10 -0600
+Subject: [PATCH RFC ath-next 1/3] dt-bindings: net: wireless: ath12k: allow
+ ieee80211-freq-limit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,287 +83,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:03:12 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-b4-ath12k-of-freq-limit-v1-1-c20839fbc8f5@gmail.com>
+References: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
+In-Reply-To: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ devicetree@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925849; l=3091;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=nolxtEHcTWMUFSnHxZayWK2g9p5BewwzB66NjzGnpRI=;
+ b=GmY3QYj4K3YEXWRAV1ff+XPlVvZoCm8dVDHQnTviprqUhP6f0JFf8FDAZNa79T4RMt2A1wcq6
+ v64fsjZ1HiLDjWCHZZywI+YmcwS2dAYk9vgv5dHLOuQKGbKZHpZAnB2
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] phy: cadence-torrent: tp_phy_off() resets already_configured
-  shared SERDES
-- [High] phy: cadence-torrent: tp_phy_configure() runs set_rate on reset
-  lanes
-- [Medium] phy: cadence-torrent: tp_phy_off() leaves lnk_rst asserted on
-  phy_rst error
-- [Medium] phy: cadence-torrent: tp_phy_configure() polls PMA while link
-  is in reset
-- [Medium] phy: cadence-torrent: tp_dptx_set_power_state() masks skipped
-  reset lanes
-- [Low] phy: cadence-torrent: tp_phy_on() mixes guard(mutex) with goto
-  unwinding
---
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-commit eab06f2a3608587c40852053b82c73596feff381
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
+The ath12k bindings do not reference ieee80211.yaml, so the wifi node
+of an ath12k device cannot carry the common ieee80211-freq-limit
+property. The bindings of ath9k, ath10k, ath11k and mt76 allow it.
 
-phy: cadence-torrent: unify link configuration in the probe
+The property is needed where the firmware and the board data of a
+device announce more spectrum than its front end serves. The case at
+hand is an IPQ5332 access point with two QCN9274 cards. One of them is
+wired for 2.4 GHz only, and its board data announces 2.4, 5 and 6 GHz.
 
-This commit moves single-link PHY register configuration from phy_init()
-into probe and resume via tp_configure_links(), restricts reset handling
-to tp_phy_on() and tp_phy_off() using a mutex-protected nb_phy_on counter,
-and reworks DisplayPort bring-up so tp_dp_run() runs from phy_power_on()
-and active reconfigurations.
+Reference ieee80211.yaml and allow the property in the three ath12k
+bindings. The next patch makes the driver read it.
 
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index 2c8971388688b..40ebddcce821a 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+The change and this message were written with Claude, an AI coding
+assistant.
 
-[ ... ]
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+ Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml  | 5 +++++
+ Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml      | 5 +++++
+ .../devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml          | 5 +++++
+ 3 files changed, 15 insertions(+)
 
-> @@ -1069,15 +1108,25 @@ static int tp_dptx_set_power_state(const struct t=
-p_data *tp_data, u32 mlane, u32
->  		break;
->  	}
-> =20
-> +	/* Do not got to power state A3 if the associated lanes are in reset */
-> +	reset_msk =3D 0x0F;
-> +	if (powerstate =3D=3D POWERSTATE_A3)
-> +		reset_msk &=3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> +
->  	/* Select values of registers and mask, depending on enabled lane count=
-. */
->  	for (u32 i =3D 0; i < num_lanes; ++i) {
-> -		value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
-> +		if (reset_msk & BIT(mlane + i))
-> +			value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
->  		mask |=3D PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane=
- + i);
->  	}
-> =20
->  	/* Set power state A<n>. */
->  	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
-> =20
-> +	/* If not power state change was requested */
-> +	if (!value)
-> +		return 0;
-> +
->  	/* Wait, until PHY acknowledges power state completion. */
->  	addr =3D tp_data->base + PHY_PMA_XCVR_POWER_STATE_ACK;
->  	ret =3D readl_poll_timeout(addr, read_val, (read_val & mask) =3D=3D val=
-ue, 0,
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
+index fa64c8aa56f51..bf4d05ab09fbd 100644
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
+@@ -52,6 +52,8 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  ieee80211-freq-limit: true
++
+   qcom,calibration-variant:
+     $ref: /schemas/types.yaml#/definitions/string
+     description:
+@@ -84,6 +86,9 @@ required:
+   - compatible
+   - reg
+ 
++allOf:
++  - $ref: ieee80211.yaml#
++
+ additionalProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
+index cf3e1fd99c12d..11f64085c7be5 100644
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
+@@ -21,6 +21,8 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  ieee80211-freq-limit: true
++
+   firmware-name:
+     maxItems: 1
+     description:
+@@ -73,6 +75,9 @@ required:
+   - vddpcie0p9-supply
+   - vddpcie1p8-supply
+ 
++allOf:
++  - $ref: ieee80211.yaml#
++
+ additionalProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
+index 18cd91e2728cf..3596c69e4172f 100644
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
+@@ -22,6 +22,8 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  ieee80211-freq-limit: true
++
+   clocks:
+     items:
+       - description: XO clock used for copy engine
+@@ -210,6 +212,9 @@ required:
+   - qcom,smem-states
+   - qcom,smem-state-names
+ 
++allOf:
++  - $ref: ieee80211.yaml#
++
+ additionalProperties: false
+ 
+ examples:
 
-[Severity: Medium]
-Should the mask update also be inside the if (reset_msk & BIT(mlane + i))
-block?
+-- 
+2.43.0
 
-tp_dp_set_rate() now passes link->max_lanes here.  When link->num_lanes is
-less than link->max_lanes, lanes held in reset in PHY_RESET are omitted
-from value, but mask still includes them.  readl_poll_timeout() then
-requires PHY_PMA_XCVR_POWER_STATE_ACK to read 0 on those skipped lanes,
-which would time out with -ETIMEDOUT if a reset lane reports non-zero bits.
 
-[ ... ]
-
-> @@ -1460,25 +1454,28 @@ static void tp_dp_set_voltages(const struct tp_da=
-ta *tp_data, const struct tp_li
-> =20
->  static int tp_phy_configure(struct phy *phy, union phy_configure_opts *o=
-pts)
->  {
-> -	struct tp_link *link =3D phy_get_drvdata(phy);
->  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> +	struct tp_link *link =3D phy_get_drvdata(phy);
-> +	bool run_needed =3D false;
->  	int ret;
-> =20
-> +	guard(mutex)(&tp_data->lock);
-> +
->  	if (tp_data->already_configured)
->  		return 0;
-> =20
-> +	if (link->phy_type !=3D TYPE_DP)
-> +		return -EINVAL;
-> +
->  	ret =3D tp_dp_verify_config(link, &opts->dp);
->  	if (ret) {
->  		dev_err(&phy->dev, "invalid params for phy configure\n");
->  		return ret;
->  	}
-> =20
-> -	if (opts->dp.set_lanes) {
-> -		ret =3D tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-> -		if (ret) {
-> -			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
-> -			return ret;
-> -		}
-> +	if (opts->dp.set_lanes && opts->dp.lanes !=3D link->num_lanes) {
-> +		tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-> +		run_needed =3D true;
->  	}
-> =20
->  	/* ignore rate configuration if the reference clock frequency is unknown
-> @@ -1487,14 +1484,19 @@ static int tp_phy_configure(struct phy *phy, unio=
-n phy_configure_opts *opts)
->  	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
->  		ret =3D tp_dp_set_rate(tp_data, link, &opts->dp);
->  		if (ret) {
-> -			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
-> +			dev_err(&phy->dev, "Set rate failed\n");
->  			return ret;
->  		}
-> +		run_needed =3D true;
->  	}
-
-[Severity: High]
-Can tp_dp_set_rate() succeed right after tp_dp_set_lanes() resets the
-lanes and clears PHY_PMA_XCVR_PLLCLK_EN?
-
-cdns_mhdp_link_training_init() sets both set_lanes and set_rate in a
-single phy_configure() call.  When the lane count changes,
-tp_dp_set_lanes() now resets the lanes, leaves active PHY_RESET bits at 1,
-and clears PHY_PMA_XCVR_PLLCLK_EN without waiting for PHY_PMA_CMN_READY.
-
-tp_dp_set_rate() then requests POWERSTATE_A3 on those freshly reset,
-unclocked lanes and times out polling PHY_PMA_XCVR_POWER_STATE_ACK,
-breaking DisplayPort link training.  Running tp_dp_set_rate() before
-tp_dp_set_lanes() or skipping the A3 teardown after a reset avoids this.
-
->  	if (opts->dp.set_voltages)
->  		tp_dp_set_voltages(tp_data, link, &opts->dp);
-> =20
-> +	/* Restart the link after reconfiguration if it was already running */
-> +	if (phy->power_count && run_needed)
-> +		ret =3D tp_dp_run(tp_data, link);
-> +
->  	return ret;
->  }
-
-[Severity: Medium]
-Does tp_phy_configure() work when called with set_rate while
-phy->power_count is 0?
-
-After tp_dp_phy_init(), active lane bits in DPTX PHY_RESET are 1 while
-link->lnk_rst and tp_data->phy_rst are still asserted.  tp_dp_set_rate()
-still runs and polls PHY_PMA_XCVR_POWER_STATE_ACK and PHY_PMA_CMN_CTRL2
-while the PHY is in reset, timing out with -ETIMEDOUT.
-
-When phy->power_count is 0, reprogramming the PLL directly with
-tp_dp_update_pll_freq() without the live PMA handshakes avoids this.
-
-> @@ -1505,46 +1507,65 @@ static int tp_phy_on(struct phy *phy)
->  	u16 val;
->  	int ret;
-> =20
-> -	if (tp_data->already_configured) {
-> -		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
-> -		usleep_range(5000, 10000);
-> -		return 0;
-> -	}
-> -
-> -	if (tp_data->nb_links =3D=3D 1) {
-> -		/* Take the PHY lane group out of reset */
-> -		reset_control_deassert(link->lnk_rst);
-> +	guard(mutex)(&tp_data->lock);
-> =20
-> +	if (tp_data->nb_phy_on =3D=3D 0) {
->  		/* Take the PHY out of reset */
->  		ret =3D reset_control_deassert(tp_data->phy_rst);
->  		if (ret)
->  			return ret;
->  	}
-> =20
-> +	/* Take the PHY lane group out of reset */
-> +	ret =3D reset_control_deassert(link->lnk_rst);
-> +	if (ret)
-> +		goto failed;
-> +
->  	/*
->  	 * Wait for cmn_ready assertion
->  	 * PHY_PMA_CMN_CTRL1[0] =3D=3D 1
->  	 */
->  	ret =3D read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_TIM=
-EOUT, false,
->  				&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
-> -	if (ret) {
-> +	if (ret < 0) {
->  		dev_err(tp_data->dev, "Timeout waiting for CMN ready\n");
-> -		return ret;
-> +		goto failed;
-> +	}
-> +
-> +	if (tp_data->already_configured) {
-> +		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
-> +		usleep_range(5000, 10000);
-> +		goto started;
->  	}
-
-[ ... ]
-
-> +started:
-> +	tp_data->nb_phy_on++;
->  	return 0;
-> +
-> +failed:
-> +	reset_control_assert(link->lnk_rst);
-> +	if (tp_data->nb_phy_on =3D=3D 0)
-> +		reset_control_assert(tp_data->phy_rst);
-> +
-> +	return ret;
->  }
-
-[Severity: Low]
-This isn't a bug, but tp_phy_on() introduces both guard(mutex) and
-goto-based error handling in the same function, which goes against the
-cleanup.h convention.  Using explicit mutex_lock()/mutex_unlock() or
-moving the locked body into a helper would avoid mixing the two styles.
-
-> @@ -1553,112 +1574,79 @@ static int tp_phy_off(struct phy *phy)
->  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
->  	int ret;
-> =20
-> -	if (tp_data->nb_links !=3D 1)
-> -		return 0;
-> +	guard(mutex)(&tp_data->lock);
-> =20
-> -	ret =3D reset_control_assert(tp_data->phy_rst);
-> +	ret =3D reset_control_assert(link->lnk_rst);
->  	if (ret)
->  		return ret;
-> =20
-> -	return reset_control_assert(link->lnk_rst);
-> +	if (tp_data->nb_phy_on =3D=3D 1) {
-> +		ret =3D reset_control_assert(tp_data->phy_rst);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: High]
-Won't asserting link->lnk_rst and tp_data->phy_rst when
-tp_data->already_configured is true break pre-configured SERDES links?
-
-nb_phy_on only counts links powered on by Linux, so powering off the last
-Linux link on a shared TI K3 SERDES asserts phy_rst (driving phy_reset_n
-low across all lanes) and tears down active remote-core links.  tp_phy_on()
-likewise deasserts both resets before checking already_configured.
-
-Even without a remote core, tp_phy_off() leaves already_configured set, so
-a later tp_phy_on() jumps to started and skips tp_dp_run() and
-PHY_PCS_ISO_LINK_CTRL polling after the reset.
-
-> +
-> +	tp_data->nb_phy_on--;
-> +	return 0;
->  }
-
-[Severity: Medium]
-If reset_control_assert(tp_data->phy_rst) fails when nb_phy_on is 1, does
-tp_phy_off() leave link->lnk_rst asserted while software still treats the
-link as powered on?
-
-Returning the error skips both decrementing nb_phy_on and decrementing
-phy->power_count in phy_power_off(), without rolling back the earlier
-reset_control_assert(link->lnk_rst).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
-e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D15
