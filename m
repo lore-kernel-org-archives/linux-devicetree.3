@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891734;
-	b=dCj4Zq06Grw4Pyil5crGiTRFZ6gKBczamxeprJDnip38LoaX3pgvKHGG9PZEBXOZO5l+
-	 o0Qx57VOVqYdfjdkufvIIBK00qVr4eCiHcRpDiDEIXfwngwo+z1Mrl+RnfQSEsZDTS5K7
-	 JWobFa0ZZNWKkdQ5OvY20Jj7uAJUafJubNG4FHaCSFKBK5DzamWf6VgdESq0mL2RlPCnU
-	 VHmSljdbMyvU1nJU7XKVw4m1uaMEKTteLUf7zHesRYGTMt0X5XxWTPytW5ryI03EdW9SE
-	 X4/Uc0p9TbJb214IvTDYsl1hDncL6+Ia/IG5JUXyrjLjYwru3OpgWnfDGaNTfIWa4tA==
+	t=1796891901;
+	b=1Mm9woESdbRz6pQ4/DugumdzcmkpdM4J4WHkuAkkIxuIXJsSHCg21bmPX5EhgEmc9NFF
+	 tIJwFrLPEN5WI/xquk4LTLGyy7reOxKzxfY1QDohhTwT/5qDifiP5ZcbuDwy4W4Uok4ik
+	 EA7aAPDE21JUhdppp9eaEvaFcEEAo4utyEk5qzzz5FzlSh3Ki5ksvqeZiAe/b/bJhaTp4
+	 iJtwMwX9665+lggMdTJN6w8qtPqP1khAWhjKEDjAIlB7Hu2JooFF4VMJskCjCnH4LmsHE
+	 uTNZOLD3t8P9XOzdnuiNaHSjRKdTFxqbK+QF8jNef2+II7y2HkwvIIQof6Ta61ptoOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891734;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Z4Z9Rv8pkZrImoF8zppD8Qh4uJvwV98noi6x0Js57Og=;
-	b=fuAcNPMliogctWx7QwxwhTRtlRXVna1fl1FVMrWQQHRqyVQJQI9y/n3zJM57R+z5n80R
-	 FDjUkZG8BDjb6Vx86aqd/YFzbziyYRt+53oSyC8qruB5rQ9WCPi3IV3LlCALInSlmdqXU
-	 5w38k3W5N27tYUHVC8JMpvbBIwJXjEPujVgTanhxNmNDzRjAly+AwSShCtifWCsGSK8ZD
-	 bii68pLeD+Obaq8RTqU63PdfNp556rr7UYKvxQKn773f1phgdwKsXmLcL9EGRDKUsc3/T
-	 DmXUriGpx0gTZvhoEkyPaBDjwW5a3DPlNQnI/BF3MqzNkvd6WSZeidaKoI0gHqKtnDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891901;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=ZHXjmq89DYR2zfotOz4zrqpbUnj9C3CP4hGWQtB1Gf4=;
+	b=rugU8ApCNb3rBhTFTZSLFlRkMCzh6UJvjk46oZNzTVaocNvcppLidHDoW4gANfB41sEi
+	 KVqTQmFG1rqIDqCHryLKVy7yRxrRHDww3w7HEc4Zk1G37h6Iv1k2Q+JdAlwCXhNLJc9cF
+	 3m4K7lk2uZa8+0Lbz/hzzu7wAKNvDyr1/3gkpyuHRdeBpmlQKxPWG68Gm9eDp/5gVctqG
+	 AfqHl5hh0qUS3ARZvK8Hv1ldYlnP/7h6Iw5x+1S9eJioZuJbJ+P0XSKCOl4pNC2TIrmNt
+	 rkTe15/7h4evn1sVcq84LMFgAHBGLuOExXuvBJd19ZhltLbLcWf7zwzLg6JxJ9S0MMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjE1uBvn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SE8+TvQi;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C639606A31A;
-	Thu, 10 Dec 2026 08:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB93606A327
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB93606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjE1uBvn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19BF91F00936;
-	Thu, 10 Dec 2026 08:35:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891734;
-	bh=Z4Z9Rv8pkZrImoF8zppD8Qh4uJvwV98noi6x0Js57Og=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bjE1uBvnJQeA44t61rLvmURMfjdnqY7NqXidg7ajIQO3g2cdl9cbZdJjGDTsRmd5L
-	 vwAEKuYoMZF1ADkT702YXQBvvSi0tfv099dEWmHJd4VE6Yc1+NXUpA6lBR+iz/x5AZ
-	 Jyo5vDUg8Ko/odp9nnpAfC4c3d4FRPN03Hz3sIKwcJuaysc9f7b1frQ2cjTtwXsRUM
-	 ojPzChwdguya/bDCU1jJIYN1yvjDXYKcFdfPdlFJcAW+mSNUfwMIasyt/nvKx105NO
-	 nLM4tVTOU68fnzfoOLznJzZ4Di6mCJOK2GLODSi1myCCad8Q49lDUUzY++M93O2qIl
-	 3jO9lcOvSAg1w==
-Message-ID: <sashiko-outbox-260538@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210082710.7-2-emfox@debian.org>
-References: <20261210082710.7-1-emfox@debian.org>
- <20261210082710.7-2-emfox@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SE8+TvQi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C01D5C08CB8;
+	Thu, 10 Dec 2026 08:38:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 56795604ED;
+	Thu, 10 Dec 2026 08:38:19 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AFA511ED0AC4;
+	Thu, 10 Dec 2026 09:38:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796891898; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ZHXjmq89DYR2zfotOz4zrqpbUnj9C3CP4hGWQtB1Gf4=;
+	b=SE8+TvQi1Tqmw+j9Dgq61W8Bn+TQq3b35vxCIITxUmOPTfD0mXMKNgddTmxjCEACMrYF1U
+	dxejQh4TQbTqDDaA3ujqqGk2NuMntaw+6dGrH4C7iNnU02M65msxrwLxl4ieveJLf/OtKI
+	ZAwpGYKWOa54JbVBICxjgYnIwKmSKY2vOlv9sqPBiSIOUKRZj/msudXuPBX3JOuzjED09y
+	CVlqzijm3NwRn+f7BGY5BWo//Rxnv/+3PGrK6qkTWhL4Fo11LN48DUeP/lGB2O4OtKGrv1
+	LA9YgVpThzTxZstdTP/eNHlfOgkcPm4R76doE7kHXSYuIw9nwhz6O0KxEKsVaA==
+From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jun Chang <jun.chang@metanoia-comm.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Randolph Sheng-Kai =?UTF-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: reset: add Metanoia MT2824
+Date: Thu, 10 Dec 2026 09:38:12 +0100
+Message-ID: <NBwKo2cxRFWWqWk2jeqYhA@bootlin.com>
+In-Reply-To: <20261209-hamstring-manlike-053fd78f18ec@spud>
+References:
+ <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
+ <20261209-uncut-elevator-f482e135e013@spud>
+ <20261209-hamstring-manlike-053fd78f18ec@spud>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,99 +75,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:35:33 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dt-bindings: clock: carving CLKGEN0 gate register into eMMC
-  PLL reg ABI
-- [Low] dt-bindings: clock: binding description references OS driver
-  policy
-- [Low] dt-bindings: clock: example includes unrelated fixed-clock
-  provider node
-- [Low] dt-bindings: clock: non-generic node name emmc-pll used in
-  example
---
+On Wednesday, 9 December 2026 at 19:02:45 CET, Conor Dooley wrote:
+> On Wed, Dec 09, 2026 at 06:00:12PM +0000, Conor Dooley wrote:
+> > On Wed, Dec 09, 2026 at 04:28:50PM +0100, Beno=C3=AEt Monin wrote:
+> > > Document the reset block found in the Metanoia MT2824 SoC.
+> > >=20
+> > > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+> > > ---
+> > >  .../bindings/reset/metanoia,mt2824-reset.yaml      | 40 ++++++++++++=
+++++++++++
+> > >  1 file changed, 40 insertions(+)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/reset/metanoia,mt2824-=
+reset.yaml b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.=
+yaml
+> > > new file mode 100644
+> > > index 000000000000..a1cbc0829927
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset.y=
+aml
+> > > @@ -0,0 +1,40 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/reset/metanoia,mt2824-reset.yaml#
+> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > +
+> > > +title: Metanoia Reset Controller
+> > > +
+> > > +maintainers:
+> > > +  - Jun Chang <jun.chang@metanoia-comm.com>
+> > > +
+> > > +description: |
+> > > +  The Metanoia MT2824 reset controller provides two reset functions:
+> > > +  a system reset request, used to reboot the SoC, and the individual
+> > > +  reset lines of the on-chip controllers.
+> > > +
+> > > +properties:
+> > > +  compatible:
+> > > +    const: metanoia,mt2824-reset
+> > > +
+> > > +  reg:
+> > > +    maxItems: 1
+> > > +
+> > > +  "#reset-cells":
+> > > +    const: 1
+> > > +
+> > > +required:
+> > > +  - compatible
+> > > +  - reg
+> > > +  - "#reset-cells"
+> > > +
+> > > +additionalProperties: false
+> > > +
+> > > +examples:
+> > > +  - |
+> > > +    reset-controller@10000000 {
+> > > +        compatible =3D "metanoia,mt2824-reset";
+> > > +        reg =3D <0x10000000 0x20>;
+> >=20
+> > Suspect region size. Please provide a relatively clean soc dts where I
+> > can see this in use, that demonstrates that this should not actual be a
+> > syscon.
+>=20
+> I found one myself, but it's not exactly conclusive.. I assume that
+> there isn't going to be $something-else at 0x1...24?
+>=20
+Yes, there is nothing at 0x10000024. The range of the RST block is only 0x20
+bytes. The next block in the memory map starts at 0x10010000.
 
-commit a305783976fddd03d8e10b2ddc58169879210a20
-Author: Emfox Zhou <emfox@debian.org>
+> >=20
+> > Thanks,
+> > Conor.
+> >=20
+> > > +        #reset-cells =3D <1>;
+> > > +    };
+> > >=20
+>=20
+>=20
+>=20
 
-dt-bindings: clock: add the MStar M7642 eMMC PLL
 
-This commit adds a Devicetree binding schema for the MStar M7642 eMMC PLL
-clock provider and registers it in MAINTAINERS.
+Best regards,
+=2D-=20
+Beno=C3=AEt Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-> diff --git a/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll=
-.yaml b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
-> new file mode 100644
-> index 0000000000000..03da95b40ba74
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mstar,m7642-emmc-pll.yaml
 
-[ ... ]
 
-> +description: |
-> +  The eMMC PLL on the MStar M7642 (sold by MediaTek as the MT9652).
-> +
-> +  The block has no continuous frequency control: it is programmed from a
-> +  table of enumerated settings, each an integer part, a 16-bit fractional
-> +  part and a post divider.  Only the rates present in that table are
-> +  accepted by the driver.
-
-[Severity: Low]
-Should this drop the reference to what the driver accepts?
-Documentation/devicetree/bindings/writing-bindings.rst asks bindings to
-describe only the hardware rather than OS or driver behavior.
-
-[ ... ]
-
-> +  reg:
-> +    items:
-> +      - description: eMMC PLL programming registers
-> +      - description: clock gate for the eMMC PLL in CLKGEN0
-> +
-> +  reg-names:
-> +    items:
-> +      - const: pll
-> +      - const: gate
-
-[Severity: Medium]
-Does carving the 4-byte CLKGEN0 gate register (0x1f201790 size 0x4 in the
-example) directly into this node's reg property create an overlapping MMIO
-binding ABI?
-
-Once CLKGEN0 is added as its own Devicetree node, its register bank will
-overlap that window, causing resource and ioremap collisions (-EBUSY) at
-probe time and unsynchronized read-modify-write races with other CLKGEN0
-clock controls.
-
-Model CLKGEN0 as its own clock-controller node with the eMMC PLL as a
-parent clock, or expose it as a syscon referenced via a phandle so CLKGEN0
-retains ownership of its MMIO range and serializes register accesses.
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    xtal: oscillator {
-> +        compatible =3D "fixed-clock";
-> +        #clock-cells =3D <0>;
-> +        clock-frequency =3D <12000000>;
-> +    };
-
-[Severity: Low]
-Can this fixed-clock node be dropped from the example?  Examples should
-only illustrate this binding and leave phandles like <&xtal> unresolved
-per writing-schema.rst, and "oscillator" is also deprecated under
-fixed-clock.yaml.
-
-> +
-> +    emmc-pll@1f247e00 {
-
-[Severity: Low]
-Would a generic device-class node name such as clock-controller@1f247e00
-(or clock@1f247e00) fit writing-bindings.rst better than emmc-pll?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210082710.7-1-=
-emfox@debian.org?part=3D1
