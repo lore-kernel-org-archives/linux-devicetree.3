@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895072;
-	b=oVJBJp5HFNYKrVQQxv2/R3efTmIQOP7j/DDPu5vuA6e7l6Lvdqv+jwqfupVYM6227Rxw
-	 AJ1bYsowDaIhhOc+BRU18WO1Dyhr5cWc4REzyXU5fQPxbZYmnAAuvfWnYgpah/uEOs5Cq
-	 M8ZWP0/RlSFM8MU0Eyur8w8y9qfQo4ebfP0gNvgZoxIz3FnNYLfnTEO+nF/vUbPCMSBiv
-	 BktrGWO/wGghkZH46pDNR0J8BrTSw4Wcya0JQlyQm4SfHx6BmRSyD5sBN4tKkoISI6LaN
-	 zpBhhM0XBi/FGYSp7R8zJONOmRPy3fVWxY94MKhmpIv/d5Qiobk8XD2MsHD6l4ACMsA==
+	t=1796895091;
+	b=Ez9op/cPMtQ1xSeSWUP8fMAnS0vbEOnV6JhSxuqmsjk/aMlAh8cKUnIssXLtskRDgGnJ
+	 06lyJVQItTM7sUuCgcBPCxMku4U1cWRzcEeH8gUCL7sJeNjotxjDYoDSMlNalu0lnKH2R
+	 bVthQASQcs9WLbuZuuYnrtnNseNnh7Ir46CUnZrNfMEvqGQukheVe9X5fhyR77e2IX0Xd
+	 ZVo9OTdtAK684uGDwDqxVJwv3lDBsw693bMT6M6CYDP/dK1opogODxIR3nJhv2QuD4UQc
+	 VMcjhi1mpl1x/x6zMmXNS5YjleLGHZweEYpU4e65Ga9TA7/aKBLxcVwRATWUVzJJ3Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895091;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HjfvrAIQfE6aRD9nnBZ2FWEPYr80HRFLyVWT+n/1sMA=;
-	b=h/6bq+s8GP9EhigiJ0I/rUBnuJm4nj991N1KnQEvkIUxTP8pFitDcpwf1cfK7Qcca88A
-	 JABZibGdz8OXkEYajFZJZrdBt1f3HxhKAaC1pmbsDPcnw8Xns5UZN/ggeevgwTMG4TNLT
-	 GcdT+zb5FVSwrgTPwVUxWWS5/XfepBvRy9Ufuz/FyvLwGKQ1pM+45+qmbke8dr5L+xLFx
-	 Qhpfhu/HH64gZwyiSLq+RwT7s0xGRv4G+bhSgBRO5+p3HXORWXWRx48Z9J+Yp9JcIvDBn
-	 0biSgwrtMtmOi2w1Jwjs5ASvmVYNmj7FjKumPXckidMUoLwjGqa1lJGB/lCp3mdWW1A==
+	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=;
+	b=DGYlEjnlp397PHj7HxdvAOdRffOE8LeDbY2Ntod9lJlRfBy9t2peGM5U/73oabd2mrNM
+	 zwXJrwiOy1BU73NIMEdDX960q5ewvV6mFxvPFlZq5Faq0gPhS71dwsWiArjuOEjOFGVYH
+	 hwUJYKQsCpt9qoxhhD1OsPkEndk99i8BHaeLd6NGnajnsXDPlUvhWtVKDXL/LTm13EEgh
+	 LZAZ/fMx221vc0JEsvDkeoE1FQEMpdYzDV1kdLJxKeZtJkUtiFdKEHdAq6WcXaF83j3Kk
+	 WGmEs2AAO5lG6zDPPs4GyGzFkVm6nlUTxlP/2mq4LXUCz/LpIJQ0+ImbupgZ7pJP3lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhi7FO7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkBoVV8r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFABD606A327
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C0C606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhi7FO7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D831F00936;
-	Thu, 10 Dec 2026 09:31:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkBoVV8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE7B1F0092B;
+	Thu, 10 Dec 2026 09:31:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895071;
-	bh=HjfvrAIQfE6aRD9nnBZ2FWEPYr80HRFLyVWT+n/1sMA=;
+	s=k20260515; t=1796895090;
+	bh=rpmvdWTkTfxCf0NLroymGyGN4HajAt920jiLNwNWixQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cOhi7FO7ytPNiGISz9xsp83yEQQX803VQpZ/g3FgbsIrqVBqKpyuwfZYPi3W+rHpT
-	 zknSEI3Y2u0ehCZMYUZfbXbq4ahFZNk98P6l4p8W3tpH8tvkuAZ8iBcVYWOrsjDKg5
-	 dhfkjiSE2YCzitEkoUGcpgV65oopXccFo7kSB4tGQmgM0r8tT84TGE/6zzRxrf8Kqg
-	 FVRihuu8eP2itEzq5zi5OQKwcmzmW+T+sc/th3knm/44MW71ey6NvfCunYVouMVTyR
-	 zlJ0RgkKqRMRTN1GxjB+Bl9z/loPaKeQWU6uJHjD2/SOgKY4VynXCxJLTw9uOFi0CZ
-	 NsMvQpzsCL4/A==
-Date: Thu, 10 Dec 2026 10:31:08 +0100
+	b=EkBoVV8rs6JPoQ+/rRmclfX/VzqAOJm4JR6qz+g7g5uYxDMN/lKIoKtEahn9l/ZaR
+	 8+HWpiPrUxIRciMXzFpM+d69yRm1Xmr3telqmza7FoQBH+ye/sidBhqUahIj4A98fH
+	 xDdfXV17DNexwJQzhcu9563slrB7Oe02FOXpSs25L1s02ofvHmfMmfH/gJtaYwpp2g
+	 YMCxEzgjWEogpj+xRDQzZHV6zyTxOAnBM3rN75r6Vdcdxic/L4RoLPchYvi6cpJ/8t
+	 Bgqn7M+0ewMxk03v6P8VOyUwWy5EIDgRbZJ2paL7uacULdKQ9IInP6m3EMsIKQnAvF
+	 3D1m2Rh0cXGOA==
+Date: Thu, 10 Dec 2026 10:31:27 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Weihong Guan <weihong.guan@gmail.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
 	Heiko Stuebner <heiko@sntech.de>, Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: nvmem: rockchip,otp: Add RV1106
-Message-ID: <20261210-melodic-versed-centipede-fbdceb@quoll>
+Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
+Message-ID: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
 References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-2-weihong.guan@gmail.com>
+ <20261203122416.682071-3-weihong.guan@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,111 +61,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203122416.682071-2-weihong.guan@gmail.com>
+In-Reply-To: <20261203122416.682071-3-weihong.guan@gmail.com>
 
-On Thu, Dec 03, 2026 at 12:24:11PM +0000, Weihong Guan wrote:
-> The RV1106 OTP controller works as the RK3568's, behind six clocks and
-> six resets: the RK3568's four (otp, apb, phy, sbpi), the arbiter's
-> the RK3588 also has (arb), and CLK_PMC_OTP / SRST_PMC_OTP (pmc), as
-> Rockchip's own RV1106 device tree lists them. The RV1103 has the same
-> block.
+On Thu, Dec 03, 2026 at 12:24:12PM +0000, Weihong Guan wrote:
+> The RV1106's OTP is read as the RK3568's: 16-bit words through the same
+> user-mode sequence, 0x80 bytes, as in Rockchip's own driver for it. It
+> only needs two more clocks, so add its data with its six clocks and the
+> compatible. The RV1103 uses the same block and compatible.
 > 
-> Allow up to six clocks and resets, and add the compatible with its
-> clock and reset names.
+> Tested on a Luckfox Pico Plus (RV1103), the node as in the binding: the
+> OTP reads "RV" 0x1103 at offset 0 and again at 0x68.
 > 
 > Assisted-by: Claude:claude-opus-5.5
-
-Drop.
-
-Please run scripts/checkpatch.pl on the patches and fix reported
-warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
-patches and (probably) fix more warnings. Some warnings can be ignored,
-especially from --strict run, but the code here looks like it needs a
-fix. Feel free to get in touch if the warning is not clear.
-
 > Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 > ---
->  .../bindings/nvmem/rockchip,otp.yaml          | 38 +++++++++++++++++--
->  1 file changed, 34 insertions(+), 4 deletions(-)
+>  drivers/nvmem/rockchip-otp.c | 16 ++++++++++++++++
+>  1 file changed, 16 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-> index 7e4d5e1c4..0db99a365 100644
-> --- a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-> +++ b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-> @@ -19,25 +19,26 @@ properties:
->        - rockchip,rk3568-otp
->        - rockchip,rk3576-otp
->        - rockchip,rk3588-otp
-> +      - rockchip,rv1106-otp
+> diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
+> index 7eb834516..43712b6f0 100644
+> --- a/drivers/nvmem/rockchip-otp.c
+> +++ b/drivers/nvmem/rockchip-otp.c
+> @@ -387,6 +387,18 @@ static const struct rockchip_data rk3588_data = {
+>  	.reg_read = rk3588_otp_read,
+>  };
 >  
->    reg:
->      maxItems: 1
->  
->    clocks:
->      minItems: 3
-> -    maxItems: 4
-> +    maxItems: 6
->  
->    clock-names:
->      minItems: 3
-> -    maxItems: 4
-> +    maxItems: 6
->  
->    resets:
->      minItems: 1
-> -    maxItems: 4
-> +    maxItems: 6
->  
->    reset-names:
->      minItems: 1
-> -    maxItems: 4
-> +    maxItems: 6
->  
->  required:
->    - compatible
-> @@ -174,6 +175,35 @@ allOf:
->              - const: apb
->              - const: arb
->  
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - rockchip,rv1106-otp
-
-No such compatible...
-
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 6
-> +        clock-names:
-> +          items:
-> +            - const: otp
-> +            - const: apb_pclk
-
-That's apb, no? Why are you changing the names?
-
-
-> +            - const: phy
-> +            - const: sbpi
-> +            - const: arb
-> +            - const: pmc
-> +        resets:
-> +          minItems: 6
-> +        reset-names:
-> +          items:
-> +            - const: otp
-> +            - const: apb
-> +            - const: phy
-> +            - const: sbpi
-> +            - const: arb
-> +            - const: pmc
+> +static const char * const rv1106_otp_clocks[] = {
+> +	"otp", "apb_pclk", "phy", "sbpi", "arb", "pmc",
+> +};
 > +
->  unevaluatedProperties: false
->  
->  examples:
-> -- 
-> 2.47.3
-> 
+> +static const struct rockchip_data rv1106_data = {
+> +	.size = 0x80,
+> +	.word_size = sizeof(u16),
+> +	.clks = rv1106_otp_clocks,
+> +	.num_clks = ARRAY_SIZE(rv1106_otp_clocks),
+> +	.reg_read = rk3568_otp_read,
+> +};
+> +
+>  static const struct of_device_id rockchip_otp_match[] = {
+>  	{
+>  		.compatible = "rockchip,px30-otp",
+> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
+>  		.compatible = "rockchip,rk3588-otp",
+>  		.data = &rk3588_data,
+>  	},
+> +	{
+> +		.compatible = "rockchip,rv1106-otp",
+
+Undocumented compatible.
+
+Best regards,
+Krzysztof
+
