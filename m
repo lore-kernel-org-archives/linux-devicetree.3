@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937222;
-	b=XbZGJdf5YSi00ZSJte8udg7uWcHVnXXmrxgMJgP5Ab9xnuGcNwAmuk3w4FE7GdqQmDg/
-	 nMwHHSyS9GBaZ3gZelwn/CWnhh+oyehjTVxCNxzXSE7fEcC02FUKmzJ71ZpbF5y/MeuWr
-	 3IXe22pkDFVD0VGrrXEGJimTvYXk4ovUWPg83aKPyyIRTB7ce02paxi+Xg9zarDmOznSi
-	 c1KPEYm6xCcr+/hmg5lm2HxNE2eVSqoS5wIRzu8WD4ZzQYk9hPvIW2yoVHX0DCA11e4DE
-	 9SjaENFzqylp3myjiExlr9nW2/WRG4e69dlh8uQzw7iZFals0TSKJ4ya1zMsvHX7tLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937222;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	b=gtihzmaCPlRc3S51BgHChTCCt64VRSRzxO+c9gZXgPWdy2im0BXWe8IQyp6fS8EXxrXw
-	 hwIGOJO3ALjPdgvi87LACzBeFcIN4KAz9ZEngTxE0Zv+DwzujAeY/+0R4D66E+4z79bqe
-	 LlB6kiS+x4rXB+ySuj3fphTJfa1JC86j6pVv0AgRcE248PjgFG8aw2rO9za/gmwyfGGgs
-	 e2wyyjkbUHjsCVs7bvqhZzHtWbJqE1QH1L4nf4Zf9D6weslZvY7H4qhpQXNlqCAkj7G9k
-	 ekDr6lWmcOH+dZxwO0QS6Y95W7R6WbkRpEsAVomswKPiLzI69FPO1P7XdsqBogx+Dag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796937455;
+	b=wmIR0vHqHHTE1e9jS4/j8EL1IqgrQ/ywPvxpMynLTne7Q5Q+JLDG0KQ65d53ENZu6vuK
+	 /+V0eiUXk5kex+GbuywLX6YUpnSSQsicjjusc6MVekzRQuRHIMMFYscXhqxe0qGskHXbJ
+	 Lwk6b74nj4TeMvUyILjgmnjztauL0RNDjsL9awn3zp465p/LVfXjHEWPceX68RV5B2L8F
+	 73vj+A8sQ9edckO/rwmo1maxZgpngubP25lfWIXa2boG85mAl8ocYTUIl1+1RpeNjksIG
+	 n3nVHy6hImNbD2ijZ2g60vtGs1k3JJ1lmZjRen28hOFnWIJO/Fb2GmkAiwazMZLt9Gw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GKbzekKRvgh3uIqqBXz6xmjeQd806RRMXf0ysScjaiM=;
+	b=uSLrLWn0+SSx2q24asCOJyMumllU+VIussxocJ5xzQhG1m/3X5zMzq8RuQ7/B5APXWBb
+	 jmiLDNLQwX4J355ukqj8mFpiEsAbP90nbP60KT4cNLiZFdPOe9Pg+gQgkMwJ6GeYzlpGl
+	 fUBKLBrdabNj/mhIhIhGWO3uS4DGQWsmNqmbygMjSpxs5C1oUCNmbZEmEeDNMPPd0UK1E
+	 GODAnpT1O3b+AnlqH4B7epjp2LpBEnAhWUIMH+XYyn4NTKaPQOeQz3WiUm8bvJiGjPn0Q
+	 7G9z9gwoqhe/TEUmR8TBXGzooHQtXWDa4DZm8zGmzOsPUx391qqhcY/nATbsJeJQFnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV39e6Mo;
+	arc=fail smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8800A606A33B;
-	Thu, 10 Dec 2026 21:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971C2606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7VXjGji
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9846C1F0092B;
-	Thu, 10 Dec 2026 21:13:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937222;
-	bh=dMEnLp/FDm/2jzJHqa/rdOtSAZX0QqX6or5CT4QQ2UA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=b7VXjGjiOhpkpz526mClOWa3Nwjra1WZqbMmUDSlcHAUWlsgzHoq2pBT0n7HITjgn
-	 vjzYcw+ffS9/MVEuCGmT6aIkLN+KQuO/bSqcG/YcWBANR4g/wFqWeMnVCL2mKtlMCC
-	 lrC6bPWYlEGKGodO25/mRw3kO8S0jFSv5HoWctGmfeX0nHuaZ/CToNDxQq0qWvbdBF
-	 ClPC0fGQ++XjlsdYVRShLxfiYg6eWDgtC62q9xNHXA0niR+JmBqYMVGgDxAYkgmnO+
-	 uhwKzj1KhKwNnwfUpMjGQ7jY0BNtJlRKc9OECIoclbfsOgamvXa6rDMkZLULbHmo4s
-	 fywe5sQ8dybuw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Frank Li
- <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Sascha Hauer
- <s.hauer@pengutronix.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, NXP S32 Linux Team
- <s32@nxp.com>, linux-kernel@vger.kernel.org, Pengutronix Kernel Team
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
- linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
- devicetree@vger.kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
- <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-Date: Thu, 10 Dec 2026 22:13:39 +0100
-Message-ID: <87ecbohm9o.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV39e6Mo
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8791443e0so12947a12.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:17:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796937453; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dnBuGO6pkVjtCnWDaWSj4aOq7daVssFlFU8PbowMZ4FmvMZbjou0+/wn8ywxzZ+Yn3
+         PK2wxafCzPNb9g7lZ7jLnxf4eaBEqCC5W98FxyaYoxa02pDSyLbv4GPsa5gHNqHnRa3s
+         EZLdtzXt+wJtxtMhzaTMcQKcdH4SwJ8OQiVYkAwKKPzXKQ5aeh4JPG0OCLHndygwD4Y8
+         FPw3spKDpgEchuwU6pTMm2CBJdRE6w93RVihPGOTwMEFMxNIO3k5HboswxUXgIePmmRy
+         cqEaEraiDBqDOg7ynep7Oe1qPPvJPwMk/ygCtQUqbdnZXCoutH/0abni8PgIrkxOlnHC
+         Qwnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GKbzekKRvgh3uIqqBXz6xmjeQd806RRMXf0ysScjaiM=;
+        fh=0kZc3k4NExL5xe0syoHIn0N8466Tv6BAAtghn3B17PU=;
+        b=DojCqYjGSL99dYoJz9QZjk3YnNgh2iQUOYqJCyeWPjTrenlO149qexl9JjDu1m4v6L
+         sTSDQR8dCp+dvc2Ig/UgRwrdATkb02E9XKrUJmGiZDJJVJPy2MZQb+AJ9byhHyLxeGP2
+         XlZiCtqhYxgB+BBQDJ1wZNiL3o3qgLUXpLnQThUgdU7TDR7jo9i6we0Tfb77P6gzqyIK
+         g4RicFmL0hIwsLPpmlIr+g0Ek75OpJcjLczcwhMqojokBnSI4eXZGXR2woNEq6YlQl/k
+         C1CWvyjZgYaGuWI+gEIIdynIfXphEWKFLK3K3Cqs81ze7OOj3nvp2W31GnEta/7eQYp4
+         hpsg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796937453; x=1797542253; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GKbzekKRvgh3uIqqBXz6xmjeQd806RRMXf0ysScjaiM=;
+        b=BV39e6ModTZAexjldRpSY8oR6XxojemLVKAM4aYm6vt7DFpF2t625KLPD51dfa5gAr
+         6GUkhuEjF3qaKOxDVJnRKkCZ4zptpAok2m9uwfp9zP5MwURr1mJLXQS8REZ4GjySwqD2
+         xnHoUNDQlM7zbTr8No6lklVAXjVJBOaDLQqZAViRwe7i5Gp5oX8ADBdAxzPaFh8QccMQ
+         ioNlDTSPYOnzxumsC3AHHJzBZ+eABnbcfCWcV5A+3R7IG2No984xXPbXOCHg4SgBGtpV
+         WOhi1yTcPhe/qy5ITjVP9R2glJlcdGgNaorSIaXWWi1dJEBTJLjwryBf+X9YUT2uXzGx
+         CZPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796937453; x=1797542253;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GKbzekKRvgh3uIqqBXz6xmjeQd806RRMXf0ysScjaiM=;
+        b=eZAaq+GjOWw7iEwpVkz2qXO4/+n8M8AgZVG9C93S4jCtx2zsAGaOYKn41TiiZL08jF
+         FL9Z4MOOnuEBfmWIJ6vW/GOgzZmE9UuPIs/6pn6e0OqpOlB+sndJrOLlfe3QpMMtWFO6
+         IhRV9C65MwT7/E+cBWjyGNuJVXE647O9a+8xL0HuH1MRtPxccW38TalV1+wrUwbfdW3Y
+         firgKdS6xdeatBIHTjY+K2Arjn/xMTX1OIrnqumXbOefkK0xzosS/PwaM0YvnXiavW9f
+         sNJgTrTu+E1SJuqeB6yugreeIkLdWDWqbrxF83Q3PY5k55j8Bq6YucY3r48M36zu7PNy
+         CNUQ==
+X-Forwarded-Encrypted: i=1; AL+hErER7OK8DPJvqtO3WvXuwl4YNhGmL/dLNwZBjZ4aUSb7yomDz/B2o58unDzG5STPv2suHwAnJ3wE5i47@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4BzfQKpcgl+JO385/UieZ36QodRLihkMkKd/I2KG2E0VSETeA
+	myZLXsvKdGhju+nNzDkzVq0ZVTNLXbBXUS5v4krDwwswdKUlSU1d9yN2fls9tV1FOH8cKt/Yt4j
+	1EGSa0U0hgyOyfhov+9R3ODl2znXRss0=
+X-Gm-Gg: AZFdTZeYL80vwFmyxIZQk02wf7mw2qRl+vqSxcRFQEYa2LlvTD2cn2aJgSnTBHH99Ue
+	lubPXq5zX05XtpE52G/5WjiutNikDAU4B/9/8cH1eNngfVvAVpBGtRJVbAE3BGLYlnPVFZCQKuc
+	4AEH1t1vIauePEq+syJoYXKRtl8CXf9lq8Hd2/rRpXkaEKmuXL0OwxhMm/fjsYMG2BhE2ycMt2m
+	9SF9nVVuTj60GgS1NBk3lF8XAqssXhj6P3nNpGS9YtIVz5WRYmfqXCYnwKUDdViPsfhBlnzrfWY
+	vpaPwye+J80kR8zZOYAGuZwmAzSOEThAezM7qFV0LGIAS1yAlukFYu6QeMm0+mrQu9V48B7eAT6
+	7RCak7QVH4yH/MnvMmZd/JRF1MMe3eZ1IvHyAx4sI/vbdMDO1bp3U90lr2PW26d4wopC//rIP3T
+	8DBv+PqNi9OPJ68vP6
+X-Received: by 2002:a17:906:704f:b0:c52:3341:b4f1 with SMTP id
+ a640c23a62f3a-c55d0ccf3d5mr31720366b.1.1796937452775; Thu, 10 Dec 2026
+ 13:17:32 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,133 +105,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261029-ti-keystone-rproc-v2-1-7fac1d72f4b3@gmail.com>
+ <179449169755.340135.1858110679427620923.robh@kernel.org> <CAOWyW_6RNmsF5=-WosGB=dUKRpmwn0pKOLgFzJkYUXQwRODWtQ@mail.gmail.com>
+ <axrLBxGFoF-rYBc6@p14s>
+In-Reply-To: <axrLBxGFoF-rYBc6@p14s>
+From: Bhargav Joshi <j.bhargav.u@gmail.com>
+Date: Fri, 11 Dec 2026 02:47:20 +0530
+X-Gm-Features: Aa3M54rUrAibq50omlLto1BTOIJ6ti9buDZiwt6udR17_8paKv3jgZLglYKFqt4
+Message-ID: <CAOWyW_4hF7LyrHKKk3_xcJarzQpLHaXviFH+sxzNHwvOVSBv2g@mail.gmail.com>
+Subject: Re: [PATCH v2] dt-bindings: remoteproc: ti,keystone-rproc: Convert to
+ DT schema
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: "Rob Herring (Arm)" <robh@kernel.org>, devicetree@vger.kernel.org, m-chawdhry@ti.com, 
+	linux-remoteproc@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, simona.toaca@nxp.com, 
+	Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, Suman Anna <s-anna@ti.com>, daniel.baluta@gmail.com, 
+	goledhruva@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
-> +/* The hwirq numbering shown at the top of the file. */
-> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
-> +					 irq_hw_number_t hwirq)
-
-You have 100 characters as I told you before. So please get rid of
-unnecessary line breaks.
-
-Not that I care much, but making these tiny helpers static instead of at
-least static inline encourages certain compilers to keep them out of line.
-
-> +/*
-> + * Every vector has a channel of its own, so the interrupt enable of the
-> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
-
-Confused: Interrupt enable masks the vector?
-
-> +static void mru_msi_handler(struct irq_desc *desc)
-> +{
-> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct mru_msi *msi = frame->msi;
-> +	bool pending = false;
-> +	unsigned int chan;
-> +
-> +	chained_irq_enter(chip, desc);
-
-As I said before:  guard_chained_irq()
-
-If at all. Carefully read:
-
-    https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
-
-> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
-> +			      struct device_node *np)
-> +{
-> +	struct device *dev = msi->dev;
-> +	void __iomem *base;
-> +	struct resource res;
-
-I gave you a link to the coding style document. 
-
-> +	unsigned int chan;
-> +	struct clk *clk;
-> +	int ret;
-> +
-> +	frame->irq = of_irq_get(np, 0);
-> +	if (frame->irq <= 0)
-> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-> +				     "%pOF: cannot get the interrupt\n", np);
-
-No?
-
-> +static int mru_msi_create_domain(struct mru_msi *msi)
-> +{
-> +	struct irq_domain_info info = {
-> +		.fwnode		= dev_fwnode(msi->dev),
-> +		.size		= msi->nvectors,
-> +		.ops		= &mru_msi_domain_ops,
-> +		.host_data	= msi,
-> +	};
-> +
-> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
-> +	if (!msi->domain)
-> +		return dev_err_probe(msi->dev, -ENOMEM,
-> +				     "failed to create the MSI parent domain\n");
-> +
-> +	return 0;
-> +}
-> +
-> +static int mru_msi_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	unsigned int nframes, i = 0;
-> +	struct mru_msi *msi;
-> +	int ret;
-> +
-> +	nframes = of_get_available_child_count(dev->of_node);
-> +	if (!nframes)
-> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
-> +
-> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
-> +	if (!msi)
-> +		return -ENOMEM;
-> +
-> +	msi->dev = dev;
-> +	msi->nframes = nframes;
-> +	msi->nvectors = nframes * MRU_NUM_CHANS;
-> +
-> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
-> +	if (!msi->used)
-> +		return -ENOMEM;
-> +
-> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
-> +		msi->frames[i].index = i;
-> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
-> +		if (ret)
-> +			return ret;
-> +
-> +		i++;
-> +	}
-> +
-> +	ret = mru_msi_create_domain(msi);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The handlers use the domain, so they are installed last. */
-> +	for (i = 0; i < nframes; i++) {
-> +		struct mru_frame *frame = &msi->frames[i];
-> +		unsigned int cpu;
-> +
-> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-> +						 frame);
-> +
-> +		if (IS_ENABLED(CONFIG_SMP)) {
-> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
-> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
-> +			if (ret)
-> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-> +					 i, ret);
-> +		}
-> +	}
-
-This ordering is broken. The domain is published and interrupts can be
-requested and enabled _before_ you establish the demux handler. So an
-edge interrupt in the underlying frame->interrupt can be lost.
-
-
+On Thu, Dec 10, 2026 at 9:23=E2=80=AFPM Mathieu Poirier
+<mathieu.poirier@linaro.org> wrote:
+>
+> On Thu, Dec 10, 2026 at 02:12:42AM +0530, Bhargav Joshi wrote:
+> > On Thu, Nov 12, 2026 at 7:25=E2=80=AFPM Rob Herring (Arm) <robh@kernel.=
+org> wrote:
+> > >
+> > >
+> > > On Thu, 29 Oct 2026 04:47:18 +0530, Bhargav Joshi wrote:
+> > > > Convert TI Keystone DSP remoteproc binding from legacy text format =
+to DT
+> > > > schema. No functional changes are introduced during conversion.
+> > > >
+> > > > Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> > > > ---
+> > > > Changes in v2:
+> > > > - Removed unnecessary refferences.
+> > > > - Rebased to latest mainline.
+> > > > - Link to v1: https://lore.kernel.org/r/20261006-ti-keystone-rproc-=
+v1-1-41f7f078b44e@gmail.com
+> > > > ---
+> > > >  .../bindings/remoteproc/ti,keystone-rproc.txt      | 182 ---------=
+------------
+> > > >  .../bindings/remoteproc/ti,keystone-rproc.yaml     | 126 +++++++++=
++++++
+> > > >  2 files changed, 126 insertions(+), 182 deletions(-)
+> > > >
+> > >
+> > > Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> > >
+> > Hi,
+> > Gentle ping on this patch, Rob has already reviewed the patch. I just w=
+anted to
+> > check if this is good to merge.
+> >
+>
+> It no longer applies to rproc-next due to this commit:
+>
+> 210278ab8b94 dt-bindings: reset: Convert the ti,syscon-reset binding to D=
+T schema
+>
+> Please rebase and I'll pick up your patch.
+sure, thanks.
+>
+> > thanks,
+> > bhargav
