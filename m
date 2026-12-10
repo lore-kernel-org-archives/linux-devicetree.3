@@ -1,115 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914081;
-	b=J0Azf5eyBJd5F1I/Jw+aw/H1P7dl5A2yv6Xo/3YrPdIf8ZhwT64VJAl6u12RF5xahh7K
-	 62UtCUQrNMuGrit5/Hw9JfNguw/7r8nvCb786h4h//suuX8XqUctoDh5MFgMM32m7tknw
-	 1U9LGQpx84Un+fRdv4opHUlxhzHq5xOa2Sv5x+gJhxraoNYC8st6DHSDzdZTfByRUIVh7
-	 GpXUyEyXlvNz5OzvnXbJZwc2QPezvrG+89S1nQoMeOvwE34prUXyFtFhgtpq0DYu8OlCx
-	 OKeQ+mBWwioy6lUJiNJyysE+oN1C21h/u4P85CWG3km7LUWy/xJqweEULsa/OU502vw==
+	t=1796914188;
+	b=vD+pJ/1LLGaPmWwOIomRiAkN7mChz9KkVWxBLql36ZqUpFHKUasdfl6fFFOrS09S60zX
+	 9z5Xpv0ovhaBxdoE8UGgydzGps/R4G9DwFRxHMgLZYjsSpwu0P4cPht5hypyB28J1Z/fS
+	 wuV8YZEXGMg9595LUrf6X5DqbfiGLoiBxpEYUJSeDfXEZfGkp5p7p12CAXi5qMkPu667f
+	 LbdLIyTn/0/YWdXSUb99IERalIFt/jWLQ6A0YUNdXxltd/O4ssmbh1w60EDrJQOnO5oMD
+	 WdE/AKWSNYA4aQqoetJlqletd75B15VLTXFJeTWqSGGlc1lWJP1jEpMdS8/1OcZNtFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914081;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-	b=E7JvUgb9+hJ296KE++6xm1b7hshXQZvEGGV89IkbcQ/d9olJrXYjs9HDHkB05/2cMdjg
-	 AfwvcQACrdbaA9lb7oGlY1Pu3aXZvQQM2isTo0x3pOX9AZJxW7Rb/i/XYjb0TNVfJ+nQb
-	 UdW+2JRq49fe+TO5KejE0gnGqgQQAb8NHlcHoa8p/xJNGdD+vcj6yVukSw7InAw+vie75
-	 UkZbJ2XcX5/XUyW0/mUxTQdjoMGMAGBSEaCWo3Bv+6LsAUXyxmngc0SDCJTVPJnHIqSSb
-	 jPTXa2SmGlrynrVmTtLmnwmuo1CqrSHwCBsj4pBkm1ORWocrT+b3TAMtZTn3/RtEkdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914188;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rMCuVWnqp1faxU+NXuSUce5Ht9yJ5oKoexedXQvI0Os=;
+	b=VQJ28cyHLoRISES1KRc/PqNUeml7we1Tc+XjvhsK/DMytOFE1FaIhbUUbR7XXhG63CwF
+	 AP3yO0c8NgFHNhdP57xyO4xXgROkdfEV6t2LRVHrJV0KwG73MQ0EBWL/NOQihWktkzerx
+	 B0fADNUBPbQxY1aa1gviinXCfsV15kJJJu6KM4xrfEP3gmWROenKq4o+w2w9JDP1Dz0CT
+	 W05x2NKMwPNQXU2zrQZy81ixvwfh+Rn636lRrbE9/4PibZLR0djXkwtGY3OppQyF7pEJh
+	 aJrDFpLzWy8ytfuZCP2zC+Wmfi6IcNns6pc6A2WBOzYoFYO/jQ0P2NmAPFz+JlJFSGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUVeC+sP;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jOtjPA/b";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3891606A338
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3891606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBF3606A32D;
+	Thu, 10 Dec 2026 14:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUVeC+sP
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so5377015e9.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:47:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914078; x=1797518878; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-        b=aUVeC+sPh0zTBytCsXRG8cmIrQW70ahTOz2oYvotJVoi84P0jjL6XyQY44SNJv5mze
-         AWwI7WLZ/HEmvD8hrPzYsWGkkzFAWvgd2+58wC18aslFMZozPBtTYLXjQuMWzc+llug6
-         LJuA4aApfnx09rgGVYHdmwyeiyDT9j5OlB9jK2W/phQS4es33JwfxDJbcB7G7xgVDKGY
-         CZpRP9LVYYvgUBTrQfyUifOhbX10T2CJiR5Izym/8mYcPn2BEVoFZNqODvr6c+QVmO37
-         wQnTGUW0ZqcItw6IGbQ7twgZF6X1nPTyhw/vW8VHZOFfi4cGzsLuSMtZff1U3BPpvXbv
-         aZ7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914078; x=1797518878;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-        b=U+R87NbolyWBN2SgM90PYeFe56lqWS01WFsEcArSXnvL/STis5Vdfm4sr3bfhR7Tyy
-         P3yU0hEEdOpp0WSl9s34W7ZMBsvcDImqr0etGfT6qTZH+fxVwEroQoYZ51vtVlKB7pW0
-         HmCfvkimzN6buAhkLRsvrsAvcV/l9GSdVWCq635fCJ1X/7VjCl1Q1V2qQNkm5PiIc2Yi
-         ZEfT3M2AGDMtyol+YNIEBBpx9/CQ88EFO8dT+YTM2bUuuZ2pK5Kik7+1nTHRpOkual7s
-         L2xinXeIXBMsau+C77z1vDhU5SsmDt6I5vPHgFcykgEOwcuc4pBnG/UGLqfDI+NGyocn
-         kJ6g==
-X-Forwarded-Encrypted: i=1; AL+hErGH/X7r0aEoOC5TDI9OYf2xYxgHII6iUCS0V/QuHZVUyZvXK9OaTgIYxdFSR6YZkv8wPm6QgkgtCiBu@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1leT4cfApugvFgnywOmx79ZMxeapRKdSZJsQp4oqHU1BWYZ7i
-	mVgSllFKkwqHSJntAv+PPpeTd+UodpsFQnlJKKePXf8djPbxnVvpnEv4
-X-Gm-Gg: AZFdTZeZg9mh5STtErYrca/de2ScVgnX1nN52rVqKaAY16VOBzRFPLtN4wXaBuSETVY
-	DX3BZVLkLyIp2xpRPf/4kC3W+ybUmTJKb4hQCBcLQsfDUwWtjotGa3C/7WHxb8uIJ1ig7Lfra6u
-	+6wr36nLaPijZmOoAfxWscQwY2BZrxilfEgL6tIYFBYWHZOEigfACD9zD2Govr7aw6/APRthFIL
-	/9SywXxnixpkpabtsrn4Xh8E/zPOBG9eTh4IMXzo94bl6l8A2iKweQ2dZdX54JTUgB4dM5UTt1D
-	j4I9d0yGM4pLQdM0OJf9eFZPhMCnqymRPQ1+JfshYWRoQRWDvGDayOmUrXfp/C7krGpmPoI+L5h
-	So75DT3ymVAoCCTksIshXlzi9Y7BPTJHV0v2QZ5HjTYUbmFfQAZvwj8VEvmRAKtj6eapdiy9XFL
-	23E2srRNVP35ulMZycNopuApKXDymanL+kREWezVtSMpIZKdI8e2bFTyXlhNNoHLGzfjt5qqicI
-	I8ugVE7j0K1Vr0mwrqJVxGx6cA6EEbBSl8RY3GEud0gsAEikIcKDSR/B9eUWrjb6mE2qGlDYMxk
-	ayuJKALei479drenttiUA+kpcBoM5O4rWGHMs9QfqrKVTlqdmX5j8yctUJtzwqs=
-X-Received: by 2002:a05:600c:c108:b0:4bc:2434:ccba with SMTP id 5b1f17b1804b1-4bc2434d488mr14909235e9.5.1796914078321;
-        Thu, 10 Dec 2026 06:47:58 -0800 (PST)
-Received: from flare5 ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02585dsm66405405e9.11.2026.12.10.06.47.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:47:57 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-crypto@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	olteanv@gmail.com
-Subject: Re: [PATCH v5 10/10] arm64: dts: qcom: Add Samsung Galaxy XR
-Date: Thu, 10 Dec 2026 14:47:07 +0000
-Message-ID: <20261210144707.3847891-1-lightofmysoul@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-261308@kernel.org>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com> <20261210-halliday-dts-v5-10-43cdd5b695dd@gmail.com> <sashiko-outbox-261308@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOtjPA/b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6ADB1F00A04;
+	Thu, 10 Dec 2026 14:49:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914188;
+	bh=rMCuVWnqp1faxU+NXuSUce5Ht9yJ5oKoexedXQvI0Os=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jOtjPA/b2ceXAb+yfVdK/vNgPleZV81nvbHGnu4OUOHmsJXRjLaAHBBmQvGSa5mFF
+	 Kd2ENtV2SNR8VsJSBKqOt5wAjMR21WwcvE77Px/q1N4E7/LprSa10hGCzHyS1sQCY0
+	 +h55OvS1otNZmYEmcaAKsvagPfvsR0w9/7sS/HGz2O8QgQO6VbM1cTkzEu/l2alGTD
+	 zEqTGSlcOu7KPhHtYwEKmZ6vvwLJbKybNW09GkqwSdHfT3tmFiRYy/dkgsvBccbOX6
+	 zaHsHmHsz12dnGFOD+5gH/9mwEbLE44vRBbO0brSe5P0p8qHsqfTwSnfAiIcRYF1ZU
+	 vf8pp7WnIXOCw==
+Message-ID: <sashiko-outbox-261351@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: firmware: ibm,arm64-accel: add yaml
+ documentation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sven Schnelle" <svens@linux.ibm.com>
+Cc: linux-s390@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261210144240.351272-3-svens@linux.ibm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-3-svens@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,13 +63,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 14:49:47 +0000
 
-On Thu, Dec 10, 2026 at 02:34:58PM +0000, sashiko-bot@kernel.org wrote:
-> - [Low] arm64: dts: qcom: invalid chassis-type value headset for
->   dt-schema 2024.4
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] MAINTAINERS: broken F: entry references nonexistent
+  ibm,arm64-accel.yaml
+- [Low] dt-bindings: commit message uses ibm,arm64-accel not
+  ibm,platform-accel
+- [Low] MAINTAINERS: S390 ARM GUEST ACCELERATION DRIVER out of
+  alphabetical order
+--
 
-"headset" is in dt-schema main, it was added after the v2026.09 release:
-https://github.com/devicetree-org/dt-schema/commit/bcb597bbb0c988b490fdd6ed08d023d6ddc538b9
+commit eee10f5c3ac2aac23a58d653efe44f71615f36e1
+Author: Sven Schnelle <svens@linux.ibm.com>
 
-Stanislav
+dt-bindings: firmware: ibm,arm64-accel: add yaml documentation
+
+This commit adds the Device Tree binding schema for the s390 ARM guest
+platform acceleration memory region and registers it in MAINTAINERS.
+
+> dt-bindings: firmware: ibm,arm64-accel: add yaml documentation
+>
+> ARM guests on s390 provide a memory region which can be used to
+> perform cryptographic/compression acceleration. Add the yaml file
+> describing ibm,arm64-accel. Also add the file to MAINTAINERS.
+
+[Severity: Low]
+Should the commit subject and body refer to ibm,platform-accel instead
+of ibm,arm64-accel?  The added schema is ibm,platform-accel.yaml and
+defines ibm,platform-accel-v1.0-cpacf and
+ibm,platform-accel-v1.0-dfltcc.
+
+[ ... ]
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 29bb1c9a5eb1f..6aff15c96b08d 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24910,6 +24910,12 @@ L:	linux-s390@vger.kernel.org
+>  S:	Supported
+>  F:	drivers/s390/scsi/zfcp_*
+> =20
+> +S390 ARM GUEST ACCELERATION DRIVER
+
+[Severity: Low]
+Is this entry out of alphabetical order?  MAINTAINERS requires entries
+to be sorted alphabetically, so this section belongs between
+S390 ARCHITECTURE and S390 COMMON I/O LAYER rather than after
+S390 ZFCP DRIVER.
+
+> +M:	Sven Schnelle <svens@linux.ibm.com>
+> +L:	linux-s390@vger.kernel.org
+> +S:	Supported
+> +F:	Documentation/devicetree/bindings/firmware/ibm,arm64-accel.yaml
+
+[Severity: Low]
+Does this F: entry reference the wrong filename?  This patch adds
+Documentation/devicetree/bindings/firmware/ibm,platform-accel.yaml,
+so scripts/get_maintainer.pl will not match the new binding and
+--self-test=3Dpatterns will report a dangling pattern.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210144240.3512=
+72-1-svens@linux.ibm.com?part=3D2
