@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920202;
-	b=r/pfIUJu9VMKKnH5fYs+d1+Ydrimc2g1am/CDXWCkox/IfKnZGCv75Lci3POSZc+LkbH
-	 aa0+zRUbtcickbWmLuixPN/ZaM+yf8k6pdw0cswhIFD/lkCc15bxp8GPJSJPZ5PN9ZV3K
-	 KDOjQambyRCVNtU7ykt3b5PHeeh+5hUMOaraCNY9GEm94Bdz5DBBRPRhaRsTBrSiz3fEc
-	 wWfAtj+9uB11Wa0Ke5wrQQcrhPa7r2x0jlydGicZAF3HwjlI7OOhAo62/R0xqdZBC5DxH
-	 1pwE4sBJMk5MEi9SyPEokfXivCJQvSnFOEPCF35aHYGcAyMyieYSkrzGkjMP4Kw5hrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920202;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X+uONJcQODjI2H/73h2RNyKa82lOY3ALdu+FC5tJHBc=;
-	b=dkpESmekiEiJ9AQvo/0OeFWA4Q77GBlKfDL2eZ/nyus91a8VTHa+rnY40ULahWeZHZnp
-	 NRl/y8rNvbJuvIfGG+aXqSQ4JAG+55LpahIuCzdPQtkWpqA8HKeubOP1lAZuRReJKYzTk
-	 2PM2hA2pJ49u0SWt4mhnjNvH5PiO3Ryr2YO/JijegWqf9Lc5E5i1uxlgIcgjVQHpHvxra
-	 hr4q8plA0RjQxkY4ZMTCT5MvRRkSWWTr9DwlXMXfH9AkqTzv5PZdksg2suUjs3CSQeK9+
-	 qy8chfuJeiAT4+r6vxEXCUGesdTpBqbcCLnHO2xtOdY26tt8adq9Ouu7fnFb79ceTzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ffoir/Um";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796920331;
+	b=KjyT8c0+DFQwBmWVAKeifFUdhmzEczwGFoRjBhlTVFFhN3J+r+Jcltrj00vs9R9tl7Pz
+	 c1iiBKlMyHSfEr4D8HcLehfGeoWYLc7II4GB0eDrgeKR26M+zOG2diUanAdhkPMuyZZcB
+	 HGC9U2dGOAUP068wJhyKVhmO5FSTIW7qFl6j1+lC9pYgkl6f1YFLN2EgivXBvUtmu69/e
+	 qz/geVYapzuO62Rfibw5ELzLpXOm3FVpIEv1qcnTCF3Rjz1DOt6Je1MOQ0DZqTz3FKET/
+	 GecAwIal/b6VjaSpgftMFM6qw7yjGlqEuRLkzwnenLsvDt4de626EGlhhU+oFIlCBAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920331;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
+	b=2Oqcbxf53V98hBwNJRXH8fvbjkX3W9hqIps+BZFdel3evXAFQsaFEP7pAu1rIlZ0I2ue
+	 Lyypr0g1aOFeh5ZjAJfRsOM5g9HRhkUYFsGHEKGodMR4gcHFJ+BMwkh+L0BL7HmNIHBRC
+	 6dw8Vave8+NUUbzmUx4WZw04x7cHXopRQgQ52CMHfJGE11uiRnJAc1q0MLcfwN8ccZCTR
+	 hOWfB/xadP0DFmNQVXBNXXwfFw68eRIGCUJVZK7gBJw+kNLaC2IZ+Ojz7NFzam2qQ0+F8
+	 o5kIt0uTpvvP1ne2rfeQj8GhbCGPivWmrIoj2bdGUA93smKyFx18G8LJMIzBpv3vA4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvmZzFiQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3908606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFF4606A31A;
+	Thu, 10 Dec 2026 16:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ffoir/Um
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3BE1F0092B;
-	Thu, 10 Dec 2026 16:30:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvmZzFiQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796920331;
+	b=BW1Bmuh8+BmRoBSBIX6FHXp6T0qnaus3bBDRKlvLxL2pwP2r4NrWszAtRbmNRp8H4mK6
+	 kyTkCuTpsBYIh/etrsj5VGgwIgUUl/RNh0rnRfDo8t9prEleSg0q0mSmcIcMZEe0/OURw
+	 s8ySTDfPHq7Ny7zz8BlkDT0j80cJygZ3I3wujes1ohsPXnsvaevig3NYBEme7B7KjhI23
+	 auJAdBRrWdib0O2r83EOloXyls8jEmGN7OfwNZ/3EMRLGM3Mqyv2XPvusD9C57GezeDa5
+	 8/PoKCl1Gf/Aa+ohBHCOSuroAxNiJtxhP4y5p9YiNex0v8DstRQ/ZBH3lSK0DMAB/3A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796920331;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
+	b=vLoWkpe4BS2C1N1CkY94BByL2zQuRh0peXJLORSvmjyfIVN6ixMVV0hs4bnfVdT5oR4v
+	 hqTcYvuZxnuNDrXxh8KjZHwh7GTtKCDbKkpG51eegbBYLTYzNO4X3usNnQtAcxyDcV4c2
+	 ONc6+9MSzkA8eqHsvv2NwAV27cuwEkvGYvvPy/CNGIeX66J7NkZGdcjee5/bbPHjcJyPb
+	 4iEGfihwBRe7eeADvhs6a87gi5Otc8yaLmrwuTM52ML1NpaFJpA7zrGOQWoSPGeHBiSXx
+	 uh3wOkZxVtgVeXHFr96x9CbdRfmMwUifo6lWH7gfjGzu54Y4MHPy217S8sxrdwe80oQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E4CF21F00936;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920202;
-	bh=X+uONJcQODjI2H/73h2RNyKa82lOY3ALdu+FC5tJHBc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ffoir/UmdvXZZJD60MKKg0omj9JbK1iJP8rx8CXF3f7sCTbOP7zwes9TEOyvzjkJ1
-	 E9YgrvYPURWWNkhQHrQydRObmZurZEo8WzWkTNVLskeHR1WCFEJA0pi3ck5zzUEgdn
-	 ZB9SwHPebl2q29TJDuSqypL57FhCBpF8U1TH3rIx0Wp1077m1jLkPz/WyGsHRdMXma
-	 dVqgTRY7tmNlM49MhQs63kmCMrmW42i1FbeUISiO6gRszohlFw/aemNrpg4PcFiFIu
-	 lAQaxCw5jUJMWR2NjKQ2RCayMuBUGuDfiJvGzXMMBDIWzNayno7bjCKKaMbpuQlN3I
-	 58gh2S3mAX0bA==
-Message-ID: <sashiko-outbox-261607@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
- vision-components,mipi-module-controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Leitner" <richard.leitner@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
-References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
- <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796920331;
+	bh=DwSWnbjqRyL9x5xeZuDvKbGcfULiyzndGUSSIcDQT9k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZvmZzFiQEk3Ao1XDsa2sV3tUtxCr915AhIYI36eChvXSu4+swZGGmsUhdlaiLx8We
+	 6GhBttmiMIAr3pzKZJesgvxO/TziCzGG9CzIeTzCk9Zi/Ckv8rntB7m+KDEqyxDet3
+	 VFsq+jC86/6ilpYxDQRdHsebvun6KCUp7XZxUqS2TN2sWN3488/hCIXIFEwL30obEp
+	 a9R43s+D40Z8H8Q9Q6GLNIppI/5gt9/Q2586aipzVW16AiL2IIhWf4JE0vcvXKAg7h
+	 zfsHqhgJeGPvoz5TL5M8ufiWGxuvTvXmeuSFHUyVOD7OSJ+ZcdRyv177M6Bp8pfZ2l
+	 1oKesfD19F1GA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 716A7521B4;
+	Thu, 10 Dec 2026 16:32:10 +0000 (UTC)
+From: Fabricio Akio via B4 Relay <devnull+fabricioakio.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 13:32:08 -0300
+Subject: [PATCH v2 1/7] ASoC: codecs: cs47l35: Add a Kconfig prompt
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,102 +82,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:30:01 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-madera-slimbus-v2-1-dab7c9fbcab1@gmail.com>
+References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+In-Reply-To: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, patches@opensource.cirrus.com, 
+ Lee Jones <lee@kernel.org>, David Rhodes <david.rhodes@cirrus.com>, 
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796920329; l=903;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=r1Gvh67pK0XisYGrvnTy+rPfNlDc7uABYrhRJzb9npQ=;
+ b=OIXWVlHM8BdgG21T0rSLbQVq6g1KF9nKQ6oM2oBt5m4lwMTYrVxDUYiPg/m5UaKUyH2dcx45U
+ 22YB5c3IkzlBVqiMnDjmdtln8yfOWVBSGTENvFBVEcgvgXh1a5FVPSF
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+X-Endpoint-Received: by B4 Relay for fabricioakio@gmail.com/20260928 with
+ auth_id=1076
+X-Original-From: Fabricio Akio <fabricioakio@gmail.com>
+Reply-To: fabricioakio@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dt-bindings: media: i2c: generic-only compatible omits
-  specific module IDs
-- [Low] dt-bindings: media: example uses 37.125 MHz clock with
-  ovti,ov9281 sensor
-- [Low] dt-bindings: media: unused labels in example fail dt-check-style
-  strict mode
-- [Low] dt-bindings: media: trailing blank line at EOF in YAML binding
---
+From: Fabricio Akio <fabricioakio@gmail.com>
 
-commit b7d7462c6696e5cdaf903ef10e5bbf7e36637942
-Author: Richard Leitner <richard.leitner@linux.dev>
+SND_SOC_CS47L35 has no prompt and no machine driver selects it, so the
+driver can only be built through SND_SOC_ALL_CODECS. Give it a prompt,
+for boards using a machine driver shared between codecs.
 
-dt-bindings: media: i2c: Add vision-components,mipi-module-controller
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+---
+SND_SOC_CS47L15, CS47L85, CS47L90 and CS47L92 have no prompt either.
+They are left as they are: I have none of those chips to test with.
 
-This commit adds a Devicetree binding schema and MAINTAINERS entry for
-the Vision Components MIPI camera module controller.
+v2: no change.
+---
+ sound/soc/codecs/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
-s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
-/vision-components,mipi-module-controller.yaml
-> new file mode 100644
-> index 0000000000000..feb40edb2389e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
-module-controller.yaml
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index bc3f6a51cf7d..977243955442 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -1141,7 +1141,7 @@ config SND_SOC_CS47L24
+ 	select SND_SOC_WM_ADSP
+ 
+ config SND_SOC_CS47L35
+-	tristate
++	tristate "Cirrus Logic CS47L35 CODEC"
+ 	depends on MFD_CS47L35
+ 
+ config SND_SOC_CS47L85
 
-[ ... ]
+-- 
+2.56.1
 
-> +properties:
-> +  compatible:
-> +    const: vision-components,mipi-module-controller
 
-[Severity: Medium]
-As reported by Krzysztof Kozlowski on v1 [1], should compatible include
-module- or sensor-specific compatibles instead of only the generic
-vision-components,mipi-module-controller string?
-
-Documentation/devicetree/bindings/writing-bindings.rst requires specific
-compatibles, optionally paired with a generic fallback when the
-programming interface is guaranteed identical.  Deploying DTs with only
-the generic compatible leaves no way to distinguish module variants if
-hardware or FPGA differences appear later.
-
-[ ... ]
-
-> +            #clock-cells =3D <0>;
-> +            clock-frequency =3D <37125000>;
-> +
-> +            i2c-tunnel {
-> +                #address-cells =3D <1>;
-> +                #size-cells =3D <0>;
-> +
-> +                vc_mipi_sensor: camera@60 {
-> +                    compatible =3D "ovti,ov9281";
-> +                    reg =3D <0x60>;
-> +
-> +                    clocks =3D <&vc_mipi_ctrl>;
-
-[Severity: Low]
-Does the 37.125 MHz clock-frequency work with the ovti,ov9281 example
-sensor?
-
-Documentation/devicetree/bindings/media/i2c/ovti,ov9282.yaml documents an
-input clock range of 6 to 27 MHz, and ov9282_parse_hw_config() in
-drivers/media/i2c/ov9282.c rejects any rate other than 24 MHz with
--EINVAL.  Using clock-frequency =3D <24000000> or a sensor that operates at
-37.125 MHz would keep the example valid.
-
-[ ... ]
-
-> +                    port {
-> +                        ov9281_ew_out: endpoint {
-
-[Severity: Low]
-Can the unused vc_mipi_sensor and ov9281_ew_out labels be dropped from
-the example?
-
-Neither label is referenced anywhere in the example, which triggers
-unused-labels warnings from scripts/dtc/dt-check-style in strict mode.
-
-[ ... ]
-
-> +    };
-> +...
-> +
-
-[Severity: Low]
-There is a trailing blank line after the YAML document-end marker, which
-triggers blank-line-at-EOF warnings from git diff --check and git am.
-
-[1] https://lore.kernel.org/r/20260916-daft-relaxed-mouse-9bfaf4@quoll
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vc-mipi-ct=
-rl-v2-0-3c9b6ee2c497@linux.dev?part=3D2
