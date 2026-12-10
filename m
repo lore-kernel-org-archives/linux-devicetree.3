@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925154;
-	b=JXoZ3iXbcE6/yxMq3/MREYv0LqPd6E4GLVQbhhl8ntceOCv1WIjrsRgngj0yJnfCoel7
-	 c0nUVChBFbKTzklX2DfAthcBg/P8QMW8xnU/r0jWUbKonPtNpUBWdAAOKnVYNSfc4pUpx
-	 /yTYAH7a4M7T1R8vHGKBA6DzJV7Ekk5XD5dn/Z7fiiQHBzQpYtc5En4wIgciExwatHBMo
-	 R5AmNJAjO80zTD/ltNruLrWSkp1LkawrbLTo4nbZgs9PjSRLu3CAijt8qs0AlbgK1iR1g
-	 lsA4hsQC0Y1QaT2OauVJx+cKxWjD07H/w9AIzmEUrHFRwb9EpQol+T3KEhDKOO/CcoQ==
+	t=1796925295;
+	b=PfHFb4O0BKKzCqUSfm/hl7eaTAmP4K3fHoZxzhQzfqIm2ny2ypD4OGFTKYYwuF7/qnv3
+	 cNA9qvwse+FEnBcUsZan6o+HrQUg7ZEAYUJW/qfo2NumBfpwVV7CKRAT6BHqcA7Iw0+0Y
+	 07dz4MrtQLdgvlUbjZmyu5zWWnWP6NFWFIzf/lOKkzGRSo41xX5aYh5W74WmENbfvWVBh
+	 7IWJNqpJ7X5Hn8qA5iy/RIL/6a2514KweDr2pSgppqqU3eXzwVK+0HnODh8zYVtjGyxgg
+	 5L6HVn1ovUhKRBnsVvW65xnzGIwIzl+a4+wT6R8hCwUGWbRa7XzkDYcg6s53G7yoe0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-	b=QuTslpZd/svQGF0IbBlKSFXfFf0hm2uPYCNpm0AEF8LVfl/YuEYm+UvBNy0sW8qPBmLM
-	 WiOE9Td6ZzFY038avA4/jrKj5ijRiWEUr/2+bd+G0kNTHM0K6cpyGw8A/irvZuzPUGT78
-	 5+oSk9xpLXy26opriv+v0Q0vqkyS1ZGDyr/hqU+RfMj+KmF/rHgPaK6UVrblARxzxgErS
-	 KTMrPLgLn1gODOIU9Vom11ekfeCF4TvrGGGkXC5IGg/2fYtUcaw4bkv1kVcMNaOAkohPD
-	 o4hpQcHbwzZzySfmnB/XpjE9C+EHJ7Hx3l7MzUChWziqclpLvXHFvEStIOKycTYqK5Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6AgGrJSjVzZ5RSxx3acVOKrZDDESDE93n3XPsLlglxk=;
+	b=JQ/bS3rkzOX2f/ekXYiZBdhpMBfEkuOZtYLFBHEsOqZkF2iejOM2KD7EaTJx7nb8H5dj
+	 x/TPjq+uM9/SWvKq2fMf6beYNcsSGdTOlyeyiAnDClKLvjA7ahrXbdRtteKClj0YDRPUk
+	 P5flNFupVKqh6vl81cASYlIkx6dCO5Gkjzu4fcmDnvKWz3V62Pqoal8nD9/ynbT1XfyJc
+	 WB/PcKo6g0LkSmPLaym9AEGAgAQxYhTl0uJ0Oyx8ZQVaNeNEvLgacn+poRQTJ7Vay+p3r
+	 Gzotz1BDUBgZTV0wcJK5fY3owR0FJD72rLZvx+m0LMwdgnCtgLoINpc4MgQUKHSs1bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CDym69jU;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=oagt2GWm;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC17960A262B
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC17960A262B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDF1606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:54:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDF1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CDym69jU
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so858265e9.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:52:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=oagt2GWm
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso11928f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:54:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925152; x=1797529952; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-        b=CDym69jUlx/QZ3DFSB3rYYOic3X0ap1pmIwRsg/9JMstys2R+7eT6QUNb4o9r0ns1p
-         lTllkEVTZrh7CUSD8KIEkB9kPFskWkGdOg/5WvaasECYBNZZxxBkeh1VbIjat21d8El0
-         +v8V6omaJG+X1rRbT7NXBFv805biGPi0fK4HLFfm7wdVShiBONHhSVLEGiVuyslq85P7
-         kcPcykTF47WeZy6dD8dj7Mfq9ss3lH0qTEi5vd6Xs08g26Dy050c/BHBZrNJpYulfxZE
-         ynQpHyPX5P2eTm7r9TZ5u9pAO3yE0QqMLBglUDsyHVF2xLcrZLiWmxwGlyrlxYHgH/JG
-         2Bpw==
+        d=baylibre.com; s=google; t=1796925293; x=1797530093; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6AgGrJSjVzZ5RSxx3acVOKrZDDESDE93n3XPsLlglxk=;
+        b=oagt2GWm+UpZ5sg7KBkxSP6W49GBCNEm5COHKS0i8rqrfy5y5aRUasWSl8JKHJLHQW
+         p0xP2q9uwb4kG/+GPNX2NQ5Msvtb2uVYaxh87+/jHpIQL2yskpxCWTJ9vyZTxibjMW+j
+         7COppYQ0fimtFdPxNYZ1cOYGLApGoY7osS9xbCZVIZgGmNVm8xCNunIgZIO+qYZWubFU
+         SYamcCHbmWDcpS/Uht4I2W7jqvYAPRk95mDEvd5XF6OaowyvK9OYV7ku5MkZ6Ln+7Kpq
+         UkT/NKmsBz2Z2sIDQUvdmvvejtIcQwMsi2/nDz3dwo5vlxXRmaH8fNn5TTwcHh77G7uS
+         yPyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925152; x=1797529952;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-        b=QVO7haoma13LuhVbkx70eSy9L6TnhomkDQKKSt2jQljFuHq9tgSfOKrEExMbc/YahD
-         A2j2GplzgYzo7S5pm+b/7+29G1hfi+q7q+eT1q/c88gBvpMwUNlOJO8LFCXQcuFNSZFe
-         FHjEt22MNLO4ohpIkRa1uCEcveFOpxezt2f98uu13yWnQeFEu5mB/7F1B94eqf7P8oye
-         ViXq6mCdS72O9gz0iViwM9tn/Bc8O89gRm9xIWwhKHRQ/eJr5P+cnJ2EqT1dXS2trkbv
-         Hxq2rbz3GIKsAPQk6AFyDHokGurDmyg8m59FdQrdi9qce15rB+LvOXAdgPeyYsWPrOpN
-         iZFw==
-X-Forwarded-Encrypted: i=1; AL+hErFgj5dRvTgrqVch1CJYc4kjtMJK4pN6nwSCbhE4eqz9WE6zKfg5G8yXwxqbP5kGSfFo8hOpdKuTLCE4@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZqkPf/QX+KdAPssUPED+oPIgscTsqElbSVsqtgYu/N7iKDUTZ
-	hmzXePex/Dqgfa2o0KQyTTgPNhfcJQRfBD1ViF67+wGMdJG27+g9LrY35vQnjuIK/YOUuA+iHyC
-	OWpGqdEeyd2URo2VUo1Vw2w==
-X-Received: from wrop11.prod.google.com ([2002:adf:f20b:0:b0:4b7:c81b:b8e8])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:474e:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc27a1ffb6mr1907255e9.19.1796925152026;
- Thu, 10 Dec 2026 09:52:32 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:09 +0000
-In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
+        d=1e100.net; s=20260707; t=1796925293; x=1797530093;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6AgGrJSjVzZ5RSxx3acVOKrZDDESDE93n3XPsLlglxk=;
+        b=dEFFS6s1OXlhXnrnbDunNfwsEYqZsy/4syVZ0DTZZZRqBqLl6V+Q8xanuI9Z/Ox+gD
+         nZxLkAsBT6yom1EfwBl0JN5E51JN4D+kkDv+pAg+4Kr5q9cuHxGjElm6DlTo6QoBB2RD
+         XnTunxqSIfjQeCS3a+FDBL7ncee8uF75/4IwL3lgmjfJ0iB8NP5mzMM0o597H6VuNzUr
+         bXhokqV/0mhF0yaVwkvpGSZ3+9dYXun+9mDVaD7HsErEbkFrc3dUEnYv/kbFETKvIvP4
+         hTntFeG2yadjIcWKs43Pii1PcQUneanwgTb8pGaiSX5RNRl/35Z0Q3H9AsVyjOSyRiRK
+         jZsw==
+X-Forwarded-Encrypted: i=1; AL+hErE7LvwtR06tCe5mbeG/vIlzcIyyIgAPCl4zDawCB6la8w89oDZlolLNj25Y89DFZl+v3EaNkGWb2Stp@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZcK9ofCLjBxIDgPPB/jm69NcG5MU3xG7Aj5ob9VhEorQecG4C
+	09kOL4fp8XsQCvmCgg2T/sZOA3CMTwQdeAhCRhcNxH5tNiQZ1lmEF2XzLAiD2ipUmgM=
+X-Gm-Gg: AZFdTZcRPpB+s9ZeqAfanF9KspKCO9hTKkZE4R/aQuxwVwFpmbphb9CaWxfQ/N7cQxh
+	sM2HBD77j3TAIOeuR5kaIF5osUOLNDCQ2z1LB460CXiWTvmEhQ7hm99mtOXc4XcmPHk8BCgGuD8
+	uQtqKileZEJaycL6USb/A+OuyzdFr3JprZZpWjKZ8xOzXxahR8fWXmFZJdLoM/0DCqXXyifL5t2
+	ulPrWarTpHEJ2Dz1IX27vDGaVs5WX58RJzWpzWH5zgXprkQxv2wYM2XvqfCtwN7VxPBm4eOawL0
+	9ZtVA4f3oaYCp0cKmsHzBcQ8G8jvC5HsrWkD5oPYz30pbTVUApKhYfkH0YAMj5N2Gv5YpOSBKkM
+	wbGYRxl/W4JxmfKueXzuSx0iJ41YCIhN9vG9zIKKfRjE9cbvWvvQ4AtDUcPmB2rnD3X4ESxwo3Y
+	yfc6VdrTMuuvWW5mOUIL/1MYxFyidUuI2URP+LtYvSy5FLOza3yxnl++M240dGpK/2tb1VgQPfb
+	8ugYhskPcor3VVAP9SWcg+/Kk+TXhLOWVGxFgNoMqy1TiR6mCTBZ8mvIoVivSRKoygFy38CP2dV
+	ksF4Js8v4ERD71o2jL1rROko1h40jtW5xsTytMbWIzeykSRK0Y1UYaMiXQcWfOTy1RCzQUvdYrk
+	DfpfjS2miamUpPDpBb2WXblyReu4tLoxl0FAp2g==
+X-Received: by 2002:a05:6000:144c:b0:4ab:7c3:101 with SMTP id ffacd0b85a97d-4e0496ec265mr10899286f8f.22.1796925293053;
+        Thu, 10 Dec 2026 09:54:53 -0800 (PST)
+Received: from localhost (p200300f65f125a08aaf95971aa3b7ddb.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:aaf9:5971:aa3b:7ddb])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e027be5af2sm11725784f8f.18.2026.12.10.09.54.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:54:52 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:54:51 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: =?utf-8?Q?Beno=C3=AEt?= Monin <benoit.monin@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jun Chang <jun.chang@metanoia-comm.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/4] clk: metanoia: add MT2824 PLL driver
+Message-ID: <axrnIUZ-_x0VtfMG@monoceros>
+References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+ <20261210-mt2824-clk-v1-3-3b9858947189@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,143 +101,46 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210175209.224169-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-10-vdonnefort@google.com>
-Subject: [PATCH v4 9/9] optee: Unmap dynamic protected memory from direct map
-From: Vincent Donnefort <vdonnefort@google.com>
-To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
-	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
-	sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
-	thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
-	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vincent Donnefort <vdonnefort@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tvo34poxgfxcuzb5"
+Content-Disposition: inline
+In-Reply-To: <20261210-mt2824-clk-v1-3-3b9858947189@bootlin.com>
 
-When memory is lent to secure world, fatal CPU speculative reads can
-still occur while it retains a cacheable mapping. Use zap_direct_map()
-and restore_direct_map() to unmap pages before lending and restore them
-upon reclaim.
 
-If the architecture cannot modify the direct map globally, a
-lendable-dma-pool reserved-memory node can be used to back those
-allocations.
+--tvo34poxgfxcuzb5
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 3/4] clk: metanoia: add MT2824 PLL driver
+MIME-Version: 1.0
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- drivers/tee/optee/protmem.c | 55 +++++++++++++++++++++++++++++--------
- 1 file changed, 44 insertions(+), 11 deletions(-)
+On Thu, Dec 10, 2026 at 11:57:34AM +0100, Beno=EEt Monin wrote:
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/platform_device.h>
 
-diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-index bf2c678108df..b6f698e25421 100644
---- a/drivers/tee/optee/protmem.c
-+++ b/drivers/tee/optee/protmem.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/errno.h>
- #include <linux/genalloc.h>
-+#include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_core.h>
-@@ -21,6 +22,7 @@ struct optee_protmem_dyn_pool {
- 	u_int mem_attr_count;
- 	refcount_t refcount;
- 	u32 use_case;
-+	bool unmapped;
- 	struct tee_shm *protmem;
- 	/* Protects when initializing and tearing down this struct */
- 	struct mutex mutex;
-@@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
- 	return container_of(pool, struct optee_protmem_dyn_pool, pool);
- }
- 
-+static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-+{
-+	int ret;
-+
-+	ret = zap_direct_map(phys_to_page(rp->protmem->paddr),
-+			     rp->protmem->size >> PAGE_SHIFT);
-+	if (ret && ret != -ENODEV)
-+		return ret;
-+
-+	rp->unmapped = !ret;
-+
-+	return 0;
-+}
-+
-+static void restore_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-+{
-+	if (WARN_ON(!rp->protmem))
-+		return;
-+
-+	if (!rp->unmapped)
-+		return;
-+
-+	restore_direct_map(phys_to_page(rp->protmem->paddr),
-+			   rp->protmem->size >> PAGE_SHIFT);
-+	rp->unmapped = false;
-+}
-+
- static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- {
- 	int rc;
-@@ -42,19 +71,15 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 		goto err_null_protmem;
- 	}
- 
--	/*
--	 * TODO unmap the memory range since the physical memory will
--	 * become inaccesible after the lend_protmem() call.
--	 *
--	 * If the platform supports a hypervisor at EL2, it will unmap the
--	 * intermediate physical memory for us and stop cache pre-fetch of
--	 * the memory.
--	 */
-+	rc = zap_direct_map_dyn_protmem(rp);
-+	if (rc)
-+		goto err_put_shm;
-+
- 	rc = rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
- 					  rp->mem_attrs,
- 					  rp->mem_attr_count, rp->use_case);
- 	if (rc)
--		goto err_put_shm;
-+		goto err_restore_direct_map;
- 	rp->protmem->flags |= TEE_SHM_DYNAMIC;
- 
- 	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
-@@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 	gen_pool_destroy(rp->gen_pool);
- 	rp->gen_pool = NULL;
- err_reclaim:
--	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-+	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
-+		rp->unmapped = false;
-+		goto err_put_shm;
-+	}
-+err_restore_direct_map:
-+	restore_direct_map_dyn_protmem(rp);
- err_put_shm:
- 	tee_shm_put(rp->protmem);
- err_null_protmem:
-@@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 	gen_pool_destroy(rp->gen_pool);
- 	rp->gen_pool = NULL;
- 
--	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-+	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
-+		restore_direct_map_dyn_protmem(rp);
-+	else
-+		rp->unmapped = false;
- 	rp->protmem->flags &= ~TEE_SHM_DYNAMIC;
- 
- 	WARN(refcount_read(&rp->protmem->refcount) != 1, "Unexpected refcount");
--- 
-2.56.1.987.g2ec0ab4260-goog
+<linux/platform_device.h> already provides struct of_device_id with less
+overhead than <linux/mod_devicetable.h>. So please drop
+<linux/mod_devicetable.h>.
 
+Similar for patch 4/4.
+
+Best regards
+Uwe
+
+--tvo34poxgfxcuzb5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsa52kACgkQj4D7WH0S
+/k5cNgf/XWMTnK5VHnqYW3R3nzdxZhwSL3SnLi9ayb5WDp6jnF9T4t1Cui6t8xYA
++0zxHe9KEHU7fWnvzbOrfywRgFHnDF9o8XoJsJ3bUvinURMzyWLEP9ZbHOdtumsD
+MYS/rE0WN2JG8D9b/xHRUFMnRQLo7E4eyKgzu4inLTJ0Ayi1/UOs29jzLVB7VEuJ
+QTl3uUtgq4M8IQQBkPN9qr6K2Fk9E473xL3c7CWo7RlA3Nd07rHHg0gPwj37yS45
++/qe1gl6Cy/jBxiY2MUKVOKoPGMrn1jtv8KpVAO9CtJNpUdWYFnjKrqKOx96Scm+
+NKzrCik8IgXoMe85Kv1JR/g87W+e7w==
+=qm0B
+-----END PGP SIGNATURE-----
+
+--tvo34poxgfxcuzb5--
