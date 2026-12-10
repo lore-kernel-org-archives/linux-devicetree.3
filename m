@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920069;
-	b=4m7KZXv0+UnvpiVl2AQyD9P+K19+pG3AL8KJPO3xPcuAUeTPKK6TDuKj/m/Si47+8kYi
-	 5Y4gjEe22vP8HUM6tPrxsJpvhG9jrTCZEv/5WgP/30sGfN1peqle3KU0Pu6pZpsa8RNnz
-	 nC7VoWuVO2R0hwmkqFrpTzP4xM/rErsSPCG4i6bQe66/RL4OPZsDM/qh30KcmQ/ohmN96
-	 LJLoafvU+yV3MabCLDsE1mTJ6y6XV9Idv7JFebgS0QrrqM+YmV5XYsjQkbI6MI3YZdlxX
-	 RcmmiK12Z31dMnuv3b9J69zvWVhnA3LAJtGJG3HLCSuOGFKQOrP2OX7n9JYZSI9KdSQ==
+	t=1796920202;
+	b=r/pfIUJu9VMKKnH5fYs+d1+Ydrimc2g1am/CDXWCkox/IfKnZGCv75Lci3POSZc+LkbH
+	 aa0+zRUbtcickbWmLuixPN/ZaM+yf8k6pdw0cswhIFD/lkCc15bxp8GPJSJPZ5PN9ZV3K
+	 KDOjQambyRCVNtU7ykt3b5PHeeh+5hUMOaraCNY9GEm94Bdz5DBBRPRhaRsTBrSiz3fEc
+	 wWfAtj+9uB11Wa0Ke5wrQQcrhPa7r2x0jlydGicZAF3HwjlI7OOhAo62/R0xqdZBC5DxH
+	 1pwE4sBJMk5MEi9SyPEokfXivCJQvSnFOEPCF35aHYGcAyMyieYSkrzGkjMP4Kw5hrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920069;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
-	b=i1m6TRcIl9PYtXV/dNodMwNLXSmP0APWezoKjT/Ps+14fOL33goMVXeePoLhZLLcTffD
-	 +5mmAmWNVanj8cafng6d5HFSO1syE5X+odpDIo9RRA89qOu2a5au/WvqX5aN0K2gcuik4
-	 ZNOpfsg50wFHm0TKHqIM7JkK1qmbtXzqbyVTWudf0GOJ1cWnVWl5/qRTzSxPMeqof/1sB
-	 8fWXUSKzkQvWO3Z5xLC5HA3iX15QrOcNKNpTdPyIRod1NDPrtgUjNnOB+YzuuXbJq4ge/
-	 ckHIhp2+20R3t5txrGDmUnBQqkXmCSQE7I39fiVaN5Qni1r4KRATDME0p1aosSl7LaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920202;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=X+uONJcQODjI2H/73h2RNyKa82lOY3ALdu+FC5tJHBc=;
+	b=dkpESmekiEiJ9AQvo/0OeFWA4Q77GBlKfDL2eZ/nyus91a8VTHa+rnY40ULahWeZHZnp
+	 NRl/y8rNvbJuvIfGG+aXqSQ4JAG+55LpahIuCzdPQtkWpqA8HKeubOP1lAZuRReJKYzTk
+	 2PM2hA2pJ49u0SWt4mhnjNvH5PiO3Ryr2YO/JijegWqf9Lc5E5i1uxlgIcgjVQHpHvxra
+	 hr4q8plA0RjQxkY4ZMTCT5MvRRkSWWTr9DwlXMXfH9AkqTzv5PZdksg2suUjs3CSQeK9+
+	 qy8chfuJeiAT4+r6vxEXCUGesdTpBqbcCLnHO2xtOdY26tt8adq9Ouu7fnFb79ceTzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ffoir/Um";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4CF606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3908606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 588311A1A1A;
-	Thu, 10 Dec 2026 16:27:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2D95160861;
-	Thu, 10 Dec 2026 16:27:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 28D4211ED12CB;
-	Thu, 10 Dec 2026 17:27:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796920066; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
-	b=tinpp1WxV3b0uPVaJ6pmwp40QwyH97ontPuH2FSFD2uaCOWQTKkK1bJvOApDUgQpWxYijY
-	QA0eKDHmraoW13NFfNdDpezYOECCRLnJppOkLponE4e74BD4gC5V1GwdVlnkoZxJfLTU9W
-	ywR0RCn7f4ENlZK42PC6x82B7Tx/5RSt/2Pu3+k+Q4jdMBK+cwlmPEvsGgElKt/OJDuzkb
-	gZV4oP/NM7E4AuwdXTW13W2DonOfXPs7cnday1RMjx7TmI927t/7/UNOIbrBc2DE3RpuBK
-	AIhOgtyDIfBcrOdTRWNaGUxBTTQcyzHSsHAlEf8b0BWlC16cqdXlMwzyQLr2Ww==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 06/21] phy: cadence-torrent: replace regmap with readw/writew
-Date: Thu, 10 Dec 2026 17:27:43 +0100
-Message-ID: <RuOfNt4sQgCv-otUw43b0Q@bootlin.com>
-In-Reply-To: <sashiko-outbox-261565@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-6-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261565@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ffoir/Um
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3BE1F0092B;
+	Thu, 10 Dec 2026 16:30:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796920202;
+	bh=X+uONJcQODjI2H/73h2RNyKa82lOY3ALdu+FC5tJHBc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ffoir/UmdvXZZJD60MKKg0omj9JbK1iJP8rx8CXF3f7sCTbOP7zwes9TEOyvzjkJ1
+	 E9YgrvYPURWWNkhQHrQydRObmZurZEo8WzWkTNVLskeHR1WCFEJA0pi3ck5zzUEgdn
+	 ZB9SwHPebl2q29TJDuSqypL57FhCBpF8U1TH3rIx0Wp1077m1jLkPz/WyGsHRdMXma
+	 dVqgTRY7tmNlM49MhQs63kmCMrmW42i1FbeUISiO6gRszohlFw/aemNrpg4PcFiFIu
+	 lAQaxCw5jUJMWR2NjKQ2RCayMuBUGuDfiJvGzXMMBDIWzNayno7bjCKKaMbpuQlN3I
+	 58gh2S3mAX0bA==
+Message-ID: <sashiko-outbox-261607@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Richard Leitner" <richard.leitner@linux.dev>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,141 +61,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 10 Dec 2026 16:30:01 +0000
 
-On Thursday, December 10, 2026 at 5:12=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] phy: cadence-torrent: dev_dbg() in tp_reg_read() floods polling
->   loops
-> - [Low] phy: cadence-torrent: commit message contradicts polling and
->   dev_dbg diff
-> --
->=20
-> commit 22cb993df8fa38a0ef873243534a1dcd32d2d435
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: replace regmap with readw/writew
->=20
-> This commit replaces the regmap and regmap_field register access layer in
-> the Cadence Torrent PHY driver with direct readw/writew and readl/writel
-> helpers, adds per-access dev_dbg() tracing, and embeds the refclk structs
-> in struct tp_data.
->=20
-> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
-> > polling (regmap_field_read_poll_timeout) is replaced by
-> > readl_poll_timeout().
-> >
-> > Each access is traced with dev_dbg to aid validation of the driver.
->=20
-> [Severity: Low]
-> Does this description match the diff?  The regmap_field_read_poll_timeout=
-()
-> calls on 16-bit CDB registers in tp_dp_configure_rate() and tp_phy_on() a=
-re
-> replaced by read_poll_timeout(tp_reg_read, ...), while readl_poll_timeout=
-()
-> only replaces regmap_read_poll_timeout() on 32-bit DPTX registers.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] dt-bindings: media: i2c: generic-only compatible omits
+  specific module IDs
+- [Low] dt-bindings: media: example uses 37.125 MHz clock with
+  ovti,ov9281 sensor
+- [Low] dt-bindings: media: unused labels in example fail dt-check-style
+  strict mode
+- [Low] dt-bindings: media: trailing blank line at EOF in YAML binding
+--
 
-Maybe the commit could be improved slightly to indicate that for polling
-DPTX registers, we are not using the helper functions and we are directly
-using readl_poll_timeout().
-=20
-> Because the four DPTX polling loops call readl_poll_timeout() directly
-> instead of tp_reg_dptx_read(), those reads are also not traced with
-> dev_dbg().
+commit b7d7462c6696e5cdaf903ef10e5bbf7e36637942
+Author: Richard Leitner <richard.leitner@linux.dev>
 
-We are not really interested of logging the polling of the DPTX registers.
-So this is fine.
+dt-bindings: media: i2c: Add vision-components,mipi-module-controller
 
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 6f4a3579b0567..3aaf028e85389 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -693,6 +519,109 @@ static const struct coefficients vltg_coeff[4][4]=
- =3D {
->=20
-> [ ... ]
->=20
-> > +static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 v=
-al)
-> > +{
-> > +	u32 offset =3D reg << ctx->reg_offset_shift;
-> > +
-> > +	writew(val, ctx->base + offset);
-> > +	dev_dbg(ctx->dev, "write: 0x%08X =3D 0x%04X", ctx->block_off + offset=
-, val);
-> > +}
-> > +
-> > +static u16 tp_reg_read(const struct tp_reg_base *ctx, u32 reg)
-> > +{
-> > +	u32 offset =3D reg << ctx->reg_offset_shift;
-> > +	u16 val =3D readw(ctx->base + offset);
-> > +
-> > +	dev_dbg(ctx->dev, "read: 0x%08X =3D 0x%04X", ctx->block_off + offset,=
- val);
-> > +	return val;
-> > +}
->=20
-> [ ... ]
->=20
-> > +static void tp_reg_dptx_write(const struct tp_data *tp_data, u32 reg, =
-u32 val)
-> > +{
-> > +	writel(val, tp_data->base + reg);
-> > +	dev_dbg(tp_data->dev, "write (dptx): 0x%08X =3D 0x%04X", reg, val);
-> > +}
-> > +
-> > +static u32 tp_reg_dptx_read(const struct tp_data *tp_data, u32 reg)
-> > +{
-> > +	u32 val =3D readl(tp_data->base + reg);
-> > +
-> > +	dev_dbg(tp_data->dev, "read (dptx): 0x%08X =3D 0x%04X", reg, val);
-> > +	return val;
-> > +}
->=20
-> [Severity: Low]
-> Can the dev_dbg() call in tp_reg_read() flood the log during polling?
-> tp_dp_configure_rate() passes tp_reg_read to four zero-sleep
-> read_poll_timeout() loops (up to 5 ms each), and tp_phy_on() passes it to
-> two more.
->=20
-> With dynamic debug or DEBUG enabled, those tight loops emit an unthrottled
-> burst of messages that can evict earlier traced writes and distort timing
-> into spurious -ETIMEDOUT failures during DisplayPort rate changes.
+This commit adds a Devicetree binding schema and MAINTAINERS entry for
+the Vision Components MIPI camera module controller.
 
-If the user enable debug for that driver, he know what he is doing. Yes
-it might generate a few debug messages in that case, but it did not generate
-any practical issue during testing.
-=20
-> All six dev_dbg() format strings also omit a trailing newline, and
-> tp_reg_dptx_write()/tp_reg_dptx_read() format 32-bit u32 values with
-> 0x%04X instead of 0x%08X.
+> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
+s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
+/vision-components,mipi-module-controller.yaml
+> new file mode 100644
+> index 0000000000000..feb40edb2389e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
+module-controller.yaml
 
-This will be fixed in v4
-=20
-> Since readw()/writew()/readl()/writel() already provide rwmmio_read and
-> rwmmio_write tracepoints, dropping these dev_dbg() calls would also allow
-> removing the dev and block_off/reg_off fields from struct tp_reg_base and
-> struct tp_reg_field.
+[ ... ]
 
-We really care of logging the true register offset, not the hardware address
-which is not convenient for analysing purpose.
-The block_off/reg_off fields do not take any space in the structure (since
-there are holes in it), and the field is not accessed if DEBUG is disabled.
+> +properties:
+> +  compatible:
+> +    const: vision-components,mipi-module-controller
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+[Severity: Medium]
+As reported by Krzysztof Kozlowski on v1 [1], should compatible include
+module- or sensor-specific compatibles instead of only the generic
+vision-components,mipi-module-controller string?
 
+Documentation/devicetree/bindings/writing-bindings.rst requires specific
+compatibles, optionally paired with a generic fallback when the
+programming interface is guaranteed identical.  Deploying DTs with only
+the generic compatible leaves no way to distinguish module variants if
+hardware or FPGA differences appear later.
 
+[ ... ]
 
+> +            #clock-cells =3D <0>;
+> +            clock-frequency =3D <37125000>;
+> +
+> +            i2c-tunnel {
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <0>;
+> +
+> +                vc_mipi_sensor: camera@60 {
+> +                    compatible =3D "ovti,ov9281";
+> +                    reg =3D <0x60>;
+> +
+> +                    clocks =3D <&vc_mipi_ctrl>;
+
+[Severity: Low]
+Does the 37.125 MHz clock-frequency work with the ovti,ov9281 example
+sensor?
+
+Documentation/devicetree/bindings/media/i2c/ovti,ov9282.yaml documents an
+input clock range of 6 to 27 MHz, and ov9282_parse_hw_config() in
+drivers/media/i2c/ov9282.c rejects any rate other than 24 MHz with
+-EINVAL.  Using clock-frequency =3D <24000000> or a sensor that operates at
+37.125 MHz would keep the example valid.
+
+[ ... ]
+
+> +                    port {
+> +                        ov9281_ew_out: endpoint {
+
+[Severity: Low]
+Can the unused vc_mipi_sensor and ov9281_ew_out labels be dropped from
+the example?
+
+Neither label is referenced anywhere in the example, which triggers
+unused-labels warnings from scripts/dtc/dt-check-style in strict mode.
+
+[ ... ]
+
+> +    };
+> +...
+> +
+
+[Severity: Low]
+There is a trailing blank line after the YAML document-end marker, which
+triggers blank-line-at-EOF warnings from git diff --check and git am.
+
+[1] https://lore.kernel.org/r/20260916-daft-relaxed-mouse-9bfaf4@quoll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vc-mipi-ct=
+rl-v2-0-3c9b6ee2c497@linux.dev?part=3D2
