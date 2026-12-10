@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890795;
-	b=wpvDQ0M+h0tRddXvnwnmHFMEJ4kgND5HKoQ0e2v9GJAC71apTFZHcCfSgL1XACMH1Vpu
-	 0rMr71mvLv4nMJiMKvpV4N6OBNvkr3cRReuvVfpmagosrwPeAAj9lYBHTlyuoHEDSbJdR
-	 bHs2KgG9lkAmpC6bKUmB/BwmCpfiWAHhiC9I57+reAfq2VMFzXgs8M+T/TdZHwZuFt7U/
-	 ivfVbKfy+DKM9KGw5gZsm6NocqjNGxl+OKnZSREVEtvEd6BVns9dElnrbmu7iAcRDGB/l
-	 cscVefHwjCkgIJaNZun2033pfCUludWBNL0kZZq6jTUii8Ab8xbMURPHU3WWV3sIS7w==
+	t=1796891116;
+	b=CfaZtuc/LnpkaNY4h8/zxqKzGk5IIgMRZyi+CekEcQg0Z2cI4iLDAokvAf0QcWHx8upd
+	 AaI7aApvvuq0mnE2gHsS/4POyPvotQIBB0KweYg3IMSYIsd/4bZ0qAjEaWXSF8+cnvHDE
+	 JB5NPnciBXmDyhpYCsvI2J8wE+dOH1ONCvmRKU5RKhRtWvNpJM9FVqt6QkSNxEWQR0yq9
+	 VHGmVN2Zc28EsQ7GFeRqYmw8Qd1fczNVIoBPjBN1vVdWgepp6++fNq0hndnCLpQk520bK
+	 DhGUmfBNwPhV4XZ6zVC/Ki/umOGSPwiY+XqBzze/dnGIkY920vISVutrwLCo10QNJWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891116;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Rzjhml49gT0buEa/xnLq0Wz6dFc8z3/bwqwWYYyvqLQ=;
-	b=oHckbdJaTE/yl5kSjbrX/ewwMKWB6YMZyKpSg6JaK6nPWRy/EzrBJLADUKnccMIW3PHM
-	 YBz+sx2Dakrr1B4EF9N/hjZssjbJCwkI+QxxNWujNQa6NmQgO36xo+knaNqyj0RYvNPW4
-	 puQehr6u97DxNTBUnikEs8NZOv/5R+Q4tY0jEEIvt/Ups4xU4w190SJ2YlcKyqlZJNMLC
-	 NQF2f/h4UjNSGPLekcb0UANDrlpQZtYWk8n3ybN8yxTay+vOv7BdbPj5NE/YnBWzsmLJf
-	 MmEpvbMjIPTqZXaQro0Pplt6dTsbOoWuGxPtzcES+KblO2DzW3w9pxJ6Vb/+BpNexCw==
+	bh=Q692X+WjA7RAM4V/cOa0pdPn4BzDGQ15w5y1mYX6VCk=;
+	b=SBRKL6rQYbs7+i63/RahOlmJTaXv+fMPVyHH2BMGDTLJSrnutXt3fLlpr7kLEz8HTLV5
+	 sESnRq9jbaafPdd1yqgFtGkE8f89XJEennfbZD5yamj2xjCoV4E02VO/Yc3cAxSdr+lKK
+	 Fq8rX/b67atzANEXvGmGng2c8/PFAKLi0/cJTyvoGxoWETsi6DdERR1/CeCcNBTbfGs19
+	 7XMQ+6feOFH+pPV24L8tHKoDg1Xzc/l1qyglmy14wUVLv87aG0H6qIZ1oOIRZlp3JbcL9
+	 s52a6bPkMiVmY9kwfLpmunTXwpcg4t69WCR8BM4JjNvpQwum6b7c0x+YpezH2hj7waQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j765V9PA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oN15Dxrv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2420B606A31A;
-	Thu, 10 Dec 2026 08:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404DE606A32E;
+	Thu, 10 Dec 2026 08:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j765V9PA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E70A1F0092B;
-	Thu, 10 Dec 2026 08:19:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oN15Dxrv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4420B1F0092B;
+	Thu, 10 Dec 2026 08:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890794;
-	bh=Rzjhml49gT0buEa/xnLq0Wz6dFc8z3/bwqwWYYyvqLQ=;
+	s=k20260515; t=1796891116;
+	bh=Q692X+WjA7RAM4V/cOa0pdPn4BzDGQ15w5y1mYX6VCk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j765V9PAABgbRMLL0iELWv/DwIjgSN0UdZZf/7koFXW16/UaOjGjVffFWJCuHU+y4
-	 s8PhTJh1i5ZTPCxePKoY6zm52Q8VC4cOfRcAXj851vtc31I80nT4S29N6+dx/+YXUx
-	 eY5lMPLJ+TV0abVvghsBZ3JXDLvgJMSSXF4CjJ7xV8YKG59976yn1l6U0coTUEsc7B
-	 PStBDepC3LJ+hzFvrqRvPVE3dpfp1TKlAgHEmiEw/+zMkHLpeFgeCmICf9RucfprCI
-	 NB3JFOnl30oRNfp3V2jKXR87SnVEIIT8Qlkrp0WW5MBTBLNYbQqMhq1KXCtev7ihgY
-	 i3IQ83/N3jcUQ==
-Date: Thu, 10 Dec 2026 09:19:51 +0100
+	b=oN15DxrvIMpAWN6BQoE2HJctaLtf6HZ3xmrFYcJ09hJm8yZACZNpb+HWaQnTWageD
+	 Iw+9TXIqv9L2uz//7qPQ6/BGPgs8XiZHSjSs0E2U0VgepDvtkmjCk7h57o4sDTlqiO
+	 P9ig6RTLkDbD5KRMnZk3gZUXvItAUaJd6l4vOcFS5oNX2bHAb+iKqr0AMKwW4Uz/fN
+	 Np4WlJZMSVMI9xsCU6tsbbm9hoMJf9jl2Zw9ZmHNKclXWJ6Hjri11wZBJLVe5VSlSE
+	 qJsWLE2NBkgkUYE1pmRfvurNJvvjNLKEtR2DLVztszym/qz5Ci2GEM3b8l90IxKxkB
+	 04l3dwA08oifA==
+Date: Thu, 10 Dec 2026 09:25:12 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Praveen Talari <praveen.talari@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v3] dt-bindings: i2c: qcom,sa8255p-geni-i2c: Add
- compatible for Seca SA8787P
-Message-ID: <20261210-classic-aboriginal-sparrow-7fd1d6@quoll>
-References: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v3] scsi: ufs: dt-bindings: Add compatible for Seca
+ SA8787P UFS Host Controller
+Message-ID: <20261210-defiant-brawny-spider-beb36c@quoll>
+References: <d661a40b986e72a675a5315a7adec299833dca49.1796843892.git.yadu.mg@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,16 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
+In-Reply-To: <d661a40b986e72a675a5315a7adec299833dca49.1796843892.git.yadu.mg@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 12:36:32AM +0530, Yadu M G wrote:
-> Document the QUP GENI I2C controller on the Qualcomm Seca SA8787P SoC,
-> where it is managed by firmware over SCMI and is compatible with the
-> SA8255P controller.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+On Thu, Dec 10, 2026 at 12:48:12AM +0530, Yadu M G wrote:
+> Document the UFS host controller on the Qualcomm Seca SoC when its
+> resources are managed by firmware. As on SA8255P, the platform firmware
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Your commit msg from I2C was easier to understand. You speak here only
+about Seca, but this is not exactly Seca but some specific model of that
+SoC with different firmware.
+
+Just use the description from I2C patch.
 
 Best regards,
 Krzysztof
