@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902837;
-	b=Gtp2+gA4kcegFAb68j7wi74GfpjybvL2X/N/hfUeJm9ldWylXXeS/UP8i0rt+zcQ1aez
-	 iCaHq/1OI+0Y2/4Cr/DenG8agh+X+p1fCwov/+/Ih145bErSRRX8USP+RyUnutoAeIOLJ
-	 Kdx6njUE8zipFVdXQXKruWTwwOlGKroYEEWiU4iLzyHJfXQIucIK3i3/MmBfGNT/U1M+A
-	 dd4RH0UON269r7nfm5RBDtxPMxbajFFqHUKiPjsS9u2go3fUEhf0eSH2OtkcaQhuAvHf+
-	 mVVKkN2sgtWK72JLt3pHxAvCk9GxDFiweEJs5snt4RtfEDT9tD0MHj+TpTRVC5pwRiA==
+	t=1796902889;
+	b=Aah5jtr/G3SB1wDqA2uuzo729RmH4dfMswEFXwOw8RRgo/V5rJELzIq2U5ejnvqfwrS9
+	 Mk9Y1I0svvGNyVcraOLdoNi8q+X4LY1TdZCA9vet66zfWAvF3QfN09Z90EIWpeYkjEtnm
+	 yy6XpSzVZIGVd7i5HymMsHiEwalQFQkOSkxyCZo8w3b7SBQmYa2cXa604FYDf8k5cxOrJ
+	 hWDI1I5gpqcESlbotFMV1QJJGnC6IWdXIFj0kUqxYSM353O20+GkXk1jvPKfZqJeuPyug
+	 9WEx2Z25wlIaqOpQKkoYJ0qe3uMwhr9DdOZ2Is5wKf2h+0DFzTK7IwgMvGI0ul0k4TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902889;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j9ny/QXZW0zxM952TpXrgXL/ASmJxzD/wExJpsjz/6k=;
-	b=HE3DGcf1EmITBS2NfMelhTTjB9uG6D9V8h47ZNXtwTgA/AxaZ92TYa2Nwa5Uzbcbh8O3
-	 9yoa8s7LiMTzlfiCrGOyBWn0RCFGhhdpVSLf1WJPSOsn20FlJHzzqb99IS0Ur4NT682V/
-	 BVSqfaubfjNvuzEQGFjp6vTjZY1Mj1INQxO8lajIgcYqXeBVplMWpRXS8bI+bf4ydR6mr
-	 F72832pCl/P2Rlw2hJllnvIADcLIFspJnc9d0UvgrPnZ16mr8kt8cBKYUzbjo0Mu166DD
-	 Ez+2nS6ZXq0LgfaF9HCtO7Myw9y1dYGDHv1m1tssNxRe2YomqjdBx1eHFkn0IKIKkiQ==
+	bh=RXBT4/fnDAN3kR3tyJuTlAMtPaXeHMXpGYwSdN+sUuU=;
+	b=Wqutgpjlz8DTssliUmLtl/M7KkHUL0b6U+EowPgToNwRyWvAQtG1xWn3dtmRn+sOXm1V
+	 c/0CnZbXKxg7f4G9hhBO8HveTMURDT2hXImRIH20J6KGT9Yeqf+ibj/oOahV+xpqeZCZy
+	 wvduPxXVnwrGyE4EhkItW4/6sOR/FW3ECdR0oo5R6hzB4E25ShPt7ypn1Tq5ARxTUxuIY
+	 yd5QZ6ThSjYZhbeihLAQBQqpwDUxx/fVgs8wvIgpZtEuGm88cAkTIkQ2iYbAzPCj61zkM
+	 T8qoUDFIrh0fUaBM3yYN60PMdox2+bTxSRyPYSp8WLhcGZMFkoHyLe0G2lNG1D7/o6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZsmTJRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kcS/3z7k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2E4606A31A;
-	Thu, 10 Dec 2026 11:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C81606A6A7
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZsmTJRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005641F00936;
-	Thu, 10 Dec 2026 11:40:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcS/3z7k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7FF1F0092B;
+	Thu, 10 Dec 2026 11:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902837;
-	bh=j9ny/QXZW0zxM952TpXrgXL/ASmJxzD/wExJpsjz/6k=;
+	s=k20260515; t=1796902889;
+	bh=RXBT4/fnDAN3kR3tyJuTlAMtPaXeHMXpGYwSdN+sUuU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dZsmTJRB2jgH341wMW4LjhburtMJfk65CdXQh3suo//LzWcdS5CX4eAYe/9YKXS6M
-	 3AYo2KCzFkKh8tmGxq6MF/IcawWvHI5jStpJir9HjTZVzZe3ylaSwdiMLtNFjs3B97
-	 fY1PYdmRq+uiIfLDwPEDyoX3DrKSmwpQf+BiurjT1pc2QgsTayQw8fB7HmuoDJ83Nc
-	 0qywF2xn1Gm45FV40j7AEsDj/rolP0cFyH/kbdt8AJ4JBnHh9ZxFxcK85/mNZOKDaO
-	 rqNt8AzoZyrUVTCUvhUqaqDmhAlPO8v36P2iQNSMpGR0137QqAdk5/K/81qV5xMu3o
-	 +OQN/0lipRugQ==
-Message-ID: <sashiko-outbox-260930@kernel.org>
+	b=kcS/3z7kaVboqamXZVQSeaRUtZI3f7vxf8U9MYZXtxWKUeHlgeIQuwEK70U/4cVyt
+	 f/Rxy/A9/hD2PaVCmeIgDIx4jxXNKq2yrZNyQO7VkLpCYPog4ReEUUQUsS/0e7bLjJ
+	 3NCF4t2/8/9JNeYcdGnUMvUGCj7SlcciKuw/MjxR2uOrgElzDa2E0gpF2EGDdhkWex
+	 7GZF6oKXdY4KlFdUwniTEEx11BDXRRk6Z5tpvLyJwREC/jUDnpvebsyUvkL9OoXuw7
+	 P+X3D6XkNQDxDeIzTfkZIL2XY6/oxoM1NV8uMaTJ+wDpdxnT5v5DbuzOiUSnAta8Qx
+	 puv6so5olrXlA==
+Message-ID: <sashiko-outbox-260932@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset
- on A733
+Subject: Re: [PATCH v7 1/2] dt-bindings: mailbox: add Marvell MHU
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
- <20261210112557.36960-3-vinicius.eduardo.pedrosa@gmail.com>
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210112412.65012-1-paul.cercueil@bootlin.com>
+References: <20261210112412.65012-1-paul.cercueil@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,98 +59,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:40:36 +0000
+Date: Thu, 10 Dec 2026 11:41:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] phy: sun4i-usb: missing readback flush in
-  sun4i_usb_phy_clear_hci_phy_ctl()
-- [Low] phy: sun4i-usb: duplicated REG_HCI_PHY_CTL clear in
-  sun4i_usb_phy_init()
+- [Medium] dt-bindings: mailbox: marvell,mhu rejects standalone
+  pci177d,a067
+- [Low] dt-bindings: mailbox: marvell,mhu.yaml references driver and
+  omits CN10
+- [Low] dt-bindings: mailbox: non-canonical property order in
+  marvell,mhu.yaml example
 --
 
-commit f2b5411e7f34297565fb017dd000e04fb3238241
-Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+commit 6f55dc8a7a222b65f7ad60bd30ffb6591238f2c3
+Author: George Cherian <gcherian@marvell.com>
 
-phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+dt-bindings: mailbox: add Marvell MHU
 
-This commit extracts the REG_HCI_PHY_CTL clearing logic into a helper
-and adds a siddq_before_reset flag for the A733 so SIDDQ is cleared
-before deasserting the PHY reset.
+This commit adds the Device Tree binding schema for the Marvell Message
+Handling Unit (MHU) mailbox controller and registers it in MAINTAINERS.
 
-> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
-r/phy-sun4i-usb.c
-> index e2fbf8ccf99e1..c918085a92816 100644
-> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
-> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-
-[ ... ]
-
-> @@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_ph=
-y *phy, int enable)
->  	writel(reg_value, phy->pmu);
->  }
-> =20
-> +static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
-> +{
-> +	struct sun4i_usb_phy_data *data =3D to_sun4i_usb_phy_data(phy);
-> +	u32 val;
-> +
-> +	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
-> +		return;
-> +
-> +	val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
-> +	val &=3D ~data->cfg->hci_phy_ctl_clear;
-> +	writel(val, phy->pmu + REG_HCI_PHY_CTL);
-> +}
-> +
->  static int sun4i_usb_phy_init(struct phy *_phy)
->  {
->  	struct sun4i_usb_phy *phy =3D phy_get_drvdata(_phy);
-> @@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
->  		return ret;
->  	}
-> =20
-> +	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
-> +	if (data->cfg->siddq_before_reset)
-> +		sun4i_usb_phy_clear_hci_phy_ctl(phy);
-> +
->  	ret =3D reset_control_deassert(phy->reset);
->  	if (ret) {
->  		clk_disable_unprepare(phy->clk2);
-
-[Severity: Low]
-Should sun4i_usb_phy_clear_hci_phy_ctl() read back REG_HCI_PHY_CTL after
-the writel() to flush the posted write?
-
-phy->pmu uses a posted Device-nGnRE mapping on arm64, while
-reset_control_deassert() writes to the separate CCU peripheral.  Without
-a readback, the CCU reset release is not ordered after the SIDDQ clear,
-which can defeat the ordering siddq_before_reset is meant to enforce.
+> diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b=
+/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+> new file mode 100644
+> index 0000000000000..fdd1ca18f95bf
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+> @@ -0,0 +1,67 @@
 
 [ ... ]
 
-> @@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
->  		clk_disable_unprepare(phy->clk2);
->  	}
-> =20
-> -	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
-> -		val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
-> -		val &=3D ~data->cfg->hci_phy_ctl_clear;
-> -		writel(val, phy->pmu + REG_HCI_PHY_CTL);
-> -	}
-> +	if (!data->cfg->siddq_before_reset)
-> +		sun4i_usb_phy_clear_hci_phy_ctl(phy);
-> =20
->  	if (data->cfg->siddq_in_base) {
->  		if (phy->index =3D=3D 0) {
+> +  This driver exposes AP-SCP Message Handling Unit to the system, provid=
+ing
+> +  the mailbox communication mechanism to the system, with the intention
+> +  of plugging into the SCMI framework. It is designed to work with Marve=
+ll
+> +  OcteonTX and OcteonTX2-based platforms.
 
 [Severity: Low]
-Can the needs_phy2_siddq block just above this in sun4i_usb_phy_init()
-also call sun4i_usb_phy_clear_hci_phy_ctl(phy2)?  It open-codes the same
-REG_HCI_PHY_CTL read-modify-write, so reusing the helper would keep both
-sites in sync if the helper changes (for example, to add a readback).
+Should the description describe the hardware rather than the driver and
+SCMI framework?  Documentation/devicetree/bindings/writing-bindings.rst
+asks bindings not to refer to Linux or device drivers.
+
+The description (and commit message) also only mention OcteonTX and
+OcteonTX2, omitting CN10 even though marvell,cn10-mhu is in the
+compatible list and example.
+
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - marvell,octeontx-mhu
+> +          - marvell,octeontx2-mhu
+> +          - marvell,cn10-mhu
+> +      - const: pci177d,a067
+
+[Severity: Medium]
+Will this schema reject standard PCI device nodes that only specify
+compatible =3D "pci177d,a067"?
+
+Without a custom select block, this schema matches any node whose
+compatible list contains pci177d,a067, so dtbs_check will fail on a
+standalone pci177d,a067 node.  Using oneOf to permit standalone
+pci177d,a067 (or dropping the extra strings) would allow standard PCI
+nodes to validate.
+
+In addition, marvell,octeontx-mhu, marvell,octeontx2-mhu, and
+marvell,cn10-mhu are SoC family names rather than specific SoC models
+(compare watchdog/marvell,cn10624-wdt.yaml), which writing-bindings.rst
+advises against in compatible strings.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    pcie@0 {
+> +        device_type =3D "pci";
+> +        #address-cells =3D <3>;
+> +        #size-cells =3D <2>;
+> +        reg =3D <0x0 0x0>;
+> +        ranges =3D <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
+
+[Severity: Low]
+Should reg and ranges appear before #address-cells and #size-cells in
+this example?  scripts/dtc/dt-check-style --mode=3Dstrict enforces
+dts-coding-style.rst ordering, where reg and ranges precede standard
+properties like #address-cells and #size-cells.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210112557.3696=
-0-1-vinicius.eduardo.pedrosa@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210112412.6501=
+2-1-paul.cercueil@bootlin.com?part=3D1
