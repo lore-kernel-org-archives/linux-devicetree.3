@@ -1,85 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927004;
-	b=zkzBwm0dx+Wq1dnwVXVveqjk5/bbYrSY+RSFyeq6Vq56tSqtbTGxSxpWQPvwxPTALkWH
-	 ePYm0Ipq8tpQE5zts3iGC4tu6r3dSuHsXhXmN1FP+uhJyJt5U+PNzSu91hR5nQKM1qSVH
-	 Io1WppTBzi2uc5e1rXAiYgzBxcYl+C/RVjf9WfkzV7BurWk16KpiPSKRRuWWwQus0ST1B
-	 3H0Q9zptjJQsSVafFE6AXBNEE1uEqWjDZunL+Ay+9sULwVk9BV286YZtgMJw+45wwi9Pf
-	 xc+T5Kh32gcgj+0jtqFM9GnhPsHNdXd9qdqAIMXPdtCyCfJemU83dh6qzD23AK2DMjQ==
+	t=1796927194;
+	b=yphQvRWkBm6dj/lHB965K5MAEfjG9EuBG9T2yUu+IG4vVDdHCFgfFC+9YZ/ZQ3008B0N
+	 Nm7we3/1LooH9y/JhCi5Aho44q5phyBPUf6LHVbCg/+K2AqmTChuZHyaMe1StFmxxsYjP
+	 WN9cNJahH1p1OTh9+yAM7VcI0/m76MFUmPX9PONCH3TBkLfJ4JxvZtKeN72cr3+oosqjU
+	 uTi9vKWWedRNNZRNlNUHA/GUVLfUwbzctzg1nbMyxBh/g1enPpRW5TxXwSdN8CWTsvsCr
+	 ttg1DM0ccx4O3FMLYxtUrTJ8/xyMB2bbvNCzNj/yJtRsTOGdgY7SBTYQTnW+UaNTkAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927004;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=CAavBnzAtKU5OSnSFNuONc2VOy4RrwhxZn7jbHV+rCo=;
-	b=Uc8sILEk/BrcQhaOW5h1CGi/wPRC/l0ibvJ/G5ghnHqL0Q4nKXfAmm+aOccK+XJfwiOP
-	 lUojhhp+dWzShIXeGFMZ+pvTRX54hSThsuPTtMcyFnMjalXKJDElWQcmlTyk9IZnSZTEc
-	 hpsEbTIpxNXhShQWCnAk0r0c1iTfH2B7j7X5FIOVft9wmo6gfBICS/J8a9h2EEmYZLSFS
-	 VzfgAomGeMFs+TECIdrhV2f0YTSVd3Po5jtlswdy3UcuvO1t5QsBv8JmjL/Fj4/Pupy5W
-	 Gg4pL3Qu+W1edgYitlrkSKF7LXVSVsmgKmMM75AMC7CVzWhZkae4ezJ7OqRx4uGgXqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+	b=KX3V7IPUx55nYkvjVdauULojP6w+lRY5Aqwg/pqYMzdzi/86sPbUcwID7yl4XC+HvWxB
+	 l0ZkghsLdZTtP93hxVAU7lZdNAJVAWwHjU0jmbiwpccv6aOYeA8q7jhRrxq1VU4dg6Ph9
+	 dEcU9x28nq6ACVuvk+ub///NX3b/6HAIzAyiiFAI2x6b4JJnr97r01BAry6k/flnKwjsI
+	 sDfLS9vTFS36KFnfQoF1BX3oS/7qkvHTIQxjry98CSTZmjad1cGwF9QiorPjG2UbEAPKB
+	 L1KwFZhNPT6a6XRGv/lP7//+71uJDvYzpJAiME2ZV1lSoZuyELsKLv0PCGqePvelqXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OM+fEzN1;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtwGVKwA;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591CE606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 591CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FC3606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OM+fEzN1
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id bSVwxam0ZX1kwbinbxBGjz; Thu, 10 Dec 2026 18:23:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id binaxj0qj2M28binbx0Y9B; Thu, 10 Dec 2026 18:23:23 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1aee1b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
- a=X-OC85guS-hPKEjU9sgA:9 a=CjuIK1q_8ugA:10 a=O8hF6Hzn-FEA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=CAavBnzAtKU5OSnSFNuONc2VOy4RrwhxZn7jbHV+rCo=; b=OM+fEzN1K8cEKrOZvUQ3aso6IN
-	wlBjDCPx4QLxtAweTmx7O5vjxd7sQb3fDW3tCmqQIq24Eey+AS5SO+cdo7GWmnDApanEPHhNy8Zrt
-	WJjnzY+viW6Yd59p/ij1ePWwQ6Q2+moFFlMXgdwBfBE9HwFf35eUJHWCQQfFxpPNtHZejZNGTMpjn
-	5Pbcxw5btpEH5Ya+KLs/38oJ1vgsf1sMc0JZWL/kzUNNFKHOeMm90rIvpERPfInmIGvtSfuhWbbPC
-	aCfRujAmhrbkfXY39IKLkbswGdjXqS6yETj0T44pkFZK36q1s6mwN/DFRB1sJEpgcecymHJND1Jlo
-	LhEW5Zeg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56218 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbina-000000005xk-1ybf;
-	Thu, 10 Dec 2026 23:53:22 +0530
-Date: Thu, 10 Dec 2026 10:23:21 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtwGVKwA
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso32959f8f.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:26:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796927192; x=1797531992; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+        b=vtwGVKwAnkIddyiaR6M1Lam6ecNdxEoYaE7bXB+fvlsFt3AXpHkGaUvPJPGa2IdFmE
+         kOTUa74majpBBOM2nP0gY5UJv4+jpYRnQjCXXUn/6FwQX1edfr/JJHG8UiQSSm7V47wX
+         fzIpvY/Jn7oKaoRWv0it8DqXF+/YG8fcfPW1EWnrDAdSnsAktnkg7Nb0BUmOiYbsdCtz
+         C87E+1L7Z0kq67VFcIj8XvbtBxNT9zV4WsnVHb5PiqqRUOdD7CKVJB12j7p+18VUXnwM
+         D8QQ5DZF2jcE2WN1a3zd3zsW85QrycVw0WN6xdNfNewLvPj+LoGOw23okRZxwrAo0g/H
+         ApXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927192; x=1797531992;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+        b=IY6VzIfVb/N5gXh33VuETpjdBuhubYAjJOXnM4RcsKaaqtgmscNNgbIGO1tA8KJjuW
+         B1kLpY5nULsxEnYr7dNNcjxfFWJH2odPLtMMCMgCtbCYzQ08Pp+0+nJXfYUo5yF+jWYN
+         MqLzwqMR1F1ZRcokPW2Uyr8aInQv7zOrBGmfs1O1fKJYpkxA1YrGoLsKUDmfW0pN6ZfG
+         Vez+uLHnh8ylKti3EYnoiqu2cfkMYUXnSe2V+2luC345x8ix0GElsZL4dqr6WDHcYweG
+         +ag0YIs2Q51fV3UZoImm2gh5tp1C3E4YZnZkAWT1qJ4EOAwQcDjqgy8PTulZ27TyuBTS
+         Ip8A==
+X-Forwarded-Encrypted: i=1; AL+hErGalIP/Ont84k1D06hfdQSoznJbquIXdCR4mwa4rlYE66sO2soRZvWBnKXMEMfwvttN5q9ooxSkHrLJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBR7Ihy8Gj/2qIaguAFm/hSAGTQju/ggWLto967nmK4GZWa/Qv
+	KOCa6UhRyqOI7JZlLpOxXH2eXykNUcehO/M1Ki72Y8gtpxauuR8qlFy+
+X-Gm-Gg: AZFdTZdzFX6lNjoOt6VEiq99AcY/CNryImkkYXCMQVc/ofzK/YkARf52vcFQEl5mgE3
+	3JWQ6sU2vxIYaeHparLTEEddQZ4YevjCTZ3NMrc37fqfbYlsYsvafazWdezSWSOSnwTkQi+3EvJ
+	BRYHiXojZ1E0rD3e3RmyIsh7RpYn2Rcb2ujXWK4FTZ+VT8L98w5leYnB98rtp6NwHr7+Ntx4fc/
+	OSWRsHFCYD22xQrQBAx/BlJ0EvyD3eK3BopCpKSrqqVj0Um1LnhEoycuCGiFsqrJ3eRhY3+T43w
+	WVBwRvcSUMEQzy3hfcem8lQYUug1S5/pLxtNg8Admf8/pi2wS6eKXK5DbZCPI6z0atA4XSUqSWI
+	QY9q5iAMflx+LoJeXIbxq3p0GZotjr/xqeo3oFtLm+BEJ2FxgkBxRoK/0fWETKY6eNEwFYnjDU4
+	8C2T4C0iyUtUfy4A/9Mrmi3pn8a3Aa1Nx7ywS0NRj4T+3R0IoOHkT0xS0GkYuU0eHGRkqBQJxFX
+	lrA+vV4LTNGu1WzFcNBAfMvkvyDOwRaxYaslaq8sWjcvtrx560SlCalV0Ul570bnVJxlAumE0yL
+	CUlQqeA5uMsrYoZamtAr+yu/n9zDgOE7JDcYcAWtImWzdf31T4UBrF8=
+X-Received: by 2002:a05:6000:2c12:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4e33acde53amr202208f8f.5.1796927192349;
+        Thu, 10 Dec 2026 10:26:32 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7315sm29692f8f.52.2026.12.10.10.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 10:26:31 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] watchdog: msc313e: add support for the M7642
-Message-ID: <44e441d8-1104-44a7-be7f-b6eedf354bbd@roeck-us.net>
-References: <20261210115236.7-1-emfox@debian.org>
- <20261210115236.7-3-emfox@debian.org>
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Thu, 10 Dec 2026 18:26:16 +0000
+Message-ID: <20261210182619.377618-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,137 +107,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210115236.7-3-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbina-000000005xk-1ybf
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56218
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCeCwdB1A+agQhCQDpO8zT5P3vVBLSpXuNjb+olxQz4uLds20vpmW8NVUISYz14Jh93Y0SkENPH6l7Qt3XGy0tK9GW6jp/gpT6jusH5iFF8EnLwRhJsh
- LM4gS/2qplKVsHXTchGUQDWE2SEmF3Di6Mri9Xx0tFIMikhH3qfQMW6YyCeHQ64JVLGEe7dfnNrnjunv+rNOR9F96rR4wQw7bL1D+54a4L8YjFYm8lmTB1DY
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 07:52:36PM +0800, Emfox Zhou wrote:
-> The watchdog on the M7642 (MediaTek MT9652) is the same block as the one
-> on the MSC313e: 0x00 loads the counter, 0x10 and 0x14 are the two halves
-> of the timeout, both sit at +0x6000 in their SoC, and xtal_div2 on the
-> MSC313e works out to the same 12 MHz this one counts at.
-> 
-Functional details are irrelevant for the patch description.
+The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
+around that, the A733 would need the same, and on both PK is written
+past the end of irq_array.
 
-> So add the compatible rather than a second driver, and while here:
+Number the IRQ banks from the first one that has IRQs, map them to the
+hardware with irq_bank_map on the A523 and A733, and drop the PA
+interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+PD, PF and PG) then needs no made-up interrupt.
 
-This is not appropriate as part of the description. This should be after "---"
-as part of the change log.
+v5 RESEND:
+- rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
+  carry the V861 context
+- add Chen-Yu's ack on 3/3
 
-> 
->  - allow ARCH_MSTAR as well as ARCH_MSTARV7, which is 32-bit only, so the
->    driver can be built for the arm64 M7642 at all;
->  - add the nowayout parameter the v1 driver had, since the driver declares
->    WDIOF_MAGICCLOSE and a board that wants the watchdog to actually
->    protect an unattended device had no way to ask for that;
->  - stop the identity and the module description naming a single SoC,
->    since one driver now serves two MStar parts.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
->  drivers/watchdog/Kconfig       |  2 +-
->  drivers/watchdog/msc313e_wdt.c | 11 +++++++++--
->  2 files changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-> index 9123f72b2fae..c56bba8d8329 100644
-> --- a/drivers/watchdog/Kconfig
-> +++ b/drivers/watchdog/Kconfig
-> @@ -1150,7 +1150,7 @@ config VISCONTI_WATCHDOG
->  
->  config MSC313E_WATCHDOG
->  	tristate "MStar MSC313e watchdog"
-> -	depends on ARCH_MSTARV7 || COMPILE_TEST
-> +	depends on ARCH_MSTARV7 || ARCH_MSTAR || COMPILE_TEST
+v5:
+- rebased on the pinctrl for-next branch (Andre), keeping the V861
+  irq_reg_base in 1/3 and its minItems: 1 in 2/3
+- 1/3: add Fixes tags and Andre's tags
 
-Adding a dependency on a non-existing config option is a no-go.
-This will have to wait until after ARCH_MSTAR is actuially supported
-in the kernel.
+v4:
+- rebased on the pinctrl fixes branch, where the A733 no longer sets
+  irq_read_needs_mux
+- 1/3: only start counting the IRQ banks at -1, comment the A523 and
+  A733 maps, and explain both in the commit message (Andre)
+- 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
+- add the review and test tags
 
->  	select WATCHDOG_CORE
->  	help
->  	  Say Y here to include support for the Watchdog timer embedded
-> diff --git a/drivers/watchdog/msc313e_wdt.c b/drivers/watchdog/msc313e_wdt.c
-> index a88825a17034..053ba896af9f 100644
-> --- a/drivers/watchdog/msc313e_wdt.c
-> +++ b/drivers/watchdog/msc313e_wdt.c
-> @@ -100,8 +100,13 @@ static int msc313e_wdt_settimeout(struct watchdog_device *wdev, unsigned int new
->  	return 0;
->  }
->  
-> +static bool nowayout = WATCHDOG_NOWAYOUT;
-> +module_param(nowayout, bool, 0);
-> +MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
-> +		 __MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
-> +
+v3 RESEND:
+- rebased on v7.4-rc1, no changes
+- add Rob's ack on 2/3
 
-Unrelated change. This needs to be a separate patch.
+v3:
+- apply irq_bank_map to the A733 register layout too (Sashiko)
 
->  static const struct watchdog_info msc313e_wdt_ident = {
-> -	.identity = "MSC313e watchdog",
-> +	.identity = "MStar watchdog",
+v2:
+- give the A523 and A733 an irq_bank_map, and drop the PA interrupt
+  from the binding and the A523 DT
 
-I don't really see the point of this change. We don't normally change
-the name of a driver when adding support for a new chip to it.
+Pablo Mazzini (3):
+  pinctrl: sunxi: dt: number the IRQ banks from the first one that has
+    IRQs
+  dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+  arm64: dts: allwinner: a523: drop the PA GPIO interrupt
 
-In this case, I don't strictly oppose it to make the descriptions
-more generic, but please keep it consistent: Kconfig still says
-"MStar MSC313e watchdog" and "... into MStar MSC313e chips". That is
-user visible, and updatign it would be much more important than this
-change and the MODULE_DESCRIPTION change below.
+ .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
+ drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
+ 6 files changed, 21 insertions(+), 13 deletions(-)
 
-Overall it seems to me that the only thing needed right now is the
-devicetree change to introduce the fallback. The name changes can wait
-until after ARCH_MSTAR is available. As mentioned above, introducing the
-nowayout parameter will need to be a separate patch.
 
->  	.options = WDIOF_MAGICCLOSE | WDIOF_KEEPALIVEPING | WDIOF_SETTIMEOUT,
->  };
->  
-> @@ -115,6 +120,7 @@ static const struct watchdog_ops msc313e_wdt_ops = {
->  
->  static const struct of_device_id msc313e_wdt_of_match[] = {
->  	{ .compatible = "mstar,msc313e-wdt", },
-> +	{ .compatible = "mstar,m7642-wdt", },
+base-commit: 04b93ac5f0824e34715cd00c05785ecd149cd88d
+-- 
+2.53.1
 
-Fallback as suggested by Sashiko ?
-
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, msc313e_wdt_of_match);
-> @@ -154,6 +160,7 @@ static int msc313e_wdt_probe(struct platform_device *pdev)
->  	platform_set_drvdata(pdev, priv);
->  
->  	watchdog_init_timeout(&priv->wdev, timeout, dev);
-> +	watchdog_set_nowayout(&priv->wdev, nowayout);
->  	watchdog_stop_on_reboot(&priv->wdev);
->  	watchdog_stop_on_unregister(&priv->wdev);
->  	watchdog_stop_ping_on_suspend(&priv->wdev);
-> @@ -221,5 +228,5 @@ static struct platform_driver msc313e_wdt_driver = {
->  module_platform_driver(msc313e_wdt_driver);
->  
->  MODULE_AUTHOR("Daniel Palmer <daniel@thingy.jp>");
-> -MODULE_DESCRIPTION("Watchdog driver for MStar MSC313e");
-> +MODULE_DESCRIPTION("Watchdog driver for MStar SoCs");
->  MODULE_LICENSE("GPL v2");
-> 
