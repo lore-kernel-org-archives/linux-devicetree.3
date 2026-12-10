@@ -1,120 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925907;
-	b=HA7WpOJkQzdmCbkcXSsGyUiHMjn3xOA9Zx3ZO+BZ7z1VnplpERJgV9UR87kD/EaWvzLo
-	 55xWl8pt8MnhIUPs9uIJ5usbdH+OYJoOzNLXLF4KpEnUrE/95ETY25TwSRH5DGoClcWaN
-	 Tg0AshBRtZhgie6hVrLsJMKcBYd518Qz0il0pBfWW6D6yvhcpQVXfBldBZMKtGKDtm3Yb
-	 czVg9nCfICUfOFF+fOFuMMccXskSnwq7EeBn33Fjw80LKQNWO+xebFyS7pLa+MSQ5BbWT
-	 6swsFHuy5cVNddgabLNmPG/hSexrD5Z2AZ7HbA9z+xocsnykyGA4vn0vPzQOu3gbo1g==
+	t=1796926265;
+	b=tW/EHG/xk2jfElta+179RgEUDpCkInypCVLxzCfLpUHyO2PbKXKK3g/blsXFMaimQVmv
+	 c01sX4qtSOsNvY484mwwf5aUHXABb1rNbHlBJ/b+EVdP1rXB1RykxkiDOecF2Ebp8mIAH
+	 TdMqTBrNJuK8XDOKhX05Dh6QnnmxQD/4rSyVXSHEunTlKrRIRCztA9Lwhygbyi6IZz/AS
+	 CswxjNVes6cf73/fwS8hRdUJtmMoAOY0F8+fOlDYGChzYPA6CO5jpGNnd5PtLPPYW3QEP
+	 8hQ8XX4bxN/FXa0UOdd5dU+F9rFKZWbPf7+VkDn/N5K+XWmKoi84tIIP/kkq+0JhdAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926265;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-	b=tDI8423lu2v2AAUMH8dVQwTQyXSKeMeBPRPmyJuD45zulB97kVAXkomMaFkxUtlMtGUa
-	 SuMq30odYoeKsHUfOos1kBreqwtqZk2cS8TEs68ufPmnO4DirnT5vpoMCa/mY5Vm35lOn
-	 NsqRos6rhQAANX/Qr3lGnaKyRQ35tKVaZJyvjfURbKm7C//BDHeIg7NDsf1ShJl5nWY9a
-	 5KI6Lz+4JFWFmpwjyDK8mF1ZjGOKYmM+eXua0nDgeeRxfKcPIuzOh5eVSDN2CWy0PGxUk
-	 IFMLgUR/Iq9tCCcNW9/XYP94DZmsWu9zEaX3Sp/vhpdRVQDp4oWXiPm96yodOYk0ang==
+	bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+	b=Hvoz1/ePn5vPaA9LE9XjKxdRrZXSTtPzvI/H5cW/ztVOVocbSWP8sMT6UsViMqbCsZly
+	 p637Y1jLbhNERojadbBNpc8GhaCGQUS3kg8H1+LH2wEA2DbC4zNiHOx7HtKXbPxsRijJu
+	 VhuDWrL6Z2c7Fzx5FNktSxHacT1JYgcArSR/mgfvL24FZNHZ2ceaCVS+PDQfHsv3L5i25
+	 jbP0cpQFaDz39npS1zXRk4WLcyhgfWphT2sRIyhoFMRHv95W3rHZjjeCU7qSqTT6rhM60
+	 M23W793CvJ8m/uhiSv0FgkKomvFGIe6ijoto7l1PRuyU0CryamEWDLhcIqy7cy09XnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ALqxsEGb;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dsujova0;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ADsuDURr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9F9606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:05:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9F9606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB505606A68F
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB505606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ALqxsEGb;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dsujova0;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ADsuDURr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796925905;
+	s=mimecast20190719; t=1796926263;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-	b=ALqxsEGbyuvME36p1ZrgxATey1hruH42WTMn356pERjk/HXAujyq+fNy/v5CncEF78bLNd
-	d8oZ9hKa6nkSV9caccc76vvsR9rB8CL5gg1tTdLLYSHX+rAANvRxAUJk9G8kZPB5PE+Won
-	9PKWTuN0bpjbcNR+hKWEjfqxkCuaPS0=
+	bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+	b=dsujova08ugbumeHhg89GRC6ZKULbziXmAu9MdhQl4RxncfLFolJVz1Juq5ivaDvbNUsFO
+	z92IF2tkgDcJ+uECfnyRtsgUZMEXTWwxCxx3wPXMEtVlSCqOXzn6Gtbf0xcE4hfQm9Iap7
+	qp2sMc7QhtnQh7HuH0Z7nwTBcGsf564=
 Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
  [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-27-gGjmwMKdNjOFo92gVBcnAw-1; Thu, 10 Dec 2026 18:05:03 +0000
-X-MC-Unique: gGjmwMKdNjOFo92gVBcnAw-1
-X-Mimecast-MFC-AGG-ID: gGjmwMKdNjOFo92gVBcnAw_1796925901
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c16f4142a3so99671e87.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:05:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796925901; cv=none;
+ us-mta-107-L4Bn5VGHOXeamqf87rCONg-1; Thu, 10 Dec 2026 18:10:59 +0000
+X-MC-Unique: L4Bn5VGHOXeamqf87rCONg-1
+X-Mimecast-MFC-AGG-ID: L4Bn5VGHOXeamqf87rCONg_1796926258
+Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5be496d4677so216720e87.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796926258; cv=none;
         d=google.com; s=arc-20260327;
-        b=OtAKwyEhSQzgt9oXs/keUUbVt4uw+J14lynkozn1yMGQvnWlyku2mK8PAiVyWAmQBw
-         YS90SHQOZR3upk7ori+IdF6NjmUMlAo48CHgQ9a7xmRUpD/H4qymTxgqC20OOptPWBUa
-         ETgLWYY4swHcUgKQxEHMYOp3OVwCmguHl6udEVLiJ4RT25QxHFRFI/VgFdM5vPxTzS+/
-         kpu/S3JNapHXaR3m2OySSFd5Dy3jVsdXjSeZuPmmAERIWt95XOCR8fXgxXZSJbSED4B5
-         8nGNT8qLzGXc9c6wMKrZ/bgWzqEQw3JUcJWTPrrQXRwG6xn/iybkl8cseIzS5aNFA0Dc
-         LLMw==
+        b=fgiPlPhb8lnNalIImKZEqfXHPagk0zkQFbEy6kITTOyDWhdJ/gL5RF1BgucqKOaZlO
+         axkjiP0M8GRC2LYcIp1Cu2gR4mAZ0TnBcTEmZ/yNFzAAOEqveO5YcJuuUXiff73yBBb4
+         p/jVu90nwpGGMhMaiWmLDskRdL57IULmDIbB18U9a1F3wGqXfTP8saOcLEEQCylCXi5G
+         /0WnzXUDGn7ih9/zQHpTQjnztJNtXZl5ueART+7FW/t2QebS3c7kuytk9mH9d0Y2uYBK
+         BDJK3ucsfeIW570yKYWjoVBMymmWbD19DUejUwPLCNzDz4KvC/V7UxqYXUyGljWazZzk
+         ye0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        fh=K3i3oIymp2bOJqxhS7/Ei/02kN2n9P0/AkSWt9cpN5s=;
-        b=L3IOlttn36iexgFjs+5pMePhvOecw0q+qHklP8Z4ypHTnEBvNfWzrpZHHTsY49sHdR
-         0J9t4cuabyLN92KPDUqVyoQJwN5iGmSWx/c9Ct/2CCZxKYRE3GxH5rSbMzTUTes4n42y
-         Uer0KO9zMCdSm3q685PSn+6wrj/Gh0vpeRfDJCMinrUch532sXT0GVg9PpRYfr+38N+v
-         gFxB8x+CVFza0f4k+BJ4Q4KX4oC3DKFhJQ2m3j7LJVBoA5/gq49e0auBWJuPui4KNmYO
-         m5TVM63qdB+wkW8jinBUnD71iq4VStOYfNKTHziw+PhN8iG+vNjqg2UsWddscQ0pUrxN
-         n4Zg==;
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        fh=2NAQwM/komv9KoEl1yL9x3WTOR0x3k2JOh0uJLZ+wFk=;
+        b=JfZZcjZED30u0N/l1sYM8i9PtocB1P4sOJevFx5wHq3cCzl+3DDmazncoOYF+3Dufn
+         D8dHtUzD5Fdbr1eMoAYtBaVc/JIqIlV/SZpE/bhglQ77Y0mIokQ3xwKxPMsFOy8y2AED
+         CoHW1+cNLF5gJ8gk+JyVJAEYeYI8j3xSbP88ZCxVlv3JibovAHk/WIMEgwgwNNYAzVLE
+         gF2PIX2SCQNkz+Fukd7SJpAVo/QwznMddG0uSAK1CVi0Lf3gFKNM7on4jyfbcGMHWODp
+         rawzOlYn26TJ8CIUlltxAgReqryMAzCoHam1lkh67AxXEtiG4qWvA3R1DoAWgB02R3ev
+         3iqA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796925901; x=1797530701; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796926258; x=1797531058; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        b=sZMW611ybcQGV74mjBsMKPm1XscPtuJxw6l0tPjPG/KxBNZPXbkydYSNsq/rF+SWun
-         V266ktExUcJyyag0aSGPmTa8Vpe5xjHltuNFOjHveOaQa+D2yV6jdwN31JLrTlaL/xZl
-         xpoMltygpaAOnyYhHBiZOjaZo8MYLqdLF1GGi111vpNebeQ+U65WJtjSj3wQ4XBACOVi
-         hBQNwx4Wn3XCHjnMvACBzwZWCk7nvBQDMwcE58UX6+8UkQAftRr2wKdxNcgPmy3tu1/i
-         NLIyYiE1bw/3SKCaJ1b+agh2uG2W46V60pQD3x3lP8yxnFPhLLb/mvCTq8cR5Z8RUfXE
-         P00A==
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        b=ADsuDURrwg2DtJ9LKVCKq2QesxhgcI+RW1/aVzhIMe0YNaxUXcPV2m8X/ZzrWH2XNF
+         n9QBCJWRlRifRZMNZQd9qdB/odR2MWK/ptrxFgoNsLZoPasvnV/XQOgeA4edYsOkIiwH
+         nrwAKsgTQxwzPqeIKMgHNugfE24JUoxk0T3bpewg86RnNKIICyw/qV25+FOKpQmsY2Xb
+         IX1ceeudS+ZrgKiehOUKNLP4SHiAxJvDol/SqYU7/Y33+o5TRRtgbGOvrNnuDtg9c0qo
+         1A2T13qNIpVf+J4g1DZPxaOyiL5GJuufMX4CB66sglziJga5HNCg4sNsyN80rinjK5+F
+         XrNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925901; x=1797530701;
+        d=1e100.net; s=20260707; t=1796926258; x=1797531058;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        b=157/MpoOhYZE80NVSFm41juk7wqvj/cJQTq6AZLI4dpeG5Ba/l66xrpqy8W00TKRUT
-         WGatZ0EyO6J08Kobxsj34v7WfUd7jy8SAWgtQKzd3ksKl0fzw7Od+fklkA842+8Zl340
-         oAmMLB7vl5vt3YM98fDIBPfKaJt4OIolriOo5pyB0LP+nONaXCmtG/+6L8fA/SpH9f7j
-         BZGBmU1kXEzgL7d9iCyRHivGoYgqn1HixHbxRTVyjJnK2d7KYms7YgJrQnIcJMWQ9AF6
-         S0cXhh78MJP8jkj9167gxpnefD5Oa38myWKxrV7YobKk3i6aa5OYA6LNvarY8cXa1xHV
-         sdKA==
-X-Forwarded-Encrypted: i=1; AL+hErG3cPMTZI9UWQnDyJZFkss/lzk/Vw9GkclaBdBPGEfGauwrhP4tEQXOZQDXHfmKOYmeAS2UKL2J2HIs@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLqLMIkkRUgUR6swohdfbfEcXsT85HiyYwSDvx9Zmb3qrW1mED
-	Q0t1VYCnF9c6loErx/4J30u1o74HVpN8hQ3mmpLCeibL7xuxLoNI1sUQKr3nM3BY0dmuwmfSV+G
-	URU7U5csQE+seo3Y5D/ondEqrEqqm8AdkJ1MSSVS3xHyhoE96oehoOnKjO/u+qdO3kv6ZAuguAz
-	Z0TmHhU6+Eni20NPzBHAhHW8rLZUqulJYcenRrdA==
-X-Gm-Gg: AZFdTZdl/pyvyXd7nhhEOp1EVgFIZ9Lch4H30414W7YsWJgXs1RT6iCnYmuMiKsuTJw
-	OfkiBVxzzk0m8mjG323hdWw4fS0vW1XtsdmgyAFwketCFSGUrRXV8Gq6LlsJR0tYUzyWf85WOlE
-	026/vCyUI1vvKg4dGZaXB/Qi0fzQLyp0tsNRoD8K5gROC3/Z2DXws4hDTT
-X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c5054afc50mr19313e87.2.1796925901171;
-        Thu, 10 Dec 2026 10:05:01 -0800 (PST)
-X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c5054afc50mr19294e87.2.1796925900699; Thu, 10 Dec 2026
- 10:05:00 -0800 (PST)
+        bh=kryhTstT7d8Hu8RSRGJ9j0FXKUt38jMlXFQwrevh5No=;
+        b=oOI48mZkcDAc0ahNvv3WqsVhqLYVTfAlX78VWRJ/8kl/eHd58Cs8mkKJM3W8vjiz4t
+         2CGdA0+Ds90iAobifL7AWShsKag6CGIe5XJfEyRUOCOsOovPejGpLpCEz2U5nBy68muW
+         A+26GNbjjZsblQKArzcT5AaiSh1T8JjEQ0NfcWpBvBsL9eqLx5MKYs5Jj9K4zoS5JwoG
+         5uEPhyNblFpbUVRotU1T5we3yhsni/hsbA+SF3ul5/IRmKdmzxM8GvtBOVoQfEsvtPs8
+         KY5zC9N1mG+sROnuRo/+ahiClRM9EskL3Yxixfq6ob/36/mWWWYKp9C1uTJJcbc7z5X6
+         NhqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHW6yY5ZM5TGIbrBS8RrV71/1vjr98c/ddaKJnZl1TcNAmIwGIKcbUx8xTm7LInzA+c+AqTmNiKS5Gf@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnm9aCnG6bdBACMUdM3AAYje82rboz5rOYb/I6jnUnNgDgEO+m
+	I7mY+o6Zd47CoQt44crV/kP6FYCU4g/1ooQikcUAY02bI/PnB/EWT07SulVwzJBgPMqVYxMZkfR
+	c+marJGSOSqDwbuffitTNP4A4iiQMVIh+FIbCnAYSyUI8zy5YZU8rYtPcjd8cw80icn16qC85H7
+	ukrOLXMa2GuWECixlAqt+x9c6Ibq4Q/ycv1CHCB5A1l6OyAu0swkY=
+X-Gm-Gg: AZFdTZfCyTyeYUWDvN4/JDda6fgFaml3ISS+8dkdS4VE9/BUlCGxkCqkhCjZQ7+HlBI
+	0RH+nGxC2DFHcKJRxuhFah4t+XQMTD5RDrvYgfAAV6ZTZmFU2CAUTw91oYsn4lvDQ4Cen3X1R/h
+	Qyhj6DF/lxqV0tpogdg6TAmuEurGojJ5ji1jzVbKw+trGB3nskj+QA/YNt
+X-Received: by 2002:a05:651c:a10c:10b0:3b0:19ed:2bfd with SMTP id 38308e7fff4ca-3b2ab573a4fmr23701fa.1.1796926258304;
+        Thu, 10 Dec 2026 10:10:58 -0800 (PST)
+X-Received: by 2002:a05:651c:a10c:10b0:3b0:19ed:2bfd with SMTP id
+ 38308e7fff4ca-3b2ab573a4fmr23681fa.1.1796926257830; Thu, 10 Dec 2026 10:10:57
+ -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,13 +124,13 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-5-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-5-1a6a67d990c8@oss.nxp.com>
 From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Thu, 10 Dec 2026 19:04:48 +0100
-X-Gm-Features: Aa3M54onM4J-Ch9XfvE2RH88sQZuXI_iQE2ss_qn6Icj38s--vjUGfimGYMzl9w
-Message-ID: <CALE0LRsPj=NBapLaDqcX=Uwv8f8zYgGSz+XZy14WFczz9PtHpw@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] arm64: dts: s32n79-rdb: enable the MRU MSI controller
+Date: Thu, 10 Dec 2026 19:10:45 +0100
+X-Gm-Features: Aa3M54rj-gk4TWS3OvNoN6YEQnxaw3gEzAnxem0k6zi3pNAhMT_u9F6bO1bRf8Q
+Message-ID: <CALE0LRsrC3Zupr6TLJ_7cxVz6DPxJefPTXO9ehjWdpgVqwONwg@mail.gmail.com>
+Subject: Re: [PATCH v2 5/7] arm64: dts: s32n79: add the MRU MSI controller
 To: ghennadi.procopciuc@oss.nxp.com
 Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
 	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
@@ -152,71 +152,148 @@ On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
 >
 > From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 >
-> Enable the MRU MSI controller and its eight MRU instances on the
-> S32N79-RDB. The board uses them for the MSIs of its NETC endpoints.
+> Add the MRU MSI controller node with eight MRU instances as its children,
+> four from APS0 and four from APS2, each with its register space, SPI and
+> register interface clock. The other MRU instances are not part of the
+> node.
+>
+> The node sits in a new bus@40a00000 that covers the APS MRU address
+> range. The controller node and its children are disabled by default.
 >
 > Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Tested on S32N79-RDB. I locally enabled the NETC IEP18 node
+I tested this on S32N79-RDB with all the series applied. Those nodes
+are enabled in a follow up patch and  I locally enabled the NETC IEP18
+node
 (status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
 interfaces come up and network traffic flows with interrupts delivered
 through the MRU MSI domain.
 
 Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
 
+
 > ---
->  arch/arm64/boot/dts/freescale/s32n79-rdb.dts | 36 ++++++++++++++++++++++=
+>  arch/arm64/boot/dts/freescale/s32n79.dtsi | 97 +++++++++++++++++++++++++=
 ++++++
->  1 file changed, 36 insertions(+)
+>  1 file changed, 97 insertions(+)
 >
-> diff --git a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts b/arch/arm64/bo=
-ot/dts/freescale/s32n79-rdb.dts
-> index 897ba24ac03a..1a679079c0ed 100644
-> --- a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
-> +++ b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
-> @@ -47,6 +47,42 @@ &irqsteer_coss {
->         status =3D "okay";
->  };
+> diff --git a/arch/arm64/boot/dts/freescale/s32n79.dtsi b/arch/arm64/boot/=
+dts/freescale/s32n79.dtsi
+> index 65cf65e82832..7d36c19d1f0e 100644
+> --- a/arch/arm64/boot/dts/freescale/s32n79.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/s32n79.dtsi
+> @@ -12,6 +12,103 @@ / {
+>         #address-cells =3D <2>;
+>         #size-cells =3D <2>;
 >
-> +&mru_msi {
-> +       status =3D "okay";
+> +       bus@40a00000 {
+> +               compatible =3D "simple-bus";
+> +               ranges =3D <0x40a00000 0x0 0x40a00000 0x2000000>;
+> +               #address-cells =3D <1>;
+> +               #size-cells =3D <1>;
 > +
-> +       mailbox@0 {
-> +               status =3D "okay";
+> +               mru_msi: msi-controller@40a40000 {
+> +                       compatible =3D "nxp,s32n79-mru-msi";
+> +                       ranges =3D <0x0 0x40a40000 0x1100000>;
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <1>;
+> +                       msi-controller;
+> +                       #msi-cells =3D <0>;
+> +                       status =3D "disabled";
+> +
+> +                       /* APS0 mru1 */
+> +                       mailbox@0 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x0 0x40000>;
+> +                               interrupts =3D <GIC_SPI 705 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru2 */
+> +                       mailbox@40000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x40000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 706 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru3 */
+> +                       mailbox@80000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x80000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 707 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS0 mru4 */
+> +                       mailbox@c0000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0xc0000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 708 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x10a>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru1 */
+> +                       mailbox@1000000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1000000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 735 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru2 */
+> +                       mailbox@1040000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1040000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 736 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru3 */
+> +                       mailbox@1080000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x1080000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 737 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +
+> +                       /* APS2 mru4 */
+> +                       mailbox@10c0000 {
+> +                               compatible =3D "nxp,s32n79-mru";
+> +                               reg =3D <0x10c0000 0x40000>;
+> +                               interrupts =3D <GIC_SPI 738 IRQ_TYPE_LEVE=
+L_HIGH>;
+> +                               clocks =3D <&clks 0x12e>;
+> +                               clock-names =3D "ipg";
+> +                               status =3D "disabled";
+> +                       };
+> +               };
 > +       };
 > +
-> +       mailbox@40000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@80000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@c0000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1000000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1040000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1080000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@10c0000 {
-> +               status =3D "okay";
-> +       };
-> +};
-> +
->  &uart0 {
->         status =3D "okay";
->  };
+>         cis-bus {
+>                 compatible =3D "simple-bus";
+>                 ranges =3D <0x4f200000 0x0 0x4f200000 0xc00000>;
 >
 > --
 > 2.43.0
