@@ -1,80 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925851;
-	b=pxrpswglCHXelCMWI1zFeWCEpW3blLZUIS+zEYrMRGe3/0AA9oekeSMjvOvBRIdu6+yi
-	 xhYkwlAHXYPuN3ezZmixzUwSoHbdHI3Z02UOqqMXISZ1B2di699E02wVEoYDieuzumKBZ
-	 qB0PYqIfx9ReFQ/TWyZZNpROSHIdGJAcpRg0RsAnhfp8fzvyPun92jby5Pl/oG2shc0g7
-	 WG5ueBr9NxAEcPnOhs7bsTZLo4VGo2hfNjEXsxEhN1npg74yLCzsuu/qbqhDOOkh0Vq4x
-	 A0u9tcEITDG2rpBx0Z8HbE168VjTyFnk+hZyEpNoSES5CynMfyDymcqrDpPrMOiX3FA==
+	t=1796925907;
+	b=HA7WpOJkQzdmCbkcXSsGyUiHMjn3xOA9Zx3ZO+BZ7z1VnplpERJgV9UR87kD/EaWvzLo
+	 55xWl8pt8MnhIUPs9uIJ5usbdH+OYJoOzNLXLF4KpEnUrE/95ETY25TwSRH5DGoClcWaN
+	 Tg0AshBRtZhgie6hVrLsJMKcBYd518Qz0il0pBfWW6D6yvhcpQVXfBldBZMKtGKDtm3Yb
+	 czVg9nCfICUfOFF+fOFuMMccXskSnwq7EeBn33Fjw80LKQNWO+xebFyS7pLa+MSQ5BbWT
+	 6swsFHuy5cVNddgabLNmPG/hSexrD5Z2AZ7HbA9z+xocsnykyGA4vn0vPzQOu3gbo1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925851;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
-	b=M/nzX9+DpFm+DwTAUkn2Zh1T4wBUnhfEn3EuU5ERbpclVrCXdWLz5Uvhnjl1leCQftzn
-	 ktb/RpSkv7XAbK1na5XMoeQVcsqf/25NQUJFG/tJ9+Rj6t0yG7x6MeRD2Qb+2j9znyaDS
-	 qqPRfAQrOhCZ0iE02LrQsWFdsoJHAtUqK8MrlYYSOzGBSjV/D/TO1PRhf/9LACC/I24RB
-	 K8Wr4/edEToq9BJGez8Dkg+Uzz4XcZCZFLwtX03ajMwZbNSbnhaUeKwGAixdA61VCv3CV
-	 qPZKkZpTyDfbWKfs7JOf7oWn0LZAJhTde95S5qqq4LbhfAmmqkAcvSNQA7su6ielpFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925907;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+	b=tDI8423lu2v2AAUMH8dVQwTQyXSKeMeBPRPmyJuD45zulB97kVAXkomMaFkxUtlMtGUa
+	 SuMq30odYoeKsHUfOos1kBreqwtqZk2cS8TEs68ufPmnO4DirnT5vpoMCa/mY5Vm35lOn
+	 NsqRos6rhQAANX/Qr3lGnaKyRQ35tKVaZJyvjfURbKm7C//BDHeIg7NDsf1ShJl5nWY9a
+	 5KI6Lz+4JFWFmpwjyDK8mF1ZjGOKYmM+eXua0nDgeeRxfKcPIuzOh5eVSDN2CWy0PGxUk
+	 IFMLgUR/Iq9tCCcNW9/XYP94DZmsWu9zEaX3Sp/vhpdRVQDp4oWXiPm96yodOYk0ang==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuOThDN3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA21B606A331;
-	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuOThDN3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925851;
-	b=YxekW1Sl3Y7wEQ/lK/w1BWjXfG31lUvTyT5LcQ4LG2imUolFhlg4VqPEll2vLfmaHB6u
-	 hkoCtG72Qg+PkJ4BZaOxDhytG+TmdXlUV638F7XYhFCmAnXgoYuXqsKa04GLcQ0LjIKSc
-	 D1hAacSBm2U9VqOfFqtKE+c8p8Jp3We5jxXlZLw1tI3M54DMqZW6giUCk6M9FDFl1YsEH
-	 VIWqJP0hD3HDkjd2iklJQA1XfLN28nFMgmOpy1ip6gx4xww5yjanLqVMdk5G1ygWtl18s
-	 zlRX7+mIqVwkHiMAw4f7ue5gn4ioIKDVEruamqpjY8MjVu0SbU6cw/8WGmXhTCgwCPA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925851;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
-	b=S5ORve8+0Qvq8MNELf+jVw31cLvaoaKrQynqHPjouDM5nb02etxHc4uNdZOyyjpnvQoX
-	 mu2W1W4XJdTNeU81AA0sLsVPyECXsq0k73rsWF8YdEcKcpHa+nxaokQcuHoWXgphaK3XP
-	 c0pkXHd80ETK0ixCfiimvIp8Ie+AL8nDnEfCs9QXymzrDzLL7YpIdlz0sGZy1LbsAdUFT
-	 oqysBkWBp9sp0A27MYX8H5LfSE4nj0Yg4wl/ByB2JydCts0/TPhsPnizB1kPl3iccF3oI
-	 CDHMq+yCtgw+FxJsOFMxn9KmB+byvxf+3ioE45RJmA3cBKIauKYPIJRK0ew2feFm8OQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ALqxsEGb;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D27FE1F0092B;
-	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925851;
-	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=XuOThDN3FAwfznU5M8ibI8tEvOcH6KA+rU+j8HO8hJoNeN1gwVfvu3z/iqb+83Ik3
-	 2/M96TQ17vJFbCWARNs5toRgqY/UKTeyF08oPg2nZgQzSwX1i5HkH0GIR/Q5jndGbi
-	 RGl2JJXjKgyVN+wkQ5bU8PT0xQWxxwC7a+tySuOsKWBDgzeDjdgu6JzGWf96WmyA7K
-	 7+isfl+xoZvslqcVlIiUF2r4qMYHERdZxxVceVj8+MnPEARL7NKJU4rRyCvIwQcUk4
-	 ZYj5nC9ypEE71+kuoAXkNr9AUOMVaKw8baOsZ3Z6SITlWIdjFrQhYwaOGsrBioPstN
-	 JTRW8IltX9sjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6364352232;
-	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH RFC ath-next 0/3] wifi: ath12k: the DT ieee80211-freq-limit
- property, per device
-Date: Thu, 10 Dec 2026 12:04:09 -0600
-Message-Id: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9F9606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:05:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9F9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ALqxsEGb;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796925905;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+	b=ALqxsEGbyuvME36p1ZrgxATey1hruH42WTMn356pERjk/HXAujyq+fNy/v5CncEF78bLNd
+	d8oZ9hKa6nkSV9caccc76vvsR9rB8CL5gg1tTdLLYSHX+rAANvRxAUJk9G8kZPB5PE+Won
+	9PKWTuN0bpjbcNR+hKWEjfqxkCuaPS0=
+Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com
+ [209.85.167.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-27-gGjmwMKdNjOFo92gVBcnAw-1; Thu, 10 Dec 2026 18:05:03 +0000
+X-MC-Unique: gGjmwMKdNjOFo92gVBcnAw-1
+X-Mimecast-MFC-AGG-ID: gGjmwMKdNjOFo92gVBcnAw_1796925901
+Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c16f4142a3so99671e87.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:05:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796925901; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OtAKwyEhSQzgt9oXs/keUUbVt4uw+J14lynkozn1yMGQvnWlyku2mK8PAiVyWAmQBw
+         YS90SHQOZR3upk7ori+IdF6NjmUMlAo48CHgQ9a7xmRUpD/H4qymTxgqC20OOptPWBUa
+         ETgLWYY4swHcUgKQxEHMYOp3OVwCmguHl6udEVLiJ4RT25QxHFRFI/VgFdM5vPxTzS+/
+         kpu/S3JNapHXaR3m2OySSFd5Dy3jVsdXjSeZuPmmAERIWt95XOCR8fXgxXZSJbSED4B5
+         8nGNT8qLzGXc9c6wMKrZ/bgWzqEQw3JUcJWTPrrQXRwG6xn/iybkl8cseIzS5aNFA0Dc
+         LLMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        fh=K3i3oIymp2bOJqxhS7/Ei/02kN2n9P0/AkSWt9cpN5s=;
+        b=L3IOlttn36iexgFjs+5pMePhvOecw0q+qHklP8Z4ypHTnEBvNfWzrpZHHTsY49sHdR
+         0J9t4cuabyLN92KPDUqVyoQJwN5iGmSWx/c9Ct/2CCZxKYRE3GxH5rSbMzTUTes4n42y
+         Uer0KO9zMCdSm3q685PSn+6wrj/Gh0vpeRfDJCMinrUch532sXT0GVg9PpRYfr+38N+v
+         gFxB8x+CVFza0f4k+BJ4Q4KX4oC3DKFhJQ2m3j7LJVBoA5/gq49e0auBWJuPui4KNmYO
+         m5TVM63qdB+wkW8jinBUnD71iq4VStOYfNKTHziw+PhN8iG+vNjqg2UsWddscQ0pUrxN
+         n4Zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796925901; x=1797530701; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        b=sZMW611ybcQGV74mjBsMKPm1XscPtuJxw6l0tPjPG/KxBNZPXbkydYSNsq/rF+SWun
+         V266ktExUcJyyag0aSGPmTa8Vpe5xjHltuNFOjHveOaQa+D2yV6jdwN31JLrTlaL/xZl
+         xpoMltygpaAOnyYhHBiZOjaZo8MYLqdLF1GGi111vpNebeQ+U65WJtjSj3wQ4XBACOVi
+         hBQNwx4Wn3XCHjnMvACBzwZWCk7nvBQDMwcE58UX6+8UkQAftRr2wKdxNcgPmy3tu1/i
+         NLIyYiE1bw/3SKCaJ1b+agh2uG2W46V60pQD3x3lP8yxnFPhLLb/mvCTq8cR5Z8RUfXE
+         P00A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796925901; x=1797530701;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        b=157/MpoOhYZE80NVSFm41juk7wqvj/cJQTq6AZLI4dpeG5Ba/l66xrpqy8W00TKRUT
+         WGatZ0EyO6J08Kobxsj34v7WfUd7jy8SAWgtQKzd3ksKl0fzw7Od+fklkA842+8Zl340
+         oAmMLB7vl5vt3YM98fDIBPfKaJt4OIolriOo5pyB0LP+nONaXCmtG/+6L8fA/SpH9f7j
+         BZGBmU1kXEzgL7d9iCyRHivGoYgqn1HixHbxRTVyjJnK2d7KYms7YgJrQnIcJMWQ9AF6
+         S0cXhh78MJP8jkj9167gxpnefD5Oa38myWKxrV7YobKk3i6aa5OYA6LNvarY8cXa1xHV
+         sdKA==
+X-Forwarded-Encrypted: i=1; AL+hErG3cPMTZI9UWQnDyJZFkss/lzk/Vw9GkclaBdBPGEfGauwrhP4tEQXOZQDXHfmKOYmeAS2UKL2J2HIs@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLqLMIkkRUgUR6swohdfbfEcXsT85HiyYwSDvx9Zmb3qrW1mED
+	Q0t1VYCnF9c6loErx/4J30u1o74HVpN8hQ3mmpLCeibL7xuxLoNI1sUQKr3nM3BY0dmuwmfSV+G
+	URU7U5csQE+seo3Y5D/ondEqrEqqm8AdkJ1MSSVS3xHyhoE96oehoOnKjO/u+qdO3kv6ZAuguAz
+	Z0TmHhU6+Eni20NPzBHAhHW8rLZUqulJYcenRrdA==
+X-Gm-Gg: AZFdTZdl/pyvyXd7nhhEOp1EVgFIZ9Lch4H30414W7YsWJgXs1RT6iCnYmuMiKsuTJw
+	OfkiBVxzzk0m8mjG323hdWw4fS0vW1XtsdmgyAFwketCFSGUrRXV8Gq6LlsJR0tYUzyWf85WOlE
+	026/vCyUI1vvKg4dGZaXB/Qi0fzQLyp0tsNRoD8K5gROC3/Z2DXws4hDTT
+X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c5054afc50mr19313e87.2.1796925901171;
+        Thu, 10 Dec 2026 10:05:01 -0800 (PST)
+X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id
+ 2adb3069b0e04-5c5054afc50mr19294e87.2.1796925900699; Thu, 10 Dec 2026
+ 10:05:00 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,116 +124,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJnpGmsC/yWMywrCMBBFf6XM2oFMtEXcCn6AW3HRZiZ2fKSaR
- CmU/rupLs/lnjNBkqiSYFdNEOWjSYdQgFYVuL4NF0HlwmCNbciaLXYbbHNP9oaDRx/lhXd9aEb
- HpuaaaN0wQ7GfUbyOv/IJjof9shURg4wZzv9DendXcXnpwzx/AaUPuOSMAAAA
-X-Change-ID: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- devicetree@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925849; l=4122;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=DrHU99min0CA9/1wsB5vKrEhMzBTsdisOlJBsMc9xCQ=;
- b=RPDrcl8EaOOsH9xXtv9fjeuCPqBga+7lxMWjqbxV0wrdRD10rE5NXibVtT+liL0JuBAlnv19B
- lP2ZWNdOpexDNsWdouJwo6REhHismKgyFOULse28xpRK4Du8Bc2GZ31
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
+From: Enric Balletbo i Serra <eballetb@redhat.com>
+Date: Thu, 10 Dec 2026 19:04:48 +0100
+X-Gm-Features: Aa3M54onM4J-Ch9XfvE2RH88sQZuXI_iQE2ss_qn6Icj38s--vjUGfimGYMzl9w
+Message-ID: <CALE0LRsPj=NBapLaDqcX=Uwv8f8zYgGSz+XZy14WFczz9PtHpw@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] arm64: dts: s32n79-rdb: enable the MRU MSI controller
+To: ghennadi.procopciuc@oss.nxp.com
+Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com, aruizrui@redhat.com, 
+	Radu Rendec <radu@rendec.net>, clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>, 
+	linux-kernel@vger.kernel.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ath9k, ath10k, ath11k and mt76 let the DT node of a device limit it to
-the frequencies its front end serves. ath12k has no such thing, and I
-need it for an IPQ5332 access point with two QCN9274 hw2.0 cards: the
-2.4 GHz card runs as a single MAC, its board data announces 2.4, 5 and
-6 GHz, and a scan that includes 5 GHz channels on it makes the
-firmware (WLAN.WBE.1.6-01243) assert on about every second run.
+Hi Ghennadi,
 
-This is an RFC because the simple form, the call of
-wiphy_read_of_freq_limits() that ath11k has, does not fit ath12k: that
-function reads the node of the wiphy's device and limits every band of
-the wiphy, and an ath12k wiphy can hold the radios of several devices,
-each with a node of its own. The series reads the property per device
-and applies it to the bands and the frequency range of that device's
-radios only.
+Thank you for your patches.
 
-Patch 1 lets the three ath12k bindings carry the property. Patch 2
-reads it and applies it. Patch 3 leaves a band out of the wiphy when
-no channel of it is usable, which is what a limit to one band does to
-the other two.
+On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
+<devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
+>
+> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+>
+> Enable the MRU MSI controller and its eight MRU instances on the
+> S32N79-RDB. The board uses them for the MSIs of its NETC endpoints.
+>
+> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Questions:
+Tested on S32N79-RDB. I locally enabled the NETC IEP18 node
+(status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
+interfaces come up and network traffic flows with interrupts delivered
+through the MRU MSI domain.
 
-- The parser is in the driver, 40 lines that cfg80211 already has in
-  net/wireless/of.c, because nothing there takes a node or a single
-  band. Would a cfg80211 helper for that be preferred, with ath12k as
-  its first user?
-- ar->freq_range is one range per radio, so a property with two
-  ranges in one radio's spectrum gives the hull of what is left. The
-  channels between are disabled in the band, but a second radio of the
-  wiphy that serves them would not be picked for them. I know of no
-  board like that.
-- ar->supports_6ghz, ah->use_6ghz_regd and what follows from them in
-  ath12k_mac_hw_register() still go by what the firmware announces. On
-  the board above the 2.4 GHz wiphy so keeps the 6 GHz feature flags
-  without a 6 GHz band. Nothing came of it in the tests; say so if it
-  should follow the limit.
+Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
 
-Tests, on the IPQ5332 access point with OpenWrt (Linux 6.18, ath12k
-from backports 7.2 with the same two driver changes). On ath-next the
-series is compile-tested only (x86_64, W=1, with and without
-CONFIG_OF).
-
-- <2400000 2500000> on the 2.4 GHz card, no property on the dual-MAC
-  card. The 2.4 GHz card registers the 2.4 GHz band and no other. The
-  channel lists of the dual-MAC card are those it had without the
-  series. An AP on each of the three radios and 20 scans on each: no
-  firmware assert in 60 scans. "iw reg set" to another country and
-  back, and one forced firmware crash per card: the bands and the
-  disabled channels stay as they were.
-- The same, and <5170000 5330000>, <5925000 7125000> on the dual-MAC
-  card. Its 5 GHz channels 36 to 64 stay enabled, 100 to 177 are
-  disabled, the 6 GHz band is unchanged, and the wiphy reports 5170
-  to 5330 MHz as the frequency range of the 5 GHz radio (5170 to 5835
-  MHz without the property). Again 60 scans without an assert.
-
-Not tested: a wiphy with the radios of more than one device, which is
-the case the per-device form is for. Both of my boards register one
-wiphy per card.
-
-dt_binding_check (dtschema 2026.9) passes for the three bindings, also
-with the property added to their examples, and it reports a value of
-three cells there.
-
----
-Christopher Griffin (3):
-      dt-bindings: net: wireless: ath12k: allow ieee80211-freq-limit
-      wifi: ath12k: support the DT ieee80211-freq-limit property
-      wifi: ath12k: do not register a band without a usable channel
-
- .../bindings/net/wireless/qcom,ath12k-wsi.yaml     |  5 ++
- .../bindings/net/wireless/qcom,ath12k.yaml         |  5 ++
- .../bindings/net/wireless/qcom,ipq5332-wifi.yaml   |  5 ++
- drivers/net/wireless/ath/ath12k/core.c             | 48 +++++++++++
- drivers/net/wireless/ath/ath12k/core.h             |  7 ++
- drivers/net/wireless/ath/ath12k/mac.c              | 98 ++++++++++++++++++++++
- 6 files changed, 168 insertions(+)
----
-base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
-change-id: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+> ---
+>  arch/arm64/boot/dts/freescale/s32n79-rdb.dts | 36 ++++++++++++++++++++++=
+++++++
+>  1 file changed, 36 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts b/arch/arm64/bo=
+ot/dts/freescale/s32n79-rdb.dts
+> index 897ba24ac03a..1a679079c0ed 100644
+> --- a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+> +++ b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+> @@ -47,6 +47,42 @@ &irqsteer_coss {
+>         status =3D "okay";
+>  };
+>
+> +&mru_msi {
+> +       status =3D "okay";
+> +
+> +       mailbox@0 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@40000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@80000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@c0000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1000000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1040000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1080000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@10c0000 {
+> +               status =3D "okay";
+> +       };
+> +};
+> +
+>  &uart0 {
+>         status =3D "okay";
+>  };
+>
+> --
+> 2.43.0
+>
+>
