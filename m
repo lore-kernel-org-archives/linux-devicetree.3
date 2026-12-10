@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914730;
-	b=WuzS+TEOsLGr6kFBT2YyjkJJXPdNRLU1M4JzBd98KcgNUqFLe2bzj2Ge1K50q1JYoNin
-	 TQtVg8tY0Us/3rpQM/C7f5LIp+3QPVpmmxCi8QXL8UjFXnpdsNTnv3UNZ534IkS9LVbDv
-	 ggfb94Ojkg89oAduYcLBdcz6rmkj6j6YDhfa50DhWl+8WVGbVPyhEZtUOODWzKfvGpikK
-	 Iq/itxIXyF+iuaDycFVPVfpTxo/6rU8KJCyVXuC08O6+BkElWo79KGFUocsdvBjQOwu/K
-	 zqY6KVVeoabZpki1wV5QIsncyOx8MyW97hsAaTl5X7B2tQiai6RKtYm6eVf+9E5Q3FQ==
+	t=1796914731;
+	b=rG0bcWx+CYGJUV4DiV4ooKQ0i3CvjwEub9C34ZNRP3K0nBL1K7Ud3Tr9B5uerw0WmTp0
+	 OZSUTzxLRSRGzB9uRkISU5CAy4PB0sTAR3bSklhFS8RW6nEC3oSNThx34Zetyk9j+/1vq
+	 VUhr7ncUtOafPPuKiiPcBPb+hyNQpXEEbAF1yPwLt/2+K06bQZcm9qvnH2InL3zr8TIqA
+	 8nEZ46yZNIoEWHQsQjqWIxDJvUxsgPistpN2c3MKM5JEvk+6snC/vu4/GTjU1Ey3bVmnc
+	 L1t7BQEw6WogKsDU93V5RyOILYGR4a+Z1wkdcb4wQJfPVVd9z6hOKV46EkaOBUZc0Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914731;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=;
-	b=Mp0It6HRTfdeUG3xPfZ4e6baEj41fTV7Gldgq0zdMsXUv1HSUQG/bmOHJIszRuOxLpKu
-	 Rc7DXqJzCW+/u7y5khGr81rXtGCiN/UnHD9XyM9saGQ5r72b46hGsmLwGyXWS8+OXeqS3
-	 Rb/yiXAlgdo1bZV/+u/4lrHuTDWG3413EBicSak8HQ5R1SGhyiGG3IN39DSqdWIrCp9y6
-	 WeM0SnyRBxp299e5NRUoCNzxM61/EAEF1gOnF1PeXxTFPVVTP1DKjZCAEOVNNCmn84cOB
-	 AWYEFh/YyzhpTcHCuebUMLbd+ZdM/wAq2MfeOuBGhe+YZuusoZlUSMjR+OmOyRoI74w==
+	bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=;
+	b=IEdSAhzhN+p2CPlX8SsqV3/siAwBqlEZalivtwIiHC5SSPqcFWS2bE9dfWtuiDzaw6g8
+	 7a7xx+fjNujtECDD8M2cZmWRDoaP5GUEHtv0GVbdz8ydHLMopeSKSucrts6Ok+1Xq/Xas
+	 QjhPcydhLDvzsoPqABpLNB9ETF2ztPSwp7wkJqdqI3bB5BynAXu/1Q0GOHcwzswbs4xkF
+	 VCazePCjacKQNcdgVj76GgR4yk1IZHGwfgobYcxxnWsQKkXgeRi9e0sTX0kzUNsBQCVSz
+	 USoPdQfpeC6A0MnV5J8CmzpAdcjV9PVTdnoAC7CtW5nP1wMllYSXtFHl0wJct/CpCAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=d9CnZBOz;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CYC4LuTb;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7013560A3835
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7013560A3835
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C2460A5BC2
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C2460A5BC2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=d9CnZBOz
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso19087195e9.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:58:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CYC4LuTb
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so671168f8f.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:58:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796914729; x=1797519529; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796914730; x=1797519530; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=;
-        b=d9CnZBOzZt9lp9AfQQT/0fIFJxSSChc/8dh0hVvkCVupsITVNUAjdtKnmCPaZ0C8b3
-         b9ZmorbfLgYSufnljdGX74yheyK+BhjbxFfPn9qaTcU0ZHJg3KN33t22ys3NrzJYWdw+
-         Ev8JrkEZTPlvyWGnRantAfRyHzL0MzBz6hyPA9WqJxz99rY8t6D4jbPU5+6t0Qk5CvK+
-         rriRiK9taJPgQK2OtwFYbX8iy9Vbk/RVEIV7bMpPeIe2X/27wha8teBWv0Ko4WplDrpF
-         umNgGtAYJiQq1XJosDL8rzABzTZJ4qksuMx73ffRy/U3EksvnrESsAmFIfM60Gkh1z7/
-         +hJg==
+        bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=;
+        b=CYC4LuTbb3sMYgGtT5+Ag0EjNkdxVelxhMAI3gn1JrkrVObkCpCSfIfHjUo/KLWM0v
+         CrH1NQheo3lrJeyqPaBtv4mno5RXyKvDmwdTIKAI8RnsiQai7g1Yl2X0LC6bCMijx5qC
+         MpE/dTuUo7Mc//7oagt3zx8Yz1aJA+u7ezU4I+M5YAFosX94b/YSCWBCjAtrgDlMlbvW
+         m6jz/92TqQfZFjk+1KODxgbC4k7M+RVzaj1tTGh60mBcq5Wvuhm6OkbA+gWwGV8hSR8P
+         I9vavgtsLppvHky7iyaFFM7nVOSsCJzONjpM8nL5qxA6ztSXiEPvt3jJ8vBt/ZUpauF4
+         0uRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914729; x=1797519529;
+        d=1e100.net; s=20260707; t=1796914730; x=1797519530;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cSP2vK2fsW9W6k0F3HJQVM4kL/jA+vK+TP42GrJKUnk=;
-        b=jKbuP/xG3uYymPp0NeIFfHFdgoevJ6mcTNM28B6YsDxcDMoxXAD8E62J6HFrF+C+qf
-         E4etQdVCb9ewTRu9unsXB41POksGRUyuzeb9CFw573PGPcDt508ZJrpK9apQPiF+GmaD
-         wmbhKDAye5ETngyY0u96Vrxyl0Po0u88ExB76Q5AFBr86C2OA84MbkY8TJYzXOzVgsH3
-         CXuORJ1Em81eTiAMNbq5NMiM1jywJmJDuZJgABJ5Eu8pyVGbaZMk01HRNOXgg9MJKXNt
-         69fJYCgkzgMuBr59FvcyAG7kMHKshHr4gLDSrdOxoTTTqhPFOVMGKeUIfPH34y08RDT3
-         GnnQ==
-X-Forwarded-Encrypted: i=1; AL+hErERLPjNPHppOkY9FBKyoC7ujpnOfmV/cdjjsZdIrcUM8huXORgyKhPNlyliv52ipVxGDEnsnsGLGh+R@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Gkei1zaJFnumc1VPGK6h/LLkgnupV8Zu9wvageqiHnCSCEJhW
-	DhbednJsGGZ7Ou/Hl0fHItouEpx78QIBipnWaYMTXLX4YMHE955tlW42g5RJf2NqT58=
-X-Gm-Gg: AZFdTZdHpffdnvNxqWWhQKUi1milYDtnEdWbfVPWwYTT86nRnQp4c4ZAr37mpU1uyn6
-	nKTD8ZCuwb1T/P+3FJShZxTl0uhjPWDb7FUQzes8tA/Yv9nMJvKJXYDrJQteSBL+kFe+lFpFVqw
-	3XJfHfvsyGsHmZRQ18WNjBOKCMfPh0j1LpEywM213Dfs51dHaIdXuHienpAY8BiJdDtXNEO7n8d
-	uPiNhMg5uKlhMtWACenzVP3MNiZcEX14LRPoYsOvyHcAZsGZxXi/DiznNeEiClmD+6ZGpuLKHUv
-	Yh7syK5xEsKqDPCfqY4A/ydFIyudkIigDmrYQ8dDSXbYwFQgUWAMWI7EqgT2ca9+1gxcFJyAuXX
-	7dcrDp2nthHS3cdz0q4INXmc0+u25RFc7/69tDSeMFfZjWsROUyjAf/qcDrCbPvzJFcWNo9pBxF
-	DQYcVGWj0Vmm0LE/gPw6vMxHi/vlJiR79OukJr1fkQyohgExIfHH/0WkMdnHrCk2YYhXNUPNuaX
-	VjHnAVTkrHeaK9AT4LyCx+9nMAK+HIjZh2Y/B1VGkmreTERpBWLIyTCGTZjv01c6xh3GbYRDmJG
-	4RiR0sV5XkX+pF94KDRK/QHaS3zVtnxkphyh+OoVeVN/1SC6PfT2elaPb45YgEKZhJok5fKu24K
-	S0tOY2kbc+U8afW4sQQwytYET9hpyv9Viru7n
-X-Received: by 2002:a05:600c:4694:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bc0ed24d49mr116870415e9.14.1796914728944;
-        Thu, 10 Dec 2026 06:58:48 -0800 (PST)
+        bh=7hr89yFt6FZZjkvgQiBg+Hojrtk5HapYcLmpFXVj2XM=;
+        b=ea0RLMZZRS3eaJckBdxHAOd5Slk0Aq3o6EhBne0o5T6Lom5E44W5SRc4B34hPzVBg8
+         TIlP62PmbJMjc2uiPqtUs7zKvKyfZbaErOw7oxC2bhVk485p0AwRCuMp7NNoZ8Mr9Qic
+         U39MNCO6JMGToDXv2i0z67IA4ceTf3EbZmCU5cfWEMR5qQ8Z23dI90To3EItavCV/acm
+         T050tAfJ9bOHjD58koGZM2GcclVY65AxvHREfeltCjSt23441DErnE3IY+qAH4xd/+eF
+         8Dx0roblK2MU9LXBgsRZ6EqOEXNiE1EZvM1WaKJx5u3EcyhfIb4iWWW0RK/wgQ1em5Wu
+         k1iA==
+X-Forwarded-Encrypted: i=1; AL+hErF66HXiGPu6ohEb1SVItN0UlQfav3QDe5VcwUz8yB5ZlqQk6gTt6lyH7czNLTbVFkHBm0Yf8gz8kVrB@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUg8fSgKpceSBxMqIbwekTMpiiwoJ0oHbmTT6L7qs3g0PAdZAc
+	NcGNTCyM4M7Ujm2ayYDudC9FZ0C+dowKyDd+3xEt/MJP/nVfJtCn8l+tUC0ylz3eoJs=
+X-Gm-Gg: AZFdTZfbOlm5ET6iBM0UMv5XcQFQq+Qxt3xVhV95+WRT2poMy2Zro0ZY9gPhdheGPWE
+	S5uWjhaUoNj+jRGTEF3yrK+/ZcrJniIjxLp/+5XBDwRWyivJeLb1J/2vRDLzdhW2Lp0/pSZdEeQ
+	+J/btl2r3jstwN2RLw99mmS8alLQXunyfZgVODKy5z8N8ccmknPQh9a0EpKzd9wy6F6FgYhBpkN
+	omxcZYPphOWVkawfX7NIxTpOhIpsBPDEYnpPOc0xnf/LLhLJivogzPv/H2NIIggU6GnyxUNSbux
+	/1HcluGDp4G8ia9bBImDEtpgUIwAcwv1d9Dgqw90TE4wI9eme0VLBsZeDwh0EVyKL8fTgXrWxiL
+	mgI4sPt79JqLY9okQcMfvXNZ6yc/Mt7jeIJfRhGXRjtiV2Cs11WL3n+coELXv/P7dYshG6y1itC
+	CnSsXM1PDZSsEbnPAAS6gCsw1LL+gBRm0dnj4DS4eLeyG4U8vrGYV0Q3DX64H3+G6tIR9KXIPjp
+	DIFB3pZCcxL8x0QLfGy2bDF1ZSmoygDBR7rcOrjrbSif2hWu+XFPrEtfzE4udZshUCtHM6HWLJg
+	J3cLOfniW0X5eYiOW/YWn0CIAitsPKphtuXUf/WP5sbY9QqXmYiK1UNGm1N/q/V421XtJ4Qsy5R
+	iDPZHZiJbMIVzYA3sigYTNC2lh15Bf0nA6JYn
+X-Received: by 2002:a5d:5d0f:0:b0:4d3:82e4:74b9 with SMTP id ffacd0b85a97d-4e04940be3dmr10978814f8f.39.1796914729943;
+        Thu, 10 Dec 2026 06:58:49 -0800 (PST)
 Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa84fsm13578901f8f.45.2026.12.10.06.58.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa84fsm13578901f8f.45.2026.12.10.06.58.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:58:48 -0800 (PST)
+        Thu, 10 Dec 2026 06:58:49 -0800 (PST)
 From: Carlo Caione <ccaione@baylibre.com>
-Date: Thu, 10 Dec 2026 15:58:38 +0100
-Subject: [PATCH v2 2/3] arm64: dts: amlogic: s7: add the PLL clock
+Date: Thu, 10 Dec 2026 15:58:39 +0100
+Subject: [PATCH v2 3/3] arm64: dts: amlogic: s7: add the peripherals clock
  controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-upstream-s7-clk-dt-v2-2-1b6840d5905d@baylibre.com>
+Message-Id: <20261210-upstream-s7-clk-dt-v2-3-1b6840d5905d@baylibre.com>
 References: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
 In-Reply-To: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -108,50 +108,58 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
  Carlo Caione <ccaione@baylibre.com>
 X-Mailer: b4 0.16.0
 
-Add the PLL clock controller of the Amlogic S7 SoC family. The fixed,
-GP0, HIFI0 and HIFI1 PLLs share one SCMI reference clock; the HDMI PLL
-has its own.
+Add the peripherals clock controller of the Amlogic S7 SoC family.
 
 Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-index 69dec312e7d6..79bfa03ced9d 100644
+index 79bfa03ced9d..d692b77acd32 100644
 --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
 +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
-@@ -7,6 +7,7 @@
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/pinctrl/amlogic,pinctrl.h>
-+#include <dt-bindings/clock/amlogic,s7-pll-clkc.h>
- #include <dt-bindings/power/amlogic,s7-pwrc.h>
- #include "amlogic-s7-scmi-clk.h"
- 
-@@ -161,6 +162,22 @@ apb: bus@fe000000 {
+@@ -162,6 +162,40 @@ apb: bus@fe000000 {
  			#size-cells = <2>;
  			ranges = <0x0 0x0 0x0 0xfe000000 0x0 0x480000>;
  
-+			clkc_pll: clock-controller@8000 {
-+				compatible = "amlogic,s7-pll-clkc";
-+				reg = <0x0 0x8000 0x0 0x1e8>;
++			clkc_periphs: clock-controller@0 {
++				compatible = "amlogic,s7-peripherals-clkc";
++				reg = <0x0 0x0 0x0 0x49c>;
 +				#clock-cells = <1>;
-+				clocks = <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_TOP_PLL_OSC>,
-+					 <&scmi_clk CLKID_SCMI_HDMI_PLL_OSC>;
-+				clock-names = "fix",
-+					      "gp0",
-+					      "hifi0",
-+					      "hifi1",
-+					      "hdmi";
++				clocks = <&clkc_pll CLKID_FCLK_DIV2>,
++					 <&clkc_pll CLKID_FCLK_DIV2P5>,
++					 <&clkc_pll CLKID_FCLK_DIV3>,
++					 <&clkc_pll CLKID_FCLK_DIV4>,
++					 <&clkc_pll CLKID_FCLK_DIV5>,
++					 <&clkc_pll CLKID_FCLK_DIV7>,
++					 <&clkc_pll CLKID_HIFI0_PLL>,
++					 <&clkc_pll CLKID_GP0_PLL>,
++					 <&clkc_pll CLKID_HIFI1_PLL>,
++					 <&scmi_clk CLKID_SCMI_GP1_PLL>,
++					 <&clkc_pll CLKID_HDMI_PLL>,
++					 <&clkc_pll CLKID_HDMI_PLL_PIX>,
++					 <&xtal>,
++					 <&scmi_clk CLKID_SCMI_ACLKM>;
++				clock-names = "fclk_div2",
++					      "fclk_div2p5",
++					      "fclk_div3",
++					      "fclk_div4",
++					      "fclk_div5",
++					      "fclk_div7",
++					      "hifi0_pll",
++					      "gp0_pll",
++					      "hifi1_pll",
++					      "gp1_pll",
++					      "hdmi_pll",
++					      "vid_pix",
++					      "xtal",
++					      "axi_frcpu";
 +			};
 +
- 			uart_b: serial@7a000 {
- 				compatible = "amlogic,s7-uart",
- 					     "amlogic,meson-s4-uart";
+ 			clkc_pll: clock-controller@8000 {
+ 				compatible = "amlogic,s7-pll-clkc";
+ 				reg = <0x0 0x8000 0x0 0x1e8>;
 
 -- 
 2.56.1
