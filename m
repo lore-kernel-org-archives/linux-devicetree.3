@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923500;
-	b=OlgCKaeFivITJUs+qoy1VfRYh+FGBRJpiVu8bWNJb88SK/pXxgFHVPjX780sVTbid4YZ
-	 fv8MGx+IxX3pdgVx9zFqgd77ynqpa85StTup64e9pXdD0S8avwvtYoirw6hyVwrVRNvNt
-	 lh1pKLbHwPvq6uwgZLHHV5Va5eU4agDMOrYK2NBH1BEiT9gPnjzMGBMr+p7Pj3erj9tyb
-	 hseKmvBb/DGpvk7f60Zs8CTJBB0vr+iIEjUiBlROgruQJ/E5Je2jQM2rv4ivpOh4e5x6Q
-	 vFLt1j5P/QluoQ6yaqkkygrRU+rMmvkNYMYQgUrFs8fY8aYj+ko/oDcKqj5jL1FJ72w==
+	t=1796923780;
+	b=vSXGlC2nMVW9Xg0PUOIIdvODEDSHOcuDUfFVOyeunQ5M5ImwaHEdP2c/hQTgomRoOLUk
+	 c/H+zo5zwSH1zVJoBmewi03hRgBfpBM/fVnpm2nulU5KEk8CcK4ygEcTQornNm6QGoppx
+	 IAegSOi5qRI02TdMLmRe0T3re+5K0N74thVGqXHL03Y4JNMkpzqy0ioZSTZzv4MU7xWyn
+	 E3RihiDJte/Yo5mDbOUN//Gd9DlTGAXClSmzDTOyVBPpXewFH65BTWEGQwxEEwCuHgaHE
+	 L4DjRoy8ZNqE4xkYGbnWuZqpPFX5nPDxRSbR4I/DlXSb4bGDAWW2J9RFo868TJpgh0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/xImr/mP3ALxSejTS9uClMWi60lCsvSp5RNiGE8GNzc=;
-	b=O1Nsct6scsRIVG+ZazE0mgyMlUQYLC6Nhi3i/+8aIQ3rvOjVwIcumq5x9aedHAgMOPpb
-	 d5R26QMaXofjYjIrObbz5P4Q4r2YDbKAwU6INlAWqcCOIFVk2NU5O00CiwHHk85Qc9F8t
-	 SfHJFl8SEyQZ9MilymjWA+/pUe8vYMhPmxTgg1yE6kKsauFxXN/buNLtFOJvSy9lqUm+e
-	 Bq8U3jjPY9lCHKQpCbJCLBooR5q7KTAl0Xk83AeJM2XUb0EOLcI9gF9pMbYIwX2dpOMYi
-	 9IqwfX20Ig3qhLLbgCW8LSglnhtfH7WFm353bC6cH6URO67Od2ZTjP4GRc56phgW1vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923780;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=6ouc4zzYAwajYl896MzCuVxM5EkgcHEUKqoUT3iiOOs=;
+	b=MZc64jS7HGRG+hQudrwPlie2pWmyChcdA60WYaUVngwPdLxXjGpugt7DOdWHQesJSg9g
+	 cGfVdRqVE6Yr5bmxX9tckhgCmDLLGMNaff7nfyh/o3vThN84lGzASgYTZ9pJC6tjAr61E
+	 z6DEIX7Nmf3u5JrMcUU/rlNEDQHbGs3tQF7hLD0AiBrxNP1TQtRzMNjNmm631bCfygOFI
+	 y68rwE6Gu2tbOgngvMqQYSlTy2h9VNY9HoPmWDFz+09srXvrFdTDJkDp7fh5VXa8BpbJd
+	 65FGR4YDxOpl/hw61xZXG5xCosxM/tTNbY5yrGqwBj+sNuEKiLn9VEeTf7qWYhOjvuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1aH6U3G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FpRDzhEb;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F82606A325;
-	Thu, 10 Dec 2026 17:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B65606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B65606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1aH6U3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4071F0092B;
-	Thu, 10 Dec 2026 17:24:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923499;
-	bh=/xImr/mP3ALxSejTS9uClMWi60lCsvSp5RNiGE8GNzc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1aH6U3GCBdTrWqLh7E0Vxp2ReJfjuqIECkExzkmfDt7CUemZY9bD/+guMi5/nyMu
-	 /1tamWJ0CHKrbl4my+0LkYYSgTqmpyMMCrkxO9rHdpXJ5pRQBVQoG8xjD9CDP3f9if
-	 KiTxFExteHb1hD9xZqEJyR3sJDXQDLab5a0/BxPrHlZQL7nXjlZNPp1y9zjUda4oO/
-	 uLgb463C18jRsyD9s0fD6M9wKH2IKchYXtOwP3xta2xRSi1gf9mouXYs0xtbKmfeVc
-	 JiyzC/1f7qqU0csUVVqqY5pOTfVW3sOtMBAo6+BoXrbN73JrBXFoqP2u6c60PNW2uW
-	 WoDXcHY7Gd4yA==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FpRDzhEb
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id bfcoxg9MDyb4YbhxcxG7Dd; Thu, 10 Dec 2026 17:29:40 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bhxbxLKGmYsqSbhxbxAl0D; Thu, 10 Dec 2026 17:29:39 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1ae183
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=lDvSY8DyhF8K5EzcO_MA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6ouc4zzYAwajYl896MzCuVxM5EkgcHEUKqoUT3iiOOs=; b=FpRDzhEbhyqyJA+GEhooaci6/7
+	fWyGWymT6YrlajoWo5buzeW8GeMiQQvj2wRqpSVXu7bMAlmCnKKKfJQFjXRYTAB3irAzMQ4fTTLz9
+	s0+4A6P0KfCLIsWrfmZgvFe47szfS1Wh+NlIT0XTCI0nfukKtR85poiQnPeZh1iQv+mHVNq1CUJ+d
+	xUr/utVm+aCquOK1DvWHk5I+55URFYHH8OWy7yobamzcapfQDVTO5fbBNH1EpgtM0pXZHHSK9wZTK
+	jn0wPLF07336Tu2tGIMV43f+IyKoLY80DH3Bl29WUWhH2bXocsm4lDibrOKb/r/gUqQjrPG72blpg
+	51aR6d3g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45326 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbhxb-000000044i6-0Vjm;
+	Thu, 10 Dec 2026 22:59:39 +0530
+Date: Thu, 10 Dec 2026 09:29:38 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v2 2/2] reset: add Synaptics SL2610 reset controller support
-Date: Fri, 11 Dec 2026 01:04:32 +0800
-Message-ID: <20261210170432.7850-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261210170432.7850-1-jszhang@kernel.org>
-References: <20261210170432.7850-1-jszhang@kernel.org>
+	Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
+Message-ID: <4147d54c-4e49-4cf0-a84a-fddde562c17a@roeck-us.net>
+References: <20261210085155.7-1-emfox@debian.org>
+ <20261210085155.7-3-emfox@debian.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,293 +88,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210085155.7-3-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbhxb-000000044i6-0Vjm
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:45326
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 28
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMOLj2w9RsctF4t4a51J2wc3JGRRp647vkUG2hMM1ZZr9Ty5lefUzPMZ/6ZbPfhWHQK5EGhhD+md+SNdXteTY3yv4+UVc95OT9W3G08+3RS+WeVugAmC
+ SE5pn2GuqgTuVdZMRL2ltZb6zlYfX1G96RKbGDfBUT1nCRmMmnOPmOkxVXRDgG65FHrz8IjSPzX8KcM67RHvGKapTPGAKfD8/gthnmF59vBq5+sJDObJ/WDR
 
-Support the SoC and MCU reset controls exposed by the SL2610 system
-controllers. Match the MFD-created platform devices, use the parent
-syscon regmap and register each reset provider against the parent DT node.
+On Thu, Dec 10, 2026 at 04:51:55PM +0800, Emfox Zhou wrote:
+> The block sits at 0x1f006000.  Writing 1 to the kick register loads the
+> counter and starts the countdown; a zero timeout disarms it.  The current
+> count cannot be read back, so the driver caches the timeout it programmed
+> and a ping simply loads the counter again.
+> 
 
-Handle both pulse resets and sticky resets with assert/deassert controls.
+That does not describe the driver.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/reset/Kconfig        |  12 ++
- drivers/reset/Makefile       |   1 +
- drivers/reset/reset-sl2610.c | 230 +++++++++++++++++++++++++++++++++++
- 3 files changed, 243 insertions(+)
- create mode 100644 drivers/reset/reset-sl2610.c
+> The node is already in the SoC devicetree that is under review.
 
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c698a95f..0c0f475914f6 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -358,6 +358,18 @@ config RESET_SUNXI
- 	help
- 	  This enables the reset driver for Allwinner SoCs.
- 
-+config RESET_SL2610
-+	tristate "Synaptics SL2610 Reset Driver"
-+	depends on ARCH_BERLIN || COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the reset controllers in the SoC and MCU system control
-+	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
-+	  are supported.
-+
-+	  To compile this driver as a module, choose M here. The module will
-+	  be called reset-sl2610.
-+
- config RESET_TENSTORRENT_ATLANTIS
- 	tristate "Tenstorrent atlantis reset driver"
- 	depends on ARCH_TENSTORRENT || COMPILE_TEST
-diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
-index 489fafd6bbe3..d28276a4f2ea 100644
---- a/drivers/reset/Makefile
-+++ b/drivers/reset/Makefile
-@@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
- obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
- obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
- obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
-+obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
- obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
- obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
- obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
-diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
-new file mode 100644
-index 000000000000..c5b65a176d5b
---- /dev/null
-+++ b/drivers/reset/reset-sl2610.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ *
-+ * Synaptics SL2610 reset driver
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <dt-bindings/reset/syna,sl2610-reset.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/reset-controller.h>
-+#include <linux/slab.h>
-+#include <linux/types.h>
-+
-+/* SL2610 ACPU subsystem */
-+#define SL2610_GBL_PERIFRESET			0x350
-+#define SL2610_GBL_PERIFSTICKYRESET		0x360
-+#define SL2610_GBL_APBPERIFRESET		0x370
-+#define SL2610_GBL_TOPSTICKYRESET		0x378
-+#define SL2610_GBL_AVIOSTICKYRESET		0x37c
-+
-+/* SL2610 system subsystem */
-+#define SL2610_SMGBL_STICKYRST0			0x400
-+
-+#define SL2610_RESET(id, reg, bit, sticky)[id] = { reg, BIT(bit), sticky }
-+
-+struct sl2610_reset_cfg {
-+	u32 reg;
-+	u32 bit;
-+	bool sticky;
-+};
-+
-+struct sl2610_reset_data {
-+	const struct sl2610_reset_cfg *cfgs;
-+	size_t num;
-+};
-+
-+struct sl2610_reset_priv {
-+	struct regmap *regmap;
-+	const struct sl2610_reset_cfg *cfgs;
-+	struct reset_controller_dev rcdev;
-+};
-+
-+static inline struct sl2610_reset_priv *
-+to_sl2610_reset_priv(struct reset_controller_dev *rcdev)
-+{
-+	return container_of(rcdev, struct sl2610_reset_priv, rcdev);
-+}
-+
-+static const struct sl2610_reset_cfg sl2610_reset_cfgs[] = {
-+	SL2610_RESET(RST_SOC_SDIO0, SL2610_GBL_PERIFRESET, 2, false),
-+	SL2610_RESET(RST_SOC_USB0, SL2610_GBL_PERIFRESET, 4, false),
-+	SL2610_RESET(RST_SOC_EMMC, SL2610_GBL_PERIFRESET, 5, false),
-+	SL2610_RESET(RST_SOC_GETH0, SL2610_GBL_PERIFRESET, 6, false),
-+	SL2610_RESET(RST_SOC_SDIO1, SL2610_GBL_PERIFRESET, 7, false),
-+	SL2610_RESET(RST_SOC_USB1, SL2610_GBL_PERIFRESET, 8, false),
-+	SL2610_RESET(RST_SOC_GETH1, SL2610_GBL_PERIFRESET, 9, false),
-+	SL2610_RESET(RST_SOC_USB0PHY, SL2610_GBL_PERIFSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_USB0CORE, SL2610_GBL_PERIFSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_USB0MAHB, SL2610_GBL_PERIFSTICKYRESET, 2, true),
-+	SL2610_RESET(RST_SOC_USB1PHY, SL2610_GBL_PERIFSTICKYRESET, 3, true),
-+	SL2610_RESET(RST_SOC_USB1CORE, SL2610_GBL_PERIFSTICKYRESET, 4, true),
-+	SL2610_RESET(RST_SOC_USB1MAHB, SL2610_GBL_PERIFSTICKYRESET, 5, true),
-+	SL2610_RESET(RST_SOC_UART0, SL2610_GBL_APBPERIFRESET, 0, false),
-+	SL2610_RESET(RST_SOC_UART1, SL2610_GBL_APBPERIFRESET, 1, false),
-+	SL2610_RESET(RST_SOC_UART2, SL2610_GBL_APBPERIFRESET, 2, false),
-+	SL2610_RESET(RST_SOC_UART3, SL2610_GBL_APBPERIFRESET, 3, false),
-+	SL2610_RESET(RST_SOC_I2C0, SL2610_GBL_APBPERIFRESET, 4, false),
-+	SL2610_RESET(RST_SOC_I2C1, SL2610_GBL_APBPERIFRESET, 5, false),
-+	SL2610_RESET(RST_SOC_SPI0, SL2610_GBL_APBPERIFRESET, 6, false),
-+	SL2610_RESET(RST_SOC_SPI1, SL2610_GBL_APBPERIFRESET, 7, false),
-+	SL2610_RESET(RST_SOC_SPI2, SL2610_GBL_APBPERIFRESET, 8, false),
-+	SL2610_RESET(RST_SOC_SPI3, SL2610_GBL_APBPERIFRESET, 9, false),
-+	SL2610_RESET(RST_SOC_APBTIMERS, SL2610_GBL_APBPERIFRESET, 10, false),
-+	SL2610_RESET(RST_SOC_APBSYSCNT, SL2610_GBL_APBPERIFRESET, 11, false),
-+	SL2610_RESET(RST_SOC_APBWDT, SL2610_GBL_APBPERIFRESET, 12, false),
-+	SL2610_RESET(RST_SOC_APBGPIO, SL2610_GBL_APBPERIFRESET, 13, false),
-+	SL2610_RESET(RST_SOC_APBDMA, SL2610_GBL_APBPERIFRESET, 14, false),
-+	SL2610_RESET(RST_SOC_GPUCORE, SL2610_GBL_TOPSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_NPUCORE, SL2610_GBL_TOPSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_AVIOAIOG, SL2610_GBL_AVIOSTICKYRESET, 0, true),
-+	SL2610_RESET(RST_SOC_AVIOVPPG, SL2610_GBL_AVIOSTICKYRESET, 1, true),
-+	SL2610_RESET(RST_SOC_AVIOVIPG, SL2610_GBL_AVIOSTICKYRESET, 2, true),
-+};
-+
-+static const struct sl2610_reset_cfg sl2610_system_reset_cfgs[] = {
-+	SL2610_RESET(RST_SM_ADCCORE, SL2610_SMGBL_STICKYRST0, 0, true),
-+	SL2610_RESET(RST_SM_ADCPRST, SL2610_SMGBL_STICKYRST0, 1, true),
-+	SL2610_RESET(RST_SM_CAN0PRST, SL2610_SMGBL_STICKYRST0, 2, true),
-+	SL2610_RESET(RST_SM_CAN0SRST, SL2610_SMGBL_STICKYRST0, 3, true),
-+	SL2610_RESET(RST_SM_CAN1PRST, SL2610_SMGBL_STICKYRST0, 4, true),
-+	SL2610_RESET(RST_SM_CAN1SRST, SL2610_SMGBL_STICKYRST0, 5, true),
-+	SL2610_RESET(RST_SM_GPIOPRST, SL2610_SMGBL_STICKYRST0, 6, true),
-+	SL2610_RESET(RST_SM_GPIOSRST, SL2610_SMGBL_STICKYRST0, 7, true),
-+	SL2610_RESET(RST_SM_I2CM0PRST, SL2610_SMGBL_STICKYRST0, 8, true),
-+	SL2610_RESET(RST_SM_I2CM0SRST, SL2610_SMGBL_STICKYRST0, 9, true),
-+	SL2610_RESET(RST_SM_I2CM1PRST, SL2610_SMGBL_STICKYRST0, 10, true),
-+	SL2610_RESET(RST_SM_I2CM1SRST, SL2610_SMGBL_STICKYRST0, 11, true),
-+	SL2610_RESET(RST_SM_I3CPRST, SL2610_SMGBL_STICKYRST0, 12, true),
-+	SL2610_RESET(RST_SM_I3CSRST, SL2610_SMGBL_STICKYRST0, 13, true),
-+	SL2610_RESET(RST_SM_PDMPRST, SL2610_SMGBL_STICKYRST0, 14, true),
-+	SL2610_RESET(RST_SM_PDMSRST, SL2610_SMGBL_STICKYRST0, 15, true),
-+	SL2610_RESET(RST_SM_PVTHSRST, SL2610_SMGBL_STICKYRST0, 16, true),
-+	SL2610_RESET(RST_SM_PVTPRST, SL2610_SMGBL_STICKYRST0, 17, true),
-+	SL2610_RESET(RST_SM_PWMPERIRST, SL2610_SMGBL_STICKYRST0, 18, true),
-+	SL2610_RESET(RST_SM_PWMPRST, SL2610_SMGBL_STICKYRST0, 19, true),
-+	SL2610_RESET(RST_SM_SPIMPRST, SL2610_SMGBL_STICKYRST0, 20, true),
-+	SL2610_RESET(RST_SM_SPIMSRST, SL2610_SMGBL_STICKYRST0, 21, true),
-+	SL2610_RESET(RST_SM_SPISPRST, SL2610_SMGBL_STICKYRST0, 22, true),
-+	SL2610_RESET(RST_SM_SPISSRST, SL2610_SMGBL_STICKYRST0, 23, true),
-+	SL2610_RESET(RST_SM_UART0PRST, SL2610_SMGBL_STICKYRST0, 24, true),
-+	SL2610_RESET(RST_SM_UART0SRST, SL2610_SMGBL_STICKYRST0, 25, true),
-+	SL2610_RESET(RST_SM_UART1PRST, SL2610_SMGBL_STICKYRST0, 26, true),
-+	SL2610_RESET(RST_SM_UART1SRST, SL2610_SMGBL_STICKYRST0, 27, true),
-+	SL2610_RESET(RST_SM_UART2PRST, SL2610_SMGBL_STICKYRST0, 28, true),
-+	SL2610_RESET(RST_SM_UART2SRST, SL2610_SMGBL_STICKYRST0, 29, true),
-+	SL2610_RESET(RST_SM_UART3PRST, SL2610_SMGBL_STICKYRST0, 30, true),
-+	SL2610_RESET(RST_SM_UART3SRST, SL2610_SMGBL_STICKYRST0, 31, true),
-+};
-+
-+static const struct sl2610_reset_data sl2610_reset_data = {
-+	.cfgs = sl2610_reset_cfgs,
-+	.num = ARRAY_SIZE(sl2610_reset_cfgs),
-+};
-+
-+static const struct sl2610_reset_data sl2610_system_reset_data = {
-+	.cfgs = sl2610_system_reset_cfgs,
-+	.num = ARRAY_SIZE(sl2610_system_reset_cfgs),
-+};
-+
-+static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
-+			       unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (!cfg->sticky)
-+		return -ENOTSUPP;
-+
-+	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
-+				 unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (!cfg->sticky)
-+		return 0;
-+
-+	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
-+			      unsigned long id)
-+{
-+	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
-+	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
-+
-+	if (cfg->sticky)
-+		return -ENOTSUPP;
-+
-+	return regmap_write(priv->regmap, cfg->reg, cfg->bit);
-+}
-+
-+static const struct reset_control_ops sl2610_reset_ops = {
-+	.reset	= sl2610_reset_reset,
-+	.assert = sl2610_reset_assert,
-+	.deassert = sl2610_reset_deassert,
-+};
-+
-+static int sl2610_reset_probe(struct platform_device *pdev)
-+{
-+	const struct platform_device_id *id = platform_get_device_id(pdev);
-+	const struct sl2610_reset_data *data;
-+	struct device_node *parent_np;
-+	struct sl2610_reset_priv *priv;
-+
-+	if (!id)
-+		return -ENODEV;
-+
-+	data = (void *)id->driver_data;
-+	parent_np = pdev->dev.parent->of_node;
-+
-+	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->regmap = syscon_node_to_regmap(parent_np);
-+	if (IS_ERR(priv->regmap))
-+		return PTR_ERR(priv->regmap);
-+
-+	priv->rcdev.owner = THIS_MODULE;
-+	priv->rcdev.ops = &sl2610_reset_ops;
-+	priv->rcdev.dev = &pdev->dev;
-+	priv->rcdev.of_node = parent_np;
-+	priv->rcdev.nr_resets = data->num;
-+	priv->cfgs = data->cfgs;
-+
-+	return devm_reset_controller_register(&pdev->dev, &priv->rcdev);
-+}
-+
-+static const struct platform_device_id sl2610_reset_ids[] = {
-+	{ "sl2610-soc-reset", (kernel_ulong_t)&sl2610_reset_data },
-+	{ "sl2610-mcu-reset", (kernel_ulong_t)&sl2610_system_reset_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sl2610_reset_ids);
-+
-+static struct platform_driver sl2610_reset_driver = {
-+	.probe = sl2610_reset_probe,
-+	.id_table = sl2610_reset_ids,
-+	.driver = {
-+		.name = "sl2610-reset",
-+	},
-+};
-+module_platform_driver(sl2610_reset_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics SL2610 reset controller");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0
+This would be appropriate for a comment, but not for a patch description.
 
+Either case, as has been pointed out, this watchdog is already supported
+with an existing driver (drivers/watchdog/msc313e_wdt.c). Please add support
+for this specific device to that driver (if that is even needed).
+
+Thanks,
+Guenter
