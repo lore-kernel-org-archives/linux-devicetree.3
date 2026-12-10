@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927624;
-	b=KVyA1tDaZI3ROtUHxnnGzK9yj89tMOTUIc+olH5MmAjW1exgt10wolafCBAdcNU+gq5o
-	 oIWZAckxP3oU/8HW1TY4bT+t0ch741F0YjdTMKqRonpgeQGOBs+4b8Wo77MW/WfJ5r8QR
-	 CT+YnDL6xCZl73B61ix+IjOXo50pQwjvJrTaHo07yn/Np9Tz/Iwo4Ea6ag1cbh0AXLpgP
-	 Q6fp7sHnI9XmVAx5DtN/qpQjpqI4andabvHjSoUJbooGlG5MGKQdKfuo80Lcz9Si4YH3E
-	 BYlltI7k95dcW98TKpcYp9fbrQwEiKOkgCtdi1wloEjsvQR7iMHh91dHw3c/dcjsxnQ==
+	t=1796927638;
+	b=RSMS6zChDXm5rsBg8wpJUdlrI6jsWPMb75t4OeITjoUXmwh2s9ekZpkxfkGOc00Nk/EA
+	 BJMn/yaZXemHeiJ9oBdjzRejBiHPD/4LGWUNNvOYekwZfhM49e5+0W+ebu60ObsmHdgLv
+	 54JjZvj2sprYwh0NVupagRf0cUftwHYBQVSpjksb8TiAWCaR0KM+3t4vIVuAZ/D0GN0rD
+	 ZSqUvXKJGDqwPx9arh0Gg9Je8TcXPshFtpkL9bCHbwsmA9q2OG8EhpfGfKgDctX8PLfj5
+	 Q042mw7Vxu3UpFkbKIBsvS8lKw29lvGUn+hcx5FP0AgZD9LGa5o9XMuTG57yzl34c6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927624;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eZSHbrNlBPRQKCSYTBhXEKqJ5wZ7KL2+e43ORBh+DDA=;
-	b=jq7xrifsxe+W7V8bellfpmn8UOe/jwXKp/gDIAgYI6JdAdKULC/3YazcX9VLVIp12PA5
-	 58E/2iolHuwpxI+2147R5RxVX4YhvFLmc7bI564D6SHkLbIsw1qdPN1WGz2J5jHp1S297
-	 hbVUAQKFlJMRbk8Fq6HdcG5xOaKM7K7+CV+6fBOxvC7gOI//b+xvfC4tssIE3plYdHnYK
-	 ae7KbIa+GmBGtGy/Hhlf6rVlK1E36F+fNPS9JDPX4MBoOfD9tmTOQAaH4j1IOhW9V92ix
-	 FBbrcu51cetqqoZM4JWXGHI/a5BwfBmMtPPt4+wQxS0hDVISjRLwBBeTtTPcpjK3hbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927638;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=b6e6gYdk/zlBev+vfEU5jp2Dl2k3m/V2c7/ifpfkWDQ=;
+	b=MQFCTuFtn3Bv+ZPW2U1a7Mez40n0Dyuy5OiTDwUSAmPTQt7LHxLuk9JTaKc7ox7aFxhF
+	 PRv84Sa3G+LWI7WhhrTTsQYF3uWHL/d0vJnonbEWxolAYkZoA0UKx5Tu4QKdEGTflN27D
+	 XJlhA+8lhe9HKWvYZhAYXiDPavynWn3qBReAMDx20a5mSJa5scwhoH0RBMRpeOkrwCiH0
+	 Es3eHUFLvYJj6czCOLERUwm/VF1m7vUlMM/WC9KChZr2eGVG7JX39tx8zwIhRfZM2T5Ia
+	 mwuqbpjnhe1GcQ5ypbqhjUQspEcRUWn8G8T6iP6tJx/UJRNJKMfJUBvmDRWl0EMapWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp8GlW3G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RNQ/slHq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314FC606A31A;
-	Thu, 10 Dec 2026 18:33:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BB92606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp8GlW3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DC61F00A04;
-	Thu, 10 Dec 2026 18:33:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNQ/slHq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FBDF1F00936;
+	Thu, 10 Dec 2026 18:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927623;
-	bh=eZSHbrNlBPRQKCSYTBhXEKqJ5wZ7KL2+e43ORBh+DDA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Cp8GlW3GYQP8wWRST8IhQz0k6Tk/Gni4Gxx78XkVCNBmVfz2U2dbEfJdiiIiW1xG6
-	 hFAtML7s+jAtqkzc7+NJ4adHnXEADi9DBgpAKAr6UB/IiJJUQE7eR9PEqESmkZEmNF
-	 11lu0UOSwU2CHc1q9i7VWzOQ/fHbzFGHRf3U7JaDqJSS24i01OY8QqaWIkYh7BGJZE
-	 TJT6fIog3+uwVvJqc9+lO2+r8IyJ0aLtrpAThprdpWA197R3WSdRID4wY0BXI7VtYL
-	 JM+fKGs1MU3n7VsFpX3/HknAF9yJThCtKj6fxdEZOJOWzni+adyeNhPfmsWfTiX9C0
-	 xtu4WMDKRkxig==
-Date: Thu, 10 Dec 2026 18:33:39 +0000
-From: Conor Dooley <conor@kernel.org>
-To: alexander.sowarka@linaro.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Kaehlcke <mka@chromium.org>, linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: usb: Add JMicron JMS581 USB storage
- bridge
-Message-ID: <20261210-coroner-fondue-62f2f2696914@spud>
-References: <20261210-add-jms581-dev-v1-0-26c6d085c2b0@linaro.org>
- <20261210-add-jms581-dev-v1-1-26c6d085c2b0@linaro.org>
+	s=k20260515; t=1796927637;
+	bh=b6e6gYdk/zlBev+vfEU5jp2Dl2k3m/V2c7/ifpfkWDQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RNQ/slHqw1QsOnX0IPjEE3MACoJyusqoeEXE+Ph7ytneMNtqoCj0NCXLqv78TCy/w
+	 eT3Y6tQqJp6Jhe+pvwWHj5j3WwMnjuS0/rOVBbGn306vkQ1zbsLwugWQ3UbgJi3chz
+	 wSo0n00eELJ+2odDPQz+LQLY8Iuhgr9a0CKARjwNZH+sPClZWkbaN950F4YK0MrW1Y
+	 Vaj3otvqYZPvdVLihn7x37MjpreTBQxfffpnDeczPxJ/QkKY97awmF7EpV11QisDdf
+	 YcPdw9sEQHmepcv+7CikfxGw7jWGo0lKQes2x3NxyEEBBITLWEBUtTPko+zJIRqM+k
+	 fr5AtX5poWy4g==
+Message-ID: <sashiko-outbox-261855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 17/21] phy: cadence-torrent: track current DP link
+ bit rate
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-17-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-17-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,27 +61,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qAnQerEuVtGG+ZEm"
-Content-Disposition: inline
-In-Reply-To: <20261210-add-jms581-dev-v1-1-26c6d085c2b0@linaro.org>
+Date: Thu, 10 Dec 2026 18:33:57 +0000
 
---qAnQerEuVtGG+ZEm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: cadence-torrent: tp_phy_configure() drops DP bit_rate
+  before clk init
+--
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+commit 9c2bddde9c48d78a38a971c80959eeef969da782
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
---qAnQerEuVtGG+ZEm
-Content-Type: application/pgp-signature; name=signature.asc
+phy: cadence-torrent: track current DP link bit rate
 
------BEGIN PGP SIGNATURE-----
+This commit renames max_bit_rate to bit_rate in struct tp_link, records
+the programmed DisplayPort link rate in tp_dp_configure_rate(), and uses
+that stored rate in tp_configure_links() so suspend/resume restores the
+configured rate rather than always using the maximum.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxrwgwAKCRB4tDGHoIJi
-0nFmAP9QhhNOAKtUGjo5gqvQl26p7Yd9MCs/JDB51wlAYidvVAEAzUz20VwnDN7u
-/Q6ngr8patqLQuJMnVig49PTGFtzWQs=
-=76kJ
------END PGP SIGNATURE-----
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index f9ca0d1f6699d..6e36a19053dfa 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
 
---qAnQerEuVtGG+ZEm--
+[ ... ]
+
+> @@ -1292,6 +1292,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_=
+data, struct tp_link *link,
+> =20
+>  	/* Reconfigure registers associated with link rate */
+>  	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
+> +
+> +	link->bit_rate =3D dp->link_rate;
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can link->bit_rate remain stuck at max_bit_rate when the PHY was
+pre-configured by the bootloader?
+
+When cdns_torrent_phy_probe() detects an already-configured PHY, it skips
+tp_ref_clks_init() and leaves tp_data->ref_clks_initialized false and
+link->bit_rate at max_bit_rate.
+
+If a consumer then calls phy_configure() with opts->dp.set_rate set to a
+lower rate, tp_phy_configure() skips tp_dp_set_rate() and returns 0
+without recording the rate:
+
+drivers/phy/cadence/phy-cadence-torrent.c:tp_phy_configure() {
+    ...
+	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
+		ret =3D tp_dp_set_rate(tp_data, link, &opts->dp);
+    ...
+}
+
+On the first suspend/resume cycle, tp_resume_noirq() initializes the
+reference clocks and calls tp_configure_links(), reprogramming the DP PLL
+to the stale max_bit_rate.
+
+With cdns-mhdp8546, HPD can bring the link up before a CRTC is enabled
+and leave mhdp->link_up true across suspend/resume.  When the display is
+later enabled, cdns_mhdp_atomic_enable() skips retraining and streams at
+the lower rate while the PHY PLL runs at max_bit_rate, breaking output.
+
+Recording link->bit_rate in tp_phy_configure() whenever opts->dp.set_rate
+is set (after tp_dp_verify_config() succeeds) would avoid restoring the
+wrong rate on resume.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D17
