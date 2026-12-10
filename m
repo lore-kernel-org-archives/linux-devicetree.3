@@ -1,50 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918760;
-	b=sfyNb3ghvSKJtF8OzhA7AlNNyZmzzD+i5cjKCa6Xlv7yvEOgFcZ6yVSU//qgdOdH/fky
-	 gaDd7bLVDeK71KpRr/Nwn1hD5ln7WrT20P15z6f0EkkUTf4u9+OXG2TEMZjTUsCyFSiCM
-	 35KcBljp2JNnCPgJTzL8vXI64pwu3GmvqjdGh+4FQy6Bv8RvSmW50LBs6YJu8ggTJWGho
-	 mdYlizKeqKsSTiNf/sSy/rO3j96w/aJG1mnFrIz0M2Mb+JENGls8xBNG6mT7jj5p6N3VY
-	 YGqkWMxN1XZQzFJ1H4BF6ASbtf1IOjIFUWX4LujKbu4PUiINQEC35ZGnGfSGLwBGbpQ==
+	t=1796918765;
+	b=LI/Xf9OXMAvDwRYFHT3xPTm27HJkvdHsggDNWaOTiS2nQkxHyEjIouPquv//+8T7KS4j
+	 VSDlam1RX6EKM/anmT1MBviY3YPKdTiuwjDKQ8z6+BxPGQZ7w+iWsFpDxlvHbZ9oH7f5+
+	 Bj6OV3qO/KiZpgnIvfQwpxK/96wuMd7beblbI25v1XfRwy9PAEgZgeWzzu+i7LOYGRI1I
+	 Bx7cJ+i7+dZxeQtz18ghhp+KxcjzpSUdiEx9zev+x07uLD+6AIv4qeiGxu5JhTUu9zTwJ
+	 j5J2sLWl8siN7usgHeRO5sOkMxZ8LKsFbEndsWBhzZx+fcsPDLM3HXH7snUyNjoRJgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918760;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=nmsSrrbr3/yHSgYtLN+eeqh+Sr9SSyUgQoepM+DzrIM=;
-	b=ywdnpNUn6XtRZ8JsDVCc2gpe+vi9oxSU6LqQYVYGNEsU8GcSfLsUQWdvA2u0yWIA/MeF
-	 spENWbik962+dZwr08VDoqoR7xHqMuCagZ1zo53CPU64EQ1BCGFnvg9IQkijZ/339+lV5
-	 yWMmjKCpkgRvjqbOVxmQnIRPp4uWTKxepVo6d/UV7QZ/7jESC5Jll105T8/HLJ8NhEmRb
-	 V72XXSnKCIQKsWv79KQPIxOA4RQvAsild4PAIh4b8u2UUEbH6RFZslX5K8r02v/T2twZX
-	 PTAlRg4ePQ2LnWnCFWDZVOoWS7Xp+qvnpZyNidATtrvB7VqVVuwVbI3v5QJJ7XNNOlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918765;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W2DBR0MsLYUgoXgrkpqaF1X/EotPj34cre974eeXDZ0=;
+	b=CqMRk4VllDN+/HFnSaJV0F3FMHrAXDTFKKLIyMF0y+VOkuiyCpvm0pUbRqOijBl6yyPr
+	 7hvQdjqbkYSeUHboabjln2G6p/WbMVYr+UBRmo2iYL8C1bTbolrqr4vRCh/OBz1yq2pvS
+	 87uPXmZtw3nfPAcSbvvgqb0HNb/ptSXRgxtwk8gqd4zpf45iSvxrP2ETjeC9UXv62dAAH
+	 nskaF2sH06W2WuASrgxFmLxYvIS7NoJtCfI9rLJcLDYNJdtd3/qjVeHGr34z2imezTvlg
+	 U75ZuboLjZWfducvrpZ8Hx3itBD3jnC3spjAzVfNIuQTevB+SKfYZV8KH3QfUNdbCXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRBqJELI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC904606A688;
-	Thu, 10 Dec 2026 16:05:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC904606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918734t4958453b
-X-QQ-Originating-IP: bhd3lu7SmDk99SCXmaK1KSiAtPMXZPBUcqEkuYmeIrQ=
-Received: from [192.168.30.244] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:32 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 8552557344845321366
-EX-QQ-RecipientCnt: 13
-From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:13 +0800
-Subject: [PATCH v2 07/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop
- QSPI node and reserve its pins
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5CA606A33F
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:06:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRBqJELI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BFCD1F00A06;
+	Thu, 10 Dec 2026 16:06:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918765;
+	bh=W2DBR0MsLYUgoXgrkpqaF1X/EotPj34cre974eeXDZ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bRBqJELIsKQZP8XMG1ZG4vUo4dEk02nIy67TYcIwHigtgGgvG83CYyURKkkINc0z8
+	 ew3b3D1vhULXtWw5/gVvS+gyMTHi5ZrkNwm+Qo/UVp5LGB58yTZXBkpv86wt4CXM8d
+	 ySGW5UJQnJkJnXjNeOMF9FwwAAQSEnXVY92jRqLcE/c29uTLGKKql7BxNeC+LqLlPt
+	 HBZQETNMCFmcbQUDciCMjVqmCRKnHg04yrlMzYdeJRfdd/nsy9nS25z3hFEq5PsNpo
+	 dIbukxELcNT7REFpcocnVvEaF0nLJu1lUOMZ15vkmtQa3Q3i/NTnGkpxXljkDmAfoy
+	 Tk7NvW8Rlsy0A==
+Date: Thu, 10 Dec 2026 16:06:00 +0000
+From: Conor Dooley <conor@kernel.org>
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: microchip: sparx5: Drop SPI "reg-shift"
+Message-ID: <20261210-provolone-unraveled-c0bae76fc38c@spud>
+References: <20261208212726.2578180-1-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -54,166 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-7-213d08b9c7df@radxa.com>
-References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
-In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3047; i=sophon@radxa.com;
- h=from:subject:message-id; bh=oWchjB6JGSbxfLuhavGyo0ofi4sXtMS89bSzNT76BO4=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3fpS23t03l8yOs5u0RFebKiaG3F1fLpE8S5bsf0G
- i/3cJDpKGVhEONikBVTZFGIZ5jLXpl77alYqR7MHFYmkCEMXJwCMJGwSkaG6ac7RfXqLNS+3V7n
- 0nx3UtgWtgc7r/3eJd52d6e9B8++QkaGV0JPT1jIpImsPrzFsPPXxOdzmcrVHRo/+EtJxRxJlWL
- gBQA=
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OaUS/vBL36Pc17Q3naQ/JFukEAcN+AJrcVySiPUWUMIiTw62i8g/uUog
-	Z2kPvtqPpn5C1aHqLLRhd2KurA68VOP3hnNAiFuT+2nmoAKow7ZIo08mggsN8/gE5zhepIS
-	z8NvvuUXQQCmFde9bx9WhYzTztKFbP2l9dLDnCx0HaTHAMBx0QFwL9DcrEOJyVLeaWVBa+m
-	VwPxRtB/rEZ1L0mjaktfFVqXHcakTXEBIPxs18V32ONU/iyPCoKhH9tVk4NT0FrfWctqjlX
-	x24nGmT8RphK6kNKWw9HxdLhKGcP4j9WTyXE+OjlaIlQEUtVTTwzcncfzasDcRp2ed7LZxc
-	zdfJpZt8deW9XRAvMQH7GU9GDyuSZbcmz8zHoHXWw/DJl5yYXnbnW/fkSvbzGMAZMGx6TNA
-	p9+xVxJA0W3wTDkVOmfZ0vHgyL2/AmaqKh9is9/qMlg0FKwGq7PNkQKLJclE+ouUmizSc+M
-	ZuTvufqNm+fGIjfNGRsaJp5GhAHxPvIyN21b+FxQO7WvonB86Ps4rQkNe+AQXjFkhWKUJ85
-	8wNUSlYwcFXiFu8u+aWTHJLXVzI0x8stlNX+Xv8notPOTCzy62SOb15/MGbytlqryKtNA0Z
-	CNIPjTKYeO9h1to/NXnGxNF81y68hjF+ZfS++5KHNMHRd/6pCZs09rBziPvAMOErlttBKDW
-	gjU39Qot0s/JY/SLow3tMn1yWjWJgWpf53ZFLU1jbFe/lV+rHwhpeACQKW3m8L340/c/lSp
-	c5IxSiMgb9sADmT8MNHCnsLDrpwz4aHnR/SzhEeOkY7Zl05ZAHwnxy98TQ74Uy2wTILM05O
-	puU8k26Vbuadky+uUUoqxmR1FnDJQXpxb1+Nu6DSHks2anDCobOj0KToG8MroTiFdOKf2pb
-	yfyVCsn2EOpxbWuB89zLeIfpNuqWb+6Vrmqhl9Ndlq8q5WpfQ0ki1o2u3k61Kw8ps2rhCqM
-	INuk957vrhQtOus4E8vtdWluI9yDHSSxEOGqkkiiGhjCI5B1W37odE+wen2TyPnWAt5MbCh
-	pMzuw405OADW7gMgOHGrg1FzlNOssk+/8R5kn1muKSt/Q7cgEi
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jh6bGWaZlqwbBGDO"
+Content-Disposition: inline
+In-Reply-To: <20261208212726.2578180-1-robh@kernel.org>
 
-The latest official boot firmware configures TrustZone to restrict
-direct access to the QSPI controller. Any attempt to access it from
-the non-secure world causes an immediate board reset. This is the
-firmware Radxa ships and supports for this board going forward, so the
-restriction is permanent.
+--jh6bGWaZlqwbBGDO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Remove the QSPI flash node and its associated pinctrl states, mark
-GPIOs 12-17 as reserved, and protect the QSPI clocks in the GCC
-node to prevent the kernel from touching this hardware.
+On Tue, Dec 08, 2026 at 03:27:26PM -0600, Rob Herring (Arm) wrote:
+> Remove "reg-shift" from the Sparx5 DesignWare SPI controller node. The
+> controller uses reg-io-width and num-cs, but reg-shift is not part
+> of the binding.
 
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 60 +++-------------------
- 1 file changed, 7 insertions(+), 53 deletions(-)
+Huh, copy paste from serial maybe?
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index efb14702ad5e..a31daac54c6a 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -522,6 +522,9 @@ &gcc {
- 			   <GCC_MSS_Q6SS_BOOT_CLK_SRC>,
- 			   <GCC_MSS_Q6_MEMNOC_AXI_CLK>,
- 			   <GCC_MSS_SNOC_AXI_CLK>,
-+			   <GCC_QSPI_CNOC_PERIPH_AHB_CLK>,
-+			   <GCC_QSPI_CORE_CLK>,
-+			   <GCC_QSPI_CORE_CLK_SRC>,
- 			   <GCC_SEC_CTRL_CLK_SRC>,
- 			   <GCC_WPSS_AHB_BDG_MST_CLK>,
- 			   <GCC_WPSS_AHB_CLK>,
-@@ -760,28 +763,6 @@ &pon_pwrkey {
- 	status = "okay";
- };
- 
--&qspi {
--	/* It's not possible to use QSPI with iommu */
--	/* due to an error in qcom_smmu_write_s2cr */
--	/delete-property/ iommus;
--
--	pinctrl-0 = <&qspi_clk>, <&qspi_cs0>, <&qspi_data0>,
--				<&qspi_data1>, <&qspi_data23>;
--	pinctrl-1 = <&qspi_sleep>;
--	pinctrl-names = "default", "sleep";
--
--	status = "okay";
--
--	spi_flash: flash@0 {
--		compatible = "winbond,w25q256", "jedec,spi-nor";
--		reg = <0>;
--
--		spi-max-frequency = <104000000>;
--		spi-tx-bus-width = <4>;
--		spi-rx-bus-width = <4>;
--	};
--};
--
- &qupv3_id_0 {
- 	firmware-name = "qcom/qcm6490/qupv3fw.elf";
- 	status = "okay";
-@@ -921,6 +902,10 @@ wcd_tx: codec@0,3 {
- };
- 
- &tlmm {
-+	/*
-+	 * 12-17: reserved for QSPI flash
-+	 */
-+	gpio-reserved-ranges = <12 6>;
- 	gpio-line-names =
- 		/* GPIO_0 ~ GPIO_3 */
- 		"PIN_13", "PIN_15", "", "",
-@@ -1039,12 +1024,6 @@ pcie1_wake_n: pcie1-wake-n-state {
- 		bias-pull-up;
- 	};
- 
--	qspi_sleep: qspi-sleep-state {
--		pins = "gpio12", "gpio13", "gpio14", "gpio15", "gpio16", "gpio17";
--		function = "gpio";
--		output-disable;
--	};
--
- 	sd_cd: sd-cd-state {
- 		pins = "gpio91";
- 		function = "gpio";
-@@ -1224,31 +1203,6 @@ &pcie1_clkreq_n {
- 	drive-strength = <2>;
- };
- 
--&qspi_clk {
--	bias-disable;
--	drive-strength = <16>;
--};
--
--&qspi_cs0 {
--	bias-disable;
--	drive-strength = <8>;
--};
--
--&qspi_data0 {
--	bias-disable;
--	drive-strength = <8>;
--};
--
--&qspi_data1 {
--	bias-disable;
--	drive-strength = <8>;
--};
--
--&qspi_data23 {
--	bias-disable;
--	drive-strength = <8>;
--};
--
- &sdc1_clk {
- 	bias-disable;
- 	drive-strength = <16>;
+>=20
+> Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+> ---
+>  arch/arm64/boot/dts/microchip/sparx5.dtsi | 1 -
+>  1 file changed, 1 deletion(-)
+>=20
+> diff --git a/arch/arm64/boot/dts/microchip/sparx5.dtsi b/arch/arm64/boot/=
+dts/microchip/sparx5.dtsi
+> index fd3311b22ebc..f4c4a6c13dcb 100644
+> --- a/arch/arm64/boot/dts/microchip/sparx5.dtsi
+> +++ b/arch/arm64/boot/dts/microchip/sparx5.dtsi
+> @@ -178,7 +178,6 @@ spi0: spi@600104000 {
+>  			reg =3D <0x6 0x00104000 0x40>;
+>  			num-cs =3D <16>;
+>  			reg-io-width =3D <4>;
+> -			reg-shift =3D <2>;
+>  			clocks =3D <&ahb_clk>;
+>  			interrupts =3D <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
+>  			status =3D "disabled";
+> --=20
+> 2.53.0
+>=20
 
--- 
-2.56.1
+--jh6bGWaZlqwbBGDO
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxrN5QAKCRB4tDGHoIJi
+0koXAPwLK+eQIaz/yz3OLm+f1vVt+wVKjTn9qh8PoBqsWpFwngEA/B7nDtYnYvEE
+d0kUstOW4kykXJKErO9c8evM/IfYHQo=
+=I8wK
+-----END PGP SIGNATURE-----
+
+--jh6bGWaZlqwbBGDO--
