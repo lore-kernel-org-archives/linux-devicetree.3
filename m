@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895192;
-	b=GDUJ4Wc1WJM0OPCK53XryOXhUXqfuLkJd5UY9iOrBez6YqhCFnFoxbewOIiT2QBpggsO
-	 9jzXjV6tWnfEBApwpGgVYTWKNJCRkZvjfqu34ztr1tfw/nypNLyGM6fQMOYfGM67c4C/y
-	 OyBkjdbjHMC7IAZbf142ewuoGVGYemW3M92f5DO8mcnOnC8qXPZOfa2QmHIffH1PhMNwd
-	 yniVVawYJGbNtn3VwgBJgIm7r+ILXt8ikIdezuTYvh64/5/+lC/iVGx1xhHU60ktbqCkT
-	 lU0h7y2kbo6YnE5txMw8SCY5rqsecljNEvYrifGtb8JYuAyA+EvZCUQlP6LXSoCJ6TQ==
+	t=1796895255;
+	b=PzC8lC4LxSJuDFn4lV54ZO/0/kEgJ3gP6lnB7R1VOKkmBDVZa//L35DxGWOfT9uDlsrp
+	 vppq2HuK6B05KiQx7qvS78KSHwC6t+SWxLyNLo4HWxt3DxfKPZenK9rvmSTgUrnmgbi2B
+	 s+F+1ThxDKJ/V37WV5hMPa+y/hqdAdlqBGKGCWr6ciBDAikAuxg457/FNWmEe/+kGLUJS
+	 wO9GZpBxHBCYB6lEjlwsAce1Pld3oyZxzK1MlzLwKACEmPeUs0RZVnDLmfYe7o9YxXncc
+	 l0rlmiktiQ6J6RTbGpie8FWePbdo33Rkt9XX3iAkxG0ifmsuE/UJtFupOisKg7hEHVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895192;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=snpk4p99OyNz+i/d8Skmb4V7R2IVpYHNeeBiReW2L5s=;
-	b=eUJtiyPGTLWWqqeNy/P5tivjLlB6RNRMrTiLNq7jhSsffQBqLjlPC/3jC4lUx/xoOrf/
-	 pc/i3MS6gZ14Q1okTezg+D0WwCuiQC4f9Re/dXBheP8DwgSFzGzXtnu6vWcHHJ/PUS75v
-	 1V0AGUgLwVOcwq+azxaeqwYQGKZ2INo0hZWI96LSLzWqTtUvMowNgwXoMsjvyj/ZQD42A
-	 xs/RFU7OjjzZ6uWsvr57a5qc2t+q9voA3MEPs3QMpZwdSg+ueJdn2d8tbG4EuEbk4+UKz
-	 MCjzye8t92htOHOhtIuzf5+9nCTWdJu93mXY88UhAACgbebFedrio6/VAQoJd1QSo9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895255;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CFSMxg4RT/Kd2l6v3HURXi9OJu4zMVsfbfmRzW1x3GE=;
+	b=KDkkZpXYY33K9Qa/8d41Md67emp2E3+iCCkZYg7ivUCu/2LsyzJGSMbz2sGT2/702XQl
+	 IuwFyLKnVMJVKcSBPOEo8Gx/+dp4zy053Z+Uc8Wldoh4nGru5x9qk57W77RMZUpM+yIIL
+	 3YEI1QvPZbHKH3t3mcxK+Z+px1kEp0i5W/7KsAqbDBxPRjeq83v7Ljc4+AFLKD/fSSJTJ
+	 fzB0ubwQ93aBn2KdAd2bNB56lPhmrbUrrpmsUSHIVGohk7na/Sp6p1L0mzdbEUZtjUFDR
+	 n84OQ2KG/U28R8lWuQ6AhbFHosK6rtPUquREhe2MxK652MQjEGJQfItzrMJDtoT3ezA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6Fg7jef;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAnJQjlP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DDD606A33F
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F36B606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6Fg7jef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18691F00A04;
-	Thu, 10 Dec 2026 09:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAnJQjlP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA9421F00A04;
+	Thu, 10 Dec 2026 09:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895191;
-	bh=snpk4p99OyNz+i/d8Skmb4V7R2IVpYHNeeBiReW2L5s=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=X6Fg7jefLspfGzea5HjYlbgfbVReGFMgYE6Dr7jr1n90VXnaaxLJGYzkx5XQPW8Dy
-	 ndAXsaIITb6M/56kR1ltU74bzCYBOthAageFXrelWqmC8kR8+ZYXZdR+KGTH4zQtsv
-	 LwXM/IK+bBEw/IcoZYb4RgIYk7DbVq9ld+bBi4IaVH9u+K1iBlya5uXFfkjhIQsVY6
-	 EB1ZTBLN24FC2GGJnuJBxPYZw0oYO1PbKUMkRWenvVVo/DJ6Z1U6wcbcHZOajVr+4u
-	 /ro1/HLRKynaguAPau8ss7hcD2GpK8ek6X63hH2AvM/UGba27WNd+9pGXalFovL+3F
-	 r/+5Atep2ox2A==
-Message-ID: <eb7978a4-d460-467c-bcb4-9931501b4f89@kernel.org>
-Date: Thu, 10 Dec 2026 10:33:06 +0100
+	s=k20260515; t=1796895255;
+	bh=CFSMxg4RT/Kd2l6v3HURXi9OJu4zMVsfbfmRzW1x3GE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kAnJQjlPaz8TLnQNboEaZa+JwQz0wOGBGN7O0PeJbKITd0ndzJLidGXorQCrZgp40
+	 FNZ/kMdWmx9KOTD96GQPv1x8Z54iAEPzboWlQkk+h9jeujC4P5Y2UJaIhHa7YOURvw
+	 bjmieHOSPGY5ktJgkNZlhszX84nCY8/yZ2BAabLoiXIMKXztm7KOFO5QcHktMRzPi6
+	 wprnr0Q1udptI4bQfl6q2XCYAEB8kIqT86V4CWqGdYxTA70vyQMoYHiIZfdtZCqTvc
+	 nFaKGaCcXl+WOy6+ok6ZoEWeFfTqDZf3dMw260I2LfyOH7D4zEJxyUTWQEZvqnYixf
+	 dEqPBuu1QG4EQ==
+Message-ID: <sashiko-outbox-260680@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 5/8] qcom-tgu: Add TGU decode support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Songwei Chai" <songwei.chai@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210092122.288828-6-songwei.chai@oss.qualcomm.com>
+References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
+ <20261210092122.288828-6-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,81 +60,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Ondrej Jirman <megi@xff.cz>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-3-weihong.guan@gmail.com>
- <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261210-pigeon-of-luxurious-performance-e58aac@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 09:34:14 +0000
 
-On 10/12/2026 10:31, Krzysztof Kozlowski wrote:
->> +
->>  static const struct of_device_id rockchip_otp_match[] = {
->>  	{
->>  		.compatible = "rockchip,px30-otp",
->> @@ -416,6 +428,10 @@ static const struct of_device_id rockchip_otp_match[] = {
->>  		.compatible = "rockchip,rk3588-otp",
->>  		.data = &rk3588_data,
->>  	},
->> +	{
->> +		.compatible = "rockchip,rv1106-otp",
-> 
-> Undocumented compatible.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] qcom-tgu: silent 64-to-32-bit truncation in
+  tgu_dataset_store()
+- [Low] qcom-tgu: PM refcount leak on sysfs_create_groups() failure in
+  tgu_probe()
+--
 
-No, my bad, it's documented,
+commit b8eb4c10ce82e0f758d21d00e973a8f4fc88b2cd
+Author: Songwei Chai <songwei.chai@oss.qualcomm.com>
 
-Best regards,
-Krzysztof
+qcom-tgu: Add TGU decode support
+
+This commit adds support for TGU condition decode registers, exposing
+step[0:7]_condition_decode/reg[0:3] sysfs attributes and programming them
+when enabling the TGU.
+
+> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+> index c3cfd0e1e009c..99bef7f94026d 100644
+> --- a/drivers/hwtracing/qcom/tgu.c
+> +++ b/drivers/hwtracing/qcom/tgu.c
+
+[ ... ]
+
+> @@ -73,12 +103,30 @@ static ssize_t tgu_dataset_store(struct device *dev,
+> =20
+>  	guard(mutex)(&tgu_drvdata->lock);
+>  	index =3D calculate_array_location(tgu_drvdata, tgu_attr->step_index,
+> -					 tgu_attr->priority,
+> +					 tgu_attr->operation_index,
+>  					 tgu_attr->reg_num);
+> =20
+> -	tgu_drvdata->priority[index] =3D val;
+> +	if (index =3D=3D -EINVAL)
+> +		return index;
+> +
+> +	switch (tgu_attr->operation_index) {
+> +	case TGU_PRIORITY0:
+> +	case TGU_PRIORITY1:
+> +	case TGU_PRIORITY2:
+> +	case TGU_PRIORITY3:
+> +		tgu_drvdata->priority[index] =3D val;
+> +		ret =3D size;
+> +		break;
+> +	case TGU_CONDITION_DECODE:
+> +		tgu_drvdata->condition_decode[index] =3D val;
+> +		ret =3D size;
+> +		break;
+> +	default:
+> +		ret =3D -EINVAL;
+> +		break;
+> +	}
+> =20
+> -	return size;
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Can tgu_dataset_store() silently truncate values larger than U32_MAX on
+64-bit kernels?
+
+tgu_dataset_store() parses input into an unsigned long with kstrtoul() and
+stores it in 32-bit unsigned int arrays.  On 64-bit builds, writing a value
+above U32_MAX (such as 0x100000000) silently drops the upper 32 bits,
+succeeds instead of returning -ERANGE, and programs the truncated value.
+
+Using kstrtou32() or kstrtouint() would reject out-of-range values
+consistently on 32-bit and 64-bit kernels.
+
+[ ... ]
+
+> @@ -341,6 +471,18 @@ static int tgu_probe(struct amba_device *adev, const=
+ struct amba_id *id)
+> =20
+>  	tgu_set_dev_caps(drvdata);
+> =20
+> +	/* Initialize all condition decode registers to NOT */
+> +	for (step =3D 0; step < drvdata->num_step; step++) {
+> +		for (reg =3D 0; reg < drvdata->num_condition_decode; reg++) {
+> +			index =3D calculate_array_location(drvdata, step,
+> +							  TGU_CONDITION_DECODE, reg);
+> +			if (index =3D=3D -EINVAL)
+> +				return index;
+> +
+> +			drvdata->condition_decode[index] =3D TGU_CONDITION_DECODE_NOT;
+> +		}
+> +	}
+> +
+>  	drvdata->enabled =3D false;
+> =20
+>  	ret =3D sysfs_create_groups(&dev->kobj, tgu_attr_groups);
+
+[Severity: Low]
+Does tgu_probe() leak a PM runtime reference and leave TGU_CONTROL enabled
+if sysfs_create_groups() fails after a concurrent enable?
+
+tgu_attr_groups lists tgu_common_grp (containing enable) first, before the
+priority and condition_decode groups.  Because amba_device_add() has already
+registered the device, enable is writable as soon as tgu_common_grp is
+created:
+
+CPU0                                CPU1
+tgu_probe()
+  sysfs_create_groups()
+    creates tgu_common_grp
+    creating later groups...
+                                    tgu_enable_store("1")
+                                      pm_runtime_resume_and_get(dev)
+                                      tgu_enable()
+                                        writel(1, TGU_CONTROL)
+                                        drvdata->enabled =3D true
+    group creation fails (-ENOMEM)
+    removes earlier groups
+  return ret                        <-- TGU enabled, PM refcount leaked
+amba_probe()
+  pm_runtime_put_noidle(dev)        (only drops amba_probe's own ref)
+  amba_put_disable_pclk()
+
+On failure, tgu_probe() returns immediately without checking
+drvdata->enabled, disabling the hardware, or calling pm_runtime_put_sync(),
+leaving dev->power.usage_count leaked on the persistent AMBA device and
+preventing runtime suspend if re-probed.
+
+Unwinding drvdata->enabled under drvdata->lock when sysfs_create_groups()
+fails, as tgu_remove() does, would avoid the leak.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210092122.2888=
+28-1-songwei.chai@oss.qualcomm.com?part=3D5
