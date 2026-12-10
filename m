@@ -1,62 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862881;
-	b=IcF05cAoIqa92276rpnzoI+y3/hQUtufOV0JiOQcr985hnB4gWjXW5uV8EUYuspK9bfB
-	 zhgymxvpo5Wu4/AsLq/s98Iyy/nZ6WNnhOSh9i7O8MQQrUO49OdD7AeGCq5vafF7SF5uV
-	 7PqGPifXvxYL+4VZrfSJkhy8MA5eozHVOKkoN7FIRx/leTHH9migw2Y1/SGcpQJ8NGZgZ
-	 ZUKQfCRmQmvrX6xSCKJYhFTHnlKWdAb6d1GTj1RwU26yJEcvuTm9yxPhOUN9LRm3v5zMV
-	 zUgKf2gl4CyUqcE9SM78AVveMSWkutv9S9HViWFaCqpNESG/KUvm0UCndiNAiaB76YQ==
+	t=1796863065;
+	b=rgozfnwlVJHKGoE1kjnZ+4UVfBsdhPdNwsNWfq56BRPl3GJQap5GOv1T1yMOoEjoCg0L
+	 tOhd/DPff2qJ+UzFCJ69+idDSFVaaxlOmTh/cJm/OarkmlaDJh/j182uvQOuTBgx0rFO3
+	 CfVzIhbOdYzbnMQBgzAQuNPGM8r+IpPjCtZtZgCApbV3ub9vZcfbtre9LyN22KdeaBoT0
+	 7Nzp6qAgUJIJF+n7/jtEiSCFKq5cMCD3x7MYwZBZlSIYHa9OyBpvlwa9RUgYiM8lleQ5j
+	 rgemRrRWri6uAgIJyb0f/8hzSyTuVwNQNY71iOj2ZbjSViN69VE+hxIuAOVYxAQnXYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862881;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=pR6uL00irN0P/qYViO46HzxVK2aWcEMH9LkAg6jB76Y=;
-	b=oFvByoC9t2OXvbV9m8YJPyngAA7eKRrr1EQIEg2qd3Y4fycB9bJ0eudg/3QdP0JuA6rE
-	 AQMwFz+5oKhN9INI961oXiDM6dgMv3ucU8Z6iWcu4oiPu9ZPF9KzcuEhQE1MDv3n8bRtJ
-	 YxhDeV1luNYUgDt4jBGZ9924jUawo/SGO8PU+/rhTr+qQdc504CtsXwsITl/lEGSDv2vC
-	 If985QsohfMcW4/DUbcUQh6OBAEaQVZAOK8ARdftIUn/VbPZCurqxP8hUE9xtPm5Jb0+o
-	 YzxS91lsPICZM+BjX3JfvxhtWllZL03ZP2SzazV3hWc37vBMKORtEtqYOHRfRTjokyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863065;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=JLsW0n3A0EKEFS8FCTMpeYrEn06a7kbAK0P6mF/SFjk=;
+	b=qBpm5GVEIwhJj4KxLi0Kuo2xl4m0ZPaUK65EsD4iDtUXr5Eixa9y4PVIUpSB9QCU0Zi8
+	 nhbd6B+SzNWqsGxl7/D/BdqjjdHy/9BGCtXGwH/3qms9x56ZgBCCzHC5Yo0feX+7xqyW5
+	 tNILo3LGmGitO1dNrO1EdexVoWC7cxxkaiFY8JQ8eADjV3aRh9TUeZoXwwWmrLxvcFZ7Y
+	 3Uo2/fKdeOfoMTsa/0P1D7BN3UKQjGodqevjonz6mGpLr0DUw181gRzC04XFya35TIhwO
+	 W2WO7fLCHlSq7b486pEmCktjuo7CePQAzNNYGXQGNiO2HPeciUs4jyU6dFFKS4GOt9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=codeconstruct.com.au;
 	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=MDv3pUX6;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GpKdQz4E;
 	arc=none smtp.remote-ip=203.29.241.158
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185C2606A31A;
-	Thu, 10 Dec 2026 00:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 185C2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311F606A31A;
+	Thu, 10 Dec 2026 00:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2311F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=MDv3pUX6
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GpKdQz4E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796862879;
-	bh=pR6uL00irN0P/qYViO46HzxVK2aWcEMH9LkAg6jB76Y=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=MDv3pUX6UsGdevwD7vRwbQKsgbhW4IB3mf9ery5SUZJwFpl3iOzb1wc1PCTG4Egq/
-	 WO6y1WItnwWOiRJFay6PnoiGiLRwyMxj90qZDm3XnE+VPhnmHAh7WWmyA3p/xlqCN+
-	 g/SDwAWDPKZY9VB5aAZN8tL6EstiyTy+7/lSGaAdYa3QJ84rVVMfJwVUNsG6RNnuAn
-	 66yqGKX1qRrV7KSquGwJjzgnoQ5GO1CA9nbJBG0/MxJBumSMZ8AM454671kU6bxJFm
-	 0VpEnjkWR2e5AkW1GCpeyXGfMeDGoYXgU2kQrWofHBLQkLbbE3tp8hoMZC3xrAlS11
-	 urg0JEl5amYBg==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 391B86017F;
-	Thu, 10 Dec 2026 08:34:37 +0800 (AWST)
+	d=codeconstruct.com.au; s=2022a; t=1796863062;
+	bh=JLsW0n3A0EKEFS8FCTMpeYrEn06a7kbAK0P6mF/SFjk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GpKdQz4EB9zKtn9WWgakPacdHOwIbOgoGlg5okfdKkzCkrjoKcTbBVaqPvH0kIaKB
+	 zUtH7OqiE/Yvhqdtw+fCJ2gwc7w0Mu97guiKP/Za4vHk5oVflBpzR0YDz6VzYv7+NY
+	 x3gWSwYVti/LMYJS63ZOiRq4xrxqJEe9xYKsEIqNgA1EmNw3u08FN/Dh7GjzrNGW+k
+	 zRfG176JL9+SKpO4NuPdDhaHmpLRTM2CzISJoG+8QPmWz7mWLZK6WodnpDKi2U1TF3
+	 VhTkg36a35vbsY/gLrETkTkBOurJ/o0jBIGCkWz1jYM0hn6zw0aClAFtEmZnKvyhk9
+	 yv05mtaJvfyIQ==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 70CF56017F;
+	Thu, 10 Dec 2026 08:37:41 +0800 (AWST)
+Message-ID: <cc9214efabf9b4c8b1fde7d5db79af57db2d7fc4.camel@codeconstruct.com.au>
+Subject: Re: [PATCH] ARM: dts: aspeed: sanmiguel: Remove HSC nodes
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Jammy Huang <jammy_huang@aspeedtech.com>
+To: Potin Lai <potin.lai.pt@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
+	 <joel@jms.id.au>, Patrick Williams <patrick@stwcx.xyz>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20260723-upstream_g6_dts_uart-v2-1-4951ae6b4ac4@aspeedtech.com>
-References: <20260723-upstream_g6_dts_uart-v2-1-4951ae6b4ac4@aspeedtech.com>
-Subject: Re: [PATCH v2] ARM: dts: aspeed: g6: Add missing uart nodes
-Message-Id: <179686287718.2075584.716685275384052627.b4-ty@b4>
-Date: Thu, 10 Dec 2026 11:04:37 +1030
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, Cosmo Chou
+	 <cosmo.chou@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>, Mik Lin
+	 <Mik.Lin@quantatw.com>, Potin Lai <potin.lai@quantatw.com>
+Date: Thu, 10 Dec 2026 11:07:41 +1030
+In-Reply-To: <20260730-upstream-sanmiguel-remove-hsc-nodes-v1-1-f0308eb8a00c@gmail.com>
+References: 
+	<20260730-upstream-sanmiguel-remove-hsc-nodes-v1-1-f0308eb8a00c@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,15 +73,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
 
-On Thu, 23 Jul 2026 11:48:34 +0800, Jammy Huang wrote:
-> Add nodes for uart10/11/12/13.
+On Thu, 2026-07-30 at 21:11 +0800, Potin Lai wrote:
+> Remove Hot-Swap Controller (HSC) power monitor nodes from the DTS.
+>=20
+> Due to design requirements, the HSC driver probing is moved to userspace.
 
-Thanks, I've applied this to the BMC tree.
+Can you please elaborate on these design requirements?
 
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
-
+> Removing these nodes from the device tree prevents kernel-level automatic
+> driver probing and allows userspace to handle HSC device instantiation.
+>=20
+> Signed-off-by: Potin Lai <potin.lai.pt@gmail.com>
+> ---
+> =C2=A0.../dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts=C2=A0=C2=A0 | 44 -=
+---------------------
+> =C2=A01 file changed, 44 deletions(-)
+>=20
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts b=
+/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> index 3cc6e772cc8c..98f224d2c091 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts
+> @@ -442,50 +442,6 @@ &i2c8 {
+> =C2=A0&i2c9 {
+> =C2=A0	status =3D "okay";
+> =C2=A0
+> -	pdb_mps_hsc1: power-monitor@10 {
+> -		compatible =3D "mps,mp5926";
+> -		reg =3D <0x10>;
+> -	};
+> -
+> -	pdb_ti_hsc1: power-monitor@11 {
+> -		compatible =3D "ti,lm5066i";
+> -		reg =3D <0x11>;
+> -		shunt-resistor-micro-ohms =3D <1000>;
+> -	};
+> -
+> -	pdb_mps_hsc2: power-monitor@12 {
+> -		compatible =3D "mps,mp5926";
+> -		reg =3D <0x12>;
+> -	};
+> -
+> -	pdb_ti_hsc2: power-monitor@13 {
+> -		compatible =3D "ti,lm5066i";
+> -		reg =3D <0x13>;
+> -		shunt-resistor-micro-ohms =3D <321>;
+> -	};
+> -
+> -	pdb_mps_hsc3: power-monitor@14 {
+> -		compatible =3D "mps,mp5926";
+> -		reg =3D <0x14>;
+> -	};
+> -
+> -	pdb_ti_hsc3: power-monitor@15 {
+> -		compatible =3D "ti,lm5066i";
+> -		reg =3D <0x15>;
+> -		shunt-resistor-micro-ohms =3D <321>;
+> -	};
+> -
+> -	pdb_mps_hsc4: power-monitor@16 {
+> -		compatible =3D "mps,mp5926";
+> -		reg =3D <0x16>;
+> -	};
+> -
+> -	pdb_ti_hsc4: power-monitor@17 {
+> -		compatible =3D "ti,lm5066i";
+> -		reg =3D <0x17>;
+> -		shunt-resistor-micro-ohms =3D <500>;
+> -	};
+> -
+> =C2=A0	pdb_ioexp_20: gpio@20 {
+> =C2=A0		compatible =3D "nxp,pca9555";
+> =C2=A0		reg =3D <0x20>;
+>=20
+> ---
+> base-commit: c2b9fc3f7091157518a3ac2282a0a8bc797c227a
+> change-id: 20260730-upstream-sanmiguel-remove-hsc-nodes-b99c93ec0d9b
+>=20
+> Best regards,
+> --=C2=A0=20
+> Potin Lai <potin.lai.pt@gmail.com>
