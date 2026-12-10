@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918754;
-	b=SRwUMgbp4TZVmKqshxC2+zxpjNVxYHMvUuCYhJgdvnLmJNlZemFsMg41AJp3Tp1sOjcA
-	 URpM3gEbNlYCF72Mgiaq4N6VrXvw8chxtGYEaQ3bx5bGxVlJiV/KkXNStZZH8dKGJSznv
-	 i30pIuoo82Hd+UPqUohEOr+FxB2ehuvk4EyxWDFKU8Un4/or38jZSEyiMWlI0sTU38s7a
-	 AHAXabeiroBBJjJ6aRct1g5FLFhp0/1052HN2TvgSEFgvCzZb9pWHF00zQoYcS9L5BnCG
-	 j3Su86FL8uvchBFnoJrw/FQ7MPBPK35dX29s4S2CD83vsKndXAIFvpjf2YTsf0mY4xw==
+	b=SE1NpEigOcP8mNIuThUVOQ6wOt52omNLQtSj3xanVVgnV0H5e08cjNiFXPaQUGhUJ93S
+	 qECkPIuHY8sMOpXh3uSw1p22vzagHzMFAaDr8XNoH2+LtlvjEbYKqQbWFWy2TyUOkS6ZT
+	 u/XS4cjEmCLLSYIqziwPrVZvwqYxzRPw18DVSLiOciuGOY0tt+9oSuLSmt77TRwiHfs6D
+	 RoAjBakFoAu3G928TaATdk8isrmrIr2CWMsHaFAfahKcqTDs7XFFESZrZLTQrjSZtysch
+	 k0BWaD0242rvyTW1YKC48M/Q+sSJHKdEpQiG4BEe+r9wSzgWPvS66KQuUaSpeRJgYwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918754;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
@@ -14,37 +14,36 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=a+6tmimrCj4by3Mw44eINlqVw2OP0HiFTZ4cn7VQeDI=;
-	b=DogRO6WKy55RlqXPczgJteZBzcCMbSvDt1iZXVezjOfQ3Rs+jhTJ4woS1n+Wz0XQ7TIr
-	 yHrlgLjtDkY7N3aXKwyEBPUItpfqcB3ZhSbeQrK1I1wGxXhjyZ5AvrvJWGm3NM6O/WAK0
-	 6tNauA4oodaGVu9xP6CrqmQOjQcfcaCwwDYfxdBp883ZlyiXtC06Ryqsdjm7/OJ94zUbi
-	 7PmvlLDCJLX4hjERWsLBl9hTEBFtlAJ9hyvbEKH88BBSpDpdDKAoOJH7J8Ozg4qrDebOF
-	 07XLGac6g27LxX4YtWhKbG40rI5UmLOduL0+Qi0vIVSQtaOfdwHLxTvS9FD8ErAGslA==
+	bh=t5IOtqMzUKg/xFauST5B0Szg3ZH1vg7zowh6DVM79Vo=;
+	b=hKm/rLm9TEKjvqRP0Rxko8JUAp6SZm6c7LEFAEx5TAaDjNApJKNU0oj8ueGcldrt4X6C
+	 j5fXKaCLZ9HHrjl0nE5n0zCnyEZHuoSN+Hwe3M2OeON3HQ/pIELMBUOacvM4TK686/Gdf
+	 lhhCsev0Bqbz1lbtkuY+f0hPYkhIuJWuh9Y6yqOF4LT/PfrG8xlOg6kEaUMhnSBNePuST
+	 ECmoCgEjwLh3+Gy9amsLrAm+PZ1nh1J4GHLBHJr5O/ybVx2Kil5pH/xXFrb9/aigUw1ud
+	 8DjoBBq/yBG8hGeb/gc5SlTGqk6/SF0kZe/IM3inalrWz/Z+YCrqu32vWpPgZurnHpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251E2606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0A0606A68F;
 	Thu, 10 Dec 2026 16:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251E2606A690
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0A0606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918719tbbbb9672
-X-QQ-Originating-IP: WxvzCWfS8y4OFMrFZ1SeW4PUBZwkxBeeswaSbLaws0Y=
+X-QQ-mid: zesmtpip2t1796918729tf0a5f721
+X-QQ-Originating-IP: GUbZOdPBpPh40ZAUIilPwg6sAc8NA7qNvax++cAJJJk=
 Received: from [192.168.30.244] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:17 +0800 (CST)
+	id ; Fri, 11 Dec 2026 00:05:27 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14959120718463076674
-EX-QQ-RecipientCnt: 13
+X-BIZMAIL-ID: 8826607399953311421
+EX-QQ-RecipientCnt: 14
 From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:07 +0800
-Subject: [PATCH v2 01/10] firmware: qcom: scm: Allow QSEECOM for Radxa
- Dragon Q6A
+Date: Fri, 11 Dec 2026 00:05:11 +0800
+Subject: [PATCH v2 05/10] arm64: dts: qcom: kodiak: Add I2C aliases for CCI
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-1-213d08b9c7df@radxa.com>
+Message-Id: <20261211-dragon-q6a-feat-fixes-v2-5-213d08b9c7df@radxa.com>
 References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -67,59 +66,65 @@ To: Bjorn Andersson <andersson@kernel.org>,
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
+ Stephen Chen <stephen@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=830; i=sophon@radxa.com;
- h=from:subject:message-id; bh=dsIIgpAhk5JJWeCSDCy2RF1bOI8nWLiFjAionASXv2g=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3fWWv9+buB5dNLTwI1X8rgWu4YzifXeOm+uz/Yun
- nXVikUvOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAExEsYGRoak75tnx/aXyN666
- flG9IflwAl/D4XdMO/hnhHMx3p3o85vhF9OX7XmnjbcXxJq1VLzkVpnYocsaHXs8Z/+RN+3+bR6
- zWQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=820; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=N4QOa2Gch9X6lWJUop42ZXD9rtaqpdu7Y4Ep+TBnAmA=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3dOn3x7ouRhD72f3xJftHJxx3iJ3r04935/qlfJv
+ Vn2pRemd5SyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZiI+nSG/37Pzs/pcti68viq
+ tpkN9w8sf8sp2lktGJnbydpvt8NSeBfD/+jaV+LHN35WZX2/ym2ezu6Ggt6nW1sD/mnVdXz5zrH
+ zMRMA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: Mn3klJKgtIusSY4/4qi2X/xS/xaoMxtbDArQV48Us8ecQiA9sf9upoJC
-	Vn4WXsfaIZ54bF7xuT7ONF80v/F7/IWMHcJ+FExXkA6AlAGrQf77m8hvL55Tmb/Nhs7KqVO
-	gK9kJjvr0XTbTjpgOwSGILpTDH/kouJnVAMxj5ABiIR1t7BbwZh7Jzb4H98CqelODM2x0F0
-	dCXfQ3ZOQXnD6DaCQ30NXAOG/3/RrnnVydQBfnxWZ9rIcVXy3eGkPHABh631FsfL9a6/3U9
-	POMTcqJ54c4C7WAiSNX3II7mkU3ENlop3WTPuNkcQ6BrrXyBGInNXqBDPebiA61x9/xuMpq
-	tM745daBvHEXcfqbwqFhoU2zWZJSnyt2Hi/cQHobFYymRynmSG2HM9gzhOrXlsXT6FXibhB
-	9wU7piVNgNhf01AfWazZR++38vPHFUL+pY7M+1mgb7HMtF+WhBIEKqpa04M83as2rFYUGcX
-	uBODKhxzzta4ziaIuoQH+3GBWPzpbsyiVhBBbSnUajkWSHexWHgjVFm2KkA7rd98uJZmUNs
-	ftRdyE2EqSgNjcUW1AkXzWN4SYCz04QQzS/dX3GZVzOpcpd8Gszl7EyJkYli6Akfc1V+4VS
-	hco1Ci2bkWZzT8ZJBCuBEkHl3ih/PVCw93HeeRNP2eGmiUQ/3cc7LCylvXtdyV5kP6SDPuo
-	uoO6zkwMoHMJnDyFqwmcijVLnVidyKuA8wGnMGLBPmva4Ly73dUV1BuOmXLVWupr2ZZDS/4
-	9uBQLOYMpxZUZR7KO/j78324ibGaC+mykBFPFGOX7Ck3ZMQioDdAD7oCmcDz4zyKr5hac8s
-	3BnIj9X6pvOMu5vMTP7foL1Q0nR0m6tQzNFTSYWhP4WQGuzFmXQaHfsTbKbku7Q+C6tRkac
-	4VKNBtP4Pn8hKCRxCowL0krZpcfMHky8Ym48EQ7q/2jxOaY/O6x6Oc0kAFq/NplQ0zIdUsb
-	2JMyK2QiXehoFmoCc6lc4sH9lWrcGPScJCmrqFLQzJh8tbDnYhsygSoaSs7/SqJScF51Sfh
-	NJylnyeA==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-XMAILINFO: NvGGTAUhB2iWTIDzeHWafN+UicnxReeK1ou3+vhCidJsL3xkLtEUbgjY
+	9+NvmAqm/a9uQZZWj9A02pxNHAup9kFOmJnpRSZEbNCFJ7GNkBt9TdlbXS6h+OMMni4EXGH
+	qdNslvQD9tEcMZkPlX0KU6/km4Xe9bqzLw+Y/h6rFJvIK9cFr9ja3YdWm6aYacG0FxMuZuy
+	EZVWKO9OBEzXuvmKL86K4eV6zB5MWOvrJLDo+dnBk0j5vDJ2QzMqOja7kivZ2W3PC7egld4
+	ioeqOusBjAQE8nXzdFMsMBt39AIcwrbTiqIWlGX7PxA/4AYnL+1mul0IzHRTl6tHWU7GFgx
+	TFq/3uSLolKCu9gUxxvwkpuferGfqh/KbPoVV6IjJexvWoOHFvhU83L4eUc6FptxffaWt6M
+	poT0P1VD3ypwB+gfK3ggRKR/Goqa1zEki5S/0XuSDoUjn99ekI4WrG2iOI4vfsRDvZbMi0C
+	k82PW6z4KI8Gr9SAqybdkRj4/Gh1V7XoDFJycXkfMDCRE/Pb0aIYS1vO7r9LLQZTh51QI5I
+	uBt39u/OqK4z/JhVFv3fZ+wqdQM+Gzq9n6BJR7ZDuN2OWLts+LE8RtQ1GWIzDxQQEY7QHs0
+	iNCVgyVsr5fFrlDZnGgVMY3bb3RNpH0CivQYnBY5hORJx+pWhs5B9IGSoOBx0/4afnXEX2G
+	EKqOVg11IEc2Tne+Yu+LOkKfvgdTF8TuxPO4zKNUvZlbe6/fwv/kG4rL0gE6fHAiqBW2wyH
+	UKnlI6czjphgbRCJ+o1e2GMfqHDPyeZhs+1BfMS8vHltTX+mkByawmkNZlYAhTHF0WBx2Vc
+	CtkAd7Y0Z3wG0in/guBSeXTOsd90/tjuUdv5CbF9N6gu0EuRQhWLVNa3jCYWX0lh/hp/Bam
+	lhcTCnxUZH3Vs+wy9xL4nXSWGCZWl3gz4rcdV4HrGOwQ3CXRWyAET6rcDumG/rIirvIZxN0
+	lufbSzAjIM4QUfqCNlNeRgyry66DcCmt53TxMhHQDW3afamIvRdEIPME5i+LJSnLbdd95qy
+	OXuVG4qKarBttohiC8/HtL72e4os/dTcqL1Pzer/sybOc7OIugiPX2MUINq74=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 X-QQ-RECHKSPAM: 0
 
-add "radxa,dragon-q6a" as compatible device for QSEECOM
+From: Stephen Chen <stephen@radxa.com>
 
-This is required to get access to efivars and uefi boot loader support.
+Add I2C bus aliases (i2c16-i2c19) for the CCI (Camera Control Interface)
+I2C buses, allowing a stable numbering of these buses independent of
+probe order.
 
+Signed-off-by: Stephen Chen <stephen@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/firmware/qcom/qcom_scm.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index fa94eaa020c3..d25919cc7dd9 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -2271,6 +2271,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
- 	{ .compatible = "qcom,x1e80100-crd" },
- 	{ .compatible = "qcom,x1e80100-qcp" },
- 	{ .compatible = "qcom,x1p42100-crd" },
-+	{ .compatible = "radxa,dragon-q6a" },
- 	{ }
- };
- 
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index b1d56f0b04bc..5ebaf63312f5 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -58,6 +58,10 @@ aliases {
+ 		i2c13 = &i2c13;
+ 		i2c14 = &i2c14;
+ 		i2c15 = &i2c15;
++		i2c16 = &cci0_i2c0;
++		i2c17 = &cci0_i2c1;
++		i2c18 = &cci1_i2c0;
++		i2c19 = &cci1_i2c1;
+ 		mmc1 = &sdhc_1;
+ 		mmc2 = &sdhc_2;
+ 		spi0 = &spi0;
 
 -- 
 2.56.1
