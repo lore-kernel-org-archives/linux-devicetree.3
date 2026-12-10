@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885852;
-	b=tVobf/ubzplY2rtR93nvukRoAmY/p7v44pW0drsTViSj44wl9ynTKDRGvAxUbGmjTs9Z
-	 TDIOGIgb2JkK2fD8touutjusKOkUwQeyTx76LhLB4KztsgbTkhgXTrxeU2OhhWwHVQv/S
-	 Ef+XP3NaNH7XbMvFBOM1MT3rGUzIVrkW3hJRJ7s/fw4jAzaZIDe9acy0gcMGfe1QRnjBv
-	 62ONZcQNfff6skbaaQb3UXuO/L7A1vwae83GjwqLuq6rHQ6fAey1mxolKTC0gBIMxPuFG
-	 G9Bq3wscp4itVhhobk9PTyfmDtH1Zs434vlYMNphPkYSPHB31wPGZxBmC8Q5DJwamTg==
+	t=1796885918;
+	b=XENhZ28z/xTn9NYHFq5M6D7MaQjtXEwwtm3aAieujteT7RZS8/YGJmDm8m8eHweCLF6f
+	 ET94pw0QjrbyCYfE4bG7Ik42fRhiJN7zb0zPWxRuNKazpJ1fWZ36Hh+EEiLakADKh8gw6
+	 uNWLVcdwNav0d8E+GlT3v5Wd8BArjeCvkZ3WP3pBkOc0Bvp5IjK6YBJ34RKAEQnYdv18C
+	 v5ZdGSwolHMtPHiN3eFCymZCHZ5CRfknejMA4FEYFTLa4MrRTsdcthICDV3nAqpbhGdGC
+	 hIpd0HBUe05dQ4Bg3xUo4lPgY1esia9oINcmlfh888ui8vJNw3DU18hzxOcUY22bhww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-	b=lwH0tfGVWS5F8trsvWrvF+C9UHtdAAtHWGsZznz926egj9DfwVMHSmdOqWAZVmzwxYu2
-	 HtPMRYp89VNRu8zuOYfXJoCTpoyJ8cXa9IR7qJN8n2jKqG+wxBTb0oX0/7YGEO8UKnd6q
-	 /H9gHQ3eAJ0hMh8yy04xM0mSxfBPoxGx66e7z/cfeB5NkQDKiBMJ9ky93s7xO35QpyYuN
-	 lwoz0cF8HblO8hdpRJI1VTI7AFTyblkY8jfvz5MkbqgLTZF7yNbgvGMdcwr2Wdvlk9Fda
-	 3hFgWgNnagIAB3LJZRQjK9qoy+nUC8/zC/k4DCuP6thNajtGbyDouUCxRo2E9HCoC4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885918;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FHI8ZoNRtAPtnv4FyDRq35AVwMZlU17IqbPJ3UY9UXg=;
+	b=fN9y9SVM0UXlz/E6Xj7QSzgC4KYmM2JBXMRuSd6LOQNjqhYBtoWB1rWwC8DwZvdnizsb
+	 sZSNrIQeyxkjEqx8TdvlbT3ByFQbIrYWu+jx4nCG420bQOH0ZFb2pvJm82n4u+NjGNcTs
+	 h7Umm7I/vn+vBMU6kl1OvE1Pm7zLgB1gxpXetDxobaU/mn9EasGs7TsA+7ZHEklLjx/kj
+	 iNdd2NBEjwEtB5bS9WmoWgcpmy3fhi6pKxb9V71LWLQ/q1STACGz4Rb7tTpw0U+aoUUZk
+	 eXvu0SUMXKT0h5F8slQkcVY4l7wE2VdoUClynJrkUD7n0oiiwxUKRhEL+NBEYpQMr3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km90dt+C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F394606A32D
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F394606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB91606A31A;
+	Thu, 10 Dec 2026 06:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so973579a91.2
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 22:57:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796885851; x=1797490651; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-        b=X6aQhRW3dd45gOvzM+CnAbJ3VB1uX7IFZyIVIhy3VTc9LyX8Z7RgJAICc771ibCye+
-         +uzN0CnEGL/OtZR2Noi8gx4dJLujNfzr+WyIjAvEFatHS12jsN4oiv4pHI2qRfX3MdvX
-         Mix3kBdQQDylDCOtqoeg2sX/rTGlbIHLhr+dSpcR6/3NoxFhe/lY0zvp6+e0JYS3+Ope
-         wEePQbXVp7EO4V3owwo2QVso28bUdW4RQ7RfxLl2/zaA1maZ1KvmJcjYx81Po6/K+qY6
-         MvD2U9q3gs0QNkoBMFr+kMYLm6icZcj374a3trJaPEpYV3JaE8/WMxge4MVyZoBbi5+a
-         FZtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796885851; x=1797490651;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
-        b=ywKwarjjL/UMdUMgiOqzZinKrs/tUT0AL2Oe4RQIemr3Olwxy4GJfx2O4QzK0LHEKb
-         RXdffDetKsHLhqB1xjjQ5A5UWAW1jaRSZbul4GliQuqx1+A6KrNMlCjBZ8X1smI1uAwr
-         AbD+w6nXLe93w8eyCL5onobtmsxuJPP5j+Nb2/m0lAkhhlgk2LGGBYLI5IJmPQKxmg5d
-         0DLC2ykWeDEklU+X4zl4bnSjdBsoBb0/0Wjvgxm7g5Jaoqz4SMTgXWycMYO2VUkYRa56
-         cNUwK9Mk1iuxsunTQaPAP7ck38vqV294kBCfcpn7/4puoKz3k1oMh/afx1DhGLr1ef2m
-         753Q==
-X-Forwarded-Encrypted: i=1; AL+hErEFZsO6vC37AJpKDcf3VbKMuSzAuFpjYUKb1E/JUsFpeV82JHexGeLLk0LQuV1tDXTN19AXhiDhr/kS@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlGh5nvZX2547uSughCdR4UVpwkFWBYyV2GQvrwSgTGy0dsq8y
-	YzXh3Ms9P+xKz7fwdtBPOzpC6uSeDXyerbXwpigSjKIDjNSHtUHimWbP
-X-Gm-Gg: AZFdTZf6UAHW0HJNgJTAzHuRwuG7IkbutbRuKn91Gvc4qI5ex+zF7UlcdHBPxsFpS5v
-	vYckOeYtp2uWgVr/Puu4Ak+gseYu2TuZyEZaNGsUhlFjRJTvRwPnbLUvLnnZC87jN7CsCdf9y23
-	oD+BTz2lrXqRI/NosuOEx/XJm9CNw2TasYy2rs61tQdR1K0daqvl6OQCFB6BxTXhaAuQJzTuwiH
-	FPQu18ttpWdALGpd683KFAuht7xZuNQ4+5VfliZWYprgdQbMKowawKNVMrZ0nUNt0vR8YnkaxV9
-	Df/U99CnGikFgovbNxpfZA0yydOoU4chkD8bPpzLbnA74ioh/+SzgFmkALumE5TgOHnOzUNIqlT
-	zfTTw6rFL0B/tyA/ChywSDvGRNVUxnf1UsjVZGkoPoK8oMluNwubHBWcM4xrDDo0YR5ivXSqID+
-	3oz7Zyp/icmrHIyn2aObXmishlSZVVEvLbOjUMIfy8Vm/KGoZUKy06aIPC2rra72C1YqwdJu1c9
-	0ScBnbnM8oWonWXOuSw0TCJ+01p0Q5QnQpDilPKutZ9NgbKTkBWe37FJMpyrC38R6w78TQIpG7v
-	RHsWD6hTra269fYoXBAiklL6d7PnJfyaFfOPvavZCAai4HrzdC0y3F3dLNoqqzrf7dJqKNJjas/
-	4J8Cg
-X-Received: by 2002:a17:90b:4f:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b86f508961mr6129448a91.63.1796885850797;
-        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
-Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89fa419dasm1136213a91.1.2026.12.09.22.57.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
-From: Baineng Shou <shoubaineng@gmail.com>
-To: vkoul@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: Eugeniy.Paltsev@synopsys.com,
-	Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baineng Shou <shoubaineng@gmail.com>
-Subject: [PATCH v4 2/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests
-Date: Thu, 10 Dec 2026 14:55:13 +0800
-Message-Id: <20261210065513.429109-3-shoubaineng@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210065513.429109-1-shoubaineng@gmail.com>
-References: <20261210065513.429109-1-shoubaineng@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=km90dt+C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613B01F00A06;
+	Thu, 10 Dec 2026 06:58:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796885917;
+	bh=FHI8ZoNRtAPtnv4FyDRq35AVwMZlU17IqbPJ3UY9UXg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=km90dt+CkZhMg8Y3engnRB3acIODZqjtWJv2v0cSDSQVw6jAVpGf75MxMIypvl2IO
+	 tV36nLUuwr76yMnojT399oGuWNVhzyES8Fvhsvt3ZOmINtkScwj0NRhv6EpOahXrcJ
+	 H0beoVcYL8osSm1JqsR9RMo3rvZ8nP8s+PTyfscV58LCL7GYhicY+A8NuaF4xFUstW
+	 BB22ephjYlrhwL0+Q/l1/JXJegVBNv/QJX4pHfPEtkAw5++093PAKsVeNrKkxmcqoW
+	 ATXmUklGfyRVx9JpSnzuAEuxjT5/P4jAOkZmTTxMjRPqQ6CoLZ8xRt8MUwBCuPWvQC
+	 hEVXy8Qi/3ynA==
+Message-ID: <sashiko-outbox-260366@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 09/14] clk: samsung: exynos8855: add block hsi clock
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Raghav Sharma" <raghav.s@samsung.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210065023.3056582-10-raghav.s@samsung.com>
+References: <20261210065023.3056582-1-raghav.s@samsung.com>
+ <CGME20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3@epcas5p4.samsung.com>
+ <20261210065023.3056582-10-raghav.s@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,94 +62,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 06:58:36 +0000
 
-Add AXI_DMA_FLAG_HAS_OSR_LMT for the snps,axi-dma-2.03a compatible and,
-when set, raise the memory-to-memory outstanding request limit from the
-reset default of one to eight - the measured optimum on the X5 DSP DMA.
-Older compatibles keep the reset value.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: samsung: exynos8855: CMU_HSI parents bypass CMU_TOP
+  output gates
+- [Medium] clk: samsung: exynos8855: post-init UAF via __init probe and
+  hsi_cmu_info
+--
 
-X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
-  outstanding=1: 1175.693 MB/s
-  outstanding=8: 2960.436 MB/s (+151.8%)
+commit 9ec541c03d89bc76814a035d1feb99515ca67ab3
+Author: Raghav Sharma <raghav.s@samsung.com>
 
-Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
----
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 13 +++++++++++++
- drivers/dma/dw-axi-dmac/dw-axi-dmac.h          |  8 ++++++++
- 2 files changed, 21 insertions(+)
+clk: samsung: exynos8855: add block hsi clock support
 
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-index 940b196b69d1..37e574cb2cd3 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-@@ -52,6 +52,7 @@
- #define AXI_DMA_FLAG_HAS_RESETS		BIT(1)
- #define AXI_DMA_FLAG_USE_CFG2		BIT(2)
- #define AXI_DMA_FLAG_ARG0_AS_CHAN	BIT(3)
-+#define AXI_DMA_FLAG_HAS_OSR_LMT	BIT(4)
- 
- static inline void
- axi_dma_iowrite32(struct axi_dma_chip *chip, u32 reg, u32 val)
-@@ -122,6 +123,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
- 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
- 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
- 	}
-+	if (chan->direction == DMA_MEM_TO_MEM) {
-+		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
-+
-+		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
-+			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
-+	}
- 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
- 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
- }
-@@ -1518,6 +1525,9 @@ static int dw_probe(struct platform_device *pdev)
- 
- 	chip->dw->hdata->use_cfg2 = !!(flags & AXI_DMA_FLAG_USE_CFG2);
- 
-+	if (flags & AXI_DMA_FLAG_HAS_OSR_LMT)
-+		chip->dw->hdata->axi_rw_osr_lmt = DW_AXI_DMAC_MEMCPY_OSR;
-+
- 	chip->clks[0].id = "core-clk";
- 	chip->clks[1].id = "cfgr-clk";
- 	ret = devm_clk_bulk_get(chip->dev, ARRAY_SIZE(chip->clks), chip->clks);
-@@ -1670,6 +1680,9 @@ static const struct dev_pm_ops dw_axi_dma_pm_ops = {
- static const struct of_device_id dw_dma_of_id_table[] = {
- 	{
- 		.compatible = "snps,axi-dma-1.01a"
-+	}, {
-+		.compatible = "snps,axi-dma-2.03a",
-+		.data = (void *)AXI_DMA_FLAG_HAS_OSR_LMT,
- 	}, {
- 		.compatible = "intel,kmb-axi-dma",
- 		.data = (void *)AXI_DMA_FLAG_HAS_APB_REGS,
-diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-index d8dd07efe60f..f23561b99af6 100644
---- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-+++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
- 	u32	priority[DMAC_MAX_CHANNELS];
- 	/* maximum supported axi burst length */
- 	u32	axi_rw_burst_len;
-+	/* memcpy outstanding request limit, encoded as count minus one */
-+	u32	axi_rw_osr_lmt;
- 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
- 	bool	reg_map_8_channels;
- 	bool	restrict_axi_burst_len;
-@@ -287,6 +289,12 @@ enum {
- 	DWAXIDMAC_HS_SEL_SW
- };
- 
-+/* CH_CFG SRC/DST_OSR_LMT fields: outstanding requests = field value + 1 */
-+#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
-+#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
-+/* Memcpy outstanding requests, encoded as count minus one */
-+#define DW_AXI_DMAC_MEMCPY_OSR		7
-+
- #define CH_CFG_H_TT_FC			GENMASK(2, 0)
- enum {
- 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
--- 
-2.34.1
+This commit adds CMU_HSI clock definitions and registers the
+samsung,exynos8855-cmu-hsi compatible in the Exynos8855 clock driver.
 
+> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
+lk-exynos8855.c
+> index a264cd6ddaa84..1524969b27bae 100644
+> --- a/drivers/clk/samsung/clk-exynos8855.c
+> +++ b/drivers/clk/samsung/clk-exynos8855.c
+
+[ ... ]
+
+> +/* List of parent clocks for Muxes in CMU_HSI */
+> +PNAME(mout_clkcmu_hsi_noc_user_p) =3D { "oscclk", "dout_clkcmu_hsi_noc" =
+};
+> +PNAME(mout_clkcmu_hsi_ufs_embd_user_p) =3D { "oscclk", "dout_clkcmu_hsi_=
+ufs_embd" };
+
+[Severity: Medium]
+Do these user mux parents bypass the CMU_TOP output gates
+gout_clkcmu_hsi_noc and gout_clkcmu_hsi_ufs_embd?
+
+In CMU_TOP, top_div_clks (dout_clkcmu_hsi_*) and top_gate_clks
+(gout_clkcmu_hsi_*) both parent directly to mout_clkcmu_hsi_* in
+parallel.  That leaves both gates as childless leaf clocks with dead
+CLK_SET_RATE_PARENT flags and without CLK_IGNORE_UNUSED.
+
+If manual clock gating fallback runs (for instance, when a DT node uses
+a reg size other than 0x10000 so samsung_is_auto_capable() returns
+false), clk_disable_unused() disables both gates and cuts off the clock
+supply to CMU_HSI, hanging subsequent HSI and UFS accesses.
+
+Should dout_clkcmu_hsi_* be parented to gout_clkcmu_hsi_* (or, if the
+hardware gates sit after the dividers, should gout_clkcmu_hsi_* be
+parented to dout_clkcmu_hsi_* and used as the CMU_HSI parents)?
+
+[ ... ]
+
+> +static const struct samsung_cmu_info hsi_cmu_info __initconst =3D {
+> +	.mux_clks               =3D hsi_mux_clks,
+> +	.nr_mux_clks            =3D ARRAY_SIZE(hsi_mux_clks),
+> +	.gate_clks              =3D hsi_gate_clks,
+> +	.nr_gate_clks           =3D ARRAY_SIZE(hsi_gate_clks),
+> +	.nr_clk_ids             =3D CLKS_NR_HSI,
+> +	.clk_regs               =3D hsi_clk_regs,
+> +	.nr_clk_regs            =3D ARRAY_SIZE(hsi_clk_regs),
+> +	.sysreg_clk_regs	=3D dcrg_memclk_sysreg,
+> +	.nr_sysreg_clk_regs	=3D ARRAY_SIZE(dcrg_memclk_sysreg),
+> +	.clk_name               =3D "bus",
+> +	.auto_clock_gate        =3D true,
+> +	.gate_dbg_offset        =3D EXYNOS8855_HSI_GATE_DBG_OFFSET,
+> +	.option_offset          =3D CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
+> +	.drcg_offset            =3D EXYNOS8855_DRCG_EN_OFFSET,
+> +	.memclk_offset          =3D EXYNOS8855_MEMCLK_OFFSET,
+> +};
+> +
+>  static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>  {
+>  	const struct samsung_cmu_info *info;
+> @@ -2207,6 +2379,9 @@ static int __init exynos8855_cmu_probe(struct platf=
+orm_device *pdev)
+> =20
+>  static const struct of_device_id exynos8855_cmu_of_match[] =3D {
+>  	{
+> +		.compatible =3D "samsung,exynos8855-cmu-hsi",
+> +		.data =3D &hsi_cmu_info,
+> +	}, {
+
+[Severity: Medium]
+Can storing __initconst hsi_cmu_info in persistent
+exynos8855_cmu_of_match[] cause a use-after-free after free_initmem()?
+
+exynos8855_cmu_driver is registered with platform_driver_register(),
+which leaves exynos8855_cmu_probe() (__init) and the __initconst
+hsi_cmu_info and clock tables reachable after init memory is freed.
+Setting suppress_bind_attrs =3D true does not block post-init probing.
+
+After boot, adding a samsung,exynos8855-cmu-hsi node via a DT overlay
+(or binding via driver_override and /sys/bus/platform/drivers_probe)
+invokes platform_probe() -> exynos8855_cmu_probe(), executing freed
+.init.text and reading freed .init.rodata.
+
+Additionally, exynos8855_cmu_probe() passes of_device_get_match_data()
+directly to exynos_arm64_register_cmu() without checking for NULL, which
+would cause a NULL pointer dereference if matched via driver_override on
+an unrelated platform device.
+
+Should the probe path and CMU data stay out of __init/__initconst with a
+NULL check on info, or use builtin_platform_driver_probe() after DT
+devices are populated?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210065023.3056=
+582-1-raghav.s@samsung.com?part=3D9
