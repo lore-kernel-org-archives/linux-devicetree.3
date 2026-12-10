@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938258;
-	b=bljcVhHR34u1Xdvpax1ATd5KFgIHDvuVemNLET9sOnCkbpLFRK+Vqs6OUSrRJ927zKPF
-	 9tJSUIgFo5/OuLAbcmlK/GQq0kvRZlu/T5JGye83fb/H0Fr89j0Or5W0yEdDb2g4IN5LB
-	 7UR+J6LCIPLPvFfKouXwd8DwskqgbGyM4MqU5jGZn8jexvZki7Eg1bT7KwI0AppXNwCF8
-	 f8g5g1uP85qf95SL9M3PUpUDRlhvaCs1Kf5zjz5UK59PP7pvvMsBkI1vrCs8Il/KtZtpg
-	 csuOMbn37dF+vAFZvUmfHiufSJkurczQWlpx8yie/afjeVjzKPtyLvnGkL3Tsudk3Hg==
+	t=1796938310;
+	b=00jdCcsijaIwh82EXrbl4WTlB6N2YXQthKVQcEp9e2bCu0oBVC8azB+DwcNsNlFe9EVx
+	 CXoAS3qg2wAwfDoX2H443SgptJvEyGf63T3v/t+34rzQpKRUt1AH0wWU3zK9rcF6xie4C
+	 o1gJyAMe9Gsu5taT/iAnlQ4773GvT6zUXQUt+Efy2LS/27L8rLYYK8HgpNDgKEIojDoMQ
+	 kL9oYfjkJ1/bitx37bH7NkEbeJA4dQa9t6laLrDLud3MeWH06kL79LTLGR7rrCrxLWjks
+	 qKhwhOQ9GvTbb99UKpFrjlVwxkCbF+z8vO+FBNhHL9i4j00wqfIRzPYboAnXJdGxT9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938258;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DqkbFO5/M2OVIh5UFh8jIzVDGQ7eH3UeuPiD+OOpcZw=;
-	b=PYkgg7qF7KhSu5l+Ce9ZJsaAIgLxFTuPLEQZMh7dqn3l6t5UJX0wppk+43QsPwsRZdH0
-	 qKX364Bj9/xZTXRg6u2+FtTO0jsrs9ezvlcarGmVUttsRQeaLVhbsEt23rICr8dtEuHJ/
-	 pj3VGcMA6UzWJtvCEKTzXg3mHHAVZzN/2NvAXnPkZCdMivfqDNyt3NpnjNnu8dV2aQvd/
-	 mwpKSqmZwuK86ek1K9du9f+9GR3S6udqQGZi5Yfz6bCFSl5GHoEB0ICSP/N0+m+rnVFOt
-	 pSvdgwtyKWkzeZz0bvADAFVQQ1s1QykEYzxVdK9zuype3vvfjyeNAE+UsDtYk5FngqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+TmENWqo3tVSVLJMG4Rfieo08GMAVSk/jOVjqupyrFA=;
+	b=Frv8PlNR+eXxfsb2m6W6VmM709x2ECsHbdcK8U3075oZCOoRtE7P+5XJCNu7jsl7QkTO
+	 PjAeVNLRZ3rLE8Gor10dkTtKSBF6CTgCk+kIZ0LQ6877o4eIN1ZG/O9YtK+mkcml8gjX5
+	 J044rPxoy8fuxwa0ywJpt4xE0otAzWx0Bwzp1qQqX5BtWJnrRIhuAMtd/xZ3nih1J7pHw
+	 H1VeoKN4XE/c0JRJvMn/2ndaf78GX7ZRYumNkZNuqrvTwTQcYnxeHkB1GDrwoM954logb
+	 Tc6eOk7K2v85IJ5SIv4yCCTNvMP0LpjfvI/1sZnXAMpAOFYUUrZe23CfX40u5oZ54oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4NEcjH0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="MTrwl/mb";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACF3606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12222606A69E
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12222606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4NEcjH0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962851F00A15
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938258;
-	bh=DqkbFO5/M2OVIh5UFh8jIzVDGQ7eH3UeuPiD+OOpcZw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=e4NEcjH0njFRVfrdPUc+egMiuCeEHnCRCC09YlJjWIfi8igYpocQ1gI7oBloLk6xL
-	 ZAyESxbau3E784MzkYkvDzVeM0hSVOM+gGGKe0UAaQ3+wd6iveaCZ3f8nOdMVbRN4U
-	 KIYnN//4yCcN9Dxk8VgsZVYQpWA/lbmtI9E2muFQgg6dKdgutkg6Y5KUfQgi1fVRD3
-	 qi4VbxrdRW1ZYzaBkHCi4S/PSIQeAz2nUeTdpRN+c1YXTmX5+xVKi1oKZJUXNEH7/Y
-	 6oe5/KqkOE+37zNBDWa6QDaGGEQfl77PF4tI4Ux6ayiXADa3PS9QP7/6pF02SLwKeN
-	 8RB9ElolmJUKA==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so144001e87.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:30:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFhI43VwiSe7F7sZ5JN18n/VcxTOdaBtqhkqqT77ICW2edbqTReBLWATApJKzPZvssZpp6cBm/xHmxu@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJ6wV8UV1mcCeMmfwUVX7KhXIeJqMRU7E7llR4R+0rJBWG/5RR
-	lHoCs9LZ4MZ5gNhJDv0lwL5o9w93vf78w9eD0VxyVgLjCziQ/8nK2/xVF7ME5jTEvWp+btpqPZV
-	AQiYcV5I98tFTE7rtK0cmi2CTaFuIcuI=
-X-Received: by 2002:a05:6512:1093:b0:5bf:b74b:3fb8 with SMTP id
- 2adb3069b0e04-5c505571ae5mr105775e87.22.1796938257414; Thu, 10 Dec 2026
- 13:30:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MTrwl/mb
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso405535e9.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:31:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796938308; x=1797543108; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+TmENWqo3tVSVLJMG4Rfieo08GMAVSk/jOVjqupyrFA=;
+        b=MTrwl/mbjjP/bjkNHySBNtAAbnPZORvMg3QKlkCq6MZAPF6gmOzZk4ut5rMzVF9MzK
+         lixXdlD7Z6OdOuoWzlROdzK5MJVwjkvS25r5cTkn/16YfhRLHq2z31TICFQcsvYx65sR
+         EZl60+KZeE7CsdCDR7OIBD541UKO8ZbqUyRILsHJsaI8hjcg0r0Ek5QHJf7BLt8UhHNa
+         f/RSg06BcTP0X/TyLwup6VEc4wBiRRwM5qAv/uHuu/CPSx/xW5zsXIJB1D0UA9hBjM0S
+         f9wXRNrAdcqmt85bNkCKU9Bu7ebygUIQYStaBNjPyFednIBdvyJnS3BYzSYshYsGDUrp
+         CSyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938308; x=1797543108;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+TmENWqo3tVSVLJMG4Rfieo08GMAVSk/jOVjqupyrFA=;
+        b=ApwEz19XS4I5fWxxRz1HaJyX5zTCjSCMN8fgGLZutTnwfpFC0vrSCe7qEmM6apq2Au
+         ffoXc+OrJwt7zvK6vwyD+4FgoSNJv8+1kOP7xENcyzt8B0ruDOqbDTmrpdWMRVwZdv6H
+         +JqMuLN1gLOLSGr70HPySwDJJyBvagkKE0F4BQPW1X4w8ain+esR+pJGUTrHvN8ib6TM
+         53tPqLGZpXrFpK9HujRc4Z3HBQv8vycqA7ZjTgGakk/lmauRH5WU3r4/JDpFCHJlFr33
+         0cpauoSGbhIUyWMd38k+37dtO6xzezEeorljgf1vM9eAlddiGyLBQYxhXc0cfeYwPs8r
+         twGA==
+X-Forwarded-Encrypted: i=1; AL+hErFSS/If6v1gZ7PaXkTleNx5cEZ+dIW8+qKnWn3nC0zU39q+8CFeiwR36Kxiv+Zg7N2r4uVDFVhr42aL@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6n+hsDkaiSxqe3dD05Jqns+khNm9AgT/7gADtfxYfUyvVDgG+
+	PQeWM8zDE3hdqLoaT8HWMl4uVz+VHbBQn8cGqZaoV1epF9/MY+1i/navWLqWeSo/Xso=
+X-Gm-Gg: AZFdTZe/5SKDvDmdwawDc5dvVm02GawK+knCAQz320Px8kVAiTvH6z4dNOzhNhfePKg
+	FkHEiYknM9PQurXkus56y3pxHdUHj84m9SmUCFHA6Q9+zfKhktHP60mq3Fuiu53qNSsE99lN9Ns
+	1CTFHGzrJuSm1GvadoX13m0afdBoFoA78jWjnB/JG7CcCjEZ+phmhg8T9xp8wxD7zWL8peBRDlJ
+	ClEYTz+MtW5F1hCgpMUjoP9K7E4YVzxlczDMZ2fk2JO3rU8bblU6cL58ta7uiqvgZUCWVi2kVEK
+	Vg3DrR7ht5zsn+50NnyZl7Fz0KPxl/zWT83ZnXm7bBT4kDDCjubLaRk5XUAcuEREh55yQhEDeV7
+	DEFj0Es3JIhjWl+TGWT5o68xjWaXQSGraS8xLoiWONe8tJxTcbSEoEb4F0sMAGTmuKphviIRnac
+	1BPkoje0hV19LmKyjFuziXhC1AUbO8qnU2WC8zJW+jrYVsUncTxW6TQ2lqqH0PLs2hnb5vgFRLC
+	6sJ+jvW+R6Gvej+s3IxiSb7D2xkh+TXB3zbwdnerqjHPhYIh1Yp3NEfEWKt6kMXtNuYF3lhEXNb
+	vDuLhrN9obUZUVQdidDnfm5wZnpIU85v6dn8nmNRH0xqUF+s9+kogVIXBtTwgi53cvzKyWADdyv
+	sCY/DFZDMC+yTlPIfcLGfAwEIhBDXLfZA1CYTMHf89XQjN9XXkM+a0RF4Hg==
+X-Received: by 2002:a05:600c:4f16:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bc27a40fa6mr11642565e9.30.1796938308335;
+        Thu, 10 Dec 2026 13:31:48 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm12359695e9.1.2026.12.10.13.31.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:31:47 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:31:42 +0100
+From: Carlo Caione <ccaione@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: amlogic: s7: add the peripherals
+ clock controller
+Message-ID: <axsXpfD46zosYyKA@macbook.tail959722.ts.net>
+References: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
+ <20261210-upstream-s7-clk-dt-v2-3-1b6840d5905d@baylibre.com>
+ <sashiko-outbox-261426@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,49 +100,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126134508.320700-1-vz@kernel.org> <20261126134508.320700-4-vz@kernel.org>
-In-Reply-To: <20261126134508.320700-4-vz@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 22:30:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=rP3hMoq5VqJRm4270_KD9HB89dQdVuw=uF-+Rt-0oiw@mail.gmail.com>
-X-Gm-Features: Aa3M54qUAMflZ-fMbSVlV5THGiv3-pPXsuT8x9knlurrgsu55k-L-Yb7qpLt4l8
-Message-ID: <CAD++jL=rP3hMoq5VqJRm4270_KD9HB89dQdVuw=uF-+Rt-0oiw@mail.gmail.com>
-Subject: Re: [PATCH v2 03/10] drm/panel: novatek-nt36672e: Fix the reset GPIO polarity
-To: Vladimir Zapolskiy <vz@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Ritesh Kumar <quic_riteshk@quicinc.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, Conor Dooley <conor+dt@kernel.org>, 
-	devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-261426@kernel.org>
 
-On Thu, Nov 26, 2026 at 2:45=E2=80=AFPM Vladimir Zapolskiy <vz@kernel.org> =
-wrote:
+On Thu, Dec 10, 2026 at 15:19:36 +0100, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: amlogic: s7: clkc_periphs gates unclaimed uart_b
+>   bus clock
+> --
 
-> The RESET_N pin of NT36672E panels is an active low signal, however
-> the driver drives the reset GPIO with inverted logical values, thus
-> the reset GPIO has to be described as active high in device trees,
-> which contradicts the panel hardware as well as the panel-common.yaml
-> convention.
->
-> Fix the driver to assert the reset GPIO to put the panel into reset,
-> and to deassert it to release the panel from reset along with adding
-> a gpiolib-of quirk, which enforces the active low polarity of the
-> NT36672E panel reset GPIO. With the quirk the reset signal levels
-> remain unchanged for dtbs, which describe the reset GPIO as active
-> high, and device trees, which describe it as active low, start to work.
->
-> To: Linus Walleij <linusw@kernel.org>
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: linux-gpio@vger.kernel.org
-> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+[...] 
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+> [Severity: High]
+> Can adding clkc_periphs without updating uart_b's pclk cause
+> clk_disable_unused() to gate off the active console UART and hang S7 boards
+> at late boot?
 
-Yours,
-Linus Walleij
+Almost. Actually on S7 the console doesn't actually die because the
+firmware keeps the bus gates enabled in a way Linux can't override
+but agree that the DT should describe the real pclk anyway. I'll add a
+separate patch for it in v3.
+
+--
+Carlo Caione
