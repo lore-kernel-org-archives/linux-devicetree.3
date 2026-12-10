@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933116;
-	b=tIYeIkXfNMqYI836GH2iRXF6/xHvKAFVsCQzEwbHKoK05nJ1XWKp+cNQ7L6HIIuLRIf7
-	 IpRf4uNWxpzzSPQaZyUbfAA0h3752UElJEvcWcDUPTC+HMFSULUIbOuKVYscT5oFsvF4i
-	 A7gqn6KFY5M7Jpkn8AjZ/9LqyWST7zsfcj/fnCsGX11AFAL7Y1xY91RNVoV/okP1ZsON9
-	 YI3NJz4Eo4MBxanmAZTCCdr41Zc1EH3F0VGp3pk8L1jPXH1xBn7YRS/ztYxxA7Y2pSf5A
-	 3NEyrvSvJ4mICGb3YrLkmtgb1h7EQEb/D64Zq1p8XUisxoZPXf36oqbW7GQuawosvwQ==
+	t=1796933407;
+	b=DY9cv1z1Y6DiuZdGgoAzHaQOyk5DE3PEyPXji+zroSs1HsH0iZP0NAIoe3wLP8xYCRgC
+	 PQlMcc6i3O9qtBLjhn1+bfnYIVdQ5dee+/9UzOsG7pyewiXQemUCXkGyS+k+RkE69vRgQ
+	 88pWFx7+9HsyLnsICXbTE0cfZRDvApXDBaRxZPcGFpGG5zl6WErh+/+N2Odf3AGDls5Yi
+	 6Xpve6NXozY4ROJHgbfRyowUl75vFT/BpPcQpwCUDPnHgocHVh/s2vnBxnJcf3zjDlt8I
+	 QFCs7OrHykCVgBvEziFZOLgvRl4cNxlvj6iimuc5VhThNkneX20OJA2LDiTbZH/HavA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933116;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s5dlduGeq1s1gzriElYT9/VGDijwdalb7mLUWExT0yM=;
-	b=JKakzpKaPyec6Omr5fgqSfsamZUrkP9QIdVT5kIqs+QvVLjwoAOdPsMDWXBpR4a0vI8t
-	 3FTXKkS2QZSoDByJKroPKN3R2iUz23u3/iAfvgcIABRZ7gutGGqdnByfUArU+uXsvbLaK
-	 KjFpIyM6jwHddZpU8yGDZs8wft++nT+iTZ2J1Y0X/uxe3CjtwByKb4SI0ZlYnu3gAt5qc
-	 Sk2kUd2FiQE/RxldstJkz9MHmIt4IAWjg2dhNo1HrMTXlg5sEBhiANpdj60GmXqvfixlX
-	 0uOpGFTxhQHpwTexw+DT5Pd38navxm36zvwLRRkPrTy2PVcLdUmI66TkU/P/enSUH/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933407;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
+	b=dVsIXy4Kh1yUZTRF1V4E472MBOqKZjlkyZFIC28Zoh1wjk8M7Dys8iu3IekSkt/TiG+7
+	 XMufEZqejMl1JGcWA010oosVfI6VLa+/+FoD4nyUfCq2ShKUyV3Z5CV2Veg/bC3FqK/oj
+	 GWFGD3XvIUbKUVmGieWxY+czX6q39XTEpRN2tS4nNwLaVWxC33zavtc1Gk3DGe9LWV+ux
+	 0uO0SR4Q51dag9aIUW7as24CVWItRtoKlrcKDBTkxpzN/W790Tj8G1QT70cH+rgUY6zpD
+	 XGMHr6jQV6SVGQXIILhIrHZvPXzxjJ/fT/Ad3knMsF18bMDuq7nSME+pUtIj378eLFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwXtrjIO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33F7606A685
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FDF606A336;
+	Thu, 10 Dec 2026 20:10:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FDF606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwXtrjIO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44ED61F00A07;
-	Thu, 10 Dec 2026 20:05:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933115;
-	bh=s5dlduGeq1s1gzriElYT9/VGDijwdalb7mLUWExT0yM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YwXtrjIOMc55JZflOp+s6umjjTJTE1rAF4Km3/8jvrcZqBq4covpbv0uow5G1je+J
-	 C6t+RymZL/VSmYCn15zLGlY4d8xs0MhfMH2iFdTroHF8+/YwS/64gi3Xi7OFJigeBp
-	 jZWtyf91Wj6fsw29R1IU4E0re15lmBLpfUvTLXOuHnZ4/7sfTR2TJ4N3+kCrO+IG08
-	 Bdp3ASQM+CtakW2FsRHCIFdgXYmQ+DIOAMqBDzQyZPo8kQq7s9qhHoqj/C0nno2FR9
-	 //yBrMIQo/JCuflJ3XfpfkRwZ1gwjWb3kn5nngD9YCiq9ePk/hjv0qQofLIJfSoRNj
-	 +bn4Q8PJEiUog==
-Message-ID: <sashiko-outbox-261976@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 1/3] drm/mipi-dbi: Handle command errors on non-SPI
- buses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-b4-almondplus-drm-gpio-rfc-v1-1-fe9a4d2abd2f@gmail.com>
-References: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
- <20261210-b4-almondplus-drm-gpio-rfc-v1-1-fe9a4d2abd2f@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fg9x0Qfx
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AF1EC4E41961;
+	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7312C60861;
+	Thu, 10 Dec 2026 20:10:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6731011ED136A;
+	Thu, 10 Dec 2026 21:09:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796933399; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dk6Fk/JWRyycW9kIx0Kk8MSMs5RFBbc5TSsK63FpD9k=;
+	b=fg9x0QfxqAkPmUSlSQav1YhxlMBWycDxrd5fDWPU4ThaUs6cugYUwwfDw16Kf1on22oURm
+	by0eVqgxOmEmEpTjAsIarpnEyTkiZHscft7FIvS/zOYIl3M4Xlah8EgUw0K1xN9hLpofqu
+	vMjz5MaB0ZBZGdKjPKRJiO7ZEZyllNSgtdqjo2u2ExfpzLg1fm512ub4WE5+9PBW2K/Dfm
+	KyQDOpKhdh4m/LmhZIKF5oqLqlHNr/DkEuGHbrS/NQOmdyGDKx6idKaAp1DgAsW52kggsO
+	vFVW+IbILKVhz6QV6JwJIwpWdZIuDBYWeWa/J08wpa6unK9N7+0gqTw6/ib5MA==
+Date: Thu, 10 Dec 2026 21:09:52 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Kieran Bingham <kieran.bingham@ideasonboard.com>
+Cc: David Gibson <david@gibson.dropbear.id.au>, Riccardo Mereu
+ <r.mereu.kernel@arduino.cc>, Srinivas Kandagatla <srini@kernel.org>, Loic
+ Poulain <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>,
+ Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven
+ <geert@linux-m68k.org>, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon
+ device-trees
+Message-ID: <20261210210952.33997d79@bootlin.com>
+In-Reply-To: <20261210205617.0214da7e@bootlin.com>
+References: <20260826094950.1088288-1-herve.codina@bootlin.com>
+	<20261210164033.645863-1-r.mereu.kernel@arduino.cc>
+	<20261210183801.247a46d1@bootlin.com>
+	<179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
+	<20261210205617.0214da7e@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +86,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:05:14 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/mipi-dbi: mipi_dbi_command() breaks non-SPI builds and
-  drops error logs
-- [Low] drm/mipi-dbi: missing Fixes trailers for pre-existing command
-  error bugs
---
+Hi Kieran,
 
-commit 3b08aea3229c6cc5e34fcbe539864805ab3e8192
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+On Thu, 10 Dec 2026 20:56:17 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
 
-> drm/mipi-dbi: Handle command errors on non-SPI buses
->
-> The DBI command callback is independent of SPI. Only use the SPI
-> struct device for command error logging when there is a SPI device.
->
-> Stop a frame or blanking transfer when a column or page address command
-> fails. Writing pixels in that case can corrupt the previous window.
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+...
+> > Well - I guess I should share what I have worked on too.
+> > 
+> >  - https://git.ideasonboard.com/camera/dt-overlays/pulls/25
+> > 
+> > I got stuck for a while with things not compiling, but that pr now has a
+> > compiling dt-addon for the imx708, but I haven't got as far as testing
+> > on hardware or applying yet.  
+> 
+> Be careful, "FATAL ERROR: generation of symbols not supported without a root node"
+> is related to the fact you compile your dtsa with -@ option.
+> 
+> You don't need the -@ option when you compile your dtsa (nor you dts).
+> 
+> The -@ option allows to add the __symbols__ node used in overlay context.
+> No overlay, no -@. New keywords /export/ and /import/ replace overlays
+> mechanism that need a __symbols__ node and so a root node as a parent of
+> this __symbols__ node.
+> 
+> With -@ and so __symbols__ node, you export all possible symbols with a
+> global visibility.
+> 
+> With /export/ you export only the set of symbols you want to export at a given
+> node. On the addon side, you import (/import/) what your really need.
+> 
+> Remove your unneeded root node from your dtsa and remove the -@ option
+> (probably set in DTC_FLAGS when you call dtc).
+> 
+> Best regards,
+> Hervé
 
-[Severity: Low]
-This fixes two pre-existing command error handling bugs: unchecked window
-address commands before MIPI_DCS_WRITE_MEMORY_START and the unconditional
-&(dbi)->spi->dev dereference in mipi_dbi_command().  Should this include:
+And don't forget the multiple /import/ you need in your dtsa :)
+For each external symbol used by the dtsa, a /import/ is needed.
 
-  Fixes: 02dd95fe3169 ("drm/tinydrm: Add MIPI DBI support")
-  Fixes: 3f5aa5ac0b0f ("drm/dbi: Print errors for mipi_dbi_command()")
+I use conn_5v symbol:
+https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L31
 
-[ ... ]
+I import conn_5v symbol:
+https://github.com/bootlin/dtc/blob/c68038e0ff4cde5de37a21419df8a082032ef994/tests/fdtaddon_realistic_addon.dtsa#L10
 
-> diff --git a/include/drm/drm_mipi_dbi.h b/include/drm/drm_mipi_dbi.h
-> index d93e25fdc2e1e..e63d0cdb58536 100644
-> --- a/include/drm/drm_mipi_dbi.h
-> +++ b/include/drm/drm_mipi_dbi.h
-> @@ -194,11 +194,11 @@ int mipi_dbi_buf_copy(void *dst, struct iosys_map *=
-src, struct drm_framebuffer *
->  #define mipi_dbi_command(dbi, cmd, seq...) \
->  ({ \
->  	const u8 d[] =3D { seq }; \
-> -	struct device *dev =3D &(dbi)->spi->dev;	\
->  	int ret; \
->  	ret =3D mipi_dbi_command_stackbuf(dbi, cmd, d, ARRAY_SIZE(d)); \
-> -	if (ret) \
-> -		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret,=
- cmd); \
-> +	if (ret && (dbi)->spi) \
-> +		dev_err_ratelimited(&(dbi)->spi->dev, \
-> +				    "error %d when sending command %#02x\n", ret, cmd); \
->  	ret; \
->  })
+Without that the dtba will not apply.
 
-[Severity: Medium]
-Does &(dbi)->spi->dev still break compilation for non-SPI callers of
-mipi_dbi_command()?
-
-include/drm/drm_mipi_dbi.h only forward-declares struct spi_device and does
-not include linux/spi/spi.h, so any non-SPI caller that omits linux/spi/spi=
-.h
-fails to compile with an incomplete type error even when dbi->spi is NULL at
-runtime.
-
-Skipping dev_err_ratelimited() when dbi->spi is NULL also drops command err=
-or
-logging on non-SPI buses, leaving callers such as mipi_dbi_blank() silent on
-transfer failures.  In addition, the macro now evaluates dbi up to three
-times.
-
-Moving the error logging into mipi_dbi_command_stackbuf() in
-drivers/gpu/drm/drm_mipi_dbi.c, which already includes linux/spi/spi.h, wou=
-ld
-avoid the header dependency, evaluate dbi once, and allow consistent logging
-on non-SPI buses.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-almondp=
-lus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com?part=3D1
+Best regards,
+Hervé
