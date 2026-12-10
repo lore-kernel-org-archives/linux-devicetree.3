@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894962;
-	b=rprHC8ZsR2lZXY/UdonEs1jePyhtmWcwcbCvFOa1cuVyVtGwUPXY3EAY4BQWG4940SGC
-	 z4giv8IJuZr3jeStHFM5rUoMq/4q5RGnADfNovdYIM7z8KM7D/whfmqDD3v1KHXk30n9O
-	 7OMfJ4aEJuoLJg59Qe8b4nZg2MqGlcJPa8Z6PkbV4H5mENJi/yKXPIgy/lLK9Eys8kMa7
-	 gBih/hYDqAhWBSrdH9v4GZUyUx5ShsmjapHu1lOSdj6L6umaYAmN9k1DtzxqwTHkPB7JF
-	 NS1Cec5phX6wR+UwBFHp2PeTSPmUA1HaUfZ151h0EPgGyi022gTjuHNQ3WnFlXRnvBQ==
+	t=1796894982;
+	b=e/ngmjWzFezJtijqjhnJYP1MOf1gj0LSoF9MVwfouvQenUQbkW2tqKnu9k7CzBc8s8N7
+	 FeBJCfE4crfgPNQ/vex+w8ClwFOsTLp4ES7IoInW7en6yOwpdZXukvzkTHRBfRjRfvhza
+	 RMC7aUbsplXj7i6NxcaN6hB4u57gOK+n1VTXsE+ze7omNMw2fPa9Fn8c+w+moy8EeWjMH
+	 UVBGj5RxmlYfoH5xkkgTBM0pMgluy9w3+YDGB//aaFunVzwzRp5mQmo3KneQuM8LKi9GY
+	 eQYPW4sbUTPW90GI9dQevAlIUoYlpSTSM9kxlkcQkWhyIHz8HljfMX8kD0/0/+uVK4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894982;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=X9uHsNFYZUOzqJAF4Qq0HySbtC2X6zHPqL1YMkCcRRk=;
-	b=Zx0fXpMtYHbY7idR3DEfClhWI3CtTBJmgREIyOoJsaHuzx+QQQeqeeraoEfZo+WDibBu
-	 dwVgToJ8D9CrfCK3+iULLh3I+X5ZrzNUEQqirR8G1WjrEKHU286fgyl6g94iuxJSrtFGg
-	 Be26R9scyIWJs8C83Hh3tWc/i2xyyqYf4BIPlaQigAmcWA9y5+M+ocTocFVi5DnKes8uZ
-	 Ta4RP4lFlc/jvqRJmDL4gcH7nrdk8FB4bCUTHrGUGl2sZQwJBiX/0hbxH430YYcoeDrWv
-	 vBCl4QddoQdQ1nHvnCHD2OmlKeuwOpsTuSG8GtPI3qzXecgBgtKXNSboFs6gKRx9mzQ==
+	bh=E0YUc/0YI5vmGz5Bhj3R0wk9V7ndcAaAG8bGq4N+M4M=;
+	b=XSNqgIb5uow2oFTSELYXu9fL0tUYb/87afIFagpzw9GGVleiGFPT4hv+DfWQXEb8m9H/
+	 6kEZxGawbSFoELHaTLrYWOtRLgYLVIOwFAxS/zt0CulbQc4pYh141CWxUCVOrWAVzrDAC
+	 1lky2iAOijQegaortZPzU0pNzD3KwHufBYlvy6/obF2sOVdjz6UbxgcnZOd4Xx7XkLtAB
+	 YtKCrsLGMzTlPd6GJWMzQbQIvf1HvPN54nlXaSLDR1WvpGwfZjYhonzJaxcQXYoSvpCIQ
+	 SMg502LSvIGZH8lHQZjZ7vDYKDxEZncHBRhri9HvuvXDb0xiGq7YENZE5MJf5kZ8qlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYKALLDN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9YeTGnB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54898606A31A;
-	Thu, 10 Dec 2026 09:29:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D0E606A31A;
+	Thu, 10 Dec 2026 09:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYKALLDN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 053E31F0092B;
-	Thu, 10 Dec 2026 09:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9YeTGnB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142E31F00936;
+	Thu, 10 Dec 2026 09:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894961;
-	bh=X9uHsNFYZUOzqJAF4Qq0HySbtC2X6zHPqL1YMkCcRRk=;
+	s=k20260515; t=1796894982;
+	bh=E0YUc/0YI5vmGz5Bhj3R0wk9V7ndcAaAG8bGq4N+M4M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QYKALLDN4X7DEkPY1dnSB4hVjASDgcInZW7Xd23baCh6eZmC6eMXQ8udVcwMO+ww4
-	 IxaJxi3f8PrAfJMZJb849TgHubpOqD4eBE2bsGYHww9hPuF/TT0RgHd8DE3URQJ0Oz
-	 56gdDn7ZuxUOXjPXsW3Xg3uzN4MGD8UIGPcg3eqYQa5OEVHW2UJiEApAWLnFpqi+Tc
-	 LyCcP+r1zzFZemf7kCTF3rMsMeoTizvrcsGiJMvmP6Wplp61ZDhtRmz+jhgYCgG1LN
-	 Ql4SzyHFdo5s0k8l3dkaEzJq1YkEeMy9iOOd3+NQtgEdwiRcFLUC8AWjy5iJ2nsgXj
-	 Lag/3dsJsNqhA==
-Date: Thu, 10 Dec 2026 10:29:18 +0100
+	b=Q9YeTGnBnWIK/4Kr1K5J6DrCllO6sQjy+m12MdbBZdnT4MFfQ3cPWo3L0n4On8KKf
+	 5+FkloonJfMwdHaGZec44i87Hnwau5LjA8ZoYC8ZaUk8afMVe2nUz95c2CjYXfdk/v
+	 6TujNrlQX4gJdcAJz28EMLMdwXcYeBCFETBgGpj2vhkwYsSZi1T1IkgIIvfrak5F8A
+	 bzomdG1LzvmtgCPQhaCsFqSLfqmQHz30uKUj08A0iG42kMMBFQZAmzGmPn9m8xKYkS
+	 +mwsxwk4AkgE1qnyT439/oXZLz2aWeFsi+BrViBS9iKUdLnq5ltITP4vprr04TL0eO
+	 8Vvc0J9dnBy6g==
+Date: Thu, 10 Dec 2026 10:29:38 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: hsyemail2@gmail.com
-Cc: Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Subject: Re: [PATCH v1 1/2] dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
-Message-ID: <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
- <20261203084635.5694-2-syhuang3@nuvoton.com>
+To: Ben Grisdale <bengris32@protonmail.ch>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/4] dt-bindings: thermal: mediatek,thermal: Add MT6797
+Message-ID: <20261210-snobbish-whale-of-fragrance-4f1b3d@quoll>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+ <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,26 +65,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203084635.5694-2-syhuang3@nuvoton.com>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-3-19595fe11814@protonmail.ch>
 
-On Thu, Dec 03, 2026 at 04:46:34PM +0800, hsyemail2@gmail.com wrote:
->  required:
->    - compatible
->    - reg
-> @@ -105,3 +118,13 @@ examples:
->          ti,beta-compensation = <0x7>;
->        };
->      };
-> +  - |
-> +    i2c {
-> +      #address-cells = <1>;
-> +      #size-cells = <0>;
-> +
-> +      sensor@4d {
-> +        compatible = "nuvoton,nct7719w";
+On Thu, Dec 03, 2026 at 12:03:26PM +0000, Ben Grisdale wrote:
+> From: Roman Vivchar <rva333@protonmail.com>
+> 
+> Add a compatible string for the mt6797 SoC.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
+>  Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
-No need for new example. Also, Sashiko comments were not answered so
-dropping from DT patchwork.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
