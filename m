@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885763;
-	b=4F9GCi9kdRH3UtlHoglD3CYyG8KpSywGWO9DoS222hsuqMHL+NllBta75/S9begBlbRm
-	 0bjkVCwVUwBNM8y6KsnwvfMq/7PYUAkMFY2pW7/SQmGtLIVH5O6JtpXrNYA4UqFvd/ru4
-	 miu6/3A3yRs65YCnCV0bY69hZ9HJASoeet3Aokt4hedjgYBxhYwZWGoSjPI4gnvSQ0RsB
-	 EzwJnuQyPD/kZW9F5lD0POiP5mqHcqG8vxs4hseLKNv0xCM53WJhRhHPAo2cZiSTKkA0f
-	 f90NM5BCHEghj1QGQWnkzYqG7PzfOWsQeEw0qWXctWux5eddo5WOfZGhfRMH8zv2y7A==
+	t=1796885805;
+	b=UPercJcPe4Wf8oc+WfvlABt0gb1kJLXH2GbYU3dXASKOPgvXC3Ldx7tINi1nKxQOvRSu
+	 ssD2iSFs5fykf8rJKJQdJ0w8v97SuZf1jgcDnTXhyrUK0VYe9ttgms+1JzFCvg5cTBBVE
+	 10gNciG+BOU/JsmxXWSf3fCMhb6q/Irgx+RnIMCGpZbck3M4/rQm67BA+sRgU6/0UsSGn
+	 QnuWef4CV6rHZJ6Cg0o/bzSJMl/52WouC0bErHnwo4V7PcG0efHS06LPSAjtmoYH5eGI5
+	 39iVebT662Z3KCyVXmwbQjbOl6RKsnttJyCDylYkxWdOU1S46tM9Ng8lCXCfjU9PXEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885763;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SHHTvPEA+fwTEooKUJPFSm1aCSxLu8vHx+ZO9V5rk40=;
-	b=bF3k9OboKVkXud1SYaZp4a/oafeI9hXeA4DIElFHfS9P9UpEaRbImaPqgXBKCXLcB+zt
-	 j6LYUtf6R2P8KIzCI8ULRMu4uRHs6fc0u6vnsBsy7eGOuYWql1cpJd/8KmVEk5FZLpv7C
-	 3TIh7OLKAB8dGt+W3cZlnBcgyG2wYU44667eKPsxWZ1rac1yo2rcpX4WdoqmCsR6DAHvZ
-	 1bRdMj8h3GVooXU6m43kGo1tgW3wJhxCDhz79tX4FToUa0r4+cufi+gpQHfnQv4m7I0OV
-	 WN6wH2+7d6wE/zJlInS+GcPgsiI7K9H77aqqgAAY9mtVZ5De9ld6C+ZS0L3C1AngpsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M1AoSPLhlqTdd8ZF1jXggIH4qHBevV3/1q2c6cOTyG8=;
+	b=wI9UKiwFrvtAtOC2Z9GRQvBQRwWbAm2ZExjmfghMSwxagtPRBEm4xBOdS6/u5olfJUSz
+	 iqW1CAG830MZO5itVW8SwQV3MAYDTtSUiELuCHiLTxhTLvDXinKLhRQSzIlVePZc+judj
+	 SJMpA7ujuWYbFwvMilCYfuSOMqIt92OYFCtqHJYAYx8VtzArfiWYANWFUqzH1mggvAvKC
+	 a4CE4nPGSoryIZbtl9P1VbK8iOZtXTJKpSbvry39JbBfD+GvSSIgzR9p6UHJ26/+p1/CJ
+	 OsfmsFosbavgauLfSQYjoWfzTPzIXcA9bISlI4yue1vUAeXV7uHKfT1I2puEXXjYm3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj5qKWUV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pdb49Rzv;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80095606A31A;
-	Thu, 10 Dec 2026 06:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C8F606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C8F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj5qKWUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBD581F00936;
-	Thu, 10 Dec 2026 06:56:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885763;
-	bh=SHHTvPEA+fwTEooKUJPFSm1aCSxLu8vHx+ZO9V5rk40=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jj5qKWUVHe1eB43i7MAvXETstQtZvi5ktahkdL+xerexnMnquGpwTWbvxKMnSJ+kJ
-	 o9du7j3uLPHf5DUnJh0Kd6x1R1j+NIGS6hm6wBloH5N5dUje2eOYpubwQhpXMa1fY0
-	 fTC6oW47focVwRIuDVAWdrqNngseVXNSsld+iIMGNxt3PHmt8B4nc5WbboZXQrXPOx
-	 ABfcO7fvpGlfsQfiGyaNwYl8lOnbmx6v8mV+nekvGBGnlV3wGmuM2kjg83OlqEMQAU
-	 FP/UvXPihKlCoDxFP7FYDu3vOPnVMg/PFXHnsTR8bDuVxFDV08fk2w4fD5d2LeZMzB
-	 VswJB0osWXA2g==
-Message-ID: <sashiko-outbox-260361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/14] clk: samsung: exynos8855: add block usb clock
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Raghav Sharma" <raghav.s@samsung.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210065023.3056582-11-raghav.s@samsung.com>
-References: <20261210065023.3056582-1-raghav.s@samsung.com>
- <CGME20261210063315epcas5p35554bcfa7b71c28addbb8a3af48ea8e9@epcas5p3.samsung.com>
- <20261210065023.3056582-11-raghav.s@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pdb49Rzv
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2f59de176so275343b3a.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 22:56:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796885804; x=1797490604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M1AoSPLhlqTdd8ZF1jXggIH4qHBevV3/1q2c6cOTyG8=;
+        b=Pdb49RzvYdBF1x3Md71H/H9SFbpYrMYlNDn3AEfGcF4nixTUh/82dnXVVFu3W9HZRi
+         ejV3YfRgWEeKLhlbIlBELgSH+LE6MffSRYmJTvySbAtElAid/1B6V6D3VzPx/t700Gyf
+         LWWFN/ZlvSoM39oW6lunUg2gBwOmI+I66ZSCYsIgEUXIM/DCNwayfO4NhIb0U8PZSj3D
+         2RjerEsgRVFM1qC2GOUGqTVB+YSzTSAT66czFH5MSPKrgM/ue4PKVmfEo5irprv/8zXP
+         W6ofSBhEXTkzt5gGcuVvCbfHFMOyfT0DF6oAzZadCrwNkb8eMAJGrJKU0/+TerxqtSSv
+         sc/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796885804; x=1797490604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M1AoSPLhlqTdd8ZF1jXggIH4qHBevV3/1q2c6cOTyG8=;
+        b=1Uenx+Fw3NI9CgL2QvQ3fHr8G08SPxRxtjtskmtxvNVHBMQiuDX0p5A61eX52mvXso
+         gH0Guv/TVuXX2Q7KiOJyIFqvnYVAwUtOKvoI3+64Ihrv29nylQVRKHrxV6rg3AnBjFgd
+         by0RLnQuwQxTUfKdM0rs76otq64wlO1iH7tF5F0abc5cZV9PKeOp/sjRLtSS9aSpTcjU
+         zisRdHWnMPK8Y7Ya3bVU7BmyWeJ9d6fBh5Yox3AH0IZ4v56+WrXt8WSvBbRAkdVav/cm
+         48bSTF0mp38b1rCFiKUb1oS3FOPqWJdf5llfXO304a7vpE1wAl7g4IFL+BJc7rKOwi6e
+         6X1Q==
+X-Forwarded-Encrypted: i=1; AL+hErG3uKolthIwGDNFQekW3vtnUZkMvf+++UxicZzLUe66nDjtiFtJ5cT1TJzzvWuBP0nbfgCdadgvZI03@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZtA7fpERLib81X/t7YTKfVWKWnntbeISPhBt4Q28F39E6Ytxl
+	spgq10lzo3/1njgUp92apMxjgSQNIjWo6iUtKQRqZh8B3qjVhoMmNuTq
+X-Gm-Gg: AZFdTZeMdGM/MIN97/+c6hgbK3I7qOXoPEIDhEDYsxj7bC9N5X17t1iFWbj1Ah1VEUc
+	iA6WJU74e3u3d8tFTOZb8gk9vz1VEyHYpm6ogP53ShbOwJ83+zF2qfbV0gt1T+5RAyV8kSLa0nE
+	yb1QgQx7p2Xa/QunTYfVklc5Zc0kX0Ce4/XqwLaKNHjt8Suwuk7ngN/xesORIRiXECpUuTDoBYi
+	MQK7ja1Ly67ce4bWNvpYaJlj7OprkkA3jbo1aeSXOQFXx9zwNNTdJJhSQLtzYVhEhRa6AoToRcq
+	GdAIYDyckfM3in4TaxivOpUBQ5WE3AmcuA0j8HaC4ecAIGF5eskv4iNE+OT/TeJLYS92kluLLss
+	KZR87s1NGgmm12M+glR/2fF+DW1y4lNw9Cjx0Eq2E8xXYJUGaUeiJNdLu59epL4bHwXdKd5N3JX
+	Qgqj0wHtlEiMw61fGB/8k94mtZmBK5eL4GgK3AGzxU/kjixPkKvPHO+CohabYju8h8ydE6ylQIa
+	gOiOnqzu5UJLwr8d+3uLSD2D0EDm+oeQsNpsf18FAY6LWa+ly5J3qxFnYqmfyWBHXVt9BtpM6VH
+	TL4dBgk2oEI3YBO1SMrsnCETRJTWQmItkrXJjuyTFSIqjutN0g8WUFMBlsU=
+X-Received: by 2002:a17:90b:2f50:b0:3b4:c66d:2633 with SMTP id 98e67ed59e1d1-3b86f518107mr5512828a91.62.1796885804016;
+        Wed, 09 Dec 2026 22:56:44 -0800 (PST)
+Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89fa419dasm1136213a91.1.2026.12.09.22.56.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 22:56:43 -0800 (PST)
+From: Baineng Shou <shoubaineng@gmail.com>
+To: vkoul@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: Eugeniy.Paltsev@synopsys.com,
+	Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baineng Shou <shoubaineng@gmail.com>
+Subject: [PATCH v4 0/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests
+Date: Thu, 10 Dec 2026 14:55:11 +0800
+Message-Id: <20261210065513.429109-1-shoubaineng@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,59 +101,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:56:02 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: samsung: exynos8855: CMU_USB parents bypass CMU_TOP
-  output gates
---
+The DW AXI DMAC 2.03a IP carries CHx_CFG SRC/DST_OSR_LMT fields that
+the 1.01a register map lacks. Add a snps,axi-dma-2.03a compatible and
+use it to raise the memcpy outstanding request limit from one to eight,
+the measured optimum on the X5 DSP DMA:
 
-commit aeda887246129a7f122300378247da4312da2bda
-Author: Raghav Sharma <raghav.s@samsung.com>
+  outstanding=1: 1175.693 MB/s
+  outstanding=8: 2960.436 MB/s (+151.8%)
 
-clk: samsung: exynos8855: add block usb clock support
+Changes in v4:
+- Drop the DT property approach (v1-v2) and the enum approach (v3) per
+  Frank and Conor's review. Introduce an explicit 2.03a compatible so
+  the presence of the OSR_LMT fields is expressed by the IP version
+  rather than a tunable or a probe.
 
-This commit adds CMU_USB clock definitions and registers the
-samsung,exynos8855-cmu-usb compatible in the Exynos8855 clock driver.
+Baineng Shou (2):
+  dt-bindings: dma: snps,dw-axi-dmac: add snps,axi-dma-2.03a
+  dmaengine: dw-axi-dmac: configure memcpy outstanding requests
 
-> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
-lk-exynos8855.c
-> index 1524969b27bae..4f9edfc55f3e1 100644
-> --- a/drivers/clk/samsung/clk-exynos8855.c
-> +++ b/drivers/clk/samsung/clk-exynos8855.c
+ .../devicetree/bindings/dma/snps,dw-axi-dmac.yaml   |  1 +
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c      | 13 +++++++++++++
+ drivers/dma/dw-axi-dmac/dw-axi-dmac.h               |  8 ++++++++
+ 3 files changed, 22 insertions(+)
 
-[ ... ]
+-- 
+2.34.1
 
-> +/* List of parent clocks for Muxes in CMU_USB */
-> +PNAME(mout_clkcmu_usb_noc_user_p) =3D { "oscclk", "dout_clkcmu_usb_noc" =
-};
-> +PNAME(mout_clkcmu_usb_usb20drd_user_p) =3D { "oscclk", "dout_clkcmu_usb_=
-usb20drd" };
-> +PNAME(mout_clk_usb_usb20drd_p) =3D { "oscclk_usb_link", "mout_clkcmu_usb=
-_usb20drd_user" };
-
-[Severity: Medium]
-Do dout_clkcmu_usb_noc and dout_clkcmu_usb_usb20drd bypass the CMU_TOP
-output gates gout_clkcmu_usb_noc and gout_clkcmu_usb_usb20drd?
-
-In top_div_clks, both dividers parent directly to mout_clkcmu_usb_noc and
-mout_clkcmu_usb_usb20drd instead of gout_clkcmu_usb_noc and
-gout_clkcmu_usb_usb20drd.  That leaves both gates in top_gate_clks as
-childless leaves with no CLK_IGNORE_UNUSED or CLK_IS_CRITICAL flag.
-
-When CMU_TOP runs in manual gating mode (for example, if a DT reg size
-other than 0x10000 makes samsung_is_auto_capable() return false),
-exynos_arm64_init_clocks() switches those gates to manual control.
-
-Because enabling CMU_USB clocks never enables those gates,
-clk_disable_unused() turns both off at late_initcall_sync, cutting off
-CMU_USB supply clocks and hanging later USB accesses.
-
-Parenting dout_clkcmu_usb_noc and dout_clkcmu_usb_usb20drd to their
-respective gout_clkcmu_usb_* gates, matching the mout -> gout -> dout
-chain in clk-gs101.c, would keep both gates in the clock path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210065023.3056=
-582-1-raghav.s@samsung.com?part=3D10
