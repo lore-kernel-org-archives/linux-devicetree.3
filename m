@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919359;
-	b=lNG0k4r5tHVeLtQ/2RnxdTnQAB73DAlOfusyxM0C2dddVJW7tfCuDExTcLk/zlw8Te+8
-	 VcdGgT/SmLT/fhc66BPGuAI7MjSMfvZxpCd7a4ogmzKW4wqbdMsAKbIHZgZciAmsB4uU9
-	 0zjSkmKgVxAfyCEsX/6xSbutvOzyyL3ZGnkjq+ndK7N0zvJb1Y2FsYEqYLEg9qRecP+qT
-	 KIJcJGQlac3xDceJ7+UX7xzRwAHXFDAlTa86hXeWw41alHp5WSYWTZ9TCtWORmAYOAW7u
-	 Fqkr5laKZWd9JAGFZ/3O/aMObz/G7wzSeH6KQSfJc85EzVEju258QerZFiqpFuMiLtg==
+	t=1796919365;
+	b=jagbo6SSYMpzp2Xx52RcVcarlK+bJuESWDSf7fzivOrh+Q31QDUx2l9MDZbKH+e8FAK1
+	 xHzO7q7ZPZloQmetPFjcyxV2AnYm5gHmi191krmNCIZFhfl+ZRcSZY6sZQxRBaJKFtVIU
+	 zDB7tBhfTsEMIQXPjF5G/ZcoGsg5V/Jc8dOqA4I+Yk62tO+cn3w3ymJEgWtgLH/50dgEA
+	 QMsHFij2D0Af92vq3/cR0LQ1zYxD4S/CjWaLdwMx7QSrisC17vH43XpKbj/DTzT0CzHEm
+	 su5pkZkkDH1diYAMPyMTevXc9hloHeD3ANBx/EeDRaTcmL+Jfgy2QiPDIqkNInx6VTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919365;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EfQInIHX4bRqzNKVXNSUdXm8/QK0Or8Wl+ixd/tLcZc=;
-	b=P8sjKmkwRIskkzrlz64Yi07jk7X/pgamQtVQ1c0iXT/U6GHDohnPCRfQBBL+PoZd83Qc
-	 aB/tE2eV8LLsPsSxrO+choHEO2lpct55fvhw1Aew2AutiiWa0u8F+nTvf8cFnh5ZumZrl
-	 gdiF6KkqjClqyMxnSkjtFcPru7Afqo8KdT39gJTFOp+p/KbS+Qyh3lomRghZtdT0Inaal
-	 bF8Y0FgFJRHmZ3xRM7pBCrIoQs9ynYZPA0DIXRNhep3jghRl0t5y7EjryMyMPfVg6l6eQ
-	 hzyX+GB530ukFtleO6xGjAwFn7NjpFyXzg7TcUKKydDGO5I3vFg8T54JXsG6OrdWnJg==
+	bh=X7pn6ifOkNxhC3sfYfqzx4kQkiJ70/zN7iOnCC5Oyb4=;
+	b=asiUmgBDyALPDQlc9NJ6BGTLlPWFv++6Zfi6vaN04tLLRyVdUdZonZue8aiWQ/LCn84m
+	 2vQLISNoX4wQ8KZwEIX7BuYO6Q934w5gVPwDP5El8YGVP0uvtwcM9RUngscd4WxH9Ygje
+	 shR0rns2VDcKqcrYF6tN6ElKxWQE09MByprh2spG2GftpDfiYmGK+eyasxNDI/dc62fOr
+	 TUvauBZqeAIQDhCeJXm0xzIi7vPS3NK5+c95FjoBCRpRU6fP765/me4SuJHVXXextyAYy
+	 boODQSChzSfWa0Mas5pZ/8BS10wwX+GED3unwDXRESIKkrDgKXSumuerasFNsoZrYbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/5Dbx6B";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQobHI7n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68F6606A31A;
-	Thu, 10 Dec 2026 16:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637B0606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/5Dbx6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5651F0092B;
-	Thu, 10 Dec 2026 16:15:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQobHI7n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E491F0092B;
+	Thu, 10 Dec 2026 16:16:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919359;
-	bh=EfQInIHX4bRqzNKVXNSUdXm8/QK0Or8Wl+ixd/tLcZc=;
+	s=k20260515; t=1796919365;
+	bh=X7pn6ifOkNxhC3sfYfqzx4kQkiJ70/zN7iOnCC5Oyb4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l/5Dbx6B+/tL+EAuN+RMLTo91BQW+AWXk/Y0vvdKis9dQo9BkouNomJEIKdIEx7pS
-	 WiZNrZZxfE02SMu0LGLeKTY8Hg4VihBX8k1mffzhHxW5rXjthdQNxszFdMXb2slat8
-	 02VEmE8OHf8pqIBXFEGN+rUGkma0Hfl8pjCcamsA/783faog6ihYuMVpHFVAOq8Ayy
-	 2Cw8cdstbaEdJ2Pa1BpZV4dw/w3A6OuDeWPcQaFYo1eJXkVwbvjJXzyDC5IlNAhItK
-	 hJFsMoLutYQKpYez5ick0N6bkObvirRKabwI/8ppxsi1+hxwsXkWFzPRJ8CZZsGrTF
-	 M01iFZnFGj6Mg==
-Message-ID: <sashiko-outbox-261573@kernel.org>
+	b=QQobHI7nb1ICw+5SlwFXI8EyScRnUMmUZIUa1uUI36u/Zm56yWQBEpPGC5sMESN1S
+	 Fa8Qi4JvfK4rfPc+MST9jM4oz7n5RykMcJP0v241iO90T+tXnFa/tZacdQs3AKF1co
+	 HGDJDY5OB1jrp9MyjVhtWFA9DWBRPwd0yJjePa8IhWka+jwZmcZ4mXYrVnDuDQmqIS
+	 9B1tCVx7d8dJkIm7+UmpysDobF3de5S2vMKqagdeVNKCGTWdfmcY8IeBZ8DwIJue2Y
+	 oMbOmC6dXZ6kE7jjeUzqIVnTil6cB5/nvdvHhd+oJneQYuxB37NhMbavjXBHDg8Cuq
+	 rP1OtDWmswS0g==
+Message-ID: <sashiko-outbox-261574@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] arm64: dts: imx8m{m,p}-verdin: Add shared OV5640
- overlays
+Subject: Re: [PATCH v2 07/18] iio: adc: ad4170-4: Fix output data rate on
+ AD4190-4 and AD4195-4
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
-References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
- <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
+To: "Janani Sunil" <janani.sunil@analog.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-ad419x-release-v2-7-f51041539ebe@analog.com>
+References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
+ <20261210-ad419x-release-v2-7-f51041539ebe@analog.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,105 +61,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:15:58 +0000
+Date: Thu, 10 Dec 2026 16:16:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: imx8m-verdin: fw_devlink blocks probe on
-  camera-connector-0
-- [Low] arm64: dts: imx8m-verdin: non-generic fixed-clock node name
-  ov5640-xclk
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iio: adc: ad4170-4: regmap_write() to CLOCK_CTRL clears
+  CLOCKDIV bits
 --
 
-commit 7a611fbbd12af6b9678230a75b02b8213e8ac5f6
-Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+commit 104fc44f09a26be95105dbc63e46edcd2a6063c7
+Author: Janani Sunil <janani.sunil@analog.com>
 
-arm64: dts: imx8m{m,p}-verdin: Add shared OV5640 overlays
+iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
 
-This commit adds shared Verdin iMX8M Mini and iMX8M Plus devicetree
-overlays for the 27 MHz and 24 MHz Toradex OV5640 CSI camera modules,
-using the CSI_1 connector nexus and media labels, and wires them into
-the freescale Makefile.
+This commit adds a per-device clock divider to chip_info to divide the main
+clock on AD4190-4 and AD4195-4, and initializes each channel's FILTER_FS to
+its reset default of 4 instead of a fixed sampling rate.
 
-Link: https://developer.toradex.com/hardware/accessories/cameras/csi-camera=
--module-5mp-ov5640-arducam
-Link: https://developer.toradex.com/hardware/legacy-products/other/csi-came=
-ra-module-5mp-ov5640/
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi b/arc=
-h/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-> new file mode 100644
-> index 0000000000000..1234245f96aa4
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-> @@ -0,0 +1,71 @@
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index f36d4bc2af292..d4a7654bb28bc 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
 
 [ ... ]
 
-> +&{/} {
-> +	clk_ov5640_osc: ov5640-xclk {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +	};
-
-[Severity: Low]
-Should this fixed-clock node use a generic name such as clock-camera
-instead of ov5640-xclk?
-
-Documentation/devicetree/bindings/clock/fixed-clock.yaml expects
-fixed-clock node names to match ^clock-([0-9]+|[a-z0-9-]+)$ and marks
-other names as deprecated.  Using clock-camera also aligns with generic
-devicetree node naming and regulator-camera right below.
-
+> @@ -2471,7 +2476,7 @@ static int ad4170_clock_select(struct iio_dev *indi=
+o_dev)
+> =20
+>  	if (!ext_clk) {
+>  		/* Use internal clock reference */
+> -		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ;
+> +		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
+>  		st->clock_ctrl |=3D FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
+>  					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
+> =20
+> @@ -2498,6 +2503,8 @@ static int ad4170_clock_select(struct iio_dev *indi=
+o_dev)
+>  				     st->mclk_hz);
+>  	}
+> =20
+> +	st->mclk_hz /=3D st->chip->clock_div;
 > +
-> +	reg_ov5640: regulator-camera {
-> +		compatible =3D "regulator-fixed";
-> +		/* CAM_1_CON_PWRCTRL, pin 24 */
-> +		gpios =3D <&verdin_csi_1_connector 3 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +		regulator-name =3D "V_CSI";
-> +		startup-delay-us =3D <5000>;
-> +	};
-> +};
+>  	return 0;
+>  }
 
-[ ... ]
+[Severity: Medium]
+Does writing st->clock_ctrl to AD4170_CLOCK_CTRL_REG clear the hardware
+CLOCKDIV reset default on AD4190-4 and AD4195-4?
 
-> +	camera@3c {
-> +		compatible =3D "ovti,ov5640";
-> +		reg =3D <0x3c>;
+ad4170_clock_select() divides st->mclk_hz assuming CLOCKDIV keeps its
+divide-by-2 reset default, but st->clock_ctrl is zero-initialized and only
+gets the 2-bit CLOCKSEL field set.
 
-[ ... ]
+Right after ad4170_clock_select() returns, ad4170_parse_firmware() calls
+regmap_write(st->regmap, AD4170_CLOCK_CTRL_REG, st->clock_ctrl), zeroing
+bits 15..2 (including CLOCKDIV).  ad4170_sel_clk() performs the same
+16-bit write in the clock provider callbacks.
 
-> +		/* CAM_1_CON_PWRDWN, pin 22 */
-> +		powerdown-gpios =3D <&verdin_csi_1_connector 1 GPIO_ACTIVE_HIGH>;
-> +		/* CAM_1_CON_RST, pin 11 */
-> +		reset-gpios =3D <&verdin_csi_1_connector 0 GPIO_ACTIVE_LOW>;
+Clobbering CLOCKDIV leaves st->mclk_hz mismatched with the hardware ADC
+clock, halving reported output data rates and doubling settling timeouts
+(or programming a reserved divider encoding).
 
-[Severity: High]
-Will referencing verdin_csi_1_connector in these GPIO properties cause
-fw_devlink to defer or block probing of reg_ov5640 and camera@3c?
-
-camera-connector-0 has compatible =3D "toradex,camera-connector" and is not
-in of_skipped_node_table, so of_platform_bus_create() instantiates a
-platform device for it that never binds to a driver.
-
-Unlike gpiolib, fw_devlink does not traverse gpio-map: parse_gpio_compat()
-and parse_gpios() -> parse_suffix_prop_cells() in drivers/of/property.c
-call of_parse_phandle_with_args() instead of
-of_parse_phandle_with_args_map().
-
-As a result, reg_ov5640 and camera@3c get blocking supplier links to
-camera-connector-0 instead of the underlying GPIO controllers.  With
-default fw_devlink=3Drpm, device_links_check_suppliers() defers both devices
-until deferred_probe_timeout expires (or indefinitely with -1).
-
-If either device is added after fw_devlink_drivers_done(), such as via a
-late module load or dynamic overlay, the link is never relaxed and probing
-is permanently blocked.  Even after a timeout on static boot, fw_devlink
-still lacks ordering links to the real GPIO controllers.
+Using regmap_update_bits() with AD4170_CLOCK_CTRL_CLOCKSEL_MSK in both
+places, or explicitly programming CLOCKDIV in st->clock_ctrl, would keep
+the hardware divider and st->mclk_hz in sync.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-verdin-imx=
-8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-ad419x-rel=
+ease-v2-0-f51041539ebe@analog.com?part=3D7
