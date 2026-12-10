@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903952;
-	b=eM/FOLZGWdqP800mcU287jOeUiVSaIkgg12Mc9jo5Th38jvb3ent5uRoTxGcvMkaneqI
-	 58PhYQYBcSxlC5zpV9VNbAgmQ3WhOtCGJcvcAaRQ4Jnyv9ni4Sp9tIN47oaBUN1MoE52b
-	 JmTrCzmCW/sXF2MHLifI8/0q6NjBpFAz9lKbLi3B4iNeqQUMLfeaLADkOtwFYdfPPyJYE
-	 Wc2TeNyDVtiyxyirS7iPLhT4+L2QfIOf+r15Dk/Ldb2LhtJy+AXsDtL8OUBFXrwezmcKZ
-	 2ImPYs1sMMVvyTUzjhNs82ZaJlHiXtDJGGrpt54+L/ShjkM8EnT2dRSN11ovaTbHcXA==
+	t=1796904014;
+	b=epITr5fQv0O90TPYH1A5p0jLgu+iSpHXIKSTnQJCS+oGrc9IQEVMuWY5iELEstMomyis
+	 EVi9v3Wa4OeA4HQ+uQV6Vs0/xxObv4cNHrepTEK1VAJwif/u+0/5a5UwF020LOmrX1ANF
+	 7qlKZ+SSklpU36XBKIUxYMUnLK69W3lG78N5XwpEhgsfqJau2gWMcmDWrWSLNIXU0FduZ
+	 Shmlyy+f1/fWglCx0MsYQH3I8+8yxXO+nNiNrFXFhKIPSUb5z1sk1JndnKrP8SNYL3/UN
+	 1ZhULCvh0lOu8jyVSQAl9hq0ikMp8SUnU/JvTWh5Qy/0VmKyKxlIlyEGmwDOQ5mKynw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904014;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ESmUkyMC2xGC7irn6WntvoFieFAG08aszBFZmfgAKwU=;
-	b=BILsWYKO+eFKVVmneI9sNifYRquo7DBUvHS2wjTDU1LotTjiKmx4Xn6Ga7umWZIupUP4
-	 0CjF2dGbFFiop6DgAioiOp78DRpDCmAt5PmiFkidBn29IPbgYeHWjv28mEAkgsN6Hm5im
-	 h0arkmznRmFtJyRcr5bJ8kimgq6vQv+s1Yq+zJCaqlpN7MIRBCEgwQ+WV+Mnq36g6Gh1X
-	 /Cz7KPRlhAlTo2jYFROGbq0y4MOEBGfLPhu4e67slGx0HNG4zqGAQs6tzSnUfG7jzi9wW
-	 WFKKXk+3Ki0v+InXNl8HtoZcxEtVRFSMWpqwNY2RGsROjAlJJtpIYRDIZtHo4EmARgA==
+	bh=UHCdB29zbCJbO2g12KM1q8FcTFNkwRkkC4scU1e6+3g=;
+	b=yaIsHdEQi+rbdLlpjVOvOeianT1NaGKYrkRyBtBtviGF6n5T8CpquWquh3El4oXvnovZ
+	 9wzbVVH1tXazq2K8kc9ERosOG0VAyim4jsrnVfjkW4C3D7rv8rfep3jjQlCOKqnZpbTFf
+	 4I7ZZUed3oiLd6VTvy5D+5oP4Wp26nLIeBlrz3L+mHhuyyaP3XH+OlkzhVV9BfWUhilbE
+	 FNLQeHa9oypC70xjHQgz7X3nRSPw66MeY463AleuZkHl0BNTQb2QtfdV1/0A/OzI6K27Y
+	 3x8I7GA+LUde32ptsqvM/jlyAXeQKLdax6rluYdcUNSaqFlGs5uXK/UuBKPuET0Pc0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8OpE2gR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrhEkqst;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BB4606A325;
-	Thu, 10 Dec 2026 11:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5A9606A339;
+	Thu, 10 Dec 2026 12:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8OpE2gR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5351F00A15;
-	Thu, 10 Dec 2026 11:59:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrhEkqst
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5471F00A06;
+	Thu, 10 Dec 2026 12:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903952;
-	bh=ESmUkyMC2xGC7irn6WntvoFieFAG08aszBFZmfgAKwU=;
+	s=k20260515; t=1796904014;
+	bh=UHCdB29zbCJbO2g12KM1q8FcTFNkwRkkC4scU1e6+3g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y8OpE2gRi9Fl9tUCQDr1QkorH65hUtyraszbSEOVEn5p29kLQFl59XUFAD8J1yMA3
-	 8o/HvDuQWp7StQ0By0oPRr30BtDO1oL2CAK6ogBbA+TipxXYUQZGenIK1tVqCMvdl4
-	 cc/kVbTy0DX5pZs6Ipzq9eWaK3VpqdbyX1BdVoXLFKj8Dgj0Kxwcb99uvDqimJuG2B
-	 DiXWoEn+9syQe2WkhXVL4EFi+aYJJoFN+IaDEoapaRNjhl87/jh0zk05C8j8rDwW9W
-	 SH1PciQI1ybkpq5FLiehtzisX5fNQJmXXHgBPFXkxpU7IwS6PAz76La4a5X5FNlyvW
-	 Cpgdy00ZntmAA==
-Message-ID: <sashiko-outbox-260961@kernel.org>
+	b=TrhEkqstqw9Jwry124RQ107wCsVEFLSdgEWMVUNHSDXw1XYx8iglY9hSRO9BAFw31
+	 c9+9ca8cnMc7sAR03tEfo1lFNyCQ/hWiPpkfU0qIcUlM5TC4t0aGr7nMDt7cK4DPLJ
+	 ddrXJxSO3zSstfZ8Y2sWfsDuLL5ICcnDzVWspUPcPyQ8SLibrvjgnWDN+NkQFOnQJD
+	 fEJLWZZG/+VNsgLAL0PNCUNt+jDgR290kT7J39cvXER/XUOgFfLFeAQciyu9Lr+A7f
+	 KyWEUvHi45+GDcjbySVHVp4eX6ClTJN1hbufpnn+1nn/0w70+zFa1Dogz/d0CKhFTZ
+	 KogSR2nKe/LLQ==
+Message-ID: <sashiko-outbox-260967@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: mstar,msc313e-wdt: add
- the M7642
+Subject: Re: [PATCH RFT v4 13/14] clk: meson: t7: Model the PLL pre-divider
+ as a divider clock
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210115236.7-2-emfox@debian.org>
-References: <20261210115236.7-1-emfox@debian.org>
- <20261210115236.7-2-emfox@debian.org>
+To: "Jian Hu" <jian.hu@amlogic.com>
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261210-meson_refactor_n-v4-13-c9c808b4a7ad@amlogic.com>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-13-c9c808b4a7ad@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,46 +61,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:59:11 +0000
+Date: Thu, 10 Dec 2026 12:00:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: watchdog: mstar,m7642-wdt missing
-  mstar,msc313e-wdt fallback
+- [Medium] clk: meson: t7: stale 0 Hz rate on t7_pcie_prediv without
+  CLK_GET_RATE_NOCACHE
 --
 
-commit bb2555305d75290d0272f29f4a335295f8a9ea91
-Author: Emfox Zhou <emfox@debian.org>
+commit 475385efb759c7c0a82344aa98201ea403b5eccd
+Author: Jian Hu <jian.hu@amlogic.com>
 
-dt-bindings: watchdog: mstar,msc313e-wdt: add the M7642
+clk: meson: t7: Model the PLL pre-divider as a divider clock
 
-This commit adds the mstar,m7642-wdt compatible string to the MStar
-MSC313e watchdog binding schema.
+This commit replaces the PLL n pre-divider parameter on Amlogic T7 PLLs
+with standalone divider clocks and makes each pre-divider the parent of
+its PLL DCO.
 
-> diff --git a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt=
-.yaml b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> index 33794711c5945..67509adb8c2de 100644
-> --- a/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> +++ b/Documentation/devicetree/bindings/watchdog/mstar,msc313e-wdt.yaml
-> @@ -17,6 +17,7 @@ properties:
->    compatible:
->      enum:
->        - mstar,msc313e-wdt
-> +      - mstar,m7642-wdt
+> diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
+> index 0a622f45fa368..ac6a3c0340488 100644
+> --- a/drivers/clk/meson/t7-pll.c
+> +++ b/drivers/clk/meson/t7-pll.c
+
+[ ... ]
+
+> @@ -292,6 +340,24 @@ static struct clk_regmap t7_hifi_pll =3D {
+>  	},
+>  };
+> =20
+> +static struct clk_regmap t7_pcie_prediv =3D {
+> +	.data =3D &(struct clk_regmap_div_data){
+> +		.offset =3D PCIEPLL_CTRL0,
+> +		.shift	=3D 10,
+> +		.width	=3D 5,
+> +		.table	=3D t7_pll_prediv_div_table,
+> +		.flags	=3D CLK_DIVIDER_INVALID_ZERO,
+> +	},
+> +	.hw.init =3D &(struct clk_init_data) {
+> +		.name =3D "pcie_prediv",
+> +		.ops =3D &clk_regmap_divider_ops,
+> +		.parent_data =3D &(const struct clk_parent_data) {
+> +			.fw_name =3D "in0",
+> +		},
+> +		.num_parents =3D 1,
+> +	},
+> +};
+> +
+>  /*
+>   * The T7 PCIE PLL is fined tuned to deliver a very precise
+>   * 100MHz reference clock for the PCIe Analog PHY, and thus requires
+
+[ ... ]
+
+> @@ -345,10 +406,11 @@ static struct clk_regmap t7_pcie_pll_dco =3D {
+>  	.hw.init =3D &(struct clk_init_data){
+>  		.name =3D "pcie_pll_dco",
+>  		.ops =3D &meson_clk_pcie_pll_ops,
+> -		.parent_data =3D &(const struct clk_parent_data) {
+> -			.fw_name =3D "in0",
+> +		.parent_hws =3D (const struct clk_hw *[]) {
+> +			&t7_pcie_prediv.hw
+>  		},
+>  		.num_parents =3D 1,
+> +		.flags =3D CLK_SET_RATE_PARENT,
+>  	},
+>  };
 
 [Severity: Medium]
-Should mstar,m7642-wdt use mstar,msc313e-wdt as a fallback compatible
-instead of being a standalone enum entry?
+Can t7_pcie_prediv stay stuck at a cached rate of 0 Hz after the PCIe PLL
+is enabled?
 
-Since the M7642 watchdog uses the same register block as the MSC313e,
-writing-bindings.rst expects a fallback compatible.  Keeping it as a
-standalone enum rejects device trees using the fallback pair and
-prevents older kernels from matching without a redundant driver entry.
+t7_pcie_pll_dco uses meson_clk_pcie_pll_ops, which runs meson_clk_pll_init()
+only on enable rather than at probe time.  If PCIEPLL_CTRL0 bits [14:10]
+start at their reset value of 0, CLK_DIVIDER_INVALID_ZERO makes
+t7_pcie_prediv cache a 0 Hz rate at probe.
 
-Using oneOf with const: mstar,msc313e-wdt and an items list of
-mstar,m7642-wdt followed by mstar,msc313e-wdt would allow the fallback
-pair while staying compatible with existing device trees.
+When meson_clk_pcie_pll_enable() later writes t7_pcie_pll_init_regs
+(setting PCIEPLL_CTRL0 to 0x140c04c8) directly to hardware, cached rates
+are not refreshed.  Without CLK_GET_RATE_NOCACHE on t7_pcie_prediv, its
+rate stays 0 Hz and t7_pcie_pll_dco and its children recalculate to 0 Hz.
+
+In addition, CLK_SET_RATE_PARENT on t7_pcie_pll_dco has no effect because
+meson_clk_pcie_pll_ops defines no .set_rate callback and t7_pcie_pll_dco
+has neither .range nor .table.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210115236.7-1-=
-emfox@debian.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-meson_refa=
+ctor_n-v4-0-c9c808b4a7ad@amlogic.com?part=3D13
