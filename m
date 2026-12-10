@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901976;
-	b=U29HY9u6PHWhkfb2hdo33QUyf10+eebfqjXzA8sygVN25DV/M/DSPxRs250cnULpCBE3
-	 uBZFP4Ma1HL5sP6SOU+W311KKSgzRoftyb78HTSRuiUzg6l8k+tfAT87fKd4kIEnVz7Q5
-	 rHxN2nRxZomU2zYCLVG+jHI8TnVaq8f8+SGNUHvP4lZr2paeQb6DIyjSfKxH9nFunkyRJ
-	 PLSfdjxImb7nPV7y55h4gCa6NCKlhbY+ZhojPWNcmWZ2S/02L1AonK8QaIoaljnlPxKBl
-	 axlZ0dmWjEqnnr5yX+Ls98iJz3fwOZfd/FhtNtkME+iVDbjbncPLKBmlfEuc33gifCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901976;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
-	b=u5OzGYeVFEySUi+pNEFAwz3gC4ZLeABvQCH0ENxdgxsm2RtkPpAJ7V54SSkzETCIhSi4
-	 XTmm0q6zLPPtnwuDphn4GR1zZ96KOS+12GwYTkBmuwQfbn/+uF2hWzchKc//pn0UCqo7i
-	 a9+Jg2/dZjfm7+tcmgna3NekYX9812CTzm2Td4MZlyDMOQJbz3mScMHcJG10SzBwJgD0t
-	 AF8Lby+3fODOANNECLFZWQN60lBnb3tuTLNMM+OobU3xVZuWjNHrLkymx2ygs0nO3z8O1
-	 j+fbEUgIUNkYfcfSKOUlQk6FyA5TlHACNwtXnOMRRySkZb4s7rd1lLII2zytV/ZR20g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN+FiQbM;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796901979;
+	b=AdyVH+pr8pgNbAtstYl0WJhz7U0CQVLmaLVcjh9jOQ14NW5ibDKRJTmTYbtgiiNbIml8
+	 HvDUR5o8/BTfFIilu/Sfs55AH3G35AhDI7FLinHK2dR115sxjs9w53Ojzl0o/pZktr81l
+	 ZUakHTJNfjPmCLFlXEn9/ImuqZT0W23KmjocG0/agIBTgdVHDKg3TCbEgMUeZrMVXozCC
+	 pZ4Gydxqb5mGDItveaWfwox+3EuVxuyAUDQU7vmEjXsekfzEas8YI8V4O+PcKKUNqZQBE
+	 yZxSjp4Gir4dXtGwOdkZFi3e/jMy9ySdHZlmcsNiThPiZ7zSXRoKmiCO6dqkSNW3Xiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901979;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qYO4WCQ6XM6o/ubwJLkEikMZg+m3ohHlsjFPJihi8Dg=;
+	b=v11lUHq4aIvu5uWOqT8z/a5nLdVV2CJdFNL7DJcB6Z2RIpPyhj9N6cBb7x1pQ9iNLD3E
+	 ONZy7rwGnknEWvx+hlwewWnDEH4IGQcJfz39km8DWJx0U0VF0VfQNRFPLCJVKaW0TOVoP
+	 PSh0rczkWL3RpxXJh9p7y+X8sEqe8gZWGVlgnGYqfj1aTZZvz9JXG2Ms61oUKszIXYBkO
+	 FNPOOU0OdVH8rkkHVCw/4x9dhaekJf7tQPj5aFNkWd4+meqo3CKUmQd/eYDgwhGlLOFiq
+	 MZma03NYgQ9kJ7RPMQSNcqIlpGCU6qHwQPAoDBptx+SYhIWM3IbHxsATYbCimpLLV0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0gyXv5t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5F4606A327;
+	Thu, 10 Dec 2026 11:26:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0gyXv5t
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796901979;
+	b=GJH0mVRp7p8d3lXLE4RoaJKUQtJizXc0xe7Hu+8L98jyzkjxf6KA3aFOgO0Ax4RT5Y3A
+	 zoiHXDCtpX7HZo8kJ35vttt3RmY50fn83s5KQj6RSIYdNV2TjhioqZB9mfzDuqMINvTRb
+	 eH8OdGRO8ps520NgDflIQkfUUvRTfsZGQ/KW1YVHnSTEoFfye3ZGFwPkBYHrPqAQ42MAF
+	 ADO1zf+DUSNsY6DpB9QTLQok6lKnl5P/1NNLyZrvIg7Jsii2Rr8/fnUyDKeE9zSHNjx5U
+	 FpWpGDBryxjwGLWLzu7evtmW7y+8JMDXQyp6zrNjeQibMgtm7S+k9GkRENUDadmgptA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796901979;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qYO4WCQ6XM6o/ubwJLkEikMZg+m3ohHlsjFPJihi8Dg=;
+	b=W240SWhkcLgMrSfFEEwyjUcZBw9LWF7nrHwwWLlYbhn10fVM2sN8LDr3gX84RCQYyuPs
+	 6/ayF13gsEOTCm/dssSvaZ7/ZELkuQjyedGj66LSX1LvJK1ml7L4t1ccXRZec6h3pTQQ+
+	 QLoY14Wjs0iQBuUMvkAgDw8Vj3ZhPlFBrWiI66F168KkYBGzYMa4d2mn1N/gywvMNpgaV
+	 P6jOsNAbISDTvymwnkp3KeLb/zVTfgG/MG9YXfwcJx3tXJqn6BNY9r1q2VpUQB/I7Cwef
+	 NQ38xQmh/vci53tBD5IuPIJFUS6e5w4lTH9RZass0bq1SEv/ymbRp1tWI6L9EvoUNAQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CB0606A330
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4CB0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zN+FiQbM
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38190551625so3119425eec.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 03:26:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901974; x=1797506774; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
-        b=zN+FiQbMlr6QOxFrbQG6wHxv39Kaqx3ZkNJpAklS2clpeSzFFBxN3f6jrenN/+bJhf
-         zRy7NthCSpRYIsfUY0/8tCcEygEpb3b6f+0/QVJs3Beem+iGxEs2+oQzW3Y1MiowElVA
-         nDkUWRCyuw3IETA5Hqg9XlPOogBjHSQN46tkd6ThIEJup3jXk4rwZ7yZZvQIt2zlXLX/
-         etgYRzczidm9wQukGY9oIulTRdHvAIuoDbzvo1Q2bG1czMsxYKw8ShGPwI6ZwN3Hz1eB
-         m+2Wu4xTkYfmSJ0OEp5cn2Du34TrI0if2+gsJdb2kON+yPCcSYb1SMzPBjUWxMpJttJS
-         iFEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901974; x=1797506774;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4dVmgcqePnYXqHpkwSykvTH2t/Zpc5QOvOwOYLUwYgo=;
-        b=Z4+nw+l49cU4ajxivO/0WJKpk363d8iXJyf+ygY5zX4zeFA0gvWECAZt5jIIOCe9mQ
-         8xZ2Dwqzh9lfeRzSL8OXZp0ErE3BvGw7kGaCtAJ0OaTMPvghGWF52QWNWLmDgnj9fvW3
-         Wq8c+yWlLk0MSnkHhAMu6+iFDYws03pJnrcvhZ+TSfHdckFbGDBVsxdCrEtMXzHgVxmP
-         r/332inErHyi9vHSjSTp3FKdHlaDXI2OiySkQRRUJ9eFGl0pKV4xeg0QqglZw2XAVnds
-         tMERzRyvONqMbWrG9gPUk/i0KxGbYw6Y2/Xe6mzv5GOXaRkFvRxPOsv3IGtUAJwhEXmk
-         sF/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGBGIxMFm6EIDYjPfml+lpBv4+qBRM37AeZvjxEeSbBCH44bBj3tgL68SCZmRsVNMAJnsUj/yPHQr4R@vger.kernel.org
-X-Gm-Message-State: AB4q+uEl4uAhLwDT7oS9ukGAbyuOCjEPgMgn/luQWvnjbNEq/aENEYf3
-	8jRGfBIj5QixjurlIyC8BZe15di/u+ajzly5fllzIrPe1+ic5IevKa67
-X-Gm-Gg: AZFdTZemKHENh22SPLesgJ+s9K4rJQzxg4g5XSogWGvaKK2yHrTjpp0qBWOwqtUNHga
-	IDrLiAEcscPfWLy0/HaCGqt9TCbRsyRCOGMXmZhScx82F6/vxw5ewppBnIV923cc2GGkcfnlIeD
-	jfEQ/oen6tfDfE5FOx9hAeLrC0oB4MyDXMpUox2+4y1uiDrmJ32WPGoUUOt4aqUG7oLLkizSg8p
-	Mg9baHtF7/lUTfq6miKRnSq1qYDaltqURYQltc4LUKHFaZosHT3dzVtwyKnXie6AU8rHEaHK0jg
-	ydDNos2F6+pCDhO9MKl0oBLLCFuNGsinZ0Q/nJW3vcDWHkbqHf6rwQF/ogJySIN9BML2JujuKUb
-	pCu1rh6IfA8q46txtJjGPUNmJ4haULBE7cBHDlwSGHJ8gy7G1VndJymqb+0gJKJvRNEbQvhNjyy
-	q0Z9OACjZk0Adsi5H8dsuraAJFHPUy7qjESC+TEqlCCmEofUx3ewAcUpDyZsvR6VaQwJBVrEPv+
-	48PF2Od5AVg+j7cjKs8kWJoqX2rpURiSDXuDXZfxRkNUD4sBJoWNzJhVdpjqOKIq2Qav0mtiF96
-	l2aeEtebe2eTQqOFkIJUdsqo89qOIBe3t2zwSUuRxNlOQtOGJOh2Yypr7X57uhkVpq61Ih1q/Tu
-	5o3HXZwS6/HmErdqRgRG88Wtp9UO60mymoCjawdoMcwHACpdR
-X-Received: by 2002:a05:7301:618b:10b0:386:cef4:1ffc with SMTP id 5a478bee46e88-389bc56039dmr4758346eec.12.1796901973939;
-        Thu, 10 Dec 2026 03:26:13 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389be5382fcsm16600683eec.0.2026.12.10.03.26.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 03:26:13 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	devicetree@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/3] phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
-Date: Thu, 10 Dec 2026 08:25:54 -0300
-Message-ID: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id F01D11F00A1C;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901979;
+	bh=qYO4WCQ6XM6o/ubwJLkEikMZg+m3ohHlsjFPJihi8Dg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Z0gyXv5t2vH4jZvRCg8KLOgYPP8/LvWqNfCdYj/XLdVYYVxK8BG3d1iMDRhPAe4wk
+	 jFAtKnndwG7SOwBfbwVawOwnKMp2O1qPsvRQ1tOZXx4bRlEWrSFMcH4uas5U/aRl72
+	 XK2t6+kPeDEh5DAEBdmn7GYjZhu99P32LzHULXE3KGW9KMc6xZGtxZndhIxDssDqcS
+	 WQsI8hVeZzaeTtDNBva1aBRlW/hDx6C7o2vrZ4s2knBND/80xA2igPsWru/I03NKwH
+	 CAokOqx0CcxbPVPzLKa/lZGNn44o22ZhYF5Yb6jilYj8VENuGqvvhJ24WYH5AChqX1
+	 6ihFP5+eJRiCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74FE151F6D;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Date: Thu, 10 Dec 2026 19:25:37 +0800
+Subject: [PATCH RFT v4 02/14] clk: divider: Add CLK_DIVIDER_INVALID_ZERO
+ flag
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,75 +83,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Michael Turquette <mturquette@baylibre.com>
+Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=3014;
+ i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
+ bh=3gA21hVocLmDRMJs4H1ocVT9/JHpF+AYLBTyiyfS+EA=;
+ b=lIL1oJSU3lPabdS3NuoNID7tElZK4sVUfellrqO6Gs8+sN0rSQgfAeBm3eAQOUulaKtv6i2Lj
+ HfIJ6oP/82yAOuHn7mM9g17COUKZY23FRh1/A9B5NtQio8UOiFkrQ3S
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
+ auth_id=735
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-The A733 PHY0 control registers are behind CLK_BUS_OTG. Alastair
-confirmed that accesses to those registers require the gate to be
-enabled. Following Rob's review [1], patch 1 requires a third "bus"
-clock for the A733 compatible. Patch 3 enables that clock for PHY0
-from phy_init to phy_exit.
+From: Jian Hu <jian.hu@amlogic.com>
 
-In v3 the A733 compatible kept the D1 fallback. Krzysztof asked [3]
-whether the device works correctly when bound by the D1 compatible. It
-doesn't reliably: the A733 shares the D1 register layout, but I saw
-intermittent USB1 enumeration failures with the D1 reset/SIDDQ order,
-and PHY0 needs the OTG bus gate to reach its control registers. v4
-drops the fallback. Patches 2 and 3 are unchanged from v3.
+When a divider register reads zero, divider_recalc_rate() currently
+emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
+the parent rate.
 
-I tested USB1 on a Cubie A7Z using two lab kernel configurations,
-alternating six warm boots of each. The previous configuration was
-the stable lab kernel, which uses the D1 PHY setup with a local SIDDQ
-fix and local PHY tuning. It is not the v2 series as posted, so it
-isn't evidence about the unmodified D1 code. The new one used the A733
-configuration with the v3 driver changes, adapted to the lab kernel.
-The onboard AIC8800 enumerated at 480 Mbps in all 12 boots, and
-bus-otg remained disabled. No cold boots were performed.
+This behaviour assumes a zero divisor acts as a pass-through, which
+does not apply to all hardware. Some dividers, for example PLL
+pre-dividers on Amlogic SoCs, come out of reset with a zero value
+that does not produce a usable clock. Returning the parent rate
+hides this fault behind an incorrect, plausible value.
 
-These tests used a lab-only DT, not the exact upstream DTSI. It has
-an additional pmu1_clk in the USB PHY node, which isn't in the upstream
-binding, local PHY tuning, and it still lists the D1 compatible after
-the A733 one. The driver matches the A733 entry either way, but the
-A733 compatible alone, as in this series, was not booted. With the
-required "bus" clock removed from the test DT, the PHY probe failed
-with -ENOENT, as expected. The USB1 EHCI and OHCI controllers stayed
-in devices_deferred because their PHY supplier never registered.
+CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
+reporting the parent rate, so it cannot represent this hardware
+behaviour.
 
-PHY0 was not exercised on hardware. The PHY0 clock handling has
-been reviewed and compiled, but not tested on the board.
+Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
+is invalid. When this flag is set, recalc_rate() returns 0, making
+the faulty state visible to the clock framework rather than hiding it
+as a pass-through.
 
-The binding passes dt_binding_check, and the driver builds with
-W=1 without warnings. The schema rejects the A733 compatible with the
-D1 fallback and the A733 without the "bus" clock, and the D1, A64,
-A100 and A523 forms still validate. Alastair's A733 USB DTSI [4]
-already uses the A733 compatible alone with the three clocks, and the
-A7Z and A7S DTBs built from it pass dtbs_check against the USB PHY
-binding.
+Return -EINVAL when the decoded divisor is zero in
+divider_ro_determine_rate, rather than reporting a rate which
+does not exist.
 
-While reviewing the PHY0 clock lifetime, I found a pre-existing race
-between the detect work and phy_exit(). I sent a separate fix for it
-[2]. The patches apply in either order, but taking the detect work fix
-first avoids late register accesses after the OTG clock is disabled.
+Suggested-by: Jerome Brunet <jbrunet@baylibre.com>
+Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+---
+ drivers/clk/clk-divider.c    | 6 ++++++
+ include/linux/clk-provider.h | 3 +++
+ 2 files changed, 9 insertions(+)
 
-Changes in v4:
-- Drop the D1 fallback from the A733 compatible, and explain in the
-  commit message why sharing the D1 register layout doesn't make the
-  two compatible (Krzysztof).
-- Patches 2 and 3 are unchanged.
+diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+index 731eb00f7bed..cc9f5cc67d4d 100644
+--- a/drivers/clk/clk-divider.c
++++ b/drivers/clk/clk-divider.c
+@@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+ 
+ 	div = _get_div(table, val, flags, width);
+ 	if (!div) {
++		if (flags & CLK_DIVIDER_INVALID_ZERO)
++			return 0;
++
+ 		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+ 		     clk_hw_get_name(hw));
+ 		return parent_rate;
+@@ -389,6 +392,9 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
+ 
+ 	div = _get_div(table, val, flags, width);
+ 	if (!div) {
++		if (flags & CLK_DIVIDER_INVALID_ZERO)
++			return -EINVAL;
++
+ 		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+ 		     clk_hw_get_name(hw));
+ 		div = 1;
+diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
+index a355d1ee5189..ee964f0c9b0d 100644
+--- a/include/linux/clk-provider.h
++++ b/include/linux/clk-provider.h
+@@ -747,6 +747,8 @@ struct clk_div_table {
+  *	big endian.
+  * CLK_DIVIDER_EVEN_INTEGERS - clock divisor is 2, 4, 6, 8, 10, etc.
+  *	Formula is 2 * (value read from hardware + 1).
++ * CLK_DIVIDER_INVALID_ZERO - A decoded divisor of zero indicates no usable
++ *	output. recalc_rate() returns 0 instead of the parent rate.
+  */
+ struct clk_divider {
+ 	struct clk_hw	hw;
+@@ -770,6 +772,7 @@ struct clk_divider {
+ #define CLK_DIVIDER_MAX_AT_ZERO		BIT(6)
+ #define CLK_DIVIDER_BIG_ENDIAN		BIT(7)
+ #define CLK_DIVIDER_EVEN_INTEGERS	BIT(8)
++#define CLK_DIVIDER_INVALID_ZERO	BIT(9)
+ 
+ extern const struct clk_ops clk_divider_ops;
+ extern const struct clk_ops clk_divider_ro_ops;
 
-v3: https://lore.kernel.org/r/20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com
-v2: https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
-[1] https://lore.kernel.org/r/20261207203810.GA3287559-robh@kernel.org
-[2] https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com
-[3] https://lore.kernel.org/r/20261210-gleeful-cockatrice-from-sirius-cc326a@quoll
-[4] https://lore.kernel.org/r/20261130011623.3475209-6-alastair@d-silva.org
+-- 
+2.47.1
 
-Vinicius Pedrosa (3):
-  dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
-  phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
-  phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
 
- .../phy/allwinner,sun50i-a64-usb-phy.yaml     | 24 ++++++++++
- drivers/phy/allwinner/phy-sun4i-usb.c         | 46 +++++++++++++++++--
- 2 files changed, 65 insertions(+), 5 deletions(-)
-
-base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
