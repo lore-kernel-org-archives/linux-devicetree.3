@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894181;
-	b=kckfTXBqUFfNKW8hgmH2mjAX0JGHZJ1kgcKeBIIThKwmft+WhjjZpVIOM4CDbjTY6UR8
-	 Hz9wrt7pl2mJMrBU2xJO4kn3h7riazVtcTDb62XdBj2oxIJH2CgOTY/BVHt+ZevTo4Ace
-	 E5dk2EjNSv8KYsyaN2h/hrFphVeX8umZdK6nIP+pSqjOmH7qK4NNFriZBi+ffkVKIe5rc
-	 QRWxlCp6uanFVLtBl0sQ6v0lfi0V4VzEdqJE6O1spbq3CpXza3ORmNdJWUd+eFZs35PlU
-	 AkiWsvYIciZraX4NLsRF8K4DWtmDwB5qfEXBzlsEaV2HlUk3l4qXQJkC4c+9fvfTExg==
+	t=1796894313;
+	b=iuoZ7vB8+S32O0xY3QlQ7kPcYtfDuxxFf0TAkglZTYDu1Mh5i2Q5dH4wufaTkqMwRGSe
+	 IoczALB71PI2GapIcG2jJtKMC9s0YXQYA/R+oJcXkGiJZX7LPF6RFGDhd90PGUfYjjHM3
+	 b7mnHx9sk4IAcZ7AQEYeqr2rhOhiJIOBG57Hxf/CGJZvsYk0SXa92Kc3rb13wpWoX0cSW
+	 RuhPAtci0BuRKeRJxBxhPB7Dx602kD41yyJEGqfwaAJMSNIszR+iMHfx45i5/auiKWKIO
+	 3eXZcijATJJrkfMohn1nSUTlTpjwQLRBiz3hNONDbcBoNtRYd00A3vRsI9ns3VQdnWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894181;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Message-ID:To:Cc:
-	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Debian-User;
-	bh=kL10wIXpGOj5A0rYmFh0BMfhNWRb8m9D3THJ1F8Y6T8=;
-	b=5RlAJFrUa5Xb4pxTfdgb+x/UWdJd38z01Otk6VdEG4dFG163VwMvaAgl8G/1xALasuAW
-	 g5ly8swD5hREx8L2IdpsKXcbh6U8V6qpJeIUy67ihsSAu9hlr7l1/zCzmzoB7dWGi1Etp
-	 OpURxtlGA9pwwkKAeE/e+iR22Vyhwqd6LVaKAaunE/KapcAA7MBb0J4YfMT2GLQQiQTH+
-	 vtggYJXanS0s6Ld8SyGUFkKPxZMF/Mqori/DBz/3I0/vDdnoAs/xw44gAO1L+yexnvoMw
-	 hRKXKcsA+zlnfgLVwR6jTqh8ICawXR0Udn5WL+qJTvSzLQpmTfR5jtrCD0Rp7ZYp9ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894313;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=M/hh/aW3yB/M/EleapXE5YO7SvUm7tm9gFsr5OeiM38=;
+	b=J/bJSNjfXdfkYpGXXU1ZOZzjtl6Ot4tyEWZh/Wu7KPkWdquZuxKK8jKOKFJ9ZCUtlazz
+	 ZmN6csrMJg552f1K7MVI0LEdrYf6Lu5xiiTQjOTyU5QlQMiegANHqQ69/eQzfOydClgI7
+	 EdPw1k1jUxQKIdXMKXHgm+mlXZlyFVRSOClGDDI+qjxLkupmwi1pRrwTBmJEKlf0MKWka
+	 0JEMiLLfDeRbisoJR1hBcAcpN9uTRcDjFI18um/w2xpR9Yyyw+uDocCdu1p9jsLhU+QZv
+	 qXmzNTG/0fvUbX5sIh9LKT5J1+wN4U/ddgWcDYNT1zVeM1vpNcYhCmXaIT+bEH1XEFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Gs1SlSs8;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA7WSw+3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD9D606A329;
-	Thu, 10 Dec 2026 09:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD9D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376ED606A31A;
+	Thu, 10 Dec 2026 09:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Gs1SlSs8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:References:
-	In-Reply-To:Subject:Cc:To:Message-ID:Date:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=kL10wIXpGOj5A0rYmFh0BMfhNWRb8m9D3THJ1F8Y6T8=; b=Gs1SlSs8N80OWxqSGXQCGv1oJ/
-	zhGmxWkKrwDE63InhgvpD6y6Yj//ITWwxkX3zKqkPFV53lS9A4dHLTkiLRiM3z5sn5tNSrfDZ0LBd
-	9a9mELlMUozxHpAgKOXSJJoSXbEjgNKfhLwqUluYYLVPTMQfcxHx35ZGjrpWYUrtHFEVFIBGKM+VJ
-	lOcBOPyXGejSu0NwuEgTfqo0FmfTUEY4cQ68Nb5nkblp+yXXLw0iGdl+m5w2wvKeAT2tRZZASodqn
-	C74WEsBAq+++NQe7LVPkdz1xBhCLQo9ym5A9SfkFeNC13ku/6fIuikZ9L6OwuqkPe4IMsV9aViCR0
-	db8WHomw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xbaG6-000QZx-2E;
-	Thu, 10 Dec 2026 09:16:15 +0000
-From: emfox@debian.org
-Date: Thu, 10 Dec 2026 17:16:07 +0800
-Message-ID: <0ba9bac6e03da2006cec7bc55a10f510@debian.org>
-To: Daniel Palmer <daniel@thingy.jp>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
-	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] watchdog: mstar: add the M7642 watchdog
-In-Reply-To: <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com>
-References: <20261210085155.7-1-emfox@debian.org>
- <20261210085155.7-3-emfox@debian.org>
- <CAFr9PXn_ofCNYdMWqA731izLX4KmJH7i-yFSiZSxot2qRj_Jcg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA7WSw+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9641F00936;
+	Thu, 10 Dec 2026 09:18:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894312;
+	bh=M/hh/aW3yB/M/EleapXE5YO7SvUm7tm9gFsr5OeiM38=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aA7WSw+3PLwUnjL2udQkt4k1Tiz2tN9vHIFlb1e8d20FIiWtG9zphqgRxdaSwtiIi
+	 IutEf22rbWtd+xIWljGCXceJdoPBHIasSDETYn6OtqzuLaBw1SUCaAs3CNi3bFpJsU
+	 gpqDbsy/buVknWzdAwXcmXAY1CMvG+fzwaZw+g/7sSVvJA4TsYZjEMUQqEeHCPVVh7
+	 2aVkej1tJ+o4O04Y7ST9m6nxsvgplbtLA/e/f5UE284j5AHij/V7UYqJRvaVUl4nzr
+	 Muzi+JiNTvchK8BlPW0XRDzbkTZVVQMwym8jfGfA+EROEPFEIxo99ajnwiwmzsLNYb
+	 PVBUbSYFFWUtA==
+Date: Thu, 10 Dec 2026 10:18:29 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Tobias Heider <tobias.heider@canonical.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/5] dt-bindings: arm: qcom: document the HP EliteBook X
+ G2q Kalambo variant
+Message-ID: <20261210-xanthic-mackerel-of-charisma-78f47b@quoll>
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+ <20261130-hp-elitebook-split-v1-4-6b44d2dde1a8@canonical.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,22 +61,20 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-X-Debian-User: emfox
+Content-Disposition: inline
+In-Reply-To: <20261130-hp-elitebook-split-v1-4-6b44d2dde1a8@canonical.com>
 
-Hi Daniel,
+On Mon, Nov 30, 2026 at 07:19:13PM +0100, Tobias Heider wrote:
+> Add the compatible for the HP EliteBook X G2q 14 AI with a Kalambo
+> (X2P42100) SoC and LCD panel.
+> 
+> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 6 ++++++
+>  1 file changed, 6 insertions(+)
 
-You are right, and the offsets line up exactly: 0x00 loads the counter,
-0x10/0x14 are the two halves of the timeout, the block sits at +0x6000 in
-both SoCs, and xtal_div2 on msc313e comes out to the same 12 MHz this one
-counts at.  So it is the same watchdog rather than a second one.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-I should have checked that before writing a new driver.  I had compared
-against the reference code for USB and ethernet, found the registers did
-not line up there, and then stopped looking for shared blocks instead of
-comparing each one -- the watchdog never got compared against msc313e.
+Best regards,
+Krzysztof
 
-I will rewrite it as M7642 support in msc313e_wdt.c, adding the compatible
-and a binding entry, and send a v2.
-
-Thanks,
-Emfox
