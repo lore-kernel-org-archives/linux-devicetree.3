@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900970;
-	b=KqItzVK7XWD//Ua2X/87Hzyxjd9cSxusyaSeQdD1Ij2pR5ZTc3K+1sZM3edHMbbGOrQl
-	 sZ1gZ9r4SCDxX+Oz4SkpONVvm9KBlp8VrGAEXOQhutDmT46VuKsCHw7XXTau16v3Xd24C
-	 EsYpzk3hbB8nQv0oNamDGgyE0uqFcf/4GjMQ9DgEqypE0EL1PYJaSlrFCkPMWZBan9z87
-	 KppwrR0ofT2RBiQ9FeZ1V3WUrjNujuWsX2rC5SjLrH4d4P3ys+U0jR/sUwUWLzpR4nn61
-	 EoccyCCUqkvvgy5/ifxNRZQDk6plUVKRxjGOLuxZytFmJ9Zb6mtPniBfnrpbhbrU4VA==
+	t=1796901181;
+	b=xu95pIwCyV7xCuvfyQSQgKecz2hBZ70z7U3IQJ1+5/UNObFA19S+XH5wtkwJCa4TdYBQ
+	 /Z9yD8tI7rNpbLvDWiGZKaUmh6SJlRCfr+6tfVviT11zer7Tj/mgOga6QkjDpQgwoN2xy
+	 Dc2XrPVtqGAxDXpagkNXrrbBFBwXFi20vlUUWDbcsEdX8ZzR+A+Wc5SmHaVYAt+11NZyL
+	 XvDAdurMMRq9JUxSsOdegNP7xzC9JLDAzm76/QPPOhX4bcjoRSMJNL8TJoewVCczC+qmY
+	 tg9QQ/H5H9e6MRDm5fExG3zorzgWCyp702/0cQ2+xYggRttD2ilzuU/md4z5hUvH8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900970;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
-	b=JztOiWMDgXAz/v1shLxu1ay7gXidwOaEcaxG6W8qLo73MJv43zQHIXX9++9iWdq2FiF3
-	 EhwObyji8BqlnQfL8EiGHtdyZWgU/52LC+y+w9bQ1uzXyUPzPnT+o1MLsxh6436U1XZHi
-	 Pfw0lGsBWmFGtx6lQVDGYDJs+evZMoMCatUYotphx2GPFbT9JumYvSOnDvBR5z81t5Z1+
-	 MsxLddA/mO8aaHnQu7zA3MkkcDl46Yg26DNM6TuHxaEaJy9EgIqI868yC2Id2t/Pk9yAy
-	 5donsUzZKSMYBGgPYtueG0ArzbwYT0ApRl4V6bjR8ejQ5dNHR9WJ84Pcq48s3V26tBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901181;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t7Qz32Ho3wphjflBGYtrbNL+FkqLgFge7WhPhJEQN2g=;
+	b=ZhW4eEBd6yYq3II16aRK9kdURVLqXt9eRiBr9fB9GZZTxAX0CfgDxeTRUYpZ/mzAPWuW
+	 Y+lMgEkwwLPTmH36xV0EdvId+6esMX7aZqUQWWZV4OY73EUo59ARgujTYKYkU5v8YoC++
+	 2f3aggnARDXU1SlNlM59GCpC7onNV7s3cowwurcZk9GvI80ibLsHgmZdUshas2jfxUCbH
+	 VJ2Fw4POzJ46fW2Q3iaM78X1AIis9nGhkM3hdfSW3BQKBqzq9Ru+MwsU6qI2zd9RnvLkv
+	 NMvP3X2vkouee6APImO5lUHNMwHr6y2lnhUDQ8fD/jyWLMKYtPHl2gM/gA8QUv0xtnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KmSvSQdj;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBB3606A33B;
-	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C57D606A31D;
+	Thu, 10 Dec 2026 11:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C57D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E03CQ9KX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C311F0092B;
-	Thu, 10 Dec 2026 11:09:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900969;
-	bh=aT25N8E+yIKiNz6uwinCpfgplw6jY6otFFlqCJOjSr8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E03CQ9KXAI0BrEc3X85WfDwuj6Oqe74d8nrDGi1BUWzukiperYV95tX7g/95C8t2h
-	 RCxz3KTpL1iPWzPLh1x9fHcV3u3kM75e9OFf/KGn/usEtv4XEAfl5Fpsp89V6qcqa9
-	 lnsLMV+ftpOCW4vkP89zyz90qwmaL6IqzFcMNJKsJ/Vn61zKSlSTvsF/W4s5xYVYZY
-	 pTYxP45/d3AwxsXJeMgRTW2MB8pCx/+zI3DX71e4lZgMg4PPfTj1aSgAdRzG/5jCaK
-	 kV/u1TpoWPLaHFF018ujx89GGHrm51ZaDFX27UpY04xnAVoSTMM69/ZKGiDDReX9q4
-	 Jt2wW12AH2fyQ==
-Message-ID: <sashiko-outbox-260882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
- clocks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
-References: <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
- <20261210-mt2824-clk-v1-2-3b9858947189@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KmSvSQdj
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id C146E5340303;
+	Thu, 10 Dec 2026 12:12:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796901177;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=t7Qz32Ho3wphjflBGYtrbNL+FkqLgFge7WhPhJEQN2g=;
+	b=KmSvSQdj1/zsS1uDynUR5T2aNjHW73/SNXR9it7sLoexuVRdgzR8wQvoN/wDf6nckrm/Ju
+	1Dju2pwBoiIua3Hqfhtl7u/NNO0inJ6D5soZjbTPCLMxOkRSK8ULyHBID2txDozaBvhkTU
+	0SsEL5Xh7U5fP+ytL9YG3M2kl1bM4ek=
+Message-ID: <8329b9b4-aea8-4842-aa97-c714f86a6aee@ixit.cz>
+Date: Thu, 10 Dec 2026 12:12:57 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,71 +60,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:09:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 1/2] dt-bindings: net: nfc: samsung,s3fwrn5:
+ Add supply properties
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Asdlerto Korry <korryasdlerto@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
+ <20261210-m52xq-nfc-netdev-v4-1-b757b24adcca@gmail.com>
+ <20261210-active-lush-mussel-ddc2be@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261210-active-lush-mussel-ddc2be@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: clock: unregistered metanoia vendor prefix in
-  mt2824-cfg-clk
-- [Low] dt-bindings: clock: MT2824_CLK_NR_CLKS count exported in DT ABI
-  header
---
+On 10/12/2026 08:57, Krzysztof Kozlowski wrote:
+> On Thu, Dec 10, 2026 at 12:32:17AM +0200, Asdlerto Korry wrote:
+>> The S3FWRN5 has several power supply pins: AVDD, DVDD, PLLVDD, PVDD,
+>> TVDD and VBAT. On some boards, like the Samsung Galaxy M52 5G, the
+>> PVDD supply is switched by a SoC GPIO, so it has to be powered before
+>> the chip is enabled. Document all of the supplies, so that boards can
+>> describe them and the regulators can be handed to the driver instead
+>> of being kept always on.
+>>
+>> Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
+>> ---
+>>   .../bindings/net/nfc/samsung,s3fwrn5.yaml          | 25 ++++++++++++++++++++++
+>>   1 file changed, 25 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
+>> index 12baee457..280509dbd 100644
+>> --- a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
+>> +++ b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
+>> @@ -34,6 +34,30 @@ properties:
+>>       description:
+>>         Output GPIO pin used to enter firmware mode and sleep/wakeup control
+>>   
+>> +  avdd-supply:
+>> +    description:
+>> +      Power supply of the AVDD pin
+> 
+> That's marked as output, so how does it work as input power supply?
+> 
+>> +
+>> +  dvdd-supply:
+>> +    description:
+>> +      Power supply of the DVDD pin
+> 
+> Confusing, how did you actually verify that this is power supply?
+> 
+>> +
+>> +  pllvdd-supply:
+>> +    description:
+>> +      Power supply of the PLLVDD pin
+>> +
+>> +  pvdd-supply:
+>> +    description:
+>> +      Power supply of the PVDD pin
+> 
+> It's already there, why are you duplicating it?
 
-commit 457c47680030e820dc110a22285c268610b17da3
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+not his fault, I just pulled v3 shortly before the v4 was sent :)
 
-dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
+David
 
-This commit adds the Devicetree binding schema and clock index header for
-the Metanoia MT2824 CFG clock gate provider.
-
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.=
-yaml
-> new file mode 100644
-> index 0000000000000..dc6f49c75a348
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    const: metanoia,mt2824-cfg-clk
-
-[Severity: Medium]
-Does the metanoia vendor prefix exist in
-Documentation/devicetree/bindings/vendor-prefixes.yaml?
-
-There is no "^metanoia,.*" entry in vendor-prefixes.yaml, which causes
-make dt_binding_check to fail validation on this schema and checkpatch.pl
-to warn on consumers.  A prerequisite patch registering the vendor prefix
-should precede this binding.
-
-[ ... ]
-
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
-e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> new file mode 100644
-> index 0000000000000..5557373b0c0ee
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-
-[ ... ]
-
-> +#define MT2824_CLK_OTG		23
-> +#define MT2824_CLK_MSHC		24
-> +
-> +#define MT2824_CLK_NR_CLKS	25
-
-[Severity: Low]
-Should MT2824_CLK_NR_CLKS be dropped from this binding header?
-
-It is a driver-internal clock count rather than a valid clock index,
-contradicting the #clock-cells description, and exporting it as part of
-the stable DT ABI creates a conflict if new clocks are added later.  The
-driver can derive the count privately from its gate table instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-mt2824-clk=
--v1-0-3b9858947189@bootlin.com?part=3D2
+[...]
