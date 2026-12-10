@@ -1,123 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925665;
-	b=xBWIwmGPh+vSi4zSSwN7gVvQkR59fkGLtDNXUJNIrzX8GC9fhudw1D7em6XLscF+zwXj
-	 Va2kHPng0diZ82fgtt5RPc5lVatOxKExq/BKtEQ4Y7Rpv6HHjPUrFUrZve56kGTOYWL6r
-	 dSv0Y+I3LOScxDCZdJqe+tXoQ0HHS0JenMxN242NdpYeBXAbkEXqskG4T+sbUPN5l5BT3
-	 9+6FECJJbdqEhklP+vVHLe9z5lwXgfaVEwA6n5HJZIGFaVW3QJyfc4+R11i9yFkLSvnEn
-	 KDHsHnaLLmudPQMkUbA+u40fpFEo3RsiB+g6e9lZh/FlYc7OtSVE8QSe5kev52NUuEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925665;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=k5oHItR+3ZQoSlyOFpdn5PKSBNB8p7qUSYCLrGYuBH0=;
-	b=lO45F/S6kGJw09+0n7PYRMv599UR8jEmT0m8oH7ccSGryWMLz97sD4D762LHu3C/Tz2G
-	 w30bpyDTsgFbjXXvdZveHDwRFjdTILNgcr+Bv/7Xt7GDIrkqKA5XsEHTszCundK8KAKUq
-	 oANELghALDVfqhjCSy6HHZCFSK/4hdViZbV03KO7la2yD33OnKCKfV86f9CrErU45VViC
-	 vh6FqZCGcHHdGl/o7QFs1JH0pflS7hqsUqrkjnc2VlEUv21fOtmb41Oxq+5OJ7B7AU5eD
-	 8xFY7PxXFaEkqbytqI6U8xU9NNlZeAN80SmZ60kWqo0b3Cz70Zn22Bl7OgdteVR/4hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aqAmLICm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="KiPUs/Lt";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796925793;
+	b=ytlP80UiZSQEOb+uMGShyGTwM0h64jxLqkzF5Oi4+8jFwnEifD0iM0NScn7MVi0CcyJT
+	 k6kb62el14RqoWQsstV78b5N/opGxJQvJM819Ol/hdpOyTwqVyWoQILs0xIjLG9UwUz0k
+	 vpV7H7iHtcPv/TZhmRHLEkHYHz6oLNC3uDotlDip/fFmSPaGdMsoAByBbSPcogUsb501Y
+	 uK3bg9VtB2WmFiNhM74MTGTXi1wp36PROstuyZm7Fuf4mPHHwT+ZZhMmyKhd0defCyRX3
+	 YfMbHPQWK5+JY6i26BVPNY0nXLevHjpV7HfLAidNtpJTYCVovan++P1qbW6XfvMj2xw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925793;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LHWknqXT1kNr+pK6OrXIoLxlR9zhQcchwqk5Yw+M9Dg=;
+	b=ghGtg9KHpd5YwH4f9BHHtwLynXVwhN6XtPmd1a6TzKbao3KYxyW89y1IqaWcxRAudAJP
+	 qE5VwnNn692hclq8fXOyxuaaWv3/u05ABNUx30yxp3ckWNzHZWfsseM20MJpeH9nO3sEU
+	 PBayhT2ozzG9VvJM+K5U8dvfyhBIHBQQOrYWhHGrsTtktkrYyIv9rDIFElFN4anI3ME+V
+	 8qdTGQ7116mM582UzMNv2BwHJ+qfoNIEkl9Sm24svyTCoR480fMzDuNWKyCtK8VHr1t5b
+	 JyiG56kTEY5LB206OM6kmtSnL0qlYN4TUWrIl1bxVkxIblwjOcerYOKhg5pqVXLs5Dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKyY5nnW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E21606A330
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92E21606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57894606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aqAmLICm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KiPUs/Lt
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHcuMB3900732
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:01:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	k5oHItR+3ZQoSlyOFpdn5PKSBNB8p7qUSYCLrGYuBH0=; b=aqAmLICm3TeGMU+K
-	eSQ5g27DbMYHc50u56EyxiGf3nEKqyTD+WTj4Lpp+eouIfcKWU4dnRQmVqWo50SV
-	/8qWnWbV5wEQXhSHbgc5hhMe5odVx6RyDAql1SxwLoVll+I22sIMYNg2aY3OZXMs
-	Zb0qWBwctxJNktUPs7uMPKnSQ9w/ZisM6fcGhKigrOkSwSxBrr9C+N/ENjbOHU9Q
-	MzkfCxcdKV46SnkumBfKjkq6MTEpkICsNYFKVEPPmFjX0wfr/yWcZtFxvMNhZPo6
-	EtsyWGZTM0ym+HZiw+SeJ+ZPy13ZmvIfM/Zh9uYzo3PXfjjHwV4N6O1rsRRSHyqe
-	opY7qQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqqjjug5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:01:02 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e18bcbd9d7so875850b3a.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 10:01:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796925661; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bAgw05Yvm7mJ2lqpMafgH1cju2qVsnIGgHyqFoJAhvUj3ShGcGXgXYnQSF8N93ZBoq
-         SWovIPzV8N3jFQ3+oRqhqNtkdcnHZSf+gbh3aFfG66xbPZRbRZDNLv20UAmyrYr7NKg4
-         1VMJZ61dAsVSjASjsCmcwChipbYHSyYgZLNkTu1VU9qvbEyk4yf/P1O6SLqbMLJjj3kn
-         fe7wxq3T+v3k86Rq8l47t7PBOYy6WrQ9guxz3J5hUu0Rk10TMoaokj/Z3ueu4DQ1Lpoe
-         5zMfAyFkv44Wai8cGV0Nfxh/Wtp8Q7b9IDzdcL0CI+wQjDhnf5R+YOMifxC9fwo9qTBR
-         2Ptw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=k5oHItR+3ZQoSlyOFpdn5PKSBNB8p7qUSYCLrGYuBH0=;
-        fh=r6n7QfFKlJKSDV3lKOpY7yxaEv8s9xjlZnEiGI+NVK4=;
-        b=gxQDJQwbL6K03G5nyqVQix2VR+444wHraZg7Fy9yzVk6NgvirP81Jt3LaQILEbLLIE
-         tZCYIPDWab+g1mNyWFaTeCYgqTLoDJ+WEv0UiP3TlrAZEPfBdohUUqPpLyg4Vkg8otG1
-         To70oSlXVc+C3nQIfvvH8e+ugZeQnKXk6tDUpQxy9CyajmTp3ZTdQRzvh8si+6zTOPgk
-         Zw44UVSPhYg6fMEhxvVg9o3BoLL5CYthisj91cdaSrnaWjRwrfS/AqTYsuSV4bdqDeOg
-         QgHP3csOdLYGRMUiIpDWbkAMqdiAJThS2c+idwYY5DNagOhbzJd0CEOUOffj5RD41Wbl
-         ST4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796925661; x=1797530461; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k5oHItR+3ZQoSlyOFpdn5PKSBNB8p7qUSYCLrGYuBH0=;
-        b=KiPUs/LtrwJAfg6ZzGOtK5sappD3WUc1/aHO8n+sSC0Jufjyonvo9GhIYdEwNZY9oP
-         S3dFtoA4W3DtVCH9zQuD6LphqqsVxQ0M4cl0CsGvsONTUF10gsEkwlkFDImeLelOFdAt
-         itnQE/UNHfUviYR3sbP7B5Zfpo6sLPfFx96r5AtZXsEafdLRVnApFjB820SYX4m9oldh
-         gqR5bMivnYH/8HuMZrwYqGEQx2UN9Zs4TUKVuFRVkt79vXOGkbtu4xhOxSEZkym5QASH
-         YENfKuAxyVmjfjHNP93iwPYlqSASdoltIGM6xcqkk2TCYJ6U8bDRW8qCnXtxRMRzPDfC
-         /gEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925661; x=1797530461;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k5oHItR+3ZQoSlyOFpdn5PKSBNB8p7qUSYCLrGYuBH0=;
-        b=DyzlTf0ebrkxxv4zzqhufRiESq+ti1SKZyADRfw3Sz61BjplCnkEf41JEbIwgnQBcI
-         Dyhcs2t2xqvOOQubVXLFppxV6NJaVX22e3dI7ptZTgTpxDRCCGywAbRGQMEYTKCG3usH
-         ZZ3aO3LtDa5l7ST03uSrBXC5Gx7Hf+mAu8Ma9M34Z7UDuyrbSj/akt03kJJ7hLt54maF
-         SWNb3ExGAi5ZAh7G8KWcJAp7dTNIkUCPKdbKUaMFvZxa1ZFZwzm84I5EwTcHGQbouWvs
-         o61jrf3CwkSl5zFfQHlRQL56cetsoIzdBf90FWG7hLz/oiO5344MADDhrNTE/oRXjtZY
-         HQmw==
-X-Forwarded-Encrypted: i=1; AL+hErFp/NAWu/9lNrf++WxpvNSmMi4ZpRFzk+CiyrcHJmS/LqhbRoKRSFlilSnB6vpYRSnc4/d1qEWL81qi@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqZNdwOn3WBe/Po6/WFpFq1i+KwN+OmRK9l3HPem7+Y3kiiGLv
-	KoianJoh/Pd5kHC353eMbYsK2HJoIAMBt0Ko+0LoCGC4gFK7vpaUTM/wW+kHD3ccHfkD/81qlYR
-	YVT0aZIasIK3L4gw5y6URkj0Hg0Hp7rOhYlivPoOrTT6AmXkXz3/ee6geWuu/xXnxCD1mLimKss
-	1xzwnCjIw5e9N+E7KqZYufyWvHRx6n2cpmN0pbIyc=
-X-Gm-Gg: AZFdTZeVrhPocc7K/W2M3n0KqbM7toZaBSj8YxTTzPIbsnqDx3QbmtKe+OvWyQhmlbx
-	jFGNnROQBOeV2xY/U3jZix/MpHVWGdfk8OlaX8UITtDx8KePN5bCqQtu1d+/dfMEy+oGlp3JgkO
-	B10Sy5NKx1jA4FL2ec6osHPLKzzTS8rglZgt7bcV6xGfVMjvMT9nY8z3uZjQ==
-X-Received: by 2002:a17:90b:1846:b0:3ab:e588:c295 with SMTP id 98e67ed59e1d1-3b86f72732fmr6801031a91.42.1796925661084;
-        Thu, 10 Dec 2026 10:01:01 -0800 (PST)
-X-Received: by 2002:a17:90b:1846:b0:3ab:e588:c295 with SMTP id
- 98e67ed59e1d1-3b86f72732fmr6800960a91.42.1796925660107; Thu, 10 Dec 2026
- 10:01:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKyY5nnW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28AA1F0092B;
+	Thu, 10 Dec 2026 18:03:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796925793;
+	bh=LHWknqXT1kNr+pK6OrXIoLxlR9zhQcchwqk5Yw+M9Dg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NKyY5nnWyCV+5+V6kBcU60vprm0ySA0nk+JmIUjwfX70QsPNGCQ4kcDkf9SqQpj4p
+	 vnKZj4JOecq6fHkSIvtiyuT+jCcMoeQiIBjhCJVCfyDsjgsmqxjon8S/Q3bvE6kHm+
+	 9JBnAKnS46cduQ2fP8gqJqgwUZenVS4pOQAqxB3ddhhVb8VMsAQGRbtjMbiMtcJcX8
+	 ZIwu7UHq0b7Ii4Qn4AGx/W4jh7UABU0i2qO6UGw8kDHL2woQgmBXCozzfA+DuFWmNP
+	 GmBZJzytrA3GrhtmjzxkkSctkcVIPDklsftMDYwLLOiuOkkUVntLFCkZszZ7MrQ7gq
+	 UvlApdy6xfriw==
+Message-ID: <sashiko-outbox-261802@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 15/21] phy: cadence-torrent: unify link configuration
+ in the probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-15-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-15-2ccdd4be45dd@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,77 +61,287 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-seca-pm-domains-v1-0-013c28eafc5f@oss.qualcomm.com>
-In-Reply-To: <20261127-seca-pm-domains-v1-0-013c28eafc5f@oss.qualcomm.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 19:00:46 +0100
-X-Gm-Features: Aa3M54p-5BEptCOgNPzynbaRRi_ON1-6FLcOL4tgaXyujKwrmlcYiB-_L_xF-ck
-Message-ID: <CAPx+jO98RxO2y54u4R6K-uCw_830jigLKYhMgxNNdtPeqqp_pA@mail.gmail.com>
-Subject: Re: [PATCH 0/2] pmdomain: qcom: rpmhpd: add RPMh power domains for Seca
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-pm@vger.kernel.org, Tyler Baker <tyler.baker@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: J8fzdPLQaIX807bxdDoZ4JrNgqFFCPqm
-X-Proofpoint-ORIG-GUID: J8fzdPLQaIX807bxdDoZ4JrNgqFFCPqm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfXxx3cwCCT1Btu
- uZA9M/Xe26yxAXEHXfWDwetu3lhgYtEM6jt1GrXD2lnIMuJRx6w2lhUk5Y+MDP63FAHbh5PSbJn
- pypVWvtZKr6J90eJyVYYQNePV3U5xDE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX5wPXUTNcTKrR
- F4jaFuue9DoMP5tUal4WovyOhqbTlDgToIXuBKpMqRnKAUs2EmAOLU17GxB6ClL/IxkX2Bidlhu
- prOqczW5t8Uog2nrAD+GAzi/IwRDf2eImKvIyLQR5UwdxyUt+nmpKBMx1eSEI/g2wMFVNazODHo
- rou3h5e/t1mYHXBWgrN8VAoR8SSwSoXLTJVWs6SwBppQLOlRaegyQeexGrm4IRl1oS4AQ5BW+x9
- VBkgvneTHKB1S9XZbL+Qmw4TU01MeHXKdjj1klXONIbnQqLUnSbqygOq1Ej7ll7nm35yzPD4Pys
- FpNbymk7iDqjMdpudX40UMxUjZJ2SZwu1usCOncNNLbwaykbNWb6/Hf7fEIaQFzxUbm+u0YsGT/
- GmEej9K/qpleBqBQXHTo5mxixYf2QwWe4xpPmnnIHW0FCT4Y/MfsuFN+stOm1mEE/u+UYgkkKbt
- 3f4JJwEVfnJi+2vdiiQ==
-X-Authority-Analysis: v=2.4 cv=aqsnmiZV c=1 sm=1 tr=0 ts=6b1ae8de cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=XZVk_FM2k_sRIF7Rx1kA:9
- a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
+Date: Thu, 10 Dec 2026 18:03:12 +0000
 
-On Fri, Nov 27, 2026 at 12:43=E2=80=AFPM Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com> wrote:
->
-> Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
-> slightly less powerful cousin of the Nord SoC.
->
-> Document the RPMh power domains for this platform.
->
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
-> Bartosz Golaszewski (2):
->       dt-bindings: power: qcom,rpmpd: document the RPMh power domains for=
- Seca
->       pmdomain: qcom: rpmhpd: add RPMh power domains for Seca
->
->  .../devicetree/bindings/power/qcom,rpmpd.yaml      |  1 +
->  drivers/pmdomain/qcom/rpmhpd.c                     | 24 ++++++++++++++++=
-++++++
->  2 files changed, 25 insertions(+)
-> ---
-> base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-> change-id: 20261126-seca-pm-domains-ef3383cddd25
->
-> Best regards,
-> --
-> Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
->
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] phy: cadence-torrent: tp_phy_off() resets already_configured
+  shared SERDES
+- [High] phy: cadence-torrent: tp_phy_configure() runs set_rate on reset
+  lanes
+- [Medium] phy: cadence-torrent: tp_phy_off() leaves lnk_rst asserted on
+  phy_rst error
+- [Medium] phy: cadence-torrent: tp_phy_configure() polls PMA while link
+  is in reset
+- [Medium] phy: cadence-torrent: tp_dptx_set_power_state() masks skipped
+  reset lanes
+- [Low] phy: cadence-torrent: tp_phy_on() mixes guard(mutex) with goto
+  unwinding
+--
 
-Applied for next (dt patch on the immutable dt branch as well), thanks!
+commit eab06f2a3608587c40852053b82c73596feff381
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-Kind regards
-Uffe
+phy: cadence-torrent: unify link configuration in the probe
+
+This commit moves single-link PHY register configuration from phy_init()
+into probe and resume via tp_configure_links(), restricts reset handling
+to tp_phy_on() and tp_phy_off() using a mutex-protected nb_phy_on counter,
+and reworks DisplayPort bring-up so tp_dp_run() runs from phy_power_on()
+and active reconfigurations.
+
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 2c8971388688b..40ebddcce821a 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+
+[ ... ]
+
+> @@ -1069,15 +1108,25 @@ static int tp_dptx_set_power_state(const struct t=
+p_data *tp_data, u32 mlane, u32
+>  		break;
+>  	}
+> =20
+> +	/* Do not got to power state A3 if the associated lanes are in reset */
+> +	reset_msk =3D 0x0F;
+> +	if (powerstate =3D=3D POWERSTATE_A3)
+> +		reset_msk &=3D tp_reg_dptx_read(tp_data, PHY_RESET);
+> +
+>  	/* Select values of registers and mask, depending on enabled lane count=
+. */
+>  	for (u32 i =3D 0; i < num_lanes; ++i) {
+> -		value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
+> +		if (reset_msk & BIT(mlane + i))
+> +			value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
+>  		mask |=3D PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane=
+ + i);
+>  	}
+> =20
+>  	/* Set power state A<n>. */
+>  	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
+> =20
+> +	/* If not power state change was requested */
+> +	if (!value)
+> +		return 0;
+> +
+>  	/* Wait, until PHY acknowledges power state completion. */
+>  	addr =3D tp_data->base + PHY_PMA_XCVR_POWER_STATE_ACK;
+>  	ret =3D readl_poll_timeout(addr, read_val, (read_val & mask) =3D=3D val=
+ue, 0,
+
+[Severity: Medium]
+Should the mask update also be inside the if (reset_msk & BIT(mlane + i))
+block?
+
+tp_dp_set_rate() now passes link->max_lanes here.  When link->num_lanes is
+less than link->max_lanes, lanes held in reset in PHY_RESET are omitted
+from value, but mask still includes them.  readl_poll_timeout() then
+requires PHY_PMA_XCVR_POWER_STATE_ACK to read 0 on those skipped lanes,
+which would time out with -ETIMEDOUT if a reset lane reports non-zero bits.
+
+[ ... ]
+
+> @@ -1460,25 +1454,28 @@ static void tp_dp_set_voltages(const struct tp_da=
+ta *tp_data, const struct tp_li
+> =20
+>  static int tp_phy_configure(struct phy *phy, union phy_configure_opts *o=
+pts)
+>  {
+> -	struct tp_link *link =3D phy_get_drvdata(phy);
+>  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
+> +	struct tp_link *link =3D phy_get_drvdata(phy);
+> +	bool run_needed =3D false;
+>  	int ret;
+> =20
+> +	guard(mutex)(&tp_data->lock);
+> +
+>  	if (tp_data->already_configured)
+>  		return 0;
+> =20
+> +	if (link->phy_type !=3D TYPE_DP)
+> +		return -EINVAL;
+> +
+>  	ret =3D tp_dp_verify_config(link, &opts->dp);
+>  	if (ret) {
+>  		dev_err(&phy->dev, "invalid params for phy configure\n");
+>  		return ret;
+>  	}
+> =20
+> -	if (opts->dp.set_lanes) {
+> -		ret =3D tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
+> -		if (ret) {
+> -			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
+> -			return ret;
+> -		}
+> +	if (opts->dp.set_lanes && opts->dp.lanes !=3D link->num_lanes) {
+> +		tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
+> +		run_needed =3D true;
+>  	}
+> =20
+>  	/* ignore rate configuration if the reference clock frequency is unknown
+> @@ -1487,14 +1484,19 @@ static int tp_phy_configure(struct phy *phy, unio=
+n phy_configure_opts *opts)
+>  	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
+>  		ret =3D tp_dp_set_rate(tp_data, link, &opts->dp);
+>  		if (ret) {
+> -			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
+> +			dev_err(&phy->dev, "Set rate failed\n");
+>  			return ret;
+>  		}
+> +		run_needed =3D true;
+>  	}
+
+[Severity: High]
+Can tp_dp_set_rate() succeed right after tp_dp_set_lanes() resets the
+lanes and clears PHY_PMA_XCVR_PLLCLK_EN?
+
+cdns_mhdp_link_training_init() sets both set_lanes and set_rate in a
+single phy_configure() call.  When the lane count changes,
+tp_dp_set_lanes() now resets the lanes, leaves active PHY_RESET bits at 1,
+and clears PHY_PMA_XCVR_PLLCLK_EN without waiting for PHY_PMA_CMN_READY.
+
+tp_dp_set_rate() then requests POWERSTATE_A3 on those freshly reset,
+unclocked lanes and times out polling PHY_PMA_XCVR_POWER_STATE_ACK,
+breaking DisplayPort link training.  Running tp_dp_set_rate() before
+tp_dp_set_lanes() or skipping the A3 teardown after a reset avoids this.
+
+>  	if (opts->dp.set_voltages)
+>  		tp_dp_set_voltages(tp_data, link, &opts->dp);
+> =20
+> +	/* Restart the link after reconfiguration if it was already running */
+> +	if (phy->power_count && run_needed)
+> +		ret =3D tp_dp_run(tp_data, link);
+> +
+>  	return ret;
+>  }
+
+[Severity: Medium]
+Does tp_phy_configure() work when called with set_rate while
+phy->power_count is 0?
+
+After tp_dp_phy_init(), active lane bits in DPTX PHY_RESET are 1 while
+link->lnk_rst and tp_data->phy_rst are still asserted.  tp_dp_set_rate()
+still runs and polls PHY_PMA_XCVR_POWER_STATE_ACK and PHY_PMA_CMN_CTRL2
+while the PHY is in reset, timing out with -ETIMEDOUT.
+
+When phy->power_count is 0, reprogramming the PLL directly with
+tp_dp_update_pll_freq() without the live PMA handshakes avoids this.
+
+> @@ -1505,46 +1507,65 @@ static int tp_phy_on(struct phy *phy)
+>  	u16 val;
+>  	int ret;
+> =20
+> -	if (tp_data->already_configured) {
+> -		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
+> -		usleep_range(5000, 10000);
+> -		return 0;
+> -	}
+> -
+> -	if (tp_data->nb_links =3D=3D 1) {
+> -		/* Take the PHY lane group out of reset */
+> -		reset_control_deassert(link->lnk_rst);
+> +	guard(mutex)(&tp_data->lock);
+> =20
+> +	if (tp_data->nb_phy_on =3D=3D 0) {
+>  		/* Take the PHY out of reset */
+>  		ret =3D reset_control_deassert(tp_data->phy_rst);
+>  		if (ret)
+>  			return ret;
+>  	}
+> =20
+> +	/* Take the PHY lane group out of reset */
+> +	ret =3D reset_control_deassert(link->lnk_rst);
+> +	if (ret)
+> +		goto failed;
+> +
+>  	/*
+>  	 * Wait for cmn_ready assertion
+>  	 * PHY_PMA_CMN_CTRL1[0] =3D=3D 1
+>  	 */
+>  	ret =3D read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_TIM=
+EOUT, false,
+>  				&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+> -	if (ret) {
+> +	if (ret < 0) {
+>  		dev_err(tp_data->dev, "Timeout waiting for CMN ready\n");
+> -		return ret;
+> +		goto failed;
+> +	}
+> +
+> +	if (tp_data->already_configured) {
+> +		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
+> +		usleep_range(5000, 10000);
+> +		goto started;
+>  	}
+
+[ ... ]
+
+> +started:
+> +	tp_data->nb_phy_on++;
+>  	return 0;
+> +
+> +failed:
+> +	reset_control_assert(link->lnk_rst);
+> +	if (tp_data->nb_phy_on =3D=3D 0)
+> +		reset_control_assert(tp_data->phy_rst);
+> +
+> +	return ret;
+>  }
+
+[Severity: Low]
+This isn't a bug, but tp_phy_on() introduces both guard(mutex) and
+goto-based error handling in the same function, which goes against the
+cleanup.h convention.  Using explicit mutex_lock()/mutex_unlock() or
+moving the locked body into a helper would avoid mixing the two styles.
+
+> @@ -1553,112 +1574,79 @@ static int tp_phy_off(struct phy *phy)
+>  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
+>  	int ret;
+> =20
+> -	if (tp_data->nb_links !=3D 1)
+> -		return 0;
+> +	guard(mutex)(&tp_data->lock);
+> =20
+> -	ret =3D reset_control_assert(tp_data->phy_rst);
+> +	ret =3D reset_control_assert(link->lnk_rst);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return reset_control_assert(link->lnk_rst);
+> +	if (tp_data->nb_phy_on =3D=3D 1) {
+> +		ret =3D reset_control_assert(tp_data->phy_rst);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: High]
+Won't asserting link->lnk_rst and tp_data->phy_rst when
+tp_data->already_configured is true break pre-configured SERDES links?
+
+nb_phy_on only counts links powered on by Linux, so powering off the last
+Linux link on a shared TI K3 SERDES asserts phy_rst (driving phy_reset_n
+low across all lanes) and tears down active remote-core links.  tp_phy_on()
+likewise deasserts both resets before checking already_configured.
+
+Even without a remote core, tp_phy_off() leaves already_configured set, so
+a later tp_phy_on() jumps to started and skips tp_dp_run() and
+PHY_PCS_ISO_LINK_CTRL polling after the reset.
+
+> +
+> +	tp_data->nb_phy_on--;
+> +	return 0;
+>  }
+
+[Severity: Medium]
+If reset_control_assert(tp_data->phy_rst) fails when nb_phy_on is 1, does
+tp_phy_off() leave link->lnk_rst asserted while software still treats the
+link as powered on?
+
+Returning the error skips both decrementing nb_phy_on and decrementing
+phy->power_count in phy_power_off(), without rolling back the earlier
+reset_control_assert(link->lnk_rst).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cadenc=
+e-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D15
