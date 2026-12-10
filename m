@@ -1,52 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884967;
-	b=duSoGk9CxzFKv6yiOryBXHS2uFqHFNlo6r/rO3iv93gO9l2ldUhqkvkUFB1CUr3sYd25
-	 iYWKHc4tzVDgg6I3dcNeEhQtGJ2U6i7TjkBBSHeBiaGZQm5t0dH1O5WDqsZAzHuMxLfdC
-	 h+ZVXPPRyS6l0AyACCWO9PoMAotboRNxdh9AYZnEWEe5Dh56bEQG37mMOc/u9ob+fPY4H
-	 ih6t0BNtAoRhkp6awDWIY9EOgVnTl80HyBBVgKwcNbRauK3i4PmiKduSLirwUbfBESI8g
-	 jQAAfa5KXAuebCxWdiXCSiEDlto+7O1RZ22c1uCLWuoTY4QgfmuMR0wF9NqAunBBfug==
+	t=1796885027;
+	b=Xp+1ToQUhvTvj9OLvaCZDug3RMMLEZrFXfEEV38qZfGVDZBRxeVV6r2CypEhOmdOO6B7
+	 /bLDdGfyLa375dj/1zJsb6boPnaLIM9VIEJB2KDRq3QLepy5zFmzf/R6+/fMb3XNTHWxL
+	 RwzjvCFaK6o5LOb0naJs01V0gro72t6kh1YPrMD4FbY9fDsIuFZVzAGFwCTuVQmPPXZik
+	 adXL069oPUhAU7aaHJXJWPujILCP+yfz8aAqdkoNln8cR874eZtxaFiykxnoWkXH5vvDL
+	 dpE2vAqzDmIQpX5omGVyfLUFw72uATzgBSall9tdzKrR77RvH28E4AXx2ggk246VeCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884967;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=9OYkokFZ+f90by67Yzxw53wgjpftF91B85oET25vIGI=;
-	b=dULgPTp5en3Js70WCCxWEsjsp64AFsGfYtAUyVOZvYzoaHT52DXBywSzNBP65NNbv13S
-	 1CvHxiJ/7TXh4L+N41kRkw9r1FZgcCnYnkb6jVrF21UXlb+JC78sARn0eBwIFPnsoMWJO
-	 TvYgCh8XPgxjHDNM2xcbgeWd8V2zRbY9EFhwCcxibEjpKtC0y1gVnokR/W37TfgekujUH
-	 b0zsqmTwlxg5Gt3NaVEtr5ZU+9GHMtDwJ81JAdLqnE/N0wUTntkF0svR4pudeoE5igv6v
-	 R7hYYWHxbEVBEGLKZC1GR/8lJ1mQf4v5zkiITKkXPYYnp0MN7JRBJOjXN3BRXnE0sJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885027;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+	b=txfRKSZnkYHDVwPwG3zqNFpts8zQBedSKmS7iPbBX3r6UXQjN5gekZE4hUwDP9FYNh0T
+	 /jZpl65SSE5YBwJJ0RbzlSDBE/xrPf1QQKotcB7c1IC4tKvH1p2HprIMG8YD7+WObMUG6
+	 LykuxtoWuaAuBtKhOg8lH+z7ZV4UsX4HwsfeHR8vAMe1BioOA973nRk5N85MeJ2HGsJQo
+	 rXWuo4QotW1K5PPzOD0CJ8YN5CbWoID217OC4mDOLHC8x99OBZy6cSBeAsfvhukdnbr0l
+	 4i44eQ+3xtSRg80p8MP5ixJSjoyM1m+esAPNR7/Ot2+8aaV5ByE7ii60LOqfPlahg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i2C3MclN;
-	arc=none smtp.remote-ip=95.215.58.168
-Received: from mta1.migadu.com (out-168.mta1.migadu.com [95.215.58.168])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyC1+j7E;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B10C606A680
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B10C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AE4606A323
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AE4606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i2C3MclN
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0rzOk8tAUojZijOiyrJEOBuP9iR2y1awOL+IzZV6fPQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796884964; v=1; x=1797489764;
- b=i2C3MclNdQw4/lg6TDLk54r72pKHnCVsDHX8imlUEij8eqkwP6dNcz0BQv1RfH7YHS/EY7BU
- xQl/nATY9NvN3pa9/XGrPfbIUqAqTwI12dk9yW9JvygXGC9MT3T7MmiIv+T0zSgwHOz/HhVjhzS
- EmDmLf+m+LpleKsFxlQHJlxo=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d87f49049a0957c6;
-	Thu, 10 Dec 2026 06:42:44 +0000
-X-Mizu-Trace-ID: d87f49049a0957c6
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyC1+j7E
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso348556f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 22:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796885025; x=1797489825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+        b=zyC1+j7Ee6jz9mR7DhJ/QUoMLk9RvdyxVb7Dc+1xQIx7FJvV63DflrUCPMGghjUjiO
+         8jgXFqjk3/yykSaOeiwZaeE45hz+YSnqNfPndtLR3vw6gbICjumZ/aurQ2OYAvrVQegf
+         VHJ7Hr6oLvDanaN/sDftYADE6QjHk2mwMjuuoNpDNou/kLeEBk6GTiVPt0sfwDJTymw0
+         A71t05LpB+XMYLoATejLRuWbe9Ei4YVGsw84vvvt92NU2sxExXTnNQT0SYaa14gkbwkb
+         9XEoqK9MdodNVvnz+kLfyBpHT/TwHw0e3h6OYtB7mRaiPn7BGc1Y6NT0G4m0xjKGjgxi
+         YRhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796885025; x=1797489825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HgxSEq7OANVSz8LSDcX6Edont7u0K/GoigW4YwvFvG0=;
+        b=haef8o+pti4/WA98TsDU7VWX+U74bWZov6OhcNhAm+LezooxqOzCePf5Lz6NSf81te
+         uiDiO9y3HKdUWvo9ebfpe/Tb2vqe/P5rVpDdXn+GBNji2K0u24/BbvKwO6XbvmszvDFm
+         WN0gCCaOnUPk41z5DkwheP0PNLG2L+4NO6RtkYfJFLc/8J//C6upV2PbJIIvswTxwz/U
+         G8vwcU4WmxdgIi0uE3hx9AEOLUsjSoTjlY+IbUZc714Kq7st9cgfh+6hTNxJ3lbojTcV
+         N92vJ0n1FRxaK3wn/fcjO5ANTK0TqQdiDeaxljxctSSbO1drVqOWVHCWqQmn5kN2b9zB
+         voIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLYHHx6QoKLEdkpHlZuQHsdz10rIgHn6pDora0YFLCpzg9WpqLXrk4We6feIhn9tARKbf+KcoUwNLd@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvcUmMiKP69R3BMN2cBVTHmOxExi6lm3IdWa6NN0ZFnEdueCnF
+	bChByIKNAFa56spFJc6H2cir9bObSxqzykUnnF0zkiU2FsiLWekLt7Kf
+X-Gm-Gg: AZFdTZehWpqeHw49BQ63EgnsF+Ltzmd6wlLtLcBIJtx8sSV7rCTS6NGNrO5ATzWE9Kg
+	sHFVteTu4+YDVMQrb/ZBr1Uxp0WIsqwU8Vv/APYWqOU+qliuOz8GBRaJLGEPRYBr6cq5HgRJ1pc
+	+iuxEON1Y1G727AYMYSOD+yErp/G5vSYLEQOhm6vte3z7L+A3zh6VJ68LD2enGSD5S7c2KUGMFm
+	Hc+0qsTVTZ/CeRmIUyI/76ZFn42CaN7T9t92gDS1rS2GKDiusTD9NBf8lzQ+sFaGIG7HVCIQ2bL
+	fG8kbJXCuTcSAbbuwvPIJVPffDUEEpuVqnqWTvK1RMwOXiy1IibgfB2ITIgNeRJOujTawuvH267
+	5IWfWvmqQmKFPTjRM2k24J9efaa5XvsrU4nm+R7ZTevlILZ2rzDuyxqh4qKDjoG281uv0e9jLKB
+	8CTfDGZBqViY+fI250va1C5w3IF/SwGzb56zAVX5I9+5qOb85AKO80PmhPosmf5wsa+ekLOk08Y
+	AqHRU7pEZeT3iE/tY5t0uDnsIn4RpEdTlMJhzi8vo+TIn4LXwAamlz+LZ1B0LzFdFB8r7dgcoS5
+	ZU1vTe6V+Z8FWjjJcYSWsKvSN3zicRhZRMmdLinWdHOZsx0nIxhFcP3QqABXzE4x23IUZpUzW8l
+	TPA==
+X-Received: by 2002:adf:e00f:0:20b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4e1ba55c18bmr1899092f8f.21.1796885025111;
+        Wed, 09 Dec 2026 22:43:45 -0800 (PST)
+Received: from localhost.localdomain ([2a00:23c4:a702:d301:437b:4096:be3d:538])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e22346a2e3sm1851701f8f.13.2026.12.09.22.43.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 22:43:44 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+To: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Biju Das <biju.das.au@gmail.com>
+Subject: [PATCH net-next] dt-bindings: net: renesas,rzv2h-gbeth: Document RZ/T2N SoC
+Date: Thu, 10 Dec 2026 06:43:26 +0000
+Message-ID: <20261210064339.8476-1-biju.das.au@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,109 +107,44 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 14:42:40 +0800
-Message-Id: <DNGUK31VJ63H.BB3OES7UADXS@linux.dev>
-To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
-Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH 1/3] pinctrl: k230: Select GPIO mode when a line is
- requested
-From: "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.21.0-146-gb5c16ebe1835
-References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
- <20261209-zehuang-k230-b4-gpio-v1-1-f9689c56d2f2@linux.dev>
- <sashiko-outbox-257327@kernel.org>
-In-Reply-To: <sashiko-outbox-257327@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 9, 2026 at 3:27 AM CST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] pinctrl: k230: strict pinmux lacks function_is_gpio for DT GPIO
->   states
-> - [Low] pinctrl: k230: k230_gpio_request_enable() leaves stale pin
->   drv_data
-> --
->
-> commit f4c70db0cee31c5271277bdb5fd892f251b76654
-> Author: Ze Huang <huang.ze@linux.dev>
->
-> pinctrl: k230: Select GPIO mode when a line is requested
->
-> This commit implements gpio_request_enable() for the K230 pin controller
-> to select GPIO mux 0 and enable input/output buffers when gpiolib
-> requests a line, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
->
->> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k2=
-30.c
->> index 668bb3c4dfbdb..7fcbd9ca2fc82 100644
->> --- a/drivers/pinctrl/pinctrl-k230.c
->> +++ b/drivers/pinctrl/pinctrl-k230.c
->
-> [ ... ]
->
->> @@ -458,11 +460,24 @@ static int k230_set_mux(struct pinctrl_dev *pctlde=
-v, unsigned int selector,
->>  	return 0;
->>  }
->> =20
->> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
->> +				   struct pinctrl_gpio_range *range,
->> +				   unsigned int pin)
->> +{
->> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
->> +
->> +	/* Mux 0 selects GPIO on the IOMUX */
->> +	return regmap_update_bits(info->regmap_base, pin * 4,
->> +				  K230_PC_SEL | K230_PC_IE | K230_PC_OE,
->> +				  K230_PC_IE | K230_PC_OE);
->> +}
->
-> [Severity: Low]
-> Should k230_gpio_request_enable() clear k230_pins[pin].drv_data on
-> success?  k230_set_mux() stores the active peripheral group in drv_data,
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-> so if a pin is later remuxed to GPIO here, k230_pinctrl_pin_dbg_show()
-> continues to report the stale peripheral group name in debugfs.
+Document the Gigabit Ethernet (GBETH) IP found on the Renesas RZ/T2N
+(R9A07G076) SoC. It is based on the Synopsys DesignWare MAC (version
+5.20) and is the same as the one found on the RZ/T2H (R9A09G077) SoC, so
+use "renesas,r9a09g077-gbeth" as a fallback compatible.
 
-Good catch. drv_data is used for dbg_show and can become stale after
-hardware mux change. Will clear .drv_data if mux is no longer gpio.
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+---
+ .../devicetree/bindings/net/renesas,rzv2h-gbeth.yaml         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
->
->>  static const struct pinmux_ops k230_pmxops =3D {
->>  	.get_functions_count	=3D k230_get_functions_count,
->>  	.get_function_name	=3D k230_get_fname,
->>  	.get_function_groups	=3D k230_get_groups,
->>  	.set_mux		=3D k230_set_mux,
->> +	.gpio_request_enable	=3D k230_gpio_request_enable,
->>  	.strict			=3D true,
->>  };
->
-> [Severity: High]
-> Does k230_pmxops also need a .function_is_gpio callback when .strict is
-> true?
->
-> Because k230_pinctrl_parse_groups() requires a pinmux property on every
-> DT subnode, GPIO pins that need pad configuration such as power-source or
-> drive-strength must bind a mux-0 pinctrl state (for example key_pins in
-> k230-canmv.dts).
->
-> When that DT state is active, pin_request() checks ops->function_is_gpio
-> on strict controllers.  With it NULL, pinctrl_gpio_request() fails with
-> -EINVAL before k230_gpio_request_enable() runs, and
-> pinmux_can_be_used_for_gpio() reports the pin as unavailable.
-
-Yes, with strict =3D true, active mux settings are treated as non-gpio
-when .function_is_gpio is absent. This will cause failure when request
-gpio with mux-0 gpio settings.
-
-Will add .function_is_gpio in next version.
-
->
-> Implementing .function_is_gpio to return true when all pins in the
-> function's groups select mux 0 would allow GPIO requests on GPIO-muxed DT
-> states while keeping strict exclusion for peripheral functions.
-
+diff --git a/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml b/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
+index 1c084aafa8f7..aea2d72e5256 100644
+--- a/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
++++ b/Documentation/devicetree/bindings/net/renesas,rzv2h-gbeth.yaml
+@@ -14,6 +14,7 @@ select:
+     compatible:
+       contains:
+         enum:
++          - renesas,r9a07g076-gbeth
+           - renesas,r9a09g047-gbeth
+           - renesas,r9a09g056-gbeth
+           - renesas,r9a09g057-gbeth
+@@ -40,7 +41,9 @@ properties:
+           - const: renesas,r9a09g077-gbeth # RZ/T2H
+           - const: snps,dwmac-5.20
+       - items:
+-          - const: renesas,r9a09g087-gbeth # RZ/N2H
++          - enum:
++              - renesas,r9a07g076-gbeth # RZ/T2N
++              - renesas,r9a09g087-gbeth # RZ/N2H
+           - const: renesas,r9a09g077-gbeth
+           - const: snps,dwmac-5.20
+ 
+-- 
+2.43.0
 
