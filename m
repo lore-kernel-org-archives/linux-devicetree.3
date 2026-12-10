@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796901439;
-	b=2dDfjLQWOG/ThFBVada7jwsA9fLeYGu6pjsNSP3ElJIPINJ689kf2okevac2Oq+qunxB
-	 8+naT4d0G4qJxRP2koqYUXT2RzHGiRQEGazkEn4p4vSbhgONEijXKhAkgUwNCSr8ywuv0
-	 27ViOIHh44JDod5d7Zk8QKk3MlY+zm9Jpf14aQp3PaIEDuXBUuQSYdMC93FYXkkLtxDwv
-	 2xE/jO/8LVaWGRk4oapMLkwkp/Il4/VhJBQw08oe886RpDtLhUUOTsDzvLgvfRzbzT8kt
-	 a0sjm2+Tw+7HLcGql2vOGpNaOq8y8bK1VHlPaEyT5+pNqGAq6KqAlxf/lMRz+uPYTvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901439;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
-	b=I1GPkqn1TNa/9CaodcxQTe+aISVKk2otqjAa15hcHmEEq3NqfvxwRgyccjpyqtyKaN0E
-	 TlKFUQ8R8ICGGiRYlO7wodcmJbCF9d+YafSF7n1B53isgqGE8erFUs6L97t4llRMlAOQh
-	 sr1FfR4Qb3SMfSGh9LDrPZ8xIkMwBAARFfBCnMBb1oYl+DlAh+UqlijITRRR0w5FoepFr
-	 4j7SU6fJUitTCrjvhfUkwor4DXu4Nqx2g4a3Mi0Vak7XC6Mex4qc3GG3Vr8lnkb50SpY2
-	 SQtoSg1nVDHCkrTEv7wjCFvEwCvMUoUSWPDbv6Mi/GYWXBTOW2eHWImS8l/WHxB94Jg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YqluGjCe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796901801;
+	b=KsgtUfSKIjrP8JZxx+XD4j5GK1gRK2jJx3Mw/3t8Mc7w3SVtIFk8TF0zBr2b/LxMxk78
+	 R8N0CqWHFkPwXBi3wh7EkOe0z6Fgt4vnrKoqYo2vClNJiyYGzNLHUEJwfrZGQliCW/XiW
+	 8skJqX1BsLFFrQyqG+fj5W9f4Zg6LKg1omdvIlaGjrmb21CYoLp1mkynD+T7lYeXGxJNT
+	 wbh7esujJiNn5o5T58as8WVUhZw45WeP9PZhFNJMvvH4FKDKgyXkg2T7ocbTMyyQ7kp9v
+	 j7Tl54M2Q4hotGDXOnVxfm76G433R02h4RQKAAeu2kG+4BwelIjWFFs8VrOMJr0nPeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901801;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
+	b=5LEiIrVONhBYvU869bfAe0sYvyTln9BS7eDht5fef6Y23/P5jB4FSfGBFtlnbeiU3Ciu
+	 8rnMXuNL2dz7i2vz5zGDQUJ6RjU900dFfafmOgFLQ//deMOXkDzqczOkLV/+iSzaCgDAz
+	 aI0FnRGBSUtUjjwKGhOVyfVOXPsVdykly9OFi5/3LD17WojORcaPHqe9M4bpoSFIiUOwh
+	 ow73HFKlDmasSt2y22w14zjL2D2cHsGgBhQKDYfcqMfU0BB8M0oLUTOry5vU0ft4GfKRY
+	 qGPMnH3GijHnWtqjKl6nMB4IK8bF9U3djrE4NydTh7g3wKEUzAdd6y8DvB203QD+NHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k711260g;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTtB75R;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A374B606A31A;
-	Thu, 10 Dec 2026 11:17:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A374B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A427606A32F
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A427606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YqluGjCe
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D38EF20065B;
-	Thu, 10 Dec 2026 12:17:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901436;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
-	b=YqluGjCeubsOPl7UrWmA0Yn7zgNT0OkVr4rK8JAuuPI+DrmvCAfDtyWKSAskhyPnmvfObK
-	eVKVkpFL4Y3Cc/b1gI3mQW5hbCQJW2qjwko1L26+hkfYWvWZ0XVc1sq6ymqOmDwRMyvFic
-	mnWRZikSgI4YmcL9lfyEH4EZVPzdSZcgzgDkqWmclsvxsfcjOpedcA0v8hvNlRAYGcZzkP
-	APb6APpOoWA/de59bwGIx8PrMFN3vPxzn8s4ZpMu8dUS2yZFnYbfaM3Ez7bfI4QYXlSU6R
-	oWveMfD3JHbUYMkPpxKNrFSePZ2YtRT9KQAxg8ENHK7TwfS7S5RKA97zli09Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901436;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
-	b=Jo2BOTaMfZIqFsLYZBaPvRoL/MN8r0zzWNAoJ8I9ClHwe8h9h9pLBOfdriAK4nseocOTJz
-	X61H1GTr4PY4nyD4TVA22dOPdbfec1pzyX59/kLO5hUaJll7z7g/Tu40Yh+UJZACdxFkM/
-	QoVpVka1mJuu8ZbJyJpXOTjyElD8+TuEdxGCfrKjsxWyKvYp8bLq7OuEq4EJ6EfnLbbU7v
-	ghI3qx8wLku3Hg9ZdYLlurupx8MfMlQWWVIr1uXDmDD2aOM16FlmVGMJRu81tkeWlF6S/2
-	xEkYRPP2MvL5mZnlKt8PNJ5+pm18qRuEwsXsL/viCN/P6CRn7EveIgxXdJmC6g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796901436; a=rsa-sha256;
-	cv=none;
-	b=c75Km1O/cd64w2N3gSUokvG/CGWk7a53focsr0/oe8RSIWXj6S/ZYR4dMemytcKR4O/jkF
-	SXMRjxr4SBm8S7M7axFrou35JxN2J6V95qOPQ/6fFDNjpr8pCh3HXR9P+T9aHc6CdVxrLm
-	ODgyhjAO9diBKCePZc9vwWMOvPok3K1FyHsyYVn8rSAj1eRemMowHGQ4fukiHmj1zm3s/g
-	Tbk0uJmt0QtIonFhhAVCG9etMuFSCW8JRANd8BWF+nGno0QkP5vb6HkpT5UNt2jdLc82kc
-	6y5nVi48he0YvfJEZUg3IDzcvnKy01sCZQdUGBTDIob38g/Y653GUQ8VafPqqw==
-Date: Thu, 10 Dec 2026 12:17:15 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
- <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
- <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k711260g;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTtB75R
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA6wpwC3135973
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:23:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=; b=k711260gmdh5GXZB
+	WnTTLxexvuTznf+KlHN2f+KPUBclU0eI8kSDoDu7HEFGn3Xdu9egcU3tDULRz4oS
+	zsEI8sRgSY73VJDiN8nQxqaZ/RD9JoVk4bfD99qYUzAM8mhMZpYLHwz0tcxr2QZQ
+	NWll1k1FYAhQMfGtbYOFA9U1nLJW2D0Gi29689k2bGIIRG9D4YQuNY8qmJRy/B0h
+	O4VDNP0VQQCYT+BeJYmkruMIZ0WdvX3vjY4iQP0503Ar5O8jkTLIqe8J8K8ZPXkL
+	ecsSsEuRBtUIhDIL2CQAPHeXvH4AMPGWBz8g3thkT20MqC7undelkGEUgtpZQhBm
+	ADXIkQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb523vvr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:23:19 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d2d54356fso5062731cf.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 03:23:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796901799; x=1797506599; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
+        b=AQTtB75RHbyQeW5pmotRDHd8hg6gASXdfA94jU3ANGvsb7TBhr5Yu8nSfP16bkwmwr
+         fGoroJGzxglxhOm6E3+XuakeOHu1z1ermRPzEbdOiQLXiGVa3fdRfxWVct02Xy4b8Bzo
+         gbxdaCfEi+LCggCe+wwbDkRMSckobBU2XfMtb48cM8ydb82cFdJ4IROQuTwsdX0nZuUG
+         K8Ec9hrqJxc7x0r0TLJzI7vVGV6UWqlh9D/iqOgtxd5S9xP12PXehGBD1G0g9dFzxi2t
+         TtX56Tl+socRzGwoMrhxb4afuYZg1DXMzRUtt8DqRevefPEh6620YWgY2PnqEkkpVZwq
+         a7yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901799; x=1797506599;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
+        b=kmK/GuwO9wmXkej5gNTrgDQlqcueyCfSqghxUQS/Bzcoe+EMchj31c46LULaYu5gOQ
+         pYQ2r769vtW4Jjim5xsQxUAHalF/VUun8o7wz4LshhPS6n+8RDAU5qf3MiB5VF+2RVKX
+         pU0NUgnL+wbTxxf0q5EcIneSQyvZHDU1ET6tJ6CC130StRG0cNgYHFVMiGlQdYdVYizq
+         aW/pJ+yB6wYTWEzBx5sgLLvWfvWP4V0D5rXUnZQwUVqGlzXkjY/2q15m7ODUdHYQazXf
+         dFCyNNY/uTUs9Kvuwpti6Q36M2lDFS8HBbcpF5r/8BH2YzvG+5+LRq5zdYp/lcTwfyDa
+         K9RQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMiH8StM6cpKOtKm2sirG4NvYaVdobzUYpkNd0cqkdY7TYdHpzzM95u6/pEbJ85pxyGyHZmsmUYM+U@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Yrm3kGZEP7KMNSD2l5Asto6oNzScYAy4eDCBtuZSYVo6wczby
+	dGoyWd9putAxsJvDFjNjf4ske/nLq8jqM9o2VnNmjmG0fiO65A4cMwmK4b7z26tNSaA6cNUXTKQ
+	03PJ445sNhWrLPmaHpH1OjNbpmMwg6D7M8DELsmiDZPqmaqWgdZmqrdvWunrNmdHQ
+X-Gm-Gg: AZFdTZf1hQRjn/SM1/E7J1ZLg9dt1Z0TKfmKzlcWniVkpFdliOuueSJBFIrosW+9px0
+	JyK6Ic/zKq99xyZ+4HRDLwjj0MScow4fDGgQ4P0RY4nhcoUou39jxQOJ9S4fQN5R5xRHcaN4ZRm
+	/aevxe9CkHk9f677pns6BRrQM733rGroxuQpXdQkvifqwdy64/qPjfTroOdeSU7di4RHClp5aOe
+	3X5IRCbx8v20OihScNUS/EN/uQL3zh/QWfCpcgLHNjlIsuX8xOlodKjWCbqQEbLkMRMUsAt8gBi
+	lKX39uFvc+NK0CL+cMEyjVVMY0GIri50eLqO/0nK7Rh6DC2AxGRl+Cjz/ethwbcKIfnbSi+H+kZ
+	hDY1YBPvW8i840YqjMHAGFd664c0mNsu36/dCWqeEySLIoiQFisCOD5iaGSjWkOBAbbU2TdI=
+X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr77062701cf.5.1796901798645;
+        Thu, 10 Dec 2026 03:23:18 -0800 (PST)
+X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr77062301cf.5.1796901798005;
+        Thu, 10 Dec 2026 03:23:18 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9984fsm172416366b.83.2026.12.10.03.23.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 03:23:17 -0800 (PST)
+Message-ID: <37e2a58b-5504-4fe9-ab69-e1844a1ef6bf@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 12:23:15 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,66 +115,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uiyqk36e3pk3oim2"
-Content-Disposition: inline
-In-Reply-To: <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] arm64: dts: qcom: Split HP EliteBook X G2q into a
+ common dtsi
+To: Tobias Heider <tobias.heider@canonical.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+ <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: sBO-Laf5zZfxZpszz4sg5IVVYzivyZVo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX9/Ia7jUI4BZk
+ Mts2pu3SjVnYGwCOM2aw41ivGvVHAs+9PiTvShlQKpeeQN5hXh6JCJ01tRaEOCZ2Gtb5OKIKcV0
+ j/CFNxeUDHKCxfkf7xceSEryqi1k69N3RFBz3AZkdukTgJ02jCrWOujOda7s9BGujKEONdqHBxz
+ nqtDh4nS9+c1idt5oF8j073LSHlT9cmARcKS8dhAuo4X2H8levfgoXN6sYexrGaDGNohYfGOHlg
+ aQoTuThGFSuyPN/qPDqopJ6/a2dC5/xtFodTAohVqUBgn+j1231K6P11Zm+plsjVPRer0Dawcwh
+ e/dejPgjgVHNOewNdVzu0gkbWtG4NwhFCam6G5AxkHSkXOOg2Mehm6hdQ3FSp7Eb2EICnYsJQTo
+ gr9E3fg/aOP2V1zkEMYUQ58mZvYFUn+qDI+DH9P+mE5foc8M+F55nYrhAvAPszCBE4RuIh3SSgh
+ 8uaw4eXDWQJqcXlbZPA==
+X-Proofpoint-ORIG-GUID: sBO-Laf5zZfxZpszz4sg5IVVYzivyZVo
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b1a8ba7 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=DfNHnWVPAAAA:8 a=EUspDBNiAAAA:8 a=UZVSjtFwbi6gqcbjNN8A:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22 a=rjTVMONInIDnV1a_A2c_:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX2HMyej3VYQco
+ 07u0olXraE6yBLL1NwrYB9bciu5OqGTEp91VOaS3XllVt69Zf4lrxUQyBUc/37zH33CRX9ix4jq
+ 7h1j9JB9WOpnGncnZlbY24pzWBW8N4M=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100045
 
+On 11/30/26 7:19 PM, Tobias Heider wrote:
+> The HP EliteBook X G2q 14 AI will also be available with the Kalambo
+> (X2P42100) SoC, which shares the same board design.  Move all
+> SoC-independent description into a new x2-hp-elitebook-x-g2q.dtsi,
+> leaving only the SoC include, model and compatible string in the board
+> file.  Label the panel node so the per-variant files can override it.
+> 
+> No functional change.
+> 
+> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> ---
 
---uiyqk36e3pk3oim2
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-On 10.12.2026 02:51:41, Zelong Dong wrote:
-> >>>>> Please define a constant for the "2"
-> >>>> sorry, this is a bit misleading, it should mean a count for glitch,
-> >>>> which is a pulse width which will be filtered.
-> >>>> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-> >>> That makes sense. How did you come up with the value 2 here?
-> >>   =C2=A0count =3D <3n * filter_clk_period>
-> >>
-> >> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, coun=
-t =3D
-> >> 2*3*12.5ns =3D 75ns.
-> >>
-> >> value 2 is a typical value.
-> > So the value depends on the filter clock rate?
-
-> yes.
-
-Then you should calculate the correct value depending on the filter
-clock rate.
-
-> > At 8mbit/s a 75ns glitch filter would be half the bit time, right?
-> > Should it on the bit rate, too?
-> yes, at 8m bit/s, the half of bit time is 62.5ns (125ns / 2), they are
-> close.
-
-I'm not an expert, when it comes to glitch filtering, but I think a
-glitch filter >=3D half of the bit time is to big.
-
-So should the filter width also depend on the (data) bit rate?
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---uiyqk36e3pk3oim2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxqKOAAKCRDMOmT6rpmt
-0h7eAQC0c+Jh5kCfaDmK/Fg5C9pkYs8OJIzr9/uerw7BXsRJhAEAz/kVA0lEYBxh
-Oa3FL/9bI1oG3HsiihNJwL3QHmNIHwE=
-=/vI7
------END PGP SIGNATURE-----
-
---uiyqk36e3pk3oim2--
+Konrad
