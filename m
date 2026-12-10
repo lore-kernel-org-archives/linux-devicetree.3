@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889641;
-	b=CjnZpbVJZhe3mHMzNCdiUmOPoS9fmQ6fHsmlOKUIGdvsBb+3GHPoIAUWYi7hYfIu0m+q
-	 VmsI8ErQCAp0vC0HxtGpsm/uwn4DHasM4bHORg+kHhbLS2JPKT5GGW59vfisG1zWGS2CU
-	 D7/21aCDIzxYWxhqH8RukmEi6HJppCpDPf5uq1fYi1n+AX+UofoYUGDXbvdbxsKb2M1vO
-	 gsdab3jADbpcOiMWtbP/cQztKTnvcy72IKDOXHo8JNsT4IfOwU2K7+EDS6Id5sB6pifa7
-	 M2KSB5rjV6JLwxSSimUBVai0vGkujHZQHu8uemEXkTsAYVz/lxLpN4xRRzQYW0QybbQ==
+	t=1796889777;
+	b=vUYLhBr88pQ2qMHaYYHL+lqNHfFfuvLHYhYUUOgw4WnC1PO0gwg3UYzwVRK9TZisaULT
+	 wA41gbBXtKxI0IxNIEUAZHP50erm9cbKRZy6gyI1Vi45DvvjLyAcg393dzcBpgyM5etBD
+	 YoiqTCH4M8B6c2gcyx2vum2KY/jrVEv7993CKu+F0Fw9lVCK9LyBK/zQTAQoygl7MmPti
+	 cr8B/Xx1GhX9yuXGGPmLnf5U6AnS0lXNxYdljdgaK30EcwCkhrBq0rGjzPtFaQjL9HUCN
+	 lJXg+kxYRjk9DqBMW48xNFQDK24DZjpJr6BEY0sN6FvmVqJsbAHZzQFrNWA+D3J0zmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889641;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YFhaQ5xHeuuYn5jmHqhED9FfUJLUAXcyyNcR7xNT3I8=;
-	b=LWegA/OJxu/PDbYAqGBtd0hBFTzdjkeoSYuE87KFLmQafVexo+v43XEaTOhpA3zLqbL1
-	 Lt3gOBK4Hq1TVR0HIayScREH97YjDztNjV19gPOnBGOJQElli6R2KOWRlVAreu+m+waVG
-	 Uk2dQl2Rzzwkd7f0FYxw9G87psGpIH7d7b93uxM4dHBKMGpvK7QqE8lY0G5D6qGH9lyCp
-	 kil8QyHvmi7YmfgF+E28g9AzC3XGsJ+vw2II8rka1OM875Gi/kdjmw88fxm7B4lYukD/w
-	 Q/4HaWs/FCayYCNFb8gRLlgX1Nhy/wU1YCGHf7A9aUGqvJmxKCq3jkxRMgjsS6b4WgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889777;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
+	b=KGRFXsnbPzHWzXa0HLDhcv36pH4LaPlMdN8QBoA42tJb91z/GfRs5yvXuL1znyskauRK
+	 6FJ0/l2X53pSeG9XlOBR2VS2V+X9fFlPsm/EnVCEkTbnD/ZRcLB0xmdGYsieYR2VHjhcE
+	 kXGo1mo+/Bdrx+KAXiDdry28qXrCplvBbBEhhm8DOTR2NqCRuhYU0M6jXDOd305Gu15tN
+	 6FTN7o69sk8eJpY8wi+4AcgAZeWF77ydIFumeAXvdcKnR9qwwPXvMSya7qGEasj8zob0T
+	 yBYB+eAYy5wFRK7BBI13sktMgFMZiWvWFnohz2sK3xywu7CQeDbUl47Okm26+FAbovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+JGWLlx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264B6606A31A;
-	Thu, 10 Dec 2026 08:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F0E606A330;
+	Thu, 10 Dec 2026 08:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F0E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+JGWLlx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687891F0092B;
-	Thu, 10 Dec 2026 08:00:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889640;
-	bh=YFhaQ5xHeuuYn5jmHqhED9FfUJLUAXcyyNcR7xNT3I8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P+JGWLlx/ViHgYGIq9DMf/PVI+/fYBaVaMIviykpL40yGjaDV8ZLIRzkxWyLfPcuC
-	 KLXfrsydDrGZH26cGMfa273DYGjCtCn5fXCo4EVAd7fUZNFB7UOThcANx4xfFmYXul
-	 V2r9WEvSAWFQCcJURvLWLiXJl8KTi1B1/tH64mgKGVgF3fovRpo6gTIt9SHWcIRXay
-	 F4Sz15phLLZ5YCIz0nxGdlCkjGKVHQQDixbUfJ7X8wHmV85r0/bdrbLKtCNk7xuSkm
-	 gV2b+Tn09Try3wxcv7DkOSqwZn+FH6mt4yURKDeDHV3t0nCgybcpjF0zXirOUwMJMf
-	 elSIMowV7JfIQ==
-Message-ID: <sashiko-outbox-260458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 13/17] PCI: rcar-gen4: Route Root Port AER to a
- virtual Root Port IRQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Koichiro Den" <den@valinux.co.jp>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261210072951.3662349-14-den@valinux.co.jp>
-References: <20261210072951.3662349-1-den@valinux.co.jp>
- <20261210072951.3662349-14-den@valinux.co.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5FF2DC08CB4;
+	Thu, 10 Dec 2026 08:03:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E82E5604ED;
+	Thu, 10 Dec 2026 08:02:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 69A5B11ED06E7;
+	Thu, 10 Dec 2026 09:02:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796889771; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
+	b=tRPuD1TgK3mjCt5jFO9U+RQDxyFwszfsHwWrpDga7Mrg/YBGWZJoKa5bmnh42rE6P+LJoo
+	g9ue/H08jtYYswngRUQ4YIhAm0CEy4Z3n73Mrp+vJaif9df7WhUKBrISCbaZdqCiTrNYy/
+	s6uN4B+MlufH3j7GZSFZFmWZM7uzMThigNtl/IpVaZfwGCNovpJZVAlRZLeyB4KEy8PXJu
+	s5OsB6uhK85xK93HaWkvbrXW7JSxri+6O+66HcyU05WbdRm5fCupjvo93eT5z2N0G4QnJZ
+	uSZc5Fozj/rWgTr8OVlqGkmpvZv1GCRgPTvJvyrVGMluhNYyx6g0jb9vVAOHMQ==
+Message-ID: <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+Date: Thu, 10 Dec 2026 09:02:37 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,121 +62,300 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:00:39 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
+ port multiplexer
+To: Andrew Lunn <andrew@lunn.ch>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
+ <kabel@kernel.org>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ Christophe Leroy <christophe.leroy@csgroup.eu>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>,
+ Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
+ Daniel Golle <daniel@makrotopia.org>,
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+ Frank Wunderlich <frank.wunderlich@linux.dev>,
+ Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
+ <axk2gdWw1w_WudUN@solitude> <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] PCI: rcar-gen4: rcar_gen4_pcie_quiesce_irqs() misses child
-  rp_irq threads
-- [Medium] PCI: rcar-gen4: APP MMIO access in rp_irq mask/unmask while
-  in reset
---
+Hi folks,
 
-commit 3a39f69e015ca96ac5c969127fd1f5e458ce4435
-Author: Koichiro Den <den@valinux.co.jp>
+On 12/10/26 00:06, Andrew Lunn wrote:
+> On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
+>> Hi Maxime, thank you! This looks very good. One question below.
+>>
+>> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
+>>
+>> ...
+>>
+>>> +	wan_mux: mii-mux {
+>>> +		compatible = "mii-mux-auto";
+>>> +		#address-cells = <1>;
+>>> +		#size-cells = <0>;
+>>> +
+>>> +		port@0 {
+>>> +			reg = <0>;
+>>> +			sfp = <&sfp>;
+>>> +			takes-precedence;
+>>> +		};
+>>
+>> SFP port takes precedence unconditionally on Omnia revisions < 32.
+>> On 32+, it takes precedence by default, but this behavior can be
+>> changed. I am thinking what would be the most practical solution here
+>> after PHY mux supports changing the port from userspace:
+>>
+>> - keep the `takes-precedence` property in the device-tree, and on boards
+>>   revision 32+:
+>>   - remove the property
+>>   - add descriptions to the GPIO pins that configure the precedence
+>>
+>> - add custom `mii-mux-turris-omnia` driver that takes care of the
+>>   revision on Turris Omnia
 
-PCI: rcar-gen4: Route Root Port AER to a virtual Root Port IRQ
+What's the GPIO behaviour on newer revisions ? Do you directly select
+the mux output ?
 
-This commit hides the Root Port MSI/MSI-X capabilities and routes Root
-Port AER notifications from the optional "aer" platform interrupt to a
-virtual Root Port INTx IRQ shared by PCIe port services.
+If so, there's a GPIO mux coming up in the next series.
 
-> diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/co=
-ntroller/dwc/pcie-rcar-gen4.c
-> index c8523664ed697..82b82e1d75310 100644
-> --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-> +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+>>
+>> What are your thought about this?
+>>
+>> Thank you again for working on this!
+> 
+> I've not looked at this series....
+> 
+> What i do know is that the Marvell switches have the ability to
+> connect some ports to either in internal PHY, or an external SERDES,
+> which could be connected to an SFP cage. The mux will select which
+> ever interface first gets link.
+> 
+> So there needs to be a reasonable degree of flexibility here to
+> describe different devices behaviour.
 
-[ ... ]
+Yes, I have such a switch (6390X with 4 combo ports) :)
 
-> @@ -769,6 +794,162 @@ static void rcar_gen4_pcie_rp_events_disarm(struct =
-rcar_gen4_pcie *rcar)
->  	cancel_work_sync(&rcar->link_down_work);
->  }
-> =20
-> +static void rcar_gen4_pcie_rp_irq_mask(struct irq_data *d)
-> +{
-> +	struct rcar_gen4_pcie *rcar =3D irq_data_get_irq_chip_data(d);
-> +
-> +	guard(raw_spinlock_irqsave)(&rcar->app_lock);
-> +	rcar->rp_irq_enabled =3D false;
-> +	rcar_gen4_pcie_app_irq_sync_locked(rcar);
-> +}
-> +
-> +static void rcar_gen4_pcie_rp_irq_unmask(struct irq_data *d)
-> +{
-> +	struct rcar_gen4_pcie *rcar =3D irq_data_get_irq_chip_data(d);
-> +
-> +	guard(raw_spinlock_irqsave)(&rcar->app_lock);
-> +	rcar->rp_irq_enabled =3D true;
-> +	rcar_gen4_pcie_app_irq_sync_locked(rcar);
-> +}
+The HW I have for testing this is :
 
-[Severity: Medium]
-Can rcar_gen4_pcie_rp_irq_mask() and rcar_gen4_pcie_rp_irq_unmask()
-access APP MMIO registers while the controller is held in reset with
-core clocks disabled?
+Turris Omnia (old one):
+-----------------------
 
-If dw_pcie_resume_noirq() fails, rcar_gen4_pcie_common_deinit() asserts
-DW_PCIE_PWR_RST and DW_PCIE_CORE_RST and disables dw->core_clks.  Any
-later port-service unbind or shutdown (pcie_portdrv_shutdown() ->
-free_irq()) then calls irq_shutdown() -> rcar_gen4_pcie_rp_irq_mask().
+      +-------
+      |      |
+      v /---SFP
+MAC - MUX
+        \--- PHY - RJ45
 
-Both callbacks unconditionally call rcar_gen4_pcie_app_irq_sync_locked(),
-which reads and writes PCIEINTSTS0EN and PCIERSTSTSEN.  Touching those
-APP registers while in reset with clocks off risks a bus hang or SError
-on R-Car Gen4 and Gen5 SoCs.
+External mux, driven by SFP presence. DT looks like this:
 
-Guarding the rcar_gen4_pcie_app_irq_sync_locked() call on
-rcar->rp_events_armed && !rcar->reinit_pending avoids APP MMIO accesses
-while keeping rcar->rp_irq_enabled in sync for re-arming.
+  wan_mux: mii-mux { 
+          compatible = "mii-mux-auto";
+          #address-cells = <1>;
+          #size-cells = <0>;
+    
+          port@0 {
+                  reg = <0>;
+                  sfp = <&sfp>;
+                  takes-precedence;
+          };
+    
+          port@1 {
+                  reg = <1>;
+                  phy-handle = <&phy1>;
+                  phy-mode = "sgmii";
+          };
+  };
 
-[ ... ]
 
-> @@ -869,6 +1057,8 @@ static void rcar_gen4_pcie_quiesce_irqs(struct rcar_=
-gen4_pcie *rcar)
-> =20
->  	/* The MSI status lives in DBI; keep the handler away during the reset.=
- */
->  	disable_irq(rcar->msi_irq);
-> +	if (rcar->aer_irq > 0)
-> +		disable_irq(rcar->aer_irq);
->  }
+Macchiatobin:
+-------------
 
-[Severity: High]
-Does rcar_gen4_pcie_quiesce_irqs() leave threaded handlers on
-rcar->rp_irq running during a Root Port reset?
+        /--- RJ45
+MAC - PHY
+        \--- SFP
 
-rcar->aer_irq uses IRQF_NO_THREAD, so disable_irq(rcar->aer_irq) only
-waits for rcar_gen4_pcie_aer_irq_handler() and does not drain IRQ
-threads on rcar->rp_irq (aer_isr() on all kernels, plus force-threaded
-primary handlers under PREEMPT_RT or threadirqs):
+Mux inside the PHY, not represented in DT. DT looks like this:
 
-CPU0 (link_down_work)             CPU1 (aer / rp_irq)
-                                  rcar_gen4_pcie_aer_irq_handler()
-                                    generic_handle_domain_irq()
-                                      aer_irq() -> IRQ_WAKE_THREAD
-rcar_gen4_pcie_reset_root_port()
-  rcar_gen4_pcie_quiesce_irqs()
-    disable_irq(rcar->aer_irq)
-  rcar_gen4_pcie_common_reinit()
-    rcar_gen4_pcie_reset()
-      assert DW_PCIE_PWR_RST
-                                  aer_isr() (IRQ thread)
-                                    is_error_source()
-                                      pci_bus_read_config_dword()
-                                        <-- DBI access during reset
+&cp0_xmdio {
+        phy0: ethernet-phy@0 {
+                compatible = "ethernet-phy-ieee802.3-c45";
+                reg = <0>; 
+                sfp = <&sfp_eth0>;
+        };
+};
 
-aer_isr() reads Root Port config space with only pci_lock held,
-bypassing the link-down check in rcar_gen4_pcie_rp_irq_dispatch().  DBI
-access after link down can hang the host on R-Car S4, and DBI access
-while DW_PCIE_PWR_RST is asserted or settling causes an SError on V4H.
+6390X-based board
+-----------------
 
-Note that calling disable_irq(rcar->rp_irq) directly here would deadlock
-when aer_isr() itself invokes pcie_do_recovery() ->
-rcar_gen4_pcie_reset_root_port(), so synchronization or DBI gating will
-need to account for that path.
+            +------------+
+            |          /-|---SFP
+            |         P4-|---RJ45
+     RXAUI  |            |
+MAC --------| Switch  P5-|---SFP
+            |          \-|---RJ45
+            |            |
+            | P6/P7: same|
+            +------------+
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210072951.3662=
-349-1-den@valinux.co.jp?part=3D13
+Basically, same idea as the MCBin, the mux is on the
+PHY/SERDES blocks of the DSA switch. I'm not quite
+sure how the DT would look like, I think we model the
+PHY in DT and use the same model as 88x3310
+
+Custom Board #1
+---------------
+
+  + --+
+  |   v /--- PHY1 - RJ45
+MAC - MUX
+        \--- PHY2 - RJ45
+
+The MUX is driven through a GPIO controlled by the Linux host
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-gpio";
+         mux-gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom Board #2
+---------------
+
+     RMII
+       /--- PHY1
+MAC ---+
+       \--- PHY2
+
+No Mux at all, we put one PHY in isolation when it's not used.
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-simple";
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom Board #3
+---------------
+
+      /--- PHY1
+MAC---+
+      \--- PHY2
+
+Same as before, but these PHY cannot isolate (it's broken), so we
+powerdown the unused PHY:
+
+
+ mii_mux: mii-mux { 
+         compatible = "mii-mux-simple";
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Same exact representation as the previous one, the logic depends on
+what the PHY support (isolate or no isolate)
+
+
+What I'd like to support but don't have the board to test:
+----------------------------------------------------------
+        
+        /--- SFP 
+MAC - MUX
+      ^ \--- PHY - RJ45
+      |
+MMIO -+
+
+This seems to be the case on bananapi R4.
+
+
+ mii_mux: mii-mux { 
+         compatible = "vendor,device";
+	 reg = <0xaddress>;
+         #address-cells = <1>;
+         #size-cells = <0>;
+   
+         port@0 {
+                 reg = <0>;
+                 phy-handle = <&phy0>;
+                 phy-mode = "sgmii";
+         };
+   
+         port@1 {
+                 reg = <1>; 
+                 phy-handle = <&phy1>;
+                 phy-mode = "sgmii";
+         };
+ };
+
+Custom driver, through MMIO or a syscon.
+
+-- 
+
+The Phy-driven mux doesnt' have a mux node in DT, as we don't
+have specific HW for the muxing, it's embedded directly in the
+PHY/Switch.
+
+I've been wondering if the mux node is actually needed when we
+have a MAC-side mux, maybe we can discuss that.
+
+The current design is to only have a mux in devicetree when we mux
+the MII interface directly (so, out the MAC, before the PHY).
+
+Maxime
