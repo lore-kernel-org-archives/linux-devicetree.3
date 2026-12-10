@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885840;
-	b=WjsMdqv3sJN81nD467Z3W9ZDQ8VHpPWvIa59/zQzZMvHZEZgYqabT3u7GkBZFvWTb+Af
-	 mjF9nKNiQUdpfJIM4Qn+spgLyZ/ohSCBV5+3TKCVBwgX0SqEjVeWQ/XcMbmxCApXpzuIH
-	 c6i2s3uYYK8XAlJ41w9gk4D93osKUPdHXyqzshTRljzGZ0cnKRF0HIOxFA0yWwjJYbPLx
-	 OAFVuVSBFPhLQngGC8GynhTK43k2QgXKLm+yCKInji0V2lc0c5mTbDgBcpZNKVvLCgZ1+
-	 iI111LmBM6EvcvYfR8HY/glS8dWUX/n2uFpOxXOYyzL7IQUWxJlTJ/0wl2rgyoaUKUg==
+	t=1796885852;
+	b=tVobf/ubzplY2rtR93nvukRoAmY/p7v44pW0drsTViSj44wl9ynTKDRGvAxUbGmjTs9Z
+	 TDIOGIgb2JkK2fD8touutjusKOkUwQeyTx76LhLB4KztsgbTkhgXTrxeU2OhhWwHVQv/S
+	 Ef+XP3NaNH7XbMvFBOM1MT3rGUzIVrkW3hJRJ7s/fw4jAzaZIDe9acy0gcMGfe1QRnjBv
+	 62ONZcQNfff6skbaaQb3UXuO/L7A1vwae83GjwqLuq6rHQ6fAey1mxolKTC0gBIMxPuFG
+	 G9Bq3wscp4itVhhobk9PTyfmDtH1Zs434vlYMNphPkYSPHB31wPGZxBmC8Q5DJwamTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=drMyQjd/3KA4whVFkvUm+upHDZQV+mWkj/xtUGJA0Dk=;
-	b=DZo9M34d40pe3fDKXF2atjI3E5x9hubbg7HUbzGfPNeZGux6ZO306AFUPiHvenhpWdqe
-	 Bb9xWV7dPsSGbpNzkuG2oIbaegFMypA8vcPp+a/ZaPG/+UyJoQoOnlWXT4vNhMppsEsvs
-	 5nnHkOsTfhEo2fhqauvJnmEsGgyptanK9ypdLOp2/pKBjT6NtFgRo0c1bBQFKzq4Bo8MK
-	 UKpgwVrPMsB/m8FodKUzKotOFrNUQ7bM44Cqx3QDZH3NYGn2apjQghm9r1dqdtiBzdak0
-	 DAgwZYgDjgRURwrwll9IHEG+s3J9QrqzRvaBoxtqF7WuaQUpx5CRwGHY1RaDYmgQhdg==
+	bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
+	b=lwH0tfGVWS5F8trsvWrvF+C9UHtdAAtHWGsZznz926egj9DfwVMHSmdOqWAZVmzwxYu2
+	 HtPMRYp89VNRu8zuOYfXJoCTpoyJ8cXa9IR7qJN8n2jKqG+wxBTb0oX0/7YGEO8UKnd6q
+	 /H9gHQ3eAJ0hMh8yy04xM0mSxfBPoxGx66e7z/cfeB5NkQDKiBMJ9ky93s7xO35QpyYuN
+	 lwoz0cF8HblO8hdpRJI1VTI7AFTyblkY8jfvz5MkbqgLTZF7yNbgvGMdcwr2Wdvlk9Fda
+	 3hFgWgNnagIAB3LJZRQjK9qoy+nUC8/zC/k4DCuP6thNajtGbyDouUCxRo2E9HCoC4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhywl1Ww;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28DE606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28DE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F394606A32D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:57:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F394606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhywl1Ww
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f07a960666so15791785ad.1
-        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 22:57:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6aQhRW3
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so973579a91.2
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 22:57:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796885839; x=1797490639; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796885851; x=1797490651; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=drMyQjd/3KA4whVFkvUm+upHDZQV+mWkj/xtUGJA0Dk=;
-        b=qhywl1WwUu0Ep2Gy9lbcvyndFme8c+0gdtQz89jSkDr6s0RgWlRSkHUTicM08acBnP
-         ZF/oW58aQIqHCC5zbR6OppbPOQS/j5EcBCaYvtTdjpQgYPg+6+mNhER7SIQeRZwotx8H
-         /bGHzdGoa/Al/HVyHHOQE/bi+4iiK4NHw2DfxygpOEyPGNQjGnx1xzlyDSRHaXD6VAef
-         oD3vp+RozAZnVDAFHvogIkUj3WaGvTpFbMlLxSgCvo9wDIXdEySiqblmuYhDl3GwVP5+
-         IuqvDVuEf6qrLh6hLrHfO2XIfyFwDBp8joxtAg3aHluJopxwF2Kw8aaMBvxrxqdRKyUd
-         QOvQ==
+        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
+        b=X6aQhRW3dd45gOvzM+CnAbJ3VB1uX7IFZyIVIhy3VTc9LyX8Z7RgJAICc771ibCye+
+         +uzN0CnEGL/OtZR2Noi8gx4dJLujNfzr+WyIjAvEFatHS12jsN4oiv4pHI2qRfX3MdvX
+         Mix3kBdQQDylDCOtqoeg2sX/rTGlbIHLhr+dSpcR6/3NoxFhe/lY0zvp6+e0JYS3+Ope
+         wEePQbXVp7EO4V3owwo2QVso28bUdW4RQ7RfxLl2/zaA1maZ1KvmJcjYx81Po6/K+qY6
+         MvD2U9q3gs0QNkoBMFr+kMYLm6icZcj374a3trJaPEpYV3JaE8/WMxge4MVyZoBbi5+a
+         FZtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796885839; x=1797490639;
+        d=1e100.net; s=20260707; t=1796885851; x=1797490651;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=drMyQjd/3KA4whVFkvUm+upHDZQV+mWkj/xtUGJA0Dk=;
-        b=xKwQrJ1U9tjCWiaGckyyyQq4ICl7jIruBXZcFhfHQD9B7l8WQCjOjGlc6WnuCBB0yf
-         TYR1Hqm6zwRROZCC2grw073E6vPq5pyD2PdqSuHXKCiwdrjsrzYKJV9+bdmVnXo0oIjr
-         nxL6XGIEJbf/cWxZJKQHq5qwTSg4uwzZDBrD3g28kFiSqSv7dkbnQO93v9cTiE9luTyq
-         9LH6T7/+2yRDZjeArbY7hnSyZ8cjzZ7zdrzpi0ASvDAWRsqA3ryf5gjnh7lD4Yfu+uL9
-         vZZk1o4aJ+y+wd0pLatX5mFuUIoNCvTn1IndYhUKHhG6BMWUmsZFILvffXwW8D4B+3Fm
-         VR3A==
-X-Forwarded-Encrypted: i=1; AL+hErEwN2jGB6c4agjRKbzkdniNzLJlf5h0wdgDcnKWFRpdNw3tRYd521QNXWINMDIPw7az5wadeS2xqDKq@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0uT14waOk8Z1wHcpJSayPg3z95vMujHnur+KJWrZ4raN/r3gs
-	QAXoT3/pjq1lcOBrNmbApAxpHS8dix+aA6JRrBSh18OLFAh55XzZdEnY
-X-Gm-Gg: AZFdTZd3grJQdIKCGTRtIBmdEaU+7+xC6WxZtjAAY685cuSTB64wECw64fgbssjIPSu
-	DpKQN5XHwu3NK9M4X7XmXZTmqrStROk+R6U9o1DvqAyeKv1tOw5i84rd1o2omo6xp/kynl4LVSs
-	9uTUZIMoX6/G7LbcEvOHWCQ69Z8fXM5W7WTfBcQ8o3gLuBlptbSMTz8Xa04IlhATl8bcJ0ajaSH
-	453bPInkp9dKX0EyRJeLa6H/IhfL+kvVqazzXBMYLm0fn796mPD+IdQALxF8WfHPTIh55ERforJ
-	k4J0/+DeCOl3adyLVLBq7yY/L71Wo8VtiBZQWUXuFy1mpa4f774wwVbhwFcWBQmo5bA+nnQBEQW
-	jW0QG2zMd0iCb/SXoZ1YBHrTQuCwxEdnpiGR5WdCtkEXrh9UEnRgto3wfXVb1p8I5NxcJ0nMh4M
-	ULJVmnKilgxbCZJl3hdMuj7mnZckU5t49lRXQrblVsT4slF3bD/RnPNr9Y424x81E71yJIPFYz1
-	P4KptWl8fdVzRF+FKRiGDLXRzE6+IgmE6XV/UkiH9WQu3RAi48hSvWzejlFB40TylFE6TKvCO8S
-	bFZXEoP5kcTjRjEXJCXgO25wecMIlHFkJYoypMZdfHn59OQg1ySof+F5WbM=
-X-Received: by 2002:a17:90b:4c87:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b86f4e69d0mr5292841a91.52.1796885839353;
-        Wed, 09 Dec 2026 22:57:19 -0800 (PST)
+        bh=z4FJPnI3JseXnnd70ElJ9kRm07HKfwLi3MgQZm3h1g8=;
+        b=ywKwarjjL/UMdUMgiOqzZinKrs/tUT0AL2Oe4RQIemr3Olwxy4GJfx2O4QzK0LHEKb
+         RXdffDetKsHLhqB1xjjQ5A5UWAW1jaRSZbul4GliQuqx1+A6KrNMlCjBZ8X1smI1uAwr
+         AbD+w6nXLe93w8eyCL5onobtmsxuJPP5j+Nb2/m0lAkhhlgk2LGGBYLI5IJmPQKxmg5d
+         0DLC2ykWeDEklU+X4zl4bnSjdBsoBb0/0Wjvgxm7g5Jaoqz4SMTgXWycMYO2VUkYRa56
+         cNUwK9Mk1iuxsunTQaPAP7ck38vqV294kBCfcpn7/4puoKz3k1oMh/afx1DhGLr1ef2m
+         753Q==
+X-Forwarded-Encrypted: i=1; AL+hErEFZsO6vC37AJpKDcf3VbKMuSzAuFpjYUKb1E/JUsFpeV82JHexGeLLk0LQuV1tDXTN19AXhiDhr/kS@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlGh5nvZX2547uSughCdR4UVpwkFWBYyV2GQvrwSgTGy0dsq8y
+	YzXh3Ms9P+xKz7fwdtBPOzpC6uSeDXyerbXwpigSjKIDjNSHtUHimWbP
+X-Gm-Gg: AZFdTZf6UAHW0HJNgJTAzHuRwuG7IkbutbRuKn91Gvc4qI5ex+zF7UlcdHBPxsFpS5v
+	vYckOeYtp2uWgVr/Puu4Ak+gseYu2TuZyEZaNGsUhlFjRJTvRwPnbLUvLnnZC87jN7CsCdf9y23
+	oD+BTz2lrXqRI/NosuOEx/XJm9CNw2TasYy2rs61tQdR1K0daqvl6OQCFB6BxTXhaAuQJzTuwiH
+	FPQu18ttpWdALGpd683KFAuht7xZuNQ4+5VfliZWYprgdQbMKowawKNVMrZ0nUNt0vR8YnkaxV9
+	Df/U99CnGikFgovbNxpfZA0yydOoU4chkD8bPpzLbnA74ioh/+SzgFmkALumE5TgOHnOzUNIqlT
+	zfTTw6rFL0B/tyA/ChywSDvGRNVUxnf1UsjVZGkoPoK8oMluNwubHBWcM4xrDDo0YR5ivXSqID+
+	3oz7Zyp/icmrHIyn2aObXmishlSZVVEvLbOjUMIfy8Vm/KGoZUKy06aIPC2rra72C1YqwdJu1c9
+	0ScBnbnM8oWonWXOuSw0TCJ+01p0Q5QnQpDilPKutZ9NgbKTkBWe37FJMpyrC38R6w78TQIpG7v
+	RHsWD6hTra269fYoXBAiklL6d7PnJfyaFfOPvavZCAai4HrzdC0y3F3dLNoqqzrf7dJqKNJjas/
+	4J8Cg
+X-Received: by 2002:a17:90b:4f:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b86f508961mr6129448a91.63.1796885850797;
+        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
 Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89fa419dasm1136213a91.1.2026.12.09.22.56.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89fa419dasm1136213a91.1.2026.12.09.22.57.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:57:18 -0800 (PST)
+        Wed, 09 Dec 2026 22:57:30 -0800 (PST)
 From: Baineng Shou <shoubaineng@gmail.com>
 To: vkoul@kernel.org,
 	robh@kernel.org,
@@ -89,9 +90,9 @@ Cc: Eugeniy.Paltsev@synopsys.com,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Baineng Shou <shoubaineng@gmail.com>
-Subject: [PATCH v4 1/2] dt-bindings: dma: snps,dw-axi-dmac: add snps,axi-dma-2.03a
-Date: Thu, 10 Dec 2026 14:55:12 +0800
-Message-Id: <20261210065513.429109-2-shoubaineng@gmail.com>
+Subject: [PATCH v4 2/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests
+Date: Thu, 10 Dec 2026 14:55:13 +0800
+Message-Id: <20261210065513.429109-3-shoubaineng@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210065513.429109-1-shoubaineng@gmail.com>
 References: <20261210065513.429109-1-shoubaineng@gmail.com>
@@ -106,26 +107,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the snps,axi-dma-2.03a compatible for the 2.03a IP, which carries
-the CHx_CFG SRC/DST_OSR_LMT fields absent from the 1.01a register map.
+Add AXI_DMA_FLAG_HAS_OSR_LMT for the snps,axi-dma-2.03a compatible and,
+when set, raise the memory-to-memory outstanding request limit from the
+reset default of one to eight - the measured optimum on the X5 DSP DMA.
+Older compatibles keep the reset value.
+
+X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
+  outstanding=1: 1175.693 MB/s
+  outstanding=8: 2960.436 MB/s (+151.8%)
 
 Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
 ---
- Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 13 +++++++++++++
+ drivers/dma/dw-axi-dmac/dw-axi-dmac.h          |  8 ++++++++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-index bfd6d67a98e6..c9af4d3e00c4 100644
---- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-+++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-@@ -41,6 +41,7 @@ properties:
-     oneOf:
-       - enum:
-           - snps,axi-dma-1.01a
-+          - snps,axi-dma-2.03a
-           - intel,kmb-axi-dma
-           - starfive,jh7110-axi-dma
-           - starfive,jh8100-axi-dma
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 940b196b69d1..37e574cb2cd3 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -52,6 +52,7 @@
+ #define AXI_DMA_FLAG_HAS_RESETS		BIT(1)
+ #define AXI_DMA_FLAG_USE_CFG2		BIT(2)
+ #define AXI_DMA_FLAG_ARG0_AS_CHAN	BIT(3)
++#define AXI_DMA_FLAG_HAS_OSR_LMT	BIT(4)
+ 
+ static inline void
+ axi_dma_iowrite32(struct axi_dma_chip *chip, u32 reg, u32 val)
+@@ -122,6 +123,12 @@ static inline void axi_chan_config_write(struct axi_dma_chan *chan,
+ 			 FIELD_PREP(CH_CFG2_H_HS_SEL_DST, config->hs_sel_dst) |
+ 			 FIELD_PREP(CH_CFG2_H_PRIORITY, config->prior);
+ 	}
++	if (chan->direction == DMA_MEM_TO_MEM) {
++		u32 osr = chan->chip->dw->hdata->axi_rw_osr_lmt;
++
++		cfg_hi |= FIELD_PREP(CH_CFG_H_SRC_OSR_LMT, osr) |
++			  FIELD_PREP(CH_CFG_H_DST_OSR_LMT, osr);
++	}
+ 	axi_chan_iowrite32(chan, CH_CFG_L, cfg_lo);
+ 	axi_chan_iowrite32(chan, CH_CFG_H, cfg_hi);
+ }
+@@ -1518,6 +1525,9 @@ static int dw_probe(struct platform_device *pdev)
+ 
+ 	chip->dw->hdata->use_cfg2 = !!(flags & AXI_DMA_FLAG_USE_CFG2);
+ 
++	if (flags & AXI_DMA_FLAG_HAS_OSR_LMT)
++		chip->dw->hdata->axi_rw_osr_lmt = DW_AXI_DMAC_MEMCPY_OSR;
++
+ 	chip->clks[0].id = "core-clk";
+ 	chip->clks[1].id = "cfgr-clk";
+ 	ret = devm_clk_bulk_get(chip->dev, ARRAY_SIZE(chip->clks), chip->clks);
+@@ -1670,6 +1680,9 @@ static const struct dev_pm_ops dw_axi_dma_pm_ops = {
+ static const struct of_device_id dw_dma_of_id_table[] = {
+ 	{
+ 		.compatible = "snps,axi-dma-1.01a"
++	}, {
++		.compatible = "snps,axi-dma-2.03a",
++		.data = (void *)AXI_DMA_FLAG_HAS_OSR_LMT,
+ 	}, {
+ 		.compatible = "intel,kmb-axi-dma",
+ 		.data = (void *)AXI_DMA_FLAG_HAS_APB_REGS,
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+index d8dd07efe60f..f23561b99af6 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
+@@ -30,6 +30,8 @@ struct dw_axi_dma_hcfg {
+ 	u32	priority[DMAC_MAX_CHANNELS];
+ 	/* maximum supported axi burst length */
+ 	u32	axi_rw_burst_len;
++	/* memcpy outstanding request limit, encoded as count minus one */
++	u32	axi_rw_osr_lmt;
+ 	/* Register map for DMAX_NUM_CHANNELS <= 8 */
+ 	bool	reg_map_8_channels;
+ 	bool	restrict_axi_burst_len;
+@@ -287,6 +289,12 @@ enum {
+ 	DWAXIDMAC_HS_SEL_SW
+ };
+ 
++/* CH_CFG SRC/DST_OSR_LMT fields: outstanding requests = field value + 1 */
++#define CH_CFG_H_SRC_OSR_LMT		GENMASK(26, 23)
++#define CH_CFG_H_DST_OSR_LMT		GENMASK(30, 27)
++/* Memcpy outstanding requests, encoded as count minus one */
++#define DW_AXI_DMAC_MEMCPY_OSR		7
++
+ #define CH_CFG_H_TT_FC			GENMASK(2, 0)
+ enum {
+ 	DWAXIDMAC_TT_FC_MEM_TO_MEM_DMAC	= 0,
 -- 
 2.34.1
 
