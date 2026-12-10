@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912422;
-	b=BDiAO+mJfXwIB49oOXZFWvWS+l4QLahLG69GP544Ox5IMmUNl51+WqIGp4lJUpO+vGAk
-	 byKSii2QCkxdHSrZAK7Esv26Imv6bYOKQGSZx0vdKaWhxZWVOeeiCQ5Xzf/P/LyK+gwnV
-	 YxQFHdweVr2UH0ejogqn3l0B8GeVqPABnKufUrY/DSIlOGdF5kpcIqhVf74H5ZHagPbcU
-	 Haee3bRozcs2wsxa0acXb/kLX5XKi9+f7q6CPzzHDCGpv+pVgYuIW3TNtUBg+L9BEgp7m
-	 KHm0+FGVdVYDaOZJkHlwCYrSQ1ob/sYvoCpKxxpndbFaS9GtwRjVLyYJmWlNkQ56siw==
+	t=1796912476;
+	b=jbW8y2kAWUpNF3W7xMexauAxegGJpmmCKpsJJ7aL+3E4WkxnpuZpaIm+CX9HCClwGoAQ
+	 Lg8msVZpMLRBme49o3FS+bza6ZlnQwoa2rPp2D4bmPxdwkRffmtBrRWNuAO5dz8e57g6Q
+	 3d9cGW9LkVB9twU7sf6gsAHO4ad7ltPBZ+bbbxVrQFu/vfAN1smu13br8l/irRyQHoxLM
+	 lD/YTtgnCLWxJLo52rUEnGS9U4MLRXztcwCO6yNgK2eloisiopRi1IQnWqFKLv4XMJEDS
+	 U/3JoUdAlPyhAwxXR8lQfsNrSpxzTpSzDKoC1gXCPXCqHe+uYGp/q0Qbq289uEwS05A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912422;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=Wuv88Ylw0s55ad/tACREJZHYLbuKDsRlU4L/bhFP46g=;
-	b=f3rkJ3IlN5GeiFk/38608vZuJywqTAOFB72w2u+SmLJ7ZTcxTDbXkgN1ugYoTsR87q2L
-	 c5fBJLiRDk1/JIzQYCnsDiSkQ6LV+fTlJOv+Qv4FZahN/e76nm9XokZQ8SRGO5iYhwABq
-	 iDkn3vLE4gnmsqxRMUcW9Yfr/w5k93C/asJCYK0Q/nfUGfA+UPTcTkeiKm2Tq9QDhNmd6
-	 FWbCd6XiG3cv0Zv4SYUM2F4eSLS8BBSV8WWGkZPokTr3wxoAER31vHk8TNZBCWqKEKYfg
-	 uUA5c3YjrWzplcXtKe9jOLtf6RnFwz6++Gyo65iujRbjdrTsSP4/gzz7AyxtdZRRd0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=ylB7xIjnFsLAWUDNNkiS4wDmm06FGlu2+txrxGo3ZBI=;
+	b=FYzfhVJ80Tv03qJ2+6pSj7NIygwnTyJ4Qf/xUr/TofUD/2L6aLfuFrToULyZRGzRuPJ1
+	 SViTAFoZyl1LITzYXPz1kU2Us6nZpEz0Y9nhq3CcxEziozomC2IZu8iDy4CMtBWTSJ/lw
+	 Uf1yE3M/+NWfYG77PjFMztsKRu4KX2kaUvJlwaX0561NriQWeODxN+P/a6GxzTO5gCT87
+	 HyuJJyJbzN5theuMznCamG2XZr2uc7gk9QSjN+CKJsMBF7/FCWPejoj7KFwZbphTOrO9N
+	 pkCi0ztGyPu6Yl7E1XvfT0yvmwQTeFn4eMbduIT1bs/4gw5+vhM2Se0gQxs31ncw4+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIuGWPr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i7G/jYMs";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDC2606A31D;
-	Thu, 10 Dec 2026 14:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2734D606A334
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2734D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBIuGWPr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEBE01F00A12;
-	Thu, 10 Dec 2026 14:20:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912422;
-	bh=Wuv88Ylw0s55ad/tACREJZHYLbuKDsRlU4L/bhFP46g=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=nBIuGWPrpZBRsJQGsuOXFaMzU7F2nD2PZlSen/sg4UpZ0oMVdc9mCio4dMfk/fTQW
-	 iqkv8IC/idjTHaY5PTAWHUm57KT3Qbqrgn0weJTixuIRklsPmPkxMjHapdIFi2IA4Z
-	 uzLSeLckmFrO62DzXXmHGqY9tzI2QMNkXNHpbbddyPbh2KMZjYer5I1RC5x3WjYD1N
-	 UI6aNYA6oRDYDJyhMC0sHMbFmWbHKlBY9+MMshHp79lViynG4Jejz9nNiTnq/XZQLn
-	 zDQuHija0b4YJrHn5GrtOzzTIGnvshdyrAp4+geWNfYQ+jnWS38yt845+YoLFL5O/v
-	 K5P/tloDXHjGQ==
-Date: Thu, 10 Dec 2026 08:20:20 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7G/jYMs
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15016195e9.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:21:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796912474; x=1797517274; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ylB7xIjnFsLAWUDNNkiS4wDmm06FGlu2+txrxGo3ZBI=;
+        b=i7G/jYMsKRdjeptGr3PwaRX0Gymgig+97tBnQE1f0K+vLzPLOPgQ1Yn4eMeGznYv6c
+         4aEhN1bIKB6oDCyz0xwNz3ucQwe81gIEc9K0czVIiprAaOcwHOmQwTYYVaWTjOxaLrlg
+         THjOKSvAkJ+9E7Sp89cy6OWcJeN1gpUAXym4cs84wNZd3h2AB7UsxvleRCSkz1beFRCn
+         R36Xc4elPH8GipuQSjiBpB6lpi+7qcJTMBSkzGErUtfrBOCV+L9HpzFMgtL6G6kkEYS+
+         USEVSX31/LSJXwnYJZaOOGQe35DbhFuZ6Wd29u4Y7CbEWbDjpsQGfFTyij0mvngRhkth
+         /hAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912474; x=1797517274;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ylB7xIjnFsLAWUDNNkiS4wDmm06FGlu2+txrxGo3ZBI=;
+        b=busMt0TBI5YnNwRwQnyyyNkrj97J7q2Iy2gcBWyR0IBEO8hK+gU16nAecod/EAWjWh
+         jozzvdUpecnwnJ2UiVivMPiupOzEUOeaSAPV+99CDATSIYvCG08bmBNvBX57fG7KaVj7
+         vIqOEFxBW9X+8vR/NAsFeKvi3Q3bRfxytUo3lh5wRlqYzdVRCivfiA8q3vDVyh+yl1Fk
+         YMCe9mzJ6FWKNs7NDfoZZjQZ4ZzEg5ZkZey6KbZ2XcOclGfvSRGG+TA+g4BBwDm7+Rmp
+         zVmepikWNRHH9+MwcOsrPNfpJR+XrLt4sMZxs90Mdh/YYBxs+Dxcng09ZmhGlYWJ2ZIN
+         0ylg==
+X-Forwarded-Encrypted: i=1; AL+hErFKPoIEbhMwk1kF2qXdas8IGxaH22OcSPqNXNuRn1okADHUfy9FjlaPHWq/pzG2gr+woYQV68SSmFrb@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7fHn3aq+A4kj9Ro00rP1pvVH3kAYx23HWdb7IF6ua+kqydo2s
+	1UWVQP+hA+ime/cbykoK290y0Iek87bwHROk8HNNaz7Snywcpc0ivh8i
+X-Gm-Gg: AZFdTZe77LiRYO6OwIe87ZubwpeJB53Spn6IImVvWaho2w064moE04TfAWkE42i8STO
+	0GYfV0sQlXHQna06fLpso7u0y0vfWSYhPMNgx+zCF492dTIpNlnFrH4gpfYJ8W/FTML2Ci6SiPH
+	MggqBn8KLRK6uCJqGW89Ob4IlLyRjvD1vAlW4mU3j5fSZ/PGBPiPT6R3R2JynGhjD44QDrWdvcK
+	dEBgY29EOqzUJgYI1beTm/6peesOyk9ae5PUAH5yBzny7uN3RK4yDAao5TV8+0nMqSvAKWJ6oQk
+	vKdXNyLuTYeoNNXXDx42f9weD1pjs4P195l70p20vTfVEgB93FpvDI4TMiGrnH8fxyjXN8GIXvn
+	E0sfYglDKT6gpr39xWQ8Bz1XPaOzaBotShuNZUYban3funp+jdXFSLG+aIcQ4BwZUSGFZT3E+X8
+	FpiENMPYOmZdUx65FeCIHkQ3wDmIdfPLorVE+/0ZEZGGCCyjLrjV5Vgrcore2QAK8lvlvocQTAz
+	SX1x4Klj7aeuYOqM0kXAhpUMcYi6D6S5vTkrtjJ95bTMqgLdmRTl6/hirMl8hF2GL3cRunnDEa9
+	dPEOkhUeoxsSRpeRp18tJSkd+I34TJ9sQnUnofs/sjsGwzdPl1vbqh3F9Xa5AGgqtWyv49pXzDL
+	L
+X-Received: by 2002:a05:600c:1f91:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bc0ed3e643mr118507315e9.34.1796912474351;
+        Thu, 10 Dec 2026 06:21:14 -0800 (PST)
+Received: from [192.168.10.105] ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:21:13 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Subject: [PATCH v5 00/10] Add initial support for Qualcomm Halliday and
+ Samsung Galaxy XR
+Date: Thu, 10 Dec 2026 14:20:40 +0000
+Message-Id: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,115 +94,149 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- linux-kernel@vger.kernel.org, Chris Diamand <chris.diamand@arm.com>, 
- David Airlie <airlied@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
- nd@arm.com, Steven Price <steven.price@arm.com>, 
- Simona Vetter <simona@ffwll.ch>, Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Akash Goel <akash.goel@arm.com>, devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Liviu Dudau <liviu.dudau@arm.com>
-To: Karunika Choo <karunika.choo@arm.com>
-In-Reply-To: <20261209161518.3540772-2-karunika.choo@arm.com>
-References: <20261209161518.3540772-1-karunika.choo@arm.com>
- <20261209161518.3540772-2-karunika.choo@arm.com>
-Message-Id: <179691238722.3053474.3872393807560705820.robh@kernel.org>
-Subject: Re: [PATCH v3 01/17] dt-bindings: gpu: panthor: Add v15
- virtualization driver schemas
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADm1GmsC/13OTW7DIBAF4KtErEvEAMbQVe4RZcHPJKZy4gYcq
+ 1HkuxcnreqyfGi+93iQjCliJu+bB0k4xRyHSwnN24b4zl5OSGMomXDGFQDTtLN9H4O90zBmigq
+ DsNw1PjBSyGfCY/x61u0Pr5xv7gP9uHT8XCS83srO+HfWxTwO6f78xATL6++e+b83AWWUawMgr
+ dNg2t3pbGO/9cOZLEUTX2FQFeYL9oZLob3yUtVYrDBvKiwKbrwWAJ65lrkayxUWrMKyYO2CUHj
+ UxrVyjed5/gblaaJFhgEAAA==
+X-Change-ID: 20261108-halliday-dts-e6ed3a2b5cd0
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
+ Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=5258;
+ i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
+ bh=oez903krqDSPaiYhkPPcMd8CqD087Liqm9mrwLLmhn8=;
+ b=NjZDnBwkjyyZsUtS5jXMHI12LZv5YQ6B0i+BnWhNgt++2Hi7sihDonkkCTXRyCGYpYT3peja9
+ BX3j51FiAiuB9RSwhx6OE7Ob6rJ0PFLRsmEqyShJ0mpUKQ9ZJkPCyKX
+X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
+ pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
+This series introduces initial Devicetree support for the Qualcomm Halliday
+(SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
+(board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
 
-On Wed, 09 Dec 2026 16:14:53 +0000, Karunika Choo wrote:
-> Mali 5th-Gen AM GPUs expose privileged register blocks outside the job
-> submission window. Add a system binding for AM_SYSTEM and for AM_ASSIGN
-> (on partition-capable GPUs). Add an arbitration binding that identifies
-> the PARTITION_CONTROL and RESOURCE_GROUP register ranges and interrupts
-> by hardware index.
-> 
-> Add a separate binding to describe GPU resource assignments.
-> 
-> - Static assignment of partition controls, slices, and access windows to
->   resource groups, as well as the AXI bus for each resource group.
-> - Initial assignment of access windows and slices to partitions.
-> 
-> The system node references resource group configurations through
-> arm,resource-assignments, and the arbitration node references partition
-> configurations through arm,partition-assignments. Each entry pairs a
-> phandle with the global resource-group or partition-control ID.
-> 
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
-> ---
-> v3:
-> - Squash the AM_SYSTEM and arbitration binding patches.
-> - Require the Zena CSS compatible followed by the generic Mali
->   compatible on system and arbitration nodes.
-> - Move resource-group and partition configurations into a separate
->   arm,mali-gen5-am-assignments binding. Each arm,resource-assignments
->   or arm,partition-assignments entry pairs a configuration phandle with
->   a global resource-group or partition-control ID, respectively.
-> - Document that a partition's slices and access windows must belong to
->   its resource group. Each nonzero partition slice mask must be
->   contiguous. A zero or omitted slice mask leaves that partition
->   inactive at boot.
-> - Document that the AM_SYSTEM and GPU nodes must describe the same DMA
->   coherency, either explicitly or through their DMA parents.
-> - Require matching reg and reg-names counts on the system node. Clarify
->   that arbitration reg-names and interrupt-names must contain the same
->   names, but may list them in different orders.
-> - Limit #address-cells and #size-cells on system and arbitration nodes
->   to one or two. Correct the GIC interrupt specifiers in the examples.
-> - Add a partitioned GPU example showing the system, arbitration and GPU
->   nodes together.
-> 
-> v2:
-> - Add an optional AM_ASSIGN register range and require it when the
->   assignments node is present.
-> - Describe resource-group assignments for AXI buses, partition controls,
->   slices and access windows. Add a four-resource-group example.
-> - Allow gpu-arbitration children under the system node and describe
->   #address-cells, #size-cells and ranges.
-> - Drop the panthor-system node-name restriction and remove gpu-supply
->   from the system schema and example.
-> - Use named register and interrupt arrays for arbitration resources,
->   with pc0 through pc3 and rg0 through rg3 on partition-capable GPUs.
-> - Add partition child nodes for initial access-window and slice masks.
->   Add a partition-capable arbitration example.
-> - Reference arm,mali-gen5-am.yaml for GPU child nodes and move the
->   MAINTAINERS update to the GPU binding patch.
-> 
->  .../gpu/arm,mali-gen5-am-arbitration.yaml     | 167 +++++++++++++
->  .../gpu/arm,mali-gen5-am-assignments.yaml     | 152 ++++++++++++
->  .../bindings/gpu/arm,mali-gen5-am-system.yaml | 229 ++++++++++++++++++
->  3 files changed, 548 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
->  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
-> 
+With this DT and the driver series, the headset boots to an initramfs
+with a shell over USB NCM.
 
-My bot found errors running 'make dt_binding_check' on your patch:
+UFS, cpufreq and the thermal zones work too. PCIe with Wi-Fi and more
+will follow.
 
-yamllint warnings/errors:
-./Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml:102:1: [warning] too many blank lines (2 > 1) (empty-lines)
+The series is based on next-20261209, where all dependencies are already
+present.
 
-dtschema/dtc warnings/errors:
+This work was made together with Claude, ChatGPT and Gemini.
+Reviewed and tested on my Galaxy XR.
 
-doc reference errors (make refcheckdocs):
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+---
+Changes in v5:
+- Rebase onto next-20261209, which has all the prerequisites
+- Drop the tsens and SCM bindings, they are applied (Daniel, Bjorn)
+- Rebase the ICE binding, it conflicted with the Glymur one in cryptodev
+- Board: move model into the two .dts and add the revision to it
+  (Konrad)
+- Board: add Konrad's Reviewed-by
+- Link to v4: https://patch.msgid.link/20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261209161518.3540772-2-karunika.choo@arm.com
+Changes in v4:
+- Split the board DTS into halliday-samsung-xrvst2.dtsi and one .dts
+  per revision, rev22 and rev25, and add their compatibles to the
+  binding, as discussed with Konrad:
+  https://lore.kernel.org/r/34fd1f24-0bc8-4b72-9544-ec4d74312232@oss.qualcomm.com
+  Drop Krzysztof's Acked-by from the binding and Konrad's Reviewed-by
+  from the board DTS, because both patches changed.
+- Drop the rpmpd and UFS bindings, they are applied (Ulf, Martin)
+- Add the Reviewed-by tags (Krzysztof, Konrad)
+- Link to v3: https://patch.msgid.link/20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+Changes in v3:
+- Drop the TCSR binding, it is applied (Lee)
+- Replace the qcom,ids.h and socinfo patches with one that adds the ID
+  to include/linux/soc/qcom/socinfo.h, on top of "soc: qcom: socinfo:
+  Drop DT bindings with IDs" (Krzysztof). Remove Konrad's Reviewed-by,
+  because it was for a different patch.
+- Rebase onto qcom/for-next, where that series applies
+- The cpufreq series is applied and is no longer listed as a prerequisite
+- Add the Reviewed-by and Acked-by tags (Krzysztof)
+- Link to v2: https://patch.msgid.link/20261116-halliday-dts-v2-0-2c92438c6c46@gmail.com
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
+Changes in v2:
+- Order the patches by subsystem, with the SoC ones last (Krzysztof)
+- Squash the "halliday" codename patch into the board binding
+  (Krzysztof)
+- Add the SoC ID patches, which were a separate series in v1
+  (Krzysztof):
+  https://patch.msgid.link/20261108-sxr2250p-socinfo-v1-0-06244862f5c6@gmail.com
+- Move the OSM L3 binding to the interconnect series (Krzysztof) and
+  the cpufreq-hw binding to the cpufreq series, so that each subsystem
+  gets its patches in one series
+- dtsi: Keep the Linaro copyright of sm8550.dtsi, which the layout
+  comes from (Krzysztof)
+- dtsi: Drop the empty chosen node (Krzysztof)
+- dtsi: Sort the thermal trips by temperature (Krzysztof)
+- dtsi: Put idle-states before domain-idle-states and
+  arm,psci-suspend-param before the latencies, like glymur.dtsi
+  (Konrad)
+- dtsi: Use 0x0 for zeroes in reg, ranges, dma-ranges and
+  redistributor-stride (Konrad)
+- dtsi: Break the reg-names, interrupt-names, clocks and clock-names
+  lists into one entry per line (Konrad)
+- Cc Ulf Hansson for the rpmpd binding
+- Link to v1: https://patch.msgid.link/20261109-halliday-dts-v1-0-289114ab8197@gmail.com
 
-pip3 install dtschema --upgrade
+---
+Stanislav Aleksandrov (10):
+      dt-bindings: interrupt-controller: qcom,pdc: Document Halliday PDC
+      dt-bindings: arm-smmu: Add Halliday SMMU
+      dt-bindings: usb: qcom,snps-dwc3: Add Halliday
+      dt-bindings: phy: qcom,usb-snps-femto-v2: Add Halliday HS PHY
+      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: Add Halliday
+      dt-bindings: crypto: qcom,inline-crypto-engine: Add Halliday
+      dt-bindings: arm: qcom: Add Samsung Galaxy XR
+      soc: qcom: socinfo: Add SXR2250P SoC ID
+      arm64: dts: qcom: Add initial Halliday dtsi
+      arm64: dts: qcom: Add Samsung Galaxy XR
 
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+ .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    7 +
+ .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
+ .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
+ .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
+ .../bindings/phy/qcom,usb-snps-femto-v2.yaml       |    1 +
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |    3 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    2 +
+ .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |   13 +
+ .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |   13 +
+ .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     |  214 +++
+ arch/arm64/boot/dts/qcom/halliday.dtsi             | 1871 ++++++++++++++++++++
+ drivers/soc/qcom/socinfo.c                         |    1 +
+ include/linux/soc/qcom/socinfo.h                   |    1 +
+ 15 files changed, 2136 insertions(+), 2 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261108-halliday-dts-e6ed3a2b5cd0
+
+Best regards,
+--  
+Stanislav Aleksandrov <lightofmysoul@gmail.com>
 
