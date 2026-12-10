@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914721;
-	b=kawedS6tIID0/+QQaBid0aVHyG1eUVNGUEG0J2hyGuaPuU+MqEi0tNiavjgjn/ZheXrN
-	 S/nsMEcUcVtml1aJIcLRCZyWaTJNSnjigxGOqHYMLtrHMK3/WRDXwwy6SaM/EKWVwmYO6
-	 ppCLevg2Rs9Y7jKUBVSC+srIRJS9h/gYsclf3qDj/l31amyDJzdqI6IuXybMes83BtfUq
-	 NTVLiwU8qVYWyDLMwCmDMzVNxQnU9ERrZvyFo+vEt/GEZ7dt14jaWGLsg5RjK+p9UKaLE
-	 OT69FvQ/hbnj576RGX+G1mPWWkBmllwq+/xVurTwi8GFN9vXfcWgNQ0t5WJD0p3Bhdg==
+	t=1796914727;
+	b=xvbdyF5KQqrKxZvS717JLnPkntt5z6uk1q0pENlupXTclObnP4w51w9NCTdwyXmbKTmd
+	 i8A61wQhJUuxdlx/74j2pmbmPMOAtQgsLQVFnS6PnOs82eZczijp5mgdiJi3WvBd/3pxh
+	 isYFCHaNLbmdCG0pl5m/aIh3myLoFLyJPdhjDrJv616CZiEWcrUvC+XBlpgLsSK1r6W9p
+	 B1SLgvnCPQFtEcRm0Ov1xzS4XimHZPhencLB6h5bMQMOIPGlyaI5cSBE003YRn5hicECn
+	 ZAK6r8AbiUfyDWUu7rQubJS5bX5tt0P+kb8kfkbXglLBIvLDjHS35ZJtnRxldvxA9BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914721;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
-	b=WHzCJPP/1/mv0fZz7xB9Tqm0a9umJuVc4gou5bDayfTANtzQtITFFLqP2jjbkTtVaklQ
-	 6T7JOXiKaZhIIhn6XueTlF5eVlF8lZGjCH17clmYUGHAqayFqnBEvO/BL7SO/GJyX1vE7
-	 DQilRaG5cj70pS/XeRsT5LXs5TLz/qJ4m0HeJnn+C0Wbz2nZlai69A7w3G5wy/D/OgqkO
-	 Gw7TJNOYgdcDWYRL+CjYkPz80rHKTGA7YfowjxIFdDGH8Fmt3ewdGYNrkaAyzETumaOXo
-	 DXvRsLuNJzteCC3HY1hv80WKGimFvws1s2zrkBIKTXPz4rQo0Ce7jpTQ7lzD0/QKojA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914727;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=IaM6TFuwdxK0LpnaoH6Xbm0Ip4cDvbpWZvQbjJpYdk0=;
+	b=wOgaDY0C3MhnNoUyaxPRDDSWY9SEdNKwuemg1raOJqz015xmBFKL8kAzzeIaXPDo5P45
+	 p0e/UnCetE1he+abpJDdD16cWV0gmOLVvVOOL7mXie0/LR5u4iqzlnHC0lUIKq+un4/HO
+	 bm2av7yi2uj+t2Jes13OJR8gzLiFPMe7pRb6JXtm9bB+U/H0AWxcNEqAUw3p7EtkSR+Me
+	 9Ocrln8Zgk9DuKIIBrBvqAilGQDLCAq8NITARLKZYP+3vYLDaN80sN7XGYYC5RCbHgeA6
+	 UFchr2Qyn0H1vny3EvHxMgFKcBmVg7tKFrAqNvVeCXxCCVNyyZzyNK2LzcYhhG0EQNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wLATJBhO;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76073606A6B9;
-	Thu, 10 Dec 2026 14:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C0B606A689
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C0B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5z5Cqby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A5A1F00A06;
-	Thu, 10 Dec 2026 14:58:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914721;
-	bh=3M8aEDKq8cBRO8HG1FYkXduXWkpMQw6Vb8anVVSWS0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k5z5Cqby1NilNELBX78Gt6jSdL9m71VJCoSblBdsFO4dkbxoIV2p3QSWcWyJRTdN4
-	 V0tH4mlfLrZN12XWJbmY+KLJrCVBDNW8J6d7tUpYcEqzsuHtjKlxIP5jm448ZTajjT
-	 gnhcGwFKR8zLttiKaO3zl9Lq39dGSjsq+gnSzq4doM2w/K8ijz/oGq78zh1haI00d/
-	 KyWdSleYiI33pm6o6LIEYGb58FNSif/o3NZ+6Jr7WWCuyBOWwHcBXs3CA00OdzdsPK
-	 yMVBdLibZTedH4xxX85nlQjJBadbvjM/XtxOt7s1E+Tf0DMcj/LD3bo4Uqu9HBhqw/
-	 s7aa6Fd5w1Ciw==
-Message-ID: <sashiko-outbox-261374@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: Allow
- post-init-providers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Simek" <michal.simek@amd.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJ?=
- =?utf-8?b?Q0UgVFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0OlVTQiBTVUJTWVNURU0=?= <linux-usb@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
-References: <cover.1796913299.git.michal.simek@amd.com>
- <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wLATJBhO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C32D8C026E3;
+	Thu, 10 Dec 2026 14:58:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3B1C7604ED;
+	Thu, 10 Dec 2026 14:58:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BCBF711ED0BE5;
+	Thu, 10 Dec 2026 15:58:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796914721; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IaM6TFuwdxK0LpnaoH6Xbm0Ip4cDvbpWZvQbjJpYdk0=;
+	b=wLATJBhOz7/gD8CY6C2FfsHfhmt7rljbuN+5W2PjFVvNJgktBF0ckLLHbhPqXoTrNRov7u
+	O22sJFoAHT9r7zQsztlqot6QD/3YlO16hhkTBGnNoikNc+/qezJyHb5hPAJTVnxcfXctYD
+	Bqs/5k+uNzHecwMk1ZE1xkZuc3eNI95HNH1opyEiNd2uTI9pp84SAsun58kFWNah1Sgm3U
+	ZEkTQbyVjWL5ANxD7dkg4XEPbLOuD/mdNdQQQKupo+7IbLvdtY5tdqgDGlVNi3MW40z9HL
+	kwZhqbjac7Unmccn4r1+R+Kjcm+9Fu7oel7nI9Xi/AQBjte4zwWqNjfFeP3Mew==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Thu, 10 Dec 2026 15:57:16 +0100
+Subject: [PATCH v3 08/21] phy: cadence-torrent: drop diag_tx_drv from DP
+ voltage coeff
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,81 +64,156 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:58:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-8-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: usb: microchip,usb5744: misuse of
-  post-init-providers for reset
-- [Low] dt-bindings: usb: microchip,usb5744: post-init-providers allowed
-  on I2C node
---
+Every valid voltage swing and pre-emphasis combination uses 0x0003 for
+DRV_DIAG_TX_DRV. Remove the redundant diag_tx_drv member from the
+DisplayPort voltage coefficient table and write that value directly
+when configuring the transmitter.
 
-commit ae1d58a4d2bbd715986601e3fb8ffa39438be569
-Author: Michal Simek <michal.simek@amd.com>
+Rename the coefficient structure and table to tp_dp_vltg_coeff and
+tp_dp_vltg_coeff_table to match the driver's naming scheme.
 
-dt-bindings: usb: microchip,usb5744: Allow post-init-providers
+No functional change intended.
 
-This commit adds the post-init-providers property to the Microchip
-USB5744 DT binding schema and shows it on the USB 3.0 peer hub node in
-the example.
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 65 ++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 40 deletions(-)
 
-> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
- b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> index c68c04da33998..f35aee2264dc8 100644
-> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> @@ -52,6 +52,8 @@ properties:
->      description:
->        phandle of an usb hub connected via i2c bus.
-> =20
-> +  post-init-providers: true
-> +
->  required:
->    - compatible
->    - reg
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 367e6d82d3ca..383d834e70ea 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -445,9 +445,7 @@ static const struct cdns_torrent_vals *cdns_torrent_get_tbl_vals(const struct cd
+  * coefficients, for particular voltage swing and pre-emphasis level. Values
+  * are shared across all physical lanes.
+  */
+-struct coefficients {
+-	/* Value of DRV_DIAG_TX_DRV register to use */
+-	u16 diag_tx_drv;
++struct tp_dp_vltg_coeff {
+ 	/* Value of TX_TXCC_MGNFS_MULT_000 register to use */
+ 	u16 mgnfs_mult;
+ 	/* Value of TX_TXCC_CPOST_MULT_00 register to use */
+@@ -458,49 +456,37 @@ struct coefficients {
+  * Array consists of values of voltage-related registers for sd0801 PHY. A value
+  * of 0xFFFF is a placeholder for invalid combination, and will never be used.
+  */
+-static const struct coefficients vltg_coeff[4][4] = {
++static const struct tp_dp_vltg_coeff tp_dp_vltg_coeff_table[4][4] = {
+ 	/* voltage swing 0, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x002A,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0014},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0012,
+-		 .cpost_mult = 0x0020},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x002A}
++	{
++		{ .mgnfs_mult = 0x002A, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0014 },
++		{ .mgnfs_mult = 0x0012, .cpost_mult = 0x0020 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x002A },
+ 	},
+ 
+ 	/* voltage swing 1, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0012},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x001F},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0012 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x001F },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
+ 
+ 	/* voltage swing 2, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0013},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0013 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
+ 
+ 	/* voltage swing 3, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	}
+ };
+ 
+@@ -1448,11 +1434,10 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
+ 		tp_reg_set_bits(reg_base, TX_DIAG_ACYA, TX_DIAG_ACYA_HBDC_MASK);
+ 
+ 		tp_reg_write(reg_base, TX_TXCC_CTRL, 0x08A4);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].diag_tx_drv;
+-		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
++		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, 0x0003);
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_MGNFS_MULT_000, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_CPOST_MULT_00, val);
+ 
+ 		/*
 
-[Severity: Low]
-Should post-init-providers also be set to false in the allOf block for
-microchip,usb5744?
+-- 
+2.56.1
 
-Every other USB-hub-only property (reset-gpios, vdd-supply,
-vdd2-supply, peer-hub, i2c-bus) is disallowed there because the I2C
-node cannot reference any providers.  Leaving post-init-providers
-allowed weakens dtbs_check validation for that compatible.
-
-> @@ -106,5 +108,6 @@ examples:
->              peer-hub =3D <&hub_2_0>;
->              i2c-bus =3D <&hub>;
->              reset-gpios =3D <&gpio 3 GPIO_ACTIVE_LOW>;
-> +            post-init-providers =3D <&gpio>;
->          };
->      };
-
-[Severity: Medium]
-Is post-init-providers appropriate for the GRST# reset GPIO, and what
-happens if a board puts it on the peer hub that Linux instantiates?
-
-post-init-providers is for breaking dependency cycles with suppliers
-only needed after init, whereas GRST# is a mandatory pre-init reset
-with no hardware cycle.  The dangling fwnode link exists only because
-onboard_dev_create_pdevs() instantiates just one of the two peer nodes.
-
-__fw_devlink_link_to_consumers() then propagates that uninstantiated
-peer's link onto the parent USB controller.  Handling uninstantiated
-peer links belongs in kernel code rather than encoding a Linux
-workaround in the DT binding.
-
-Also, onboard_dev_create_pdevs() ignores post-init-providers and always
-instantiates the lowest-numbered port peer on the primary HCD.  If a DTS
-puts post-init-providers on that peer, fw_devlink_create_devlink() sees
-FWLINK_FLAG_IGNORE and skips creating the device link to the GPIO.
-
-Because gpiolib does not create its own device link, the active
-onboard-usb-dev device then loses probe, suspend/resume
-(onboard_dev_suspend() / onboard_dev_resume()), and unbind ordering
-against the GPIO controller while the other peer's link still dangles.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796913299.gi=
-t.michal.simek@amd.com?part=3D1
