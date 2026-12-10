@@ -1,117 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932125;
-	b=icTKRDbk5duGWI+aPd0rC7hw/IFyZcqIleN2bQzzZzkJBnNBxlnr1cZ9jdSvurbrDaPL
-	 Ime/2IYsvBfwhJtTdwjeZsEetKkDIND9HPOhxpf7bg2ysg1wdibbIQobD3dduEjKplvyk
-	 wVTZBW0iMjKDTSPvCFLt561cYV3fffQv2FpcD3R7JGnDEChf4sYAdIUXe4ybJeq33Q5Eh
-	 RyjtosKvlahyNXyBMMWqZv2++SEBU2X9aHd2sFoFr65ipdwIX+DlsovDAF/hkv9NAhg86
-	 UtupiJZ2241kc8oxngSZApxUklNCtH2jNk73USliyuS/kj7KHHbdl9lDOox8betS7kA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932125;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
-	b=o4qdU3OgTLvfmF71+tW3+NmItcQBxQOcKGReMXCgAUGPBMH3eqYkZiO1I3ihxwwvEjvf
-	 iwuCAHGCaNiVQq1U0aqQDwgSUl6tFuUiN3K7HRw1Ot0UWoLpDO/l0PntmADAJUsY1PD1v
-	 NSQVkKJlhQA4bqPUK9pW6B4IFdr1zxaSFMYGtSijYTwGHTS65ENCbYOcr95HGSnQcO2vG
-	 IdXIxp1uT9htgnckaSiMgunIVkXm8pJKNlAOw8hUgZ1IrTMMyymdseNXIAkuqej5Jtn/c
-	 zABmeOM8/c8XDpOhMgribVZCT/dte6lRYWwRev9RjOK0WrMHEDWkbTC9tv0rXMD9a1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gebrfuDL;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796932475;
+	b=BmzDTUbX9fm2zS4xYB/kSwSsGzbs4DwvALMltywyr0y7z4XAE+RGMK/E2f/dpY1qHYip
+	 xtb/sMogYSU1MLMcMIXXZyv6UKKSyWN9aqR8ZIkINtFCHAjVr2hduPmXoPJwtuzU5KxSR
+	 kwZ68RECgb8TQ4T08wPTXWbqvae5BWN2T8n23oe4SePx6Bvq2wDKqwgH3yFqIu+QljQwh
+	 F+CxDOV7nzkqbjvaKwk/LOErWCM98/5dvPaPC7RjuG6WwoKB6EFGol5JSgQ4t5gEHUDDX
+	 BbEZK7ii9U9/05d7sMyc1CflbfcLIR9RMypZOTtG7msIR4gefZdt5+OpgaV/LSb2WUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932475;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
+	b=ekaqGPkr1OOcuS5BNdPlX3KEc2RyfcKB9kSl0+GEiCQ8tYcZYr7ecLfbr2s919TTm4HV
+	 9ze78t65bENlpLRL8zD/IP8BiCyLvhALHKXBoSaFEIV9g/XxKZ/ZF6mi6Zn8DmnyZK/ma
+	 9nOzkNs1QKBeer4cLdCjNXF+vWyNQWLsGcwLn7AoYA+2nCSXdgtkeBaXCFP4SmKVZoHiX
+	 yPYxGrsDWKlasXtAyHPp7gVyhf6+c8wvOinTsor1nwMwOqFFnB2kAlHxEfbsxHJSrGxhK
+	 zqpmK7gmTRr+jpHEscCJ3KOYKmgZ6Xs++VW5GaNd/J3WA7D2X3CF7FKcvr29anxJh3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD05LpZr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7B6606A31A;
+	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD05LpZr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796932474;
+	b=HT0cCuVZhQgAHfZ88sKwbXX4gDeUIKZE2cKhMyeb67vnQBq/JTpA26sZw8Urx/4Ec+3A
+	 Di/BsnIgwNkeSCqe7F0kTfDMpFxLH2eUfQAaBQU5IoEACvnX+c8M3gj4A64w+PVCwzlJR
+	 ViYP801ViBJYlnwipSECk+iictbCqFAizjjmT1UL2VR+Xd9HxSDYBPGHLqrvOadriRAIf
+	 3jjUGd8PbLk0lYZkRZ97F+B3fDUOqn+Lu55B6M6D/RgaN8neOkbeeZ4ptlAkzN1IIGjRo
+	 ydBAmfg9OJBQ+Yfb901MRPH8tepQzhqnt4GtoD0jsVqNJOuVoT2L1RuDdxw2UUVS5Qw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796932474;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
+	b=1po1o9SqVMYQfe5SIYV42eNedYDXTrcXaP70X5+vQ44P92hK3DTqpyecZmBDS+madi9I
+	 ocTyyQds0vYKvo9Pcrvt6O7vhIgQtWjuOBbp0PcWqke3hXV6eUEGH9+d/P1U6m0sVBKnO
+	 TJFHq27EgK1TXOyy4eJX1OJPW205EhWWR+GtkxjXb8WtHNqXRYhL7hbSBDIUBv4nZ+m99
+	 cbLOoD5Tcbzab6wLUcFzCQw8a2EHWTBk7dOfQovhLckTD9HTgKo5Wlmx+RLN+dGFAtUVe
+	 O0Z9gjfLgohJRdutwkGKM/O2tG0pkjZLKGt0I2F049kHIllJ2LC6woAPJgWW5BraadQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B10606A31A
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 19:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B10606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gebrfuDL
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so77727f8f.3
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 11:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796932123; x=1797536923; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
-        b=gebrfuDLCk2IL7aTzisTdL85tMIxDighJba+d22C4j9jhAcrg2Dk4fQ/apO89q+J6a
-         6pt7dnE3WPLCNJ/Ug7Qqibc+Sy7uXVteBQ1MvZYvSvdqHwKPJCIVyBiokfrVwaALnR2Z
-         HnXKJxPSrRwN0sjPX+aHdJwi83z/k0VbWoxpq1VFL4Lbc1hdnGIKVVpd3ORLEuAOPdss
-         XDJJaek3/z+Agz/+7623YLEKy28Wa0/r3+O9ZQi70fDBFI/lJ9+E0jmkHfSrIcsRgyLe
-         TY6DADI1SHZxpekazIKGXrtD1kX13H/XQzC5dVzl7PCzIS5mVQ3r2MdnoqAVI/c6/LHX
-         hTxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796932123; x=1797536923;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
-        b=ZvRC1UeSkgb0TWxiunQMGqFJgqtyvWNKF/05uIH2alkRQAnUjuy9nqPCnrGopY7i4l
-         NyzmbGeDKS4tDPC2SUOxDMT4FwP47txdrwnAHYi2ih0+YxD8MRWyAGE2mS+SGFyHPPrG
-         VLaVfOxJP7YZxlceMjC+XJKtzqglv09ZcF8Lbi4XDfFL8OZQoSkTSAyqweDlqmB0uKES
-         3N5mG7OkKOgdp2lUnmnIzOnUNwZhyPRM0igED66MYGbYs63hTkVIK/iBMmIKVIIdxQws
-         Y1LFIY2zbLvQZRxHcSg5ni+Tohtgxn9ix+3f8NUTgH+dj14QaYERghGhsSw8lIpL2iLX
-         iLEA==
-X-Forwarded-Encrypted: i=1; AL+hErGdqBd7XRRr7XRhaqOtBKjfg+cX2PhAxuXVLCL+CD2dqKdneSc6B4+weyFzK0bDBqJKGKEMxEbroUSH@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6tpblWJlbklSL1oDzI0/iLda0t1yR5KuLnk78N8ipZbnBG0h8
-	J8j9oXm1Bb6q/tni3ck+ECRDQt17NFgxurAwjejnZ5h5uYPGYhDAO6X2
-X-Gm-Gg: AZFdTZdd7XczdHsQmqW2DRA/DXz7dQKX/Xa9MwjI2EsirVD4Aslh7JM4zHRRIx41SJh
-	TlBFQEGWqNLoIgI6A0CJHAXUI1yQSLdqizFbzqAEtEkZnej+nwsMbMfGrBK/A+ESUDAFHd4Rx//
-	fk54nXPD2H9FvxoojA1HUFwquaPgSP5RaIsaU+FAdJVTdBRSanJhpkYrbX5+qAKyMt6yIZmrvA9
-	ZhDcFNHVFKYyWqZW8B0ijSTlMQArkRGuyBjUWJnXpCKBN6MpdrprLPdnmRNB7KO6lrmx8J/t7Wk
-	bpTz+WpMAmIJOIZuFW7htSrKi6vYwuMDj0hLxtAe+Y+pesKXjq8jfk+EPWEs/UD7bfaEIz4n3wz
-	rDkXZKqK41hrEJ2A1NXcxZ1F6l0e87p3JfQMpZ7543OAUAtg+vk3XX1cN4Ab1TPxT1WrM9RM6vg
-	mdN8UG4+IZW+OQtU2GWJdFyNiC0EQQ5zaABgNjDPMiAM+U8QEtEZLWWYm0JSaV7+FMhfnvA7NUS
-	B/ONG6o6hZuFzYk6Miqb8yjUsJlbDXZbeNNrVHL3VS6YaAhZ09nwDg5tsY63CQfB5K1sgPM6tU3
-	R0Y+fU3gXSEDXgYKGyfT4urtLEXTFP3R3ucxhYoFiQgQcnmo8gC3EBCef3FzLKOskjVobnGiite
-	Wp6wYxwJM2poq2+mydvuRw5ieVOiZSDx8TRQa+Gb+3rn0EI+c1ltU0FwE/1yTxd8ixxnkY3YaIa
-	uvs3M9DNIIIM/B72EghfY0c/njSrWsZnIpgXYdn3pSCZxfjKDYkB9KnqAWBB35qEQpjEpUSbVPN
-	dp3wbI0EY19wsx+MUuW3KKNDcZFNoBAMHZCILjAHTzGsxARJ6LirY97PqsxP+7cLg==
-X-Received: by 2002:a05:6000:2212:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4e33dc028bbmr444997f8f.45.1796932123307;
-        Thu, 10 Dec 2026 11:48:43 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b75afsm375172f8f.53.2026.12.10.11.48.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:48:42 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Samuel Holland <samuel.holland@sifive.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>,
- Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Han Gao <gaohan@iscas.ac.cn>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Maxime Ripard <mripard@kernel.org>, gaohan@iscas.ac.cn
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- Paul Walmsley <paul.walmsley@sifive.com>, Palmer Dabbelt <palmer@sifive.com>,
- Conor Dooley <conor@kernel.org>, devicetree@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-rtc@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>,
- Han Gao <rabenda.cn@gmail.com>
-Subject:
- Re: [PATCH v2 14/17] riscv: dts: allwinner: add the Allwinner V861 SoC
-Date: Thu, 10 Dec 2026 20:48:40 +0100
-Message-ID: <go_MdTLvQB2J29lX9w1LtA@gmail.com>
-In-Reply-To: <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
-References:
- <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
- <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 146EF1F00936;
+	Thu, 10 Dec 2026 19:54:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932474;
+	bh=AcQXlc93/otgFdNYTM/UPQ9KDv3HBRBPL9o8ndUg8o4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KD05LpZrmN8OmyjvfSKhDpECf44/TOJJG+qjRVoLbXVto3RK3V3BuxI2g+FokKD8r
+	 QyIGBk+IucPagv/MmegMVyy19jz4phykjJIRqtfcLbzweVmDdwFZrai/QglbW14uyB
+	 u3bbCenZZlM3fiVrA7uV4gbQx+1yGthABSEaY7eAyVYDPHw1JmvRcAqqScJ3t/0mif
+	 pGEqY9o+2b4oqx+HWJgHU4WfgyaPVLparm72y6GI7vunNIg9mfgXxFwwDLL/KlufoN
+	 gqfhVcxnbb9TXiVeX6Sw8gLjxix7UmiXf1EH+WcCr5msbagtJ4j02N0MF0Gh9Ad23k
+	 y7R/xlPg1EoGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6BB28522A4;
+	Thu, 10 Dec 2026 19:54:33 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/3] drm/tiny: GPIO-backed parallel DBI display on the
+ Securifi Almond+
+Date: Thu, 10 Dec 2026 22:54:32 +0300
+Message-Id: <20261210-b4-almondplus-drm-gpio-rfc-v1-0-fe9a4d2abd2f@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,336 +84,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2PTWoDMQxGrzJ4XYPt8ThytoUeoNuShaSRE5fMT
+ +2ZUgi5e900IASfeDxJN1WlZKnq2N1Uke9c8zK3YF86xRecz6Lz2LJyxgXrrNHkNV6nZR7X617
+ 1WCZ9XvOiS2KNhxidRbDBgmqCtUjKPw/5h3p/e1Wn/2Hd6VN4+9M+sSJfe1u9PVnCKpqXacrbs
+ XPRIUcKsU9omGnwFql1DgZhMIdWLH3wDxVufGkXtwdMAxKFAKk3yMCOB+op8OA8W2BEAAPs1el
+ +/wVuzmfkBQEAAA==
+X-Change-ID: 20261210-b4-almondplus-drm-gpio-rfc-a79921a81618
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796932472; l=2259;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=YkNb9T8YWzXSjdBOOZA+38o1omTVK+9J4GXYEKdEZM4=;
+ b=GfDDZIxEKkNEf0wZ4v+Vo4EqDcWbcS0yEMENlmNbefqpXeOKUr4YWxMM70sfee/3i742M6C5Y
+ 6SaZNaOgdnaAX1Ai4vvrHLXRqVNziE7lyF/evX7NVOQrswR5XZc3c+6
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-Dne ponedeljek, 7. december 2026 ob 17:09:53 Srednjeevropski standardni =C4=
-=8Das je Han Gao via B4 Relay napisal(a):
-> From: Han Gao <gaohan@iscas.ac.cn>
->=20
-> Add the V861 SoC with its two C907 harts, PLIC, ACLINT devices, clock
-> controllers, RTC, pin controllers and UART0.
->=20
-> The cache geometry, PMU events and ISA extensions come from the V861 and
-> C907 manuals. The C907 is RVA22 compatible.
->=20
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
->  arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi | 295 ++++++++++++++++++=
-++++++
->  1 file changed, 295 insertions(+)
->=20
-> diff --git a/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi b/arch/riscv=
-/boot/dts/allwinner/sun252i-v861.dtsi
-> new file mode 100644
-> index 000000000000..673ce77c62ad
-> --- /dev/null
-> +++ b/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi
-> @@ -0,0 +1,295 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-> +/* Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn> */
-> +
-> +#include <dt-bindings/clock/sun252i-v861-ccu.h>
-> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
-> +#include <dt-bindings/clock/sun6i-rtc.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/reset/sun252i-v861-ccu.h>
-> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
-> +
-> +/ {
-> +	#address-cells =3D <2>;
-> +	#size-cells =3D <2>;
-> +
-> +	cpus {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		timebase-frequency =3D <24000000>;
-> +
-> +		cpu0: cpu@0 {
-> +			compatible =3D "csky,c907", "riscv";
-> +			device_type =3D "cpu";
-> +			reg =3D <0>;
-> +			d-cache-block-size =3D <64>;
-> +			d-cache-sets =3D <64>;
-> +			d-cache-size =3D <16384>;
-> +			i-cache-block-size =3D <64>;
-> +			i-cache-sets =3D <64>;
-> +			i-cache-size =3D <16384>;
-> +			mmu-type =3D "riscv,sv39";
-> +			next-level-cache =3D <&l2_cache>;
-> +			riscv,isa-base =3D "rv64i";
-> +			riscv,isa-extensions =3D "i", "m", "a", "f", "d", "c", "b", "v",
-> +				"zic64b", "zicbom", "zicbop", "zicboz",
-> +				"ziccamoa", "ziccif", "ziccrse",
-> +				"zicntr", "zicond", "zicsr", "zifencei",
-> +				"zihintntl", "zihintpause", "zihpm", "za64rs",
-> +				"zawrs", "zfa", "zfbfmin", "zfh", "zca", "zcb",
-> +				"zcd", "zba", "zbb", "zbc", "zbkc", "zbs",
-> +				"zkt", "zvfbfmin", "zvfbfwma", "zvfh",
-> +				"sscofpmf", "sstc", "svade", "svinval",
-> +				"svnapot", "svpbmt";
-> +			riscv,cbom-block-size =3D <64>;
-> +			riscv,cbop-block-size =3D <64>;
-> +			riscv,cboz-block-size =3D <64>;
-> +
-> +			cpu0_intc: interrupt-controller {
-> +				compatible =3D "riscv,cpu-intc";
-> +				interrupt-controller;
-> +				#interrupt-cells =3D <1>;
-> +			};
-> +		};
-> +
-> +		cpu1: cpu@1 {
-> +			compatible =3D "csky,c907", "riscv";
-> +			device_type =3D "cpu";
-> +			reg =3D <1>;
-> +			d-cache-block-size =3D <64>;
-> +			d-cache-sets =3D <64>;
-> +			d-cache-size =3D <16384>;
-> +			i-cache-block-size =3D <64>;
-> +			i-cache-sets =3D <64>;
-> +			i-cache-size =3D <16384>;
-> +			mmu-type =3D "riscv,sv39";
-> +			next-level-cache =3D <&l2_cache>;
-> +			riscv,isa-base =3D "rv64i";
-> +			riscv,isa-extensions =3D "i", "m", "a", "f", "d", "c", "b", "v",
-> +				"zic64b", "zicbom", "zicbop", "zicboz",
-> +				"ziccamoa", "ziccif", "ziccrse",
-> +				"zicntr", "zicond", "zicsr", "zifencei",
-> +				"zihintntl", "zihintpause", "zihpm", "za64rs",
-> +				"zawrs", "zfa", "zfbfmin", "zfh", "zca", "zcb",
-> +				"zcd", "zba", "zbb", "zbc", "zbkc", "zbs",
-> +				"zkt", "zvfbfmin", "zvfbfwma", "zvfh",
-> +				"sscofpmf", "sstc", "svade", "svinval",
-> +				"svnapot", "svpbmt";
-> +			riscv,cbom-block-size =3D <64>;
-> +			riscv,cbop-block-size =3D <64>;
-> +			riscv,cboz-block-size =3D <64>;
-> +
-> +			cpu1_intc: interrupt-controller {
-> +				compatible =3D "riscv,cpu-intc";
-> +				interrupt-controller;
-> +				#interrupt-cells =3D <1>;
-> +			};
-> +		};
-> +
-> +		l2_cache: l2-cache {
-> +			compatible =3D "cache";
-> +			cache-block-size =3D <64>;
-> +			cache-level =3D <2>;
-> +			cache-sets =3D <128>;
-> +			cache-size =3D <131072>;
-> +			cache-unified;
-> +		};
-> +	};
-> +
-> +	osc24M: osc24M-clk {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +		clock-frequency =3D <24000000>;
-> +		clock-output-names =3D "osc24M";
-> +	};
-> +
-> +	pmu {
-> +		compatible =3D "riscv,pmu";
-> +		riscv,event-to-mhpmcounters =3D
-> +			<0x00003 0x00006 0x0007fff8>,
-> +			<0x00008 0x00009 0x0007fff8>,
-> +			<0x10000 0x10003 0x0007fff8>,
-> +			<0x10008 0x10009 0x0007fff8>,
-> +			<0x10019 0x10019 0x0007fff8>,
-> +			<0x1001b 0x1001b 0x0007fff8>,
-> +			<0x10021 0x10021 0x0007fff8>,
-> +			<0x10028 0x10029 0x0007fff8>;
-> +		riscv,event-to-mhpmevent =3D
-> +			<0x00003 0x00000000 0x000000a5>,
-> +			<0x00004 0x00000000 0x000000a6>,
-> +			<0x00005 0x00000000 0x00000036>,
-> +			<0x00006 0x00000000 0x00000038>,
-> +			<0x00008 0x00000000 0x00000027>,
-> +			<0x00009 0x00000000 0x00000028>,
-> +			<0x10000 0x00000000 0x0000000c>,
-> +			<0x10001 0x00000000 0x0000000d>,
-> +			<0x10002 0x00000000 0x0000000e>,
-> +			<0x10003 0x00000000 0x0000000f>,
-> +			<0x10008 0x00000000 0x00000001>,
-> +			<0x10009 0x00000000 0x00000002>,
-> +			<0x10019 0x00000000 0x000000a4>,
-> +			<0x1001b 0x00000000 0x000000a3>,
-> +			<0x10021 0x00000000 0x00000003>,
-> +			<0x10028 0x00000000 0x00000036>,
-> +			<0x10029 0x00000000 0x00000038>;
-> +		riscv,raw-event-to-mhpmcounters =3D
-> +			<0x00000000 0x00000001 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000002 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000003 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000005 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000006 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000007 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000008 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000009 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000000b 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000000c 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000000d 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000000e 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000000f 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000016 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000001b 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000001c 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000001d 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000001f 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000020 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000021 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000023 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000025 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000027 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000028 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000029 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000002a 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000030 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000036 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x00000038 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000009b 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000009c 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x0000009e 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a3 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a4 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a5 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a6 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a7 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a8 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000a9 0xffffffff 0xffffffff 0x0007fff8>,
-> +			<0x00000000 0x000000aa 0xffffffff 0xffffffff 0x0007fff8>;
-> +	};
-> +
-> +	soc {
-> +		compatible =3D "simple-bus";
-> +		#address-cells =3D <2>;
-> +		#size-cells =3D <2>;
-> +		interrupt-parent =3D <&plic>;
-> +		ranges;
-> +		dma-noncoherent;
-> +
-> +		pio: pinctrl@2000000 {
-> +			compatible =3D "allwinner,sun252i-v861-pinctrl";
-> +			reg =3D <0 0x02000000 0 0x400>;
-> +			interrupts =3D <67 IRQ_TYPE_LEVEL_HIGH>, <71 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <73 IRQ_TYPE_LEVEL_HIGH>, <75 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <77 IRQ_TYPE_LEVEL_HIGH>, <79 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <81 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks =3D <&ccu CLK_APB0>, <&osc24M>, <&rtc CLK_OSC32K>;
-> +			clock-names =3D "apb", "hosc", "losc";
-> +			gpio-controller;
-> +			#gpio-cells =3D <3>;
-> +			interrupt-controller;
-> +			#interrupt-cells =3D <3>;
-> +
-> +			uart0_ph_pins: uart0-ph-pins {
-> +				pins =3D "PH9", "PH10";
-> +				function =3D "uart0";
-> +				allwinner,pinmux =3D <5>;
-> +				bias-pull-up;
-> +			};
-> +		};
-> +
-> +		r_pio: pinctrl@2000540 {
-> +			compatible =3D "allwinner,sun252i-v861-r-pinctrl";
-> +			reg =3D <0 0x02000540 0 0x60>;
-> +			interrupts =3D <85 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks =3D <&ccu CLK_APB0>, <&osc24M>, <&rtc CLK_OSC32K>;
+The Almond+ has a fixed 480x320 LCD with an ILI9488 on a parallel
+8080-style bus. Commands and parameters use the low eight data lines,
+while RGB565 pixels use all sixteen. RD remains inactive. The panel
+can use the DBI helpers for format conversion and damage transfers.
+The first patch propagates window setup failures and allows the
+command error path to run with a non-SPI transport.
 
-shouldn't be apb clock <&r_ccu CLK_R_APB0>?
+I'd appreciate feedback on whether drm/tiny and a transport local to
+the driver are the right shape for this board, particularly how to
+represent parallel DBI when the connector and controller are fixed.
+The series uses the standard GPIO consumer API. The board DTS and
+Cortina-specific transfer optimization are outside this RFC.
+
+The board ran the GPIO driver on an earlier v7.4-rc4 integration.
+The tested path completed full-screen KMS updates and backlight
+cycling. Eight steady full-screen updates averaged 384 ms. This
+covers the board's normal GPIO timing, with no external timing
+capture at the panel connector.
+
+The devicetree schema has one dependency, the Securifi vendor prefix
+in the already-posted Cortina platform series. The driver needs no
+other patches from that series to build.
+
+Link: https://lore.kernel.org/r/20261209-cs75xx-platform-v10-1-157c730d7a41@gmail.com
+---
+Fil Dunsky (3):
+      drm/mipi-dbi: Handle command errors on non-SPI buses
+      dt-bindings: display: Describe the Securifi Almond+ LCD
+      drm/tiny: Add a driver for the Securifi Almond+ LCD
+
+ .../display/panel/securifi,almondplus-panel.yaml   |  90 +++++
+ MAINTAINERS                                        |   7 +
+ drivers/gpu/drm/drm_mipi_dbi.c                     |  30 +-
+ drivers/gpu/drm/tiny/Kconfig                       |  14 +
+ drivers/gpu/drm/tiny/Makefile                      |   1 +
+ drivers/gpu/drm/tiny/almondplus-panel.c            | 413 +++++++++++++++++++++
+ include/drm/drm_mipi_dbi.h                         |   6 +-
+ 7 files changed, 546 insertions(+), 15 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261210-b4-almondplus-drm-gpio-rfc-a79921a81618
+prerequisite-patch-id: 104c6fb668f30ac8c2c5b3b6c524c18caa8808c4
 
 Best regards,
-Jernej
-
-> +			clock-names =3D "apb", "hosc", "losc";
-> +			gpio-controller;
-> +			#gpio-cells =3D <3>;
-> +			interrupt-controller;
-> +			#interrupt-cells =3D <3>;
-> +		};
-> +
-> +		ccu: clock-controller@2001000 {
-> +			compatible =3D "allwinner,sun252i-v861-ccu";
-> +			reg =3D <0 0x02001000 0 0x1000>;
-> +			clocks =3D <&osc24M>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>;
-> +			clock-names =3D "hosc", "losc", "iosc";
-> +			#clock-cells =3D <1>;
-> +			#reset-cells =3D <1>;
-> +		};
-> +
-> +		uart0: serial@2500000 {
-> +			compatible =3D "snps,dw-apb-uart";
-> +			reg =3D <0 0x02500000 0 0x400>;
-> +			interrupts =3D <2 IRQ_TYPE_LEVEL_HIGH>;
-> +			reg-shift =3D <2>;
-> +			reg-io-width =3D <4>;
-> +			clocks =3D <&ccu CLK_BUS_UART0>;
-> +			resets =3D <&ccu RST_BUS_UART0>;
-> +			status =3D "disabled";
-> +		};
-> +
-> +		r_ccu: clock-controller@7010000 {
-> +			compatible =3D "allwinner,sun252i-v861-r-ccu";
-> +			reg =3D <0 0x07010000 0 0x400>;
-> +			clocks =3D <&osc24M>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>,
-> +				 <&ccu CLK_PLL_PERIPH0_200M>;
-> +			clock-names =3D "hosc", "losc", "iosc", "pll-periph";
-> +			#clock-cells =3D <1>;
-> +			#reset-cells =3D <1>;
-> +		};
-> +
-> +		rtc: rtc@7090000 {
-> +			compatible =3D "allwinner,sun252i-v861-rtc",
-> +				     "allwinner,sun50i-r329-rtc";
-> +			reg =3D <0 0x07090000 0 0x400>;
-> +			interrupts =3D <138 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks =3D <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
-> +				 <&r_ccu CLK_R_AHB>;
-> +			clock-names =3D "bus", "hosc", "ahb";
-> +			#clock-cells =3D <1>;
-> +		};
-> +
-> +		plic: interrupt-controller@30000000 {
-> +			compatible =3D "allwinner,sun252i-v861-plic", "thead,c900-plic";
-> +			reg =3D <0 0x30000000 0 0x4000000>;
-> +			interrupts-extended =3D <&cpu0_intc 11>, <&cpu0_intc 9>,
-> +					      <&cpu1_intc 11>, <&cpu1_intc 9>;
-> +			riscv,ndev =3D <150>;
-> +			interrupt-controller;
-> +			#interrupt-cells =3D <2>;
-> +			#address-cells =3D <0>;
-> +		};
-> +
-> +		aclint_mswi: interrupt-controller@34000000 {
-> +			compatible =3D "allwinner,sun252i-v861-aclint-mswi",
-> +				     "thead,c900-aclint-mswi";
-> +			reg =3D <0 0x34000000 0 0x4000>;
-> +			interrupts-extended =3D <&cpu0_intc 3>, <&cpu1_intc 3>;
-> +		};
-> +
-> +		aclint_mtimer: timer@34004000 {
-> +			compatible =3D "allwinner,sun252i-v861-aclint-mtimer",
-> +				     "thead,c900-aclint-mtimer";
-> +			reg =3D <0 0x34004000 0 0x8000>;
-> +			reg-names =3D "mtimecmp";
-> +			interrupts-extended =3D <&cpu0_intc 7>, <&cpu1_intc 7>;
-> +		};
-> +
-> +		aclint_sswi: interrupt-controller@3400c000 {
-> +			compatible =3D "allwinner,sun252i-v861-aclint-sswi",
-> +				     "thead,c900-aclint-sswi";
-> +			reg =3D <0 0x3400c000 0 0x1000>;
-> +			#interrupt-cells =3D <0>;
-> +			interrupt-controller;
-> +			interrupts-extended =3D <&cpu0_intc 1>, <&cpu1_intc 1>;
-> +		};
-> +	};
-> +};
->=20
->=20
-
-
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
