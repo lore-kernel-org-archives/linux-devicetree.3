@@ -1,67 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905201;
-	b=aMFJC9dpiz0RClDvdV7sMwoYd+qaL0hbZclwmlAVPaevBh84MCVvCXTRnwtpPyg/Tmjw
-	 /S0So2VmMj137gdbmyx2/x3MnBIxqxBc+F0RaIXf1rdhhxXJ53SZEiipkBHKUXWX+8fHO
-	 UNHoRslQv10y8kEBIHA33P6Xm6TKF81LlpCGgtcN+RLm/sBW9iGcCi6bSH84KDxdJL0Am
-	 6mB0paXP2SjZZ201noE4YhA1TjBQ2G8TyIul6lrKgG97kRLKe8+fayrEStoDHyqJjPw64
-	 uPBvijJ1O9eftPUq64Gi6ngEEnqh/MDxcOia8UHCcFiAxC8GnAdYaOWi8XEopqLJaRg==
+	t=1796905332;
+	b=zWZwmurNrrvqa3DiqqbQjGTwZVzMpZYDvqyEK3+fX9O39v+yKV5cPXOGImHnR9aiecjj
+	 hME4lZA9h07getCWEZlTaJ50PjISG5gkar07/pI+F7DZXvr1e708/nIxZ8Kmd7MiKz+zW
+	 vrSxZDVa7zjJJICJc29trvXE68uHZmarOUhYXxpRXEFY3SncbYJxrxJOrL02jhY7ALi3T
+	 MC6E5F5dl+5cvKya5fcLwt2mZc6HDnkIBYgliBuowJ0tjr99HjNpsfLsgE7A/8Cfa+6mE
+	 kMsQkxhAlnOhLkxMiL0UwHL7RR7pXBuAQ90TYW7e1V+IEcpbi5hB3DfsBsi53sobcLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905201;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CPURk8S0iYcjI8C+3xw0R5iFwmZuPpSCgy0WdQKhyVM=;
-	b=IEHO4AnNgDg6yh4bUdbROdieDjBiLPoO9hCrOrU6BCGtdsEfixedKqesGq7ZfiUVz3do
-	 74s8O5+uQcZLnY/Td0dBsWieKCB5ii+QvveluX9q5aDheRTQCZ+1pu+gdvyu7I7koNPa4
-	 hp4iOAaJc7xoYBbPaNttqU9yWHPPPHn9AaLGT5uBJ5ay1OQJWFoqGBVwqvKmBadKQP8Nv
-	 aWTyi6AkjH8evU80kCyGhu/2Avs76suwK6EQO0pr188j4CAYMn4MDd74g1LZEtiHo17KI
-	 SZqMIKjksGdV47IMzKjpximjh4yMd/htZsyVP611g1kctlnDqm4oCV6HZMco+sJhZBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905332;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+	b=qVam8zAD5s8n8PhmlGQTXDLIy3vUFGoU868QhQJGeXZQDiszK0Z6TNnz2d8pq8RZODvp
+	 vvNZWQr7l6HFzXGeoCVJwQb20ZJI+05a6jh++3es4wvhmyASfFP3ggzDxfJrxik9g/6tN
+	 dqKnsb+MmMACBqrNlq+7Evzkd75t20HBSsoz0Y6NNbOg6FmUwy/ifukkW/Vz/z5VkRyRl
+	 pEssTzfzTmeEWrdpcu1bcGwVjSy/C1FbpC6BqEPlXBg+VeZGGyVbQU83+A0+b1u5EkPbs
+	 0n7ECjw0mrC4qc6zMPYUuIHYT79Fm9inG/Lb146WHSgi8JFspePI4Gud2rjfpO66aMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAKkZAB1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XRJX1yw+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CQPFavfd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D243606A325;
-	Thu, 10 Dec 2026 12:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FBA606A31A
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:22:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92FBA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAKkZAB1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97791F0092B;
-	Thu, 10 Dec 2026 12:20:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905201;
-	bh=CPURk8S0iYcjI8C+3xw0R5iFwmZuPpSCgy0WdQKhyVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QAKkZAB1m7/PKDq3YHgw16tt+LkC9NP34E0aS4X1tKOC3UebVcNByQ0e0mvqcgua9
-	 PjXu+HzpY8HhGBYJJpaKUwrsQyZF3UNfpfuEvgpqp0Qx2wCiXm8199rJVR2xFN6GPL
-	 D7J1f8ipQvU3igv8BwNAsRlaJ+VIHTYaGCtFgeUM20mVipY1F1LPeWZyiUcCFKGozt
-	 jdDCTi5lmBLiiOaybr9jDhvnX8G//Vpsocc4PU/wYmveqaC0/60z3w/umw6UdxWIHp
-	 nPZHqDKmdxtKhTOotJ4ll8iDBdZox36lKJClABxbovpL7QNb+8FrP48qsYkAAkBO3G
-	 fv8GnxFBrYtJg==
-Date: Thu, 10 Dec 2026 12:19:58 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Avri Altman <avri.altman@sandisk.com>,
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Jennifer Berringer <jberring@redhat.com>,
-	Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
-Message-ID: <20261210121958-GKE94693@kernel.org>
-References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XRJX1yw+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CQPFavfd
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7NvLK098270
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:22:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=; b=XRJX1yw+aJIvW/Im
+	u0OUL6yjofs2RZwZ9txpzwBDs5C3GXgDCmpbxzmA3CFiISig7u6at18/1L6fO0AD
+	FWPIJnPrVji+i8sQu9/bM32jnd6XOXkH9FFLAh7jBtqntg1HFB+6MqI1rXV3CNaX
+	/F1EYY5wf025o1qM0faDrebCPJAolzyG4GOe4rGRwoO65unIkmeQ17YjNJquieJt
+	nAkqUiJ5mbkSjbSBkqL+Cxy5PukVRVZvr2QNwOaqk/dPTdxK/j6Bh1BpI8E8g+/T
+	GGzno65H3YozoqyeVimEyeu0qozPTk+l6aaqvLt+QS4Xp8YHT6lGF63pcFd2MFQX
+	RxbULg==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqngh4mm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 12:22:10 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d65ae19133so1518166137.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 04:22:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796905330; x=1797510130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+        b=CQPFavfddeayLgqf1ZnaZlL64BBXuM8DRNittGEpJk+eJq3XTLEprKtS9VsjdD0v0a
+         esHrSifujOQ/A4dsqLUktkNlw7hK15yFEcQPbHbTplfrr5vmZ0EWRjaW45CUutTHPVId
+         b8YVDmhBWEFsJh10zOP/yD7hSBYZmjEQHnYY/i6hLX8VKuo6qCWkZA35aAx99FplPxZx
+         8HTnFMaFq27GRR6bwU/A4FNxhtn+CYp6oftCITsSpajQjCRUl8m8Lab4hYEPpm6r7YYG
+         3EisUeN32Dbw6A1b61R2TV0zN52OW2Yf3fLQWAV6XoYhhNPisyQtk6m8BsYJea7EcjEw
+         jfbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905330; x=1797510130;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fXrtoLHbDCM389NIYjfjT2sZMtGMG96iCJxYcfL7pxc=;
+        b=1xlNwGDJw47q77ZoiAoKO842oAxSr+iM815XtwWoAEhp5CuXJQmK44Jok5F/H4fQz+
+         7rafaZjP3c1p57ZtsO6UaqK8jXNAAPU2isywcbkEwB/SN4LfjV2Tq9Tc/YyYnBWEbs1m
+         UYmq0At4XNGmY+v92q1FsH0HrGZlbvCvmGUYEIQYtF12AuiJk7JRWuxSOY9RM7YSMARD
+         6IeDqbpzFdfpgyEech3RNJiWhVM9JUPzY9+cs0xo8B+Tz2AkCALoei5AKlNQspXrsyix
+         sEdjTy80D5a8xARjjzSVwRsZVHsy0pnHVC/IGD6b1QwQRCj+suGVTG0STw9ari0YjHeM
+         hz/w==
+X-Forwarded-Encrypted: i=1; AL+hErH7NKw/xrwShVDscKoGVohJdTrKTe0SZHNu7hTj3JDVmyejYBEA0KLwMqD3oujDxv/GNRTiJxah4QQX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGf7gqdVi90JNytKURhGjz5imIscivXQRgOe3H7Eqn8ZC3BKLdP
+	h0A+xmmncax4sP+KXWIeqqljZHxHjeWtzCHXvr4RN+V8swljhJ6iE1a6XgjFYZQVlZeUIkEPsHr
+	O/KrqG8GbxOAMVs7MnQGZj6u3wh2ezOzPyfaojnztvMGS/okC1jNWxPWwTxC4Z3rj
+X-Gm-Gg: AZFdTZdvWtJeC43uS7yBT0qG6Lmmi/UwNWorlSpNMlMZJkpiwKh6bpouxxth6DVo7M4
+	f5xr57ZT5bw73M/eBQlwd7VMFx2/NmO3JiffZW5dkb01ZWCUx+MiIxXbkI5T5uxETq/CbD3DYGq
+	8eDoCAEdrflDBKkHzzdhCOHWYbKK6O1XBD/i8DuDj6goXn8LxR3r4/Fnb871DqN3vOrRXFboElN
+	2Wt/epjBQ4/Vod060NHV8U6NjQytV3xJ6mm39NNu68q8dl4/P/h1/qDmxm0myq2AIeqzjXiYitZ
+	HI97/jMszlYYguCZKAR+mp0qSu3upojb4/YYiSyRXPWDN25JRgNaIOZvam4C/xWLPp+nEgTYeWM
+	i1VR/aH6bsTAkUYgUJPkO2RhR1BIna1bCP8v3QVL6luYljRX28IM8IUrpNB9BjUSGIL1UAkPzEK
+	/H7V1T
+X-Received: by 2002:a05:6102:6d0:b0:7bc:1de3:39b0 with SMTP id ada2fe7eead31-7db4901a781mr3473156137.32.1796905329760;
+        Thu, 10 Dec 2026 04:22:09 -0800 (PST)
+X-Received: by 2002:a05:6102:6d0:b0:7bc:1de3:39b0 with SMTP id ada2fe7eead31-7db4901a781mr3473135137.32.1796905329277;
+        Thu, 10 Dec 2026 04:22:09 -0800 (PST)
+Received: from [192.168.1.73] ([92.247.57.178])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58f7sm13112477f8f.12.2026.12.10.04.22.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:22:08 -0800 (PST)
+Message-ID: <b6b71791-42ec-4aa7-9e44-d7869f6c1045@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 14:22:06 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,156 +116,201 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 02/10] dt-bindings: interconnect: add the Qualcomm
+ SC7280 Titan camera NoC
+To: Bryan O'Donoghue <bod@kernel.org>, djakov@kernel.org,
+        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <b7ved7pbnolHS7_UAHgGQcxq55VpJoHtXggpdqOy4733rJhQfYz5I_O7yNVYuzkpD0lb_IN3T1JXAkaOIOfxgw==@protonmail.internalid>
+ <20261204075339.4077387-3-atanas.filipov@oss.qualcomm.com>
+ <6e65c6bb-7e9d-45a6-925c-50924bf1e9c2@kernel.org>
+Content-Language: en-US
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <6e65c6bb-7e9d-45a6-925c-50924bf1e9c2@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: OrFphwp_hKAIETP6V9csakdFSrP8-6E_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX7Zi9OFFTSj+9
+ hIU8d8BJdenSrs4Xt5qerSh/w/uGgOwrbXsXvXFHeOlkVQ0LU2LEh69hWmj9eWonF0lNW8b056T
+ pFZ/kwjfa2llTadAMlox1DsD1eEvRc3rgSFWWwVTvzJdKRYv5MDJI0R8RlOWEwCg1nsE8D10E2j
+ pXxM2i7+/UgbkZCr6Jyt3JFMNIM+WaImQjR4knG1kiL8vdROB2oyeYoo67Zd1D5M/hzfGhbJSOa
+ cTgRp8/elGQvk8R8zrfnGClOLu76kMRaJvS++4RQyn2JvqfuykxnAQHXpskxpvwfZNDeStTEvPY
+ W6w4BB4+exLotPQw85KN+i0NvcTdkDjfV9bawt4G8C+T4YvvyJs5upZH7H7GCDmtICSraYv5/3I
+ IxidSgdpjxmIZZuivrELnBxHEO6DQXmzLC7ROIBPw2JALdeKeESglJ+lVzzJmF2KeN9ktfu7owq
+ ymU8kD50Tx2MtOeAPkg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfXzS9ekItrrMRM
+ m6IMVPK/pMprCw+W2M8W3O1EI8d2DtdS02LPcn8tDbQjtOhhp2S4HaA6VKQBzwIcgRmQ7yfYcVk
+ nrq/ukHGe7xx3baSAS058BrrbuSne7s=
+X-Proofpoint-GUID: OrFphwp_hKAIETP6V9csakdFSrP8-6E_
+X-Authority-Analysis: v=2.4 cv=S4ZMU4sP c=1 sm=1 tr=0 ts=6b1a9972 cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=w4iBseYOevZNgTq6XocA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
 
-Hi James E.J. Bottomley, Martin K. Petersen
-
-On 11:06 Thu 10 Dec     , Yixun Lan wrote:
-> This series try to add UFS support for SpacemiT K3 SoC, the controller
-> components consists of System Bus Interface Unit, UFS Host Controller
-> Interface, UFS Transport Protocol Layer, UFS Host Registers, Device
-> Management Entity (DME), Transport Layer, Network Layer, Data Link
-> Layer, PHY Adapter Layer, and M-PHY Interface. A more detail functional
-> block diagram can be found in SpacemiT website, chapter 9.7.3 [1]
+On 12/4/2026 1:10 PM, Bryan O'Donoghue wrote:
+> On 04/12/2026 07:53, Atanas Filipov wrote:
+>> Add the Titan camera NoC of SC7280. It is an interconnect provider for
+>> the camera clients, with one node per camera NoC port and one node for
+>> the camera AHB path. Compared to SM8250, it has no GCC camera AHB clock
+>> and no camera core AHB clock, and the camera NoC registers are at a
+>> different address.
+>>
+>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> ---
+>>   .../interconnect/qcom,sc7280-cam-icc.yaml     | 156 ++++++++++++++++++
+>>   .../interconnect/qcom,sc7280-cam-icc.h        |  21 +++
+>>   2 files changed, 177 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/interconnect/ 
+>> qcom,sc7280-cam-icc.yaml
+>>   create mode 100644 include/dt-bindings/interconnect/qcom,sc7280-cam- 
+>> icc.h
+>>
+>> diff --git a/Documentation/devicetree/bindings/interconnect/ 
+>> qcom,sc7280-cam-icc.yaml b/Documentation/devicetree/bindings/ 
+>> interconnect/qcom,sc7280-cam-icc.yaml
+>> new file mode 100644
+>> index 000000000000..2d8bc60dd3be
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam- 
+>> icc.yaml
+>> @@ -0,0 +1,156 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/interconnect/qcom,sc7280-cam- 
+>> icc.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Qualcomm SC7280 Titan camera NoC
+>> +
+>> +maintainers:
+>> +  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> +
+>> +description:
+>> +  The camera NoC connects the camera blocks to the multimedia NoC and
+>> +  DDR. It has one node for each camera NoC port and one node for the
+>> +  camera AHB (config) path. Clients request bandwidth on paths that
+>> +  start at these nodes.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - qcom,sc7280-cam-icc
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: GCC camera HF AXI clock
+>> +      - description: GCC camera SF AXI clock
+>> +      - description: CPAS AHB clock
+>> +      - description: camera NoC AXI clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: gcc_axi_hf
+>> +      - const: gcc_axi_sf
+>> +      - const: cpas_ahb
+>> +      - const: camnoc_axi
 > 
+> The last two should probably just be "ahb" and "axi"
+>
 
-Just want to ping this patch and wonder if there is any chance to
-queue it for v7.5 merge window, or already too late?
+Agreed, this will be done in v3.
 
-There still are three reports from sashiko [3] which I don't consider
-as real problem, but rather than nitpick.. 
-
-The only problem I've seen for now, is boards using YMTC UFS storage,
-which need to do specific step - "change to FASTAUTO, then FAST", 
-see patch [4], this patch probably needs more development time,
-confirm and clarify with SoC vendor side and do experiment to verify,
-I'd expect it to be iterated separately, base on top of this one.
-
-What do you think? Please let me know, thank you!
-
-Link: https://lore.kernel.org/all/sashiko-outbox-260905@kernel.org/ [3]
-Link: https://lore.kernel.org/all/20261124-fastauto-v1-1-32ec8da5af04@exein.io/ [4]
-
-
-Yixun Lan
-
-> The DTS patch has been set in this series [2], Please grab and apply
-> if want to test.
+>> +
+>> +  power-domains:
+>> +    items:
+>> +      - description: Titan top GDSC
+>> +      - description: CX power domain, for the camera NoC clock rate
+>> +
+>> +  power-domain-names:
+>> +    items:
+>> +      - const: top
+>> +      - const: cx
+>> +
+>> +  operating-points-v2: true
+>> +
+>> +  opp-table:
+>> +    type: object
+>> +
+>> +  interconnects:
+>> +    items:
+>> +      - description: config path from the CPU to the camera config space
+>> +      - description: camera NoC HF port to DDR
+>> +      - description: camera NoC SF port to DDR
+>> +
+>> +  interconnect-names:
+>> +    items:
+>> +      - const: cfg
+>> +      - const: hf
+>> +      - const: sf
+>> +
+>> +  '#interconnect-cells':
+>> +    const: 2
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - interrupts
+>> +  - clocks
+>> +  - clock-names
+>> +  - power-domains
+>> +  - power-domain-names
+>> +  - operating-points-v2
+>> +  - interconnects
+>> +  - interconnect-names
+>> +  - '#interconnect-cells'
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/qcom,camcc-sc7280.h>
+>> +    #include <dt-bindings/clock/qcom,gcc-sc7280.h>
+>> +    #include <dt-bindings/interconnect/qcom,icc.h>
+>> +    #include <dt-bindings/interconnect/qcom,sc7280.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/power/qcom,rpmhpd.h>
+>> +
+>> +    interconnect@ac9f000 {
+>> +        compatible = "qcom,sc7280-cam-icc";
 > 
-> Enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND,
-> This allows the device auto-bkops to be always enabled except
-> during suspend (both runtime and suspend), with this feature,
-> the BKOPS interrupt (log below) isn't reported anymore.
+> We have "camcc" so IMO this should just be "camicc" minus the hyphenation.
+>
+
+Agreed. v3 will use "qcom,sc7280-camicc", and the same for sm8250 and
+sa8775p.
+
+Thanks,
+Atanas
+
+> Otherwise this looks pretty good to me.
 > 
-> [  806.710763] ufshcd-spacemit c0e00000.ufshc: ufshcd_bkops_exception_event_handler: device raised urgent BKOPS exception for bkops status 1
-> 
-> Link: https://spacemit.com/community/document/info?nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/09_memory_storage.md&lang=en [1]
-> Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
-> Signed-off-by: Yixun Lan <dlan@kernel.org>
 > ---
-> Changes in v11:
-> - depend RESET_CONTROLLER
-> - use warn limited print
-> - handle return value of ufshcd_dme_set()
-> - drop ufs_spacemit_host which not used
-> - make ufs_spacemit_dme_attr_val as vendor specific
-> - rework ufs_spacemit_pwr_change_notify() for configuring M-PHY
-> - rework ufs_spacemit_check_hibern8(), use jiffies time delay
-> - Link to v10: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org
-> 
-> Changes in v10:
-> - clean up some unncessary documentation comments
-> - fix check of ufs_spacemit_uniprov1p6_init()
-> - drop header files and macros
-> - drop a duplicate tag
-> - Link to v9: https://patch.msgid.link/20261128-08-k3-ufs-support-v9-0-d27deb096d1e@kernel.org
-> 
-> Changes in v9:
-> - return check of ufs_spacemit_dme_set()
-> - drop spacemit_ufs_set_dev_cap()
-> - log ->saved_err 
-> - sort macro definition
-> - Link to v8: https://patch.msgid.link/20261116-08-k3-ufs-support-v8-0-e3b256972dd4@kernel.org
-> 
-> Changes in v8:
-> - enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND
-> - rename to "ref_clk", see explanation in patch
-> - add delay between enable clk & deassert reset
-> - respect bRefClkGatingWaitTime, add wait delay
-> - drop comment of ufs_hba_spacemit_vops, which got CI complaint
-> - rebase to v7.4-rc1
-> - Link to v7: https://patch.msgid.link/20261002-08-k3-ufs-support-v7-0-bb39007ff9ae@kernel.org
-> 
-> Changes in v7:
-> - check err return value of ufs_spacemit_quirk_host_pa_saveconfigtime()
-> - Link to v6: https://patch.msgid.link/20260921-08-k3-ufs-support-v6-0-3479768a2299@kernel.org
-> 
-> Changes in v6:
-> - drop unused macro and dev_req_params
-> - use global PX_xx macros
-> - fix axi clock name
-> - drop dts patch
-> - collect tags
-> - Link to v5: https://patch.msgid.link/20260916-08-k3-ufs-support-v5-0-1f5d71f1027d@kernel.org
-> 
-> Changes in v5:
-> - adjust clock names
-> - add runtime power support
-> - collect tags
-> - Link to v4: https://patch.msgid.link/20260908-08-k3-ufs-support-v4-0-22aa2bd97d3b@kernel.org
-> 
-> Changes in v4:
-> - fix clock and reset settings
-> - drop function which retrieve value of tx_lanes
-> - propagate return error of ufs_spacemit_dme_set()
-> - check return value ufs_spacemit_check_hibern8()
-> - drop call to ufshcd_vops_phy_initialization()
-> - handle compiling warning if CONFIG_OF not enabled
->  add __maybe_unused to ufs_spacemit_of_match
-> - Link to v3: https://patch.msgid.link/20260806-08-k3-ufs-support-v3-0-037fb322acdb@kernel.org
-> 
-> Changes in v3:
-> - collect tags
-> - fix dt-binding warning reported-by sashiko
-> - fix low freq in opp-2 table
-> - fix err checking in check_hibern8()
-> - propagate err code in link_startup_notify()
-> - update documents for event_notify()
-> - ufs clock driver is merged into v7.3-rc1, update cover letter
-> - Link to v2: https://patch.msgid.link/20260725-08-k3-ufs-support-v2-0-45036a2a2418@kernel.org
-> 
-> Changes in v2:
-> - fix missing interrupts property
-> - move ufs node to k3-com260.dtsi
-> - convert freq-table-hz to operating-points-v2
-> - rework reset_control, fix header and drop global variable
-> - drop dump_host_regs() debug interface
-> - converge and refactor dme_set() operations
-> - massive reduce of busy delay() loops
-> - drop vendor specific hce_enable_notify(), fallback to default
-> - drop unused member from struct ufs_spacemit_host
-> - add COMPILE_TEST support to Kconfig
-> - comment style fix
-> - Link to v1: https://patch.msgid.link/20260702-08-k3-ufs-support-v1-0-1a64a3ab128f@kernel.org
-> 
-> ---
-> Yixun Lan (2):
->       scsi: ufs: spacemit: dt-bindings: Add UFS controller for K3 SoC
->       scsi: ufs: spacemit: k3: Add UFS Host Controller driver
-> 
->  .../devicetree/bindings/ufs/spacemit,k3-ufshc.yaml |  56 ++
->  drivers/ufs/host/Kconfig                           |  13 +
->  drivers/ufs/host/Makefile                          |   1 +
->  drivers/ufs/host/ufs-spacemit.c                    | 610 +++++++++++++++++++++
->  drivers/ufs/host/ufs-spacemit.h                    |  52 ++
->  5 files changed, 732 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20260605-08-k3-ufs-support-c8b308e415e2
-> 
-> Best regards,
-> --  
-> Yixun Lan <dlan@kernel.org>
-> 
+> bod
+
