@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918418;
-	b=DePL+XiBgkiDOaEbhGJ1uYck+fi7Ttjq/571XZ6UxYfKsIPl0XyyfuVyAWZbSsd8+gzW
-	 b2PRViKlxZ1/VngEsdwq+XgMHbWnvMKIoQ1HBJuzPQ7XmlSw4yQS/FToL11dMOk6h/3W8
-	 mtCnN18JKtp7knR5hnqvxUWXVabEfTG/cfyQ0X5SCJg2ED5qmI1pXAY9B/Pqk3s7yv1AK
-	 BBEaFR277reNT84GkIgs6rPW+hlwsmaJgqRy9skkO0INFxAdWu4dz02NiObEz4tdv0E9A
-	 VbusfHakcZuU7ifn8dKNdSyIA8drPMGqqCTzP6ln2dpi9yFZeFJtv0/uMDTjwYhY9KA==
+	t=1796918419;
+	b=Drhh6oPiFJYscP6JBt0z7HeJeWYWt7dSf1+gc4lNdLWKdImfbucMIx1glpXbgfZxBrcz
+	 9OpYdVkijDm4xdyyis+j8GqrFD6K/YutgrgCpwAhuIm3dNRND9L0qLh7OSMuB8EMB8Zco
+	 lGbnWwAL6pk8/5Ci7j3nwH/olGr3SfaPWGoqtcd9X/q3dbtGex/XjnUpyT+Xb7RhWFxmi
+	 sjQQu/0fbICkFZKFi3MMx06T42G6Fu7ZHEWDzr1Nu9VzJ1ejrhUDflQQefXslIo/ktdTQ
+	 MkQ83/eKQKRHsd5QKY6ts0k5L7Y1+AtYj8rT4wTDd2tJr8xPQfqlOroJ1Td8dVoLm+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
-	b=OfV8NsYnWlmJ55BoW3L65Xr7rdSb1iEpBJdyedtlPBWJ5mHOSwwvw9pgY/sMDWkJvcWn
-	 uvpPCrKYDazBX0BmRR4plHG/kI+LySzDGBgjkwfxLszuIyC1PMwhVXfo7/2zWoyztBpyH
-	 RBLiFoMQlO4SHXzspCe0YIj0wO73771K2nW+fqY6XzV3R6IRkKTSJp3/s1OECcZycqemA
-	 /KNVXSyTv85kJcIRzB7kvTd6N0F2ADuBM9HEZ3COWrkRtcafDVySvxTEKxO8Y+/QpI3lN
-	 S9FF02nm314E7wIzvm3LQ21vLzrt31cFRXv4ykA2ATtqSTAEzCBB+PAxDlj553Z45aA==
+	bh=tobZmMGtRBuFFSZ+vh9BqFTt6CHiTaTweyWiLz0EzAI=;
+	b=eeBdIyEkcpb8yZH1Bn5dYPZfcO/KKPqmwLRLolgXP/F6XD6w5S4BF9kr9IPlaQV5DlVg
+	 iFB8j5Wp+9eMmNWQpcudcYP9YHvtvxQohXB9aLMS40z/cbszLwPOmDeM3K7FYdCZv8Yfu
+	 rMJuUevOSqRsrYucxvFJlFQH7UY3ojbokRm0V5lUcBxjvgVEwK87iEsRhX3AU0wP4yny6
+	 zhhxAsiEdJ7s0Hwkcr4E2AY3WPDouBCfObtbCzw3qBFBxutBYe/SapVmaYWVOPrIzhWz4
+	 3xh8BPc7s4IkKFuk19eX7iINXR5jOtW/53dPsHsAAzV2/FbFfoixEb5mGiKtggepo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PlFZzu50;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DN8QSQcv;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBB560A2622
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBB560A2622
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AE060A261F
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 16:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97AE060A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PlFZzu50
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1450150f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:00:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DN8QSQcv
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1339589f8f.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 08:00:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918416; x=1797523216; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796918417; x=1797523217; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
-        b=PlFZzu50z6/vk5srpWBUHW+twKjoCvUnBWy3oYWbQAFhvACAgDHK1hVBg2mqcTSyHq
-         hE4aTPJ12XVvsZtVWBmxHQaz2VcM3m7k1qntaFqHtLQSBOfhVD25o3wHu/+Km/iTcJWS
-         2smz+vh+6GO6+fha8JIws8vb84p0nBUJlVZaEmNCQTgOF5DcPkBhnyPY1uq/fYB8PFsf
-         U3NpTsvQTCQfandZTaamD2bblvTd7eY9Y37TjE3Qngs8TQcGVXEfRK3P95HXKpDDna6K
-         ClVzso4Dw7TGr0+YTuQq7xS+YESI7p4P2l7a7jA1yN7ZSmt3dL0VyCkM4pSv9eve+dzc
-         w+VQ==
+        bh=tobZmMGtRBuFFSZ+vh9BqFTt6CHiTaTweyWiLz0EzAI=;
+        b=DN8QSQcv/Zp5lpMZ5pBahitz+1p1uQeYukxArsaLXhyW7AeTgGR7o/V9DUN6M8Foaq
+         7QwIyLLCW/BlWKiSjzOmBVxO7fx5sGlzKF6RHPt1mIHScx4TB2mQ95iAb1CHFkuZtV1Z
+         MUdTTUOSNA7a06t0QLMoIU+ftI5FzuyxSXh3u16grT6Jn0gRnFLpKRD4gspWWNiYbHFB
+         AJrJ5JZxDwEBsCiumfpnPieF6i1VuegBTllzlzFlTX2uDytEFUCNuxeivYh81sClaDbJ
+         awfl1SDCFS66ArElri2DzD8nUS6mJ1YGsvscGDdS9tUnuhtiIX0T0ix+BhkCtBf0jRVr
+         mIQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918416; x=1797523216;
+        d=1e100.net; s=20260707; t=1796918417; x=1797523217;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=P+GjEoE6zE39F+Y1MbFCGnvMk70bg571h5KPMw/Xmxc=;
-        b=qCHp8sjb6fjJ0VHDBN0+Culgu0luF6egQVPtagmBcRgreNDnlz7xFgSbEscjSn4fZG
-         TyF29bC1WPF2OzhohtMUEgzlhdpzeXbMxIcUgg3JXvPcKzMI2qEpqbe8TtzUiYdO0FDE
-         1zlZ4vSl5Mc2O3ZnevP0XZO/qktDeujkzexGcTh5UD+5cwcZd74oxrElCorBYLWTBczb
-         2kXAYejYEaWYA7sURTMhyMeVl2k9NVvZH0ZNEYQMIqzPizvhNsY1/DVkTe6xO+VGtiW2
-         lKJJ5h5ARkHdFMGEy2z65gj2qMs+IM9IP1vr5FaH+kiiInQgFRINCPRhSQVZ0iL3Wtqw
-         NV/A==
-X-Forwarded-Encrypted: i=1; AL+hErHx1cTfnvYusFU/m21rlczG1sbdUzZy/RPkZo6crzG0Ng2J95R1Wq7LoTtIspuiC/VjNdVmsNj7+aBb@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFy28FnJTsCKBqqNIuJxsSFhaItMfg82oVgtRQv+J6hlUqIHUB
-	umjEwgVezXyBt1aO3Gc0Z59GEyOj9IvFBN+jA8PjpLUSLBPyQgeEnmAc
-X-Gm-Gg: AZFdTZdWEo2C9vfydH6ratonBtH+7KboKvsqyjXVlBJYzZUFeltTj+f1cEseunjhXdY
-	r8cuoV/c5MeRjHzjffd/85T6G/0B7IOylKgDBI0aUN5umcu0uENk8m8ylP6wHH/Hn3oVyVHsiNd
-	rUQjuo69GU90ZPuNDXP2BeiAlux8rY+Vu0ySLW3Vgco/ZSAflYDKfAmMsSBbA8kd1N4nkWdyyMz
-	+lqKRIZffLN6dCL3pzs/aDK27xtXYF6FpGBe4gTflZ7PtK9AYfgHAs7+WvN1iZFzFLddmkD9aq/
-	RfyK07AGO/lz7Jg0LXB8w4KxP8xApOl0IN/Nlo0HP06BAjua/lqRH7J612Nt/aL+Wi89l+hYewJ
-	j/ySWCiNt+62Eks7DZE5yw3mvcTMkR28Y3AniR15TWRwuKk6fndRgzogEOM/d8U47pbab6a8Hhp
-	eeaP5PPfVqEWpJgmrDvxFBhaTj89BD+Ytngy9jHUDsR2BvRPLltVwxs8yWtsUN3zxpYua6+xW7I
-	ylX9zR4dVEwyhJOuagwzoge2zyUfHygGXPUyD82LuieVZl54ksWUEb/dTbQxa6A6TkbQT8R1h3G
-	pK7cvpnfQGsppL0SkTEwZRx86XTZFqKUDWq0r6KjlObZeOK4yWDXagYAPELK3jLBrODzHCWPNLS
-	O5ylXONFbxSkZOw==
-X-Received: by 2002:a05:6000:188e:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e046db9a4cmr12905832f8f.11.1796918415021;
-        Thu, 10 Dec 2026 08:00:15 -0800 (PST)
+        bh=tobZmMGtRBuFFSZ+vh9BqFTt6CHiTaTweyWiLz0EzAI=;
+        b=ICNygaUUY/Adk/i7XsQhTCx+jbLUvHnTNO0/fafrll7jnwX/6G6CI5XkF/IrQy/nTp
+         jU4zkToiQ+9sVnldVvEdhI6n8ADH9dY0CmEBrsulNPEY2Q3TNkZKBuWDNop3r+0CVk5J
+         ICqvb2nzHyL2FYhkOEsrmNeEF0BNbsE2lEXWnUNDKCmeOV7iQZNUIhPxC2GXwDi1nnRd
+         Kc0ZW+t1ZHbKHPjbPiNNITpjtKA8Wy5A5eyDRDMj/OmcLeHWbFzSpHw1+CDcH7f+FjKo
+         eaM1tWlS6ZpKCv2b+ZdNG/riFbDL9XNBZI6eFBFbbkkX8JtelEHTPkgD65EBwnnAGUA9
+         pWNg==
+X-Forwarded-Encrypted: i=1; AL+hErFO3EcHLcpIG36FaLQN9u9/QEe/1nsekmUx8daA8iMd9WyBaNiKeQXhQONieNzKFD3OJPX9/ggvEcmr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKjnCmQZbzXzQ0fIUP9woZgrEn1fehD2u8ysQDfX9Hd57Z/a9g
+	ymGC5I7Yt8Pok/g1QssrXD+pe53qwk2YSomu0h1FZ8PfcJBoWYtmofIA
+X-Gm-Gg: AZFdTZc7xsTYfhtLcTZR/geoEN/Bqqqki9l/Wx5S3JKnhtpOPpDFZi5imGEMViuH3fe
+	5fCOXH9+igw9Krgzhqh70LimvG9X/TIhQh00D+C4SWuGNpUHnHoGVj2uafNYZJQWL354tPsU4Ce
+	zHA0Ox5e3ky3Xv4UPmY7T+DSaTcnuqFFFUIf7Ex7i6s+46XA+z1cV2jN01vSWi7LaWKyOrQiwE3
+	/GswUDh7OAruq8tkz9kpa6TKIEO+EoK1pI10/E/GaawYQg2qp4FGhWJnnVAA3O/BHr9rQGmh/XP
+	Y39GRTpzyPnXvhjPjOybOaATimM91gWhM4ZHMs4XgSR0v8lLQn+bUw42GUiFqUE0Ayr82Fy4OoY
+	6GrfG0UaOtmbjsqYxx+eClzh2vcyAHgiCUDHexRRmOgUkD9humw7p+2oKtMraBNPDZKyA3CiS3+
+	6u9vpJdYpIke75gBPoRDUEO5fqHhtl+zgCd8JlJKU4USC0TYKJ61cGykTkv4jMnpjoSh+B3V8kQ
+	KjD1BK/udC1ejhJFehxlNNheeCcnNvgfZBkx25iCz0uxFebMi8yIuvmKPmFxp8pK9/tpyTt6AsJ
+	36eWKoVsA2TcKbPBUcssDQcBiGn2p6nXVOqszmSZlWMZdmX2hIzPfw51+dEps9R/CeU/jArQrg+
+	D7adsAZsbJdbPHQXxBW1V/DAoH02b
+X-Received: by 2002:a5d:5546:0:b0:4d1:73e9:44c2 with SMTP id ffacd0b85a97d-4e047fee778mr9426130f8f.54.1796918416309;
+        Thu, 10 Dec 2026 08:00:16 -0800 (PST)
 Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13936067f8f.43.2026.12.10.08.00.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm13936067f8f.43.2026.12.10.08.00.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:00:14 -0800 (PST)
+        Thu, 10 Dec 2026 08:00:15 -0800 (PST)
 From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Date: Thu, 10 Dec 2026 17:00:02 +0100
-Subject: [PATCH v4 3/4] arm64: dts: imx8m{m,p}-verdin: Add shared OV5640
+Date: Thu, 10 Dec 2026 17:00:03 +0100
+Subject: [PATCH v4 4/4] arm64: dts: imx8mp-verdin: Add Mezzanine OV5640
  overlays
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-verdin-imx8mp-hmp-camera-ready-v4-3-cdd99c8793e2@toradex.com>
+Message-Id: <20261210-verdin-imx8mp-hmp-camera-ready-v4-4-cdd99c8793e2@toradex.com>
 References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
 In-Reply-To: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -113,200 +113,344 @@ X-Mailer: b4 0.16.0
 
 From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 
-The current and legacy Toradex OV5640 camera modules use the same connector
-on Verdin iMX8M Mini and Verdin iMX8M Plus. Keeping SoC and carrier GPIO
-references in the overlays would require a separate camera description for
-every combination.
+The Verdin iMX8M Plus exposes its second MIPI CSI-2 interface through the
+Verdin iMX8M Plus Mezzanine. Add overlays for using a Toradex OV5640 camera
+on this interface.
 
-Use the connector nexus and stable CSI_1 media labels to describe the
-camera once. Keep separate variants only for the current 27 MHz and legacy
-24 MHz camera oscillators.
+The Mezzanine can route the camera control signals through two jumper
+configurations. Describe each configuration as a GPIO nexus mapping so the
+camera description remains independent of the physical routing.
 
-Build both DTBOs for installation and compose each with the two Verdin
-Development Board DTBs to validate the module integrations.
+The default positions share the native CSI_1 GPIOs and are intended for a
+single camera. The alternate positions permit simultaneous native and
+Mezzanine cameras, but conflict with the touch reset and backlight enable
+GPIOs of the Mezzanine LVDS display.
 
+The Mezzanine is specific to Verdin iMX8M Plus, so the overlays refer to
+the SoC's I2C bus, CSI receiver and capture engine directly.
+
+The current camera set uses a 27 MHz on-board oscillator. The legacy camera
+module uses 24 MHz, so provide variants for both.
+
+Link: https://developer.toradex.com/hardware/verdin-som-family/add-ons/verdin-imx8m-plus-mezzanine/
 Link: https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
 Link: https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
 Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
 ---
- arch/arm64/boot/dts/freescale/Makefile             | 10 +++
- .../dts/freescale/imx8m-verdin-ov5640-24mhz.dtso   | 17 ++++++
- .../boot/dts/freescale/imx8m-verdin-ov5640.dtsi    | 71 ++++++++++++++++++++++
- .../boot/dts/freescale/imx8m-verdin-ov5640.dtso    | 18 ++++++
- 4 files changed, 116 insertions(+)
+ arch/arm64/boot/dts/freescale/Makefile             | 19 ++++++
+ ...din-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtso | 21 ++++++
+ ...dev-mezzanine-ov5640-24mhz-default-jumpers.dtso | 19 ++++++
+ ...mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi | 28 ++++++++
+ ...mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtso | 21 ++++++
+ ...erdin-dev-mezzanine-ov5640-default-jumpers.dtsi | 33 ++++++++++
+ ...erdin-dev-mezzanine-ov5640-default-jumpers.dtso | 20 ++++++
+ .../imx8mp-verdin-dev-mezzanine-ov5640.dtsi        | 77 ++++++++++++++++++++++
+ 8 files changed, 238 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index a86861e3d801..b643605b875f 100644
+index b643605b875f..5e7fc49139fe 100644
 --- a/arch/arm64/boot/dts/freescale/Makefile
 +++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -127,6 +127,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8dxl-hummingboard-telematics.dtb
- 
- dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdp-mba8xx.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8dxp-tqma8xdps-mb-smarc-2.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640-24mhz.dtbo
-+dtb-$(CONFIG_ARCH_MXC) += imx8m-verdin-ov5640.dtbo
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-beacon-kit.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-cbase.dtb
- 
-@@ -292,6 +294,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-nau8822-btl.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640-24mhz.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-ov5640.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev-uart4-mcu.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mm-verdin-wifi-dev.dtb
-@@ -315,6 +319,8 @@ imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := imx8mm-
- imx8mm-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2-dtbs := imx8mm-verdin-wifi-dev.dtb \
- 	imx8mm-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
- imx8mm-verdin-wifi-dev-nau8822-btl-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
-+imx8mm-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
-+imx8mm-verdin-wifi-dev-ov5640-dtbs := imx8mm-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
- imx8mm-verdin-wifi-dev-tdx-panel-cap-touch-7inch-dsi-dtbs := imx8mm-verdin-wifi-dev.dtb \
- 	imx8mm-verdin-tdx-panel-cap-touch-7inch-dsi.dtbo
- imx8mm-verdin-wifi-dev-uart4-mcu-dtbs := imx8mm-verdin-wifi-dev.dtb imx-tdx-uart-mcu.dtbo
-@@ -815,6 +821,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch
+@@ -802,6 +802,10 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw73xx-2x.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw74xx.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw75xx-2x.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-venice-gw82xx-2x.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-ov5640-24mhz-default-jumpers.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtbo
+@@ -818,6 +822,11 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dahlia.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-dual-ov5640.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-ov5640-24mhz-default-jumpers.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-ov5640-alt-jumpers.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-ov5640-default-jumpers.dtb
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtb
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtb
  dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-nau8822-btl.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640-24mhz.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev-ov5640.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-ivy.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1.dtb
-@@ -837,6 +845,8 @@ imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2-dtbs := \
+@@ -838,6 +847,16 @@ imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v1-dtbs := \
+ imx8mp-verdin-wifi-dev-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2-dtbs := \
  	imx8mp-verdin-wifi-dev.dtb \
- 	imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v2.dtbo
- imx8mp-verdin-wifi-dev-nau8822-btl-dtbs := imx8mp-verdin-wifi-dev.dtb imx-tdx-nau8822-btl.dtbo
-+imx8mp-verdin-wifi-dev-ov5640-24mhz-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640-24mhz.dtbo
-+imx8mp-verdin-wifi-dev-ov5640-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo
- imx8mp-verdin-wifi-mallow-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
- 	imx8mp-verdin-wifi-mallow.dtb \
- 	imx8mp-verdin-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
+ 	imx8mp-verdin-dsi-to-lvds-tdx-panel-cap-touch-10inch-v2.dtbo
++imx8mp-verdin-wifi-dev-dual-ov5640-dtbs := imx8mp-verdin-wifi-dev.dtb imx8m-verdin-ov5640.dtbo \
++	imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtbo
++imx8mp-verdin-wifi-dev-mezzanine-ov5640-24mhz-alt-jumpers-dtbs := imx8mp-verdin-wifi-dev.dtb \
++	imx8mp-verdin-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtbo
++imx8mp-verdin-wifi-dev-mezzanine-ov5640-24mhz-default-jumpers-dtbs := imx8mp-verdin-wifi-dev.dtb \
++	imx8mp-verdin-dev-mezzanine-ov5640-24mhz-default-jumpers.dtbo
++imx8mp-verdin-wifi-dev-mezzanine-ov5640-alt-jumpers-dtbs := imx8mp-verdin-wifi-dev.dtb \
++	imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtbo
++imx8mp-verdin-wifi-dev-mezzanine-ov5640-default-jumpers-dtbs := imx8mp-verdin-wifi-dev.dtb \
++	imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtbo
+ imx8mp-verdin-wifi-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
+ 	imx8mp-verdin-wifi-dev.dtb \
+ 	imx8mp-verdin-dev-mezzanine-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtso
 new file mode 100644
-index 000000000000..91b71530074d
+index 000000000000..d48f44871c3b
 --- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640-24mhz.dtso
-@@ -0,0 +1,17 @@
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-alt-jumpers.dtso
+@@ -0,0 +1,21 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (c) Toradex
 + *
-+ * Toradex CSI Camera Module 5MP OV5640 with 24 MHz oscillator on Verdin CSI_1.
++ * Toradex CSI Camera Module 5MP OV5640 with 24 MHz oscillator on the Verdin
++ * iMX8M Plus Mezzanine with alternate GPIO jumper positions.
++ * These positions support two cameras but use Verdin GPIO_2 and GPIO_4,
++ * which the Mezzanine LVDS display uses for touch reset and backlight enable.
 + *
 + * https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
++ * https://developer.toradex.com/hardware/verdin-som-family/add-ons/verdin-imx8m-plus-mezzanine/
 + */
 +
 +/dts-v1/;
 +/plugin/;
 +
-+#include "imx8m-verdin-ov5640.dtsi"
++#include "imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi"
 +
-+&clk_ov5640_osc {
++&clk_ov5640_mezz_osc {
 +	clock-frequency = <24000000>;
 +};
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-default-jumpers.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-default-jumpers.dtso
 new file mode 100644
-index 000000000000..1234245f96aa
+index 000000000000..a5dd40013929
 --- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtsi
-@@ -0,0 +1,71 @@
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-24mhz-default-jumpers.dtso
+@@ -0,0 +1,19 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (c) Toradex
 + *
-+ * Common device tree include for Toradex OV5640 CSI camera on Verdin CSI_1.
++ * Toradex CSI Camera Module 5MP OV5640 with 24 MHz oscillator on the Verdin
++ * iMX8M Plus Mezzanine.
++ *
++ * https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640/
++ * https://developer.toradex.com/hardware/verdin-som-family/add-ons/verdin-imx8m-plus-mezzanine/
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include "imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtsi"
++
++&clk_ov5640_mezz_osc {
++	clock-frequency = <24000000>;
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi
+new file mode 100644
+index 000000000000..c5352cd651f2
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi
+@@ -0,0 +1,28 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Common device tree include for Toradex OV5640 CSI camera on the Verdin
++ * iMX8M Plus Mezzanine with alternate GPIO jumper positions.
++ */
++
++#include "imx8mp-verdin-dev-mezzanine-ov5640.dtsi"
++
++&{/} {
++	verdin_mezz_camera_connector: camera-connector-1 {
++		compatible = "toradex,camera-connector";
++		#gpio-cells = <2>;
++		/*
++		 * CSI_2_GPIO_0_RST (pin 11) - JP5 1-2 - Verdin GPIO_1
++		 * CSI_2_GPIO_1     (pin 22) - JP6 1-2 - Verdin GPIO_2
++		 * CSI_2_GPIO_2     (pin 23) - JP7 1-2 - Verdin GPIO_3
++		 * CSI_2_GPIO_3     (pin 24) - JP8 1-2 - Verdin GPIO_4
++		 */
++		gpio-map = <0 0 &gpio1 0 GPIO_ACTIVE_HIGH>,
++			   <1 0 &gpio1 1 GPIO_ACTIVE_HIGH>,
++			   <2 0 &gpio1 5 GPIO_ACTIVE_HIGH>,
++			   <3 0 &gpio1 6 GPIO_ACTIVE_HIGH>;
++		gpio-map-mask = <0xffffffff 0x0>;
++		gpio-map-pass-thru = <0x0 0xffffffff>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtso
+new file mode 100644
+index 000000000000..61d0268aec3f
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtso
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Toradex CSI Camera Set 5MP OV5640 on the Verdin iMX8M Plus Mezzanine with
++ * alternate GPIO jumper positions.
++ * These positions support two cameras but use Verdin GPIO_2 and GPIO_4,
++ * which the Mezzanine LVDS display uses for touch reset and backlight enable.
++ *
++ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
++ * https://developer.toradex.com/hardware/verdin-som-family/add-ons/verdin-imx8m-plus-mezzanine/
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include "imx8mp-verdin-dev-mezzanine-ov5640-alt-jumpers.dtsi"
++
++&clk_ov5640_mezz_osc {
++	clock-frequency = <27000000>;
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtsi
+new file mode 100644
+index 000000000000..e2e266239fdc
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtsi
+@@ -0,0 +1,33 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Common device tree include for Toradex OV5640 CSI camera on the Verdin
++ * iMX8M Plus Mezzanine with default GPIO jumper positions.
++ */
++
++#include "imx8mp-verdin-dev-mezzanine-ov5640.dtsi"
++
++&{/} {
++	verdin_mezz_camera_connector: camera-connector-1 {
++		compatible = "toradex,camera-connector";
++		#gpio-cells = <2>;
++		/*
++		 * CSI_2_GPIO_0_RST (pin 11) - JP5 2-3 - Verdin GPIO_5_CSI
++		 * CSI_2_GPIO_1     (pin 22) - JP6 2-3 - Verdin GPIO_6_CSI
++		 * CSI_2_GPIO_2     (pin 23) - JP7 2-3 - Verdin GPIO_7_CSI
++		 * CSI_2_GPIO_3     (pin 24) - JP8 2-3 - Verdin GPIO_8_CSI
++		 */
++		gpio-map = <0 0 &gpio1 7 GPIO_ACTIVE_HIGH>,
++			   <1 0 &gpio1 8 GPIO_ACTIVE_HIGH>,
++			   <2 0 &gpio4 3 GPIO_ACTIVE_HIGH>,
++			   <3 0 &gpio4 1 GPIO_ACTIVE_HIGH>;
++		gpio-map-mask = <0xffffffff 0x0>;
++		gpio-map-pass-thru = <0x0 0xffffffff>;
++	};
++};
++
++&ov5640_mezz {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtso
+new file mode 100644
+index 000000000000..4bf757906fd4
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtso
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Toradex CSI Camera Set 5MP OV5640 on the Verdin iMX8M Plus Mezzanine.
++ * The default jumper positions share GPIOs with the Verdin CSI_1 interface
++ * and do not support using both camera connectors at the same time.
++ *
++ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
++ * https://developer.toradex.com/hardware/verdin-som-family/add-ons/verdin-imx8m-plus-mezzanine/
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include "imx8mp-verdin-dev-mezzanine-ov5640-default-jumpers.dtsi"
++
++&clk_ov5640_mezz_osc {
++	clock-frequency = <27000000>;
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640.dtsi
+new file mode 100644
+index 000000000000..085b10530a8f
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-dev-mezzanine-ov5640.dtsi
+@@ -0,0 +1,77 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Copyright (c) Toradex
++ *
++ * Common device tree include for Toradex OV5640 CSI camera on the Verdin
++ * iMX8M Plus Mezzanine.
 + */
 +
 +#include <dt-bindings/gpio/gpio.h>
 +
 +&{/} {
-+	clk_ov5640_osc: ov5640-xclk {
++	clk_ov5640_mezz_osc: ov5640-mezzanine-xclk {
 +		compatible = "fixed-clock";
 +		#clock-cells = <0>;
 +	};
 +
-+	reg_ov5640: regulator-camera {
++	reg_verdin_mezz_csi: regulator-mezzanine-csi {
 +		compatible = "regulator-fixed";
-+		/* CAM_1_CON_PWRCTRL, pin 24 */
-+		gpios = <&verdin_csi_1_connector 3 GPIO_ACTIVE_HIGH>;
++		/* CSI_2_GPIO_3, pin 24 */
++		gpios = <&verdin_mezz_camera_connector 3 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
-+		regulator-name = "V_CSI";
++		regulator-name = "V_CSI_MEZZ";
 +		startup-delay-us = <5000>;
 +	};
 +};
 +
-+&verdin_csi_1_capture {
++&isi_0 {
 +	status = "okay";
 +};
 +
-+/* Verdin I2C_4_CSI */
-+&verdin_i2c_4_csi {
++/* Verdin I2C_2_DSI (Mezzanine JP3 and JP4 in position 2-3) */
++&i2c2 {
 +	#address-cells = <1>;
 +	#size-cells = <0>;
 +
 +	status = "okay";
 +
-+	camera@3c {
++	ov5640_mezz: camera@3c {
 +		compatible = "ovti,ov5640";
 +		reg = <0x3c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
-+		clocks = <&clk_ov5640_osc>;
++		clocks = <&clk_ov5640_mezz_osc>;
 +		clock-names = "xclk";
-+		AVDD-supply = <&reg_ov5640>;
-+		DOVDD-supply = <&reg_ov5640>;
-+		DVDD-supply = <&reg_ov5640>;
-+		/* CAM_1_CON_PWRDWN, pin 22 */
-+		powerdown-gpios = <&verdin_csi_1_connector 1 GPIO_ACTIVE_HIGH>;
-+		/* CAM_1_CON_RST, pin 11 */
-+		reset-gpios = <&verdin_csi_1_connector 0 GPIO_ACTIVE_LOW>;
++		AVDD-supply = <&reg_verdin_mezz_csi>;
++		DOVDD-supply = <&reg_verdin_mezz_csi>;
++		DVDD-supply = <&reg_verdin_mezz_csi>;
++		/* CSI_2_GPIO_1, pin 22 */
++		powerdown-gpios = <&verdin_mezz_camera_connector 1 GPIO_ACTIVE_HIGH>;
++		/* CSI_2_GPIO_0_RST, pin 11 */
++		reset-gpios = <&verdin_mezz_camera_connector 0 GPIO_ACTIVE_LOW>;
 +
 +		port {
-+			ov5640_to_verdin_csi_1_rx: endpoint {
++			ov5640_mezz_to_mipi_csi_1: endpoint {
 +				clock-lanes = <0>;
 +				data-lanes = <1 2>;
-+				remote-endpoint = <&verdin_csi_1_rx_in>;
++				remote-endpoint = <&mipi_csi_1_in>;
 +			};
 +		};
 +	};
 +};
 +
-+&verdin_csi_1_rx {
++&mipi_csi_1 {
 +	status = "okay";
-+};
 +
-+&verdin_csi_1_rx_port {
-+	verdin_csi_1_rx_in: endpoint {
-+		data-lanes = <1 2>;
-+		remote-endpoint = <&ov5640_to_verdin_csi_1_rx>;
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			mipi_csi_1_in: endpoint {
++				data-lanes = <1 2>;
++				remote-endpoint = <&ov5640_mezz_to_mipi_csi_1>;
++			};
++		};
 +	};
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
-new file mode 100644
-index 000000000000..332811f53743
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx8m-verdin-ov5640.dtso
-@@ -0,0 +1,18 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * Toradex CSI Camera Set 5MP OV5640 on Verdin CSI_1.
-+ *
-+ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
-+ * https://www.toradex.com/accessories/csi-camera-ov5640
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+#include "imx8m-verdin-ov5640.dtsi"
-+
-+&clk_ov5640_osc {
-+	clock-frequency = <27000000>;
 +};
 
 -- 
