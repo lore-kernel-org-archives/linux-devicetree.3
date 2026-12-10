@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895352;
-	b=5kUR+VskuhpCEebG7LJ2rniedt0WVWlL7YhhBeuEtbwCYHSY4Pkg/lTtQAaTTIb53u89
-	 V5saaeEVN/bmIcmzhn8zdjpuVgukh71osJ8R5NaeIdRW1FdXNla5mex+9mkZagEuGAjHp
-	 GQlI4CFC3yPsF6bYcqsOWa0Oqdfg+qwKVrAcGgS7GTFkqDKRQhXl783bvYGsn1CSytjzy
-	 I6k/bpXm6U/aT4SkcD3NV/GVcRVKaudyt044mSSSw6R/mF5LCnzp1aFQuKZbvcfRwvff1
-	 +7D2hb5DootjhdVVhgsJ5LRu3ooUHZ0rGX5sbQ2MMlVlf8gkkKRG/31uPE4TToHnNzw==
+	t=1796895457;
+	b=yz0seExAKBtEhh3WV3Juhm/JCC1bu9j+FkNg9VGpMSG8tN+U+WL7dgRWrqJnkUB/t03X
+	 X5fLAx2DFhWtISE9sJ6qXLR2ZAdFTi/vuYA5RjXICPyYZje0QOlfbJB77UwwWvAsNMPC+
+	 KAo8DgQ3A8YQPZvVHvhIXBfhAXkETmSUJBFVFlTm/vxYkUWm+CGys0uFG/KCrlLAZe9X+
+	 FLEE/e3fh/sIUN0HS1RQXiOAunKI4kMlfR47gRIaKWBLEXAZtkXsyVy5qfqnqbo8hJg+z
+	 llzt/i3WF+9/iATCXH4DzEYQbFy5iF90IfWZhSEm8qQkHFclrnmMZ9az+YbPvalGptA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TblnFGDe9OSk9ZxIerIvjPhNnK37wAb1zQPx/Y6Y/Mo=;
-	b=F7W2MQ3aNWNmX7rVg6Bz6gvrecNLN52SqU+H0TacjMPQdo7REGjpfRdHnaJeUobVGxM+
-	 b4IZpjCrATOE1mxm3O/02WsCW66+kEbT95ay5fCqHBR78A7tSUn1+7IytV8bLfzl0WUMf
-	 P4bLvnzRiY2PnwE3Vfo01iwFqqH829J1aJGjJj9HoyBi0SoqnrnUYKtQZlqX1/dM1OPOt
-	 a011uftgUptwrOCKaQOYqFx0dI2YWJu7xrsvmtfu6V4BPuFFij/Xvf9Ib5Esv+21ln+6W
-	 pdkSQhhfeuADCGihR/ZiKT2oclL+ZxyyCiFTgzQQ+jPmObqM6hfadaFUzajbQM2OFtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895457;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4zEr+7veoDmdNO38yw0fIBxZ0DyWVgbfc6UmJWGYb/s=;
+	b=fuqh+qXg6AU7vCsd9WIIaXelrjktaJO3aFDSVTOeYhpJAqLvm8+OCDQWeDxFatPe2hk8
+	 T3o1n6MWoRf4ZX2ihR4gYfL2RInR7PpW5i1zWfaE71yfAUNF71D7/FsmQyDqsJOGskr73
+	 V39XSzrjQSMbAKb7kouwlkRrOVsNTjRRAIj3d8LX3LGIpTSf9EqwLZhF/fj2ztRfEwWFV
+	 3hxiDd1h5BB6VtyYR/UN51ghliWD/jSDNjBm3WLtkKftbjI9vCO9bR9ulBOBvDUpXtcu5
+	 +BVjo92oPC5PjhwleOsu/6F1FNxu4h2Hi+WPSzkyHptpD1Y6c1so8T6Yu1A6IuyLZLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hjou/iN/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Ycr6LA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FC6606A31A;
-	Thu, 10 Dec 2026 09:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CB5606A31D
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 09:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjou/iN/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F3491F0092B;
-	Thu, 10 Dec 2026 09:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1Ycr6LA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFFB31F00A06;
+	Thu, 10 Dec 2026 09:37:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895351;
-	bh=TblnFGDe9OSk9ZxIerIvjPhNnK37wAb1zQPx/Y6Y/Mo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hjou/iN/mqCKJshD+DnQ+8wbRM+RH4cTn+ePqWv8QtPrH+auHSZb5Xx6wg3o0Ou7q
-	 L80tF056MyytWNHnh4UZp91kqcRKtRtxd6uP3qzJXhngiaT2iaQA/RPho3sovucRKQ
-	 q49HRPLwso+G9jz09Ek/3kca/RCg2m6rg2Aph/t6YXt0k2ZpmxzJk4q1ZzuqCl+dV1
-	 3hSx0FIQT2T+0+LAvh41+dgt7zsQAY9/wQYfJCkXa0vq1QQcW8dlURuG2vpdGucyZl
-	 lVNUeWDYLQmMoqSn0iAs5dc/VA4ygk7JJDLA3XWJ1bnBOLAftYqHH38G6xnbELYFbe
-	 lZVv93EagSI2w==
-Date: Thu, 10 Dec 2026 10:35:47 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, kernel@collabora.com
-Subject: Re: [PATCH 1/2] dt-bindings: power: Add IDs for MediaTek MT8196
- Ethernet domains
-Message-ID: <20261210-glorious-tangerine-narwhal-3e8028@quoll>
-References: <20261203-mt8196-net-pmdomain-v1-0-5a2afa7a2486@collabora.com>
- <20261203-mt8196-net-pmdomain-v1-1-5a2afa7a2486@collabora.com>
+	s=k20260515; t=1796895457;
+	bh=4zEr+7veoDmdNO38yw0fIBxZ0DyWVgbfc6UmJWGYb/s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j1Ycr6LAM9y3P+KIMKfy+XdKp2Wr1weR0hdDuJuQKSsZjhoBP+wrggAKHQj4Arc0Q
+	 8dkjPWYn+O+WsAadsW4rOb2YnlBAZg2YWhwaPr0JKwi0i0SlYL385a3mFLt6VGzC7k
+	 UCCf1txAwyrAdtPByGbcG1NGYfyjF0xRUZ71FTBgCla7z8JhII5no8tzc7veC0A9Do
+	 xBFNbNcfvrGDhmdU8XOgET6WG6b5zwfBGICKEoKfBdHJOjuNFEyfSoYN0BD1om766U
+	 MujEk/sX8zNjW8XwjvNu/AQCV2IZUvQHGZh7Asu5g1typjN8ctMsvLigQNFbJQBtaN
+	 LjAb5sQPy0UdA==
+Message-ID: <sashiko-outbox-260694@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 3/8] qcom-tgu: Add TGU driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Songwei Chai" <songwei.chai@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210092122.288828-4-songwei.chai@oss.qualcomm.com>
+References: <20261210092122.288828-1-songwei.chai@oss.qualcomm.com>
+ <20261210092122.288828-4-songwei.chai@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,20 +60,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203-mt8196-net-pmdomain-v1-1-5a2afa7a2486@collabora.com>
+Date: Thu, 10 Dec 2026 09:37:36 +0000
 
-On Thu, Dec 03, 2026 at 03:37:11PM +0100, Arnaud Ferraris wrote:
-> Add the missing power domains for Ethernet-related IPs in MT8196.
-> 
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-> ---
->  include/dt-bindings/power/mediatek,mt8196-power.h | 3 +++
->  1 file changed, 3 insertions(+)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] qcom-tgu: missing pm_runtime_get_noresume() in tgu_remove()
+- [Low] MAINTAINERS: QUALCOMM HARDWARE TRACING DRIVER entry out of
+  alphabetical order
+--
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+commit 4c3ce9bdeffe92df0aa3c0483ea59554ec0af30e
+Author: Songwei Chai <songwei.chai@oss.qualcomm.com>
 
-Best regards,
-Krzysztof
+qcom-tgu: Add TGU driver
 
+This commit adds the Qualcomm Trigger Generation Unit (TGU) AMBA driver
+with basic probe, remove, and sysfs enable/disable support.
+
+[ ... ]
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 3ee846e37066d..b815cc39a11a2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23174,6 +23174,17 @@ S:	Maintained
+>  F:	Documentation/tee/qtee.rst
+>  F:	drivers/tee/qcomtee/
+> =20
+> +QUALCOMM HARDWARE TRACING DRIVER
+> +M:	Songwei Chai <songwei.chai@oss.qualcomm.com>
+> +M:	Jie Gan <jie.gan@oss.qualcomm.com>
+> +M:	Suzuki K Poulose <suzuki.poulose@arm.com>
+> +L:	linux-arm-msm@vger.kernel.org
+> +S:	Maintained
+> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/coresight/linux.git
+> +F:	Documentation/ABI/testing/sysfs-bus-amba-devices-tgu
+> +F:	Documentation/devicetree/bindings/arm/qcom,tgu.yaml
+> +F:	drivers/hwtracing/qcom/
+> +
+>  QUALCOMM TRUST ZONE MEMORY ALLOCATOR
+
+[Severity: Low]
+Should this entry be kept in alphabetical order in MAINTAINERS, between
+"QUALCOMM HAMOA EMBEDDED CONTROLLER DRIVER" and "QUALCOMM HEXAGON
+ARCHITECTURE"?
+
+[ ... ]
+
+> diff --git a/drivers/hwtracing/qcom/tgu.c b/drivers/hwtracing/qcom/tgu.c
+> new file mode 100644
+> index 0000000000000..faa2658cdedbf
+> --- /dev/null
+> +++ b/drivers/hwtracing/qcom/tgu.c
+
+[ ... ]
+
+> +	pm_runtime_put(&adev->dev);
+> +
+> +	return 0;
+> +}
+> +
+> +static void tgu_remove(struct amba_device *adev)
+> +{
+> +	struct device *dev =3D &adev->dev;
+> +	struct tgu_drvdata *drvdata =3D dev_get_drvdata(dev);
+> +
+> +	sysfs_remove_groups(&dev->kobj, tgu_attr_groups);
+> +
+> +	/*
+> +	 * If the device is still enabled through sysfs, disable the hardware
+> +	 * and drop the PM runtime reference taken in tgu_enable_store() so the
+> +	 * usage counter stays balanced. Use the synchronous put: the driver co=
+re
+> +	 * disables runtime PM right after ->remove() returns, and the barrier =
+in
+> +	 * pm_runtime_disable() would cancel a still-queued async idle/suspend,
+> +	 * leaving the runtime-PM state inconsistent.
+> +	 */
+> +	scoped_guard(mutex, &drvdata->lock) {
+> +		if (drvdata->enabled) {
+> +			tgu_disable(drvdata);
+> +			pm_runtime_put_sync(dev);
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Should tgu_remove() call pm_runtime_get_noresume(dev) to balance the
+pm_runtime_put(&adev->dev) in tgu_probe()?
+
+amba_probe() acquires a runtime PM reference via pm_runtime_get_noresume()
+before calling the driver's probe, and amba_remove() drops that reference
+after ->remove() returns:
+
+drivers/amba/bus.c:amba_remove() {
+	...
+	pm_runtime_get_sync(dev);
+	if (drv->remove)
+		drv->remove(pcdev);
+	pm_runtime_put_noidle(dev);
+
+	/* Undo the runtime PM settings in amba_probe() */
+	pm_runtime_disable(dev);
+	pm_runtime_set_suspended(dev);
+	pm_runtime_put_noidle(dev);
+	...
+}
+
+Without a matching pm_runtime_get_noresume() in tgu_remove(), a
+probe/remove cycle leaves a net -1 usage_count imbalance.  If userspace
+writes "on" to power/control (pm_runtime_forbid()), unloading tgu steals
+that reference, leaving usage_count at 0 while runtime_auto is false.
+
+Writing "auto" to power/control then triggers a "Runtime PM usage count
+underflow!" warning in rpm_drop_usage_count(), and reloading the module
+allows runtime-suspend despite power/control reporting "on".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210092122.2888=
+28-1-songwei.chai@oss.qualcomm.com?part=3D3
