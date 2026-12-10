@@ -1,103 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938356;
-	b=PJrpxUIbH9Qc1iFxkoa+cjS07MABf3drmLZCNk5hbZa7btRaxVSbNDRa1sk8slJjfS9y
-	 PiDrEG0qZ5n6JdgrjoPIx5tHJ5bdqHJs5MZmheDV3ekGE+JdB3vafltfsPxcf8a90tpgV
-	 B1O9YRHC1TAqIYGhcpL0WiZb50/CpExVeyUEv2RU54iCTwudzAQISP66Efrxukzx1G+AR
-	 XXpvJyXQh2Qwzso/zl6rKfijNiEUW4/UIP9jjfewpfGjloNsd1tzKBGk+EEeJAcbXPhcF
-	 nRnd7/xsob8jLxFU/uzJMUedcjp5cfqWYxXTorH8YroUG+fwjDJOVu7mMro+NBx3O1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938356;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796938522;
+	b=0BPVedpJoJ2MbUcTd8mW4FG5Jq2ihn2SeGLm+lGqNvg0TfHFZOYE9LTPo0V08F6qBLdT
+	 2bXmND0VnjOS4Yg22LQkZBYiZJgOlapb6o0BtoJ3BlpPu7GKN0HsQ1UQ+l4VJH1ZdnRah
+	 075gq4RMWzBqvFG6P9OoxFD3x7F0LGlVXmpTPzy60IuStvYxa+YASlBj5coVxLEO2GQpn
+	 N4oCkHUeyo7Ozv393Tuh4AcNUvAr9cl9X2R8gueh4AenYs/vzUaac/Uh11nVXyadEwmzr
+	 BtQoN9i6O02OF571oWbXWFN+VSVsSIac+dlt7mgJ8+iDbdBjKz8v9E6jkAED4biNS1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=O1klCBhjYuN0+3EZoSmyma5zhn00Xgm65QyubMV2eb0=;
-	b=QfqyeuRm//GqM6+UjOUa1bDBof0Xsrt/xALBPDiCoLig9z8Fv53doeROYbTU0ZZyVmXW
-	 XgewemO5UGlseMdLLDSHQNDjT1Oa7RgB1C8uby9TeBK+MWiM3Y/2dHKGE314rv5V7Q9kS
-	 H2gZGT1q7/4TXFdhYIJJq7wt4xQzNsWyU4OexLh57kJNpPiwvE514GFiG2AaWXcGnAA9x
-	 BmbT+Ztsy0nEIb8NUaOveoOtaejl+CNRlBDA61mppOV0NRADWO5memjDnwA63wo88MWDW
-	 4UPMocJyn5Ii4c4wwm9NFsW7D2OJX2rRQJ/DzW8jvUA1OSIwJCzCI2Ul/jQo2cJpLjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t67r6p31;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+	b=xgtd9B31Z9YS7D1gOZCpsmYmg4tTw4D2NWsTNvfh/+FgvZRsCP6cRptBi7vmkO2GHfc8
+	 sLkPsAy7iG9v3w7ajNbi/aCg8JFe+4Lf99JHwVZUugeBblaGGeaHHSN8vst89ArLty8UL
+	 cXxJboTYz+fUhPLAr3iJMHLqUR3Dy6i0Bfu7m3NFnZYkxNEGK83OItAO3AB2z/LCQJhr0
+	 LbjbUb7ExYccAm7I/H+vRwCJzOAGSK5txLIL7a9bgVVjapbCfoJi4RZZ9vaONh5euoivA
+	 saT6X1EkDnBzniSifZ4g7ksFv4fo1VY3pnQLRSdarfY53xA1N6rH6WwOBMBJ+ET3pJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=O8mly+bR;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7584606A325
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7584606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CEB606A325
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 21:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CEB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t67r6p31
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so317757a12.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:32:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796938354; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rM+zXpnIqaUGid/vMOI6imvDI2Xq2Sb+mrlRDM6OMz3QsMV/C50DynrRgKIPvMPEof
-         gKOs72ytARTmq7Quq354yvCcIn93uxSoaCe0ISZDOPoW0hdA1nU17EqjzBk4pbeZDIQ9
-         z8UrPWMfM6NiFVAe3KpPPih0RWS/vyajJ9k3wOILe44Xks2+YFW5yI56/c//+D4xRJUi
-         LoHXleElXTWBLKXpuaHSxdCI4/xjJWKXl2u91ghnxf5QVEueq0R8E1SdHO2p+/cb3nsx
-         l4hgUZaZlFKEg0jW2/VbSnYfOahwjpOm2WrWWBzIoPyghGz7USgBk420z/noRQNWoPgv
-         6xUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=O1klCBhjYuN0+3EZoSmyma5zhn00Xgm65QyubMV2eb0=;
-        fh=DgB1MYMylA2WKS5c3rCXa8VfEXmgQFl+5qclpoUeUr8=;
-        b=kyeoxELaMORvwYXYtdXgJjj+b9ypufD9u5u+95MUdE+Ugia+xkbmOLmmMf0dzKkVJG
-         afZtBQUIG//Dr+Fzl8BJLeIZjnYmOC5jlwFsw+1mGbOD599VnIJnS35+xamo4+8SPvLR
-         4ZYoSWr1HJHnGvJcQNrvsdn+ZwWjAIfShcvDe+pUkqKRpmN+DecpQy6PWG7G8Kpu4Lsw
-         6/plcHWyWpONCA3J2W2xvK7ybTe0gvl8arYNDka4b55By5K2fAl1x5iowQTKTkzL3ziY
-         PMUYTuM6BxfL1NJr+n08GpoGP7Q0yFSp1bcWeAzTZrUWbf3RGM8Efnwd6Ha1PHl/NLgh
-         /Ecw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=O8mly+bR
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso2414125e9.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 13:35:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938354; x=1797543154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=baylibre.com; s=google; t=1796938520; x=1797543320; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=O1klCBhjYuN0+3EZoSmyma5zhn00Xgm65QyubMV2eb0=;
-        b=t67r6p31jVHgsFsg6cII6QATXXfG+AI21d5diBoc7J5Fu3bt/KPDZEKyWkG4QnCyny
-         xyj4BYcZWuajKINkcbLItaIUWCcKE9zxxWUy33GOhbHtYE52oDzWfn2B9CYG/tjRtIrc
-         feaYwIwn9GujHVDrMyG9lQHYScFh3m/iIgCqWQn+bu17sxnMJIoDapkwzP/KGckeqJmU
-         4qM7jMh13a/9OYfgpdsLB/Qpox91nVvNCgypYoQej3IuQJ8Vm2vsQt4zgqXrS3jr5pGK
-         V75ljit7UY4F75+nMp5hjgazJFmDvCozYAtF8pbATTcOk3+Cn7z0ohP2Vv09UVm/0qpR
-         tQgQ==
+        bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+        b=O8mly+bR477FZhY8CeW4XHmWHlhaGiy9VYelpadNg26Xp2JYI1tTBmS2eBECgxTEE7
+         16do1iWhEAb7WsqG96OO5BaYv1LYzVbucJuOCGe0v6bFwEADbnRkZRI2a37bkhstJOGz
+         z+gza4kD60KH1DGBcgAZ1CG2epa02nyQ77r5ABiO49LRq2TepREdVlRGXDVm2muS2FY3
+         aXz1t4tVvgWBNtrKoasiGOvIcuaNJA5bUxTbtUEcNWXxOJxz28Squ+HjmikvhgbRYHUE
+         lgmKMMwhqTRWP7jt5mOe/B0SOc1f4nm6ESLKLcX9VTUViuiAWlYg9446ebvPFSmeM2Rx
+         VVAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938354; x=1797543154;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796938520; x=1797543320;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O1klCBhjYuN0+3EZoSmyma5zhn00Xgm65QyubMV2eb0=;
-        b=E7qD77k5ivKQF81Za+V0hawCmSsC+zd8nY4kXOnCi7JdMqqeZkJ3v6QwE4XO5txUWY
-         sP9+qUZtOIKh8SLVNHbkDSkuOMPY9k6lbGBkI1iU+vSo1WL/9L/CPvOIui1Y58gnUnMK
-         9yAzoQrqQyhPq1NWYiqY0VnYZ3rtEi/MmEW5Mzf1mcDCalvkqQ2twkcyEV7oB1TQo8qU
-         jzisE3MQegMuDjemUYtMbzzRzfhqCzhmayMK6heLji42SpF4UCAyWJ5ATg980bycbaRY
-         ueeTCWhUf06nnczS4/m95WiCYc4D1dP9bCt/7sALwRHdO+PkLdY0fYEsisX/MIBT8vMo
-         kwBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGRz1qTfN3lFBjN7z0Rs7Jwcw9WM1vRxfaVUqYoqljB6vjtAbXxflpLHO5y0oRlf8BRPcary+6xXli8@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNcxRmv105OERWthLYKgf/z3Hcy/VDXpzKNPpsOXUSW8+xS4oz
-	2z1m6M0LcA+dOqegwu/Dfemwh9uw1O6N1G+n73FMiQ2PqLxa71TZtt6leDd00yBj4t4CKm4TKoJ
-	HFtX69cgNFaVgs+oO9jI/n7akUe8lqVM=
-X-Gm-Gg: AZFdTZdDM2nkFdyZkxua+9XLcVWTP3G/Vyoq+H7VoKov2azU88j23VewZqaCzstsVcA
-	+ihG2Cz1MuwTh4pogElp6XnHEeecA9zjSf9tmLsTED9Osw0hMWUghEhwbgoRA1LeWnGaUia4rGf
-	wt9ZCtuO+et4p8sjBkx8peVTxGkCezqa83U32un/R0NzNFevCnIg/oeLJz+LE8TbdMW4TFnyDAS
-	PRbNnCoD92D6RsywD9G9L7KOmZi4DkLU0sa/Ea4E+3b8pi1yp8UYII2O5+3PV0BCshejlX28CGs
-	e65W4v14lGQRKInAUwNYbuk31IO36y+82ZIHMzHaV2xi2xaFYNdCKOvvh1XBbKYTHRhQ+AjnLo/
-	xwwGfdzI68i0XmJu/r7ieo9kidUl1iw3KQeAFEcQrTIomV93zpXbGNxsmepXESo2WBGMpKsPz2v
-	sF5i074P1WcPGerYGRnpA/jbUj28VX474S2TdfX0nUr0fLAYknLUHdU0eQ/BjYkdx/F3V/CX/uS
-	wAjPmRs6POhZgm7UiNKlj3pRx6Vlmm6yl8p/XlkIdtksUU0hLpak2eJYebb5Bv+KIMU10JTL4Nx
-	NMU8UohKTg==
-X-Received: by 2002:a05:6402:4283:b0:6bb:aaf:5d94 with SMTP id
- 4fb4d7f45d1cf-6c16c2e5970mr420212a12.25.1796938354050; Thu, 10 Dec 2026
- 13:32:34 -0800 (PST)
+        bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+        b=s7xl9o4X8ScsLHDF0L8N4eaxj1K5djdjqtZ90fgVz8YfrjSUwN3YbPK8pOUOLzuGvV
+         HEOSPLrXJfMi9SGW6FFKq39AD6BSADCJK59xK1RwVgAke2r7xsXV9ud28x0q9LsGmMfP
+         GGpuk8S349rDX/6VEenFYLWd0k4De5uKAgRBSYcmtbpgIIcGfYMxGf4S2X3x0W8QB5P3
+         Qt8KAncZ9H3BhjJ3kiJZcnZROUglIGT9XteCy1y22i6BEGPJCwQeNLS1BUCb83vOdXve
+         PG4ZT+kEsdCPPxRY+VBiAZ7azD4N5BgvTUJz2IiOSvlV583pCRcLJRP5H/hnWCoh93xV
+         AAyg==
+X-Forwarded-Encrypted: i=1; AL+hErFI33doWF5f/43SZJbTCmpyMWii1lwwCuLuVE7dLTxzntklsokiBV+lDFEHstVaCr8XAAFD0F6hLdNc@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Xnf27fcdWByO05Gmh7Zf5yMaIUy8kXgBPng+SOFub/qWTWIJ0
+	aAuqQRqIdiTM9y/MZGwX+wvLgF9iN6vRU9tJsCTFBEZ8zFwRWRvGTsx2rmZPzEF5cr9eN2iFx0L
+	0fzuWN6A=
+X-Gm-Gg: AZFdTZeSC56P7GNe9jfcXoefGAeDrkBlnfpdrHJvqtWO3rYpgRpfa7z/x0QqJ3rtHCd
+	SGU7L0alVgLYQUzfBIJmk4iDJvimlqENKr7uP3IijYte6Uyp4TLURDxJzq/LOc0R/3SvfjuvBrc
+	Rx5AsaabZPAEw9D39tKf6iQN9Q+Ut5aoaL9wJ8Gvr6L0Xx7T9ewmfz7Q+1f0DwwafFPIPlykvQY
+	4obHMgaOVuIlm7BMUq+MwPxnL0G+22z7qhxvW5gEH4JZaYttLR2GdPDnJdZnXoj6k6+glU7Rnk6
+	BEd4CqiL+PNoYzSbHfzp8towzt3htVCCzJ/T+gEnOS2iA0GZTFLJ+LcoEcq2CXKUyceEuVS50h5
+	0ELtdMYpTDh4IPnrFLJI7xL4yO0jaAMUbDFAA1yKBDTcLwBoajrDa0DVXLrjXnW0qoWg0Redfqf
+	V/XHnvk1MgsPgo9u7uOjSUXZ26lBtr/aOeCL1RcKM5obc+9BSI1HgGP0t6pcnUwB58/+I7hEYvO
+	sHqi4FSl/pNsZffIDEORxb5IwwzxZarDI70+32biBZk2YVLaV75YeOjj855bdTm+1VcEVtIry4q
+	2ASEz3yS8LTk97jCoy40sNvzGg3cqJYp2ueUyvZK2Or2HkiKCujnh+pbmb9xd7+YIpqNYEDXqCl
+	milmcq4WDLUrg/PAygm9yK1UQV1m+GRXQPjVx
+X-Received: by 2002:a05:600c:c173:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc27b8fcb2mr10198225e9.20.1796938520058;
+        Thu, 10 Dec 2026 13:35:20 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm1169185f8f.39.2026.12.10.13.35.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:35:19 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:35:18 +0100
+From: Carlo Caione <ccaione@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v2 1/3] arm64: dts: amlogic: s7: add the SCMI firmware
+ node
+Message-ID: <axsaSV8hdzM9GJ9Z@macbook.tail959722.ts.net>
+References: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
+ <20261210-upstream-s7-clk-dt-v2-1-1b6840d5905d@baylibre.com>
+ <sashiko-outbox-261409@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,103 +101,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210201648.76083-1-rosenp@gmail.com> <20261210201648.76083-7-rosenp@gmail.com>
- <sashiko-outbox-262039@kernel.org>
-In-Reply-To: <sashiko-outbox-262039@kernel.org>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Thu, 10 Dec 2026 13:32:22 -0800
-X-Gm-Features: Aa3M54rWSKcCVx0L5KT-XaZbG5I1fjIJlJ_odM4tNRMzie9N8-0RAmLYezaQvgE
-Message-ID: <CAKxU2N8Re1oTz45zBo5jzeaBATN65_gN5wf46pg5Hdn1pbQgDg@mail.gmail.com>
-Subject: Re: [PATCH v7 6/7] clk: add a driver for the Atheros/Qualcomm ath79
- PLL controller
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-261409@kernel.org>
 
-On Thu, Dec 10, 2026 at 12:40=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+On Thu, Dec 10, 2026 at 15:11:50 +0100, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] clk: ath79: async probe can cause permanent -EBUSY in
->   ath79_wdt_probe()
-yep, and as stated in the commit message, this is already fixed in linux-ne=
-xt.
+> - [Low] arm64: dts: amlogic: s7: sram@50f6000 omits no-memory-wc in
+>   secmon region
 > --
->
-> commit 7696ddbdba503334dc3c8d17e7f24d916e900d0a
-> Author: Rosen Penev <rosenp@gmail.com>
->
-> clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
->
-> This commit adds a clock driver in drivers/clk to replace
-> arch/mips/ath79/clock.c.  It registers the reference and CPU clocks early
-> via CLK_OF_DECLARE_DRIVER(), and registers the remaining clocks from a
-> platform driver at arch_initcall.
->
-> > diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
-> > new file mode 100644
-> > index 0000000000000..95a2c4302832a
-> > --- /dev/null
-> > +++ b/drivers/clk/clk-ath79.c
->
+> 
+> commit 33cdd9c318a380e85f7da9f51a1cacb6be520d2a
+> Author: Carlo Caione <ccaione@baylibre.com>
+> 
+> arm64: dts: amlogic: s7: add the SCMI firmware node
+> 
+> This commit adds the SCMI firmware node, its mmio-sram shared memory
+> region, and the SCMI clock ID header for the Amlogic S7 SoC family.
+> 
+> > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > index 64440df4f5426..69dec312e7d6e 100644
+> > --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> 
 > [ ... ]
->
-> > +static struct platform_driver ath79_clk_driver =3D {
-> > +     .probe =3D ath79_clk_probe,
-> > +     .driver =3D {
-> > +             .name =3D "ath79-clk",
-> > +             .of_match_table =3D ath79_clk_of_match,
-> > +             .suppress_bind_attrs =3D true,
-> > +     },
-> > +};
+> 
+> > @@ -109,6 +110,34 @@ xtal: xtal-clk {
+> >  		#clock-cells = <0>;
+> >  	};
+> >  
+> > +	sram@50f6000 {
+> > +		compatible = "mmio-sram";
+> > +		reg = <0x0 0x050f6000 0x0 0x100>;
+> > +		#address-cells = <1>;
+> > +		#size-cells = <1>;
+> > +		ranges = <0 0x0 0x050f6000 0x100>;
 > > +
-> > +/*
-> > + * Register early, so that the DDR and AHB clocks are there before the
-> > + * device_initcall drivers that use them probe.
-> > + */
-> > +static int __init ath79_clk_driver_init(void)
-> > +{
-> > +     return platform_driver_register(&ath79_clk_driver);
-> > +}
-> > +arch_initcall(ath79_clk_driver_init);
->
-> [Severity: Medium]
-> Should ath79_clk_driver set .probe_type =3D PROBE_FORCE_SYNCHRONOUS to av=
-oid
-> a regression in ath79_wdt_probe() when asynchronous probing is enabled?
->
-> ath79_clk_early_init() calls of_clk_add_hw_provider(), which marks the PL=
-L
-> fwnode initialized (FWNODE_FLAG_INITIALIZED) while no driver is bound yet=
-.
-> fw_devlink_create_devlink() then skips creating a supplier device link fr=
-om
-> the watchdog node to the PLL.
->
-> With driver_async_probe=3D*, ath79_clk_probe() runs asynchronously and
-> ath79_wdt_probe() can execute before ATH79_CLK_AHB is registered:
->
-> drivers/watchdog/ath79_wdt.c:ath79_wdt_probe() {
->         if (wdt_base)
->                 return -EBUSY;
->
->         wdt_base =3D devm_platform_ioremap_resource(pdev, 0);
->         if (IS_ERR(wdt_base))
->                 return PTR_ERR(wdt_base);
->
->         wdt_clk =3D devm_clk_get_enabled(&pdev->dev, "wdt");
->         if (IS_ERR(wdt_clk))
->                 return PTR_ERR(wdt_clk);
-> }
->
-> Previously arch/mips/ath79/clock.c registered ATH79_CLK_AHB early, so
-> devm_clk_get_enabled() never returned -EPROBE_DEFER.  When it does, devre=
-s
-> unmaps the region while leaving the static wdt_base non-NULL, so every
-> deferred-probe retry fails permanently with -EBUSY.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210201648.76=
-083-1-rosenp@gmail.com?part=3D6
+> > +		scmi_shmem: sram@0 {
+> > +			compatible = "arm,scmi-shmem";
+> > +			reg = <0x0 0x100>;
+> > +		};
+> > +	};
+> 
+> [Severity: Low]
+> Should sram@50f6000 set no-memory-wc?
+
+As long as Neil doesn't really want this I'm going to keep it as is:
+this follows the existing Amlogic SCMI shmem nodes (C3, T7) and the
+region is only accessed through the SCMI mapping.
+
+Cheers,
+
+--
+Carlo Caione
