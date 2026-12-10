@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914588;
-	b=etq+dBnQvErHnedJsHj/YaTD89l67uQLI7ALNOWHODuWZ6oOkJDPzJDK3200L7MJZRnt
-	 MQ/gzlvUR0IiQcMJY4hMi6dZOwo4trswydfuMBv1SZ9LL50KjxTgGvQsUDVmhJ4PXvwDM
-	 Y8+i6WRnnemq9cvVd+slGKXYzvfSPPPQRaxH3m1EqYZCdbKv7KkeilylmbOY03CXciu+Q
-	 us82EPJBfsGnRuib/Wn8DO91NuvjgSmR/Gr+G0wBvwGm512QBeP0Ch0dOYe25BiEWcl3n
-	 CXPKNM2aUcCV2ijAgd5I+FYKxleUyoE/HqG2JUhaS5tocI4FmAswroT+gYHfuHlOB+A==
+	t=1796914594;
+	b=EiH0B9KQmOWtxl+PLZbMGJSvkOOUoUKCMKPW1BfmYfRtm2l8/lGcszZ3i9mRSl1/gAq6
+	 vkwCo8t1Ku1m9p2E9RkUn1IjnEVNKUZXKowS17GIxKvoaNjRGE/lmj4aRUjB7Vh/TBN9t
+	 RJyUbaa8IvzzzSmseFczXBOSrUP8/rP7z3l0SmwjTHp7wq6kKu6RsK/dRc3K0yzZCpGx4
+	 lN4dXHrkpjWC4bIocVCwQyzmCXT/jaddGubtOpLegH4Qdqc21ypSddojv+1ZnfjDH1FNI
+	 +hgL1v8JzrhOYlVK/34zyroSYolfLnih2ZGC5cDF6EoyJZBC7/UhQnTfLEHXoO2DJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=VVl8QA7k/0Q63+EIbiSXCtERYZ2097UCtEIH+dMRaDY=;
-	b=erRKbUsjL2Ox1CHAp7UDQ5IIuikhEqUxomcfO+JZghHg4i+Vnjja62/qI1vUFoCwSZDG
-	 4KIH15H+TiBgmoBWp41cd1kjVv1ZQ4PGdaJFUPyzEdFFDLSrF22gSiYPSii0nmle2FcDI
-	 rOSY3aROG722OuQZ8b9qZy2cG9JBQVzjERXPV+kT7LCsmT6XY+pWpdeEhR0O+0dTRtPeU
-	 KBuTl8CegmAxxFY4ikubaMM9Pa9XuTdH4DzKax0GpNS1uwzaay1DH5z1UTuR9odL9Lz+v
-	 7FHB/uBXSFzwgqYYsdDsn9M92v5PNXPXapNbZg5DId9mEGZQ6t5K9HSapCoJ2eL2ppQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914594;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aGuif749RMY53NCJgoXqXjkJ34e8L8Jx/DHrCtPglAM=;
+	b=eCveDmsQ5+YEwpSVLNOCqgf3jFRFc0DIhgIZTmwwoeiem0oDP4kq62LF7wxIEfuhgVfS
+	 qKd7DbrmLM0+tnyLpAtqk9s6wlGpyFIzxVYTcI+MWeemK5KKdyA+X2aEPO97JXjJAHOuj
+	 Ft68zDqHqVU95vF3D7j6q2w/ilMtt5pZWYGR/QLXoZGwGATYSxK+SEFrRcdk8xN1b3U+O
+	 KIv/XGoN+ugjkDOm8JsxVH0eP0nFZWDyp3hqf7tO7lPmY0vD/WZ4ZDuSsI5IetBrGa85i
+	 FF5+878l3+ZGfaxmWC3VKHKagcm9b6DKhF+zCPfal377yO+CvcIF02lIEQTbWQiowWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ARSfWveS;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNr0Hsw+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9830606A698
-	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 14:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9830606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54BB606A31A;
+	Thu, 10 Dec 2026 14:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ARSfWveS
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15463135e9.3
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 06:56:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796914586; x=1797519386; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VVl8QA7k/0Q63+EIbiSXCtERYZ2097UCtEIH+dMRaDY=;
-        b=ARSfWveSHjNr5De4kKYSTb0ZM1vQKHliGMtR4RRXmGWniUXzH7PDxFEShF043zHY5n
-         /HA6ozs2QsgEoMabrJfDzJPU8zE1e5O6bMcwgSc3gS6Ven+chUU9gHCqnUKVX2NqviPC
-         f73C/VSeUXS23I/FT/RfRkif2/IY2HdOCHLaMcXPCt7b3i2ehXEvGY6X/mqhG78tSupK
-         Q9BFTtyYE/dgL7ZgUN53Es9dxVPr5a0CofKhldMbwpFVNMKaOGgvbTy+LjAxAEE4QPYl
-         w7GYbhMIfZpOgjVg/SiUPilPfSc0pJcPu+nTsL9S6bHk8tEAK0oIDJ1jSxHQIqCfIADn
-         jcaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914586; x=1797519386;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VVl8QA7k/0Q63+EIbiSXCtERYZ2097UCtEIH+dMRaDY=;
-        b=Cmlgrf6a+przrxoQbDvoblocz3pq/ml4a22gPaLa5FphIBX40JEhtNj6Pwfbv0NFWA
-         RGeHrx53cyhJ2CrfQM36Ysl/egHvsOufkCO4pKBngCO/8btz5UX0PiyM0bhzGIDHvVBy
-         vYHNlotEIOfeSbxG0vmKj+yuM73U9b1EN8qU6KyjhbVwvfnyDfKd2HVwLagA+C+YyqN/
-         JPVuCFUCc1P5M7MdvOalQDjtJNMAYup8D+Dgx5FXD5wbmQH6LeZvu0ByL5L4fHkMsK6j
-         /hDUpE6ZY4Q0Hzn5zehttrn5205ZZc8Ay07BOwI53vC1lYjg9Z+9+K1y57dxd/OLEtAw
-         Is9g==
-X-Forwarded-Encrypted: i=1; AL+hErHnChfNTccPvps3pPGb978EGDwDPDSwyozjz2FOuLYc/4jbvYaqbXDXHHR4P1xXXhLYcqaX6JwooT9a@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sZv/Iuwi1eSfibO8EFOBooXJv7yYYuQuX9iJKGIYyUpJjMfji
-	aLIRWOrstAOpLtHgCp876o4MBuC4kD+ydR11zyaSkoFq3z2Yma9pwlFvpblVqheiO6g=
-X-Gm-Gg: AZFdTZcu1Y6kJEt0uUEKC7rVxSYtOKLm3+7sXn6+9+7i3RvlmLDF6mfp3YycCKjGl/d
-	jVjEE71ktCEqSUcbLppYXSlI7ipSCxQp0OBkQbUTvVHT1FuGrJhjxOOsiK3MHsW8SsdTLGMFyP0
-	DWvhlisXEBOeetqMLxlFCLHBAHQ7M6n9R+nBPRja4SnHQFcpJO6g6QGWLqJJPi+QBtum3fdoYp2
-	cZ1d0guLY2m9/hGR2x3oBdZfAEJzD5ubg5WAXDAy5ZAdWE0wgdupnfxKs6VIkfd4cYOP7W9ceqX
-	qMMPWmLdQzAaifx0gvcaXm/rGMggkktybnei6NR/p3YQRcaE0D4Z0cEDLQX76D776cYi6CrsQZl
-	3xL9hGT7K+SadWhMNqO1jV6M1kEQymGQ3RSE2o9MjNCoY9I+1Lfar5F+KRYkKa5aYu8p9uSM0Y8
-	8WF2VkCpxHBeu01qV+oN1FBEDbQlsatVbSUK94NFu2xaaC2VBObc40sbE8pp8AP8VRTivFrLpkJ
-	ORDjPJE6fEyY+E1wIIWWN2T4f8DOnTZALjFxEnr6Zga0LvYf8Ulnm7aUgzlEzwyk2fJb02GWj6o
-	XxJNJdHuuQDQNdPAvgEtW87ekghcKNBya803Q4/pdPvYXSHMzk0=
-X-Received: by 2002:a05:600c:8b01:b0:4bc:aa2:3079 with SMTP id 5b1f17b1804b1-4bc0ec703c4mr120230725e9.0.1796914585835;
-        Thu, 10 Dec 2026 06:56:25 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a019dfdsm72306135e9.8.2026.12.10.06.56.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:56:25 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Thu, 10 Dec 2026 15:56:19 +0100
-Subject: [PATCH 2/2] arm64: defconfig: enable the MAX34417 Power
- Accumulator driver
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNr0Hsw+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8ABD1F00A06;
+	Thu, 10 Dec 2026 14:56:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914594;
+	bh=aGuif749RMY53NCJgoXqXjkJ34e8L8Jx/DHrCtPglAM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cNr0Hsw+UDpocMhCM0BM1Y2MvGJa1Cy79oOjDWmuNXIostPoTdOhRjhEcFllDPazX
+	 us+CZpQuCUEQbpjA9zmAikpXjHNVB4wUrTcrIHgxe5Z4WGlp2KPKL4nMajeagoQNQb
+	 TEdmGsqDbvRQQnEUXxjKrb3Eo7KHVbTejIYdkkULEOCAXiY53eB0klbQEih2B0SoZ3
+	 qMhw7blR5lECCZkdHWdcaarCP0qP+x2gBMfctzoOF2bRA5CRhEjv/+HsWLHPhlpxbv
+	 bxYRgmlQXSqCrdz7OmoWrBtQF0AhZKJpJm0GDkrb4VSjPvBh7qqOzpEnbdGv94SUqA
+	 O2msMmWtzkSsw==
+Message-ID: <sashiko-outbox-261366@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/4] iio: adc: add support for PAC1711
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ariana Lazar" <ariana.lazar@microchip.com>
+Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,56 +60,169 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-topic-sm8650-deckard-iio-max34417-v1-2-602e53b62f57@linaro.org>
-References: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
-In-Reply-To: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=674;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=UmvqhXKtlAEgE4Mmzgx+igq/glb91XJLa10S/bkgLyU=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrGr2XBuk4hY0z/X6f/RSS1J7KKsBotsmwI4E7TvGV
- bP+/kXuJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxq9lwAKCRB33NvayMhJ0S7pEA
- CSlkzFiXSCTqd8o6Hl7FJar3LyI9j7J8EJGR2+jd/YIHGpVDu2zqb3UKNjcLrBdH9hMxTP691vJDhj
- gYF+X7bqHJNrcxEb3L/Luy9+ftjdhyFfg3/d9t4qyr7nYrOahsWsn3Li0+kkkNPLIHoSj98nG+3pZB
- egJzQOBZ/zEwL5JkeOicS1WjwZPfhPs52UQH23vpwMCRYLdt1Q2KNFzq9Fo4ryQ8uvRP9DkHisuZli
- xGgrIhIgqOWJoXFI8PNsMj7DSopx4p1gxWRZ42HWmN0/Dbt4LadgWqxJTXOMoqBM553sRndvsE0Iq/
- qaF/+sOlrAJx/n44r6UO0vJq/MDPXzNs2ROqCFh4JB6kd2tcN+qoYGNIv0pmoC1WVQU7TJNRHR2hLs
- /KrqtH0oKWZ80PTbJ0pSQ8dzSU4KydfUDqnmDhPsIBIYdYPg67PnhxyePjjgvdq4Q4FVU/HmLFSsw1
- zJUu5SHpewBvnN9RL27sMK37LvZiM9GktkFxPnalxtyiLOypFOoI7dNAzTrfvp5sUsu6c7N9gPFXwt
- b2ozB0XLN0212u97UNNE37yu0jTXnB+K0mhBEFFDCYYbY4TESp+m96d9RQV/iXTmYhJqlB1rlprSsC
- B1ReSs3j1KCH32X5K4CzsUe4BLoOkEFK7pacKc7SzUFJsBK4sJdy9v+cKrmw==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Date: Thu, 10 Dec 2026 14:56:33 +0000
 
-Enable the MAX34417 Power Accumulator as module being used on
-the Valve Deckard headset to monitor the system power rails.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] iio: adc: pac1711: invalid latched sample_mode permanently
+  wedges refreshes
+- [Medium] iio: adc: pac1711: per-refresh vacc right shift causes drift
+  and loss
+- [Low] iio: adc: pac1711: missing val2 check for IIO_CHAN_INFO_ENABLE
+- [Low] iio: adc: pac1711_chip_identify() overloads -ENODEV with I2C
+  read errors
+- [Low] iio: adc: pac1711: periodic refresh continues when accumulator
+  is disabled
+--
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+commit aaebab7aeb8ecf3a30c890f64bd3db79eb6081d2
+Author: Ariana Lazar <ariana.lazar@microchip.com>
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 815d609dcab7..71324302e44f 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1588,6 +1588,7 @@ CONFIG_IIO=y
- CONFIG_EXYNOS_ADC=y
- CONFIG_IMX8QXP_ADC=m
- CONFIG_IMX93_ADC=m
-+CONFIG_MAX34417=m
- CONFIG_MAX9611=m
- CONFIG_MEDIATEK_MT6359_AUXADC=m
- CONFIG_MEDIATEK_MT6577_AUXADC=m
+iio: adc: add support for PAC1711
 
--- 
-2.34.1
+This commit adds an IIO driver for the Microchip PAC1711, PAC1721,
+PAC1811, and PAC1821 single-channel power monitors with 56-bit
+energy/charge accumulators.
 
+> diff --git a/drivers/iio/adc/pac1711.c b/drivers/iio/adc/pac1711.c
+> new file mode 100644
+> index 0000000000000..162432724ff4a
+> --- /dev/null
+> +++ b/drivers/iio/adc/pac1711.c
+
+[ ... ]
+
+> +static int pac1711_update_acc(struct pac1711_chip_info *info, const u8 *=
+p)
+> +{
+> +	struct device *dev =3D &info->client->dev;
+> +	u16 sample_mode;
+> +	s64 vacc, inc;
+> +
+> +	if (!info->enable_acc)
+> +		return 0;
+> +
+> +	vacc =3D get_unaligned_be56(p);
+> +	if (pac1711_is_bipolar(info))
+> +		vacc =3D sign_extend64(vacc, 55);
+> +
+> +	sample_mode =3D FIELD_GET(PAC1711_CTRL_SAMPLE_MODE_MASK, info->chip_reg=
+_data.ctrl_lat_reg);
+> +	if (sample_mode > PAC1711_SAMP_8SPS) {
+> +		dev_err(dev, "invalid sample mode %u in latched control register\n", s=
+ample_mode);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Can an invalid latched sample_mode permanently wedge all subsequent
+refreshes?
+
+When pac1711_update_acc() returns -EINVAL, pac1711_read_regs() returns
+early without setting info->snapshot_is_read =3D true or updating
+jiffies_tstamp.  Every later pac1711_send_refresh() sees
+!info->snapshot_is_read and retries pac1711_read_regs() before issuing a
+new refresh command, which keeps reading the same unchanged latched
+control register forever.
+
+Until accumulation is disabled or the driver is unbound, all channel
+reads, sample-rate changes, and periodic refreshes fail with -EINVAL,
+and repeated sysfs reads bypass the 50 ms throttle.  Discarding the bad
+accumulator sample and marking snapshot_is_read =3D true would allow the
+next refresh to recover.
+
+> +
+> +	inc =3D vacc >> pac1711_shift_map_tbl[sample_mode];
+> +
+> +	/* Handle 64-bit overflow by saturating at limits. */
+> +	if (!check_add_overflow(info->chip_reg_data.acc_val, inc,
+> +				&info->chip_reg_data.acc_val))
+
+[Severity: Medium]
+Does discarding the remainder on every refresh cause truncation loss and
+negative drift in the accumulator?
+
+Each snapshot spaced more than 50 ms apart sends
+PAC1711_REFRESH_REG_ADDR, clearing the hardware VACC register, and then
+drops up to 13 fractional bits here.  At 8192 SPS with 50 ms polling, a
+small positive load with vacc < 8192 truncates to 0 on every refresh and
+never accumulates.
+
+In bipolar mode, signed right shift also rounds negative remainders
+toward minus infinity, so values in [-(1 << shift) + 1, -1] become -1
+while positive values in [1, (1 << shift) - 1] become 0.  Zero-mean
+noise around zero therefore drifts acc_val monotonically negative.
+Carrying the fractional remainder or accumulating in a common
+fixed-point unit (such as 1/8192 s) avoids both problems.
+
+[ ... ]
+
+> +	case IIO_CHAN_INFO_ENABLE:
+> +		return pac1711_set_acc_enable(info, val);
+
+[Severity: Low]
+Should this branch reject non-zero val2 as IIO_CHAN_INFO_SAMP_FREQ does?
+
+Because pac1711_info does not implement write_raw_get_fmt, the IIO core
+parses sysfs writes as fixed-point values into val and val2, so writing
+fractional strings like 0.5 or 1.5 silently toggles or resets the
+accumulator instead of returning -EINVAL.
+
+[ ... ]
+
+> +static void pac1711_work_periodic_refresh(struct work_struct *work)
+> +{
+> +	struct delayed_work *dwork =3D to_delayed_work(work);
+> +	struct pac1711_chip_info *info =3D container_of(dwork, struct pac1711_c=
+hip_info,
+> +						      work_chip_refresh);
+> +	struct device *dev =3D &info->client->dev;
+> +	int ret;
+> +
+> +	dev_dbg(dev, "periodic refresh\n");
+> +	scoped_guard(mutex, &info->lock)
+> +		ret =3D pac1711_reg_snapshot(info, NULL);
+> +
+> +	if (ret < 0)
+> +		dev_err(dev, "refresh failed: %d\n", ret);
+> +
+> +	schedule_delayed_work(&info->work_chip_refresh,
+> +			      msecs_to_jiffies(PAC1711_MAX_RFSH_LIMIT_MS));
+> +}
+
+[Severity: Low]
+Does the periodic refresh worker need to keep running when accumulation
+is disabled?
+
+When pac1711_set_acc_enable() clears info->enable_acc, work_chip_refresh
+keeps firing every 60 seconds on system_percpu_wq (and
+pac1711_retrieve_data() keeps re-arming it), holding info->lock across
+up to 128 ms of fsleep() at 8 SPS and 25 bytes of I2C reads only for
+pac1711_update_acc() to discard the result.  Stopping or skipping the
+periodic refresh while info->enable_acc is false avoids those wakeups
+and lock hold times.
+
+[ ... ]
+
+> +	ret =3D pac1711_chip_identify(info);
+> +	if (ret =3D=3D -ENODEV)
+> +		info->features =3D i2c_get_match_data(client);
+> +	else if (ret < 0)
+> +		return dev_err_probe(dev, ret, "failed to identify chip\n");
+
+[Severity: Low]
+Can this mistake an I2C transfer error for an unrecognized product ID?
+
+pac1711_chip_identify() propagates negative errors from
+i2c_smbus_read_byte_data() and also returns -ENODEV when the product ID
+is unknown.  In-tree SMBus adapters such as i2c-stub, i2c-xgene-slimpro,
+and i2c-taos-evm can return -ENODEV on transfer failure or NAK, which
+causes probe to fall back to i2c_get_match_data() and proceed into
+firmware parsing and register writes instead of failing immediately.
+Handling the i2c_get_match_data() fallback inside
+pac1711_chip_identify() when pac1711_get_features_from_id() returns NULL
+avoids overloading -ENODEV.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-pac1711-v6=
+-0-2be708c1376d@microchip.com?part=3D4
