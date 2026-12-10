@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861084;
-	b=yfxy5ndpdEF8/Q++yHZrG5yTl6yQGx86xVXnHPDJ9G0SxIRiO8KIh4CigsZvvzQlGH1V
-	 m61ZFCH6rqTW+VcNXoSU1jv9/10K0K1PiZv+wheXn9XjN0rPMyJQqLnwPPzHTh9YReV6x
-	 XB1BaTqh26YGPmf++vfT8m4AFln+vJoNR02VU0Fha82zOmcn3Riwc28Erq83QsO4KmwSa
-	 ByTGEvJF3RhUBlfD0PXG54mlwbzhCIera8jZgr8WRAiXkHURyntoNFIgILCdf+ynvagie
-	 Z1u/z+tJ7OcMiGKhk6PuslcqiQ6sqajUZuJ7mT0/enxB/7KLyN56PtrR1IajrFRjIJw==
+	t=1796861216;
+	b=jOPkT6DCsc+gDWVRIznaRv/aPPDO47EI2ukWueyhYXiK61zsPehuhZW07qMVtn6E9oKc
+	 5Y8zxy+Ty+vgU7Z1uT/eD5GWVBI8k8yaaqcx2T96QOzNsfPksMxtI1p0aSaK3UMbH5vh5
+	 oPv0DZ+iJxWJ3cCEQttAe4DuggikbhZrlotN5ia+tISc97tZKABUzlldgTqHd8f8wT4bU
+	 dN/MwwiP6upxHDapet9dFMlBIavNSfMbh134DSwzf7wJxpyVcojw41jRgPZqRILm8Rklo
+	 opuAwAuKXsuBpZh8HHXh89TPw7ixRs9slfrQUWMsZ9LZ1FmwfkP7D0zJsGdtVTt0/Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861084;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=wdC6y4/G0UfrrQopXt1mvuGPys4pV72RS40Cn64b+gU=;
-	b=O73HsuB1GgxATqBB7uTTuH7FbPadJ6Dw6z9i+wC281FhEQuMSac/asd80ZXoTfiAsnkH
-	 98zw7tcRBbJQsbXrBzrizUX/q621DYyrsQEDRGulU1z/uYPc9pgJVD9hMwKZP5q+2IaeC
-	 8N8FOD9vrdO8lg5ZqfdGKc7hyD9YS3UlhwQlDnfQHGDqx/PejeFftjelJ48Y0sSBxM6mK
-	 UYs/RhOL36CqstoXO2RLNN1rIu6cb6hxPagJ4gkT58PHxKZLhVAxqURERGWUKLiVcOo/k
-	 Uf3bY7ARX0+YHa7pxDCoWFgo4GQd2c7rIHI4vWXAyNG6tXcFAbU8vhRJ0x27qQP2Ayg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861216;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oOS+Dg4nyGgmyjM6kivUM8NsNZKtSV1X0aeMm8rdHjo=;
+	b=3/X5lo3vQasa3XQvgMMXoqRshsF6XvhOs4juPWEKsIHHK2zw0vAKhB7AmTwFKMqabuDR
+	 J7jrz04r9wA5WOX64Z+T4Xm5AeMwLAPoml4l+vPB1LEEFbe7dzG12usaQ0efiTu579pJs
+	 GnLy6XekTLDONlAG51hxaugA7+Dth9W9yV1R9mlLgyIbhAPpiOb3ie4wt0JPTjFpXvzuC
+	 YNBooQHGbTg9Ycdn9/aiw5uEChlkX/wI35aTTDCNQiwGOCF923FKuzWaERfhuLLTMT+6h
+	 CfVhLOEiXK3TSNJQqhC35fmd63S0yCM/RZcDzY5qs3khn0+JaVqi6h3/YVlrivmnw/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Q+mL9DSO;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhcLy8r1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9CB606A31A;
-	Thu, 10 Dec 2026 00:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3448606A31A;
+	Thu, 10 Dec 2026 00:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Q+mL9DSO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796861080;
-	bh=wdC6y4/G0UfrrQopXt1mvuGPys4pV72RS40Cn64b+gU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q+mL9DSO1EbNUDzhauP74UZKAV677mioqy8cjKuwH0qQbEA2zSZVDpr7m5/tWOiJR
-	 gck3ZNpntgGa+LUP2U9papZ8R6gMx/kbF3Sv5JriOXH/vr37UkFumQ9H9qltpvHica
-	 SJpbxT40LeimR/rpP7nZaowMldPfZDqy6IE5aey3t266s5R/qu426wdZiWb9cFluzn
-	 H8D19KWHtq2XZwZ3PD2G54/WUhM14Sbf/wPpZBi4sc8llWTS/CCzsqCE5Y/QOhKj0y
-	 XI4qckkzPyOODMIqHSP+8Gkyeg4Ikg52BvCi38qqsbNhrh24LKi8bSWEj0K/BmEVLR
-	 IbT4y86hSxn3g==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id E637D6017F;
-	Thu, 10 Dec 2026 08:04:39 +0800 (AWST)
-Message-ID: <9ba4a2dd1e070230927eab0b18b9361364fff02b.camel@codeconstruct.com.au>
-Subject: Re: [PATCH] ARM: dts: aspeed: clemente: Remove nct3018y rtc node
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Mike Hsieh <mike.quanta.115@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
-	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
-	 <billy_tsai@aspeedtech.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, Cosmo Chou
-	 <cosmo.chou@quantatw.com>, Potin Lai <potin.lai@quantatw.com>, Mik Lin
-	 <mik.lin@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>
-Date: Thu, 10 Dec 2026 10:34:39 +1030
-In-Reply-To: <20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com>
-References: <20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhcLy8r1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569001F0092B;
+	Thu, 10 Dec 2026 00:06:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796861215;
+	bh=oOS+Dg4nyGgmyjM6kivUM8NsNZKtSV1X0aeMm8rdHjo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RhcLy8r1//1+kAi+tye2sO2oBDZlh7hfTXbe9C4EV7tHIvTy1uq3EDZ/cCZuVDIvs
+	 3FGFVhioTsnRZErBEbpiMrMLraOJE2q7DxWRDU5sArFzzi1NXbTEcuV5rySNoP/t0p
+	 PjeWs7Iuso+7gAQ4MBJ4c2UYMP7ydkQStm0OWndbcBTxLn5gB1s3xXWItzKvj6CAyi
+	 BjQo8P/0bMD+7HmBre6AcEXD/dhd9LLowCPQjCQsewnQnzFLUG+gblKEVepygTzs9T
+	 ivQg3dBQU0ZxqzUtXhqxjvQpNetyjwX6oxRdfptOCeYLGRLa2h2qxPOMObWEXVjKAd
+	 TEkO4cYyELZYw==
+Message-ID: <sashiko-outbox-259895@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document
+ MA35D1 PDMA controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shan-Chun Hung" <shanchun1218@gmail.com>, dmaengine@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261210000342.1841100-2-shanchun1218@gmail.com>
+References: <20261210000342.1841100-1-shanchun1218@gmail.com>
+ <20261210000342.1841100-2-shanchun1218@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,21 +61,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 00:06:54 +0000
 
-Hi Mike,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: dma: interrupts listed before clocks in MA35D1 PDMA
+  example
+--
 
-On Mon, 2026-08-31 at 21:47 +0800, Mike Hsieh wrote:
-> The Clemente platform has a second source RTC chip (PCF85053A) that
-> shares the same I2C address (0x6f) with the existing NCT3018Y.
->=20
-> Remove the statically defined nct3018y RTC node from the device tree.
-> The correct RTC driver will be dynamically detected and instantiated
-> from userspace/early-init script at runtime.
->=20
-> Signed-off-by: Mike Hsieh <mike_hsieh@quantatw.com>
+commit b62e1e049d2a9291e97b67024148f0802a1dc363
+Author: Shan-Chun Hung <shanchun1218@gmail.com>
 
-Your S-o-B tag needs to match the address you sent the patch from.
+dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
 
-Please fix.
+This commit adds the devicetree binding schema for the Nuvoton MA35D1
+Peripheral DMA controller.
 
-Andrew
+> diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.ya=
+ml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+> new file mode 100644
+> index 0000000000000..d05971662a5d3
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+> @@ -0,0 +1,71 @@
+
+[ ... ]
+
+> +        dma-controller@40080000 {
+> +            compatible =3D "nuvoton,ma35d1-pdma";
+> +            reg =3D <0x0 0x40080000 0x0 0x2000>;
+> +            interrupts =3D <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
+> +            clocks =3D <&clk PDMA0_GATE>;
+> +            resets =3D <&sys MA35D1_RESET_PDMA0>;
+> +            #dma-cells =3D <2>;
+> +        };
+
+[Severity: Low]
+Should clocks be listed before interrupts here to follow the canonical
+devicetree property order and match the properties and required lists
+above?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210000342.1841=
+100-1-shanchun1218@gmail.com?part=3D1
