@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860555;
-	b=OcBZK0x2m48+hQUOnI9MWCkax+8r67jLnoUu2bWEJv9kzpYigyvU6tHxPgrOiT8uJLc+
-	 Z18HNgB9lYrw6JErD3VOvDpdAYZWEAB/sKx2RTsxI/A6r4AGCtxpog39I7yNroXFFPk8x
-	 bRoMNc7uxZpw9ED9fAyfMwVrt12jmA2oDcmS3Z5v94zm0koX+RNyuo2wuIngX5ub/L1YM
-	 bI3WImePqwOKB+sX9rocWFtQKgEKm2CleBQUcA4OWuJcOdRVTB+YQbv/9wkDPFQYG7vCB
-	 kRvubNGH3IVz7AttxncmCgtTTnZSQ+8XgPhDbKuSfdlfWtVotDGOQ4PQw4JloE0hoXQ==
+	t=1796861031;
+	b=nPWwZIlfTYhYDM8pow5fJ85L8d3Xauu8wDyFjMwPOXu8TVO4Ri60W3tiyrY3iwOxZSjU
+	 9FzzfTa8GE2xaIIFDQGllCuvCFC3zJ5TdcXoaiEe8PPMsBi3wDObxBDt2Gpc1LbT33cX9
+	 BXAF87lDGuk5vntgB1WNPvT84NjQPNiE30yj0u7eq1t6XZFd00IPTueYMho48y28A/SGp
+	 dXZ0WyXZ3Q97TSEEiKO5sdLLzEQ3S4z5egj2OAB33WMga4G+86SiGNszOfb27Ii8SpXGl
+	 sf5pL2uRQGkMfPvzvy4OY0d9FPj+HR37ELyKlRPWM4RTfIiqEq9htblw3LD1kuyOeEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860555;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ujaKaX70tJngB83Ij4izWRxLQRXsqjUVhG0jwAkR+OU=;
-	b=h8jr3UDFVK5WEpWvRGa8F11D5oKsHEWBs2xCMYZd05NWXCc22D2u+ZKJqxwBL8k2XvtL
-	 UbEzy6NKkmOxxlEv6GKHg+aUcBcYESy7rqFhFWL/RtF5L8emqhlX7BKfgdsEoLfH746qh
-	 GDCxK+fbiLJfaMODV83gV0jsNgHcTg0FJQj9VV3ceG7MIjRF5HP9XRx3tuMu1+7kO3DSx
-	 YaAxoMc3YMq8cNNo30E7iN0TxRfsotyqb/wo87eI3XcTRD3q7Yd4KdnxJlQswQZjVnP9R
-	 m5pz5apUWzRPsx01wlaSq1yjBRy+7b+Hb/GBHReur3qlEL11KW2pHZ741H8mTb14vyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861031;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+	b=bg2T7Q2onbWo7tQTJbjJJOIeaM9xNxG/YOfVmr4MfKbt4CdB6avRC/imFz+iDZiNKi8e
+	 zUixvJxGRijj+CoHrYxGEVIeBxLYAoJXtR1VhTEu3toY0jlaoCK/mvwlIxBRyE5SU7Y2N
+	 L1N6wJS/9tPowC1HMbVgr3nr3haQD4c6pg9UNlvYiV/ShD306/XSVKxoL3s0eatEwqXQG
+	 wSMlbzRaZ61uXha6UYf7eRxXRTou0NiQ+RjyPhNg/KZctuM709VgdFte/OMIwO0WbjYbc
+	 IVTokZNGjPduAeFdnYDZXkOI/Sk5MbbG0BmAmI6KRin+OkD9Wprdqe3axRtu6Omb+wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHGr30cR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F16A606A31A
-	for <devicetree@vger.kernel.org>; Wed,  9 Dec 2026 23:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B471606A33E
+	for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 00:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B471606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHGr30cR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA501F0092B;
-	Wed,  9 Dec 2026 23:55:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860555;
-	bh=ujaKaX70tJngB83Ij4izWRxLQRXsqjUVhG0jwAkR+OU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OHGr30cRtBAXivpqj6Wk0/L0bwkRcQf9sSVCI/fU80oFUrVFXQoIdZJqgs3vSfY9S
-	 M2KaMYp0pRhug4ndkGSyr8PiHGYTk0AEbt12J+yby3sGuWQyuIkeP4WwuqhU/9Os8+
-	 knRJ8eXfFslZKo1SY/oO9zAewEndqV9h2rZmHTjT1ajNOklZ+vhhz95P8gFAW5ZF5y
-	 1bB3JzGbhOkAi6/2PsLTkhLhuaGnbgRlS/1dciTgu38OEcbnxzhImPTR8iIncojrLV
-	 sbM852M/oLl0UPMCsJ/nUlDgJihhVhGfSu6zOw0NzNt3LI7Lhq6KtdPlk/CIC64Sxh
-	 PACdiRmUUxh+g==
-Message-ID: <sashiko-outbox-259873@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR
- and LLCC bandwidths
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Kling" <webgeek1234@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-References: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1098707b3a.1
+        for <devicetree@vger.kernel.org>; Wed, 09 Dec 2026 16:03:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796861030; x=1797465830; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=jhttKJxzW9mRH4iBMc/xp3ZIfezody00sJOFelWyojyEEuYwEroRX1G9TzB/xEbKW0
+         znXaxS/vqAlzW7sQmMrp/oDODOnkwX6cNNXF4pYJLjLb1dN/nYaPuJEvRhPrElSxsQ7+
+         5+stZz5Lohp2svtg8zLiTQKxd5Kz+LjOlBUS2gvTTX+4D6q2SLDPsYqIqQ4x8kmiihjO
+         2Fjjtvh+DyJcinnCstGrh0YzoJ7LkksJTDWdgvmGkAOEXqukX8IpOC3WZjE7cDvA4A/N
+         0fJ+RZVi2oJZ/2gZqyVrRQzWVNRsn20CraIFEdPn9HjUm+k+AEOtUmzC9HmrtusM/Wuf
+         EIww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796861030; x=1797465830;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=GhaBe4L13/9LTQyU2cR4NQoum3pWzUQ4tNNs7S1V1DIrOIDEtkoIuzK3A7y/mrjl7H
+         vnlRwuWRZFFEJQq0SCXgMAUGJIZxLPYBc1FVbtrWJJhf+qKToBfPBdDYfraeAysrzGoH
+         qCu4DCKUZRpVN9joFuivXSh8iUTeMBMo5YDFzqWEd88k6VeDkQ9TyaC97xUZUBC5hz6J
+         S5FvC/rt82RWH5DxKO53oD1imJTkvgSx1Oa5YZGoEgSGcMtUPWKMg3lC6U1uGU4v57mU
+         X4hvjYcD9FiWNM6Jq8qYghe61ienLHqpC6cx9Mj25Jed1UPT/+/R0ubs/eshuryFoO+I
+         i0DQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5qkkXD0MIp9iVyQMv94JQb6pLmI62+9SU0aj8xGQ8wUHB2faiG9E330V2nIWFXQqSnT5Jm3UTaems@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhM0ryOUOg9r1PkBI5KcKbaKZ7x1nAk+R1cUyRwsNDLAE7xncQ
+	rpDJD7sZzPfZ5wZsANGGu9eHl4v+1QeAzYwkoxc2LfJI19ARI47GFSLS
+X-Gm-Gg: AZFdTZcvpc3lMAzClRdlB11qvcBX0QkokkzlzZOArIavlwoufVgjhoVUUCi9WKsd+mK
+	+GuEKFXZw7WXbkjLKHSBOZ37/NbqgK8Lc4ulYL13vxRFrQW6CO5gTgOxXFMnqzL3t5c1j7Kse+U
+	Zem71+JiyrLXlfioGQrTxVpuOJH/s3K8t5tEEbeSax/JoI4U4bStP9V4ZhrgJ9NBrNq0Yy3Htwa
+	Xa5TzNH1+nTvo2QmxL5EWLynF6tt03/UY/Jp/QFIWUgdB9J+QbHUaao3qsS73jX4aUbsVdFuH98
+	e9g2VDGEzHHMKQ9OQ0UA2m7+u2LyL0suTEBEgvkVJ59JgNyZ6BlGN8M0u9PVbsXRnmVM1gbTfPB
+	XLM39yTLsWrZvIrhHTlrI/nSM9kCL1o8Ns00sjMIlV2mPPM6a2/q22fBUhEG9JF9Csv8hUVJ7gw
+	6k+Cc8lIg0BAv4Bs212g/VPPr6vd8/M7JJtanDK4+F34RJ572vUrjZtrl/nK5zhmjUSL4VczD9B
+	D55MpwuTXN73cDZbkImW2rpLsIQSnxi5ewHktAnXUBbYDp8U8JIwSejMxpPAwTaSB7KqgzrUbEq
+	/u6kBauXjrnYnGf4/xfcz/6zi6341XfK77rO6Hke+zs8vtg66HZH4HBzm3mR3cz3SMMSEMUj/YI
+	BoooTZO3s4zyy4Ws=
+X-Received: by 2002:a05:6a00:94d3:b0:89a:19ae:10e9 with SMTP id d2e1a72fcca58-8e5000a73a9mr4422483b3a.38.1796861029755;
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e63e9cb7ecsm845569b3a.57.2026.12.09.16.03.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v4 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Thu, 10 Dec 2026 08:03:40 +0800
+Message-Id: <20261210000342.1841100-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,137 +107,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:55:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: dts: qcom: sm8750: swapped LLCC and DDR frequencies in
-  opp-peak-kBps
-- [High] arm64: dts: qcom: sm8750: CPU interconnects break
-  scmi_cpufreq_probe() defer
-- [High] arm64: dts: qcom: sm8750: missing cpufreq-dt-platdev blocklist
-  entry
-- [Medium] arm64: dts: qcom: sm8750: scmi-cpufreq ignores DT OPP
-  bandwidth scaling
---
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-commit 4265a1d6c145a60e988ef7305357773f2d5a0882
-Author: Aaron Kling <webgeek1234@gmail.com>
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
+Tested on the MA35D1 SOM board with Linux v7.4-rc3:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
 
-This commit adds OPP tables with LLCC and DDR peak bandwidth entries and
-CPU interconnect paths for the SM8750 CPU clusters.
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
-com/sm8750.dtsi
-> index ee2f4659be2f4..4da52b055594c 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-> @@ -45,6 +45,11 @@ cpu0: cpu@0 {
->  			next-level-cache =3D <&l2_0>;
->  			power-domains =3D <&cpu_pd0>, <&scmi_dvfs 0>;
->  			power-domain-names =3D "psci", "perf";
-> +			operating-points-v2 =3D <&cpu0_opp_table>;
-> +			interconnects =3D <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-> +					 &gem_noc SLAVE_LLCC QCOM_ICC_TAG_ACTIVE_ONLY>,
-> +					<&mc_virt MASTER_LLCC QCOM_ICC_TAG_ACTIVE_ONLY
-> +					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ACTIVE_ONLY>;
->  			#cooling-cells =3D <2>;
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
 
-[Severity: High]
-Does adding operating-points-v2 to cpu0 cause cpufreq-dt to probe on
-SM8750?
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
 
-cpufreq_dt_platdev_init() instantiates a cpufreq-dt platform device
-whenever cpu0 has operating-points-v2 and the machine compatible is not in
-blocklist[] in drivers/cpufreq/cpufreq-dt-platdev.c.  "qcom,sm8750" is not
-in that blocklist.
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
 
-On arm64 defconfig (CONFIG_CPUFREQ_DT=3Dy), dt_cpufreq_probe() will now run
-alongside scmi_cpufreq_probe().  Even though dt_cpufreq_probe() eventually
-fails because SM8750 CPUs have no clocks property, it temporarily attaches
-static DT OPPs and claims the cpufreq driver slot, which can race with
-scmi-cpufreq:
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
 
-CPU0                                CPU1
-dt_cpufreq_probe()
-  dev_pm_opp_of_cpumask_add_table()
-                                    scmi_cpufreq_init()
-                                      dev_pm_opp_get_opp_count() > 0
-                                      /* skips device_opps_add() */
-  cpufreq_register_driver() -> err
-  dt_cpufreq_release()
-    dev_pm_opp_of_cpumask_remove_table()  <-- removes OPPs in use
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 685 ++++++++++++++++++
+ 4 files changed, 769 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
 
-This can cause scmi_cpufreq_probe() to fail permanently with -EEXIST or
-skip firmware OPP and Energy Model registration.  Should "qcom,sm8750" be
-added to blocklist[] in drivers/cpufreq/cpufreq-dt-platdev.c first?
+-- 
+2.25.1
 
-[Severity: High]
-Can adding interconnects and opp-peak-kBps break CPUFreq permanently if
-the interconnect drivers probe after scmi-cpufreq?
-
-With operating-points-v2 and interconnects present, _allocate_opp_table()
-calls dev_pm_opp_of_find_icc_paths() during scmi_cpufreq_init() ->
-perf_ops->device_opps_add() -> dev_pm_opp_add_dynamic().  If gem_noc or
-mc_virt has not probed yet (for example when CONFIG_INTERCONNECT_QCOM_SM8750
-is built as a module), dev_pm_opp_of_find_icc_paths() returns -EPROBE_DEFER.
-
-Unlike qcom_cpufreq_hw_driver_probe(), scmi_cpufreq_probe() does not
-pre-check dev_pm_opp_of_find_icc_paths() before calling
-cpufreq_register_driver().  When every scmi_cpufreq_init() call fails with
--EPROBE_DEFER, cpufreq_register_driver() sees an empty policy list and
-returns -ENODEV, so scmi_cpufreq_probe() aborts permanently without retry
-and CPU frequency scaling never comes up.
-
-[Severity: Medium]
-Does scmi-cpufreq actually use these DT OPP bandwidth tables to scale LLCC
-and DDR?
-
-Unlike SM8550 and SM8650, SM8750 CPUs use scmi_dvfs (scmi-cpufreq) rather
-than qcom-cpufreq-hw.  scmi_cpufreq_init() populates OPPs dynamically from
-firmware via perf_ops->device_opps_add() -> dev_pm_opp_add_dynamic() and
-never calls dev_pm_opp_of_add_table(), so the DT opp-peak-kBps entries are
-not parsed.
-
-On frequency changes, scmi_cpufreq_set_target() and
-scmi_cpufreq_fast_switch() only call perf_ops->freq_set() and never call
-dev_pm_opp_set_opp().  As a result, no LLCC or DDR bandwidth voting occurs
-while _allocate_opp_table() holds unused icc_path handles for each cluster.
-
-[ ... ]
-
-> @@ -257,6 +297,166 @@ memory@a0000000 {
->  		reg =3D <0x0 0xa0000000 0x0 0x0>;
->  	};
-> =20
-> +	cpu0_opp_table: opp-table-cpu0 {
-> +		compatible =3D "operating-points-v2";
-> +		opp-shared;
-> +
-> +		opp-384000000 {
-> +			opp-hz =3D /bits/ 64 <384000000>;
-> +			opp-peak-kBps =3D <(547000 * 16) (350000 * 4)>;
-> +		};
-
-[Severity: High]
-Are the LLCC and DDR frequencies swapped in opp-peak-kBps across both
-cpu0_opp_table and cpu6_opp_table?
-
-In interconnects, path 0 is SLAVE_LLCC (qns_llcc, buswidth 16) and path 1
-is SLAVE_EBI1 (ebi, buswidth 4).  The existing cpu_bwmon_opp_table on
-SLAVE_EBI1 confirms that 547000..4224000 kHz are the DDR frequencies, while
-350000..1066000 kHz are the LLCC frequencies.
-
-Every entry in cpu0_opp_table and cpu6_opp_table places the DDR frequency
-in slot 0 and the LLCC frequency in slot 1 (for example, <(547000 * 16)
-(350000 * 4)> here and <(4224000 * 16) (1066000 * 4)> in opp-4089600000,
-instead of <(350000 * 16) (547000 * 4)> and <(1066000 * 16) (4224000 * 4)>).
-When OPP bandwidth voting is active, this pins LLCC to its maximum clock
-starting at low CPU frequencies while under-voting DDR by up to ~4x at peak
-CPU frequencies.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-sm8750-ddr=
--bw-scaling-v2-1-809197124146@gmail.com?part=3D1
