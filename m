@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014721;
-	b=cUsYK4h2mDmbnI1zNdJ0kpKBZd13MaBwkPppRi60P/UWSK4BcJucx5BUERQQBTzH/8Xo
-	 dzCfOTaJ8QD5hFrJUPc/1fea8R42RgABmIob7NQrbB/J4bjyUOmivuikWLl9+TmJNQFJs
-	 3WHuHXNQukBVGjhvxLtnEzQgTOxEfzPaHlIy5V9Q8DbMVlizw5yMSyGoPsfAVZyqM4Zby
-	 Rr0Rbj7NJZghTfHBvOJo9AbG1F5PYWnat2O9QVNTMRYrn43kQljuqti1cAm8mrzuOMFQO
-	 oa0hG8l9Fy0SsBR4RProguZgw2AhrU8h27K5Vau6M+8bKngUurPOiryChZPlmCZe3eQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014721;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=HchdxDzeU/JkO62/yZWbf2qvNYP/db4y3SSEpmInqS0=;
-	b=GqyrKn/35w3/z5kSTglOAGj9aaI43BISKx82MwtIJbFxYqT3YwB5YPwnGrJEIrsHiCRp
-	 qecGCBMG/+J7G3XHYzA4a6HCnWpQm1FvLIaWI8DleAN4BJP/IDUR/6QBocje4aWGyV+Gr
-	 Jw1983rjPH55Z2YNR+LM5UDmYER7LMIUxL2LBCUtl/LQh1cD9iToDzeF791YTCUqfE8Dy
-	 2bJ5NAdAcpI//bC/vCYgB5Fg6HNQaMQQEUtkKD4qkT5dmycN9rx+KiTImySRv8yBDpEsP
-	 uJz0UYZ+tMxzRYkoh0pL/gWUhcMYRwB/o69urEE7PBHT7QYEQP3+yWDNZAFQCU2KFLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=YdMyXOrM;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797015631;
+	b=22MG595ex2Ey19/Y5AFXyABRyIV/PU2KnUukjrk5lINpsTRNGX/MJEM+lTIntKtZeVZs
+	 TNwJi52W9nk/uhRQN2KHlmvGLgCOSo7ntcg+FqT0Qi/rlKIVNwExRgfFZ/2UXf7QMuhQm
+	 fTibe4yzc/NxSvSmGlWLTG1ybeYipf5+bJjVwOS1LhoRJevD5+TqDIgiNgjaMQbQ0JS14
+	 9jDISH8zKvHEr9+CqklF2jK7MHCB3Ti3QXONRtdX2bgT+ZnM7S8X2ngk73BOwAcOkSIKT
+	 XAQox06FgN4u6tbn950nilrhXGG7UoCKEMJj7pI5Qh7neO4/EQxsNMTKUelTW/EVyug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DwZvBMZfFjgc/uFSh5xDUQZtaiffsSM+EXpr/CJQTOY=;
+	b=K0BJEWHG6FUhfihrViwifQKTgVZrjjFPZuHVAPcOnXpcEXJs2RMVqu+AwBgohFd+69Ky
+	 9mUQyB2/Qb0e58jwnLY2V7z3fuF5yHul8z7mmqQLWXnbjEZzp3Qg0JrXyy3HMJcG18ZRo
+	 n3NUj6OTHVdrAKYCV0YI/QvBLqHeak/CwtV6OaHh5UhdOfDhG9ykoq+Sgh9ilj1qbUGk3
+	 1fWx06jQtILuHhE8WCHVbU1sKihrdauI35Y/kZWQdsv0WIWA7v74IdsDn+WrSPam7ffUc
+	 dAdpUouxOPfheaAEldQSYdvM4dBv18o7cCPnKYV8ioM7Yzs4Ezy7quajvrcNcR0F+0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lQKiH/R0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7033E606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 18:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7033E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96157606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96157606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=YdMyXOrM
-DKIM2-Signature:  i=1; m=1; t=1797014718;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.net;
- s=s31663417:rsa-sha256:T8Pu1SxwHRaZ4MAuN4HhwiIQ+T8T
-   tVhTtBLNtqUkmRdE49APd0OBKSWXpEdCnaq1BQXi8ZvLuLqUo9waEr0c3IonpeEEi96uhevCCG3
-   z9if7KdsfjN5JukSSjV2wcJHOny2PeibvkQH79jBx4Qtx3lXTWsZUI4Xg/v7qL+unmCyKvfMfFL
-   hgCddp2irnk1p75aUPgTT8NHFqWg7F8VCUtiSkjr3Jn3RsiXbey91zbTir68YObEnFGrdBOtaCz
-   6yIidvBdNSPfEUKD4PTprREILJe5Eccdl7elZ/Lkh1zptY3BDWjZ2knoyDsgBgcRoAl/y/SWGVc
-   9ZMImn4kOCPxSA==;
-Message-Instance:  m=1;
- h=sha256:
-   FYLf2RnsBqC2Qp/o+R1xrbM/+WZA+fRMJYzjZikY95Y=:
-   mPyT15JDwvLyk+PhDCDKFnOXi0svH6bmoxRgRsWU9SE=,
-  sha512:
-   f8e1ZF5K64z5Ll7UYFBisA/xFgGOEVQfN4WRV3fIID66SBPRY+/1k6M+t5r2Z5DKGZT7GfHBf+9gSf2P0SGiyg==:
-   gRINneKiYgRxxbEBNM/ZPP7uSadzYWHEQFP0dZO08gsHfIg7EaxE656OcM8kZjN5CalWy2xRD8+jwJ2qO1Hy1w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797014716; x=1797619516; i=wahrenst@gmx.net;
-	bh=HchdxDzeU/JkO62/yZWbf2qvNYP/db4y3SSEpmInqS0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=YdMyXOrMQFhvDe8ueLTQInQymFWZl106OU0dO8tFR7J73xI7555RGV5QXR+qohWl
-	 ENSDxg+wfroCBdRPCL5qB16Uhzts0iH+QKkEyqMnhlEzgfbtoTcylUgDXVAAHJX5Q
-	 DWP7M+Pkw0XT8dXic5HKm/0hw2UTRSoRj2QZsO2FQzZGFh6W+RgdtjsOm/l6cMx3E
-	 IiVPgF9ggQPjJ8dUs4r2+mZIf8bODlA24gg2EwIywSrNsQHulj12vEiWl+25mwuQ2
-	 nKQVS+EadK2r/u7Ye/kFsNi3avsijYsrcG+Hs7o3Rc7xUYBS5EC+HpX5FPPG+ycr+
-	 GIos1T071GDUOA+s/g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MuDc7-1yPw2r0p01-00ubZt; Fri, 11
- Dec 2026 19:45:16 +0100
-Message-ID: <60b263ff-b0f0-420a-8420-20b95b7faeaf@gmx.net>
-Date: Fri, 11 Dec 2026 19:45:14 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lQKiH/R0
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b0082525edso11836321fa.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:00:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797015625; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T6FEIp0iuO5Pvgvy3on7EQVUgZeyn8ucHaP2bBFhtzE9yoghnmstLKpwSwW/BDUCED
+         ymQ1E/KcvYN/NcXS4umZ3f0ysYaryN8dlTVmuJpKjIhnOiGEkp2n+bsMVfg5ZAJsiAoO
+         c+5zDddi7l4ScX2ZL5HZf0/8HqwEGaE+KB+LUoL7EHgIv1B1VvtUTGqab8zLMxQAtx0K
+         AB9MHpa7QdPSj27+VLDJGMD4zNazBOWXAagnWr1As+YJcEPQldEUZTgZzo3aCSdeoRTa
+         ufGkiA71HWPbhdB9Qe9F9x5yxXx9xyVKs8HfBn8s6YcLQaLxfvDjHO5Sqe6ZAxX6wId0
+         Dk4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DwZvBMZfFjgc/uFSh5xDUQZtaiffsSM+EXpr/CJQTOY=;
+        fh=54ADgtrYxcYOieifWDShBehpIE3k3Cr7/RnZGfngeic=;
+        b=FsRV3AWJSO61xl0fcGPz8k5gzP9Rr/OojERqdPIJO5iqXYa37hRfSPGujVB3JOU2pn
+         bw7oLRqYFmhyTclDhqnLU8s3OgG4C5oVThYB9UQxaD9nNKYyOw6aNvQdk+pNwI4pH+yE
+         Ujmcl+2pCtIMR2rLRD0Vg97lXdeSbMl9AJsJRo4YwuHzJ4WKJt8++XrOgnzPsaAWgACp
+         967tyOYgPise9TNxCNBmopc2XWM2KuPduDFOV8Dp1t9SNLFxFYY357nakfWXTSJSW9kj
+         /tDpqT8+pNYGNXLDAcqJsdEWUCuUg07OFY3wKSq3IvC4EIbgBT+TEfFX2yJKAfvipm1A
+         LmyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797015625; x=1797620425; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DwZvBMZfFjgc/uFSh5xDUQZtaiffsSM+EXpr/CJQTOY=;
+        b=lQKiH/R0iQuwo54XjIZciVkoOHdNMNgoz9cGMKK71gf2wcQr5YMGng3JsfjrNY1f/1
+         UnQgR5xt+iw13BDy4eMmzgfMVLlMxJWR+mzIOc7RRRI0kGYDYdanc6ufZYU0fnQuSblg
+         8GTyJ8+OiZ1ToK6mKK2H+mtCloboMxqqztOdOAfiU+nX2i+51pHBmbLuy0PxY78HXsMo
+         3EXojsNUy+QRyyCUYfbCKu5nxMvvGW/xOhZ2NqRVUlIKxiRnVV+bsUkZ8N+5ebaZLfuF
+         gsw96dm9ia4gxlnXCHZc05FiPqkAn9EVhVp33a9Umqn/9hENjt+GZKKFJNry69/VZAHD
+         5UjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797015625; x=1797620425;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DwZvBMZfFjgc/uFSh5xDUQZtaiffsSM+EXpr/CJQTOY=;
+        b=rCiu/abR/7B+3FAFUgg6PgJuoUTNM9MGRa2/DGxS8tkEHKo0Cx4GfaL2GdZ3DpHsB1
+         92GlB30dXHxnV9+FgK1mOIFhE2xG97QWGZ+gC31mvBC7i1GjjIA0U93uQu+ux5xhsgD8
+         3mlLVOFUurlSWheHarkPB6zXDQPEsj+qpxNsK/+zqfREUe6xMV9sgT0SrF3KTJsZM7yz
+         HvhP1B6FAp6YLO/6wJ3cOO/4wcQCOjNu28h53tdQFNkaoWuL6TQRTm01+55R5p0oxXW9
+         uvAavIzaxw/cFRTMctpqhfPSWkkmKOL+xcnRB/PLq7LvRkFp/MyCZo2KYnblH1rdrCNg
+         jHuA==
+X-Forwarded-Encrypted: i=1; AL+hErHIERnXpR3qSm4Y9d7EG+oho84IGLX+AFNLlwkfteSnXMmBI5QfMR2+pbAa0fxRljfmzEvejQT7wi0l@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVyx7EMwr3Huw71DOKMSU9L3u6MF+ZJbIAxdHS9PLbbL0m8/Sy
+	yQ9bp2x1SOam4oz4Tc5IqN7Z9laI9Qh0W5FSZ3GwPKjpy2m11rwmWHjDD+1i33pLr/N8WUTM2IW
+	lgw7Oa7/ZyMO5W/vfsA5gfkUdCzhcQOA=
+X-Gm-Gg: AZFdTZdHm8sOfcOmM/cfUBB8sjSS6LaHsAoCK/+dpizdNB4S3Cg9ebAJ13+8498icRu
+	MJt7hdJOhlxUrcpYsI7XiEItjzZo8lD18HSbozrF0hfSysugy7tbi2Ajws37Ex2MqAAd1P4q5hO
+	q9wQa6+69owGk92x+WDr1WzUCI+W0o6rOq/KZTbZdMW2mVQ03rN217v9yQBXzOgEXMwnU+pi54b
+	2U70KzlN0nqU//z9sXEj+0TA3IjONiWDSL1bJVSFN0ngrzuxyMZpJuckiBD6M3ZXGpAusi297DA
+	k3/ePdZzYBO+uP6fikP9saKZmZ+LBPzyP45FJXkbn9lOO7lP3RiUwP6LsP7bvwsGeSkbaOcUuVi
+	0ZGP166GEWJaapo3AqF0KgbXoYjcnQu84/pYCRbnvqo0TAuDbaUCq3DiJjI9dFT86DADMmw==
+X-Received: by 2002:a05:651c:2110:b0:3b0:4733:85cd with SMTP id
+ 38308e7fff4ca-3b2abf2eff6mr7856641fa.12.1797015624534; Fri, 11 Dec 2026
+ 11:00:24 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,217 +104,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] arm64: dts: broadcom: bcm2712: rpi-5: Add wifi0 alias
- and local-mac-address
-To: wmartindale@gmail.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, "Ivan T. Ivanov" <iivanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>,
- Stanimir Varbanov <svarbanov@suse.de>, Peter Robinson
- <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>, linux-kernel@vger.kernel.org
-References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
- <20261211-rpi5-wifi-bt-address-v1-1-63c92e781bb8@gmail.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-1-63c92e781bb8@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <20261211155536.916824-1-festevam@gmail.com> <axw0mJn6rK93onna@SMW015318>
+In-Reply-To: <axw0mJn6rK93onna@SMW015318>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Fri, 11 Dec 2026 16:00:02 -0300
+X-Gm-Features: Aa3M54r45rFHdLzIlGEwsObNZxwqwp17ilLMz_OKz5s9_dOYXbQQTLoz3goEiXc
+Message-ID: <CAOMZO5Cfsbj5YvSMNoaGxV0LnXJpan+iOPrzwn2vQeWVX2xSog@mail.gmail.com>
+Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Frank.Li@nxp.com, gary.bisson@boundarydevices.com, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:yh+DUeJ2/FPZPeeEnl7TwwSkCCpqx16tHvY4iMjoSQaP1PolVch
- e15SX77b2th9Yv0TwdsejwbEi0lOanfts47kKJBcB8z6oKiozo9++7R9sKn7LSMNmcuVRfX
- +vZpGt/w+DJFTKfS1JAci5AP+YD6i4HLITM+gwUYl7Ht6BwqgyPDS+5Y2QZdkQQDYEWsSjj
- 1sgySdX/YeQ+eTNPeNLAg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:jpALEvfq/xw=;vNjtygJVEcG9XrwDOGIf/zr8RLW
- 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
- BhVqWj20/54lZha
 
-Hi Will,
+Hi Frank,
 
-subject suggestion:
+On Fri, Dec 11, 2026 at 2:36=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wro=
+te:
 
-arm64: dts: broadcom: bcm2712: rpi-5: Make Wifi MAC address unique
-
-Am 11.12.26 um 19:14 schrieb Will Martindale via B4 Relay:
-> From: Will Martindale <wmartindale@gmail.com>
+> > -     phy-handle =3D <&ethphy>;
 >
-> The Raspberry Pi bootloader passes the board's Wi-Fi address to the
-> kernel in the local-mac-address property of the node that the wifi0
-> alias points to, as it does for ethernet0. It fills in a property that
-> is already there and does not create one. The Raspberry Pi 5 device
-> tree has neither the alias nor the property, so no address is passed.
->
-> brcmfmac then falls back to the macaddr=3D line of the NVRAM file that
-> linux-firmware provides for this board
-> (brcmfmac43455-sdio.raspberrypi,4-model-b.txt), and every Raspberry
-> Pi 5 comes up with the same Wi-Fi address, b8:27:eb:74:f2:6c.
->
-> Add the alias, and an all-zero local-mac-address for the bootloader to
-> fill in, as rp1-common.dtsi already has for the Ethernet controller.
-> The interface then comes up with the board's own address. An all-zero
-> address is ignored, so nothing changes when the property is left as it
-> is.
->
-> The all-zero property was part of the first posting of this node [1]
-> and was dropped when a review comment asked to. It turns out to be
-> needed: with the alias alone, the bootloader (2025-05-08) adds no
-> address and the interface keeps b8:27:eb:74:f2:6c. The Raspberry Pi
-> kernel tree (rpi-6.12.y) has both the alias and the property.
-please try to make this commit message shorter. Three sentences should=20
-be enough for such a patch (drop the explanation what the patch and just=
-=20
-focus on the why, also no need to explain the downstream situation).
->
-> Link: https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.d=
-e/ [1]
-> Fixes: 55ec7b1b9726 ("arm64: dts: broadcom: bcm2712: Add second SDHCI co=
-ntroller node")
-> Signed-off-by: Will Martindale <wmartindale@gmail.com>
-> ---
->   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 2 ++
->   1 file changed, 2 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/ar=
-ch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> index d81498fd5..14cbdaa89 100644
-> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> @@ -12,6 +12,7 @@ / {
->  =20
->   	aliases {
->   		serial10 =3D &uart10;
-> +		wifi0 =3D &wifi;
->   	};
->  =20
->   	chosen: chosen {
-> @@ -225,6 +226,7 @@ &sdio2 {
->   	wifi: wifi@1 {
->   		reg =3D <1>;
->   		compatible =3D "brcm,bcm4329-fmac";
-> +		local-mac-address =3D [00 00 00 00 00 00];
-Could you please add a comment like:
+> Needn't phy-handle now? If true, use sperate patch remove phy-handle
 
-/* mac address will be overwritten by the bootloader */
+Yes, FEC can attach to the PHY it discovers on the MDIO bus when
+phy-handle is omitted. Russell did the same for SolidRun, where the
+PHY can respond at either address 0 or 4.
 
-Same applies for the other patch.
+commit 2cc0bfc9c12784188482a8f3d751d44af45b0d97
+Author: Russell King <rmk+kernel@armlinux.org.uk>
+Date:   Thu Jan 14 10:53:06 2021 +0000
 
-Best regards
->   	};
->   };
->  =20
->
+    ARM: dts: imx6qdl-sr-som: fix some cubox-i platforms
 
+    The PHY address bit 2 is configured by the LED pin. Attaching a LED
+    to this pin is not sufficient to guarantee this configuration pin is
+    correctly read. This leads to some platforms having their PHY at
+    address 0 and others at address 4.
+
+    If there is no phy-handle specified, the FEC driver will scan the PHY
+    bus for a PHY and use that. Consequently, adding the DT configuration
+    of the PHY and the phy properties to the FEC driver broke some boards.
+
+    Fix this by removing the phy-handle property, and listing two PHY
+    entries for both possible PHY addresses, so that the DT configuration
+    for the PHY can be found by the PHY driver.
+
+    Fixes: 86b08bd5b994 ("ARM: dts: imx6-sr-som: add ethernet PHY
+configuration")
+    Reported-by: Christoph Mattheis <christoph.mattheis@arcor.de>
+    Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+    Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+
+diff --git a/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
+b/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
+index b06577808ff4..7e4e5fd0143a 100644
+--- a/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
++++ b/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
+@@ -53,7 +53,6 @@ vcc_3v3: regulator-vcc-3v3 {
+ &fec {
+        pinctrl-names =3D "default";
+        pinctrl-0 =3D <&pinctrl_microsom_enet_ar8035>;
+-       phy-handle =3D <&phy>;
+        phy-mode =3D "rgmii-id";
+        phy-reset-duration =3D <2>;
+        phy-reset-gpios =3D <&gpio4 15 GPIO_ACTIVE_LOW>;
+@@ -63,10 +62,19 @@ mdio {
+                #address-cells =3D <1>;
+                #size-cells =3D <0>;
+
+-               phy: ethernet-phy@0 {
++               /*
++                * The PHY can appear at either address 0 or 4 due to the
++                * configuration (LED) pin not being pulled sufficiently.
++                */
++               ethernet-phy@0 {
+                        reg =3D <0>;
+                        qca,clk-out-frequency =3D <125000000>;
+                };
++
++               ethernet-phy@4 {
++                       reg =3D <4>;
++                       qca,clk-out-frequency =3D <125000000>;
++               };
+        };
+ };
+
+I think removing phy-handle should stay in the same DTS patch that
+lists addresses 4=E2=80=937. A phy-handle selects one specific node, so
+pointing it at any of the four candidates would break Ethernet on
+boards strapped to a different address. Keeping the changes together
+preserves PHY discovery as we replace the addressless node.
