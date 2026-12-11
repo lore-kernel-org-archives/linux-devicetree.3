@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796965221;
-	b=JO8q9RxpIWQwV8w0OTSJTg+WVsMiJsqbMFkEAh7KehnxNyuxlc26BuqHWM1lNNpmH3sl
-	 29bb3IRt7wBxqYrSaPmZuKgAI9VZ7xIJwdq9BnraK70AJEAVfvuex2UPLx5o8ebVQQ4b7
-	 pFOBHHn/WfPxe2Rfs6pZMTOqmz578jb9D2BX8XbSIx05EuuCSzPv/TletP6CuAXWBw1di
-	 GW/2fjg8u4o4nRkycq/OXIGSUZgCD5y2Q20sH1eWT0KcO/wb2M67OTn5RsDE6MFmZQKWS
-	 0uFlwVV1fBpJNY63FgvEHqCcc0mZic1Gzbu0niVsCxO9AynbcQQXB8qdtcCLiyuAWDw==
+	t=1796965252;
+	b=pnhilvhaS3OUDmuNQgHzo+ZGHjFdMoKKxwN9PZtXNTMwxSYd0pJcdqEwRqo1+HA/TEeJ
+	 B0NnhzOi/TeZWcdG7lWMkfYsUvgwnb1zDxYUKLeKCkIiKCkvIGMOP8DQlbbKQ/Y/hcL04
+	 VTCWrn4Ec7IPpzf9d12ptJObwRcUuiwgEdD6z0NfLrqUSvCAjYlxOcuc35F1eJYDpGR8t
+	 df7M84GyilV+o6ay2csTLZBwhA8t36GQA6BmHH59zaWGSPECoIPoW2nOcLEXWhUnEvRtJ
+	 SMkT75MIw3if3PTBN9ZHP5XF8zP6XPs3q/3JjjwbwSWq7T+H9jc5H7WeTZrKimOd1Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965221;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=;
-	b=5STXNcu+4Gq9hJkrTyIanu5zZxwgVbAQnNPg6KOwU4s0S1kOVzXF3/gOSzRqpzzu149d
-	 NJuS9GfdoZjAgVmdk138pHGLhsOlLwmtP+1QEtqci+oXsXqwrRoPHhDT7SbFt1vxEFFAe
-	 y4yHnYqwuuH4tReBRNPLQrPrdH2DDCahqI+LPl5p6Y1LomBMjbgw7SJRw3HGjg+tIrqAd
-	 lJIpi2FVJ1YCT0q5NWsPDc4ECjbiPCxH7TPbXcB3WbIKPkZElUU5vHY4/DNpQ7veEZdA2
-	 DxxqxSt3VI621jM7EpDngIz23OZSyRVy6nG5pPj2wqNY6qpFO9+fsBSI7u/YjYHeg3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965252;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EK1SiNddERhuZkuMvtfSD5csDe8DFU5CrqJhX3o2/58=;
+	b=31xBtEQ9lrglTF1WJ/gFx34ORyUqt7cRG5uLrrGAwzoNA12wzMmarg9vNyHEGIhw+kgy
+	 aIn68fyno5lfYkEwkT3ZpkbYNBIX2eyOgcoz1NrNKY8OxBff+6JEakEjjLVIbUURIRCF1
+	 vadU6+oRN2eZNz3IDBCpy+DNqM9QmQC7199yNA2NH0sV+c2zFW3E2+tSvBVctWsBtmvxb
+	 AyD8DZO0lA45XmNupz81ilbndgUBcMrB9wq5Q2xPrYOS+qAzeFzUvW8wrdziWqVTyr0U5
+	 Q/kzI6TUZY9ausEMCBVSoL5JhrBMWUvzCGoWCHYJUJrB0nXLEGQYHJWTolZi7zXWerg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqovHtDN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbkQTDwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CDD60A2611;
-	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578EA606A31A;
+	Fri, 11 Dec 2026 05:00:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqovHtDN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272371F0093B;
-	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbkQTDwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0264D1F00A04;
+	Fri, 11 Dec 2026 05:00:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796965221;
-	bh=2FjyV+vy6M30rW90P3muYGxWF7vja35s+Dfhaoea77E=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MqovHtDNxO08+w3Y14kF67Tr1SElg3whaG2mpzhsvEbh4USJLZOj2zW7RGY+iYxK9
-	 X0hT6sJYbOqXpobrmGxGAELNYcRkUyPL2olcvJo2vq9stYRJJMED9c49kncC9SD5Qk
-	 GCpDHB8FWQc3/YYSiK2BByKskjqxnRiF4t4E98evwIgrv5q1A45g9gT8uYDpgXDKL0
-	 1xbEkV2Naxs6H99TeZuSUyjYX9c9LwxlnR5pSHLXuJdSfxCty0c3v9NWln1QIpiaBb
-	 gggeMEi+c0jZEv29RJ6Z4kY4Ugp3pj2BsLz2D9/8AyXB9YRvFtfNiwg5PlUMu6pj4m
-	 6xMHTSFD3r+qw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA923800449;
-	Fri, 11 Dec 2026 05:00:21 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796965252;
+	bh=EK1SiNddERhuZkuMvtfSD5csDe8DFU5CrqJhX3o2/58=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WbkQTDwXBRWMEWMIcsAjDEutIH1tfg/+9ruRNoutnaPobYHhImZKEcD6XvINebbN8
+	 zChXS7y0aqbXrtEUDutDBqwPz/8Xc3mFTFJ80HhZqjdAt7NBaJf21PST4872BY66DH
+	 oLM1dx6rhLYwbR7SKBf3wtVt6GpmBH00N4cg0dArbVylBl89G1nEy5wDstF13lTr2C
+	 LWELnBELPMHDuf8IwTluUgKOI4Il3+HzL5xjG00Sn9DGLBt9bmN3I8Ldh4iOkmaGFL
+	 +TzxWJtD0S+hiSTBqWGZDr5uOZQ8PuYM0VWyMVZ6MOgRtMjN8J0ihfv/30aG3N2+2G
+	 rZVTZ+IpltF/Q==
+Message-ID: <sashiko-outbox-262588@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] arm64: dts: allwinner: orangepi-zero2: Enable
+ GPU DVFS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arun Iyengar" <aiyengar1990@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-h616-zero2-dt-v4-2-51730d5bcd90@gmail.com>
+References: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
+ <20261211-h616-zero2-dt-v4-2-51730d5bcd90@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,55 +61,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: Add Agilex5
- TSN
- GMAC support
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179696521964.4077431.3799510272593781705.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 05:00:19 +0000
-References: 
- <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
-In-Reply-To: 
- <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
-To: Muhammad Nazim Amirul Nazle Asmade
- <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, maxime.chevallier@bootlin.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- dinguyen@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 05:00:51 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: allwinner: orangepi-zero2: missing ramp delay on
+  reg_dcdcc
+--
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit 857fd603ca2ea87a64d5a5efd46142317241791e
+Author: Arun Iyengar <aiyengar1990@gmail.com>
 
-On Wed,  2 Dec 2026 21:08:58 -0800 you wrote:
-> From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-> 
-> This series adds support for the gmac1 TSN port on the Intel SoCFPGA
-> Agilex5 SoCDK TSN Config2 board.
-> 
-> The TSN port (gmac1) connects to its PHY through a GMII-to-RGMII converter
-> implemented as FPGA soft IP. The converter presents GMII to the MAC and
-> adds both RGMII TX/RX delays, so the MAC interface selector must be set to
-> GMII and "rgmii-id" is the only valid RGMII phy-mode for this port.
-> 
-> [...]
+arm64: dts: allwinner: orangepi-zero2: Enable GPU DVFS
 
-Here is the summary with links:
-  - [net-next,v3,1/2] dt-bindings: net: altr,socfpga-stmmac: Add altr,socfpga-stmmac-agilex5-tsn compatible
-    https://git.kernel.org/netdev/net-next/c/9974fd11f05a
-  - [net-next,v3,2/2] net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA converter
-    https://git.kernel.org/netdev/net-next/c/92c4366a7bc8
+This commit includes the H616 GPU OPP table in the Orange Pi Zero2
+devicetree to enable Mali-G31 GPU DVFS.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts=
+ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+> index 7053b725e3b9e..cb096817c4616 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
+> @@ -7,6 +7,7 @@
+>
+>  #include "sun50i-h616-orangepi-zero.dtsi"
+>  #include "sun50i-h616-cpu-opp.dtsi"
+> +#include "sun50i-h616-gpu-opp.dtsi"
+>
+>  / {
+>  	model =3D "OrangePi Zero2";
 
+[Severity: Medium]
+Does reg_dcdcc also need a regulator-ramp-delay property now that GPU DVFS
+is enabled?
 
+reg_dcdcc omits regulator-ramp-delay, and axp806_regulators in
+axp20x-regulator.c leaves ramp_delay at 0 with no settling callbacks.  When
+_set_opp() scales the GPU up from 900 mV to 910-950 mV (540-600 MHz),
+_regulator_set_voltage_time() returns 0 and the clock is raised immediately.
+
+Raising the clock before the rail settles risks GPU undervoltage, hangs, or
+rendering corruption.  Adding regulator-ramp-delay =3D <2500> to reg_dcdcc,=
+ as
+done in 6442683b687c ("arm64: dts: allwinner: h6: orangepi: Add regulator
+ramp delays"), would let the supply settle before the clock increases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-h616-zero2=
+-dt-v4-0-51730d5bcd90@gmail.com?part=3D2
