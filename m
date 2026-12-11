@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024411;
-	b=ljx4HJoQ/vq1bOECl5Os+i6Kph6XWmIgXAG8cTljg9SW3sPOLkJ46MSKoEdcfuO7qW8C
-	 V+CqPTG15tFnRNQLT4a9YOeEhcIDGSI6OaPKXfkItC3LYYSGC9gErZUwmsYt55FFVdEJR
-	 nWGNdmtBtQd4Ec38UWs7IFFssNeNJAxClSbGvXMmUoE9TPj48kKvcxF6hJr9t/dNALi0f
-	 BwjRvRMr01e18RPFiYXndN4H5pN3/t4OtraJgYoFhUebBiLgCyx15ErRk9JxTYEPmeOkd
-	 XSZtmS4/IJgVNf6K8W1HSB7oiJ1lA60g2jm2VvnUUj7lkrAX2xDIKU+0ooZOnGplm1Q==
+	t=1797024412;
+	b=xxlkcQYGLUaZishdb3Oa3cQEwm5TpZaRAYo6W437OV8zWDSoRXIN/QFWKJm7o8XvpIjj
+	 4nC4s8ybI2Bdxy9B2Nu77XTw+J1U4WCvRYr8CUZMAuO8l7jHxtwN48Vh+3PgeeeTlhfjj
+	 kzpGiBrC1MN7bdgu7rnMSHl2ZZYAGuB2ZvLsC6kVq0SWK7/bZkjTEBAraGCcvjsY+t90w
+	 u65qmFIbT+5yZ9ecWWlUx2V2+6qG9qRUvwYhKvFHHFhKyqfW6sFjwzGjAgJg/vFjH0wed
+	 +Qmu3n5Zysrmvp6LJVMFHAh98/XOVdokkzzIngV8Kod5UCeTmemObmOaAhOlznp6GCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=de/U3s41AeeyqWHDaFZTRY636DppezChO6+Mxg2d8RM=;
-	b=BujI5FCUSa0BcAEYhPxzZRnXeOA7WljkoSWv0Wpnv8yKcdqHgReyfx3BrXWs4chQuGVc
-	 mBX3MvqoRViZ0aqRGejmeX5Wm8d89vDlgIKavK6zNidaZZaK9A2Yh1oRaZPbaMp68pcng
-	 ptLQ1Fu5oEnmT9X3Q/nzldfqz9pL5tqIVbDoVAS1iXVU811MnUasJYbAiuhX1VEJQ/5Vg
-	 JCje5h180drDn9cX8JmDY/VjhZFcgzDkReuv8tddxuXcot3R9s7aKnXehjUSP47ojIqeP
-	 5wIaZj75tEk304J96xeJ4gB21pwofQM7guzqaa6DFx2Fnn2PESpaGwD1agbHSmQpn1Q==
+	bh=hewPSOO3GNf35pNo9cb3QnAT1sTFo+9+ZsPOT02A5u8=;
+	b=mBIHSUWE/x9UI+Q4FNRUZyvhhI1QA/cFqtAGeiInZLTKZ/x0My6dzNiYs88oLlZ7O4bh
+	 4fFhJ5phFo0N5BWNNDEXjGuN6pjJSfHAIvxtawsqoRivmrpWiHsA9rQsU9v+i3SC8wjDk
+	 o5QgKOde06jWkwQS9Pzs9s35CRmZGtTTWxBJA2D3k2EUM7QROn1PwWdmACusdp9pQqqXK
+	 U1VDhwbWWcBfZUlgbL7lg3Ysu/0ewSgInHPz7A/IuV1pT98DpG7lcTJayG8p7/Rw0qGLS
+	 MBUNCRyCv6hU6DTpc9VGxjhbFCDvkOg/3N8uyBvtMevXfCwQYOx3MpoxuxebCt2oFeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5+OEED3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoeTjLMr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C30606A31A;
-	Fri, 11 Dec 2026 21:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D939606A327;
+	Fri, 11 Dec 2026 21:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5+OEED3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D534B1F0156B;
-	Fri, 11 Dec 2026 21:26:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoeTjLMr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96D61F01562;
+	Fri, 11 Dec 2026 21:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024411;
-	bh=de/U3s41AeeyqWHDaFZTRY636DppezChO6+Mxg2d8RM=;
+	s=k20260515; t=1797024412;
+	bh=hewPSOO3GNf35pNo9cb3QnAT1sTFo+9+ZsPOT02A5u8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S5+OEED3RF6rTCyKx0UUjd9+0XYz8j8csfjgEvOcYBbEHdi0m22HbIbPytDdi4SGa
-	 q6nqQqEPiO/FMtkoUq6AUNjcgJAnu0LgSbGfODIz3UIjhT07fZuE/sq6TM529QspPm
-	 R2MuL96s9knD2KZ1VrQCD5NA6VdrF/ardXQSeSv/z6GwE5Wb8u1hjU5R/jbADqrDdB
-	 RpXpCnFP5WlI7rUzc5/wBwQlVpFEalkxTahgvlCdZ2Jc+3lXIMFItSvkW1Pi+MSNHu
-	 q3IW3jz2OMQFlmAxTdBobSvnWwAl64kx1fYEMN0M3o55aKAVyMUQFyqQGYtxyEUZSZ
-	 gZM7SjW7B6zYA==
-Message-ID: <sashiko-outbox-264634@kernel.org>
+	b=UoeTjLMrT93gFjhv/+lwoZaqqar8+6ltFAa02J2TYRhFqW57GKC0GTgf2uwLDEM5J
+	 YOSRhDVmOTNxM5kolOoTP6AqJPqiVVyn1OWJr6lfQ7MMRUxTkpjLEmKVZTkNHF9M8p
+	 Z9HetkCcFLccwKpskFXnWy82K9nQ0A/jB4Mfe5X07CcOu3MJ/jioM5+edCQo3EGEmo
+	 37gESTLQg2lfXEIABtTx1wtQcY/4uSLiI42KbMOQaJiM9SAgNUANHekidwGK6AiUPP
+	 23RRTI1eBXhIFBEhAu1ZlUCZApANtAtCUoLEWRk6YpjV7u5xQlBIEK3b26OID9vy5e
+	 w+jyibd+um9uA==
+Message-ID: <sashiko-outbox-264635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/14] net: ipa: add IPA v2.6L initialization
- sequence support
+Subject: Re: [PATCH v2 12/14] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-qcom-ipa2-support-v2-11-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-12-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-11-262afa3b27bc@mainlining.org>
+ <20261211-qcom-ipa2-support-v2-12-262afa3b27bc@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,160 +61,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:26:49 +0000
+Date: Fri, 11 Dec 2026 21:26:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net: ipa: acquiring dev->power.lock in panic notifier can
-  deadlock
-- [Medium] net: ipa: unsynchronized uc_loaded/uc_powered races PM
-  refcount
-- [Low] net: ipa: dead version check and discarded loader lookup in
-  ipa_probe()
+- [Medium] dt-bindings: net: qcom,ipa: missing minItems on top-level
+  interrupts
+- [Medium] dt-bindings: net: qcom,ipa: GSI else branch relaxes
+  interrupts to minItems 2
+- [Low] dt-bindings: net: qcom,ipa: memory-region description omits IPA
+  v2.x usage
 --
 
-commit 85c1ac5976b0d531bbc47f10767eecc71e30f4ee
+commit e18620c19a14caef5c930f15b5c122a16efae31f
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add IPA v2.6L initialization sequence support
+dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
 
-This commit adds IPA v2.x initialization support for hardware reset and
-clock configuration, BAM DMA setup, skipping GSI firmware loading and
-resource groups, and registering the microcontroller panic notifier
-without SMP2P.
+This patch adds the qcom,msm8953-ipa and qcom,msm8996-ipa compatibles to
+the Qualcomm IPA devicetree binding and splits the schema constraints
+between BAM-based IPA v2.x and GSI-based revisions.
 
-> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-> index 1e97e07dd4366..96351e03deb00 100644
-> --- a/drivers/net/ipa/ipa_main.c
-> +++ b/drivers/net/ipa/ipa_main.c
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Docume=
+ntation/devicetree/bindings/net/qcom,ipa.yaml
+> index 38e3830512feb..8aa0f27023904 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
 
 [ ... ]
 
-> @@ -823,6 +846,13 @@ static int ipa_probe(struct platform_device *pdev)
->  	}
+> @@ -191,43 +210,90 @@ properties:
 > =20
->  	loader =3D ipa_firmware_loader(dev);
-> +
-> +	/* IPA v2.x (BAM) has no GSI firmware to load; the loader
-> +	 * specification is irrelevant.
-> +	 */
-> +	if (!IPA_HAS_GSI(data->version))
-> +		loader =3D IPA_LOADER_SKIP;
-> +
->  	if (loader =3D=3D IPA_LOADER_INVALID)
->  		return -EINVAL;
->  	if (loader =3D=3D IPA_LOADER_DEFER)
+>  required:
+>    - compatible
+> -  - iommus
+>    - reg
+>    - clocks
+>    - interrupts
+>    - interconnects
+> -  - qcom,smem-states
+> =20
+>  allOf:
+> -  # If qcom,gsi-loader is present, modem-init must not be present
+> +  # IPA v2.x has no GSI and no SMP2P interrupts; the AP uses BAM DMA
+> +  # channels (a separate qcom,bam-dma node) instead of GSI
+>    - if:
+> -      required:
+> -        - qcom,gsi-loader
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,msm8953-ipa
+> +              - qcom,msm8996-ipa
+>      then:
+>        properties:
+> +        reg:
+> +          maxItems: 2
+> +        reg-names:
+> +          maxItems: 2
+> +        interrupts:
+> +          minItems: 1
+> +          maxItems: 1
+> +        interrupt-names:
+> +          items:
+> +            - const: ipa
 
 [Severity: Medium]
-Can forcing IPA_LOADER_SKIP here expose an unsynchronized race on
-ipa->uc_loaded and ipa->uc_powered during probe?
+Does this fail schema validation for every IPA v2.x node because the
+top-level interrupts and interrupt-names properties omit minItems?
 
-With loader set to IPA_LOADER_SKIP, ipa_probe() runs ipa_setup() ->
-ipa_uc_check_ready() (added in commit "net: ipa: add support for IPA v2
-microcontroller") after ipa_config() has already enabled the uC
-interrupts and registered the modem SSR notifier.  None of
-ipa_uc_check_ready(), ipa_uc_response_hdlr(), or ipa_uc_power() hold a
-lock when checking or updating ipa->uc_loaded and ipa->uc_powered:
+Both top-level properties define a four-entry items list without
+minItems, so dtschema defaults them to minItems: 4.  Because allOf
+evaluates the top-level and branch schemas together, any qcom,msm8953-ipa
+or qcom,msm8996-ipa node must satisfy both minItems: 4 and maxItems: 1.
 
-CPU0 (ipa_probe)                  CPU1 (ipa_isr_thread)
-ipa_setup()
-  ipa_uc_check_ready()
-    ipa_uc_response_hdlr()
-      if (ipa->uc_loaded) // false
-      if (ipa->uc_powered) // true
-                                  ipa_uc_interrupt_handler()
-                                    ipa_uc_response_hdlr()
-                                      if (ipa->uc_loaded) // false
-                                      if (ipa->uc_powered) // true
-        pm_runtime_put_autosuspend()
-      ipa->uc_powered =3D false
-      ipa->uc_loaded =3D true
-                                        pm_runtime_put_autosuspend()
-                                          <-- double put
-
-This underflows dev->power.usage_count and invokes ipa_power_retention()
-and ipa_qmi_signal_uc_loaded() twice.  Similarly, if ipa_uc_power()
-blocks in pm_runtime_get_sync() while ipa_uc_response_hdlr() sets
-ipa->uc_loaded, ipa_uc_power() then sets ipa->uc_powered =3D true and
-leaks the proxy runtime PM reference until driver removal.
-
-Protecting ipa->uc_loaded, ipa->uc_powered, and the associated PM state
-transitions with a mutex would serialize these paths.
+That makes every IPA v2.x node unsatisfiable under dtbs_check.  Adding
+minItems: 1 to the top-level interrupts and interrupt-names properties
+resolves the contradiction and makes minItems: 1 here redundant.
 
 [ ... ]
 
-> @@ -908,8 +942,11 @@ static int ipa_probe(struct platform_device *pdev)
->  		goto done;
-> =20
->  	if (loader =3D=3D IPA_LOADER_SELF) {
-> -		/* The AP is loading GSI firmware; do so now */
-> -		ret =3D ipa_firmware_load(dev);
-> +		/* The AP is loading GSI firmware; do so now.  IPA v2.x
-> +		 * (BAM) has no GSI firmware to load.
-> +		 */
-> +		if (ipa->version > IPA_VERSION_2_6L)
-> +			ret =3D ipa_firmware_load(dev);
->  		if (ret)
->  			goto err_deconfig;
->  	} /* Otherwise loader =3D=3D IPA_LOADER_SKIP */
+> +        # memory-region is deliberately not disallowed: IPA v2.x uses
+> +        # it for IOVA-space reservations (a reserved-memory node with
+> +        # an iommu-addresses property), not for GSI firmware.
 
 [Severity: Low]
-Can ipa->version > IPA_VERSION_2_6L ever be false here?
+Should the top-level memory-region description also be updated for IPA
+v2.x?
 
-Earlier in ipa_probe(), !IPA_HAS_GSI(data->version) already forces
-loader to IPA_LOADER_SKIP, so loader =3D=3D IPA_LOADER_SELF is only
-reachable when ipa->version > IPA_VERSION_2_6L.  Checking
-IPA_HAS_GSI(data->version) before calling ipa_firmware_loader(dev) would
-avoid both the discarded lookup on IPA v2.x and this dead branch.
+Right now properties.memory-region still describes the property solely as
+a reserved memory area holding firmware passed to Trust Zone for
+authentication, which contradicts this new IOVA-space reservation use on
+IPA v2.x.
 
 [ ... ]
 
-> diff --git a/drivers/net/ipa/ipa_smp2p.c b/drivers/net/ipa/ipa_smp2p.c
-> index 331c00ad02c05..a1c0fe8247991 100644
-> --- a/drivers/net/ipa/ipa_smp2p.c
-> +++ b/drivers/net/ipa/ipa_smp2p.c
-> @@ -122,6 +122,19 @@ static int ipa_smp2p_panic_notifier(struct notifier_=
-block *nb,
-> =20
->  	smp2p =3D container_of(nb, struct ipa_smp2p, panic_notifier);
-> =20
-> +	/* SMP2P is not used on IPA v2.x; just tell the microcontroller
-> +	 * to save state, and only if the device is runtime-active (a
-> +	 * panic must not wake it up).
-> +	 */
-> +	if (smp2p->ipa->version <=3D IPA_VERSION_2_6L) {
-> +		if (pm_runtime_get_if_active(smp2p->ipa->dev) > 0) {
-> +			ipa_uc_panic_notifier(smp2p->ipa);
-> +			pm_runtime_put_noidle(smp2p->ipa->dev);
-> +		}
-> +
-> +		return NOTIFY_DONE;
-> +	}
-> +
->  	ipa_smp2p_notify(smp2p);
-> =20
->  	if (smp2p->power_on)
+>      else:
+
+[ ... ]
+
+> +      properties:
+> +        reg:
+> +          minItems: 3
+> +        reg-names:
+> +          minItems: 3
+> +        interrupts:
+> +          minItems: 2
+> +        interrupt-names:
+> +          minItems: 2
 
 [Severity: Medium]
-Can calling pm_runtime_get_if_active() from ipa_smp2p_panic_notifier()
-deadlock the panic path?
+Should the GSI else branch keep requiring the SMP2P interrupts instead of
+relaxing interrupts and interrupt-names to minItems: 2?
 
-ipa_smp2p_panic_notifier() runs on panic_notifier_list at priority
-INT_MAX, after vpanic() has disabled local IRQs and preemption and
-stopped all other CPUs.  pm_runtime_get_if_active() ->
-pm_runtime_get_conditional() unconditionally acquires dev->power.lock,
-which is a non-raw spinlock_t.
+Once top-level minItems: 1 is added, minItems: 2 here allows GSI-based DT
+nodes to omit ipa-clock-query and ipa-setup-ready, regressing validation
+below what the driver requires.
 
-If another halted CPU or the panicking CPU already holds
-dev->power.lock, the panic handler spins forever and blocks kmsg dumps,
-console flush, and reboot.  On CONFIG_PREEMPT_RT, dev->power.lock is a
-sleepable rt_mutex, so acquiring it with interrupts and preemption
-disabled also violates atomic context rules on every panic.
+In drivers/net/ipa/ipa_smp2p.c, ipa_smp2p_init() unconditionally requires
+ipa-clock-query for revisions newer than IPA_VERSION_2_6L (and
+ipa-setup-ready when modem_init is true), failing probe if missing.
 
-Because all other CPUs are stopped and interrupts are disabled, a
-lockless check such as pm_runtime_active() avoids taking
-dev->power.lock.
+Keeping minItems: 4 here (or 3 unconditionally and 4 when the modem loads
+GSI firmware) matches the driver contract and existing in-tree DT nodes.
+
+Also, the commit message states that the second interrupt may no longer
+be named "dma", but qcom,ipa.yaml never permitted a "dma" interrupt name.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-qcom-ipa2-=
-support-v2-0-262afa3b27bc@mainlining.org?part=3D11
+support-v2-0-262afa3b27bc@mainlining.org?part=3D12
