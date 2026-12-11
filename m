@@ -1,127 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991862;
-	b=aPycUcScXtnL1KRLRqbau2MsVBpuJT7NPCjI1qy2stF7k0AUGOjOK3s30EDRYuoTAxcm
-	 j0An3eagEyqZX0j/OurPyPL8wYBqGK16wQbtBTwZ4SDsUF81Ea9NSiZYHUTU+5Gd22rKO
-	 BX5V0XDvWOldSS9KefoWfUiYOKsHy/8nL1+ZKc1Eb+p+BkcRWzRHnWULY7fntf7iuelqQ
-	 hsbBfX2ZErq9wEuWJXyBFjAGzxgC8l3HyLixWRtp5QVrWhTTXYAczIrcePMAAgigXx6FM
-	 rrGXJvqp7/gjaowZkhuuue3QXhnLkDKdxZTiqIA9mNkTh6QW0zWmJCXE96JcoTNtcbg==
+	t=1796991900;
+	b=fwGZtrJAmLQC/FQQ+DfBtbFRFBpbGzRwhr6TwaRVDBjOWUk1v8paowlkUoY7hOwuV1Km
+	 huq2WX2AV+CcjkRQ0LQsMy0kM+clsHHQKebR2kaw/rfGNoiKQx9fdXWgaKJSGSuxpXozb
+	 BTtyMVQ1TgPWqa+souHYg5ztop50sl/yQ5xNcucNxnXsCHrMENabuMCtKB0AAA34HHrQn
+	 6OPYRmMEkyYanGttQYPXgDI1tfZjPcAlrMvXRsyC5PDcPKSmy+W9EGuWS3P1ee/AfcXMG
+	 M4qpsciQWaBrgtmw4lrBSqANK1dRAZDXD0GgNboVzuUdMo0Yg/4O5TIVPNYnLOo92AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991862;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
-	b=iZWqXiK2wpa846ms+pQK8l3jQ8+zk1YOrbaZn2OmAcQJZ1ius7QGjM3Mtt4dn8SFlSZ+
-	 f5l+Xne80ubF8YCclSIvlzeotAwCuqUjq1S8m4gBYTo5daZ1TAIUFMGxa0LFi+i+AhpnI
-	 wFaWvfkBw3JuMsd5kB/Pj7fHB1A59nIyfEL6XBlwaBShmiqiVgKc2Xw6H24PEsn1bkEoq
-	 sVl7L4JhFlclUMdr69QxccZ8HiMRXTsmbKtueGqbB4Rj1FM9557qdUbjO/1jn54dNaXZX
-	 Chs+sdvCyTDTxSPNily2lQKF9ay0sK9uvN/wDGlpM2qG3RXNZLPRNSKlCjb/3OWhiXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YfZMJcMJR4ZsZoBID8U12rIJVO91yq1WTXEXPRc6E7k=;
+	b=3evWa/Z/OO9T1v1Vr7eV+vdYVJ79DRcC9Y0BeK7y4Sd2sXJUCrEFWqOC04Wk6fI7MkJ9
+	 5G7wFp5V9MO5VGFsFd3Izc/kaMidc7mzJ7/ESppX5puCZci1dAqeSsGFCblxebIFO6DSO
+	 RZ/+Yp8zULAVnBQ1uJfBpCJLPAGe+JgltXG8c28HDY5LJv9cR/CGsMGVigFUawcJRrjAx
+	 /9lD3V+RxCJRafmsHn1X2neNQlZApIoZos5UdThUYNkRKgx4Hp+FJ2bHk+qwlzywEzGFX
+	 /I9GwmgwuuhEfZdvPUZFg6evuvsvBKeLWWrJRy96KqGgvtuJszc1jMvZKGAKc+W7dmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsHGHBI0;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36297606A334
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36297606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E35606A336
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E35606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailflow.stl.internal (Postfix) with ESMTP id 36D1A130105D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:24:21 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Fri, 11 Dec 2026 07:24:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796991860;
-	 x=1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=
-	GvYGVlbV0XDlSeLwc4Ry8HnNe4DaUR/UskvMpwEbag5wD2FvTp5mkMxKUsgAPNiC
-	ZaH8311/Pfmn1AgKN/qapGKrU7tabAt2+wV+e2ItYHz69y6/65fzAm+sKH6MKpfH
-	idUwLNzcvSeibti5QO8nmap+sL10vQY29MSzE3lTs4fHmXCMQRqDlSpeU2ebRn9I
-	NIxU81kH8RqgVCRIsvNn1WxsBdRTaXDrsFyQZhqsCrKiWrLofIp+HCSt+/JWtGjU
-	mCpAiBsFcH/C28SNp41A9G0Vy5PFzbEjKTbKl/+XGPEIm4xnZMTzH3eCkqugd7rS
-	bnVQlosT/Q47ySTwFSGqgA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796991860; x=
-	1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=O
-	3vXMQlN7NSkegCCIU4TJX6hnBNxqa11R2JrIlQ1be1ykHLaXS6EfM3LaCzzUSYY6
-	26nhgv1RFbpbWAj8+mvsBvDVePsL0pFL85HAVEsHLlUMqbLOALG8phW5F/GHENnh
-	Jd9e4X87rqpzsm48c2bumfSNKwneX4CxuW8Lt8CeZXcN/MZBxcvaxUdhZAnExNzv
-	Yom3GHcdtGZJ05e4P1k0um6V6AyxyEuGY87630iD5+E5UrJQjFYDVYUE0zDit23p
-	n81I/9PFPX+w4RrJQoS97QovRfYxm7HHo4T8alN5qEFKmsidMGPIb8i59rKg9wS6
-	JqXnw3r5q3JEsuG+ol5cw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796991860; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:AdZDyrNQDNyBCE1rCrzxj2T6q9qHSFaLLW4fhIx5A1DcAPH
-	NQpDtem89vkoanUZfj1MkI2S0F/vIBSrVSNcvMkxt0AitFHtvJJQulRznHJow4qD
-	eSrUIyuj0dKp5Fk+IsW5SPrf84V4wlaVaQReIciz/b4J5646sEMtp0CUXw9cNvU8
-	2/FczKKzqFUrvVeWOTSO4qi3MdWqDK8EsZinrhjbHIZAOnYxurVMTGgyYMO8PlWc
-	Mq0AFoAlH3Ct2rGGFnzQ5MGTFwnFbsZYsxJ+Yssqx76qRRN5QgjgUOerlxjyp8hJ
-	3MqEqNk77uZvQ6AmBitZTlLSntQXKkZq09Ix3Mw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:8fr0yZQ/XmI4yh3wdnTan+EY8zeJWirCm06KrPIelgM=:A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
-X-ME-Sender: <xms:dOsba_Fr8TuqMrnW75n3aG5n141ri6zKrHOgBNxEiB87sYqVWxB7mQ>
-    <xme:dOsbay0bX1K-X-nTXzTf_djo5eqzTKMt7U0dkEavyh4qiiy9MeeJ-Xlbf86ZMfNrR
-    lSG1rJJ5O2GS4meRBCaO-GRg7ascjTpOmBnUY4ibD5KV7uMsB4EUwBo>
-X-ME-Received: <xmr:dOsba_IKTzHBg-1_0aezksb_Q6NFyi2tfuEqyX-geW-qkXdz6nbl9X8wEfJYR3KRf0nV>
-X-ME-Proxy-Cause: dmFkZTFaHSqh65qs603Z6HR5bAzsF3h6+osMyujz42Mv1ZMUcSSS8XvZy+qTlRZcll5uJS
-    n4p2qAMBdXsArcUdB1s3oQWJSVd0xuZvKIHbE/rU7y3teMkKLFwbUK9xdDoEercfKcleuU
-    6GM+b4stKxjNhfjwoPLPCi29hg0H2+INtxS7h+yBaKGcciuBlYesvAUGHHHn38qJbLSzmL
-    Gd+knH8ib+zM6IWGIbNIUEME5FQq8XEgWco1wF14DtMAaQQ4zYEnAUr/7ED8yq4wivZ6hm
-    oFomb1EeJZthV3m1vjDLc4YgwsMsqIM0WWFwUVxtVyDXYWxZ8JesO3sBlOQ0OMw0JPeJL2
-    xscWA1cRLi4giXRmKSx8stcTZbaA231Qq2Mf2i9xu2AlGokyqEgGoTdPwC9jgq+DI5fjYr
-    f0P/Zq+akzHf7EuXWXJtOTDDSm1psVdmS5brPInvd9AcJ4LqxyGcn/1Kk1clV878UM3/ay
-    GM5R7oQvaKzrTTHHQXquzQroeindYmTpm97lF1vEwAnCUU+TlM1DFjS2ipSBv6GH7w03If
-    yvLMCAfWbyIHV7+HXoW9V4cDm2Ee2gVwozDyFmUC4S2N8j59HNDB6KKNFYSx0LMulJNzUb
-    8K0UhesvWo0V58ut3NgsewaRNqs4N/cHas4hcDWeC2VFvZ3Gu/HXAmzF59jg
-X-ME-Proxy: <xmx:dOsba_1gPwNZH5qXLyKgwailpBBhvJ8hXlniSc5IMsR-8CdOHHPDaw>
-    <xmx:dOsba7l8SZz4DHSwUhjKlZNJ188YI9zQIYy2-ZpLgbrQCle7cVZLeQ>
-    <xmx:dOsbayhEqpeUu87MYFmRcX2GZVs3PILnzSx_gv9XJRRCG1vSNoBsQw>
-    <xmx:dOsba6RCEtk7BKQc-wwPpPMZ2Ld439fECrvlRrfywUGA4BGZQt2WDw>
-    <xmx:dOsba_K1vtR6iL2lVYJ7QJzeA_OeWg0oiKt0yMMhtiNFK8-UzuDI2F96>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 07:24:15 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- 	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org,
- 	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org,
- 	soc@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject:
- Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
-Date: Fri, 11 Dec 2026 20:23:58 +0800
-Message-ID: <179699183827.4306.15549538950764489808@fastmail.com>
-In-Reply-To:
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-References: <cover.1796227386.git.evan.zean@fastmail.com>
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsHGHBI0
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f04ad2c46dso4637725ad.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:24:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796991899; x=1797596699; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YfZMJcMJR4ZsZoBID8U12rIJVO91yq1WTXEXPRc6E7k=;
+        b=FsHGHBI08yxwMfQVRtU0tWTPs3aukQNfRu89F+pBuiPbPRcJsixqXaBZCuvyrvmf2Q
+         46uArxexjX3GO/fjQdR/HyCqBO31Mggn52P3hGkoDr4PlPoelAdZePYWDdRWMhgrWLe8
+         jeW5JnfsTZ981N78tFt3V2vIdhE/x6r9uABui+TrhZKF3/brrWcA9jACmnDdXNK8c3W0
+         tMsLe3FZ4iTzvMdWbNQiY2DtVvoA78pz8QKL31K5BYaPWuX5G/NEuHkEicHoEAccYhnD
+         ZOsSd2VCIS6u95SfHX3STSiyxu7Udz+GGVGLMMClfEHb9QsSdaHfa1oB9w/sFQrK5yXH
+         dexg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796991899; x=1797596699;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YfZMJcMJR4ZsZoBID8U12rIJVO91yq1WTXEXPRc6E7k=;
+        b=H9G0in3kNgADUSOig8eKAS8SeFJdYehId7/fl/U6PmzFtX2RgbfxpYWK5ZaA9kaxox
+         1uWlaEZ/g/Suq9y5rvJFTyMhFPCYiEB2xa23eogHeazU9T42rD3L6OFPcFI6rsDd1DlF
+         ICNFg/+lVJuSDcbMTsKXeSd8wc+RbAjcey3xweEgfmQCIfNg+YgmxBkfRi0sEjSFEIys
+         gujBpjT84RGcaN7fh+R0L9/rCBvjh1IJSnXCiqy/yddKXVL+TdDFlY0tWQ9rUwxQc5Kd
+         6Bcka9gZjUNcKfemn0WktmGhkuMsXCfSWw3W+WZo8MFD02LVi3OJ1EukNvhLcmujvibi
+         TJaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBIkUoRXWFoMFKrLvbFuYtexzPOQI2Jq1g4+mfbcWs5oNQCWIB9gas7md9v8WVgzROmPPd9CcYHnEj@vger.kernel.org
+X-Gm-Message-State: AB4q+uH24PRhyyZ8BHRe3qr8+wlY2XLy04SksGIDweKr/64WFH7xg9w5
+	qv8hBAIhl+BCcgmYKmanfL5yZekOJ0AX1560Qi3X/nVt7Fe2ZZPp51U=
+X-Gm-Gg: AZFdTZdJzpvt+rLX84Q4s1HGdIZKQBW8OOgfSbrKI6JMBrguLE0tqKeJggR/sG+jybY
+	RvFkWEf9woAS6DWZUJoS27DCdF3D5vy+bdgcyBuYDdtu/v/Lb529FUREqmIymuDNxs3ks3g32/w
+	d3p1fpOlrtzQi6/IMRtLksJPdYyxf07ywn/VGexTPMCBx9qKb8VsJXeJqTwUv0oMDHSbevGoLdB
+	eoAnrINdGrrH94eZ8aKOmbcI6eblZdQWxhCqYQFgjkl9ux8l+qUNhnvrviAbe20r9t0bHDNX37I
+	WmBnx0v+jAZGVyGzNf93qGEuwyecOonmPTIpn4gOPnBT4/LW2tSI2S8hkRV3dtGKahiCc96LSap
+	eUUBuc7v/aGajCOcCjvPVBjnydLS/yO5VAUAN1XX9YP6GjjMenGF4JrSvcLhZF3gp3xWBjcLs7a
+	2l5iMREUdD5ERaD9A/x/W/SVGWyHRqi/xVlo9pv9nUJlAgIvzxO52w3/NcukArtn+MCgzAfNMqg
+	1sv/5SEgy3vEGxpcwVoVdgXfT3d1WXeHjogXyMuYN/M7czH34/KORfLXzARhGKhXqXpfDPoQNfP
+	w3EeTVOetecOY3Ks0C8LbMM7CFOR/FMJVAqKIBfGs231uZoGwB5BZn8Ex9Cqp6l08SaKlNVinQ=
+	=
+X-Received: by 2002:a17:902:cf4a:b0:2f0:f6a2:213c with SMTP id d9443c01a7336-2f47b59a51dmr26214375ad.8.1796991899164;
+        Fri, 11 Dec 2026 04:24:59 -0800 (PST)
+Received: from [192.168.1.45] ([101.0.63.177])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a44c6sm16951095ad.52.2026.12.11.04.24.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 04:24:55 -0800 (PST)
+Message-ID: <5ffd38f2-b249-4597-a3fa-74c3c4c33639@gmail.com>
+Date: Fri, 11 Dec 2026 17:54:50 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -131,26 +93,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] iio: magnetometer: add support for Melexis
+ MLX90393
+To: Ashutosh Yadav <yadavxashutosh@gmail.com>
+Cc: andy@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ dlechner@baylibre.com, jic23@kernel.org, krzk+dt@kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, nuno.sa@analog.com,
+ robh@kernel.org, u.kleine-koenig@baylibre.com
+References: <20260627095519.8377-1-nikhilgtr@gmail.com>
+ <20261209150958.21237-1-yadavxashutosh@gmail.com>
+Content-Language: en-US
+From: Nikhil Gautam <nikhilgtr@gmail.com>
+In-Reply-To: <20261209150958.21237-1-yadavxashutosh@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
 
-> What is it used for? Something display, since Novatek is usually
-> this display driver company?
 
-The NT9856x chips are designed for IP cameras. NA51089 is the name
-Novatek uses for this platform in its BSP.
+On 09-12-2026 08:39 pm, Ashutosh Yadav wrote:
+> Hi Nikhil,
+>
+> I am interested in working on support for the MLX90393. Could you please
+> share the current status of this series? Is a newer revision planned, or
+> has it already been queued for merging?
 
-The NT98560 can encode 5 MP video at 30 fps. It comes in a 288-ball
-BGA (12 x 12 mm) and uses a separate DDR3 chip on the board. The
-memory bus is 16 bits wide, and the RAM capacity depends on which
-DDR3 chip the board uses.
+Hi Ashutosh,
 
-The NT98562 and NT98566 use pin-compatible 88-pin QFN packages
-(9 x 9 mm) with the DRAM inside the package. The NT98562 has 64 MiB
-of DDR2L and targets 2 to 4 MP cameras. The NT98566 has 128 MiB of
-DDR3 and targets 4 to 5 MP cameras.
+Thanks for your interest in the driver.
 
-Thanks for reviewing the series!
+I was away for a while, but I'm resuming work on the series now. The core
+and I2C support are nearly complete. What remains is addressing the
+review comments on the last revision, and I plan to post the next one
+soon.
+
+>
+> If you are no longer working on it, I would be happy to continue the
+> series and address the remaining review comments. After the core and I2C
+> support are settled, I am also interested in adding SPI support as a
+> separate follow-up series.
+>
+> Thanks,
+> Ashutosh Yadav
+
+SPI support is also almost done on my side, and I'll be sending those
+patches soon as well, so please don't start on that.
+
+There are other features still pending that you'd be welcome to take on
+once the core driver is merged, for example:
+
+- Buffer and trigger support
+- Interrupt support
+- Event support
+- Power management
+- Calibration support
+
+Let me know which of these interests you, so we don't duplicate work.
+
+Thanks again for offering to help.
 
 Best regards,
-Evan
+Nikhil
+
+
