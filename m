@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998690;
-	b=F8kpuFF+SRJBv9/lmx7kskMbcmJOzTPZG2PNLaqZRqrrYpGF9X75aL4lsTfjDdelf0qL
-	 UoWg3FS2AZvj6+Nowesu+hcvsS97vMSo9qDbDmJkwv80aSvm2LY38ZwsCKDfosjEyS0wq
-	 Xgv0KVjG+548nOUt7bxCMclK7pOrALXn3w64fwORLGFP9xSW49R+kkhxr+Qg4xIRQMQ69
-	 dereOb2UjPbbWKIz9E9dMILmoNI1HsPBZ32+saYYKXEJxdBqy0JzA2mCSWqonSxKbDOfr
-	 4/W17IWvQuH5TXw7AIyZGZqXGca9Za7zu+2lLQsfTFuu7BKtJSX6VNIYIhknHp/VBfA==
+	t=1796998700;
+	b=EOn7DmF6xL6XMqnlnKkWkZhf4x71MQOGy8hXZhTZIUQLJT6JyQBTmy31CmlVweUc2YLD
+	 5euBcHVdnl7hhVhmMSNyEj1fFfvywrwVM9AImK7KJyEkeF2/yC2YxihV1rVtAx+FmHWwj
+	 JcFtN73jvUiBSSLw9HkkJsbtOkFN4wdG2Exk5lcSbSQmexQdhIKvqExG7JfCwJ2/KsNFb
+	 FVALVsdO1UnIPsMQop4eHGkMuecA9xC0vTRtMWJ2MlLOS/NwHSNqD1b4PysyQZH0slW6G
+	 MfnNRSqZEQDw0RnCqzgr3r+TJZPP/FzACyCV6O+HC/fAA/Wgw5FRS2t56pe5r8DBgzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998690;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=wukckpgEvCghUZznbqnpK37SuOxhz4iZ+AM5LCy+o14=;
-	b=4rTgfD8EuAlofhWsdyF+k+YsQD3xJAyBLbpOhLlaTV9FTK633QNG8lpjS9yTXQzCum8g
-	 a9Ukz3ojuRccAlzIdOYhrYvMudzIfgATs04T10/mkz3L+jgwIhzyaQUhvZ1LABgam3StA
-	 yhzzU1gwKdAdARN9z85tgHEfTY4kEtVtsIszVeKX374fAubNtIIyK4lDFkazxysDRyS+S
-	 iLLtoqd/ebxgUJxaI268NYx1//K7hW5gK2gFQEf391vyqX4uwtpgPCWQXy6biZWy8Jd4G
-	 V3TJb//K6TM6Xku8FWreV+XYNT9WSXdG85vw9bMv8eRVxJMitKBcPdxfgKjcXdlM4cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998700;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uKNVllSRDSflnGUf7VgIkvo2CKK/8DeU86y5yZK1jn4=;
+	b=0mvva1mOTuKGTx7AtZISL0HX8dWrQ/86dglRu0jr3sG61l51R/sn/++XQ3v50Ln6qttL
+	 P9ReR/YjI+S4hpmIG2p/FVlNyrWT0d7EkCT5D7VCyzh7exTosbHkPPB8E00HNLdlapHOZ
+	 hn6a6eszSr5fPyNsKFKM5in2ulw+HStw8yVY5F6rLcxpQQWXh8AQ98+gsQs5NFCi+9PzA
+	 AQB4xASDFvdxV2lAfBkpBVT8lXCFN0AndBzeUbKN5wf+fBxHiYspJmrrnilEIXwOMI4Sv
+	 rGRQ32Mbij0jiScx7G1pb9IwrXJ1f5Z/TzNTW2Wx9AH9veGYiKnCYaTDgc+MPsdPALw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZFbH4THu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ioog2tCd;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkpwAGys;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAF7606A329
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:18:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DAF7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EF1606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZFbH4THu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ioog2tCd
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p5F41483855
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:18:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wukckpgEvCghUZznbqnpK37SuOxhz4iZ+AM5LCy+o14=; b=ZFbH4THu3sM/8+Hc
-	qnw7ANFUPDSz1f69ISDXn2I/PHEbTY7ALCVPZ3/4DrH0CxnWpSZu4ixYuI5Q2Jg+
-	DLHr+2LnxealF1Q57uV/GbGzptm0dMBct9CtvansSwOIRMVPALCAcCtQnOW2iWvU
-	AxOzBqOaSDkDsUawKj83pLxDVZIsuMcfdt09+zbd0JS620wlkF+WVttHm/kBf6/z
-	ONfx1KkufE13geWkyewDG6xJyaV33c4oI0IN9agsSGcgFXM0T38MM1fqbPc6dkeA
-	2YWBuJCy++Msl8hzwI1u0e0rFoWeDRW1qeCXBZfYSzHEUoqqYvxWdriv++jE5+W4
-	qblUIw==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbukhkk5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:18:08 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc450e6e1aso30447137.2
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 06:18:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796998688; x=1797603488; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wukckpgEvCghUZznbqnpK37SuOxhz4iZ+AM5LCy+o14=;
-        b=ioog2tCdENr+k0gGCAcxCPfLDhN1pspYaZ9N7wm67xNVF0PS8ZVi6ebPzSuoneJQfC
-         i4XHd05cInmhLJxAfOJVZc75VWxKAhkEAC4Ndp25+prKnMLa2dd/jl39qe5PJE5VtiGc
-         Hs4zRrEYVX1s72yzfnfB9YXzMsDLi8ssp9EJLi4R0LW3PxrqOu3nn0gtGOIZLHXWPwkR
-         9L05YiY2KjNrbghwkNY0U9zz/i0G0auz/JAN5FsDBkz1OATkNVJji/kS3AhylPsbdtul
-         7ZqgnuFOku9ql5rNrS5Jj5MxADctg4I9J4MEgH97knJtwA+IUJIXM88vjYXr3uDfp0rY
-         2c0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998688; x=1797603488;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wukckpgEvCghUZznbqnpK37SuOxhz4iZ+AM5LCy+o14=;
-        b=sOujKkcDUHJ7D0NXYWLnIBEOcEQAa9jm22BVz6uF7PT1eCH6sLiNBQScs81xJQCXFL
-         u48/hfH9UENU4dBxAXCagseWkCxsHesfReMlQdxmwi1pyV9QrsPhL97QGugdO9WE60Jo
-         xXXPLF5Gtm5X8Bw9T4eUoO3c/SHtuqfZN3SXxzXG/P+wQuju1qns3Z+EMHekpBSQSKDe
-         votrrhU3hjjohSZT0U/d05V5w5JEf6C9lFOP71LBm4KXD2/5TvW07VTYjEG13FKk79Bv
-         I0AWWTnjbXKtXJQmGfQpqZc0WwpqxrUAmvc+6ypY2vAsQChr6+Gj7aS6zj6EuWWcuaDB
-         llNA==
-X-Forwarded-Encrypted: i=1; AL+hErEeYwYGbHs/C0bbe+5vZYUzA42T4odtPN2pz3fskbs+XGGPb+cJ4EbysvamJBQfFThFkFhwv8225vl2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzfhaVeXtXBE+1YWA9IyP7iZqFE7F+mGU9U8lysE8j/iJcGKeb
-	W1O9B2gkGyn9tcAlA6rMmqCX9oZkURsm6jVYLsNt8tpRhnV3xo+Ngpa2pYT7Q63YgV7++laanpW
-	bhqJ2v2F91YPJ6qPg2SVgxFJMiJu8Pj68rl7v6JuAQ9+iJ1J6k0Xv2QxbDLxOwYYI
-X-Gm-Gg: AZFdTZfwP6ON37WF+7i0v+4lM1FDpohVzfwFeSSQSM+IJgLgj1Vj/BC5/SRw/l9UAJH
-	eGOQhxOqJXvLdVk2jWeWoItS0H9O9VhwneTNuECCzjoCcAINIeAgRhMBIJokjpVJ698lwNim7q3
-	KOSOOfLGWF0t5R3PkwYzNf36cB6d9z7z0yi7j+/UKHsCVkyUrB4INCClvm0iEuqCdwv/nLziPpN
-	QxEWOHGRQdCddkieqLcipGr7iQdAwdE+1loGNenSnQ10TY3Bi8pNbgCAyY+BKfU3O+cOJIGk/R4
-	lsdy4iBje6Yw0kgz+65yviR5kBfsri26GuvW04VIFvnUcIHCn1PhL/m1q+FLwGahfNEmRq4Of7J
-	hQPbBNScDZajwNv+tzMJHX6I9KHLHZbBQJJHrNsPPbq3HoLYl3dob1QzARkvxiu3dumhIAMI=
-X-Received: by 2002:ac5:cb51:0:b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f06735d776mr2148692e0c.0.1796998687894;
-        Fri, 11 Dec 2026 06:18:07 -0800 (PST)
-X-Received: by 2002:ac5:cb51:0:b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f06735d776mr2148638e0c.0.1796998687334;
-        Fri, 11 Dec 2026 06:18:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094f9bcsm85672466b.13.2026.12.11.06.18.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:18:06 -0800 (PST)
-Message-ID: <7dba69fe-5548-4855-9cd4-151c254c60df@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 15:18:03 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkpwAGys
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0A31F00A06;
+	Fri, 11 Dec 2026 14:18:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796998699;
+	bh=uKNVllSRDSflnGUf7VgIkvo2CKK/8DeU86y5yZK1jn4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fkpwAGysAEa0YYdiQD4NuTbATuOyo158kaZ/u+rzMQp4ZAAJ3ijVWuDpiDRANg287
+	 G+nw71ec1TXnQMyZ4NCbB88BJGvVH9FzvRDg7bVZq6sF03HdUjn4AnYhAEcBWALWfz
+	 WueOkCHYaDGBYX3GO0VLBkH4nUPRPkTA68q5cE6MB+flYnOvPVk1jpi24AV6Cl/etW
+	 n7zm5bpSXlDblb1y270FAxKjbNzaC7LbZDvT31Mj4RVhUDdKwVWCwIez1DAlT/67oB
+	 qxcYLeIRbE3y7HaYDI+0SbZrh+yjdZefS0IV6jxj9svlT7paoN1uk7JMXDChaMgtu0
+	 9BSDmkhAQC3SQ==
+Message-ID: <sashiko-outbox-263648@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v24 6/6] remoteproc: stm32: add OP-TEE backend support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaud Pouliquen" <arnaud.pouliquen@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-rproc_tee_v23-b4-v24-6-d447103b16aa@foss.st.com>
+References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
+ <20261211-rproc_tee_v23-b4-v24-6-d447103b16aa@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,58 +60,337 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/3] Support the Nord CCI CCU output mux
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>, Lee Jones <lee@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-i2c@vger.kernel.org, vikram.sharma@oss.qualcomm.com,
-        nihal.gupta@oss.qualcomm.com, vtumati@quicinc.com,
-        bryan.odonoghue@linaro.org
-References: <20261105-ccu-v1-0-3accc4b901de@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261105-ccu-v1-0-3accc4b901de@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: gOKJtGMQljf9C2v4woCRCG057Neelbn0
-X-Proofpoint-ORIG-GUID: gOKJtGMQljf9C2v4woCRCG057Neelbn0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfX7i1XQX4GnZJf
- OwOoDXv6Ow4ZVdrRjEZ4eJNJqtjIoNVS9nzaJhtSEPKAZ+ODKzexBvZqFq8auoPLqu2p+q3PGE9
- 4KJNex06LfA+xw51Vi7O3CYA6pcREVjnzt3WZ9b0GQEaQFIsAAYvePgmiDOXHNSiaCgZxEmAytT
- Pc9pZ4Ng1Ed1QsPYx/jW3/P0MbjedCEDTnxjn2NK6v9CY4awGJIUlxj5tOTzi/gLfFVoQQHcIbk
- r53wUYRvHcY5SzlNM9+h428KpNBeoVO0AH44LuyTxXg/myla3/2dZS8x2wAuFrfgRxOw+BeJcHE
- iu+C1An+/O+PBPoDMcNUbAj2V9DTeLzoWMuFaBDwYq1iW5OYNx5/VjJ7mklMmtnxJCBHX2HaWMb
- DhgAt28BACmkaA0t17k4XsWX1qiDJ6s8hR0KqUFAYw7iKiDqw5tgax998akxcy/u8YpyGqJpVeO
- JEmVzqrVYz4ISq2LMQw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NiBTYWx0ZWRfXx6wHlQDuzvWD
- s1Sk0BQ4EzIUvGNL1u1FyDGAkQ1YioiHKix/g56eMOB5GiQ323x8zpoQa8TMs2nwl49Vn5EFwFt
- M/9dLiovRwHvxPUuGkKgmdfvmpLwZFI=
-X-Authority-Analysis: v=2.4 cv=BNgmP1QG c=1 sm=1 tr=0 ts=6b1c0620 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=gIUBf7DKTi6cb_oZSvEA:9 a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110056
+Date: Fri, 11 Dec 2026 14:18:19 +0000
 
-On 11/5/26 12:10 PM, Wenmeng Liu wrote:
-> On Nord, the CCI controllers are wrapped by a CCU. After reset, the
-> CCI I2C ports are routed to the CCU, and the CCU output mux must select
-> the CCI before it can be used.
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [Medium] remoteproc: missing rproc_release_fw() on request_firmware()
+  failure
+- [Medium] remoteproc: tee: supplier unbind race leaves stale closed TEE
+  session
+- [Medium] remoteproc: tee: interruptible mutex in rproc_tee_stop()
+  breaks teardown
+- [Medium] remoteproc: stm32: st,syscfg-pdds skipped in DT parse and
+  start in TEE mode
+- [Medium] remoteproc: tee: rproc_tee_find_loaded_rsc_table() clobbers
+  rproc->table_sz
+- [Medium] remoteproc: stm32: leak carveouts when rproc_tee_parse_fw()
+  fails
+- [Medium] remoteproc: unlocked rproc_tee_ctx.dev read in
+  rproc_tee_parse_fw()
+- [Medium] remoteproc: tee: unlocked rproc_tee_ctx.dev read in
+  rproc_tee_parse_fw()
+- [Low] remoteproc: stm32: missing stm32_rproc_add_coredump_trace() in
+  TEE start
+- [Low] remoteproc: stm32: missing tee_phandle.np check in
+  stm32_rproc_probe()
+--
 
-I think it would be useful to explain what a CCU is here
+commit 4a8caf6e7667dd3385497153b9674b9288e60d96
+Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
 
-Konrad
+remoteproc: stm32: add OP-TEE backend support
+
+This commit integrates OP-TEE-controlled firmware loading into stm32_rproc
+by parsing the st,rproc-tee devicetree property and wiring up the
+remoteproc_tee operations and registration path.
+
+> diff --git a/drivers/remoteproc/stm32_rproc.c b/drivers/remoteproc/stm32_=
+rproc.c
+> index 6edf9a99e7d3c..b2645baa9d035 100644
+> --- a/drivers/remoteproc/stm32_rproc.c
+> +++ b/drivers/remoteproc/stm32_rproc.c
+
+[ ... ]
+
+> @@ -226,6 +228,19 @@ static int stm32_rproc_release(struct rproc *rproc)
+>  	return 0;
+>  }
+> =20
+> +static int stm32_rproc_tee_stop(struct rproc *rproc)
+> +{
+> +	int err;
+> +
+> +	stm32_rproc_request_shutdown(rproc);
+> +
+> +	err =3D rproc_tee_stop(rproc);
+> +	if (err)
+> +		return err;
+> +
+> +	return stm32_rproc_release(rproc);
+> +}
+
+[Severity: Medium]
+Can a pending signal abort stm32_rproc_tee_stop() during non-abortable
+teardown and leave the remote processor running?
+
+rproc_tee_stop() acquires ctx_lock with mutex_lock_interruptible(). If a
+signal arrives while ctx_lock is contended, stm32_rproc_tee_stop() returns
+-EINTR without stopping the coprocessor or calling stm32_rproc_release().
+Both rproc_start() error rollback and stm32_rproc_remove() ->
+rproc_tee_unregister() -> rproc_del() -> __rproc_shutdown() ignore stop
+failures and continue freeing carveouts, the TEE session, mailboxes, and
+ddata->workqueue while the remote processor is still active. Using
+mutex_lock(&ctx_lock) in rproc_tee_stop(), matching rproc_tee_release_fw()
+and rproc_tee_unregister(), avoids this.
+
+[ ... ]
+
+> @@ -653,6 +668,17 @@ static const struct rproc_ops st_rproc_ops =3D {
+>  	.get_boot_addr	=3D rproc_elf_get_boot_addr,
+>  };
+> =20
+> +static const struct rproc_ops st_rproc_tee_ops =3D {
+> +	.prepare	=3D stm32_rproc_prepare,
+> +	.start		=3D rproc_tee_start,
+
+[Severity: Low]
+Should the TEE start path also call stm32_rproc_add_coredump_trace()?
+
+stm32_rproc_probe() still configures coredump ELF info and
+stm32_rproc_prepare() still registers reserved-memory segments, but wiring
+.start directly to rproc_tee_start skips stm32_rproc_add_coredump_trace()
+(called by stm32_rproc_start() in the non-TEE path), omitting RSC_TRACE
+buffers from coredumps on crash recovery.
+
+> +	.stop		=3D stm32_rproc_tee_stop,
+> +	.kick		=3D stm32_rproc_kick,
+> +	.load		=3D rproc_tee_load_fw,
+> +	.parse_fw	=3D rproc_tee_parse_fw,
+
+[Severity: Medium]
+Does a failed rproc_tee_parse_fw() leak the carveouts and coredump segments
+registered by stm32_rproc_prepare()?
+
+Unlike the non-TEE stm32_rproc_parse_fw(), which always returns 0,
+rproc_tee_parse_fw() can fail (for example on firmware authentication or
+TEE invocation error). On failure, rproc_fw_boot() jumps to unprepare_rproc
+and skips rproc_resource_cleanup(), while st_rproc_tee_ops leaves .unprepare
+unset. Repeated failed boots accumulate duplicate entries on
+rproc->carveouts and rproc->dump_segments, and removing the offline device
+leaks all of them because rproc_type_release() does not free either list.
+
+[Severity: Medium]
+Can rproc_tee_parse_fw() dereference a freed rproc_tee_ctx.dev in dev_err()
+when memremap() fails?
+
+rproc_tee_parse_fw() reads global rproc_tee_ctx.dev without holding ctx_lock
+or a device reference after rproc_tee_get_loaded_rsc_table() has released
+ctx_lock. If a signal interrupts __rproc_shutdown() inside rproc_del()
+during TEE device removal, teardown proceeds without waiting for
+rproc->lock:
+
+CPU0 (cdev write)                 CPU1 (TEE remove)
+rproc_boot()
+  mutex_lock(&rproc->lock)
+  rproc_tee_parse_fw()
+    rproc_tee_get_loaded_rsc_table()
+    memremap() -> NULL
+                                  device_links_unbind_consumers()
+                                    stm32_rproc_remove()
+                                      rproc_del()
+                                        __rproc_shutdown() -> -EINTR
+                                  rproc_tee_remove()
+                                    rproc_tee_ctx.dev =3D NULL
+                                  optee_release_device()
+                                    kfree(optee_device)
+    dev_err(rproc_tee_ctx.dev, ...)  <-- use-after-free
+
+Using dev_err(&rproc->dev, ...) instead, as in rproc_tee_release_fw(),
+avoids reading rproc_tee_ctx.dev altogether.
+
+> +	.find_loaded_rsc_table =3D rproc_tee_find_loaded_rsc_table,
+
+[Severity: Medium]
+Can rproc_tee_find_loaded_rsc_table() cause a NULL pointer dereference or
+slab out-of-bounds read in rproc_start() during crash recovery?
+
+Unlike rproc_elf_find_loaded_rsc_table(), rproc_tee_find_loaded_rsc_table()
+unconditionally overwrites rproc->table_sz with the size returned by OP-TEE
+without checking rproc->cached_table or its allocated size. During crash
+recovery, rproc_boot_recovery() reloads firmware and calls rproc_start()
+without re-running rproc_parse_fw(). If the replacement firmware has a
+larger resource table (or adds one where rproc->cached_table was NULL),
+rproc_start() executes memcpy(loaded_table, rproc->cached_table,
+rproc->table_sz), dereferencing NULL or copying past the end of
+cached_table into shared remoteproc RAM.
+
+> +	.release_fw	=3D rproc_tee_release_fw,
+> +};
+
+[Severity: Medium]
+Does crash recovery leak the firmware loaded in OP-TEE if
+request_firmware() fails?
+
+In rproc_boot_recovery(), rproc_stop() stops the remote processor and sets
+rproc->state to RPROC_OFFLINE without calling rproc_release_fw(). If
+request_firmware() then fails, rproc_boot_recovery() returns immediately
+without calling rproc_release_fw(rproc), unlike its rproc_start() error
+path:
+
+drivers/remoteproc/remoteproc_core.c:rproc_boot_recovery() {
+    ...
+	ret =3D request_firmware(&firmware_p, rproc->firmware, dev);
+	if (ret < 0) {
+		dev_err(dev, "request_firmware failed: %d\n", ret);
+		return ret;
+	}
+    ...
+}
+
+Because rproc->state is already RPROC_OFFLINE, later rproc_shutdown() or
+rproc_del() calls return -EINVAL early and never invoke
+rproc_tee_release_fw(), leaving the previous firmware loaded in the TA.
+
+[ ... ]
+
+> @@ -710,58 +736,59 @@ static int stm32_rproc_parse_dt(struct platform_dev=
+ice *pdev,
+>  		dev_info(dev, "wdg irq registered\n");
+>  	}
+> =20
+> -	ddata->rst =3D devm_reset_control_get_optional(dev, "mcu_rst");
+> -	if (!ddata->rst) {
+> -		/* Try legacy fallback method: get the first reset */
+> -		ddata->rst =3D devm_reset_control_get_exclusive(dev, NULL);
+> -	}
+> -	if (IS_ERR(ddata->rst))
+> -		return dev_err_probe(dev, PTR_ERR(ddata->rst),
+> -				     "failed to get mcu_reset\n");
+> +	if (!ddata->tee_phandle.np) {
+
+[ ... ]
+
+> +		err =3D stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
+> +		if (err)
+> +			dev_info(dev, "failed to get pdds\n");
+>  	}
+> -
+> -	err =3D stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
+> -	if (err)
+> -		dev_info(dev, "failed to get pdds\n");
+> -
+>  	*auto_boot =3D of_property_read_bool(np, "st,auto-boot");
+
+[Severity: Medium]
+Should st,syscfg-pdds still be parsed and updated when using OP-TEE?
+
+Moving stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds) under
+if (!ddata->tee_phandle.np) leaves ddata->pdds.map permanently NULL in TEE
+mode, and st_rproc_tee_ops.start calls rproc_tee_start directly without
+clearing PDDS. That makes the PDDS update factored into
+stm32_rproc_release() by commit "remoteproc: stm32: Create sub-functions to
+request shutdown and release" dead code in TEE mode, and contradicts
+st,stm32-rproc.yaml, which still allows st,syscfg-pdds alongside
+st,rproc-tee. As a result, PWR_MCUCR.PDDS is never cleared on start or set
+on stop, breaking platform Standby entry after stopping the remoteproc.
+
+[ ... ]
+
+> @@ -826,11 +854,29 @@ static int stm32_rproc_probe(struct platform_device=
+ *pdev)
+>  	if (ret < 0 && ret !=3D -EINVAL)
+>  		return ret;
+> =20
+> -	rproc =3D devm_rproc_alloc(dev, np->name, &st_rproc_ops, fw_name, sizeo=
+f(*ddata));
+> -	if (!rproc)
+> +	if (of_property_present(np, "st,rproc-tee")) {
+> +		ret =3D of_parse_phandle_with_fixed_args(np, "st,rproc-tee", 1, 0,
+> +						       &tee_phandle);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "failed to parse st,rproc-tee\n");
+
+[Severity: Low]
+Can an unresolvable non-zero st,rproc-tee phandle silently fall back to
+non-TEE mode?
+
+When cells_name is NULL, of_phandle_iterator_next() does not fail if
+of_find_node_by_phandle() returns NULL, so of_parse_phandle_with_fixed_args=
+()
+can return 0 with tee_phandle.np =3D=3D NULL. Because the rest of probe uses
+tee_phandle.np to select TEE mode, a dangling phandle silently registers
+st_rproc_ops (or fails later with a misleading mcu_reset error). Checking
+!tee_phandle.np alongside ret avoids this.
+
+[ ... ]
+
+> @@ -863,7 +921,10 @@ static int stm32_rproc_probe(struct platform_device =
+*pdev)
+>  	if (ret)
+>  		goto free_wkq;
+> =20
+> -	ret =3D rproc_add(rproc);
+> +	if (ddata->tee_phandle.np)
+> +		ret =3D rproc_tee_register(dev, rproc, &ddata->tee_phandle);
+> +	else
+> +		ret =3D rproc_add(rproc);
+
+[Severity: Medium]
+Can rproc_tee_register() race with TEE device unbinding and leave
+stm32_rproc bound with a closed TEE session?
+
+rproc_tee_register() calls device_link_add(dev, rproc_tee_ctx.dev,
+DL_FLAG_AUTOREMOVE_CONSUMER) without checking whether the link was created
+in DL_STATE_SUPPLIER_UNBIND:
+
+CPU0 (TEE unbind)                 CPU1 (stm32_rproc_probe)
+__device_release_driver()
+  device_links_busy()
+    links.status =3D DL_DEV_UNBINDING
+                                  rproc_tee_register()
+                                    mutex_lock(&ctx_lock)
+                                    device_link_add(...)
+                                      status =3D DL_STATE_SUPPLIER_UNBIND
+                                    list_add(&trproc->node, ...)
+                                    mutex_unlock(&ctx_lock)
+  rproc_tee_remove()
+    mutex_lock(&ctx_lock)
+    tee_client_close_session(...)
+    trproc->session_open =3D false
+    rproc_tee_ctx.dev =3D NULL
+    mutex_unlock(&ctx_lock)
+  device_links_driver_cleanup()  <-- WARN_ON
+                                    rproc_add(rproc) -> 0
+                                  device_links_driver_bound()  <-- WARN_ON
+
+This triggers driver-core WARN_ON splats and leaves trproc on
+rproc_tee_ctx.rproc_list with session_open =3D=3D false. If the TEE client
+device later re-probes, rproc_tee_load_fw(), rproc_tee_start(),
+rproc_tee_stop(), rproc_tee_get_loaded_rsc_table(), and
+rproc_tee_release_fw() do not check trproc->session_open and invoke
+tee_client_invoke_func() with the stale closed session_id.
+
+[Severity: Medium]
+In the same supplier-unbind window, can rproc_tee_parse_fw() hit a data
+race and use-after-free on rproc_tee_ctx.dev?
+
+Because rproc_tee_register() still calls rproc_add(rproc) after
+device_link_add() returns a DL_STATE_SUPPLIER_UNBIND link, boot_work or
+sysfs can enter rproc_tee_parse_fw() before rproc_tee_remove() acquires
+ctx_lock:
+
+CPU0 (TEE remove)                 CPU1 (rproc_boot)
+__device_release_driver()
+  device_links_busy() -> false
+  [CPU2 runs rproc_tee_register()
+   and rproc_add(rproc)]
+                                  rproc_tee_parse_fw()
+                                    rproc_tee_get_loaded_rsc_table()
+                                    memremap() -> NULL
+  rproc_tee_remove()
+    rproc_tee_ctx.dev =3D NULL
+  device_links_purge()
+  put_device(&tee_dev->dev)
+    optee_release_device()
+      kfree(optee_device)
+                                    dev_err(rproc_tee_ctx.dev, ...)
+                                      <-- use-after-free
+
+rproc_tee_parse_fw() reads rproc_tee_ctx.dev without ctx_lock or a device
+reference, so dev_err() can dereference the freed struct device. Passing
+&rproc->dev to dev_err() instead avoids the unlocked global read.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-rproc_tee_=
+v23-b4-v24-0-d447103b16aa@foss.st.com?part=3D6
