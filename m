@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957292;
-	b=CtkKCSrhmVUKkWtknkovDL1ntFNfk50I+vWqvzVqf7PYq6svQy2K4PIdo5119Gj+FzhP
-	 UHs5ekob5eeJqYskh2wN0E3BC1Ak170qvUdmV/I7SZLgFZPbfAP1+T4B1mlKh5UkHGwcB
-	 YZ4N3nPEnRDAxvdfd8uDilxzzkmTg8f5Zwu9oRUPq+LkTCl/sjleUtxpu5/ZbG9Yijgni
-	 cV9pNW4MigFO0C8v5FL5Y7NzU95Rln3jt834t9tDnLvVq3+ajqvjW9RWlSmmsjl/ayOiB
-	 eHIww9Y5Ie9QXA+5wlBPOFZxz85a0bV9WApqv3v5t3tTCo7s9oa5TGB8ODm/M750E0w==
+	t=1796957293;
+	b=YravlWODAyklh50cyS5og76y1d1NGs+FDzGnsfHGqmbIqFcpclRCQn6Mee/kxDDvyq2k
+	 8UFd2pB+bz3Ul7I/ZZoNMgQ4EZxs0QPllnPKyB39zHbzRB27dInXXS/PE1QQ1X5l5Oj1Y
+	 g9FB/HIUk0DjjFik2LsXmQTLP8PyEKD9BlTlfu7SfTD75R6bC7F2VNGpu/I/ZXB43f58s
+	 YgIEQ+PpMJ30oHAvxmnpP8EqR9K6/sEzN/0uQmd+n/mHD4g6gPXwaxvr8pJoYFaiJG3xG
+	 pwE1PdsSz+UejD+vju9rgGoJWlbzYCHpKLBXnPeBxwqCXZM+cnyXby6QrwgmdgCKlnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957293;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=aIk9wXO20RIMyVyFhrvxgC1yHIoLBa2ISEvveOLeqGA=;
-	b=sH1MV0gWpELyXpJS8xlIYT3hBOpPhWy+RrtZevwybeb2VSHDvhkD7DYpzgoRxdYtlrWY
-	 rQBYbmLIQJvqB94p88B7c67trLqkBd3lmdwbUOW+1y2yf48AIn3PsjNSp8++i0lv7xT8t
-	 K1wEjPR0PyEhSqu8e2Q7MtyNFzmM3LswvQls42/VD5/0BmvpyINXPirWksZCj9fXhQP63
-	 tkyqix+Mf7IXbq9VptwmyBRO+VYTK/hNUN1LryuvtWPo40nakevXmBYePf1olxgSB/CPy
-	 qSx4hM0s3cxK55+t/KJVtzACsyqKqNc3HDlBC/hvENSGu3NTEhVEWhEyFGE26hq1Vfg==
+	bh=e0WUcVZ/nlYAz7Y+UFYBnH42xAJlNaLnMBddNeAIDSw=;
+	b=f9GxdfSE3T9JpDrpPwFR6X3WQn3gvsKs4qC4RVQKck2uRbQyPy8iHdiFC6XOxFUdS+CV
+	 aOYxG/PAaOVWMZKLf9pp9XlSIYJZSjKJMmAtYV4aAyAyCzxMyASdbb5GepjltsnHpp1Lu
+	 ZuP/4QyChrpcrLM1VIMT0pN8yn9/SQo66GspnIkhzc7LusBkWaK9KMhzNNCB2qmRbZGZB
+	 vuC9nK7T0jdt7+BXDdNtitq8zrtXefjf9HDVhSiA14kM2BEV8YiFvNJFEijeN5/ewnZUs
+	 FXunA1Ix6GW1GNnms6vQwIy8+bjdpH7gqCkcLHcxb/PGpIPTapgib7k7tybRWKDUpkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wUaVQ+5k;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657DB606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05156606A334;
 	Fri, 11 Dec 2026 02:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657DB606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05156606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wUaVQ+5k
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957301; x=1828493301;
+  t=1796957302; x=1828493302;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=tdTc8FYZPFUeNWEJoRUkionW4Tseo+GA0lMHbU4iZlM=;
-  b=SiIaMbXgivaiy90JcyMQ5yx0D8YbZEX9wrTvlySYW2vXZOmTOpI8EreT
-   nc8A7V2Mh39100qV+0lLfyGTHqxDBcJcyGKINN/xQcHIVXHje2a/P8yAU
-   CXucAoI1yg/VBUDrKca754adqisQWYCEFYVXL4VYxBUij+a3e3g3noG3p
-   iauRKGOUjj+w+Ch2grWNkx34WRq9sSLP9t2pt0CRkKHqeO09U8wht2eXl
-   fq8h+cYjVwtO1qkKrDwP7tQR7F4xxn5OpQjCTHO9cc/d2WUck6i5PnOq0
-   7QIeI0WStJkZcal+JGXcHsx4RM++Po1N4NzAK9yj5+5SnfhjeaPAwsag4
-   w==;
+  bh=GGSUCabyIzQyR1AqG84X5pjeKDsazB1PCOlRV50CBcQ=;
+  b=wUaVQ+5kYV2ztNMQfZTtjqZO4QKPnVunC1xZfe0mJ05XCTDjF/rAb7Vb
+   mCEDFImSnqIeMhhWB29V3BaIBG32f3JlMi3/XTDbvqkfaZ0koH4GNx89e
+   Zb8wzqBsdr8tFfG2/okjfpCAKF8/31kaUTubDUxL5OIpfZSQWvFe+kExP
+   sO8vtzhXpe/EPZ2wVGOL2lF7deJz3VHYtt2zbHxotS4lZM7BLVFluQlDY
+   pjvvBBLfu5dtNMdjYidEMzZmPArosAwqoVtA60evIAZgHG2zJMWPUtIZY
+   Hk1xbZ3hX7w8h5JtvaE+AIgcmFaqDEBwhaOX5Uq5uZBBWVx3VP/po8ZKu
+   Q==;
 X-CSE-ConnectionGUID: OB3y6F/PRrquZepqvUDxwA==
-X-CSE-MsgGUID: SNGsypRfQjiHOEA7Vx1Qxg==
+X-CSE-MsgGUID: qR1gZKqBR86/Xc/sdD24hQ==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="299174557"
+   d="scan'208";a="299174558"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
   by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:15 -0700
@@ -60,20 +60,21 @@ Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
  15.2.2562.57; Thu, 10 Dec 2026 19:48:05 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:04 -0700
+ Transport; Thu, 10 Dec 2026 19:48:05 -0700
 From: <Tristram.Ha@microchip.com>
 To: Woojung Huh <woojung.huh@microchip.com>, Dipinder Chhabra
 	<dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
-	<olteanv@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+	<olteanv@gmail.com>
 CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
 	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
-Subject: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ IBA transport
-Date: Thu, 10 Dec 2026 18:49:18 -0800
-Message-ID: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Tristram Ha
+	<tristram.ha@microchip.com>
+Subject: [PATCH net-next 02/11] net: dsa: microchip: support Ethernet register transport
+Date: Thu, 10 Dec 2026 18:49:19 -0800
+Message-ID: <20261211024928.12686-3-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
 References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
@@ -91,138 +92,111 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-Describe a KSZ9897 managed through Microchip in-band access frames on
-its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
-document the optional management destination address and security
-constraints.
+An in-band register transport must receive management replies before the
+KSZ tail tag is decoded.  Add per-switch setup and receive hooks for that
+transport model.
 
 Assisted-by: Codex:gpt-5
 Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
 Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
 ---
- .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 101 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+ drivers/net/dsa/microchip/ksz9477.c    | 4 +++-
+ drivers/net/dsa/microchip/ksz_common.h | 6 +++++-
+ include/linux/dsa/ksz_common.h         | 2 ++
+ net/dsa/tag_ksz.c                      | 7 +++++++
+ 4 files changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-new file mode 100644
-index 000000000000..88f90f72d757
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
+index 17c55e4311ea..43f86b134c48 100644
+--- a/drivers/net/dsa/microchip/ksz9477.c
++++ b/drivers/net/dsa/microchip/ksz9477.c
+@@ -2,7 +2,7 @@
+ /*
+  * Microchip KSZ9477 switch driver main logic
+  *
+- * Copyright (C) 2017-2025 Microchip Technology Inc.
++ * Copyright (C) 2017-2026 Microchip Technology Inc.
+  */
+ 
+ #include <linux/dsa/ksz_common.h>
+@@ -2121,12 +2121,14 @@ static int ksz9477_connect_tag_protocol(struct dsa_switch *ds,
+ 					enum dsa_tag_protocol proto)
+ {
+ 	struct ksz_tagger_data *tagger_data;
++	struct ksz_device *dev = ds->priv;
+ 
+ 	if (proto != DSA_TAG_PROTO_KSZ9893 && proto != DSA_TAG_PROTO_KSZ9477)
+ 		return -EPROTONOSUPPORT;
+ 
+ 	tagger_data = ksz_tagger_data(ds);
+ 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
++	tagger_data->management_rcv = dev->management_rcv;
+ 	ksz_tagger_set_link_local_to_cpu(ds);
+ 
+ 	return 0;
+diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
+index 76f08e4dd923..d50d5ca55e0e 100644
+--- a/drivers/net/dsa/microchip/ksz_common.h
++++ b/drivers/net/dsa/microchip/ksz_common.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /* Microchip switch driver common header
+  *
+- * Copyright (C) 2017-2025 Microchip Technology Inc.
++ * Copyright (C) 2017-2026 Microchip Technology Inc.
+  */
+ 
+ #ifndef __KSZ_COMMON_H
+@@ -235,6 +235,10 @@ struct ksz_device {
+ 	bool synclko_disable;
+ 	bool wakeup_source;
+ 	bool pme_active_high;
++	/* Optional sleepable transport setup before switch configuration. */
++	int (*prepare_setup)(struct ksz_device *dev);
++	/* Optional softirq handler that consumes recognised management skbs. */
++	bool (*management_rcv)(struct dsa_switch *ds, struct sk_buff *skb);
+ 
+ 	struct vlan_table *vlan_cache;
+ 
+diff --git a/include/linux/dsa/ksz_common.h b/include/linux/dsa/ksz_common.h
+index cef71188a6c6..0412c3d53b11 100644
+--- a/include/linux/dsa/ksz_common.h
++++ b/include/linux/dsa/ksz_common.h
+@@ -32,6 +32,8 @@ struct ksz_deferred_xmit_work {
+ struct ksz_tagger_data {
+ 	void (*xmit_work_fn)(struct kthread_work *work);
+ 	void (*hwtstamp_set_state)(struct dsa_switch *ds, bool on);
++	/* Return true if the callback recognised and consumed the skb. */
++	bool (*management_rcv)(struct dsa_switch *ds, struct sk_buff *skb);
+ 	/* Bit N: the switch traps frames to 01:80:C2:00:00:0N to the CPU.
+ 	 * A switch driver that traps link-local groups sets it in
+ 	 * .connect_tag_protocol, before the tagger receives any frame.
+diff --git a/net/dsa/tag_ksz.c b/net/dsa/tag_ksz.c
+index 413794e97e15..e2718224fc0c 100644
+--- a/net/dsa/tag_ksz.c
++++ b/net/dsa/tag_ksz.c
+@@ -300,7 +300,9 @@ static struct sk_buff *ksz9477_xmit(struct sk_buff *skb,
+ 
+ static struct sk_buff *ksz9477_rcv(struct sk_buff *skb, struct net_device *dev)
+ {
++	struct dsa_port *cpu_dp = dev->dsa_ptr;
+ 	unsigned int len = KSZ_EGRESS_TAG_LEN;
++	struct ksz_tagger_data *tagger_data;
+ 	unsigned int port;
+ 	u8 *tag;
+ 
+@@ -309,6 +311,11 @@ static struct sk_buff *ksz9477_rcv(struct sk_buff *skb, struct net_device *dev)
+ 		return NULL;
+ 	}
+ 
++	tagger_data = ksz_tagger_data(cpu_dp->ds);
++	if (unlikely(tagger_data->management_rcv) &&
++	    tagger_data->management_rcv(cpu_dp->ds, skb))
++		return NULL;
 +
-+title: Microchip KSZ9897 Ethernet switch accessed using IBA
-+
-+maintainers:
-+  - Woojung Huh <Woojung.Huh@microchip.com>
-+
-+description:
-+  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
-+  Ethernet frames. The switch is a platform-described DSA device. Its CPU
-+  port's standard ethernet phandle identifies the conduit net device. The
-+  switch must describe exactly one CPU port and that port must contain the
-+  ethernet phandle. The controller and switch must have a fixed,
-+  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
-+  must select that DSA CPU port as the switch's hardware IBA ingress port. The
-+  driver verifies the selection and rejects registration on a mismatch. IBA
-+  does not authenticate commands or replies, so the selected CPU-port link
-+  must not be exposed to untrusted peers.
-+
-+allOf:
-+  - $ref: dsa.yaml#/$defs/ethernet-ports
-+
-+properties:
-+  compatible:
-+    enum:
-+      - microchip,ksz9897-iba
-+      - microchip,ksz9896-iba
-+      - microchip,ksz9567-iba
-+      - microchip,ksz8567-iba
-+      - microchip,ksz9477-iba
-+      - microchip,ksz9563-iba
-+      - microchip,ksz8563-iba
-+
-+  microchip,iba-destination-mac-address:
-+    $ref: /schemas/types.yaml#/definitions/uint8-array
-+    minItems: 6
-+    maxItems: 6
-+    description:
-+      Valid unicast destination address used for IBA request frames. The
-+      all-zero address and multicast addresses are invalid. If omitted, the
-+      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
-+
-+  mdio:
-+    $ref: /schemas/net/mdio.yaml#
-+
-+required:
-+  - compatible
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    usb_eth: usb-ethernet {
-+        compatible = "usb424,7801";
-+
-+        fixed-link {
-+            speed = <1000>;
-+            full-duplex;
-+        };
-+
-+    };
-+
-+    ethernet-switch {
-+        compatible = "microchip,ksz9897-iba";
-+
-+        mdio {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            ethernet-phy@0 {
-+                reg = <0>;
-+            };
-+        };
-+
-+        ethernet-ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            port@0 {
-+                reg = <0>;
-+                label = "sw0p1";
-+            };
-+
-+            port@6 {
-+                reg = <6>;
-+                ethernet = <&usb_eth>;
-+                phy-mode = "rgmii";
-+
-+                fixed-link {
-+                    speed = <1000>;
-+                    full-duplex;
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 70be821a1bb3..bb9e7de15b2a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18261,6 +18261,7 @@ M:	Woojung Huh <woojung.huh@microchip.com>
- M:	UNGLinuxDriver@microchip.com
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
- F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz.yaml
- F:	Documentation/devicetree/bindings/net/dsa/microchip,lan937x.yaml
- F:	drivers/net/dsa/microchip/*
+ 	/* Tag decoding */
+ 	tag = skb_tail_pointer(skb) - KSZ_EGRESS_TAG_LEN;
+ 	port = tag[0] & KSZ9477_TAIL_TAG_EG_PORT_M;
 -- 
 2.34.1
 
