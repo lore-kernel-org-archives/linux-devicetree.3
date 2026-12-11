@@ -1,141 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.97
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796970867;
-	b=lFsQrPiaFj/LmOZRTASXHSwerxzpZ3PJk1SrudachpmHlsU3p9e2Xiq8U150lolBi60p
-	 +14kccppMAvWTZC/Mjd4bIK0RmcmCu6NSpbO5lpE3yQyp6FTnB3vBnTHMwmneKHf/fCw6
-	 s8IHwuAmVsUhS8LNMlaxj0yeUhn2Q0osQVFEhVc8w4MqImrGR7TNQc3gdEzcDs5I8GK1F
-	 p/ZZxfH4wiXW0Jea+/oNfpDBi1KcfWWrfp9e1pv0cey/lmTkecg3sIAVW7ZDpp0fwLvl+
-	 ec85lbOuPOyEW46/YmWFU0m6+T0f+i4+LmNv3POCgkvos1EI+VvYcSkXFmzpG2rULeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970867;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+zaSPt+wclODtIlxJ5TGCRdjesW/nss6l9cJQHWXp7Q=;
-	b=pu9xC/0pOyodAkwTaFSKkDwSQsqC2MrWotaN4huoSAeK965g20KdC1fLYXCcoMDShYti
-	 pMSOFfLyJjdc1JV/KI+8SAQrY7k/oh6JkLDGLK9sdYAhCoNcR4F5ht34UB7m9XSbPEtgW
-	 LmABnaduP0Wt88vbKk/4ljHaLlcL9UziPYNrxQduTT6poLT8CxLHBaIoNFNmGaX3CsmUs
-	 Z2A+iZlqEGqywxVumFeOCX/16hsETx4I0ffHI5Vh/0pCsLP/eFYWtQfDbuL55hRKn16zb
-	 qLV1871CdXF+7HakWNFKDGYMMD3D2PUdIA/RIQW/f1NWotByJRe1+pGZVJvtkpB9M1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.97
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (unknown [139.219.146.97])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.121
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796971614;
+	b=gDvEJeyVUlMkAwU0yc5WRIfctlUfCdLBMu1D/6/FD2zmE+d01nHcPA7v8WkL9YY5ZxiV
+	 /WyAf3Km75WuMZ7kDc9kFC9+ydkE4alckgvRSNPXglrvfcm8bq4A/2ohwqXfPQ8Zact5m
+	 XnJ+06/WCAifVAvzOUKdCYFUHXY/9Fh3BNdssxtF/kPh9elR7duKtco4/PzalLvEoa880
+	 TBfGZKgrSF7lX33lA4BMvNx0H+zlOwaPlp4KNO4ptCVs1kMwkBjQCmjKjjWnWyvsD+DNF
+	 Fiq3RbiNvf+h/XjpON/vz2VB8E+55ZP8LZhK+idaeYjhWdyk6gdAs/VvDnV4dKj4Sdw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971614;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=M+PvIl8fjvpq3MsWjT48t/juxGtdmQJVnfLjgA5ulYQ=;
+	b=S0/zOu2YB35vADRCLCV/U4qarzGByzSCoZczGRbJed/TWUVIBI6RWb6gFAqW3oNpqCVS
+	 QRa2qlAbgxKQOd12vbhnCOFGdKd6RRyMxL9dnKFf4JUpxgRnUlpCQJz9dAIBd9XaN8m+2
+	 ZhQ0d3Wp1zSKfWrjblRPp6Xz2I3MDoFmf8w+nZTGOgXSop67CO9i/S23L4ICVqRonzRF5
+	 lmjhTvXdnfu1UV8z5B71KzDZrAZdSG1tPn+2MPgWr9q2fM4pVMmebL3uSyQXdQxc90cNL
+	 6VKE2Acc4i5+6bQ83SFKRotUnMRhJdCcIAcaTRPplg1k7C7KBbpY6cG1hUtk2UEThNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d8ahapVu;
+	arc=none smtp.remote-ip=210.79.60.121
+Received: from mail-m60121.netease.com (mail-m60121.netease.com [210.79.60.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16FE606A680;
-	Fri, 11 Dec 2026 06:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16FE606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=hZlJ/hipHuRkoaNAFP4QZUL2ibsAtgI8LBO9E3X2Wq0SQsx3IbzFDXY5fVerTAxy0Z6clpUt749itHBgV6YMpTYjd4FwieOOdbL9L375vw1UcNZzjqeYSAXAq30904C8gfGtmDI7CISmi6WRE+KGbOuHWPNm8L5zVH9baUNrsTYniOU1ifzktHneVk6epO3IY+mKTckaCY5SUds9wABnlM0WqGdtbN/PmI8SOc/dGgRE8Qv0bwxboQxAB+Q1+qc5vlxQlqqSfGjJ9chPV3OPDDjagtUXAw3l/6NcBYfWWYgAo71bgNvSByavUGsvqi6zyI7cmzRUPmIbRxfSgrROVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+zaSPt+wclODtIlxJ5TGCRdjesW/nss6l9cJQHWXp7Q=;
- b=bkB8Cm/2kCjYjU9kIt7uiN4AOtn1iHBzjWdyk5bVEXueMWDqFHWn72zaMPnoQYop0iNnOpmaWndGOmgWps0n8PazpwvHF9dWdu3dN/nlgr4aS9ygQ7XOxzaiaBxyHlwk44bQJwc7d9RnVms4hBeY50OMMfwpD8uNxGFejo0JitsGi0Gqr9ZYwwytN7/TFW52ayp6hHM7LgETIIdxZIqY7Pta8PeumRq7B1rkfAB2sggwuZSZLKCO2HDqlnyaJnH0T/EAwcD5UqHZr5mp4Bi2OWJEZdWMbgCiotiI0GunmV6COANLEJP8qwo0h0nP6E1BYuZraRJbHtUZ+wUZIPavuA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:7::10) by NT0PR01MB1037.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:6::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 06:34:12 +0000
-Received: from NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
- ([fe80::be4a:d29e:5188:b37e]) by
- NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn ([fe80::be4a:d29e:5188:b37e%6])
- with mapi id 15.21.0688.013; Fri, 11 Dec 2026 06:34:11 +0000
-From: Hal Feng <hal.feng@starfivetech.com>
-To: Owen O'Hehir <oo.hehir@gmail.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, "linux-rtc@vger.kernel.org"
-	<linux-rtc@vger.kernel.org>
-CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Emil Renner Berthing <kernel@esmil.dk>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Philipp Zabel
-	<p.zabel@pengutronix.de>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-riscv@lists.infradead.org"
-	<linux-riscv@lists.infradead.org>, Conor Dooley <conor@kernel.org>,
-	=?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>, E Shattow
-	<e@freeshell.de>
-Subject: RE: [PATCH v3 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
-Thread-Topic: [PATCH v3 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
-Thread-Index: AQHdcGFOJDGouIqDEUu3uk7SyUim/7dXj6fA
-Date: Fri, 11 Dec 2026 06:34:11 +0000
-Message-ID:
- <NT0PR01MB1102F97F68E370B2CB2B95D7E6532@NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn>
-References: <20261109154501.63762-1-oo.hehir@gmail.com>
- <20261109154501.63762-2-oo.hehir@gmail.com>
-In-Reply-To: <20261109154501.63762-2-oo.hehir@gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: NT0PR01MB1102:EE_|NT0PR01MB1037:EE_
-x-ms-office365-filtering-correlation-id: e5aadacc-d8f4-4f0a-4fd6-08df5750c4b4
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|1800799024|366016|23010399003|376014|56012099006|4143699003|5023799004|3023799007|22082099003|18002099003|261009223327099003|261009220027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|10067099003|261021121427099003|261009223027099003|261009221727099003|261009221227099003|261022105027099003|38070700021;
-x-microsoft-antispam-message-info:
- bzPMLdVrp3XYBAV8DmjXK81rV6micxRgFYu9KfKB30pKGbzBa9XRtXlaa9NzpVdfeVdRQeWQHFVoc5JMjF4sB1KA1IfztC8aLTf5Zkboz/VXovTZMC+Z3BVoFFb2MPNxEWWIP2JQw4Wmt1SKbhe3uzW37fupgfdYYWo4CMysoJw3dMiewEtgCPkMMH/HF+BE2GdxsxC11oYQBE8KX7YFig6wErtwTqSYM7Tl3qdsWhUs+rfXR4Ck6mv5gKUWGZt4XKfgssviytVKjARrTQo0GymyaTXSNxQ3gnUe0w76apu1FaRqW8mCfgq/kg1qbWY8T2ApexEG5iGz05oWFi54CHaapX8afq2cj/rFIt3x58u898XFTVVFqC5g5HzsTepl6uK5uJE1TIYCfyysQCliBUNbnoPtBVg6hrWv4vJDTKSjUuLVEiM2bV1rQK2skaYSDe1ZPpiy3a5PNPqSmMOaUsjHIF0QXRnzDbSoOtmZPmn9vD4WLeSP8LuwcHsMxV8vJ61FQ4FFKmixi7oAdwNbQ4lO7I3640r7KQmYXnAbcTThqhGPANBOJe1rW/F344wk
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(366016)(23010399003)(376014)(56012099006)(4143699003)(5023799004)(3023799007)(22082099003)(18002099003)(261009223327099003)(261009220027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(10067099003)(261021121427099003)(261009223027099003)(261009221727099003)(261009221227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?nOWamC/ppguTUevaL+7BJ3wbMBdW33STXAoC/PcLx4k7xLWAHFx69fn+pg?=
- =?iso-8859-1?Q?E4h97xo34dyxM5q7W4orezC/t7s6f1Ed0SwgDevWxZQX6HeQdcL5uvlIOD?=
- =?iso-8859-1?Q?bFsZWBEQDjWLzna0xdjWFiH3PI9ZG9Au4y9gcdLXopltvLBnkJXujKHGNK?=
- =?iso-8859-1?Q?5IV/QqkmqV+G+JbU57UZfc07qqJqOvGK5eUrlgKVxLPSMXD/e+38/FOJVF?=
- =?iso-8859-1?Q?tx4wfk1Sse107EnhQKdqgNdb3RD/8Y/AClMJQPHY/iJLwWxKKp24Enqm1x?=
- =?iso-8859-1?Q?lQQ9tAiPOGFz64100rhRITzNEfiZftt/Z6T3uKhid3PBKrEKmr1iruYLAJ?=
- =?iso-8859-1?Q?zT0dTWuHi4rLjxh2sP9qLrEmcbbVNfdbf/mGydeoEN42wOpkcAcCJsgOZ6?=
- =?iso-8859-1?Q?jekvJV9ADw5PJl2idGHGfuR3IWfbjschvVgwyYFZLxKUzPi1p6j4djmkzM?=
- =?iso-8859-1?Q?VL7vKIxVb4ysZI8qgPrCqacQbV95vbZ0NFJZ2zxm5QIu255JAYzIMum7He?=
- =?iso-8859-1?Q?c4rp9RRUi5Mo80pEAH2EtzF7pKku+kqD3VmRx19vwtUM8aeH68+AnyS5Qb?=
- =?iso-8859-1?Q?hDy/7tRtGFTRjFTopxIfGPKOELahZDsrSIWce5/8yY4DMzCdygShyuiT5a?=
- =?iso-8859-1?Q?T5H+PJk60XyMPeGoriuplwt/IvLuNNQ1SwmUoZYxoJPulQHCUIfSZd+qdI?=
- =?iso-8859-1?Q?Gv6unYNHs5U36YhQu2ZoyQmkxm/UJ2kTbZIT0j24EPfnQhrzVNluBifG/x?=
- =?iso-8859-1?Q?QXnGvKjhVWuCdt7eibDnfX2hiB46emdj6ttQ5LlEo92VWJBd7t21qkH0c7?=
- =?iso-8859-1?Q?S0WctyJ2bM0xXXhSonBHj83Hf8md0zHShF6iTyVlc31uoy/Uu1HGbYTblv?=
- =?iso-8859-1?Q?qIyd4nMXAFF6rf8mBmgK984NC+naJggFZtF7UOQfqLn2WhiM+bNU530nDU?=
- =?iso-8859-1?Q?jEDPlH6XleF8lI4kmfAabVlu7p7Euw5oXeI3PsDDv1KXv6Thbc4sRhjBGb?=
- =?iso-8859-1?Q?fQyusAoXuzR1wRv/BTwhkS2kX32oNzJjSiQNTQZSL5k4GeUYMADvzRMmen?=
- =?iso-8859-1?Q?zcrMu3BwKi0bRkzeL1l/Drla5okHkhbkJSWQ5sbkYKvjI1Wl65h/rNvGT3?=
- =?iso-8859-1?Q?ZU0C4Rqjb/rm+atcMcK/3yMbkZJCNxlk5c21ZIZtvhZo29dm1GIvTqDWUm?=
- =?iso-8859-1?Q?zJ6Uai5gKPuNlQkZqVcUacwPWFTem4DsezZsXOUz+YH+UFgPS8KUHxp47L?=
- =?iso-8859-1?Q?N+v2HIvs4WOg0myGX/atJqnA6Qf63f8/S7q3+3P11T71CkGQhiL07H843V?=
- =?iso-8859-1?Q?L5iAWLgsD+Z/ntRhTyE+Q1On0E5+bFuUb6ZAlOs/Ii1+DFa0A+g1PUd4j5?=
- =?iso-8859-1?Q?+MQ9YxQOqBuHcrEaIX94vM6rrl1aXQkgP12gBtvIQTX8alKmNj0YsAEWpZ?=
- =?iso-8859-1?Q?b3DSRm0aP4ElTPLkuAcCZ/y8OeSTtwZ1U9fG91JduD75u4h/1SOFRe7/Gj?=
- =?iso-8859-1?Q?P/bqs5u61QeV710pouq3PcltL39hCcvyLKAQ/SuN1e9D5yEEVlrHCMtnUc?=
- =?iso-8859-1?Q?4NEZ9L0CpogD7wVTZUbKi7TjIa3T2zxH5bq51y/7oV02t8ahrhnP0gn4sf?=
- =?iso-8859-1?Q?NlulhSJoz10G05ditkTpXszVerujdLL70USzUbmNq1jHSyJkKEnMlhG6+U?=
- =?iso-8859-1?Q?3uZntZoBQp3Ur/6hRViXA0eKu60dXPcM8XZspSOyxOYrSQ4yahzPn3H4eN?=
- =?iso-8859-1?Q?A/+9Us8oN93gn05peMW0lLU8qGnmH7ZmO2BqlADw0yKjvOBZCsaAEkmqlK?=
- =?iso-8859-1?Q?/03dvogHbw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A1D606A31A;
+	Fri, 11 Dec 2026 06:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A1D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d8ahapVu
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 708f8750d;
+	Fri, 11 Dec 2026 14:46:41 +0800 (GMT+08:00)
+Message-ID: <7c930aa5-6111-4f04-98d9-1a0de8e2bb8e@rock-chips.com>
+Date: Fri, 11 Dec 2026 14:46:40 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -145,59 +48,841 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: NT0PR01MB1102.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5aadacc-d8f4-4f0a-4fd6-08df5750c4b4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 06:34:11.8696
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ART/k5AiQSSFlRM53HEBvkFrE8ZezFMLX85ESobWYrydsbohHEl/iyeXVsY0TZpWawZsoFN88ec1n24JjtdDd+HP6049558CS/582l0+O+0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: NT0PR01MB1037
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ heiko@sntech.de, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+To: Aethersailor <me@asailor.org>
+References: <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
+ <010001a263620b77-bb6e7bcc-15ba-496f-b889-c97929f6725f-000000@email.amazonses.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <010001a263620b77-bb6e7bcc-15ba-496f-b889-c97929f6725f-000000@email.amazonses.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa263da9e4203a4kunm177d029820a556
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQxkfVkJCSkgdGUoZSRhOTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=d8ahapVu3TNhb7o9FyAgBy8DmVsEUJc6iAhX/83yTFtPVGBTcu3zA//Y434rAvJNFO5PRa5dBAasRyl2CBg0HlMCsfu3yVieUijVK+BbTgeu6SdUVPhcrKkM82MIkjL4oo6eEdWfB+Uw/Ehgq0qkdtHCPD/72Aj2h1lTw8PyRDE=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=M+PvIl8fjvpq3MsWjT48t/juxGtdmQJVnfLjgA5ulYQ=;
+	h=date:mime-version:subject:message-id:from;
 
-> On 26.11.09 23:45, Owen O'Hehir wrote:
-> [PATCH v3 1/4] dt-bindings: rtc: Add StarFive JH7110 RTC
->=20
-> Describe the RTC in the always-on domain of the StarFive JH7110 SoC.
->=20
-> Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+
+
+在 2026/12/11 星期五 12:34, Aethersailor 写道:
+> From: KCrO <2209352301@qq.com>
+> 
+> Describe the RK3568-based XiGuaPi V3 carrier with onboard eMMC, a
+> microSD slot, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB, a PWM
+> fan and PCIe expansion slots.
+> 
+> Use the common RK3568 device tree. Keep the eMMC and microSD aliases
+> stable and use the SoC's CPU cooling map alongside the board's four
+> fan cooling maps.
+> 
+> GPIO0_D4 controls the PCIe reference-clock, Wi-Fi and WWAN supplies.
+> Model their shared enable and the separate supply inputs as shown
+> in the V3 carrier schematic.
+> 
+> Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af2d66606044c3ed8401639
+> Signed-off-by: KCrO <2209352301@qq.com>
+> Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
+> Signed-off-by: Aethersailor <me@asailor.org>
 > ---
->  .../bindings/rtc/starfive,jh7110-rtc.yaml     | 85 +++++++++++++++++++
->  1 file changed, 85 insertions(+)
->  create mode 100644
-> Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.ya=
-ml
-> b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
+> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+> index 442d322..2378ec7 100644
+> --- a/arch/arm64/boot/dts/rockchip/Makefile
+> +++ b/arch/arm64/boot/dts/rockchip/Makefile
+> @@ -171,6 +171,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-rock-3b.dtb
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5.dtb
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-display-vz.dtbo
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-wolfvision-pf5-io-expander.dtbo
+> +dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3568-xiguapi-v3.dtb
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-100ask-dshanpi-a1.dtb
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-anbernic-rg-vita-pro.dtb
+>   dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3576-armsom-cm5-io.dtb
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
 > new file mode 100644
-> index 000000000..a88ab91ab
+> index 0000000..fbdaace
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/rtc/starfive,jh7110-rtc.yaml
-> @@ -0,0 +1,85 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) %YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/rtc/starfive,jh7110-rtc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
+> @@ -0,0 +1,753 @@
+> +// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
+> +// Copyright (c) 2021 Rockchip Electronics Co., Ltd.
+> +// Copyright (c) 2022 AmadeusGhost <amadeus@jmu.edu.cn>
 > +
-> +title: StarFive JH7110 Real Time Clock
+> +/dts-v1/;
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/input.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/leds/common.h>
+> +#include <dt-bindings/pinctrl/rockchip.h>
+> +#include <dt-bindings/soc/rockchip,vop2.h>
+> +#include "rk3568.dtsi"
 > +
-> +maintainers:
-> +  - Owen O'Hehir <oo.hehir@gmail.com>
+> +/ {
+> +	model = "NLnet XiGuaPi V3";
+> +	compatible = "nlnet,xiguapi-v3", "rockchip,rk3568";
+> +
+> +	aliases {
+> +		ethernet0 = &gmac0;
+> +		ethernet1 = &gmac1;
+> +		mmc0 = &sdhci;
+> +		mmc1 = &sdmmc0;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path = "serial2:1500000n8";
+> +	};
+> +
+> +	adc-keys {
+> +		compatible = "adc-keys";
+> +		io-channels = <&saradc 0>;
+> +		io-channel-names = "buttons";
+> +		keyup-threshold-microvolt = <1750000>;
+> +
+> +		button-reset {
+> +			label = "reset";
+> +			linux,code = <KEY_RESTART>;
+> +			press-threshold-microvolt = <0>;
+> +		};
+> +	};
+> +
+> +	hdmi-con {
+> +		compatible = "hdmi-connector";
+> +		type = "a";
+> +
+> +		port {
+> +			hdmi_con_in: endpoint {
+> +				remote-endpoint = <&hdmi_out_con>;
+> +			};
+> +		};
+> +	};
+> +
+> +	leds {
+> +		compatible = "gpio-leds";
+> +		pinctrl-0 = <&sys_led_pin &net_led_pin>;
+> +		pinctrl-names = "default";
+> +
+> +		net-led {
+> +			color = <LED_COLOR_ID_BLUE>;
+> +			function = LED_FUNCTION_WAN;
+> +			gpios = <&gpio3 RK_PA4 GPIO_ACTIVE_HIGH>;
+> +		};
+> +
+> +		sys-led {
+> +			color = <LED_COLOR_ID_BLUE>;
+> +			function = LED_FUNCTION_STATUS;
+> +			gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
+> +		};
+> +	};
+> +
+> +	fan: pwm-fan {
+> +		compatible = "pwm-fan";
+> +		#cooling-cells = <2>;
+> +		cooling-levels = <30 75 135 195 255>;
+> +		pwms = <&pwm7 0 40000 0>;
+> +	};
+> +
+> +	rfkill-modem {
+> +		compatible = "rfkill-gpio";
+> +		label = "M.2 USB Modem";
+> +		radio-type = "wwan";
+> +		shutdown-gpios = <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
+> +	};
+> +
+> +	vcc0v6_ddr: regulator-vcc0v6-ddr {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc0v6_ddr";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <600000>;
+> +		regulator-max-microvolt = <600000>;
+> +		vin-supply = <&vcc_sysin_b>;
+> +	};
+> +
+> +	vcc_3v3: regulator-vcc-3v3 {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc_3v3";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +	};
+> +
+> +	/* The PCIe clock, Wi-Fi and WWAN rails share GPIO0_D4. */
+> +	vcc3v3_pi6c: regulator-vcc3v3-pi6c {
+> +		compatible = "regulator-fixed";
+> +		enable-active-high;
+> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&pcie_en>;
+> +		regulator-name = "vcc3v3_pi6c";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +		vin-supply = <&vcc5v>;
+> +	};
+> +
+> +	vcc3v3_sd: regulator-vcc3v3-sd {
+> +		compatible = "regulator-fixed";
+> +		gpio = <&gpio0 RK_PA5 GPIO_ACTIVE_LOW>;
+> +		regulator-name = "vcc3v3_sd";
+> +		regulator-always-on;
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +		vin-supply = <&vcc_3v3>;
+> +	};
+> +
+> +	vcc_3v3_wifi: regulator-vcc-3v3-wifi {
+> +		compatible = "regulator-fixed";
+> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		regulator-name = "vcc_3v3_wifi";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +		vin-supply = <&vcc_3v3>;
+> +	};
+> +
+> +	/* U5 switches BAT+ to the M.2 WWAN slot. */
+> +	vcc_4v0_5g: regulator-vcc-4v0-5g {
+> +		compatible = "regulator-fixed";
+> +		gpios = <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		regulator-name = "vcc_4v0_5g";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <4000000>;
+> +		regulator-max-microvolt = <4000000>;
+> +	};
+> +
+> +	vcc5v: regulator-vcc5v {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc5v";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +	};
+> +
+> +	vcc5v0_usb_otg0: regulator-vcc5v0-usb-otg0 {
+> +		compatible = "regulator-fixed";
+> +		enable-active-high;
+> +		gpio = <&gpio0 RK_PA6 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&vcc5v0_usb_otg_en>;
+> +		regulator-name = "vcc5v0_usb_otg0";
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		vin-supply = <&vcc5v>;
+> +	};
+> +
+> +	/* sourced from vcc5v and bat+ via rk817 sw5 */
+> +	vcc_sysin_b: regulator-vcc-sysin-b {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc_sysin_b";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <4000000>;
+> +		regulator-max-microvolt = <4000000>;
+> +	};
+> +};
+> +
+> +&combphy0 {
+> +	status = "okay";
+> +};
+> +
+> +&combphy1 {
+> +	status = "okay";
+> +};
+> +
+> +&combphy2 {
+> +	status = "okay";
+> +};
+> +
+> +&cpu0 {
+> +	cpu-supply = <&vdd_cpu>;
+> +};
+> +
+> +&cpu1 {
+> +	cpu-supply = <&vdd_cpu>;
+> +};
+> +
+> +&cpu2 {
+> +	cpu-supply = <&vdd_cpu>;
+> +};
+> +
+> +&cpu3 {
+> +	cpu-supply = <&vdd_cpu>;
+> +};
+> +
+> +&cpu_thermal {
+> +	trips {
+> +		cpu_low: cpu-low {
+> +			temperature = <40000>;
+> +			hysteresis = <5000>;
+> +			type = "active";
+> +		};
+> +		cpu_warm: cpu-warm {
+> +			temperature = <50000>;
+> +			hysteresis = <5000>;
+> +			type = "active";
+> +		};
+> +		cpu_hot: cpu-hot {
+> +			temperature = <60000>;
+> +			hysteresis = <3000>;
+> +			type = "active";
+> +		};
+> +		cpu_hall: cpu-hall {
+> +			temperature = <70000>;
+> +			hysteresis = <2000>;
+> +			type = "active";
+> +		};
+> +	};
+> +
+> +	cooling-maps {
+> +		map1 {
+> +			trip = <&cpu_low>;
+> +			cooling-device = <&fan 0 1>;
+> +		};
+> +		map2 {
+> +			trip = <&cpu_warm>;
+> +			cooling-device = <&fan 1 2>;
+> +		};
+> +		map3 {
+> +			trip = <&cpu_hot>;
+> +			cooling-device = <&fan 2 3>;
+> +		};
+> +		map4 {
+> +			trip = <&cpu_hall>;
+> +			cooling-device = <&fan 3 4>;
+> +		};
+> +	};
+> +};
+> +
+> +&gmac0 {
+> +	assigned-clocks = <&cru SCLK_GMAC0_RX_TX>, <&cru SCLK_GMAC0>;
+> +	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>;
+> +	assigned-clock-rates = <0>, <125000000>;
+> +	clock_in_out = "output";
+> +	phy-handle = <&rgmii_phy0>;
+> +	phy-mode = "rgmii-id";
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&gmac0_miim
+> +		     &gmac0_tx_bus2
+> +		     &gmac0_rx_bus2
+> +		     &gmac0_rgmii_clk
+> +		     &gmac0_rgmii_bus>;
+> +	status = "okay";
+> +};
+> +
+> +&gmac1 {
+> +	assigned-clocks = <&cru SCLK_GMAC1_RX_TX>, <&cru SCLK_GMAC1>;
+> +	assigned-clock-parents = <&cru SCLK_GMAC1_RGMII_SPEED>;
+> +	assigned-clock-rates = <0>, <125000000>;
+> +	clock_in_out = "output";
+> +	phy-handle = <&rgmii_phy1>;
+> +	phy-mode = "rgmii-id";
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&gmac1m1_miim
+> +		     &gmac1m1_tx_bus2
+> +		     &gmac1m1_rx_bus2
+> +		     &gmac1m1_rgmii_clk
+> +		     &gmac1m1_rgmii_bus>;
+> +	status = "okay";
+> +};
+> +
+> +&gpu {
+> +	mali-supply = <&vdd_gpu>;
+> +	status = "okay";
+> +};
+> +
+> +&hdmi {
+> +	avdd-0v9-supply = <&vdda0v9_image>;
+> +	avdd-1v8-supply = <&vcca1v8_image>;
+> +	status = "okay";
+> +};
+> +
+> +&hdmi_in {
+> +	hdmi_in_vp0: endpoint {
+> +		remote-endpoint = <&vp0_out_hdmi>;
+> +	};
+> +};
+> +
+> +&hdmi_out {
+> +	hdmi_out_con: endpoint {
+> +		remote-endpoint = <&hdmi_con_in>;
+> +	};
+> +};
+> +
+> +&hdmi_sound {
+> +	status = "okay";
+> +};
+> +
+> +&i2c0 {
+> +	status = "okay";
+> +
+> +	vdd_cpu: regulator@1c {
+> +		compatible = "tcs,tcs4525";
+> +		reg = <0x1c>;
+> +		fcs,suspend-voltage-selector = <1>;
+> +		regulator-name = "vdd_cpu";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt = <800000>;
+> +		regulator-max-microvolt = <1150000>;
+> +		regulator-ramp-delay = <2300>;
+> +		vin-supply = <&vcc_sysin_b>;
+> +
+> +		regulator-state-mem {
+> +			regulator-off-in-suspend;
+> +		};
+> +	};
+> +
+> +	rk817: pmic@20 {
+> +		compatible = "rockchip,rk817";
+> +		reg = <0x20>;
+> +		interrupt-parent = <&gpio0>;
+> +		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&pmic_int>;
+> +		system-power-controller;
+> +		wakeup-source;
+> +		#clock-cells = <1>;
+> +
+> +		vcc1-supply = <&vcc_sysin_b>;
+> +		vcc2-supply = <&vcc_sysin_b>;
+> +		vcc3-supply = <&vcc_sysin_b>;
+> +		vcc4-supply = <&vcc_sysin_b>;
+> +		vcc5-supply = <&vcc_sysin_b>;
+> +		vcc6-supply = <&vcc_sysin_b>;
+> +		vcc7-supply = <&vcc_sysin_b>;
+> +		vcc8-supply = <&vcc_sysin_b>;
+> +		vcc9-supply = <&dcdc_boost>;
+> +
+> +		regulators {
+> +			vdd_logic: DCDC_REG1 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-initial-mode = <0x2>;
+> +				regulator-min-microvolt = <500000>;
+> +				regulator-max-microvolt = <1350000>;
+> +				regulator-name = "vdd_logic";
+> +				regulator-ramp-delay = <6001>;
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vdd_gpu: DCDC_REG2 {
+> +				regulator-always-on;
+> +				regulator-initial-mode = <0x2>;
+> +				regulator-min-microvolt = <500000>;
+> +				regulator-max-microvolt = <1350000>;
+> +				regulator-name = "vdd_gpu";
+> +				regulator-ramp-delay = <6001>;
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcc_ddr: DCDC_REG3 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-initial-mode = <0x2>;
+> +				regulator-name = "vcc_ddr";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcc3v3_sys: DCDC_REG4 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-initial-mode = <0x2>;
+> +				regulator-name = "vcc3v3_sys";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcca1v8_pmu: LDO_REG1 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcca1v8_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+> +
+> +			vdda_0v9: LDO_REG2 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdda_0v9";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vdda0v9_pmu: LDO_REG3 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdda0v9_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+> +
+> +			vccio_acodec: LDO_REG4 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vccio_acodec";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vccio_sd: LDO_REG5 {
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vccio_sd";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcc3v3_pmu: LDO_REG6 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc3v3_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcca_1v8: LDO_REG7 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcca_1v8";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vdda0v9_image: LDO_REG8 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdda0v9_image";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			vcca1v8_image: LDO_REG9 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcca1v8_image";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			dcdc_boost: BOOST {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt = <4700000>;
+> +				regulator-max-microvolt = <5400000>;
+> +				regulator-name = "dcdc_boost";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +
+> +			otg_switch: OTG_SWITCH {
+> +				regulator-name = "otg_switch";
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&i2c5 {
+> +	status = "okay";
+> +};
+> +
+> +&mdio0 {
+> +	rgmii_phy0: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <0x1>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&eth_phy0_reset_pin>;
+> +		reset-assert-us = <20000>;
+> +		reset-deassert-us = <100000>;
+> +		reset-gpios = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
+> +	};
+> +};
+> +
+> +&mdio1 {
+> +	rgmii_phy1: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <0x1>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&eth_phy1_reset_pin>;
+> +		reset-assert-us = <20000>;
+> +		reset-deassert-us = <100000>;
+> +		reset-gpios = <&gpio3 RK_PB0 GPIO_ACTIVE_LOW>;
+> +	};
+> +};
+> +
+> +&pcie2x1 {
+> +	reset-gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
+> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
+> +	status = "okay";
+> +};
+> +
+> +&pcie30phy {
+> +	phy-supply = <&vcc3v3_pi6c>;
 
-Also, please add me as one of the maintainers. Thanks.
+Could model it into a clock node for the controller which
+uses it? Check rk3588-jaguar.dts(pcie_refclk) for a good
+reference.
 
-  - Hal Feng <hal.feng@starfivetech.com>=20
 
+> +	data-lanes = <1 2>;
+> +	status = "okay";
+> +};
 > +
-> +description:
-> +  The RTC in the always-on domain of the StarFive JH7110 SoC. It counts
-> +BCD
-> +  time and date from a 32.768 kHz clock and has an alarm, a frequency
-> +offset
-> +  adjustment and millisecond and one-second pulse outputs.
+> +&pcie3x1 {
+> +	num-lanes = <1>;
+> +	reset-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
+> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
+> +	status = "okay";
+> +};
 > +
-...
+> +&pcie3x2 {
+> +	num-lanes = <1>;
+> +	reset-gpios = <&gpio2 RK_PD6 GPIO_ACTIVE_HIGH>;
+> +	vpcie3v3-supply = <&vcc_3v3_wifi>;
+> +	status = "okay";
+> +};
+> +
+> +&pinctrl {
+> +	leds {
+> +		net_led_pin: net-led-pin {
+> +			rockchip,pins = <3 RK_PA4 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +
+> +		sys_led_pin: sys-led-pin {
+> +			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +	};
+> +
+> +	pcie {
+> +		pcie_en: pcie-en {
+> +			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +	};
+> +
+> +	pmic {
+> +		pmic_int: pmic-int {
+> +			rockchip,pins = <0 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
+> +		};
+> +	};
+> +
+> +	usb {
+> +		vcc5v0_usb_otg_en: vcc5v0-usb-otg-en {
+> +			rockchip,pins = <0 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +	};
+> +
+> +	gmac0 {
+> +		eth_phy0_reset_pin: eth-phy0-reset-pin {
+> +			rockchip,pins = <3 RK_PB7 RK_FUNC_GPIO &pcfg_pull_up>;
+> +		};
+> +	};
+> +
+> +	gmac1 {
+> +		eth_phy1_reset_pin: eth-phy1-reset-pin {
+> +			rockchip,pins = <3 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
+> +		};
+> +	};
+> +};
+> +
+> +&pmu_io_domains {
+> +	pmuio1-supply = <&vcc3v3_pmu>;
+> +	pmuio2-supply = <&vcc3v3_pmu>;
+> +	vccio1-supply = <&vccio_acodec>;
+> +	vccio3-supply = <&vccio_sd>;
+> +	vccio4-supply = <&vcca1v8_pmu>;
+> +	vccio5-supply = <&vcc3v3_sys>;
+> +	vccio6-supply = <&vcca1v8_pmu>;
+> +	vccio7-supply = <&vcc3v3_sys>;
+> +	status = "okay";
+> +};
+> +
+> +&pwm7 {
+> +	pinctrl-0 = <&pwm7_pins>;
+> +	pinctrl-names = "default";
+> +	status = "okay";
+> +};
+> +
+> +&saradc {
+> +	vref-supply = <&vcca_1v8>;
+> +	status = "okay";
+> +};
+> +
+> +&sdhci {
+> +	bus-width = <8>;
+> +	max-frequency = <200000000>;
+> +	mmc-hs200-1_8v;
+
+Remove mmc-hs200-1_8v, it's redundant for sdhci which
+reads speed support from its cap registers.
+
+> +	non-removable;
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_datastrobe>;
+> +	status = "okay";
+> +};
+> +
+> +&sdmmc0 {
+> +	bus-width = <4>;
+> +	cap-sd-highspeed;
+> +	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+> +	disable-wp;
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd c>;
+
+It confuses me that which card detect method you expect to use.
+I guess cd-gpios, so please remove sdmmc0_det from pinctrl.
+
+> +	post-power-on-delay-ms = <800>;
+> +	sd-uhs-sdr50;
+> +	vmmc-supply = <&vcc3v3_sd>;
+> +	vqmmc-supply = <&vccio_sd>;
+> +	status = "okay";
+> +};
+> +
+> +&tsadc {
+> +	rockchip,hw-tshut-mode = <1>;
+> +	rockchip,hw-tshut-polarity = <0>;
+> +	status = "okay";
+> +};
+> +
+> +&uart2 {
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy0 {
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy0_host {
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy0_otg {
+> +	phy-supply = <&vcc5v0_usb_otg0>;
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy1 {
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy1_host {
+> +	status = "okay";
+> +};
+> +
+> +&usb2phy1_otg {
+> +	status = "okay";
+> +};
+> +
+> +&usb_host0_ehci {
+> +	status = "okay";
+> +};
+> +
+> +&usb_host0_ohci {
+> +	status = "okay";
+> +};
+> +
+> +&usb_host0_xhci {
+> +	dr_mode = "host";
+> +	status = "okay";
+> +};
+> +
+> +&usb_host1_ehci {
+> +	status = "okay";
+> +};
+> +
+> +&usb_host1_ohci {
+> +	status = "okay";
+> +};
+> +
+> +&usb_host1_xhci {
+> +	status = "okay";
+> +};
+> +
+> +&vop {
+> +	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
+> +	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>;
+> +	status = "okay";
+> +};
+> +
+> +&vop_mmu {
+> +	status = "okay";
+> +};
+> +
+> +&vp0 {
+> +	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
+> +		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
+> +		remote-endpoint = <&hdmi_in_vp0>;
+> +	};
+> +};
+> 
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+> 
+
