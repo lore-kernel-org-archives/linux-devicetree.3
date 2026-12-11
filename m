@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962260;
-	b=qe+Ctwmj/dcgg4i/A7mLwUNtvciiO3AcZxYjXWHs3yuDOgpJajlqIG0nY0Ohc5CHsm8W
-	 Cq+hiOQPcGleEoc+WTuNiU3JwIbBc7iuHbUE4cJxbZ8kAS2sHMmYnDiqUmPNBrRJsLoIT
-	 WUAZrQXKMy3W8KrgH0URY8dD7wYNswHbfX0vjs0an6wJyoBj1xCWXgGrJ5NU2Vyw/5boV
-	 2A1qvRr9y1c71WGOSQoBxluBy+DmGUTgAkh5N0wA10Qj3Rmpy4w2rGYZVDPhUNfOEOrJy
-	 cgJFxsp39TW/cqKK52c+8JFx34zMQBWtd3ahEYS2tqdvQmKMiZ/0ZjrMpFA6UUHEKLQ==
+	t=1796962321;
+	b=N3/L2w6Uzq34SJ03qk7usE/+c7CugZUKlIXkNGqrq89Benvy+FZpraxq4arKek3pAOsD
+	 gcohpjpdPDyXME9D+5WroDd2S6KBLra9NUjBVejqMRnZwDBmAP2tNL/1pgyifTWt9T1Nl
+	 QUBv1qxPwNXf9V9r8ox0ueZyPB+fQ2wsxDjn8ZI54X650bUKKiaV7TFaGLVVFctT79xSl
+	 rzHTSQLW+PiQsXqVBtodnatMv7SwRCRVCnNWqnKfGYvwROGbUss3dZbFz6VIqV/T4ksLN
+	 myvOqXKzKhzsX4E1jdtyWNTYHn44KCMy92m9e4+e+eWKF3BVxZpC/YjVRflJdKBZwRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962321;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=q8dCBA5pkDMK0Le4kh9qTUVhV0AldqYRhjPDX48nruk=;
-	b=BFi/EbCxqup3AOJWn4ZMy85Q1vwa1ekFhRECFCXXis8K4GIiXvWa3EpksBZdJcF2Eb0H
-	 MSr0kKpOyjlwlRR50yEHLVy/TWe9mYCcIsY+q7gJ2ueweK4uiapxtFfHY0J6+qmzb6jk7
-	 lrBGEXRklJnEySXZeOu45SLFP2YjckiSZGM9Ewfcmj/0vrPm52ACvm+NBeiftvXzQryJx
-	 yn5UOtKuCJoBFz8VTq2hFeNqeplFQFn+wWemYJkyl0x7ReYQDBwPN/t4A4PT9S3ULMFxi
-	 jgEhlewf16PAfccJKcCiXA/kF4ZtbI6QrKxXvRw8oUY1QXMT0x7hz6b/f/uNZ+4lnjA==
+	bh=gatoPdBhU+pJJpPK6LwKiuNJSpv2CZhbpR015Fnsvl4=;
+	b=KleGM+9/tV7WaZKZBpI8kVgFOb1RFNTtIs0M+8CZb413SeKjKD41fAsebsVsyJHMh06X
+	 Ur4Cv+En3TVyAwa7DyH1O5LAybWmu4g7tocmulATbKgYlOs1AQ1mt9mwW3A0cS+oAgDl1
+	 ITYlP1gq+3L/xSeiVj3gtIHQgxlkl5v6oBWHHYF6ih+yCc7UAsX98wGyCU3zxzlSR4nl2
+	 LKpYwdNJ6PzEKN6+KcpyxI00yO2QHMHA/ff6rDuCH00MNjFyD8hUF+whu6Nm/C2UcKtlo
+	 ywMHbYMxh9z2p/5vASjbiAx5KOYGgU9l0Vm4URqIHAdjMPfi0I0rS2UfrNfvsiJZdTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oDD/i9op";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbLtd4K2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE36B606A31A;
-	Fri, 11 Dec 2026 04:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15CF606A31A;
+	Fri, 11 Dec 2026 04:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDD/i9op
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16BC1F0092B;
-	Fri, 11 Dec 2026 04:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbLtd4K2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317061F00A04;
+	Fri, 11 Dec 2026 04:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962260;
-	bh=q8dCBA5pkDMK0Le4kh9qTUVhV0AldqYRhjPDX48nruk=;
+	s=k20260515; t=1796962321;
+	bh=gatoPdBhU+pJJpPK6LwKiuNJSpv2CZhbpR015Fnsvl4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oDD/i9ophHtMwdPVIc8HmA93kyDznuYa81/eMnaBFpyr90OGdwNtwwMUEr1J/qYCb
-	 BuvA1MOAt5Df5x+f4BEXTgMEbLrn9umytKa74bEDA+fMuQju4TZAm+GCg5wnoeSa5i
-	 1/q4ZhwmEM31qcBLco4CU1trPGyLHuWnWUif2EnqgEufaZB8Pa+1JNTPjr4xT6J3Oj
-	 sKg3H+iQ2Yz0XqeUR4LrRmebtlpf6g7nLVqxe7gAIMr97iW5k6nWaypG4KwLmcBatc
-	 CbA9xV4ECLvdieTPecoNMpz+Dos3k7IuJjvLOW5BtL0d7Mqj2SOJ+KlzfB1xdclTyX
-	 xdeOAaGLgTEdA==
-Message-ID: <sashiko-outbox-262556@kernel.org>
+	b=cbLtd4K2D+q8eeLFAraYjD/YY2ZkQK5Zm3x9c8UDG0DXiYZuB1x8U3NdXug/dd8sx
+	 3nEb5u5fbIcDdtcUIUnwWH+a/VhYAT4mpnLUcIHLIQFxHfVh5EsxX4fvfr5fg84JUU
+	 bn6jC6K2K4OlUxMl4G0bdbixydl9fpXC7LHz9rXiMBOT0g9t7bxHKyFZfKv9H33mwx
+	 HC8//MNt6eB/gbCbyCa5CMdZsywZjY4AbP32EK6cuCWJb4ruU6aIHXIawZBmGBTdHO
+	 BAU3ksDM/wa0WrR4D8gb9T77X07AJTU3YT/40PhTn8uo8ghPWIPi7vxCIBIrDO7Baz
+	 ztd7C77hLW4uQ==
+Message-ID: <sashiko-outbox-262557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/6] clk: Allow handing out a clk_hw before
- registration is complete
+Subject: Re: [PATCH 06/10] ASoC: codecs: aw88461: use named delays and poll
+ timeouts
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev>
-References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
- <20261210-sf19a2890-sysm-v7-1-5a360dda8091@telaak.dev>
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211035836.2233433-7-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261211035836.2233433-7-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +61,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:10:59 +0000
+Date: Fri, 11 Dec 2026 04:12:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: clk_unregister() leaves hw->core dangling causing UAF in
-  create_clk
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: aw88461: fail probe with -ENODEV when optional dvdd
+  supply is absent
+- [Medium] ASoC: aw88461: skip power-down in aw88461_shutdown() without
+  reset GPIO
+- [Low] ASoC: aw88461: aw88461_start() reuses TXEN delay macro for AMPPD
+  settle
 --
 
-commit 1ef20b5584d8e072c05ce1f48bf02248cebcfcd6
-Author: Brian Masney <masneyb@kernel.org>
+commit 43ff2942d1f33854f803bee444c833aed5ab8d7b
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-clk: Allow handing out a clk_hw before registration is complete
+ASoC: codecs: aw88461: use named delays and poll timeouts
 
-This commit reads hw->core and takes a kref on clk_core under
-clk_prepare_lock() in clk_hw_create_clk(), returning -EPROBE_DEFER when
-hw->core is NULL, and adds READ_ONCE() to of_clk_hw_onecell_get().
+This commit replaces numeric delay, fade step, and poll timeout literals in
+the AW88461 driver with named constants and adjusts the PLL lock timeout
+and mute delay to match the vendor driver.
 
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4f63967250573..76fdfb82175e5 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
+> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+> index 6ee9568c8e5c7..153ed9ba6041a 100644
+> --- a/sound/soc/codecs/aw88461.c
+> +++ b/sound/soc/codecs/aw88461.c
 
 [ ... ]
 
-> @@ -4267,10 +4273,18 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, =
-const char *dev_id,
->  	if (IS_ERR_OR_NULL(hw))
->  		return ERR_CAST(hw);
-> =20
-> +	clk_prepare_lock();
->  	core =3D hw->core;
-> +	if (!core) {
-> +		clk_prepare_unlock();
-> +		return ERR_PTR(-EPROBE_DEFER);
-> +	}
-> +	kref_get(&core->ref);
-> +	clk_prepare_unlock();
+> @@ -279,7 +291,7 @@ static int aw88461_start(struct aw88461 *amp)
+>  	ret =3D regmap_update_bits(map, AW88461_SYSCTRL, AW88461_AMPPD, 0);
+>  	if (ret)
+>  		goto down;
+> -	usleep_range(1000, 1200);
+> +	usleep_range(AW88461_TXEN_DELAY_US, AW88461_TXEN_DELAY_US + 200);
+
+[Severity: Low]
+Should this wait use its own constant (such as AW88461_AMPPD_DELAY_US)
+instead of AW88461_TXEN_DELAY_US?  This delay is for AW88461_AMPPD to
+settle, whereas AW88461_TXEN is not written until later in aw88461_start()
+after the ready poll, so reusing AW88461_TXEN_DELAY_US couples two
+unrelated delays under a misleading name.
+
+[ ... ]
+
+> @@ -647,9 +659,9 @@ static int aw88461_probe(struct i2c_client *client)
+>  	ret =3D devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
+>  	if (ret)
+>  		return ret;
+> -	usleep_range(1000, 1200);
+> +	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
+>  	gpiod_set_value_cansleep(amp->reset, 0);
+> -	usleep_range(2000, 2500);
+> +	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
+
+[Severity: High]
+Does aw88461_probe() fail with -ENODEV on boards that omit the optional
+dvdd-supply property?  Just above this hunk, commit "ASoC: codecs: aw88461:
+support boards without RSTN and a default image" added:
+
+sound/soc/codecs/aw88461.c:aw88461_probe() {
+    ...
+	ret =3D devm_regulator_get_enable_optional(&client->dev, "dvdd");
+	if (ret)
+		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply=
+\n");
+    ...
+}
+
+devm_regulator_get_enable_optional() uses OPTIONAL_GET, which returns
+-ENODEV when no supply is defined rather than falling back to a dummy
+regulator, so treating any non-zero return as fatal breaks probe on valid
+devicetrees without dvdd-supply.  Checking for ret && ret !=3D -ENODEV (or
+using devm_regulator_get_enable()) would avoid failing probe when the
+supply is absent.
 
 [Severity: Medium]
-Can this hit a use-after-free on clk_core when a clock is unregistered?
+Does aw88461_shutdown() leave the amplifier powered on and unmuted on
+boards without a reset GPIO?  With amp->reset now optional from commit
+"ASoC: codecs: aw88461: support boards without RSTN and a default image",
+aw88461_reset() calls gpiod_set_value_cansleep(NULL, 1), which is a no-op:
 
-clk_hw_create_clk() assumes hw->core under clk_prepare_lock() is either
-NULL or a live clk_core, and unconditionally calls kref_get(&core->ref).
-However, clk_unregister() sets clk->core->ops =3D &clk_nodrv_ops and drops
-clk_prepare_lock() without clearing clk->core->hw->core, then releases the
-last reference via kref_put(&clk->core->ref, __clk_release) and frees
-clk_core:
+sound/soc/codecs/aw88461.c:aw88461_shutdown() {
+	struct aw88461 *amp =3D i2c_get_clientdata(client);
 
-CPU0                                CPU1
-of_clk_get_hw_from_clkspec()
-  returns hw
-                                    clk_unregister()
-                                      clk_prepare_lock()
-                                      clk->core->ops =3D &clk_nodrv_ops
-                                      clk_prepare_unlock()
-                                      kref_put(&core->ref, __clk_release)
-                                        kfree(core)
-clk_hw_create_clk(hw, ...)
-  clk_prepare_lock()
-  core =3D hw->core
-  kref_get(&core->ref)  <-- use-after-free
+	aw88461_cancel_work(amp);
+	guard(mutex)(&amp->lock);
+	aw88461_reset(amp);
+}
 
-The same dangling hw->core is left behind when a split early/late provider
-fails probe midway and devm rolls back earlier clocks via
-clk_hw_unregister(), exposing the freed clk_core to concurrent lookups on
-probe retry before __clk_core_init() overwrites hw->core.  Clearing
-clk->core->hw->core =3D NULL under clk_prepare_lock() in clk_unregister()
-would prevent clk_hw_create_clk() from using a freed clk_core.
+Because aw88461_cancel_work() only clears amp->enabled and cancels
+start_work, shutting down or rebooting while playback is active (or
+unwinding via the devm aw88461_reset() action) leaves the amplifier active
+until power rails drop.  Falling back to aw88461_stop() or aw88461_down()
+when !amp->reset would silence and power down the part over I2C.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-sf19a2890-=
-sysm-v7-0-5a360dda8091@telaak.dev?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035836.2233=
+433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D6
