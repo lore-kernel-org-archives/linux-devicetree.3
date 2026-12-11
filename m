@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796953884;
-	b=Z56L6I/xOMldQNs5Fnq+M5WfhoegrFCaCkkyGTO7IMS/yF2xkjXQwhDyfCTm7a4OWqP+
-	 gfdcq4Onb0tGhM2jv6lUrtCT92+HtOl/QkjAUzWDHbQlVs5/W/UhxFM9OzSEls7wJA9bh
-	 3qCeQhcetzg6QqnxGDRF+fU0g8XJCOOmlflLHzzqteVeJh8PI8pSoKlPyIC85SnztXDA7
-	 H0xDLJpOmeX5Zr1kkEnlwC/+mvUObKm5jLIB6GyXDkxRZGvAJcSRBMXDrrBjy+EA5ZO6u
-	 KWGfj3wBfgaXnYsUS6u8I/k7OMDN4VKRVJywRc6yryOEqCwOvSgN02zapUvdRr0OzTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953884;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
-	b=yAbisB/xmt92Or0IZwBsWrYYPQw+AUUvnaAh6EYy9ULQiElDBpGkjPraAaBpw3AlcpeR
-	 Pso3nZH5LAhG8/H8tbKgQCchMmebUKTG1IM7TzYb13LK1QG8LpQUe5+VGUxlp/ncGOduI
-	 ouNdkKeUyZQwM6zM+uP8U24ON1ow9QUCzfzaWrPkWZgPGFsszUJe0fg/qP0pf1hzCkvIc
-	 Ly50cq8U3byLE40INDzLTAK21twK18LZRdWGnZf8ColrRm9jDXxGfUtdFOfV6jOUJL3Ej
-	 VHnAAwtlXwTtY4kcEPSmwEbpRaHpkhILQuuJXlrJ5UJGzyzTOpyqKOUkpqHYsW7VcqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0wBMBDG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796953965;
+	b=rv7jyo9kTXgFpfMZO6cwvtWl8ev8wjVNWaLaJYP+9hoC8CGe4y1k552FZlZiokaNjqlD
+	 LBfjXZpgikgGzCVRdpCorCycy3UEvUJ3r0SVGJ24PP4z+eYHhVvLq1t8lvP2EGTS8PKs3
+	 LlLghU6fJcjZptPUWZMN0yi2OrhUrrORsY9Qk5bRepV8MNJrF16rAfCJ+U9qcJdVS7a1e
+	 Jik2g9j6lK5/mj3j/BoIZMxo4xYqlG23TOgab0mnWo/TpNaasqoguMqUNxQiUKwiJ25ZY
+	 mfZSFuyzFHtK34P8LGnMZ0J079DmhQxNmD5hsjB1hGP7DGj+kdmAV0vDILgzzm6/KoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953965;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=T/QaRFyJG87Y80CjB4mtYNy0GeN43kxC0PVlJgFZDUA=;
+	b=DtZJLE78cWUwlCSd7K5OjwDvj4nzdBY5uqXDvBdgLn0Oy9SccblUnkpvhvo8UavHNoJZ
+	 1a1f9iuQlm4RgZl2bPRhsM2Ud2MKt3JRFDgb1rFh+Jr4jVc1CRQTkgr31y+QjMmfNtHlR
+	 ikpRwCgRbcEwnNprPg9QtvDuzB3B8TkeAYRXUZOokkp536atH5ptPUSp6QjKMHIWXhQdl
+	 SjTI8yk/LcQifnkYgJqcN9GZKG5+sIgggF9eW40/E6/JprsOf+ji57NlNBTz2RilJ2Deg
+	 ebgj5xV85Qsk/ctNmrkuuVPL74Iyv7P4lc4ed0IMoDmWd0zr8bxcxBGzZ1UlrSEV8dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/zfj939";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8398660A261B;
-	Fri, 11 Dec 2026 01:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFA0606A31A;
+	Fri, 11 Dec 2026 01:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0wBMBDG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796953884;
-	b=ymLdpcjBhD/M9jcVNF54VuBk3iavBEi5V5pFTKAyrTpMJWiQeixrwpXGCdsyyYddyG1I
-	 4TD9TiBnfJ7D82BTrhxZ/gHwxkWE4L8rAnMzemhkmH/RCJ1KjqhsWZCh6NkkiQCpa36j9
-	 1BSvDhanbuX8F2gP58gufpNoup+owaDijUbbChbmLcqgxAJE7mqvD/njqvtw0RVnGQhTH
-	 PjwUgp0e34vNjg9q722b1q09gjsYKzAKlz65DJzxoFT93iOw7kCtUsInkMZpUXZNG0U0L
-	 AgSC0TRs0n3HBS2IY4TkhWVPtjLOOjQj6vJkOtfcvUsIiWfSBgZrSqkk3LMYon4uceg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796953884;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
-	b=f3dGh/exCTnjR11MpQo19gmfO8hs2P5M64zwTIxJJf/sIW4ak8R1rYadjltjfpnrVM68
-	 2Si6tk/hEn/sQ3MiIUvRwdyubSe6El0l2k8PI1tjcG/Rxpqzrk5ekLYvvxVvkyXu/ogAG
-	 lVIctLCdCopVYspjd1T1Oat7bg4sHHQDSXgHCZcFbXHdOfTihyGJJ6kM4W2TfSzugs8ig
-	 Qc2ojHp16AByZfWjQSVHbk02l3JmfsgBf24CtHFer50eRDCOizBj3J/i9Jhc7CwF45fbY
-	 +SFbVa0uRkcWgjOvzamgx6lt3iU3L1hafNkndA/vZyt7zw5UlwSteHEmp2ksh6GoY7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B0E401F00A06;
-	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/zfj939
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4451F0092B;
+	Fri, 11 Dec 2026 01:52:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796953884;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P0wBMBDGjX+gJEX7wbOFnFJ5K2vHkWeMV6mEYSC/nNF+zkIZrJKxciz/5e0x+QDvE
-	 4ZklmdDc7Hie3wEx2E4OUlZGVbR+8xv9YMxwYFdMJvD7QAqUSkyX21FKryzyJpXyXh
-	 GyJ7e11MkgZ/MI75AOWyAlPfgXL1gwV5IOl3mfC9JU7leJp8LEKase8yExhqKjfkT4
-	 D7mfvSdVf0mHEPYQR0dovLcUlqz8X/7TPnrecEK3Nnu57feUi9+2EolNH4avePwS5z
-	 kIClAc4C2vAG1iz6sHJZeTo2res0iwq8hosaQU6XN4Gu3kpnPFcoItMhKgnEfUxd4P
-	 pQeu/IM/bVauw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0B2C5242D;
-	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
-From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Fri, 11 Dec 2026 02:51:16 +0100
-Subject: [PATCH RFC 5/7] bus: mhi: host: pci_generic: keep the flashless
- SDX55M out of runtime M3
+	s=k20260515; t=1796953965;
+	bh=T/QaRFyJG87Y80CjB4mtYNy0GeN43kxC0PVlJgFZDUA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L/zfj9399PWpJlaMCE+dBFx6yHLp9CcWyAuUur99iGpcUF+0MiZ0cDZSYnOReVC6u
+	 wJjvnnT2lYCi/i5fB4RjOtF7zQceTo88zEdO6nhNBeD/bnadsUBNCeySnm82Dg1xUP
+	 bVs7POFPvI0V2Z5EIVBPBZesXIJ9XMPYkR0DG9U9pKBoSmHNK62WjQrIL6noZ2sRZT
+	 DYoaX+CUTOSJHfUN0ZKyos9m/M95q9LHcOqPdGBCnBtZ41iGaukobfq0jY++oW79M3
+	 hSarFp9lk1j0cNHIqbbnbEkA+zqsVIOy+gmWQkkKBABffp+06Q9Lc2Cp0J3tSwHeaW
+	 C8H4IHRQRaqYg==
+Date: Thu, 10 Dec 2026 19:52:43 -0600
+From: Rob Herring <robh@kernel.org>
+To: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
+ hardware-binning trip properties
+Message-ID: <20261211015243.GA122198-robh@kernel.org>
+References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
+ <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,137 +72,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-work-sdx55m-rfc-b4-v1-5-760486466777@dawidwrobel.com>
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
-In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Abel Vesa <abelvesa@kernel.org>, 
- =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Kishore Batta <kishore.batta@oss.qualcomm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Chris Lew <christopher.lew@oss.qualcomm.com>, 
- Daniel J Blueman <daniel@quora.org>, 
- Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3284; i=me@dawidwrobel.com;
- h=from:subject:message-id;
- bh=cNaIMalrZn2tdFf3HQ4eTXwRT14XuR7NS05sO4kK0Kw=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4tZfaydLvxRmDnpjc+abd8azhrLxSYdnvRuY9Ou3
- kLbusy5HaUsDGJcDLJiiix6aUF7rIJffn/34nc4zBxWJpAhDFycAjCRshxGhobAPz0av+NenutQ
- sFSTmOj9a+Orw/fd7ZczXjFPEn/zvo6R4WeZzXFDa0nB9cV7v9+1uM1fe+0ls4bAhszHpQ3qFzb
- NYwMA
-X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
- fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
-X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
- auth_id=901
-X-Original-From: =?utf-8?q?Dawid_Wr=C3=B3bel?= <me@dawidwrobel.com>
-Reply-To: me@dawidwrobel.com
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
 
-From: Dawid Wróbel <me@dawidwrobel.com>
+On Wed, Dec 09, 2026 at 02:57:30PM +0530, Gaurav Kohli wrote:
+> From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+> 
+> Differences in SoC packaging can be used to provide multiple SoC SKUs at
+> different thermal and performance characteristics. The underlying SoC
+> remains the same except for how much heat the packaging can dissipate,
+> thereby influencing the critical trip point at which an SoC SKU needs to
+> be throttled. This SKU-specific data is typically burned into fuses
+> during manufacturing and can be read back at runtime.
+> 
+> Add two optional trip-point properties to describe this:
+> 
+>   - 'temperature-bin-millicelsius': per-bin trip temperatures, used
+>     instead of 'temperature' when the trip depends on the hardware
+>     revision encoded in fuses.
+> 
+>   - 'thermal-hw-bin': one or more bitmask groups describing the hardware
+>     revisions for which a trip point is valid, modeled on the
+>     'opp-supported-hw' property of the OPP framework.
+> 
+> Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/thermal/thermal-zones.yaml | 62 +++++++++++++++++++++-
+>  1 file changed, 61 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> index 72e419124f98..f98e40a19c56 100644
+> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
+> @@ -152,6 +152,60 @@ patternProperties:
+>                  situation where the trip gets constantly triggered soon after
+>                  cooling action is removed.
+>  
+> +            temperature-bin-millicelsius:
+> +              minItems: 2
+> +              maxItems: 32
+> +              items:
+> +                minimum: -273000
+> +                maximum: 200000
+> +              description: |
+> +                An array of integers expressing trip temperatures in
+> +                millicelsius, one entry per hardware bin sub-group defined
+> +                in the thermal-hw-bin property.  Each value is the trip
+> +                temperature for the corresponding hardware bin.
+> +
+> +                Use this property instead of 'temperature' when the trip
+> +                temperature depends on the SoC hardware revision as encoded
+> +                in fuse values.  The platform driver reads the fuse and
+> +                registers the hardware-version bitfields with the thermal
+> +                zone; the framework then selects the matching entry.
+> +
+> +                Exactly one of 'temperature' or
+> +                'temperature-bin-millicelsius' must be present in each trip
+> +                node.
+> +
+> +            thermal-hw-bin:
+> +              $ref: /schemas/types.yaml#/definitions/uint32-matrix
+> +              minItems: 1
+> +              maxItems: 32
+> +              description: |
+> +                Optional bitmask(s) describing the hardware revisions for
+> +                which this trip point is valid.
+> +
+> +                Uses the same format and semantics as the opp-supported-hw
+> +                property in the OPP framework.  The platform thermal driver
+> +                provides N 32-bit values describing the hardware it is
+> +                running on, in a platform-specific format.
+> +                Each trip node may provide one or more groups of N 32-bit
+> +                mask values.
+> +
+> +                The total number of 32-bit cells must be a multiple of N.
+> +                Each contiguous group of N cells forms a sub-group.  A
+> +                sub-group matches if, for all i in [0 .. N-1], the bitwise
+> +                AND of the i-th mask and the i-th platform hardware value
+> +                is non-zero.  The trip point is enabled if any sub-group
+> +                matches.  If multiple sub-groups match, the first matching
+> +                sub-group selects the corresponding temperature-bin-millicelsius entry.
+> +
+> +                When used together with 'temperature-bin-millicelsius', the number of
+> +                sub-groups must equal the number of entries in
+> +                'temperature-bin-millicelsius'.
+> +
+> +                If absent, the trip point is valid for all hardware.
+> +              items:
+> +                minItems: 1
+> +                maxItems: 4
+> +
+>              type:
+>                $ref: /schemas/types.yaml#/definitions/string
+>                enum:
+> @@ -179,8 +233,14 @@ patternProperties:
+>                  The active trip type can be used to control other HW to
+>                  help in cooling e.g. fans can be sped up or slowed down
+>  
+> +          oneOf:
+> +            - required:
+> +                - temperature
+> +            - required:
+> +                - temperature-bin-millicelsius
 
-In D3hot the flashless SDX55M does not signal a WAKE# edge; it asserts
-WAKE# only from D3cold. No DT host controller supports runtime D3cold
-yet, so runtime suspend can only put the modem in M3 and D3hot with the
-link up, and when an EFS sync happens during runtime M3, it is not
-delivered, and the modem dies with ERRFATAL.
+Sashiko is right. You should allow for both and your .dts changes should 
+keep temperature so old kernels keep working.
 
-Add a no_runtime_pm flag that turns runtime PM off for a profile while
-keeping M3 for system suspend, and set it for the flashless SDX55M
-profile only, not affecting other SDX55M.
-
-Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
----
- drivers/bus/mhi/host/pci_generic.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index 3ca79bc1f399..5931ca50d9df 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -47,6 +47,7 @@
-  * @sideband_wake: Devices using dedicated sideband GPIO for wakeup instead
-  *		   of inband wake support (such as sdx24)
-  * @no_m3: M3 not supported
-+ * @no_runtime_pm: never runtime suspend, but keep M3 for system suspend
-  * @reset_on_remove: Set true for devices that require SoC during driver removal
-  * @sahara_fw: Sahara firmware mapping
-  */
-@@ -64,6 +65,7 @@ struct mhi_pci_dev_info {
- 	unsigned int mru_default;
- 	bool sideband_wake;
- 	bool no_m3;
-+	bool no_runtime_pm;
- 	bool reset_on_remove;
- };
- 
-@@ -575,6 +577,7 @@ static const struct mhi_pci_dev_info mhi_qcom_sdx55m_info = {
- 	.dma_data_width = 32,
- 	.mru_default = 32768,
- 	.sideband_wake = false,
-+	.no_runtime_pm = true,
- };
- 
- static const struct mhi_pci_dev_info mhi_qcom_sdx35_info = {
-@@ -1275,6 +1278,7 @@ struct mhi_pci_device {
- 	struct timer_list health_check_timer;
- 	unsigned long status;
- 	bool no_m3;
-+	bool no_runtime_pm;
- 	bool reset_on_remove;
- };
- 
-@@ -1605,6 +1609,7 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	mhi_cntrl->sahara_fw = info->sahara_fw;
- 
- 	mhi_pdev->no_m3 = info->no_m3;
-+	mhi_pdev->no_runtime_pm = info->no_runtime_pm;
- 
- 	if (!pdev->is_virtfn)
- 		mhi_pdev->reset_on_remove = info->reset_on_remove;
-@@ -1658,8 +1663,12 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (!pdev->is_virtfn)
- 		mod_timer(&mhi_pdev->health_check_timer, jiffies + HEALTH_CHECK_PERIOD);
- 
--	/* Allow runtime suspend only if both PME from D3Hot and M3 are supported */
--	if (pci_pme_capable(pdev, PCI_D3hot) && !(info->no_m3)) {
-+	/*
-+	 * Allow runtime suspend only if both PME from D3Hot and M3 are supported,
-+	 * and the profile does not opt out of it
-+	 */
-+	if (pci_pme_capable(pdev, PCI_D3hot) && !info->no_m3 &&
-+	    !info->no_runtime_pm) {
- 		pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
- 		pm_runtime_use_autosuspend(&pdev->dev);
- 		pm_runtime_mark_last_busy(&pdev->dev);
-@@ -1694,7 +1703,8 @@ static void mhi_pci_remove(struct pci_dev *pdev)
- 	}
- 
- 	/* balancing probe put_noidle */
--	if (pci_pme_capable(pdev, PCI_D3hot) && !mhi_pdev->no_m3)
-+	if (pci_pme_capable(pdev, PCI_D3hot) && !mhi_pdev->no_m3 &&
-+	    !mhi_pdev->no_runtime_pm)
- 		pm_runtime_get_noresume(&pdev->dev);
- 
- 	if (mhi_pdev->reset_on_remove)
-
--- 
-2.56.1
-
-
+Rob
