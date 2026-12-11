@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973209;
-	b=V9UOON1ChJh/dHFLQEdKOLBWJOisMQ/oMXNVuRkwPiHF92AsvF2vQiKu2O22Jrh+n5nu
-	 jhaffkSS5Z0Rw5z/JqqWCswuRNAa4vSNgaYuR/QMR24LUtO/2WOcVI6JDUgELUCtccRDR
-	 YG4azlEBhi/6eV+Qzl3U0wPM252FvJ+XiYXnX+VzNvE+HrxSdqkCnL5D9sytq73v+JhsD
-	 UXQMeMXKO9F9h0sb5HK3lXH+YbPNUK0/+ikYa5QedBViWyHtLSI7/8kxGeH3qlBWRqFnK
-	 IyKqOzBvSl9fRwUAoNM7Mg1e0wddXYgcxMKZkXtcHZnPrXfcSbXKXzl4PgNzjEVk5Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973209;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-	b=1ecmYRBgFVSBo2495y15/jlCRnVnCC95eUHfKyKHYDmsOSQYY/pBsYtemLrLDZwM+K7S
-	 W+/Jbuvmpv2T3iZP9RetejgBshwNjrOUWNI9f8u11zABXIAT3rZwsCaHT3PgJ7LBi26fr
-	 0Cjq3Gt8Bpn5AEwVHlBrQyslIlem3bFK4+IjrheFOv0hBaebxZYo4v03hFC7iKO1pjfDJ
-	 mRdCNFUQQhWG32wKvPjxJ7zpV4Rw+dgxieP0Kr1LF+DuUDu+oYKt5kCombsy88hLTvGob
-	 2jOXnWPCiQ0CsjIr9Dq4PuGnARfV7hVeIePSL/oklkHGUdsHr+zJ6TAmhysXfVadjVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796973311;
+	b=EyHWbRtOMv0q7sPH+VLMOi1udsaJGRuCbnObI4YXWI8KZJi84iRmbaj/5XUBSx43xt30
+	 RWLvuLUukfOUwcPLCYyQUwOqDim3q1oM2OgrrKXUQ5whcGpyc0YdA2L48gqEKdgqK3+3B
+	 qW60qP+CnHHK9Zkv8KT4Jl2z6UhBGDxHmfFt/8mAwDOWDHoQ2Vcu4RU3cfFyUW1XNyZks
+	 56FQEM5ADP22/JKzmJ8EenGqzByre7t+toAtaJy130deHOUfPbGS039sGxc95cKz4XpUB
+	 X9Pp1vgotSuFytP9D/q1g9WBXDgGyAV3kD0UcGOgpKJm4fqvBBJBHcqVQ7WgHG+iWRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973311;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XNm+Gqv1dw63PuhbJKhra9Ta/EdbPQI9SkwgnSq7IXo=;
+	b=Hzq0Y6wJ/eta4g6GtAUopXaw0uVf70PKHkO9Yf28CL9+tBWu1/0pi41aJkPsOQmDm6SO
+	 Ht6nRduD0EObeV6ue+737DONE/SZ5fM9NA/Ws/SSK4zmzRhkqud4Un9M0yt0oUDLNYPlJ
+	 K3iIquw9RMcyLaOcNcs5q8wQlcPWUlVmdcIB5u4OR2p3FCHbPfoxwRmxCoU8oiTpvv5GI
+	 5ZMbRz0TmNloo4cnnC2d0ASuhpCMi3iyG3mnncjhYlGGZol6ciQjx3nVtwisCS/pqlkCS
+	 WlnguF3pvZbS49c3Qw13dcj10nTQUSTRWiOHkfu9PacPGjSastS9OLdRGgJMWd6E/7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VHhMsGHk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.0
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010000.outbound.protection.outlook.com [52.101.84.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CBF606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CBF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB020606A32D;
+	Fri, 11 Dec 2026 07:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB020606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uMLF368715
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=; b=GQF9Xh9FvfcYTQc6
-	WWbXB2AKpX3IhlAGZSY62PLJoEgWKQO9/fdg+XKr1zvP5hdbazkhffEyPzEzbEpM
-	Ue/tjpypUr8t0R+QSwOhvJAUMZEh1TcuTlYn9ztO7NwOka0VwW7n1qmT1hcy8md4
-	n5BRv09G8zXoxUMyM1flS4YrD8S/IdIMEcbW5JxvaS+O2oKGmBMVPOoFClNj6TGD
-	7zHbnxvF1CcmPR73SSpGI2HqA41b9mPCCI5JoIjdisNixxqWN9Itv3wNz7pJ/PDL
-	eg1VEehfiTEBh5k/V94daQoSuUdFyCAzosqddDY01VIdAKUt6Ebmoc75rJNQRKh9
-	mT+aLg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9ay7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:27 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so550424a91.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 23:13:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796973206; x=1797578006; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-        b=JXrRRZ2EyezFwzfVZ6FvLRo4F2WLOfkjw7UvML93DARZfxPUu7L68VGvriPiagIGAS
-         zdMpkAKWcIGFxph/drwSoTPitPQBx+A4GToGKd5dLXM+E2tl2cl+F3tmrqzN6KNQV/ZP
-         r6acvK0M8KKhBM/cXkip5pEQctJgJzktfb8EDv3jjXSjUbUrdnMUih9fO09VOpH5l9Uu
-         /2GKbxO6v4f4PYuzq2vkBtZmGvKnOSXEr4N7M3+L6p4F/xbYtRQfFBiKDHFNnaYwF/EB
-         lTu+NzlUST9zL4Coj//PhtG0jA7Y+yFgC6ytGhMn66iUBfwPweN+H+CsqOB5lvuP/HKu
-         EvRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973206; x=1797578006;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
-        b=NbN8FveZxKhmVwTJ1EbnDN9JCVliKv4TMdmsJb8uH6qI5el2PoZtlgQkbsAMuBVRM2
-         6JNNvSWv23O2V13LITObojeZcig8ZD4yuZht3LA418EBJYmsstiCiz4JRrwy/iGSPwSn
-         +HxwHCo+QTq4TDS0l1wYifDwqpfK6rgaZgRZHrXyRRl+B764vg9VLK3GPrN0Pn95t/Fr
-         3DSEu8N70ZIMH5gFT+/5jpkm6l+CRXI1ZBeQj3LsVgwffpKD/EYV1GDpUO5+ZcS73FyM
-         RsBbsGqqlKBl9/5Pgw3ygQSrX9N83f4aYC6G9mj4qDLuFKSLuVv0A+OG+ii6oguDV/nB
-         lcMw==
-X-Forwarded-Encrypted: i=1; AL+hErEZPmautl4LoiHel579h7cbO0coPhNU1PoCH/vx8Vo7gL9DdtlFf+g5IScfYmkIC2UpRcDWbGzxqSQ6@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1VknlsN3EKoupP+rsS0tTZoUA7ZpIB74TlB2qRWU5eUxYyhFO
-	XoOpiRubxD4u6Xv0L2w5VutVCr+SE5Pd5UkN/G/PJwsYm2BRhGbWpqnQAaS8RPWHZsqH4ehYMlO
-	9GnJ3G0Co4pyv7nCQNq68v7JwcWJM3OJuMPdmGdX7Najs3fTBBZh2F7tCuRA+rhOV8L99rc0W
-X-Gm-Gg: AZFdTZfRX3lqg3Yajulf7QMboJhSEh0r1w6T6dJTHapBnDDTzoT1VvMoOHl2jM9XnaE
-	r8Nudy/ceKf+Q9GYiUqag1rHCS6h5JB53PwFrhuKrUK9UzJ92vb2qeP0nz/QHyZvaGfHFoKQ2uW
-	ESxHgCHbH4oxiAKjJgJbwes5NmAsdDJjcx79g8oZrm90Ram52gdUE0GcBmOQP0XRlkELnpbxzQ7
-	zhGcGdzXNW5SEmiH0q1CqZsYEzieI5nh38EIfD9gqJI4XhFEmQYLrO/Zn1sf/lcqHNOaEqp+04u
-	1aZms90vuXjoweL1JrHDgK8oIi/dwb6GhWNIMYx4PlW4O+lpdt18Tx8GDrUJetUV6Y7eDZDaUaC
-	6JIEByLQtC/1Fib4J+vBIlBBHqpQNSsBxpAPpNrVJVkrmxEHemZP/hmN0jy+JJxSYucPaRg8dMo
-	HEMPTSh5YDwxUqilGa2G7QQIqLa6coePgDAGFtbGQSb4pfTGIid61X2V95bBZzOA==
-X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1456996a91.24.1796973206209;
-        Thu, 10 Dec 2026 23:13:26 -0800 (PST)
-X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1456967a91.24.1796973205656;
-        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
-Received: from [10.149.107.227] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm1099033a91.2.2026.12.10.23.13.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
-Message-ID: <b5feaa62-4679-46ce-912a-c09bfba02d06@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 12:43:19 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VHhMsGHk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VUmKfAjA0b37jvR5+85W/rOtHvlWYyAM/9g1MVmF4Jua4+QmBkNlO4tyU8UuZ1ajmq/ODz7TopeUbwU6KlylUFZO3YOZ2DMI/GqU3B3O8p4V+Px9gsUpPY1oLNKidaQuP2pnz8Q+nZxjllFwIeQU+WfGk5DEt5tbli41WribeWXVg1kIJI1bYNwYmBl+6IlBgwgh4rHxngU9obIvzDcEHnWBrX9iGcgTKCAHbLcATH1m1sqIgBtjf5yv3c+YKP0GnYVNc31g6RnDA9+nkAy6Xu2XHeNaT9mSAC+j/ZByPq5EgZwLa47dZ9iIgeb47f+ZYmeGpyPxWPjEvV9UHEBkUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XNm+Gqv1dw63PuhbJKhra9Ta/EdbPQI9SkwgnSq7IXo=;
+ b=X8VsU2LxuRoNy2glcyWXZl7wqZN92DDNGsIikDgPegABEUwignFF62LP7H387OFR//6YI3t6DkyfgTUPj0MEeI5GjSJ366QVZguwqRv7l82S1YUV3lF75jv56e1U57Jy5LOWgXEJPuQffgWAwcqLp2TuJ+snZfEsyaJb237/QOmvwyCq3xnYzd+9l0KQJ+EdVaAaEddGrjiHmK7cEzcCbhLoeg8sjf3jtYfqxPkFouiI2WTaIO3iAy96G01laa71/bA4q21yIszGM7Sm+UlSJwHbSXPAgoRYor8ExsVStCyJ80rJy5EsM7VZF9+SYvWPk6HIKUqY73Nhi7zKDTFhEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XNm+Gqv1dw63PuhbJKhra9Ta/EdbPQI9SkwgnSq7IXo=;
+ b=VHhMsGHksdbHfIwk5Aq2TaayPpddfqX6wkiyQvcsKyybmxPY/kAI/dmwx1qu7r/KPzL4iRV2zlowUQbBCLh7fGObGGciQRmFPzBP5YSIL4eE6jkDJ9muwAwq9NBRIoV700mc+4zK7c90Ra8JBzPP6y0j6/xXzoFFxLbnIXontVEJeXyj/VGd2nigwFiMuYdoYLUDq3mTzU1PJSEBxxWuHEvKNxtL1BDZ9Yf9LDKram914sN4vyspNACbh1PB26tQAzjJt8sSGRlIKHU7VWjD/2IWW5RGzlChKFPFQYECoVyfKG0uS+K1ru0fcSJgskzMZBPcRLLXLkY/3ubQ31m9YA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
+ (2603:10a6:150:368::10) by PAWPR04MB9742.eurprd04.prod.outlook.com with HTTP
+ via P2P; Fri, 11 Dec 2026 07:15:06 +0000
+Received: from GV2PR04MB12558.eurprd04.prod.outlook.com
+ ([fe80::cd9f:102:ea58:4c49]) by GV2PR04MB12558.eurprd04.prod.outlook.com
+ ([fe80::cd9f:102:ea58:4c49%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 07:15:06 +0000
+Message-ID: <5cce0ae8-e6a5-4f28-8ff7-2f11ec73135c@oss.nxp.com>
+Date: Fri, 11 Dec 2026 09:15:04 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 05/14] ufs: core: Add common Hibern8 TX FSM polling
+ helper
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
+References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
+ <20261204-b4-ufs-s32n7-v12-5-4cf32fc871a0@oss.nxp.com>
+ <sashiko-outbox-249427@kernel.org>
+Content-Language: en-US
+From: Larisa Ileana Grigore <larisa.grigore@oss.nxp.com>
+In-Reply-To: <sashiko-outbox-249427@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: AS4P250CA0017.EURP250.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5e3::6) To GV2PR04MB12558.eurprd04.prod.outlook.com
+ (2603:10a6:150:368::10)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,256 +102,159 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] remoteproc: qcom: pas: Add coredump support for
- secondary processors
-To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
- <20261126-oob-support-glymur-v4-3-ad4ec5dd4b0a@oss.qualcomm.com>
- <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
-Content-Language: en-US
-From: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
-In-Reply-To: <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfXx4es9oy2U5Su
- GHINXJXAh4Ost0l7308CPLqCUaMwjbZLxscgFym98Z1OcdQgPZrd8tRTLTP/c2Hr2oUNAyrozNP
- Dh5ZuystA78YFq3kwLcLgOU4AtzNcjA=
-X-Proofpoint-GUID: qwBDSWwzF1ALr_OMy79K4rhudLAd1Odz
-X-Proofpoint-ORIG-GUID: qwBDSWwzF1ALr_OMy79K4rhudLAd1Odz
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1ba297 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=pyIlvafRIhIPxStTWMYA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfXye8dZ1NDbSyT
- IubsiFRC5G9OggF32fJzVGLCUZv6FsE61ikxGGZay0htGDwzAMJmjoALLZucrtJOS2wpj17DBVu
- dcIwl0TEi1CQEkaY7EWsazH0HHM5bTAu25JctXQOQvbk6Rq8bQUaEC1Jh/jSioBrBMLOgGZHFzD
- 9pgA1m1rl6Eb7HwYhFKQH3d+BJKdxLs8Vww3AaLqRU9yDBOzGWqnuOpoearRCpJC2wxLeJuYsv1
- DO4O7TbYi6Iw4kJCSlHuPCawuW5xMHnFJ6vgxAfRry4C0CjeeNYNQwLL2vLPyCaddic8j1b1ZDX
- NsbqEYis1q0CsK20nW3UtCDmLxascHgYN1Pcofinak3oP3AQp//vMH5sicWeOwDlxTlxXm4tL0X
- a83aJ4mbbr6e5v9fpFQPDcaqyUBz/Oosv6NFGOk6dngiEc/DLtOi5aJ0VKJExv1jWWmcV7KhgI0
- hHmsvcJ3mnyBPdwGe0A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110028
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GV2PR04MB12558:EE_|PAWPR04MB9742:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e5bf668e-672b-4614-8d94-42f7972473d1
+request-id: c9b8cd66-89e5-4a54-a2af-08df57567b96
+X-MS-Office365-Filtering-Correlation-Id: c9b8cd66-89e5-4a54-a2af-08df57567b96
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|1800799024|56012099006|11063799006|4143699003|18002099003|22082099003|261026121527099003|261028144727099003|10067099003|261026140227099003|261009223027099003|261022075727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	JsElm7uL3O132oTvOD43H0TOpoS6OGbOgmgpUkvADX6UHR2qn1TP91OtttbcB/9GHWw2b0aOEbhuTBJnSmGs+IoURK/bdPr7vexskVbIeKx+XKveLZuwduHAh1kDrDyhh7TSd5hg2MOi6wlMzcfiaqQVfZhLqhwCJJi9AAw2NxVlp9aWITHUflYGkuwLd/O2G1UlRmom3Yh5wYUBSLRtr12Wo7vjx00JdyO1/XNXPyZ/vzAhOIxdOT4AGdjnc3zpOWPzY/OcMb14f8t3pX++IzQregZnGIJd9JpQNYk1Glz5polRoKjWkzOMF9SnYWIp+bQ7gkrKEqiPwJS9YZqGuoXM1CFzsrmFA7PLDZYApNkUe+bXN0ys7ZZ8A809AzRFX27ZQl3M2R8KAcSItEpJgw3Xm/ksSAeh72PITlBo2Y434OyrSS0QqckZ4L0MHcYsQhQK8Oy+VjIu/TCy9gMBoS3NbJI5kPgvdwYH1/qkQy2kZzpkxV/wuZ01PA0szy7fl8tbDANmXzG15hVvtwfpe+AjLdKn9L/BF8Z/ARFgPTZATkIZye4FeYSVGwpyhQdm4fPC1Rbts0SkENvmXEHz/8zwpxi+fMqxBY09INcP8vHGHZDOQW9Bg6W3VkuTHiHM
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261026121527099003)(261028144727099003)(10067099003)(261026140227099003)(261009223027099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YXJHam5rbWpsREVyb3pWZmxjTzEzWlppZlB5ZDU1YjZnMld6ZUVzd0t2S2cz?=
+ =?utf-8?B?M0tiWEplU0lvUUFsUUZjVjlJbDdJdUlXRlFOZHByMWRoaDRDL2hEeEduZG5G?=
+ =?utf-8?B?Vi93UStVYXg4UVV2M0k4Z2p1VDN0dnpyMGNJMmErNzVUbENmc01IaDZwYTF0?=
+ =?utf-8?B?S1F0K0dyeFZqNFlYb2YzZnBaaXB0TTdYNlNWRGxqRUZETENvSk54ZmwxYXdq?=
+ =?utf-8?B?dzlzcGxidCt3b3pTU1RLV280TGZzKzBKalVwYTNLMVVXeGJhZ0I4MUF1Rldj?=
+ =?utf-8?B?bzRhNWV2RkM2QlN4eHZCWDVxNEFiaUQ1Y3FuaEhjUEhrQWlJZG13S3dPWjlE?=
+ =?utf-8?B?SXVNcWZzMVhrdzgzV24raG04dHhoU1hoNCt3SEc3RjlhcngxMVZWK054MnM3?=
+ =?utf-8?B?MENvNFVsaEY3cG5UbEdaN2pnSnR3YWJZSzVuVmM5bkl5VjlkS3lsakVVd3ZF?=
+ =?utf-8?B?V2VnakpBYlJPSFhpZmc3ZmRaUHVWSkRGQTdTeEp4d1hBR1Fhb1JTL2lBY3FP?=
+ =?utf-8?B?a0pCMWFnRTQzNnNpTEk0eStHM2d3OE1TaUJ1Y0tDVm1SNVBVWlFMbm1nMjM3?=
+ =?utf-8?B?T1FXYXdRU3dUMnhwRkZjTWR0bC9yRXFrREVBSFpnQTFlRUt0TUxqYjJYdGx0?=
+ =?utf-8?B?NFJqaS9ka3JnKzFOanZ4bzUyelQwTWNIUFhRcE9IMTFUdnJnaDlaclZtUEto?=
+ =?utf-8?B?dHluTDNENmtReHZLMnZUeXl6Sk5sL1FXQko3L0VDSlM5eXpvSjNsRkV3Q2hB?=
+ =?utf-8?B?SjBwbkRuTWtvd2ZRdVh0R25Dc2MveWRjOXd2NzhDdk5HdkVhY25ZMmoyYUpq?=
+ =?utf-8?B?LzNZOHBPcnc4V1JvbldCd2dJdHAwc0haMjMxa0FFdWFGdys5TCtvTnVOOENX?=
+ =?utf-8?B?TEVUZG81ZHBKZGFCZFN5VFNDS1kzUFpER0VGU1cvakJkcEtucW4wZXBHcVJE?=
+ =?utf-8?B?aHdENDFWK0JydW8wYWxuazd3T2xzZ0ZwWnRUbGlWNHRrb0tXYTFJb1dQcGtJ?=
+ =?utf-8?B?N1ZlekVLQXNjZGNZVXFBYUlGa3pLOGtrYkgreWh1dlY3dHNoUUtGNjhUZ2x6?=
+ =?utf-8?B?WDNhQ3FnclY0Mlc4alRjU3ZMMk8zc0pvaEtWZDVpY1RGaXZmR2ZrbmdTSmVX?=
+ =?utf-8?B?aGN0NUlPUmorSGZYaTRCN3lQZXVjVlNKQ00raWFFSGhMOGZ6cFQ5ZUovVzNM?=
+ =?utf-8?B?U3RKdml5YTBpOERwMytaelF3aFFDWjhKcnoyejhkRmdydkVlam94M2lOa1M0?=
+ =?utf-8?B?emdHZWpOM1hGYitNeWFwWjNldDVNQjlXRm9uUHV6Z29lSHFTVVQ5QzRKRHRs?=
+ =?utf-8?B?WHFUb2RoMEtYZHVKZ1VBaUp6RUpHdkFnY2hPYmNzN0hCTlAzTVpPYUQ1Q2Rz?=
+ =?utf-8?B?TmlteTZ3cEM2QU9BMzlXNUtrM09DRFZEOXNSY1VOWjRQRVZ6QVhCVytjSHQw?=
+ =?utf-8?B?NlJLRGhzWUFSWk91U1ZnYlcrektGMHA4YWhKWnZoZXhtamRmalFIc1BQWHN0?=
+ =?utf-8?B?bGlHZHFuZjUwaWd2anROaHcrTXZSMmx1akk0b1YxbHROVi9FbnVlTGgvTTlm?=
+ =?utf-8?B?REVOcndVbWx1NkRXa2RHbjFhVVdtVjRyTi9mSXc5cFQ2d2dLS20rN0swQzRi?=
+ =?utf-8?B?K1pJNndZdlBXYmFCeVB6T25iWncrK3lNdW5KYXkzNDdUcHdtM1VreVBVM3RO?=
+ =?utf-8?B?dWxNR0lvdEduNFBmZTVsM2M0VXJjZmQzbGp2UGdlamh2Q1FmTTJ0ZHJSUmR3?=
+ =?utf-8?B?WEZPdW0rZGYxRzlVYkp4WVNoOThiRi83Ry8ycG9FVGlDVGZnLzlSZXVEU1lP?=
+ =?utf-8?B?eDJMc1IrMnB6YU5DYU40LzNrR1FnRHd6V1dXMU5QYW1KQnh2ZGFyeUttQnpn?=
+ =?utf-8?B?YVJ2VWhPRTB5dDZ1SjRwUHJETnlNcGwrakIzNlVxUGNDMFVqaVZ2dndCUTln?=
+ =?utf-8?B?b0RnaGh1MXMvMlYxeC9SVmJqNzZkWHNXMlBVdVJKZ2JqdEQ5OTlKTnpuRjN5?=
+ =?utf-8?B?REtnUUtZL0FkN1pNV2ZoRjZDYVF2S3V6aG9zdWQyWGk4M1krbTBpbkdHcmtJ?=
+ =?utf-8?B?SVdDSUNSR2dEdFI2S1o0TGo5THFla2JReit4VS90TW1zdE9xbVlmSVgvNHEr?=
+ =?utf-8?B?RjBCYnVhcEIrMDdDSSsrQVhCajJQaWd6OUE2VW1GVWVSZ0M3NGlzZU5DdHlR?=
+ =?utf-8?B?ZjFEamVOQmdVaVk1bUdxUVhlcStsQTdnTjY2ekNBbkVQVXlUWnc5bjRieXJz?=
+ =?utf-8?B?aWl3OGRVeHJqUSt6TEs1Q1BydEI5ODBFaG1INms2ajdIZEVYT3hIeFlpV290?=
+ =?utf-8?B?eTBvd1pLWUU3WDJJVnJZVFJybFhJSEhxWU43OFNZOXpFeXN2ZVlGUT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9b8cd66-89e5-4a54-a2af-08df57567b96
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12558.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:15:06.4703
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gSUm+6R9vmkbto2yaz9I4EL2AmQ5SYeNOG7HwIZ9lTplF+MoeZ3gX/q2xGLLKaco0Vf6z4qH7FT2uJk7+QfUhw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9742
 
+On 12/4/2026 10:45 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] ufs: duplicated TX_FSM_STATE read loop in
+>    ufshcd_dme_check_tx_hibern8()
+> --
+> 
+> commit 35f7d43025bd68ab336cf438a36fd36afca394df
+> Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> 
+> ufs: core: Add common Hibern8 TX FSM polling helper
+> 
+> This commit factors out the Hibern8 TX_FSM_STATE polling logic into a common
+> ufshcd_dme_check_tx_hibern8() helper and switches the HiSilicon and Qualcomm
+> UFS drivers to use it.
+> 
 
+Will address in v13.
 
-On 12/10/2026 12:08 AM, Mukesh Ojha wrote:
-> On Thu, Nov 26, 2026 at 12:43:56PM +0530, Anvesh Jain P wrote:
->> Add coredump support for PAS remoteproc instances with a secondary
->> processor by registering dump segments for both PAS firmware images and
->> temporarily mapping their carveouts during collection. This is for debug
->> dump collection and does not provide operational device recovery.
->>
->> Signed-off-by: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
->> ---
->>  drivers/remoteproc/qcom_q6v5_pas.c | 81 +++++++++++++++++++++++++++++++++++---
->>  1 file changed, 75 insertions(+), 6 deletions(-)
->>
->> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
->> index 1e51371e445f..1e55b00357c8 100644
->> --- a/drivers/remoteproc/qcom_q6v5_pas.c
->> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
->> @@ -138,6 +138,7 @@ struct qcom_pas {
->>  	phys_addr_t region_assign_phys[MAX_ASSIGN_COUNT];
->>  
->>  	void __iomem *mem_region;
->> +	void __iomem *secondary_mem_region;
->>  
->>  	size_t mem_size;
->>  	size_t dtb_mem_size;
->> @@ -185,6 +186,11 @@ static void qcom_pas_segment_dump(struct rproc *rproc,
->>  	memcpy_fromio(dest, pas->mem_region + total_offset, size);
->>  }
->>  
->> +static bool qcom_pas_has_secondary(const struct qcom_pas *pas)
+>> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+>> index a6817e4bd1f83..9b893e4ada191 100644
+>> --- a/drivers/ufs/core/ufshcd.c
+>> +++ b/drivers/ufs/core/ufshcd.c
+>> @@ -4494,6 +4494,103 @@ int ufshcd_dme_get_attr(struct ufs_hba *hba, u32 attr_sel,
+> 
+> [ ... ]
+> 
+>> +static int ufshcd_tx_lanes_in_hibern8(struct ufs_hba *hba,
+>> +				      unsigned int num_lanes)
 >> +{
->> +	return pas->secondary_pas_id && pas->secondary_dtb_pas_id;
+>> +	u32 tx_fsm_val = 0;
+>> +	unsigned int i;
+>> +	int err;
+>> +
+>> +	for (i = 0; i < num_lanes; i++) {
+>> +		err = ufshcd_dme_get(hba,
+>> +				     UIC_ARG_MIB_SEL(TX_FSM_STATE,
+>> +						     UIC_ARG_MPHY_TX_GEN_SEL_INDEX(i)),
+>> +				     &tx_fsm_val);
+>> +		if (err) {
+>> +			dev_err(hba->dev,
+>> +				"%s: unable to get TX_FSM_STATE for lane %u, err %d\n",
+>> +				__func__, i, err);
+>> +			/* A positive value is a UIC result code, not an errno. */
+>> +			return err > 0 ? -EIO : err;
+>> +		}
+>> +
+>> +		if (tx_fsm_val != UFS_TX_STATE_HIBERN8)
+>> +			return -EAGAIN;
+>> +	}
+>> +
+>> +	return 0;
 >> +}
->> +
->>  static void qcom_pas_minidump(struct rproc *rproc)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> @@ -611,21 +617,44 @@ static int qcom_pas_stop(struct rproc *rproc)
->>  static void *qcom_pas_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> -	int offset;
->> +	phys_addr_t base;
->> +	void __iomem *region;
->> +
->> +	if (da >= pas->mem_reloc && len <= pas->mem_size &&
->> +	    da - pas->mem_reloc <= pas->mem_size - len) {
->> +		base = pas->mem_reloc;
->> +		region = pas->mem_region;
->> +	} else if (da >= pas->mem_phys && len <= pas->mem_size &&
->> +		   da - pas->mem_phys <= pas->mem_size - len) {
->> +		base = pas->mem_phys;
->> +		region = pas->mem_region;
->> +	} else if (da >= pas->secondary_mem_reloc &&
->> +		   len <= pas->secondary_mem_size &&
->> +		   da - pas->secondary_mem_reloc <= pas->secondary_mem_size - len) {
->> +		base = pas->secondary_mem_reloc;
->> +		region = pas->secondary_mem_region;
->> +	} else if (da >= pas->secondary_mem_phys &&
->> +		   len <= pas->secondary_mem_size &&
->> +		   da - pas->secondary_mem_phys <= pas->secondary_mem_size - len) {
->> +		base = pas->secondary_mem_phys;
->> +		region = pas->secondary_mem_region;
->> +	} else {
->> +		return NULL;
->> +	}
->>  
->> -	offset = da - pas->mem_reloc;
->> -	if (offset < 0 || offset + len > pas->mem_size)
 > 
+> [ ... ]
 > 
-> I would have preferred the older way of checking via offset.
-> 
-> You may need a secondary_pas_id check before doing the range check
-> for secondary memory range check.
-> 
-> 
->
-
-Ack, I will use offset-based range checks and check secondary_pas_id
-before checking the secondary ranges.
-
->> +	if (!region)
->>  		return NULL;
->>  
->>  	if (is_iomem)
->>  		*is_iomem = true;
->>  
->> -	return (__force void *)pas->mem_region + offset;
->> +	return (__force void *)region + (da - base);
->>  }
->>  
->>  static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *fw)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->> +	const struct firmware *secondary_fw;
->>  	struct resource_table *table = NULL;
->>  	size_t output_rt_size;
->>  	void *output_rt;
->> @@ -635,7 +664,25 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	ret = qcom_register_dump_segments(rproc, fw);
->>  	if (ret) {
->>  		dev_err(pas->dev, "Error in registering dump segments\n");
->> -		return ret;
->> +		goto cleanup_dump_segments;
->> +	}
->> +
->> +	if (pas->secondary_pas_id) {
->> +		ret = request_firmware(&secondary_fw,
->> +				       pas->secondary_firmware_name, pas->dev);
->> +		if (ret) {
->> +			dev_err(pas->dev, "failed to request secondary firmware: %d\n",
->> +				ret);
->> +			goto cleanup_dump_segments;
+>> +	ret = 0;
+>> +	for (i = 0; i < num_lanes; i++) {
+>> +		err = ufshcd_dme_get(hba,
+>> +				     UIC_ARG_MIB_SEL(TX_FSM_STATE,
+>> +						     UIC_ARG_MPHY_TX_GEN_SEL_INDEX(i)),
+>> +				     &state);
+>> +		if (err) {
+>> +			dev_err(hba->dev,
+>> +				"%s: unable to get TX_FSM_STATE for lane %u, err %d\n",
+>> +				__func__, i, err);
+>> +			/* A positive value is a UIC result code, not an errno. */
+>> +			return err > 0 ? -EIO : err;
 >> +		}
->> +
->> +		ret = qcom_register_dump_segments(rproc, secondary_fw);
->> +		release_firmware(secondary_fw);
->> +		if (ret) {
->> +			dev_err(pas->dev,
->> +				"failed to register secondary dump segments: %d\n", ret);
->> +			goto cleanup_dump_segments;
+>> +		if (state != UFS_TX_STATE_HIBERN8) {
+>> +			dev_err(hba->dev,
+>> +				"%s: TX lane %u stuck in TX_FSM_STATE %u\n",
+>> +				__func__, i, state);
+>> +			ret = -ETIMEDOUT;
 >> +		}
->>  	}
->>  
->>  	if (!rproc->has_iommu)
->> @@ -667,7 +714,7 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	ret = IS_ERR(output_rt) ? PTR_ERR(output_rt) : 0;
->>  	if (ret) {
->>  		dev_err(pas->dev, "Error in getting resource table: %d\n", ret);
->> -		return ret;
->> +		goto cleanup_dump_segments;
->>  	}
->>  
->>  	kfree(rproc->cached_table);
->> @@ -676,6 +723,11 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->>  	rproc->table_sz = output_rt_size;
->>  
->>  	return ret;
->> +
->> +cleanup_dump_segments:
->> +	/* rproc_fw_boot() skips resource cleanup when firmware parsing fails. */
->> +	rproc_coredump_cleanup(rproc);
->> +	return ret;
->>  }
->>  
->>  static unsigned long qcom_pas_panic(struct rproc *rproc)
->> @@ -748,11 +800,27 @@ static void qcom_pas_coredump(struct rproc *rproc)
->>  {
->>  	struct qcom_pas *pas = rproc->priv;
->>  
->> +	if (list_empty(&rproc->dump_segments))
->> +		return;
->> +
->>  	pas->mem_region = qcom_pas_ctx_map(pas->pas_ctx);
->>  	if (!pas->mem_region)
->>  		return;
->>  
->> +	if (qcom_pas_has_secondary(pas) && !pas->secondary_mem_region) {
->> +		pas->secondary_mem_region =
->> +			qcom_pas_ctx_map(pas->secondary_pas_ctx);
-> 
-> nit: wrap this in previous line..
-> 
->> +		if (!pas->secondary_mem_region)
->> +			dev_err(pas->dev, "unable to map secondary memory for coredump\n");
-> 
-> this is redundant.
->
-
-Ack,  will change this accordingly.
-
-> 
 >> +	}
->> +
->>  	rproc_coredump(rproc);
->> +
->> +	if (pas->secondary_mem_region) {
->> +		iounmap(pas->secondary_mem_region);
->> +		pas->secondary_mem_region = NULL;
->> +	}
->> +
->>  	iounmap(pas->mem_region);
->>  	pas->mem_region = NULL;
->>  }
->> @@ -1276,6 +1344,7 @@ static void qcom_pas_remove(struct platform_device *pdev)
->>  		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
->>  
->>  	rproc_del(pas->rproc);
->> +	rproc_coredump_cleanup(pas->rproc);
->>  
->>  	if (pas->tmd_inst)
->>  		qmi_tmd_exit(pas->tmd_inst);
->>
->> -- 
->> 2.34.1
->>
 > 
-
--- 
-Best Regards,
-Anvesh
+> [Severity: Low]
+> As reported by Bart Van Assche on v1 [1], the per-lane TX_FSM_STATE DME
+> read, error logging, and positive UIC result to -EIO translation are
+> duplicated between ufshcd_tx_lanes_in_hibern8() and the timeout path of
+> ufshcd_dme_check_tx_hibern8().  Could this be shared via a small helper
+> or a parameter to ufshcd_tx_lanes_in_hibern8() (for example, to log
+> stuck lanes on timeout)?
+> 
+> [1] https://lore.kernel.org/r/4af1df20-f6e4-4559-9cc0-e4db05597090@acm.org
+> 
 
