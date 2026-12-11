@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995317;
-	b=YGcSubI0jdS0TZb/GONeR/w89TlJRGRmibOFPOBDavc/GnMxMPH5QR4vF8BMi/1/3sv0
-	 0RvHmxmfhLXiQqGlcJxrqKvCwkCLdbWT0DrOazh1Th3t103Npal0vVGUprDRVEb3eGbNW
-	 xBjPTUBsK3a6rD1X06sXB9rv9El3JkGwIPNSgYjKDr25+jYTEXExngwThLbSGqyWoBLVC
-	 lcfaOgJNdOhcGWRm3ncNyZ7L3nChIHfJidsI0gsVaUuGGkeiSL6yRAxR9W++0HFGOdzY1
-	 FKMULaAUYOmwLA/08a9OvEI4169KcfL+CCLXjhWb1lV6i3uxX7uYuP3UTII0L2pLpaw==
+	t=1796995387;
+	b=sT3eRfha06cpMhdlLMLiB9MC2ua74xkPryMhBrxKtOO7Q4XG14PBdOyqNZu3J1tQjpe7
+	 t9P14/3Mx8ybNO/lBRCcChcR0J/P7x+z00PSzUAEvyheXneZe8OO7CNPV1gcU1hYWkneM
+	 72sVC9ntDfnaA8yC4K5R2o/BfUjIuAjcE5QN3WqIz6ZZgZwEV8W9eSXbPPhaidvDnEdlz
+	 8lHrn8xoFIxf5iLt1auNrEnyUvARh8myb+9/2BQkbksDn8i+QWKzussOGhVAGt0qtlLRW
+	 6lItV8DZcSYjEYdgebEwv8c8tLot8cNz9wcjvN9WpEI0YReahDGkYFkwyciU4cNjNlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995317;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
-	b=C4hUgq0FSk920ga1FweF9pn6pDYXK51DgQf3/p+JnSFlmzHmbbKIlCqZdSkpEssStrHl
-	 exsz+gjfdV9rbQZ4b81iCgJq6hDTWPnYOp/i1R94AxsaPBuS4VFlRokIbZJ0C7pStXsAO
-	 0CMu9bX9noXLSIZBBL1l1BwmJPFtO+yTN6BhXoqShWbmK33FjG0Gd0ewsmD84HvgRoUZD
-	 j+BtZrChjEqH7+aFjJH3jl7olG9XtL5KQBu79BFNMGcLC83zepUyvRUYWz/qxEEOHSgro
-	 92jvyWjVmrfI7iSReqhrwvBIaNhwADNEXc7EgtR9kNCz8QyZ4pB5z+lugnamj0z6UjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995387;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Pw6JnflO25/kUOKJo7TIUcMMxlMCPwMlxtjHgXprCoo=;
+	b=KRs6FG1tD2vKuWemYS9tLbkF1FY+4iyao7UlCMaNSUXS+xWEW2cgXHQ/y1Ju12DEYzkD
+	 eZpvmtxr8fABvFRIVIyrD9Rd/xoF1aJ/eA44F1gnYHzQ0l2sYjMYyf5LpcK8daxqTo1Kp
+	 kRJzyc6G/rKj696C8bMOrirr78eIxjkdOQzkto8nYUW3kx0Xyl8xuBkTCdLlW6Mb9Gc4n
+	 RMC9VLfxeAM3Q0GNmBRBBLsl2+qL1r2VOyZWg9aXYKVouhKpK38Rqnoch9UPJ/RWJGqqm
+	 p9QE4mFoByNXzRP8qI7FDTsKfbjqZKOjPUGqQQdy/uPUuMFVfT1BgmwZu+QuygeYLew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfIWFgfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0sLHFaU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A66606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3299606A31A;
+	Fri, 11 Dec 2026 13:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfIWFgfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAAE31F00A13
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:21:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0sLHFaU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57DB91F0092B;
+	Fri, 11 Dec 2026 13:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995317;
-	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XfIWFgfFyxjIYapi28LgKihpHNQlR8zE7qq4nfJuN9A9cib6c31EodloxdMs4iIbz
-	 FTbZKZi55mW8zJDbfWHWs6Vslf0rH9O/Y6tk7e7Vdc/LMr6ygeZ3/4ZN/r/64mjS0H
-	 OiwWEitflCf22Id8Vv0umsC9X712qxtSbBQtnrg1RE8Ukao2NMVu9uoTZO9yxLdelb
-	 In0tjD2AcstX/tFb10PFIqVpXHN+TdKmZ56cnH7P3GROyY1OOVGrn7dLPOW2w+4NtM
-	 XOgcrH86X/xk4b8W7rCxFf5QY9ScPZ+SfU8oDv+j/ejRJXRujFWmweBiW8X5l1Hso2
-	 5jQJvJg0bfxZw==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so442155e87.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:21:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF5mz/H1/aPLm6Eia2ic5dPoSNC5xpYIn5IkrlgjMtItl84V1ohzZpdos8B5e70POoyuMKHZgQryxA5@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZPATWFtu9fRba17MhGf5PPFWVDDPjE3DX3dda4jdGWHciYIlI
-	g1ZTGvFsCyGt3ln4YfQ6uWF/HvOiJ7xOdVuGNH8B4QInzFFrWJgmNTMzr0SR2uksejFnGaUW2UR
-	jESa4cWsITZmtER3L/fN8o/IHpmrj4+c=
-X-Received: by 2002:a05:6512:110f:b0:5c0:465:3fb2 with SMTP id
- 2adb3069b0e04-5c505462dadmr633998e87.3.1796995315737; Fri, 11 Dec 2026
- 05:21:55 -0800 (PST)
+	s=k20260515; t=1796995387;
+	bh=Pw6JnflO25/kUOKJo7TIUcMMxlMCPwMlxtjHgXprCoo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c0sLHFaUMkw2w2YSOI4TRagemKiEpW6MnKEE3n8+b5CXkWPOPPZNWoOWVikZiZqGi
+	 ApkDUZpEOpS6M+o/g8jr8v+yy/OG+i4L7oP/kjwNzj4QWc+W+M/5dGNJ/udc08YMg0
+	 Z7hSY5TtEMQRj9BPpAFiTaBC8kLMSF04q1NOE2kxnkmBMvHJ7Rkowe48dK2H6RnUEc
+	 n4KS3Ao6nPu3ijuVhD7HoCiWCl6VbCmhvJaR+yPTscRlQDmGf1SF/J4RTL7N3PQDLi
+	 j5ZBVUQCuiZpIIhes5vBNYS4HGehHJl3kbTbbCozMPfxT0IFwq7jGcsiQLgeINmNod
+	 Rb+fqjkYei1Lw==
+Message-ID: <sashiko-outbox-263497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+ newer kernels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Radu Rendec" <radu@rendec.net>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,43 +60,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
- <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org> <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
-In-Reply-To: <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:21:43 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
-X-Gm-Features: Aa3M54qRB-nxOFWH5qN3K5rW1T-0wQUQDGqsdsFO5jOUoxqt8dL_JVtxHemLOgI
-Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
-To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 13:23:05 +0000
 
-On Wed, Dec 9, 2026 at 9:57=E2=80=AFAM Lad, Prabhakar
-<prabhakar.csengg@gmail.com> wrote:
-> On Wed, Dec 9, 2026 at 12:07=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
- wrote:
-> >
-> > The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
-> > interface. Describe it with a SoC-specific compatible followed by the
-> > RZ/G3E fallback.
-> >
-> On the V2H(P) SoC the CRU IP is not identical to the IP found on
-> RZ/G3E. There are  fourCRU channels on V2H(P) SoC where CRU0 can be an
-> input to CRU1 (and CRU2 can be an input to CRU3); this configuration
-> is not possible on the RZ/G3E SoC. The driver for this needs to be
-> redesigned. This work is in the queue and should be posted soon. If
-> you have bandwidth for this work please let me know.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx8mp-evk: removing pcie0 reset-gpio breaks
+  old-kernel DT ABI
+- [Low] arm64: dts: imx8mp-evk: missing Fixes trailer and inaccurate
+  property name
+--
 
-This sounds like I should rewrite the patch such that RZ/G3E
-is not a fallback, simply?
+commit 04211e9ae227c85e7cc320ecec0d12742779e0bf
+Author: Radu Rendec <radu@rendec.net>
 
-Yours,
-Linus Walleij
+> arm64: dts: imx8mp-evk: Fix pcie0 initialization on newer kernels
+>
+> Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
+> property") added a root port node, including the "reset-gpios" node,
+> which is now present in both the pcie0 node and its nested root port
+> node.
+>
+> With more recent changes to the GPIO core, the pcie0 initialization
+> fails. Because the same GPIO pin is referenced by two different nodes,
+> the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+> which fails with -517. The error is propagated through the return path
+> of the whole initialization stack, making the pcie0 initialization fail
+> too. For the record, this is the (failing) call stack:
+>   gpiod_find_and_request
+>   devm_fwnode_gpiod_get_index
+>   devm_fwnode_gpiod_get
+>   pci_host_common_parse_perst
+>   pci_host_common_parse_port
+>   pci_host_common_parse_ports
+>   imx_pcie_host_init
+>   dw_pcie_host_init
+>   imx_pcie_probe
+>
+> Remove the legacy "reset-gpios" node immediately under the pcie0 node.
+> This breaks compatibility with older kernels.
+>
+> Signed-off-by: Radu Rendec <radu@rendec.net>
+
+[Severity: Low]
+This fixes a duplicate GPIO reference introduced by commit 396fbe9a028d
+("arm64: dts: imx8mp: Add Root Port node and PERST property").  Should
+this include:
+
+  Fixes: 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST pr=
+operty")
+
+Also, the commit message refers to a "reset-gpios" node under pcie0,
+whereas the diff removes the singular reset-gpio property (the plural
+reset-gpios property is under pcie0_port0).
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/bo=
+ot/dts/freescale/imx8mp-evk.dts
+> index 7bdd641292fb6..8986a0e2d7270 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> @@ -819,8 +819,6 @@ &pcie_phy {
+>  &pcie0 {
+>  	pinctrl-names =3D "default";
+>  	pinctrl-0 =3D <&pinctrl_pcie0>;
+> -	/* This property is deprecated, use reset-gpios from the Root Port node=
+. */
+> -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
+>  	/* This property is deprecated, use power supply from the Root Port nod=
+e. */
+>  	vpcie-supply =3D <&reg_pcie0>;
+>  	vpcie3v3aux-supply =3D <&reg_pcie0>;
+
+[Severity: Medium]
+Does removing reset-gpio from &pcie0 break PCIe initialization when
+booting this DTB on kernels older than commit 250eea5c06f5 ("PCI: imx6:
+Parse 'reset-gpios' in Root Port nodes")?  Those kernels only look up
+the reset GPIO on &pcie0 and ignore &pcie0_port0.
+
+The -517 error is -EPROBE_DEFER from gpio_desc_table_match() when
+gpio_device_find_by_label() cannot find the shared-GPIO proxy chip.  On
+arm64, CONFIG_GPIO_SHARED is always y so gpiochip_setup_shared() routes
+the pin to the proxy, while CONFIG_GPIO_SHARED_PROXY defaults to m.
+
+Because CONFIG_PCI_IMX6_HOST is built-in in arm64 defconfig, the proxy
+driver is not registered when pcie0 probes.  Addressing the shared-GPIO
+proxy Kconfig or gpiolib handling avoids breaking old-kernel DT ABI
+compatibility on this board.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-imx8mp-evk=
+-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net?part=3D1
