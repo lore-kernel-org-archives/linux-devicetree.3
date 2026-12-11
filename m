@@ -1,112 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986528;
-	b=YNwmLmoCG/CG0QTRG8tD8/uBJpqBGXZwMhMwEJqusz7N3KHqNVTaJj+V3kCXsQzueWeG
-	 8jmaUkw4789VcSqB1l/kybyN1OM9CiEGfVd85lE1Je/sLhJsv55A8uLS6+GjfpAz+yP2X
-	 BOaQvPDmWp+FR0naNw229WITlP6UHpOYWOom9leTGmGUs5l87vQBUmeQffWKoepnyC2Px
-	 rpRy6bK1XHr7Q/JOjOEBPzmHVFYWnPF2x8Q0Q5apfBWhx1w8scCet1n6H54vOX8RAHUk0
-	 ZlX5BEFyZnMIh5V42hz8HKc2ep7MnwpOJ6O/V0NziOpVOqJGtETtVsRc7bzEiCBj9xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986528;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796986534;
+	b=yAY8zs5eg3TZYFEEGBIXYVGA+fXqsC4DDpxIA1Hv5YHMAZklCqbVnY3MMgGpiYEuNvMx
+	 rDB2xSIH9MS4yim0KcZiobWc700G0X+TNqcqi6/wlrrLhLdaAk44T5HUIrVwvBs4OUaqS
+	 fB0ws3CkZoRqQSZDE6HGeOxocCUjXW+TVdX7da4C1wgDhL/YML6hiSbPcoFqSsuBLN4ts
+	 r9JjepkiZNxFpPCg2Q6ctdsA2vQO6XQkqr4vqBnjgO0Bpks5Y2k5evQDHbU5Vie9pOVFH
+	 Lh8LuXIuEmWSqGOTWTXktXEUSR7zPfND7ie/uXAK0d/nwTIx0wM+mSnCR8ViOtaPr+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986534;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
 	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
-	b=iHhkEcQVcVhpVMa0WkVONSXPpFVBQWJw5Q7sYII1IoAfKX3zTAZqOR6h07FKYMJsjMoo
-	 9RuvgPtmAClP+2Y9s9ZtH72mmkg3ncdPzOAlxwKX0LXI8R2tlALWQLf+IG1n7LEByUolB
-	 0zQI4pxYyzuCwiG8hKl0i0LFZmHYiswM6qMzm1e0lzyBfYGjft1oK2UMt8lQSRU0qE7lw
-	 uoWTStE+k9n2lEPgW8r/WEgK8480LtcnDDGu8ppShknYNfbvHwCm/kkBymYRnA8Nwd84s
-	 YScggieMoTW4arzD9omD5627KK5jcKHsgGFZe1ar4oDvG3r/z34Bw7Sqmg0G+VbmJ+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	bh=RiBHLq1dAkUXoeM6NGUO8OlW8sstwZuFwbKbULixLbg=;
+	b=k0P9BA7zCCXMVVIrQPT01dVYyyiC5fKhm/DCDVpz3PEDMMyI2QCoqM5FEc7VrL3NnBMn
+	 ENwPBYWXisseZkmhmoDaGqEW5hLJtAmoS1JfFtzn+HO+9HIXHme2zBNI3+MkbsY6x6080
+	 4ig1R1XEYimWIIv4nDPvYRs0lIpm7VEuBESTAJVqRdNFhARgxtcbkAyNH2eaBlNOXk/AI
+	 aFZFeKwYtF1GC9RR3nFxip+H/+RE6NpCX4tlLcmanBUYYGy/4Ve1nT0PRxxosSsI4QchK
+	 dXCCM8qIWd14JdXRd0ohNBF7wNpH99fT6Q4o48Z9w+3VPbMs9EAoPADPb9lvO5715bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GpTMVB20;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asrQIR6F;
-	arc=none smtp.remote-ip=205.220.180.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N0m1g8F5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WIph2gaI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ECA606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2ECA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C99B606A327
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C99B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GpTMVB20;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asrQIR6F
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N0m1g8F5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WIph2gaI
 Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pVX83513026
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:27 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pV4u3513050
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=; b=GpTMVB207i4PmMvF
-	ZRaDc4Pll6KJ2Jo0MpTag5lxjqxyH6NpzzkqPXtp4pnFBmy7bBnfQNALDS0SeVsH
-	S040mStVWSRmEfHTvgMkNFf642f0BxJDnF6+SQdDgnAuqvv4icYu/5sQXYCuL+5j
-	Ant6EKw3rulXJNcK3eYDmWsH6Fh5BXe46cA2kzTqD12HC5Yi0V4oL/mynaE0TocP
-	A1fI1KL4/BYSluJMnqv/aFtO6U/LwypY2Y5SANe7ycHcTC4WMvbekK6tQhFxYtef
-	OdL0CYPJSHnr4A8jXbJ3jOnXNkXHaU1NkpV5B/71MEdSXW67v7N4mtGdk6GVV2Vz
-	EQ4KTA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hday2j-1
+	RiBHLq1dAkUXoeM6NGUO8OlW8sstwZuFwbKbULixLbg=; b=N0m1g8F5phBc6nMp
+	ajOP1/Gu+TB2FJOhPMBeerDMvr77s2tkkGJOYWLgZFqUN+393FewQElt9/TMgOp4
+	NY8V4n64tOuKTAG4ckYV6lSk820Jh2pHdypc98Db4QZSP/w7+9gx5Fs9jQQoemts
+	rJVtRTerVMgJqJlOAa20LVusqdZlVItv7sECDKREVvbgMkaRJED6tLJ42f1M2Hse
+	KGaXg6FuWf45I2W5Wyx2fm7ejIm45K+LqGlXPI48x5tC8b1DOKwsbUS8jVaWoaMm
+	wzps/NwNg/5Pco/0knnJY7EP/X3/FrIVpDEpfYTLgR3+d6nN+TEXEChUXQ7ODmwG
+	duGAIA==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hday34-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:26 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so1194386a91.2
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:55:26 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:32 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b930598cf0so1724176b3a.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:55:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796986531; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lgk89Ce1mKbNHxTNjCtTHrWjAvejrod/t9pE5h+g9xSUShMqcH5AsIaXTYqlU5pZBr
+         K36bhQlDgjhb0eUbah0OKUkK9IBlKDZSwVx+7/7G+Z9ZQid10jb9ewj2itW5OgB1+XIr
+         9cYTM2zyCz0tYTi8Vp8oPNmN9JGB/aXq2v1Vb76Kg6TGusc4/g8EbkEc03x164Tylihd
+         BIF9fLTnAH7JEi0Yh//IkPbRsKsj/XDJRS6IbYHZ1tXcgZQXudtGR2dFBl/YmkgDUza/
+         c2TQzJegzkT3zK1nquzgP0C2RKoKj41cI+h01vuvE3fdQWa1xjcy7d3B1aOWtVNy+mOA
+         zY2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RiBHLq1dAkUXoeM6NGUO8OlW8sstwZuFwbKbULixLbg=;
+        fh=fN8InOXf1rhXlYpYonFW2p4Zmtwp4B/99hTZYPGVkCM=;
+        b=pdO9aVk7F68z+866uWz1vX970Xcg0E+4b87ruFYIR9G/K24LXtgNnDZJuet74ufbBq
+         DbBRoZyexcMb/gZmF1oq92KJRi8TGLCqRxWI6mGhizf5z/EdigFdpPSexxGbCjq0ZnRZ
+         2ry7/GfuU8ouSIMJYIXTOXPE2JA3PylbcLX00IbOPF9tXpIoUvEB2jYRw65EmYuHLDbv
+         Lm3oo219QH+3T1cFt+fRVmgOnQI0HiSubmBL1/O34m2QFUX5axesEraAaYhlcxamKG3L
+         1YMZwuymoCVo44h2dQG+6V/Y8ltaV1KxBNNToPU1CNW42hd5wQDL0erMoLXYrNk431ty
+         L0Rw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986526; x=1797591326; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
-        b=asrQIR6FPbOqj77D1i2l//1i3NIR0GITOibZ6/fsU+nAN+9yZ1z4CrDG2Bn4gRJ7G7
-         K9hrZS3kOoZ1/1q39SounYAJSxdWQw49iUfkHnF4T9vw0ZaQmSncLbVdbL/NI28eW3ZV
-         4O8kItKtTVAbc9tZ2iFTwiEBGMuMjVhkSJfMbh++Sm5hYKGG6jKFjX8u6mzP1ACNqqDe
-         XFDw4pD3GvYbAfwH2ncNjIfY5aasaILw7Y2isiJtpL8Z8ydWM43VKFaLPVgSWIznn7Ox
-         jhcr1yl0ksubO3Pv9Z6774+aha2B/2Q7WW8ceDk2oA9ckwIk9dXlF9Pg0nqmu+krizWj
-         cWzw==
+        d=oss.qualcomm.com; s=google; t=1796986531; x=1797591331; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RiBHLq1dAkUXoeM6NGUO8OlW8sstwZuFwbKbULixLbg=;
+        b=WIph2gaICBfbgA+Ggk4nKTMr2GAIZ55VG01DbUvmHNhy++kt1O48aFjHyaxNcYJALW
+         82e8dTo9HAtm+2wjGjUXpqUU6o3Tq76e/r64MjKRkbw1zU//MHW7Xl7nut4wSTiIbdcb
+         xfqPxPAbAtNv7taAkKwxRPfWIL3Siihvn3eWU6OCclb4vqRBWly5iXcTxMW/ZsopDLfg
+         Xc4bSVDxRueeO2OyVlx34kz0jnwo6+jsecLRrKntBVdIWt8ZY+5xqFlf1RjCHlNm0pKH
+         k/l5ckiSW/M4kOI5UZLtO6Kif1bZJDtbqIFDd1NC7LNOC847PKQaX8j2Nzyzq+3I9XoE
+         vHSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986526; x=1797591326;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796986531; x=1797591331;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
-        b=Xf8yQ8RWCC7/eAcP5USNJ+VoOD5j8Fx2eTf/TKZ22TAtA/3Y+MFT4wEbyq+l4+VjeK
-         ENgCPNs1q7IQfCDoMKUkdezSpJ8XprTirm8xhypO/6ALXm390A9ccIk95W6CimZ4q1Vj
-         +F+sL5agKIeCRhKd3Wlx1w1EtllAA3VzNY24RxO0MYbm12z7bkIxzS1KA+FYoWoy7fRN
-         /Es9kE6GPH+wgoL0j8h90mqjbN7X5YIbkEZT0PEwtRWx6xAl15rmW04jGkva4QBgit9p
-         4WyulFRN3aVj1VovjCxpBj/rfYSgLcN5Q8T4idmd6tnOZwWBo+kExkf2Pja0+bAOXCmh
-         FrKw==
-X-Forwarded-Encrypted: i=1; AL+hErEVQd+b8g9y/TbqJfBkyxMKNixyb19KDOVfMPfbP4Bizng3K7kPZvau7Mj1tZYGLbO8W/CexWGmWmwt@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb1ARO16s4wZMeCTzP/TVCMMZGXDBB9D2M2KHkQl6S735GYtEe
-	Ez6q/8JEOpJcZuoy4Vc4KZRGWatOsnhG3DlN/SqvZH1iacGTuxR1UQDEeg2sd6JU8zWGS8yVpcn
-	SjfZur6sRU1fdxTTNho5ueZz8hh9CgByXvIdXrbdeysJeXPyDyAMn5WIVM/UFDn54
-X-Gm-Gg: AZFdTZcH74K/btrxKkr0mvtKm3ysDkq94ujI5k50Gi2y8t2EZRN0hHKw7hrthOSz/QM
-	yzFeBQnAzFUg2nwjljE2lmcTv/yXmGukHF2etYrfSsBA4V0umA1wZcVuEHJguLpv9DtZKObt/I7
-	D+NOrkz6Iudy3YFbDJv3R2TzIDl0hFdnb+HB1EFkfGSzQZBP/1afbs++8wlYhgmOtTny2/eG0+Q
-	e6ljt+6H2nEQiQh0SluoWgzy7Trq6SS+XQN7VxU2qZcdpb/m7NbUYM4sUF3BMSz0o35dWVe/9zg
-	8w45dKSsTbbjuDE5hnS+Ma7rnO3P3qLkrY2pCQgI1XAKbAYdTceq//mLcvIkZnRfDmQbntag0Yq
-	vhg/trcN7VerN+oDf8ON2sXF6pw0vwTq1ligyixI+5R3vq9QW57rh4krPPEeRNN6U9NpJk5PRbd
-	8=
-X-Received: by 2002:a17:90b:2dc5:b0:3b5:e070:1c7a with SMTP id 98e67ed59e1d1-3b8ba8282damr1979552a91.46.1796986525682;
-        Fri, 11 Dec 2026 02:55:25 -0800 (PST)
-X-Received: by 2002:a17:90b:2dc5:b0:3b5:e070:1c7a with SMTP id 98e67ed59e1d1-3b8ba8282damr1979526a91.46.1796986525155;
-        Fri, 11 Dec 2026 02:55:25 -0800 (PST)
-Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.55.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:55:24 -0800 (PST)
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:23:54 +0530
-Subject: [PATCH v5 10/10] phy: qcom: edp: Add Nord DP PHY support
+        bh=RiBHLq1dAkUXoeM6NGUO8OlW8sstwZuFwbKbULixLbg=;
+        b=UdUhjxfJgdoe8niakT5JT1YI2HEoN1NTx2XrHec8JNIXi4KbEYyaBw7Y6cdVSw+x7G
+         UURcmCHcd9DwJk041oVe03Ac91DpaOQKS4AEvWkG88MRKi7HQzmMJjIBN1eAXzSp6PUV
+         cCEqE2dhpGp1MJmiKEXMvbN2jnASrgoH7SCEWw/xFcvN5h+z8NglX6q9pDo80RPnCfnH
+         8Dgk89E4r3rx/dZ95AcapdxaBURsra3k1DoQ2R5kYBtUXDEzT1s2jkioYlS5KB/0slly
+         SEq0UPNTBvqF3pwdh4AfGHVdhJ8cAE89Yudqsut03Pr5hrtezz3rAXBWHRzr1nAGSvAt
+         wM/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHq/EmwYN0qZIXFCS+F2QeVbOAQhW4H4F9WibyQSwKbCH+FqCoxCiUq19wWSbiMgbU8/7e0whQSpFkc@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZxwcOUSYJUCg4iFTFBTaD4a99+2p4xIwdLFnBbltrn+Uv1cWt
+	+lHU2pxayhJ2kPe9M54LZmZWBoIBq0ORmEKcPnpMcMP0jaemn7/wck9ta280es2XS5cwgAgq+co
+	3hCQoeGkvJCvwRCl7e0NRuB+kH5WpQ3DnCyWE+P1vH3xY5CA3X2m7vxv8NviThhrfXSYuqoCs/Y
+	UbXyZSdmV3e7m9Ty9D2EtfF/M9EalIrq11SCso/mo=
+X-Gm-Gg: AZFdTZfY5A22EZcqbWCINVxgdTOsWfXG241M4rO6seqgypIS7to2cddp+TpogEGBcwR
+	a4AW5eP1vuhQEUUPw6brC8jCv3HFYgTeP8AxMHaMPrDCCFmc07UeAzK2veQ/NiYFp7dLL8q7wdI
+	BMrIdGuGY4XWx+WtIcCrRWTZ9tdg4J6fFQvzmiWc+WS9EZslPme0NJwCbwu3L+LRpj8d/L
+X-Received: by 2002:a17:902:d4c3:b0:2f0:9d08:7add with SMTP id d9443c01a7336-2f47bb1e15bmr25088605ad.58.1796986531149;
+        Fri, 11 Dec 2026 02:55:31 -0800 (PST)
+X-Received: by 2002:a17:902:d4c3:b0:2f0:9d08:7add with SMTP id
+ d9443c01a7336-2f47bb1e15bmr25088395ad.58.1796986530657; Fri, 11 Dec 2026
+ 02:55:30 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,61 +127,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nord-drv-dt-v5-10-e33a86730caa@oss.qualcomm.com>
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
-In-Reply-To: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Nabige Aala <nabige.aala@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=12384;
- i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=fxGO+v87ssTaP67E09+i/YGJflo5SGNpVG3ud0Nj/PA=;
- b=lk4rgJvy/g4vHOrXbi3HRDTx/nYj7tOnDymym8ZG+lHD2Zrcxvy2FEm0aKjZF25E/9OBO5R1H
- 2lKeqE+17ezDooZLkCYnC1/M6hZH4+kotRRz37zHI+TCY9zJhNw2hnI
-X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
- pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-GUID: XSwmukDUS4R36oyUj_ogdJoqaOYl28zp
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bd69e cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=tLQfL87xQJ0Zpv4pFQUA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: XSwmukDUS4R36oyUj_ogdJoqaOYl28zp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX67WCyrr/dmVL
- E5iHLKvIfZ1AUT7x3DugbBMxtAZ1K4Nn7YjTduVfd854YAFNK4jDIWgkEokFrHf+MBlLCSVdPkE
- SFFyF0x3PZMER+addFntlMKG9vLr85n0eysAz2tWiFwS35Rau5oBDos/SgIGRAsskpDgoJGO7rt
- 8lJrK/8fvWNeiNN6gK1vUfeOqjpoiiDKnk7Lw1m66yBThnKth9ldBQ8cAFgMNNtLFN6aa8vjCVh
- C6AAQlLrZA4lC9ta69pTN6UunYIhozjssGSgri1t73oTHsSaTw6Fc9UGVSXbVXXh/fMo4SENkkL
- 0sA676YDVaHvNvu28Q1t0eAtbUcV3jUcWNwu8GnnS9GeyIE2lD56pivib7U/aE6NQVY4GtoS7r+
- CKGdZ8hERP4WpQbX53ZbA2+b8fvCOTYxuzD0ZAkATQthG6VG72wHMaGat7OzLHke/kgceZzUDOv
- qCOy31nANQd5B1Pai2w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXzV9bUG763vo5
- 5vMO5NlIPLIp4XgKKhHvPky7T3nG5Pa3Nw0HnGYju+oVkpBRqkze3ZvOUZpV+3ZJU1Brf0UouqU
- kUF5duodllWJTnXYTXOhaPm28cEV6xQ=
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
+ <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com> <axsFEJe0WMpfkRtH@google.com>
+In-Reply-To: <axsFEJe0WMpfkRtH@google.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 11:55:19 +0100
+X-Gm-Features: Aa3M54oLVNcUKyEZcbqrCIF-gI-kDrw8SdVkZltS2RlPe6WwkpsVnE2aMb_BOh8
+Message-ID: <CAPx+jO_n4JfHynP982fyUNq32m=HFnzo-6biweDZtCnkPWqc8w@mail.gmail.com>
+Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
+To: Brian Norris <briannorris@chromium.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Tudor Ambarus <tudor.ambarus@linaro.org>,
+        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Radu Rendec <radu@rendec.net>,
+        =?UTF-8?Q?Jakub_G=C5=82owacki?= <jglow@google.com>,
+        linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
+        devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
+        Mariano Marciello <mmarciello@google.com>, google-soc@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: Xkm6jD_88RlI8Y2A1UldbtNM-s6lvFV_
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bd6a4 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=gowsoOTTUOVcmtlkKump:22 a=cm27Pg_UAAAA:8 a=fzzUT357UHJ9MZPZUBsA:9
+ a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-ORIG-GUID: Xkm6jD_88RlI8Y2A1UldbtNM-s6lvFV_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX8Lgh+715Y6vv
+ FfUN31CMQ7Fdn5MEVeouX4C3Er3bM1Y/+iPvYZ+f9aeSdm//ztJ5Kj17IXKyPMuT0iJQhGdzd0d
+ +1iUpGkU+oWjcr9eB9gw0/pI6/4XXfyVGOR2kVpRKGbJ2gEzf375OH9jcF7/grbujRZP2Qt5xR8
+ 9MOj5l8GY/9niDOmdp1asEpvE5eKYs7FSxfnQgAhqqXJIOt98KEiUY8zi/6oAd6kS9tfJo/XGwA
+ mYog6MWP2eiyyAnihd1D6IVT1Wo0WSBtTiye1lu+kt9MNCw9561oOv3ks5F+nuJi7aX51eCkH+D
+ EZnlU7xQL0MTPShLn7CF0QX/QXo0jVJ4lm6ZrSjOwthBp3xVVAEvWYbQl6pQbDMdFxrZA3EO1ke
+ Gj+H6G4NpWbzU4ODZ36QHBGrdVShO8q9p5VJih3oeTn1zQRuerJ0twvjWl5bdHCTQVVMNxU0umM
+ Tn6c6KfInrzyiGka67Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX0Zq5Na/AxOi/
+ 5kRvd2NSXgWYUBWu7x60izcvrJ68wTSMeXBny9xAi5AyCS2EolSWyZDde0AA731Q0ccIkGughWw
+ Di/YEl9hpjAs6fjf9gf4QhWVAekA/64=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
@@ -180,381 +181,253 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
 
-From: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+On Thu, Dec 10, 2026 at 9:01=E2=80=AFPM Brian Norris <briannorris@chromium.=
+org> wrote:
+>
+> Hi Ulf,
+>
+> On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
+> > On Wed, Nov 25, 2026 at 1:07=E2=80=AFAM Brian Norris <briannorris@chrom=
+ium.org> wrote:
+> > >
+> > > The Central Power Manager (CPM) is a co-processor on the Google Tenso=
+r
+> > > SoCs, as used on Pixel phones. Among other features, CPM manages most=
+ of
+> > > the power domains on these SoCs. We talk to the CPM over a pair of
+> > > mailboxes, and we hide many of these details beneath a
+> > > cpm_send_message() API.
+> > >
+> > > Tensor SoCs consist of various regions called Subsystem Wrappers
+> > > (SSWRP). SSWRPs and their sub-domains can be powered on and off by
+> > > interfacing with the Local Power and Clock Manager (LPCM) associated
+> > > with each SSWRP. Thus, the power-domain mapping tends to consist of a
+> > > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
+> > > complicated enough we simply expose a single "power domain ID" in the
+> > > device tree binding, and figure out the rest of the details by per-So=
+C
+> > > tables.
+> > >
+> > > Most of the complexity in this driver is in the hardware tables, and =
+the
+> > > mappings between domains.
+> > >
+> > > Because it may be useful both for reviewers familiar with the downstr=
+eam
+> > > Linux support for these devices, or for future developers looking at
+> > > adapting/improving/adding further features later on, it's worth notin=
+g
+> > > some major deviations from the downstream drivers:
+> > >
+> > >  * Use auxiliary_bus. The whole CPM-interface structure was reworked =
+for
+> > >    upstream Linux, so rather than a bunch of DT nodes and platform
+> > >    devices, most/all CPM services are simply instantiated as auxiliar=
+y
+> > >    devices from the CPM driver, and share the same CPM DT node.
+> > >
+> > >  * As a corollary to the DT restructuring: we eliminate the use of
+> > >    per-domain DT nodes. Downstream DTs would describe each power doma=
+in
+> > >    as its own node (with #power-domain-cells =3D <0>), and a variety =
+of
+> > >    custom DT properties ("irq-safe", "always-on"). These are all enco=
+ded
+> > >    in the driver's per-SoC tables instead, and devices simply use a
+> > >    single cell (power domain ID) to refer to which domain they use.
+> > >
+> > >  * Use devm more heavily
+> > >
+> > >  * Drop 'no-auto-resume' feature. This was a Pixel optimization to av=
+oid
+> > >    excessive power-on latency during system resume. It required unsou=
+nd
+> > >    overrides to basic genpd functionality. I assume it should be
+> > >    replaced by more aggressive use of direct-complete eventually.
+> > >
+> > >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
+> > >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
+> > >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
+> > >    downstream.
+> > >
+> > >  * Drop debugfs test helpers
+> > >
+> > >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during syste=
+m
+> > >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to =
+the
+> > >    SSWRP_AOC domain. This domain is for an "Always On Compute" subsys=
+tem
+> > >    on the SoC, but it also can be powered off temporarily for reset o=
+r
+> > >    similar. Any drivers for this component should simply manage its
+> > >    wakeup status properly, to ensure it stays "on" in the appropriate
+> > >    system suspend states.
+> > >
+> > > Signed-off-by: Brian Norris <briannorris@chromium.org>
+> > > ---
+> > >
+> > > Changes in v2:
+> > >  * Move pmdomain per-SoC info from .h to .c file
+> > >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
+> > >  * Restructure pmdomain SoC tables for simplicity and readability
+> > >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
+> > >    ...)
+>
+>
+> > > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdoma=
+in/google/cpm-power-lga.c
+> > > new file mode 100644
+> >
+> > [...]
+> >
+> > > +static const struct cpm_power_domain_desc lga_pm_domains[] =3D {
+> > > +       [PD_SSWRP_AOC] =3D {
+> > > +               .name =3D "sswrp-aoc-pd",
+> > > +               .type =3D CPM_PD_LPB,
+> > > +               .lpb_id =3D LPB_ID_AOC,
+> > > +               .flags =3D GENPD_FLAG_ACTIVE_WAKEUP,
+> > > +               .on_at_init =3D true,
+> > > +       },
+> > > +       [PD_AOC_CORE] =3D {
+> > > +               .name =3D "aoc-core-pd",
+> > > +               .type =3D CPM_PD_LPCM,
+> > > +               .lpcm_id =3D LPCM_GENPD_SSWRP_AOC,
+> > > +               .subdomain_id =3D SUB_AOC_CORE,
+> > > +               .on_at_init =3D true,
+> > > +               .parent_id =3D PD_SSWRP_AOC,
+> >
+> > I think it's better to model the PM domain hierarchy properly with
+> > separate PM domains/genpds.
+>
+> To be clear, I think I'm already doing this? See how cpm-power.c
+> registers all domains (pm_genpd_init()) and then for those with
+> .parent_id, locates the proper parent and calls
+> pm_genpd_add_subdomain().
+>
+> > Moreover, we have generic power domain DT
+> > bindings to use to describe parent/childs domains, I think it would be
+> > better to use them rather than hard coding them here.
+>
+> May I ask: why? It feels like this complicates things (see below), and
+> I'm not sure where it really reduces hard coding or makes things more
+> flexible -- we need fairly large tables of fixed per-SoC details in
+> either case, but now we need to split them across DT and driver, and
+> avoid any mismatches.
+>
+> Is the main advantage in utilizing shared registration code (at the
+> expense of a more complex DT binding)?
 
-Add DP PHY support for the Qualcomm Nord SoC. Nord's QSERDES COM block
-shares the same register layout as the v6 QSERDES COM, so reuse the
-existing QSERDES_V6_COM_* definitions from phy-qcom-qmp-qserdes-com-v6.h
-instead of introducing a Nord-specific header.
+By describing them in DT, we can allow fw_devlink to see them and all
+that comes with it.
 
-Add SSC and PLL programming using v6 COM register macros, relocated COM
-status polling (DP_PHY_STATUS_NORD, QSERDES_V6_COM_C_READY_STATUS),
-voltage-swing and pre-emphasis tables, TX resistor and TX band
-configuration, AUX/VCO tables, and the qcom,nord-dp-phy compatible.
+>
+> > Please see the power-domains-child-ids DT property along with the
+> > genpd of helper function of_genpd_add_child_ids().
+>
+> I'm not sure if I understand your full suggestion, so I'd like to map
+> out what I'm interpreting, and see whether the implications make sense.
+>
+> For the DT: it currently looks like:
+>
+>         cpm: power-controller {
+>                 compatible =3D "google,lga-cpm";
+>                 #power-domain-cells =3D <1>;
+>                 #clock-cells =3D <1>;
+>                 ...
+>                 // potentially future additions, where CPM may control
+>                 // an external PMIC or other components:
+>                 pmic {
+>                         ...
+>                         regulators { ... };
+>                         ...
+>                 };
+>         };
+>
+> I think you're essentially requesting:
+>
+>         cpm: system-controller {
+>                 compatible =3D "google,lga-cpm";
+>                 #clock-cells =3D <1>;
+>                 ...
+>                 cpm_pd: power-controller {
+>                         // does this need its own 'compatible' ?
+>
+>                         #power-domain-cells =3D <1>;
+>                         power-domains =3D <&cpm_pd PD_SSWRP_AOC>, /* ~21 =
+more entries */ ...;
+>                         power-domains-child-ids =3D <PD_AOC_CORE>, /* ~21=
+ more entries */ ...;
+>                 };
 
-Make com_ldo_config optional in the ver_ops dispatch so Nord (which does
-not need LDO programming) can leave it NULL without breaking the common
-power-on and set-voltages paths.
+No, this looks awkward. The node has a cyclic dependency to itself.
 
-[BK: integrated Nord-specific DCC handling and link-rate-specific
-AUX_CFG2/TX band values]
+Instead, the "cpm: system-controller" is probably the correct place to
+specify the parent domain with a #power-domain-cells =3D <1>.
 
-Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
-Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
----
- drivers/phy/qualcomm/phy-qcom-edp.c | 316 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 310 insertions(+), 6 deletions(-)
+Then for the child power domains, a child node in DT should be used.
+Along the lines of:
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index d13743e2618e..b9549644fa3d 100644
---- a/drivers/phy/qualcomm/phy-qcom-edp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -385,9 +385,11 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
- 	if (swing == 0xff || emph == 0xff)
- 		return -EINVAL;
- 
--	ret = edp->cfg->ver_ops->com_ldo_config(edp);
--	if (ret)
--		return ret;
-+	if (edp->cfg->ver_ops->com_ldo_config) {
-+		ret = edp->cfg->ver_ops->com_ldo_config(edp);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	if (edp->cfg->ver_ops->set_voltages)
- 		return edp->cfg->ver_ops->set_voltages(edp, swing, emph);
-@@ -1131,6 +1133,305 @@ static struct qcom_edp_phy_cfg glymur_phy_cfg = {
- 	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
-+static const u8 nord_dp_pre_emp_hbr_rbr[4][4] = {
-+	{ 0x00, 0x0e, 0x15, 0x1a },
-+	{ 0x00, 0x0e, 0x15, 0xff },
-+	{ 0x00, 0x0e, 0xff, 0xff },
-+	{ 0x02, 0xff, 0xff, 0xff },
-+};
-+
-+static const struct qcom_edp_swing_pre_emph_cfg nord_dp_swing_pre_emph_cfg = {
-+	.swing_hbr_rbr		= &dp_swing_hbr_rbr,
-+	.swing_hbr3_hbr2	= &dp_swing_hbr2_hbr3,
-+	.pre_emphasis_hbr_rbr	= &nord_dp_pre_emp_hbr_rbr,
-+	.pre_emphasis_hbr3_hbr2	= &dp_pre_emp_hbr2_hbr3,
-+};
-+
-+/* Nord DP PHY register offsets */
-+#define DP_PHY_TX2_TX3_LANE_CTL_NORD		0x00c0
-+#define DP_PHY_STATUS_NORD			0x0110
-+#define DP_PHY_TX_LN0_DRV_LVL_NORD		0x00e4
-+#define DP_PHY_TX_LN1_DRV_LVL_NORD		0x00e8
-+#define TXn_TX_BAND_NORD			0x0024
-+#define TXn_DCC0_CTRL_NORD			0x00c8
-+#define TXn_DCC1_CTRL_NORD			0x00d0
-+#define TXn_DCC_DONE_NORD			0x00e0
-+
-+static int qcom_edp_com_configure_ssc_nord(const struct qcom_edp *edp)
-+{
-+	const struct phy_configure_opts_dp *dp_opts = &edp->dp_opts;
-+	u32 step1;
-+	u32 step2;
-+
-+	switch (dp_opts->link_rate) {
-+	case 1620:
-+		step1 = 0x83;
-+		step2 = 0x02;
-+		break;
-+
-+	case 2700:
-+	case 5400:
-+		step1 = 0x18;
-+		step2 = 0x02;
-+		break;
-+
-+	case 8100:
-+		step1 = 0x5b;
-+		step2 = 0x02;
-+		break;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	writel(0x01, edp->pll + QSERDES_V6_COM_SSC_EN_CENTER);
-+	writel(0x00, edp->pll + QSERDES_V6_COM_SSC_ADJ_PER1);
-+	writel(0x6b, edp->pll + QSERDES_V6_COM_SSC_PER1);
-+	writel(0x02, edp->pll + QSERDES_V6_COM_SSC_PER2);
-+	writel(step1, edp->pll + QSERDES_V6_COM_SSC_STEP_SIZE1_MODE0);
-+	writel(step2, edp->pll + QSERDES_V6_COM_SSC_STEP_SIZE2_MODE0);
-+
-+	return 0;
-+}
-+
-+static int qcom_edp_com_configure_pll_nord(const struct qcom_edp *edp)
-+{
-+	const struct phy_configure_opts_dp *dp_opts = &edp->dp_opts;
-+	u32 div_frac_start2_mode0;
-+	u32 div_frac_start3_mode0;
-+	u32 dec_start_mode0;
-+	u32 lock_cmp1_mode0;
-+	u32 lock_cmp2_mode0;
-+	u32 lock_cmp_en;
-+	u32 hsclk_sel;
-+	u32 code1_mode0;
-+	u32 code2_mode0;
-+	u32 core_clk_div_mode0 = 0x14;
-+
-+	switch (dp_opts->link_rate) {
-+	case 1620:
-+		hsclk_sel = 0x0c;
-+		dec_start_mode0 = 0x54;
-+		div_frac_start2_mode0 = 0x00;
-+		div_frac_start3_mode0 = 0x06;
-+		lock_cmp1_mode0 = 0x37;
-+		lock_cmp2_mode0 = 0x04;
-+		lock_cmp_en = 0x04;
-+		code1_mode0 = 0x8d;
-+		code2_mode0 = 0x27;
-+		break;
-+
-+	case 2700:
-+		hsclk_sel = 0x04;
-+		dec_start_mode0 = 0x46;
-+		div_frac_start2_mode0 = 0x00;
-+		div_frac_start3_mode0 = 0x05;
-+		lock_cmp1_mode0 = 0x07;
-+		lock_cmp2_mode0 = 0x07;
-+		lock_cmp_en = 0x08;
-+		code1_mode0 = 0xf6;
-+		code2_mode0 = 0x20;
-+		break;
-+
-+	case 5400:
-+		hsclk_sel = 0x01;
-+		dec_start_mode0 = 0x46;
-+		div_frac_start2_mode0 = 0x00;
-+		div_frac_start3_mode0 = 0x05;
-+		lock_cmp1_mode0 = 0x0f;
-+		lock_cmp2_mode0 = 0x0e;
-+		lock_cmp_en = 0x08;
-+		code1_mode0 = 0xf6;
-+		code2_mode0 = 0x20;
-+		break;
-+
-+	case 8100:
-+		hsclk_sel = 0x03;
-+		dec_start_mode0 = 0x4f;
-+		div_frac_start2_mode0 = 0xa0;
-+		div_frac_start3_mode0 = 0x01;
-+		lock_cmp1_mode0 = 0x17;
-+		lock_cmp2_mode0 = 0x15;
-+		lock_cmp_en = 0x08;
-+		code1_mode0 = 0x14;
-+		code2_mode0 = 0x25;
-+		core_clk_div_mode0 = 0x0a;
-+		break;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	writel(0x01, edp->pll + QSERDES_V6_COM_SVS_MODE_CLK_SEL);
-+	writel(0x0b, edp->pll + QSERDES_V6_COM_SYSCLK_EN_SEL);
-+	writel(0x02, edp->pll + QSERDES_V6_COM_SYS_CLK_CTRL);
-+	writel(0x0c, edp->pll + QSERDES_V6_COM_CLK_ENABLE1);
-+	writel(0x06, edp->pll + QSERDES_V6_COM_SYSCLK_BUF_ENABLE);
-+	writel(0x30, edp->pll + QSERDES_V6_COM_CLK_SELECT);
-+	writel(hsclk_sel, edp->pll + QSERDES_V6_COM_HSCLK_SEL_1);
-+	writel(0x07, edp->pll + QSERDES_V6_COM_PLL_IVCO);
-+	writel(lock_cmp_en, edp->pll + QSERDES_V6_COM_LOCK_CMP_EN);
-+	writel(0x36, edp->pll + QSERDES_V6_COM_PLL_CCTRL_MODE0);
-+	writel(0x16, edp->pll + QSERDES_V6_COM_PLL_RCTRL_MODE0);
-+	writel(0x06, edp->pll + QSERDES_V6_COM_CP_CTRL_MODE0);
-+	writel(dec_start_mode0, edp->pll + QSERDES_V6_COM_DEC_START_MODE0);
-+	writel(0x00, edp->pll + QSERDES_V6_COM_DIV_FRAC_START1_MODE0);
-+	writel(div_frac_start2_mode0, edp->pll + QSERDES_V6_COM_DIV_FRAC_START2_MODE0);
-+	writel(div_frac_start3_mode0, edp->pll + QSERDES_V6_COM_DIV_FRAC_START3_MODE0);
-+	writel(0x12, edp->pll + QSERDES_V6_COM_CMN_CONFIG_1);
-+	writel(0x3f, edp->pll + QSERDES_V6_COM_INTEGLOOP_GAIN0_MODE0);
-+	writel(0x00, edp->pll + QSERDES_V6_COM_INTEGLOOP_GAIN1_MODE0);
-+	writel(0x00, edp->pll + QSERDES_V6_COM_VCO_TUNE_MAP);
-+	writel(lock_cmp1_mode0, edp->pll + QSERDES_V6_COM_LOCK_CMP1_MODE0);
-+	writel(lock_cmp2_mode0, edp->pll + QSERDES_V6_COM_LOCK_CMP2_MODE0);
-+	writel(0x0a, edp->pll + QSERDES_V6_COM_BG_TIMER);
-+	writel(core_clk_div_mode0, edp->pll + QSERDES_V6_COM_PLL_CORE_CLK_DIV_MODE0);
-+	writel(0x00, edp->pll + QSERDES_V6_COM_VCO_TUNE_CTRL);
-+	writel(0x1f, edp->pll + QSERDES_V6_COM_PLL_BIAS_EN_CLK_BUFLR_EN);
-+	writel(0x0f, edp->pll + QSERDES_V6_COM_CORE_CLK_EN);
-+	writel(0xa0, edp->pll + QSERDES_V6_COM_VCO_TUNE1_MODE0);
-+	writel(0x01, edp->pll + QSERDES_V6_COM_VCO_TUNE2_MODE0);
-+	writel(code1_mode0, edp->pll + QSERDES_V6_COM_BIN_VCOCAL_CMP_CODE1_MODE0);
-+	writel(code2_mode0, edp->pll + QSERDES_V6_COM_BIN_VCOCAL_CMP_CODE2_MODE0);
-+
-+	return 0;
-+}
-+
-+static const u8 edp_phy_aux_cfg_nord[DP_AUX_CFG_SIZE] = {
-+	0x00, 0x13, 0xa4, 0x00, 0x0a, 0x26, 0x0a, 0x03, 0x37, 0x03, 0x02, 0x02, 0x04,
-+};
-+
-+static int qcom_edp_tx_res_config_nord(const struct qcom_edp *edp)
-+{
-+	u32 aux_cfg2;
-+	u32 tx_band;
-+
-+	if (edp->dp_opts.link_rate == 8100) {
-+		aux_cfg2 = 0xa0;
-+		tx_band = 0x07;
-+	} else {
-+		aux_cfg2 = 0xa4;
-+		tx_band = 0x05;
-+	}
-+
-+	writel(aux_cfg2, edp->edp + DP_PHY_AUX_CFG(2));
-+	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
-+	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
-+	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
-+	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
-+	writel(0x06, edp->tx0 + TXn_TX_EMP_POST1_LVL);
-+	writel(0x06, edp->tx1 + TXn_TX_EMP_POST1_LVL);
-+	writel(tx_band, edp->tx0 + TXn_TX_BAND_NORD);
-+	writel(tx_band, edp->tx1 + TXn_TX_BAND_NORD);
-+	writel(0x12, edp->edp + DP_PHY_TX_LN0_DRV_LVL_NORD);
-+	writel(0x12, edp->edp + DP_PHY_TX_LN1_DRV_LVL_NORD);
-+
-+	return 0;
-+}
-+
-+static void qcom_edp_dcc_disable_nord(const struct qcom_edp *edp)
-+{
-+	writel(0x06, edp->tx0 + TXn_DCC0_CTRL_NORD);
-+	writel(0x06, edp->tx0 + TXn_DCC1_CTRL_NORD);
-+	writel(0x06, edp->tx1 + TXn_DCC0_CTRL_NORD);
-+	writel(0x06, edp->tx1 + TXn_DCC1_CTRL_NORD);
-+}
-+
-+static int qcom_edp_dcc_calibrate_nord(const struct qcom_edp *edp)
-+{
-+	u32 tx0_done = 0;
-+	u32 tx1_done = 0;
-+	u32 tx0_mask;
-+	u32 tx1_mask;
-+	int ret = 0;
-+
-+	if (edp->dp_opts.lanes == 1) {
-+		tx0_mask = BIT(0);
-+		tx1_mask = 0;
-+	} else {
-+		tx0_mask = 0x03;
-+		tx1_mask = 0x03;
-+	}
-+
-+	writel(tx0_mask & BIT(0) ? 0x07 : 0x06, edp->tx0 + TXn_DCC0_CTRL_NORD);
-+	writel(tx0_mask & BIT(1) ? 0x07 : 0x06, edp->tx0 + TXn_DCC1_CTRL_NORD);
-+	writel(tx1_mask & BIT(0) ? 0x07 : 0x06, edp->tx1 + TXn_DCC0_CTRL_NORD);
-+	writel(tx1_mask & BIT(1) ? 0x07 : 0x06, edp->tx1 + TXn_DCC1_CTRL_NORD);
-+
-+	usleep_range(200, 250);
-+
-+	if (tx0_mask) {
-+		ret = readl_poll_timeout(edp->tx0 + TXn_DCC_DONE_NORD, tx0_done,
-+					 (tx0_done & tx0_mask) == tx0_mask,
-+					 50, 10000);
-+		if (ret)
-+			goto out_disable;
-+	}
-+
-+	if (tx1_mask) {
-+		ret = readl_poll_timeout(edp->tx1 + TXn_DCC_DONE_NORD, tx1_done,
-+					 (tx1_done & tx1_mask) == tx1_mask,
-+					 50, 10000);
-+	}
-+
-+out_disable:
-+	qcom_edp_dcc_disable_nord(edp);
-+
-+	return ret;
-+}
-+
-+static int qcom_edp_phy_power_on_nord(const struct qcom_edp *edp)
-+{
-+	u32 val;
-+
-+	writel(DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
-+	       DP_PHY_PD_CTL_LANE_0_1_PWRDN | DP_PHY_PD_CTL_LANE_2_3_PWRDN |
-+	       DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN,
-+	       edp->edp + DP_PHY_PD_CTL);
-+	writel(0xfc, edp->edp + DP_PHY_MODE);
-+
-+	qcom_edp_dcc_disable_nord(edp);
-+
-+	return readl_poll_timeout(edp->pll + QSERDES_V6_COM_CMN_STATUS,
-+				  val, val & BIT(7), 5, 200);
-+}
-+
-+static int qcom_edp_set_voltages_nord(struct qcom_edp *edp, u8 swing, u8 emph)
-+{
-+	writel(swing, edp->edp + DP_PHY_TX_LN0_DRV_LVL_NORD);
-+	writel(emph, edp->tx0 + TXn_TX_EMP_POST1_LVL);
-+
-+	writel(swing, edp->edp + DP_PHY_TX_LN1_DRV_LVL_NORD);
-+	writel(emph, edp->tx1 + TXn_TX_EMP_POST1_LVL);
-+
-+	return 0;
-+}
-+
-+static const struct phy_ver_ops qcom_edp_phy_ops_nord = {
-+	.com_power_on		= qcom_edp_phy_power_on_nord,
-+	.com_resetsm_cntrl	= qcom_edp_phy_com_resetsm_cntrl_v6,
-+	.com_bias_en_clkbuflr	= qcom_edp_com_bias_en_clkbuflr_v6,
-+	.com_clk_fwd_cfg	= qcom_edp_com_clk_fwd_cfg_v4,
-+	.com_configure_pll	= qcom_edp_com_configure_pll_nord,
-+	.com_configure_ssc	= qcom_edp_com_configure_ssc_nord,
-+	.tx_res_config		= qcom_edp_tx_res_config_nord,
-+	.set_voltages		= qcom_edp_set_voltages_nord,
-+	.dcc_calibrate		= qcom_edp_dcc_calibrate_nord,
-+};
-+
-+static const struct qcom_edp_phy_cfg nord_edp_phy_cfg = {
-+	.is_edp			= false,
-+	.aux_cfg		= edp_phy_aux_cfg_nord,
-+	.vco_div_cfg		= edp_phy_vco_div_cfg_v8,
-+	.dp_swing_pre_emph_cfg	= &nord_dp_swing_pre_emph_cfg,
-+	.edp_swing_pre_emph_cfg	= &edp_phy_swing_pre_emph_cfg,
-+	.ver_ops		= &qcom_edp_phy_ops_nord,
-+	.phy_status_reg		= DP_PHY_STATUS_NORD,
-+	.bias1_en_2lane		= 0x03,
-+	.tx2_tx3_lane_ctl	= DP_PHY_TX2_TX3_LANE_CTL_NORD,
-+};
-+
-+
- static int qcom_edp_phy_power_on(struct phy *phy)
- {
- 	const struct qcom_edp *edp = phy_get_drvdata(phy);
-@@ -1144,9 +1445,11 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 	if (ret)
- 		return ret;
- 
--	ret = edp->cfg->ver_ops->com_ldo_config(edp);
--	if (ret)
--		return ret;
-+	if (edp->cfg->ver_ops->com_ldo_config) {
-+		ret = edp->cfg->ver_ops->com_ldo_config(edp);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	writel(0x00, edp->tx0 + TXn_LANE_MODE_1);
- 	writel(0x00, edp->tx1 + TXn_LANE_MODE_1);
-@@ -1529,6 +1832,7 @@ static const struct of_device_id qcom_edp_phy_match_table[] = {
- 	{ .compatible = "qcom,sc8280xp-dp-phy", .data = &sc8280xp_dp_phy_cfg, },
- 	{ .compatible = "qcom,sc8280xp-edp-phy", .data = &sc8280xp_edp_phy_cfg, },
- 	{ .compatible = "qcom,x1e80100-dp-phy", .data = &x1e80100_phy_cfg, },
-+	{ .compatible = "qcom,nord-dp-phy", .data = &nord_edp_phy_cfg, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, qcom_edp_phy_match_table);
+cpm_pd_child: power-controller {
+      #power-domain-cells =3D <1>;
+      power-domains =3D <&cpm PD_SSWRP_AOC>, /* ~21 more entries */ ...;
+      power-domains-child-ids =3D <PD_AOC_CORE>, /* ~21 more entries */ ...=
+;
+};
 
--- 
-2.34.1
+>
+>                 // potentially future additions, where CPM may control
+>                 // an external PMIC or other components:
+>                 pmic {
+>                         ...
+>                 };
+>         };
+>
+> Notably, this requires a new node because I do not want 'cpm' to have
+> its own 'power-domains' property -- doing so would create ambiguity for
+> the other functions within this multi-device (i.e., it would appear to
+> be describing domains that should also attach to the clock controller,
+> reset controller, irqchip, ...).
 
+Not sure what the problem is with that. We have plenty of cases where
+a device node represents a provider of multiple types (clks,
+power-domain, reset, etc).
+
+In many of those case, it also make sense to spin of an auxiliary
+device/driver per provider type from the parent platform driver.
+Except that it makes sense from high level point of view, it also
+allows us to put the clock driver in the clock subsystem and the
+power-domain driver in pmdomain subsystem, for example. You should
+probably do that here as well, if it makes sense of course.
+
+>
+> Is this structure what you're looking for?
+>
+> If so:
+>
+> This adds a little complication to clock handling. CPM clocks have a
+> dependency on power domains. This is easily expressed today, where
+> clocks come from the same 'cpm' node and can simply look up their known
+> firmware-ID -> PD-ID mapping directly on the same node. Now, they need
+> to find the 'cpm_pd' subnode for this. Doable, but would require
+> teaching multiple drivers to memorize the 'power-controller' subnode
+> name or some similar scheme. Is this what you'd like to see?
+>
+> (Or alternatives that seem worse: expose each clock as its own node,
+> solely to attach 'power-domains' properties to them.)
+>
+> For of_genpd_add_child_ids(): because these will be self-referential /
+> intra-provider children, it requires that we expose PDs
+> (of_genpd_add_provider_onecell()) before linking the parents properly
+> (of_genpd_add_child_ids()). That seems dangerous, and a regression from
+> the current driver proposal. (We could possibly special-case
+> 'parent_args.np =3D=3D np', but this gets messy if you start assuming
+> genpd_xlate_onecell()... If I'm going this route, I'll see if I can fix
+> this.)
+>
+> Let me know your thoughts, and I can try to prep v3.
+
+See above.
+
+Kind regards
+Uffe
