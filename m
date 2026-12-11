@@ -1,88 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989461;
-	b=vV85K9cwapjiW/aCuWHCSmdEtPGnA1hUgz82fw0q2X2xuBHcHoNrhYw8Zk/WX6zB7u66
-	 IyHtEfcXDlaocRKQDSQDAcrraHMscSTGHrE/LvcEN++lrSmKGpEumCV1qlgtaDPBKtiNK
-	 yEqVRat7rgecpuP+ERWfGNwRNR29rZuSWnZ0Z9v7iwVg7EZgmR5q09IMqCgO1IZUZxabu
-	 U0AK9tqhoIe62Lx5wSi4LlcwThgboT8EOiaCRd42mIbIW5/j+DBpoV3TzjpR9dIt3EYVX
-	 ZxKV0WaTzrWNV2ScehxPOb31g622HC58JExPas9DJTNQrQLF3ZV8PMjNNHpEXZCAhWw==
+	t=1796989688;
+	b=aRu6zQ83FJHZEk2hBL1pz4WjhRaiuFBl0oJbK0RkEp6fLdvBEgAHaV3DHhMc7i5XhtpD
+	 DBn56ND2V3Lo7v2McF6QjQWedOKIFYHUvXVnzmaGeHTjy5fIygOIn2v3w+PPKAcQuTVC6
+	 HsazN9z2l/5H3gbtsW4dJDBs+aw4kgwgly6BkE0t+yLztEebMzGkw417S71RXezyfeObK
+	 tJ8VdCj+AQgOreFmFYIIYM3HgDoOflX9s6at1P4O4/g9D41AS5cCa8PRzYzVYm0QRP7qH
+	 Bch7B41e3+01xP544Zllkll7w/7DUQM+6osQf5MZBHq2RRLY1o2x/aXWDEBZi+cpaMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
-	b=EqbYl5H8EBuop47TpWgIHAYYirYUkhAGybj2iRwc87ZBqf8GgkWut2DVzLTAQGfdbzYh
-	 ArFLp9/ffAI2oacS3OBW6veLyvZCyuzwHTETpXOY6f+UFDJdf1Zaoo9EzhrBXDrHJKRnH
-	 yDq/gE3qaS1ce5/6kOO0FtFsjmr0saZL3IquJk37BD2m8mPB0RB+CF4PdBkIq7v3Iuclr
-	 0DZtzWoRzHdw031ndY0XFSiAnTnn7bH27bqMQukdKltKdUuDaTMzMtoFol41rpPQ6H1S2
-	 87sSthvn82ETlmeic94Vh4Z5yPC/eNJpydUPE72UU+loeznRT/vPsCC+otVA8dLHZOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989688;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=FzDekZQF8Jsldy5fISWb3ZEcSup90LTHt6PN8D43l3s=;
+	b=yr5WrczPnJuZ7LmeApP2e7ntBMB3akaZziCpdf6E7/vLSJLpFF8Y9gFds6A/wVL99OFC
+	 RbmLYZkpv0ULbCHk3kUmNnHvbNun2rjFgypf5WLLJS47wo+bfRBwnfEjKkbGI1L175hQ2
+	 TDKLtICx1P5qcUjEQG4YhbcZRmln4qysMwNsv2rjo/zTXTV5YEGOvfQskly/CLZL3TOwX
+	 o1iTakzl/gA2u+C74l2dCA2CC9GUfN8YtRnGHHK3455CjdegER/39R8SY2hbnBxZ6GLAI
+	 AT2W9AjVUzukZqLTi7Ff24nO9+PZs4TuX1utuCa74EaGA6NCzVVbrVtJWstNd0Z90wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RmIUWsGD;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2A5606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B2A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7256606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7256606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so6932745e9.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:44:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796989459; x=1797594259; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
-        b=KjWlpe2N5+ww7rlWYFWHZJtAiTqgWL7l2YmhOlMyrS1KKlKq9xs0NK1ufX7LPukVjG
-         EeJvG5sGV7+Rg8LOKIlDCziOrPEj7HlC4M0RFgwUelsxzuOYtWvXiUgFeTCwkRM4Euj8
-         m5+qO80ot5zr+55j8MnlDH+iHz3fjyE0Lp+YO7KPCj5Lj0RuKXa+WLVX/x4tE10KcABi
-         M0Ng/t0CAp9f2EC3YQu0H0mDegeMUwlMizV2IXELgX0FhDzuh+VHz3Ea000gacS+L/IF
-         AUdDFx0GBCILdqFOI24ZShicsWYPTfk4qtSPSKmO7V2iunupjIQ3NZFvq4QyOm3K9zi7
-         w23Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989459; x=1797594259;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
-        b=OijTIJw+Pl9ME5vo5DhETplzAPI+M4N0r+usQOvUnqje2p/mJRcmW4jFocNIt7RhYP
-         ulaj+DJAuQillqQmocRhq5xLvyjaYCEIhViQP2uYIWg+Z2Y1Gg+rGPzyIutKhAPTfJ+x
-         mw+3xyPu7dUG4cAz/d4p1Q551JvDUYqxjeqpm+g9wSw2Esf7+qGyKUk5Zznb0YU7pY2T
-         4j0sFM0vTDPwOGZCb9UWxhZBBQ0mMHfI3IL6dKQhn9ysx6vsGLtnmVZAu+7YeTD3/WuW
-         qAuA2DZGRCkZ7vjpRieq2AdueoaXMyy7HgIzm+PuA4PJcI7LhWo2OC+kvxYA2arvkJQt
-         p9vg==
-X-Forwarded-Encrypted: i=1; AL+hErFYM/Qmd9huTLPald+IdCIgXJNvL14bWj3Calf4wrBbuwUPF7ZEQeuAKXDXAmXi2sba5TB47Wv53Nth@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tVZreCyfScRcTdvNCi0i7p9U/BhyKbx06LJHj4AGg9UdjWxQW
-	+wZlb5GjdIGoonZh89G7ru4JVozziV1+P3MlWaU78RY5Kjo1y57bxdbmwRKG+FfE10k=
-X-Gm-Gg: AZFdTZeCycyGnAsVga+5Ci/fEk2olGwTwfGlsI3mh2P8TaBQhj2RE4t9oShM5RE75/O
-	9/IJNY6f3aN51K5hBi/ecaZ0JfO6SPV6JvmCsHCAWo+5s6O+jKKuJNlNuRtAja7b5K3Qkw3PAVH
-	/7WE5eJgX/YZ1snC9V+rBywnXPqbrPcLZBz+KpQfmEeJqOH5+2UBbBmCvNwqCXvgPwckiNNmHAz
-	SwQCws3N3Gbe4mFufqMOqKt+mFuNZE4pnVh4uSvuvLRUUERCF1Ovbmugqf77Rsnu6Pq6HtOt5kS
-	8pQS805pLOqE/DXWC7Fy1t5YaBr1oFzubW2sWhTlB8HpImEAYikoLYW6WusfCFvad8WDBToiQ3e
-	R2g1tTXO7E6GgE7ikKtu2ph7PYTap4HzY2iwJw3i2xnvLFdYy9NYcSFZ4mU3PLz286Xt8LjOc6k
-	kVm6RYiTUb9tJGaswGLTF33RPx2W+vTI4K/KyT9BQ41FadCX0LLAVdPr2dts2r8nlqDZQy31OXg
-	CMbNKrH64Cy7whNGaRV0gusoTdfpwJiDPUijcNxrmKfR0B9W9dGPpKYiubx9QEyB3OwUDYImChB
-	FFpShI2l1mNFOy4g1tLDQO2fVr2POZWXKbNYZbk=
-X-Received: by 2002:a05:600c:c0c9:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bc27a20122mr36262265e9.12.1796989458794;
-        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm41071955e9.1.2026.12.11.03.44.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
-Message-ID: <67456838-60e7-4789-877c-fde9e922c621@linaro.org>
-Date: Fri, 11 Dec 2026 13:44:16 +0200
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RmIUWsGD
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0BEBA4E41968;
+	Fri, 11 Dec 2026 11:48:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C4F7460223;
+	Fri, 11 Dec 2026 11:48:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B35D111ED0066;
+	Fri, 11 Dec 2026 12:47:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796989683; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=FzDekZQF8Jsldy5fISWb3ZEcSup90LTHt6PN8D43l3s=;
+	b=RmIUWsGDmSbX/4zLOOXrMXj3Ub0BFO/gV+qLN50Ck/nlPkPAzYFrYCw7qTGe6Yt/RvhqnB
+	Ux9bdzIp54L3vvotKLcTODT4sVByKECks3pTKLuZq8bm+TwoklpYh54YYKfj/vdE3dDESa
+	69EfDDpZ7Vc2lq0wtKfcliDa8TAom8ZhVH1GAutJLFXv3DCwBP6QJqP27SXmeWMqNH3CJf
+	t6awV6kqZWruZOHayQHdTN4aN/+AlUmYymufEwRuenC9+dLR3TPKF911E58qRgsOfeEiVO
+	sObSi0eYVO7ZHwANFcwOvqc5gi1sLZm/6QqBacfYDRcLZsgKumonPx4G9Er0wA==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v8 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Fri, 11 Dec 2026 12:47:49 +0100
+Message-ID: <20261211114750.102115-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,64 +77,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] dt-bindings: mailbox: Add Google Laguna MailBox
- Array
-To: Douglas Anderson <dianders@chromium.org>,
- Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Joonwon Kang <joonwonkang@google.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Brian Norris <briannorris@chromium.org>,
- Peter Griffin <peter.griffin@linaro.org>, Conor Dooley
- <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org
-References: <20261211025619.3129204-1-dianders@chromium.org>
- <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
+From: George Cherian <gcherian@marvell.com>
 
-Thanks for addressing all the v3 comments!
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-On 12/11/26 4:56 AM, Douglas Anderson wrote:
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-cut
+v8:
+- Rework IP description message
+- Only use "pci177d,a067" compatible string. The other ones did not add
+  any value.
+- Moved the DT example's reg/ranges property before #address-cells and
+  #size-cells.
 
-> +  Conventions will be supported with a small number of properties specified
-> +  for each mailbox.
+v7:
+- Drop part of the description which was too implementation-specific
+- Reference /schemas/pci/pci-device.yaml and set unevaluatedProperties: false
+- Rename top-level node in example to pcie@0 and add device_type = "pci"
+- Use "pci177d,a067" as the base compatible string
 
-Nit: a short mapping from the conventions to the properties would help
-DT writers, e.g.:
-  1 (RX):            google,rx-payload-words = <N>
-  2 (TX):            no property
-  3 (half-duplex):   google,rx-payload-words = <N>
-  4 (queued RX):     google,rx-queue-payload-words = <N>
-  5 (queued TX):     google,tx-queue-payload-words = <N>
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
 
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
 
-cut
+v3-v4: No change
 
-> +    properties:
-> +      reg:
-> +        items:
-> +          - items:
-> +              - multipleOf: 0x1000
-> +                description:
-> +                  0x1000-byte aligned offset of this mailbox's client register
-> +                  window within the region mapped by `ranges`, matching the
-> +                  mailbox's index in the array.
-> +              - description:
-> +                  Size of this mailbox's client register window.
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
+---
+ .../bindings/mailbox/marvell,mhu.yaml         | 61 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
 
-Nit: since the windows are 0x1000 apart, "maximum: 0x1000" here would
-catch an oversized window in the schema rather than at probe time.
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..a87f4319c106
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  The AP-SCP Message Handling Unit (MHU) provides the mailbox communication
++  mechanism to the system, and is generally used to provide an implementation
++  of SCMI.
++
++properties:
++  compatible:
++    const: pci177d,a067
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie@0 {
++        reg = <0x0 0x0>;
++        ranges = <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
++        device_type = "pci";
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "pci177d,a067";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 65e8a4b5c90b..8f6f98acc8fc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15825,6 +15825,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
+ 
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
+-- 
+2.47.3
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
