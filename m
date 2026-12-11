@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962321;
-	b=N3/L2w6Uzq34SJ03qk7usE/+c7CugZUKlIXkNGqrq89Benvy+FZpraxq4arKek3pAOsD
-	 gcohpjpdPDyXME9D+5WroDd2S6KBLra9NUjBVejqMRnZwDBmAP2tNL/1pgyifTWt9T1Nl
-	 QUBv1qxPwNXf9V9r8ox0ueZyPB+fQ2wsxDjn8ZI54X650bUKKiaV7TFaGLVVFctT79xSl
-	 rzHTSQLW+PiQsXqVBtodnatMv7SwRCRVCnNWqnKfGYvwROGbUss3dZbFz6VIqV/T4ksLN
-	 myvOqXKzKhzsX4E1jdtyWNTYHn44KCMy92m9e4+e+eWKF3BVxZpC/YjVRflJdKBZwRg==
+	t=1796962323;
+	b=j7MJS9XNfe7fbvc+Nl7UAIWx+tQ2jNEDhxqsPDvgjKdZHI/dnob8N4E7N+btHFRmpc9+
+	 /fXA9figLjEdAeI5YA3EkDDtUAQnJ6VCX4NkPGS/ERND7LB2XvHD61SgqIU1CklWVIb1s
+	 jEGg4setEv0+HM0A2rWvMiZssdGEVDG/A62LzY6lHy5Dcekx55plbQ7ZZxLkP3eBs//Nk
+	 DzNgUzYpqnEOUsFIQyzbsAhz4EYKB4RnlpCL1JKehVdaz0CYSi6RKR/R5KwhQ+r67NgXT
+	 n3LoSfyN3nNmH9L9cnaAQbAl3kFiAHr75+douhICH4uTtAkjpNIXe6GivZYDSdJqrhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962321;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gatoPdBhU+pJJpPK6LwKiuNJSpv2CZhbpR015Fnsvl4=;
-	b=KleGM+9/tV7WaZKZBpI8kVgFOb1RFNTtIs0M+8CZb413SeKjKD41fAsebsVsyJHMh06X
-	 Ur4Cv+En3TVyAwa7DyH1O5LAybWmu4g7tocmulATbKgYlOs1AQ1mt9mwW3A0cS+oAgDl1
-	 ITYlP1gq+3L/xSeiVj3gtIHQgxlkl5v6oBWHHYF6ih+yCc7UAsX98wGyCU3zxzlSR4nl2
-	 LKpYwdNJ6PzEKN6+KcpyxI00yO2QHMHA/ff6rDuCH00MNjFyD8hUF+whu6Nm/C2UcKtlo
-	 ywMHbYMxh9z2p/5vASjbiAx5KOYGgU9l0Vm4URqIHAdjMPfi0I0rS2UfrNfvsiJZdTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962323;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=WIqOoYXptf+ZuXmzFpV5h4HuXY0pv3IsMeTeTV2xut8=;
+	b=JtwGZIGbvTSxipQLim41rdS+/I9xbAzo5x05dlJG2WCQQKeiiO/2NlakWBUiheWe6lMK
+	 xYDLueWuhzUE3Cs4A37LLxGor6KqYwOSKrBhNTvSIJUvZcV1ek14jPIxPMOozC4CTEipg
+	 dBYZ7ArzoLVo6nRDFA5tt08EYbTwVFdO2b4r3IS+/4ZP4mKCk0O6UL2SQ9+a+iNhj9RVb
+	 nYTNTXCHFaPcNx+9AOB8PSX3D0xmM0H2/46+rQovYYO0jEWIZ5cQHr32wKB24fcShC4A0
+	 F8H9pOaUAMUtUr4utNSNzEXk0vKzcwyXQh1vf9cVTBeIA/mbDYUaa5puB2US5TUwjJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbLtd4K2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wQhfWTmL;
+	arc=none smtp.remote-ip=91.218.175.10
+Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15CF606A31A;
-	Fri, 11 Dec 2026 04:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08BF606A32E
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A08BF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbLtd4K2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317061F00A04;
-	Fri, 11 Dec 2026 04:12:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962321;
-	bh=gatoPdBhU+pJJpPK6LwKiuNJSpv2CZhbpR015Fnsvl4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cbLtd4K2D+q8eeLFAraYjD/YY2ZkQK5Zm3x9c8UDG0DXiYZuB1x8U3NdXug/dd8sx
-	 3nEb5u5fbIcDdtcUIUnwWH+a/VhYAT4mpnLUcIHLIQFxHfVh5EsxX4fvfr5fg84JUU
-	 bn6jC6K2K4OlUxMl4G0bdbixydl9fpXC7LHz9rXiMBOT0g9t7bxHKyFZfKv9H33mwx
-	 HC8//MNt6eB/gbCbyCa5CMdZsywZjY4AbP32EK6cuCWJb4ruU6aIHXIawZBmGBTdHO
-	 BAU3ksDM/wa0WrR4D8gb9T77X07AJTU3YT/40PhTn8uo8ghPWIPi7vxCIBIrDO7Baz
-	 ztd7C77hLW4uQ==
-Message-ID: <sashiko-outbox-262557@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/10] ASoC: codecs: aw88461: use named delays and poll
- timeouts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211035836.2233433-7-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261211035836.2233433-7-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wQhfWTmL
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aKiyhbkgyh1GJw0jmGL+msPZafQdaGtBpw5nXChIysA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796962320; v=1; x=1797567120;
+ b=wQhfWTmLbrYHys1mM4x/NBcbJE6IFgAVrBcjKpJ7yhO9o7jFJWoAP9hxGOts/po0cVhwnDsD
+ I/fCFtFaVaR7vA065qGX34GLiwuRjTXQVQhCKFammigh4CtlA49Fpuo/zZ5TZaBgR/ZSwNkPBW4
+ 4zn9i3YRitFARF5Kt/670fho=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7dc4da12370700b1;
+	Fri, 11 Dec 2026 04:12:00 +0000
+X-Mizu-Trace-ID: 7dc4da12370700b1
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 04:11:55 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v3 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <cover.1796958811.git.akhilesh.patil@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,101 +66,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:12:00 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] ASoC: aw88461: fail probe with -ENODEV when optional dvdd
-  supply is absent
-- [Medium] ASoC: aw88461: skip power-down in aw88461_shutdown() without
-  reset GPIO
-- [Low] ASoC: aw88461: aw88461_start() reuses TXEN delay macro for AMPPD
-  settle
---
+This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+dioxide) sensor driver in IIO subsystem. 
 
-commit 43ff2942d1f33854f803bee444c833aed5ab8d7b
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Patch 1: Adds bindings for this hardware
+Patch 2: Adds driver code for acd10 under drivers/iio/chemical
 
-ASoC: codecs: aw88461: use named delays and poll timeouts
+Why new driver under iio/chemical ?
+I have checked existing chemical drivers from iio/chemical.
+Many of the drivers are for other vendors and are I2C based with
+different register layout. They do not match with serial interface of
+acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+with a different protocol. There are few drivers with serial
+interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+command positions, padding, checksum calculation, supported commands, reply etc,
+all differ from acd10. Given the above differences from existing drivers,
+it is my judgement to add a new driver for it.
 
-This commit replaces numeric delay, fade step, and poll timeout literals in
-the AW88461 driver with named constants and adjusts the PLL lock timeout
-and mute delay to match the vendor driver.
+Quick overview of acd10: 
+- This is CO2 sensor based on NDIR technology.
+- Can measure CO2 concentration up to 5000ppm
+- Supports serial interface over UART with 1200 baud rate. 
 
-> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-> index 6ee9568c8e5c7..153ed9ba6041a 100644
-> --- a/sound/soc/codecs/aw88461.c
-> +++ b/sound/soc/codecs/aw88461.c
+Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
 
-[ ... ]
+Protocol: 
+acd10 defines 4 types of UART frames - read co2, get software version,
+get instrument number and set single point calibration.
+Frame format: fixed header, length of data, command code, Actual data,
+checksum. Response from the sensor follows same format. 
+Total length of each tx and rx frame for 4 commands is fixed and defined in
+the datasheet. Driver uses this information to write and read from
+sensor for each command over serdev interface.
 
-> @@ -279,7 +291,7 @@ static int aw88461_start(struct aw88461 *amp)
->  	ret =3D regmap_update_bits(map, AW88461_SYSCTRL, AW88461_AMPPD, 0);
->  	if (ret)
->  		goto down;
-> -	usleep_range(1000, 1200);
-> +	usleep_range(AW88461_TXEN_DELAY_US, AW88461_TXEN_DELAY_US + 200);
+Testing: 
+Driver is tested on Texas Instruments am62x sk board with sensor
+connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+bidirectional logic translator is used to interface with 3.3v IOs of
+am62x. Values are read using iio sysfs interface. Also I have blown into
+the sensor to observe sensor output increase due to CO2 in my exhale.
+Waveforms for read co2, get sw rev and get ins num commands are
+validated on logic analyzer. 
 
-[Severity: Low]
-Should this wait use its own constant (such as AW88461_AMPPD_DELAY_US)
-instead of AW88461_TXEN_DELAY_US?  This delay is for AW88461_AMPPD to
-settle, whereas AW88461_TXEN is not written until later in aw88461_start()
-after the ready poll, so reusing AW88461_TXEN_DELAY_US couples two
-unrelated delays under a misleading name.
+Slight deviation from datasheet: 
+For command get software version, datasheet mentions frame length of 16
+bytes including D11 reserved, however it is observed that sensor sends
+15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+bytes. Hence, this is handled in the driver.
 
-[ ... ]
+Scope of this series:
+Driver supports reading co2, getting sw version and instrument number(serialnumber).
+As sensor serial protocol is fairly simple, I have intentionally kept receiver
+implementation simple. Single point calibration and preheat implementation is left for
+future contributions and are maked as TODO items in the driver file.
 
-> @@ -647,9 +659,9 @@ static int aw88461_probe(struct i2c_client *client)
->  	ret =3D devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
->  	if (ret)
->  		return ret;
-> -	usleep_range(1000, 1200);
-> +	usleep_range(AW88461_RESET_DELAY_US, AW88461_RESET_DELAY_US + 200);
->  	gpiod_set_value_cansleep(amp->reset, 0);
-> -	usleep_range(2000, 2500);
-> +	usleep_range(AW88461_RESET_SETTLE_US, AW88461_RESET_SETTLE_US + 500);
+Changes in v3:
+- Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
+- Coding standard/style changes: remove extra commas
+- Removed sw_rev[] member from driver state structure due to it's
+  limited usage.
+- Directly printed sw rev from drv_state buffer and printed it as %.10s
+- Made vcc-supply as required property in device tree bindings, updated
+  example accordingly. 
+- Split MAINTAINERS file entry between dt-bindings patch and driver
+  patch.
+- Reviewed AI tool Sashiko reports.
+- Link to v2:
+  https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
 
-[Severity: High]
-Does aw88461_probe() fail with -ENODEV on boards that omit the optional
-dvdd-supply property?  Just above this hunk, commit "ASoC: codecs: aw88461:
-support boards without RSTN and a default image" added:
+Changes in v2:
+- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+- Added regulator support in driver.
+- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+- Dropped device.h from include files.
+- Initialized all enum acd10_cmds members explicitly.
+- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+- Removed obvious comments from acd10_serdev_transfer().
+- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+- Used guard() instead of scoped_guard() inside acd10_read_raw()
+- Arranged _probe function's local variables as per reverse xmas tree convention.
+- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+- Used dev_err_probe() to handle err during probe wherever applicable.
+- Clean up of devm_iio_device_register() call from _probe function.
+- Added section "Why new driver" in cover letter of the patch series.
+- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
 
-sound/soc/codecs/aw88461.c:aw88461_probe() {
-    ...
-	ret =3D devm_regulator_get_enable_optional(&client->dev, "dvdd");
-	if (ret)
-		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply=
-\n");
-    ...
-}
+Akhilesh Patil (2):
+  dt-bindings: iio: chemical: Add aosong acd10
+  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
 
-devm_regulator_get_enable_optional() uses OPTIONAL_GET, which returns
--ENODEV when no supply is defined rather than falling back to a dummy
-regulator, so treating any non-zero return as fatal breaks probe on valid
-devicetrees without dvdd-supply.  Checking for ret && ret !=3D -ENODEV (or
-using devm_regulator_get_enable()) would avoid failing probe when the
-supply is absent.
+ .../bindings/iio/chemical/aosong,acd10.yaml   |  36 ++
+ MAINTAINERS                                   |   7 +
+ drivers/iio/chemical/Kconfig                  |  10 +
+ drivers/iio/chemical/Makefile                 |   3 +
+ drivers/iio/chemical/acd10.c                  | 384 ++++++++++++++++++
+ 5 files changed, 440 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+ create mode 100644 drivers/iio/chemical/acd10.c
 
-[Severity: Medium]
-Does aw88461_shutdown() leave the amplifier powered on and unmuted on
-boards without a reset GPIO?  With amp->reset now optional from commit
-"ASoC: codecs: aw88461: support boards without RSTN and a default image",
-aw88461_reset() calls gpiod_set_value_cansleep(NULL, 1), which is a no-op:
+-- 
+2.47.3
 
-sound/soc/codecs/aw88461.c:aw88461_shutdown() {
-	struct aw88461 *amp =3D i2c_get_clientdata(client);
-
-	aw88461_cancel_work(amp);
-	guard(mutex)(&amp->lock);
-	aw88461_reset(amp);
-}
-
-Because aw88461_cancel_work() only clears amp->enabled and cancels
-start_work, shutting down or rebooting while playback is active (or
-unwinding via the devm aw88461_reset() action) leaves the amplifier active
-until power rails drop.  Falling back to aw88461_stop() or aw88461_down()
-when !amp->reset would silence and power down the part over I2C.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035836.2233=
-433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D6
