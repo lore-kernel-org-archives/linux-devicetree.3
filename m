@@ -1,96 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007725;
-	b=4pPphH1/cgjzKgQbYS7elMyTsJRHDllZhgDrB96tjZK1iDrh/99CgI1iPjvjsSEhD37C
-	 QeS2sNeWltLZc0GCpILmngk2Z0qK/ZndOBfZG3d+jTbG04dhedl+UvD3nAo+kJVhWRU17
-	 6glnOvVwOa0PPJrnCQ1u83jSegNU9E8/AfRkde7ookGXRTtd6xG5BN6vC9Slgs20vW3Ew
-	 4R6AjP4qv8cwrcDIy1P+YTiOvUHxTiO0RhzbXj5xPVi/xaTd4Wvuai2ZwsBkELyIhIJTO
-	 q/lW6mOx29IafVxerU7CbogRcGq0VuzfnIu9Zx5Nox2RsWC/SEW/vuxX+MMSruBN6dQ==
+	t=1797007757;
+	b=bLLt8YxgkVO7VjQZpr8Tpz9ru2ZzyPI1rWM7slR9bOD0OsStT3GUX6CH5MkKl/ZL4uku
+	 9R88REaoSP654nMSuXaiUvSbezTGaKmUwDlBN3bBrmB++/RR0E60nsL9HARozl3jF2v1O
+	 74PJ3RS4k3B+ZR4N1zfI8gj2wXzZqqse/VrnG+4/JoZS0k6tFJCeNI3ldvICT/JnOMHuY
+	 lG1zjPxokT5kGpJ/tiMD3RtMkRM0ot7meoDbsshk90HcY6RRos6i1sigaKAEIADbeaDAi
+	 d4gUvXXDAy827ALuaWvYU1jLTe8nZrU+87weF1pK2Rxh5Gyg+48uhNVFNcus5HrDd9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007725;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5fp1EjVUkaE8AEYWbS5dggh+UodhynUiPx1tvVXOrWA=;
-	b=Aay59INdYl0z9jOqVPoERAGOOKo0vwi+wRVOvkOoxdvR0TMroCjBeAc4e2LMGxg4l6eo
-	 pO7INHMDwKyzhBga5dYVaRQCPD17FrVhBTJ9BbIDfOc+DYt6k/O1ID1umpw23dD27wE8z
-	 jgivZQ6UlWzasKbFetYrt0odTgPbijV2T9egeoQR2Tbn15EgSwbLRtufgMwvxyGBDGZ2x
-	 HQZ4Rr6zo/RO48ZhsmSyM+o4XSztR3mFs3+SFu7/vHkz+/ZBm9WJ2CTsk58K5+1hnxHVm
-	 y6rF+Ll8fhow7en075oyVvu7kc6dL/3864i98DFJmJh124aR86/gH59LmZWJycC8OkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007757;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=tUltWd054D7cRJgoKd6UzVCWN85VN90dnkLCfqBn3vw=;
+	b=NA0aJYlqPDwqWY2ZHDmTZgqdzJhH8weBMoWrqhaKHqj7Ry1+cK9y+NSAzuN/xIUXBT4A
+	 BmpgLdwQIZnMx8dx6rrMBOoEym4md4h7vnCn6PxWCGp3t9W9jM41ZfzdFE2VPBBjxt6dT
+	 Mg3bFUYGqq+vvA+IV8Xc2N3vXU8+6W5mwXIMOP0JdbJYD4P4fWhEDPr/BoLAnD2+0X/7D
+	 hf4TGyhP0rKfACxEsjpZ5iSmMZceIJDR6AJcCFrTyKbUfjOXPMtJiof37SiVtDfMHJez8
+	 tHHtvHzgW7hUiFnVCcSSWxS3LEjmqAsy0PWSmrKd030/mj+Dfl7GelSApPYUhQOHMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pEdp7eXC;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCXh29Y9;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F202606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F202606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347BA606A681;
+	Fri, 11 Dec 2026 16:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347BA606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pEdp7eXC
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1397ad3d891so528689c88.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797007724; x=1797612524; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5fp1EjVUkaE8AEYWbS5dggh+UodhynUiPx1tvVXOrWA=;
-        b=pEdp7eXCq2cryvz57A/Zb+5U/pNo+lRoY/Vo9eIrptHKbdeDKoLmZ1yZnxcgZCg6jp
-         m9WgdFCzw4wjm29EN9ZNaxjZuTWcR0CfYIGdaG48Q0M0UanqV5S67l+ED5q3cr2LyhBz
-         6lqzdzRVGmLfZSwvVRqe15+EDicCsWOHhJpMDNwBFRRqS0B4oVtJ/xRv/scm8Lr834fK
-         BnwIJr4PEU8cW+yw21GZxkMUUao2upbwYzVGj9XGd4SEO8//hmaS3hpnQageEjWgwrPt
-         lT8i5bQaYBFFwz+P724kSyTv3uJPEXqTZK5/nP6wCYtnDiw5HXm+jNX1tiQ8dWKT4p7j
-         e1zQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007724; x=1797612524;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5fp1EjVUkaE8AEYWbS5dggh+UodhynUiPx1tvVXOrWA=;
-        b=oZiEWxvGPnbCnaFDuncIttT9qvE9FuHoWSb0Zgv32PipEWk6YwHaA0xAq2uB8oXbUv
-         njjs8ew0/6dLgWIzCOIn5hmSakR0R4RaOTgbrEGWDVmTFuDcrtD8W4Jwz85Klj9H7vCu
-         N/HbhG4JaEJ59Q12himq9RaTpXJB2Bujt0++euCKanMeWge0W8mEy/NhEcF4AfO5GKGn
-         +r6Zd/AN2uSgq+1JJ+PvJMtpdeMFajBe7BKsVtvsk0alpDYHzMbqP7f24lpFLWmAwUmO
-         M2ehwLM+V4nyV6+XJNofGoNM5GrBKRqQp0SlJ27ET1sqT2RWB73QXjq8ge2oB3quTLCB
-         SY3A==
-X-Forwarded-Encrypted: i=1; AL+hErGncrb5OkHc+dFwMPpXY3wkOOI97GqbSX17wZZH2ToL3bslEBhzO90IYtDZKPHGIFNSJxifsOvBsuEa@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5+JSXWDAExJSpjj9+J0oUP2xWy/Qv8Hoy9aDQrf4zN6Y4g1ur
-	Dw2b0g8eIJK4YqkMNjer7KU0dgv5Exmn1se9ZMpWI7SO7faB0upaLCNDhPTqEh49
-X-Gm-Gg: AZFdTZe7UqA3CH8KEBGDVhp/s+OYypx+6wVUyi4ebOy7cD1K0ByzngP7oGLBrtnhqSM
-	m9DhVKDtDEEhPaoOo5iA1pPzLwOAtLu+y7VxEEe6O4/DwAs48ttFJO0uzJPdX1exR7DHxdl1FHI
-	3VJkhxX2p20EquT4jDTIe1FpsKnFVtxLEDqXscnrP+jsEOEVKPXpGS+8WpXzvMBh3ovjY9Ik/uW
-	bxb5V3zwFaAM9AVMUOBcHMCmUDCztM11OI+zmcKpF+zI8dg3sx1yKvnNeDTeOreW27FXtNwf1iu
-	Ct6rKqAOD84iBKp/AfSsZTdN5JF/ehRLAhaMfOmQ0b/u6g025S7Bzvjamh8TGB1VjLia/tanM5A
-	pMikjIafIXDzVGcnyE1rE67nKQcRrEG1Vn6yTZz+7WbFistTNLsD2JPJH1k2NDYf6qZnstw84uN
-	p7Jl4OJNaOZ3iJIxmBIVBAgJnVK6HKH7D0Slaaf3Yq3YJBGHnIE75ZiQc6reknPh0jS4lq2N9Qf
-	X3Kj+jQuv+7oIXhWDCurjgt5wpMz16Ww5M7/RusLzo5COcJm6wP+ACEAd60BM7LRu/3zoUf8Q61
-	5QGEaTNKS2xT4GCCyBXGnmDr30Zq62wTLqMP
-X-Received: by 2002:a05:7022:ec4:b0:1b5:e787:3178 with SMTP id a92af1059eb24-1b614de9ec1mr3359811c88.22.1797007723931;
-        Fri, 11 Dec 2026 08:48:43 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b61f4f8786sm237399c88.13.2026.12.11.08.48.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:48:43 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>,
-	devicetree@vger.kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org
-Subject: Re: [PATCH] dt-bindings: i2c: img,scb-i2c: Convert to DT schema
-Date: Fri, 11 Dec 2026 22:18:22 +0530
-Message-ID: <20261211164829.33871-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <sashiko-outbox-263381@kernel.org>
-References: 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCXh29Y9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797007758; x=1828543758;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=MoK6uwAE66gzUKur0g5eGzy7pe6gA5WTUTn7dzagAdM=;
+  b=NCXh29Y9RUUQuAFbYjpGVRW14cxblornKnQsYsS2ExmGIB3U1fWUwU+r
+   Hp9agiEBE2FN89nrqHmLhOSuSEP6i3HwfF0rOnNroQA3UmjGWseeaAFb1
+   u1zvLk9oeibZUAU+ZYaKIgyETU4qCWBJBgzA7+kqN9C8hCtGcl5Fm0U2l
+   cox+KEkEi2DMUUTbff+OVG9AxbqoOPC8rQjngu5nhbe7NnnLduGJ2mUI3
+   3zrlaPzW2LdvKZvxEALGO8uIWnGWYnGNdDjaGe+PbrnCaGBb3QYoQwh0r
+   5p2uyNRjwYLv0ucN59fGPddk73lZNIoUwC9QjAIkSKlb8XfhhETsajZ4+
+   w==;
+X-CSE-ConnectionGUID: vB2XBf3jSuCqs+wPfBjsPQ==
+X-CSE-MsgGUID: dsQ99tj+SeagY4bi5KriPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="790221"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="790221"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:49:17 -0800
+X-CSE-ConnectionGUID: ozmzWs+9S2WEFb/LSiWKww==
+X-CSE-MsgGUID: JnEDhTfaQ+SYXvNmZjb3iQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15688117"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:49:13 -0800
+Date: Fri, 11 Dec 2026 18:49:09 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <axwphVelkMnQDDK5@ashevche-desk.local>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+ <axwoSf5fnPYJHDlm@ashevche-desk.local>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,30 +86,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axwoSf5fnPYJHDlm@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 11 Dec 2026 12:25:56 +0000 sashiko-bot@kernel.org wrote:
+On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: i2c: img,scb-i2c: interrupts ordered before clocks
-> --
+...
 
-> [Severity: Low]
-> Should clocks and clock-names be listed before interrupts in properties,
-> required, and the example node?  DT binding schemas and examples follow
-> the canonical property order (compatible, reg, clocks, clock-names,
-> interrupts).
+> > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&drv_state->lock);
+> > +
+> > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
+> > +	if (ret)
+> > +		return ret;
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261211122116.279507-1-ankitkhushwaha.linux@gmail.com?part=1
+> > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
+> > +	drv_state->inst_num[10] = '\0';
+> > +
+> > +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
 > 
+> As Jonathan already pointed out, use %.10s.
+> 
+> > +	return 0;
+> > +}
 
-Hi,
-let me know, if any other changes needs to be done.
-I'll send v2 patch including above fix.
+Ah, now I see what you have done with that. Why not use the same buf size as 10
+and use actually sizeof() instead of all these 10:s here and there?
 
-Thanks,
-- ankit
+So, it will be "%.*s", (int)sizeof(...), inst_num. You don't need to consider
+it as a NUL-terminated string at all.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
