@@ -1,74 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010001;
-	b=OvE9pkKhlbCKhX977SNKHJGeFPoGi2P0np29h8UnQ1h0Dq0Lv9bRU/KiSZWt5e1WgECh
-	 J7445+Po/gP1HFbLL4xbDJBAUDF9pOllJlfxQA32/WcfFXB9V1MFkKFw6mhS7C4IjKyrl
-	 XiongMNk0ELn+XSwkvebSs9Rykf50C8FD7ZFM9xWH1jG6KQo9hs12GaxG+bsLcAc1OQxc
-	 iwIMUz0rHM600K0LBk4W23r1kL9wCRMEmmApqn8PPYzjxKxgX+t9LgE3mPFIA1B+uBtej
-	 5CwT4yYNBF70FV+T5NaJCoeW16xoDEO/6lvyJ8mg7GVABPfKZVukXFFs5mCCkRV9Mwg==
+	t=1797010065;
+	b=Cf7XvHF9/EI2v5pMwv6Uaip2Ak/QANqRInXbkyQMVxGASTKmAjW4U2aHkN2Z8Qzdb2F7
+	 AIt2IWcWsXJmBEwQ4QNfc4dx07iloaQ2BGoOuXRGLGd5TgRu+nKxHWG10uOk/nTJi/weC
+	 CXEQp/H7g3qxVYGj+e/vVT17L1vVJwwY1tTd3q1yJQxKtVrh+qwygHTm8Cv8Q5bE9NfgI
+	 yueiLb0bMSE32WLBCUkYjyGu2Gvx6TXu1qZhhVy+IU4fp6oZBFT2Fs9gHsrVDQtVtV1nA
+	 whlSe2pWG1WXdXdWkkIIK/icbVCL0jnfDgr57yxmhORVDvAOnL9dkDZGAF35vuz+2xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-	b=Q8fH4bQ/CzFCjskTlhx1WERCyKTR6xjwHaBiWPz7PpNE//XaD+mJyHRGSALdPDBUlCob
-	 SpgBslbx4TyRPuZyf0ixuEyugJQ1UbtAGLvQ8zMNv613L9mHLhXhHgDlgJQXA14Jm9N43
-	 Obec+a9f3XjAP2kU+0eUXGcgyKDTwhc0TibJYcMtnr8n/PLDwt6ayCkgoTr72ZZcYTLRp
-	 oNTcb+YVqWZOPiNejFs3b6Yz73M7T+LuOmQLNCo2P3vqY14jf/ppEcZ0Avk+jKLbsFydH
-	 2RqQHOYnH/0Y1RnHgjtHuKXgVpyqfR3UkntQ0aPhyWCJEejdr/z4kj7zgrRymOZwkhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010065;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
+	b=WyveI1xdwowggtH4u+5A6LTsXdOwHto8ckjJ+5Y32vkIoL2TgjqclT2Sn8j6wlIC7TUL
+	 lhmWHn4/Zh7LR8IIvgF0aU0SrHHLIOPxUJE+ErsVq3fkv35q6D/PQ9DBikiozmnjwp6XE
+	 G3DHGN6HKA4bDp4xIV3aaBrzbeVa5U8/awPJxIKiz5ywcKk2xZrsRBVYNJ4ezYSbseWfS
+	 jjBHQjhKZOiKqZdfVqXg/gc1GunZARMAU6KaYbRdQ0uEa3gJzga2lVm4HoZNyScQeq/Ep
+	 oSWwwFxmEqgh6YV4pgH2WD0DKyFODp0SLyeWQge62MowYIrfqCfDJd7mzZQcB1/R90w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Va4vp+rN;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11860606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11860606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF309606A336;
+	Fri, 11 Dec 2026 17:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Va4vp+rN
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-923d6121736so23901436d6.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:26:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797010000; x=1797614800; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-        b=Va4vp+rN0d5wauJKwIGFq70OlJYwPeAJjP+9fRZjS73r2Xyzbf9+dO33X04X9Lk4AL
-         +JfwALxvnyTfSUPYLYlBN/b63p+SQvUlADODUlJBrDnBJ/YiRyU1ErFPeFVgMjKpCslz
-         aMw48mZ/6R7cPb0PAKM0mVkzPhRxjJLvEjluPUbUdXemol1pxl0qoRIGWaFHhCrjcoPg
-         YfXtVh9EcirQsSOkkX0HcYdqPdIZb0vRhp3nTorHbJz0AX89kp9J2YRhFtDwlqjJFSmM
-         OTOYY4NjzSP8W71f48RoWH+YTNA/CL0ucwbu/yUQRoFc0IhLrUYeVpwsIzhEQO/GAyyI
-         IVZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010000; x=1797614800;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oIYdQXTzC2bYBVtjICRKzTeh27lVVGA/ej+GDZy/E40=;
-        b=FQMX68auokOXvJ5cLnMIr0wrHLgu9Lo1uXfTvoKcQjf6ckf7RXgEvnoH9fIbGt3NBi
-         i3J5ntHf3aUodbzAhb9dZz06LGy+Yu6SA9N16nXa995Ife2ahzdZxYQO1+tAczhcnIxJ
-         1rNDiFCYAZLwB6vDB88iGUFglzJb0yzS4tRqsHRBUDDy0oi9afaSDneV0Xwz92fQKRUA
-         8WCtO+Br8fSB8P/Z5X1uIeRMgJkM7GIh3sl1U6qUSiNc/GS25D9h9OHTvfoPDKhVFUAA
-         rItBss07zaNe2kUTGzTfWgTDb1X/Z8U/Td9E665OC1DKm3L7f1XiI48nfdAJ27sVd5eS
-         vqdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpY+xkQLCQ6Hr68a74R5q4Z12oOHpDOw7rU0OeZo95R+1/moSpVk0ogQy8uX+Lqw7cY9yqU378+hkm@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x+PAPYd2GXT8j7danvDo0+sAzm8HvOO+SKgparIflpj82u8Wx
-	/bIzOp9hMYVs9fPyTAu7OA5xCFoxwuEgIycUjf9yTMbxPDmM9MjVVij9yk/IRStCE9U+B6QlbKW
-	/zAGmqt+k0A==
-X-Received: from qkfv4.prod.google.com ([2002:ae9:e304:0:b0:947:82e7:f23b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3192:b0:94a:d07d:24e4
- with SMTP id af79cd13be357-94ae6cc1a42mr512424285a.26.1797009999689; Fri, 11
- Dec 2026 09:26:39 -0800 (PST)
-Date: Fri, 11 Dec 2026 12:26:39 -0500
-In-Reply-To: <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSM6wBhF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449BC1F01565;
+	Fri, 11 Dec 2026 17:27:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010065;
+	bh=2fObs21JqtukHx18Fmnz976fptTLQmZeNsrY9gi2Yb8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fSM6wBhFDQ773kCy5EF927DuEUCC7bsJU1QsLJZI6omH9s1E61mYRcAeLDEaQ4aX4
+	 zV4aJUMVGKCFBIxDIOB4dqiuI9EUOkLf4tysPUxBGEIHbjA/BWCjyHLtDqQLddoG4r
+	 2f5p/l5iS9tK54h/QvsjebLYbHENYuj7CMpf2htKxvJ4iiAJx24co7fSpO6Xeu0R27
+	 II3uFLQcqqYIDc6pzD+BVncR2RX/Qb9DnIOwr7KLXlI2TxUqy0oxwseO+TD5/bCI2i
+	 hTtGsbDh5U/GwckU+JKcwgS6AClt6Fq3btHcoNgkKvTvc8TQy8I0KlfhXQvbWpl/b+
+	 0XoB3XX4eFIhQ==
+From: Brian Masney <masneyb@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, John Crispin <john@phrozen.org>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Christian Marangi <ansuelsmth@gmail.com>, 
+ Vitaliy Sochnev <sochnev.v.74@gmail.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+ Rajeev.kumar@airoha.com, upstream@airoha.com, Weifeng.xu@airoha.com, 
+ zhengping.zhang@airoha.com, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261211074444.1685895-1-john@phrozen.org>
+References: <20261211074444.1685895-1-john@phrozen.org>
+Subject: Re: [PATCH v3 0/6] clk: en7523: add support for Airoha AN7589
+Message-Id: <179701003017.65042.1978040369076910049.b4-ty@b4>
+Date: Fri, 11 Dec 2026 12:27:10 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,90 +67,53 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
- <willemb.1aa76eaa374e4@google.com> <CH0PR02MB7867340B2D16A419CDBA015483532@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.25acf6a5fafd@google.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, Willem de Bruijn <willemb@google.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1441; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=+nPEQc+Ri7/tr4HzogZfvMxUn9QZSDgCW9Lkum1zgd0=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJljLrXRX6ccK3s2JnHzw+fignca6Lya191Rh/jfsW1x
+ dfun06P6ShlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAi038wMny/X+E96ZXOxUmb
+ vrP1MSfui1+qeXixUCfX4dBMdqYFq78zMsz8OOn+t1D95RPeSzyMuLja2upEtXip2W5f2UCpq2z
+ iTPwA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Selvamani Rajagopal wrote:
-> Willem,
+
+On Fri, 11 Dec 2026 08:44:38 +0100, John Crispin wrote:
+> clk: en7523: add support for Airoha AN7589
 > 
-> Thank for your comments. First, let me acknowledge that SPI issue need not be
-> major or permanent failure. There can be transient errors. 
+> This adds the clocks and resets of the Airoha AN7589 to the en7523
+> driver. The SCU is close to the EN7581 one, with wider mux fields,
+> different base rates, a few new clocks and a third reset bank.
 > 
-> And this issue has been raised pretty much consistently during the past few submissions. 
-> I think we have given the same answer to push back. If SPI read/write fails, how do we 
-> recover? How many time we want to try to recover? Should we re-try once? How about 
-> for other SPI read/write calls elsewhere in the driver. These are the questions we 
-> contemplated before pushing back.  
+> Patches 1 and 2 are the bindings. Patch 3 moves the clock registration
+> of the AN7583 into a helper and patch 4 is the AN7589 driver side,
+> which uses it. Patches 5 and 6 are for the MDIO controllers, which sit
+> inside the SCU register space as children of the clock controller: 5
+> allows the child nodes and 6 creates the devices. The AN7583 needs the
+> same.
 > 
-> Hope this is ok. If not, certainly we can re-submit with the changes you suggested.
+> [...]
 
-Can you review this part in particular:
+Applied, thanks!
 
-Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-driver lan865x_set_hw_macaddr() already does)
+[1/6] dt-bindings: arm: airoha: add AN7589 chip SCU
+      https://git.kernel.org/clk/linux/c/865292ed0b2e
+[2/6] dt-bindings: clock: airoha: add AN7589
+      https://git.kernel.org/clk/linux/c/81ecee41ba3d
+[3/6] clk: en7523: factor out the AN7583 clock registration
+      https://git.kernel.org/clk/linux/c/27bb6b05140c
+[4/6] clk: en7523: add support for Airoha AN7589
+      https://git.kernel.org/clk/linux/c/10c33ffe29cf
+[5/6] dt-bindings: clock: airoha: allow MDIO controllers under the SCU
+      https://git.kernel.org/clk/linux/c/250abca0ae98
+[6/6] clk: en7523: populate SCU child devices
+      https://git.kernel.org/clk/linux/c/caff890fe7bb
 
-If that shows an easy path to resolving this, it is preferable as more
-robust.
-
-If not, fine to leave imho.
-
-> Sincerely
-> Selva
-> 
-> > -----Original Message-----
-> > From: Willem de Bruijn <willemb@google.com>
-> > Sent: Thursday, December 10, 2026 6:23 PM
-> > To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>; netdev-
-> > bot+sashiko@kernel.org
-> > Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
-> > support for S2500
-> > 
-> > >
-> > > The error is returned to the caller. Recovery requires further SPI transactions,
-> > > which may also fail, so we would prefer to keep the current implementation..
-> > 
-> > Not sure if too paranoid, but seemingly easy mitigation:
-> > 
-> > This holds only if the SPI bus has permanently failed, not for the
-> > transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
-> > is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
-> > s2500_set_mac_filter() disables slot 0 before issuing four separate writes
-> > in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
-> > disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
-> > Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
-> > RX stays dead even across ifdown/ifup.
-> > 
-> > Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-> > driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
-> > s2500_open() is a few lines and cleanly handles transient SPI errors. Note
-> > also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
-> > adjacent registers (16 and 17) and slot 0's mask never changes after
-> > s2500_init(), so the live update doesn't even need four writes.
-> 
-
+Best regards,
+-- 
+Brian Masney <masneyb@kernel.org>
 
