@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005442;
-	b=ANTgAEzhcLz+fYC3GhKWGQQMhrflHq9BzfirNZZtz3dvhr18f5i+ijTBDDTDzQJIVTdO
-	 xNetq9E0Pp+09/0w0jGEYvb/MAkoS3jwSc88Pe87ov3+o1cZFcALxnN7WkiuKZjpUGT7T
-	 a2NxC4SiQpTihRvOkG25ylGj8+IQ+jwMMo0W4Gog3a5m8S3IEh9hndj455xyPyKl9g4Lr
-	 j00JYsLZAqvzY2hJlqxlgtIDC3uEADDH1YRSu8ZcTtQAgLrKUUmMpJ2+4lKyguZe6jb8E
-	 vTyVRsA78OwzWls+lh/z3hiTFUnGAAvefJcQe2ZSicItt7B6CY8ynxXjJMZ8LJGqa7g==
+	t=1797005564;
+	b=kmi90P/GgVhbp7vjr7xlqRkbDPkzwS+0Cd6gMPssiJm7fvq9KjR6HjwUYnGGakPDKaXE
+	 NgnivtlfxBcWAbZcRb+K0d/miSNE6sjABaAO0TbuiemQ8HU2NT1Gj22gGQRlggRlSBc18
+	 doB6OZt/VTlEfZCHmfWTFYdmNUjUOZPvJJ+Agi6Y1y6tSerj0KMncuCMqkdQ3ZHejblL9
+	 fetCK5boe3YxHm81EdfotAo7ubMAAI6jhAJpkCAD/EMn3WE7pz+b7MdCBQ9hzsJwOFnqq
+	 MR10oH2fF7hkwpDPvkKd/y+ty2rWiFSRkh6GmJUHSRGDUCZZTgCs65vCTWoLkrLwBdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005442;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
-	b=QdQbZLVXV0zffPyal9Ur+6sVPy+6C9muB+hL8uqPqktOQzltJND4l1gnWMgqc4+tNxgE
-	 5dTfEBjozgHSiqTwkP1GANOEblYcXu7SxM6y5giegGRDp5m5KwKgLtlzxqS7VJhSUKVZF
-	 AnS4gjiD6gnLV5rWdte5zbrs1ulf7KVwpcKKVpIqXmIwllflkr948lS5SEZDVaBmrC5eF
-	 aKtwd0P7/9ckfbIDtG4XwnUb9e3jnwfgIbQjHc5nk5J8bkIKZjVQr02jZIJYvk9wYJUyY
-	 Hp3CU36Gw2AKJdXuCkKaGzGM3C3arY5IHB+QrxcGMhHkRKaGpinZJYBWKe4SHsL1FUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005564;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=;
+	b=lPZL41RDh9QXiLwuQ+PFDtPzWMT9/StUoRyQkBvE3zLuONKYJN8e/LW0g43vh6mJ75Aa
+	 zz/NvXkSCNwmDgcZ5EiQgHmE8QCXo/YRoiiwIrYzIy0UJFiE52ck6MRUC1dHcB2jNzPaL
+	 mepW97x2ikmQGj7O73lNrxrVSlbXJI4IaMCTqc3xicyZrUWPYfcgj8tjmmClzT8qhPyrz
+	 2MCQzBzIV+MlQIA5f2xaQiZ3goKJRpn69u0z5c0AXJIT8XzKY9EaCcVKfK/+hgKf311BC
+	 zhqyQrhf93Ifjf0FiMW6C87RonkUW2+Y/PYSIWDBHhHh+3twqGa4XJfoxloN7/6jd4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ayj+zjNx;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BDC606A31A;
-	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5CE606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5CE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjAMEpKb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAEC1F01567;
-	Fri, 11 Dec 2026 16:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005441;
-	bh=LCPeJ4jCENX9swesTCXvBIe7kVAuxJku+QUuVG9B5Bs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kjAMEpKb3N80Tl0LWCNEPW4WOBaZpF3fz7PN4zpuratH216MyFlF0yiwqGRrgHEGw
-	 lfX4AEFQzifObUSBK0oZ7A+H6v9bFfETqzhbp3jJkVP4xK3gcw9u3yDvXzz+dCfJZz
-	 jSrt6NTRwglXIhloRW7jkKXsQ8igDsJwdQ9vlbhNKiFS9az4IBPQtZK4Y5BUv4Q5RX
-	 yiHRHwzSAi7qBNTPj2aWHY8e+eSEx+0wVxxSCtL9NmElY6UAhjWVgE+dfEAHxOGzpg
-	 xj1SFflfdcVez9XEt8k+UscWU842bgbuPZ927VpAr2upaanfB4jmTNG6jumGM68NNR
-	 HCIn2U70vXivQ==
-Message-ID: <sashiko-outbox-263922@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY
- addresses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabio Estevam" <festevam@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
-References: <20261211155536.916824-1-festevam@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ayj+zjNx
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc20334795so10294185e9.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:12:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797005562; x=1797610362; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=;
+        b=ayj+zjNxA2s6jvUQsyrc+iKpDBIWxCfuRHiwuENGwBTxjP09eaGpBw40pqbEWwUgTt
+         FaSZCMcBM9vgjOsuwguQTAtbi21nptNULaSAlioOo2haIq3WCpPvyzYTqDBbnq/nuV9o
+         SNhidmIR6tma7eFakliCw3+BKvan10l2tAO4E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005562; x=1797610362;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QREmowjWx/skeZQ0ROGFLN/TaDVL5uybXEVJgEeQ1pI=;
+        b=Y0rMjK/z5KD2PH5VgomvqWISf4DLBuFCrBR3zaUNqnHgQUD17bR2U503RIM9CpnUu/
+         AWSnicienxNpoLPKjIvz7DbokGUHzQay7Hq3p3u1LoD+60EbAos8R8SsSsF/ecjCgc5c
+         nEM9Q167ChlczwiJESvNSaVsmJHiPJetPTGlY7sTGixPvCStBy2Ee2oQOdQWmCUo7Zlv
+         UHb8a7rE+g/2vkACG+clI0vdaa08teRpo2dB9Zi0Z6pSqeKg0SJ1m7tmPdDUjuzNcY6M
+         /GXGthFCGI/GIIaQfdP0szqwd0SYrlpJkPbVSOqNAOR71GLeqihMYxHlhOCtZOE/m6P1
+         g0fw==
+X-Forwarded-Encrypted: i=1; AL+hErGwVeuEPFA1S6YzL9ex2J2CTkOA/3IPQI26dGw96DSPJfi5SdgM9VBekBZi+pG1xLwNTU7bnZj70dgJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z/obyTeMxJJsXVGWN9PstelvTJjwQqbWTy5rNtFvyMLxIfkQRcC
+	mytDHEd3uVYci0Rc6R01KSz8g5m70m2SdctjbgXFkNsvtzH3S3bH4j+6/9pIIedzo6ZNRLj39a7
+	PyM/s
+X-Gm-Gg: AZFdTZfLUX+EsjdlsP63e8ChCHq/+EI1rXsD6zvqM7QYwIL41Qch9FXXXOOBlbmWnwo
+	gaJGAhdjOfn9ym2PneVEcflIzEF/q9uLF746ao0yEng0N+boBQXYfF/cGSKddC8tosN9F4WwFVK
+	tu5eMbWM9HruodQJXgWrJ7jVWNE7b1yOPj7rFSQVhHV+2FxsSrBNqoDfw9U5i7VARMnL8ch9OeC
+	Mb1rU0XC46KWBjl0Gnuv0tkIXbXaaipp1lBJo7KTSfBtOD94BtC9ASdbdjAMqfTjMP+JAFM2xbw
+	EGSFnyMDkL9Oy5rAnnZAJe0Htnccfjf4W4zF6islqutXabAkvVzagwgOnUssXdBCrA5TPn3e/6b
+	kau1EtFfmkRquVpNO16LTzBpadf1DJHsLM9ZVo8ImNYpQg9c2bClYPuvkIo1Q6P8u7RdhvHMGDT
+	O/U+biRbj9r+fD/K5o/9WExgFV1QXgHw6iPCSikUESlJlpjoARN/NKqZaHAR1SRexpRCeimPMbO
+	iOzrq5LS+bvihwtvSziyVIstue5Q/23XcqIhQ7kbagesnAc9APvOquJU+UbgFor14B9fVZqZRlG
+	5Fa12fYqpVoj13ZEufa94F1UQm64cUlzVov/es5BOcVdHhk9r2cME+q+TA4MuWhpZUu4pGrNZvZ
+	JtpeK4DfwzG8FQratHoLZ/6tIaHwzaLro3jriGAyQrZpJ7ogLyQIos5QHCvwkxcsfkY1k8qfPBN
+	LcmHLeBZBCYYKlDNOqSjLX
+X-Received: by 2002:a05:600c:8b8c:b0:4bc:866:305 with SMTP id 5b1f17b1804b1-4bc27b8ad0amr64364765e9.25.1797005562164;
+        Fri, 11 Dec 2026 08:12:42 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-50-146.pool8288.interbusiness.it. [82.88.50.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342348818sm6568922f8f.33.2026.12.11.08.12.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:12:41 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>
+Cc: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>,
+	Gabriel Fernandez <gabriel.fernandez@foss.st.com>,
+	michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Philippe Cornu <philippe.cornu@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH 0/2] Make the LTDC RGB output work on STM32MP235 and STM32MP255
+Date: Fri, 11 Dec 2026 17:12:32 +0100
+Message-ID: <20261211161237.1651668-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,73 +112,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:10:40 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: imx6qdl: omitting phy-handle exposes fec_probe()
-  dev_id leak
---
+On STM32MP235 and STM32MP255 the LTDC pixel clock is selected by the
+SYSCFG DISPLAYCLKCR mux. The series [1] registers this mux, which is
+the "ref" clock of the LTDC, but nothing selects its source, so only
+the LVDS output works.
 
-commit 244aea896ddc139ee8443b6236c8e6fb40361f47
-Author: Fabio Estevam <festevam@gmail.com>
+This series applies on top of [1] and makes the RGB output work too.
 
-ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
+- Patch 1 uses the LTDC kernel clock as "lcd" clock in place of a
+  fixed clock, which is dropped as asked by Gabriel.
+- Patch 2 lets the LTDC driver select the pixel clock source according
+  to the encoder it feeds, as asked by Yannick on the previous RFC [2].
 
-This commit moves the Boundary Devices i.MX6Q/DL FEC MDIO PHY descriptions
-into a shared imx6qdl-boundary-fec.dtsi with candidate addresses 4 through 7
-and removes phy-handle from the four board devicetrees so FEC attaches to
-whichever PHY responds on the bus.
+Tested on the Engicam MicroGEA-STM32MP257D-RMM board on top of mainline
+d06ce6f1eb5e plus [1], with both the LVDS (26 boots) and the RGB (21
+boots) panels. Without this series the RGB panel never works.
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi b/arch/arm/=
-boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
-> index cebfd622df688..409fc889fbcdf 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-nit6xlite.dtsi
+[1] https://lore.kernel.org/all/20261211-ups_mp25_clk_syscfg-v7-0-f7b709d9eb76@foss.st.com/
+[2] https://lore.kernel.org/all/20261028135915.2665857-5-dario.binacchi@amarulasolutions.com/
 
-[ ... ]
 
-> @@ -181,34 +182,12 @@ &fec {
->  	pinctrl-names =3D "default";
->  	pinctrl-0 =3D <&pinctrl_enet>;
->  	phy-mode =3D "rgmii";
-> -	phy-handle =3D <&ethphy>;
->  	phy-reset-gpios =3D <&gpio1 27 GPIO_ACTIVE_LOW>;
+Dario Binacchi (2):
+  arm64: dts: st: use the LTDC kernel clock on stm32mp235 and stm32mp255
+  drm/stm: ltdc: select the pixel clock source
 
-[Severity: Medium]
-Does removing phy-handle here (and in imx6qdl-nitrogen6_max.dtsi,
-imx6qdl-nitrogen6x.dtsi, and imx6qdl-sabrelite.dtsi) break PHY attachment if
-FEC is re-probed?
+ arch/arm64/boot/dts/st/stm32mp231.dtsi |  6 ------
+ arch/arm64/boot/dts/st/stm32mp235.dtsi |  2 +-
+ arch/arm64/boot/dts/st/stm32mp251.dtsi |  6 ------
+ arch/arm64/boot/dts/st/stm32mp255.dtsi |  2 +-
+ drivers/gpu/drm/stm/ltdc.c             | 21 +++++++++++++++++++++
+ drivers/gpu/drm/stm/ltdc.h             |  1 +
+ 6 files changed, 24 insertions(+), 14 deletions(-)
 
-Previously, phy-handle caused fec_enet_mii_probe() to connect via
-of_phy_connect(), which ignores fep->dev_id.  Without phy-handle,
-fep->phy_node is NULL and fec_enet_mii_probe() uses fep->dev_id to pick a P=
-HY
-on the MDIO bus:
+---
+base-commit: 05d2d5c9c01b9912e9be79be0ba644104f3f4543
+branch: stm32mp25-ltdc-rgb
 
-drivers/net/ethernet/freescale/fec_main.c:fec_enet_mii_probe() {
-    ...
-		/* check for attached phy */
-		phy_dev =3D phy_find_first(fep->mii_bus);
-		if (fep->dev_id && phy_dev)
-			phy_dev =3D phy_find_next(fep->mii_bus, phy_dev);
+-- 
+2.43.0
 
-		if (!phy_dev) {
-			netdev_info(ndev, "no PHY, assuming direct connection to switch\n");
-			phy_dev =3D fixed_phy_register_100fd();
-    ...
-}
-
-In fec_probe(), fep->dev_id comes from a static dev_id counter that
-fec_drv_remove() never decrements.  Because fec depends on ocotp via
-nvmem-cells in imx6qdl.dtsi, unbinding and rebinding imx_ocotp unbinds and
-re-probes fec through fw_devlink with fep->dev_id set to 1.
-
-On re-probe, phy_find_next() skips the sole PHY on the bus and falls back to
-fixed_phy_register_100fd(), breaking real Ethernet PHY operation until rebo=
-ot
-or reloading the fec driver.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211155536.9168=
-24-1-festevam@gmail.com?part=3D1
