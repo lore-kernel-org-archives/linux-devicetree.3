@@ -1,71 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989093;
-	b=UVo/u1k7JoKhqxg5YktjtrhldbNOT18ROpWIrMxH1yeQgacdZwJavP1m5Qnt97zxGZxR
-	 YCXAKfqDpke+D4sLDfiqU9tiDa1qyY25U1rpwKBWvVxraaaO613UqBDCKvDDaeVlt4MFH
-	 anU/z071UjLTIV4kHullK1tgeAUuDlBJ9q/j1ajM7+no/Klx3JP56Yddgxat4gIAzBNfU
-	 +NpVKgv90tR7sKNkKj3FrCvcvqvvRtDXqtvfOhj0Jujsrht8k19lrGFq1MAKX4lPzUjlU
-	 5XYcE3f+GSVJPt9xejdKL9Cf8whdmw/cuHpiYg31Q2AGLvP+UVyXaXe8hhlcVuxuIlw==
+	t=1796989461;
+	b=vV85K9cwapjiW/aCuWHCSmdEtPGnA1hUgz82fw0q2X2xuBHcHoNrhYw8Zk/WX6zB7u66
+	 IyHtEfcXDlaocRKQDSQDAcrraHMscSTGHrE/LvcEN++lrSmKGpEumCV1qlgtaDPBKtiNK
+	 yEqVRat7rgecpuP+ERWfGNwRNR29rZuSWnZ0Z9v7iwVg7EZgmR5q09IMqCgO1IZUZxabu
+	 U0AK9tqhoIe62Lx5wSi4LlcwThgboT8EOiaCRd42mIbIW5/j+DBpoV3TzjpR9dIt3EYVX
+	 ZxKV0WaTzrWNV2ScehxPOb31g622HC58JExPas9DJTNQrQLF3ZV8PMjNNHpEXZCAhWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989093;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ml9SPYHC96BrHnuz7gA8muEakJEr3NjHolEgFQ6QYh8=;
-	b=kfZi8v+BiwvLPdosT81K7dsLLPTDrIXtHEhhRTm0js7zt9miDzg+G57Vhu+hKtxHbA/n
-	 LTdW0Le4kJn3n4w+KBKJ0gNCuT/8omECIa9DJoLDKd8eenr8uiEjUD36XXdi8Cnr9Q6Ft
-	 71oAsumtE1WZ/Q4cOOwTT2QTFF0pocgQn3U7Av5W2c9cXLSPjs1PVUc0uS+MegyklMLuK
-	 BUYtgrNz3lo+XQIRCrINTQHmOWpNHaLyfWhrNetXd1uHZUt/jxS8yzZBaJxVV3BOnpspH
-	 j21FGqcydxDQW2OPdVstVWe17v1zKeVu4TOGReZTvpoQWb3YK/2k/OwI85qS8ESiSqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989461;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+	b=EqbYl5H8EBuop47TpWgIHAYYirYUkhAGybj2iRwc87ZBqf8GgkWut2DVzLTAQGfdbzYh
+	 ArFLp9/ffAI2oacS3OBW6veLyvZCyuzwHTETpXOY6f+UFDJdf1Zaoo9EzhrBXDrHJKRnH
+	 yDq/gE3qaS1ce5/6kOO0FtFsjmr0saZL3IquJk37BD2m8mPB0RB+CF4PdBkIq7v3Iuclr
+	 0DZtzWoRzHdw031ndY0XFSiAnTnn7bH27bqMQukdKltKdUuDaTMzMtoFol41rpPQ6H1S2
+	 87sSthvn82ETlmeic94Vh4Z5yPC/eNJpydUPE72UU+loeznRT/vPsCC+otVA8dLHZOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rDS9t0KX;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4120606A31A;
-	Fri, 11 Dec 2026 11:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4120606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2A5606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:44:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B2A5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rDS9t0KX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=Ml9SPYHC96BrHnuz7gA8muEakJEr3NjHolEgFQ6QYh8=; 
-	b=rDS9t0KXCIxueeg8BlLxKWY4+1Bjr6oL+/H+EU66Ura5mmf88aOPdLuwKirzIv8Q8WQhP+bx01M
-	naumBGod04RzSxdufWBVXjipsAC17aDs6+ESe1JrXThC8XmKuo/bhC4rjwIHwGoYMO4KT/bI7nZ2G
-	stAVS4kEWe4bVGHIlNWgn37vT6RHOWpZ/qaa+dmn3WzmUlp0deypR5USai6xWCIFUKoVNIwuu4Vs+
-	LjrPgivs9vJhBVaDvLjkcOvfkB/gUqX+M/bRzS82Lvr/msKuha+tA7YYzeAvgfxRK7cYfbVlAlOdv
-	1DdD3Iz2H9phGmd75FVLDtNGIXetxGeSPcPQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbywq-00000008216-1mav;
-	Fri, 11 Dec 2026 19:38:01 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 19:38:00 +0800
-Date: Fri, 11 Dec 2026 19:38:00 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: aousherovitch@rambus.com
-Cc: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>,
-	Joel Wittenauer <Joel.Wittenauer@cryptography.com>,
-	Thi Nguyen <thin@rambus.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-crypto@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v10 4/5] crypto: cmh - add AES skcipher/aead
-Message-ID: <axvgmBk1rv7MQAXt@gondor.apana.org.au>
-References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
- <20261201-cmh-b4-a-v10-v10-4-400aeae79195@rambus.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KjWlpe2N
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so6932745e9.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796989459; x=1797594259; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=KjWlpe2N5+ww7rlWYFWHZJtAiTqgWL7l2YmhOlMyrS1KKlKq9xs0NK1ufX7LPukVjG
+         EeJvG5sGV7+Rg8LOKIlDCziOrPEj7HlC4M0RFgwUelsxzuOYtWvXiUgFeTCwkRM4Euj8
+         m5+qO80ot5zr+55j8MnlDH+iHz3fjyE0Lp+YO7KPCj5Lj0RuKXa+WLVX/x4tE10KcABi
+         M0Ng/t0CAp9f2EC3YQu0H0mDegeMUwlMizV2IXELgX0FhDzuh+VHz3Ea000gacS+L/IF
+         AUdDFx0GBCILdqFOI24ZShicsWYPTfk4qtSPSKmO7V2iunupjIQ3NZFvq4QyOm3K9zi7
+         w23Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989459; x=1797594259;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MEmUZ15bndFxktT1DRp/CGFifDT6JN9RGs/91UboRLg=;
+        b=OijTIJw+Pl9ME5vo5DhETplzAPI+M4N0r+usQOvUnqje2p/mJRcmW4jFocNIt7RhYP
+         ulaj+DJAuQillqQmocRhq5xLvyjaYCEIhViQP2uYIWg+Z2Y1Gg+rGPzyIutKhAPTfJ+x
+         mw+3xyPu7dUG4cAz/d4p1Q551JvDUYqxjeqpm+g9wSw2Esf7+qGyKUk5Zznb0YU7pY2T
+         4j0sFM0vTDPwOGZCb9UWxhZBBQ0mMHfI3IL6dKQhn9ysx6vsGLtnmVZAu+7YeTD3/WuW
+         qAuA2DZGRCkZ7vjpRieq2AdueoaXMyy7HgIzm+PuA4PJcI7LhWo2OC+kvxYA2arvkJQt
+         p9vg==
+X-Forwarded-Encrypted: i=1; AL+hErFYM/Qmd9huTLPald+IdCIgXJNvL14bWj3Calf4wrBbuwUPF7ZEQeuAKXDXAmXi2sba5TB47Wv53Nth@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tVZreCyfScRcTdvNCi0i7p9U/BhyKbx06LJHj4AGg9UdjWxQW
+	+wZlb5GjdIGoonZh89G7ru4JVozziV1+P3MlWaU78RY5Kjo1y57bxdbmwRKG+FfE10k=
+X-Gm-Gg: AZFdTZeCycyGnAsVga+5Ci/fEk2olGwTwfGlsI3mh2P8TaBQhj2RE4t9oShM5RE75/O
+	9/IJNY6f3aN51K5hBi/ecaZ0JfO6SPV6JvmCsHCAWo+5s6O+jKKuJNlNuRtAja7b5K3Qkw3PAVH
+	/7WE5eJgX/YZ1snC9V+rBywnXPqbrPcLZBz+KpQfmEeJqOH5+2UBbBmCvNwqCXvgPwckiNNmHAz
+	SwQCws3N3Gbe4mFufqMOqKt+mFuNZE4pnVh4uSvuvLRUUERCF1Ovbmugqf77Rsnu6Pq6HtOt5kS
+	8pQS805pLOqE/DXWC7Fy1t5YaBr1oFzubW2sWhTlB8HpImEAYikoLYW6WusfCFvad8WDBToiQ3e
+	R2g1tTXO7E6GgE7ikKtu2ph7PYTap4HzY2iwJw3i2xnvLFdYy9NYcSFZ4mU3PLz286Xt8LjOc6k
+	kVm6RYiTUb9tJGaswGLTF33RPx2W+vTI4K/KyT9BQ41FadCX0LLAVdPr2dts2r8nlqDZQy31OXg
+	CMbNKrH64Cy7whNGaRV0gusoTdfpwJiDPUijcNxrmKfR0B9W9dGPpKYiubx9QEyB3OwUDYImChB
+	FFpShI2l1mNFOy4g1tLDQO2fVr2POZWXKbNYZbk=
+X-Received: by 2002:a05:600c:c0c9:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bc27a20122mr36262265e9.12.1796989458794;
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm41071955e9.1.2026.12.11.03.44.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:44:18 -0800 (PST)
+Message-ID: <67456838-60e7-4789-877c-fde9e922c621@linaro.org>
+Date: Fri, 11 Dec 2026 13:44:16 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,66 +92,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-cmh-b4-a-v10-v10-4-400aeae79195@rambus.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] dt-bindings: mailbox: Add Google Laguna MailBox
+ Array
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>, Conor Dooley
+ <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 02:32:50PM -0800, Alex Ousherovitch via B4 Relay wrote:
->
-> +	/*
-> +	 * Linearise input from scatterlist.  cryptlen is user-controlled up
-> +	 * to CMH_AES_MAX_CRYPTLEN, which can exceed KMALLOC_MAX_SIZE, so use
-> +	 * __GFP_NOWARN: an oversized request fails cleanly with -ENOMEM
-> +	 * instead of splatting the page allocator.
-> +	 */
-> +	rctx->in_buf = kmalloc(req->cryptlen, gfp | __GFP_NOWARN);
-> +	if (!rctx->in_buf)
-> +		return -ENOMEM;
 
-This should go to the software fallback on failure.
+Thanks for addressing all the v3 comments!
 
-Ditto for any other failure in the driver.
+On 12/11/26 4:56 AM, Douglas Anderson wrote:
 
-> +static int cmh_aes_aead_init_tfm(struct crypto_aead *tfm)
-> +{
-> +	struct cmh_aes_aead_tfm_ctx *tctx = crypto_aead_ctx(tfm);
-> +	const struct cmh_aes_aead_info *info = cmh_aes_aead_get_info(tfm);
-> +
-> +	memset(tctx, 0, sizeof(*tctx));
-> +	tctx->authsize = info->maxauthsize;
-> +
-> +	if (info->type == CMH_AES_AEAD_CCM) {
-> +		struct crypto_aead *fb;
-> +
-> +		tctx->ccm = true;
-> +		fb = crypto_alloc_aead("ccm(aes)", 0,
-> +				       CRYPTO_ALG_ASYNC |
-> +				       CRYPTO_ALG_NEED_FALLBACK);
-> +		if (IS_ERR(fb))
-> +			return PTR_ERR(fb);
-> +		tctx->fallback = fb;
-> +
-> +		/*
-> +		 * The fallback subrequest cannot go on the stack: the generic
-> +		 * ccm template's request can exceed MAX_SYNC_AEAD_REQSIZE.
-> +		 * It is placed after cmh_aes_aead_reqctx and PTR_ALIGN()'d to
-> +		 * crypto_tfm_ctx_alignment() in cmh_aes_ccm_fallback().
-> +		 * Reserve that alignment as slack so the aligned subrequest
-> +		 * still fits within the request context even when
-> +		 * ARCH_KMALLOC_MINALIGN exceeds the struct's natural alignment.
-> +		 */
-> +		crypto_aead_set_reqsize(tfm,
-> +					sizeof(struct cmh_aes_aead_reqctx) +
-> +					crypto_tfm_ctx_alignment() +
-> +					sizeof(struct aead_request) +
-> +					crypto_aead_reqsize(fb));
+cut
 
-There shouldn't be a special case for CCM.  Either fix the
-infrastructure so that the same scheme works for CCM as it does
-for every other algorithm, or just drop CCM.
+> +  Conventions will be supported with a small number of properties specified
+> +  for each mailbox.
 
-Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Nit: a short mapping from the conventions to the properties would help
+DT writers, e.g.:
+  1 (RX):            google,rx-payload-words = <N>
+  2 (TX):            no property
+  3 (half-duplex):   google,rx-payload-words = <N>
+  4 (queued RX):     google,rx-queue-payload-words = <N>
+  5 (queued TX):     google,tx-queue-payload-words = <N>
+
+
+cut
+
+> +    properties:
+> +      reg:
+> +        items:
+> +          - items:
+> +              - multipleOf: 0x1000
+> +                description:
+> +                  0x1000-byte aligned offset of this mailbox's client register
+> +                  window within the region mapped by `ranges`, matching the
+> +                  mailbox's index in the array.
+> +              - description:
+> +                  Size of this mailbox's client register window.
+
+Nit: since the windows are 0x1000 apart, "maximum: 0x1000" here would
+catch an oversized window in the schema rather than at probe time.
+
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
