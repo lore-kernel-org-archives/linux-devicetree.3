@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001975;
-	b=b/+ryno/K0Gq43ZfvgRZoXt3nQ/hm9mz0NXVzjoee1agUD3RJw4xMNRurU8UIjURP1sw
-	 dadYaXlKQz478CaLGJexJESWS69eqmy+Y+/IxI35w77y/sERgZhtV6Y5QK5iBoYzZdbp0
-	 O3E2ovKtftG5YCvTk/CKKj53s+JV1cpdtjEzPFOAn8n+kBXrOq6TYaOKWggbrRrVMhi7r
-	 0zHLCsFaqwjhz5Ji3ECU46+rS7LgzaRI6WMSMLsbLcCuUX+ApJSN/TC9sDe72OscuG0UW
-	 GDKYDhNEtvedBFDFUKPstmue1oPGcCwCNbsuWaEM/Tw/0qO5L5z8c1Z7OWw8vGQsEjQ==
+	t=1797002185;
+	b=2W7E51g94KNToaBxuowaMprL5AelBptKW4CNUSRYUhsfCKDrqD3FMlKtrJVfBXdBQlNI
+	 qa18Q0zvZ1NpDGIh3gQI3sSpJyDZTiYR2OJTZZDnBw3ZmszXsq0fS3wPVwaiXvS6CwHBd
+	 Rb0zQj9P6YxGhz0nsms0InpVVwpEw2mFFTwtO1MWEad+fg+qrpUj0Bsh1SDMfQ+RWXWRp
+	 TBXHQCpYqyuFKlnvZoevERVcMlAf7IkoTuu+iyqGjWdARbvc2n9+K3kQT1fRVosuVwHOd
+	 6rDeeFvxPav5CpLvIEaaHUOs/vW8B7ieMcKkLat+XSJfwSpb/03jL3gCKFI6wzWZ6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZSjXZcDnEFN3K1fFNx+nn4GUHDWnnbZ7dn9QfDpKbjM=;
-	b=hrFgkX1flC4x6cvni432cR67gPwDM0fcbL8+sVikdsXXDOZcjKY5P4tIg7+tCRKjqC6k
-	 /Hxr18agr0SIranLoc/YFbSV3noWEvxUsR1z+0G35UjhBLKiAuH1pHeBpcjHpN5PT851F
-	 DXSW+ZBIC2YWBzM9hNueCkVsqL9Uk7rcpAI7PkZVkhyyWV8wfcruNmeIirU/RB1OpfRQN
-	 1NR0bwIwZzQ6zn7BCbPlPWnw//jw+oYl8PM+TDbDVaRNn0aS0d0o6P4SwmDA/iXK6XKmM
-	 3zFOtIBmbHFe6r5B8A4S5MYawdliBvuEWf6MKmIGPFzVwOGtWGFg1MT8hNcxfB+NCgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002185;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=ZE+pdNXXW+qn9xpcVGv2dO1wCqhCK+o0Gy7d9UTFEzs=;
+	b=Ron7wUmJPZTsiJ4q/flB28bJosr8Uq7PyI0NJI5Wcs6UelqImFHOXdCIkp90qfP3asI8
+	 xtGQ4e4wO+iyaOQhV5ucJEs2k7U86UJu5mQ4yjxxc+Hy3/61sCV2BxWb5IbwT8OEWtLuI
+	 mtKsmJ3ygh5LOUtf9iLo7k2JMvJJ2KADTbyCOvRyJT21+ee17TUHxaOpPRs70J+rDxaZS
+	 dZEnuw1XiR3bPP33ubrXRbNjvG4Q4915ePkRUXBtFQl6bihcm31FePM+CmMANZIi1xhuV
+	 6cxUFnDusGDmuZEUXbE9ndLhh96dj8Ft/dA1aZdmJR3Zjk9bsx7SMnonROIj+I8JxeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YABdevbg;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=FOpSLBxd;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBE5606A338
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:12:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBE5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC01606A31A;
+	Fri, 11 Dec 2026 15:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC01606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YABdevbg
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so5863195e9.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:12:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001973; x=1797606773; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZSjXZcDnEFN3K1fFNx+nn4GUHDWnnbZ7dn9QfDpKbjM=;
-        b=YABdevbgMOMUe1u4Nb+39fo6oYPqlGo+AoQ75FxU7BQbNj6I+cUF7Xx+YdCFnET+U6
-         E4t4Kd1LdQNgOwxbg6ZHy6Ypab/FKCiMb7D7EGe9jZusBiEvoIJJmdR81bJ1UmkBtAuM
-         /W5OUu+j6YywgQE8Qo7yFU+ZjSp8/s/iAkDjnZXB6fOMp1IUhI8yTUrEdkj1Tx/ERaNJ
-         N1/pw9HpSGC3R5pB9LJ//uOEHbKoed8IdYUymupyfClNkvh+ouXvxQunVB/TEusJr3SW
-         TlKDksge6umWVwVUb8qP/Dz5BZFufdvhSYPrPlkVjYkD6Ho4KmLjW/ny0uve4lZxdTrT
-         +RTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001973; x=1797606773;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZSjXZcDnEFN3K1fFNx+nn4GUHDWnnbZ7dn9QfDpKbjM=;
-        b=y1NIGhWmEq52LU3cDslOVTiGVT8+deEjbazPj9WIXurYN8G22TjeSEPVmB/VNN3BPz
-         3lhvk/wEk+4QxagpjMh6dQ1jS2Ad+052LptkK4/7HKP1lULJl6Uz4qmt3l+UVnua2uMp
-         7fO0y6lPqC1H0D2X6xpuHLziN+leY2yjbNlLpt2vWjW8XcvZZr6VzjHTpcHAtbql9HeR
-         mm5Ljy7L6jbGt4RowPl5gLMFxCLuC+z59PwIk5zehWqsWHoeY5DdioBGX7VCtDagkhmL
-         A5k2uepPFNcl2Q7yrVthYngfWSl8YPricC1Q4Cx4I2TrBoA4156BfR8YDTTAIAU6PCvZ
-         Qrtg==
-X-Forwarded-Encrypted: i=1; AL+hErFMUqvO8emvZr60WIc8B0RzQ81aFjbZRwjK4D9cESIy2uVE0M/xRoUis9rjARsxrqvTlHw3azhujAJ4@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bS5ZA8s9SYRCaLk9X9lbpF26S4B/5Fwsz5hRy7t0ku95H9UzK
-	p/zqehAbMNY8vGqSPEm5L3cX+uuG8fe2NEGbyWo4iqReHq6OBiflERai
-X-Gm-Gg: AZFdTZc3g6QgJjsBqMtSdMyBdz+ub0ByRc5D3hL/Mvnd41huMDZahmVXKmfvreoZvjI
-	kEZAzEYJ1YB19hOTGmzqWcAlX32/oAtk05Q0MyL3krMl7KDWpfc29kiD6PxoPM1xRho+MpmMmfU
-	9KxEC/BCG1twqiZrUrNaq+wtMfb/ORBI6sYQc22I4fDrKIw1t87ctTYvsQwnD9X47M8nfSceYuR
-	NBH74taKybO9Rth2uq2R6j9FatEmVs6fX9UunxQzHROe/PLWfC73w/UgQChx2+fz+0BCLcn3Iwx
-	x+MiTiIAKmdcs7qLnV8w3quCunXC/ECMQ/dYSvrcPbjU/W2Xc7KzUJ1K+IQnmbVzt+LhgR8vSo9
-	3dZfDJ9wQ33IGKGKbCPVpRLHKxorx/Qjfyeb+G9YgiwIJaPcmMpPuUf70QA3Fp8WOfGCD0iURWh
-	EduONXHqRv9NmtAbIpyJY2MPPaeYvJV9Q+6TyAyisu4GmxbcA2rmanym1nNBflHs/0qgSdVLSvN
-	qu+A5u63P9tQUidhQjAy8WOcArOPTmnstltQ4jzHHsNqy1q8yE68yG9tDBju/NY8+tvxYdflqz+
-	vO5bKtDShmL3lyyawHcFjk2t2+zIOHGzr18BF/KZ1RoOD4aL3hc=
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bc27a20152mr66544875e9.19.1797001973370;
-        Fri, 11 Dec 2026 07:12:53 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b1c383sm43403975e9.3.2026.12.11.07.12.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:12:52 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Daniel Palmer <daniel@thingy.jp>,
-	Daniel Palmer <daniel@0x0f.com>,
-	Romain Perier <romain.perier@gmail.com>,
-	linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
-Date: Fri, 11 Dec 2026 16:12:47 +0100
-Message-ID: <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
-References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=FOpSLBxd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=ZE+pdNXXW+qn9xpcVGv2dO1wCqhCK+o0Gy7d9UTFEzs=; b=FOpSLBxd+mDH0s8slOhnDQADDZ
+	lbuL04bgPBGBJddbv8TwTg+lWbqIEfogLfstCJJCMmCs/vbUUoxQphHH6+u8Px+Ly2+p95wCZxMAX
+	2rVXVP0T+JaY12rtycbBzFh/kANQMTkqpIw8g+/HKVAB7zPDOiMu7KHtlwgYoLNRtdPF1CTIrgl+X
+	oalkOLb5WgO/120C7lclqrHq/R7lvB0x5Mc7jhHLeRz9/dm+jFLhWRtK8V6pwy7DSUDyGyMmAYJ+L
+	hhRB1RbWPdX9S7ECpyH3Ot0UDdS8/o9QMcQyqlrx8btDPkEWujLr8EM5ze/wTUSX7Y6uq2Euh2Fiw
+	YcCEFiKw==;
+Received: from sslproxy05.your-server.de ([78.46.172.2])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2M9-000P5U-3C;
+	Fri, 11 Dec 2026 16:16:22 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2M9-0003I8-39;
+	Fri, 11 Dec 2026 16:16:21 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Richard Leitner <richard.leitner@linux.dev>
+Cc: Richard Leitner <richard.leitner@linux.dev>,
+ Gyula Kelemen <gyula.kelemen@advasolutions.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject:
+ Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Date: Fri, 11 Dec 2026 16:16:20 +0100
+Message-ID: <7213805.lOV4Wx5bFT@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+References:
+ <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,98 +84,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
-From: Daniel Palmer <daniel@0x0f.com>
+Hi Richard,
 
-The MStar MSC313 and the later MStar and SigmaStar SoCs use a version
-of the DesignWare APB UART with these differences:
+thanks for the patch.
 
-- The USR register is at index 7, not 0x1f.
-- The CPR, UCV and DLF registers do not exist, but the CPR offset does
-  not read 0. Skip the port setup that probes them, and set the port
-  type and the 32 byte FIFO directly.
-- Gating the baud clock while the port is in use hangs the bus. Do not
-  change the clock rate in set_termios(), like for the StarFive JH7100,
-  because it gates the clock to do that.
+Am Donnerstag, 10. Dezember 2026, 17:15:56 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Richard Leitner:
+> Vision Components MIPI camera modules feature an FPGA-based controller
+> between the module connector and the image sensor. The controller sits
+> on the host I2C bus and forwards I2C transactions addressed to the
+> sensor onto a separate, sensor-facing I2C bus. It also provides the
+> sensor clock, derived from an oscillator on the module, and switches
+> the on-module sensor supplies.
+>=20
+> This binding describes this FPGA-based controller as a single, generic
+> compatible. All VC MIPI modules use the same controller with the same
+> register interface regardless of the attached sensor.
+>=20
+> This stability "guarantee" is based on information from the vendor and
+> on about a decade of experience with these modules. Differences
+> observed so far come from FPGA bitstream revisions that fix bugs. They
+> do not change the register interface, are not tied to a sensor type and
+> cannot be distinguished by a sensor-specific compatible.
+>=20
+> Should a module ever expose an incompatible interface a more specific
+> compatible can be added then.
+>=20
+> Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> ---
+>  .../vision-components,mipi-module-controller.yaml  | 101 +++++++++++++++=
+++++++
+>  MAINTAINERS                                        |   7 ++
+>  2 files changed, 108 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
+s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
+/vision-components,mipi-module-controller.yaml
+> new file mode 100644
+> index 0000000000000..feb40edb2389e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
+module-controller.yaml
+[...]
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        vc_mipi_ctrl: controller@10 {
+> +            compatible =3D "vision-components,mipi-module-controller";
+> +            reg =3D <0x10>;
+> +            vcc-supply =3D <&cam_3v3>;
+> +
+> +            #clock-cells =3D <0>;
+> +            clock-frequency =3D <37125000>;
+> +
+> +            i2c-tunnel {
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <0>;
+> +
+> +                vc_mipi_sensor: camera@60 {
 
-Add a platform data entry for the "mstar,msc313-uart" compatible.
+No need for a label here.
 
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
-Co-developed-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
+> +                    compatible =3D "ovti,ov9281";
+> +                    reg =3D <0x60>;
+> +
+> +                    clocks =3D <&vc_mipi_ctrl>;
+> +
+> +                    avdd-supply =3D <&vc_mipi_ctrl>;
+> +                    dvdd-supply =3D <&vc_mipi_ctrl>;
+> +                    dovdd-supply =3D <&vc_mipi_ctrl>;
+> +
+> +                    port {
+> +                        ov9281_ew_out: endpoint {
+> +                            remote-endpoint =3D <&mipi_csi_0_in>;
+> +                            data-lanes =3D <1 2>;
+> +                            link-frequencies =3D /bits/ 64 <400000000>;
+> +                        };
+> +                    };
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+> +
 
-Notes:
-    Changes in v2:
-    - Rebase on the platform data rework, as asked [Andy Shevchenko]: a
-      dw8250_platform_data entry with usr_reg and a quirk bit, instead of
-      of_device_is_compatible() in dw8250_quirks().
-    - Set the port type and the 32 byte FIFO directly.
-    - Do not change the baud clock rate in set_termios().
-    - Rewrite the commit message.
-    
-    Supersedes v1: https://lore.kernel.org/r/20220324124402.3631379-1-daniel@0x0f.com/
+Superfluous newline at the end.
 
- drivers/tty/serial/8250/8250_dw.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index a5e893e459593..5f90a3b4edf6e 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -34,6 +34,8 @@
- 
- #define OCTEON_UART_USR	0x27 /* UART Status Register */
- 
-+#define MSC313_UART_USR	0x07 /* UART Status Register */
-+
- #define RZN1_UART_TDMACR 0x10c /* DMA Control Register Transmit Mode */
- #define RZN1_UART_RDMACR 0x110 /* DMA Control Register Receive Mode */
- 
-@@ -53,6 +55,7 @@
- #define DW_UART_QUIRK_CPR_VALUE		BIT(5)
- #define DW_UART_QUIRK_IER_KICK		BIT(6)
- #define DW_UART_QUIRK_SKIP_EMPTY_FIFO_READ	BIT(7)
-+#define DW_UART_QUIRK_MSTAR_MSC313	BIT(8)
- 
- /*
-  * Number of consecutive IIR_NO_INT interrupts required to trigger interrupt
-@@ -601,6 +604,13 @@ static void dw8250_quirks(struct uart_port *p, struct dw8250_data *data)
- 
- 	if (quirks & DW_UART_QUIRK_ARMADA_38X)
- 		p->serial_out = dw8250_serial_out38x;
-+	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
-+		/* No CPR, UCV and DLF registers to probe */
-+		p->type = PORT_16550A;
-+		p->flags |= UPF_FIXED_TYPE;
-+		p->fifosize = 32;
-+		data->skip_autocfg = true;
-+	}
- 	if (quirks & DW_UART_QUIRK_SKIP_SET_RATE)
- 		p->set_termios = dw8250_do_set_termios;
- 	if (quirks & DW_UART_QUIRK_IS_DMA_FC) {
-@@ -864,6 +874,12 @@ static const struct dw8250_platform_data dw8250_armada_38x_data = {
- 	.quirks = DW_UART_QUIRK_ARMADA_38X,
- };
- 
-+/* Gating the baud clock while the port is in use hangs the bus */
-+static const struct dw8250_platform_data dw8250_mstar_msc313_data = {
-+	.usr_reg = MSC313_UART_USR,
-+	.quirks = DW_UART_QUIRK_MSTAR_MSC313 | DW_UART_QUIRK_SKIP_SET_RATE,
-+};
-+
- static const struct dw8250_platform_data dw8250_renesas_rzn1_data = {
- 	.usr_reg = DW_UART_USR,
- 	.cpr_value = FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
-@@ -906,6 +922,7 @@ static const struct of_device_id dw8250_of_match[] = {
- 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
- 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
- 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
-+	{ .compatible = "mstar,msc313-uart", .data = &dw8250_mstar_msc313_data },
- 	{ .compatible = "renesas,rzn1-uart", .data = &dw8250_renesas_rzn1_data },
- 	{ .compatible = "sophgo,sg2044-uart", .data = &dw8250_skip_set_rate_data },
- 	{ .compatible = "starfive,jh7100-uart", .data = &dw8250_skip_set_rate_data },
--- 
-2.53.0
+Best regards
+Alexander
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
 
