@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984264;
-	b=gua8u27bRsNpzPfLH07V13uaIzbGV2p1cxr2V2SvFEhVf0iT8uw15VlaMt7ow/AXQhYW
-	 2fUm6Qv1CJu2JRgvcX22RtSujidhl+sIqLPLDJ46qHcK5m31Dtqfdo9WBhlATQ56JSp2t
-	 h9zmHQLt1S7MDOJypRpwgVTVSV8FQkSXpyQ1J2eGdv81F1y1u/2QNUK/ihYN60BcMIdWV
-	 gzMFdq4plKksYwHSJ+YP3dR6lojwLrtBQU19sfuBzXHFHKMqyBYLdfbVH6LnjT5RmQhyu
-	 25umr/c7te0gceyJexihv+mrrd0kyGqKpNvholi0cUbmHKfwgUOnjn8TGnLGRV+sgxQ==
+	t=1796984409;
+	b=TMCACw4UBb+p/yoe/MOAZIQtTfXFS70cGBKWfe6VAz19662BRJ2MgtVmZTz2xkXAJO8R
+	 EGUY6u6TEHTuGwGurXn44ynoWlVpmVnvVNjEmvpt9fnmR7xlKSFl6leg/NyP0c5WtvEHl
+	 aDu4p0Tnz4LX73QLgt8leZk3AN/k0Jyqp3E6Jdo0vLu9uvcEC2pXAEWlvLGcU0fmfAlEF
+	 TqLF0M6yIqYJnwhaG2KftAgXYh/UoMJ0sryAeYbwL6QAQKNuynJLlmJ6Lx83NStXheOPq
+	 47KsaOIcbMjVd64gdt3o6ImjNZ86Ut9NRpwEHUJdf1+x6DJh1b1lb6eRmIk1odMwXig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984264;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
-	b=zD/eqlRWyxRsvfdXKnEA0YfSEKavWx5tk/u0UO+SbNAwuVKXSoEdNGsiTQ9EVshM/87S
-	 BZH2bVJm5nRggyAu6TyFTPryOEl1aR1a/ZpwNZ9JacCMGDKfusRTMRJf61Az9wq+HfrPG
-	 Lg53N0cjeD0WMY21xlXSRxXebgva6/VEXxbpGaEhyrQc5gqaeKGh5G9TfpYXC3QYwPapy
-	 H1DfQoSog3IOv75DUIs2z1IjmMNkeE9XyFmNs9XoLJiw3nDPu53WuIrSn2glgrD76Mh1N
-	 1WBA+0n84vfO9xBueSL/IPRdOp7EONwaAgcpXtl5CEMa3yJC6wmQpdRXB8oZLLg8dvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984409;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aGu0U1G5c3jiwHF1lTUPPTKvQ1tEiRYoqHTqrQj6Fsg=;
+	b=QzkDbShjV++GIUdo7jwuPF3qLwvpMn24R9KrL2p8dJOkqvKranUbS3blO9xYxhP4MQrg
+	 DrVxXLR2BVvflbG/xRtRkbb1d8zO9o4eDAAkVIbKMkeqMihugGlqlKF6FnTKHfRISny7d
+	 8UaqyJvEuut1tU0WbweGCE/+JHug+E370D9/98gPvTLOUjPV6vMR7gkmMbdBD6ycWOtB+
+	 GQUFjkcurQwdc21WF8WTTqSyHqFc7Y+Hi1ziJOH7qfLPhDy3C8kpsKwEfgfmNGXeQb0Na
+	 2VQ5HSpLqpIj4pruNhnUsMi/ELaVpAinKpTXEWuBMcq/EdlWJqPo8jtfW/sVud8FuZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j297DfgI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850D0606A31A;
-	Fri, 11 Dec 2026 10:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D17606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 50B064015B;
-	Fri, 11 Dec 2026 21:17:38 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796984258;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
-	b=ndiGsieRlLiQP0edi/6kLDcRCo8mGmxUXm2f7PU/xkhkMHnS3keWsgGu+mAlP+T9G80azK
-	EE1wyjVjYeGqzT84UU+v6jQGyo3Q5+zt7ZL0XorcjSjknk5sXzINWko7CkyZAlX+SzbFji
-	iMLanbIukQ/Tx3wH43a/TQhKOjKyvxF2pRf1Uvpe1HkXNUKa7Q0aqRWhDmK/ty53ZEL8Ex
-	g1xtrwBY0d2+Dbpa90psnSkriWe2ea972fpLSZw25VA65lgLRfZpixYj/xkI/Z0+DASUTa
-	lytaH82aw3tpbGbxxtAZBiz0fzT7Z648iUpuls41x93b3/xu09fOetlqulDRUw==
-Message-ID: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
- host nodes
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 21:17:38 +1100
-In-Reply-To: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-6-alastair@d-silva.org>
-	 <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j297DfgI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7651F0093B;
+	Fri, 11 Dec 2026 10:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984408;
+	bh=aGu0U1G5c3jiwHF1lTUPPTKvQ1tEiRYoqHTqrQj6Fsg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j297DfgI00cskwhbw/QlYka2XNQvvvJ3MCo+1oCNlgIoXrFRlTvsvlm7lYmDqHPGf
+	 QRjC3APIDrxNWT/i9M4bPZoOvDDC2Mr5/cbZ5rY8A92f2tXxmBmGgSzcUyBv0FzSis
+	 GV0HiRceldw/N439Wy8NhGrkQtcWuqwc2sgCjwGva1Fi4uNZ855i8+ABMjso4Lknta
+	 JfCd6Lts9v2ZrpkwkFLMqEZtNoia0RmbzhuhtEx8OWeNUpyR8+/G+0NIcp5kDbvTXT
+	 uo9kfJU5goz6b/cOOTmtcpN/0vs3aFiauKIWzDocKL3sdWKU9See9rqc5RUl/Sad14
+	 KxFXk94oYm07A==
+Message-ID: <sashiko-outbox-263077@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 1/3] dt-bindings: edac: cdns,ddr-edac: add Cadence
+ DDR EDAC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Louvel" <paul.louvel@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-1-675d2252772a@bootlin.com>
+References: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
+ <20261211-paul-v7-3-rc1-edac-v10-1-675d2252772a@bootlin.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,57 +61,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 10:20:08 +0000
 
-On Thu, 2026-12-10 at 08:15 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
->=20
-> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> > + usbphy: phy@4100400 {
-> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
->=20
-> As I said in my reply to Krzysztof, I've prepared a v4 of the
-> binding without the D1 fallback. This compatible is already what it
-> needs, so please don't add the fallback I asked for earlier. The
-> three clocks are fine as they are.
->=20
-> I checked the A7Z and A7S DTBs against the revised USB PHY binding,
-> on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
-> This was a host check only.
->=20
-> The bus clock part of the binding follows your 1/9 and is
-> unchanged, so I've kept your Co-developed-by and Signed-off-by.
->=20
-> Separately, dtc warns about the four EHCI/OHCI nodes when building
-> the DTBs:
->=20
-> > + interrupts =3D <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
->=20
-> =C2=A0=C2=A0=C2=A0 Warning (interrupts_property): size is (16), expected =
-multiple of 12
->=20
-> They have four interrupt cells, while the GIC has
-> #interrupt-cells =3D <3>. Could you check them?
->=20
-> Thanks,
-> Vinicius
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: edac: non-canonical property order in
+  cdns,ddr-edac.yaml
+--
 
-Hi Vinicius,
+commit d782415b54dbba1ce46a3b29efe13b3622f421cf
+Author: Paul Louvel <paul.louvel@bootlin.com>
 
-Thanks, I have rebased v3 onto your v4 PHY series and kept the
-standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
-clocks.
+dt-bindings: edac: cdns,ddr-edac: add Cadence DDR EDAC
 
-On the interrupt cells warning: Enzo's v7 A733 dtsi [1] sets
-#interrupt-cells =3D <4> on the GICv3 node and uses four cells
-(<GIC_SPI ... IRQ_TYPE_LEVEL_HIGH 0>) for all peripherals. You may have
-tested against an earlier revision of Enzo's tree that used three cells.
-Building all four A733 DTBs against Enzo's v7 with CHECK_DTBS=3Dy passes
-with no warnings.
+This commit adds the Device Tree binding schema for the Cadence DDR
+EDAC controller and registers a corresponding MAINTAINERS entry.
 
-[1] https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-2@gmail.com
+> diff --git a/Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml b/=
+Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml
+> new file mode 100644
+> index 0000000000000..9414cb9c59b9a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml
+> @@ -0,0 +1,61 @@
 
+[ ... ]
 
-Cheers,
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: DDR controller clock
+> +      - description: APB internal bus clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: ddrc
+> +      - const: pclk
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/clock/r9a06g032-sysctrl.h>
+> +
+> +    memory-controller@4000d000 {
+> +      compatible =3D "renesas,r9a06g032-ddr-edac", "cdns,ddr-edac";
+> +      reg =3D <0x4000d000 0x1000>;
+> +      interrupts =3D <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
+> +      clocks =3D <&sysctrl R9A06G032_CLK_DDRC>, <&sysctrl R9A06G032_HCLK=
+_DDRC>;
+> +      clock-names =3D "ddrc", "pclk";
+> +    };
+
+[Severity: Low]
+Should clocks and clock-names be ordered before interrupts in properties,
+required, and the example DTS node?
+
+The canonical DT binding property order places clocks and clock-names
+after reg and before interrupts (compatible, reg, clocks, clock-names,
+interrupts).
 
 --=20
-Alastair D'Silva
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-paul-v7-3-=
+rc1-edac-v10-0-675d2252772a@bootlin.com?part=3D1
