@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951277;
-	b=KbqICI/VzaG2gHaDxRVsvUlLeHG76me/sfuXRK9gVQ5vjeLoZhanPmV2xhcwllAGVwic
-	 5WTNBL41TVl0nwYh2EpHn2PMLgadKt1N/NgdtzJ02EQ+4d5aP2Yhmd1OWSQwB/FLLX1Uv
-	 hfGaegBX1zQWb8fYUFSRiZSg4thNG0tnG0YdTqlEln6YMUJh/WEjaSw7ZQc5yMpHCt9Uf
-	 gXcsK49kaPKbfsAazjFi7qcvYrh3ahTER384L9Wv8z5TNxFc6kY64Uo/M+AJUiOQxVBuN
-	 Wh8hpAKM+CEQbgcY1DU56PIfVCV8s46dAb1bxyj0tu31iLx/AZ6Zhm7eK9uJWykKWmQ==
+	t=1796951272;
+	b=v3K031GcxKa9hzL1Cqt3rYVVUhdgDLq9BJgqiEKie0paOBFBji/iXUtE3iPQ23HYcFoe
+	 i8paSljh984asZUyAVW1DcZ9K0XhgGgL6QPsdZX6rImQQ8iFwO4Nbt0QVuThIlgJRt6I+
+	 TiNrJBVf+WygDAvvOH9aa7HXDCui1DciIacE3s04I7VpT9jPNfUOpGPuGTg/PG71OLE51
+	 IqnYgLek5N9eC/H/9OA5s8fhbNq6iklGdnzq8gPrSS/R40ShmOgemDFS9oaFvPNFLs9dp
+	 QGC9Q8xWcGd2xfGIPESZ78nPyDGg3OoapTsYb8WuL3rJPqq1ug11yf/94CquiCGWZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951272;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=WS+h67Z7vATkVoUB286botssPVJUKtLIS1Gewo4ZbHY=;
-	b=1xf3p6XAdsr3fsaKM0tkgimSQ2wR8u6yev4nhbUGgXrhEeA39b8karpkv0naoLU4H9yQ
-	 8FvBGhIImu3USCCyEyrXRTpnh9PCTM/28WvDzrrtUiA11/Do2cK/nFuDmO0bhVtE92eMR
-	 LoGNnIqHbtoYRcS3Wo0nNOuwUHCSFCjyGlYZacCJ6pSyR21JjKw6xKGOnPz2ZPvdqo9+J
-	 b9y1qyhxEEHF84tpKnOORj5a4HEmsaRKJc+/7IoqHAFxEzWtSeZE42iUNxt4wWCpbrRkr
-	 aTBLgNEobglPHFE2aCVmZ/FXGr/diCcRJc8R+nS/6h/nXVJ3LSouowQ2b5ET8L9QMRQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=oIEjPmUYb7cE7YvJenbXoXyTmj1PEu69M/Ff91aBfaw=;
+	b=KEzS/Cze7CsvB2kMlwwcXuWitmVSIxjVfTSKlgZ1BDNgOS1w5MmehYGq28WuUYAIwbyR
+	 A3s7D27Nqr2ie5CEBr8hfPvzdLugV5/lxBUCo+iLVbUVmF6c6ogPpUzF+9EYnlcOadBE9
+	 bPYx2ausWjgazsh1dS3K5D141BZBiPuzdWW7GrpjDfkZlH/Yi/FXMcij3cLabXHolvQoJ
+	 u/jb54bMcRAnZ+zCp/YMP3hqgMrsKy1oVqsHHbanI1bmLy0/NmeurCu0t0jI097hQ+1u7
+	 z/zH1Bl5X5cARORvNgplSlun4GfXBUwjcU7p3PFuaINN2csMsh+SxO55kVEMokvVGyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0E6606A685
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE0E6606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5501E606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5501E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b360828905so3275107b3.2
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:07:56 -0800 (PST)
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b360828905so3274397b3.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:07:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951276; x=1797556076;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WS+h67Z7vATkVoUB286botssPVJUKtLIS1Gewo4ZbHY=;
-        b=n4P2TpqBZZHGOzECZ2rhdPlTFMfSNwWHzWGA8HblvFD2+Gu+mtX5EcCCg/3EA2lsDD
-         ssejVoxTj3CZIwt4S/7pV5mRr+m8wG5ls7AlaH1eJi75n0ew4uTSd3DgJ1+AxpaORoR2
-         cEsdqbHOpMKYlEyll+X2bXi7gsecuNrX6wlcGHHfnQaOaiKB9ygkqRtgQYd+o9M8As/8
-         XH0L3ccljuwoX4M4m/nDZEdq1DTt2W/SPlw7DqhFUKfgmXOKezCw+t7iCleX2kzi7wVi
-         rqnfUTaAuY7rbOJ8hcf58si02OUNATyxKph9i1ZDFbLLLES469Qhbrkv8opSlAhBw6QR
-         isSQ==
-X-Forwarded-Encrypted: i=1; AL+hErHibNzhSEjzBV5vrkGFlb5sT7MMWZjSQ6q92szkMGjOvmeSqujH8Ni40O8ROUUzJcC3TmunWDHKI5Du@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sQQkrVotiwnXHjM1iRanee9SWxEbhRWMKFBspfqVQz5BLrEN5
-	UXjMYNYzlKNXox2YIfioLKBLencQ+/9lELZeladOHQeQd6IqSEUpEwvZ
-X-Gm-Gg: AZFdTZeuYlTZgP/+zngE9jEcIMF9PDMuWpCu1cVUHe3iTxWItn9Io+RN26QTrJTbgHq
-	fP0lwweIAWypsbe9ZHrnzBbnYktaIaczR0JqJhxBEa3B5SFwxCr98Be1YMqHVWdJ8HNwCvPfBYb
-	XWl8vG3B1ZXHL2rMY2YBhppc2sZGvno1H1S4ZY40nKIVXRxzmy0ycPUouI5jGHej2O9hTQxNykq
-	q1AHly094s128DY+QjbLnrtci9mq0275PlNYKCJDo0xqQ49d54qnyuqc7Obp23L3oQwtzM31uJV
-	8M2A2tn4/cwzwGVbUn+Vb/SiczFD9M/C+x8ouLzQnmYsBXrlW7P5oixX38TCGzSf5b1XT2MTwAH
-	1v7OtHxJsRLdebgEjfp2lTSPyWu5dyy9hUFY7e4aQRsINan+ALDAaqRdzxWfKXQv5NxlRtqwubM
-	OVNyoNpk+UOymcPWaqNNTlZGaszhyaucY4P66T5Gfaxd7sCP+AGey8ExmyuH/Yq3PTyQQirNqEI
-	HdxaqhdIW/Ztz27Kes46SdpECDKKTWaUHyQTRKysDIgElWbQdlS00FAxvDLs+9W1HL03YZOgAHD
-	PA8na33YSwTZM3rd6DVQ27j2gcu3I2bEAHneB5ymJEj+4sqfPA2k2uACCfEPLVOwknvn+sOrCRD
-	IGNlF4FglAx1jQjSjClZKgwB4sUBBkPmTQpOdd6k92yxUa2BfrX2SRLgdimhqH5mrjD6lvlUVx+
-	+YIvFEG4bAfhE22PzGt7rxCO2+
-X-Received: by 2002:a05:690c:a188:b0:8b5:a078:1ce8 with SMTP id 00721157ae682-8b75ead7826mr3567407b3.64.1796951275860;
-        Thu, 10 Dec 2026 17:07:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796951271; x=1797556071;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oIEjPmUYb7cE7YvJenbXoXyTmj1PEu69M/Ff91aBfaw=;
+        b=gFIQdVJIbIA4YsX8NKpm6QS4eYtgnM7PHCnpd+M3fGqy27swdcfR0wb1rf8TBW/mzR
+         C9gohpDJI1Urx1JnqzAtHgIOSDSz8e3cbs+0/cA/LZglTBSC2vbEeBYuoGjsoZkIRnI3
+         NdUa6hCFmawv127AEijQI4tj3EDNYLUgEDN+1P1CdkGev6Q0OtVyBwr1EYL0MW7cpRKb
+         LRgC7sgze2ezBHejDAumAVF+3mBC9HgOvVA1Z0huIhUkGG6ipPYmFZ1iCv7oaj/mX3lM
+         eRvlaHKXP4JXcKxrTPbzSGFd7Bi8yyj4+RitS/fuhOe9Fh+5sY1NXkd5l+57DPH/PfWj
+         oRyA==
+X-Forwarded-Encrypted: i=1; AL+hErGGurnFrmUI3J7tC/Vdnc//LHcUE20nnTE1vE29Kra+NjBF5W8xSGQaM4oevX7bFh+WV6wt4O71OP4k@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FQFKIRtPUMdRSQfikDEZlvdDCZ35SNBHkWymDw07e40JNCxcW
+	+vdiBTRDZh9V0g6hv5mmJrlroGM2Vz9zrSyPvgrLKzlkBgUxM7j524pb
+X-Gm-Gg: AZFdTZc6h49RnfuibaoYQhonGkGs9jZ68DoD3dsfpSMZhOWV5vuHHWprjFf4BgVI46O
+	bJ/V8ftosXameHFKctL1/BIZ8a6bjokBljSuwSLDTgIWoIhrqIYt2LuXVCCdpEBIsZ3iv7PpSyO
+	Mih/7oGse4l+cGvMTRs6i84xYHMNsmLT0F1anqNX5QtT33TZvSx4F6sqq/+1wKKBbRfXks4L2Za
+	InyW5xCbGSa8jqtzm/VszMDnrC+gusXhS9828E7YSE0ZTqNfBXjrgEcbutzBD4kUpxSRFZis/QS
+	XPsxYSL9PE1jtK1t4yh0SxCnCyuG4kDuUa5BIGd6b7q0NJSh7hu2YqkMmWwcLippr5OpX7DEKeE
+	7Xx4DIVQs7UkYPe0SV+RVqncCLJ6WHmldpF6kwILXsTJdUvy2mXt41PGSJRn+zfG00HYaQWs8EU
+	e6pDEP8mBbYpXP8oJOoQ6RCT4BJycoPV+9v21BKOiSbVOvceo3nsr//5KVh6XH3TZmJO25HcY7/
+	JEQSHfdv3x/CojVHs8HcToVo1xls2JzwP/BlNwuBGgXrlusSnc/v94oFzwNH+o+UA0JqPTSUHrF
+	iuUK5o3d+8DdphGVCWC28OHP9TrbZcMbz5E1T0oXpqTVa+3CEpnSTpq7bkwp1p0fkbabVfX6kUz
+	cGQB0njSpYUnAjzE77I8dl0y74xyJAF8x7kZYce01vdIR+WT/9BgxcRXoCFMu5kTrncddjcUnTZ
+	o6kU+6tCn1Il5NA+FFao9NtPBw
+X-Received: by 2002:a05:690c:c057:b0:8b5:6583:a09f with SMTP id 00721157ae682-8b75eb2cbcemr3654257b3.100.1796951271213;
+        Thu, 10 Dec 2026 17:07:51 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea60483sm3904717b3.6.2026.12.10.17.07.54
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea60483sm3904717b3.6.2026.12.10.17.07.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:07:55 -0800 (PST)
+        Thu, 10 Dec 2026 17:07:50 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 20:07:49 -0500
-Subject: [PATCH iwl-next v4 3/4] e1000: attach a CE4100 PHY through phylink
+Subject: [PATCH iwl-next v4 0/4] e1000: phylink for the Intel CE4100 GbE
+Date: Thu, 10 Dec 2026 20:07:46 -0500
+Message-Id: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,9 +80,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-e1000-phylink-v4-3-849aa0a0bf52@telaak.dev>
-References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
-In-Reply-To: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XNQQ6CMBAF0KuYrq2ZaaVQV97DuChlkCpBQ7FKC
+ He31o3i8mfm/T8xT70jz3arifUUnHfXLobtesVsY7oTcVfFzAQIhYiKEwIAvzVj67oL11VmrdV
+ FaWrNorn1VLtn6jsw92h5R8+BHT8Xfy/PZId33fu3cX649mOaDphEWhGAi5WAHLhAUjXaApWB/
+ UCtMZdNRSGVB/HN5ZKLyMEUdQEZZlLJPy6/eb7kMnKrda6sgG1e5j98nucXgzi4xkUBAAA=
+X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
  Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -93,340 +95,107 @@ To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-If the device's OF node has a phy-handle, let phylink connect the PHY
-when the interface is opened; the PHY can be on any bus. The MAC adds no
-RGMII delays: phy-mode goes to the PHY as is, and the RTL8211E test
-board runs 1G with rgmii-id.
+The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+e1000 only handles a PHY it drives itself, so a MAC wired straight to a
+switch port fails to probe, and a PHY on the bus never gets its own
+driver.
 
-If the node has an "mdio" child, register the MAC's MDIO bus with the
-devices it describes, with a fixed-link as well as a phy-handle. phylink
-is set up first: the bus is only registered with phylink, and a deferred
-probe then doesn't register the bus and bind its devices on every retry.
-An mdio child with neither property is refused: e1000's own PHY code,
-which scans the bus for a PHY, would drive the bus too. With phylink,
-e1000's own PHY accesses are refused, so the bus lock alone serializes
-MDIO accesses and they can sleep while they wait. The bus is
-unregistered before the MDIO registers are unmapped.
+This series lets the device tree describe the link. Patch 1 documents
+the node, patch 2 hands a fixed link to phylink, patch 3 registers the
+MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
+EEE, which the MAC cannot do. Without these properties the link is
+handled as before; E1000 now selects PHYLINK.
 
-With Wake-on-LAN enabled through ethtool, phy_suspend() leaves the PHY
-up when phylink stops, so it keeps its link for the MAC's wake filters.
-As the MAC manages the PHY's power, resume initializes the PHY again
-before phylink resumes, since the PHY may have lost power and with it
-its setup.
+Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
+(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
+pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
+one wired to a BCM53125 switch with a fixed link (1G through the switch,
+STP). v3 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
+without warnings: the same tests (VLAN changes on the switch board
+only), MTU changes while the PHY was read over MDIO or renegotiated the
+link, and three suspend/resume cycles through pm_test (devices), after
+each of which the link came back. SIOCGMIIREG for register 32 now fails
+with -EINVAL. v4 passed the same tests again on both boards, except the
+VLAN changes, in a kernel without lockdep. Wake-on-LAN can't be enabled
+on these boards, as the PCI function can't wake the system, so suspend
+with WoL and PCI error recovery were not tested.
 
-Without an "mdio" child or a phy-handle, nothing changes.
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/net/ethernet/intel/e1000/e1000.h      |   1 +
- drivers/net/ethernet/intel/e1000/e1000_hw.c   |  63 +++++++++++++++
- drivers/net/ethernet/intel/e1000/e1000_hw.h   |   2 +
- drivers/net/ethernet/intel/e1000/e1000_main.c | 112 ++++++++++++++++++++++++--
- 4 files changed, 172 insertions(+), 6 deletions(-)
+Changes in v4:
+- 1/4: Conor's Acked-by and Aleksandr's Reviewed-by.
+- 2/4: the link callbacks store link_speed, link_duplex and
+  tx_timeout_factor with WRITE_ONCE(), and e1000_update_stats() reads
+  the speed and duplex once with READ_ONCE(), as the watchdog now runs
+  alongside phylink (Sashiko). The lockless reads in the NAPI path
+  predate this series.
+- 3/4: probe sets the ethtool wol_enabled flag when the EEPROM enables
+  WoL and the PCI function can wake, so phylib keeps a PHY up across
+  suspend (Sashiko). Only phylib reads the flag. Resume warns if the
+  PHY can't be set up again (Sashiko).
+  The MDIO helpers shift the PHY address and register as u32
+  (Aleksandr).
+- Link to v3: https://patch.msgid.link/20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
-index d01944eda1a1..9d98051a80a6 100644
---- a/drivers/net/ethernet/intel/e1000/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000.h
-@@ -273,6 +273,7 @@ struct e1000_adapter {
- 
- 	/* structs defined in e1000_hw.h */
- 	struct e1000_hw hw;
-+	struct mii_bus *mii_bus;
- 	struct phylink *phylink;
- 	struct phylink_config phylink_config;
- 	/* phylink's link state vs. MAC resets and TX enable */
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-index f367b87938f1..20130d576d40 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/iopoll.h>
- #include "e1000.h"
- 
- static s32 e1000_check_downshift(struct e1000_hw *hw);
-@@ -2837,6 +2838,68 @@ static u16 e1000_shift_in_mdi_bits(struct e1000_hw *hw)
- 	return data;
- }
- 
-+/* The CE4100 MDIO bus is only registered along with phylink, and e1000's
-+ * own PHY accesses are refused then: the bus lock serializes these.
-+ */
-+static int e1000_ce4100_mdio_cmd(struct e1000_hw *hw, u32 cmd)
-+{
-+	u32 val;
-+
-+	writel(cmd | INTEL_CE_GBE_MDIC_GO, E1000_MDIO_CMD);
-+
-+	return readl_poll_timeout(E1000_MDIO_CMD, val,
-+				  !(val & INTEL_CE_GBE_MDIC_GO), 50, 3200);
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_read - read a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ *
-+ * Return: the register value, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg)
-+{
-+	int ret;
-+	u32 sts;
-+
-+	if (reg > MAX_PHY_REG_ADDRESS)
-+		return -EINVAL;
-+
-+	ret = e1000_ce4100_mdio_cmd(hw, ((u32)reg << E1000_MDIC_REG_SHIFT) |
-+				    ((u32)addr << E1000_MDIC_PHY_SHIFT) |
-+				    INTEL_CE_GBE_MDIC_OP_READ);
-+	if (ret)
-+		return ret;
-+
-+	sts = readl(E1000_MDIO_STS);
-+	if (sts & INTEL_CE_GBE_MDIC_READ_ERROR)
-+		return -EIO;
-+
-+	return sts & 0xffff;
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_write - write a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ * @val: value to write
-+ *
-+ * Return: 0, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val)
-+{
-+	if (reg > MAX_PHY_REG_ADDRESS)
-+		return -EINVAL;
-+
-+	return e1000_ce4100_mdio_cmd(hw, val |
-+				     ((u32)reg << E1000_MDIC_REG_SHIFT) |
-+				     ((u32)addr << E1000_MDIC_PHY_SHIFT) |
-+				     INTEL_CE_GBE_MDIC_OP_WRITE);
-+}
-+
- /**
-  * e1000_read_phy_reg - read a phy register
-  * @hw: Struct containing variables accessed by shared code
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-index 31a916be4ec0..74fec6518818 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-@@ -273,6 +273,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
- s32 e1000_setup_link(struct e1000_hw *hw);
- s32 e1000_setup_forced_link(struct e1000_hw *hw);
- void e1000_set_fc_watermarks(struct e1000_hw *hw);
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg);
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val);
- s32 e1000_phy_setup_autoneg(struct e1000_hw *hw);
- void e1000_config_collision_dist(struct e1000_hw *hw);
- s32 e1000_check_for_link(struct e1000_hw *hw);
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 9151f60e9f8d..3c4f6a097a1a 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -943,6 +943,80 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
- 	return 0;
- }
- 
-+static int e1000_mdio_read(struct mii_bus *bus, int addr, int reg)
-+{
-+	return e1000_ce4100_mdio_read(bus->priv, addr, reg);
-+}
-+
-+static int e1000_mdio_write(struct mii_bus *bus, int addr, int reg, u16 val)
-+{
-+	return e1000_ce4100_mdio_write(bus->priv, addr, reg, val);
-+}
-+
-+/**
-+ * e1000_mdio_register - register the CE4100 MDIO bus from the device tree
-+ * @adapter: board private structure
-+ *
-+ * If the device's OF node has an "mdio" child, register the MAC's MDIO
-+ * bus with the devices it describes, so that their drivers probe. That
-+ * takes phylink, set up first: e1000's own PHY code stays off the bus
-+ * then. The bus goes before the MAC's registers are unmapped, so it is not
-+ * device-managed.
-+ *
-+ * Return: 0 if there is no bus to register or it is registered, else an
-+ * error.
-+ */
-+static int e1000_mdio_register(struct e1000_adapter *adapter)
-+{
-+	struct device *dev = &adapter->pdev->dev;
-+	struct device_node *np;
-+	struct mii_bus *bus;
-+	int err;
-+
-+	np = of_get_available_child_by_name(dev->of_node, "mdio");
-+	if (!np)
-+		return 0;
-+
-+	/* Without phylink, e1000's own PHY code would drive the bus too */
-+	if (!adapter->phylink) {
-+		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-+		err = -EINVAL;
-+		goto out;
-+	}
-+
-+	bus = mdiobus_alloc();
-+	if (!bus) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	bus->name = "e1000 CE4100 MDIO";
-+	strscpy(bus->id, pci_name(adapter->pdev), MII_BUS_ID_SIZE);
-+	bus->priv = &adapter->hw;
-+	bus->parent = dev;
-+	bus->read = e1000_mdio_read;
-+	bus->write = e1000_mdio_write;
-+
-+	err = of_mdiobus_register(bus, np);
-+	if (err)
-+		mdiobus_free(bus);
-+	else
-+		adapter->mii_bus = bus;
-+out:
-+	of_node_put(np);
-+	return err;
-+}
-+
-+static void e1000_mdio_unregister(struct e1000_adapter *adapter)
-+{
-+	if (!adapter->mii_bus)
-+		return;
-+
-+	mdiobus_unregister(adapter->mii_bus);
-+	mdiobus_free(adapter->mii_bus);
-+	adapter->mii_bus = NULL;
-+}
-+
- static struct e1000_adapter *e1000_from_phylink(struct phylink_config *config)
- {
- 	return netdev_priv(to_net_dev(config->dev));
-@@ -1012,9 +1086,10 @@ static const struct phylink_mac_ops e1000_phylink_mac_ops = {
-  * e1000_phylink_init - hand the link of a CE4100 to phylink
-  * @adapter: board private structure
-  *
-- * If the device's OF node has a fixed-link, let phylink manage the link
-- * and force the MAC to whatever it resolves. Without one, the MAC
-- * manages its PHY itself as before.
-+ * If the device's OF node has a fixed-link or a phy-handle, let phylink
-+ * manage the link and force the MAC to whatever it resolves. The
-+ * phy-handle may point to a PHY on any MDIO bus. Without either property,
-+ * the MAC manages its PHY itself as before.
-  *
-  * Return: 0 if phylink is not used or is set up, else an error.
-  */
-@@ -1026,7 +1101,8 @@ static int e1000_phylink_init(struct e1000_adapter *adapter)
- 	phy_interface_t interface;
- 	struct phylink *phylink;
- 
--	if (!np || !of_phy_is_fixed_link(np))
-+	if (!np || (!of_phy_is_fixed_link(np) &&
-+		    !of_property_present(np, "phy-handle")))
- 		return 0;
- 
- 	if (of_get_phy_mode(np, &interface) ||
-@@ -1347,11 +1423,18 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	/* initialize the wol settings based on the eeprom settings */
- 	adapter->wol = adapter->eeprom_wol;
- 	device_set_wakeup_enable(&adapter->pdev->dev, adapter->wol);
-+	/* phylib keeps a PHY up across suspend only if told of WoL */
-+	netdev->ethtool->wol_enabled = adapter->wol &&
-+				       device_can_wakeup(&pdev->dev);
- 
- 	if (hw->mac_type == e1000_ce4100) {
- 		err = e1000_phylink_init(adapter);
- 		if (err)
- 			goto err_phylink;
-+
-+		err = e1000_mdio_register(adapter);
-+		if (err)
-+			goto err_phylink;
- 	}
- 
- 	/* Auto detect PHY address */
-@@ -1405,6 +1488,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	e1000_phy_hw_reset(hw);
- err_phylink:
- 	e1000_phylink_destroy(adapter);
-+	e1000_mdio_unregister(adapter);
- 
- 	if (hw->flash_address)
- 		iounmap(hw->flash_address);
-@@ -1454,6 +1538,7 @@ static void e1000_remove(struct pci_dev *pdev)
- 
- 	e1000_phy_hw_reset(hw);
- 	e1000_phylink_destroy(adapter);
-+	e1000_mdio_unregister(adapter);
- 
- 	kfree(adapter->tx_ring);
- 	kfree(adapter->rx_ring);
-@@ -1552,6 +1637,13 @@ int e1000_open(struct net_device *netdev)
- 	if (!adapter->phylink)
- 		netif_carrier_off(netdev);
- 
-+	if (adapter->phylink) {
-+		err = phylink_of_phy_connect(adapter->phylink,
-+					     adapter->pdev->dev.of_node, 0);
-+		if (err)
-+			return err;
-+	}
-+
- 	/* allocate transmit descriptors */
- 	err = e1000_setup_all_tx_resources(adapter);
- 	if (err)
-@@ -1612,6 +1704,8 @@ int e1000_open(struct net_device *netdev)
- 	e1000_free_all_tx_resources(adapter);
- err_setup_tx:
- 	e1000_reset(adapter);
-+	if (adapter->phylink)
-+		phylink_disconnect_phy(adapter->phylink);
- 
- 	return err;
- }
-@@ -1642,8 +1736,10 @@ int e1000_close(struct net_device *netdev)
- 	set_bit(__E1000_DOWN, &adapter->flags);
- 	clear_bit(__E1000_RESETTING, &adapter->flags);
- 
--	if (adapter->phylink)
-+	if (adapter->phylink) {
- 		phylink_stop(adapter->phylink);
-+		phylink_disconnect_phy(adapter->phylink);
-+	}
- 
- 	e1000_down(adapter);
- 	e1000_power_down_phy(adapter);
-@@ -5420,8 +5516,12 @@ static int e1000_resume(struct device *dev)
- 
- 	if (netif_running(netdev)) {
- 		e1000_up(adapter);
--		if (adapter->phylink)
-+		if (adapter->phylink) {
-+			/* phylib leaves the PHY's setup to us on resume */
-+			if (netdev->phydev && phy_init_hw(netdev->phydev))
-+				e_dev_warn("PHY setup failed on resume\n");
- 			phylink_resume(adapter->phylink);
-+		}
- 	}
- 	rtnl_unlock();
- 
+Changes in v3:
+- 1/4: dropped "managed: false" (Krzysztof).
+- 2/4: suspend, resume and PCI error resume check netif_running() and
+  call phylink under one rtnl_lock() (Sashiko). phylink is stopped on
+  suspend whatever the WoL setting, so a PHY's state machine doesn't
+  poll MDIO in D3hot (Sashiko). phylink_up uses READ_ONCE() and
+  WRITE_ONCE() (Sashiko). A failed phylink setup no longer pulses the
+  PHY reset (Sashiko). open() leaves the carrier to phylink_start()
+  (Maxime).
+- 3/4: the MDIO accessors refuse register numbers above 31 (Sashiko). A
+  failed MDIO bus registration doesn't pulse the PHY reset either.
+  Resume initializes the PHY again before phylink resumes. An mdio node
+  without phylink is still refused: e1000's own PHY code scans and
+  resets the PHY, so the bus would have two owners.
+- Link to v2: https://patch.msgid.link/20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev
 
--- 
-Git-155)
+Changes in v2:
+- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
+  also lists rmii, which the MAC has. The driver still refuses rmii with
+  a phy-handle or a fixed-link, and an mdio node without either. The
+  fixed-link example says the switch adds the RGMII delays (Andrew).
+- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
+  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
+  and the probe error path. The phy-mode error no longer names phylink
+  (Maxime). Probe drops the carrier before registering the netdev.
+  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
+  a reset no longer enables TX again (Sashiko).
+- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
+  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
+  node with neither is refused, since e1000's own PHY code would drive
+  the bus too. phylink is set up before the bus.
+- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
+
+---
+Joseph Telaak (4):
+      dt-bindings: net: add the Intel CE4100 GbE
+      e1000: use phylink for a CE4100 fixed link
+      e1000: attach a CE4100 PHY through phylink
+      e1000: disable EEE on a CE4100 PHY under phylink
+
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  90 +++++
+ MAINTAINERS                                        |   1 +
+ drivers/net/ethernet/intel/Kconfig                 |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 ++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c        | 142 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c      | 386 +++++++++++++++++++--
+ 8 files changed, 654 insertions(+), 25 deletions(-)
+---
+base-commit: eaa70393761c84ed0860f2a13dc54836eca039d9
+change-id: 20261116-e1000-phylink-9d5ccc98baf9
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
