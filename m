@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796964494;
-	b=GDcrK2f1q/3DUuKgalnnmzxtNfFDK6eRXi19DCy/rx/9nAAxFcsAsdp4ia5V4Zb3foMW
-	 DOXsnVGlnyCyODhWeTbJL6G/NYtBtBUPiq10rfV/+hK5YRJBsDkCl2H+YWyUqO8LkW5jQ
-	 j+mC4855ya+WsDH29Ev2NtsBwpOVZOxJL53NIUVE4dACr5UaUs3/cX+mOFn0PTSKeufV1
-	 X4zBS8xouwULdv6Aq5vWIFNmW8Tmpl0fkDHkOrWm9B7ZgnRB7VLLyEqoGvWVfogiX6+RD
-	 3L3AmM3rNTYhiI4nk2WvwwmBbsvGBux0U2wEwzAwDkKgQK34DHCkH/S1oQ4zeF6buSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964494;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	b=PZIybLGAlIETv+eyRxvzgqqAENWCCuUW7InID7h0QjE9WBbETglIAxou64Id6fcjxE4x
-	 pqeexiNWZnlZiw1tfW/vmg0Xv5zPQv+2tNvUrxme/3tzKKZMg0WW8466wCtNk7WtOZncm
-	 3WO+nLCu4gIzWcnMNgBbmuSjGq3inzvfi5n465rOxjLm+YCaGCOrNuTmmoB81yVRQrX/U
-	 HX43xXlQ9Q59pnspn1fxSbFURAEgMV4R2DVQwXlulZkTIA0cKbfVglfepIHDWF1GbSUMT
-	 8XbdiZSDcyifT248EMLeGP7ax7YC01ah20PMQQPm3FvaOLBVjib7msBOj9rotUMoQZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFl06dbm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D662D606A334;
-	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFl06dbm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796964494;
-	b=CLNWF9hv6oApHEoGzohODzfJw6tHysiG7mCgG5CKjaLkAN4xRF9QX1ukANEWXGzlwZKS
-	 1oCClZAk8UoZcoNU9+nGG/3Ub6RL7bUjcf+6XX+S1mLlEyHTIdUd6VVnNZ3kHEerHp7sU
-	 ItDgO4bAZBZ6Y8UFYV7btCr1xzZPNdwDHOjR1W37x1XFfvf2gboXu4vkQdWs7ALW9b32b
-	 /p90tSQYk6Taq1qromMe44bmw3Ly5qLQvyM595lwf+ONWgKIRvEqAHB0ciw3h037HbRi5
-	 /LhpoIK+xoarl6U+qmex5+IDL0v/SldkIiUNtKELn9wrYVgseoHsaKj6q4RoP9kF3Yw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796964494;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	b=aKlYs/aFT/avcc56oU2iUiXLnH4OpPcI0zul0NiJwQk8YuvF+oACEinAXOpVBs9ItwzM
-	 IeHBuR3/qI69ZbIj1TBbHEKtdQhxfwN0JD/kTtDG5ygrMxw1yS5oM82GqHqdkxmCWrFuN
-	 RIrGC0BDLZ34e3lFCe9VTF0JhVSLRolTGQIta4fvk50017oCAnpRacEDUNJ/hTo23T2xT
-	 vlQFoMB7VhbjlhzbbJLuUCByX2E05ainVihv21fqdABJdfsvbzhyDzxWeST/Hjb9HDBBv
-	 DFKm81vjDiXoGelYVaRXnTU28sG2WVPdi+in38JIdYIaypgyRr5GN5odKUV/PolcuLw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796965008;
+	b=HweMOoGuL8tw+sMHmUHPPsdqNKskk5mbgr46fDaYoZSMre/uJEnKDtvquOANTMrMj6Ui
+	 eo0nnKY62IPRownAtzi2mSWhwcG4iP45i3xE+KTVoLc4tVOeEQDPtrazFOCDNdPczntDL
+	 Ca5WaAWXmckgjJMQZgtNVNu5X+l/mW22a9YeeMZi6HA9etuK+5LGrv9WpR85NMnhB4OGq
+	 NB++0fmFMGeClrWuALAQVbMXCoDYyCuW/fYEEpr2rmgN1dRL4AYBTxYP0+B4tMu+NTyR7
+	 t4J7GmBgVa5CWhS+t2zJA8svcaYDBh71ZyRRWzSyuP2HZsTikEDQdnxly8+fFaIvqNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965008;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j0CDF8aOAN5TSdVqRrcoNRxwn8lLpBRBF5fLO7takHY=;
+	b=5SjalexWweOVuD5PfDNULnXsxheFvGd3YzLBsOtFuNafYl5qRFgPs8mFNnQZqUY07qNk
+	 PjK2zU88xlSpvZtZsGFxckSfoWlmNLFfeIEVe8kKrYLsWEVPFKMeFD79nELmfVD79C9pJ
+	 qRVncgToojRR0qDuXm5fgLCN9VZ7Wz1Z0HYPwJHEY/iuuvr/aaZPCpQvgFudJpEbtmKoa
+	 xxoNSliIQVZAUPYnal315uelvQlNM0vvD7+0W8gpZloCG8uARnY6I7VvsmogiQNwho2NT
+	 Ptl1WI+Gauu/CgXyFqtr/MvVhe56AU9X0CwwhqKHkV9wQa7kFnUv6R9Ivkig2T1Y/gA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07E6D1F00A06;
-	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796964494;
-	bh=O5myOevqnF47mWlkNBydfX76c1ixCh+yun7aAA+cpY4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LFl06dbmyU1+ubLGDHvC82ZI0QEDuaImClgRhzkK2YSbwseCZ5nlKX90cMkWtnH8U
-	 hkJWFTSZbThHpDRvHbmaZdHDMFxjRRAv/f8UgZBH9Hah1NxUhC5DbCd4mzFyT25oAp
-	 8yeONoebm/wIPlBXjh3jLqCJI8bcsFJigrDrl3K7/L9o4PLB6hM7TtGFEXSWLn019L
-	 jLjLED+mJ1d/K8e+p9itETBt7+dejF4KBBUgVJhyzpvM+/dEm5l2STWnnZTI/GIK9f
-	 p8/xpyDsnJgeTCnddH8SJlGNzqVGeFmD4MLxIFQISTd3T3pGEjlofNCkqtC9RaK797
-	 oegScF44eVnuQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88273524F2;
-	Fri, 11 Dec 2026 04:48:13 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 04:48:13 +0000
-Subject: [PATCH v4 2/2] arm64: dts: allwinner: orangepi-zero2: Enable GPU
- DVFS
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F2E606A325;
+	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F2E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796965006;
+	bh=OpUTwU7gazq9tSH6iTNEs1crOgKTtNdKqt/Ay1qJObM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IGYBv1iYbGzy5VdbrTxbHdp6ix3hEh5Duygk3dZu0YmNd4kN7NPw3wtAZ7gyvUdbZ
+	 Q5mU6oHnvSg50eiRCZT9bFQjOxg/HaFhmPLH9CwPFF3N5+vrmHU7C7tNqL0flbn+PI
+	 JeBK0eol64QGPoIKdkMl/Ak+PYeOr08Xk9rhYA4slalfsOUW0Yrpy9UQBfoCnHM2fO
+	 P5cK83HXnKnNYk1U//46LHYKX3CnNWMLCIN/VieDUADgWPgnIdmUlo02Fw7fF5lEgP
+	 SwNwy4OF+nmdQnOCEGCpyM68yAaNjOFHF6wkN31QAXhV6zU5QWGgRb6oUwpF4MOZ8i
+	 XgQDQDhH7OUTw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B982B17E0183;
+	Fri, 11 Dec 2026 05:56:45 +0100 (CET)
+Message-ID: <51979770-7870-464f-b732-15319fe321c7@collabora.com>
+Date: Fri, 11 Dec 2026 05:56:45 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,58 +61,231 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-h616-zero2-dt-v4-2-51730d5bcd90@gmail.com>
-References: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
-In-Reply-To: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Ryan Walklin <ryan@testtoast.com>, 
- Andre Przywara <andre.przywara@arm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964492; l=943;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=2VPQ89LdbQIbYeJKcI9d/UV/x0hgMKQXQJH7Qt7dD5E=;
- b=gRWfMbVPEr8Wz+Dd836E6DWm+Og4VlmT7CV1a68g+umcGYz7SCRrNOw9V1jtxD2Sf8pw1F6JO
- nzoRBoXOGY3D7ej/jTlc3poH/GFeLIlikXkvKxI2pbOWO9T18E2SKDj
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp Interrupt
+ Crossbar
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, matthias.bgg@gmail.com, kees@kernel.org,
+ gustavoars@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
+ kernel@collabora.com
+References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+ <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+ <87bj6shjt0.ffs@fw13>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <87bj6shjt0.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 12/10/26 23:06, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
+>> +/**
+>> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
+>> + * @hw_src_id: Identifier of the routed Hardware Interrupt
+>> + * @in_use:    Tracks whether this slot is used
+>> + */
+>> +struct irq_mtk_vdisp_slot {
+>> +	u8 hw_src_id;
+>> +	bool in_use;
+>> +};
+> 
+> Please read and follow:
+> 
+>         https://docs.kernel.org/process/maintainer-tip.html
+> 
 
-The Mali-G31 on the Orange Pi Zero2 runs at a fixed clock. Include the
-H616 GPU OPP table so that the GPU can be scaled between 306 and
-600 MHz with load. The voltage window of every operating point overlaps
-the 900 to 990 mV range of the GPU supply (AXP305 DCDCC).
+Was that for the tabular alignment of the struct members or...?
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 1 +
- 1 file changed, 1 insertion(+)
+>> +/**
+>> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
+>> + * @vdisp: Main driver structure
+>> + *
+>> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
+>> + */
+>> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
+>> +{
+>> +	int i;
+>> +
+>> +	for (i = 0; i < vdisp->num_slots; i++) {
+> 
+>          for (int i = 0; ....
+> 
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-index 7053b725e3b9..cb096817c461 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts
-@@ -7,6 +7,7 @@
- 
- #include "sun50i-h616-orangepi-zero.dtsi"
- #include "sun50i-h616-cpu-opp.dtsi"
-+#include "sun50i-h616-gpu-opp.dtsi"
- 
- / {
- 	model = "OrangePi Zero2";
+Okay
 
--- 
-2.55.0
+>> +		if (!vdisp->slots[i].in_use)
+>> +			return i;
+>> +	}
+> 
+>> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
+>> +				      unsigned int nr_irqs, void *arg)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct device *dev = vdisp->dev;
+>> +	struct irq_fwspec *fwspec = arg;
+>> +	struct irq_fwspec parent_fwspec;
+>> +	unsigned long hw_src_id;
+>> +	unsigned int gic_irq;
+>> +	unsigned int type;
+>> +	int slot_idx, ret;
+>> +
+>> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
+>> +	if (ret) {
+>> +		dev_err(dev, "IRQ Translate failed\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
+>> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		/* Find a free slot in the crossbar... */
+>> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
+>> +		if (slot_idx < 0) {
+>> +			dev_err(dev, "All IRQ slots are full!\n");
+>> +			return slot_idx;
+>> +		}
+> 
+> That slot search does not require locking. The core code serializes all
+> allocations through domain->root->mutex.
+> 
 
+Right. I'll remove the useless locking here.
 
+>> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
+>> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
+>> +
+>> +		/* ...and finally keep track of what gets allocated. */
+>> +		vdisp->slots[slot_idx].in_use = true;
+>> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
+>> +	}
+>> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
+>> +
+>> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
+>> +
+>> +	/* Crossbar successfully set to route the interrupt, wire it up! */
+>> +	parent_fwspec.fwnode = domain->parent->fwnode;
+>> +	parent_fwspec.param_count = 3;
+>> +	parent_fwspec.param[0] = GIC_SPI;
+>> +	parent_fwspec.param[1] = gic_irq;
+>> +	parent_fwspec.param[2] = type;
+>> +
+>> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
+>> +					    &mtk_vdisp_irqchip, vdisp);
+> 
+> Setting hw_src_id as the hw_irq number at this domain level is
+> wrong. The source ID is provided by the caller, but the "hw_irq" at this
+> domain level is the slot index which is used to set up the routing
+> entry. That's what this domain is about, no?
+> 
+
+Yeah... I got confused on this for whatever reason.
+
+>> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
+>> +				      unsigned int virq, unsigned int nr_irqs)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+>> +	unsigned long hw_src_id = data->hwirq;
+>> +	int i;
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		for (i = 0; i < vdisp->num_slots; i++) {
+>> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
+>> +				continue;
+> 
+> If you use the slot ID above then you can spare this walk because you
+> have the index ready.
+> 
+>> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
+>> +		bool anything_in_use = false;
+>> +		u32 val = 0;
+>> +		int j;
+>> +
+>> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
+>> +		     j++, slot_idx++) {
+> 
+> So this happily keeps going through num_regs even when the second
+> condition is false.
+> 
+>> +			u8 src_id = 0;
+>> +
+>> +			if (mtk_vdisp->slots[slot_idx].in_use) {
+>> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
+>> +				anything_in_use = true;
+>> +			}
+>> +
+>> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+>> +		}
+>> +
+>> +		if (anything_in_use)
+>> +			writel(val, mtk_vdisp->base +
+>> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+> 
+> That code makes my eyes bleed.
+> 
+
+Yeah you're right about this, anything_in_use can be replaced with just checking
+for val, as if no slot was ever in use that would remain zero; moreover, the val
+here was always OR'ed with either a zero (what the ...) or a real value, which
+is completely senseless and stupid.
+
+Also, this can be a bit simpler, yes.
+
+Worst of all is that -> I <- wrote this shame.
+
+>> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
+>> +				      const struct irq_mtk_vdisp_pdata *hwdata)
+>> +{
+>> +	struct device *dev = &pdev->dev;
+>> +	struct irq_mtk_vdisp *vdisp;
+>> +	struct irq_domain *domain;
+>> +	unsigned int slot_num = 0;
+>> +	int i, ret;
+>> +
+>> +	/*
+>> +	 * Find the parent domain for creating the hierarchy later: this is
+>> +	 * done before allocating the vdisp structure to avoid continuously
+>> +	 * allocating and freeing, as that's practically the only thing that
+>> +	 * is more likely to fail in here.
+>> +	 */
+>> +	domain = irq_find_host(parent);
+>> +	if (!domain)
+>> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
+> 
+> Above you have a very elaborate 'anything_in_use' and here you use the
+> most neutral name 'domain', which made me blink when looking at this:
+> 
+>> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
+>> +						    &irq_mtk_vdisp_domain_ops, vdisp);
+> 
+> It's correct code, but intuitive is something different.
+> 
+>> +	if (!vdisp->domain)
+>> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
+>> +
+>> +	register_syscore(&irq_mtk_vdisp_syscore);
+>> +
+>> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
+>> +	if (ret)
+>> +		return ret;
+> 
+> That ordering of register_syscore is clearly not intuitive either.
+> 
+
+The ordering of register_syscore is kind of weird because devm_add_action_or_reset
+will call irq_mtk_vdisp_remove() on failure (which also unregisters syscore ops)...
+
+> Use devm_irq_domain_instantiate() and you can provide init()/exit()
+> callbacks for the domain in irq_domain_info() and stick the syscore
+> handling into them.
+
+Nice hint, thanks. Will do exactly that, and will come back with a decent v2.
+
+Cheers,
+Angelo
