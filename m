@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979889;
-	b=J5TbzEjtRJXkyfFXVWsxipRkDzIf2ynQs6NZT7H2uwObyhVvhmL1u36B/Z2E6FyShIeL
-	 Bm2JjyywvOa30WRlKU+bvaWk2mwXam2WtFulZTSkpvy/cwoRmSN1G4brTZ91wlZKe8Uj6
-	 gugLLOGsVMg7NAHoZ4XWma2hRj3Z9VjMbawRJsVbCmA48GAgHyNnZ6qT+94OGYz5ji1s9
-	 aFOPIGlw5Uai72j/IciOJk6+SV2PtzctFpX4nqx+M/3xVtOpDVbxYWw9aPw5L6jQlVsc0
-	 pWZ/KHjZcIU0PAzSd5cw7WMSqZneGi17d1yTMwXc+UfmF1t+FIkt2c3qZhrl6QRAAdA==
+	t=1796980049;
+	b=YrS0XI5+PMlfNZADqZNenauX6afGbYt5yLbSbCylGCkcYTXznHky3XXYmss482giH+tz
+	 j3zNnRkSpkj+BhJ2OvYTKh7e7t73S0P38SBr72vi86oMcv5NxKtOoSQ+oUZzl7K7wIrSM
+	 icl0kcuZ69QBXc7OPOgDN2SN13NcqD87HxpX0qcYhhWpWf8dXCEXTVbOa1CWnPACgPq6d
+	 /kINMb/wEsqF1iCxjvdN6S/UgFSdZ4NyTubZOrSQXvpWXIWjC3a0So3940UgUMhzg2Zrt
+	 rV7XACY+5CxPZBA3qzmW8+owXcDRyNzaC16QkPO0ragG8f4cpkHx/KJOapEc0jF5PRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979889;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=V7ffYfuoSi19XgNvQbT9NHVQsDDjg+0KGMpxB/NMITQ=;
-	b=K6VNmrScHxNmBwOMmMfX5emMaHESUH/7cta/5NiAgFNSYnW5fRSfWOq4OlRgewXw3WF0
-	 cf+EyqDFIvvk+y8JnZVk7uPUIfdWcV6SgtSFRg4yPEtmRu6nceNTUmi+CDSGQTGjy4sTE
-	 e1HcG53f4rdz+XNvQBO6kVsHKp64aSMX3E4YiZfjDBY+8MKwSOzx2BdB2JY8oCBCGwDyF
-	 /UvDTSCwWW3TxEy2OFvnyKngS21xQ06Z28avQ2X9aYfjlcCYCwDNF4jr3ol8MX2ZpyXqF
-	 1YFZdr2cDp2/QhR7ZqHu7PhsrBPR9/HmQvP2u2Mo25AN/qHnAExjdV0J6M/ULVUIIXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980049;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
+	b=p5euBMjpqQ3YeV3EW6ThwAiOUJ7LFSYBntlKfiFkieq9KfPU74NXoMpb+WFn1B2yYSVJ
+	 ygL4bgd+EHBUEi8jUDJ9TkbUxci5xqWH6Nw8ecWw0m2QFwysnFFrlKQDY3fDHjSBF7jPi
+	 xpPoxCUyRrCMP+CzkE3FkUVemzxYB6Jb6nQeu1Nl9Jl2+klB4Kl2d7cF7XN3D0Qd6ZQDi
+	 0T3ER6Gz/Wt//hRRyX8FhLd3Vv0GTgrq4yzFbTpgRi9IuplHwf83LlEKNAzdsmTxRj1ud
+	 /7rd1Agx5Bv1BlIE3wW/uUfnkqQAUpo6sI5PXQalB8g1bPDUJuqjboRP0NipWAZoR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h4PMTtlv;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D0606A334
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372D0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E10606A31A;
+	Fri, 11 Dec 2026 09:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h4PMTtlv
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261211090442euoutp0296c25af7f27bacb7a7ca0a94dfcf05a0~wJ66z3y0X3076330763euoutp02e
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:04:42 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261211090442euoutp0296c25af7f27bacb7a7ca0a94dfcf05a0~wJ66z3y0X3076330763euoutp02e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796979882;
-	bh=V7ffYfuoSi19XgNvQbT9NHVQsDDjg+0KGMpxB/NMITQ=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=h4PMTtlveyCboxekZ24SJU4Xrclho8Sfmaq8fpQMyzSvFhC/wpGMUYhwdeuBfNGeB
-	 ftpKWwvLaMsqjJnjz5Eg/sGNPBA36iQfPmieDyJ8+m0XhOYgyipEEa7GMOhlRNo1lJ
-	 pCR6j8Nj6MBnoNEA6FSTIpVItEB5BKkVUTqzL8og=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261211090442eucas1p2dda6aeb1cef84fc2e69bb09daaf5bd9a~wJ66jI52d0726207262eucas1p2W;
-	Fri, 11 Dec 2026 09:04:42 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261211090441eusmtip10b5afd5cab9543ac3fde02843f704f17~wJ65lthxf0900009000eusmtip1l;
-	Fri, 11 Dec 2026 09:04:41 +0000 (GMT)
-Message-ID: <d27b3472-6d38-48ab-8406-fa00e12ea931@samsung.com>
-Date: Fri, 11 Dec 2026 10:04:40 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8851F0093B;
+	Fri, 11 Dec 2026 09:07:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796980049;
+	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YwN3b9+8DWtkHwNLpXOxk3nfCmHXXqOPLjntXh+PoYEBuCfLcv5e14Y8+q246XvOh
+	 CsPcvZeKIUwr/Solk6BU+z2+OAUR59TVmCqdgOcFAAoPpzSZ2Wbul2geJl04F3DrLd
+	 /BVbxhsWmcQAFWz0U6G1MFG7emj6elct0IMmqqaVZT5LrsV17+OIpPnCTzJPXAQlTi
+	 lQcjB/lXWDtuaONxnBBQj8oC1PMkd4A5lPd8efi8dBvAriOT7Xy1th1AKr3fV8KbUz
+	 dOfGEAVM6mOkbVJs7wFJKur5bP5E6WHSVmN5LJYt1WchEww+/NtV5PAU3dBdWblVMM
+	 n+V9AI7d1GzwA==
+Date: Fri, 11 Dec 2026 09:07:22 +0000
+From: Lee Jones <lee@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?iso-8859-1?Q?Rafal_Milecki?= <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Subject: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain and
+ Reset due for the v7.5 merge window
+Message-ID: <20261211090722.GH49569@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,80 +74,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v2] of: reserved_mem: Don't report a freed region as
- allocated
-To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	robh@kernel.org, saravanak@kernel.org
-Cc: qperret@google.com, aisheng.dong@nxp.com, sibi.sankar@oss.qualcomm.com,
-	devicetree@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261211055331.4080549-1-gopikrishna.garmidi@oss.qualcomm.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261211090442eucas1p2dda6aeb1cef84fc2e69bb09daaf5bd9a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32
-X-EPHeader: CA
-X-CMS-RootMailID: 20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32
-References: <CGME20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32@eucas1p2.samsung.com>
-	<20261211055331.4080549-1-gopikrishna.garmidi@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
 
-On 11.12.2026 06:53, Gopikrishna Garmidi wrote:
-> early_init_dt_alloc_reserved_memory_arch() stores the allocated base in
-> *res_base before it marks the block nomap. If memblock_mark_nomap()
-> fails, the block is returned to memblock and an error is returned, but
-> *res_base still holds the freed address.
->
-> __reserved_mem_alloc_size() only treats base == 0 as failure, so for a
-> dynamically allocated no-map region (and for the last range of an
-> alloc-ranges list) it goes on to register memory that memblock may hand
-> out to someone else.
->
-> Only set *res_base once the allocation has fully succeeded.
->
-> Fixes: 7b25995f5319 ("of: of_reserved_mem: mark nomap memory instead of removing")
-> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Enjoy!
 
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-> ---
-> changes in v2:
-> - Send as a standalone patch instead of as part of a series, since it is
->   independent of the other patches
->  drivers/of/of_reserved_mem.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
-> index a5cd8c2fffc3..d2aeb2c0a1e6 100644
-> --- a/drivers/of/of_reserved_mem.c
-> +++ b/drivers/of/of_reserved_mem.c
-> @@ -45,15 +45,16 @@ static int __init early_init_dt_alloc_reserved_memory_arch(phys_addr_t size,
->  	if (!base)
->  		return -ENOMEM;
->  
-> -	*res_base = base;
->  	if (nomap) {
->  		err = memblock_mark_nomap(base, size);
-> -		if (err)
-> +		if (err) {
->  			memblock_phys_free(base, size);
-> +			return err;
-> +		}
->  	}
->  
-> -	if (!err)
-> -		kmemleak_ignore_phys(base);
-> +	*res_base = base;
-> +	kmemleak_ignore_phys(base);
->  
->  	return err;
->  }
+are available in the Git repository at:
 
-Best regards
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-clk-hwmon-pmdomain-reset-v7.5
+
+for you to fetch changes up to dfd4a7553060162cdc220ef82fad72e2b3133abe:
+
+  hwmon: Add Broadcom PMB PVTMON monitoring (2026-12-11 09:04:06 +0000)
+
+----------------------------------------------------------------
+Immutable branch between MFD, Clk, HWMON, PM Domain and Reset due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvSAACgkQUa+KL4f8
+d2FOXQ/8CJhtdiYI+2nkez5ldqpKgtHXpcm1EVkFVj/meZRjxkv7GxHkog3yVzyD
+nd9mro18Ex0ZFeeSLF9J9nOORwxuAyq2DcHMJ6oou32S5ZB8QId3HUDkY4fx5dji
+Lz9I28HnB/iYz3z0c7La6/p3a12RCeyzh3zZpd0KQaxk1/W5tz7rL3YW68L2zKh5
+l19227qB8oAbTHwWx65dyDsaFNZy/xO8y8C5/uRiQ+Hcy0FqEbsZN8VtszuCIuPZ
+XzgtEo556A1ld/Gq5OQ8VFLflWzo9M6kIbAoPIniLlv5T70WoGFUlLpCM0a7qD0y
+IbEZJaGLZCqfveB00O7SB/4uMcVhZ2V5JaRamDVBDrZVY1DUjpvDAZZgM+TKg02D
+J2JeiDyc/4kKew9zCyH7yFVTuPUra7n4BCrpmY00AiU5dk4i1rjBhbBBzKnUnuwD
+Mr6I83KOlQO665IXGSaetu+1+mQyekxmVSZbjnPI0K2KFDqAERbY2SD16JF8pMzA
+WMKTgTI3hTY8CL7jRegPvwLgIa8dB5Hn1hhpaZhQH5Q1YCcqC7vnIbALspb8a1EE
+Kl34ujuBx5h3pa8fLN+qzyqqjOpOAyL06Spjn5OzQKvv6JWRMX/PedyiRfrzpzfJ
+c9oSr7whuh01R4OHEWTbQF1UoEpttNNxmhz49gVmAGpjlR3HI+c=
+=z4AM
+-----END PGP SIGNATURE-----
+
+----------------------------------------------------------------
+Linus Walleij (6):
+      dt-bindings: mfd: Describe the BCM6846 PMC complex
+      mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
+      pmdomain: bcm: Add BCMBCA PMB power domains
+      reset: Add BCMBCA block resets through the PMB
+      clk: bcm: Add BCMBCA PMB clocks
+      hwmon: Add Broadcom PMB PVTMON monitoring
+
+ .../devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml  | 238 +++++++++++++
+ Documentation/hwmon/bcm_pmb_pvtmon.rst             |  53 +++
+ Documentation/hwmon/index.rst                      |   1 +
+ MAINTAINERS                                        |  15 +
+ drivers/clk/bcm/Kconfig                            |  11 +
+ drivers/clk/bcm/Makefile                           |   1 +
+ drivers/clk/bcm/clk-bcmbca-pmb.c                   | 382 +++++++++++++++++++++
+ drivers/hwmon/Kconfig                              |  18 +
+ drivers/hwmon/Makefile                             |   1 +
+ drivers/hwmon/bcm_pmb_pvtmon.c                     | 231 +++++++++++++
+ drivers/mfd/Kconfig                                |  12 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/bcmbca_pmc3_pmb.c                      | 291 ++++++++++++++++
+ drivers/pmdomain/bcm/Kconfig                       |  10 +
+ drivers/pmdomain/bcm/Makefile                      |   1 +
+ drivers/pmdomain/bcm/bcmbca-pmb.c                  | 279 +++++++++++++++
+ drivers/reset/Kconfig                              |  13 +
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-bcmbca-pmb.c                   | 227 ++++++++++++
+ include/dt-bindings/clock/brcm,bcm6846-pmb.h       |  42 +++
+ include/dt-bindings/power/brcm,bcm6846-pmb.h       |  12 +
+ include/dt-bindings/reset/brcm,bcm6846-pmb.h       |  11 +
+ include/linux/mfd/bcmbca-pmb.h                     |  11 +
+ 23 files changed, 1862 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
+ create mode 100644 Documentation/hwmon/bcm_pmb_pvtmon.rst
+ create mode 100644 drivers/clk/bcm/clk-bcmbca-pmb.c
+ create mode 100644 drivers/hwmon/bcm_pmb_pvtmon.c
+ create mode 100644 drivers/mfd/bcmbca_pmc3_pmb.c
+ create mode 100644 drivers/pmdomain/bcm/bcmbca-pmb.c
+ create mode 100644 drivers/reset/reset-bcmbca-pmb.c
+ create mode 100644 include/dt-bindings/clock/brcm,bcm6846-pmb.h
+ create mode 100644 include/dt-bindings/power/brcm,bcm6846-pmb.h
+ create mode 100644 include/dt-bindings/reset/brcm,bcm6846-pmb.h
+ create mode 100644 include/linux/mfd/bcmbca-pmb.h
+
 -- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+Lee Jones
