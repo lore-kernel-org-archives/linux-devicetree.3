@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009367;
-	b=5eFf/66Hwjmb3PtJuFiwSsQQbYyApfqxfMAqxtLY7J5bbWchvZ+dApLgHtP3p5uEaz+j
-	 ABpGmqMrBmCfJzgRtUb5S31yrMpwC59SHU7g/RPqXeUJpLRA3s+ZIsCQn3J2toju5NvOG
-	 qMa0eZJBzBdIyH2IcLLlJTT7q9gUojEhlWcRx44ubg6VzzgjK9zS/50JQ4SFzeGofIm5W
-	 784lC4JgQofeKAO+WnnLxu+5FKZ9pk9WVNSQYY4WUhysz7V81GQ49Fo8A/FnuL2OGb1mz
-	 KEzyF/YFv0zyd7j1EfGlS7Ofk8aCc2G2FZBuzxVmtRpBCfkXbv308NpLu8sAhSH3i2g==
+	t=1797009370;
+	b=Y54qR8qbn+Z0S0ehi/IPkcViP9uZSyg68qwHkywTD1sisaUcrbNr39r5Il9uI9HQvnQK
+	 4YqaIHk1q4iwlDQJAgFPCdH8gsL2Lxdju4RcR/OO8xj4aK2uQ5fO2NXzOpEwrRanykrqH
+	 LXCblknfY4KtA0QBiVxH93jqZcaJ3rjO2fE+ULcv9jJ39jBF8erJHBP1g1FtF/mG0mMzR
+	 vLGWGLWa/fuOZQLs2O3wI0or+Akh744nhzS54kJWovXA1uVQuua0O0hcSVdzZ0dUY/yhO
+	 TU0MPWVmlVs1MDIMnjEZOm5c1+K/PL3mKH2Ztg2TvqA/jfrvVh/yuAEMBEuPppaIIzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
-	b=Lc8Pz4Ruh+BxvaU0GPy83kPpDapkwrg29OVNTmxlCnIGfyfTxFd7T+SahEQU27DSlMGF
-	 sSAqGMbFrvKU2XizbjCpt0t+xNFagznAXoUxI6NvryKh/YjnCRljXuF61jAe4kpM6XO3/
-	 kqkjG6yLvqzE1PctfL5ocNQqOVcbhogVzYz+V7LBekFUxOLbZibakY7R4cCAcuvhZFgy3
-	 uFJBGBace0SOOKtItZJCOpR6qHJ1LfcJI4OPnkQGY1rj0UCIfWUjeD6cDxYTcDk7cnIxE
-	 5Fyrjn8o3h9Vq1TintaADnrEke5KwMVkh6jevqtMspTs+ZLdPKTs65x+ij3CbuGDyJA==
+	bh=ZbvXP+smVLVAaUnLPcgmolTgmc/6ehgoevN6mFdZK+g=;
+	b=FYskkdgezDDjMAiST3KFm0I9zP3i960P025YVTPdWncQrEuzBFPgGl5FfHJr98LG2olN
+	 YDQM8m05aQwVpzkZYwkewbuuycYOisxlnPIz4N1Phu733kC2VYpmSj0t2T5JBncf0KDWB
+	 QSd38InmKcjIr5SKO9XFhQ9pvBfOghh88k2mJr7zSX9mqmPTFlMvWUjh08ZIA54zD68VK
+	 pvPE5MP2al5U4rYvOmV23GDPvoSDY7sfLauUp7wb0YBn+ekBMQ+tydYXVKJ3nQlFEwFbb
+	 eunu09Rb6Bn+k55TnoaS6RPNI8MAKtUkL6pIPCGk9eBkbohaMtn0V36/7nQosL+TbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+mBEcOF;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUd3Dlha;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05B6606A32F
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05B6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75E7606A689
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E75E7606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+mBEcOF
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so10961405e9.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:16:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUd3Dlha
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so9188145e9.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:16:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797009365; x=1797614165; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797009367; x=1797614167; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
-        b=y+mBEcOFUv5F2skaHt/mL9MOk0RPeBxi8JIwIp5/PrAyqi5CKDzD1rjeEExB1SA9NN
-         yXjy/iUi8myixNmS9zMuNfdYdcxsgkb4PZOsV36RfnOFBOJLxtz6bLpvrOs8QhD5Yz9A
-         UslRrBanQZqLLPh77FOu86CIIQj7FLpTXLs6MJFRcbv/oRxVOsTt6mbSkJtGuWwqfPyk
-         33fkrs6N3bpZjjXh9QORi6/6RmlevtOCJcRYH+gE7od8E2fT/Ta0194vuIZmLbZMqFbI
-         HtAyhxR6tP9E3ROfMYlV6yakl3IHLObjXVskO5sceEZe0Rh2xDbF41YrLrE20ZBm8oi0
-         G9KA==
+        bh=ZbvXP+smVLVAaUnLPcgmolTgmc/6ehgoevN6mFdZK+g=;
+        b=CUd3DlhaCU/pyFfYlAfE+nYfd/gv7lailCa+cdKckurkJf5pbqZb19BWQJuxmUV2sH
+         gXtBsfPthjs8EVcFsCz1eHZxlZGswGTC24sVPOsAWoP2vodsEHT4b4VmMLhqciwIY8Gs
+         skLJFPfcfrJEDERfkix7Btg2t40pGbCkJkDjt37Y8c2/2tk4CRR7ILTI/ZwLTtVtwAom
+         TQlAncUixvzgpLVy3xRKeAHUrNOWQ9sJg+K+bICOQggIGnNdIVMtU3Jx9KAIQwPahsou
+         IUA1Iytz2lOMAuMBSdEBvvPt4gj3Usq9pwgk02KgunZFeZFIEJa/KPypf3laVFGwcKCm
+         qyIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009365; x=1797614165;
+        d=1e100.net; s=20260707; t=1797009367; x=1797614167;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
-        b=UKSxs1pr7TXzBObn8V8CLN3uSlw3mPrv8oK662cVgCWcxbz8sKkb/n+tzNtFmtXMgr
-         1dLkheyJ7mXVpfCNb2oCa4/QjVT0/o1WZnyB7/FJuv+b5szB4OijE/X2istnztksJzAL
-         QyqcQrSYPqv37+19G6R6+UxBR7doWUKqrObW6hrrEC27Qt9xJw93ipXdGtgjfdLStjfC
-         dyq5nbiN7GSKKmlsS/z1kxz053uLdYX/n1Y6aFBRjN3HhieVIp414LyE4p58g/MHtw/a
-         fy3nHPDJyTk/fYmU4mMBnwszyJRL8QuS3Zd1XLmV51Tf8CturP3OYNQOeRwrdcER5tgh
-         0bKA==
-X-Forwarded-Encrypted: i=1; AL+hErF/l47FkOpgWMzXiDUfI8+9ZrkGr20DWvNQcp6RlowZTLm3szzj9w8MCW/J3+aGBQaTQFC07qxvKNtA@vger.kernel.org
-X-Gm-Message-State: APuU4Z+u9K5qI2Qm3NzdcOFDiBiYZhoY1yntqICTcToUHkRLcnTEw0ia
-	Dk+p3Gs9ncuQ2reZMLdxSSzGJD0TP4Qms3FN557+qnLJNdZm6ey9l9lb
-X-Gm-Gg: AZFdTZciwOTfiWvHm9P5r3KL553p7GsCu6A8QM8pQKY/PMpGG46gt9XiHCvQ19WztJe
-	SzJkC+9Cwr594lY8uRd7Qi2XYXEUP+t7KysDGtYYLYE1jFTDLMNVKwAs+Z4YVSmhC4L3s2s429Z
-	koHih5rlM/6sjQt9Pk2/NcEWpXufLtQCsCi+TJtKhLkkxCc3+L9J3aAezVU1cypYXdAGIF+KQ4T
-	VLVvJGmahvKr9Bhlr/krsStLwyYylts4enCTH+AAbYZFvzeIjlafHqN3nyrRA/+FjyhmbFRlDC+
-	L/ufSHHS6UCsK1BW+qvs3AW1f8I5pu6tqRyfnK9GTeOKMw2z12qeVJoHye72nb2I0juYDL27jag
-	c+hirZIaAtMDo/qHauijG8yWrC2RvQvb1KaD8PChse2/iI7c2DUpH6Ff8ECRpwvwxGu3raf3QH+
-	hx5L3DD0603KBWIEf75brHdc5INyNWtTKPlUCwhvbbHtMSvAW3poceYqe/G4qHDYkd1m5+9DNAR
-	PwA446lrrLK20EnrIciLA1QEjqWqda0Idw2F6zv4B5LGoAKEdVVxkSk/COBjwnHkcGAkdu4e8g5
-	w6qMmwy/eovxbC3pFzMsWnvexxdu8RmzVIbum+aTioV8C+cAccq/
-X-Received: by 2002:a05:600d:4447:20b0:4bb:d92a:6d9a with SMTP id 5b1f17b1804b1-4bc279f7fe6mr50149115e9.10.1797009365144;
-        Fri, 11 Dec 2026 09:16:05 -0800 (PST)
+        bh=ZbvXP+smVLVAaUnLPcgmolTgmc/6ehgoevN6mFdZK+g=;
+        b=cm1IpShgNzntcFs8Pgs8+PPFUsFVBNcRWJowJhhl52Rf1rJ9TTn6sSl9rJow5l4zm3
+         jm2cM/kBVdeLzgXVOGGnJYQd5g4h1U6ZX9wVj2jaAcA93FcOAM7356ugQz0eVDXOZ93G
+         JcpxF5CizQPPgiHDXsEKwfDngZsi6I9oru+9sav3RLTN62aBL6CNiFD+gR6lA8wNYJbi
+         cOvs92nCClghcS8kxO0eUFBLqG5o967MVQZYYshBoXaPQGVHV48ccekGRFwPctiiextg
+         oXVxtOGikkL35MxV6BxVttLJDUtsKOedyU7zcA2NYw6JZh/U0zKdWAtVmq94r6pMMKje
+         zQkA==
+X-Forwarded-Encrypted: i=1; AL+hErGCTF8psAwX7cuQ6aGeXipOM+IGRATc9yHT6gcVrRwRShe8BvDjSOZo0azAeEfWflvO6G1JaW0clMTF@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nFjIsSgqafz/n1kzxGqPFuVFH/fzNqIVmtgVUgCtMhUWANNi8
+	sVZA4/aHUyYv53dS7dxKEThf9NzBj0Z2MDXsO8S4vx+l8REhGtM5F0+jTzBFVwpTJf8=
+X-Gm-Gg: AZFdTZdPSrHstvzE/tD8S2L78gwNU1NPMVo8Ca9gKwbtpMASUien2NRvbJN4MppVtjD
+	BNBon/IcEwv0qQ9HsHhuDg7q0Tw55d3QpIgzgVNT/hV1hqX4tvW4CFkHYd8MyJxAOLqeuS2d9fI
+	YBg2NZeePfEs3UmlEZiJrKpwGm2aIhp/DfhTtHcHyNGG4VMGoT03RJzjGtHc1oYFcsmmFt0sNeB
+	vcZvL3oflBSiNOv98uyqInEuFrzCA86zx5hfNp11o4Op0/Kc5uqwbo/6zYPKgG9X7Glr8yNde+H
+	TOXmGgX0KqyIU5AS8qkuwGl6UQkzqSVmHNVQDkrzqUbBqsGsZbhbozZeD44Flo9pF3q//k3KA9c
+	1+cDanu/nv64pRhtxeHKMSwgoxkDNQ0ZgJ2W4iaYUd2WyOo7x31tAHNIifAWplcEfZWEtgNhj48
+	S5bvZPbKKS5NHpQj8l5hbJHwR4qNhHoKFP+2J4pPtwP1In9R0DYcpr/LBDAwOvr2yRrXlFLI0yF
+	T8Ade7YzleIn08NUm6YjKAYYq6Zg0lDX54D54ZvQWqaqXTvUjmN6aB5l/4A/lt1e6EHOhIG30yW
+	aof8PBp/oey6X6vosvtUMH3QZInjNvHeDF8IlXJvCnc5NE6K364=
+X-Received: by 2002:a05:600c:1e22:b0:4bc:1e57:f884 with SMTP id 5b1f17b1804b1-4bc27a05f2cmr66071425e9.8.1797009366829;
+        Fri, 11 Dec 2026 09:16:06 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm51405225e9.14.2026.12.11.09.16.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm51405225e9.14.2026.12.11.09.16.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:16:04 -0800 (PST)
+        Fri, 11 Dec 2026 09:16:06 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Daniel Palmer <daniel@thingy.jp>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin controller
-Date: Fri, 11 Dec 2026 18:16:00 +0100
-Message-ID: <20261211171601.2032235-2-angelo.compagnucci@gmail.com>
+Subject: [PATCH 2/2] pinctrl: Add MStar/SigmaStar pin controller driver
+Date: Fri, 11 Dec 2026 18:16:01 +0100
+Message-ID: <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
 References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
@@ -106,115 +106,882 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a binding for the pin controller in the CHIPTOP block of the
-SigmaStar SSD201 and SSD202D SoCs.
+Add a driver for the pin multiplexing in the CHIPTOP block of the MStar
+and SigmaStar ARMv7 SoCs. It supports the SigmaStar SSD201 and SSD202D
+for now.
 
-Each peripheral has a mode field that selects one of a few sets of
-pads. A function is a peripheral. A group is one value of its mode
-field, named like the datasheet field: UART1_MODE = 4 is "uart1_mode4".
+- A function is a peripheral and a group is one value of its mode
+  field. The groups and their pads come from the SigmaStar vendor
+  kernel tables. The field positions match the datasheet.
+- The chip data (pins, groups, functions) is match data, like in
+  gpio-msc313, so other chips of the family only add tables.
+- The first 58 SSD20xD pins are the pads of the gpio-msc313 SSD20xD
+  controller, in the same order. Then come the UART2 pads, which
+  gpio-msc313 does not drive.
+- Modes that use pads not bonded on the SSD20xD package are left out.
+- The mode fields are kept as the bootloader set them.
 
-Only the modes whose pads are bonded on the SSD20xD package are listed.
+The pad pull and drive settings, also in CHIPTOP, are not supported
+yet.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- .../pinctrl/sstar,ssd20xd-pinctrl.yaml        | 88 +++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+ drivers/pinctrl/Kconfig          |  11 +
+ drivers/pinctrl/Makefile         |   1 +
+ drivers/pinctrl/pinctrl-msc313.c | 810 +++++++++++++++++++++++++++++++
+ 3 files changed, 822 insertions(+)
+ create mode 100644 drivers/pinctrl/pinctrl-msc313.c
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+diff --git a/drivers/pinctrl/Kconfig b/drivers/pinctrl/Kconfig
+index 93df68259ca72..f09f8af60bbcd 100644
+--- a/drivers/pinctrl/Kconfig
++++ b/drivers/pinctrl/Kconfig
+@@ -458,6 +458,17 @@ config PINCTRL_MICROCHIP_SGPIO
+ 	  If compiled as a module, the module name will be
+ 	  pinctrl-microchip-sgpio.
+ 
++config PINCTRL_MSC313
++	tristate "MStar/SigmaStar pin controller"
++	depends on ARCH_MSTARV7 || COMPILE_TEST
++	depends on OF
++	default ARCH_MSTARV7
++	select PINMUX
++	select GENERIC_PINCONF
++	help
++	  Support for the pin multiplexing of the MStar and SigmaStar
++	  ARMv7 SoCs. Only the SSD201 and SSD202D are supported for now.
++
+ config PINCTRL_OCELOT
+ 	tristate "Pinctrl driver for the Microsemi Ocelot and Jaguar2 SoCs"
+ 	depends on OF
+diff --git a/drivers/pinctrl/Makefile b/drivers/pinctrl/Makefile
+index 0d8aad5ed1296..2e45997dcaf15 100644
+--- a/drivers/pinctrl/Makefile
++++ b/drivers/pinctrl/Makefile
+@@ -48,6 +48,7 @@ obj-$(CONFIG_PINCTRL_MCP23S08_SPI)	+= pinctrl-mcp23s08_spi.o
+ obj-$(CONFIG_PINCTRL_MCP23S08)	+= pinctrl-mcp23s08.o
+ obj-$(CONFIG_PINCTRL_MICROCHIP_SGPIO)	+= pinctrl-microchip-sgpio.o
+ obj-$(CONFIG_PINCTRL_MLXBF3)	+= pinctrl-mlxbf3.o
++obj-$(CONFIG_PINCTRL_MSC313)	+= pinctrl-msc313.o
+ obj-$(CONFIG_PINCTRL_OCELOT)	+= pinctrl-ocelot.o
+ obj-$(CONFIG_PINCTRL_PALMAS)	+= pinctrl-palmas.o
+ obj-$(CONFIG_PINCTRL_PEF2256)	+= pinctrl-pef2256.o
+diff --git a/drivers/pinctrl/pinctrl-msc313.c b/drivers/pinctrl/pinctrl-msc313.c
 new file mode 100644
-index 0000000000000..a59ba5bebb3f1
+index 0000000000000..e788e49a86517
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
-@@ -0,0 +1,88 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/sstar,ssd20xd-pinctrl.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/pinctrl/pinctrl-msc313.c
+@@ -0,0 +1,810 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MStar/SigmaStar pin controller
++ *
++ * The CHIPTOP block routes each peripheral to one of a few sets of pads.
++ * Every peripheral has a mode field: 0 leaves its pads to the GPIO
++ * controller, any other value selects one set of pads. A function here
++ * is one mode field, and a group is one value of that field.
++ *
++ * The registers are 16 bits wide, at a 4 byte stride.
++ */
 +
-+title: SigmaStar SSD20xD pin controller
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/cleanup.h>
++#include <linux/io.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/spinlock.h>
 +
-+maintainers:
-+  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
++#include <linux/pinctrl/pinconf-generic.h>
++#include <linux/pinctrl/pinctrl.h>
++#include <linux/pinctrl/pinmux.h>
 +
-+description: |
-+  The CHIPTOP block of the SigmaStar SSD201 and SSD202D SoCs routes each
-+  peripheral to one of a few sets of pads. Every peripheral has a mode
-+  field: 0 leaves its pads to the GPIO controller, any other value selects
-+  one set of pads.
++#include "pinctrl-utils.h"
 +
-+  A function is a peripheral. A group is one mode of that peripheral and
-+  is named <function>_mode<n>, where n is the value of its mode field.
++struct msc313_group {
++	struct pingroup grp;
++	u8 mode;
++};
 +
-+properties:
-+  compatible:
-+    const: sstar,ssd20xd-pinctrl
++struct msc313_function {
++	struct pinfunction func;
++	u16 reg;
++	u16 mask;
++};
 +
-+  reg:
-+    maxItems: 1
++struct msc313_pinctrl_data {
++	const struct pinctrl_pin_desc *pins;
++	unsigned int npins;
++	const struct msc313_group *groups;
++	unsigned int ngroups;
++	const struct msc313_function *functions;
++	unsigned int nfunctions;
++};
 +
-+patternProperties:
-+  '-pins$':
-+    type: object
-+    $ref: pinmux-node.yaml#
-+    additionalProperties: false
++struct msc313_pinctrl {
++	void __iomem *base;
++	const struct msc313_pinctrl_data *data;
++	struct pinctrl_desc desc;
++	/* Several mode fields share one register */
++	spinlock_t lock;
++};
 +
-+    properties:
-+      function:
-+        enum: [ fuart, uart0, uart1, uart2, pwm0, pwm1, pwm2, pwm3, sdio, i2c0,
-+                i2c1, pm_spicz2, spi0, bt1120, ttl, tx_mipi, eth0, eth1, ej,
-+                dmic, i2s ]
++#define MSC313_GROUP(_name, _pins, _mode)					\
++	{									\
++		.grp = PINCTRL_PINGROUP(_name, _pins, ARRAY_SIZE(_pins)),	\
++		.mode = _mode,							\
++	}
 +
-+      groups:
-+        maxItems: 1
-+        items:
-+          enum: [ fuart_mode1, fuart_mode2, fuart_mode3, fuart_mode4,
-+                  fuart_mode5, fuart_mode6, fuart_mode7, uart0_mode1,
-+                  uart0_mode2, uart0_mode3, uart0_mode4, uart1_mode1,
-+                  uart1_mode2, uart1_mode3, uart1_mode4, uart2_mode1,
-+                  uart2_mode2, uart2_mode4, pwm0_mode1, pwm0_mode2, pwm0_mode3,
-+                  pwm0_mode4, pwm0_mode5, pwm1_mode1, pwm1_mode2, pwm1_mode3,
-+                  pwm1_mode4, pwm2_mode1, pwm2_mode2, pwm2_mode4, pwm2_mode5,
-+                  pwm2_mode6, pwm3_mode1, pwm3_mode2, pwm3_mode3, pwm3_mode4,
-+                  pwm3_mode5, sdio_mode1, sdio_mode2, i2c0_mode2, i2c0_mode3,
-+                  i2c0_mode4, i2c1_mode1, i2c1_mode3, i2c1_mode4, i2c1_mode5,
-+                  pm_spicz2_mode1, pm_spicz2_mode2, spi0_mode1, spi0_mode2,
-+                  spi0_mode3, spi0_mode4, spi0_mode5, spi0_mode6, bt1120_mode1,
-+                  bt1120_mode2, ttl_mode1, ttl_mode2, ttl_mode3, ttl_mode4,
-+                  ttl_mode5, ttl_mode6, ttl_mode7, ttl_mode8, ttl_mode9,
-+                  ttl_mode10, ttl_mode11, ttl_mode12, ttl_mode13, tx_mipi_mode1,
-+                  tx_mipi_mode2, eth0_mode1, eth1_mode1, eth1_mode2, eth1_mode3,
-+                  eth1_mode4, eth1_mode5, eth1_mode6, eth1_mode7, eth1_mode8,
-+                  eth1_mode9, ej_mode1, ej_mode2, ej_mode3, dmic_mode1,
-+                  dmic_mode3, dmic_mode4, i2s_mode1, i2s_mode2, i2s_mode3 ]
++#define MSC313_FUNCTION(_name, _groups, _reg, _hi, _lo)				\
++	{									\
++		.func = PINCTRL_PINFUNCTION(_name, _groups,			\
++					    ARRAY_SIZE(_groups)),		\
++		.reg = _reg,							\
++		.mask = GENMASK(_hi, _lo),					\
++	}
 +
-+    required:
-+      - function
-+      - groups
++/* SigmaStar SSD201 and SSD202D */
 +
-+required:
-+  - compatible
-+  - reg
++enum ssd20xd_pin {
++	SSD20XD_FUART_RX,
++	SSD20XD_FUART_TX,
++	SSD20XD_FUART_CTS,
++	SSD20XD_FUART_RTS,
++	SSD20XD_SD_CLK,
++	SSD20XD_SD_CMD,
++	SSD20XD_SD_D0,
++	SSD20XD_SD_D1,
++	SSD20XD_SD_D2,
++	SSD20XD_SD_D3,
++	SSD20XD_UART0_RX,
++	SSD20XD_UART0_TX,
++	SSD20XD_UART1_RX,
++	SSD20XD_UART1_TX,
++	SSD20XD_TTL0,
++	SSD20XD_TTL1,
++	SSD20XD_TTL2,
++	SSD20XD_TTL3,
++	SSD20XD_TTL4,
++	SSD20XD_TTL5,
++	SSD20XD_TTL6,
++	SSD20XD_TTL7,
++	SSD20XD_TTL8,
++	SSD20XD_TTL9,
++	SSD20XD_TTL10,
++	SSD20XD_TTL11,
++	SSD20XD_TTL12,
++	SSD20XD_TTL13,
++	SSD20XD_TTL14,
++	SSD20XD_TTL15,
++	SSD20XD_TTL16,
++	SSD20XD_TTL17,
++	SSD20XD_TTL18,
++	SSD20XD_TTL19,
++	SSD20XD_TTL20,
++	SSD20XD_TTL21,
++	SSD20XD_TTL22,
++	SSD20XD_TTL23,
++	SSD20XD_TTL24,
++	SSD20XD_TTL25,
++	SSD20XD_TTL26,
++	SSD20XD_TTL27,
++	SSD20XD_GPIO0,
++	SSD20XD_GPIO1,
++	SSD20XD_GPIO2,
++	SSD20XD_GPIO3,
++	SSD20XD_GPIO4,
++	SSD20XD_GPIO5,
++	SSD20XD_GPIO6,
++	SSD20XD_GPIO7,
++	SSD20XD_GPIO10,
++	SSD20XD_GPIO11,
++	SSD20XD_GPIO12,
++	SSD20XD_GPIO13,
++	SSD20XD_GPIO14,
++	SSD20XD_GPIO85,
++	SSD20XD_GPIO86,
++	SSD20XD_GPIO90,
++	SSD20XD_UART2_RX,
++	SSD20XD_UART2_TX,
++};
 +
-+additionalProperties: false
++static const struct pinctrl_pin_desc ssd20xd_pins[] = {
++	PINCTRL_PIN(SSD20XD_FUART_RX, "fuart_rx"),
++	PINCTRL_PIN(SSD20XD_FUART_TX, "fuart_tx"),
++	PINCTRL_PIN(SSD20XD_FUART_CTS, "fuart_cts"),
++	PINCTRL_PIN(SSD20XD_FUART_RTS, "fuart_rts"),
++	PINCTRL_PIN(SSD20XD_SD_CLK, "sd_clk"),
++	PINCTRL_PIN(SSD20XD_SD_CMD, "sd_cmd"),
++	PINCTRL_PIN(SSD20XD_SD_D0, "sd_d0"),
++	PINCTRL_PIN(SSD20XD_SD_D1, "sd_d1"),
++	PINCTRL_PIN(SSD20XD_SD_D2, "sd_d2"),
++	PINCTRL_PIN(SSD20XD_SD_D3, "sd_d3"),
++	PINCTRL_PIN(SSD20XD_UART0_RX, "uart0_rx"),
++	PINCTRL_PIN(SSD20XD_UART0_TX, "uart0_tx"),
++	PINCTRL_PIN(SSD20XD_UART1_RX, "uart1_rx"),
++	PINCTRL_PIN(SSD20XD_UART1_TX, "uart1_tx"),
++	PINCTRL_PIN(SSD20XD_TTL0, "ttl0"),
++	PINCTRL_PIN(SSD20XD_TTL1, "ttl1"),
++	PINCTRL_PIN(SSD20XD_TTL2, "ttl2"),
++	PINCTRL_PIN(SSD20XD_TTL3, "ttl3"),
++	PINCTRL_PIN(SSD20XD_TTL4, "ttl4"),
++	PINCTRL_PIN(SSD20XD_TTL5, "ttl5"),
++	PINCTRL_PIN(SSD20XD_TTL6, "ttl6"),
++	PINCTRL_PIN(SSD20XD_TTL7, "ttl7"),
++	PINCTRL_PIN(SSD20XD_TTL8, "ttl8"),
++	PINCTRL_PIN(SSD20XD_TTL9, "ttl9"),
++	PINCTRL_PIN(SSD20XD_TTL10, "ttl10"),
++	PINCTRL_PIN(SSD20XD_TTL11, "ttl11"),
++	PINCTRL_PIN(SSD20XD_TTL12, "ttl12"),
++	PINCTRL_PIN(SSD20XD_TTL13, "ttl13"),
++	PINCTRL_PIN(SSD20XD_TTL14, "ttl14"),
++	PINCTRL_PIN(SSD20XD_TTL15, "ttl15"),
++	PINCTRL_PIN(SSD20XD_TTL16, "ttl16"),
++	PINCTRL_PIN(SSD20XD_TTL17, "ttl17"),
++	PINCTRL_PIN(SSD20XD_TTL18, "ttl18"),
++	PINCTRL_PIN(SSD20XD_TTL19, "ttl19"),
++	PINCTRL_PIN(SSD20XD_TTL20, "ttl20"),
++	PINCTRL_PIN(SSD20XD_TTL21, "ttl21"),
++	PINCTRL_PIN(SSD20XD_TTL22, "ttl22"),
++	PINCTRL_PIN(SSD20XD_TTL23, "ttl23"),
++	PINCTRL_PIN(SSD20XD_TTL24, "ttl24"),
++	PINCTRL_PIN(SSD20XD_TTL25, "ttl25"),
++	PINCTRL_PIN(SSD20XD_TTL26, "ttl26"),
++	PINCTRL_PIN(SSD20XD_TTL27, "ttl27"),
++	PINCTRL_PIN(SSD20XD_GPIO0, "gpio0"),
++	PINCTRL_PIN(SSD20XD_GPIO1, "gpio1"),
++	PINCTRL_PIN(SSD20XD_GPIO2, "gpio2"),
++	PINCTRL_PIN(SSD20XD_GPIO3, "gpio3"),
++	PINCTRL_PIN(SSD20XD_GPIO4, "gpio4"),
++	PINCTRL_PIN(SSD20XD_GPIO5, "gpio5"),
++	PINCTRL_PIN(SSD20XD_GPIO6, "gpio6"),
++	PINCTRL_PIN(SSD20XD_GPIO7, "gpio7"),
++	PINCTRL_PIN(SSD20XD_GPIO10, "gpio10"),
++	PINCTRL_PIN(SSD20XD_GPIO11, "gpio11"),
++	PINCTRL_PIN(SSD20XD_GPIO12, "gpio12"),
++	PINCTRL_PIN(SSD20XD_GPIO13, "gpio13"),
++	PINCTRL_PIN(SSD20XD_GPIO14, "gpio14"),
++	PINCTRL_PIN(SSD20XD_GPIO85, "gpio85"),
++	PINCTRL_PIN(SSD20XD_GPIO86, "gpio86"),
++	PINCTRL_PIN(SSD20XD_GPIO90, "gpio90"),
++	PINCTRL_PIN(SSD20XD_UART2_RX, "uart2_rx"),
++	PINCTRL_PIN(SSD20XD_UART2_TX, "uart2_tx"),
++};
 +
-+examples:
-+  - |
-+    pinctrl@203c00 {
-+        compatible = "sstar,ssd20xd-pinctrl";
-+        reg = <0x203c00 0x200>;
++static const unsigned int ssd20xd_fuart_mode1_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++};
 +
-+        uart1-pins {
-+            function = "uart1";
-+            groups = "uart1_mode4";
-+        };
++static const unsigned int ssd20xd_fuart_mode2_pins[] = { SSD20XD_FUART_RX, SSD20XD_FUART_TX };
++static const unsigned int ssd20xd_fuart_mode3_pins[] = { SSD20XD_TTL0, SSD20XD_TTL1 };
++static const unsigned int ssd20xd_fuart_mode4_pins[] = { SSD20XD_TTL20, SSD20XD_TTL21 };
++static const unsigned int ssd20xd_fuart_mode5_pins[] = {
++	SSD20XD_GPIO0, SSD20XD_GPIO1, SSD20XD_GPIO2, SSD20XD_GPIO3,
++};
 +
-+        sdio-pins {
-+            function = "sdio";
-+            groups = "sdio_mode1";
-+        };
-+    };
++static const unsigned int ssd20xd_fuart_mode6_pins[] = {
++	SSD20XD_GPIO4, SSD20XD_GPIO5, SSD20XD_TTL16,
++};
++
++static const unsigned int ssd20xd_fuart_mode7_pins[] = { SSD20XD_SD_D0, SSD20XD_SD_D1 };
++static const unsigned int ssd20xd_uart0_mode1_pins[] = { SSD20XD_UART0_RX, SSD20XD_UART0_TX };
++static const unsigned int ssd20xd_uart0_mode2_pins[] = { SSD20XD_FUART_CTS, SSD20XD_FUART_RTS };
++static const unsigned int ssd20xd_uart0_mode3_pins[] = { SSD20XD_TTL12, SSD20XD_TTL13 };
++static const unsigned int ssd20xd_uart0_mode4_pins[] = { SSD20XD_UART2_RX, SSD20XD_UART2_TX };
++static const unsigned int ssd20xd_uart1_mode1_pins[] = { SSD20XD_UART1_RX, SSD20XD_UART1_TX };
++static const unsigned int ssd20xd_uart1_mode2_pins[] = { SSD20XD_TTL14, SSD20XD_TTL15 };
++static const unsigned int ssd20xd_uart1_mode3_pins[] = { SSD20XD_GPIO13, SSD20XD_GPIO14 };
++static const unsigned int ssd20xd_uart1_mode4_pins[] = { SSD20XD_GPIO10, SSD20XD_GPIO11 };
++static const unsigned int ssd20xd_uart2_mode1_pins[] = { SSD20XD_FUART_RX, SSD20XD_FUART_TX };
++static const unsigned int ssd20xd_uart2_mode2_pins[] = { SSD20XD_UART2_RX, SSD20XD_UART2_TX };
++static const unsigned int ssd20xd_uart2_mode4_pins[] = { SSD20XD_SD_D2, SSD20XD_SD_D3 };
++static const unsigned int ssd20xd_pwm0_mode1_pins[] = { SSD20XD_GPIO0 };
++static const unsigned int ssd20xd_pwm0_mode2_pins[] = { SSD20XD_TTL23 };
++static const unsigned int ssd20xd_pwm0_mode3_pins[] = { SSD20XD_GPIO4 };
++static const unsigned int ssd20xd_pwm0_mode4_pins[] = { SSD20XD_GPIO14 };
++static const unsigned int ssd20xd_pwm0_mode5_pins[] = { SSD20XD_TTL0 };
++static const unsigned int ssd20xd_pwm1_mode1_pins[] = { SSD20XD_GPIO1 };
++static const unsigned int ssd20xd_pwm1_mode2_pins[] = { SSD20XD_TTL12 };
++static const unsigned int ssd20xd_pwm1_mode3_pins[] = { SSD20XD_TTL22 };
++static const unsigned int ssd20xd_pwm1_mode4_pins[] = { SSD20XD_GPIO5 };
++static const unsigned int ssd20xd_pwm2_mode1_pins[] = { SSD20XD_GPIO2 };
++static const unsigned int ssd20xd_pwm2_mode2_pins[] = { SSD20XD_GPIO11 };
++static const unsigned int ssd20xd_pwm2_mode4_pins[] = { SSD20XD_TTL21 };
++static const unsigned int ssd20xd_pwm2_mode5_pins[] = { SSD20XD_FUART_TX };
++static const unsigned int ssd20xd_pwm2_mode6_pins[] = { SSD20XD_SD_D1 };
++static const unsigned int ssd20xd_pwm3_mode1_pins[] = { SSD20XD_GPIO3 };
++static const unsigned int ssd20xd_pwm3_mode2_pins[] = { SSD20XD_GPIO7 };
++static const unsigned int ssd20xd_pwm3_mode3_pins[] = { SSD20XD_GPIO12 };
++static const unsigned int ssd20xd_pwm3_mode4_pins[] = { SSD20XD_TTL20 };
++static const unsigned int ssd20xd_pwm3_mode5_pins[] = { SSD20XD_FUART_RX };
++static const unsigned int ssd20xd_sdio_mode1_pins[] = {
++	SSD20XD_SD_CLK, SSD20XD_SD_CMD, SSD20XD_SD_D0, SSD20XD_SD_D1, SSD20XD_SD_D2,
++	SSD20XD_SD_D3,
++};
++
++static const unsigned int ssd20xd_sdio_mode2_pins[] = {
++	SSD20XD_GPIO4, SSD20XD_GPIO5, SSD20XD_GPIO6, SSD20XD_GPIO7, SSD20XD_UART2_RX,
++	SSD20XD_UART2_TX,
++};
++
++static const unsigned int ssd20xd_i2c0_mode2_pins[] = { SSD20XD_TTL1, SSD20XD_TTL2 };
++static const unsigned int ssd20xd_i2c0_mode3_pins[] = { SSD20XD_TTL14, SSD20XD_TTL15 };
++static const unsigned int ssd20xd_i2c0_mode4_pins[] = { SSD20XD_GPIO6, SSD20XD_GPIO7 };
++static const unsigned int ssd20xd_i2c1_mode1_pins[] = { SSD20XD_GPIO2, SSD20XD_GPIO3 };
++static const unsigned int ssd20xd_i2c1_mode3_pins[] = { SSD20XD_FUART_CTS, SSD20XD_FUART_RTS };
++static const unsigned int ssd20xd_i2c1_mode4_pins[] = { SSD20XD_TTL22, SSD20XD_TTL23 };
++static const unsigned int ssd20xd_i2c1_mode5_pins[] = { SSD20XD_SD_CLK, SSD20XD_SD_CMD };
++static const unsigned int ssd20xd_pm_spicz2_mode1_pins[] = { SSD20XD_GPIO4 };
++static const unsigned int ssd20xd_pm_spicz2_mode2_pins[] = { SSD20XD_FUART_RTS };
++static const unsigned int ssd20xd_spi0_mode1_pins[] = {
++	SSD20XD_SD_CLK, SSD20XD_SD_CMD, SSD20XD_SD_D0, SSD20XD_SD_D1,
++};
++
++static const unsigned int ssd20xd_spi0_mode2_pins[] = {
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++};
++
++static const unsigned int ssd20xd_spi0_mode3_pins[] = {
++	SSD20XD_GPIO4, SSD20XD_GPIO5, SSD20XD_GPIO6, SSD20XD_GPIO7,
++};
++
++static const unsigned int ssd20xd_spi0_mode4_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++};
++
++static const unsigned int ssd20xd_spi0_mode5_pins[] = {
++	SSD20XD_UART2_RX, SSD20XD_UART2_TX, SSD20XD_GPIO10, SSD20XD_GPIO11,
++};
++
++static const unsigned int ssd20xd_spi0_mode6_pins[] = {
++	SSD20XD_GPIO0, SSD20XD_GPIO1, SSD20XD_GPIO2, SSD20XD_GPIO3,
++};
++
++static const unsigned int ssd20xd_bt1120_mode1_pins[] = {
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL25,
++};
++
++static const unsigned int ssd20xd_bt1120_mode2_pins[] = {
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL25,
++};
++
++static const unsigned int ssd20xd_ttl_mode1_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++	SSD20XD_TTL20, SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++	SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode2_pins[] = {
++	SSD20XD_TTL3, SSD20XD_TTL4, SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL19, SSD20XD_TTL20, SSD20XD_TTL21, SSD20XD_TTL22,
++	SSD20XD_TTL23, SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode3_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode4_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL24, SSD20XD_TTL25,
++	SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode5_pins[] = {
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode6_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21,
++};
++
++static const unsigned int ssd20xd_ttl_mode7_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++	SSD20XD_TTL20, SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++	SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode8_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL7,
++	SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++	SSD20XD_TTL23, SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode9_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL4, SSD20XD_TTL5,
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24, SSD20XD_TTL25,
++	SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_ttl_mode10_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++};
++
++static const unsigned int ssd20xd_ttl_mode11_pins[] = {
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL3, SSD20XD_TTL4,
++	SSD20XD_TTL5, SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9,
++	SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14,
++	SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++	SSD20XD_TTL20, SSD20XD_TTL21,
++};
++
++static const unsigned int ssd20xd_ttl_mode12_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL6, SSD20XD_TTL7,
++	SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12,
++	SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17,
++	SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20, SSD20XD_TTL21, SSD20XD_TTL22,
++	SSD20XD_TTL23, SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_UART1_TX,
++};
++
++static const unsigned int ssd20xd_ttl_mode13_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++	SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2, SSD20XD_TTL6, SSD20XD_TTL7,
++	SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10, SSD20XD_TTL11, SSD20XD_TTL12,
++	SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15, SSD20XD_TTL16, SSD20XD_TTL17,
++	SSD20XD_UART1_TX,
++};
++
++static const unsigned int ssd20xd_tx_mipi_mode1_pins[] = {
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11, SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++};
++
++static const unsigned int ssd20xd_tx_mipi_mode2_pins[] = {
++	SSD20XD_TTL6, SSD20XD_TTL7, SSD20XD_TTL8, SSD20XD_TTL9, SSD20XD_TTL10,
++	SSD20XD_TTL11,
++};
++
++static const unsigned int ssd20xd_eth0_mode1_pins[] = {
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++};
++
++static const unsigned int ssd20xd_eth1_mode1_pins[] = {
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++};
++
++static const unsigned int ssd20xd_eth1_mode2_pins[] = {
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++};
++
++static const unsigned int ssd20xd_eth1_mode3_pins[] = {
++	SSD20XD_TTL16, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19, SSD20XD_TTL20,
++	SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23, SSD20XD_TTL24,
++};
++
++static const unsigned int ssd20xd_eth1_mode4_pins[] = {
++	SSD20XD_GPIO0, SSD20XD_GPIO1, SSD20XD_TTL17, SSD20XD_TTL18, SSD20XD_TTL19,
++	SSD20XD_TTL20, SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23,
++};
++
++static const unsigned int ssd20xd_eth1_mode5_pins[] = {
++	SSD20XD_GPIO0, SSD20XD_GPIO1, SSD20XD_TTL21, SSD20XD_TTL22, SSD20XD_TTL23,
++	SSD20XD_TTL24, SSD20XD_TTL25, SSD20XD_TTL26, SSD20XD_TTL27,
++};
++
++static const unsigned int ssd20xd_eth1_mode6_pins[] = { SSD20XD_TTL22, SSD20XD_TTL23 };
++static const unsigned int ssd20xd_eth1_mode7_pins[] = { SSD20XD_TTL1, SSD20XD_TTL2 };
++static const unsigned int ssd20xd_eth1_mode8_pins[] = { SSD20XD_GPIO0, SSD20XD_GPIO1 };
++static const unsigned int ssd20xd_eth1_mode9_pins[] = { SSD20XD_UART0_RX, SSD20XD_UART0_TX };
++static const unsigned int ssd20xd_ej_mode1_pins[] = {
++	SSD20XD_FUART_RX, SSD20XD_FUART_TX, SSD20XD_FUART_CTS, SSD20XD_FUART_RTS,
++};
++
++static const unsigned int ssd20xd_ej_mode2_pins[] = {
++	SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++};
++
++static const unsigned int ssd20xd_ej_mode3_pins[] = {
++	SSD20XD_GPIO4, SSD20XD_GPIO5, SSD20XD_GPIO6, SSD20XD_GPIO7,
++};
++
++static const unsigned int ssd20xd_dmic_mode1_pins[] = { SSD20XD_TTL0, SSD20XD_TTL1, SSD20XD_TTL2 };
++static const unsigned int ssd20xd_dmic_mode3_pins[] = {
++	SSD20XD_GPIO4, SSD20XD_GPIO5, SSD20XD_GPIO6,
++};
++
++static const unsigned int ssd20xd_dmic_mode4_pins[] = { SSD20XD_UART1_RX, SSD20XD_UART1_TX };
++static const unsigned int ssd20xd_i2s_mode1_pins[] = {
++	SSD20XD_GPIO0, SSD20XD_GPIO1, SSD20XD_GPIO2, SSD20XD_GPIO3,
++};
++
++static const unsigned int ssd20xd_i2s_mode2_pins[] = {
++	SSD20XD_TTL12, SSD20XD_TTL13, SSD20XD_TTL14, SSD20XD_TTL15,
++};
++
++static const unsigned int ssd20xd_i2s_mode3_pins[] = {
++	SSD20XD_SD_CLK, SSD20XD_SD_CMD, SSD20XD_SD_D0, SSD20XD_SD_D3,
++};
++
++static const struct msc313_group ssd20xd_groups[] = {
++	MSC313_GROUP("fuart_mode1", ssd20xd_fuart_mode1_pins, 1),
++	MSC313_GROUP("fuart_mode2", ssd20xd_fuart_mode2_pins, 2),
++	MSC313_GROUP("fuart_mode3", ssd20xd_fuart_mode3_pins, 3),
++	MSC313_GROUP("fuart_mode4", ssd20xd_fuart_mode4_pins, 4),
++	MSC313_GROUP("fuart_mode5", ssd20xd_fuart_mode5_pins, 5),
++	MSC313_GROUP("fuart_mode6", ssd20xd_fuart_mode6_pins, 6),
++	MSC313_GROUP("fuart_mode7", ssd20xd_fuart_mode7_pins, 7),
++	MSC313_GROUP("uart0_mode1", ssd20xd_uart0_mode1_pins, 1),
++	MSC313_GROUP("uart0_mode2", ssd20xd_uart0_mode2_pins, 2),
++	MSC313_GROUP("uart0_mode3", ssd20xd_uart0_mode3_pins, 3),
++	MSC313_GROUP("uart0_mode4", ssd20xd_uart0_mode4_pins, 4),
++	MSC313_GROUP("uart1_mode1", ssd20xd_uart1_mode1_pins, 1),
++	MSC313_GROUP("uart1_mode2", ssd20xd_uart1_mode2_pins, 2),
++	MSC313_GROUP("uart1_mode3", ssd20xd_uart1_mode3_pins, 3),
++	MSC313_GROUP("uart1_mode4", ssd20xd_uart1_mode4_pins, 4),
++	MSC313_GROUP("uart2_mode1", ssd20xd_uart2_mode1_pins, 1),
++	MSC313_GROUP("uart2_mode2", ssd20xd_uart2_mode2_pins, 2),
++	MSC313_GROUP("uart2_mode4", ssd20xd_uart2_mode4_pins, 4),
++	MSC313_GROUP("pwm0_mode1", ssd20xd_pwm0_mode1_pins, 1),
++	MSC313_GROUP("pwm0_mode2", ssd20xd_pwm0_mode2_pins, 2),
++	MSC313_GROUP("pwm0_mode3", ssd20xd_pwm0_mode3_pins, 3),
++	MSC313_GROUP("pwm0_mode4", ssd20xd_pwm0_mode4_pins, 4),
++	MSC313_GROUP("pwm0_mode5", ssd20xd_pwm0_mode5_pins, 5),
++	MSC313_GROUP("pwm1_mode1", ssd20xd_pwm1_mode1_pins, 1),
++	MSC313_GROUP("pwm1_mode2", ssd20xd_pwm1_mode2_pins, 2),
++	MSC313_GROUP("pwm1_mode3", ssd20xd_pwm1_mode3_pins, 3),
++	MSC313_GROUP("pwm1_mode4", ssd20xd_pwm1_mode4_pins, 4),
++	MSC313_GROUP("pwm2_mode1", ssd20xd_pwm2_mode1_pins, 1),
++	MSC313_GROUP("pwm2_mode2", ssd20xd_pwm2_mode2_pins, 2),
++	MSC313_GROUP("pwm2_mode4", ssd20xd_pwm2_mode4_pins, 4),
++	MSC313_GROUP("pwm2_mode5", ssd20xd_pwm2_mode5_pins, 5),
++	MSC313_GROUP("pwm2_mode6", ssd20xd_pwm2_mode6_pins, 6),
++	MSC313_GROUP("pwm3_mode1", ssd20xd_pwm3_mode1_pins, 1),
++	MSC313_GROUP("pwm3_mode2", ssd20xd_pwm3_mode2_pins, 2),
++	MSC313_GROUP("pwm3_mode3", ssd20xd_pwm3_mode3_pins, 3),
++	MSC313_GROUP("pwm3_mode4", ssd20xd_pwm3_mode4_pins, 4),
++	MSC313_GROUP("pwm3_mode5", ssd20xd_pwm3_mode5_pins, 5),
++	MSC313_GROUP("sdio_mode1", ssd20xd_sdio_mode1_pins, 1),
++	MSC313_GROUP("sdio_mode2", ssd20xd_sdio_mode2_pins, 2),
++	MSC313_GROUP("i2c0_mode2", ssd20xd_i2c0_mode2_pins, 2),
++	MSC313_GROUP("i2c0_mode3", ssd20xd_i2c0_mode3_pins, 3),
++	MSC313_GROUP("i2c0_mode4", ssd20xd_i2c0_mode4_pins, 4),
++	MSC313_GROUP("i2c1_mode1", ssd20xd_i2c1_mode1_pins, 1),
++	MSC313_GROUP("i2c1_mode3", ssd20xd_i2c1_mode3_pins, 3),
++	MSC313_GROUP("i2c1_mode4", ssd20xd_i2c1_mode4_pins, 4),
++	MSC313_GROUP("i2c1_mode5", ssd20xd_i2c1_mode5_pins, 5),
++	MSC313_GROUP("pm_spicz2_mode1", ssd20xd_pm_spicz2_mode1_pins, 1),
++	MSC313_GROUP("pm_spicz2_mode2", ssd20xd_pm_spicz2_mode2_pins, 2),
++	MSC313_GROUP("spi0_mode1", ssd20xd_spi0_mode1_pins, 1),
++	MSC313_GROUP("spi0_mode2", ssd20xd_spi0_mode2_pins, 2),
++	MSC313_GROUP("spi0_mode3", ssd20xd_spi0_mode3_pins, 3),
++	MSC313_GROUP("spi0_mode4", ssd20xd_spi0_mode4_pins, 4),
++	MSC313_GROUP("spi0_mode5", ssd20xd_spi0_mode5_pins, 5),
++	MSC313_GROUP("spi0_mode6", ssd20xd_spi0_mode6_pins, 6),
++	MSC313_GROUP("bt1120_mode1", ssd20xd_bt1120_mode1_pins, 1),
++	MSC313_GROUP("bt1120_mode2", ssd20xd_bt1120_mode2_pins, 2),
++	MSC313_GROUP("ttl_mode1", ssd20xd_ttl_mode1_pins, 1),
++	MSC313_GROUP("ttl_mode2", ssd20xd_ttl_mode2_pins, 2),
++	MSC313_GROUP("ttl_mode3", ssd20xd_ttl_mode3_pins, 3),
++	MSC313_GROUP("ttl_mode4", ssd20xd_ttl_mode4_pins, 4),
++	MSC313_GROUP("ttl_mode5", ssd20xd_ttl_mode5_pins, 5),
++	MSC313_GROUP("ttl_mode6", ssd20xd_ttl_mode6_pins, 6),
++	MSC313_GROUP("ttl_mode7", ssd20xd_ttl_mode7_pins, 7),
++	MSC313_GROUP("ttl_mode8", ssd20xd_ttl_mode8_pins, 8),
++	MSC313_GROUP("ttl_mode9", ssd20xd_ttl_mode9_pins, 9),
++	MSC313_GROUP("ttl_mode10", ssd20xd_ttl_mode10_pins, 10),
++	MSC313_GROUP("ttl_mode11", ssd20xd_ttl_mode11_pins, 11),
++	MSC313_GROUP("ttl_mode12", ssd20xd_ttl_mode12_pins, 12),
++	MSC313_GROUP("ttl_mode13", ssd20xd_ttl_mode13_pins, 13),
++	MSC313_GROUP("tx_mipi_mode1", ssd20xd_tx_mipi_mode1_pins, 1),
++	MSC313_GROUP("tx_mipi_mode2", ssd20xd_tx_mipi_mode2_pins, 2),
++	MSC313_GROUP("eth0_mode1", ssd20xd_eth0_mode1_pins, 1),
++	MSC313_GROUP("eth1_mode1", ssd20xd_eth1_mode1_pins, 1),
++	MSC313_GROUP("eth1_mode2", ssd20xd_eth1_mode2_pins, 2),
++	MSC313_GROUP("eth1_mode3", ssd20xd_eth1_mode3_pins, 3),
++	MSC313_GROUP("eth1_mode4", ssd20xd_eth1_mode4_pins, 4),
++	MSC313_GROUP("eth1_mode5", ssd20xd_eth1_mode5_pins, 5),
++	MSC313_GROUP("eth1_mode6", ssd20xd_eth1_mode6_pins, 6),
++	MSC313_GROUP("eth1_mode7", ssd20xd_eth1_mode7_pins, 7),
++	MSC313_GROUP("eth1_mode8", ssd20xd_eth1_mode8_pins, 8),
++	MSC313_GROUP("eth1_mode9", ssd20xd_eth1_mode9_pins, 9),
++	MSC313_GROUP("ej_mode1", ssd20xd_ej_mode1_pins, 1),
++	MSC313_GROUP("ej_mode2", ssd20xd_ej_mode2_pins, 2),
++	MSC313_GROUP("ej_mode3", ssd20xd_ej_mode3_pins, 3),
++	MSC313_GROUP("dmic_mode1", ssd20xd_dmic_mode1_pins, 1),
++	MSC313_GROUP("dmic_mode3", ssd20xd_dmic_mode3_pins, 3),
++	MSC313_GROUP("dmic_mode4", ssd20xd_dmic_mode4_pins, 4),
++	MSC313_GROUP("i2s_mode1", ssd20xd_i2s_mode1_pins, 1),
++	MSC313_GROUP("i2s_mode2", ssd20xd_i2s_mode2_pins, 2),
++	MSC313_GROUP("i2s_mode3", ssd20xd_i2s_mode3_pins, 3),
++};
++
++static const char * const ssd20xd_fuart_groups[] = {
++	"fuart_mode1", "fuart_mode2", "fuart_mode3", "fuart_mode4", "fuart_mode5",
++	"fuart_mode6", "fuart_mode7",
++};
++
++static const char * const ssd20xd_uart0_groups[] = {
++	"uart0_mode1", "uart0_mode2", "uart0_mode3", "uart0_mode4",
++};
++
++static const char * const ssd20xd_uart1_groups[] = {
++	"uart1_mode1", "uart1_mode2", "uart1_mode3", "uart1_mode4",
++};
++
++static const char * const ssd20xd_uart2_groups[] = { "uart2_mode1", "uart2_mode2", "uart2_mode4" };
++static const char * const ssd20xd_pwm0_groups[] = {
++	"pwm0_mode1", "pwm0_mode2", "pwm0_mode3", "pwm0_mode4", "pwm0_mode5",
++};
++
++static const char * const ssd20xd_pwm1_groups[] = {
++	"pwm1_mode1", "pwm1_mode2", "pwm1_mode3", "pwm1_mode4",
++};
++
++static const char * const ssd20xd_pwm2_groups[] = {
++	"pwm2_mode1", "pwm2_mode2", "pwm2_mode4", "pwm2_mode5", "pwm2_mode6",
++};
++
++static const char * const ssd20xd_pwm3_groups[] = {
++	"pwm3_mode1", "pwm3_mode2", "pwm3_mode3", "pwm3_mode4", "pwm3_mode5",
++};
++
++static const char * const ssd20xd_sdio_groups[] = { "sdio_mode1", "sdio_mode2" };
++static const char * const ssd20xd_i2c0_groups[] = { "i2c0_mode2", "i2c0_mode3", "i2c0_mode4" };
++static const char * const ssd20xd_i2c1_groups[] = {
++	"i2c1_mode1", "i2c1_mode3", "i2c1_mode4", "i2c1_mode5",
++};
++
++static const char * const ssd20xd_pm_spicz2_groups[] = { "pm_spicz2_mode1", "pm_spicz2_mode2" };
++static const char * const ssd20xd_spi0_groups[] = {
++	"spi0_mode1", "spi0_mode2", "spi0_mode3", "spi0_mode4", "spi0_mode5",
++	"spi0_mode6",
++};
++
++static const char * const ssd20xd_bt1120_groups[] = { "bt1120_mode1", "bt1120_mode2" };
++static const char * const ssd20xd_ttl_groups[] = {
++	"ttl_mode1", "ttl_mode2", "ttl_mode3", "ttl_mode4", "ttl_mode5", "ttl_mode6",
++	"ttl_mode7", "ttl_mode8", "ttl_mode9", "ttl_mode10", "ttl_mode11",
++	"ttl_mode12", "ttl_mode13",
++};
++
++static const char * const ssd20xd_tx_mipi_groups[] = { "tx_mipi_mode1", "tx_mipi_mode2" };
++static const char * const ssd20xd_eth0_groups[] = { "eth0_mode1" };
++static const char * const ssd20xd_eth1_groups[] = {
++	"eth1_mode1", "eth1_mode2", "eth1_mode3", "eth1_mode4", "eth1_mode5",
++	"eth1_mode6", "eth1_mode7", "eth1_mode8", "eth1_mode9",
++};
++
++static const char * const ssd20xd_ej_groups[] = { "ej_mode1", "ej_mode2", "ej_mode3" };
++static const char * const ssd20xd_dmic_groups[] = { "dmic_mode1", "dmic_mode3", "dmic_mode4" };
++static const char * const ssd20xd_i2s_groups[] = { "i2s_mode1", "i2s_mode2", "i2s_mode3" };
++
++static const struct msc313_function ssd20xd_functions[] = {
++	MSC313_FUNCTION("fuart", ssd20xd_fuart_groups, 0x0c, 2, 0),
++	MSC313_FUNCTION("uart0", ssd20xd_uart0_groups, 0x0c, 6, 4),
++	MSC313_FUNCTION("uart1", ssd20xd_uart1_groups, 0x0c, 10, 8),
++	MSC313_FUNCTION("uart2", ssd20xd_uart2_groups, 0x0c, 14, 12),
++	MSC313_FUNCTION("pwm0", ssd20xd_pwm0_groups, 0x1c, 2, 0),
++	MSC313_FUNCTION("pwm1", ssd20xd_pwm1_groups, 0x1c, 5, 3),
++	MSC313_FUNCTION("pwm2", ssd20xd_pwm2_groups, 0x1c, 8, 6),
++	MSC313_FUNCTION("pwm3", ssd20xd_pwm3_groups, 0x1c, 11, 9),
++	MSC313_FUNCTION("sdio", ssd20xd_sdio_groups, 0x20, 9, 8),
++	MSC313_FUNCTION("i2c0", ssd20xd_i2c0_groups, 0x24, 2, 0),
++	MSC313_FUNCTION("i2c1", ssd20xd_i2c1_groups, 0x24, 6, 4),
++	MSC313_FUNCTION("pm_spicz2", ssd20xd_pm_spicz2_groups, 0x28, 5, 4),
++	MSC313_FUNCTION("spi0", ssd20xd_spi0_groups, 0x30, 2, 0),
++	MSC313_FUNCTION("bt1120", ssd20xd_bt1120_groups, 0x34, 1, 0),
++	MSC313_FUNCTION("ttl", ssd20xd_ttl_groups, 0x34, 11, 8),
++	MSC313_FUNCTION("tx_mipi", ssd20xd_tx_mipi_groups, 0x34, 13, 12),
++	MSC313_FUNCTION("eth0", ssd20xd_eth0_groups, 0x38, 0, 0),
++	MSC313_FUNCTION("eth1", ssd20xd_eth1_groups, 0x38, 11, 8),
++	MSC313_FUNCTION("ej", ssd20xd_ej_groups, 0x3c, 1, 0),
++	MSC313_FUNCTION("dmic", ssd20xd_dmic_groups, 0x3c, 10, 8),
++	MSC313_FUNCTION("i2s", ssd20xd_i2s_groups, 0x3c, 13, 12),
++};
++
++static const struct msc313_pinctrl_data ssd20xd_data = {
++	.pins = ssd20xd_pins,
++	.npins = ARRAY_SIZE(ssd20xd_pins),
++	.groups = ssd20xd_groups,
++	.ngroups = ARRAY_SIZE(ssd20xd_groups),
++	.functions = ssd20xd_functions,
++	.nfunctions = ARRAY_SIZE(ssd20xd_functions),
++};
++
++static int msc313_get_groups_count(struct pinctrl_dev *pctldev)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	return pctl->data->ngroups;
++}
++
++static const char *msc313_get_group_name(struct pinctrl_dev *pctldev,
++					 unsigned int selector)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	return pctl->data->groups[selector].grp.name;
++}
++
++static int msc313_get_group_pins(struct pinctrl_dev *pctldev,
++				 unsigned int selector,
++				 const unsigned int **pins,
++				 unsigned int *npins)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	*pins = pctl->data->groups[selector].grp.pins;
++	*npins = pctl->data->groups[selector].grp.npins;
++
++	return 0;
++}
++
++static const struct pinctrl_ops msc313_pctl_ops = {
++	.get_groups_count = msc313_get_groups_count,
++	.get_group_name = msc313_get_group_name,
++	.get_group_pins = msc313_get_group_pins,
++	.dt_node_to_map = pinconf_generic_dt_node_to_map_all,
++	.dt_free_map = pinctrl_utils_free_map,
++};
++
++static int msc313_get_functions_count(struct pinctrl_dev *pctldev)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	return pctl->data->nfunctions;
++}
++
++static const char *msc313_get_function_name(struct pinctrl_dev *pctldev,
++					    unsigned int selector)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	return pctl->data->functions[selector].func.name;
++}
++
++static int msc313_get_function_groups(struct pinctrl_dev *pctldev,
++				      unsigned int selector,
++				      const char * const **groups,
++				      unsigned int * const ngroups)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++
++	*groups = pctl->data->functions[selector].func.groups;
++	*ngroups = pctl->data->functions[selector].func.ngroups;
++
++	return 0;
++}
++
++static int msc313_set_mux(struct pinctrl_dev *pctldev,
++			  unsigned int func_selector,
++			  unsigned int group_selector)
++{
++	struct msc313_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++	const struct msc313_function *func = &pctl->data->functions[func_selector];
++	const struct msc313_group *group = &pctl->data->groups[group_selector];
++	u16 val;
++
++	guard(spinlock_irqsave)(&pctl->lock);
++
++	val = readw(pctl->base + func->reg);
++	val &= ~func->mask;
++	val |= (group->mode << __ffs(func->mask)) & func->mask;
++	writew(val, pctl->base + func->reg);
++
++	return 0;
++}
++
++static const struct pinmux_ops msc313_pmx_ops = {
++	.get_functions_count = msc313_get_functions_count,
++	.get_function_name = msc313_get_function_name,
++	.get_function_groups = msc313_get_function_groups,
++	.set_mux = msc313_set_mux,
++};
++
++static int msc313_pinctrl_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct msc313_pinctrl *pctl;
++	struct pinctrl_dev *pctldev;
++	int ret;
++
++	pctl = devm_kzalloc(dev, sizeof(*pctl), GFP_KERNEL);
++	if (!pctl)
++		return -ENOMEM;
++
++	spin_lock_init(&pctl->lock);
++
++	pctl->data = device_get_match_data(dev);
++	if (!pctl->data)
++		return -EINVAL;
++
++	pctl->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(pctl->base))
++		return PTR_ERR(pctl->base);
++
++	pctl->desc.name = dev_name(dev);
++	pctl->desc.pins = pctl->data->pins;
++	pctl->desc.npins = pctl->data->npins;
++	pctl->desc.pctlops = &msc313_pctl_ops;
++	pctl->desc.pmxops = &msc313_pmx_ops;
++	pctl->desc.owner = THIS_MODULE;
++
++	/*
++	 * The mode fields are left as the bootloader set them: the pads
++	 * that it routed keep working until a driver selects a state.
++	 */
++	ret = devm_pinctrl_register_and_init(dev, &pctl->desc, pctl, &pctldev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register pinctrl\n");
++
++	return pinctrl_enable(pctldev);
++}
++
++static const struct of_device_id msc313_pinctrl_of_match[] = {
++	{ .compatible = "sstar,ssd20xd-pinctrl", .data = &ssd20xd_data },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, msc313_pinctrl_of_match);
++
++static struct platform_driver msc313_pinctrl_driver = {
++	.driver = {
++		.name = "msc313-pinctrl",
++		.of_match_table = msc313_pinctrl_of_match,
++	},
++	.probe = msc313_pinctrl_probe,
++};
++
++module_platform_driver(msc313_pinctrl_driver);
++
++MODULE_DESCRIPTION("MStar/SigmaStar pin controller driver");
++MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
