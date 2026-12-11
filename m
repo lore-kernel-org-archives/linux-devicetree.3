@@ -1,109 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796973763;
-	b=0pGVz5z+il/yMTaGACTYR/GJBoAtdS5se+kbiuJOTKuSBt+OYyo0c2V7qWGy4BtgqVil
-	 c7tC5ltdKZaU7O5c2l+9h11sf/Yz0oSK7QN/DqkhnQ3OzT6BDM+BtQYCN5VAMWDYAtN1G
-	 NggwRz3LH9SHXwCNiHSLA1ErePmH2K2+Yyha7czclfrIxPr9+hjbLwZCDWHfqURT+tJFv
-	 34p4ccsmCe7XSR1n0eloNb+0VptJ9HYuJeEUanDVarcXyHz+ByXf21ssohwjTeDbjFIQg
-	 5hLthQIPFNB9NOwzE3KkmcZwgBKeIJyOsKNYjq1Dob/EPekomHlK6t2gHMupEmW1L6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973763;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nOKP8K+z7zXLjNhgEBRjmF9Ir5z+l/x/UMWvfD8FP28=;
-	b=WZV78Q0gkj9a565ES9D0FLKZ7hSA3rgzus82H7io59TN+85c/Hh36WUgxcLIwu9PzE0H
-	 1LsPWYNwoKqnXj2OegMgJ2WbB0LHQpZlCNirnp0u66y/lCXLYaRNh27Z8VlQbAfx0RYpc
-	 wNTy6sfYserqqZ9oilXPx/rBIgo2B8YrETgQ4A/MO24kb6dNJgWFX1w54C6uUIqr90f8N
-	 SUmS8k03G0qdmrTdX5gN+zu6edXPKPY36c8QoKJHge7WYTvQhVeb2BdW2smNMTreUvJnb
-	 vgYi1mbiu8T6ENjb6VePovQEZdoSOmetPwEZmrlNS2KBxs6zMQISRdeQLjZl4UcNHjQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T2KA6Jxo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011010.outbound.protection.outlook.com [52.101.57.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2643606A31A;
-	Fri, 11 Dec 2026 07:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2643606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796973770;
+	b=XHfW4r/EmJnGPYi/hK8fKbz/Xd2onNCttA26jcOpLy3BkDjpbciutJ+VSVWERcEWjla3
+	 I1lZMXe2myorQMbJoZbYzgzKn0eZFJC8fl/5s9SqC4l/x9QAJkayNI7SCz/rsPQ7r88eT
+	 i9V69Aj7VnvI3F7yCgiOh4CA2l34Xm36dH+osBocwfLIbJ8kmvNx/h6qcC2ir8zGx3RKm
+	 zx3JVSie7Jt6Ddv4Oj2EiTi0Lzv7uBQU6ZoOfLuWSkk6wRJnLfo3QaJCZVbbmNc0zDzw/
+	 N5Xvy88quqSt0bJ3iGUeaa7HnpRdYgkMp9wovpDv/WJ8v2xKghz5h4h+7MU6LSvA8iA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973770;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bD3YxgIY2J+izlsvbXTL0LsFcNbxG1RLuG9fgqQHSlM=;
+	b=HAzdns/1TTL99XSkDIT7n2Tr8SWDtYZamuA9NslYBXzoiYiahN2UN+yGFoKQXx8xvanN
+	 ibLvrUwSI7F439ZjHnKR+Y6Zk8F8gzLv6bf2p98OX0Ur/Xxt7yq2ALx7vswLxeJmCAHuD
+	 iNoyXcuYk2RasQagLO6AJHBM+Eqr56iPw++WEEs9WIVEa9hcxuqDuJOt5hyyLKVi2qTEY
+	 UaEkRu+DwAQPlBZAKGRsivEBCw+Q4eFnPUsTZsgi6qnGjOg6aNK092AeuN4jyaqJVAtzQ
+	 IbjbVUkALHNwwoT8a+Mf2xRqqjozbE5G6oSW0G5RnyFhXEwvPOwHqMw80TV6rCASKRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tg5sXtt8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24D6F606A330;
+	Fri, 11 Dec 2026 07:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D6F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T2KA6Jxo
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SvFO4dh3AHvdyCGisWcyitZMU6uiDZqMG0i4XP+q9OJjzRJImgiGRK2lDOEjLt25QJgdAA6SNpGzeuq5PeAb1AiKiLGYPcyDN75SfNcoJNPJBNBJbklmEccKKtHXH6pu7D6SrfpG3Ti+Qmbuz9eHOwt6Lv7+KBvKjRyFUyY0NA1YvCl9S3wcwhNEZ6XmlaHfszVjUdWWPghHzYHh2sxeaXNhFpbAL3ww5y22LxgfDBieTPu2LP5Rqh5pqdfE8EC70ccfeysAtUTAI0P8DTLpSLCxoJ8c4wHABoseOHunPjDpPRhJ77ZYlKEd16J03l+w5LExyqnv4Mao8QQnCTzLLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nOKP8K+z7zXLjNhgEBRjmF9Ir5z+l/x/UMWvfD8FP28=;
- b=thIqobeTOEFeTPKkROm81At3LoqK1dMlOUHudX2N0alwbhVryZFVcwLEATEmremAFa7GcvtMlJY+GLPcpvA6Z4VIJN5gsxRTJ7p3ER/iaW8mrXhSuWj2aoY89QUoIoy23YFg4gcG0TVUXsfsGqA+dnBCBfpD+B9BEC5xmCSRoJlb012FuPCPOZysD9R45NYVRL0gf7xOXzl+yWBSTF2lhwV0Dr/8tjbWNMrc01PP7DMVbYDAF7HxJNdN3StExYfyxvwqsyBqesyFltD4YjwXSEZ/HNZIudX8EugrUXGMzeboX0buIvceBkMHnZKYXABEuqyMrHruInIxEWGW14ubXg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nOKP8K+z7zXLjNhgEBRjmF9Ir5z+l/x/UMWvfD8FP28=;
- b=T2KA6JxoCYOXb5YfQ9kNVbAUOLqasL0VL95xdhIcysZ73YQLw7K7uGkDmg3ybvNpE9wRxgc2S7z+UJq75FO8d8igfRqGjj6e60cvCLpzTfNR+23pmD89/GtdyZqWH7jke6nNeJxPM26fA2PTfzJ0XfFo9mYrUy5+/DgEWBuMmAY=
-Received: from CY5PR19CA0093.namprd19.prod.outlook.com (2603:10b6:930:83::19)
- by LY0PR12MB281605.namprd12.prod.outlook.com (2603:10b6:404:21d::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 07:22:38 +0000
-Received: from CY4PEPF000392D8.namprd03.prod.outlook.com
- (2603:10b6:930:83:cafe::7e) by CY5PR19CA0093.outlook.office365.com
- (2603:10b6:930:83::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 07:22:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CY4PEPF000392D8.mail.protection.outlook.com (10.167.247.118) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 07:22:37 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 01:22:36 -0600
-Received: from xhdsivadur40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 01:22:31 -0600
-From: Ajay Neeli <ajay.neeli@amd.com>
-To: <mkp@kernel.org>, <James.Bottomley@HansenPartnership.com>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <alim.akhtar@samsung.com>, <bvanassche@acm.org>, <beanhuo@micron.com>,
-	<stanleyjhu@google.com>, <peter.wang@mediatek.com>,
-	<can.guo@oss.qualcomm.com>, <sai.krishna.potthuri@amd.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<linux-scsi@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <git@amd.com>, <michal.simek@amd.com>,
-	<srinivas.goud@amd.com>, <radhey.shyam.pandey@amd.com>, Ajay Neeli
-	<ajay.neeli@amd.com>
-Subject: [PATCH v5 0/2] UFS: Add reference clock support for AMD Versal2
-Date: Fri, 11 Dec 2026 12:52:21 +0530
-Message-ID: <20261211072223.657495-1-ajay.neeli@amd.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tg5sXtt8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 587C22F;
+	Thu, 10 Dec 2026 23:22:45 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6167C3F7B4;
+	Thu, 10 Dec 2026 23:22:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796973768; bh=fTbCDusHK20qIMemhZJqnpbxfj5AOjtRtMwZHZDpC04=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tg5sXtt87SC5ygPPQTdmKFdzVZlfrdpkdJrOz6i8d39xx0L5Tqhg8IqR1dNZUfJ/s
+	 qlegyetOYDT87kZX0FrVjpFFqk0pOTYZKTyFa61ss1fGUHn05gVH+VsUT1Y58bF26c
+	 Y+vHTQobzRFG4Qu2yZBAS8Y1jJTJ+EeEtHSy0KpY=
+Date: Fri, 11 Dec 2026 07:22:37 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
+Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
+	ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
+	fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
+	aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
+Subject: Re: [RFC PATCH 3/4] firmware: arm_scmi: Add SCMI protocol support
+ for MPAM-Fb
+Message-ID: <axukvarSscd5h178@pluto>
+References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
+ <20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,81 +66,281 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D8:EE_|LY0PR12MB281605:EE_
-X-MS-Office365-Filtering-Correlation-Id: 20a34f11-9443-4c43-479c-08df575788e1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|82310400026|1800799024|376014|36860700016|11063799006|261021121427099003|261021123027099003|13003099007|261009223027099003|18002099003|56012099006|261102123227099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	K6dweL4wy+GAdQJlxHbi+d1kjbu0ZtKvApqdS2rEqxcEMqfRZ7mldI5WxvFZLZ/lWOpYlqZgLN+MJUZLkooWG1BvmkZdH6pb96geHJ+VTViBhizS6n/wbi9kRIIi/G0ziTTRu5oBwcPty5piExRTraQu/n+BGWI5OtPvYLeEuOnh/QxdCM5bJuX4WN83/zZG4jFYFoNb2mj/d3W5nkByzR58zB6Qok4gnJCWYlMgveDL3Ye6xcTSayPfbkqAAPtObxLHB6oZLul4XbbhDdZTFT4nADpTP/JUxwUfzSHocPamr/RvvOskPtEf6b1KRP/J7u/O3jPLpG+kThiHxMSIJapFvxwGJnNaEIkOY4SQXD5u5wpX2s97aSU5OwBAMXj5vhKPzEuJccw22zRhAMuDdcHmQo1GKeCyhHtH7oohPvE9LnpdXiq0AGafbl1ltPDnupjXEBerEpAgrRA7zVSeHLMR7mSQIQcG8km9DNzb3nOtCi4Fb/9ohFpH1Vm4LtZSC7Ke+swQMLVd2hYSiSTnp/6cU1E/eeN4vMfa74cOxOuESzxFYPDKBqgcXAj5RweOrXJgSyFku1twM+BqyKB4BZvgTPa8gIvxvx6CNt92xPI3Z3Uqq/ZIfSTrayxeZL5V773h3UA6RFi3iX94ZjzTqQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(82310400026)(1800799024)(376014)(36860700016)(11063799006)(261021121427099003)(261021123027099003)(13003099007)(261009223027099003)(18002099003)(56012099006)(261102123227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	x/iEa+8rCo2fGH4qBsCcNkHkldBpqjH3hIoYJklKO06uOh1Y/019aXigCUOkK2L2cugs1z5jp9bB1h/wIKkFK0Z9Xpoa41aoQyxUlvPv45nXHeOodbY+wNnDfTiTD8LwzqlFmPKXdgItXlzYXMOaVSjUN0Z8Ro50//szD76ftd3y5yL379aeGOX0Lojbr2ilcem/3Pw5dApVPHo6KmZCVEM/ue1+hNi9jPZJD/qaeH/IvBGBa1qzNywhYpgFmDwn3cg4r8tiheDMFVbnfunztbuEGkP1pGmkgA3uGoOk+ufHCFqHH3FhhKjvuyCf7+aRXLIWByHWQ7Ma8EsZpi7Fsu9o2FcAF25w9cy5PPFzhJeeg2AYuVOdcl6FtMCQeuDNJpdWFosUojRjYEXEeI2UUdWGGLpjBagXguOIV3p3tn7dwHk6EghZ1eLNwpDg7ntS
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:22:37.9257
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20a34f11-9443-4c43-479c-08df575788e1
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D8.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB281605
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113420.128-4-huang.yiwei@oss.qualcomm.com>
 
-This series adds reference clock support for AMD Versal2 UFS.
+On Thu, Dec 10, 2026 at 07:34:18PM +0800, Huang Yiwei wrote:
+> From: James Morse <james.morse@arm.com>
+> 
+> The Arm MPAM Firmware-backed (Fb) Profile describes an SCMI based
+> protocol to access "Memory System Components" (MSCs) in a "Memory System
+> Resource Partitioning And Monitoring" (MPAM) enabled system.
 
-The first patch updates the common UFS code to recognize "ref" as the
-reference clock name while retaining support for "ref_clk" for existing
-devicetree users.
+Hi,
 
-The second patch adds the optional reference clock to the AMD Versal2
-UFS devicetree binding.
+> 
+> Add SCMI protocol support for MPAM-Fb MSCs. Implement the
+> MPAM_MSC_READ and MPAM_MSC_WRITE commands used by the MPAM driver to
+> access MSC registers through the SCMI channel. Only version 1.x of the
+> protocol is supported, as the message layout is only defined for that
+> version. The version advertised by the platform is checked, as the core
+> falls back to the version supported by the driver when it can't
+> negotiate a version with a platform advertising a newer one.
+> 
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: James Morse <james.morse@arm.com>
+> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
+> ---
+> Huang Yiwei: reworked to provide typed msc_read() and msc_write()
+> operations that build the MPAM-Fb payload in the protocol, instead of a
+> generic message transfer operation.
 
----
-Changes in v5:
-- Document the "ref" clock name in Documentation/scsi/ufs.rst.
-- Use <0 0> for the fixed reference clock in the binding example.
-- Link to v4: https://lore.kernel.org/linux-scsi/20261208092123.740245-1-ajay.neeli@amd.com/
+Beside the doubt about the SoB chain that Jonathan already pointed out,
+can you please annotate (in a shorter form) this change of yours above
+in the commit message as usually done like:
 
-Changes in v4:
-- Explain the motivation for the "ref" clock name in patch 1/2.
-- Drop redundant parentheses in ufshcd_is_ref_clk_name().
-- Link to v3: https://lore.kernel.org/all/20261127042649.1449496-1-ajay.neeli@amd.com/
+Signed-off-by: James Morse <james.morse@arm.com>
+[Huang: reworked to...]
+Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
 
-Changes in v3:
-- Add a helper for the "ref"/"ref_clk" name check and use it in all
-  places that handle the reference clock.
-- Keep the reference clock optional (minItems: 1) so that existing
-  single-clock devicetrees continue to validate.
-- Link to v2: https://lore.kernel.org/all/20261125092351.2807658-1-ajay.neeli@amd.com
+...so that this rework is tracked in the commit message
 
-Changes in v2:
-- Add descriptions for individual clocks.
-- Use "ref" instead of "ref_clk" for the AMD binding.
-- Update the common UFS platform code to support "ref" while retaining
-  compatibility with existing "ref_clk" users.
-- Link to v1: https://lore.kernel.org/all/20261111043840.906301-1-ajay.neeli@amd.com/
----
+> 
+>  drivers/firmware/arm_scmi/Makefile    |   2 +-
+>  drivers/firmware/arm_scmi/driver.c    |   2 +
+>  drivers/firmware/arm_scmi/mpam.c      | 157 ++++++++++++++++++++++++++
+>  drivers/firmware/arm_scmi/protocols.h |   1 +
+>  include/linux/scmi_protocol.h         |  16 +++
+>  5 files changed, 177 insertions(+), 1 deletion(-)
+>  create mode 100644 drivers/firmware/arm_scmi/mpam.c
+> 
+> diff --git a/drivers/firmware/arm_scmi/Makefile b/drivers/firmware/arm_scmi/Makefile
+> index 780cd62b2f78..caa61f16d12f 100644
+> --- a/drivers/firmware/arm_scmi/Makefile
+> +++ b/drivers/firmware/arm_scmi/Makefile
+> @@ -8,7 +8,7 @@ scmi-driver-$(CONFIG_ARM_SCMI_RAW_MODE_SUPPORT) += raw_mode.o
+>  scmi-transport-$(CONFIG_ARM_SCMI_HAVE_SHMEM) = shmem.o
+>  scmi-transport-$(CONFIG_ARM_SCMI_HAVE_MSG) += msg.o
+>  scmi-protocols-y := base.o clock.o perf.o power.o reset.o sensors.o system.o voltage.o powercap.o
+> -scmi-protocols-y += pinctrl.o
+> +scmi-protocols-y += pinctrl.o mpam.o
+>  scmi-module-objs := $(scmi-driver-y) $(scmi-protocols-y) $(scmi-transport-y)
+>  
+>  obj-$(CONFIG_ARM_SCMI_PROTOCOL) += transports/
+> diff --git a/drivers/firmware/arm_scmi/driver.c b/drivers/firmware/arm_scmi/driver.c
+> index b753a02f1358..490f68926ae3 100644
+> --- a/drivers/firmware/arm_scmi/driver.c
+> +++ b/drivers/firmware/arm_scmi/driver.c
+> @@ -3629,6 +3629,7 @@ static int __init scmi_driver_init(void)
+>  	scmi_system_register();
+>  	scmi_powercap_register();
+>  	scmi_pinctrl_register();
+> +	scmi_mpam_register();
+>  
+>  	return platform_driver_register(&scmi_driver);
+>  }
+> @@ -3647,6 +3648,7 @@ static void __exit scmi_driver_exit(void)
+>  	scmi_system_unregister();
+>  	scmi_powercap_unregister();
+>  	scmi_pinctrl_unregister();
+> +	scmi_mpam_unregister();
+>  
+>  	platform_driver_unregister(&scmi_driver);
+>  
+> diff --git a/drivers/firmware/arm_scmi/mpam.c b/drivers/firmware/arm_scmi/mpam.c
+> new file mode 100644
+> index 000000000000..16e357478ad5
+> --- /dev/null
+> +++ b/drivers/firmware/arm_scmi/mpam.c
 
-Ajay Neeli (2):
-  scsi: ufs: core: Support "ref" clock name
-  dt-bindings: ufs: amd,versal2-ufs: Add reference clock
+This needs to be rebased on latest sudeep/for-next/arm_fw/updates
+since the whole firmware directories layout has been reworked to
+drivers/firmware/arm/scmi/
 
- .../devicetree/bindings/ufs/amd,versal2-ufs.yaml    | 13 +++++++++----
- Documentation/scsi/ufs.rst                          |  6 +++---
- drivers/ufs/core/ufshcd.c                           |  4 ++--
- drivers/ufs/host/ufshcd-pltfrm.c                    |  4 ++--
- include/ufs/ufshcd.h                                | 12 ++++++++++++
- 5 files changed, 28 insertions(+), 11 deletions(-)
+> @@ -0,0 +1,157 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * System Control and Management Interface (SCMI) MPAM Protocol
+> + *
+> + * Copyright (C) 2024 ARM Ltd.
+> + */
+> +
+> +#include <linux/module.h>
+> +#include <linux/scmi_protocol.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +
+> +#include "protocols.h"
+> +
+> +#define SCMI_PROTOCOL_SUPPORTED_VERSION		0x10000
+> +
+> +enum scmi_mpam_protocol_cmd {
+> +	MPAM_MSC_READ = 0x4,
+> +	MPAM_MSC_WRITE = 0x5,
+> +};
+> +
+> +struct scmi_msg_mpam_msc_read {
+> +	__le32 msc_id;
+> +	__le32 flags;
+> +	__le32 reg;
+> +};
+> +
+> +struct scmi_msg_mpam_msc_write {
+> +	__le32 msc_id;
+> +	__le32 flags;
+> +	__le32 reg;
+> +	__le32 value;
+> +};
+> +
+> +static int scmi_mpam_msc_read(const struct scmi_protocol_handle *ph,
+> +			      u32 msc_id, u32 reg, u32 *value)
+> +{
+> +	struct scmi_msg_mpam_msc_read *msg;
+> +	struct scmi_xfer *t;
+> +	int ret;
+> +
+> +	ret = ph->xops->xfer_get_init(ph, MPAM_MSC_READ, sizeof(*msg),
+> +				      sizeof(__le32), &t);
+> +	if (ret)
+> +		return ret;
+> +
+> +	msg = t->tx.buf;
+> +	*msg = (struct scmi_msg_mpam_msc_read) {
+> +		.msc_id = cpu_to_le32(msc_id),
+> +		.flags = 0,
+> +		.reg = cpu_to_le32(reg),
+> +	};
+> +
+> +	ret = ph->xops->do_xfer(ph, t);
+> +	if (ret)
+> +		goto put_xfer;
 
--- 
-2.43.7
+I know that Kernel style prefers bailing out on failure immediately like
+this, BUT the whole SCMI stack around these command-exchanges is
+currently instead laid out as:
 
+	ret = ph->xops->do_xfer(ph, t);
+	if (!ret) {
+		///process successful reply
+	}
+	
+	ph->xops->xfer_put(ph, t);
+
+So I would keep this style for consistency.
+	
+> +
+> +	if (t->rx.len < sizeof(__le32)) {
+> +		ret = -EPROTO;
+> +		goto put_xfer;
+> +	}
+
+This is NOT needed anymore since
+
+	b7c4069735cb firmware: arm: scmi: Additional iterators consistency checks
+
+which is queued in the above Sudeep branch
+
+> +
+> +	*value = get_unaligned_le32(t->rx.buf);
+> +
+> +put_xfer:
+> +	ph->xops->xfer_put(ph, t);
+> +
+> +	return ret;
+> +}
+> +
+> +static int scmi_mpam_msc_write(const struct scmi_protocol_handle *ph,
+> +			       u32 msc_id, u32 reg, u32 value)
+> +{
+> +	struct scmi_msg_mpam_msc_write *msg;
+> +	struct scmi_xfer *t;
+> +	int ret;
+> +
+> +	ret = ph->xops->xfer_get_init(ph, MPAM_MSC_WRITE, sizeof(*msg), 0, &t);
+> +	if (ret)
+> +		return ret;
+> +
+> +	msg = t->tx.buf;
+> +	*msg = (struct scmi_msg_mpam_msc_write) {
+> +		.msc_id = cpu_to_le32(msc_id),
+> +		.flags = 0,
+> +		.reg = cpu_to_le32(reg),
+> +		.value = cpu_to_le32(value),
+> +	};
+> +
+> +	ret = ph->xops->do_xfer(ph, t);
+> +
+> +	ph->xops->xfer_put(ph, t);
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct scmi_mpam_proto_ops mpam_proto_ops = {
+> +	.msc_read = scmi_mpam_msc_read,
+> +	.msc_write = scmi_mpam_msc_write,
+> +};
+> +
+> +static int scmi_mpam_protocol_init(const struct scmi_protocol_handle *ph)
+> +{
+> +	struct scmi_xfer *t;
+> +	u32 version;
+> +	int ret;
+> +
+> +	/*
+> +	 * The core falls back to the version supported by this driver when it
+> +	 * can't negotiate a version with a platform advertising a newer one,
+> +	 * and ph->version then hides the advertised version. Backward
+> +	 * compatibility is not assured, so check the version advertised by the
+> +	 * platform instead.
+
+This is an interesting corner case not supported by the current protocol
+versioning support in the core, I would say that in order to solve this
+in a generic way without querying again here, we could expose the pi->version
+advertised by the platform in some new field like ph->platform_version (?)
+and use that handle this
+
+> +	 */
+> +	ret = ph->xops->xfer_get_init(ph, PROTOCOL_VERSION, 0, sizeof(__le32), &t);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = ph->xops->do_xfer(ph, t);
+> +	if (ret)
+> +		goto put_xfer;
+> +
+
+Ditto. (but you could skip all of this with ph->platform_version)
+
+> +	if (t->rx.len < sizeof(__le32)) {
+> +		ret = -EPROTO;
+> +		goto put_xfer;
+> +	}
+> +
+
+Ditto. (but you could skip all of this with ph->platform_version)
+
+> +	version = get_unaligned_le32(t->rx.buf);
+> +
+> +put_xfer:
+> +	ph->xops->xfer_put(ph, t);
+> +	if (ret)
+> +		return ret;
+> +
+> +	dev_dbg(ph->dev, "MPAM Version %d.%d\n",
+> +		PROTOCOL_REV_MAJOR(version), PROTOCOL_REV_MINOR(version));
+> +
+> +	/* The message layout is only defined for version 1.x */
+> +	if (PROTOCOL_REV_MAJOR(version) != 1) {
+> +		dev_err(ph->dev, "Unsupported MPAM protocol version %d.%d\n",
+> +			PROTOCOL_REV_MAJOR(version),
+> +			PROTOCOL_REV_MINOR(version));
+> +		return -EOPNOTSUPP;
+> +	}
+
+Also, I could be wrong because I have no clear recollection now of the spec,
+BUT version 1 is the initial one I think, have we already dropped this support
+in a following spec ? Is there a new version released of MPAM-fb at all ?
+
+Thanks,
+Cristian
