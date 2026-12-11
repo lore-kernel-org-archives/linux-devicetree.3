@@ -1,76 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029402;
-	b=s1Ontp4iDsKAPHOZB61/ZdSs4c+fxrFoXActGh4z5UPoIEAOFOPjpSEfH6n++NXYT5Zg
-	 kPgTGC3gC7jwsn4kF62wBypuYILQJr3tx01l6vptS3Xbv7i0O8anR48dovg4CYokG004E
-	 UYgA+3h6IAPr/SISuURQ6LimtBqdeHNaEQz7cGDHh5OvSZ1e84JFI22ZGI9Fu+reg32VW
-	 Zm9xyhp0/Cxc5VN4ym59joc8YquB/wD6slaEOYCTPvb56fl0b8kWPEM+GSC9ErT/UDzZ+
-	 hKpKfQjzm1FLqeYFgj50Snlcw1NrEwzoEBbOTd3d5VAEOW4PQpuPKgYTPOdKE9Hoj4A==
+	t=1797029457;
+	b=hTg6Xtb1/LiUpfCzYhkd42TQlT02ZWj+2Lxu02H+bLu4GMBhTFz2qq4poNXWHMvWan8i
+	 HdFjbEZah9nLt1BNBT5v2nrTiORWWyQyXiVwuMZ2Djb4CCMCwCgpkhnbNxvJtuU/tvH7P
+	 6Bmtv1D4rIxyUbqvuHeaR20CVkc1036LEwirnNbw95mCNlRszW0yl+qB2KXPos3eYBoU+
+	 g95qhCMkzmOLFRaQpTku2mICe4dBZJpbg0Y1+l1Bq8qu88atXGnr8gstx54k2nLiPbX1A
+	 jUJNBWZAQYpUqzOZWIoDQ6XNDCIFzrZv/n//zF5k/RwN18D7Zhr29vHRAv+eZavnwxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029402;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
-	b=VuzVTCncMHHX5WXW5q1FZSx4pBeou+Spzur/lj83FygkefzXs5Yp1bzQxApSsz0f8v5p
-	 xX4pR03GBFyaGGLmDIQmHoDoHsfyLv69lIGxGzjrk+JjRHcbdRl91vnzop+/NfaRggkaL
-	 ouflqTcQq75NvTFMh95GtRGONJZkggsU+yG4fH2Nq4nTsC3eXyTYaY4SL+dh3SbZ79uVC
-	 R63Ykz0xSEmRjjEnEtTnqS+t0+Pz9xe8K/elxfTW1al3+OdBtjLQnuI0iKrodu5Qzh+eu
-	 m5ZdmwkG06jjm7o1U5B4vLbE2cjtmwafUjtwLlbf0mX+mdiXEH33tacW9tbbYuWh8vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029457;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bFhvVyz0BWsTC1lj7j9wy+gcoxfICMlLR7jRUGqV+SA=;
+	b=Fsm8aC+abiHbwVyVIrI4rFRStXKJoMxvyCq4yq102SfeWC8rr37fAJ5iO2VTCs3s8lih
+	 dm6pzNG4Z5rsb36IEBFhhKHS1UmbD0te1HwdPk8yuqyE7lH4fUKktn46oT70lQ8iu3squ
+	 /jWx6LIlDnTRb4z4gLmVsuQCBChfQrAzkRu6N0BPcqEvnHpCKua9MByNQSZWJntlhKC1j
+	 LpQL9UPYdKzpgBSic1jTTuiUp2lZxcmm4fzguXpXc4R1LQn8y4nTm45G8HJkFAM8NkI5t
+	 h5RJcBCh8zFtb1ItotHYIrIirJZ0oJFx5rGPT8VfDqXqLd0ySJXfqIsCw41RG9ynuqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VqPPb8/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMheao38;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F811606A329;
-	Fri, 11 Dec 2026 22:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D939D606A31D;
+	Fri, 11 Dec 2026 22:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7A41F01568;
-	Fri, 11 Dec 2026 22:49:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMheao38
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5397F1F01563;
+	Fri, 11 Dec 2026 22:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029402;
-	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VqPPb8/+GJhvloQxwsY/UDV4JSZFrb37uO6KM+PH/hcHmHtvW+cBnFCU4k3Zar1Qx
-	 kDd8rwFZ51IRO7mp/bTnkMlSA7EiVcyiNnMNKaPP1HVCh3APGu9EmWlknQg6YD3m/f
-	 yYC2fnEC+9QpOkQxbLS6KBIKsxww6h3w/fQviK4SdZjQskjc8sceMitbJeJeO7w/3N
-	 hRtdMAGrM4G70J2b+w7fYEDXwXXFrTQp/gmxpV2KEnr+SaKAIKXW6a52lEK48Z95e1
-	 ZehJF3GM2IlVo95JJZMw1I8onvD+SHYUMk4jgsN7fRh3HNKCani97YEILibuwV3yZD
-	 dJ2iqSGDb+Mog==
-Date: Fri, 11 Dec 2026 22:49:48 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
- CPER section
-Message-ID: <20261211224948.46986fab@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797029457;
+	bh=bFhvVyz0BWsTC1lj7j9wy+gcoxfICMlLR7jRUGqV+SA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gMheao38+AIaSmGNDQvM1cgQJ+SNKhWrCO6MbdwBR29mYsYgi8V651hpxYbuxMh+7
+	 PnVitxvudvAEjTfKuCwt0OG5QAJm0v32MiWGcIUS7Is4JpmVuT0Ef1QW3GMDijznFe
+	 WCbE0CkqHkLaRPzFOnzD791IIdSV+SsBZCiIKxdd6uv3/8BwTaNtO01Kv6CuJUbn5/
+	 /Sl2+gXSBjZRqSJYiAAgpPL5iueseoNySQUPIqNetLwt5q/QnYpFQpXiw/eGbw13gb
+	 VfVokJdQ7t7C71zoIoEj6HD4OlJU+WzZROW/YNky7xuI1qG9ypAyvcffWx2DKgM0QK
+	 e3xQcCIKD3nPw==
+Message-ID: <sashiko-outbox-264702@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: watchdog:
+ hisilicon,hi3798cv200-wdt: Add HiSilicon STB watchdog
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Yang" <mmyangfl@gmail.com>, linux-watchdog@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211223853.1543818-2-mmyangfl@gmail.com>
+References: <20261211223853.1543818-1-mmyangfl@gmail.com>
+ <20261211223853.1543818-2-mmyangfl@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,53 +61,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 22:50:56 +0000
 
-On Thu, 03 Dec 2026 13:40:16 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: watchdog: unnecessary clock-frequency and optional
+  clocks
+--
 
-> ghes_do_proc() initializes the FRU ID and text only once before walking
-> all sections in an error status block. A section without FRU validation
-> bits therefore inherits metadata from an earlier section and reports the
-> wrong FRU through the non-standard event tracepoint.
+commit 535c7e4ac2aaaf44c8c42a57fbae3a618947ede5
+Author: David Yang <mmyangfl@gmail.com>
 
-Not ideal but anything using the tracepoint 'should' be checking the
-validation bits.
+dt-bindings: watchdog: hisilicon,hi3798cv200-wdt: Add HiSilicon STB watchdog
 
-None the less, nice to cleanup.  However, there are neater ways to do it.
+This commit adds the Device Tree binding schema for the watchdog
+controller on HiSilicon STB SoCs.
 
+> diff --git a/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798c=
+v200-wdt.yaml b/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798=
+cv200-wdt.yaml
+> new file mode 100644
+> index 0000000000000..189eeeff9328e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wd=
+t.yaml
+> @@ -0,0 +1,52 @@
 
-> 
-> Reset both values at the start of every section before applying the
-> validation bits from the current section.
-> 
-> Fixes: 297b64c74385 ("ras: acpi / apei: generate trace event for unrecognized CPER section")
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-> ---
->  drivers/acpi/apei/ghes.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 94f539f5d676..84a8b7ee911f 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
->  	apei_estatus_for_each_section(estatus, gdata) {
->  		sec_type = (guid_t *)gdata->section_type;
->  		sec_sev = ghes_severity(gdata->error_severity);
-> +		fru_id = &guid_null;
-> +		fru_text = "";
-Move the declarations in here so the scoping is obvious.
+[ ... ]
 
-Ah. I see sashiko got this one.  Anyhow, seconded!
-
-
+> +  clocks:
+> +    maxItems: 1
 > +
->  		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
->  			fru_id = (guid_t *)gdata->fru_id;
->  
-> 
+> +  clock-frequency:
+> +    description: Frequency of clock in Hz
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
 
+[Severity: Low]
+Should clock-frequency be dropped here and clocks made required?
+
+Hi3798CV200 already exposes its 24 MHz oscillator clock (HISTB_OSC_CLK)
+through the CRG clock controller, as shown in the example below, and new
+DT bindings are expected to describe peripheral input clocks via clocks
+rather than adding the legacy clock-frequency property.
+
+Leaving both clocks and clock-frequency optional without mutual exclusion,
+precedence rules, or a documented default rate also leaves the binding ABI
+underspecified for hardware that always has a clock input.  If
+clock-frequency is needed for a specific reason, it should be constrained
+against clocks with the precedence or default rate documented.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211223853.1543=
+818-1-mmyangfl@gmail.com?part=3D1
