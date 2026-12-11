@@ -1,75 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951279;
-	b=CC/juSj330E6mh/lDLuC3VavTHcAXnd/dSv4GFzKauG9CrhdL9b7Fkb8/06hfijvBAF8
-	 M0luJ5I6rxoOjPI62YSs0bKyR9NWQRtt6bgzBVNWY2b7C+JqqLUrFEelJKtC7ei1XAEOJ
-	 s5FVP+fdyrcg98V1dnAWrsOSa5dbd1wc1KmnvJH6V193BL4558F+uPaEUSP5Unj9U2HBB
-	 fLx678aBrtmqMf+veO35zAuIug4IywQ6DqdjJYGXmmriVQkCAg+NEN2YHHBS8j87LO0kX
-	 vtPT3E33TgD3MMShAoDwUr1qRwfAp6RICtL+QEnVXkwQhN5bRRtqZFj1xgsfPV8ZDlw==
+	t=1796952623;
+	b=ZE9ikJ/RnUPSvmM1fLxd0uk6hmkzvAzby/DKjDt/VFpem9DZlleuNDkv6iVACGXiTGnJ
+	 xqT3MGx9hVd/O6V0OrJorFPw5O7Okp/AY8UKMrhAdEGqcFWHa0fMikd/clJLDQ/V9SXmC
+	 FnyhCxzlWmVb9wZODQpntwsTEZm7O4M4aHfFlgXFk6zIYFAET8ofntaclu+lycYLhjJaX
+	 jWVX7TN6vV9UV5w3Jr5VRnLgzvhIinZjmMEHCIo6PGpGyppC9MPla+/LMjbxuEfYzDn1k
+	 hflTWFsjOHRzHZ0P9iRsrA91zH56gLtodctOP7YFJPB7K/229IWahK2Ki7rMPHrxKUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951279;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=JbAwTFkTMh2VumY8NrEmY94tga7xS9nBWdJHsZrMXV0=;
-	b=NtVZlpTuyOPYWAvD7o2yBOwiKm5p1Pg2bBPeDoY23dnxi8Eva4GxYePX5cYjCarKmfWn
-	 nX+xuiKzbmpu4kCE34lplbmjYbRWjL+5+du51K0UMX6pi/NY0QBTjhS9u+YFkVBTgjVh2
-	 SXoCZP5t6Qo720Cc2BALUXpgl+wZU2pxpu+c6C+fNtzYMIkd6vE++fmAVLZx920chYOBZ
-	 3+KC72uNn7xwnLCGayD1merYyvqaYiIosva8CwaXWCiP9gGpb4BdNvdsVtJaWyXE/yq15
-	 b6OfTTJir7mplCGV/UXWKh+aSZl8xW6Zdi2o0lG1neh2vzNoShL4O1r2WhtGghC69bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952623;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=;
+	b=XZrsq2WbO5mlX1aPP00/wuHiU8B4xFeO2paEIL4hrZE8L9oJMVJFdocuFrKSlwO5jOiM
+	 HlrHqLZkbbdkMIDt0b9NrRNJsJ43viqlXGfhl5ZlFJgytyI69xIDQHDY8SSw/Zmx2PJBO
+	 Qe/MjQQMXc1LbtvuTe5QMTjgYXX4TspHTXQ0sCK4YZgz8BNGgDpaowqJQdcuV4oAo140L
+	 pB/Y1W9GE7ygJdnnzxBpgmpna5YZlhF5qMoh+pI9o8uxPSBu++djKHjww2fGeYxg/Rh/k
+	 TlW3MV49Wa+BPMwDYUB+wNXN7WVAGormWTXR1H3LHzqy4r0HYv57RijvRbMhDY3DCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DC5oT2+B;
+	arc=none smtp.remote-ip=160.236.53.34
+Received: from mail-m1602365334.xmail.ntesmail.com (mail-m1602365334.xmail.ntesmail.com [160.236.53.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1487D606A6BC
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1487D606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4efdc8c20so2588247b3.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 17:07:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951278; x=1797556078;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JbAwTFkTMh2VumY8NrEmY94tga7xS9nBWdJHsZrMXV0=;
-        b=burqfdLnS4xPL/hpV17/fyF8um3JSU6K1vtJaZCQhwPx+cUIgUaOy5lJW/AR4qLlRl
-         uw4AWFZ/KX85iBKob1Uz0HkUTwP6wh9s/xRH/G/mmCwpBncJLzF1vxf86RzlDUwp4jHs
-         fxyscsOIOzMqbIgAaR6g7n/ftaEdxx2Pb/xLRYc0o0XnPPHNtiMMQ+By1/4+SCNM1Bay
-         dwdXLHdIMuj4xTDoHO8kjgf9jIkyD/ppIG921LKe1xtIs6DGouv12GTGrUC7qWFgh7q3
-         zYDYPUu3Dsa1/tCr3fr8kzAAaq/1lxIqeyUBThnAAUzlTl3MsUc9W7XPlX0DSeIZkBKH
-         B7zw==
-X-Forwarded-Encrypted: i=1; AL+hErHf5G2DoUNXYl8wrtUIcPEF/wbiydpEiQE6c6euP8t02kJy9w/WTAsNCZi9zVqIqi6dWKDXGG79Pf4P@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cJYK4JyK+rufI8OhTgKr/UPh131JCcWTny5Vnfr5Izl/yR9Vt
-	TyxKy0TQBiP5rEbLm8uNa/PgOuIUBRjtSxHL9KKkvVVx+f4scUcfdz9j
-X-Gm-Gg: AZFdTZeqGoIQ1UA1rMGAat9GPCTi6Fmm5NbrD2t9Gv0Cc1LWVePTPo1jKfc/GlhQRUc
-	vKCFWi8VSN9zcASW//TraRXE5buYXaMEwVuVSgDteX0KohCTm1DP+2sp1CLgKLzp5CMnECEC4ti
-	1M5kabYptIdsnoYlV/NOT87M+woBwm/kDsrje4lBoQb5zHnbt8SynLz38LPDYw9gXObzJqGTxLK
-	u+X92mjpFChXTWmmwTAgpT1tTvCYrNQzg9VZb6LLkCeKMPkgNEEHKvZP0L+pJ79SZh/KeEWDcip
-	XtDK+CDzpbEmIf6LCIitMEKbVAkByXOaawcbmwyrT3/9ADyQuZ6J3gBU6YW0cnnduTkPNIE51z1
-	9fy/rD+NDou5ng6oohbO+BY5NnwCjSeDghjfZPs+toECRBSMh2d3xxzTLGRwAop19fJPfHWJQAN
-	BW8SMkkWfCdlSx6Wc/kDnSePzzc69FYSB2cWMkBavI4eHCfBiilHsnDOjuK5r8Lq5aUsIDvUKlA
-	WSkZFXvacndXjk+BETFzfxUlUDxIIBMIfoiOGtEidrAe8EXb5ZFrF2skxDqdQa/BAczjr/zBtQx
-	0E/YU3waQJLrT99AO72RnwWBYs2Q5dnYEV9trLPsCLHAj9fE0H74bw4nFtF8P0lw4C7PzTjSoIT
-	a/jiXyoB85Ir53UcQlMA5ydYW/fWo7KP8W2DPrjkZP/S0fwIguWNVkxUJpxFuxftFDdYc451dQ7
-	/OTSEM1kcPUEh/a/pnaouktTD2
-X-Received: by 2002:a05:690c:f05:b0:8b5:4cff:d81f with SMTP id 00721157ae682-8b75eadd79dmr6129737b3.42.1796951277924;
-        Thu, 10 Dec 2026 17:07:57 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea60483sm3904717b3.6.2026.12.10.17.07.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:07:57 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 10 Dec 2026 20:07:50 -0500
-Subject: [PATCH iwl-next v4 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6E6606A325;
+	Fri, 11 Dec 2026 01:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6E6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DC5oT2+B
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 708436089;
+	Fri, 11 Dec 2026 09:30:08 +0800 (GMT+08:00)
+Message-ID: <38b05233-2694-4f6a-a40d-aba4a09aa907@rock-chips.com>
+Date: Fri, 11 Dec 2026 09:30:08 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,73 +48,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org,
+ linux-pwm@vger.kernel.org,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>, William Breathitt Gray
+ <wbg@kernel.org>, Alexey Charkov <alchark@flipper.net>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ mfd@lists.linux.dev, Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+ <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <179691238994.3053604.12460640284617696113.robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-e1000-phylink-v4-4-849aa0a0bf52@telaak.dev>
-References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
-In-Reply-To: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
+X-HM-Tid: 0aa262b8d01e03a8kunme22a254618c2b6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR1JVkJNGkhKGRhPGEwaHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=DC5oT2+Bhr6wvo1RrS3ADZGHh0e7qcbSoHzEf7mx8M+v7hM98Pp/xT8ib3FPhbYMJQi4dbL/gcPDZjAbcnp68Hpw0icbH/8wWEEXgKarJhMyqOhNZGnoZD/iWVKDs6kjH7mjtQguPjEl6aT0ATctet1/SiqrLbuuWw6CFzs5mzw=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Zi0EXHBJUxt68YjmdRIdi3Cy8ShtBbRI8u3h0Bub9ys=;
+	h=date:mime-version:subject:message-id:from;
 
-The MAC has no LPI support. phylink only disables EEE in a PHY when the
-MAC implements the LPI operations, so the PHY keeps its default EEE
-advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
-once a second while the link idles, and a link LED offloaded to the PHY
-no longer shows the link state.
+On 12/10/2026 10:20 PM, Rob Herring (Arm) wrote:
+> 
+> On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node; only one
+>> function may be active per channel at a time, selected by the
+>> "rockchip,pwm-mode" property.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+>> takes over maintainership of the existing pwm-rockchip driver and its
+>> binding.
+>>
+>> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>>
+>> Changes in v7:
+>> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>>    the channel function out of the six hardware functions (default PWM
+>>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
+>> - Drop the now unnecessary #address-cells and #size-cells properties.
+>>    (Sashiko)
+>> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>>    the channel node carries the pinctrl of the active function.
+>>    (Sashiko)
+>> - Move rockchip,clk-src after the standard properties. (Sashiko)
+>> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>>    remaining files to it together with the patches introducing them.
+>>    (Sashiko)
+>> - Drop Nicolas from the maintainers of the new binding and the
+>>    MAINTAINERS entry; he is welcome to be added back if he wants to
+>>    continue maintaining Rockchip PWM.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>>   MAINTAINERS                                   |  10 ++
+>>   2 files changed, 157 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+> 
+> My bot found errors running 'make dt_binding_check' on your patch:
+> 
+> yamllint warnings/errors:
+> ./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+> 
+> dtschema/dtc warnings/errors:
+> Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
+> 	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
+> 
 
-Implement the LPI operations with no LPI capabilities, so that phylink
-disables EEE in the PHY. With them, phylink also tells the PHY when it
-attaches to keep its receive clock running in LPI, as
-eee_rx_clk_stop_enable stays false.
+Got it. Will fix in v8.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Best regards,
+Damon
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 3c4f6a097a1a..1efadaa3275c 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
- 	mutex_unlock(&adapter->phylink_lock);
- }
- 
-+/* The MAC has no LPI. LPI operations with no LPI capabilities tell
-+ * phylink so, and it disables EEE in the PHY.
-+ */
-+static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
-+{
-+}
-+
-+static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
-+				   bool tx_clk_stop)
-+{
-+	/* Never called: no LPI capabilities */
-+	return 0;
-+}
-+
- static const struct phylink_mac_ops e1000_phylink_mac_ops = {
- 	.mac_config = e1000_mac_config,
- 	.mac_link_down = e1000_mac_link_down,
- 	.mac_link_up = e1000_mac_link_up,
-+	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
-+	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
- };
- 
- /**
-
--- 
-Git-155)
+> doc reference errors (make refcheckdocs):
+> 
+> See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
+> 
+> The base for the series is generally the latest rc1. A different dependency
+> should be noted in *this* patch.
+> 
+> If you already ran 'make dt_binding_check' and didn't see the above
+> error(s), then make sure 'yamllint' is installed and dt-schema is up to
+> date:
+> 
+> pip3 install dtschema --upgrade
+> 
+> Please check and re-submit after running the above command yourself. Note
+> that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+> your schema. However, it must be unset to test all examples with your schema.
+> 
+> 
+> 
 
