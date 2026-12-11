@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001799;
-	b=B/2kJhSUtVQ0c5rRDoUSiaVJwi3VoxcnnEGULczOiE04e8RBGnFNsTHUykFQJyciUJfb
-	 NVdWWj4spwKjoO/41bR+VLLw89vcNQitWorEgwrflVIMo+aVxIc9I+qdykg1pRC5mEl7A
-	 BWbPniJZRZWph9acf3R70P6bGQs1AZjhBSNWx0QG/YGx7IFwLga34Tghd9USVNW6HWXtr
-	 Cby1jKv2JlaE2Kk3Gg7nVLNqmFCRGAbjn/uD18HHil2sZ39Zx4QMqHOdV/vnmE7fUpwOB
-	 CVkwf05VKK6UkGZ+hjnkhkJAghLGKFlRNM9e6ReoLxzsoqWSy0HKZSxznGGlcLfqd+Q==
+	t=1797001862;
+	b=CqFFQF3f8TczqhaVc09JVldd9gKwqGMR6ffEsugZg/Fb0eZtyZSLKbLnGReYdveIFLzW
+	 udpbh7T/jnKnoCAsMSPFmX+pes3zC+7krtDaxQCTuzSP5eQzRxqSelVZhoeHZ7k1YvAuB
+	 E6RSSzF1WK+0+IoqpsDI78MafRKOPkF+SNNVCDQR0JTdabJR39c2FWw1OuL5u9TaLzgjk
+	 2ssVpZU2XXbqmFSSL+hjh+7Qcp9kE6HxbWcNBZNIeTZBQQchnd908km66sHjxw+QCwl1p
+	 Ooj3Mr9ETI14fQCL+E5avo8Xgc+IeDyaHzbHxqYVR/a+/P9F0BJG9iMazikzea4+YOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001799;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+zoH763PO5+MoBjI4h1Agl+ao8TGotpD0lssy1zm2EA=;
-	b=kZAwkPilAzFOOi2N8g5svZVH+JMVN90knlPWy2LBm3lfQDPpARXdqJBlWvautb+Ta+wg
-	 PX+Vyb5UhDfHQ8SFTNCEbtPdOOeeVYMJZn19EOs6SE8rVRkEqTI/WDoBe5ncRz/mztOHL
-	 pUW0ZHsp9bzm9VDykIUhrveljvQz5weKiAhtovpxa/Z7gi8/QpD7My12GoIlQvvReZHIe
-	 hP9fFbryibIXjNAs9ZWzqozaEbfVXoDtTB14qLRFR5DcvJUVzp9GTa2DLLtw851FsrPZe
-	 HgEpER8qa+VUjSjhEPPjuVQELhOQJ5UmiYGijpYcrjabkdvwEVbvAiqdHfQp1sBfNBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001862;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=Slaz5dPf+Te2gQL5apMAnLB+uFtvlUHkJkYnYjsaC0Y=;
+	b=iEwx1eMInBIjAnccjb8CWTy5Lo2fM/7eNEuILig1RLjBEg7F0g0Rkq9KXr0eAWm/8aFO
+	 mtLgvSWptGMULQQln8lelVOBCCaiXJF3B30QlCy3T5DFnrwt9qXPgM2EIli948JxxzN4i
+	 TSD9dAgM9c27VJ49QYg2pYfBkd7Mde/loX3aj//ewnoj+WCSe9yjy6lSfdeF8qpiKjWn9
+	 n9mAznnohCTcApo1XqgFfRdL241xn+f2wcbps2u/uQhdUdHEUWaJAq3i8rvKFMsjr+pfo
+	 lFGowWetE2RzgVA7FeLNLAReyI7NGSmc1XXcrXwwLL4GSBcM7wq0NnwrxuF06VQuL8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWMBZvJV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=PI5yZxuz;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47757606A327;
-	Fri, 11 Dec 2026 15:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9960606A325;
+	Fri, 11 Dec 2026 15:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9960606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWMBZvJV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D9B1F01562;
-	Fri, 11 Dec 2026 15:09:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001798;
-	bh=+zoH763PO5+MoBjI4h1Agl+ao8TGotpD0lssy1zm2EA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=sWMBZvJVbzLHjC5iKH6vqZHYZf7L8CzsPDN5TO4BJQiBZRdzuhwZkTHA7WRdNzATx
-	 DP7+gYAl9m6C5D3bDrp/dbOsZ89gAkXBx1R6zghAzBdR0XksiNMwbNRejDEECjObyy
-	 9etNqt03FElVLJ1Cu6S486UK9tm0DBh6Q7GbZrN4=
-Date: Fri, 11 Dec 2026 16:09:56 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Cc: Marek Vasut <marex@nabladev.com>, linux-usb@vger.kernel.org,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
-	kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH v5 2/2] usb: dwc3: dwc3-generic-plat: Add ST STM32MP2
- DWC3 xHCI USB controller glue
-Message-ID: <2026121139-rebirth-doze-9b9b@gregkh>
-References: <20260910052340.246717-1-marex@nabladev.com>
- <20260910052340.246717-2-marex@nabladev.com>
- <418a8b98-33d0-49d2-9b61-b8ca7ec0204d@foss.st.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=PI5yZxuz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=Slaz5dPf+Te2gQL5apMAnLB+uFtvlUHkJkYnYjsaC0Y=; b=PI5yZxuzaYya8ANDKQTTLCfINY
+	JRbcMlGG/ro4Ptt/PDKSwDfvZ/J0lhLqtjGeHMnMFmRm6GwEeHA7gWUi7B3xJ4aZgiiskm+QpVZZW
+	rNS5LLsQ6Wy1CxkrFq1DTjHy/ojTmUHW13UCWuxmxTZHAdmsw1Ao7H5QcpFC1hkJPh66w18VnYpJ8
+	BTKJ3VBRzwCO958l/8Qqq0P4aJBRbe/hB6IVVOsfDbO5fyHmD3fCphw1WkNYKQ0HOqwW7Ms8Tfv9P
+	RLIv846q/qykqp5PLkebZZ4bcND91DWdyxZO4USmrI3t8z1NSdLH1ak612vPUoaxlhlePmYlqonTi
+	qLAU9fUA==;
+Received: from sslproxy05.your-server.de ([78.46.172.2])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2Gv-000O7b-1W;
+	Fri, 11 Dec 2026 16:10:57 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xc2Gv-000KfB-1U;
+	Fri, 11 Dec 2026 16:10:57 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Richard Leitner <richard.leitner@linux.dev>
+Cc: Richard Leitner <richard.leitner@linux.dev>,
+ Gyula Kelemen <gyula.kelemen@advasolutions.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject:
+ Re: [PATCH v2 1/3] dt-bindings: vendor-prefixes: add Vision Components GmbH
+Date: Fri, 11 Dec 2026 16:10:56 +0100
+Message-ID: <3743251.mvXUDI8C0e@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261210-vc-mipi-ctrl-v2-1-3c9b6ee2c497@linux.dev>
+References:
+ <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-1-3c9b6ee2c497@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,31 +83,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <418a8b98-33d0-49d2-9b61-b8ca7ec0204d@foss.st.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28208/Fri Dec 11 07:28:04 2026)
 
-On Fri, Dec 11, 2026 at 03:57:41PM +0100, Fabrice Gasnier wrote:
-> Hi Greg,
-> 
-> On 9/10/26 07:22, Marek Vasut wrote:
-> > The ST STM32MP2 SoC contains one instance of DWC3 USB controller with
-> > glue logic wrapper around it controlled by syscon. Extend the generic
-> > DWC3 platform driver with ST STM32MP2 glue logic specifics.
-> > 
-> > Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-> > Signed-off-by: Marek Vasut <marex@nabladev.com>
-> > ---
-> 
-> Gentle reminder, I'm not sure if you're expecting some new revision of this patch ?
-> 
-> The bindings have been picked, but this patch is still pending. I have some other
-> patch depending on it.
-> 
-> Could you pick this one up? (I'm not sure this still applies cleanly)
+Am Donnerstag, 10. Dezember 2026, 17:15:55 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Richard Leitner:
+> Add vendor prefix for Vision Components GmbH, a manufacturer of camera
+> modules. The prefix will be used in the Vision Components MIPI Camera
+> Controller driver.
+>=20
+> Link: https://www.vision-components.com
+> Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
 
-DOesn't apply cleanly at all anymore, please rebase and resend.
+Acked-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 5471a06f93f10..f666bf8d34885 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -1865,6 +1865,8 @@ patternProperties:
+>      description: Used for virtual device without specific vendor.
+>    "^vishay,.*":
+>      description: Vishay Intertechnology, Inc
+> +  "^vision-components,.*":
+> +    description: Vision Components GmbH
+>    "^visionox,.*":
+>      description: Visionox
+>    "^vitesse,.*":
+>=20
+>=20
 
-thanks,
 
-greg k-h
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
+
