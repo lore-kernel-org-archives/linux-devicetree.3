@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984409;
-	b=TMCACw4UBb+p/yoe/MOAZIQtTfXFS70cGBKWfe6VAz19662BRJ2MgtVmZTz2xkXAJO8R
-	 EGUY6u6TEHTuGwGurXn44ynoWlVpmVnvVNjEmvpt9fnmR7xlKSFl6leg/NyP0c5WtvEHl
-	 aDu4p0Tnz4LX73QLgt8leZk3AN/k0Jyqp3E6Jdo0vLu9uvcEC2pXAEWlvLGcU0fmfAlEF
-	 TqLF0M6yIqYJnwhaG2KftAgXYh/UoMJ0sryAeYbwL6QAQKNuynJLlmJ6Lx83NStXheOPq
-	 47KsaOIcbMjVd64gdt3o6ImjNZ86Ut9NRpwEHUJdf1+x6DJh1b1lb6eRmIk1odMwXig==
+	t=1796984523;
+	b=eTKOtfmW3ncFjUw9jQ2lJgAJMTo6iUOE1H3ifpd/+kMfemMxXf72R/ra3ADnk+uVhVVq
+	 oOoI9DJU06QWtCpGfYYKFrdMVuSu/Ikze3N4jR+so+qfbf7/TEIiEf6TSSMrxYZeKmRNO
+	 DspntKv/EVAfgccWQcN4SaKw3hZQjIcZHTQudV8IhfFrfdKPPb6EnmqmjPJeOEoBoDAjy
+	 9ACJY9VUL4DyPPCgVFnF6CkELskBTbzLpEJeBi1MKRNO4nMZtPdfpvZ4lYo6TI9Tn2ey6
+	 u8V15x5r1EMQnLkEpOvtboDzU9a4TKu8tZWKJnSvrsi/iI1lPvP0nBWHnXGEEAagxjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984409;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aGu0U1G5c3jiwHF1lTUPPTKvQ1tEiRYoqHTqrQj6Fsg=;
-	b=QzkDbShjV++GIUdo7jwuPF3qLwvpMn24R9KrL2p8dJOkqvKranUbS3blO9xYxhP4MQrg
-	 DrVxXLR2BVvflbG/xRtRkbb1d8zO9o4eDAAkVIbKMkeqMihugGlqlKF6FnTKHfRISny7d
-	 8UaqyJvEuut1tU0WbweGCE/+JHug+E370D9/98gPvTLOUjPV6vMR7gkmMbdBD6ycWOtB+
-	 GQUFjkcurQwdc21WF8WTTqSyHqFc7Y+Hi1ziJOH7qfLPhDy3C8kpsKwEfgfmNGXeQb0Na
-	 2VQ5HSpLqpIj4pruNhnUsMi/ELaVpAinKpTXEWuBMcq/EdlWJqPo8jtfW/sVud8FuZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984523;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
+	b=W8SDGBOKJbe7r9rrZugn71b6ko8DTKBLzzE3HYd7JhmblPwROV+R3QuHcoyFWX9K0uDF
+	 VBjs5Yo7BQAMZRSg76exRaABldsEYigW0/hPUg503VehafsPsB5E4erS8ehApfKkRsnAe
+	 hfnERQ2GswHZGjiMIMdkE6eHqnrXqqKjShfm+LmEJObEw5Ux4omACWX6rVdQaVwewvvYz
+	 J8vbmhW96mzaPaxMNGsSQPRnifWcSRNSVmVcHzn8XSJ+pGSUCJbkut1iuNm5VuR1kaahv
+	 3NBvqEmuB5xmf3S/K7WTKmtqmqZL04hYQhV4an00i/Vr48TdYtVnHFDZUNza+h8Q1ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j297DfgI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D17606A325
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82B606A336;
+	Fri, 11 Dec 2026 10:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j297DfgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7651F0093B;
-	Fri, 11 Dec 2026 10:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9C21F0093B;
+	Fri, 11 Dec 2026 10:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984408;
-	bh=aGu0U1G5c3jiwHF1lTUPPTKvQ1tEiRYoqHTqrQj6Fsg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j297DfgI00cskwhbw/QlYka2XNQvvvJ3MCo+1oCNlgIoXrFRlTvsvlm7lYmDqHPGf
-	 QRjC3APIDrxNWT/i9M4bPZoOvDDC2Mr5/cbZ5rY8A92f2tXxmBmGgSzcUyBv0FzSis
-	 GV0HiRceldw/N439Wy8NhGrkQtcWuqwc2sgCjwGva1Fi4uNZ855i8+ABMjso4Lknta
-	 JfCd6Lts9v2ZrpkwkFLMqEZtNoia0RmbzhuhtEx8OWeNUpyR8+/G+0NIcp5kDbvTXT
-	 uo9kfJU5goz6b/cOOTmtcpN/0vs3aFiauKIWzDocKL3sdWKU9See9rqc5RUl/Sad14
-	 KxFXk94oYm07A==
-Message-ID: <sashiko-outbox-263077@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/3] dt-bindings: edac: cdns,ddr-edac: add Cadence
- DDR EDAC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Louvel" <paul.louvel@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-1-675d2252772a@bootlin.com>
-References: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
- <20261211-paul-v7-3-rc1-edac-v10-1-675d2252772a@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796984522;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ehK4Aa3dmFMtCirJX4fePj09r/vDf0RlTbYIBLPJ8+bIwWkm5xNt6bjZuEncDURdN
+	 Vzs5OwFWraIryo+phKl3a0Tr3c4EKk/tQ8LW76m/GbRXd5lezI+lrA+OKZksZDuSDy
+	 Xmfnbo1VT1ff4ut+TCdyzZ9BJe8IquzD3LgtI1lz/MPbJ9kBfkNRZs9FBbrswOzTg6
+	 UTnAx5V+e1/jzpmbjrz6JoVrV2QooA9FJVxws6HKesIg3lclKoZXcUrilEQlRO/+8C
+	 RislntZyN+45esINQYlaTUv1SXQZIJDbSGKv3WJTJ+rnPM2/8XOrc8lKZwnHBdBzV7
+	 yhO8TKPghuO3w==
+Date: Fri, 11 Dec 2026 11:21:59 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Suresh Vankadara <svankada@qti.qualcomm.com>, 
+	Vikram Sharma <vikram.sharma@oss.qualcomm.com>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-media@vger.kernel.org, 
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v6 0/3] Add Qualcomm Hawi I2C CCI and Hawi/Maili CSI-2
+ PHY support
+Message-ID: <axvOb62fyCDvyDDK@zenone.zhora.eu>
+References: <20261127-hawi-maili-camss-v6-0-0f4844eb63b3@oss.qualcomm.com>
+ <axsfJb5rWPxZR3gG@zenone.zhora.eu>
+ <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,76 +67,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:20:08 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: edac: non-canonical property order in
-  cdns,ddr-edac.yaml
---
+Hi Nihal,
 
-commit d782415b54dbba1ce46a3b29efe13b3622f421cf
-Author: Paul Louvel <paul.louvel@bootlin.com>
+On Fri, Dec 11, 2026 at 10:54:58AM +0530, Nihal Kumar Gupta wrote:
+> On 11-12-2026 03:23, Andi Shyti wrote:
+> >> Hangxiang Ma (2):
+> >>       dt-bindings: i2c: qcom,i2c-cci: Add Hawi compatible
+> >>       phy: qcom-mipi-csi2: Add Hawi support
+> >>
+> >> Nihal Kumar Gupta (1):
+> >>       dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Hawi and Maili compatibles
+> > I'm sorry for the very late reply. May I please ask you to rebase
+> > this series on top of the latest i2c/i2c.
+> 
+> Patch 1: the I2C patch, applies cleanly on the latest i2c/i2c branch.
+> 
+> The other two PHY patches conflict because they were rebased on linux-next,
+> which includes the KNP PHY patches.
+> 
+> Would it be easier for you to pick patch 1 from the existing series, or
+> should I resend only patch 1 rebased on i2c/i2c?
 
-dt-bindings: edac: cdns,ddr-edac: add Cadence DDR EDAC
+please send everything together, so that we keep them grouped.
 
-This commit adds the Device Tree binding schema for the Cadence DDR
-EDAC controller and registers a corresponding MAINTAINERS entry.
-
-> diff --git a/Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml b/=
-Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml
-> new file mode 100644
-> index 0000000000000..9414cb9c59b9a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/edac/cdns,ddr-edac.yaml
-> @@ -0,0 +1,61 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: DDR controller clock
-> +      - description: APB internal bus clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: ddrc
-> +      - const: pclk
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - clocks
-> +  - clock-names
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/clock/r9a06g032-sysctrl.h>
-> +
-> +    memory-controller@4000d000 {
-> +      compatible =3D "renesas,r9a06g032-ddr-edac", "cdns,ddr-edac";
-> +      reg =3D <0x4000d000 0x1000>;
-> +      interrupts =3D <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
-> +      clocks =3D <&sysctrl R9A06G032_CLK_DDRC>, <&sysctrl R9A06G032_HCLK=
-_DDRC>;
-> +      clock-names =3D "ddrc", "pclk";
-> +    };
-
-[Severity: Low]
-Should clocks and clock-names be ordered before interrupts in properties,
-required, and the example DTS node?
-
-The canonical DT binding property order places clocks and clock-names
-after reg and before interrupts (compatible, reg, clocks, clock-names,
-interrupts).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-paul-v7-3-=
-rc1-edac-v10-0-675d2252772a@bootlin.com?part=3D1
+Thanks,
+Andi
