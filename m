@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021546;
-	b=VKLxs44ScFMsg92741/HixhFF9v/uw9yocw+VHGIlkrODEUZerxBbwy/5rW7uIclzKWt
-	 Vsx4ZpvrlzCIkaJeUJj/pPAiQA4OrStfkxbFu1GH2jm5ml4RJix2Ro3Y/xDzpbYrdsqI2
-	 iOeKkB0dC+apVBz9/I9YOp738Hog063Ykp5yWrpc+XxQrluFQ9OXTjQJ6DqPJ0c20/M+A
-	 zZVJeIDj2hcwp8pHxHcdD7qDQwaXIG2bdYiUD+n+pXp5vdhPrAR8T/ZUkoO45ikWvLSb0
-	 nsUfZWv069Tg7bP6Kk7aSOFqmpx7tLbxKgisTiOWH0aVOnWut0mme/zx08quxyhFMNg==
+	t=1797021565;
+	b=D4JtMmKvOtllpnz+PxV7NlHLHuwABPLE6v2o2xPgE5FQkDiZiDDLXAMLHHi8MoloZiIb
+	 rUR+BxTQvSOadRGAAP8SXPCRQZU6q6Gg2/Uy3e2Acd80v5k0ObHqfHqotAqUU4JQaRlXB
+	 I2dqail8UYjJ4iNPnMWUV4TfvdPmupFGuJqHVFUKdNBwbr2A5ChlPyyBmFLYS1gzncOrd
+	 Jvle+ghJBsMDFH3JbGGAX9b2XjcqGfHEF40I48UdZsENHfOSvA0AaEefRmYdb5vQMqU6B
+	 rFMR/Vtj5YrGsN25Ha1TkEtrCVYtIg0/xHp81jvs2a8dr5SMG1oFsfcV+jGHozs8M2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021546;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LE0mpGWT88/UwrxYDc/6jW9JkvHOG3piA8TlLeXmj4U=;
-	b=eUUMDO2J61ORlxgbYs4wORPeYkaPZMZ9NIyml4gnHAEU6gop1IfhEJA4VR4ebwy46QbY
-	 VGbdHsWKkGL9YyeFmJZBlluEhRIm+UF2dCXFTQw/P7pWdq9fFy2fiTQEIiML6eSl3KL+P
-	 xBlVXqC8PY4+JRFzgWNQIrHYNq3kmyrtes8uSkg7gDQ4GPfEDAyn2RgHQRzWVyjJjfoDy
-	 jVWrFlakyXxYagT0lyt/inE2rIiaLIEdO0YaNl27Zwhfi0Sk3ggPw6jgLPw80FsNR5o65
-	 U49PON/H9ZtNFu/TQFaH+DfNGLMgw/ufRZDtFYxjVsjgwh3j50bYG5d7MhnjLVdVT1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
+	b=r3s7frZKSeaqj0u68ueGi6IJfKyniYCe+7MM5Pc0DvjPRMcsbiWUkdtbxG3D8E3Hu0BQ
+	 Ef7laXhSSeBBp11wYI0LLre54eB8sULUrli91boA0Xh2vtTUHv/NXyfN9jWOhI1OfWGcp
+	 YeK0qP7agQrcjp0l0esjlXr4hNygwNNR6h8pv/UG/K4ZFRCvKoolFoO+zf+mhbLFtPJQv
+	 P2iWBHVE5yUTZWti+rpws4GJAlWAFOdOzf0ISzPDMGRrnGw29Jpk6B0gHuPpBpy5LHCRM
+	 4qlGGnuQdAm8+FbkaHS5jC25EHUlncDk7/hq0H2K8IBGJ8OzMoZy+ePedppvfVJ9qag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoacVeHL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Me9VcN1j;
+	arc=none smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D598606A325;
-	Fri, 11 Dec 2026 20:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2FF606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 20:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoacVeHL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62CBD1F01562;
-	Fri, 11 Dec 2026 20:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021545;
-	bh=LE0mpGWT88/UwrxYDc/6jW9JkvHOG3piA8TlLeXmj4U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BoacVeHLXhyFXkvZ4+A6LGvF06qdue5izOfdFEdTIyJtM9dGqpnZYmHNDTar+Tjkj
-	 cwGyA+mmzfNqbh38CE7vA/cEbEEA6I3AoAxlQyXeFJjZXNfc/dny/t1O7U/zrChEBB
-	 Bv7DtMthzp2fLObjH56pQcbj1SwonnaPCiUr+GOjGSwzvp1gI/G6lpNmIv6Ty4SfSu
-	 qNyfEE6h7s198vbqFZW5UMbm4ue+SeTxzG3f5HvBy1Po+lue4F/a9li0wVD43j8hLo
-	 Wa8TucT4uJm/+ekTcuWKveIEVVMZnAS09Y9WPhZ4fZwtS2YC0BtXFc79m0Qdg4bk1v
-	 4uBylTgAW7Krw==
-Message-ID: <sashiko-outbox-264565@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 05/20] dmaengine: ti: k3-udma: move descriptor
- management to k3-udma-common.c
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-dma-upstream-v13-v14-5-016c68ce1fba@ti.com>
-References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-5-016c68ce1fba@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Me9VcN1j
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so444368fac.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:39:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797021564; x=1797626364; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
+        b=Me9VcN1jk3qhzBfRO7NJakLlp9KrDVoVbv9L7hqAVt3G+1JtVMMdCjlnD2CyrDfvSW
+         TggEetsqNQdVndRVMgQVQoq5pSGEGB30kOM06e0PaHvZ7PjniS1aV1nGPmodyXnABdE/
+         racrUD35r4OzaDNrtR3Hp7yzlFfV6F9zP/+BAgZ3kGDs5elJ4kIXW3B0fdDssHFGj1S8
+         DAaPtLssYNOvFgJ0e8MN/CkHF/SeGi9QNXvDOz0X8byXu4FTm1YhcDAdcnORzHaWyklm
+         UG0VEX/26YK14jdce580VPvpnKHFEHXKPmLTABy+EDCE2iUZml1WWYlN9vBptK+z3LFi
+         Si2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797021564; x=1797626364;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
+        b=uUB/JsFoYN0NhbvpLkKLeIlOf72uj9cQZ8xorxtxO6O9Kk3G1BXgVJXfdfzP1oQmkm
+         KHKStSj8coAyA80KmMbL8vGfM/M3JBgKgpqy0/GRcjmXs9rgnVad4QBQvggqhh34v0Qd
+         Sjj7hAJGMS+IlrwRUWIYd2qAspc3QybAcbBf1bcATfj5NBBQzWb7zGlxuIgQP0Custyg
+         XyIG11O2ZRQVPp8CD2DIwVqsIezsHtgtCUc6EtAvRSDMS2BVDLsDLv6mz2a9gHNceDfD
+         mKhahrHHpZCl5mshS2HF0mQEk01WHXSZYUmwwgSJIjFJiP6dEYydWK3EkkMx+91JEiKr
+         HfrQ==
+X-Gm-Message-State: AB4q+uGk2ZNQDMbY9q/q+jvJS4432YeyGll1hcLIjTp6cpC9lqPaFoOl
+	QYNc1nyFzXIQyyA1tT4hoIUk5wn2z/YS10HfucnTNgZAkyty25HyT+Y6e3Qo3+NFlAJMx7VlN1h
+	Q099qVWE=
+X-Gm-Gg: AZFdTZcs75s6WNEQXJ6dyv6KrIOJLQsTwAESMj67gOO8xIz/XN0a+JTlC4zZ7DIOp+y
+	sUn+w3AFSukDzZg7T4JNr9I/vDh7JH1jD492KfjSdb8q2kBwv9ifcfURR/xf0cbLWlPE7jyqxAX
+	TOPab2b4liIVhlMGC3xTDBPnkyG/QDo4GOpifczhaqDNJ/LtixkkOUHZ3kr2TNk3v4yplcxBq0w
+	tZtqaMEoKhMdpnl+LtW0qVJ2jsRd0G3CV72reLK4TSDI7CwsuMU0g88tQUXYJOvslbkV8inRJcR
+	eD2XoAX84IfNB2wVo4USyuFcl7NdfV/FzdHCI0ufioA9quG3VSk00VD83PMeUTfMOcsnnybSfjM
+	1EBU8pEhb5n6upueL6uaGCU5AyRBW991OKzoNxRlEKKpGiGtguXKNdA9Zhee1HuAiCqREFwp2vt
+	RzVkfghgC8azb8lZZ9mIfvC5CCL19D5Vt3lTCu/eu/wvczUOo/FltVL5io2DAAG7wIyBzwrBZU/
+	uQ6jldp0DmMAE2qhGdJKrYroTCvPWB9xBP1O7WHthPveBzzlbfYcRupbGdyNnzQ+CPuoLVW8a07
+	lNJXGC31pfqdtK4shWksx7azL+eTGyCQMr/CRiS7IJbn2NirsNQMNmo=
+X-Received: by 2002:a05:6870:7d8e:b0:4b6:5fc:70ce with SMTP id 586e51a60fabf-4fac65f2ac5mr3393041fac.53.1797021563703;
+        Fri, 11 Dec 2026 12:39:23 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fade79b7f6sm2825021fac.11.2026.12.11.12.39.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 12:39:23 -0800 (PST)
+Message-ID: <5a0bccfa-cfa0-49c4-b25f-682d4081ca5d@riscstar.com>
+Date: Fri, 11 Dec 2026 14:39:22 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,79 +91,335 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:39:05 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] irqchip: introduce TC9564 SoC MSIGEN support
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Thomas Gleixner <tglx@kernel.org>
+References: <20261211165256.3050979-1-elder@riscstar.com>
+ <20261211165256.3050979-3-elder@riscstar.com>
+ <sashiko-outbox-264100@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-264100@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: ti: k3-udma: undisclosed -ENOTSUPP to -EOPNOTSUPP
-  change in refactor
---
+On 12/11/26 11:20 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [High] irqchip: tc9564-msigen: missing irq_set_affinity for SMP demux
+>    redirection
+> - [High] irqchip: tc9564-msigen: dev_is_pf() check rejects normal PCI
+>    functions
+> - [Medium] irqchip: tc9564-msigen: Kconfig depends on promptless
+>    GENERIC_IRQ_CHIP
+> - [Medium] irqchip: tc9564-msigen: devm_kasprintf() uses wrong device,
+>    leaking name
+> - [Medium] irqchip: tc9564-msigen: missing IRQ_LEVEL flag for
+>    level-triggered IRQs
+> - [Medium] irqchip: tc9564: MSI mask latch not cleared in
+>    tc9564_msigen_irq_chip_init()
+> - [Low] irqchip: tc9564_msigen_irq_handler() ignores demux result and
+>    status width
+> - [Low] irqchip: missing PCI_POSSIBLE_ERROR() check in
+>    tc9564_msigen_irq_handler()
 
-commit 35b22da2f567a9101b7418af0b92e3576a94bdba
-Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+Short summary on these is that the Kconfig issue is known, and
+I'll defer addressing it for now.  The other suggestions are
+all pretty reasonable; while not all seem strictly necessary,
+I have no objection to them, so I'm going to implement them
+for an upcoming version 4 of this series.
 
-dmaengine: ti: k3-udma: move descriptor management to k3-udma-common.c
+> --
+> 
+> commit cf0dbbbbc28990977443a3c6511de4c66db014ac
+> Author: Daniel Thompson <daniel@riscstar.com>
+> 
+> irqchip: introduce TC9564 SoC MSIGEN support
+> 
+> This commit adds an irqchip platform driver for the MSIGEN interrupt
+> aggregator in the Toshiba TC9564 SoC, which aggregates internal wired
+> interrupts and signals them to the host as PCI MSIs.
+> 
+>> diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+>> index 2ac43c21170e1..6f639ff37d680 100644
+>> --- a/drivers/irqchip/Kconfig
+>> +++ b/drivers/irqchip/Kconfig
+>> @@ -880,4 +880,15 @@ config IRQCHIP_XILINX_SMMU_CSR
+>>   	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
+>>   	  interrupts.
+>>   
+>> +# Selecting GENERIC_IRQ_CHIP for irq_generic_chip_ops leads to a recursive
+>> +# dependency, so we depend on it here instead.
+>> +config TC9564_MSIGEN
+>> +	tristate "Toshiba TC9564 MSI distributor"
+>> +	depends on GENERIC_IRQ_CHIP
+>> +	depends on PCI_MSI
+> 
+> [Severity: Medium]
+> Does depending on GENERIC_IRQ_CHIP make TC9564_MSIGEN unselectable when no
+> unrelated driver enables it?
 
-This commit moves the DMA descriptor management functions from k3-udma.c
-into a new k3-udma-common.c library behind CONFIG_TI_K3_UDMA_COMMON.
+This is an issue that gets reported each time I send this.  I
+would prefer to *select* GENERIC_IRQ_CHI)P, but doing so leads
+to a recursive dependency.
 
-> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-com=
-mon.c
-> new file mode 100644
-> index 0000000000000..a2fcfa2462b53
-> --- /dev/null
-> +++ b/drivers/dma/ti/k3-udma-common.c
-> @@ -0,0 +1,1245 @@
+     error: recursive dependency detected!
+         symbol GENERIC_IRQ_CHIP is selected by TC9564_MSIGEN
+         symbol TC9564_MSIGEN is implied by TC9564_PCI
+         symbol TC9564_PCI depends on PCI_DYNAMIC_OF_NODES
+         symbol PCI_DYNAMIC_OF_NODES depends on OF_IRQ
+         symbol OF_IRQ depends on IRQ_DOMAIN
+         symbol IRQ_DOMAIN is selected by GENERIC_IRQ_CHIP
 
-[ ... ]
+> GENERIC_IRQ_CHIP is a promptless internal symbol in kernel/irq/Kconfig meant
+> to be selected by irqchip drivers.  On configs where nothing else selects it,
+> TC9564_MSIGEN stays hidden and TC9564_PCI's imply TC9564_MSIGEN becomes a
+> no-op.
+> 
+> Dropping imply TC9564_MSIGEN from TC9564_PCI and using select GENERIC_IRQ_CHIP
+> with default TC9564_PCI here breaks the Kconfig cycle while still enabling the
+> driver whenever TC9564_PCI is enabled.
 
-> +int udma_attach_metadata(struct dma_async_tx_descriptor *desc,
-> +			 void *data, size_t len)
-> +{
-> +	struct udma_desc *d =3D to_udma_desc(desc);
-> +	struct udma_chan *uc =3D to_udma_chan(desc->chan);
-> +	struct cppi5_host_desc_t *h_desc;
-> +	u32 psd_size =3D len;
-> +	u32 flags =3D 0;
-> +
-> +	if (!uc->config.pkt_mode || !uc->config.metadata_size)
-> +		return -EOPNOTSUPP;
+There are other Kconfig options that will eventually be implied
+here (COMMON_CLK_TC9564 and DWMAC_TC9564), or perhaps they'll be
+set up to have default value TC9564_PCI.  For now I'm going to
+leave this as-is, and hope to do all of them the same way.
 
-[ ... ]
+> [ ... ]
+> 
+>> diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564-msigen.c
+>> new file mode 100644
+>> index 0000000000000..07ef7eccb4d4b
+>> --- /dev/null
+>> +++ b/drivers/irqchip/irq-tc9564-msigen.c
+> 
+> [ ... ]
+> 
+>> +static int tc9564_msigen_irq_chip_init(struct irq_chip_generic *gc)
+>> +{
+>> +	struct tc9564_msigen *msigen = gc->domain->host_data;
+>> +
+>> +	gc->reg_base = msigen->ioaddr;
+>> +	gc->chip_types[0].regs.mask = MSIGEN_MSI_OUT_EN_OFFSET;
+>> +	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
+>> +	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
+>> +#ifdef CONFIG_SMP
+>> +	gc->chip_types[0].chip.irq_pre_redirect = tc9564_irq_pre_redirect;
+>> +#endif
+> 
+> [Severity: High]
+> Should tc9564_msigen_irq_chip_init() also set
+> gc->chip_types[0].chip.irq_set_affinity = irq_chip_redirect_set_affinity
+> under CONFIG_SMP?
 
-> +void *udma_get_metadata_ptr(struct dma_async_tx_descriptor *desc,
-> +			    size_t *payload_len, size_t *max_len)
-> +{
-> +	struct udma_desc *d =3D to_udma_desc(desc);
-> +	struct udma_chan *uc =3D to_udma_chan(desc->chan);
-> +	struct cppi5_host_desc_t *h_desc;
-> +
-> +	if (!uc->config.pkt_mode || !uc->config.metadata_size)
-> +		return ERR_PTR(-EOPNOTSUPP);
+Possibly.  I asked Thomas whether that was what I should do, and he
+has not responded yet, so I left this unset for now.
 
-[ ... ]
+> Without irq_set_affinity, __irq_can_set_affinity() returns false, leaving
+> effective_affinity empty and desc->redirect.target_cpu at 0.  On kernels with
+> CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK, demux_redirect_remote() then fails
+> cpumask_test_cpu() on every interrupt and bounces all child IRQs to CPU 0 via
+> irq_work_queue_on().
 
-> +int udma_set_metadata_len(struct dma_async_tx_descriptor *desc,
-> +			  size_t payload_len)
-> +{
-> +	struct udma_desc *d =3D to_udma_desc(desc);
-> +	struct udma_chan *uc =3D to_udma_chan(desc->chan);
-> +	struct cppi5_host_desc_t *h_desc;
-> +	u32 psd_size =3D payload_len;
-> +	u32 flags =3D 0;
-> +
-> +	if (!uc->config.pkt_mode || !uc->config.metadata_size)
-> +		return -EOPNOTSUPP;
+For the time being, this is almost certainly OK.
 
-[Severity: Low]
-Should udma_attach_metadata(), udma_get_metadata_ptr(), and
-udma_set_metadata_len() keep returning -ENOTSUPP instead of -EOPNOTSUPP?
+Nevertheless, I'll do what is suggested, and if it's wrong someone
+can correct me on it in the next version of the series.
 
-The original functions in k3-udma.c returned -ENOTSUPP, and the commit
-message states no functional changes are intended.  The dmaengine core
-metadata wrappers (e.g. dmaengine_desc_attach_metadata()) also return
--ENOTSUPP, so changing these callbacks diverges from the subsystem.
+> If CPU 0 is taken offline via CPU hotplug, migrate_one_irq() skips these IRQs
+> because irq_set_affinity is NULL; the next interrupt masks the line in
+> tc9564_irq_pre_redirect(), triggers WARN_ON_ONCE(cpu_is_offline(cpu)) in
+> irq_work_queue_on(), and leaves the child IRQ permanently masked.
+> 
+>> +	/* Disable all interrupts */
+>> +	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Should tc9564_msigen_irq_chip_init() also clear any pre-existing latched MSI
+> mask via MSIGEN_MSI_MASK_CLR_OFFSET after disabling MSIGEN_MSI_OUT_EN_OFFSET?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
-am-v13-v14-0-016c68ce1fba@ti.com?part=3D5
+That's a good idea.  I'll add that.
+
+     /* Disable all interrupts */
+     irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
+     writel(MSI_MASK_VALUE, msigen->ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
+
+
+> Because probe uses devm_reset_control_get_shared_deasserted(), MSIGEN is not
+> guaranteed to start from a hardware reset across kexec, kdump, or unbind and
+> rebind while another consumer holds the shared reset deasserted.  During
+> removal, irq_domain_remove() also calls domain->exit (freeing the MSI) before
+> irq_chip_exit clears MSIGEN_MSI_OUT_EN_OFFSET, allowing a late MSI to latch
+> the hardware mask.
+> 
+> If the mask latch is already set at probe time, MSIGEN will never emit an MSI
+> to invoke tc9564_msigen_irq_handler(), stalling all child interrupts.
+> 
+> [ ... ]
+> 
+>> +static irqreturn_t tc9564_msigen_irq_handler(int irq, void *dev_id)
+>> +{
+>> +	struct tc9564_msigen *msigen = dev_id;
+>> +	void __iomem *ioaddr = msigen->ioaddr;
+>> +	struct irq_domain *irq_domain;
+>> +	unsigned long status;
+>> +	unsigned long hwirq;
+>> +
+>> +	irq_domain = msigen->irq_domain;
+>> +
+>> +	status = readl(ioaddr + MSIGEN_INT_STS_OFFSET);
+> 
+> [Severity: Low]
+> Should this readl() check for a PCIe error response using
+> PCI_POSSIBLE_ERROR()?
+
+That's an interesting point.   Although we're using an MMIO
+interface, it is going through PCI.
+
+This suggests that we should be providing versions of
+irq_chip_generic->reg_readl and ->reg_writel that does
+these checks.
+
+I'm not sure what we can do if such an error occurs, but
+we can at least report it.
+
+> If a PCIe link-down or surprise removal happens while an MSI is in flight,
+> readl() returns 0xffffffff.  Without checking a u32 readback with
+> PCI_POSSIBLE_ERROR() (rather than unsigned long status, which widens the
+> comparison on 64-bit), the handler spuriously dispatches all 25 child hwirqs
+> against an unreachable BAR and returns IRQ_HANDLED instead of IRQ_NONE.
+
+Despite what's said above, the hardware we are targeting is
+fixed.  Nothing will be removed within the TC9564 chip, and
+the TC9564 chip itself is soldered onto a board that connects
+to the AP.
+
+What's described above could happen, but I think it's unlikely.
+
+>> +	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
+>> +		generic_handle_demux_domain_irq(irq_domain, hwirq);
+>> +
+>> +	/*
+>> +	 * Signal EOI to MSIGEN.  If any interrupts are still asserted
+>> +	 * then this will cause the MSI to be regenerated.  This needs
+>> +	 * to be done even if no bits were set in the INT_STS register.
+>> +	 */
+>> +	writel(MSI_MASK_VALUE, ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
+>> +
+>> +	return status ? IRQ_HANDLED : IRQ_NONE;
+>> +}
+> 
+> [Severity: Low]
+> Can tc9564_msigen_irq_handler() return IRQ_HANDLED when no child interrupt
+> was actually dispatched?
+> 
+> status holds all 32 bits of MSIGEN_INT_STS_OFFSET while the loop only inspects
+> bits 0..MSIGEN_HWIRQ_COUNT-1 and discards the boolean return value of
+> generic_handle_demux_domain_irq().  If only an unmapped, reserved, or upper
+> status bit is set, returning IRQ_HANDLED bypasses note_interrupt() spurious
+> interrupt accounting so a stuck unhandled MSI line will not be disabled.
+> 
+> Tracking whether any generic_handle_demux_domain_irq() call returned true and
+> returning IRQ_HANDLED only then would fix this.
+
+I guess I did not expect any non-valid bits to be set in the status
+mask.  However the suggested fix is pretty simple and avoids the
+(unlikely) possibility.  So I'll check the value returned from
+generic_handle_demux_domain_irq(), and will return IRQ_HANDLED
+only if at least one of those calls returned true.
+
+>> +static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
+>> +{
+>> +	struct tc9564_msigen *msigen = irq_domain->host_data;
+>> +	struct pci_dev *pdev = msigen->pdev;
+>> +	char *name;
+>> +	int ret;
+>> +
+>> +	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, "msigen-%s", pci_name(pdev));
+> 
+> [Severity: Medium]
+> Does devm_kasprintf(&pdev->dev, ...) attach the name allocation to the
+> ancestor PCI device instead of the MSIGEN platform device?
+> 
+> msigen->pdev is bound to tc9564-pci and outlives the platform driver across
+> failed pci_alloc_irq_vectors()/request_irq() calls or platform driver unbind
+> and rebind, leaking the formatted string on &msigen->pdev->dev until the PCI
+> function itself is unbound.  Allocating on the platform device before
+> devm_irq_domain_instantiate() (so free_irq() runs before the buffer is freed)
+> avoids the leak.
+
+Yes, that makes more sense.  I will save a copy of the platform device
+(or its embedded device structure) in the tc9564_msigen structure, and
+will use that rather than the ancestor PCI device when allocating the
+interrupt name.
+
+In addition, I'll rename pci_dev symbols to be "pci_dev", to distinguish
+them more obviously from platform_device symbols, which will be "pdev".
+
+
+> [ ... ]
+> 
+>> +static struct pci_dev *tc9564_msigen_find_pci_dev(struct device *dev)
+>> +{
+>> +	struct device *ancestor;
+>> +
+>> +	for (ancestor = dev->parent; ancestor; ancestor = ancestor->parent) {
+>> +		if (dev_is_pci(ancestor)) {
+>> +			/* We currently only support physical functions */
+>> +			if (!dev_is_pf(ancestor))
+>> +				return ERR_PTR(-EINVAL);
+>> +
+>> +			return to_pci_dev(ancestor);
+>> +		}
+>> +	}
+> 
+> [Severity: High]
+> Does !dev_is_pf(ancestor) reject normal physical PCI functions when SR-IOV is
+> not enabled?
+> 
+> dev_is_pf() tests to_pci_dev(d)->is_physfn, which is only set by sriov_init()
+> when CONFIG_PCI_IOV is enabled and SR-IOV initialization succeeds.  When
+> CONFIG_PCI_IOV is disabled or the function does not expose SR-IOV, both
+> is_physfn and is_virtfn are 0, so tc9564_msigen_probe() fails with -EINVAL.
+> 
+> Checking to_pci_dev(ancestor)->is_virtfn rejects virtual functions without
+> breaking physical functions.
+
+OK, good suggestion.  I'll revise how this check is done.
+
+> 
+>> +static int tc9564_msigen_probe(struct platform_device *pdev)
+>> +{
+>> +	struct irq_domain_chip_generic_info dgc_info = {
+>> +		.name		= "tc9564-msigen",
+>> +		.handler	= handle_level_irq,
+>> +		.irqs_per_chip	= MSIGEN_HWIRQ_COUNT,
+>> +		.num_ct		= 1,
+>> +		.init		= tc9564_msigen_irq_chip_init,
+>> +		.exit		= tc9564_msigen_irq_chip_exit,
+>> +	};
+> 
+> [Severity: Medium]
+> Should dgc_info set .irq_flags_to_set = IRQ_LEVEL | IRQ_NOPROBE for these
+> level-triggered interrupts?
+> 
+> Because the DT binding specifies #interrupt-cells = <1>,
+> irq_domain_xlate_onetwocell() produces IRQ_TYPE_NONE, and this chip has no
+> irq_set_type callback.  Without IRQ_LEVEL in irq_flags_to_set,
+> irq_settings_is_level(desc) stays false, so check_irq_resend() software-resends
+> re-enabled interrupts as if they were edge-triggered and /proc/interrupts
+> misreports them as Edge.
+Setting IRQ_LEVEL makes these show up as Level rather than Edge
+interrupts in /proc/interrupts.
+
+I don't really see what the effect (other than annotation) of the
+IRQ_NOPROBE flag is, but it's used for chained IRQ handlers, and
+I suppose it can't be probed by autoprobing, so I'll set that
+flag too.
+
+					-Alex
