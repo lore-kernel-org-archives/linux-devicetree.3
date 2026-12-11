@@ -1,68 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953965;
-	b=rv7jyo9kTXgFpfMZO6cwvtWl8ev8wjVNWaLaJYP+9hoC8CGe4y1k552FZlZiokaNjqlD
-	 LBfjXZpgikgGzCVRdpCorCycy3UEvUJ3r0SVGJ24PP4z+eYHhVvLq1t8lvP2EGTS8PKs3
-	 LlLghU6fJcjZptPUWZMN0yi2OrhUrrORsY9Qk5bRepV8MNJrF16rAfCJ+U9qcJdVS7a1e
-	 Jik2g9j6lK5/mj3j/BoIZMxo4xYqlG23TOgab0mnWo/TpNaasqoguMqUNxQiUKwiJ25ZY
-	 mfZSFuyzFHtK34P8LGnMZ0J079DmhQxNmD5hsjB1hGP7DGj+kdmAV0vDILgzzm6/KoA==
+	t=1796954988;
+	b=hYlwKUgaVO0rw6uFUq0AM/FENM4aNqIpa6OqONEYtCEEUfGqpTkD7XmU8Rz+qjX3uL0s
+	 q0mlnsTbfPAG28JAjEsGACUGWQ1BBYPMSjcXT7k/t4U1JSkkeEwf9+ECBkpNhsHhCxIqL
+	 d7OPxjvX0drvNfJKuEIxMYIGi0OP4GbwWpzBHBMF6hfNEi7cpbVu5/lSnCnXYXehxMQSR
+	 LoJw6zz1syvNuQBvWHMiFUCGeq+HPTgoQgxmo+N9ouf+YWtv7YMFIJr4M9i2xk6EXFHDW
+	 LXb4ixY6C/yc+Z82spULV0druCj97MaeksutSixEdbEIqR475voMCPpnzH8K2b8kV/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953965;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=T/QaRFyJG87Y80CjB4mtYNy0GeN43kxC0PVlJgFZDUA=;
-	b=DtZJLE78cWUwlCSd7K5OjwDvj4nzdBY5uqXDvBdgLn0Oy9SccblUnkpvhvo8UavHNoJZ
-	 1a1f9iuQlm4RgZl2bPRhsM2Ud2MKt3JRFDgb1rFh+Jr4jVc1CRQTkgr31y+QjMmfNtHlR
-	 ikpRwCgRbcEwnNprPg9QtvDuzB3B8TkeAYRXUZOokkp536atH5ptPUSp6QjKMHIWXhQdl
-	 SjTI8yk/LcQifnkYgJqcN9GZKG5+sIgggF9eW40/E6/JprsOf+ji57NlNBTz2RilJ2Deg
-	 ebgj5xV85Qsk/ctNmrkuuVPL74Iyv7P4lc4ed0IMoDmWd0zr8bxcxBGzZ1UlrSEV8dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954988;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=Tx6UKIMdjZAaSZuv4dO5dTfd7KNEI5G7yiqI9jBrYAE=;
+	b=jzXuN+ONq92ML+qT07NH3EZNBqa82SCFA6GWbZhWN/fwUyLq36ABciFROE8XdUK8QujO
+	 p7hkKjzXbUGOHRxg6V43eIdLviZhrjKoTSRWbmVGwWjWRxUbtenFcBrLd8q8F3UcYusVy
+	 BLfxXbNSIi5KlZcW0I+M8v3NGyHpz5hvL6aAON5t+9SvCpkhvrCfimjmM/MTAZ6zZQR0z
+	 0t8gQQ0xLK8jlfcyHuhLcALC+eKfVCn7hIobT7QH9eExH/k5OJR6IYCz0al0ItPLHlh57
+	 KoVFx/6QBiL8VmM69ZppGFSbxv/+XYYp/iaNXSV0JJRifSOxluO6lqbeSfZfiPAkUWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/zfj939";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RXAc7ntG;
+	arc=none smtp.remote-ip=160.236.53.170
+Received: from mail-m16023653170.xmail.ntesmail.com (mail-m16023653170.xmail.ntesmail.com [160.236.53.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFA0606A31A;
-	Fri, 11 Dec 2026 01:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EDE606A31D;
+	Fri, 11 Dec 2026 02:09:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EDE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/zfj939
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4451F0092B;
-	Fri, 11 Dec 2026 01:52:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796953965;
-	bh=T/QaRFyJG87Y80CjB4mtYNy0GeN43kxC0PVlJgFZDUA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L/zfj9399PWpJlaMCE+dBFx6yHLp9CcWyAuUur99iGpcUF+0MiZ0cDZSYnOReVC6u
-	 wJjvnnT2lYCi/i5fB4RjOtF7zQceTo88zEdO6nhNBeD/bnadsUBNCeySnm82Dg1xUP
-	 bVs7POFPvI0V2Z5EIVBPBZesXIJ9XMPYkR0DG9U9pKBoSmHNK62WjQrIL6noZ2sRZT
-	 DYoaX+CUTOSJHfUN0ZKyos9m/M95q9LHcOqPdGBCnBtZ41iGaukobfq0jY++oW79M3
-	 hSarFp9lk1j0cNHIqbbnbEkA+zqsVIOy+gmWQkkKBABffp+06Q9Lc2Cp0J3tSwHeaW
-	 C8H4IHRQRaqYg==
-Date: Thu, 10 Dec 2026 19:52:43 -0600
-From: Rob Herring <robh@kernel.org>
-To: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
- hardware-binning trip properties
-Message-ID: <20261211015243.GA122198-robh@kernel.org>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RXAc7ntG
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7085d69c5;
+	Fri, 11 Dec 2026 10:09:34 +0800 (GMT+08:00)
+Message-ID: <7c980f0a-a50d-4b4c-bc51-352c02e234f5@rock-chips.com>
+Date: Fri, 11 Dec 2026 10:09:35 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,112 +48,282 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
+ controller
+To: Rob Herring <robh@kernel.org>
+Cc: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
+ <20261210100131.2726134-2-damon.ding@rock-chips.com>
+ <20261211013432.GA1904045-robh@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261211013432.GA1904045-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa262dce9d403a8kunmfe1468ea193152
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB1LVkoaGUoaSk9KGUhOQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=RXAc7ntGzywTf/hZPTIM5ePAzxRTD646r/HJGRaWz90X51swNQY/AyBsUeZz0yllU8ENOqOvB2cmTmstSmyQXh/gs9lwlCkAhAZdjToq3AjdHCHmYm/jAUtcWQXW4OSDFiuV4VMV4IBJjI5x8WZm02jtNJ6kwKXrJ1go+7f3EGo=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Tx6UKIMdjZAaSZuv4dO5dTfd7KNEI5G7yiqI9jBrYAE=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 09, 2026 at 02:57:30PM +0530, Gaurav Kohli wrote:
-> From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-> 
-> Differences in SoC packaging can be used to provide multiple SoC SKUs at
-> different thermal and performance characteristics. The underlying SoC
-> remains the same except for how much heat the packaging can dissipate,
-> thereby influencing the critical trip point at which an SoC SKU needs to
-> be throttled. This SKU-specific data is typically burned into fuses
-> during manufacturing and can be read back at runtime.
-> 
-> Add two optional trip-point properties to describe this:
-> 
->   - 'temperature-bin-millicelsius': per-bin trip temperatures, used
->     instead of 'temperature' when the trip depends on the hardware
->     revision encoded in fuses.
-> 
->   - 'thermal-hw-bin': one or more bitmask groups describing the hardware
->     revisions for which a trip point is valid, modeled on the
->     'opp-supported-hw' property of the OPP framework.
-> 
-> Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/thermal/thermal-zones.yaml | 62 +++++++++++++++++++++-
->  1 file changed, 61 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> index 72e419124f98..f98e40a19c56 100644
-> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> @@ -152,6 +152,60 @@ patternProperties:
->                  situation where the trip gets constantly triggered soon after
->                  cooling action is removed.
->  
-> +            temperature-bin-millicelsius:
-> +              minItems: 2
-> +              maxItems: 32
-> +              items:
-> +                minimum: -273000
-> +                maximum: 200000
-> +              description: |
-> +                An array of integers expressing trip temperatures in
-> +                millicelsius, one entry per hardware bin sub-group defined
-> +                in the thermal-hw-bin property.  Each value is the trip
-> +                temperature for the corresponding hardware bin.
-> +
-> +                Use this property instead of 'temperature' when the trip
-> +                temperature depends on the SoC hardware revision as encoded
-> +                in fuse values.  The platform driver reads the fuse and
-> +                registers the hardware-version bitfields with the thermal
-> +                zone; the framework then selects the matching entry.
-> +
-> +                Exactly one of 'temperature' or
-> +                'temperature-bin-millicelsius' must be present in each trip
-> +                node.
-> +
-> +            thermal-hw-bin:
-> +              $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +              minItems: 1
-> +              maxItems: 32
-> +              description: |
-> +                Optional bitmask(s) describing the hardware revisions for
-> +                which this trip point is valid.
-> +
-> +                Uses the same format and semantics as the opp-supported-hw
-> +                property in the OPP framework.  The platform thermal driver
-> +                provides N 32-bit values describing the hardware it is
-> +                running on, in a platform-specific format.
-> +                Each trip node may provide one or more groups of N 32-bit
-> +                mask values.
-> +
-> +                The total number of 32-bit cells must be a multiple of N.
-> +                Each contiguous group of N cells forms a sub-group.  A
-> +                sub-group matches if, for all i in [0 .. N-1], the bitwise
-> +                AND of the i-th mask and the i-th platform hardware value
-> +                is non-zero.  The trip point is enabled if any sub-group
-> +                matches.  If multiple sub-groups match, the first matching
-> +                sub-group selects the corresponding temperature-bin-millicelsius entry.
-> +
-> +                When used together with 'temperature-bin-millicelsius', the number of
-> +                sub-groups must equal the number of entries in
-> +                'temperature-bin-millicelsius'.
-> +
-> +                If absent, the trip point is valid for all hardware.
-> +              items:
-> +                minItems: 1
-> +                maxItems: 4
-> +
->              type:
->                $ref: /schemas/types.yaml#/definitions/string
->                enum:
-> @@ -179,8 +233,14 @@ patternProperties:
->                  The active trip type can be used to control other HW to
->                  help in cooling e.g. fans can be sped up or slowed down
->  
-> +          oneOf:
-> +            - required:
-> +                - temperature
-> +            - required:
-> +                - temperature-bin-millicelsius
+Hi Rob,
 
-Sashiko is right. You should allow for both and your .dts changes should 
-keep temperature so old kernels keep working.
+On 12/11/2026 9:34 AM, Rob Herring wrote:
+> On Thu, Dec 10, 2026 at 06:01:27PM +0800, Damon Ding wrote:
+>> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+>> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+>> several new features, and consequently differs in its bindings.
+>>
+>> The PWMv4 hardware is a multi-function block: PWM generation, capture
+>> and other functions share the same register range, clocks and
+>> interrupt. Model the shared resources in the controller node; only one
+>> function may be active per channel at a time, selected by the
+>> "rockchip,pwm-mode" property.
+>>
+>> The controller can use the "pwm", "osc" or "rc" clock as its working
+>> clock. And the interrupt is used to signal events of the individual
+>> functions, such as the end of a capture.
+>>
+>> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+>> takes over maintainership of the existing pwm-rockchip driver and its
+>> binding.
+>>
+>> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v6:
+>> - Model the PWMv4 block as a multi-function controller node with
+>>    function child nodes instead of a single PWM controller node.
+>> - Add child bindings for the PWM generation and capture functions.
+>> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>>    "ROCKCHIP PWM".
+>> - Describe the clocks as controller working clocks, and select the
+>>    source statically via "rockchip,clk-src".
+>> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+>>
+>> Changes in v7:
+>> - Drop the function child nodes and add "rockchip,pwm-mode" to select
+>>    the channel function out of the six hardware functions (default PWM
+>>    generation). "#pwm-cells" is tied to the PWM mode in the schema.
+>> - Drop the now unnecessary #address-cells and #size-cells properties.
+>>    (Sashiko)
+>> - Describe the hardware only and reference pinctrl-consumer.yaml, as
+>>    the channel node carries the pinctrl of the active function.
+>>    (Sashiko)
+>> - Move rockchip,clk-src after the standard properties. (Sashiko)
+>> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+>>    remaining files to it together with the patches introducing them.
+>>    (Sashiko)
+>> - Drop Nicolas from the maintainers of the new binding and the
+>>    MAINTAINERS entry; he is welcome to be added back if he wants to
+>>    continue maintaining Rockchip PWM.
+>> ---
+>>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
+>>   MAINTAINERS                                   |  10 ++
+>>   2 files changed, 157 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>>
+>> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> new file mode 100644
+>> index 000000000000..f972927eabfd
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+>> @@ -0,0 +1,147 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Rockchip PWMv4 controller
+>> +
+>> +maintainers:
+>> +  - Damon Ding <damon.ding@rock-chips.com>
+>> +
+>> +description: |
+>> +  The Rockchip PWMv4 controller is a multi-function hardware block found on
+>> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
+>> +  signals, capturing PWM signals and several other functions that share the
+>> +  same register range, clocks and interrupt.
+>> +
+>> +  The node describes the shared resources of a single channel. Only one
+>> +  function may be enabled per channel at a time. The function is selected
+>> +  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
+>> +
+>> +  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
+>> +  The interrupt is used to signal events of the individual functions, such
+>> +  as the end of a capture.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: rockchip,rk3576-pwm
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: Working clock of the controller, from a configurable PLL.
+>> +      - description: APB bus clock used for register accesses.
+>> +      - description: 24 MHz crystal oscillator clock, fixed alternative source.
+>> +      - description: 400 kHz RC oscillator clock, fixed alternative source.
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: pwm
+>> +      - const: pclk
+>> +      - const: osc
+>> +      - const: rc
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +    description: Used by the individual functions to signal events.
+>> +
+>> +  "#pwm-cells":
+>> +    const: 3
+>> +    description:
+>> +      Makes the channel a PWM provider for consumers to reference. It is
+>> +      required when the channel generates PWM output and must not be
+>> +      present for any other function.
+>> +
+>> +  rockchip,clk-src:
+>> +    description: |
+>> +      Select the clock source of the PWM controller. The "pwm" clock comes
+>> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
+>> +      RC oscillator.
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [pwm, osc, rc]
+>> +    default: pwm
+>> +
+>> +  rockchip,pwm-mode:
+>> +    description: |
+>> +      Select the function of the channel:
+>> +      - "pwm": PWM signal generation (default)
+>> +      - "capture": measure the durations of high/low levels of an input signal
+>> +      - "freq-meter": measure the frequency of an input signal
+>> +      - "ab-counter": count edges of A/B phase signals
+>> +      - "ir-tx": infrared transmit
+>> +      - "ir-rx": infrared receive
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
+>> +    default: pwm
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - interrupts
+>> +
+>> +allOf:
+>> +  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
+>> +  - if:
+>> +      allOf:
+>> +        - required: [rockchip,pwm-mode]
+>> +        - properties:
+>> +            rockchip,pwm-mode:
+>> +              enum: [capture, freq-meter, ab-counter, ir-tx, ir-rx]
+>> +    then:
+>> +      not:
+>> +        required: ["#pwm-cells"]
+> 
+> That's the default, so completely unnecessary. You just need:
+> 
+> if:
+>    properties:
+>      rockchip,pwm-mode:
+>        const: pwm
+> then:
+>    required: ["#pwm-cell"]
+> 
+> The if is true also when the property is not present which you want
+> here.
+> 
 
-Rob
+Thanks for the review. Will update as suggested in the next version.
+
+> 
+>> +    else:
+>> +      required:
+>> +        - "#pwm-cells"
+>> +
+>> +unevaluatedProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    soc {
+>> +        #address-cells = <2>;
+>> +        #size-cells = <2>;
+>> +
+>> +        pwm@2add0000 {
+>> +            compatible = "rockchip,rk3576-pwm";
+>> +            reg = <0x0 0x2add0000 0x0 0x1000>;
+>> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
+>> +                     <&cru CLK_RC_PWM1>;
+>> +            clock-names = "pwm", "pclk", "osc", "rc";
+>> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+>> +            #pwm-cells = <3>;
+>> +            pinctrl-names = "default";
+>> +            pinctrl-0 = <&pwm1m0_ch0>;
+>> +        };
+>> +    };
+>> +
+>> +  - |
+>> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    soc {
+>> +        #address-cells = <2>;
+>> +        #size-cells = <2>;
+>> +
+>> +        pwm@2add0000 {
+>> +            compatible = "rockchip,rk3576-pwm";
+>> +            reg = <0x0 0x2add0000 0x0 0x1000>;
+>> +            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_PWM1>,
+>> +                     <&cru CLK_RC_PWM1>;
+>> +            clock-names = "pwm", "pclk", "osc", "rc";
+>> +            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+>> +            rockchip,pwm-mode = "capture";
+>> +            pinctrl-names = "default";
+>> +            pinctrl-0 = <&pwm1m0_ch0>;
+>> +        };
+>> +    };
+> 
+> Just one example please.
+>
+
+I'll keep the first example, as the most common use case is standard
+PWM. Also reorder pinctrl-0 before pinctrl-names as Sashiko reported.
+
+Best regards,
+Damon
