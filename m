@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986520;
-	b=h40InBHR/iK87c6D2IYHN3ajbfKvFmCNMHj+td3iVGHw1F5ZbozOGaBouLXYizbrXmjl
-	 wIadKdFKSgokC0r5JnI4hNdCRBf9j2PQbGj5a3Hwy956z7k5bp6hKTVyPRkAACYUHwrsY
-	 gqc2oBIAUgNSU2hMUtMtoeH2ig0Db3PdFzRH0tVSHGMrORtoyz5Sw4VzOAqanhJVlfHmQ
-	 /wjifVeZCrGj2uj+GwfpcAldI3q0ARYdhfPlW5bqLBTvgNF69DHBOAnizyxV1Ieoc29mr
-	 y2+BXW1+Edh2LSxPKZnRxuQp50SN3byOkh5vAxqi36ldEpJ5DKXHOXa2n2/QkpTyozg==
+	t=1796986528;
+	b=YNwmLmoCG/CG0QTRG8tD8/uBJpqBGXZwMhMwEJqusz7N3KHqNVTaJj+V3kCXsQzueWeG
+	 8jmaUkw4789VcSqB1l/kybyN1OM9CiEGfVd85lE1Je/sLhJsv55A8uLS6+GjfpAz+yP2X
+	 BOaQvPDmWp+FR0naNw229WITlP6UHpOYWOom9leTGmGUs5l87vQBUmeQffWKoepnyC2Px
+	 rpRy6bK1XHr7Q/JOjOEBPzmHVFYWnPF2x8Q0Q5apfBWhx1w8scCet1n6H54vOX8RAHUk0
+	 ZlX5BEFyZnMIh5V42hz8HKc2ep7MnwpOJ6O/V0NziOpVOqJGtETtVsRc7bzEiCBj9xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986528;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Qj/cjcUL1E9tezZDkgHU8jQQjWKq+XM3RQzXeh4e2gY=;
-	b=0BmH/aE6oK7EX7gP9uVOX5G3zWG4PdZQ1Cf5m8CrKpp1tqi+6moRq6YUuF7i+46HQi09
-	 9Js+fHYHwiW99LWTnzQwKuYMw+PypDadnrNzDrFvIhNNyJafKjzyGbdvOOjdWzOJRhp4O
-	 FrdmKVr1vrqdPhCe7lJWalHdCUOYyoQkmBrzzrZ2bQBFf+23k/KsjvlkRPhubXlNJT8vU
-	 lR4+J6Ddbxvez8L3/JhHNnxjnkgxm4OizE14E+r0dRTr2dqQS9iev8UIQqKEnhU7cHIAk
-	 xXozuT9b/zt+agnIsVNDCt4aqDWAGYecUGrWOeEZo7fNWFGptKkBXTq//W8FQxw3Oow==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
+	b=iHhkEcQVcVhpVMa0WkVONSXPpFVBQWJw5Q7sYII1IoAfKX3zTAZqOR6h07FKYMJsjMoo
+	 9RuvgPtmAClP+2Y9s9ZtH72mmkg3ncdPzOAlxwKX0LXI8R2tlALWQLf+IG1n7LEByUolB
+	 0zQI4pxYyzuCwiG8hKl0i0LFZmHYiswM6qMzm1e0lzyBfYGjft1oK2UMt8lQSRU0qE7lw
+	 uoWTStE+k9n2lEPgW8r/WEgK8480LtcnDDGu8ppShknYNfbvHwCm/kkBymYRnA8Nwd84s
+	 YScggieMoTW4arzD9omD5627KK5jcKHsgGFZe1ar4oDvG3r/z34Bw7Sqmg0G+VbmJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fcsDlypZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BtCFZ1By;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GpTMVB20;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asrQIR6F;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694C4606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694C4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ECA606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2ECA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fcsDlypZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BtCFZ1By
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8qCZZ3115222
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:18 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GpTMVB20;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asrQIR6F
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pVX83513026
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Qj/cjcUL1E9tezZDkgHU8jQQjWKq+XM3RQzXeh4e2gY=; b=fcsDlypZWWaC8+pk
-	PGr++b0MB4RPwKS2Mefe4QvgUWkT9MkJBXWVwZkpQZqfhoF70nIZBx29jE8M6Pna
-	GvIm3VPZOX3DjiXuqRMlEV1ikKIeJR/XvSMAU/AZlWcqgEko1GjrnH61IJ+EvT7T
-	yUC9iNdVmefIO81h3RNlQAkswg+vAIy4m09D13LDYUxFxW6G89uL/UdEqABnrwuR
-	16rNjLD/hGs9GfhV++UkjMrpEIkRtDKCMHyhQXj2L+K8tlkSwT1fChiCvNRv9KNl
-	ruw0G0ZZeLv2w86PSryS4auoYGxvj1rbe40VyDB/tYNu/XxCblUNRmBoCIdTxFz3
-	/rfiQg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3htjpmh-1
+	YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=; b=GpTMVB207i4PmMvF
+	ZRaDc4Pll6KJ2Jo0MpTag5lxjqxyH6NpzzkqPXtp4pnFBmy7bBnfQNALDS0SeVsH
+	S040mStVWSRmEfHTvgMkNFf642f0BxJDnF6+SQdDgnAuqvv4icYu/5sQXYCuL+5j
+	Ant6EKw3rulXJNcK3eYDmWsH6Fh5BXe46cA2kzTqD12HC5Yi0V4oL/mynaE0TocP
+	A1fI1KL4/BYSluJMnqv/aFtO6U/LwypY2Y5SANe7ycHcTC4WMvbekK6tQhFxYtef
+	OdL0CYPJSHnr4A8jXbJ3jOnXNkXHaU1NkpV5B/71MEdSXW67v7N4mtGdk6GVV2Vz
+	EQ4KTA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hday2j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:18 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so803976a91.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:55:18 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:55:26 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so1194386a91.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:55:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986517; x=1797591317; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796986526; x=1797591326; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qj/cjcUL1E9tezZDkgHU8jQQjWKq+XM3RQzXeh4e2gY=;
-        b=BtCFZ1ByQIIyxN0M/u61v1+6bEVVoYcgEsndnq++MAKVVnu7YbPoJuwGozmiWSTE3B
-         kA/1gsY16cLRoY5qlgI1v035oxN6z7K0eDDw7UQ+/djvsUWpA9n/AlBJIDgZoxOLNAcX
-         C1EB/h0EV01VbxOGsLmzmPsIXjW7Ib5qtmwbAVzf6+HU/aiVoJlypQ+uTnHg61VNSigy
-         M1w6z94eA7Ved5WK8Bfn9VmjSPow5yRcFMazjlGXornjlU8+OzWBOtYNBiXlcohtPdq4
-         3ATmRutCeiLcxdbVvTaiqsWwMvKouNACm7xLwYWK43F6QyYkJKkjVoUi/y+1hE5cDjzU
-         wLwg==
+        bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
+        b=asrQIR6FPbOqj77D1i2l//1i3NIR0GITOibZ6/fsU+nAN+9yZ1z4CrDG2Bn4gRJ7G7
+         K9hrZS3kOoZ1/1q39SounYAJSxdWQw49iUfkHnF4T9vw0ZaQmSncLbVdbL/NI28eW3ZV
+         4O8kItKtTVAbc9tZ2iFTwiEBGMuMjVhkSJfMbh++Sm5hYKGG6jKFjX8u6mzP1ACNqqDe
+         XFDw4pD3GvYbAfwH2ncNjIfY5aasaILw7Y2isiJtpL8Z8ydWM43VKFaLPVgSWIznn7Ox
+         jhcr1yl0ksubO3Pv9Z6774+aha2B/2Q7WW8ceDk2oA9ckwIk9dXlF9Pg0nqmu+krizWj
+         cWzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986517; x=1797591317;
+        d=1e100.net; s=20260707; t=1796986526; x=1797591326;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Qj/cjcUL1E9tezZDkgHU8jQQjWKq+XM3RQzXeh4e2gY=;
-        b=weWBcNUbPiauCv2nV3Jau3uUYotjLKPQYOzDWNYar7tf4tn+JzzdkHdJBtxr5AFuSS
-         o7GrKvoS8ZJWeSAhKCyYBlhtwr8qiST5oUuulQ4q3EY2uDr/BGDJ4qhMXdpUrGdKlWbT
-         X/PJenWQ9VA0wwsUOPMKB4xftgT0JLSlIXaXTI69RRvm8VawaKcclwvCjtEzfuo1cS/l
-         e2XEfLaHHmgVgg8hYYK8pW5zE4ZmPEhb6U8ICWYE6Mo+wjzYv+DJbXY6WmmBj21P/q0Y
-         x93obsRNZAmQv0lZgMRy5h4pxhof8A7aVHu1LDFBgyWSMb9Y+dZQkgEYt+ph4pQEMzit
-         et6g==
-X-Forwarded-Encrypted: i=1; AL+hErFkWmFdnqyyE0vSYMmFHed+8fJNDyWwNaTc4rjdIppd1TeBMNxzEXnRt1M7CmsKN2qN2D8maRb8LIpt@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDwJaVuXPbf6Gg6cCH4q9dslnmodI/MMSijkevCGvc663+SpMR
-	ECTc982LfgFZeurAf9oMIJrGlEKagbO7uCzWultt1kzz2sH/fvoboIp1Y/NM3nvbj3MyZ1gFqh5
-	+c8HTIIzFx69dRYnAp0Q+z5eh7RnWTKC0rthcDvwtJH1ziPOsqZjcJLU4dU/L4UpB
-X-Gm-Gg: AZFdTZcLAxjBwFlvssJxLAdYMeqjlmgRLbVnxaUJWZPbYuY484DxNHGiTGHUynkT8QQ
-	IBb8qPQmuOEuZ7GguHsCsJE7L7Iv5IyLO0xCr+8NdH/ANXjF7DNdJhh2h70x2G4evWwoj/N7yjD
-	IKmIBz6n0ss+I3MdcEnPtazKhd6hYGaZgH9xkLaWr8fJ8uGs4CMjNw3mEmjy7XHfJs8etDoKyLE
-	DHqNrSNSaqLQcP0bvvQq1SNys0a9N7TN5zhtYJkg2rJnv8ulscU0NRS1kO7E25GPyVNYnrCZ8U1
-	RyuTeXTR6Ed69JlrXRxQ+OLoHWJT+K5w9aJ2HvfrhcXtY5IlSWne23Q1CzVoAG6WZ9YDUckDzZj
-	/ohzfl8j858GTqETWzoNCxG45Un18JDyIumh5OXR0Dm/RWnkMl+jDiV79FWmXoP3m7pLFL5um6o
-	k=
-X-Received: by 2002:a17:90b:2e48:b0:3b5:7d1d:883d with SMTP id 98e67ed59e1d1-3b8ba877f61mr1856789a91.39.1796986517140;
-        Fri, 11 Dec 2026 02:55:17 -0800 (PST)
-X-Received: by 2002:a17:90b:2e48:b0:3b5:7d1d:883d with SMTP id 98e67ed59e1d1-3b8ba877f61mr1856757a91.39.1796986516639;
-        Fri, 11 Dec 2026 02:55:16 -0800 (PST)
+        bh=YsoKsdQwAVhOUli/guxVoqTZNMTbze3GDzaOInu7S6U=;
+        b=Xf8yQ8RWCC7/eAcP5USNJ+VoOD5j8Fx2eTf/TKZ22TAtA/3Y+MFT4wEbyq+l4+VjeK
+         ENgCPNs1q7IQfCDoMKUkdezSpJ8XprTirm8xhypO/6ALXm390A9ccIk95W6CimZ4q1Vj
+         +F+sL5agKIeCRhKd3Wlx1w1EtllAA3VzNY24RxO0MYbm12z7bkIxzS1KA+FYoWoy7fRN
+         /Es9kE6GPH+wgoL0j8h90mqjbN7X5YIbkEZT0PEwtRWx6xAl15rmW04jGkva4QBgit9p
+         4WyulFRN3aVj1VovjCxpBj/rfYSgLcN5Q8T4idmd6tnOZwWBo+kExkf2Pja0+bAOXCmh
+         FrKw==
+X-Forwarded-Encrypted: i=1; AL+hErEVQd+b8g9y/TbqJfBkyxMKNixyb19KDOVfMPfbP4Bizng3K7kPZvau7Mj1tZYGLbO8W/CexWGmWmwt@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb1ARO16s4wZMeCTzP/TVCMMZGXDBB9D2M2KHkQl6S735GYtEe
+	Ez6q/8JEOpJcZuoy4Vc4KZRGWatOsnhG3DlN/SqvZH1iacGTuxR1UQDEeg2sd6JU8zWGS8yVpcn
+	SjfZur6sRU1fdxTTNho5ueZz8hh9CgByXvIdXrbdeysJeXPyDyAMn5WIVM/UFDn54
+X-Gm-Gg: AZFdTZcH74K/btrxKkr0mvtKm3ysDkq94ujI5k50Gi2y8t2EZRN0hHKw7hrthOSz/QM
+	yzFeBQnAzFUg2nwjljE2lmcTv/yXmGukHF2etYrfSsBA4V0umA1wZcVuEHJguLpv9DtZKObt/I7
+	D+NOrkz6Iudy3YFbDJv3R2TzIDl0hFdnb+HB1EFkfGSzQZBP/1afbs++8wlYhgmOtTny2/eG0+Q
+	e6ljt+6H2nEQiQh0SluoWgzy7Trq6SS+XQN7VxU2qZcdpb/m7NbUYM4sUF3BMSz0o35dWVe/9zg
+	8w45dKSsTbbjuDE5hnS+Ma7rnO3P3qLkrY2pCQgI1XAKbAYdTceq//mLcvIkZnRfDmQbntag0Yq
+	vhg/trcN7VerN+oDf8ON2sXF6pw0vwTq1ligyixI+5R3vq9QW57rh4krPPEeRNN6U9NpJk5PRbd
+	8=
+X-Received: by 2002:a17:90b:2dc5:b0:3b5:e070:1c7a with SMTP id 98e67ed59e1d1-3b8ba8282damr1979552a91.46.1796986525682;
+        Fri, 11 Dec 2026 02:55:25 -0800 (PST)
+X-Received: by 2002:a17:90b:2dc5:b0:3b5:e070:1c7a with SMTP id 98e67ed59e1d1-3b8ba8282damr1979526a91.46.1796986525155;
+        Fri, 11 Dec 2026 02:55:25 -0800 (PST)
 Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.55.08
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.55.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:55:16 -0800 (PST)
+        Fri, 11 Dec 2026 02:55:24 -0800 (PST)
 From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:23:53 +0530
-Subject: [PATCH v5 09/10] phy: qcom: edp: Generalize power-on path for
- per-SoC overrides
+Date: Fri, 11 Dec 2026 16:23:54 +0530
+Subject: [PATCH v5 10/10] phy: qcom: edp: Add Nord DP PHY support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nord-drv-dt-v5-9-e33a86730caa@oss.qualcomm.com>
+Message-Id: <20261211-nord-drv-dt-v5-10-e33a86730caa@oss.qualcomm.com>
 References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
 In-Reply-To: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -146,299 +145,415 @@ Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
         dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
         Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=10239;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=12384;
  i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=GU5u68cdNvWOP47uyd60o/ClCETBjW/1FUu3C0bS7Is=;
- b=LOgg3q/l2FgNGOb8OiYmY69azjdkoEghTae1bNR+k6WEzFw6WtjZW8rRLSkARbpUpEqJDX5ZL
- a95suJAaloFADnHvbhseTrZHm337kySBgb1Z2ULxlClnrVgX8a3tPei
+ bh=fxGO+v87ssTaP67E09+i/YGJflo5SGNpVG3ud0Nj/PA=;
+ b=lk4rgJvy/g4vHOrXbi3HRDTx/nYj7tOnDymym8ZG+lHD2Zrcxvy2FEm0aKjZF25E/9OBO5R1H
+ 2lKeqE+17ezDooZLkCYnC1/M6hZH4+kotRRz37zHI+TCY9zJhNw2hnI
 X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
  pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX+T/68XqfE8uj
- DmuSBSwg/6VtGvWC8Y/fP0FvsWhfFgloh9ztawxu4Qeluh4H3XSCdoofVd3VGevMma1BirwY/PB
- Vc9TlmEz9n6SKgIPwraQh9g23b81B3ZwQhNCh8qf4My666gnhw8fO7cWdIx/4k1IhFeyPpw68Fe
- J+cqK960JSKlrf/6fy1LwCC0pjdSQja22E9tkBD1m0dIHLS++GrSVFjCgCg7+zhKqNFPGNLNw40
- +AhBuXgiHu/TuTxvgktOb58c9P/dcjegGJmyHx1DjksPg86oMuBfuCPNJEzyzifXq9mGL4iAVIc
- YIf556t4h1/Ru9MUchy9WMERaBuj5GohinDt7kxwbzPCF+kIGFdyWs7RO1HeGC34ro3PAXN4KbG
- VhhN7nKrTA8GiEC/pMq1FPGxgrqjJfVkw/4luvDsOnbPghzmEVWWHdUAlKTseenNS+6IOTJ/XTA
- K1+p9IGsZvDL2j1z/Rw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX51P7jGbKMISE
- uatRVi9uaKA3X3xMGMmp5pilHU5JDcwf6M02GvXUwwHomQw4pzvR6fOdMNvV9YdikrTvL2MPTRR
- Dj4QaNB/f5fB4kRUCNxj9aBOZlrdv98=
-X-Proofpoint-ORIG-GUID: fKoy8iEh0fIgMJWw57MmgsP8t4ssfYxC
-X-Proofpoint-GUID: fKoy8iEh0fIgMJWw57MmgsP8t4ssfYxC
-X-Authority-Analysis: v=2.4 cv=F+HC5ahN c=1 sm=1 tr=0 ts=6b1bd696 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: XSwmukDUS4R36oyUj_ogdJoqaOYl28zp
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bd69e cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=yuG_Evc7ch6Rmj_idRwA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=tLQfL87xQJ0Zpv4pFQUA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: XSwmukDUS4R36oyUj_ogdJoqaOYl28zp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX67WCyrr/dmVL
+ E5iHLKvIfZ1AUT7x3DugbBMxtAZ1K4Nn7YjTduVfd854YAFNK4jDIWgkEokFrHf+MBlLCSVdPkE
+ SFFyF0x3PZMER+addFntlMKG9vLr85n0eysAz2tWiFwS35Rau5oBDos/SgIGRAsskpDgoJGO7rt
+ 8lJrK/8fvWNeiNN6gK1vUfeOqjpoiiDKnk7Lw1m66yBThnKth9ldBQ8cAFgMNNtLFN6aa8vjCVh
+ C6AAQlLrZA4lC9ta69pTN6UunYIhozjssGSgri1t73oTHsSaTw6Fc9UGVSXbVXXh/fMo4SENkkL
+ 0sA676YDVaHvNvu28Q1t0eAtbUcV3jUcWNwu8GnnS9GeyIE2lD56pivib7U/aE6NQVY4GtoS7r+
+ CKGdZ8hERP4WpQbX53ZbA2+b8fvCOTYxuzD0ZAkATQthG6VG72wHMaGat7OzLHke/kgceZzUDOv
+ qCOy31nANQd5B1Pai2w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXzV9bUG763vo5
+ 5vMO5NlIPLIp4XgKKhHvPky7T3nG5Pa3Nw0HnGYju+oVkpBRqkze3ZvOUZpV+3ZJU1Brf0UouqU
+ kUF5duodllWJTnXYTXOhaPm28cEV6xQ=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
 
 From: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 
-Add tx_res_config() and set_voltages() callbacks to phy_ver_ops so SoCs
-with different register layouts can override TX resistor calibration and
-TX drive-level writes independently.
+Add DP PHY support for the Qualcomm Nord SoC. Nord's QSERDES COM block
+shares the same register layout as the v6 QSERDES COM, so reuse the
+existing QSERDES_V6_COM_* definitions from phy-qcom-qmp-qserdes-com-v6.h
+instead of introducing a Nord-specific header.
 
-Move the TX_BAND and RES_CODE/TX_EMP writes out of the common power-on
-path into qcom_edp_tx_res_config_default(), which is assigned to all
-existing SoC operations tables. Likewise, dispatch set_voltages()
-through the operations pointer before falling back to the default
-TXn_TX_DRV_LVL writes.
+Add SSC and PLL programming using v6 COM register macros, relocated COM
+status polling (DP_PHY_STATUS_NORD, QSERDES_V6_COM_C_READY_STATUS),
+voltage-swing and pre-emphasis tables, TX resistor and TX band
+configuration, AUX/VCO tables, and the qcom,nord-dp-phy compatible.
 
-Add phy_status_reg, tx2_tx3_lane_ctl and bias1_en_2lane fields to
-qcom_edp_phy_cfg so the power-on path takes register offsets and the
-two-lane bias value from the per-SoC configuration instead of using
-hardcoded constants. Populate the fields for all existing SoCs with the
-current values to preserve their behavior.
+Make com_ldo_config optional in the ver_ops dispatch so Nord (which does
+not need LDO programming) can leave it NULL without breaking the common
+power-on and set-voltages paths.
 
-[BK: added per-SoC voltage and DCC hooks, with calibration performed
-after PHY readiness and before clock setup]
+[BK: integrated Nord-specific DCC handling and link-rate-specific
+AUX_CFG2/TX band values]
 
 Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 ---
- drivers/phy/qualcomm/phy-qcom-edp.c | 70 +++++++++++++++++++++++++++++--------
- 1 file changed, 55 insertions(+), 15 deletions(-)
+ drivers/phy/qualcomm/phy-qcom-edp.c | 316 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 310 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index a3c893f72908..d13743e2618e 100644
+index d13743e2618e..b9549644fa3d 100644
 --- a/drivers/phy/qualcomm/phy-qcom-edp.c
 +++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -82,6 +82,9 @@ struct phy_ver_ops {
- 	int (*com_configure_pll)(const struct qcom_edp *edp);
- 	int (*com_configure_ssc)(const struct qcom_edp *edp);
- 	int (*com_ldo_config)(const struct qcom_edp *edp);
-+	int (*tx_res_config)(const struct qcom_edp *edp);
-+	int (*set_voltages)(struct qcom_edp *edp, u8 swing, u8 emph);
-+	int (*dcc_calibrate)(const struct qcom_edp *edp);
+@@ -385,9 +385,11 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
+ 	if (swing == 0xff || emph == 0xff)
+ 		return -EINVAL;
+ 
+-	ret = edp->cfg->ver_ops->com_ldo_config(edp);
+-	if (ret)
+-		return ret;
++	if (edp->cfg->ver_ops->com_ldo_config) {
++		ret = edp->cfg->ver_ops->com_ldo_config(edp);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (edp->cfg->ver_ops->set_voltages)
+ 		return edp->cfg->ver_ops->set_voltages(edp, swing, emph);
+@@ -1131,6 +1133,305 @@ static struct qcom_edp_phy_cfg glymur_phy_cfg = {
+ 	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
  };
  
- struct qcom_edp_phy_cfg {
-@@ -91,6 +94,9 @@ struct qcom_edp_phy_cfg {
- 	const struct qcom_edp_swing_pre_emph_cfg *dp_swing_pre_emph_cfg;
- 	const struct qcom_edp_swing_pre_emph_cfg *edp_swing_pre_emph_cfg;
- 	const struct phy_ver_ops *ver_ops;
-+	u32 phy_status_reg;
-+	u8 bias1_en_2lane;
-+	u32 tx2_tx3_lane_ctl;
- };
- 
- struct qcom_edp {
-@@ -383,6 +389,9 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
- 	if (ret)
- 		return ret;
- 
-+	if (edp->cfg->ver_ops->set_voltages)
-+		return edp->cfg->ver_ops->set_voltages(edp, swing, emph);
++static const u8 nord_dp_pre_emp_hbr_rbr[4][4] = {
++	{ 0x00, 0x0e, 0x15, 0x1a },
++	{ 0x00, 0x0e, 0x15, 0xff },
++	{ 0x00, 0x0e, 0xff, 0xff },
++	{ 0x02, 0xff, 0xff, 0xff },
++};
 +
- 	writel(swing, edp->tx0 + TXn_TX_DRV_LVL);
- 	writel(emph, edp->tx0 + TXn_TX_EMP_POST1_LVL);
- 
-@@ -645,6 +654,22 @@ static int qcom_edp_ldo_config_v4(const struct qcom_edp *edp)
- 	return 0;
- }
- 
-+static int qcom_edp_tx_res_config_default(const struct qcom_edp *edp)
++static const struct qcom_edp_swing_pre_emph_cfg nord_dp_swing_pre_emph_cfg = {
++	.swing_hbr_rbr		= &dp_swing_hbr_rbr,
++	.swing_hbr3_hbr2	= &dp_swing_hbr2_hbr3,
++	.pre_emphasis_hbr_rbr	= &nord_dp_pre_emp_hbr_rbr,
++	.pre_emphasis_hbr3_hbr2	= &dp_pre_emp_hbr2_hbr3,
++};
++
++/* Nord DP PHY register offsets */
++#define DP_PHY_TX2_TX3_LANE_CTL_NORD		0x00c0
++#define DP_PHY_STATUS_NORD			0x0110
++#define DP_PHY_TX_LN0_DRV_LVL_NORD		0x00e4
++#define DP_PHY_TX_LN1_DRV_LVL_NORD		0x00e8
++#define TXn_TX_BAND_NORD			0x0024
++#define TXn_DCC0_CTRL_NORD			0x00c8
++#define TXn_DCC1_CTRL_NORD			0x00d0
++#define TXn_DCC_DONE_NORD			0x00e0
++
++static int qcom_edp_com_configure_ssc_nord(const struct qcom_edp *edp)
 +{
-+	writel(0x04, edp->tx0 + TXn_TX_BAND);
-+	writel(0x04, edp->tx1 + TXn_TX_BAND);
-+	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
-+	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
-+	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
-+	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
-+	writel(0x10, edp->tx0 + TXn_TX_EMP_POST1_LVL);
-+	writel(0x10, edp->tx1 + TXn_TX_EMP_POST1_LVL);
-+	writel(0x1f, edp->tx0 + TXn_TX_DRV_LVL);
-+	writel(0x1f, edp->tx1 + TXn_TX_DRV_LVL);
++	const struct phy_configure_opts_dp *dp_opts = &edp->dp_opts;
++	u32 step1;
++	u32 step2;
++
++	switch (dp_opts->link_rate) {
++	case 1620:
++		step1 = 0x83;
++		step2 = 0x02;
++		break;
++
++	case 2700:
++	case 5400:
++		step1 = 0x18;
++		step2 = 0x02;
++		break;
++
++	case 8100:
++		step1 = 0x5b;
++		step2 = 0x02;
++		break;
++
++	default:
++		return -EINVAL;
++	}
++
++	writel(0x01, edp->pll + QSERDES_V6_COM_SSC_EN_CENTER);
++	writel(0x00, edp->pll + QSERDES_V6_COM_SSC_ADJ_PER1);
++	writel(0x6b, edp->pll + QSERDES_V6_COM_SSC_PER1);
++	writel(0x02, edp->pll + QSERDES_V6_COM_SSC_PER2);
++	writel(step1, edp->pll + QSERDES_V6_COM_SSC_STEP_SIZE1_MODE0);
++	writel(step2, edp->pll + QSERDES_V6_COM_SSC_STEP_SIZE2_MODE0);
 +
 +	return 0;
 +}
 +
- static const struct phy_ver_ops qcom_edp_phy_ops_v3 = {
- 	.com_power_on		= qcom_edp_phy_power_on_v4,
- 	.com_resetsm_cntrl	= qcom_edp_phy_com_resetsm_cntrl_v4,
-@@ -653,6 +678,7 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v3 = {
- 	.com_configure_pll	= qcom_edp_com_configure_pll_v4,
- 	.com_configure_ssc	= qcom_edp_com_configure_ssc_v4,
- 	.com_ldo_config		= qcom_edp_ldo_config_v3,
-+	.tx_res_config		= qcom_edp_tx_res_config_default,
- };
- 
- static const struct phy_ver_ops qcom_edp_phy_ops_v4 = {
-@@ -663,6 +689,7 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v4 = {
- 	.com_configure_pll	= qcom_edp_com_configure_pll_v4,
- 	.com_configure_ssc	= qcom_edp_com_configure_ssc_v4,
- 	.com_ldo_config		= qcom_edp_ldo_config_v4,
-+	.tx_res_config		= qcom_edp_tx_res_config_default,
- };
- 
- static const struct qcom_edp_phy_cfg sa8775p_dp_phy_cfg = {
-@@ -672,6 +699,8 @@ static const struct qcom_edp_phy_cfg sa8775p_dp_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg,
- 	.ver_ops = &qcom_edp_phy_ops_v4,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static const struct qcom_edp_phy_cfg sc7280_dp_phy_cfg = {
-@@ -680,6 +709,8 @@ static const struct qcom_edp_phy_cfg sc7280_dp_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg_v3,
- 	.ver_ops = &qcom_edp_phy_ops_v3,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static const struct qcom_edp_phy_cfg sc8180x_dp_phy_cfg = {
-@@ -688,6 +719,8 @@ static const struct qcom_edp_phy_cfg sc8180x_dp_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg_v2,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg_v2,
- 	.ver_ops = &qcom_edp_phy_ops_v3,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static const struct qcom_edp_phy_cfg sc8280xp_dp_phy_cfg = {
-@@ -696,6 +729,8 @@ static const struct qcom_edp_phy_cfg sc8280xp_dp_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg,
- 	.ver_ops = &qcom_edp_phy_ops_v4,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static const struct qcom_edp_phy_cfg sc8280xp_edp_phy_cfg = {
-@@ -705,6 +740,8 @@ static const struct qcom_edp_phy_cfg sc8280xp_edp_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg,
- 	.ver_ops = &qcom_edp_phy_ops_v4,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static int qcom_edp_phy_power_on_v6(const struct qcom_edp *edp)
-@@ -898,6 +935,7 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v6 = {
- 	.com_configure_pll	= qcom_edp_com_configure_pll_v6,
- 	.com_configure_ssc	= qcom_edp_com_configure_ssc_v6,
- 	.com_ldo_config		= qcom_edp_ldo_config_v6,
-+	.tx_res_config		= qcom_edp_tx_res_config_default,
- };
- 
- static struct qcom_edp_phy_cfg x1e80100_phy_cfg = {
-@@ -906,6 +944,8 @@ static struct qcom_edp_phy_cfg x1e80100_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg,
- 	.ver_ops = &qcom_edp_phy_ops_v6,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
- static int qcom_edp_com_configure_ssc_v8(const struct qcom_edp *edp)
-@@ -1031,7 +1071,6 @@ static int qcom_edp_com_configure_pll_v8(const struct qcom_edp *edp)
- 	return 0;
- }
- 
--
- static int qcom_edp_phy_com_resetsm_cntrl_v8(const struct qcom_edp *edp)
- {
- 	u32 val;
-@@ -1079,6 +1118,7 @@ static const struct phy_ver_ops qcom_edp_phy_ops_v8 = {
- 	.com_configure_pll	= qcom_edp_com_configure_pll_v8,
- 	.com_configure_ssc	= qcom_edp_com_configure_ssc_v8,
- 	.com_ldo_config		= qcom_edp_ldo_config_v6,
-+	.tx_res_config		= qcom_edp_tx_res_config_default,
- };
- 
- static struct qcom_edp_phy_cfg glymur_phy_cfg = {
-@@ -1087,6 +1127,8 @@ static struct qcom_edp_phy_cfg glymur_phy_cfg = {
- 	.dp_swing_pre_emph_cfg = &dp_phy_swing_pre_emph_cfg_v8,
- 	.edp_swing_pre_emph_cfg = &edp_phy_swing_pre_emph_cfg,
- 	.ver_ops = &qcom_edp_phy_ops_v8,
-+	.phy_status_reg = DP_PHY_STATUS,
-+	.tx2_tx3_lane_ctl = DP_PHY_TX2_TX3_LANE_CTL,
- };
- 
++static int qcom_edp_com_configure_pll_nord(const struct qcom_edp *edp)
++{
++	const struct phy_configure_opts_dp *dp_opts = &edp->dp_opts;
++	u32 div_frac_start2_mode0;
++	u32 div_frac_start3_mode0;
++	u32 dec_start_mode0;
++	u32 lock_cmp1_mode0;
++	u32 lock_cmp2_mode0;
++	u32 lock_cmp_en;
++	u32 hsclk_sel;
++	u32 code1_mode0;
++	u32 code2_mode0;
++	u32 core_clk_div_mode0 = 0x14;
++
++	switch (dp_opts->link_rate) {
++	case 1620:
++		hsclk_sel = 0x0c;
++		dec_start_mode0 = 0x54;
++		div_frac_start2_mode0 = 0x00;
++		div_frac_start3_mode0 = 0x06;
++		lock_cmp1_mode0 = 0x37;
++		lock_cmp2_mode0 = 0x04;
++		lock_cmp_en = 0x04;
++		code1_mode0 = 0x8d;
++		code2_mode0 = 0x27;
++		break;
++
++	case 2700:
++		hsclk_sel = 0x04;
++		dec_start_mode0 = 0x46;
++		div_frac_start2_mode0 = 0x00;
++		div_frac_start3_mode0 = 0x05;
++		lock_cmp1_mode0 = 0x07;
++		lock_cmp2_mode0 = 0x07;
++		lock_cmp_en = 0x08;
++		code1_mode0 = 0xf6;
++		code2_mode0 = 0x20;
++		break;
++
++	case 5400:
++		hsclk_sel = 0x01;
++		dec_start_mode0 = 0x46;
++		div_frac_start2_mode0 = 0x00;
++		div_frac_start3_mode0 = 0x05;
++		lock_cmp1_mode0 = 0x0f;
++		lock_cmp2_mode0 = 0x0e;
++		lock_cmp_en = 0x08;
++		code1_mode0 = 0xf6;
++		code2_mode0 = 0x20;
++		break;
++
++	case 8100:
++		hsclk_sel = 0x03;
++		dec_start_mode0 = 0x4f;
++		div_frac_start2_mode0 = 0xa0;
++		div_frac_start3_mode0 = 0x01;
++		lock_cmp1_mode0 = 0x17;
++		lock_cmp2_mode0 = 0x15;
++		lock_cmp_en = 0x08;
++		code1_mode0 = 0x14;
++		code2_mode0 = 0x25;
++		core_clk_div_mode0 = 0x0a;
++		break;
++
++	default:
++		return -EINVAL;
++	}
++
++	writel(0x01, edp->pll + QSERDES_V6_COM_SVS_MODE_CLK_SEL);
++	writel(0x0b, edp->pll + QSERDES_V6_COM_SYSCLK_EN_SEL);
++	writel(0x02, edp->pll + QSERDES_V6_COM_SYS_CLK_CTRL);
++	writel(0x0c, edp->pll + QSERDES_V6_COM_CLK_ENABLE1);
++	writel(0x06, edp->pll + QSERDES_V6_COM_SYSCLK_BUF_ENABLE);
++	writel(0x30, edp->pll + QSERDES_V6_COM_CLK_SELECT);
++	writel(hsclk_sel, edp->pll + QSERDES_V6_COM_HSCLK_SEL_1);
++	writel(0x07, edp->pll + QSERDES_V6_COM_PLL_IVCO);
++	writel(lock_cmp_en, edp->pll + QSERDES_V6_COM_LOCK_CMP_EN);
++	writel(0x36, edp->pll + QSERDES_V6_COM_PLL_CCTRL_MODE0);
++	writel(0x16, edp->pll + QSERDES_V6_COM_PLL_RCTRL_MODE0);
++	writel(0x06, edp->pll + QSERDES_V6_COM_CP_CTRL_MODE0);
++	writel(dec_start_mode0, edp->pll + QSERDES_V6_COM_DEC_START_MODE0);
++	writel(0x00, edp->pll + QSERDES_V6_COM_DIV_FRAC_START1_MODE0);
++	writel(div_frac_start2_mode0, edp->pll + QSERDES_V6_COM_DIV_FRAC_START2_MODE0);
++	writel(div_frac_start3_mode0, edp->pll + QSERDES_V6_COM_DIV_FRAC_START3_MODE0);
++	writel(0x12, edp->pll + QSERDES_V6_COM_CMN_CONFIG_1);
++	writel(0x3f, edp->pll + QSERDES_V6_COM_INTEGLOOP_GAIN0_MODE0);
++	writel(0x00, edp->pll + QSERDES_V6_COM_INTEGLOOP_GAIN1_MODE0);
++	writel(0x00, edp->pll + QSERDES_V6_COM_VCO_TUNE_MAP);
++	writel(lock_cmp1_mode0, edp->pll + QSERDES_V6_COM_LOCK_CMP1_MODE0);
++	writel(lock_cmp2_mode0, edp->pll + QSERDES_V6_COM_LOCK_CMP2_MODE0);
++	writel(0x0a, edp->pll + QSERDES_V6_COM_BG_TIMER);
++	writel(core_clk_div_mode0, edp->pll + QSERDES_V6_COM_PLL_CORE_CLK_DIV_MODE0);
++	writel(0x00, edp->pll + QSERDES_V6_COM_VCO_TUNE_CTRL);
++	writel(0x1f, edp->pll + QSERDES_V6_COM_PLL_BIAS_EN_CLK_BUFLR_EN);
++	writel(0x0f, edp->pll + QSERDES_V6_COM_CORE_CLK_EN);
++	writel(0xa0, edp->pll + QSERDES_V6_COM_VCO_TUNE1_MODE0);
++	writel(0x01, edp->pll + QSERDES_V6_COM_VCO_TUNE2_MODE0);
++	writel(code1_mode0, edp->pll + QSERDES_V6_COM_BIN_VCOCAL_CMP_CODE1_MODE0);
++	writel(code2_mode0, edp->pll + QSERDES_V6_COM_BIN_VCOCAL_CMP_CODE2_MODE0);
++
++	return 0;
++}
++
++static const u8 edp_phy_aux_cfg_nord[DP_AUX_CFG_SIZE] = {
++	0x00, 0x13, 0xa4, 0x00, 0x0a, 0x26, 0x0a, 0x03, 0x37, 0x03, 0x02, 0x02, 0x04,
++};
++
++static int qcom_edp_tx_res_config_nord(const struct qcom_edp *edp)
++{
++	u32 aux_cfg2;
++	u32 tx_band;
++
++	if (edp->dp_opts.link_rate == 8100) {
++		aux_cfg2 = 0xa0;
++		tx_band = 0x07;
++	} else {
++		aux_cfg2 = 0xa4;
++		tx_band = 0x05;
++	}
++
++	writel(aux_cfg2, edp->edp + DP_PHY_AUX_CFG(2));
++	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
++	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
++	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
++	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
++	writel(0x06, edp->tx0 + TXn_TX_EMP_POST1_LVL);
++	writel(0x06, edp->tx1 + TXn_TX_EMP_POST1_LVL);
++	writel(tx_band, edp->tx0 + TXn_TX_BAND_NORD);
++	writel(tx_band, edp->tx1 + TXn_TX_BAND_NORD);
++	writel(0x12, edp->edp + DP_PHY_TX_LN0_DRV_LVL_NORD);
++	writel(0x12, edp->edp + DP_PHY_TX_LN1_DRV_LVL_NORD);
++
++	return 0;
++}
++
++static void qcom_edp_dcc_disable_nord(const struct qcom_edp *edp)
++{
++	writel(0x06, edp->tx0 + TXn_DCC0_CTRL_NORD);
++	writel(0x06, edp->tx0 + TXn_DCC1_CTRL_NORD);
++	writel(0x06, edp->tx1 + TXn_DCC0_CTRL_NORD);
++	writel(0x06, edp->tx1 + TXn_DCC1_CTRL_NORD);
++}
++
++static int qcom_edp_dcc_calibrate_nord(const struct qcom_edp *edp)
++{
++	u32 tx0_done = 0;
++	u32 tx1_done = 0;
++	u32 tx0_mask;
++	u32 tx1_mask;
++	int ret = 0;
++
++	if (edp->dp_opts.lanes == 1) {
++		tx0_mask = BIT(0);
++		tx1_mask = 0;
++	} else {
++		tx0_mask = 0x03;
++		tx1_mask = 0x03;
++	}
++
++	writel(tx0_mask & BIT(0) ? 0x07 : 0x06, edp->tx0 + TXn_DCC0_CTRL_NORD);
++	writel(tx0_mask & BIT(1) ? 0x07 : 0x06, edp->tx0 + TXn_DCC1_CTRL_NORD);
++	writel(tx1_mask & BIT(0) ? 0x07 : 0x06, edp->tx1 + TXn_DCC0_CTRL_NORD);
++	writel(tx1_mask & BIT(1) ? 0x07 : 0x06, edp->tx1 + TXn_DCC1_CTRL_NORD);
++
++	usleep_range(200, 250);
++
++	if (tx0_mask) {
++		ret = readl_poll_timeout(edp->tx0 + TXn_DCC_DONE_NORD, tx0_done,
++					 (tx0_done & tx0_mask) == tx0_mask,
++					 50, 10000);
++		if (ret)
++			goto out_disable;
++	}
++
++	if (tx1_mask) {
++		ret = readl_poll_timeout(edp->tx1 + TXn_DCC_DONE_NORD, tx1_done,
++					 (tx1_done & tx1_mask) == tx1_mask,
++					 50, 10000);
++	}
++
++out_disable:
++	qcom_edp_dcc_disable_nord(edp);
++
++	return ret;
++}
++
++static int qcom_edp_phy_power_on_nord(const struct qcom_edp *edp)
++{
++	u32 val;
++
++	writel(DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
++	       DP_PHY_PD_CTL_LANE_0_1_PWRDN | DP_PHY_PD_CTL_LANE_2_3_PWRDN |
++	       DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN,
++	       edp->edp + DP_PHY_PD_CTL);
++	writel(0xfc, edp->edp + DP_PHY_MODE);
++
++	qcom_edp_dcc_disable_nord(edp);
++
++	return readl_poll_timeout(edp->pll + QSERDES_V6_COM_CMN_STATUS,
++				  val, val & BIT(7), 5, 200);
++}
++
++static int qcom_edp_set_voltages_nord(struct qcom_edp *edp, u8 swing, u8 emph)
++{
++	writel(swing, edp->edp + DP_PHY_TX_LN0_DRV_LVL_NORD);
++	writel(emph, edp->tx0 + TXn_TX_EMP_POST1_LVL);
++
++	writel(swing, edp->edp + DP_PHY_TX_LN1_DRV_LVL_NORD);
++	writel(emph, edp->tx1 + TXn_TX_EMP_POST1_LVL);
++
++	return 0;
++}
++
++static const struct phy_ver_ops qcom_edp_phy_ops_nord = {
++	.com_power_on		= qcom_edp_phy_power_on_nord,
++	.com_resetsm_cntrl	= qcom_edp_phy_com_resetsm_cntrl_v6,
++	.com_bias_en_clkbuflr	= qcom_edp_com_bias_en_clkbuflr_v6,
++	.com_clk_fwd_cfg	= qcom_edp_com_clk_fwd_cfg_v4,
++	.com_configure_pll	= qcom_edp_com_configure_pll_nord,
++	.com_configure_ssc	= qcom_edp_com_configure_ssc_nord,
++	.tx_res_config		= qcom_edp_tx_res_config_nord,
++	.set_voltages		= qcom_edp_set_voltages_nord,
++	.dcc_calibrate		= qcom_edp_dcc_calibrate_nord,
++};
++
++static const struct qcom_edp_phy_cfg nord_edp_phy_cfg = {
++	.is_edp			= false,
++	.aux_cfg		= edp_phy_aux_cfg_nord,
++	.vco_div_cfg		= edp_phy_vco_div_cfg_v8,
++	.dp_swing_pre_emph_cfg	= &nord_dp_swing_pre_emph_cfg,
++	.edp_swing_pre_emph_cfg	= &edp_phy_swing_pre_emph_cfg,
++	.ver_ops		= &qcom_edp_phy_ops_nord,
++	.phy_status_reg		= DP_PHY_STATUS_NORD,
++	.bias1_en_2lane		= 0x03,
++	.tx2_tx3_lane_ctl	= DP_PHY_TX2_TX3_LANE_CTL_NORD,
++};
++
++
  static int qcom_edp_phy_power_on(struct phy *phy)
-@@ -1121,21 +1163,19 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 
- 	/* TX Lane configuration */
- 	writel(0x05, edp->edp + DP_PHY_TX0_TX1_LANE_CTL);
--	writel(0x05, edp->edp + DP_PHY_TX2_TX3_LANE_CTL);
-+	writel(0x05, edp->edp + edp->cfg->tx2_tx3_lane_ctl);
- 
- 	/* TX-0 register configuration */
- 	writel(0x03, edp->tx0 + TXn_TRANSCEIVER_BIAS_EN);
- 	writel(0x0f, edp->tx0 + TXn_CLKBUF_ENABLE);
- 	writel(0x03, edp->tx0 + TXn_RESET_TSYNC_EN);
- 	writel(0x01, edp->tx0 + TXn_TRAN_DRVR_EMP_EN);
--	writel(0x04, edp->tx0 + TXn_TX_BAND);
- 
- 	/* TX-1 register configuration */
- 	writel(0x03, edp->tx1 + TXn_TRANSCEIVER_BIAS_EN);
- 	writel(0x0f, edp->tx1 + TXn_CLKBUF_ENABLE);
- 	writel(0x03, edp->tx1 + TXn_RESET_TSYNC_EN);
- 	writel(0x01, edp->tx1 + TXn_TRAN_DRVR_EMP_EN);
--	writel(0x04, edp->tx1 + TXn_TX_BAND);
- 
- 	ret = qcom_edp_set_vco_div(edp, &pixel_freq);
- 	if (ret)
-@@ -1159,15 +1199,9 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 	writel(0x00, edp->tx1 + TXn_TX_POL_INV);
- 	writel(0x10, edp->tx0 + TXn_TX_DRV_LVL_OFFSET);
- 	writel(0x10, edp->tx1 + TXn_TX_DRV_LVL_OFFSET);
--	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
--	writel(0x11, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
--	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
--	writel(0x11, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
--
--	writel(0x10, edp->tx0 + TXn_TX_EMP_POST1_LVL);
--	writel(0x10, edp->tx1 + TXn_TX_EMP_POST1_LVL);
--	writel(0x1f, edp->tx0 + TXn_TX_DRV_LVL);
--	writel(0x1f, edp->tx1 + TXn_TX_DRV_LVL);
-+	ret = edp->cfg->ver_ops->tx_res_config(edp);
-+	if (ret)
-+		return ret;
- 
- 	if (edp->dp_opts.lanes == 1) {
- 		bias0_en = 0x01;
-@@ -1177,7 +1211,7 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 		cfg1 = 0x1;
- 	} else if (edp->dp_opts.lanes == 2) {
- 		bias0_en = 0x03;
--		bias1_en = 0x00;
-+		bias1_en = edp->cfg->bias1_en_2lane;
- 		drvr0_en = 0x04;
- 		drvr1_en = 0x07;
- 		cfg1 = 0x3;
-@@ -1200,11 +1234,17 @@ static int qcom_edp_phy_power_on(struct phy *phy)
- 
- 	writel(0x19, edp->edp + DP_PHY_CFG);
- 
--	ret = readl_poll_timeout(edp->edp + DP_PHY_STATUS,
-+	ret = readl_poll_timeout(edp->edp + edp->cfg->phy_status_reg,
- 				 val, val & BIT(1), 500, 10000);
+ {
+ 	const struct qcom_edp *edp = phy_get_drvdata(phy);
+@@ -1144,9 +1445,11 @@ static int qcom_edp_phy_power_on(struct phy *phy)
  	if (ret)
  		return ret;
  
-+	if (edp->cfg->ver_ops->dcc_calibrate) {
-+		ret = edp->cfg->ver_ops->dcc_calibrate(edp);
+-	ret = edp->cfg->ver_ops->com_ldo_config(edp);
+-	if (ret)
+-		return ret;
++	if (edp->cfg->ver_ops->com_ldo_config) {
++		ret = edp->cfg->ver_ops->com_ldo_config(edp);
 +		if (ret)
 +			return ret;
 +	}
-+
- 	clk_set_rate(edp->dp_link_hw.clk, edp->dp_opts.link_rate * 100000);
- 	clk_set_rate(edp->dp_pixel_hw.clk, pixel_freq);
  
+ 	writel(0x00, edp->tx0 + TXn_LANE_MODE_1);
+ 	writel(0x00, edp->tx1 + TXn_LANE_MODE_1);
+@@ -1529,6 +1832,7 @@ static const struct of_device_id qcom_edp_phy_match_table[] = {
+ 	{ .compatible = "qcom,sc8280xp-dp-phy", .data = &sc8280xp_dp_phy_cfg, },
+ 	{ .compatible = "qcom,sc8280xp-edp-phy", .data = &sc8280xp_edp_phy_cfg, },
+ 	{ .compatible = "qcom,x1e80100-dp-phy", .data = &x1e80100_phy_cfg, },
++	{ .compatible = "qcom,nord-dp-phy", .data = &nord_edp_phy_cfg, },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, qcom_edp_phy_match_table);
 
 -- 
 2.34.1
