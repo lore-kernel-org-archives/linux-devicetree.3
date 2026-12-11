@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797017754;
-	b=Sdb4e921OARczGb62QiY39AEieyixJEnO1zahKGK2alnzsm3OYV/Z0fNaHYQXJYvtIsZ
-	 ad0YQlIqXsJyHwbN5EYnteUhIqNy6mF1AAOS8L6DlWzX541XOoGxTlzS/h/NAEVMSDatb
-	 MA55rgpbX4aZ8DKiYNIUTUO0cEdunyRju9ugdRfax0SKtntzK6A6VIdr4Kk6park2yn0s
-	 0luoMGT5Phckd2VUUPBFUVUwfv0tX/0nbzCCDThSwVUgu49nvFs3DafnatjxIExKGGDuC
-	 2jjRDx833FDCbrhN15lC3joXouo9qbCZopSOWkjHg5012mV3mJnn90qW1sn1KLGdlZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PXwQJfd09eufPfWhesFEaNP61RkCMd5NePVbmhNfFIs=;
-	b=XJZxBOrAMBsUTNH2+Tgz9oa8KVmWpcEWqiZCvZdBA+QoI302Kj6zk2gozNn96n8fzVlk
-	 /Kz0J6bGlXPYRmfQJPAyaVCrn1aO+yjUKg0ym7hpYJz58RNaMSyP7XTuIWL57vdr3vtSm
-	 0zxNfG2tl5RaPBEZceAKBQXeWpF5VArCxDb2Q4t48JPPPnP27S73w25HT1P+wG6CHvwix
-	 FGw3i4+uiUadUgKLrWpTrUh415LYywrjPSfkOnJQm4aseRD9HpBlZ+8Ah4SohCGgiS/99
-	 F91zIbZeBLQUty/r8MqV16fWTWcj9UermBPf/xNcOy4Ozkt4lNbM13djk6B9wJ8/N3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQuMDVod;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797017954;
+	b=bILL5bWNlwSCN1tDnwkRqJNI76z2DhmeLZTbX6p+Giv+tFQqikPpzJz69lU/GtIX8Hhn
+	 S+NcHDjkKEBrck9YlSCpdXFOacxoK4PfZmNsVRWAADIx3W/3xrkIPFc37Ckjwwtal8wO7
+	 729GRvG98EWadltQY3OnLbHmJSzkFelgnvJxrQTDO3VP7+k4BwAv154jv2b6i7MduouAh
+	 htSmSO7A/R15+VLh/W7VH05j7U9AwA//jUDA0H53gBI+OWvRy2PL4hZD2ENEg+s6X8Vvd
+	 FRriVxY6JthS2Z6Nsn5Lh31ttOQjLx5AFMvccSjDtfCnfLOrXDTKNFAybFJ0MI3pZ/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017954;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sQv+L7UMVz9IsQtjMbP4lYcwqhOzI/cSbDuLidr1e5M=;
+	b=uV8EAYCQm9xdAbt0ywey4C2GmaIFal97Grzo59ivnIQ2mqRzUoLnmCldaxwWVLIPH+Wl
+	 BrMhF8BGosetOyOoz52fGiM3+Kqcp9fBe8KD32LrY1Ojg7wY+hnj6BGEkqjrHpT3biR1c
+	 IWD0P8DvTzXgXlVYGOiim+AuJYbYv6b5UsDdCaqP+RN7UgAxZLRjtLh0n0rIC74b1GBN2
+	 I4wvyMYD6s2ELxf80awDYuLRYVH/1pwQ6L0Ny2/8cM/onEOkNS8MpSstDLR2raVZWYbEu
+	 YT4wGSbIUq+CAGo29z077ZcPt5dVcNZPJa80Tk1buiZjl2CGcmz2ijeKsHN9fJfSjxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdK9bVHd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0D0606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C0D0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F166B606A330
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PQuMDVod
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so11602701fa.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:35:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797017753; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H16pL5P/EzEaNnDApxo+qf/wWGhxkQLTAsTZ0A6P4rnI8mfJ82uLGSFGJO4Cowt9jD
-         yYbzWloKCH7MdUKjPzl1WmBaoHKlyLOz8GqkoGNwjGSNp2qznvahiK/tFUZ8A1RFOEKJ
-         l64Liji7KF+Mes3Wn3pLWV4NLFTDVyy+Xcz1DSUBz9hpef54QF5D+0RloJDxzw0RgW4u
-         m17up1f7sSv79PRPWGvAtf4p5vCOcZBNLyIkH93wlrjItCcXvNkWnC5GxljjQNaRJ6yI
-         bdw3rZwDLQ2B5bqVsTAi9xEP5DMWXu0poywwwZ91/OKLDW7gMrJehYIbM6qPeTxJUqtu
-         fA4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=PXwQJfd09eufPfWhesFEaNP61RkCMd5NePVbmhNfFIs=;
-        fh=AFhe2AC179EZk3if5f6VBLrWzY7rnRb9jtoyW5OLQKw=;
-        b=mh+jXf0eeanixz3VWW99wi8xInemflJ9sHSldK6g8Zo67VzBVPpyUYMmzAaLOKCDtI
-         AnmfMCmbW+DAevfhqOcBGRW4qkP2K+K9p5m3paBZPGCUs+RFc6WleiHIQiF3K5KqFjy+
-         mI9A5iFPwAaJC6EpNIT+f4PtmxWKPx3khVyIUsOM6w4X8X/PE8yfFOZ87k1T8ubBDQnf
-         dPxAIxw80aHB+EoXIIJ2q2Ouh1vWdfVKmJXfGlPp0R4uSReOYwfSwWfgiPs3BJI7QHZZ
-         j/RJC7FdsJuyWuJRJkH1kNZYHD968VQS84lH/3zx+HSmBX5Zn7sYi1189GZkvwNXkaqT
-         /BwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797017753; x=1797622553; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PXwQJfd09eufPfWhesFEaNP61RkCMd5NePVbmhNfFIs=;
-        b=PQuMDVodHFQ9iC9kDRYadfL2LQrJgD3FGY/50tcLFLjHbUEN2gv7CIVsJ4b2ppAk4v
-         ed7Vgkbc/wEdRZTVOnPs/pb0ORrRqBtfuVoQzIprD4exdzcqSImBVTw6QJeNPcxFcVsk
-         Wt71CZH7b2kwx6vyn2jbLEbSR5QjeY/6/Fl67m7T29FrBQpa1ZTghynhB941LcBbfWXs
-         uqgz2W/c216hwnnaZoyiAo3jLA9zU+xWxYoDIFhjeLjmbmfqMxF+d78F/OQR0tGZx0AZ
-         DLD4d5lr0Dyb9RwwUKi4onNQR3US8p2LLLepWFDzYlNNCspQtur05BUp7DMYKlDMOPZy
-         dXPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017753; x=1797622553;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PXwQJfd09eufPfWhesFEaNP61RkCMd5NePVbmhNfFIs=;
-        b=VlCr2BBto7dcYfR9yI7gwPBEuJtneGdvhfbIZMHhACk+pb+GhwxBsaq3RMFqiopoDG
-         VcNwXy2YKWd21xJRIp3s3Xu4Mso9YuMpp9PBNxRh3F0+zXrTWvkRiNxNjIovdhVfVO7I
-         g/4yfMFzGWJlSGlPRyihKaksVqG0XsyY63Ko7+4Z0YnstH0cdvMZd9ffgj0MpaNgbkqP
-         6zzocUJSnY/laKJdxT08oPAGpChIBCw7NG+oVfBEu45eevs3ABzxf/OH2a80zv5MShy6
-         eEBFfwySwWq/IQOPbOTydojyd6oEEvpt8lj2iNF8RBSM5flf7p6LeextsiymrfMSh/4v
-         /ONQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNqchGmj08vX62tzGWWr06wYQ6CHjyuvFeR/+00e7IMRSx2kn6hO5RaK0JXf+aImSrGBzIdTkAFcie@vger.kernel.org
-X-Gm-Message-State: AB4q+uElx/gKGv/25qEETJ0uRIfUt3mzLybviwoURaJu9r99TaX7Ug13
-	ixwxQBLvybVA93alzHGUWpq9SFK1RWrhwOOVLdWx+kG5mMwWqlCMZe3jwjGbUSEbds8BGWS+X8A
-	dFGAAAsvX2klpOuuOq57rRz3IvGmKt5A=
-X-Gm-Gg: AZFdTZe7JeQi+MEua4xF6bpeuvzswlqFoJwxttxFbeHnJqCLUZkW1NaYHSKRANzqzUY
-	22RLtEjCgSeW9yR3dTRBtggbOljrhkPvqd9eSMPZLlGdSWRbrK5L4lFZdPxuqAOGLq0GYbuVD6b
-	RDJwkqUpNWxbWucMmC51wIZshd8SHwYKVw9oGV/nkr8/pcOVpJ2msK5ufd4wjGgc7l3dvmGvx2V
-	jk91p8ntVe9Bd5SKpTiHW0gPxtcX6prN3NYQSPypc5p02hoTpaZRyeeMys11+ltahthIWKTX5/H
-	DKaxCAZopP8x7N9LkJXu12CnHswyba8qt1Qq4E1qxlPiJ9rb98jBpHB91eqhfJthh57I3R1zgDF
-	oRn8Ez8drSl1WjPtbrvfhF5eh21Ba6eBiKvEibqe+g3ihbuNVY+L1ufUY3ICJgZ2NnsQ3602WZC
-	f02yKIC4qzV+cHuesJOCHYxqL/GqYRbpAIODNoMi8Y3QRbXDc=
-X-Received: by 2002:a05:651c:a183:b0:3ab:1639:9a75 with SMTP id
- 38308e7fff4ca-3b2ac9ce9d5mr8621291fa.11.1797017752401; Fri, 11 Dec 2026
- 11:35:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdK9bVHd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613671F01563;
+	Fri, 11 Dec 2026 19:39:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797017953;
+	bh=sQv+L7UMVz9IsQtjMbP4lYcwqhOzI/cSbDuLidr1e5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DdK9bVHd6bh8m2vzH9VaiPLXnta5EG8oZzIOZO2bpXfW1TQRLl0cyZ2/FojiCaaXv
+	 fAyT8tsOpm8wIyNKbwY07f9Cwj//AKZ2lJwL5Qyba2r3ZXisF6p4iPKjK8E4Co94MP
+	 SR2k5sZvtQYzIVdei9Uhp5rKcUUzclKZWKPWvp35PotlPG0Wk/Lh038GCfSBOfZzRW
+	 2BT0HXs/eqgZ77LUWOENpyih4o4mqsX92OIsrq3MaTjmqw+7Dnwy7IcDX1LSSAO9rP
+	 2VuWaRtUDABEoXKP10dcql4OpE0xdYpi3sRMnMU1kSpVpGQobmuqCmD35dLAFiULoF
+	 YH/6dS39bwoEg==
+Message-ID: <sashiko-outbox-264437@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add
+ IPQ5332 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Til Kaiser" <mail@tk154.de>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210193823.1419650-2-mail@tk154.de>
+References: <20261210193823.1419650-1-mail@tk154.de>
+ <20261210193823.1419650-2-mail@tk154.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,39 +61,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211155536.916824-1-festevam@gmail.com> <axw0mJn6rK93onna@SMW015318>
- <CAOMZO5Cfsbj5YvSMNoaGxV0LnXJpan+iOPrzwn2vQeWVX2xSog@mail.gmail.com> <axxOOgt85PIwkN9n@SMW015318>
-In-Reply-To: <axxOOgt85PIwkN9n@SMW015318>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Fri, 11 Dec 2026 16:35:38 -0300
-X-Gm-Features: Aa3M54rnq24s6m3J-74OnSAjMLIKJZmgr8mox0XKmqQS0cQM3_jRgkDYYuoV_C0
-Message-ID: <CAOMZO5AKXzefz9sfgrtg0NXdDiw7QYwZ5sR328fv7BMQBLvOsg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY addresses
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Frank.Li@nxp.com, gary.bisson@boundarydevices.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 19:39:12 +0000
 
-On Fri, Dec 11, 2026 at 4:25=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wro=
-te:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: net: qcom,ipq9574-ppe: ports/port@ names bypass
+  port schema
+--
 
-> If remove phy-handle firstly, which should not impact because only one
-> ethernet-phy node.
+commit 22f7d3f82246ae267cd183e0477fc41f5f96696d
+Author: Til Kaiser <mail@tk154.de>
 
-I disagree.
+dt-bindings: net: qcom,ipq9574-ppe: Add IPQ5332 support
 
-I'd still prefer to keep both changes in one DTS patch, just like
-Russell's commit that I pointed out.
+This commit adds the qcom,ipq5332-ppe compatible to the Qualcomm PPE
+binding and adds per-SoC constraints for clocks, interconnects, EDMA
+interrupts, and switch port nodes.
 
-We're replacing one addressless PHY node with four candidate nodes for
-the same physical PHY.
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml =
+b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+> index 96e9b9420892b..f3708a33ce47f 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
 
-Dropping phy-handle is part of that replacement because it lets FEC
-attach to whichever candidate responds. The intermediate patch would
-leave both schema warnings in place.
+[ ... ]
 
-A patch that only removes phy-handle would leave the dt-schema
-warnings in place. I think the DTS patch should make the complete
-change in one commit.
+> @@ -233,6 +245,49 @@ required:
+> =20
+>  allOf:
+>    - $ref: ethernet-switch.yaml
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,ipq5332-ppe
+> +    then:
+
+[ ... ]
+
+> +      patternProperties:
+> +        "^(ethernet-)?ports$":
+> +          patternProperties:
+> +            "^(ethernet-)?port@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  minimum: 1
+> +                  maximum: 2
+
+[Severity: Low]
+Do ports and port@<hex> nodes bypass the rest of the PPE port schema?
+
+ethernet-switch.yaml permits ports and port@<hex> as bare objects, while
+the top-level port schema here only matches ethernet-ports and
+ethernet-port@<hex>.  An IPQ5332 node using ports or port@<hex> therefore
+passes dtbs_check without validating ethernet-switch-port.yaml#,
+unevaluatedProperties: false, clocks, resets, or required properties
+(including reg).
+
+The top-level port schema and the qcom,ipq5424-ppe branch also only match
+ethernet-ports and ethernet-port@<hex>, so ports and port@<hex> bypass
+both the port-count limits and port constraints on IPQ9574 and IPQ5424 as
+well.
+
+Either convert the top-level port schema and the qcom,ipq5424-ppe branch
+to patternProperties matching both naming forms, or require ethernet-ports
+and restrict child nodes to ethernet-port@<hex> uniformly across all
+compatibles.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210193823.1419=
+650-1-mail@tk154.de?part=3D1
