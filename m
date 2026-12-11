@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797020273;
-	b=fYGOXnZ2DmKlKrx5MHrr+96CuMPCHZU3do5CaS+R+UARCr8OpSIFS1InGd0tBEVH9plK
-	 zq7izQzfVU1Ynb+g3vwCxOeAIRa12lVAgbaMzVznd+l8Vc/fy4vXs0pKKKsw0drcI/IHn
-	 av9Z7SnENS1v8UC2P/E/zY2jcwH0wcdt89+MSuOstjxNMnsvRH/uD/JZ6GUUf+PNJctSE
-	 X7qYBJXE3++3y/CnAWpcDowpklUj5gMNZBmda1E5BSfw+v/pmXH+VruUcU2HlRaMvEBRH
-	 awlc5jBa/CevrO4/9BmdInFvbtuRdAWirVMbNHpzZsDGtkTEXy5dHyNbuhwPWClF6Sw==
+	t=1797020270;
+	b=HFSOOWDQlnJawMVZ1vMoTJguPTXkC1bh/EIw4cMgNSdO9mtpZ1aBUgrcqs5x/lXAnvM0
+	 IqBRuxSxnm37N7LDnSyAfX58F9ej2/Vk6azLAdZhQ9Q+3KeOHiVpH2ckdcWqYXeszDYsu
+	 Zg2NwzTj6+NkcTpL1Ize+YjIeab09TSVT4memTkAwcNz56zLNQuSnMbl+8f7sD2FqUMVC
+	 GEOYmb8Zp8EdsZYfkRHVR9dAAfOh2QMRa7eWRHIgttA2MUBxe7t5F/7tllMTSiD6lynBK
+	 8DOlxSo7HMrjcQX9/R4wNwJPX+b1y/WKkGb55lS7pAx6J9zNCOTNoMLrCo2Da7OaPGg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020270;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4pQ7luy5bKxBldDm3RroHsAJWPgM/zCqViBRPzBpBs=;
-	b=VMwSYb1crc2TcvygEfrSIThpio0eGHtFa81t/SAnDQqRP3Ifh01BxVF3CMQK8jHYdHnr
-	 qFfHjNLwbTgr9skEogCjmgOP5qsaWeET0W4suttKU1JapD9EFkukn+VwBeqRAP9pHXkZz
-	 mPnTqnJ5FRbVcmivDNutPbb2zy9gPhVdR3shEhj7s4Wta6N9YtQif8Lpl5THhIKrNc3Hk
-	 Vn02hq8Iicme+qIQupn4ZsdmalhX7yAGNp8qeVLu3AXF0Zn+gCOo2nngPbckiSoe1v5m6
-	 qW5FJDCs7yOJLkr/bHDeVepLSy7NjaLH0wNAp9/BnNiMoH8EQeyN4XM4phKT+VKWHYw==
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=;
+	b=WhGSB68ixmrZDM9K5W8sSmyD4gD1c5nucKGYZvisfwPU+TNuuBM1MF0p7M8XMrEx9Mt5
+	 ZR91C+hrbsflW1no5MYyGxv9iAFd174x0qR+PVbqAwOprFJJkHQOUFYId450hPcTGFfxE
+	 jg+SgNZHmXu+XaksjHRMzTVbPKgqbRta+dc69XHrA3ZN23fDteKJxWjwivCkWGMiqJYo1
+	 bEmXHo/DHApoLLtNGs94nor9IyYjX8GF2iDpkE+5ZJxEh/fcRFmnRYIWIfD9GvTKTnqKj
+	 PU2KcFLIFEhM40LlQBiqGVOYhAx0xNh9Dny4Sh8CIc/+1V0fVfESuG6O5o8dfGwB7hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jf0PU/tJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdJn0hTM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D873960A2617;
-	Fri, 11 Dec 2026 20:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72133606A6A7;
+	Fri, 11 Dec 2026 20:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf0PU/tJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdJn0hTM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797020273;
-	b=UbAPkmN+U5EUZUAtAzWpTgN5gcmlMF3PWLpB313ZcY2UzfkYkaCnIU1LOWm4ox3zH8sy
-	 uTC2uUKEuyxrQ8zyPuahFgp/wV1O1DP0q4EKRHUgGenxxZ9IBvdA57zlfqIb4bxRofCov
-	 tCpP1b7IAGpt7H075AeH8AOvmkZmbbTTUgT4M9qHi92+KXW/UavvoKoj43z5BiswZMdeX
-	 Jp0oKZyB6tBCQPIuRDB5NHQvNqnZi5AsQJnJlGkopHQRn/wl9xF24Cog1WZFQ/FxSfd79
-	 EKFEARi2gLhKnbmMgCtDUfr3Wi/euY3ErtUzGBa6MfWUiOqZb9Ig9RRXZ0vJVtykMiQ==
+	t=1797020270;
+	b=r9JFpBzf+HDaArVew+6BUMSoX3O259Ro6RqvnEOq2jU80l+XG9YkDI+QSRlIm1y6GAoU
+	 7t8lJNY124mOrdMeLKzOmsZDXwxe03RWoASARMqYS8hcLmjYdNHthvfAFbUGVzhU9qphE
+	 lI7rIy+ZNP5r74GT7MVXItWJNYk8Za+TkClC7CU4dDp/f46dXE6FE0kAJ9oB1J/O8Xirm
+	 w9el79dd43XKL45jKJ9R26ducRutlTbzWLv/ErQHVjqps6TW4hwXHJzDEtafzi3yGTNNJ
+	 vLUUoYQeRH4GKoMg9jM9LtczshpVTH0w9o86IEhJRZTRyvG7Ey8Xgtr9hm19Z0vgTXw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797020273;
+	c=relaxed/relaxed; t=1797020270;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4pQ7luy5bKxBldDm3RroHsAJWPgM/zCqViBRPzBpBs=;
-	b=3iYP4hY0tg7QrGZ67W/tATpNsuPgCY+LOPivSmOpVaOWqDgzecmCUq4Xir2Lhm37kRDA
-	 VVb6JRyhwHVE3NNqDsYD9ZPx0OzWmRxHh3RGw09x8bn7jsN3FCm27hE4pHPDgTNE98ebZ
-	 jmdxU/1lkcePnIm/3ekVUsTGO0Ochd8txS60KKl2iv1HZx10nEH/XKMZQqqjTDPK04Wb2
-	 wa/qCCZU0MprP39O6W2xIhl2GjT3lKvSlIpwVoHMgAcS8qgaqKX7afip5iMkkYfifQgQ9
-	 rGQPevVNQt8YK5qlhdrp7hb4p3+szHUeruiPcu2DwDNJZ1WCH0QffQ27XDc7nUe1LRw==
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=;
+	b=Xpb+mV3I4PCXTKnCdB41XWL6CMhMSE8PmRQgR1jOWsikDAOiKKyDnDcyWHHW1VC7FVP7
+	 W0JRAgvhI3bwtfAPn3RSilwPyB3mfXsyJgvGTjMfwFIhTOq2ZmuNqv77DFX+WuOwo4P6m
+	 N582K1fh3z3kPe8yUBnIf8R9Al0gZdZYwOT7+/MKiTWg7vHVCogx4QnIAKutX9ddUlngm
+	 JqhDAR4R9O9rqSuPdlJ2JuG30IlwBGq4Prp8lbS4WoE6QRCkaEX0ZmnGS6aKVkjuztjof
+	 dU7My/RnkxD+EoF8U0gpIHIYG4lFZYk04EaKkDFmWTNMiUe6SjFVuYGwpU4l2RZi8xw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D487D1F01807;
-	Fri, 11 Dec 2026 20:17:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E0FA41F01567;
+	Fri, 11 Dec 2026 20:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020273;
-	bh=Q4pQ7luy5bKxBldDm3RroHsAJWPgM/zCqViBRPzBpBs=;
+	s=k20260515; t=1797020270;
+	bh=35BJcmlpDxUPC3dQ2uflqAV+bxALycPoT9KYDXcFWqA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Jf0PU/tJpoOFDj+9KQJVN0F6a8NthuyVk/pajYxq8ZljeT5lXbnLyHd3thgqJSWTt
-	 EkTEVK2q/TurgLZ1j6qBf+5bpnftvkpqYDP/yXk5+HuYqblfJeNdmx69jLD/d3zI4i
-	 42Q1PX+WphFwu8HFBYpjsUb6l2kHFKYbbKZ5wCgiXftu2NcAGAQMGx1kSHD/8xBsa0
-	 GssOxQR5RKjdwx5p6wLvILaRAttleGyfT4N6+mYwsSmgERhIoSwO1EeC1OxkkvC/hp
-	 ymv6rfXFMusHsLQcgIiJvEEgWITeDzmuNpwRxwzpbd0ETzIORPIT+u9EUsRK9YYm4y
-	 7zr2B6AeR1Zdw==
+	b=KdJn0hTMzTJyw3RWOXpHH7QZbcF/y8JF4nM8f7NStKZlMSxxxuIX8c0dG+o2hVdyC
+	 +qDy/IESQTzcMs4SWC/UHht1OdncdRfIYIsayrU1kEUtRzIYQmyHNAmvaCeLhWxUq7
+	 60MQqYO3Jf9hd/+7zf45fnjXXJNt40heFH2XglwkiS3nWfm1iUsIJv2wbl02Zqu9a4
+	 98EXw6S8W7fXNMgTrpV/7n+oWh82HNVpgfSRjy5rOVdpGIyybGgalMOBEN1k1/6TGb
+	 v6x6Iu6JEG3zZltoUvuyb000zE+kpXMg3P0GQbc7vdv9Ci0ntkNn30JAkzv1y8c62h
+	 N49wMnjt84ZmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C60D552A18;
-	Fri, 11 Dec 2026 20:17:48 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6D21E529FE;
+	Fri, 11 Dec 2026 20:17:47 +0000 (UTC)
 From: Sai Sree Kartheek Adivi via B4 Relay <devnull+s-adivi.ti.com@kernel.org>
-Date: Sat, 12 Dec 2026 01:47:44 +0530
-Subject: [PATCH v14 11/20] dmaengine: ti: k3-udma: move inclusion of
- k3-udma-private.c to k3-udma-common.c
+Date: Sat, 12 Dec 2026 01:47:37 +0530
+Subject: [PATCH v14 04/20] dmaengine: ti: k3-udma: move static inline
+ helper functions to header file
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dma-upstream-v13-v14-11-016c68ce1fba@ti.com>
+Message-Id: <20261212-dma-upstream-v13-v14-4-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 In-Reply-To: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>, 
@@ -97,11 +97,11 @@ Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  Sebin Francis <sebin.francis@ti.com>, 
  Sai Sree Kartheek Adivi <s-adivi@ti.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=1366;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=7514;
  i=s-adivi@ti.com; s=20261124; h=from:subject:message-id;
- bh=UCqjKK7rc0DzbtVhEYMmSEuFqzU/BVroeJWc5GEa+xo=;
- b=+nBKDTHUdr18dHrmpRGcYgSvT6qf66eNUaW0Y1UtTPO0FEh1C/3oZAtrjCwnDOPdeS1y5CsHW
- uT/ouGu/mYABWMvviFolYIGp028OY4ZtFB4yQ0jS8PXw/mL/ajLbiI+
+ bh=VoiN4m4fUb2IwDag1eldNqOzW14PQveG4zy+/nOPlZY=;
+ b=i7QfSHFVG8Icrrbeg9cdtLDHjiIWTAGLLX4A2KhNaZbIZBUOEpPI1iuUfOIs7Z+0tazdWe/Va
+ tiM9D8n4vhICThGx1meR8fk6g+xl90t6CQv5DlNAp2nq2WV6skWAfMa
 X-Developer-Key: i=s-adivi@ti.com; a=ed25519;
  pk=EtOwVxmXDuYMgw3DqFtPDBpf8ZvbO89w1fJm4w5yPI8=
 X-Endpoint-Received: by B4 Relay for s-adivi@ti.com/20261124 with
@@ -112,41 +112,284 @@ Content-Transfer-Encoding: 7bit
 
 From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-Relocate the #include directive for k3-udma-private.c from k3-udma.c to
-k3-udma-common.c so that the code can be shared between other UDMA
-variants (like k3-udma-v2). This change improves modularity and
-prepares for variant-specific implementations.
-
-No functional changes intended.
+Move static inline helper functions in k3-udma.c to k3-udma.h header
+file for better separation and reuse.
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 ---
- drivers/dma/ti/k3-udma-common.c | 3 +++
- drivers/dma/ti/k3-udma.c        | 2 --
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ drivers/dma/ti/k3-udma.c | 108 ----------------------------------------------
+ drivers/dma/ti/k3-udma.h | 110 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 110 insertions(+), 108 deletions(-)
 
-diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
-index 5ef111b7b2cdf..7db2680d8c2d1 100644
---- a/drivers/dma/ti/k3-udma-common.c
-+++ b/drivers/dma/ti/k3-udma-common.c
-@@ -2539,3 +2539,6 @@ EXPORT_SYMBOL_GPL(k3_udma_setup_resources);
- 
- MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
- MODULE_LICENSE("GPL v2");
-+
-+/* Private interfaces to UDMA */
-+#include "k3-udma-private.c"
 diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-index c5de54d2a24a6..8a8e2b5e0f473 100644
+index 7a9c861efc07c..a14cd9270c8cb 100644
 --- a/drivers/dma/ti/k3-udma.c
 +++ b/drivers/dma/ti/k3-udma.c
-@@ -2850,5 +2850,3 @@ module_platform_driver(udma_driver);
- MODULE_DESCRIPTION("Texas Instruments UDMA support");
- MODULE_LICENSE("GPL v2");
+@@ -40,91 +40,6 @@ static const char * const mmr_names[] = {
+ 	[MMR_TCHANRT] = "tchanrt",
+ };
  
--/* Private interfaces to UDMA */
--#include "k3-udma-private.c"
+-static inline struct udma_dev *to_udma_dev(struct dma_device *d)
+-{
+-	return container_of(d, struct udma_dev, ddev);
+-}
+-
+-static inline struct udma_chan *to_udma_chan(struct dma_chan *c)
+-{
+-	return container_of(c, struct udma_chan, vc.chan);
+-}
+-
+-static inline struct udma_desc *to_udma_desc(struct dma_async_tx_descriptor *t)
+-{
+-	return container_of(t, struct udma_desc, vd.tx);
+-}
+-
+-/* Generic register access functions */
+-static inline u32 udma_read(void __iomem *base, int reg)
+-{
+-	return readl(base + reg);
+-}
+-
+-static inline void udma_write(void __iomem *base, int reg, u32 val)
+-{
+-	writel(val, base + reg);
+-}
+-
+-static inline void udma_update_bits(void __iomem *base, int reg,
+-				    u32 mask, u32 val)
+-{
+-	u32 tmp, orig;
+-
+-	orig = readl(base + reg);
+-	tmp = orig & ~mask;
+-	tmp |= (val & mask);
+-
+-	if (tmp != orig)
+-		writel(tmp, base + reg);
+-}
+-
+-/* TCHANRT */
+-static inline u32 udma_tchanrt_read(struct udma_chan *uc, int reg)
+-{
+-	if (!uc->tchan)
+-		return 0;
+-	return udma_read(uc->tchan->reg_rt, reg);
+-}
+-
+-static inline void udma_tchanrt_write(struct udma_chan *uc, int reg, u32 val)
+-{
+-	if (!uc->tchan)
+-		return;
+-	udma_write(uc->tchan->reg_rt, reg, val);
+-}
+-
+-static inline void udma_tchanrt_update_bits(struct udma_chan *uc, int reg,
+-					    u32 mask, u32 val)
+-{
+-	if (!uc->tchan)
+-		return;
+-	udma_update_bits(uc->tchan->reg_rt, reg, mask, val);
+-}
+-
+-/* RCHANRT */
+-static inline u32 udma_rchanrt_read(struct udma_chan *uc, int reg)
+-{
+-	if (!uc->rchan)
+-		return 0;
+-	return udma_read(uc->rchan->reg_rt, reg);
+-}
+-
+-static inline void udma_rchanrt_write(struct udma_chan *uc, int reg, u32 val)
+-{
+-	if (!uc->rchan)
+-		return;
+-	udma_write(uc->rchan->reg_rt, reg, val);
+-}
+-
+-static inline void udma_rchanrt_update_bits(struct udma_chan *uc, int reg,
+-					    u32 mask, u32 val)
+-{
+-	if (!uc->rchan)
+-		return;
+-	udma_update_bits(uc->rchan->reg_rt, reg, mask, val);
+-}
+-
+ static int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
+ {
+ 	struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+@@ -216,17 +131,6 @@ static void udma_dump_chan_stdata(struct udma_chan *uc)
+ 	}
+ }
+ 
+-static inline dma_addr_t udma_curr_cppi5_desc_paddr(struct udma_desc *d,
+-						    int idx)
+-{
+-	return d->hwdesc[idx].cppi5_desc_paddr;
+-}
+-
+-static inline void *udma_curr_cppi5_desc_vaddr(struct udma_desc *d, int idx)
+-{
+-	return d->hwdesc[idx].cppi5_desc_vaddr;
+-}
+-
+ static struct udma_desc *udma_udma_desc_from_paddr(struct udma_chan *uc,
+ 						   dma_addr_t paddr)
+ {
+@@ -369,11 +273,6 @@ static bool udma_is_chan_paused(struct udma_chan *uc)
+ 	return false;
+ }
+ 
+-static inline dma_addr_t udma_get_rx_flush_hwdesc_paddr(struct udma_chan *uc)
+-{
+-	return uc->ud->rx_flush.hwdescs[uc->config.pkt_mode].cppi5_desc_paddr;
+-}
+-
+ static int udma_push_to_ring(struct udma_chan *uc, int idx)
+ {
+ 	struct udma_desc *d = uc->desc;
+@@ -775,13 +674,6 @@ static void udma_cyclic_packet_elapsed(struct udma_chan *uc)
+ 	d->desc_idx = (d->desc_idx + 1) % d->sglen;
+ }
+ 
+-static inline void udma_fetch_epib(struct udma_chan *uc, struct udma_desc *d)
+-{
+-	struct cppi5_host_desc_t *h_desc = d->hwdesc[0].cppi5_desc_vaddr;
+-
+-	memcpy(d->metadata, h_desc->epib, d->metadata_size);
+-}
+-
+ static bool udma_is_desc_really_done(struct udma_chan *uc, struct udma_desc *d)
+ {
+ 	u32 peer_bcnt, bcnt;
+diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
+index 11d08adb0d69f..e65dacb68c19f 100644
+--- a/drivers/dma/ti/k3-udma.h
++++ b/drivers/dma/ti/k3-udma.h
+@@ -13,6 +13,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/spinlock.h>
+ #include <linux/ktime.h>
++#include <linux/io.h>
+ 
+ #include "../virt-dma.h"
+ #include "k3-psil-priv.h"
+@@ -451,6 +452,115 @@ struct udma_chan {
+ 	u32 id;
+ };
+ 
++/* K3 UDMA helper functions */
++static inline struct udma_dev *to_udma_dev(struct dma_device *d)
++{
++	return container_of(d, struct udma_dev, ddev);
++}
++
++static inline struct udma_chan *to_udma_chan(struct dma_chan *c)
++{
++	return container_of(c, struct udma_chan, vc.chan);
++}
++
++static inline struct udma_desc *to_udma_desc(struct dma_async_tx_descriptor *t)
++{
++	return container_of(t, struct udma_desc, vd.tx);
++}
++
++/* Generic register access functions */
++static inline u32 udma_read(void __iomem *base, int reg)
++{
++	return readl(base + reg);
++}
++
++static inline void udma_write(void __iomem *base, int reg, u32 val)
++{
++	writel(val, base + reg);
++}
++
++static inline void udma_update_bits(void __iomem *base, int reg,
++				    u32 mask, u32 val)
++{
++	u32 tmp, orig;
++
++	orig = readl(base + reg);
++	tmp = orig & ~mask;
++	tmp |= (val & mask);
++
++	if (tmp != orig)
++		writel(tmp, base + reg);
++}
++
++/* TCHANRT */
++static inline u32 udma_tchanrt_read(struct udma_chan *uc, int reg)
++{
++	if (!uc->tchan)
++		return 0;
++	return udma_read(uc->tchan->reg_rt, reg);
++}
++
++static inline void udma_tchanrt_write(struct udma_chan *uc, int reg, u32 val)
++{
++	if (!uc->tchan)
++		return;
++	udma_write(uc->tchan->reg_rt, reg, val);
++}
++
++static inline void udma_tchanrt_update_bits(struct udma_chan *uc, int reg,
++					    u32 mask, u32 val)
++{
++	if (!uc->tchan)
++		return;
++	udma_update_bits(uc->tchan->reg_rt, reg, mask, val);
++}
++
++/* RCHANRT */
++static inline u32 udma_rchanrt_read(struct udma_chan *uc, int reg)
++{
++	if (!uc->rchan)
++		return 0;
++	return udma_read(uc->rchan->reg_rt, reg);
++}
++
++static inline void udma_rchanrt_write(struct udma_chan *uc, int reg, u32 val)
++{
++	if (!uc->rchan)
++		return;
++	udma_write(uc->rchan->reg_rt, reg, val);
++}
++
++static inline void udma_rchanrt_update_bits(struct udma_chan *uc, int reg,
++					    u32 mask, u32 val)
++{
++	if (!uc->rchan)
++		return;
++	udma_update_bits(uc->rchan->reg_rt, reg, mask, val);
++}
++
++static inline dma_addr_t udma_curr_cppi5_desc_paddr(struct udma_desc *d,
++						    int idx)
++{
++	return d->hwdesc[idx].cppi5_desc_paddr;
++}
++
++static inline void *udma_curr_cppi5_desc_vaddr(struct udma_desc *d, int idx)
++{
++	return d->hwdesc[idx].cppi5_desc_vaddr;
++}
++
++static inline dma_addr_t udma_get_rx_flush_hwdesc_paddr(struct udma_chan *uc)
++{
++	return uc->ud->rx_flush.hwdescs[uc->config.pkt_mode].cppi5_desc_paddr;
++}
++
++static inline void udma_fetch_epib(struct udma_chan *uc, struct udma_desc *d)
++{
++	struct cppi5_host_desc_t *h_desc = d->hwdesc[0].cppi5_desc_vaddr;
++
++	memcpy(d->metadata, h_desc->epib, d->metadata_size);
++}
++
+ /* Direct access to UDMA low lever resources for the glue layer */
+ int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+ int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
 
 -- 
 2.56.1
