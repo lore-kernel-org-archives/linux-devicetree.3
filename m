@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032738;
-	b=H8Vs5WnoKJKbDelcvQKi+k46N6+ECpLRktcE2YhGSomahp+W70hkazK4H6/bGp516SUe
-	 zmTtJGzYeSAAA8DSgH32bvHcyucu91fERbQFpVbyA0J0qEEO4z99PbKsCmxY64VrfZqaQ
-	 xO9b2jpQ3wiFbpe/PWR9OExKWXHtKXwvjbfLI5j8mOqzNxEHrotlnosbBC0HIIharP5SY
-	 9GunjG25tbgyL4+pBo19B6b62VaDxdHHek34m+0Slz6YyX+Mw+F16kGYTctVXpQvDx7hk
-	 XBfc4RNnGbkxj7nuskI8leG93l9l3GzxXwkrDsCg5YHe7pWk6ZPkG1e+8K3qtFESLyA==
+	t=1797032933;
+	b=XsmhClRdWjj/Y9Br5CRGDspsY30W7HjhYkqjygRKJwVRhxpR/cAu3BnXZaY1ODMLhsEM
+	 q2M30qgCl85iRnRzoZiX36MJT/x7jsaYrgAeEiWR1ki9v6FoD3hWyCwXh/+ewZ21HGUIO
+	 mqvAxsjdArKs9tg2oKypemODKGU+en9e5UyF5qk1HHR6jpHdmXylq1Up3jvsmQWX723Ft
+	 ual1NwZZyF+BMY32NgmrKrhMmBvrK7utvCL+dVvoqS2W/UGO1Lgr7TQ1D0jKp9cRywPaQ
+	 4Foe2dxQUsgP7aBYLqBS7fSicByCNUnl3VauDFLXLgFV4YzB6S2YuWlJSIypV8e+7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032738;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4csH+4T+1kMyiaDdG/G0IfC05IPYpDp2IKkymk4ZddA=;
-	b=heKOkVDGibbt95ZvuakLnBQZJSzTEX+k5nF5woPsBKaZ8vaud2h2RUXCjyJyGzGZJXeZ
-	 L4p3P7Aj4ZSo25LTGhcXpZVEXXXviAfWAvt6/IwKs33d6Y9qJTUAFbZzIki1h+ZcUqPvC
-	 nmawF7qh6KokElIfmn+leeQUmwfTj8jyOwKHw36c37ndTBNM98dl/9mLcvmo/9SsArJFH
-	 nVjr1ze71/63r1wdass8DYCrenuJowNg15L9zXCVDsNZ+OwVLGmQzdTajsrmdIEHLHRgL
-	 K3OLqfj2dRji0vHssIKzw+zZqQmrcHRhc3pzxwFGWCxEs6LcBJ46lox6GCDt0cbt7jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1XV2Z0A3TQtdFcRira2uMh87fdZIrlTXEA8HjHpq1+U=;
+	b=yerHSZbhwZuKibGhp34wE8TGTQLDtYHbp7pA+aF/zbRqgWyy9IDUsqblSlq4CE6QCJ4d
+	 uFFbL0NPFWckhxcK4OQG/faRWFi1uoctX8mYFnlk/MqIDZDr8mShgjBvyaGpjtbRZx8fL
+	 fqSBuPSHQ/nV6u1MWx2sD8taSOSsMlNHYy7NVZZmERI+5i1UXtTeai8stEtDtlfg8UKF6
+	 uIMpYxbkvROss6wiiZ47NLWYWp6PKp4sTVQH5ABgabWgeUe6hJ+1xQ6I0UiWzklcYMfaO
+	 C4ho8XTfCfbjI5AOABhQEcAOFtdE5st4LpGyda5P435J0SYU2ck83+qrzGUeGIYWSbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="XiunPX/+";
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBvInWuw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7052F606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 23:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7052F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75628606A31A;
+	Fri, 11 Dec 2026 23:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=XiunPX/+
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id A28574015B;
-	Sat, 12 Dec 2026 10:45:32 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797032732;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4csH+4T+1kMyiaDdG/G0IfC05IPYpDp2IKkymk4ZddA=;
-	b=XiunPX/+UWzKiNgSvKv+qXDcbOyk9uA9k8EJJdTxmFtBIbrIccg1Zl60TXyL3ZPkjugBls
-	geVGFOSTzVd386tmmIA7FPXbkN6y1Ifz5PpM8z0oYE/qW8Pfej9bNjvCHXFV7aWmRTn7ri
-	kdcGRwM4N8jTSwR1Kofy8KGKaUm9ggTUhjmVs+ScUnTWSfKGV4gy11w5u+61uA4RU8AI29
-	xmQxPI7cSPn349lwi02D5I8jSHxUMyGa1fmJ+DNakbEdfwAN35p4+z8+JUF3eKUEq6bDMA
-	XCm4/TsZTrvWtdTp3hAdPqn0i9IWO7BumuDcF0B+qQR+TEobjM50MNozi7J3sQ==
-Message-ID: <82c6ecf3a7ee678f8e400897535259674a4251f9.camel@d-silva.org>
-Subject: Re: [PATCH v4 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4
- Pro board
-From: Alastair D'Silva <alastair@d-silva.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev,
- robh@kernel.org, 	conor+dt@kernel.org
-Date: Sat, 12 Dec 2026 10:45:32 +1100
-In-Reply-To: <sashiko-outbox-262964@kernel.org>
-References: <20261211085430.3084217-1-alastair@d-silva.org>
-	 <20261211085430.3084217-3-alastair@d-silva.org>
-	 <sashiko-outbox-262964@kernel.org>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBvInWuw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39DF1F01563;
+	Fri, 11 Dec 2026 23:48:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797032933;
+	bh=1XV2Z0A3TQtdFcRira2uMh87fdZIrlTXEA8HjHpq1+U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mBvInWuwn44+nRiDmhXeg5V3wp4mhT0L2zLSdCzINIXN9qk01rMDpoWKi37xqwSVF
+	 Pb/58caMA1Pgw5enz7+J/jDOHbpp8wzbZl5FRL6Vpj2SWvX8r7eM9jzJPXVzV0LtUu
+	 Yg/jOI+EXZ8++1a/NpeoM8ASBHvJcnXqTDgi+P08YxDyAsWCKDbE/p1pZBfrX0SoIP
+	 Lh0GDZ+qzqiJMwK34XxtcXs5ae09FUVU54VyLdY9fcm9FtUUb5LyyhoAliGApVXCBx
+	 2T0/wlaRMFJhHokJ2rO5Raw6Col9tizt4dEzZwYiKCjdBonerjMfreHQ3HTI98TX2T
+	 E3djvSyyKiQLw==
+Date: Fri, 11 Dec 2026 23:48:45 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Petr =?UTF-8?B?xaB0ZXRpYXI=?= <ynezz@true.cz>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Petr
+ =?UTF-8?B?xaB0ZXRpYXI=?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: pressure: add InvenSense
+ ICP-20100
+Message-ID: <20261211234845.60f8b276@jic23-hlaptop>
+In-Reply-To: <20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
+References: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
+	<20261211-submit-iio-testing-icp20100-v3-1-c4491aab3628@true.cz>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,132 +65,154 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2026-12-11 at 09:10 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] arm64: dts: allwinner: bldo3/bldo4 voltages contradict 0.8V
-> =C2=A0 rail names
-> - [Medium] arm64: dts: allwinner: vcc-efuse (dldo1) omits
-> =C2=A0 regulator-always-on
-> - [Low] arm64: dts: allwinner: SoC pinmux node r_i2c2_pl_pins defined in
-> =C2=A0 board DTS
-> --
->=20
-> commit 6c36d6c39127557f20a08cbdc1a350c840776980
-> Author: Alastair D'Silva <alastair@d-silva.org>
->=20
-> arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
->=20
-> This commit adds the initial devicetree for the Xunlong OrangePi 4 Pro
-> board, enabling UART0, MMC0, the AXP318W PMIC and its regulators on
-> R-I2C0, the HYM8563 RTC on R-I2C2, and the status LED.
->=20
-> > diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.d=
-ts
-> > b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> > new file mode 100644
-> > index 0000000000000..1af2c4370eaa8
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> > @@ -0,0 +1,371 @@
->=20
-> [ ... ]
->=20
-> > + bldo3 {
-> > + regulator-name =3D "vdd08-ufs";
-> > + regulator-min-microvolt =3D <1200000>;
-> > + regulator-max-microvolt =3D <1200000>;
-> > + };
-> > +
-> > + bldo4 {
-> > + regulator-name =3D "vdd08-hdmi";
-> > + regulator-min-microvolt =3D <1800000>;
-> > + regulator-max-microvolt =3D <1800000>;
-> > + };
->=20
-> [Severity: High]
-> Are the voltages on bldo3 (1.2 V) and bldo4 (1.8 V) right for rails named
-> vdd08-ufs and vdd08-hdmi?
+On Fri, 11 Dec 2026 21:51:36 +0100
+Petr =C5=A0tetiar <ynezz@true.cz> wrote:
 
-Re-checking the V1.3.2 schematic, VDD08-UFS and VDD08-HDMI
-are both supplied by DCDC2 (0.8 V), not BLDO3/BLDO4:
-- bldo3 is unconnected -> changed to empty `bldo3 { };`.
-- bldo4 supplies VCC-1V8-AUDIO at 1.8 V -> voltage is correct; renamed
-  to "vcc18-audio".
-- bldo5 supplies VCC-PG at 1.8 V -> voltage is correct; renamed to
-  "vcc-pg".
+> From: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+>=20
+> The ICP-20100 measures barometric pressure and temperature. Describe
+> its I2C and SPI connections, SPI peripheral properties, and optional
+> interrupt. Require both supplies because VDD powers the sensor core
+> and VDDIO powers its digital interface.
+>=20
+> Signed-off-by: Petr =C5=A0tetiar <petr.stetiar@prplfoundation.org>
+A couple of minor comments inline.
 
-I also fixed cldo4 (unconnected -> `cldo4 { };`) and aligned the
-remaining bank supplies (vcc-pg, vcc-ph, vcc-pi, vcc-pj, vcc-pm) with
-the schematic.
+Thanks,
 
+Jonathan
+
+> ---
+>  .../bindings/iio/pressure/invensense,icp20100.yaml | 84 ++++++++++++++++=
+++++++
+>  MAINTAINERS                                        |  6 ++
+>  2 files changed, 90 insertions(+)
 >=20
-> cldo2 already defines vcc18-hdmi at 1.8 V, which points to bldo3 and
-> bldo4 being 0.8 V rails.=C2=A0 With both min and max voltages set,
-> machine_constraints_voltage() reprograms both outputs at PMIC probe even
-> without consumers, risking overvoltage damage to the SoC.
->=20
-> If the schematic really wires 1.2 V and 1.8 V there instead, the vdd08-*
-> regulator names should be updated to match.
->=20
-> [ ... ]
->=20
-> > + dldo1 {
-> > + regulator-name =3D "vcc-efuse";
-> > + regulator-min-microvolt =3D <1800000>;
-> > + regulator-max-microvolt =3D <1800000>;
-> > + };
->=20
-> [Severity: Medium]
-> Should dldo1 (vcc-efuse) have regulator-always-on?
+> diff --git a/Documentation/devicetree/bindings/iio/pressure/invensense,ic=
+p20100.yaml b/Documentation/devicetree/bindings/iio/pressure/invensense,icp=
+20100.yaml
+> new file mode 100644
+> index 000000000000..2f42b6028a38
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.=
+yaml
+> @@ -0,0 +1,84 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/pressure/invensense,icp20100.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: InvenSense ICP-20100 Barometric Pressure Sensor
+> +
+> +maintainers:
+> +  - Petr =C5=A0tetiar <ynezz@true.cz>
+> +
+> +description: |
+> +  The InvenSense ICP-20100 barometric pressure and temperature sensor
+> +  supports I2C, I3C and SPI.
+> +  Datasheet:
+> +    https://product.tdk.com/system/files/dam/doc/product/sensor/pressure=
+/capacitive-pressure/data_sheet/ds-000416-icp-20100.pdf
+> +
+> +properties:
+> +  compatible:
+> +    const: invensense,icp20100
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    description: The INT pin is open-drain, active-low.
+> +    maxItems: 1
+> +
+> +  vdd-supply:
+> +    description: Sensor core power supply.
+> +
+> +  vddio-supply:
+> +    description: Digital interface power supply.
+> +
+> +  spi-max-frequency:
+> +    maximum: 12000000
+> +
+> +  spi-3wire: true
+> +
+> +  spi-cpol: true
+> +
+> +  spi-cpha: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - vdd-supply
+> +  - vddio-supply
+> +
+> +dependencies:
+> +  spi-cpol: [ spi-cpha ]
+> +  spi-cpha: [ spi-cpol ]
+> +
+> +allOf:
+> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        pressure@63 {
+> +            compatible =3D "invensense,icp20100";
+> +            reg =3D <0x63>;
+> +            vdd-supply =3D <&vdd>;
+> +            vddio-supply =3D <&vddio>;
+You have a few examples, so I'd exercise a bit more of the binding.
+Throw an interrupt in one of them for instance.
+
+> +        };
+> +    };
+> +  - |
+> +    spi {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        pressure@0 {
+> +            compatible =3D "invensense,icp20100";
+> +            reg =3D <0>;
+> +            vdd-supply =3D <&vdd>;
+
+Perhaps put a few of the other spi bits in this example.
+
+> +            vddio-supply =3D <&vddio>;
+> +            spi-max-frequency =3D <12000000>;
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d748974b429f..84441e8f7807 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14020,6 +14020,12 @@ W:	https://invensense.tdk.com/
+>  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
+>  F:	drivers/iio/imu/inv_icm45600/
+> =20
+> +INVENSENSE ICP-20100 PRESSURE SENSOR DRIVER
+> +M:	Petr =C5=A0tetiar <ynezz@true.cz>
+> +L:	linux-iio@vger.kernel.org
+
+Drop the list from here. The generic matching to the top level IIO=20
+entry will provide that. There is a patch on list to remove all of
+these from individual drivers.=20
+
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.ya=
+ml
+> +
+>  INVENSENSE MPU-3050 GYROSCOPE DRIVER
+>  M:	Linus Walleij <linusw@kernel.org>
+>  L:	linux-iio@vger.kernel.org
 >=20
 
-Yes, added `regulator-always-on;` to dldo1.
-
-> Without a consumer or regulator-always-on, regulator_late_cleanup()
-> disables dldo1 30 seconds after late_initcall_sync() if firmware left it
-> enabled.
->=20
-> Because the allwinner,sun60i-a733-sid binding has no supply property and
-> sunxi_sid.c requests no regulator, powering off vcc-efuse can break later
-> SID/eFuse reads.=C2=A0 The sibling sun60i-a733 Cubie boards all keep dldo=
-1
-> marked regulator-always-on for this reason.
->=20
-> [ ... ]
->=20
-> > +&r_pio {
-> > + /*
-> > + * Specifying the supply would create a circular dependency.
-> > + * vcc-pl-supply =3D <&reg_aldo1>;
-> > + */
-> > + vcc-pm-supply =3D <&reg_aldo1>;
-> > +
-> > + r_i2c2_pl_pins: r-i2c2-pl-pins {
-> > + pins =3D "PL10", "PL11";
-> > + function =3D "r_i2c2";
-> > + allwinner,pinmux =3D <3>;
-> > + };
-> > +};
->=20
-> [Severity: Low]
-> Should r_i2c2_pl_pins live in sun60i-a733.dtsi with /omit-if-no-ref/
-> rather than in the board DTS?
->=20
-> All other Allwinner arm64 peripheral pinmux groups, including
-> r_i2c1_pl_pins, are defined in the shared SoC dtsi.=C2=A0 Keeping this on=
-e in
-> the board file means future A733 boards using r_i2c2 on PL10/PL11 would
-> have to duplicate it or modify this file to avoid label collisions.
-
-Agreed. Since sun60i-a733.dtsi is still in flight, I will coordinate
-moving `r_i2c2_pl_pins` into sun60i-a733.dtsi (with `/omit-if-no-ref/`)
-or move it once the SoC DTSI lands.
-
-These fixes are queued locally. Because bldo3 is unconnected and
-bldo4/bldo5 already use 1.8 V, I will hold off on sending v5 until
-further reviews are received.
-
---=20
-Alastair D'Silva
