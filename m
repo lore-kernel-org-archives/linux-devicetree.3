@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000541;
-	b=L4a1wtBQcn+qGsAkrTaevpXm854jsGJtEquhLqTKWHKLONV1bKINm0lzfGk5QpZqpfrd
-	 Hk6H9/E9Q87Hbljt7+WJF4yXaeDzccL5g9k4oO3epX/+WJVK7CXfJjZXvonszMI31F0Fj
-	 AFpwi9lbJvQRGtCE6e4uBTPOTUhPilRCGBYHq+RLDAU5F+sBL1HGxeFmFyRD2o5uzLDY7
-	 Ly9zT/F1cGiRyURznimBUgRZ3+Efoq2w0aDK1iPA75C8TnVGZZruiQf3Y75Z8M1v9593y
-	 L5pRYxalB1sFQTmAXWzjDIvnjaWM9lhxcW+tz5pcSG/mjCqR8kmly+dCkOrqFBBxiCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000541;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kr1ksqO3jXzmstP9rCW5g7z+u7U2TCo1MkzShwLPEtc=;
-	b=grP6Vh3RIS7egmJThR2O9NhNOXOxfq+W5CD3A9XQKGwUzk58xA7knvF8HTHQgK4pVxKO
-	 0d9QfziKft6UPa0zSDeT059IOfm0rjTFzPeRu5iy8bT4UkMLzMMjt9fSw4iaW2/dWIc4H
-	 6LlxeROPbrV6ZOD0uRwAXRMqRjQ35TvNrGum4pVFEpj8XDoxV1UjAmQl40OSh1r/vkp5g
-	 OK/krGjWTD8qAVMhtpfiTJGuysIFEju5/X1a3yx8cpXTfYucg+iHE0d05D0XuHQD0j/rZ
-	 Lh0nL4r8zBxa40/0tfvfn4S+dkhfSbJVaegEVG+dRTtL7hc+XpigkZyKnFzPLZa/OFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED9XBEVP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C681B606A31A;
-	Fri, 11 Dec 2026 14:49:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED9XBEVP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797000541;
-	b=RX1dXy4W5y6yMO/tsqdtyhQActeTN0dZ+GjsBXUUu/blyIJboU3eCgE4fAuZLARYAvfe
-	 sU5LT+RqZIxn9851uiRzqDkMNum9885XiBhBckiNunSPwu0hz2zq1ZT3+F+zlAddJmldE
-	 GI3V8XoEhmOv/Ig5kltcYD5DyyFBVCBlANEttkX8cZkIzpBzq1yo05P8M6O3IZNiuBqq4
-	 Nfa1tMI5Amimo5WUFBWKfKTwZonr/MiCpGN4P+FpiEpTmhvpQVWJFfiFoy6fwC9mXQYub
-	 zc6Sd2XwfDnRCIqs+RR718aOhUCXfCYNUD6zqgPoAPm5yQDTjOQ8ROEJNhQwZEaI1Ww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797000541;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kr1ksqO3jXzmstP9rCW5g7z+u7U2TCo1MkzShwLPEtc=;
-	b=1Zq4xD2GBVMGsX9wWmdyq9RrMT1Y8QpV8gf9WkFuk/LVa93bHV07R1P/qeKt54qAsukK
-	 4BsWbACsMT/KTH/3FbNSCfn6C38Iwc98lJglR33u7L7PnR3e+ut0xr3X1LWHDQ0iQHzVW
-	 rJuqPm77WHBiEqPda7Jh2jx6jlDg9rJyNWzS6aIIP+k5gCLnwL0JRHK0M5F4Rm1jj10aW
-	 xWe/+f1rCkNKtibEouAzs/WWDt0k5lZUNW/CalaN9ScPzCUS1qABDIYeZej5teknQOl+K
-	 tc4wnqG/AClpA7YNpW8lbEVCh5bbDBzEs/YA8mQ0ykAMTvGkC1EpsDbE3NozrcD+3JQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797000548;
+	b=MrX118u4ZKIV7b5KrDyfa08sYQig6dCxumIPSDLZ0nmeky3szVa1aeijcMqNoWeo+sgw
+	 TTMhdFpy9ztTDnWy9iqIXzf6ru/hBcqui/6EYv5jYzuTKohytizq9Fc5cmyaXkeqj0PM3
+	 asec/KqC1wTvJaahytiqfTxH+2m+GtccHpCuWcWjKSWvUoGWeuII8ShnQ2iuwjz2QWYQu
+	 I4BAUxX3XIHG4jPp80j6VhptHSIwbl0YdG9DlhGhWSysHoIc6FzhQQ/cWdOFAphkwfe1b
+	 FeWd8/LN9OKMBfxwbawYAkrCW5r4GjITObxnWHFrqfWhZUcxzSBzNOlxhJJBkKVnFCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000548;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=PM3YOyT35okv8fRNqdVxMMqa+LvBGHRgu3cSe2uqOtw=;
+	b=soFDTg7Qbh5stfUQhB1v1l+qUG2qyggZoZD/O+FLd+TgYmMa5nfD1P3y8XSa6520+zC1
+	 FRzTlz2ot9gliyrScKG0HF9o+RDBFXk54YjwxckiApmtBbDHHp2Z3iZ0hKEcJgIDmGAgb
+	 fSMnoSfov7ynIgRxcUAU8bbjQT7ergfUpN+xM8sxHNM74b4HLdpNZEn6Va2DcJ6eftqgm
+	 HC2Z311et5/ejr6Ui8tGBYuq9KcXgv9H4bW046Gw7KOBAZWqx+jEPxJrEsOHXEZqfyLU1
+	 Z67L+xpxB/hr8HTNte/BwRAbb09C6n8DOVJJC3CsoPUmHgVYo/0B4lSQKAPYxpHdnwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LCFtBNja;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B3AA1F01564;
-	Fri, 11 Dec 2026 14:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000541;
-	bh=kr1ksqO3jXzmstP9rCW5g7z+u7U2TCo1MkzShwLPEtc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ED9XBEVPH3M2KgpgyLb/Ggmu4Fg+h3QaNFDT9ab4+k8FlSJBKb0bYwB8FROCmOdpx
-	 B1GuHixqyI7VRbuv7xF8qGpoKw6yoHtQ03Jz8q0zRLpwwozOEU42zLxpo3ILISjiHH
-	 pkb4QPcBdqpAwV+11pBigZpAKR0USbUkTNjtPF25MmYnFdBa4W2V15Jsgl+riPpuv2
-	 Pksb9fVJPvoLoExCRcD/pfShN+8QinDiCbVab5PmMzeXcwflEJ57ECw8U+/D8rHA7I
-	 kATYXNFnoHohgf7oFebKf1bzs3HKFkLqy5otsjV2PejjOPQPTUl/FpNFDyHkuxoTnu
-	 AV54eumUZ3HCg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8924252895;
-	Fri, 11 Dec 2026 14:49:00 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Fri, 11 Dec 2026 14:48:51 +0000
-Subject: [PATCH 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E61606A31A;
+	Fri, 11 Dec 2026 14:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E61606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LCFtBNja
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id ECF264E4196E;
+	Fri, 11 Dec 2026 14:49:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A28DE60223;
+	Fri, 11 Dec 2026 14:49:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1288811ED085E;
+	Fri, 11 Dec 2026 15:48:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797000543; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=PM3YOyT35okv8fRNqdVxMMqa+LvBGHRgu3cSe2uqOtw=;
+	b=LCFtBNjaLQx4BkN45acNplvITE3hSFuqLmCMLDcO5lM0IK/PEKEp79/9tiSJ06a7SWQIGX
+	oa8Jvz0uZy2u5/JaLvbk54tBnqYstrApFo8lk4wfUo9zt12y4Atwz6UQjpyyBREYAFz1oA
+	EGRA0HSP/wkgLLO6ZVXrrSrcH4XZi0uD1NTmQJyFu67D6ed7fD7eX9EsNscJEa1D9aXOJp
+	JMhWx5Z8tBRjRajVZt9w4dJbZkwaYB0lJ2CFbFohw15LJelF4j6W3cPvnOPWJEl4abDVYY
+	33SPizXnEw9gHLDIYngPbbjg1qZjhYNbdO58WljM9KDFwtfTn2MUAIvFxG0/4A==
+Message-ID: <71acd8ae-5048-4fc0-ae22-6c27ca74691d@bootlin.com>
+Date: Fri, 11 Dec 2026 15:48:51 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,65 +62,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-gpio-wdt-enable-gpios-v1-1-6b5ff55f5b0d@wizle.tech>
-References: <20261211-gpio-wdt-enable-gpios-v1-0-6b5ff55f5b0d@wizle.tech>
-In-Reply-To: <20261211-gpio-wdt-enable-gpios-v1-0-6b5ff55f5b0d@wizle.tech>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robert.marko@sartura.hr>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797000539; l=1255;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=UdQPodfwyzHrCkvJXWsjSSzHePninp56CjueawdciwE=;
- b=ID2K/sxACt4Jly04X6xAc5QT4g/fDdAH0UBi04bzwcrJg3P6M6Y/MCkzKN1x9orWUSCnS64N0
- VM8sa/zm2kSA5zIpnBe1LQ72Jw3fQd9Qc6+0KeSCZCcUP+XOsEYMN4h
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
+ port multiplexer
+To: =?UTF-8?Q?Marek_Beh=C3=BAn?= <kabel@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, davem@davemloft.net,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Gregory Clement <gregory.clement@bootlin.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+ Christophe Leroy <christophe.leroy@csgroup.eu>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>,
+ Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
+ Daniel Golle <daniel@makrotopia.org>,
+ Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+ Frank Wunderlich <frank.wunderlich@linux.dev>,
+ Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
+ <axk2gdWw1w_WudUN@solitude> <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
+ <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+ <axqVb6gEUMpzE13C@solitude>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <axqVb6gEUMpzE13C@solitude>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Hi Marek,
 
-Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
-resets the system only while those lines are asserted. The TPV706 on
-the TP-Link SG2218 switch needs two active-low lines.
+On 12/10/26 13:39, Marek Behún wrote:
 
-Describe them as enable-gpios. They have to stay deasserted until the
-watchdog is fed, so a gpio-hog cannot drive them.
+> Maxime, I am confident that your board is revision 32+,
+> I remember I specifically sent you such board in order for
+> you to be able to play with this.
+> 
+> Turris Omnia (rev 32+):
+> 
+>     +----------+
+>     |          |
+>     v          |
+>    MCU--+      |
+>         |      |
+> 	v /---SFP
+>   MAC - MUX
+>           \---PHY - RJ45
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
- Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml | 7 +++++++
- 1 file changed, 7 insertions(+)
+Yo this is nice !
 
-diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-index ae85f1b39206..d5975e973ada 100644
---- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-@@ -18,6 +18,13 @@ properties:
-     description: gpio connection to WDT reset pin
-     maxItems: 1
- 
-+  enable-gpios:
-+    description:
-+      GPIOs that gate the reset output of the watchdog. It resets the system
-+      only while all of them are asserted.
-+    minItems: 1
-+    maxItems: 2
-+
-   hw_algo:
-     description: The algorithm used by the driver.
-     oneOf:
+This makes me wonder if I shouldn't be sending the GPIO mux first
+then, between this and Nicolò's remarks, it would help a lot with
+the reviewability, albeit making the series larger.
 
--- 
-2.39.5
+Let me give this a shot and submit a V2 then, this is cool !
 
+Maxime
 
