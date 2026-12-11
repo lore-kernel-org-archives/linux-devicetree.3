@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962812;
-	b=jgGfwag78DWumkwm+v+77gylaFOWPuiAhwEj/uTSzpHXpd7TBXb/VRqsGCbcBhZE2IDc
-	 GE3sDmgadEgtCgwpSnf3VH0ipVpEUoOdwkbx5hmaTGIeZ80n4YQirI/rFh5O+7U7hrg2d
-	 mGzpwtHOOI6pLCAjQ9TQ9/5JiUgjmets5u5br7FaNFHDtlH9LUZHLBaVLLNHskaTl/cXV
-	 HeR+8IVtJRlGsTTXAWaarNp2eUr+DOhYQGt8PpgsU8BvM6jLhHL8op+4q2UTFGhVF66Ud
-	 C1j43jssY/ZvmLmqomB6nER/x+W707SkljqN/JjvqMeatK4ift+DhzwQMyYgSe6CfFg==
+	t=1796962974;
+	b=XnU0vqVRLO/zsZdXT56YN6psLNYcvrFsGavuAOLz36gbOvOY5XYR4Mj6eqP5iEGpQoWQ
+	 1FxwtpG3yL7rrZtU4eKvJWLqPSKjV449GUxghWB/pkQtm1kXIOrqb9XLYEx5GVaJ8fybL
+	 oB+K6WQck19Q/8flJvEo9p+mFFqvmkw5SznVquSn8zzPgTSgwOZNc+UgPCqro88gQzCLE
+	 bhQDYc3AADbUAF+OiXBgqtUqnc6dNDjHIIV1gozskCowIVMM92oXRa7TJuIg+r84TTzWi
+	 lNbJxZmize/58KdqkK42tudufuYJ1wqCy1jnhNMwL7HASkgfE2baDsPIJDjbWzzwBQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962812;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
-	b=ixOfVNth/DOg6GE1CR+W95KqXEuh3DQZMDLyvG5q8Bp2CgS9wdqt+ShcnIFEzXRrkpiY
-	 8mC1RwjRqvpN4IxXk9ml1iP+1zLZxg0o7PFSAfDdHmDuuN3660Q27IME80Ix39M8wCuRY
-	 MdhamQHt5Myd675tAcU9lwfKuzbsS9QIFaku8bbU+gKrYrdVOOmeLA+dQ0grTGnxeFXzF
-	 BxcQpJxK/FgjmLDWnjSaBityMt1FwHZK9FSqOgtGHuMLFqJVvNLygmYq/J9g7LW1szBPH
-	 vlD+6Z5tAcu5uNIoxVmMr84jkXFSfgY4teCLLdO1n2VmpPgYRfcNT0g2JKSThCfHQoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962974;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uZd7QE420YNOt615DOu0b0F7pLTQx+vuSWqE02NQPNc=;
+	b=BNIwGnv49Wmj6KfEfoGmw/joIEX5zZ03yYj4bhQcd7f3XlLush+6esqY5uqd8yhqdpD6
+	 ItLRgR8gtxIwt/4TraCHD9t53tvBt3ooIpPM5hDfuX5KkAS3fy7Enh8S+ITGKVGl1o1GW
+	 jc2Z1QbXD4hA5X1LeeUyUj2YFOdig4grVlfHgMIYSx1iCgSjtwXFBQ3vH5XP42iM+xlSu
+	 4+7T7zW3/3hzWzvVBCDtMJQcMBe6VXhKzTtpYXrBH4VEWafyMYyOEvJiqCg3rVdczW3Jo
+	 x/bpiepxU2xtCtau5QkQcpVUmHue4+hFMotoQvDoCC6wd6IN52TyD8TcnGmGVacCSBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWUd9aW5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52528606A325;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E770B606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2780C1F0092B;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWUd9aW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6691F0092B;
+	Fri, 11 Dec 2026 04:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962812;
-	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hbkrSzYlviRTJn6viMmtIyCR0J6Qpygc8BvHVSKElsaBKLk3dX7jCXJZhffPraTff
-	 glSry/3vwZr+tttPaYHC3MdNMdQhXu4Tcx9KnixZ4t1nnyrJr6y/v69CgJEGH3OIL0
-	 WpiGx1k2m9zJrrFHt8APUDYEl5QkA2cHgh7YO/Yx6mkQrkPI9v17OvRnJfIkbejuU7
-	 XcoWHSLUAnVMlZS3fuFnayLAAGQb9gG1CoNwywJgt2AyWBS/tGX4jSU5QDZtdzTCwP
-	 olH1MEgIaRUoAx3gNZVZTEbGOQvProkUUstYFUEBsx81JjG24Cg9y4Hn51e9CeB3AD
-	 BVOfTUI2lHO1g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBB03803221;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796962973;
+	bh=uZd7QE420YNOt615DOu0b0F7pLTQx+vuSWqE02NQPNc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZWUd9aW5KjHssDrddhzx0vqQ2xKSF/OacPY5B02/fRyqrEpPg2SzPA5YWXOeWPWI4
+	 55MT+jOAyqNb/M+ZuWFB9ZY4UdpIgiaueUzLN1Jl2DJzPqKhAtcszLlXL50cTh+QD0
+	 3i7QzXHCznutnbONpMaP00oQX4G+eQ0VtyBXZGLmnSAzymbdxSzB/TRa9BTM3EBLka
+	 Fu6Nze6yOBJeMABJHn7hIjUi7qh91JxdSztIvjvkky+t5fdo4AGhqehrYBLRxjtt7z
+	 xlMc+f01b60p11Q050WqMzdZ+qdVE0tMWqyHp5PXT2SuCCv+GkmLLqHHfXuTDSRZBk
+	 UiZfhuyydKZNw==
+Message-ID: <sashiko-outbox-262569@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Akhilesh Patil" <akhilesh.patil@linux.dev>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,79 +60,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
- and
- RZ/N2H SoCs
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179696281090.4064330.10664830213933835581.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 04:20:10 +0000
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Prabhakar <prabhakar.csengg@gmail.com>
-Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- hkallweit1@gmail.com, linux@armlinux.org.uk, willemb@google.com,
- horms@kernel.org, p.zabel@pengutronix.de, geert+renesas@glider.be,
- magnus.damm@gmail.com, linux-renesas-soc@vger.kernel.org,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
+Date: Fri, 11 Dec 2026 04:22:53 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] MAINTAINERS: AOSONG ACD10 entry is placed out of alphabetical
+  order
+--
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit 9d514bb219053c8edc42fbfb16ddaf333a9b0976
+Author: Akhilesh Patil <akhilesh.patil@linux.dev>
 
-On Wed,  2 Dec 2026 09:33:41 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> Hi all,
-> 
-> The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
-> RZ/N1 A5PSW, but with a different port topology, additional clock and
-> reset resources, and different tag control-data semantics.
-> 
-> [...]
+dt-bindings: iio: chemical: Add aosong acd10
 
-Here is the summary with links:
-  - [net-next,v6,01/15] net: dsa: tag_rzn1_a5psw: Drop redundant ETH_P_DSA_A5PSW definition
-    https://git.kernel.org/netdev/net-next/c/90fa9380a06e
-  - [net-next,v6,02/15] net: dsa: tag_rzn1_a5psw: Fix RZ/N1 tagger module alias
-    https://git.kernel.org/netdev/net-next/c/c866d0cf1c78
-  - [net-next,v6,03/15] net: dsa: tag_rzn1_a5psw: Add RZ/T2H ETHSW tag protocol support
-    https://git.kernel.org/netdev/net-next/c/96a7c38bfe06
-  - [net-next,v6,04/15] net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
-    https://git.kernel.org/netdev/net-next/c/42b71934c909
-  - [net-next,v6,05/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Reject the "ports" node
-    https://git.kernel.org/netdev/net-next/c/65071e4420db
-  - [net-next,v6,06/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Limit port reg values
-    https://git.kernel.org/netdev/net-next/c/640a3d92de31
-  - [net-next,v6,07/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Add RZ/T2H and RZ/N2H ETHSW support
-    https://git.kernel.org/netdev/net-next/c/6ea725111e91
-  - [net-next,v6,08/15] net: dsa: rzn1-a5psw: Add support for optional reset control
-    https://git.kernel.org/netdev/net-next/c/d8d984a61d89
-  - [net-next,v6,09/15] net: dsa: rzn1-a5psw: Add support for optional timestamp clock
-    https://git.kernel.org/netdev/net-next/c/6ce02f366d8a
-  - [net-next,v6,10/15] net: dsa: rzn1-a5psw: Make use dev_err_probe()
-    https://git.kernel.org/netdev/net-next/c/b78b2fb66c9a
-  - [net-next,v6,11/15] net: dsa: rzn1-a5psw: Get switch configuration from OF data
-    https://git.kernel.org/netdev/net-next/c/53cc5b8c46ef
-  - [net-next,v6,12/15] net: dsa: rzn1-a5psw: Add fixed frame length workaround for management port
-    https://git.kernel.org/netdev/net-next/c/1fddf8549b5b
-  - [net-next,v6,13/15] net: dsa: rzn1-a5psw: Get register layout from OF data
-    https://git.kernel.org/netdev/net-next/c/b8b669f77160
-  - [net-next,v6,14/15] net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
-    https://git.kernel.org/netdev/net-next/c/537da44e8c18
-  - [net-next,v6,15/15] net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
-    https://git.kernel.org/netdev/net-next/c/a2ea4332063e
+This commit adds the Device Tree binding schema for the Aosong ACD10 CO2
+sensor and adds a corresponding entry to MAINTAINERS.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 3ee846e37066d..0677017bcaf5a 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -4087,6 +4087,12 @@ S:	Supported
+>  W:	http://www.akm.com/
+>  F:	drivers/iio/magnetometer/ak8974.c
+> =20
+> +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> +
+>  AOSONG AGS02MA TVOC SENSOR DRIVER
+>  M:	Anshul Dalal <anshulusr@gmail.com>
+>  L:	linux-iio@vger.kernel.org
 
+[Severity: Low]
+Should this entry be placed in alphabetical order instead of under the
+Asahi Kasei section?
 
+Although the existing Aosong entries nearby are already misfiled here,
+MAINTAINERS requires new sections to be kept in alphabetical order for
+scripts/parse-maintainers.pl --order.  Alphabetically, this entry belongs
+between the AOA (Apple Onboard Audio) and Apex Embedded Systems entries.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796958811.gi=
+t.akhilesh.patil@linux.dev?part=3D1
