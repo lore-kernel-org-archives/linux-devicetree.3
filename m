@@ -1,102 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797016646;
-	b=mnPzJk2Ur5M0ftNmT4AwtrVZPPH/BJqPz4F2dxOPgJfyfIDYlc3xFKrkurcgqNYsaeo6
-	 Y23skdOtZNYGqwG7Xqs0THY937amKFGOG4EVHZFl1Hh5Ud2gyu9S/JDqQO6/BGtKpF0Fd
-	 pSeAxC72R8r+SQP61+ATKRQa2+jT5F76uFfN6mZ6zXn4XS09HVKK4gegLY7lMwiDEKFVs
-	 Zu4GI7xyh4Rtu+sEpuYqQrEiA8neDpkf2NG6olsPWAD6EQ3u3iT+XquGQNI+xwuoB8FFK
-	 3bShLbaI1zRM5OM/qDCrCwe/t53EaZpRgW+0pyMAGpEuQGkzbqPexara/TWaF0+/zng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016646;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797016826;
+	b=MiwCIpp93ejkcYo0vvv2dtrqj0KQ13uSHZWTjDcj7grsK+FjbvKCJBHfOTodCHnPjWT1
+	 /ibk93gizn7v15J/hCwNI7HuQYE6txsA5BIgX8rLZ3OFfV79gNCrYUj6r9XZRPEJLOeZ7
+	 JFSZoOQF8WcpbA3Oc0iAlp/EPOtfVyGZnii5AU57XWasma5KZ4inGp/gt+RQBVv1PFCKR
+	 exwkUuJjRCnYO+Fv+1Ed2LgEtvs404uh473/5/E5hTRULsIv/3x+Pee0TANV6+ggjxYen
+	 XFNL+jjP2YJkNcCiiYIsVgPH+IP+rxTXYsen54aBH8lYgrUf/+7Mo4nTrrWPVASo3sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
-	b=cr8x+PqS110IpNA8JZYsd+B2nHcCQMKD4LNknLRMQRgp5K3WDNlKz7FZNjmOTklRqY3c
-	 pIVrqOTXDIHw415a7Krb08P8+JyPY61seWziVsXoR3qPxcLhcatalgT0kdbxKDiWX9rhs
-	 lvLYTB9hw6J+e1P4UzL7njIZnuA5yxqiAboRZYnmL3hWIxd+rzE8jTxpzJMuu/15hlI9D
-	 lVTJsC6rJyG0ht+pSzFX96iLSEhLNVTgTntzc1Qh4U2BzJmg1YjeMhMJY6640Ou6qygQ9
-	 j85qeSvJAgvJlkXUKUkyDv3GGB/ofS6VuyVb1iE5no/xV3fC89ApuXngRBLcnXdmQ0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HSXM/v0/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+	b=JJ2WNxbikWaKEIju4jhJWgfh5s78JBoFVo2H7fwJ91VNAJrcu2Bmgc/xcYOF8Y+XM/XR
+	 ADGZm9Ok/ZRc57bJrOjnti60fwQFPXN52gpwli8Y07NqRNPiIPiV/SOvb3snjRNLnCYN5
+	 LRVpGICjFlmJfzJrx74qAafLQPq5hDivHDraC2wCthOoHq5wgnzhKrum/zE0678Gua31u
+	 43jC6YJ+i3/sSyYBR36KCb16xWEZ3IdzHsO/ozn3e4yF8SXu/rSj6gNqwc2f2b0eqHcB/
+	 NKc+Wx69vhMdEAt/vTjqjWMfyjJkSOJOeXfpafl/P7KqWqdFcpAMixAxIztTHgxjlPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XXpNoSOL;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6705606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6705606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921C9606A32D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 921C9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSXM/v0/
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9497a167a6aso109729785a.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:17:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797016645; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sBaY4djwcX4PFUrcgY5ABehdOj3biB1GQnNvErDEko6EcYgaYkGzOVm6RT8arX2jgx
-         1xkb/Be3ZIJzamgf8PhLbD+KtXzbTXqpmEptg3wAv/oLctoSebZDm2HaDsKmjoBUJJ0D
-         XezpbYULdisAzV//UPgcEqghaWHKRG+xUs3FnGz2dtEX75isLr3YTCMXe4YaJrq0kWyW
-         Uv8Koby3z5vjFa5qKhbyrBjFtFGXj1RCsSuypS1VHci4V+lwif4/He1Gx8YCpyCQdWUq
-         sl9z06P9VA+Uegw74qv7nIndJN7zp2XwTFFzcIeZy2whJfkJiXaw9czcRiwdhFRAkPTQ
-         FA9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
-        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
-        b=dZTGbUEV4Oy9zi6YKYMJK7GZ7qom8kU3omkjr55aH5stagm/HLCEMsuDKECSysmsO+
-         2SOmfbZRW+cBTbKBdisJavMYJ5SSPIg5oPZGih1Mb1lpa4dsozBpXwbIGtlSgFyfmOtn
-         or4rwxWLJqsk6yMWGlDhjgDogYrIrUtmHNy8vUZdDIMXk9MpnGnmIwSFVsSHY80cMUOt
-         /SgX+Q7hyfr/xfLosfv3+fD4kOaeBNKiv5xlEsvwNK6+eHa50nhHj4yjGzcqGg8Lq/df
-         RB+P2cIJH3p9suSaH6/10fCqmP9SvXmM7e/TYvESFSqo+zMXm+VUO1h7lJDXep3N/Uy+
-         fwrw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XXpNoSOL
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso633580b3a.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:20:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797016645; x=1797621445; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
-        b=HSXM/v0/3mSKf+Bxedx+S2NCw7o+V49NBgb25EMcWiJtwZELMyoZh/VXC4ycgi0w/s
-         mtnlnwTCGILnC/BlcQdEcJ50pMcBE/YU2u7RaFZgd26Dt7wmZ5aBNdUJFEm54K0GOvDJ
-         vXFiEL2byazy3/3rsnD3QMvVoDN28pAqHrIuh0bc+ySC16SBP/fLaS5xUu4RcgUexvcD
-         IWIzoad1MbUcIlY0/Zl9JzASgItE5tOrcwsJiTeGrg3skP4eaTmRQ4fmmg49c8w5KKHI
-         8SSn7WXIP4b+tVXlKW75dURmtOLHnMZv6kXwDoK9plcf/CRlFoaBKRK2uyQB64q8Dx0J
-         MNNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016645; x=1797621445;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1797016825; x=1797621625; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
-        b=oRkbW9MfjmGthiQvMO3BLpPvw+k59SCtuGW8hK9MKtoCmjhjH0GL1Joidz1P9EqFXx
-         byq0+w3VLTLBOAb1ypFnfFG/TAOeViRvBlXm7jw0fXbzgs2z/bH51/wGdiVQ++PPZXfV
-         9buAdrn8Ssl6w8Dl5NJA4x3J4EeX+AkI6DbZ/dbalroldojbdmQwCcpLvxW8TkG3ul3F
-         WLfceSe/Fk69wxDvGoE1k41WtVZ0qToXckA4mr88EGow0ECADfy05W2LuCPFkEgF9PtQ
-         mYQYCmUAcMVYJwpYPSdMLmNpW2pdabtk+5lICh47WqvHCUJbFlCMDIhDySz4eM0xpQ0N
-         sduw==
-X-Gm-Message-State: APuU4Z+DsjZyzTqOgpNBQHkZZwxpRkvnnHWgOGwGhIbn+lU13sDMvAqX
-	F7eKpYaPCuqXADf7yoR6qLRDYZH9XrsJR/vEZKJyrB2Px2M9NvjrOCkmMizEt0MVUrrC/Ru8k6R
-	mXkLat20XR4q47IldvZxN5hlc7xEzEt9+nrlPscc=
-X-Gm-Gg: AZFdTZdrfotlaU1fzUtURaZUAkaiiBnl7Tq1TCsBEvKgzUwbTA/PNMX4ZapjosvEoh4
-	fSeEnOX6+jWi9G9N2bjPEb5uV78nrfaZNQ8etAxY+Z4NrEee5HwBFtkk/lrW5ytHJdPV8dX4dvm
-	qPm0Z3/bdTw5OsXSUVcsSkB9oCcCXay/tm3QnanDc6qyx0YMIMwXCROSX7YSwnwXZenarIyzY6m
-	aVjBZu224uc+twZFhpXRLmgMAfTuEAEvHwPpXYJV6SMEbQpOx+TLvjoAbmwCoSme7qSOfPxHnwj
-	qE/HwaGfP/ER5ORWf6uwmMqLhM53dWFs6Ju6OIwl8TodWflqDVjH5uqGtrZfrxjrPQwO3MLpEsr
-	vgBu9gKEUi3HdnK9v8w++slLa2L4oCnpi2ZPFhahQxBRwAxs7LcTAhqrlMWVdl+hJcF3FK3Lv44
-	delc722Xh4QDYH+voKaW+QR/Rg9iZkPYhAuoSBLnSmlrcoUzeZy6AEV5u61dUZPRQS0pOChq0ek
-	3QswvMQRoEHEhgipCf2ZeUSQVYs1XdHSIqr23X5/nW3rO3AMymYuL35pk2uGZ3Cw3osCMhlnlxZ
-	lKa2322/ABOHtlEiGF50Tk0o/iQhSO5ErOlGi6U=
-X-Received: by 2002:a05:620a:31a8:b0:93f:4a02:ed99 with SMTP id
- af79cd13be357-94af85e0ed7mr32628785a.20.1797016644567; Fri, 11 Dec 2026
- 11:17:24 -0800 (PST)
+        bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+        b=XXpNoSOL7yXExosCD75elqI3kwF5FQU6mRakkcRGpwyH1sy6kgbXXVc44FWEcjeUsb
+         DPLh+G2Xx6b7/yt2UeDPo+NeCryerc9/z8WhrOPTe84/C9d4Ub8nGluaWmzgKa0pC545
+         aPErbdJFr32z81ucbblJeSXBfoFNvkh+WTAgJA/mob5C98Y5b+gyPnTJtjlv4LQJyF/2
+         z1QsunnnBq9lEpCGzeJBjVxuNRyjZLl9cV4sJ1PY12e8JPtE82VcX2rk09TC62kd0lFT
+         hcQ5iSH/INFgfDsdpCAHIvTqbE3YLFu4dkGc32hVplqCGaETYVhis1gt2S6x2FM0caC6
+         fQjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797016825; x=1797621625;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uKQQzqXqFSZnKCxECYzOlZecigBJ3Q20BVdk6EqGL3c=;
+        b=BfoEYgDcF90013B0c4qrXChtGbZvEyet61lzhPYWjRwcRyuG0WXPzVTOvUoadh+ds3
+         H/Y9EktukTqCMnuJFYsRI5JFi9byF/yBL6M/WyaCmvj4AIipYyKSx/5T5bydtvojsQ0k
+         9hgE6wFakVR2TOHHquoIqn+s8kjy+rvYIy0RtX9qR1vnoB9yqhFTmvgsLyq5qrv8ka0F
+         QY7GkRUed1m8dsiyqXYAZ7ZBgzwsdrmpof2dPgN6nXETIvDPFW4/200OSuWTxOao5SA6
+         NH6ibd7BK+2EkAgg9yBY0Nb/H2P+OFfLlyp0gCtOmZOj6IJK2RNV8dZb56wlaEEThVT3
+         I8uw==
+X-Forwarded-Encrypted: i=1; AL+hErGb3S5xDZSecJWKRUtaWA9O32sUlVKmh3u2wXVOUYoN4BIsoULPg9x77NvcgT3d28fsm414zP7XX/SK@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdN46jmEyvK5y0+bZ7i+ffFSmZumhtB7d8pB3wh0TTTYx1xdYD
+	gFZGPaUgGaq9ltaw4NZby348mKbO6GeOkuSWT5AwsktvVLAC/m/k6vgm8oZF8UDRYyk=
+X-Gm-Gg: AZFdTZfDKX4jlHBmNWBwhfUABcYKaOmyaJSTfhHvz4KgWsRNRTr3pu5VklD+Vy0141J
+	Y+uX8fk2Pf+ojoucwg/kaaUKHCH6w0oldsQUKvBXxh8Q/BkH2a1vHnqkcpSIEEsnP4J2eAr/lKG
+	R1b3B/cx+Rc01fYMPnPA+qA9dO97neCPE6sCFcBK+hqFKaBiPlrcsiIdiosa7w6idUH93dVkftN
+	9Xa0bgmnC9Rbs6hXg6tHc1cXzgQ1PE2WX/iDKney8Rp/CqRusy4ZQiaE2Kf4rxEmW/kGdP9bRy9
+	Kqc2etNvGh8vamNtMEIA6JEaucxrnvTHTL4PPWASjAo7NP02Xfd2w/n5A0REii6vAf3pAov7rxF
+	krGmhmz2uVB2r8mqAbDlzHm8rF6DXiiJlur+KxHA0VRFd2Da/MJQb35TYucaNqsLgwMZO1WNEji
+	iFsIb+4fUdD7CJ71OGbis8oxpajao6nm/oBtU2ho/NcXR715sgOq3PJxMfq9MnsHumdDNbUXtzr
+	LGOC2OyFJH28uiIGouLrDxrTD8sGfpck/vC8/wnl2BqtsaBXAjHV4tmkcnDsDxT+WtkXSfCzwyl
+	SGLvT8rx7tE+vFMgiPFJ7VvU8LdnQuFnPO3FbA5OZxkK2Ks=
+X-Received: by 2002:a05:6a00:17a7:b0:8e0:bf84:7187 with SMTP id d2e1a72fcca58-8e93ccaea07mr203397b3a.9.1797016825044;
+        Fri, 11 Dec 2026 11:20:25 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8e7f1f781bbsm2432774b3a.29.2026.12.11.11.20.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:20:24 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Owen O'Hehir <oo.hehir@gmail.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Hal Feng <hal.feng@starfivetech.com>,
+	"ziv.xu" <ziv.xu@starfivetech.com>,
+	Conor Dooley <conor@kernel.org>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	E Shattow <e@freeshell.de>
+Subject: Re: [PATCH v3 0/4] rtc: Add StarFive JH7110 RTC support
+In-Reply-To: <20261109154501.63762-1-oo.hehir@gmail.com>
+References: <20261109154501.63762-1-oo.hehir@gmail.com>
+X-Rvlab-Draft: True
+Date: Fri, 11 Dec 2026 11:20:24 -0800
+Message-ID: <7h4icjmxon.fsf@baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,118 +114,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
- <20261211-rpi5-wifi-bt-address-v1-2-63c92e781bb8@gmail.com> <sashiko-outbox-264285@kernel.org>
-In-Reply-To: <sashiko-outbox-264285@kernel.org>
-From: Will Martindale <wmartindale@gmail.com>
-Date: Fri, 11 Dec 2026 11:17:12 -0800
-X-Gm-Features: Aa3M54rs_L1aFJOysuiIZy0mQYQ-AOq16eSEGfX9y0hXf0MrSboisbVI-Fs04ZI
-Message-ID: <CAEgUAZxb_=ApVcDM_ouUJ=3gPA-4BjV4DaX4RBFrm_o1mH9K0Q@mail.gmail.com>
-Subject: Re: [PATCH 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth
- alias and local-bd-address
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Hi,
+On Mon, 09 Nov 2026, Owen O'Hehir <oo.hehir@gmail.com> wrote:
+> The JH7110 has an RTC in its always-on domain that mainline does not
+> support. This series adds a binding, a driver, a MAINTAINERS entry and
+> the SoC DT node.
 
-I had not tested bluetooth0, so I did that now. The bootloader does not
-use it.
+[...]
 
-Same board and setup as in the cover letter, but with bootloader
-2026-12-02. Two boots, each with a variant of the v7.3.6 DTB with both
-patches (the one tested in the cover letter):
+> Known behaviour: the RTC loses about the length of a reboot across a
+> warm reboot; the counter appears to stop during reset. After the
+> StarFive vendor kernel the first boot found an invalid time.
 
-A. The alias renamed from bluetooth to bluetooth0, nothing else
-   changed: local-bd-address is left all-zero.
+FWIW, I see the invalid time too on a VisionFive 2 v1.2A after a cold
+power-on (hwclock: RTC_RD_TIME: Invalid argument), so it doesn't seem
+specific to the vendor kernel having run before.
 
-B. Three all-zero local-bd-address properties instead of one, each
-   reachable in one way only:
+Otherwise, on top of riscv for-next (v7.4-rc4-26) the RTC probes,
+setting it from the system time reads back the same, it advances at
+the expected rate over a few seconds, and a wakealarm can be set and
+cleared.
 
-     1. the bluetooth node itself, with no alias pointing at it
-     2. a dummy node that a bluetooth0 alias points at
-     3. a dummy node that a bluetooth alias points at
+Tested-by: Kevin Hilman <khilman@baylibre.com> # VisionFive 2 v1.2A
 
-   Only 3 is filled in (the Ethernet address + 2, least significant
-   byte first).
-
-In both boots local-mac-address behind wifi0 was filled in as before.
-
-So this bootloader does not find the node by itself (A, B1), ignores
-bluetooth0 (A, B2), and follows the unnumbered bluetooth alias (B3).
-
-Nothing in the kernel looks this alias up, and of_alias_scan() skips an
-alias without a trailing number.
-
-For what it is worth, bcm2711-rpi.dtsi already has unnumbered aliases
-(emmc2bus, blconfig), and the comment on the blconfig node says the
-Pi 4's co-processor updates that node.
-
-dtbs_check is clean with both patches on next-20261210, as in the cover
-letter.
-
-Thanks,
-
-
-On Fri, Dec 11, 2026 at 10:26=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] arm64: dts: broadcom: custom unnumbered bluetooth alias violates
->   DTS policy
-> --
->
-> commit a1e9a9ef159bb4dea68fe607fa39204e916e743d
-> Author: Will Martindale <wmartindale@gmail.com>
->
-> arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth alias and local-bd-ad=
-dress
->
-> This commit adds a bluetooth alias and an all-zero local-bd-address
-> property to the Raspberry Pi 5 device tree so the bootloader can populate
-> the board's Bluetooth address.
->
-> Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de=
-/ [1]
->
-> > diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/a=
-rch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> > index 14cbdaa89fcd7..462dc0b124659 100644
-> > --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> > +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-> > @@ -11,6 +11,7 @@ / {
-> >       model =3D "Raspberry Pi 5";
-> >
-> >       aliases {
-> > +             bluetooth =3D &bluetooth;
-> >               serial10 =3D &uart10;
-> >               wifi0 =3D &wifi;
-> >       };
->
-> [Severity: Low]
-> Does adding an unnumbered bluetooth alias conflict with Devicetree alias
-> policy?
->
-> Documentation/devicetree/bindings/writing-bindings.rst disallows custom
-> aliases outside subsystem-generic ones used by subsystem-level code, and
-> nothing under drivers/ or net/ looks up a bluetooth alias via
-> of_alias_get_id().
->
-> The other boards under arch/ that expose a Bluetooth alias for bootloader
-> fixups use the numbered form bluetooth0, making this the only unnumbered
-> bluetooth alias in arch/.
->
-> Since the Raspberry Pi bootloader requires the unnumbered name, this need=
-s
-> Devicetree maintainer acknowledgment as a bootloader ABI exception and
-> confirmation that dtbs_check passes cleanly.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-rpi5-wif=
-i-bt-address-v1-0-63c92e781bb8@gmail.com?part=3D2
-
-
-
---=20
--Will
+Kevin
