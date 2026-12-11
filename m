@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021565;
-	b=D4JtMmKvOtllpnz+PxV7NlHLHuwABPLE6v2o2xPgE5FQkDiZiDDLXAMLHHi8MoloZiIb
-	 rUR+BxTQvSOadRGAAP8SXPCRQZU6q6Gg2/Uy3e2Acd80v5k0ObHqfHqotAqUU4JQaRlXB
-	 I2dqail8UYjJ4iNPnMWUV4TfvdPmupFGuJqHVFUKdNBwbr2A5ChlPyyBmFLYS1gzncOrd
-	 Jvle+ghJBsMDFH3JbGGAX9b2XjcqGfHEF40I48UdZsENHfOSvA0AaEefRmYdb5vQMqU6B
-	 rFMR/Vtj5YrGsN25Ha1TkEtrCVYtIg0/xHp81jvs2a8dr5SMG1oFsfcV+jGHozs8M2g==
+	t=1797021644;
+	b=RQORLO8B8wl47RPu/D/iIZ7BUTrjCPT0FgJsqyc4G8Y8tvHFdQsc9tHvwTRsSXeJREUx
+	 5zFTHExPtDLCBtJ2OlDkxeqG+VCm70JzdK3ySXRv2igsEWDmoYRitVSivRJogC4yWONyE
+	 hZxdyY2f8cWaTvKNE2AcYs72OX2AESD8qUp1JI8Hxl/aH4WXiBWs8CgymOBxA5Z3ciCLw
+	 pc0tE8EeSgbiqGAJsnkPyfPn6c+hZqkqbXA4eM0hNTxQjgX1vFhS7K6/R6ZH+HGWiYTxf
+	 clRsK9oIaEqjrmpp7Ie0dyYx1RKWMdoVKbB0Qv0qqRM4e9SRd4KgXLdSEBMWOwEfM/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
-	b=r3s7frZKSeaqj0u68ueGi6IJfKyniYCe+7MM5Pc0DvjPRMcsbiWUkdtbxG3D8E3Hu0BQ
-	 Ef7laXhSSeBBp11wYI0LLre54eB8sULUrli91boA0Xh2vtTUHv/NXyfN9jWOhI1OfWGcp
-	 YeK0qP7agQrcjp0l0esjlXr4hNygwNNR6h8pv/UG/K4ZFRCvKoolFoO+zf+mhbLFtPJQv
-	 P2iWBHVE5yUTZWti+rpws4GJAlWAFOdOzf0ISzPDMGRrnGw29Jpk6B0gHuPpBpy5LHCRM
-	 4qlGGnuQdAm8+FbkaHS5jC25EHUlncDk7/hq0H2K8IBGJ8OzMoZy+ePedppvfVJ9qag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021644;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/5+PBMwwNxTYJQAi+yWgaMyTXSXFt5ppabvIAGFGSc4=;
+	b=lYrK0IWVlac/cpcnGwu17aaVEGiqcZs0IEJffwZlzbAynynRck6jaVfrw912CQgdzpEV
+	 Aph0PBY3+RS6qJW+bkqLlpFegw/cwd/8thw7LTw+brWJercBp0OOfM6VqsTr8AKa8q0yy
+	 BmQ6JiPNv3kuLsuNqJyyHIDMeOWRWH1JCrtqprqZen5K4JZKEmM5v8bjk4DN0ihhXpw9F
+	 CxIRo/L63+2dZskx/jy/qY2foTUsXog8CwwjBhzCLQ2mJ8oLKnxjcuk+G8ZV/2PTcD8bx
+	 Mv+3SC25aWmHAEbPzgUUDm8kfkOa06g2zmqUpVdNDdhZ+AUF0tc/PPQnXW37dj+CuTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Me9VcN1j;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eja6mgcB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2FF606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 20:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E733A606A31D;
+	Fri, 11 Dec 2026 20:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Me9VcN1j
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so444368fac.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:39:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797021564; x=1797626364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
-        b=Me9VcN1jk3qhzBfRO7NJakLlp9KrDVoVbv9L7hqAVt3G+1JtVMMdCjlnD2CyrDfvSW
-         TggEetsqNQdVndRVMgQVQoq5pSGEGB30kOM06e0PaHvZ7PjniS1aV1nGPmodyXnABdE/
-         racrUD35r4OzaDNrtR3Hp7yzlFfV6F9zP/+BAgZ3kGDs5elJ4kIXW3B0fdDssHFGj1S8
-         DAaPtLssYNOvFgJ0e8MN/CkHF/SeGi9QNXvDOz0X8byXu4FTm1YhcDAdcnORzHaWyklm
-         UG0VEX/26YK14jdce580VPvpnKHFEHXKPmLTABy+EDCE2iUZml1WWYlN9vBptK+z3LFi
-         Si2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021564; x=1797626364;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0ICgItP+1GyY+QC+wh1ygGn8vx+m627t3i4LHCOoDRk=;
-        b=uUB/JsFoYN0NhbvpLkKLeIlOf72uj9cQZ8xorxtxO6O9Kk3G1BXgVJXfdfzP1oQmkm
-         KHKStSj8coAyA80KmMbL8vGfM/M3JBgKgpqy0/GRcjmXs9rgnVad4QBQvggqhh34v0Qd
-         Sjj7hAJGMS+IlrwRUWIYd2qAspc3QybAcbBf1bcATfj5NBBQzWb7zGlxuIgQP0Custyg
-         XyIG11O2ZRQVPp8CD2DIwVqsIezsHtgtCUc6EtAvRSDMS2BVDLsDLv6mz2a9gHNceDfD
-         mKhahrHHpZCl5mshS2HF0mQEk01WHXSZYUmwwgSJIjFJiP6dEYydWK3EkkMx+91JEiKr
-         HfrQ==
-X-Gm-Message-State: AB4q+uGk2ZNQDMbY9q/q+jvJS4432YeyGll1hcLIjTp6cpC9lqPaFoOl
-	QYNc1nyFzXIQyyA1tT4hoIUk5wn2z/YS10HfucnTNgZAkyty25HyT+Y6e3Qo3+NFlAJMx7VlN1h
-	Q099qVWE=
-X-Gm-Gg: AZFdTZcs75s6WNEQXJ6dyv6KrIOJLQsTwAESMj67gOO8xIz/XN0a+JTlC4zZ7DIOp+y
-	sUn+w3AFSukDzZg7T4JNr9I/vDh7JH1jD492KfjSdb8q2kBwv9ifcfURR/xf0cbLWlPE7jyqxAX
-	TOPab2b4liIVhlMGC3xTDBPnkyG/QDo4GOpifczhaqDNJ/LtixkkOUHZ3kr2TNk3v4yplcxBq0w
-	tZtqaMEoKhMdpnl+LtW0qVJ2jsRd0G3CV72reLK4TSDI7CwsuMU0g88tQUXYJOvslbkV8inRJcR
-	eD2XoAX84IfNB2wVo4USyuFcl7NdfV/FzdHCI0ufioA9quG3VSk00VD83PMeUTfMOcsnnybSfjM
-	1EBU8pEhb5n6upueL6uaGCU5AyRBW991OKzoNxRlEKKpGiGtguXKNdA9Zhee1HuAiCqREFwp2vt
-	RzVkfghgC8azb8lZZ9mIfvC5CCL19D5Vt3lTCu/eu/wvczUOo/FltVL5io2DAAG7wIyBzwrBZU/
-	uQ6jldp0DmMAE2qhGdJKrYroTCvPWB9xBP1O7WHthPveBzzlbfYcRupbGdyNnzQ+CPuoLVW8a07
-	lNJXGC31pfqdtK4shWksx7azL+eTGyCQMr/CRiS7IJbn2NirsNQMNmo=
-X-Received: by 2002:a05:6870:7d8e:b0:4b6:5fc:70ce with SMTP id 586e51a60fabf-4fac65f2ac5mr3393041fac.53.1797021563703;
-        Fri, 11 Dec 2026 12:39:23 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fade79b7f6sm2825021fac.11.2026.12.11.12.39.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 12:39:23 -0800 (PST)
-Message-ID: <5a0bccfa-cfa0-49c4-b25f-682d4081ca5d@riscstar.com>
-Date: Fri, 11 Dec 2026 14:39:22 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eja6mgcB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5F7B1F01562;
+	Fri, 11 Dec 2026 20:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797021643;
+	bh=/5+PBMwwNxTYJQAi+yWgaMyTXSXFt5ppabvIAGFGSc4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Eja6mgcBIsgrJhauSTe3YxU4wyunCAT4chnf8XwSpLkmwaNODT/TknOFBllC9NVIC
+	 vcKHWTPfa4lFz7yY0VP5lNOvKVfo8k8xAeiK6KEph57g3CPMw+wEtEJgUMaDSgzGIh
+	 TuwQDXKVTGxOLbV/ZcWT9S5w3BaCpZ4b6rEkxxNDzHtihxS1Xemi4DedcjsQDrI6X+
+	 npyMwCt5zwBW8UTeczxGeW7CL2HPy7RztO5YcN3M53TFXVrflSkvrZt9eTd4qZaDGs
+	 Pq/QNTMg36sOUjzcqRDXyIqddfsXAaaW5WEwvk4Fhmym0NmoB4lP9eW3QGccCJvd/C
+	 ZBPbdIGjIkMEQ==
+Message-ID: <sashiko-outbox-264566@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 13/20] drivers: soc: ti: k3-ringacc: handle absence
+ of tisci
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
+Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261212-dma-upstream-v13-v14-13-016c68ce1fba@ti.com>
+References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
+ <20261212-dma-upstream-v13-v14-13-016c68ce1fba@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,335 +61,212 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] irqchip: introduce TC9564 SoC MSIGEN support
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Thomas Gleixner <tglx@kernel.org>
-References: <20261211165256.3050979-1-elder@riscstar.com>
- <20261211165256.3050979-3-elder@riscstar.com>
- <sashiko-outbox-264100@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-264100@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 20:40:39 +0000
 
-On 12/11/26 11:20 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issues to consider:
-> - [High] irqchip: tc9564-msigen: missing irq_set_affinity for SMP demux
->    redirection
-> - [High] irqchip: tc9564-msigen: dev_is_pf() check rejects normal PCI
->    functions
-> - [Medium] irqchip: tc9564-msigen: Kconfig depends on promptless
->    GENERIC_IRQ_CHIP
-> - [Medium] irqchip: tc9564-msigen: devm_kasprintf() uses wrong device,
->    leaking name
-> - [Medium] irqchip: tc9564-msigen: missing IRQ_LEVEL flag for
->    level-triggered IRQs
-> - [Medium] irqchip: tc9564: MSI mask latch not cleared in
->    tc9564_msigen_irq_chip_init()
-> - [Low] irqchip: tc9564_msigen_irq_handler() ignores demux result and
->    status width
-> - [Low] irqchip: missing PCI_POSSIBLE_ERROR() check in
->    tc9564_msigen_irq_handler()
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] soc: ti: k3-ringacc: 4-bit addr_hi mask truncates 48-bit DMA
+  ring addresses
+- [Medium] soc: ti: k3-ringacc: stale IRQ status not cleared on ring
+  cfg/free
+- [Medium] soc: ti: k3-ringacc: missing size-zero reset in
+  k3_ringacc_ring_cfg_sci()
+- [Low] soc: ti: k3-ringacc: unreachable CONFIG_TI_SCI_INTA_MSI_DOMAIN
+  check in probe
+- [Low] soc: ti: k3-ringacc: redundant MMIO write and duplicate size
+  mask on ring free
+--
 
-Short summary on these is that the Kconfig issue is known, and
-I'll defer addressing it for now.  The other suggestions are
-all pretty reasonable; while not all seem strictly necessary,
-I have no objection to them, so I'm going to implement them
-for an upcoming version 4 of this series.
+commit 215ad58ea3c72a17d682a24eb86607ffa0b2107a
+Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-> --
-> 
-> commit cf0dbbbbc28990977443a3c6511de4c66db014ac
-> Author: Daniel Thompson <daniel@riscstar.com>
-> 
-> irqchip: introduce TC9564 SoC MSIGEN support
-> 
-> This commit adds an irqchip platform driver for the MSIGEN interrupt
-> aggregator in the Toshiba TC9564 SoC, which aggregates internal wired
-> interrupts and signals them to the host as PCI MSIs.
-> 
->> diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
->> index 2ac43c21170e1..6f639ff37d680 100644
->> --- a/drivers/irqchip/Kconfig
->> +++ b/drivers/irqchip/Kconfig
->> @@ -880,4 +880,15 @@ config IRQCHIP_XILINX_SMMU_CSR
->>   	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
->>   	  interrupts.
->>   
->> +# Selecting GENERIC_IRQ_CHIP for irq_generic_chip_ops leads to a recursive
->> +# dependency, so we depend on it here instead.
->> +config TC9564_MSIGEN
->> +	tristate "Toshiba TC9564 MSI distributor"
->> +	depends on GENERIC_IRQ_CHIP
->> +	depends on PCI_MSI
-> 
-> [Severity: Medium]
-> Does depending on GENERIC_IRQ_CHIP make TC9564_MSIGEN unselectable when no
-> unrelated driver enables it?
+drivers: soc: ti: k3-ringacc: handle absence of tisci
 
-This is an issue that gets reported each time I send this.  I
-would prefer to *select* GENERIC_IRQ_CHI)P, but doing so leads
-to a recursive dependency.
+This commit adds direct register-access fallbacks for configuring,
+resetting, freeing, and managing interrupts on K3 DMA rings when TI SCI
+firmware is absent, and allows callers to pass a pre-mapped base_rt
+address into k3_ringacc_dmarings_init().
 
-     error: recursive dependency detected!
-         symbol GENERIC_IRQ_CHIP is selected by TC9564_MSIGEN
-         symbol TC9564_MSIGEN is implied by TC9564_PCI
-         symbol TC9564_PCI depends on PCI_DYNAMIC_OF_NODES
-         symbol PCI_DYNAMIC_OF_NODES depends on OF_IRQ
-         symbol OF_IRQ depends on IRQ_DOMAIN
-         symbol IRQ_DOMAIN is selected by GENERIC_IRQ_CHIP
+> diff --git a/drivers/soc/ti/k3-ringacc.c b/drivers/soc/ti/k3-ringacc.c
+> index 8c5f685e10f68..f3e90710b8c8c 100644
+> --- a/drivers/soc/ti/k3-ringacc.c
+> +++ b/drivers/soc/ti/k3-ringacc.c
 
-> GENERIC_IRQ_CHIP is a promptless internal symbol in kernel/irq/Kconfig meant
-> to be selected by irqchip drivers.  On configs where nothing else selects it,
-> TC9564_MSIGEN stays hidden and TC9564_PCI's imply TC9564_MSIGEN becomes a
-> no-op.
-> 
-> Dropping imply TC9564_MSIGEN from TC9564_PCI and using select GENERIC_IRQ_CHIP
-> with default TC9564_PCI here breaks the Kconfig cycle while still enabling the
-> driver whenever TC9564_PCI is enabled.
+[ ... ]
 
-There are other Kconfig options that will eventually be implied
-here (COMMON_CLK_TC9564 and DWMAC_TC9564), or perhaps they'll be
-set up to have default value TC9564_PCI.  For now I'm going to
-leave this as-is, and hope to do all of them the same way.
+> @@ -46,6 +47,53 @@ struct k3_ring_rt_regs {
+>  	u32	hwindx;
+>  };
+> =20
+> +#define K3_RINGACC_RT_CFG_REGS_OFS	0x40
+> +#define K3_DMARING_CFG_ADDR_HI_MASK	GENMASK(3, 0)
+> +#define K3_DMARING_CFG_ASEL_SHIFT	16
+> +#define K3_DMARING_CFG_SIZE_MASK	GENMASK(15, 0)
 
-> [ ... ]
-> 
->> diff --git a/drivers/irqchip/irq-tc9564-msigen.c b/drivers/irqchip/irq-tc9564-msigen.c
->> new file mode 100644
->> index 0000000000000..07ef7eccb4d4b
->> --- /dev/null
->> +++ b/drivers/irqchip/irq-tc9564-msigen.c
-> 
-> [ ... ]
-> 
->> +static int tc9564_msigen_irq_chip_init(struct irq_chip_generic *gc)
->> +{
->> +	struct tc9564_msigen *msigen = gc->domain->host_data;
->> +
->> +	gc->reg_base = msigen->ioaddr;
->> +	gc->chip_types[0].regs.mask = MSIGEN_MSI_OUT_EN_OFFSET;
->> +	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
->> +	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
->> +#ifdef CONFIG_SMP
->> +	gc->chip_types[0].chip.irq_pre_redirect = tc9564_irq_pre_redirect;
->> +#endif
-> 
-> [Severity: High]
-> Should tc9564_msigen_irq_chip_init() also set
-> gc->chip_types[0].chip.irq_set_affinity = irq_chip_redirect_set_affinity
-> under CONFIG_SMP?
+[Severity: Medium]
+Does K3_DMARING_CFG_ADDR_HI_MASK silently truncate 48-bit DMA ring
+addresses?
 
-Possibly.  I asked Thomas whether that was what I should do, and he
-has not responded yet, so I left this unset for now.
+K3 DMA controllers configure DMA_BIT_MASK(48), K3_ADDRESS_ASEL_SHIFT is 48,
+and struct ti_sci_msg_rm_ring_cfg_req in drivers/firmware/ti_sci.h
+documents RING_BA_HI addr_hi as 16 bits, matching K3_DMARING_CFG_ASEL_SHIFT
+at bit 16.  When dma_alloc_coherent() returns an address at or above
+64 GiB (such as top-down 48-bit IOVA allocation), k3_ringacc_ring_cfg_sci()
+drops bits 47:36 and programs an aliased ring base address, causing DMA
+memory corruption or bus faults.
 
-> Without irq_set_affinity, __irq_can_set_affinity() returns false, leaving
-> effective_affinity empty and desc->redirect.target_cpu at 0.  On kernels with
-> CONFIG_GENERIC_IRQ_EFFECTIVE_AFF_MASK, demux_redirect_remote() then fails
-> cpumask_test_cpu() on every interrupt and bounces all child IRQs to CPU 0 via
-> irq_work_queue_on().
+If hardware supports 16 upper address bits in ba_hi, should this mask be
+GENMASK(15, 0), or otherwise should k3_ringacc_ring_cfg_sci() return an
+error when bits above the mask are set?  Combining addr_hi and asel in
+k3_ringacc_ring_cfg_sci() should also use bitwise OR with a masked asel
+rather than addition.
 
-For the time being, this is almost certainly OK.
+[ ... ]
 
-Nevertheless, I'll do what is suggested, and if it's wrong someone
-can correct me on it in the next version of the series.
+> @@ -576,10 +665,42 @@ static void k3_ringacc_ring_free_sci(struct k3_ring=
+ *ring)
+>  	ring_cfg.index =3D ring->ring_id;
+>  	ring_cfg.valid_params =3D TI_SCI_MSG_VALUE_RM_ALL_NO_ORDER;
+> =20
+> -	ret =3D ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
+> -	if (ret)
+> -		dev_err(ringacc->dev, "TISCI ring free fail (%d) ring_idx %d\n",
+> -			ret, ring->ring_id);
+> +	if (!ringacc->tisci) {
+> +		u32 reg;
+> +
+> +		writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABL=
+E_SET_TR,
+> +		       &ring->intr->clr);
+> +
+> +		reg =3D readl(&ring->cfg->size);
+> +		reg &=3D ~K3_DMARING_CFG_SIZE_MASK;
+> +		writel(reg, &ring->cfg->size);
+> +
+> +		ret =3D readl_poll_timeout(&ring->cfg->size, reg,
+> +					  !(reg & K3_DMARING_CFG_SIZE_MASK),
+> +					  1, 100);
+> +		if (ret) {
+> +			dev_err(ringacc->dev, "ring %d size clear timeout\n",
+> +				ring->ring_id);
+> +			writel(0, &ring->cfg->ba_lo);
+> +			writel(0, &ring->cfg->ba_hi);
+> +			return;
+> +		}
+> +
+> +		reg =3D readl(&ring->cfg->size);
+> +		reg |=3D ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
+> +
+> +		writel(reg, &ring->cfg->size);
+> +
+> +		writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
+> +		writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
+> +				(ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
+> +				&ring->cfg->ba_hi);
 
-> If CPU 0 is taken offline via CPU hotplug, migrate_one_irq() skips these IRQs
-> because irq_set_affinity is NULL; the next interrupt masks the line in
-> tc9564_irq_pre_redirect(), triggers WARN_ON_ONCE(cpu_is_offline(cpu)) in
-> irq_work_queue_on(), and leaves the child IRQ permanently masked.
-> 
->> +	/* Disable all interrupts */
->> +	irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Medium]
-> Should tc9564_msigen_irq_chip_init() also clear any pre-existing latched MSI
-> mask via MSIGEN_MSI_MASK_CLR_OFFSET after disabling MSIGEN_MSI_OUT_EN_OFFSET?
+[Severity: Low]
+Are the size read-modify-write and ring_cfg field calculations after
+readl_poll_timeout() redundant?
 
-That's a good idea.  I'll add that.
+ring_cfg.count, addr_lo, addr_hi, and asel are always 0 here, and the
+poll already confirmed the size bits in ring->cfg->size are clear.  The
+extra MMIO read-modify-write of ring->cfg->size can be dropped, and ba_lo
+and ba_hi can be written with 0 directly as in the timeout path.  Also,
+K3_DMARING_CFG_SIZE_MASK duplicates K3_DMARING_CFG_RING_SIZE_ELCNT_MASK
+defined earlier in this file.
 
-     /* Disable all interrupts */
-     irq_reg_writel(gc, 0, MSIGEN_MSI_OUT_EN_OFFSET);
-     writel(MSI_MASK_VALUE, msigen->ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
+[ ... ]
 
+> @@ -689,6 +831,24 @@ static int k3_ringacc_ring_cfg_sci(struct k3_ring *r=
+ing)
+>  	ring_cfg.size =3D ring->elm_size;
+>  	ring_cfg.asel =3D ring->asel;
+> =20
+> +	if (!ringacc->tisci) {
+> +		u32 reg;
+> +
+> +		writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
+> +		writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
+> +				(ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
+> +				&ring->cfg->ba_hi);
+> +
+> +		reg =3D readl(&ring->cfg->size);
+> +		reg &=3D ~K3_DMARING_CFG_SIZE_MASK;
+> +		reg |=3D ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
+> +
+> +		writel(reg, &ring->cfg->size);
 
-> Because probe uses devm_reset_control_get_shared_deasserted(), MSIGEN is not
-> guaranteed to start from a hardware reset across kexec, kdump, or unbind and
-> rebind while another consumer holds the shared reset deasserted.  During
-> removal, irq_domain_remove() also calls domain->exit (freeing the MSI) before
-> irq_chip_exit clears MSIGEN_MSI_OUT_EN_OFFSET, allowing a late MSI to latch
-> the hardware mask.
-> 
-> If the mask latch is already set at probe time, MSIGEN will never emit an MSI
-> to invoke tc9564_msigen_irq_handler(), stalling all child interrupts.
-> 
-> [ ... ]
-> 
->> +static irqreturn_t tc9564_msigen_irq_handler(int irq, void *dev_id)
->> +{
->> +	struct tc9564_msigen *msigen = dev_id;
->> +	void __iomem *ioaddr = msigen->ioaddr;
->> +	struct irq_domain *irq_domain;
->> +	unsigned long status;
->> +	unsigned long hwirq;
->> +
->> +	irq_domain = msigen->irq_domain;
->> +
->> +	status = readl(ioaddr + MSIGEN_INT_STS_OFFSET);
-> 
-> [Severity: Low]
-> Should this readl() check for a PCIe error response using
-> PCI_POSSIBLE_ERROR()?
+[Severity: Medium]
+Should k3_ringacc_ring_cfg_sci() clear ring->cfg->size to 0 and poll for
+completion before writing ba_lo, ba_hi, and the new ring count?
 
-That's an interesting point.   Although we're using an MMIO
-interface, it is going through PCI.
+When a ring already has a non-zero size in hardware (such as after
+bootloader DMA use or kexec), writing the base address and new size
+directly without resetting size to 0 leaves hardware occupancy and indices
+stale relative to the freshly allocated ring buffer.  On
+am65_cpsw_nuss_register_ndevs(), k3_udma_glue_reset_tx_chn() then pops
+zeroed entries from the new ring and passes desc_dma 0 to
+am65_cpsw_nuss_tx_cleanup(), causing a NULL pointer dereference in
+cppi5_hdesc_get_swdata().
 
-This suggests that we should be providing versions of
-irq_chip_generic->reg_readl and ->reg_writel that does
-these checks.
+> +		writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABL=
+E_SET_TR,
+> +		       &ring->intr->enable_set);
+> +		return 0;
+> +	}
 
-I'm not sure what we can do if such an error occurs, but
-we can at least report it.
+[Severity: Medium]
+Can stale latched interrupt bits in ring->intr->status survive ring
+teardown and fire immediately when ring->intr->enable_set is written here?
 
-> If a PCIe link-down or surprise removal happens while an MSI is in flight,
-> readl() returns 0xffffffff.  Without checking a u32 readback with
-> PCI_POSSIBLE_ERROR() (rather than unsigned long status, which widens the
-> comparison on 64-bit), the handler spuriously dispatches all 25 child hwirqs
-> against an unreachable BAR and returns IRQ_HANDLED instead of IRQ_NONE.
+k3_ringacc_ring_free_sci() masks interrupts via ring->intr->clr without
+clearing the write-1-to-clear ring->intr->status register, and
+udma_free_chan_resources() calls free_irq() before k3_ringacc_ring_free().
+Any late TR event that latches after free_irq() (or from the bootloader)
+stays pending until k3_ringacc_ring_cfg_sci() unmasks interrupts before
+request_irq().
 
-Despite what's said above, the hardware we are targeting is
-fixed.  Nothing will be removed within the TC9564 chip, and
-the TC9564 chip itself is soldered onto a board that connects
-to the AP.
+On channels sharing a level-triggered high GIC SPI, asserting the line
+before the channel's handler is registered makes sibling handlers return
+IRQ_NONE and can trigger an unhandled IRQ storm that disables the shared
+IRQ.  Clearing the mask in ring->intr->status during both
+k3_ringacc_ring_free_sci() and k3_ringacc_ring_cfg_sci() before unmasking
+would avoid this.
 
-What's described above could happen, but I think it's unlikely.
+[ ... ]
 
->> +	for_each_set_bit(hwirq, &status, MSIGEN_HWIRQ_COUNT)
->> +		generic_handle_demux_domain_irq(irq_domain, hwirq);
->> +
->> +	/*
->> +	 * Signal EOI to MSIGEN.  If any interrupts are still asserted
->> +	 * then this will cause the MSI to be regenerated.  This needs
->> +	 * to be done even if no bits were set in the INT_STS register.
->> +	 */
->> +	writel(MSI_MASK_VALUE, ioaddr + MSIGEN_MSI_MASK_CLR_OFFSET);
->> +
->> +	return status ? IRQ_HANDLED : IRQ_NONE;
->> +}
-> 
-> [Severity: Low]
-> Can tc9564_msigen_irq_handler() return IRQ_HANDLED when no child interrupt
-> was actually dispatched?
-> 
-> status holds all 32 bits of MSIGEN_INT_STS_OFFSET while the loop only inspects
-> bits 0..MSIGEN_HWIRQ_COUNT-1 and discards the boolean return value of
-> generic_handle_demux_domain_irq().  If only an unmapped, reserved, or upper
-> status bit is set, returning IRQ_HANDLED bypasses note_interrupt() spurious
-> interrupt accounting so a stuck unhandled MSI line will not be disabled.
-> 
-> Tracking whether any generic_handle_demux_domain_irq() call returned true and
-> returning IRQ_HANDLED only then would fix this.
+> @@ -1347,6 +1507,11 @@ static int k3_ringacc_probe_dt(struct k3_ringacc *=
+ringacc)
+>  		return PTR_ERR(ringacc->rm_gp_range);
+>  	}
+> =20
+> +	if (!IS_ENABLED(CONFIG_TI_SCI_INTA_MSI_DOMAIN)) {
+> +		dev_err(dev, "TI_SCI_INTA_MSI_DOMAIN is required for a DT-probed ringa=
+cc with ti,sci\n");
+> +		return -ENODEV;
+> +	}
+> +
+>  	return ti_sci_inta_msi_domain_alloc_irqs(ringacc->dev,
+>  						 ringacc->rm_gp_range);
+>  }
 
-I guess I did not expect any non-valid bits to be set in the status
-mask.  However the suggested fix is pretty simple and avoids the
-(unlikely) possibility.  So I'll check the value returned from
-generic_handle_demux_domain_irq(), and will return IRQ_HANDLED
-only if at least one of those calls returned true.
+[Severity: Low]
+Is this CONFIG_TI_SCI_INTA_MSI_DOMAIN check unreachable?
 
->> +static int tc9564_msigen_irq_domain_init(struct irq_domain *irq_domain)
->> +{
->> +	struct tc9564_msigen *msigen = irq_domain->host_data;
->> +	struct pci_dev *pdev = msigen->pdev;
->> +	char *name;
->> +	int ret;
->> +
->> +	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, "msigen-%s", pci_name(pdev));
-> 
-> [Severity: Medium]
-> Does devm_kasprintf(&pdev->dev, ...) attach the name allocation to the
-> ancestor PCI device instead of the MSIGEN platform device?
-> 
-> msigen->pdev is bound to tc9564-pci and outlives the platform driver across
-> failed pci_alloc_irq_vectors()/request_irq() calls or platform driver unbind
-> and rebind, leaking the formatted string on &msigen->pdev->dev until the PCI
-> function itself is unbound.  Allocating on the platform device before
-> devm_irq_domain_instantiate() (so free_irq() runs before the buffer is freed)
-> avoids the leak.
+k3_ringacc_init() calls of_msi_get_domain() for DOMAIN_BUS_TI_SCI_INTA_MSI
+and returns -EPROBE_DEFER when dev->msi.domain is NULL, before calling
+k3_ringacc_probe_dt().  When CONFIG_TI_SCI_INTA_MSI_DOMAIN is disabled,
+probe therefore defers indefinitely instead of reaching this -ENODEV
+check (and CONFIG_TI_K3_RINGACC currently still depends on
+TI_SCI_INTA_IRQCHIP).
 
-Yes, that makes more sense.  I will save a copy of the platform device
-(or its embedded device structure) in the tc9564_msigen structure, and
-will use that rather than the ancestor PCI device when allocating the
-interrupt name.
+If that Kconfig dependency is relaxed for MSI-less builds, direct access
+to dev->msi.domain in k3_ringacc_init() and the unconditional
+msi_get_virq() call in k3_ringacc_get_ring_irq_num() would also fail to
+build when CONFIG_GENERIC_MSI_IRQ is disabled.  Moving this check to the
+start of k3_ringacc_init() and guarding the MSI calls would avoid both
+issues.
 
-In addition, I'll rename pci_dev symbols to be "pci_dev", to distinguish
-them more obviously from platform_device symbols, which will be "pdev".
-
-
-> [ ... ]
-> 
->> +static struct pci_dev *tc9564_msigen_find_pci_dev(struct device *dev)
->> +{
->> +	struct device *ancestor;
->> +
->> +	for (ancestor = dev->parent; ancestor; ancestor = ancestor->parent) {
->> +		if (dev_is_pci(ancestor)) {
->> +			/* We currently only support physical functions */
->> +			if (!dev_is_pf(ancestor))
->> +				return ERR_PTR(-EINVAL);
->> +
->> +			return to_pci_dev(ancestor);
->> +		}
->> +	}
-> 
-> [Severity: High]
-> Does !dev_is_pf(ancestor) reject normal physical PCI functions when SR-IOV is
-> not enabled?
-> 
-> dev_is_pf() tests to_pci_dev(d)->is_physfn, which is only set by sriov_init()
-> when CONFIG_PCI_IOV is enabled and SR-IOV initialization succeeds.  When
-> CONFIG_PCI_IOV is disabled or the function does not expose SR-IOV, both
-> is_physfn and is_virtfn are 0, so tc9564_msigen_probe() fails with -EINVAL.
-> 
-> Checking to_pci_dev(ancestor)->is_virtfn rejects virtual functions without
-> breaking physical functions.
-
-OK, good suggestion.  I'll revise how this check is done.
-
-> 
->> +static int tc9564_msigen_probe(struct platform_device *pdev)
->> +{
->> +	struct irq_domain_chip_generic_info dgc_info = {
->> +		.name		= "tc9564-msigen",
->> +		.handler	= handle_level_irq,
->> +		.irqs_per_chip	= MSIGEN_HWIRQ_COUNT,
->> +		.num_ct		= 1,
->> +		.init		= tc9564_msigen_irq_chip_init,
->> +		.exit		= tc9564_msigen_irq_chip_exit,
->> +	};
-> 
-> [Severity: Medium]
-> Should dgc_info set .irq_flags_to_set = IRQ_LEVEL | IRQ_NOPROBE for these
-> level-triggered interrupts?
-> 
-> Because the DT binding specifies #interrupt-cells = <1>,
-> irq_domain_xlate_onetwocell() produces IRQ_TYPE_NONE, and this chip has no
-> irq_set_type callback.  Without IRQ_LEVEL in irq_flags_to_set,
-> irq_settings_is_level(desc) stays false, so check_irq_resend() software-resends
-> re-enabled interrupts as if they were edge-triggered and /proc/interrupts
-> misreports them as Edge.
-Setting IRQ_LEVEL makes these show up as Level rather than Edge
-interrupts in /proc/interrupts.
-
-I don't really see what the effect (other than annotation) of the
-IRQ_NOPROBE flag is, but it's used for chained IRQ handlers, and
-I suppose it can't be probed by autoprobing, so I'll set that
-flag too.
-
-					-Alex
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
+am-v13-v14-0-016c68ce1fba@ti.com?part=3D13
