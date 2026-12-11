@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796968438;
-	b=dRR5PW9/zVil6gOaLAVqVQF9DVn22wpsIyp8GnIs9KZaBYXKHQKotxnuPmjlnf9SQmgk
-	 Xo+R8Y48dsVCxQSOwKGwfV4UXX7DhzcccCWx0BT4jssP5eRWDUYzPqnpjS3R79PckZIHL
-	 hFgq8Quw2+Kj3177SzFrZZa8Tg3EIN+UuA+aoKJfqSJbPH8FvjV/OGb/2h1g+6Wkc0UtP
-	 apQTCohtJfy5h87SR/FKk3j/c8FLAVSH/Cqy5MCtjqiWX4g5ZNm2C26mhW7hg56xezCzX
-	 NUzoSILFDdVjQSpgG9pt/6Z0t0IMqMZ0U7EcDKvD7iC/N3R0GKlHzpwRdZYFciM4TDg==
+	b=1dKI8Unbtd+wrakdhT9JwMIlh2+kjjVeyYXJEbHe0It8luQib+ZsG7vvQuIqNWJ+77/e
+	 PP/W7z7LasJ6wLCSSWLGVlcqphnCWLiMNH7aOFBtR9ztLz2VyOn0Ur877lJeYAcT9rxnH
+	 iUNkvXk4XqsoyGJ6sH86//XCdSIh8NI94b692L4V4Qcm4EagVFn/ErwDiamDWYDfheS64
+	 DsWRxI8FT0Cisvj35LZg/wP2F7EMeI5wcdE2kFRRtsJ2QJEcqRdTaPDiNEqhcZg4DOO0u
+	 9Qqt8MAyrBqIki5fyZTI0npLrJqgafFyMZJNU8w52IwmSFPi6+0rx+e9meDTP4SYtOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796968438;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GqOqf/IYc0b20A8vZ84M9oF3gqdzqLi4zsP5W1U1rII=;
-	b=K2HN8Xjv2CYJhMOZUPKG2CSBrvsPXmMQPsYOLQ1B9tw8lWx5ggBZRVHzH8kI/5j1WoJV
-	 5YjlsqUoFW6wsScVmRJQ+E2lEdG+rN3nzOgLO2kgLRhXULjHrNtyqQ9sv/1jJR3MEMmL+
-	 hbMFmbIgeCq/kZ+DnbOUK3Vbs/IiiEWqgoCXiBuVNofqvdhKrwmXuP31h5T661cmIOBXm
-	 tco76CjtwX2rBgd1qr54r1qqtLFLVr3FaE5Kv6gSNmgxNSNiVqB0JLGC9MRBZCAnydFoA
-	 qxg87z6pGGuCrumKvS9zwbE8GQFXmcHk+Wy7OMbt/RznZ1YVoq382qtXe5S5GmuTi0Q==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NlzSZPKUv3PndtqjgN0CHv+yepOQbktFwc3XAj50aYY=;
+	b=o2HtzMJ8pFt9isixBp8hqq1JwoX07dVfraN4IOsmpw8Gk7yR4FiJLlP42wCZ7f2dyvrT
+	 wt20cXQYQ/NVr/7lLErSqD6YO2Kp5SLp2bDpfJAgNjbW1e8yVpGA+VmMMydMvP2NoNTaj
+	 RyWwHml9D+5rQgnPaUUvVzxehaF7s97OCnPFGfr1+Jjv4RIQ3EV1xxskSCiLsvsA8eK13
+	 EFWs5P/tSAJWenIfGVAD5NUW8RzYnQD8kBOAcasvjWL87ncUqLhprDS7mQ+XI0glbXjTc
+	 PlMIdwDl/MXUmgKS/Ulix/90PjuJcyTqDfGBLBqV3u+WLj5H8ytDZKxJO2nlyL3cKIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4dDKAQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edRxVCIN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB2E606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA13606A325;
 	Fri, 11 Dec 2026 05:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Da4dDKAQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edRxVCIN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796968438;
-	b=pKt84v4ka0/HJvkwd3qQU2H0ZhtCM4v3VLnsuDoyr/LQaFoof9F0/zqfo114itVH+ZGs
-	 o1sXJfH5MuWuReAHLuHd0s5d2d+7PhSMdLM/ZjCpx6rqz5sW75IGQrQs112MOEAf0D5pC
-	 p5M6u0t15W+Cvx2j27ENQxgLpkfjSrIYpoZ9xfcWPZWiG1Ik2vxkATELjPpccJNA6Rcj1
-	 LWjixJdeZMn62VdD53b6m0spyo3pxLIng88ono9qL71RFFefeia+120nX2T0JLr4pHs+f
-	 JdlAwZPKYLMaUffxa/Fx+oifNCJSEdv/eQeKILSVShXN6jh5adcq539ei5POyO3K/eQ==
+	b=ywgY9r0s+azf+KKQ/GQ4zsnIWG9XEZYQVAl3CLPpRbZ8wazs8tcSzH1eUU5UDIzrxKb8
+	 E8JtI/4rmM8oTGI5u2p1JbWz5glqO7hzd5sDExB+IWcZFQSbcRd5RIj0AaB9Kb5oNO+6K
+	 VGE1Svyb8LM0Iye+DYVvofk6tqmJr0IvU0iVyC/uYtA2gtr+ydr8HSBa4S7SbnPfRl1FK
+	 rxwizDIAUCoQ+bRzsK816KqYPHyKW5qdQERtX1cNsqA4C6pK5NMZHQdSbGiXEuGVVc3T8
+	 NRc2jiacU3QMuSfH9exJh2fgr1ghHIgcfTC8+ipcb/Qct/Hys7Bp/8/h1g9MQxudY/g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796968438;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GqOqf/IYc0b20A8vZ84M9oF3gqdzqLi4zsP5W1U1rII=;
-	b=Amdi8GfXsBwva39i3ImhvXaejOehwQDFr5MIh+QNUbQ527rlJBmSMIjpfpTQAlt/1sEb
-	 /Lge9gs12QiCCV98Pv386KRnXCYIo7dbsOg/qcA9Q+XELpMbAte6g9JURKjM5NwgYR3gL
-	 aXBc88q3fvMzabHGhVFlZUXA72F+hvM7vcgaCdJPHlm31TIYJTdUNWDerZ4Xkxhk+P3+B
-	 xrvTC/vTJJPkP03htP+XnupQzMBTdzACI1zs0kfI+jR7YMADKfy2MOZvXSJLTgeU38mXr
-	 OfvDJMrsnrEwMpcrMWP5QGpponh1r03SrQMWwEoBAM//SgOkgqBe4orXh7fKBbKEJfQ==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NlzSZPKUv3PndtqjgN0CHv+yepOQbktFwc3XAj50aYY=;
+	b=qV4VgZAp8PT6XIf+aZFhjBi237g+k+OZWCyJHrL2MTobuQBHhTAqKnuvummSiyo7dYIm
+	 RqnNIoP6uPr/zlXh2JJq0riZBqJ45aHIDXu0eIB7SMjuHO9dQsbhwTbqtaq71sdnDMNVa
+	 Ci+fKZ/UgnhChQ2TWHoCJVETYbu/cwnOavfGaziNrMmeCA4gMhdDSoHPCforzEKzdsYRs
+	 1fAyaxcgExjwraf6dS+7NGq/WYh/Zbk82XBCUTSPEbJBketp4dCnVxVVsewBOzTSre8GK
+	 pF+3f3xCKhsauXXOtLG0zVyOLoBeyoAMVbhBxVb1cOJgYG9UvCxuUjyQvZhz0GZIXag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C1CA61F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A0441F0092B;
 	Fri, 11 Dec 2026 05:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796968438;
-	bh=GqOqf/IYc0b20A8vZ84M9oF3gqdzqLi4zsP5W1U1rII=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Da4dDKAQWxqjlfa0+11a04xcm/USf7wb6H2H9fZVwzc3D+FkdWjxWnpEUriUp/spv
-	 U/uFtElNO3WUeK031gFTGWbxt91m1DkXojEYUjCNLMukoKVGFH0zKXkvAXkq/1TWY9
-	 fxZThOiBQzXsPP4Qfy+OacC2GX4cRGsrLgUuf0j3BZj8DKH1fpiGBQu+yibJ20PZpI
-	 RBqtZxrYugocVf7V9NTaukm8sQA6uuayW+oUfQFRveJuKSTy3tYo5mfkl/vvHI7D5V
-	 4xIODzpzOKgB4zr3goorQDRUuEtZVFT3ct/MuH3mgzHUberBagNG1hLJXe5DWZPqvr
-	 D+iWsYL368Grg==
+	bh=NlzSZPKUv3PndtqjgN0CHv+yepOQbktFwc3XAj50aYY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=edRxVCINV6KmnJ1mp067dlzFiluRfUTpWv4JOC0n1MNQcrRuSd+p5BwEyQ9KPS13A
+	 2xrbmg1MJIXKjCqPL+bsx4PVzT4G5FJiahlo0NMayijvZjBROgFJnfGLRJiDTROk/G
+	 TGGZuZiv72JAkP6P943VnMy6f+eU25B4jQJpcVET+KGWbtFYuGEGbl10pYDuz+bTuS
+	 4/4TaF60NRAEeYCcZpsxh6HJEVBbFQDMtOFL2duv0ueDWdczUEo9iMQsxwr8WBrf6R
+	 mbM2GC2uSHPGeC9ICYAwti+Hihatu3GfsN1MCjcPHPD3q0NqkpLuO5sFgadHWHUC7L
+	 VminMrkw3YFGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4AFA552526;
+	by lkml.kernel.org (Postfix) with ESMTP id 19AFF52527;
 	Fri, 11 Dec 2026 05:53:57 +0000 (UTC)
 From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Fri, 11 Dec 2026 13:54:27 +0800
-Subject: [PATCH 1/2] dt-bindings: iio: adc: add NXP PCF8591
+Subject: [PATCH 0/2] iio: adc: add NXP PCF8591 driver
+Date: Fri, 11 Dec 2026 13:54:26 +0800
+Message-Id: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,99 +84,69 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-iio-pcf8591-v1-v1-1-916dc73e6190@qq.com>
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
-In-Reply-To: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AQAxA4atI15po4/8qYsEoaoHMIBJxd4Plt
+ 3jvAidWxUEZXGDlUKfL7EFhAGZs5kFQO2/giFNiIlRdcDV9nhSEByG1nBexybhJBHy0Wun1/IZ
+ V/dvt7SRmey9w3w/h3LrkcgAAAA==
+X-Change-ID: 20261211-iio-pcf8591-v1-1b2894c72a5e
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>, 
  Maxwell Doose <maxwell@maxwelld.cc>, Miao Tianzhong <3514767322@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796968485; l=2000;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796968485; l=1757;
  i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=Da9TN5ZVHTlGRwnwo02A1FN23+tvN6HhwBPGPSJyaL0=;
- b=h9ujYaFs/gLzarMRd+15UMrzeyNyRWPqqgRgXgLLjkPu0bpcjTB6T6SZMEwzxnahEA55CihAr
- zwfFntvSEaqAFRI7ZvOGbDidagMUn1X4zemIyXIFkti2aHofxDOKPps
+ bh=LEhZL5EfPPUz1wrqrkIsTrNEaEcYDG2LkRBDFqfdHnQ=;
+ b=kxbd7tK8WWrIJtQjTIrXtQmX8wH4/j1Y8S80tggToAXX9xriV5xaUK9kJWB8Veego7XFxOAh/
+ 8/xIJgeIYKzBOm7Ji0F3S/S4toRFHPhHc1rGTfOaXvfXy7pQnI4g0Ln
 X-Developer-Key: i=3514767322@qq.com; a=ed25519;
  pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
 X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
  auth_id=1791
 X-Original-From: Miao Tianzhong <3514767322@qq.com>
 Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
 
-From: Miao Tianzhong <3514767322@qq.com>
+The NXP PCF8591 is an 8-bit A/D and D/A converter that has so far only
+been supported by the hwmon subsystem. As Guenter pointed out, it is a
+pure A/D converter with a single D/A output and belongs in IIO, so this
+series adds an IIO driver and a devicetree binding for it. It replaces
+the earlier hwmon conversion series.
 
-Add a devicetree binding for the NXP PCF8591 8-bit A/D and D/A
-converter. The optional vdd-supply describes the supply voltage of the
-chip, and the optional vref-supply the reference voltage used for the
-A/D and D/A conversion.
+The chip is still used on embedded boards to read simple analog sensors
+(thermistors, light sensors, potentiometers), and its DAC output is
+useful for setpoints and control signals.
 
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+Patch 1 adds the binding, documenting the optional vdd-supply and
+vref-supply regulators.
+
+Patch 2 adds the driver. It exposes the four single-ended inputs and the
+four differential input pairs as voltage channels, together with the DAC
+output, so the input mode does not need to be configured from
+devicetree. The scale is reported when a vref-supply is provided.
+
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
+PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
+check.
+
+The existing hwmon driver should be marked as deprecated and removed; I
+can send that separately once this driver is accepted.
+
 ---
- .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   | 52 ++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+Miao Tianzhong (2):
+      dt-bindings: iio: adc: add NXP PCF8591
+      iio: adc: add NXP PCF8591 driver
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-new file mode 100644
-index 000000000000..488d2f55012e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-@@ -0,0 +1,52 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/adc/nxp,pcf8591.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: NXP PCF8591 8-bit A/D and D/A converter
-+
-+maintainers:
-+  - Miao Tianzhong <3514767322@qq.com>
-+
-+description: |
-+  The PCF8591 is an 8-bit A/D and D/A converter with four analog inputs and
-+  one analog output, controlled over I2C. The analog inputs can be used as
-+  single-ended or differential inputs.
-+
-+properties:
-+  compatible:
-+    const: nxp,pcf8591
-+
-+  reg:
-+    maxItems: 1
-+
-+  vdd-supply:
-+    description: |
-+      Supply voltage for the chip. When present, the driver enables it
-+      during probe.
-+
-+  vref-supply:
-+    description: |
-+      Reference voltage for the A/D and D/A conversion. When present, the
-+      driver reports the scale for the exposed channels.
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        adc@48 {
-+            compatible = "nxp,pcf8591";
-+            reg = <0x48>;
-+            vdd-supply = <&vcc_3v3>;
-+            vref-supply = <&vcc_3v3>;
-+        };
-+    };
+ .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  52 +++
+ drivers/iio/adc/Kconfig                            |  10 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/pcf8591-adc.c                      | 357 +++++++++++++++++++++
+ 4 files changed, 420 insertions(+)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
 
--- 
-2.56.1
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
 
