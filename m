@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028768;
-	b=c7K0YIZwiK6/jAkFx00kw9NEPE4kOETNsn3UCok/1FL/jVlOzs1A4PbXbEj4XuTVwgD9
-	 a84QlDMmYVUa84p6rpjX90Iw5Uea4CTcXDdfJeLTw9y/hum+mPGk/HMtnl3/SGoh4IJEK
-	 Fb2lBOgDxs7sIkVJjuDgbK4KVgcJUqJBPyZ6d2hZGIv/NcFXItEDfMbWTtFCJumyAubOx
-	 PjtdsSVCn8Blg1U3oYO+UzS76XYkcIv1SvlrNfJwfW2byuHOIN4gAVXCCu+m2jycxnJVy
-	 qlzM8HUQ2japE0P+ZLpFv8hLrIb/0mxev2x4el+CUCv6kO7c8ISrVIJaJpeQE9Ih/lw==
+	t=1797028771;
+	b=q4nh1JC3KicJioyr7cuE/4w3KPwODRdQtCb7nL/Nj3d6tPQqKDlnESgBSlAqi8hqckKV
+	 njgadjwSJ36x/jXwgnoiQji2u9R3/kVelWSWhloTuwvrC8rX6W2r8svAQu20m/YOFwv+/
+	 jjyk+a6d0ULrAoMGWouTguyMvnCo+7UTlbSxhMtqGuZ5DAkgv5c5ufmv1n9tCCBi7oqWg
+	 H6FM37cCt7AscWwnu+niWJsh83zx2EDCfrbtTn+CXWlAQ5sgAsFXbunfhA66kUSmH8ECh
+	 1/IvgoJA2n2qP3USN+Nitymk0boqMp4MZQ31SzvPA5Hv1hPUdiKx8rFWuKIkyu75X4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T4ASgGT2Yh30mKpwMeHeOyu6LGYLbXUheZPs0gnpjCs=;
-	b=GxSwvfFjp2SW3RON4u7Cy9+Igdn9vVGjSjIbvitWfndvQMircoBcNPkjkXcOrh+EhpYO
-	 zGUD9bvhICfj8tY3owYh3wmtHyBswIk6p6ggkSxfDpGZg+FfyQtfXKWpQsbWFo+Y16XMP
-	 yAZsxELRGWYNzxK1O604MMYEyvEGHCcfQehqlQeued/2SiByKakow/mUt39kozSAqQLP8
-	 GLes/K6oFApruNCk/TQpHhgjT7E4HL+hh2yYFsVCwBhYIQw2fpZwcebLOmIAIRG1jpKAL
-	 uCIsMY/gOFtUiKMh+H7OCC9Rctx+0pJz1Fd1VMlOQvi1PV2Fs2vqV5CM+5MZwCvYQtg==
+	bh=3iBeglOYU3U64QEverXwt47pgjI6j6PKnlwCmKbPPGg=;
+	b=gZra1YkTuWk28qp0Tn3s6Ye+xShG8jRELa6p9FfPVnmRdQCcr/MMqk9NzR/0QxaraVrK
+	 X9q7+hmLJZ5WtYhm7Famx/JruyypLgHxeyiMRUFBbBMrAbfOjpMr0q0wK+GVeAV70KhSV
+	 DU4qFhqJs8sYv4Nq4B12k9/MJgThndnU8uU0wLRDdzIAGKsOlE+ciA2Hvun/faqDlqSaf
+	 hNPoztjv0acban8s2bIHUtQmMgCWuWbbZKT85q0M33jsAR0UfKRa9n0Ej35crv6Qx4nKi
+	 C+JuKDPQNX3alCffGK9LWmpGXwrhJnLtYFLX3o3h4Fn3TQOvjlK6NHV3f7DKjpJx9uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIzyXlsy;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRQyKHoB;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF939606A32E
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 22:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF939606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48310606A338
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 22:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48310606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIzyXlsy
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so955468b3a.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:39:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRQyKHoB
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cded697ba49so636576a12.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:39:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797028767; x=1797633567; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797028771; x=1797633571; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T4ASgGT2Yh30mKpwMeHeOyu6LGYLbXUheZPs0gnpjCs=;
-        b=YIzyXlsyU2Q+OoyLsASV+TmRH4+zkgMLSm9I+RAy/XayO/r49zXKU86Ps9DRmX6PeQ
-         m1t2s7m0gmI9Wlgfb4oe0SxVdWhFZFQBS2HQ31bRq7mIx6OQDhqqjyJ23/HHdj048/OM
-         bJPC6VSVMucuY1WAlv1ErhhZii4X8XCkqqq+cWPgQlV2lyR4IVoJqF2SCYpQ+L4rHgl+
-         advGWc7GhiplB2JfdmpLMn1HSMEmIKOk1F1LRwy7AfS685w1kyuVXHgxFIj1WW1janBP
-         lUcpf58d3WCAceNmceQ38X50QUIIoFvDGkwGiOrL1zZEyHFukCGVyVF+8eiYOGIn/hvX
-         EKNg==
+        bh=3iBeglOYU3U64QEverXwt47pgjI6j6PKnlwCmKbPPGg=;
+        b=BRQyKHoBOLvgBcvOMZRuZF8bPsKHeI0Ixp+3TG/3vZ+iARbDlhKJmnd79RG1ql+WER
+         ZeTHlootKUKW7cjCTxs6ciNdQsE1Ms09reXmxjJZIfwezQHAiLII/vUZaD0/b0AXqMiK
+         O5MQsCmjYkzTc5h7fq5Hv/Gq1A9RVDQVFIYpLW03vd8gyE8Vn8At8PkveItNPmKS/mIq
+         Zx3K43pVUmcWVazTY0ZUL1hYT6k+hblI+xrmF0cowmzqupG20amhykJNrtgpCnmpbkk/
+         Qako06Mbmu/qKS9c3+7fW86CCeblkKKAB8gKmz1hbAQNlXUoP5XnZxq37njax8j7BKmt
+         hzjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797028767; x=1797633567;
+        d=1e100.net; s=20260707; t=1797028771; x=1797633571;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T4ASgGT2Yh30mKpwMeHeOyu6LGYLbXUheZPs0gnpjCs=;
-        b=PoEnX0kQrQh1epUk8UHuQj1Yh15+EgMk6n/AuWrcs8MA+T9iCFYMDW9oxJlMrPrBHG
-         LOaMbJzI/0pZWzJ5Dy21rlplA5Cm2LK9Y8bvoPzoc+rp1YiolLQlBbsVuwGdJh8ExEAS
-         ABAG1xbKgejpsQiQrAYfQAWvPt0UQ3ixnWBQNXSRaHVTX7VF5Q8B8wUOOkn2p5bqzDgI
-         89cXAlAEGDM99BhFwkZqMT/OZo1SRlZfz/V86tZCoWYLTf2yImHB1pT6VoWYic81v7QZ
-         ix1+c2+Ne3QPt2G4lwwraXlfbLB3POPMhKt0R2DhtUTwR12RGp+jktmGgYVGubpjbHrM
-         pApA==
-X-Forwarded-Encrypted: i=1; AL+hErEIEQz6HxzKxsoLIyrwZmh+LzqvOuAP+7lpb5/k008OFyWlmMdpbe4nxoiNjm5Z7sQT3CmWt1Tkbh3Z@vger.kernel.org
-X-Gm-Message-State: AB4q+uHziDXvRJLuct0EdKi2DEd9M7FEbKYNVqQF46/G3x+5J4e9lirZ
-	LICT2Wgm3qALFNB8PBLeT2Ty+QOwzrbuYnb6HHlYIffNmEM4mIwYF84y
-X-Gm-Gg: AZFdTZeAdXinazYLYbHXsyW7TzpzpIyU2XXgZ2QRnf74Q5gmHFhibrwHDCoHnNjnwBE
-	m27P1zBTYSPA0aK+HJUGE5G6AEL649I2QDAtz0KbJewEOV2YY8G4DLFZQHSsnNiZ851Gze2k4yT
-	88vAfVfQ6NpTKkbdk143DqXZ5gxH9SLebqW+llkjfqFW/nVWclQAZExfoVZgHnZaDfF5Aa6oR8O
-	gZmWKm3iZw2DQghiyzDtf7t88x6OqPBmP/vwsSbVca4B6s5JnVnueYuIisTypzjsoQk5Hp2E8WM
-	HR8gHNqZaw3SymqekSmkpEQ1BPkMl247h5W8CE/kokJj+2zBz1WRgJDhieCPbjU0cGeiG+sY60h
-	/moQ4bp46Ocdue7U2e8llBmnFTaSc3lfvHq1yGLJ7BcLgonDcTi2u6fHYM6hLJH0WOMKUGbWQBg
-	Q9R7Jn73mtjDZLkB07cAp0litojIc4JLuFMmqqEHAIBWLKRkGCMk6PVquZrN7KiPFTfFYtVukmZ
-	cN0CNK0nljs/xVsG1WQSItvNvFB6WUmX+w/ihcYIPhdEakI55hAks/uMkIX2IdRrE5bsAYAIhnk
-	5I2jNBbId2j40w9jHvTFbZB9MzrXetd/CtmGyeBolA7PJIMmyptiogoF
-X-Received: by 2002:a17:90b:5644:b0:3b4:f92:adec with SMTP id 98e67ed59e1d1-3b8ba862fe4mr3620248a91.56.1797028767303;
-        Fri, 11 Dec 2026 14:39:27 -0800 (PST)
+        bh=3iBeglOYU3U64QEverXwt47pgjI6j6PKnlwCmKbPPGg=;
+        b=EjrC5bREEODAY6fUoTt3RwnaJtx31jZbAdeWql+OkbJc7qE9YGEVhrwLhgua4rAqEi
+         SY7erhXRexl51jHFLNe2nChSzVWVByq0rcgkTjnUcynRN/CsvIN8NVXQYYJYn96MVp4K
+         attLkZHKRb6OgiyqoeISV0dBMe9EOCz9g75vmNnijCWpTnC9MuY9HOf0HxJ657pQJnB/
+         9u6CB9hKUoYEmrEz5NvYG0HNQSBC+PzM5Yfpu5GERri8cfOdPhEbw+4cbGqHGXAl6LRC
+         M6uWifclioLEQCENOYdnMTWMTKFwpdcr+43osaQF3TcnWQY5Ju8IJzlUIk85lLw+Yc/e
+         kZqA==
+X-Forwarded-Encrypted: i=1; AL+hErH1Uec2vVweTaaDED89hPan/k7EmVEb7cx4ToThg61aT7qZ84QyiV4enq11lwFx0qq8Xt4AoUptzI0r@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2lO71m1SKupLDb1JJPfXEAU6sCfzarnSYMZS/CrOG6RoCQGL7
+	mEV2qcmqZRcr/8Szh14xB+YwDlObDWBQ/buKkxeiRo560urpG6DveV4s
+X-Gm-Gg: AZFdTZdIcHyOFEp3LZ24TPpsdx66hE5yDMiHNTE08HGy443owLJfh9MK1WkSzh4bS2D
+	3Icis6DX+WfkRlvTebCfx2BBNoRF6mD9JrCVjpXJZnrVsbh30F8d5VLQbSjuVzUx0CJm358e0JQ
+	PFTBl+szl96Dm9QF5sQgK3BC6rqsiVBE5L89I2Hkv7JzYoH5+oq+QowmcPhM0hohOr0/gd0lIK4
+	U4wkVtwyqfj+CymCQCTtrQJe8xXQUBiP3OGAAyIuLEduGp73URPPa5YkyLyb93UbobURHnnzGQG
+	FZRzna3Pvqd9OKW9b4X/m/QFfanycM7SPFwyz8x/3UI0aBRhus7r8u1hB8tvaxTsA0/UIQLyc/Z
+	1CSeWfUXZel2veDZmyO5hY6vhX3zFITAns9DnTPT7hw4th2jP3pgrA0OwwMljZgJLBBtVzNLCQ1
+	Xk4HfvAeBdbL6Ygm7j5bUgcHA+5uwq9SU1maNT3S3jf55+u9ZpwGXg8hctE3WhY+2X5MvJtpYBK
+	wEXjLr49jStAU+QV3N5t7ppi6Jr8wTqjASzdN6xtiSeYfBbvhU8AQHHKHXX46nvmXusXiFNvIgp
+	AbehtWPWh7uQDKYy7uXtEwktim/2RKtaHQhZ9M7IOz42XI7fb3pythiO5EMZmyjS6ioy6PurUXs
+	Xmg==
+X-Received: by 2002:a17:90b:2fc3:b0:3b5:4f49:b828 with SMTP id 98e67ed59e1d1-3b8e0759aaemr31866a91.67.1797028770622;
+        Fri, 11 Dec 2026 14:39:30 -0800 (PST)
 Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm5537475a91.2.2026.12.11.14.39.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm5537475a91.2.2026.12.11.14.39.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:39:27 -0800 (PST)
+        Fri, 11 Dec 2026 14:39:30 -0800 (PST)
 From: David Yang <mmyangfl@gmail.com>
 To: linux-watchdog@vger.kernel.org
 Cc: David Yang <mmyangfl@gmail.com>,
@@ -90,9 +91,9 @@ Cc: David Yang <mmyangfl@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 3/4] arm64: dts: hisilicon: hi3798cv200: Add watchdog node
-Date: Sat, 12 Dec 2026 06:38:46 +0800
-Message-ID: <20261211223853.1543818-4-mmyangfl@gmail.com>
+Subject: [PATCH v3 4/4] MAINTAINERS: Add HiSilicon STB drivers entry
+Date: Sat, 12 Dec 2026 06:38:47 +0800
+Message-ID: <20261211223853.1543818-5-mmyangfl@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211223853.1543818-1-mmyangfl@gmail.com>
 References: <20261211223853.1543818-1-mmyangfl@gmail.com>
@@ -107,33 +108,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the on-chip watchdog controller node to hi3798cv200.dtsi,
-backed by the new HiSilicon STB watchdog platform driver.
+Add a MAINTAINERS entry for the HiSilicon STB platform drivers, covering
+the histb-wdt watchdog driver and the existing histb-rng hardware RNG
+driver.
 
 Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
- arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi | 8 ++++++++
+ MAINTAINERS | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi b/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi
-index e5010c9d4c39..c0fd60665b8e 100644
---- a/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi
-+++ b/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi
-@@ -254,6 +254,14 @@ range: gpio-range {
- 			};
- 		};
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..65967c098ad2 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12188,6 +12188,14 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/hisilicon,hi6421-spmi-pmic.yaml
+ F:	drivers/mfd/hi6421-spmi-pmic.c
  
-+		watchdog0: watchdog@8a2c000 {
-+			compatible = "hisilicon,hi3798cv200-wdt";
-+			reg = <0x8a2c000 0x1000>;
-+			interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&crg HISTB_OSC_CLK>;
-+			status = "disabled";
-+		};
++HISILICON STB DRIVERS
++M:	David Yang <mmyangfl@gmail.com>
++S:	Maintained
++W:	https://github.com/histb-mainline
++F:	Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
++F:	drivers/char/hw_random/histb-rng.c
++F:	drivers/watchdog/histb_wdt.c
 +
- 		uart0: serial@8b00000 {
- 			compatible = "arm,pl011", "arm,primecell";
- 			reg = <0x8b00000 0x1000>;
+ HISILICON TRUE RANDOM NUMBER GENERATOR V2 SUPPORT
+ M:	Weili Qian <qianweili@huawei.com>
+ S:	Maintained
 -- 
 2.53.0
 
