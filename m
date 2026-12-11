@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990110;
-	b=khAGUCqvnzHPT329YeYJVlKFt+mAbgvx2AI/4OlL7yY5qS05nkfU+g2BEkQPrM8i4KN+
-	 2RFJIWYI41RkWPUjTqgc9fFFUUpyj8LusQBCo+qMA0y/QBnWSUzyqzaKY2VSk587LBZpo
-	 YFTdj95WbxjzHcEGjo8IGJID83JbxZ/tvvYZlpsJfM/PhelPycojupElYKbxhO6U6HTzJ
-	 SXcC9tJCmVyZ+NZ9W8lBjjiUHwiIgV4oL78YqOaalYJaFlc6AFpNwwnrIwCaVz6O3CcCp
-	 cLIFk8cvSKJJwwBicoluBZTuJ4hsC4wP6vLeSINL9lqsFCi1CStw14w6+XB3kx/OSWQ==
+	t=1796990122;
+	b=esCLsED8LuRrajAvB2uSQ3aNhjxnYPBvpd9KvwngdboE5zx5deFTfXUwa9eFc7dMQEVl
+	 UKIM0GaIjQMXKCMZ931obcKiHOK4jr1XNyOaBUgFM/TpFHHC9InBnwapQmj4Fu54mixyz
+	 ju62Cfiu/z419EGkocszkcsmlNAMukIhY3q509RicuG2Ocqf3HycWl/Lk8fOrT2w56PZB
+	 5EopW65kqObbsGNtbOjW5YoM7NlBjXURARgeAdeb2OYWaMqKtJ1lsTKkJUxN7vBGaPgsS
+	 DHxk0L2R4hpbx/UIM9TO8JB0kpF9l/KZ/2+EazSvXmIYHOLqrBBZdZz8urm9GPPcJtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990110;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=egmy3spFT2kdxP0sqJEoxBhH1TwYBKjHxRCHIYRWwq4=;
-	b=31WuYij8VBl6Z64/c/yW92+eygFhgzcPOiTF2ZsGls3La7dOMIHJp4pe2XlxFl6Cm0hK
-	 CMdcAu5wcuTGLmuEbaDpbK+lvH17IEeqUh607QLwgA77uV9d3JEVjbhweYCae08wCp4x4
-	 VbhHv+qB5kmHrzMRAEntzt56flyLEHQXbY5hsWz5E+KXyxcbIcMzp6RM9Teyqa+JIann5
-	 uxCE3CBfwcMzLAVT0PvA7ms+Hpp1i+CCf2kfC0narvIT+/ElJQXM5k+LXesN8YUGwdrZh
-	 dYFcRDpfj8JuF/m0hwAS/y6lH1BGkPE7zQF27PhnZhoH8C1bouN9AkoSJRh0SnleCiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YJgsxcmW5yPen62CFlaRwsGzuYtECg6BjTjtBdQYfck=;
+	b=snI1PTC9zlsFvM3VSGEPuJ9yKL6a6+ULqaMhoZGStFlbJo4eIcwrldeZBOhERP5Pv3MS
+	 EjpYSJKQIHuLrTK/E63aWu9/iGq8DzIE2l6PN8TCdXMYjd3W1iC+7GfcTggsMcjK6TvFS
+	 Yq+JLJ+siZsxnde2gEDxL51XL9t6xzp6nn/X5UQI+KAWHyZg6Lbd6otMPNS6GHNY1q5YC
+	 bPcI9LIGywwSyLU3fhFkswvZaDyg+WQUJ4/XQqW3/t+Me0QY9qem9BhKydrcevBExn/mY
+	 gnlEROyK1deFpXNGUZ31coA5Gf3yhMffusemCssq3At8HIK7luXSpmmbxfMUWoSEHwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTFYAPyM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qra63E0I;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9758606A32D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:55:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC2B606A327
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC2B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DTFYAPyM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395551F00A10;
-	Fri, 11 Dec 2026 11:55:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990110;
-	bh=egmy3spFT2kdxP0sqJEoxBhH1TwYBKjHxRCHIYRWwq4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DTFYAPyMo0OtXpGtHqPRvY2+kLRgha4Cc9rePSemBij0xr4FU4Pl6i9nL32hn4SMI
-	 /waBkeyYNfgNLFeRNw4DcWXLdy5sf74bFH1X0TmcP9p8J0GMTCigJi9ul1Yi9WBrcy
-	 fd+X8DAqh73dMLfrf/4LPxJCotnL/Wa2+gWJRgyf3rC8YjUZGRIFzoNVsWJo874uaY
-	 eJv5ykpyp3MLj61ZOIG+wH3NUArU7vOA8H2VEnXMWFX5cOl806fVT2Dp7S8aud18TZ
-	 5XbUAZaFjjhf7Ohw5biJL4/MMvXok/UcC7cjq5Nb6e7jbPy1raYvY0Cz48vbXQbcKX
-	 6NpOj9OXe9pnw==
-Message-ID: <sashiko-outbox-263314@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/2] dt-bindings: mailbox: add Marvell MHU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Cercueil" <paul.cercueil@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211114750.102115-1-paul.cercueil@bootlin.com>
-References: <20261211114750.102115-1-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qra63E0I
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so5698455e9.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:55:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796990121; x=1797594921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YJgsxcmW5yPen62CFlaRwsGzuYtECg6BjTjtBdQYfck=;
+        b=Qra63E0IoVR+zvVFXPvHqgcSj/FJEpogmJ/SgBxL+d21ZkKnu6p8Ve8ZXZXgyTN9kK
+         rs8PBq+ySXT6JH0BbpfXt7oSJyOqqnQ0q5SNMScofGa1eMJj33zH4WO7aF9Jp01+QymD
+         1Gjx6sCuf9bhdUqbZ++D4DQIqYWzgU0oDWgK6xVE+xgND1LNUl5bIP3N8cpVa6mkMTeX
+         B6AJQC+yFgm2Dh2eUjLDGT82SjR4nN7w4Jf/NQD+VsoZuL0oBIjJ6iQxvcnKlnwr/ooi
+         k57VC5yzv/u+hAWlRr6LQR48KKZL7LEjqNsMLhSwwgJ12iK8yYNh/kSYfDGAUi4zCa0s
+         I8TA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990121; x=1797594921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YJgsxcmW5yPen62CFlaRwsGzuYtECg6BjTjtBdQYfck=;
+        b=SJfheC/s1CJj9/JiRS+7jD0+a75n0cKFrgUOznxHo86GwHMFEq9IH5GPM1BdNtGol6
+         CiwsZDS+MKs4Uhtjk+WbsrN+avlikItIelpWSJx1FMU/voMfihCoiBh/FDuGjx+ySHE6
+         7c6wa6w8qyvZEK+m2eNdh2XtMODFemaVLktUCLYBVYgfyc96LMXOetL/dQbya/0VBdMP
+         8lfVdCB1sWKY9XFUGANNWe4oFKHFQTxbjVhSwQH6IDKeyP5P6WWcVpivpcb4o3Zm7hf+
+         zvETH3LMRnYJEQNdFA0uOXvfwbcBhfmJxTK/WwTs6wiBMj2C6KMsl6OicSA6a4NJMj+q
+         wWWw==
+X-Forwarded-Encrypted: i=1; AL+hErEaEdD5dm4rxMjuIoiAO+jzqnvF/6PFacb6xfVpWXMcy9XLFczQPTzOYRWYFLWqfCBCXn1kkcxW9XHk@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QLQaiYfbhvtc01IXmzYWfO+Lbz3p0t1nnv+FAI3Pt8pPczXjV
+	HsJVIdcz4FFpfW/QMUVmptq42RqpZ1ysqGIVIWCv4VVmId2OBKxCRTE/F8WtBX8C1Kk=
+X-Gm-Gg: AZFdTZe8l6xDw5QQr4DRb9sQicpf0owqwpkMT/6LzdnimZa1XPLL9kyy3QLWb1rCIa7
+	V0qe5R/GWc+NAJHCCsnjAK3BxuHwjmUd6OXG6t2VPQnkpwP0sux7BFLzJruDvITxlU3JKt8nK3X
+	vBak39uL878UUdbEuGbu4dwEDs1tLAqoZHvVMxRy3TzbXKmQt7LSE5VE4cmAVy2MbFRVtS6NjJ9
+	8i3y+7sLFd/BP1SIxPnKF8SLGd/4Ck+CF+cOayKFGEy9vIWlOQAZgGf/wDT+zmRlMNieXGGrDOY
+	l+IV+q7Buc/1O/9FCd+3eM+hkQBZKU6eVpE4p1xwnIx0cv3UJlpRQ/q5ipv+TSqljH9XMquUo2s
+	tlmDbMp+/d5B4aY/HbXHdUeR+SGHkxMM8K1MfKphzhk97UcRJvcmCzWGxF/XlSmlvK41OiWFy3e
+	sj2arZWprIOT74dR5sclcTsvgs/P4hvzMKEG0sUQ0J1fJaHQ8EZd8cKUhAYZ1TKcvvu2SGbrZhj
+	z6osZ/e07j4Bdr/Itfxztt6wtLljuDRMRqJ7qsInxIcbLhxmJwYN5QYFof2eDwhF6HEcUzOaYPV
+	QI17nNPLYyn4P/RIcHGBfrlXT9eaM9Igga51YBbwNL05TgyiGu0Oh0eCgkLg
+X-Received: by 2002:a05:600c:6215:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bc27b6b4a6mr48968155e9.12.1796990120817;
+        Fri, 11 Dec 2026 03:55:20 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm44366225e9.0.2026.12.11.03.55.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:55:20 -0800 (PST)
+Message-ID: <c1f4e96d-8fdb-4458-b692-4f035fe2f88b@linaro.org>
+Date: Fri, 11 Dec 2026 13:55:19 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,50 +92,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:55:09 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] dt-bindings: mailbox: Add Google Laguna MailBox
+ Array
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>, Conor Dooley
+ <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: mailbox: place device_type before reg/ranges in
-  pcie@0 example
---
 
-commit ed8a1b6b6b233b5d1b160fdee758f71227215575
-Author: George Cherian <gcherian@marvell.com>
 
-dt-bindings: mailbox: add Marvell MHU
+On 12/11/26 4:56 AM, Douglas Anderson wrote:
+> +            mailbox@0 {
+> +                reg = <0x0000 0x1000>;
+> +                interrupts = <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH 0>;
+> +
+> +                #mbox-cells = <0>;
+> +
+> +                google,tx-queue-payload-words = <4>;
+> +            };
 
-This commit adds the Device Tree binding schema for the Marvell Message
-Handling Unit (MHU) mailbox controller and a corresponding MAINTAINERS
-entry.
+Another optional nit, R-b tag stays:
+dts-coding-style.rst only asks for blank lines before status and
+child nodes; the ones between properties in the example could go.
 
-> diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b=
-/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-> new file mode 100644
-> index 0000000000000..a87f4319c1069
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-> @@ -0,0 +1,61 @@
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    pcie@0 {
-> +        reg =3D <0x0 0x0>;
-> +        ranges =3D <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
-> +        device_type =3D "pci";
-> +        #address-cells =3D <3>;
-> +        #size-cells =3D <2>;
-
-[Severity: Low]
-Should device_type be placed before reg and ranges in the pcie@0 example?
-
-In canonical DTS property order, device_type comes before reg and ranges
-(Documentation/devicetree/bindings/dts-coding-style.rst).  As written,
-scripts/dtc/dt-check-style --mode=3Dstrict warns on this example, which new
-bindings should pass cleanly per submitting-patches.rst.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211114750.1021=
-15-1-paul.cercueil@bootlin.com?part=3D1
