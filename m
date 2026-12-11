@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007757;
-	b=bLLt8YxgkVO7VjQZpr8Tpz9ru2ZzyPI1rWM7slR9bOD0OsStT3GUX6CH5MkKl/ZL4uku
-	 9R88REaoSP654nMSuXaiUvSbezTGaKmUwDlBN3bBrmB++/RR0E60nsL9HARozl3jF2v1O
-	 74PJ3RS4k3B+ZR4N1zfI8gj2wXzZqqse/VrnG+4/JoZS0k6tFJCeNI3ldvICT/JnOMHuY
-	 lG1zjPxokT5kGpJ/tiMD3RtMkRM0ot7meoDbsshk90HcY6RRos6i1sigaKAEIADbeaDAi
-	 d4gUvXXDAy827ALuaWvYU1jLTe8nZrU+87weF1pK2Rxh5Gyg+48uhNVFNcus5HrDd9g==
+	t=1797007981;
+	b=3Pl3qtd2rGmzc9kRiqzohJrN9C3KdJK9KL3IEGGfpBKzUL0q1fvVWeJu982oadroVhaE
+	 yIHY1uZr3P4eevO+bE9kOIhjraca2KHNPDvDY+Q+tv3IlFOJ+AUoTEwPdAwSnghU+zBGH
+	 0//0VCYau/cFvkBDagLQHLuBVhG8PqvbyK7rjZFxfA/8kWxrXzobquPXg6qbtYZU2Kns5
+	 9HBILabSVEF8Mb7bYOQ9DWz+BtCjkIg7fcXT7ddmmxYD5wyDL8FwdhW2FjNDrf9T2jmCx
+	 p2lTOp7nzwekdZCofDtCZgUwE1RC+YM3WW/HG+M+oWr/qXXUdDOYmp9tsbxw/v+RmNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007757;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tUltWd054D7cRJgoKd6UzVCWN85VN90dnkLCfqBn3vw=;
-	b=NA0aJYlqPDwqWY2ZHDmTZgqdzJhH8weBMoWrqhaKHqj7Ry1+cK9y+NSAzuN/xIUXBT4A
-	 BmpgLdwQIZnMx8dx6rrMBOoEym4md4h7vnCn6PxWCGp3t9W9jM41ZfzdFE2VPBBjxt6dT
-	 Mg3bFUYGqq+vvA+IV8Xc2N3vXU8+6W5mwXIMOP0JdbJYD4P4fWhEDPr/BoLAnD2+0X/7D
-	 hf4TGyhP0rKfACxEsjpZ5iSmMZceIJDR6AJcCFrTyKbUfjOXPMtJiof37SiVtDfMHJez8
-	 tHHtvHzgW7hUiFnVCcSSWxS3LEjmqAsy0PWSmrKd030/mj+Dfl7GelSApPYUhQOHMYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
+	b=WZQsWQZEqSkYKpVNdaUUPYfL7LOR5pjaFq0IPDePykqTLy1AruELMhO/sMYJ8N0nxSaD
+	 kHSW2IE8uiQQqRxmu6c7zV48vltIDDK3cFCHc7r/lhu7RUSOZVEmG2ShDfMCLpPuf0h2p
+	 brx9dI+p9oGb6LCMmq4bbSaImx7HFT7SDl4k9tR0tZHNpTuS3ZjUBDE7dCGUhSvdxN8XP
+	 vokMygL03rpLgSemCqPV4kg5q9ekqnB2KJ2X9Wang1ICTYWjau0qNB4+wJYa1pNzzG9uY
+	 EMugtRTBZ3FIzfCumtaejruWXGAvtwgLJ28Q/5wbaFyTsK3OvGZr3S7HxVshy28XZlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCXh29Y9;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bhkQ+wgB;
+	arc=none smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347BA606A681;
-	Fri, 11 Dec 2026 16:49:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347BA606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8B9606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCXh29Y9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797007758; x=1828543758;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=MoK6uwAE66gzUKur0g5eGzy7pe6gA5WTUTn7dzagAdM=;
-  b=NCXh29Y9RUUQuAFbYjpGVRW14cxblornKnQsYsS2ExmGIB3U1fWUwU+r
-   Hp9agiEBE2FN89nrqHmLhOSuSEP6i3HwfF0rOnNroQA3UmjGWseeaAFb1
-   u1zvLk9oeibZUAU+ZYaKIgyETU4qCWBJBgzA7+kqN9C8hCtGcl5Fm0U2l
-   cox+KEkEi2DMUUTbff+OVG9AxbqoOPC8rQjngu5nhbe7NnnLduGJ2mUI3
-   3zrlaPzW2LdvKZvxEALGO8uIWnGWYnGNdDjaGe+PbrnCaGBb3QYoQwh0r
-   5p2uyNRjwYLv0ucN59fGPddk73lZNIoUwC9QjAIkSKlb8XfhhETsajZ4+
-   w==;
-X-CSE-ConnectionGUID: vB2XBf3jSuCqs+wPfBjsPQ==
-X-CSE-MsgGUID: dsQ99tj+SeagY4bi5KriPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="790221"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="790221"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:49:17 -0800
-X-CSE-ConnectionGUID: ozmzWs+9S2WEFb/LSiWKww==
-X-CSE-MsgGUID: JnEDhTfaQ+SYXvNmZjb3iQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15688117"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:49:13 -0800
-Date: Fri, 11 Dec 2026 18:49:09 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <axwphVelkMnQDDK5@ashevche-desk.local>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
- <axwoSf5fnPYJHDlm@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bhkQ+wgB
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-70059e4dab6so464867eaf.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:53:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797007979; x=1797612779; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
+        b=bhkQ+wgBa0EopnrTByalSeJX90ZwVkHnzjnb+dlFFcfIn3L5mVDWhkwP1k/KYFFxMs
+         ocz3U2nRq+DggSXoQwbKdOxO8zka7V/pu1fNBc1OipR7hmvR4DnWrXUF9skQ7qG/zLTP
+         6fol6l1JozbOgTb/+AG5CV7Taz8Sd7meQylFjK+JnF8bF3dTOf2KDTvdlXljd1qMHsOu
+         dIRwoqwAyws5XEcUg/S0MTHsYl7GaB9OU1fEH+iA6rGOtmEaazP9/95zowOoAEDTMwmZ
+         bhKbifzdB1SvFNH6rN/xBKw/8J6K3iTF/rZDrK5UHekAfMPvfJ7VewOZ1cEyU6IxNdm8
+         5dIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007979; x=1797612779;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Wm5H5qb+3ezyoWStJ2DzIStUiTZzSpUDuc6MDDagZSQ=;
+        b=lGlCcbPoeme7qqwstDkwG8WOyQAuBfZ5/YEixfetwNnIjlm5gW7ZmBv77S+A2wNV9o
+         iIQMqtH0QzHJ8DKkJgKluiI0dLV/yn+lWOgUAzXSXRpSgzNFvgMK7V94Rv1+0aXJeGFl
+         QyCyPKTngdtodAeitvo1kNxBfBYeMxXdJnYUfvk5w8+3zqh0Z9sHVc69UGlw6EakAHOx
+         eUljB1fjRmA+LXDUXS+qpzY0iFHuQdG46Fj3afFuTCuaxzQru7okI5YXmCBgR+V5jozy
+         34iMPG3iYCBW5wiwikWkCNojY2r7LykgZtBDpWtfX3V+mLZwLImPmrQw1vP3jkcFoQdu
+         4cuA==
+X-Forwarded-Encrypted: i=1; AL+hErHY4xtJYbVHk04nO8LKkt3kxeORgzTASj/K9XO1KhTmDpESvfV8suXvMBXdFyRzLtPl4XZUamPJ63M+@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UeYXUhz68hqG089YY0TDTo6K35ZFO4CcOiAqo0BwtwzIgYqbE
+	Sq2f0eigIiiY99vmyMM+0ZzxXK1qTRob+z3sYyngnvcjT+QhWLcpyOLtnADryXYQjujybG6r4lc
+	OguPJcjw=
+X-Gm-Gg: AZFdTZemNkYoih/l9PZDuNA6Vctd2waOkurLyBQsqOiqfECj7Dnu0p/OzM1apStYszV
+	T5PL8HtJHe0Cn/g19GT9TR+x+2pYBt0O8J/8nlTgdqAt/afVs6kSgzhbHQOmeEvBlZ/mfyiRMj8
+	wKNa5FzB7CZmf2WSxdxrovoT/NPTz1YHf/sQXW/g624nL23qVG5l9DUW/8Yv4lh7/AOqbd2V+CR
+	Xu9/ocu52UesxOMpoafMJO6iY48at1FcWq9aR3+fjlFHlyNcpW5hVlpWC8f8/Sf34JttAekad9f
+	mncyynV5cHHiFXw4oU+BnQ5p9ZUg+r3VWvFe2gs51p2yRr0MgwrdNMVcrs0o6SW2EPXZEMyKo7U
+	3F+hweboTuuikauEmgEWeKEFMV7fEMukxcHz5jqYkUH/IWsYna/TrB/hLRsL560/UZA4njAp/XP
+	cE0DmZ5cw899XWdEmRizh7Ba/R8Cr9m533OfSatXEt4gg1wZjUjf5lQwFtF/g+rKqLf1gIFSTv9
+	uJseQWlBXd90QpxmhJfEPTWiD6INCuZjHXa6FW7XTINxjlIX+BEx68Zl/4GEDgyFJqSZLJ1Q0Zz
+	qhkWB5KlLxiaasglbGDLUYp06HE9dXwWD4NtNALGVjxfwynpMluUOqUKMg==
+X-Received: by 2002:a05:6820:81e:b0:71a:f082:3c88 with SMTP id 006d021491bc7-71c4cf038c1mr2514208eaf.15.1797007979307;
+        Fri, 11 Dec 2026 08:52:59 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d577e0sm1824447a34.18.2026.12.11.08.52.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:52:58 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: tglx@kernel.org,
+	radu@rendec.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: p.zabel@pengutronix.de,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	danielt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] irqchip: add TC9564 MSIGEN support
+Date: Fri, 11 Dec 2026 10:52:53 -0600
+Message-ID: <20261211165256.3050979-1-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,47 +103,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axwoSf5fnPYJHDlm@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
+This series adds support for the "MSIGEN" (MSI generator) interrupt
+controller present within the Toshiba TC9564 SoC.  This device
+collects interrupts generated within the TC9564 and forwards them
+to the host as MSIs.
 
-...
+The TC9564 attaches to a host system via PCIe.  It includes a PCIe
+switch with three downstream ports.  An embedded PCIe endpoint is
+attached to one of these ports, and it implements two PCI functions.
+Each PCI function implements an MSIGEN unit.  Access to the registers
+used by an MSIGEN is provided by a PCI endpoint bus, which exposes
+BAR4 of the PCI function it is associated with.  
 
-> > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-> > +{
-> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> > +	struct device *dev = &indio_dev->dev;
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&drv_state->lock);
-> > +
-> > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
-> > +	if (ret)
-> > +		return ret;
-> 
-> > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> > +	drv_state->inst_num[10] = '\0';
-> > +
-> > +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
-> 
-> As Jonathan already pointed out, use %.10s.
-> 
-> > +	return 0;
-> > +}
+This version of the series now uses a hard IRQ handler rather than
+the chained handler implemented previously.  The new code is based
+primarily on code provided by Thomas Gleixner.
 
-Ah, now I see what you have done with that. Why not use the same buf size as 10
-and use actually sizeof() instead of all these 10:s here and there?
+					-Alex
 
-So, it will be "%.*s", (int)sizeof(...), inst_num. You don't need to consider
-it as a NUL-terminated string at all.
+Note:  This series will have a minor merge conflict in misc/Kconfig
+with a clock/reset series currently out for upstream review:
+  https://lore.kernel.org/all/20261209141839.1235590-1-elder@riscstar.com/
 
+Version 2 is available here:
+  https://lore.kernel.org/all/20261209202354.2239914-1-elder@riscstar.com/
+
+Between version 2 and version 3:
+- The driver now uses a simple hard IRQ handler rather than having
+  the handler rely on the chained IRQ infrastructure.  This means
+  rather than including <linux/irqchip/chained_irq.h>, we now include
+  <linux/interrupt.h>.
+- To support the new model, we now keep track of both the PCI device
+  and IRQ domain pointers in the tc9564_msigen structure.
+- The IRQ handler now uses readl()/writel() rather than the generic
+  controller functions to access registers.
+- The IRQ handler returns IRQ_NONE if no interrupt events were foun
+  to need processing when it is called.  (Note that we still need to
+  signal EOI on the MSI interrupt even if there were no events.)
+- Initializing the IRQ domain and IRQ is now done in the domain's init
+  callback function.  The reverse activity is now done in the domains
+  exit callback.
+- A few comments have been tweaked, and a few hunks of code have been 
+  rearranged.
+- Added Lorenzo's Reviewed-by and Conor's Acked-by tags on the first
+  patch.
+
+Version 1 is available here:
+  https://lore.kernel.org/all/20261012190245.3988619-1-elder@riscstar.com/
+
+Between version 1 and version 2:
+  Devicetree binding
+  - Added clocks and resets as required properties
+  - Reworded the description a bit
+  - No longer use symbolic values for clock and reset IDs in the example
+  - Added Lorenzo as maintainer
+
+  Kconfig
+  - Added a missing dependency on PCI_MSI
+  - No longer depend on TC9564_PCI; instead that Kconfig option
+    *implies* TC9564_MSIGEN
+  - Added a comment explaning why the GENERIC_IRQ_CHIP dependency
+    is depended on rather than selected in the Kconfig.
+
+  Driver
+  - Now use generic_handle_demux_domain_irq() to handle interrupts
+    rather than generic_handle_domain_irq()
+  - Now define a irq_pre_redirect callback, masking interrupts
+    before they are dispatched to a (possibly remote) handler
+  - Now use guard_chained_irq(chip, desc) in the handler
+  - Added explanations in the code about the device being accessed
+    via PCI, through a PCI endpoint bus.
+  - Initialize two struct variables in the probe function statically
+  - Added a MSIGEN prefix to the names of some register offset symbols
+  - Aligned struct field names and static initializers as requested
+  - Re-wrapped the whole file to use 100 columns rather than 80 as the
+    approximate line width limit
+  - Added Lorenzo as maintainer
+
+Alex Elder (1):
+  dt-bindings: interrupt-controller: introduce
+    toshiba,tc9564-msigen.yaml
+
+Daniel Thompson (1):
+  irqchip: introduce TC9564 SoC MSIGEN support
+
+ .../toshiba,tc9564-msigen.yaml                |  71 ++++++
+ MAINTAINERS                                   |   8 +
+ drivers/irqchip/Kconfig                       |  11 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-tc9564-msigen.c           | 239 ++++++++++++++++++
+ drivers/misc/Kconfig                          |   1 +
+ 6 files changed, 331 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interrupt-controller/toshiba,tc9564-msigen.yaml
+ create mode 100644 drivers/irqchip/irq-tc9564-msigen.c
+
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.53.0
 
