@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976455;
-	b=IesylVuXl1WW/sttjJarcOguMLBkVBfumzMGUrShd1CDYhF+evJTn2kz5+ErBXyK+VQR
-	 HlVvyFUGX/roSLzR2h1cvCbv1lq3Pb5OW8HXc9yw+yrPd5Ka4EhlTxG4537+cmZSocX0L
-	 6ZJ7+8L00FECjuqirqWdMREfh9O3hZm2TbS0lxnL2YcvNboNYgPqZsdR5kOHEtDuSfiW7
-	 a20OULkBo41zW4UK0Z1yE3zN4Conc9iY8CLqOC7rOGMkGap8rKqk1fFgf9oIPSLHXuksP
-	 8PJDc5bEkvikt6/M+TeKT+U2eY1woYaqBcyahvQ2GpAH0opFQOXyAR+Vj8iZ65YWtYA==
+	t=1796976488;
+	b=DdXGPHGTBZR+2qhDg8qGIuL9JvnOQhGimGA+kXTY3GpAMBsw8i94Z3HncMjfpreo2Jjo
+	 Y4j1gIaZZ5dLRi4BqTpFRnHarh/i1eAzfNGIYdqLmU1hhSIB/XR1C5foXae7RvivKHC3s
+	 3JvF2Pd8gLYUA0a7k/hbwPR/P/xdS+bOu68zEVhazHcSRHkZURUmEcAWTt1mbjnrdG/oJ
+	 4PNLDzliD3qgabJW0OxUKTd8wjgYIQHvfWAnlS4wFLo0HjeBy/w4pPIT1GUojRkCsxdzi
+	 PWxUzOYf0FfXc4b66OfKrEDP8V5Mh0nb0lar/cQB8Fu+5cNzYqWHVfMEAWvoC6w5MgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=;
-	b=s9GCcl2SDeysR5HysdvF62IEsFc93qpFJ4s4hMzSDiZm9aYRbokIeOa2UlhgIz+11two
-	 8lgGstom+ie46MAjTSG7Lp0icnJ/g605+zaKjQxSvQCTIeiFeSa3A33yNz2ZwJMF+K4+8
-	 98Ej0QHnjIFVy/gYWY1/wdUnPzZidUzGVK7EMERYpsQ9dMPPZGtv8/5e+zCMqX+pPT9u8
-	 mmRJFym8SWw7auoID2xgCtwVGSP7rblgQagdsd0RV47eLWO+udvmxL6xge/sKJoJOAFXz
-	 mvcJs9hHh+rFNOMwq44zr9gJ3g0p28rtNc+SsOhhS9z5vzbAR47S3y79rdhAZfAwxsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976488;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=msVIgJ6UwMtAIW+DdOeXRt5idciBdHAKOaozd+AYatY=;
+	b=LaKLaLWq/G4XQ3/ACCEbnHpSJ5VcmIDJcZgmC9MmPNW2fcyvF+zhknbJpI1GEhxzCGzs
+	 pFQyQUNuePyC7uruY6Nz4zxdeO0nm/Ironikw5Da0Wa15ZdwueiVED+EPkzLkz2oMMmZ6
+	 hWjMtD1eEHRlxLrmiitzOswrXl4RE7wbIJp6tAH+v++D0rxJ+Vs3TBWOfYTMibuNWC843
+	 p9krtxni77Kphw2D2XCxmKz88pWNXE9FXDma63zIRgSR4J2YdHgZHQRdwVV+MyYKD9x/r
+	 6FNxmEzCJYdUlor9iE+JZQXZTt0TLgFwydHirXbK5abWvuywDsb2t/CiOZxKqdBBBTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SHYYTjEQ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsgU9nFr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27DA606A325
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B27DA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BCE606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:08:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SHYYTjEQ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso471061f8f.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 00:07:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796976453; x=1797581253; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=;
-        b=SHYYTjEQgpgLRXfVBkx2ivktw3cGCFDFB58cSUy+cmKTU6Y4J2VxHdtlDh8Tztt+2R
-         Qi2UbhMwrZYkKO7wspWLltnwxsRG4qGgR1bAI3KUL51Z46n4owrDzBMCdIEi2VLn5e/+
-         DsWsLUkG38h0FaSCsaFHpVuHf1xVQ7jRpujO4mtBpN07f7Dr7mDZtDDfpJmyMDzYO43B
-         5p23J0J9R7L/bMu2bHtoNQnT8Yyal4cQNHr8VVwJzzeLR1R/FjHC6yknm8Eef9MU20DX
-         O7hHuwQ6wZmpc5Ejj2e7EQYlKg8+M/iVx0fbEUIJvM4pSvDWFAnA63DvDfR4EPi8JBgY
-         HITA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796976453; x=1797581253;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UUO0KdmOXAwQoJEeMKT+VQTpVJ6hhF1SfB5kasVzsFw=;
-        b=QH/WpdmqVex7nsQf8QEr4ASuSenV2cvq7lrp25+1brQ2CLvldydNToksiOYy2U7AN8
-         FEEZM6idzwl3eJvWIOECQim7PlAQXN59XexeDohZ50c6VuwdzECn5g90jGhYtiZ6lO59
-         m+V/1RTAndc3kzbCKJzu+eDXtTj6Y2m6M6L/gMkQQ5OFKPBWsZOD8mU8ZE2/w0HhwNOS
-         IsWTahX3sv0EarwDjxt6/ClytQ1p/3EWwb+u5Q8JOuvyyXLEv5CWK6826MgZ5i28+19f
-         +cOYq8KdWnElbIF3Xp3HRK3Sgbfb/z5HOZiue5AulqUjWlOb4aBUEi7NsZWTjHiBvOjs
-         5o5A==
-X-Forwarded-Encrypted: i=1; AL+hErHboGOb/FdSZlDjIE96hcQsiCW39fxtkTDAtEqzaT962JT+g2EWovBpSNk142e6VSPTxycC5bWzLRaS@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJsjlE7gRCtUM8w6YNFhnKuebAjKKrviKyZP3Bj0dj2/hL9bQo
-	pm1Ht9A4DrjPFOGefINoZNf9mbrL5ayrjEVWPeNnk6UhkV/96LgIyKBPx79QqCk1eh0=
-X-Gm-Gg: AZFdTZfiwpKvWRfUBUw4kDf1p+3xx9i6Yh50/KMO5QrYK2157n27vdDXlnykCklsspf
-	W5FYM/CExSUeqZQjjRqB4oEKcJMqTSPCtNnsx2MH6iW8A4T+JhtF5m45/KG1eAK5jZM3zVo4kFR
-	UkQTPKGMmlNHy5QKcCJ3lFdChKvKSFwoTOAFBBpRYb/uR0zr4+MdZeCPQ5yRPv/FB1pnhcxkBSi
-	iy4jJeODIcb0e56w1ulqZ3HINsn/itzE8IKqZbOrTF/W3b7QY3DBLcMaPJyiDhY7/qeTgHtpEQr
-	Z2hP7xuATowqtGwyaui2mJvUfgkmVpdvzZ//JnwxHbiFsX+ygFJo1S55VuOKEnkde76LJYyNu+w
-	YsQgquXHhOtUm0NhFXw2OCOoFrR0NUZamCoWjQ7EhV/VaEwePQ/bMnnG1RzaIVlWjrhVjKeevRD
-	BP83fgvqKBybgVsdEAPh9HwSG+XTN7B9dkkVKMo9DeqfdALxljNY5pDsVkHq6lP7e3TNDcb5oxL
-	xtATNX6QxqaFzL2p2Dp8GofNduVRXFKmqL+Z8R7Zdbnuh9rTTfLbFF3sTf2iBTakCiyMCBidll7
-	A37c4r2tplDCCSJKS2lquG9nESX8414OHKoHM3L30K2kLPlhNUPpyrVi/hCqZ9mx6bHjEICi8ua
-	+1qvlpD66WoB3OKd6Tf9zt4cAibJxjw==
-X-Received: by 2002:a05:6000:2992:20b0:48e:b62:d133 with SMTP id ffacd0b85a97d-4e339d66508mr1927450f8f.5.1796976452688;
-        Fri, 11 Dec 2026 00:07:32 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:4f13:b985:acb:4d4c? ([2a01:e0a:106d:1080:4f13:b985:acb:4d4c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f6ee118sm3253081f8f.8.2026.12.11.00.07.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 00:07:32 -0800 (PST)
-Message-ID: <a6c1ac3f-dd4c-45e7-aa33-c0863e185dea@linaro.org>
-Date: Fri, 11 Dec 2026 09:07:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsgU9nFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCC8E1F0093B;
+	Fri, 11 Dec 2026 08:08:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796976488;
+	bh=msVIgJ6UwMtAIW+DdOeXRt5idciBdHAKOaozd+AYatY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gsgU9nFrtrcSTLGqqFkqLeo/yFAjrttqLEQYECOkG9MJ/N/gbwyLzvuXbz1di1Wbv
+	 AZ6yM1a5cRfQyTrjQRfYzvIXuSMJecXkJBXtwNtg3HVK1Vwq88LNawqQaRR/CjXgey
+	 7FvIjYfFXEMaR04Vg9ShstWVkIykPFzPeAJEzY55U8RG2Wn76G1EHrQelHli8Js2jZ
+	 RSNkUdgtGX0VE/gzMGRkO5OLGkdmGWRPXh/exefVVjsA2U9R7wdvxliqBkoST+aNKy
+	 eGodFXKGLXKh1n1NGxNr+PWpID4QyrFlw0dhvYVAiShSUSndHqcyv8ImQ8AouuRv1I
+	 9mb36LvlzYDkg==
+Message-ID: <sashiko-outbox-262846@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/4] arm64: dts: amlogic: s7: add the SCMI firmware
+ node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Carlo Caione" <ccaione@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261211-upstream-s7-clk-dt-v3-1-3ec9796b557b@baylibre.com>
+References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
+ <20261211-upstream-s7-clk-dt-v3-1-3ec9796b557b@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,98 +61,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 0/4] Describe the Amlogic S7 clock controllers
-To: Carlo Caione <ccaione@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 08:08:07 +0000
 
-On 12/11/26 08:54, Carlo Caione wrote:
-> The S7 clocks come from the firmware, over SCMI, and from the PLL and
-> peripherals clock controllers. Add the SCMI node and the two clock
-> controllers to the S7 device tree.
-> 
-> This series depends on the S7 clock controllers series [1], which adds
-> the bindings and clock IDs used here. Jerome applied it to clk-amlogic.
-> 
-> [1] https://lore.kernel.org/all/20261120-upstream-s7-clk-v2-0-856cece3b9f2@baylibre.com/
-> 
-> ---
-> Changes in v3:
-> - Add a patch pointing the UART B pclk to CLKID_SYS_UART_B, its bus
->    clock gate, instead of the crystal, so that the gate has a user once
->    the peripherals clock controller is described.
-> - Link to v2: https://patch.msgid.link/20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com
-> 
-> Changes in v2:
-> - Prefix all the SCMI clock IDs with CLKID_SCMI_, so that they can't
->    clash with the clock controller IDs of the same name (e.g. PWM_G to
->    PWM_J are peripherals clock IDs on other Amlogic SoCs). The values
->    don't change, and neither does the DTB.
-> - Link to v1: https://patch.msgid.link/20261123-upstream-s7-clk-dt-v1-0-95f46d67d8b4@baylibre.com
-> 
-> ---
-> Carlo Caione (4):
->        arm64: dts: amlogic: s7: add the SCMI firmware node
->        arm64: dts: amlogic: s7: add the PLL clock controller
->        arm64: dts: amlogic: s7: add the peripherals clock controller
->        arm64: dts: amlogic: s7: use the real UART B pclk
-> 
->   arch/arm64/boot/dts/amlogic/amlogic-s7-scmi-clk.h | 27 ++++++++
->   arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi       | 83 ++++++++++++++++++++++-
->   2 files changed, 109 insertions(+), 1 deletion(-)
-> ---
-> base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
-> change-id: 20261028-upstream-s7-clk-dt-f5b25465e9ec
-> prerequisite-change-id: 20261026-upstream-s7-clk-3fbe6f33652d:v2
-> prerequisite-patch-id: 9ce04eba818962dbb245b10f1709937eb8054600
-> prerequisite-patch-id: a02fe1ec065748194293c458aae0bd6f6e7f152d
-> prerequisite-patch-id: c04475f82637c268ace81e969b67c159a1b0ff4a
-> prerequisite-patch-id: 8b60ed5e40d0bda09cc368292cdd7cffc621fd8d
-> prerequisite-patch-id: 7e4acbe8258ab4bf7b5bfcaa0c7b764b011d8105
-> prerequisite-patch-id: b9efe5d77d21ce83acca108e1050c5ae1dfe9701
-> 
-> Best regards,
-> --
-> Carlo Caione <ccaione@baylibre.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: amlogic: s7: sram@50f6000 omits no-memory-wc in
+  secmon region
+--
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+commit 9960d12f4ce95e72d61f604122daa248914db165
+Author: Carlo Caione <ccaione@baylibre.com>
 
-Thanks,
-Neil
+arm64: dts: amlogic: s7: add the SCMI firmware node
+
+This commit adds the SCMI firmware node, its shared memory SRAM node, and
+the SCMI clock ID header for the Amlogic S7 SoC family.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boo=
+t/dts/amlogic/amlogic-s7.dtsi
+> index 64440df4f5426..69dec312e7d6e 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+
+[ ... ]
+
+> @@ -109,6 +110,34 @@ xtal: xtal-clk {
+>  		#clock-cells =3D <0>;
+>  	};
+> =20
+> +	sram@50f6000 {
+> +		compatible =3D "mmio-sram";
+> +		reg =3D <0x0 0x050f6000 0x0 0x100>;
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +		ranges =3D <0 0x0 0x050f6000 0x100>;
+> +
+> +		scmi_shmem: sram@0 {
+> +			compatible =3D "arm,scmi-shmem";
+> +			reg =3D <0x0 0x100>;
+> +		};
+> +	};
+
+[Severity: Low]
+Should sram@50f6000 set no-memory-wc?  This rests on firmware and arm64
+details not confirmed from the kernel source: does S7 ATF restrict
+adjacent memory in the enclosing 4 KiB, 16 KiB, or 64 KiB page of
+secmon@5000000 to Secure World, or is a live PROT_NORMAL_NC alias unsafe?
+
+Without no-memory-wc, sram_probe() maps 0x050f6000 using
+devm_ioremap_resource_wc() (PROT_NORMAL_NC on arm64), rounded up to
+PAGE_SIZE inside the no-map secmon@5000000 region.  That PTE stays live
+while shmem_setup_iomap() maps the same page as PROT_DEVICE_nGnRE.
+
+If the enclosing page contains Secure-World-restricted memory, speculative
+accesses through the Normal-NC mapping can trigger SErrors, as in
+61192a9d8a63 ("arm64: tegra: Mark BPMP channels as no-memory-wc").  Adding
+no-memory-wc switches sram_probe() to PROT_DEVICE_nGnRE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-upstream-s=
+7-clk-dt-v3-0-3ec9796b557b@baylibre.com?part=3D1
