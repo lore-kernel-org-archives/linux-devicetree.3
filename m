@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963057;
-	b=RwS+5xvahoNy2aq94SiAZlhRzm5X8+oeuF8RjBbx9GAN5piV6Llie6z+DKKbcmRqxkPm
-	 uiFk0xU6mbGdzbSGYm4W/krZ++47FvjlUTDzDibnBF4GM/gA5IeLm2Ca9m4c7zZNzoSjd
-	 xw+DOzv9V93a05389jlYltGulk/TIV1MvV95gy3nAvExkXdWY6HWCwjbnJ1zGLDYhsrHh
-	 gx1Ikd8TO9uOXawL9ArBCgkyrBsHtimRXYgffUrgGDLtZySAb1yeHQaOJQi3icN5JwYYs
-	 ZJLHk0IhdwKgqz9MnvW8AG8ByWeenFsO5htPJuMOU6t9atbvNsqh8faDoGccmpZ2exg==
+	t=1796963128;
+	b=vIeOrSOBgiXbUioRpyHLyg6uIA5wTZNZEbY9bRAexG/LtubdsNjU3FDVMzpu1hdFCupH
+	 wjcNlwuDCQ94+BmmZF28dKr2eL+/ho9CyhZhkNCtnXvs3EwuGhHIjJnyQ1RI2dQfL+PEp
+	 pssJcraSuPiO6rIcqqXGnFKlfOJDx8+eAyLfc/BK9qgtq7qXYINm21KgPiNAdMoJ413x+
+	 H9UQBISY4Lsi+ClxHSKk5370fPaIAyuXN1t8i2Sdj6aQUiHCoHt9cA/yk/cWa4rETp4ZW
+	 TOc/rHh8p87oE2b5fCPyHI9GGk20ND85BujqA2S+jpsXK5JA8ml48gn/uxQJAMppHhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963128;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8JAJk0W2hkrVPb6y7JvT058j4W1Vn0w+pcb5o5gL4vY=;
-	b=WsKAzcNpaDM6DYos/6LIvd92N9MyKMaSgvOFLsG+43UCUAlumS1RgJzulS3U6fcngNBU
-	 BMyDiVIdsL3ieIMGNjQ9g5Y8UKQzCoEu8JoiCF0XZiiDhw/+vJuq0Y4J3MELYtMor69Oc
-	 8KQci2D1KIZRhNP/rLo+XLsWG+k2UT/DH46lNh1mItkKUvy6wvSzlXS/3PFFAhoMZ5y63
-	 bbU6xPz40oRSvALaKT5t3e5hYBVWusTl/DuaNarMZQCVChCSpvAgr3TQVsgCO0p4V5PKR
-	 AhCJ3DX9vX4CZvAxS6Rx20F6tInJwMQX2t8rvS9JjSirwu6OpctuInauV1p6GyRblpw==
+	bh=Mwefv/udmOr8p59t6YzwniWcfu31vQScsy2GxjhfPvo=;
+	b=GFL2M2Zq/XARDGYGDdcSa/S+BqUtBV0YTTUMaURHgB44Pz9IeS4xU0Tlz98O0k97wYEx
+	 EHdDELFO86X65UwlG9ISNjDU+pHnDTqdEd4K3mh4Rr5cd9OSDUaZ38W7VFgIPbru0yaMY
+	 Fq6VCaD5tg+sAwPz1hgpHqvp7am/Gl0bd0bFED+M9WKGa/Dtc4GKFiQW0yADSLBUqxe95
+	 ARt2ig3ePKPT7indvE5a5jicrOhopA3AJ0d+sAVOlSZLrYjCv7d0DhsIVn7o2VZI4UoKs
+	 o39U/eZsHuDoRbm3jyk9/dgj67xA0r4Gswher7a0nITJOgWE7naeANpd/sqOj+QbtqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IpTNhq/H";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQEawAWx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B96F606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6285B606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpTNhq/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2D21F0092B;
-	Fri, 11 Dec 2026 04:24:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQEawAWx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124E81F00A04;
+	Fri, 11 Dec 2026 04:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796963056;
-	bh=8JAJk0W2hkrVPb6y7JvT058j4W1Vn0w+pcb5o5gL4vY=;
+	s=k20260515; t=1796963128;
+	bh=Mwefv/udmOr8p59t6YzwniWcfu31vQScsy2GxjhfPvo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IpTNhq/HhptBkV+esIpCceco70b9pF1n97M7kQaR3dP0jn2FTvD0CTGT3mZx5gGeC
-	 6sDIfc1lN/3CSLncCNQQ8ALJtLh7BrFqpFnT5ioF12d+O2zW9f2yePPrTzp9R8/0lL
-	 7lnOCxxoFVXtV/SgFM+wKA+wZRv4v87BSLj5WJ+S+eG4dtVJtIu9YRrgr7LtbrsBdH
-	 HlMF/H12PPU70METsskiJ6EIh5HHnspCuD0qZACR/skA02H5cCUNZVTDykbgECzx1w
-	 Db9OIYw+gPPWnuEEcvAOumYG0LwVa+PJs2iTN6wE1c+PkBJCK/hBQ/3TLgv0tJwXdP
-	 PKzJ60mS3QSmQ==
-Message-ID: <sashiko-outbox-262570@kernel.org>
+	b=DQEawAWxisWK7bp+32WwxwnVbqi00KUFVGGGEvaR9yb3A6/x0vv0EFHKE+6CxpdD6
+	 IiP5bCBNP9Pp9Yb/XKmr8dl390aGjlGeJp/kbJ3mPhLTnKvs5h2OTU9ktLU1ti9hib
+	 06n6u9Wsf/IkSfsgJc/rBQ+ZIC33iP15qIj3I5UGwm1MihrE+4Yyq1yNhLIuVCMMyb
+	 2nakvDJzhH3cGBU1q5JGB90QFK7Ua7WTL1sR7KnJg4/hXcouVAHxtNWwH2vF1MfppW
+	 SiLiPzFitkyh1KFRjTXpzS+WIjT7cs3lASu5BCi8c0OPVUWKfn2wGEt5lj2UOpY25E
+	 7shAg5Z34aLTQ==
+Message-ID: <sashiko-outbox-262571@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/2] arm64: dts: qcom: nord: add CoreSight debug
- nodes
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+To: "Akhilesh Patil" <akhilesh.patil@linux.dev>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211041204.948381-3-shengchao.guo@oss.qualcomm.com>
-References: <20261211041204.948381-1-shengchao.guo@oss.qualcomm.com>
- <20261211041204.948381-3-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,80 +61,160 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:24:15 +0000
+Date: Fri, 11 Dec 2026 04:25:27 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] arm64: dts: qcom: nord: undefined aoss_qmp phandle breaks DTB
-  build
-- [Low] arm64: dts: qcom: nord: arm,primecell-periphid on tn@115bc000
-  fails schema
+- [High] iio: chemical: acd10: race and buffer corruption in
+  acd10_serdev_transfer()
+- [Medium] iio: chemical: acd10: spurious or lost completion in
+  acd10_receive_buf()
 --
 
-commit 581d507a2984ec56ce76584e28d4f328a575e89c
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+commit 7700d3fd31087fd8600bf7790767fa0a39044d13
+Author: Akhilesh Patil <akhilesh.patil@linux.dev>
 
-arm64: dts: qcom: nord: add CoreSight debug nodes
+iio: chemical: acd10: Add driver for ACD10 CO2 sensor
 
-This commit adds the CoreSight trace topology for the Qualcomm Nord SoC
-to nord.dtsi, including CTCU, STM, TPDM/TPDA, funnels, replicators, TMC
-ETR/ETF sinks, TNoC/ITNoC nodes, and subsystem CTIs.
+This commit adds a serdev-based IIO driver for the Aosong ACD10 CO2 sensor
+over UART, supporting CO2 concentration reads as well as software revision
+and instrument number queries.
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index fdbe290350ddd..3e54274d665e7 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-
-[ ... ]
-
-> @@ -1654,239 +1680,3170 @@ tlmm: pinctrl@f100000 {
+> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> new file mode 100644
+> index 0000000000000..4f13c4e715a92
+> --- /dev/null
+> +++ b/drivers/iio/chemical/acd10.c
+> @@ -0,0 +1,384 @@
 
 [ ... ]
 
-> +		ctcu@10001000 {
-> +			compatible =3D "qcom,nord-ctcu", "qcom,sa8775p-ctcu";
-> +			reg =3D <0x0 0x10001000 0x0 0x1000>;
+> +static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd=
+10_cmds cmd)
+> +				 __must_hold(&drv_state->lock)
+> +{
+> +	struct serdev_device *serdev =3D drv_state->serdev;
+> +	struct device *dev =3D &serdev->dev;
+> +	int ret;
 > +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb";
+> +	/* Prepare transmit buffer along with checksum and send over serial */
+> +	drv_state->buf[ACD10_FRAME_START_IDX] =3D ACD10_FRAME_START;
+> +	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] =3D ACD10_FRAME_FIXED_CODE;
+> +	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] =3D cmd_info[cmd].tx_data_len;
+> +	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] =3D cmd_info[cmd].cmd_code;
+> +	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =3D
+> +		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
+> +	drv_state->buf_idx =3D 0;
+> +	drv_state->rx_expected_len =3D cmd_info[cmd].rx_frame_len;
+> +	reinit_completion(&drv_state->buf_ready);
+> +
+> +	ret =3D serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_fr=
+ame_len,
+> +				  ACD10_SERDEV_TIMEOUT);
+> +	if (ret < 0)
+> +		return ret;
+> +	if (ret !=3D cmd_info[cmd].tx_frame_len)
+> +		return -EIO;
+> +
+> +	/* Wait till we receive expected number of bytes for sent cmd */
+> +	ret =3D wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
+> +							ACD10_SERDEV_TIMEOUT);
+> +	if (ret < 0)
+> +		return ret;
+> +	if (!ret)
+> +		return -ETIMEDOUT;
 
 [Severity: High]
-Where is the aoss_qmp phandle defined?
+Can acd10_receive_buf() race with acd10_serdev_transfer() and corrupt
+drv_state->buf?
 
-All 104 newly added memory-mapped CoreSight nodes in nord.dtsi reference
-clocks =3D <&aoss_qmp>, which is not defined anywhere in the Nord DTS/DTSI
-files.  Both nord-ride.dtb and nord-rrd.dtb include nord.dtsi under
-CONFIG_ARCH_QCOM, so dtc fails to build both targets.
+drv_state->lock only serializes process-context callers.  acd10_receive_buf=
+()
+runs asynchronously from the TTY flip-buffer workqueue without a shared lock
+and writes into the same drv_state->buf used for TX.
 
-Since nord.dtsi is shared between nord-embedded.dtsi and nord-gearvm.dtsi
-(which uses SCMI-managed resources rather than direct hardware clock
-controllers), should aoss_qmp be defined where valid or should these clock
-references be scoped to the appropriate variant?
+rx_expected_len is armed before serdev_device_write() and is never cleared
+when a write fails, times out, or is interrupted by a signal during a sysfs
+read through acd10_read_raw().  Delayed response bytes from an aborted
+transfer then overwrite drv_state->buf while the next transfer is building
+or transmitting its command frame:
+
+CPU0 (acd10_read_raw)             CPU1 (kworker / acd10_receive_buf)
+acd10_serdev_transfer()
+  rx_expected_len =3D 9
+  serdev_device_write(...)
+  wait_for_completion_...()
+  <signal -> -ERESTARTSYS>
+  (rx_expected_len still 9)
+acd10_serdev_transfer()
+  drv_state->buf[0..4] =3D tx_cmd   drv_state->buf[buf_idx++] =3D data[i++]
+  serdev_device_write(buf, ...)     <-- overwrites TX frame in buf
+
+In addition, updating buf_idx and rx_expected_len without a lock or ordering
+lets acd10_receive_buf() advance buf_idx before rx_expected_len is updated.
+If buf_idx + rx_expected_len exceeds sizeof(drv_state->buf), the copy loop
+stops early without calling complete(), stalling the transfer until
+-ETIMEDOUT.
+
+Using separate TX and RX buffers, synchronizing rx_expected_len, buf_idx,
+and the RX buffer with a spinlock, and clearing rx_expected_len to 0 on all
+error, signal, and timeout paths would avoid these races.
 
 [ ... ]
 
-> +		tn_ag: tn@115bc000 {
-> +			compatible =3D "qcom,coresight-tnoc", "arm,primecell";
-> +			reg =3D <0x0 0x115bc000 0x0 0x3c00>;
+> +static size_t acd10_receive_buf(struct serdev_device *serdev,
+> +				const u8 *data, size_t len)
+> +{
+> +	struct iio_dev *indio_dev =3D serdev_device_get_drvdata(serdev);
+> +	struct acd10_state *drv_state =3D iio_priv(indio_dev);
+> +	size_t consume =3D len;
+> +	int i =3D 0;
 > +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb_pclk";
+> +	while (drv_state->rx_expected_len && consume > 0 &&
+> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
+> +		drv_state->buf[drv_state->buf_idx++] =3D data[i++];
+> +		consume -=3D 1;
+> +		drv_state->rx_expected_len -=3D 1;
+> +	}
 > +
-> +			arm,primecell-periphid =3D <0x000f0c00>;
+> +	if (drv_state->rx_expected_len =3D=3D 0) {
+> +		drv_state->buf_idx =3D 0;
+> +		complete(&drv_state->buf_ready);
+> +	}
+> +
+> +	return len;
+> +}
 
-[Severity: Low]
-Does arm,primecell-periphid here fail dtbs_check against
-qcom,coresight-tnoc.yaml?
+[Severity: Medium]
+Does a stray or trailing UART byte trigger a spurious
+complete(&drv_state->buf_ready) here?
 
-Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml enforces
-additionalProperties: false without referencing /schemas/arm/primecell.yaml#
-or listing arm,primecell-periphid, so schema validation rejects this node.
+When rx_expected_len is already 0 on entry (for example from idle line noise
+or a trailing byte after a response), the loop does not run, yet the check
+after it still resets buf_idx to 0 and calls complete(&drv_state->buf_ready=
+).
+If this overlaps with acd10_serdev_transfer() arming a new transfer, the
+wait wakes immediately and validates stale or TX bytes in drv_state->buf:
 
-If Nord requires overriding the peripheral ID, the binding needs to
-reference primecell.yaml (with unevaluatedProperties: false); otherwise
-this property should be dropped.
+CPU0 (acd10_serdev_transfer)      CPU1 (kworker / acd10_receive_buf)
+                                  rx_expected_len =3D=3D 0 (skips loop)
+rx_expected_len =3D rx_frame_len
+reinit_completion(&buf_ready)
+                                  buf_idx =3D 0
+                                  complete(&buf_ready)  <-- premature wakeup
+serdev_device_write(...)
+wait_for_completion_...()
+  returns immediately with stale buf
+
+Conversely, because acd10_serdev_transfer() sets rx_expected_len before
+calling reinit_completion(&drv_state->buf_ready), delayed bytes that finish
+between those two lines have their completion cleared right away, causing
+the wait to time out with -ETIMEDOUT.
+
+Calling reinit_completion() before arming rx_expected_len under the RX lock,
+and only calling complete() when rx_expected_len transitions from non-zero
+to zero, would prevent both races.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211041204.9483=
-81-1-shengchao.guo@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796958811.gi=
+t.akhilesh.patil@linux.dev?part=3D2
