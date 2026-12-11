@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002805;
-	b=G7iP/Bb5vGkWaapbcrHos1wVVb+5eifOdyFnbFSxvZ62VpLvFg/fTFMvmjuADlETksVq
-	 gP+bb5R5AlGN2BIz6ENcnbqBPSlKNqvZZQ1DwDkZjPjXExJlr9sYK3BWfIIaA+neHBsqO
-	 sHcG451ju10MK5k4qpYgHkMLnbcTLN7J4VkN1DoTFBV9Q9HMoJkDkhw56SaSX4E0RtpR8
-	 vp4BurFZMMIbokqnwivKU91gHTdRe1DGFahUOEphDOQcJpFK38cjZI4sQLXKXiLZJdYqT
-	 fGYnWC5rx3PjR7RToBAiFonDydobSHdFcz11XEKtt/kqJBHYyR++j2tREA64vjLM4+Q==
+	t=1797002857;
+	b=S00OzgKAmbBPPbETkE0g3AmLxOxNNR0UmML/RyLIhVqqb7MPXHnXEbYW4IS3HJUcJHtP
+	 G42aLxKrLtqv8K7xV7G/NRRD0hQ6+brcpaJ9cpWiI2PYVcW/P36fwIitdKc+EzCauMbcy
+	 iIW4f6YqcZ/cyoCn83N8p1AxvxHJEoi+SIPwlQH4eyHneYHnHrbBJycN/OqcqsO1pupjT
+	 NVOTvDvXh9QSredmRsPKB73LkdQ1XtYpXmZMS9dnVU29l0SKRerbomRJ3aMKEj1xNEiNF
+	 uVJZA38RUX3V1jAgwdy0l6Jn/C7x3CSZBEbnnROjqqYPalPivTNehLFgmhkUCp0V9kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002857;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qk8WOT+n6C0QFg9w05w7GcMYIGGdQFydezAfdexC6wA=;
-	b=x24JUr47FS7Lz046wEifUmXCBuNq/tdSaWN7keby2oc6MTaEKJ0vzPNmL8hfA9jdn059
-	 J4D8s/pu6IDRWj93RWXxu0PaX0mzgKrckfBbX75/3ZMeVeeOtZ982vyLV4QYNbiz4hB8z
-	 /E+VLKorysFgDxPVjORgDpfLlnKmme8Au5/SPtSSfPgYXsGsFQYdmOr3yABT9RahKoKyX
-	 tziYBXa1Xdn/EcRHQvs3eM0lBSmiI9qzE8vlykt1qMQdA8CO0c+9CTMsXN+FIb7ycvvUb
-	 vr4ZtO1s1IdMEjiGUGXdmIVh20ajOBw5vD8NLLCVsDxplSZsKYabCq6/wACfg8XNPbA==
+	bh=1Cc0eou1ABvWpQcVUYPo6n5QSNq8U4R0xRWeiknzCC0=;
+	b=5T+PQqKX5P9PIBKyFzSf/Ix47IFuZHnO28BpHQqzn6ySZGal6AAN8W9DKtSEy7NFCuL5
+	 9REayomwSOS5tCgV6B5CYmq3c844xZXSBpPngIj1QQtW6bwAAXACKbJO9EQZVs8lGut8E
+	 wbJBOIhJpkQRwmz00m3jNnSnoJfrm1nu9RCdN+pkMT9UWJdL0jiedZ0v4Is85qpHBmTBs
+	 efvKV3KWGNRMtNxzXu4fYx/OITxcaUFLm7H6HzABQBRmCTK8wsyrVdLWqaRru/dJKvEfa
+	 fPtsIWuju80TK8UuZ6EYH2C7lJG3yjdWfcCU8+pk2Vw25U2OlibkbVzbsGWWWel1KMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0bjXwN+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3OAusZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7CC606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130AF606A31A;
+	Fri, 11 Dec 2026 15:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0bjXwN+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D331F01563;
-	Fri, 11 Dec 2026 15:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3OAusZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CFFA1F01562;
+	Fri, 11 Dec 2026 15:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002805;
-	bh=qk8WOT+n6C0QFg9w05w7GcMYIGGdQFydezAfdexC6wA=;
+	s=k20260515; t=1797002856;
+	bh=1Cc0eou1ABvWpQcVUYPo6n5QSNq8U4R0xRWeiknzCC0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q0bjXwN+Ut58r8IJSJHkgVIbd+zi3oys6BpJizEl7AOQ29U4MfBp9xucnEd2v81SF
-	 Mn6xD1mnMPr8FtJjV7JdM0KmvDXkSSypI3t+I3djjnUwv/wRN1uDUBQFgOr9qcFDeJ
-	 3BpFNOIGcjutlwSdIgkrLwj5CDm5dIPL7bFDgzIa8uz8C6BApAmNr+p8a/VSyT9veH
-	 RuXVIupokCBBeF8VxsPF7OtF1k++vFwDV2a2lrp/oEH2nEawkex5BwIwyNB1rgjVkX
-	 EiCbycg/VrM/wAygt75GAFH/wCg0PzfSVv/g58A76AKnuSoDCN4V3NnPzYrEXyNuK+
-	 iww9fpVvIa5qg==
-Message-ID: <sashiko-outbox-263813@kernel.org>
+	b=lP3OAusZB3ICUhULtlq8WYkzXPWuawL+Xn4TWszleFywsw68r36OVcOlen4xgR1uo
+	 QDbdrgc1o/ua7wO+vQndyFQCYjczZId8Cdo2uvXdehCN2M2y2YqIwkYQn4GrBjJWMY
+	 2MB1+0YSKBPVR7AAGjtWfEx0OLkvoUrOHJckYLLfLBWY1qfsX6o7OEVuHA6iq2s/0o
+	 KiHWTqc602E33V0WkH6pn1OSA6SBDmeaUhSVVj4kmp8wJ3PvDKkF6GwuvVn4qRWigt
+	 qO3wHq2x1unmSW5NdDsFhqTy4IwA+zjrlyJFE9jOb9/J4cwP88krkcViqt0VdzXOUF
+	 oATBFjQ1/63ug==
+Message-ID: <sashiko-outbox-263815@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] hwmon: (pcf8591) deprecate the driver
+Subject: Re: [PATCH] ARM: dts: imx6ul-var-som: Encode Micrel RMII clock
+ select as <1>
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miao Tianzhong" <3514767322@qq.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
-References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
- <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
+To: "Fabio Estevam" <festevam@gmail.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211151831.898287-1-festevam@gmail.com>
+References: <20261211151831.898287-1-festevam@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,49 +60,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:26:43 +0000
+Date: Fri, 11 Dec 2026 15:27:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] hwmon: !PCF8591_ADC dependency fails to exclude modular
-  SENSORS_PCF8591
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] ARM: dts: imx: clock collision on ENET1_TX_CLK due to
+  missing assigned-clocks [1]
 --
 
-commit 2f14f31a3b51f257e190e5cc8b240ef28767a8b8
-Author: Miao Tianzhong <3514767322@qq.com>
+commit a975e1d78357b243296e73c26897ee3980f57e5e
+Author: Fabio Estevam <festevam@gmail.com>
 
-hwmon: (pcf8591) deprecate the driver
+ARM: dts: imx6ul-var-som: Encode Micrel RMII clock select as <1>
 
-This commit marks the hwmon pcf8591 driver as deprecated in Kconfig and
-documentation, and adds a Kconfig dependency to prevent building it
-alongside the new IIO PCF8591_ADC driver.
+This commit changes micrel,rmii-reference-clock-select-25-mhz from a bare
+boolean property to <1> in the Variscite i.MX6UL ENET1 and ENET2 device
+tree includes to match the Micrel binding.
 
-> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-> index 37d8611932f1c..db22622ccdaaf 100644
-> --- a/drivers/hwmon/Kconfig
-> +++ b/drivers/hwmon/Kconfig
-> @@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
->  source "drivers/hwmon/occ/Kconfig"
-> =20
->  config SENSORS_PCF8591
-> -	tristate "Philips PCF8591 ADC/DAC"
-> -	depends on I2C
-> +	tristate "Philips PCF8591 ADC/DAC (deprecated)"
-> +	depends on I2C && !PCF8591_ADC
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi b/arch/a=
+rm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> index 6b1e34347bec7..083a13a191801 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+> @@ -39,6 +39,6 @@ ethphy0: ethernet-phy@1 {
+>  		reset-gpios =3D <&gpio5 0 GPIO_ACTIVE_LOW>;
+>  		reset-assert-us =3D <100000>;
+>  		micrel,led-mode =3D <1>;
+> -		micrel,rmii-reference-clock-select-25-mhz;
+> +		micrel,rmii-reference-clock-select-25-mhz =3D <1>;
+>  	};
+>  };
 
-[Severity: Medium]
-Does !PCF8591_ADC prevent SENSORS_PCF8591 from being built when
-PCF8591_ADC=3Dm?
+[Severity: Critical]
+This problem wasn't introduced by this patch, but doesn't the missing
+assigned-clocks override on &clks cause a clock collision on ENET1_TX_CLK
+[1]?
 
-Both PCF8591_ADC and SENSORS_PCF8591 are tristate symbols.  In Kconfig,
-!m evaluates to m, so when PCF8591_ADC=3Dm (such as in allmodconfig builds),
-SENSORS_PCF8591 remains selectable and can still be built as a module.
+In drivers/clk/imx/clk-imx6ul.c, imx6ul_clocks_init() sets
+IMX6UL_CLK_ENET1_REF_SEL to IMX6UL_CLK_ENET1_REF_125M, which sets
+IMX6UL_GPR1_ENET1_TX_CLK_DIR and configures ENET1_TX_CLK as an output.
 
-Because both pcf8591.ko and pcf8591-adc.ko export the same i2c:pcf8591
-modalias, building both modules causes them to compete to bind the same
-device at runtime.  Using PCF8591_ADC=3Dn instead of !PCF8591_ADC excludes
-SENSORS_PCF8591 whenever PCF8591_ADC is enabled as y or m.
+Because &clks in arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
+does not reparent IMX6UL_CLK_ENET1_REF_SEL to enet1_ref_pad, both the
+MAC and the Micrel PHY drive the 50MHz RMII reference clock at once.
+
+This electrical contention corrupts the RMII clock, breaking Ethernet
+and risking damage to the output drivers on both chips.  Adding
+assigned-clocks and assigned-clock-parents to select enet1_ref_pad
+would configure ENET1_TX_CLK as an input.
+
+[1] https://sashiko.dev/#/bug/linux-1865165d-e640-4ab6-998f-b9b2a413a19c
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-iio-pcf859=
-1-v1-v2-0-803462724b7a@qq.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211151831.8982=
+87-1-festevam@gmail.com?part=3D1
