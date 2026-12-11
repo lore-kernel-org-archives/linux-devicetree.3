@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980049;
-	b=YrS0XI5+PMlfNZADqZNenauX6afGbYt5yLbSbCylGCkcYTXznHky3XXYmss482giH+tz
-	 j3zNnRkSpkj+BhJ2OvYTKh7e7t73S0P38SBr72vi86oMcv5NxKtOoSQ+oUZzl7K7wIrSM
-	 icl0kcuZ69QBXc7OPOgDN2SN13NcqD87HxpX0qcYhhWpWf8dXCEXTVbOa1CWnPACgPq6d
-	 /kINMb/wEsqF1iCxjvdN6S/UgFSdZ4NyTubZOrSQXvpWXIWjC3a0So3940UgUMhzg2Zrt
-	 rV7XACY+5CxPZBA3qzmW8+owXcDRyNzaC16QkPO0ragG8f4cpkHx/KJOapEc0jF5PRQ==
+	t=1796980060;
+	b=WMdzicInqUF+htjrvQxG1KRcyZp6VBXIO/rqmfkzp807FRVPLdFmGV05qa3MxnONC0Ae
+	 6qPG4RKGx6flVmfqBPsP0MRcD75j1+RbJIOOV5w/IRGODPGjSkw7FZf8qAsRXblVjZ4yX
+	 dyvITuksK/y/INEc/fQNJ1Af+dR4Fy3XFBW5aJQRYOz00Ehm9dJ+yC7fkrmfyvP43lobK
+	 5R/r7kXe/1eFYG0WXY6lJZyxbbpdTn1jxpvu1mgKvT9rbSfWDHFfvaVIrzDJDr0oHauQE
+	 SCG5xCwNL02AE4O8ViCC/dofLXl5+lU8B5mBbQanbTror6gqLaqYSPL2jSEb5GzynRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980049;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
-	b=p5euBMjpqQ3YeV3EW6ThwAiOUJ7LFSYBntlKfiFkieq9KfPU74NXoMpb+WFn1B2yYSVJ
-	 ygL4bgd+EHBUEi8jUDJ9TkbUxci5xqWH6Nw8ecWw0m2QFwysnFFrlKQDY3fDHjSBF7jPi
-	 xpPoxCUyRrCMP+CzkE3FkUVemzxYB6Jb6nQeu1Nl9Jl2+klB4Kl2d7cF7XN3D0Qd6ZQDi
-	 0T3ER6Gz/Wt//hRRyX8FhLd3Vv0GTgrq4yzFbTpgRi9IuplHwf83LlEKNAzdsmTxRj1ud
-	 /7rd1Agx5Bv1BlIE3wW/uUfnkqQAUpo6sI5PXQalB8g1bPDUJuqjboRP0NipWAZoR4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZTVIh7vcCxkMsJabPOhmjvdQ0ytyRyWCIwcJD2KoLpU=;
+	b=mlVB8bupwTRnq6Wh5KhgURYEtEWAPb3LpzrrgyMw7IgAS4K/I0YzYO5WpiwNWIJCDB7P
+	 mpEWvYuu3thx48Q26KPKzhv3E0gn13aqB+PTZu/LZnX1oOpSPOptEKbB8AAuKhi4n8euy
+	 509W45x07Rz5ksAbgo5rs86bUDxE7t6NZNxCkSvnFIj5dEWGl/awNl9G938V/lKkfuXN8
+	 DP86pedxkH80De8LDSeDZ2gbkQTIa8ji0aQny5YHfSlSVGyLbHUawxaQb1FBZziMI8nTd
+	 F3I715jZ1YjjeQpuCZh/TnSeOKGSm4gPoiwWR7f/ViMCrukzy8F1C0Verv1MblTkGZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WlFvIqFg;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E10606A31A;
-	Fri, 11 Dec 2026 09:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ED6606A32F
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0ED6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8851F0093B;
-	Fri, 11 Dec 2026 09:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980049;
-	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YwN3b9+8DWtkHwNLpXOxk3nfCmHXXqOPLjntXh+PoYEBuCfLcv5e14Y8+q246XvOh
-	 CsPcvZeKIUwr/Solk6BU+z2+OAUR59TVmCqdgOcFAAoPpzSZ2Wbul2geJl04F3DrLd
-	 /BVbxhsWmcQAFWz0U6G1MFG7emj6elct0IMmqqaVZT5LrsV17+OIpPnCTzJPXAQlTi
-	 lQcjB/lXWDtuaONxnBBQj8oC1PMkd4A5lPd8efi8dBvAriOT7Xy1th1AKr3fV8KbUz
-	 dOfGEAVM6mOkbVJs7wFJKur5bP5E6WHSVmN5LJYt1WchEww+/NtV5PAU3dBdWblVMM
-	 n+V9AI7d1GzwA==
-Date: Fri, 11 Dec 2026 09:07:22 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	=?iso-8859-1?Q?Rafal_Milecki?= <rafal@milecki.pl>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Subject: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain and
- Reset due for the v7.5 merge window
-Message-ID: <20261211090722.GH49569@kernel.org>
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WlFvIqFg
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so581107a12.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:07:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796980059; x=1797584859; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZTVIh7vcCxkMsJabPOhmjvdQ0ytyRyWCIwcJD2KoLpU=;
+        b=WlFvIqFgkbo8g9gflKmb0j3GLe56oE+PKtakZHSLx+DZZRzXlKSGoXsVhGgVO2P96q
+         c07uTWtEgJ8V2P3UWvlZh0SWVrSlpNME/ajhTJrfbJlTT0E0pSy9OAJEQVUyDDEmXPDD
+         u4zX3yUjy+FKZI5qoWDUspSVcjfL7sQR3x6D8JVHNkXaXu2ucwGb42I45su91iYGorD/
+         Y0roC3U1fa16IBOd0ce5als5WGPnh5jf13QFTrcwb6U2fGfE0ZK7yMsB/fnz5hnPvsCm
+         F2j/tgjFDPJQeW1jrgx09JFi44LeNxxsiPUbkHONKi91GRDULBh6HitEBA445/oe2S95
+         jVbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796980059; x=1797584859;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZTVIh7vcCxkMsJabPOhmjvdQ0ytyRyWCIwcJD2KoLpU=;
+        b=IJgtEA27CDdCTfJKMFgBh1S+UpUtc9Y1PV4HGOblI+gBu1USXoOHdrRwhZQozamsUD
+         MX+tf4neZc0xsswGPU9014grUBaRjd3kzIV76+CoIEZ3R4LI7IAI1oJkbb4Nuanv8Xsw
+         wBT1ooGObYo8AWXO/yFL2vXLyn9n/LTNzbq3cUPPidX2wQYmkcINR9L3txiPxZuw+KHP
+         piiLFFHvZ3hykLgMXAyyrgp4ageriF5UG3g8u1ztS3v2plo3sbiFfNdFHu6Z00TaBCaF
+         42Kc847j1ebAgAPbq4CJwxBJRzXE72IlVp0rURdHFLgTK5+CI9iujvBX6To67OgiFa8l
+         85fQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjG8zzVFbQll4OQTe3HpFsueCpXkfVBpVkqVS99KcXLVQGfJslg+o+WJmjFYPSWXPqnTc9sxBdotZm@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQdGCN2SvSSdH78q7pBWmrPhkhu4jPW/hhwDshGt+4NWVf+SmL
+	rk0f+tQ+zbr3baeZdpNtX5lzzcGhTt74WmRPugYrM2Fu0cgW6Wn4fK7Q
+X-Gm-Gg: AZFdTZcEBVZkLYQ4tWJ2PUWq/xscyM3qJScBDYEb2h3Tu2lt4LT2SGYzdvAZw29dYPV
+	dZdCQLNlIatqU0QLfMi/fdVJ5OB+BlBlqG5UxXMk0wa9RyRQ6OG/7LHy9NMs49BhTqI8RFT+Ru3
+	wgtBquUHGPNwdtkrJ+BO7OfZy2RNkLbaFG+oOWhzu6q/qh4hNEJXGnyWc3i1sL8OQBHV9xKvOD3
+	j5/Mbno9Jfab4gzHYtPjMiR3Ejt7arugO4MJQoL6UzJVbxd8AUKBnLVif//l2+mSi3vkE6PFlfK
+	JpI4EPPKiqhq1ZUQKQ3ygd/V2+C1yRglP6G+wtX+jB21XP0Ll9RABt1iFSzRrLhP+4hujUrdeAp
+	VMnpswivfL7kv5se3UUSOoqLppWvsUDybHu6Gg9jXrTYt8dc+EQ+zcRdMyQ4IueTc7iay2Mm2dA
+	e8t+wg45cVK85/ocGDE2+TsTxbxcRE/yg2MGAkIdzaH38TOXFGZnUwl6RkMIEEr0y4z+pgY6Qa3
+	o86ZZG4hG5arvMN7A4cfymohypVestvPl8B3hEy5LaCaazcBfHQr4Qqu/EEX4iPN0EpZ6AHISzc
+	q2rTb0I23PL6Pe0CxjlKr4+UUMjCxZw2QmJg0teIGyxOgjMfihHT5Cj8owhjZvYYPxjl/oAbWy1
+	aMZB8
+X-Received: by 2002:a17:90b:2d07:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3b8ba838391mr1741486a91.58.1796980058819;
+        Fri, 11 Dec 2026 01:07:38 -0800 (PST)
+Received: from [172.19.1.51] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc40ce49sm1595012a91.3.2026.12.11.01.07.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:07:38 -0800 (PST)
+Message-ID: <998b5d01-bede-4f4c-8278-53515a75e2cc@gmail.com>
+Date: Fri, 11 Dec 2026 17:07:33 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,87 +93,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+To: Markus Elfring <Markus.Elfring@web.de>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
+ Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261210000342.1841100-3-shanchun1218@gmail.com>
+ <ec583a98-9e60-43e7-bd30-fbc52d3527fc@web.de>
+Content-Language: en-US
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+In-Reply-To: <ec583a98-9e60-43e7-bd30-fbc52d3527fc@web.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Enjoy!
+Hi Markus,
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Thanks for the review.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On 12/10/2026 5:02 PM, Markus Elfring wrote:
+> …
+>> +++ b/drivers/dma/ma35d1-pdma.c
+>> @@ -0,0 +1,685 @@
+> …
+>> +static int ma35d1_pdma_probe(struct platform_device *pdev)
+>> +{
+>> +	int i, ret;
+>> +	struct clk *pdma_clk;
+>> +	struct reset_control *rst;
+>> +	struct device *dev = &pdev->dev;
+>> +	struct device_node *node = dev->of_node;
+>> +	struct ma35d1_chan *ch;
+>> +	struct ma35d1_pdmadev *pdmadev;
+>> +	void __iomem *reg_base;
+> …
+> 
+> Would you dare to reduce the scopes for any of these local variables?
+I will move "i" and "ch" into the channel init loop in the next version.
+> 
+> Regards,
+> Markus
 
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-clk-hwmon-pmdomain-reset-v7.5
-
-for you to fetch changes up to dfd4a7553060162cdc220ef82fad72e2b3133abe:
-
-  hwmon: Add Broadcom PMB PVTMON monitoring (2026-12-11 09:04:06 +0000)
-
-----------------------------------------------------------------
-Immutable branch between MFD, Clk, HWMON, PM Domain and Reset due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvSAACgkQUa+KL4f8
-d2FOXQ/8CJhtdiYI+2nkez5ldqpKgtHXpcm1EVkFVj/meZRjxkv7GxHkog3yVzyD
-nd9mro18Ex0ZFeeSLF9J9nOORwxuAyq2DcHMJ6oou32S5ZB8QId3HUDkY4fx5dji
-Lz9I28HnB/iYz3z0c7La6/p3a12RCeyzh3zZpd0KQaxk1/W5tz7rL3YW68L2zKh5
-l19227qB8oAbTHwWx65dyDsaFNZy/xO8y8C5/uRiQ+Hcy0FqEbsZN8VtszuCIuPZ
-XzgtEo556A1ld/Gq5OQ8VFLflWzo9M6kIbAoPIniLlv5T70WoGFUlLpCM0a7qD0y
-IbEZJaGLZCqfveB00O7SB/4uMcVhZ2V5JaRamDVBDrZVY1DUjpvDAZZgM+TKg02D
-J2JeiDyc/4kKew9zCyH7yFVTuPUra7n4BCrpmY00AiU5dk4i1rjBhbBBzKnUnuwD
-Mr6I83KOlQO665IXGSaetu+1+mQyekxmVSZbjnPI0K2KFDqAERbY2SD16JF8pMzA
-WMKTgTI3hTY8CL7jRegPvwLgIa8dB5Hn1hhpaZhQH5Q1YCcqC7vnIbALspb8a1EE
-Kl34ujuBx5h3pa8fLN+qzyqqjOpOAyL06Spjn5OzQKvv6JWRMX/PedyiRfrzpzfJ
-c9oSr7whuh01R4OHEWTbQF1UoEpttNNxmhz49gVmAGpjlR3HI+c=
-=z4AM
------END PGP SIGNATURE-----
-
-----------------------------------------------------------------
-Linus Walleij (6):
-      dt-bindings: mfd: Describe the BCM6846 PMC complex
-      mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
-      pmdomain: bcm: Add BCMBCA PMB power domains
-      reset: Add BCMBCA block resets through the PMB
-      clk: bcm: Add BCMBCA PMB clocks
-      hwmon: Add Broadcom PMB PVTMON monitoring
-
- .../devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml  | 238 +++++++++++++
- Documentation/hwmon/bcm_pmb_pvtmon.rst             |  53 +++
- Documentation/hwmon/index.rst                      |   1 +
- MAINTAINERS                                        |  15 +
- drivers/clk/bcm/Kconfig                            |  11 +
- drivers/clk/bcm/Makefile                           |   1 +
- drivers/clk/bcm/clk-bcmbca-pmb.c                   | 382 +++++++++++++++++++++
- drivers/hwmon/Kconfig                              |  18 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/bcm_pmb_pvtmon.c                     | 231 +++++++++++++
- drivers/mfd/Kconfig                                |  12 +
- drivers/mfd/Makefile                               |   1 +
- drivers/mfd/bcmbca_pmc3_pmb.c                      | 291 ++++++++++++++++
- drivers/pmdomain/bcm/Kconfig                       |  10 +
- drivers/pmdomain/bcm/Makefile                      |   1 +
- drivers/pmdomain/bcm/bcmbca-pmb.c                  | 279 +++++++++++++++
- drivers/reset/Kconfig                              |  13 +
- drivers/reset/Makefile                             |   1 +
- drivers/reset/reset-bcmbca-pmb.c                   | 227 ++++++++++++
- include/dt-bindings/clock/brcm,bcm6846-pmb.h       |  42 +++
- include/dt-bindings/power/brcm,bcm6846-pmb.h       |  12 +
- include/dt-bindings/reset/brcm,bcm6846-pmb.h       |  11 +
- include/linux/mfd/bcmbca-pmb.h                     |  11 +
- 23 files changed, 1862 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
- create mode 100644 Documentation/hwmon/bcm_pmb_pvtmon.rst
- create mode 100644 drivers/clk/bcm/clk-bcmbca-pmb.c
- create mode 100644 drivers/hwmon/bcm_pmb_pvtmon.c
- create mode 100644 drivers/mfd/bcmbca_pmc3_pmb.c
- create mode 100644 drivers/pmdomain/bcm/bcmbca-pmb.c
- create mode 100644 drivers/reset/reset-bcmbca-pmb.c
- create mode 100644 include/dt-bindings/clock/brcm,bcm6846-pmb.h
- create mode 100644 include/dt-bindings/power/brcm,bcm6846-pmb.h
- create mode 100644 include/dt-bindings/reset/brcm,bcm6846-pmb.h
- create mode 100644 include/linux/mfd/bcmbca-pmb.h
-
--- 
-Lee Jones
+Regards,
+Shan-Chun
