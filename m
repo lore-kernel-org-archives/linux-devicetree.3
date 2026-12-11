@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987158;
-	b=4wltp5+Ph1encubdHZJQXDQaYyS7iFXcB5OsN/FVHPVsSjj20RLAwoXgvY8duau1DtVZ
-	 tPKxJEfDPyIjCs/pxsL5UQXDMqi1T7RQgIQ1kbwraTnwRW2VspvhU7epf7r54r7t254rz
-	 IcsMD29oKaMgTCM0AH/ZGROQ48Pt5nP+lgdtIow4/RIcc6dHPjmu7FLybvzIdPbFK9QaI
-	 tiRtVFsPhToDl5WldouguVAVkMgqFmHjizaLMuLycYOXJlx1AN/GNmOjc7BZQCPTEknsd
-	 eSg/EgkK9/D3OgXVFPklupWNH5VwYf7llIoNMUUdxGnAudfdA2pnQV+RJ0Nq7aTRefw==
+	t=1796987166;
+	b=ysuh4E9+v8GllSFdkQZY8pcjCaZnnydbQKkTeKJ9OmSYYRWs9Dpqr8FQYXSjSAFJztdn
+	 hsHk667F2FpC4cllpBMRw9srTScV4INjh0UCY3yHJ2xhMoan1/9JhB+nV4d0T+ZTf3/EU
+	 SudxVa3gaAg82g41q8ey9mUPjtu2ePniQmQwdTLch0o9hiCbOaxPuf+UYvDiIccU+eV2J
+	 9KyQ/zhBycOHmOuWKLvcx7mRrYyMK/tG04rUDjCqZkKnVPWfzDlFy5gnPX+jvgBDWZrWv
+	 vrig0bR8om9PdJUvnJN+5nf3tjYRHcPiwmUvyz7JB3I8ywHe6UjkxT8k01c1wJndzFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987158;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WlddST2Ze1KEC954KefTytyH9bqPt24gGxhAKnsV4So=;
-	b=xzFwnR4OGeM3bLUX9IubPBRjQKXWysqTP8/wU9Bd/DYxw0J3LFHiPJbZFbiNDdVfHMAV
-	 WEcF3+GQFyvWe16noh9YR0Bb/H9LE61sq1DroFXbNtRuXJaVtfUz5o8J6QfNpD0ptg6cm
-	 3NB+BQLD12KiDKRExnMG4DfmYZgtFSJxPJ0A2+kxcyQrDYLolI84VcamDuLknPfneET8S
-	 AVisAZm/9D0q/XqyR0ehQpSqd4/98JiL7IOzsMEpMqhQ2QkFP7m2Q0vLKLtEE4+Nz3w/b
-	 q4aX1qszlHV7G+3ACYnsGOPoYnMhg4B1FTop1DKT5gbXxPQ+QtMbMi0oOBxNqfmNGiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987166;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
+	b=5Jy3uLqgY1g+IwXw9KARDk2q+TSzIqsL437YgfDofaujNb22m7hLh6JgATJJTXeVJ3QA
+	 Syzdji4Ok2xc45+L1eEoXKVvxGOGlZRvPicbjDmwL5hiNDGoHtghFM1l96VzsDLznYTHG
+	 ZtrrKis9qhMzhDjjuTxcjlKuG9K69hJrVwbN0VWFCu+9MWcFiKceowAELeDJoP1TuuXyg
+	 Xd/p/lg+aTLalZkDdLiuKSrdB2dTfFz9DSInQPXJ7vwZB9liJ7DZqUfSaNzowZlhSb+V/
+	 9qBpA5MLPL/34g061+aIeypd9PMgUVH6PqX9CL7Ag/pN7RzCDErxW9oU0y/Va8997Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdA8iov8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CZPVUaq4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AaHva3RE;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5609E606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D914D606A329
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D914D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdA8iov8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00111F00A06;
-	Fri, 11 Dec 2026 11:05:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987157;
-	bh=WlddST2Ze1KEC954KefTytyH9bqPt24gGxhAKnsV4So=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JdA8iov8MGdQqn0E/RZEVJIMQWcabAZaBZWo7P9j/2kCN2V4uk0amV8cdMf47S4sp
-	 u7AFEKa9x7Agj4J2DK3GL1dMeJm2OaDGDq2JQ3WvqShgEJQF65+0WODvHq4GI9ginO
-	 cxNpxGnxAIglr1dWQSLika7AKXEJfk1tn4lHw71jZxJxk6A/RMdpfhjCQJNCvjge0T
-	 uWLRUN8RxE2LX8fHp6nbRemiZOdWm2MPjX/k71Mus8cTXQfCemjcD6o7NMVoDGFLi+
-	 u0mZ3lYGJexRqN3GHoUocP10lzPdE+osUArk9jJtg/jMpnqasosxTBRqXSk+2cPruD
-	 25R4YMBE4/rWw==
-Message-ID: <sashiko-outbox-263218@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v13 2/3] net: cortina: Add CS7542 CPU network
- datapath
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-b4-cs7542-ethernet-v13-2-025bff965171@gmail.com>
-References: <20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com>
- <20261210-b4-cs7542-ethernet-v13-2-025bff965171@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CZPVUaq4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AaHva3RE
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p759130772
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:06:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=; b=CZPVUaq4Z8ll13yW
+	A9hSEx3NZ27194AokziP4viNM2ACZGPfBpXXnZ0peY8oRu1PhJmRjdXmWFALCy5s
+	w69TEJn2sS4OZkctpEkXLMXv8FN5jEenvaRviiP3iGqhoT7HOFVp07fPx0C8ykZc
+	wCw6Yszs+r8Zgkt79i624IfBA6fNHDnRjhyYK+PgHd6KORuUmYndhzS8SoCRX0uW
+	WnAWkb9KGgYJejt14HHBv3mp3DKjbLDH509E7T7NzggsB+vQWa9Ne6WTruZhboo9
+	Iw4M112Kdp8TzrGkDpNwPpTKxHMGkmtqhHZH4Ui/zstTZdc/RVqw3NB8WyFSNBHd
+	rpBRsA==
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8h0q4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:06:05 +0000 (GMT)
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9906ce36960so10662241.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:06:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796987164; x=1797591964; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
+        b=AaHva3REyfAG9NkxCdh2Zz70a0zzUufcEByJetTfzhgmFpKSL/j6wNYRmkKC93hCbM
+         1ZC2h7TZM3rChGSGxfwlBfYw7BGEXIPHM9AuOrAokx4rpRS/GeVe+T6Y/XArNi3hiDdJ
+         eVYqW1Yik4i2wYegqT/5M2BppZz3WQQqmXqB4HPlwwdSq8XMl60uCMHjLHSsvRDqMDTg
+         QrxRcQf+pSf5Lch0J70wN567PNYlOo3elUIZ9HCsDF3UBCBywoRBEtmcp12Fi3pZs+Wm
+         w4qwg73d0H4JD3tJ0bugcfViCIOBV+QeJJTU6FeTVCfbUI3KGXVHLypnoHXgeWhTOjR+
+         9kig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796987164; x=1797591964;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WS2gq5dxSh+Tk1I655G1h3na4sqHgujpEXqWe8/87rc=;
+        b=x6FK6OjG4mE/GKcZiQyOnHw6cqxwi+iW/t0mgclLnbafPmd1OECyw5ckAluOE+dSSe
+         /UhwJSZi0NTvQYeANQ7nHFV7xwG0gSnY8sgoANFbGMKAZfBLqFKoV8uGH38OivjwEv2K
+         AiJatIvPvJ8+o6H63yK8L7ephUOcbl+8/bN4Hq8eTUOtWqqiBpCt8ICxxHKzs344tlpp
+         GysqLnUdevDH+p+kBFMOqjt5/xWOd9DCi3Uh8w0TNVI2bGyWp2dIw0guNoih+jg1gUOn
+         +1qvmZ6UH526I800NVKV7K2+iNZo+CSJQHKbNBpyL3sB8UZSCX9fjvkFnxBAnCHVltGI
+         MYJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCfD4JdTQN++03qaJrMlgqvzEpIWEkc7ksqb0k/jTEYWR0GYmtjjnVzh220tVvnf2luY4mGk98yL7h@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1ySILpdSh5pQ3oEZfwTplwp2Rj+D2DXgf/UAzG+w6MbJW1uIr
+	BoA+6jvSqqW1gCAXnWm/puYwQ0xe6J4I8OhNwlfDtlDtZnwDdZ0Ytx/6VANbg2GvylnaWCZltVx
+	3Y/L317IRG7J5b4tvGEDcjlg001BUol9S/+uLE7t+0a4g8uTuMonvPTV+n3hQFWjt
+X-Gm-Gg: AZFdTZfGEnWBsSvoLvLeN29M2hlLOLFQci3jYIfegg7uMACX19LW7WI/0sYazvpdD1/
+	0vFWigO96BOv0nEuek64flOQ+VR5VpfAzoQAUDDHtRypnyaUbzkcF1FPFyabZsfRbdoWArwDWnE
+	iDzV9zhg6LIn+E60Sc4rzHMXx9Cl3IKnHOx8/bScdcMc6MvUjp6vsfpdvA0KW1eCPo7P9KKCjaQ
+	GDSizA7uyZd+3zt+eG2IfUsBkrTKKM/7NNoP8+bSsDeOi706NlZSC1Eg9x2L7Nh3u0wDKcMY718
+	mcxVGo3ASofMhNksYoTyRcD8MGacmLkfyHKTEizPIkg6poCGC7HhytGTJvdZtZIZ9mORl0iR763
+	AtNj6/CLHTXIuSbACuqoWOFmz6aduL4SBDI9l2x7WAnIL17lSUKWJWs+IhCldsQpl7OaAmek=
+X-Received: by 2002:a05:6123:5c5:20b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0676cf77bmr1586352e0c.5.1796987163949;
+        Fri, 11 Dec 2026 03:06:03 -0800 (PST)
+X-Received: by 2002:a05:6123:5c5:20b0:5f0:394c:1d59 with SMTP id 71dfb90a1353d-5f0676cf77bmr1586310e0c.5.1796987163429;
+        Fri, 11 Dec 2026 03:06:03 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc65e6sm68878066b.72.2026.12.11.03.05.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:06:02 -0800 (PST)
+Message-ID: <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 12:05:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,172 +115,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:05:57 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+To: Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul
+ <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Kuogee Hsieh <quic_khsieh@quicinc.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
+ <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX0OJX/RWO/E5f
+ OA75H5sQBMsE0C+M5tplsTYW9Se0+zlDA82jJcOjXGQvhp6VjqdOdqo7M9ApHp7RRkHV0Gtb9mc
+ LqRkpsSbcVb9G46YXtwm1su/0F5oNUh5HZ8oJ38o4f9XXqV81ONGk3a8LK8aSEowmPA0G1FEEKM
+ p5DSugNH/ziHyiRVJ5f7kkBn8Q7alXGEqIg8x7On4L6FViesbIFG0YVInoqPyHmV7+itQKNGXnM
+ VJdFjEIOhO6TDOqtY/LVXz3/FCZwBtxU0bD+2xdrELBBmYymGj38wUBwjSgYKjhGV+CK00Xno94
+ ii9pfzm0pKWSpwbWRJtdEQSiOmva8LZPafn4+bCrHe0P/5qrUShicnzMqoAiudfcgtwk5uBt8RO
+ WZEPhT4gnaTe+6JABNobESwt5aD1cHzQTejJBJdR2GRDoG1BzWlqEoxsweFZCYhdGFvrSG+dqtA
+ dhRrY8FbaEP2FUjcVxQ==
+X-Proofpoint-ORIG-GUID: m55SPF4E2SRcOrOdmy2GoZbj3N_wG7mV
+X-Proofpoint-GUID: m55SPF4E2SRcOrOdmy2GoZbj3N_wG7mV
+X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1bd91d cx=c_pps
+ a=KB4UBwrhAZV1kjiGHFQexw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=ReDZFTIDzEE4zWO0opkA:9 a=QEXdDO2ut3YA:10
+ a=o1xkdb1NAhiiM49bd1HK:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX3lItxobTq1Gf
+ wwso4BBbSQcy/33ABt6mtr4POy08bi7bMW6GeTyyXcmV/UtsyW5XZPNuOrbmpOSVOk4rdkJp9IY
+ V7oSY03zmX6QaQ/boYNaFOu5v1N6wtA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110044
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: cortina: per-packet global rx_lock contention in
-  cs_ne_rx_claim()
-- [Medium] net: cortina: immediate refill retry ignored in
-  cs_ne_rx_kick_locked()
-- [Medium] net: cortina: cs_ne_rx_poll() chains up to 64 udelay(16)
-  spins in softirq
---
+On 12/11/26 11:53 AM, Nabige Aala wrote:
+> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
+> MDSS revisions used by Nord.
+> 
+> This adds:
+> - INTF_9 and INTF_10 to enum dpu_intf
+> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
+> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
+> 
+> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
+> which matches how MDP_INTFn_INTR(intf) derives the index.
+> 
+> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+> ---
+>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
+>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
+>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
+>  3 files changed, 24 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+> index 5b7cd5241f45..c9c297ca080c 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
 
-commit c41971ceed58e835b59004d5b546dd32e1469a98
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+But DPU7.0/SM8350 only goes up to INTF5..
 
-net: cortina: Add CS7542 CPU network datapath
+DPU8-12 go up to INTF8
 
-This commit adds the Cortina CS7542 three-GMAC network engine driver with
-phylink support, per-port RX NAPI polling, and a shared coherent TX ring.
+Only MDSS13 gets INTF9/10
 
-Link: https://patch.msgid.link/179689732872.3148.17122942525698617707@kerne=
-l.org
-Link: https://patch.msgid.link/sashiko-outbox-260827@kernel.org
-
-> diff --git a/drivers/net/ethernet/cortina/cs752x_ne.c b/drivers/net/ether=
-net/cortina/cs752x_ne.c
-> new file mode 100644
-> index 0000000000000..6b2163fce8a23
-> --- /dev/null
-> +++ b/drivers/net/ethernet/cortina/cs752x_ne.c
-> @@ -0,0 +1,2097 @@
-
-[ ... ]
-
-> +static void cs_ne_rx_kick_locked(struct cs_ne *ne)
-> +{
-> +	const unsigned int fifo_limit =3D 28;
-> +	unsigned int budget =3D CS_NE_RX_REFILL_BUDGET;
-> +	unsigned int slots =3D 0;
-> +	unsigned long retry_delay =3D 0;
-
-[ ... ]
-
-> +			/* The FIFO has one software producer under rx_lock. */
-> +			if (used >=3D fifo_limit) {
-> +				retry_delay =3D msecs_to_jiffies(1);
-> +				break;
-> +			}
-
-[ ... ]
-
-> +	/* Serialized with the stop flag so cancellation cannot miss a requeue.=
- */
-> +	if (ne->rx_pending_pools)
-> +		queue_delayed_work(system_percpu_wq, &ne->rx_retry, retry_delay);
-> +}
-
-[Severity: Medium]
-Does queue_delayed_work() with retry_delay =3D=3D 0 actually trigger an imm=
-ediate
-retry if ne->rx_retry is already pending from earlier FIFO backpressure?
-
-queue_delayed_work() is a no-op when WORK_STRUCT_PENDING_BIT is already set,
-so if FIFO backpressure queued ne->rx_retry for 1 jiffy and a later
-cs_ne_rx_publish() exhausts its 64-buffer budget with buffers still pending,
-the existing 1-jiffy timer stays unmodified.  That stalls remaining RX pool
-replenishment for up to 10 ms at HZ=3D100, risking RX buffer starvation und=
-er
-traffic bursts and contradicting the commit message's immediate retry on
-budget exhaustion.
-
-Using mod_delayed_work(system_percpu_wq, &ne->rx_retry, 0) when !retry_delay
-would shorten a pending backpressure timer without postponing it on repeated
-backpressure.
-
-[ ... ]
-
-> +static bool cs_ne_rx_claim(struct cs_ne_port *port, const dma_addr_t *dm=
-a,
-> +			   struct cs_ne_rx_buf **bufs, unsigned int count)
-> +{
-> +	struct cs_ne *ne =3D port->ne;
-> +	struct cs_ne_rx_buf *buf;
-> +	unsigned int i, j;
-> +
-> +	if (!count || count > CS_NE_RX_MAX_BUFS)
-> +		return false;
-> +	/* Remove stops NAPI before erasing the probe-time buffer mappings. */
-> +	for (i =3D 0; i < count; i++)
-> +		bufs[i] =3D xa_load(&ne->rx_buffers, dma[i] >> CS_NE_RX_DMA_SHIFT);
-> +
-> +	guard(spinlock_bh)(&ne->rx_lock);
-> +	for (i =3D 0; i < count; i++) {
-> +		buf =3D bufs[i];
-> +		if (!buf || buf->dma !=3D dma[i] || buf->pool !=3D port->id ||
-> +		    buf->state !=3D CS_NE_RX_HW)
-> +			return false;
-> +		for (j =3D 0; j < i; j++)
-> +			if (buf =3D=3D bufs[j])
-> +				return false;
-> +	}
-> +	for (i =3D 0; i < count; i++) {
-> +		buf =3D bufs[i];
-> +		buf->state =3D CS_NE_RX_CPU;
-> +		buf->sync_off =3D 0;
-> +		buf->sync_len =3D 0;
-> +	}
-> +	return true;
-> +}
-
-[Severity: Medium]
-Does cs_ne_rx_claim() need to take the device-wide ne->rx_lock on every
-received packet?
-
-cs_ne_rx_kick_locked() holds the same ne->rx_lock across up to 64 QM MMIO
-writes, FIFO status reads, and delayed work queueing during cs_ne_rx_publis=
-h()
-and cs_ne_rx_retry().  Contending on that global lock on every packet across
-all three ports adds softirq latency and degrades multi-port RX throughput.
-
-Because buf->dma and buf->pool are immutable after probe and each buffer
-belongs to a single port's serialized NAPI poll once cs_ne_qm_push_buffer()
-hands it to hardware, pairing smp_store_release() before qm_wr() with
-smp_load_acquire() here (or using per-port synchronization) would avoid
-taking the global FIFO lock per packet.
-
-[ ... ]
-
-> +			/* Retain the vendor's delay for the final DDR payload. */
-> +			if (next =3D=3D wr)
-> +				udelay(CS_NE_RX_TAIL_SETTLE_US);
-> +		}
-> +		units =3D (next > rd ? next : port->rx_end) - rd;
-> +		if (!cs_ne_rx_packet(port, desc, w1, units * 8, &recycled)) {
-> +			fault =3D true;
-> +			break;
-> +		}
-> +		rd =3D next;
-> +		done++;
-> +
-> +		if (rd =3D=3D wr && done < budget) {
-> +			/* More frames may have arrived during the settle and copy. */
-> +			wr =3D cs_ne_rx_wr(port);
-> +			fault =3D !cs_ne_rx_in_ring(port, wr);
-> +		}
-
-[Severity: Medium]
-Can this udelay(CS_NE_RX_TAIL_SETTLE_US) chain up to 64 consecutive 16 us
-busy-waits in a single cs_ne_rx_poll() call?
-
-With hardware RX interrupt coalescing disabled in cs_ne_ni_init(), a single
-arriving frame enters cs_ne_rx_poll() with next =3D=3D wr and spins for 16 =
-us.
-Because the loop re-reads wr via cs_ne_rx_wr() whenever rd =3D=3D wr && don=
-e <
-budget, sustained traffic around 40-62 kpps advances wr by one frame during
-each settle and copy, chaining up to 64 spins (over 1 ms) in one poll.
-
-During that time, cs_ne_tx_reap() is not re-run, cs_ne_tx_timer cannot fire
-in HRTIMER_SOFTIRQ on that CPU, and net_rx_action() cannot check its time
-budget or service other ports.  Dropping the in-loop wr re-read alone would
-still spin per packet via cs_ne_rx_rearm() rescheduling NAPI, so enabling RX
-interrupt coalescing or deferring unsettled tail frames without a synchrono=
-us
-udelay() per packet would avoid this softirq stall.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-b4-cs7542-=
-ethernet-v13-0-025bff965171@gmail.com?part=3D2
+Konrad
