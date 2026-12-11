@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955855;
-	b=XktmAdI/kTKiok6hMS7EEcTzxT/MPNmuZXTkJQdqSLny2YosT/sSMEPDJMAaut05b5FS
-	 QES20+Mcg6tgf5OrOZBZHkarYZ2aWBGsrfUQWqTlU5mqxJlnngLan8eqCVw+40soNRQRr
-	 mm58MSXRXbGRgFGKotD5uwBDsYt7BSJ30oMdAqhdJZlObNbyYO786XVuREkOx+bXUqnvZ
-	 HZ6+Rc5IDNhzlXtN2bBxZDuzNyuJEUUHfMdJmCia7XrLFgNLwOoX7EVmpnaE1YBlcof/1
-	 aoYLvEq8llBABoRUNb9LUBuL7Ekt2kjHcwD1MoyUIThgoRC5kBxI4BeuGzT7YLidnlA==
+	t=1796955951;
+	b=Bc4tzYiDAHW0mF2AoV9gAuU5WUGVIXC5fG5ZqC+wQ7cVqpEMTx1m7e9Dcsndbxeo1uLH
+	 eIV7Fh7A0WsxNrUvsxwoBljJr8NrFHnceH11FlXtWOJOwrSh+Z2LCA/izNxwfTPHfoC+8
+	 FItKBC4uinbui4jAn19K+a/xuGOdv63LbuV8+XOKObPJk5yPcX3cJoHjTeLC1vcvOncjN
+	 JedD3Zr9OuLvfvW/NWhgug+YJ0j4NIS1EJLH6MYJGmnvWzWhj+oJSjMu9fvMPoeIzZyQ0
+	 wwlBP6NsJE5pJ/LAN0UpcP1Q3RR9JZ1VWmFROULJpZfe0L42EFaw1ZDR8qhWNhKtNEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-	b=1/BAfBcOOiL/IFAHrYsSSGHg35bWfKxfeDwGh608Ffwebbmrga7vZE/g1I/06kM45hzR
-	 Y3p1PTuQrCnL7WqpYMbDgK6aj64Hpm0drOEHJH37H8xNUGZt9Sr+NPDkz+r84aDO+so+q
-	 SYPa/T10q4gbigp6z1xmBqbEAILGyhIBkQdcEuADuCysRxdoWkuAixqzihi93FuqLxSW3
-	 /AOHMYyvUMpDVVjrPkIrEsHZWVPoggpywG0LcqTB5Bj5GvJAqiLxoFs6BclnsrGz/rcAC
-	 VFN93TOKXdntB7tmHm6GPr1cg1/W9lxvIegd1jjN3JAr1EptvGTEpMaEop3Vb4e+E5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955951;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
+	b=lEEma/mj/ll+n0XNL6bJCtnNV4TQaGtMJ7+KScw87y7eCbqJXR2SEQ4lhDb++Pfrpxus
+	 F5V0K0ewzt7phKrSzV/cEFgYcdVq2iuN5zCGSyGdbR+mhAD8xfMJh2F8ntGqPPIJi50Rr
+	 NBejNPcyscIKAoWw4ThogMPGF2WKzm+GpkjIvzU2y2t6bdHvh9pMwl17xxkoJk42ehFWI
+	 C7tIIk9AvI3cEwMbN5rCKH2O7Y24tOsVDTSVpFp7HMxBxwSz/NAww/thJyTN6qtYkEBRM
+	 4VXFNmqfdeaAej3Nz1XfJj9c8TnwVbBSwmPBiqEVtyu+SY0XfZSr+aO6BABeJE9YSQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HB9DI+HX;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Zn2St3gW;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF89606A339
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF89606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86039606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86039606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HB9DI+HX
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1059755c88.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:24:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796955854; x=1797560654; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=HB9DI+HXskoLLimks1N4Qhy+WGerj+H3JVdSpsYJGs+lDZk5pVMg1nK3KIIP41b43I
-         iQiRJmiW5XnYgmagMIsG//BvzBm9G3+gG5Q5deE4Bfa9BzK0k8MHfPYvvFXGv4pY/xni
-         jwsyvoqLf0Gfto644RLdcF6a5WoyVRY/juufO3ytU/BKATRxltP3eXCeip54ssY0a+dl
-         79xZC26uRwpO66yQ9TVT9RLhAIQMR0//6lqqkUb7Yfrs9SKJHXffNNyjyXl5xceu+pQO
-         t+/VZ3fgjNFVC0GrVArOTUHrp9h9yBu173089CKveaCWEkWziiNPLdOpM/+xJulQF64E
-         tKiQ==
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Zn2St3gW
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b413997581so89088a91.2
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:25:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955854; x=1797560654;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=J874/LKGUuco9tKsORnBinTmwrgrmWEXMW73aehPi9/zuK4uYW1zLEiXb6H8VRDcWE
-         M4PRnpbQXxJ/fdSPgy2pTmQWVQ1HIA6mDLn0mgva4yg7ehHf/g60qyTZplE0wadVxQ0w
-         T30U6JlqiYI4RrV/GEWoy+6SYOt6TMdxd0n4IreWYnYU1YwVQgAknpnMb8snyjZcF6fa
-         g+EUojl+/AyX7H//Tm9Iuc8PJG1KGtLbslYrmr9COUEnAnVh6eUxho6ZVpwLnpQ6RfgF
-         uwySftDDI9CnttY/lqL55CaDurY8EZ61W1EJMZKV+A7usbjmoolXSoT+GqcHbUF4blhE
-         hf0g==
-X-Forwarded-Encrypted: i=1; AL+hErESiAEw3SMi2CmPBJALwFn639ohL1cMQJ8I2fa1x3zzltdjHiPpHdd1JorFgZPgPOT6Q3ZtgD3MS06i@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qCe3yKOL1XF2910IYLnWOOb/4pQXzhFINVkJ6ZI5HYoyh/OKt
-	QyYFA5zsR3l+AfautD2dlIF0lpsldqJlb1L+iFj15AYpiwsbXB4ASj6f
-X-Gm-Gg: AZFdTZdjml1+7xScJlo/M6PMkmtO9ZuvYA4nLWxFo2z5jekbsqxqFv7qTF/yRT05QP+
-	AxxeMB0eXGyEAlCxAPKghrQY7sJDGn/p2ck7IaNTz0G7XnTohawwG0qRjc09NkL8reyw5lIbpwh
-	6k4VxLXsUPWUZqnNSmQx/XLN35Ds1h4fqiCSZ8Nvcnj6l+/tkfZzOcZp3x4oBk1vNErkkIjBPlu
-	ppRcxlUcea4/AtVkQ8zQvv6nYNVbRAx2bDKGQklbgnrcWp06nPwlsVkJUeljiGLNGxeqE17b5Zv
-	7Ap+m/Srhopu6ML465NXB80ry6310YGrnUxY2Gb4IsV5VnfBdZCyAmbYWu5Q3DuYPmdANcWvOka
-	9pjHszczjtid7p2zm7oPRksSMissi8dmNdHu5WV4v2juTsOr3OVdPZKe/iGmd7iQw/JarISfDdd
-	J+epKyfu6EXhziNsWi2S5eWNMBH1lYi+XrvArcQynuukcMtxNTfo2+18rjCkdXwbQakLP5gjcRm
-	jyn2v3Wu0xCk/6V115idxiiGjy10M62wJ+nKgd6vUPnxzS8+y2iq3u4BKzp2Zz/66ET+b5h1fSz
-	d8WD+Xw+ONF2G6Nq0QOdSMGDXa3+lDTdEb7+dg6UPxwgV+A=
-X-Received: by 2002:a05:701b:418a:10b0:1b5:c353:7f00 with SMTP id a92af1059eb24-1b614dc9af9mr1196735c88.20.1796955853976;
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: andrew@codeconstruct.com.au,
-	neal_liu@aspeedtech.com,
-	srini@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: joel@jms.id.au,
-	ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com
-Subject: [PATCH v5 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-Date: Fri, 11 Dec 2026 07:52:27 +0530
-Message-ID: <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+        d=1e100.net; s=20260707; t=1796955950; x=1797560750;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
+        b=ArYzy4Lz9XZL1BJNJZ2wvqHN6cBCp3PtOOc6s5UUl1jvhBo+/Fpg8RWB9boLkcyjz3
+         OtfcFAODkW2Rp/LJ0gKAJaTkg5pHQYjAwHU+4bZxB7BVdK5BGa76klckZZ38xAP23laa
+         l8RqSLK0mNfXwoXUGFr84g8EnEVTHYalipK2arMhWzwBF0u99P2jhtgKTrt4m7LoMx+n
+         INAbD075lhIVT2N2ZE2xcvpShU9KuTfplHp6oMMQbcG3QdaJX04gbCAs5J4f+vWlMdqN
+         Bk3sTDiYAR9yInZENhCt5Dth6prPiKIR8OVRPpzXC6WDitgFhI6HNuBpVPKHKf8g/7Y7
+         dJPA==
+X-Forwarded-Encrypted: i=1; AL+hErFn9TiA0eQhXGI2ViyCSNVvfJrbomEho6+pEehPqQhifJEo5aKzmq4S1IJ/mFnAcivlquuvRg6aARDQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzMg7jJT8zmxPXBndGIWpCIKmS03C6XEbj5Fqe/cb1eCh0i/T4
+	awDE9Qn1rxAgwvWppjhJEZa0JDSv0g6NJ8zsRcYGL/PKRKtlpvS5WVZWxL5tlUkv4QZhqu4hG6G
+	YzElTU5ShXLJHxuYgixHo45eZlc/puyjTlzUPmy6Zbsb9pBhKk0BWrlvf4cSpH/KGW/SEP7KW2O
+	fyzBlCsqjh8ftIa7AdRcag2i0fausTA+n1yhc3ajdXvRedZ0r4Jokqm7BXxLRfvpjlAVO4gy3N2
+	/fh6duUEBeNri/aEw==
+X-Gm-Gg: AZFdTZfVQSPjU0QwQstcYpCIqdQG5QY95lLn20zXOcUdKpF0hONQeiV8UHc1RBJuKHg
+	UVf0tzPWrrJ+oYr+636H8wjJJ5iRFAgQpTmTTWfdT4we3fxVEYiYX7I7fonfphJElMfu4luTRkR
+	hU39LXyRaBbLn7ubxgOpZ6OnY0f5l2G9QT+qSS89wklwFwZxenDCvrFQvZlyczkFqS5ORamlncf
+	7Nu0RhCTdfLIzakUydN32+JhJBeLHAK+fDAUMhF/nwOhTLzqoemW/W7H3FRpGklFmVbAS7+zpVP
+	cmj+/i0qh3PiCNx9ojGuFdQZ4jIUUfIfYMDplRNIZe+clb9viQ2AAFjrj0D2qqxsrbUV5iqZyst
+	cLtUuOBpmATwo5KwTTuy4eoIKeJMlJyISQArChHx+BogHpn0lM4QoC71CaREMwbp0SrZIRhkDxl
+	3dEaw0FMfUgBHXhAhfgJQkLZaAVt3sUEDGzhC3
+X-Received: by 2002:a17:90b:2e51:b0:3b5:7edc:2f7b with SMTP id 98e67ed59e1d1-3b8ba851552mr744439a91.45.1796955949748;
+        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e59d5sm195567a91.2.2026.12.10.18.25.49
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b75ae54f09so3293157b3.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:25:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796955948; x=1797560748; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
+        b=Zn2St3gWMLwk++8lL4bju0C9RROBgt/SY9gVm4PCObLv3+5JzdImhuWQWT5x3CROX0
+         l69kwRtfBQ9zm8tYVB8WC79iLr6oZxK/VJnHWXegId+AiidC1L9ld3rbsWIeoz3ShCrr
+         RDOD4mkcoMvmfJaM5yMG+vw4lkhDSD5qG/GB0=
+X-Forwarded-Encrypted: i=1; AL+hErHXY09JTukV6cbMzagB686BLvAogbdCt+0i+pL9a5RxgkfzswMOfwqiMfQBRELk5SWDx5QPJkXRUgfK@vger.kernel.org
+X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id 00721157ae682-8b75e981aa6mr7855027b3.2.1796955948508;
+        Thu, 10 Dec 2026 18:25:48 -0800 (PST)
+X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id
+ 00721157ae682-8b75e981aa6mr7854907b3.2.1796955948117; Thu, 10 Dec 2026
+ 18:25:48 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,411 +98,186 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com>
+ <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+In-Reply-To: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+From: William Zhang <william.zhang@broadcom.com>
+Date: Thu, 10 Dec 2026 18:25:36 -0800
+X-Gm-Features: Aa3M54qey0sLcFV6Q51KX98vOTed_fQ7DozfbrlST7aromNAq6ixBZ3o-cRUPug
+Message-ID: <CAHi4H7GmEmaPwHnyWZZTF7xjt+rLzxRu=xnoM4boCWkEc=Sc0g@mail.gmail.com>
+Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
+To: Linus Walleij <linusw@kernel.org>
+Cc: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="00000000000001260a066252691f"
 
-AST2600's secure boot controller provides an 8-KiB OTP data region through
-paired-word commands rather than memory-mapped storage. Expose permitted
-words through NVMEM for privileged userspace bring-up diagnostics, which
-compare raw OTP offsets with reference reads; no named cells are required
-by this consumer.
+--00000000000001260a066252691f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Earlier firmware may leave the OTP macro in programming mode, so Linux
-must establish read mode before using it. Programming protection does not
-prevent reads, but the configured secure prefix and SEC54 restrict the
-readable region. Snapshot the larger of the CONF0 and SEC54 prefixes at
-probe and register it as a zero-filled NVMEM keepout. This includes read
-restrictions already established by firmware without checking SEC54 on
-every read. The driver never changes SEC54 and assumes its value remains
-unchanged while the provider is registered.
+On Thu, Dec 10, 2026 at 2:52=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+rote:
+>
+> Hi Wadim,
+>
+> thanks for your patch!
+>
+> On Wed, Dec 9, 2026 at 9:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> =
+wrote:
+>
+> >         axi@81000000 {
+> >                 compatible =3D "simple-bus";
+> >                 #address-cells =3D <1>;
+> > @@ -126,6 +134,19 @@ bus@ff800000 {
+> >                 #size-cells =3D <1>;
+> >                 ranges =3D <0 0xff800000 0x800000>;
+> >
+> > +               twd: timer-mfd@400 {
+> > +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd=
+", "syscon";
+> > +                       reg =3D <0x400 0x100>;
+> > +                       ranges =3D <0x0 0x400 0x100>;
+> > +                       #address-cells =3D <1>;
+> > +                       #size-cells =3D <1>;
+> > +
+> > +                       watchdog@80 {
+> > +                               compatible =3D "brcm,bcm6345-wdt";
+> > +                               reg =3D <0x80 0xc>;
+> > +                       };
+> > +               };
+>
+> Is the watchdog really inside the timer like that?
+>
+> Other BCMBCA platforms do this:
+>
+>                 watchdog@480 {
+>                         compatible =3D "brcm,bcm6345-wdt";
+>                         reg =3D <0x480 0x10>;
+>                 };
+>
+> There are indeed a timer at 0x400 as well but no-one
+> bothered to register it yet.
+>
+> The Broadcom people should confirm whether the watchdog
+> and timer are really related or separate units, because if this
+> is better all other device trees should look like this as well.
+>
+> Yours,
+> Linus Walleij
 
-SEC00 relocking does not cancel a running command. Since there is no
-documented safe retry after a timeout, stop issuing commands rather than
-risk overlapping an outstanding operation. Normal reads take less than
-1 us; the 100-ms bound is deliberately generous, not a specified maximum.
+Timer and watchdog are two different blocks in the bca chips.   Agree
+watchdog@480 is the right way to define it.
 
-The read sequence is adapted from ASPEED's downstream driver.
+--00000000000001260a066252691f
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d6998723b0ea60280e380183553/drivers/soc/aspeed/ast2600-otp.c
-Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
-
-Co-developed-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
----
-Changes since v4:
-- Use readl_poll_timeout(), delaying the first sample only after commands.
-- Reject odd hardware pair addresses and validate spans in read_data().
-- Serialize initialization with the mutex, release it before registration,
-  annotate the helper locking contracts and enable context analysis.
-- Inline the initialization helper and guard against latched failures.
-- Use devm_kzalloc_obj() and remove the runtime SEC00 relock readback.
-- Snapshot max(CONF0, SEC54) at probe for the NVMEM keepout, replacing
-  the per-read SEC54 check. External changes after probe are not tracked.
-
-Host tests execute the driver helpers and the NVMEM keepout splitter with
-simulated MMIO: 8192 probe-range cases, filler and boundary splitting,
-permitted reads, invalid spans, and timeout latching/cleanup passed under
-UBSan. These do not establish the hardware response to protected reads.
-The v5 ARM W=1 zImage build and FIT packaging completed. On B650D4U,
-the submitter reported exit status 0 for repeated reads, cross-pair and
-final-pair comparisons, 40 concurrent reads and a saved vendor-reference
-fingerprint comparison of bytes 8172..8183. The running kernel suffix was
--otp-v5-a30f2ecf4825, matching the driver source hash.
-Nonzero SEC54 and protected-read hardware cases, induced stalls and
-Clang context analysis remain untested.
-
-diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
-index d2f5bb2..65f6a88 100644
---- a/drivers/nvmem/Kconfig
-+++ b/drivers/nvmem/Kconfig
-@@ -164,6 +164,19 @@ config NVMEM_APPLE_SPMI
- 	  This driver can also be built as a module. If so, the module
- 	  will be called apple-nvmem-spmi.
- 
-+config NVMEM_ASPEED_OTP
-+	tristate "ASPEED OTP support"
-+	depends on ARCH_ASPEED || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	help
-+	  Say Y here to enable read-only access to the OTP data region
-+	  on ASPEED AST2600 BMCs through the NVMEM interface.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called nvmem-aspeed-otp.
-+
-+	  If unsure, say N.
-+
- config NVMEM_BCM_OCOTP
- 	tristate "Broadcom On-Chip OTP Controller support"
- 	depends on ARCH_BCM_IPROC || COMPILE_TEST
-diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
-index 5e70bad..ca62940 100644
---- a/drivers/nvmem/Makefile
-+++ b/drivers/nvmem/Makefile
-@@ -23,6 +23,8 @@ obj-$(CONFIG_NVMEM_APPLE_EFUSES)	+= nvmem-apple-efuses.o
- nvmem-apple-efuses-y 			:= apple-efuses.o
- obj-$(CONFIG_NVMEM_APPLE_SPMI)		+= apple_nvmem_spmi.o
- apple_nvmem_spmi-y			:= apple-spmi-nvmem.o
-+obj-$(CONFIG_NVMEM_ASPEED_OTP)	+= nvmem-aspeed-otp.o
-+CONTEXT_ANALYSIS_nvmem-aspeed-otp.o := y
- obj-$(CONFIG_NVMEM_BCM_OCOTP)		+= nvmem-bcm-ocotp.o
- nvmem-bcm-ocotp-y			:= bcm-ocotp.o
- obj-$(CONFIG_NVMEM_BRCM_NVRAM)		+= nvmem_brcm_nvram.o
-diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-aspeed-otp.c
-new file mode 100644
-index 0000000..64acb8af6fc1
---- /dev/null
-+++ b/drivers/nvmem/nvmem-aspeed-otp.c
-@@ -0,0 +1,310 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) ASPEED Technology Inc.
-+ *
-+ * ASPEED AST2600 OTP Controller driver
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/platform_device.h>
-+#include <linux/unaligned.h>
-+
-+#define AST2600_OTP_PROTECT_KEY		0x00
-+#define  AST2600_OTP_UNLOCK_KEY		0x349fe38a
-+#define AST2600_OTP_CMD			0x04
-+#define  AST2600_OTP_CMD_READ		0x23b1e361
-+#define  AST2600_OTP_CMD_WRITE_MODE	0x23b1e362
-+#define AST2600_OTP_ADDR			0x10
-+#define AST2600_OTP_STATUS		0x14
-+#define  AST2600_OTP_STATUS_DONE		GENMASK(2, 1)
-+#define AST2600_OTP_COMPARE_1		0x20
-+#define AST2600_OTP_COMPARE_2		0x24
-+#define AST2600_OTP_EXTRA_READ_PROTECT	0x54
-+#define  AST2600_OTP_EXTRA_READ_RANGE	GENMASK(5, 0)
-+
-+/* OTP macro addresses selected through AST2600_OTP_ADDR, not MMIO offsets. */
-+#define AST2600_OTP_CONF0_ADDR		0x800
-+#define  AST2600_OTP_CONF0_SEC_SIZE	GENMASK(21, 16)
-+#define AST2600_OTP_MR			0x1000
-+#define AST2600_OTP_MRA			0x3000
-+#define AST2600_OTP_MRB			0x5000
-+
-+/* Normal reads take less than 1 us; allow a generous bounded wait. */
-+#define AST2600_OTP_TIMEOUT_US		100000
-+#define AST2600_OTP_DATA_WORDS		0x800
-+#define AST2600_OTP_SIZE			(AST2600_OTP_DATA_WORDS * sizeof(u32))
-+#define AST2600_OTP_SEC_SIZE_UNIT		(32 * sizeof(u32))
-+
-+struct aspeed_otp {
-+	struct device *dev;
-+	void __iomem *base;
-+	/* Serialize the complete unlock, read and relock sequence. */
-+	struct mutex lock;
-+	struct nvmem_keepout secure_keepout;
-+	bool failed __guarded_by(&lock);
-+};
-+
-+static int aspeed_otp_unlock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(AST2600_OTP_UNLOCK_KEY, priv->base + AST2600_OTP_PROTECT_KEY);
-+	if (readl(priv->base + AST2600_OTP_PROTECT_KEY) != 1)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static void aspeed_otp_lock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(0, priv->base + AST2600_OTP_PROTECT_KEY);
-+}
-+
-+static int aspeed_otp_wait_complete(struct aspeed_otp *priv,
-+				    bool command_issued)
-+	__must_hold(&priv->lock)
-+{
-+	u32 status;
-+	int ret;
-+
-+	/* ASPEED requires at least 1 us after issuing a command. */
-+	if (command_issued)
-+		udelay(1);
-+
-+	ret = readl_poll_timeout(priv->base + AST2600_OTP_STATUS, status,
-+				 (status & AST2600_OTP_STATUS_DONE) ==
-+				 AST2600_OTP_STATUS_DONE,
-+				 1, AST2600_OTP_TIMEOUT_US);
-+	if (ret) {
-+		/* Relocking SEC00 does not abort an outstanding command. */
-+		priv->failed = true;
-+		dev_err(priv->dev,
-+			"OTP completion timed out (status=%#x); further reads blocked\n",
-+			status);
-+	}
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_init_read_mode(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	static const u32 mode_addresses[] = {
-+		AST2600_OTP_MRA, AST2600_OTP_MRB, AST2600_OTP_MR,
-+	};
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	/* Earlier firmware may leave the macro in program mode; restore read mode. */
-+	for (i = 0; i < ARRAY_SIZE(mode_addresses); i++) {
-+		writel(mode_addresses[i], priv->base + AST2600_OTP_ADDR);
-+		writel(0, priv->base + AST2600_OTP_COMPARE_1);
-+		writel(AST2600_OTP_CMD_WRITE_MODE, priv->base + AST2600_OTP_CMD);
-+		ret = aspeed_otp_wait_complete(priv, true);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read_pair(struct aspeed_otp *priv,
-+				unsigned int aligned_word, u32 data[2])
-+	__must_hold(&priv->lock)
-+{
-+	int ret;
-+
-+	/* The hardware reads two words starting at an even word index. */
-+	if (aligned_word & 1)
-+		return -EINVAL;
-+	if (priv->failed)
-+		return -EIO;
-+
-+	writel(aligned_word, priv->base + AST2600_OTP_ADDR);
-+	writel(AST2600_OTP_CMD_READ, priv->base + AST2600_OTP_CMD);
-+
-+	ret = aspeed_otp_wait_complete(priv, true);
-+	if (ret)
-+		return ret;
-+
-+	data[0] = readl(priv->base + AST2600_OTP_COMPARE_1);
-+	data[1] = readl(priv->base + AST2600_OTP_COMPARE_2);
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_init(struct aspeed_otp *priv)
-+{
-+	u32 secure_units, extra_read;
-+	u32 data[2];
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_init_read_mode(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
-+	if (ret)
-+		goto out_lock;
-+
-+	/* Snapshot firmware's read restrictions before registering NVMEM. */
-+	extra_read = readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT);
-+	secure_units = max_t(u32, FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[0]),
-+			     FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_read));
-+	priv->secure_keepout.end = secure_units * AST2600_OTP_SEC_SIZE_UNIT;
-+
-+out_lock:
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_read_data(struct aspeed_otp *priv, unsigned int offset,
-+				void *val, size_t bytes)
-+	__must_hold(&priv->lock)
-+{
-+	unsigned int word_index;
-+	u8 *buf = val;
-+	u32 data[2];
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	if (offset % sizeof(u32) || bytes % sizeof(u32))
-+		return -EINVAL;
-+
-+	if (offset >= AST2600_OTP_SIZE || bytes > AST2600_OTP_SIZE - offset)
-+		return -EINVAL;
-+
-+	word_index = offset / sizeof(u32);
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	while (bytes) {
-+		ret = aspeed_otp_read_pair(priv, word_index & ~1U, data);
-+		if (ret)
-+			return ret;
-+
-+		for (i = word_index & 1; i < ARRAY_SIZE(data) && bytes; i++) {
-+			put_unaligned_le32(data[i], buf);
-+			buf += sizeof(u32);
-+			bytes -= sizeof(u32);
-+			word_index++;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read(void *context, unsigned int offset,
-+			   void *val, size_t bytes)
-+{
-+	struct aspeed_otp *priv = context;
-+	int ret;
-+
-+	if (!bytes)
-+		return 0;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (!ret)
-+		ret = aspeed_otp_read_data(priv, offset, val, bytes);
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_probe(struct platform_device *pdev)
-+{
-+	struct nvmem_config config = {
-+		.name = "aspeed-otp",
-+		.id = NVMEM_DEVID_AUTO,
-+		.owner = THIS_MODULE,
-+		.type = NVMEM_TYPE_OTP,
-+		.read_only = true,
-+		.root_only = true,
-+		.word_size = sizeof(u32),
-+		.stride = sizeof(u32),
-+		.size = AST2600_OTP_SIZE,
-+		.reg_read = aspeed_otp_read,
-+	};
-+	struct aspeed_otp *priv;
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = aspeed_otp_init(priv);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to initialize OTP read mode and secure prefix\n");
-+
-+	config.dev = dev;
-+	config.priv = priv;
-+	if (priv->secure_keepout.end) {
-+		config.keepout = &priv->secure_keepout;
-+		config.nkeepout = 1;
-+	}
-+
-+	return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &config));
-+}
-+
-+static const struct of_device_id aspeed_otp_of_match[] = {
-+	{ .compatible = "aspeed,ast2600-sbc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, aspeed_otp_of_match);
-+
-+static struct platform_driver aspeed_otp_driver = {
-+	.probe = aspeed_otp_probe,
-+	.driver = {
-+		.name = "aspeed-otp",
-+		.of_match_table = aspeed_otp_of_match,
-+	},
-+};
-+module_platform_driver(aspeed_otp_driver);
-+
-+MODULE_AUTHOR("Neal Liu <neal_liu@aspeedtech.com>");
-+MODULE_AUTHOR("Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>");
-+MODULE_DESCRIPTION("ASPEED AST2600 read-only OTP NVMEM driver");
-+MODULE_LICENSE("GPL");
---
-2.47.3
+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
+PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
+48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
+/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
+6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
+AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
+L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
+BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
+A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
+BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
+NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
+VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
+HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
+7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
+w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
+fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
+4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
+nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
+TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
+drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
+TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
+/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
+WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
+BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
+IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
+D2a+yW4CY/JdI5iGbA6s9MsVaTtoaayjJLDahLb9vUswGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
+ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjExMDIyNTQ4WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
+AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
+BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAPF9RAecM1zMht/NR5ddEVFFoB9tpGN8tZbQI
+1gYAZaz11fpa+VX2MmM2LUUFRP+tOC4Wcol32mpCOuGLigN9PNv+GJ88rGd1sk34iaJ1zgBoOivU
+eaDc8w1VMccQ+L4OUy3mxNTA/K3AGtIpFhguj3QXhfCcN9zBmbfC66Z58VD7zAr44iKt0YV9m2Bu
+XS0iVvwOIAwtQzniKYI9USQy798cgnfYmZg3QIl1Q+A46wxhI1HmMIPF/IjxmEzZwKUR5WBVEJGm
+Qab/Rc9jS0SeRcOb5EkqYjwW9D65ownVAWEoJI2PiKl9ou5ajpVrGc9gp2p+wyX6j3KK7/fcr5cw
+xQ==
+--00000000000001260a066252691f--
