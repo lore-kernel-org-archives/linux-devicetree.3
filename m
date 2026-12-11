@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797025030;
-	b=QdwQ+jtxA1kYkkOLevS/xv39GQ9vIUN5sMV77LY/np1femE/O3jXXoRhq/dDNEZ4c19I
-	 UZtobax2hCIDonUStAFKQHdc6TGWdtIazZbmfX2UESLdrox0KE/mJ0m3WaKr3xCS2hyhT
-	 QYR0FJ0BHgTo+o9P3ecDnkrXJaMlsT3+N2q+R9tXMligx+gSSFmVdGNV3WFDV8y8Hc5SH
-	 jBdEFcHtHD2tFPHbWTPWMBMs23Ckkse0/pW/KzCxtvIAUkJoMy+lMTDv1vz3DY4KZeT1W
-	 9p+8BH6r+rQJIoIGRqZXG6XAfDTV4iyGAAhfeuMmaNOJ4+BgAkgYIusm1OZs6U0Q3uQ==
+	t=1797026010;
+	b=Bnqu/E8Ehg3SvVTHBden6QI/1LTCOKXnaraWUOtu7AmZRTmOYl2B37YEGaOAQJPEj8PA
+	 tG/k18akAGH5lCTP66RwGjT5EPWdEqhCDhXuwVfeeuM6omDRKf1Yh3TbJ6enC+RzLepkx
+	 /tT/OCphQoew8gxeOivJIzGyZMOz2zyLF4Pn7yJy/RvDjlYJpWInyJUG776X5sEQLuLtq
+	 U9+o4XsfFhDjwUSpsvp9e/knHqeDoUCORodkehb5BuotWPUTCVtv6CH7rvT2XJNrWoR+v
+	 MCTG2TNtrDj4Lrg94IQe98JkovbMfreuInR3yW1x/ozxMEcTmLhNUhNX4VcNNsg1QFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025030;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TRh89a7zOdjcoDzUd/U0Vm6yalRMvdEB3H58ahNE4v4=;
-	b=iaRJSGAzpPwaTYTp+xw6uSUXzIC+/47vlOKRlKXEHZncf8REDBbHv2R0WspyLo2MheNu
-	 QihF2cbLUr6rdE1piGTAnA33KWodihOU7AzwT2aAgOsSCZ5agxIIKMStFv0wDKQblYDFI
-	 gKwOp6sO9eOa+wbPfrfuw/koIalPLugew9Qj4DAGnEYHfKVlWVQoXAjh0QT8qLEM9xkq8
-	 iMJdQz3HDqjpNFn4XR9owkpv+VbNUaVQoC7tVw/iq0d7FhO4+rri7qGakMLLpYZ0fmuXw
-	 o/ZoHG3p/s3WJVE+c4gy3o6skavGZwLLoFQGE7Y7edBPlFTpg3MOdWW2s4Zmug8fZfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026010;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
+	b=FCHfk7VpxA5UULU/KZaSCpnsA5K7U/7zykqmGSe8CAtNSQlKEHiimPuyghj2fTqqVTtP
+	 ygEw+EySMVfvmhyS+CcgMrZ7ltLjJ4Pe4MfTmTw7qOBXz902dbrMxNuGfJehuINcWoLjp
+	 9wmi6Ar0Qi1gZ6Bxe+vB4k1DhICn/XPmrMBO76Pr6c67i0m0MlNZcfn12mrlcOVh+8xD8
+	 Sa8YDuphu9oehLX5oLHuThTUbjhKfPbusW0LGvX9SuuPxUeRjmMxzQlNFiPlATx7MdP0U
+	 125iA3mia+dXC0U2ZFFFDy6WahVxTw5DVn7X4qFIsLc0JbB2+tyqeHcJtf8VqbFZHdg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjrmiJaB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lFPyX7U0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013009.outbound.protection.outlook.com [52.101.72.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8924606A6A8;
-	Fri, 11 Dec 2026 21:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A9A606A31A;
+	Fri, 11 Dec 2026 21:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjrmiJaB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797025030;
-	b=0D6ZGMN0yVuta+BINOC0jEZs8SvISYLg/5h4/cptzpAslo+2SO4WgSr/Mup6Lr1n6zH+
-	 UbX4InuFYbrpj/t8QbJ0OEwbr4dkroYbz3ACYnLEs01qdd/3XJmPeaAD/JaGZxUtGktVf
-	 8QDK1Km1HQSWfbLuHC/Mrymp3iDMbLzqMfrP1hAbMa9J8esXWBqThzLASEaKpJCC3La3l
-	 vDXfT5yMkpuKMkKaeCKL9CS5kFQfljnJOkoDClT0aLZxiVG8j4/m/3CvxoL8+NchCLybr
-	 ecr7aki41pAmDEtrDa9EH4jJKb+aOt7rAaV80dYOpFvRgtlvivkxqvyGKNHZwEXRUeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797025030;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TRh89a7zOdjcoDzUd/U0Vm6yalRMvdEB3H58ahNE4v4=;
-	b=SVZ6n47GTtvBDj0S7lFDU/48stUcrlXaP11IULJMS5DRR7vSbLvj/bX5VHsFmPCKuAAa
-	 FasDLrQ2O6sDoWAq/en40I906adfAG04nLVFczTPjt/V9Iy7tWxcnGJYtp0nX3XBGnT8l
-	 +unQl7SKQo3Fgflg9QrzvY5GQIB8z6fveQ9BRnJvQjmOtKRLQUAnrqOojhU41djFMa96l
-	 stewtvTI2UqfsBKdKevPUIR0YFWFdqXhdYAvZc9cbxzoTGT+YAku9ieXoeW4qgRf+VU3u
-	 qIXVOyzx2U47ZnCPkjZcKC7UkmhFObMavD8Co2lhbXg8mDxZ+QfiRQcl6eZ87qqo5cQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 398571F0156F;
-	Fri, 11 Dec 2026 21:37:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797025030;
-	bh=TRh89a7zOdjcoDzUd/U0Vm6yalRMvdEB3H58ahNE4v4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LjrmiJaBWYVt0NRX7rCaRNLs75xFIMs5AZh/TbcObsoud35Tca4rvI706+lDSWb9A
-	 pExnN38AVimUrzE+G6EH31DD67Bv9vjRRQZ+UhjDAmczi5U2q+dlC5Xr4MCX/eYDyC
-	 YScN4K/3dZgCMKRAGvA+Jq8C8ri/E9ffMkAVPK4F2Jn4lRfrZHmi45dEaREq4BYc0g
-	 z9bwzMDyAHnotpyQ76WnI85rGtovv0Jqy512Qc6gKF4zrKkM7ZsIKYknp2rJvteumY
-	 vEUtZ6Ju/Besc2F0akgciB2SEOp2Hf6HrxNzD6nrFAFAu0cKufsKx0/5hP57T9ph6M
-	 oYOQNmWvT5cnA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9850952ADF;
-	Fri, 11 Dec 2026 21:37:04 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 21:37:08 +0000
-Subject: [PATCH RFC net-next v3 8/8] net: dsa: mt7530: add the MT7620
- integrated switch
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lFPyX7U0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vzBA+DLUgGBKHzpIbLy/gB68XrwcPyQL3ea+0izr1xwRajwVr72nXaNwliJF4/QjQgViBeBmeB9wKiFRAuVoQbZQaY6V3J6Q4Ty3knblCtkE5UgJUwcKlsjpuEXWY3EO3y/w7YWaMHyDIq11N1QrgkSB956JS3K0LK/aYE3mTlgVEUCbwKFcWXQvxiYgByX9i/T64h/Q1OW35S/xUAf7mReoEjw1+4PCujd0PJYArxiJ4d2xC9tzlztvsr31Z17baKjPV6nY+N9jftlwIC4nHQrEGs750zZ6aRbX7d7ifPiuVRpz8T70o56drNjR66ozx6XqR3oxy/4XXrDm5VB1Nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
+ b=VCsenl52QBmPSzewvxR+dz/7P6NP/XGmhprh69qstDe6qWbAXfteVpKUH6bJzwmKc+HLWyHNuk22zQ+m4enzvp/VwP6FQQJWeV75WFA+JWNtRkStaG3NnBeYnpg+NaB9HoJnN74wu461sLP/vRZSxG2Bx7pue6fRTFTTQ4TqV7lP0XeHr07hK9JO3W2qlGLz4V2gg4OFFa+7AHKIsNehGj2Asmwc8ik2Gos9Yex8PYBFa4EjI5CFV1IKnUAodKeX1fETp91wADgwS08kqz2YZ8zDDzVjdIMIiyk6LPqW4kY6+AKI62XgBoXJVisICIQM9s5v/5XNhCJuIYWdnvfY0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
+ b=lFPyX7U0+bZOnSDnoi/zJMz0hcVyj4G7ciGleeHjFp7LiWSIGYgzCUOuVR+bisM9sZM50X0BQl+Ckp0ftcMIH7Ey74iRBgj5Sd38zsyUmhqESNuy/goNNadfnxhDof3d5AiM92s71RL6rJISBtqc3K0NS5jlYL/0ge7pPlrJVcoahHnJaE6/EZw/lsIQTYKYhJElZVAM6AFFzSCiirts+kCDOCWpKk8o8Q14D1CqRjOiOz0zoiVZ7g7Ep/M7WtuPY1xdxtAki6/8Y0kpO8yu6x1TKM3p1RnDz3MnEANUnefvHaek0Pd0VkeNnxvoYOB5zRNlbqhQJzVHjwvJr3D6QA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS8PR04MB9096.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 21:53:26 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 21:53:26 +0000
+Date: Fri, 11 Dec 2026 15:53:16 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
+ multi-beat burst
+Message-ID: <axxwzJPaGfaXOhBM@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-6-andrea.porta@suse.com>
+ <axCioYSJjW4EAXd8@SMW015318>
+ <axqVdCya06yQCp6s@apocalypse>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axqVdCya06yQCp6s@apocalypse>
+X-ClientProxiedBy: CPH2EPF00000136.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::617) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,1062 +111,177 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-mt7620-dsa-rfc-draft-20261208-v3-8-f01d00695875@gmail.com>
-References: <20261211-mt7620-dsa-rfc-draft-20261208-v3-0-f01d00695875@gmail.com>
-In-Reply-To: <20261211-mt7620-dsa-rfc-draft-20261208-v3-0-f01d00695875@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
- SkyLake Huang <SkyLake.Huang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, 
- "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797025021; l=33704;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=sz853oo7mfJg/o1xkeTw+7pgAe0OWDUKPNl6sUD3ueo=;
- b=ZRU8UrNTp39qxa/OUuXgNG2aZ+kq3ZRuT+73cWckTTjRoMo22hLXpod/fM8dhX2L+E1HMab+6
- E/me3nvqMh1Dd/rMfB4Vm8bMv6gqLgyaTfVBGDZCkYWsLf/BfCT5c8M
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB9096:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b65935b5-4748-42b9-80cc-e6524ec7c2b5
+request-id: 75e784be-779d-4580-d104-08df57d12f1d
+X-MS-Office365-Filtering-Correlation-Id: 75e784be-779d-4580-d104-08df57d12f1d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|261026140227099003|22082099003|18002099003|261028144727099003|261026121527099003|261026135527099003|261102123227099003|261021121427099003|261021133027099003|261022113327099003|261021123027099003|261022105027099003|261009223027099003|10067099003|261022115727099003|261021135927099003|261022075727099003|261021130227099003|261026130827099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	ktLAeaZ9nGlbx1tnjMDWGV8f1Ox+ufHrFrbFy1tUxK1zvNV3y2qMuD2HsAUczZiga7IGdfxrCdoySoSIXbJZbLd3lklkQaw6urtSHRn6I9TcxTP+9isFnXKqsGNmTDCSwTVRN3UEgVYjVKftlLgcsdULb2lvBd+AVl/gZA5KFHoi2MNsoWnxxtBLz1MW97SWBfLK27jy8uIanOc8NhQ9QeyQgWzsowvpa+LY2Is42/kST/KLkEL08qoytEa1oUqxCZlHx1GvlNXEwpT1MpHrIUIdKXTBDjGRWRv9mCTm3PpnJIclFNAvjAlUjS6sATMFE2C5ok6YC0YpDXB/URmanxD7xOTC4DkMexLIRw+7zs+8wV18qPRwr17Zdn1LnMo4QX+7fwCf5q+BeN68EtUTLQrzp0R+IxIDWJVDxAPD9p4AAs8s6dOZPrbjRc/sjZATa/RclkRZiPjGKgHrRDmyGNIKvnD9sn92jzuyHM+9Ilv3quiduMnFmL+t1IsEHJrHIZpou7UgzOY2koej3wJ1DmnWYtfItTVtKiI9KBN9j7zDfbxt/p0I4M3Z5CZp2ZNe0xdKkARyAbDw4QBBgdEmfBK4bLXO8t98h6fXWolh2hFQYeJ+/edGIfQzOugH6+uM
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(261026140227099003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026135527099003)(261102123227099003)(261021121427099003)(261021133027099003)(261022113327099003)(261021123027099003)(261022105027099003)(261009223027099003)(10067099003)(261022115727099003)(261021135927099003)(261022075727099003)(261021130227099003)(261026130827099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?moO1c6eMIwCNUkYwz/FG41lvhd24dQ094IwzcvxN0XW3TiSE+3+UqU6vCqU5?=
+ =?us-ascii?Q?7Kx3kk0Xc6+e80bKtH4AjfWfC6CSucmLPUnnFF1GhwRlFcic97hCnl1GnI5x?=
+ =?us-ascii?Q?A1Z3syZledfKfwUPMy9xZvPimySNmWpb4lAKoqwyU0ewKohmGQUj6aavV/pL?=
+ =?us-ascii?Q?WvGK6a/eeOGY4nCxAyDtEPUFkew3vvATVc8JgZ8It88hmdmkd+ZpsXVmXz60?=
+ =?us-ascii?Q?XA+nN2qMu+HnmoXbKa+B8ODQ9T1oUOG5ZyggkY3zaqArkvqcO/+OHmFNs8pF?=
+ =?us-ascii?Q?HGNwfVemmK+kTlH6N6g9FOQDxh5ATMcMC7uxIqTiUbsgb5t0pD9wb13TYeSQ?=
+ =?us-ascii?Q?N+93PLeCYG2fma+5DAZCEIOSj+ymyAGY1/d4anZ3bQ5tba2/HiF0NjLBwgqq?=
+ =?us-ascii?Q?J88wI+TEwy7X2abuhnWBRjzimy5JLe5KW7yd2SyiHoWI9YmQcH5iF9ioS+KB?=
+ =?us-ascii?Q?er+cqCE0+BZt+F5frl4hn0euXTQT3Cu3Ub7ZDg08AHR/Ue3stsV2UCfOoqwY?=
+ =?us-ascii?Q?XgiRqSwjvwGMgQOG5mmu4YMEm8FzdCV+cS+RajfZL1bWFdJPp7kWfh832LzY?=
+ =?us-ascii?Q?Kp9ZNfl3K+2iqwwOhFdDJe7z9VYOYh0maagb8JD0KXAHNsBOmgKaUd8Qv2pg?=
+ =?us-ascii?Q?8VL2831occhFRQf4yc2wTm5uKhlz7p7Ub/XMcGnpXUKNHQbyny18jl+sojds?=
+ =?us-ascii?Q?EPGgpP01sVkCuBunY0mF43HLKSW1vCLaVvkH/mIqldT5JwW6WBFHeSSzpyTA?=
+ =?us-ascii?Q?rGoI+XAFPn73r5KGE4TaxYtgeG5vsF1dSTpif6pCusYsLpE1sU+NnaRq4Kfh?=
+ =?us-ascii?Q?7NrA8RUxeFh/jcSQOz1vv4t1DLwC2hDEydOepMmxHZK5LbOK3dQx4O8PiIWq?=
+ =?us-ascii?Q?8o3EDXhFQ+cR85UaJo4i9U6rYdos62Q/0gX2naw38CSwrYD9GQs13R5qUQGr?=
+ =?us-ascii?Q?dWByBMlZ318tVeYZDeTMRumvJjhk/lP1Gx/AhmWNqMclrcCyIVfTTZzzdaZC?=
+ =?us-ascii?Q?FE3AFO5UHVNdvHactmiAl5qJYEtECqc6NgmJ/26ELa5jYrYG9gTbS2E2+R7q?=
+ =?us-ascii?Q?LMphFKBWKhzkC4mtrd/1rgkjY1JkOWy47T4ONH2UumAU3IDkc61Ta4RrseM6?=
+ =?us-ascii?Q?a9/oH9qiiHTMEapsdA1tECs/TwZ56PHPkGFRdY9Upr4eVcilKx5xLDbTG8Tl?=
+ =?us-ascii?Q?wu7kmosbwKWQbSzweDAkzUUQQpTKYCVFUfO8cojlOG9/Y40cIN1rWGbJ8Sb6?=
+ =?us-ascii?Q?UG2vwlwDsGsj4mUTb+Gq7UsWuJ95rAlXwt5loE3b67xs1czkVopleASF3pBR?=
+ =?us-ascii?Q?jhFDv5E3wBvmasKZNzsxhFDoZ806zamX6UtCEXL1+JTbj2wBN5iHq1Po8hAW?=
+ =?us-ascii?Q?qRoZTV92Jgr7jkyz9gsYLqunlJ4Z9WVntF8ggmJ9RkPkSCpVgseuAsMGUlWy?=
+ =?us-ascii?Q?oDPcygCuApzcexYmO4Fitky786Ix8UURrhQtlNqADdQPnW7sRbJSOTCyJ1Ne?=
+ =?us-ascii?Q?joUshKAfboMC5cMPx9mqFBmHw06a51z9a+87dtCrZdQZOpPrJnYGG4k0pWHR?=
+ =?us-ascii?Q?JV2y+pDJpVXitnXM4YKH8Y+evxky2fkA6tHKUtbLduEv9mQcCAgCEq4u3dXD?=
+ =?us-ascii?Q?yZX4xELEI0xw0hBJqdXAEn9MrLt5U2NsU+sH/0NC5oDyEywOm3XZzmS4UpXs?=
+ =?us-ascii?Q?eS8GTg6JPDJ3vfpE3gGaZe5n7508sFzZXmZOAzvedk04+SyF+iFRUl9dBSse?=
+ =?us-ascii?Q?oms01wsQbRQPNHa/IMKusVeJcKzNebbil3pBZozck12oC3lD66Zb?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75e784be-779d-4580-d104-08df57d12f1d
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:53:26.2758
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4Yp83K/bnkHuIPDabnbOG1Zk5E5G3nncEog79Er0OtQufBGv1FCS5EPl/ZK64PKbYy9j94eASsiMQmrpSllpHXpZS4nG84hAECpSbnroibSfAIuciLf2DuY5UPu0pWjG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9096
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On Thu, Dec 10, 2026 at 01:05:08PM +0100, Andrea della Porta wrote:
+> Hi Frank,
+>
+> On 16:58 Wed 02 Dec     , Frank Li wrote:
+> > On Fri, Nov 27, 2026 at 01:21:55PM +0100, Andrea della Porta wrote:
+> > > From: Dom Cobley <popcornmix@gmail.com>
+> > >
+> > > Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
+> > > This improves DMA performance and is required for HDMI audio.
+> > >
+> > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
+> > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > > ---
+> > >  drivers/dma/bcm2835-dma.c | 12 ++++++++----
+> > >  1 file changed, 8 insertions(+), 4 deletions(-)
+> > >
+> > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > > index 7bd1fbb2c36d..d65a93be5fa1 100644
+> > > --- a/drivers/dma/bcm2835-dma.c
+> > > +++ b/drivers/dma/bcm2835-dma.c
+> > > @@ -165,6 +165,8 @@ struct bcm2835_desc {
+> > >  			BCM2835_DMA_S_WIDTH : 0)
+> > >  #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
+> > >  		      BCM2835_DMA_D_WIDTH : 0)
+> > > +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
+> > > +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
+> >
+> > look like burst length is 2bit, why only use at bit30 to controller it?
+>
+> Actually, the burst length is 4 bits. I agree this is a little ackish (just
+> like all the other flags added to the DREQ cell of the DMA node, as already
+> pointed out by Stefan), and we should change thisi to allow for all the possible
+> burst values.
+> Moreover, this is the right moment to do the changes, before freezing the DT
+> bindings which are ABI: those flags are documented there. Regarding this, it
+> would be great to have a feedback from a maintainer to this:
+> https://lore.kernel.org/all/axa_JW8F6yQPeZHX@apocalypse/ - should we move the
+> flags out of DREQ cell adding a new dma cell? And in case we want to add the
+> new cell, should we maintain the downstream encoding as a (undocumented) fallback?
 
-MT7620 contains a memory mapped member of the MT7530 family with five
-10/100 PHYs. It reuses the existing bridge, FDB, STP, flooding and
-mirroring operations and differs in the following points:
+New cell look better.
 
-- indirect PHY access and receive length registers at other offsets,
-- no in-band CPU tag: the mtk-oob tag protocol is used and the CPU
-  port carries plain 802.1Q tags,
-- a 16-entry VLAN table addressed through a VID mapping, with entry
-  zero reserved for VLAN-unaware bridging,
-- packed 16/32-bit MIB counters that are extended in software; the
-  gigabit CPU port is sampled every 20 ms and the user ports every
-  tenth tick,
-- a link interrupt handled by the switch and delivered to the PHYs as
-  a MAC interrupt; it is requested after the MDIO bus is registered
-  and masked before unwinding,
-- a shortest receive length mode of 1518 bytes whose VLAN allowance
-  does not cover S-tags, so room for two VLAN headers is reserved when
-  the mode is selected, without going beyond the 2 KB frame limit,
-- fixed MAC configuration that follows the embedded PHY status,
-- no EEE, no traffic control offload, no external port 5.
+>
+> We should also ponder about the cons, and I'm not only referring to
+> compatibility with downstream, which is a desirable 'feature' from the
+> user perspective. Please see below.
+>
+> >
+> > why not use dma_slave_config to set burst length?
+>
+> We can easily implement the maxburst field passed via dma_slave_config, maybe
+> falling back to the proposed ackish beahaviour (if we decide compatibility
+> is important) in case maxburst is not set by the consumer.
 
-The hooks that only MT7620 needs are added here: VID mapping, per-port
-link interrupt control, interrupt teardown, software counter storage,
-the VLAN receive allowance and a named reset. Errors from VLAN table
-commands are reported for tables with a VID mapping only; the existing
-switches behave as before.
+I perfer use standard dma_slave_config()
 
-Drive EPHY_RST as a level reset. On a WE826-T2 (MT7620A rev 2 ECO 6),
-uncached reads of RSTCTRL showed bit 24 still set 11 ms after assertion
-and clear after explicit deassertion. Back-to-back assertion and
-deassertion sufficed to bring up all five PHYs on that board.
+Frank
 
-The register differences were checked against the MT7620 Programming
-Guide, section 2.20.
-
-Link: https://github.com/openwrt/openwrt/pull/24493
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/dsa/Kconfig       |   3 +-
- drivers/net/dsa/mt7530-mmio.c |   5 +-
- drivers/net/dsa/mt7530.c      | 561 ++++++++++++++++++++++++++++++++++++++++--
- drivers/net/dsa/mt7530.h      |  39 +++
- 4 files changed, 592 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index d62f0cccf13d..a6d6ba28bb06 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -30,8 +30,9 @@ source "drivers/net/dsa/lantiq/Kconfig"
- 
- config NET_DSA_MT7530
- 	tristate "MediaTek MT7530 and MT7531 Ethernet switch support"
--	select NET_DSA_TAG_MTK
- 	select REGMAP_IRQ
-+	imply NET_DSA_TAG_MTK
-+	imply NET_DSA_TAG_MTK_OOB
- 	imply NET_DSA_MT7530_MDIO
- 	imply NET_DSA_MT7530_MMIO
- 	help
-diff --git a/drivers/net/dsa/mt7530-mmio.c b/drivers/net/dsa/mt7530-mmio.c
-index 5d467be2a32c..52bcc8094b9b 100644
---- a/drivers/net/dsa/mt7530-mmio.c
-+++ b/drivers/net/dsa/mt7530-mmio.c
-@@ -13,6 +13,8 @@ static const struct of_device_id mt7988_of_match[] = {
- 	{ .compatible = "airoha,an7583-switch", .data = &mt753x_table[ID_AN7583], },
- 	{ .compatible = "airoha,en7581-switch", .data = &mt753x_table[ID_EN7581], },
- 	{ .compatible = "econet,en7528-switch", .data = &mt753x_table[ID_EN7528], },
-+	{ .compatible = "mediatek,mt7620-switch",
-+	  .data = &mt753x_table[ID_MT7620] },
- 	{ .compatible = "mediatek,mt7988-switch", .data = &mt753x_table[ID_MT7988], },
- 	{ /* sentinel */ }
- };
-@@ -44,7 +46,8 @@ mt7988_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	priv->rstc = devm_reset_control_get(&pdev->dev, NULL);
-+	priv->rstc = devm_reset_control_get_exclusive(&pdev->dev,
-+						      priv->info->reset_name);
- 	if (IS_ERR(priv->rstc)) {
- 		dev_err(&pdev->dev, "Couldn't get our reset line\n");
- 		return PTR_ERR(priv->rstc);
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 4fab10e89f0f..c0aa0aacdc82 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -45,6 +45,7 @@ struct mt7530_stats_ops {
- 			       const struct ethtool_rmon_hist_range **ranges);
- 	void (*update)(struct mt7530_priv *priv);
- 	unsigned int poll_interval_ms;
-+	bool always_poll;
- };
- 
- static struct mt753x_pcs *pcs_to_mt753x_pcs(struct phylink_pcs *pcs)
-@@ -52,6 +53,142 @@ static struct mt753x_pcs *pcs_to_mt753x_pcs(struct phylink_pcs *pcs)
- 	return container_of(pcs, struct mt753x_pcs, pcs);
- }
- 
-+/* MT7620 differences within the MT7530 switch family. */
-+#define MT7620_PHY_IAC		0x7004
-+#define MT7620_IMR		0x7008
-+#define MT7620_ISR		0x700c
-+#define MT7620_PPSC		0x7000
-+#define MT7620_VTIM(x)		(0x100 + ((x) / 2) * 4)
-+#define MT7620_NUM_VLANS		16
-+#define MT7620_MAX_MTU		(2048 - ETH_HLEN - ETH_FCS_LEN)
-+
-+struct mt7620_mib_desc {
-+	u16 offset;
-+	u8 shift;
-+	u32 mask;
-+	const char *name;
-+};
-+
-+static const struct mt7620_mib_desc mt7620_mib[] = {
-+	{ 0x10, 0, U16_MAX, "tx_good_packets" },
-+	{ 0x10, 16, U16_MAX, "tx_bad_packets" },
-+	{ 0x14, 0, U32_MAX, "tx_bad_bytes" },
-+	{ 0x18, 0, U32_MAX, "tx_bytes" },
-+	{ 0x1c, 0, U16_MAX, "tx_dropped" },
-+	{ 0x20, 0, U16_MAX, "rx_good_packets" },
-+	{ 0x20, 16, U16_MAX, "rx_bad_packets" },
-+	{ 0x24, 0, U32_MAX, "rx_bad_bytes" },
-+	{ 0x28, 0, U32_MAX, "rx_bytes" },
-+	{ 0x2c, 16, U16_MAX, "rx_ctrl_dropped" },
-+	{ 0x2c, 0, U16_MAX, "rx_ingress_dropped" },
-+	{ 0x30, 16, U16_MAX, "rx_arl_dropped" },
-+	{ 0x30, 0, U16_MAX, "rx_filtered" },
-+};
-+
-+/* Packet counters wrap in about 44 ms on the gigabit CPU port and
-+ * 440 ms on 100BASE-T ports. Keep the CPU poll at 20 ms and sample
-+ * the remaining ports every tenth tick, as in the OpenWrt driver.
-+ */
-+#define MT7620_MIB_PORT_INTERVALS 10
-+
-+static void mt7620_mib_update(struct mt7530_priv *priv)
-+{
-+	u32 raw[MT7530_NUM_PORTS][ARRAY_SIZE(mt7620_mib)];
-+	unsigned long ports = BIT(6);
-+	int port, i;
-+
-+	if (++priv->mib_port_intervals == MT7620_MIB_PORT_INTERVALS) {
-+		ports = GENMASK(MT7530_NUM_PORTS - 1, 0);
-+		priv->mib_port_intervals = 0;
-+	}
-+
-+	for_each_set_bit(port, &ports, MT7530_NUM_PORTS) {
-+		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++) {
-+			const struct mt7620_mib_desc *m = &mt7620_mib[i];
-+			u32 val;
-+
-+			regmap_read(priv->regmap, 0x4000 + port * 0x100 +
-+				    m->offset, &val);
-+			raw[port][i] = (val >> m->shift) & m->mask;
-+		}
-+	}
-+
-+	spin_lock_bh(&priv->stats_lock);
-+	for_each_set_bit(port, &ports, MT7530_NUM_PORTS) {
-+		for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++) {
-+			struct mt7530_mib_counter *counter;
-+
-+			counter = &priv->ports[port].mib[i];
-+
-+			counter->value += (raw[port][i] - counter->last) &
-+					  mt7620_mib[i].mask;
-+			counter->last = raw[port][i];
-+		}
-+	}
-+	spin_unlock_bh(&priv->stats_lock);
-+}
-+
-+static void mt7620_get_stats64(struct dsa_switch *ds, int port,
-+			       struct rtnl_link_stats64 *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+	struct mt7530_mib_counter *m = priv->ports[port].mib;
-+
-+	spin_lock_bh(&priv->stats_lock);
-+	stats->tx_packets = m[0].value;
-+	stats->tx_errors = m[1].value;
-+	stats->tx_bytes = m[3].value - m[0].value * ETH_FCS_LEN;
-+	stats->tx_dropped = m[4].value;
-+	stats->rx_packets = m[5].value;
-+	stats->rx_errors = m[6].value;
-+	stats->rx_bytes = m[8].value - m[5].value * ETH_FCS_LEN;
-+	stats->rx_dropped = m[9].value + m[10].value +
-+			    m[11].value + m[12].value;
-+	spin_unlock_bh(&priv->stats_lock);
-+}
-+
-+static irqreturn_t mt7620_link_irq(int irq, void *data)
-+{
-+	struct mt7530_priv *priv = data;
-+	struct phy_device *phydev;
-+	u32 status, mask;
-+	int port;
-+
-+	regmap_read(priv->regmap, MT7620_ISR, &status);
-+	regmap_read(priv->regmap, MT7620_IMR, &mask);
-+	status &= GENMASK(4, 0) & ~mask;
-+	if (!status)
-+		return IRQ_NONE;
-+	regmap_write(priv->regmap, MT7620_ISR, status);
-+
-+	for (port = 0; port < MT7530_NUM_PHYS; port++) {
-+		phydev = mdiobus_get_phy(priv->internal_mdio, port);
-+		if ((status & BIT(port)) && phydev)
-+			phy_mac_interrupt(phydev);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void mt7620_mask_irq(void *data)
-+{
-+	struct mt7530_priv *priv = data;
-+
-+	regmap_write(priv->regmap, MT7620_IMR, ~0);
-+	synchronize_irq(priv->irq);
-+}
-+
-+static void mt7620_mac_port_get_caps(struct dsa_switch *ds, int port,
-+				     struct phylink_config *config)
-+{
-+	if (port == 6 || port < MT7530_NUM_PHYS) {
-+		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-+			  config->supported_interfaces);
-+		config->mac_capabilities |= port == 6 ? MAC_1000FD :
-+			MAC_10 | MAC_100;
-+	}
-+}
-+
- /* String, offset, and register size in bytes if different from 4 bytes */
- static const struct mt7530_mib_desc mt7530_mib[] = {
- 	MIB_DESC(1, MT7530_PORT_MIB_TX_DROP, "TxDrop"),
-@@ -688,6 +825,9 @@ mt753x_phy_read_c45(struct mii_bus *bus, int port, int devad, int regnum)
- {
- 	struct mt7530_priv *priv = bus->priv;
- 
-+	if (!priv->info->phy_read_c45)
-+		return -EOPNOTSUPP;
-+
- 	return priv->info->phy_read_c45(priv, port, devad, regnum);
- }
- 
-@@ -705,9 +845,40 @@ mt753x_phy_write_c45(struct mii_bus *bus, int port, int devad, int regnum,
- {
- 	struct mt7530_priv *priv = bus->priv;
- 
-+	if (!priv->info->phy_write_c45)
-+		return -EOPNOTSUPP;
-+
- 	return priv->info->phy_write_c45(priv, port, devad, regnum, val);
- }
- 
-+static void mt7620_get_strings(struct dsa_switch *ds, int port, u32 stringset,
-+			       u8 *data)
-+{
-+	int i;
-+
-+	if (stringset != ETH_SS_STATS)
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(mt7620_mib); i++)
-+		ethtool_puts(&data, mt7620_mib[i].name);
-+}
-+
-+static int mt7620_get_sset_count(struct dsa_switch *ds, int port, int sset)
-+{
-+	return sset == ETH_SS_STATS ? ARRAY_SIZE(mt7620_mib) : 0;
-+}
-+
-+static void mt7620_get_ethtool_stats(struct dsa_switch *ds, int port, u64 *data)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+	int i;
-+
-+	spin_lock_bh(&priv->stats_lock);
-+	for (i = 0; i < priv->info->num_mib_counters; i++)
-+		data[i] = priv->ports[port].mib[i].value;
-+	spin_unlock_bh(&priv->stats_lock);
-+}
-+
- static void
- mt7530_get_strings(struct dsa_switch *ds, int port, u32 stringset,
- 		   uint8_t *data)
-@@ -975,6 +1146,16 @@ static void mt7530_get_eth_ctrl_stats(struct dsa_switch *ds, int port,
- 			       &ctrl_stats->MACControlFramesReceived);
- }
- 
-+static const struct mt7530_stats_ops mt7620_stats_ops = {
-+	.get_strings = mt7620_get_strings,
-+	.get_ethtool_stats = mt7620_get_ethtool_stats,
-+	.get_sset_count = mt7620_get_sset_count,
-+	.get_stats64 = mt7620_get_stats64,
-+	.update = mt7620_mib_update,
-+	.poll_interval_ms = 20,
-+	.always_poll = true,
-+};
-+
- static const struct mt7530_stats_ops mt7530_stats_ops = {
- 	.get_strings = mt7530_get_strings,
- 	.get_ethtool_stats = mt7530_get_ethtool_stats,
-@@ -1405,6 +1586,22 @@ mt753x_cpu_port_enable(struct dsa_switch *ds, int port)
- 			   PCR_PORT_VLAN_MASK, MT7530_PORT_FALLBACK_MODE);
- }
- 
-+static void mt7620_port_irq_enable(struct mt7530_priv *priv, int port)
-+{
-+	/* The PHY has been attached before the user port is opened. */
-+	regmap_write(priv->regmap, MT7620_ISR, BIT(port));
-+	regmap_clear_bits(priv->regmap, MT7620_IMR, BIT(port));
-+}
-+
-+static void mt7620_port_irq_disable(struct mt7530_priv *priv, int port)
-+{
-+	if (port >= MT7530_NUM_PHYS)
-+		return;
-+
-+	regmap_set_bits(priv->regmap, MT7620_IMR, BIT(port));
-+	synchronize_irq(priv->irq);
-+}
-+
- static int
- mt7530_port_enable(struct dsa_switch *ds, int port,
- 		   struct phy_device *phy)
-@@ -1429,6 +1626,9 @@ mt7530_port_enable(struct dsa_switch *ds, int port,
- 
- 	mutex_unlock(&priv->reg_mutex);
- 
-+	if (priv->info->port_irq_enable && dsa_port_is_user(dp))
-+		priv->info->port_irq_enable(priv, port);
-+
- 	if (priv->id != ID_MT7530 && priv->id != ID_MT7621)
- 		return 0;
- 
-@@ -1445,6 +1645,9 @@ mt7530_port_disable(struct dsa_switch *ds, int port)
- {
- 	struct mt7530_priv *priv = ds->priv;
- 
-+	if (priv->info->port_irq_disable)
-+		priv->info->port_irq_disable(priv, port);
-+
- 	mutex_lock(&priv->reg_mutex);
- 
- 	/* Clear up all port matrix which could be restored in the next
-@@ -1484,8 +1687,10 @@ mt7530_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
- 	regmap_read(priv->regmap, reg, &val);
- 	val &= ~MAX_RX_PKT_LEN_MASK;
- 
--	/* Include the Ethernet header, any in-band CPU tag, and FCS. */
--	length = new_mtu + ETH_HLEN + priv->info->tag_len + ETH_FCS_LEN;
-+	/* Reserve VLAN headers without exceeding the hardware frame limit. */
-+	length = min_t(unsigned int, new_mtu + priv->info->rx_vlan_len,
-+		       priv->info->max_mtu);
-+	length += ETH_HLEN + priv->info->tag_len + ETH_FCS_LEN;
- 	if (length <= priv->info->max_rx_pkt_len0) {
- 		val |= MAX_RX_PKT_LEN_1522;
- 	} else if (length <= 1536) {
-@@ -1664,12 +1869,56 @@ mt7530_port_bridge_join(struct dsa_switch *ds, int port,
- 	return 0;
- }
- 
-+static int mt7620_vlan_index(struct mt7530_priv *priv, u16 vid)
-+{
-+	int slot;
-+
-+	for (slot = 0; slot < priv->info->num_vlan_entries; slot++)
-+		if ((priv->vlan_used & BIT(slot)) &&
-+		    priv->vlan_ids[slot] == vid)
-+			return slot;
-+
-+	return -ENOENT;
-+}
-+
-+static int mt7620_vlan_prepare(struct mt7530_priv *priv, u16 vid,
-+			       bool *allocated)
-+{
-+	int slot;
-+
-+	slot = mt7620_vlan_index(priv, vid);
-+	if (slot >= 0)
-+		return slot;
-+
-+	for (slot = 1; slot < priv->info->num_vlan_entries; slot++)
-+		if (!(priv->vlan_used & BIT(slot)))
-+			break;
-+	if (slot == priv->info->num_vlan_entries)
-+		return -ENOSPC;
-+
-+	priv->vlan_ids[slot] = vid;
-+	priv->vlan_used |= BIT(slot);
-+	*allocated = true;
-+	regmap_update_bits(priv->regmap, MT7620_VTIM(slot),
-+			   0xfff << ((slot % 2) * 12),
-+			   vid << ((slot % 2) * 12));
-+
-+	return slot;
-+}
-+
- static int
- mt7530_vlan_cmd(struct mt7530_priv *priv, enum mt7530_vlan_cmd cmd, u16 vid)
- {
- 	u32 val;
- 	int ret;
- 
-+	if (priv->info->vlan_index) {
-+		ret = priv->info->vlan_index(priv, vid);
-+		if (ret < 0)
-+			return ret;
-+		vid = ret;
-+	}
-+
- 	val = VTCR_BUSY | VTCR_FUNC(cmd) | VTCR_VID(vid);
- 	ret = regmap_write(priv->regmap, MT7530_VTCR, val);
- 	if (ret)
-@@ -2025,15 +2274,18 @@ mt7530_hw_vlan_del(struct mt7530_priv *priv,
- 	}
- }
- 
--static void
-+static int
- mt7530_hw_vlan_update(struct mt7530_priv *priv, u16 vid,
- 		      struct mt7530_hw_vlan_entry *entry,
- 		      mt7530_vlan_op vlan_op)
- {
- 	u32 val;
-+	int ret;
- 
- 	/* Fetch entry */
--	mt7530_vlan_cmd(priv, MT7530_VTCR_RD_VID, vid);
-+	ret = mt7530_vlan_cmd(priv, MT7530_VTCR_RD_VID, vid);
-+	if (ret && priv->info->vlan_index)
-+		return ret;
- 
- 	regmap_read(priv->regmap, MT7530_VAWD1, &val);
- 
-@@ -2043,7 +2295,10 @@ mt7530_hw_vlan_update(struct mt7530_priv *priv, u16 vid,
- 	vlan_op(priv, entry);
- 
- 	/* Flush result to hardware */
--	mt7530_vlan_cmd(priv, MT7530_VTCR_WR_VID, vid);
-+	ret = mt7530_vlan_cmd(priv, MT7530_VTCR_WR_VID, vid);
-+
-+	/* Only switches with a VID mapping report table command errors. */
-+	return priv->info->vlan_index ? ret : 0;
- }
- 
- static int
-@@ -2055,9 +2310,22 @@ mt7530_port_vlan_add(struct dsa_switch *ds, int port,
- 	bool pvid = vlan->flags & BRIDGE_VLAN_INFO_PVID;
- 	struct mt7530_hw_vlan_entry new_entry;
- 	struct mt7530_priv *priv = ds->priv;
-+	int ret = 0, slot = -1;
-+	bool allocated = false;
- 
- 	mutex_lock(&priv->reg_mutex);
- 
-+	if (priv->info->vlan_prepare && vlan->vid) {
-+		slot = priv->info->vlan_prepare(priv, vlan->vid, &allocated);
-+		if (slot < 0) {
-+			if (slot == -ENOSPC)
-+				NL_SET_ERR_MSG_MOD(extack,
-+						   "VLAN table is full");
-+			ret = slot;
-+			goto out;
-+		}
-+	}
-+
- 	/* VID 0 is managed exclusively by mt7530_setup_vlan0() for
- 	 * VLAN-unaware bridge operation. Don't let the bridge overwrite
- 	 * its EG_CON flag with VTAG_EN and corrupt PORT_MEM.
-@@ -2066,7 +2334,10 @@ mt7530_port_vlan_add(struct dsa_switch *ds, int port,
- 		goto skip_vlan_table;
- 
- 	mt7530_hw_vlan_entry_init(&new_entry, port, untagged);
--	mt7530_hw_vlan_update(priv, vlan->vid, &new_entry, mt7530_hw_vlan_add);
-+	ret = mt7530_hw_vlan_update(priv, vlan->vid, &new_entry,
-+				    mt7530_hw_vlan_add);
-+	if (ret)
-+		goto out;
- 
- skip_vlan_table:
- 
-@@ -2096,9 +2367,12 @@ mt7530_port_vlan_add(struct dsa_switch *ds, int port,
- 				   G0_PORT_VID_MASK, G0_PORT_VID_DEF);
- 	}
- 
-+out:
-+	if (ret && allocated)
-+		priv->vlan_used &= ~BIT(slot);
- 	mutex_unlock(&priv->reg_mutex);
- 
--	return 0;
-+	return ret;
- }
- 
- static int
-@@ -2107,16 +2381,25 @@ mt7530_port_vlan_del(struct dsa_switch *ds, int port,
- {
- 	struct mt7530_hw_vlan_entry target_entry;
- 	struct mt7530_priv *priv = ds->priv;
-+	int ret = 0, slot = -1;
- 
- 	mutex_lock(&priv->reg_mutex);
- 
-+	if (priv->info->vlan_index && vlan->vid) {
-+		slot = priv->info->vlan_index(priv, vlan->vid);
-+		if (slot < 0)
-+			goto out;
-+	}
-+
- 	/* VID 0 is managed exclusively by mt7530_setup_vlan0(). */
- 	if (vlan->vid == 0)
- 		goto skip_vlan_table;
- 
- 	mt7530_hw_vlan_entry_init(&target_entry, port, 0);
--	mt7530_hw_vlan_update(priv, vlan->vid, &target_entry,
--			      mt7530_hw_vlan_del);
-+	ret = mt7530_hw_vlan_update(priv, vlan->vid, &target_entry,
-+				    mt7530_hw_vlan_del);
-+	if (ret)
-+		goto out;
- 
- skip_vlan_table:
- 	/* PVID is being restored to the default whenever the PVID port
-@@ -2135,10 +2418,18 @@ mt7530_port_vlan_del(struct dsa_switch *ds, int port,
- 				   G0_PORT_VID_MASK, G0_PORT_VID_DEF);
- 	}
- 
-+	if (slot > 0 && slot < priv->info->num_vlan_entries) {
-+		u32 val;
- 
-+		regmap_read(priv->regmap, MT7530_VAWD1, &val);
-+		if (!(val & VLAN_VALID))
-+			priv->vlan_used &= ~BIT(slot);
-+	}
-+
-+out:
- 	mutex_unlock(&priv->reg_mutex);
- 
--	return 0;
-+	return ret;
- }
- 
- static int mt753x_port_mirror_add(struct dsa_switch *ds, int port,
-@@ -2421,7 +2712,7 @@ mt7530_free_mdio_irq(struct mt7530_priv *priv)
- }
- 
- static int
--mt7530_register_mdio(struct mt7530_priv *priv)
-+mt7530_register_mdio(struct mt7530_priv *priv, bool mac_irq)
- {
- 	struct device_node *mnp, *np = priv->dev->of_node;
- 	struct dsa_switch *ds = priv->ds;
-@@ -2457,6 +2748,14 @@ mt7530_register_mdio(struct mt7530_priv *priv)
- 	if (priv->irq_domain && !mnp)
- 		mt7530_setup_mdio_irq(priv);
- 
-+	if (mac_irq) {
-+		int port;
-+
-+		for (port = 0; port < MT7530_NUM_PHYS; port++)
-+			bus->irq[port] = PHY_MAC_INTERRUPT;
-+		priv->internal_mdio = bus;
-+	}
-+
- 	ret = devm_of_mdiobus_register(dev, bus, mnp);
- 	if (ret) {
- 		dev_err(dev, "failed to register MDIO bus: %d\n", ret);
-@@ -2477,7 +2776,26 @@ static int mt7530_setup_mdio(struct mt7530_priv *priv)
- 	if (ret)
- 		return ret;
- 
--	return mt7530_register_mdio(priv);
-+	return mt7530_register_mdio(priv, false);
-+}
-+
-+static int mt7620_setup_mdio(struct mt7530_priv *priv)
-+{
-+	int ret;
-+
-+	ret = mt7530_register_mdio(priv, true);
-+	if (ret)
-+		return ret;
-+
-+	/* The MDIO bus must outlive the handler, including probe unwind. */
-+	if (!priv->internal_mdio)
-+		return -ENODEV;
-+	ret = devm_request_threaded_irq(priv->dev, priv->irq,
-+					NULL, mt7620_link_irq, IRQF_ONESHOT,
-+					dev_name(priv->dev), priv);
-+	if (ret)
-+		return ret;
-+	return devm_add_action_or_reset(priv->dev, mt7620_mask_irq, priv);
- }
- 
- static int
-@@ -3075,6 +3393,44 @@ mt7531_mac_config(struct dsa_switch *ds, int port, unsigned int mode,
- 	}
- }
- 
-+static void mt7620_phylink_mac_config(struct phylink_config *config,
-+				      unsigned int mode,
-+				      const struct phylink_link_state *state)
-+{
-+	/* Integrated PHY status is synchronized by the switch's PPSC. */
-+}
-+
-+static void mt7620_phylink_mac_link_down(struct phylink_config *config,
-+					 unsigned int mode,
-+					 phy_interface_t interface)
-+{
-+	struct dsa_port *dp = dsa_phylink_to_port(config);
-+	struct mt7530_priv *priv = dp->ds->priv;
-+
-+	if (dp->index == 6)
-+		return;
-+	regmap_clear_bits(priv->regmap, MT753X_PMCR_P(dp->index),
-+			  PMCR_MAC_TX_EN | PMCR_MAC_RX_EN);
-+}
-+
-+static void mt7620_phylink_mac_link_up(struct phylink_config *config,
-+				       struct phy_device *phydev,
-+				       unsigned int mode,
-+				       phy_interface_t interface,
-+				       int speed, int duplex,
-+				       bool tx_pause, bool rx_pause)
-+{
-+	struct dsa_port *dp = dsa_phylink_to_port(config);
-+	struct mt7530_priv *priv = dp->ds->priv;
-+
-+	if (dp->index == 6)
-+		return;
-+	regmap_write(priv->regmap, MT753X_PMCR_P(dp->index),
-+		     PMCR_IFG_XMIT(1) | PMCR_MAC_MODE |
-+		     PMCR_MAC_TX_EN | PMCR_MAC_RX_EN |
-+		     PMCR_BACKOFF_EN | PMCR_BACKPR_EN);
-+}
-+
- static struct phylink_pcs *
- mt753x_phylink_mac_select_pcs(struct phylink_config *config,
- 			      phy_interface_t interface)
-@@ -3296,6 +3652,122 @@ static const struct phylink_pcs_ops mt7530_pcs_ops = {
- 	.pcs_an_restart = mt7530_pcs_an_restart,
- };
- 
-+static int mt7620_setup(struct dsa_switch *ds)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+	struct reset_control *rst_ephy;
-+	int ret, port;
-+
-+	if (!dsa_is_cpu_port(ds, 6) || dsa_is_user_port(ds, 5))
-+		return -EINVAL;
-+
-+	priv->sysc = syscon_regmap_lookup_by_phandle(priv->dev->of_node,
-+						     "mediatek,sysc");
-+	if (IS_ERR(priv->sysc))
-+		return PTR_ERR(priv->sysc);
-+	rst_ephy = devm_reset_control_get_exclusive(priv->dev, "ephy");
-+	if (IS_ERR(rst_ephy))
-+		return PTR_ERR(rst_ephy);
-+	priv->irq = of_irq_get(priv->dev->of_node, 0);
-+	if (priv->irq <= 0)
-+		return priv->irq ?: -EINVAL;
-+
-+	ret = reset_control_assert(priv->rstc);
-+	if (ret)
-+		return ret;
-+	usleep_range(60, 120);
-+	ret = reset_control_deassert(priv->rstc);
-+	if (ret)
-+		return ret;
-+	usleep_range(1000, 1200);
-+
-+	/* Setup resets the counters, including on reprobe. */
-+	spin_lock_bh(&priv->stats_lock);
-+	for (port = 0; port < MT7530_NUM_PORTS; port++)
-+		memset(priv->ports[port].mib, 0,
-+		       array_size(priv->info->num_mib_counters,
-+				  sizeof(*priv->ports[port].mib)));
-+	spin_unlock_bh(&priv->stats_lock);
-+
-+	/* Integrated Ethernet requires RC mode and port 4's embedded PHY. */
-+	ret = regmap_update_bits(priv->sysc, 0x14, BIT(8) | GENMASK(15, 14),
-+				 BIT(8) | GENMASK(15, 14));
-+	if (ret)
-+		return ret;
-+
-+	regmap_write(priv->regmap, MT7620_IMR, ~0);
-+	regmap_write(priv->regmap, MT7620_ISR, GENMASK(6, 0));
-+	regmap_clear_bits(priv->regmap, 0x3ff0, GENMASK(5, 4));
-+	regmap_clear_bits(priv->regmap, 0x7014, GENMASK(28, 24) |
-+			  GENMASK(20, 16));
-+
-+	ret = reset_control_assert(rst_ephy);
-+	if (ret)
-+		return ret;
-+	ret = reset_control_deassert(rst_ephy);
-+	if (ret)
-+		return ret;
-+
-+	/* PPSC follows the link negotiated by the embedded PHYs. */
-+	regmap_write(priv->regmap, MT7620_PPSC,
-+		     BIT(31) | BIT(30) | (5 << 24) | BIT(23) | (4 << 8));
-+	regmap_write(priv->regmap, MT753X_MFC,
-+		     BC_FFP(BIT(6)) | UNM_FFP(BIT(6)) | UNU_FFP(BIT(6)) |
-+		     MT7530_CPU_EN | MT7530_CPU_PORT(6));
-+
-+	ds->assisted_learning_on_cpu_port = true;
-+	ds->untag_vlan_aware_bridge_pvid = true;
-+	ds->mtu_enforcement_ingress = true;
-+	ds->ageing_time_min = 2 * 1000;
-+	ds->ageing_time_max = 256 * 4096 * 1000;
-+
-+	for (port = 0; port < MT7530_NUM_PORTS; port++) {
-+		priv->ports[port].pm = port == 6 ?
-+			PCR_MATRIX(dsa_user_ports(ds)) : 0;
-+		regmap_write(priv->regmap, MT753X_PMCR_P(port),
-+			     port == 6 ? 0x5e33b : 0);
-+		regmap_update_bits(priv->regmap, MT7530_PCR_P(port),
-+				   PCR_MATRIX_MASK | PCR_PORT_VLAN_MASK,
-+				   port == 6 ? PCR_MATRIX(dsa_user_ports(ds)) |
-+				   MT7530_PORT_FALLBACK_MODE : 0);
-+		regmap_set_bits(priv->regmap, MT7530_PSC_P(port), SA_DIS);
-+		regmap_write(priv->regmap, MT7530_PVC_P(port),
-+			     STAG_VPID(ETH_P_8021Q) |
-+			     VLAN_ATTR(MT7530_VLAN_TRANSPARENT) |
-+			     PVC_EG_TAG(MT7530_VLAN_EG_CONSISTENT));
-+		regmap_update_bits(priv->regmap, MT7530_PPBV1_P(port),
-+				   G0_PORT_VID_MASK, 0);
-+	}
-+
-+	regmap_update_bits(priv->regmap, MT7620_GMACCR,
-+			   MAX_RX_JUMBO_MASK | MAX_RX_PKT_LEN_MASK,
-+			   MAX_RX_JUMBO(2) | MAX_RX_PKT_LEN_JUMBO);
-+	regmap_set_bits(priv->regmap, 0x4800, GENMASK(30, 24));
-+
-+	/* Reserve slot zero for VLAN-unaware bridges. */
-+	for (port = 0; port < MT7620_NUM_VLANS; port++) {
-+		u32 val;
-+
-+		regmap_write(priv->regmap, MT7530_VAWD1, 0);
-+		regmap_write(priv->regmap, MT7530_VAWD2, 0);
-+		regmap_write(priv->regmap, MT7530_VTCR,
-+			     VTCR_BUSY | VTCR_FUNC(MT7530_VTCR_WR_VID) | port);
-+		ret = regmap_read_poll_timeout(priv->regmap, MT7530_VTCR, val,
-+					       !(val & VTCR_BUSY), 20, 20000);
-+		if (ret)
-+			return ret;
-+	}
-+	priv->vlan_used = BIT(0);
-+	priv->vlan_ids[0] = 0;
-+	regmap_update_bits(priv->regmap, MT7620_VTIM(0), GENMASK(11, 0), 0);
-+	ret = mt7530_setup_vlan0(priv);
-+	if (ret)
-+		return ret;
-+
-+	mt753x_trap_frames(priv);
-+	return mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
-+}
-+
- static int
- mt753x_setup(struct dsa_switch *ds)
- {
-@@ -3324,7 +3796,7 @@ mt753x_setup(struct dsa_switch *ds)
- 	if (ret && priv->irq_domain)
- 		mt7530_free_mdio_irq(priv);
- 
--	if (!ret && priv->bus) {
-+	if (!ret && (priv->bus || ops->always_poll)) {
- 		ops->update(priv);
- 		schedule_delayed_work(&priv->stats_work,
- 				      msecs_to_jiffies(ops->poll_interval_ms));
-@@ -3338,13 +3810,20 @@ mt753x_teardown(struct dsa_switch *ds)
- {
- 	struct mt7530_priv *priv = ds->priv;
- 
--	if (priv->bus)
-+	if (priv->info->irq_teardown)
-+		priv->info->irq_teardown(priv);
-+	if (priv->bus || priv->info->stats_ops->always_poll)
- 		cancel_delayed_work_sync(&priv->stats_work);
- }
- 
- static int mt753x_set_mac_eee(struct dsa_switch *ds, int port,
- 			      struct ethtool_keee *e)
- {
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (!priv->info->phylink_mac_ops->mac_enable_tx_lpi)
-+		return -EOPNOTSUPP;
-+
- 	if (e->tx_lpi_timer > 0xFFF)
- 		return -EINVAL;
- 
-@@ -3477,6 +3956,9 @@ static int mt753x_setup_tc(struct dsa_switch *ds, int port,
- {
- 	struct mt7530_priv *priv = ds->priv;
- 
-+	if (!priv->info->setup_tc)
-+		return -EOPNOTSUPP;
-+
- 	return priv->info->setup_tc(ds, port, type, type_data);
- }
- 
-@@ -3549,6 +4031,12 @@ static const struct dsa_switch_ops mt7530_switch_ops = {
- 	.port_hsr_leave		= dsa_port_simple_hsr_leave,
- };
- 
-+static const struct phylink_mac_ops mt7620_phylink_mac_ops = {
-+	.mac_config	= mt7620_phylink_mac_config,
-+	.mac_link_down	= mt7620_phylink_mac_link_down,
-+	.mac_link_up	= mt7620_phylink_mac_link_up,
-+};
-+
- static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
- 	.mac_select_pcs	= mt753x_phylink_mac_select_pcs,
- 	.mac_config	= mt753x_phylink_mac_config,
-@@ -3559,6 +4047,31 @@ static const struct phylink_mac_ops mt753x_phylink_mac_ops = {
- };
- 
- const struct mt753x_info mt753x_table[] = {
-+	[ID_MT7620] = {
-+		.id = ID_MT7620,
-+		.stats_ops = &mt7620_stats_ops,
-+		.setup_mdio = mt7620_setup_mdio,
-+		.irq_teardown = mt7620_mask_irq,
-+		.port_irq_enable = mt7620_port_irq_enable,
-+		.port_irq_disable = mt7620_port_irq_disable,
-+		.phylink_mac_ops = &mt7620_phylink_mac_ops,
-+		.phy_iac = MT7620_PHY_IAC,
-+		.gmaccr = MT7620_GMACCR,
-+		.max_mtu = MT7620_MAX_MTU,
-+		.max_rx_pkt_len0 = ETH_FRAME_LEN + ETH_FCS_LEN,
-+		.rx_vlan_len = 2 * VLAN_HLEN,
-+		.tag_protocol = DSA_TAG_PROTO_MTK_OOB,
-+		.cpu_vlan_egress = MT7530_VLAN_EGRESS_TAG,
-+		.reset_name = "esw",
-+		.num_mib_counters = ARRAY_SIZE(mt7620_mib),
-+		.num_vlan_entries = MT7620_NUM_VLANS,
-+		.vlan_index = mt7620_vlan_index,
-+		.vlan_prepare = mt7620_vlan_prepare,
-+		.sw_setup = mt7620_setup,
-+		.phy_read_c22 = mt7531_ind_c22_phy_read,
-+		.phy_write_c22 = mt7531_ind_c22_phy_write,
-+		.mac_port_get_caps = mt7620_mac_port_get_caps,
-+	},
- 	[ID_MT7621] = {
- 		.id = ID_MT7621,
- 		.setup_tc = mt7530_setup_tc,
-@@ -3720,6 +4233,7 @@ int
- mt7530_probe_common(struct mt7530_priv *priv)
- {
- 	struct device *dev = priv->dev;
-+	int port;
- 
- 	priv->ds = devm_kzalloc_obj(dev, *priv->ds);
- 	if (!priv->ds)
-@@ -3735,6 +4249,25 @@ mt7530_probe_common(struct mt7530_priv *priv)
- 	if (!priv->info)
- 		return -EINVAL;
- 
-+	if (priv->info->num_vlan_entries) {
-+		priv->vlan_ids = devm_kcalloc(dev, priv->info->num_vlan_entries,
-+					      sizeof(*priv->vlan_ids),
-+					      GFP_KERNEL);
-+		if (!priv->vlan_ids)
-+			return -ENOMEM;
-+	}
-+
-+	if (priv->info->num_mib_counters) {
-+		for (port = 0; port < MT7530_NUM_PORTS; port++) {
-+			priv->ports[port].mib =
-+				devm_kcalloc(dev, priv->info->num_mib_counters,
-+					     sizeof(*priv->ports[port].mib),
-+					     GFP_KERNEL);
-+			if (!priv->ports[port].mib)
-+				return -ENOMEM;
-+		}
-+	}
-+
- 	priv->id = priv->info->id;
- 	priv->dev = dev;
- 	priv->ds->priv = priv;
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index d3329ee60134..21819c9fdeac 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -24,6 +24,7 @@ enum mt753x_id {
- 	ID_EN7581 = 4,
- 	ID_AN7583 = 5,
- 	ID_EN7528 = 6,
-+	ID_MT7620 = 7,
- };
- 
- #define	NUM_TRGMII_CTRL			5
-@@ -424,6 +425,7 @@ enum mt7530_vlan_port_acc_frm {
- #define  MT7531_DIS_CLR			BIT(31)
- 
- #define MT7530_GMACCR			0x30e0
-+#define MT7620_GMACCR			0x3fe0
- #define  MAX_RX_JUMBO_MASK		GENMASK(5, 2)
- #define  MAX_RX_JUMBO(x)		FIELD_PREP(MAX_RX_JUMBO_MASK, x)
- #define  MAX_RX_PKT_LEN_MASK		GENMASK(1, 0)
-@@ -815,6 +817,11 @@ struct mt7530_fdb {
- 	bool noarp;
- };
- 
-+struct mt7530_mib_counter {
-+	u64 value;
-+	u32 last;
-+};
-+
- /* struct mt7530_port -	This is the main data structure for holding the state
-  *			of the port.
-  * @enable:	The status used for show port is enabled or not.
-@@ -823,6 +830,7 @@ struct mt7530_fdb {
-  *		untagged frames will be assigned to the related VLAN.
-  * @sgmii_pcs:	Pointer to PCS instance for SerDes ports
-  * @stats:	Cached port statistics for MDIO-connected switches
-+ * @mib:	Software extension of narrow hardware counters
-  */
- struct mt7530_port {
- 	bool enable;
-@@ -831,6 +839,7 @@ struct mt7530_port {
- 	u16 pvid;
- 	struct phylink_pcs *sgmii_pcs;
- 	struct rtnl_link_stats64 stats;
-+	struct mt7530_mib_counter *mib;
- };
- 
- /* Port 5 mode definitions of the MT7530 switch */
-@@ -855,15 +864,24 @@ struct mt753x_pcs {
-  * @gmaccr:		Global receive frame length register
-  * @max_mtu:		Maximum supported IP MTU
-  * @max_rx_pkt_len0:	Frame length threshold for RX length mode zero
-+ * @rx_vlan_len:		VLAN headroom in the RX length limit
-  * @tag_protocol:	CPU port tagging protocol
-  * @tag_len:		In-band CPU port tag length
-  * @cpu_vlan_egress:	VLAN egress mode of the CPU port
-+ * @reset_name:		Name of the MMIO switch reset, or NULL
-+ * @num_mib_counters:	Number of narrow counters requiring software extension
-+ * @num_vlan_entries:	VID map size, or zero for direct indexing
-  * @phylink_mac_ops:	MAC link management operations
-  * @lpi_capabilities:	Speeds with supported transmit LPI
-  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
-  * @setup_tc:		Optional hardware traffic control operations
-+ * @vlan_index:		Map VID to slot, or NULL for direct indexing
-+ * @vlan_prepare:	Reserve a VID mapping before adding a table entry
-  * @stats_ops:		Counter layout, readout and polling operations
-  * @setup_mdio:		Register the internal MDIO bus and its interrupt source
-+ * @irq_teardown:	Quiesce the link interrupt source before teardown
-+ * @port_irq_enable:	Enable link interrupts when a user port opens
-+ * @port_irq_disable:	Disable and synchronize link interrupts on close
-  * @sw_setup:		Holding the handler to a device initialization
-  * @phy_read_c22:	Holding the way reading PHY port using C22
-  * @phy_write_c22:	Holding the way writing PHY port using C22
-@@ -879,9 +897,13 @@ struct mt753x_info {
- 	u32 gmaccr;
- 	unsigned int max_mtu;
- 	u16 max_rx_pkt_len0;
-+	u8 rx_vlan_len;
- 	enum dsa_tag_protocol tag_protocol;
- 	u8 tag_len;
- 	u8 cpu_vlan_egress;
-+	const char *reset_name;
-+	unsigned int num_mib_counters;
-+	unsigned int num_vlan_entries;
- 
- 	const struct mt7530_stats_ops *stats_ops;
- 	const struct phylink_mac_ops *phylink_mac_ops;
-@@ -890,7 +912,12 @@ struct mt753x_info {
- 
- 	int (*setup_tc)(struct dsa_switch *ds, int port,
- 			enum tc_setup_type type, void *type_data);
-+	int (*vlan_index)(struct mt7530_priv *priv, u16 vid);
-+	int (*vlan_prepare)(struct mt7530_priv *priv, u16 vid, bool *allocated);
- 	int (*setup_mdio)(struct mt7530_priv *priv);
-+	void (*irq_teardown)(void *priv);
-+	void (*port_irq_enable)(struct mt7530_priv *priv, int port);
-+	void (*port_irq_disable)(struct mt7530_priv *priv, int port);
- 	int (*sw_setup)(struct dsa_switch *ds);
- 	int (*phy_read_c22)(struct mt7530_priv *priv, int port, int regnum);
- 	int (*phy_write_c22)(struct mt7530_priv *priv, int port, int regnum,
-@@ -931,6 +958,12 @@ struct mt753x_info {
-  * @stats_lock:		Protects cached per-port stats from concurrent access
-  * @stats_work:		Delayed work for polling MIB counters on MDIO switches
-  * @stats_last:		Jiffies timestamp of last MIB counter poll
-+ * @mib_port_intervals:	MT7620 CPU polls since the last full-port sample
-+ * @sysc:		System controller containing the integrated switch mode
-+ * @internal_mdio:	MDIO bus providing access to the integrated PHYs
-+ * @irq:		MAC-managed PHY link interrupt
-+ * @vlan_ids:		VID assigned to each hardware VLAN slot
-+ * @vlan_used:		Bitmap of allocated VLAN slots, protected by reg_mutex
-  */
- struct mt7530_priv {
- 	struct device		*dev;
-@@ -959,6 +992,12 @@ struct mt7530_priv {
- 	spinlock_t stats_lock; /* protects cached stats counters */
- 	struct delayed_work stats_work;
- 	unsigned long stats_last;
-+	u8 mib_port_intervals;
-+	struct regmap *sysc;
-+	struct mii_bus *internal_mdio;
-+	int irq;
-+	u16 *vlan_ids;
-+	unsigned long vlan_used;
- };
- 
- struct mt7530_hw_vlan_entry {
-
--- 
-2.53.0
-
-
+>
+> In that case though, we'll have to fix all the consumer drivers:
+>
+> - bcm2835-i2s.c: it sets maxburst=2 but DREQ threshold to 1, which is a bug
+>   to be fixed.
+> - spi-bcm2835.c: dma_slave_config is allocated on stack and maxburst field
+>   are not initialized, so the DMA controller will set arbitrary value for
+>   the burst, causing all sorts of havoc.
+> - vc4_hdmi.c: it also currently sets maxburst=2, we should adjust that value
+>   based on the SoC: 1 beat on BCM28* and 4 beats on BCM27*, presumably
+>   discriminating based on compatible.
+>
+>
+> I think all the aforementioned issue are quite easy to be fixed, please let
+> me know what your preferences are.
+>
+> Many thanks,
+> Andrea
+>
+> >
+> > Frank
+> >
+> > >
+> > >  /* debug register bits */
+> > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
+> > > @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
+> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > >  	struct bcm2835_desc *d;
+> > >  	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
+> > > -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > >  	u32 extra = BCM2835_DMA_INT_EN;
+> > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> > >  	size_t frames;
+> > > @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > >  	struct bcm2835_desc *d;
+> > >  	dma_addr_t src = 0, dst = 0;
+> > > -	u32 info = WAIT_RESP(c->dreq) |
+> > > -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > >  	u32 extra = BCM2835_DMA_INT_EN;
+> > >  	size_t frames;
+> > >
+> > > @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > >  	struct bcm2835_desc *d;
+> > >  	dma_addr_t src, dst;
+> > > -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> > >  	u32 extra = 0;
+> > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
+> > >  	size_t frames;
+> > > --
+> > > 2.51.0
+> > >
