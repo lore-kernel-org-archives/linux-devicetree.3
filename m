@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976826;
-	b=epTmuApQ/2HGe+S4NX0v/KgItv+bS/Zr2FLuUWiInQGd+tJ6NxCVrcO1RCb5ARDtrkbC
-	 iUtzmBE2aTfGDsB88VNq1KDE8tE7XrZCdvjwqyt94mVXmXmaXRAlZ+RGujNR2e3/hzW3p
-	 Q2nymC6+2rDU/ttSaPrgoEYgddNfa8nIBabd7WzqxfEIVjVq0TwZ5IxJ7Orqzp10qu1J2
-	 QaRQxl7f2K1G5v7oHbEUAGKtchjJf/Ywe9uzKTAPoRQCUbMFiiGIxjuws9wo8PsvYEZyy
-	 tcRwftWU2wpbPkJXP5VU0yDCiZeZNkvvypK7w193T5oauLtwDG6uQwNq0Gahdeyf+wA==
+	t=1796976953;
+	b=pl578emG3+lhED9hCIniGcoF1Gw2ky0IBxSiDbMsf14vcKVaN5QH/XuF6oVHuqRPAaq7
+	 L6ZTBY8k5k2/UAfwjl+kViV4CGh9gc84aoE26KZLKf2KPxLwG5MUIincCkYqPDHhWXABS
+	 u5RR6qfibIioe9TCVNoA5JLT9Z+S826z2MWEDBSVfTp0a4MXf9XBhZVfZFQXuHTiRO5IE
+	 67JXUmWhjZiKtfcOTKn9QyPD0ESqi4vpv1++fehEp5c3LdyUeIk9UyGZ9XF3H+IOgz3zU
+	 r6oYjqfqnG9mp5koA+N2mMtToP+3YzbkZiKxUxhmrf5T8J7Sg4ziAExUDQZBZivgurA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976826;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
-	b=vKcsFbi8DGjHRtPNdOIS3f2qBKuly/XncUr8YtAfMRHEYUVlCD/yJGZx19pZ+RlZADmc
-	 WApCtNCv8ilfi8MLZsnBmsL98Q9+3IJTMUBpFDaeoRwlFQr+wP/F6mr97QrReiW2DruBl
-	 oRiQxulQzOIOrD15/dqGz4Jc4HjWZbFp+5ZLkRjveaOnveDQOOfdbJVG08KvfRCTdqBAU
-	 qkRUX35tmDsXTSW7Zqv/4ct13ckecR4hFnZCLor+w/9LyaOKdWhP7TbPvD8qMJtyd+c+O
-	 4uS+pV1fOJHnu8hJ5HYXy1uuvvA4xHnpu/7ax04xgCclonjECSKMr+z/2BPhCoOJlRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976953;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
+	b=oMKpTZmla4w2UCBY1s7GNBCGjmLRkuStXlENJBemqEbUQqLFn6dv/f05+WXllUA0Jukk
+	 3YAUXcdO0FB2YdSjA87QwgB6rtOxkLvimxKxVmFBJ2vzsv9lZAyeq45yNvBon7dBJw4Mm
+	 968FhdjmHC1rZDLh9fHz1zx7kvAKQpMONcmSEVu3MQoOcpkKTG/uKzbK7h/fxUGDHBX8z
+	 CpT210xTd+/Rp8zB1cX+igWpnNt2Zj2FluRMqB92lPOgy2B/BMitgoPTbBAXRtTAwbAmL
+	 lpC+oE7PcKjHnf7nTtW/FX9JM5QDefMqmd9F+lOruRlJwn5tXEwZOftfc3WntXh2cUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82526606A31D;
-	Fri, 11 Dec 2026 08:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82526606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14737606A31A;
+	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EKToVt3d
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 706404E4196A;
-	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A39760223;
-	Fri, 11 Dec 2026 08:13:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3E7911ED0761;
-	Fri, 11 Dec 2026 09:13:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796976821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Gs5EegGjSfv/WIC9GqCwW0vjzNBVIDKr4XK5Egv9wyo=;
-	b=EKToVt3dHn61TvEMx+QewiYx4R2YeCWNcukjy5I17j+lnsCZhDSVwiALnCWNpkV4/4Slr6
-	Y8jrO650fnZDTerxccEiWHAm7QUMC3AJq81wsvKJcblq2uxIJWFflC07KfyO0WjFjADv5f
-	9cy5lfaf1peSmpe6hJwc27FAw/G18tac5PKahEbgyL/CVXLABrzF0XNeqSsTvbt/AP6Uu9
-	eS7++TsDsPl6lvh+3yVExDr4HEmFYmSX/kxzPX3aVl/g5pmlrNyTph7r4gcjGUDJmkny8k
-	03x4ZUZanEWaXdLZJTeFtL8k3twbPd3P7Nd/X2qs3iUueA8KghrAWKe7gNNNnQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1DB1F00A04;
+	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796976952;
+	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KDIN6v3CK2MluFujMvQROOmdNs489jhn0j7/P7RtkZ+zTJIR9WrPBAQjLQVygd4Gk
+	 GbUW6ehSVZMcPZFOvbcG+WCtoCdco9K1sCLiaFuI9i8IWgVO1fPEdcp7zB4Li0VG++
+	 mrwpQO2Wg7zpFmv6mHQ12J8Ad3uorwpNcPWDKPKhveWj060IMkuC+3FmckTtiwVNwY
+	 ztuZc2a2XZRazAp1wGGz+5b4RTOl79gMfdw8BhVFU67HJaFAmmPSLR/sDkCLYNItlb
+	 CKlpIlOsBJDNfWAWzEVbHuY88g/7395eDyL+ZI/SEso6S2Y3SdZ4Auz72q9inQ6OM5
+	 DYeT+P7Ll306g==
+Message-ID: <sashiko-outbox-262866@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+References: <cover.1796976210.git.hns@goldelico.com>
+ <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,57 +59,63 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 09:13:32 +0100
-Message-Id: <DNHR471172NM.30CPAX9I2QXNU@bootlin.com>
-Cc: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>, "Srinivas
- Kandagatla" <srini@kernel.org>, "Loic Poulain"
- <loic.poulain@oss.qualcomm.com>, "Igor Opaniuk"
- <igor.opaniuk@oss.qualcomm.com>, "Konrad Dybcio"
- <konrad.dybcio@oss.qualcomm.com>, "Alexey Klimov"
- <alexey.klimov@linaro.org>, <dri-devel@lists.freedesktop.org>,
- <devicetree@vger.kernel.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: "Riccardo Mereu" <r.mereu.kernel@arduino.cc>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Xin Ji" <xji@analogixsemi.com>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio"
- <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v2 2/3] drm/bridge: anx7625: accept 32-bit I2S sample
- width
-X-Mailer: aerc 0.22.0
-References: <20261210161459.642000-1-r.mereu.kernel@arduino.cc>
- <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
-In-Reply-To: <20261210161459.642000-3-r.mereu.kernel@arduino.cc>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 08:15:52 +0000
 
-On Thu Dec 10, 2026 at 5:14 PM CET, Riccardo Mereu wrote:
-> From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
->
-> Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
-> 32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
-> from each slot. Right now hw_params turns down a 32-bit width with
-> -EINVAL, so these hosts get no audio at all.
->
-> Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
-> widest word length the chip has.
->
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
-
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: ingenic,cgu.yaml description still says only
+  2 clocks
 --
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+
+commit 1140e0828e740a031bcdc5be88cb53a445f08503
+Author: H. Nikolaus Schaller <hns@goldelico.com>
+
+dt-bindings: clock: Add X1600 CGU support
+
+This commit adds the ingenic,x1600-cgu compatible and its three-clock
+input configuration to the Ingenic CGU schema, along with the X1600 CGU
+clock identifier header.
+
+> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/D=
+ocumentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> index 509df06b9c9d8..4babab0d06321 100644
+> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> @@ -28,10 +28,49 @@ select:
+>            - ingenic,jz4770-cgu
+>            - ingenic,jz4780-cgu
+>            - ingenic,x1000-cgu
+> +          - ingenic,x1600-cgu
+>            - ingenic,x1830-cgu
+>    required:
+>      - compatible
+> =20
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: ingenic,x1600-cgu
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: External oscillator clock
+> +            - description: 32 kHz RTC clock
+> +            - description: 12 MHz USB PHY reference clock
+> +        clock-names:
+> +          items:
+> +            - const: ext
+> +            - const: rtc
+> +            - const: clk12m
+
+[Severity: Low]
+Should the top-level description in ingenic,cgu.yaml also be updated?  It
+still states that clock signals are "derived from only 2 external source
+clocks", which contradicts the three input clocks required for
+ingenic,x1600-cgu here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796976210.gi=
+t.hns@goldelico.com?part=3D1
