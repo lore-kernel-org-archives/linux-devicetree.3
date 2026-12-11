@@ -1,57 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991793;
-	b=sl3kpzgj1AKs+gDLgKTwfaHq90hHFBMAoNHbKX05bQrwRX7zIrFh6s38L+5df/WlNplo
-	 zVKiGMYgHPIgwl6zIrB+hJxdYl/qVkx8doufLLPopBvZwRc5jGuf5LbM/yBKtsof9Ne0v
-	 ggOAQVe+rYj121HdCwdaTrexs1qgOpJBAXtG+CqWk2nEvizndy5yaMs6urWtkp00kQTjO
-	 eCbHbHe4GVXhsmDY3Kdsopqq7YKxKLjeshbXKApao9epQPoQzY8ahsU0vZw7uAmea27FK
-	 Nqk7n1ZGG+NXv2lruz9meZVBy6BsZkPaO8T2P4hiwKe9Hc2+YRdptbDgr+/urtM4Ohw==
+	t=1796991862;
+	b=aPycUcScXtnL1KRLRqbau2MsVBpuJT7NPCjI1qy2stF7k0AUGOjOK3s30EDRYuoTAxcm
+	 j0An3eagEyqZX0j/OurPyPL8wYBqGK16wQbtBTwZ4SDsUF81Ea9NSiZYHUTU+5Gd22rKO
+	 BX5V0XDvWOldSS9KefoWfUiYOKsHy/8nL1+ZKc1Eb+p+BkcRWzRHnWULY7fntf7iuelqQ
+	 hsbBfX2ZErq9wEuWJXyBFjAGzxgC8l3HyLixWRtp5QVrWhTTXYAczIrcePMAAgigXx6FM
+	 rrGXJvqp7/gjaowZkhuuue3QXhnLkDKdxZTiqIA9mNkTh6QW0zWmJCXE96JcoTNtcbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991793;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lODL3AoRwwV1xiLaCSHz1c1442NasL1JgxJ0xfBW9Z8=;
-	b=yqGLno0uYnRDgUz+EBXyYnBTFicemIhDtZitXbJtSwZKopdV6opcQtaBr6HuMNeXFLnC
-	 Oygto1kcbNzvL/MaUfTlRPZakjcJ2NvfBToZ0LCBDQcSmWAffIsXsvjUi/xRDD/fEP0jl
-	 CmtK5/JA6J1aR+qqaNTW7lrlu+y8AjdN6C0FDnkF+SwSPG94sMGS1uNejnN7MrAImW70C
-	 9mPsxhlO9sDDFNKspbNQgiGTSfv1dmcBjDU1mlNJUKpa0hYxUnwiZWlT+4V//t2sCpkg7
-	 20jMJhzd1Y/IKU9cylH81v/XcbEkwMSmFOKREjZeYDc38zVF3VEcyu5D0CxvO47a2hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991862;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
+	b=iZWqXiK2wpa846ms+pQK8l3jQ8+zk1YOrbaZn2OmAcQJZ1ius7QGjM3Mtt4dn8SFlSZ+
+	 f5l+Xne80ubF8YCclSIvlzeotAwCuqUjq1S8m4gBYTo5daZ1TAIUFMGxa0LFi+i+AhpnI
+	 wFaWvfkBw3JuMsd5kB/Pj7fHB1A59nIyfEL6XBlwaBShmiqiVgKc2Xw6H24PEsn1bkEoq
+	 sVl7L4JhFlclUMdr69QxccZ8HiMRXTsmbKtueGqbB4Rj1FM9557qdUbjO/1jn54dNaXZX
+	 Chs+sdvCyTDTxSPNily2lQKF9ay0sK9uvN/wDGlpM2qG3RXNZLPRNSKlCjb/3OWhiXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD30TQKB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A50606A325
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36297606A334
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36297606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD30TQKB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 039071F0092B;
-	Fri, 11 Dec 2026 12:23:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991793;
-	bh=lODL3AoRwwV1xiLaCSHz1c1442NasL1JgxJ0xfBW9Z8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LD30TQKB2ShlsfHNEYimTx+Z0hJlGFup0LzdlwrNBPoAND7QztUkhjRq5q3uusDgO
-	 IWAv+LVnayGc5Bj/ORhH1KVKRcLwfLjMuJgYz0KDpNxWmCC72uhCH4MCcoQqm5hOvy
-	 DiYSi1gFTF9tjNrJ4I2pxdcTMHzbMHFhIfAferCZJc35FYBdRVo1XEL6jPucoyn/wm
-	 p1xFY2dTKLHtr3UT/EvXFZxjA2QmC5DusDyKO8cWdjasqlHI6g7gdx78aWeXM9zwKf
-	 +KuGJ0hCoT1U2EoPY4Vuo1wr1djoAgZFDEa3a+EsAyQzFwTecKZVQxDCtlpT1RcMnF
-	 PvDuAh0NyRhaQ==
-Message-ID: <sashiko-outbox-263375@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/7] EDAC/versalnet: Guard against NULL drvdata in
- rpmsg_cb()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shubhrajyoti Datta" <shubhrajyoti.datta@amd.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211120936.1762656-2-shubhrajyoti.datta@amd.com>
-References: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
- <20261211120936.1762656-2-shubhrajyoti.datta@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=GvYGVlbV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O3vXMQlN
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailflow.stl.internal (Postfix) with ESMTP id 36D1A130105D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:24:21 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Fri, 11 Dec 2026 07:24:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796991860;
+	 x=1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=
+	GvYGVlbV0XDlSeLwc4Ry8HnNe4DaUR/UskvMpwEbag5wD2FvTp5mkMxKUsgAPNiC
+	ZaH8311/Pfmn1AgKN/qapGKrU7tabAt2+wV+e2ItYHz69y6/65fzAm+sKH6MKpfH
+	idUwLNzcvSeibti5QO8nmap+sL10vQY29MSzE3lTs4fHmXCMQRqDlSpeU2ebRn9I
+	NIxU81kH8RqgVCRIsvNn1WxsBdRTaXDrsFyQZhqsCrKiWrLofIp+HCSt+/JWtGjU
+	mCpAiBsFcH/C28SNp41A9G0Vy5PFzbEjKTbKl/+XGPEIm4xnZMTzH3eCkqugd7rS
+	bnVQlosT/Q47ySTwFSGqgA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796991860; x=
+	1796995460; bh=A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=; b=O
+	3vXMQlN7NSkegCCIU4TJX6hnBNxqa11R2JrIlQ1be1ykHLaXS6EfM3LaCzzUSYY6
+	26nhgv1RFbpbWAj8+mvsBvDVePsL0pFL85HAVEsHLlUMqbLOALG8phW5F/GHENnh
+	Jd9e4X87rqpzsm48c2bumfSNKwneX4CxuW8Lt8CeZXcN/MZBxcvaxUdhZAnExNzv
+	Yom3GHcdtGZJ05e4P1k0um6V6AyxyEuGY87630iD5+E5UrJQjFYDVYUE0zDit23p
+	n81I/9PFPX+w4RrJQoS97QovRfYxm7HHo4T8alN5qEFKmsidMGPIb8i59rKg9wS6
+	JqXnw3r5q3JEsuG+ol5cw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796991860; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:AdZDyrNQDNyBCE1rCrzxj2T6q9qHSFaLLW4fhIx5A1DcAPH
+	NQpDtem89vkoanUZfj1MkI2S0F/vIBSrVSNcvMkxt0AitFHtvJJQulRznHJow4qD
+	eSrUIyuj0dKp5Fk+IsW5SPrf84V4wlaVaQReIciz/b4J5646sEMtp0CUXw9cNvU8
+	2/FczKKzqFUrvVeWOTSO4qi3MdWqDK8EsZinrhjbHIZAOnYxurVMTGgyYMO8PlWc
+	Mq0AFoAlH3Ct2rGGFnzQ5MGTFwnFbsZYsxJ+Yssqx76qRRN5QgjgUOerlxjyp8hJ
+	3MqEqNk77uZvQ6AmBitZTlLSntQXKkZq09Ix3Mw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:8fr0yZQ/XmI4yh3wdnTan+EY8zeJWirCm06KrPIelgM=:A3Jb8TmQOOw4btfsPqe7b5felhUE/OLTxO51c1tTNR0=;
+X-ME-Sender: <xms:dOsba_Fr8TuqMrnW75n3aG5n141ri6zKrHOgBNxEiB87sYqVWxB7mQ>
+    <xme:dOsbay0bX1K-X-nTXzTf_djo5eqzTKMt7U0dkEavyh4qiiy9MeeJ-Xlbf86ZMfNrR
+    lSG1rJJ5O2GS4meRBCaO-GRg7ascjTpOmBnUY4ibD5KV7uMsB4EUwBo>
+X-ME-Received: <xmr:dOsba_IKTzHBg-1_0aezksb_Q6NFyi2tfuEqyX-geW-qkXdz6nbl9X8wEfJYR3KRf0nV>
+X-ME-Proxy-Cause: dmFkZTFaHSqh65qs603Z6HR5bAzsF3h6+osMyujz42Mv1ZMUcSSS8XvZy+qTlRZcll5uJS
+    n4p2qAMBdXsArcUdB1s3oQWJSVd0xuZvKIHbE/rU7y3teMkKLFwbUK9xdDoEercfKcleuU
+    6GM+b4stKxjNhfjwoPLPCi29hg0H2+INtxS7h+yBaKGcciuBlYesvAUGHHHn38qJbLSzmL
+    Gd+knH8ib+zM6IWGIbNIUEME5FQq8XEgWco1wF14DtMAaQQ4zYEnAUr/7ED8yq4wivZ6hm
+    oFomb1EeJZthV3m1vjDLc4YgwsMsqIM0WWFwUVxtVyDXYWxZ8JesO3sBlOQ0OMw0JPeJL2
+    xscWA1cRLi4giXRmKSx8stcTZbaA231Qq2Mf2i9xu2AlGokyqEgGoTdPwC9jgq+DI5fjYr
+    f0P/Zq+akzHf7EuXWXJtOTDDSm1psVdmS5brPInvd9AcJ4LqxyGcn/1Kk1clV878UM3/ay
+    GM5R7oQvaKzrTTHHQXquzQroeindYmTpm97lF1vEwAnCUU+TlM1DFjS2ipSBv6GH7w03If
+    yvLMCAfWbyIHV7+HXoW9V4cDm2Ee2gVwozDyFmUC4S2N8j59HNDB6KKNFYSx0LMulJNzUb
+    8K0UhesvWo0V58ut3NgsewaRNqs4N/cHas4hcDWeC2VFvZ3Gu/HXAmzF59jg
+X-ME-Proxy: <xmx:dOsba_1gPwNZH5qXLyKgwailpBBhvJ8hXlniSc5IMsR-8CdOHHPDaw>
+    <xmx:dOsba7l8SZz4DHSwUhjKlZNJ188YI9zQIYy2-ZpLgbrQCle7cVZLeQ>
+    <xmx:dOsbayhEqpeUu87MYFmRcX2GZVs3PILnzSx_gv9XJRRCG1vSNoBsQw>
+    <xmx:dOsba6RCEtk7BKQc-wwPpPMZ2Ld439fECrvlRrfywUGA4BGZQt2WDw>
+    <xmx:dOsba_K1vtR6iL2lVYJ7QJzeA_OeWg0oiKt0yMMhtiNFK8-UzuDI2F96>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 07:24:15 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ 	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org,
+ 	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org,
+ 	soc@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject:
+ Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
+Date: Fri, 11 Dec 2026 20:23:58 +0800
+Message-ID: <179699183827.4306.15549538950764489808@fastmail.com>
+In-Reply-To:
+ <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
+References: <cover.1796227386.git.evan.zean@fastmail.com>
+ <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,73 +131,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:23:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] EDAC/versalnet: unsynchronized drvdata race and dual endpoint
-  in rpmsg_cb()
---
+Hi Linus,
 
-commit e54725ad579c712fb0949750eca09d6ab0b525f5
-Author: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> What is it used for? Something display, since Novatek is usually
+> this display driver company?
 
-EDAC/versalnet: Guard against NULL drvdata in rpmsg_cb()
+The NT9856x chips are designed for IP cameras. NA51089 is the name
+Novatek uses for this platform in its BSP.
 
-This commit adds a NULL check for mc_priv in rpmsg_cb() so messages
-arriving before rpmsg_probe() sets drvdata or after rpmsg_remove() clears
-it are dropped with a ratelimited warning.
+The NT98560 can encode 5 MP video at 30 fps. It comes in a 288-ball
+BGA (12 x 12 mm) and uses a separate DDR3 chip on the board. The
+memory bus is 16 bits wide, and the RAM capacity depends on which
+DDR3 chip the board uses.
 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index 729cf66c5c793..6965c7bdc9195 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -597,6 +597,12 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void=
- *data,
->  	const char *err_str;
->  	u32 *adec_data;
-> =20
-> +	if (!mc_priv) {
-> +		dev_warn_ratelimited(&rpdev->dev,
-> +				     "Dropping rpmsg message, driver not ready or being removed\n");
-> +		return 0;
-> +	}
-> +
->  	if (*(u8 *)data =3D=3D MCDI_RESPONSE) {
->  		cdx_mcdi_process_cmd(mc_priv->mcdi, (struct cdx_dword *)data, len);
->  		return 0;
+The NT98562 and NT98566 use pin-compatible 88-pin QFN packages
+(9 x 9 mm) with the DRAM inside the package. The NT98562 has 64 MiB
+of DDR2L and targets 2 to 4 MP cameras. The NT98566 has 128 MiB of
+DDR3 and targets 4 to 5 MP cameras.
 
-[Severity: Medium]
-Can the plain dev_get_drvdata() in rpmsg_cb() still race with
-dev_set_drvdata() in rpmsg_probe() and rpmsg_remove()?
+Thanks for reviewing the series!
 
-rpmsg_recv_single() calls rpmsg_cb() under ept->cb_lock, while
-rpmsg_probe() and rpmsg_remove() hold device_lock(&rpdev->dev).  Because
-dev_get_drvdata() and dev_set_drvdata() are plain accesses, this is a
-KCSAN data race and lets the compiler reload driver_data past the check:
-
-CPU0                                CPU1
-rpmsg_dev_remove()
-  rpmsg_remove()
-    rpmsg_destroy_ept(mc_priv->ept)
-                                    rpmsg_recv_single()
-                                      mutex_lock(&ept->cb_lock)
-                                      rpmsg_cb()
-                                        dev_get_drvdata(&rpdev->dev)
-                                        if (!mc_priv)
-    dev_set_drvdata(&rpdev->dev, NULL)  <-- data race
-                                        mc_priv->...  <-- NULL dereference
-  rpmsg_destroy_ept(rpdev->ept)
-
-Both NULL windows stem from amd_rpmsg_driver setting .callback =3D rpmsg_cb
-while rpmsg_probe() also calls rpmsg_create_ept().  The core then creates
-an unused rpdev->ept before probe and destroys it only after rpmsg_remove()
-clears driver_data, which device_unbind_cleanup() already clears later.
-
-Dropping .callback when managing the endpoint manually (or reusing
-rpdev->ept and removing dev_set_drvdata(&rpdev->dev, NULL) from
-rpmsg_remove()) avoids both the redundant endpoint and the data race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211120936.1762=
-656-1-shubhrajyoti.datta@amd.com?part=3D1
+Best regards,
+Evan
