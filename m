@@ -1,113 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986462;
-	b=QisgH12hQZ9nWdirn/nECgSY7SxkYxxCCJIOeNLSGYjOI7qkwQJg8SL/JpGVlO0OfWEz
-	 AkluaUF/3OoxM1qIug6hvJ2Xpi3nAQ53YvNHxBFlDz5QdD2wMmIls0egwoE4IqAf4/U2m
-	 VrPWJJ1CT/TwYUs/pCX0Rvbh6EWxiUV08yYFrLk33AwPlEp62DiXXzoekikOV2xKxyybT
-	 d9ttTrUbTTcXTuV3JNpNkGM4Vb9KUAebOUz1XLzWK24PsSV3zuXSz+atCbmFMEReKsE6y
-	 ngE3olj+XjxI+KqwCi/NtUza6QIWsz4LMQg86f2JpEuQaWOS5Mj2TVwLtReTtsJE1Og==
+	t=1796986467;
+	b=HyPu4OBk5NLcvYnazwj/+x4GzSguN5D2TmdoJAbVQxWld/sdjBYUUFLzY/6VNlwKgIL1
+	 cmYE29IwIcWWHIWkOFLdWhNAWDoE9JlaTJuUfbqqCGhcBNZgjZvF3eC63GKBXRuSJw8cu
+	 nbSrXERoEKRn5cxaJ67dGy2CbuzuMsIj0DlNPS8ABusid05HrBgipOb5YJiw4Ysk1bKk3
+	 aDGBFmWF2NDEiiXWLzctnEx2dAPTPhl+1zsI72I9jaMnJNz2wZ4c6goOx9EYwGHO66vCM
+	 sYOAhZFT4/IJpK82HsrSpj4KoWCw/kT4ldn3bFiDQu3mvOvUtVdN9ppD9HeZ2vtfhRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986462;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=45Ml/MKYhVD+Ym8utvg5HtT/QDOHVYMJKUm8fbKbufw=;
-	b=3c+YR6/GgR5P794J6dYZVqhLSpmHe0gGDhaLIoj4YqpTx9fQjimUVLCG471SrjWZxU0l
-	 LIQ7Em+SJem69md1IAFXsB0Q1Udm9ZKwbSeuj0r3/yllOVDouUK6UJN2vh1sTc/5Lq7Zq
-	 JcrCTq9duUXmVHQwg2Syo+D/+VA/7sRhHvirelRH1Q8MsTp+977KPgq/wcBfOcBvGctnh
-	 XSXkojPXj36fLtbw2bBbI6KjFVWI2z0Ng1TN9ZPzksvVbJ9B7wHOX8Xnvk1FvPPtWv/D3
-	 MMcc1TbMB2diuIDN+B44v/FsBIxzmWd/SysZDGI+pLNe60alIfOSIW3RZznDZG0K5Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986467;
+	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7cJudCf5TG6BGsfrxt2CwVBkbd/b3W57JxSVZys/tRs=;
+	b=e4WLkkkx1hcP1BfyHnJhttkPTV3/pV93uEs+27IVEZP5+Apt2X+WrUYDxU9g94+b2V0W
+	 zdKS/3S8Nc/TaXdly9/EAD0kuil/aIu8mLO2XYpLiGsxqOIj+/stqg/utgmg3w9vzVWZe
+	 nWWHb6hCTtfqV9mJGtYl2oP2XIgIfne+jIBIqdc8Mt72oeXP32k2O8cgfSQyf4GTJ7mk0
+	 FPfKPD0dhtDfGrE0FYwVuKlaKBkAf1X+xhjAsrHWPlDFfvQG5WbyBrZW7LXrBFMYj79xI
+	 VPFzD+4BzFIqwgip5Qslx8AQ8HoBW/uzSi6RV8a6ifgN0UJse5uiYVjEA3SJzaZxcvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lvBUZDR6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G+wyULMq;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8460A606A325
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8460A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lvBUZDR6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G+wyULMq
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pSVG2956576
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	45Ml/MKYhVD+Ym8utvg5HtT/QDOHVYMJKUm8fbKbufw=; b=lvBUZDR6BsABdDcz
-	J1SyYvX/PLvzVltTbMWPdQ9HX12Ksb5deQjC+f7iKi1vm+7k8ERKxycDlM8yZEws
-	6hyssXkJjf0nuRhg2Ss5uVRYTyemhaJI0UlAfknp3w9ZMfaPbMJ78qxiMXamT8tQ
-	nO1kzKsQDtB6BSjMdMZiwyreFn8R02Dnm0Ye1uDWVtEgFYDEFhTq+HkKRAhoCen0
-	kv7pdeM0Sm7Wab1sFkNVQREdLB7u/h7anIW5pQWYBpaeSvqUz8P91zp9KZ1GUYDV
-	3Jqq2kGBv+KqtiSsz9+WH9LlAXnbo/XqgVcDzvt1QiF/WVdMiU56DAQAi+UHCYdB
-	D0Y2Fg==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg3hw2nry-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:20 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so1192863a91.2
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:54:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796986459; x=1797591259; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=45Ml/MKYhVD+Ym8utvg5HtT/QDOHVYMJKUm8fbKbufw=;
-        b=G+wyULMqcdQvjkxVjnAZkxdV1fHUMqeqdncnxyTexf8QPK0p3Zuq4lI0pgVJEAD+rV
-         TLRpk9PGyXxRSg0inG/LBfU+ZokgQmbeIEosC65gvQy16oixNr30o8O0xYg1YZ91Nx8/
-         Cprmis1b+j50iPuo28NAPs3eP8/Ra7fJ69sjqEY90l3HTCqsItFbE5dKrxYwrmXktOi4
-         FidNebsw2dAOSm2bq2HbPhTPc9oZhkANlSS7Ue/fJu/n4MCwkYFwGvzTjAampuh6UpQG
-         p5r4uN2GzLeSzYMTcClZoxct06vkx6a4EAhYc41rGOpGfcpf6m5bcVxHzNvO9dPsGACg
-         e1SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986459; x=1797591259;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=45Ml/MKYhVD+Ym8utvg5HtT/QDOHVYMJKUm8fbKbufw=;
-        b=Fcmp+oSKFBNYQMLLmXH2dnYmvhDDmIs2oS07mZ3gGxU04oNqCE4WRLKggncuRQ9hUp
-         phyX+9l3ocQ/00y+cfm4SUHCgMN1/mKTx+QnRNuTeEEWC/NN62X2HOdY9TY4aj3X9LZN
-         9JSXHzW+dOrFkpf2kBucrXtuzJ7azjSrh9Ef1/3k6+96NTWyIuhl8xNg0rlCnVz2Dc46
-         GxX4wK80ST07CO5J+awSM1Jm3SoHqIEKdYGbpevUBg27EYwIUZtvRuFhE1CdQ+uyyz2T
-         NvGMv3qlYcbVdCFFRajh0fQ8SEAVbKr4f9VRJd65VpjoQw2ajQtTbvkRc5OCKnflNpRq
-         d6KA==
-X-Forwarded-Encrypted: i=1; AL+hErG/44eT4CQcRpBMKECza5VyhqYCwpkMisahZr0LqUbdvZwlCtbUg8Umg14Rx5aYZ3t7EkVoS9rIqEpJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1OqBMJ+7l2kItfiq1R/XzUWcm0JNAGr/0ntEi9fDrPzZWDCiG
-	b134JNNEqtkHrG66fxu8FONi81U/4Hs3EabsqZ39j0uuXYROi6OnCrAfsGk40o9RseWUh1oQfqY
-	P6ZAJoyMBFONkTPhwaKEcVCnndwpPlGs+AdfPXyGZUKjV0JnSj5SDZFLXW8NiH0wd
-X-Gm-Gg: AZFdTZdADG5QFIr0jc2OHQUhCxWwASFg6vOZ3uEQZu36ToDrNt+eCnip6v9dXXNMbch
-	wa4zF+qhpLWwq0CS3nLUTtpP3M98RG2CzwnmngWBw4N6NckH5AVbqfh6pHj16uJxie+YZrMuDnh
-	c2ssW2Wf967OFvNQksV5VgBw4DUZUVK+Lb9YKjP7iSHCTOCMLoPHQ09SgwzlQnlKS1tXx3lyc7x
-	D3Ouz1T9Q+EVYqO85Jz6bWfgCigU2MJpsy7W2JiawDDSlWwYFvuFS3ijPb8CoK5e2Bor9sSc86t
-	evytEKhvjGYfSPMCwZYomSnvgsUlFLo1p+okAYpcpIoZYfWeKZrMrLWN5q4XAXUXBR8ocUZZ6Q+
-	NOJSK3TY4uhgSuvoohBhj0t+QfZnDBa4JYYxU6ZIUAgsz5c6OtBp8Em7TMGKGgW/wu8BZm9EyIl
-	c=
-X-Received: by 2002:a17:90a:e7c2:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b8ba856d17mr2094654a91.49.1796986459485;
-        Fri, 11 Dec 2026 02:54:19 -0800 (PST)
-X-Received: by 2002:a17:90a:e7c2:b0:3b5:aa21:c5e2 with SMTP id 98e67ed59e1d1-3b8ba856d17mr2094614a91.49.1796986459035;
-        Fri, 11 Dec 2026 02:54:19 -0800 (PST)
-Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.54.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:54:18 -0800 (PST)
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:23:46 +0530
-Subject: [PATCH v5 02/10] dt-bindings: display: msm: dp-controller:
- Document Nord DisplayPort Controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983D2606A327;
+	Fri, 11 Dec 2026 10:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 983D2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
+ 2026 18:54:19 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 11 Dec 2026 18:54:19 +0800
+From: Billy Tsai <billy_tsai@aspeedtech.com>
+Date: Fri, 11 Dec 2026 18:54:10 +0800
+Subject: [PATCH v4] dt-bindings: i3c: Document generic bus timing
+ properties
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,93 +51,198 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-nord-drv-dt-v5-2-e33a86730caa@oss.qualcomm.com>
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
-In-Reply-To: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Nabige Aala <nabige.aala@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=966;
- i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=rP3NUFIqjFeO+Gf4WIzn9Gx0TXF3uLkB3pDS6a52/FY=;
- b=/Pz18z1Ea+nXMf2jrW3Wp5hKTP7yrTQLci6kgcPzmYpIm8Wa+t3c5Rfgcg1gZ2lJZiw+8NXyh
- sOeU2EZ8DVSDyAOmx4vzJisCOmjdbw/AlIZTGm4GMUrA0fRisThwNH+
-X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
- pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX17O3P4ULINAZ
- sgjc7xzDpzCAHdX93wAlBQxcOehw1UVdohw8L1ANhxT016iN+7Q1jzntwMxlOU/M0AClFyrSeD+
- ESRiKlk8N/wQLTu1MQFDiDT/Iw2ERZ+ASAA/uX5+DVskmSkyc8AEF87DOeRzUzTfUhK3aIiCrcO
- up8zTGOWMbX2Xh0SBtsLvDKHLCcNGZcULy2l/GaaJhelsBb54+afGmHWElLf33CzuwRMCXD9xlv
- abSn0r/OD3tPaOVy0tNQDp0ro6vxtmIiMe4sXT2T8hXiTrnXu8R9BbN5KnXpiSDp69EsxmvJF9W
- R4vEZHpGN2pcHAIWqpj4DyAuNlZSGGOvEH8O+iq3koq3nm94mj9kHAZasAwG/z/orhgrhXWBQQH
- xntWMZY4VEtUgjSbcsMpJxm1vJBii1b/VfZxbNQP4JXInxZdFwjqFeakVWoYUW6VG7Jg9/WoJOY
- BN3g0prlghRL1l8AuQA==
-X-Authority-Analysis: v=2.4 cv=ecCo7LEH c=1 sm=1 tr=0 ts=6b1bd65c cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=lCWEfuFUYIIHy-HYLagA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: 0n-AtjxzNxk2gOB6gOsiHS3E3W4ahKDI
-X-Proofpoint-GUID: 0n-AtjxzNxk2gOB6gOsiHS3E3W4ahKDI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX9Jvfn8RJssYp
- Gk4kBUrTGqKCdJtW+hMUp5N++ObeAtcVFBpMGDUiMY2Ja5VFbDBhgzg0EhqyqgaVb5m4oPc/JeO
- 6Fz4SKbnZjoujNYxKxvvyRQBfYO1Tq0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015 spamscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110043
+Message-ID: <20261211-i3c-bus-timing-binding-v4-1-28f730952557@aspeedtech.com>
+X-B4-Tracking: v=1; b=H4sIAFHWG2sC/x2MQQ5AMBQFryJ/7SdagriKWFR9vIWSFpGIuyury
+ SxmbgriIYGa5CYvJwJWF6VIE7KzcZMwhuikM10qrRQjt9wfgXcscBP3cMPH2pRSWCNZXlcU483
+ LiOsft93zvEWtCi5oAAAA
+X-Change-ID: 20261211-i3c-bus-timing-binding-8a6e4cae0387
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
+	<Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Miquel Raynal
+	<miquel.raynal@bootlin.com>
+CC: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
+	<linux-i3c@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Billy Tsai <billy_tsai@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986459; l=6717;
+ i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
+ bh=UrBP9CBOyBJT167BH/H64et8pLJApwrPndz0cac4QYw=;
+ b=0mEXo9S7GhhEUeCzn777Lz9LP6QhVv8EfeubQWojAXodywpbyncIaklBqU5kwpKNib3boIxih
+ lUK8oFO821oD+egla9zIG7eDGr0c45Je4cRZvvqbBgqe70jnfCJt6cf
+X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
+ pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+The push-pull SCL period is normally derived from i3c-scl-hz, and the
+tCAS/tCBP periods around START and STOP conditions from the SCL low
+period of the applicable bus context. The open-drain SCL period, the
+push-pull SDA output hold time and the clock-stalling SCL low period
+come from controller defaults. Board-level trace length, pull-up
+strength and capacitive loading can require different values than
+these produce for a given board.
 
-Nord's DP controller is compatible with SA8775P in terms of register
-layout and clocks. Add qcom,nord-dp to the sa8775p-dp fallback group.
+Document properties to override these, naming them after the MIPI I3C
+Basic Specification v1.1.1 timing parameters they adjust:
 
-Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+ - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
+   tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
+
+ - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
+   tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
+
+ - i3c-pp-sda-hold-ns
+   tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
+
+ - i3c-cas-period-ns, i3c-cbp-period-ns
+   tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
+   Parameters). These carry the protocol minima as constraints.
+
+ - i3c-sr-p-scl-low-period-ns
+   The SCL low period held while a Controller stalls the clock in
+   the T-Bit phase before a STOP or repeated START, per Section
+   5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
+   specification describes this requirement qualitatively and does
+   not assign it a dedicated timing symbol, unlike the other
+   properties above.
+
+The SCL high and low periods together define the SCL period and duty
+cycle, so each push-pull or open-drain pair is overridden as a whole:
+setting one property of a pair requires the other. Any property left
+out keeps its default.
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- Documentation/devicetree/bindings/display/msm/dp-controller.yaml | 1 +
- 1 file changed, 1 insertion(+)
+These board-level I3C timing overrides were posted as part of the
+AST2700 I3C HCI series. The DesignWare I3C master driver needs the same
+properties [1], so the binding is posted on its own here and the
+AST2700 series will be resent on top of it.
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-index 094a6383bb77..703971a506be 100644
---- a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-@@ -34,6 +34,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - qcom,nord-dp
-               - qcom,qcs8300-dp
-           - const: qcom,sa8775p-dp
- 
+[1] https://lore.kernel.org/r/c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com
 
+Changes in v4:
+- Post separately from the AST2700 I3C HCI series
+- Use folded block scalars for the new property descriptions
+- State in the commit message where each default comes from and that
+  the SCL high and low period overrides are set in pairs
+- Collect Frank's Reviewed-by
+- Link to v3: https://lore.kernel.org/r/20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com
+---
+ Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/i3c/i3c.yaml b/Documentation/devicetree/bindings/i3c/i3c.yaml
+index 5603f2e7807d..fb758f18e44d 100644
+--- a/Documentation/devicetree/bindings/i3c/i3c.yaml
++++ b/Documentation/devicetree/bindings/i3c/i3c.yaml
+@@ -57,6 +57,85 @@ properties:
+ 
+       May not be supported by all controllers.
+ 
++  i3c-pp-scl-high-period-ns:
++    minimum: 24
++    description: >
++      Push-pull SCL high period override, in nanoseconds (tHIGH, MIPI
++      I3C Basic Specification v1.1.1 Table 87). When undefined, the
++      value is derived from i3c-scl-hz.
++
++      May not be supported by all controllers.
++
++  i3c-pp-scl-low-period-ns:
++    minimum: 24
++    description: >
++      Push-pull SCL low period override, in nanoseconds (tLOW, MIPI I3C
++      Basic Specification v1.1.1 Table 87). When undefined, the value is
++      derived from i3c-scl-hz.
++
++      May not be supported by all controllers.
++
++  i3c-od-scl-high-period-ns:
++    description: >
++      Open-drain SCL high period override, in nanoseconds (tHIGH, MIPI
++      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
++      a function of i3c-scl-hz; when undefined, the controller uses its
++      own default.
++
++      May not be supported by all controllers.
++
++  i3c-od-scl-low-period-ns:
++    minimum: 200
++    description: >
++      Open-drain SCL low period override, in nanoseconds (tLOW_OD, MIPI
++      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
++      a function of i3c-scl-hz; when undefined, the controller uses its
++      own default.
++
++      May not be supported by all controllers.
++
++  i3c-pp-sda-hold-ns:
++    description: >
++      Push-pull SDA output hold time override relative to the SCL edge,
++      in nanoseconds (tHD_PP, MIPI I3C Basic Specification v1.1.1 Table
++      87). When undefined, the controller uses its own default.
++
++      May not be supported by all controllers.
++
++  i3c-cas-period-ns:
++    minimum: 39
++    description: >
++      Clock-after-start (tCAS) period override driven after a START
++      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
++      Table 86, Figure 144). When absent it is derived from the SCL low
++      period of the applicable bus context, clamped to the protocol
++      minimum.
++
++      May not be supported by all controllers.
++
++  i3c-cbp-period-ns:
++    minimum: 20
++    description: >
++      Clock-before-stop (tCBP) period override driven before a STOP
++      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
++      Table 86, Figure 145). When absent it is derived from the SCL low
++      period of the applicable bus context, clamped to the protocol
++      minimum.
++
++      May not be supported by all controllers.
++
++  i3c-sr-p-scl-low-period-ns:
++    description: >
++      SCL low period override used while extending (stalling) the clock
++      in the T-Bit phase before a STOP or repeated START condition, in
++      nanoseconds (MIPI I3C Basic Specification v1.1.1 Section 5.1.2.5
++      "Controller Clock Stalling", Figures 19 and 20; no dedicated
++      timing symbol is defined there). Kept separate from the push-pull
++      SCL low period to satisfy that requirement. When undefined, the
++      controller uses its own default.
++
++      May not be supported by all controllers.
++
+   mctp-controller:
+     type: boolean
+     description: |
+@@ -67,6 +146,16 @@ required:
+   - "#address-cells"
+   - "#size-cells"
+ 
++dependencies:
++  i3c-pp-scl-high-period-ns:
++    - i3c-pp-scl-low-period-ns
++  i3c-pp-scl-low-period-ns:
++    - i3c-pp-scl-high-period-ns
++  i3c-od-scl-high-period-ns:
++    - i3c-od-scl-low-period-ns
++  i3c-od-scl-low-period-ns:
++    - i3c-od-scl-high-period-ns
++
+ patternProperties:
+   "@[0-9a-f]+$":
+     type: object
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261211-i3c-bus-timing-binding-8a6e4cae0387
+
+Best regards,
 -- 
-2.34.1
+Billy Tsai <billy_tsai@aspeedtech.com>
 
