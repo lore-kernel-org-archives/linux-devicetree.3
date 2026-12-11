@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796976123;
-	b=BK3FtuFRxRonz1tfexmkHWHRNs/g2FUN/2fAdKj2PJGSjxwuJCJz+jfXbgiQb8wIpgTR
-	 yruzhILVGisXKEJyAYciUJ2gIbuib7oqMCPjRjwN9gn29qb5MgIcsVApiYzAfAnJZOsu2
-	 0ettiUFHKja8o9/YmLTpCaUc7h7RTGYOWVa8Ciw+0v076TQ9NM3V7ahJInIk92a7DZNMF
-	 Wno1MBIrbC4fkF7WYaIVAwvZfdNVpu3+meVCEUqvDnTajxX/eqmQrGCvGRtXydNUlPiqN
-	 p7KRskQixDsPJqTuZ1Mfo29Uw6AOz9yval7DjKvrFZp/E7bWESKlXQhICinA/wnikLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=flmH1tlC5VKXlByZ+Yt9f2VaPYbp7DvpvL4j3XyEyJk=;
-	b=u4yeKrcPmQU+dyCktgz7jzLxDTOaOtOCw/Z9HkO9mk8Sf/0GdE+Sh7BvHMvxVTnG+vWf
-	 kDYaHiHG9nFtSveIqg6M1vnLUKu6FONluQVbhh1IR8Wxo8IjT56Wgn5CSJ2Fsf+qCO1X2
-	 XHOxAA+wnrGVZLZbYvDeArYbWIni8EQ/AWxJCsZENxPDbib3vyTOzX5t8y9sb1SwlXkxq
-	 sU7B5XPxTQtl6fwF8mMAyVyQPGDF9OwjvPHuEFEun9W0zY2ms/Vh//g0gf/9Q9+xr+Pkt
-	 zlei87wr5Fsbn8C3peaxJBYR4+KVIuRjrI671qqZy6EzDjgGk/Pi1IEMv3F0eBTCWBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Cuif6kQL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796976208;
+	b=pxLJe6hbvQ9569BWKSqOlET/xffPG8/+oVgvZf0C5kCU0uUxwZWtzyP61feLIEwZ8WBY
+	 ELIRrjA/EdyLkmNuyp38P58fm+jzR706P2JE+FZs1CcURlV1aa/tZsOFbIJAbqAXzFiEo
+	 qJolX3d4IGFN5BuMxjP/argHwLWVfwO7iYll+S7GdGfWOIkcJAtKzXR/MDLhfm18p8OH5
+	 UfO38izjUqlDGtxdoJXl8gJ/Lyfc3iqArsl3W4b96NkShh+tfmPKDtofXK4x1CwqLONvP
+	 eq7Ra25z5XjlGrm3K30gktlmUOIMXZBbo8wwZ2NhoELBvJdgMs/KZLZJZDWN1abOdZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976208;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6PFDCA7+MNb1EGZaZt1wzEvguJ6DMr5xfhYUbCHQA5U=;
+	b=W9WbF8HbrjE+0f1ITj+dxEhxudaxRzcUBzMYojS2WmFCehkblvE+aDipI2+GeoCkdmzP
+	 fmooSUmamGnI1KEyDr3QB0Mxp3vBNN3ctV+iPan9i45hDynr2de3v8nIh/plVXGIS+PGn
+	 YBuTZ+sncl96F2pPGDowswECR0tFWCc8WFgyrlnmvTiiERKgimB14TBPizS5UUaObpF0I
+	 rEAd9P/8sr7pRZEcDIX5tDVAMAJqcWCEC703vshSwqhmxMokpFIIDZ+4pTk2BLHJP+mwe
+	 JviPJsYV8xBZg/zsaHXxtllSTfpaQ76RCbcyrbhd8dDWs99QMRID8Ma5AbpFMET48mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VmFx53p4;
+	arc=none smtp.remote-ip=210.79.60.128
+Received: from mail-m60128.netease.com (mail-m60128.netease.com [210.79.60.128])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC59606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC59606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C17606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C17606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Cuif6kQL
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so485739e87.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 00:02:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796976121; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TltuiI2gQ7TqqAjStstGpuPzAkBvnsQoKXlgthGoVNxhq4vJXk6O7AxYYFjzthIFJL
-         azilqD1jkb/alGRYd0mHHlFEgliu225V5K9jCWVhNwVpBIl9aWEn8hWFMlrAlq4gft0z
-         Fcihnwx2iS4qlgj3USC1KASLsoJusORCuCnDhA2ghXTx7ZzICY5ujKtvJSscko78hdbM
-         c6R2VmAcnjo/xVSdpikKS7ro8lzyu2qhwARQsQPa11WFF1Ceetf016qhEmMWm7MbbbMl
-         NgoefgrG4/7XzjVdj4uJU/aU2/SlvqzLTN/IbsBsaxBa4Sb6XqKcCEI3Gs80gJdsH5Ty
-         QILA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=flmH1tlC5VKXlByZ+Yt9f2VaPYbp7DvpvL4j3XyEyJk=;
-        fh=FYXI9HblTAXwHH/ScWjC9yzZrEXLhMi/T/I9kjUx+VA=;
-        b=P9ynvItNvKGIoMDKE3Bel91NesFFVyPpXx+GO6QGmCGRqkvVvl6jVksXCzCEcrGyAw
-         e8D4AqU9iTTwKYZ1qxPjyQr/lpb6WQZVYjYsNJhPhT1eKOpRSoy+y+BqgVsqmWHUDN6r
-         I7vrsYMUBTi/RAHxXfGLJn2W5EGPMPao8YQZOf6obyQv3uzCsynhtUIQwQMNJ6EfgX0C
-         /QPK49wb44uB3uanQzYcHGLDWqVSTYZm+8Q+ownzrvYoSqUaAzI6vEp6x1vnxN7ooq1E
-         YRG7nMa92oS4Gr+oVYYElUOrw2x18Zx5fo5h7OMTFwuV8u6r48fPVt2AjiVmBSgAc1ej
-         mWsQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796976121; x=1797580921; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=flmH1tlC5VKXlByZ+Yt9f2VaPYbp7DvpvL4j3XyEyJk=;
-        b=Cuif6kQLslr9uS3VPLl/MoNgeci037tYhzv1RF3+x8mrHbmsqLEJD393A0Cc/CF51h
-         Qzv75Gnu4aVAvO/zCQ/z4wnXscKe8L6ERw5V9PEJB0xolXjicgOAvceLQ+1fUieyH51S
-         5qrBxtisP+pa8gTCXp5Xn/ZqhJp63abJkkNuc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796976121; x=1797580921;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=flmH1tlC5VKXlByZ+Yt9f2VaPYbp7DvpvL4j3XyEyJk=;
-        b=StL6o/XK9PkkP1aidVZvjDfSjHqYLKCAVFHW2B5xBLKuYDc4HxqE5UhULyDMScXxeL
-         WTG1I7JI+AiDzZp939YBQZOo5HzfOY56TdCYnsv+bbn06buvxENqYmKGFTExWzktvLXS
-         NKN0pF1Oih+fNgAiIUxmk8WNgUG66qorxQIXxcnqtgR8nT6d6GxCv5hcWDP71K4ZN0gr
-         zdJEKVtRtq9M699zASrdC4eKU89yDhIkDO0cb4l2mgDdKFfDKRF+a7LUrm4UKnr+J2fy
-         Ftq+M3qU1g+jCGWz7HunYvL6Y7r+oaPMjMTMWnVQlhGbv0Q3aMmBysQpdAGE7zeff2M0
-         WXzw==
-X-Forwarded-Encrypted: i=1; AL+hErGIp9onmjt1Tk9MKxX5iE8jgebr4JTbf+EmcJ1ZMAWMwO8I2YVG9lJw+6dPcOqbGAhjp5CNULBm2/TK@vger.kernel.org
-X-Gm-Message-State: AB4q+uEED6TsUN+bBpvIyGY7GEsC9uUxQmgfJB9HxiBIGCNiS5S9Ohm6
-	6gD3ovCKOxp5DjUQDMWljxUPd57FsX958WraQqqmc/4kuA2oddESyuhC5qskUBghas0+azTDx2/
-	9y7BfgdXq5OtyFA50I3HMNaBaItRpYqy/SMW6K9r+BXRmOO7O5p/oRdL9ug==
-X-Gm-Gg: AZFdTZcFdNDaQztJCX2Ce84XlSB9GHJJvPBAqEnBrauvg1r+4n7YY54rn8dQPqAgb4I
-	ZrRFuM47/B0lYCxtOseJP9HkdFgy5v52b1+1tFhSk5Yl39A7wpZAHGj9ji2Cwp8DUgbGysNaIvw
-	9rO9rhbAdO1L/+cnG7sfGlUIIfi9z0pIgblUztWya1ojNtGGseiLFkLts2NVr9A3t2e11zesEe+
-	po3deBUx9TluexuB8bsx4md0mUmnDG0e7B6an3HaLjq9u8+XVPcbvrW1FkeqqL8UNsoYer9aR86
-	TL3gvz2xbzVY6X4M3byNe3gNaP/igPjO11xCwZKC01aZIODJNcTPTTwN3vDNHnbmTMsDKDRzVB2
-	/msjpMHJ5dPXziWH6P1fIzZUL9NhNfJYpUxkP
-X-Received: by 2002:a05:6512:131d:b0:5c3:3614:c404 with SMTP id
- 2adb3069b0e04-5c50556bf08mr426264e87.60.1796976121017; Fri, 11 Dec 2026
- 00:02:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VmFx53p4
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7092d4bf6;
+	Fri, 11 Dec 2026 16:03:16 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Niklas Cassel <cassel@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH v2 0/3] Support using internal reference clk in SRNS mode
+Date: Fri, 11 Dec 2026 16:03:08 +0800
+Message-Id: <20261211080311.4020096-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,58 +62,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260826094950.1088288-1-herve.codina@bootlin.com>
- <20261210164033.645863-1-r.mereu.kernel@arduino.cc> <20261210183801.247a46d1@bootlin.com>
- <179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
-In-Reply-To: <179692772376.542836.16556701436276040902@ping.linuxembedded.co.uk>
-From: Riccardo Mereu Linux Kernel <r.mereu.kernel@arduino.cc>
-Date: Fri, 11 Dec 2026 09:01:49 +0100
-X-Gm-Features: Aa3M54rcO84gxf-PjC_wnKnAwwQDX2U2XYwKn9YBgnxvGf_hkZ_wcqCZdV2fw6c
-Message-ID: <CAKA1JhbeyJ=fV4jEFQ+vBvmhLFpYgSUdQRkN4X7MeK79rOpr_w@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 00/74] Add support for dtb metadata and addon device-trees
-To: Kieran Bingham <kieran.bingham@ideasonboard.com>
-Cc: David Gibson <david@gibson.dropbear.id.au>, Herve Codina <herve.codina@bootlin.com>, 
-	Srinivas Kandagatla <srini@kernel.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, l.rinaldi@arduino.cc, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, David Lechner <dlechner@baylibre.com>, 
-	Ayush Singh <ayush@beagleboard.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Hui Pu <hui.pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org, 
-	devicetree-spec@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26420b94a03a4kunm1bf4ae87219cc6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVk5NGkoaTElMSh5NS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=VmFx53p4yagS9lO/jYatjAjZ9EbpZ+Vh12irl9hIFYXbNQr8o+29UHpI8WNOZOsdTEOHwErKURF5ANIRFUD6pRGROs/ZTaV28H+Cy/bTv66Fu1ufClOmTwoGwefOxSW1y6siydYu2+e+eZyzzoLBHS4Z4f9fEb/JDmZxBWyJvfA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=6PFDCA7+MNb1EGZaZt1wzEvguJ6DMr5xfhYUbCHQA5U=;
+	h=date:mime-version:subject:message-id:from;
 
-[...]
->
-> Well - I guess I should share what I have worked on too.
->
->  - https://git.ideasonboard.com/camera/dt-overlays/pulls/25
->
-> I got stuck for a while with things not compiling, but that pr now has a
-> compiling dt-addon for the imx708, but I haven't got as far as testing
-> on hardware or applying yet.
->
-> I was going to try to integrate more module examples and try out on a
-> combination of boards.
->
-> Looks like Riccardo has beaten me to doing the UnoQ ones!
->
-> But that's very interesting. I have an UnoQ in my board farm so I can
-> test and support on there too.
->
-> Riccardo, I'd love to see your work in progress and build with you
-> instead of in parallel!
->
-> Is it public ?
 
-HI Kieran!
-Warning! It's still a work in progress.
-Here my repos
-https://github.com/arduino/arduino-device-tree-overlays/tree/addons
-https://github.com/SuMere/dtc/commits/overlay-exports-gh
+On RK3588 a PCIe3 PHY port takes its reference clock either from the
+external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
+In separate-reference-clock (SRNS) mode, allow a port to select the
+internal ref_alt_clk instead of the external pad clock.
 
-feel free to send PRs.
+Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
+PHY0/PHY1 ref_alt_clk gate clocks.  Patch 2 programs ref_use_pad per port
+and rejects an internal-refclk request when the port's two lanes are not
+both in SRNS mode.  Patch 3 describes the ref_alt_clk gates in the rk3588
+DTS and drops PPLL to 100 MHz, the clock they feed.
 
-> Kieran
 
-[...]
+Changes in v2:
+- disallow the internal-refclk properties on rk3568
+- require the five ref_alt clocks when an internal refclk is requested
+- program ref_use_pad for both ports unconditionally
+- reject internal refclk only when the port lanes are not both SRNS, on RK3588
+
+Shawn Lin (3):
+  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+  phy: rockchip: snps-pcie3: support per-port internal refclk
+  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
+
+ .../bindings/phy/rockchip,pcie3-phy.yaml      | 44 +++++++++++++++--
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
+ .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 ++-
+ .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 48 +++++++++++++++++++
+ 4 files changed, 94 insertions(+), 7 deletions(-)
+
+-- 
+2.25.1
+
