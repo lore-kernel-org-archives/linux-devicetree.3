@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978764;
-	b=WtN7zAKJ2Y5tEOL6TV4GIoid96clOC4E6bw4doJxt0TGqyN8OoYRRHsVTd0bcb8HqBcU
-	 oVkIgXAIhm+UUpTuxLuYFloKnk9A5c+hQQ5Mhfw4jD5R2OmNZgDLM5M+ssXgC72Z7TFSp
-	 57Fv3juNwy23iHR/s4o+xquLVOuhoP/kTQcvBzoxAUgKSyJyU2vpbD4DAZ5hxs6Dtjo3C
-	 KjVRXHMpN2t1PkJDsBMNbF/VHOSjrPHhDnCsJiwroPrWQBUg3S8Jxoz6nIRowBj/hSGPS
-	 1WdKOESF/dBpXfpwWeEDXa0rYTdv4k3bPXrYo5nfUYC15Ab267E38zWG8OjpWvjyn4A==
+	t=1796979292;
+	b=i64lbhIMBwbix6BpA476QkfkLX31uoiIQ9f5SM4uCalbCWU470yjfKXvmD/Fo26gi8Xs
+	 rVb5MeebNRxzpnuibA+F2BeHEd29K8RR3ufo6H368evCRIXJj3eRtUxCmqD37mBJVcFK1
+	 7tN821yQu1wQoFc6qSCP+ktKpGruGRqagNccFEdNlNC26zLx1CIgRue+eSFOt6n7KTBgi
+	 /Z6pzZcKJm1NrbIDJ6ttcqcLX8J/lGB8/cvaqsi6rZ5Ec0ABU947hgGLXShDRBDThZ9Mj
+	 yRm9UUVcitwOcFlVCT8R8bKne/LpVdQUPfSKLC7UE2dicZf1Qhm7J/vcpld3qUOEXgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978764;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-	b=wNfQsjAmSQCDwPFYvdQWSF+Aa2Q/M4G15/JAl1O5loK/o/GmHL0OzrlHb9xYnSN1r5h7
-	 qhm4BR57FEr9GL1SO/BMY1QJKsmsnzHW18m4krRRWDqABU41pKpkebpvHJyQS3T7D1tug
-	 gW70Bo/whSd3/NmnOEM4iK3jYX4Lr+7cmS+qiiBd7eQ2uZHWwQjbhUSJk2q9dczEEYiY3
-	 Fl+x//3wXqxxcL8NEBYd1Ox+35fyjc+Gm7wEjVdMO/eyt/41oE+Wl3xo063YXOX1lXp+9
-	 FewQXDbI5PKf+of2yU1Gi32S0Bz9RlpMKz4aw205RiqRt8v/loy01HwaTvN+oiMEjlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RFjpvsBEQDrRhT7gUE4rg7DrkzWnfAjZYItoYj+zLq8=;
+	b=gVhAY//VU53yY9Jxmsf+4FJHE5LxEOYbDiU85QNaI7INDT9pDdFgbxc0FC9rj765BYwM
+	 gNXnXBPOVyafUAphusVlDmoyJ2QINOuKaTIqiUEw0fZjSa+PXTKO4xnPF50LMziJbTAuo
+	 0GjQIEV4DCHtpm4NRPgxsx5XuX4rwBQQ9NoGP9avm4Ck1dLYw4tXKlRtQKu9qd8DjP8cu
+	 Qpdy2VSri84usmY86wXDuk05zlQy5z11OEo4veNkgIqnDaWaQiKSsxyCIeyJFPT1jldbZ
+	 n4xibhML2pXGlqLjykRUeCMJVEu7Smx8KKbuJanYExW2AhE8vVpwAc3hMbjeOYZFdRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rET4Uw6R;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15147606A686;
-	Fri, 11 Dec 2026 08:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15147606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EE3606A69A;
+	Fri, 11 Dec 2026 08:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EE3606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ABr1prIe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796978759; x=1828514759;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FPLTTFaqgGbimoTzMIaLIGzD82xK5g8e651mfTvZL1c=;
-  b=ABr1prIeBd8MSuBp9GPxefCIeGKKsGFhZ5MTFSHUAQ1ePofM6H9iHaNj
-   v7n3t9jP7Dqe1HG2ZOuABn4WzB08olbJx9mhL9m8+8Dq6dQc3qr1PIyAz
-   jH/MieXvMbf32R41GVr4F7Z3x43iDTZhSy8DCBmTvC9Gjm64S2wTmmGW1
-   n5iLdau3vXoSzOzNFdKbEu8zMr/WZx5euYl1aGugzgn1BiWU9XjyDArNE
-   YCXkfLlzbqwAzRLc/pN8a8g5DYFGRmXN9cKBzcdkw/fo87ctda/EE8wUF
-   sGcPlSLqnQB7CAlg9jSh7j+AfRxESlwcG9br1y5rGcm5ufDWzSEjE1B0r
-   Q==;
-X-CSE-ConnectionGUID: SI3KBMWdRlKOR6pDPdlEOA==
-X-CSE-MsgGUID: cmz1eUk3Sb2zRPE2vE1cUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5872560"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5872560"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 00:45:58 -0800
-X-CSE-ConnectionGUID: EIJn+kDpSYuLSqBtmv5R2w==
-X-CSE-MsgGUID: KHWSSIKGRzCUm9snpVqx0w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16227752"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 00:45:53 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbwGD-000000008pv-1iYC;
-	Fri, 11 Dec 2026 08:45:49 +0000
-Date: Fri, 11 Dec 2026 16:44:54 +0800
-From: kernel test robot <lkp@intel.com>
-To: Alex Elder <elder@riscstar.com>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	arnd@arndb.de, gregkh@linuxfoundation.org
-Cc: oe-kbuild-all@lists.linux.dev, daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
-	marex@nabladev.com, changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <20261211163734.QvXumxWf-lkp@intel.com>
-References: <20261209141839.1235590-4-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rET4Uw6R
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id CF9AF4015B;
+	Fri, 11 Dec 2026 19:54:30 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796979270;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=RFjpvsBEQDrRhT7gUE4rg7DrkzWnfAjZYItoYj+zLq8=;
+	b=rET4Uw6Rt+O7RsYdFYb0rSzOc2jyosn3tmmd3tCfucbnyBhn+zu3BK20cWCrIyaxtE4Ok8
+	4WGL6ya6256/4u7yJsH7qudjzaQm7cBZE7WvPFo4dFpSet1Yke2gmRvY66PgbyrK+/DvYw
+	za2t0dg8M4kxKdFHEXh1iOzquKjh257OAo+S+kdMBOuLS6vetS8Cna22tbEoZGuqeHFNpx
+	y4VSWe3o4jsgxkoacvCf86sJBgOtAZ2B85mZ9zFBn4+thcJUjgoIeSfWAlp/2dWdob9lEq
+	C/Va9jjwfSfgUDZykYSqZdxQcyUHUyNU+o+B7PNVqo3couk9co2q/BJk5HTTaA==
+X-GPT-Reason: legitimate. The email is a technical kernel patch
+	submission (Linux kernel development) which perfectly aligns with
+	the personal/professional context of the recipient (alastair@d-silva.org).
+	It contains highly specific technical data (device tree bindings,
+	SoC registers, and commit hashes) and links to the authoritative
+	kernel.org domain, which is consistent with the sender's identity
+	and the content of the message, showing no signs of marketing, phishing,
+	or scam tactics.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v4 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+Date: Fri, 11 Dec 2026 19:54:28 +1100
+Message-ID: <20261211085430.3084217-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,86 +82,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Alex,
+Add initial devicetree support for the Xunlong OrangePi 4 Pro board
+(Allwinner A733 / sun60i-a733).
 
-kernel test robot noticed the following build warnings:
+This series enables the UART0 serial console, SD card (MMC0), the
+AXP318W PMIC on R-I2C0 with all regulators and pin bank supplies, the
+external HYM8563 RTC on R-I2C2, the 32.768 kHz RTC clock, and the
+status LED. Audio, WiFi, USB, and Ethernet are omitted for follow-on
+series.
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+This series is rebased on linux-next (next-20261209) and builds on the
+following unmerged prerequisite series:
+- [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+- [PATCH v4 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+  https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.com
+- [PATCH v9 5/5] regulator: axp20x: add support for the AXP318W
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+- [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
+  https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+  https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-0@gmail.com
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Alex-Elder/dt-bindings-toshiba-introduce-toshiba-tc9564-clock-yaml/20261209-081834
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209141839.1235590-4-elder%40riscstar.com
-patch subject: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-config: alpha-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211163734.QvXumxWf-lkp@intel.com/reproduce)
+Tested on OrangePi 4 Pro V1.3.2:
+- make dt_binding_check and make CHECK_DTBS=y pass with zero warnings.
+- Boots cleanly to /bin/sh over UART0 (ttyS0 base_baud = 1500000) with
+  internal sun6i-rtc (rtc0), external HYM8563 RTC on R-I2C2 (rtc1,
+  verified time set/readback via hwclock), pinctrl (all pin bank
+  supplies resolved), AXP318W PMIC, green status LED (heartbeat on PB6),
+  and PMUs initialized.
+- MMC0 hotplugs and reads cleanly in 4-bit SD High Speed mode (50 MHz).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261211163734.QvXumxWf-lkp@intel.com/
+Changes in v4:
+- Rebase onto linux-next (next-20261209) and A733 SoC DTSI v7; drop
+  merged pinctrl voltage-mode v4 and AXP318W MFD/binding prerequisites.
+- Collect Acked-by: Rob Herring (Arm) <robh@kernel.org> on patch 1/2.
+- Address Chen-Yu Tsai's review on patch 2/2:
+  - Add &pio and &r_pio pin bank power supplies.
+  - Switch AXP318W to interrupts-extended and list all input supplies.
+  - Fix dcdc2 to 0.8 V (vdd-sys), rename swout2 to vcc-3v3 (without
+    always-on), add dcdc1, and describe all remaining AXP318W
+    regulators (with empty nodes for unused ones).
+  - Add CPU supplies, 32.768 kHz RTC clock (&osc32k / &rtc), green
+    status LED (PB6), and external HYM8563 RTC on R-I2C2 (without
+    interrupt, matching the vendor DT).
+  - Enable cap-sd-highspeed and cap-mmc-highspeed on &mmc0.
+- Link to v3: https://lore.kernel.org/r/20261130052956.216825-1-alastair@d-silva.org
 
-All warnings (new ones prefixed by >>):
+Alastair D'Silva (2):
+  dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
+  arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
 
-   drivers/clk/clk-tc9564.c: In function 'reset_adev_id_free':
->> drivers/clk/clk-tc9564.c:233:27: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-     233 |         unsigned int id = (unsigned int)data;
-         |                           ^
-   In file included from include/linux/device.h:31,
-                    from include/linux/auxiliary_bus.h:11,
-                    from drivers/clk/clk-tc9564.c:7:
-   drivers/clk/clk-tc9564.c: In function 'tc9564_reset_auxdev_create':
->> drivers/clk/clk-tc9564.c:255:65: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-     255 |         ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-         |                                                                 ^
-   include/linux/device/devres.h:283:49: note: in definition of macro 'devm_add_action_or_reset'
-     283 |         __devm_add_action_or_reset(dev, action, data, #action)
-         |                                                 ^~~~
+ .../devicetree/bindings/arm/sunxi.yaml        |   5 +
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 371 ++++++++++++++++++
+ 3 files changed, 377 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
 
 
-vim +233 drivers/clk/clk-tc9564.c
-
-   230	
-   231	static void reset_adev_id_free(void *data)
-   232	{
- > 233		unsigned int id = (unsigned int)data;
-   234	
-   235		ida_free(&reset_ids, id);
-   236	}
-   237	
-   238	/* Create the TC9564 reset auxiliary device; called by probe */
-   239	static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-   240	{
-   241		struct tc9564_aux_data *aux_data;
-   242		struct auxiliary_device *adev;
-   243		int ret;
-   244		int id;
-   245	
-   246		aux_data = devm_kzalloc_obj(dev, *aux_data);
-   247		if (!aux_data)
-   248			return -ENOMEM;
-   249		aux_data->regs = regs;
-   250	
-   251		id = ida_alloc(&reset_ids, GFP_KERNEL);
-   252		if (id < 0)
-   253			return dev_err_probe(dev, id, "failed to get reset id\n");
-   254	
- > 255		ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-   256		if (ret)
-   257			return ret;
-   258	
-   259		adev = __devm_auxiliary_device_create(dev, TC9564_CLK_MODNAME,
-   260						      TC9564_RESET_DEV_NAME,
-   261						      aux_data, id);
-   262	
-   263		return adev ? 0 : -ENOMEM;
-   264	}
-   265	
-
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: 192b542778975589c1f14253d7c8e231e2d107b2
+prerequisite-patch-id: 02639240b498c48b74ca3e93d51adee8a026d9ae
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 80a1590722e9c90f88ebd4ff32bfd011536ec27f
+prerequisite-patch-id: 129550332baee9791b32a09885add2ddd776ee69
+prerequisite-patch-id: 6b539b0c08c83ce3a1cf46772e85e6ce35f1e21b
+prerequisite-patch-id: 308f6e6258700e6e4bfd2b2073003d1e2485768f
+prerequisite-patch-id: ff5cb9843a5ccff53d0b074c7b7bc9b53e08b22e
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
