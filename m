@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797009564;
-	b=zzWVQir+hh/8Hbsfp8n0n+rB9osP65RmTET8N+BVWisfgkOu2eMrwfAiVmFoa1qeI7oC
-	 PNGXvg5Hv//APny1fc6YesMmMkW7FbJDR+8LKFDSEJ84klxu5XlqIF+51XPSLxwgp6xLw
-	 Lwi2bujd3aHWOYP3+8NUjJCPL9rPmxWwuyNnF0T2woVlpX1SrkZfd7Q9S1gW4z//WLnT0
-	 0DSVcNKHg0oYfsVar3E7lzobOAxj/A4t70Lm9Eq/IRKGhV55GX+rD19V8JZVTf095k1RM
-	 hf/y4HzrkVYBMPCoLEFbyWkcgVUDdfj+f6tz1Mga1U9vf0M7rHRbmi/M9sabARdwvuQ==
+	b=YrA0nyKhvvsdqjZMWNtJXrVIRqAhv+sgPtTO6SSUQd1EzR07a/bG3zPFLnyn2bYCwRVF
+	 qYF46hw7uwYYClEdAVzETOw5hvkic9jSIt2d9pnN6vzxlfKwSbwov+8zYXibQbrOSbEkT
+	 ii9ylUG7/lQqUM5MN4TMOCB2ZrPFzSgznZ2yN4qNxEgodZ4OKcE85uM0JKGqpP7L0pjk6
+	 w+Swq9/Isc15RTRLo3jUshglvbQ/hxpN3Sgh4xDvEnPpYTVHZLBmJWZcz9HXMkH02QwmV
+	 SKDHI/QU8fzp3uvE8ZByyT9JofkTGEDblxpgvOJU3ByrS4TDlsRIrH3SvSRvgWEY7UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797009564;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oe3EgKvr9VtAd1/99k5GRvWpTDlAI8w1ci4Bk/A6RhI=;
-	b=wXQ4iYyeK4kuYV9WxcXIzI6TTNwOa+Ke32HpvJnmQ/TUwkumAuRdfkqkhDrCWlAtLovJ
-	 GIPKmtcC8bjYDyxqCuy2CVYdwCfsaxuqqBtIbOoDlPQkxoZhQvjux/H2DxTqwzZzEndQs
-	 JlmtGa8ufVZ308DjhBg1u/toMBjXq/arR1fFTipZky07MtkQ7FTPD6OIlZnnLRH1/gdOk
-	 P0vABi603svpUGPXaVCsEP9gZsNDtIUfnPuIK+V5752UdW/02pxxBud5WF8qxc0V6c+sU
-	 DWKbZiAEltAC/0iC76HA/TA6P/p4SE/wmhrhK5ZeSnFc5lksKsKaJ7okIet3xjwY9Vg==
+	bh=SMzguQ+fo6cTy6Yv3khhft29+3Y5rryBlXhatTWZ52I=;
+	b=CdZ3TK9ruOfbJUPquGDhRZMkUAP6pS/oK62NgkQDijfLZXP+7uWd+LiY9dyvcxfxACDS
+	 EZdUpFLX363k0MDZbdA18wjU7xcXh2ZI3pDdSW8e9gtYoWraXIDL+ZCxu0r0iyvEYaiHq
+	 wURapq0Dp1P1sK/1FJZmH9bC77/Qn+xgYXnw492yPgfvCvDbCOP199IG58Ecw/Z+o0XtL
+	 NR8eP51HLH8U7VtHcHM3/G4MztdUysD9VJNtJgT7dxn6mvx5+UTMwP0nsOVsazDKKWnxU
+	 GSmSyK5+JSpwyXW/KXhk/2Y6TGQQUUo/ShIcyhLvGzVjKv8O9o+jihBJ7brIk7FCS0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UTXYeG54;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Y9Rfa7mE;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F8E606A6B9;
-	Fri, 11 Dec 2026 17:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F8E606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E25606A32F;
+	Fri, 11 Dec 2026 17:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E25606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UTXYeG54
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Y9Rfa7mE
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 320F0234D0;
+	by mail11.truemail.it (Postfix) with ESMTPA id 0D999234D4;
 	Fri, 11 Dec 2026 18:19:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009561;
-	bh=oe3EgKvr9VtAd1/99k5GRvWpTDlAI8w1ci4Bk/A6RhI=; h=From:To:Subject;
-	b=UTXYeG54vmhUTcAwH9s9mzIHEl3BeTUZlmd8PLs8U8k9IMCNJzrZbM6Zc6Qfggo3A
-	 NBUJWxXf4iO1+fb48MxUek944+EtOwYMXr+HxjeOvGbY0+YKyLQqCtaN3tbkdc1EqV
-	 sjXggCPn+9YTqrrjbRxlnsc+4Xyw6xc+g3ZAObT/a2mpII2FMolxiudOxeLZeDRfQU
-	 vg41fduTxqiIIJTtiXkEhDwIjKhbHnUWAP72VNfkWDX6ejhBjLnvYqgjIFuf/pw9nK
-	 QvnLgF19q7zF5YzecjuYYq7yQCv56Tpi09OhUC6cdDJ7giX1B5LICpi52Vk0wYJfpg
-	 6wxceBTZv8isQ==
+	s=default; t=1797009562;
+	bh=SMzguQ+fo6cTy6Yv3khhft29+3Y5rryBlXhatTWZ52I=; h=From:To:Subject;
+	b=Y9Rfa7mE9V9k7PoXxox/eil7G/nOBk777qrzK0VvGRjowkvSqs5VhTIfnMKJYbEUC
+	 2WDS9T3iDonwRgvOyavXIYy6JVswaHQsH4an3GtlF5D3X7lHF+OkctGzDpTY47NTzL
+	 lKCLuQGYMIwONocYNpmO/ElS+QaeK/J4R0tWuZ3L/2oTUNpy1rHjmwQaiitNJ7/OG2
+	 tXOQFyA8dBNjcDNgdxYdXfI+FZYx/bI4fhyw0y42OrA1VjjCmDnSVOMfpno5AUB/oW
+	 cdwjZBFlwlVtICTQbtU4wG/Paz8BINxK+gkR7N+cv6NHgLmyFtk/1NcrF+V+2FEcQi
+	 m7Rjebio3NtEw==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Nishanth Menon <nm@ti.com>,
 	Vignesh Raghavendra <vigneshr@ti.com>,
@@ -56,9 +56,9 @@ Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 7/8] arm64: dts: ti: k3-am62-verdin: Add SODIMM_202 gpio-line-name
-Date: Fri, 11 Dec 2026 18:17:42 +0100
-Message-ID: <20261211171745.213077-8-francesco@dolcini.it>
+Subject: [PATCH v1 8/8] arm64: dts: ti: k3-am62p-verdin: Add SODIMM_202 gpio-line-name
+Date: Fri, 11 Dec 2026 18:17:43 +0100
+Message-ID: <20261211171745.213077-9-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211171745.213077-1-francesco@dolcini.it>
 References: <20261211171745.213077-1-francesco@dolcini.it>
@@ -80,14 +80,14 @@ iMX8M Plus and iMX95 already use for it.
 
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
- arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi | 2 +-
+ arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
-index 8388a4d1c54e..bde18cc5f796 100644
---- a/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62-verdin.dtsi
-@@ -934,7 +934,7 @@ &main_gpio0 {
+diff --git a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
+index 10e1227ff873..9a22e47394f9 100644
+--- a/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am62p-verdin.dtsi
+@@ -914,7 +914,7 @@ &main_gpio0 {
  		"SODIMM_58",
  		"SODIMM_60",
  		"SODIMM_62",
