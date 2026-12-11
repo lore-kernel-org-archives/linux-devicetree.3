@@ -1,93 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974735;
-	b=4Wb37FdkOd9osak67LJaxtJgU7oNe4IRoUhQmX8g/HbDrCyzkQl9v89rmmE/QrEUI0lE
-	 iBFJMeZE+KIDxtf9A7j+TeImD5g8FJwhr80D9K9M2PuJC82hzc2YT/WnVzvtF71xXEG1x
-	 9PPokTA+eht8qsCRGz6Oyot5sjMh+ty0aG25WLG8gXBF7yGkbdWKQcpHfvghNPHxit7BR
-	 97cYvznGSbf4USdU529izL1SMRPaydUzE/N4cguUFfzYGrYDESlr+Nk+P9bIrM9UjOx5+
-	 syVXiF8gB/oiuFR4qZcRV6j7wDxtOX3XtI4Wz6TRWlhW3JebXYkEWtTQKuZSYjjGXCQ==
+	t=1796975026;
+	b=f6ssrBl+QobxIbGgE11OTfFYlDWoQVEf4yK8NjMv62lgYm/hDSrEPxjMQLoechcqLRle
+	 kJsh56KX+OkgZ6D3ubR2aUiJEOdRIEHwnOlPLnEVOzMchHxuZkKAyPTRcB5We6phLXS4D
+	 6RWU5Yos9Ub3HRr09paZfEy7RjpICvwln9B55IzGYrelZbXr4xzcVDIRb4KeKb1lIXhEj
+	 HdfHJikKdUENq8y27wdXcI/hiUEOURVnVJd8pEeYtsdSsncVriUk1+2FUW9t6ZZFsWNdw
+	 MphWxcjpYJ/SWUV2QFYW6PhEOH52a+k8HZ0R+A3rMbwgJCJyVsx+FB4NQIjsaFlHNOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
-	b=2KjT14ZY8Zg3RdislYpjA18W0+iDHd/2JPGe9RtI82Tv49io4TXbjFPcWun9aqucbUOf
-	 NKYv1ReIWhDlQQ+N2dJB25d9lvTrDjJHGNsbt5YLx3fYAKQHpn3fZHgTSf/jmeipFK+zm
-	 9CH9VEnGAz4Hv4F16Xr+k0izVx+tZ6vGqOrEUzBuplEpMs4KlPVFuWVn+r+h4Id8SdAHp
-	 o8XaQGtIXYUX5gBj1dzUFac+/LDMEHxT1G3xILPdfK6n6jEa0YJ36gAo5a04RFs35gbjZ
-	 9usHl7JQL0pzeJInMlQAuL/rzZmcKPnI9nRDZ1g6w39Vqe9AK373r4oiVo5Jw3+Ooow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975026;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
+	b=ZWtpUvI9EZ+yS4dHRGZqKwGdtv4XVpb7sTCJ3L8mH4kiIagAUdihQrC4hj3jNvSVT3H3
+	 pchwhcRq84ivY04hefCy3x0/qeo2VAJH6Jxtr/sUh5cTT9Mo5tiyuFVDdsiGysbGbUwq7
+	 M9turcPbTUgCLvgfzUaMJsc5gpUoistLGlx3hcZPNvCyCSC2dxn5iLf+SgzVRtV0/Jxtd
+	 lQCrM8krUBLLHUl6POOerQAsUOaS1cw4eYLItoJE4Zo60bI7vtmu/lVWxgpQD6L/UeXp0
+	 mBf/LjocLiWzt2pr1IlqqV6Rf7j+/HwKBL3Wcaqj7KkQpFyJr3vY/XvzEY0mN7TxG3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AjozVrpu;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52476606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52476606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7DA606A327
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7DA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AjozVrpu
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f02f04a426so5260005ad.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 23:38:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TJ4wWmum;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aUjQScQS
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB6KEBa1135264
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:43:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE
+	8qdV3+wo=; b=TJ4wWmumLUXVUoILGj0a27sPtbbKrTBLkTxwNKrBK7T1UkvmtIu
+	6pMC8CXmZWyfqj/Wt1Fsq7amV7l7R/f4Zy9BTfHpDJf/8TQZKA7Rxqfxfaf+RlRF
+	poz39HwGP/kzc9H/p8AhZhFUZ1o4bQ46gpZY1SnlPNqaeHcnq3othbYhLtL+tZYw
+	h1cSe3KHbGv2XFGuMl2lGEezpz+bBRaUDXkaKpDaxFXSc1lmooh0BvGEyDslBlIj
+	oAoemss2fqk+uXXNui3gx3Z3SkZra3sIVlUrEQXyuqSRf/aqbNsboFAJK2IkxFc8
+	AxZpuqLu/K2plQ5cdbdnIvnF3R0PlqrYw+A==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf098s-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:43:45 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so340633a91.3
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 23:43:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796974735; x=1797579535; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796975025; x=1797579825; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
-        b=AjozVrpuwvXu8sulmXfwa8kEIRbUEkQgqGKM1AloLNi6s06Ygysa1vzR4tB/8pTW1g
-         U6EuG3oYegxYqW9JnQ4OV2C6Mtpuu718ZTwP6QLW7uGZcDwoLx+uHu2eatWvF0BdSn1s
-         7itFECHmsGo0GddsDSK8y4oxFsou3yrsMNgKs=
+        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
+        b=aUjQScQSVGS8tvHbrUyBrzLOXpJ2H3ut8sudA39Wn8OP+bFEWeGWxruDfWJ0f81mYo
+         TuTLgCkUfN/h+18ebGqAHi0X5wN+viyK7WKc2MEYTTx+9ioChb4tGsNPMe/V9D4JAfRS
+         CTT0obmiX9qsMamoMGLyOyBbaWF3ki3nZ3dklYpJaLZf+TLr7Tu6BVp4Id33yP8USIqv
+         7VvFrrpDwOJv97hajwRTm2W/UVsr8hlOaEPHG4GQnYS2BXvn7Pj3j8I5j6ezLDFsleoF
+         uIMMJvJhwsE9Ip/fHVbvnMwUhSYOUyWD7FUztnTgol+QyJ/cfXuU8EOLEYsXW/uDadgk
+         BC5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974735; x=1797579535;
+        d=1e100.net; s=20260707; t=1796975025; x=1797579825;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
-        b=IcDDCMOh0xrhV2r3nhO9JMufjWnWIRM5o0FidCAVMT9MHrkoJw/e9s9Qp/ijWHVDGI
-         i78eAJegPZrQn5rbLxXXKxNfbbILYZAJrDGM7icAfgE0ifcm6we6qngl0ryHYfdBx3tW
-         RP7b4P3Qgpx579isZuk5aCbXM6v/Xn6N6+Wc7rBkrX/ELRoRXwwDF2aBxz1/ysTqwoNz
-         kYXYXZ3jVSoB+S4j+ec/MzQnmg/12vzvBostd8nO65tOGi74xrF8wwocAKRi5Y+h6hWa
-         09GTCTizuWV3MS7RvgdRqV2LMgC+9nbewl/Popra9HqMG26LBW5zMAXQI5A5PprSm36V
-         mp3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEWnBopVLqtnHzlssozgQLoLugJoKfyGBDslOO+9bvgUfzOI4r1hAQyqtij98qQtH/WoFZuz4TI0dmx@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjVJXzkSjcWEl+pdJyyAyKH9hbL2QFQYu9blvtZUtjeKwtgsB4
-	o/6uj6yTilax14C/kwAyCcM+tl9Rw7F3alUnHLuZQv4mNdLFtBLiatqoEBYPfCzBHw==
-X-Gm-Gg: AZFdTZes2S9A491s+N0HB+hh3/UjwkhJpY62B+zDQi/bmhuzDSuv1fQF+yR7DreI4wo
-	5mNlRr+r7UJD+26rqXLN4LDLASlB3FpxKQ2eNWnOuOu7EYRPbMaAR//zldUjIV4eI/0l8TQwFjj
-	930R0M98WIdbQ+4Vr0w053AAW7ob84rdedDm7IpflmvgKLzzWmCUJk1p09uDlv+bA6Od5+0zmWT
-	eHc3PNXNVraj9Wk3WTuJf6R5mlXa9DBW2UXsigSfjot9axK1Pql7UyBBRQ0R+50FVxBW9Jj59rX
-	0oYgkqFBMLoey3V6Vy0l5fIADHNwN4qAtjukRDK99KERJBkvT41d/rcY57XssS0Rg+w4dDdvOey
-	RC6FF44AjxfCAhb+x3tw6vh6K+oCnqDzCvVsWPR1LNqZNXKziyGbMlHPIfPZxhVZ+ytfd8twYCp
-	8EvXk3IjhEctUjKiDHo9lI9c5igzyhmrIV4oRmLIzjAMm+WUQjE+0Srat7hoH0C/u0W47eACnfE
-	8ApQEsby3u6f3wwXvQd4EZtFKnEGCjSVQyssaAkT/K+8MOb42KOzz6Wo3zo8ZsqUPihIgGr4N4V
-	FP8+ax6j7cyjXQ6vTtmOLzCKB9fhx8ouwuTcgtwkgUhr7sAP6Lhf80lm5f2V0vXMEJj2jbp4RMA
-	2DQ==
-X-Received: by 2002:a17:903:1ac6:b0:2f0:60c4:9d1c with SMTP id d9443c01a7336-2f47bb206f0mr19930935ad.50.1796974734682;
-        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:71d2:95:b758:2c1])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d97710fsm10792745ad.20.2026.12.10.23.38.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH] arm64: dts: amlogic: meson-libretech-cottonwood: Fix GL3510 USB hub nodes
-Date: Fri, 11 Dec 2026 15:38:48 +0800
-Message-ID: <20261211073849.1659289-1-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+        bh=VkWf/THr7LfyF/uKy3znL+nitTbq17o0DFE8qdV3+wo=;
+        b=b2pnsAOd4qXqia+bmNUkftUpqbop2KQ2gWKdTpyb/jAbYocUD5N11o1JqRVT76F3eQ
+         BnPp4AdPJpDegPwfRgRW1KBiDZP2lAkhMWTQGmCyhq2jeACWABv5ZsJYS/QLKXT4h9pi
+         cPa8xww+kM2JHOFf3oJAptQRgQHG3N5pbzJAsgk+l9zH6rQBWawmUqC9Uh07hqkOS8Hx
+         4KvdWhV1y2eoXBwbRvz0iccjN1rE0wZuth44i8UTHAJsjD+ycX4M5cp1rn2RCQhPRLJ2
+         Zgy97eetAdzczCNALI1VdRplSGcTdE3Bo55UTA8+SvoX425xr7xCJEi1FvHilECygF6/
+         eR7A==
+X-Forwarded-Encrypted: i=1; AL+hErEoKlL43D0wCG6QIyAN23gTgQONDK2Hb+3Gql6+sixVPKk5rj4VGVFX/xYLFov9ojh8jvm19CaiJ85c@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMQzLswAj52olTupy5rt9T3BofVKRYjQ0JjPgP7dSaoWSdDalB
+	hJxZG08JwMZk7BHmUWvpGLS0sHBsWOWDw5mU/CdvOeXXt6ccFQNqw7tTeXyfD2g5D3AAltJwk+o
+	8765ltxQwZCCbog7E/bO5g0NS+5R07C3XjB5hD66HEQ9Xq93YsWsKKsi7uGGN6trU
+X-Gm-Gg: AZFdTZfY7WamNYh8cNBeieM8UviggtxBDdYWM5jOQ/8oXflsay6LzFf8f7jPoVKlj93
+	UAnrthdifQm2XE+mYih2h609DdkePIPh7v2KX8/hSiBw8uaVAl6nXi5c85To8Y3m2e0h7CrekBG
+	sGkyJ9SVcfxjw/idoK7WzNPxVravPQL1/c3hBSrfRoFmLTbXMpfaHd+pBolJB3HtfC4PWngE94s
+	gqwzOiAE4scNr2R2/ch+F9f0r84PTa8JE+AJQp0zdjMquE0AdTTSAghSMXjXGOB9UDJO8mLFDer
+	NA4BoynbeAvkRkL0oeaNZ9chF++TQh1JyXR+oJBTlaJB27PCZaX1Jkuk4zQUZUuWd+KwsH0g3lX
+	HVU3nfqMJI+df1CvXjuN1PJRIP7evyhg7aTc3pL/5lVCAJvEKI1mBX04L6yluRCew33bOKKKhJm
+	chpdUssuRVf8B+ewpCwO/bE05+sPurAwW3mqgdDp5+ZOE=
+X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524917a91.28.1796975024789;
+        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
+X-Received: by 2002:a17:90b:4b8d:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b8ba8041a7mr1524893a91.28.1796975024300;
+        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm2127133a91.12.2026.12.10.23.43.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:43:44 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD" SKUs
+Date: Fri, 11 Dec 2026 15:43:34 +0800
+Message-ID: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,78 +122,157 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfX7FGN9+w2gvgm
+ PU4A6FCS0DLFbtaoHeetehAhQamyNquXYXv3oXpxJsoQO8v1+3Rg48N1UnztOWp54IX0xM4Pu9I
+ FJe9h3URLRZnwIuhG4tN/uvngJt8kD4=
+X-Proofpoint-ORIG-GUID: 5qYPnGY_g3VfuygfULD_djr-k2hfWqiq
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMCBTYWx0ZWRfX0Q0jVaJWR3gV
+ l3j5p62E2FfoB0/AU0GgAcJFh5wX54qe5wJR2XEmh8O7ZLLBaFKwL6JaQ/KTbYDgzvhOwhFTR7E
+ q7fzs5U/DfBVeA0RWBRlolhxz7Cy2t5kLyn0hLxx1mXS1NrSsHtAAT1R/hJwDSU5lHeVeHkN7P0
+ I3UiGW2jPxW/75okT7rAU8gy0MUMq4N2VAc24qR/NQYvCumoUP8DrjmQ4F3bbPZwlOT98zWd8OS
+ DS2Gv1Yw7Ekvvu+wKav6pI4KWIOm5mVQMGrjhK8Ky+vUK1WgN85N7P7qPu3EZdCf036rURQpRYf
+ yUVzIG/qP9JhuQBHo0H2stn9IhyP0w5kLwEZUmcQGvHNGzRLiKQ94Q35crHGsdrj4fYra/3pPSz
+ uI9X451M6cN6PBu7c/2AJVwPsd80U6LNQOzzXep+e5dz0TzUqv3sYhyH1MN2z/BqkLvsc/JT+cs
+ +sgsOXCJ7QEsLzmSi8w==
+X-Proofpoint-GUID: 5qYPnGY_g3VfuygfULD_djr-k2hfWqiq
+X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1ba9b1 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=q3QdCvBA9fhNntr7U0IA:9 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110030
 
-The Libre Computer Cottonwood boards (AML-A311D-CC Alta and
-AML-S905D3-CC Solitude) use a Genesys Logic GL3510 dual-speed USB 3.1
-Gen 1 hub connected to the Amlogic G12B/SM1 DWC3 host controller's
-USB 2.0 host port (USBHOST_A, usb2-phy0) and USB 3.0 port (usb3-phy0).
+Nord lite SKUs, with code "AD" such as QAM8797P-AD and IQ10800MD-AD,
+have NSP2/3 fused off. Booting them with the full feature DTB results
+in crashes when the kernel tries to bring up the fused-off remoteprocs
+and the NSP2/3 CoreSight nodes.
 
-Under an xHCI host controller, USB device child nodes are indexed by
-the controller's hardware port numbers (1..MaxPorts per the xHCI
-specification), rather than the logical port numbers of the separate
-USB 2.0 and USB 3.0 root hubs. On Amlogic G12B/SM1, the Synopsys DWC3
-xHCI controller exposes two USB 2.0 root hub ports (raw ports 1 and 2,
-with port 2 being the OTG port) followed by one USB 3.0 root hub port
-(raw port 3).
+The "AD" suffix is shared by part numbers across product lines, and
+these parts form the Lite tier of the Nord family. Name the files
+"lite" after the tier, so that they describe the hardware configuration
+rather than an ordering code.
 
-Currently meson-libretech-cottonwood.dtsi only defines a single hub@1
-node with compatible = "usb5e3,626" (the GL3510 USB 3.0 hub PID) and no
-peer-hub property, placing the USB 3.0 compatible on USB 2.0 port 1
-instead of the USB 2.0 compatible ("usb5e3,610") and omitting the USB
-3.0 peer node on port 3. As a result, the USB 2.0 hub (05e3:0610) on
-raw port 1 matched the "usb5e3,626" node while the USB 3.0 hub
-(05e3:0626) on raw port 3 had no device tree node or peer-hub linkage,
-though power and reset still worked because both compatibles share the
-same onboard_usb_dev configuration.
+Add nord-lite.dtsi, which deletes the nodes describing the fused-off
+hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, the NSP2/3
+TPDA, funnel and static TPDM nodes, and the TNOC input ports connected
+to them. Add nord-lite-rrd.dts, which includes nord-rrd.dts and
+nord-lite.dtsi, and a nord-lite-el2 overlay carrying only the EL2 SMMU
+mappings for the remoteprocs present on lite SKUs.
 
-Split the hub description into paired hub_2_0 (hub@1, "usb5e3,610") and
-hub_3_0 (hub@3, "usb5e3,626") nodes linked via peer-hub, with the
-shared reset-gpios and vdd-supply described on both peers.
+Build lite DTB targets for RRD board only for now, since RRD is the
+only board seen with lite parts so far.
 
-Verified on Libre Computer AML-S905D3-CC (Solitude) hardware via xHCI
-debugfs registers: HCSPARAMS1 = 0x03000140 (3 ports), USB 2.0
-EXTCAP_PORTINFO = 0x00180201 (offset 1, count 2), USB 3.0
-EXTCAP_PORTINFO = 0x00000103 (offset 3, count 1), with the GL3510 hubs
-active on port01 (High-Speed) and port03 (SuperSpeed).
-
-This issue was flagged during an audit of USB device tree nodes by an
-AI coding agent (Antigravity). The patch and commit message were drafted
-by the agent and verified against the schematic and Solitude hardware.
-
-Fixes: a702d4f01678 ("arm64: dts: amlogic: add libretech cottonwood support")
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
+Dependencies:
+- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
+  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
+- [PATCH v7 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
+  https://lore.kernel.org/all/20261211041204.948381-1-shengchao.guo@oss.qualcomm.com/
 
-I got to use the Solitude board I got at Embedded Recipes this year.
----
- .../dts/amlogic/meson-libretech-cottonwood.dtsi     | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/qcom/Makefile           |  5 ++++
+ arch/arm64/boot/dts/qcom/nord-lite-el2.dtso | 19 +++++++++++++++
+ arch/arm64/boot/dts/qcom/nord-lite-rrd.dts  |  7 ++++++
+ arch/arm64/boot/dts/qcom/nord-lite.dtsi     | 27 +++++++++++++++++++++
+ 4 files changed, 58 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-lite.dtsi
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-index cb8b0f98beb4..9af32d58862c 100644
---- a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-@@ -369,9 +369,18 @@ &dwc3 {
- 	#address-cells = <1>;
- 	#size-cells = <0>;
- 
--	hub: hub@1 {
--		compatible = "usb5e3,626";
-+	hub_2_0: hub@1 {
-+		compatible = "usb5e3,610";
- 		reg = <1>;
-+		peer-hub = <&hub_3_0>;
-+		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-+		vdd-supply = <&vcc_5v>;
-+	};
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 065c50d46501..8224067375ed 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -207,6 +207,11 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-lilac.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-maple.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-sony-xperia-yoshino-poplar.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8998-xiaomi-sagit.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd.dtb
 +
-+	hub_3_0: hub@3 {
-+		compatible = "usb5e3,626";
-+		reg = <3>;
-+		peer-hub = <&hub_2_0>;
- 		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
- 		vdd-supply = <&vcc_5v>;
- 	};
++nord-lite-rrd-el2-dtbs	:= nord-lite-rrd.dtb nord-lite-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= nord-lite-rrd-el2.dtb
++
+ dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= nord-ride-embedded.dtb
+ 
+diff --git a/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
+new file mode 100644
+index 000000000000..e3bd9bb5c097
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-lite-el2.dtso
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/dts-v1/;
++/plugin/;
++
++&remoteproc_adsp {
++	iommus = <&apps_smmu_0 0x09e0 0x0>;
++};
++
++&remoteproc_cdsp0 {
++	iommus = <&apps_smmu_2 0x0360 0x0>;
++};
++
++&remoteproc_cdsp1 {
++	iommus = <&apps_smmu_2 0x0760 0x0>;
++};
+diff --git a/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
+new file mode 100644
+index 000000000000..be1048f90379
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-lite-rrd.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include "nord-rrd.dts"
++#include "nord-lite.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/nord-lite.dtsi b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
+new file mode 100644
+index 000000000000..72988aad5fb9
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/nord-lite.dtsi
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/ {
++	/delete-node/ smp2p-cdsp2;
++	/delete-node/ smp2p-cdsp3;
++	/delete-node/ tpdm-nsp2-cdsp-llm;
++	/delete-node/ tpdm-nsp2-cdsp-llm2;
++	/delete-node/ tpdm-nsp3-cdsp-llm;
++	/delete-node/ tpdm-nsp3-cdsp-llm2;
++};
++
++&tn_ag {
++	in-ports {
++		/delete-node/ port@3e;
++		/delete-node/ port@3f;
++	};
++};
++
++/delete-node/ &nsp2_funnel;
++/delete-node/ &nsp2_tpda;
++/delete-node/ &nsp3_funnel;
++/delete-node/ &nsp3_tpda;
++/delete-node/ &remoteproc_cdsp2;
++/delete-node/ &remoteproc_cdsp3;
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
