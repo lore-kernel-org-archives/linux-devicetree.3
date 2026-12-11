@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797017157;
-	b=LyZqTvrTgMxKPmAKC7KEn1lmkTEL3z1bNsodYJN7PoeFS8ecDy8iQWbWqrWcqSgdxUip
-	 FHwZXRn3EI5PzZbHNgkePp96DtJYyikA+GDp22XpnJgZxNIsYWvan7Leu0jum2uWMZndA
-	 REvES4AoxLKk9L78DftWdbbom1mrxem86fJyqY85GPmKLGEYvfB9seKk4AfCrY1mUSpgH
-	 pJhaGIxa5nge9vbfqCks2gjB+9GHR1cwiojWpnFX3bb6JdvftgMZspm89ULsuEUKgwpog
-	 44FI/0Yq4ZdcAUKq53Od5+NB3ArKul/NQOojWgmMnxAThl8428VN9gBZaiOnjTkdvBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017157;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r/KVJQth8hnVxo+pHNAUAH6uCnk5czzCzwONtLhE3+Q=;
-	b=HvGC+7ZibkKVJ/D3BRsLPJQqCfohlY+1PpOxahq95beq8WbnWKWxkso3lV3qeeHvYEd9
-	 jMuplpPr+OdQcl0y1mx2yqJpwyI7k+OrmZJC4uqKaVPJQC35kBKGoSjAcMl79US3yJdOG
-	 lo9WluHXaXHI3ub2I9ordFK+sB9DDW1dPEXhzlKCTw1BPtVx65ICsQZyzCmGszKcNsRjq
-	 UfnlTv6igUrXGZxGH65aWnC5GUuvdbZ++CzVUmPNjHxYyYiyA66Gq1OMxFQ0EwQWU7TyM
-	 EskhIMJTFSElZgzx6efcyvZ+efCh23nJrdpn9UtlRw0UWeHOPSmTDZ62KlsWTfKrdkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=n6JLsZTd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013048.outbound.protection.outlook.com [52.101.83.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797017330;
+	b=chVLY8GjBCbRTrUesUMyq55Xj/4ue7HzObbHDZeKIVsYqdAVzgbzqtdJNYA385cKr6gj
+	 qbFviMBipi4s7ed3HBpKFvXhu7XLsvHfgLGBkNddc9KpxSvNi1h5bxeBUMPiFKhcuz7lY
+	 B+xT4o5Sj+BMPNO7cW+/yCZmD+L3q1HcPVWj0nR/l5Yjy8c+pNDNtBKbnKOe8PTz/wkGY
+	 BysyqC/d1D8JEwiTZvaZoJgiMyQmKjQo9lYWfo6LwA/mAQFar/UPVQ55b89T5hJOCGKgA
+	 PZVTGILehSRtbPRfwQDq8OTL8zjJkp0hAVXkb4CfqbqKy2PF0wr/RzibkrrDEKPSDKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017330;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=punY1S7FGbXCmy75tZ3CagO5JWOjk3eXxhM78Cq3uyM=;
+	b=MN8uZrJ5k08CXo3O/t/W1dUuuxl6Qj3VNzvJA93qvMokHXgfFookyPVkz47bOiCUreYH
+	 hU3cjtrGXHauQGvxBqY9NiZFJTFuR512jNi1v47EPYnAU+XekEA1b8SKRjcdcleowpqvG
+	 GKsbCBRxIe/JjLAUDCnp/RE9+URHjTxyDKAeRSgEovBBNLJcChEnAVjemY/CFNCFyCO04
+	 xoz+0zMEv/9SOIBBB15X4IQMUGaoeVKWgHvKLCaNse6xn6Vkgs41I81ERUUgQKQ1ob/Lh
+	 kh3nt37gs9XpEfc+fI3JVkWqUfo9loavfYc+vwIEOeGUbweDYOWgSzgfHc3u22mqc/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USXTaw6K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF142606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF142606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566C2606A32F
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=n6JLsZTd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XnvkIxh9zsbjIozU+gj5/8n5/Mst4GstUJ8s8JB/fsP7WlNqzidrbjPriVn4x7NU05PbKEOiLdY/j8bqjjEvu9wp02IdrEPM//XrC+hx4fJXAgZNTAL+0F7yTgdAOJUDA2plfALGUdZu/k4KpnQ1vxGHO5bJnMXJ+9hCfwgjzaeW+H07UqGeDCqSi6SGkO9fEXFRr938Qej0WmxNiiI8XC800YOm8bapquTuIYJ1EWgC+r8soDXe5tO7u2OKpo0hM720Rxi1fFP87yN92SKzhIg0Hcas2h9toVzcoZa7HQjQnRyj0fhhbSl3qaKEfVyZOVCPKyny+XJbpXyror4XBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r/KVJQth8hnVxo+pHNAUAH6uCnk5czzCzwONtLhE3+Q=;
- b=WeBTgVhd/eG8lsC+fCiS0kLK8amWR1S1Jly+AC9VPFwhe5IbWBZs+IEl37hD/1tvreSHgQae8yaFqtV7wB+zdmDEJXbWLzYxYhbe4v5U2emVhpfyTPDVcJCdMrd832NjEgszZOmUcHrGPkkHk4r8YNzQOnWti6Zdn7kxXMKDaa76A33+c49oFME5BsJb1f6odEh7bzw7u8FWPlqRHthHqlX0zmn/55qQWNTeHOW/H/hZZRYFArEpUBGirarSP+Cdt7K0R6TovEvsN5JQN9vfa8j2VrFBKAirKsIyenHeoDIKbQ2CZZxjlkIiEmFFv3/AugDVH5SF5FP/safgVd3zGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r/KVJQth8hnVxo+pHNAUAH6uCnk5czzCzwONtLhE3+Q=;
- b=n6JLsZTdP4mV/swNJEqJZHnuQHWJG+qo/LhM0BGKovmPbkSrRDzczOpokGtLvDKYvuPFnDti4rzah80V3iK77DV/N+Mce1BbbdECBAJV6rXpd8qumA8oAcHRFqAxwwZEw56WG2zeTF8zelQjvoAYVMNJWHhc2D7T4aL2KknszHhF/EUU8k8wUgcC+DmbY5vIAr09NRl8n5H+vdbq+ysAQEUuAgqFjxAk+CLx2PqPbyY8X1+hlmzGIoWwLbRvYh7aepeWvbGUqT0T5N69RQDCoMuDJ7hTceYU4b9sarlUdvFiy13CWCUx0mhrA5kHPU8QgPRZ+2Fyafk3LFFXeGIZ4w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA4PR04MB7984.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 19:25:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 19:25:53 +0000
-Date: Fri, 11 Dec 2026 13:25:46 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Fabio Estevam <festevam@gmail.com>
-Cc: Frank.Li@nxp.com, gary.bisson@boundarydevices.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl: Describe Boundary Devices PHY
- addresses
-Message-ID: <axxOOgt85PIwkN9n@SMW015318>
-References: <20261211155536.916824-1-festevam@gmail.com>
- <axw0mJn6rK93onna@SMW015318>
- <CAOMZO5Cfsbj5YvSMNoaGxV0LnXJpan+iOPrzwn2vQeWVX2xSog@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USXTaw6K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0275C1F01564;
+	Fri, 11 Dec 2026 19:28:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797017330;
+	bh=punY1S7FGbXCmy75tZ3CagO5JWOjk3eXxhM78Cq3uyM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=USXTaw6KQwLefJfHxag87IACnwrmAgOHeePV8YTQz0OVFrYQQOVklLA+muZtOvhK8
+	 nVPCpVsqY3Oh6w1On9MLMyVA9CpAZfTGq26m8RUZa6/NzMU3lTNEKj4m7lwdLmduxC
+	 jVldPVUfw9iPt3ThZurZ/KtOiZYg4uuR5BB+goLLn/bE6E4W47FhelWyMWHQEBZB+4
+	 rqmyx7phqJT7+gCQO20tOW8v/3ezZvUXHFAudHfd44oTwjIk5CDBIGFqCvOlB/RtaG
+	 9At10YW3gHfHOV/JICnsNrr0MVrfCnhkg6If0qzwjBh/Q4xnTu8hQBnjJ4FEuDw0Am
+	 Bu4W5xnE5T/DA==
+Message-ID: <sashiko-outbox-264408@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
+ Streamer (ETS)
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eric Chan" <ericchancf@google.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211191316.1122535-3-ericchancf@google.com>
+References: <20261211191316.1122535-1-ericchancf@google.com>
+ <20261211191316.1122535-3-ericchancf@google.com>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAOMZO5Cfsbj5YvSMNoaGxV0LnXJpan+iOPrzwn2vQeWVX2xSog@mail.gmail.com>
-X-ClientProxiedBy: CPH0EPF000005E1.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::628) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,154 +61,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB7984:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 2b475dba-6953-4194-8a79-5831c4eb3da2
-request-id: 87342371-9059-40f7-3596-08df57bc92a2
-X-MS-Office365-Filtering-Correlation-Id: 87342371-9059-40f7-3596-08df57bc92a2
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|19092799006|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261102123227099003|261022075727099003|261009223027099003|261021121427099003|56012099006|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	Xk2HlAMZpt7l3J+VjsWqYbSi/6/+08OpTDcxgZo2wojv4guehNuAFWhGbEo2vCmel6Ld1FneynMLPH6bRhbD6n1LTGlViUiHQSbs5L7mlrMPFACuqPqmwPfihIQVSMQlLaAXNm3DKev2fyCilDX56yzvPI5rfvPNDtegFx4yqgu4ZyY7RlDPSTo3NSdCLjKmyMRbIIqrkH1ht4+h2mx7P+ZuWryZj2fxXpXZo2IbSh99gd7sd9Z8E4gs4umvJFu0WenFIfV2oLfEY/8QeC0ZHNY7tbg+2ecENLTTnYi3oZvp5q7CXqty3O80HEFD4E4adpeES6Ry5xsl6SfI4+BDx3p9ChdaWIweAxIxGbIYFHCnLZPKRt/e15mFVdlaSNvMyUu9hM6Br8YWLsaPfSQ4s7llu4G+ZFdyhR7Oy3ox14ELamv42ezBeO8GvYPUDPZ85vDHhnJckA3chMU8NmJO3A+EE7XtLn6R/bpB11+xf/7+O38s2tcQBH2nG7ZsSwrRyauhtxB66TtLmr504FLBfICUlp6wMvT2VxEX/Ge8VwaCBMB/OnVbgia79SYhh7M4BN7ls7Kzfokciw2p6fIooPfCJF3SPK6QYHtbxLLonmaRK2A6at0VzErkA6wSxCgUeBAe+3YknxMmpj9fp6gpkuh6kQXkl/Wd0aRnMvthTZM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261102123227099003)(261022075727099003)(261009223027099003)(261021121427099003)(56012099006)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aWZJbGU3S3JjQWh6R0lwV3JWY3NhcmVkQjJSSkQwNmQ0UTFqYmUwamVZOHRO?=
- =?utf-8?B?djNwcE5VUjV0bnIrUGdVVWFpTURuZWJPeU44eDBReTMzWHd6cGQzZXpuWjFN?=
- =?utf-8?B?QTUwUER5ZWE5bHR5UUpwUklHRGdBUEhaN3hJWmc0ZVhUUE5oT0hzOC9IZVlM?=
- =?utf-8?B?ZlR2YmtRQ2RkQ2tCaHl2SCt5QTNaRlM1V3Q2OWFvZ0dpWENvVWxWQm5tWG9C?=
- =?utf-8?B?WWcyakNIQy9oMEJpWjhhWWNtRUMwdjVRSlpsZVdKR1AwTFdYaW1vSitzVTlH?=
- =?utf-8?B?d2pLQzZ5UXc2OTVkbkRyOVlmSDBwMFQ3NmV5endxVjUzV0JTOVp5SkVyempY?=
- =?utf-8?B?enRKL3IzNEZIdEdvSTdEOEdrWXdRaGlUT3JIVnZPeWtMd2dtdWtJY0lyK3Bp?=
- =?utf-8?B?YnZvcUpPUFQzYnZyVDM5bnVoWnR1bUxsM2NtcjhnR0x1cFJEQ2xTbzZrNDYz?=
- =?utf-8?B?L3Z1bnlCTjhwcFpWZU1TVERGRjVYM2EyTTJnLzhUMUZCQkM5Rlc1Z3A4Wk10?=
- =?utf-8?B?Zkp6bTZvRVVYeUIyWmNRQTUxdmVVUm9DTHJhRmN5NFNUQSs0dE1EVTd2UkFX?=
- =?utf-8?B?M2NjM3l6OWRNT3BiOUd3dksvWFBVRmVuTWk2OG1TdVYwME95ZHJ2eW04Z3pO?=
- =?utf-8?B?ZHh1eGZ4U2ozR0pOaHpsbGVnaW5CREx2bjRzc3oyRk05Z2dZck9HL1JCKytC?=
- =?utf-8?B?U1F0R3BNbVVRR1hzeHFNcnhySWRDVDVlZ2RoT2hkd1h1cGRjckQrODZkSUp0?=
- =?utf-8?B?U3RmUm1FZFM2bUR3UitFM1JmVTk2ZVo2L0hpVTdja09WYU55UzA0S3dIMzBB?=
- =?utf-8?B?Q2pUaU02NnlxK0Q2UDhYc3NIeTk4NXJrNE94MzBvSlNjRXg5emRhcnVXeU4x?=
- =?utf-8?B?ejJkOHFEOTNURnc1UXF6TkVQVTdlU1RyVkpqRzFpVWlqWjkzOEJqM2FqUVNx?=
- =?utf-8?B?akpHajQzMS84a0o0WFIyazY5OHhLM0ZlUHpkeElGZUJqdlFLdE9hZXR2OGJC?=
- =?utf-8?B?di9iMXppMFU0OEVLc2Y0TDhBUG9VaDdiL2phMU1OdEdwYUVvcDdZTWhDWGts?=
- =?utf-8?B?SDl1OEpWU01hY21EbHlONHBBMXhZTjZ6UFFSVTJ2TW9nQThEL0pFSTZMRUwy?=
- =?utf-8?B?RXU2UE9KTDNhQnVDd1ZudUFZNjFNSkpTREN2WW1LMzJvczdmQ3NLWDZQTlpn?=
- =?utf-8?B?UHlkV1JJNkg1TlQ2QlRCZVJwQ2JWMytJU0ZOMWxIQ0pFVXJNeGlPSWVveldL?=
- =?utf-8?B?WjluV04yNFN3M0Z6cXozdnBMU2ttK3hjbkdZRndYT1k3UlRKM000VGdPc1Na?=
- =?utf-8?B?T0VkZGc4TWFianRhZGY5WmEvSFhaUjdTd2VkZzhpQ2F5SFg3STNRc0c1YnFS?=
- =?utf-8?B?T3N5d1IzTW9tK1ZIbWpWdDE1eEMzdFZOM3pReUNPMWNVcWNVamdLUExmd21J?=
- =?utf-8?B?UzRFV3F3cU9kWnVTR2NVSVNkS1J6d2Zmc2FLZFM0UTlRbzFBdkFPdFJvaGI4?=
- =?utf-8?B?aXpOcXpsaEhEa1psQkc5cStqQmU1RjBwUnZjWFNpZmwyMXNmcWVoblQxaGZW?=
- =?utf-8?B?emdaOGRIQ2s0RWZUaC9qeFJ3MTJBRHpjcGFna1VHa1E1Y1oxRHB0aFdlK1k0?=
- =?utf-8?B?Y1lJYjVOcklTdzloTWk4S1JIVmtVd1NQOEZZZDFlU2xHUVBKUXNud25mOFFZ?=
- =?utf-8?B?ekQwMUVyREd5U2VVWGdBUTk1MTZOdGZWdjJkS2RCZ2xtem5hZG5DNCs1eCtJ?=
- =?utf-8?B?Rmg1S1FZWW8vb1ArMWNwelpZelNYUmRJQyt6UVlVZ3RaMTZOdVdGNTVuQ2xx?=
- =?utf-8?B?azVRaE41VzlxUW5HUGY0b3l4aDVjRW9lZFRHQ1c2d2d6MTVjTjdvV2toNGxP?=
- =?utf-8?B?OSsvTmY5VHorOHQ1R3Y0ekQvU2NsRHUyb1NKakRxazh2WnRlQTJCalVmcVQw?=
- =?utf-8?B?elJYTTl5Vmw2amVOT0c4djlhekwyaFExcERrWVp4cXhySjdRSGN3UWFiN3l4?=
- =?utf-8?B?b0dUc1VaOThTOUtkb3ZUR3JzVTh5UEE1c2RGQzM3TmVLcldvOGZUMWZLZlNV?=
- =?utf-8?B?eWxWekhsYktJa2RSckVXODc1ckgxVG04Wm5tbnY3QVptc28zNXlQN2U4NTJ5?=
- =?utf-8?B?S0FSSWRzUVlJcllRM0pxL0ZlU0JweDFEUkxPZ3hSQnhidGpJdjlKVVlZbEhN?=
- =?utf-8?B?NGhlT0E0d21SZHRtVlpnRUFUVnV0TlFBNXg3Yjg4MnZUYkJObjB3eGpDN1Nh?=
- =?utf-8?B?ekRpems5K0V5MTRjWWVjajhHR0gvNlY1MVZaMmdEc3RxY0hsT2VrcFkxNnc5?=
- =?utf-8?B?VGRuZHZJR0w5RFZUbUI5V3QwTUlpYkJLZm5YNGRvbGV3MGRSaWpsbzdMRTlX?=
- =?utf-8?Q?yjRIslB19pe+T6cN3HcIKuL3ifPCOI7hmSnix?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87342371-9059-40f7-3596-08df57bc92a2
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 19:25:53.8062
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3fi32NfIBMyPyo93Oba3at6Nj60huU/awVO6sWs2TdowXHsEpcTXpA6MmGXJ6RlBywsLHgvZrAOqsu7JOAgYeEs76j8bQz7vfiWXODRnwOAVq3250Dl1n6wc2HAFu67h
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7984
+Date: Fri, 11 Dec 2026 19:28:49 +0000
 
-On Fri, Dec 11, 2026 at 04:00:02PM -0300, Fabio Estevam wrote:
-> Hi Frank,
->
-> On Fri, Dec 11, 2026 at 2:36 PM Frank Li <Frank.li@oss.nxp.com> wrote:
->
-> > > -     phy-handle = <&ethphy>;
-> >
-> > Needn't phy-handle now? If true, use sperate patch remove phy-handle
->
-> Yes, FEC can attach to the PHY it discovers on the MDIO bus when
-> phy-handle is omitted. Russell did the same for SolidRun, where the
-> PHY can respond at either address 0 or 4.
->
-> commit 2cc0bfc9c12784188482a8f3d751d44af45b0d97
-> Author: Russell King <rmk+kernel@armlinux.org.uk>
-> Date:   Thu Jan 14 10:53:06 2021 +0000
->
->     ARM: dts: imx6qdl-sr-som: fix some cubox-i platforms
->
->     The PHY address bit 2 is configured by the LED pin. Attaching a LED
->     to this pin is not sufficient to guarantee this configuration pin is
->     correctly read. This leads to some platforms having their PHY at
->     address 0 and others at address 4.
->
->     If there is no phy-handle specified, the FEC driver will scan the PHY
->     bus for a PHY and use that. Consequently, adding the DT configuration
->     of the PHY and the phy properties to the FEC driver broke some boards.
->
->     Fix this by removing the phy-handle property, and listing two PHY
->     entries for both possible PHY addresses, so that the DT configuration
->     for the PHY can be found by the PHY driver.
->
->     Fixes: 86b08bd5b994 ("ARM: dts: imx6-sr-som: add ethernet PHY
-> configuration")
->     Reported-by: Christoph Mattheis <christoph.mattheis@arcor.de>
->     Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
->     Signed-off-by: Shawn Guo <shawnguo@kernel.org>
->
-> diff --git a/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
-> b/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
-> index b06577808ff4..7e4e5fd0143a 100644
-> --- a/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
-> +++ b/arch/arm/boot/dts/imx6qdl-sr-som.dtsi
-> @@ -53,7 +53,6 @@ vcc_3v3: regulator-vcc-3v3 {
->  &fec {
->         pinctrl-names = "default";
->         pinctrl-0 = <&pinctrl_microsom_enet_ar8035>;
-> -       phy-handle = <&phy>;
->         phy-mode = "rgmii-id";
->         phy-reset-duration = <2>;
->         phy-reset-gpios = <&gpio4 15 GPIO_ACTIVE_LOW>;
-> @@ -63,10 +62,19 @@ mdio {
->                 #address-cells = <1>;
->                 #size-cells = <0>;
->
-> -               phy: ethernet-phy@0 {
-> +               /*
-> +                * The PHY can appear at either address 0 or 4 due to the
-> +                * configuration (LED) pin not being pulled sufficiently.
-> +                */
-> +               ethernet-phy@0 {
->                         reg = <0>;
->                         qca,clk-out-frequency = <125000000>;
->                 };
-> +
-> +               ethernet-phy@4 {
-> +                       reg = <4>;
-> +                       qca,clk-out-frequency = <125000000>;
-> +               };
->         };
->  };
->
-> I think removing phy-handle should stay in the same DTS patch that
-> lists addresses 4–7. A phy-handle selects one specific node, so
-> pointing it at any of the four candidates would break Ethernet on
-> boards strapped to a different address. Keeping the changes together
-> preserves PHY discovery as we replace the addressless node.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] coresight: tmc: double ETS disable and disclaim after
+  tmc_shutdown()
+--
 
-If remove phy-handle firstly, which should not impact because only one
-ethernet-phy node.
+commit 9f4a3010f5ded6064bce88c817c0c37b3f9939f4
+Author: Eric Chan <ericchancf@google.com>
 
-Frank
+coresight: tmc: Add support for Embedded Trace Streamer (ETS)
 
+This commit adds support for the Embedded Trace Streamer (ETS)
+configuration of the CoreSight TMC as a sysfs-mode port sink without a
+misc character device, and stops active ETS streams in tmc_shutdown().
+
+> diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/h=
+wtracing/coresight/coresight-tmc-core.c
+> index 2e67e4a6d9639..f46705c07f9c8 100644
+> --- a/drivers/hwtracing/coresight/coresight-tmc-core.c
+> +++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
+[ ... ]
+> @@ -910,6 +936,8 @@ static void tmc_shutdown(struct amba_device *adev)
+> =20
+>  	if (drvdata->config_type =3D=3D TMC_CONFIG_TYPE_ETR)
+>  		tmc_etr_disable_hw(drvdata);
+> +	else if (drvdata->config_type =3D=3D TMC_CONFIG_TYPE_ETS)
+> +		tmc_ets_disable_hw(drvdata);
+> =20
+>  	/*
+>  	 * We do not care about coresight unregister here unlike remove
+
+[Severity: Medium]
+Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
+ETS device twice during kexec?
+
+tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
+claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
+kexec, device_shutdown() runs before machine_shutdown() offlines
+secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
+
+tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
+csdev->mode were already CS_MODE_DISABLED.  The second
+coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
+claim tag") in coresight_disclaim_device_unlocked().
+
+Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
+the hardware disable in tmc_disable_ets_sink() when already disabled
+would avoid the double disclaim.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211191316.1122=
+535-1-ericchancf@google.com?part=3D2
