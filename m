@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028682;
-	b=KjH7uVif3eQs15BnT8dkAlSndta/sE+52FcFIJsaMpTTutG6mXjTlrV8Paw44IdZO/eY
-	 oICkGnQqcDY8jb069k3jz+EhT6glp1XnpW4uTbmZoZ5andMFgtRhtlNVJNIwUb81rG3Ks
-	 OVct8IgL9E+PK26IRuceTbGcJ1czSFAjvshNB2idvkUmbc/xTPgJWVxTzRhXtCWC3Hx96
-	 HAU8RZF4+qj7G1roPOf4q6TbktknEXKg+iHl0i3r7Ch8fr1Z2w7MmSYIT8QTf9OTzX9VM
-	 Pz3zguQEo+ZNI5ZRI74zx+uKnWlwyewjwFqJNIBjP+kd9nGKgpvAkxBlE1xOZAx1uRw==
+	t=1797028759;
+	b=tuF5m6nNIu7X6JcGeuE0Lj3Z0bRr6ATbeUTeTyHb4J8P6Krz5hABGpDTG5u+6WdIr+Hr
+	 juowzq7ONgyW2VufRzxDPRYeIlhBABKTEC97nTzghEYM11a+PXPyvNMCcnGgXsv7Okpqt
+	 7TL0vO9YWGfZ5w7RjKNhADW8GJI26PyEiCcQPr6aoM+5R+grY/e2z8u7GZWomOUyRdh3y
+	 B9MRu/uL6KCnQlhEyZP0NeC2/Gyq6urht3EBULUMi6bvZ84qFlSaflUj3qqybnhM94dFH
+	 frp8Z+xrzy1YaloGyIvjVc49lHYsGpBLp8yMgJ/pCogvrDfVqqE+ZrxpN30TcW0wV/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028682;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DBJ/QLjQ+McfHiyTKBvP9Ly4jb6q4zBiKXVqa2pQpjM=;
-	b=jM0j8zsiL9KlQWHTGRB2uBLflA36BAUAkPbEoQjPGDiJuznr90bF4bBabHtA2IGjwH8w
-	 LqicQdBCwXV3qvwJy9df3rczLnkSOPatUJvVUtfaxsK8P+pYIZieQzG1YyHwLt4BnrWLZ
-	 birop18VK0nkIwS6FwN/agilmx4YsKJFTko7O4WuHhLOtn6b52Rbrij3/vnM78tEVgQ0S
-	 QmUacBfaGBzEUZnJe7B+5f/psNSHFFQa6SRZ0i84dqB5tKYPT2BG+nNemGqZNf1i4iMDg
-	 57zqMJXFQ8TUlratKcxxGOLbNqIyX2z4kYMI048TD2RTFArbKnbD9FDsx3vSDSgHLMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
+	b=WsJTx8WnXwc1XncwDMdWgbVvM2+hcoYJYOVHjUjOP9Q040XoO3pabUuVnDSnFln17vDo
+	 uWIIVniABXoSZk95TBzNwIZesszXRxTSylag/MPdpIVKpQZ0+X1Xz1eBVR60OJm6YjQ2N
+	 wZAnnN0LOwiHCNhBitnDBunaVdCwj9mAR4Q2ePmAQgErk5irgXrCgx6UOh6pmRPndwm78
+	 NPOhmUjY2kVx6rxRMdoTF5bIm2kzuv5vYrjCUYk3eRjbcWV4aU6o51LN/Q8YeoPwA/9bN
+	 yU7x3ivzT0WBtPSEPRNmfw73oQiu1lD/98PdV4+oXw3rIgGoa3QCymSEOP1urj7viOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ30xfud;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTK1ODi+;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FFD606A329
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 22:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71B7606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 22:39:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ30xfud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACF41F01564;
-	Fri, 11 Dec 2026 22:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028682;
-	bh=DBJ/QLjQ+McfHiyTKBvP9Ly4jb6q4zBiKXVqa2pQpjM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NZ30xfudinHWpJKyamtzApc+/NBM43BU/tZ9S4nRKN/TNoxbzgzrH/ktSWMjS8aZK
-	 SwNRFjqt9fiIkIz6k9uZywmp7V6Rew/qFlF+8gnj0Xzoo+yXDVh5Yl8LwHjEiT26AY
-	 dMXgW7k5kypvsywJBG9shDqtzN9qAhMbh5QGbI4sl/JlOp6tZzvkLTSDFuCb4LKTxy
-	 CufN/10hegp7IU+7aVmGd5GALzsbFLu19h54gW9fC+vDL92hUbbmLFy4xoOp/nRrH9
-	 57QczkGcCwSpL+zS+naiEuP/BFAUz6eA2lKflz0wcpopQ0Vh6IZXVUXMkLog/0+gYi
-	 1SOyip2eLCsMw==
-Message-ID: <sashiko-outbox-264689@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 4/5] net: ethernet: add HPE GXP UMAC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Gorlas" <michal.gorlas@9elements.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-umac-v2-4-a046cb62323c@9elements.com>
-References: <20261210-umac-v2-0-a046cb62323c@9elements.com>
- <20261210-umac-v2-4-a046cb62323c@9elements.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTK1ODi+
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1003637a91.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:39:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797028758; x=1797633558; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
+        b=gTK1ODi+dEANUf8Pm39OaFzs7zO1fcFUkFnPcH/FzcNYnWg1yDvnDVTxRBebi6gHi+
+         QEWEJca6M7ensaz2GJOZzpifyHnl/h9HSDjBTlGwMh7rGMaOD2sNnyuYWrE8EbYouaX+
+         IOHtrzw1oMwmZK28fX8BrrG32MKQKgdXj1JtZ1u/vv1a/hmgDNulZmSgn4OBIP3pJeh3
+         Y1IZ7ANQxJB4NUFqa1qqEEIPzjTKmv9rWe1XmohmCiQ1pLGVOdRoIlQRlQ/NISvhh/0f
+         xdODyQjb+qx8E5j0rzNm6vq9bKlpOX3fWfMJwq566QT1aYPPLy244aCSHcB8LDX4P26i
+         ceaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797028758; x=1797633558;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kIrPHXTzOylCJz7qP/hzDartCXJypTN6d588gKlFSNQ=;
+        b=wyurygP9x/myLpOEasoZmxhfLoOVPaaXz9ArUC/ECA8qFaEN3wNeiRG2RLV5AvTNnF
+         21I5Zj+k6C8YjAYi1qqDTd/2Rs4V3oBR7/+pLyHtCmOODH65Fg0SEnSVM2C7xke89pRe
+         E+z5eE//bPC/d6T1Udq+Fq/ZoBuyQfjE1fpEbbHsBaD9t4w1dycw4afKKzWTIGouZVu5
+         wiHnYD/Khmjppz81RAdhbJl3Rl/FrUh+TZ8cPUbEQgO8SkEr/EPpn/fk7unEh5RB5lH+
+         wo9KJ24Bpa1DG9TD43FSAt7fy0Bf+YVwNHsoaHvWiBFZ9CQdPlxpSe3BDNrpWlZLA7nj
+         OSbw==
+X-Forwarded-Encrypted: i=1; AL+hErGcAePw8vZdID4HXAdvbeeFhgdPlNWL3h3gr3FLINRtHkOEi0Ubh/qPtReRateb/oa9rleWGSnjzQAQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEO6IOQ2l9G6tnYMWrG/7/HHKo8dOhsjp1umqYQTxzsJIxGBUqO
+	WX9J+YlSs7VQm8tyrTNci8VMj0j9lIlN0PTNT8RK/hehGj5dO0gdmRWS
+X-Gm-Gg: AZFdTZc0re4pKHK//+AgPKcfKPtQw7KP501hRDnKZAYsc4nlsRnw5QmOx6IxIMlMLFV
+	9OAvS0JUo2Mo6a+5LmRogsia9BVulUKkQx0ZH+3cVLWu/w/oo5eOKlCw1fzz7G6VklkKVpAipeh
+	ESQQEyirMCy9e8Lzvq7hc8tAPaPkrgCdevUjjXsZve4UAajRuYvBmrR6XxMpWOk0Q81vt1o7crc
+	FeTHqrSiYp6aSDn8Bqcf1LEzvKu/NQR6pgtmPmBNjw2CSkW8BDP4HhG3zqadi5a3flilGqfvmPN
+	jjkMcgOVYhWTzgXMszZonqdRvrPvNVCgRkpTxWSDkhigMOdfyzGTWHT3Ysa9/XsngKzTPHmU+SG
+	MXJAulNenoAu1UgZSvQBh2sjkycZb9acqY0NQ6RWGYbxDSm+n6EnG7lIw/y5M6oURwFL8JJZYDi
+	GxLxdxA80GmmqKZIttFC4jEVcMuUuF3ACDqfnmwA+BgrDJ8p2mdgwVUQrxpfe929rd208e5RigP
+	NtWlPCJpU/xxncbzBOzjL6401ratXKj9EyxovhZstCXFE7QYABrfsEShgJNzeyIC1i45/vz2hBn
+	qPy5YZwL/fPXTWd1APMUVKq0vuYdgM/iC3Im0UZ/In6+DeYsxT+D4g2F
+X-Received: by 2002:a17:90b:2d48:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3b8ba1c732bmr3398756a91.7.1797028758058;
+        Fri, 11 Dec 2026 14:39:18 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm5537475a91.2.2026.12.11.14.39.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 14:39:17 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: linux-watchdog@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wei Xu <xuwei5@hisilicon.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v3 0/4] watchdog: histb: Add HiSilicon STB watchdog driver
+Date: Sat, 12 Dec 2026 06:38:43 +0800
+Message-ID: <20261211223853.1543818-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,257 +102,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 22:38:01 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] net: hpe: missing memory barriers on lockless TX ring indices
-- [Medium] net: hpe: missing TX doorbell write on drop paths in
-  umac_start_xmit()
-- [Medium] net: hpe: missing synchronize_irq() before MAC reset in
-  umac_tx_timeout_task()
-- [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
-  umac_start_xmit()
-- [Low] net: hpe: NC-SI net_device registered with carrier initially on
---
+The watchdog integrated on HiSilicon STB SoCs reuses the register layout
+of sp805, but deviates from the standard sp805 in several ways that make
+the existing sp805 driver unusable on these SoCs. Add a dedicated
+platform driver to handle these SoC-specific semantics natively without
+regressing generic SP805 users.
 
-commit 27980dae22d74985533b0d9bcc7fcf2a771eb9a8
-Author: Michal Gorlas <michal.gorlas@9elements.com>
+v3:
+ - drop "hisilicon,histb-wdt" and corresponding descriptions in Kconfig
+ - reorder node properties in DT binding
+v2: https://lore.kernel.org/r/20261124012755.328774-1-mmyangfl@gmail.com
+ - fix issues reported by sashiko
+v1: https://lore.kernel.org/r/20261122065549.3265519-1-mmyangfl@gmail.com
 
-net: ethernet: add HPE GXP UMAC driver
+David Yang (4):
+  dt-bindings: watchdog: hisilicon,hi3798cv200-wdt: Add HiSilicon STB
+    watchdog
+  watchdog: histb: Add HiSilicon STB watchdog driver
+  arm64: dts: hisilicon: hi3798cv200: Add watchdog node
+  MAINTAINERS: Add HiSilicon STB drivers entry
 
-This commit adds the Ethernet MAC driver for the HPE GXP BMC SoC, supporting
-SGMII via an internal phylink PCS, NC-SI sideband management, and
-page_pool-based NAPI RX.
+ .../watchdog/hisilicon,hi3798cv200-wdt.yaml   |  52 +++
+ MAINTAINERS                                   |   8 +
+ .../arm64/boot/dts/hisilicon/hi3798cv200.dtsi |   8 +
+ drivers/watchdog/Kconfig                      |   8 +
+ drivers/watchdog/Makefile                     |   1 +
+ drivers/watchdog/histb_wdt.c                  | 305 ++++++++++++++++++
+ 6 files changed, 382 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
+ create mode 100644 drivers/watchdog/histb_wdt.c
 
-> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/h=
-pe/gxp_umac.c
-> new file mode 100644
-> index 0000000000000..d5354f80aab4d
-> --- /dev/null
-> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
+-- 
+2.53.0
 
-[ ... ]
-
-> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devic=
-e *ndev)
-> +{
-> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
-> +	struct umac_priv *umac =3D netdev_priv(ndev);
-> +	struct device *dev =3D &umac->pdev->dev;
-> +	struct umac_tx_desc_entry *ptxdesc;
-> +	unsigned int cur =3D umac->tx_cur;
-> +	unsigned int idx;
-> +	dma_addr_t dma;
-> +
-> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
-> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
-> +		netif_stop_queue(ndev);
-> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
-> +		return NETDEV_TX_BUSY;
-> +	}
-
-[Severity: Medium]
-Can calling netif_stop_queue() here lose a wakeup from umac_tx_done()?
-
-umac_start_xmit() and umac_tx_done() use netif_txq_maybe_stop() and
-netif_txq_completed_wake(), which do not prevent a false wakeup when the
-ring is full.  If umac_tx_done() drains the remaining descriptors before
-netif_stop_queue() runs, no completions remain in flight to wake the queue:
-
-CPU0 (umac_start_xmit)            CPU1 (umac_tx_done)
-cur - tx_done >=3D MAX_TX_DESC
-                                  reaps all remaining TX descriptors
-                                  netif_txq_completed_wake()
-                                    netif_tx_queue_stopped() =3D=3D false
-netif_stop_queue(ndev)  <-- lost wakeup
-
-Outbound traffic then stalls until the TX watchdog resets the MAC.  Using
-netif_txq_try_stop(txq, umac_tx_avail(umac), UMAC_MAX_TX_DESC_ENTRIES / 4)
-and proceeding if it returns -1 avoids the race.
-
-> +	if (skb_put_padto(skb, ETH_ZLEN)) {
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		return NETDEV_TX_OK;
-> +	}
-> +
-> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
-> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
-> +				    UMAC_MAX_FRAME_SIZE);
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		dev_kfree_skb_any(skb);
-> +		return NETDEV_TX_OK;
-> +	}
-> +
-> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
-> +	if (unlikely(dma_mapping_error(dev, dma))) {
-> +		DEV_STATS_INC(ndev, tx_dropped);
-> +		dev_kfree_skb_any(skb);
-> +		return NETDEV_TX_OK;
-> +	}
-
-[Severity: Medium]
-Will these early drop paths strand earlier TX descriptors in the ring when
-ending a netdev_xmit_more() batch?
-
-Later in umac_start_xmit(), UMAC_RING_PROMPT is skipped while
-netdev_xmit_more() is true, relying on the last skb in the batch to ring the
-doorbell.  If that final skb fails skb_put_padto(), exceeds
-UMAC_MAX_FRAME_SIZE, or fails dma_map_single(), the earlier armed descripto=
-rs
-sit untransmitted until another TX or RX writes UMAC_RING_PROMPT.
-
-Routing these drop paths through a shared exit that writes UMAC_RING_PROMPT
-when !netdev_xmit_more() || netif_xmit_stopped(txq) prevents stranding the
-batch.
-
-[ ... ]
-
-> +	dma_wmb();
-> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
-> +
-> +	WRITE_ONCE(umac->tx_cur, cur + 1);
-
-[ ... ]
-
-> +static void umac_tx_done(struct net_device *ndev, int budget)
-> +{
-> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
-> +	struct umac_priv *umac =3D netdev_priv(ndev);
-> +	unsigned int cur =3D READ_ONCE(umac->tx_cur);
-> +	struct umac_tx_desc_entry *ptxdesc;
-> +	unsigned int done =3D umac->tx_done;
-> +	unsigned int pkts =3D 0, bytes =3D 0;
-> +	struct sk_buff *skb;
-> +	unsigned int idx;
-> +
-> +	while (done !=3D cur) {
-> +		idx =3D done % UMAC_MAX_TX_DESC_ENTRIES;
-> +		ptxdesc =3D &umac->tx_descs->entrylist[idx];
-> +
-> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
-> +		    UMAC_RING_ENTRY_HW_OWN)
-> +			break;
-> +
-> +		dma_rmb();
-> +		skb =3D umac->tx_skb[idx];
-> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
-> +				 DMA_TO_DEVICE);
-> +		pkts++;
-> +		bytes +=3D skb->len;
-> +		napi_consume_skb(skb, budget);
-> +		umac->tx_skb[idx] =3D NULL;
-> +		done++;
-> +	}
-> +
-> +	if (!pkts)
-> +		return;
-> +
-> +	WRITE_ONCE(umac->tx_done, done);
-
-[Severity: Medium]
-Are umac->tx_cur and umac->tx_done missing paired acquire/release barriers
-between umac_start_xmit() and umac_tx_done()?
-
-In umac_start_xmit(), nothing orders setting UMAC_RING_ENTRY_HW_OWN in
-ptxdesc->status before WRITE_ONCE(umac->tx_cur, cur + 1), and umac_tx_done()
-reads umac->tx_cur with plain READ_ONCE() before checking ptxdesc->status.
-On weakly ordered SMP CPUs, umac_tx_done() can see the new tx_cur with stale
-HW_OWN =3D=3D 0 and unmap and free the skb while the MAC is about to DMA-re=
-ad it.
-
-In the reverse direction, umac_tx_done() publishes umac->tx_done with plain
-WRITE_ONCE() after reading tx_dma[idx] and clearing umac->tx_skb[idx] =3D N=
-ULL,
-while umac_start_xmit() reads umac->tx_done with plain READ_ONCE() before
-reusing the slot.  Reordering that NULL store past the tx_done update
-(including by the compiler under PREEMPT_RT) can clobber a new skb pointer
-and cause a NULL pointer dereference on skb->len in a later completion.
-
-Pairing smp_store_release() and smp_load_acquire() on both umac->tx_cur and
-umac->tx_done (with appropriate ordering for DMA-coherent ptxdesc->status)
-fixes both directions.
-
-[ ... ]
-
-> +	netdev_err(ndev, "restarting after TX timeout\n");
-> +	napi_disable(&umac->napi);
-> +	netif_tx_disable(ndev);
-> +	umac_irq_disable(umac);
-> +	umac_channel_disable(umac);
-> +	if (umac_drop_tx(umac))
-> +		goto fail;
-> +
-> +	umac_init_ring_descriptors(ndev);
-> +	if (umac_init_hw(ndev))
-> +		goto fail;
-> +
-> +	if (umac->link && umac_set_link(umac))
-> +		goto fail;
-> +
-> +	napi_enable(&umac->napi);
-> +	umac_irq_enable(umac);
-> +	napi_schedule(&umac->napi);
-> +
-> +	netif_trans_update(ndev);
-> +	netif_wake_queue(ndev);
-> +
-> +	mutex_unlock(&umac->cfg_lock);
-> +	rtnl_unlock();
-> +	return;
-> +
-> +fail:
-> +	netif_device_detach(ndev);
-> +	napi_enable(&umac->napi);
-
-[Severity: Medium]
-Should umac_tx_timeout_task() call synchronize_irq(ndev->irq) after
-umac_irq_disable(umac)?
-
-Without it, an in-flight umac_interrupt() can access UMAC_INTERRUPT while
-umac_drop_tx() holds the controller in reset for 10-20 ms, risking a bus
-hang or external abort on ARM:
-
-CPU0 (umac_tx_timeout_task)       CPU1 (umac_interrupt)
-                                  readl(UMAC_INTERRUPT) -> pending
-umac_irq_disable(umac)
-umac_drop_tx(umac)
-  reset_control_assert(umac->rst)
-  usleep_range(10000, 20000)
-                                  umac_irq_disable(umac)
-                                    readl/writel(UMAC_INTERRUPT)
-                                      <-- MMIO while in reset
-
-This can also happen on single-core GXP with threaded IRQs (threadirqs or
-PREEMPT_RT), since request_irq() is called without IRQF_NO_THREAD.  On the
-fail path, a delayed umac_interrupt() can also schedule NAPI after
-napi_enable(), causing umac_poll() to re-enable IRQs on the detached device.
-
-umac_mac_link_up() has a similar gap when it calls umac_irq_disable() before
-umac_set_link() without synchronize_irq(ndev->irq).
-
-[ ... ]
-
-> +	if (umac->use_ncsi) {
-> +		umac->speed =3D SPEED_100;
-> +		umac->duplex =3D DUPLEX_FULL;
-> +		umac->link =3D true;
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Does the NC-SI path leave the net_device registered with carrier initially
-on?
-
-devm_alloc_etherdev() clears __LINK_STATE_NOCARRIER, and unlike the PHY path
-(where phylink_create() calls netif_carrier_off()), neither umac_setup_phy()
-nor ncsi_register_dev() clears carrier before devm_register_netdev().
-
-As a result, the NC-SI interface reports link up while administratively down
-until its first umac_stop(), and the initial netif_carrier_on() in
-umac_open() becomes a no-op.  Calling netif_carrier_off(ndev) here makes
-initial carrier state consistent with umac_stop().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-umac-v2-0-=
-a046cb62323c@9elements.com?part=3D4
