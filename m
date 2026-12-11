@@ -1,127 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995816;
-	b=gWvPIIffMclSpr8VO5r8WtcGbVlumI1bD8RDuDM4ojTZCgEvz7MULnzuUGRk7kAUrNQb
-	 tnKmMZq8jMKY10FHCzK5PW0G/mNdQStXzJieHzzSCHrVAD5+CrGPjcIQOGVGTXttepwVD
-	 fmVVmyh7CO40zq5RYbUY6UqdABYbBiRSNui+14PnFy0pmPhFeVQi5OgTJIdgRmkEUvCWo
-	 epgX4/OfqNQBmEBg1a0HUYcOwZY7q+X62HyqCTqv7s2hi86cS/ppnKSAjdfiwOEgcPKDD
-	 3/BTUg/b3kRV7+RlfTVIgwUqcOXBMqoJJf8OXdk/UsGNvi503cFwlHnqVTB2BDBAe/w==
+	t=1796996288;
+	b=YSHIiUW+urNfKJAAWBADw9DjKPSsGjsrsqygi38uGuj0bz04AVkktW1L0G70rskaib7k
+	 mKsPpPDUZvEo4xuOxX4bzeaosBX1g8MXO6+pcCZYK0l2jpNwzvyAUPaxWeSDkIIJdw4mv
+	 hJYjr/fJRhE3thJWb93pM2Ru42vkCTlJlKoKTqnDPBWw1HWg14dgrCjWPOpTwNmpZkxfA
+	 ppYyYs/ZEUempvW89vbUKm3UU+kjicr4Ab1Ta+h2owb140UN0GGv/xFAFNsQqx9fWlYEa
+	 xp9AiXEvdBb28MGIx79ZLpYiXu088e0JgBTAsnr6P7VLBXxXOnwmbFKsPIsm70ZU39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995816;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=;
-	b=0O4f3Tvvj7XN0tAsFe0U0y2RP41rK5EKlk+ccXVArcjshoTkpodGoa3PuCVD2aeu71Hf
-	 kyIbRaoPWYoWTsmckA+YWch5ZRvARC8pNL2dU0eftL/Rcbx4wh0b8P/YVIRHzntDPQn01
-	 klUV9RHtfpdozAEfwbJ0khfs4nc0dynd5yIQ1Nmqrq68M1E6RHokbSgDfEERpJ9woPKpL
-	 9hZb7rqJXB03sOJTdE6pIgwlNO98muHnUDtp+3+z0rO6HBUmGpwHVhVlOt13yEGolSSWx
-	 SkIU3oC4C9s1+GoMrG4UO+Q4gcql5jIIsSu8Y7+LUuJGOGDf5S8owNDJq9YcbOQMQAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996288;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+	b=x5jN/v3wkdA1BtQ2L8Fs0ej93X+SazF8s7Ep/Y2qP5rpvX6RcrCiM9xof5O6Ax/J+0Iv
+	 gHzmRZ+yi6Qr4xA5jByldQXT8z/LJlq1cRnE1c5ha5nq9IH0NnHF0MWmjlfuyw5bjjhWB
+	 fuVUV9Jiov3gufQs4utVf9JPEmgA6AFN3PbWh0lSIIpNHK00Tu07QTwY/lVyZjmtJn3fw
+	 X2CqU2xkB4Nx07iPQKUla+jOYk2SqKu3M4HF3y7odfyquPo0QH+fEAzbVXm+L/YLAyTmN
+	 ob4jJ9zzoY0Ewf6Y8kY6ozlFhC83n6TOp8WXeH3Jebd9K0X1Xjb/R2lAHWWOAoORCpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=VwJM75T4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=T2M2RRKU;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNvoE89W;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E99606A32E
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E99606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7D3606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7D3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=VwJM75T4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=T2M2RRKU
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.stl.internal (Postfix) with ESMTP id 97BFC1301343
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:30:14 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 08:30:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796995814;
-	 x=1796999414; bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=; b=
-	VwJM75T4JhdFYJc4MCYp5p2fm2F4YO/RqJu+X4CHC0oWYyP1+kHrQ7dozga80O+S
-	/8uqmtPgcdLjhbWv3wyfOLKlOF0d2Q9mWaMa3CllI4UBd2Jd9rpxbJgyENcF22c2
-	WABoW26slitEhAmn87BVSfDh16Vvv2Kid2S7DD46zsimyx8UntxFAmWBYaOroEpL
-	PwjtL9GITpJxHJQMcjyJDEU8rsPxy+jPKeYKTA7SIEYAv6YIIIEabFP+Se1z1Dyg
-	Mt6BAfYiLpU31AakaUrzrrfJySy9+BHgG66K2NURypot/iAqev0jF0goFpZiykXY
-	7tTYuKzp3hHWXlV5Z513+g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796995814; x=
-	1796999414; bh=/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=; b=T
-	2M2RRKUzOhidL3q0HG8uRcbDHeqTh7Z11tpeDBuuPZWAdkkYDiLmXSkfWQjwiQl2
-	BeNbR2oPQfVDyxdWs1IRc4pzq+A7dBlishUabSIqNZZpbvOrueypxjbvm4GJIkRw
-	v7PenpSxhDg7v9un4GPqQRRS5h269SPfc20jdY/3aR3HsUdpX0kbexx/pbAEdRIZ
-	xiAkDxy8eIiPc5pKm5pAOZD6zkasnk9vZ4bC1IgtEUnvWibSW2v6xLUoIitntf4s
-	8UvKh5bppxtZxmn87zDRqw51ZdwvRmASDa6rpLCL5yLe7Z62sSqfJh7eesui+QbZ
-	0FVBJY+K/OHk1TMVhGCHQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796995814; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:TsOo57OAnF+79sefMdNxMFTJ4JLPx50Q+p5wImz6MKGKir3
-	23SnW//jRAqm1vXqFTfMIfZ891dRnyYEhGBfiPJymMlmpQyHSc//yZ50JxAr9jdK
-	tamH8oAXVekP11m8N2TXW5Jp6uK6GldMzd6ToZXOZQzYqLjzeVYpAOJxksDy5QfX
-	yT3ZNVSdvPVU1blve9wr4IRBRE1BP9MNRkiaAUrhCLpv1jztNe0qe7lCUixV4GFB
-	mjtF/7oOwjlydTYSmwCKGp5rp3Geze5v1xFr0a1Crth3e3gR1cMo4Em/81Ljpdmw
-	mf8R0RDOnTy+p52hAn0yK9K3Kb9gM2TPUxISCzw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:T/bPMYcQ3aXOcS7W5gh990nV7H08ivt8bZqIaAyzMpc=:/S0TCvbFwNEqxYv3Lnvrtqs+MksDveLUSIc3nMrYRXE=;
-X-ME-Sender: <xms:5fobawgQ6E3cq2cenEUoCFmvaSYyyX0xEMUDVyjJ0TP9Hv3A_b4-QQ>
-    <xme:5foba_iiA8cZ0RjNef5vdJasVZEhOwMG1FKR4OwaNyRr7ZrQx29urbx-RwPQAMIIy
-    YYBwF4_hUKvNCUkDKNmIDc_YMdJoV7D8LYP59t55CEURDIWwNUFOU6A>
-X-ME-Received: <xmr:5foba2E-gebLb_pg6p2hWJsPaq4-p4N5-tluFYB8I0MQAe9skNsS7zEahg_SWGMR2png>
-X-ME-Proxy-Cause: dmFkZTGJqWmwYT1wh0KjFaIcHnC8jpOBdeLt6WOrSbfjwyyEzNIcvlb7fmYhhBT5YXNdwe
-    nxcSwgBaUTDx74ViEO0lwbkeFK3iDGgGCgPIqPH5VH+lgsJJFjg2E5Cyb8rpy5tknsqm5o
-    34kLygX1PZZcLlfbDF3d9i99sZ8sCkfY0Cu8fJ7r13SIlwa0SaBKXCNxuQpUl+i5cCnnhL
-    qoS75MzFH4I+l/K1bt6KXiHLGOkTp1DI/pc3q7iowNQtvKQVMWEF/dTs/Nm0rDdwY22rSz
-    S8bQctnziMG7KneyMMQwoIPDhWSClPQDtNExQxgsJmBXySuoPm20mzH/2Oe7RW3i21qLXo
-    ZL0UzFdQiTASQnavJBj1FhrJP8YWTBc0oO8NmkSzNSHfsMn/Q3EZ3WoJpI/HDSlYHzAAjM
-    V9l3zHnWKEAFXfbjosZb05BbhtWsXPSZgTkYZXm61NAW/1pAcPjL8B6iH5hlS6/35tjoRi
-    BrH03UVVs6r4o6pwsDN1AwGI4vMf6KOxADd7t1cG3Ko1RlanvVvEDeuEZO3DazePqk2TnB
-    MiGQVW5kJwDOQ+jlBD7kH+/jUrDUeUiLhTx5of0kGi4ChGLGjjbkERYtMOKaF+/FnkTKM4
-    CW/h0UzmOEhQgpuE4Ia6qWxLJcceJ+JMo+Zu8v947o+eV5DB8+8LsBnfojWw
-X-ME-Proxy: <xmx:5foba0ABKfB8ZBvyu35z0nBwAxNtq_2mIB393e03bz65egc7BYN0VQ>
-    <xmx:5foba0Drgjk8VBOz-K9zxXQnXSDPaBgRmGDLOm0SOriLCcJEyL9gWA>
-    <xmx:5foba6Od3xg_ImT8nLPNEBXu51rUolXt6l41_hluDdWDrwxAwd6yRA>
-    <xmx:5fobawPekfLjhV1kudyvkitlcZK4fpXOSjZJi2IImtiuHu-wGhoOxg>
-    <xmx:5fobaxXkYnQ49_XQj0lg1I0QuFQlRuYESXngGllY-CluMiWdByDScjHj>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 08:30:08 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- 	arnd@arndb.de, linux@armlinux.org.uk, robh@kernel.org, krzk+dt@kernel.org,
- 	conor+dt@kernel.org, alexandre.belloni@bootlin.com, fustini@kernel.org,
- 	soc@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject:
- Re: [RFC PATCH 0/3] ARM: Add initial support for the Novatek NA51089 SoC
-Date: Fri, 11 Dec 2026 21:30:00 +0800
-Message-ID: <179699580055.5214.13823005782707062693@fastmail.com>
-In-Reply-To:
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-References: <cover.1796227386.git.evan.zean@fastmail.com>
- <CAD++jLn335W23mGW9J=qj70TomSf2m7dY8oJsby1qxd=Q0WEiA@mail.gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNvoE89W
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1525052a1so323936a12.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996288; x=1797601088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=sNvoE89WzZsunfWWqc2ZrPNS4ucMJpZ+N/bvaT1VIC474qf2poZ3kxANUCBd+y2v0y
+         z8x4peDHHhFgcX5U+aT0kadRr0JFpj6ONG40vsFsuCKxjy2ht4YiRA2LUvl60LkLKFpV
+         MwFMjm6c8fp3d8vyXvepJZDkOyaHVGo9miMsOME2OHAbMuuku+O7mvqMfqZENl9pws1+
+         ez5Naq9vXkz5aGGXzctlm1GGf8NdtoHwQLJks45uoWLigMUq//JB2OX4kQoWAPMHX5Xx
+         Ta0GvyuZ4+GKJ+urBsfMKnLOBFw2szPxPhar53lrGDJHPw33dQh+hW6z72mVoTyGD+ct
+         Sf1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996288; x=1797601088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjxI2KCbdgrtz4vKUO6DnYTLw/+uxyKTCuE+CFNL9Bc=;
+        b=GREEN8sSY7MKSkb+JdHKp+N9GEhjSfhn2hGIxeFlvK/Dp9IuvXgq3CAbvglzbYSYdZ
+         BRQoQSa3El3vBjbmUvZe2j6oKhurfj/Ea904N6qB57J8sGayjNozUWWEYtakLVHJ8cF6
+         Jkt+P+L6A1H0oJmYCvSD/+7h4b4qZmG/72OxRbRa0QBXImWxFLfMdSs5C+P0XlA2mtK8
+         SR99Kjv/TIzm4CqDeuZJvMvK3X1MP7kgyjwg5h7BDG+OGULHN02uCbZdERIjqevdaFeG
+         Emugw0Pe19oetMZbX5NAPyuMvXExZSIJGMQ26KxJ7afK9HMq7K1rRcdHW7sR4UZkw4JQ
+         y2jQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8O4c4qeeGbazwVTV7zQ2OPu8FduM0n2S/20XSLsrQR8CnsUOr6g9fvEKxRrTuGbB49Fn9fQIm9o+1@vger.kernel.org
+X-Gm-Message-State: APuU4Z8e4OlW0zdpGcjid8ZUc2pnkPHtV46eCyEhMLGnEXcQK7LoxCJV
+	GT/Uge6Ipi8tbjzhKtLrtX4+msq7dClWZk1DW/xZJ9kjaQRBqJ1XMPcQ
+X-Gm-Gg: AZFdTZdiQtdr4vycPBhGaF0A9eKFa8Ejcwfb4RE2odOzcClZDOYLV2rQxhtbnREwGow
+	cfOjuXbVhmIHLlMMa7JcvoG+EgYrTvtnX+Co22ujA62uUOf+actBAeOkfQRkkRkHsqtXRWtuSFa
+	RocLlw+b0gHlgJSfxD2pI6r96gurnMgGNPL3jdG8J3yTLtba4qhrRk5yIL9w1cAkoxciSA7FMHu
+	0zFVyGFX97FbMe1jtqVojH+EJvVBGrjCQ1UcIhulYgyMWVZZbRHHed/W2eGhmOdrhT2m3BuEK4H
+	sUKBvdHpZj+2xhP2gsT8Q/LO3rEQuqGqjkSKimqVPpUtOfokRPpBR9pP9+UzcX+BiLfM/Rvr4Dg
+	5NyENlykzoibdHmHhwQFaRBAQtco1+B2kRljH4fwlZuh6Ty9PbSw22ihiQaiuspDvdzFBIljla0
+	yPBcFwp6PmFc3XonJgnq79zwdvKOsNFKdhal9wBF0yetQxJYbdJfrtTkVh90I+LuSu2CHgxg9PH
+	fRYPcfWzy42P6YF5YtxDiz+8WTasU9FHPTPa3mIryx43sKTRpkxqb7ykKozlsJLsA271bX1dS+A
+	/FhYODFSRx5XN+7z+tRQ7KHM8cHIk5bmFc5gMw9DWehb3aunoNwFCd6wxo99M8AHtG4hU7rvH8n
+	ddZ95LCm8wQjsdkPyS7vcJKuHjRE4
+X-Received: by 2002:a05:6a21:328c:b0:3e2:7030:9080 with SMTP id adf61e73a8af0-41f31e89eb7mr2742867637.47.1796996287687;
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:2945:4431:52dc:4728])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195cab41esm1684170a12.27.2026.12.11.05.38.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 05:38:07 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v2 0/3] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Fri, 11 Dec 2026 19:07:40 +0530
+Message-ID: <20261211133756.18950-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -131,13 +108,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+This series adds initial support for Google Tarkin Chromebook, which is
+ an ASUS Chromebook (CM1405,CM1406) based on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-The latest revision of this series is v3. I posted it on December 3
-using the NT9856x family name in the subject.
+This series adds Skywalker platform dtsi and tarkin board dts, and ChromeOS hardware prober for its
+second source trackpad.
 
-https://lore.kernel.org/r/cover.1796311961.git.evan.zean@fastmail.com
+Tested on an ASUS Chromebook CM1405
 
-Best regards,
-Evan
+This series is based on next-20261210 and depends on the Genio
+520/720-EVK series v4 [1] and its prerequisites.
+
+Changes in v2:
+- Rebased on the Genio 520/720-EVK v4 series, which now has the SPI
+  nodes and the watchdog label, so those two patches are dropped
+  (Louis-Alexis)
+- The SPI binding was sent on its own and is now applied (Mark)
+- Picked up Rob's Acked-by on the Tarkin binding
+- Link to v1: https://lore.kernel.org/r/20261128141443.13065-1-sinha.aryan03@gmail.com
+
+Aryan Sinha (3):
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
+
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
+ .../platform/chrome/chromeos_of_hw_prober.c   |   4 +
+ 5 files changed, 524 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
+
+-- 
+2.46.0
+
