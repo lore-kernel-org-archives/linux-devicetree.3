@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011167;
-	b=R9N33aJX0oTAkkaGCwS6+0LmIace6I4l/RoI980YHik8EzutbAn8oK3yB3yxYuAAu1kS
-	 oJ8UGyJaM5q53GU5912jA2JxihbdTAWRtMo5xhK7p8yX97cqd0c0JEXleAq6ZeV6vKfC+
-	 FTLS5kMqO8DjnI5oPsyiiQ9fMslEriKErXqLxLTuib83DecpZqtr1Klkl/3rznY5687Nw
-	 LaMbBKFKn5a3ZUqx6cVWJFgb72rHOlcaQjYiWOdZFBCMCFi7VIvQRDY+FcMsYsn2m1ZZa
-	 +e6YgSfizVrkRTcMxyKwvl5uS9KfUIOEfDmpC2jgvH0Lqpqmwj0Y0va/J15UMGfcAYw==
+	t=1797011270;
+	b=gKT16nPxKOY41vgYCfsVEqlopgDeGMNwTdN4HZOSatzNVGPorobsODoGTd2NLHR6FuRh
+	 l9/kLuJ6WJNLcf08eT85KOGr7ttXKK0iCJenVR231/s1hU6gXF9EM4ZbWhzdzdUOCk+kn
+	 xBDQQGXn/3uRlgN/3kKKgP6Vhb+o2fcViCNCJ+dsntDynWcnF3aGn3lqShQ6foY5sPB3w
+	 Z6fm1QlifJbSp3ZBa0Pi3h4s0895+ndxrgDQ8P+RMRgHD36qwNCXtnhR6mM2o8oqeAbhz
+	 eud/GOrim5ICRtpOix6Ip+ny4QcRaO0BgHTGCI/RmJC0e4BWAYhf0RKaAEMRbDB794Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011167;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
-	b=Co2x8oPMXfNrac632RtOqx8pwiBXS3frMEa2CS1Qbtk4qc4KeNoTrs6nO2MmZW4dMmaW
-	 b/D0bq/puDgUxWlivaE5dLjErJXfmcH+NEAVKLv55nrFgumAeGxQQ5bQvz6OHsSGbqsst
-	 dvOLlTSFxvBb4teY90jOP0FLjc05Py4RoIBxKxYwtNyU/M/z8Lzt+iIf4stcXktBhaYMk
-	 b3GYHITMwyBTen6b42ggNYwkEFYvDVvY4iom9M5yjXRu1Ft4Hx0LBGvhaUoGBZr4i1PAu
-	 /PxRGiMQXawqs73oEytMC9ZIskFpeqw22WNTyTq+fXCwAFzjnwkC5Jb4H5L+1QPrDsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011270;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HG81V/jHMo5hohlyeSmx0qsEd2LsJriKCmlylktgIAA=;
+	b=sM/Ve0iFNw4ZN1DRXyUlVhSUi//IefXpzJsDCIC0KgzoOd0G5MmV1E6lFl0uR62OmyQc
+	 FsES4gMVyW/n5vbMLs6ECYOg3RolNeI4V6R8iJ1fqvii2YiPJVAG59/FEdhzVMF0bqBZx
+	 GdWEeXtz/DTqmMgiw89D1aqKOeglVxAtpyCDXBRzsLIv1F3vSAvgTIl3C8uEyU5+FpNyZ
+	 y9Qs1nPsvrgr0jRohrLaRltlpIG69kWpLrxCIHxkZlnI0GwuHhainj0kucIZzv/LQSD9V
+	 UEPUSWUAXtxQXKFsjNSyA4W4GWy4ibPW5+Rrj9JKQcv2nlrx3woh99ckUubbsp5fg+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl3zkpNz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A67606A325;
-	Fri, 11 Dec 2026 17:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D44606A31A;
+	Fri, 11 Dec 2026 17:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E41F01563;
-	Fri, 11 Dec 2026 17:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl3zkpNz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816111F01563;
+	Fri, 11 Dec 2026 17:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011167;
-	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=IBZEcIyAMb5AV1EIMdrxfv0yjB8VUolh6sG7D09eNJIYFQKecqfU2M0HvPUGTi3VD
-	 hnOQ6HofWVIZlBqFnsFa77xIOOo9dhn18ER0A2RrnQx2/0/poURfmJM6O7h1DeeSVS
-	 qTM9AC/1kMAfp4T7TlmKp7to1xwNQis0xpubJg0LjvFOmm+7q7hRjoD1O4hKZXrVZS
-	 9vDwe7eClqQBHshBzsWJazpJfxtO241rVAE6U9+e49eAU4LAF8Ioj8QW10R6XdGxfH
-	 i+pj0Fx2BqmdJfRmERH81G/3UGm20vhAYTWVL8IjOnOYnX2Q76b1gqjCjnIObhq55l
-	 2Kh+T5DKgejAg==
-Date: Fri, 11 Dec 2026 11:46:05 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797011270;
+	bh=HG81V/jHMo5hohlyeSmx0qsEd2LsJriKCmlylktgIAA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hl3zkpNzxoSvjmw+AQ3dM+D7nhwOIlqdJn6uENozT2haILQabtsAcT+ppSrugQL0P
+	 YoC1Dst1sCYsoBRDrYphaMW1oWD1Ike7rYyAeIgI9Og07BLOTokfvFPor0wwc7U1uK
+	 1FBu7PTRJfpNIXXcs8iHnS6Dy/ddaBImuG8IZZxA+Zn3l5xkoYCmk48tMO9WLGnkTF
+	 rVxwvjljuJcA2Mayg54bkzaGLQHFt5yH96S2lWkGa2qvrwCwR3x1Z2O9oeQlfrfXis
+	 b4RepEj4Q8jW5fiWC4DBfcDSeDNIJebGE0liBnBsDu663FaYEjkx/iFXiopmKpEtC1
+	 aChzqTyLeYToA==
+Message-ID: <sashiko-outbox-264171@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] pinctrl: Add MStar/SigmaStar pin controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
+ <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,71 +60,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, 
- Woojung Huh <woojung.huh@microchip.com>, devicetree@vger.kernel.org, 
- Vladimir Oltean <olteanv@gmail.com>, 
- Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
- Jakub Kicinski <kuba@kernel.org>, UNGLinuxDriver@microchip.com, 
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- netdev@vger.kernel.org, Tristram Ha <tristram.ha@microchip.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Tristram.Ha@microchip.com
-In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
-References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-2-Tristram.Ha@microchip.com>
-Message-Id: <179700962551.16511.8722667922117648238.robh@kernel.org>
-Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip
- KSZ IBA transport
+Date: Fri, 11 Dec 2026 17:47:50 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pinctrl: msc313: msc313_set_mux() does not clear conflicting
+  mode fields
+- [Medium] pinctrl: msc313: missing strict flag in msc313_pmx_ops
+--
 
-On Thu, 10 Dec 2026 18:49:18 -0800, Tristram.Ha@microchip.com wrote:
-> From: Tristram Ha <tristram.ha@microchip.com>
-> 
-> Describe a KSZ9897 managed through Microchip in-band access frames on
-> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
-> document the optional management destination address and security
-> constraints.
-> 
-> Assisted-by: Codex:gpt-5
-> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
-> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
-> ---
->  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 101 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
-> 
+commit eb2b1d4f47bc43f4cf281e9f951eb21871ce5871
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-My bot found errors running 'make dt_binding_check' on your patch:
+pinctrl: Add MStar/SigmaStar pin controller driver
 
-yamllint warnings/errors:
+This commit adds a pinmux driver for the CHIPTOP block on MStar and SigmaSt=
+ar
+ARMv7 SoCs, with initial support for the SSD201 and SSD202D.
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): $nodename:0: "usb-ethernet" does not match "^ethernet(@.+|-[0-9]+)?$"
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): Unevaluated properties are not allowed ('fixed-link' was unexpected)
-	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+> diff --git a/drivers/pinctrl/pinctrl-msc313.c b/drivers/pinctrl/pinctrl-m=
+sc313.c
+> new file mode 100644
+> index 0000000000000..e788e49a86517
+> --- /dev/null
+> +++ b/drivers/pinctrl/pinctrl-msc313.c
 
-doc reference errors (make refcheckdocs):
+[ ... ]
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261211024928.12686-2-Tristram.Ha@microchip.com
+> +static int msc313_set_mux(struct pinctrl_dev *pctldev,
+> +			  unsigned int func_selector,
+> +			  unsigned int group_selector)
+> +{
+> +	struct msc313_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
+> +	const struct msc313_function *func =3D &pctl->data->functions[func_sele=
+ctor];
+> +	const struct msc313_group *group =3D &pctl->data->groups[group_selector=
+];
+> +	u16 val;
+> +
+> +	guard(spinlock_irqsave)(&pctl->lock);
+> +
+> +	val =3D readw(pctl->base + func->reg);
+> +	val &=3D ~func->mask;
+> +	val |=3D (group->mode << __ffs(func->mask)) & func->mask;
+> +	writew(val, pctl->base + func->reg);
+> +
+> +	return 0;
+> +}
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+[Severity: Medium]
+Does msc313_set_mux() leave conflicting peripheral mode fields enabled on
+shared pads?
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
+Peripherals that share physical pads (for example fuart_mode1, spi0_mode4,
+and ej_mode1 on the fuart pads) are controlled by independent CHIPTOP mode
+fields across separate registers.
 
-pip3 install dtschema --upgrade
+Because msc313_pinctrl_probe() leaves bootloader-configured mode fields
+untouched and nothing in the driver ever clears a mode field to 0, taking
+over pads from the bootloader or from an unbound driver leaves both mode
+fields non-zero.
 
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+A lingering higher-priority peripheral can then keep control of the shared
+pads and silently prevent the newly selected peripheral from working.
+Under pctl->lock, msc313_set_mux() could inspect the other functions'
+current hardware modes and clear any overlapping mode field to 0.
 
+> +static const struct pinmux_ops msc313_pmx_ops =3D {
+> +	.get_functions_count =3D msc313_get_functions_count,
+> +	.get_function_name =3D msc313_get_function_name,
+> +	.get_function_groups =3D msc313_get_function_groups,
+> +	.set_mux =3D msc313_set_mux,
+> +};
+
+[Severity: Medium]
+Should msc313_pmx_ops set .strict =3D true?
+
+CHIPTOP routes a pad exclusively to either a peripheral or the GPIO
+controller, and gpio-msc313 already delegates requests to pinctrl via
+gpiochip_generic_request().
+
+Without .strict =3D true, pin_request() skips the mux_usecount conflict
+check for GPIO requests, allowing a GPIO consumer to claim a pad already
+muxed to a peripheral where GPIO operations will silently have no effect.
+
+It also causes pinmux_can_be_used_for_gpio() to always return true, so
+gpiolib-cdev will not mark peripheral-claimed pins with
+GPIO_V2_LINE_FLAG_USED.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211171601.2032=
+235-1-angelo.compagnucci@gmail.com?part=3D2
