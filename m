@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994979;
-	b=aKsRLdwxKzK1YtVIx7GuuPYSku92zu7WAt4olv5kfkfLY516jJBIUFtFEhedxY5m3qry
-	 lqVWAN9MUXwcM5VQ6IshbO87s3MfSB14hlZPJeb23VJ62ZpaL5I465uiqNC/T7DLFe/uj
-	 d9JtYUwuYydwkJDORItaxxIR4EmxH+87FkpoPZu+7NHpOezeMqFce9ycTBqnt2nv2QcMW
-	 84No0F4a1CSpswO3qI4GMNElIpV+xc1vHqGXKwGBO11ZaTTuWfNEuLe3Ir23voUjEQeDr
-	 HV+rm+IWcsfgBYUYPznPynlsrZwFopocG+p1fpFmrJRhXw22BXcHA8cj2HxkYfyosag==
+	t=1796995317;
+	b=YGcSubI0jdS0TZb/GONeR/w89TlJRGRmibOFPOBDavc/GnMxMPH5QR4vF8BMi/1/3sv0
+	 0RvHmxmfhLXiQqGlcJxrqKvCwkCLdbWT0DrOazh1Th3t103Npal0vVGUprDRVEb3eGbNW
+	 xBjPTUBsK3a6rD1X06sXB9rv9El3JkGwIPNSgYjKDr25+jYTEXExngwThLbSGqyWoBLVC
+	 lcfaOgJNdOhcGWRm3ncNyZ7L3nChIHfJidsI0gsVaUuGGkeiSL6yRAxR9W++0HFGOdzY1
+	 FKMULaAUYOmwLA/08a9OvEI4169KcfL+CCLXjhWb1lV6i3uxX7uYuP3UTII0L2pLpaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995317;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
-	b=wlsp/jNei2qvzVi644mX8t1cnNwFNte/swZgFErIHpoYpwXrYCo2Cm0yqHDje6e/PeHh
-	 bDpluinWC6b55f0omjcEGOY3nYHSa+hFou0uxiQWqK9JpQGkxy5V7bhWZlc3Tn1iCDZz0
-	 xCkx/PyBdNfZ0zWeX1g8pdjW5TE0nSNKBEXe/mK8xFWlc+X6BHSXm7x0VH4m8dMTBBQnj
-	 vPmTp/wwNs4fZtmb5Zt+vK+Dn5kMe6N0rWQfczxf6jnJ698EC+/jpw7ldfXzL3S27yGGu
-	 pxgfKxJvkO4uBA4BmYb//+Hz9KA1eHPyluet2hw/4qBcryHGiCps7IjSkjRZaep5rJA==
+	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
+	b=C4hUgq0FSk920ga1FweF9pn6pDYXK51DgQf3/p+JnSFlmzHmbbKIlCqZdSkpEssStrHl
+	 exsz+gjfdV9rbQZ4b81iCgJq6hDTWPnYOp/i1R94AxsaPBuS4VFlRokIbZJ0C7pStXsAO
+	 0CMu9bX9noXLSIZBBL1l1BwmJPFtO+yTN6BhXoqShWbmK33FjG0Gd0ewsmD84HvgRoUZD
+	 j+BtZrChjEqH7+aFjJH3jl7olG9XtL5KQBu79BFNMGcLC83zepUyvRUYWz/qxEEOHSgro
+	 92jvyWjVmrfI7iSReqhrwvBIaNhwADNEXc7EgtR9kNCz8QyZ4pB5z+lugnamj0z6UjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfIWFgfF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096B606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A66606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A9D1F00A17
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:16:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfIWFgfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAAE31F00A13
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:21:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994978;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
+	s=k20260515; t=1796995317;
+	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jEk2neLN3ShPVk8TeULMwWkizn8V/RThidZ8R0tbXcxBmiTeh6kJFvuTFPqkIdUhX
-	 EiVdJGjg+GyQvZmGQHk1iplVbgcvOUEmeuPgdfix8wbTCboZAcpz9pWF0edSWCQkEr
-	 iXr42QLGbah7XxLPIPYwZ8wkgTNgqDOpZr4uNj3tSGq6LePDm5yf8l9F85XJljs0WO
-	 RgfPmBmCxa+5opGgmtAki2OH6HzlK3a6GaWm5lKfWPjdhqtmdKKSypEJOHP7gCU+uN
-	 rZORHE7EeVF0DTT/35XgoD3Mp4NceKB0QieY56fLY9M6mpvtNSaoBssSk1a5SuB3p4
-	 0KlYA9O2K+mHw==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so9455371fa.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:16:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFqKbQHftTNESdBVVtoJqp02S6OxmXFwyBP39uggL2xGWQimhDWbDVHdqgX+b2ZKhuxXdhZn7lujIPy@vger.kernel.org
-X-Gm-Message-State: AB4q+uE384gsDGCwC6AX2GQjK+4Z8DVCawWE8CX2FXEt+jHkq91dZjLE
-	J43dGs/5QgIhIJvwZwuudm47YUyslhalTL1RYW4BqT9BlMzq5sU/c6uz81nHLdn+QAN5+T7QTHI
-	jJD4Trj/qedvxmdNZSmnE4YK1wwo5aqw=
-X-Received: by 2002:a05:6512:b94:b0:5c3:99f8:fb6d with SMTP id
- 2adb3069b0e04-5c50552ac61mr614256e87.22.1796994977707; Fri, 11 Dec 2026
- 05:16:17 -0800 (PST)
+	b=XfIWFgfFyxjIYapi28LgKihpHNQlR8zE7qq4nfJuN9A9cib6c31EodloxdMs4iIbz
+	 FTbZKZi55mW8zJDbfWHWs6Vslf0rH9O/Y6tk7e7Vdc/LMr6ygeZ3/4ZN/r/64mjS0H
+	 OiwWEitflCf22Id8Vv0umsC9X712qxtSbBQtnrg1RE8Ukao2NMVu9uoTZO9yxLdelb
+	 In0tjD2AcstX/tFb10PFIqVpXHN+TdKmZ56cnH7P3GROyY1OOVGrn7dLPOW2w+4NtM
+	 XOgcrH86X/xk4b8W7rCxFf5QY9ScPZ+SfU8oDv+j/ejRJXRujFWmweBiW8X5l1Hso2
+	 5jQJvJg0bfxZw==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so442155e87.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:21:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF5mz/H1/aPLm6Eia2ic5dPoSNC5xpYIn5IkrlgjMtItl84V1ohzZpdos8B5e70POoyuMKHZgQryxA5@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZPATWFtu9fRba17MhGf5PPFWVDDPjE3DX3dda4jdGWHciYIlI
+	g1ZTGvFsCyGt3ln4YfQ6uWF/HvOiJ7xOdVuGNH8B4QInzFFrWJgmNTMzr0SR2uksejFnGaUW2UR
+	jESa4cWsITZmtER3L/fN8o/IHpmrj4+c=
+X-Received: by 2002:a05:6512:110f:b0:5c0:465:3fb2 with SMTP id
+ 2adb3069b0e04-5c505462dadmr633998e87.3.1796995315737; Fri, 11 Dec 2026
+ 05:21:55 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,57 +59,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <20261211090722.GH49569@kernel.org> <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
-In-Reply-To: <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+ <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org> <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
+In-Reply-To: <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:16:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-X-Gm-Features: Aa3M54qLbrNjaDvMPBa0nmDK9QxNSyGb3gx6oOv3nIPKmMgGdqQMVXgKNBSMvVg
-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
- and Reset due for the v7.5 merge window
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Date: Fri, 11 Dec 2026 14:21:43 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
+X-Gm-Features: Aa3M54qRB-nxOFWH5qN3K5rW1T-0wQUQDGqsdsFO5jOUoxqt8dL_JVtxHemLOgI
+Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
+To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	devicetree@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 12:29=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
+On Wed, Dec 9, 2026 at 9:57=E2=80=AFAM Lad, Prabhakar
+<prabhakar.csengg@gmail.com> wrote:
+> On Wed, Dec 9, 2026 at 12:07=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
+ wrote:
+> >
+> > The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
+> > interface. Describe it with a SoC-specific compatible followed by the
+> > RZ/G3E fallback.
+> >
+> On the V2H(P) SoC the CRU IP is not identical to the IP found on
+> RZ/G3E. There are  fourCRU channels on V2H(P) SoC where CRU0 can be an
+> input to CRU1 (and CRU2 can be an input to CRU3); this configuration
+> is not possible on the RZ/G3E SoC. The driver for this needs to be
+> redesigned. This work is in the queue and should be posted soon. If
+> you have bandwidth for this work please let me know.
 
-> Alright, so it looks like you decided to pick up the bcm pmdomain
-> changes as well. I still don't have anything queued for that, so this
-> should be fine as is.
->
-> Rather than pulling this, I will just defer to queue anything for the
-> bcm pmdomain until the next release cycle, to make sure we prevent
-> conflicts.
-
-The driver is pretty simplistic so I don't foresee any urgent fixes
-for it this year.
-
-Maybe this was the first MFD driver with a power domain cell?
-
-I'm kind of used to Lee's large-ish immutable branches since there
-are often GPIO and pin control in the MFDs. If I see conflicts or
-new development I just take a deep breath and pull it all in and
-put some fixes on top.
-
-The only problem is that all the other commits from that branch
-end up in my shortlog in the pull request to Torvalds, but I usually
-just write that in my pull request letter and that's fine.
+This sounds like I should rewrite the patch such that RZ/G3E
+is not a fallback, simply?
 
 Yours,
 Linus Walleij
