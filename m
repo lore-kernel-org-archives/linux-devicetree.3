@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010869;
-	b=hJ1heMBpjPv+awJVXg89+7o0i/9eH4PUe0u7dxR0MuYUkhNhe3oTRZRqatFnU2YnZVbk
-	 VcpuLjplL1heNGDmYozQXykfTI89p+aRUrRMDaslez060fXtmEV1Kw8HEjSppFCkz+7Pb
-	 G9pKpZ8xCfensTmU2vPcUloRnFVRiLqhjHug4avWdKYyNv2FplHfBSP4unUwQQNYvzvI1
-	 GKq4iAfCVJASkMHlDUgarzKqM5SWHrOo40asn/5dS9LN+TiywS8uhpFGEOsApQBhmyIl/
-	 gbKatGobuOSKXgoLsfW4jKFw9n5rU6oaZfVa4tO0R1fQqqhEa95/k7sJDEkfM9xBh6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I6igiJNo3MdHkN9WvrPggvur6iaTDJqgX/T8346w+mo=;
-	b=qrTdL9d+sYY62VNhQaECIKJKWWwYrmPARkvXc4YFJLQN2rJLSxGF6rc5iZr3tSsrwhIa
-	 Ko68ElFNUUzDZ9I2Puqleqzzd/MCuPgjbXwOSV4CttnTx63zNsMl0YzyFRvsdtCqiaBbE
-	 Dq5/vfUjQLj59bpDHvQI3k3vn2+WMztngguRpEbKT99dhQmF3ZHQaBB1YS04ogfUg+7D8
-	 NyrpYastbeYK8Anw0vIUIM29u9Kd67YQsVOWPC1baZPt5B9jnc3s4XohXRF+Kcarc0AV5
-	 eNyFjUkT3BdX+j8YcDo9RSUUpiYs20OlmwA4rpAXKkOVCArrSpDTzsMRi9dcaHywuRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN1HmHS+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.130.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797010928;
+	b=h7/ZNVDRu52wpAjeDw8mAetD51X2Fdwu/b1urKKUVT9baqoKXRwerZySDac18ifjv8cJ
+	 M5s17LNzCjrQLktispL61LjIvoG230Mnu1u2Uh5dEYFUsK86zLB1uCnNQWzAwwlYdfV9h
+	 +CjIcLg3FhyAFLp9HneZT8b1Pr3DdelvEViM1I8vw5IZNfp1K+DXAsd4J7dDnzLXD11a9
+	 DsolhRozmnjgGVPwaFfBl6Jx9TqKFwuezvKturNcmEletYyo4tyINCweNsNcWgmIlLhZY
+	 PuTZX3bjPNSjaDnuWgtv46aldaBfcNMfElZpF77l6FM73PER9B7BnFOwmKNqPgobokQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010928;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fIHcdPaZoE4pFL2TzEf64j5SnO7lbb4pMGkmT477KtY=;
+	b=BQ/ic8qWDrDNM0zUeeuLEAVSjjN9kSZVYbKvfsfyEKv83/qMePBbV2oWjM00qPwiCR1R
+	 496guOB2PyRAs8Kdgg1S/2xbeHou06sCDhkpCeF2/Ukq2L+UnwbND4lUb7zXC9wZTMIvE
+	 dpFkeq+nGlIgZ3gtjCdsTGHA94KYXg3Egxr6q9pZZx3aTA49BN2e3HOAkPbQCU0ZEinVB
+	 Kr1hC+8vWzu80gBZncz1JvEYZyo8MtdL642lG1fGHjh95N8L1o00x+5FVQSK0NF7PDRkN
+	 Eav5SF8869cuWD4bJZa1bXtvUPxTxHWgo21de/LCNKEE0Rg/DdIMXwaYWYI9jYVCVzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ;
+	arc=fail smtp.remote-ip=40.107.130.70
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011070.outbound.protection.outlook.com [40.107.130.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B491606A31A;
-	Fri, 11 Dec 2026 17:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A965A606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A965A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN1HmHS+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7361F01562;
-	Fri, 11 Dec 2026 17:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010869;
-	bh=I6igiJNo3MdHkN9WvrPggvur6iaTDJqgX/T8346w+mo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hN1HmHS++PzOrxvg6LINPcUCKMrCymIlvUMgp+qjQjv94V8GGqALHZ/XePEyKWCJb
-	 jBkxjfzNPo7YuwVGbVfMigEJhM+QMJ82aJVCX+G3pO/hk5XpjYdz73/qxWJlaQcwh2
-	 c4km0Ztg7Gggl8Fq4qurTE0dBL9XMe/RJUNGS+ckti9t522/n8pl1qiaCEKJIamxlt
-	 y8Fq2rKCtVO8mDPdrAad1HkLiJp8gY7Kqn4fIL+6ZHfbxibReGCUOG2YsHOvA1U7Em
-	 z1yFWuoolcQQ6mQsfqFWQDUCHsPxd3JQganzCxAhWbCrkw2LzgISiurShrExY7g0xG
-	 Ax8lC9/6f6pbA==
-Message-ID: <sashiko-outbox-264157@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] watchdog: gpio: Support enable GPIOs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anatoliy Oleinikov" <admin@wizle.tech>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-gpio-wdt-enable-gpios-v2-2-1062e1611115@wizle.tech>
-References: <20261211-gpio-wdt-enable-gpios-v2-0-1062e1611115@wizle.tech>
- <20261211-gpio-wdt-enable-gpios-v2-2-1062e1611115@wizle.tech>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uCX1SiI82A7QD5lryU9Brp8o5AjAKU1tKJnKrtOWAPz9K+Ip16qSr8+Jmqfkwt9q0o295mOcKsGQx5b7C/dW5uSL6vLr6CO1QcwaS3NMFHq6gBn7eGxaU/PcNaKEbfBU4YsKO5Jsim/TdE5LPtEA58v8BJ3q2T0jTrnfdwnWYVE3Kmbtv2ZR5+gWNtKzWL0Hc+Rs6C5zoXF0p0+1QF+M5jCbM4k85/oAqjySr7NhsJR3dKx64aKtWxYxlyXQer0BDCcFkbCnE65C19weAOiRwUMD2zi8vyIAiDmHRIx6SlZfbvjxG4JZvEonygRwqIe+CmcBxI5gOuUA8c1vBEkxjQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
+ b=Bu7JQJJrQ8C7F5hTqTU2o3DrXs/1j9pouvRWNsHBHcZzDyEoRQMqA4qvdsKzK+XfI1I8PJYv+DUQZe/n9HfAmBTw8uwvvPLTRARo48mJo+35+4tF8oe8XcteBQU1BrbClmIdahxm549ysPQ5wNERPSr85SzMfXKDlHPjz9Gde7H2uzeRku6rMB5XDm8vWJqLB+w9Rzh0k5V0zuXmdBUKJukjG5Bi1x8+VdrgPT142El0+IYOwhnITamK1HBac6op3cbvvZmcvNYNDuhqF0V5kerTzYqIEkCa3uQthg1gY/HXbTGmCB7bj0jttu5bsoQ+55ziCKlb1jCTPShBjDKG+Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
+ b=vJWfsBnQWytifestmIJnvnMh9bcl59SuYXP+drqwrDu0LtNGRXAvBYURpkYxIVsaDEOif0QsBNA6L/Asw8pBjfrfmz1vWYF1zMSJoXH5GIYnLHv+WVQifXp6806+3dZzWNwQM0C0RGefQ47t0tmu8/Yxm+J7nXKYTMmoOHkDTXuideZ4KADWDxmiCzB+kWeIIgHBF6h3ILGDCM2N1hfnWocqd9+jUJoZ3k6ENa9hGtjBpK3uWGpxuM4Y9nWGVj16Bo7lhBkBEpbw8JbXufaybX3c4CtFm+IVV3hHy9wVKB5a2gFMBU1JFayNaDZYhiAy7eTJH+6KQFxUGHtqBQNodQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB7088.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 17:42:03 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 17:42:03 +0000
+Date: Fri, 11 Dec 2026 11:41:56 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Radu Rendec <radu@rendec.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+ newer kernels
+Message-ID: <axw15OH1F69w2pRb@SMW015318>
+References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+ <axwLkS5ZadCC4ElF@SMW015318>
+ <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
+X-ClientProxiedBy: CPBP307CA0007.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,179 +102,162 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:41:08 +0000
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB7088:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f34e4486-229c-42e8-a1cd-b3ce085a3e48
+request-id: 4918dcba-8f3a-4925-7933-08df57ae113e
+X-MS-Office365-Filtering-Correlation-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|19092799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|6133799003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	dEBsr3Ix2oyHdOuz6oULTxW1NCQArwdAMn6hdMylEuuqOSOTDHbMTsoKEhTmF+x1NllTLTjiode2YFemZ/q670hmIbvmGsI822Fn+As1+OvbBRH+Q4LkSZPrAP3kKbgT801+6h7z/8nrsCV1FmOgRdc6TOc8pHT7zJRBHkf6BiTMzZeCswe/3wSFny2bvrxWnaDRPs0kH6ZyJ1WbsiakXgCYk8VHHuxw+/vGZZD2jqLTgci71uMdxOHKrtYWbam3GrqfeEAeARC4jgyT//MXhhc2KrrmlTigJaEzM6MROMq8D8vkwO1ijhI3ELscxB6pE8M+wFT1+ejdkIyCVAlbIR5fScz5Ib0AFv5Dp1EfT4yS9kJ+gk3z8CFaQrzecPQ10HlUCH46WoKvSXMMIkOrE3cS31EgvWDtENhr9ctWVFtb9ygrYd6gTJJgpjOZzeMMkSkF5CZeIGEOeza/J0LL+7xKBAeGu52ACOn+zazOBuDPJlu7FhYW9SkdMX+ZQOpZ9yfnzIzZXIGkbOatImi2MU8+TJKp1Ebu43fyFEZtbMVD9lCALsK9FYDF3vHk3+VsD70N7+EbT8/tebDa+R9bJZzp0OMulvbHwegiRZZKjrR3aGTTCWncml2ZHhfihC1t
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?iso-8859-1?Q?3TxTF/EGt24kTjfusIXMxdCbrE+eMQaxu5ZfzHsKT5LDUK/JKOjJ4eJ39A?=
+ =?iso-8859-1?Q?8rg28UK0AisX0w4aUXzlp7ZzGccjUYUtvY+21Agwd+CJHKLY9YlquJc7R0?=
+ =?iso-8859-1?Q?rJkeTIxu/h15Tqqx7XvAqc9YDNJ1VyDgXP3AtQg0IyuHHZgks7BDnb6Pra?=
+ =?iso-8859-1?Q?ZS9/zr4AvsAizgoqwR64Jf3A6YXQz71VFClnShz0ISYdmVqJNyD42GvuU0?=
+ =?iso-8859-1?Q?13Va6hSbJwREPiEO9k9uDECVwi03mj+shabOuHv8eBDQy8mJioyAb4ZUP7?=
+ =?iso-8859-1?Q?bFv7nxJUAdYvJJFr/Ovc9P3eCMyU2wmeLMsBeCmIjbMhotA0GJ+5gJbrdr?=
+ =?iso-8859-1?Q?dAtCIzEl5n8dORhlZne7plsBrwkm9ljkxz+6EPJqeDrutB9WtDPjbnK/2i?=
+ =?iso-8859-1?Q?eg+oDb7cwwQ7mLj4bRwdarb8qj1WqqXygXqCYhb61BFoHDdVZkEj420Bqm?=
+ =?iso-8859-1?Q?ql5ITeMCjkOfQI3n+GjxnNryxMQPhi84mcQE8XjuTsdP3WI0Re7tVjnnRn?=
+ =?iso-8859-1?Q?DTqDHVU4YJKhC7Ru4upmqRcccvk3L1rHiDExEbwnBKy1g/j2pWaG9DGFuj?=
+ =?iso-8859-1?Q?JH6Ct85PlKf9EQ6+YIl1zD64SqMgXWwce7x8T4nsl4Uhf0JL+lszlyZu48?=
+ =?iso-8859-1?Q?U1l3fJ1R/Jr+dfSR5yxh8wnUAHdqbzaNRyOJoUHYDmSg4iyUXrfLB77nQ/?=
+ =?iso-8859-1?Q?yHwxDsF91jeJPnNeoxw8p63QaIyIdqDT5UOBpy7iOI0mdRuScLWZy8NSYG?=
+ =?iso-8859-1?Q?LPTaQcpaRrMa7r54tOItklyfAypZzNoXx/RAI/pLyQxrwuKz8nHiZTGNX4?=
+ =?iso-8859-1?Q?d8KFLwUw6MPfbo3QV8P+uHeRgp6IqUeFLahckyP4j51NfjSg8xhSXRKh7l?=
+ =?iso-8859-1?Q?Xi2ZJp6vjorOCK1PZOdo6sXwshssM9nLE9+K1Hugab6QImQeNTxgfmzjHw?=
+ =?iso-8859-1?Q?nv34zWy14SbK2LTnEr6Vos1YhP4NCrDyN4fkWNJZ679cyVH8ylscHBrQ82?=
+ =?iso-8859-1?Q?ZALkuBq45DrRrTyHVkQu5YgClM55r7ltFRLWATnfANckf45x3HWzowqqFN?=
+ =?iso-8859-1?Q?qNdC3Rc0bVEV+mEwZDv5c8SPRl13UTpiDDkTrSgPskTu3HQBkH15gzDUKI?=
+ =?iso-8859-1?Q?Sb+EKVHh2WbFD0M6hbF2Hg90C5tusNerqzI4YDnGL63KKAsPIC/zIsRgF2?=
+ =?iso-8859-1?Q?WNE021S9DJvS4iyA27iqgws9LKRT/O/6GuTup/GSrr8q76LNznNbdsgGp0?=
+ =?iso-8859-1?Q?8bub2okNuJAcBgPKCKTJYrgR+9YCAgaN3SG3S11haf0yJOBUw7QaNC8+62?=
+ =?iso-8859-1?Q?r/NDOp56icRxKdzvPowy5UXg8N0i/BhRFOogZtqswYCKcGAUCQRb90HdpX?=
+ =?iso-8859-1?Q?RIiqajl9dUWne1kmOuG0Co9CNEDmS6wMB8x+KivUjN+uJz8M2B5trJ3Xkr?=
+ =?iso-8859-1?Q?iSo4LEyXCiqB0H2vxEpx2EhxDSoK9/wUm8qPNw9By/Au4wYw500lZEr+i7?=
+ =?iso-8859-1?Q?OlTMGkk+xSWbY25EPv8HfpZEsX9TNSlSEp7sVE0z7sKHez7+V+ak4hZ5vZ?=
+ =?iso-8859-1?Q?2JNZpyq+hlCRnXrPbSJOp3ot0WPTfYUzeOH1U270ZO+EmniKrn4SCd1Kzx?=
+ =?iso-8859-1?Q?HXlhuu9gpgYbVChVerU+fcw3jIzs+NjeWoWsZvxXQtYmeb3G1D6N7EgdIX?=
+ =?iso-8859-1?Q?xoR5W7QRNu/H8BKkCYNLtn6tIs8wwl5K9NPRhAYhEMvWaBtFNXWiu/sfL4?=
+ =?iso-8859-1?Q?ieWPdknNg7Ynq4JSVxolA9eOHdLGOYUp9EE7YSRfucROTaZicAjOwbowqn?=
+ =?iso-8859-1?Q?qrtnKJRgPDAzKGqsgdKd/eiOJgNHPzoFhAHWYJYrVtPylYSylU5I?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:42:03.7409
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jLiDUUXffhVZkQjhK6BiZrVvovfj8jkNqWmRS3V5ToGhCVCnXbXyNJTJDF1wL6/gQ3ssfxBY8dVenjH7RM+CC7pX9za4gQEUNfA7w1bAF0rOqwulCBq/rYVO2pcfvWI5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7088
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] watchdog: gpio: gpio_wdt_ping() re-arms enable-gpios and races
-  on reboot stop
-- [Medium] watchdog: gpio: gpio_wdt_set_enable() ignores GPIO errors and
-  caches state
-- [Medium] watchdog: gpio: gpio_wdt_probe() disarms adopted watchdog via
-  GPIOD_OUT_LOW
-- [Medium] watchdog: gpio: gpio_wdt_probe() arms enable-gpios before
-  deferred registration
---
+On Fri, Dec 11, 2026 at 11:06:17AM -0500, Radu Rendec wrote:
+> On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
+> > On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
+> > > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
+> > > property") added a root port node, including the "reset-gpios" node,
+> > > which is now present in both the pcie0 node and its nested root port
+> > > node.
+> > >
+> > > With more recent changes to the GPIO core, the pcie0 initialization
+> > > fails. Because the same GPIO pin is referenced by two different nodes,
+> > > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+> > > which fails with -517. The error is propagated through the return path
+> > > of the whole initialization stack, making the pcie0 initialization fail
+> > > too. For the record, this is the (failing) call stack:
+> > >   gpiod_find_and_request
+> > >   devm_fwnode_gpiod_get_index
+> > >   devm_fwnode_gpiod_get
+> > >   pci_host_common_parse_perst
+> > >   pci_host_common_parse_port
+> > >   pci_host_common_parse_ports
+> > >   imx_pcie_host_init
+> > >   dw_pcie_host_init
+> > >   imx_pcie_probe
+> > >
+> > > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
+> > > This breaks compatibility with older kernels.
+> >
+> > I think we have to go through this way.
+>
+> Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
+> driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
+> time when the PCIe controller probing occurs, the device tree as it is
+> today (with the duplicated pin reference) should work.
 
-commit 37d35084f6da675a20b8a7fc58838b12ba6dfbdf
-Author: Anatoliy Oleinikov <admin@wizle.tech>
+Yes, we already use it for some phy's reset pin
 
-watchdog: gpio: Support enable GPIOs
 
-This patch adds optional enable-gpios support to the GPIO watchdog driver,
-asserting the enable lines on the first ping and deasserting them when
-disabling the watchdog or when registration fails.
+>
+> I don't know anything about how GPIO proxy is supposed to work, and I
+> haven't had a chance to look at the code yet (will do tonight and
+> follow up here). But if that's true, making the GPIO proxy driver a
+> prerequisite for this board on newer kernels may be less horrible than
+> breaking backwards compatibility.
+>
+> By the way, can someone please educate me as to why Sashiko replies
+> only to a subset of the email addresses in the original message?
 
-> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
-> index 4f4f9e9a70312..cde4c3b754ad7 100644
-> --- a/drivers/watchdog/gpio_wdt.c
-> +++ b/drivers/watchdog/gpio_wdt.c
+It's depend on a yaml file at sashakio, difference subsystem have
+difference reply policy. Some subsystem maintainer only reply to author
+and maintainers.
 
-[ ... ]
+Frank
 
-> @@ -37,8 +39,20 @@ struct gpio_wdt_priv {
->  	struct watchdog_device	wdd;
->  };
-> =20
-> +static void gpio_wdt_set_enable(struct gpio_wdt_priv *priv, bool enable)
-> +{
-> +	if (!priv->enable || priv->enabled =3D=3D enable)
-> +		return;
-> +
-> +	for (unsigned int i =3D 0; i < priv->enable->ndescs; i++)
-> +		gpiod_set_value_cansleep(priv->enable->desc[i], enable);
-> +	priv->enabled =3D enable;
-> +}
-
-[Severity: Medium]
-Can gpiod_set_value_cansleep() fail here and leave priv->enabled out of sync
-with the hardware?
-
-Sleeping GPIO controllers such as I2C or SPI expanders can return a negative
-error from gpiod_set_value_cansleep().  If asserting an enable GPIO fails on
-the first ping, caching priv->enabled =3D true skips future retries and lea=
-ves
-the watchdog permanently disarmed.
-
-If deasserting fails during gpio_wdt_disable(), returning 0 from
-gpio_wdt_stop() also prevents watchdog_stop() from restoring WDOG_HW_RUNNING
-and keeping a still-armed watchdog fed.
-
->  static void gpio_wdt_disable(struct gpio_wdt_priv *priv)
->  {
-> +	gpio_wdt_set_enable(priv, false);
-> +
->  	/* Eternal ping */
->  	gpiod_set_value_cansleep(priv->gpiod, 1);
-> =20
-> @@ -64,6 +78,10 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
->  		gpiod_set_value_cansleep(priv->gpiod, 0);
->  		break;
->  	}
-> +
-> +	/* Enable the watchdog only once it is fed */
-> +	gpio_wdt_set_enable(priv, true);
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can gpio_wdt_ping() re-arm enable-gpios after watchdog_reboot_notifier()
-stops the watchdog?
-
-watchdog_reboot_notifier() calls wdd->ops->stop() directly without holding
-wd_data->lock, clearing WDOG_HW_RUNNING, or cancelling wd_data->timer.
-When !priv->always_running, gpio_wdt_disable() deasserts enable-gpios,
-clears priv->enabled, and switches a toggle priv->gpiod to input.
-
-Because wd_data->timer keeps firing during device_shutdown() or halt,
-watchdog_ping_work() can still call gpio_wdt_ping().  In HW_ALGO_TOGGLE
-mode, gpiod_set_value_cansleep(priv->gpiod, ...) fails with -EPERM on the
-input pin (ignored), and gpio_wdt_set_enable(priv, true) unconditionally
-re-asserts enable-gpios, risking an unexpected reset during shutdown.
-
-There is also a data race on priv->enabled and priv->enable->desc[] because
-watchdog_reboot_notifier() does not hold wd_data->lock while gpio_wdt_start=
-()
-sets WDOG_HW_RUNNING before gpio_wdt_ping() asserts enable-gpios:
-
-CPU0                              CPU1
-gpio_wdt_start()
-  set_bit(WDOG_HW_RUNNING, ...)
-  gpio_wdt_ping()
-    gpio_wdt_set_enable(..., true)
-      gpiod_set_value_cansleep()
-                                  watchdog_reboot_notifier()
-                                    gpio_wdt_stop()
-                                      gpio_wdt_disable()
-                                        gpio_wdt_set_enable(..., false)
-                                          priv->enabled =3D=3D false  <-- s=
-kips
-      priv->enabled =3D true  <-- stays armed across reboot
-
-Without a driver-internal lock around enable state and a flag preventing
-re-enable after stop, reboot can leave the watchdog armed or multiple
-enable GPIOs in split states.
-
-[ ... ]
-
-> @@ -157,6 +175,11 @@ static int gpio_wdt_probe(struct platform_device *pd=
-ev)
->  	if (IS_ERR(priv->gpiod))
->  		return PTR_ERR(priv->gpiod);
-> =20
-> +	priv->enable =3D devm_gpiod_get_array_optional(dev, "enable", GPIOD_OUT=
-_LOW);
-> +	if (IS_ERR(priv->enable))
-> +		return dev_err_probe(dev, PTR_ERR(priv->enable),
-> +				     "failed to get enable-gpios\n");
-
-[Severity: Medium]
-Does requesting enable-gpios with GPIOD_OUT_LOW disarm an already-running
-bootloader watchdog in adopt mode?
-
-When adopt is true, gpio_wdt_adopt() sets WDOG_HW_RUNNING without pinging
-or asserting enable-gpios, relying on the watchdog core to ping later.  If
-handle_boot_enabled is false, watchdog_cdev_register() never starts
-wd_data->timer, so enable-gpios stay deasserted permanently and boot-failure
-recovery is lost.
-
-Even with handle_boot_enabled enabled, __watchdog_ping() defers the first
-ping by min_hw_heartbeat_ms, leaving an adopted watchdog disarmed for that
-window (or permanently if open_timeout expires first).  A later probe error
-or -EPROBE_DEFER on reset-from-wdt also leaves the bootloader watchdog
-disarmed.
-
-[ ... ]
-
-> @@ -210,7 +233,11 @@ static int gpio_wdt_probe(struct platform_device *pd=
-ev)
->  		gpio_wdt_start(&priv->wdd);
->  	}
-> =20
-> -	return devm_watchdog_register_device(dev, &priv->wdd);
-> +	ret =3D devm_watchdog_register_device(dev, &priv->wdd);
-> +	if (ret)
-> +		gpio_wdt_set_enable(priv, false);
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can this leave enable-gpios asserted without a ping worker when
-CONFIG_GPIO_WATCHDOG_ARCH_INITCALL is enabled?
-
-With CONFIG_GPIO_WATCHDOG_ARCH_INITCALL=3Dy, gpio_wdt_probe() runs at
-arch_initcall before watchdog_init() at subsys_initcall_sync.  Here
-gpio_wdt_start() asserts enable-gpios before devm_watchdog_register_device(=
-),
-which only queues wdd for deferred registration and returns 0.
-
-If initcalls before subsys_initcall_sync exceed hw_margin_ms, the board can
-reset before pings begin.  If watchdog_deferred_registration() later fails,
-its error is discarded, so the rollback here never runs and enable-gpios
-remains asserted with nothing feeding the watchdog.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gpio-wdt-e=
-nable-gpios-v2-0-1062e1611115@wizle.tech?part=3D2
+>
+> Thanks again,
+> Radu
+>
+> [1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
+>
+> > Frank
+> >
+> > >
+> > > Signed-off-by: Radu Rendec <radu@rendec.net>
+> > > ---
+> > > I'm sending this as a RFC because I'm not convinced it's the right way
+> > > to fix the issue. Clearly the "reset-gpio" was kept in its original
+> > > place to preserve compatibility with older kernels, which is now broken
+> > > by the fix. But I don't have a better idea.
+> > >
+> > > One thing that comes to mind is that perhaps the GPIO core should not
+> > > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
+> > > one is a descendant of the other. But that sounds more like a hack and
+> > > it can easily create confusion and/or problems when that scenario is
+> > > intentional and the GPIO pin really is used by both nodes.
+> > > ---
+> > >  arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
+> > >  1 file changed, 2 deletions(-)
+> > >
+> > > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
+> > > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > > @@ -819,8 +819,6 @@ &pcie_phy {
+> > >  &pcie0 {
+> > >  	pinctrl-names = "default";
+> > >  	pinctrl-0 = <&pinctrl_pcie0>;
+> > > -	/* This property is deprecated, use reset-gpios from the Root Port node. */
+> > > -	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
+> > >  	/* This property is deprecated, use power supply from the Root Port node. */
+> > >  	vpcie-supply = <&reg_pcie0>;
+> > >  	vpcie3v3aux-supply = <&reg_pcie0>;
+> > >
+> > > ---
+> > > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+> > > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
+> > >
+> > > Best regards,
+> > > --
+> > > Radu Rendec <radu@rendec.net>
+> > >
+> > >
