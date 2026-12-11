@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011465;
-	b=sRkfvTbWaKHAEwvUO9juFoY0k8jpmQ8UHgC/RPuWqfa4UQliMHi5aO87/G25BH7uzGmF
-	 LmbeVav3pF8c10GWpd17WrZ4vfn3BLo/FWumhoreaM4NAGZGv0W+fkF/j1t4Opj7MiYkD
-	 qr34qh+6zw05PXZXIfWvXMqX24oAYyHh1qqiVUnktkAmmTxbu41tbnZLQdQ9BDLWg0/50
-	 cfPewLPHvJYLkTChvGxChnqKTPVm5Z8f4QBFBhyP8sG7HYU5w1l1wFyM0LuCi2vxCEUqf
-	 TF7RvO2s23yf7TQIeQ4vnsDBA71mYLetbDJCdQ9FEUfiKMV25fpqi0XFfPYhSn5/4Aw==
+	t=1797011925;
+	b=oB3lN9UOIhFSpbL44liUsmsomjQZuUHVrU57HgAp8QLIvsZojqUlQ1NSGR1OEXuW1bMp
+	 /4Nu2oL7u3uBGHdJhi6n4wNxi5wzHF4SiOczLneT/mVc70WfSpvqlDHwQxOv5HvI+BYB4
+	 Bcl0GqNcg+1Gxi9nXhCBJ4NzcCLSojHdpcGOekwkvasfrCyVAO3pEquKLeirewLY0HR00
+	 fJC66/6pVEj8Pkxtr0aDys58jHuQwGIH+ABDNeOgjAbsNKLZEy97xr2JrSMo58YvXz0bA
+	 GvccNVdsvJT3PL4fEpaETz1WKgEZHnG2+Bp5lfwh4IDJ9LxhPLq/eqN9VULzpZW+Whg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iqNb2j/c9qKZXrc0HoCeGXiQEXK10B2wWy9XeEiq+H8=;
-	b=v0lYz5+mFe9QHXQt1a2vcxQTyJHgjiQfmrsgol9WBHQ8EZKi9CRb7fzk/u4V5Au4MnTS
-	 EB4v9rWffyiMFXH0wqRGPBUQyL/8iElYZ7d5bZdmWj23CkPyJyv8GbEyqMTEtQPo4wlgR
-	 8WuAtuhYx3PtgV8P7G5ukwA6GXSvh114l9sB2nxW6v9hqXN/R+5JS9LnRHV07jy20kgCi
-	 z9ucQkPoqFRgimX1WaHHOz65jP35nGdCU0acB6zevn9vkBX+jzroQre4F3li319XImMoK
-	 dVV+gZg+TzOZpUScZJL1eWCoe09dDSyFUuqqSMMa/zDbBlRVZHdKTmbBFTpa/JuBa0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011925;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
+	b=DFT2pAZ/r2ctN7jqKkk32c84xWHWFJA3eF06YxgogVP0tkWooJGwvUTpJvxkE8YE0Xtv
+	 7ptx7cW6fIIL7Z+xP1fBvunTj6xnXn2PS6RsOG9GNEBswgsBdnCXkczIzOTj19cApBKnL
+	 MjoMjsQjTKW1icrBbTcon5yKLPURTJANrlj+CEhuYbndzJ1ZPw4euV8UfyvE8qlA7nHDj
+	 mM6gN2YVnMlJw4GPHu4NJ/wG/KEEZBO2GHiQpKVQkw4+yTNsc7PBNo6hXLuINPauXyT4W
+	 Lj7RhLEH1wvrtH80qLJRYg9LoJ6946/UBRzU8C+rvzOtRHKHxC/seLJHRBC8UWNOZKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=kMBRQFKO;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni0bQkvp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB41D606A33F;
-	Fri, 11 Dec 2026 17:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB41D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68398606A32D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=kMBRQFKO
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmHDm2FBrzlkvPb;
-	Fri, 11 Dec 2026 17:51:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797011458; x=1799603459; bh=iqNb2j/c9qKZXrc0HoCeGXiQ
-	EXK10B2wWy9XeEiq+H8=; b=kMBRQFKOeX0Q9qoDgZHFzIVZ+237avNhlbjWulBA
-	8eH4udBz5/+wz01SBh8KMQsJ0MtYa+hc31AzWLe5gwbkMdWRP1WB/Agb4HHXPPUz
-	4Ns9uEDf9ejs4GeyQYl105ePBrmfHvdTUmKH2I/H6UYPFfwobxzeeaJIGlkKQ1pD
-	ePmx+2ECPIO+XRs1EjvR4rC7nnOMEQuUFlCjcPJ9pPZnQ66dUufWaTks2Jwb8VlH
-	FNEhAQCLDLUKkEgQ5ITPtbMfQQb8e2QhRbkJ8CdVgZzMw8NPB5KZ7Da7LLphWjis
-	t+7mZAMs6Cpi87QQ7jhyFSy11FZuGbEqQFoPSu5+ZvxpKg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id EoOTfaZjysoG; Fri, 11 Dec 2026 17:50:58 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmHDc4QYSzlfvpK;
-	Fri, 11 Dec 2026 17:50:56 +0000 (UTC)
-Message-ID: <2533790b-ad35-47b6-b245-d51da0e02269@acm.org>
-Date: Fri, 11 Dec 2026 09:50:55 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni0bQkvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC671F01563;
+	Fri, 11 Dec 2026 17:58:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011925;
+	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ni0bQkvpZ3zYddV52q7Jr//1Qk3KslP2QUaZ27vlvRAuGwK0ZREk61HvyvIxwXUgk
+	 4oQg47pyHodKT049AXhREbApddcPrZPfMiAJp6MQNRDz6ugjOQBo4aTX+O5Hj8UsmH
+	 FwimrEbwJbtxVLmjmOe0JPgDE1fmLO+90gS+S/D39ls8ys5dMY6ezweA0wsKxt3+zf
+	 9mDf/DIdqQNh5mYNQuIR4VFn5sFk/f14AcaQwGtem9wbonPRkGYvIPP3hs8kHEKNnH
+	 uMUUhJ0PpRG7cVECkYuL3hzbEJF0/s+ExGDH0AHJRi8AL9V9KnvU7GSwxGTN8kvZcQ
+	 re7ZeU5ecxDmA==
+Message-ID: <sashiko-outbox-264191@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/9] arm64: Add support for MEMBLOCK_PTEMAP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vincent Donnefort" <vdonnefort@google.com>, catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-mm@kvack.org, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org
+In-Reply-To: <20261210175209.224169-3-vdonnefort@google.com>
+References: <20261210175209.224169-1-vdonnefort@google.com>
+ <20261210175209.224169-3-vdonnefort@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,55 +60,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 06/15] ufs: dwc: Move Versal2 M-PHY CREG access
- helpers into ufshcd-dwc
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org,
- imx@lists.linux.dev, devicetree@vger.kernel.org, eballetb@redhat.com,
- Frank Li <Frank.Li@nxp.com>
-References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
- <20261211-b4-ufs-s32n7-v13-6-9c196a0a00a8@oss.nxp.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-6-9c196a0a00a8@oss.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 17:58:43 +0000
 
-On 12/11/26 1:41 AM, Larisa Grigore wrote:
-> The AMD Versal Gen 2 UFS platform driver carries local helpers to access
-> M-PHY control registers through the UniPro CREG interface.
-ufshcd_dwc_dme_set_attrs() and ufshcd_dme_get() return a positive UIC
-result code on DME command failure. Before exporting these two helpers
-for broader reuse, please normalize positive return values to -EIO (just
-like patch 2 does for ufshcd_dwc_link_is_up() and patch 5 does for
-ufshcd_get_tx_fsm_state()) and update the Return: kernel-doc lines
-accordingly.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: mm: map_mem() maps MEMBLOCK_PTEMAP after kernel linear
+  aliases
+--
 
-Thanks,
+commit 4c41f4b786816194b864bbf6ca068246f21f3d80
+Author: Vincent Donnefort <vdonnefort@google.com>
 
-Bart.
+arm64: Add support for MEMBLOCK_PTEMAP
+
+This commit switches map_mem() from for_each_mem_range() to
+for_each_mem_region() and adds NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS
+when mapping memblock regions marked with MEMBLOCK_PTEMAP.
+
+> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+> index 19459a4a870a2..f90138dcfcc2a 100644
+> --- a/arch/arm64/mm/mmu.c
+> +++ b/arch/arm64/mm/mmu.c
+
+[ ... ]
+
+> @@ -1237,17 +1241,21 @@ static void __init map_mem(void)
+>  		 * regions. The cost is at most one page of unmapped gap at
+>  		 * each boundary.
+>  		 */
+> -		start =3D PAGE_ALIGN(start);
+> -		end =3D end & PAGE_MASK;
+> +		start =3D PAGE_ALIGN(r->base);
+> +		end =3D PAGE_ALIGN_DOWN(r->base + r->size);
+>  		if (start >=3D end)
+>  			continue;
+> +
+> +		if (memblock_is_ptemap(r))
+> +			rflags |=3D NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
+> +
+>  		/*
+>  		 * The linear map must allow allocation tags reading/writing
+>  		 * if MTE is present. Otherwise, it has the same attributes as
+>  		 * PAGE_KERNEL.
+>  		 */
+>  		__map_memblock(start, end, pgprot_tagged(PAGE_KERNEL),
+> -			       flags);
+> +			       rflags);
+
+[Severity: Medium]
+Can mapping MEMBLOCK_PTEMAP regions after the kernel linear aliases
+trigger a BUG_ON() panic during early boot?
+
+When force_pte_mapping() is false, map_mem() maps [kernel_start,
+init_begin) and [init_end, kernel_end) first without NO_BLOCK_MAPPINGS
+or NO_CONT_MAPPINGS, installing block or PTE_CONT mappings.
+
+If a MEMBLOCK_PTEMAP region overlaps either range, re-mapping it here
+with NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS hits BUG_ON(pud_leaf(pud)),
+BUG_ON(pmd_leaf(pmd)), or BUG_ON(!pgattr_change_is_safe(...)) in
+init_pte() when clearing PTE_CONT.
+
+For a static reg lendable-dma-pool DT node (added in commit
+"dma-mapping: Introduce lendable-dma-pool"),
+early_init_dt_reserve_memory() skips memblock_is_region_reserved() when
+nomap is false, and rmem_lendable_fixup() does not check for overlap.
+
+Mapping MEMBLOCK_PTEMAP regions before the kernel linear aliases,
+alongside arm64_kfence_map_pool(), would preserve map_mem()'s
+finer-before-coarse ordering.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175209.2241=
+69-1-vdonnefort@google.com?part=3D2
