@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024403;
-	b=FlNTj8I1BM7ybSUka5rhHAEujt1K18k9cVrjTpdkZY3hgTmnZADeHXafJBUo5+D4rySA
-	 JkYODLi/adepok5j5fWv7nx/KCIyIsARirTo2/UZf4ad45c6ukcHMq0OtlcV2AMriWtCI
-	 dCxXN+EWgl1ovbkabyXEMSR+wruh2OgrkCV0LvN2A4t9sOWUl0SQgucXh0xkJz3KPMfES
-	 3mLLf71PWpDNAUvli2r6G2LETZBwo3vJB9UMCGzUzNL+Br/vap4NPqOePIbHQuaHh0Gom
-	 m8OtNOSH+uSxXIic4ISvLwthe2Gg0s7CaC7zpqvcxm8LwjDGvWRL6aaMDMvQV8BtzEA==
+	t=1797024404;
+	b=0c5QreVMw44t//kEG2GnqGFEj7q4DUZke0e0Bu/o2e76unLNKYf+1+enFHLxwMvcpd0B
+	 bL92MmzY5r8c3KUDGS2/QmIMj0vUrIXNdjPDSBSFfuHXMlh8dQ2nQWZqQb7XrWLhbjr+c
+	 kyyv5OrYpCj+kthDDh5ipv0HpSjeg8HzjUaut+pkDm5jj1q6/ZFmfQaZMnT6lqqNp/28p
+	 3f1tZLl6Jn5xRQsJtYnn2geStQIMCTiYae5THYnApaXERon8pXtN0zlY9CO5KTHYMfoal
+	 DFvYF8+x9FJ4QUenKso8xlO07nTtkvlhL4HnpGoglfFnbOHzew/m+0z7pRywqFucjJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024404;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rksx+MgDZh/tzzE3i/D74ngxCRl5n1/UAl1PsVPbbEM=;
-	b=q43cZRkAJ0ZTT//1qP6ex9BD4vewKcVUA1IEu/J6MEEU09DvSIac0xR+4c3IgWTJs/oP
-	 DKpQf77QPUnhYuNj0EYN78HeePRKZxB/g/HiKPAHOvHMDTB6Mh1sU+57E+kLq7/fHaJbs
-	 InKItKwtItpbx4W3r/ecViAJQheey46thTOh9ISfcBSrVBo9fgbKJNMSxxkRdynT9mfHi
-	 LzR73NHkMBQlrSbzG9BtgtDN1zjUrAl8UHXnlESBU5zOSLG54F2fUuB3e/lEtEwQ9bygr
-	 7uOiqQaateOhym8KCv3NeX4JN1Zu0NqyJufCztV6WSD/hitu67DQ+DkPtizh2aVE5tQ==
+	bh=EAwTZjCJ1NWlSyEOFLgdQKN+v7Fj0gdTH0nalTNvwnw=;
+	b=JaUwXxKD3ADWFnNlEDmf5JNIc4G/ktdblD64K/DX7L49SPF1ADldDdYGz/28Om9ZqjyH
+	 Rn6suz5gS+M8AXrJqi97qpvqf4Bp9kvBp/xIvuwOrxJYli5WSxWrBRPmj1H+Jxd/wJ1NO
+	 vFUKNKS6QwRmovFQ//6Cgi23nZoAxkZQ73oFwyPyIFAR2pUgRiVRfqygtNlX7yVEzXvuF
+	 BLptNPBPc7L80/Wecr4UxNrr6T5kFOTfa23/w6KY8ZlLJfGKAnE2rhVSi8cCCdZP5jmXv
+	 aTnNBMmnFNYlD4IcBk/lfmqGc88SSgWH21az3eX/XWEERyASK60HlCH7bEQ0UNWTC2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA8RToKW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Peve5KhD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FA606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59FF606A336;
 	Fri, 11 Dec 2026 21:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA8RToKW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E701F01564;
-	Fri, 11 Dec 2026 21:26:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Peve5KhD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C25A1F01566;
+	Fri, 11 Dec 2026 21:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797024403;
-	bh=rksx+MgDZh/tzzE3i/D74ngxCRl5n1/UAl1PsVPbbEM=;
+	bh=EAwTZjCJ1NWlSyEOFLgdQKN+v7Fj0gdTH0nalTNvwnw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HA8RToKWNVIsrduX9pgkIvq0PUsOrjcYIAMqVv3cWkRYffnVI94CoTwkmCBER5+v/
-	 MmemPy7IZe3pZlRzoPlwHAJiyuWQXW7sV+q/eQnoHwernbRa1/+nC6jJGgtsSGJMuB
-	 VZKVgshYrX79+yOKmdZ1HHTM3ghEqsAZ17wHztKdMcPpP/QUttYMW2RFD3cSFuk61i
-	 3x+fe9FCWXZgI4QMHrVD41rBmsj/Ui7jaCdf7OzEXMY0WdmZT9rKetJBgu/pcj9R4d
-	 zYds7W/LLqBz+CxDN5W+xOCAixPAx0AVaVHvC9PaxGmKHnHNZLpvIyw//3KKeXKour
-	 liA6jFWkq/TZw==
-Message-ID: <sashiko-outbox-264625@kernel.org>
+	b=Peve5KhD6vsxnE32EXfhZu6AwEeYKGy8tp9wdq32fezgehu7Er5K69l5HH0gmkK5P
+	 8TisJgUbz4eyNKFX72U+VbWHKcJ1+Ji3MJjtzkjYZhhBu+X74Ghm8evzGr48xU0hvL
+	 Num8qLlWvLMtJK+NKgQ50LDxGPzgRwz4TZ5OprLG+4acAgtnQn3Yfp3k6l5mYFplQR
+	 0igS8cvfg1rwmTCM9WtedAH0vxNhnpmkENwpoAteAG3KJrKQKVQenMZkqIzzLHJ+pK
+	 c1Xhra8HYK36qBmbn59Uouz8Nwys2wqi0saSwX3Y9VJm4SgoQ6Igj65gFBk6dsrJ3+
+	 2EoXnab/kLabg==
+Message-ID: <sashiko-outbox-264627@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/14] net: ipa: refactor GSI code
+Subject: Re: [PATCH v2 04/14] dmaengine: qcom: bam_dma: add a runtime
+ configuration API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-qcom-ipa2-support-v2-2-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-4-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-2-262afa3b27bc@mainlining.org>
+ <20261211-qcom-ipa2-support-v2-4-262afa3b27bc@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,87 +61,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:26:42 +0000
+Date: Fri, 11 Dec 2026 21:26:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: ipa: timed-out command in ipa_trans_commit_wait() hangs
-  GSI teardown
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dmaengine: qcom: bam_dma: missing disabled stubs in
+  qcom_bam_dma.h
+- [Low] dmaengine: qcom: bam_dma: missing BAM_CNFG_BITS macros in public
+  config API
 --
 
-commit 90fe1b7308733ec0cbe967d6aa1f04f3681217f8
+commit f00e49c1948b647402493b00a853db6d81eade45
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: refactor GSI code
+dmaengine: qcom: bam_dma: add a runtime configuration API
 
-This commit abstracts the GSI DMA transport behind struct ipa_dma and
-struct ipa_dma_ops in preparation for BAM support on IPA v2.x, renames
-shared transaction code to ipa_trans, and adds a 100 ms timeout to
-ipa_trans_commit_wait().
+This commit adds bam_dma_set_config() so DMA clients can override BAM
+register workarounds, thresholds, and RX interrupt descriptor mode at
+runtime, and exports bam_dma_poll() for polling descriptor completions.
 
-> diff --git a/drivers/net/ipa/gsi_trans.c b/drivers/net/ipa/ipa_trans.c
-> similarity index 79%
-> rename from drivers/net/ipa/gsi_trans.c
-> rename to drivers/net/ipa/ipa_trans.c
-> index ecd9a3b8754f6..32f51ba211cde 100644
-> --- a/drivers/net/ipa/gsi_trans.c
-> +++ b/drivers/net/ipa/ipa_trans.c
-
-[ ... ]
-
-> @@ -595,58 +596,69 @@ static void __gsi_trans_commit(struct gsi_trans *tr=
-ans, bool ring_db)
-
-[ ... ]
-
->  /* Commit a GSI transaction and wait for it to complete */
-> -void gsi_trans_commit_wait(struct gsi_trans *trans)
-> +int ipa_trans_commit_wait(struct ipa_trans *trans)
->  {
-> +	struct device *dev =3D trans->dma_subsys->dev;
-> +	int ret =3D 0;
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
+m_dma.h
+> index 97e136a8d59a4..e16a921a1ad0d 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -10,6 +10,37 @@
+>  #include <linux/bits.h>
+>  #include <linux/dmaengine.h>
+> =20
+> +struct dma_chan;
+> +struct dma_device;
 > +
->  	if (!trans->used_count)
->  		goto out_trans_free;
-> =20
->  	refcount_inc(&trans->refcount);
-> =20
-> -	__gsi_trans_commit(trans, true);
-> +	trans->dma_subsys->ops->trans_commit(trans, true);
-> =20
-> -	wait_for_completion(&trans->completion);
-> +	if (!wait_for_completion_timeout(&trans->completion,
-> +					 msecs_to_jiffies(100))) {
-> +		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
-> +			trans->channel_id, trans->used_count);
-> +		ret =3D -ETIMEDOUT;
-> +	}
-> =20
->  out_trans_free:
-> -	gsi_trans_free(trans);
-> +	ipa_trans_free(trans);
+> +void bam_dma_poll(struct dma_chan *chan);
 > +
-> +	return ret;
->  }
+> +/*
+> + * BAM_CTRL workaround bits, for clients that configure a BAM instance at
+> + * runtime via bam_dma_set_config().
+> + */
+> +#define BAM_DMA_CTRL_LOCAL_CLK_GATING	   (BIT(17) | BIT(18))
+> +#define BAM_DMA_CTRL_CACHE_MISS_ERR_RESP	   BIT(19)
+> +#define BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB	   BIT(20)
+> +
+> +/*
+> + * Runtime configuration for a BAM instance.  A DMA client that needs a
+> + * non-default hardware configuration fills this in and hands it to
+> + * bam_dma_set_config() before queuing transfers; the engine applies the
+> + * values as given and stays agnostic of which client it serves.  Fields
+> + * left at zero keep the engine or hardware defaults.
+> + */
+> +struct bam_dma_config {
+> +	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
+> +	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 =3D engine default) */
+> +	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 =3D engine default) */
+> +	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 =3D hw defaul=
+t) */
+> +	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
+> +};
 
-[Severity: Medium]
-Can a timed-out command transaction here hang GSI channel teardown
-indefinitely?
+[Severity: Low]
+Should the BAM_CNFG_BITS bit definitions also be exported in this header?
 
-When wait_for_completion_timeout() expires, ipa_trans_free() only drops
-the waiter's reference (from 2 to 1), leaving the transaction pending on
-the command TX channel with its TREs reserved.
+ctrl_clr has the BAM_DMA_CTRL_* macros defined above, while all of the
+BAM_CNFG_BITS bits (such as BAM_FULL_PIPE) stay private in
+drivers/dma/qcom/bam_dma.c.  Without them, callers of bam_dma_set_config()
+have to hardcode raw register literals like 0xfffff7ff in commit "net: ipa:
+add support for using BAM as a DMA transport".
 
-On -ETIMEDOUT from ipa_mem_setup() or ipa_table_setup(), ipa_setup()
-unwinds through ipa_endpoint_disable_one() -> gsi_channel_stop() ->
-gsi_channel_trans_quiesce().  gsi_channel_trans_last() selects the
-still-pending transaction and wait_for_completion() blocks forever.
+> +
+> +int bam_dma_set_config(struct dma_device *dma_dev,
+> +		       const struct bam_dma_config *config);
 
-If the timed-out transaction instead completes late in NAPI
-(ipa_trans_complete() -> ipa_trans_free()), dropping trans->refcount to 0
-races with the unlocked refcount_inc() in gsi_channel_trans_last()
-(use-after-free) and with concurrent trans_info->polled_id increments.
+[Severity: Low]
+Should bam_dma_poll() and bam_dma_set_config() have
+IS_ENABLED(CONFIG_QCOM_BAM_DMA) fallback stubs?
+
+Because QCOM_BAM_DMA depends on ARCH_QCOM || (COMPILE_TEST && OF && ARM),
+omitting stubs forces commit "net: ipa: add support for using BAM as a DMA
+transport" to add a hard dependency on QCOM_BAM_DMA to QCOM_IPA instead of
+QCOM_BAM_DMA || QCOM_BAM_DMA=3Dn.  That drops QCOM_IPA from non-ARM
+COMPILE_TEST builds and prevents building QCOM_IPA without QCOM_BAM_DMA on
+GSI-only platforms.
+
+Providing a no-op stub for bam_dma_poll() and an -ENODEV or -EOPNOTSUPP
+stub for bam_dma_set_config() when CONFIG_QCOM_BAM_DMA is disabled would
+let clients keep an optional dependency.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-qcom-ipa2-=
-support-v2-0-262afa3b27bc@mainlining.org?part=3D2
+support-v2-0-262afa3b27bc@mainlining.org?part=3D4
