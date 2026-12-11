@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990613;
-	b=DG/ZanvdFbyqzJT7D+pv086CIrW1d05sjiOBiq6BQMUMUA2QXfYAfFyFTLPeRhEdNQ6N
-	 DgNx2SJ+aQDrkL5ckLSEsLbZw1eargsDzWTEsgKIL8xjr8RcTheYtGCvSQNodaP9TX8/A
-	 aP0dBn7i0hLs6tjnl/y+eGm/EN1UuMKoGXdUE7UOejdq6++76y8A29wmoYd+MSlX3WHtj
-	 x0iUtpIGNj/OKlEMnvubhq/TyQArnjGhX0h30cmQ83ndmb3ZnwSmntJbZ1CKPmVP3+H2Z
-	 cz4BYHnKvzbC/T8ErsGGPQEz5Rj7YpHOFesA7u9NLorNsCFlAhnkcQsO9++W65vGBGw==
+	t=1796990882;
+	b=RIB7hRw1TvyGgXm1VdJaJkY0DcSXKofjbv31fAniaabB9V40RVMGmIcctCjQUvfCNdZn
+	 nXZVf8oFztL3qaGr5wrkBqteyqHY3xutb5c/SEntZZgn79thoMuL1KfX7FapyGQSETScH
+	 0CL9tkD3McHbQ0cZR29xSsQt6pN34zKVgvINtgwmdmFV+mqFw9BDNVj3+z5UOmGeOteL1
+	 4D4p4C6wwt8HpNIjsfuSC3/70RF1bCuPGafd3BckakBeB7q9eK0W212ZiI5zQ14hhUyJd
+	 6Z4mNLSGjrkoADYCl9RokzABJVmKBRjjjmumPRiRseOtipagJhHNy3Eb8sZRjeLdoRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990613;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=E7t0nz/66OlvSxdBQ2srL8tnWJ9emXC/0UzO2O3uBkQ=;
-	b=MMd+TR6PYeEAsBAB7AxDFNZTBTjpKOGcq1gathRA0EEewWhrjWbdvW/EJiwq/aCjyytg
-	 Qb1mO9M8Wcf93y2Wbz2HQU7e4V+iUOrtVlh12EqXDnkUOCKlADL7OpCSJN1Fuk/5yP8DK
-	 Mu//fo14SkqRUaSY+bSEvX+6uv0vZJ4xFIJiUwiZxgPY/dYUhZkkPBQr6N/Yp3uTqSCx8
-	 wEYwAVvoqJZVJfe5wJekY1Tnt0wI4MLA98qoD9yqjqbF7MlBEQR6Pe4EWN9XaR27QtGqr
-	 +xvfuF83F9liyJqg0Kj0wWJyFq67QJMKkVrMeB/FkRq57VjTJcgdzGlYLt78G836bAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990882;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jUwjPLU/6EMvOn6uloeIMW1XlWzghzdjEUYN4P970FU=;
+	b=JkT7YiWEKLY7a/2SPDzcPapskuN14YsvQTiVibiFbXdkgXd9JBbz7DsLc4r4LGfVy4ma
+	 YirFyjsZHKR1+J0381GKSmHOfa2IPEnyRLi6v1tXg172+YTG2Y9Vcd/GiWz2wWGkGQNSe
+	 WtLekKH2paKVMNxIDSo/eGojZn9bpzSHR9WMkDSayawmreyzmM8jFiQAch6e96tfvFlAH
+	 T0d4jllbbjPg6axk2ykxwxoteOCxQQ+uA6YeiDRlNoYaVteTYsOXOymu5Tj3tETm9DANu
+	 cEkqnnZN7njM7oxAhCHP7c4oMNn0H+MittT7tKWvnjlGct55Z5KFP6ix5CGXTFVhk5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GikgCXHb;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EG2xmset;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90148606A31A;
-	Fri, 11 Dec 2026 12:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90148606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8921606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GikgCXHb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796990613; x=1828526613;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=E7t0nz/66OlvSxdBQ2srL8tnWJ9emXC/0UzO2O3uBkQ=;
-  b=GikgCXHb7bVl7yieTijnIr+cA0c4U2ZQIIy5ft9Yb+iUSQDWpKPQTRo/
-   7edvVNzlQi4VCQ2iKPnpZGITc43Ql+nvg36hgikhWPCzgiwmDpU9unB1o
-   Av7FqX6IOL1K2EOTMA+FnC/1R3rDWNU2stOOmigb9uIBQT+udBW9KBf8/
-   vi4jVQ6IfdADEJGz1u6PoB1ElrX4otHwNsz5stXgLBAzFBwMeJ9Zghydu
-   bq/5XVxhGNH2ElmfdNKdcSGWW9snlRdKYsk8FVIyPoRyfj96F6A5sRVRD
-   I/Vtjrq7jHzvsSutSKQE8rRLTsX39EyAFduYRqLUUMgBeqAzcBL2CJjuD
-   Q==;
-X-CSE-ConnectionGUID: j3ZMF9JTTna7sTha5HDrGQ==
-X-CSE-MsgGUID: YamErVvcT2ukDdp6eclOxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5885380"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5885380"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:03:32 -0800
-X-CSE-ConnectionGUID: s/DTgVnpS4WdrceIiYK5Wg==
-X-CSE-MsgGUID: xumNPnqZT3yaeK/yaWYgAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15888000"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:03:29 -0800
-Date: Fri, 11 Dec 2026 14:03:27 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
-Message-ID: <axvmj3TJz_JsbM30@ashevche-desk.local>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261210082543.654036-1-ynezz@true.cz>
- <axrDhpzOCwn7SSZg@ashevche-desk.local>
- <axrMrffh9KTJnG51@meh.true.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EG2xmset
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233511F0092B;
+	Fri, 11 Dec 2026 12:08:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796990882;
+	bh=jUwjPLU/6EMvOn6uloeIMW1XlWzghzdjEUYN4P970FU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EG2xmsetUMPPnjxiPnaNjuxhIkd3C6NsZhBU8tgcFHnD6mrb43UGnwQTiKVBELb0r
+	 t8ZrOvmNb864mrYj3pPstMHbRCmljAh46YVVZ83iBBkwN+rMqSy7TNNFWQAh9nSZl6
+	 QN3kIFA7LvIkSvRGViMycCwmdLF5nBCS5Z+acelrReHpIzFQqQE9lqlT7xfdfv+rHc
+	 PK7863fhS1s93qdLoQ7YOpq2MB5Kw18PDCP+A51+3SYGq5fW5YAWjUsWM+ChKuW0jV
+	 B+AdPim2wSiZcdMo27O3p8q5dmFXQcfkLJIEMpVH2OMSCpr4e6M0bYhc9rIh2HcjdP
+	 HYfrAS35+LrqA==
+Message-ID: <sashiko-outbox-263340@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211114750.102115-2-paul.cercueil@bootlin.com>
+References: <20261211114750.102115-1-paul.cercueil@bootlin.com>
+ <20261211114750.102115-2-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,37 +60,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axrMrffh9KTJnG51@meh.true.cz>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Fri, 11 Dec 2026 12:07:59 +0000
 
-On Thu, Dec 10, 2026 at 05:00:45PM +0100, Petr Štetiar wrote:
-> On Thu, Dec 10, 2026 at 05:21:42PM +0200, Andy Shevchenko wrote:
-> 
-> > Why a brand new driver?
-> 
-> during the initial assessment I didn't find a suitable existing driver to
-> extend. The closest one I looked at is ipc10100, but the two chips are quite
-> different.
-> 
-> ICP-10100 uses 16-bit commands with CRC-8 over raw I2C and non-linear OTP
-> compensation in software, whereas ICP-20100 is an 8-bit register-mapped part
-> with on-chip compensation, linear 20-bit output, and a FIFO.
-> 
-> Combined driver would likely just share setup and registration, but they would
-> still need separate initialization, measurement, conversion path, so I went
-> with separate driver.
-> 
-> Did you have another driver in mind that I might have missed?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mailbox: marvell-mhu: missing posted-write flush before
+  enable_irq()
+- [Low] mailbox: marvell-mhu: dead OF/driver metadata on struct
+  pci_driver
+--
 
-You missed the above summary in the cover letter, that's why I asked.
-Please, make sure you keep it in next versions (if any).
+commit 440f182d00b783a2eac9721c6614f5ac7801a663
+Author: George Cherian <gcherian@marvell.com>
 
--- 
-With Best Regards,
-Andy Shevchenko
+mailbox: marvell-mhu: add Marvell MHU driver
 
+This commit adds a PCI mailbox controller driver for the Message Handling
+Unit on Marvell OcteonTx and OcteonTx2 platforms, providing a single channel
+to the SCP for SCMI communication over shared memory.
 
+> diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
+> new file mode 100644
+> index 0000000000000..bbf1353238089
+> --- /dev/null
+> +++ b/drivers/mailbox/marvell_mhu.c
+> @@ -0,0 +1,230 @@
+
+[ ... ]
+
+> +static int mrvl_mhu_startup(struct mbox_chan *chan)
+> +{
+> +	struct mrvl_mhu *mhu =3D chan->con_priv;
+> +
+> +	/* Clear any pending interrupt */
+> +	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
+> +
+> +	/* Enable interrupts only if there is client for data */
+> +	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
+> +
+> +	enable_irq(mhu->irq);
+> +
+> +	return 0;
+> +}
+> +
+> +static void mrvl_mhu_shutdown(struct mbox_chan *chan)
+> +{
+> +	struct mrvl_mhu *mhu =3D chan->con_priv;
+> +
+> +	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was =
+*/
+> +	disable_irq(mhu->irq);
+> +}
+
+[Severity: Medium]
+Can enable_irq() retrigger the interrupt before the posted write to
+SCP_TO_AP0_MBOX_RINT reaches the MHU?
+
+mrvl_mhu_shutdown() leaves hardware interrupts enabled and relies on lazy
+disable_irq(), so an SCP interrupt arriving while shut down sets
+SCP_TO_AP0_MBOX_RINT and latches IRQS_PENDING.  On arm64, writeq_relaxed()
+to PCI BAR 0 is a posted write with no ordering against the GIC-ITS write in
+enable_irq():
+
+CPU0                              CPU1
+mrvl_mhu_startup()
+  writeq_relaxed(1ul, ...RINT)    (posted write still in flight)
+  writeq_relaxed(1ul, ...ENA_W1S)
+  enable_irq(mhu->irq)
+    check_irq_resend() -> GIC-ITS
+                                  mrvl_mhu_rx_interrupt()
+                                    readq_relaxed(...RINT) !=3D 0
+                                    mbox_chan_received_data()  <-- spurious
+
+The newly bound SCMI client then receives a spurious callback and passes a
+stale shared-memory header to scmi_rx_callback().  Reading back
+SCP_TO_AP0_MBOX_RINT with readq() before enable_irq() would flush the posted
+clear at the device first.
+
+[ ... ]
+
+> +static const struct of_device_id mrvl_mhu_dt_ids[] =3D {
+> +	{ .compatible =3D "pci177d,a067" },
+> +	{ },
+> +};
+> +MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids);
+
+[ ... ]
+
+> +static struct pci_driver mrvl_mhu_driver =3D {
+> +	.name =3D DRIVER_NAME,
+> +	.id_table =3D mrvl_mhu_ids,
+> +	.probe =3D mrvl_mhu_probe,
+> +	.driver =3D {
+> +		.name =3D DRIVER_NAME,
+> +		.of_match_table =3D mrvl_mhu_dt_ids,
+> +	},
+> +};
+
+[Severity: Low]
+Are the .driver fields and MODULE_DEVICE_TABLE(of, ...) needed on this
+pci_driver?
+
+__pci_register_driver() unconditionally overwrites drv->driver.name with
+drv->name, and pci_bus_match() matches strictly via PCI IDs while
+mrvl_mhu_probe() calls of_match_node(mrvl_mhu_dt_ids, dev->of_node)
+directly.  PCI uevents and sysfs modalias also emit only pci: modaliases, so
+MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids) exports an unused alias.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211114750.1021=
+15-1-paul.cercueil@bootlin.com?part=3D2
