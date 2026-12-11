@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989693;
-	b=dHkch8NS+VDuD5egmQ/Zl+PU3Z+TW9ezH+vwwmTDJfA/N329DV46WpOAEYWezwV3XPVN
-	 ew3HrvUE6q4u3E9YW9J5X61kE7ggS6QNktUEh8VydYNRx0rIVDCUN1wQNm4FgCB85eiCD
-	 1X1v0PXeuJ9Y45oBe9SINn+zdXWgAxSDp9Y6xRL0udLMQ+KBGVwf20uXv+MkDW31tNo8r
-	 tOxrDL0y7O8e4qA6TSMn5sHUbX0zEKvW3f/NMWMe4YwwokQvv3ZG7K4K9snfh3/d6fE2P
-	 gr2716BdAD3gvetgZEHIBmNh2dtfHWhzpg7ocI6L6myNxkHNsbTBiE9cBkUkCXtRdvg==
+	t=1796989704;
+	b=WeIKO7y68eeKxEWbYFNKVFiO2EdkGI+rpIxEdh9UEYIdgc1OfPntyTrOrJQL4TSSZonj
+	 kZJkdgbLYeaMiEtJh1NgrQV9gnotfrmZZ4Qo8HBHqGCbvvewc7G4FzxbEVLjXU/79wngm
+	 5jC0e6F0X9plVF/zPM0WMmWCW6SStbhgBuV5RPVUb3kGo6vD9fHuozaLxJPyiCV6/9SJB
+	 8hRx3D3OC69KGBNXuykB90dwDBt0nG9++jFYlf0FZ6RVFXft55a/UuogKTQsVYN7N0H7Z
+	 eQkjsohDx4uevyVgEtgOQdaai6ta7wcp75GtGdvEKBFTNn2nH2P0cP51swAZee9IsIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989693;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=OC9NGglDcGi8i0nb5Wgl24lKkq69sVyfjBzAGupYkbo=;
-	b=npBAskZf9U1FNNzRBTdhAy0Jy9qh5nARcqZ3GUamZnXTBgDGalkDqU0UmbxJU2UED2xc
-	 68yCN0z1IixcUo4Fh89DTg1P2luVfekHHYqOnrmCY9JroamYZY7wfpGQMCD4uQUxLXFrF
-	 F66hRRybubfIuvab/qlSy4LedTK9uwoVTQ0vREM2E0mKAIQMYpXIodBII+OpigbxBy1oo
-	 dyk18Q9YXU9tbkG+BLjjfkxLJ3OcHGdNLWjOdYRmFmtSO8THI7a63M1e4e9JVJbVldIYL
-	 dHCpUokVj6t8ZEaRPbPzDUmtmRWqKA7WLR9xoPOABSvbDwYJs25CqCJrYhk4vo69A0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989704;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FkNoBnAXpzZ0JNnvC8WWp6o8oSTVNxUrqpA5HGBI87s=;
+	b=cx6dY1r6hfkE0KB1ZDaoOxwN5/S91yn7XsOsHzHl81EjIAmo5nnFaoO9uMucXZToQbBl
+	 Cj7Oe9GD4wJ1p9KkT2wlkGiG6kN1A/ag1fK1PMgoI4Sw//5Mao3rUY6DX03qcIl95o13j
+	 OOYaR1QCXNdJpW2b27gOGoRd0pw6ECI0sLcvBAWy4PUwJVZE82KKj6GLBnCZ2eWuwGt47
+	 UdLucrD/VHiDce4zH7PtQXzK49raLjNcWmhs43QsO+0QznLxkinUmtXjXnmGkpwpjkqZ4
+	 Yr9xLMKb/Yc7+xcObhEroFyEDTXHsH08/dZ8s4NKlbwbOyFuc+NaV5ZMAxJEZHS5SsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FYhpMQNy;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nTJqurHL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="GW1/JfEh";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3131606A325
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3131606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8909606A330
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8909606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FYhpMQNy
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 58FAF4E41968;
-	Fri, 11 Dec 2026 11:48:11 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2F38260223;
-	Fri, 11 Dec 2026 11:48:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 72D7511ED00B3;
-	Fri, 11 Dec 2026 12:48:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796989686; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=OC9NGglDcGi8i0nb5Wgl24lKkq69sVyfjBzAGupYkbo=;
-	b=FYhpMQNytlKAGKt77O9R79MWqLIFJx+0KSjNXIo+FDmzreaJAtRjV7Mi6AmjK8Nk2VP6la
-	2Mu7MefVxpf+fp4aO7cCJQMuVqrIDNUpfqij5GQ36SoH6L9q+E7i4Tb6v+rD/tO50UbcK5
-	kioIp/rGeDPMS5/BImMlSvazMepMy3PvJhF3PYMbMDdtSXraEb5VCL0WP6kWfKeYdfl5pJ
-	8JRegjMUTxVouRbIsyFoPYlpSCXccIs4afUn2Ue76qP/QIxx+jzbFfrBTxFbpXuvVEpKyr
-	WoykDrJD0OMDXgUaQQGVRTu+i9HSAV2ajWb+e1dAV+QtJlp6UqPMK8DWnkD+Ng==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	George Cherian <gcherian@marvell.com>,
-	Sujeet Baranwal <sbaranwal@marvell.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v8 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Date: Fri, 11 Dec 2026 12:47:50 +0100
-Message-ID: <20261211114750.102115-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211114750.102115-1-paul.cercueil@bootlin.com>
-References: <20261211114750.102115-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nTJqurHL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GW1/JfEh
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pUDb3512945
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:48:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	FkNoBnAXpzZ0JNnvC8WWp6o8oSTVNxUrqpA5HGBI87s=; b=nTJqurHLhjCXfSPT
+	kHDobHkQuuLsMM1IwMr8apiCJ+2Wi0+6ydWFkSMvYLL9Z7ILRTZ5gUx60P4r0fFX
+	73ubb4a+iVDGP1LOHE4PgtYyDo72td2WDvtQbKyQ7eSqbxQgV/mD3OEXrYrwwFzb
+	ly69D4+HGuWCGUFm9n/TYF1OAkJMpib7ie5EaiyTmpTT3XLc1Z3wXAt0DpwsbUAA
+	r2tSD3a0uMiQ+TRMTk3TBt6FaIsbG19NhnaMGk+7I6sNYja679suELPvLZoQxkvm
+	LsN5pEbfn9jUvkqPoBl1a1lWGlup10t6aaJ9FHaLdaFH3n89PuCm9SqGTQMDyAfP
+	HE/hcg==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdb4dy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:48:22 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923d08a0c21so1074566d6.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:48:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796989702; x=1797594502; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FkNoBnAXpzZ0JNnvC8WWp6o8oSTVNxUrqpA5HGBI87s=;
+        b=GW1/JfEhW1y1yjdr350WAo4JIhmgl0hTd9NG78U789b2c6yed3Iu5LlwGhqhAL0qwX
+         EXE6IDaF6rSd/SEv53w1eiRR/aHAzBTGJkPspLDdrVAcIgDxxOV0WvI0glbgaLi07Q+z
+         cZfu0CeEWkOvUuFGdjBQorGq3IMFepWF7mnhoJjLS1LckoGSM6iFso9xSUlyIkZdBmW6
+         0s2n21ShLvRt1Xvr/3mqOdFR9XBjpLWiUFHjXddS/0UqCmYy1nZCfxzpEiQXvawXr3fj
+         qrLOfzj4wE4qhmwjhhha+/P0ybvykYAl+YbKMf4u1iarSg5/U0eO6v9yiR9ZychuqNWp
+         konQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796989702; x=1797594502;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FkNoBnAXpzZ0JNnvC8WWp6o8oSTVNxUrqpA5HGBI87s=;
+        b=xonErWck01w1ZJK0nP6qLsvCaySJ5TwVf19OIvAEMILEuXjnFRMIJpD5nYEpk8fohX
+         aekOfhH+Fzser3A+Kxfs/1vjvD32YORJaMjAGaRGwMC/b7Mwc5XBP7Ke1B4C6xeloSdS
+         C7tNyJgc8CCtq21huvZz5/DkliA/kh2zlLFmqpotZxaHR3YDPOubkrd2iS2Mb1E0Xdql
+         Z16CjeWcQPZI6icrsIkx4ogtSTQ3ASY8X6HytruoxBiNnyoJdFnE8JHPQReQA8OrWIjX
+         25Rh4fahmhu9trnwnxP01gx9SyPSHhPh93ZE86AL43XjpbMux1SKuyu/vNzHHSXkjCVJ
+         QNJg==
+X-Forwarded-Encrypted: i=1; AL+hErGEa8Ek7RdTyqH5bpWneUmJc78VPGcRT0zXe4FFGE+ng3nn6CLaxzASOnblpTAefWHOOCWDcF0EbRIg@vger.kernel.org
+X-Gm-Message-State: AB4q+uE40rtGZHmY8enUs5HImHi/MJuQd4puqhdCO2giN2Mg2XtFnp5y
+	Lad/zh6D6Xcrs+avNWuZzur5GRVESwvGqye3DYIT0YjuYk61C0GtVQjhnV3NM/OMHIho/CnYNQP
+	mhGHlhhCJI4Pn6yG9SA5y8eiCrd/NxckLi+0yb80yD0DWqB9Dbm1lp0snisT3tIXK
+X-Gm-Gg: AZFdTZcbdzsR3c5SdVqpENs/cDgTV7tNsXrFSI+iSNfMnQN3rc5u+vheDlkqL8EUHCE
+	xV8u1Ab1W2tZfO+XsOiNsFaipENqAi0x6EpoysBqnT1mbhg6M0NM9JbdVbbURnobGefhdyRkRvO
+	ANjmBRUX1gJTB37ZUlFzOim3UjlLGhIuBft6SrwOPnUM4qf26c5ChtWurB1BXm+2fPLRJg+vqhB
+	vwXqbHLENOBjQDDyJ4tUTs2dmeYgNKhLvcIugA8i+BwkNHOvTwGyPkLPGmOcC5wViWPrqiYxMId
+	EqR7rCl5N7ArQiVXa3IcQGNdI8qgWSV0Xx57w7CXm4REM+qReH0HkRPQgncSIqmJc5wgXMDD/TN
+	NlZ3FOIs53mM8gtKRiltT8XHD0Q+02IVAzPsUoR7KhIcsXvvO8qLGe8nzsrUoZu/WzBJfwGE=
+X-Received: by 2002:a05:6214:238a:b0:920:fbaf:9fd7 with SMTP id 6a1803df08f44-923e49adeeemr44374316d6.2.1796989702072;
+        Fri, 11 Dec 2026 03:48:22 -0800 (PST)
+X-Received: by 2002:a05:6214:238a:b0:920:fbaf:9fd7 with SMTP id 6a1803df08f44-923e49adeeemr44373706d6.2.1796989701336;
+        Fri, 11 Dec 2026 03:48:21 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0994fd1sm70618266b.35.2026.12.11.03.48.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:48:20 -0800 (PST)
+Message-ID: <4091a7f9-e01f-4160-809d-06b39b5018f7@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 12:48:18 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,361 +115,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD"
+ SKUs
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: MTsqtHM5kQyKVaevOhuyHVwLk3WXhVZ7
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1be306 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=RMLNrgB0GX1jaEXqgPUA:9 a=QEXdDO2ut3YA:10 a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-ORIG-GUID: MTsqtHM5kQyKVaevOhuyHVwLk3WXhVZ7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX82cJhyz7DVg2
+ Ty2bsT1afymZJ488qMPidaygRZj/uw6hErlRJ8Itw6TqzbiEG74c5AYFiLiauaPHtTHov8mbE2L
+ +3Shhr28E9AT7NHU8TtK2KqIFpBMp7DtBAsM6XPRnNOoWJI9BDDh6O+akdUpLGfRs152y4RD/+1
+ dLcdgTul85DMAsnWxHjlnqRXhWn6j2qyLxrVfzXSUvqeEyTsB+/nAIduR6RG3ootXsq9TJPEh1Z
+ zCi5NQki+w/phBZcKu0DQLTaMdJhdD10MMlpyd1cM+0hy8Bpzt+GmxOSfynxQXRLUTdu7WeFp2z
+ DjPmt/nSjaGGTJ2rY3OHMR9hPErLWgb8PyU4dmTLSc84JrXWLaovszkfhwkmlaw1y38ph7MN1/W
+ l7+EG2jLfyy9BF8rjSLCZf1kfJoPbranSekOV2Wc9Y8IciNxoC+PnazFOBJiiko65CCDoHo9gmq
+ 8PSDrFl2201RNns7hxQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NiBTYWx0ZWRfX2P/T3m8O9D2s
+ Y5hQJBeUw6GOZAr0jQf4ET4BJ/zcE2ztIyhKW2tIl/g3ItBVuybr+Tghd0V59emo5JmeDNDqyAp
+ WHwmJfSDzugqPjarW1VS0O4jG8TxKm0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110046
 
-From: George Cherian <gcherian@marvell.com>
+On 12/11/26 8:43 AM, Shawn Guo wrote:
+> Nord lite SKUs, with code "AD" such as QAM8797P-AD and IQ10800MD-AD,
+> have NSP2/3 fused off. Booting them with the full feature DTB results
+> in crashes when the kernel tries to bring up the fused-off remoteprocs
+> and the NSP2/3 CoreSight nodes.
 
-Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
-platforms. The module uses mailbox controller interface to provide
-communication between SCP and AP using SCMI protocol over a single
-shared memory communication channel.
+Is there a QFPROM fuse we can read and deduce the state?
 
-Signed-off-by: George Cherian <gcherian@marvell.com>
-Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+This by the way, is a more common problem since there are various SKUs
+of various SoCs where e.g. MDSS or camera are fused off
 
-v8:
- - Depend on PCI_MSI instead of PCI
- - Clear any remaining interrupt bits before enabling IRQs
- - Do not register devm action for pci_free_irq_vectors(), as
-   pcim_enable_device() is used.
- - Set txpoll period to 5ms
-
-v7:
- - (ARM64 || COMPILE_TEST) && 64BIT -> ARM64 || (COMPILE_TEST && 64BIT)
- - Add "ARBITRARY_VALUE" macro for the arbitrary value written to the
-   mailbox
- - Add macros to define the register bases
- - Remove useless <include/acpi.h> include
- - Drop some newlines, enforce inverted christmas tree
- - Invert branch in IRQ handler to reduce nesting
- - Add call to pci_set_master(pdev)
- - Probe using "pci177d,a067" compatible string
-
-v6:
- - Probe using the marvell,octeontx-mhu string
-
-v5:
- - Probe driver using the base compatible string
-
-v4:
- - Use readq / writeq instead of ioread64 / iowrite64, which aren't
-   available on every arch.
-
-v3:
- - Request an interrupt vector of exactly 3 interrupts
- - Pass IRQF_NO_AUTOEN to devm_request_irq()
- - Invert success condition of mrvl_mhu_last_tx_done()
-
-v2:
- - Add Kconfig dependency on PCI
- - Order includes properly
- - Remove duplicated macros
- - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
-   of getting it from drvdata. Then we don't even need to set drvdata.
- - Use devm functions unconditionally. This fixes an issue where
-   pci_free_irq_vectors() was called while IRQs were still in place.
-   It also allows to drop mrvl_mhu_remove().
- - Use pcim_iomap_region() instead of pcim_request_region() +
-   pcim_iomap().
- - Enable IRQ in .startup(), disable it in .shutdown().
- - ACK the IRQ after calling mbox_chan_received_data()
- - Fix register used for polling TX done
- - Clean up macros
----
- MAINTAINERS                   |   1 +
- drivers/mailbox/Kconfig       |  11 ++
- drivers/mailbox/Makefile      |   2 +
- drivers/mailbox/marvell_mhu.c | 230 ++++++++++++++++++++++++++++++++++
- 4 files changed, 244 insertions(+)
- create mode 100644 drivers/mailbox/marvell_mhu.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8f6f98acc8fc..06c49bef8390 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
- M:	George Cherian <gcherian@marvell.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-+F:	drivers/mailbox/marvell_mhu.c
- 
- MARVELL MV643XX ETHERNET DRIVER
- M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index ab869769e278..554bb8adbf71 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -195,6 +195,17 @@ config MAILBOX_TEST
- 	  Test client to help with testing new Controller driver
- 	  implementations.
- 
-+config MARVELL_MHU
-+	tristate "Marvell Message Handling Unit"
-+	depends on ARM64 || (COMPILE_TEST && 64BIT)
-+	depends on PCI_MSI && OF
-+	help
-+	  This driver adds support for Marvell MHU controller.
-+	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
-+	  to control various aspects of platform operation like cpufreq
-+	  or sensors. The controller supports single channel to SCP.
-+	  Say Y here to build this module. If unsure say N.
-+
- config POLARFIRE_SOC_MAILBOX
- 	tristate "PolarFire SoC (MPFS) Mailbox"
- 	depends on HAS_IOMEM
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index 45dc59bb3e7f..83b26e7bbd27 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -49,6 +49,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
- 
- obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
- 
-+obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
-+
- obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
- 
- obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
-diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-new file mode 100644
-index 000000000000..bbf135323808
---- /dev/null
-+++ b/drivers/mailbox/marvell_mhu.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Marvell Message Handling Unit
-+ *
-+ * Copyright (c) 2023, 2026 Marvell
-+ */
-+
-+#define DRIVER_NAME	"marvell-mhu"
-+
-+#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
-+
-+#include <linux/device/devres.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/pci.h>
-+
-+#define SCP_INDEX		0x0
-+#define DEV_AP0			0x2
-+#define SCP_TO_AP_INTERRUPT	2
-+#define INT_VECS		3
-+#define ARBITRARY_VALUE		0xff
-+
-+#define XCP_TO_DEV_MBOX_RINT_BASE	0x000D1C00
-+#define XCP_TO_DEV_XCP_MBOX_RINT_BASE	0x000D1C40
-+#define DEV_TO_XCP_MBOX_BASE		0x000E1000
-+#define DEV_TO_XCP_MBOX_LINT_BASE	0x000E1C00
-+
-+#define XCP_ADDR(offt, xcp_core, device_id) \
-+	((offt) | ((uint64_t)(xcp_core) << 36) | ((uint64_t)(device_id) << 4))
-+
-+#define DEV_TO_XCP_MBOX_LINT(xcp_core, device_id)  \
-+	XCP_ADDR(DEV_TO_XCP_MBOX_LINT_BASE, xcp_core, device_id)
-+
-+/* The transmit interrupt status register */
-+#define AP0_TO_SCP_MBOX_LINT    DEV_TO_XCP_MBOX_LINT(SCP_INDEX, DEV_AP0)
-+
-+/*
-+ * Doorbell-Register: XCP(0..1)_DEV(0..7)_XCP_MBOX
-+ * Communication data from devices to XCP. When written, sets
-+ * XCP(0..1)_DEV(0..7)_XCP_MBOX.
-+ * PS: it doesn't matter what is written into this register,
-+ * Attempting to writing 'anything' would cause an interrupt
-+ * to the target!
-+ */
-+#define DEV_TO_XCP_MBOX(xcp_core, device_id) \
-+	XCP_ADDR(DEV_TO_XCP_MBOX_BASE, xcp_core, device_id)
-+
-+/* AP0-to-SCP doorbell */
-+#define AP0_TO_SCP_MBOX         DEV_TO_XCP_MBOX(SCP_INDEX, DEV_AP0)
-+
-+/*  Register offset: Enable interrupt from SCP to AP */
-+#define XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(xcp_core, device_id) \
-+	XCP_ADDR(XCP_TO_DEV_XCP_MBOX_RINT_BASE, xcp_core, device_id)
-+
-+#define SCP_TO_AP0_MBOX_RINT_ENA_W1S XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(SCP_INDEX, DEV_AP0)
-+
-+/* Rx interrupt from SCP to Non-secure AP (linux kernel) */
-+#define XCP_TO_DEV_MBOX_RINT(xcp_core, device_id) \
-+	XCP_ADDR(XCP_TO_DEV_MBOX_RINT_BASE, xcp_core, device_id)
-+
-+/* The receive interrupt status register */
-+#define SCP_TO_AP0_MBOX_RINT  XCP_TO_DEV_MBOX_RINT(SCP_INDEX, DEV_AP0)
-+
-+struct mrvl_mhu {
-+	/* SCP link information */
-+	void __iomem *base; /* tx_reg, rx_reg */
-+	int irq;
-+	struct mbox_controller ctrl;
-+	struct mbox_chan chan;
-+};
-+
-+static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
-+{
-+	struct mrvl_mhu *mhu = p;
-+	u64 val;
-+
-+	/* Read interrupt status register */
-+	val = readq_relaxed(mhu->base + SCP_TO_AP0_MBOX_RINT);
-+	if (!val)
-+		return IRQ_NONE;
-+
-+	/* Poke mbox */
-+	mbox_chan_received_data(&mhu->chan, (void *)&val);
-+
-+	/* Clear the interrupt */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* signal SCP */
-+	writeq(ARBITRARY_VALUE, mhu->base + AP0_TO_SCP_MBOX);
-+
-+	return 0;
-+}
-+
-+static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	return !readq(mhu->base + AP0_TO_SCP_MBOX_LINT);
-+}
-+
-+static int mrvl_mhu_startup(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Clear any pending interrupt */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-+
-+	/* Enable interrupts only if there is client for data */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
-+
-+	enable_irq(mhu->irq);
-+
-+	return 0;
-+}
-+
-+static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was */
-+	disable_irq(mhu->irq);
-+}
-+
-+static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
-+	.startup = mrvl_mhu_startup,
-+	.shutdown = mrvl_mhu_shutdown,
-+	.send_data = mrvl_mhu_send_data,
-+	.last_tx_done = mrvl_mhu_last_tx_done,
-+};
-+
-+static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	int nvec;
-+
-+	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
-+	if (nvec < 0)
-+		return nvec;
-+
-+	mhu->irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
-+	if (mhu->irq < 0)
-+		return mhu->irq;
-+
-+	return devm_request_irq(dev, mhu->irq, mrvl_mhu_rx_interrupt,
-+				IRQF_NO_AUTOEN, "mvl-mhu", mhu);
-+}
-+
-+static const struct of_device_id mrvl_mhu_dt_ids[] = {
-+	{ .compatible = "pci177d,a067" },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids);
-+
-+#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
-+static const struct pci_device_id mrvl_mhu_ids[] = {
-+	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
-+	{ 0 },
-+};
-+MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
-+
-+static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mrvl_mhu *mhu;
-+	int ret;
-+
-+	/* Only support PCI devices with a corresponding OF node. */
-+	if (!dev->of_node)
-+		return -ENODEV;
-+	if (!of_match_node(mrvl_mhu_dt_ids, dev->of_node))
-+		return -EINVAL;
-+
-+	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
-+	if (!mhu)
-+		return -ENOMEM;
-+
-+	mhu->chan = (struct mbox_chan) {
-+		.con_priv = mhu,
-+	};
-+
-+	mhu->ctrl = (struct mbox_controller){
-+		.chans = &mhu->chan,
-+		.num_chans = 1,
-+		.txdone_poll = true,
-+		.txpoll_period = 5,
-+		.ops = &mrvl_mhu_chan_ops,
-+		.dev = dev,
-+	};
-+
-+	ret = pcim_enable_device(pdev);
-+	if (ret)
-+		return ret;
-+
-+	pci_set_master(pdev);
-+
-+	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
-+	if (IS_ERR(mhu->base))
-+		return PTR_ERR(mhu->base);
-+
-+	/* Configure IRQ from SCP to AP */
-+	ret = mrvl_mhu_setup_irq(mhu, pdev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_mbox_controller_register(dev, &mhu->ctrl);
-+}
-+
-+static struct pci_driver mrvl_mhu_driver = {
-+	.name = DRIVER_NAME,
-+	.id_table = mrvl_mhu_ids,
-+	.probe = mrvl_mhu_probe,
-+	.driver = {
-+		.name = DRIVER_NAME,
-+		.of_match_table = mrvl_mhu_dt_ids,
-+	},
-+};
-+module_pci_driver(mrvl_mhu_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Marvell Message Handling Unit");
-+MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
-+MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
--- 
-2.47.3
-
+Konrad
