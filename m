@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013713;
-	b=VWLCEeWoHhMlER3FHzyFacjWRvkdxNH5mHLuBPtYA/bSGyXOQ7CT50iyVM4d6bvQS7jb
-	 JjbwumQ9Nk9GE68WrP/ajfCAe0Xfiw3CP4tgvaFVPZms7EL0Vjt79dfSHL4MKUwWUotU2
-	 ifqYqRUV7vzowaJZrrUh732AYJnHLbO9o73jr28Dya+r3gxwkB4D3EIaRUza7Wznpr22Y
-	 2cVoVZxgjNwuvAEfbnoGvWlEjwy3PzoP21rn4gliIkKTrQDMM5ptAgo332jCOXeJfr6gC
-	 4YaVwyhU3/WcHsaT5VkiFWx3eNFJvixpLPtWHphM5+EXAhH1XOBhAxWN4B0I89fQz2g==
+	t=1797014286;
+	b=1D8UArbX4NESbTr0jndK6jR/G0/Hux+RvXpGm3bnIh+ca9Al+Fd+p3t4oAq3q95DCD4D
+	 4uiZ7nYao8gSfYxzuvlLKEPRnmXd7AW34JoSbOHBVf99g8xl/P7cbb2vMYIhj+i1PbMu2
+	 HppZN1vBC0ha3VRyaBLq+y8kLFBS3av7Rm/8fQCiQVLnPhYS7ed8IlMdpf7UQ5fnLtTB5
+	 cY0YajsyHFVfNBtMwfUm3JspCyM3bCljZTd1HLW2O7QTWL4b5U6fraghQzW6HY7e98TEY
+	 mp/BwkkhBEWAxaueRJ78XzGkROi9Tqy2yUrcyfolng+EeXPMWqtcN5dV2uOI1HYeatw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013713;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=naF0D1bfDGSqXqL02la52rrfWbBaF5comUNXO9ESs+4=;
-	b=JpzvJm3wWtjEdcboveSOysKHRihxnpiLDcoCPJa7FmI8HNVFhq9K2Lz7rAHgaz7Cmz11
-	 7v5OIP3Xkw39LMDhymoKgZaNw2ds3JxwHqr15C9Q0qXbCKqLNL1n0QTfXfOyzJAmJIQGi
-	 ihtslfCOiQmkZ7oJBiJciKdpYdxPkJI6KJO1jkfCgA7kzNDpgtRQit55QF5pvzCIADFUG
-	 PR+BHvhppRveX6EOVSmrJiQmGlVbRQiY0H43mqZPh0AyR9MzX2EUn9oT7iYsY7TiF3S0B
-	 sW4C63FJ0pliByzmHimuh8l12jqz68Vm9O64zbdldzh/TN+Qfyxr/iN5UZRAp4M4xWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014286;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pgjw3HOSdAGAgeW5FYrU+0Yn8SWr+awdRnRWBodpVP4=;
+	b=NMffyvVpqYXxbRhHShfSrySpnTPn+2KoC46vBV5Gndq8zPFuaJYOlAJRr19gN0BYkVxd
+	 QLqd1ey6do/hIAkCbSvNn4gb2cQxwHa/T9+zlFbfcdqyEbeNXsGsKUrCRIk1ccJNmiqwR
+	 aqh3wxZr6fOqJ5g0nUDAWlmgedwf+SOw4cwozTnJZqfkQw0yoeWzyBx7tpYTBfDS4LprT
+	 30OS1RMe6WeoSNZ6plG15HYYFG9lNoWpAIqGnVLZL9bvhEQfQ6d9FQNVJP5KLzpVlS6B0
+	 FCfNJ8as2TCV2NMKCbS1ENedv1BNgF+xalfRyR8t/SCMFmKnarMCTLvrBCBw72GIOZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bMx+R37d;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCl+2oOP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A05A606A32F
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 18:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A05A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D52606A33C;
+	Fri, 11 Dec 2026 18:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bMx+R37d
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id c26MxlBucyb4Yc5M3xQ2OG; Fri, 11 Dec 2026 18:28:27 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c5M2xFMNNZHbuc5M2x7egJ; Fri, 11 Dec 2026 18:28:26 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1c40ca
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=ckxHqttzDmJ6XfR0nikA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=naF0D1bfDGSqXqL02la52rrfWbBaF5comUNXO9ESs+4=; b=bMx+R37dFp1e
-	ZFt9eYmWmOAN68i97GSO5Yp1mCVqbgNawldq2AYAzkZPoNs9N/eOkTb0O59+MYk5gVn/hzRz8CE+2
-	YKsHZZNH93BcWT21KBOsOg1BNsl7q4zw596MFmuRlCkin5vt5+UUxkKcWnIKxDYqUim8fRcRYbohy
-	ZyDB5+zXRTBRfsmyNkUcRsTYz747758eFavzdcGlwzR8+7rBPILP3HbF36VQQnwbSX3+58vSXzX5s
-	VAhguaI4+EEXOB8mmIOy6cjJmgMDZya+JejLKPzCgW/3XdkNfCJdnXsVlJLkQ3GpxI3prlrYEj28i
-	opLRBvUl/uIQBvNSHtlsWg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50428)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc5M2-00000003V94-0XJW;
-	Fri, 11 Dec 2026 23:58:26 +0530
-Message-ID: <fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
-Date: Fri, 11 Dec 2026 10:28:24 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCl+2oOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D26C1F01562;
+	Fri, 11 Dec 2026 18:38:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797014286;
+	bh=pgjw3HOSdAGAgeW5FYrU+0Yn8SWr+awdRnRWBodpVP4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZCl+2oOPfg/MprIyhzBiHEvAqoX3VrfMgPXmiGOhErR+7sJYTkruicfcRHMyJ50II
+	 ioJQfeS87GswAdPJHOP5Ohd5KF1BjTWHkFIbh7VGV5M/lnj+1QQCx7hv/zSeElxVeX
+	 1nrEzLfxVAAdF4RCxncRMVP+NTbjNzkcAOqQD+bNP69qdg0tLTpH6QFsUphGQ8CprU
+	 czpzHRv3zGMfzhD/bp1Y/0f6chuKzmyMuV2eVklKyMIbwb3SdnBUtRmaVHActCCYcn
+	 Y73czhX17li/CGQi6fJe5QholjYaaL0HitLOMABAW5/qWBZJpD3lO792lYKP+By0FQ
+	 0N8iZz++epiGA==
+Message-ID: <sashiko-outbox-264299@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 11/11] serial: 8250_dw: configure RX trigger
+ thresholds for Octeon
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-submit-h616-uart-fifo-v1-v12-11-baf5da5c300f@gmail.com>
+References: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
+ <20261211-submit-h616-uart-fifo-v1-v12-11-baf5da5c300f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,101 +61,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-To: Aurelien Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>
-Cc: Joshua Crofts <crofts@kernel.org>, 3514767322@qq.com,
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
- <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc> <axw6CzCO2yZ2tQWD@aurel32.net>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <axw6CzCO2yZ2tQWD@aurel32.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc5M2-00000003V94-0XJW
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50428
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfM+BG9hnH+hqAxPN6rCMeI+mKbgKddYxpY9GCtXLSs3Ih/692X0NvooLuXd2Cuw35zd/NePwAn7Hp2+yC7jiTD5UZiqM0L/7pWk1gj9ZNYL+rFntMRSS
- QsMmQxD4EfLTz/lQBJVTZmDqQbPtiEoUZQQFJTASnZGvV0fARxUSs4QOBMZkgRJzMhwa8sBp3sCuCWkWFDJfsToUhWoZ/21swF95u/cnD08CieUSIFW99VwY
+Date: Fri, 11 Dec 2026 18:38:05 +0000
 
-On 12/11/26 09:59, Aurelien Jarno wrote:
-...
->>>> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
->>>> +			    const struct iio_chan_spec *chan, int *val,
->>>> +			    int *val2, long mask)
->>>> +{
->>>> +	struct pcf8591_state *st = iio_priv(indio_dev);
->>>> +	int ret;
->>>> +
->>>> +	switch (mask) {
->>>> +	case IIO_CHAN_INFO_RAW:
->>>
->>> Wrap the case with brackets, as guard() needs a scope for it to work.
->>>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250_dw: dw8250_get_rxtrig() lacks port mutex and
+  PORT_UNKNOWN check
+--
 
-Maybe use scoped_guard() instead ?
+commit 7f7c88404645b0352a72640e7a7d0f5e9c6ef42f
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Guenter
+serial: 8250_dw: configure RX trigger thresholds for Octeon
 
+This commit adds dw8250_octeon_setup() to supply the 64-byte default
+FIFO depth and initialize the common RX trigger table on Octeon UARTs.
+
+> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
+8250_dw.c
+> index cbaf712afab87..ed1471da648a9 100644
+> --- a/drivers/tty/serial/8250/8250_dw.c
+> +++ b/drivers/tty/serial/8250/8250_dw.c
+> @@ -663,6 +663,21 @@ static int dw8250_setup(struct uart_port *p)
+>  	return dw8250_setup_dma(p);
+>  }
+> =20
+> +static int dw8250_octeon_setup(struct uart_port *p)
+> +{
+> +	struct dw8250_data *data =3D to_dw8250_data(p->private_data);
+> +	int ret;
+> +
+> +	/* Preserve DMA selection before supplying the fixed FIFO depth */
+> +	ret =3D dw8250_setup_dma(p);
+> +	if (ret)
+> +		return ret;
+> +
+> +	p->fifosize =3D p->fifosize ?: data->pdata->fifo_size;
+> +
+> +	return dw8250_setup_rxtrig(p);
+> +}
+
+[Severity: Medium]
+Can installing dw8250_get_rxtrig() on Octeon race with port
+reconfiguration on up->fcr and return stale thresholds for PORT_UNKNOWN
+ports?
+
+Unlike dw8250_set_rxtrig() in drivers/tty/serial/8250/8250_dwlib.c,
+dw8250_get_rxtrig() only takes p->lock and neither acquires
+p->state->port.mutex nor checks p->type =3D=3D PORT_UNKNOWN.
+
+Because dw8250_quirks() clears UPF_FIXED_PORT on Octeon, TIOCSSERIAL
+can transition p->type to PORT_UNKNOWN while rx_trig_bytes stays
+exposed.  Reads then return a stale or zero-indexed threshold instead
+of -EOPNOTSUPP.
+
+In addition, TIOCSERCONFIG updates up->fcr under port->mutex without
+holding p->lock, racing with concurrent rx_trig_bytes reads:
+
+CPU0                                CPU1
+uart_do_autoconfig()                rx_trig_bytes_show()
+  mutex_lock(&port->mutex)            dw8250_get_rxtrig()
+  serial8250_config_port()              uart_port_lock_irqsave(p)
+    up->fcr =3D ...;                      ... =3D up->fcr;  <-- data race
+
+Acquiring guard(mutex)(&p->state->port.mutex) and returning -EOPNOTSUPP
+when p->type =3D=3D PORT_UNKNOWN before taking p->lock in
+dw8250_get_rxtrig() would match dw8250_set_rxtrig() and fix both
+issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-submit-h61=
+6-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com?part=3D11
