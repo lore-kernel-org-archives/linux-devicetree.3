@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024409;
-	b=wTGEfnJvekMEEHe4SybLh7bzbLl79FykIFywKThMh6jntcM7MQXa6jHKAzzMDXr7IJvX
-	 /UbKz+ghF26oNzV8QrJ/WNx7FzDHLU/cb+zy8/RYqtsrkvkn0qrB3EI/pd3ZnfkhmeybR
-	 3jrKfF5Cv1eLr5x4rJVY25iqXogfG6p5/5+RKe8mcpI7wDqao2IefOw2YJY8kfibHccD/
-	 yq1NU+tCXTSNzlwcKLoah8j20vQyfIzyvqddtURjvhRRJLTcR4r6OEnUhQv6pDJcCPoXX
-	 0H0H5hOTJc0VnKO5kH6vGzG875lyKgolqMjgmd7kVVM7yLNYE9SKPoJ4NLK0gz9Ou0w==
+	t=1797024411;
+	b=ljx4HJoQ/vq1bOECl5Os+i6Kph6XWmIgXAG8cTljg9SW3sPOLkJ46MSKoEdcfuO7qW8C
+	 V+CqPTG15tFnRNQLT4a9YOeEhcIDGSI6OaPKXfkItC3LYYSGC9gErZUwmsYt55FFVdEJR
+	 nWGNdmtBtQd4Ec38UWs7IFFssNeNJAxClSbGvXMmUoE9TPj48kKvcxF6hJr9t/dNALi0f
+	 BwjRvRMr01e18RPFiYXndN4H5pN3/t4OtraJgYoFhUebBiLgCyx15ErRk9JxTYEPmeOkd
+	 XSZtmS4/IJgVNf6K8W1HSB7oiJ1lA60g2jm2VvnUUj7lkrAX2xDIKU+0ooZOnGplm1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024411;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+ZjN+a6T02p7Ux6GRYtQlDQ5ffdW+kccEEyBY4nrJ6Q=;
-	b=FwknSn5RbCIWQtZvCsjitgkBK/GtfK9bvkik6TIXbYXVfVuOx05fQwVLT8wB5PYwbfdE
-	 06nPUXsNG6wKSH565Hnf1rS1d0wiIBJMsU34q/AeW1AskWLGFNAgrX14jOxTiRuslnhT3
-	 c0IET0PzYV37FRD58MdntOiev0k78om9LSzUuOJE9yoEn/ECUDYb13K2ypbnH8XSqH+Qc
-	 m9/46mUKZeorepZvjuAXqUzWV9mrKnnKZeMGeM0t0YPha08ggdDi6r2a+cOQUvpeU4Uwf
-	 Z5A5OsVg/es9Gem5CbMJGxM6EE3euG7BcPHi5LLlprtMe1FZrBUKIIkHuDI+H0iXCBg==
+	bh=de/U3s41AeeyqWHDaFZTRY636DppezChO6+Mxg2d8RM=;
+	b=BujI5FCUSa0BcAEYhPxzZRnXeOA7WljkoSWv0Wpnv8yKcdqHgReyfx3BrXWs4chQuGVc
+	 mBX3MvqoRViZ0aqRGejmeX5Wm8d89vDlgIKavK6zNidaZZaK9A2Yh1oRaZPbaMp68pcng
+	 ptLQ1Fu5oEnmT9X3Q/nzldfqz9pL5tqIVbDoVAS1iXVU811MnUasJYbAiuhX1VEJQ/5Vg
+	 JCje5h180drDn9cX8JmDY/VjhZFcgzDkReuv8tddxuXcot3R9s7aKnXehjUSP47ojIqeP
+	 5wIaZj75tEk304J96xeJ4gB21pwofQM7guzqaa6DFx2Fnn2PESpaGwD1agbHSmQpn1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvvAdiMi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5+OEED3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446D7606A329;
-	Fri, 11 Dec 2026 21:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C30606A31A;
+	Fri, 11 Dec 2026 21:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvvAdiMi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5CF71F01573;
-	Fri, 11 Dec 2026 21:26:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5+OEED3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D534B1F0156B;
+	Fri, 11 Dec 2026 21:26:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024409;
-	bh=+ZjN+a6T02p7Ux6GRYtQlDQ5ffdW+kccEEyBY4nrJ6Q=;
+	s=k20260515; t=1797024411;
+	bh=de/U3s41AeeyqWHDaFZTRY636DppezChO6+Mxg2d8RM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WvvAdiMik43nIG8azaMQxoLORuP+NGkdo53aYBYZ67J5im1DfBcSbfV09dL8oBWOU
-	 u9jO9LVVmuEu/pe5BYKTECHGNImft/1z/LIlpahFU6yh+UJGfiK0UkEliFd5gwEL8S
-	 GFO9CDC4TWGPPu6kBTdhurf5Lk91h/cXoiI3hC1psw8+XQD8kizNl+EFjjYwHuw91i
-	 gxRjijr/LNxSMYoMhXIaQL3oUfUbCqcjZre99lOKykY5wNbctb4nGobh3uugrqF2d1
-	 E+VjklWkmJWvxlEej2BL6dF2f6j98dJyy20UX/oM93DqrCSJOs3O7gwjd+MhU40rTF
-	 NY/aHS0kAVqaw==
-Message-ID: <sashiko-outbox-264633@kernel.org>
+	b=S5+OEED3RF6rTCyKx0UUjd9+0XYz8j8csfjgEvOcYBbEHdi0m22HbIbPytDdi4SGa
+	 q6nqQqEPiO/FMtkoUq6AUNjcgJAnu0LgSbGfODIz3UIjhT07fZuE/sq6TM529QspPm
+	 R2MuL96s9knD2KZ1VrQCD5NA6VdrF/ardXQSeSv/z6GwE5Wb8u1hjU5R/jbADqrDdB
+	 RpXpCnFP5WlI7rUzc5/wBwQlVpFEalkxTahgvlCdZ2Jc+3lXIMFItSvkW1Pi+MSNHu
+	 q3IW3jz2OMQFlmAxTdBobSvnWwAl64kx1fYEMN0M3o55aKAVyMUQFyqQGYtxyEUZSZ
+	 gZM7SjW7B6zYA==
+Message-ID: <sashiko-outbox-264634@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/14] net: ipa: add support for IPA v2
- microcontroller
+Subject: Re: [PATCH v2 11/14] net: ipa: add IPA v2.6L initialization
+ sequence support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-qcom-ipa2-support-v2-10-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-11-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-10-262afa3b27bc@mainlining.org>
+ <20261211-qcom-ipa2-support-v2-11-262afa3b27bc@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,270 +61,160 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:26:48 +0000
+Date: Fri, 11 Dec 2026 21:26:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] net: ipa: ipa_uc_check_ready() stalls QMI handshake on IPA
-  v3.x+
-- [Medium] net: ipa: unsynchronized uc_loaded/uc_powered races can
-  corrupt runtime PM
-- [Medium] net: ipa: ipa_uc_deconfig() masks UC IRQs without
-  synchronize_irq() on error
-- [Medium] net: ipa: unsynchronized QMI flags cause ARM64 handshake
-  stall and bye race
-- [Medium] net: ipa: ipa_qmi_setup() error paths fail to cancel
-  init_driver_work
+- [Medium] net: ipa: acquiring dev->power.lock in panic notifier can
+  deadlock
+- [Medium] net: ipa: unsynchronized uc_loaded/uc_powered races PM
+  refcount
+- [Low] net: ipa: dead version check and discarded loader lookup in
+  ipa_probe()
 --
 
-commit 8f6fbe196a85540a49224148a9cd267960ec70cc
+commit 85c1ac5976b0d531bbc47f10767eecc71e30f4ee
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2 microcontroller
+net: ipa: add IPA v2.6L initialization sequence support
 
-This commit adds the IPA v2.x microcontroller shared-memory layout via a
-version-selected union, signals QMI readiness from the uC response handler
-and ipa_uc_check_ready(), and quiesces uC interrupts in ipa_remove().
-
-[ ... ]
+This commit adds IPA v2.x initialization support for hardware reset and
+clock configuration, BAM DMA setup, skipping GSI firmware loading and
+resource groups, and registering the microcontroller panic notifier
+without SMP2P.
 
 > diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-> index 334d49457d213..1e97e07dd4366 100644
+> index 1e97e07dd4366..96351e03deb00 100644
 > --- a/drivers/net/ipa/ipa_main.c
 > +++ b/drivers/net/ipa/ipa_main.c
-> @@ -147,6 +147,14 @@ int ipa_setup(struct ipa *ipa)
+
+[ ... ]
+
+> @@ -823,6 +846,13 @@ static int ipa_probe(struct platform_device *pdev)
+>  	}
 > =20
->  	ipa_endpoint_default_route_set(ipa, exception_endpoint->endpoint_id);
-> =20
-> +	/* The uC may have signalled INIT_COMPLETED before we enabled the
-> +	 * interrupt; recover that so the QMI handshake can complete.  Do
-> +	 * this before the QMI setup: the service lookup there can
-> +	 * immediately trigger the INIT_DRIVER request, which must see
-> +	 * the up-to-date uc_loaded flag.
-> +	 */
-> +	ipa_uc_check_ready(ipa);
+>  	loader =3D ipa_firmware_loader(dev);
 > +
-
-[Severity: High]
-Can calling ipa_uc_check_ready() unconditionally here stall the QMI handsha=
-ke
-on IPA v3.x+?
-
-When the modem boots and loads the microcontroller before ipa.ko probes (or
-on driver reload), IPA_MEM_UC_SHARED still holds IPA_UC_RESPONSE_INIT_COMPL=
-ETED.
-ipa_uc_check_ready() -> ipa_uc_response_hdlr() sets ipa->uc_loaded =3D true=
- for
-all versions and calls ipa_qmi_signal_uc_loaded(), which returns early with=
-out
-setting ipa_qmi->uc_ready when ipa->version > IPA_VERSION_2_6L.
-
-When ipa_qmi_setup() then runs, init_modem_driver_req() sets
-req.skip_uc_load =3D 1 because ipa->uc_loaded is true, so the v3.x+ modem s=
-kips
-loading the uC and never sends DRIVER_INIT_COMPLETE.  Since
-ipa_server_driver_init_complete() is the only path that sets ipa_qmi->uc_re=
-ady
-on v3.x+, ipa_qmi_ready() blocks forever and rmnet_ipa0 never comes up.
-
->  	/* We're all set.  Now prepare for communication with the modem */
->  	ret =3D ipa_qmi_setup(ipa);
->  	if (ret)
+> +	/* IPA v2.x (BAM) has no GSI firmware to load; the loader
+> +	 * specification is irrelevant.
+> +	 */
+> +	if (!IPA_HAS_GSI(data->version))
+> +		loader =3D IPA_LOADER_SKIP;
+> +
+>  	if (loader =3D=3D IPA_LOADER_INVALID)
+>  		return -EINVAL;
+>  	if (loader =3D=3D IPA_LOADER_DEFER)
 
 [Severity: Medium]
-Can the error path of ipa_qmi_setup() leave ipa_qmi->init_driver_work runni=
-ng
-after struct ipa is freed?
+Can forcing IPA_LOADER_SKIP here expose an unsynchronized race on
+ipa->uc_loaded and ipa->uc_powered during probe?
 
-Commit "net: ipa: add support for IPA v2.x commands and table init" reorder=
-ed
-ipa_qmi_setup() so qmi_add_lookup() runs before server_handle initializatio=
-n.
-If server_handle setup fails, err_client_handle_release releases and zeroes
-client_handle without calling cancel_work_sync(&ipa_qmi->init_driver_work),
-and ipa_probe() frees struct ipa:
+With loader set to IPA_LOADER_SKIP, ipa_probe() runs ipa_setup() ->
+ipa_uc_check_ready() (added in commit "net: ipa: add support for IPA v2
+microcontroller") after ipa_config() has already enabled the uC
+interrupts and registered the modem SSR notifier.  None of
+ipa_uc_check_ready(), ipa_uc_response_hdlr(), or ipa_uc_power() hold a
+lock when checking or updating ipa->uc_loaded and ipa->uc_powered:
 
-CPU0                                  CPU1
-ipa_qmi_setup()
-  qmi_add_lookup()
-                                      ipa_client_new_server()
-                                        schedule_work(&init_driver_work)
-  qmi_add_server() -> error
-  qmi_handle_release(&client_handle)
-  memset(&client_handle, 0, ...)
-ipa_probe() -> kfree(ipa)
-                                      ipa_client_init_driver_work()
-                                        ... <-- use-after-free
+CPU0 (ipa_probe)                  CPU1 (ipa_isr_thread)
+ipa_setup()
+  ipa_uc_check_ready()
+    ipa_uc_response_hdlr()
+      if (ipa->uc_loaded) // false
+      if (ipa->uc_powered) // true
+                                  ipa_uc_interrupt_handler()
+                                    ipa_uc_response_hdlr()
+                                      if (ipa->uc_loaded) // false
+                                      if (ipa->uc_powered) // true
+        pm_runtime_put_autosuspend()
+      ipa->uc_powered =3D false
+      ipa->uc_loaded =3D true
+                                        pm_runtime_put_autosuspend()
+                                          <-- double put
+
+This underflows dev->power.usage_count and invokes ipa_power_retention()
+and ipa_qmi_signal_uc_loaded() twice.  Similarly, if ipa_uc_power()
+blocks in pm_runtime_get_sync() while ipa_uc_response_hdlr() sets
+ipa->uc_loaded, ipa_uc_power() then sets ipa->uc_powered =3D true and
+leaks the proxy runtime PM reference until driver removal.
+
+Protecting ipa->uc_loaded, ipa->uc_powered, and the associated PM state
+transitions with a mutex would serialize these paths.
 
 [ ... ]
 
-> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-> index 3a28c0cf691da..3408047beba20 100644
-> --- a/drivers/net/ipa/ipa_qmi.c
-> +++ b/drivers/net/ipa/ipa_qmi.c
-> @@ -135,6 +135,18 @@ static void ipa_qmi_indication(struct ipa_qmi *ipa_q=
-mi)
->   * with the AP sending the modem an INIT_DRIVER request.  Within
->   * that request, the uc_loaded flag will be zero (false) for an
->   * initial boot, non-zero (true) for a subsequent (SSR) boot.
-> + *
-> + * Concurrency: the handshake flags are plain bools updated from
-> + * several contexts without a lock - the QMI handle workqueues (the
-> + * server callbacks and init_driver_work), probe (ipa_uc_check_ready())
-> + * and the IPA UC interrupt thread (ipa_qmi_signal_uc_loaded()).  The
-> + * handshake is one-shot and the flag transitions are effectively
-> + * set-or-clear-once, so a racing update can at worst defer operation
-> + * until the next modem event or send the INIT_COMPLETE indication
-> + * twice.  Fully serializing ipa_qmi_ready() would require holding a
-> + * lock across ipa_modem_start() and the data-format negotiation,
-> + * which the QMI workqueues can also reach; the flags are deliberately
-> + * left unsynchronized.
->   */
->  static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
->  {
-
-[Severity: Medium]
-Are the unsynchronized bool flags in ipa_qmi_ready() really limited to
-deferring until the next event or duplicating INIT_COMPLETE?
-
-On weakly ordered ARM/ARM64 CPUs, neither ipa_qmi_signal_uc_loaded() nor
-ipa_client_init_driver_work() (or ipa_server_indication_register()) has a l=
-ock
-or smp_mb() between storing its flag and reading the peer's flag:
-
-CPU0 (ipa_isr_thread)                 CPU1 (system_wq)
-ipa_qmi_signal_uc_loaded()            ipa_client_init_driver_work()
-  uc_ready =3D true                       modem_ready =3D true
-  ipa_qmi_ready()                       ipa_qmi_ready()
-    if (!modem_ready) // sees false       if (!uc_ready) // sees false
-      return; <-- handshake stalls          return;
-
-Because the initial boot events are one-shot and the modem waits for
-INIT_COMPLETE, no next modem event arrives and rmnet_ipa0 never comes up.
-
-In addition, ipa_isr_thread() now runs concurrently with ipa_server_bye() on
-server_handle.wq: ipa_qmi_ready() can pass the flag checks just before
-ipa_server_bye() zeroes modem_sq and resets the flags, sending an indication
-to a zeroed sockaddr_qrtr, leaving indication_sent true for the next boot, =
-or
-calling ipa_modem_start() after shutdown.  A lock only needs to protect the
-flag transitions and snapshot modem_sq before releasing it for QMI sends and
-ipa_modem_start().
-
-> diff --git a/drivers/net/ipa/ipa_uc.c b/drivers/net/ipa/ipa_uc.c
-> index dc7e92f2a4fbb..e6dfbb1a1def3 100644
-> --- a/drivers/net/ipa/ipa_uc.c
-> +++ b/drivers/net/ipa/ipa_uc.c
-
-[ ... ]
-
-> @@ -153,20 +173,30 @@ static void ipa_uc_response_hdlr(struct ipa *ipa)
->  	 * We can drop the power reference taken in ipa_uc_power() once we
->  	 * know the microcontroller has finished its initialization.
->  	 */
-> -	switch (shared->response) {
-> +	switch (response) {
->  	case IPA_UC_RESPONSE_INIT_COMPLETED:
-> -		if (ipa->uc_powered) {
-> -			ipa->uc_loaded =3D true;
-> -			ipa_power_retention(ipa, true);
-> +		if (ipa->uc_loaded)
-> +			break;
-> +		/* The modem can boot (and load the microcontroller) before
-> +		 * this driver probes, in which case no SSR "before powerup"
-> +		 * event has set uc_powered.  The uC-ready signal is what
-> +		 * completes the IPA QMI handshake on v2.x, so accept it
-> +		 * regardless, and only drop the power reference if we
-> +		 * actually took one.
+> @@ -908,8 +942,11 @@ static int ipa_probe(struct platform_device *pdev)
+>  		goto done;
+> =20
+>  	if (loader =3D=3D IPA_LOADER_SELF) {
+> -		/* The AP is loading GSI firmware; do so now */
+> -		ret =3D ipa_firmware_load(dev);
+> +		/* The AP is loading GSI firmware; do so now.  IPA v2.x
+> +		 * (BAM) has no GSI firmware to load.
 > +		 */
-> +		if (!ipa->uc_powered)
-> +			dev_dbg(dev, "uC ready before modem powerup event\n");
-> +		else
->  			(void)pm_runtime_put_autosuspend(dev);
-> -			ipa->uc_powered =3D false;
-> -		} else {
-> -			dev_warn(dev, "unexpected init_completed response\n");
-> -		}
-> +		ipa->uc_powered =3D false;
-> +		ipa->uc_loaded =3D true;
-> +		ipa_power_retention(ipa, true);
-> +		dev_dbg(dev, "microcontroller ready; signalling QMI\n");
-> +		ipa_qmi_signal_uc_loaded(ipa);
->  		break;
+> +		if (ipa->version > IPA_VERSION_2_6L)
+> +			ret =3D ipa_firmware_load(dev);
+>  		if (ret)
+>  			goto err_deconfig;
+>  	} /* Otherwise loader =3D=3D IPA_LOADER_SKIP */
 
-[Severity: Medium]
-Can concurrent calls to ipa_uc_response_hdlr() and ipa_uc_power() corrupt t=
-he
-runtime PM usage count?
+[Severity: Low]
+Can ipa->version > IPA_VERSION_2_6L ever be false here?
 
-ipa_config() enables IPA_IRQ_UC_1 and registers the SSR notifier before
-ipa_setup() calls ipa_uc_check_ready(), so ipa_setup() and ipa_isr_thread()
-can enter ipa_uc_response_hdlr() concurrently after ipa_uc_power() has set
-ipa->uc_powered =3D true:
-
-CPU0 (ipa_setup)                      CPU1 (ipa_isr_thread)
-ipa_uc_check_ready()
-  ipa_uc_response_hdlr()              ipa_uc_response_hdlr()
-    if (ipa->uc_loaded) // false        if (ipa->uc_loaded) // false
-    if (!ipa->uc_powered) // false      if (!ipa->uc_powered) // false
-    pm_runtime_put_autosuspend(dev)     pm_runtime_put_autosuspend(dev)
-                                          <-- usage count underflow
-
-The double put can prematurely gate IPA clocks while hardware is active.
-
-In the other direction, ipa_uc_power() sleeps in pm_runtime_get_sync() betw=
-een
-checking ipa->uc_loaded and setting ipa->uc_powered =3D true.  If
-ipa_uc_response_hdlr() runs during that window, it skips the put and sets
-uc_loaded =3D true, and the unconditional ipa->uc_powered =3D false outside=
- the
-else branch can even overwrite true back to false, permanently leaking the
-proxy runtime PM reference past ipa_uc_deconfig().
+Earlier in ipa_probe(), !IPA_HAS_GSI(data->version) already forces
+loader to IPA_LOADER_SKIP, so loader =3D=3D IPA_LOADER_SELF is only
+reachable when ipa->version > IPA_VERSION_2_6L.  Checking
+IPA_HAS_GSI(data->version) before calling ipa_firmware_loader(dev) would
+avoid both the discarded lookup on IPA v2.x and this dead branch.
 
 [ ... ]
 
-> @@ -189,6 +219,22 @@ void ipa_uc_config(struct ipa *ipa)
->  	ipa_interrupt_enable(ipa, IPA_IRQ_UC_1);
->  }
+> diff --git a/drivers/net/ipa/ipa_smp2p.c b/drivers/net/ipa/ipa_smp2p.c
+> index 331c00ad02c05..a1c0fe8247991 100644
+> --- a/drivers/net/ipa/ipa_smp2p.c
+> +++ b/drivers/net/ipa/ipa_smp2p.c
+> @@ -122,6 +122,19 @@ static int ipa_smp2p_panic_notifier(struct notifier_=
+block *nb,
 > =20
-> +/* Pick up a uC INIT_COMPLETED response that arrived before this driver
-> + * enabled its interrupt (for example, the modem booted long before ipa.=
-ko
-> + * was loaded).  The response stays in the shared area until the AP writ=
-es
-> + * a new command, so it can be recovered here.
-> + */
-> +void ipa_uc_check_ready(struct ipa *ipa)
-> +{
-> +	if (UC_FIELD(ipa, response) !=3D IPA_UC_RESPONSE_INIT_COMPLETED)
-> +		return;
-> +
-> +	/* Run the normal response handler, which deals with the power
-> +	 * reference, the uc_loaded flag and signalling the QMI layer.
+>  	smp2p =3D container_of(nb, struct ipa_smp2p, panic_notifier);
+> =20
+> +	/* SMP2P is not used on IPA v2.x; just tell the microcontroller
+> +	 * to save state, and only if the device is runtime-active (a
+> +	 * panic must not wake it up).
 > +	 */
-> +	ipa_uc_response_hdlr(ipa);
-> +}
+> +	if (smp2p->ipa->version <=3D IPA_VERSION_2_6L) {
+> +		if (pm_runtime_get_if_active(smp2p->ipa->dev) > 0) {
+> +			ipa_uc_panic_notifier(smp2p->ipa);
+> +			pm_runtime_put_noidle(smp2p->ipa->dev);
+> +		}
 > +
->  /* Inverse of ipa_uc_config() */
->  void ipa_uc_deconfig(struct ipa *ipa)
+> +		return NOTIFY_DONE;
+> +	}
+> +
+>  	ipa_smp2p_notify(smp2p);
+> =20
+>  	if (smp2p->power_on)
 
 [Severity: Medium]
-Should ipa_uc_deconfig() call ipa_interrupt_uc_quiesce() instead of only
-masking IPA_IRQ_UC_1 and IPA_IRQ_UC_0?
+Can calling pm_runtime_get_if_active() from ipa_smp2p_panic_notifier()
+deadlock the panic path?
 
-On the ipa_config() (err_uc_deconfig) and ipa_probe() (err_deconfig) error
-paths, ipa_uc_deconfig() runs without a prior ipa_interrupt_uc_quiesce().
-Because ipa_isr_thread() caches interrupt->enabled at entry, an in-flight
-handler can still execute ipa_uc_response_hdlr() concurrently with
-ipa_uc_deconfig().
+ipa_smp2p_panic_notifier() runs on panic_notifier_list at priority
+INT_MAX, after vpanic() has disabled local IRQs and preemption and
+stopped all other CPUs.  pm_runtime_get_if_active() ->
+pm_runtime_get_conditional() unconditionally acquires dev->power.lock,
+which is a non-raw spinlock_t.
 
-Since ipa_uc_response_hdlr() now enables power retention even when uc_power=
-ed
-is false, it can call ipa_power_retention(ipa, true) after ipa_uc_deconfig()
-observes uc_loaded =3D=3D false, leaving power retention enabled after probe
-failure (or double-calling pm_runtime_put_autosuspend() when uc_powered is
-true).
+If another halted CPU or the panicking CPU already holds
+dev->power.lock, the panic handler spins forever and blocks kmsg dumps,
+console flush, and reboot.  On CONFIG_PREEMPT_RT, dev->power.lock is a
+sleepable rt_mutex, so acquiring it with interrupts and preemption
+disabled also violates atomic context rules on every panic.
+
+Because all other CPUs are stopped and interrupts are disabled, a
+lockless check such as pm_runtime_active() avoids taking
+dev->power.lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-qcom-ipa2-=
-support-v2-0-262afa3b27bc@mainlining.org?part=3D10
+support-v2-0-262afa3b27bc@mainlining.org?part=3D11
