@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.130.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797010928;
-	b=h7/ZNVDRu52wpAjeDw8mAetD51X2Fdwu/b1urKKUVT9baqoKXRwerZySDac18ifjv8cJ
-	 M5s17LNzCjrQLktispL61LjIvoG230Mnu1u2Uh5dEYFUsK86zLB1uCnNQWzAwwlYdfV9h
-	 +CjIcLg3FhyAFLp9HneZT8b1Pr3DdelvEViM1I8vw5IZNfp1K+DXAsd4J7dDnzLXD11a9
-	 DsolhRozmnjgGVPwaFfBl6Jx9TqKFwuezvKturNcmEletYyo4tyINCweNsNcWgmIlLhZY
-	 PuTZX3bjPNSjaDnuWgtv46aldaBfcNMfElZpF77l6FM73PER9B7BnFOwmKNqPgobokQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010928;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fIHcdPaZoE4pFL2TzEf64j5SnO7lbb4pMGkmT477KtY=;
-	b=BQ/ic8qWDrDNM0zUeeuLEAVSjjN9kSZVYbKvfsfyEKv83/qMePBbV2oWjM00qPwiCR1R
-	 496guOB2PyRAs8Kdgg1S/2xbeHou06sCDhkpCeF2/Ukq2L+UnwbND4lUb7zXC9wZTMIvE
-	 dpFkeq+nGlIgZ3gtjCdsTGHA94KYXg3Egxr6q9pZZx3aTA49BN2e3HOAkPbQCU0ZEinVB
-	 Kr1hC+8vWzu80gBZncz1JvEYZyo8MtdL642lG1fGHjh95N8L1o00x+5FVQSK0NF7PDRkN
-	 Eav5SF8869cuWD4bJZa1bXtvUPxTxHWgo21de/LCNKEE0Rg/DdIMXwaYWYI9jYVCVzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ;
-	arc=fail smtp.remote-ip=40.107.130.70
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011070.outbound.protection.outlook.com [40.107.130.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797011167;
+	b=R9N33aJX0oTAkkaGCwS6+0LmIace6I4l/RoI980YHik8EzutbAn8oK3yB3yxYuAAu1kS
+	 oJ8UGyJaM5q53GU5912jA2JxihbdTAWRtMo5xhK7p8yX97cqd0c0JEXleAq6ZeV6vKfC+
+	 FTLS5kMqO8DjnI5oPsyiiQ9fMslEriKErXqLxLTuib83DecpZqtr1Klkl/3rznY5687Nw
+	 LaMbBKFKn5a3ZUqx6cVWJFgb72rHOlcaQjYiWOdZFBCMCFi7VIvQRDY+FcMsYsn2m1ZZa
+	 +e6YgSfizVrkRTcMxyKwvl5uS9KfUIOEfDmpC2jgvH0Lqpqmwj0Y0va/J15UMGfcAYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011167;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
+	b=Co2x8oPMXfNrac632RtOqx8pwiBXS3frMEa2CS1Qbtk4qc4KeNoTrs6nO2MmZW4dMmaW
+	 b/D0bq/puDgUxWlivaE5dLjErJXfmcH+NEAVKLv55nrFgumAeGxQQ5bQvz6OHsSGbqsst
+	 dvOLlTSFxvBb4teY90jOP0FLjc05Py4RoIBxKxYwtNyU/M/z8Lzt+iIf4stcXktBhaYMk
+	 b3GYHITMwyBTen6b42ggNYwkEFYvDVvY4iom9M5yjXRu1Ft4Hx0LBGvhaUoGBZr4i1PAu
+	 /PxRGiMQXawqs73oEytMC9ZIskFpeqw22WNTyTq+fXCwAFzjnwkC5Jb4H5L+1QPrDsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A965A606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A965A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A67606A325;
+	Fri, 11 Dec 2026 17:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=vJWfsBnQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uCX1SiI82A7QD5lryU9Brp8o5AjAKU1tKJnKrtOWAPz9K+Ip16qSr8+Jmqfkwt9q0o295mOcKsGQx5b7C/dW5uSL6vLr6CO1QcwaS3NMFHq6gBn7eGxaU/PcNaKEbfBU4YsKO5Jsim/TdE5LPtEA58v8BJ3q2T0jTrnfdwnWYVE3Kmbtv2ZR5+gWNtKzWL0Hc+Rs6C5zoXF0p0+1QF+M5jCbM4k85/oAqjySr7NhsJR3dKx64aKtWxYxlyXQer0BDCcFkbCnE65C19weAOiRwUMD2zi8vyIAiDmHRIx6SlZfbvjxG4JZvEonygRwqIe+CmcBxI5gOuUA8c1vBEkxjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
- b=Bu7JQJJrQ8C7F5hTqTU2o3DrXs/1j9pouvRWNsHBHcZzDyEoRQMqA4qvdsKzK+XfI1I8PJYv+DUQZe/n9HfAmBTw8uwvvPLTRARo48mJo+35+4tF8oe8XcteBQU1BrbClmIdahxm549ysPQ5wNERPSr85SzMfXKDlHPjz9Gde7H2uzeRku6rMB5XDm8vWJqLB+w9Rzh0k5V0zuXmdBUKJukjG5Bi1x8+VdrgPT142El0+IYOwhnITamK1HBac6op3cbvvZmcvNYNDuhqF0V5kerTzYqIEkCa3uQthg1gY/HXbTGmCB7bj0jttu5bsoQ+55ziCKlb1jCTPShBjDKG+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E2WEYM9KfVHMRjYliQVLW7BAI34P97y2PNdZaX6V//0=;
- b=vJWfsBnQWytifestmIJnvnMh9bcl59SuYXP+drqwrDu0LtNGRXAvBYURpkYxIVsaDEOif0QsBNA6L/Asw8pBjfrfmz1vWYF1zMSJoXH5GIYnLHv+WVQifXp6806+3dZzWNwQM0C0RGefQ47t0tmu8/Yxm+J7nXKYTMmoOHkDTXuideZ4KADWDxmiCzB+kWeIIgHBF6h3ILGDCM2N1hfnWocqd9+jUJoZ3k6ENa9hGtjBpK3uWGpxuM4Y9nWGVj16Bo7lhBkBEpbw8JbXufaybX3c4CtFm+IVV3hHy9wVKB5a2gFMBU1JFayNaDZYhiAy7eTJH+6KQFxUGHtqBQNodQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI1PR04MB7088.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 17:42:03 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:42:03 +0000
-Date: Fri, 11 Dec 2026 11:41:56 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Radu Rendec <radu@rendec.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
-Message-ID: <axw15OH1F69w2pRb@SMW015318>
-References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
- <axwLkS5ZadCC4ElF@SMW015318>
- <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBZEcIyA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E41F01563;
+	Fri, 11 Dec 2026 17:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011167;
+	bh=9XMAolitSVusuyI2KezouRPGxv/DqywgcswnZ2xQIQM=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=IBZEcIyAMb5AV1EIMdrxfv0yjB8VUolh6sG7D09eNJIYFQKecqfU2M0HvPUGTi3VD
+	 hnOQ6HofWVIZlBqFnsFa77xIOOo9dhn18ER0A2RrnQx2/0/poURfmJM6O7h1DeeSVS
+	 qTM9AC/1kMAfp4T7TlmKp7to1xwNQis0xpubJg0LjvFOmm+7q7hRjoD1O4hKZXrVZS
+	 9vDwe7eClqQBHshBzsWJazpJfxtO241rVAE6U9+e49eAU4LAF8Ioj8QW10R6XdGxfH
+	 i+pj0Fx2BqmdJfRmERH81G/3UGm20vhAYTWVL8IjOnOYnX2Q76b1gqjCjnIObhq55l
+	 2Kh+T5DKgejAg==
+Date: Fri, 11 Dec 2026 11:46:05 -0600
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-X-ClientProxiedBy: CPBP307CA0007.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,162 +51,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB7088:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f34e4486-229c-42e8-a1cd-b3ce085a3e48
-request-id: 4918dcba-8f3a-4925-7933-08df57ae113e
-X-MS-Office365-Filtering-Correlation-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|19092799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|6133799003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	dEBsr3Ix2oyHdOuz6oULTxW1NCQArwdAMn6hdMylEuuqOSOTDHbMTsoKEhTmF+x1NllTLTjiode2YFemZ/q670hmIbvmGsI822Fn+As1+OvbBRH+Q4LkSZPrAP3kKbgT801+6h7z/8nrsCV1FmOgRdc6TOc8pHT7zJRBHkf6BiTMzZeCswe/3wSFny2bvrxWnaDRPs0kH6ZyJ1WbsiakXgCYk8VHHuxw+/vGZZD2jqLTgci71uMdxOHKrtYWbam3GrqfeEAeARC4jgyT//MXhhc2KrrmlTigJaEzM6MROMq8D8vkwO1ijhI3ELscxB6pE8M+wFT1+ejdkIyCVAlbIR5fScz5Ib0AFv5Dp1EfT4yS9kJ+gk3z8CFaQrzecPQ10HlUCH46WoKvSXMMIkOrE3cS31EgvWDtENhr9ctWVFtb9ygrYd6gTJJgpjOZzeMMkSkF5CZeIGEOeza/J0LL+7xKBAeGu52ACOn+zazOBuDPJlu7FhYW9SkdMX+ZQOpZ9yfnzIzZXIGkbOatImi2MU8+TJKp1Ebu43fyFEZtbMVD9lCALsK9FYDF3vHk3+VsD70N7+EbT8/tebDa+R9bJZzp0OMulvbHwegiRZZKjrR3aGTTCWncml2ZHhfihC1t
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?3TxTF/EGt24kTjfusIXMxdCbrE+eMQaxu5ZfzHsKT5LDUK/JKOjJ4eJ39A?=
- =?iso-8859-1?Q?8rg28UK0AisX0w4aUXzlp7ZzGccjUYUtvY+21Agwd+CJHKLY9YlquJc7R0?=
- =?iso-8859-1?Q?rJkeTIxu/h15Tqqx7XvAqc9YDNJ1VyDgXP3AtQg0IyuHHZgks7BDnb6Pra?=
- =?iso-8859-1?Q?ZS9/zr4AvsAizgoqwR64Jf3A6YXQz71VFClnShz0ISYdmVqJNyD42GvuU0?=
- =?iso-8859-1?Q?13Va6hSbJwREPiEO9k9uDECVwi03mj+shabOuHv8eBDQy8mJioyAb4ZUP7?=
- =?iso-8859-1?Q?bFv7nxJUAdYvJJFr/Ovc9P3eCMyU2wmeLMsBeCmIjbMhotA0GJ+5gJbrdr?=
- =?iso-8859-1?Q?dAtCIzEl5n8dORhlZne7plsBrwkm9ljkxz+6EPJqeDrutB9WtDPjbnK/2i?=
- =?iso-8859-1?Q?eg+oDb7cwwQ7mLj4bRwdarb8qj1WqqXygXqCYhb61BFoHDdVZkEj420Bqm?=
- =?iso-8859-1?Q?ql5ITeMCjkOfQI3n+GjxnNryxMQPhi84mcQE8XjuTsdP3WI0Re7tVjnnRn?=
- =?iso-8859-1?Q?DTqDHVU4YJKhC7Ru4upmqRcccvk3L1rHiDExEbwnBKy1g/j2pWaG9DGFuj?=
- =?iso-8859-1?Q?JH6Ct85PlKf9EQ6+YIl1zD64SqMgXWwce7x8T4nsl4Uhf0JL+lszlyZu48?=
- =?iso-8859-1?Q?U1l3fJ1R/Jr+dfSR5yxh8wnUAHdqbzaNRyOJoUHYDmSg4iyUXrfLB77nQ/?=
- =?iso-8859-1?Q?yHwxDsF91jeJPnNeoxw8p63QaIyIdqDT5UOBpy7iOI0mdRuScLWZy8NSYG?=
- =?iso-8859-1?Q?LPTaQcpaRrMa7r54tOItklyfAypZzNoXx/RAI/pLyQxrwuKz8nHiZTGNX4?=
- =?iso-8859-1?Q?d8KFLwUw6MPfbo3QV8P+uHeRgp6IqUeFLahckyP4j51NfjSg8xhSXRKh7l?=
- =?iso-8859-1?Q?Xi2ZJp6vjorOCK1PZOdo6sXwshssM9nLE9+K1Hugab6QImQeNTxgfmzjHw?=
- =?iso-8859-1?Q?nv34zWy14SbK2LTnEr6Vos1YhP4NCrDyN4fkWNJZ679cyVH8ylscHBrQ82?=
- =?iso-8859-1?Q?ZALkuBq45DrRrTyHVkQu5YgClM55r7ltFRLWATnfANckf45x3HWzowqqFN?=
- =?iso-8859-1?Q?qNdC3Rc0bVEV+mEwZDv5c8SPRl13UTpiDDkTrSgPskTu3HQBkH15gzDUKI?=
- =?iso-8859-1?Q?Sb+EKVHh2WbFD0M6hbF2Hg90C5tusNerqzI4YDnGL63KKAsPIC/zIsRgF2?=
- =?iso-8859-1?Q?WNE021S9DJvS4iyA27iqgws9LKRT/O/6GuTup/GSrr8q76LNznNbdsgGp0?=
- =?iso-8859-1?Q?8bub2okNuJAcBgPKCKTJYrgR+9YCAgaN3SG3S11haf0yJOBUw7QaNC8+62?=
- =?iso-8859-1?Q?r/NDOp56icRxKdzvPowy5UXg8N0i/BhRFOogZtqswYCKcGAUCQRb90HdpX?=
- =?iso-8859-1?Q?RIiqajl9dUWne1kmOuG0Co9CNEDmS6wMB8x+KivUjN+uJz8M2B5trJ3Xkr?=
- =?iso-8859-1?Q?iSo4LEyXCiqB0H2vxEpx2EhxDSoK9/wUm8qPNw9By/Au4wYw500lZEr+i7?=
- =?iso-8859-1?Q?OlTMGkk+xSWbY25EPv8HfpZEsX9TNSlSEp7sVE0z7sKHez7+V+ak4hZ5vZ?=
- =?iso-8859-1?Q?2JNZpyq+hlCRnXrPbSJOp3ot0WPTfYUzeOH1U270ZO+EmniKrn4SCd1Kzx?=
- =?iso-8859-1?Q?HXlhuu9gpgYbVChVerU+fcw3jIzs+NjeWoWsZvxXQtYmeb3G1D6N7EgdIX?=
- =?iso-8859-1?Q?xoR5W7QRNu/H8BKkCYNLtn6tIs8wwl5K9NPRhAYhEMvWaBtFNXWiu/sfL4?=
- =?iso-8859-1?Q?ieWPdknNg7Ynq4JSVxolA9eOHdLGOYUp9EE7YSRfucROTaZicAjOwbowqn?=
- =?iso-8859-1?Q?qrtnKJRgPDAzKGqsgdKd/eiOJgNHPzoFhAHWYJYrVtPylYSylU5I?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4918dcba-8f3a-4925-7933-08df57ae113e
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:42:03.7409
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jLiDUUXffhVZkQjhK6BiZrVvovfj8jkNqWmRS3V5ToGhCVCnXbXyNJTJDF1wL6/gQ3ssfxBY8dVenjH7RM+CC7pX9za4gQEUNfA7w1bAF0rOqwulCBq/rYVO2pcfvWI5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7088
-
-On Fri, Dec 11, 2026 at 11:06:17AM -0500, Radu Rendec wrote:
-> On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
-> > On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
-> > > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PERST
-> > > property") added a root port node, including the "reset-gpios" node,
-> > > which is now present in both the pcie0 node and its nested root port
-> > > node.
-> > >
-> > > With more recent changes to the GPIO core, the pcie0 initialization
-> > > fails. Because the same GPIO pin is referenced by two different nodes,
-> > > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-> > > which fails with -517. The error is propagated through the return path
-> > > of the whole initialization stack, making the pcie0 initialization fail
-> > > too. For the record, this is the (failing) call stack:
-> > >   gpiod_find_and_request
-> > >   devm_fwnode_gpiod_get_index
-> > >   devm_fwnode_gpiod_get
-> > >   pci_host_common_parse_perst
-> > >   pci_host_common_parse_port
-> > >   pci_host_common_parse_ports
-> > >   imx_pcie_host_init
-> > >   dw_pcie_host_init
-> > >   imx_pcie_probe
-> > >
-> > > Remove the legacy "reset-gpios" node immediately under the pcie0 node.
-> > > This breaks compatibility with older kernels.
-> >
-> > I think we have to go through this way.
->
-> Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
-> driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
-> time when the PCIe controller probing occurs, the device tree as it is
-> today (with the duplicated pin reference) should work.
-
-Yes, we already use it for some phy's reset pin
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Woojung Huh <woojung.huh@microchip.com>, devicetree@vger.kernel.org, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Jakub Kicinski <kuba@kernel.org>, UNGLinuxDriver@microchip.com, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+ netdev@vger.kernel.org, Tristram Ha <tristram.ha@microchip.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Tristram.Ha@microchip.com
+In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+ <20261211024928.12686-2-Tristram.Ha@microchip.com>
+Message-Id: <179700962551.16511.8722667922117648238.robh@kernel.org>
+Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip
+ KSZ IBA transport
 
 
->
-> I don't know anything about how GPIO proxy is supposed to work, and I
-> haven't had a chance to look at the code yet (will do tonight and
-> follow up here). But if that's true, making the GPIO proxy driver a
-> prerequisite for this board on newer kernels may be less horrible than
-> breaking backwards compatibility.
->
-> By the way, can someone please educate me as to why Sashiko replies
-> only to a subset of the email addresses in the original message?
+On Thu, 10 Dec 2026 18:49:18 -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> Describe a KSZ9897 managed through Microchip in-band access frames on
+> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
+> document the optional management destination address and security
+> constraints.
+> 
+> Assisted-by: Codex:gpt-5
+> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+> ---
+>  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 101 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> 
 
-It's depend on a yaml file at sashakio, difference subsystem have
-difference reply policy. Some subsystem maintainer only reply to author
-and maintainers.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Frank
+yamllint warnings/errors:
 
->
-> Thanks again,
-> Radu
->
-> [1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
->
-> > Frank
-> >
-> > >
-> > > Signed-off-by: Radu Rendec <radu@rendec.net>
-> > > ---
-> > > I'm sending this as a RFC because I'm not convinced it's the right way
-> > > to fix the issue. Clearly the "reset-gpio" was kept in its original
-> > > place to preserve compatibility with older kernels, which is now broken
-> > > by the fix. But I don't have a better idea.
-> > >
-> > > One thing that comes to mind is that perhaps the GPIO core should not
-> > > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes where
-> > > one is a descendant of the other. But that sounds more like a hack and
-> > > it can easily create confusion and/or problems when that scenario is
-> > > intentional and the GPIO pin really is used by both nodes.
-> > > ---
-> > >  arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
-> > >  1 file changed, 2 deletions(-)
-> > >
-> > > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b4989e4985e187d7a2406f5fa 100644
-> > > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > @@ -819,8 +819,6 @@ &pcie_phy {
-> > >  &pcie0 {
-> > >  	pinctrl-names = "default";
-> > >  	pinctrl-0 = <&pinctrl_pcie0>;
-> > > -	/* This property is deprecated, use reset-gpios from the Root Port node. */
-> > > -	reset-gpio = <&gpio2 7 GPIO_ACTIVE_LOW>;
-> > >  	/* This property is deprecated, use power supply from the Root Port node. */
-> > >  	vpcie-supply = <&reg_pcie0>;
-> > >  	vpcie3v3aux-supply = <&reg_pcie0>;
-> > >
-> > > ---
-> > > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-> > > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-> > >
-> > > Best regards,
-> > > --
-> > > Radu Rendec <radu@rendec.net>
-> > >
-> > >
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): "reg" is a required property
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): $nodename:0: "usb-ethernet" does not match "^ethernet(@.+|-[0-9]+)?$"
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.example.dtb: usb-ethernet (usb424,7801): Unevaluated properties are not allowed ('fixed-link' was unexpected)
+	from schema $id: http://devicetree.org/schemas/net/microchip,lan7800.yaml
+
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261211024928.12686-2-Tristram.Ha@microchip.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
