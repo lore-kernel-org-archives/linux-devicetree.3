@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796964337;
-	b=rIpGKnNYYjKwlNWsM7JMfS/VP2yNNSuAvXVakyJwg02Xs68ZRy7sVykhBCAaIDW+BqFO
-	 SH8KtJlzlccUNmf/eYzVUTi1gmSUbNlNsUyQ9ozprtzRdYTVcOu29O6173RQeAZj3wyxD
-	 Nlj4uQgXco0fCx5W8+pSPRPR+yLEsk0rzt9WoWoJmrLtPgXwnEQpC6jnhys0xdNPuQlor
-	 cOiMD6cWAdCRzanSaa5wXp0K/VXldTpeaN1tfJ95S/nkHOAavdCiYFm+PxFVflbaewC1v
-	 /HBfNR/fJ7XssedeNBCB/Ap/0Fti895QHnq17P+FUggGcZavrPvDk6XDNMFdY52dOrg==
+	t=1796964494;
+	b=4+945rLsai84L+u6pIy21EwD4ixZwo1iWT9/KiW7o/dHUeRdZYxo3q9a413bozkSdYnz
+	 cbkTwTzJg04x7L0swHReXW4zYv22TJ9pR7fSSWHyMkVNbvSfvxOQEJcMQ/KRhe8zBgcP1
+	 uSBrYYeU6VDUbYUzR0MqHhfpUiwTWvhiA0jgIK/saQSJhJXsen7Dj/4TZQgUqrQvZ/02X
+	 ViUYckccw3Q9UtEdCFgs1jIha5ECBYsK5C44RgSRel7IF0zgDqKynnRewWCxYNNFTqz6J
+	 7pWnO2ExvVMW+YUhB0TQxIS3fudOvUKhp+h/Rkd20AF1Tro+RVuClPslL+V9+Wg7rOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
-	b=o5feDDYtAghL3vd2lhtb9EDmHMCf9C7CN/1Qg6l/zRpHYfbQ2IziUgx4qEL58G4Cklph
-	 Znkv02haVBeBMbD+iDxEdrDHJoS91HGcWKfw50eviOFl6GXJTIAR7m1P5fV3FCkXOO+r5
-	 I7+EUUiZmsdaiDLoHddRYWIHefW3hX8QUFEf70uV7iAxmr+IFWfx8uWF6pZ5Tjq+mCeA/
-	 OfOZbkocrRU7k6TLQMtJv+yeL6LKRbVvBlK0Iic5M4/yK3d3woVRJIakI0AnqI6w7JHoz
-	 NGoGTiX7BE5Wu0uyXzCiDs0dkfVEtpYO9DzjDtCZKMfS5AgLZmDTxLjH5OhCP6ei3QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964494;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	b=K8ZgevKo8+Phstl9d/ld0JxjIe7Ag/lDoiboamJk/7aMWgr32k/zCtIjLb0EAplhQVBn
+	 rs9Dc5mwPJYbWlJQXQyZoQRMufmJObv9+C39nBvZ+DOj835tX8tED7niW2uJJuo54UZX0
+	 Ks28rZlTYVNSTEGWp/D95KN2oOZwWYTyqx0d4E98Zj+PilcGdP5WW5jDxW9YUvpZM+zqK
+	 jLkdsq3qvwWlUzJBx1C5q9jLxqLr65ppmuTasnJViZxMcXCHi61YvLJMx6aUBTlHrNnD5
+	 dEzlgjnjpDsPWuZKuiP88rOiYyQr7/dyyDi9Zf78QkrF/Z2CgIEt0v1Vvu1ZWbB6x6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTbXRkvG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroR8rjx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A69606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A69606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84474606A31A;
+	Fri, 11 Dec 2026 04:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTbXRkvG
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94965745d92so28398985a.2
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:45:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796964336; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W8w5Yrw8wtPbAagaXiCnibzc9ISOFq5wPlHYTVOVZqY6ozEjMJN40VW9pfDf+udjLk
-         jFuqD5cs4rjqi2nNUBFj+wIyTxyfqYkBymM3J6wv5/eR/t0aeaGxMIoaotuWjCHLdzVq
-         9FopDWo+/CG359Pd4d6jxW4Y1fZX//BWHyyaYM1RHGBf0qrDagvr0dVnfhLWCO5kXYdK
-         Lfc4b1wBJZma0fVpJ4zydvqGZWsveP4ZdfqKD3ARbHdEnTli+1v2PxHpHsJoyMYs6EcX
-         zP3JNazRiqKwwjQ14WBuSNSPyph1yKg19dFJiugo55D/PRRhanqA4heG6c8KHiGNJQTH
-         llRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
-        fh=AVtKNyXI+5W3CuAeeL3yDIxYSnafXaKfbOrMotIr9AE=;
-        b=P/wq4oBvS2DLD2x0WUR+rI4VLSxSqQvDFgRtObro1VgdijQnADjpyunTKZFBiscpts
-         7xgceMeFPuaoi6X+nLQNQm2rK8b9skoM/DJeux/i4qTWYmSAC7+v5ymiF288uwZhupB5
-         NBJ+jbybu/iXklwLEcTIenSrE+BZuYDd7wux/e1IS/S4wcCIX0U/MfQqdmWEVWLXWqub
-         8Q6RuLsEKcSy6SkHxo8QiTcuZHd0KY4Nb09ACqM46ZiKexePO4fsDZjvIMwQ1HEm8DaS
-         FnHc+LRxrzTsFccPoq2Tlj5WslTWV47yqQpwWJ4dO0fEkWiGb3dSrRDYIEy7Eqq1D8Ql
-         F5dQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796964336; x=1797569136; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
-        b=iTbXRkvGlQM0nBF+b9Gy/a+6AOcfPDKGQ4kNb3YZrHXAkbU74oPDvlQdLm7rv5BKlX
-         MdocDOC+pp1XIOIlYWBOvz2/LJ1KXun8vhmuYD+j5ppXnuy12Ei+GfKW5vix/wIHysqN
-         XlqmHmthGA98fqkE3ZSJGPJtrQhRJXLt/5PtvSAkCNIauZDcv+2KZDycRSrHUQZcixwE
-         3UJig/0+dTXLAH1+TIDvyVzSzN5+tvRyYXHuL6Jx6X8tO+JtLWgWv4xCYAOADQZwiRMH
-         ++S0FtXPGB95YCtUaSUWhC2imU8gp9dzDIepuRKK2oTqqrQDbbxtADac+SmRWVJCq4cu
-         D50Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796964336; x=1797569136;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Rmxynr+VlcEuYqJg7gs4nXERTEtYuevC5DYBg/wLYw=;
-        b=PEdpYf32DPkLXtum43YFcAFB+2mzgy6+4XoAOvdzaQs6LmxePuCdS7YJ2M3Qbg5gZW
-         mOh/Vji9eKNzcBuwwpGXcMCjLfHGb3PcMyBxeLy06R2i3wux93EKDkFhzl2MsPaddvNE
-         LqS+DGskAIIVR9bPjvP7g9bE3x5sxcMuwpRTJcCD5aaNR/cCYOe+m8ZyCu62sEKyC8vt
-         nwMnVD9z0uciEc05QDsoFU3YPEbTBjZtPyFxwkOhnWVYRfpaB4mbXnr3OdQ4GGW8wE/6
-         HEhev4zoivRn22AoLmcfP7ga5Y2JyPVvbp2sSXM6hKy9HmBKxgcGjlVA7J/HiL0wqgdD
-         7h1g==
-X-Forwarded-Encrypted: i=1; AL+hErEJqRpk0XquX3wEuUiNIh8M4kJHZgdCUZAG7WFfjdX3xB+YSwx44qToogqLawxEZIhrnKvijpiRXYg6@vger.kernel.org
-X-Gm-Message-State: APuU4Z838LFSPzofmyvdPLx44JNsivhgNBv71PvHXlqXtM1zxwfjDxzJ
-	mUUySbVk32gK+3C5KPsWJAXQWXHAuOrPe97xStSr5Jmjr+m1ygzCiVU4e/n4pDOT1GrEzNwNbSg
-	QdrftsNW5FPQKFKMyhbUMZWKucXTLHRg=
-X-Gm-Gg: AZFdTZcmL24dD+lzoYuKl5GcBTSHEarY2AjkryC3ytkJq6och7S/7RtNhIVohE0VOmx
-	TdV9vOoC9ylHESHTuNQPanyWl3CHHxFDqBDiU1Rl52LHOrJ0luEczLr72xcpXfOQcWZ4dJJRF4l
-	272oREOEhICvn48LQwtAArENk/+U/08Aj6t2du+1MCOvnbL2cXHr7Wl2+f7WVBbidd0UR4K3mmM
-	zwcuX5OS3cksPmgl/XVWW9YjDwcNOghBrV5DRDRWrtbwRgJpaKebhw98yJhg7JnbvNeJzyPUfTH
-	ad474higvo1FBEQjp9iHMkj6HsglUJ651+2dHS4ZOk078z5Iv2PybaY9efq+G9owaw+8s+ik08S
-	4WOD65lE0/BVU7S6xsS+C3fmGgrleS3gUBkMYyNEyHrtomGXryg+5PEG/oPbRw8JFRa2X8HvbUy
-	BkpgiwJrIJMTQ2ZG6k0byhLQ==
-X-Received: by 2002:a05:620a:2941:b0:949:7920:9d09 with SMTP id
- af79cd13be357-94ae6ce4e07mr205663285a.35.1796964335614; Thu, 10 Dec 2026
- 20:45:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FroR8rjx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796964494;
+	b=PywRbcUmiGcpmJNUYFt2p+QFb5TRA2J1iCarrUr8su3xRDHaNK1Yw3VvV4dSN9amyXE3
+	 xYoXvrlxjOzsfYAtFf1A0fC6FDwvG6LIsSE8dHvxTBQ6x8hjgGHX/XaqDKbLJznu8aTnY
+	 rtHFFHg5IDp0Z8Ycb+cvOP5QcyYd+8XrKR3QwiF5waK256kHFCXxUfnmhum+TcMvkvxTt
+	 LDXPZ1FgCIDsQnev19vLXbvF6BhziweE+2uwVZ+gm+6s2VWAzVbq4ECi7NSEGgzBUxWcc
+	 pF4XxJiolNXLxD6uNoI/JV+MFhVLYjVPe/PCr/6wV8paTKyYrjuf3wjCs2NKzZFMp/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796964494;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	b=IaPkLaSEaoTWGbw7Rlh2jhzcIJu3aL0S7uxeOX4eUV5ncwiknWS5GwSvOjB205SuyE8W
+	 y2xXvHMCaQlu0b0AFVr9lQIF6+FdvsRWpIcj2BUeRkiIzEdRfQdfFmbWF0EcJolQ24sYJ
+	 1HOcJPRmaGYXIziudL+T+6orzbAjoPV18uNN95RfAc5+mIC+cZmaKrp+IGr5aVpsrfP8b
+	 BwCbIhq8LbHdMJfKHX3/YQ2T2Ap7dcq2fwkndUcgrGlOCKxWE/BVIusvOna3oF8R1ymt9
+	 baH4EmTXvY0JaQ4jhh4GiFjXgw3HKRDHXoB9S0CMmD8vDw4Lf92s8EwaB147s+aE9FQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 859F81F0093B;
+	Fri, 11 Dec 2026 04:48:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796964494;
+	bh=jrIOPJjNDf3ge6ic6mIrZxbPRFKWyh/FV51/Y+AAH4s=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FroR8rjx12DKqDIRQOu29/a507j+xozv1HViCzOjYhbjaGqhjyIaSQaKG5MtU3Hse
+	 pTHy6+jkFDzjgTpcVqsWQ78NAWAXBQp68P5Xg+MxOh60Dt0Eg39sL+n7gn70nrYW16
+	 ITja1WI5BwjB25+cTtaxyph+CR/VJ+BQ1spNJnNBn+H72KNHJiQug6H2Lg0yiCBd/D
+	 bLobcmuK3/DgFunS8tENzjmrHZWLMYsr2ZarisG63nipmHKxCMB2ICZXjGGGLt/JUg
+	 RJAjysvI6U560gRnT1yC3O2UDtZaISYPuUiuNDpriU+070mO0HjB0kCAxbd+XXmjgq
+	 /lFotUiq8kaww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D6596524E0;
+	Fri, 11 Dec 2026 04:48:12 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v4 0/2] arm64: dts: allwinner: h616: Orange Pi Zero2 GPU
+ DVFS
+Date: Fri, 11 Dec 2026 04:48:11 +0000
+Message-Id: <20261211-h616-zero2-dt-v4-0-51730d5bcd90@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,72 +84,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261016160700.3831336-1-sashal@kernel.org> <20261016160700.3831336-7-sashal@kernel.org>
- <vaif4BJtRCizzGlGyucUTw@nvidia.com>
-In-Reply-To: <vaif4BJtRCizzGlGyucUTw@nvidia.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Fri, 11 Dec 2026 14:45:22 +1000
-X-Gm-Features: Aa3M54qPbfs_gokrQ6DKYEa9gXdnopLHe6erhK9t1w0x9X5JPyDzKLdNQF0m2-A
-Message-ID: <CAPM=9tyo+bQ=-2M1CnvDTwutKG3vZiqXypSLUdsVfm4Bg7FwkQ@mail.gmail.com>
-Subject: Re: [PATCH v2 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, Aaron Kling <webgeek1234@gmail.com>, 
-	Diogo Ivo <diogo.ivo@bootlin.com>, Svyatoslav Ryhel <clamor95@gmail.com>, 
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org, 
-	nouveau@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNTQ6CMBCG4auYrq2ZGaCgK+9hXNRpkRqhpkXiT
+ 7i7RTeExOWXzPPOW0QbnI1it3qLYAcXne/SyNcrwY3uzlY6k7YgIIWIIBuFSr5s8CRNLzWfcmb
+ LWkMtkrkFW7vHt3c4/na8ny6W+ykyXTQu9j48vw8HnO7+tQeUIKEoQJlSQU24P7faXTfsWzG1B
+ 5prXGpKuqpMBRnUvC2Lpc7mmpY6SxrZkFI5ZcDVXI/j+AGAIBFyOAEAAA==
+X-Change-ID: 20261110-h616-zero2-dt-acb4ccecaa0f
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Ryan Walklin <ryan@testtoast.com>, 
+ Andre Przywara <andre.przywara@arm.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796964492; l=2858;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=pp6a/PG0CxdCncwWxLEZPX+rdfEEcPgoZ/JFFnAw+RU=;
+ b=k0d7uhBJg60xBDxyKOHyrr1z1/2VufDDIoExsdJOLd8mXi3NyMgaR6HALALczA9zsTnT6tL88
+ O21IlODVQhgDmEeI4CkWVfJTSZQXKadi936o/QoKmHLCNAhA/JAiIL4
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-On Thu, 26 Nov 2026 at 17:09, Mikko Perttunen <mperttunen@nvidia.com> wrote=
-:
->
-> On Saturday, October 17, 2026 1:06=E2=80=AFAM Sasha Levin wrote:
-> > Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-> > ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-> > bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-> > (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-> > 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-> > nvkm_device_ctor() stall until an asynchronous SError. How often depend=
-s
-> > on the board; one board fails on every boot.
-> >
-> > nouveau powers the GPU up with the fuse clock gated: since commit
-> > 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fus=
-e
-> > driver only enables that clock around its own fuse reads. NVIDIA's
-> > downstream nvgpu driver enables the fuse clock along with the other GPU
-> > clocks whenever the GPU is powered. Do the same: take an optional "fuse=
-"
-> > clock and keep it enabled from before the GPU rail is turned on until
-> > after it is turned off. The clock is optional so that device trees that
-> > lack it keep working as before.
-> >
-> > Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-> > this patch, the GPU failed to come up in 27 of 109 boots; with it, in 1=
-1
-> > of 291, none of them with a garbage BOOT_0. On the board that failed on
-> > every boot, 38 of 40 boots now succeed. The remaining failures are
-> > mostly a register read that stalls until an SError; wherever the consol=
-e
-> > shows when, nouveau had already finished probing. Such stalls also occu=
-r
-> > without this patch and are a separate problem. The Jetson Nano, which
-> > shares the Tegra210 GPU node, still works (24 of 24 boots).
-> >
-> > Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-> > Assisted-by: LLM
-> > Signed-off-by: Sasha Levin <sashal@kernel.org>
+Patches 1-4 and 7 of v3 were applied to sunxi/dt-for-7.5 [1]. This
+v4 contains the two that were not:
 
-Since the later tegra enablement seems to depend on this, is there a
-plan to land it
+- orangepi-zero2: Keep VDD-SYS at or above 900 mV
+- orangepi-zero2: Enable GPU DVFS
 
-Acked-by: Dave Airlie <airlied@redhat.com> for the nouveau bit if needed.
+GPU_CLK1 note on v3 3/7: with 1/2 the GPU rail of this board stays at
+or above 900 mV, and the OPP table allows 420 MHz from 850 mV, so the
+400 MHz temporary clock is inside the table here. The divider change
+is not part of this series.
 
-Dave.
+Tested on an Orange Pi Zero2 with both patches (900 mV floor): with
+the VE at the vendor rate of 624 MHz, 36 Main10 and 72 other 4K decodes
+at 82 C and above were bit-exact. One earlier run at 900 mV had 3 of 8
+Main10 decodes bad, for a cause that was not found. Control runs with a
+lower floor: at 810 mV and the VE at 600 MHz, 6 of 13 4K H.265 decodes
+were bit-exact; at 890 mV and 624 MHz one hot (82 C) 4K Main10 decode
+was corrupt. The floor is 900 mV, the DCDCC power-on default, rather
+than 890 mV. "make CHECK_DTBS=y W=1" gives no new warnings for this
+board.
+
+[1] 7d86907c33fb, 05006ae70803, e39ccc7f7493, ce0fd2bf5732,
+    e51eaff703b1
+
+These patches were written with Claude (Anthropic); I reviewed and
+tested them.
+
+---
+Changes in v4:
+- Only the two patches not applied from v3, renumbered 1/2 and 2/2,
+  rebased on sunxi/dt-for-7.5 2a36207d0e7b.
+- 1/2: shorter message, drop the regulator-core sentence (Chen-Yu
+  Tsai) and the incorrect vendor BSP sentence; why 900 mV and not
+  890 mV, and the test numbers, are in this cover.
+- 2/2: drop the driver detail from the message (Chen-Yu Tsai).
+- Link to v3: https://patch.msgid.link/20261112-h616-zero2-dt-v3-0-1cd2664230c8@gmail.com
+
+Changes in v3:
+- Dropped "orangepi-zero2: Add i2c aliases": the extension connector
+  is not covered by the board DT, an overlay that enables a header bus
+  can add its alias (Jernej Skrabec).
+- Link to v2: https://patch.msgid.link/20261111-h616-zero2-dt-v2-0-88d8030fc975@gmail.com
+
+Changes in v2:
+- h616: Add GPU OPP table: use <target target max> voltage triplets
+  like the H6 GPU OPP table, so that boards whose GPU supply cannot
+  reach an OPP's target voltage lose that OPP instead of running it
+  undervolted (found by the Sashiko AI review). No change on the
+  Orange Pi Zero2 (AXP305 DCDCC at 900 to 990 mV keeps all ten OPPs).
+- Link to v1: https://patch.msgid.link/20261110-h616-zero2-dt-v1-0-05506d760f21@gmail.com
+
+---
+Arun Iyengar (2):
+      arm64: dts: allwinner: orangepi-zero2: Keep VDD-SYS at or above 900 mV
+      arm64: dts: allwinner: orangepi-zero2: Enable GPU DVFS
+
+ arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+---
+base-commit: 2a36207d0e7b2d347b502f606eb092298d296c33
+change-id: 20261110-h616-zero2-dt-acb4ccecaa0f
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
