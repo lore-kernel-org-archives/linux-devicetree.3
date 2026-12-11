@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963128;
-	b=vIeOrSOBgiXbUioRpyHLyg6uIA5wTZNZEbY9bRAexG/LtubdsNjU3FDVMzpu1hdFCupH
-	 wjcNlwuDCQ94+BmmZF28dKr2eL+/ho9CyhZhkNCtnXvs3EwuGhHIjJnyQ1RI2dQfL+PEp
-	 pssJcraSuPiO6rIcqqXGnFKlfOJDx8+eAyLfc/BK9qgtq7qXYINm21KgPiNAdMoJ413x+
-	 H9UQBISY4Lsi+ClxHSKk5370fPaIAyuXN1t8i2Sdj6aQUiHCoHt9cA/yk/cWa4rETp4ZW
-	 TOc/rHh8p87oE2b5fCPyHI9GGk20ND85BujqA2S+jpsXK5JA8ml48gn/uxQJAMppHhg==
+	t=1796963506;
+	b=48F2TU2fQhQfQPd81VbDx9WhAZfdH3XWrAilp3+OeiyjQsBJgQ5/YR/lzc1eWObzdS7g
+	 QNt0kTDybeud74m9//Zo++HX3mNSK3DaGgiZCGJ+YAXOPMT0daQVkcxIvxG3pBX77W+hu
+	 YevaYAz26TnsmwQe0DhdBOmNRQ18FPxJ0GkO75tXpLz4projtYVFsAvNgMBUVMM23EehP
+	 aPSqhMcP44d+EgyOCNNEh/AYd7KdeB2fzb1l9U0XEfFa3/7/euT+u79JUilm2HS/e10e3
+	 7SsAtZ9pjlu19SD7kBgSvdv+e33pPVJTCPhklz3Uml0CeBdqzNdBkeeTDc14xNI7j6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963128;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Mwefv/udmOr8p59t6YzwniWcfu31vQScsy2GxjhfPvo=;
-	b=GFL2M2Zq/XARDGYGDdcSa/S+BqUtBV0YTTUMaURHgB44Pz9IeS4xU0Tlz98O0k97wYEx
-	 EHdDELFO86X65UwlG9ISNjDU+pHnDTqdEd4K3mh4Rr5cd9OSDUaZ38W7VFgIPbru0yaMY
-	 Fq6VCaD5tg+sAwPz1hgpHqvp7am/Gl0bd0bFED+M9WKGa/Dtc4GKFiQW0yADSLBUqxe95
-	 ARt2ig3ePKPT7indvE5a5jicrOhopA3AJ0d+sAVOlSZLrYjCv7d0DhsIVn7o2VZI4UoKs
-	 o39U/eZsHuDoRbm3jyk9/dgj67xA0r4Gswher7a0nITJOgWE7naeANpd/sqOj+QbtqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963506;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=IrxstbRDb9cMVKVT2e+Lc6AxCzk9ROUUGBhQft83l2w=;
+	b=SIat4avtvHHR956carNx6lFosSzjtPADdPK/CSvtAuGf0Nw7aDeduivNnANABPBQ7NNN
+	 i+GspH1tGN0jcVExGcer+IwG17gt+Qbsvh7hTzL9GGKBq1WKMF/z6+skhzXtDn6+es0fy
+	 0tb3fE9nRXXkKvKBuNydG3fyLLJ1GNRUtPS6nEjCFsSqL7qBl3KG/QP5+28RGFsq7As44
+	 JtQFg/rkUme2P/dB6Uwfebq9jM7CzY4H/sZ45zrzAFv0oyvXK0ET/BhmcYs9K/9IBmmVo
+	 KG0sI1Cv/D9axbptduh64SZkzhTz6gXigZmAWeCH6CXKmNCGiNSqMA9cv2PMyU/Tidw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQEawAWx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=EMe1K+2n;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=JasJ62WA;
+	arc=none smtp.remote-ip=54.240.11.163
+Received: from a11-163.smtp-out.amazonses.com (a11-163.smtp-out.amazonses.com [54.240.11.163])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6285B606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD02606A31A;
+	Fri, 11 Dec 2026 04:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQEawAWx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124E81F00A04;
-	Fri, 11 Dec 2026 04:25:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796963128;
-	bh=Mwefv/udmOr8p59t6YzwniWcfu31vQScsy2GxjhfPvo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DQEawAWxisWK7bp+32WwxwnVbqi00KUFVGGGEvaR9yb3A6/x0vv0EFHKE+6CxpdD6
-	 IiP5bCBNP9Pp9Yb/XKmr8dl390aGjlGeJp/kbJ3mPhLTnKvs5h2OTU9ktLU1ti9hib
-	 06n6u9Wsf/IkSfsgJc/rBQ+ZIC33iP15qIj3I5UGwm1MihrE+4Yyq1yNhLIuVCMMyb
-	 2nakvDJzhH3cGBU1q5JGB90QFK7Ua7WTL1sR7KnJg4/hXcouVAHxtNWwH2vF1MfppW
-	 SiLiPzFitkyh1KFRjTXpzS+WIjT7cs3lASu5BCi8c0OPVUWKfn2wGEt5lj2UOpY25E
-	 7shAg5Z34aLTQ==
-Message-ID: <sashiko-outbox-262571@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhilesh Patil" <akhilesh.patil@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=EMe1K+2n;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=JasJ62WA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1796963505;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=Ticu56Kdzpv1trLuqU/pyzG4Dl0E4JJOezONofwlfxI=;
+	b=EMe1K+2n7hU98kg8Q6hOjPf35xxgAa/WWEp7RGwhe4xEzYoefQq9YXTTd8/DP5BY
+	630Kdb2gZmf/4xW0nqyQz5KDRWsQ/j1cp67pNjNdZFOEdDg81WOzW3HKUDyHWshHUwy
+	QbmSCewEZcJ1dItnVIhrKIHnw+YM2SitV7pJnhEM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796963505;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=Ticu56Kdzpv1trLuqU/pyzG4Dl0E4JJOezONofwlfxI=;
+	b=JasJ62WAU/x/TZ7Mx7YcOEr43p7kHE2UE7rze6rySdashMr1Tqg/mNmMVkC/TRFN
+	jpra0M37Vei4ZVwsGKq2l4+evZgV4ABrPihosceXgfdIgRRHEZhHuEfqCCH2W4tCO3v
+	9j5Loa7JpXv4C68DfSRsD6Vb8Fx8vYp9zBCFcHC8=
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Aethersailor <me@asailor.org>
+To: heiko@sntech.de, devicetree@vger.kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Message-ID: <010001a2635f1257-8c41961d-106e-416b-ad92-44090471db29-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 04:31:44 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,160 +68,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:25:27 +0000
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.11-54.240.11.163
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iio: chemical: acd10: race and buffer corruption in
-  acd10_serdev_transfer()
-- [Medium] iio: chemical: acd10: spurious or lost completion in
-  acd10_receive_buf()
---
+Add support for the NLnet XiGuaPi V3, a Rockchip RK3568 board with
+eMMC, a microSD slot, two RTL8211F Gigabit Ethernet PHYs and a PWM fan.
 
-commit 7700d3fd31087fd8600bf7790767fa0a39044d13
-Author: Akhilesh Patil <akhilesh.patil@linux.dev>
+The first two patches register the vendor prefix and board compatible.
+The third adapts KCrO's earlier board support for mainline. The carrier
+schematic shows that the PCIe reference-clock, Wi-Fi and WWAN supplies
+share an enable on GPIO0_D4. The DTS describes those supplies and adds
+four fan cooling maps alongside the SoC's CPU cooling map.
 
-iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+The bindings and compiled DTB passed schema validation. Using the
+existing U-Boot, the board booted Linux v7.4-rc6 from microSD into an
+initramfs in two runs with the same DTB. Each Ethernet port negotiated
+1 Gbit/s full duplex and served an HTTP status page when tested in turn.
+Linux registered the ADC keys, four fan cooling bindings and a CPU
+frequency cooling binding.
 
-This commit adds a serdev-based IIO driver for the Aosong ACD10 CO2 sensor
-over UART, supporting CO2 concentration reads as well as software revision
-and instrument number queries.
+In the second run, with the shared GPIO proxy built in, all three
+regulators reported enabled. The MT7925 PCIe device bound to mt7925e
+and registered wlan0. The USB modem bound to rndis_host. The eMMC
+negotiated 8-bit HS200 at 200 MHz and 1.8 V. A 4 KiB read succeeded
+with the block device set read-only.
 
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 0000000000000..4f13c4e715a92
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
-> @@ -0,0 +1,384 @@
+In a separate test, the board owner reported that Linux v7.4-rc6
+cold-booted from eMMC with this DTB and the microSD card removed.
 
-[ ... ]
+Codex assisted with the binding entries, the DTS adaptation, drafting
+the patch text and collecting the validation results.
 
-> +static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd=
-10_cmds cmd)
-> +				 __must_hold(&drv_state->lock)
-> +{
-> +	struct serdev_device *serdev =3D drv_state->serdev;
-> +	struct device *dev =3D &serdev->dev;
-> +	int ret;
-> +
-> +	/* Prepare transmit buffer along with checksum and send over serial */
-> +	drv_state->buf[ACD10_FRAME_START_IDX] =3D ACD10_FRAME_START;
-> +	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] =3D ACD10_FRAME_FIXED_CODE;
-> +	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] =3D cmd_info[cmd].tx_data_len;
-> +	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] =3D cmd_info[cmd].cmd_code;
-> +	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =3D
-> +		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
-> +	drv_state->buf_idx =3D 0;
-> +	drv_state->rx_expected_len =3D cmd_info[cmd].rx_frame_len;
-> +	reinit_completion(&drv_state->buf_ready);
-> +
-> +	ret =3D serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_fr=
-ame_len,
-> +				  ACD10_SERDEV_TIMEOUT);
-> +	if (ret < 0)
-> +		return ret;
-> +	if (ret !=3D cmd_info[cmd].tx_frame_len)
-> +		return -EIO;
-> +
-> +	/* Wait till we receive expected number of bytes for sent cmd */
-> +	ret =3D wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
-> +							ACD10_SERDEV_TIMEOUT);
-> +	if (ret < 0)
-> +		return ret;
-> +	if (!ret)
-> +		return -ETIMEDOUT;
+  dt-bindings: vendor-prefixes: Add NLnet
+  dt-bindings: arm: rockchip: Add NLnet XiGuaPi V3
+  arm64: dts: rockchip: Add NLnet XiGuaPi V3
 
-[Severity: High]
-Can acd10_receive_buf() race with acd10_serdev_transfer() and corrupt
-drv_state->buf?
-
-drv_state->lock only serializes process-context callers.  acd10_receive_buf=
-()
-runs asynchronously from the TTY flip-buffer workqueue without a shared lock
-and writes into the same drv_state->buf used for TX.
-
-rx_expected_len is armed before serdev_device_write() and is never cleared
-when a write fails, times out, or is interrupted by a signal during a sysfs
-read through acd10_read_raw().  Delayed response bytes from an aborted
-transfer then overwrite drv_state->buf while the next transfer is building
-or transmitting its command frame:
-
-CPU0 (acd10_read_raw)             CPU1 (kworker / acd10_receive_buf)
-acd10_serdev_transfer()
-  rx_expected_len =3D 9
-  serdev_device_write(...)
-  wait_for_completion_...()
-  <signal -> -ERESTARTSYS>
-  (rx_expected_len still 9)
-acd10_serdev_transfer()
-  drv_state->buf[0..4] =3D tx_cmd   drv_state->buf[buf_idx++] =3D data[i++]
-  serdev_device_write(buf, ...)     <-- overwrites TX frame in buf
-
-In addition, updating buf_idx and rx_expected_len without a lock or ordering
-lets acd10_receive_buf() advance buf_idx before rx_expected_len is updated.
-If buf_idx + rx_expected_len exceeds sizeof(drv_state->buf), the copy loop
-stops early without calling complete(), stalling the transfer until
--ETIMEDOUT.
-
-Using separate TX and RX buffers, synchronizing rx_expected_len, buf_idx,
-and the RX buffer with a spinlock, and clearing rx_expected_len to 0 on all
-error, signal, and timeout paths would avoid these races.
-
-[ ... ]
-
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev =3D serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *drv_state =3D iio_priv(indio_dev);
-> +	size_t consume =3D len;
-> +	int i =3D 0;
-> +
-> +	while (drv_state->rx_expected_len && consume > 0 &&
-> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
-> +		drv_state->buf[drv_state->buf_idx++] =3D data[i++];
-> +		consume -=3D 1;
-> +		drv_state->rx_expected_len -=3D 1;
-> +	}
-> +
-> +	if (drv_state->rx_expected_len =3D=3D 0) {
-> +		drv_state->buf_idx =3D 0;
-> +		complete(&drv_state->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-[Severity: Medium]
-Does a stray or trailing UART byte trigger a spurious
-complete(&drv_state->buf_ready) here?
-
-When rx_expected_len is already 0 on entry (for example from idle line noise
-or a trailing byte after a response), the loop does not run, yet the check
-after it still resets buf_idx to 0 and calls complete(&drv_state->buf_ready=
-).
-If this overlaps with acd10_serdev_transfer() arming a new transfer, the
-wait wakes immediately and validates stale or TX bytes in drv_state->buf:
-
-CPU0 (acd10_serdev_transfer)      CPU1 (kworker / acd10_receive_buf)
-                                  rx_expected_len =3D=3D 0 (skips loop)
-rx_expected_len =3D rx_frame_len
-reinit_completion(&buf_ready)
-                                  buf_idx =3D 0
-                                  complete(&buf_ready)  <-- premature wakeup
-serdev_device_write(...)
-wait_for_completion_...()
-  returns immediately with stale buf
-
-Conversely, because acd10_serdev_transfer() sets rx_expected_len before
-calling reinit_completion(&drv_state->buf_ready), delayed bytes that finish
-between those two lines have their completion cleared right away, causing
-the wait to time out with -ETIMEDOUT.
-
-Calling reinit_completion() before arming rx_expected_len under the RX lock,
-and only calling complete() when rx_expected_len transitions from non-zero
-to zero, would prevent both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796958811.gi=
-t.akhilesh.patil@linux.dev?part=3D2
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
