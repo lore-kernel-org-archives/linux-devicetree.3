@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796970131;
-	b=V1dnktYVFx+A/6p1SbHFvXyn0nioj+chV5Rfg0SraQnq65GJpFwpT15vQre/5CzLAbeD
-	 mNofIFi+SFyNgB6pzcjDNpcD5heLtniQ4UcWiCbVYePusEi937WZym7kTl8zd836I0qbh
-	 X1kjSCa2aiEyNHkDookwED8VBC88wjflHc0ZjsH07zMX3ZUtjwSJomPV71fyZSJVT9cGc
-	 HBwIlo1Y7af70/xGzymRrSZLuVCF2Tr7zoEnje+QslU3uh+rIUxS7mfC7ZOyswnzLbGCF
-	 EEuiz8qanCgWPxXkNfPNeQZIE1VPEKQVoecTuJpFK6h4OmQZu9J3OQSddLYL6jV/VaQ==
+	t=1796970130;
+	b=kSIoMpnpju0Uz6T63x1RY5PRC7lMklT0gfiflH5byrAa3qOxpTZqQJH2/7SzNF3CKo3c
+	 5GXDfBg80dTiopAdBkgPsUmP91z2jwSZrbzNEHboTqrR2QEvD9umBWkiiCBDSFZH2cgy1
+	 7E21qczFPLHRHcdtLEkHzrokc7aYiHDz8eT/4v/4YpH5iesKrEH+SQUodWn2kRZuma5dT
+	 vZJmJEPQFJ21OvwTJYBAf5RazU/K9cF6uVnxI86TCLKco3iPNrcLy7iNhRuhfVxKg7GoO
+	 cBtsJ+duv/xk2E4sqGYyumOMC/i0vuwMRG1YU18e4tGN4GDHtNAWZ3BkgyQE5cq/vOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970131;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hoQgdM5xlsJQ+jNUzl9adEdLFWTgyLJdmHnunvnjd5U=;
-	b=5N8HY/P2KT0CzfIVMW2A1njyGE1m2Rkx1YmJEg+RM2rTZn0m6JX+FkMEg+cC43Gk5nAp
-	 9QOh22KkSl4O1wlCYDdQUKvLOHqaSyVX5OLcG7NOCev3KgTZp7BukmUCCN9eqr6Idi4aN
-	 ZwjMBXwRXWfyTFM9IGXCMTSmsVA55VRr+Y/nhBzYwZbKzvDhLtuKHYFLnMS86mLC2BzHY
-	 n6PayKPyhCErtSCKqP0Gp/382gmSpoW0CzTvBB2rXCfnjexvNaOdx0DBNgmlsavN2kpnd
-	 nLmBbNfnkFjdy8EdRk08pEPQFpTueLEVqcR91pyEVdvRylS49qn/Et5sS/UiJT0LQNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970130;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hkActs7Pky+khxmP4X5D1SshGGLOuhIGpy9B/G7iwTA=;
+	b=PPguICFZ6hvDUluIKwxbmIFO+eJIK3bd9rVINGBNPTYOpxC8pzGZzRmbHfWAmbnjABsz
+	 ARlmf+8eYFlf/4gTjF2GBFWJq9DDqhXqNlsznwuJkDdZ9nTDBxu2Mf5CfHzYiEhu0l9jz
+	 xqf6UwdnzZCRN3AKN/EEUEIxxIvBYOEIPGrTYktBUXFwmijAv3FG/5UfySC2HOR3jSIh2
+	 Uhp4Jh4Z0ctoEGTxARbausKqC8rDQsiafRnQir+VFF0Xq3WNvYPn94ToGeS61d8r00wkY
+	 muanDDSn8SGLEzV3tUwd2SdPBMrGT5ZiguhwSTKEPsHJCAlkt8WzOz13WjelpsZZRhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdlEyZoO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzJrYOH2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F123C606A68C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B52606A685;
 	Fri, 11 Dec 2026 06:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdlEyZoO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzJrYOH2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796970130;
-	b=bhJff0zvPqIZD0eJ7DWgSd+P4jJnroCijPscA3xuFr3eXyXrN5qfuiKmEFnXNU40k+PZ
-	 5Vg/t8P+UsfzZvgdMRE8+zgsq2EFsxXfvkV6d1vd5//fJpBMYRP9vb84+KVDnTopoUxDC
-	 l1Z+d+8GxhuFV7Cg/p1JGM0Mgcn65jds3EuxGaQTaE/UGmKZeK4O/jmW924BgHrweDozl
-	 ea7FhL3DclsbP7jOHhwBUB8Px8lSZCcKMNvSf7MdkgKAkeRAhnHVvKN4uM6EWbBbWUdCE
-	 z0tKYjbpNATgfFd5CKAl4Ex6U5PF6bf3kCsJyl8tRokkTWd3aGYioAd+Ccu+yngqe9g==
+	b=jHi6nESWvEEVPHQSIW6ItgL73sdD5n8jZYgEBPhyBJ840ahGuNj3HAO/1MKWbEbZR5ZP
+	 pFfNltBjv2e7z+X7vWeZP85Sbyfd29GcxTnZrJhndBaO+pT/F3GjpZEwI1kmZS8i/7LKY
+	 Z524jYZ0hxIa543dbbGFhfLEAHUsaTilI4E7tgbIIRJPFxBLHEYRqiScobpTfLeTuu71n
+	 tj9ck5U+sPX9DTdDVv1o5+SrMqtJktWj0AinKrsx6DILjtjyIy7fU7mwaX/1dK6YnILeb
+	 5Jm3ha87Kbte0m5AdbOpW/dN1jacZSsRwF5LgA9QAwuKxzIFk8J2MP3ezO419bvpQyQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796970130;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hoQgdM5xlsJQ+jNUzl9adEdLFWTgyLJdmHnunvnjd5U=;
-	b=UtpcYs90fg4ncZMYEsRFohSZBMN4ucRSFSXsN9o1IUn2bTtGKi+6PuJjujf3kfZLdKuS
-	 868NJ66ltTUCE86SlKhpAURB3AwJXuOvHr0sNEQ3kYxUEl3A+L+Fj42JVrr5NxyJUFUDZ
-	 DNDvFczkaOs/LOEltImuwmSDU1s4p6ap+8n5WPrKv/RkK2NdCakWXrxQg4S+D91Ygkdab
-	 8Ja3mskjXDRY1X7YdoAJQKwg5LIK3fXQVKX6zs19JloXM7yRRqAPJ3lxH40f9YRkq/BUi
-	 wOys56Q7Vob1n++w1E9S/WVjO7GRsaiBq+7qSfL37YQc8w+siM3LccbOpgYSIYe6o8A==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hkActs7Pky+khxmP4X5D1SshGGLOuhIGpy9B/G7iwTA=;
+	b=xRcLyxmbr8DT5EIXwLAQMELAky+q9MO7vPCBPCFMazzbI+5u0yj1DyJe4v2V3G5SZPfI
+	 pxKKXimyk+VyvUwpffKzkANuCRyid2tJ5kzDSPk+tUkuMYbfSkZ6qMYbsVZdpNH7uRMhL
+	 gj3KsVbq0ICE+gnq8wc7WDNTR1LdxGukwAKfdUeaXwxoPB65CcYK5xYUxPSQR+OiwyiHS
+	 MN8Mfd2dlI726h9L14MkGHnIlPwScRzwkfYS5fpKXiP3mvVu8mkFEsh21mCnE4nRmoojy
+	 yUmdT2PYTScnDP6L8jSUJYVlJbF9WxbBF2eYJ3Vz1kuVvzuN44lbEYQPxeMVaKAqT3A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A00961F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id D20AD1F00A06;
 	Fri, 11 Dec 2026 06:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796970130;
-	bh=hoQgdM5xlsJQ+jNUzl9adEdLFWTgyLJdmHnunvnjd5U=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BdlEyZoOYtMw84bLACmkTfyi2Izj8E6i/VZcER6e/92EUqF15Pxnd1C44UMLGDr1c
-	 nU2jsTDZ+YPgnvW2WHun9Ejus09uAzds2ie19hLmLt2DvPhXRX1ZoCcG1zBUYIZ3wI
-	 a1Qa/39ElayP1M/BT6hygSwXJOsYSshkugA3X0w60nVETomV5Ls+VkupCtechBfvtq
-	 gao/v9ORKKKJQwgLdJHBo6sKKyof47G/ofS/M9UYL1rIQGxPt8h/G/sDfNhUvjDEx1
-	 /cPj4Odaua7B/X9Ggy8vzec9j8jAVhgrWWqscQfCOfhx3kEGBMzU7/BXSMMfJ9//tZ
-	 nfgTR/3KVK6zQ==
+	bh=hkActs7Pky+khxmP4X5D1SshGGLOuhIGpy9B/G7iwTA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XzJrYOH2YbXGISUAWMm/y476Gp3IwFjfnUbEG4sDtVPbJW73vKv5TH0QcqX9I+7N1
+	 sOCCQ0PF79U8PANjdnw4AgFYNJgGsDzrF8JHOnL7RjfWTXPTc+4CpzfVMcpifnPHK+
+	 pxWdwoe2No5RiPZSfGq3fSrnsfZAmmeNoYPsWq98rDQ9zCm/MbUKv0QUnrZNJ4Cgin
+	 xDFBY6uuipiPfYWYM4fkb3ZOKDDIeU7GPEhrY+0PyLhhg4buKhX30ds+8KPxAQyZb+
+	 ZMNqC9W74LM3kLn0ouRjZFFgZJn8Ax8QKrjTaKuYHkEeq5ed1OPkVaJVrEVAjODYsW
+	 U5NXq3gnCcCFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1E385255F;
-	Fri, 11 Dec 2026 06:22:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5DDD95256A;
+	Fri, 11 Dec 2026 06:22:09 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Subject: [PATCH 0/3] Add MSM8937 ADSP/LPASS remoteproc and APR support
-Date: Fri, 11 Dec 2026 07:22:04 +0100
-Message-Id: <20261211-msm8937-adsp-v1-0-769130a489df@proton.me>
+Date: Fri, 11 Dec 2026 07:22:06 +0100
+Subject: [PATCH 2/3] remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMzQ5FMBBA4VeRWWuiLS5eRSyqHYzETzqIRLy7X
- pbf4pwLGD0hQxVd4PEgpmUOkHEEdjBzj4JcMKhE5VJJKSaeilL/hHG8CqsLl5apRtNlEJLVY0f
- nu6ubz7y3I9rt/4D7fgDNSgfXcAAAAA==
-X-Change-ID: 20261211-msm8937-adsp-c38d4943eaf5
+Message-Id: <20261211-msm8937-adsp-v1-2-769130a489df@proton.me>
+References: <20261211-msm8937-adsp-v1-0-769130a489df@proton.me>
+In-Reply-To: <20261211-msm8937-adsp-v1-0-769130a489df@proton.me>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,53 +94,45 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970127; l=1629;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970127; l=1200;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=+wShQdF17bnd001bSdvHpifs3qJWHEtEdhgIl6CApws=;
- b=PJVgAAgLoryOcZaz5yYGThwqG8GSZjx8/iZIMVQnLiOd2a1bmRxpFoqMCyfuKKccmhI1RBffO
- S0lV4wfpXv+A3DXmBw6XVpJPBubQ8phdNhRd16mHmPbykoDwaSFj6T+
+ bh=IPZFgbHNiDT+RlIn8RycAtcT4eSGRy2LX4IxUvHzk0s=;
+ b=9RS6a8J3Gjm3a2Nmashwa6+EkVTUUFmXUme/XO3xUT1TzGPJ7N2ul2Yrbzpv+IrVsL3zcyDRW
+ pUSAdgk++uZBm/sdIZv2bbZi6KvXfPgB2FHbgwYUio0vV7ft7+hiQ0X
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
  auth_id=1792
 X-Original-From: Devon Openheim <devopenm@proton.me>
 Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-This series adds remoteproc and APR (audio) support for the ADSP/LPASS
-Hexagon core on MSM8937, modelled on the existing MSM8953 support:
+From: Devon Openheim <devopenm@proton.me>
 
-- dt-bindings: remoteproc: qcom,adsp: Add MSM8937 ADSP compatible
-  (qcom,msm8937-adsp-pil, with CX power domain and no QMP, as on
-  MSM8953/MSM8996)
-- remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP compatible
-  (reusing msm8996_adsp_resource: same PAS ID, SMEM crash reason,
-  CX proxy power domain and adsp.mdt firmware naming)
-- arm64: dts: qcom: msm8937: Add ADSP remoteproc and APR nodes
-  (lpass remoteproc with SMD edge and APR services q6core, q6afe,
-  q6asm and q6adm; left disabled at the SoC level for boards to
-  enable alongside adsp_mem and board-specific MI2S/sound wiring,
-  e.g. Motorola Moto G5S (msm8937-motorola-montana))
+MSM8937 ADSP uses the same PAS ID, SMEM crash reason, CX proxy
+power domain and firmware naming (adsp.mdt) as
+msm8996_adsp_resource, shared with MSM8953/MSM8996. Add
+qcom,msm8937-adsp-pil mapping to that resource data.
 
-Validated with dt_binding_check (remoteproc/qcom,adsp.yaml),
-CHECK_DTBS=y (qcom/msm8937-xiaomi-land.dtb, zero schema warnings),
-and a W=1 arm64 LLVM build of drivers/remoteproc/qcom_q6v5_pas.o.
-
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Devon Openheim (3):
-      dt-bindings: remoteproc: qcom,adsp: Add MSM8937 ADSP compatible
-      remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP compatible
-      arm64: dts: qcom: msm8937: Add ADSP remoteproc and APR nodes
+ drivers/remoteproc/qcom_q6v5_pas.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |   3 +
- arch/arm64/boot/dts/qcom/msm8937.dtsi              | 110 +++++++++++++++++++++
- drivers/remoteproc/qcom_q6v5_pas.c                 |   1 +
- 3 files changed, 114 insertions(+)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261211-msm8937-adsp-c38d4943eaf5
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index e7dfad27e..afd8126f8 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -2000,6 +2000,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
+ 	{ .compatible = "qcom,milos-mpss-pas", .data = &sm8450_mpss_resource },
+ 	{ .compatible = "qcom,milos-wpss-pas", .data = &sc7280_wpss_resource },
+ 	{ .compatible = "qcom,msm8226-adsp-pil", .data = &msm8996_adsp_resource },
++	{ .compatible = "qcom,msm8937-adsp-pil", .data = &msm8996_adsp_resource },
+ 	{ .compatible = "qcom,msm8953-adsp-pil", .data = &msm8996_adsp_resource },
+ 	{ .compatible = "qcom,msm8974-adsp-pil", .data = &msm8996_adsp_resource },
+ 	{ .compatible = "qcom,msm8996-adsp-pil", .data = &msm8996_adsp_resource },
 
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+-- 
+2.56.1
 
 
