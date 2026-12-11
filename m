@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986378;
-	b=I+Gm4FxTu2OF2G2qEsgdkfXd4D5BjaT+QXH3whM0MGZHm+gb9o2TM6o0HXugHN+gcu4I
-	 d34Z9/excu7sAsviF2g84chHHCweq5buaZQkd7ODeGCnMn5Tz4dLU3tRJ4G967vuMmNNX
-	 MrYdrRNHWM0FaQoKTY3IYrRR/CEEc4zAaK3oVBeyuKhzJhK4TunjHTcTeapkonJluknk9
-	 diQ0kk1pFFLKUsA67lcO8SSb8s4rxFvxSqYw+r6dLs99OrGa8CNQci8mhY3Af2fYQ8NXv
-	 hQCHQsERkeBZ2c9gM/dzrBupACO9goc4WetMMSDTOjEbkHGvrz7HFqK4dhy9Ik8zNZg==
+	t=1796986444;
+	b=PcPy7pApFFWJpqho3j9RJvflTo3YqMvmRij4tH7G7GDub7y/Rdej0J/5R93LYLeaEU0w
+	 j8uVbcRgDr0lOC1qtxmxVhTX6+EZa0GYn8vhVgVmGy67GkUp52Z42qpM8+6ptWaqnCdm3
+	 2+DU4yxSs8M95c4F/niaB5WhGYeQ5WLFUbx+7iHW80nmml0ngb8UAJw5qKYiaHpY3Fe5D
+	 tWZ4klgvahEowPXlOY5vXcy1Gq7H6JZIqhw2elZ98WqdpnMti392YJOh6CwnwE/dsnOor
+	 aH/GyBIYNvE8UlCDbCDhK4A16+WjKh95J6r5xaxchelh9dq5eLSf8YWnZmwOgBvXSYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=;
-	b=N8e83TMxJIELBmNZlYnwCcyzy3eLtvQcHwxcevwI08aNHe34zIzgf9dN7V1zQdHL43PA
-	 sBf9WF/YfmuEXl6a4xNmmMsz8h3/P237srCZFRFuM0H/aeDanYfQft/kJ0kbm2znycSlt
-	 7KcpKbUvmPKR2QgOmMHmrUVspMjLfYfOfimtNWXUCcf+G9Cfq3GSbTDIwL4MqwcYCIu/e
-	 4Exc7zMw7MoLuMposCe5AgQQXuZVXztzqOAf+aHWkXcG0fewx1FpyY/rrS6tVKoREfUL8
-	 YUC+qKmSwzuM+e0ka3NBfX6DMHAsiyn4Ab8Y8sX2Ig+XFp0Mdt7TL+wfbkpCKoO+4zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+	b=ZulLXUglZv/m3VThE9JLokNMMiuYMEtSLVjaoTREe+3aQd/AVjUHrd53eaEvJEGsoT97
+	 2DkxNwwDMfNXLFSW9DFZjKKg2KrRTrbhRdjd/3aesJ2fOaHUDZ3MR6xunaDtreYFPVkiM
+	 G9K5NRQk/9yCnYtqyx7cjBPSPNH6+BhMw6QGhY+c+YAbr4L0mv+RDGoYjeY2Uu6NZ+hXE
+	 lAM62kWKGHu9XJ7oh+eq23eWdDbYG1jABAZHaV9waSkeq0oiiEeHWbmk+niemViYMzkf/
+	 mVPtW5/2LxtckcAH0odlpbcMuIo4mTJ4sculVy0zVP3gdhOFcHGPQdgX/B+77jiEwtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stek29.rocks;
-	spf=pass smtp.mailfrom=stek29.rocks;
-	dkim=pass header.d=stek29.rocks header.i=@stek29.rocks header.a=rsa-sha256 header.s=fm3 header.b=Bcvk+F01;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xud+6+So;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BOdzNqnp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cSc8OxKs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407B2606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=stek29.rocks
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stek29.rocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B912606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B912606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stek29.rocks header.i=@stek29.rocks header.a=rsa-sha256 header.s=fm3 header.b=Bcvk+F01;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xud+6+So
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 6906BEC036A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:52:57 -0500 (EST)
-Received: from phl-imap-18 ([10.202.2.89])
-  by phl-compute-06.internal (MEProxy); Fri, 11 Dec 2026 05:52:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=stek29.rocks; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796986376;
-	 x=1797072776; bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=; b=
-	Bcvk+F01U/JAZjxxXIcHc3t6FhJzwhIKKsCgC403QWEeImp0brfn0Ao40BJ4EGyz
-	LS1cwRPb1USLKsJWybo3pPUCzmRREBVoH27L3vT5Swi1IXH6C7fvVSvh5gtpvO/j
-	x4i9HqsvlGC0J6pqeE6F2tN8vTfLjjjfW04A1DwdyKgD0gu+djhOdWrrc/kbmuym
-	VUWvNpR3m+BykgMTQUwsPaV2oYO6WNPANIEv3eFlaIpgODKtECseDtsZcSYctmRv
-	gXYFtCJJI+WLWr3+53ZiBHoyZl09dag1S+pL4NeSONjK828qOtOiI8YUMU697V1W
-	kFI8A4S/dd5Eolv5c2CM6A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796986376; x=
-	1797072776; bh=GSORCd7MaTXGT5nk+aykLf0Lv2RQYPdVgdKUIHxSx/o=; b=x
-	ud+6+SokSjHOqOvW4oEpbtQcLTWljkpaB2s8CdFyjOqA8S8KRhYeSUglpA/TXiim
-	seEhihGvW6VFafd7npvbFbKsROYAm6V+1q1BwhWx6fj9hytvBnAIz30Ym+H363iX
-	CRojLzpmBNfaOEErYoyRHux/xtTJk7Z7WFAu2x+ExFmY/HXw7Uk6cB8pXiRTJdGZ
-	zn9VFiShyeyHOCmYa90ckellBLkqIbbKwexYb5pLcCfKn1MAedHIJlTZNllyaJ4U
-	IZlZtAsBRMyv0sMDxbHoaPDOBZ054BuP4bUuqzLcH0RKz1/LjR4fcBc0D5Q8Op0S
-	EYPRJgr4Mnlhgl1/fJBcg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=stek29.rocks a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796986376; d=stek29.rocks;
-	mf=PGltc2VsZmlzaEBzdGVrMjkucm9ja3M+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:BSgCGp0hvG8fKnj8343+qF4s+TEc35mDbqxIrFAZSK2JpVq
-	zYq3Pd5Tn0Wj+Btboc2DN+itSOsjHIT2PQndpOQNiJyH4gWjwJa+fHrFi+TM0lhW
-	rb6HU3WnbRxJkwfObll20wyvq7Sras4YYctVgWn9ILcpphvk78NLWNAS2wFhnFvU
-	cVIc7pon4tsFPrb15QyqUV3IHk9eeO+x/Hvxdk/wvYleU65cpBBb3sKhaoJn6jQq
-	GQDMM5O3X9dL0xsax+nPYtPBnGHdMZhnPAXQhnaOOti0H2EuGZbht9x/J+x/an0c
-	gY7fvrh+xO31n2Ag42eaJsem3N+uPfxwiIsukBQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:70kVC7wlQYy7Pqo73KoEWAdCkgEeVDD59OrtFahGz+E=:kHxfEamJ4+mtZG6EPecRk/o8WmvrOpSGeZiqvouP8UY=;
-X-ME-Sender: <xms:CNYba3B-QYm83bl5TZO-txSxEtAqX8nfW-2IqgHUPq9BzEGoyLRv9A>
-    <xme:CNYba4VJStN3xs1jnKfGO0kIwJnX3HbjAgzSEbkLbAXQriQCFwQ9HuCdPfh3Qcvjz
-    CHqOIva6u2SXJwiMj8ACQOn5RIY6svjsrfV-GWGhmDEXOWgdOqWjLgu>
-X-ME-Proxy-Cause: dmFkZTEmgruhhD9FQ/AVXRj+iXxG0blNUJbqxJo0fop8F7T7oP9yQB2KciIJtj/iJpvjui
-    EC7bx1niCSPaKs9belPxJHTsiGpNpwSUL5hoZRB7+2sSJWGTfbhbwVnncG6epx08pi5hnF
-    wXfToypnw03bPNQyum+wHAg4Y1F+m7AIO8XXE1OD+g3pgNnF0Zwol4MLbWEkSv9BEZ4t/J
-    5zupn49mgJaJOp/Z0iYF5OIpxkZ5l0BB3YJ06ye19/7sZWowghSZN+o8TIjCSIeQSzJMjR
-    Xu0ubyRXymy2FAuYWGZ6JBeOF51ywKPrmwsdTj+jRZtwprPBUmTc+bDXz2Siiy4ah64UIn
-    OtiPX6BsTd4m9aMvp1vXTbqHpGUTWRzsZ2fYyuTAkCKL0xqnpLkFYUIV6CRL9HyZW/dYuv
-    6SIlhYDJq5hUrp7NwvUxVkj39PcXbBqi5QGrUtUn19Ne3w9/RbJ2GUTnemTnhef9wIrT5A
-    qkJxGvBGP9fl5MYOpJUD8zEtEyt8g2jlXVuG6I7PvN8SqUeOG5hx7GAWYtP/PlwR5nBKYn
-    5RJxJ+dTORWvCA5FGFK64+CnbVxfij8EKF1OUzSYCHvCSWJ+qlbx+fVOTf3lyeogfLwIUQ
-    B5VohDsRQCOZIfMdOLxxn2h0D8NLuCFa4mMFC9D2TUoTPi75AjwLqK96F/hw
-X-ME-Proxy: <xmx:CNYba2iktPwZZngL_S0e6AbwyKRZBPsteMHBNVZmiU7Hwjz3Awqkyw>
-    <xmx:CNYbazlXSxwW-rCzva_Qbp7a31yigfYmS8EkUyFGwOgrGRPZ7WyvbQ>
-    <xmx:CNYbayiSowby4wS_-QuwtBRLIfgkCsjPkhlrkFQ0fXl3bO0h_QJFjg>
-    <xmx:CNYba2EsSmarU0YSYq6IL-hPzFdGM4iHcsRgXtyaytZ1FQDQxV1PAA>
-    <xmx:CNYba7UIcaFm1M_8arqRRL11chkFxNIc5BkeFWAuJgfMrsNB3cE6Zl_q>
-Feedback-ID: i1161465f:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id AF11D15C008C; Fri, 11 Dec 2026 05:52:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BOdzNqnp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cSc8OxKs
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p427130732
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=LYn26pSQcAX2GZlcJnbE+r
+	fBfcltQFZjgEFfTnGGk4U=; b=BOdzNqnp0PQgxnvyZHEv50WiN2fzagc1/wLO7q
+	S3V6wUpoUJFm0YIv1Evma55b8cnb+x824y31KR4a9Rcr+o/S6ZWVR/y4WHHy3b0F
+	AjA96eU+ebRal8THfxD9qTVM04CQPehR4d9RgfqSHkz+QR27x+5oY3fe/E0lEEH+
+	QSe7jPv2lNy9I7LDtEiQpBAvSKNlWJ/cpvFrurV8jpCn1WD29vy7S6P2v/o0k5ml
+	S5pppo5FCyhD5z/P6HbdHWR23OQbNM7GkkgEmEQFGp0FxJMUPlfbqe/ACNQZgGT6
+	aW7hhbMqhu9vumhMvUVzjOEtx4YSS2mK0H0OV4nfJ1nG5U1w==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8gyab-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:54:03 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05c68629cso8019945ad.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:54:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796986443; x=1797591243; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+        b=cSc8OxKsj8PgHDkPjFqNg6lqLd7sDWgTr8sGMro1QURIOewA5gl9VAxxBIYbTumu99
+         gOAsUsxb6xO1wJA4n66KRCp1O2QKuIFRlk/R2bnGrPTwH9TG6bboIYchJoO7/sETnGCf
+         KMdztYMP9+Rsp3cZwKpfa4SWsEb3cN0pCTwajtU+ZPphvtLpBdOuT18KDyrzmJkU6Z+k
+         W3ovgS8d8+WXnSVCeKaNUlghwCeL5xW+9kWYajxV8KZI1EQbPD9uPdawfgWcm7SE/lmj
+         OTrp2heiGC0aMnI1yIwRYDpsB0bCo2UagiehMMnPN1iJp+l2hk608eotbPX67V9s7LTr
+         adHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796986443; x=1797591243;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LYn26pSQcAX2GZlcJnbE+rfBfcltQFZjgEFfTnGGk4U=;
+        b=es5psXrO0DkKhQBURkN48wsKnqsZVXmPkXG2JauhE+ZL47t4R5es5MZi5sNPn24HOn
+         4ODH4weKe42rMVGHfbjUkU01u+dOmFrmby8ZS4zfSsElQ1z50Q7xA6CSn6iOsIixVPkP
+         pSfwaWw35SsWHgF+LFZHmS6nKUH4GoiR7sB/YJpcJ2cCOiUV6tnF48us5YG9wzBYcLMQ
+         J2cYkoY0L2Oy2tAMcmfygUlzt4FnsHjR35bpx8dFkr8qTVGzxPJTxmNBkFhSUJEfFNPH
+         olV3JYXMXFvDS6IBk3RPRzfvk4QDdigggQVks6G9/AgrZPFhix7mUP8bmAAxloH0rEJh
+         CEuA==
+X-Forwarded-Encrypted: i=1; AL+hErH9bQGjIj+KyNCT5puJCItKZNJSuD7jZPDdJVjPAwx7i1KCtgGxk2HnC3TFL8ZWMoroaeFecfhefd9P@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0JRFLws/wmgBJ6AW1tYfAvWUlEMy9znYFMUAONKumtBM3CZ9F
+	URMhxWi9eJICrub729Sqfh+NUKHDTUr6eUwDAUVNz30oX7hMJK5RQug5WxKyueHZrGoi9XU/pnR
+	kNch1OaviWerL6EGpDQy2RDiMoCi33MWLeySrkU2eiHCnLVzpxytLrYGARuFjk56Z
+X-Gm-Gg: AZFdTZcBlqW6cqwMFxxGwdtXi3QhRsvVFHs7gI/OANGNntbZXVb1bBTDJLWDcdLnYJv
+	kCxF/LH5JSV/UYGWMDgBDezVq3g/w6DmAm2iZ2RCr9Hcvxv7TRmBB4JhhCWAMwmQT19Z3P8q1Ax
+	P/R+O8GJtAL/+FtLtvkBxShy2OljyVf5u16aF7GBBfh085ho8CDsMbSkItoPnlOBTztGSs64l1K
+	4XoJCbqrihxExGVWJmqvbLU9/q3KfoaVZb67wTLBN2QK6swfk4DYIWH+nFSYaFEE2diucZxktjT
+	UpG64FQBzNmcy7otcTUNtMHXtHEQ7P3YyuUICkG/u6H/pdf71p+7OFKbl/82A8mh1KG83+3KU6j
+	mi1BjOduYGpltnuC8ebnOmmWYhGtdiinxF1xi/J1rgGcoQmRA7a2ja/XWWp13yJMPWfvgQbbemw
+	M=
+X-Received: by 2002:a17:90b:2dc5:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b8ba83878bmr1746919a91.33.1796986442812;
+        Fri, 11 Dec 2026 02:54:02 -0800 (PST)
+X-Received: by 2002:a17:90b:2dc5:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b8ba83878bmr1746889a91.33.1796986442318;
+        Fri, 11 Dec 2026 02:54:02 -0800 (PST)
+Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm3079962a91.10.2026.12.11.02.53.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:54:01 -0800 (PST)
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Subject: [PATCH v5 00/10] Add Qualcomm Nord display and eDP PHY support
+Date: Fri, 11 Dec 2026 16:23:44 +0530
+Message-Id: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,103 +115,196 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AVSb4xXoyI8-
-Date: Fri, 11 Dec 2026 13:52:36 +0300
-From: "Viktor Oreshkin" <imselfish@stek29.rocks>
-To: "Joachim Eastwood" <joachim.eastwood@gmail.com>,
- "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Alexey Charkov" <alchark@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Message-Id: <b58743ea-b48e-455b-9768-9d6b2cd883e3@slotpi18m62>
-In-Reply-To: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
-References: <20261210-dw-hdmi-qp-bridge_attach-v4-0-f68ba87b630a@gmail.com>
-Subject: Re: [PATCH v4 0/2] arm64: dts: rockchip: fix hdmi on rk3588-h96-max-v58
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADnWG2sC/3XOy2oDMQwF0F8JXtfBkucRd9X/KF34IScOzbi1J
+ 6YlzL/XTiFhINkILkhH98IypUCZvW4uLFEJOcSphv5lw+xBT3viwdXMUOAgFACfYnLcpcLdzJ1
+ QBsHLUZNi9eIrkQ8/V+394z/nszmSnRvRNg4hzzH9Xt8VaHuP5QJccMLeilFaD2Z4izlvv8/60
+ 8bTaVsHaw8K3ggQgGsCK6FRG6W96juHTwh5JwCGNSFbC+mk8YLQduoJ0d0JFHJNdK3FTimHUns
+ x6gfEsix/6mVCJYgBAAA=
+X-Change-ID: 20260911-nord-drv-dt-d09b21f37ae9
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Kuogee Hsieh <quic_khsieh@quicinc.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        Nabige Aala <nabige.aala@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+X-Mailer: b4 0.16-dev-d5d98
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796986433; l=5394;
+ i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
+ bh=+QkJOgKD3F5a3sWWOd2JpQ3Gm8YfqWEdYFf1ymVMjuA=;
+ b=Gn9BC1FDZPz/JTQGJsM07A9NC7yPTlWptMBWExW/3ODcqsDeWl/XJGGM2VmEeibT2Sjr8ROxF
+ e3ShYaMwmItB67sSby8Ce6YohSrj248KVdkjl+WYzhiTQJXR20iAlQk
+X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
+ pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfXw/W9Wl2PQ6Z2
+ 1Y8HJ4cYrcvQ61SZdhSlhZNOsnE+pwKe7f1uMTSmUnwBIX5Z+LNb3iqYLegToaV6wbS0rJSBpim
+ 0owVDVEZJypdOlBIoPBE7mnKNOyZXYq0B0oZRIqy7o9u5zNLBC6ew+fBxT1J0OLpxHkekOw2Cke
+ lkuy8a6d3dfPNYo/VIRRqlK8zAV7p302xQ/uSHNV0FIqEd/V8a5x4SZzo6oml2gJZUrDUzeuPqy
+ CAONKiqrvhiSE24EMTl5SX86kouS16MDPFutFuC5fTjNhlc01DP/oo6PCAZS0CpSpiVVCblGzWK
+ V/rkLcrTk2ZD7IezVzv59ggP2dTl0AakvbD/erQsylQsgzkIsqLFLadD30UMKXYbMcSZC4AVwY8
+ /IhGfjbbwCRiDsTJAMg0GoESNvWYgybBsEXPv2D6mJUJXPkyGcoC/m0crRp67hCbXnLjqL2v5bb
+ bJnoriF/L4riRga9Eqg==
+X-Proofpoint-ORIG-GUID: _hzZsq57cpSyNF99_7IgtFuzxJO107IH
+X-Proofpoint-GUID: _hzZsq57cpSyNF99_7IgtFuzxJO107IH
+X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1bd64b cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
+ a=pGLkceISAAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8 a=COk6AnOGAAAA:8
+ a=JfrnYn6hAAAA:8 a=e5mUnYsNAAAA:8 a=by-Nl0hLMZG5j3vKSU8A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=TjNXssC_j7lpFel5tvFf:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0MyBTYWx0ZWRfX2uK46svw6Rdy
+ Q7wBgCRjwrSjc+V/T5T0S64T2MKcQUmERlaVqPjiJ1kD4afKAg81QM60QytezYt4uZla2UsKxO3
+ j/79qstI7T2PmTN2JywFbM3Tu9ILaDg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110043
 
-Tested v4 on my H96 Max V58, on top of v7.3.8 (Armbian edge), in
-place of my pull-up change.
+Nord is a Qualcomm SoC with a DP-only display subsystem
+(MDSS 12.1 / DPU 1499A) and two independent DP controllers
+backed by eDP PHY.  The PHY uses a different register layout,
+PLL/SSC coefficients and TX signal parameters compared to
+all existing SoCs supported by the qcom-edp driver.
 
-So SCL had only your pull_none override, and SDA stays at the SoC default.
-Removing the Schmitt trigger on SCL alone was enough for my board.
+This series enables the display pipeline on Nord by adding
+DT bindings for the MDSS, DP controller and eDP PHY, DPU
+catalog and driver entries for MDSS and DP, and full eDP
+PHY support.
 
-On my 4K monitor, EDID reads reliably, including across hotplug, and
-both 3840x2160@60 and 2560x1440@144 work. HDMI audio (patch 2) still
-works fine in both modes.
+Tested on Nord Ride SX board with one DPU. Both MDSS and
+DP controllers probe cleanly and panels render correctly.
 
-So, for both patches:
+---
+Changes in v5:
+- Addressed and fixed all the sashiko comments. 
+- Sort the msm_dp_desc_sa8775p table as per IO address.
+- Fix Nord DPU IRQ mapping by correcting WB_1 done bit and remapping INTF_6-10 underrun/vsync
+interrupts to their hardware-accurate indices.
+- Update Nord DCC calibration to correctly handle 1-lane mode.
+- Use the existing function definition instead of adding new one for Nord.
+  - qcom_edp_phy_com_resetsm_cntrl_nord => qcom_edp_phy_com_resetsm_cntrl_v6
+  - edp_phy_vco_div_cfg_nord => edp_phy_vco_div_cfg_v8
+- Link to v4: https://patch.msgid.link/20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com
 
-Tested-by: Viktor Oreshkin <imselfish@stek29.rocks>
+Changes in v4:
+- Add Nord DCC calibration. 
+- Program AUX_CFG2 and TX band based on link rate.
+- Drop the Nord specific header file and used QSERDES_V6_COM_* existing header.
+- Drop the R-by from patch "phy: qcom: edp: Generalize power-on path for per-SoC overrides" as 
+  the patch has been updated to add the voltage and dcc hooks.
+- Link to v3: https://patch.msgid.link/20261116-nord-drv-dt-v3-0-e3d3bf0e2c49@oss.qualcomm.com
 
-Thanks!
+Changes in v3:
+- Used the SA8775p desc table instead of adding new for Nord (Krzysztof)
+- Add the bindings for Nord DPU (Krzysztof)
+- Split the patch "Add support for DPU 12.1 on Nord" (Dmitry)
+- Squash the edp patches into 3 patches. (Dmitry)
+- Link to v2: https://patch.msgid.link/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com
 
-On 2026-12-10T21:59:11+01:00, Joachim Eastwood via B4 Relay wrote:
-> This patch series is an attempt to fix the broken HDMI out on the H96
-> MAX V58 board. On this board the on-chip DDC controller doesn't manage
-> to read the EDID with the default pinctrl settings on the scl pin. The
-> root cause of this is not known.
->
-> It was noted in the original submission of H96 MAX V58 [1] that HDMI was
-> untested but was assumed to be working. This is not the case.
->
-> Patch 1: Remove Schmitt trigger input on scl HDMI pins to make EDID read
->          work.
-> Patch 2: Enable HDMI sound on the board.
->
-> Tested on both an old Samsung TV and a more recent LG.
->
-> Viktor Oreshkin: Could you please test the first patch on your side to
->                  confirm removing smt on scl works for you as well?
->
-> Also note that there is no schematics for H96 MAX V58 so it's not
-> possible to see where they screwed up the design. No other board in
-> mainline require this type of workaround.
->
-> Based on linux-rockchip v7.5-armsoc/dts64 branch.
->
-> [1]: 
-> https://lore.kernel.org/all/20250108-rk3588-h96-max-v58-v2-0-522301b905d6@gmail.com/
->
-> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> ---
-> Changes in v4:
-> - Use label override on scl pin (Heiko and Sashiko)
-> - Turns out that pull-up is not what makes the DDC bus work. Just
->   removing Schmitt trigger input makes it possible to read the EDID.
->   There is obviously something wrong with the signal integrity on the
->   DDC bus on this board.
-> - Link to v3: 
-> https://patch.msgid.link/20261207-dw-hdmi-qp-bridge_attach-v3-0-088dda295def@gmail.com
->
-> Changes in v3:
-> - Drop DRM patches since its possible to use dw-hdmi-qp internal i2c.
->   Thanks to Viktor Oreshkin for figuring out this.
-> - Add patch to enable pull-ups on scl/sda.
-> - Link to v2: 
-> https://patch.msgid.link/20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com
->
-> Changes in v2:
-> - Select DRM_DISPLAY_CONNECTOR in Kconfig to prevent a possible eternal
->   probe defer (Sashiko).
-> - Rebased on drm misc next
-> - Link to v1: 
-> https://patch.msgid.link/20261118-dw-hdmi-qp-bridge_attach-v1-0-e370920bc7f3@gmail.com
->
-> ---
-> Joachim Eastwood (2):
->       arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
->       arm64: dts: rockchip: enable hdmi sound on rk3588-h96-max-v58
->
->  arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> ---
-> base-commit: 3130811628a9e030116ea98c9802da48f3a0ba19
-> change-id: 20261115-dw-hdmi-qp-bridge_attach-a3c943a4ac33
->
-> Best regards,
-> --  
-> Joachim Eastwood <joachim.eastwood@gmail.com>
->
->
+Changes in v2:
+- Reduced the PHY patches from 11 to 7. (Dmitry) 
+- Removed redundent comments. (Dmitry)
+- Addressed review feedback from v1. 
+- Link to v1: https://patch.msgid.link/20260911-nord-drv-dt-v1-0-e25c073cf1b6@oss.qualcomm.com
+
+Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kuogee Hsieh <quic_khsieh@quicinc.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+
+---
+Mahadevan P (6):
+      dt-bindings: phy: qcom,edp-phy: Add DP PHY compatible for Nord
+      dt-bindings: display: msm: dp-controller: Document Nord DisplayPort Controller
+      dt-bindings: display/msm: Document Nord MDSS
+      drm/msm/dpu: Add support for DPU 12.1 on Nord
+      drm/msm: mdss: Add support for MDSS on Nord
+      drm/msm/dp: Add support for DP controllers on Nord
+
+Nabige Aala (2):
+      dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+      drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+
+Ritesh Kumar (2):
+      phy: qcom: edp: Generalize power-on path for per-SoC overrides
+      phy: qcom: edp: Add Nord DP PHY support
+
+ .../bindings/display/msm/dp-controller.yaml        |   1 +
+ .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 ++++++++++++++++
+ .../bindings/display/msm/qcom,sm8650-dpu.yaml      |   1 +
+ .../devicetree/bindings/phy/qcom,edp-phy.yaml      |   2 +
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c  |  20 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h  |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h        |   2 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
+ drivers/gpu/drm/msm/dp/dp_display.c                |   2 +
+ drivers/gpu/drm/msm/msm_mdss.c                     |   1 +
+ drivers/phy/qualcomm/phy-qcom-edp.c                | 386 ++++++++++++++-
+ 14 files changed, 1352 insertions(+), 21 deletions(-)
+---
+base-commit: 693de981a44b0e7e3b6a73f0b0bcbae9c8d068e6
+change-id: 20260911-nord-drv-dt-d09b21f37ae9
+
+Best regards,
+--  
+Nabige Aala <nabige.aala@oss.qualcomm.com>
+
