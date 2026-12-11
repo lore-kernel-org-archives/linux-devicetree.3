@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011928;
-	b=mvXMYYWP8IAOVkcgehulhnq+8d8vWVnSH/QEZaLPwNrUkRgGk/j6YRGV0FRyYRo5PYy5
-	 xInJl7vkTWZ5tPi9SN1VC1Hh6WdOo9i4BZnF/FE2ZVzssS2Ml2IqqTUSi9/Oekj764ffr
-	 xE9Ua6a11h9d6CZ3np0Hyr/lPxW1onhU4OLs0pFKG+t0l7XjoxgiYoMRA9lTqsnMmFvqM
-	 D3l4HpL5vVCrv2HNNNKkKMwxbiHg9nGslM0NrhdUpytKCO862L5XK+D0u5MubP/RGgEex
-	 2uQyxSUIrp6W1kvVP8tBz3IFLEVq5sp4DnElS9J+xsrhAN4dNoO/Zngo54PIjADubSw==
+	t=1797011930;
+	b=C6rOiXH60oqLs3DuobBPAxYNNQO5asmsLbc1IyglYLxYQcNx4/DMx+1aZjX/ps7rVffr
+	 +z1+MqtkUOjEVZwmIDLs+3gcoDQj1b1J8oruLvww+07dB0vdnCQRfCKzT4lYSq/VPJ5RJ
+	 LjDuvxIlkL8zptOPnaR/F22N/2wLg2DVmFofl8M8xI4tsBrM5BK/9eMeKXKFVYruT4tnH
+	 57GYIalWEJZ43OwZyE4UnvjippZNtwy/IYzSoiMybcDJXYaVheAx4f9j0vO7EwH16LtgV
+	 kKv+M8Wy8VEQofFHk9PGZOtaRZe3+ZtLB+sJRPQbRXU4OyGxQ/sVEZWbu159VVNZtbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011930;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ts4Bn0GzBvQIJGVR+YFooJmizxBL3gIRGVKUVD86ig4=;
-	b=z4UwPp8SheO/Sy0k5GnKo/6rWEP9D5azS6y4on50yzoJf/E2Tjv8culThKmOFkXfNEYJ
-	 hLtYqZJmX9BaGUQatFgHgpjKprEBBzXyONinwPdHZX4JS6LyUBsO/YI/00XenYkfLJ7XZ
-	 zmkzUaB5DoQqTpFvXPHkSMM8H+SBBfLZKpWQtgBVlEsOaej2WtrQ2Y9Dwr9RPyr3Ce13y
-	 D+aoLzirqzKXkVXRYJlC85BukuGRXIOWHje7NdkdqQ/L0kEXtr7+gCwSWkxmh3Pn7lqF5
-	 AaSmlQCws1M89WKP8eryOGQ+WbhNrMVv86QNGWOVceOp9D+usYhMqcndneMxjcvg/gg==
+	bh=x3hmLGJB7gjbVgraxxVyjWOaP/MEzYhY5I9xTuN3fYM=;
+	b=WuYsR0E2zOjFzc8pGldzQvzw9IHePcBmkpQTm5cPbHNy9f0s+coWkgheif/gfhJqGSyg
+	 A0VfX4E6T8nJrLhm4Hc2QkGnL7s9QIhKhQ92HFh9He7DamOwdDNcTHBZoJh0/dv8i0ort
+	 P8zWC6xOzfRN1qKXvPPck1mmcqS5Fcxawuoomqlss5cJdVCn5u/EUISpNGMEg3Pz2sqXm
+	 75fUXr9J6ZpXFTTmHzSCCGHLf6wVksabCUrMDA0CMCZ/s0V4HkZu9nQQR2HmBr7hYiyoG
+	 /GR6JloALfTYnUb+MzLdNrydY8n0JXd032PnzX/eWsWSbEBnn7LQ8OsMoPYJNE6DklA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aR7/rytF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWJNe7fk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6731E606A32D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16BA606A334
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aR7/rytF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA3D1F01562;
-	Fri, 11 Dec 2026 17:58:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWJNe7fk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5D71F01562;
+	Fri, 11 Dec 2026 17:58:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011928;
-	bh=Ts4Bn0GzBvQIJGVR+YFooJmizxBL3gIRGVKUVD86ig4=;
+	s=k20260515; t=1797011929;
+	bh=x3hmLGJB7gjbVgraxxVyjWOaP/MEzYhY5I9xTuN3fYM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aR7/rytFv6jEzM449Mypf2USCcL4pQP2FEB4qgLgDFW0ZgnbNdITmCobW1x6nm3vM
-	 R9U96TUWgGbSwXbT1HEJjc0XpBVv78ZMANIrQOThKbxKAd8daFztHC+30Z+r8mojAU
-	 YU2WhHbiD0+3pBKNbzWCYz7aWtLqNyQ2tzyfiho2ySCpu63LJt/M/x9WsniXjykZES
-	 WdvJ5xlhmNhMU7XTlUpFydOR4nMpp6hhyCqEQBir2yp8T1vEMzFaRDjtGKHr9eL6cb
-	 F7lFtth6MtwrGAXACa4lhrk37C5SV4ZEOdFg366iZnr3qFkPKZdON57ERNHawCTri9
-	 v7ChECUjU3B5w==
-Message-ID: <sashiko-outbox-264197@kernel.org>
+	b=aWJNe7fkwZTiFZSny+WIoOjzokF8VAVycS6tMRehEu+yatY/rFhnJJRaXNYerC4TD
+	 iNyKwKyUkF73nkJasrhab3wek+QYE1TFHj4GzTNGBRaW9/EYUjK4Xa23iebBTEoXqq
+	 05HfCMUzZW+PWP+N+YsESELS12eKZLuZ3jj3ujCgj7SmWcuF25npwc6SQS4tXonfsK
+	 SQ1zZbSYkzA72FVXfcGuY1yGtfz9+egVVl83d9be8TgrrNk1XZko5eg1QOcueZbAhy
+	 8gLMWsrONMKZrEt8bJwmcXwS1vLyaTuqEC745sVJDoIHCJT0o3gpx48/wcrbV/zxQa
+	 gAErZBpsFtZnA==
+Message-ID: <sashiko-outbox-264198@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 8/9] arm64: Introduce zap_direct_map() and
- restore_direct_map()
+Subject: Re: [PATCH v4 9/9] optee: Unmap dynamic protected memory from
+ direct map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
 Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-mm@kvack.org, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org
-In-Reply-To: <20261210175209.224169-9-vdonnefort@google.com>
+In-Reply-To: <20261210175209.224169-10-vdonnefort@google.com>
 References: <20261210175209.224169-1-vdonnefort@google.com>
- <20261210175209.224169-9-vdonnefort@google.com>
+ <20261210175209.224169-10-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,134 +61,149 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:58:46 +0000
+Date: Fri, 11 Dec 2026 17:58:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: mm: restore_direct_map() can take non-IRQ-safe
-  swapper_pgdir_lock
-- [Low] arm64: mm: MTE tag cache maintenance in
-  zap_direct_map()/restore_direct_map()
-- [Low] arm64: verify stage-1 unmap in zap_direct_map() suffices under
-  pKVM stage-2
+- [High] optee: tee_shm_put() frees direct-map-zapped pages on
+  reclaim_protmem() error
+- [Medium] optee: init_dyn_protmem() restores direct map after failed
+  FFA reclaim
+- [Medium] optee: missing teedev->dev CMA area breaks lendable-dma-pool
+  with -EFAULT
 --
 
-commit ec3aff510daa132b08a898b6a41ac0a8474b162f
+commit 26c476b0775633989564656ac98d1579986148dc
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-arm64: Introduce zap_direct_map() and restore_direct_map()
+optee: Unmap dynamic protected memory from direct map
 
-This commit adds zap_direct_map() and restore_direct_map() on arm64 to
-unmap and remap kernel direct map ranges for memory lent to secure
-world, along with cache and TLB maintenance and hibernation protection.
+This patch unmaps dynamically allocated OP-TEE protected memory from the
+kernel direct map before lending it to secure world and restores the
+mapping upon reclaim.
 
-> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-> index 07d3dd9324599..697e77cbb2bf9 100644
-> --- a/arch/arm64/mm/pageattr.c
-> +++ b/arch/arm64/mm/pageattr.c
-
-[ ... ]
-
-> +	/* Flush any lazy vmap TLB aliases left from a previous use */
-> +	vm_unmap_aliases();
-> +
-> +	dcache_clean_inval_poc(start, end);
-
-[Severity: Low]
-On systems with FEAT_MTE enabled, do dc civac (via dcache_clean_inval_poc())
-and dc ivac (via dcache_inval_poc() in restore_direct_map()) also clean and
-invalidate cached MTE allocation tags to the Point of Coherency, or do they
-only operate on data cache lines?
-
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  Because map_mem() maps linear-map memory with
-pgprot_tagged(PAGE_KERNEL) when MTE is enabled, if dc civac and dc ivac only
-maintain data lines, zap_direct_map() would leave dirty allocation tags in
-non-secure caches that could be written back while secure world owns the
-memory, and restore_direct_map() would leave stale cached tags on reclaim.
-
-> +
-> +	if (in_ptemap)
-> +		ret =3D __set_direct_map_invalid_noflush(page, nr);
-> +	else
-> +		ret =3D set_direct_map_invalid_noflush(page, nr);
-> +
-> +	if (ret) {
-> +		atomic_dec(&direct_map_zapped);
-> +		return ret;
-> +	}
-> +
-> +	flush_tlb_kernel_range(start, end);
-
-[Severity: Low]
-As reported by Sumit Garg on v3 [1], when an arm64 host runs under
-two-stage translation with host stage-2 enabled (such as pKVM), can a CPU
-still speculatively access or cache-fill physical addresses whose EL1
-stage-1 direct-map PTEs have been invalidated and flushed with vaale1is,
-solely because valid cacheable host stage-2 mappings remain?
-
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  Under pKVM, __do_ffa_mem_xfer() handles FFA_MEM_LEND via
-ffa_host_share_ranges() -> __pkvm_host_share_ffa(), which marks pages
-PKVM_PAGE_SHARED_OWNED without unmapping them from host_mmu.pgt.  If the
-answer is yes, unmapping only EL1 stage-1 in zap_direct_map() would not
-prevent non-secure speculative accesses on pKVM hosts unless host stage-2
-also unmaps lent pages.
+> diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
+> index bf2c678108df4..b6f698e254213 100644
+> --- a/drivers/tee/optee/protmem.c
+> +++ b/drivers/tee/optee/protmem.c
 
 [ ... ]
 
-> +/**
-> + * restore_direct_map() - Restore a zapped page range in the direct map
-> + * @page:	First page of the memory region
-> + * @nr:		Number of pages
-> + *
-> + * Restores the default kernel direct mapping and invalidates caches for=
- a range
-> + * previously zapped with zap_direct_map().
-> + *
-> + * Context: Any context.
-> + */
-> +void restore_direct_map(struct page *page, unsigned int nr)
+> @@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
+>  	return container_of(pool, struct optee_protmem_dyn_pool, pool);
+>  }
+> =20
+> +static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
 > +{
-> +	unsigned long start, end;
+> +	int ret;
 > +
-> +	if (WARN_ON_ONCE(!page || !nr))
-> +		return;
+> +	ret =3D zap_direct_map(phys_to_page(rp->protmem->paddr),
+> +			     rp->protmem->size >> PAGE_SHIFT);
+> +	if (ret && ret !=3D -ENODEV)
+> +		return ret;
 > +
-> +	if (WARN_ON_ONCE(!is_ptemap_range(page, nr) && !can_set_direct_map()))
-> +		return;
+> +	rp->unmapped =3D !ret;
 > +
-> +	if (WARN_ON_ONCE(__set_direct_map_default_noflush(page, nr)))
-> +		return;
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can restore_direct_map() acquire the non-IRQ-safe swapper_pgdir_lock,
-violating its documented "Any context." guarantee?
+Can zap_direct_map_dyn_protmem() fail with -EFAULT when a platform uses
+lendable-dma-pool?
 
-On systems with 3-level paging (!pgtable_l4_enabled()) or 2-level paging
-(__PAGETABLE_PMD_FOLDED) and block mappings outside MEMBLOCK_PTEMAP,
-split_kernel_leaf_mapping() leaves full aligned PUD or PMD leaves unsplit.
-Restoring such a range calls __set_direct_map_default_noflush() ->
-pageattr_pud_entry() -> set_pud() (or pageattr_pmd_entry() -> set_pmd()),
-which routes entries in swapper_pg_dir through set_swapper_pgd() and takes
-plain spin_lock(&swapper_pgdir_lock):
+tee_shm_alloc_dma_mem() allocates pages on &teedev->dev, which
+optee_ffa_probe() and optee_probe() create with a NULL parent and never
+bind to a reserved-memory CMA pool, leaving dev->cma_area NULL.
 
-vmalloc() / zap_direct_map()
-  set_swapper_pgd()
-    spin_lock(&swapper_pgdir_lock)
-    <hardirq>
-      restore_direct_map()
-        ...
-          set_swapper_pgd()
-            spin_lock(&swapper_pgdir_lock)  <-- spins forever
+Because dev->cma_area is NULL, per-device lendable-dma-pool nodes cannot
+back these allocations, and single-page pools (size <=3D PAGE_SIZE) bypass
+dma_contiguous_default_area in dma_alloc_contiguous() and fall back to
+normal buddy RAM.
 
-In addition to self-deadlocking on interrupt re-entry, spin_lock() sleeps in
-atomic context on PREEMPT_RT.  Should restore_direct_map() document a
-stricter context requirement?
+When can_set_direct_map() is false and any MEMBLOCK_PTEMAP region exists
+globally, zap_direct_map() returns -EFAULT instead of -ENODEV for pages
+outside ptemap_ranges, failing pool initialization.
 
-[1] https://lore.kernel.org/r/179578166371.172025.10770561998032628043.b4-r=
-eview@b4
+This also breaks EL2-hypervisor platforms that previously relied on
+-ENODEV if any unrelated device defines a lendable-dma-pool, and
+surfaces -EFAULT instead of -ENOMEM on default CMA exhaustion.
+
+[ ... ]
+
+>  	rc =3D rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
+>  					  rp->mem_attrs,
+>  					  rp->mem_attr_count, rp->use_case);
+>  	if (rc)
+> -		goto err_put_shm;
+> +		goto err_restore_direct_map;
+
+[Severity: Medium]
+Is it safe to jump to err_restore_direct_map on every lend_protmem()
+failure?
+
+In optee_ffa_lend_protmem(), if do_call_lend_protmem() or
+optee_shm_add_ffa_handle() fails after mem_ops->memory_lend() has
+transferred ownership to secure world, the unwind path calls
+mem_ops->memory_reclaim() and ignores its return value.
+
+If that reclaim fails, init_dyn_protmem() cannot tell that the pages are
+still lent and calls restore_direct_map(), which re-establishes cacheable
+direct-map PTEs and runs dcache_inval_poc() on secure-world memory before
+tee_shm_put() frees the pages, risking an external abort or SError.
+
+[ ... ]
+
+> @@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_=
+pool *rp)
+>  	gen_pool_destroy(rp->gen_pool);
+>  	rp->gen_pool =3D NULL;
+>  err_reclaim:
+> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
+> +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
+> +		rp->unmapped =3D false;
+> +		goto err_put_shm;
+> +	}
+> +err_restore_direct_map:
+> +	restore_direct_map_dyn_protmem(rp);
+>  err_put_shm:
+>  	tee_shm_put(rp->protmem);
+>  err_null_protmem:
+
+[ ... ]
+
+> @@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem=
+_dyn_pool *rp)
+>  	gen_pool_destroy(rp->gen_pool);
+>  	rp->gen_pool =3D NULL;
+> =20
+> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
+> +	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
+> +		restore_direct_map_dyn_protmem(rp);
+> +	else
+> +		rp->unmapped =3D false;
+>  	rp->protmem->flags &=3D ~TEE_SHM_DYNAMIC;
+> =20
+>  	WARN(refcount_read(&rp->protmem->refcount) !=3D 1, "Unexpected refcount=
+");
+
+[Severity: High]
+Does calling tee_shm_put(rp->protmem) after a failed reclaim_protmem()
+free pages whose direct-map PTEs are still invalid?
+
+Both init_dyn_protmem() (at err_reclaim) and release_dyn_protmem() skip
+restore_direct_map_dyn_protmem() when reclaim_protmem() fails, leaving
+the pages unmapped in the direct map and still lent to secure world, yet
+still pass rp->protmem to tee_shm_put() -> dma_free_pages().
+
+With init_on_free, page poisoning, or hardware-tag KASAN enabled,
+__free_pages_prepare() immediately dereferences the invalid direct-map
+PTEs and panics; without them, the next allocation reusing those pages
+(such as memset() in dma_direct_alloc_pages()) faults on the invalid PTEs.
+
+Like dma_direct_free_pages() when dma_set_encrypted() fails, pages whose
+direct mapping cannot be restored after a failed reclaim need to be
+leaked rather than returned to the allocator.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175209.2241=
-69-1-vdonnefort@google.com?part=3D8
+69-1-vdonnefort@google.com?part=3D9
