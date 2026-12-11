@@ -1,74 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955791;
-	b=cSZeUrWjKCUbbcndQcqkjZsuN1rP5Q7E7cei9eXI/eGx1IyRZ8WZboYPdxCS41rxLt8Y
-	 wel0wuddrmONG4x/Rq7HoyEGZx0tQ4vSGE9EKxO77fGOt6yWmlgLWNO13JhzQqQVF5FE2
-	 5eHORyUlCY5Tdx1ks4up5oxRzH2limZQF8jBuoTzjhsm+4uV16rQg6COS2Dnjhyak0bpz
-	 eQzW7H13iCwPp61ovHB4TvdAimWtquX2mQGuhr6nkf66mHmRPcuYrnF3pYhdCNXGOExKj
-	 MUjKLjcSxjiTULKANgx6RfecX6qFj0jUQ+t7m3bsp8JyLHEx7IjEUKMlDuTEHX57eDw==
+	t=1796955835;
+	b=nGhx9VmkRVg64UNiU/lP28Gs2rbKhaNZad3Qfm9/RdJBKVWMI7zaEkCj4GVg/xVwm8yu
+	 Jug7YNq8ICwopFFr5NcJWf2XS3V2bdpNgcnUfvi5nRbX6foxN/aoYjX6upOvsIsNsTZl/
+	 GJ12uT5Bi1LmNKewnSrST2Oo4NMiDsOBw50xiwJ0ANwxuUc1xDe67FwtTqB286PlvJLWP
+	 8zWVxeqOhWUcjT12g/gKzeRjWoTO0etbhcFxYNUY5g4Omkt7I/VXJ2myqh9zWe3aC5oRI
+	 m5L6YOSHE3VYFRHifUMoclRRUEI+3iPrIHLtKLLJ11/lKxeHHYMonDDMCTNopKz+hkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-	b=I+z88d8YanI0awfoCnRh6i6n1Q/7xNuVOazNrmEez/mAZP+wHXOGRtjaHZ7kyyCZpsj3
-	 2OAjTwslbj23NXd9YPHuLulz1Ak43amWIJU/CD7EdyzqAp3ccAg6fl3a8fOnZZPUDG9fT
-	 z06C1YltXDQczXEEvxa5dOFAGypognZ1xUMi4w5pWymOr1CjBw8h4PDBD1AkkUmRSowIr
-	 ecAv/gdrJV4lwWCu0HG48ire/x/c9IrWzgqBJhckE7SKdL9Hs6YoxCemTsn9BdDKvKZ2r
-	 g7XTU3vowcC6EU/PwFdviePdNckPqTeSdQAQZMwLwXO4tonq4XYmIH/KEtcrfUZKqTw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
+	b=l/EeCzCBjwrJxBYdudiF2vPJmwrcQki9GXLQfWPG7ees7LD1L2K2yOPNL2ZW3tcsWrk/
+	 x/m4iFQrEk6gz78aWDUxk0Qcxftsu2daJzdXmaKnonYMe43GqcJraOYBamZouuHbsaHLd
+	 2GfuRrHgv0vN/pU0nOQ6W9PWOEiIwt6CPhM5ObwI5k1/FzwbyqukzMX+SUcF+/tZjG0xE
+	 e2Az985HTvbEVuA0PaQUX1MrWNf4AyNttvfLmAacw/is3b8LsRVGgGcuNBwZBKXm0xQme
+	 JU7R8Oq6eLxKe4TkJ01m3qIxJoTU9VlxSAidcll9Sl+7t8eq/wBH5IoH2rL8a23gwzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tgBnawz/";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF71606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF71606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E625F606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E625F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cu7X0+xl
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a37bdbae0so40662485a.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:23:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tgBnawz/
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso392024c88.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:23:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796955790; x=1797560590; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-        b=cu7X0+xlKJ4ILbGR9RdnSNal3f1TvGJ73/xzS8rVjYyGm3y3VHF1VZIrC7b8Z5iZqp
-         dOrn0uwL/9hR6l8eBXVUNgnNEjdDK2xHcKGhigEIpYdMhDS848dXe0+HsxAdMoN/Gxzj
-         qckcZQv3C7iGiFF/HII0UNFiD4c3eTwHISl8Q+noFmOD+iQhsuKIU1dapSiT360uCFN0
-         W0+qkcURmklfyP4tPu+P5sLkNUIwC/vjo8XLD+4x45MHFAfm17GRv7Cpm2PA/L7mTQU1
-         P0Sk49zxYy77vwUpKVoy0qFPw0nTJPwT8aZ/jAj88vZhS5aQAouJfy6LRd/sm2W0rXOH
-         Cx6A==
+        d=gmail.com; s=20260707; t=1796955834; x=1797560634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
+        b=tgBnawz/rLIIbOA5cozEQkmGM50dwUQ00MiF3iCMLtpXlntsAZykYA1lc8nFWVa9se
+         VpHMBadBGZkniLOTv2SjKb7h8QiGiu0OXfWAK2aXic72/JnzRuqfN24SHMHB7Ad6W1yE
+         IPAvXQjBJGWce7tWqytMmInJXgOYttz9CNrNdN1aZc/fmaYvuUtyzhZ/DaTj5KbkSLT4
+         mRRgSJjO8xz5LlxFiDkVJ/9s5SldXV945Y+boulk2N7ytrALfCBYMRBUJfN611aw/3Gb
+         zSGej3aNJZwiw+Km+R1cHMvpWr4gu348XY1xpK0QwnOjItDw8fvLNHkfWxPc4GUZnQxk
+         EF+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955790; x=1797560590;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796955834; x=1797560634;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EGITtWXn19dJvxOdc434WvbZxLXO5LL71umItyW/AqE=;
-        b=mzaUhtnEPXrfbLZzwB0HobnCwW95O1hJjdYsP+bZbK45o9P0HICQ0MTtng6r7KsECx
-         5KdN49QCveGbqX5avaySYWESV35rtFXvugZ8bezrOdf6Hf5VWUcQ/gD/ITSdYLE5WKpt
-         UfvSZVveuY9MYbyiF9w0w5/Yu6X4bdnO+WOj2Pg1Zm5ee8P7AYGOrhTJmKSuCzXxk+lx
-         p/hVKQ6HLzOIzL3Ebwg4wSieyGz44Vx7WSEBDAtFwBnIiRICCLbF8r27JkzZGU/PvBZ8
-         FaW7UeobeIcMbgyCs9WVL7AW0orebWAnovPWwQ3hsiNshoIoPtEc1u51c+tiguLBYizC
-         1e9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHNEG8W41Y2qiW5e7nLKZC2FhygHM/c4zvuEIqzwFtXI7jc8yHE5whQ6zP8F76DmC8qbsE2RRIuqfBn@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Uwe3Ee9GLaO0PLE1AcUX5PgPi3B/wrYDW1LnDppbfakDcX00j
-	LboL2R52QsIXxCDWsoR9X2M6Yr1vRKS0SP/Gg/T1KoGjg79joFkX05216xuJFmk2OJ4/f2dQ8uO
-	wvDhmafs/Cg==
-X-Received: from qknrk3.prod.google.com ([2002:a05:620a:9003:b0:947:82e7:f23b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3949:b0:93f:5ac:14a0
- with SMTP id af79cd13be357-94ae6df54e4mr166529085a.67.1796955789996; Thu, 10
- Dec 2026 18:23:09 -0800 (PST)
-Date: Thu, 10 Dec 2026 21:23:09 -0500
-In-Reply-To: <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
+        bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
+        b=KJLyfJMn8zbGbO9kxq5L9TVM4a+aASy4+ZVJ1DNDN7+012KDf8+n0DHPzwZuJb4LL8
+         RFvYKtIsR1qAkE1z9Jf5MFqHq+gsQikYjD9IsM09Sn+QJqHRtzIxdR1URsfye5i3s3km
+         72sq1QN0XOvSv2UF7V6HlJevVW0vYjk3yRPoB1jSJLQjkx/XtqQkVNRyCmReQL23wbtx
+         px/e8QefUpqfytbiksjvWWcz7Z8Or8uaQANx1o52zbU+ir5lcq7SFbqUjHQg/PPh4Gvn
+         zRHp6GzbMHqXm7NEkX1LvmiRRQua40t3BDEJKgaZJbgpfcrCjxVR6CP61qHKj6zVmED2
+         LI1A==
+X-Forwarded-Encrypted: i=1; AL+hErGZnAa37HYE7NG55uEOghjDOE5S9Me6weUWprwBLthiWUDSA4aUPT/1zdmUZord1Ps1/wDMRqeUUrAz@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MX8TAq3g60XD3odwpIHoUq5yZ4UnbIzJMUydkpro2Y+w7lAMS
+	xfGPsw0q0fb1FWKYLM4LJell719fOY29JFVCWJaqNnVpXiD//6P81X0j
+X-Gm-Gg: AZFdTZds1zj+6gC3zIAxR9XDKU9BIpAAk6ao0Qrt0ocuFA3qbQLJx4AAHYqpBPbHSn1
+	zMA9Pdj9LQYroND+WpU2FXAvXtmI1cgkrg43b/38OeBBNoS8i1fkIDWYsCI1J+NVYBTIJiYbRpr
+	x2lZ2y8Hq4WtmK/i39c0fdp6QV7X1zPuvjGcxW/uymLPOiNUSIjICwiyUukSR1JjmEO9iIQrA5C
+	pRzZLt+gprj6WKPIrg/AkJSG/wH8rZGw/34bX2SvAcibdNaZmtMDf+iA5/nGdzejUEzttN/NMmm
+	/8RU5nxnPiNchJRaTWGtS0edVWY1MwC7aJFWB1Z9R0YWmidSSa2V2ZfWClcyJqhEA/s8WwLZL26
+	Bf36/sPDAzrO4y7mH1kLzUnHlHKJTQaYFH/17NjhBaH5feg4Q+9ZANBep1au85gKVcH/4V/CMFr
+	VF9c8OunpUC3mlVFjZhiGGZxClMIv9sSnQRiMeUpItxiL2DGqsOTETEgG465644ooCv+hCXe6Pz
+	gtK4qJn5gx4xHqF8+IT+FgX7vd57Zs/BXID6VGzg8Onq1CK1Fyf2ZPvw0YXK7wqM32j722Cj61p
+	atbEIIzyYJ0iviV/k6ikJsWza9+uZArOCBJw10xvQ2TcLW5d
+X-Received: by 2002:a05:701b:4189:20b0:1b2:48db:23dd with SMTP id a92af1059eb24-1b614db0101mr1405580c88.16.1796955833955;
+        Thu, 10 Dec 2026 18:23:53 -0800 (PST)
+Received: from debian.prasanth ([103.183.205.154])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.23.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:23:53 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: andrew@codeconstruct.com.au,
+	neal_liu@aspeedtech.com,
+	srini@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: joel@jms.id.au,
+	ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com
+Subject: [PATCH v5 0/2] nvmem: aspeed: Add read-only AST2600 OTP support
+Date: Fri, 11 Dec 2026 07:52:25 +0530
+Message-ID: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,67 +108,68 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
- <179631999583.3146.12032673410320909910@kernel.org> <CH0PR02MB78676D7838C3E2A07F368780834B2@CH0PR02MB7867.namprd02.prod.outlook.com>
-Message-ID: <willemb.1aa76eaa374e4@google.com>
-Subject: RE: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: Willem de Bruijn <willemb@google.com>
-To: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
-	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-Cc: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>, 
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>, 
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
-	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>, 
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, 
-	"rdunlap@infradead.org" <rdunlap@infradead.org>, 
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch" <andrew@lunn.ch>, 
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>, 
-	"edumazet@kernel.org" <edumazet@kernel.org>, 
-	"piergiorgio.beruto@gmail.com" <piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, 
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>, 
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Selvamani Rajagopal wrote:
-> > -----Original Message-----
-> > From: netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org>
-> > Sent: Thursday, December 3, 2026 9:47 AM
-> > Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add driver
-> > support for S2500
-> > 
-> > > +
-> > > + ret = s2500_set_mac_filter(ndev, addr->sa_data);
-> > > + if (ret)
-> > > + return ret;
-> > 
-> > [Severity: Medium]
-> > What happens to unicast receive if one of the writes in
-> > s2500_write_filter() fails here?
-> 
-> 
-> The error is returned to the caller. Recovery requires further SPI transactions, 
-> which may also fail, so we would prefer to keep the current implementation..
+Hi,
 
-Not sure if too paranoid, but seemingly easy mitigation:
+This adds a root-only, read-only NVMEM provider for the AST2600 OTP data
+region, for BMC bring-up diagnostics. It does not program fuses. The
+binding patch also describes the SBC's NVMEM-provider role.
 
-This holds only if the SPI bus has permanently failed, not for the
-transient -EPROTO echo-mismatch case that oa_tc6_check_ctrl_write_reply()
-is designed to detect. Because IFF_LIVE_ADDR_CHANGE is set and
-s2500_set_mac_filter() disables slot 0 before issuing four separate writes
-in s2500_write_filter(), a transient error on writes 2-5 leaves slot 0
-disabled with ADRF still enabled while ndev->dev_addr stays at the old MAC.
-Neither s2500_set_rx_mode() nor s2500_open() reprograms slot 0, so unicast
-RX stays dead even across ifdown/ifup.
+Changes since v4, addressing Andrew's review:
+- Use readl_poll_timeout(), delaying 1 us only after issuing a command.
+- Reject odd pair addresses and validate spans next to the read loop.
+- Take the mutex during init; add __guarded_by()/__must_hold() and opt
+  in to context analysis.
+- Inline the single-use init helper and check the failure latch before
+  every controller operation.
+- Use devm_kzalloc_obj(); drop the runtime SEC00 relock readback.
+- Replace the per-read SEC54 check with a probe-time NVMEM keepout over
+  the larger of the CONF0 and SEC54 prefixes. The binding is unchanged.
 
-Attempting a best-effort restore of ndev->dev_addr on failure (as sibling
-driver lan865x_set_hw_macaddr() already does) and/or programming slot 0 in
-s2500_open() is a few lines and cleanly handles transient SPI errors. Note
-also that S2500_REG_MAC_ADDRFILTL(0) and S2500_REG_MAC_ADDRFILTH(0) are
-adjacent registers (16 and 17) and slot 0's mask never changes after
-s2500_init(), so the live update doesn't even need four writes.
+The driver never writes SEC54 and assumes it does not change while the
+provider is registered. The core returns zeros for the keepout without
+reading the controller. I have not measured how the controller responds
+to a read inside the protected range.
+
+Two questions:
+1. Neal: CONF0[21:16] is in 128-byte units per ASPEED's U-Boot otp.c,
+   but I found no source for the unit of SEC54[5:0]. The driver assumes
+   the same unit, a prefix starting at offset 0, and no change after
+   probe. Is that correct?
+2. Neal, Andrew: U-Boot's "otp pb" allows words 0-15 when a secure region
+   is set, but this keepout starts at offset 0, so those 64 bytes read
+   as zeros. I chose that conservatively. Can the header be read safely,
+   and should the keepout start after it?
+
+Testing:
+- Both patches apply to the base and reverse cleanly.
+- Host tests with simulated MMIO and UBSan passed: 8192 CONF0/SEC54
+  cases, keepout filler, boundary splits, invalid spans and timeout
+  latching.
+- checkpatch: binding clean; driver has the new-file reminder and two
+  parser warnings on __guarded_by(), which this checkpatch does not know.
+- ARM W=1 zImage build passed. Clang 23.1.8 with context analysis built
+  only nvmem-aspeed-otp.o with no warnings; the full kernel was not
+  built with Clang.
+- On B650D4U (AST2600 A3) v5 passed repeated, cross-pair and final-pair
+  reads, 40 concurrent reads, and a 12-byte comparison with a saved
+  vendor-derived reference.
+- Not tested: nonzero SEC54 at probe, protected-read response, and a
+  real controller timeout.
+
+Previous revision and review:
+https://lore.kernel.org/all/20261127025817.20090-1-prasanth.padarthi10@gmail.com/
+
+ASPEED hardware clarification:
+https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+
+AI assistance was used for driver revisions & validation tooling. Patch
+text & Hardware tests were run by the submitter.
+
+Prasanth Kumar Padarthi (2):
+  dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM provider
+  nvmem: aspeed: Add read-only AST2600 OTP support
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
