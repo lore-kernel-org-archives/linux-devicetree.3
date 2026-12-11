@@ -1,96 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796979547;
-	b=yhDVPwWWNgDLh3OSu5+UAOX9L3hzTCD1MZMA2GYkVn0dDZ9GuX2MY3OazQDb9mQ+cgZu
-	 Y+JdNpYK5Ae4ygk3Z1ptsA9J1i+766A419fkeUwtU9bN6eb6jFTi6df0plumlRjILP+tw
-	 Zx4tPNfGIij4IZbAmXbrz0QM68Jrdb5M8cWTwQy3lvLqKec0U0CVeCroEVAM6GgCQvQgL
-	 5DXJkiZinwFQYbA8EKxOyTtHZnLdI6Pq1ejXW64/3Q0tejlx7znQs0Fkc0hTadbxlRqPm
-	 3svMk9NSVp/M6nvd2KX888Jsu6DNxTpd+R5wpu+xZGtBj4zNQuNYPKL4Pr/geYc5DUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979547;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796979666;
+	b=BngztzQKZ4vvMsuXtpLivbUgaxnWZLtnxB6FGMqvVbTy9VVWobxep6J16R1oPIaROUEC
+	 SMyGCOYSnedXKDeD54gsCDmK+yk5hz1GUkhsd4jz1iaI9O/ixMe1LDUnJduw+NW33srxD
+	 Odzc+veM8z+QKS4CDsRS8oDh6R8Bu1FrMtNBlslmPD8grJCkxlQ1nnO3Ac+wcSXNOIS2Q
+	 DpqFaBW7nR9CT/B5q1R8uxFtQnpQVNmr16rdJqoDriAOUuiKHvbHh76axCTzxG+wJYTnW
+	 lTuYDvndBI6isFaAzazpP6EHA633EAwPo9lsUuum9AZBCV01ptYsbbp8ifX3Sg0zFYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-	b=izc0+Na3FB2fiJHrLs2WIUnxLYnxpHRhiA7FWtxt2m1vSRMj9bJDBzy3AJ86d/hDxPls
-	 eXB3twtpO4U55W0xSfujc6xS/Z+exjI0rIQEpc7YiaZaOYnrUGTQNTibq9QYZbNwYo/Sc
-	 Jaa11/CSG/xVF6sZNGF3yt14I7BYX8ElMHMKFHlb1X3iFUdOXDFxthDQdm/0JieenudoE
-	 /L1gP3DOqJMIgoEhJkSzu2AbTKD2KLslbCbJPQLI65fnzVwClz5V2pHtfp81OzJSaf1uN
-	 vZKXWdfdfuySzrJDy1v4A+7lquflE0zxpnjayauWoTJnJqcjGwh6QBsjaN2H9t7ctrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thingy.jp;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=mUSZrUtT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+	b=DhY2zMMA01JZ0PRAgcKCB6hzL1ZYwxmaWHdJmWt69B3El0arwNS2T9OKx+xjvxheefm9
+	 VxLQOuu1kyCYgti5b9SvhD/owOBQAzlSOQby2JcTP8dj5DE1k/VuvqW6WPOJ1838k9GcQ
+	 jL1eQfKz6dAsgVKt4RP/89puJiADtGaTBdJiONKt66ARe2ShUwrF3vqQejyCqNg4y3Tz4
+	 K4yD8t76g5HYP4jj7nGACdq6GsFjay1/7xpE8EhJvEZydSN3PmoecrbXX2NpJ6v0i0O8R
+	 jmNBdDWr75V8TXe7zmSgh/e4P0DFtl2Ol5jJs+cmhfAWZs3awXduK4SM5ns7yjDl+og==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2dq1DRn;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300F8606A680
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300F8606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DEB606A680
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DEB606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=mUSZrUtT
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so606864c88.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 00:59:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796979544; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UVWEs567G4B/GzT7+K8zekcTby+LZEWixsbL4oBtKWiXvmHFUzrXpfvvOuv3NBLsr7
-         icbDpNxuMmEcBa+seVAigHJwIMaGEIUPmon3tPe18ijQLNGOxA/5RgMh6xez5ZNYd0TE
-         IhHSR0POldJME44adDyNftuxOLFWjRBjAMKY120ei6dUJ07J+cfoRu2O3JFXbz1Kzrj+
-         kSWPmDYTKg51++lGhzCwaQ3zsmh2UGJtNvcIHEKze4y4iVSZ4SuubKVMJADjOVj00FWv
-         8HTVs0VlV6fjfzkOXksWYXVoKq5Xpuf8Ujq5/ceK6TGzTQH40b2e2+pfmorZVXPh7Q0L
-         E6TQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        fh=Cb8X5zrA5Jyy/iy00eTXkOJrnCLudhQ0Klf8pJFZlao=;
-        b=K1S0AtzT+uz1gIorYyTcxzYT48RcB2b3TvRrkD3mxV4Kh6tWL5Ml16Ngljb4lJm4Qc
-         d/A9ow4obJpwrr2AjYN9bFHgM1SVCHJpxUtHivmaUh7EufoS5RT5XVBGcgESTfMZgvHo
-         V5WnbZSWIVy+MjAQV+JSxqbPbluO/tEkMxjxJBOg1YlM5V2IywERMOes5z6bb60StWDm
-         VJkQjUUFdXtXs2Wow380sAHd4rfAWEksOPgfdV6NqPSRlmnBRWJEvwG+U7KWoqCTAPvk
-         D6kQkAu76aFxs40WnR3lu6QsAjq2kiuMG2WW2lqYhHhWbPv00ZziAwaA0oorlVCvOzUN
-         8S/g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2dq1DRn
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0634667aaso2313555ad.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:01:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thingy.jp; s=google; t=1796979544; x=1797584344; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        b=mUSZrUtTB21jNVuuTzZSB0TGunMYFSRLWUxAu/3cejBEm1jfxsaEQ7cL/3e4wKCyUJ
-         31i5Mvu2t6Y4DLotb6peFAZFpBH78u8smYsNL/kEFUBTkRFgdtHlQ77CS4tFValV52zw
-         7KjOIHl/VqMcpRzRgbeefxNH3Eb99o5+3neIo=
+        d=gmail.com; s=20260707; t=1796979662; x=1797584462; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+        b=Z2dq1DRnVgwa8iPqp2YfzdcVJ1qPTaF3wHl5XyDqJIZ2+UK3ADIA9iiVpdaAr//vMd
+         ZSxn4RuErYs+p/2vRBXFRUPD5356huRaqdcHv7V0Ft3BXp11WZ7+WSDvA6XqZ+YMuvTi
+         H6BZJDC3mMzMPpR4gDPdXW8XC0sKpAeBvs6FkOhPGfbrj4pzzDbW3s0gou0f2cCKDTD1
+         m+in5dkVD34t1IfjI6N20cx5gRKOjo6F1aufx2P4ErzPHZA2HeatSpSKOhn22E8/IF3Z
+         TQOvFT64ucAPTxASVN1Q4Opjc48wZVQ5r/l8r1kVCn3l3FK0azAPerP4PWbwV5kbk7Ca
+         y6xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979544; x=1797584344;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QwFsTABIhhnL6GXw/RoitMAsRyvarENfyojwosOXxgM=;
-        b=Mp7AwXLfPTnyGgmIc6hBIKgxgSKn9Q+eEiiq1ASbrqPbEhvM97HqvT4zzYQMHa6a51
-         OhkRkDePeodEeA2Sp5gUyolsHzM38L/Vaosy54e4BDs8soF2KpstsC4ZTzYrw3sNQAED
-         GJobCUOSL8N+VbMcliWXu3FWNEX+iuelk1sMMr/3+uaJnILEMfhIQj23kaB/fUo77rpo
-         /D4fMPieJn5+RQNzA3+8uDOOvdD33F2GXOZ7eN5PjQtpNVRv/lHFj5oNdsxiU7eZ92sp
-         Z8yTIqkr4G/HCUcE6MlFOYtHu3TzeFl7DlfQmbhqCfraMreg7ZJpn5IS5bshkJn8pXNj
-         PY/w==
-X-Forwarded-Encrypted: i=1; AL+hErFdeXGt8S/UCvFt6RdiGqwgMxdfPst/dYGF+bBEIVmTj6QNwiahoo5nz/cW/xEd7B7hWLu2+v+a1Fsk@vger.kernel.org
-X-Gm-Message-State: APuU4Z/e3cZb5alAys8TIpbcYl2A7BZSPf56u7nDWkEHllNuR5lW9PEb
-	lmsKo0J1qFJI4HZoT4WD4CwMZvzXZ5FzFgK4HTGyDN5aF76cdUCT0MsuwHskf6+zqVx76/53uDL
-	2CZDCU/geNEj9vewhC9hLa11HyvGClcFoBfFJXMnfEg==
-X-Gm-Gg: AZFdTZdabipmG73IxzG+wO6c7wHeFlsKthg8CHXIyiAYMkdNcDosB1DHoIdgLIlLyHe
-	90tVy++/Irye9j+sqZO1d6s6L7YBiBFz+F8c3CHwm0Bm2pq29KBiCDOTzsUfs3Iv/uzY6MWo8tl
-	M129IAyoPBkjvBiyTSXGtoJmwv8N54Sjqxyeg9mAg/dJjCBVlngWnNJ23+EapLBDHkmvt5veEbN
-	HjYJOX4sjlEYaQBCpYbk/i0OStw/wwWFwpPRWTb0giCiDhGpEzhsqg8CT6CbmK1fOQrEw44BQga
-	JwiYplVGuf2upmpWaK3ygvIEtIIL6Oah3fi38/HqYPQB2wT4J+rZB9V4DgIBk7O+yX7ez7hh8ZR
-	+F2mrnyEZvxqnYfvJI5FePQwwfKYg1g1pYABcfflqz+vV73TuErW141bR+hX8
-X-Received: by 2002:a05:701b:450c:10b0:1b5:ece8:4a48 with SMTP id
- a92af1059eb24-1b614e1c806mr1719913c88.15.1796979544097; Fri, 11 Dec 2026
- 00:59:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796979662; x=1797584462;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7TvThrvAxyQBxn4ivjVCCq5iAkt+jUN/xjEr3FF7n7A=;
+        b=xJKK/n62xmgHtLIE7i7DD65a07PSPlraH2DX0I6kk5k4fVqJ3OCmFBiHGP1hU30TJD
+         epmwWEPgL3A9PZzrOehv7iLnedaR/yDIQhFCEziSCx7d9hShRdA9CnrJAnTK3riC4r5l
+         tbaC0+C+T2FqjCekwrF3ZowThHcO7BEq7H64dAuD+JiWzko1+Xe998wUxHdxOrYpKYuB
+         u+CFH1qjWlEDOdJ4jIyA1XcpTlO/2fs5pPUQraNOOqqvauzpqaHij3ECXxvJKUq0Tie9
+         Gv7e8fy17tLOvQDymH6tuV10IlVZ5agvxOlCrgZWXEQzZMAxjTMgnmFCO+9+BKhlIKn7
+         2Jgg==
+X-Forwarded-Encrypted: i=1; AL+hErGXLhhrDC18qKs4RRYXmGUswzqAKuuBtF1lvnmjwlmWOoPH5iC6ebLy3UEsGSOnLubhRPSW/8uv8tiz@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFmk8YAqWcK+Tr30J0qV+U9z9JY4xZ1FifEpNuSDvHWEjjCy1W
+	GPQ3pw8n5v446uAzSwjUXi3hTl4miMxaN/yVbv24ZV9x2aHFCKmphOwB
+X-Gm-Gg: AZFdTZe0hfG3Tl0Ibh2s3fcSjGAwCjg46KfeQbIfaJRl+SgWczoBPn1CP8g+a8vboyo
+	XRgKoP/I9CpqaMbmGvS/4did1h91dZ9WG+OZf8+OYE3RZqd5jyfS+3FA17ozE8IOhYfN3HIJa5u
+	ayD8+tDTLWlFtMYpW8CMQIOVFF0auBEj55qSaww/eF5EiiKoJIKyzY2QYrRwA6LIDCw4Kj5XEX8
+	2iQCc02jAuG9y4qGvFs3IiN+oooexKhA4biNGyqXW+hCdAoVqBQWzvGaWALSH3M/CuyXduKFYUA
+	JkiOu9wgLGqDdQQjMXe9vJuMaHyXWTru61eq9bnL30vl4mlJ78pfRuqLhxj2iH16HiLUC6Zr6ih
+	ExPgjm0f1j2kD3qWFdmbyrjTabb7tBgjLY6qprSWfOsUvevt22GahrAuq7CH0lCEjURng1rskrE
+	N27UavOWSslUwUp75HaD+Y87wFhCy82rAtnhmE/kQq73aF62vYVNdPH7vZlrrQvhRSP9osArUFB
+	uV5pHgnoSiQE7PWIQHXVaSnUe5smFydNW1pwHSOctheDbsxkitOxzOd/oDnT9Yzclkvy8FeKffU
+	VPvLphXCOGXsf6JafIBsNjI=
+X-Received: by 2002:a17:903:124f:b0:2f3:eff1:1e1b with SMTP id d9443c01a7336-2f486bd256amr5934575ad.43.1796979662407;
+        Fri, 11 Dec 2026 01:01:02 -0800 (PST)
+Received: from surface-pro-9 ([1.232.94.44])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9909f2sm12205435ad.28.2026.12.11.01.00.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:01:02 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
+	Sylvain Petinot <sylvain.petinot@foss.st.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Dan Scally <dan.scally@ideasonboard.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Marshall <pm@petermarshall.ca>,
+	George Neacsu <geocausa@gmail.com>,
+	Hao Yao <hao.yao@intel.com>,
+	Fernando Rimoli <fernandorimoli11@gmail.com>,
+	Emfox Zhou <emfox@debian.org>,
+	"D. Manresa" <dmanresa@gmail.com>,
+	Jizhou Tong <fqwqf@fqwqf.xyz>,
+	linux-media@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/6] media: Add the ST VD55G0 global shutter sensor
+Date: Fri, 11 Dec 2026 18:00:51 +0900
+Message-ID: <20261211090053.12788-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261114095815.74012-1-lsa.uz@pm.me>
+References: <20261114095815.74012-1-lsa.uz@pm.me>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,46 +118,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210082710.7-1-emfox@debian.org> <20261210082710.7-2-emfox@debian.org>
- <20261210-aviation-catcall-6e911dcccdd3@spud>
-In-Reply-To: <20261210-aviation-catcall-6e911dcccdd3@spud>
-From: Daniel Palmer <daniel@thingy.jp>
-Date: Fri, 11 Dec 2026 17:58:52 +0900
-X-Gm-Features: Aa3M54pkwMQRYKYleiko65RKsDUZ5cQDhoPGUMwUdOijuF1ZiLEmDUshMqVKVmw
-Message-ID: <CAFr9PXnXe0JD1O2gu3TUWSZD630ue2dKNKk7c6Ts=S-34w_uVg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
-To: Emfox Zhou <emfox@debian.org>
-Cc: Conor Dooley <conor@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Romain Perier <romain.perier@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Emfox,
+Hi Sergey,
 
-On Fri, 11 Dec 2026 at 03:54, Conor Dooley <conor@kernel.org> wrote:
-> > +
-> > +    emmc-pll@1f247e00 {
-> > +        compatible = "mstar,m7642-emmc-pll";
-> > +        reg = <0x1f247e00 0x100>, <0x1f201790 0x4>;
->
-> This looks wrong, probably the "gate" register region should actually be
-> a reference to some other syscon.
+> 3/6 matches SMO55F0, which is also the Surface Pro 9's IR camera, and
+> v4 and v5 have not run there.
 
-If this follows its predecessors: There is probably a power on bit
-somewhere (pm domain?), then a gate between the main clock/main pll,
-then maybe a mux to select which output of the main pll, then the
-clock itself. The clock tree on these devices is pretty hideous and
-wasn't helped by some of it being in the devicetree (so I could
-decompile a devicetree and work it out) and drivers manually poking
-registers for the remaining bits.
+I ran v5, with your fixup for 2/6, on a Surface Pro 9 on top of
+next-20261210. 3/6 works as it is:
 
-Maybe looking at the devicetrees for similar devices in my WIP tree
-(https://github.com/fifteenhex/linux/tree/intern-miyoo-master/arch/arm/boot/dts/sigmastar)
-will help?
+- the sensor is found and probes, with vddio and vana from INT3472,
+  vcore as a dummy, and the clock at 24 MHz;
+- Y10 644x604 streams at 59.14 fps, 120 frames without errors;
+- led_mode turns the illuminator on and off (frame mean 65.8 off, 98.3
+  on, including a black level of about 64, at exposure 600 and analogue
+  gain 8);
+- v4l2-compliance: 46 of 46;
+- the sensor is runtime suspended after streaming.
 
-Cheers,
+Y8 does not work here, unlike in Fernando's test of v2: 779 of 882
+buffers had errors, with "too many consecutive IRQs" and "Transfer FIFO
+overflow" from the IPU6. It may be the receive FIFO problem Emfox
+mentioned on the Surface Pro 8, so I do not count it against this
+series.
 
-Daniel
+For 2/6 to 6/6:
+
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Surface Pro 9
+
+The kernel also had Hans' runtime PM series and Robert's ov13858 gain
+patch from the list, and a local ipu-bridge change that adds the rear
+camera's VCM type.
+
+With Hans' series the privacy LED stays on after vd55g0 stops streaming.
+That comes from its 1/5, and I have reported it there.
+
+Claude Code ran the tests and helped write this mail.
+
+Thanks,
+Joonhoe
