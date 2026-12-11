@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796957292;
-	b=cCI1h2y1BMOMz6t1bm5RVsSQb4W5yEQ+/Xw/aBPAJuRN4JLgh2vdyZdjnN3s5D8Hk/lu
-	 KDiiOVFHH88nL1k3td599DVzY3CHBhrP8eLrGVy5DnDQAkU5GCDfGsKfYox3wjLy/B+Vk
-	 Nygz3HG5B5xKr56YZfzlpHT3k6EBCh7ARj6s6iDhS9TbBA6qEDVPzC4povuLhNEuWgJKA
-	 pxCQbRsPkxrLy1o+0hG1QKxl1OT0THYLL2VHOscIat7oY3lTnGRxSQoIgJilInxEO/tpp
-	 YXex1pdS1xpigUmPP08TNixMxLRn8MFWoEDRKnoClQl72gjB9kcx33RcxgWJS38NZRA==
+	b=CtkKCSrhmVUKkWtknkovDL1ntFNfk50I+vWqvzVqf7PYq6svQy2K4PIdo5119Gj+FzhP
+	 UHs5ekob5eeJqYskh2wN0E3BC1Ak170qvUdmV/I7SZLgFZPbfAP1+T4B1mlKh5UkHGwcB
+	 YZ4N3nPEnRDAxvdfd8uDilxzzkmTg8f5Zwu9oRUPq+LkTCl/sjleUtxpu5/ZbG9Yijgni
+	 cV9pNW4MigFO0C8v5FL5Y7NzU95Rln3jt834t9tDnLvVq3+ajqvjW9RWlSmmsjl/ayOiB
+	 eHIww9Y5Ie9QXA+5wlBPOFZxz85a0bV9WApqv3v5t3tTCo7s9oa5TGB8ODm/M750E0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796957292;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=+sWeoM7NR/TomWyvi23ZM+4WtMH5YkvhcmJYJarYoJc=;
-	b=fRVAWxQjHWulZB2GNlXn8/qOVaL/Gm7WkiYmreXaewjD8WOGajkCmTciqUsOhMRSlqRo
-	 AZX4iF+4SwYcmLdUboaGjuVVrwdTuceM5QsKfMikxETA9n/owFjUon5sB4lDEwsTsde4N
-	 Gk5ynlZEhYd6N42hlSnbq0KQLIM6iKYqsY8t/XmoCcBFRuawCi8/9zfe4dhM9LIBe5O60
-	 ysSHdAbJPpr5KjGbs31FL1NRFF9HSOuBVM53Zuo1ahtPilYYNaUbfu+8xXHVewnB4LXcS
-	 iTA9ZDXGSHlTLGaJsLQcMxiWekeDzd+wsWamB+PbAa22Kab4Ar7ga9SiyaxwrMLpr9g==
+	bh=aIk9wXO20RIMyVyFhrvxgC1yHIoLBa2ISEvveOLeqGA=;
+	b=sH1MV0gWpELyXpJS8xlIYT3hBOpPhWy+RrtZevwybeb2VSHDvhkD7DYpzgoRxdYtlrWY
+	 rQBYbmLIQJvqB94p88B7c67trLqkBd3lmdwbUOW+1y2yf48AIn3PsjNSp8++i0lv7xT8t
+	 K1wEjPR0PyEhSqu8e2Q7MtyNFzmM3LswvQls42/VD5/0BmvpyINXPirWksZCj9fXhQP63
+	 tkyqix+Mf7IXbq9VptwmyBRO+VYTK/hNUN1LryuvtWPo40nakevXmBYePf1olxgSB/CPy
+	 qSx4hM0s3cxK55+t/KJVtzACsyqKqNc3HDlBC/hvENSGu3NTEhVEWhEyFGE26hq1Vfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0zfPXiKt;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3F9606A31A;
-	Fri, 11 Dec 2026 02:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3F9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657DB606A329;
+	Fri, 11 Dec 2026 02:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657DB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0zfPXiKt
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SiIaMbXg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957291; x=1828493291;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=SS+aPS/IeyQy7z7ODMgKTOt0Lb1W5Sy8knuX00T9hcc=;
-  b=0zfPXiKtlL4imxq9sbOHRivvg7ZtPPVdUSGpDZKbTVkP55Uacsw1B6Ly
-   CYhoqHkMWkNAofSuHNqYAGxdo0ZiwKX8MpBjHiA5/qcV+2Dt9Z4mYpH4t
-   +y09+21Hkyk74CgkzVK0LORcwC7fGAZvU3l0SpRVRGytsKINEKwYHwSZu
-   Q+oK2WRjDUp3Olv1QfFirPQlq0NdwTccdV8LUKedkdcfhD1+ehZFkkou7
-   oos+y5AVtwe1LTY3BgzuygbjJn1ZW+HJG4YR8NHS7CHZsbQe88CF+AvaY
-   8Sm9F2ASFb2uNaZabrzl5kHHub2ikXBxlr37VETR9LtUp9rLRFd0Smq9+
-   Q==;
-X-CSE-ConnectionGUID: QW9UwZ79SaaqUE1JC7ClCw==
-X-CSE-MsgGUID: EgYwPfhYSBmrF5ZWRmqroQ==
+  t=1796957301; x=1828493301;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=tdTc8FYZPFUeNWEJoRUkionW4Tseo+GA0lMHbU4iZlM=;
+  b=SiIaMbXgivaiy90JcyMQ5yx0D8YbZEX9wrTvlySYW2vXZOmTOpI8EreT
+   nc8A7V2Mh39100qV+0lLfyGTHqxDBcJcyGKINN/xQcHIVXHje2a/P8yAU
+   CXucAoI1yg/VBUDrKca754adqisQWYCEFYVXL4VYxBUij+a3e3g3noG3p
+   iauRKGOUjj+w+Ch2grWNkx34WRq9sSLP9t2pt0CRkKHqeO09U8wht2eXl
+   fq8h+cYjVwtO1qkKrDwP7tQR7F4xxn5OpQjCTHO9cc/d2WUck6i5PnOq0
+   7QIeI0WStJkZcal+JGXcHsx4RM++Po1N4NzAK9yj5+5SnfhjeaPAwsag4
+   w==;
+X-CSE-ConnectionGUID: OB3y6F/PRrquZepqvUDxwA==
+X-CSE-MsgGUID: SNGsypRfQjiHOEA7Vx1Qxg==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="234779330"
+   d="scan'208";a="299174557"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 19:48:04 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:15 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 10 Dec 2026 19:48:04 -0700
+ 15.2.2562.57; Thu, 10 Dec 2026 19:48:05 -0700
 Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
  Transport; Thu, 10 Dec 2026 19:48:04 -0700
@@ -71,10 +71,12 @@ CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
 	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, Tristram Ha <tristram.ha@microchip.com>
-Subject: [PATCH net-next 00/11] net: dsa: microchip: add KSZ9897 IBA transport
-Date: Thu, 10 Dec 2026 18:49:17 -0800
-Message-ID: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+Subject: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ IBA transport
+Date: Thu, 10 Dec 2026 18:49:18 -0800
+Message-ID: <20261211024928.12686-2-Tristram.Ha@microchip.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,68 +91,138 @@ Content-Type: text/plain
 
 From: Tristram Ha <tristram.ha@microchip.com>
 
-These patches were implemented by Dipinder Chhabra and provided to me for
-further testings.  I did some modifications to minimize error messages
-coming from register access due to the USB controller being disconnected.
-I also updated the IBA driver to work in other switches like KSZ9477 and
-KSZ9563 as they can be used to test the driver.
+Describe a KSZ9897 managed through Microchip in-band access frames on
+its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
+document the optional management destination address and security
+constraints.
 
-This series adds a DSA register transport for accessing a KSZ9897 through
-the switch's Ethernet in-band access (IBA) protocol. The standard DSA
-CPU-port ethernet phandle identifies the fixed conduit, so the switch does
-not require a separate SPI, I2C, or MDIO management connection.
-
-The first patches add the binding and provide the small KSZ hooks
-required by an Ethernet register transport. The IBA driver validates the
-selected hardware ingress port and complete response frames, serializes
-transactions, and recovers from warm-boot tail-tag state.
-
-KUnit coverage exercises framing, register encoding, retry policy,
-tail-tag transitions, hardware control validation, and per-instance
-isolation.
-
-Testing completed on net-next base 6ebcf5074cff:
-
-- x86_64 bzImage and modules build with CONFIG_OBJTOOL=y
-- x86_64/QEMU KUnit: 7/7 KSZ IBA tests passed
-- scoped dt_binding_check for microchip,ksz-iba.yaml
-- Dell Latitude E6410 boot/probe with KSZ9897 revision 0 on CPU port 6
-- untagged DSA data path: 20 captured IPv4 frames and 10/10 ICMP
-- consumer remove/reprobe and USB supplier unbind/rebind recovery
-- 100/100 ICMP soak, clean fatal-kernel scan, and kernel taint 0
-
-Tristram Ha (11):
-  dt-bindings: net: dsa: add Microchip KSZ IBA transport
-  net: dsa: microchip: support Ethernet register transport
-  net: dsa: microchip: prepare common code to work with IBA transport
-  net: dsa: microchip: add KSZ9897 IBA transport
-  net: dsa: microchip: update IBA driver to handle enabling tail tagging
-  net: dsa: microchip: update IBA driver to handle enabling PTP
-  net: dsa: microchip: update IBA driver to support KSZ9893 switch
-  net: dsa: microchip: update IBA driver to handle the very first
-    request
-  net: dsa: microchip: update IBA driver to handle the initial delay
-  net: dsa: microchip: update IBA driver to handle turning off conduit
-  net: dsa: microchip: add KUnit tests for KSZ IBA
-
- .../bindings/net/dsa/microchip,ksz-iba.yaml   |  100 ++
- MAINTAINERS                                   |    1 +
- drivers/net/dsa/microchip/Kconfig             |   26 +
- drivers/net/dsa/microchip/Makefile            |    2 +
- drivers/net/dsa/microchip/ksz9477.c           |   52 +-
- drivers/net/dsa/microchip/ksz_common.c        |   43 +-
- drivers/net/dsa/microchip/ksz_common.h        |   16 +-
- drivers/net/dsa/microchip/ksz_iba.c           | 1171 +++++++++++++++++
- drivers/net/dsa/microchip/ksz_iba.h           |   35 +
- drivers/net/dsa/microchip/ksz_iba_test.c      |  265 ++++
- include/linux/dsa/ksz_common.h                |    2 +
- net/dsa/tag_ksz.c                             |    7 +
- 12 files changed, 1712 insertions(+), 8 deletions(-)
+Assisted-by: Codex:gpt-5
+Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+---
+ .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
+ MAINTAINERS                                   |   1 +
+ 2 files changed, 101 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
- create mode 100644 drivers/net/dsa/microchip/ksz_iba.c
- create mode 100644 drivers/net/dsa/microchip/ksz_iba.h
- create mode 100644 drivers/net/dsa/microchip/ksz_iba_test.c
 
+diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+new file mode 100644
+index 000000000000..88f90f72d757
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Microchip KSZ9897 Ethernet switch accessed using IBA
++
++maintainers:
++  - Woojung Huh <Woojung.Huh@microchip.com>
++
++description:
++  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
++  Ethernet frames. The switch is a platform-described DSA device. Its CPU
++  port's standard ethernet phandle identifies the conduit net device. The
++  switch must describe exactly one CPU port and that port must contain the
++  ethernet phandle. The controller and switch must have a fixed,
++  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
++  must select that DSA CPU port as the switch's hardware IBA ingress port. The
++  driver verifies the selection and rejects registration on a mismatch. IBA
++  does not authenticate commands or replies, so the selected CPU-port link
++  must not be exposed to untrusted peers.
++
++allOf:
++  - $ref: dsa.yaml#/$defs/ethernet-ports
++
++properties:
++  compatible:
++    enum:
++      - microchip,ksz9897-iba
++      - microchip,ksz9896-iba
++      - microchip,ksz9567-iba
++      - microchip,ksz8567-iba
++      - microchip,ksz9477-iba
++      - microchip,ksz9563-iba
++      - microchip,ksz8563-iba
++
++  microchip,iba-destination-mac-address:
++    $ref: /schemas/types.yaml#/definitions/uint8-array
++    minItems: 6
++    maxItems: 6
++    description:
++      Valid unicast destination address used for IBA request frames. The
++      all-zero address and multicast addresses are invalid. If omitted, the
++      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
++
++  mdio:
++    $ref: /schemas/net/mdio.yaml#
++
++required:
++  - compatible
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    usb_eth: usb-ethernet {
++        compatible = "usb424,7801";
++
++        fixed-link {
++            speed = <1000>;
++            full-duplex;
++        };
++
++    };
++
++    ethernet-switch {
++        compatible = "microchip,ksz9897-iba";
++
++        mdio {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            ethernet-phy@0 {
++                reg = <0>;
++            };
++        };
++
++        ethernet-ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++                label = "sw0p1";
++            };
++
++            port@6 {
++                reg = <6>;
++                ethernet = <&usb_eth>;
++                phy-mode = "rgmii";
++
++                fixed-link {
++                    speed = <1000>;
++                    full-duplex;
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70be821a1bb3..bb9e7de15b2a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18261,6 +18261,7 @@ M:	Woojung Huh <woojung.huh@microchip.com>
+ M:	UNGLinuxDriver@microchip.com
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+ F:	Documentation/devicetree/bindings/net/dsa/microchip,ksz.yaml
+ F:	Documentation/devicetree/bindings/net/dsa/microchip,lan937x.yaml
+ F:	drivers/net/dsa/microchip/*
 -- 
 2.34.1
 
