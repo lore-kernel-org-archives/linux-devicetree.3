@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117523;
-	b=qbo4W7u0iC+5G0DaU0i4e2xhmLRvgCHNroMf0DUz+brkDRiL3v1lrQLD9xZHS/ASYIvL
-	 ZY6IIbybsCRHS4QjCifMJ+IoRrZs1KP+a/DV/IdoVKkQkSoi4wWFaCBo4RYogzhvyFUp5
-	 0HUfVZS/yz73IBs9bEJ/I6VJvMDcRxRAtKmBRmuVQC6AtUoD8ItMdWCGZU6JKmNTS4TtL
-	 naZEQfzAgAB4m0b+SPq/ktPpFZBxQ7WM0WDPRZviMw0ZnWV9qpU+GlW59EwjS2F8PfePE
-	 f2Nrtc5J9YPte7HGvC0AzPyMxfWsF6VrhCc+nGU33GsERAMs8oc+RdYCx8lTh5F6rdA==
+	t=1797117884;
+	b=F4eLTQi0cLK2ORFvQ4zGJ4qsD5qhsHhZo4g11EFjGzPCFL9OeHejIFWS0ZxJ7spVpMSP
+	 CDF8NhU9/8or01amLzH5qAAzF9bpJo3XiVOh6qdUSEdzgIZmFQLt24Cc5Z+CHtii4fd7c
+	 K8C3yHToXgfVsdkhjD56Q4tHJgo8pNxANaIQBqbdmXxGIWfg6WsKwCJDRM2gfRlbez6Yr
+	 IUJy1cmREakp8dwErpG3ocDtRBL1XmhPxbGoIs2O2RD5zxAZDajz4UfAWZjAODQJrq9Rx
+	 GranlIYSUOpL9mJQ3JaET/yQYC1Uo8XfC8ugZtFIWIcKCBbegWva65stvG3dpnyZ1Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117523;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CfTYHPjmqUymRx/UUFMuAC3UGGJCd1s+G6Um/TarsMo=;
-	b=mTeIkLefDWPVSGd9iXfl92b+5rIdnANT/I0WZj8O3N7CjIp2uB4fN55sW+NzxhDGeLA5
-	 bIsV9sv9sHthL8OAHKtzY/AKUE1YCBm89wGZsmoWBAGO9hyKiBIH1NVyDGxi+EU5y8U7/
-	 /Nr3jrwGnyhLHURuuzwMLXESj0gc8h/ieWuch3GRL9/DfMmLbT/5+Sq/1skjWCBSUBFve
-	 esQPfbcvgGgFKF9uXI5yWT+sF9JEveshFo9QYDKTyX+bQlU+KJyE5vrwkpys3BgPiZXnM
-	 Op08HV1eeorJMW+kfzFjpYuQvbmpdpkY23/3BhRws3kzmNEvInUujbjFDenNaWjstfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117884;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=pnR3kt77ZK9j0CdN7DxoJvYLqqNzSZ9BO8EydHq6MuU=;
+	b=Gqi0RYPUJjjAbGzkEsEg8AeAH99+P+NA3Dgl5NnpS2h5ZYNSqo3r068ih1pP7srtyrKr
+	 mOMvZpsBTz98oqy7GlwZdRyCulStvyoW7A6X/SFZZiOEdAaGRzJs82dJsbGTia88uR7/4
+	 HNfLk5X0nWAsHboNwDD6+aukqnUYjLpjIFVQI9YP3LeIqkyr3BWDoQYP9OzLg4lf6FzKK
+	 smty2V3kFEMziQ2WTn5MgB3c+4ENs75ecUi1Ch0pVEobHhtp3wYNCio0oTG+6UDrjQ1N6
+	 yoNxVdpDvUYkbEr+RcHOPbvh8Cng58+kquDwV1ixuqe7ZArL5qYJFTxR0NVVmGphheA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b43zhV+H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrbVPcQW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0842F606A331;
-	Sat, 12 Dec 2026 23:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7A9606A31A;
+	Sat, 12 Dec 2026 23:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b43zhV+H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C55D01F0156D;
-	Sat, 12 Dec 2026 23:18:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrbVPcQW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394381F00936;
+	Sat, 12 Dec 2026 23:24:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797117522;
-	bh=CfTYHPjmqUymRx/UUFMuAC3UGGJCd1s+G6Um/TarsMo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=b43zhV+HTXTQhg0z+ZhecRLhoeoYl0joyObJPYVTZwfSSZYGVNn4Czal4B1I1BdHg
-	 meCzuIHfNzhCXph9sWaX49deRs4Cfvhwc9xWVdtzIlM7zwo6xPE3f085g+PX0HSpZc
-	 0cFbYe+x3yaj9/CZI4H38oEJvj8PWZKaO9nDGeS37XwBjvEaOReESON1MVzsJaExxw
-	 OGJqh58jF0GeytHCTI3ebKvvAp1PWOlBwYGbcNfZd6H01aaHSuTLU0I0SgF998RgH/
-	 sx8q19x4jPcqTzG68r+uvFShfD7YyFBZ6pmqV0reCbzONLFdjvu65UturNWPpw2xvN
-	 ZOG/SH4xtyqyg==
-Date: Sat, 12 Dec 2026 23:18:38 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261212231838.3f1ef716@jic23-hlaptop>
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
-	<20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797117884;
+	bh=pnR3kt77ZK9j0CdN7DxoJvYLqqNzSZ9BO8EydHq6MuU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=SrbVPcQWM26L6GNOmLl5uJuQ7ZRpFdylye2zSJ0RwhtRz9zJ007PIEdWh+2HJi6xJ
+	 FEN6P3ZJynECOfLo2YH4FUgs1lYR+WO+SaUYOwYdvhrNcb9ZKVrV4uXbuw7mrEhC1N
+	 4+Fu6jJwWl8ZdfmZ0xttZwwuZz/7HyeuccPTUpeyyF+LIx35vUuz+GrXuncjhDSlxb
+	 ti7efno8+kHOAlwZxWPceYwxWa9PpFRjTnuOknapOygiQO0OGr7bTCcELRKziNW2Q1
+	 PLIqVsvfELPIs+sP4zN3Znk16mAtA8dQqm7mFggw4ZCnPj6U2qtIe87HfLtybq2n9A
+	 b+/C5Q11JQ3aA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 6B71337CB3F8;
+	Sat, 12 Dec 2026 23:24:39 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+Cc: vaishnav.a@ti.com, linux-spi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, git@amd.com, 
+ amitrkcian2002@gmail.com
+In-Reply-To: <20261210140802.2406921-1-amit.kumar-mahapatra@amd.com>
+References: <20261210140802.2406921-1-amit.kumar-mahapatra@amd.com>
+Subject: Re: [PATCH v5] spi: dt-bindings: cdns,qspi-nor: Update
+ minItems/maxItems of resets for Cadence OSPI controller
+Message-Id: <179701189946.1909172.6691603958373629967.b4-ty@b4>
+Date: Fri, 11 Dec 2026 17:58:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,151 +65,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1212; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=13BX2MJyc7PPlYzLUNSGx6C6o9ji1r8BN/CQkNWmCs4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJlr288FfmDU2b+m97MyswN1wy/FZyQvjqnYZOj6qtAj
+ pMznKSmd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiJccY/ukbpB2YfmIb8w92
+ 5lv6i9bslZhtOvfEVyO+RO//d04+/ejJ8N9j+yVGfoaoWRY6tbZ/3CJCDG2KmENuXv0fPTOiVpl
+ LmwMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 12 Dec 2026 23:24:44 +0800
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+On Thu, 10 Dec 2026 19:38:02 +0530, Amit Kumar Mahapatra wrote:
+> spi: dt-bindings: cdns,qspi-nor: Update minItems/maxItems of resets for Cadence OSPI controller
 
-> From: Miao Tianzhong <3514767322@qq.com>
-> 
-> The PCF8591 is currently supported by the hwmon driver, although it is
-> an A/D converter with a single D/A output. Add an IIO driver for it, so
-> that the support can move to the IIO subsystem.
-> 
-> The driver is based on the old hwmon driver, which is referenced in the
-> file header together with its copyright.
-> 
-> The driver exposes all input configurations as channels: the four
-> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-> voltage channel; its powerdown state is available as an attribute.
-> 
-> The reference voltage is taken from vref-supply; if it is not available
-> (for example when the device is instantiated from sysfs), only raw
-> values are exposed. The optional vdd-supply is enabled when present.
-> 
-> The module is named pcf8591-adc so that it does not conflict with the
-> existing hwmon module, which is marked as deprecated in a following
-> patch.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+Applied to
 
-Just a couple of small additional things inline.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+
+Thanks!
+
+[1/1] spi: dt-bindings: cdns,qspi-nor: Update minItems/maxItems of resets for Cadence OSPI controller
+      https://git.kernel.org/broonie/spi/c/df90864349fb
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
 Thanks,
-
-Jonathan
-
-
-
-> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
-> new file mode 100644
-> index 000000000000..2317e7fea985
-> --- /dev/null
-> +++ b/drivers/iio/adc/pcf8591-adc.c
-> @@ -0,0 +1,358 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * NXP PCF8591 8-bit A/D and D/A converter IIO driver
-> + *
-> + * Based on drivers/hwmon/pcf8591.c:
-> + * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
-> + *
-> + * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/err.h>
-> +#include <linux/i2c.h>
-> +#include <linux/kstrtox.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/iio.h>
-
-
-
-> +
-> +static int pcf8591_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev = &client->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct pcf8591_state *st;
-> +	int ret;
-> +
-> +	if (!i2c_check_functionality(client->adapter,
-> +				     I2C_FUNC_SMBUS_BYTE |
-> +				     I2C_FUNC_SMBUS_BYTE_DATA))
-> +		return -EOPNOTSUPP;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	st = iio_priv(indio_dev);
-> +	st->client = client;
-> +
-> +	ret = devm_mutex_init(dev, &st->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_regulator_get_enable_optional(dev, "vdd");
-
-vdd isn't optional. Device tends not to run well without power.
-
-That's not to say the driver won't work with fallback stub regulators
-if it is missing in DT.  I think the potential nagging message if that
-happens is fine for this.
-
-> +	if (ret < 0 && ret != -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
-> +
-> +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
-> +	if (ret < 0 && ret != -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-> +
-> +	if (ret >= 0) {
-
-Is this papering over historical lack of the vref-supply?
-If so we need a comment so let people know that. I don't want this sort
-of handling cut and paste into drivers where there isn't that history.
-
-> +		st->vref_mv = ret / (MICRO / MILLI);
-> +		if (!st->vref_mv)
-> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-> +		indio_dev->channels = pcf8591_channels_with_scale;
-> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels_with_scale);
-> +	} else {
-> +		indio_dev->channels = pcf8591_channels;
-> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels);
-> +	}
-> +
-> +	indio_dev->name = "pcf8591";
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->info = &pcf8591_info;
-> +
-> +	/*
-> +	 * Enable the analog output with an initial value of 0 and select
-> +	 * single-ended channel 0.
-> +	 */
-> +	st->control = PCF8591_CONTROL_AOEF | PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0);
-> +	st->aout = 0;
-> +
-> +	ret = i2c_smbus_write_byte_data(client, st->control, st->aout);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to initialize chip\n");
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-
-> 
+Mark
 
