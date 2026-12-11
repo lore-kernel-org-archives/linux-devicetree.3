@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962498;
-	b=gjb95FRBzajQEkULpfLGPB8Ea7fhd8FDe6856JDjOtca5GB1L2MVL2fDZ84LUkBUDjmZ
-	 L9fyupkjcxCz4kQkjUpPgooLD5j/aQlcJsEmcuSLBEFZLJdkOSlg/oIdYyN/ozEK6Lv/8
-	 XIZ1lTV8aNggNxohfbsW1WpQq5pldk+L5dp81wpSSwa08FdFHWm5IquqjcIoSyVbLZs4x
-	 C8m7HMhfUJW5vBlMQ3F+XuSXny5YqFUxz6siz7zpc97Mtg8K1cDAFAJw+zwb7HEyFmWSa
-	 +tqA4aEpE8TyAKGj3OgsV+CmrGUEABi5V7sqe1VS9eb5tLgoGwAJsNEkDUA+iNN0oRw==
+	t=1796962534;
+	b=qdQinOSXTu38KmJWGEvZkFEKx9kZWJB8DIIkPHoGkKLi7RBy811G/pOi1iob9DllGULJ
+	 16YCDjJxuFM3abacgyEw7TVUOjhblgeZa6dzZuiC6P00QjSC90e2pSZgdJaRFmwcGolmO
+	 JQqI+E/RS+8IWkHef7us5JE/NX7XW79KB+T+1miRfhAMXKVL8Q8+L6mZMh7752iEfpVIF
+	 AYSwvYRiMILo2bwLXIi7slokiNiUb/IJ/zvfxMrlA9AR0mPKyGpQL+Lie8CuTE/41NwQr
+	 xy5QjnFRKsDBeGSrHmUit9fX4/fn9vjCCC/IENx9OuCcAfT1SgBgqC3H5T7Fo5nCpkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962534;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
-	b=uywgdwz4eTftugIXn0gQs1xY1xLtYww+6tWtIMkMKp4SkZwiG8y4AVHwz9KjuC040jGY
-	 hqN4l4BHzRulNxgknvNlYQSgp2N1n+QxHQ5CAEHisbyoEfBkkQrnuJaBjD+NYRMUgeA93
-	 MxAL5d0h5J3+he+P1vEvLephAA6iCvNTORuEIFglNEP7e5rGsq47Z9MIRXTjbV+eUMO4J
-	 m/nOn9wmBPBkdDB0uZKFU9gxOI3a/2hg4ZHbJwDnlFTp2bRjvvt4ZL4nyyciVOvVSLdra
-	 XcVr+qlEe4WlgOmR/aHjstalH9F4RD1/2qJRGd2ymhNOi2Gf0H35nMo9gX2kxdcs9NQ==
+	bh=Mq40AMy6gE88BQ3e73AUXwgISK7oyr7cbeqRyu6V8CU=;
+	b=qBvtrmYMDO0L8j0ThJVZTyCiRW2mE6SERtyUCK4jU3FS/eKKbkoTFsTxmW3luwOVyjWD
+	 ZBXUWcZlHVAeTXivOAX1NlIZ/6z8L/3wNiEeaB8uxT93grLuJjqnPtCigkT4Rbj+fxSgV
+	 exkOe44mICHoxoGOa26Ss1EypafxlOReXOXQ2SixCdU/TD65uB0u6gv2PcGvIRgKsl4Z6
+	 vGO21OHnoWlgq5veM1mxIdpwjm5Br4hSLLK0j9JJUVDNlSrUqexwJOMP3FbIBzUg18jf0
+	 RBsHucInDgT1xdzWkMayg3Hn7SplA8KvLXAI9OcfVBgRLrcCw1Z4Vj4GoOImFyJ+shA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8yNz7e3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E20606A31A;
-	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FA9606A31A;
+	Fri, 11 Dec 2026 04:15:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbsuXvkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422031F00A04;
-	Fri, 11 Dec 2026 04:14:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8yNz7e3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FA71F0093B;
+	Fri, 11 Dec 2026 04:15:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962498;
-	bh=xg2yJqvUYVAhwb3nvdEQo4PlEMFhWRe7zVvEkPFgyNA=;
+	s=k20260515; t=1796962534;
+	bh=Mq40AMy6gE88BQ3e73AUXwgISK7oyr7cbeqRyu6V8CU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MbsuXvkWUvbuAcDZhRRUbCO/mnfJNo+TrYJps8JTBqVHx2qMK1dvHv5emZZvuxzA+
-	 8Jxz3Qnp2hPDRtOfuZrt7rsKRZiKRWWi5uHceQLRn5kh2C95IkOdUdEP+F/tmyJiB/
-	 BILNOSW1glkzRNuVy5YnYKw5k5bWFlYt9R/l5Nd9bdFsm4rQ/bjbCHrquyA4mH5WZE
-	 JFfxj2iZQR6IcR1BNia2nfRmsH+dZqR6j+oH+K/YS2BCT4h2xIeQkkcOo5/nTMzVo2
-	 LFUg60AjDWHk1JGnyCqAlEbqY3d+Qj0lko4BzXrQj5lz35+HzNJWguAOKnp5LqxM3u
-	 Zcs8PhGAbbHlA==
-Message-ID: <sashiko-outbox-262561@kernel.org>
+	b=i8yNz7e31oU0KD6MF1deW52bSnZUhgQLjNvBkNWFSvgN4lDoERebYY5QsT2bWgkdo
+	 E7HmhHvnqqJFNrC4C20sOMRrgczdlRr13BMSze6i1fNOaM8wkUnaA5XT5qbso4EhrF
+	 WPQwDkcCPCLyEKENs4Ia+zUbycRh4lcN5TKPDHHM6cNCyWX7EhtyELgTSjYA+trmcB
+	 aG8Y/L4Xkrphm3JefTSRaxa90KzNgRti1LSgjGQewuFog/BMtRMqstL3ocg1wauo5X
+	 VfVAn9kkfDyB3LHMn7aBuElEjcJpMBxm8llUlNKZcXAEUUjYtb4UZNYERZ5Q4lo6Uu
+	 iY3mZIP8w+s2Q==
+Message-ID: <sashiko-outbox-262563@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/10] ASoC: codecs: aw88461: drop the FW_LOADER select
+Subject: Re: [PATCH v7 3/6] clk: siflower: Add SF19A2890 clock manager
+ driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261211035836.2233433-5-xiaqinghuan@mail.ustc.edu.cn>
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-sf19a2890-sysm-v7-3-5a360dda8091@telaak.dev>
+References: <20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev>
+ <20261210-sf19a2890-sysm-v7-3-5a360dda8091@telaak.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,45 +61,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:14:57 +0000
+Date: Fri, 11 Dec 2026 04:15:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: aw88461: dropping select FW_LOADER breaks probe via
-  stub
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: siflower: muxdiv_cpu omits CLK_IS_CRITICAL allowing CPU
+  clock gating
+- [Medium] clk: siflower: sf19a28_muxdiv_determine_rate() ignores rate
+  range bounds
+- [Medium] clk: siflower: dangling hw->core UAF on sf19a2890_clk_probe()
+  unwind
 --
 
-commit 3a09e4973a3ddda0e1027b237ccaab220684c442
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+commit 8e24baff7d83a8761f8d8bb4bed93a83ccb2d969
+Author: Joseph Telaak <joseph@telaak.dev>
 
-ASoC: codecs: aw88461: drop the FW_LOADER select
+clk: siflower: Add SF19A2890 clock manager driver
 
-This commit removes the FW_LOADER Kconfig select from SND_SOC_AW88461.
+This commit adds the clock manager driver for the Siflower SF19A2890 SoC,
+registering the PLLs and CPU clock early via CLK_OF_DECLARE_DRIVER and the
+remaining mux/divider clocks from a platform driver.
 
-> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
-> index f4f21560e5a3b..9d8a35405c92d 100644
-> --- a/sound/soc/codecs/Kconfig
-> +++ b/sound/soc/codecs/Kconfig
-> @@ -679,7 +679,6 @@ config SND_SOC_AW88461
->  	depends on I2C
->  	select REGMAP_I2C
->  	select GPIOLIB
-> -	select FW_LOADER
+Link: https://github.com/981213/linux/commit/0466d6303c25
+
+> diff --git a/drivers/clk/siflower/clk-sf19a2890.c b/drivers/clk/siflower/=
+clk-sf19a2890.c
+> new file mode 100644
+> index 0000000000000..18b4fbc9aba45
+> --- /dev/null
+> +++ b/drivers/clk/siflower/clk-sf19a2890.c
+
+[ ... ]
+
+> +static int sf19a28_muxdiv_determine_rate(struct clk_hw *hw,
+> +					 struct clk_rate_request *req)
+> +{
+> +	unsigned int div;
+> +
+> +	if (!req->rate)
+> +		div =3D MUXDIV_RATIO_MAX + 1;
+> +	else
+> +		div =3D DIV_ROUND_CLOSEST(req->best_parent_rate, req->rate);
+> +
+> +	if (!div)
+> +		div =3D 1;
+> +	else if (div > MUXDIV_RATIO_MAX + 1)
+> +		div =3D MUXDIV_RATIO_MAX + 1;
+> +
+> +	req->rate =3D req->best_parent_rate / div;
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can dropping select FW_LOADER break aw88461_probe() when CONFIG_FW_LOADER
-is built as a module or disabled?
+Should sf19a28_muxdiv_determine_rate() honor req->min_rate and req->max_rat=
+e?
 
-In include/linux/firmware.h, request_firmware() is guarded by
-IS_REACHABLE(CONFIG_FW_LOADER) and otherwise compiles to a stub returning
--EINVAL.  With CONFIG_SND_SOC_AW88461=3Dy and CONFIG_FW_LOADER=3Dm (under
-CONFIG_EXPERT=3Dy), the driver builds without warning against that stub.
+clk_calc_new_rates() rejects any rate outside [min_rate, max_rate] with
+-EINVAL.  With a 1000 MHz parent and clk_set_max_rate() set to 450 MHz,
+DIV_ROUND_CLOSEST() picks div =3D 2 (500 MHz) and fails even though div =3D=
+ 3
+(333 MHz) is in range.
 
-Because aw88461_probe() -> aw88461_load_profile() requires
-request_firmware() with no fallback, probe fails with -EINVAL before
-registering the ASoC component and leaves the amplifier unusable.  Keeping
-select FW_LOADER prevents this, as FW_LOADER has no depends on constraints.
+Rounding the reciprocal divisor also misses the closest frequency when the
+divider is small (for a 1200 MHz parent and 850 MHz target, div =3D 1 gives
+1200 MHz instead of 600 MHz from div =3D 2).  Comparing the candidate output
+rates within [req->min_rate, req->max_rate], like clk-divider.c, fixes both.
+
+[ ... ]
+
+> +static SF19A28_MUXDIV(muxdiv_bus3, 0x40, CLK_IS_CRITICAL);
+> +static SF19A28_MUXDIV(muxdiv_cpu, 0x100, 0);
+> +static SF19A28_MUXDIV(muxdiv_pbus, 0x120, CLK_IS_CRITICAL);
+
+[Severity: Medium]
+Does muxdiv_cpu need CLK_IS_CRITICAL so clk_disable_unused() cannot gate the
+CPU clock?
+
+Because sf19a28_muxdiv_disable() writes 0 to REG_MUXDIV_EN, any configurati=
+on
+where the MIPS GIC timer does not claim CLK_MUXDIV_CPU (for example a DT us=
+ing
+clock-frequency in gic_clocksource_of_init()) leaves muxdiv_cpu with an ena=
+ble
+count of zero, causing clk_disable_unused() to gate it and hang the SoC.
+
+[ ... ]
+
+> +		hw_to_sf_clk_common(hw)->base =3D sf19a2890_clk_base;
+> +		/* Published first, so its orphans find it as it registers */
+> +		WRITE_ONCE(data->hws[i], hw);
+> +		ret =3D devm_clk_hw_register(dev, hw);
+> +		if (ret) {
+> +			WRITE_ONCE(data->hws[i], ERR_PTR(-EPROBE_DEFER));
+> +			return dev_err_probe(dev, ret, "failed to register clock %u\n", i);
+> +		}
+> +
+> +		ret =3D devm_add_action_or_reset(dev, sf19a2890_clk_unpublish, &data->=
+hws[i]);
+> +		if (ret)
+> +			return ret;
+
+[Severity: Medium]
+Can a probe failure unwind cause a use-after-free on hw->core for concurrent
+clock consumers?
+
+Because sf19a2890_clk_early_init() already registered the OF provider, anot=
+her
+CPU can look up a newly published clock while sf19a2890_clk_probe() is still
+running.  If a later clock fails, devres runs sf19a2890_clk_unpublish() and
+clk_unregister(), which frees struct clk_core without clearing hw->core:
+
+CPU0                                 CPU1
+sf19a2890_clk_probe()
+  WRITE_ONCE(data->hws[j], hw)
+  devm_clk_hw_register(dev, hw)
+                                     __of_clk_get()
+                                       of_clk_get_hw()
+  /* later clock fails; unwind */
+  sf19a2890_clk_unpublish(...)
+  clk_unregister(hw->clk)
+    kref_put(..., __clk_release)
+      kfree(core)
+                                       clk_hw_create_clk(hw, ...)
+                                         core =3D hw->core
+                                         kref_get(&core->ref)
+                                           <-- use-after-free
+
+of_clk_get_hw() drops of_clk_mutex before clk_hw_create_clk() takes
+clk_prepare_lock(), so CPU1 dereferences the dangling hw->core.  Clearing
+clk->core->hw->core under clk_prepare_lock() in clk_unregister(), or only
+publishing late clocks after all registrations succeed, would prevent this.
+
+In addition, the first five late clocks carry CLK_IS_CRITICAL, so
+unregistering them during probe unwind triggers clk_unregister()'s
+prepared-clock warning and leaves their parent PLL prepare and enable counts
+elevated.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211035836.2233=
-433-1-xiaqinghuan@mail.ustc.edu.cn?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-sf19a2890-=
+sysm-v7-0-5a360dda8091@telaak.dev?part=3D3
