@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955835;
-	b=nGhx9VmkRVg64UNiU/lP28Gs2rbKhaNZad3Qfm9/RdJBKVWMI7zaEkCj4GVg/xVwm8yu
-	 Jug7YNq8ICwopFFr5NcJWf2XS3V2bdpNgcnUfvi5nRbX6foxN/aoYjX6upOvsIsNsTZl/
-	 GJ12uT5Bi1LmNKewnSrST2Oo4NMiDsOBw50xiwJ0ANwxuUc1xDe67FwtTqB286PlvJLWP
-	 8zWVxeqOhWUcjT12g/gKzeRjWoTO0etbhcFxYNUY5g4Omkt7I/VXJ2myqh9zWe3aC5oRI
-	 m5L6YOSHE3VYFRHifUMoclRRUEI+3iPrIHLtKLLJ11/lKxeHHYMonDDMCTNopKz+hkg==
+	t=1796955842;
+	b=U9Pq59uKv8teGgmcArmVeszoSJYVtAb5MUAhe5XrfiSdSz0weuf24xJl/hinBL1X3O+S
+	 0SlcejeHPMu1PieRG1t8KH1y8vil9qSGXtL1i0Hvsarq0i64n6OKZiYKANkWr3QiNvgyD
+	 Whotxd2Eoezf2due03h3kOdnld/aHu8RCQH4+NskSAI92HlQ1W9Eqj5Artqp4xLyQOO7p
+	 lRhQD77G8d1NX1GV6/dnKIh0ahym2aWJPz4n8WtlzICGbkL9CHEEIYq5jXYctZYmu1kiR
+	 iH5ZJlX8116azHMKQZ6HlcjxZqKB2oOjr/6gg+qaS59J+ouppR520nipUHp7i1Edx4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
-	b=l/EeCzCBjwrJxBYdudiF2vPJmwrcQki9GXLQfWPG7ees7LD1L2K2yOPNL2ZW3tcsWrk/
-	 x/m4iFQrEk6gz78aWDUxk0Qcxftsu2daJzdXmaKnonYMe43GqcJraOYBamZouuHbsaHLd
-	 2GfuRrHgv0vN/pU0nOQ6W9PWOEiIwt6CPhM5ObwI5k1/FzwbyqukzMX+SUcF+/tZjG0xE
-	 e2Az985HTvbEVuA0PaQUX1MrWNf4AyNttvfLmAacw/is3b8LsRVGgGcuNBwZBKXm0xQme
-	 JU7R8Oq6eLxKe4TkJ01m3qIxJoTU9VlxSAidcll9Sl+7t8eq/wBH5IoH2rL8a23gwzw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y5ExnJt0qck3DRDUPFaDvu8b7KIWwdeeXU4WMSYgy3E=;
+	b=13RaowNRBHpudSD6rGM6fV/781HibyR2gGmBsjLbVhXA3TNV/Uo+8LGoVW3uLgGGsH/g
+	 1wMCXA5BAkMJkZBPFilx3nrTrwNghRhm1i32dJH4lDpvxUaysJQu6+CQuFyLH31r4otlT
+	 MLP+5LDkHAAAc1xaJL5IiYCfb1gW1bR3CPnRD42skSsq5P6VrRl2FMdXZPfa03hy4CB5G
+	 CrLgCBIa48gPTMUM0Xkij4l6hXIFnR0doE4WIU0H3QVqi8nqMV1jawUNs0Uh8aOpr21dk
+	 ZAgvcVrFy1xbRucESkpx7rwawNOYxN8AjaNu1h7B5W89DRtRAf1FnMW0Rj85Y4wGEjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tgBnawz/";
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Waqe8xge;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E625F606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E625F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4073E606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4073E606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tgBnawz/
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso392024c88.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:23:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Waqe8xge
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1068807c88.0
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:24:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796955834; x=1797560634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
-        b=tgBnawz/rLIIbOA5cozEQkmGM50dwUQ00MiF3iCMLtpXlntsAZykYA1lc8nFWVa9se
-         VpHMBadBGZkniLOTv2SjKb7h8QiGiu0OXfWAK2aXic72/JnzRuqfN24SHMHB7Ad6W1yE
-         IPAvXQjBJGWce7tWqytMmInJXgOYttz9CNrNdN1aZc/fmaYvuUtyzhZ/DaTj5KbkSLT4
-         mRRgSJjO8xz5LlxFiDkVJ/9s5SldXV945Y+boulk2N7ytrALfCBYMRBUJfN611aw/3Gb
-         zSGej3aNJZwiw+Km+R1cHMvpWr4gu348XY1xpK0QwnOjItDw8fvLNHkfWxPc4GUZnQxk
-         EF+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955834; x=1797560634;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796955841; x=1797560641; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DqV6kl7X8sAHOjEc99JXvhKILpFNrBOpfNAEY81uDUs=;
-        b=KJLyfJMn8zbGbO9kxq5L9TVM4a+aASy4+ZVJ1DNDN7+012KDf8+n0DHPzwZuJb4LL8
-         RFvYKtIsR1qAkE1z9Jf5MFqHq+gsQikYjD9IsM09Sn+QJqHRtzIxdR1URsfye5i3s3km
-         72sq1QN0XOvSv2UF7V6HlJevVW0vYjk3yRPoB1jSJLQjkx/XtqQkVNRyCmReQL23wbtx
-         px/e8QefUpqfytbiksjvWWcz7Z8Or8uaQANx1o52zbU+ir5lcq7SFbqUjHQg/PPh4Gvn
-         zRHp6GzbMHqXm7NEkX1LvmiRRQua40t3BDEJKgaZJbgpfcrCjxVR6CP61qHKj6zVmED2
-         LI1A==
-X-Forwarded-Encrypted: i=1; AL+hErGZnAa37HYE7NG55uEOghjDOE5S9Me6weUWprwBLthiWUDSA4aUPT/1zdmUZord1Ps1/wDMRqeUUrAz@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MX8TAq3g60XD3odwpIHoUq5yZ4UnbIzJMUydkpro2Y+w7lAMS
-	xfGPsw0q0fb1FWKYLM4LJell719fOY29JFVCWJaqNnVpXiD//6P81X0j
-X-Gm-Gg: AZFdTZds1zj+6gC3zIAxR9XDKU9BIpAAk6ao0Qrt0ocuFA3qbQLJx4AAHYqpBPbHSn1
-	zMA9Pdj9LQYroND+WpU2FXAvXtmI1cgkrg43b/38OeBBNoS8i1fkIDWYsCI1J+NVYBTIJiYbRpr
-	x2lZ2y8Hq4WtmK/i39c0fdp6QV7X1zPuvjGcxW/uymLPOiNUSIjICwiyUukSR1JjmEO9iIQrA5C
-	pRzZLt+gprj6WKPIrg/AkJSG/wH8rZGw/34bX2SvAcibdNaZmtMDf+iA5/nGdzejUEzttN/NMmm
-	/8RU5nxnPiNchJRaTWGtS0edVWY1MwC7aJFWB1Z9R0YWmidSSa2V2ZfWClcyJqhEA/s8WwLZL26
-	Bf36/sPDAzrO4y7mH1kLzUnHlHKJTQaYFH/17NjhBaH5feg4Q+9ZANBep1au85gKVcH/4V/CMFr
-	VF9c8OunpUC3mlVFjZhiGGZxClMIv9sSnQRiMeUpItxiL2DGqsOTETEgG465644ooCv+hCXe6Pz
-	gtK4qJn5gx4xHqF8+IT+FgX7vd57Zs/BXID6VGzg8Onq1CK1Fyf2ZPvw0YXK7wqM32j722Cj61p
-	atbEIIzyYJ0iviV/k6ikJsWza9+uZArOCBJw10xvQ2TcLW5d
-X-Received: by 2002:a05:701b:4189:20b0:1b2:48db:23dd with SMTP id a92af1059eb24-1b614db0101mr1405580c88.16.1796955833955;
-        Thu, 10 Dec 2026 18:23:53 -0800 (PST)
+        bh=y5ExnJt0qck3DRDUPFaDvu8b7KIWwdeeXU4WMSYgy3E=;
+        b=Waqe8xgeEnRCcTV+qmCYfVJEB9jCTQDVFY7uxaIsrgGbqcp/VtG/NiWL5AZtYZqtSX
+         LHn5RmXPyOZBDuJKRW0WwYJur16Vrnx01nW2QoaLzMgYkmwMFpKtrrhUCwCKA8DcPP8I
+         xD179bOXq87f4XcCCTR3vzbDwy2QoMkZsgCsWOdsz/iTgqshJJlDnODZaGOP5LzI6bUF
+         3EygVXFPV0J4wOOF002Hl7fU4PkSgjkZd3aXqpKp7XUBH97NM56IGoLBatGR1CIMGSi3
+         Vo2kmqOEUw6aBi0VrdgRuadMOkeqfQhJs6eMRIxYnW8KrkYg4gogRoASsV1IUxnmAA5b
+         wTSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796955841; x=1797560641;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y5ExnJt0qck3DRDUPFaDvu8b7KIWwdeeXU4WMSYgy3E=;
+        b=IyPCborNO5rC01TP7Ni5XSOT76xf7/Jq2PpGB0/x7/gFvkkD0g9URIzXYCYNCyXf/E
+         ZOaR3cwzi+gd/mIXk/Zx6ObEljyOoXwEluVQVEA12Zx+bGVkfHB34Xxt/yRIF0kgKG3j
+         idn3v1G8ypiAUAYeC5TaUFAdjb8WAsIcfyyqZ4QajUsDCKvsD/cneTgFNrsWRWiuwIQa
+         wtkleTjIygiAPtRjvN8fZspQxvm6KfJpVSfjqYwyTNeobSqkwBUgxar6VQVbQasr9Gtp
+         Zj4LxJnz+Fqimr3Duw19wfrM7H2F3XAwFGZuJTlEHtTJXx359o84jdE+Vd5l3RcLhSMr
+         HCig==
+X-Forwarded-Encrypted: i=1; AL+hErHiwR5aUxBAVFxbd2hb5KnnYC03OMDT2DP1dSgFXYgq9TmYdWK8Cjr25etmjLb0/UGrE2m1z6aJYPxi@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dl6EBlAvASvAYBZQTe/Vd0hv2ISERAmBOe+pBC14JzcEWUr/X
+	wHWX6lak35XtjBU4KjAwHlTmdoSo2qgdflHOrPZjKksFQJFbxCLCKW7h
+X-Gm-Gg: AZFdTZfib4gz4Zr5Cmhzr9vQXSPfug0In6EPa1QQNojnvh0kG0rg08KQFIF92TDiqXw
+	wpSMwFmprbBahTA3pQXTD992fF72iWO/rW0vG10Th4ah/mrFGTAysY1CkBHFBb6CZKK44VEHF56
+	bjIXvvz24SJtQAkJO/82qETTG9wHBiD5EHYekEpCcnMv4r4cOLhhEu6AgJWK0xqzlj7cbzQcyt4
+	+OT0rRuX/9d/nU6axVF6kQOjg/+AW/YIxCmi0ohVrTR9OUQLBT/Z3wHPaWUs2vEAhjU+6DHU87d
+	MLLFhyaCApnFk7RZt5c88R1mD6rmypRZAwb8KuiL9iJRK4/UP7VapnfkSRA6Te5Dxu7IIiauIIm
+	OUZmdarKH1HZutF/H5tlh/+BaSyb8PO4WdlZR/GF4ouGHIgIT+/jTVOA+vMkQfE8TWXcaFqwhnG
+	c0K8A+ztQMaA1I9OJ527Ucuf0vSRjuM0QCYabW9FrmpupCX+RI4GlU/f+HsDVgb41gPaGH2C4uB
+	azR4ReKpX/GZM3GBeWNR6owJHniAC4Dq7DJ1g8i3Ot1MgLmJ4RSKgrmBwQCAGNRkl12zT09Ln6Y
+	XOVqpOenTRKXhEiJauAJMST7zVzdJt3b3sXRt1LQ8Ug8b3o=
+X-Received: by 2002:a05:701b:4248:20b0:1b5:d768:4ca4 with SMTP id a92af1059eb24-1b614dae8c8mr1305211c88.24.1796955841399;
+        Thu, 10 Dec 2026 18:24:01 -0800 (PST)
 Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.23.48
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.23.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:23:53 -0800 (PST)
+        Thu, 10 Dec 2026 18:24:01 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: andrew@codeconstruct.com.au,
 	neal_liu@aspeedtech.com,
@@ -96,10 +97,12 @@ Cc: joel@jms.id.au,
 	ndesaulniers@google.com,
 	morbo@google.com,
 	justinstitt@google.com
-Subject: [PATCH v5 0/2] nvmem: aspeed: Add read-only AST2600 OTP support
-Date: Fri, 11 Dec 2026 07:52:25 +0530
-Message-ID: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+Subject: [PATCH v5 1/2] dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM provider
+Date: Fri, 11 Dec 2026 07:52:26 +0530
+Message-ID: <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,65 +114,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+The AST2600 secure boot controller also provides access to its OTP data
+region. Reference the NVMEM provider schema and use unevaluatedProperties
+so common NVMEM properties are accepted while unknown properties remain
+rejected. Cell offsets address OTP data rather than controller registers.
 
-This adds a root-only, read-only NVMEM provider for the AST2600 OTP data
-region, for BMC bring-up diagnostics. It does not program fuses. The
-binding patch also describes the SBC's NVMEM-provider role.
+Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+---
+Validation: dt-doc-validate and the selected dt_binding_check target passed.
+The binding target used dtschema 2026.4 with a local diagnostic lookup fix
+for trailing # in schema IDs. No validation rules were disabled. Two
+unrelated TI type diagnostics remain; no SBC diagnostics were emitted.
+The valid example passed, and an unknown-property negative control failed
+as expected.
 
-Changes since v4, addressing Andrew's review:
-- Use readl_poll_timeout(), delaying 1 us only after issuing a command.
-- Reject odd pair addresses and validate spans next to the read loop.
-- Take the mutex during init; add __guarded_by()/__must_hold() and opt
-  in to context analysis.
-- Inline the single-use init helper and check the failure latch before
-  every controller operation.
-- Use devm_kzalloc_obj(); drop the runtime SEC00 relock readback.
-- Replace the per-read SEC54 check with a probe-time NVMEM keepout over
-  the larger of the CONF0 and SEC54 prefixes. The binding is unchanged.
+ .../devicetree/bindings/arm/aspeed/aspeed,sbc.yaml     | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-The driver never writes SEC54 and assumes it does not change while the
-provider is registered. The core returns zeros for the keepout without
-reading the controller. I have not measured how the controller responds
-to a read inside the protected range.
+diff --git a/Documentation/devicetree/bindings/arm/aspeed/aspeed,sbc.yaml b/Documentation/devicetree/bindings/arm/aspeed/aspeed,sbc.yaml
+index b8c5cac..d8e19c2 100644
+--- a/Documentation/devicetree/bindings/arm/aspeed/aspeed,sbc.yaml
++++ b/Documentation/devicetree/bindings/arm/aspeed/aspeed,sbc.yaml
+@@ -13,7 +13,12 @@ maintainers:
+ 
+ description: |
+   The ASPEED SoCs have a register bank for interacting with the secure boot
+-  controller.
++  controller. The controller also provides access to the OTP data region
++  through NVMEM. NVMEM cell offsets are byte offsets within the OTP data
++  region, not offsets within the controller register bank.
++
++allOf:
++  - $ref: /schemas/nvmem/nvmem.yaml#
+ 
+ properties:
+   compatible:
+@@ -27,11 +32,12 @@ required:
+   - compatible
+   - reg
+ 
+-additionalProperties: false
++unevaluatedProperties: false
+ 
+ examples:
+   - |
+     sbc: secure-boot-controller@1e6f2000 {
+             compatible = "aspeed,ast2600-sbc";
+             reg = <0x1e6f2000 0x1000>;
++            read-only;
+     };
+-- 
+2.47.3
 
-Two questions:
-1. Neal: CONF0[21:16] is in 128-byte units per ASPEED's U-Boot otp.c,
-   but I found no source for the unit of SEC54[5:0]. The driver assumes
-   the same unit, a prefix starting at offset 0, and no change after
-   probe. Is that correct?
-2. Neal, Andrew: U-Boot's "otp pb" allows words 0-15 when a secure region
-   is set, but this keepout starts at offset 0, so those 64 bytes read
-   as zeros. I chose that conservatively. Can the header be read safely,
-   and should the keepout start after it?
-
-Testing:
-- Both patches apply to the base and reverse cleanly.
-- Host tests with simulated MMIO and UBSan passed: 8192 CONF0/SEC54
-  cases, keepout filler, boundary splits, invalid spans and timeout
-  latching.
-- checkpatch: binding clean; driver has the new-file reminder and two
-  parser warnings on __guarded_by(), which this checkpatch does not know.
-- ARM W=1 zImage build passed. Clang 23.1.8 with context analysis built
-  only nvmem-aspeed-otp.o with no warnings; the full kernel was not
-  built with Clang.
-- On B650D4U (AST2600 A3) v5 passed repeated, cross-pair and final-pair
-  reads, 40 concurrent reads, and a 12-byte comparison with a saved
-  vendor-derived reference.
-- Not tested: nonzero SEC54 at probe, protected-read response, and a
-  real controller timeout.
-
-Previous revision and review:
-https://lore.kernel.org/all/20261127025817.20090-1-prasanth.padarthi10@gmail.com/
-
-ASPEED hardware clarification:
-https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
-
-AI assistance was used for driver revisions & validation tooling. Patch
-text & Hardware tests were run by the submitter.
-
-Prasanth Kumar Padarthi (2):
-  dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM provider
-  nvmem: aspeed: Add read-only AST2600 OTP support
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
