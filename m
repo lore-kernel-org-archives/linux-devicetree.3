@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955951;
-	b=Bc4tzYiDAHW0mF2AoV9gAuU5WUGVIXC5fG5ZqC+wQ7cVqpEMTx1m7e9Dcsndbxeo1uLH
-	 eIV7Fh7A0WsxNrUvsxwoBljJr8NrFHnceH11FlXtWOJOwrSh+Z2LCA/izNxwfTPHfoC+8
-	 FItKBC4uinbui4jAn19K+a/xuGOdv63LbuV8+XOKObPJk5yPcX3cJoHjTeLC1vcvOncjN
-	 JedD3Zr9OuLvfvW/NWhgug+YJ0j4NIS1EJLH6MYJGmnvWzWhj+oJSjMu9fvMPoeIzZyQ0
-	 wwlBP6NsJE5pJ/LAN0UpcP1Q3RR9JZ1VWmFROULJpZfe0L42EFaw1ZDR8qhWNhKtNEQ==
+	t=1796956086;
+	b=XB+dsiShaAr5O41sNhUvGCVJXui5AYFG/8fxdoJhupy3oaUkeLLTh1wujqA9MCxZgINz
+	 VQEz9LtphMMMpWhyTPRjLY5cFXTtlPRzRKfp0l1GxjhuM/inL3h7iQjd33eqkUNZtCPa2
+	 9vaiTJMb9HAeNEOSejyZY4PpK1FkiMCw16voxD28IwsbFLv+4SlFr72MtnmVXOPasT1BU
+	 ZYYnC/R4E1cQPEWh8t1eGB447L3z2gA+Y7zhSxsVMxkk667esmPtKpTfk8c9P0BlsOdCi
+	 9fo+t88ot6vSFlZOmDu/5+csZEpCsecirW9V60i27qjFUJ52Xb0ZbI+H5mkJ0XgShxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955951;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
-	b=lEEma/mj/ll+n0XNL6bJCtnNV4TQaGtMJ7+KScw87y7eCbqJXR2SEQ4lhDb++Pfrpxus
-	 F5V0K0ewzt7phKrSzV/cEFgYcdVq2iuN5zCGSyGdbR+mhAD8xfMJh2F8ntGqPPIJi50Rr
-	 NBejNPcyscIKAoWw4ThogMPGF2WKzm+GpkjIvzU2y2t6bdHvh9pMwl17xxkoJk42ehFWI
-	 C7tIIk9AvI3cEwMbN5rCKH2O7Y24tOsVDTSVpFp7HMxBxwSz/NAww/thJyTN6qtYkEBRM
-	 4VXFNmqfdeaAej3Nz1XfJj9c8TnwVbBSwmPBiqEVtyu+SY0XfZSr+aO6BABeJE9YSQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956086;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
+	 References;
+	bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=;
+	b=XJU3XHHhZZUhviViMbcv4CzMYNSC/PBH05mU4pZpwILBxZYg0mP1Cct0Vph5SeazNZTv
+	 kRdvaa0bav3FD3DdmK4JCMlz4aopRndaPKEnv+rK6yHe8HiD6x+wB6tzoUYQUZSfPcP9E
+	 g1+KB9iWz/tdNJSHjs4v0OceOdGnfticpyqjgJNQIe2P57CL1Si8UfTR/LeSjtlXVxI6b
+	 fEhBO+fjX5K0UXFRMLQlpzgA2P5QYG9ioYGSHy5l6xDpRnGWjhWJ4ywHIoSn8jfyyZS4s
+	 SPkUfyGomvHjDTk3ShbDc0H186JFgXAbFlK3CoRr2H1rDepd+jp1ig1zbC9xW+FDA9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Zn2St3gW;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=maxwelld.cc;
+	spf=pass smtp.mailfrom=maxwelld.cc;
+	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86039606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86039606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966AE606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Zn2St3gW
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b413997581so89088a91.2
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:25:50 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955950; x=1797560750;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
-        b=ArYzy4Lz9XZL1BJNJZ2wvqHN6cBCp3PtOOc6s5UUl1jvhBo+/Fpg8RWB9boLkcyjz3
-         OtfcFAODkW2Rp/LJ0gKAJaTkg5pHQYjAwHU+4bZxB7BVdK5BGa76klckZZ38xAP23laa
-         l8RqSLK0mNfXwoXUGFr84g8EnEVTHYalipK2arMhWzwBF0u99P2jhtgKTrt4m7LoMx+n
-         INAbD075lhIVT2N2ZE2xcvpShU9KuTfplHp6oMMQbcG3QdaJX04gbCAs5J4f+vWlMdqN
-         Bk3sTDiYAR9yInZENhCt5Dth6prPiKIR8OVRPpzXC6WDitgFhI6HNuBpVPKHKf8g/7Y7
-         dJPA==
-X-Forwarded-Encrypted: i=1; AL+hErFn9TiA0eQhXGI2ViyCSNVvfJrbomEho6+pEehPqQhifJEo5aKzmq4S1IJ/mFnAcivlquuvRg6aARDQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzMg7jJT8zmxPXBndGIWpCIKmS03C6XEbj5Fqe/cb1eCh0i/T4
-	awDE9Qn1rxAgwvWppjhJEZa0JDSv0g6NJ8zsRcYGL/PKRKtlpvS5WVZWxL5tlUkv4QZhqu4hG6G
-	YzElTU5ShXLJHxuYgixHo45eZlc/puyjTlzUPmy6Zbsb9pBhKk0BWrlvf4cSpH/KGW/SEP7KW2O
-	fyzBlCsqjh8ftIa7AdRcag2i0fausTA+n1yhc3ajdXvRedZ0r4Jokqm7BXxLRfvpjlAVO4gy3N2
-	/fh6duUEBeNri/aEw==
-X-Gm-Gg: AZFdTZfVQSPjU0QwQstcYpCIqdQG5QY95lLn20zXOcUdKpF0hONQeiV8UHc1RBJuKHg
-	UVf0tzPWrrJ+oYr+636H8wjJJ5iRFAgQpTmTTWfdT4we3fxVEYiYX7I7fonfphJElMfu4luTRkR
-	hU39LXyRaBbLn7ubxgOpZ6OnY0f5l2G9QT+qSS89wklwFwZxenDCvrFQvZlyczkFqS5ORamlncf
-	7Nu0RhCTdfLIzakUydN32+JhJBeLHAK+fDAUMhF/nwOhTLzqoemW/W7H3FRpGklFmVbAS7+zpVP
-	cmj+/i0qh3PiCNx9ojGuFdQZ4jIUUfIfYMDplRNIZe+clb9viQ2AAFjrj0D2qqxsrbUV5iqZyst
-	cLtUuOBpmATwo5KwTTuy4eoIKeJMlJyISQArChHx+BogHpn0lM4QoC71CaREMwbp0SrZIRhkDxl
-	3dEaw0FMfUgBHXhAhfgJQkLZaAVt3sUEDGzhC3
-X-Received: by 2002:a17:90b:2e51:b0:3b5:7edc:2f7b with SMTP id 98e67ed59e1d1-3b8ba851552mr744439a91.45.1796955949748;
-        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e59d5sm195567a91.2.2026.12.10.18.25.49
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b75ae54f09so3293157b3.1
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 18:25:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796955948; x=1797560748; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=thMNU2NbMb4WvBI/Tp45nohHWRv79FwL0SnRwuSJ5E8=;
-        b=Zn2St3gWMLwk++8lL4bju0C9RROBgt/SY9gVm4PCObLv3+5JzdImhuWQWT5x3CROX0
-         l69kwRtfBQ9zm8tYVB8WC79iLr6oZxK/VJnHWXegId+AiidC1L9ld3rbsWIeoz3ShCrr
-         RDOD4mkcoMvmfJaM5yMG+vw4lkhDSD5qG/GB0=
-X-Forwarded-Encrypted: i=1; AL+hErHXY09JTukV6cbMzagB686BLvAogbdCt+0i+pL9a5RxgkfzswMOfwqiMfQBRELk5SWDx5QPJkXRUgfK@vger.kernel.org
-X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id 00721157ae682-8b75e981aa6mr7855027b3.2.1796955948508;
-        Thu, 10 Dec 2026 18:25:48 -0800 (PST)
-X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id
- 00721157ae682-8b75e981aa6mr7854907b3.2.1796955948117; Thu, 10 Dec 2026
- 18:25:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica
+DKIM-Signature: a=rsa-sha256; b=JNsFG15ZWwFkKh/7tp22bP7HnuwGv+Nf3A5d1FJI3v0qeu8xg+fji9ATUO8yakLMIJhHbvhoiJ9kTDTsCuEE8ZjbzSH+7QmQ9pFQrcIhvfq0C7jXO6CA9rcIXBd9JiHlZHLBPWvTlM7xGr/I9geCkTswNuQ4nDVnJytSq3dnZDZN4CJs74E9U3uDEw3SgRcelYYJvmruYKRHVKH3p91yxY1zi60HFl76ixtoqDb+uMGhDaYRlB86D6eWAo3DL8bj0fon8p2x7wgrY1kw4/C5AkGEzv8fHGvDAhgdecoEJoIOItwT0B4qOXTLmm+PKRxAI9kcXo13zRSaO9j9kUJliA==; s=purelymail2; d=maxwelld.cc; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=wIDZoicasVn8dUn32wE0opilHVyeHLbsYkvBJV91SPRp3W9OQu2FrWoydclhBFPjPtINXLaD7efP022RmyYp/2FBD+w35hOek4NqpQI5WrwEKxLFfYre3i4Z3r6xx87gUmGRQRC1g5oJFZqhPVfYVTLfLeL7uZzbtXVwlrgRWTqCYwzFuO5M9GZ5cKMBaDz12ni6A9o+HiMNWHOrA0kdTh4ViqwNK1Yr/x+xJW5NvQ/Rpaf4CUcZizqCjWNyQLol7l0ZworJEqE5oks+06Caia3K8fMVO2tjU7MQdVNq/jMDHgRwEjopMSV8HM6ylQybJ+yHbpLn7obEh4nU2S5xTg==; s=purelymail2; d=purelymail.com; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1013395:40550:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 812241777;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Fri, 11 Dec 2026 02:27:32 +0000 (UTC)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -97,187 +52,67 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com>
- <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
-In-Reply-To: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Thu, 10 Dec 2026 18:25:36 -0800
-X-Gm-Features: Aa3M54qey0sLcFV6Q51KX98vOTed_fQ7DozfbrlST7aromNAq6ixBZ3o-cRUPug
-Message-ID: <CAHi4H7GmEmaPwHnyWZZTF7xjt+rLzxRu=xnoM4boCWkEc=Sc0g@mail.gmail.com>
-Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
-To: Linus Walleij <linusw@kernel.org>
-Cc: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="00000000000001260a066252691f"
-
---00000000000001260a066252691f
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 20:27:31 -0600
+Message-Id: <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
+Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Aurelien
+ Jarno" <aurelien@aurel32.net>, <linux-hwmon@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Jonathan
+ Cameron" <jic23@kernel.org>, <linux-iio@vger.kernel.org>
+In-Reply-To: <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
+ hwmon_device_register_with_info()
+From: "Maxwell Doose" <maxwell@maxwelld.cc>
+To: "Guenter Roeck" <linux@roeck-us.net>, "Miao Tianzhong"
+ <3514767322@qq.com>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
+ <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
+ <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
 
-On Thu, Dec 10, 2026 at 2:52=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> Hi Wadim,
->
-> thanks for your patch!
->
-> On Wed, Dec 9, 2026 at 9:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> =
-wrote:
->
-> >         axi@81000000 {
-> >                 compatible =3D "simple-bus";
-> >                 #address-cells =3D <1>;
-> > @@ -126,6 +134,19 @@ bus@ff800000 {
-> >                 #size-cells =3D <1>;
-> >                 ranges =3D <0 0xff800000 0x800000>;
-> >
-> > +               twd: timer-mfd@400 {
-> > +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd=
-", "syscon";
-> > +                       reg =3D <0x400 0x100>;
-> > +                       ranges =3D <0x0 0x400 0x100>;
-> > +                       #address-cells =3D <1>;
-> > +                       #size-cells =3D <1>;
-> > +
-> > +                       watchdog@80 {
-> > +                               compatible =3D "brcm,bcm6345-wdt";
-> > +                               reg =3D <0x80 0xc>;
-> > +                       };
-> > +               };
->
-> Is the watchdog really inside the timer like that?
->
-> Other BCMBCA platforms do this:
->
->                 watchdog@480 {
->                         compatible =3D "brcm,bcm6345-wdt";
->                         reg =3D <0x480 0x10>;
->                 };
->
-> There are indeed a timer at 0x400 as well but no-one
-> bothered to register it yet.
->
-> The Broadcom people should confirm whether the watchdog
-> and timer are really related or separate units, because if this
-> is better all other device trees should look like this as well.
->
-> Yours,
-> Linus Walleij
+Hi Guenter,
 
-Timer and watchdog are two different blocks in the bca chips.   Agree
-watchdog@480 is the right way to define it.
+On Thu Dec 10, 2026 at 11:04 AM CST
+Guenter Roeck <linux@roeck-us.net> wrote:
 
---00000000000001260a066252691f
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+> Hi,
+>
+> On Thu, Dec 10, 2026 at 08:24:21PM +0800, Miao Tianzhong wrote:
+>> From: Miao Tianzhong <3514767322@qq.com>
+>>=20
+>> The pcf8591 driver registers its hwmon device with
+>> hwmon_device_register() and creates the in*_input attributes by hand on
+>> the i2c client device, so the attributes are not available in the
+>> standard /sys/class/hwmon directory.
+>>=20
+>> Convert the driver to devm_hwmon_device_register_with_info(). The ADC
+>> channels are described with HWMON_CHANNEL_INFO() and their attributes
+>> are created by the hwmon core. is_visible() is used to keep the number
+>> of exposed channels in sync with the input_mode module parameter. The
+>> custom out0_enable and out0_output attributes are kept as an extra
+>> attribute group on the hwmon device.
+>>=20
+>> While converting, check the return value of the initial control byte
+>> write and of the SMBus helpers. A chip which does not answer now makes
+>> probe fail instead of registering an unusable device.
+>
+> Do you have a hardware monitoring use case for this chip ? It is a pure
+> A/D converter which should really reside in iio. The only reason for it
+> to exist as hwmon driver is that the IIO subsystem did not exist when the
+> driver was written.
+>
+> I would very much prefer a rewrite as IIO driver if that is possible,
+> and declare the hwmon driver as deprecated / to be removed.
+>
+> Thanks,
+> Guenter
+>
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-D2a+yW4CY/JdI5iGbA6s9MsVaTtoaayjJLDahLb9vUswGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjExMDIyNTQ4WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAPF9RAecM1zMht/NR5ddEVFFoB9tpGN8tZbQI
-1gYAZaz11fpa+VX2MmM2LUUFRP+tOC4Wcol32mpCOuGLigN9PNv+GJ88rGd1sk34iaJ1zgBoOivU
-eaDc8w1VMccQ+L4OUy3mxNTA/K3AGtIpFhguj3QXhfCcN9zBmbfC66Z58VD7zAr44iKt0YV9m2Bu
-XS0iVvwOIAwtQzniKYI9USQy798cgnfYmZg3QIl1Q+A46wxhI1HmMIPF/IjxmEzZwKUR5WBVEJGm
-Qab/Rc9jS0SeRcOb5EkqYjwW9D65ownVAWEoJI2PiKl9ou5ajpVrGc9gp2p+wyX6j3KK7/fcr5cw
-xQ==
---00000000000001260a066252691f--
+I would be up for rewriting this for IIO. Anything to note about this
+specific driver that might make this complicated?
+
+Thanks,
+Max
