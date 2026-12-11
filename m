@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009365;
-	b=0YsiOWbDrsm27muVpa6sxXuyVUHKQUU4xe/eM/FWyiAIkuoos8+i2YvVa1NkHCDzLWrE
-	 9VcpHh7hhwq2+NXSrSlAjQ9hzn5R62cHpo96y0tFivSjLxYby5svgrxL9OCb2VOXerYxk
-	 jMG53VJOeAdqQdSBwoddq+G6ZC253q7kqZM2Mij5whWCO0xxTvyu7PHWWOR4JY0jZyZJt
-	 Lm5SRiK/yeHZ2ab7dBIBToIcUMbvQ/kqQPF7cN3VCcYWM8AURMqsNWpBVKJTyly6Vj9CA
-	 UTi4W8xHXH6efxwRZULtjohQxI1gppw87G77hQ5HyplWcSZVGkX+OjeFGa4vL2iX8sw==
+	t=1797009367;
+	b=5eFf/66Hwjmb3PtJuFiwSsQQbYyApfqxfMAqxtLY7J5bbWchvZ+dApLgHtP3p5uEaz+j
+	 ABpGmqMrBmCfJzgRtUb5S31yrMpwC59SHU7g/RPqXeUJpLRA3s+ZIsCQn3J2toju5NvOG
+	 qMa0eZJBzBdIyH2IcLLlJTT7q9gUojEhlWcRx44ubg6VzzgjK9zS/50JQ4SFzeGofIm5W
+	 784lC4JgQofeKAO+WnnLxu+5FKZ9pk9WVNSQYY4WUhysz7V81GQ49Fo8A/FnuL2OGb1mz
+	 KEzyF/YFv0zyd7j1EfGlS7Ofk8aCc2G2FZBuzxVmtRpBCfkXbv308NpLu8sAhSH3i2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RJZMoCppt+2T+l3I5hCWtxUrouqLAW3z68ObKsBVkwg=;
-	b=pmwGhHy7Ibn8y/hRU9HOJNutB9IXjqddA16Mna2gZABDmT5d103p86eBrYDQvtjTnUCH
-	 qXmiJvqhMebm3dZ3jobdHKx+UoRvftvwC2+zLdgSSm22+T7LwYPakeogPtbe14a4ZSnQ9
-	 pV2UxPSPgpEWR96JWf+kSxJZwfX62GL2YkQQ+PURJGWkNAldLHdtO3PtybqXZsz8kmiJ/
-	 pU4VahL2xDNL7rPJGEBEhnB3ild6RsQPlBqzmwTPRVGqv/2o875JxEJ7dYnpIOjmOwNpx
-	 SzmMr6bSUwvP+xOM8sa51dJZI9Hftznm4j0yQYre6N0u0Nlb5rWVYzVODrOu948sJ7w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
+	b=Lc8Pz4Ruh+BxvaU0GPy83kPpDapkwrg29OVNTmxlCnIGfyfTxFd7T+SahEQU27DSlMGF
+	 sSAqGMbFrvKU2XizbjCpt0t+xNFagznAXoUxI6NvryKh/YjnCRljXuF61jAe4kpM6XO3/
+	 kqkjG6yLvqzE1PctfL5ocNQqOVcbhogVzYz+V7LBekFUxOLbZibakY7R4cCAcuvhZFgy3
+	 uFJBGBace0SOOKtItZJCOpR6qHJ1LfcJI4OPnkQGY1rj0UCIfWUjeD6cDxYTcDk7cnIxE
+	 5Fyrjn8o3h9Vq1TintaADnrEke5KwMVkh6jevqtMspTs+ZLdPKTs65x+ij3CbuGDyJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kQXiyI1O;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+mBEcOF;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51720606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51720606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05B6606A32F
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05B6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kQXiyI1O
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so10961225e9.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:16:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+mBEcOF
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so10961405e9.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:16:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797009364; x=1797614164; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJZMoCppt+2T+l3I5hCWtxUrouqLAW3z68ObKsBVkwg=;
-        b=kQXiyI1ODhTQf7z/SNOTLUhdupOSOPeudv2BeDYGJ9Hh1/pVTutXfZz5RSEdjEO068
-         1kRmketaTitMgXnimwuG4JdWLOCaFSSVm5zoAw4gEoXqRnP3sNLa+EMQEHJO4zptlIKt
-         aVaAkTHBp+mTmGCZiTNIZkwMCNcKiPRrolf5tM8K46JPAF9E7N/aPb0Xze4Rm1vMullh
-         NXAa7rFWyqw/jek+SKKvnxigZ9w9fUyG+ezmfs+DlDzvMyJt2GFt/35tsM0zKjeP5Z5l
-         IXqOobguNyP7AP+bJT8kP/kKXEFcVQ2ZpxtSKuoQ8jiu6iC5PQ1bvR3K2+GDF2Qh6FM9
-         YOQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009364; x=1797614164;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797009365; x=1797614165; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJZMoCppt+2T+l3I5hCWtxUrouqLAW3z68ObKsBVkwg=;
-        b=EpzmUvUHx+DaBlbnEHf7+MOIEL/7kuy55ilEENpz6ARs/bMHZwYNeSrF0VTZbXLnEA
-         pd5IyfwmXfXl8s/TuDtjFVDUHcY6e6beiwkee7XbZMY4UcACnjqjfb8ASbtYtTVEV5aM
-         NBcg3C+5DytIPoo9wGpULteANS7gnvzZtFOWCxHaM8R9kvcNlSrz12qjey2a9mjtCFWP
-         zgu4MGO42HbrAplFXhXKXRoGTOcklZrvNwDb8kq3U9diunh0PxCbYa6kiHXG13R2bHsZ
-         dAvCFbLdvSdd/VMdWC/4zVnQbrWFBNXC41EA1lY/EkK/GLVitAzVP+RNkUIAMDm/eprE
-         ulyw==
-X-Forwarded-Encrypted: i=1; AL+hErELwvKlzkmQObDvQNDY1vOCd42VbJE3Y3HbUQWYyCzIaZmVccoBdWxnaW6qnuBz8NQIYTef00t0LCfg@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rm5OPqjJsKIw3RoH3kl46U4uDrAHi7+kkYS54ezmqkKoEsoPS
-	Ex9g07gD47GKDDin6KfrOTKSddQPtbMn1vqPunexsr33OoarU2623wH3
-X-Gm-Gg: AZFdTZeFJ5q/rEIIDdZ+B3btEeSdc0UeLHcLfc8lNvLuF/1LN9G6i9GRpsZ0V77YqHM
-	Trf82p9r/vc46yF62k6vKJJcMUiUWojOUz4WwOLFeEIVmQ/Kt2bdsvVU4XR4K0IE8HRhxuALvlC
-	aKE7xmakIrMleO20oeayjbzar1wYdieGXswO1T2fZx7oY+S398VkFryON/5TTJsyOasEshaOTsN
-	e1rGZnbhFis2d37CNBPRlK8NbZgg/3JC72hfK/Lkz+F9fjQv+tsSLpWFqrA4glI1hPNZn+vLBMg
-	mPSZjGetWh6tCvZ+VuUFTUwtI7I/71utxJ7egtZsOzLEdt1VRU8AYv8igDP3wNNCCk1A0IhBv9J
-	4/hRT+y7KHpv24zvSiB41V7u+gytoPCuInPHYxPjyXyLkpe23nkDEao3Z8GirGsKmENsETgLnMb
-	Hppy7PbNlwJR5tjJDUiQ97kKjuqwn7zYVrZNi3A1MO3fdXy1jMSsjcxTycpCWygMC6vCaScbByr
-	+2m/aXt2XsxAGwwQvcHHgGssEr88aDg3T6/ByDHcr7CbcGTge6s8IhvrA8kDFGTd8UogxDZ3rh1
-	g6HxdNUFU91/Tsrot2yql7/HJzjMoZlkvpjG9xpDjWOG8botQ+RvGX6Conm3rJ+S+vMJQkh/
-X-Received: by 2002:a05:600c:870e:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bc28255814mr62876745e9.8.1797009363627;
-        Fri, 11 Dec 2026 09:16:03 -0800 (PST)
+        bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
+        b=y+mBEcOFUv5F2skaHt/mL9MOk0RPeBxi8JIwIp5/PrAyqi5CKDzD1rjeEExB1SA9NN
+         yXjy/iUi8myixNmS9zMuNfdYdcxsgkb4PZOsV36RfnOFBOJLxtz6bLpvrOs8QhD5Yz9A
+         UslRrBanQZqLLPh77FOu86CIIQj7FLpTXLs6MJFRcbv/oRxVOsTt6mbSkJtGuWwqfPyk
+         33fkrs6N3bpZjjXh9QORi6/6RmlevtOCJcRYH+gE7od8E2fT/Ta0194vuIZmLbZMqFbI
+         HtAyhxR6tP9E3ROfMYlV6yakl3IHLObjXVskO5sceEZe0Rh2xDbF41YrLrE20ZBm8oi0
+         G9KA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797009365; x=1797614165;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SBVldcJui5ZVanI2MxBuog7Bh+td8l6BCsNDRS+rGgg=;
+        b=UKSxs1pr7TXzBObn8V8CLN3uSlw3mPrv8oK662cVgCWcxbz8sKkb/n+tzNtFmtXMgr
+         1dLkheyJ7mXVpfCNb2oCa4/QjVT0/o1WZnyB7/FJuv+b5szB4OijE/X2istnztksJzAL
+         QyqcQrSYPqv37+19G6R6+UxBR7doWUKqrObW6hrrEC27Qt9xJw93ipXdGtgjfdLStjfC
+         dyq5nbiN7GSKKmlsS/z1kxz053uLdYX/n1Y6aFBRjN3HhieVIp414LyE4p58g/MHtw/a
+         fy3nHPDJyTk/fYmU4mMBnwszyJRL8QuS3Zd1XLmV51Tf8CturP3OYNQOeRwrdcER5tgh
+         0bKA==
+X-Forwarded-Encrypted: i=1; AL+hErF/l47FkOpgWMzXiDUfI8+9ZrkGr20DWvNQcp6RlowZTLm3szzj9w8MCW/J3+aGBQaTQFC07qxvKNtA@vger.kernel.org
+X-Gm-Message-State: APuU4Z+u9K5qI2Qm3NzdcOFDiBiYZhoY1yntqICTcToUHkRLcnTEw0ia
+	Dk+p3Gs9ncuQ2reZMLdxSSzGJD0TP4Qms3FN557+qnLJNdZm6ey9l9lb
+X-Gm-Gg: AZFdTZciwOTfiWvHm9P5r3KL553p7GsCu6A8QM8pQKY/PMpGG46gt9XiHCvQ19WztJe
+	SzJkC+9Cwr594lY8uRd7Qi2XYXEUP+t7KysDGtYYLYE1jFTDLMNVKwAs+Z4YVSmhC4L3s2s429Z
+	koHih5rlM/6sjQt9Pk2/NcEWpXufLtQCsCi+TJtKhLkkxCc3+L9J3aAezVU1cypYXdAGIF+KQ4T
+	VLVvJGmahvKr9Bhlr/krsStLwyYylts4enCTH+AAbYZFvzeIjlafHqN3nyrRA/+FjyhmbFRlDC+
+	L/ufSHHS6UCsK1BW+qvs3AW1f8I5pu6tqRyfnK9GTeOKMw2z12qeVJoHye72nb2I0juYDL27jag
+	c+hirZIaAtMDo/qHauijG8yWrC2RvQvb1KaD8PChse2/iI7c2DUpH6Ff8ECRpwvwxGu3raf3QH+
+	hx5L3DD0603KBWIEf75brHdc5INyNWtTKPlUCwhvbbHtMSvAW3poceYqe/G4qHDYkd1m5+9DNAR
+	PwA446lrrLK20EnrIciLA1QEjqWqda0Idw2F6zv4B5LGoAKEdVVxkSk/COBjwnHkcGAkdu4e8g5
+	w6qMmwy/eovxbC3pFzMsWnvexxdu8RmzVIbum+aTioV8C+cAccq/
+X-Received: by 2002:a05:600d:4447:20b0:4bb:d92a:6d9a with SMTP id 5b1f17b1804b1-4bc279f7fe6mr50149115e9.10.1797009365144;
+        Fri, 11 Dec 2026 09:16:05 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm51405225e9.14.2026.12.11.09.16.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm51405225e9.14.2026.12.11.09.16.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:16:03 -0800 (PST)
+        Fri, 11 Dec 2026 09:16:04 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -88,10 +89,12 @@ Cc: Daniel Palmer <daniel@thingy.jp>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] pinctrl: Add MStar/SigmaStar pin controller
-Date: Fri, 11 Dec 2026 18:15:59 +0100
-Message-ID: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin controller
+Date: Fri, 11 Dec 2026 18:16:00 +0100
+Message-ID: <20261211171601.2032235-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
+References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,67 +106,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a pin controller driver for the CHIPTOP block of the MStar and
-SigmaStar ARMv7 SoCs, with the SigmaStar SSD201 and SSD202D as the
-first chips.
+Add a binding for the pin controller in the CHIPTOP block of the
+SigmaStar SSD201 and SSD202D SoCs.
 
-Each peripheral has a mode field in CHIPTOP that selects one of a few
-sets of pads. The driver has one function per peripheral and one group
-per value of its mode field.
+Each peripheral has a mode field that selects one of a few sets of
+pads. A function is a peripheral. A group is one value of its mode
+field, named like the datasheet field: UART1_MODE = 4 is "uart1_mode4".
 
-No pin controller for these SoCs is in mainline or was posted before.
-What the driver reuses:
-- the pinctrl core: PINCTRL_PINGROUP(), PINCTRL_PINFUNCTION(),
-  pinconf_generic_dt_node_to_map_all() and pinctrl-utils.
-- the shape of gpio-msc313: one driver for the family, with the chip
-  data as match data. Infinity, Infinity3 and Mercury5, already in
-  mainline, can be added as tables.
+Only the modes whose pads are bonded on the SSD20xD package are listed.
 
-pinctrl-single (bits mode) does not fit: it derives the pins from the
-register bits, but here the bits are mode fields, not pads. The core
-could then not see two groups claiming the same pad, gpio-ranges could
-not map pads, and the DT would carry register values.
-
-Sources:
-- the field positions: the SSD202D datasheet [1], table "CHIPTOP
-  Register (Bank = 101E)".
-- the pads of each mode: the SigmaStar vendor kernel [2],
-  drivers/sstar/gpio/infinity2m/padmux_tables.c. Where it disagrees
-  with other tables (PWM3 mode 3), the vendor PWM driver of the same
-  tree confirms it.
-- the bonded pads: the datasheet pin list. The first 58 pins are the
-  pads of gpio-msc313 for the SSD20xD, in the same order. The vendor
-  names the UART2 pads GPIO8 and GPIO9.
-
-Tested on a Purple Pi R1 (SSD202D), with uart1 using "uart1_mode1" and
-a hog of "uart2_mode2":
-- the bootloader leaves all the mode fields at 0.
-- the driver sets UART1_MODE to 1 and UART2_MODE to 2 in the same
-  register, and debugfs shows the pads owned by the UART and the hog.
-- sending 0x00 at a low baud rate, the uart1_tx and uart2_tx pads read
-  low about 90% of the time (start bit and 8 data bits low, stop bit
-  high), and uart2_rx does not move. With the mode field set back to 0
-  the pads no longer follow the UART.
-
-The DT nodes will go to the soc tree once the binding is applied.
-
-[1] https://eaw.app/Downloads/SSD202D_Reference_v04.pdf
-[2] https://github.com/OpenIPC/linux/tree/sigmastar-infinity2m
-
-Angelo Compagnucci (2):
-  dt-bindings: pinctrl: Add SigmaStar SSD20xD pin controller
-  pinctrl: Add MStar/SigmaStar pin controller driver
-
- .../pinctrl/sstar,ssd20xd-pinctrl.yaml        |  88 ++
- drivers/pinctrl/Kconfig                       |  11 +
- drivers/pinctrl/Makefile                      |   1 +
- drivers/pinctrl/pinctrl-msc313.c              | 810 ++++++++++++++++++
- 4 files changed, 910 insertions(+)
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ .../pinctrl/sstar,ssd20xd-pinctrl.yaml        | 88 +++++++++++++++++++
+ 1 file changed, 88 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
- create mode 100644 drivers/pinctrl/pinctrl-msc313.c
 
-
-base-commit: c0bfcf2e2b6af52df7b28ad3ba5b63b42cddba7d
+diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+new file mode 100644
+index 0000000000000..a59ba5bebb3f1
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
+@@ -0,0 +1,88 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/sstar,ssd20xd-pinctrl.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SigmaStar SSD20xD pin controller
++
++maintainers:
++  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
++
++description: |
++  The CHIPTOP block of the SigmaStar SSD201 and SSD202D SoCs routes each
++  peripheral to one of a few sets of pads. Every peripheral has a mode
++  field: 0 leaves its pads to the GPIO controller, any other value selects
++  one set of pads.
++
++  A function is a peripheral. A group is one mode of that peripheral and
++  is named <function>_mode<n>, where n is the value of its mode field.
++
++properties:
++  compatible:
++    const: sstar,ssd20xd-pinctrl
++
++  reg:
++    maxItems: 1
++
++patternProperties:
++  '-pins$':
++    type: object
++    $ref: pinmux-node.yaml#
++    additionalProperties: false
++
++    properties:
++      function:
++        enum: [ fuart, uart0, uart1, uart2, pwm0, pwm1, pwm2, pwm3, sdio, i2c0,
++                i2c1, pm_spicz2, spi0, bt1120, ttl, tx_mipi, eth0, eth1, ej,
++                dmic, i2s ]
++
++      groups:
++        maxItems: 1
++        items:
++          enum: [ fuart_mode1, fuart_mode2, fuart_mode3, fuart_mode4,
++                  fuart_mode5, fuart_mode6, fuart_mode7, uart0_mode1,
++                  uart0_mode2, uart0_mode3, uart0_mode4, uart1_mode1,
++                  uart1_mode2, uart1_mode3, uart1_mode4, uart2_mode1,
++                  uart2_mode2, uart2_mode4, pwm0_mode1, pwm0_mode2, pwm0_mode3,
++                  pwm0_mode4, pwm0_mode5, pwm1_mode1, pwm1_mode2, pwm1_mode3,
++                  pwm1_mode4, pwm2_mode1, pwm2_mode2, pwm2_mode4, pwm2_mode5,
++                  pwm2_mode6, pwm3_mode1, pwm3_mode2, pwm3_mode3, pwm3_mode4,
++                  pwm3_mode5, sdio_mode1, sdio_mode2, i2c0_mode2, i2c0_mode3,
++                  i2c0_mode4, i2c1_mode1, i2c1_mode3, i2c1_mode4, i2c1_mode5,
++                  pm_spicz2_mode1, pm_spicz2_mode2, spi0_mode1, spi0_mode2,
++                  spi0_mode3, spi0_mode4, spi0_mode5, spi0_mode6, bt1120_mode1,
++                  bt1120_mode2, ttl_mode1, ttl_mode2, ttl_mode3, ttl_mode4,
++                  ttl_mode5, ttl_mode6, ttl_mode7, ttl_mode8, ttl_mode9,
++                  ttl_mode10, ttl_mode11, ttl_mode12, ttl_mode13, tx_mipi_mode1,
++                  tx_mipi_mode2, eth0_mode1, eth1_mode1, eth1_mode2, eth1_mode3,
++                  eth1_mode4, eth1_mode5, eth1_mode6, eth1_mode7, eth1_mode8,
++                  eth1_mode9, ej_mode1, ej_mode2, ej_mode3, dmic_mode1,
++                  dmic_mode3, dmic_mode4, i2s_mode1, i2s_mode2, i2s_mode3 ]
++
++    required:
++      - function
++      - groups
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    pinctrl@203c00 {
++        compatible = "sstar,ssd20xd-pinctrl";
++        reg = <0x203c00 0x200>;
++
++        uart1-pins {
++            function = "uart1";
++            groups = "uart1_mode4";
++        };
++
++        sdio-pins {
++            function = "sdio";
++            groups = "sdio_mode1";
++        };
++    };
 -- 
 2.53.0
 
