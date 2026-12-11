@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997544;
-	b=ReclmkKoUPbvr29bLdbMM1DCpoKeYL1Z+zxBcuS/fQoArdtjHEN1IHxgNyO2e6wJLNoA
-	 IhJ7I+QLo3LzPSDoRQgyrjNQzRj2ymMhXfcAnL9QFfglpVs+43YqOwp/+klJFz2b0nSBm
-	 eVLKR3+LWdjMQVfgdSLpheJRMymIFs2FohIpAFV/zqA5iOwkl7n83x5h+6rbAYe/aGNbe
-	 63FULkkCk+JIgbUm4ls9o/NaaKYvn/XhTVFzaIg97qAKKQLteLPunL0NwMucoBeDJTzvK
-	 joY+U+kSQCDKv/LE2wkV6w496ipBtQdzNhBjpChgcFR+JZIljtLuYfaZY7dRO/yK82A==
+	t=1796997574;
+	b=icdMHOGEKqrdIIss3Ri42U/x/sUdzo4CkpmJe0F24bfTcLiylZco13x15ysoU4aL+DJl
+	 LG1mz14T3mv81HmJn1oY5f12NwpemD5Fm8W8mDSIo4IkbXEaIx3nAnW3EtZbWiutAG0Jc
+	 ppjrKcq6k0e1DOZxO410vabehpxRoC/IoFJImHYXFsF8Jex+yFqNI4KH6jB9KmjsNXFX7
+	 yCvv0jadf+ckNOFfPsXmobCdnJFj7enaAE1OxlscTSgkVE6Q2bEKqgu3Kirwwm4/6oOeJ
+	 LIM3tx6nqILtXKMV8uJZ5RkVclDFb8oQWkkBC2PwXJ5SqelNzb60kI8hLyASPWLESMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997544;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PeklcHvRFqSltq+gsXgLQxAix+ObqCizJMgb7rRTLcQ=;
-	b=yj1azakoe8xWkjDbxXARjxz+AzAfczdc/rSuzFVty53ZwikH+foCnuz3s/mR9cnY8J5d
-	 bsW7uDgDII4G1XFc+JponJumU8lxy+yHdSP+FODQMnrlhMwiqghb1TYRk6ZSBV++e4dw0
-	 xOoYFrRthiaOxi6DFng1F+l/igKvtzAaTktAkIaqDtdZepX2k6pwx84BqOlsiHgEsRhHs
-	 j6I5gkh2oAhxugCsOohYFcYxsoKcqKJvbQdiu/khjMXVPPsT9j61qH4VBIYpQJhXfOwn5
-	 Xys+D7GxmbvDptBKd1LGNYOwHj0DdaxROFN2guDzBtYz3YedcYFhXSn1NuK4A8RJCwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997574;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3/VomKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=;
+	b=CnYvwC3tXdP9luaaQ8cxpVur87ln2ekvWX3VOzJL17Waz7i5vaJ5idAxCSx/3D92C1Xj
+	 4CJtRMdHR3DIh06/f9n9GmJrWa3x0qFVvCyIS1NRQpcOW9UIzpke8I2zd+mbBPFN9W7MQ
+	 AchJK5daAJWrFYVH2egxNccjMQDynj2fLkWLVB3cvCVT7Y5f4x2en7m3aowXkM/v31kcF
+	 80HMjykWjQ4tN1H30g/ab5L8zpxaG7tUf1uQtjPGkNwph45rE4yhTqn8wMFTQeXFQ1Bzm
+	 gN2tQ3ehvspVUopq5zZmICoLwn8OWiB90hHjyQYCq+vE6aTY3Vz/LHjhaUdCovdX/hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psi3q03c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E829606A330
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96956606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96956606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Psi3q03c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62EC1F0092B;
-	Fri, 11 Dec 2026 13:59:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997544;
-	bh=PeklcHvRFqSltq+gsXgLQxAix+ObqCizJMgb7rRTLcQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Psi3q03cUC2Bwxnp3Ka/Pi6B7B4EAJDQp23kPjp5INtiOV+DecXyrImyNNEQkr/ti
-	 r33Srl4kUaOZ0amJ5PtW0xgs6pcl894KzGZ7rxvjsIQqg6nqlEhQbaAaGK6uk9BgpL
-	 EtlUlWg3/9S6HNBFnDm/kdfGPtOu+Uhfsk6jyEYnQiZ92mQNg9ax7AQ97eD09HcjXr
-	 iBoAcj+VSbSzJUkMofsiy7hRiJK9zQApXhZBv7lKs3JTFUrpHs3PFN9HT+D7T7SVxV
-	 N2MzBnyDRyA1jjvatOekRqrHBa1+v9riAC4OeSDt0FZSG27oQWILZpEpv6ht3SMI/e
-	 4dTwxHQmNjb8Q==
-Message-ID: <sashiko-outbox-263578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] arm64: dts: mediatek: Add MT8189 Skywalker
- platform based Tarkin
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aryan Sinha" <sinha.aryan03@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211133756.18950-3-sinha.aryan03@gmail.com>
-References: <20261211133756.18950-1-sinha.aryan03@gmail.com>
- <20261211133756.18950-3-sinha.aryan03@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=3/Vo
+	mKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=; b=jI8TJt1EwPRNBceNcvpR
+	0vLUw6vP6ILQ0oZ/pp8m84pAiliO6Af9IuYaRqHdysPpPs/kyIVyk+Pw3ATaL9d8
+	rCJO2h8itdEM7N77v4nYaD41dnjzv3IRWAFS/VS+Cf7Tb7AR2PS3+Fjss5KRDRFM
+	7UF5Su1NuWbgZMxiTFlJV2BdgH6Yl+xHFtp+A4S0BYsvmVtMc2BebjnlFg6q71FK
+	5Unb/cs415NDM0qT7lkhjk1GbAcY0IbAoZFIMAPhgM+0YLZeRynlvHqUjIVq/C4g
+	YhUSUEEFVt+HkuPqx5h7IeJqfuUhh2mKQhvSMw4bbvAoGS6cwovBSXF0T3m8UhFY
+	bw==
+Received: (qmail 1425901 invoked from network); 11 Dec 2026 14:59:30 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:59:30 +0100
+X-UD-Smtp-Session: l3s3148p1@g7/RGVxizp8ujnvP
+Date: Fri, 11 Dec 2026 14:59:29 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Vladimir Zapolskiy <vz@kernel.org>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: qcom-cci: Document SM8350
+ compatible
+Message-ID: <axwBwWIabpe0Tv2f@shikoro>
+References: <20261104230529.3040285-1-vz@kernel.org>
+ <20261104230529.3040285-2-vz@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,151 +71,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:59:03 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="H+l9F8552T+6jwuF"
+Content-Disposition: inline
+In-Reply-To: <20261104230529.3040285-2-vz@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] arm64: dts: mediatek: missing mt8189.dtsi and mt8189-pinfunc.h
-  breaks build
-- [High] arm64: dts: mediatek: mismatched MT6359 and MT6359P regulator
-  nodes
-- [Medium] arm64: dts: mediatek: MSDC0_RSTB bias-pull-up uses
-  MTK_PUPD_SET_R1R0_00
-- [Medium] arm64: dts: mediatek: mt8189-skywalker: wrong IRQ polarity
-  for I2C cr50 TPM
-- [Low] arm64: dts: mediatek: redundant regulator-always-on overrides in
-  skywalker
---
+--H+l9F8552T+6jwuF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 9ba39c2e3df222398549e4fc0a9d10a11f453cfe
-Author: Aryan Sinha <sinha.aryan03@gmail.com>
+On Thu, Nov 05, 2026 at 01:05:27AM +0200, Vladimir Zapolskiy wrote:
+> Add Qualcomm SM8350 SoC compatible to the CCI device tree bindings,
+> SM8350 CCI is compatible with CCI v2 found on MSM8996.
+>=20
+> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+Applied to my for-andi branch, thanks!
 
-This commit adds the base MT8189 Skywalker devicetree include file and the
-board devicetree for the Tarkin Chromebook, and wires the new DTB into the
-MediaTek Makefile.
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi b/arch/ar=
-m64/boot/dts/mediatek/mt8189-skywalker.dtsi
-> new file mode 100644
-> index 0000000000000..f0c5a0da7f1e7
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
-> @@ -0,0 +1,453 @@
-> +// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-> +/*
-> + * Copyright (C) 2025 Google Inc.
-> + */
-> +
-> +#include "mt8189.dtsi"
-> +#include "mt6359.dtsi"
-> +#include "mt8189-pinfunc.h"
+--H+l9F8552T+6jwuF
+Content-Type: application/pgp-signature; name=signature.asc
 
-[Severity: High]
-Do mt8189.dtsi and mt8189-pinfunc.h exist in the tree yet?  Neither file
-is present in this series, so adding mt8189-skywalker-tarkin.dtb to
-arch/arm64/boot/dts/mediatek/Makefile breaks make dtbs during
-preprocessing.
+-----BEGIN PGP SIGNATURE-----
 
-[ ... ]
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmscAcEACgkQFA3kzBSg
+Kbbltg/9F3RW/BaIpK3jwGrqyLSkuDMCa/j+9ilDU0JzHgmSDLDjOkTeJO496vuk
+/slSH6pEbWZGkdinpWfynw0noju9Bo9yWhWTgwzF8ULylbpv//s5iq5PsSqqwMYs
+tRwPt/rMbl8ElG2GGJ63TdNlrn+qXKlgwKLO92M0oXuAVG0CkZWOMgj2a6AdqMM4
+L359Yrz2tvONKUIz/dCDAYVad5Ug5xhmaY7vdq2Sx90jVzpsbYAT3ieqi2wUWbjo
+FhXqfjIesS3MgkDU/UFAdCMyElhemPLmqWcljUP0LzSnjqOwIi+ft1Z/c+bpgcCW
+mkW4V/FL6OanegusxOSGXGhTtq3rG5VqQYWnFnqPhmHqh3UxS8oweXff1EKkh3J8
+uA/OCqBC0+EatEn0XJd/DlIEng56Eiw/+PYsIvFkHkIk+JZJ5AOdadbSoZjRNDW8
+vQ/CLvPx2NVe943hJx7xjuxl7qxgEiwJDvELEzuzyHt5tLrZzyUs/B9+/sbytJpF
+fRQPlxjT1DXCyqU8tuTVTktAw+NpXABMdkTZ7LZ1SBYpsixPr50T4dSbFs/9Wa9D
+MVt5JH47oHYwooUfU0rl9DBNYtBbZsR25JcKFWMTzNgvOb7LKTnj1WrjaYEBeLv9
+ZZ9fym8zePrt8x4nX0nb3PtWcHlvkFySYWIn7wK52+IW54gEFRc=
+=avHz
+-----END PGP SIGNATURE-----
 
-> +&i2c3 {
-> +	clock-frequency =3D <400000>;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&i2c3_pins>;
-> +
-> +	status =3D "okay";
-> +
-> +	tpm@50 {
-> +		compatible =3D "google,cr50";
-> +		reg =3D <0x50>;
-> +		interrupts-extended =3D <&pio 138 IRQ_TYPE_EDGE_RISING>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&gsc_int_pin>;
-> +	};
-> +};
-
-[Severity: Medium]
-Should tpm@50 use IRQ_TYPE_EDGE_FALLING instead of IRQ_TYPE_EDGE_RISING?
-
-tpm_cr50_i2c_probe() requests the interrupt with IRQF_TRIGGER_FALLING,
-matching the I2C example in google,cr50.yaml, which overwrites the
-irq_data trigger type on the first probe.  On a subsequent probe (such as
-driver unbind/rebind or module reload), irq_create_fwspec_mapping() sees a
-mismatch between DT IRQ_TYPE_EDGE_RISING and the stored falling type, logs
-a warning, and returns 0, causing the TPM driver to lose its interrupt and
-fall back to polling.
-
-[ ... ]
-
-> +/*
-> + * Rails the bootloader turns on that no driver here claims. Keep them on
-> + * so they survive the regulator core disabling unused supplies.
-> + */
-> +&mt6359_va09_ldo_reg {
-> +	regulator-always-on;
-> +};
-> +
-> +&mt6359_vaux18_ldo_reg {
-> +	regulator-always-on;
-> +};
-
-[Severity: Low]
-Are the regulator-always-on overrides for mt6359_vaux18_ldo_reg and
-mt6359_vsram_proc2_ldo_reg below needed?  mt6359.dtsi already sets
-regulator-always-on on both rails, so these two blocks are no-ops and
-misleading under the comment above.
-
-[ ... ]
-
-> +&mt6359_vrfck_ldo_reg {
-> +	regulator-always-on;
-> +};
-
-[Severity: High]
-Should this reference mt6359_vrfck_1_ldo_reg instead of
-mt6359_vrfck_ldo_reg?
-
-mt6359_regulator_probe() selects either mt6359p_regulators[] (which
-matches ldo_vrfck_1 and ldo_vemc_1) or mt6359_regulators[] (which matches
-ldo_vrfck and ldo_vemc) exclusively.  mt8189-skywalker-tarkin.dts uses
-mt6359_vemc_1_ldo_reg for mmc0 vmmc-supply, so on MT6359P hardware this
-regulator-always-on property on mt6359_vrfck_ldo_reg is ignored and
-regulator_late_cleanup() powers down the VRFCK rail during late init.  On
-non-P MT6359 hardware, mt6359_vemc_1_ldo_reg is never registered and mmc0
-fails to probe.
-
-[ ... ]
-
-> +		pins-rst {
-> +			pinmux =3D <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-> +			bias-pull-up =3D <MTK_PUPD_SET_R1R0_00>;
-> +			drive-strength =3D <6>;
-> +		};
-> +	};
-> +
-> +	mmc0_pins_uhs: mmc0-uhs-pins {
-
-[ ... ]
-
-> +		pins-rst {
-> +			pinmux =3D <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-> +			bias-pull-up =3D <MTK_PUPD_SET_R1R0_00>;
-> +		};
-> +	};
-
-[Severity: Medium]
-Does bias-pull-up =3D <MTK_PUPD_SET_R1R0_00> disable the pull resistor on
-MSDC0_RSTB instead of enabling a pull-up?
-
-GPIO160 uses MTK_PULL_PUPD_R1R0_TYPE, and mtk_pinconf_bias_set_pupd_r1_r0()
-treats MTK_PUPD_SET_R1R0_00 identically to MTK_DISABLE, clearing both pull
-resistors.  If the board relies on the internal pull-up, the active-low
-eMMC reset line is left floating; otherwise bias-disable should be used
-instead of bias-pull-up.  Also, mmc0_pins_uhs/pins-rst omits
-drive-strength compared to mmc0_pins_default/pins-rst.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211133756.1895=
-0-1-sinha.aryan03@gmail.com?part=3D2
+--H+l9F8552T+6jwuF--
