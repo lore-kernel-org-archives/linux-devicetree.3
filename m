@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997529;
-	b=VE9qQ+rBuUWyRsaT8d/g/5BalrTEnDn6pGQS+6EgxAH/Z/TJ4U80ahRc8Qx7wiU+u2ds
-	 j4ettkqesyRd4m/M4yvVvw0yIRUMftjizWTaIRhoQxY9C1IHETqCiHgsTZIjjq26IgC4E
-	 YYqA4ZG0VQlq0ZsRkFkozA9wl/CjPHO3bJ3i2J0hpVu3tU6Kuh/QfjlRpdRUetXM3FYKz
-	 D81AdNiQMsZu+465asJm5cClKJqkDfmll1/7aePPKcUNR8idIM4mtpGD+aSI+cvWhYPcK
-	 x95sdv3jNpbCqox4WDe4fvpJRpJnFJ504JNAJvmZqblzYu5b973Jrxfx9IyRBNJMfCg==
+	t=1796997531;
+	b=UEwoYV76Hw21QLu6I+haOTRLXIhUMePAUUnLlreRZOaLTpnWbW2RX7uL7TBZxHXsrrtv
+	 DRHQXP7C5lWJABNC9wTFxVl888ggu/7dzHrexvtK28CxNW/HkBatV7YZ5vH1DSbq9/K5t
+	 28Xe+2C10m7eDn1qrhz/97nVXwdKoD1sbwMc3btNBwVQo5tCgSlw/ag6dzpLtlNC8pYlt
+	 axD3wkkcGmxLWL0MQGMeCKLnhGg3nnCh+TUF2Ii908noPQtCbTXINVGrtEw3QHhGazX03
+	 NL9bU0sDgRwanlMNDgShGbr45XfKyUUw78QSO03Ar3na4n+BYmixZVVTgnZaHdobJGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NsmtBKeSqBP925SKgMHdxnNOCeCbZZBCm0Oy9kJAc08=;
-	b=Dtibo+hIG+Kum4cFxiAQnpKDOBkPGcZRbmwVDreeCRIGYGOs8uA9M0UKZm+Spq3vAXaB
-	 Ke5C7+qm3fBwpLN0RmBqcBMM7axfrKmmXQ2xE6ZRKudtE5GDEgBUkFpRuQe7cALKSQMNu
-	 dYDjV0U5JGcM1xus42aUwsfN+X3v3LvZDSc/7gHMkaEu0XfXqF2xp/OV653BEdixsmcil
-	 0y9GIx5OKdFazcyLp80Ix6qFfpJAPJJlona57N8ps5GozbnbOlNzmd4Hmda/Xk22yBRyU
-	 4dsCWvA/KGdfG6VvXywP8h9Hukx+9vfA0x1W/pv397rjGjjA1vNg76OhUeBfguwSDDg==
+	bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
+	b=5XJcFB+ZEThhql54TT7UfzF6SU88MUdG9m65thZWYzIos2aDfLmBUAq4ODQiGVDOJnys
+	 kIBVINYcD2drdbHuFr/thza1y+KpPjR2yS0duQ+bi6sbbxnQpA50SPMDCkGOYbOOu+Gwc
+	 IbICw6uyDNXfNt6C3K/9F4Fx08uW/Zi9ib05OVcsE5+z+vrj45vMu5CbeFnhdCThwnP6W
+	 Icf4NvWugRF1NudYcV0wEeQnNvqTQuTFdPPZpkSvG+9uUkFfduUtHwAEmQvc22ezj0Y4z
+	 zsnG8Vy6bHk5rmD92vKJ7kCLqzvQjaj7ghRvAWe9m/4wsSV1bfiUfckpWFOQ3cBAXKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4m5DQc+;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrG4dRY2;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E7E606A685
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E7E606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A019606A691
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 13:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A019606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4m5DQc+
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso6874225e9.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:58:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KrG4dRY2
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so5784335e9.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 05:58:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997528; x=1797602328; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796997529; x=1797602329; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NsmtBKeSqBP925SKgMHdxnNOCeCbZZBCm0Oy9kJAc08=;
-        b=u4m5DQc+/LRemo/CHMyVqkwI0FGC9QRGEi/HvlRC76BrW2sAel2jSeu7Vtl/sSXswY
-         UawRovrooWMoYIOcLxZM56IXFVvffMtCcJXk9Df9iopW1fOl3t6Jc65CuJlTbYEjQ1jq
-         UidiTU/R/FMxzBCpbA/1cgQZJC/ueCd53q7GLwsli01J15QdtnJNQik5dGm35HrTiwd/
-         bcWpUgUsC5NohzY82Q9fsuQGZGKKuUGEtUV7z6uTpNEBehuNaLnvpnASbnA6v+OoSy0v
-         LBWyLkzqLUwUtVHGOYDm/u4Ar1oCZUcB2K0i3wAIt0MgYs9e7dgXJwORP62wh+sFACPg
-         ki6A==
+        bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
+        b=KrG4dRY2zB1StlMtSgjq8VXLPGOGWo6pyH+Pe2cvHure3GfLU1hVEMS0/fyMwpOn0u
+         Jbu0DIoYSO/mIVIt9thE/OsSJt/IUdlqQXJnL2SlvmdkpNo/3uV/ZiP+PU16H4Sqf/DW
+         yiCbH2jXgHVbcW6xUAW0R7r80Yh6qx+vNiN+te7CbhnZUQeKclOmv6hrKs0poeJQ/qau
+         8YNObYF/R9jQFY8lwB3z3YnCjH5oAshFaRmavvXZX2F3FYfDZiVI34TTv1LYEVXcSHYf
+         WixE1hV3QrXtOhhN+eglwIzQz1rrDbT1sCdWFu6WjxWFPMGTSbG7IkZ5btg3piztmTXv
+         BEpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997528; x=1797602328;
+        d=1e100.net; s=20260707; t=1796997529; x=1797602329;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NsmtBKeSqBP925SKgMHdxnNOCeCbZZBCm0Oy9kJAc08=;
-        b=0LWLJp5K7lEhFOecGqrBJqFNajy3tYa6zqaJ7qe+FldCbCJiORPDvNGYArsQsGzqKe
-         AsKA1QFL2HP25eQTqt9zLLR2VL2KvHeEmFm4/qlIY/kJt7u1RdHbGas6SEBi0GIO/cRQ
-         u6UVBGcGgRfx2Op25d4tAuJE2+94kAgSb6AAejve1+Qw3/0BQQqW5qkThOjibngey/Ec
-         H3D079jAnoLVn/Kzj+cGySej5KRCRdqj7OG+zbBRoR7ECiM2xAs6BY/ZLxRnmQOZHTXu
-         PwKOOwzjBdR4HDjxpIKnhHu9nvI2D4JXUAPimrjUxYmDpxZeeZKueqz+SBgSHnffZTKa
-         c0iQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLknLz34kYztem7c8mf4OySiNGs5j42RQYNXb/sXnCTLJy6HixjpYPSSbAOVclUS1NIy8s9iItQ/rC@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hM9fiWTfpkjWRBdgcZylnUo2FXgV+hy3IuUJgty8aEI18YTGM
-	e9F079mCkxJxIEBKbBnwr9XluorJtpqueuzunqTkHab/AuRp/LaIIHHR
-X-Gm-Gg: AZFdTZeoOud5SV/SEdNFlM5M15r+WX+VjNgrO/Ajh8/U4jWmh91W2CRnI+IQPHNv/X8
-	hYNDDR/zl2VkZ8JGqLoY8D0wnim+7tRAZ2nm5t9bj1Qs/WfuoL8Xn3lrbQflae9an1YNNz9zwtc
-	2hpslrQKsbBcNI7Q3Fc/VXB1tlRfRM22aSJu0FqClrApoRETL38zPIPoifJLoeXUXwG33sS1Uec
-	sl/u421sniZs9sKY9f9afYNUQ50stK+hJML4UvDe5btlFtib3CFGUIadehx7ZDOSUbfgUmCfu1b
-	kr0PDmZYWhVVDRMFTstmZZJsfzxh/foC/rYVfJYMujDV8+vxx5WCnCV2ZY9i5wxfBUSw8Zt1bB1
-	FnjUizhOo0ymhsQh3/P450kGTt7bfkvYFS3N7Uuz5PwzJLyTtlCpt3ZYrwsLgN2cy8+TFy9bvWf
-	UenLGFYWOTHZocuMarfEemkTj2J23qLxvXpkLnqZ/Ij1n5Z6QQ00QwfuuP1wrHOtWIiBmqy4eEM
-	DrLjRfplpZj5J5mhedSVaN4NTgF8Uq6j/hMCYvekUD61xQJzpoVJ3vqZ4cNinDmof1i9vlDNRwe
-	8IQRIF0uw5PH8tiC7H+nknn6JpnkFS711pdeN0ZmP8vLJQLO3pY=
-X-Received: by 2002:a05:600c:860b:b0:4bc:2600:b6e6 with SMTP id 5b1f17b1804b1-4bc27ba7409mr50061575e9.31.1796997527756;
-        Fri, 11 Dec 2026 05:58:47 -0800 (PST)
+        bh=6AwZbUg9Oq8HJ6GZjPE+8+uFXsTj/kt7D6Y2b/88fK4=;
+        b=IypkFADQkh3ODnzmdr8PjEsAz282KL2LvJtOBtuQqh/5YVNfhMc/H/lB4eBy/frrIA
+         6+dRFAlLQvJsCN3hq+ZVVelSs5yl0/F5xex55lzaWojhNjS7jNmodkmob1zPC8HEvyWC
+         /SFdisGuH+s6A3HB8J+aOCRLpUs5fny2hzbf0Jp0gGsF84NgNCunP5hyYELL4c/3Rvcp
+         jQBBtiH5GOVkL0j19N9Z3rtcKeJar2+VY79nnNwnoro8ZeSd6i6O/mdT/AYeOh5Mzjxa
+         eCHYNkanH7tCIR2e3pAVHfy2MFyc+6+SvkTcS5jBIEl9IRaFFHn0+EqKvjf7WKz1/tvE
+         LR4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGJp1VYf92EieFVQUHNl3tErF+oL/Y8u5zA4+LOUmnDP2pejSK6y2GOg0plBJG3Mtq+9y68AEhp2FRl@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4CMB1kU4/84DvUwGsgH7HAGrlx6S1vttlOaJqpExOuWigh2e5
+	1o50o5dCWPJfmfyPylakBEEcsouLaVq4JwTK8gDT1mg/D0EYWSQuDumP
+X-Gm-Gg: AZFdTZeXMibZCBgNXmsUqp0hus+wI/0+aO00gFs+dUOEN8aCXVoOOWPjB3kN46rgNNW
+	XHJyWz6Oh6ijoWLAvZ3R1llbgXGaUY3jLICPpnfAfPqVKKhQi16re0oV5Qa85cbyx6vBUswCnmL
+	NlxSYk5v/BDanZ3trtjn+C5e5tCiKQkkcJ1GW+KmkSK5Y3QJdU7aile1CnDbYScHyvBZLexbQ2A
+	IXMcDOQDZN2q4bUz+MQL1olIHWyPDqd4B+u8mhtz15FKBL4VHbuCi1BJ0JL/c6EAThwb4y7hS60
+	by8XmCnKLpyiucpiorE5ovspdoTIJ6wlxhgQRphR3kxeX6vTlcN4o4pYbYqdA4TvPmVGP52YsCf
+	AnOvHqMfd610Dd43oSEsIzO80OFc9RXBxWEzPMUsyANYPeHUWkn3MubpZvi0KK/ZDNWD5+y3S5e
+	HxLyvrxUGD3X4KWNlamq/eMQbc9enMr5s7u2sVbOZK0fTGIjnFSGwHR3zJN2zrv2xZJun4ZR4Rn
+	tDTrLV5YzJcOCz7nj0ExFGmrArw3Tisb2PB3W0qgK9g4Tmlmn0lpJXrkOOYNseV7PutyWPJqS9J
+	qc691qOLC8wRdqeq7c/JP3sWvJHXSh3e4/CocIj8yTJp4gsuSyc=
+X-Received: by 2002:a05:600c:c4a4:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc27bdc454mr50167445e9.28.1796997529473;
+        Fri, 11 Dec 2026 05:58:49 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm42448275e9.4.2026.12.11.05.58.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm42448275e9.4.2026.12.11.05.58.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:58:47 -0800 (PST)
+        Fri, 11 Dec 2026 05:58:49 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Daniel Palmer <daniel@thingy.jp>,
 	Romain Perier <romain.perier@gmail.com>,
@@ -94,9 +94,9 @@ Cc: Daniel Palmer <daniel@0x0f.com>,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 4/9] ARM: dts: sigmastar: breadbee: Switch from "activity" led trigger to "cpu"
-Date: Fri, 11 Dec 2026 14:58:32 +0100
-Message-ID: <20261211135837.1216279-5-angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 5/9] ARM: dts: sigmastar: infinity: Correct opp table name
+Date: Fri, 11 Dec 2026 14:58:33 +0100
+Message-ID: <20261211135837.1216279-6-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
 References: <20261211135837.1216279-1-angelo.compagnucci@gmail.com>
@@ -113,33 +113,30 @@ Content-Transfer-Encoding: 8bit
 
 From: Daniel Palmer <daniel@0x0f.com>
 
-The activity trigger exists but is not documented in the LED binding.
-A patch was sent to document it but wasn't accepted.
+The dt validation stuff expects the name of the opp table
+to match a regexp and it currently doesn't.
 
-The intention of the LED is to show if the system is busy or not
-so the cpu trigger is good enough so switch to that to clean up
-the warning.
+Update the name to match the regexp.
 
-Link: https://lore.kernel.org/all/20210923065500.2284347-4-daniel@0x0f.com/
 Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi | 2 +-
+ arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi b/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-index 71da10d9228f7..0f03f471a344c 100644
---- a/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-+++ b/arch/arm/boot/dts/sigmastar/mstar-infinity-breadbee-common.dtsi
-@@ -35,7 +35,7 @@ leds {
- 		compatible = "gpio-leds";
- 		led-red {
- 			gpios = <&gpio MSC313_GPIO_SR_IO16 GPIO_ACTIVE_HIGH>;
--			linux,default-trigger = "activity";
-+			linux,default-trigger = "cpu";
- 		};
- 		led-yellow {
- 			gpios = <&gpio MSC313_GPIO_SR_IO17 GPIO_ACTIVE_HIGH>;
+diff --git a/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi b/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
+index 441a917b88baf..40e38d9955421 100644
+--- a/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
++++ b/arch/arm/boot/dts/sigmastar/mstar-infinity.dtsi
+@@ -9,7 +9,7 @@
+ #include <dt-bindings/gpio/msc313-gpio.h>
+ 
+ / {
+-	cpu0_opp_table: opp_table0 {
++	cpu0_opp_table: opp-table {
+ 		compatible = "operating-points-v2";
+ 		opp-shared;
+ 
 -- 
 2.53.0
 
