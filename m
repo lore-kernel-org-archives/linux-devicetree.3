@@ -1,83 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003675;
-	b=yYqIsD1so8zKiAeaWwjX0+hINHbadcGYy67kHH96eeqb9SCfLOuiHYQiSNmx3mx5Bnim
-	 fYksGDAmzppMinTbuI1lTmX4vp1dwfVmghluZ63t6t8LeZzoS5WjOns+Pfr0vJHDX3BUo
-	 IcHSD+qVS2w4Z2HYQCIOGbjrVxxXPZeWphOAaAh+o+oTpdAuKbuYMkpdz2OyrfycbTpuW
-	 Bj9lUOwYElYsHgyT2kAgTDN86MzKnTG1d01clpcuh9kdy3wI7ugHMCWUKMHEAoiK9ZP6k
-	 C65VE7R3XKooT6OyjOENWYnqoLBq8Jnjs1EMPRzDsLZC61MN+DQLfLyy0L1uKz2XRDw==
+	t=1797003768;
+	b=J60mXK3/OdZzc8H2zTyyGYAt6KFmdQjqQmVL/vxWEwRevpQzahUe73zdKji0N144W7Ze
+	 ME5W+3AynQTxcdMMebj4tYzCr67caRuR76X54707X47UQmpi/9gRtIPcQdSS32bFCaaXo
+	 dgFwW6twiy1yBE81vqPCQ5Dl+3ytg/4FhoguIHj56mxu30uZk/ovYtI6C89puNpGIfExo
+	 +L/X053mjFJm+xHn6w2EBjVBOWSULibZenjsWmyV1F5vsshbpA97c8nAFsS7wq4S1g/xQ
+	 0l8KV2tNynA3q0cUyCOhtO36Yd0AVFBClp2kxQ0jPu9VahQrkfc3MLze9tIDXTadizw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003675;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
-	b=yNq1mmInF8caRgOLf6FJ6jd1RyUlpgE8Wq/cPKrw9wUzR4uhFVdR0Lhi9qYV0e5SPbtR
-	 W+unfj+o2QU79fYoejocr9xImYRcS7krTUZ6eY0xMKREMQxDmgbrwpMOIXJHC5y5TBNi8
-	 AYrDdzcqEkB8yu99TqIWz+hH172KbAaR3J5FFRfNtYxwBrnoajhEVQm5c57qbOzc37fGL
-	 kVkFY3YmPZgMwCYvHJgOjvkU1RH34WcjcF7zJNrPU4vGecQNTotnSEqpF3LgbukAK7pQr
-	 7yVuLwBtHJk565dxYowhaAD/b76KdAUm2NV1ueLv9mRquR0K9MKXxqOXExFiHQ/rqCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CC2QJ9TIVSzGBs6GgnxF6kvjCb/BKT3ycivtKB3AccM=;
+	b=p1YRUxyPxhE1BOEuPUdV/5h9EoqsCNSdML2MaE2WL9TTHy/UuPiEhoUL+BKn4Bi8U0s1
+	 nuIrBEKkJTGwj+BVQ9iHsGm027HJ28474fggAFLsDJPGhRookkOUA9QMqQu2iZJHP/Uu1
+	 Rj0+IZENSuNhT2hyO6R5r4Jf2Aud3C50rUo6YrGbls0Q6bFniRmLAkccibuZeVdxjn3DT
+	 NwZeofZ5JMVyufN58dV7AXAGMblranTmx2joGNJLOr+lNrRy2ST5OFB6uylO81cED+B3r
+	 tAeTVDv4gtmyBRettthxFPIYcdcKptmzTJJM4Z+LajmoM36kTfTUwzWXzDdTBk+YftA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bETHunTy;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BF5606A31A;
-	Fri, 11 Dec 2026 15:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D4F606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:42:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D4F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=bETHunTy
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad2c6491fso418018eaf.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:42:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003675; x=1828539675;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
-  b=K+jOEXlrCYsHSLmXGvzYlc0g4IJtTSdFUy6Hl1sSh2u/w7ziInEOzWTV
-   v6X/0vmQE/FjD1Ig3ThmWj2LCvjtQ15lh+/KGy5X8HBxJmii4fVweORzu
-   FlnYa9Wgn5QzswCaPQSn8YweuXUk/Y7AfLGFzP5kwMeC5ItQqKGmN8KVL
-   KZCAdx6i2bM4p70AvvArVEm3L9oPJvN6vSd3D3zdPleavitPWDsjjfHbO
-   No78cIsm/8/WRDCpvUjk+ibOdYcepE6wVjDAggTwHDrWAHUE9MbIXuevI
-   253RRzuMTstEEZnW1Fuj2TTOiDKvFqbkRYLKO9eoun21CAR+xKSVmXnU6
-   g==;
-X-CSE-ConnectionGUID: EPDSoHY6QOeBLF+ATyfhPA==
-X-CSE-MsgGUID: jgmvEpaXTcaqXfXhEHS1XQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5933087"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5933087"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:14 -0800
-X-CSE-ConnectionGUID: X7kzD50lRM6EXmUPOwgXsw==
-X-CSE-MsgGUID: A0Z64nwdTNe9dvWdX/jv+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15795022"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:10 -0800
-Date: Fri, 11 Dec 2026 17:41:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Palmer <daniel@thingy.jp>, Daniel Palmer <daniel@0x0f.com>,
-	Romain Perier <romain.perier@gmail.com>,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
-Message-ID: <axwZlCfK5b-sNO5G@ashevche-desk.local>
-References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
- <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
+        d=riscstar.com; s=google; t=1797003767; x=1797608567; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CC2QJ9TIVSzGBs6GgnxF6kvjCb/BKT3ycivtKB3AccM=;
+        b=bETHunTymFNSopMbi6ngoEnhwpuuJL4As2AGVM1hUyAg9yK3uU7R4v32HXIVoChDcC
+         PD04X395wmj0Mhsb0BhMqIc0zi+CcqB9L1HkrUENVnbAshEquMbTAzqXoNxe4qxUGJhl
+         EYiVwwODGSLA0VXUooJIYwY37oTQcRo6RBNcJvpXqtCQV9FiIIA9uOjmAR7TE2zyzW0i
+         6MWaOdw4NiLeV1r7I0M9aN1jbvpJhLhBfJvpVuNZzEngGipzLNaMGOCBFx/L2//IYjZB
+         vJsnwj2StTWKtcRjrkuSO469nyAqjDnIBGFLDzFZwQ+0B4pG71h5bVw3R/f3YZqfUXss
+         sU5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003767; x=1797608567;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CC2QJ9TIVSzGBs6GgnxF6kvjCb/BKT3ycivtKB3AccM=;
+        b=k+zmmLz76KWAVA1A6Bukuyic3GVt7g2nMIaNr0BhhZj2RfOo8+dzF5/jqp4AgJ60Sf
+         djwSDA/I1HIyBNV+cbqikDAi84TG3YRUiZyuLraPhfvrEXWVBgEMV98FvH46MntyZNeZ
+         /I1uvB9hBuzqSA11QVhHfhSyKFmRxpnnCz+VHfh2iwZLTz6Gs/+bkSqL/02c5whMzl/K
+         2V8CgaiD+7KFTpN6tpvVXUmUaoH4Ke6iedEFDsW0oXsN/7o4ijc08hH2UYoJsnlP/qJx
+         AEJsXVhSSy6DduJTSaXy8H8O+wKL3kXliR1jxx7rtBz4vZKm3KNunPtldg1YzXRapueq
+         7A4g==
+X-Forwarded-Encrypted: i=1; AL+hErFG1+9oHem4GwbIcxk1NnWlOlt08xCWHuBwmndisIkCwFP1A4DD6gGuBa0D2ADAO7EJMZ7oBHJ0ostO@vger.kernel.org
+X-Gm-Message-State: APuU4Z9x/2Ess9KOWMKmUfWflpadE556VF3BkQ3o5wdRVNgMcGMCWL9U
+	46k6HKdMW5ieu0yHaKe6/I4FgzBPeFHItoWDrG7P+/stI+e9n/LlJses5UV/MGXKp44=
+X-Gm-Gg: AZFdTZd6MOnHdu11nrlQzoJCd4NVkVP58ZtVvXFP0RShjTuurycxoZICyXhO7fIOWVc
+	9ZaD6tASUGwpMJTBiKZO5CXj4ZpiRjGajLX3S2vDE7ZhwDhJRVbUV40Ph2mqMJqwjg8R3hlwb26
+	0GeGSbedG2hy2Jrd26E3dOFUf+naWa08a9UlwVUzeUQFTWBkly/bL9cXSNvBh3qjd2/axBznhZ2
+	szAsik32+/90p3BtKN4z0V/N/hPUO12Yc1Bi5IjNXaDsi7PwdV5LQcd4TtS16msU2TpBWbtx7as
+	81QN0qHzWpTAtEGtEXi6fT/DSMUySvMLvyUgMcTQcnpujqetU8tHyE/TFEHlGAu7uxAgiXv7hqO
+	B1GgBxo5HcwYkAzRi104hHwjNoKwwZRGqQJ+lCkkQ9biiaJCSf9PsDggo5uaM/M/gUm6I/HCLeQ
+	U6KeYsMv7MYu4HIcdgGwNSiVd/dkOcr7EVqXRWeyEixm6O3oyseqbBbtxOIq+NIPlok4ZoHJMji
+	Wi6egfXWWcLJh4X5fJXAQbHS4t7qkS+Pyb1ubgc0k0tkP8Nv7pTFb1LzjnIGMugHYJmUfMj5qTY
+	44zRGTvHFGUR5ykZcU4VF5PjfsttINCa
+X-Received: by 2002:a05:6820:168a:b0:6d3:abd1:9b87 with SMTP id 006d021491bc7-71c5148e95emr1100633eaf.45.1797003767125;
+        Fri, 11 Dec 2026 07:42:47 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad8d32917sm2253764fac.2.2026.12.11.07.42.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 07:42:46 -0800 (PST)
+Message-ID: <2e05c978-f47c-45e8-bd13-207793514672@riscstar.com>
+Date: Fri, 11 Dec 2026 09:42:45 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,48 +90,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] irqchip: introduce TC9564 SoC MSIGEN support
+From: Alex Elder <elder@riscstar.com>
+To: Thomas Gleixner <tglx@kernel.org>, radu@rendec.net, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: Daniel Thompson <daniel@riscstar.com>, p.zabel@pengutronix.de,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ danielt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209202354.2239914-1-elder@riscstar.com>
+ <20261209202354.2239914-3-elder@riscstar.com> <87bj6ti456.ffs@fw13>
+ <a9f13c42-2d4f-4e24-a3ef-20c1cb0f9bc6@riscstar.com>
+Content-Language: en-US
+In-Reply-To: <a9f13c42-2d4f-4e24-a3ef-20c1cb0f9bc6@riscstar.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 04:12:47PM +0100, Angelo Compagnucci wrote:
-> 
-> The MStar MSC313 and the later MStar and SigmaStar SoCs use a version
-> of the DesignWare APB UART with these differences:
-> 
-> - The USR register is at index 7, not 0x1f.
+On 12/11/26 7:26 AM, Alex Elder wrote:
+> Your handler loop explicitly checks for a zero status to make
+> the point that we might not need to write the MSIGEN EOI.
+> I've looked at the documentation but so far haven't found
+> anything indicating whether we need to do that in that case.
+> If I can force the "0 set bits" condition somehow I can find
+> out emperically.
 
-IIRC the 0x07 is used as a scratch register. There should be no other
-(extended) register at offsets 0-7.
+By just blasting packets enough, I was able to make the
+scenario happen (at least once).  The MSI interrupt handler
+was called, but when the INT_STS register was read it had
+no set bits.  At that time I checked the MSI_MASK_CLR
+register, and it had the low bit set.
 
-> - The CPR, UCV and DLF registers do not exist, but the CPR offset does
->   not read 0. Skip the port setup that probes them, and set the port
->   type and the 32 byte FIFO directly.
-> - Gating the baud clock while the port is in use hangs the bus. Do not
->   change the clock rate in set_termios(), like for the StarFive JH7100,
->   because it gates the clock to do that.
+That means the MSI condition *does* need to be cleared,
+even if none of the underlying interrupt conditions is
+indicated as needing service.
 
-It all sounds like a really broken HW (integration).
-Where is the pointer to datasheet?
+I'm going to return the code to the simpler loop, and
+will write the MASK_CLR register at the end of the
+handler regardless of what value was in the INT_STS
+register.  I'll add a comment for the reader to
+state that this is necessary.
 
-> Add a platform data entry for the "mstar,msc313-uart" compatible.
+The return value will be IRQ_HANDLED if any bits were
+set in the INT_STS register, or IRQ_NONE otherwise.
 
-...
-
-> +	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
-> +		/* No CPR, UCV and DLF registers to probe */
-> +		p->type = PORT_16550A;
-> +		p->flags |= UPF_FIXED_TYPE;
-> +		p->fifosize = 32;
-> +		data->skip_autocfg = true;
-> +	}
-
-Can't we provide a hardcoded value of CPR instead of all this?
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+					-Alex
