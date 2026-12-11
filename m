@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980336;
-	b=As76cGSEF4kkVIechD0zbHZ+ZhUzLQZTkoKSRV2OZd24ziUKSOrHsFgE6IBXDjDshn28
-	 navV0EfkVmtM3TrkiKg3OmyLa/k1Q6eUgXAroo2RSC54T8pBX23l+yiuAYtxMdExIEs4M
-	 UA6dgmFkS16qeooSd88k3YhQaCt0F5tT1MeTXdJiwne0zc1HTbUski93xecPh3G4H6B0z
-	 pMX6vNJ/twYJUIBMpSlmUDzwq7UlYsBZnA0lNUKPDcPwXdxgIEp5fUiAmVOR+C4OBXfE7
-	 0e2idhJNZxWm+mahgCwS+Wg5HnY/RqEjKE5WW1vP4zJIj7ExRgo0yM5j021WzjIPH2Q==
+	t=1796980463;
+	b=yWzfO0dlH0uFVUZX+6t/UVDl90tCa5E2okZoPl02lxFIJrHYoGc8heSQuZRmDxEgG3dg
+	 o2sVBhFc/pQPhMjYW+Azk0sKclhqoM30P+RGATNFZ7zCFA6bjxS/p+saIIT396cwBPF8M
+	 qrSo2wVRgJZiyZLwlZtChEK2h+7gpq0mcAle9YY5AU1ufkm7hUs3nBR1NC7WW+R+B6w1g
+	 Htgd4g+dG+1RhnQ39nCrLKRZvQbeNF8H/m2Zx1vx3jX6pG8FewbbCXSluuyMfryJhNQVG
+	 W5RPcGEmogkjJRsA0ZkOknrABYdFTnxrDocchSWFcqYDiunATcP7ODSEQJklDGzwWbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980336;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980463;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nL0kIDz3f9fwmoX8c3EwqrC97CGMBJcZNCmoV63N7qE=;
-	b=md2hs7wYunOcEoo4sSTYND5PFyNABPX2zrcs/H1i8QuLUaeDxnM3FRan34Z0msxG84La
-	 baug46lqWUABJXkJKqGb1JXt32rg7tgqrVSzpavWEoz1GukK0ge/dCvQ006dryLpAPkIs
-	 ITJsgySEo4rmhs8JodPNIV0LbWVQuEIv4zuQL3XQCYzTl1J9VZBLs1vvvQBaJlM/2GhAY
-	 cotTUsVgTqgYwI1QS8vtLpCk5X65ib0UgW6rwfzr+KmEM5KREYKKSnIiuW6lQ9UuIqVqq
-	 ZoL4iHKdCErMUBf+dTsuB370ren07RRo4EQG/1xUkgNFPKPgFB9uxYs4xLnkJHX5Jvw==
+	bh=pDx5zTfhMDRovP+AUpDkoKbbj2kSCIDxdI0z7BRUT1U=;
+	b=Fu12laqbuRdrew8nnf5tXsWPxFNNPhalTq/hPAgfYNK7UWTc80iJlIxgF1ktyva1v2Is
+	 2atVvLxBlBkiTRm10tIMBXtba1jJWsyGezLn/sSYiL5v1CNdoJ4Qe+g+dQbef2rxY8VzJ
+	 uWxatqHViBovMhgwU1e1lCYuZDP8Q38r2GwhVawcrBhf5xWflKpBPYopDVRg4weTzdlXX
+	 m5mamg+4ifONl5lSOc5r6ewMtn4c7dpA7lvPkhhtng+6rDTBybC3lLFH41beWY37fTZvC
+	 dnrsL+kOtLzOCYJ3ztoCdDGCSzWD7DabbvBgzOKqC3dcTaZMR1QmCJsYwQaM5hT5hEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIplwCkF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ;
+	arc=none smtp.remote-ip=91.218.175.246
+Received: from mta0.migadu.com (out-246.mta0.migadu.com [91.218.175.246])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A579E606A31A;
-	Fri, 11 Dec 2026 09:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE11A606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE11A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIplwCkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E2F71F00A04;
-	Fri, 11 Dec 2026 09:12:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980336;
-	bh=nL0kIDz3f9fwmoX8c3EwqrC97CGMBJcZNCmoV63N7qE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TIplwCkFZj4Ed9UIQwrWLwuTSrgLK0peweMVEYaW4BdUzRfoIGFPiMJj1VyyIMQUU
-	 OM8PEUuakhJUggKk7ZHrVQdSylYX4Gy5+DrFFPQWhq0rePKiy76mkUXuAa3fZ8bOSM
-	 fmHPOVeG2ifHTWQRPQOed1MQmvX86OmN59EmFvt+LYyGZPNcemWgVmCWZnlJ++tInk
-	 7lc439VtDHq6G3NMzrTIvNP6vJJ3Qe7VYRdBvDdXyOOio71MOw7JeAMOYfui8i8Xrp
-	 iJxsGZkYKCn8mbLIYaFdz2ualfUkfWKPpELV7CRmks5mKp2Y+ZBaQCC8+6bKq/ZbU0
-	 fB7saI+tvOvgg==
-Message-ID: <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
-Date: Fri, 11 Dec 2026 11:12:09 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZwGk8PEQ
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kV7lUnCPg6NTbUnKYyPTRaDInk//4QR3uGlzvzB/HVw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796980459; v=1; x=1797585259;
+ b=ZwGk8PEQrDH48sPurGO8CikKH42kBoB41iEPtcR50Tmkl4J1CEoJlJzdY6lr+IX2T2jmhM6M
+ y6BivGTH1NjDmdrU0h8J7zpsdFkrd0+YfdG21yqYc4sTcK2MQSclMfPK7qFCS6jAm7PF6xyIFSC
+ S2DBP7XXvaJuoVjgbxdR9RY4=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9ccadfe464ea8e47;
+	Fri, 11 Dec 2026 09:14:19 +0000
+X-Mizu-Trace-ID: 9ccadfe464ea8e47
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+Date: Fri, 11 Dec 2026 01:14:08 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,96 +59,95 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
- <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
- <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
-From: Georgi Djakov <djakov@kernel.org>
+Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
+To: patchwork-bot+linux-riscv@kernel.org, pjw@kernel.org
+Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
+ anup@brainfault.org, irogers@google.com, robh@kernel.org,
+ mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
 Content-Language: en-US
-In-Reply-To: <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/10/26 3:33 PM, Atanas Filipov wrote:
-> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
->> Hi Atanas,
+
+On 12/9/26 12:30 AM, patchwork-bot+linux-riscv@kernel.org wrote:
+> Hello:
+>
+> This series was applied to riscv/linux.git (for-next)
+> by Paul Walmsley <pjw@kernel.org>:
+>
+> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
+>> This series adds the counter delegation extension support. It is based on
+>> very early PoC work done by Kevin Xue and mostly rewritten after that.
+>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
+>> on multiple ISA extensions.
 >>
->> On 12/4/26 9:53 AM, Atanas Filipov wrote:
->>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
->>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
->>> path. The driver sets the camera NoC AXI and AHB clock rates from the
->>> aggregated votes, and the rail level through an OPP table.
->>>
->>> On every runtime resume the driver writes the static QoS settings and
->>> enables the camera NoC error interrupt.
->>>
->>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-[..]
->>> +
->>> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
->>> +{
->>> +    unsigned long freq = min_t(u64, rate, ULONG_MAX);
->>> +    struct dev_pm_opp *opp;
->>> +    int ret;
->>> +
->>> +    if (!rate) {
->>> +        ret = clk_set_min_rate(camnoc->axi_clk, 0);
->>> +        if (ret)
->>> +            return ret;
->>> +
->>> +        ret = clk_set_rate(camnoc->axi_clk, 0);
->>> +        if (ret)
->>> +            return ret;
->>> +
->>> +        return dev_pm_opp_set_opp(camnoc->dev, NULL);
->>> +    }
->>> +
->>> +    opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
->>> +    if (IS_ERR(opp))
->>> +        opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
->>> +    if (IS_ERR(opp))
->>> +        return PTR_ERR(opp);
->>> +
->>> +    ret = dev_pm_opp_set_opp(camnoc->dev, opp);
->>> +    dev_pm_opp_put(opp);
->>> +
->>> +    return ret;
->>> +}
+>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
+>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
+>>     RISC-V CSR address space.
+>> 2. Smstateen: The stateen bit[60] controls the access to the registers
+>>     indirectly via the above indirect registers.
+>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
 >>
->> Have you tried to run this with a real client and PROVE_LOCKING enabled?
->>
-> 
-> Thanks, good point. With PROVE_LOCKING on RB3 Gen2 (SC7280) and CAMSS
-> as the client, lockdep reports this chain:
-> icc_bw_lock -> prepare_lock (clock calls in set()),
-> prepare_lock -> fs_reclaim (clock registration),
-> fs_reclaim -> icc_bw_lock (icc_init()).
+>> [...]
+> Here is the summary with links:
+>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
+>      (no matching commit)
+>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
+>      (no matching commit)
+>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
+>      (no matching commit)
+>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
+>      (no matching commit)
+>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
+>      (no matching commit)
+>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
+>      (no matching commit)
+>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
+>      (no matching commit)
+>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
+>      (no matching commit)
+>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
+>      (no matching commit)
+>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
+>      (no matching commit)
+>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
+>      https://git.kernel.org/riscv/c/2d54bac9e935
+>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
+>      https://git.kernel.org/riscv/c/d03059d2681d
+>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
+>      https://git.kernel.org/riscv/c/e0cbd78868fe
+>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
+>      https://git.kernel.org/riscv/c/14e7a76e9638
+>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
+>      https://git.kernel.org/riscv/c/0a44572cfe1f
+>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
+>      https://git.kernel.org/riscv/c/9ef0496c5dfe
+>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
+>      https://git.kernel.org/riscv/c/b2fb86c9da47
+>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
+>      https://git.kernel.org/riscv/c/8aed2e9fc76e
+>    - [v9,19/20] tools/perf: Support event code for arch standard events
+>      https://git.kernel.org/riscv/c/13c07cf38645
+>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
+>      https://git.kernel.org/riscv/c/b06114f8e746
+>
+> You are awesome, thank you!
 
-Right, this is what i am expecting. And there is also an OPP call that makes it
-wider than just the clock lock. The dev_pm_opp_set_opp() under icc_bw_lock also
-takes the OPP table and genpd locks for the rail performance state etc.
 
-Probably the best would be a commit step in the core, outside the icc_bw_lock,
-if all this can't be handled in the OPP layer. But actually can it?
+Hi Paul,
+I have sent a v10 based on riscv/for-next that you can apply directly 
+after dropping the existing patches.
+If it is too much hassle, please let me know. I can send the fix commits 
+for appropriate original commits that
+you can squash as well. Please let me know whatever you prefer.
 
-Thanks,
-Georgi
-
-> In v3 set() will only store the target rates and queue a work on a
-> kthread worker with SCHED_FIFO. The worker will set the clock rates
-> and the OPP outside of icc_bw_lock.
-> 
+Thanks for rebase and queuing the patches!
 
