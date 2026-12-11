@@ -1,66 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.154.119.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011992;
-	b=xcya7Ima6RglQYAbjmYpuFVLgGFaMNJ9V29K+9bz3GuHgGCNtF1H5QoADEjoOcV+WAFF
-	 NtF8Ml9Js9Yfnao3XQet7XpXFMHmeN4lMwhGQ8N/j59wGF/XeQPxsy/Z3MSquPC7iZ2o6
-	 ySu3F+LsbJLkamqoMdykbznd7LT1NFs8h78uw7tHMCWoAsxG7fmiP74RDs135bDlMYjJo
-	 +YTXPfF7uisg0QlyiPQvqmHK1oSJ+lsOKFdI9SsAMmtsQiGDpWtyyirX+6CyuQlP9MWoZ
-	 3N/R1HruWNQ8hLg3CYlkiVt6vU2X06y8It7buwNPPnf+QqGaznmavU8FaPmk9uTd3BQ==
+	t=1797012182;
+	b=YXallxH6OXtcIrom/ymSwnCCWO5NZxsgyB0NRDOsxfpnoGHuTKz7PNCNKMiNvHAWTzc9
+	 0pm9BSSyRR+GPoOaUs+K3dCuWBWqSOiPU9+S530oISJpS4D8Jn8CFML4iZ8HC1Bgr4JlI
+	 fqyjM8Cqkv80AMLO29IkEodSaIJQa6gDx4I6MQbjaH2mEy0/n7tqJJxxUaLDl5AfINiwr
+	 IVEEOX1gvt9pqWPGmZvRdceEZEIX0nTibYr5ySBUldCiZUDoHNlADBnCGRSn3J7Mbiqjm
+	 VoI6BB7CSJvaFm0IYoH/+kTZsKQY/LwAtHJm19M37zp957dAbM40Ko2ajgE9DWK0zFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011992;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:User-Agent;
-	bh=nZBqxrp+fZhAmOUnGEEkE8NbPRCgK9V27xAIaTsP/3I=;
-	b=02ww5duqRr0j14fNt5W0ZJxh/XHrpuPzSVOFPYN6OMlihj3a2rTYWWPusvJBH6/skHHs
-	 k77OTpzC0xUa5YHTHH1NJfA6kmxJfbniTT/lZkgPrn76jDmG2Hv7v8gFg7IviNlc9llOE
-	 PeOksPjbo7RDhT411XC55I10dNIoO/wgRw6Bv2cO+FU25xtFZ9wzJJRFfN9i0e4WFGUWN
-	 dB81BmxkBBb6VnM6tcXN3arVC5wqko+z92jrINSEORYayDk9EmQxULIeiVDc9TuJ8SaCN
-	 YeSfGvqePcIocBjAqv9jIjyb780YqiNvESw8hSuluj41t80EzrUuDY8BYHuiyP79r2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012182;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
+	b=USNKHjchFLM6Wddn01MYxdAq8ny9D4WrP6yPGDmfMaAqKJBgYkR5lrdN6G8Lu1Zkimip
+	 BfJqi/kadzGwcX4w1yRNnJWyowWfHqXOgsi0SBtqwaakb6LF4I/TTOdRLKag7wxOdI50i
+	 zIvH+3XELbhTkNetjdXlktDvr5SqovjhPsDFUwhpFAa73PQkl+fWoDR5BJTiIm/T8DdTR
+	 fsvNZfREGUyfT3m1UllFxSk9rgSh29tdOXUM6jsDUuY8s4OEcePrZgX+bHu+exDeBVcQZ
+	 On2wQ8F++gyxM1KIEKlIFrh4+2ztXuCZfyboQvonF0RoZQfGKhKulqXUyPhVZIviZoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aurel32.net;
-	spf=pass smtp.mailfrom=aurel32.net;
-	dkim=pass header.d=aurel32.net header.i=@aurel32.net header.a=rsa-sha256 header.s=202004.hall header.b=Ngj8aRTG;
-	arc=none smtp.remote-ip=195.154.119.183
-Received: from hall.aurel32.net (hall.aurel32.net [195.154.119.183])
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr;
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9E6606A681;
-	Fri, 11 Dec 2026 17:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F9E6606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aurel32.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aurel32.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B98606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 18:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B98606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurel32.net header.i=@aurel32.net header.a=rsa-sha256 header.s=202004.hall header.b=Ngj8aRTG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=aurel32.net
-	; s=202004.hall; h=In-Reply-To:Content-Type:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Content-Transfer-Encoding:From:Reply-To:
-	Subject:Content-ID:Content-Description:X-Debbugs-Cc;
-	bh=nZBqxrp+fZhAmOUnGEEkE8NbPRCgK9V27xAIaTsP/3I=; b=Ngj8aRTGj0XoGN4Ie0GC1wyBQB
-	MKFrKEgaO3MqoVrfN4BLkugfzuco30C0/PsBzSISGC1crhI4rKfi1U98lVIHoD5Xt3nkhaf0FbuRA
-	vAjV5aBDVckL7RLjRkhmMHVo2kdXPWzqK65bk8XgovZyUxpE2KhjcNntGjX9S00Ul5BdYAu9fcVpc
-	VYOIk5xTW8fqmeQHppwLdPBlZVJIsd7+Fi5KG9IycH+lwhsreaKOxm+TVCpEqc4hq8zbCkZylwmmS
-	UCci3YdR3oD4xA2u+DJY7kNRCiaoYXmKFmExSi9nlI555CPouAlhFfuLhs417OvbU22ooe1EbZab+
-	t3ZvLfEg==;
-Received: from authenticated user
-	by hall.aurel32.net with esmtpsa  (TLS1.3)  tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <aurelien@aurel32.net>)
-	id 1xc4uC-000000040pn-0iEA;
-	Fri, 11 Dec 2026 18:59:40 +0100
-Date: Fri, 11 Dec 2026 18:59:39 +0100
-From: Aurelien Jarno <aurelien@aurel32.net>
-To: Maxwell Doose <maxwell@maxwelld.cc>
-Cc: Joshua Crofts <crofts@kernel.org>, 3514767322@qq.com,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-Message-ID: <axw6CzCO2yZ2tQWD@aurel32.net>
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
- <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr
+DKIM2-Signature:  i=1; m=1; t=1797012179;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:Ye8BWPM9Vi6OgFOVQgdNOGCDIOYl
+   Q49/ApRYW8B7xWzqHYhkQXrGfSJbrHE8ijhFJX2FH0ghMu/CWItleujUP2zP9bTVbVdCKhBJAMQ
+   VH4143tMHOO4paO6+hwbWW6I0TRlIEpoviTRAsLt2awyKHyB35FZuSRgxVqFmE8b2AQgDTd6Wmy
+   WnKmL+lioE7O3cM+N+iHE3jGcvve/heTYlNsbB7fEBMIGQt6WxvBs2XpugoQ74N439fYX/feo2x
+   2TjW4AxmWEP81vtfJxqPN7NnP4JefkOk8uZBVxRu3NgtxVfV2NxJub0lpNLWZAjF3GNa1+7zt/L
+   fGbkYfRYfOUjzg==;
+Message-Instance:  m=1;
+ h=sha256:
+   DgikKlJXYNXKBemxPAO3zVhgZRXGj4XrFKt+EPBQQzU=:
+   htfKN54v1pP8NqFZTlC1LdlRcUHnr/tdebeYpyuIG8A=,
+  sha512:
+   AbaCX4FDV1b+A/qIR9wTBv6rML9g5AU8Nxs9biZ3FhrKfD561xJP+aavPG+p+X4azZD4p27OcFMIruFq2ygt4g==:
+   ixN93Kd6YYyksOqYZ8HQmadiIu6qRjj2xFZtzsyA8liLHgBkQuNv6NgL47zP52XPi0jCdcaWo45O+r6Anx0ClQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1797012175; x=1797616975; i=wahrenst@gmx.net;
+	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=cLbjhqdrTymrUY9Vt/RhWpqeE/yQ+Gq/jjglE0oL6e2mQtzF1+VaLJ+cjbm0rGpJ
+	 QrMwl6b1kj7P7dO9dzxL0Xr10SwijoEJSUPldpTFKCIExTm3jR+kEbhChyctFHBbR
+	 cUiR930PYnZOYQW7bUXOmBRDzhWnC0syeQQ/Jn/etfSf9+qudvDI93f9AjLXgQxHr
+	 leAPqRy0KGvzmrxGgUysZ4wjbCkyhAEHGH3sfCUSDw28owCxtonpsfjdgudevuGjV
+	 egbQg1MYJRa1TYMyB9fDlPkDpnUnbOBuUhICzgOANVHZXzHTgvWNlmSCnj/bxz8C4
+	 EWTbUVUbU8BmF8qBpw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MtfNl-1yQbJ336id-00v9WB; Fri, 11
+ Dec 2026 19:02:54 +0100
+Message-ID: <6547dce8-ab5c-4163-b54c-172f75da375c@gmx.net>
+Date: Fri, 11 Dec 2026 19:02:53 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,399 +81,191 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
-User-Agent: Mutt/2.4.1 (2026-07-04)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 20/28] dmaengine: bcm2835: Support channel subsets in a
+ controller instance
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
+ <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
+ Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-21-andrea.porta@suse.com>
+ <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net> <axlGTCowjV_hYpHy@apocalypse>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <axlGTCowjV_hYpHy@apocalypse>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:bCn1Stp6KNRRiR1HSav+Q8uZHAveJHIxMJVYpluzxGaL4RGUtUH
+ CBGexmfHPw+M54/fL/URqlHZOjPxIdlrvJscIg0je9ddCYnb4C+PEdPtULVgX73iZ3NXN7k
+ jCuPYV+r3z9Dqx8VjxsxmE1lSfpZS+0LMcu/ostIK4b6cMMrCdQnNUdfrZu8FoteSEzk8sQ
+ Xx+jzCCu9Ayx5xFSvv4sg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:Pc02993g7g8=;0a7pvSkYuou2uoBRC/e4F/MI86v
+ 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
+ QaE=
 
-Hi,
+Hi Andrea,
 
-On 2026-12-11 06:53, Maxwell Doose wrote:
-> On Fri Dec 11, 2026 at 3:21 AM CST
-> Joshua Crofts <crofts@kernel.org> wrote:
-> 
-> > On 11-Dec-26 6:54, Miao Tianzhong via B4 Relay wrote:
-> >> From: Miao Tianzhong <3514767322@qq.com>
-> >> 
-> >> The PCF8591 is currently supported by the hwmon driver, although it is
-> >> an A/D converter with a single D/A output. Add an IIO driver for it, so
-> >> that the support can move to the IIO subsystem.
-> >> 
-> >> The driver exposes all input configurations as channels: the four
-> >> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-> >> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-> >> voltage channel; its powerdown state is available as an attribute.
-> >> 
-> >> The reference voltage is taken from the optional vref-supply; without it
-> >> only raw values are exposed. The optional vdd-supply is enabled when
-> >> present.
-> >> 
-> >> The module is named pcf8591-adc so that it does not conflict with the
-> >> existing hwmon module. The hwmon driver will be marked as deprecated
-> >> and removed separately once this driver is accepted.
-> >> 
-> >> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
-> >> ---
-> >>  drivers/iio/adc/Kconfig       |  10 ++
-> >>  drivers/iio/adc/Makefile      |   1 +
-> >>  drivers/iio/adc/pcf8591-adc.c | 357 ++++++++++++++++++++++++++++++++++++++++++
-> >>  3 files changed, 368 insertions(+)
-> >> 
-> >> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> >> index a802d8ee4dd9..3ac74385ac74 100644
-> >> --- a/drivers/iio/adc/Kconfig
-> >> +++ b/drivers/iio/adc/Kconfig
-> >> @@ -1391,6 +1391,16 @@ config PALMAS_GPADC
-> >>  	  is used in smartphones and tablets and supports a 16 channel
-> >>  	  general purpose ADC.
-> >>  
-> >> +config PCF8591_ADC
-> >> +	tristate "NXP PCF8591 8-bit ADC/DAC driver"
-> >> +	depends on I2C
-> >
-> > Sashiko points out the following:
-> >
-> > Should PCF8591_ADC exclude SENSORS_PCF8591 in Kconfig?
-> >
-> > Both pcf8591-adc.c and drivers/hwmon/pcf8591.c declare the same pcf8591
-> > i2c_device_id entry.  When both drivers are built-in, drivers/hwmon/
-> > initializes ahead of drivers/iio/, so the hwmon driver binds first to
-> > every PCF8591 device.
-> >
-> > This includes DT nxp,pcf8591 nodes, because i2c_device_match() falls
-> > through to i2c_match_id() against the stripped client->name when
-> > of_match_table is NULL.  That leaves pcf8591-adc unreachable and the
-> > vdd/vref supplies unmanaged.
-> >
-> > When both are built as modules, both also export the i2c:pcf8591 modalias
-> > and race on autoload.  Adding !SENSORS_PCF8591 (as INA2XX_ADC does with
-> > !SENSORS_INA2XX) or SENSORS_PCF8591=n to the depends line would avoid the
-> > conflict until the hwmon driver is removed.
-> >
-> >> +	help
-> >> +	  Say yes here to build support for the NXP (formerly Philips)
-> >> +	  PCF8591 4-channel 8-bit ADC and 1-channel 8-bit DAC over I2C.
-> >> +
-> >> +	  To compile this driver as a module, choose M here: the module
-> >> +	  will be called pcf8591-adc.
-> >> +
-> >>  config QCOM_VADC_COMMON
-> >>  	tristate
-> >>  
-> >> diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
-> >> index 9e82c21dbd37..99fa4521ffb4 100644
-> >> --- a/drivers/iio/adc/Makefile
-> >> +++ b/drivers/iio/adc/Makefile
-> >> @@ -120,6 +120,7 @@ obj-$(CONFIG_NXP_SAR_ADC) += nxp-sar-adc.o
-> >>  obj-$(CONFIG_PAC1921) += pac1921.o
-> >>  obj-$(CONFIG_PAC1934) += pac1934.o
-> >>  obj-$(CONFIG_PALMAS_GPADC) += palmas_gpadc.o
-> >> +obj-$(CONFIG_PCF8591_ADC) += pcf8591-adc.o
-> >>  obj-$(CONFIG_QCOM_PM8XXX_XOADC) += qcom-pm8xxx-xoadc.o
-> >>  obj-$(CONFIG_QCOM_SPMI_ADC5) += qcom-spmi-adc5.o
-> >>  obj-$(CONFIG_QCOM_SPMI_ADC5_GEN3) += qcom-spmi-adc5-gen3.o
-> >> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
-> >> new file mode 100644
-> >> index 000000000000..e7613652d0b3
-> >> --- /dev/null
-> >> +++ b/drivers/iio/adc/pcf8591-adc.c
-> >> @@ -0,0 +1,357 @@
-> >> +// SPDX-License-Identifier: GPL-2.0-or-later
-> >> +/*
-> >> + * NXP PCF8591 8-bit A/D and D/A converter IIO driver
-> >> + *
-> >> + * Based on drivers/hwmon/pcf8591.c:
-> >> + * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
-> >> + *
-> >> + * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf
-> >> + */
-> >> +
-> >> +#include <linux/array_size.h>
-> >> +#include <linux/bitfield.h>
-> >> +#include <linux/bitops.h>
-> >> +#include <linux/bits.h>
-> >
-> > You don't need to include bits.h as it's pulled in from bitops.h
-> >
-> >> +#include <linux/cleanup.h>
-> >> +#include <linux/dev_printk.h>
-> >> +#include <linux/err.h>
-> >> +#include <linux/i2c.h>
-> >> +#include <linux/kstrtox.h>
-> >> +#include <linux/mod_devicetable.h>
-> >
-> > Remove this, device_id headers are now pulled from the respective bus
-> > header (in this case i2c.h)
-> >
-> >> +#include <linux/module.h>
-> >> +#include <linux/mutex.h>
-> >> +#include <linux/regulator/consumer.h>
-> >> +#include <linux/sysfs.h>
-> >> +#include <linux/units.h>
-> >> +
-> >
-> > + types.h
-> >
-> >> +#include <linux/iio/iio.h>
-> >> +
-> >> +#define PCF8591_ADC_RESOLUTION		8
-> >> +
-> >> +/*
-> >> + * The PCF8591 control byte:
-> >> + *      7    6    5    4    3    2    1    0
-> >> + *   |  0 |AOEF|   AIP   |  0 |AINC|  AICH   |
-> >> + */
-> >> +#define PCF8591_CONTROL_AOEF		BIT(6)
-> >> +#define PCF8591_CONTROL_AIP_MASK	GENMASK(5, 4)
-> >> +#define PCF8591_CONTROL_AICH_MASK	GENMASK(1, 0)
-> >> +#define PCF8591_CONTROL_MUX_MASK	(PCF8591_CONTROL_AIP_MASK | \
-> >> +					 PCF8591_CONTROL_AICH_MASK)
-> >> +
-> >> +/* Analog input programming modes */
-> >> +#define PCF8591_AIP_4_SINGLE		0
-> >> +#define PCF8591_AIP_3_DIFF		1
-> >> +#define PCF8591_AIP_MIXED		2
-> >> +#define PCF8591_AIP_2_DIFF		3
-> >> +
-> >> +/* Combined AIP and AICH fields selecting one input configuration */
-> >> +#define PCF8591_MUX(_aip, _aich) \
-> >> +	(FIELD_PREP_CONST(PCF8591_CONTROL_AIP_MASK, _aip) | (_aich))
-> >> +
-> >> +struct pcf8591_state {
-> >> +	struct i2c_client *client;
-> >> +	struct mutex lock;	/* protects control/aout and I2C transfers */
-> >> +	int vref_mv;
-> >
-> > Recently there was a little spat on the list about whether this should be marked
-> > mv or mV (to preserve SI convention). Up to you if you want to change this.
-> >
-> > Personally I'm for mV.
-> >
-> >> +	u8 control;
-> >> +	u8 aout;
-> >> +};
-> >> +
-> >> +static int pcf8591_read_adc(struct pcf8591_state *st,
-> >> +			    const struct iio_chan_spec *chan, int *val)
-> >> +{
-> >> +	u8 control;
-> >> +	int ret;
-> >> +
-> >> +	guard(mutex)(&st->lock);
-> >> +
-> >> +	control = (st->control & ~PCF8591_CONTROL_MUX_MASK) | chan->address;
-> >> +	if (control != st->control) {
-> >> +		ret = i2c_smbus_write_byte(st->client, control);
-> >> +		if (ret)
-> >> +			return ret;
-> >
-> > + blank line.
-> >
-> >> +		st->control = control;
-> >> +	}
-> >> +
-> >> +	/*
-> >> +	 * The first byte read is the result of the previous conversion
-> >> +	 * cycle; the second one belongs to the channel selected above.
-> >> +	 */
-> >> +	ret = i2c_smbus_read_byte(st->client);
-> >> +	if (ret < 0)
-> >> +		return ret;
-> >> +	ret = i2c_smbus_read_byte(st->client);
-> >> +	if (ret < 0)
-> >> +		return ret;
-> >> +
-> >> +	if (chan->differential)
-> >> +		*val = sign_extend32(ret, PCF8591_ADC_RESOLUTION - 1);
-> >> +	else
-> >> +		*val = ret;
-> >> +
-> >> +	return 0;
-> >> +}
-> >> +
-> >> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
-> >> +			    const struct iio_chan_spec *chan, int *val,
-> >> +			    int *val2, long mask)
-> >> +{
-> >> +	struct pcf8591_state *st = iio_priv(indio_dev);
-> >> +	int ret;
-> >> +
-> >> +	switch (mask) {
-> >> +	case IIO_CHAN_INFO_RAW:
-> >
-> > Wrap the case with brackets, as guard() needs a scope for it to work.
-> >
-> > Additionally, you'll probably get an email from the kernel test robot
-> > warning you about this.
-> >
-> >> +		if (chan->output) {
-> >> +			guard(mutex)(&st->lock);
-> >
-> > + blank line here.
-> >
-> >> +			*val = st->aout;
-> >> +			return IIO_VAL_INT;
-> >> +		}
-> >> +
-> >> +		ret = pcf8591_read_adc(st, chan, val);
-> >> +		if (ret)
-> >> +			return ret;
-> >> +
-> >> +		return IIO_VAL_INT;
-> >> +
-> >> +	case IIO_CHAN_INFO_SCALE:
-> >> +		*val = st->vref_mv;
-> >> +		*val2 = PCF8591_ADC_RESOLUTION;
-> >> +		return IIO_VAL_FRACTIONAL_LOG2;
-> >> +
-> >> +	default:
-> >> +		return -EINVAL;
-> >> +	}
-> >> +}
-> >> +
-> >> +static int pcf8591_write_raw(struct iio_dev *indio_dev,
-> >> +			     const struct iio_chan_spec *chan, int val,
-> >> +			     int val2, long mask)
-> >> +{
-> >> +	struct pcf8591_state *st = iio_priv(indio_dev);
-> >> +	int ret;
-> >> +
-> >> +	if (mask != IIO_CHAN_INFO_RAW || !chan->output)
-> >> +		return -EINVAL;
-> >> +
-> >> +	if (val < 0 || val > U8_MAX || val2 != 0)
-> >> +		return -EINVAL;
-> >
-> > -ERANGE
-> >
-> >> +
-> >> +	guard(mutex)(&st->lock);
-> >> +
-> >> +	ret = i2c_smbus_write_byte_data(st->client, st->control, val);
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	st->aout = val;
-> >> +	return 0;
-> >> +}
-> >> +
-> >> +static ssize_t pcf8591_dac_powerdown_show(struct iio_dev *indio_dev,
-> >> +					  uintptr_t private,
-> >> +					  const struct iio_chan_spec *chan,
-> >> +					  char *buf)
-> >> +{
-> >> +	struct pcf8591_state *st = iio_priv(indio_dev);
-> >> +	bool powerdown;
-> >> +
-> >> +	scoped_guard(mutex, &st->lock)
-> >> +		powerdown = !(st->control & PCF8591_CONTROL_AOEF);
-> >> +
-> >> +	return sysfs_emit(buf, "%d\n", powerdown);
-> >> +}
-> >> +
-> >> +static ssize_t pcf8591_dac_powerdown_store(struct iio_dev *indio_dev,
-> >> +					   uintptr_t private,
-> >> +					   const struct iio_chan_spec *chan,
-> >> +					   const char *buf, size_t len)
-> >> +{
-> >> +	struct pcf8591_state *st = iio_priv(indio_dev);
-> >> +	bool powerdown;
-> >> +	u8 control;
-> >> +	int ret;
-> >> +
-> >> +	ret = kstrtobool(buf, &powerdown);
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	guard(mutex)(&st->lock);
-> >> +
-> >> +	if (powerdown)
-> >> +		control = st->control & ~PCF8591_CONTROL_AOEF;
-> >> +	else
-> >> +		control = st->control | PCF8591_CONTROL_AOEF;
-> >> +
-> >> +	ret = i2c_smbus_write_byte_data(st->client, control, st->aout);
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	st->control = control;
-> >
-> > + blank line.
-> >
-> >> +	return len;
-> >> +}
-> >> +
-> >> +static const struct iio_chan_spec_ext_info pcf8591_dac_ext_info[] = {
-> >> +	{
-> >> +		.name = "powerdown",
-> >> +		.read = pcf8591_dac_powerdown_show,
-> >> +		.write = pcf8591_dac_powerdown_store,
-> >> +		.shared = IIO_SEPARATE,
-> >> +	},
-> >> +	{ }
-> >> +};
-> >> +
-> >
-> > ...
-> >
-> >> +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
-> >> +	if (ret < 0 && ret != -ENODEV)
-> >> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-> >> +
-> >> +	if (ret >= 0) {
-> >> +		st->vref_mv = ret / (MICRO / MILLI);
-> >> +		if (!st->vref_mv)
-> >> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-> >
-> > +blank line.
-> >
-> >> +		indio_dev->channels = pcf8591_channels_with_scale;
-> >> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels_with_scale);
-> >> +	} else {
-> >> +		indio_dev->channels = pcf8591_channels;
-> >> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels);
-> >> +	}
-> >> +
-> >> +	indio_dev->name = "pcf8591";
-> >> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> >> +	indio_dev->info = &pcf8591_info;
-> >> +
-> >
-> > ...
-> >
-> >> +module_i2c_driver(pcf8591_driver);
-> >> +
-> >> +MODULE_AUTHOR("Aurelien Jarno <aurelien@aurel32.net>");
-> >
-> > Hmm, I don't see Aurelien's Co-developed-by + Signed-off-by. If he's listed as
-> > an author here, then I assume he also worked on these patches with you? It
-> > should be documented with the afformentioned tags in the commits.
-> 
-> He's the author of the HWMON driver. This driver was likely written
+Am 09.12.26 um 13:15 schrieb Andrea della Porta:
+> Hi Stefan,
+>
+> On 22:03 Mon 30 Nov     , Stefan Wahren wrote:
+>> Hi Andrea,
+>>
+>> Am 27.11.26 um 13:22 schrieb Andrea della Porta:
+>>> On BCM2711 the last four channels of the DMA block use a different, 40=
+-bit
+>>> programming model, and are going to be described by a separate DT node
+>>> whose reg property only covers those channels. The driver however
+>>> assumes that the register range always starts with channel 0.
+>>>
+>>> Derive the index of the first channel from the physical address of the
+>>> register range, which is possible since the DMA block is 4 KiB aligned=
+,
+>>> and only consider the channels covered by it. Channel numbers, and thu=
+s
+>>> the dma-channel-mask and interrupt-names properties, keep referring to
+>>> the whole DMA block.
+>>>
+>>> Also describe in the platform data which channels of the block use its
+>>> programming model, and ignore the other ones: some device trees, e.g. =
+the
+>>> downstream BCM2712 one, describe channels with different programming
+>>> models using the same compatible, and driving them with the wrong one
+>>> could corrupt memory.
+>> Is this a real issue with upstream BCM2712 DT including this series?
+> Upstream DT has currently no issue with this, that check has been
+> added to avoid memory corruption in case someone is trying to use
+> the downstream DT with upstream kernel, which could likely happen in
+> practice.
+during my time as BCM2835 maintainer, I didn't spend any effort in=20
+downstream DT compability. I understand the benefits, but this isn't=20
+something we want to support/maintain.
 
-Indeed. I originally wrote it as part of the lm_sensors source at the 
-time of kernel 2.4, and then ported it to kernel 2.6. It was merged in 
-kernel 2.6.7.
+Best regards
+>
+> Many thanks,
+> Andrea
+>
+>> Best regards
 
-I do not actively use that chip anymore, although maybe I can find one 
-in one of my drawers for some testing.
-
-> using the old one as a base, and if that's the case then we ought to
-> keep him on there and add Miao as an author.
-
-It sounds significantly different than the hwmon one, so I don't think 
-my name should be kept.
-
-> Thread of us discussing an IIO rewrite:
-> https://lore.kernel.org/linux-hwmon/20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com/T/#m5aef5787a65cda73fa110c00aa4057672d686429
-
-I agree that using the IIO framework is the way to got. This rewrite is 
-way more modern, and doesn't require to unload and reload the module to 
-change the input configuration.
- 
-Regards
-Aurelien
-
--- 
-Aurelien Jarno                          GPG: 4096R/1DDD8C9B
-aurelien@aurel32.net                     http://aurel32.net
