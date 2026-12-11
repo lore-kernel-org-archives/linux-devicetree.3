@@ -1,196 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981630;
-	b=Tn+g6LbFNQVgrMF1Bzq1s3+mLR+YKiup8JteO/R1jGPpAdtG9jDYoYwvXz5A1j2pyOKH
-	 GlaCAbK8j/ZxlzHvtfKf3ZWhAp5hJjtTc10yj79CFkGoH0RoF/BQ/T2dVTDslEo0e6nlw
-	 qbfmrQvAfTX9wctPeKT8qaIQG7BLAs5T+sB5eMef1kErYN7we5uEQ8/87zHtA0f73vOuy
-	 x1CQSmm1cz0PVinmzOCux+VAeDmleaZssX4hqJNNuT71WHTM04WxFyaPeDCdW0Yy2bugq
-	 0wM71F2vYDaWdC8gXP62QDg+1BVnpnGQSseB0Bo2FKHa7IMnxfxrhL6fmwA9ruMZzig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981630;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
-	b=tDLpYkye8TWrfvQ78xB/MgXdsSMNYwVIiyoEJjl5w5M0KkZvfQ5PcwqcPAAn0Cn8WXOP
-	 klaWECC+UuWDxmXXTfVFQEp+3QPsPgIpdN24s6VgiOoUd4R88fgtVL1OR7VFINqVZ/w+4
-	 G0C3RjpGh8T3uvSTjwSUKSvdSowCLhCdkJ6bZ7W4ijnvKq0v1HaHx14f22npLRnN3RamK
-	 wjnCsY+S4NLsMqY3BYPPrMFCnTXyipCI/kXIQFl7Lv1GPvstGScd/p+o5v5anoyzNiCmU
-	 vHFhqbnc7Eg1sm6DFUeMsReCurN+Zf09qCTyPriZsVQUwVIN7IeEcEohzEyk/qoSP4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=h1cFoC7F;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=jAKzRnYV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981939;
+	b=oBJRq4cxB7JboC8alQ7yz+ieLThaLCoVmySCX9mRp/ddXTsb+VVxkhhKhz/xfnqqKKHu
+	 ofmM21Fug1zje11UOUklJI6xr1urtSOah7v3ISth8/JKfO6v2eBhBzAAIQZuUs4mf7O+H
+	 AlKTgJm3rm1lOMT2MIEbRrowty1M12c4A2fvKuf+i97+I5q0BTBcs7226Ai/6IcKM4zor
+	 ynfOyiUR/aBxWVmVA2DKexZcq0noftDypiBS6EEetwvml9lxJQ4Cnd56gBW9PkrcHr6u2
+	 dLBrtWV84/oZezvi0bnqOJh3/4HFtlyc38DYDD6RBXOegu91SaksxrFxDyCADn3SnbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981939;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=rm7qJBHVR9TTjcqTDetxrINnjE1dcZ/n9O70nxrryb8=;
+	b=MH51Lqwt1I+e+7kL1YOa8QrtJfxUD+OTjo08UkdAXbmz+ANNcJeUY2SItEfhbfMhKAlH
+	 eG8dKesgfgQ/cTqqVO8uVgDCXu79+1VHRF9AHHdlbYk8VH4+fZoBQDsmTW/lvu7urlRq7
+	 bKi9htUbJYuTMQAIjzKWl+QKbLUe5UVkgLgk//flR9bVDwDnNNfggc0Vm6OPI27KJM0TV
+	 qon3hJh6o1Rt/T97KHnj5oBDdj/szqLLwjDKETqUX7Q9sL0j4bLZko3N7WNBZLeSQewbP
+	 RQy7PPrJEfZKU5QGYpKdyC31T05WCBS5wAh1e/mRY8aAP9DA2D9R3VHPISj+ZLigC2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nRPW7EY1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646CC606A327;
-	Fri, 11 Dec 2026 09:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 646CC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EE7606A31D;
+	Fri, 11 Dec 2026 09:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=h1cFoC7F;
-	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=jAKzRnYV
-X-UUID: f65c5b32f54511f1a7aecdb2598be72c-20261211
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
-	b=h1cFoC7Fj8Qwy7bs6+3xCa+UUV5v/F7pwUhL1R2NdeSiflpG6qwku5zawFdtmmylcuDXiQhmZEGsHZEvL7Cib4DPIWaqReEgwwriM/0N/0xzHK+hcP8tY3fYiTkX0Q935yl4Q2kLYgWL2KVedLFz1MpBNk04LZygHyyM0Z+wU1I=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:b16ff3b6-0b07-49cc-a130-43e215c68f25,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:1452accc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f65c5b32f54511f1a7aecdb2598be72c-20261211
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <ck.hu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1982967395; Fri, 11 Dec 2026 17:33:45 +0800
-Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
- mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 17:33:44 +0800
-Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 17:33:44 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N7keYWF6lwMsCz5Fv3yocl93/zRbK593DavTD8q/NvEI72WZm7flFzvAu3fuYlSsyqswFj1yhl3C8hWlaAE5zOJybTmJxxfh/Q2Ehgc0xUeJcnsUcMl9h8GpwfKIA/reKGvdVliChcBY0Lkr4V/IByf2M+fly1tDFRzpNm7nozyhCOsobDabjAGaDT4UeHyItV5id35R/OaE9rT15S9WIlALFCwyH8Dh2WJmDC2zFHR6rMzgFFZmSKF1VU6YeXrRjoUfeLUCUiZVyh/CEB2KwckiB7MzAIUxSjs3rm0V9MskerrMj79XWvsCUU/LH5V+kVkGi2G6RnnsHQdJYhpHvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
- b=mgs3gSCyqM+qP8S8mdQbH16+o0CjQzVfgxrxtzLT4qG5tCj8x9DC1Dt8IITaCunzlp7+sDCUAzX7MBLqbR9espmoWLb/UZm/KusM51Lhifmzt4pHlOkVCaBasIVe0gKdxV+AmSQCz18C3/xOZEo0S+x9WOn/38hW+fyCqL8sdcrQpf+VCcqN7wD6APGJVj434lY7JUSs3WsXX9u+9vpMGtivsQqYr37arZYq95HtS1bYynLQ6IGsh/Whi7Wqng5/JA1eZ0eLNfXuLddBe7iSt8fdVQbqUixDC0kggcNrzGRffI9IG8Z0vkSsv2wHCCDQsemJ17SbODottcGu9ZW7Vg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=26k8yaCg8vsAhFP/JgC9YXjdcFfuUBWkzF3k0VOuGB8=;
- b=jAKzRnYVu66iifOBSdUDwwLoZDBzb02GRysxXa3mTy6nFwsnPtv036lXh7gGDwt47zAuB56S04gJ6pnsb4uI5AXF31l41pk0oi1GAj8LYmrndd3OCA1MXt5WPMHiobgVLCtAd/UKPAysPW53uXN1ByRqH38Ix9MiVSeDpPu/p6o=
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
- by SEYPR03MB6649.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 09:33:35 +0000
-Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
- ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 09:33:35 +0000
-From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
-CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
-	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
-	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
-	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
-	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
-	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
-	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
-	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>,
-	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
-Subject: Re: [PATCH v2 40/46] drm/mediatek: Support registering disp
- controller device subnodes
-Thread-Topic: [PATCH v2 40/46] drm/mediatek: Support registering disp
- controller device subnodes
-Thread-Index: AQHdE4ZmA3ubvBxfyUyQNYNs3Hyh8rdYflUA
-Date: Fri, 11 Dec 2026 09:33:35 +0000
-Message-ID: <3530c4dcee2bd48bf5fa6c1f1644644a396b6342.camel@mediatek.com>
-References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
-	 <20260714114414.184512-41-angelogioacchino.delregno@collabora.com>
-In-Reply-To: <20260714114414.184512-41-angelogioacchino.delregno@collabora.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.52.3-0ubuntu1.1 
-x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|SEYPR03MB6649:EE_
-x-ms-publictraffictype: Email
-client-request-id: df2e0b24-3526-482a-8d71-b9f61661d7ea
-request-id: c70f5b50-cb11-4c97-0807-08df5769d44d
-x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|42112799006|366016|1800799024|7416014|376014|5023799004|11063799006|18002099003|56012099006|4143699003|22082099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|10067099003|261009223027099003;
-x-microsoft-antispam-message-info: +mrRTyj6SmRDD/lZklanHc95U3yCJ3neoGSLsVGasVnsA+qHZdoD8VN8FcrbKQ3ugSQdwzjGiva8/JiqvKxr/JYGKvuDcF+TZN5tcCe27uKCtQsWwksWBo753TLqVsuB+B7qnXj3lMRaPGNkxI5u9bCBMf7ek1SGiXp4nAjx7gWNI2w1d3Acka+SQWKO6u5OQNAYzPWBy/7oRMLWRsyCDRtSghW169luGxqh63tLbUrmx9glfwQsrZJZZxOBVuaCpTao7VOW0moQ4tE8W2IHPUgz2lY+82sh3lFihSaKlKvCpPCcWZvjRafCL+P4jrETTfiVg3A0o8wVMjwH/X1Rq8izuhivvVPb4xXL+fn1V7uT9IahHb8tTd7M5wgTdORPxAwNIaPMXJujvM9ohUsrvLxTzxZYrT5Cd9GdKsiPDpeb3AIpbffzieNElvcNRHoJMFtwG7sEck7cnrnXeHAohEHeyoeQGBD+QteSekFshGPuDt/kW0aHE4Vy5nUsCZQJJddt4E+46MK+03jE1lk+Vqo1J4z9defqVWGr1/awqCbQOthhIY5tDnxwWg7Wuo8NakBS+fZkBpq5r7AZcWcX11Vr1kPSFCg/Zn3kYPkCMoDuPOx5s76ra6JQL8i3YK487uw6G9Mwj0ztMVbS1u3AdQPbW+rCMQc/tHAMR92DIAg=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(366016)(1800799024)(7416014)(376014)(5023799004)(11063799006)(18002099003)(56012099006)(4143699003)(22082099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(10067099003)(261009223027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?c0hFMGdSQTN1d2lTS1JoMEtjWTN4UTd3UGhpb1NIUXVta0tuRUJSS3dFR2lI?=
- =?utf-8?B?cEZyekJUeURYQW1xNUJiS1V3TERMbWNkb3ZaajBXUVdSYWRYam1SN01RUGEx?=
- =?utf-8?B?cFZuNUxTMXUxNGcwVWF0NzZiRzZzYmdPNFBvR1MzNHBwL2NJTkRNWUlzS0xs?=
- =?utf-8?B?WFdmM2wyZ3FacXExYkdNT2xOeFZ2OWUvdkVNUCtFQTA5eXQ4MEJ1ZGRObUJz?=
- =?utf-8?B?bUsyQjlaT2doajFLQXk5cDFPbFhiWGcxbHllMmk2VmhWVG9UVTM4S1c5T1Ra?=
- =?utf-8?B?OExCNjkranNoVG9zMEpTQklaUEg1L3VpR1VSdWZkQVk4eTcxTnBiOHhmRStM?=
- =?utf-8?B?UXpOTkxrMEdXNXQxZlhsTkVFMDVxOUZlK09EbjRQTHVkN29uRlgrS2pwOWlN?=
- =?utf-8?B?MU1rb2pJcGpIMWhYUzNEU3lmUmRwVldRbWpWS1d6bTdndjE2SDR3aTNPaXJE?=
- =?utf-8?B?a01PeGZMTVJ1YnN5QmM4NEJXeWpQOEJwNnBtRW0vc3g4NFU1ZjRySmxSQUs2?=
- =?utf-8?B?dDJkaWdyNWVGeC9MMW8rVEhYT0hRV1MyS2hFR2pxdmxYODBwbStxUnBLMExN?=
- =?utf-8?B?TW1OQkY5ZDliUlZvcXZjTkxFK1JzREhxbE5icnd0L0pxU1FMSXZwUVkzcWNu?=
- =?utf-8?B?MmNJdVNHa3VjQlkycG5VVTU3YUtrNDNBZEI2Z3JRTW93cndIcVErOTdnL3Za?=
- =?utf-8?B?Yks4QnRleW1KZGJpMHFEU2VsUytWVFBuNjhLL0xWZHpZYWVpenJZVzg5eVJU?=
- =?utf-8?B?aEpGaVlsSFRHZ0tBWS9GU2tnY2JNMlI4QVBWbU5ndkJBS0NtaG1rTFQ0b3R3?=
- =?utf-8?B?OG9kN01ZWEpuQUtSdG9iSjB6T3lGMlR3WVdMaWxMNnAvMXdRd2RwVjFvck0y?=
- =?utf-8?B?VUlKOWwvSVp5bDREY0pHNWFmY0VQcXF2RmZuSy9Rd1VLRk5WWHhWNVZWbEJj?=
- =?utf-8?B?Vk9wRWs0Z3VtM3F4eUtiWlhwK1Nta1RiUFhhcVlBWm9mT2pZVmF6eEpFcWxl?=
- =?utf-8?B?NEpDSEJZUGdOdEJLRWNqejBKZ3pNS3dBQ1hXMm9Bb1d1OE1Zd1pmOFlrWHZp?=
- =?utf-8?B?Q2gvRFEvWW00cFloS2s4aCtIemxwdzFhVktFOGs3SWluYkJOSHBnNnluU3ZW?=
- =?utf-8?B?azdtYjNIQlVjZWZQUmxXR2FSRnpOaDVGNHd6dmUyK1h2cVRSWGJnSUhvc3V5?=
- =?utf-8?B?RXpMaGtnWG56RDVxWVp2VGFrN3ZMRmNQeEwxNDJzZG03RFRwK3lldHNPcmg1?=
- =?utf-8?B?NmloTDN2dGMxRnRzT2piTjZadFV0Q3B6RmRjbkNUd3FscnZTa3dnSFh5NnJX?=
- =?utf-8?B?K2sySHVVOTdISHJ0dmptWXgrVU5FU1o2TXpxR0ttdm15Ti9SQUdJcjNDeVNM?=
- =?utf-8?B?Wk1JK0Q2UmZ6OHJlTFZTVk5VOXZLTklLZ2NFRnl4bXMyelBVWlRMbDZmdDNL?=
- =?utf-8?B?dWhKbWFTYW5ZODFuZ1ViRGo4ai9JQm16YlRjV1RmMUZOREU5K1pnQytiRjA1?=
- =?utf-8?B?SmROY25ubXhKbGJRd20yR2F1bjZHektJYnZyUFFvQy9zbStEYnptR3o5MWpS?=
- =?utf-8?B?anVtS3U0RUZET1dkMUd3SHBPUlJpY0tpa1BYWGR2RmtEckhCR0xIcHE3Z21k?=
- =?utf-8?B?VmhKUUg4TGI0cnVQc0V4Z3ZkTHB4L0JtSEF3R3VwekdNeXg0dExyR0EwcXBl?=
- =?utf-8?B?eGJDMGhIN1BkU3VpMUFvNVdaUDJIVGlseTZkVWF4aTNFQjZuR0xlTXFpZ3Iv?=
- =?utf-8?B?QzdQeGplRW5rU3NFRnkyaUxkcENaOUx2azdLcTdoRXNPaVZyRS9DOFVKZ1By?=
- =?utf-8?B?NHBBaVBFQ2FwRTM4UU1PMGgxYVB6WTlDS2hxZGxmUHd3THJlYnJHOWJTS3FI?=
- =?utf-8?B?eDliZkNzOGtGQzl3UTVtNXczQ0lTMTBFekZoTW9JY2hCTUdXTVJBYUxNa1hU?=
- =?utf-8?B?ektmTUxVQTBLQXFmNzJGVFVhV0lQRmdTTG9za1c3NkxBRklWWG92ZFgwdU5V?=
- =?utf-8?B?S3VzMTZyZUZGNy9LY1NxRTl4WFlwK0ZFZkdhd3VObG1VeGVPWk0vYnlYUFpX?=
- =?utf-8?B?Rzk5VksxNng3aTVyMEh6VTdiN0c0TXVTQkdwd3NBV2ZDMHMvV0JmbXpVUGRu?=
- =?utf-8?B?SDRuN1NYeEd1cW9nZyt0NVJselF4NnVXeXZ5cml1TU56VkQrQ0VHTWY4OVlY?=
- =?utf-8?B?bkNlR1N0VXRTbmNWM1k2Q01SUFpLZXBOeFlYYWpzd1VMNElsS0E2UVY4TWRH?=
- =?utf-8?B?K0hTSTRzblpidEFZUGdCN3ZhMldwYk5zTDBPdlZZNEFQR0UzUGtjbXFrdzlh?=
- =?utf-8?B?akdwbk5taDVRRkZ0MDk0bHNIcUw4OVE3dkc1aXMxSDFpcU12blR1QT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <03F1F66865979F41B653775F54A4F79D@apcprd03.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nRPW7EY1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D070C4E41968;
+	Fri, 11 Dec 2026 09:38:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9715E60495;
+	Fri, 11 Dec 2026 09:38:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B76B11ED0761;
+	Fri, 11 Dec 2026 10:38:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796981935; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=rm7qJBHVR9TTjcqTDetxrINnjE1dcZ/n9O70nxrryb8=;
+	b=nRPW7EY1yQmZAqHfzLPJ39QwCHpJl8LZWsaJu2gMBAbMTXDUun9gYgVhZF/2hX813Y8PtQ
+	iFce1MSoQ/GO7Y0HY5gV9NKxZMpb0Q/D+5OhBFbRQG/E4r6d+hbgzOcqBafHMYbohICmdh
+	QrVYMkEdu7Z73MhFhBc7XgBWRwLuO1PSSIYbNrRlXEDVlKKj6LGwHJCMnVktbAg0B4R1EF
+	NO27AbtLNczaWp5URXAusln6RHVqjMbF3rw7MpK1fDC/aQZzgIB4Om1bHWN4BhTozkS4ho
+	41YyiOrLpuRhvGU0usyoRwQ2GsIDD+sy7UMIb6GR2s80DvBLld+i69dOunw7Cg==
+From: Paul Louvel <paul.louvel@bootlin.com>
+Subject: [PATCH v10 0/3] Add Renesas RZ/N1x EDAC driver
+Date: Fri, 11 Dec 2026 10:38:37 +0100
+Message-Id: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -200,48 +63,211 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: LNAyA4UXZhfakO5JJTlHCD6bUmfMoUjHP5rKXpW3GAb367BRxh5oqMy+a2G8x/piNes9hI+JayXehQMf+vDjaf9rVTPIVA0xI7PGI6T4qTOF7pGKLg1ePDkjoG0P8rf/RiS9G3PkmaxFDcfvoncLun/dp+Fm9EI70wnIZtToPMjwW1kEkJFpw9utXXeW56IsDTmyMEAvl/4KIrnMvBS8Qkbfw35uCX8lx0WwX27M8dZ8iEQsZNjeOXVZvgitwIvYwAWwEEeo/BZ+bQJoiunxmaRNAx6peE6nh9UeTfYyQ3dCUEpFcA2EjSr2im0cDa0x8k3rH5bR3Hjw6Lma7v3CLA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c70f5b50-cb11-4c97-0807-08df5769d44d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 09:33:35.4383
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6sKO0N9cpWl9ypz0/IXEizu/8Jbvpc3+78liOFKAHr8B+GpnIBoTocTnl2Qsm0bKMnHeHnEZBrD61XlOgWIE3w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB6649
-X-MTK: N
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XQzUoDMRQF4FcpszZyb/7jyvcQF8lNYkdqR2bqo
+ JS+u0kLOmWi0GVCzpfDOXZTGvs0dQ+bYzemuZ/6YV8OCHebjrZ+/5JYH8tFx4FrcKjZu//Ysdk
+ wwUZClqInhlkal53OpExXgu9jyv3nWX16vpynj/Ca6FCl+mLbT4dh/Dp/O2N99+8HMzJgEYS2l
+ lvBg38Mw3DY9ft7Gt6qdwlz+WfYQEjCkESP9ipc+8182cA0EV6QrJRFEBghp5sa1HAglKBRYyJ
+ aNxCLBlw0EVEQZQVa8kIGL25qUMMhWlDSq4AW1g3ksoFtIrIgUktdCEOe3BpRPwgCqCaiClKW8
+ JCRy0CNJnqBYHsLXRCeMerMs5ExrBGzRFwTMQWxkowmHY1yao3YXwSxvYktSIrGIRSKsLGJWyA
+ cmoirwxrIPOmyPcVr5HQ6fQNgCcsyqAMAAA==
+X-Change-ID: 20260916-paul-v7-3-rc1-edac-1f479f96fc57
+To: Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-edac@vger.kernel.org, devicetree@vger.kernel.org, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ "Paul Louvel (Schneider Electric)" <paul.louvel@bootlin.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981931; l=6493;
+ i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
+ bh=EHmUHmnP/qJ66jZUnUnbJRDziw3dGecCIlK/172yx8A=;
+ b=p+ht/qMfA60UPsQykIg5ionATOnLOm0dpoyXllRZG3BRrgqy64cZBj7oGgP9JE2J+TZ80RkX8
+ oAbZr28BYohB0jAMlJ11ZL1wzgIfNKvSNQw8h/8mqRLLjCrPKCAKvN7
+X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
+ pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
+X-Last-TLS-Session-Version: TLSv1.3
 
-T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
-ZWdubyB3cm90ZToNCj4gSW4gb3JkZXIgdG8gaGF2ZSBhIGNvcnJlY3QgZGVzY3JpcHRpb24gb2Yg
-dGhlIGhhcmR3YXJlIGluIHRoZSBTb0MNCj4gZGV2aWNldHJlZSwgbG9vayBmb3IgRGlzcGxheSBD
-b250cm9sbGVyIFN1YnN5c3RlbSBzdWItY29tcG9uZW50cw0KPiBkZWNsYXJlZCBhcyBzdWJub2Rl
-cyBvZiB0aGUgZGlzcGxheSBjb250cm9sbGVyIGl0c2VsZjsgdG8gcmV0YWluDQo+IGNvbXBhdGli
-aWxpdHkgd2l0aCB0aGUgb2xkZXIgZGV2aWNldHJlZXMsIGFsc28ga2VlcCBsb29raW5nIGZvcg0K
-PiBzdWItY29tcG9uZW50cyBpbiB0aGUgbWFpbiAvc29jIG5vZGUgbGlrZSBiZWZvcmUuDQo+IA0K
-PiBTaWduZWQtb2ZmLWJ5OiBBbmdlbG9HaW9hY2NoaW5vIERlbCBSZWdubyA8YW5nZWxvZ2lvYWNj
-aGluby5kZWxyZWdub0Bjb2xsYWJvcmEuY29tPg0KPiAtLS0NCg0KW3NuaXBdDQoNCj4gKwlmb3Jf
-ZWFjaF9jaGlsZF9vZl9ub2RlKHBoYW5kbGUsIG5vZGUpIHsNCj4gKwkJcmV0ID0gbXRrX2RybV9y
-ZWdpc3Rlcl9zaWJsaW5nKGRldiwgcHJpdmF0ZSwgbm9kZSwgJm1hdGNoKTsNCj4gKwkJaWYgKHJl
-dCAmJiByZXQgIT0gLUVBR0FJTikNCj4gKwkJCWdvdG8gZXJyX25vZGU7DQo+ICsJfQ0KPiAgDQo+
-IC0JCQkJaWYgKHJldCkgew0KPiAtCQkJCQlvZl9ub2RlX3B1dChub2RlKTsNCj4gLQkJCQkJZ290
-byBlcnJfbm9kZTsNCj4gLQkJCQl9DQo+IC0JCQl9DQo+IC0JCX0gZWxzZSB7DQo+IC0JCQlyZXQg
-PSBtdGtfZGRwX2NvbXBfaW5pdChkZXYsIG5vZGUsICZwcml2YXRlLT5obGlzdCwNCj4gLQkJCQkJ
-CXByaXZhdGUtPmRhdGEtPm1tc3lzX2lkLA0KPiAtCQkJCQkJY29tcF90eXBlLCBjb21wX2luc3Rf
-aWQpOw0KPiAtCQkJaWYgKHJldCkgew0KPiAtCQkJCW9mX25vZGVfcHV0KG5vZGUpOw0KPiAtCQkJ
-CWdvdG8gZXJyX25vZGU7DQo+IC0JCQl9DQo+IC0JCX0NCj4gKwkvKg0KPiArCSAqIEFmdGVyIHRo
-ZSBwcmV2aW91cyBsb29wLCBpdCBpcyBleHBlY3RlZCB0byBoYXZlIGFsbCBvZiB0aGUgZGlzcGxh
-eQ0KPiArCSAqIGNvbnRyb2xsZXIgc2libGluZyBmdW5jdGlvbiBibG9ja3MgcmVnaXN0ZXJlZCBh
-bmQgYWRkZWQgdG8gdGhlIGxpc3QuDQo+ICsJICoNCj4gKwkgKiBJZiBub3RoaW5nIGdvdCByZWdp
-c3RlcmVkIHRoaXMgaXMgYSBsZWdhY3kgZGV2aWNldHJlZSB3aXRoIERJU1ANCj4gKwkgKiBzaWJs
-aW5ncyBsb2NhdGVkIHVuZGVyIHRoZSAvc29jIG5vZGUgaW5zdGVhZCBvZiBiZWluZyBjaGlsZHJl
-biBvZg0KPiArCSAqIHRoZSBtYWluIERpc3BsYXkgQ29udHJvbGxlciBub2RlLg0KPiArCSAqLw0K
-DQpGb3IgbmV3IGRldmljZXRyZWUsIGFkZCBjaGVja2luZyB0byBwcmV2ZW50IHRoZSBsZWdhY3kg
-c2VhcmNoLg0KDQpSZWdhcmRzLA0KQ0sNCg0KPiArCWZvcl9lYWNoX2NoaWxkX29mX25vZGUocGhh
-bmRsZS0+cGFyZW50LCBub2RlKSB7DQo+ICsJCXJldCA9IG10a19kcm1fcmVnaXN0ZXJfc2libGlu
-ZyhkZXYsIHByaXZhdGUsIG5vZGUsICZtYXRjaCk7DQo+ICsJCWlmIChyZXQgJiYgcmV0ICE9IC1F
-QUdBSU4pDQo+ICsJCQlnb3RvIGVycl9ub2RlOw0KPiAgCX0NCj4gIA0KPiAgCWlmICghcHJpdmF0
-ZS0+bXV0ZXhfbm9kZSkgew0KPiAgCQlkZXZfZXJyKGRldiwgIkZhaWxlZCB0byBmaW5kIGRpc3At
-bXV0ZXggbm9kZVxuIik7DQo+IC0JCXJldCA9IC1FTk9ERVY7DQo+IC0JCWdvdG8gZXJyX25vZGU7
-DQo+ICsJCXJldHVybiAtRU5PREVWOw0KPiAgCX0NCj4gIA0KPiAgDQoNCg==
+The Cadence memory controller found on Renesas RZ/N1x SoCs supports ECC
+with SECDED.
+
+The memory controller found on the r9a06g032 supports at most a single
+DIMM of DDR2/3, up to 2GB.
+
+Add the EDAC driver for this memory controller, and the relevant
+device-tree binding. Also add the EDAC node to the existing r9a06g032
+SoC base device-tree.
+
+Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
+---
+Changes in v10:
+- Patch 2:
+    - Use str_enabled_disabled() for the ECC status message, as suggested
+      by Geert Uytterhoeven. Add linux/string_choices.h include.
+    - Use field_prep() for the register read-modify-write instead of
+      using __bf_shf().
+    - Rename the Kconfig entry to "Cadence Memory Controller".
+    - Drop the unnecessary linux/mm.h and linux/string.h includes.
+    - Drop unused macros.
+    - Drop the remaining cdns_ prefix from static functions and the CDNS_
+      prefix from register macros.
+- Link to v9: https://patch.msgid.link/20261120-paul-v7-3-rc1-edac-v9-0-470f2e6928cd@bootlin.com
+
+Changes in v9:
+- Software scrubbing was failing because the pfn returned by the driver
+  was wrong. Instead, use the pfn of the start memory address where DRAM
+  is mapped as a base, and add the pfn of the address that the DDR
+  controller is reporting.
+- Do not report EDAC_SECDEC capability on the DIMM if ECC is disabled,
+  also do not expose debugfs attributes.
+- Remove 'edac' label on RZN1D DTSI.
+- Link to v8: https://patch.msgid.link/20261118-paul-v7-3-rc1-edac-v8-0-ed791084cc19@bootlin.com
+
+Changes in v8:
+- After discussion with Wolfram and Geert, the driver have no reason to
+  be disabled by default. Remove the status property in patch #3.
+- Added Reviewed-By trailer.
+- Reparent on next-20261116.
+- Link to v7: https://patch.msgid.link/20261019-paul-v7-3-rc1-edac-v7-0-84c76c6d7595@bootlin.com
+
+Changes in v7:
+- Patch 2: fixed weird formatting of cdns_ddr_ctrl_of_match.
+- Patch 3: did not sync trailers added in v5. Added Reviewed-By of Rob Herring.
+- Link to v6: https://patch.msgid.link/20261013-paul-v7-3-rc1-edac-v6-0-2f1d6f2f74db@bootlin.com
+
+Changes in v6:
+
+- Patch 2:
+
+  - Sorted the includes alphabetically. I have also ran a check with
+    IWYU and, after careful checking, there is no superfluous header.
+
+  - cdns_get_mem_sz() helper inlined into cnds_setup_mc().
+
+  - Debugfs helpers built unconditionally with no-op stubs if debugfs is
+    not selected.
+
+  - Port command channel error reporting removed since it does not
+    belong to an EDAC driver.
+
+  - Removed useless comments.
+
+  - Renamed macro prefix to CDNS_* instead of CDNS_DDR_*. Also indented
+    all the macros definition at the same level.
+
+  - Dropped cnds_ prefix to the private structure.
+
+  - Shortened interrupt unmasking into a single macro to shorten line
+    column length.
+
+  - OR'ing flags to detect type of errors in irq handler.
+
+- Link to v5: https://patch.msgid.link/20261005-paul-v7-3-rc1-edac-v5-0-140a0f124bc0@bootlin.com
+
+Changes in v5:
+
+- Patch 1:
+
+    - Reworded commit title.
+
+    - Dropped unused label.
+
+    - Switch to plain flow scalar for description.
+
+    Note: keeping cdns,ddr-edac compatible after Krzysztof's comment.
+
+- Patch 2:
+
+    - Setup IRQ after allocating and registering the device to EDAC
+      core.
+
+    - Explicitly free the interrupt line with devm_free_irq() to avoid
+      any UAF before releasing MC.
+
+- Link to v4: https://patch.msgid.link/20260928-paul-v7-3-rc1-edac-v4-0-4646a5b7cac9@bootlin.com
+
+Changes in v4:
+- Patch 1 and 3: drop the RZN1 family compatible, as requested by Geert.
+- Patch 2:
+
+    - Instead of using FIELD_MODIFY macro that expect a compile-time
+      constant mask, use binary operators instead. Note that the new
+      code is doing exactly what FIELD_MODIFY do, minus the error if
+      cdns_rmw() is not inlined.
+
+    - Use a spinlock instead of mutex since the locked region will be
+      really fast to execute. Only lock it once for two register rmw.
+
+    - Use edac_debugfs_* facility instead of sysfs attributes. Use a
+      separate "bits" and "inject" file instead of just a single file.
+      This is better since clients can read the previously set syndrome.
+
+    - Cleaned up the probe function in separate functions. Use a remove
+      function instead of registering custom devm action. Use a goto for
+      resources cleaning.
+
+    - Mask all interrupts before un-registering the memory controller.
+
+- Link to v3: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v3-0-bd8054a5b180@bootlin.com
+
+Changes in v3:
+- Patch 2:
+
+    - Added trailing newline to end message.
+
+    - Forgot mutex_init() in probe...
+
+    - Registering the MC at the end of the probe.
+
+- Link to v2: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v2-0-bc1406161ecc@bootlin.com
+
+Changes in v2:
+- Patch 2:
+
+    - FIELD_MODIFY() is always called with a compile-time constant mask
+      in this driver. I see no problem here.
+
+    - Use devm_clk_get_enabled() so the driver does not need to store
+      struct clk_bulk_data outside the stack space.
+      Clocks are not manipulated outside of probe.
+
+    - Introduced a mutex for rmw operations in inject_ctrl_store() sysfs
+      callback. Rename drv to priv in cdns_rmw().
+
+    - Return IRQ_NONE if the stat int register is empty.
+
+    - I see no reason to follow Sashiko last remark on this patch.
+      Is an unhandled interrupt a big deal in this case ?
+
+- Link to v1: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v1-0-70be37c41a18@bootlin.com
+
+---
+Paul Louvel (3):
+      dt-bindings: edac: cdns,ddr-edac: add Cadence DDR EDAC
+      EDAC/cadence: Add Cadence DDR EDAC driver
+      ARM: dts: renesas: r9a06g032: add EDAC node
+
+ .../devicetree/bindings/edac/cdns,ddr-edac.yaml    |  61 ++++
+ MAINTAINERS                                        |   7 +
+ arch/arm/boot/dts/renesas/r9a06g032.dtsi           |   8 +
+ drivers/edac/Kconfig                               |  10 +
+ drivers/edac/Makefile                              |   1 +
+ drivers/edac/cadence_edac.c                        | 380 +++++++++++++++++++++
+ 6 files changed, 467 insertions(+)
+---
+base-commit: 749a4de370409464cf8501ec5b2451df45c84eb4
+change-id: 20260916-paul-v7-3-rc1-edac-1f479f96fc57
+
+Best regards,
+--  
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
