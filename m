@@ -1,104 +1,196 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796974285;
-	b=fWbHgy4F76RBF40wxQNIES+ev90CQ8LrA12L3Rne9xeC3tuaBsq3fslmp62AP/w/fcO3
-	 LhNHMbOOK3Ipct3K/SGIK5vrD5CU2KEh7AG5GYF8ZNPcj67+vutLy/YfGxJnyWWALF4/g
-	 vUfm/3MtP3GPkYrjz0a0q3mDNsUXrSglH3hkdwILRtXxPwSSV2ujp0YrJ2MWmB0yJI7i0
-	 k2DdqClm7eFF6rCDmCG71brWZb5LzqM/KgWEZ2Nth6HAkeGM2EfRUQQ6umFMCa3MpG70O
-	 gatkHjB0/qEZq6qFovp3zwndpwglbExoMDDiLew75JbhUXZMI5SJeLKiBvq6JlkY5kQ==
+	t=1796974536;
+	b=x3OY1/+CypvPbrU9MqIrkfIJ9oRwe1Ismznp8ViaxZIzEAIH3oesp8QF0/yTtyr+JK+9
+	 Nihd20+VCWhxdYjwyroVBgYN3lR9E8TsiqElxrpcdcx+VUDNk9z8GB+jD/GXUbb86IBEU
+	 w4nzRlROuf46D2GEvD16UUYZq6oTmJsKo46YH0XGzjJRQY8O5rVw9LO58Gm8Cq6tZwogq
+	 kY0O0gCfsgVHHRmV4sotmitoMQIFE1Qw63EoF5d9GPbrVuhUzvgADJ0WOFGOMufm3QfLR
+	 CeFtYgVyQ9OD5KX4Qg92YyKAXJ076XfLwnVW5sUcSf0BymUd6JOo9tqB7iyqksKOf9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974285;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974536;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XVCA3GAqfn632TACXAzzSlXRmjz4KhOfx2wYLKMQ/VM=;
-	b=dj2a+OF96bBxYZflCyXvp8DLYswWgST3sSpvkJZHSxWGB0+11WgvD2bSI08Q85WAAjz2
-	 Lj22sdLQ3C30ps0oRzFZlAjfnUJ07KZnZqd9Qx+Isx1J4D4jOIULBc1ukk3JBswXOi9Zl
-	 sR1k/CDktLAkpzvT7Al0Y92R4zgoKErqtAZmLNyGiH6Ecp3M+FsiHAtD/N1jEFTTccZ7f
-	 86PXr9yCILbPPOUfkMNK6I5mX/l/glAKqmq3+eNd+X9+NHZkymseMR/nJPmdF54ihvsrR
-	 zEchBmM0qlI1RyYeoExvNK1GukRNs9GX5Qxop21B4XLjMCe41t56/Qe9cX4l0uo5N3w==
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=ZdiNC1QdJw4QTn/aQDCsNfoA3kdlO0ERf6UafPiwDaw=;
+	b=ZAUPVaIY8vCIRa9nW1eXEk2129m5ex80LO/gsZQ3TGe/7CFcNZ3F4WCayMXGOsmKzMJ7
+	 tlkHnUudpBw20ZY5XCN6wpK3YiktsJUCTIG/TS1pMnZtRxGq4RcxCDzZmUGeihEoY0Y61
+	 0dl0eMOtrhdeQynhdY3vjXqaMX8YIXyMfxIhOwI1Hcvrx5v0NUImg+AQXs0l2OVvDKPk2
+	 1C4RJnKFSboY2F33r5Wk1oUDdWWKV/nnLdO809O2/feBnTK8I1v0zubyMN2WTayOlz0sk
+	 eA/ntua7p/zzLwqA29C2WPvJIfuZnkHeRnezfEaNbTf9U83U3Uh2ITzhg2zE5hpchqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eMqfiwDu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.50
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010050.outbound.protection.outlook.com [40.93.198.50])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NqbyL0Qo;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=IzPwmd+Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D515B606A31A;
-	Fri, 11 Dec 2026 07:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D515B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609C8606A31A;
+	Fri, 11 Dec 2026 07:35:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 609C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eMqfiwDu
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=NqbyL0Qo;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=IzPwmd+Y
+X-UUID: 6e448126f53511f1a7aecdb2598be72c-20261211
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=ZdiNC1QdJw4QTn/aQDCsNfoA3kdlO0ERf6UafPiwDaw=;
+	b=NqbyL0QowbtpDk3LIkpdf+pKtxbiphWlfCgb9oXp8lsDqKZL6E/Q7ysVB+V8smOlpHc9bfHVx6XcRUE/nODP8XsS+LZ5d5o/wIj02dFl9DxDiuOhE/w2H13Jw9BhkVjrUkAoOERbzX/8TtvJP/r01PS3WlRpxQxPAmKavpE5VWY=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:01f2b58a-0dd1-4305-8d9c-0e319597ab9c,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:043e32d4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:n
+	il,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC
+	:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6e448126f53511f1a7aecdb2598be72c-20261211
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw02.mediatek.com
+	(envelope-from <ck.hu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1018633058; Fri, 11 Dec 2026 15:35:25 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ MTKMBS14N2.mediatek.inc (172.21.101.76) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 11 Dec 2026 15:35:24 +0800
+Received: from SI4PR04CU002.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 15:35:24 +0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FuSxWW7NF/l/eHa5Gg4qrvBqBjOELoRcRd6QusK5zc5ONMfSZrpyhFHc1FGJ5hnwOrUyF0Y//k/Cp7gcXSOmxIQ9Bi6ldENxMr7dPKBSoY3/7bktEx66Y2k+8DFHrIV/dF5YPZJ1oGdVgIKq64cJEhgQH7S5UV9itTZQupoWMKCHAjQehMKzrP2oLS4SdgNW5O03cHwsrH6Xzy4U602Q/FY2e+LP7sZwB6AN5hCEVrdMIJ/BbTnU15cs2alhoIBxyIPGsScyLgqWIi9Mms/ejFBBySbDF2EGc84fH9bN9HdC9Vfrgi/t2RAys1QAGVKx8H6K/npKotx8svtmcF1j2Q==
+ b=nwgwcOy+L+rS1sy1nz1aesrbI4U9uyzqYNYWDpi3Ndfg6dFXRCmi+Mne6IaKDvIyhzAE0nyJtYzEGkLzxMs7ye5xAq2yaCmiGyiMXCimrsBk9vhNPJXAYU9FaV5GSQaP4g1iT9h091VH6rzGxRW9txZgAbDIlydKgSIWtO8E1ugqUozpxJUG0vCuZGeuohOrfCFNseLl36nfgQu8b5IiYFk1HYavWhPtP5YDTh3gPvLOS0uOc/VhY3QxkhEM6O03b5VP7znfZfP3cTcyPWWIi2DoXheUKLGPl1vhae+vzzVnt1kHjkOY7+jPfRqG8+tL7S4p3x1bXKVb6/ad3c1axQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XVCA3GAqfn632TACXAzzSlXRmjz4KhOfx2wYLKMQ/VM=;
- b=ymrUTd5d6Yq2yPVLorxncostvwQuBHTN42JvE6AMsgSd/CS44ugQF1/dD9Fzg3zmpYCie87xGrgADvY36KaKPE09LRGFJoGv51vi5wqSYd87BHfAaiqDQQvbk5rd/Kcmq/oF42l3OQvolqYieqsYknfnWXfrNoT9Xqvfb1hAsKaf2eD9GAPlGSu9qy7zB4GqY71ZGdgMD6/m58qCR120rLAbShkKuMhaK4zEbadBlkunm/CoVRvY6Nb7XHXApQLt4UuvnbzZ8/lHaBCPrRNyViAb031+/C9zGZJFtPt1xXzybx8wQyNIiNH4AGx3PC1qLIbPCj5+QDX6PHrFZWgHHA==
+ bh=ZdiNC1QdJw4QTn/aQDCsNfoA3kdlO0ERf6UafPiwDaw=;
+ b=DMQJe+sXodHOTbDeLz6beaWkeS3oSn8UCevlw0Efnm6s0kRJtSCcM3Y4q78XR9/sR8icCgQvMTLStVPdyqPSdNO4nuthhHiGFp5hDXKuz0IPBiIVWemqU/QTag9zChygA6g24+t9drZYGtvhfXonCUTamAr3EAhfx0Jm5/Mo6LOzF+1HMMB7Ko1v3vYnpFr+mIrtZ/Dd3w4oy8hjUzLdBaE2Wc4w+i8lgyfrdcnuKwuj2IZPFaPMprRupr/hMz2o99ggbxcQ0LEObQKxgVbTuChQrJL3Rn/3GURJzvIpgTsiBc8YF5eVW1DG9zk57eRHCDdZQoTGM8in5A01S//FoQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XVCA3GAqfn632TACXAzzSlXRmjz4KhOfx2wYLKMQ/VM=;
- b=eMqfiwDugBA7QL4hF5h0i8w/yyVyDZO+kITG1Pn1aVVA0SvorIwjES6RdsJcES7bUIhtzsz8GQL98db6nZWHAwJUE1CRRzaQvlZgliYw+qr4Q3NtgYmvnDc4soTAkHhyOghnv+InrqoXjZ1+FZFVI3S+pDsG8pCxmSVmh7b9rI9pt8xWHZPz/p+8fSC5V2qylym7Eoon0qLrLavqsEoPHqnh6Y7aBFG/3MIOcSyYmJKghz9zbuD++D+rjd/9E+k/soMqpiCKap2We8tvh3BzXglgaYVz12IjcB0XxLovGLcJmNdwQlkwcm+az+Un6RpjAaegPxFzhc0Te660ag2z5A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by LV3PR12MB9142.namprd12.prod.outlook.com (2603:10b6:408:198::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 07:31:20 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 07:31:20 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Subject: Re: [PATCH v10 12/12] drm/tegra: Add support for 8-bit CPU interface
-Date: Fri, 11 Dec 2026 16:31:15 +0900
-Message-ID: <3VjPGxS3QR-g77Z1Fz7bbQ@nvidia.com>
-In-Reply-To: <20261208124141.181932-13-clamor95@gmail.com>
-References:
- <20261208124141.181932-1-clamor95@gmail.com>
- <20261208124141.181932-13-clamor95@gmail.com>
-Content-Transfer-Encoding: quoted-printable
+ bh=ZdiNC1QdJw4QTn/aQDCsNfoA3kdlO0ERf6UafPiwDaw=;
+ b=IzPwmd+YcCW03462NYTUv7GWPr+iUd+W9oQ39Tapp/JOTU598P4dB+ghctta7UR8sIYqcwyBfUt+jjf7UVuHTHTmPgpr3ao06ZmNTr6DzppsbYHze1Vrb/5sLfj4eCjQNLAbzzq0r0AnwfRpw9DUawZD9+e8JBWtN33GA5YyhVw=
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
+ by TYZPR03MB7394.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 07:35:20 +0000
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
+ 07:35:20 +0000
+From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
+CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
+	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
+	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
+	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
+	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
+	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
+	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
+Subject: Re: [PATCH v2 39/46] drm/mediatek: Introduce MediaTek Asynchronous
+ DirectLink Controller
+Thread-Topic: [PATCH v2 39/46] drm/mediatek: Introduce MediaTek Asynchronous
+ DirectLink Controller
+Thread-Index: AQHdE4ZuT1H4fd1pXEGRj1gomcANULdYXUuA
+Date: Fri, 11 Dec 2026 07:35:20 +0000
+Message-ID: <16b89dd87e6c2b2c12e7e447a350df3b79d025b1.camel@mediatek.com>
+References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
+	 <20260714114414.184512-40-angelogioacchino.delregno@collabora.com>
+In-Reply-To: <20260714114414.184512-40-angelogioacchino.delregno@collabora.com>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|TYZPR03MB7394:EE_
+x-ms-publictraffictype: Email
+client-request-id: d1658e83-89f3-4b38-a6dd-e818d4a0d926
+request-id: 70baf7db-ed17-4821-7fe3-08df57594f44
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|42112799006|366016|1800799024|7416014|22082099003|18002099003|56012099006|261022105027099003|261102123227099003|261021123027099003|261021121427099003|261026140227099003|261022075727099003|10067099003|261026121527099003|261028144727099003|261009223027099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|11063799006|5023799004|4143699003|6133799003|3023799007;
+x-microsoft-antispam-message-info: RyJiG9rwm1dkWPb9LDGSW1nWQwCcwlwgmJU3esOgItirsOZraDcI9ODqHlUN0NC7RyJDid+ziotZB+cDFYIqO2k+r9Peys2KJLyGKwHS3I7KFWrlmxi0QivTUg8k8TKt9uUCcAes2Qvsi0SQki4StVowVB177R8XUkAHpO+9vhMRFyn62s4ukNxpohpg8+HmYGWKYzql8EfZ/cw9/xT62lpLhJzUt0XsSDXpsVb8RbelGrJo604oX+apsl8MgVlCnJmBUbNVAWDulEGW1SK5SySjvhfWyIflxWtPHpIILqqTrDIIuX9K9SMK1O5N2DsCSio3tgEMeGqkYbsRzcKV2DJ3hMt0Z8VpyGiJAZD6DSZ28y21GtfjULBR52tZUSWS8cepKEIFuu+nYnNLimXGembwQz7J5d+bkkiz87tr3isLkUNj5V1FapVwyOcaZbEIkimFakYJjQNrSF6hyGlSd0eDi35T9IfXKrGnTwoznD4U6CWAkmggngPOCgmFQF6+vSf/VGFyEFEjaErrmW45HfnQCuPyJ8BabUowlBo0UgZGQLXSRs+cPMoq9Ufrb4GsvYiuerJBDmQqd7b2aJe3/S2BVn8XNeQRPpz9Kg0jt36TJNjDOwqtZ0RfQPUT1MyRUfx4r4n++MVA/YKYSdlP8gwL4hyvTGNnC1JkBR5LOCY=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(42112799006)(366016)(1800799024)(7416014)(22082099003)(18002099003)(56012099006)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022075727099003)(10067099003)(261026121527099003)(261028144727099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(11063799006)(5023799004)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?alY4eTVWMzF2bml2R1BsaHZJbWhvWFdIQmhIZGUrZk1uWXBzU2F4WERIMDZR?=
+ =?utf-8?B?U3NTVS9JdjNESVBwbTd6a3VBcXVzVkxpbFpweEpRa21tSW01N3p5ajFVa2tD?=
+ =?utf-8?B?cWNkRWVBenMyTElwVUxaSk5nNFpzd2FMK0R2ODdhSlVZMVZJV3hwODdEQkla?=
+ =?utf-8?B?c3Q0ZVRZbUZjSVVYcGE5dE9ZaHNIbHBORkhSVHlINnpQV3M0eXpxKzZWWmNL?=
+ =?utf-8?B?cVlHUFl5STRuR0NEMDZMYjJSNWhwREErNVYxRDJIWlBOUmtjZkowSzY1UTdV?=
+ =?utf-8?B?c0lPczZoT0o3OEltLy9EU21mdW53cmlIOXRWamxBdUd4VE9kYlVraC8zMkM1?=
+ =?utf-8?B?NUFlOHNUM1YzSm8wVmJjUDU2WE9lUy82WStNZDdHZlFuRDJiZGkwTGZObHp5?=
+ =?utf-8?B?c0MvMDhjWjg1SGxHQkpUUndpd2lFL2MrRjI3WDNyZkptYTdOUGR0ck9DcXp3?=
+ =?utf-8?B?eG1MOWlmZEtnSEZCK2NFWklVNGFrbGRvaWNwVkFVcWo1dmdBUFBTV1JtUXBF?=
+ =?utf-8?B?eHByM1lqbFBoVTM5TWg4eDFWeHA5MUhaMG9HSDB1UjY0cWhDVkwxTlc4MG01?=
+ =?utf-8?B?NVgyRWtKeFZsNzA1alpNZmhMb0VENkJtczNuTDloS1lnS0VQRWQ1emdjNlpU?=
+ =?utf-8?B?UVpLRlR1bENCL2pjQi9OeG42Z3Z3Q09McEg4LzFiS3dpMk1RbmZDZ2N5RDYw?=
+ =?utf-8?B?eDIya3dzRmdwTXY4NXlxSWIyN1N1ZDhZSXBCT0tyTHVMTEFHb2tDQTJKMVFu?=
+ =?utf-8?B?RklPZlpBNnB4RWhxUUtaTHNELzBkQ1lCcHFaNkgwWitDNHlzK2ZVdGU1SVA0?=
+ =?utf-8?B?UUowRk5PSFZxeXVudWdhYnptUWNtUnVxdTVoclQrRTJsc3Q3TVRmeTBNcStH?=
+ =?utf-8?B?cEFLMys0a2s0c0FMK3BITHptT1M1UCtRVjJsVWxmNkVxL252NVQ2K0JOTE9V?=
+ =?utf-8?B?aTBnMEZDditxREMxZmhyK0NUVnhWQjh1S1dRTWM5bkR5eDJyTVczUWNaODhS?=
+ =?utf-8?B?a2thNUFoV0Q2eXB2WkYyWEFxb2dZc01waE9vRUg1eC9oUWNRN3RUekcycDBG?=
+ =?utf-8?B?SGhTeWRCOWFsM1VLQ1EyWXhUbjVKUjR4OEhlTVFsQ0dvN0ROVW8yQk8wV2Nj?=
+ =?utf-8?B?bldsYXhra2RpRkkwT2Q0ZUE2alJEYW9LaWJnRDdOVjBhOG5YS3BMeThBbnA3?=
+ =?utf-8?B?MVJ0Q0U0UXpaZExNcldoQ3daMDg1ZEhFRGs4aXFqWjR1U0tFOGViNEZiYlVL?=
+ =?utf-8?B?WHphbFZCNHQwVGdJZ3M5dGR2emNIdUEwcXpXWU1kcktXUnA3YkpEYzRGTHRM?=
+ =?utf-8?B?R2NNejRtMUZzcnlERzZZQ05DdnR0NkhZUHo5Qkx3clY5WjhqYlptanhZaS9o?=
+ =?utf-8?B?dmcyNWNzQUhJK2JiVUhNT2phOERaRGhIQUNUTjd1K283eUs5N1lNQ0ZwSzNl?=
+ =?utf-8?B?V0xRb1ZHQkRjQTgvUklzV1o4OVZxOCtDQkxYT0xCWUJSY0ZvNjZnb2hQVEtt?=
+ =?utf-8?B?dGRxWkdrcDVmSjFxRHplRFkrSmtMNFpCRTh3S2dBdmhtTllud0N2dVFtcHV0?=
+ =?utf-8?B?WnhLK2ZiVzFDNUhYUzdnTEFNbDJ3SHB3NFJPOWQzOW1OREhRZzU4VFBuU1VT?=
+ =?utf-8?B?WWxQaldwdlhWYU0rMmkra1RRQTRYSHE0VGo2MlVyTnYwK0o1cjVlcEFFbjJl?=
+ =?utf-8?B?OTlJL3pXVVh6ODFKVTIrKzV5a2w5Ni85ZDd1YnBpWjlRQ3l3YitCOUlrdVRv?=
+ =?utf-8?B?Tm9TOFc5RHNMRncyT1dZZzZkTmJRNWdtUEVvcW8yMi9YTjI1ZEhOdzhrMmlo?=
+ =?utf-8?B?TE1CNWVFbTljVWpUdWdVTDc1T1RNVkhtUmVpRFFsbHNpc0NhZ0pNYzV5ZCs5?=
+ =?utf-8?B?clhNdDdYZ2gyMmNhQkxWUDJmUjFoSnByUGIrTEVpT3BIQjlHRkdaVjhoMWpG?=
+ =?utf-8?B?cksvQWc4NmhkU01ocENhd3pzZ3lpQi9KYU45ZDdpeDA0UzVUSWI3V2I2WjhK?=
+ =?utf-8?B?THZadVMrSCtTS2tOYzVrVk9KRHUremRwYTJQU1dodENmWkxIYVozQzhJNVhM?=
+ =?utf-8?B?MzhOL1JpOVdhUWVEMFZEVzVzUVQya1VHOGIvOHdQN0EzcWNaZzBXcCtGTk5M?=
+ =?utf-8?B?eDIwcUk0Q0pmWDZjZ0hoNkx2SzA2TkpzRlZlRXZFdnNHUmM3M25aRndhVFJn?=
+ =?utf-8?B?WW9LUmFKVzYxaXh6RStwUXMxS1BUai9pUkZERFFTSE16QTB2RGYyM0VHa3hp?=
+ =?utf-8?B?NlRDaWtKSnJTMmNKZ2JBbFNiM0RWWWJQWmdUVVpSeHFLcjhaTzQzdnRReGpn?=
+ =?utf-8?B?TTdaUTdyZGZQcnRaempJRVVoRG15aTJYVGZmeUhmTTcxR3JCRDZlQT09?=
 Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: OS7PR01CA0170.jpnprd01.prod.outlook.com
- (2603:1096:604:24c::15) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+Content-ID: <51D6C1AD65529941A54FA91FF1901008@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,767 +200,187 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|LV3PR12MB9142:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8fbbca7d-4fba-4ce7-ec4c-08df5758bfe2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|7416014|376014|366016|23010399003|11063799006|56012099006|4143699003|6133799003|3023799007|921020|18002099003|22082099003|10067099003|261028144727099003|261026121527099003|261009223027099003|261021123027099003|261021121427099003|261022075727099003|261022115727099003|261026140227099003|261009221227099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	42/a6eontpqcqnGu27+5KFWw9QBRLYDSMluIRsuL/am4ZDtk+d4vE2r/bxhjEYI9tvZyX2MzLbaI3XdZe1U/FHNzCbNpbq7Yu5Yg0zkB/mvF7x9QMG0ZE4rct4nPz3q7MvRV3Pxr8GOXu+bxY63eZI4Re1d6QXY0oc0n2RsLEcGZR0uh0WnRKapzsfMJM7SKAkAjyw9VIEAxjRzruSRalufdR2CZr4lQ5e0k8pKmbu9qejBmqRlxFayzCjWmytlFq2GKk8+yyEuaw8teHaXxsQgHdio1E7VNvmDEkBDraSpvJH59mwc7DurNqTIDg88mHLmX3fC1lsETsxVABSm/IM9QfXQBUMU7UYHITH17uKCONkcu7rbc5Ghq2D3ThQwvWG0Zjz7CQey0KpmFASQImx2Lc6aSYsE9QAlPUNAlwsyDMnxm0q9IR+NFssfdGieNeL7BJLum0iFiTaKGwKMWu3IVsEvLuEYWr0Qwnh8yy/Be2qMqTx2hmH0QuFumATV6kJeIX77b16hxFJiqfgTqOoxcnviDd8s2zbbtSisfFL6qoeMqX7+vGogDPa8H15vdy22pW8tcLVAVz+E7XtlcuQ1Vn2Ug27l277dOUEqOYboKpqel6myLpe0WNs3ZPCCtpIageu0AEGEdHTOUFoSc99gMn8BJHFF2q7Il/VQ4eNcNs6ssYdDc7ZXIAxIuRgwagUYCp5Py+2JVM164c42AXA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(7416014)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007)(921020)(18002099003)(22082099003)(10067099003)(261028144727099003)(261026121527099003)(261009223027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261026140227099003)(261009221227099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Ny9Bc0tpWm1NSDd3VUNsRDlvZXYweklhc05MQ3M2REc5Z1cwNUZGbFNtSjBQ?=
- =?utf-8?B?S1hIUDZCc3Q4L3hhQkJ4K0ZVeVp3VmxMVUlSMkdkMFdzSmo5TE9Td3dNUkVx?=
- =?utf-8?B?SWVPcm5SaHlpM0hxdSt3RXpjT1grME53UWQxbmo5ajl2UndLOFRqTWI2c3dO?=
- =?utf-8?B?NUJhakkvWkxZTW9haFQvc3FlWEhtZUxXVzgvTnZybGxoOVFuOGhFd001UlR5?=
- =?utf-8?B?cnNMbXVQajJCZ01HMXdwMnkxQWIwTEN1SzhsTm84QXIzOFFoWTg2NkRHdmR0?=
- =?utf-8?B?UllBQ2RrV2RsdVpCMUJNdW52eW82dlFNeG1hMFJQcWU5bjBEbUs1Q3VPVlVp?=
- =?utf-8?B?bzZYNlE2MUd1L0pTMDRnMlo0bHZJNFpiZ1o3ME5uSGtJVFdwUzZ0eEhWRnBy?=
- =?utf-8?B?aFArOXcwb1M0ek9LUUFRa0FmMUFmZFRHT1ZVbE1PbXc3OHl4bFFGUVlVUGhL?=
- =?utf-8?B?RklxeTQrUkRKSndrd3UvNmF5aGtBMXpZajlKRjFQdlBSNUt4TEpheHpGalEr?=
- =?utf-8?B?SFozNEJZdmFuaTdpaWNVRXU5Ty9FeVdrOEYwanhGWk5pNWhNWHRGQkFBQURF?=
- =?utf-8?B?djdpeVVPZ25hU3hFTVZrc1E0TTEwR3dQa0IzenpmRTd5T3h6bkJaMXNuRGJu?=
- =?utf-8?B?UTdDU2lhcmVLZDB3OHduOW5Bc2RnQXlDajA4aTVGMkdBbFphOU1TQ2JkOFlY?=
- =?utf-8?B?d1pPWTNjQkNaV09uQ0k1czJzL3Q1eFR0c2tOUCthK1BrTlFmRTUxSHBwWExk?=
- =?utf-8?B?UFdDSWpUM3Zlc0JoMXltWC9MdzI3Q0NQRG42SjB0UWgzRlRHMmZRQktGMnYr?=
- =?utf-8?B?aHV1N25FYWpuNlBxa2lSbVEzTHpLa1VvODF3THQ2Qk5sdmlxa0poN3dHYWpG?=
- =?utf-8?B?ek42NjQvSlNnUG5lVTZEbnJrV0tIWE5NMnU0SlVTWnp6NHJ2TE5iQ3RRQ0xS?=
- =?utf-8?B?OHhsL3pmZEN5cmxpSUpXSjQ2Y2xFWlNJcmx2Y1hJd3ROeWN3WGoxSEVUUjI5?=
- =?utf-8?B?dGRROWd0Y3FaZkVaVEdYZ3NrV1Nia1pHVDF6b2JJVkg4eXZ5TnZQKzhvaTht?=
- =?utf-8?B?ekE5VGNQV0ZvOStFRXE5ak82OWRDWGJ0OGY5TmdPMnJ5d0lWdERLaEhoaHNO?=
- =?utf-8?B?bzI3YXNzdnJidVZMbkphRDh5TFc0LzhGK1JFMnJYUGg2Y0dMZlVoUGJLSGV2?=
- =?utf-8?B?U1NzK2pMZStWUWxnUUVIN0lpc3dWeXZReUxHeDllWFY2cGtFL3Jvell3WGln?=
- =?utf-8?B?ODB3ZzJQdVdsZ09EMVpvV1J5UlVkK1lrWW81cDF5Sm5Qb3hrSDRWMm53amdP?=
- =?utf-8?B?VThnYzdqZlR5YXgzdXR4ZlVFVzJ1QWxiMndxdDc3bUdvanYwdE9KM20rQ2JT?=
- =?utf-8?B?Y0xQYUVlcU5ld1g5aHR2RGZycFlLSmg0bW5WNDFVMlA2R1pLei9EQ3hSY0pj?=
- =?utf-8?B?aXFnbmZMNnZ4Z2E4T3J0bHdLYzFZa3NNUmJnRzV6VG92QU5hUHdxeExEU081?=
- =?utf-8?B?aFZxcExUUVI5T1RFSFltblU2QStLa3Ryb2d6RHl3WlYwMnV0UjIvYWd6c0oz?=
- =?utf-8?B?d1BuTjZzMkppV1FlOEFWWlNpR2g2T2JCSGxuckFpTE5aSWN6Ym10MkNyOXFy?=
- =?utf-8?B?MGk3VzVEeEh1QmEyK0x3eHV5UStqOVREdG9YWGd3NExIR2RHTGFSZ1YvVGFv?=
- =?utf-8?B?bDNYeE5GNUNvYlV6RC92N1J5RGU0YjRyVEo5RjdNdlFuSkJEYmtqYnhQbHJl?=
- =?utf-8?B?djRmemRwRVFlNDBnU0FadzVPVmVrVUdVa1YwTjY1a1pVb05obTFpOEZ0dXIr?=
- =?utf-8?B?cVF0S29kWEhXRE1Ra2lvK1VlWVNydWVPaW5kNXg5VzZtTkh3L1dPMG0rc3Qv?=
- =?utf-8?B?aUorK0FoeHhPbC9vTm0xQlBSWEtnZmRGWTUyVklKYk9NOVF5UVlKNUNlSHFG?=
- =?utf-8?B?a1JMVlpCMytQQXZxM1Jwc0VEOVR1N1B4YU5SWENiekVVRmJncTAxY0grcFox?=
- =?utf-8?B?Uyttd05neDhZV24rOTl2aW5uMGxMTTIrS3gyenNXemUwWFlobC8rRnBYN0JW?=
- =?utf-8?B?MGdiaEpaRnJTL0JHRXhIejN5Ky9oek94bWhsUFBNaTg0ekwzOTlIUys1TVha?=
- =?utf-8?B?d1VZeVZyR0twMS9LdkRYYWhNS2xGcS9LbFAyazN1V01ZNWdOekRMVFdMcVo4?=
- =?utf-8?B?VDNkdURHMCswc01MSUdmZ2RSakJqOWxrNEhkYkI4ZFExRGZBQ2RTVVdRNm1C?=
- =?utf-8?B?TFpWMHlVT0dGRXNxOTlVclpWNWdxdEQwNDB2RTBiN3E2dDNIN0ZhV1ZjeGNm?=
- =?utf-8?B?aVNEa1cwQVE5OVhyd0JFdklSZVpJdE04OEpHN3B1YUNVMkVuNmwxcDBudU9M?=
- =?utf-8?Q?diFU2PByEHp8igPO9E3c+9zFmWsIo17zu2wEIfkuqz5Yc?=
-X-MS-Exchange-AntiSpam-MessageData-1: 1JyVs57IEqgVlQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8fbbca7d-4fba-4ce7-ec4c-08df5758bfe2
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-Exchange-RoutingPolicyChecked: C14XpurlrzSL/5yWx7VZMLVISM+ixBRh5tMW4O4q9YLF+EdyvExVGQT6OOHQuuvlAHRCeT+uqWJmWrkDBv488/wWiR/Oi42J/HNqOrG4QlLvDrqRq6xrgIYl3Ct1TaFRA8lKeUo07FbRnYuwNQgOcutGLl53+wjTpU/cAGC143ohoat7sf5CyFTBNTN7ujzpY8+8IfO5MpiAZ+7/7OaUtonbQYShp8IenMZspKnyElRQo5MJNJ6i19EPSknVAbhcat1aS89W/qAEQM51uWEUZ7dWJsf6Zxq446vIF0z8OZ/P9m1dR/97qGicS/kjri7bgB/G3YwpJhtZQfMPjSJ8/g==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:31:20.0156
+X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70baf7db-ed17-4821-7fe3-08df57594f44
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:35:20.3308
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2oTpOyZnpQLCwwy7cSBBar5FKrbHmCE57qda9WIj4CqQwmo0GLel6cVROb8stRAJ2mw+CNVKW7lfNSr3RhCG6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9142
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: gHmdo36+NQXAPK3l3EaXTZRJXAXS93MTFMcQpVn0yXTHXwpF032hMcUcR5FSqsUGhwwJwl0q9gPzxnoBAOU0sA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR03MB7394
+X-MTK: N
 
-On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
-> that closely resembles the MIPI DBI Type B protocol and is referred to as
-> '8-bit CPU'. Each display controller provides two such interfaces, which
-> can be used to send MIPI DCS commands to initialize and control the panel
-> while image data is transmitted via 16/18/24-line RGB.
->=20
-> The '8-bit CPU', although being the DC interface, is modeled using a
-> bridge framework for flexibility and convenience. This implementation doe=
-s
-> not change the existing codebase besides registering the bus.
->=20
-> Suggested-by: Mikko Perttunen <mperttunen@nvidia.com> # DC command transf=
-er
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> ---
->  drivers/gpu/drm/tegra/Kconfig  |   1 +
->  drivers/gpu/drm/tegra/Makefile |   1 +
->  drivers/gpu/drm/tegra/dbi.c    | 569 +++++++++++++++++++++++++++++++++
->  drivers/gpu/drm/tegra/dc.c     |   4 +
->  drivers/gpu/drm/tegra/dc.h     |   3 +
->  5 files changed, 578 insertions(+)
->  create mode 100644 drivers/gpu/drm/tegra/dbi.c
->=20
-> diff --git a/drivers/gpu/drm/tegra/Kconfig b/drivers/gpu/drm/tegra/Kconfi=
-g
-> index 8a3b16aac5d68..6f57fd3985edc 100644
-> --- a/drivers/gpu/drm/tegra/Kconfig
-> +++ b/drivers/gpu/drm/tegra/Kconfig
-> @@ -12,6 +12,7 @@ config DRM_TEGRA
->  	select DRM_BRIDGE_CONNECTOR
->  	select DRM_DISPLAY_DP_AUX_BUS
->  	select DRM_KMS_HELPER
-> +	select DRM_MIPI_DBI
->  	select DRM_MIPI_DSI
->  	select DRM_PANEL
->  	select FB_DMAMEM_HELPERS if DRM_FBDEV_EMULATION
-> diff --git a/drivers/gpu/drm/tegra/Makefile b/drivers/gpu/drm/tegra/Makef=
-ile
-> index e399b40d64a1d..ae7fccb3d6421 100644
-> --- a/drivers/gpu/drm/tegra/Makefile
-> +++ b/drivers/gpu/drm/tegra/Makefile
-> @@ -18,6 +18,7 @@ tegra-drm-y :=3D \
->  	hdmi.o \
->  	mipi-phy.o \
->  	dsi.o \
-> +	dbi.o \
->  	sor.o \
->  	dpaux.o \
->  	gr2d.o \
-> diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
-> new file mode 100644
-> index 0000000000000..0f13505cdf0d0
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tegra/dbi.c
-> @@ -0,0 +1,569 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Nvidia Tegra20/30 MIPI-DBI Type B host driver
-> + *
-> + * Copyright (C) 2026 Svyatoslav Ryhel <clamor95@gmail.com>
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/err.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/kernel.h>
-> +#include <linux/media-bus-format.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/of_platform.h>
-> +#include <linux/property.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/string.h>
-> +
-> +#include <drm/drm_atomic_helper.h>
-> +#include <drm/drm_bridge.h>
-> +#include <drm/drm_drv.h>
-> +#include <drm/drm_mipi_dbi.h>
-> +#include <drm/drm_mipi_dbi_bus.h>
-> +#include <drm/drm_of.h>
-> +
-> +#include <video/mipi_display.h>
-> +
-> +#include "dc.h"
-> +
-> +enum tegra_dbi_dc_signal {
-> +	TEGRA_DBI_COMMAND,
-> +	TEGRA_DBI_DATA
-> +};
-> +
-> +#define TEGRA_DBI_DATA_PINS_MAX			8
-> +#define TEGRA_DBI_DEFAULT_BUS_WIDTH		24
-> +
-> +static const u32 tegra_dbi_pin_regs[] =3D {
-> +	DC_COM_PIN_OUTPUT_ENABLE(0),
-> +	DC_COM_PIN_OUTPUT_ENABLE(1),
-> +	DC_COM_PIN_OUTPUT_ENABLE(2),
-> +	DC_COM_PIN_OUTPUT_ENABLE(3),
-> +	DC_COM_PIN_OUTPUT_POLARITY(0),
-> +	DC_COM_PIN_OUTPUT_POLARITY(1),
-> +	DC_COM_PIN_OUTPUT_POLARITY(2),
-> +	DC_COM_PIN_OUTPUT_POLARITY(3),
-> +	DC_COM_PIN_OUTPUT_DATA(0),
-> +	DC_COM_PIN_OUTPUT_DATA(1),
-> +	DC_COM_PIN_OUTPUT_DATA(2),
-> +	DC_COM_PIN_OUTPUT_DATA(3),
-> +	DC_COM_PIN_OUTPUT_SELECT(0),
-> +	DC_COM_PIN_OUTPUT_SELECT(1),
-> +	DC_COM_PIN_OUTPUT_SELECT(2),
-> +	DC_COM_PIN_OUTPUT_SELECT(3),
-> +	DC_COM_PIN_OUTPUT_SELECT(4),
-> +	DC_COM_PIN_OUTPUT_SELECT(5),
-> +	DC_COM_PIN_OUTPUT_SELECT(6),
-> +};
-> +
-> +struct tegra_dbi_priv {
-> +	struct device *dev;
-> +	struct tegra_dc *dc;
-> +	struct device_node *dbi_np;
-> +
-> +	struct mipi_dbi dbi;
-> +	struct mipi_dbi_host dbi_host;
-> +
-> +	struct drm_bridge bridge;
-> +	struct drm_bridge *next_bridge;
-> +
-> +	const struct tegra_dbi_interface *interface;
-> +	u32 com_pin_backup[ARRAY_SIZE(tegra_dbi_pin_regs)];
-> +
-> +	u32 base_color_size;
-> +	u32 disp_data_alignment;
-> +	bool active;
-> +};
-> +
-> +struct tegra_dbi_interface {
-> +	u32 dc_pin;
-> +	u32 rw_pin;
-> +	u32 cs_pin;
-> +	u32 data_pins[TEGRA_DBI_DATA_PINS_MAX];
-> +};
-> +
-> +static inline struct tegra_dbi_priv *mipi_dbi_to_tegra_dbi(struct mipi_d=
-bi *dbi)
-> +{
-> +	return container_of(dbi, struct tegra_dbi_priv, dbi);
-> +}
-> +
-> +static inline struct tegra_dbi_priv *dbi_host_to_tegra_dbi(struct mipi_d=
-bi_host *host)
-> +{
-> +	return container_of(host, struct tegra_dbi_priv, dbi_host);
-> +}
-> +
-> +static inline struct tegra_dbi_priv *bridge_to_tegra_dbi(struct drm_brid=
-ge *bridge)
-> +{
-> +	return container_of(bridge, struct tegra_dbi_priv, bridge);
-> +}
-> +
-> +static void tegra_dbi_pin_configure(struct tegra_dc *dc, u32 pin)
-> +{
-> +	u32 reg_idx, value;
-> +
-> +	reg_idx =3D PIN_REGISTER_INDEX(pin);
-> +
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
-> +	value &=3D ~PIN_VALUE_BIT(pin);
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
-> +
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_POLARITY(reg_idx));
-> +	value &=3D ~PIN_VALUE_BIT(pin);
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_POLARITY(reg_idx));
-> +
-> +	reg_idx =3D PIN_SELECT_REGISTER_INDEX(pin);
-> +
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +	value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(pin));
-> +	value |=3D PIN_OUTPUT_SELECT_OUT(PIN_SELECT_SHIFT(pin));
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +}
-> +
-> +static void tegra_dbi_pin_set(struct tegra_dc *dc, u32 pin, bool value)
-> +{
-> +	u32 val =3D PIN_UNMASK_BIT(pin);
-> +	u32 pin_reg =3D PIN_REGISTER_INDEX(pin);
-> +
-> +	if (value)
-> +		val |=3D PIN_VALUE_BIT(pin);
-> +
-> +	tegra_dc_writel(dc, val, DC_COM_PIN_OUTPUT_DATA(pin_reg));
-> +}
-> +
-> +static void tegra_dbi_write(struct tegra_dbi_priv *priv,
-> +			    enum tegra_dbi_dc_signal signal, u8 value)
-> +{
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	const struct tegra_dbi_interface *interface =3D priv->interface;
-> +
-> +	tegra_dbi_pin_set(dc, interface->dc_pin, signal);
-> +
-> +	tegra_dbi_pin_set(dc, interface->cs_pin, 0);
-> +	tegra_dbi_pin_set(dc, interface->rw_pin, 0);
-> +
-> +	for (int i =3D 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
-> +		tegra_dbi_pin_set(dc, interface->data_pins[i], field_get(BIT(i), value=
-));
-> +
-> +	tegra_dbi_pin_set(dc, interface->cs_pin, 1);
-> +	tegra_dbi_pin_set(dc, interface->rw_pin, 1);
-> +}
-> +
-> +static int tegra_dbi_dbi_command(struct mipi_dbi *dbi, u8 *cmd, u8 *para=
-m, size_t num)
-> +{
-> +	struct tegra_dbi_priv *priv =3D mipi_dbi_to_tegra_dbi(dbi);
-> +	u8 command =3D *cmd;
-> +
-> +	/* Blocks all commands when interface is not active */
-> +	if (!priv->active)
-> +		return -ENODEV;
-> +
-> +	tegra_dbi_write(priv, TEGRA_DBI_COMMAND, command);
-> +
-> +	for (int i =3D 0; i < num; i++)
-> +		tegra_dbi_write(priv, TEGRA_DBI_DATA, param[i]);
-> +
-> +	return 0;
-> +}
-> +
-> +static int tegra_dbi_host_attach(struct mipi_dbi_host *host, struct mipi=
-_dbi_device *dbidev)
-> +{
-> +	struct tegra_dbi_priv *priv =3D dbi_host_to_tegra_dbi(host);
-> +	struct drm_bridge *bridge;
-> +	struct device_node *ep;
-> +	u32 bus_width =3D TEGRA_DBI_DEFAULT_BUS_WIDTH;
-> +
-> +	bridge =3D of_drm_get_bridge_by_endpoint(priv->bridge.of_node, 1, -1);
-> +	if (IS_ERR(bridge))
-> +		return PTR_ERR(bridge);
-> +
-> +	bridge->type =3D DRM_MODE_CONNECTOR_DPI;
-> +	priv->next_bridge =3D bridge;
-> +
-> +	/* get input ep (port0/endpoint0) */
-> +	ep =3D of_graph_get_endpoint_by_regs(priv->bridge.of_node, 0, 0);
-> +	if (ep) {
-> +		of_property_read_u32(ep, "bus-width", &bus_width);
-> +		of_node_put(ep);
-> +	}
-
-Both panel drivers already report MEDIA_BUS_FMT_RGB888_1X24. We can=20
-derive BASE_COLOR_SIZE_* from that in rgb.c. We can add=20
-'.atomic_get_input_bus_fmts =3D=20
-drm_atomic_helper_bridge_propagate_bus_fmt' in dbi.c to have the bus=20
-format propagate.
-
-> +
-> +	switch (bus_width) {
-> +	case 16:
-> +		priv->base_color_size =3D BASE_COLOR_SIZE_565;
-> +		priv->disp_data_alignment =3D DISP_ALIGNMENT_MSB;
-> +		break;
-> +	case 18:
-> +		priv->base_color_size =3D BASE_COLOR_SIZE_666;
-> +		priv->disp_data_alignment =3D DISP_ALIGNMENT_MSB;
-> +		break;
-> +	case 24:
-> +		priv->base_color_size =3D BASE_COLOR_SIZE_888;
-> +		priv->disp_data_alignment =3D DISP_ALIGNMENT_LSB;
-> +		break;
-
-Regarding disp_data_alignment.. let's not pretend we're determining it=20
-correctly if we aren't. AIUI both DBI panels use _LSB. Just hardcode the=20
-value as _LSB with a comment describing why.
-
-> +	default:
-> +		WARN(1, "%u bus width not supported\n", bus_width);
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void tegra_dbi_host_detach(struct mipi_dbi_host *host, struct mip=
-i_dbi_device *dbidev)
-> +{
-> +	struct tegra_dbi_priv *priv =3D dbi_host_to_tegra_dbi(host);
-> +
-> +	drm_bridge_clear_and_put(&priv->next_bridge);
-> +}
-> +
-> +static const struct mipi_dbi_host_ops tegra_dbi_host_ops =3D {
-> +	.attach =3D tegra_dbi_host_attach,
-> +	.detach =3D tegra_dbi_host_detach,
-> +};
-> +
-> +static int tegra_dbi_stop_dc(struct tegra_dbi_priv *priv)
-> +{
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	void __iomem *disp_cmd =3D dc->regs + (DC_CMD_DISPLAY_COMMAND << 2);
-> +	u32 value;
-> +	int ret;
-> +
-> +	value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-> +	value &=3D ~DISP_CTRL_MODE_MASK;
-> +	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
-> +
-> +	/* Disable all options except cursor if enabled */
-> +	value =3D tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-> +	value &=3D CURSOR_ENABLE;
-> +	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-> +
-> +	tegra_dc_commit(dc);
-> +
-> +	/* Ensure the DC is fully idle before reconfiguring pins */
-> +	tegra_dc_writel(dc, READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	ret =3D readl_relaxed_poll_timeout(disp_cmd, value,
-> +					 !(value & DISP_CTRL_MODE_MASK), 1000,
-> +					 100000);
-
-Please add tegra_dc_stop and tegra_dc_wait_idle to dc.h, then this code=20
-can call those functions rather than open-coding the same logic.
-
-> +
-> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-> +	if (ret) {
-> +		dev_err(priv->dev, "timeout waiting for DC to become idle\n");
-> +		return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static void tegra_dbi_init_interface(struct tegra_dbi_priv *priv)
-> +{
-> +	const struct tegra_dbi_interface *interface =3D priv->interface;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +
-> +	tegra_dbi_pin_configure(dc, interface->dc_pin);
-> +	tegra_dbi_pin_configure(dc, interface->rw_pin);
-> +	tegra_dbi_pin_configure(dc, interface->cs_pin);
-> +
-> +	for (int i =3D 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
-> +		tegra_dbi_pin_configure(dc, interface->data_pins[i]);
-> +}
-> +
-> +static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
-> +				    struct drm_atomic_commit *state)
-> +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	u32 value, reg_idx;
-> +	int ret;
-> +
-> +	ret =3D tegra_dbi_stop_dc(priv);
-> +	if (ret)
-> +		return;
-> +
-> +	tegra_dc_writel(dc, V_PULSE1_ENABLE, DC_DISP_DISP_SIGNAL_OPTIONS0);
-> +	tegra_dc_writel(dc, PULSE_POLARITY_LOW, DC_DISP_V_PULSE1_CONTROL);
-> +
-> +	tegra_dc_writel(dc, PULSE_END(1), DC_DISP_V_PULSE1_POSITION_A);
-> +	tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_B);
-> +	tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_C);
-> +
-> +	value =3D 1 << FRAME_INIT_SEQ_CYCLES_SHIFT |
-> +		DC_SIGNAL_VPULSE1 << INIT_SEQ_DC_SIGNAL_SHIFT |
-> +		INIT_SEQUENCE_MODE_PLCD | SEND_INIT_SEQUENCE;
-> +	tegra_dc_writel(dc, value, DC_DISP_INIT_SEQ_CONTROL);
-> +
-> +	/* Init cycle 1: WRITE_MEMORY_START, set LCD_PCLK and COMMAND */
-> +	tegra_dc_writel(dc, MIPI_DCS_WRITE_MEMORY_START, DC_DISP_SPI_INIT_SEQ_D=
-ATA_A);
-> +	tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_B);
-> +	tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_C);
-> +	tegra_dc_writel(dc, BIT(12) | BIT(14), DC_DISP_SPI_INIT_SEQ_DATA_D);
-> +
-> +	/*
-> +	 * Set the LDC pin to V Pulse 1. The secondary interface may require
-> +	 * LVP0 to be set to function 6 (V Pulse 1), but this is not confirmed.
-> +	 * TODO: parameterize this if needed.
-> +	 */
-> +	reg_idx =3D PIN_SELECT_REGISTER_INDEX(PIN_LDC);
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +	value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
-> +	value |=3D PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +
-> +	value =3D tegra_dc_readl(dc, DC_DISP_DISP_INTERFACE_CONTROL);
-> +	value &=3D ~BIT(8);
-> +	value |=3D priv->disp_data_alignment;
-> +	tegra_dc_writel(dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
-> +
-> +	value =3D SC1_H_QUALIFIER(SC_H_QUALIFIER_NONE) |
-> +		SC0_V_QUALIFIER(SC_V_QUALIFIER_VACTIVE) |
-> +		SC0_H_QUALIFIER(SC_H_QUALIFIER_HACTIVE);
-> +	tegra_dc_writel(dc, value, DC_DISP_SHIFT_CLOCK_OPTIONS);
-> +
-
-> +	value =3D tegra_dc_readl(dc, DC_DISP_DISP_COLOR_CONTROL);
-> +	value &=3D ~BASE_COLOR_SIZE_MASK;
-> +	value |=3D priv->base_color_size;
-> +	tegra_dc_writel(dc, value, DC_DISP_DISP_COLOR_CONTROL);
-
-This looks like it's generic RGB configuration? It should be in rgb.c if=20
-it's not specific to DBI.
-
-> +
-> +	/*
-> +	 * Backup registers before unshadowing since actual register values
-> +	 * may differ and their state backed up now is the correct one.
-> +	 */
-> +	for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-> +
-> +	/* Unshadow to set up command and data pins */
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
-> +
-> +	/*
-> +	 * DBI requires that the next bridge be enabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data.
-> +	 *
-> +	 * Using the prepare_prev_first flag in the panel will not work,
-> +	 * because the DBI bridge requires the panel to be enabled beforehand
-> +	 * for proper configuration.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_ena=
-ble)
-> +		next_bridge->funcs->atomic_enable(next_bridge, state);
-> +
-> +	tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
-> +
-> +	priv->active =3D false;
-> +
-> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-> +
-> +	for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		tegra_dc_writel(dc, priv->com_pin_backup[i],
-> +				tegra_dbi_pin_regs[i]);
-> +
-> +	tegra_dc_commit(dc);
-> +
-> +	value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-> +	value &=3D ~DISP_CTRL_MODE_MASK;
-> +	value |=3D DISP_CTRL_MODE_C_DISPLAY;
-> +	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
-> +}
-> +
-> +static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
-> +				     struct drm_atomic_commit *state)
-> +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	int ret;
-> +
-> +	for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-> +
-> +	ret =3D tegra_dbi_stop_dc(priv);
-> +	if (ret)
-> +		return;
-> +
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
-> +
-> +	/*
-> +	 * DBI requires that the next bridge be disabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data and tegra_rgb_encoder_disable() will
-> +	 * be called before drm_panel_unprepare() runs in post_disable.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_dis=
-able)
-> +		next_bridge->funcs->atomic_disable(next_bridge, state);
-> +
-> +	priv->active =3D false;
-> +
-> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-> +
-> +	for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		tegra_dc_writel(dc, priv->com_pin_backup[i],
-> +				tegra_dbi_pin_regs[i]);
-> +
-> +	tegra_dc_commit(dc);
-> +}
-> +
-> +static int tegra_dbi_atomic_check(struct drm_bridge *bridge,
-> +				  struct drm_bridge_state *bridge_state,
-> +				  struct drm_crtc_state *crtc_state,
-> +				  struct drm_connector_state *conn_state)
-> +{
-> +	struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_mode;
-> +
-> +	/* Set safe default bus flags if panel does not specify them */
-> +	if (!bridge_state->input_bus_cfg.flags)
-> +		bridge_state->input_bus_cfg.flags =3D bridge->timings->input_bus_flags=
-;
-> +
-> +	/* Default to positive sync */
-> +	if (!(adjusted_mode->flags &
-> +	      (DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NHSYNC)))
-> +		adjusted_mode->flags |=3D DRM_MODE_FLAG_PHSYNC;
-> +
-> +	if (!(adjusted_mode->flags &
-> +	      (DRM_MODE_FLAG_PVSYNC | DRM_MODE_FLAG_NVSYNC)))
-> +		adjusted_mode->flags |=3D DRM_MODE_FLAG_PVSYNC;
-> +
-> +	return 0;
-> +}
-> +
-> +static int tegra_dbi_attach(struct drm_bridge *bridge,
-> +			    struct drm_encoder *encoder,
-> +			    enum drm_bridge_attach_flags flags)
-> +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +
-> +	if (!priv->next_bridge)
-> +		return -EPROBE_DEFER;
-> +
-> +	return drm_bridge_attach(bridge->encoder, priv->next_bridge, bridge,
-> +				 flags);
-> +}
-> +
-> +static enum drm_mode_status tegra_dbi_mode_valid(struct drm_bridge *brid=
-ge,
-> +						 const struct drm_display_info *info,
-> +						 const struct drm_display_mode *mode)
-> +{
-> +	if (mode->hdisplay > 800)
-> +		return MODE_H_ILLEGAL;
-> +
-> +	if (mode->vdisplay > 800)
-> +		return MODE_V_ILLEGAL;
-> +
-> +	return MODE_OK;
-> +}
-> +
-> +static const struct drm_bridge_funcs tegra_dbi_funcs =3D {
-> +	.attach =3D tegra_dbi_attach,
-> +	.mode_valid =3D tegra_dbi_mode_valid,
-> +
-> +	.atomic_enable =3D tegra_dbi_atomic_enable,
-> +	.atomic_disable =3D tegra_dbi_atomic_disable,
-> +	.atomic_check =3D tegra_dbi_atomic_check,
-> +
-> +	.atomic_create_state =3D drm_atomic_helper_bridge_create_state,
-> +	.atomic_duplicate_state =3D drm_atomic_helper_bridge_duplicate_state,
-> +	.atomic_destroy_state =3D drm_atomic_helper_bridge_destroy_state,
-> +};
-> +
-> +static const struct tegra_dbi_interface tegra_dbi_idx[] =3D {
-> +	/* Nvidia Primary 8-bit CPU interface configuration */
-> +	{
-> +		.dc_pin =3D PIN_LDC,
-> +		.rw_pin =3D PIN_LSC0,
-> +		.cs_pin =3D PIN_LCSN,
-> +		.data_pins =3D {
-> +			PIN_LD0, PIN_LD1, PIN_LD2, PIN_LD3,
-> +			PIN_LD4, PIN_LD5, PIN_LD6, PIN_LD7,
-> +		},
-> +	},
-> +	/* Nvidia Secondary 8-bit CPU interface configuration */
-> +	{
-> +		.dc_pin =3D PIN_LVP0,
-> +		.rw_pin =3D PIN_LSC1,
-> +		.cs_pin =3D PIN_LM0,
-> +		.data_pins =3D {
-> +			PIN_LHP1, PIN_LM1, PIN_LDI, PIN_LPP,
-> +			PIN_LPW0, PIN_LPW2, PIN_LVP1, PIN_LHP0,
-> +		},
-> +	},
-> +};
-> +
-> +static const struct drm_bridge_timings default_tegra_dbi_timings =3D {
-> +	.input_bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-> +			   DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE |
-> +			   DRM_BUS_FLAG_DE_HIGH,
-> +};
-> +
-> +static void tegra_dbi_node_put(void *dbi_np)
-> +{
-> +	of_node_put(dbi_np);
-> +}
-> +
-> +int tegra_dc_dbi_probe(struct tegra_dc *dc)
-> +{
-> +	struct device *dev =3D dc->dev;
-> +	struct device_node *dbi_np __free(device_node) =3D
-> +		of_get_available_child_by_name(dev_of_node(dev), "dbi");
-> +	struct mipi_dbi_device *dbidev;
-> +	struct tegra_dbi_priv *priv;
-> +	struct device_node *np;
-> +	u32 interface =3D 0;
-> +	int ret;
-> +
-> +	/* Missing node means that DBI is not used, continue DC probe */
-> +	if (!dbi_np)
-> +		return 0;
-> +
-> +	of_property_read_u32(dbi_np, "nvidia,interface", &interface);
-> +	if (interface !=3D 0 && interface !=3D 1)
-> +		return dev_err_probe(dev, -EINVAL, "Wrong interface value: %d\n", inte=
-rface);
-> +
-> +	priv =3D devm_drm_bridge_alloc(dev, struct tegra_dbi_priv, bridge,
-> +				     &tegra_dbi_funcs);
-> +	if (IS_ERR(priv))
-> +		return PTR_ERR(priv);
-> +
-> +	priv->dc =3D dc;
-> +	priv->dev =3D dev;
-> +	priv->interface =3D &tegra_dbi_idx[interface];
-> +	priv->dbi_np =3D of_node_get(dbi_np);
-> +
-> +	ret =3D devm_add_action_or_reset(dev, tegra_dbi_node_put, priv->dbi_np)=
-;
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Initialize MIPI DBI interface */
-> +	mutex_init(&priv->dbi.cmdlock);
-> +	priv->dbi.command =3D tegra_dbi_dbi_command;
-> +
-> +	priv->dbi_host.dev =3D dev;
-> +	priv->dbi_host.dbi =3D &priv->dbi;
-> +	priv->dbi_host.ops =3D &tegra_dbi_host_ops;
-> +
-> +	priv->bridge.of_node =3D priv->dbi_np;
-> +	priv->bridge.timings =3D &default_tegra_dbi_timings;
-> +
-> +	ret =3D devm_drm_bridge_add(dev, &priv->bridge);
-> +	if (ret)
-> +		return ret;
-> +
-> +	np =3D of_graph_get_remote_node(dbi_np, 1, -1);
-> +	if (!np)
-> +		return -EINVAL;
-> +
-> +	dbidev =3D devm_mipi_dbi_device_register(dev, &priv->dbi_host, np);
-> +	of_node_put(np);
-> +	if (IS_ERR(dbidev))
-> +		return dev_err_probe(dev, PTR_ERR(dbidev),
-> +				     "Failed to register DBI device\n");
-> +
-> +	return 0;
-> +}
-> diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
-> index c9df14544ced0..b491aa00bd101 100644
-> --- a/drivers/gpu/drm/tegra/dc.c
-> +++ b/drivers/gpu/drm/tegra/dc.c
-> @@ -3381,6 +3381,10 @@ static int tegra_dc_probe(struct platform_device *=
-pdev)
->  		}
->  	}
-> =20
-> +	err =3D tegra_dc_dbi_probe(dc);
-> +	if (err)
-> +		return dev_err_probe(&pdev->dev, err, "failed to probe DBI\n");
-> +
->  	err =3D tegra_dc_rgb_probe(dc);
->  	if (err < 0 && err !=3D -ENODEV)
->  		return dev_err_probe(&pdev->dev, err,
-> diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
-> index f6afa48e31b0b..8497ba845b601 100644
-> --- a/drivers/gpu/drm/tegra/dc.h
-> +++ b/drivers/gpu/drm/tegra/dc.h
-> @@ -177,6 +177,9 @@ void tegra_dc_rgb_remove(struct tegra_dc *dc);
->  int tegra_dc_rgb_init(struct drm_device *drm, struct tegra_dc *dc);
->  int tegra_dc_rgb_exit(struct tegra_dc *dc);
-> =20
-> +/* from dbi.c */
-> +int tegra_dc_dbi_probe(struct tegra_dc *dc);
-> +
->  #define DC_CMD_GENERAL_INCR_SYNCPT		0x000
->  #define DC_CMD_GENERAL_INCR_SYNCPT_CNTRL	0x001
->  #define  SYNCPT_CNTRL_NO_STALL   (1 << 8)
-> --=20
-> 2.53.0
->=20
->=20
-
-
-
-
+T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
+ZWdubyB3cm90ZToNCj4gQWRkIHN1cHBvcnQgZm9yIHRoZSBNZWRpYVRlayBEaXNwbGF5IENvbnRy
+b2xsZXIncyBBc3luY2hyb25vdXMNCj4gRGlyZWN0IExpbmsgQ29udHJvbGxlci4NCj4gDQo+IFRo
+aXMgaXMgcmVzcG9uc2libGUgZm9yIG1hbmFnaW5nIGludGVybmFsIEkvTyBjb25uZWN0aW9ucyBi
+ZXR3ZWVuDQo+IG11bHRpcGxlIGRpc3BsYXkgY29udHJvbGxlcnMgaW4gYSBsZWFkZXIgdG8gZm9s
+bG93ZXIocykgdG9wb2xvZ3ksDQo+IGFkZGluZyB0aGUgYWJpbGl0eSB0byBlbmFibGUgZGF0YSBl
+eGNoYW5nZSBiZXR3ZWVuIG11bHRpbWVkaWENCj4gcmVsYXRlZCBjb250cm9sbGVycyBhbmQgdGhl
+IGRpc3BsYXkgY29udHJvbGxlcihzKSwgYW5kIGJldHdlZW4NCj4gbXVsdGlwbGUgZGlzcGxheSBj
+b250cm9sbGVycywgZWZmZWN0aXZlbHkgY2hhbmdpbmcgdGhlIGhhcmR3YXJlDQo+IGNhcGFiaWxp
+dGllcyBvZiBtdWx0aXBsZSBkaXNwbGF5IG91dHB1dCBwYXRocy4NCj4gDQo+IEZvciBleGFtcGxl
+LCB0aGlzIGNvdWxkIGJlIHVzZWQgdG8gc3VwcG9ydCBtdWx0aXBsZSBvdXRwdXRzIHdpdGgNCj4g
+bG93ZXIgcmVzb2x1dGlvbiBhbmQvb3IgY29sb3IgZGVwdGgsIG9yIHRvIHN1cHBvcnQgbGVzcyBv
+dXRwdXRzDQo+IGJ1dCB3aXRoIGhpZ2ggcmVzb2x1dGlvbiBhbmQvb3IgY29sb3IgZGVwdGgsIHVw
+IHRvIDhrNjAgaW4gc29tZQ0KPiBNZWRpYVRlayBTb0NzIGxpa2UgTVQ4MTk2Lg0KPiANCj4gTW9y
+ZW92ZXIgcGxlYXNlIG5vdGUgdGhhdCwgb24gbmV3IGdlbmVyYXRpb24gU29DcywgKE1UODE5Niwg
+TVQ4ODk0LA0KPiBNVDY5OTEsIE1UNjk5MywgZXRjKSwgdGhlIEFzeW5jaHJvbm91cyBEaXJlY3RM
+aW5rIChETF9BU1lOQykgc3ViDQo+IGNvbXBvbmVudCBpcyByZXF1aXJlZCB0byBiZSBzZXQgdXAg
+aW4gb3JkZXIgdG8gYWNoaWV2ZSBhbnkgZGlzcGxheQ0KPiBvdXRwdXQgYXQgYWxsIGFzLCBkaWZm
+ZXJlbnRseSBmcm9tIHNsaWdodGx5IG9sZGVyIG9uZXMgKE1UODE5NSkNCj4gd2hlcmUgYSBkaXNw
+bGF5IGNvbnRyb2xsZXIgcmVzZXQgcmVzdWx0ZWQgaW4gZGVmYXVsdCB2YWxpZCBvdXRwdXRzDQo+
+IGJlaW5nIHNldCwgdGhlIG5ldyBvbmVzIGhhdmUgYSAibXV0ZWQiIGNvbmZpZ3VyYXRpb24gYnkg
+ZGVmYXVsdC4NCj4gDQo+IFNpZ25lZC1vZmYtYnk6IEFuZ2Vsb0dpb2FjY2hpbm8gRGVsIFJlZ25v
+IDxhbmdlbG9naW9hY2NoaW5vLmRlbHJlZ25vQGNvbGxhYm9yYS5jb20+DQo+IC0tLQ0KDQpbc25p
+cF0NCg0KPiArdm9pZCBtdGtfZGlyZWN0X2xpbmtfY29uZmlnKHN0cnVjdCBtdGtfZGRwX2NvbXAg
+KmNvbXAsDQo+ICsJCQkgICAgdW5zaWduZWQgaW50IHcsIHVuc2lnbmVkIGludCBoLCB1bnNpZ25l
+ZCBpbnQgdnJlZnJlc2gsDQo+ICsJCQkgICAgdW5zaWduZWQgaW50IGJwYywgc3RydWN0IGNtZHFf
+cGt0ICpjbWRxX3BrdCkNCj4gK3sNCj4gKwlzdHJ1Y3QgbXRrX2RpcmVjdF9saW5rICpkbF9hc3lu
+YyA9IGRldl9nZXRfZHJ2ZGF0YShjb21wLT5kZXYpOw0KPiArCXN0cnVjdCBtdGtfZGlzcF9kbF9w
+b3J0ICpkbF9wb3J0Ow0KPiArCXUzMiByZWdfb2Zmc2V0Ow0KPiArCXU4IHBvcnRfaWQ7DQo+ICsJ
+dTMyIG1hc2s7DQo+ICsJdTMyIHZhbDsNCj4gKw0KPiArCWRsX3BvcnQgPSBtdGtfZGlyZWN0X2xp
+bmtfZ2V0X3BvcnQoY29tcCk7DQo+ICsJaWYgKCFkbF9wb3J0KSB7DQo+ICsJCWRldl9lcnIoY29t
+cC0+ZGV2LCAiQ291bGQgbm90IGdldCBEaXJlY3RMaW5rIHBvcnQuXG4iKTsNCj4gKwkJcmV0dXJu
+Ow0KPiArCX0NCj4gKw0KPiArCS8qIERMX0lOIG9yIERMX09VVCAqLw0KPiArCWlmIChjb21wLT50
+eXBlID09IE1US19ESVNQX0RJUkVDVF9MSU5LX09VVCkNCj4gKwkJcmVnX29mZnNldCA9IGRsX2Fz
+eW5jLT5kYXRhLT5kbG8wX3NpemVfcmVnOw0KPiArCWVsc2UNCj4gKwkJcmVnX29mZnNldCA9IGRs
+X2FzeW5jLT5kYXRhLT5kbGkwX3NpemVfcmVnOw0KPiArDQo+ICsJcG9ydF9pZCA9IGRsX3BvcnQt
+PmxpbmtfaWRzW2NvbXAtPmluc3RfaWRdOw0KPiArCXJlZ19vZmZzZXQgKz0gcG9ydF9pZCAqIE1U
+S19ETF9JTk9VVF9SRUdfV0lEVEg7DQo+ICsNCj4gKwltYXNrID0gTVRLX0RJU1BfRExfUkVMQVlf
+V0lEVEggfCBNVEtfRElTUF9ETF9SRUxBWV9IRUlHSFQ7DQo+ICsJdmFsID0gRklFTERfUFJFUChN
+VEtfRElTUF9ETF9SRUxBWV9XSURUSCwgdyk7DQo+ICsJdmFsIHw9IEZJRUxEX1BSRVAoTVRLX0RJ
+U1BfRExfUkVMQVlfSEVJR0hULCBoKTsNCj4gKw0KPiArCWlmIChkbF9hc3luYy0+ZGF0YS0+cGl4
+ZWxzX3Blcl9pdGVyKSB7DQo+ICsJCXZhbCB8PSBGSUVMRF9QUkVQKE1US19ESVNQX0RMX0lOX1JF
+TEFZX1BJWElURVIsIGRsX2FzeW5jLT5kYXRhLT5waXhlbHNfcGVyX2l0ZXIpOw0KPiArCQltYXNr
+IHw9IE1US19ESVNQX0RMX0lOX1JFTEFZX1BJWElURVI7DQo+ICsJfQ0KPiArDQo+ICsJbXRrX2Rk
+cF93cml0ZV9tYXNrKE5VTEwsIHZhbCwgJmRsX2FzeW5jLT5jbWRxX3JlZywgZGxfYXN5bmMtPnJl
+Z3MsDQo+ICsJCQkgICByZWdfb2Zmc2V0LCBtYXNrKTsNCg0KbXRrX2RkcF93cml0ZV9tYXNrKGNt
+ZHFfcGt0LCAuLi4pOw0KDQo+ICsNCj4gKwlyZXR1cm47DQo+ICt9DQo+ICsNCg0KW3NuaXBdDQoN
+Cj4gK3N0YXRpYyBpbnQgbXRrX2RpcmVjdF9saW5rX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZp
+Y2UgKnBkZXYpDQo+ICt7DQo+ICsJc3RydWN0IGRldmljZSAqZGV2ID0gJnBkZXYtPmRldjsNCj4g
+KwlzdHJ1Y3QgZGV2aWNlX25vZGUgKm1haW5fbm9kZSA9IGRldi0+b2Zfbm9kZTsNCj4gKwlzdHJ1
+Y3QgbXRrX2RpcmVjdF9saW5rICpkbF9hc3luYzsNCj4gKwlpbnQgaW5fbXR4X2lkLCBvdXRfbXR4
+X2lkOw0KPiArCXVuc2lnbmVkIGludCBudW1fcG9ydHM7DQo+ICsJaW50IGksIHJldDsNCj4gKw0K
+PiArCWRsX2FzeW5jID0gZGV2bV9remFsbG9jKGRldiwgc2l6ZW9mKCpkbF9hc3luYyksIEdGUF9L
+RVJORUwpOw0KPiArCWlmICghZGxfYXN5bmMpDQo+ICsJCXJldHVybiAtRU5PTUVNOw0KPiArDQo+
+ICsJZGxfYXN5bmMtPmRhdGEgPSBkZXZpY2VfZ2V0X21hdGNoX2RhdGEoZGV2KTsNCj4gKw0KPiAr
+CWRsX2FzeW5jLT5yZWdzID0gb2ZfaW9tYXAoZGV2LT5vZl9ub2RlLCAwKTsNCj4gKwlpZiAoSVNf
+RVJSKGRsX2FzeW5jLT5yZWdzKSkNCj4gKwkJcmV0dXJuIGRldl9lcnJfcHJvYmUoJnBkZXYtPmRl
+diwgUFRSX0VSUihkbF9hc3luYy0+cmVncyksDQo+ICsJCQkJICAgICAiQ291bGQgbm90IGdldCBy
+ZWdzXG4iKTsNCj4gKw0KPiArCW51bV9wb3J0cyA9IG9mX2dyYXBoX2dldF9wb3J0X2NvdW50KG1h
+aW5fbm9kZSk7DQo+ICsJaWYgKG51bV9wb3J0cyA9PSAwKQ0KPiArCQlyZXR1cm4gZGV2X2Vycl9w
+cm9iZShkZXYsIC1FTk9FTlQsICJObyBJbnB1dC9PdXRwdXQgcG9ydHMgZm91bmQuXG4iKTsNCj4g
+Kw0KPiArCS8qDQo+ICsJICogR2V0IHRoZSBUcmlnZ2VyIElEIGZvciBETF9JTl8wIGFuZCBmb3Ig
+RExfT1VUXzAsIGFzIGFsbCBvZiB0aGUgb3RoZXINCj4gKwkgKiBIVyBwb3J0cyBoYXZlIGxpbmVh
+cmx5IGluY3JlYXNpbmcgSURzLg0KPiArCSAqLw0KPiArCWluX210eF9pZCA9IG10a19kZHBfY29t
+cF9nZXRfbXV0ZXhfdHJpZ2dlcihtYWluX25vZGUsIE1US19ESVNQX0RMX0lOKTsNCj4gKwlvdXRf
+bXR4X2lkID0gbXRrX2RkcF9jb21wX2dldF9tdXRleF90cmlnZ2VyKG1haW5fbm9kZSwgTVRLX0RJ
+U1BfRExfT1VUKTsNCj4gKwlzd2l0Y2ggKG51bV9wb3J0cykgew0KPiArCWRlZmF1bHQ6DQo+ICsJ
+CS8qIGZhbGx0aHJvdWdoICovDQo+ICsJY2FzZSAyOg0KPiArCQlpZiAoaW5fbXR4X2lkICYmIG91
+dF9tdHhfaWQpIHsNCj4gKwkJCXJldCA9IDA7DQo+ICsJCQlicmVhazsNCj4gKwkJfQ0KPiArDQo+
+ICsJCXJldCA9IGluX210eF9pZCA8IDAgPyBpbl9tdHhfaWQgOiBvdXRfbXR4X2lkOw0KPiArCQli
+cmVhazsNCj4gKwljYXNlIDE6DQo+ICsJCWlmIChpbl9tdHhfaWQgfHwgb3V0X210eF9pZCkgew0K
+PiArCQkJaWYgKGluX210eF9pZCA8IDApDQo+ICsJCQkJaW5fbXR4X2lkID0gMDsNCj4gKwkJCWlm
+IChvdXRfbXR4X2lkIDwgMCkNCj4gKwkJCQlvdXRfbXR4X2lkID0gMDsNCj4gKw0KPiArCQkJcmV0
+ID0gMDsNCj4gKwkJCWJyZWFrOw0KPiArCQl9DQo+ICsNCj4gKwkJcmV0ID0gaW5fbXR4X2lkIDwg
+MCA/IGluX210eF9pZCA6IG91dF9tdHhfaWQ7DQo+ICsJCWJyZWFrOw0KPiArCX0NCg0KTWF5YmUg
+dGhlIG1vcmUgY2xlYXIgY29kZToNCg0KDQpoYXNfaW4gPSBtdGtfZGlyZWN0X2xpbmtfaGFzX3Bv
+cnQobWFpbl9ub2RlLCAwKTsNCmhhc19vdXQgPSBtdGtfZGlyZWN0X2xpbmtfaGFzX3BvcnQobWFp
+bl9ub2RlLCAxKTsNCiANCmlmICghaGFzX2luICYmICFoYXNfb3V0KQ0KICAgICAgICAgIHJldHVy
+biBkZXZfZXJyX3Byb2JlKGRldiwgLUVOT0VOVCwgIk5vIElucHV0L091dHB1dCBwb3J0cyBmb3Vu
+ZC5cbiIpOw0KIA0KaW5fbXR4X2lkID0gbXRrX2RkcF9jb21wX2dldF9tdXRleF90cmlnZ2VyKG1h
+aW5fbm9kZSwgTVRLX0RJU1BfRExfSU4pOw0Kb3V0X210eF9pZCA9IG10a19kZHBfY29tcF9nZXRf
+bXV0ZXhfdHJpZ2dlcihtYWluX25vZGUsIE1US19ESVNQX0RMX09VVCk7DQogDQppZiAoaGFzX2lu
+ICYmIGluX210eF9pZCA8IDApDQogICAgICAgICByZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIGlu
+X210eF9pZCwgIk1pc3NpbmcgRExfSU4gdHJpZ2dlclxuIik7DQppZiAoaGFzX291dCAmJiBvdXRf
+bXR4X2lkIDwgMCkNCiAgICAgICAgIHJldHVybiBkZXZfZXJyX3Byb2JlKGRldiwgb3V0X210eF9p
+ZCwgIk1pc3NpbmcgRExfT1VUIHRyaWdnZXJcbiIpOw0KDQo+ICsNCj4gKwlpZiAocmV0KQ0KPiAr
+CQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIHJldCwgIkNvdWxkIG5vdCBnZXQgJXMgcG9ydCAw
+IHRyaWdnZXIgSURcbiIsDQo+ICsJCQkJICAgICBpbl9tdHhfaWQgPCAwID8gImlucHV0IiA6ICJv
+dXRwdXQiKTsNCj4gKw0KPiArCWlmIChpbl9tdHhfaWQgPiBVOF9NQVggfHwgb3V0X210eF9pZCA+
+IFU4X01BWCkNCj4gKwkJcmV0dXJuIGRldl9lcnJfcHJvYmUoZGV2LCAtRUlOVkFMLCAiSW1wbGF1
+c2libGUgdHJpZ2dlciBJRCBmb3VuZFxuIik7DQo+ICsNCj4gKwkvKiBJRHMgYXJlIG5vdyB2YWxp
+ZGF0ZWQgYW5kIHNhZmUgdG8gYXNzaWduICovDQo+ICsJZGxfYXN5bmMtPmRsX3BvcnRbTVRLX0RJ
+U1BfRExfSU5dLnAwX210eF90cmlnX2lkID0gaW5fbXR4X2lkOw0KPiArCWRsX2FzeW5jLT5kbF9w
+b3J0W01US19ESVNQX0RMX09VVF0ucDBfbXR4X3RyaWdfaWQgPSBvdXRfbXR4X2lkOw0KPiArDQo+
+ICsJaSA9IDA7DQo+ICsJZm9yX2VhY2hfb2ZfZ3JhcGhfcG9ydChtYWluX25vZGUsIHBvcnRfbm9k
+ZSkgew0KPiArCQl1MzIgcG9ydF9pZDsNCj4gKw0KPiArCQlvZl9wcm9wZXJ0eV9yZWFkX3UzMihw
+b3J0X25vZGUsICJyZWciLCAmcG9ydF9pZCk7DQo+ICsJCWlmIChwb3J0X2lkID4gMSkNCj4gKwkJ
+CWNvbnRpbnVlOw0KPiArDQo+ICsJCXJldCA9IG10a19kaXJlY3RfbGlua19wb3J0X3Byb2JlKGRl
+diwgJmRsX2FzeW5jLT5kbF9wb3J0W2ldLCBwb3J0X2lkKTsNCj4gKwkJaWYgKHJldCkNCj4gKwkJ
+CXJldHVybiByZXQ7DQo+ICsNCj4gKwkJaSsrOw0KPiArCX0NCj4gKw0KPiArCWRsX2FzeW5jLT5j
+bGsgPSBkZXZtX2Nsa19nZXQoZGV2LCAwKTsNCj4gKwlpZiAoSVNfRVJSKGRsX2FzeW5jLT5jbGsp
+KQ0KPiArCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIFBUUl9FUlIoZGxfYXN5bmMtPmNsayks
+DQo+ICsJCQkJICAgICAiQ291bGQgbm90IGdldCBjb25maWcgY2xvY2tcbiIpOw0KPiArDQo+ICsj
+aWYgSVNfUkVBQ0hBQkxFKENPTkZJR19NVEtfQ01EUSkNCj4gKwlyZXQgPSBjbWRxX2Rldl9nZXRf
+Y2xpZW50X3JlZyhkZXYsICZkbF9hc3luYy0+Y21kcV9yZWcsIDApOw0KPiArCWlmIChyZXQpDQo+
+ICsJCWRldl9kYmcoZGV2LCAiZ2V0IG1lZGlhdGVrLGdjZS1jbGllbnQtcmVnIGZhaWwhXG4iKTsN
+Cj4gKyNlbmRpZg0KPiArDQo+ICsJcGxhdGZvcm1fc2V0X2RydmRhdGEocGRldiwgZGxfYXN5bmMp
+Ow0KPiArDQo+ICsJcmV0ID0gY29tcG9uZW50X2FkZChkZXYsICZtdGtfZGlyZWN0X2xpbmtfY29t
+cG9uZW50X29wcyk7DQo+ICsJaWYgKHJldCkNCj4gKwkJcmV0dXJuIGRldl9lcnJfcHJvYmUoZGV2
+LCByZXQsICJGYWlsZWQgdG8gYWRkIGNvbXBvbmVudFxuIik7DQo+ICsNCj4gKwlkZXZfaW5mbygm
+cGRldi0+ZGV2LCAiRm91bmQgJXUgSFcgSW5wdXRzIGFuZCAldSBIVyBPdXRwdXRzXG4iLA0KPiAr
+CQkgZGxfYXN5bmMtPmRsX3BvcnRbMF0ubnVtX2xpbmtzLCBkbF9hc3luYy0+ZGxfcG9ydFsxXS5u
+dW1fbGlua3MpOw0KPiArDQo+ICsJcmV0dXJuIDA7DQo+ICt9DQo+ICsNCg0KW3NuaXBdDQoNCj4g
+DQo+IEBAIC04NzcsMTcgKzkxOCwyMCBAQCBzdGF0aWMgaW50IG10a19kcm1fb2ZfZ2V0X2RkcF9l
+cF9jaWQoc3RydWN0IGRldmljZSAqZGV2LCBzdHJ1Y3QgZGV2aWNlX25vZGUgKm5vZA0KPiAgCQkJ
+ZGV2X2RiZyhkZXYsICJGb3VuZCBjb25uZWN0aW9uIHRvIGV4dGVybmFsIG1tc3lzICVwT0ZcbiIs
+DQo+ICAJCQkJcm10X2N0cmxyX25vZGUpOw0KPiAgDQo+IC0JCQlvZl9ub2RlX3B1dChlcF9kZXZf
+bm9kZSk7DQoNCldoZXJlIGRvIHlvdSBwdXQgZXBfZGV2X25vZGU/DQoNCj4gIAkJCW9mX25vZGVf
+cHV0KHJtdF9jdHJscl9ub2RlKTsNCj4gKwkJCW9mX25vZGVfcHV0KHJlbW90ZV9lcCk7DQo+ICAJ
+CQlyZXR1cm4gLUVSRU1PVEU7DQo+ICAJCX0NCj4gIAl9DQo+ICANCj4gLQlpZiAoIW9mX2Rldmlj
+ZV9pc19hdmFpbGFibGUoZXBfZGV2X25vZGUpKQ0KPiArCWlmICghb2ZfZGV2aWNlX2lzX2F2YWls
+YWJsZShlcF9kZXZfbm9kZSkpIHsNCj4gKwkJb2Zfbm9kZV9wdXQocmVtb3RlX2VwKTsNCj4gIAkJ
+cmV0dXJuIC1FTk9ERVY7DQo+ICsJfQ0KPiAgDQo+ICAJcmV0ID0gbXRrX2RybV9vZl9nZXRfZGRw
+X2NvbXBfdHlwZShlcF9kZXZfbm9kZSwgJmNvbXBfdHlwZSk7DQo+ICAJaWYgKHJldCkgew0KPiAr
+CQlvZl9ub2RlX3B1dChyZW1vdGVfZXApOw0KPiAgCQlpZiAobXRrX292bF9hZGFwdG9yX2lzX2Nv
+bXBfcHJlc2VudChlcF9kZXZfbm9kZSkpIHsNCj4gIAkJCWNvbXBfZGVmLT50eXBlID0gTVRLX0RJ
+U1BfT1ZMX0FEQVBUT1I7DQo+ICAJCQljb21wX2RlZi0+aW5zdF9pZCA9IDA7DQo+IA0KDQpbc25p
+cF0NCg0KPiBAQCAtMTAxNyw2ICsxMDc3LDIyIEBAIHN0YXRpYyBpbnQgbXRrX2RybV9vZl9kZHBf
+cGF0aF9idWlsZF9vbmUoc3RydWN0IGRldmljZSAqZGV2LCBzdHJ1Y3QgZGV2aWNlX25vZGUNCj4g
+IAkJCXJldCA9IG10a19kcm1fb2ZfZ2V0X2RkcF9lcF9jaWQoZGV2LCBwcmV2LCAzLCBjcGF0aCwg
+Jm5leHQsDQo+ICAJCQkJCQkJJnRlbXBfcGF0aFtpZHhdLCBjb250cm9sbGVyX2FyY2hfdjIpOw0K
+PiAgCQlvZl9ub2RlX3B1dChwcmV2KTsNCj4gKw0KDQpZb3Ugc2hvdWxkIGNoZWNrIHJldCBmaXJz
+dCB0aGVuIGRvIHRoZSBuZXh0IGNoZWNrLg0KDQo+ICsJCS8qDQo+ICsJCSAqIEF2b2lkIHJlY3Vy
+c2lvbiBmb3Igc3BlY2lhbCBETF9JTi9ETF9PVVQgY29ubmVjdGlvbnM6DQo+ICsJCSAqIDEuIElO
+IG1heSBiZSBkaXJlY3RseSBjb25uZWN0ZWQgdG8gT1VULCBleHByZXNzaW5nIGEgUkVMQVkNCj4g
+KwkJICogICAgaW50ZXJuYWwgY29ubmVjdGlvbiwgb3INCj4gKwkJICogMi4gQSBjb21wb25lbnQn
+cyBPVVQgbWF5IGJlIGRpcmVjdGx5IGNvbm5lY3RlZCB0byBhbg0KPiArCQkgKiAgICBvdXRwdXQg
+b2YgRGlyZWN0TGluaywgZXhwcmVzc2luZyBhIChyYXJlKSBmaXhlZCBjb25uZWN0aW9uLg0KPiAr
+CQkgKi8NCj4gKwkJZm9yIChpbnQgaSA9IDE7IGkgPD0gbWluKGlkeCwgMik7IGkrKykgew0KPiAr
+CQkJaWYgKHRlbXBfcGF0aFtpZHhdLnR5cGUgPT0gdGVtcF9wYXRoW2lkeCAtIGldLnR5cGUgJiYN
+Cj4gKwkJCSAgICB0ZW1wX3BhdGhbaWR4XS5pbnN0X2lkICA9PSB0ZW1wX3BhdGhbaWR4IC0gaV0u
+aW5zdF9pZCkgew0KPiArCQkJCXJldCA9IC1FTE9PUDsNCj4gKwkJCQlicmVhazsNCj4gKwkJCX0N
+Cj4gKwkJfQ0KPiArDQo+ICAJCWlmIChyZXQpIHsNCj4gIAkJCWRldl92ZGJnKGRldiwgIkludmFs
+aWQgY29tcCByZWFjaGVkIHdpdGggcmVzdWx0ICVkXG4iLCByZXQpOw0KPiAgCQkJb2Zfbm9kZV9w
+dXQobmV4dCk7DQo+IA0KDQpbc25pcF0NCg0KPiBAQCAtMTI3MywxMiArMTM2Myw0NSBAQCBzdGF0
+aWMgaW50IG10a19kcm1fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4gIAkJ
+CQkJCSAgIG5vZGUpOw0KPiAgCQl9DQo+ICANCj4gLQkJcmV0ID0gbXRrX2RkcF9jb21wX2luaXQo
+ZGV2LCBub2RlLCAmcHJpdmF0ZS0+aGxpc3QsDQo+IC0JCQkJCXByaXZhdGUtPmRhdGEtPm1tc3lz
+X2lkLA0KPiAtCQkJCQljb21wX3R5cGUsIGNvbXBfaW5zdF9pZCk7DQo+IC0JCWlmIChyZXQpIHsN
+Cj4gLQkJCW9mX25vZGVfcHV0KG5vZGUpOw0KPiAtCQkJZ290byBlcnJfbm9kZTsNCj4gKwkJaWYg
+KGNvbXBfdHlwZSA9PSBNVEtfRElTUF9ESVJFQ1RfTElOSykgew0KPiArCQkJZm9yX2VhY2hfb2Zf
+Z3JhcGhfcG9ydChub2RlLCBwb3J0KSB7DQo+ICsJCQkJdTMyIHBvcnRfaWQ7DQo+ICsNCj4gKwkJ
+CQlvZl9wcm9wZXJ0eV9yZWFkX3UzMihwb3J0LCAicmVnIiwgJnBvcnRfaWQpOw0KDQpJZiBvZl9w
+cm9wZXJ0eV9yZWFkX3UzMigpIGdldCBzb21lIGVycm9yLCBwb3J0X2lkIHdvdWxkIGJlIG5vdCBp
+bml0aWFsaXplZC4NCg0KUmVnYXJkcywNCkNLDQoNCj4gKwkJCQlpZiAocG9ydF9pZCA+IDEpDQo+
+ICsJCQkJCWNvbnRpbnVlOw0KPiArDQo+ICsJCQkJLyogRXZlbiBwb3J0cyBhcmUgaW5wdXRzLCBv
+ZGQgcG9ydHMgYXJlIG91dHB1dHMgKi8NCj4gKwkJCQlpZiAocG9ydF9pZCAlIDIpDQo+ICsJCQkJ
+CWNvbXBfdHlwZSA9IE1US19ESVNQX0RJUkVDVF9MSU5LX09VVDsNCj4gKw0KPiArCQkJCWZvcl9l
+YWNoX29mX2dyYXBoX3BvcnRfZW5kcG9pbnQocG9ydCwgZXApIHsNCj4gKwkJCQkJc3RydWN0IG9m
+X2VuZHBvaW50IG9mX2VwOw0KPiArDQo+ICsJCQkJCXJldCA9IG9mX2dyYXBoX3BhcnNlX2VuZHBv
+aW50KGVwLCAmb2ZfZXApOw0KPiArCQkJCQlpZiAocmV0KQ0KPiArCQkJCQkJYnJlYWs7DQo+ICsN
+Cj4gKwkJCQkJcmV0ID0gbXRrX2RkcF9jb21wX2luaXQoZGV2LCBub2RlLCAmcHJpdmF0ZS0+aGxp
+c3QsDQo+ICsJCQkJCQkJCXByaXZhdGUtPmRhdGEtPm1tc3lzX2lkLA0KPiArCQkJCQkJCQljb21w
+X3R5cGUsIG9mX2VwLmlkKTsNCj4gKwkJCQkJaWYgKHJldCkNCj4gKwkJCQkJCWJyZWFrOw0KPiAr
+CQkJCX0NCj4gKw0KPiArCQkJCWlmIChyZXQpIHsNCj4gKwkJCQkJb2Zfbm9kZV9wdXQobm9kZSk7
+DQo+ICsJCQkJCWdvdG8gZXJyX25vZGU7DQo+ICsJCQkJfQ0KPiArCQkJfQ0KPiArCQl9IGVsc2Ug
+ew0KPiArCQkJcmV0ID0gbXRrX2RkcF9jb21wX2luaXQoZGV2LCBub2RlLCAmcHJpdmF0ZS0+aGxp
+c3QsDQo+ICsJCQkJCQlwcml2YXRlLT5kYXRhLT5tbXN5c19pZCwNCj4gKwkJCQkJCWNvbXBfdHlw
+ZSwgY29tcF9pbnN0X2lkKTsNCj4gKwkJCWlmIChyZXQpIHsNCj4gKwkJCQlvZl9ub2RlX3B1dChu
+b2RlKTsNCj4gKwkJCQlnb3RvIGVycl9ub2RlOw0KPiArCQkJfQ0KPiAgCQl9DQo+ICAJfQ0KPiAg
+DQoNCg0K
