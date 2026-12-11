@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957296;
-	b=jzeSFzQWaAOcHULmj6R6FLV89RoXCuJyJdMvzUzIOZKttp9IBREmTLyO0gT+/yRUkRBn
-	 DnW2jp0iyZGTqm6BBicD75k3OSWxh4gvJATSLmr4lqQBpJpBg9M1RjT3KUXA6Jg0Fh1gg
-	 8M/YVMAKEkxHDe/izRWHG40D+mAIat2t17SvgZtp8Z1ya34Sysb5NWn32zTrLmwgCzYAP
-	 7mEPr1ent94DKTwFYbyr/VdEBZrxx6OQW/JpN623Qo4/WChfs+//PK3JRfxBylngIuS1P
-	 uDzP+VV1bV5zJgNw4oe/fW0k8nufHb3XNnJb3Si1U5iT9F3COuKqjUkpa28RAFu7UHQ==
+	t=1796957638;
+	b=Ejw2BmTDRkMTON3Zv4nnMMaySnrH6pPDrm94F65nSeqvPPv8VBBSeizf8ctDPnpySoDz
+	 zgFbuoW4UAVp+d1JySV3tVu4HfHDF56R+pCSpC3ZpV6U6DloYaO1tzoqAaeXYa/NGbRzi
+	 /tYNKqIhKx3EGDUkQZfkCRChehxflLLI+xIoDaV7pV3jJaJvlKWLbqCqZmRQZ8YFr+wRD
+	 T1nF2foGXT1qorIhXdRw5kv2B/1QwTphm8lMw79ZoAKq8rpoEOG5z5RKCWy0Kzdpjl1IC
+	 r9DPSa6IYwPhwuWbjFK3T+y7PIPWslRWALx4wZ9cFIsxI5aEGpLR37RQF1OHoPozrWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957296;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=557LbWY8Djvg07TSZRiGKT3dY++hcXgzP+j6E7mqGB8=;
-	b=OAVrVEvPoKbJfq8r+vtwKcVaB+DoUVQWzYSyOWhMO8G8e/fBHXqv9amxHg7+1ND/baBG
-	 1UFoWNlZqWW/0esARVf+dJOSkTlP3KqVBo9o9//cVAjAR4D8dJU9K3C3w86/bsyD+5PVC
-	 ujNyhj3zTyMJwWY/R1zT5RSEfg8P2xCMu8rps6R1NkWrVgmD9piXm6Kr559cfkmKu+use
-	 YPpt8ej+AmtR4BP4jJ1oxdf5QyGSwoFLv5Aj+Ce8Lx519tyTCMom38HjTXpl5UK2Kk6HO
-	 2Uwskwk1UBDSRUro4dXszgema8QocwWnKyR79bqvfupMf+6hSHA0XuFua3YFU3s9PWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957638;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XdXrZgZhCi6zOUoWAStB9B0T2PHeQ5UYDnea/QDu1Sg=;
+	b=RIgU72EdOw9Ejc8DqDZAf0pOUnrMEWzIFgvbHbVjinT8gNB+bMVx16e8veSN+EDi1reO
+	 KgdQ1k4j2o9+q8/inoBCAbfaiyJ9xF4htmU+ChexMrYcU5MZGpZBvCMABi4q4VVFS2F8E
+	 sJiP8ImhVIk29pp+YI4CEi/7qsI6QlKx3HyQSlYPX2d3JnngGuLO86QEleMs/w91e/XQ/
+	 HWm1D9JE4KsyHMW7TWq/ILylBWOuM1uG9qSCcn9ZLsxbRMqGxUd6V+V3SjOYSLv47eDLO
+	 mOBvWAhHv88v3Ft3u1ODsIKDEDvJ98sL+jcKgX3TpiXNQoXq9IxHimlVUlwT9j0M0jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=GwODgp0u;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A657606A6BC;
-	Fri, 11 Dec 2026 02:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A657606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1CC5606A31A;
+	Fri, 11 Dec 2026 02:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1CC5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=GwODgp0u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796957305; x=1828493305;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=jjJgmevIEz15zxSAdWTEL+3knbQuY88+xO750yDk/Zc=;
-  b=GwODgp0uYYHBkJH95kxtRYZXQEdtV/LT8p5usN8gSjE6hAMt6uZ8XnKm
-   xsMYWcSDV7OKgTXnuSWud4D3z8DvpD2a2r2RCT5X/1SRXSKmuRDkLnnYm
-   JjtK0LD1KQflEt/+xhNmvDnwPas2PyFigrEb8NUD7rzLflIbT5B9aMB+V
-   h/wlH8+uW5Zb8pAFihbTPzYq6XDx6IpUdRFvIwlnFS9WvYDSThvtOk6Mi
-   fMuxsg4GCGMRUeS+aZxQgKIqWIt7E97mUGAen8ZKtJvhV+i73b3xSSU1j
-   zhHUChWKqyaemA/7TgvaI4dBiuuJOklz5JeUw6C7h49VMQK2FCs5vSqOR
-   w==;
-X-CSE-ConnectionGUID: hSrn0xMhSRS0tQRAnvnstw==
-X-CSE-MsgGUID: 4jg29TP1QbqQO5dD80j2dw==
-X-IronPort-AV: E=Sophos;i="6.29,91,1794898800"; 
-   d="scan'208";a="67764763"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 19:48:20 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 19:48:10 -0700
-Received: from pop-os.microchip.com (10.10.85.11) by chn-vm-ex01.mchp-main.com
- (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 10 Dec 2026 19:48:09 -0700
-From: <Tristram.Ha@microchip.com>
-To: Woojung Huh <woojung.huh@microchip.com>, Dipinder Chhabra
-	<dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
-	<olteanv@gmail.com>
-CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Tristram Ha
-	<tristram.ha@microchip.com>
-Subject: [PATCH net-next 09/11] net: dsa: microchip: update IBA driver to handle the initial delay
-Date: Thu, 10 Dec 2026 18:49:26 -0800
-Message-ID: <20261211024928.12686-10-Tristram.Ha@microchip.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211024928.12686-1-Tristram.Ha@microchip.com>
-References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=XdXrZgZhCi6zOUoWAStB9
+	B0T2PHeQ5UYDnea/QDu1Sg=; b=WhdiQtTie7nRw5nc+hew7j3uPcbvjXMVdLW04
+	y8c8pxhgHIDGrCTkw3cIkIEudK97mbecmp9fw1ayarmjVOm6elgQY+QB788kkpuH
+	BUrhm8RNir3+xPi8A27BiazZJ5BqLcoYw12OKlNzvjlBuIPriogqkxdpCAaZlAvf
+	ux2bI4=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2;
+	Fri, 11 Dec 2026 10:53:43 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
+ linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
+ robh@kernel.org, tiwai@suse.com
+Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
+ speaker amplifier driver
+Date: Fri, 11 Dec 2026 10:53:43 +0800
+Message-ID: <179695762304.3297925.17879816920864771428@mail.ustc.edu.cn>
+In-Reply-To: <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn> <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn> <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,44 +66,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-CM-TRANSID:3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jr1DJw1fXw4UJF45WFy7trb_yoW3Awc_u3
+	4ktryUGws3GFZ5JrsxJr42vasrW34xGry7Wr4ku3s2gryUCryUZr9xKrsFy343Xay8JFWD
+	Jwn7uw17Xa4Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU7dbbDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgA8sK
 
-From: Tristram Ha <tristram.ha@microchip.com>
+Playback regression: none on this board (SM8750 AudioReach, 7.4-rc6). Suspending and
+reopening the speaker sink reproduces the window you describe - DAPM powered and the
+PCM in PREPARED while the trigger has not run - and the amplifier stays fully powered
+down through it, PWDN kept, because the work item gates the whole start on running,
+which only the trigger sets. Both a cold start and playback through the running stream
+complete with rc=0, and dmesg has no start failure, PLL lock failure or amplifier fault
+for the whole boot. So the split point is equivalent here by construction: the lock
+poll cannot run before the trigger. No incremental patch needed.
 
-In newer kernels where MAC drivers are using phylink model the transmit
-queue may not be ready during kernel boot even though the link up
-indication is on.  That is because when dev_activate() is called
-netif_carrier_ok() is still not set and dev_activate() will be called
-again.  Therefore just checking netif_carrier_ok() does not guarantee the
-first IBA requests will be sent.
-
-Assisted-by: Codex:gpt-5
-Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
-Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
----
- drivers/net/dsa/microchip/ksz_iba.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/net/dsa/microchip/ksz_iba.c b/drivers/net/dsa/microchip/ksz_iba.c
-index 3bc028fe62fe..8a7d7a14dd61 100644
---- a/drivers/net/dsa/microchip/ksz_iba.c
-+++ b/drivers/net/dsa/microchip/ksz_iba.c
-@@ -843,6 +843,14 @@ static int ksz_iba_ensure_conduit_running(struct ksz_iba *iba)
- 	}
- 	rtnl_unlock();
- 
-+	/* Need to wait for queue ready to be able to send packet to switch.
-+	 * Note a large timeout value is used because the MAC driver may
-+	 * output messages to the console port thus slowing down the link up
-+	 * indication.
-+	 */
-+	poll_timeout_us(int noop = qdisc_tx_is_noop(iba->conduit), !noop, 100,
-+			800000, false);
-+
- 	return ret;
- }
- 
--- 
-2.34.1
+This reply was drafted with an AI assistant; the state sampling and the dmesg counts
+above are from that device run.
 
