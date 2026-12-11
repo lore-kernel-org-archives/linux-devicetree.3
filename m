@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016403;
-	b=kXYM9n8B+bNAa61iFvYupgCUDhwSXEyU8U7Zlj0pa+s092vvEkFoDTLtflKwioeVfzmH
-	 jTxhcq5jWkIJEXisM9r0JCwbSMbbJ2BCgiwH7e5PKtUziEM6/YVoeR0I8tNt2zl3RPRZ5
-	 4O+aWf6AUsP0m0lOFrKtXJx+YtglVOhFgRw8JyqdJ+O1TAGpjQWhG0WI2FBl47eLKbRWH
-	 It+zK3ZqYYgteU24xoqqDgwCpKGbc9e4Fm/r0H2QyzfDycxnsy1NWJoomGnzVLi0MOiOW
-	 RW7lCmRPvcBE2d7ix+vMJa+BWVZKHawlZ7N+HVYBfFeVGywBHXnuPiebE4Jdraa1/4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016403;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797016646;
+	b=mnPzJk2Ur5M0ftNmT4AwtrVZPPH/BJqPz4F2dxOPgJfyfIDYlc3xFKrkurcgqNYsaeo6
+	 Y23skdOtZNYGqwG7Xqs0THY937amKFGOG4EVHZFl1Hh5Ud2gyu9S/JDqQO6/BGtKpF0Fd
+	 pSeAxC72R8r+SQP61+ATKRQa2+jT5F76uFfN6mZ6zXn4XS09HVKK4gegLY7lMwiDEKFVs
+	 Zu4GI7xyh4Rtu+sEpuYqQrEiA8neDpkf2NG6olsPWAD6EQ3u3iT+XquGQNI+xwuoB8FFK
+	 3bShLbaI1zRM5OM/qDCrCwe/t53EaZpRgW+0pyMAGpEuQGkzbqPexara/TWaF0+/zng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016646;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=qLOE/GaQCwlGIk5jE6ZnJit68UcIS1WRT3/cDvU1KKE=;
-	b=EFIs7fiG4ZJF1X+VFNn576228Dc3iz2yKO7JGWoDHXY2GOQUv+IyriTccfhhOgMQcFp9
-	 K/nWbnzwinK4sniaF9bGPkxbT2FOFOczHqwURe4z2FNW5sfe0j2LOGIzsoTAEbGl4m6j1
-	 1CiINdyH4CpYciFdOAuD0p62Myybxy+B2N2JD69yfng+EtEICVBhKqDvO+STuOFLbabzu
-	 bh1fgUDYCWm6OdLCa4t0G+7x6DqDvE/wvk1sPvJ+vVFrdgCW2cJWv5eQbMs8LO6CsW2vB
-	 r/Suphw9LlSNE65wSG3YQf7LWXWKJOSU7/rsRI1WNDzO9FFEdadUKC1hVBcPW0MDEQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lClJG4I/";
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
+	b=cr8x+PqS110IpNA8JZYsd+B2nHcCQMKD4LNknLRMQRgp5K3WDNlKz7FZNjmOTklRqY3c
+	 pIVrqOTXDIHw415a7Krb08P8+JyPY61seWziVsXoR3qPxcLhcatalgT0kdbxKDiWX9rhs
+	 lvLYTB9hw6J+e1P4UzL7njIZnuA5yxqiAboRZYnmL3hWIxd+rzE8jTxpzJMuu/15hlI9D
+	 lVTJsC6rJyG0ht+pSzFX96iLSEhLNVTgTntzc1Qh4U2BzJmg1YjeMhMJY6640Ou6qygQ9
+	 j85qeSvJAgvJlkXUKUkyDv3GGB/ofS6VuyVb1iE5no/xV3fC89ApuXngRBLcnXdmQ0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HSXM/v0/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA2F606A691
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA2F606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6705606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6705606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lClJG4I/
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd65070d3feso622666a12.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:13:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSXM/v0/
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9497a167a6aso109729785a.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 11:17:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797016645; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sBaY4djwcX4PFUrcgY5ABehdOj3biB1GQnNvErDEko6EcYgaYkGzOVm6RT8arX2jgx
+         1xkb/Be3ZIJzamgf8PhLbD+KtXzbTXqpmEptg3wAv/oLctoSebZDm2HaDsKmjoBUJJ0D
+         XezpbYULdisAzV//UPgcEqghaWHKRG+xUs3FnGz2dtEX75isLr3YTCMXe4YaJrq0kWyW
+         Uv8Koby3z5vjFa5qKhbyrBjFtFGXj1RCsSuypS1VHci4V+lwif4/He1Gx8YCpyCQdWUq
+         sl9z06P9VA+Uegw74qv7nIndJN7zp2XwTFFzcIeZy2whJfkJiXaw9czcRiwdhFRAkPTQ
+         FA9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=dZTGbUEV4Oy9zi6YKYMJK7GZ7qom8kU3omkjr55aH5stagm/HLCEMsuDKECSysmsO+
+         2SOmfbZRW+cBTbKBdisJavMYJ5SSPIg5oPZGih1Mb1lpa4dsozBpXwbIGtlSgFyfmOtn
+         or4rwxWLJqsk6yMWGlDhjgDogYrIrUtmHNy8vUZdDIMXk9MpnGnmIwSFVsSHY80cMUOt
+         /SgX+Q7hyfr/xfLosfv3+fD4kOaeBNKiv5xlEsvwNK6+eHa50nhHj4yjGzcqGg8Lq/df
+         RB+P2cIJH3p9suSaH6/10fCqmP9SvXmM7e/TYvESFSqo+zMXm+VUO1h7lJDXep3N/Uy+
+         fwrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797016402; x=1797621202; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qLOE/GaQCwlGIk5jE6ZnJit68UcIS1WRT3/cDvU1KKE=;
-        b=lClJG4I/3mUGxEJw/zrLzsRIbKnjv+9hHiOe0cZlii7NOn5N6MYU1RmsQMxvhAQGpS
-         BvEP8lM2uVBf4v8oH94uhCR69e2oGlx68BsidOlBAZMYyEgbAX71UWRYy0bJYQPgm37t
-         EOjwqyWNg3B7LaGsYTRY0Srf2rLDXgnBGHpdta9E4Gy0mGwyvJsJCNsh9T895V+2/5OZ
-         SdOSKEoBsVEJ95OtW3yWWBTMRoQ1ZcenpUMMyeHxg/T/jJ5kUv6OWHRtgSys2Mi5f49h
-         cq6PAGUKslVWoTmNPdLr0TL6NCLK9Qpb2TkMMuSIuF4w5JPyT8ASmgbb0ssAlo+k4xY8
-         FphA==
+        d=gmail.com; s=20260707; t=1797016645; x=1797621445; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
+        b=HSXM/v0/3mSKf+Bxedx+S2NCw7o+V49NBgb25EMcWiJtwZELMyoZh/VXC4ycgi0w/s
+         mtnlnwTCGILnC/BlcQdEcJ50pMcBE/YU2u7RaFZgd26Dt7wmZ5aBNdUJFEm54K0GOvDJ
+         vXFiEL2byazy3/3rsnD3QMvVoDN28pAqHrIuh0bc+ySC16SBP/fLaS5xUu4RcgUexvcD
+         IWIzoad1MbUcIlY0/Zl9JzASgItE5tOrcwsJiTeGrg3skP4eaTmRQ4fmmg49c8w5KKHI
+         8SSn7WXIP4b+tVXlKW75dURmtOLHnMZv6kXwDoK9plcf/CRlFoaBKRK2uyQB64q8Dx0J
+         MNNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797016402; x=1797621202;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qLOE/GaQCwlGIk5jE6ZnJit68UcIS1WRT3/cDvU1KKE=;
-        b=ZpTOyQkBhjquLLpbvdjoXz47ZyzwGtEc7EtRdykJ9UTVqQblxxskWLDc7W4RtVaXo4
-         NdgJAZLCHxXHJfR+jwFTQK401dbPsXiz6rGbACDbOF6+KHHCy3EIP5br4VIJAzSPwJoO
-         B9RXfUALsSi90/xUhdS4JDaGcLcY4szjp8sAZn6jmEoLQV+DhClQbVCaDTqa5NLsGyHy
-         HsxUUV84yFjppAYjKMCY+FE/qRf88+Yv+vGLagEtTfdCzi0euZEer5cKrWDzriWImuw7
-         OccCJd+eYrLYd4v6hl3Oq2tPw953tTnEhBWhMs8EmQQBYvQNNyBtc8hKXohkck4Xorb9
-         hLzg==
-X-Forwarded-Encrypted: i=1; AL+hErHEiu/ESfODUm21VGJKbfgFOx1GkaD+hCOzqqYM/OqzTnYdC17wPHXLdI7+wwVsDh4y3VHHoWN9eWQv@vger.kernel.org
-X-Gm-Message-State: APuU4Z/88AfvdK6/BHqvHYsGpgve1vL8Es2kjfcVqptqdAKTP089o5WT
-	UHJE5167F8GcXkV/cnIObqsQK9FHykQKScn7T4o8rECjPMz56Vty6yc7PcnIlnrlevCR0v7Vb6q
-	3kT/uxufHKDrw6QObf5OhGQ==
-X-Received: from pgoc8-n2.prod.google.com ([2002:a05:6a02:8c08:20b0:ce1:6784:106e])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:1609:b0:3e2:4845:799a with SMTP id adf61e73a8af0-41fa93fc3edmr1867554637.37.1797016401618;
- Fri, 11 Dec 2026 11:13:21 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:13:16 +0000
-In-Reply-To: <20261211191316.1122535-1-ericchancf@google.com>
+        d=1e100.net; s=20260707; t=1797016645; x=1797621445;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FMaRRkDry89K5hJzGgzdh+710gzwlubJx0HhC1jIFYo=;
+        b=oRkbW9MfjmGthiQvMO3BLpPvw+k59SCtuGW8hK9MKtoCmjhjH0GL1Joidz1P9EqFXx
+         byq0+w3VLTLBOAb1ypFnfFG/TAOeViRvBlXm7jw0fXbzgs2z/bH51/wGdiVQ++PPZXfV
+         9buAdrn8Ssl6w8Dl5NJA4x3J4EeX+AkI6DbZ/dbalroldojbdmQwCcpLvxW8TkG3ul3F
+         WLfceSe/Fk69wxDvGoE1k41WtVZ0qToXckA4mr88EGow0ECADfy05W2LuCPFkEgF9PtQ
+         mYQYCmUAcMVYJwpYPSdMLmNpW2pdabtk+5lICh47WqvHCUJbFlCMDIhDySz4eM0xpQ0N
+         sduw==
+X-Gm-Message-State: APuU4Z+DsjZyzTqOgpNBQHkZZwxpRkvnnHWgOGwGhIbn+lU13sDMvAqX
+	F7eKpYaPCuqXADf7yoR6qLRDYZH9XrsJR/vEZKJyrB2Px2M9NvjrOCkmMizEt0MVUrrC/Ru8k6R
+	mXkLat20XR4q47IldvZxN5hlc7xEzEt9+nrlPscc=
+X-Gm-Gg: AZFdTZdrfotlaU1fzUtURaZUAkaiiBnl7Tq1TCsBEvKgzUwbTA/PNMX4ZapjosvEoh4
+	fSeEnOX6+jWi9G9N2bjPEb5uV78nrfaZNQ8etAxY+Z4NrEee5HwBFtkk/lrW5ytHJdPV8dX4dvm
+	qPm0Z3/bdTw5OsXSUVcsSkB9oCcCXay/tm3QnanDc6qyx0YMIMwXCROSX7YSwnwXZenarIyzY6m
+	aVjBZu224uc+twZFhpXRLmgMAfTuEAEvHwPpXYJV6SMEbQpOx+TLvjoAbmwCoSme7qSOfPxHnwj
+	qE/HwaGfP/ER5ORWf6uwmMqLhM53dWFs6Ju6OIwl8TodWflqDVjH5uqGtrZfrxjrPQwO3MLpEsr
+	vgBu9gKEUi3HdnK9v8w++slLa2L4oCnpi2ZPFhahQxBRwAxs7LcTAhqrlMWVdl+hJcF3FK3Lv44
+	delc722Xh4QDYH+voKaW+QR/Rg9iZkPYhAuoSBLnSmlrcoUzeZy6AEV5u61dUZPRQS0pOChq0ek
+	3QswvMQRoEHEhgipCf2ZeUSQVYs1XdHSIqr23X5/nW3rO3AMymYuL35pk2uGZ3Cw3osCMhlnlxZ
+	lKa2322/ABOHtlEiGF50Tk0o/iQhSO5ErOlGi6U=
+X-Received: by 2002:a05:620a:31a8:b0:93f:4a02:ed99 with SMTP id
+ af79cd13be357-94af85e0ed7mr32628785a.20.1797016644567; Fri, 11 Dec 2026
+ 11:17:24 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,375 +105,119 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211191316.1122535-1-ericchancf@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211191316.1122535-3-ericchancf@google.com>
-Subject: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace Streamer (ETS)
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
-	Leo Yan <leo.yan@arm.com>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>
+MIME-Version: 1.0
+References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+ <20261211-rpi5-wifi-bt-address-v1-2-63c92e781bb8@gmail.com> <sashiko-outbox-264285@kernel.org>
+In-Reply-To: <sashiko-outbox-264285@kernel.org>
+From: Will Martindale <wmartindale@gmail.com>
+Date: Fri, 11 Dec 2026 11:17:12 -0800
+X-Gm-Features: Aa3M54rs_L1aFJOysuiIZy0mQYQ-AOq16eSEGfX9y0hXf0MrSboisbVI-Fs04ZI
+Message-ID: <CAEgUAZxb_=ApVcDM_ouUJ=3gPA-4BjV4DaX4RBFrm_o1mH9K0Q@mail.gmail.com>
+Subject: Re: [PATCH 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth
+ alias and local-bd-address
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add support for the Embedded Trace Streamer (ETS) configuration of the
-CoreSight Trace Memory Controller (TMC), identified by DEVID[7:6] = 0b11.
+Hi,
 
-Unlike ETB, ETF, and ETR, ETS has no internal SRAM or system memory
-buffer; it formats incoming ATB trace data and streams it directly to an
-external output port (for example, a USB trace bridge). Currently
-__tmc_probe() rejects ETS devices with -EINVAL.
+I had not tested bluetooth0, so I did that now. The bootloader does not
+use it.
 
-Register ETS as a CORESIGHT_DEV_SUBTYPE_SINK_PORT sink supporting sysfs
-mode:
-- Expose trigger_cntr and stop_on_flush via coresight_ets_groups,
-  omitting buffer_size.
-- Skip misc character device registration and RSZ reads because ETS has
-  no readable memory buffer.
-- Remove the stale ret = -ENOMEM initialization in __tmc_probe() so the
-  no-miscdev path returns 0 on success.
-- Add ETS enable/disable hardware operations in coresight-tmc-ets.c and
-  stop active ETS streams in tmc_shutdown().
+Same board and setup as in the cover letter, but with bootloader
+2026-12-02. Two boots, each with a variant of the v7.3.6 DTB with both
+patches (the one tested in the cover letter):
 
-Signed-off-by: Eric Chan <ericchancf@google.com>
----
- .../testing/sysfs-bus-coresight-devices-tmc   |   3 +-
- drivers/hwtracing/coresight/Makefile          |   2 +-
- .../hwtracing/coresight/coresight-tmc-core.c  |  41 ++++-
- .../hwtracing/coresight/coresight-tmc-ets.c   | 157 ++++++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc.h   |   4 +
- 5 files changed, 199 insertions(+), 8 deletions(-)
- create mode 100644 drivers/hwtracing/coresight/coresight-tmc-ets.c
+A. The alias renamed from bluetooth to bluetooth0, nothing else
+   changed: local-bd-address is left all-zero.
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc b/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-index 55e298b9c4a4..9b836877ebf6 100644
---- a/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-+++ b/Documentation/ABI/testing/sysfs-bus-coresight-devices-tmc
-@@ -90,7 +90,8 @@ KernelVersion:	4.19
- Contact:	Mathieu Poirier <mathieu.poirier@linaro.org>
- Description:	(RW) Size of the trace buffer for TMC-ETR when used in SYSFS
- 		mode. Writable only for TMC-ETR configurations. The value
--		should be aligned to the kernel pagesize.
-+		should be aligned to the kernel pagesize. Not available
-+		for TMC-ETS configurations.
- 
- What:		/sys/bus/coresight/devices/<memory_map>.tmc/buf_modes_available
- Date:		August 2023
-diff --git a/drivers/hwtracing/coresight/Makefile b/drivers/hwtracing/coresight/Makefile
-index ab16d06783a5..753f55e0bfc2 100644
---- a/drivers/hwtracing/coresight/Makefile
-+++ b/drivers/hwtracing/coresight/Makefile
-@@ -31,7 +31,7 @@ coresight-y := coresight-core.o  coresight-etm-perf.o coresight-platform.o \
- 		coresight-syscfg-configfs.o coresight-trace-id.o
- obj-$(CONFIG_CORESIGHT_LINK_AND_SINK_TMC) += coresight-tmc.o
- coresight-tmc-y := coresight-tmc-core.o coresight-tmc-etf.o \
--		      coresight-tmc-etr.o
-+		      coresight-tmc-etr.o coresight-tmc-ets.o
- obj-$(CONFIG_CORESIGHT_SINK_TPIU) += coresight-tpiu.o
- obj-$(CONFIG_CORESIGHT_SINK_ETBV10) += coresight-etb10.o
- obj-$(CONFIG_CORESIGHT_LINKS_AND_SINKS) += coresight-funnel.o \
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 2e67e4a6d963..f46705c07f9c 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -293,9 +293,9 @@ static ssize_t tmc_get_sysfs_trace(struct tmc_drvdata *drvdata, loff_t pos, size
- 		return tmc_etb_get_sysfs_trace(drvdata, pos, len, bufpp);
- 	case TMC_CONFIG_TYPE_ETR:
- 		return tmc_etr_get_sysfs_trace(drvdata, pos, len, bufpp);
-+	default:
-+		return -EINVAL;
- 	}
--
--	return -EINVAL;
- }
- 
- static ssize_t tmc_read(struct file *file, char __user *data, size_t len,
-@@ -565,10 +565,20 @@ static struct attribute *coresight_tmc_attrs[] = {
- 	NULL,
- };
- 
-+static struct attribute *coresight_tmc_ets_attrs[] = {
-+	&dev_attr_trigger_cntr.attr,
-+	&dev_attr_stop_on_flush.attr,
-+	NULL,
-+};
-+
- static const struct attribute_group coresight_tmc_group = {
- 	.attrs = coresight_tmc_attrs,
- };
- 
-+static const struct attribute_group coresight_tmc_ets_group = {
-+	.attrs = coresight_tmc_ets_attrs,
-+};
-+
- static const struct attribute_group coresight_tmc_mgmt_group = {
- 	.attrs = coresight_tmc_mgmt_attrs,
- 	.name = "mgmt",
-@@ -587,6 +597,12 @@ static const struct attribute_group *coresight_etr_groups[] = {
- 	NULL,
- };
- 
-+static const struct attribute_group *coresight_ets_groups[] = {
-+	&coresight_tmc_ets_group,
-+	&coresight_tmc_mgmt_group,
-+	NULL,
-+};
-+
- static bool tmc_etr_can_use_sg(struct device *dev)
- {
- 	int ret;
-@@ -784,8 +800,6 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 	if (ret)
- 		return ret;
- 
--	ret = -ENOMEM;
--
- 	/* Validity for the resource is already checked by the AMBA core */
- 	base = devm_ioremap_resource(dev, res);
- 	if (IS_ERR(base)) {
-@@ -808,7 +822,8 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR) {
- 		drvdata->size = tmc_etr_get_default_buffer_size(dev);
- 		drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
--	} else {
-+	} else if (drvdata->config_type == TMC_CONFIG_TYPE_ETB ||
-+		   drvdata->config_type == TMC_CONFIG_TYPE_ETF) {
- 		drvdata->size = readl_relaxed(drvdata->base + TMC_RSZ) * 4;
- 	}
- 
-@@ -844,6 +859,13 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 		desc.ops = &tmc_etf_cs_ops;
- 		dev_list = "tmc_etf";
- 		break;
-+	case TMC_CONFIG_TYPE_ETS:
-+		desc.groups = coresight_ets_groups;
-+		desc.type = CORESIGHT_DEV_TYPE_SINK;
-+		desc.subtype.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_PORT;
-+		desc.ops = &tmc_ets_cs_ops;
-+		dev_list = "tmc_ets";
-+		break;
- 	default:
- 		pr_err("%s: Unsupported TMC config\n", desc.name);
- 		ret = -EINVAL;
-@@ -871,6 +893,10 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 		goto out;
- 	}
- 
-+	/* ETS has no readable memory buffer, so skip miscdev registration */
-+	if (drvdata->config_type == TMC_CONFIG_TYPE_ETS)
-+		goto out;
-+
- 	drvdata->miscdev.name = desc.name;
- 	drvdata->miscdev.minor = MISC_DYNAMIC_MINOR;
- 	drvdata->miscdev.fops = &tmc_fops;
-@@ -910,6 +936,8 @@ static void tmc_shutdown(struct amba_device *adev)
- 
- 	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR)
- 		tmc_etr_disable_hw(drvdata);
-+	else if (drvdata->config_type == TMC_CONFIG_TYPE_ETS)
-+		tmc_ets_disable_hw(drvdata);
- 
- 	/*
- 	 * We do not care about coresight unregister here unlike remove
-@@ -929,7 +957,8 @@ static void __tmc_remove(struct device *dev)
- 	 * etb fops in this case, device is there until last file
- 	 * handler to this device is closed.
- 	 */
--	misc_deregister(&drvdata->miscdev);
-+	if (drvdata->miscdev.fops)
-+		misc_deregister(&drvdata->miscdev);
- 	if (drvdata->crashdev.fops)
- 		misc_deregister(&drvdata->crashdev);
- 	coresight_unregister(drvdata->csdev);
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-ets.c b/drivers/hwtracing/coresight/coresight-tmc-ets.c
-new file mode 100644
-index 000000000000..8467fdb8f8cb
---- /dev/null
-+++ b/drivers/hwtracing/coresight/coresight-tmc-ets.c
-@@ -0,0 +1,157 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Google LLC
-+ * Author: Eric Chan <ericchancf@google.com>
-+ */
-+
-+#include <linux/coresight.h>
-+#include <linux/device.h>
-+#include <linux/io.h>
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+
-+#include "coresight-priv.h"
-+#include "coresight-tmc.h"
-+
-+static int __tmc_ets_enable_hw(struct tmc_drvdata *drvdata)
-+{
-+	int rc = 0;
-+	u32 ffcr;
-+
-+	CS_UNLOCK(drvdata->base);
-+
-+	/* Wait for TMCSReady bit to be set */
-+	rc = tmc_wait_for_tmcready(drvdata);
-+	if (rc) {
-+		dev_err(&drvdata->csdev->dev,
-+			"Failed to enable: TMC not ready\n");
-+		CS_LOCK(drvdata->base);
-+		return rc;
-+	}
-+
-+	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
-+		TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
-+	if (drvdata->stop_on_flush)
-+		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
-+	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
-+
-+	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
-+	tmc_enable_hw(drvdata);
-+
-+	CS_LOCK(drvdata->base);
-+	return rc;
-+}
-+
-+static int tmc_ets_enable_hw(struct tmc_drvdata *drvdata)
-+{
-+	int rc = coresight_claim_device(drvdata->csdev);
-+
-+	if (rc)
-+		return rc;
-+
-+	rc = __tmc_ets_enable_hw(drvdata);
-+	if (rc)
-+		coresight_disclaim_device(drvdata->csdev);
-+
-+	return rc;
-+}
-+
-+static void __tmc_ets_disable_hw(struct tmc_drvdata *drvdata)
-+{
-+	CS_UNLOCK(drvdata->base);
-+
-+	tmc_flush_and_stop(drvdata);
-+
-+	tmc_disable_hw(drvdata);
-+
-+	CS_LOCK(drvdata->base);
-+}
-+
-+void tmc_ets_disable_hw(struct tmc_drvdata *drvdata)
-+{
-+	__tmc_ets_disable_hw(drvdata);
-+	coresight_disclaim_device(drvdata->csdev);
-+}
-+
-+static int tmc_enable_ets_sink_sysfs(struct coresight_device *csdev)
-+{
-+	int ret = 0;
-+	unsigned long flags;
-+	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-+
-+	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+
-+	/*
-+	 * In sysFS mode we can have multiple writers per sink. Since this
-+	 * sink is already enabled, the HW need not be touched.
-+	 */
-+	if (coresight_get_mode(csdev) == CS_MODE_SYSFS) {
-+		csdev->refcnt++;
-+		goto out;
-+	}
-+
-+	ret = tmc_ets_enable_hw(drvdata);
-+	if (!ret) {
-+		coresight_set_mode(csdev, CS_MODE_SYSFS);
-+		csdev->refcnt++;
-+	}
-+out:
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+
-+	return ret;
-+}
-+
-+static int tmc_enable_ets_sink(struct coresight_device *csdev,
-+			       enum cs_mode mode,
-+			       struct coresight_path *path)
-+{
-+	int ret;
-+
-+	switch (mode) {
-+	case CS_MODE_SYSFS:
-+		ret = tmc_enable_ets_sink_sysfs(csdev);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(&csdev->dev, "TMC-ETS enabled\n");
-+	return 0;
-+}
-+
-+static int tmc_disable_ets_sink(struct coresight_device *csdev)
-+{
-+	unsigned long flags;
-+	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-+
-+	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-+
-+	csdev->refcnt--;
-+	if (csdev->refcnt) {
-+		raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+		return -EBUSY;
-+	}
-+
-+	/* Complain if we (somehow) got out of sync */
-+	WARN_ON_ONCE(coresight_get_mode(csdev) == CS_MODE_DISABLED);
-+	tmc_ets_disable_hw(drvdata);
-+	coresight_set_mode(csdev, CS_MODE_DISABLED);
-+
-+	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
-+
-+	dev_dbg(&csdev->dev, "TMC-ETS disabled\n");
-+	return 0;
-+}
-+
-+static const struct coresight_ops_sink tmc_ets_sink_ops = {
-+	.enable		= tmc_enable_ets_sink,
-+	.disable	= tmc_disable_ets_sink,
-+};
-+
-+const struct coresight_ops tmc_ets_cs_ops = {
-+	.sink_ops	= &tmc_ets_sink_ops,
-+};
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index 319a354ede9f..795efaff5251 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -105,6 +105,7 @@ enum tmc_config_type {
- 	TMC_CONFIG_TYPE_ETB,
- 	TMC_CONFIG_TYPE_ETR,
- 	TMC_CONFIG_TYPE_ETF,
-+	TMC_CONFIG_TYPE_ETS,
- };
- 
- enum tmc_mode {
-@@ -342,6 +343,9 @@ extern const struct coresight_ops tmc_etr_cs_ops;
- ssize_t tmc_etr_get_sysfs_trace(struct tmc_drvdata *drvdata,
- 				loff_t pos, size_t len, char **bufpp);
- 
-+/* ETS functions */
-+void tmc_ets_disable_hw(struct tmc_drvdata *drvdata);
-+extern const struct coresight_ops tmc_ets_cs_ops;
- 
- #define TMC_REG_PAIR(name, lo_off, hi_off)				\
- static inline u64							\
--- 
-2.56.1.987.g2ec0ab4260-goog
+B. Three all-zero local-bd-address properties instead of one, each
+   reachable in one way only:
 
+     1. the bluetooth node itself, with no alias pointing at it
+     2. a dummy node that a bluetooth0 alias points at
+     3. a dummy node that a bluetooth alias points at
+
+   Only 3 is filled in (the Ethernet address + 2, least significant
+   byte first).
+
+In both boots local-mac-address behind wifi0 was filled in as before.
+
+So this bootloader does not find the node by itself (A, B1), ignores
+bluetooth0 (A, B2), and follows the unnumbered bluetooth alias (B3).
+
+Nothing in the kernel looks this alias up, and of_alias_scan() skips an
+alias without a trailing number.
+
+For what it is worth, bcm2711-rpi.dtsi already has unnumbered aliases
+(emmc2bus, blconfig), and the comment on the blconfig node says the
+Pi 4's co-processor updates that node.
+
+dtbs_check is clean with both patches on next-20261210, as in the cover
+letter.
+
+Thanks,
+
+
+On Fri, Dec 11, 2026 at 10:26=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: broadcom: custom unnumbered bluetooth alias violates
+>   DTS policy
+> --
+>
+> commit a1e9a9ef159bb4dea68fe607fa39204e916e743d
+> Author: Will Martindale <wmartindale@gmail.com>
+>
+> arm64: dts: broadcom: bcm2712: rpi-5: Add bluetooth alias and local-bd-ad=
+dress
+>
+> This commit adds a bluetooth alias and an all-zero local-bd-address
+> property to the Raspberry Pi 5 device tree so the bootloader can populate
+> the board's Bluetooth address.
+>
+> Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de=
+/ [1]
+>
+> > diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/a=
+rch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> > index 14cbdaa89fcd7..462dc0b124659 100644
+> > --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> > +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> > @@ -11,6 +11,7 @@ / {
+> >       model =3D "Raspberry Pi 5";
+> >
+> >       aliases {
+> > +             bluetooth =3D &bluetooth;
+> >               serial10 =3D &uart10;
+> >               wifi0 =3D &wifi;
+> >       };
+>
+> [Severity: Low]
+> Does adding an unnumbered bluetooth alias conflict with Devicetree alias
+> policy?
+>
+> Documentation/devicetree/bindings/writing-bindings.rst disallows custom
+> aliases outside subsystem-generic ones used by subsystem-level code, and
+> nothing under drivers/ or net/ looks up a bluetooth alias via
+> of_alias_get_id().
+>
+> The other boards under arch/ that expose a Bluetooth alias for bootloader
+> fixups use the numbered form bluetooth0, making this the only unnumbered
+> bluetooth alias in arch/.
+>
+> Since the Raspberry Pi bootloader requires the unnumbered name, this need=
+s
+> Devicetree maintainer acknowledgment as a bootloader ABI exception and
+> confirmation that dtbs_check passes cleanly.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-rpi5-wif=
+i-bt-address-v1-0-63c92e781bb8@gmail.com?part=3D2
+
+
+
+--=20
+-Will
