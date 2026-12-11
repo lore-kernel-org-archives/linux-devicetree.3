@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022149;
-	b=VG/yMl/g4TSN1rC5fp+ncPAGkxWkKs+404HWjkU6e2ZuBEckWmcejJOuJd7rTZl12V7I
-	 Lz8d7p8dHwp1JaG7YIeW69NxKPV8wLkGebvVtk3RAg/YMO2YDeePALWZzVbc42jhgsHvZ
-	 kimTqkXG7x2QpTYFUaSgzxCnolbQwV/RnV4VcBYkjE3xlLvzjPJyMCdFdcIce0NjC0xqc
-	 GxifxQFBQOH6gXL0zJghbeqXe3H/SlLzfhHnhoxcai55F535K0ZkGQL12hMuJYTLwMf/J
-	 z3RI642aJDKiU8hAb7m8PDXQYpgfyzwQP3rHjnsbN2HgxT1y9vFW6NS8JvOIuCjbpKg==
+	t=1797022152;
+	b=AslTn/VsOtdQmOWwS4CS+4Z+do7LU92Ue6EGiLCYSs/l7ubAqLiE5o3Q71DsNXvFH1Bf
+	 n0mX4Jg2AaMWcPuPU3in/KYOaB3H+/hU5iGH+KC03mOJlPZQ12aKXwWQcGiJBiiZJH1Zv
+	 gF0nIld9zkPRrWgg/94kHKmMEa7dUG3sd0RNF+TaToUh1P1ZkFpTISqB1Zj1we+PgVVsr
+	 rujECWPzmoHeUNKe/ex34IQlUmNG+zCQ2mCo/Kw3q3eBV3XVrOSNE3RRG/rduSpxtVUTs
+	 CMkPEEpbTwh7SyErTLvrPWqwZbZbN/IK5ohEq7xdd0QZWB9yvDkP8CJVExuG3nV5hqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s1k0TIrJcWv5aM1jm632DsJqqsO2OCwrqTBJttIM1mA=;
-	b=edJaDbAouPa3kd90RIZQ85HZj8ZHupiH9KYJhd+SEHU1mLKQF7gza3BNXQTBmPgcoZGK
-	 qqjDNtELU5ZaxVDcBHLPtr6W1a3WzxX+BzeJK7+0CF4IirAySVXJZAN/XhvK87morXaEJ
-	 tvzgSAQ0ZR47Qd6BQtKY4bE435I5pLkOz9Q/nJgCBoO1KZ8rhoN83nL0P1HRccWTqRfls
-	 w26dUt+Gj6sFsbish2quKr1s9Qy3dgT4wTQIIqh4uoSaD176n30d/Bd5dHrwh2VQl129u
-	 f8rhKdLhhrc0VoC+Ontg9Ge/edHVAFuFLXBSxZGgzeHaAB3XFjo6hO+rjBAWvRy4kjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022152;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lgYEwCKioCJFenlehB94Yse+5rfkClWc5UZMMl8R79Q=;
+	b=Jy12PyFiNkZUbmWcFodFkh9wCkF1ZAq5h28JbDuWYNjrqaAW9gdxmibFrOIpUI+crM/A
+	 egxTNeosH0nebakIGOcGA3koxQaT46rW8hjmQAjH0jDJrrj8Zh9F6ptqPiRK/HHD+sGpo
+	 BAI5wFW879nl91m7135QtdNv/aaPvahz5IoFRpWN2+nKlNYvqdpsdb5oA/5lGeto9PITG
+	 sN1+G+gPSpMLvc+GPlOsDmp3eZPBWgVE9llt+IOLUhAupexD8Dmio2i3pKdS6uuvxqykj
+	 g4Schbl0XkKdz4tMppq/iXtnUAKGg1cg18e97R7h5iRQrX5/KzvEensKPBoxJpkZitg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k0IxUgoF;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDAbkyE2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2503606A699
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 20:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2503606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000D2606A6BC;
+	Fri, 11 Dec 2026 20:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k0IxUgoF
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so11082275e9.1
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:49:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797022147; x=1797626947; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s1k0TIrJcWv5aM1jm632DsJqqsO2OCwrqTBJttIM1mA=;
-        b=k0IxUgoFnXAkTQ9a74fJzHEAulh29ZVlz00iyJuntfFczFZoDF4Y06/ACSta2TzQYv
-         XTymZD91GHN9ckPhN8y5O6XN3LUYWPSPyrFduMNKxYIiQZrRcAQkFG+afRVsSJvrKVWx
-         9js66XcqC0Vx1CCVW9Y4SPRYmLgzsqoZue42hkZJ9wXWTfRLRQVjWtzkqwVYjxur1rBa
-         6WrCoThy6O/qNfgdzWNry7q2QjVDI5VoqsbvWaBDTGMX4C+2MvJmOT1CDGhOpBFsWjcv
-         Tdjxlvb7Lc8OV+bME5u7XfpxzE97wyQjMchQVvtMCye1iZN6W+2IHXEUgQhzk/Ei5383
-         fcoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797022147; x=1797626947;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s1k0TIrJcWv5aM1jm632DsJqqsO2OCwrqTBJttIM1mA=;
-        b=EfUXVXgfX+PY33GFz0ngSCFeBTj1UOX1LARgsWbXHGf0ZTjn9dPwACiTj+DkPQS7eE
-         NHGIiPK8UexE1uNQiA71gQGDec+eG0Npsffl1wF1LhAdwbMoi5bpoe8XnFiIq52DksAy
-         m4XOVUFOTGJOS9BxIV8syrjiLRxa+3I7bH2hY7mqtWkWhY2iuc16179BJy54hA3pu1e7
-         zgSfQyYfK1DicqHp3Qsiq51WmdlwMZ5stK2VFTkrw7wOrYDyZFsR3bfOHcIh9zRmCc4Z
-         wWVIDCn9w5ANG2e+87D9o0PDz3n3dW+XNd4IPCSOELi9JcOg3B+5gLqnrYuXZhCoAIW/
-         wAHQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3zP5hn9Nkpu9upggppvI2WvFDW0oKtNaDPo4VmpNQrp/DIhYdF05ifMg+rdbK7FcuKFDAXdKwXrHJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GvOiegEqj26I2qBrvJgdSVtq7l/sFZ6DRex1GXIN4El7Raqhy
-	5aIMLjZoBzB96fE7sW4qSr94LPcrHVehv+YSYWeHR2OLX87KZJQrZBeysmCxpeWAv94=
-X-Gm-Gg: AZFdTZednPof0zhju+b4YHLV3xQC08BEtmM03gbtlrIlMY9MrNCKsW4oqubmgUdb7Ei
-	eLxZD5rBju//rYjVGZFPTGKGjL83WBcE+/JrZV3LPSqYPLmrRFwm8mHNK2kFBNFJmDi/39AYHAG
-	NaKI26SBxRE0VMa4m4jBfTMaPLDhSBaiJ/0h+ELn6Zk7yoc4aXD6pMg2Fyi2p3CcjlW5dyl3ChP
-	3cAzmPIXFNzW57d0AVptmrJhl5viA1mbxKoBT6F2wrke5dwIlRMtVJMX8zkC9ah5+tZGyN0PLbQ
-	0/BAJvMLo+OjWaWUlsboKiBC1TizmKZQUNlAv8n5KClYZbSzeWH7Ypitd27JRQ6uPxQDhwIfbP6
-	2+vVnF8RkFsl9yuCsYSg84plBxTv9lARqmGCIga1L8epIzE5qqdhwCK1XC1Laex3xTPQHp29my2
-	+7Q1QJapVfN03nyYdGZuwFpC7yhShMLnlriZv3vVnTpT0m7guyrKEjpqcfgAdKtT5DtKF8F1YHv
-	0O54ioPXKRI7TUxxsJRHdzSFkiIIEU3cS0JE0f9bzu+BjD0aV2M0mT4CqacOQJMM4O0lYNFe5tl
-	joGM4DzOHbx2tEJm+uZpirIqpRs/4wUp7N+URnogEB52CeTHpno=
-X-Received: by 2002:a05:600c:4e01:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bc290e4118mr75514105e9.33.1797022147159;
-        Fri, 11 Dec 2026 12:49:07 -0800 (PST)
-Received: from angelo-Precision-7550 ([2.58.136.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a460e3bsm71566955e9.0.2026.12.11.12.49.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:49:06 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>,
-	linux-spi@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] spi: Add MStar/SigmaStar SPI flash controller driver
-Date: Fri, 11 Dec 2026 21:49:02 +0100
-Message-ID: <20261211204902.2497797-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
-References: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDAbkyE2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D4C1F01569;
+	Fri, 11 Dec 2026 20:49:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797022151;
+	bh=lgYEwCKioCJFenlehB94Yse+5rfkClWc5UZMMl8R79Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KDAbkyE2HWJQ17xIDZ79rn1/W9tpL12IoN8Ci568lEKFjJDpbPJtSLvj+5yxVCrhr
+	 hHhRsai/WqKxrhIsvTuYK8Wf7rShvQ3jJdvo988a4YwW/nEnyTpmDAZjChVaYiT+AE
+	 n6bgphMDBmQxXHHsnE9/rE3se+RrLEkDGXB2NEa+QyOqhuuyx60jum3v3W/zIq24Lu
+	 y7LNN2pvYbU2HuJ1gNcTGNwMQ7EejGk8udabl4S7Bzqs6iZzl1zg84deoJ38Xw1uad
+	 fX1a/Ly5mWhA7UjF8m9FkClL0JIFdMJ6Y/7FGdMJ8CTnLZ7H+9FZPSAKkMJJwF9GRS
+	 jbA4PYYSogEmw==
+Message-ID: <sashiko-outbox-264580@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 18/20] dmaengine: ti: k3-udma-v2: Add support for
+ PKTDMA V2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
+Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261212-dma-upstream-v13-v14-18-016c68ce1fba@ti.com>
+References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
+ <20261212-dma-upstream-v13-v14-18-016c68ce1fba@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,500 +61,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 20:49:09 +0000
 
-Add a spi-mem driver for the controller of the boot SPI flash of the
-SigmaStar SSD201 and SSD202D. The file name follows the msc313 prefix
-of the other drivers of this platform.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dmaengine: ti: commit message contradicts udma_v2_stop()
+  PEER_REG(8) write
+--
 
-The controller has two parts:
-- FSP, a command engine: it sends up to 15 bytes from a write buffer,
-  then receives up to 10 bytes into a read buffer. The driver uses it
-  on one line only.
-- A memory-mapped window: each CPU read sends a read command with the
-  window offset as address. The opcode, the address length and the
-  data bus width are set in the QSPI registers.
+commit adff69ac6a566cbaba365ad8432319b3a70cc780
+Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-Every op goes through FSP, split to the buffer sizes, except reads
-that fit the window: one opcode line, 2 or 3 address bytes, 8 dummy
-cycles and data on 1, 2 or 4 lines. Those cover the SPI NAND read from
-cache ops and the SPI NOR fast read ops.
+dmaengine: ti: k3-udma-v2: Add support for PKTDMA V2
 
-The SPI NAND core already splits page writes into random program loads
-(84h), so the small FSP buffer works for writes too.
+This commit adds support for PKTDMA V2 to the k3-udma-v2 driver, including
+unified channel resource handling, DT flow-to-PSIL resolution in the glue
+layer, and direct platform IRQ lookup.
 
-Other notes:
-- The window cannot keep the chip select asserted across accesses, so
-  the driver sets no_cs_assertion. The SPI NAND core then does not use
-  continuous reads.
-- FSP raises an interrupt when a command ends. Commands are short, so
-  the driver polls the done flag instead.
-- The second chip select of the controller is not used.
-- Probe sets the registers the driver depends on, so it does not rely
-  on the boot loader.
+> - Remote side configuration handled by DMA. So no need to write to
+>   PEER registers to START / STOP / PAUSE / TEARDOWN.
 
-Tested with SPI NAND only.
+[Severity: Low]
+Is this statement still accurate for teardown?  udma_v2_probe() wires
+ud->stop to udma_v2_stop(), which writes UDMA_CHAN_RT_PEER_REG8_FLUSH to
+UDMA_CHAN_RT_PEER_REG(8) during teardown for all non-DMA_MEM_TO_MEM
+channels as a hardware workaround.  It might be worth noting that exception
+here as in commit "dmaengine: ti: k3-udma-v2: New driver for K3 BCDMA_V2".
 
-Add the driver to the MStar/SigmaStar platform entry of MAINTAINERS.
-
-The register layout comes from the vendor kernel [1] and from the
-QSPI register table of the datasheet [2].
-
-[1] https://github.com/OpenIPC/linux/tree/sigmastar-infinity2m
-[2] https://eaw.app/Downloads/SSD202D_Reference_v04.pdf
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- MAINTAINERS                   |   1 +
- drivers/spi/Kconfig           |  11 +
- drivers/spi/Makefile          |   1 +
- drivers/spi/spi-msc313-qspi.c | 391 ++++++++++++++++++++++++++++++++++
- 4 files changed, 404 insertions(+)
- create mode 100644 drivers/spi/spi-msc313-qspi.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 609b3f96bb69a..8c9228acbcd87 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3333,6 +3333,7 @@ F:	drivers/clk/mstar/
- F:	drivers/clocksource/timer-msc313e.c
- F:	drivers/gpio/gpio-msc313.c
- F:	drivers/rtc/rtc-msc313.c
-+F:	drivers/spi/spi-msc313-qspi.c
- F:	drivers/watchdog/msc313e_wdt.c
- F:	include/dt-bindings/clock/mstar-*
- F:	include/dt-bindings/gpio/msc313-gpio.h
-diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-index 045e96837d2dd..13dd5699db0e0 100644
---- a/drivers/spi/Kconfig
-+++ b/drivers/spi/Kconfig
-@@ -760,6 +760,17 @@ config SPI_MPC512x_PSC
- 	  This enables using the Freescale MPC5121 Programmable Serial
- 	  Controller in SPI master mode.
- 
-+config SPI_MSC313_QSPI
-+	tristate "MStar/SigmaStar SPI flash controller"
-+	depends on ARCH_MSTARV7 || COMPILE_TEST
-+	depends on SPI_MEM
-+	help
-+	  This enables the controller of the boot SPI flash of the SigmaStar
-+	  SSD201 and SSD202D SoCs.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called spi-msc313-qspi.
-+
- config SPI_MT65XX
- 	tristate "MediaTek SPI controller"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
-diff --git a/drivers/spi/Makefile b/drivers/spi/Makefile
-index 3af58eaa391a3..6168a3bc2735b 100644
---- a/drivers/spi/Makefile
-+++ b/drivers/spi/Makefile
-@@ -96,6 +96,7 @@ obj-$(CONFIG_SPI_MICROCHIP_CORE_SPI)	+= spi-microchip-core-spi.o
- obj-$(CONFIG_SPI_MPC512x_PSC)		+= spi-mpc512x-psc.o
- obj-$(CONFIG_SPI_MPC52xx_PSC)		+= spi-mpc52xx-psc.o
- obj-$(CONFIG_SPI_MPC52xx)		+= spi-mpc52xx.o
-+obj-$(CONFIG_SPI_MSC313_QSPI)		+= spi-msc313-qspi.o
- obj-$(CONFIG_SPI_MT65XX)                += spi-mt65xx.o
- obj-$(CONFIG_SPI_MT7621)		+= spi-mt7621.o
- obj-$(CONFIG_SPI_MTK_NOR)		+= spi-mtk-nor.o
-diff --git a/drivers/spi/spi-msc313-qspi.c b/drivers/spi/spi-msc313-qspi.c
-new file mode 100644
-index 0000000000000..57f9297e2b9c6
---- /dev/null
-+++ b/drivers/spi/spi-msc313-qspi.c
-@@ -0,0 +1,391 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MStar/SigmaStar SPI flash controller (QSPI)
-+ *
-+ * Copyright (C) 2026 Angelo Compagnucci <angelo.compagnucci@gmail.com>
-+ *
-+ * The controller has two parts:
-+ * - FSP, a small command engine: up to 15 bytes are sent from a write
-+ *   buffer, then up to 10 bytes are received into a read buffer. The
-+ *   driver uses it on one line only.
-+ * - A memory-mapped window: a CPU read from the window sends a read
-+ *   command with the window offset as address and returns the data.
-+ *   The opcode, the address length and the data bus width are set in
-+ *   the QSPI registers.
-+ *
-+ * All registers are 16 bits wide, at a 4-byte stride.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/minmax.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/spi/spi.h>
-+#include <linux/spi/spi-mem.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+#define MSC313_REG(n)			((n) * 4)
-+
-+/* FSP registers */
-+#define FSP_WBUF(n)			MSC313_REG(0x60 + (n))
-+#define FSP_WBUF2(n)			MSC313_REG(0x70 + (n))
-+#define FSP_RBUF(n)			MSC313_REG(0x65 + (n))
-+#define FSP_WSIZE			MSC313_REG(0x6a)
-+#define FSP_RSIZE			MSC313_REG(0x6b)
-+#define FSP_CTRL			MSC313_REG(0x6c)
-+#define   FSP_CTRL_EN			BIT(0)
-+#define   FSP_CTRL_NRESET		BIT(1)
-+#define FSP_TRIGGER			MSC313_REG(0x6d)
-+#define   FSP_TRIGGER_GO		BIT(0)
-+#define FSP_DONE			MSC313_REG(0x6e)
-+#define   FSP_DONE_FLAG			BIT(0)
-+#define FSP_CLEAR			MSC313_REG(0x6f)
-+#define   FSP_CLEAR_DONE		BIT(0)
-+#define FSP_QUAD			MSC313_REG(0x75)
-+
-+/* The first 10 write buffer bytes are at FSP_WBUF, the others at FSP_WBUF2 */
-+#define FSP_WBUF_LEN			10
-+/* FSP_WSIZE and FSP_RSIZE are 4-bit fields */
-+#define FSP_WRITE_MAX			15
-+#define FSP_READ_MAX			10
-+
-+/* QSPI registers */
-+#define QSPI_REG(n)			(0x200 + MSC313_REG(n))
-+#define QSPI_SW_MODE			QSPI_REG(0x0a)
-+#define   QSPI_SW_MODE_CS_EN		BIT(0)
-+#define QSPI_CMD_111			QSPI_REG(0x50)
-+#define   QSPI_CMD_111_FAST		GENMASK(15, 8)
-+#define QSPI_CMD_112			QSPI_REG(0x51)
-+#define   QSPI_CMD_112_OP		GENMASK(7, 0)
-+#define QSPI_CMD_114			QSPI_REG(0x52)
-+#define   QSPI_CMD_114_OP		GENMASK(7, 0)
-+#define QSPI_CFG			QSPI_REG(0x70)
-+#define   QSPI_CFG_4BYTE		BIT(11)
-+#define QSPI_MODE_SEL			QSPI_REG(0x72)
-+#define   QSPI_MODE_111_FAST		0x1
-+#define   QSPI_MODE_112			0x2
-+#define   QSPI_MODE_114			0xa
-+#define QSPI_FUNC			QSPI_REG(0x7d)
-+#define   QSPI_FUNC_USER_CMD		BIT(3)
-+#define   QSPI_FUNC_ADDR_2BYTE		BIT(11)
-+#define QSPI_ENDIAN			QSPI_REG(0x7f)
-+
-+#define MSC313_QSPI_TIMEOUT_US		10000
-+
-+struct msc313_qspi {
-+	void __iomem *base;
-+	void __iomem *window;
-+	resource_size_t window_size;
-+	struct clk *clk;
-+	unsigned int freq;
-+};
-+
-+static void msc313_qspi_fsp_set_wbuf(struct msc313_qspi *qspi,
-+				     const u8 *buf, unsigned int len)
-+{
-+	unsigned int i;
-+	u16 val;
-+
-+	for (i = 0; i < len; i += 2) {
-+		val = buf[i];
-+		if (i + 1 < len)
-+			val |= buf[i + 1] << 8;
-+
-+		if (i < FSP_WBUF_LEN)
-+			writew(val, qspi->base + FSP_WBUF(i / 2));
-+		else
-+			writew(val, qspi->base + FSP_WBUF2((i - FSP_WBUF_LEN) / 2));
-+	}
-+}
-+
-+static void msc313_qspi_fsp_get_rbuf(struct msc313_qspi *qspi,
-+				     u8 *buf, unsigned int len)
-+{
-+	unsigned int i;
-+	u16 val = 0;
-+
-+	for (i = 0; i < len; i++) {
-+		if (!(i & 1))
-+			val = readw(qspi->base + FSP_RBUF(i / 2));
-+		buf[i] = val >> (8 * (i & 1));
-+	}
-+}
-+
-+static unsigned int msc313_qspi_hdr_len(const struct spi_mem_op *op)
-+{
-+	return op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
-+}
-+
-+static int msc313_qspi_fsp_exec(struct msc313_qspi *qspi,
-+				const struct spi_mem_op *op)
-+{
-+	unsigned int hdr = msc313_qspi_hdr_len(op);
-+	unsigned int wlen = hdr, rlen = 0;
-+	u8 buf[FSP_WRITE_MAX] = { };
-+	unsigned int i;
-+	u16 val;
-+	int ret;
-+
-+	buf[0] = op->cmd.opcode;
-+	for (i = 0; i < op->addr.nbytes; i++)
-+		buf[1 + i] = op->addr.val >> (8 * (op->addr.nbytes - i - 1));
-+	/* Dummy bytes are sent as 0x00 */
-+
-+	if (op->data.dir == SPI_MEM_DATA_OUT) {
-+		memcpy(&buf[hdr], op->data.buf.out, op->data.nbytes);
-+		wlen += op->data.nbytes;
-+	} else if (op->data.dir == SPI_MEM_DATA_IN) {
-+		rlen = op->data.nbytes;
-+	}
-+
-+	msc313_qspi_fsp_set_wbuf(qspi, buf, wlen);
-+	writew(wlen, qspi->base + FSP_WSIZE);
-+	writew(rlen, qspi->base + FSP_RSIZE);
-+	writew(FSP_TRIGGER_GO, qspi->base + FSP_TRIGGER);
-+
-+	ret = readw_poll_timeout(qspi->base + FSP_DONE, val,
-+				 val & FSP_DONE_FLAG, 0,
-+				 MSC313_QSPI_TIMEOUT_US);
-+	writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
-+	if (ret)
-+		return ret;
-+
-+	if (rlen)
-+		msc313_qspi_fsp_get_rbuf(qspi, op->data.buf.in, rlen);
-+
-+	return 0;
-+}
-+
-+/* The window offset is the flash address: it cannot go past either */
-+static u64 msc313_qspi_window_end(struct msc313_qspi *qspi,
-+				  const struct spi_mem_op *op)
-+{
-+	return min_t(u64, qspi->window_size, BIT_ULL(8 * op->addr.nbytes));
-+}
-+
-+/*
-+ * The window reads with an opcode set by software, 2 or 3 address bytes
-+ * on one line, 8 dummy cycles on one line, and data on 1, 2 or 4 lines.
-+ * Each CPU access sends a new command, so a read cannot rely on the chip
-+ * select staying asserted.
-+ */
-+static bool msc313_qspi_is_window_op(struct msc313_qspi *qspi,
-+				     const struct spi_mem_op *op)
-+{
-+	if (op->data.dir != SPI_MEM_DATA_IN || !op->data.nbytes)
-+		return false;
-+
-+	if (op->addr.nbytes != 2 && op->addr.nbytes != 3)
-+		return false;
-+
-+	if (op->addr.val >= msc313_qspi_window_end(qspi, op))
-+		return false;
-+
-+	return op->dummy.nbytes == 1;
-+}
-+
-+static void msc313_qspi_update_bits(struct msc313_qspi *qspi,
-+				    unsigned int reg, u16 mask, u16 val)
-+{
-+	writew((readw(qspi->base + reg) & ~mask) | val, qspi->base + reg);
-+}
-+
-+static void msc313_qspi_window_read(struct msc313_qspi *qspi,
-+				    const struct spi_mem_op *op)
-+{
-+	u16 func = QSPI_FUNC_USER_CMD;
-+	u16 mode;
-+
-+	if (op->addr.nbytes == 2)
-+		func |= QSPI_FUNC_ADDR_2BYTE;
-+
-+	switch (op->data.buswidth) {
-+	case 4:
-+		msc313_qspi_update_bits(qspi, QSPI_CMD_114, QSPI_CMD_114_OP,
-+					FIELD_PREP(QSPI_CMD_114_OP, op->cmd.opcode));
-+		mode = QSPI_MODE_114;
-+		break;
-+	case 2:
-+		msc313_qspi_update_bits(qspi, QSPI_CMD_112, QSPI_CMD_112_OP,
-+					FIELD_PREP(QSPI_CMD_112_OP, op->cmd.opcode));
-+		mode = QSPI_MODE_112;
-+		break;
-+	default:
-+		msc313_qspi_update_bits(qspi, QSPI_CMD_111, QSPI_CMD_111_FAST,
-+					FIELD_PREP(QSPI_CMD_111_FAST, op->cmd.opcode));
-+		mode = QSPI_MODE_111_FAST;
-+		break;
-+	}
-+
-+	writew(func, qspi->base + QSPI_FUNC);
-+	writew(mode, qspi->base + QSPI_MODE_SEL);
-+
-+	memcpy_fromio(op->data.buf.in, qspi->window + op->addr.val,
-+		      op->data.nbytes);
-+}
-+
-+static bool msc313_qspi_supports_op(struct spi_mem *mem,
-+				    const struct spi_mem_op *op)
-+{
-+	struct msc313_qspi *qspi = spi_controller_get_devdata(mem->spi->controller);
-+	unsigned int hdr = msc313_qspi_hdr_len(op);
-+
-+	/* Only data in can be on more than one line (see mode_bits) */
-+	if (!spi_mem_default_supports_op(mem, op))
-+		return false;
-+
-+	if (msc313_qspi_is_window_op(qspi, op))
-+		return op->addr.val + op->data.nbytes <=
-+		       msc313_qspi_window_end(qspi, op);
-+
-+	if (op->data.nbytes && op->data.buswidth != 1)
-+		return false;
-+
-+	if (op->data.dir == SPI_MEM_DATA_OUT)
-+		return hdr + op->data.nbytes <= FSP_WRITE_MAX;
-+
-+	if (op->data.dir == SPI_MEM_DATA_IN && op->data.nbytes > FSP_READ_MAX)
-+		return false;
-+
-+	return hdr <= FSP_WRITE_MAX;
-+}
-+
-+static int msc313_qspi_adjust_op_size(struct spi_mem *mem,
-+				      struct spi_mem_op *op)
-+{
-+	struct msc313_qspi *qspi = spi_controller_get_devdata(mem->spi->controller);
-+	unsigned int hdr = msc313_qspi_hdr_len(op);
-+
-+	if (msc313_qspi_is_window_op(qspi, op)) {
-+		op->data.nbytes = min_t(u64, op->data.nbytes,
-+					msc313_qspi_window_end(qspi, op) -
-+					op->addr.val);
-+		return 0;
-+	}
-+
-+	if (hdr > FSP_WRITE_MAX ||
-+	    (op->data.dir == SPI_MEM_DATA_OUT && hdr == FSP_WRITE_MAX))
-+		return -EOPNOTSUPP;
-+
-+	if (op->data.dir == SPI_MEM_DATA_OUT)
-+		op->data.nbytes = min(op->data.nbytes, FSP_WRITE_MAX - hdr);
-+	else if (op->data.dir == SPI_MEM_DATA_IN)
-+		op->data.nbytes = min(op->data.nbytes, FSP_READ_MAX);
-+
-+	return 0;
-+}
-+
-+static int msc313_qspi_exec_op(struct spi_mem *mem,
-+			       const struct spi_mem_op *op)
-+{
-+	struct msc313_qspi *qspi = spi_controller_get_devdata(mem->spi->controller);
-+	int ret;
-+
-+	if (op->max_freq && op->max_freq != qspi->freq) {
-+		ret = clk_set_rate(qspi->clk, op->max_freq);
-+		if (ret)
-+			return ret;
-+		qspi->freq = op->max_freq;
-+	}
-+
-+	if (msc313_qspi_is_window_op(qspi, op)) {
-+		msc313_qspi_window_read(qspi, op);
-+		return 0;
-+	}
-+
-+	return msc313_qspi_fsp_exec(qspi, op);
-+}
-+
-+static const struct spi_controller_mem_ops msc313_qspi_mem_ops = {
-+	.adjust_op_size = msc313_qspi_adjust_op_size,
-+	.supports_op = msc313_qspi_supports_op,
-+	.exec_op = msc313_qspi_exec_op,
-+};
-+
-+static const struct spi_controller_mem_caps msc313_qspi_mem_caps = {
-+	.per_op_freq = true,
-+	.no_cs_assertion = true,
-+};
-+
-+/* Do not depend on what the boot loader left in the registers */
-+static void msc313_qspi_hw_init(struct msc313_qspi *qspi)
-+{
-+	/* FSP on one line, with no command done pending */
-+	writew(FSP_CTRL_EN | FSP_CTRL_NRESET, qspi->base + FSP_CTRL);
-+	writew(0, qspi->base + FSP_QUAD);
-+	writew(FSP_CLEAR_DONE, qspi->base + FSP_CLEAR);
-+
-+	/* Hardware chip select, 3-byte window addresses, CPU byte order */
-+	msc313_qspi_update_bits(qspi, QSPI_SW_MODE, QSPI_SW_MODE_CS_EN, 0);
-+	msc313_qspi_update_bits(qspi, QSPI_CFG, QSPI_CFG_4BYTE, 0);
-+	writew(0, qspi->base + QSPI_ENDIAN);
-+}
-+
-+static int msc313_qspi_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct spi_controller *ctlr;
-+	struct msc313_qspi *qspi;
-+	struct resource *res;
-+	struct clk *mmap_clk;
-+
-+	ctlr = devm_spi_alloc_host(dev, sizeof(*qspi));
-+	if (!ctlr)
-+		return -ENOMEM;
-+
-+	qspi = spi_controller_get_devdata(ctlr);
-+
-+	qspi->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(qspi->base))
-+		return PTR_ERR(qspi->base);
-+
-+	qspi->window = devm_platform_get_and_ioremap_resource(pdev, 1, &res);
-+	if (IS_ERR(qspi->window))
-+		return PTR_ERR(qspi->window);
-+	qspi->window_size = resource_size(res);
-+
-+	qspi->clk = devm_clk_get_enabled(dev, "spi");
-+	if (IS_ERR(qspi->clk))
-+		return dev_err_probe(dev, PTR_ERR(qspi->clk),
-+				     "failed to get the spi clock\n");
-+
-+	/* A window read hangs the bus when this clock is off */
-+	mmap_clk = devm_clk_get_enabled(dev, "mmap");
-+	if (IS_ERR(mmap_clk))
-+		return dev_err_probe(dev, PTR_ERR(mmap_clk),
-+				     "failed to get the mmap clock\n");
-+
-+	msc313_qspi_hw_init(qspi);
-+
-+	ctlr->num_chipselect = 1;
-+	ctlr->mem_ops = &msc313_qspi_mem_ops;
-+	ctlr->mem_caps = &msc313_qspi_mem_caps;
-+	ctlr->mode_bits = SPI_RX_DUAL | SPI_RX_QUAD;
-+
-+	return devm_spi_register_controller(dev, ctlr);
-+}
-+
-+static const struct of_device_id msc313_qspi_of_match[] = {
-+	{ .compatible = "sstar,ssd20xd-qspi" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, msc313_qspi_of_match);
-+
-+static struct platform_driver msc313_qspi_driver = {
-+	.probe = msc313_qspi_probe,
-+	.driver = {
-+		.name = "msc313-qspi",
-+		.of_match_table = msc313_qspi_of_match,
-+	},
-+};
-+module_platform_driver(msc313_qspi_driver);
-+
-+MODULE_AUTHOR("Angelo Compagnucci <angelo.compagnucci@gmail.com>");
-+MODULE_DESCRIPTION("MStar/SigmaStar SPI flash controller driver");
-+MODULE_LICENSE("GPL");
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
+am-v13-v14-0-016c68ce1fba@ti.com?part=3D18
