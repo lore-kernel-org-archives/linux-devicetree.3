@@ -1,57 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029382;
-	b=haqM81WtgiGuscWLgwsSX72ujmhj91ce5BGeBG3eyTqOESbKUnHqBRyp/tNc+StwuOFJ
-	 3pjENZgE2P5zHEzza/OFgTQ/uHD9E/4D3r/Pv22I7uWGp8mVQeSoH7Y4V8qsb1hVTlGvk
-	 dhyda6Ted+QWRulUZ9J7gnIt1ZkdAAQFb/EJ4gTAtFFMlVJw9S0awBGTnDlAoGw390sIM
-	 ncWZ4flbTn+zSRlQerom/rogfCO52/jXhJ0eRKCWDbk8fyOHmaqO/11DR4iods1+LkYVJ
-	 XRhTHGiAFoQHBCW+Iyb2YLKr4WUAIwF7Nb52civvYT7xbwqLawcNAfXqGC1LrT7X6UA==
+	t=1797029402;
+	b=s1Ontp4iDsKAPHOZB61/ZdSs4c+fxrFoXActGh4z5UPoIEAOFOPjpSEfH6n++NXYT5Zg
+	 kPgTGC3gC7jwsn4kF62wBypuYILQJr3tx01l6vptS3Xbv7i0O8anR48dovg4CYokG004E
+	 UYgA+3h6IAPr/SISuURQ6LimtBqdeHNaEQz7cGDHh5OvSZ1e84JFI22ZGI9Fu+reg32VW
+	 Zm9xyhp0/Cxc5VN4ym59joc8YquB/wD6slaEOYCTPvb56fl0b8kWPEM+GSC9ErT/UDzZ+
+	 hKpKfQjzm1FLqeYFgj50Snlcw1NrEwzoEBbOTd3d5VAEOW4PQpuPKgYTPOdKE9Hoj4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029382;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/2xy0AEwvWoOxA5aoACu8WHm2IoU5VIjjpuTcZCSbKg=;
-	b=1R2G0aP0W7roG2XLYucOx7EO3ca48+XJGKWqL/dtlAbpGciYNgEM4vbEDb+tXl3Y7b6n
-	 6yScQGLiDyWi1neLWNmF69EjhiA4bvBeztz0+VHVJLDYz2afjiG3OWgfCrD720kO2Z/Wu
-	 QhJebDovgNzz3DFPaqrax0gAThOebWEcB7Y4LJY4oSZjkuLOCwQSN6TAaQC/ku4OYHPyo
-	 Nld311ztOZRcXicNrcw3+1JHNtg6PcjyygTXhAF5hJ60cuMlrcbCCEgSz458VvwZ6owd1
-	 /xM5Mu0u5CfXyXozOYlK7/OuOjCkLVNZ9YIuecAubpRThO+BU88abxeYCmUFMxVMjDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029402;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
+	b=VuzVTCncMHHX5WXW5q1FZSx4pBeou+Spzur/lj83FygkefzXs5Yp1bzQxApSsz0f8v5p
+	 xX4pR03GBFyaGGLmDIQmHoDoHsfyLv69lIGxGzjrk+JjRHcbdRl91vnzop+/NfaRggkaL
+	 ouflqTcQq75NvTFMh95GtRGONJZkggsU+yG4fH2Nq4nTsC3eXyTYaY4SL+dh3SbZ79uVC
+	 R63Ykz0xSEmRjjEnEtTnqS+t0+Pz9xe8K/elxfTW1al3+OdBtjLQnuI0iKrodu5Qzh+eu
+	 m5ZdmwkG06jjm7o1U5B4vLbE2cjtmwafUjtwLlbf0mX+mdiXEH33tacW9tbbYuWh8vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kt/IYaSa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VqPPb8/+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07777606A31A;
-	Fri, 11 Dec 2026 22:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F811606A329;
+	Fri, 11 Dec 2026 22:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kt/IYaSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62C731F01563;
-	Fri, 11 Dec 2026 22:49:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqPPb8/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7A41F01568;
+	Fri, 11 Dec 2026 22:49:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029381;
-	bh=/2xy0AEwvWoOxA5aoACu8WHm2IoU5VIjjpuTcZCSbKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kt/IYaSaSFv4C/p7RnEsAfEKPRqsWxt4KCuDkgrQg3N+SDP9ONqq9nTAEZJfzcnpZ
-	 2UllXFsnZtpnMRKksd8cZH5gLaY8EoLoCOAk3X2w9iXNiWPTV2nB7gmw6y4WwrftyL
-	 5goj4fWKxzBjZWCVTXQDWKBFjBrj2crUPCbWp8rYn5btJSxjtJi898ZRixEv5wibfP
-	 bbp/AEBSrP9A4llKxOFsG+lyRps/Imvnpy4Deyyu7WHeIn9Ws0c+PL1q3E/et6KRk/
-	 HX0XBojLzaasX4IloV0cd49xFwn1dLbhCOPdW4zT9AY6idkRKm4eMTiWz5FwIRGiVp
-	 W/n9uSDqdsC8w==
-Message-ID: <sashiko-outbox-264699@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] arm64: dts: hisilicon: hi3798cv200: Add watchdog
- node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Yang" <mmyangfl@gmail.com>, linux-watchdog@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211223853.1543818-4-mmyangfl@gmail.com>
-References: <20261211223853.1543818-1-mmyangfl@gmail.com>
- <20261211223853.1543818-4-mmyangfl@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797029402;
+	bh=7/1+NJIjXdDs8LTdzc4F70z4SS+unZPRjAIS9DwBfWo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VqPPb8/+GJhvloQxwsY/UDV4JSZFrb37uO6KM+PH/hcHmHtvW+cBnFCU4k3Zar1Qx
+	 kDd8rwFZ51IRO7mp/bTnkMlSA7EiVcyiNnMNKaPP1HVCh3APGu9EmWlknQg6YD3m/f
+	 yYC2fnEC+9QpOkQxbLS6KBIKsxww6h3w/fQviK4SdZjQskjc8sceMitbJeJeO7w/3N
+	 hRtdMAGrM4G70J2b+w7fYEDXwXXFrTQp/gmxpV2KEnr+SaKAIKXW6a52lEK48Z95e1
+	 ZehJF3GM2IlVo95JJZMw1I8onvD+SHYUMk4jgsN7fRh3HNKCani97YEILibuwV3yZD
+	 dJ2iqSGDb+Mog==
+Date: Fri, 11 Dec 2026 22:49:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
+ CPER section
+Message-ID: <20261211224948.46986fab@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +80,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 22:49:40 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: hi3798cv200 watchdog0 uses ungated HISTB_OSC_CLK
-  without reset
-- [Low] arm64: dts: hi3798cv200: watchdog0 disabled with no board
-  dependencies
---
+On Thu, 03 Dec 2026 13:40:16 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-commit 94d8d9b3d3396efd3e600a9cff5c64b2e813bbe7
-Author: David Yang <mmyangfl@gmail.com>
+> ghes_do_proc() initializes the FRU ID and text only once before walking
+> all sections in an error status block. A section without FRU validation
+> bits therefore inherits metadata from an earlier section and reports the
+> wrong FRU through the non-standard event tracepoint.
 
-arm64: dts: hisilicon: hi3798cv200: Add watchdog node
+Not ideal but anything using the tracepoint 'should' be checking the
+validation bits.
 
-This commit adds the watchdog0 node to hi3798cv200.dtsi for the HiSilicon
-STB watchdog driver.
+None the less, nice to cleanup.  However, there are neater ways to do it.
 
-> diff --git a/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi b/arch/arm64/=
-boot/dts/hisilicon/hi3798cv200.dtsi
-> index e5010c9d4c392..c0fd60665b8e1 100644
-> --- a/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi
-> +++ b/arch/arm64/boot/dts/hisilicon/hi3798cv200.dtsi
-> @@ -254,6 +254,14 @@ range: gpio-range {
->  			};
->  		};
-> =20
-> +		watchdog0: watchdog@8a2c000 {
-> +			compatible =3D "hisilicon,hi3798cv200-wdt";
-> +			reg =3D <0x8a2c000 0x1000>;
-> +			interrupts =3D <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
-> +			clocks =3D <&crg HISTB_OSC_CLK>;
 
-[Severity: Medium]
-Does WDG0 on Hi3798CV200 have a CRG clock gate or soft reset that should
-be wired here instead of HISTB_OSC_CLK?
+> 
+> Reset both values at the start of every section before applying the
+> validation bits from the current section.
+> 
+> Fixes: 297b64c74385 ("ras: acpi / apei: generate trace event for unrecognized CPER section")
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> ---
+>  drivers/acpi/apei/ghes.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index 94f539f5d676..84a8b7ee911f 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
+>  	apei_estatus_for_each_section(estatus, gdata) {
+>  		sec_type = (guid_t *)gdata->section_type;
+>  		sec_sev = ghes_severity(gdata->error_severity);
+> +		fru_id = &guid_null;
+> +		fru_text = "";
+Move the declarations in here so the scoping is obvious.
 
-HISTB_OSC_CLK in drivers/clk/hisilicon/crg-hi3798cv200.c is an always-on
-24 MHz fixed-rate clock with no gate bit, so clk_enable() in
-histb_wdt_start() and histb_wdt_restart() is a no-op and no reset is
-deasserted.
+Ah. I see sashiko got this one.  Anyhow, seconded!
 
-On the sibling hix5hd2 SoC, which shares the same 0xf8a2c000 base, GIC
-SPI 29, and CRG register layout for other peripherals, WDG0 has a gate
-and soft reset at CRG offset 0x178:
 
-drivers/clk/hisilicon/clk-hix5hd2.c:hix5hd2_gate_clks[] {
-...
-	/* wdg0 */
-	{ HIX5HD2_WDG0_CLK, "clk_wdg0", "24m",
-		CLK_SET_RATE_PARENT, 0x178, 0, 0, },
-	{ HIX5HD2_WDG0_RST, "rst_wdg0", "clk_wdg0",
-		CLK_SET_RATE_PARENT, 0x178, 4, CLK_GATE_SET_TO_DISABLE, },
-...
-}
+> +
+>  		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
+>  			fru_id = (guid_t *)gdata->fru_id;
+>  
+> 
 
-If Hi3798CV200 retains a CRG gate or reset for WDG0 and firmware leaves it
-gated or in reset, MMIO writes in histb_wdt_arm() will fail or fault.
-If the TRM confirms a gate or reset, it should be exposed in
-crg-hi3798cv200.c and wired up here and in histb_wdt.c.
-
-> +			status =3D "disabled";
-
-[Severity: Low]
-Should status =3D "disabled" be omitted on watchdog0?
-
-All of its resources (MMIO region, GIC SPI 29, and internal CRG clock) are
-self-contained within the SoC with no board-level dependencies, and
-hi3798cv200-poplar.dts (the only in-tree board DTS including this file)
-does not enable &watchdog0, so the driver will never probe.
-
-Other HiSilicon SoC DTSIs such as hi3660.dtsi leave on-chip watchdog nodes
-enabled by default, and histb_wdt_probe() does not arm the watchdog at
-probe time.  If per-board opt-in is intentional, &watchdog0 should be
-enabled in hi3798cv200-poplar.dts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211223853.1543=
-818-1-mmyangfl@gmail.com?part=3D3
