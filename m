@@ -1,81 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007449;
-	b=y/VhnfN3rFtpaIeZYhna54nHLAYV9vxYSTcm4aGzIE4hr/uK1KLTWhDfj3g9rFEzfyi4
-	 fJ9JPyRLAzzrepkfeFLTg9xJQvpqD0r2YVeerabiATD/JAfYdRK7gwX9nM8ddK+SoB1PT
-	 5IRHSkHaRX77YGnIkge52tZT5pzk0pS+duRSER1lpuBYht4N2cC72BmV2N94z7EHsaMyr
-	 OIHcRnRSdbVvTdnTRPHMAun66KmUIUoxhGjoLZXNJupV6XAHCqXVT/xEUciaGpmQWvi5e
-	 08JQ1L3qSDqCd/QZzY6+nueNO/WFnIi4IrSvVlGTwIf5YGo7v8gGMuJUKPxPQIpFBQA==
+	t=1797007691;
+	b=CXdMTYXnNgicz0mrhSPaoJ66lduVkGoT1UJ9VwVKHavspCZmwCrHqKQ2SdBbpQ1msu68
+	 Z+N7OVOCXfxHRoKdfvhbtnWK7rfvf/887TvcaLaETIrldk+fc1+xjr+qz9leQiqb5zd/I
+	 1+7BzEXIugexVsIBk0zx5siPaXhVeNakbEgNJ/iarrWixkqQL8APshc1A3VoUWMmRRrLu
+	 /xSRVgu1IGw2e5zAIiPurlkudoxnTD/ZvUEM+HgHK+VYi9XzdE+TYpfQWh3TBROZ3OwQ5
+	 jk7D/2OAh7L2m/LM8a0ZmHIVeVf/10RqBr8f6j8WPjWd8wh4Pa82J/G/2tI8KZe7qRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007449;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
-	b=WrYtMqv7URGlSy/2xlSdjq5x7FTExly0oKfSXpWKvmKejTQ4S1ZVrtZ/21R+mVSdg2RQ
-	 Kga8NK5D+p+k1J5AsHdQ9LocZYlg8RxX+hctXh+CK3Nffk+UWSsA+XucRHxXYtKMQvcJd
-	 ijToZ10Ea9ASddp0LrnCLenanW7VBnhrOW5RTQJ6C6IxxbOtN6eBdkywyVkl3Dl/mhFNx
-	 ZEmuuELcA59o8EvQYUkhpveSC4dXFhq5Z3vqD9XPGsBD1CjxuT2AMom51Awe3QRvrKsNZ
-	 oc/G4e4OD4CRVbG/FWlCzc4L1khrAGr/TRF5S//YUaKyj/x+p6qNa9zesr7QDuwPI/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1VUVquxbG+R1FpNXZz27elYTLDobWMOFBHAiMB13w9c=;
+	b=4p2KXKI2DJyxT8O4lp6PR93ir2TJWayEr1zx/4mfnVgitka6JAo6gOq20hk4zGTq2LWl
+	 50H73sEB6Rk+3iB4z0MFHyN1czQYLZQV9460gBs7WmPQazUghBBR7tIh36RlzL7Ulr1X3
+	 iB+5cYlUdc0dhtIXmjgq1BxOkLqkUO0c6G+DR+co0uXU6M1lkA2MorJsZ5SLKJqPc/Xmf
+	 uFPUnxGA4onteKAkSZbfKNxFSNAaSrOkjWXJBvl4v0Whkpb2WL3DhT9yfQ3nhHrk0aSOQ
+	 UVmoTKwGXud50IKGkzWr4RaTzwdtxTIismcenVUfeU3aJqx9IW1U+q0kUVbX9Nyt2Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgI48qtV;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105E9606A31A;
-	Fri, 11 Dec 2026 16:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD21606A329
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD21606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBRoiVDe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgI48qtV
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so1200928a12.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:48:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797007448; x=1828543448;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=J8oM8jKKNqDcAmr24CBwyD6MXz3+C6vV3zs6cPU7N6Y=;
-  b=SBRoiVDei1qmYlFbKHWfr7SOsgQCwm0p0m9QbFRpyV5GMpzSLroWwkRj
-   IVWTBoa/VqTbxwt8pmicWnd5ETAdZjzz+EOl1GzOi9U975zY0gjVYWD4g
-   QnQKDu6b+SAWF0l+ppy+yx29hvFsCgIdStUpUDXgKkAfojLuBXlAtjoK9
-   KsybWNp3fT1y+fT/ERC+XbdJcqnH2howm14hvWV+dyiVd0D7Zeew3Wxah
-   +ygnzroqPCnnEgjq87/BG9j3RZkLvepT+Q8721piNrDV3gwyiQAsZfQ2r
-   bx+zfn/+vlmr9Qlu9yA48c7iEw9dt7AuNQ9ccSnRM6S37Gjc8wpEWciY1
-   w==;
-X-CSE-ConnectionGUID: WnPaqsyYRhWN8jMdnE21vw==
-X-CSE-MsgGUID: mljQakTuSUGhjCzFgM6mcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6037107"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6037107"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:44:00 -0800
-X-CSE-ConnectionGUID: MIubiBW6QzaTyT0YaKzlKg==
-X-CSE-MsgGUID: NkfHDOZeRimOA5/MsMyECQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="17552078"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:43:57 -0800
-Date: Fri, 11 Dec 2026 18:43:53 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <axwoSf5fnPYJHDlm@ashevche-desk.local>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+        d=gmail.com; s=20260707; t=1797007689; x=1797612489; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1VUVquxbG+R1FpNXZz27elYTLDobWMOFBHAiMB13w9c=;
+        b=LgI48qtVZ7J5iNYJW1RtyAmI+PYMFxt6APF9/gKPw25SICbHEILYjhqlgBzzRL61DN
+         mQXJzVdHi2Eyygw7RinbWM+iNPZbl/dGikba/6CxMhcx5KUUYf3jPx8OcqeJr3BfZzY6
+         qn6pbJkbL4A3PRjFGzJmNH0ag6s2ARRm+HzXYUQYzaBhGRn0hZS7FXSeOl+MJBnOV6sa
+         D2cIp23mrNVO1SIgtvX/2s0SnqauiX6GzW0qyN3R8PWmLPtOMjGJJAP1wDYGQXQrYLF3
+         M6yEvR+Y42za0nuPy86AphD1Zif7vKglvxh4XgBXEFSfeoi/f854Rbq993UHP6WdwZKY
+         PBJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007689; x=1797612489;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1VUVquxbG+R1FpNXZz27elYTLDobWMOFBHAiMB13w9c=;
+        b=x8Gc5aI8T+yDngXR4zchwQ50/9BIxUfj+FXDy59HpkXizQ9X92w3HVmYhdVX3ndrpp
+         2W5opNhlRo//cpFSuBrY2VsSyS4TQBm0t2ny8116nH2PDd5x6xHnOxx+GxPgngXMOeVz
+         CSX50g6c0PAF3dPbvaHmuLDVS1qEOJV3g5wrrJR9PkxUQimIRdND5o+LjwMnxiG0mSXQ
+         5aCBY6d28P6fzjs+mRK7Uk3aDd+zUqEH5tGskP1fdkwbf9Y6LeIN7lqWXTInOIzdQ15L
+         MblAYfSscIQ9sXjvGr+x8TGyShc8D64tti7iltX0/cVbUApDK+rZ82kxSgGLWqA78c5q
+         Hq5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFe8JYfTuANOQVFhx+C/6PcyqbWnAEGIjFOSPjYpPW4iFr1iIh3ukZcaXTGUN3NkSxIVL3RWSdDo5f0@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw796tvR1YjdcuaU4ezjLVdyl5IVbTNNXGmOVsN/Ib/6P/y4fN
+	HEpWQzYjLqdRowzoN/BwLVBOA9xbCQvGQOsR4Utg91U4os+bBQ8Pj6Xg
+X-Gm-Gg: AZFdTZdewiq2atHsPzAsLwgqcwaKGcpviG+DPphkbfuzlSb9ir3HJ0ypE3lXYXt00hS
+	E6tWk1PJcGh7HSEB19CddIIsq/eFz9ZvAzyuU4/5ntXHfbUc9cFMFxxGf46KEl1vGpbMYDU+C09
+	NnaL1yWGZvPXr0k07l2BdUemkej5g4H3ZDkik4h3N/K6csEOkMxRXyYeRcoxLZRBYj7P6bD0FMX
+	uj2CmN6q299z8yJhPwEBVab3ubN2iBtSFHpuVx1cvhysM3QUhhNzN6x5L4yENmVYCJ9Aq70L8Nv
+	bopGCFhuZA1waqQyxFgn4Z4ZEtH6id18deSNRMsuLvba6/FUbNmdvTplhaHCh93EsrF/42d0RYv
+	neTdmsTI1SxwcuWkNHE2dpTba0zh0mmmfogxVDBa37yYxr1zT82VbRLMcRSVgA8SFUwpEKTcczy
+	eNn3P0MUipr/DxfGfKVoImU4TOv/C4QBCotg/Y5cFr7rr9n3O89pB+JUzcrt/5e2LzwIdX49v2T
+	rGknhJr3WxhIbDcbN/69MIUknoa3dF1lr/xeY7/A7IDlH4lMXGzlsRbXumtsBzhiVc1d+nBAYHh
+	bvPWjuctAAVYrR2vMv+onffHL+a1iP9jLDro2zyPdjk=
+X-Received: by 2002:a05:6402:a50e:b0:6bd:2ed4:d0e6 with SMTP id 4fb4d7f45d1cf-6c16e5d91d9mr1362731a12.39.1797007689166;
+        Fri, 11 Dec 2026 08:48:09 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15deb5568sm864335a12.1.2026.12.11.08.48.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:48:08 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Subject: [PATCH v4 0/7] arm64: dts: qcom: sm7125-samsung: enable
+ remoteprocs
+Date: Fri, 11 Dec 2026 18:47:57 +0200
+Message-Id: <20261211-sm7125-samsung-remoteprocs-v4-0-6373edc3cf60@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,135 +92,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33N0QrCIBTG8VcJrzM8uql11XtEF+bOlpFz6BpF7
+ N1zi2B0savDB4ff/00SRoeJHDZvEnFwyYU2j2K7IfZq2gapq/ImnHEJnJU0eQU8H+PTo21oRB9
+ 67GKwiYJhai9tyVAWJANdxNo9Z/x0/u70uNzQ9pM4fVxd6kN8zfUBpr9fSK6FBqBAmdAay0ILt
+ NWx8cbddzZ4MoUGvqTUKsUzhShVlixozf4psaCArVKCMgpCchRS1bURS2ocxw8qAM5IbAEAAA=
+ =
+X-Change-ID: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Stephen Boyd <swboyd@chromium.org>, 
+ Nikita Travkin <nikita@trvn.ru>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ stable@vger.kernel.org, Erikas Bitovtas <erikas99876@gmail.com>, 
+ linux-remoteproc@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Vitalii Skorkin <nikroks@mainlining.org>
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
+List firmware files needed for ADSP, CDSP, MPSS, IPA firmwares, as
+well as reserved memory in the common tree, and enable remoteprocs and
+Venus video decoder in Samsung Galaxy A52 and A72.
 
-...
+This version is bigger than the previous ones. Since I have to edit base
+SC7180 files anyway, I took the liberty of including the other changes
+mentioned in the previous versions - adding CDSP remoteproc and marking
+ADSP as non-secure.
 
-> +config ACD10
-> +	tristate "Aosong ACD10 CO2 gas sensor"
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+---
+Changes in v4:
+- Updated original author's email in the Author field (sashiko)
+- Moved the CDSP node to be sorted by address name (Konrad, sashiko)
+- Moved the definition of the CDSP memory node to device-specific trees,
+  no more re-definition with /delete-node/ (Konrad, sashiko)
+- Added a "Fixes:" trailer and CC'd stable (sashiko)
+- Included "contains:" clause under sm6350-cdsp-pas power domains device
+  tree binding as well (sashiko)
+- 
+- Link to v3: https://patch.msgid.link/20261210-sm7125-samsung-remoteprocs-v3-0-1362e367ffa3@gmail.com
 
-Make this text to be the same with top comment in the driver and MODULE_DESCRIPTION().
+Changes in v3:
+- Rebased against next-20261208.
+- Moved IPA properties to the base SC7180 dtsi and deleted reserved
+  memory region where applicable. (Konrad)
+- Marked SC7180 ADSP as non-secure so it can be used by userspace
+  applications like hexagonrpcd.
+- Added SC7180 CDSP remoteproc support, as well as respective protection
+  domain.
+- Added protection domain mapper support for SM7125.
+- Enabled CDSP remoteproc for SM7125 Samsung devices.
+- Link to v2: https://patch.msgid.link/20261207-sm7125-samsung-remoteprocs-v2-1-ee67548c1880@gmail.com
 
-> +	depends on SERIAL_DEV_BUS
-> +	help
-> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> +	  sensor driver.
-> +
-> +	  To compile this ACD10 driver as a loadable kernel module,
-> +	  choose M here: the module will be called acd10
+Changes in v2:
+- Mentioned enabling Venus in the commit message (sashiko)
+- Added "qcom,gsi-loader" to IPA node (sashiko)
+- Converted the vendor name in firmware paths to lowercase
+- Link to v1: https://patch.msgid.link/20261206-sm7125-samsung-remoteprocs-v1-1-0388e5483ecd@gmail.com
 
-...
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: cros-qcom-dts-watchers@chromium.org
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Stephen Boyd <swboyd@chromium.org>
+To: Nikita Travkin <nikita@trvn.ru>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-remoteproc@vger.kernel.org
 
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
+---
+Erikas Bitovtas (3):
+      arm64: dts: qcom: sc7180: set GSI loader explicitly
+      dt-bindings: remoteproc: document SC7180 CDSP PAS
+      arm64: dts: qcom: sm7125-samsung: enable remoteprocs
 
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
+Vitalii Skorkin (4):
+      arm64: dts: qcom: sc7180: Mark ADSP as non-secure
+      soc: qcom: pd-mapper: Add CDSP domain to SC7180
+      soc: qcom: pd-mapper: Add SM7125 support
+      arm64: dts: qcom: sc7180: Add CDSP remoteproc
 
-> +#include <linux/iio/types.h>
+ .../bindings/remoteproc/qcom,sm6350-pas.yaml       | 24 ++++--
+ arch/arm64/boot/dts/qcom/sc7180-acer-aspire1.dts   |  4 +
+ arch/arm64/boot/dts/qcom/sc7180-ecs-liva-qc710.dts |  4 +
+ arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi       |  4 +
+ arch/arm64/boot/dts/qcom/sc7180.dtsi               | 97 ++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   | 28 +++++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   | 28 +++++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi |  8 ++
+ drivers/soc/qcom/qcom_pd_mapper.c                  |  2 +
+ 9 files changed, 190 insertions(+), 9 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261205-sm7125-samsung-remoteprocs-1a0796c50e64
 
-No need, iio.h guarantees that.
-
-
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/serdev.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-
-...
-
-> +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-> +{
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	int ret;
-> +
-> +	guard(mutex)(&drv_state->lock);
-> +
-> +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
-> +	if (ret)
-> +		return ret;
-
-> +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-> +	drv_state->inst_num[10] = '\0';
-> +
-> +	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
-
-As Jonathan already pointed out, use %.10s.
-
-> +	return 0;
-> +}
-
-...
-
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *drv_state = iio_priv(indio_dev);
-
-You may make this shorter by calling it simply acd10.
-
-> +	size_t consume = len;
-
-Don't assign variables here that may be altered later on.
-
-> +	int i = 0;
-
-Why signed? Also it can be gotten rid of.
-
-> +	while (drv_state->rx_expected_len && consume > 0 &&
-> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
-> +		drv_state->buf[drv_state->buf_idx++] = data[i++];
-> +		consume -= 1;
-> +		drv_state->rx_expected_len -= 1;
-> +	}
-
-	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-	for (unsigned int i = 0; i < consume; i++)
-		acd10->buf[acd10->buf_idx++] = data[i];
-
-	acd10->rx_expected_len -= consume;
-
-> +	if (drv_state->rx_expected_len == 0) {
-> +		drv_state->buf_idx = 0;
-> +		complete(&drv_state->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-...
-
-> +	init_completion(&drv_state->buf_ready);
-
-+ blank line.
-
-> +	ret = devm_mutex_init(dev, &drv_state->lock);
-> +	if (ret)
-> +		return ret;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+--  
+Erikas Bitovtas <erikas99876@gmail.com>
 
