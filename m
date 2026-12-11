@@ -1,121 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003288;
-	b=ckrDCNuzoHih4rIqZ1Coz6gml1ov6l80SRVwTvh5aBGSsafN4bFKQ49nL43rF2NNgsUk
-	 WVc93yZ13uFIGvIw1L2FIbQlz22HC8foH2DdR6s4EaddCEyQCYkB9N9RU3MR0ELdLhsV5
-	 YTEfwKUKtCGMQ/piJ9MAvgmygPF9SmRd3W+EEOzcvHh+pl0RvxTMpeQW0WWuIRgXB3nWP
-	 QXrivjrfTiEYHwtX9eU+rZRYlce/UORnRZuZnaNKmmZvHvvl2oG7uB/sEU78X8q+NId7M
-	 G/uqdmGU2eOD2CYE0DBAm35ICgqJdRreKpBmIUBax4ixavNRlYP6DEgtOGRTPiXutDQ==
+	t=1797003328;
+	b=n7bsR+gD/6la0PmB9Lvfb3qgAtQ6LFpg3gm1EAsCTrz1ldFpfXIPTf3invs7eaNDIF6a
+	 pwa1SsvJzNg9PKhnRZti3zl3FNmBMyqz4Pk9dxazXY+Wzd7XOZO0R+90TWCDmp1oRj+EL
+	 naITBTCt0BFay9sTC9LqWGlAVdRzp+QIWl2n0pfTn4knye0IJyZPveXtxzMC5rCdT9Ok+
+	 0ZeAG1tcRN1RoqKxFzYsxxn2a4xCwjUPz//sWUSh/nhqV/dxkuP1/T2d3EM9Rq6X5sGcK
+	 3TMvdxmsvxhLfVJS0ZGbdyGxXog+PwNIqJJL6TX5V+4FOH1jvqxQtZOi9VNJBddHwZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003288;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=p2NSKQliXQdsGvlnP7cn01Ym7VkN8dIs9cRR09i82dA=;
-	b=DRIxsQmWyfp2m0VhpIUsF7EyV0E20awEuR/3SqSQmOfZR2wDymYTgYLgdOXZTKnuFlL3
-	 iFrblvnxc+gWk5XGyTiLw8HrGGwiRyRggRjDck/NbOH/EybG9JhsOgoK71KQuQOyHq/IB
-	 DU8qDay4W/cVSLdc3CdusN4bMoKWmUcNZvRZrptjI9OhVK6VpEzsmGyKMWIEAzyaVGz+W
-	 TfgWY3l++WgO1KUcZBu9cLyc8qpB+1CVHNYZQ7nFYwUabAZ/3f2O/gJqf6o98bPelNn5I
-	 hmeBnLopDEPangJshSGUiPS0FA8TTz2odEb/9Vrb6QXj3uqE0HQbirlXmIHdHl7PXEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003328;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=a0fOnN7xHFfrbDwvlrrBVYeh6Fi2gjrg1ZpcDJN8Wjs=;
+	b=4yBICt+MBQuzfVEbfdRWEyf18k0MixNrHdl6Rk0Y9DFeglHUewdLgQ3mEs5EpNya438j
+	 m3ShHO1MvpbbW/bfBSegfOpp+lLV3OzMfknwD5xfy5I1IkybL7mLrW1mQGsofehwam1DT
+	 98GOSoXnt69G/LJcJcsQXrvt05WEcR+uFhZk05RrnaQLxptfNP1WzIN8XnIpkzm+jfHQx
+	 NmpCYmPsnxL6aw340eFUkQCaEaVY+UPXJJkMvtT4zfqzLXTOppCBNPHpMltX0jDUs4ax1
+	 BzA1EBx0QRuq3N+7taA+kIKde3PbLd9fmjLQK/RmO6DW6SXmZYbnWaYicdEuAIK2OFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VPIusHvK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RTLwoi6e;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="luDHri/4";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED582606A31D
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED582606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AA5606A325;
+	Fri, 11 Dec 2026 15:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AA5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VPIusHvK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RTLwoi6e
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEwHbK1724455
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:34:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=p2NSKQliXQd
-	sGvlnP7cn01Ym7VkN8dIs9cRR09i82dA=; b=VPIusHvKKf4unbyzoMs6DjBK5vS
-	7wbzK4PnBtktM/Z1QOPWgLYf5KTlsQetI5XEXS+Zc42dILMtMKCNJ70TJPRvRQ5Q
-	FgO7IwRpxcI5gR47Sc1drTUbt6YQ3MMArMKRfmXinVjmmkWXf8GO+FsNmWvOASmu
-	Dsp+ONp1VArWPJ77w6tikbZtLX8LsbW8nQPrdAp4moTh+eMKjWC8s421jSOnRbjn
-	2QB2ql1wEjrIEynnyZb5IlzondjD5LX/gOrnP4nmHGKp/RAFh10Yr1SlSSiU2Sl/
-	MNhpJVlUjGW7FU011X4LhS4c45QoQnr0fnYp7m/VY83k47LOPTRqqBS2SGg==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bpb0v5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:34:46 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd0cf3b1c70so899006a12.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:34:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797003286; x=1797608086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p2NSKQliXQdsGvlnP7cn01Ym7VkN8dIs9cRR09i82dA=;
-        b=RTLwoi6eSJFXXh5hLB+spHN6rEvrWKQdKvKO6JSyFo2OxbqjhMh/5UZP4TqNW1rFlU
-         rLJ5YC1ah6JHBKV/KFdP3aQoy3Z8+50giGOZIALQCXugMkHtyrv5dYqOtD5UK2fAQVZb
-         EmgnKrr5JHeCfSjPRFUJyn9mCaYeXihaUDLe1//M3FKy3DIePoEIGhBIqS8lG4CqCq5I
-         0rkyOpRdsiIWs5pFDhTY2KcoSHUfbb+Xs8TMGR7JgxzA0LRGV0rohERe8tnzHET7z+pV
-         Utcpn5oeUgNRLjyS0Vr8vN9h3RRawZI8D87gSmrCZeNQ605yNgn0vKifjCUs5Xyb7gt5
-         H2cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003286; x=1797608086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p2NSKQliXQdsGvlnP7cn01Ym7VkN8dIs9cRR09i82dA=;
-        b=SJvrvKDegkaHzt9XDfgtQTB0R2tJ7bjYG7682k/Bh7wXn76cdGsedJ3bLa/e4EQFr7
-         dBUwuFrpKDqw+blrfR+9aE5Py+7rQ9LQXuhMrPV6Z+Rwqzni6GMNJJJsM0TI2pfGrA+6
-         yGJKpjGGC5C3eRYAh0qZzba4lSSz8N74fN7d5Y4knMZJK/nHaz/iI+b2LtczxJJmJD31
-         KLZ6RCoSbcg2ipFoxKiaCW+u4HQCg+EFqNIsQjujJR6lx7LDadScRiDIqBnesguD9uey
-         9p4PHJwXdzVipyICgyCv5bc5pi6hclqfjnH0AqDlQ3rXbfRwoHPXl74mCSxa1Ao+TID/
-         2jrg==
-X-Forwarded-Encrypted: i=1; AL+hErFx/7SMrSPdiO6dyPx/dNe2ZQxeqy2GQRTQHSMcgTCkdME4iiV5Q6Z5m9nE7Gb5in5mCygK8P9our27@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aMkaTUbw6HbLklipD0SiNuz5q4obsK48jJdJcYhg+ay9mIPFp
-	yw4lYjK8mrhgIreGuU4Ar0CMa0YspUh4GXkuZTZp9f5AquJlxsrYriWtAJ2OzN776OEseqQlWmg
-	1ovpeiPsIZdz98nRSLO6nD9p2hOrJXmu/7i8DOESpSKnTpq9CxFAdfBIsyjC4IyBi
-X-Gm-Gg: AZFdTZcWMLK82uCgEJf8HMW+bTrvFFQEPDDZLHcJ98mh/jDdTqRM/qyP+DbNZETYKAd
-	9sbKSuE+IZTPGEA5sSuB/tTJ4cZUwvXZlruxFdsLBf/LSadEzzAHgCQqmX1+xgRozp8ubnkEIY5
-	Iew2VheJLdbFEoAQbt3m68cH71gPgvZbuqOtFAVIpmJECt+MuL2+GunwOolNQgdE8ZPisxI5G1G
-	agnJ5EUxfZ2U7DBYEVbWwRMPdQY8EK732ST7zAfq7CnWoyrgussMs66uZzKl9K2WlaTLmnVfuGx
-	mh+01QWmBf4aAUKE7uZzVCcaBuP/D6X776XxYEa2VWdpylgOz3fbhRPyE13aGjjDvIPxFq6GVOX
-	YYHotuvhQwfw2H6LmnrTlZW3oBfQFf4x4vG7pkofk0dxDrZ8rUy6BHsM41FvPQayOF6RpKCvTy3
-	JS/pSlvaEDfk2tu0XKfTF+C9Gk/Q+10lwHs8BqFaYZ5kGwZzXb2I3eZ+k=
-X-Received: by 2002:a05:6a20:c915:b0:3eb:4f29:e4b0 with SMTP id adf61e73a8af0-41f33cbb2f7mr3389840637.62.1797003285652;
-        Fri, 11 Dec 2026 07:34:45 -0800 (PST)
-X-Received: by 2002:a05:6a20:c915:b0:3eb:4f29:e4b0 with SMTP id adf61e73a8af0-41f33cbb2f7mr3389817637.62.1797003285208;
-        Fri, 11 Dec 2026 07:34:45 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c72fe9sm1804975a12.13.2026.12.11.07.34.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:34:44 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] pinctrl: qcom: Add Seca TLMM support
-Date: Fri, 11 Dec 2026 21:04:39 +0530
-Message-ID: <20261211153439.1306248-1-yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1795517583.git.yadu.mg@oss.qualcomm.com>
-References: <cover.1795517583.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=luDHri/4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9EB1B4E41970;
+	Fri, 11 Dec 2026 15:35:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6D1DB60223;
+	Fri, 11 Dec 2026 15:35:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6883111ED0B7D;
+	Fri, 11 Dec 2026 16:35:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797003320; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=a0fOnN7xHFfrbDwvlrrBVYeh6Fi2gjrg1ZpcDJN8Wjs=;
+	b=luDHri/4drYpEcd1No7GrVm/rQC6+jgdxWwq5ONwc32lnJsaK4oFvtuvnM7NRK+CPk4NXo
+	VnDfA33YF4HZb+WWivaf0Tcct4/TSZTS73MF2zOe1pFJxufURQ5VqLx9xqqQseXPsoQoDS
+	0pV97ne+LHC6DjdOGIUIVi2ysiDxpDwDw6v7iGLnKaJEgoU3tmo+aKdQcAWkQoVTl360gO
+	fNACfuIx+rfFLu5/T3cwbn6sWuwbhYwT6+TJxAygHcjq+6Gb205MCN81W3Ww3jDOjrGPWG
+	98m0IspxgLpeHZG/e+XxMjPITPZtitCM6HxgSLCmUZEF6OGevuJa0GYEi6MRww==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: andrew@lunn.ch,
+	sebastian.hesselbarth@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org
+Cc: conor+dt@kernel.org,
+	lee@kernel.org,
+	simon.guinot@sequanux.org,
+	pavel@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: [PATCH] ARM: dts: kirkwood: fix netxbig regulators bus and net5big LEDs
+Date: Fri, 11 Dec 2026 16:34:49 +0100
+Message-ID: <20261211153450.2260429-1-gregory.clement@bootlin.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -126,34 +77,314 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX9Cjn5mZApsFb
- D9KjGx0XxkIFzwHsc0ugdMyQBjrwpqb24LJ+BlRi9KYf7k3LrM69EKkkCf2pQUIXptyugrEvieC
- P/RKNgoo6w2jXzSS/RNEssgTvq6urJk=
-X-Proofpoint-GUID: a__vXcZke5VozZ9qTjilgFdeXDwOxV2S
-X-Proofpoint-ORIG-GUID: a__vXcZke5VozZ9qTjilgFdeXDwOxV2S
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1c1816 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=yc9kpVLTWR7VttKJJ4EA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX5g12mcf+bXiD
- KShvcHpD40SDhauri6HQbrc26yeDEvaKXeP3m4rouX2YfeSkT/O0vHElULm9ukeJL1EhOcmNfSC
- to6YRiuHuOSuY+N06YFWcc1ZDgw5uzpUbWLCgIz0V69sj4DIVA4dYRGwbp4JM+q3SDRCT/wrZOE
- hHSWHyGVBVRbxhUumi8xd07Thyy/6yBISykVNrsiXIpC07zjK3yRzf/uuo0HBJFrlJ5G+8tuuGu
- /efDUct/hFHwybU0XTBHZ09hJMDwkgIY63aciIDw1xqqRMwiMT0BO9P5CexxdrpbVR1MKpHlBV4
- EvWsn6f/j21IURs25JhWm79drmK77Si7T6jkzy9rHlTJS3r9udn/Yz1sl0bIS9PjYQ4Vl+Cr55Z
- f9wgberNvZnAHRdYV1GB2oohnKM5OZ7uhpSppe6fwyYzim1Hoxo4IRoipA0s2HkcLEQkXfwrV6g
- bG84REdmNqHfGPXD6gQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110061
+X-Last-TLS-Session-Version: TLSv1.3
 
-Superseded by v2, which has been applied:
-https://lore.kernel.org/r/cover.1796221003.git.yadu.mg@oss.qualcomm.com
+The regulators node was not a valid simple-bus: it had #size-cells = 0,
+no ranges and a name not matching the bus pattern, and net5big put the
+G762 clock and a second LED container inside it. The extra SATA LEDs
+were then never part of the lacie,netxbig-leds device.
 
-Yadu
+Turn regulators into a valid simple-bus, move the clocks to the root and
+merge the net5big extra LEDs into the netxbig LEDs node. This fixes the
+dtbs_check warnings on all netxbig boards and makes the 5Big SATA LEDs
+usable.
+
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+ .../arm/boot/dts/marvell/kirkwood-nas2big.dts |  46 +++----
+ .../arm/boot/dts/marvell/kirkwood-net2big.dts |   4 +-
+ .../arm/boot/dts/marvell/kirkwood-net5big.dts | 127 +++++++++---------
+ .../boot/dts/marvell/kirkwood-netxbig.dtsi    |  10 +-
+ 4 files changed, 95 insertions(+), 92 deletions(-)
+
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
+index 0b0a15093146..c610da1c668c 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
+@@ -49,30 +49,28 @@ fan {
+ 		alarm-gpios = <&gpio0 25 GPIO_ACTIVE_LOW>;
+ 	};
+ 
+-	regulators: regulators {
+-		status = "okay";
+-		compatible = "simple-bus";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		pinctrl-names = "default";
+-
+-		regulator@2 {
+-			compatible = "regulator-fixed";
+-			reg = <2>;
+-			regulator-name = "hdd1power";
+-			regulator-min-microvolt = <5000000>;
+-			regulator-max-microvolt = <5000000>;
+-			enable-active-high;
+-			regulator-always-on;
+-			regulator-boot-on;
+-			gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+-		};
+-		clocks {
+-			g762_clk: g762-oscillator {
+-				compatible = "fixed-clock";
+-				#clock-cells = <0>;
+-				clock-frequency = <32768>;
+-			};
++};
++
++&regulators {
++	regulator@2 {
++		compatible = "regulator-fixed";
++		reg = <2 0>;
++		regulator-name = "hdd1power";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		enable-active-high;
++		regulator-always-on;
++		regulator-boot-on;
++		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
++	};
++};
++
++&{/} {
++	clocks {
++		g762_clk: g762-oscillator {
++			compatible = "fixed-clock";
++			#clock-cells = <0>;
++			clock-frequency = <32768>;
+ 		};
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
+index d5f6bb50ba11..dc9ddafa3712 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
+@@ -35,7 +35,7 @@ fan {
+ &regulators {
+ 	regulator@2 {
+ 		compatible = "regulator-fixed";
+-		reg = <2>;
++		reg = <2 0>;
+ 		regulator-name = "hdd1power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -44,7 +44,9 @@ regulator@2 {
+ 		regulator-boot-on;
+ 		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+ 	};
++};
+ 
++&{/} {
+ 	clocks {
+ 		g762_clk: g762-oscillator {
+ 			compatible = "fixed-clock";
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
+index 49deeb40f4e2..f809eb93ec6f 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
+@@ -31,7 +31,7 @@ memory {
+ &regulators {
+ 	regulator@2 {
+ 		compatible = "regulator-fixed";
+-		reg = <2>;
++		reg = <2 0>;
+ 		regulator-name = "hdd1power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -43,7 +43,7 @@ regulator@2 {
+ 
+ 	regulator@3 {
+ 		compatible = "regulator-fixed";
+-		reg = <3>;
++		reg = <3 0>;
+ 		regulator-name = "hdd2power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -55,7 +55,7 @@ regulator@3 {
+ 
+ 	regulator@4 {
+ 		compatible = "regulator-fixed";
+-		reg = <4>;
++		reg = <4 0>;
+ 		regulator-name = "hdd3power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -67,7 +67,7 @@ regulator@4 {
+ 
+ 	regulator@5 {
+ 		compatible = "regulator-fixed";
+-		reg = <5>;
++		reg = <5 0>;
+ 		regulator-name = "hdd4power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -77,6 +77,9 @@ regulator@5 {
+ 		gpio = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
++};
++
++&{/} {
+ 	clocks {
+ 		g762_clk: g762-oscillator {
+ 			compatible = "fixed-clock";
+@@ -84,65 +87,65 @@ g762_clk: g762-oscillator {
+ 			clock-frequency = <32768>;
+ 		};
+ 	};
++};
+ 
+-	leds {
+-		led-0 {
+-			label = "netxbig:blue:sata2";
+-			mode-addr = <5>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-1 {
+-			label = "netxbig:red:sata2";
+-			mode-addr = <5>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-2 {
+-			label = "netxbig:blue:sata3";
+-			mode-addr = <6>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-3 {
+-			label = "netxbig:red:sata3";
+-			mode-addr = <6>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-4 {
+-			label = "netxbig:blue:sata4";
+-			mode-addr = <7>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-5 {
+-			label = "netxbig:red:sata4";
+-			mode-addr = <7>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
++&netxbig_leds {
++	led-6 {
++		label = "netxbig:blue:sata2";
++		mode-addr = <5>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-7 {
++		label = "netxbig:red:sata2";
++		mode-addr = <5>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-8 {
++		label = "netxbig:blue:sata3";
++		mode-addr = <6>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-9 {
++		label = "netxbig:red:sata3";
++		mode-addr = <6>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-10 {
++		label = "netxbig:blue:sata4";
++		mode-addr = <7>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-11 {
++		label = "netxbig:red:sata4";
++		mode-addr = <7>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
+ 	};
+ };
+ 
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
+index 23e8e8b4597d..addbdc2c0d87 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
++++ b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
+@@ -83,16 +83,16 @@ gpio-poweroff {
+ 		gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	regulators: regulators {
++	regulators: regulators-bus {
+ 		status = "okay";
+ 		compatible = "simple-bus";
+ 		#address-cells = <1>;
+-		#size-cells = <0>;
+-		pinctrl-names = "default";
++		#size-cells = <1>;
++		ranges;
+ 
+ 		regulator@1 {
+ 			compatible = "regulator-fixed";
+-			reg = <1>;
++			reg = <1 0>;
+ 			regulator-name = "hdd0power";
+ 			regulator-min-microvolt = <5000000>;
+ 			regulator-max-microvolt = <5000000>;
+@@ -115,7 +115,7 @@ &gpio1 13 GPIO_ACTIVE_HIGH
+ 		enable-gpio = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	leds {
++	netxbig_leds: leds {
+ 		compatible = "lacie,netxbig-leds";
+ 
+ 		gpio-ext = <&netxbig_gpio_ext>;
+-- 
+2.53.0
+
