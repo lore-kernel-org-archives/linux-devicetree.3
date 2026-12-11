@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017955;
-	b=rZ3Z90+9UHWF26+AesYcLBGfob9YlikbWjKTtKm+tBR3wW62qmvO73fEG9hX/0M2t1Ep
-	 Me8BGhcirLJaWTXVsVPR3KPh2sY2jui63IxmNy4PU9JbCxidGuo2gpC//b0HDaptovH9+
-	 KqKFow/xwm+zOrccshNRrcRmO5TSeLDgAG91lxf6Rb9GOI/AP4eUs7V2voFuCVeZDtRY6
-	 zSwY6W1/YD5UyIPzp35SKO5PjjksHcEEWa2p0dN5/mzTbBzs8iOM2uWXZ43Y3Pp+u9erp
-	 9gBK9ogrMG3C8q8TQ4fNq7oyRj7O6roLJI8ZI9zCGYgHzGFeTtCu0z9x21PHngMK7sA==
+	t=1797018571;
+	b=G6hqFULlrY4vck1seiz9yfdJMyOGlL7z9gwU36t7vxUNuPFA7LImyuZ753XrTTeu060N
+	 lRX2FXivNOtXZTW+2HLYE4riSZhdRB4jj3zBP3Vq2PO5RMMTasmDgDTl+gKyYPOYiVZxx
+	 oDdn+sqkacoCUn2Ueu7F/BkBNY3v5ZqZhpBbHsRuhMScRZHFgHW7WfRdFPgNoL7JxbkCs
+	 iH6qEmoFr5jt7f+gI981ELfa5o89jMHJJFfEMMR97F/JAHf+4BJYMEc2hLxTm/SQKP7wB
+	 Llv11GNRued986hirZ/Up7dJZb3/15ViNsKxu5fDTmbimEPH81UlowxhqF/OZPYOogw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017955;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ls4tK/dl5GyTP9I2+w4JsII7S7Z30/yKeG+jvLhVhfM=;
-	b=y87BjBKvmaorJSrnSu1LaX5z2aZ2nIJoCmEuOljZWGrh4u3lqyMegXFaVlp45N52eZXP
-	 8SexS55wD3szMyAhri4yF/AcRWx14CHitMMbWT0e5GNLMVBrX4oEO++tuttaTfBOv8luG
-	 3o8Tk0GbSn0eTBDKckKUCjgLOe9BVsZgc16XcyFYTFtt3pND5ksC/mx2yDQKEZPJmKYr7
-	 cN84pfPlDD4GhThjXaZvlA8q/oEUttKFBH593rsOrQDe9JwrdAPkLZ3DT8LEDclfplT1K
-	 +u6QZYYAkV+qI9At+Anaf8FH0cqW/G5RHINHJN3oifCRq5eBRpcokr5a52oowQUcoFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018571;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=c+1MEfEwws+jMmKvkG2iIHWzTApxZf7y8LJ6hOMeAFg=;
+	b=wE0/dXn9b5NOUZe+gL4IC07Dmvv+FRfTDkUKJeBESglTnN9h0FU0s2jJmFumPLEWFruv
+	 Zncu4A7rAvm9qUCcu/IV91gk1dX4pfQe8TPqxaV1CImQaeGDLAMI+RoqkLCNmLUZ8aynR
+	 I3EykZ+GthEQvEUL+fCM6R4B8WpPQrBUOcEFo4+h6QdSME0DuEJdxq3hjo2YTkNHg3x5F
+	 vEJTHbhikD7MJ7SG1zB6dUKrMBCU/VZrLPUsc9OlMvCI2+vq0CtGpxYcOydEH/qwWshr1
+	 MG9Vw64ur8nCfdP1SD3mHGONwdw05XAVoUegd6WrMyp+as8lw6jI7nl+7jfrEXXj4/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL2mUam9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gMFIxmal;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C026D606A334
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7839606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL2mUam9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68FD81F01565;
-	Fri, 11 Dec 2026 19:39:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017955;
-	bh=ls4tK/dl5GyTP9I2+w4JsII7S7Z30/yKeG+jvLhVhfM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bL2mUam9uMA3SpB+hjl9QvR2fgyvdouhQvPJg2hLeJJbIAu73pqH7BqASr/ktm80i
-	 UIS9dtejNmUR6fe/E7Wu8yIty0XIcXnmCLPzJHFiZyO3CqUFq1SvNCCaPD7kvfO7D+
-	 EvrwNhqwRTxwqG0orQQb1e8IzRci3oV18qJU4azp4+JjJOGnrx+ZCN5sMKSrlsi7ZI
-	 Ng3+hmDzbTIjruNHpFkm4xjzOeeegXxvNfs62ADWSuEThqBUb6U1ypbAQLt7gew/a2
-	 EYrTvtNirDD6DyxN0y1i0UgQ29kIAhIKEuIA55fxML2HOt84XPUzPD7xqWLqKVXzG9
-	 A8joFFGqgiBbw==
-Message-ID: <sashiko-outbox-264442@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 6/8] net: ethernet: qualcomm: ppe: Add
- IPQ5332 scheduler resource configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Til Kaiser" <mail@tk154.de>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210193823.1419650-7-mail@tk154.de>
-References: <20261210193823.1419650-1-mail@tk154.de>
- <20261210193823.1419650-7-mail@tk154.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gMFIxmal
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id c3xExYO1dVK9Uc6cOxWeaj; Fri, 11 Dec 2026 19:49:24 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id c6cNx9nV4DPUgc6cOxj3dA; Fri, 11 Dec 2026 19:49:24 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1c53c4
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=RyFJnjLf1hvmk1Kyv3gA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=c+1MEfEwws+jMmKvkG2iIHWzTApxZf7y8LJ6hOMeAFg=; b=gMFIxmalN45B
+	t8VWeMyM44P/eFmA6DuIbxneuDCiRYt+vmOVviIOh4/wkE4hbmzfREI/x51LSzIYe13cYDJlM+x4D
+	4L2M+kBYl2hrezy1ykW/8EoW/J6htLh9RoKnRgisK844968Iw5dgnzAAvj/fNJ9zPt3bFEMl07wAA
+	J1rZsJtWb6tVExMDBTORJ1PYF/QJLBc5l21N9FTCB/6i2o2wKrRqO5Tehr2CWr35rLV/xzB29KF5o
+	hYDqFY3mSqnO+cv359/ypz01oVtTBUXLg8lNmf94un/mbjIGV6gam7By5LDCx0w2SAx3x7I07cklf
+	pnVAVWXCIR+qqflXTs9Krw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42570)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xc6cN-00000004Gj4-1ulx;
+	Sat, 12 Dec 2026 01:19:23 +0530
+Message-ID: <54b3b939-22e0-4a8c-ad0f-bac78a837878@roeck-us.net>
+Date: Fri, 11 Dec 2026 11:49:21 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,68 +75,257 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:39:15 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] watchdog: gpio: Support enable GPIOs
+To: sashiko-reviews@lists.linux.dev, Anatoliy Oleinikov <admin@wizle.tech>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261211-gpio-wdt-enable-gpios-v2-0-1062e1611115@wizle.tech>
+ <20261211-gpio-wdt-enable-gpios-v2-2-1062e1611115@wizle.tech>
+ <sashiko-outbox-264157@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-264157@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xc6cN-00000004Gj4-1ulx
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42570
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDlz8j0B37yURmJXG6LlvklOBKD31sw2AzHsaPZTv5LhkT2CVsBIDlfNHCiwx3lTrpzyg2xr33cMDvh68HanIUolJhIMcnhg8lUMxiLiwFaMRK6OXe0z
+ NDb9qI85K7wwFv/rOKH2Ht4dfVPWz2x9yNoH9x5BMZ7jbzWVcMhN48KHYX9pLN7J55ZJjm1EXPofFoQMZoMJ95RCayHcEkdwRokM6wgXLwao/YOVuFVKoqf8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: qualcomm: ppe: duplicate scheduler resource table for
-  IPQ5332
---
+Hi,
 
-commit 9e1c0416ee75e4ff20e3cf112f3e9ba0741848a1
-Author: Til Kaiser <mail@tk154.de>
+On 12/11/26 09:41, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] watchdog: gpio: gpio_wdt_ping() re-arms enable-gpios and races
+>    on reboot stop
+> - [Medium] watchdog: gpio: gpio_wdt_set_enable() ignores GPIO errors and
+>    caches state
 
-net: ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource configuration
+I am not much concerned about this one (almost all callers of
+gpiod_set_value_cansleep() ignore the return value), but the other problems
+look real to me. Please either fix or explain why the problems don't apply.
 
-This commit adds a per-port scheduler resource table for IPQ5332 and wires
-it into the PPE type dispatch in ppe_port_resource_get().
+Thanks,
+Guenter
 
-> diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c b/drivers/net=
-/ethernet/qualcomm/ppe/ppe_config.c
-> index 4bc6eab376fd4..4fe129e51a473 100644
-> --- a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-> +++ b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-> @@ -1231,6 +1231,53 @@ static const struct ppe_port_schedule_resource ipq=
-5424_ppe_scheduler_res[] =3D {
->  	},
->  };
-> =20
-> +static const struct ppe_port_schedule_resource ipq5332_ppe_scheduler_res=
-[] =3D {
-> +	{	.ucastq_start	=3D 0,
-> +		.ucastq_end	=3D 63,
-> +		.mcastq_start	=3D 256,
-> +		.mcastq_end	=3D 271,
 
-[ ... ]
+> - [Medium] watchdog: gpio: gpio_wdt_probe() disarms adopted watchdog via
+>    GPIOD_OUT_LOW
+> - [Medium] watchdog: gpio: gpio_wdt_probe() arms enable-gpios before
+>    deferred registration
+> --
+> 
+> commit 37d35084f6da675a20b8a7fc58838b12ba6dfbdf
+> Author: Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> watchdog: gpio: Support enable GPIOs
+> 
+> This patch adds optional enable-gpios support to the GPIO watchdog driver,
+> asserting the enable lines on the first ping and deasserting them when
+> disabling the watchdog or when registration fails.
+> 
+>> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
+>> index 4f4f9e9a70312..cde4c3b754ad7 100644
+>> --- a/drivers/watchdog/gpio_wdt.c
+>> +++ b/drivers/watchdog/gpio_wdt.c
+> 
+> [ ... ]
+> 
+>> @@ -37,8 +39,20 @@ struct gpio_wdt_priv {
+>>   	struct watchdog_device	wdd;
+>>   };
+>>   
+>> +static void gpio_wdt_set_enable(struct gpio_wdt_priv *priv, bool enable)
+>> +{
+>> +	if (!priv->enable || priv->enabled == enable)
+>> +		return;
+>> +
+>> +	for (unsigned int i = 0; i < priv->enable->ndescs; i++)
+>> +		gpiod_set_value_cansleep(priv->enable->desc[i], enable);
+>> +	priv->enabled = enable;
+>> +}
+> 
+> [Severity: Medium]
+> Can gpiod_set_value_cansleep() fail here and leave priv->enabled out of sync
+> with the hardware?
+> 
+> Sleeping GPIO controllers such as I2C or SPI expanders can return a negative
+> error from gpiod_set_value_cansleep().  If asserting an enable GPIO fails on
+> the first ping, caching priv->enabled = true skips future retries and leaves
+> the watchdog permanently disarmed.
+> 
+> If deasserting fails during gpio_wdt_disable(), returning 0 from
+> gpio_wdt_stop() also prevents watchdog_stop() from restoring WDOG_HW_RUNNING
+> and keeping a still-armed watchdog fed.
+> 
+>>   static void gpio_wdt_disable(struct gpio_wdt_priv *priv)
+>>   {
+>> +	gpio_wdt_set_enable(priv, false);
+>> +
+>>   	/* Eternal ping */
+>>   	gpiod_set_value_cansleep(priv->gpiod, 1);
+>>   
+>> @@ -64,6 +78,10 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
+>>   		gpiod_set_value_cansleep(priv->gpiod, 0);
+>>   		break;
+>>   	}
+>> +
+>> +	/* Enable the watchdog only once it is fed */
+>> +	gpio_wdt_set_enable(priv, true);
+>> +
+>>   	return 0;
+>>   }
+> 
+> [Severity: High]
+> Can gpio_wdt_ping() re-arm enable-gpios after watchdog_reboot_notifier()
+> stops the watchdog?
+> 
+> watchdog_reboot_notifier() calls wdd->ops->stop() directly without holding
+> wd_data->lock, clearing WDOG_HW_RUNNING, or cancelling wd_data->timer.
+> When !priv->always_running, gpio_wdt_disable() deasserts enable-gpios,
+> clears priv->enabled, and switches a toggle priv->gpiod to input.
+> 
+> Because wd_data->timer keeps firing during device_shutdown() or halt,
+> watchdog_ping_work() can still call gpio_wdt_ping().  In HW_ALGO_TOGGLE
+> mode, gpiod_set_value_cansleep(priv->gpiod, ...) fails with -EPERM on the
+> input pin (ignored), and gpio_wdt_set_enable(priv, true) unconditionally
+> re-asserts enable-gpios, risking an unexpected reset during shutdown.
+> 
+> There is also a data race on priv->enabled and priv->enable->desc[] because
+> watchdog_reboot_notifier() does not hold wd_data->lock while gpio_wdt_start()
+> sets WDOG_HW_RUNNING before gpio_wdt_ping() asserts enable-gpios:
+> 
+> CPU0                              CPU1
+> gpio_wdt_start()
+>    set_bit(WDOG_HW_RUNNING, ...)
+>    gpio_wdt_ping()
+>      gpio_wdt_set_enable(..., true)
+>        gpiod_set_value_cansleep()
+>                                    watchdog_reboot_notifier()
+>                                      gpio_wdt_stop()
+>                                        gpio_wdt_disable()
+>                                          gpio_wdt_set_enable(..., false)
+>                                            priv->enabled == false  <-- skips
+>        priv->enabled = true  <-- stays armed across reboot
+> 
+> Without a driver-internal lock around enable state and a flag preventing
+> re-enable after stop, reboot can leave the watchdog armed or multiple
+> enable GPIOs in split states.
+> 
+> [ ... ]
+> 
+>> @@ -157,6 +175,11 @@ static int gpio_wdt_probe(struct platform_device *pdev)
+>>   	if (IS_ERR(priv->gpiod))
+>>   		return PTR_ERR(priv->gpiod);
+>>   
+>> +	priv->enable = devm_gpiod_get_array_optional(dev, "enable", GPIOD_OUT_LOW);
+>> +	if (IS_ERR(priv->enable))
+>> +		return dev_err_probe(dev, PTR_ERR(priv->enable),
+>> +				     "failed to get enable-gpios\n");
+> 
+> [Severity: Medium]
+> Does requesting enable-gpios with GPIOD_OUT_LOW disarm an already-running
+> bootloader watchdog in adopt mode?
+> 
+> When adopt is true, gpio_wdt_adopt() sets WDOG_HW_RUNNING without pinging
+> or asserting enable-gpios, relying on the watchdog core to ping later.  If
+> handle_boot_enabled is false, watchdog_cdev_register() never starts
+> wd_data->timer, so enable-gpios stay deasserted permanently and boot-failure
+> recovery is lost.
+> 
+> Even with handle_boot_enabled enabled, __watchdog_ping() defers the first
+> ping by min_hw_heartbeat_ms, leaving an adopted watchdog disarmed for that
+> window (or permanently if open_timeout expires first).  A later probe error
+> or -EPROBE_DEFER on reset-from-wdt also leaves the bootloader watchdog
+> disarmed.
+> 
+> [ ... ]
+> 
+>> @@ -210,7 +233,11 @@ static int gpio_wdt_probe(struct platform_device *pdev)
+>>   		gpio_wdt_start(&priv->wdd);
+>>   	}
+>>   
+>> -	return devm_watchdog_register_device(dev, &priv->wdd);
+>> +	ret = devm_watchdog_register_device(dev, &priv->wdd);
+>> +	if (ret)
+>> +		gpio_wdt_set_enable(priv, false);
+>> +
+>> +	return ret;
+>>   }
+> 
+> [Severity: Medium]
+> Can this leave enable-gpios asserted without a ping worker when
+> CONFIG_GPIO_WATCHDOG_ARCH_INITCALL is enabled?
+> 
+> With CONFIG_GPIO_WATCHDOG_ARCH_INITCALL=y, gpio_wdt_probe() runs at
+> arch_initcall before watchdog_init() at subsys_initcall_sync.  Here
+> gpio_wdt_start() asserts enable-gpios before devm_watchdog_register_device(),
+> which only queues wdd for deferred registration and returns 0.
+> 
+> If initcalls before subsys_initcall_sync exceed hw_margin_ms, the board can
+> reset before pings begin.  If watchdog_deferred_registration() later fails,
+> its error is discarded, so the rollback here never runs and enable-gpios
+> remains asserted with nothing feeding the watchdog.
+> 
 
-> @@ -1481,6 +1528,10 @@ int ppe_port_resource_get(struct ppe_device *ppe_d=
-ev, int port,
->  		scheduler_res =3D ipq5424_ppe_scheduler_res;
->  		scheduler_res_len =3D ARRAY_SIZE(ipq5424_ppe_scheduler_res);
->  		break;
-> +	case IPQ5332_PPE:
-> +		scheduler_res =3D ipq5332_ppe_scheduler_res;
-> +		scheduler_res_len =3D ARRAY_SIZE(ipq5332_ppe_scheduler_res);
-> +		break;
->  	default:
->  		dev_err(ppe_dev->dev, "Invalid PPE type %d\n", ppe_dev->type);
->  		return -EINVAL;
-
-[Severity: Low]
-Does ipq5332_ppe_scheduler_res[] need to be a separate table?  Its port
-0..2 entries match ipq9574_ppe_scheduler_res[] and
-ipq5424_ppe_scheduler_res[] in every field, and the trailing reserved pool
-at index 3 is identical to the last entry in both existing tables.
-
-The only SoC-specific difference in ppe_port_resource_get() is the index
-of the reserved pool, which always equals ppe_dev->num_ports (as
-ppe_config_scheduler() already relies on for ppe_port_sch_config[]).
-
-Separating the reserved pool from a single shared per-port table and
-returning it when port =3D=3D ppe_dev->num_ports would avoid duplicating
-these tables and drop the per-SoC switch dispatch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210193823.1419=
-650-1-mail@tk154.de?part=3D6
