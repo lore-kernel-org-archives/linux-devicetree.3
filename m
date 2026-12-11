@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969352;
-	b=EbvdhLC9fkbEHG1MLoZgLPI/yM1tVbQdgeHDc4S8VEOMVRreVPZhwvG7ML1cDZTQUkve
-	 topcppEqxed0W6hIZb0deLTJkRWwv3g3z3PYp1z1FJoADgTuXfkLtka/m4o1CK77bXbxc
-	 yB69B+foaF7r4NJpBW9cepKIFqz1RL9VprGzQxABDFkokvvjQ5l9WwTCpwLRxm2llNGYB
-	 euL5rEuwkyzCvtv1AASN7iiBck9NlkB3mq+zQys5kVaZqyq5WBQrRA0ywa33m4bCUJLGs
-	 dpg77ASEifmU60gfR5DxvX+1k1u9Mu443EzCEosAWnGmg2kEzi7Dn9tKy6HOBez7iUg==
+	t=1796969379;
+	b=Y72A+QuWv94FrF7w/DgGaBIzaqHQGODDR5yitEJ0W7PfDSGe6dJS6l6NcKCOZLCQB39l
+	 yHUuNkI3MjXStpYjIOaBQpwz5TLmoR++Da656NYc2/eivtM9aovnDBflHGATFkbDIs5hl
+	 jUP4R1YfFeiAEZqtQlFbmCLM/jFPCe6xkkUok39ScT0fehwwP8L2gqskEJoQBXWlEravC
+	 jBvRgBdNLVzIh0vm7lwOlR0//aLFEyEQyDnT0Yg7wMR8VAuLAcRBvfVChw9+aMmPxDdyr
+	 oTvWT29ToS6qApmRVS4AS9axJoNfmN8YBI879cZ8vXH8O6L1dUB3CrzpCBZ/anin0wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969352;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=;
-	b=UtGi1X+bA/61TY7nL6LZZXalMh2mmZzr9FqXJ+dcOqUtlUctW4UTuj4FGw1pFn905scy
-	 5HjHd5W4FoscrMlkzuWaiAM0iCkwCUkhEY0FDwU27ONMYoBskN/YT6R5JQ0vETbMzc5/N
-	 exsCQnh564YReJQAPscnivnI3H53ngy0Pr3JwcMTFR7y4TbD4gdKzErW0f175EZEE2+XR
-	 zHHoRLJulAaEhmkjuZJQRlebOLO+/xx9tGCX+VHGuPwe3nSkWfvGVRJZKiA+FNVnQIffW
-	 6Ym+oxp4Uox5Q1zE+/jMkb/YJPBtrHWhV6Lu7KcRcjFJ32ZKGc6ENkBHdXOBA7Pso3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969379;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=EMhdiNXrNlIvuD3PfKZoCyK6+Zw6SVwLO+8sf14lJ68=;
+	b=bYpPeLwpGvAhCHHYoSCkj1+LY7mhzRD8Gzm5ly2Gmw/yWDkvxNcwmQSLQck93r1/AI+0
+	 OLVBpj2zy45ZUeddWobQWWFRO4z04zcNgCwDR6GSOkqE3UwhhjlKa2ApZKROAZtwmXuzT
+	 B9NCgiKu/IeCxxTAM1bTx5J5d2dgsSJQPAKSp7Q56nXkVgVbkiw8afYmK6YG8saKpF02j
+	 zqw/CEX8gWTH7jJbJSGfE+yHbop6Bi+ml9zxATZMnGbOEiG1h7dBzwTTTXcfF3kph+wgl
+	 qXZjBcyHvrrAEAJF/5MfD1YxUr8l0CQxK6eU9suBO4gAiWfNCbLv/CA8WjMRdrCZX9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=VQbphmT0;
+	arc=none smtp.remote-ip=67.231.148.174
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4909606A31A;
-	Fri, 11 Dec 2026 06:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4909606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B89606A31A;
+	Fri, 11 Dec 2026 06:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B89606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=FXy0eHXm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=aR9lg0zdlytMNRoqR1jae+vu0Ubzy5fEq8GcUfOtD20=; b=FXy0eHXmudZg4LsFqYM7YUatc/
-	XHioCjzbaWf2N9MO+VApOvxPpAUuYwFtb/7uxrEMJhVM2uyl+W/750gR9DdaccvZJY6Py1BnXJsyC
-	78yBSFnJV0ry+aXEOyeLLZI0bwHi9WjEfyBpcBF6VqUygpPVIdnV2Mrgr+aVNxiaNGC986Iv7tigi
-	AnBEU5HResMEoT1g5iJJz3lj2sBr229KoiG5ukZcAWtbKq/JBuhYa23sbxbk9pc1aOA/8KTIBrSFP
-	eOlXcnfrDOmkBtsQFKBCuxH0WP5qrp7yAOuMCBRTVjwGDkbRQR+exyMNpaI6Lk+8OR1tqbjZMSXkN
-	ryFxa/LQ==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:38256 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xbtob-00000002eih-2Z03;
-	Fri, 11 Dec 2026 07:09:09 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	Teresa Remmet <t.remmet@phytec.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH v3] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-Date: Fri, 11 Dec 2026 07:08:57 +0100
-Message-Id: <20261211060857.3998466-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=VQbphmT0
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4v8Zp1814903;
+	Thu, 10 Dec 2026 22:09:31 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=E
+	MhdiNXrNlIvuD3PfKZoCyK6+Zw6SVwLO+8sf14lJ68=; b=VQbphmT0tzrF6oLQj
+	8WUbE1hlgDBB8tIZa5w+UoiMYzrXlkSamfEumOPjoymykgBwPhCmTlUOVb+Cz60f
+	ZfO2nyz2Mh962KdU+ohP6UjsBBNgMcG0mzALO6jLYnwFScU682ICWbsNoF73+t4C
+	3Ak4ilvINzaJsaG3aRkTrPvYgr41VTpxU98wwxggs4EeyPhgRwQ1HEj34pCe3qSN
+	O357y2pUxATWa3Fok1TivHY3YjjSaMSrXPro174N/em9D5qWVulmkthgGZRgqZTE
+	hplhSH7YZi1oZLm4eiRXvlznnWt60+K5dm2Pgyh2SQFDxBN2spsYC1V/nfElvcaB
+	uJwew==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jfrujnsgu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 22:09:30 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Thu, 10 Dec 2026 22:09:30 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Thu, 10 Dec 2026 22:09:30 -0800
+Received: from sjc4ccscust-vm06.sclab.marvell.com (unknown [10.110.24.76])
+	by maili.marvell.com (Postfix) with ESMTP id 0759A3F7091;
+	Thu, 10 Dec 2026 22:09:30 -0800 (PST)
+From: Shailesh Rokade <srokade@marvell.com>
+To: <linux-pci@vger.kernel.org>
+CC: <dingwei@marvell.com>, <salee@marvell.com>, <srokade@marvell.com>,
+        "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,
+        Lorenzo Pieralisi
+	<lpieralisi@kernel.org>,
+        =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=
+	<kwilczynski@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        "Rob
+ Herring" <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>
+Subject: [PATCH 1/6] dt-bindings: PCI: marvell,armada8k-pcie: Add marvell,system-controller
+Date: Fri, 11 Dec 2026 06:09:18 +0000
+Message-ID: <20261211060925.1324058-2-srokade@marvell.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261211060925.1324058-1-srokade@marvell.com>
+References: <20261211060925.1324058-1-srokade@marvell.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,69 +95,54 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfXzhI9Xzq/NnOT
+ Lnp3DGK0RAH6CquYK8N+kkrZqLonVdXULNcebvll3Uw0fkpOvwejXldpmFvcMIfyWo567k6o+vy
+ c4r/8EibBSPSTNknxBAvq+UCnf83eWih/IfffzR+VFRMzXvIBplYMT3jNkD4sld8DTt/PmjCj7x
+ pejZIKNQU0CDSCJOz3u+vwHnBhPU49Y0SEw5qCmEL6TSgsRAsQhh05UXUEzO8+Z8xI+eFuIlI1X
+ kzw06Pf7uYk64PTMZgjEZY57T2x+gVcusmnoGYHoMy4UJ0HihecI9NH0sqzGMBZCZeBro0Ytv7k
+ Pykj8l2Faj/jVGiEhMLUil/6C40VJ8mV542cn6MGUe4qVnY46zBJCEhewWVJlzNT5wZIO2IRgYL
+ 4UbNyw//X8keRl77XMK9WL0ihTAKHRZh+CPsOa7jmcIwyBLsu27uX2e6ydwgpe6SJLHHw5EdDsY
+ 4ziLzmhuj6QjuvUxhMg==
+X-Proofpoint-ORIG-GUID: PAGwsPqoSa_eujAtEL8HkJ6hfDDOoqwQ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNCBTYWx0ZWRfX0ITHhdtq2Q83
+ rjC4tGoyV7dM1/fAXwHXqTjhp1zPfYME/LOEOCKKBoTgdOBZxretLXVQikJYypKUlRBu/Idww5K
+ dQZ3U9XOhoVNVRKZJqHZ8mhjYzNfM8k=
+X-Authority-Analysis: v=2.4 cv=Y+RtIReN c=1 sm=1 tr=0 ts=6b1b939a cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=EAYMVhzMl8SCOHhVQcBL:22 a=M5GUcnROAAAA:8 a=nCGG1HoudC_hL8ZTEhgA:9
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-GUID: PAGwsPqoSa_eujAtEL8HkJ6hfDDOoqwQ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
 
-Without cap-power-off-card, brcmfmac keeps the WLAN card powered during
-suspend and requests MMC_PM_KEEP_POWER. usdhc1 does not advertise it, so
-mmc_sdio_suspend() warns and the card stops responding (-110).
+Document the optional "marvell,system-controller" phandle. The
+pcie-armada8k driver uses it to reset the PCIe MAC through the system
+controller's soft reset register.
 
-Add keep-power-in-suspend to usdhc1. As the card stays powered, also keep
-NVCC_SD1, the I/O supply of the usdhc1 pins and WL_REG_ON, on at 3.3 V in
-suspend.
-
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
+Signed-off-by: Shailesh Rokade <srokade@marvell.com>
 ---
-Changes in v3:
-- Set the NVCC_SD1 suspend voltage to 3.3 V, so that LDO1_STBY_VOLT is
-  programmed and does not depend on the PMIC OTP default (Sashiko review)
-- Link to v2: https://lore.kernel.org/all/20261208123514.1960035-1-andrej.picej@norik.com/
+ .../devicetree/bindings/pci/marvell,armada8k-pcie.yaml       | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Changes in v2:
-- Also keep NVCC_SD1 (reg_nvcc_sd1) on in suspend, it supplies the usdhc1
-  pins and WL_REG_ON of the powered card (Sashiko review)
-- Link to v1: https://lore.kernel.org/all/20261203130049.2041041-1-andrej.picej@norik.com/
----
-
- .../boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts   | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-index 6043e7d16306..efbe7a309616 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
-@@ -218,6 +218,15 @@ &pcie_phy {
- 	status = "okay";
- };
+diff --git a/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml b/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
+index f3ba9230ce2a..e76e6854101f 100644
+--- a/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
++++ b/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
+@@ -66,6 +66,11 @@ properties:
+     maxItems: 1
+     deprecated: true
  
-+&reg_nvcc_sd1 {
-+	regulator-state-mem {
-+		/delete-property/ regulator-off-in-suspend;
-+		regulator-on-in-suspend;
-+		regulator-suspend-max-microvolt = <3300000>;
-+		regulator-suspend-min-microvolt = <3300000>;
-+	};
-+};
++  marvell,system-controller:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the system controller node, used to reset the PCIe MAC.
 +
- /* RTC */
- &rv3028 {
- 	interrupt-parent = <&gpio1>;
-@@ -304,6 +313,7 @@ &usdhc1 {
- 	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
- 	assigned-clock-rates = <200000000>;
- 	bus-width = <4>;
-+	keep-power-in-suspend;
- 	mmc-pwrseq = <&usdhc1_pwrseq>;
- 	non-removable;
- 	no-1-8-v;
+ required:
+   - interrupt-map
+   - clocks
 -- 
-2.34.1
+2.25.1
 
