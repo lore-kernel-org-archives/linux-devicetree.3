@@ -1,124 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962359;
-	b=MHXppS4CmppQ/YGuEEpn696sPH7Xg5K6zmTTc0zaHlIi7yJnZ7F1/kyt7YuEHlHAv3UL
-	 5ruexPZLtM3a5dvIvHRGxmkeNiVDy9hkX49INXL+vsWQkIakob0+gVpOcd3I4HbI58JVK
-	 7l86BLtEDva2C2QtfPZlZCzRx7qQ/m3BquHQhADL2ggRKsQ7AqJl51n+2oLNgyoO+sgi6
-	 BSEeYhSLnj2YBceIsXtYN9ZbCCnj8zcmN0lcQ/mc1z756uyLpuHZ5RgwopHhrpi+eUu9l
-	 kcSVyWfoarkMxQNslHdz+blhfrrHB7+wykn271+3tTz9ClwVRviVoDIjDUfoNRWklVw==
+	t=1796962362;
+	b=Mshzkn0NcftAnB4/Cm7cKCFP/7ptfq2rlGRisFyz4RRlpb/Wfz9/ewwiAqAeZYgy/9GF
+	 /YXujrLDFyxa7bkQqPxxUaLim5Cm8zUKL+gqWsewNkbKka3Iu16Esbyc5a1x6NHa4pNIA
+	 Dqn+0MrV33rCApp0RhcRaMk/i+FHKHwL3Q8hNWf2WQGj8WxYS6J+TEWjipaE1gjTydS7B
+	 a6DjO/B1KSwLsZP12WTWJxbJXdWpKZKm/LVknUpUOCleITRpRbFNpaJ9nbulg9rOt6OYd
+	 PKZWHci66wVUowEs7cojBHgcK1ANR/9FR0IGfBC/MZ8A7vHHTCeDh/E4pPXv9roWoBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962359;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-	b=0mcjYhX/CthKc1MSadXvdbfBcejjnh/A48rD3NuB0Z9h6oHLjvrfO9NB2DeeaSa4WMJB
-	 SfCvVZjbUS346iiKCvYGSyjGquE7SeZvGFmer4viCJpPixJkSpvi4xpT5m6V1X6mXYGrX
-	 v+LHWV+lg75jMAmC/L8RI8fDb5SktcJcJenIm5WHbj/i9Jh928p7v2u9yrLPET5Ay8HfZ
-	 9PRLKOJhULV7nBh50GwSsvdEMDdrFvBcMlfMC9yNmAiFcoZfus3Dw2tF0Jx7xeDWrk5V4
-	 LiQa+gMZvRNYqDrIjWcqiofi57XjPY8diYPYCYMJb6C4I0XgNlMR6nCLAAfIbDD/WTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962362;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MpwOjC9SSUz6ZrSgQQ5i3lvfuhIiIUK1VzUQV5iV+cc=;
+	b=nH/S7r5r8qBqsFIr8Ln8sfBGySmbW9a6b3dfHZtDHQ/X2xiA41IwYXKNDcoYs9QYUE4g
+	 bha9jNbkHpi4ifR/JiakPePkCdZVOrisZncVeXlPwYMd7FhmrnFCr9cdFcd07uXIGXN47
+	 zTcE4+C7LS/InIqRVQVdAl4d1MLnA2QiCyB6fKbpfDn2XC+PoVFrmYgcb/h4tGRo3Iveq
+	 WxpLatHrIysWJvRSEj7q6I8ek3RsjIp63J8Mzvw/h7jzbfhpKh3zqq67v9P9pqhRLbUly
+	 qfhdfq7aymSXUhekqyy9chg2u/UBzJ/8QZyx5vdzn63xlfGAY9rKxj7N5ZS/vCCM4sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="H6LH/WPU";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wm32doKw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X5lHPbR+;
+	arc=none smtp.remote-ip=95.215.58.218
+Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B22606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B22606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFBE606A335
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFBE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H6LH/WPU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Wm32doKw
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2woZO110214
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=k6VnyTbD/yi
-	L2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=; b=H6LH/WPUCi1Nn/LzanTDK7d5oB/
-	i/Xo/+V5wqRFO0MKUvW+k/WzVepxfoZbytbhC9FVOyMf04kkU6LjUI+CwQ2utUJR
-	E8/UOu7/8322av4J/H7QNRaUQ/gYG6ql0EolJYGatx6r74SS972LfhvMnKlwl/uD
-	NFEn8OGVwVvbFKHs6v33TcpVWwPXtSI17cjH0zu/SRowyMivaUB9ZI4PemMACz5l
-	x+IlUYFr8U255MIr+myoehOOeNZNrddNaNge4og2tC8OIqbaujp2NkcAyp3A15Or
-	GQvuHmmAfqOlMTEuQY6mEHORg8CrRVqFtmyP+zMCtPb3wqvg6Fsa3S0G3qg==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp8pxf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:37 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f0e191so290106c88.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:12:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796962356; x=1797567156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-        b=Wm32doKwYjaIvKA6AUpdgu6eCp8Y2M+6KXbdlpSzQFA1wO4l/8qLG6ipOAPw53fP5D
-         c9b5IkMfQ1+IlpeKfs9QyBFGhqYW4wzF6smLBBayGNVie2O6jK28SZENs38LkWLfiGpU
-         hF0Epw5EWJ3mSE+c9EeUPBSfHNL8QLRVAW18fbhn1r+GhhaZ3Cbeokd0AWArRade8qUU
-         lf1Ph39A2LltjcMfxGPHpB4N1bgC/BdkVCi9wlxcHSNggCewybqY4eAPpIqFNxNf0rcP
-         NBHQlo0u/wLTsz8BbXXsr9CSRHKRp/A9qeVOeexwp7bOgOn6eaqS1Ke1oNMF7ApZrLfv
-         u9/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796962356; x=1797567156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k6VnyTbD/yiL2DBD+kHRnuIQXNKeJxunFe6GOLec2MU=;
-        b=a6d89YdIqpK56Db5W0tPIiOTmDhzDw8ekbhBfmHiKE6tchS3EnBs19lh1kHf9znrKn
-         WAnNUDsF8+GmDWn+42Ha2xVqgTmPnw9pRTqh1wG3icDgJN1xvs6rF4mfCTaFTB+sPGQj
-         D5FsNfMO2WxcwSzTraLgs6VRmLCMMnC/DtUfx+4I91yREEwEXjQ6jvqmnB0kfhWKGU40
-         VOSEn8MQffdpW2NGjm11RQigXuT1xf2ZEEfGJhZFFcEtgtAcMQwO07p6EDmpjhW3pi/0
-         4EmV79yAKTcjYtyd65l3mqCGXoVUw6yj1+Qxwj8MtXhLt6CpFaWgwYZj8qHPeG/7f7Q8
-         R4Yw==
-X-Forwarded-Encrypted: i=1; AL+hErGMzzCEmWCK3z0nbqAJM7m44D2XcMcoi1basyR3RkiCPnGfpt6pyVWjoUdWSUrsdUWUYtHthnXuja4+@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Oy9csy+K03hp1ts/zt74L1+6OIKGRpXZ1CybJJ1vHqK94MWvd
-	g4+Nu9UiFAaoH2d23xLxdwAsxCq5CeCwxXqlyHyjUzoSsJuZQOd2tATE+z1xGqOUgS5RrkrfE07
-	DS1MNXQXninlvCmmP2/fsaP+DYn4f9ZcgnBqUSNBJgf0+sqliMHN5FbgelSWyhaR2
-X-Gm-Gg: AZFdTZegFgsrvH891/ZhWYN2gDgFKxoFwRQk+GkWC1p5dQobf6lia6qXwHZaDRCtlQI
-	YbXKJZUFRIk12RMMgs5+/Mi2SJ4NWXDdjX81xQQktyB5ELJLZXYtPtcgNQDT/cWIDpvdcN069P0
-	wt0hoNa/67Pxpp4db9dJI78eS1fkHIDiqGrOvOuaZMQS5rm37ftOqxiHSMCf1lNbpyXFlbvP8kn
-	wMWOvbZJXatU76ELx76VoRnKR8B6wsVLhOoD2xfKxDww9tw73zJ8ssZaR0NO2hUxFMMg4mPfbwT
-	NnjBuDkADabO/Th6Ps7zLdn4l0eqlCPGvjiNJEhcjCSGpbSnkdAKQMN7QaFDic31QovgTyKSOIL
-	Mjzr8LumLtdJcfDe7KS2HqBYDUODZEA1+TWJIE1O9F6TujF0JvlKYEfhb1RlQ6vsyXAYyLxruxp
-	mwfmwvTLe3Kb8FBVyf9WFE5tNmFe8jnLaa8Oqa9F85xGs=
-X-Received: by 2002:a05:7023:c9c3:10b0:156:6676:d0e2 with SMTP id a92af1059eb24-1b614dadcb4mr1275018c88.10.1796962356441;
-        Thu, 10 Dec 2026 20:12:36 -0800 (PST)
-X-Received: by 2002:a05:7023:c9c3:10b0:156:6676:d0e2 with SMTP id a92af1059eb24-1b614dadcb4mr1274995c88.10.1796962355849;
-        Thu, 10 Dec 2026 20:12:35 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c54848sm1273485c88.15.2026.12.10.20.12.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:12:35 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Jie Gan <jie.gan@oss.qualcomm.com>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v7 1/2] dt-bindings: arm: qcom,coresight-ctcu: add Nord
-Date: Fri, 11 Dec 2026 12:12:01 +0800
-Message-ID: <20261211041204.948381-2-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211041204.948381-1-shengchao.guo@oss.qualcomm.com>
-References: <20261211041204.948381-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X5lHPbR+
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PTXvNexmXR2LULLL6kn29zqAoFHmhdB3a5Hn+zHr4p4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796962359; v=1; x=1797567159;
+ b=X5lHPbR+QR3hj77SrCi3Gc6x93jyLXgRaTOeBeWh94uiIN/ptYKSftTrVJlGOtAMjUR+LfPd
+ Bg6hmtvM3NHegzgRMDlyjflZ+X8ReVq1IA91EzvZ/nOPr0Vg+FWqNGdBfJJ0Xs4rXfXjX8BTU7f
+ A5/GEWFP+qX6VK7hSPEdrENs=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c1ef477e848f9c91;
+	Fri, 11 Dec 2026 04:12:39 +0000
+X-Mizu-Trace-ID: c1ef477e848f9c91
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 04:12:31 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v3 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,60 +67,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfXzesdnk+qfA0f
- RUwLHwq7YjXqhl3PwNpUtrzRn59fICt2w/1u9xNqcEPT4T4ZyMkzn7PTs5LS/hoYS+8Pxkielv2
- 4XojNgoBAE3zQjDtB/pbDIkC6Ob8lfM=
-X-Proofpoint-GUID: LZFsC06rrLqhV9sVp7D4s5oMcw_aB5P5
-X-Proofpoint-ORIG-GUID: LZFsC06rrLqhV9sVp7D4s5oMcw_aB5P5
-X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1b7835 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=Pbp3yVwj6iIoPtAh08QA:9 a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfX+DASQl8HOHOZ
- Rvfehk8IdheEBCi/Fv96N8dw/2Ucg3K+tGM1pU4tP87Oz5Ok4pFgW+YLISmqZhdPn4a71ZessRA
- fv1KE294p7MeMwuWJbr0fFaui11caOCP2WAiTsB+ox1sttCc3rfdXSVzLhYA0fPT1pRQHxIdCNL
- yXbyLsq1X9JqkNxQkuZIzxQMTNS9RYq2u6K0cZBYTo8ZC1myf5jYtbI3W4Xgz9PJsJF2wLvCFsK
- STzuiqivTdMsWEfweOfXC9T1SiHwZo8WML+z7zY5gI93U1VJhxNAoCnZvd9Po0ZR5O1M98/tpAp
- xVRO5LW361t4JUdHiQ9DrH4Px2w0vgOomSNmsf1wcD8fUqdzoqIgdjr48nnBOS3mjf8HkbbuK4m
- bhFOY7FiM7bfY0llh8bqAln2Fd6ox/RWU+98a/dZoau9a8kvOU5C1u0zIeLgOxEs6Z6uHjLrLPk
- zNmVP43ecwEQJq92LYw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110016
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796958811.git.akhilesh.patil@linux.dev>
 
-From: Jie Gan <jie.gan@oss.qualcomm.com>
+Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
+with 1200 baudrate and can measure CO2 concentrations in the range of 400
+to 5000 ppm.
 
-The CTCU device for nord shares the same configurations as SA8775p. Add
-a fallback to enable the CTCU for nord to utilize the compatible of the
-SA8775p.
-
-Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
 ---
- Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/iio/chemical/aosong,acd10.yaml   | 36 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-index 335a8e1a5a9e..1d5bf79f4984 100644
---- a/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml
-@@ -31,6 +31,7 @@ properties:
-           - enum:
-               - qcom,glymur-ctcu
-               - qcom,kaanapali-ctcu
-+              - qcom,nord-ctcu
-               - qcom,qcs8300-ctcu
-               - qcom,shikra-ctcu
-               - qcom,sm8750-ctcu
+diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+new file mode 100644
+index 000000000000..fd7b762cbb0d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+@@ -0,0 +1,36 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: aosong acd10 carbon dioxide sensor
++
++maintainers:
++  - Akhilesh Patil <akhilesh.patil@linux.dev>
++
++description:
++  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
++  It provides serial interface over UART communication with fixed baud rate of 1200.
++
++properties:
++  compatible:
++    const: aosong,acd10
++
++  vcc-supply: true
++
++required:
++  - compatible
++  - vcc-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    serial {
++        co2-sensor {
++            compatible = "aosong,acd10";
++            vcc-supply = <&vcc_5v0>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e8f06145fb54..18da72d2064b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3743,6 +3743,12 @@ S:	Supported
+ W:	http://www.akm.com/
+ F:	drivers/iio/magnetometer/ak8974.c
+ 
++AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
++M:	Akhilesh Patil <akhilesh.patil@linux.dev>
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
++
+ AOSONG AGS02MA TVOC SENSOR DRIVER
+ M:	Anshul Dalal <anshulusr@gmail.com>
+ L:	linux-iio@vger.kernel.org
 -- 
-2.43.0
+2.47.3
 
