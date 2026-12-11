@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956086;
-	b=XB+dsiShaAr5O41sNhUvGCVJXui5AYFG/8fxdoJhupy3oaUkeLLTh1wujqA9MCxZgINz
-	 VQEz9LtphMMMpWhyTPRjLY5cFXTtlPRzRKfp0l1GxjhuM/inL3h7iQjd33eqkUNZtCPa2
-	 9vaiTJMb9HAeNEOSejyZY4PpK1FkiMCw16voxD28IwsbFLv+4SlFr72MtnmVXOPasT1BU
-	 ZYYnC/R4E1cQPEWh8t1eGB447L3z2gA+Y7zhSxsVMxkk667esmPtKpTfk8c9P0BlsOdCi
-	 9fo+t88ot6vSFlZOmDu/5+csZEpCsecirW9V60i27qjFUJ52Xb0ZbI+H5mkJ0XgShxw==
+	t=1796956969;
+	b=3El5IvVnJISWhw6THWMp8eIeyK4UBZZjUCAf3n4ZJxkvYO7uccoicW0s2Vlc9IBCdLV1
+	 I3IUGpM85YXdDhwu/H/jdNMUaYPFylvSHRcGqZd5IBibLzmGuWFhzLwP4oJPcqdNWRfQ1
+	 hqXFhve3Y4+RCitRWSQ3TXqMC4QI5OfGK5Ma1+fmSmPL3mN/whPMuke5E0tEDAmrIbTbw
+	 Uc/TjInqh2FuUo01YFUKN2UY2NQr3vcI+xDlHjIu7tt5pouDYxOmu45wl9+9ecoGOfj4C
+	 UuuCHjMZ638J5EOwPL+tldxe6B982Pw3s9M0Wj+1y3nwsh5rIxi/j65HEytYE04I49g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956086;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
-	 References;
-	bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=;
-	b=XJU3XHHhZZUhviViMbcv4CzMYNSC/PBH05mU4pZpwILBxZYg0mP1Cct0Vph5SeazNZTv
-	 kRdvaa0bav3FD3DdmK4JCMlz4aopRndaPKEnv+rK6yHe8HiD6x+wB6tzoUYQUZSfPcP9E
-	 g1+KB9iWz/tdNJSHjs4v0OceOdGnfticpyqjgJNQIe2P57CL1Si8UfTR/LeSjtlXVxI6b
-	 fEhBO+fjX5K0UXFRMLQlpzgA2P5QYG9ioYGSHy5l6xDpRnGWjhWJ4ywHIoSn8jfyyZS4s
-	 SPkUfyGomvHjDTk3ShbDc0H186JFgXAbFlK3CoRr2H1rDepd+jp1ig1zbC9xW+FDA9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956969;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yKyZdXH6CC/g8hPfpCwqxxT6ZUJ4heAfbrR3OvQrLJU=;
+	b=eMePxOJJR8rAK4eRHwL6FChC5mbs2GI19QHNcTYqwePSWnsjmKQBr0xOJpK2PdYhqaUF
+	 piP9SEeTXP7wzrTdat0KDtYXMHQzB9C1e1ltHiMi8gJwKb7ieRhPC55OmC2/viT3OSLSg
+	 FGShqWfIXQyF0k+gw9HrohLfg/N1eP6B/wYF4G7bW+F04MFlhRORUhD5Fv1z8oneump3P
+	 y69srJmWbxl8ifWEH0XLcS7fXLZSMw8gZojv10m3EE3rjS9yplYJrRDVL2Fsk6o03fK1a
+	 Y79BdKpS1lI/ArbWoNZWTL6aUBLkcw5RXz0xTQpNQvhLD1WH3nnO1Sc5dnqZvGuzEaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maxwelld.cc;
-	spf=pass smtp.mailfrom=maxwelld.cc;
-	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXr24E2F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966AE606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F487606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 02:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=JNsFG15Z;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=wIDZoica
-DKIM-Signature: a=rsa-sha256; b=JNsFG15ZWwFkKh/7tp22bP7HnuwGv+Nf3A5d1FJI3v0qeu8xg+fji9ATUO8yakLMIJhHbvhoiJ9kTDTsCuEE8ZjbzSH+7QmQ9pFQrcIhvfq0C7jXO6CA9rcIXBd9JiHlZHLBPWvTlM7xGr/I9geCkTswNuQ4nDVnJytSq3dnZDZN4CJs74E9U3uDEw3SgRcelYYJvmruYKRHVKH3p91yxY1zi60HFl76ixtoqDb+uMGhDaYRlB86D6eWAo3DL8bj0fon8p2x7wgrY1kw4/C5AkGEzv8fHGvDAhgdecoEJoIOItwT0B4qOXTLmm+PKRxAI9kcXo13zRSaO9j9kUJliA==; s=purelymail2; d=maxwelld.cc; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=wIDZoicasVn8dUn32wE0opilHVyeHLbsYkvBJV91SPRp3W9OQu2FrWoydclhBFPjPtINXLaD7efP022RmyYp/2FBD+w35hOek4NqpQI5WrwEKxLFfYre3i4Z3r6xx87gUmGRQRC1g5oJFZqhPVfYVTLfLeL7uZzbtXVwlrgRWTqCYwzFuO5M9GZ5cKMBaDz12ni6A9o+HiMNWHOrA0kdTh4ViqwNK1Yr/x+xJW5NvQ/Rpaf4CUcZizqCjWNyQLol7l0ZworJEqE5oks+06Caia3K8fMVO2tjU7MQdVNq/jMDHgRwEjopMSV8HM6ylQybJ+yHbpLn7obEh4nU2S5xTg==; s=purelymail2; d=purelymail.com; v=1; bh=68OLgqvk6extGiyDmn7a2hiFL4fxKZ0jU2j2XPje7Rg=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1013395:40550:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 812241777;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 11 Dec 2026 02:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXr24E2F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A371F0092B;
+	Fri, 11 Dec 2026 02:42:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796956968;
+	bh=yKyZdXH6CC/g8hPfpCwqxxT6ZUJ4heAfbrR3OvQrLJU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mXr24E2F8NES35x/09U1fDTv7XrU/BGqrEQ5oId/kABDDNFJ+v3e8tV1Jb1AX9chc
+	 aWD7CFoNZVpNtTya1vIiRtCPOE+cjWHz767mB0L14Xb01Ad1QpNpHpCG7cjTobZ2gl
+	 No7fVzTTomG1oQVASqyuzLg5s3M7SiSnAn9QFxOU8e5M4L+J6WkFqDtKXkMEpUvXkM
+	 jpQJlEJhx5TjXP8jE8hSLqeMszbTtMjDFWLpIQxWUa3I/uk7a4otfT491RE7o32gTI
+	 cqVzdxdNcDj0GDMWOYMSQZPJ9KNLt9ynFJgcwFt1iHk5w0EoAdgMLYkySImVpkmjlD
+	 JE8sBNadoMQbw==
+Message-ID: <sashiko-outbox-262395@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prasanth Kumar Padarthi" <prasanth.padarthi10@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
+References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+ <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,67 +59,141 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 20:27:31 -0600
-Message-Id: <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
-Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Aurelien
- Jarno" <aurelien@aurel32.net>, <linux-hwmon@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Jonathan
- Cameron" <jic23@kernel.org>, <linux-iio@vger.kernel.org>
-In-Reply-To: <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
-Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
- hwmon_device_register_with_info()
-From: "Maxwell Doose" <maxwell@maxwelld.cc>
-To: "Guenter Roeck" <linux@roeck-us.net>, "Miao Tianzhong"
- <3514767322@qq.com>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
- <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
- <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 02:42:47 +0000
 
-Hi Guenter,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] nvmem: aspeed-otp: unflushed MMIO write before udelay() after
+  OTP command
+- [Low] nvmem: aspeed: mixing guard(mutex) and goto out_lock in
+  aspeed_otp_init()
+- [Low] nvmem: aspeed: sleep_us=3D1 in readl_poll_timeout() causes
+  usleep_range(1, 1)
+- [Low] nvmem: aspeed-otp: mixing guard(mutex) and goto in
+  aspeed_otp_init()
+--
 
-On Thu Dec 10, 2026 at 11:04 AM CST
-Guenter Roeck <linux@roeck-us.net> wrote:
+commit 2fc86b6be9d52ae656450e39dd8d9b0ea03127cb
+Author: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 
-> Hi,
->
-> On Thu, Dec 10, 2026 at 08:24:21PM +0800, Miao Tianzhong wrote:
->> From: Miao Tianzhong <3514767322@qq.com>
->>=20
->> The pcf8591 driver registers its hwmon device with
->> hwmon_device_register() and creates the in*_input attributes by hand on
->> the i2c client device, so the attributes are not available in the
->> standard /sys/class/hwmon directory.
->>=20
->> Convert the driver to devm_hwmon_device_register_with_info(). The ADC
->> channels are described with HWMON_CHANNEL_INFO() and their attributes
->> are created by the hwmon core. is_visible() is used to keep the number
->> of exposed channels in sync with the input_mode module parameter. The
->> custom out0_enable and out0_output attributes are kept as an extra
->> attribute group on the hwmon device.
->>=20
->> While converting, check the return value of the initial control byte
->> write and of the SMBus helpers. A chip which does not answer now makes
->> probe fail instead of registering an unusable device.
->
-> Do you have a hardware monitoring use case for this chip ? It is a pure
-> A/D converter which should really reside in iio. The only reason for it
-> to exist as hwmon driver is that the IIO subsystem did not exist when the
-> driver was written.
->
-> I would very much prefer a rewrite as IIO driver if that is possible,
-> and declare the hwmon driver as deprecated / to be removed.
->
-> Thanks,
-> Guenter
->
+nvmem: aspeed: Add read-only AST2600 OTP support
 
-I would be up for rewriting this for IIO. Anything to note about this
-specific driver that might make this complicated?
+This commit adds a read-only NVMEM driver for the ASPEED AST2600 OTP data
+region, initializing the OTP macro into read mode and registering the
+configured secure prefix as a zero-filled NVMEM keepout.
 
-Thanks,
-Max
+Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d6998723b0e=
+a60280e380183553/drivers/soc/aspeed/ast2600-otp.c
+Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9A=
+D5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+
+> diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-aspee=
+d-otp.c
+> new file mode 100644
+> index 0000000000000..64acb8af6fc1e
+> --- /dev/null
+> +++ b/drivers/nvmem/nvmem-aspeed-otp.c
+
+[ ... ]
+
+> +static int aspeed_otp_wait_complete(struct aspeed_otp *priv,
+> +				    bool command_issued)
+> +	__must_hold(&priv->lock)
+> +{
+> +	u32 status;
+> +	int ret;
+> +
+> +	/* ASPEED requires at least 1 us after issuing a command. */
+> +	if (command_issued)
+> +		udelay(1);
+
+[Severity: Medium]
+Can the posted write to AST2600_OTP_CMD still be buffered while udelay(1)
+runs?
+
+On ARMv7, devm_platform_ioremap_resource() maps device memory with posted
+writes and writel() does not flush them before udelay().  If the command
+write from aspeed_otp_read_pair() or aspeed_otp_init_read_mode() is
+delayed in the store buffer or bus bridge until readl_poll_timeout() reads
+AST2600_OTP_STATUS, the poll can observe a stale AST2600_OTP_STATUS_DONE
+bit and return stale data from AST2600_OTP_COMPARE_1/2.
+
+Issuing a dummy readl() from the controller (such as AST2600_OTP_STATUS)
+before udelay(1) ensures the command write has reached the peripheral
+before the 1 us delay starts, per Documentation/memory-barriers.txt.
+
+> +
+> +	ret =3D readl_poll_timeout(priv->base + AST2600_OTP_STATUS, status,
+> +				 (status & AST2600_OTP_STATUS_DONE) =3D=3D
+> +				 AST2600_OTP_STATUS_DONE,
+> +				 1, AST2600_OTP_TIMEOUT_US);
+
+[Severity: Low]
+Does passing sleep_us =3D 1 to readl_poll_timeout() cause zero-slack
+usleep_range(1, 1) calls whenever the first status read does not see
+AST2600_OTP_STATUS_DONE?
+
+poll_timeout_us() sleeps with usleep_range((__sleep_us >> 2) + 1,
+__sleep_us), which evaluates to usleep_range(1, 1) and arms exact 1 us
+hrtimers with no coalescing slack for up to 100 ms on a slow or stalled
+command.
+
+Because readl_poll_timeout() polls once before sleeping, raising sleep_us
+to 10-20 us preserves the sub-microsecond fast path while giving the timer
+subsystem proper slack on retries.
+
+[ ... ]
+
+> +static int aspeed_otp_init(struct aspeed_otp *priv)
+> +{
+> +	u32 secure_units, extra_read;
+> +	u32 data[2];
+> +	int ret;
+> +
+> +	guard(mutex)(&priv->lock);
+> +
+> +	if (priv->failed)
+> +		return -EIO;
+> +
+> +	ret =3D aspeed_otp_unlock(priv);
+> +	if (ret)
+> +		goto out_lock;
+> +
+> +	ret =3D aspeed_otp_init_read_mode(priv);
+> +	if (ret)
+> +		goto out_lock;
+> +
+> +	ret =3D aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
+> +	if (ret)
+> +		goto out_lock;
+> +
+> +	/* Snapshot firmware's read restrictions before registering NVMEM. */
+> +	extra_read =3D readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT);
+> +	secure_units =3D max_t(u32, FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[=
+0]),
+> +			     FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_read));
+> +	priv->secure_keepout.end =3D secure_units * AST2600_OTP_SEC_SIZE_UNIT;
+> +
+> +out_lock:
+> +	aspeed_otp_lock(priv);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+As reported by Tan Siewert on v2 [1], should aspeed_otp_init() avoid
+mixing guard(mutex) with goto out_lock?
+
+Per include/linux/cleanup.h, scope-based cleanup helpers and goto error
+handling should not be mixed in the same function.  Moving the unlocked
+sequence into a helper (matching aspeed_otp_read() and
+aspeed_otp_read_data()), or using explicit mutex_lock()/mutex_unlock(),
+would keep the function to one style.
+
+[1] https://lore.kernel.org/r/f70eee05-1d17-4060-b1ee-f4845b74e3e6@9element=
+s.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211022228.1247=
+78-1-prasanth.padarthi10@gmail.com?part=3D2
