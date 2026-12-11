@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003058;
-	b=3yE4yNW0q6VKb3x6tMVEfR8HRwc5fj9J1JMirEoGbU0rOzJXuY79gbrqOk+KlSBnnYyd
-	 TpZVJ/ve6bamNxc2M3T24eqUKap6s5q8/fFceIPAH88/06n9f87V1QYj3EVIWwVaLWDJB
-	 lCcjrzac41BFvh8uK1TmbpU9L99yLeygPyEOk2Rch/Y86g8WYMenBgAm35gJJK/urWGse
-	 9DGCUMIo0DIpF5DvYTv15CnyOZlTYqYT1fnjIliAuZ4Ir6dPlr1obHY/CY8M9YLk8BPev
-	 rIPvOVdLuWVkaWWjEFmBNM0g5LLolRBq7ZcBhP9wry41YA0i8YsM3W9UcjYQXnl1PTA==
+	t=1797003123;
+	b=jmZ+HfBXANUiExuKB1NqCbUXUTZWnnwRlr4URO19jehlYGQ+EVGDtNEeHmi1P58nDzHT
+	 7pXKeP8KqJkjvXv7ci9jQsaesYN9vMAPoH1RkCLzdAh2stZKRvACQNahAEeLpWOLEPtf6
+	 gkeGIDSqLoQE2AlV3dshRNaXYA8LTgofGml//+CD3Vq851aIyAteEnmXMzeH/ypguoLny
+	 V2DC9OvbXC+YJSLCtZnJY3zr7GpYk93lt0ycU9ITKhHV/pK0iuW0vnLMPx+x9FOQbtaJZ
+	 oZJKN2UiabckdpMDk2XTA5oF9NgE1rt5/5XpDsgoK87b/Ke1QTLwT/sfUSZkp7druww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003058;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=W8IrqWGe7PjWARuT00axqtg5XWDpUWn+ZXdzJK85M/k=;
-	b=tdBBC+CTKdrKRj+R9bx5JciRnDTVfo8dyV/XqwSxIUMf2tCLkm0u3CJHalqF4Odj07TS
-	 PAXEejol+4DQftbxEwOR4nkvYZtmPm3vzufm2jcX2+6Km5Ni2OcCw6iGK+tGYIJ/kDXJu
-	 uNpwb+OH5f92+dpR0pevyFY09vzmvT1SsLdStBMBZqFzEnkqWJXsgLivWkDkJ68zDrk4A
-	 HTQo90SUeHvtu6a0uGo6zatbXM/tJ6lhEyxnhV5zAONWTf7SBIeJI+AA3YqV/b1qzLAAU
-	 Y/6jpl1X4w7iOWAzXmX56WtkpPDeJKuVatUPDXcS2Xao2xgi79RivQOdxlh9Qc+VXkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003123;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:X-Mailer:From:
+	 To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=Wf8MIlWFBRffsBDS6JNCK/BP0q1FLWXtTEI6qes0r3c=;
+	b=MjPY5kCrbh77nfmjwy8YPOGglalBKDUvyo9ZGAL/vVck6v/sELKLHwgeeunNRdSz+V62
+	 RB/G1WWo46vOwIyo8ZgmcuAfnQbxkMX3aq1xusM03EOgoQAGUBv6E4kwW3FTvd3evi15n
+	 1iKXBZdUYw2oliyVCC55L7uVgHvLAhKsqKfXXjsyfw7vMinyr/LHdN0q9RedfI09BL2u+
+	 j/13S8Gw4FnphMAEueEHx7B4hVe8IHKWdK5kIoH+Q0lRgJGDtW6SR64G8CdHKNDkRCCva
+	 cjqD2HLo3ivS2zDRxJezgQQxP781EHDvSg4L8OExdMeYhCYCen83t2DzcHRBr7Q6Qvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NerhQO5Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=JsusZX+b;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=SVZwh8Nd;
+	arc=none smtp.remote-ip=54.240.48.185
+Received: from a48-185.smtp-out.amazonses.com (a48-185.smtp-out.amazonses.com [54.240.48.185])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FED606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D242606A329;
+	Fri, 11 Dec 2026 15:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D242606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NerhQO5Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A92A1F01562;
-	Fri, 11 Dec 2026 15:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003058;
-	bh=W8IrqWGe7PjWARuT00axqtg5XWDpUWn+ZXdzJK85M/k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NerhQO5QvJ6+OJx3p3y/dmGuX4AET2fC+PGxMOXuYf7hUe/X0N1Tv91r4iQvkhXvw
-	 O/UAzs3eSVI9nN1IbeZ1nu+tRcDv8EFGtOEbgFGXo+b+TCRZQxfOcs0oCyOOnqPtwo
-	 FLmK8dZ50/NCVxsoDC4WpIY/vhs9vTJKDTpVUsAcqr7srZzjQA2OOoKIDP0AuNIILX
-	 zxpMHzOu5y7IdIz4RnV5/iCv4iAlyt7XKpAo8nt3sOR8fUnYqsJ13zV8xJqCBJhxEv
-	 GtCa02YYW49FtfCb439fR9keQZiNjsGLr+WBXK/hixAmAovhmAq1Ft2SAJl7Sv25TN
-	 GzGN2F+l1AzVw==
-Message-ID: <sashiko-outbox-263822@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: add NXP PCF8591
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miao Tianzhong" <3514767322@qq.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
- <20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=JsusZX+b;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=SVZwh8Nd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797003121;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=Wf8MIlWFBRffsBDS6JNCK/BP0q1FLWXtTEI6qes0r3c=;
+	b=JsusZX+bJquJ8LZ2XfcaDyBzU74jgbeuYWBY1lXX0AIEuIutAJx1tKSG0eXmU1o6
+	bMTJkr/KACNH4IejiFwKhGlk74CNzvLeKFcHOAfRvUqryU6Eu35/d0EMe8KQOpZMnws
+	IrUAvVuLI8zp9dfmiZZ9psrVPKCCLe5pPUNix/FQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797003121;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=Wf8MIlWFBRffsBDS6JNCK/BP0q1FLWXtTEI6qes0r3c=;
+	b=SVZwh8NdE2k59SQdit+RQO3/7qB/Ms0dPLOHrnOh04J2vx6oIwuT3U8zVzdvERdF
+	PyV2zNIK1PnL6HeqSOhsVOiDkwy8RVrzMr6inPhy0g9jMzm6nFcWQRJLFT4lfNMOBWE
+	QjH3CJclZVj9UnYwjT5rIrWWbZdWA7ZspQ0vHSsI=
+In-Reply-To: <PfgBS3E0SBGJN_FiGOv9zA@sntech.de>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Aethersailor <me@asailor.org>
+To: heiko@sntech.de, devicetree@vger.kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Message-ID: <010001a265bb927d-d0ed8075-1961-4fdd-a0ba-7247a88a78ad-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 15:32:01 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,47 +68,11 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:30:57 +0000
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.11-54.240.48.185
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: iio: nxp,pcf8591 placed under iio/adc/ instead of
-  iio/addac/
---
+On Fri, 11 Dec 2026 at 11:03:30 +0100, Heiko Stuebner wrote:
+> we generally expect real names here please.
 
-commit 30330237112b9c3a9fff05b384be5718a02340fa
-Author: Miao Tianzhong <3514767322@qq.com>
-
-dt-bindings: iio: adc: add NXP PCF8591
-
-This commit adds a devicetree binding for the NXP PCF8591 8-bit A/D and
-D/A converter under iio/adc/, describing its required VDD and VREF
-supplies, optional external clock, and IIO channel cells.
-
-> diff --git a/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml b=
-/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-> new file mode 100644
-> index 0000000000000..d7aa443618006
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-> @@ -0,0 +1,59 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/adc/nxp,pcf8591.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF8591 8-bit A/D and D/A converter
-
-[Severity: Low]
-Should this binding live under Documentation/devicetree/bindings/iio/addac/
-instead of iio/adc/?
-
-The PCF8591 is a combined A/D and D/A converter, and IIO has a dedicated
-iio/addac/ directory for combined ADC/DAC bindings (e.g. adi,ad74115.yaml
-and adi,ad74413r.yaml).  Moving it before merge avoids locking in an
-inconsistent $id URI, and the example node can use addac@48.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-iio-pcf859=
-1-v1-v2-0-803462724b7a@qq.com?part=3D1
+Thanks, Heiko. I'll sign off with my real name in v3.
