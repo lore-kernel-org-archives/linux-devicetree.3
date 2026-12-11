@@ -1,56 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993268;
-	b=DYY0ZISZj8dkF6hACvaTAzEfscChCb2mJIOMGJfmQtdOeHuU9Qi0cFS8u8m9jjzJHAVn
-	 Y5ogDGP8xMsRrPeYqpy3SZMXp1ktGCSadF023uarNHnA2Jt/egNxAWXbrbPoCrmk2/e0Z
-	 cQt1MPbunet5dgCrs1Dgn62YVGnIESaUgHUErUrO4ndMSPvcaEsmbsgRK6YqUOgSQBCDO
-	 SF9U7nskytRh7Eqg+hks7GLj9MPMCqSTjZujs6NU48pEELzGIjjCFQnijx8G9wgXxkBIz
-	 vLe/A3Ihv51koJJWtJVW50sbPTDEu/rv+1mi/LatTY0j+P+5+iNtdrr1HSwtS32RRhA==
+	t=1796993529;
+	b=yzw0iHOjJa1K4mw2oNRquAFEVcwO48Y5vV9Zshi1EsCxmzzvllh1BZep3uadY8imasFR
+	 VcQft6YyWyYQWfuy1bts1+tHc4/uvli33kYGIY4RZpPxDd14SBJQQgrUUQzukwVhoFqyW
+	 1wz9BSK2HKD/LXNG2fkT9lJLWnzX0lNG8ypRZRHhif3NQP4nbwD03gR9uaQ7juL/dn1wC
+	 KJAZOAFF7Q5ghCySWp+FqwiBbVqGh/j3VroLK0Dd2dNnJ6MChyc1VX6njb8fzQtmNTSCc
+	 FxIeBoSzLIbThZQdjc0o7+GjH92Uq1OSdpTHWdhdlloI9JqFdFb4jcEe/EK8Vtjx4JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993268;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YfMfosnHAalZfqbM5KuZZKD/Ni0gwUgZUqGBTRtYf6s=;
-	b=A8GjgkiXEYx5XOK0otYU4a4bFR96sZ0/beFBJBqwIkCDdJyuYGzND6t//fbk3HSn6oLC
-	 zPS91M8LhFBLG58l5Nj0616e0kPRcKWDxDx3BPeOg9g7NdQYQr8ZCfcpCqwW2UDRIGwQk
-	 yuwbjQRN4cB/uo9YnMc2r6DZEiKKSV0+XNuJz1qBZZDLPVcErf5TF0dnp7lGiuAYEmgGj
-	 xl8u1++ADxuFUz3IiCP3BT0fJOAqM+XYqQCjqihhGWIxDN0z0WTFSOA+HmmzXmhTOUona
-	 0h3PG81kRdJPFXQ0N4MpV2lDkHnpX0xUhwJKBYtJQELoHaY3y5WhoYsKx0Ne29WxLmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993529;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=oafN/LoNDiyBjdyIWZbkdxxZZ0CRHps4n0QdiWUFOHw=;
+	b=vSxjsmSynaIrT88Y/2o3bZ0s6eGI0xuCbrZP3NakyHOYMj90MV2JrGYYP3bk5PXfyLNY
+	 g+onhGEni0XCtWChlguuPrhfK7GXQk/oFXMHXRnTZmWhNxyH22wyBO5hqVRLLpntLgroU
+	 Ov3FqNzzUlRgN7OhQseDwf21R3gv9RiTIVmWg5s+ksjDVwpZ+/JDbfzjvRyC85VrE6Dd+
+	 PfKUKGVlcz8YlO04bW5ijrZca0XRykb7OYY1ktV1FkCJIlvdVlHZnoi0ny53K4ZwIeo+J
+	 LB3c/HPsW62hCu+7JhXzJRObh5Up8XYJCoJj0d1Ie4gL4c8kRTzgWxh2bya6kdfL/HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFjkDaJY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CaRO0M8S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UrWd4MVK;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B55606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F0D606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F0D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFjkDaJY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D7B1F0092B;
-	Fri, 11 Dec 2026 12:47:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796993267;
-	bh=YfMfosnHAalZfqbM5KuZZKD/Ni0gwUgZUqGBTRtYf6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gFjkDaJYTBEb7zAmFvysVgC++5aXgxiF5rqZvWI0ykhw+5k/zNXGQXANa6V0TgczG
-	 nPHsUhC0lXzTfafO8l/uz06NvU6hRY3tZYE9ZqQXNNZSOsFnwMPPrwBM/IWk7Y9BDT
-	 ARHVPG70LW0w+HZM4llChhEezJkQFXqfl1ZbRJCqJUSnA0VBU9OJFkCoo0ZteQuCJd
-	 b+HgK606oIzICUFvdIUBzgjjh/5/Ckr0JJEO1/SIfu14FS+kmQOzuaY+w4uC633Bzo
-	 oT2IGJzp2pnULJ98x5sjMhsguYl+4VLdJ2cGenrzYRC5teJft4AF2Uu7C1ycCl2Qk4
-	 sHqp7f878PBpQ==
-Message-ID: <sashiko-outbox-263432@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/3] phy: qcom-mipi-csi2: Add Hawi support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nihal Kumar Gupta" <nihal.gupta@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261211-hawi-maili-camss-v7-3-708d817d7e59@oss.qualcomm.com>
-References: <20261211-hawi-maili-camss-v7-0-708d817d7e59@oss.qualcomm.com>
- <20261211-hawi-maili-camss-v7-3-708d817d7e59@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CaRO0M8S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UrWd4MVK
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pCc3074224
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:52:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=oafN/LoNDiyBjdyIWZbkdxxZZ0CRHps4n0Q
+	diWUFOHw=; b=CaRO0M8Scenoe8c+aB7kMH02im/FTXtDythdtfNItirGrj1rNhj
+	8pBn03W1m2VhzQueiQHggNfTGTBq+O3Y2FnHgKQTZJ3NxiWswuzXJMmaiuQ371U0
+	6Bh0pqtqVelNw+BVdyPISO9ZIzDqWCjn+Xo5ihUW103iQoIHEcEv1iPPyPxwpx9f
+	ON9pOZUQJgxPywALk67kpxCsdY6If/+ZgLtJRtrYVKJ08UhlO/X8EQfa84oxI+tj
+	LjFFZgYt3Bm2ohXoM8EflG/M3Pl0AhHGKbDucFEts6Fycg0vT2kGAsrwq7Lks+xz
+	nPdT/iBlEWNmAFTVnmQIVY7jbujnHI4QQhQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91b8h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 12:52:07 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so13590355ad.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:52:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796993526; x=1797598326; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oafN/LoNDiyBjdyIWZbkdxxZZ0CRHps4n0QdiWUFOHw=;
+        b=UrWd4MVK9WR3zMP7x5l6Z6SFi0EjSHtcJja0duCqIrumcGbfRW8vu/DeAvNF58JQm9
+         lRT3ySnp46YeJtO6UDQggHNqbg/0eLuCp9OxvB23eSot7ThyRXLujnzPzoS2ImxKyrn/
+         REymFRl7/XqVLVOMyGMNhv3vsLJNWX0mXLYRJYvl8VbNmaNr7KI9yKzKETlWvbaJfqWZ
+         r5Lpk70zuQNUMk0F8LGM+rvErVIAJFcVeH4oKb6bNGpI+wXrb7XMEkijXNJbu3FygZqF
+         ArnwEtkgOdabM7Xc9RnatcBv7W0Z/M8Sb5iFujuqM1J8TxrRX4+xbd8d65nc3MJPkKe1
+         0KKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796993526; x=1797598326;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oafN/LoNDiyBjdyIWZbkdxxZZ0CRHps4n0QdiWUFOHw=;
+        b=CCrANgXg20XZ9PVX3m1IuCLpichI0GZegFPSwTElldkXMXm8RbAYdhSqYgTrnHCzF1
+         d9LRgqq7vGoj7ryVlKKCbIkOKkyR7JVYQfOQ5Yh/XNy9DSpcQC5HK6TkwMe5trOoSqwp
+         m3OSJ780IUga3CYuA3L3eTTz4Tq3gChWD+7E/xrOJogEjc2/1Cd16mAjwt9gtygM/cf+
+         8sWV6ISECVKA8P07r088wCmmqmX+7kvHIl8qgCeAlt9EutJxzhrLUB9G3rx/rBiD+Ai6
+         zCtZz0LIOtopJ0/QlQR+T60gU7RIUMwJywLoIFWWmbarqvChCOj0qwt6fmHKKIb+FPAc
+         8kCw==
+X-Forwarded-Encrypted: i=1; AL+hErF0h4s0ctdF+kXbfdL9f5xR0byPNxR6VtKIkZNtRJxaRBZ7rBdEZcsXpGZYRW7Dmsm3IbTIZlrW7Gb3@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz3VbGCduoucmipQtazyAilQ1wfrmZVYC3qFhhvIYIdwMrskyP
+	i4KV8y0nAu3qlIYGKJlHhd3v8NwCyV30Kwiiz7GbLIv63n0w+gxpDF/QDjIT9bgY7Vawc1M7+mS
+	gGB/frkwqdBPrCNI42XDhtepS3zK1XqpzZj7tlz/HRRUx2IUgh1fNyi1y19RHV8C4z9PS2sJa
+X-Gm-Gg: AZFdTZeN+KoUWGoDCV001OSUa1CkJ86xWSzjW+xS0I9RNBn+3VNAi8SUCn4hFAewASJ
+	VEe1TA7kza+D4xOUnGLnddW3T4n1GBDhg3ZtmoPqWj/fZdmm6ZYQwnYi+JZwVcE6OYvImL4ZSs6
+	CsU0R5o0BNOH7BTdydYps5uxBJCUynEDKQ1amYnUYRn2r0Xv5q6eoyVBHwCulzUbBDok11vQM4W
+	WKSLIp0UwE0UQjazDfyDFvf6jx2+KqgFLTjv+JxBL9p6l5cElt+50TVOcCtzo7Vgi5WVuc5K0Wt
+	3veMuQQpUNIrRYQyC6lbkK5U2Wei4YJDTDfNqJlWoYpNigPwC/wozfO797shgDNZ1K3Fb6H4kj1
+	QbiI817E1Oy/vph9NRlTaTdLzqDwSIFh3UWIJdQfj/DcqdgUgqUiUK+0zPkJeKQRrEs5SW7xKzb
+	z9rDwSZJyFzBYLXqTK3kv+Lz8C/qnVH/ZRLSMMg2UWwK0bbbMDULzVcKU=
+X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b8ba6d7c40mr2515193a91.14.1796993525982;
+        Fri, 11 Dec 2026 04:52:05 -0800 (PST)
+X-Received: by 2002:a17:90b:4a03:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b8ba6d7c40mr2515163a91.14.1796993525499;
+        Fri, 11 Dec 2026 04:52:05 -0800 (PST)
+Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf488d69sm3627799a91.6.2026.12.11.04.52.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:52:05 -0800 (PST)
+From: Yadu M G <yadu.mg@oss.qualcomm.com>
+To: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org,
+        devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
+Subject: [PATCH] spi: dt-bindings: qcom,sa8255p-geni-spi: Rename Seca compatible to SA8787P
+Date: Fri, 11 Dec 2026 18:21:58 +0530
+Message-ID: <73c143e6ad6c724d1a7a27c7a40cba5f89cc9e0a.1796993518.git.yadu.mg@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,68 +120,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:47:46 +0000
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX044nLzmVMGVf
+ xeJOvOviLw1JqMc4spT7bHL4rewRAkwwFN4jxvyH66lfu8jZEErG4RhFKR0GC2ahaz3YIstpTAW
+ VRvnjbfVj5pv3W94TY4txdQP0K4v4WY=
+X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1bf1f7 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=mCTc0ofCtbTkP_OFR8AA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: YUC8GrqWAQjnlXSuoz_QR3gTMXA3Bl2B
+X-Proofpoint-ORIG-GUID: YUC8GrqWAQjnlXSuoz_QR3gTMXA3Bl2B
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX6B82Hqnsxw4P
+ P+yXM7N61Aml2FZV9VUW1nZztMkQhnbb3UfKdYu5W3foWuprU3BtV2S/AgloVbrxLBOGMfmF6LN
+ 93UCbRQTGaodm2/kCop6ASdzNgjH0tM80fgS2tC2XhPeFQnZpBTrNeWQ6KxSAq3kinPn6V4kZEz
+ Ut/Cg+ospLfLWSexPHN3TMyxONnZG7lhvsOMTApmK6XQaed0xnAKtTG2YXGdqVAjzhyunN/rGfx
+ UikVidqjv2xg/4JBWFVXbszQriGpMzlrtHx9vW00imWtp80jhYr4PJbZoKWfNtdnCYukpq0ad6F
+ phhCn8pHDXoVY21m/nV/UXh3kKxOZ8wBO249M54HyHts+9sipk1lhdv1nKbXUH5Bcn4a3SCNQqP
+ 42Ek8xZBZZKzUQPkN02JFDlq6UJaTtxXDeSgfJJXPJ8xvCxHEfFH4vNIAeGBWyS0tMbDWs/UCi6
+ sMb6vfay2cHYGJTF5GQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
+ priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] phy: qcom-mipi-csi2: common_status_offset unused in
-  hw_version_read()
-- [Low] phy: qcom-mipi-csi2: commit message contradicts diff on lane
-  table
---
+Commit bd27156d0b85 ("spi: dt-bindings: Add compatible for Qualcomm Seca
+SoC") added the "qcom,secaau-geni-spi" compatible. However, the
+automotive (GearVM), firmware-managed variant uses
+"qcom,sa8787p-geni-spi" as compatible with a fallback to
+"qcom,sa8255p-geni-spi". Replace it and fold it into the enum with
+"qcom,sa8797p-geni-spi".
 
-commit e67a1b862a269ebe1e0e9adf8ef9b5a3a1778d85
-Author: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+No devicetree or driver uses the old compatible.
 
-phy: qcom-mipi-csi2: Add Hawi support
+Fixes: bd27156d0b85 ("spi: dt-bindings: Add compatible for Qualcomm Seca SoC")
+Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+---
+This replaces the v3 posting, which was sent as a full patch after v1
+had already been applied:
+https://lore.kernel.org/r/496043a7003917719f7eb8fc77ba4a8d22fc9de6.1796843568.git.yadu.mg@oss.qualcomm.com
 
-This commit adds Qualcomm Hawi 2nm MIPI CSI-2 D-PHY support with a new
-lane register table, SoC configuration, and compatible string.
+The Seca SoC and board device trees using this compatible are posted at:
+https://lore.kernel.org/r/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
+That series still uses the old qcom,secaau-* names; Bartosz will post
+its v3 with this compatible.
+---
+ .../devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml     | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-> Reuse the Kaanapali lane table and adjust the data-lane CTRL0 value
-> from 0x8e to 0x8c for Hawi-specific tuning.
+diff --git a/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml b/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
+index 7eb8b02253f1..af9ac24debe4 100644
+--- a/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
++++ b/Documentation/devicetree/bindings/spi/qcom,sa8255p-geni-spi.yaml
+@@ -14,10 +14,9 @@ properties:
+     oneOf:
+       - const: qcom,sa8255p-geni-spi
+       - items:
+-          - const: qcom,sa8797p-geni-spi
+-          - const: qcom,sa8255p-geni-spi
+-      - items:
+-          - const: qcom,secaau-geni-spi
++          - enum:
++              - qcom,sa8787p-geni-spi
++              - qcom,sa8797p-geni-spi
+           - const: qcom,sa8255p-geni-spi
+ 
+   reg:
 
-[Severity: Low]
-Is this commit message accurate?
+base-commit: e73827450243c9142d17aea3e806e45116e0f629
+-- 
+2.43.0
 
-There is no Kaanapali CSI-2 lane table in the tree; the patch duplicates
-lane_regs_x1e80100 into a new lane_regs_hawi_dphy table rather than
-reusing an existing one.  It also adds common_status_offset to struct
-mipi_csi2phy_device_regs without mentioning it.
-
-> diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c b/drivers=
-/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
-> index 966d79c98f9b2..50803abb6b354 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
-
-[ ... ]
-
-> @@ -369,6 +488,22 @@ static struct mipi_csi2_genpd x1e_genpds[] =3D {
->  	{ .name =3D "mx", .scaled =3D true },
->  };
-> =20
-> +const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_2nm_hawi =3D {
-> +	.ops =3D &phy_qcom_mipi_csi2_ops_3ph_1_0,
-> +	.reg_info =3D {
-> +		.init_seq =3D lane_regs_hawi_dphy,
-> +		.lane_array_size =3D ARRAY_SIZE(lane_regs_hawi_dphy),
-> +		.common_regs_offset =3D 0x1000,
-> +		.common_status_offset =3D 0x138,
-> +	},
-
-[Severity: Medium]
-Is common_status_offset ever used?
-
-CSIPHY_3PH_CMN_CSI_COMMON_STATUSn() still hardcodes 0xb0, and
-phy_qcom_mipi_csi2_hw_version_read() never passes
-regs->common_status_offset.  On Hawi, every PHY power-on reads
-0x10e0..0x10ec instead of 0x1168..0x1174, logging a bogus hw_version.
-
-Once CSIPHY_3PH_CMN_CSI_COMMON_STATUSn() takes
-regs->common_status_offset, mipi_csi2_dphy_4nm_x1e will also need
-.common_status_offset =3D 0xb0 so x1e80100 does not regress to offset 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hawi-maili=
--camss-v7-0-708d817d7e59@oss.qualcomm.com?part=3D3
