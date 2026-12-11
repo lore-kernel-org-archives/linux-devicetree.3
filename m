@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998239;
-	b=jERWsEeoEKtAthg/UJ0JTFgOPVZPvqqmJ3HEVtXLRMjcvjX+ULTqjzgaJcIkT1ppMDu+
-	 y6WiE9wokg3DCn8l7biFTTTuRbTI6LcnaioVD/qzlscaF3Nz5Sumzq4g55SP9yrZBYpxH
-	 2curKZ0sa90HsPt9uvjnPQ80C4DMy3fBUfjPvqP0Mn/kyV6uZ1g+OJJUijhKyVP4IK2fu
-	 KyvCMWE8cwiLRrkyze7QvmheAB7F2kAZj5d8Fx7/JB7T/5HjrbFLPeqhMkt14ZaVgO+xY
-	 +Jw0M7+zyOgX4sV8SeD5rBiJax2oiL/su8MqIs6WWGnAQOfIX8bw1YKHHm/Z9fAa/YA==
+	t=1796998282;
+	b=44WAUaAokBhQr6PE0XwPId4IpR93zCx++Bq5UYk/0ei4cz+RO5A3h+4cOmKkXiApLrf7
+	 OZtezVhNpJ+y+tgtJsd8NXMOh503oAzKnrIVuZw92Q53iZs6KDxkDWGkzZApMBgF2XNhG
+	 fBy0Oan9jtLhBynxXKE5ruFnV6Ofsqg33lng1dZcF907AUes08oVTJeFY+wTdAEKk0jqa
+	 Zq23A9GgN59aro1SIvCJOZegoWmGBTySeXDFZ0DSsTVYfH0u+1i8WHyfYlqkzEJmQGnJR
+	 yaEiLEP5ZVswKxFVJAY3Wzmex3+DkL03AQGXeDRKbiDATQBUsFIMCsf4pZrvNmXNksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998239;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OAAiMjqmmzF4DsT38TDoM4w3CKGeIBqgEf6X1kO1MJA=;
-	b=ReEknqMIkA5QKtmJV5/SRZzTHcjbGFCHrZSyXWGH+dxfq8Qnj4/CQfvioledevGJi1DL
-	 VFC2xtmgT1YoSwvPfaLBK7ipVFppZ4sp/gbqU3VbgQFoQvQPiv2xfXl7C2W6j4xZhZtPF
-	 CnRUgBK3X5Nujenrq/daJ9hwRM8BKoVy76WEiKSUoAyK8cD4j9UNuBnStTJ+7Tmr21pUX
-	 iiAj9VpyBDJBx+P9Wp7Q35DoMj3ZIOwAY+/WBc5+7kQZDbBzqpsbC5Y2RXZFcCCHHyzLl
-	 lOL270CU9ulwc572vJ8woDe2z9KThx4h+SbJG3ZCV68dH8RFpy0gTRP++5emjckynyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998282;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:X-Amp-Original-Verdict:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RLfxPxFIAp3/QjZnZ1P0BNthXcEYW2QaRH9cT2Dgt0w=;
+	b=ILDu+cOhOOCzAD1F5mBR6TTXwLHEnDPS5WpsGwRFTQ76lQYutd7cpugaR+gHCB31GI3o
+	 WCkaKglquOgBRYtGz9CX+j09IKcEQVZOcIJC8tvLBjyxzqnQYNd/oXRdaBO8mO3jky2Ns
+	 X9HkBrrxm/xGhZsQPI7hiNedJZJTlq3VvFKcDNDO52SNdQ8O45eQK7WL4CJGK2RhHEtCk
+	 PSF5eBwCgw+OoFx6EGKq5rDV00u3PkLaGNZuY7fnV6q584lWmsEdpegl/QLGQM6y8taa+
+	 W1utHkKH6ZpGlIdmOlp7QAiRj9JqX9Jw+DzWvCUoSrhkAsi4nqRicDZPlqqybmymvcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KIm/fcZ7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="fdsreNe/";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4FE606A31A;
-	Fri, 11 Dec 2026 14:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B71606A31A;
+	Fri, 11 Dec 2026 14:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIm/fcZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9232C1F0092B;
-	Fri, 11 Dec 2026 14:10:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998239;
-	bh=OAAiMjqmmzF4DsT38TDoM4w3CKGeIBqgEf6X1kO1MJA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KIm/fcZ7Ehq7QxKfpnzEmvpomrSGqOjftdWi9fNGQzAEYnPeefc/gFlKJbSzXy9oi
-	 OlfZO4JnE6HUOAwkkVvaYprWh0/MpVbDnLJzvS9QLBhD8dXnGklYpzyl8pig95AtAV
-	 nTSSDiJyjA9br3/5JvpL8tURu/8Y8GnPPnXsbJI/j9uVIqr2TVvkWLQvHGq1TBg63r
-	 Utpv2lO5nUbatkdKpqNaNdEdTxIr4jHxLnWQ/fTbU+b69g+DmsChv4RGWfMNY5B1e5
-	 bMnB3040TxqOP8JkdE+0nXISGp4Qa9eVHYtRNFQuPyg0EIeihAsfvhDutescRCOslu
-	 g5xYeRrIZHNfQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] Revert "arm64: dts: qcom: sdm845-lg-judyln: Add display panel"
-Date: Fri, 11 Dec 2026 08:10:31 -0600
-Message-ID: <179699822909.886473.3893048818212765486.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-missing-panel-bindings-v1-1-ee56225bb186@oss.qualcomm.com>
-References: <20261209-missing-panel-bindings-v1-1-ee56225bb186@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fdsreNe/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796998282; x=1828534282;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zvLTQJBnNRh1p8AmN1tEkxN1XC9sT0Yu/or3UXXmRUY=;
+  b=fdsreNe/1NR/0UVETwXTSrqm3e5v8upzo/FIb+2SYV1Eutia8Fp2CH0s
+   ip9p2BXUYt5sMWeTqefAxD3gx0JtJ+QfQyVEWQlpHQg3PnaEhgRgkqhRp
+   zjCD4Nef5HaWGBfwuyHgYl0Zsu4+qQhYZgIG3S08x+EhmwAdFAv+Jf97a
+   tjw/LJj/1+bZbVjEhd8ZEYv+sZBEDPefAQVKAisHVm6fPvxzzeu6eGEYx
+   CpyHhRCTKvavlhphbphAqbBkXzlD+7up/96DcLNi7l8xLh6LrfVwrrlq+
+   +bR7KvA16QCyE8p7IHujA6MrLzjrR5cw0y9TZqK5n2A9eRq+wQ7RmzeYq
+   Q==;
+X-CSE-ConnectionGUID: pHbWNHxFTBiBpdlhQw+Hrw==
+X-CSE-MsgGUID: IxBlEu4DRx2P5fBCORwHLQ==
+X-IronPort-AV: E=Sophos;i="6.29,93,1794898800"; 
+   d="asc'?scan'208";a="67986125"
+X-Amp-Result: UNKNOWN
+X-Amp-Original-Verdict: FILE UNKNOWN
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 11 Dec 2026 07:11:21 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 11 Dec 2026 07:11:20 -0700
+Received: from wendy (10.10.85.11) by chn-vm-ex04.mchp-main.com (10.10.85.152)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 11 Dec 2026 07:11:17 -0700
+Date: Fri, 11 Dec 2026 14:11:08 +0000
+From: Conor Dooley <conor.dooley@microchip.com>
+To: Ze Huang <huang.ze@linux.dev>
+CC: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+	Conor Dooley <conor@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, <linux-gpio@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/3] riscv: dts: canaan: add GPIO controllers for K230
+Message-ID: <20261211-justice-afford-360cb953ca81@wendy>
+References: <20261209-zehuang-k230-b4-gpio-v1-0-f9689c56d2f2@linux.dev>
+ <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,26 +86,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="2Ym+wZa1Bs2CIY5a"
+Content-Disposition: inline
+In-Reply-To: <20261209-zehuang-k230-b4-gpio-v1-2-f9689c56d2f2@linux.dev>
 
+--2Ym+wZa1Bs2CIY5a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 09 Dec 2026 12:38:26 -0600, Bjorn Andersson wrote:
-> Commit 'c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display
-> panel")' enabled the display subsystem and declared a panel for the LG
-> G7 ThinQ. But DeviceTree binding and driver never made it in, so this
-> commit has been a source of validation warnings, while not providing any
-> display.
-> 
-> This reverts commit c6c66aa3ef33dc3076c6dac64003b29bd9515b58.
-> 
-> [...]
+On Wed, Dec 09, 2026 at 03:07:39AM +0800, Ze Huang wrote:
+> The K230 SoC contains two Synopsys DesignWare APB GPIO controllers,
+> GPIO0 at 0x9140b000 and GPIO1 at 0x9140c000, with 32 lines each.
+>=20
+> Map the lines to the pinctrl pins with gpio-ranges, so that requesting a
+> GPIO switches the pad to its GPIO function through the pinctrl driver.
+>=20
+> Signed-off-by: Ze Huang <huang.ze@linux.dev>
+> ---
+>  arch/riscv/boot/dts/canaan/k230.dtsi | 110 +++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 110 insertions(+)
+>=20
+> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/c=
+anaan/k230.dtsi
+> index 6dcb628a960b..d797f3a90921 100644
+> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
+> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+> @@ -109,6 +109,116 @@ sysclk: clock-controller@91102000 {
+>  			#clock-cells =3D <1>;
+>  		};
+> =20
+> +		gpio0: gpio@9140b000 {
+> +			compatible =3D "snps,dw-apb-gpio";
 
-Applied, thanks!
+Please add a soc-specific compatible for this integration.
 
-[1/1] Revert "arm64: dts: qcom: sdm845-lg-judyln: Add display panel"
-      commit: f7d8239eb155e913506043f3bc2113e0939a4855
+Thanks,
+Conor.
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+--2Ym+wZa1Bs2CIY5a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxwEfAAKCRB4tDGHoIJi
+0gIqAPsGqjD5WvzAIaeyXLQT//4O6vRP2viqNZR8syFuWoJUmAEAqdoAhvnWZRKv
+OUYkVBCxg4NNjOMrV4NfxEsJwdCVUwE=
+=Xn8a
+-----END PGP SIGNATURE-----
+
+--2Ym+wZa1Bs2CIY5a--
