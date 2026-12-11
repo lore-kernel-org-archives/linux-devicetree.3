@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002753;
-	b=hrZzN7qEvzTI7vw3837KQKCdVgfh8efCwPAvI3hWxpSCOnP206ckKdQnJimhlWXOR4jz
-	 aiUyVusPbEuXiXykaQbffWvTF3eOLRYN5v4XLFTRJC4c/88/+SVizO1a7/kjDnoxd7KIY
-	 dnbKY0ETFeY6l++BW3ztG5cusnp5Bm+uTPV3yuwfpS1jTkIur3aNLy5HdEMrTIO6CU7lF
-	 Ycbz3s6dM6LO9tMCcGnxW/ZnUoRMdJVHFgfQFml5bQvmtmBfyM2AYClc14S5s1uDqCHtF
-	 RE1M/oNVtITxpLsJLISNpE1IlIoSCQ0yXi2Cl97rC/nMIFWjVJbzgCm0mvH9364AylA==
+	t=1797002805;
+	b=G7iP/Bb5vGkWaapbcrHos1wVVb+5eifOdyFnbFSxvZ62VpLvFg/fTFMvmjuADlETksVq
+	 gP+bb5R5AlGN2BIz6ENcnbqBPSlKNqvZZQ1DwDkZjPjXExJlr9sYK3BWfIIaA+neHBsqO
+	 sHcG451ju10MK5k4qpYgHkMLnbcTLN7J4VkN1DoTFBV9Q9HMoJkDkhw56SaSX4E0RtpR8
+	 vp4BurFZMMIbokqnwivKU91gHTdRe1DGFahUOEphDOQcJpFK38cjZI4sQLXKXiLZJdYqT
+	 fGYnWC5rx3PjR7RToBAiFonDydobSHdFcz11XEKtt/kqJBHYyR++j2tREA64vjLM4+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002753;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-	b=dhrY0eYIiE0osPeNC8BCu4qiX0wQRF+4AgiORcCNAu8wlrziO+ZphZY0CVoT3qC3fNe9
-	 ijB0u3g81pheIfPeIamvX5OIiB+BlN6KaRUI4yoVnpjzOyvxzHbVoSPjCGo/YvZ0TGiZp
-	 CTkUfNil5zG8KEMxyOSYNGRd/tof0ykEpEdIm48fyqJJypLfefD+wH3yUqAVJvsAoa4t8
-	 uRP5G0tsIu+1izG6b4UBVtm4EUa4FoHxWTl5AXJA40IqNeLNSHpQwty6CxG5rPvut3ZyQ
-	 7+cbaI9Ao4ngb4y7XiTMK7p3k7fZ7vlMSBV7Tg9lOn1ifIGLSaCv+PLExiLkWwoMJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002805;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qk8WOT+n6C0QFg9w05w7GcMYIGGdQFydezAfdexC6wA=;
+	b=x24JUr47FS7Lz046wEifUmXCBuNq/tdSaWN7keby2oc6MTaEKJ0vzPNmL8hfA9jdn059
+	 J4D8s/pu6IDRWj93RWXxu0PaX0mzgKrckfBbX75/3ZMeVeeOtZ982vyLV4QYNbiz4hB8z
+	 /E+VLKorysFgDxPVjORgDpfLlnKmme8Au5/SPtSSfPgYXsGsFQYdmOr3yABT9RahKoKyX
+	 tziYBXa1Xdn/EcRHQvs3eM0lBSmiI9qzE8vlykt1qMQdA8CO0c+9CTMsXN+FIb7ycvvUb
+	 vr4ZtO1s1IdMEjiGUGXdmIVh20ajOBw5vD8NLLCVsDxplSZsKYabCq6/wACfg8XNPbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Gh55t/Mo";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0bjXwN+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7D8606A31A;
-	Fri, 11 Dec 2026 15:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7CC606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gh55t/Mo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002754; x=1828538754;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RgeJVuPKLIFp+uKyp7W3eD6X3I+0P8weQkRVQcy8hyU=;
-  b=Gh55t/MoFp/r9z+GSlQiKJhhVny8iOJZ/s64OnY2sdYalf00ee93H/Ib
-   Sl73pb2qX7mTCXicIu4ha5h2KQYO23ud9DZeDaI5ula2//wlYpyZI7bpS
-   UPse281aA4FVspEqSq1YIPYrOyQMhcTFdBXX1w7BxgxIiMLTDEf39W5b1
-   aPI43z2G6Kt2Fu0IUrRf4UT4+AvjbmsLTcsQFFURncTmTQKYmbVtHtF+e
-   IjMwo2M0ucTfqlLUKZADQTA++zm71Fe827ybtBRypRQVDigwjioSkkUyg
-   eDxETB/cGkYTZnvlJi024vzaHhri6YEGt57i9ZeD1JHDjXV/W6CXco3Fr
-   A==;
-X-CSE-ConnectionGUID: akV461csRn2tZy+/5FPv4Q==
-X-CSE-MsgGUID: gtGLAiTSQY6+4WcGYTK+vQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5932594"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5932594"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:53 -0800
-X-CSE-ConnectionGUID: flQzkWCtR7CQTKc0bAAHzQ==
-X-CSE-MsgGUID: WW106Or1T8iLvXkU5yrdOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15658609"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:25:49 -0800
-Date: Fri, 11 Dec 2026 17:25:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, Michael.Hennerich@analog.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, songqiang1304521@gmail.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH 0/2] iio: adc: add AD5940/AD5941 driver
-Message-ID: <axwV-vUhQqyyX39u@ashevche-desk.local>
-References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0bjXwN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D331F01563;
+	Fri, 11 Dec 2026 15:26:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797002805;
+	bh=qk8WOT+n6C0QFg9w05w7GcMYIGGdQFydezAfdexC6wA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q0bjXwN+Ut58r8IJSJHkgVIbd+zi3oys6BpJizEl7AOQ29U4MfBp9xucnEd2v81SF
+	 Mn6xD1mnMPr8FtJjV7JdM0KmvDXkSSypI3t+I3djjnUwv/wRN1uDUBQFgOr9qcFDeJ
+	 3BpFNOIGcjutlwSdIgkrLwj5CDm5dIPL7bFDgzIa8uz8C6BApAmNr+p8a/VSyT9veH
+	 RuXVIupokCBBeF8VxsPF7OtF1k++vFwDV2a2lrp/oEH2nEawkex5BwIwyNB1rgjVkX
+	 EiCbycg/VrM/wAygt75GAFH/wCg0PzfSVv/g58A76AKnuSoDCN4V3NnPzYrEXyNuK+
+	 iww9fpVvIa5qg==
+Message-ID: <sashiko-outbox-263813@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] hwmon: (pcf8591) deprecate the driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Tianzhong" <3514767322@qq.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
+References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
+ <20261211-iio-pcf8591-v1-v2-3-803462724b7a@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,35 +60,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Fri, 11 Dec 2026 15:26:43 +0000
 
-On Fri, Dec 11, 2026 at 10:28:10PM +0800, John Erasmus Mari Geronimo wrote:
-> The AD5940 and AD5941 are high precision, impedance and electrochemical
-> analog front ends with an SPI interface.
-> 
-> This adds a binding and a driver for single voltage conversions on the
-> ADC.
-> 
-> The driver is a forward port of the AD5940 driver written by Song Qiang
-> for the 2019 Google Summer of Code, which was only merged into ADI's
-> rpi-4.14.y_GSOC_2019 branch. Song Qiang is kept as author with his
-> Signed-off-by, and my changes are listed in a [Jem: ...] note in each
-> patch.
-> 
-> Tested on an EVAL-AD5940ELCZ and an EVAL-AD5940BIOZ with a Raspberry Pi
-> 4B (6.12 based vendor kernel).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: !PCF8591_ADC dependency fails to exclude modular
+  SENSORS_PCF8591
+--
 
-Cool, but why a brand new driver?
+commit 2f14f31a3b51f257e190e5cc8b240ef28767a8b8
+Author: Miao Tianzhong <3514767322@qq.com>
 
-> Datasheet:
-> https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+hwmon: (pcf8591) deprecate the driver
 
--- 
-With Best Regards,
-Andy Shevchenko
+This commit marks the hwmon pcf8591 driver as deprecated in Kconfig and
+documentation, and adds a Kconfig dependency to prevent building it
+alongside the new IIO PCF8591_ADC driver.
 
+> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+> index 37d8611932f1c..db22622ccdaaf 100644
+> --- a/drivers/hwmon/Kconfig
+> +++ b/drivers/hwmon/Kconfig
+> @@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
+>  source "drivers/hwmon/occ/Kconfig"
+> =20
+>  config SENSORS_PCF8591
+> -	tristate "Philips PCF8591 ADC/DAC"
+> -	depends on I2C
+> +	tristate "Philips PCF8591 ADC/DAC (deprecated)"
+> +	depends on I2C && !PCF8591_ADC
 
+[Severity: Medium]
+Does !PCF8591_ADC prevent SENSORS_PCF8591 from being built when
+PCF8591_ADC=3Dm?
+
+Both PCF8591_ADC and SENSORS_PCF8591 are tristate symbols.  In Kconfig,
+!m evaluates to m, so when PCF8591_ADC=3Dm (such as in allmodconfig builds),
+SENSORS_PCF8591 remains selectable and can still be built as a module.
+
+Because both pcf8591.ko and pcf8591-adc.ko export the same i2c:pcf8591
+modalias, building both modules causes them to compete to bind the same
+device at runtime.  Using PCF8591_ADC=3Dn instead of !PCF8591_ADC excludes
+SENSORS_PCF8591 whenever PCF8591_ADC is enabled as y or m.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-iio-pcf859=
+1-v1-v2-0-803462724b7a@qq.com?part=3D3
