@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973082;
-	b=zLsFBAFXRG/SerNYmMllk3er7fNskyVYItICISNr7R/XVflNR5Uykli1nxCPmtlqeFk3
-	 4mzoFJprsZG+FVz2hdg2o2z6MvSLmNHr7uf8tgL14O2pYvGV3g1ryuV/qlAwNW7FN3ZCs
-	 kDwOmwsG61xLLxIhkL289+bSQswEmHwjz7Q0BFBjGXfMDack8ewPygus1S/DOqsMQnvc1
-	 GicRtRYpyR7qrps3Z+OhxsbvyUWm0sOwwY4UoRq4bkyg57PGwLKbk18A882IPFM2tsEli
-	 qfUJ4cirINFHLqXOAGA0HlekggmrRSiQjN92K4i9rWsmUnF8eOWLcSMmI1w1V/apfqQ==
+	t=1796973209;
+	b=V9UOON1ChJh/dHFLQEdKOLBWJOisMQ/oMXNVuRkwPiHF92AsvF2vQiKu2O22Jrh+n5nu
+	 jhaffkSS5Z0Rw5z/JqqWCswuRNAa4vSNgaYuR/QMR24LUtO/2WOcVI6JDUgELUCtccRDR
+	 YG4azlEBhi/6eV+Qzl3U0wPM252FvJ+XiYXnX+VzNvE+HrxSdqkCnL5D9sytq73v+JhsD
+	 UXQMeMXKO9F9h0sb5HK3lXH+YbPNUK0/+ikYa5QedBViWyHtLSI7/8kxGeH3qlBWRqFnK
+	 IyKqOzBvSl9fRwUAoNM7Mg1e0wddXYgcxMKZkXtcHZnPrXfcSbXKXzl4PgNzjEVk5Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973082;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
-	b=TMmSJNsShMtLSStHZ2YBhPATuR3NwMOUv30VkqUZNWWMyWi9wkV7mZswBQUnQWPg5sDo
-	 NvCokj0LS4bTmvcmLsldIREsAlrw9xoY8yxCmWior6vjdN+W4a3RxiHE+fo+p8Gc3njaX
-	 gibGdYY7qRrlXl68gD4O7bmGALPp2mZZIr20lv5dTfComfgD6In+M05mcIb1P+mYDvCXi
-	 maMw358PnSVuWj5nhQPW26LVc3UeO7OVUcnlFLftXcdriPKkpZerfLorqATcl0tSnm3sb
-	 Cd1jGKEjnwGlD5j5vQFSJINSSD7LdusrI37Y4fa+Y6+iS0jUjkGaX7J54hWeWJxSoRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973209;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
+	b=1ecmYRBgFVSBo2495y15/jlCRnVnCC95eUHfKyKHYDmsOSQYY/pBsYtemLrLDZwM+K7S
+	 W+/Jbuvmpv2T3iZP9RetejgBshwNjrOUWNI9f8u11zABXIAT3rZwsCaHT3PgJ7LBi26fr
+	 0Cjq3Gt8Bpn5AEwVHlBrQyslIlem3bFK4+IjrheFOv0hBaebxZYo4v03hFC7iKO1pjfDJ
+	 mRdCNFUQQhWG32wKvPjxJ7zpV4Rw+dgxieP0Kr1LF+DuUDu+oYKt5kCombsy88hLTvGob
+	 2jOXnWPCiQ0CsjIr9Dq4PuGnARfV7hVeIePSL/oklkHGUdsHr+zJ6TAmhysXfVadjVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRbdFz+9;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA45606A327
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA45606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CBF606A327
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CBF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WRbdFz+9
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f11330e550so3269755ad.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 23:11:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQF9Xh9F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JXrRRZ2E
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uMLF368715
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=; b=GQF9Xh9FvfcYTQc6
+	WWbXB2AKpX3IhlAGZSY62PLJoEgWKQO9/fdg+XKr1zvP5hdbazkhffEyPzEzbEpM
+	Ue/tjpypUr8t0R+QSwOhvJAUMZEh1TcuTlYn9ztO7NwOka0VwW7n1qmT1hcy8md4
+	n5BRv09G8zXoxUMyM1flS4YrD8S/IdIMEcbW5JxvaS+O2oKGmBMVPOoFClNj6TGD
+	7zHbnxvF1CcmPR73SSpGI2HqA41b9mPCCI5JoIjdisNixxqWN9Itv3wNz7pJ/PDL
+	eg1VEehfiTEBh5k/V94daQoSuUdFyCAzosqddDY01VIdAKUt6Ebmoc75rJNQRKh9
+	mT+aLg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6bp9ay7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:13:27 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so550424a91.1
+        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 23:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973081; x=1797577881; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
-        b=WRbdFz+9e0aGPv5PH1Fee/5f9ohu2q2dyaYQm+/2iRlii/Lp6Bj62JAnx4ZTydUDaR
-         Q2jPzTsC4sYIQBMqDXHtrz+kzLtHzunb31O63diiJjcDO22a5SqalAq5ydeorPvnL6+S
-         f+X+Q2TPB1ZOfqaaLf++IzmC/wJTWsM80QGUqgoP/1NxMfweAlzxm4w6kD39boKVO3SV
-         MAwBDOD7tU3jxa4wKr+QoTK5akUKr6uCpODhiTkeuppzLhoyKWUTqSmOW9dOSPOiOIW4
-         MKyE4XQ+hK2+KPZhxzg0oUYv47SM3mU+Zhyt6inuxyhibxqEVytTjqtkq2tkmdAsjEp9
-         Hsmg==
+        d=oss.qualcomm.com; s=google; t=1796973206; x=1797578006; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
+        b=JXrRRZ2EyezFwzfVZ6FvLRo4F2WLOfkjw7UvML93DARZfxPUu7L68VGvriPiagIGAS
+         zdMpkAKWcIGFxph/drwSoTPitPQBx+A4GToGKd5dLXM+E2tl2cl+F3tmrqzN6KNQV/ZP
+         r6acvK0M8KKhBM/cXkip5pEQctJgJzktfb8EDv3jjXSjUbUrdnMUih9fO09VOpH5l9Uu
+         /2GKbxO6v4f4PYuzq2vkBtZmGvKnOSXEr4N7M3+L6p4F/xbYtRQfFBiKDHFNnaYwF/EB
+         lTu+NzlUST9zL4Coj//PhtG0jA7Y+yFgC6ytGhMn66iUBfwPweN+H+CsqOB5lvuP/HKu
+         EvRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973081; x=1797577881;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
-        b=PpOqqO2O8z2e+jbqYX5JXD8lvmbBxkov7UdObfW6YAdK2/tsWhsYzfzeizNWjgSP3r
-         7GjB472N/pw3jhLG9elxgu+5ZibCqsjHOJ34OID9HFrtNyLTCbVceCb52AE8ga4xTc/a
-         nU+lf9A66/dztwqgg+aLcAjcaoNGIbvp+r4NQb2Q2CeNaeUPVPwMF8xYbFPLrRB/krQu
-         JAgBaM5cWRsa6VSwZlAr/N3tNt0mcH4GWwDb1ZpjBwhB3DEhJEko2tcdw1WF7Ip7A8yM
-         irKv6YqUMUMHux9a7JOuHODVwaL5RbCqoBiDYiSnMSOCJtm1oTfnLreLzTsx042vujpH
-         SWig==
-X-Gm-Message-State: AB4q+uGsUjt1EwuFt3KdmBXJRgtVcoQC03xnmHXjxU0BB+fgMsvAZdw/
-	rjlFr3dl6KmHjHYUcBRAFNAtkfvmM2butY3qc4bi0OsORHlRAJPhDrKd
-X-Gm-Gg: AZFdTZeJdmVMwn2HLF/6/3+nkPDpZg5TPzSz0malqHZB2Lnc0z86RFlrDoM2pxGTXrq
-	NNARHAIWe6pj+QA3ej3IUBDe3FDsQDT/Suvp2dNtdbyzrdEfy0CmCTyz1q7KxOmFPmdd4fnZhRm
-	JXlyiYMMt8dMnyXvPb9bW9RaeqXXjgnrG3CTQ6Sc0EvcJ3CKlmWGKzjYnsa6mahc4dZwZiaysUd
-	KIACmFUqxrwZXz3wkao48LBV4VWUF3hjnheOnZdtG5F9B8lVPPDfPTH/vmCcD3b2a5zEydh47Aw
-	y04hwzlxpLgJJsHunFJxr4vY/93qpm/AGEnx53yYo3kqzIp0AZGfSfTRr1pnKefAnGTBZOZjyQJ
-	RVILLEqrxbgN/vZqKsc1AoLvz+VIFMwNnlH8G/SKDL6NId4jZI2IEwDOXSfrSBuITE7vF3YBOMz
-	CX6rZf/oOAp7HnHClLQhziihOic/LoiVOErzIJx0noUB07piPLRwWL74vN7exmkxYKbAj8EXx/r
-	giVrukU3GyDZ06s9wFWpZqUHxwqKRAzvjmV3EKANxtbg8Rr6C+aKLQjvO7YDODQBpoOlXnsnv9P
-	DymV6RPQl+3OhVUzS9I8amLH9YUlfvpHhlkT1LaemNzMsSTWHSHEZY9Qu8rfZ5oeZgMYxg==
-X-Received: by 2002:a17:902:cf0a:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f47bc637c2mr17625415ad.35.1796973081330;
-        Thu, 10 Dec 2026 23:11:21 -0800 (PST)
-Received: from [127.0.1.1] (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f5dsm9959485ad.36.2026.12.10.23.11.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:11:21 -0800 (PST)
-From: Mike Hsieh <mike.quanta.115@gmail.com>
-X-Google-Original-From: Mike Hsieh <mike_hsieh@quantatw.com>
-Date: Fri, 11 Dec 2026 15:12:39 +0800
-Subject: [PATCH v2] ARM: dts: aspeed: clemente: Remove nct3018y rtc node
+        d=1e100.net; s=20260707; t=1796973206; x=1797578006;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VDH7HMIyZMIjKVZCG5S1ufUvv6xVJho88hu7kOWuW9U=;
+        b=NbN8FveZxKhmVwTJ1EbnDN9JCVliKv4TMdmsJb8uH6qI5el2PoZtlgQkbsAMuBVRM2
+         6JNNvSWv23O2V13LITObojeZcig8ZD4yuZht3LA418EBJYmsstiCiz4JRrwy/iGSPwSn
+         +HxwHCo+QTq4TDS0l1wYifDwqpfK6rgaZgRZHrXyRRl+B764vg9VLK3GPrN0Pn95t/Fr
+         3DSEu8N70ZIMH5gFT+/5jpkm6l+CRXI1ZBeQj3LsVgwffpKD/EYV1GDpUO5+ZcS73FyM
+         RsBbsGqqlKBl9/5Pgw3ygQSrX9N83f4aYC6G9mj4qDLuFKSLuVv0A+OG+ii6oguDV/nB
+         lcMw==
+X-Forwarded-Encrypted: i=1; AL+hErEZPmautl4LoiHel579h7cbO0coPhNU1PoCH/vx8Vo7gL9DdtlFf+g5IScfYmkIC2UpRcDWbGzxqSQ6@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1VknlsN3EKoupP+rsS0tTZoUA7ZpIB74TlB2qRWU5eUxYyhFO
+	XoOpiRubxD4u6Xv0L2w5VutVCr+SE5Pd5UkN/G/PJwsYm2BRhGbWpqnQAaS8RPWHZsqH4ehYMlO
+	9GnJ3G0Co4pyv7nCQNq68v7JwcWJM3OJuMPdmGdX7Najs3fTBBZh2F7tCuRA+rhOV8L99rc0W
+X-Gm-Gg: AZFdTZfRX3lqg3Yajulf7QMboJhSEh0r1w6T6dJTHapBnDDTzoT1VvMoOHl2jM9XnaE
+	r8Nudy/ceKf+Q9GYiUqag1rHCS6h5JB53PwFrhuKrUK9UzJ92vb2qeP0nz/QHyZvaGfHFoKQ2uW
+	ESxHgCHbH4oxiAKjJgJbwes5NmAsdDJjcx79g8oZrm90Ram52gdUE0GcBmOQP0XRlkELnpbxzQ7
+	zhGcGdzXNW5SEmiH0q1CqZsYEzieI5nh38EIfD9gqJI4XhFEmQYLrO/Zn1sf/lcqHNOaEqp+04u
+	1aZms90vuXjoweL1JrHDgK8oIi/dwb6GhWNIMYx4PlW4O+lpdt18Tx8GDrUJetUV6Y7eDZDaUaC
+	6JIEByLQtC/1Fib4J+vBIlBBHqpQNSsBxpAPpNrVJVkrmxEHemZP/hmN0jy+JJxSYucPaRg8dMo
+	HEMPTSh5YDwxUqilGa2G7QQIqLa6coePgDAGFtbGQSb4pfTGIid61X2V95bBZzOA==
+X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1456996a91.24.1796973206209;
+        Thu, 10 Dec 2026 23:13:26 -0800 (PST)
+X-Received: by 2002:a17:90a:d60c:b0:3b8:adae:e1d0 with SMTP id 98e67ed59e1d1-3b8ba80a295mr1456967a91.24.1796973205656;
+        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
+Received: from [10.149.107.227] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm1099033a91.2.2026.12.10.23.13.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 23:13:25 -0800 (PST)
+Message-ID: <b5feaa62-4679-46ce-912a-c09bfba02d06@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 12:43:19 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,72 +116,256 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] remoteproc: qcom: pas: Add coredump support for
+ secondary processors
+To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
+ <20261126-oob-support-glymur-v4-3-ad4ec5dd4b0a@oss.qualcomm.com>
+ <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
+Content-Language: en-US
+From: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+In-Reply-To: <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-clemente-remove-rtc-v2-1-9c344714582b@quantatw.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23MQQ7CIBCF4as0s3YMUKHoynsYF3ScWhIBpVhNm
- t5d4sKVq5dv8f4FJs6eJzg0C2Se/eRTrFCbBmh08croL9WghDJSSYl048CxMGYOaa5TCLXujBD
- U7skQ1Oc98+Df3+rpXD3kFLCMmd2vJWz7vzVLlGh3A+nOds70/fHxdLG48tpSCrCuH9OULASzA
- AAA
-X-Change-ID: 20261211-clemente-remove-rtc-557600c39c6c
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, Cosmo Chou <cosmo.chou@quantatw.com>, 
- Potin Lai <potin.lai@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>, 
- Mike Hsieh <mike.quanta.115@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796973163; l=1303;
- i=mike_hsieh@quantatw.com; s=20260522; h=from:subject:message-id;
- bh=gji1JtQGfzrDyk+1mVGBcoWAqlkuoZQMZPG3Bmhe958=;
- b=qTe5nNHDywOkdbLfN4JGazhoDfLkJ9SF/bNUKrbl+x93Yk+5vtVG1xkMSg6NCXfOxOAkvrrk3
- jxpidL9voN4B2rcVneIcyRKOqPlQBLftj8Qa1ZyZkf0mq9ESb8LS+gG
-X-Developer-Key: i=mike_hsieh@quantatw.com; a=ed25519;
- pk=DRIErV0xX0KMBlR/irAsbuN4L3egitHbC8FHruUH4HE=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfXx4es9oy2U5Su
+ GHINXJXAh4Ost0l7308CPLqCUaMwjbZLxscgFym98Z1OcdQgPZrd8tRTLTP/c2Hr2oUNAyrozNP
+ Dh5ZuystA78YFq3kwLcLgOU4AtzNcjA=
+X-Proofpoint-GUID: qwBDSWwzF1ALr_OMy79K4rhudLAd1Odz
+X-Proofpoint-ORIG-GUID: qwBDSWwzF1ALr_OMy79K4rhudLAd1Odz
+X-Authority-Analysis: v=2.4 cv=f7Tdl+yM c=1 sm=1 tr=0 ts=6b1ba297 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=pyIlvafRIhIPxStTWMYA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyOCBTYWx0ZWRfXye8dZ1NDbSyT
+ IubsiFRC5G9OggF32fJzVGLCUZv6FsE61ikxGGZay0htGDwzAMJmjoALLZucrtJOS2wpj17DBVu
+ dcIwl0TEi1CQEkaY7EWsazH0HHM5bTAu25JctXQOQvbk6Rq8bQUaEC1Jh/jSioBrBMLOgGZHFzD
+ 9pgA1m1rl6Eb7HwYhFKQH3d+BJKdxLs8Vww3AaLqRU9yDBOzGWqnuOpoearRCpJC2wxLeJuYsv1
+ DO4O7TbYi6Iw4kJCSlHuPCawuW5xMHnFJ6vgxAfRry4C0CjeeNYNQwLL2vLPyCaddic8j1b1ZDX
+ NsbqEYis1q0CsK20nW3UtCDmLxascHgYN1Pcofinak3oP3AQp//vMH5sicWeOwDlxTlxXm4tL0X
+ a83aJ4mbbr6e5v9fpFQPDcaqyUBz/Oosv6NFGOk6dngiEc/DLtOi5aJ0VKJExv1jWWmcV7KhgI0
+ hHmsvcJ3mnyBPdwGe0A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110028
 
-From: Mike Hsieh <mike.quanta.115@gmail.com>
 
-The Clemente platform has a second source RTC chip (PCF85053A) that
-shares the same I2C address (0x6f) with the existing NCT3018Y.
 
-Remove the statically defined nct3018y RTC node from the device tree.
-The correct RTC driver will be dynamically detected and instantiated
-from userspace/early-init script at runtime.
+On 12/10/2026 12:08 AM, Mukesh Ojha wrote:
+> On Thu, Nov 26, 2026 at 12:43:56PM +0530, Anvesh Jain P wrote:
+>> Add coredump support for PAS remoteproc instances with a secondary
+>> processor by registering dump segments for both PAS firmware images and
+>> temporarily mapping their carveouts during collection. This is for debug
+>> dump collection and does not provide operational device recovery.
+>>
+>> Signed-off-by: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+>> ---
+>>  drivers/remoteproc/qcom_q6v5_pas.c | 81 +++++++++++++++++++++++++++++++++++---
+>>  1 file changed, 75 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+>> index 1e51371e445f..1e55b00357c8 100644
+>> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+>> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+>> @@ -138,6 +138,7 @@ struct qcom_pas {
+>>  	phys_addr_t region_assign_phys[MAX_ASSIGN_COUNT];
+>>  
+>>  	void __iomem *mem_region;
+>> +	void __iomem *secondary_mem_region;
+>>  
+>>  	size_t mem_size;
+>>  	size_t dtb_mem_size;
+>> @@ -185,6 +186,11 @@ static void qcom_pas_segment_dump(struct rproc *rproc,
+>>  	memcpy_fromio(dest, pas->mem_region + total_offset, size);
+>>  }
+>>  
+>> +static bool qcom_pas_has_secondary(const struct qcom_pas *pas)
+>> +{
+>> +	return pas->secondary_pas_id && pas->secondary_dtb_pas_id;
+>> +}
+>> +
+>>  static void qcom_pas_minidump(struct rproc *rproc)
+>>  {
+>>  	struct qcom_pas *pas = rproc->priv;
+>> @@ -611,21 +617,44 @@ static int qcom_pas_stop(struct rproc *rproc)
+>>  static void *qcom_pas_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
+>>  {
+>>  	struct qcom_pas *pas = rproc->priv;
+>> -	int offset;
+>> +	phys_addr_t base;
+>> +	void __iomem *region;
+>> +
+>> +	if (da >= pas->mem_reloc && len <= pas->mem_size &&
+>> +	    da - pas->mem_reloc <= pas->mem_size - len) {
+>> +		base = pas->mem_reloc;
+>> +		region = pas->mem_region;
+>> +	} else if (da >= pas->mem_phys && len <= pas->mem_size &&
+>> +		   da - pas->mem_phys <= pas->mem_size - len) {
+>> +		base = pas->mem_phys;
+>> +		region = pas->mem_region;
+>> +	} else if (da >= pas->secondary_mem_reloc &&
+>> +		   len <= pas->secondary_mem_size &&
+>> +		   da - pas->secondary_mem_reloc <= pas->secondary_mem_size - len) {
+>> +		base = pas->secondary_mem_reloc;
+>> +		region = pas->secondary_mem_region;
+>> +	} else if (da >= pas->secondary_mem_phys &&
+>> +		   len <= pas->secondary_mem_size &&
+>> +		   da - pas->secondary_mem_phys <= pas->secondary_mem_size - len) {
+>> +		base = pas->secondary_mem_phys;
+>> +		region = pas->secondary_mem_region;
+>> +	} else {
+>> +		return NULL;
+>> +	}
+>>  
+>> -	offset = da - pas->mem_reloc;
+>> -	if (offset < 0 || offset + len > pas->mem_size)
+> 
+> 
+> I would have preferred the older way of checking via offset.
+> 
+> You may need a secondary_pas_id check before doing the range check
+> for secondary memory range check.
+> 
+> 
+>
 
-Signed-off-by: Mike Hsieh <mike.quanta.115@gmail.com>
----
-Changes in v2:
-- Fix Signed-off-by to match the sender address
-- Link to v1: https://lore.kernel.org/r/20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com
----
- arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts | 5 -----
- 1 file changed, 5 deletions(-)
+Ack, I will use offset-based range checks and check secondary_pas_id
+before checking the secondary ranges.
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
-index 820d39a92974..51e90a4fba0e 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
-@@ -958,11 +958,6 @@ io_expander3: gpio@21 {
- 			"",
- 			"";
- 	};
--
--	rtc@6f {
--		compatible = "nuvoton,nct3018y";
--		reg = <0x6f>;
--	};
- };
- 
- &i2c7 {
+>> +	if (!region)
+>>  		return NULL;
+>>  
+>>  	if (is_iomem)
+>>  		*is_iomem = true;
+>>  
+>> -	return (__force void *)pas->mem_region + offset;
+>> +	return (__force void *)region + (da - base);
+>>  }
+>>  
+>>  static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *fw)
+>>  {
+>>  	struct qcom_pas *pas = rproc->priv;
+>> +	const struct firmware *secondary_fw;
+>>  	struct resource_table *table = NULL;
+>>  	size_t output_rt_size;
+>>  	void *output_rt;
+>> @@ -635,7 +664,25 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
+>>  	ret = qcom_register_dump_segments(rproc, fw);
+>>  	if (ret) {
+>>  		dev_err(pas->dev, "Error in registering dump segments\n");
+>> -		return ret;
+>> +		goto cleanup_dump_segments;
+>> +	}
+>> +
+>> +	if (pas->secondary_pas_id) {
+>> +		ret = request_firmware(&secondary_fw,
+>> +				       pas->secondary_firmware_name, pas->dev);
+>> +		if (ret) {
+>> +			dev_err(pas->dev, "failed to request secondary firmware: %d\n",
+>> +				ret);
+>> +			goto cleanup_dump_segments;
+>> +		}
+>> +
+>> +		ret = qcom_register_dump_segments(rproc, secondary_fw);
+>> +		release_firmware(secondary_fw);
+>> +		if (ret) {
+>> +			dev_err(pas->dev,
+>> +				"failed to register secondary dump segments: %d\n", ret);
+>> +			goto cleanup_dump_segments;
+>> +		}
+>>  	}
+>>  
+>>  	if (!rproc->has_iommu)
+>> @@ -667,7 +714,7 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
+>>  	ret = IS_ERR(output_rt) ? PTR_ERR(output_rt) : 0;
+>>  	if (ret) {
+>>  		dev_err(pas->dev, "Error in getting resource table: %d\n", ret);
+>> -		return ret;
+>> +		goto cleanup_dump_segments;
+>>  	}
+>>  
+>>  	kfree(rproc->cached_table);
+>> @@ -676,6 +723,11 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
+>>  	rproc->table_sz = output_rt_size;
+>>  
+>>  	return ret;
+>> +
+>> +cleanup_dump_segments:
+>> +	/* rproc_fw_boot() skips resource cleanup when firmware parsing fails. */
+>> +	rproc_coredump_cleanup(rproc);
+>> +	return ret;
+>>  }
+>>  
+>>  static unsigned long qcom_pas_panic(struct rproc *rproc)
+>> @@ -748,11 +800,27 @@ static void qcom_pas_coredump(struct rproc *rproc)
+>>  {
+>>  	struct qcom_pas *pas = rproc->priv;
+>>  
+>> +	if (list_empty(&rproc->dump_segments))
+>> +		return;
+>> +
+>>  	pas->mem_region = qcom_pas_ctx_map(pas->pas_ctx);
+>>  	if (!pas->mem_region)
+>>  		return;
+>>  
+>> +	if (qcom_pas_has_secondary(pas) && !pas->secondary_mem_region) {
+>> +		pas->secondary_mem_region =
+>> +			qcom_pas_ctx_map(pas->secondary_pas_ctx);
+> 
+> nit: wrap this in previous line..
+> 
+>> +		if (!pas->secondary_mem_region)
+>> +			dev_err(pas->dev, "unable to map secondary memory for coredump\n");
+> 
+> this is redundant.
+>
 
----
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
-change-id: 20261211-clemente-remove-rtc-557600c39c6c
+Ack,  will change this accordingly.
 
-Best regards,
+> 
+>> +	}
+>> +
+>>  	rproc_coredump(rproc);
+>> +
+>> +	if (pas->secondary_mem_region) {
+>> +		iounmap(pas->secondary_mem_region);
+>> +		pas->secondary_mem_region = NULL;
+>> +	}
+>> +
+>>  	iounmap(pas->mem_region);
+>>  	pas->mem_region = NULL;
+>>  }
+>> @@ -1276,6 +1344,7 @@ static void qcom_pas_remove(struct platform_device *pdev)
+>>  		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
+>>  
+>>  	rproc_del(pas->rproc);
+>> +	rproc_coredump_cleanup(pas->rproc);
+>>  
+>>  	if (pas->tmd_inst)
+>>  		qmi_tmd_exit(pas->tmd_inst);
+>>
+>> -- 
+>> 2.34.1
+>>
+> 
+
 -- 
-Mike Hsieh <mike_hsieh@quantatw.com>
+Best Regards,
+Anvesh
 
