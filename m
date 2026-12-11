@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797022152;
-	b=klFUB/pu82TcYQ3l+P1i+F929zVSXuty8Vv+whNCC/CSHY7VzfGGRq30z4KQglIDnOt5
-	 T4sgaiU0oNaksqMCyk+TT10t/HpcmMHk5q7jrpaNeVrlvW6SJMFB3hz6kPBXkf8fEoujN
-	 9d3fvBLXoNf30DoHDurhjIGCOSj1GA3MCB9IhOLSf/KNwNIFj3zjJrTLHj84Iod+9rCcc
-	 yp0U/Db1HvMhbwE6QTJ05oq3c6dWmmKpCV+GOaGixhc8yNZI5+ChcH6Ubf2Cl6fQSEIS5
-	 /s5vpEHbKQ+ryi2ublqhY5hDnSoLh1bqAA6tG8ui8mDRBLcVxaTD4bE+O44ooHyKCrQ==
+	t=1797022313;
+	b=31It4pq1fcQk4v/wXlMtONoYREOgZza1W/phPnPZ3+ATVjAtP6SZYvQUIr5fB9aAgzRI
+	 xh9BiIEyNgmWYVz+vOAhs30Fhi+7abKmMtGm2d2D3KKzCioe6fBf5jScQTy8/pKZp1c3e
+	 WCuH2ZuTMOt/My9/asSz005Sdnu9Y1QBEURs7M2fAEd655M4MAKJkWWT8y0xFRNOI9jYS
+	 W7IAERBFMvLvCzAtZ2NrOsNN1blNAO6Zp8sUL/Iklk0wvAy3nTmDtqOn6k5nXGF9BENlr
+	 PTM8Ag7LBc1jlhpDYBds6DawwmU3/IjFUhc9Ao0f0T1qPjD2EkGUJH6KqWX4iEXHgCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022152;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iQgbBzVDg+5SWCAuNrbnYNjg2u9Dj7P9+q2n0RmQAN4=;
-	b=lxtYV+YGlEB+jI4+tDE8wTaWzLMxQXp+DE/qlCmXS9l366aP50adZrg4FqtBVXh2ZqME
-	 ojQf/kgWr1wXN3xFCMzRT43SneRSdMApiINCe2tgaBhH0jTTs4yEau/B5CXDQ6cZn+CkU
-	 iFNrb4kvQqqQjJhedgoXjPs64Wr3Y12hh7KVX+8r/aG0rDi2LgJQAEhPvrNNLRiCfRsil
-	 CAG3utF/d6DPPaMJZGZHUYBynMfSE9TIhuXMJvaJM5OnhkcV9dZj5dIyfSWjLYMEMD8yI
-	 IAd0UG7NfzRKLi3luS/jjyNaGNp0czSuy2GvOBAb8BBmP94y6VjK/8eYyQPgoJ85jCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022313;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=sME1yOsw49nUbY5EjSqIyKIjyMbqvtcM9qC6tLWtQyQ=;
+	b=SDFlJN+dD0MiFm1uVirX93bbUv6fKw+OyJP/bqRm4ORBXFggtiaZYRsY+L0S0Ji9lSjM
+	 gVPb3jsxtbtubr5d98e7PnHwwTHU47yvVxMG8/ADlV0PtqOmnmPkle7Xtqs3eq8xOyBa3
+	 LAYTe7KgB/gGVg0zOjDKifog6t2F9iYjsLHgif1AqQeozMqO2Ql+Wz15VbildBSO4+14W
+	 9AaheqbiitN3mdkVVAptRlu12tmwMi0LoihbXaITMoHnNYHGs9KR1+tC4n5/jznxftzSA
+	 /twAh1Jk/LQy28Lbd5JVjeEadsVryxBlyWmcp4FW2IbDFA9qv/25Y5Vrz6h9fXcoxVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+i6k96t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=true.cz;
+	spf=pass smtp.mailfrom=true.cz;
+	arc=none smtp.remote-ip=178.217.244.18
+Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C375B606A698;
-	Fri, 11 Dec 2026 20:49:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+i6k96t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55ADF1F01563;
-	Fri, 11 Dec 2026 20:49:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797022152;
-	bh=iQgbBzVDg+5SWCAuNrbnYNjg2u9Dj7P9+q2n0RmQAN4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i+i6k96tdJnbNaTu+B+Qr0X3X4jTs5Hd87FHkJf3itJHZOmFi9UWb3M8ptklNO4O2
-	 DppkDXerotQ1stkbsEo6VN5X8LRs2xgqbr+YGA/g7wcJOy8O26HTQn+KSh+b4v4j6u
-	 3+vljnt38u+ec6Hac+MKebmmbbfzoZJk9n+0OpvIOMWweKqJ8GShpFUWkPLAj5zEah
-	 84QhMfUBB+7c1Ibpd7hBArUZaeWREqfbRpybLjnBPjPKDEG040EXcxG12EpWbjaW58
-	 y13PCMn2lu4HdfnssLcu4NuFTedbv8PRHPQd042TRRtAnkbO9+I4u0YnVKIyqUXzCa
-	 M7TNEU1/fAS3g==
-Message-ID: <sashiko-outbox-264581@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 19/20] dmaengine: ti: k3-udma-v2: Update glue layer
- to support PKTDMA V2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-dma-upstream-v13-v14-19-016c68ce1fba@ti.com>
-References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-19-016c68ce1fba@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D92606A325;
+	Fri, 11 Dec 2026 20:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D92606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
+Received: from meh.true.cz (meh.true.cz [108.61.167.218])
+	(Authenticated sender: petr@true.cz)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 3A58B18343;
+	Fri, 11 Dec 2026 21:51:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
+	t=1797022302; bh=LBuhWHNklEgsZBnqXTL13+sASPMEUO565Dv+I1cgLjU=;
+	h=From:Subject:Date:To:Cc;
+	b=G6OD70GDrpJ7clA+Kht3FBcAfl5uHXd89n28M3ep+Na5Egev4t2Oyz/FubfyASd4u
+	 hb5DYozNbb+9WueRvtYfzet9VagX34xQge4FfrF+4pJkfU172EFPlx9YKu8eXP7V3t
+	 DJjXrehEjqpfYPGIUMKpTFqU1/Y4nBVsaK7sDwNY=
+Received: 
+	by meh.true.cz (OpenSMTPD) with ESMTP id c394385d;
+	Fri, 11 Dec 2026 21:34:23 +0100 (CET)
+From: =?utf-8?q?Petr_=C5=A0tetiar?= <ynezz@true.cz>
+Subject: [PATCH v3 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Date: Fri, 11 Dec 2026 21:51:35 +0100
+Message-Id: <20261211-submit-iio-testing-icp20100-v3-0-c4491aab3628@true.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,181 +56,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:49:11 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3MMQ7CMAwAwK9UnrGIE6kDX0EMcWpaD6RVHBBS1
+ b9jEOMtt4NJUzG4DDs0eanpWh3pNEBZcp0FdXJDDHGkSAHtyQ/tqLpiF+taZ9SyxUAhoHCmUXJ
+ KEzH4sDW56/u3X29uzibILdeyfE8/zv8DjuMD/7JIdosAAAA=
+X-Change-ID: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Petr_=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3471; i=ynezz@true.cz;
+ h=from:subject:message-id; bh=LBuhWHNklEgsZBnqXTL13+sASPMEUO565Dv+I1cgLjU=;
+ b=owJ4nAFtApL9kA0DAAoBWO4SDzDMAtMByyZiAGscYlo8ovlVISbi+l6vFNBN0FDEYThtwJNJj
+ P234JsJz2d4fIkCMwQAAQoAHRYhBDwHo9tHpGGQibaN9ljuEg8wzALTBQJrHGJaAAoJEFjuEg8w
+ zALT7OwP/3d7fPQeAhS7aDTxgNdwZVbuujpnoXTWhKYjkMGRF/Lay2KFlLSm7MK1RQ6w/umhorw
+ O4tTehtI1P06o+lWzwswZAK2+ESzCfTep8PS8DUEIj87IApptsxeJXCnz0Faa6LdkFrrc6XxUoE
+ +K3nTmPTVG1Ev3yEPtJR99EalY3uikhYcOc3wzS2Dg/RAkBi1qLPLpIOjpAVv69xH2T3KfqztR9
+ WMU+Mm+AhJuBriu9OIY0XTxDgZO+JBbx07J5zW6pkw9mTugoXlzF66Y2eFYteDQygvSez0vtbld
+ 8sOFh8voHOOgCXQ5cLRn1VxwuwcjrZSTjcKL54MhPpNZIxGXHYUA7r5/Cx6ddCZY4PmkP7GAvr0
+ 2XIdAyI51img35yT3PhNTz00RLgex+PwEd0wUvKxNr8E5IXp/2KJv3jEhqDG0fhFfBZayFplqBv
+ 8Gu2/gijlt65f5+FAHPi4gzcmhqo6/yKA79fM9leXxRJKa5yWKhhMIuIzL1hdeMkGAJBDEXLnL+
+ OA+YVNTj7FUh4ko2FziMmU4XHGXPxn2SNOUr/nGz5Ob+VOpx8OgRbD3EuvstZDXbiIGmAM4PQP0
+ pkMOIytgSkOzc0HfpppOARXIlO2LtaVhJPdpou9FxqOSvO8xb6waHWaGe7NosHqy6MlvK86Mzrf
+ 4qwcLvJUBsdWKtF+kl0EwnQ==
+X-Developer-Key: i=ynezz@true.cz; a=openpgp;
+ fpr=78B6D91CC0955D007EC740AC1F2152094BA2692F
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dmaengine: ti: k3-udma-glue writes PEER_RT_EN on PKTDMA V2 in
-  disable paths
-- [Medium] dmaengine: ti: k3_udma_glue_cfg_rx_chn() writes TX-only bits
-  to RX RT_CFG
-- [Low] dmaengine: ti: k3-udma-v2: unused IRQ includes and inaccurate
-  commit message
-- [Low] dmaengine: ti: k3-udma-glue breaks xudma_*() encapsulation for
-  PKTDMA V2
---
+This series adds Device Tree bindings and an IIO driver for the TDK
+InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 
-commit 594e926fdddfc9a16e0efc390bea0f9f8ba1bbab
-Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+The driver exposes direct single-shot pressure and temperature reads
+(raw, scale, and offset) using forced Mode 4 conversions.
 
-dmaengine: ti: k3-udma-v2: Update glue layer to support PKTDMA V2
+This is a separate driver rather than an extension of icp10100 because
+the two devices differ substantially: ICP-10100 uses 16-bit commands
+with CRC-8 over raw I2C and non-linear OTP compensation in software,
+whereas ICP-20100 is an 8-bit register-mapped part with on-chip
+compensation, linear 20-bit output, and a FIFO. A combined driver would
+only share basic setup and registration while still needing separate
+initialization, measurement, and conversion paths.
 
-This commit updates the K3 UDMA glue layer to support PKTDMA V2 without
-TISCI by programming channel and RX flow configuration registers directly
-and using hardware autopair and teardown sequences.
+Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+Device Tree). The Rev A OTP boot path was exercised via out-of-tree
+KUnit tests rather than Rev A silicon.
 
-> diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-> index d25f8f46a4301..681e084f8893e 100644
-> --- a/drivers/dma/ti/k3-udma-glue.c
-> +++ b/drivers/dma/ti/k3-udma-glue.c
+Signed-off-by: Petr Štetiar <petr.stetiar@prplfoundation.org>
+---
+Changes in v3:
+- cover letter: explain why ICP-20100 is a separate driver rather than
+  extending icp10100 (Andy Shevchenko).
+- dt-bindings: reference /schemas/spi/spi-peripheral-props.yaml#, switch
+  from additionalProperties: false to unevaluatedProperties: false,
+  constrain spi-max-frequency to 12000000 Hz per DS-000416, allow
+  spi-3wire and SPI mode 3 (mutually dependent spi-cpol/spi-cpha), and
+  add an SPI example (Conor Dooley).
+- Link to v2: https://lore.kernel.org/r/20261210082543.654036-1-ynezz@true.cz
 
-[ ... ]
+Changes in v2:
+- Resend with the intended hardware-tested revision (v1 was sent by
+  mistake from an older snapshot of the branch).
+- dt-bindings: document supported buses (I2C, I3C, SPI) and INT pin
+  electrical properties (open-drain, active-low); drop Conor's v1
+  Acked-by due to these description changes.
+- iio: pressure: icp20100:
+  - Drop unneeded <linux/mod_devicetable.h> include (Uwe Kleine-König).
+  - Retry the wake-up write up to 5 times regardless of error code
+    (addresses Sashiko AI review remark on -EIO wake-up NACK).
+  - Defensively wait for MODE_SYNC_STATUS after switching to Mode 4
+    standby before flushing the FIFO (per Sashiko AI review; likely not
+    strictly required on the normal post-probe standby path, but cheap
+    and guards error recovery while the 8 kHz clock domain syncs).
+  - Mark FIFO data registers (0xfa..0xff) as precious, mask and clear
+    interrupts at init, enter standby at init exit, log unexpected
+    DEVICE_ID/VERSION, and wait 5 ms after enabling supplies.
+- Link to v1: https://lore.kernel.org/r/20261209165318.3819642-1-ynezz@true.cz
 
-> @@ -528,21 +546,39 @@ int k3_udma_glue_enable_tx_chn(struct k3_udma_glue_=
-tx_channel *tx_chn)
->  {
->  	int ret;
-> =20
-> -	ret =3D xudma_navss_psil_pair(tx_chn->common.udmax,
-> -				    tx_chn->common.src_thread,
-> -				    tx_chn->common.dst_thread);
-> -	if (ret) {
-> -		dev_err(tx_chn->common.dev, "PSI-L request err %d\n", ret);
-> -		return ret;
-> -	}
-> +	if (tx_chn->common.udmax->match_data->version =3D=3D K3_UDMA_V1) {
-> +		ret =3D xudma_navss_psil_pair(tx_chn->common.udmax,
-> +					    tx_chn->common.src_thread,
-> +					    tx_chn->common.dst_thread);
-> +		if (ret) {
-> +			dev_err(tx_chn->common.dev, "PSI-L request err %d\n", ret);
-> +			return ret;
-> +		}
-> =20
-> -	tx_chn->psil_paired =3D true;
-> +		tx_chn->psil_paired =3D true;
-> =20
-> -	xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
-> -			    UDMA_PEER_RT_EN_ENABLE);
-> +		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_PEER_RT_EN_REG,
-> +				    UDMA_PEER_RT_EN_ENABLE);
-> =20
-> -	xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-> -			    UDMA_CHAN_RT_CTL_EN);
-> +		xudma_tchanrt_write(tx_chn->udma_tchanx, UDMA_CHAN_RT_CTL_REG,
-> +				    UDMA_CHAN_RT_CTL_EN);
-> +	} else {
+---
+Petr Štetiar (2):
+      dt-bindings: iio: pressure: add InvenSense ICP-20100
+      iio: pressure: add driver for InvenSense ICP-20100
 
-[Severity: Medium]
-Should k3_udma_glue_disable_tx_chn() and k3_udma_glue_disable_rx_chn() also
-guard their UDMA_CHAN_RT_PEER_RT_EN_REG writes on K3_UDMA_V1?
+ .../bindings/iio/pressure/invensense,icp20100.yaml |  84 ++++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/pressure/Kconfig                       |  11 +
+ drivers/iio/pressure/Makefile                      |   1 +
+ drivers/iio/pressure/icp20100.c                    | 551 +++++++++++++++++++++
+ 5 files changed, 654 insertions(+)
+---
+base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+change-id: 20261210-submit-iio-testing-icp20100-eba16ea33d1b
 
-On PKTDMA V2, hardware autopair manages peer enable/disable and
-udma_v2_reset_chan() only clears UDMA_CHAN_RT_CTL_REG.  Without the guard,
-both disable functions unconditionally write 0 to
-UDMA_CHAN_RT_PEER_RT_EN_REG on V2, including during am65_cpsw_nuss probe
-before channels have been enabled or autopaired (and after
-UDMA_CHAN_RT_CTL_REG has already been cleared in
-k3_udma_glue_disable_tx_chn()), risking PSI-L peer access timeouts or
-unintended peer state changes.
+Best regards,
+-- 
+Petr Štetiar <ynezz@true.cz>
 
-k3_udma_glue_dump_tx_rt_chn() and k3_udma_glue_dump_rx_rt_chn() also
-unconditionally read UDMA_CHAN_RT_PEER_RT_EN_REG when debug logging is
-enabled.
-
-[ ... ]
-
-> @@ -728,11 +773,24 @@ static int k3_udma_glue_cfg_rx_chn(struct k3_udma_g=
-lue_rx_channel *rx_chn)
->  	req.rx_chan_type =3D TI_SCI_RM_UDMAP_CHAN_TYPE_PKT_PBRR;
->  	req.rx_atype =3D rx_chn->common.atype_asel;
-> =20
-> +	if (!tisci_rm->tisci) {
-> +		u32 val =3D 0;
-> +
-> +		if (!rx_chn->common.epib)
-> +			val |=3D UDMA_CHAN_CFG_FILT_EINFO;
-> +		if (!rx_chn->common.psdata_size)
-> +			val |=3D UDMA_CHAN_CFG_FILT_PSWORDS;
-> +
-> +		xudma_rchanrt_write(rx_chn->udma_rchanx, UDMA_CHAN_RT_CFG_REG, val);
-> +
-> +		return 0;
-> +	}
-> +
-
-[Severity: Medium]
-Are UDMA_CHAN_CFG_FILT_EINFO and UDMA_CHAN_CFG_FILT_PSWORDS valid bits for
-an RX channel's UDMA_CHAN_RT_CFG_REG?
-
-Across the TI DMA definitions (such as TISCI_UDMA_RCHAN_VALID_PARAMS vs
-TISCI_UDMA_TCHAN_VALID_PARAMS), FILT_EINFO and FILT_PSWORDS are TX-only
-channel configuration fields, while RX EINFO and PSINFO presence are
-configured per-flow in UDMA_RX_FLOWRT_RFA (which k3_udma_glue_cfg_rx_flow()
-and pktdma_v2_alloc_chan_resources() already program).  Writing those TX
-bit positions into RX UDMA_CHAN_RT_CFG_REG when epib is false or
-psdata_size is 0 risks misconfiguring unrelated RX channel settings.
-
-Also, unlike k3_udma_glue_cfg_tx_chn() and k3_udma_glue_cfg_rx_flow(),
-k3_udma_glue_cfg_rx_chn() zeroes and populates the entire TISCI req struct
-before checking !tisci_rm->tisci.
-
-[ ... ]
-
-> @@ -781,8 +839,11 @@ static int k3_udma_glue_cfg_rx_flow(struct k3_udma_g=
-lue_rx_channel *rx_chn,
->  	}
-> =20
->  	if (xudma_is_pktdma(rx_chn->common.udmax)) {
-> -		rx_ringfdq_id =3D flow->udma_rflow_id +
-> +		if (tisci_rm->tisci)
-> +			rx_ringfdq_id =3D flow->udma_rflow_id +
->  				xudma_get_rflow_ring_offset(rx_chn->common.udmax);
-> +		else
-> +			rx_ringfdq_id =3D flow->udma_rflow_id;
->  		rx_ring_id =3D 0;
->  	} else {
->  		rx_ring_id =3D flow_cfg->ring_rxq_id;
-
-[Severity: Low]
-Should xudma_get_rflow_ring_offset() return 0 for K3_UDMA_V2 instead of
-bypassing it here with an if (tisci_rm->tisci) check?
-
-On PKTDMA V2, udma_v2_probe() allocates a single unified ring array of size
-ud->rflow_cnt, so xudma_get_rflow_ring_offset() currently returns an
-incorrect offset (ud->tflow_cnt) on V2 and this check conflates hardware
-ring layout with TISCI presence.
-
-Similarly, this patch reaches directly into udmax->match_data->version in
-six places across k3-udma-glue.c instead of adding an xudma_*() helper in
-k3-udma-private.c alongside xudma_is_pktdma().
-
-> diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-pr=
-ivate.c
-> index dcc70888c6bf3..bbca0e8bf7299 100644
-> --- a/drivers/dma/ti/k3-udma-private.c
-> +++ b/drivers/dma/ti/k3-udma-private.c
-> @@ -3,6 +3,10 @@
->   *  Copyright (C) 2019 Texas Instruments Incorporated - http://www.ti.com
->   *  Author: Peter Ujfalusi <peter.ujfalusi@ti.com>
->   */
-> +#include <linux/irq.h>
-> +#include <linux/irqchip.h>
-> +#include <linux/irqdomain.h>
-> +#include <linux/interrupt.h>
->  #include <linux/of.h>
->  #include <linux/of_platform.h>
-
-[Severity: Low]
-Are these four IRQ headers used anywhere in k3-udma-private.c?
-
-None of the symbols in this file require them, and k3-udma-private.c is
-textually included at the bottom of k3-udma-common.c after MODULE_LICENSE.
-The commit message also lists "Direct IRQs" as one of the updates, even
-though direct IRQ lookup was already added in commit "dmaengine: ti:
-k3-udma-v2: Add support for PKTDMA V2" and this patch makes no functional
-IRQ changes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
-am-v13-v14-0-016c68ce1fba@ti.com?part=3D19
