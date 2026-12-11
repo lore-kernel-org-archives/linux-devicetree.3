@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986663;
-	b=o2krRCyjs2R6Om1S32Oj+2Dh+LWSvOxAYiGSy84ujdjgFmBwwXtKK4htcOmee2rvCOaN
-	 cWPRHPLpbyvS3+Tm1VAzDCxFUQIpo5YD6xOyVw4SQ+V2pALjR33m/GAX3YOfGo9KG+q2j
-	 XMY1OWVjy7IG73rgopE5TnXAGIz69bYOwrS/kB8siT+D8zzN6JH5Exjo2B35oWFb/IuwV
-	 hsa5aPRkofNXzD1GLq79n6nYFkTb696XoOGt63jfUtqXRmptsrfFaZU0dep6x0kB5XHNA
-	 FiqcQkiGN3mpUJ03QYT0BaF1Qvv4Rrb3CyiI/uiuXVhk6la9snFOCsJhFHKmQgmBixg==
+	t=1796986679;
+	b=t3yL+pUFr7jsCRnCuS6n/jAyvKV656Bcbq3hR+I7U6wfaWwtCGr8YgNxksMKdSNa2Ec2
+	 98lfFo6qqUtNXGh0f9HTdrlPnUA6xOABVH7cwj/HaD2aSmmGmBVG0dlfSslqp5xxQC/QS
+	 NWyTlzj8XG5Iv1zRNjpky/fXel87Xpmq68LuqdrqfnSnZwMtwXLNpC9AIGr/8kV8MJEpO
+	 wqdL5vOLUHwi8vm/+Y9ywx4l7K8u5wLi84nPUD6YTm5cHFAX70CWpmlFxMOVAy8idu4Hg
+	 DDFzt1BmxDmx8ZCHvtCGlbjRtotI1/Y2mjgs0Lh+Svwf7KQsbGjYqx22N3yDklo29qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986663;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qITgPs0k45hLyghGCgxg45dQg12Hz+ABIA9oaD+9fHI=;
-	b=Tptv9n6NvmutPE0GuQbWUy9/6bM1aiQOc2svDVlUJMeBzLMD6cVEQvtX7W/23vXuT4d2
-	 qwNjnFiKVHvxjtLMtxVHKQ3xLJaek4AvAKZaeoKfjFnSebb+5O25x/zY/zyKfJaoMH2F5
-	 546mFy/Yv2nNiyXytL9LEIKOjEGIa/VhEajGAEhMo9eLU7rjfu/I+GpWKRm49spsIZ6o4
-	 8bAD6sVUcA36Nl0SboXun6f7LOuLyoF0mG66ANlWB1X1WY0aspg07F+eeoZH5XACdF+f+
-	 76EzwUUugf4O3LCRzQbHlWxV/7zWT0+OFnoFp1xwWy/Ygekhx7N0J8jYhz8uS7fPfxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986679;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
+	b=1goegUKd5g/Dq3uT3P9+MfrB1Y7GuTjHeAeuCGnxhEiv9udoJsYx6wMU1vBFbNZetNez
+	 O+zaJx5NtBQYJBbdSQqRA9xkeXpNgkzhJ9VApfDqmOMkYY2iJcd7w+FTKIsg7A8ZFN4SM
+	 fxFApfkhIIvs5sQO06zePFUBKApzVpmWOAK6wI8hSz416e779oC2XynXuBeaR7ARHguNA
+	 ZMmt5/dzqU4Wkz2zlsbEnOhMK5k0fD+OS9hm34Dcfy0fcvVmzvi2lQDk8ZlWZw9lnwlDb
+	 Gan0CPBgzHc97kjM8a3aOUsHFLJCj5cEFN6sOiGJNjusv5wq54jbCIQEGxzBLf0KKbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8KEZqth;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2834606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 10:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40ED606A31A;
+	Fri, 11 Dec 2026 10:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8KEZqth
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AB11F0092B;
-	Fri, 11 Dec 2026 10:57:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C682C1F0092B;
+	Fri, 11 Dec 2026 10:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986663;
-	bh=qITgPs0k45hLyghGCgxg45dQg12Hz+ABIA9oaD+9fHI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k8KEZqthVTn6aZq3Z53cEG/GT36sml5zUE0slAIIiSNXPP7CXk5NC/BR4XoppkKZi
-	 WIDMZowjtAAeEmhuDNOhdg0NsSl3sgVwSXii8w6fa9anSakJYirMP76Mn9YozMFtUw
-	 itQp7bzPrl0qg0/gIDOzfVAov3eQ+cyigMa/CUZuBrqITx6hgtOl4EhlCPdtjfzejO
-	 u3gEAzpwLX0hCBj3aSZN2xR9RB7pZuLxvhV3UhUX2j4yAfYk/qwuQ+WSkNHJqYoz26
-	 wK27sdWh4z6BoWioCXIiPz+1f3sx4Q8MoMfiY53zkPzlsohNhaQFsomiddI5bbfCQQ
-	 6WHFSksyo80FA==
-Message-ID: <sashiko-outbox-263188@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ARM: dts: aspeed: baliisland: add Facebook
- Baliisland BMC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Yin" <peteryin.openbmc@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
-References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
- <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796986679;
+	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ghUoRPVPgFe3butv/OfQVdOPqWvQrAX9FKXqTBm3LDEBTeE24MTD/rb6hVWd/58ZX
+	 lmtnYBk8xeZNoPDgMMiLEFLOVj2dJwKjNm5C7BeMS3zMbcg0FCOuPYBuLpDT8StLn/
+	 LYgP92DS+Lsmg0t2agmxvyoj6Y9ra9SCJlOhITuTGGIk2VqJGazWQuHHQWBn7xJ+wK
+	 D4d7jL/x1gXa8LNN/cb+KViJho3zLoBGGXkGe/80PEu1DOELAmhD0iN7LlHyTA9l2G
+	 CoW6C5lh4c6n2+zaO400fHg+89FUb6tSa+6+6EzMKznvVHoHjfDO5kdt8ZM2ZeIKpy
+	 SZcgUJfPPQrfg==
+Date: Fri, 11 Dec 2026 11:57:56 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: linux-kernel-dev@aliel.fr
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
+Message-ID: <axvWDdU2ODQZtEHk@monoceros>
+References: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,118 +61,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:57:42 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="n77hwyd5ha4t3b2l"
+Content-Disposition: inline
+In-Reply-To: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ARM: dts: aspeed: i2c1..i2c15 use clock-frequency instead of
-  bus-frequency
-- [Medium] ARM: dts: aspeed: i2c4 mctp@18 lacks mctp-controller on bus
-  or muxes
-- [Medium] ARM: dts: aspeed: mac2 rmii3 pinmux conflicts with GPIOC0 and
-  GPIOD3
-- [Low] ARM: dts: aspeed: standby-power-regulator uses deprecated
-  non-generic name
---
 
-commit 43ccfd439058afd4ef61093ce0d6639ce2f1393a
-Author: Peter Yin <peteryin.openbmc@gmail.com>
+--n77hwyd5ha4t3b2l
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
+MIME-Version: 1.0
 
-ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+Hello,
 
-This commit adds the AST2600-based device tree for the Facebook Baliisland
-BMC and registers it in the Aspeed DTS Makefile.
+On Thu, Oct 01, 2026 at 06:55:33PM +0200, Ronald Claveau via B4 Relay wrote:
+> The PWM controllers on the Amlogic S4 SoC have a system clock that
+> controls access to the controller, in addition to the two input
+> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+> this third clock too.
+>=20
+> It is currently not described in the device tree, so it is neither
+> referenced nor enabled by the driver.
+>=20
+> This series adds support for it:
+>=20
+>   - patch 1 extends the binding with a third "bus" clock for
+>     amlogic,meson-s4-pwm, and makes clock-names required for it;
+>   - patch 2 makes the driver get and enable the optional "bus"
+>     clock, leaving existing DTS' unaffected;
+>   - patch 3 describes the system clock in the A1-C3-S4-T7
+>     device tree for all the PWM controllers.
+>=20
+> `dt_binding_check DT_SCHEMA_FILES=3Dpwm-amlogic.yaml` test is ok
+>=20
+>   CHKDT   ./Documentation/devicetree/bindings
+> warning: python package 'yamllint' not installed, skipping
 
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts =
-b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
-> new file mode 100644
-> index 0000000000000..98a21271e3f73
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
-> @@ -0,0 +1,1232 @@
+You could still improve that by installing yamllint :-)
 
-[ ... ]
+>   STYLE   ./Documentation/devicetree/bindings
+>   DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
+>   DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
 
-> +	standby_power_regulator: standby-power-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "standby_power";
+The series doesn't apply any more in the presence of commit 6da6d8beb27e
+("pwm: meson: Use bulk API for per-channel clocks") that is already in
+my pwm/for-next branch at
 
-[Severity: Low]
-Should this node use a generic regulator-* name such as
-regulator-1v8-standby instead of standby-power-regulator?
+	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git
 
-Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
-non-generic node names as deprecated in favor of the regulator-* pattern.
+I think the patch is still needed, but it needs adaption as
+devm_clk_bulk_get_all() covers the bus clock, too. Please rebase
+accordingly.
 
-[ ... ]
+Best regards
+Uwe
 
-> +&mac2 {
-> +	status =3D "okay";
-> +	phy-mode =3D "rmii";
-> +	use-ncsi;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_rmii3_default>;
-> +};
+--n77hwyd5ha4t3b2l
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> +	/*C0-C7*/
-> +		"SGPIO_I2C_MUX_SEL-O",
-> +		"", "", "", "", "", "", "",
-> +
-> +	/*D0-D7*/
-> +		"", "", "",
-> +		"UART1_MUX_SEL-O",
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsb1zEACgkQj4D7WH0S
+/k49tQf/dH5sWoq3Jd4cWhS9GfbVoB3d5PgY7Q/U/jSckLJ4+GYP9HXHl7ghoEmo
+d9b+6Nl6fAYUgGz8mqrC0OMWX+Zv6EsmDSpyajPTuiKgiC5FfhZlxzR/0SZKaq12
+AFRczT/XFjF1afa64t3cES4I3EIeIpz8oKul4l/t0WirSpIZN6hYSB3UG+ygZKY7
+MdpckLpPKLywgmjwixslX3D2FQhQG5yZrw1T4jAh9D5RuzsiqfZeV2+l24Juhbuy
+edN1V/ZZqP9b1aderEvzZnb/uLTS8F292/uQXU9VEtnO9kLibA11H26He9wwQUvy
+EEcWmqHlW6LMAtf8gNuxq+ZGStT84w==
+=ZXEU
+-----END PGP SIGNATURE-----
 
-[Severity: Medium]
-Does pinctrl_rmii3_default conflict with GPIOC0 and GPIOD3 on &gpio0?
-
-In drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c, the RMII3 group claims H24
-(GPIOC0) and E26 (GPIOD3), and aspeed_g6_pinmux_ops sets .strict =3D true.
-Once &mac2 probes, any GPIO request for SGPIO_I2C_MUX_SEL-O or
-UART1_MUX_SEL-O fails with -EINVAL in pin_request().
-
-Switching &mac2 to pinctrl_ncsi3_default avoids claiming H24 for NC-SI,
-and the E26/GPIOD3 conflict with RMII3RXER also needs to be resolved to
-match the board wiring.
-
-[ ... ]
-
-> +/* I2C2 */
-> +&i2c1 {
-> +	status =3D "okay";
-> +	clock-frequency =3D <400000>;
-> +	multi-master;
-
-[Severity: Medium]
-Should &i2c1 through &i2c15 set bus-frequency instead of clock-frequency?
-
-aspeed_i2c_probe_bus() in drivers/i2c/busses/i2c-aspeed.c only reads
-bus-frequency and ignores clock-frequency, so all 15 buses remain at the
-100 kHz bus-frequency inherited from aspeed-g6.dtsi instead of running at
-400 kHz.
-
-[ ... ]
-
-> +/* I2C5, MCIO Buses */
-> +&i2c4 {
-> +	status =3D "okay";
-> +	clock-frequency =3D <400000>;
-> +	multi-master;
-> +
-> +	mctp@18 {
-> +		compatible =3D "mctp-i2c-controller";
-> +		reg =3D <(0x18 | I2C_OWN_SLAVE_ADDRESS)>;
-> +	};
-
-[Severity: Medium]
-Is mctp-controller missing from &i2c4 or its subordinate mux buses?
-
-In drivers/net/mctp/mctp-i2c.c, mctp_i2c_adapter_match() requires the
-mctp-controller property on each OF-backed I2C adapter before
-mctp_i2c_add_netdev() attaches a netdev.  Without it on &i2c4 or any of
-its mux child buses, no mctpi2c network devices are created for mctp@18.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211102821.1874=
-867-1-peteryin.openbmc@gmail.com?part=3D2
+--n77hwyd5ha4t3b2l--
