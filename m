@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000287;
-	b=tADFIzvyF72hAQtgOyHR6KH87rYchwmXnJssKyYifsVb5qra4ADUuQH4BnCXrcsEBMwf
-	 rrgAeekjDugwYPgCtwDzg/TEKmz5iFXKRemSKwczBlh6Lw274PZMsIwsHX817ewIUp95+
-	 6oLykgvmPKltHu91A0Gnm2OilqnzT7W3v8uujqATyItnUlQ3/Cg4NEeqHL+JzMMiJhHk5
-	 oDwTfk1pDg0UuxSFwcKAHhwbDc9GSN5kbojcPCu3PlEITrkXd9SiIs7cIni9+FSGuGzQs
-	 af9PC7V9NVRYnXNZxvrqWoDL5TP+aaL8YxGmjeIXNnKkbQ5ycYTGGEzJ3a+von88J4w==
+	t=1797000424;
+	b=tDnGklw9060583X3gwjN6TUsIMJ92IJ8FQjMN5TxKmrbVUM+21bKynmTLZZ5tPle5He0
+	 vH2tTsr1iy+HXL4hk8BK9quLaB3TThsUXx2VcZON/qZX9cnUzP9RIscfxtvvSllRL3GJF
+	 1fce+B148pIAUXHTwerkBeTArJMJ2slnkBhMsswAJEkyW2f9AHwmFRXfOSQoUNwB77uS0
+	 V2+1jJGX5kiGomGxuHFVQXDfchfFNS3pFTalDI3oq3u+SJcYS3DnFIWCxKNO7L4tRlG9N
+	 wAhowLg/Nygwct/z/zaBWUJCknZtQB4pkrkAIB9OPDw0yE52WcEzGToTpJ5Hb6u2Tmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000287;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nk/TdbevO3vws3wCQXbf93dN9vAo/S+JPEeh0c6VFN4=;
-	b=jUpnxwzI7joiXj/eASMHIJbwC+4+0E+2h/0qFkogCxd4W20FKusOp/+YY9HpIv+z7W2H
-	 /cb49EO6hljhgs3waOdY30a2Wp8oKOgpuoA7cYzsGXS3dKQU7POWADioUHiFkszN9qbqp
-	 B5O4vhCDjLyOEnMofgPVJ3UM3dKpPvy332gfuRHBJqhLlndt/HByWpU/YkXzej/qLV3W5
-	 oG/KgjGBN5AClblRaca1twjS6VGzgmYGh8s4zMlLTOF3JyLGIn2KoyGgtqVJDqvayjvNq
-	 tP7bP20SgB2gFXow+o08Evy4eKPgRXyEtkMpyBAODwKEAdsXIB9tl2LWNn4fjrr62pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000424;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mTi0ctf777cu9uyq5u2n2IQQzCxyAaRy9R63TLW7GJk=;
+	b=eP6gOCI3MSc/mqPt4wfdm8Eepe3YgmYRRomLq2JZPk0OeJxyt6E0e/pHLNqeRulmwnZe
+	 SxdfSoQ+ZF9sI4AuNCRgMqqSGr8SQIdwNL8a28On3iCxLYOWSqwUlNEAKmOd9J6RvSaiP
+	 lN0fzGq1y5qY+H97nH9Z9IVEYp4+iQ8GbHpxOX6ZnMb+prS8N1tfBDOePtxpQ4XEr6o/m
+	 FboQUcPRKO7Clw+excqiNDJLDs/HluOslW9LTk4+sGZA6D4aafg7Bvn6dK6nnBJq93RB/
+	 ci0avA1SBEB/lFGK5IXg3C1qJzbkQYWdzzWyTaXRQcAozIvpmIZ5QA9/lSTNsvwkQvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEyhDhWG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837EF606A31A;
-	Fri, 11 Dec 2026 14:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 458FD100417; Fri, 11 Dec 2026 15:44:44 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id B4118C07CF; Fri, 11 Dec 2026 15:44:27 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:44:27 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Gregory CLEMENT <gregory.clement@bootlin.com>
-Cc: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-mips@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH 3/4] clk: eyeq: add EyeQ6H I2C clocks
-Message-ID: <axwMSxWONnvGcXwD@alpha.franken.de>
-References: <20261127-b4-eyeq6h-i2c-v1-0-d3232984fe83@bootlin.com>
- <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333EF606A32E
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:47:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEyhDhWG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2231F01567;
+	Fri, 11 Dec 2026 14:47:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797000423;
+	bh=mTi0ctf777cu9uyq5u2n2IQQzCxyAaRy9R63TLW7GJk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VEyhDhWGygM5DpZhoDuS2EbidimnyIbfRlIh2JkS4aGvKQXjKNosp9I61D4YIckhn
+	 ro+3jtHsCBi39IQWAvaXHGDisqRaQjd5tZokx9WQKm5WQ6MP1AVJI9vuizuGsnX1OT
+	 djgx9XBewE15+W7sM9V3EyrcjhuGB+oeXJ6h3FG0jOYVwon8mZcnZNzHDcWO6r9fVx
+	 5u5G6KiL056aj9VbbOBIf52wOcGBB2lnYgbSZfeH8GlOhPJTrbig0I4bx6YSkGel8v
+	 wLsfAEFkwngbHn0Uj7gmDnqKfYE/7hmYCxwjjVd0i08qDTuoxzN0kly9rMgzlI6AQb
+	 KScX33ftpBDqA==
+Message-ID: <sashiko-outbox-263727@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: add AD5940/AD5941
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "John Erasmus Mari Geronimo" <johnerasmusmari.geronimo@analog.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
+References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+ <20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,51 +60,130 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-b4-eyeq6h-i2c-v1-3-d3232984fe83@bootlin.com>
+Date: Fri, 11 Dec 2026 14:47:03 +0000
 
-On Fri, Nov 27, 2026 at 05:09:51PM +0100, Gregory CLEMENT wrote:
-> Add the EyeQ6H I2C serial and peripheral clocks. The I2C controllers
-> need these clocks.
-> 
-> Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
-> ---
->  drivers/clk/clk-eyeq.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/clk/clk-eyeq.c b/drivers/clk/clk-eyeq.c
-> index ae0faee316890..712824d6bb1b3 100644
-> --- a/drivers/clk/clk-eyeq.c
-> +++ b/drivers/clk/clk-eyeq.c
-> @@ -828,7 +828,10 @@ static const struct eqc_match_data eqc_eyeq6h_west_match_data = {
->  };
->  
->  static const struct eqc_clock eqc_eyeq6h_east_clks[] = {
-> -	PLL_FRACG(0, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
-> +	PLL_FRACG(EQ6HC_EAST_PLL, PARENT_BY_FWNAME, "pll-east", "ref", 0x074),
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] dt-bindings: iio: adc: adi,ad5940.yaml missing dual SPDX license
+- [Low] dt-bindings: iio: adc: diff-channels encodes driver limitations
+  in schema
+- [Low] dt-bindings: iio: adc: diff-channels items lack per-entry
+  descriptions
+- [Low] dt-bindings: iio: adc: adi,ad5940: untyped not-const
+  diff-channels items
+--
+
+commit fa33431e5c6453bb26e43f9d802bb62767821428
+Author: Song Qiang <songqiang1304521@gmail.com>
+
+dt-bindings: iio: adc: add AD5940/AD5941
+
+This commit adds a Devicetree binding schema for the Analog Devices AD5940
+and AD5941 analog front ends, along with a corresponding MAINTAINERS entry.
+
+Link: https://www.analog.com/media/en/technical-documentation/data-sheets/a=
+d5940-5941.pdf
+
+> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml b/=
+Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> new file mode 100644
+> index 0000000000000..a6d37d42dca1b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> @@ -0,0 +1,173 @@
+> +# SPDX-License-Identifier: GPL-2.0
+
+[Severity: Low]
+Should this binding be dual-licensed as (GPL-2.0-only OR BSD-2-Clause)?
+
+Documentation/devicetree/bindings/submitting-patches.rst expects DT binding
+schemas to be dual-licensed, and checkpatch.pl warns on a single GPL-2.0
+tag.  If GPL-2.0-only must stay due to the 2019 GSoC port, using the
+non-deprecated GPL-2.0-only tag and noting why would help.
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: adi,ad5941
+> +    then:
+> +      properties:
+> +        interrupt-names:
+> +          items:
+> +            - const: gpio0
+> +      patternProperties:
+> +        "^channel@[0-9a-f]+$":
+> +          properties:
+> +            diff-channels:
+> +              items:
+> +                - not:
+> +                    const: 22
+> +                - not:
+> +                    const: 14
+
+[Severity: Low]
+Will dtschema wrap these not-wrapped const items into a 2D matrix to match
+adc.yaml?
+
+adc.yaml defines diff-channels as a two-element uint32-array, which dtschema
+encodes as a 1x2 matrix ([[pos, neg]]).  Without a uint32-array $ref or
+direct integer keywords on the items entries, dtschema may add minItems: 2
+and maxItems: 2 to the outer array, rejecting valid adi,ad5941 channels.
+
+The example only instantiates adi,ad5940, so dt_binding_check does not
+exercise this branch.  Replacing the not/const entries with explicit integer
+enum lists omitting 22 and 14 avoids the ambiguity.
+
+[ ... ]
+
+> +      diff-channels:
+> +        description: |
+> +          Positive and negative input of the ADC mux for this channel. T=
+he
+> +          inputs of the temperature sensor, the high speed TIA and the
+> +          excitation buffer are not supported yet. The low power TIA, the
+> +          excitation amplifier, VBIAS0 and VZERO0 inputs only give
+> +          meaningful readings when the block they belong to is enabled,
+> +          which is not supported yet either.
+
+[Severity: Low]
+Should the binding omit valid hardware ADC mux inputs and document current
+Linux driver limitations here?
+
+DT bindings describe the hardware independently of driver support.  Leaving
+the temperature sensor, high speed TIA, and excitation buffer inputs out of
+the diff-channels enums rejects valid DTs, and driver-status caveats in the
+description will go stale as support is added.
+
 > +
-> +	FF(EQ6HC_EAST_PER_OCC, EQ6HC_EAST_PLL, "east-per-occ", NULL, 1, 10),
-> +	FF(EQ6HC_EAST_I2C_SER, EQ6HC_EAST_PLL, "east-i2c-ser", NULL, 1, 40),
->  };
->  
->  static const struct eqc_match_data eqc_eyeq6h_east_match_data = {
-> @@ -1237,6 +1240,7 @@ static const struct eqc_clock eqc_eyeq6h_west_early_clks[] = {
->  
->  	FF(EQ6HC_WEST_PER_OCC, EQ6HC_WEST_PLL_PER, "west-per-occ", NULL, 1, 10),
->  	FF(EQ6HC_WEST_PER_UART, EQ6HC_WEST_PER_OCC, "west-per-uart", NULL, 1, 1),
-> +	FF(EQ6HC_WEST_I2C_SER, EQ6HC_WEST_PLL_PER, "west-i2c-ser", NULL, 1, 40),
->  };
->  
->  static const struct eqc_early_match_data eqc_eyeq6h_west_early_match_data __initconst = {
-> 
-> -- 
-> 2.53.0
+> +          Positive input: 0 floating, 4 to 7 AIN0 to AIN3, 8 AVDD/2, 9 D=
+VDD/2,
+> +          10 AVDD_REG/2, 12 VBIAS_CAP, 13 DE0, 14 SE0, 16 2.5 V reference
+> +          divided by 2, 20 AIN4, 22 AIN6, 23 VZERO0, 24 VBIAS0, 25 VCE0,=
+ 26
+> +          VRE0, 31 VCE0 divided by 2, 33 low power TIA output, 35 AGND_R=
+EF.
+> +
+> +          Negative input: 0 floating, 2 low power TIA, 4 to 7 AIN0 to AI=
+N3, 8
+> +          VBIAS_CAP, 12 AIN4, 14 AIN6, 16 VZERO0, 17 VBIAS0, 20 excitati=
+on
+> +          amplifier.
+> +
+> +          AIN6 is not available on the AD5941.
+> +        items:
+> +          - enum: [0, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 20, 22, 23, =
+24,
+> +                   25, 26, 31, 33, 35]
+> +          - enum: [0, 2, 4, 5, 6, 7, 8, 12, 14, 16, 17, 20]
 
-If I get an acked-by from CLK People, I'll pick this series up for mips-next.
+[Severity: Low]
+Could each entry in the fixed two-element items list carry its own
+description key instead of listing both positive and negative inputs in the
+top-level free-form description?
 
-Thomas.
-
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211142812.852-=
+1-johnerasmusmari.geronimo@analog.com?part=3D1
