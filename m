@@ -1,63 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961566;
-	b=5NuzbTqIDVNxeHBVMbba8828UvMeAf5YOpZOHXCzZoa1ZpK2xQuaVcAu/HcFkgpwRW9u
-	 G7k1kjy6ROx0a0QiqIAMYhSmUEDBkPPIx6ftYNFGpXtMvCEs1VXENjb7OazK9w/67W/O/
-	 xd47yQG4SLrpot0ILrw0dVoS9IESoA5zjlPoPVmkSl7klh6Lhj8+hRmEQyxg4qIQkRvRN
-	 3MgOBKUXX/Dtj6sEnBHAI7iQ+2b5Z16JIxzIUkYuD1QkcsXJROt0gE1g8mvEIlxT/SNWW
-	 cPjmfU2Ad+vj90fsiUZ39fMv/UxdHOLT6y6wKYzev4w0Cy4TB6J2XwU70QGf/7pSbzA==
+	t=1796961577;
+	b=HeMA+p9CRMR7uSsnNDVgMgEeZjjoAaTX/mH8ufg1ABg2dxI17ppIfebt3mUI3Eyp62rY
+	 7Mcjb9yZR6DyZt02MWXtFTYnr88z+mfI56gHW7mXuqKRhINbF0ajQfNxs/wR6QjLAic/f
+	 eCNAaljzW/bjGfn+NGaNY9w8FhY/AcxfqrXdzkYwTE00LSz34zrFYkNsRSeKtNi7Wuvh4
+	 HX1QN+1dFCBEEiR042emIi15uWk6LL63xCp0sfyyWYEcojh5A4GHVEFurMlgwCPyTGoGS
+	 pRWsOlw5z5cYiorie0G1R3WGH5IqMC9TnBqP3CP1YMpS0QN0MvguXjZQfvTBawrp1Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961566;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=kGYALv7o5ZM2sDuBPAaxVJX5YJJOCLUC2xvzj5jLzwU=;
-	b=OxmMDab7hdiX1c9U4dlAnMZSiwwgnCawt+7aYwwEh+wnKGCPkGTa8lAQo2BeSJSigvEs
-	 a6XWpXrL/gA3sLG8r4F2Evvgqmnn/cz34zlyyY/kdNmnDoE4qErQSspRRY7nLXHjl4jve
-	 +IHoYqEGhFdRqBix8s/+FMxvvj7WMEveXPM7z2FVmBhWNWS7p+ubbHulTR+E6BL1+/FeR
-	 3oJkZy92wP289i9I2OZ5waMU+raLurIXcJz7KYzCrN3ByuxCStbQXhI3xu92GIsktNM6c
-	 yQVXOgMyuz9bTHpw0gf4k2IgFv3wSi4HuOfM32nXJcRL8u9wmtSJZHfUwsRjmBLCDsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961577;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3ciLveJ2aoQ6K+UZklyP4WwexW1Br1rh5mj2vxCc+W4=;
+	b=OGwaUhrYZvrHCwQwDbyjpI6xAB8AVm9QBH1ih5n/BSn4c7EHHJSjoYjDHa0GyFUvqeIS
+	 0qchlkTZ4Ctuj1SiTE4bYDieVuoL0EIfEl3AgJ6QD5h8WysyhiKfpyGGnh9dFTuXtWq7f
+	 61XvV2Nd0TuZK3yKXsqNi1givLoGxvuE+6If1LXJVwaLUR/L0FWvffnomQzVKFAf5rV2v
+	 JA5VOXPU1FAiQ4zy09yZRR7dtg2Hn8bnybEH9Swt/XGvm2BpCTUUi0CEwvkPLTYUrmVGa
+	 t1SOlKT8YxK3GIpS+j/tizRLbO/IjU/akTCfmRRH6Umg6tL+32fBxK3S9IvY+bEn0zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="nY/tAGbl";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 668FA606A68A;
-	Fri, 11 Dec 2026 03:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668FA606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QsERyCwB;
+	arc=none smtp.remote-ip=91.218.175.138
+Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E084D606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 03:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E084D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nY/tAGbl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=kGYALv7o5ZM2sDuBPAaxVJX5YJJOCLUC2x
-	vzj5jLzwU=; b=nY/tAGbl4NfITH1/Kr0xVgPEYUoDrUVqWTFAIKPV4+v6F6J+gf
-	xrvyIx/fRmkoskwy5CK314JaL9L4RK6GKaV4IQI8M4WOnmb4B6gqHaXUhzgm+OpA
-	ReUh/pNTj58qVqC6tVu1T34mzxVnz+wuDv4JHWrkv6eGUQe1jIHQvzTW8=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.195.61])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_jLsdBtrN51PAQ--.272S9;
-	Fri, 11 Dec 2026 11:58:54 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 07/10] ASoC: codecs: aw88461: simplify the profile loader
-Date: Fri, 11 Dec 2026 11:58:33 +0800
-Message-ID: <20261211035836.2233433-8-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261211035836.2233433-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QsERyCwB
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jwB5czn5E4x57RCuTnzX3cAzO5Rb1KfMG/ePIIoKYZU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796961574; v=1; x=1797566374;
+ b=QsERyCwBMNWJEQ9nv/bdyJCtgO3Z8byDOO0K1T1nouXBbIcqBVYn5WOKf5j6+U5C1ohLSfyK
+ kJwJatw1HAhbzhDzQwPAtotcscNe8qHYgaiph+H1kY33WDzOcBoSBF6seqajdeU8TaUn1+iWRnv
+ FtmWXddgoJCHcjCGhP2bouJY=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3a29738a279f5f2d;
+	Fri, 11 Dec 2026 03:59:34 +0000
+X-Mizu-Trace-ID: 3a29738a279f5f2d
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 03:59:25 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <20261211035925.GA486261@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1796211342.git.akhilesh.patil@linux.dev>
+ <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+ <20261206001422.1e54c47b@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,154 +70,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCH_jLsdBtrN51PAQ--.272S9
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kKFyDXw45GFW5Xr1DZFb_yoWrCr4DpF
-	n3Ga98trWjgr15CrsYqa1UA3Z0vrySyay5uryDAw1Syw1avr1I9Fy8Ar10gFW3CFykCFnx
-	XFWjqFZ5CFsxuF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI
-	1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
-	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0
-	I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07j5cTPUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgBJs-
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206001422.1e54c47b@jic23-hlaptop>
 
-Use a scoped firmware reference so the release path and the release label
-disappear, allocate the image with devm_kzalloc_flex(), and keep the
-register section as a pointer into that copy instead of duplicating it.
+On Sun, Dec 06, 2026 at 12:14:22AM +0000, Jonathan Cameron wrote:
+> On Wed, 2 Dec 2026 12:25:22 +0000
+> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+> 
+> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> > Use serdev interface to communicate with sensor over UART.
+> > Implement read co2, get software revision, get instrument number
+> > commands.
+> > 
+> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> > 
+> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> There is one bit off feedback from sashiko.
+> https://sashiko.dev/#/patchset/cover.1796211342.git.akhilesh.patil%40linux.dev
+> 
+> I think it is a 'yes but we don't care' case but please take
+> a look and confirm if so.
 
-The register-address whitelist had no source other than one ACF image, and
-regmap already rejects writes past max_register, so drop it.  The section
-still must encode unused registers as 0xff with a zero value; a non-zero
-sentinel is no longer dropped silently but fails the register write.
+Reviewed sashiko feedback.
+Yes. It can happen, but according to me, very less likely.
+Even if this happens under rare case, next transfer will cleanly reset 
+frame related variables before transfer.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
+in v1, sashiko pointed out buffer overflow around this area, which was
+important problem to address, that got fixed in v2.
 
- sound/soc/codecs/aw88461.c | 69 +++++++++++---------------------------
- 1 file changed, 19 insertions(+), 50 deletions(-)
+Hence, with my human judgement, I agree with you 'yes but we don't care' 
+and keep this case in mind. I can revisit it, if, in case any human 
+reviewer raise concern.
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 153ed9ba6041..b3c6a36c81ac 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -114,7 +114,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
- 		address = get_unaligned_le16(amp->seq + i);
- 		value = get_unaligned_le16(amp->seq + i + 2);
- 		/* PID 2308 has no software VCALB register; ff is its sentinel. */
--		if (address == 0xff)
-+		if (address == 0xff && !value)
- 			continue;
- 		if (address == AW88461_SYSINTM)
- 			value = 0xffff;
-@@ -366,12 +366,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
- static int aw88461_load_profile(struct aw88461 *amp)
- {
- 	struct aw_device *aw_dev = &amp->aw_dev;
--	const struct firmware *fw;
-+	const struct firmware *fw __free(firmware) = NULL;
- 	struct aw_container *cfg;
- 	struct aw_cfg_hdr *hdr;
--	struct aw_sec_data_desc *regs = NULL;
-+	struct aw_sec_data_desc *regs;
- 	const char *name;
--	unsigned int i, address, value;
- 	int idx, ret;
- 
- 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
-@@ -380,62 +379,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
- 	ret = request_firmware(&fw, name, aw_dev->dev);
- 	if (ret)
- 		return ret;
--	if (fw->size < sizeof(struct aw_cfg_hdr)) {
--		ret = -EINVAL;
--		goto release;
--	}
--	if (fw->size > INT_MAX) {
--		ret = -EFBIG;
--		goto release;
--	}
--	cfg = devm_kzalloc(aw_dev->dev, struct_size(cfg, data, fw->size), GFP_KERNEL);
--	if (!cfg) {
--		ret = -ENOMEM;
--		goto release;
--	}
-+	if (fw->size < sizeof(struct aw_cfg_hdr))
-+		return -EINVAL;
-+	if (fw->size > INT_MAX)
-+		return -EFBIG;
-+	cfg = devm_kzalloc_flex(aw_dev->dev, *cfg, data, fw->size);
-+	if (!cfg)
-+		return -ENOMEM;
- 	cfg->len = fw->size;
- 	memcpy(cfg->data, fw->data, fw->size);
- 	ret = aw88395_dev_load_acf_check(aw_dev, cfg);
- 	if (ret)
--		goto release;
-+		return ret;
- 	ret = aw88395_dev_cfg_load(aw_dev, cfg);
- 	if (ret)
--		goto release;
-+		return ret;
- 	hdr = (struct aw_cfg_hdr *)cfg->data;
- 	idx = aw88461_music_profile(aw_dev, hdr->hdr_version);
--	if (idx < 0) {
--		ret = idx;
--		goto release;
--	}
-+	if (idx < 0)
-+		return idx;
- 	regs = &aw_dev->prof_info.prof_desc[idx].sec_desc[AW88395_DATA_TYPE_REG];
--	if (!regs->len || regs->len % 4) {
--		ret = -EINVAL;
--		goto release;
--	}
--	/* Validate the entire section before writing any of its registers. */
--	for (i = 0; i < regs->len; i += 4) {
--		address = get_unaligned_le16(regs->data + i);
--		value = get_unaligned_le16(regs->data + i + 2);
--		if (address == 0xff && !value)
--			continue;
--		if (!((address >= 3 && address <= 0x1f) ||
--		      (address >= 0x30 && address <= 0x38) ||
--		      (address >= 0x3a && address <= 0x3f) ||
--		      (address >= 0x50 && address <= 0x6d))) {
--			ret = -EINVAL;
--			goto release;
--		}
--	}
--	amp->seq = devm_kmemdup(aw_dev->dev, regs->data, regs->len, GFP_KERNEL);
--	if (!amp->seq) {
--		ret = -ENOMEM;
--		goto release;
--	}
-+	if (!regs->len || regs->len % 4)
-+		return -EINVAL;
-+	/* The section lives in the devres-managed copy of the image. */
-+	amp->seq = regs->data;
- 	amp->seq_len = regs->len;
--	ret = aw88461_apply_seq(amp);
--release:
--	release_firmware(fw);
--	return ret;
-+	return aw88461_apply_seq(amp);
- }
- 
- static int aw88461_hw_params(struct snd_pcm_substream *substream,
--- 
-2.53.0
+> 
+> Just a couple of other small things to add to Uwe's comments
+> 
+> Thanks
+> 
+> Jonathan
+> > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> > new file mode 100644
+> > index 000000000000..a77dde636ea7
+> > --- /dev/null
+> > +++ b/drivers/iio/chemical/acd10.c
+> 
+> > +struct acd10_state {
+> > +	struct serdev_device *serdev;
+> > +
+> > +	/* Lock to acquire during CMD/RESP sequence */
+> > +	struct mutex lock;
+> > +	struct completion buf_ready;
+> > +
+> > +	/* Single buffer to hold tx and rx data */
+> > +	u8 buf[16];
+> > +	u8 buf_idx;
+> > +	u8 rx_expected_len;
+> > +
+> > +	u8 sw_rev[16];
+> 
+> Noted below that this is only used in one function, don't
+> store it in here. If you need it at all, it is small enough to
+> have on the stack.
+
+Sure. Removed sw_rev[] member from acd10_state as it is only used for 
+one time debug print during probe. No runtime use.
+
+> 
+> > +	u8 inst_num[16];
+> > +};
+> 
+> > +
+> > +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&drv_state->lock);
+> > +
+> > +	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
+> > +	drv_state->sw_rev[10] = '\0';
+> 
+> No point in keeping a copy around as only used for this print.
+
+ACK.
+
+> 
+> > +
+> > +	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
+> 
+> Can you use
+> 	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
+> to get same result?
+
+Sure.
+Removed sw_rev member and directly print from drv_state->buf with format 
+%.10s 
+
+> 
+> > +
+> > +	return 0;
+> > +}
+> 
+> 
+> > +
+> > +static IIO_DEVICE_ATTR_RO(serialnumber, 0);
+> > +
+> > +static struct attribute *acd10_attrs[] = {
+> > +	&iio_dev_attr_serialnumber.dev_attr.attr,
+> > +	NULL,
+> 
+> No trailing comma on a terminating entry like this.
+> Nothing can come after it, so let us not make it easy for anyone to
+> make a mistake and add something there!
+
+Fixed.
+
+Regards,
+Akhilesh
+
 
