@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009910;
-	b=pyZOFIsPKEV4XgujI5I8ERlSVPtLcAMxS5kubByQqYD0pi7tb0d+1E0sMqWvqMAnmMNp
-	 TtbtH9RKqFFr8WzhPj8KErMltazNAvSCyGtlmIJby+5u1NaqwJvGbtnayrUswHmi8vdKm
-	 F2RL644Ns4NbSaSDYuLE7PyAbivrCNsr+jFv3/DsWhBmqXTj96gw3QksoWiwlVgs99/ge
-	 kmg52E7kHr/gFFetteUGNBC0QdXMTUowqwJdR3mHMamjMzGz1qMU6+jWTQZF+jH/tQgmv
-	 ldrMeP16DZ22O+P/LmbGX+PSur31Qs9IOwaibKu8b2KFqalKFHHNGxyD/5PaLIVqcSg==
+	t=1797009907;
+	b=WIIaEJx+CRsWlPmptyX07vFkxStVNKdc0aAfib31ZX3wf9WrXx8wB+TU7xzrkWObJ8OK
+	 tVDN/tLdGs6QB0qLDxfuPFze4otF6P9dfPx/NG1AWamlfUnowlr1pxa3Gq/xsIRrA8EVp
+	 eCsupwCQhjF2F4Pzrv9XAwnTT/n2xpkCiSVyS9gc1n2BoZPUa+RSyX3r0yaGuuju25o71
+	 0wQ2MiskcSgYa96p2GABleynxonOcnXNIQUwoVM2RW9KAOXQ5d1OkcPrRM15m04DtjCcI
+	 FkIwIEzXcvgb2lU/JEh5tfa6vPQ20CRwYYCMSG+BLVpesavqXVh3hAzQfhUZQdq/wMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009907;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=;
-	b=Z+KktODq3M1XpNkZvcGyrfz2kHjfG0T/mc1kbY16jZR26mutNHfshBYnEnd2YeDoKkMh
-	 kM0P1FUsojAFGFVpyFKcSOjt0/7x4dGRNWmI8C3jbV7g04A0l0yiYU4V59iet/K0suoie
-	 PWgGsLYDu+hW0UpZL7C0GCcs/t002HLxtQSU25ftCJ1gCC2iG5pvyLCOyTUh5BmbuScS4
-	 xW4705cDFeFMr+FdzmNWQrO+fi0Lp0j8fnkEXMcnUNe+kXEn2gI2cc3wc7ZQkdUBq9kQt
-	 Nw6yMFbM1VqyjaE4Rp2JOpZ8PkvOsKoHVT6MOEoWe/zEuTQNI/Cb+iIheSmpzWkVfig==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tSesA7uVGo+hk+H7EBaoEN0gmEjx5yruq2sHmeNPSQE=;
+	b=eTta3rtwmYW85Yk5VC2wCWVdhPWvOSAGW37HbOmzLSiWo+oydwQuf+byMtYY4KBepThk
+	 sN/cb2goVL6F122mJOrtqZFABCpDLUJCrwrXaLxGnBz2mYEr+MlSb5EFS6j/Pv0uq0jX/
+	 SqwFzfgVbRCp5i7Z3uNElvS7ExIrjULdzyjLBCXzVMItAdDuskUmQirta7KD8VYWM0Bdp
+	 3fjTVz0yEFWPDf1kATtzb+kpwtWa01Wil5dsKwhX2TJCxcTDuZm3LBdyiX3WRiOdNKV7u
+	 rFK7Ktgzhf7HHCJ1KtZQ6J9ayoIlJxq69ohG8uqq+lWxBxfDLQFud42ohYtKMp23eQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dolcini.it;
 	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XyfmesQM;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=jpwQLbL9;
 	arc=none smtp.remote-ip=217.194.8.81
 Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AF8606A68D;
-	Fri, 11 Dec 2026 17:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AF8606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439EE606A327;
+	Fri, 11 Dec 2026 17:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439EE606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=XyfmesQM
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=jpwQLbL9
 Received: from francesco-nb.. (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 94251234CE;
-	Fri, 11 Dec 2026 18:25:07 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 71764234BB;
+	Fri, 11 Dec 2026 18:25:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797009908;
-	bh=5Dq8Y+NtojVV/SeIJM/lDi9jE4YTvUNITYESeoxBzB8=; h=From:To:Subject;
-	b=XyfmesQM0+vHKqOWzMadaTmVsUeU4stuQBK00wImnv9rpKN6wq9ZsMllp3x/p1Ng+
-	 RrPFNOaAyhWGIrEKhZzNZ3pDdVPEHKvz0xSMBsutwzeXvC7qHn9kk83uY5W9fUkKjx
-	 F/VTbndrcuOgb/WVmsMfk80NF5ihAENUC/IkkZqygAx0Q7UYi2pyaTegGAl0NuhSkC
-	 lVMRoMewk7Qjc6PqDjy5x7nLYjhBbiWYcmW1EhjZTs2jwqKugvKCwQld23RLkOCAdM
-	 S6oIgEMlGxjSNzwVB/WRLgPT0dpaX5M6FVkUtxTi8VbtudCbMhevZkuGt1SEMTFqzC
-	 QNH5g069KvoSw==
+	s=default; t=1797009903;
+	bh=tSesA7uVGo+hk+H7EBaoEN0gmEjx5yruq2sHmeNPSQE=; h=From:To:Subject;
+	b=jpwQLbL9DGEyMQKnDnpM30AMVkCcy7l1geH4pkP7xek2JpRvb2Ec2T3A2Z+tW5LV+
+	 OD58+kLYmA+81rzsas1Qw3wCXGNqRfGuwZ4Xp2aqRSABSIRVN4ghjl/JaWV4yDL1dn
+	 ukvUTbFpGkcJnapmDROsbC8c8X3MJ0SUgVpVOOUFVa9fi9thEJArQy9dhUWszL7J9x
+	 qFgn5CbWqT5xgabdMLJWQ64smas+JaBP9ja4OQLy3Eq9b5OttJjx2QKl64iT4br8ns
+	 UV0oKzBYgemwhGmSrM6lam06KE5W2kw/P6+MsBAEB/X5No8R40eIwlXJlJQhktSan2
+	 12i0/UGKriHTw==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	Rob Herring <robh@kernel.org>,
@@ -59,12 +58,10 @@ Cc: linux-bsp@toradex.com,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 6/6] arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
-Date: Fri, 11 Dec 2026 18:24:54 +0100
-Message-ID: <20261211172456.218207-7-francesco@dolcini.it>
+Subject: [PATCH v1 0/6] arm64: dts: imx-verdin: Assorted collections of small fixes
+Date: Fri, 11 Dec 2026 18:24:48 +0100
+Message-ID: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211172456.218207-1-francesco@dolcini.it>
-References: <20261211172456.218207-1-francesco@dolcini.it>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,52 +75,26 @@ Content-Transfer-Encoding: 8bit
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-None of the Ivy carrier files uses the MUX_IDLE_* constants from
-dt-bindings/mux/mux.h.
+Assorted collections of small fixes and cleanup for Toradex Verdin i.MX based
+boards.
 
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
----
- arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi | 1 -
- arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi | 1 -
- arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi  | 1 -
- 3 files changed, 3 deletions(-)
+Francesco Dolcini (6):
+  arm64: dts: imx95-verdin: Fix Zinnia UART_2 CTS GPIO pin group name
+  arm64: dts: imx95-verdin: Fix usdhc3 200 MHz data pin comments
+  arm64: dts: imx95-verdin: Use lowercase hex in CMA alloc-ranges
+  arm64: dts: imx8mm-verdin: Fix CPU core name in UART_4 comment
+  arm64: dts: imx8mp-verdin: Configure the ETH_1 PHY interrupt pad
+  arm64: dts: imx8mm/imx8mp/imx95-verdin-ivy: Drop unused mux.h include
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-index b64751aa31d5..aa637065ed3f 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- 
- / {
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-index bf021e85cfc9..4fb3bdb76c08 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/net/ti-dp83867.h>
- 
-diff --git a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-index ff31f7c48cfb..8793dae41eda 100644
---- a/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi
-@@ -8,7 +8,6 @@
-  * https://www.toradex.com/products/carrier-board/ivy-carrier-board
-  */
- 
--#include <dt-bindings/mux/mux.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/net/ti-dp83867.h>
- 
+ arch/arm64/boot/dts/freescale/imx8mm-verdin-ivy.dtsi   |  1 -
+ arch/arm64/boot/dts/freescale/imx8mm-verdin.dtsi       |  2 +-
+ arch/arm64/boot/dts/freescale/imx8mp-verdin-ivy.dtsi   |  1 -
+ arch/arm64/boot/dts/freescale/imx8mp-verdin.dtsi       |  2 +-
+ arch/arm64/boot/dts/freescale/imx95-verdin-ivy.dtsi    |  1 -
+ arch/arm64/boot/dts/freescale/imx95-verdin-zinnia.dtsi |  2 +-
+ arch/arm64/boot/dts/freescale/imx95-verdin.dtsi        | 10 +++++-----
+ 7 files changed, 8 insertions(+), 11 deletions(-)
+
 -- 
 2.47.3
 
