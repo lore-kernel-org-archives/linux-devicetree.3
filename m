@@ -1,123 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962365;
-	b=FtUIVX6sbW8u5/bMOpEyTOfFufsFQiajGGCwc920SQQoso90qTivb9INVfM5OoU86dHt
-	 3HZMWO8ZiLxMnXsv+KrcHTex0Sv7HMjZtCgdsOqnBGRPi6Uyr2ZDpHv+JZwR8kb3ZUqgI
-	 Vj3TVrDQzAH1CBKAZfII/5+WahLxGIAotGe3M72RHpA6wGV8bW5Ti2t4XpImYB8zzFZUk
-	 htJT5Mlbl8mrJtsiW5DJyBgRe1vqaMrjQ4TB7dhOF8pUljKYDNKsqt3yEkMTQPlXN5DX6
-	 jB805j2ehC9P9ahEfGjfCNkgv/TAz2GU+QJi4bPnaiESoxYVpC+Yi1BY3T6Gte4FFNw==
+	t=1796962409;
+	b=QqPFpHg1W06fH0YUABj5fF7cJbO6ZjCI1IE7GFs3fDZU6vkUKPZ/WS12nchRBAB6sMUf
+	 TuFn+5aIHObzCOHk5n1eDI6tS/jhFgIKPFs5BRp5wc6QH3qaeBDKZn6HgKQWCqo4w+4bu
+	 xR6/J1FnMdgRHn1g7t0xMD9+1nNWc8FHMJ0sFA9sr79RKC9wuB1JcWD/Jfke6361oxnex
+	 hTLdfQVXsl6SUZvG8MAWWaV2IZv+xevrcJYBLag8zs3Dj7qY9xEwR8QCAH/LuGF3RDlcB
+	 IrZ2mWKKYggVq3RpmU93CuLaBZZgi4gOK4vicFPdYZScvAu2PBoSnL4NX+vznXUH0zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962365;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=utEhpEOTbVdXcSmsu8PpCZDvvvDkK3XqAuAEmYTT5sE=;
-	b=h46Vc/wYVJrDse/QJI+NlKgeUPRu/6W7yKBW5YuDjlGN0NqkJd7c1GXix/tL1iz+leym
-	 VnHV+tPM+LbJ61mUrIY7N4Izf4iCuYKRLN4qYZQmpGW2UuNpMeo4Sf4fBHiDmEyT9HlgR
-	 cU61wirmCC+5OsvQP6N+0PHoaGe/3dkHryyB6kIdyVKWSqLOlIvmdF0L4n2lIqleiHqfC
-	 z3j/7NElKlER/ctM2p9BdUyg67dd7Nxb3ZfdoXqElV6xQDuXaTOs7c4t14XC2dVWfR7sc
-	 nl9luNLUjupr6w+0kEXdEU2sfxECu9ajcq36oXF5xv4NXLDxMbLPXiLqWasWJBWb8rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962409;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B/RdEI2EUiD8SllwVG0yDlQCwVzcG4SMRNifQ+GL5oE=;
+	b=BD4SYn+bUHUnFzMUwLmutMm93LQn6QyhW13F/X/v2gwMc7OrEIwbVXxjYyxWgg8MR9jG
+	 b3PRW6MqEqY6OMMt1mjtPGUg/W52RpnyiryNdaSW0frdik/740bnMryWUivDoSIgpbVe1
+	 jViz9rNjlweGrmQ5BYicpzwoNXPgtnjaLRuSmkj/0CPkqanxuWYWGCXyIrgnV9NZzb8Om
+	 GLiQggOswQxSxX0qVAualCbC97Wlud1aPG/sv6QZPGahRKXDcj8+jfN7Z9QbF7dmr+0iZ
+	 FfScT17ZQTXMxaUTJqck/0w0HC4gYBlwo7ZCWlXidSRBfMURO8BPqgg4Gho1iWJeWDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JwTlmrGm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bq76CHGm;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mZ8g0Inr;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813C0606A32E
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813C0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E22F606A325
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E22F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JwTlmrGm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bq76CHGm
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB2xKwd3474618
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=utEhpEOTbVd
-	XcSmsu8PpCZDvvvDkK3XqAuAEmYTT5sE=; b=JwTlmrGm9hIRoBInPdWe8ytOGZS
-	w6NNSR8CjYo24m5n4Z1QsGl992C/bwbbLshvymE5YO+jNy0Jwo1mNGcwd2pfX4u1
-	nnYA03o34kTPSMOMFNM+fSp6dlTnw1TpFkRca6htZoOOpu29hChZeBV2JRZCa9hV
-	iXCGSx+hYPjlfyeELSHYkGd5FYcEoMuiJpIyYaQ971kPC7/6H7C985tMebDSt9n0
-	kirj7puaTF7lzByZb3QyfNjkVjucL05Eb+UZTnP8Gxv6e1ECK5wSkojD7VWl+/jq
-	d/6wpH5XrA5eUt95ZOYY+WAwpOQ9vJmT5XL+O4nskylA4j/i8hNdLS4ASWQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfwcdbjcf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 04:12:43 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so424766eec.0
-        for <devicetree@vger.kernel.org>; Thu, 10 Dec 2026 20:12:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796962362; x=1797567162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=utEhpEOTbVdXcSmsu8PpCZDvvvDkK3XqAuAEmYTT5sE=;
-        b=Bq76CHGmcsmml25ppNTtfwQCgmacuQF/pcjc7rB4U16CChUgiYFIaim8I7Upgl0nIa
-         bW2nXrsjnmIpXc6iC40/Z4uqF6xv2nRImqSfd/jyyJkZNkDoGt3G3WciWgPQQEPM+BEt
-         bu5UjgvE6mB1RsVgJn8Gu+ei41ff3oygPY/J95Zz/46iD/Z5wuTD6reD0DEznEgUSVfo
-         HJ06x7MPdD1rmGAqOKR3+vEKgEKUdqHgscJImBj9b0QnJdTA+Ol/9x8KZ5ih5x9Wwx2D
-         vaMGr2zD/amctw2Lv01YBuIrFoC4F6WmQtcwDGldJWMPEyDUzLxkF3U8KyQElo/77xb9
-         1FWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796962362; x=1797567162;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utEhpEOTbVdXcSmsu8PpCZDvvvDkK3XqAuAEmYTT5sE=;
-        b=uw1mEIQSUMSBN+dm/Jots1KhNZzVb3VJ0Qw+ikJUlp+Bdbx10DgY76uZ3fBtnqcksZ
-         2FpJr7LKt6UcD6/7OGA2QlAN5rCtGwQIQFqEPsQj01fRGQDIszOsw6nVbNnFOsnZ7mdr
-         B5OZVPzSnFK81u/tZd6nxoeq6SddS4SB65+BNvpwNjJppz0HG1EdNuxQ4xEuIxytYIGJ
-         T+4ZUXwNnG1YJKMZOnhKCbl1ev/fR6qcWuXt4DeaPXomDZ3C7gT8lA3sh/Qjidl4FkAM
-         U2SeAf0Yjak+uJu8QWLlOdXLNVsIw4MFK5/CE75odJExY6ny5tdiXEkbcIrLArt54KLE
-         +47Q==
-X-Forwarded-Encrypted: i=1; AL+hErG+ra6j2nU/AjAxrtOG67o+ccG2FadyMSnz3Oe+VwHnOvmNpaNX5C0/UKwBz4xpOdFMlnsSFk9YSciL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YZa4jWFHtUz6WwYPnu7CLY+3c1Nk58A82WLvQPeXvDst2Eh/H
-	fScckT1T4dHSG1iTLjjBpf/3uvPVD847kqfLyabrxGZEdc0c3xxo/PLX/LLzWXwkhTJ+WoWw8J7
-	4eelf79Il3ARCPuEXmkzdRUkXP723nX8vkL9db0KjHCA0aAqsudPC0G28nhfYOhYE
-X-Gm-Gg: AZFdTZdLJj6lc98tQ6jAz6lcvQbjIe3TyFYdbPxER1d5TExThSxvJwzTvUTb/t0u/KB
-	Gl+1w/+uYArbv+MqNPIszkQ3CwKXIpu/qeXIanale6Q+A4+Mxcs3O5ZDKV6c704cQkjK+RFi/1p
-	LqzpZ4xFj4KbbRcyLUf4AZ9JTKjFy7Plr5ssoBlkLYFSnthWY3o27+zKZBnBIR6yXhq6K6Q+NxK
-	ECSZoQxP0+4PVF+vpb25r3XXl8s3OhtBZmZjUT2ImYvNAIPy+b4Z0rJyCG/vvLaTTBSKdoME+1t
-	XalZf+V4eHRRb8NwYTv/RZ6Uz2XF+JTgBnp2JjJvriDSOsB50mSmZ5PEN57ySy94t7tlibo7Gb9
-	HRz/QvS5gogww4fI9tfGOXWmBqKKTmnhR7sCcf+9gunpUgrwzbJAkHXAv32v13aVlcMag7Jm1YG
-	3oDaFlCZyms7qPxR2HxWfuhf7uPmFJH0PqcEFWSNx7Sfs=
-X-Received: by 2002:a05:7022:b054:10b0:160:a80f:3ed2 with SMTP id a92af1059eb24-1b614d97924mr1395141c88.10.1796962361603;
-        Thu, 10 Dec 2026 20:12:41 -0800 (PST)
-X-Received: by 2002:a05:7022:b054:10b0:160:a80f:3ed2 with SMTP id a92af1059eb24-1b614d97924mr1395118c88.10.1796962360763;
-        Thu, 10 Dec 2026 20:12:40 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c54848sm1273485c88.15.2026.12.10.20.12.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:12:40 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Jie Gan <jie.gan@oss.qualcomm.com>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v7 2/2] arm64: dts: qcom: nord: add CoreSight debug nodes
-Date: Fri, 11 Dec 2026 12:12:02 +0800
-Message-ID: <20261211041204.948381-3-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211041204.948381-1-shengchao.guo@oss.qualcomm.com>
-References: <20261211041204.948381-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mZ8g0Inr
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1WvpF6FxkIlBJLBgnuWoIfVdrfTBGC2dJUZq7EgQegQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796962406; v=1; x=1797567206;
+ b=mZ8g0Inr4LJyF3DrWeXvxAXcPqyGbty/QpsCqbPPp2ST48L3tBwxHD2/UdF7yGNYm8jjryN0
+ m1yBc1Fli/x474e2HuA1ssa3DUg99h6Yqe/TlbzgvGW74vJWxKI5+29nugRgtcNshPDNBUiBm9J
+ bKnFys8KmO3FAqETAk+pj/WY=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 75d63e016aab29bf;
+	Fri, 11 Dec 2026 04:13:26 +0000
+X-Mizu-Trace-ID: 75d63e016aab29bf
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 04:13:19 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+Message-ID: <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,3161 +67,464 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: HvXlRnq-UaSk9gqJ1cmo5v3O407ZDw3S
-X-Authority-Analysis: v=2.4 cv=EvpHPicA c=1 sm=1 tr=0 ts=6b1b783b cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=CobPXiU9YXBfPT5qYScA:9 a=HmN_9sFCt2urhdPv:21 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfX4V1cWxY7joOt
- t5T3YFnqLxtKNbgZGSe1wAN93y1XkBC6k85Un2txmef8otM8SnNV6sv7J/k1N74yUyC1pj94A29
- q9SmFFQMmBnC4bjYlQgg2VRjrD7U3mo=
-X-Proofpoint-ORIG-GUID: HvXlRnq-UaSk9gqJ1cmo5v3O407ZDw3S
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNiBTYWx0ZWRfX9MqmGPS+sLLC
- nF8LzT89xZ/lYxEAHbg0ydwxlWM0bfmLiz7Aq0oaAYylBOAfRi2SPdlrN+6wMQGeGHABaVM3Hgy
- BeKnkkTxbYP8QdnCuRT/MC4m12BM65iUmGyFtYSQuXa1Pw/2w86hZI/fe1lV0w7dx0toDE23+cc
- gYXisYY0W4Gs2pkyvl1Qr7ce4a0s1RC0LWklYY5DagSkplgdD6mnDXGjNfU4W+17pdVuQ/BLI4v
- IuUPvek9RUibAM/EVZC3HuCpsv1vgZoPZV9LzsZ4f1HEqhNMj6k4jkj+G0r6P1ZQd37lo7MG8v0
- 7veuDnMBD2mFv0WSNutfg4BX01EuK2z6ZDhXFYERhjdDhOLlWQ9ic9w8//xZriRDUYvQqFLkaI0
- +GrNxGPlHJrnRavWsDkPOA8cTon6d69On8QuCcDe0pt7ppB0l1AS/4dva9GrZU67U3pnG/YBv01
- TGNZcPFvfq4Mwuhyx0w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 spamscore=0 priorityscore=1501 phishscore=0
- impostorscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110016
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796958811.git.akhilesh.patil@linux.dev>
 
-From: Jie Gan <jie.gan@oss.qualcomm.com>
+Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+Use serdev interface to communicate with sensor over UART.
+Implement read co2, get software revision, get instrument number
+commands.
 
-Add the CoreSight trace topology for the Qualcomm Nord SoC: CTCU, STM,
-TPDM/TPDA sources and aggregators, funnels, replicators, TMC ETR/ETF
-sinks, TNoC/ITNoC nodes and per-subsystem CTIs. This wires up trace
-sources for SOCCP, BCV/IMH/DPM, GCC, QM, DL_NOC, the CDSP NSP0-3
-clusters, DLMM, EVA, MDSS0/1, LPASS and the AOSS SWAO priority TPDMs,
-plus the DDR0-3 channel and LLCC TPDMs, all funneled through the
-tn_ag aggregator into the main CoreSight funnel and out to the AOSS
-sink.
+Tested on TI am62x sk board on UART5 with 1200 baud rate.
 
-Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
 ---
- arch/arm64/boot/dts/qcom/nord.dtsi | 3077 ++++++++++++++++++++++++++++
- 1 file changed, 3077 insertions(+)
+ MAINTAINERS                   |   1 +
+ drivers/iio/chemical/Kconfig  |  10 +
+ drivers/iio/chemical/Makefile |   3 +
+ drivers/iio/chemical/acd10.c  | 384 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 398 insertions(+)
+ create mode 100644 drivers/iio/chemical/acd10.c
 
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index ed6ef7bdc496..8ea5196d35ad 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -348,6 +348,18 @@ domain_ss3: domain-sleep-0 {
- 		};
- 	};
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 18da72d2064b..a5d70cd11dda 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3748,6 +3748,7 @@ M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+ L:	linux-iio@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
++F:	drivers/iio/chemical/acd10.c
  
-+	eud-sink {
-+		compatible = "arm,coresight-dummy-sink";
-+
-+		in-ports {
-+			port {
-+				eud_in: endpoint {
-+					remote-endpoint = <&aoss_rep0_out1>;
-+				};
-+			};
-+		};
-+	};
-+
- 	firmware: firmware {
- 		scm {
- 			compatible = "qcom,scm-nord",
-@@ -375,6 +387,20 @@ cpu_perf: protocol@13 {
- 		};
- 	};
+ AOSONG AGS02MA TVOC SENSOR DRIVER
+ M:	Anshul Dalal <anshulusr@gmail.com>
+diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
+index b22afa1f6d59..2bbf49135997 100644
+--- a/drivers/iio/chemical/Kconfig
++++ b/drivers/iio/chemical/Kconfig
+@@ -5,6 +5,16 @@
  
-+	hpass-stm {
-+		compatible = "arm,coresight-dummy-source";
-+		label = "hpass_stm";
-+		arm,static-trace-id = <25>;
-+
-+		out-ports {
-+			port {
-+				lpass_stm_out: endpoint {
-+					remote-endpoint = <&lpass_tn_in18>;
-+				};
-+			};
-+		};
-+	};
-+
- 	memory@80000000 {
- 		device_type = "memory";
- 		/* Size will be updated by bootloader */
-@@ -2607,6 +2633,2937 @@ tlmm: pinctrl@f100000 {
- 			wakeup-parent = <&pdc>;
- 		};
+ menu "Chemical Sensors"
  
-+		ctcu@10001000 {
-+			compatible = "qcom,nord-ctcu", "qcom,sa8775p-ctcu";
-+			reg = <0x0 0x10001000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					ctcu_in0: endpoint {
-+						remote-endpoint = <&qdss_etr0_out_ctcu>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					ctcu_in1: endpoint {
-+						remote-endpoint = <&qdss_etr1_out_ctcu>;
-+					};
-+				};
-+			};
-+		};
-+
-+		stm@10002000 {
-+			compatible = "arm,coresight-stm", "arm,primecell";
-+			reg = <0x0 0x10002000 0x0 0x1000>,
-+			      <0x0 0x16000000 0x0 0x180000>;
-+			reg-names = "stm-base",
-+				    "stm-stimulus-base";
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			out-ports {
-+				port {
-+					qdss_stm_out: endpoint {
-+						remote-endpoint = <&qdss_funnel_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@10004000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x10004000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					qdss_tpda_in1: endpoint {
-+						remote-endpoint = <&qdss_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					qdss_tpda_out: endpoint {
-+						remote-endpoint = <&qdss_funnel_in6>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1000f000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1000f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_spdm";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					qdss_tpdm1_out: endpoint {
-+						remote-endpoint = <&qdss_tpda_in1>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@10041000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x10041000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					qdss_funnel_in0: endpoint {
-+						remote-endpoint = <&tn_ag_out>;
-+					};
-+				};
-+
-+				port@6 {
-+					reg = <6>;
-+
-+					qdss_funnel_in6: endpoint {
-+						remote-endpoint = <&qdss_tpda_out>;
-+					};
-+				};
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					qdss_funnel_in7: endpoint {
-+						remote-endpoint = <&qdss_stm_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					qdss_funnel_out: endpoint {
-+						remote-endpoint = <&aoss_funnel_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		replicator@10046000 {
-+			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
-+			reg = <0x0 0x10046000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					qdss_rep0_in: endpoint {
-+						remote-endpoint = <&aoss_rep1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					qdss_rep0_out: endpoint {
-+						remote-endpoint = <&qdss_rep1_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tmc@10048000 {
-+			compatible = "arm,coresight-tmc", "arm,primecell";
-+			reg = <0x0 0x10048000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			iommus = <&apps_smmu_0 0x1860 0x0>;
-+
-+			arm,scatter-gather;
-+
-+			in-ports {
-+				port {
-+					qdss_etr0_in: endpoint {
-+						remote-endpoint = <&qdss_rep1_out0>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					qdss_etr0_out_ctcu: endpoint {
-+						remote-endpoint = <&ctcu_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		replicator@1004e000 {
-+			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
-+			reg = <0x0 0x1004e000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					qdss_rep1_in: endpoint {
-+						remote-endpoint = <&qdss_rep0_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					qdss_rep1_out0: endpoint {
-+						remote-endpoint = <&qdss_etr0_in>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					qdss_rep1_out1: endpoint {
-+						remote-endpoint = <&qdss_etr1_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tmc@1004f000 {
-+			compatible = "arm,coresight-tmc", "arm,primecell";
-+			reg = <0x0 0x1004f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			iommus = <&apps_smmu_0 0x1880 0x0>;
-+
-+			arm,scatter-gather;
-+
-+			in-ports {
-+				port {
-+					qdss_etr1_in: endpoint {
-+						remote-endpoint = <&qdss_rep1_out1>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					qdss_etr1_out_ctcu: endpoint {
-+						remote-endpoint = <&ctcu_in1>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@11500000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x11500000 0x0 0x3400>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				port {
-+					soccp_tn_in: endpoint {
-+						remote-endpoint = <&soccp_tpdm_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					soccp_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in75>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11504000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11504000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_soccp";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					soccp_tpdm_out: endpoint {
-+						remote-endpoint = <&soccp_tn_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11528000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11528000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_bcv";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					mm_rscc_tpdm0_out: endpoint {
-+						remote-endpoint = <&mm_rscc_tpda_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11529000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11529000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_imh";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					mm_rscc_tpdm1_out: endpoint {
-+						remote-endpoint = <&mm_rscc_tpda_in1>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1152a000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1152a000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_dpm";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					mm_rscc_tpdm2_out: endpoint {
-+						remote-endpoint = <&mm_rscc_tpda_in2>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@1152b000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x1152b000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					mm_rscc_tpda_in0: endpoint {
-+						remote-endpoint = <&mm_rscc_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					mm_rscc_tpda_in1: endpoint {
-+						remote-endpoint = <&mm_rscc_tpdm1_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					mm_rscc_tpda_in2: endpoint {
-+						remote-endpoint = <&mm_rscc_tpdm2_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					mm_rscc_tpda_out: endpoint {
-+						remote-endpoint = <&tn_ag_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1153c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1153c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_gcc";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					gcc_tpdm_out: endpoint {
-+						remote-endpoint = <&tn_ag_in56>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115a5000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115a5000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_0";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm0_out: endpoint {
-+						remote-endpoint = <&tn_ag_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115a6000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115a6000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_1";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm1_out: endpoint {
-+						remote-endpoint = <&tn_ag_in1>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115a7000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115a7000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_2";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm2_out: endpoint {
-+						remote-endpoint = <&tn_ag_in37>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115a8000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115a8000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_3";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm3_out: endpoint {
-+						remote-endpoint = <&tn_ag_in44>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115a9000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115a9000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_4";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm4_out: endpoint {
-+						remote-endpoint = <&tn_ag_in47>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115aa000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115aa000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_5";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm5_out: endpoint {
-+						remote-endpoint = <&tn_ag_in51>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115ab000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115ab000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_6";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm6_out: endpoint {
-+						remote-endpoint = <&tn_ag_in65>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115ac000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115ac000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_7";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm7_out: endpoint {
-+						remote-endpoint = <&tn_ag_in66>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115ad000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115ad000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_8";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm8_out: endpoint {
-+						remote-endpoint = <&tn_ag_in67>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115ae000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115ae000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_9";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm9_out: endpoint {
-+						remote-endpoint = <&tn_ag_in68>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115af000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115af000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_10";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm10_out: endpoint {
-+						remote-endpoint = <&tn_ag_in69>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b0000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b0000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_11";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm11_out: endpoint {
-+						remote-endpoint = <&tn_ag_in70>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b1000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b1000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_12";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm12_out: endpoint {
-+						remote-endpoint = <&tn_ag_in71>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b2000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b2000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_13";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm13_out: endpoint {
-+						remote-endpoint = <&tn_ag_in130>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b3000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b3000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_14";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm14_out: endpoint {
-+						remote-endpoint = <&tn_ag_in131>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b4000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b4000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_15";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm15_out: endpoint {
-+						remote-endpoint = <&tn_ag_in135>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b5000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b5000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_16";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm16_out: endpoint {
-+						remote-endpoint = <&tn_ag_in136>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@115b6000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x115b6000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_tn_ag_17";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					tn_ag_tpdm17_out: endpoint {
-+						remote-endpoint = <&tn_ag_in149>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tn_ag: tn@115bc000 {
-+			compatible = "qcom,coresight-tnoc", "arm,primecell";
-+			reg = <0x0 0x115bc000 0x0 0x3c00>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			arm,primecell-periphid = <0x000f0c00>;
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					tn_ag_in0: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					tn_ag_in1: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm1_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					tn_ag_in2: endpoint {
-+						remote-endpoint = <&dlmm_funnel_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					tn_ag_in8: endpoint {
-+						remote-endpoint = <&mm_rscc_tpda_out>;
-+					};
-+				};
-+
-+				port@a {
-+					reg = <0xa>;
-+
-+					tn_ag_in10: endpoint {
-+						remote-endpoint = <&ddr0_tn_out>;
-+					};
-+				};
-+
-+				port@1f {
-+					reg = <0x1f>;
-+
-+					tn_ag_in31: endpoint {
-+						remote-endpoint = <&dlnoc_funnel_out>;
-+					};
-+				};
-+
-+				port@25 {
-+					reg = <0x25>;
-+
-+					tn_ag_in37: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm2_out>;
-+					};
-+				};
-+
-+				port@26 {
-+					reg = <0x26>;
-+
-+					tn_ag_in38: endpoint {
-+						remote-endpoint = <&lpass_tn_out>;
-+					};
-+				};
-+
-+				port@2c {
-+					reg = <0x2c>;
-+
-+					tn_ag_in44: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm3_out>;
-+					};
-+				};
-+
-+				port@2f {
-+					reg = <0x2f>;
-+
-+					tn_ag_in47: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm4_out>;
-+					};
-+				};
-+
-+				port@33 {
-+					reg = <0x33>;
-+
-+					tn_ag_in51: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm5_out>;
-+					};
-+				};
-+
-+				port@38 {
-+					reg = <0x38>;
-+
-+					tn_ag_in56: endpoint {
-+						remote-endpoint = <&gcc_tpdm_out>;
-+					};
-+				};
-+
-+				port@3d {
-+					reg = <0x3d>;
-+
-+					tn_ag_in61: endpoint {
-+						remote-endpoint = <&nsp1_funnel_out>;
-+					};
-+				};
-+
-+				port@3e {
-+					reg = <0x3e>;
-+
-+					tn_ag_in62: endpoint {
-+						remote-endpoint = <&nsp2_funnel_out>;
-+					};
-+				};
-+
-+				port@3f {
-+					reg = <0x3f>;
-+
-+					tn_ag_in63: endpoint {
-+						remote-endpoint = <&nsp3_funnel_out>;
-+					};
-+				};
-+
-+				port@41 {
-+					reg = <0x41>;
-+
-+					tn_ag_in65: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm6_out>;
-+					};
-+				};
-+
-+				port@42 {
-+					reg = <0x42>;
-+
-+					tn_ag_in66: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm7_out>;
-+					};
-+				};
-+
-+				port@43 {
-+					reg = <0x43>;
-+
-+					tn_ag_in67: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm8_out>;
-+					};
-+				};
-+
-+				port@44 {
-+					reg = <0x44>;
-+
-+					tn_ag_in68: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm9_out>;
-+					};
-+				};
-+
-+				port@45 {
-+					reg = <0x45>;
-+
-+					tn_ag_in69: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm10_out>;
-+					};
-+				};
-+
-+				port@46 {
-+					reg = <0x46>;
-+
-+					tn_ag_in70: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm11_out>;
-+					};
-+				};
-+
-+				port@47 {
-+					reg = <0x47>;
-+
-+					tn_ag_in71: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm12_out>;
-+					};
-+				};
-+
-+				port@48 {
-+					reg = <0x48>;
-+
-+					tn_ag_in72: endpoint {
-+						remote-endpoint = <&qm_tpdm_out>;
-+					};
-+				};
-+
-+				port@4b {
-+					reg = <0x4b>;
-+
-+					tn_ag_in75: endpoint {
-+						remote-endpoint = <&soccp_tn_out>;
-+					};
-+				};
-+
-+				port@59 {
-+					reg = <0x59>;
-+
-+					tn_ag_in89: endpoint {
-+						remote-endpoint = <&ddr1_tn_out>;
-+					};
-+				};
-+
-+				port@6b {
-+					reg = <0x6b>;
-+
-+					tn_ag_in107: endpoint {
-+						remote-endpoint = <&ddr2_tn_out>;
-+					};
-+				};
-+
-+				port@82 {
-+					reg = <0x82>;
-+
-+					tn_ag_in130: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm13_out>;
-+					};
-+				};
-+
-+				port@83 {
-+					reg = <0x83>;
-+
-+					tn_ag_in131: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm14_out>;
-+					};
-+				};
-+
-+				port@87 {
-+					reg = <0x87>;
-+
-+					tn_ag_in135: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm15_out>;
-+					};
-+				};
-+
-+				port@88 {
-+					reg = <0x88>;
-+
-+					tn_ag_in136: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm16_out>;
-+					};
-+				};
-+
-+				port@89 {
-+					reg = <0x89>;
-+
-+					tn_ag_in137: endpoint {
-+						remote-endpoint = <&nsp0_funnel_out>;
-+					};
-+				};
-+
-+				port@95 {
-+					reg = <0x95>;
-+
-+					tn_ag_in149: endpoint {
-+						remote-endpoint = <&tn_ag_tpdm17_out>;
-+					};
-+				};
-+
-+				port@9f {
-+					reg = <0x9f>;
-+
-+					tn_ag_in159: endpoint {
-+						remote-endpoint = <&ddr3_tn_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					tn_ag_out: endpoint {
-+						remote-endpoint = <&qdss_funnel_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11684000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11684000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_qm";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					qm_tpdm_out: endpoint {
-+						remote-endpoint = <&tn_ag_in72>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@116f0000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x116f0000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_dl_noc_0";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					dlnoc_tpdm0_out: endpoint {
-+						remote-endpoint = <&dlnoc_tpda_in27>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@116f1000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x116f1000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_dl_noc_1";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					dlnoc_tpdm1_out: endpoint {
-+						remote-endpoint = <&dlnoc_tpda_in28>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@116f4000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x116f4000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@1b {
-+					reg = <0x1b>;
-+
-+					dlnoc_tpda_in27: endpoint {
-+						remote-endpoint = <&dlnoc_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1c {
-+					reg = <0x1c>;
-+
-+					dlnoc_tpda_in28: endpoint {
-+						remote-endpoint = <&dlnoc_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					dlnoc_tpda_out: endpoint {
-+						remote-endpoint = <&dlnoc_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@116f5000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x116f5000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					dlnoc_funnel_in: endpoint {
-+						remote-endpoint = <&dlnoc_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					dlnoc_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in31>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@117c8000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x117c8000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					nsp0_tpda_in0: endpoint {
-+						remote-endpoint = <&nsp0_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					nsp0_tpda_in1: endpoint {
-+						remote-endpoint = <&nsp0_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp0_tpda_out: endpoint {
-+						remote-endpoint = <&nsp0_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@117c9000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x117c9000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					nsp0_funnel_in: endpoint {
-+						remote-endpoint = <&nsp0_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp0_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in137>;
-+					};
-+				};
-+			};
-+		};
-+
-+		cti@117d3000 {
-+			compatible = "arm,coresight-cti", "arm,primecell";
-+			reg = <0x0 0x117d3000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "cti_nsp0";
-+		};
-+
-+		tpda@117e8000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x117e8000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					nsp1_tpda_in0: endpoint {
-+						remote-endpoint = <&nsp1_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					nsp1_tpda_in1: endpoint {
-+						remote-endpoint = <&nsp1_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp1_tpda_out: endpoint {
-+						remote-endpoint = <&nsp1_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@117e9000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x117e9000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					nsp1_funnel_in: endpoint {
-+						remote-endpoint = <&nsp1_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp1_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in61>;
-+					};
-+				};
-+			};
-+		};
-+
-+		cti@117f3000 {
-+			compatible = "arm,coresight-cti", "arm,primecell";
-+			reg = <0x0 0x117f3000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "cti_nsp1";
-+		};
-+
-+		tpdm@11800000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11800000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_dlmm_dsb";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					dlmm_tpdm0_out: endpoint {
-+						remote-endpoint = <&dlmm_tpda_in27>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11801000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11801000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_dlmm_cmb";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					dlmm_tpdm1_out: endpoint {
-+						remote-endpoint = <&dlmm_tpda_in28>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@11804000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x11804000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					dlmm_tpda_in2: endpoint {
-+						remote-endpoint = <&mdss1_funnel_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					dlmm_tpda_in8: endpoint {
-+						remote-endpoint = <&eva_funnel_out>;
-+					};
-+				};
-+
-+				port@e {
-+					reg = <0xe>;
-+
-+					dlmm_tpda_in14: endpoint {
-+						remote-endpoint = <&mdss0_funnel_out>;
-+					};
-+				};
-+
-+				port@1b {
-+					reg = <0x1b>;
-+
-+					dlmm_tpda_in27: endpoint {
-+						remote-endpoint = <&dlmm_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1c {
-+					reg = <0x1c>;
-+
-+					dlmm_tpda_in28: endpoint {
-+						remote-endpoint = <&dlmm_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					dlmm_tpda_out: endpoint {
-+						remote-endpoint = <&dlmm_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@11805000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x11805000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					dlmm_funnel_in: endpoint {
-+						remote-endpoint = <&dlmm_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					dlmm_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in2>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11810000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11810000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_eva";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					eva_tpdm0_out: endpoint {
-+						remote-endpoint = <&eva_funnel_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@11813000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x11813000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					eva_funnel_in0: endpoint {
-+						remote-endpoint = <&eva_tpdm0_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					eva_funnel_out: endpoint {
-+						remote-endpoint = <&dlmm_tpda_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11860000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11860000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_mdss1";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					mdss1_tpdm0_out: endpoint {
-+						remote-endpoint = <&mdss1_funnel_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@11864000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x11864000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					mdss1_funnel_in0: endpoint {
-+						remote-endpoint = <&mdss1_tpdm0_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					mdss1_funnel_out: endpoint {
-+						remote-endpoint = <&dlmm_tpda_in2>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11870000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11870000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_mdss0";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					mdss0_tpdm0_out: endpoint {
-+						remote-endpoint = <&mdss0_funnel_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@11874000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x11874000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					mdss0_funnel_in0: endpoint {
-+						remote-endpoint = <&mdss0_tpdm0_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					mdss0_funnel_out: endpoint {
-+						remote-endpoint = <&dlmm_tpda_in14>;
-+					};
-+				};
-+			};
-+		};
-+
-+		nsp2_tpda: tpda@118c8000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x118c8000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					nsp2_tpda_in0: endpoint {
-+						remote-endpoint = <&nsp2_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					nsp2_tpda_in1: endpoint {
-+						remote-endpoint = <&nsp2_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp2_tpda_out: endpoint {
-+						remote-endpoint = <&nsp2_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		nsp2_funnel: funnel@118c9000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x118c9000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					nsp2_funnel_in: endpoint {
-+						remote-endpoint = <&nsp2_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp2_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in62>;
-+					};
-+				};
-+			};
-+		};
-+
-+		nsp3_tpda: tpda@118e8000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x118e8000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					nsp3_tpda_in0: endpoint {
-+						remote-endpoint = <&nsp3_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					nsp3_tpda_in1: endpoint {
-+						remote-endpoint = <&nsp3_tpdm1_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp3_tpda_out: endpoint {
-+						remote-endpoint = <&nsp3_funnel_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		nsp3_funnel: funnel@118e9000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x118e9000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					nsp3_funnel_in: endpoint {
-+						remote-endpoint = <&nsp3_tpda_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					nsp3_funnel_out: endpoint {
-+						remote-endpoint = <&tn_ag_in63>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@11980000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x11980000 0x0 0x3080>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@12 {
-+					reg = <0x12>;
-+
-+					lpass_tn_in18: endpoint {
-+						remote-endpoint = <&lpass_stm_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					lpass_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in38>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a03000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a03000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao_prio_4";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm4_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in4>;
-+					};
-+				};
-+			};
-+		};
-+
-+		funnel@11a04000 {
-+			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
-+			reg = <0x0 0x11a04000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@6 {
-+					reg = <6>;
-+
-+					aoss_funnel_in6: endpoint {
-+						remote-endpoint = <&aoss_tpda_out>;
-+					};
-+				};
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					aoss_funnel_in7: endpoint {
-+						remote-endpoint = <&qdss_funnel_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					aoss_funnel_out: endpoint {
-+						remote-endpoint = <&aoss_etf_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tmc@11a05000 {
-+			compatible = "arm,coresight-tmc", "arm,primecell";
-+			reg = <0x0 0x11a05000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					aoss_etf_in: endpoint {
-+						remote-endpoint = <&aoss_funnel_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					aoss_etf_out: endpoint {
-+						remote-endpoint = <&aoss_rep0_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		replicator@11a06000 {
-+			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
-+			reg = <0x0 0x11a06000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					aoss_rep0_in: endpoint {
-+						remote-endpoint = <&aoss_etf_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					aoss_rep0_out0: endpoint {
-+						remote-endpoint = <&aoss_rep1_in>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					aoss_rep0_out1: endpoint {
-+						remote-endpoint = <&eud_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		replicator@11a07000 {
-+			compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
-+			reg = <0x0 0x11a07000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				port {
-+					aoss_rep1_in: endpoint {
-+						remote-endpoint = <&aoss_rep0_out0>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					aoss_rep1_out: endpoint {
-+						remote-endpoint = <&qdss_rep0_in>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpda@11a08000 {
-+			compatible = "qcom,coresight-tpda", "arm,primecell";
-+			reg = <0x0 0x11a08000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					aoss_tpda_in0: endpoint {
-+						remote-endpoint = <&aoss_tpdm0_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					aoss_tpda_in1: endpoint {
-+						remote-endpoint = <&aoss_tpdm1_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					aoss_tpda_in2: endpoint {
-+						remote-endpoint = <&aoss_tpdm2_out>;
-+					};
-+				};
-+
-+				port@3 {
-+					reg = <3>;
-+
-+					aoss_tpda_in3: endpoint {
-+						remote-endpoint = <&aoss_tpdm3_out>;
-+					};
-+				};
-+
-+				port@4 {
-+					reg = <4>;
-+
-+					aoss_tpda_in4: endpoint {
-+						remote-endpoint = <&aoss_tpdm4_out>;
-+					};
-+				};
-+
-+				port@5 {
-+					reg = <5>;
-+
-+					aoss_tpda_in5: endpoint {
-+						remote-endpoint = <&aoss_tpdm5_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					aoss_tpda_out: endpoint {
-+						remote-endpoint = <&aoss_funnel_in6>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a09000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a09000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao_prio_0";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm0_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in0>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a0a000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a0a000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao_prio_1";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm1_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in1>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a0b000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a0b000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao_prio_2";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm2_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in2>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a0c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a0c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao_prio_3";
-+
-+			qcom,cmb-element-bits = <64>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm3_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in3>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@11a0d000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x11a0d000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_swao1";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					aoss_tpdm5_out: endpoint {
-+						remote-endpoint = <&aoss_tpda_in5>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@12000000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x12000000 0x0 0x2e80>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					ddr0_tn_in7: endpoint {
-+						remote-endpoint = <&ddr0_tpdm0_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					ddr0_tn_in8: endpoint {
-+						remote-endpoint = <&ddr0_tpdm1_out>;
-+					};
-+				};
-+
-+				port@9 {
-+					reg = <9>;
-+
-+					ddr0_tn_in9: endpoint {
-+						remote-endpoint = <&ddr0_tpdm2_out>;
-+					};
-+				};
-+
-+				port@a {
-+					reg = <0xa>;
-+
-+					ddr0_tn_in10: endpoint {
-+						remote-endpoint = <&ddr0_tpdm3_out>;
-+					};
-+				};
-+
-+				port@b {
-+					reg = <0xb>;
-+
-+					ddr0_tn_in11: endpoint {
-+						remote-endpoint = <&ddr0_tpdm4_out>;
-+					};
-+				};
-+
-+				port@f {
-+					reg = <0xf>;
-+
-+					ddr0_tn_in15: endpoint {
-+						remote-endpoint = <&ddr0_tpdm8_out>;
-+					};
-+				};
-+
-+				port@10 {
-+					reg = <0x10>;
-+
-+					ddr0_tn_in16: endpoint {
-+						remote-endpoint = <&ddr0_tpdm9_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					ddr0_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in10>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12003000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12003000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_shrm2";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm4_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in11>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12009000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12009000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_ch02";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm8_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in15>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1200c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1200c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_ch13";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm9_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in16>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1200e000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1200e000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_llcc_0";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm0_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1200f000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1200f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_llcc_1";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm1_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12010000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12010000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_llcc_2";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm2_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in9>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12011000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12011000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr0_llcc_3";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr0_tpdm3_out: endpoint {
-+						remote-endpoint = <&ddr0_tn_in10>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@12200000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x12200000 0x0 0x2e80>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					ddr1_tn_in7: endpoint {
-+						remote-endpoint = <&ddr1_tpdm0_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					ddr1_tn_in8: endpoint {
-+						remote-endpoint = <&ddr1_tpdm1_out>;
-+					};
-+				};
-+
-+				port@9 {
-+					reg = <9>;
-+
-+					ddr1_tn_in9: endpoint {
-+						remote-endpoint = <&ddr1_tpdm2_out>;
-+					};
-+				};
-+
-+				port@a {
-+					reg = <0xa>;
-+
-+					ddr1_tn_in10: endpoint {
-+						remote-endpoint = <&ddr1_tpdm3_out>;
-+					};
-+				};
-+
-+				port@b {
-+					reg = <0xb>;
-+
-+					ddr1_tn_in11: endpoint {
-+						remote-endpoint = <&ddr1_tpdm4_out>;
-+					};
-+				};
-+
-+				port@f {
-+					reg = <0xf>;
-+
-+					ddr1_tn_in15: endpoint {
-+						remote-endpoint = <&ddr1_tpdm8_out>;
-+					};
-+				};
-+
-+				port@10 {
-+					reg = <0x10>;
-+
-+					ddr1_tn_in16: endpoint {
-+						remote-endpoint = <&ddr1_tpdm9_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					ddr1_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in89>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12203000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12203000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_shrm2";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm4_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in11>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12209000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12209000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_ch02";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm8_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in15>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1220c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1220c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_ch13";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm9_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in16>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1220e000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1220e000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_llcc_0";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm0_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1220f000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1220f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_llcc_1";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm1_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12210000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12210000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_llcc_2";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm2_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in9>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12211000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12211000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr1_llcc_3";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr1_tpdm3_out: endpoint {
-+						remote-endpoint = <&ddr1_tn_in10>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@12400000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x12400000 0x0 0x2e80>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					ddr2_tn_in7: endpoint {
-+						remote-endpoint = <&ddr2_tpdm0_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					ddr2_tn_in8: endpoint {
-+						remote-endpoint = <&ddr2_tpdm1_out>;
-+					};
-+				};
-+
-+				port@9 {
-+					reg = <9>;
-+
-+					ddr2_tn_in9: endpoint {
-+						remote-endpoint = <&ddr2_tpdm2_out>;
-+					};
-+				};
-+
-+				port@a {
-+					reg = <0xa>;
-+
-+					ddr2_tn_in10: endpoint {
-+						remote-endpoint = <&ddr2_tpdm3_out>;
-+					};
-+				};
-+
-+				port@b {
-+					reg = <0xb>;
-+
-+					ddr2_tn_in11: endpoint {
-+						remote-endpoint = <&ddr2_tpdm4_out>;
-+					};
-+				};
-+
-+				port@f {
-+					reg = <0xf>;
-+
-+					ddr2_tn_in15: endpoint {
-+						remote-endpoint = <&ddr2_tpdm8_out>;
-+					};
-+				};
-+
-+				port@10 {
-+					reg = <0x10>;
-+
-+					ddr2_tn_in16: endpoint {
-+						remote-endpoint = <&ddr2_tpdm9_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					ddr2_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in107>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12403000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12403000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_shrm2";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm4_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in11>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12409000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12409000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_ch02";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm8_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in15>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1240c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1240c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_ch13";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm9_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in16>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1240e000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1240e000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_llcc_0";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm0_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1240f000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1240f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_llcc_1";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm1_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12410000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12410000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_llcc_2";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm2_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in9>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12411000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12411000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr2_llcc_3";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr2_tpdm3_out: endpoint {
-+						remote-endpoint = <&ddr2_tn_in10>;
-+					};
-+				};
-+			};
-+		};
-+
-+		itnoc@12600000 {
-+			compatible = "qcom,coresight-itnoc";
-+			reg = <0x0 0x12600000 0x0 0x2e80>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb";
-+
-+			in-ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@7 {
-+					reg = <7>;
-+
-+					ddr3_tn_in7: endpoint {
-+						remote-endpoint = <&ddr3_tpdm0_out>;
-+					};
-+				};
-+
-+				port@8 {
-+					reg = <8>;
-+
-+					ddr3_tn_in8: endpoint {
-+						remote-endpoint = <&ddr3_tpdm1_out>;
-+					};
-+				};
-+
-+				port@9 {
-+					reg = <9>;
-+
-+					ddr3_tn_in9: endpoint {
-+						remote-endpoint = <&ddr3_tpdm2_out>;
-+					};
-+				};
-+
-+				port@a {
-+					reg = <0xa>;
-+
-+					ddr3_tn_in10: endpoint {
-+						remote-endpoint = <&ddr3_tpdm3_out>;
-+					};
-+				};
-+
-+				port@b {
-+					reg = <0xb>;
-+
-+					ddr3_tn_in11: endpoint {
-+						remote-endpoint = <&ddr3_tpdm4_out>;
-+					};
-+				};
-+
-+				port@f {
-+					reg = <0xf>;
-+
-+					ddr3_tn_in15: endpoint {
-+						remote-endpoint = <&ddr3_tpdm8_out>;
-+					};
-+				};
-+
-+				port@10 {
-+					reg = <0x10>;
-+
-+					ddr3_tn_in16: endpoint {
-+						remote-endpoint = <&ddr3_tpdm9_out>;
-+					};
-+				};
-+			};
-+
-+			out-ports {
-+				port {
-+					ddr3_tn_out: endpoint {
-+						remote-endpoint = <&tn_ag_in159>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12603000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12603000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_shrm2";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm4_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in11>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12609000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12609000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_ch02";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm8_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in15>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1260c000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1260c000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_ch13";
-+
-+			qcom,dsb-element-bits = <32>;
-+			qcom,dsb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm9_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in16>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1260e000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1260e000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_llcc_0";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm0_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in7>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@1260f000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x1260f000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_llcc_1";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm1_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in8>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12610000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12610000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_llcc_2";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm2_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in9>;
-+					};
-+				};
-+			};
-+		};
-+
-+		tpdm@12611000 {
-+			compatible = "qcom,coresight-tpdm", "arm,primecell";
-+			reg = <0x0 0x12611000 0x0 0x1000>;
-+
-+			clocks = <&aoss_qmp>;
-+			clock-names = "apb_pclk";
-+			label = "tpdm_ddr3_llcc_3";
-+
-+			qcom,cmb-element-bits = <32>;
-+			qcom,cmb-msrs-num = <32>;
-+
-+			out-ports {
-+				port {
-+					ddr3_tpdm3_out: endpoint {
-+						remote-endpoint = <&ddr3_tn_in10>;
-+					};
-+				};
-+			};
-+		};
-+
- 		apps_smmu_0: iommu@15a00000 {
- 			compatible = "qcom,nord-smmu-500",
- 				     "qcom,smmu-500",
-@@ -3727,6 +6684,126 @@ llcc: system-cache-controller@21800000 {
- 		};
- 	};
++config ACD10
++	tristate "Aosong ACD10 CO2 gas sensor"
++	depends on SERIAL_DEV_BUS
++	help
++	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
++	  sensor driver.
++
++	  To compile this ACD10 driver as a loadable kernel module,
++	  choose M here: the module will be called acd10
++
+ config AOSONG_AGS02MA
+ 	tristate "Aosong AGS02MA TVOC sensor driver"
+ 	depends on I2C
+diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
+index 2287a00a6b75..2187f596728c 100644
+--- a/drivers/iio/chemical/Makefile
++++ b/drivers/iio/chemical/Makefile
+@@ -3,7 +3,10 @@
+ # Makefile for IIO chemical sensors
+ #
  
-+	tpdm-nsp0-cdsp-llm {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp0_cdsp_llm";
++CONTEXT_ANALYSIS_acd10.o := y
 +
-+		qcom,cmb-element-bits = <32>;
+ # When adding new entries keep the list in alphabetical order
++obj-$(CONFIG_ACD10)	+= acd10.o
+ obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
+ obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
+ obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
+diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+new file mode 100644
+index 000000000000..4f13c4e715a9
+--- /dev/null
++++ b/drivers/iio/chemical/acd10.c
+@@ -0,0 +1,384 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * ACD10 CO2 gas sensor driver
++ *
++ * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
++ *
++ * Datasheet:
++ * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
++ *
++ * TODO additional features:
++ *	1) single-point calibration feature.
++ *	2) Sensor preheat wait feature.
++ */
 +
-+		out-ports {
-+			port {
-+				nsp0_tpdm0_out: endpoint {
-+					remote-endpoint = <&nsp0_tpda_in0>;
-+				};
-+			};
-+		};
-+	};
++#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/completion.h>
++#include <linux/dev_printk.h>
++#include <linux/errno.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/sysfs.h>
++#include <linux/iio/types.h>
++#include <linux/jiffies.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/regulator/consumer.h>
++#include <linux/serdev.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
 +
-+	tpdm-nsp0-cdsp-llm2 {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp0_cdsp_llm2";
++#define ACD10_SERIAL_BAUDRATE		1200
++#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
++#define ACD10_FRAME_START		0xFE
++#define ACD10_FRAME_FIXED_CODE		0xA6
++#define ACD10_FRAME_START_IDX		0U
++#define ACD10_FRAME_FIXED_CODE_IDX	1U
++#define ACD10_FRAME_DATA_LEN_IDX	2U
++#define ACD10_FRAME_CMD_CODE_IDX	3U
++#define ACD10_FRAME_DATA_START_IDX	4U
++#define ACD10_FRAME_DATA_LEN_MAX	11U
 +
-+		qcom,cmb-element-bits = <32>;
++struct acd10_state {
++	struct serdev_device *serdev;
 +
-+		out-ports {
-+			port {
-+				nsp0_tpdm1_out: endpoint {
-+					remote-endpoint = <&nsp0_tpda_in1>;
-+				};
-+			};
-+		};
-+	};
++	/* Lock to acquire during CMD/RESP sequence */
++	struct mutex lock;
++	struct completion buf_ready;
 +
-+	tpdm-nsp1-cdsp-llm {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp1_cdsp_llm";
++	/* Single buffer to hold tx and rx data */
++	u8 buf[16];
++	u8 buf_idx;
++	u8 rx_expected_len;
 +
-+		qcom,cmb-element-bits = <32>;
++	u8 inst_num[16];
++};
 +
-+		out-ports {
-+			port {
-+				nsp1_tpdm0_out: endpoint {
-+					remote-endpoint = <&nsp1_tpda_in0>;
-+				};
-+			};
-+		};
-+	};
++enum acd10_cmds {
++	ACD10_CMD_READ_CO2 = 0,
++	ACD10_CMD_CAL = 1,
++	ACD10_CMD_READ_SWREV = 2,
++	ACD10_CMD_READ_INS_NUM = 3,
++};
 +
-+	tpdm-nsp1-cdsp-llm2 {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp1_cdsp_llm2";
++struct acd10_cmd_info {
++	u8 cmd_code;
++	u8 tx_frame_len;
++	u8 tx_data_len;
++	u8 rx_frame_len;
++};
 +
-+		qcom,cmb-element-bits = <32>;
++static const struct acd10_cmd_info cmd_info[] = {
++	[ACD10_CMD_READ_CO2] = {
++		.cmd_code = 0x01,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		.rx_frame_len = 9,
++	},
 +
-+		out-ports {
-+			port {
-+				nsp1_tpdm1_out: endpoint {
-+					remote-endpoint = <&nsp1_tpda_in1>;
-+				};
-+			};
-+		};
-+	};
++	[ACD10_CMD_CAL] = {
++		.cmd_code = 0x03,
++		.tx_frame_len = 7,
++		.tx_data_len = 2,
++		.rx_frame_len = 5,
++	},
 +
-+	tpdm-nsp2-cdsp-llm {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp2_cdsp_llm";
++	[ACD10_CMD_READ_SWREV] = {
++		.cmd_code = 0x1E,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		/*
++		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
++		 * However, sensor actually sends only D1-D10 (10 bytes).
++		 * Hence, rx_frame_len is 15 and not 16.
++		 */
++		.rx_frame_len = 15,
++	},
 +
-+		qcom,cmb-element-bits = <32>;
++	[ACD10_CMD_READ_INS_NUM] = {
++		.cmd_code = 0x1F,
++		.tx_frame_len = 5,
++		.tx_data_len = 0,
++		.rx_frame_len = 15,
++	}
++};
 +
-+		out-ports {
-+			port {
-+				nsp2_tpdm0_out: endpoint {
-+					remote-endpoint = <&nsp2_tpda_in0>;
-+				};
-+			};
-+		};
-+	};
++static u8 acd10_get_checksum(u8 *buf, u8 len)
++{
++	u8 checksum = 0;
 +
-+	tpdm-nsp2-cdsp-llm2 {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp2_cdsp_llm2";
++	for (u8 i = ACD10_FRAME_FIXED_CODE_IDX; i < len - 1; i += 1)
++		checksum += buf[i];
 +
-+		qcom,cmb-element-bits = <32>;
++	return checksum;
++}
 +
-+		out-ports {
-+			port {
-+				nsp2_tpdm1_out: endpoint {
-+					remote-endpoint = <&nsp2_tpda_in1>;
-+				};
-+			};
-+		};
-+	};
++/*
++ * Do transfer based on command and fill drv_state->buf with received data.
++ * Caller of this function should use mutex drv_state->lock.
++ */
++static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd10_cmds cmd)
++				 __must_hold(&drv_state->lock)
++{
++	struct serdev_device *serdev = drv_state->serdev;
++	struct device *dev = &serdev->dev;
++	int ret;
 +
-+	tpdm-nsp3-cdsp-llm {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp3_cdsp_llm";
++	/* Prepare transmit buffer along with checksum and send over serial */
++	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
++	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] = ACD10_FRAME_FIXED_CODE;
++	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
++	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
++	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =
++		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
++	drv_state->buf_idx = 0;
++	drv_state->rx_expected_len = cmd_info[cmd].rx_frame_len;
++	reinit_completion(&drv_state->buf_ready);
 +
-+		qcom,cmb-element-bits = <32>;
++	ret = serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_frame_len,
++				  ACD10_SERDEV_TIMEOUT);
++	if (ret < 0)
++		return ret;
++	if (ret != cmd_info[cmd].tx_frame_len)
++		return -EIO;
 +
-+		out-ports {
-+			port {
-+				nsp3_tpdm0_out: endpoint {
-+					remote-endpoint = <&nsp3_tpda_in0>;
-+				};
-+			};
-+		};
-+	};
++	/* Wait till we receive expected number of bytes for sent cmd */
++	ret = wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
++							ACD10_SERDEV_TIMEOUT);
++	if (ret < 0)
++		return ret;
++	if (!ret)
++		return -ETIMEDOUT;
 +
-+	tpdm-nsp3-cdsp-llm2 {
-+		compatible = "qcom,coresight-static-tpdm";
-+		label = "tpdm_nsp3_cdsp_llm2";
++	if (drv_state->buf[ACD10_FRAME_START_IDX] != ACD10_FRAME_START ||
++	    drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] != ACD10_FRAME_FIXED_CODE) {
++		dev_err(dev, "RX frame invalid\n");
++		return -EIO;
++	}
 +
-+		qcom,cmb-element-bits = <32>;
++	if (drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
++		return -EIO;
 +
-+		out-ports {
-+			port {
-+				nsp3_tpdm1_out: endpoint {
-+					remote-endpoint = <&nsp3_tpda_in1>;
-+				};
-+			};
-+		};
-+	};
++	/* Validate command echo in the frame received from the sensor */
++	if (drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
++		return -EIO;
 +
- 	arch_timer: timer {
- 		compatible = "arm,armv8-timer";
- 		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW>,
++	if (drv_state->buf[cmd_info[cmd].rx_frame_len - 1] !=
++	    acd10_get_checksum(drv_state->buf, cmd_info[cmd].rx_frame_len)) {
++		dev_err(dev, "Checksum error\n");
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int acd10_get_sw_rev(struct iio_dev *indio_dev)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++	struct device *dev = &indio_dev->dev;
++	int ret;
++
++	guard(mutex)(&drv_state->lock);
++
++	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
++	if (ret)
++		return ret;
++
++	dev_dbg(dev, "Software revision: %.10s\n", &drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
++
++	return 0;
++}
++
++static int acd10_get_instrument_num(struct iio_dev *indio_dev)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++	struct device *dev = &indio_dev->dev;
++	int ret;
++
++	guard(mutex)(&drv_state->lock);
++
++	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
++	if (ret)
++		return ret;
++
++	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
++	drv_state->inst_num[10] = '\0';
++
++	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
++
++	return 0;
++}
++
++static size_t acd10_receive_buf(struct serdev_device *serdev,
++				const u8 *data, size_t len)
++{
++	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++	size_t consume = len;
++	int i = 0;
++
++	while (drv_state->rx_expected_len && consume > 0 &&
++	       drv_state->buf_idx < sizeof(drv_state->buf)) {
++		drv_state->buf[drv_state->buf_idx++] = data[i++];
++		consume -= 1;
++		drv_state->rx_expected_len -= 1;
++	}
++
++	if (drv_state->rx_expected_len == 0) {
++		drv_state->buf_idx = 0;
++		complete(&drv_state->buf_ready);
++	}
++
++	return len;
++}
++
++static int acd10_read_raw(struct iio_dev *indio_dev,
++			  struct iio_chan_spec const *chan,
++			  int *val, int *val2, long mask)
++{
++	struct acd10_state *drv_state = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW: {
++		int ret;
++
++		guard(mutex)(&drv_state->lock);
++
++		ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_CO2);
++		if (ret)
++			return ret;
++
++		*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
++
++		return IIO_VAL_INT;
++	}
++
++	case IIO_CHAN_INFO_SCALE:
++		*val = 0;
++		*val2 = 100;
++		return IIO_VAL_INT_PLUS_MICRO;
++
++	default:
++		return -EINVAL;
++	}
++}
++
++static ssize_t serialnumber_show(struct device *dev,
++				 struct device_attribute *attr,
++				 char *buf)
++{
++	struct acd10_state *drv_state = iio_priv(dev_to_iio_dev(dev));
++
++	return sysfs_emit(buf, "%s\n", drv_state->inst_num);
++}
++
++static IIO_DEVICE_ATTR_RO(serialnumber, 0);
++
++static struct attribute *acd10_attrs[] = {
++	&iio_dev_attr_serialnumber.dev_attr.attr,
++	NULL
++};
++
++static const struct attribute_group acd10_attrs_group = {
++	.attrs = acd10_attrs,
++};
++
++static const struct iio_info acd10_info = {
++	.attrs	  = &acd10_attrs_group,
++	.read_raw = &acd10_read_raw,
++};
++
++static const struct iio_chan_spec acd10_channels[] = {
++	{
++		.type = IIO_CONCENTRATION,
++		.channel2 = IIO_MOD_CO2,
++		.modified = 1,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
++				      BIT(IIO_CHAN_INFO_SCALE),
++	},
++};
++
++static const struct serdev_device_ops acd10_ser_ops = {
++	.receive_buf = &acd10_receive_buf,
++	.write_wakeup = serdev_device_write_wakeup,
++};
++
++static int acd10_probe(struct serdev_device *serdev)
++{
++	struct device *dev = &serdev->dev;
++	struct acd10_state *drv_state;
++	struct iio_dev *indio_dev;
++	unsigned int baudrate;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv_state));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	indio_dev->name = "acd10";
++	indio_dev->channels = acd10_channels;
++	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
++	indio_dev->info = &acd10_info;
++
++	serdev_device_set_drvdata(serdev, indio_dev);
++
++	drv_state = iio_priv(indio_dev);
++	drv_state->serdev = serdev;
++
++	init_completion(&drv_state->buf_ready);
++	ret = devm_mutex_init(dev, &drv_state->lock);
++	if (ret)
++		return ret;
++
++	ret = devm_regulator_get_enable(dev, "vcc");
++	if (ret)
++		return ret;
++
++	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
++	ret = devm_serdev_device_open(dev, serdev);
++	if (ret)
++		return dev_err_probe(dev, ret, "ACD10: serial device open failed\n");
++
++	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
++	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
++	if (baudrate != ACD10_SERIAL_BAUDRATE)
++		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
++				     ACD10_SERIAL_BAUDRATE, baudrate);
++
++	serdev_device_set_flow_control(serdev, false);
++	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
++	if (ret)
++		return ret;
++
++	ret = acd10_get_sw_rev(indio_dev);
++	if (ret)
++		return ret;
++
++	ret = acd10_get_instrument_num(indio_dev);
++	if (ret)
++		return ret;
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++
++static const struct of_device_id acd10_of_match_table[] = {
++	{ .compatible = "aosong,acd10" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, acd10_of_match_table);
++
++static struct serdev_device_driver acd10_driver = {
++	.driver = {
++		.name = "acd10",
++		.of_match_table = acd10_of_match_table,
++	},
++	.probe = acd10_probe,
++};
++module_serdev_device_driver(acd10_driver);
++
++MODULE_AUTHOR("Akhilesh Patil");
++MODULE_DESCRIPTION("ACD10 CO2 gas sensor driver over serdev interface");
++MODULE_LICENSE("GPL");
 -- 
-2.43.0
+2.47.3
 
