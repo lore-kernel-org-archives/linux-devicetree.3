@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998998;
-	b=O4VJZTmpjUhDP/Uks2la/mSpt6BkezfEmj7Pc9iJZRB/6ZONJuTmZ3yk+0ipBNR6I1k6
-	 9Eq1PWgn8AVPimcL4Lit7CwSqDg5ht3nEfuzBvAzNaqXN+awJebhJC/YPhK/EdC9LC7Tw
-	 HMj4aHSGadEf5tdO0/tiqVDwjwamC4V1jKTXpkgiyN/hSb6NflLnoV1g0Wx2vF66F51D5
-	 hM8KMq/iwSN0garDq3LyZJyo04voSpTPjzprwJ3GNz+T4IfefgLd9sGheIcnH70YP5/5o
-	 sAXWWOLC1y2jJ/O6v8ffch2nd9Iq/Z29QyC5NFSWR9GVM0RkJOGo1iAIfBtc5UjFOyQ==
+	t=1796999079;
+	b=Mvm0d9Rys63VoqDpiMO52/4e3AyxvteCfLOjm9A1eHFwjlmYtoRIZVdIdw9QdRMwv+Sf
+	 dGCakGmPG0fJjXs7Nlhtlqr1qj8Eb8sVQep50c9LQLiToFEH+KHAW0SNXCoVGcUWVxJW4
+	 CFUoz3ceUWQZ+Nq7GCftPRRMb0ujHWLVt4NJHE1qQcSozFUUWuo+zxAS5JrHC9jtU8XeK
+	 HNejP9Om7d758fB3KK19rc9wNrPLyMiuWlcvrf97uV0AZRWRFFkkvzGIW10hx2ayyKxHD
+	 /orHu44WzT1NxOXtxd6Su4bSvVYjFtkTUuliALCHRwcVT70fweivtdgHT2R+OcD7Qbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998998;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=rXej2miOcwRsu6WlCvROukQ7s4874lmFLZ/qjXVKnto=;
-	b=mIWSXDFWuW49XJPeuIjkEA4R0e6dgK9CpHbED/Karmv8WPpp+aRdbmC7u8V/NupvZYuV
-	 9oPAcOtoo42zBwwWVXz68M6lZkmsIgr2A6ZK1nMrQkdMJq7Ds2nV/M2wn4FqE9UQLaEcZ
-	 3rV4kIcUqxvfT7Y1jJComMnPg/NXqnYMugZWvY2nqHe+I4KUOKMBP8DG2Ig0c7RpVIyHP
-	 gGekwIxODEkHZVofKp7KP6rq08/CG/IyFmmfI9ETkRorvTBwqvEX/kgBmeVYqjrjqtjl1
-	 H0EL9mJ1lvD7mmo7iPyXqpTZIU+A/dpUsnILv304tIw1QIuTl/ZvJa4E5lACNn9Tpxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
+	b=RC+e/1hFF5fwrllSCJXeQbYZ4+isNq+7C1FlkKMzeTLGCdRp2wqhx4WeDtMLzVFQeKMn
+	 xUjXZqKcW51lvLLcDOSGOObkrx8Ej35ggAV4pdTnZOmtwo73E1JTVVnOI0gRftmkKeGPu
+	 HU2MymWmlYsOmjQ//5aj/Xm9qRwuPqUh5RgPgOqTHYEG7UWbYP/5RIQRNryhXICQN1LwI
+	 Gki03jvxngbDa3foPcB9QjyO5el+w+dXfI6K1xgzDK0OHh1uJTajOcL53coe8w7F5/vi/
+	 Idz7BXRN0fqEDPSHVsgsUDXIKbpNviTSP+N6LIi7K4VABYwYp0nWYMqabY7HLw5S0RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=A6Wnp+OC;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TZIqp68b;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36564606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36564606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD6E606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 14:24:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD6E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=A6Wnp+OC
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id bvXvx0K1UOOJnc1WnxcehD; Fri, 11 Dec 2026 14:23:17 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c1Wmxf4urdTimc1WmxShl0; Fri, 11 Dec 2026 14:23:16 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b1c0754
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=8AirrxEcAAAA:8
- a=dZbOZ2KzAAAA:8 a=hXZgYZo4AAAA:8 a=6OekXGgZdgseygVYXmsA:9 a=QEXdDO2ut3YA:10
- a=ST-jHhOKWsTCqRlWije3:22 a=37BJPeUnzxYkbV1yBC-1:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=rXej2miOcwRsu6WlCvROukQ7s4874lmFLZ/qjXVKnto=; b=A6Wnp+OCFBNM
-	U5WeszfUiK2lLgfLxSgkk94+5nRNQgzsah8HYX6mjNahrzhkATEpHNLeb0R6GnLjjHaOYdiOrs1tY
-	gtR8QHve5077nQgTk4JIIQXUyemhc4HBXGT8Va92q1hQsXIJO1zciCs30WUKIZH/Y7LySAb65sIQJ
-	HQjAnuGFw3LUw1W7r7m3KN6Dm6YJ5gy3TnPfzfqcyo1Gqa2G7Kt16f4gZN37l9aLJgR6Ex4W4vnj/
-	hGV1v/IMoTIalvWI4qSXxEi9aimLSlA4ZlqEvyFCbP0gna0ee6jMj6+Ok68HHBh5MX27jV5qXyG43
-	rmEnqPkEBuCyl+5Q/zRybA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36524)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc1Wm-00000001U9g-0NPM;
-	Fri, 11 Dec 2026 19:53:16 +0530
-Message-ID: <399d1df3-85e9-4d4f-a45a-7aaaaea7d672@roeck-us.net>
-Date: Fri, 11 Dec 2026 06:23:14 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TZIqp68b
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so505302a91.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 06:24:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796999078; x=1797603878; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
+        b=TZIqp68b80C8LjRICyrcmPtMuliTIzKL7OM9G/NDbpewKAh8i2IFJ4s8NA85kXgMBM
+         0FCB/OpsuzsU8ylAp+Bs7q0RppcHX1UxtuMdZFObcnajJLj/QMua7PisIYWbo2AF8Knp
+         B4PI2URsvBLkL+A3HsbqVOOPwFsTuQnPtXhcxxgmPs5J9oykNOMPnMKg2JBsiEDmmD4e
+         UjjaYhXVLMa/e3I/jEVyv0y0QWjf6MUZBxQEj6ISXfYMd1WYu1yNn30wFZqKjIEOXdRZ
+         5XtJQIG2BSanKjf/sywvmpC1w3Sa1YIUNK3PyDBWpMSNxt+q7gf7yDR6daaJRjzHGxLo
+         izMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999078; x=1797603878;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GT8ZZt0zwYQMmflsLtzqQ5Xg/Wzq9Ex/LeyZMOeZC9k=;
+        b=WgwtozeSyzpy35U2nr3lLvypiA8GoELPzlvizQBJEXocrSxpaUxVgJf7xLjYjRhOSi
+         K2vZT+VUp3NkUt/iU0Wr0vx4PyNAREM23Z8awy93FrRYevYAnEL+UYNuvLGjhKYwkhYb
+         sBonWujSh9RRgfmWd/QeNYrTA3Mx+/SbA3HDGy7R79pkucRtEJgNp/+0myCEv78A9O1I
+         Yi3E/vtvC44Vg3KfjnNeceV8xc0zW5pvgvPMLQGDlZrRcC5fDX84lJla9uxrLDo7RTXP
+         gsAGmEunfKWlDTn+DIAAikSi2Vgb5CnL/vTFbQaZ85moWtTOv3AaXE6GjGNHsiJ/xv26
+         a/hA==
+X-Forwarded-Encrypted: i=1; AL+hErH+qaGdLsLldfnPWeW7+rlJ5gmIg5/ns/CpCruK2FdaArHIly/u+5fPyUxt1MnpRRXBPxtaGhppCa1a@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjdLC+eAxY4qEoY/HBN+WUwKujaMxHrgLVK6cKVuch+kpuQS1W
+	quZqWg5oUbDVZzPLVIh+HJ30neYqzLb/FNc/T/OQ1HtroYFGlPE2HG4Cne7ixwikN60=
+X-Gm-Gg: AZFdTZeXMFC652x3sutNGZy6hiluW9aLomx6JH0UIO3eKzadgcRwcktpzjxv0LtPvm3
+	VjMJSa0K2JFDC0wLtOvbXGOsaEOpu8XATwaEMKaJyNxuwePemvtl2pJPT/6lMPPDqxJzv9YNlNF
+	UgjWgnIFZSH/T7/IDHVl7geSfw1NgZ3oMOu2KWaw6j4d+U1ogPEHym6ydokXEv3jPYVUR+qqfgS
+	GpJPg2WubuMw8J1xd2HpeCN3+n7QQ81QaoowEYoN+jRy1QF9eO+/go2RcivHb8YW0gjZrbqrNdQ
+	r5SHfJKH7PU1oI2ouWdtF1DpLftltWVspakkVVUcUpne3xgNgFNor+58036xgI3vdvhBbMa0wNa
+	k1rtwLU5buxk49T0JYPgWdqvyDI3kfyM3WmGPeDwpdUDNFFU51cZ/jzIF4hGXmtvq9nBSdYRpS7
+	FgVqabbLHPx331swNykES/zGwVhfdpGoDhCP7B25bB+qqEFe/Ro1tec+4JOmzwLRcxWLfYsHXt6
+	atBzAgl8jSc8fP30vD0ZTRmj5N1++/aUXbKXjtg4RyHQuQ321QjUb+GOeirt+GzCTn7LIOkdElH
+	THkDDG1wiPclYQw71Z+LftgOaJERsfoG
+X-Received: by 2002:a17:90b:4b8d:b0:3b5:29e:11a1 with SMTP id 98e67ed59e1d1-3b8ba803ab0mr2594594a91.53.1796999077873;
+        Fri, 11 Dec 2026 06:24:37 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:c1ac:e3f3:c7f9:52c0])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm2614336a91.0.2026.12.11.06.24.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:24:37 -0800 (PST)
+Date: Fri, 11 Dec 2026 08:24:34 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Suman Anna <s-anna@ti.com>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, goledhruva@gmail.com,
+	m-chawdhry@ti.com, daniel.baluta@gmail.com, simona.toaca@nxp.com
+Subject: Re: [PATCH v3] dt-bindings: remoteproc: ti,keystone-rproc: Convert
+ to DT schema
+Message-ID: <axwHokvRLzM7Rpwq@p14s>
+References: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,450 +101,362 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-To: Joshua Crofts <crofts@kernel.org>, 3514767322@qq.com,
- Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- Aurelien Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc1Wm-00000001U9g-0NPM
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36524
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 40
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOJAnZrrkNBSOu6XH6YU6fdy87IeAdOeN2jmP+4JrxxsPr/FAZn9159uTsM44/blV/48t1zlu+gt+J6bKE+akOItdYqhOd2D/Bu1wCScnbMJz1NnLZwu
- rI0P4aV199wmVQOp1vu05J/hEDzeA05JC8emqahysXOljDWAxPz85/kW+4OFd7zflMSf6PXUXc1+UO5ihG1BleXlxWA+LJABD16Q5qV7sCcH4HjiQW6u5VDO
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-ti-keystone-rproc-v3-1-79a2d54db07c@gmail.com>
 
-On 12/11/26 01:21, Joshua Crofts wrote:
-> On 11-Dec-26 6:54, Miao Tianzhong via B4 Relay wrote:
->> From: Miao Tianzhong <3514767322@qq.com>
->>
->> The PCF8591 is currently supported by the hwmon driver, although it is
->> an A/D converter with a single D/A output. Add an IIO driver for it, so
->> that the support can move to the IIO subsystem.
->>
->> The driver exposes all input configurations as channels: the four
->> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
->> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
->> voltage channel; its powerdown state is available as an attribute.
->>
->> The reference voltage is taken from the optional vref-supply; without it
->> only raw values are exposed. The optional vdd-supply is enabled when
->> present.
->>
->> The module is named pcf8591-adc so that it does not conflict with the
->> existing hwmon module. The hwmon driver will be marked as deprecated
->> and removed separately once this driver is accepted.
->>
->> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
->> ---
->>   drivers/iio/adc/Kconfig       |  10 ++
->>   drivers/iio/adc/Makefile      |   1 +
->>   drivers/iio/adc/pcf8591-adc.c | 357 ++++++++++++++++++++++++++++++++++++++++++
->>   3 files changed, 368 insertions(+)
->>
->> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
->> index a802d8ee4dd9..3ac74385ac74 100644
->> --- a/drivers/iio/adc/Kconfig
->> +++ b/drivers/iio/adc/Kconfig
->> @@ -1391,6 +1391,16 @@ config PALMAS_GPADC
->>   	  is used in smartphones and tablets and supports a 16 channel
->>   	  general purpose ADC.
->>   
->> +config PCF8591_ADC
->> +	tristate "NXP PCF8591 8-bit ADC/DAC driver"
->> +	depends on I2C
+On Fri, Dec 11, 2026 at 02:48:03AM +0530, Bhargav Joshi wrote:
+> Convert TI Keystone DSP remoteproc binding from legacy text format to DT
+> schema. No functional changes are introduced during conversion.
 > 
-> Sashiko points out the following:
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> ---
+> Changes in v3:
+> - Rebased to latest rproc-next branch 
+> - Link to v2: https://lore.kernel.org/r/20261029-ti-keystone-rproc-v2-1-7fac1d72f4b3@gmail.com
 > 
-> Should PCF8591_ADC exclude SENSORS_PCF8591 in Kconfig?
-> 
-> Both pcf8591-adc.c and drivers/hwmon/pcf8591.c declare the same pcf8591
-> i2c_device_id entry.  When both drivers are built-in, drivers/hwmon/
-> initializes ahead of drivers/iio/, so the hwmon driver binds first to
-> every PCF8591 device.
-> 
-> This includes DT nxp,pcf8591 nodes, because i2c_device_match() falls
-> through to i2c_match_id() against the stripped client->name when
-> of_match_table is NULL.  That leaves pcf8591-adc unreachable and the
-> vdd/vref supplies unmanaged.
-> 
-> When both are built as modules, both also export the i2c:pcf8591 modalias
-> and race on autoload.  Adding !SENSORS_PCF8591 (as INA2XX_ADC does with
-> !SENSORS_INA2XX) or SENSORS_PCF8591=n to the depends line would avoid the
-> conflict until the hwmon driver is removed.
+> Changes in v2:
+> - Removed unnecessary refferences.
+> - Rebased to latest mainline.
+> - Link to v1: https://lore.kernel.org/r/20261006-ti-keystone-rproc-v1-1-41f7f078b44e@gmail.com
+> ---
+>  .../bindings/remoteproc/ti,keystone-rproc.txt      | 182 ---------------------
+>  .../bindings/remoteproc/ti,keystone-rproc.yaml     | 126 ++++++++++++++
+>  2 files changed, 126 insertions(+), 182 deletions(-)
 > 
 
-I'd suggest the opposite here: Let's add a patch which makes SENSORS_PCF8591
-depend on !PCF8591_ADC, and at the same time add a note to the hwmon
-Kconfig symbol and to the hwmon driver documentation, declaring the hwmon
-driver obsolete, to be replaced by the IIO driver. Then I can remove the
-hwmon driver in a year or so.
+Applied.
 
 Thanks,
-Guenter
+Mathieu
 
->> +	help
->> +	  Say yes here to build support for the NXP (formerly Philips)
->> +	  PCF8591 4-channel 8-bit ADC and 1-channel 8-bit DAC over I2C.
->> +
->> +	  To compile this driver as a module, choose M here: the module
->> +	  will be called pcf8591-adc.
->> +
->>   config QCOM_VADC_COMMON
->>   	tristate
->>   
->> diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
->> index 9e82c21dbd37..99fa4521ffb4 100644
->> --- a/drivers/iio/adc/Makefile
->> +++ b/drivers/iio/adc/Makefile
->> @@ -120,6 +120,7 @@ obj-$(CONFIG_NXP_SAR_ADC) += nxp-sar-adc.o
->>   obj-$(CONFIG_PAC1921) += pac1921.o
->>   obj-$(CONFIG_PAC1934) += pac1934.o
->>   obj-$(CONFIG_PALMAS_GPADC) += palmas_gpadc.o
->> +obj-$(CONFIG_PCF8591_ADC) += pcf8591-adc.o
->>   obj-$(CONFIG_QCOM_PM8XXX_XOADC) += qcom-pm8xxx-xoadc.o
->>   obj-$(CONFIG_QCOM_SPMI_ADC5) += qcom-spmi-adc5.o
->>   obj-$(CONFIG_QCOM_SPMI_ADC5_GEN3) += qcom-spmi-adc5-gen3.o
->> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
->> new file mode 100644
->> index 000000000000..e7613652d0b3
->> --- /dev/null
->> +++ b/drivers/iio/adc/pcf8591-adc.c
->> @@ -0,0 +1,357 @@
->> +// SPDX-License-Identifier: GPL-2.0-or-later
->> +/*
->> + * NXP PCF8591 8-bit A/D and D/A converter IIO driver
->> + *
->> + * Based on drivers/hwmon/pcf8591.c:
->> + * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
->> + *
->> + * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf
->> + */
->> +
->> +#include <linux/array_size.h>
->> +#include <linux/bitfield.h>
->> +#include <linux/bitops.h>
->> +#include <linux/bits.h>
+> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt
+> deleted file mode 100644
+> index 94f4508c8b0c5..0000000000000
+> --- a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.txt
+> +++ /dev/null
+> @@ -1,182 +0,0 @@
+> -TI Keystone DSP devices
+> -=======================
+> -
+> -The TI Keystone 2 family of SoCs usually have one or more (upto 8) TI DSP Core
+> -sub-systems that are used to offload some of the processor-intensive tasks or
+> -algorithms, for achieving various system level goals.
+> -
+> -These processor sub-systems usually contain additional sub-modules like L1
+> -and/or L2 caches/SRAMs, an Interrupt Controller, an external memory controller,
+> -a dedicated local power/sleep controller etc. The DSP processor core in
+> -Keystone 2 SoCs is usually a TMS320C66x CorePac processor.
+> -
+> -DSP Device Node:
+> -================
+> -Each DSP Core sub-system is represented as a single DT node, and should also
+> -have an alias with the stem 'rproc' defined. Each node has a number of required
+> -or optional properties that enable the OS running on the host processor (ARM
+> -CorePac) to perform the device management of the remote processor and to
+> -communicate with the remote processor.
+> -
+> -Required properties:
+> ---------------------
+> -The following are the mandatory properties:
+> -
+> -- compatible:		Should be one of the following,
+> -			    "ti,k2hk-dsp" for DSPs on Keystone 2 66AK2H/K SoCs
+> -			    "ti,k2l-dsp" for DSPs on Keystone 2 66AK2L SoCs
+> -			    "ti,k2e-dsp" for DSPs on Keystone 2 66AK2E SoCs
+> -			    "ti,k2g-dsp" for DSPs on Keystone 2 66AK2G SoCs
+> -
+> -- reg:			Should contain an entry for each value in 'reg-names'.
+> -			Each entry should have the memory region's start address
+> -			and the size of the region, the representation matching
+> -			the parent node's '#address-cells' and '#size-cells' values.
+> -
+> -- reg-names:		Should contain strings with the following names, each
+> -			representing a specific internal memory region, and
+> -			should be defined in this order,
+> -			     "l2sram", "l1pram", "l1dram"
+> -
+> -- ti,syscon-dev:	Should be a pair of the phandle to the Keystone Device
+> -			State Control node, and the register offset of the DSP
+> -			boot address register within that node's address space.
+> -
+> -- resets:		Should contain the phandle to the reset controller node
+> -			managing the resets for this device, and a reset
+> -			specifier. Please refer to either of the following reset
+> -			bindings for the reset argument specifier as per SoC,
+> -			Documentation/devicetree/bindings/reset/ti,syscon-reset.yaml
+> -			    for 66AK2HK/66AK2L/66AK2E SoCs or,
+> -			Documentation/devicetree/bindings/reset/ti,sci-reset.yaml
+> -			    for 66AK2G SoCs
+> -
+> -- interrupts: 		Should contain an entry for each value in 'interrupt-names'.
+> -			Each entry should have the interrupt source number used by
+> -			the remote processor to the host processor. The values should
+> -			follow the interrupt-specifier format as dictated by the
+> -			'interrupt-parent' node. The purpose of each is as per the
+> -			description in the 'interrupt-names' property.
+> -
+> -- interrupt-names:	Should contain strings with the following names, each
+> -			representing a specific interrupt,
+> -			    "vring" - interrupt for virtio based IPC
+> -			    "exception" - interrupt for exception notification
+> -
+> -- kick-gpios: 		Should specify the gpio device needed for the virtio IPC
+> -			stack. This will be used to interrupt the remote processor.
+> -			The gpio device to be used is as per the bindings in,
+> -			Documentation/devicetree/bindings/gpio/ti,keystone-dsp-gpio.yaml
+> -
+> -SoC-specific Required properties:
+> ----------------------------------
+> -The following are mandatory properties for Keystone 2 66AK2HK, 66AK2L and 66AK2E
+> -SoCs only:
+> -
+> -- clocks: 		Should contain the device's input clock, and should be
+> -			defined as per the bindings in,
+> -			Documentation/devicetree/bindings/clock/ti,keystone,psc-clock.yaml
+> -
+> -The following are mandatory properties for Keystone 2 66AK2G SoCs only:
+> -
+> -- power-domains:	Should contain a phandle to a PM domain provider node
+> -			and an args specifier containing the DSP device id
+> -			value. This property is as per the binding,
+> -			Documentation/devicetree/bindings/soc/ti/sci-pm-domain.yaml
+> -
+> -Optional properties:
+> ---------------------
+> -
+> -- memory-region:	phandle to the reserved memory node to be associated
+> -			with the remoteproc device. The reserved memory node
+> -			can be a CMA memory node, and should be defined as
+> -			per the bindings in
+> -			Documentation/devicetree/bindings/reserved-memory/reserved-memory.txt
+> -
+> -
+> -Examples:
+> ----------
+> -
+> -1.
+> -	/* 66AK2H/K DSP aliases */
+> -	aliases {
+> -		rproc0 = &dsp0;
+> -		rproc1 = &dsp1;
+> -		rproc2 = &dsp2;
+> -		rproc3 = &dsp3;
+> -		rproc4 = &dsp4;
+> -		rproc5 = &dsp5;
+> -		rproc6 = &dsp6;
+> -		rproc7 = &dsp7;
+> -	};
+> -
+> -	/* 66AK2H/K DSP memory node */
+> -	reserved-memory {
+> -		#address-cells = <2>;
+> -		#size-cells = <2>;
+> -		ranges;
+> -
+> -		dsp_common_memory: dsp-common-memory@81f800000 {
+> -			compatible = "shared-dma-pool";
+> -			reg = <0x00000008 0x1f800000 0x00000000 0x800000>;
+> -			reusable;
+> -		};
+> -	};
+> -
+> -	/* 66AK2H/K DSP node */
+> -	soc {
+> -		dsp0: dsp@10800000 {
+> -			compatible = "ti,k2hk-dsp";
+> -			reg = <0x10800000 0x00100000>,
+> -			      <0x10e00000 0x00008000>,
+> -			      <0x10f00000 0x00008000>;
+> -			reg-names = "l2sram", "l1pram", "l1dram";
+> -			clocks = <&clkgem0>;
+> -			ti,syscon-dev = <&devctrl 0x40>;
+> -			resets = <&pscrst 0>;
+> -			interrupt-parent = <&kirq0>;
+> -			interrupts = <0 8>;
+> -			interrupt-names = "vring", "exception";
+> -			kick-gpios = <&dspgpio0 27 0>;
+> -			memory-region = <&dsp_common_memory>;
+> -		};
+> -
+> -	};
+> -
+> -2.
+> -	/* 66AK2G DSP alias */
+> -	aliases {
+> -		rproc0 = &dsp0;
+> -	};
+> -
+> -	/* 66AK2G DSP memory node */
+> -	reserved-memory {
+> -		#address-cells = <2>;
+> -		#size-cells = <2>;
+> -		ranges;
+> -
+> -		dsp_common_memory: dsp-common-memory@81f800000 {
+> -			compatible = "shared-dma-pool";
+> -			reg = <0x00000008 0x1f800000 0x00000000 0x800000>;
+> -			reusable;
+> -		};
+> -	};
+> -
+> -	/* 66AK2G DSP node */
+> -	soc {
+> -		dsp0: dsp@10800000 {
+> -			compatible = "ti,k2g-dsp";
+> -			reg = <0x10800000 0x00100000>,
+> -			      <0x10e00000 0x00008000>,
+> -			      <0x10f00000 0x00008000>;
+> -			reg-names = "l2sram", "l1pram", "l1dram";
+> -			power-domains = <&k2g_pds 0x0046>;
+> -			ti,syscon-dev = <&devctrl 0x40>;
+> -			resets = <&k2g_reset 0x0046 0x1>;
+> -			interrupt-parent = <&kirq0>;
+> -			interrupts = <0 8>;
+> -			interrupt-names = "vring", "exception";
+> -			kick-gpios = <&dspgpio0 27 0>;
+> -			memory-region = <&dsp_common_memory>;
+> -		};
+> -	};
+> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
+> new file mode 100644
+> index 0000000000000..79510abae8ea7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/remoteproc/ti,keystone-rproc.yaml
+> @@ -0,0 +1,126 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/remoteproc/ti,keystone-rproc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: TI Keystone DSP devices
+> +
+> +maintainers:
+> +  - Suman Anna <s-anna@ti.com>
+> +
+> +description: >
+> +  The TI Keystone 2 family of SoCs usually have one or more (up to 8) TI DSP
+> +  Core sub-systems that are used to offload some of the processor-intensive
+> +  tasks or algorithms, for achieving various system level goals.
+> +
+> +  These processor sub-systems usually contain additional sub-modules like L1
+> +  and/or L2 caches/SRAMs, an Interrupt Controller, an external memory
+> +  controller, a dedicated local power/sleep controller etc. The DSP processor
+> +  core in Keystone 2 SoCs is usually a TMS320C66x CorePac processor.
+> +
+> +  Each DSP Core sub-system is represented as a single DT node, and should also
+> +  have an alias with the stem 'rproc' defined. Each node has a number of
+> +  required or optional properties that enable the OS running on the host
+> +  processor (ARM CorePac) to perform the device management of the remote
+> +  processor and to communicate with the remote processor.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - ti,k2hk-dsp
+> +      - ti,k2l-dsp
+> +      - ti,k2e-dsp
+> +      - ti,k2g-dsp
+> +
+> +  reg:
+> +    minItems: 3
+> +    maxItems: 3
+> +
+> +  reg-names:
+> +    items:
+> +      - const: l2sram
+> +      - const: l1pram
+> +      - const: l1dram
+> +
+> +  interrupts:
+> +    minItems: 2
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: vring
+> +      - const: exception
+> +
+> +  ti,syscon-dev:
+> +    description: Phandle and offset to syscon device
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to Keystone Device State Control node
+> +          - description: offset of the DSP boot address register
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  kick-gpios:
+> +    maxItems: 1
+> +    description:
+> +      GPIO used by the virtio IPC stack to interrupt the remote processor.
+> +
+> +  memory-region:
+> +    maxItems: 1
+> +    description:
+> +      Reserved memory node can be CMA memory node.
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - interrupt-names
+> +  - ti,syscon-dev
+> +  - resets
+> +  - kick-gpios
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: ti,k2g-dsp
+> +    then:
+> +      properties:
+> +        clocks: false
+> +      required:
+> +        - power-domains
+> +    else:
+> +      properties:
+> +        power-domains: false
+> +      required:
+> +        - clocks
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    dsp@10800000 {
+> +      compatible = "ti,k2g-dsp";
+> +      reg = <0x10800000 0x00100000>,
+> +            <0x10e00000 0x00008000>,
+> +            <0x10f00000 0x00008000>;
+> +      reg-names = "l2sram", "l1pram", "l1dram";
+> +      power-domains = <&k2g_pds 0x0046>;
+> +      ti,syscon-dev = <&devctrl 0x844>;
+> +      resets = <&k2g_reset 0x0046 0x1>;
+> +      interrupts = <0>, <8>;
+> +      interrupt-names = "vring", "exception";
+> +      kick-gpios = <&dspgpio0 27 0>;
+> +      memory-region = <&dsp_common_memory>;
+> +    };
 > 
-> You don't need to include bits.h as it's pulled in from bitops.h
+> ---
+> base-commit: c99cabea3293fbd873eeaafbd6d9dad9bc6eabb7
+> change-id: 20261006-ti-keystone-rproc-4e3b8f328662
 > 
->> +#include <linux/cleanup.h>
->> +#include <linux/dev_printk.h>
->> +#include <linux/err.h>
->> +#include <linux/i2c.h>
->> +#include <linux/kstrtox.h>
->> +#include <linux/mod_devicetable.h>
+> Best regards,
+> --  
+> Bhargav
 > 
-> Remove this, device_id headers are now pulled from the respective bus
-> header (in this case i2c.h)
-> 
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/regulator/consumer.h>
->> +#include <linux/sysfs.h>
->> +#include <linux/units.h>
->> +
-> 
-> + types.h
-> 
->> +#include <linux/iio/iio.h>
->> +
->> +#define PCF8591_ADC_RESOLUTION		8
->> +
->> +/*
->> + * The PCF8591 control byte:
->> + *      7    6    5    4    3    2    1    0
->> + *   |  0 |AOEF|   AIP   |  0 |AINC|  AICH   |
->> + */
->> +#define PCF8591_CONTROL_AOEF		BIT(6)
->> +#define PCF8591_CONTROL_AIP_MASK	GENMASK(5, 4)
->> +#define PCF8591_CONTROL_AICH_MASK	GENMASK(1, 0)
->> +#define PCF8591_CONTROL_MUX_MASK	(PCF8591_CONTROL_AIP_MASK | \
->> +					 PCF8591_CONTROL_AICH_MASK)
->> +
->> +/* Analog input programming modes */
->> +#define PCF8591_AIP_4_SINGLE		0
->> +#define PCF8591_AIP_3_DIFF		1
->> +#define PCF8591_AIP_MIXED		2
->> +#define PCF8591_AIP_2_DIFF		3
->> +
->> +/* Combined AIP and AICH fields selecting one input configuration */
->> +#define PCF8591_MUX(_aip, _aich) \
->> +	(FIELD_PREP_CONST(PCF8591_CONTROL_AIP_MASK, _aip) | (_aich))
->> +
->> +struct pcf8591_state {
->> +	struct i2c_client *client;
->> +	struct mutex lock;	/* protects control/aout and I2C transfers */
->> +	int vref_mv;
-> 
-> Recently there was a little spat on the list about whether this should be marked
-> mv or mV (to preserve SI convention). Up to you if you want to change this.
-> 
-> Personally I'm for mV.
-> 
->> +	u8 control;
->> +	u8 aout;
->> +};
->> +
->> +static int pcf8591_read_adc(struct pcf8591_state *st,
->> +			    const struct iio_chan_spec *chan, int *val)
->> +{
->> +	u8 control;
->> +	int ret;
->> +
->> +	guard(mutex)(&st->lock);
->> +
->> +	control = (st->control & ~PCF8591_CONTROL_MUX_MASK) | chan->address;
->> +	if (control != st->control) {
->> +		ret = i2c_smbus_write_byte(st->client, control);
->> +		if (ret)
->> +			return ret;
-> 
-> + blank line.
-> 
->> +		st->control = control;
->> +	}
->> +
->> +	/*
->> +	 * The first byte read is the result of the previous conversion
->> +	 * cycle; the second one belongs to the channel selected above.
->> +	 */
->> +	ret = i2c_smbus_read_byte(st->client);
->> +	if (ret < 0)
->> +		return ret;
->> +	ret = i2c_smbus_read_byte(st->client);
->> +	if (ret < 0)
->> +		return ret;
->> +
->> +	if (chan->differential)
->> +		*val = sign_extend32(ret, PCF8591_ADC_RESOLUTION - 1);
->> +	else
->> +		*val = ret;
->> +
->> +	return 0;
->> +}
->> +
->> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
->> +			    const struct iio_chan_spec *chan, int *val,
->> +			    int *val2, long mask)
->> +{
->> +	struct pcf8591_state *st = iio_priv(indio_dev);
->> +	int ret;
->> +
->> +	switch (mask) {
->> +	case IIO_CHAN_INFO_RAW:
-> 
-> Wrap the case with brackets, as guard() needs a scope for it to work.
-> 
-> Additionally, you'll probably get an email from the kernel test robot
-> warning you about this.
-> 
->> +		if (chan->output) {
->> +			guard(mutex)(&st->lock);
-> 
-> + blank line here.
-> 
->> +			*val = st->aout;
->> +			return IIO_VAL_INT;
->> +		}
->> +
->> +		ret = pcf8591_read_adc(st, chan, val);
->> +		if (ret)
->> +			return ret;
->> +
->> +		return IIO_VAL_INT;
->> +
->> +	case IIO_CHAN_INFO_SCALE:
->> +		*val = st->vref_mv;
->> +		*val2 = PCF8591_ADC_RESOLUTION;
->> +		return IIO_VAL_FRACTIONAL_LOG2;
->> +
->> +	default:
->> +		return -EINVAL;
->> +	}
->> +}
->> +
->> +static int pcf8591_write_raw(struct iio_dev *indio_dev,
->> +			     const struct iio_chan_spec *chan, int val,
->> +			     int val2, long mask)
->> +{
->> +	struct pcf8591_state *st = iio_priv(indio_dev);
->> +	int ret;
->> +
->> +	if (mask != IIO_CHAN_INFO_RAW || !chan->output)
->> +		return -EINVAL;
->> +
->> +	if (val < 0 || val > U8_MAX || val2 != 0)
->> +		return -EINVAL;
-> 
-> -ERANGE
-> 
->> +
->> +	guard(mutex)(&st->lock);
->> +
->> +	ret = i2c_smbus_write_byte_data(st->client, st->control, val);
->> +	if (ret)
->> +		return ret;
->> +
->> +	st->aout = val;
->> +	return 0;
->> +}
->> +
->> +static ssize_t pcf8591_dac_powerdown_show(struct iio_dev *indio_dev,
->> +					  uintptr_t private,
->> +					  const struct iio_chan_spec *chan,
->> +					  char *buf)
->> +{
->> +	struct pcf8591_state *st = iio_priv(indio_dev);
->> +	bool powerdown;
->> +
->> +	scoped_guard(mutex, &st->lock)
->> +		powerdown = !(st->control & PCF8591_CONTROL_AOEF);
->> +
->> +	return sysfs_emit(buf, "%d\n", powerdown);
->> +}
->> +
->> +static ssize_t pcf8591_dac_powerdown_store(struct iio_dev *indio_dev,
->> +					   uintptr_t private,
->> +					   const struct iio_chan_spec *chan,
->> +					   const char *buf, size_t len)
->> +{
->> +	struct pcf8591_state *st = iio_priv(indio_dev);
->> +	bool powerdown;
->> +	u8 control;
->> +	int ret;
->> +
->> +	ret = kstrtobool(buf, &powerdown);
->> +	if (ret)
->> +		return ret;
->> +
->> +	guard(mutex)(&st->lock);
->> +
->> +	if (powerdown)
->> +		control = st->control & ~PCF8591_CONTROL_AOEF;
->> +	else
->> +		control = st->control | PCF8591_CONTROL_AOEF;
->> +
->> +	ret = i2c_smbus_write_byte_data(st->client, control, st->aout);
->> +	if (ret)
->> +		return ret;
->> +
->> +	st->control = control;
-> 
-> + blank line.
-> 
->> +	return len;
->> +}
->> +
->> +static const struct iio_chan_spec_ext_info pcf8591_dac_ext_info[] = {
->> +	{
->> +		.name = "powerdown",
->> +		.read = pcf8591_dac_powerdown_show,
->> +		.write = pcf8591_dac_powerdown_store,
->> +		.shared = IIO_SEPARATE,
->> +	},
->> +	{ }
->> +};
->> +
-> 
-> ...
-> 
->> +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
->> +	if (ret < 0 && ret != -ENODEV)
->> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
->> +
->> +	if (ret >= 0) {
->> +		st->vref_mv = ret / (MICRO / MILLI);
->> +		if (!st->vref_mv)
->> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-> 
-> +blank line.
-> 
->> +		indio_dev->channels = pcf8591_channels_with_scale;
->> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels_with_scale);
->> +	} else {
->> +		indio_dev->channels = pcf8591_channels;
->> +		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels);
->> +	}
->> +
->> +	indio_dev->name = "pcf8591";
->> +	indio_dev->modes = INDIO_DIRECT_MODE;
->> +	indio_dev->info = &pcf8591_info;
->> +
-> 
-> ...
-> 
->> +module_i2c_driver(pcf8591_driver);
->> +
->> +MODULE_AUTHOR("Aurelien Jarno <aurelien@aurel32.net>");
-> 
-> Hmm, I don't see Aurelien's Co-developed-by + Signed-off-by. If he's listed as
-> an author here, then I assume he also worked on these patches with you? It
-> should be documented with the afformentioned tags in the commits.
-> 
-
