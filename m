@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004550;
-	b=TwNFFll4rrjj1suFHu3pq4flpDy75lyQTQX3oqMa/UYLvzSfsskCOF2C1AuTy6y+091D
-	 VxxVWfwdq5KssI3ZXgbc1Qv0nGNA7Q7tp2eIoWhecIE69a+JrCM+n5EdyA4JCblSm3Bkx
-	 3rjWAk+NmG/BBmzO5BoKDlGuMOxPYRyECp3D2Dl/c/f7uKpzAn9F1Xn4x+OFi8cSMRdP6
-	 mkQ7PEJP8ZSCo5dDMhWgXToi8jJ382yWdmUDtjqmJPv7KTpJMTYIE2Xv00saxvWYWBtg9
-	 7PARoqCbNpRyFRsmagLbJwhi1fjwvmZQT4zN6SQ5X56eigM8okRBlC7sz4muK/Npe7g==
+	t=1797004605;
+	b=kWKWndB7BXA449wtRtFzpJeQSIPzmO+vPAKJtZ5ePcB+R8mruPZKHnmU+K2SzUJEYa3w
+	 K3QHjK4K1YPevEeX+ghMDzpzOu1Bt8ZY/SSruq63BfBXclkdsCsu58uw+I9QZR5LRh492
+	 bnSk7iQPllLpjPPLswUFo+Fa0txtk55USpyA5YpRfAZ8b9SLntOJYH+CnqYdEd6F7oPeH
+	 0ehsMbryJ3W6/2M+5gs76Z7u6j8zdvFKNtrd1Z999WlGpO3s2MYF9kNaXL1hTyvC+TUsp
+	 fglNhuZKG1QjsPUOvr5qHba0lZj84AKPIs4soypC9Yh9ltuSDTf3/l5kTEWfHrDju2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-	b=nCv+LY8h6GeVz9MsPB7hUwDonR3MIlHbnn1G9Hdzk/l6loR6zSBBBvPpiYh30C4bIPel
-	 s/L2YcSct4jUqII0YVY6Tuki4Mq+pPuvzZNwPudTYa/t9bnpPSaTuhtToLSByysR2X89j
-	 Jk7bs4omcyQMA0tfvrDjtVogerqhes6S53OYNRqDjBoKDPieGsSajnOQLTIeXl2UlyEKQ
-	 23eF0ey0qiy/zAKVNvqSE43EiH2xqeEPKoNXee8USWEbJQT62HLbB+2I9OAHrNpAqSr4B
-	 uQfTS1nW+NvrEOXNz+qcF8K9Bp3CG/W0d+5qkr13xb1JgHGXV/dDhAUPzKoI7vXVSow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004605;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cxYmCflGxsO8BIJxup0uL0Lo8LD+xpoukhnM0ZRY5uo=;
+	b=4cJ6SRjKjpzESVnfnkqlhpvaa0c6jnOf90iKHZvNyHFEDJt7tWpckFr91truRXCZtDuE
+	 3HgqUVIs66MOmPHoYrSppX1dZb/LJaPokdpcsalwdWzX+bgCQAdHwdcPbd/oJQAOUEG/v
+	 S2Zg1s+C0fCET6TyvhlEVqOpk/JsAJALwm0B9P7b3X6IXY6mae2/FmHMAKNvk3caOLG69
+	 ndcHuVW4h0TkMMxDMQEArfulZW0qbcJSTwdJqD4STW5jDkoYpviVj9n0TJbuo1EhoVWQX
+	 FiZGvll/kmhVt2ALtHIJVxw4xzgady9KvAaYW2ZBknnQK24Zcdcqtya+guJUix6tgRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQISMeGD;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=appCU3Z0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB33606A31A
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DB33606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC3E606A31D
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQISMeGD
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c336eab8so743414eec.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797004548; x=1797609348; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=IQISMeGD+iLoIKbNSO3VNaZu68le3kQPLqGSl7ztYGR3EFMz5Tid3qyGlWyptaxiuR
-         XOF74Qku2Zc1l13f0bwVOgVKBov7+EkNOBV1uxAcss+HZLqdaolB5INKhwkkVxVqcN3q
-         FVC5kRkASgSjsIT690zSoe95dhbPMpnRlTT+nW+3YTG/Y4UVOoEZP2V5akwGCcePq3s7
-         PcYxC9f7uCRfZNXE1Pvs30VG7xh6bExpKmzPIDD7SwniXdURhdaNw3/dSL6lqZ0s5zPq
-         5hxvcDoEZi6R/fzTyBBnX+Bz9wWUr7Yx93aQgRfVeXtrYYEm9xRT+qM7YvT64/HAJSEl
-         pk6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797004548; x=1797609348;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ovt/ccxNM8rO15l7kgZjwDjO6Utz4D0QhOTiIrOgpkM=;
-        b=kmT3RZQ9RFw7+p0yE+JPs8/+TzNMvn6jEefAKallvFyQx0Pjydl1SPFjFoVTeH+RUh
-         lUUaOq8O/4qjVkdSfgQSGyKNs4iNxZjdrI2Q1UNqfPVyKh9m9+2f0UIHasXpjswn9GBA
-         hXjuVPSXGnjyMZ8EBs+JFfjq8uWWbYDv0HUc2aF5KYTYm855xMeC0kVto2IcJIMTHXVN
-         QKDafugoFP/xiRlUuh6HHVvsxdJPaIm3AFQ2Hgmdeh7b7C/V8+R9GP4WXkHNxrlHoqgz
-         WlQYsBLi/HMqUc5lG96c8NvLZ4XRTuWn/WxQ2n4yhGVq9Q4sky0o4dHRDlojocUu95OW
-         FFcg==
-X-Forwarded-Encrypted: i=1; AL+hErF3tCna4LVU0ZqcGZSCvI7WGHzou+oPVljlRqYpC4EYRJzNGfUlYIcCz0AA7Ktj1qB3WL+bPWeht40l@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MwUFArZbPN4zyxdDBE6KZZHi0+vKs2wkEAQFa5lJnwl2SLnKk
-	+/ziAr1BxZwO62S2KZeEDKFKp7u7X4Az3Ue0IFh++BplWa7bgHCAGm43
-X-Gm-Gg: AZFdTZcpOUYLcau/ZB6QIy6D3mIaeXpMD8MwMhnt63QW0a8vJgwDyuxbGPki4V3na25
-	uREkQkkUNWV1CMGUx1PyCj4Em0vchWQ2uK4PXyt3S3zPrjd4m1kw598ttEZzYK4G/F7e24YeL5y
-	ZB38QDMBNZCr31AJFeBuYMiV1+mQDjW6oFS2ygsnuLIf0GYVUH+rqq8Ihtc/jggkQTjiNBdnhyu
-	5gjisu1MtcDGKaFH2HlFDSIjT79Ns/QOWGA2mZCuZRcs5uVYU6uaH4Bp+30B8Kz4ExTM6CFvW4a
-	jIqH1kFP/yuuJU3FuZaR1icLsSS1KTzuMKLc1cZ38GPrmun3WBYOq54MVAJocSuT6+zhQqfuTR1
-	4kDaGxX+qLs7+HcQuJ05B2tKCU1vm/WuC9hKHSxzD6gDkpGKqIAcdd7U4o31aVZpZosmJO4jE9i
-	FKPU5M75pQLtIbkB4dECp3yhYjrIoOQHHKxHfoefe5OmRgb8oSIToSCPvxL4v33kabNv2DtNMIO
-	ncpYcvpZ4FcIcDeB5MrWN2BbZzx0r4Z0UYtcGiLTyi0hrHBG2WxvdtYLwjCNcCRwX8zVN4j38/f
-	9QyEp0nlEN4OtH0/A4GDjCLNlCp0XnubDxy/RQ3a8nkBBnTbmefr8B9uxLc8V6q9dn8GL0CNwnK
-	/USEyMOKGlw16yIVMpvlwh20gqZhf0tbwBoNRQg4+gar1
-X-Received: by 2002:a05:7300:bb8a:b0:386:9e9c:867 with SMTP id 5a478bee46e88-389e7e1bf61mr2354311eec.10.1797004548378;
-        Fri, 11 Dec 2026 07:55:48 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:dd60:6cdf:dbc4:2f17])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773d7c5sm8985608eec.8.2026.12.11.07.55.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:55:47 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: Frank.Li@nxp.com
-Cc: gary.bisson@boundarydevices.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH 2/2] ARM: dts: imx6q-novena: Describe the Ethernet PHY address
-Date: Fri, 11 Dec 2026 12:55:36 -0300
-Message-ID: <20261211155536.916824-2-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211155536.916824-1-festevam@gmail.com>
-References: <20261211155536.916824-1-festevam@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=appCU3Z0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3FB1F01566
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 15:56:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004605;
+	bh=cxYmCflGxsO8BIJxup0uL0Lo8LD+xpoukhnM0ZRY5uo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=appCU3Z0lCPrbzGHIllCzIAW1r5+ayd4f/nydtkEuElaYZGh/GH5SYHRHaPA6vzw+
+	 U1gWYhqCCQJ3f1snstMLQVlc9I/JLc1a7wTqc+Lst6lfanKSWaAk20b2Mb/O/I/v3r
+	 sKCTdw8V7vZREx9JZu+V/YZhoAALKG33roQPsIGaDYJoStIHen8zN5ssGnvgt0LdL7
+	 PSLrulQSSO4a0TnwKw/VPajCe1McKGOYZaoarhtX5Q/8UGkD2k1ciI/5oyX+c7QVL1
+	 DhaXFAq3HdsulpbmFSd6bubM1v1IwQ5S8zkuWAj317QHPlcvlyXmrUUSwlK1fDBKRr
+	 LBDU2GqDN5BpA==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c52640e8b95so241130866b.1
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 07:56:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHHGblg+IoKhjZk38w2nL2HZ7hgx5CbQzgWnCDhVVGmuTxhepOQR/K+2gG8ZOj2tSiC64HNEaw2TFMr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiDR9uTgdH6qvRy47rv48nuSL0ts0BqzMdXxjvmKTdxbgrLIRf
+	1EZdpQguPZL48hPwf3NR/ALH5z4ME3GWI4BPt37ic0mcoGuXc/pQYfUZI/8Ygk9I/YGgwoOAw9G
+	I+sQ7l164oYe3opFSNZjOo5rkq13iHw==
+X-Received: by 2002:a17:906:4785:b0:c51:268c:a129 with SMTP id
+ a640c23a62f3a-c55d114d551mr220449966b.25.1797004604161; Fri, 11 Dec 2026
+ 07:56:44 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,39 +59,127 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210-of-address-size-cells-0-v1-1-286b5257db40@etk-conseil.fr>
+In-Reply-To: <20261210-of-address-size-cells-0-v1-1-286b5257db40@etk-conseil.fr>
+From: Rob Herring <robh@kernel.org>
+Date: Fri, 11 Dec 2026 09:56:32 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqLQ8ADoU9ho9jwBS6EA82H3SQu=Ey5Mhrv4Ku=zMWvpkQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q0m5UtsydgOYQFng95Uvhjj2tNrcOteiDZGu8zgkAPD3ZDc8lblqx4K8k
+Message-ID: <CAL_JsqLQ8ADoU9ho9jwBS6EA82H3SQu=Ey5Mhrv4Ku=zMWvpkQ@mail.gmail.com>
+Subject: Re: [PATCH] of: address: Quiet the error when crossing a #size-cells
+ = <0> bus
+To: etienne.tomiak@etk-conseil.fr
+Cc: Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Novena Ethernet PHY node has no unit address or reg property, causing
-dt-schema warnings:
+On Thu, Dec 10, 2026 at 11:31=E2=80=AFAM Etienne Tomiak via B4 Relay
+<devnull+etienne.tomiak.etk-conseil.fr@kernel.org> wrote:
+>
+> From: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+>
+> Devices created by of_platform_populate() below a node that sits on a
+> bus with #size-cells =3D <0> have "reg" values local to that node: the
+> functions of an MFD on I2C, SPI or SPMI that describe register windows,
+> or MTD partitions below a NAND chip select. of_device_alloc() (through
+> of_address_count()) and of_device_make_bus_id() still try to translate
+> them to CPU addresses. The translation fails as expected, but the walk
+> up the tree reaches the #size-cells =3D <0> level and logs an error. For
+> example, on the ASUS GT-AC5300 (bcm4908-asus-gt-ac5300.dts):
+>
+>   OF: Bad cell count for /bus@ff800000/nand-controller@1800/nand@0/partit=
+ions
+>
+> This is printed twice for each device created from a
+> "brcm,bcm4908-firmware" partition, and once more when the NVMEM layout
+> device of partition@0 is named with of_device_make_bus_id(). Out of
+> tree, the Apple iPad mini 2 prints it nine times at boot for the
+> children of its Dialog D2089 PMIC, an I2C device.
+>
+> The DT is valid. As the comment above __of_translate_address() says,
+> crossing a level with #size-cells =3D 0 means that the address cannot be
+> translated. When the node itself sits on such a bus, this is already
+> logged at debug level since commit d9c6866be8a1 ("of: kill off
+> of_can_translate_address"). Only the check in the upward walk still
+> uses pr_err().
+>
+> Use pr_debug() there too when the parent bus has a valid #address-cells
+> and #size-cells =3D <0>. The translation still returns OF_BAD_ADDR, so
+> device names and resources do not change. Other invalid cell counts are
+> still reported as errors.
+>
+> Link: https://lore.kernel.org/all/f4d9a3e1-bb7f-353f-44e1-501fd7985b37@gm=
+ail.com/
+> Signed-off-by: Etienne Tomiak <etienne.tomiak@etk-conseil.fr>
+> ---
+> The OrchardLinux maintainer suggested asking here first whether this
+> should be quieted in address.c, or whether the creation of MFD child
+> devices should skip the translation instead:
+> https://github.com/OrchardLinux/orchard/issues/713
+>
+> This patch does the former. It extends what d9c6866be8a1 did for a node
+> sitting directly on a #size-cells =3D <0> bus, and one change covers all
+> callers: of_device_alloc(), of_device_make_bus_id() and the NVMEM layout
+> devices. Skipping the translation would need a helper similar to the
+> of_can_translate_address() removed by d9c6866be8a1, called from
+> of_device_alloc() and of_device_make_bus_id(). I can send that version
+> instead if you prefer it.
+>
+> Testing, on top of robh/for-next:
+> - A local OF unittest case (not part of this patch) populates two
+>   children of a node on a #size-cells =3D <0> bus, on QEMU arm64 virt.
+>   Without this patch the boot log has 4 "OF: Bad cell count" errors,
+>   with it none. The device names and resource counts are the same, and
+>   the unittest results are the same.
+> - drivers/of/ builds with W=3D1 for arm64 and x86_64 without new warnings=
+.
+> - The BCM4908 numbers above come from the code and the compiled DTB.
+>   They are not tested on hardware.
+>
+> Tested on an Apple iPad mini 2, with the OrchardLinux kernel (7.3-rc1
+> based, out of tree) plus this patch, booted from RAM:
+> - The 9 "OF: Bad cell count for .../pmic@3c" errors are gone, and
+>   the boot log has no other message at error level or above.
+> - The same 11 platform devices are created below the PMIC, with the
+>   same names and drivers. Lockdep reports nothing.
+> - With dyndbg=3D"file drivers/of/address.c +p", the 9 messages are
+>   back at debug level, while translating the 4 child nodes. The
+>   other debug messages with the same text come from the existing
+>   pr_debug() for the PMIC node itself, which this patch does not
+>   touch.
+>
+> The analysis, this patch and its changelog were prepared with the help
+> of AI coding assistants: OpenAI Codex (gpt-6.2) for the first analysis,
+> and Claude Code (claude-opus-5-5) for this patch, the test case and the
+> changelog.
+> ---
+>  drivers/of/address.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/of/address.c b/drivers/of/address.c
+> index 499d37cea..4f3c1ce67 100644
+> --- a/drivers/of/address.c
+> +++ b/drivers/of/address.c
+> @@ -560,7 +560,14 @@ static u64 __of_translate_address(struct device_node=
+ *node,
+>                         return OF_BAD_ADDR;
+>                 pbus->count_cells(dev, &pna, &pns);
+>                 if (!OF_CHECK_COUNTS(pna, pns)) {
+> -                       pr_err("Bad cell count for %pOF\n", dev);
+> +                       /*
+> +                        * #size-cells =3D <0> (I2C, SPI, ...) is valid, =
+it just
+> +                        * means that the address is not translatable.
+> +                        */
+> +                       if (OF_CHECK_ADDR_COUNT(pna) && !pns)
+> +                               pr_debug("Bad cell count for %pOF\n", dev=
+);
+> +                       else
+> +                               pr_err("Bad cell count for %pOF\n", dev);
 
-mdio: Unevaluated properties are not allowed ('ethernet-phy' was unexpected)
-ethernet-phy (ethernet-phy-ieee802.3-c22): 'reg' is a required property
+You could have non-zero size and be non-translatable. Just change the
+pr_err to pr_debug and be done with it. That's what we have farther
+up.
 
-Use MDIO address 7, which the original mainline U-Boot Novena board
-configuration specified as CONFIG_FEC_MXC_PHYADDR:
-
-https://github.com/u-boot/u-boot/blob/f91c09acf5c58cde552e4036fe48b8e47e92d69c/include/configs/novena.h#L130-L140
-
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
----
- arch/arm/boot/dts/nxp/imx/imx6q-novena.dts | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-index fce04448d932..12aa5d144f07 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts
-@@ -231,8 +231,9 @@ mdio {
- 		#address-cells = <1>;
- 		#size-cells = <0>;
- 
--		ethphy: ethernet-phy {
-+		ethphy: ethernet-phy@7 {
- 			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <7>;
- 			rxc-skew-ps = <3000>;
- 			rxdv-skew-ps = <0>;
- 			txc-skew-ps = <3000>;
--- 
-2.43.0
-
+Rob
