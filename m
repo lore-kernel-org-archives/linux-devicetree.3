@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796976953;
-	b=pl578emG3+lhED9hCIniGcoF1Gw2ky0IBxSiDbMsf14vcKVaN5QH/XuF6oVHuqRPAaq7
-	 L6ZTBY8k5k2/UAfwjl+kViV4CGh9gc84aoE26KZLKf2KPxLwG5MUIincCkYqPDHhWXABS
-	 u5RR6qfibIioe9TCVNoA5JLT9Z+S826z2MWEDBSVfTp0a4MXf9XBhZVfZFQXuHTiRO5IE
-	 67JXUmWhjZiKtfcOTKn9QyPD0ESqi4vpv1++fehEp5c3LdyUeIk9UyGZ9XF3H+IOgz3zU
-	 r6oYjqfqnG9mp5koA+N2mMtToP+3YzbkZiKxUxhmrf5T8J7Sg4ziAExUDQZBZivgurA==
+	t=1796976983;
+	b=tMpyPyeb/GddiX3ybg6X15fYwquZIraXOJUMtyE9P8dYRjtEazsgTnn9A1t4VaZKh4f8
+	 l3FnKpxLl6a9zS+IRPv/J/AME9VyKE8pLidwvi+Wl4XRPQUfij8lo9SDo1MD24kMOJ+u2
+	 Icxqp17bGyslPcjHFA3eI5v863b1aUdQCRMvyTW9OVfV12KVLUy3MCb0/8Dl90vkZzrFM
+	 Knng5vlM4WtxxMyQPjRBxYuxz9Qp5c2b8GRfocq4kQb6Q3Q5wBT4NumUts4IpuYv4Z6XO
+	 zXp8t3g0RfP4TlSqkUlp5GGFDcK+1mzQMojCerlPVkzEBeJ1JowKbLXXxNW2Jza24Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796976953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976983;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
-	b=oMKpTZmla4w2UCBY1s7GNBCGjmLRkuStXlENJBemqEbUQqLFn6dv/f05+WXllUA0Jukk
-	 3YAUXcdO0FB2YdSjA87QwgB6rtOxkLvimxKxVmFBJ2vzsv9lZAyeq45yNvBon7dBJw4Mm
-	 968FhdjmHC1rZDLh9fHz1zx7kvAKQpMONcmSEVu3MQoOcpkKTG/uKzbK7h/fxUGDHBX8z
-	 CpT210xTd+/Rp8zB1cX+igWpnNt2Zj2FluRMqB92lPOgy2B/BMitgoPTbBAXRtTAwbAmL
-	 lpC+oE7PcKjHnf7nTtW/FX9JM5QDefMqmd9F+lOruRlJwn5tXEwZOftfc3WntXh2cUQ==
+	bh=1fBfI5kjnqdoPjT4xPQb2uHb6KWRopUlOxzHDbyJEAs=;
+	b=2EyqLFakU05IbSP1LgAjS/LKanp7kHOkAGvDzGng8IHlCxTk5beMp5loJG3s+V97V6cd
+	 jdaChLDfMdK5dgIEwNS0xnQPBhUKorex1fI9S3Zbu/xDD72clIyY5iOFFyjoxLLrmxn08
+	 GekjazlD7gPAvNc75iuS/vp58Hr7+bUjam745TH1u0AM1dYo8eeRdB25b12jzvt4/mKTN
+	 bodRFfYllbT9/BEkuIH8uQa6fUEHYblBSAf0tBs205U07qwQ741dsI5feyd/sc2jW6tdt
+	 kk3eHsibqQ1qor2o8QtQqHOvRJXqrFz0CBT6f3klFgEgIFUoYqDyQfN6JRoXxeftadg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOh+Lrol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14737606A31A;
-	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A688D606A31A
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 08:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDIN6v3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1DB1F00A04;
-	Fri, 11 Dec 2026 08:15:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOh+Lrol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F3E1F00A07;
+	Fri, 11 Dec 2026 08:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796976952;
-	bh=mD6nI4f8L6OSC1X/C6R79dV1uxtUl4KfP0IhxWCyGJk=;
+	s=k20260515; t=1796976983;
+	bh=1fBfI5kjnqdoPjT4xPQb2uHb6KWRopUlOxzHDbyJEAs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KDIN6v3CK2MluFujMvQROOmdNs489jhn0j7/P7RtkZ+zTJIR9WrPBAQjLQVygd4Gk
-	 GbUW6ehSVZMcPZFOvbcG+WCtoCdco9K1sCLiaFuI9i8IWgVO1fPEdcp7zB4Li0VG++
-	 mrwpQO2Wg7zpFmv6mHQ12J8Ad3uorwpNcPWDKPKhveWj060IMkuC+3FmckTtiwVNwY
-	 ztuZc2a2XZRazAp1wGGz+5b4RTOl79gMfdw8BhVFU67HJaFAmmPSLR/sDkCLYNItlb
-	 CKlpIlOsBJDNfWAWzEVbHuY88g/7395eDyL+ZI/SEso6S2Y3SdZ4Auz72q9inQ6OM5
-	 DYeT+P7Ll306g==
-Message-ID: <sashiko-outbox-262866@kernel.org>
+	b=MOh+LrolGHeakLH6QgKkHuwkxX/F1e9BCRhyysTVJmrvSZjuqmpGntSVNmB9ZfxOz
+	 DrbxZL1gy6M3A+lYuDxlssPmlNRC5o5baV9z+UBJiuM72emTq3Kur54VNpZ70fnmYu
+	 lTo0ueYbzkIpWVOohMqRjMuCawomUvPTm/4WgUu10Ke29AsqpX5muabqf/Un/j0HvU
+	 nPcZKAkmzUmDwVFxrK2plGvJKIyKpQnj86Qn0jEoh3BCSBD5L8XVxsEwvr/AsdcNsr
+	 XjC4idN/dUMLrD9Jir+Cxx0J1UPah5iijTadfrCST6sw3+Y/0p4r/IycqMSr7RKs7T
+	 kFELCojKwfMSw==
+Message-ID: <sashiko-outbox-262868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
+Subject: Re: [PATCH v2 1/3] dt-bindings: phy: rockchip: pcie3: add per-port
+ internal refclk
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
-References: <cover.1796976210.git.hns@goldelico.com>
- <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
+To: "Shawn Lin" <shawn.lin@rock-chips.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261211080311.4020096-2-shawn.lin@rock-chips.com>
+References: <20261211080311.4020096-1-shawn.lin@rock-chips.com>
+ <20261211080311.4020096-2-shawn.lin@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,62 +61,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:15:52 +0000
+Date: Fri, 11 Dec 2026 08:16:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: clock: ingenic,cgu.yaml description still says only
-  2 clocks
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: phy: rockchip: internal-refclk rule omits required
+  properties
+- [Low] dt-bindings: phy: rockchip: RK3588 clocks schema allows partial
+  ref_alt pairs
 --
 
-commit 1140e0828e740a031bcdc5be88cb53a445f08503
-Author: H. Nikolaus Schaller <hns@goldelico.com>
+commit 7956331b31f5dbdceea8d6f0b7e3bdf9026b12d7
+Author: Shawn Lin <shawn.lin@rock-chips.com>
 
-dt-bindings: clock: Add X1600 CGU support
+dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
 
-This commit adds the ingenic,x1600-cgu compatible and its three-clock
-input configuration to the Ingenic CGU schema, along with the X1600 CGU
-clock identifier header.
+This commit adds the rockchip,port0-use-internal-refclk and
+rockchip,port1-use-internal-refclk properties to the Rockchip PCIe3 PHY
+binding and extends the RK3588 clock list to allow the four ref_alt_clk
+gate clocks in addition to pclk.
 
-> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/D=
-ocumentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> index 509df06b9c9d8..4babab0d06321 100644
-> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> @@ -28,10 +28,49 @@ select:
->            - ingenic,jz4770-cgu
->            - ingenic,jz4780-cgu
->            - ingenic,x1000-cgu
-> +          - ingenic,x1600-cgu
->            - ingenic,x1830-cgu
->    required:
->      - compatible
-> =20
-> +allOf:
+> diff --git a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yam=
+l b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
+> index 554211d22077d..00db6debc9413 100644
+> --- a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
+
+[ ... ]
+
+> @@ -88,20 +104,40 @@ allOf:
+>      then:
+>        properties:
+>          clocks:
+> -          maxItems: 1
+> +          minItems: 1
+> +          maxItems: 5
+>          clock-names:
+> +          minItems: 1
+>            items:
+>              - const: pclk
+> +            - const: phy0_ref_alt_p
+> +            - const: phy0_ref_alt_m
+> +            - const: phy1_ref_alt_p
+> +            - const: phy1_ref_alt_m
+
+[Severity: Low]
+Does setting minItems: 1 with five items allow malformed RK3588 clock
+lists with 2, 3, or 4 clocks?
+
+When neither internal-refclk property is set, dtbs_check will accept
+split differential pairs such as phy0_ref_alt_p without phy0_ref_alt_m.
+Using oneOf to allow either the 1-clock set (pclk) or the full 5-clock
+set would reject partial pairs while keeping compatibility with existing
+RK3588 device trees.
+
+[ ... ]
+
 > +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ingenic,x1600-cgu
+> +      anyOf:
+> +        - required:
+> +            - rockchip,port0-use-internal-refclk
+> +        - required:
+> +            - rockchip,port1-use-internal-refclk
 > +    then:
 > +      properties:
 > +        clocks:
-> +          items:
-> +            - description: External oscillator clock
-> +            - description: 32 kHz RTC clock
-> +            - description: 12 MHz USB PHY reference clock
+> +          minItems: 5
 > +        clock-names:
-> +          items:
-> +            - const: ext
-> +            - const: rtc
-> +            - const: clk12m
+> +          minItems: 5
 
 [Severity: Low]
-Should the top-level description in ingenic,cgu.yaml also be updated?  It
-still states that clock signals are "derived from only 2 external source
-clocks", which contradicts the three input clocks required for
-ingenic,x1600-cgu here.
+Can a node with rockchip,port0-use-internal-refclk or
+rockchip,port1-use-internal-refclk bypass these constraints by omitting
+clocks or clock-names?
+
+Neither property is in the top-level required list, and JSON Schema only
+checks constraints under properties when the key is present.  A node
+without clocks therefore passes validation even though
+rockchip_p3phy_probe() fails with -ENODEV.
+
+Omitting rockchip,rx-common-refclk-mode also passes validation, even
+though rockchip_p3phy_probe() defaults all lanes to RX common reference
+clock mode.  Adding a required list with clocks, clock-names, and
+rockchip,rx-common-refclk-mode under then would enforce all three.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796976210.gi=
-t.hns@goldelico.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211080311.4020=
+096-1-shawn.lin@rock-chips.com?part=3D1
