@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979746;
-	b=lQTYAiCuZg7XSXCx/29jbjBkkxQo6x6dvtmI7CIGOUIOXSO0UfnM7v4rgPqI18juJ+VK
-	 jTiJH8ojmVgorTxgkiDWzily4eH1sjFemgMONJ5qixD2hjwoqEPaYVGvyoz5x+/LAbw8G
-	 2CzNBDVExImP466wwL9SEYYd8K+8KhRjrENGpKkwJQD+YuZuGMXvl4lDDJrM+/ZnXdgVk
-	 GiU96n6+GNAsWGI3B/14G10Vxw/+UpwS60voZ94TSY3e0sZDhv+6Sm00ToXn/vw/ETVgK
-	 9UctIvgUQueMb4rrvzm8fUjD3pmx231r8V5HGW4ae9WzjI6iJ5s8l4hTyhVAa2BOjVg==
+	t=1796979889;
+	b=J5TbzEjtRJXkyfFXVWsxipRkDzIf2ynQs6NZT7H2uwObyhVvhmL1u36B/Z2E6FyShIeL
+	 Bm2JjyywvOa30WRlKU+bvaWk2mwXam2WtFulZTSkpvy/cwoRmSN1G4brTZ91wlZKe8Uj6
+	 gugLLOGsVMg7NAHoZ4XWma2hRj3Z9VjMbawRJsVbCmA48GAgHyNnZ6qT+94OGYz5ji1s9
+	 aFOPIGlw5Uai72j/IciOJk6+SV2PtzctFpX4nqx+M/3xVtOpDVbxYWw9aPw5L6jQlVsc0
+	 pWZ/KHjZcIU0PAzSd5cw7WMSqZneGi17d1yTMwXc+UfmF1t+FIkt2c3qZhrl6QRAAdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-	b=2b7WVeKP7kise3uMaORqoF1bjmZrbaPfcIgXH5KbK+SZhph55i3ln8PPukVH1Aj61daE
-	 KXZ4YlDeUsryffKc+CU4Lxbvdc1lXeTnkimCKgYLO8vosHDAmR60Jn4Sg8H8ZgxuaOLKd
-	 4RY8v1B4Z1QDhQ8cset2lPeV3sK4WnSGeyXWbRheGvsAWNmVBsCVtr1k/pzoa2ONLHBNC
-	 H4Z5sjCJDNKLnQ/gWnWqSE0Ls0MmtrcUiVn7QuNZzUw8+rhkhAzoLYVo3Z12NjlrruR05
-	 12rclSDBtV/Bsac2F0+MulPHBv+OF/iwi52OlgG9gYqZ8JCoAEzKxNJaALniG9I6qew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979889;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=V7ffYfuoSi19XgNvQbT9NHVQsDDjg+0KGMpxB/NMITQ=;
+	b=K6VNmrScHxNmBwOMmMfX5emMaHESUH/7cta/5NiAgFNSYnW5fRSfWOq4OlRgewXw3WF0
+	 cf+EyqDFIvvk+y8JnZVk7uPUIfdWcV6SgtSFRg4yPEtmRu6nceNTUmi+CDSGQTGjy4sTE
+	 e1HcG53f4rdz+XNvQBO6kVsHKp64aSMX3E4YiZfjDBY+8MKwSOzx2BdB2JY8oCBCGwDyF
+	 /UvDTSCwWW3TxEy2OFvnyKngS21xQ06Z28avQ2X9aYfjlcCYCwDNF4jr3ol8MX2ZpyXqF
+	 1YFZdr2cDp2/QhR7ZqHu7PhsrBPR9/HmQvP2u2Mo25AN/qHnAExjdV0J6M/ULVUIIXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=l3Q3I5Ii;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h4PMTtlv;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2671606A680
-	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2671606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D0606A334
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:04:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372D0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=l3Q3I5Ii
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55b2b09e44so114924966b.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 01:02:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796979744; x=1797584544; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-        b=l3Q3I5IiuLD0yS7FMQiDqGFsL51WzMXfiyiJLdprZ+9lnoqRZOUXJfpDikjns8KYnV
-         eoPXeUecAjWNZOahM7suOvuINlx2xxE1romjeThpJBDx7SP/kpQPdmKmW/rD/WQ35KqL
-         WbsuT5zLHcWMRlqrOEwXtIa+KrFiZbTxZRPEtJV8+OWSX/iWPhcy5qQKq+EckmH3qCCg
-         KiCIgg+hw8YYSJW2W3dwoOu2rcSQrdV1jOZM9X2bIw9Y2xucEp9u+y2hw/coeUJrSRn3
-         xWOOTMNR755WVLS519Ohzo2HJLkSfz/TuCZfE/q/SXpjFKPQYQU6OtIMfMnUfiAiFLDE
-         WcnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979744; x=1797584544;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tY3nsCWRi7+ozW9bqwqIHjv5GOhK8X9XvFhV+MnG30o=;
-        b=fajHZxX0MvDDLBlMlH7lZS9YpsjYQobnbAq/+W4OkYPGc0idFO0FK0B+u5NmiHYxEV
-         eovfX5uGJdDF9HDexS2qtsEEjE3J14rRSg0w/7RS9oqJXyUbb4D/kU4chZVrXFhyRb/1
-         YA1rE0AHFhl1/RQOcdRJiwhwE+w77oAa9NZ2lLcn1aED2efZcL9CeuiQ8kaEiQLJlBBn
-         sJd9U1pZKScVieVWz5VKv5FebappHr+EgG8v2TPLtCVU0UpagXDK8vgxtxRtCY+NwK9o
-         egDqo7UEbsdBe1LMNTn5qNRjeTEsugKpnVtrofRBXXIv7f/dd59ttn22sMEi6/vYcKsT
-         OLpg==
-X-Forwarded-Encrypted: i=1; AL+hErEm1pEUvdr8tb6M/wz22oi3E9A8U1QSbP/V+kYLHDzZStJqfOOUCcN+Gq0YRy0EpSUlBdo7JCeQgoyX@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxvL+WrxZyBNBsIPe4g+G8Ksbjos15NSg1ZP4DcMVPQW8hdQ1s
-	j06nQdWlavhgOSsLeTUI+jIule1JHCQcDIYLm6QZQ/o3EIhGzWGBjELTrxHITOAw4Ik=
-X-Gm-Gg: AZFdTZfwJ9HFXNorqaRh1Rffl3+YwyxZO7ktLFVZVN9ZiCSKasA4VoFEaSFUMAdYyR5
-	NKZGq6LCfTS/kCrUG9JHuwOp2Vcu/3kWHBhzF9UZCKY08XaldZLV9xsVTKYpqZM4r6lgdDl2iu+
-	rlvGnpCbbUdJHE0shIz6/L26EN0GSnbnY5eoDjcFqSR6WHRdve6vNEqnUa1+tKMJn3NtV3eMxFA
-	H5cGPzxYYDf74PPZiAqx0X2VjUTNsPUAO2mfpuF+PFrTsT4gWjeFCnE3a1V0HMKA/7gmZ6dd9vz
-	uF+vQAJc46hz3B9ELrLQw6uLxVOxiCvfHvTOvnA0ewf+F8FMnDBPw37gcH+K0g+lJpv8cg9ceFs
-	DUyUAZMiWTP+F2PlDrUf2U7SaamGMHrFiPwN3IPDaQdfheSJgX5DMLxSlaK4CUb6NOD8GPe1Cx8
-	6Q2YT15kCs5pfV9bzai9Z53i7tA2NAfl6MTF0G0PWtxXgLUMm2UHHyLlXwHPnT/Giyou/SZufvX
-	Fnt99THZTBTllsmFHULJks7lHmKwiVDo0gxVhvd6lDzdd1b+NV9OmhbTMMHTdjGikFgHUo3uehW
-	DaW+9jnqthL3olo/47giyqTPS2lfipKsew1DR9NUlCBa27wBMrHnVAXt+ca1SabZsuRrnHX+Sa3
-	XMeEvCila9XjqBc3FMOyNRIWIdR+EjA==
-X-Received: by 2002:a17:907:fdca:b0:c55:8852:5272 with SMTP id a640c23a62f3a-c55d151d3a1mr112790966b.47.1796979738193;
-        Fri, 11 Dec 2026 01:02:18 -0800 (PST)
-Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm60362166b.26.2026.12.11.01.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:02:17 -0800 (PST)
-From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Fri, 11 Dec 2026 10:02:15 +0100
-Subject: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h4PMTtlv
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261211090442euoutp0296c25af7f27bacb7a7ca0a94dfcf05a0~wJ66z3y0X3076330763euoutp02e
+	for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 09:04:42 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261211090442euoutp0296c25af7f27bacb7a7ca0a94dfcf05a0~wJ66z3y0X3076330763euoutp02e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796979882;
+	bh=V7ffYfuoSi19XgNvQbT9NHVQsDDjg+0KGMpxB/NMITQ=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h4PMTtlveyCboxekZ24SJU4Xrclho8Sfmaq8fpQMyzSvFhC/wpGMUYhwdeuBfNGeB
+	 ftpKWwvLaMsqjJnjz5Eg/sGNPBA36iQfPmieDyJ8+m0XhOYgyipEEa7GMOhlRNo1lJ
+	 pCR6j8Nj6MBnoNEA6FSTIpVItEB5BKkVUTqzL8og=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261211090442eucas1p2dda6aeb1cef84fc2e69bb09daaf5bd9a~wJ66jI52d0726207262eucas1p2W;
+	Fri, 11 Dec 2026 09:04:42 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261211090441eusmtip10b5afd5cab9543ac3fde02843f704f17~wJ65lthxf0900009000eusmtip1l;
+	Fri, 11 Dec 2026 09:04:41 +0000 (GMT)
+Message-ID: <d27b3472-6d38-48ab-8406-fa00e12ea931@samsung.com>
+Date: Fri, 11 Dec 2026 10:04:40 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,61 +64,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v2] of: reserved_mem: Don't report a freed region as
+ allocated
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+	robh@kernel.org, saravanak@kernel.org
+Cc: qperret@google.com, aisheng.dong@nxp.com, sibi.sankar@oss.qualcomm.com,
+	devicetree@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261211055331.4080549-1-gopikrishna.garmidi@oss.qualcomm.com>
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NywqDMBBFf0Vm3QETU4v+SnER42inYEzzKIL47
- 02bLg+ce88BgTxTgL46wNObA282g7hUYB7aLoQ8ZQZZy1ZIIXB2LS4u4a3RoutIKHWdINvO08z
- 77+k+FA5pfJKJ3/nf8PRKORGLBqMOhGZbV459ZWmPWDK1guE8P1LzmRScAAAA
-X-Change-ID: 20261211-fp6-gpu-73a199e1445d
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Luca Weiss <luca.weiss@fairphone.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796979737; l=933;
- i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=Qad7flezcf+y6Z5G+R/aRARniaeN9wX6hO71OYnfrfc=;
- b=diS9oWnwVZm4/XzdiVESA/nve/jOG5dbYtgLZxA6QfoloIY8M5bLF4RqAmvY9WUoEST/e8UhT
- 2TIprlxSh3sB640IHoNNHS5k7U7sNVAFErDk7t9bkve4EIW7LYtb4gK
-X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
- pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
+X-CMS-MailID: 20261211090442eucas1p2dda6aeb1cef84fc2e69bb09daaf5bd9a
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32
+X-EPHeader: CA
+X-CMS-RootMailID: 20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32
+References: <CGME20261211055341eucas1p2a89d3a1fb310fdc504f49c3aaddfbb32@eucas1p2.samsung.com>
+	<20261211055331.4080549-1-gopikrishna.garmidi@oss.qualcomm.com>
 
-Configure the path for the zap shader firmware and enable the GPU.
+On 11.12.2026 06:53, Gopikrishna Garmidi wrote:
+> early_init_dt_alloc_reserved_memory_arch() stores the allocated base in
+> *res_base before it marks the block nomap. If memblock_mark_nomap()
+> fails, the block is returned to memblock and an error is returned, but
+> *res_base still holds the freed address.
+>
+> __reserved_mem_alloc_size() only treats base == 0 as failure, so for a
+> dynamically allocated no-map region (and for the last range of an
+> alloc-ranges list) it goes on to register memory that memblock may hand
+> out to someone else.
+>
+> Only set *res_base once the allocation has fully succeeded.
+>
+> Fixes: 7b25995f5319 ("of: of_reserved_mem: mark nomap memory instead of removing")
+> Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 
-Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
----
- arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-index 0799645a4380..5869fa61496c 100644
---- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-@@ -662,6 +662,14 @@ &gcc {
- 			   <GCC_PCIE_1_SLV_AXI_CLK>, <GCC_PCIE_1_SLV_Q2A_AXI_CLK>;
- };
- 
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/milos/fairphone/fp6/gen80300_zap.mbn";
-+};
-+
- &i2c1 {
- 	/* Samsung NFC @ 0x27 */
- 
 
----
-base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
-change-id: 20261211-fp6-gpu-73a199e1445d
+> ---
+> changes in v2:
+> - Send as a standalone patch instead of as part of a series, since it is
+>   independent of the other patches
+>  drivers/of/of_reserved_mem.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
+> index a5cd8c2fffc3..d2aeb2c0a1e6 100644
+> --- a/drivers/of/of_reserved_mem.c
+> +++ b/drivers/of/of_reserved_mem.c
+> @@ -45,15 +45,16 @@ static int __init early_init_dt_alloc_reserved_memory_arch(phys_addr_t size,
+>  	if (!base)
+>  		return -ENOMEM;
+>  
+> -	*res_base = base;
+>  	if (nomap) {
+>  		err = memblock_mark_nomap(base, size);
+> -		if (err)
+> +		if (err) {
+>  			memblock_phys_free(base, size);
+> +			return err;
+> +		}
+>  	}
+>  
+> -	if (!err)
+> -		kmemleak_ignore_phys(base);
+> +	*res_base = base;
+> +	kmemleak_ignore_phys(base);
+>  
+>  	return err;
+>  }
 
-Best regards,
---  
-Luca Weiss <luca.weiss@fairphone.com>
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
