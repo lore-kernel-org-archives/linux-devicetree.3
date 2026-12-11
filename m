@@ -1,57 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021771;
-	b=Tr/iXaphpAAQ/LmN3s74BmlSqwfGCUT0FY2o3fkcCPetai0y4whdFnJViSQBhZOfBDlq
-	 TzLIWh7SLCNIEWAGbEehpr9jbZ57KGkWDxG6aIgSuArYgYsjjib/f4JKRZnmzfERcZREX
-	 HEiMUyP/qriTYpwysFQ46SYr0pW+l5W+oD+CNH5tkjcoMSiXgn58TiD+govn1j0aIaPBv
-	 PQL1q/N+4cCIIauICKjnnfVTrQfy2OJL9iftRK4VB0QihJQFOErERqVQvIMrhRlZ4P8LF
-	 1FOuP9K+xnZFHidafQQIbxm7KI25mYkt3AcBgmxYK26QY4iBY7vISwouEtfqBDZidoA==
+	t=1797021822;
+	b=yO0iF4vtKQX6Utw4RTRlTGuL5LbwP1mCSDGBXb2qvpfa88sz47Ap4Vcom/+F6ANWrF+p
+	 y2QXtO1uaJxtfVxpIeA5iPMRTnkLnaq/ZK5qBV9Omh9nAT0jl2cLSopFDpr84vWRCSwYR
+	 60HaXyntn1eWdMg1Zi8uZzFGDZTsO7POjXDUtdacb8n621mM5cFPcU7AL/tqJN738vapM
+	 6XDlWihVphaaUdbzWGl9aUJimMn7xVXblANBVoLoYh+VzLRPRmotLIGV2mvPgfonOOrux
+	 yfhDKbuO8j8E1hjceUG90XJSZjojDMh05CCFWak33gpEjVY/VXOg/053Pc+ZFe5bz4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021771;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wXdh3xK91uRQ5g5kjxpj95lmN47OkV30s3/NCc93998=;
-	b=AskT7kxKIjyN2DyXnUNhrIkxQ3tpU2OKeG8d6+DJOvmkroBM6zj0bq1nU8JQqzSxAPbZ
-	 DtkAzWnYGdKwzG1uviVxCfshXEsdZ1Ji12391EL7+cqCy7udT74GjorRQXAreEcZ8mzIb
-	 hNMOEt5kLwbKmBUaTDgD3zvjVhb5mnC0cM5ZR6duAuz6jp2ivmodv2L1dNuGsjSdKirVY
-	 W1jHp+IbYcNounPXA0rj6+aeInkFDQ+DbMZYbiBe8qKiS1oZw/KhSbxb/u9HCBZwQ8/9Q
-	 zEeYKgnBqStxLaSQIBXN7vxd7UaVrDqyixD1AbEiIl3z+If5NK1GHRT49A9a96EbWpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021822;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=;
+	b=j2oV0F/MLu0sVh+WzY57heil1i+iboadBCIxB+COikcZA3sTVzlzZRFLDO9YKOSOcYOC
+	 +AXKvXjkqkFOepItwpowgG1axnlxfhnURFOhTjiq4Dzce98IH+RLOU2tj/BEcC5Jw8mfH
+	 d3B0YHPMQEnxx72eTqTe3l7zw3b3GZ5PHEcpZZ4Ie9MeDiCPJPEvGNivbR93eqJxSV0bg
+	 /UQlA2IXtn3PBLEixKLoPU5icmsbwP2O24Q8v1NlUj4+aVrTz9Y2mIoARk1k8Jqx8xQC5
+	 T8IxyikaM0hnnGL4wgGQ8TIgK3ZBegaUitNIw3vYo5emdR/bWaz12ClpRVaC7jfXvUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2xZtlR4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkEymR2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A7606A327;
-	Fri, 11 Dec 2026 20:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6476606A31A;
+	Fri, 11 Dec 2026 20:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2xZtlR4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297E51F01562;
-	Fri, 11 Dec 2026 20:42:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOkEymR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B881F01562;
+	Fri, 11 Dec 2026 20:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021771;
-	bh=wXdh3xK91uRQ5g5kjxpj95lmN47OkV30s3/NCc93998=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e2xZtlR4Re5lONEoKEQearaIqPbT4znUjWopsBSVjBMZLKo0QAOAqNb18/l0YKCEr
-	 O6BTEtKJ9fpEGx8i0+J8hJtkEqUw0Xy+utWuTTv10EA4iw2dJTx5fHNPP8m1gV+xEH
-	 QYxrY07MQEzXkEl+1NV+8OqgQfHOeA+qvUGZhctaakBuOzhA5mKQysRTZEIwctEWib
-	 gJNdE5jgLIFZQ43KsJebiAm+COUg8k2d6qNqjV+rQ5YwQaQ1X9IqYPdB3ayJOp2blv
-	 ubndacz0iT90R9IsXcatWEJYCkaaC7emXATHF95w5nfKaz83CHHFYbO9GKOxm9PADv
-	 lq6JP4cR0RicA==
-Message-ID: <sashiko-outbox-264569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 16/20] dmaengine: ti: k3-psil-am62l: Add AM62Lx PSIL
- and PDMA data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-dma-upstream-v13-v14-16-016c68ce1fba@ti.com>
-References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-16-016c68ce1fba@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797021822;
+	bh=/R6yEAvC07+YW1CX7YHQfnGl/2+qnuJkvOt80NICijs=;
+	h=From:Date:Subject:To:Cc;
+	b=AOkEymR2omIoq5/hyMbNXQ7DhkRmPGconEb29NNZOP0VL6zhvk32g/Ng/fMdrVm5H
+	 MiJkSZSLOAeL8KU/ZY+ZSZFM9KodbVyWL6wtLh78Eh7sagbHkuYvLNSEnH+VMpBSZJ
+	 8/D51DrrM33AE9VJBI6PY5Kb3+LJ3zcgfvuznkM7U2SinQmP4pIXVy2BdROHhvVyu7
+	 DR3rHOf8cpIQMAvVM0yK1O05Glx54HSHpSC9w++Tx0DWAkqAF8JNhP1SSYgObmjQek
+	 X4A6p3zSxz4Wpbvc74uPsw4nvd8slXRdp2ZQ+boRIW0INjr3NjTRnboLRSSssI7YuZ
+	 win2IBXKjUh9w==
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 21:43:40 +0100
+Subject: [PATCH] ARM: dts: ux500: Use the HASH1 peripheral clock for HASH1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,125 +52,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:42:50 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-ux500-hash-fixes-v1-1-1a63b837b51d@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3JPQqAMAwG0KuEbzbQVurQq4iDP6nNotKgCOLdB
+ d/6HphUFUOiB1UuNd03JPINYS7jtgrrgkQILnQ+eM/nHZ3jMlrhrLcYy9JGN0XJccpoCEeVP5C
+ oH973A0U4o19iAAAA
+X-Change-ID: 20261211-ux500-hash-fixes-ed350b5ef5bf
+To: Linus Walleij <linusw@kernel.org>, soc@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dmaengine: ti: k3-psil: u32-to-s16 truncation in
-  psil_get_ep_config_by_id()
-- [Low] dmaengine: ti: k3-psil: duplicated map init and loops in
-  psil_get_ep_config_by_id()
-- [Low] dmaengine: ti: wrong enum name PDMA_EP_PDMA_XYMF in fifo_id
-  kernel-doc
---
+The hash accelerator at 0xa03c2000 is HASH1. The ST-Ericsson clock
+lookup assigns PRCC6 gate 4 to this instance. Gate 2 supplies HASH0.
 
-commit b8b056bd31cbb166774dc15c821b702cb6562b09
-Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+With the HASH0 clock selected, DB8500 can return incorrect SHA-1 and
+SHA-256 digests, including HMAC, after unused clocks are disabled.
+Point the node at gate 4.
 
-dmaengine: ti: k3-psil-am62l: Add AM62Lx PSIL and PDMA data
+Cc: stable@vger.kernel.org
+Fixes: 024cfe880b4e ("ARM: ux500: Provide a clock lookup for the Hash driver")
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+SoC folks: please apply this patch directly for DTS fixes.
 
-This commit adds the AM62L PSI-L and PDMA endpoint map, introduces the
-PSIL_EP_PDMA_XYMF endpoint type with a fifo_id field, and adds
-psil_get_ep_config_by_id() to look up AM62L endpoints by mapped channel
-ID.
+The patch was aided by an LLM.
+---
+ arch/arm/boot/dts/st/ste-dbx5x0.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> diff --git a/drivers/dma/ti/k3-psil.c b/drivers/dma/ti/k3-psil.c
-> index c4b6f0df46861..e24bf30c3e062 100644
-> --- a/drivers/dma/ti/k3-psil.c
-> +++ b/drivers/dma/ti/k3-psil.c
+diff --git a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+index 912d2505318e..bdbfbf5a5ffd 100644
+--- a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
++++ b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+@@ -1230,7 +1230,7 @@ cryp@a03cb000 {
+ 		hash@a03c2000 {
+ 			compatible = "stericsson,ux500-hash";
+ 			reg = <0xa03c2000 0x1000>;
+-			clocks = <&prcc_pclk 6 2>;
++			clocks = <&prcc_pclk 6 4>;
+ 			power-domains = <&pm_domains DOMAIN_VAPE>;
+ 		};
+ 	};
 
-[ ... ]
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261211-ux500-hash-fixes-ed350b5ef5bf
 
-> @@ -71,12 +99,71 @@ struct psil_endpoint_config *psil_get_ep_config(u32 t=
-hread_id)
->  }
->  EXPORT_SYMBOL_GPL(psil_get_ep_config);
-> =20
-> +struct psil_endpoint_config *psil_get_ep_config_by_id(u32 channel_id,
-> +						       bool is_pktdma,
-> +						       u32 *thread_id,
-> +						       bool *dev_to_mem)
-> +{
-> +	int i;
-> +
-> +	mutex_lock(&ep_map_mutex);
-> +	if (!soc_ep_map) {
-> +		const struct soc_device_attribute *soc;
-> +
-> +		soc =3D soc_device_match(k3_soc_devices);
-> +		if (soc) {
-> +			soc_ep_map =3D soc->data;
-> +		} else {
-> +			pr_err("PSIL: No compatible machine found for map\n");
-> +			mutex_unlock(&ep_map_mutex);
-> +			return ERR_PTR(-ENOTSUPP);
-> +		}
-> +	}
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
 
-[Severity: Low]
-Could the lazy soc_ep_map initialization be factored into a small helper
-shared with psil_get_ep_config()?  This duplicates the lookup block from
-psil_get_ep_config() while omitting its pr_debug() log of the selected
-SoC map.  The src and dst loops below also duplicate the same search
-logic and could share a helper over a psil_ep array.
-
-> +
-> +	if (soc_ep_map->src) {
-> +		for (i =3D 0; i < soc_ep_map->src_count; i++) {
-> +			struct psil_ep *ep =3D &soc_ep_map->src[i];
-> +
-> +			if (ep->ep_config.mapped_channel_id !=3D (s16)channel_id)
-> +				continue;
-> +			if ((bool)ep->ep_config.pkt_mode !=3D is_pktdma)
-> +				continue;
-> +			*thread_id =3D ep->thread_id;
-> +			*dev_to_mem =3D true;
-> +			mutex_unlock(&ep_map_mutex);
-> +			return &ep->ep_config;
-> +		}
-> +	}
-> +
-> +	if (soc_ep_map->dst) {
-> +		for (i =3D 0; i < soc_ep_map->dst_count; i++) {
-> +			struct psil_ep *ep =3D &soc_ep_map->dst[i];
-> +
-> +			if (ep->ep_config.mapped_channel_id !=3D (s16)channel_id)
-> +				continue;
-
-[Severity: Low]
-Can casting u32 channel_id to s16 here cause out-of-range channel IDs to
-alias unrelated endpoints?
-
-psil_set_new_ep_config() passes the raw 32-bit dma_spec.args[] cell from
-the device tree straight into psil_get_ep_config_by_id().  Truncating to
-s16 drops the upper 16 bits and sign-wraps values >=3D 0x8000, so an
-invalid ID like 0x10000 matches channel 0 instead of returning -ENOENT.
-
-In psil_set_new_ep_config(), that false match overwrites an unrelated
-endpoint's configuration.  Rejecting channel_id > S16_MAX up front (or
-checking mapped_channel_id < 0 and comparing as u32) avoids this.
-
-[ ... ]
-
-> diff --git a/include/linux/dma/k3-psil.h b/include/linux/dma/k3-psil.h
-> index 5f106d852f1cf..8b3bf4f2db9ac 100644
-> --- a/include/linux/dma/k3-psil.h
-> +++ b/include/linux/dma/k3-psil.h
-
-[ ... ]
-
-> @@ -59,6 +61,8 @@ enum psil_endpoint_type {
->   *			use flow_id =3D=3D chan_id
->   * @default_flow_id:	PKDMA default (r)flow index of mapped channel.
->   *			Must be within the flow range of the mapped channel.
-> + * @fifo_id:		selectable FIFO id, only valid for PDMA_EP_PDMA_XYMF
-> + *			endpoints.
->   */
-
-[Severity: Low]
-This references PDMA_EP_PDMA_XYMF, which does not exist; the enum value
-added above is PSIL_EP_PDMA_XYMF.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
-am-v13-v14-0-016c68ce1fba@ti.com?part=3D16
