@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.105
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091950;
-	b=D84myfUAqw4gdxt9OGknJWzU3SdoZdkdfInREB5T279qIQAmWBE/yJcny2D6aXPTOW/a
-	 D7El4zcKhXlEec8Q8xOzct/ixBNslPgmgKdsYxBDoUUozSxcL8Cns7fuXnuIqlFduTSt4
-	 coETrAK6tOqzbGF2q7V5FKOINkfLINcYxY2FuDs2DV2FN3MhdU/WHeMNQVzxlQoxfhqUJ
-	 H//MRshCuypxClMuEsD4zHmHLBzis1ZuAGd/jImNcvDRwzSKbOVUwzZvEfPId7FMui1/O
-	 kquQkv3KHQWACOA8RlxD9q6ZCXg1rI5HsTfT1QFNw58c59yFLpllZ9GsAkdClUecS2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091950;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GNlhQJkH9DDbwBGmDnWyMGZOpaTmkTq8CG3zE/ftpP0=;
-	b=BvHfeOVDjyhTRzZ4/0qGT9e/4H7SVnE2c2WSQzli52eNQd/3yIOIpbV/QSP/J3EQP0I4
-	 JxvZZxiSwkDizibghskHdu+tk5ePTTXVPrNuDaLe09zYBxzw5QqFeUYkQs6k7Wfgp6Fv6
-	 GhcYyvWa/r/DW0cr59S66A1YH7AxbTx7JdmnVVxoXedC3vYYU6u7BwKVfATloTJOctLDJ
-	 iImBMZuHogfgXMhaHMOnBagdogWgfUX2o0Fq0+QuKv/dZa+Mv6Zxr+HXvP+IVT46H6uE4
-	 wqUm1zRfapDJCbbLmnidWJsSZ8ZUIQci/uztrIKI3lRoZQu9B4cVbB8Msg0P2TTfd3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq;
-	arc=none smtp.remote-ip=91.218.175.105
-Received: from mta0.migadu.com (out-105.mta0.migadu.com [91.218.175.105])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797094882;
+	b=yFO56Nj3BN8uokNHE6eB8v+oGO4nqOSh6XBn9jreK0St+G3PLYWnmQ8v+kG1dnczWH5K
+	 qASiL6LzSuabZ5FK7ysxBOILcfTDWOd0wz1VW4IxGFXEySgctHNZG+acNv8xmcBEv+BYo
+	 35zovvptNc9KWJjTR4g7ozZ+SGgGebxn3qDCAYEPKgssXSaIccPaG8jpsW3ybPD/mcmCH
+	 vwwz4TEWdIHRWrPWWJDyXk0Sh0n7lH/1xBsqGmn10Rm6QAJe0Qye0AqMud+TauvsNxkPx
+	 qGbAziqOSHrDqzvEyjlHejgZByaIVbVW60y/l+OH4kFj93WYxjtCBRECgKUvO3BC2uA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094882;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
+	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=;
+	b=hsOnzbgBRZYc1E3U1aA/N7dYWdFEAIFi3f19XoIUm8Lzuvnxs20CKrXHfv0oCFRuSVKm
+	 i+s5KocumVQNtvi0iGYw1vBarE3bcOYOUTsB9WjGssIXgMdOPaLLBpU8Ob7rm7TcEO0uM
+	 544rcNiIdMkLu38V9WchfaGl45D37xQHOnzyKBt7ClvwAIbLmmx6/C0F1yIQoTZOfFiTq
+	 timeZIHcK8bLEuk0/eaZaTQiEeVudzQ4jxL7STl0pX92XXNVN1Z9lmldxlbO7tVZ1dVYb
+	 Xgnrdlo0GIKuJx0vsb1l3RrNaxqPLkFxEvUJr850jd5V39EFu3mXTMW+50bhaBQLTHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pigmoral.tech;
+	spf=pass smtp.mailfrom=pigmoral.tech;
+	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F856606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 16:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F856606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2330E606A31A;
+	Sat, 12 Dec 2026 17:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2330E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CBREvoMq
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797091947; v=1; x=1797696747;
- b=CBREvoMqXctGDEKD7YC6bwy3NewL/9zZ0jNEK6fUNRH2O/5fNV0BP/ehdial8gNSUuk+Mv79
- 0QIyIOq0777gu6yIss+qqBBqTlG9WsrT6G+8c0xm1/vuwhXCxG6Dj9YLfyFDnBTbuZxUbdpZDDZ
- 8vcmZkJnX84b914/pIFFnzww=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0234226b9e69320;
-	Sat, 12 Dec 2026 16:12:26 +0000
-X-Mizu-Trace-ID: d0234226b9e69320
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX
+ARC-Seal: i=1; a=rsa-sha256; t=1797094727; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LpuD8XHAD2HpCT9JI7qCMsswMJ+JX6vkU8XxfkQcI8td2YxlG7Yst875yGgPOHfIRiYVoN+yzWVGmdSohgH5kFySyWsrXFjAwf5t7sgUScKKX9OGIjs/aRd36iionqNB6znj8oMJwZtYFukxZky8lO7Ve3QEV6CpNbH7kTK7Exk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797094727; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; 
+	b=XyEMLxn0FS7unqYt8Fmj/BF1/mt2RApSxxSuNo6qei/GKmwKiDa9Nd7SHRbQhWrCA/iW3rdh3rrYZdICfyTjLcaoFQl7zanztRUqpKCdN4KgQUR+2+Cos13X4g0B6btDzBcUfqIaf4ixrEngZXnqXq+LLqyqzqC4joB5i7p04l4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=QZ705aOXIoe4Z4ZDXLjBodc771BGvhGhUyZjsxfftLVpAkQnRGDQLXsmrksMQlpm4k658rWPa5xNdSRSyVP5aECWIjKmGCdpLGtrtMXZkLMT10lgYsxpsz1jVLbQxGEdeTrVVOPnsHEd4veiBcDt3c0mEmko+DNtE4GlWz5SI6Y=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797094724642806.730746768663;
+	Sat, 12 Dec 2026 08:58:44 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,203 +55,88 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
-From: Siratul Islam <siratul.islam@linux.dev>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
- <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
-Date: Sat, 12 Dec 2026 22:12:04 +0600
-Message-Id: <179709192435.8936.17878739446845630260.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797091939; l=5568;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=JiQ2YwZQz6ON0sbGtbQhCGRO5G/DWXECrVuubC0Lcfg=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QOeajfsaQW/g3T6/BJeG0e6SXhjq6iI2JMQQMrT6R0ZHMG2JOqVt47q5mEb+15gUxc5I0GHDku7
- duZ0Vj81iXQM=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 13 Dec 2026 00:58:35 +0800
+Message-Id: <DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech>
+Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
+ node
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
+ <dlan@kernel.org>
+Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Anup Patel"
+ <anup@brainfault.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
+ <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com> <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech> <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com> <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org> <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+In-Reply-To: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
+X-ZohoMailClient: External
 
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU [1], supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-> with scale, shared 6DOF ODR configuration, and mount-matrix.
-> 
-> None of the existing drivers under drivers/iio/imu/ or the QST
-> magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
-> QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
-> CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> encodings).
-> 
-> This initial submission covers I2C direct-mode reads with both sensors
-> enabled while bound; hardware FIFO buffering and runtime PM are left for
-> follow-up patches.
-I thikng the reasoning for a new driver in the cover letter should be
-enough.
-> 
-> Link: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf # [1] datasheet
-> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+Hi Guodong,
+
+On Sat Dec 12, 2026 at 2:34 PM CST, Guodong Xu wrote:
+> Hi Yixun,
 >
-...
-> +#define QMI8658_WHO_AM_I_VAL		0x05
-> +#define QMI8658_RESET_CMD		0xb0
-> +
-> +#define QMI8658_RESET_DELAY_MS		20
-Why define this as MS but the following as US?
-> +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
-> +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
-> +
-> +#define QMI8658_TEMP_SENSITIVITY	256
-> +#define QMI8658_ODR_6DOF_MIN_REG	8
-> +
-> +#define QMI8658_DEFAULT_ACCEL_FS_IDX	0 /* +/-2 g */
-> +#define QMI8658_DEFAULT_GYRO_FS_IDX	4 /* +/-256 dps */
-> +#define QMI8658_DEFAULT_ODR_IDX		3 /* 224.2 Hz */
-> +
-...
-> +
-> +static const struct regmap_range qmi8658_volatile_ranges[] = {
-> +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
-You sure these are volatile?
-> +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
-> +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
-> +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
-This too?
-> +};
-> +
-> +static const struct regmap_access_table qmi8658_volatile_table = {
-> +	.yes_ranges = qmi8658_volatile_ranges,
-> +	.n_yes_ranges = ARRAY_SIZE(qmi8658_volatile_ranges),
-> +};
-> +
-...
-> +
-> +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int val2)
-> +{
-> +	unsigned int odr_field;
-> +	u8 ctrl[2];
-> +	int idx, ret;
-Reverse xmas tree. Or if you like the "int ret" to be the last, declare
-it separately.
-> +
-> +	idx = qmi8658_find_table_idx(qmi8658_samp_freqs,
-> +				     ARRAY_SIZE(qmi8658_samp_freqs),
-> +				     val, val2);
-> +	if (idx < 0)
-> +		return idx;
-> +
-> +	odr_field = QMI8658_ODR_6DOF_MIN_REG - idx;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ctrl[0] = FIELD_PREP(QMI8658_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +	ctrl[1] = FIELD_PREP(QMI8658_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-> +		  FIELD_PREP(QMI8658_CTRL3_GYRO_ODR_MASK, odr_field);
-> +
-> +	ret = regmap_bulk_write(data->regmap, QMI8658_REG_CTRL2,
-> +				ctrl, ARRAY_SIZE(ctrl));
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr_idx = idx;
-> +
-> +	return 0;
-> +}
-> +
-...
-> +
-> +static const struct iio_info qmi8658_info = {
-> +	.read_raw = qmi8658_read_raw,
-> +	.write_raw = qmi8658_write_raw,
-> +	.write_raw_get_fmt = qmi8658_write_raw_get_fmt,
-> +	.read_avail = qmi8658_read_avail,
-> +};
-> +
-> +static void qmi8658_power_down(void *ctx)
-> +{
-> +	struct qmi8658_data *data = ctx;
-> +	struct regmap *map = data->regmap;
-> +
-> +	regmap_write(map, QMI8658_REG_CTRL7, 0);
-Could this "0" be more readable as a define or with a comment?
-> +	regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_SENSOR_DISABLE);
-> +}
-> +
-> +
-...
-> +	/* Soft reset: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
-> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
-You can do this multiplication at the definition instead of callsite.
-> +
-> +	ret = regcache_drop_region(map, QMI8658_REG_CTRL1, QMI8658_REG_CTRL8);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable auto-increment and clear default big-endian bit */
-> +	ret = regmap_write(map, QMI8658_REG_CTRL1, QMI8658_CTRL1_ADDR_AI);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
-> +
-...
-> +	ret = devm_regulator_get_enable(dev, "vdd");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
-> +
-> +	/* POR: ~200 us startup (Section 3.3.1) + max 15 ms init (Table 7, Section 7.4) */
-> +	fsleep(QMI8658_RESET_DELAY_MS * USEC_PER_MSEC);
-Ditto
-> +
-> +	ret = qmi8658_chip_init(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, qmi8658_power_down, data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->name = "qmi8658c";
-> +	indio_dev->info = &qmi8658_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = qmi8658_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(qmi8658_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-> +
-> +static const struct of_device_id qmi8658_of_match[] = {
-> +	{ .compatible = "qstcorp,qmi8658c" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, qmi8658_of_match);
-> +
-> +static const struct i2c_device_id qmi8658_id[] = {
-> +	{ .name = "qmi8658c" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, qmi8658_id);
-> +
-> +static struct i2c_driver qmi8658_driver = {
-> +	.driver = {
-> +		.name = "qmi8658",
-The part you are adding support for is "QMI8658C". So it should say that
-here as well as in the filename.
+> On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
+>> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
+>>> hi Guodong,
+>>>
+>> ..
+>>> > >> +			status =3D "disabled";
+>>> I'd suggest to set as "reserved" status which mean it should not be ena=
+bled,
+>>> and can you add a brief comment for it? To let people know why we are d=
+oing=20
+>>> like this
+>
+> Thanks for the review. Will do in v2: "reserved", with a comment.
+>
+>>> This approach could also apply to aclint_mswi and aclint_mtimer, which =
+are
+>>> not used.
+>>>
+>> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
+>
+> According to Junhui, aclint_mswi is used by OpenSBI too. His commit
+> cc6371a7f519 [1] says:
+>
+>   "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
+>   for supervisor software interrupts."
+>
+> and his cover has this OpenSBI log [2]:
+>
+>   Platform IPI Device         : aclint-mswi
+>   Platform Timer Device       : aclint-mtimer @ 24000000Hz
+>
+> OpenSBI skips a node whose status is not "okay". Would you mind if I
+> keep both as they are in v2?
 
--- 
+I checked this with OpenSBI on K3 Pico-ITX, with both M-mode IMSIC and
+ACLINT MSWI enabled in the DT. OpenSBI reports:
+
+  Platform IPI Device         : aia-imsic
+
+IMSIC can provide M-mode IPIs, making MSWI redundant in this
+configuration, similar to SSWI in S-mode.=20
+
+So I think it is okay to mark MSWI as "reserved" as well, using IMSIC
+for IPIs in both M-mode and S-mode. MTIMER should remain enabled.
+
+>
+> [1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmor=
+al.tech
+> [2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmor=
+al.tech
+>
+> Guodong
+
+--=20
 Best regards,
-Sirat
+Junhui Liu
 
