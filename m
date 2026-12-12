@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797099981;
-	b=OHiwDWUje9zaO4Wt3NZeCA1HjBEbNeB7MrnghRnpFREY0XGhazlviZra/6ZAV7/VS4+q
-	 ZdpN97Jidwjb12m8W7C4qCXENfC7mGFEYJFy9BgiJZBL/vOfq/WmUKN7EDqjwiDmt9pAg
-	 9eJCL1vL8ao/ohY2qMmpy8brdn08/2b7DjLLq6YlVTbU4zuTdtspzWloAK+x1LtWLHfZp
-	 Omh8ejYvvUdgzGprg3p2I0whsYk0oATnnYoQvDcxsLLELrz9s5cxV4/Gups3UBQMNmLNO
-	 x9vUx8wS/V1wTTn/DDG4MOtDD11UMLubQRPq2t3k4lZPvjQgcNRIeDB9y8yRGPDcb4A==
+	b=fmqv3Fu55FNmiQTTIhALqb4FrQ/LxtbvXh5ImZq4Im+zm3+uyKF7Ggxe2chOsntnzGtO
+	 lA4WO0RzEYSY2t7dmhUbZJO5hOBQ0BEqndffPCm4Vbfsedl0q29DJHFwdTFgwdi0gP5Av
+	 FTbCDOUf1QUbfikp1kv8gjpZAvhtlFgWRTOGxiS9bKfa6C7JPZmED7woVsYy7K8xamjOa
+	 zAAU/lgIKhHP5CCzbN775gngsFARzDNFd1N0g4DvhadtN8wVFkKXi7gpfNiqxvf8GIhfc
+	 5lZhSXrVM4Mq3GM8wk/Jhou+2b1IkEYeunjAcrSbds9Wp+lI8m/mxKXpupQJCLcwDfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797099981;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=PYH4+wsrUO5RdNe7xPtR1dqiQ5Wv5wLGbjY9cjZak6E=;
-	b=QEHunvDPk2/SoWSpCGTp59nKALbbuXl2RdIYx1TOrVW3lBjIcVt6BR1qvMaiDB7AVTnm
-	 RUKZP3v9AKx/2rebNxnGR0pG5Il2jUchz03sfePToGBfVIxI2nDVrVzGQenZV9MB7jTqt
-	 UilelgoCdj4FsTO5D9ywIlF28D7xfGOsceCrgvqPzqGM57tthc8aGQt7StoiUg/F27uDB
-	 L41HseFgrbsUo+HglqWV8mX6Q6calXwT06rhIAnI8Wdj+Ibrdo8gDJwaOwcnc18s/ngxI
-	 yVeDVKQN3stVVSNmdTUId989rgsFKttPAxCd0anI1GBJrVnikbA7dJBMz2XuCMIDHTg==
+	bh=NePC2UCDjUAHGXUxNarLO61KlIaDKsJMlFq1q/ywUT8=;
+	b=196na0tWCzUly3107O7bjpt4RafQcZxMWsnihKZOTtwbmLwGnPRltz6nE0wxtrzWGVis
+	 41OpTtmi+ECEOm/FvvVIAW5K6BCtLKEREwpCO/pNF9BQ/qLopqBt7LJbLeyibQcpLufMC
+	 uTcbCVEuxE74gy3cFwS2Q+CpZ3d1oWyitOHTBhTvvAIT0RGbr3s3uZYk5xsiHYpkWF+OM
+	 SMnOfJHPzhMkGLgX55NMU9Nd5bNx0AjkMVdkMXrNaGtBc+yRj0mxH8zoRSFQbsv3B2WGp
+	 DsY2vBe5Dm7Elv5WCxXXWbCLAoHRRbvCxeEZsLRBICuZhxFZwp1BZDAEZQ6mmKEjrow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FAOGSduy;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=K3H3wLjl;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE856606A33A;
-	Sat, 12 Dec 2026 18:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE856606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497FB606A6A9;
+	Sat, 12 Dec 2026 18:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497FB606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=FAOGSduy
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=K3H3wLjl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797099970;
-	bh=qbfA/2EKwmD4mWNU09kecGwvW592l4WF0Gg696tHtSE=;
+	bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=FAOGSduy5gPEc+M4MwNbssSAVbvhdLh3kChXS1eupCRXS8RUD2f8x6V5RO/dIcgBi
-	 CvjuxEjXo/HidVKQgjbwydq/IUjvzEYh5zF/CRDDt9DrznuloKmCz/WrZp6opgUW16
-	 x079TGUCZbObO+5r0cm2jUHmolCGxMq4F6HANlboP4A6+pPv/7qBleJ2LB3OjJzfO8
-	 XMvW+EEQ+hLfw+bDfb6Ar6HRY7cPlij8+wWUV/9f0uMHKTKu2bor5RcuPkXht1CV0o
-	 nzwpqVm/5iFFB7bItsN+EnVd5QFh4crXRsw32Zmcb6eKjnowI+BomDm6DeopZ5n4Ri
-	 YT51487hxyFVw==
+	b=K3H3wLjlPzN6UibcNrWCeIEiMSNpLZqZoDjvnrkt4Ch46+gX10SgmDUHHe0o6Bqd0
+	 +anLrrp5K0QnTD0SDNYn5RUGPW5foYT0PFD1ThH5oH8U/FXYtN8MSc52/h7OSYrMUG
+	 J3gCDTqzAyCVZY+SrX/LLUJ+lcm8L4iEQ0tMcGpqS70bNgRDwvgZaegdlURX+uigdR
+	 ErQ1wdepb7ShYaFaE4b8/XrspQfs6IHrqe5SzuBMLyhLZpXoPl+mNwrQkD/2KCyoln
+	 qo0mbOwyDKoQowORJFtwD7sp8BxmLiIxnMGIFdBWfzCJy6Bt9+k9eMCgcoys5ektgr
+	 6o+byMHDfnnRg==
 Received: from jupiter.universe (unknown [100.64.1.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C55FC17E3C91;
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D40C417E3C9E;
 	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 Received: by jupiter.universe (Postfix, from userid 1000)
-	id 2659D480047; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+	id 2B5A248004E; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:25:54 +0100
-Subject: [PATCH v13 07/23] drm/bridge: synopsys: dw-dp: Fix support for
- short I2C reads
+Date: Sat, 12 Dec 2026 19:25:57 +0100
+Subject: [PATCH v13 10/23] drm/bridge: synopsys: dw-dp: Add follow-up
+ bridge support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,7 +68,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-7-0570a9844237@collabora.com>
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-10-0570a9844237@collabora.com>
 References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -93,63 +93,128 @@ Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
  devicetree@vger.kernel.org, kernel@collabora.com, 
  linux-arm-kernel@lists.infradead.org, 
  Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>, Andy Yan <andyshrk@163.com>
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Igor Paunovic <royalnet026@gmail.com>, 
+ Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1677;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3286;
  i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=qbfA/2EKwmD4mWNU09kecGwvW592l4WF0Gg696tHtSE=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCQWx07az3Jaek87QvjpWU8levnGoML1
- p3wJ+EJCd536okCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaWvsP/1rQLF1s7ZKlki7HpIa7FoiCaIdUwbaw9aw3dXGvYSuArOJ6pqlJ48irrkC1m2jkRsO
- pg09yffeHyK3A/JmrKuTY1qHHl+B0LCR/ubmzfzZ8UQemSppZlMaVwDbPnCP1MgmumSEGjS8k+1
- 4zdaLzLtr0bnb4D6jTHg3CWBmpVdET10rLgAf1lZcPeB6IQ5lNc5JGx/FIsP7bcMccdLNpIrRLm
- UsTLT+yS/dhyNb3xJjfefPJ2JhX548+XNHCazuHBfnSbsfk0USIO+XC0Ael/g+qpPF3avMyxY1C
- 2K7CcZz/i3FL/v6ZVxd12rh5GgDivTd8wowO2LPsbPa2naCIGSh56W+6ElXAasngteyqNKvYbk1
- wE0sNaSsknQixnvd1R5vBIX5OcbKucRMcXm3uH824lYHm2uKud2e/O5mxdoBtOimik9prel/b9T
- tasuzT0IdZkjyuCvgzl4jc4uGbt2n8EAmpeL4tZtp2tplkzV1kiKdT8MQCHCIAiAx3mefhTZd9V
- grSFGS7wTGoLtkzpfvA/MVcpjE1mve4nHhuVCmxlquNdiQ+B+6HE2wbrPIw1N0oY59/2k8FBuoD
- 4djXv8jbzlknMSREJx+jCzzzXZ7PRu0foe6NibkLFgeHpT7aRxdc5tPtN28E7CLUbjk71v6RpzM
- W9yGM/7ViNz77E6wZuLc9HA==
+ bh=c1HMAJw6qubAAv2t208Db+xpphtkzyB1kBjJ2ZbiJtg=;
+ b=kA0DAAoB2O7X88g7+poByyZiAGsdkcCjiJsug7frguA4aRUn+1eVwK7CLIM2Y9mZVO9nH2xar
+ IkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PIO/qaiuYP/2xr
+ C69BAqNGG+zwPZFUpxjDQwNaX/J6JoMeJZOQtFC5WnuAetwMcX1EDLvOxrwUn1l+kz/WYOzeoWT
+ VR9fVavpPlIlLDmP9TCUzWoBqTfD85F1biCm3L03aBW9BiC2+pAwmpEXCtERM56a32hJiae+e1R
+ 5QF6WiQL0Coe0aeYY08EphVfPHcCenVVeAkDyMqdsNKt4rVl5j+bTX8jSiQkNR/YfZcp7f0cxqo
+ kRNK2L/oLnzxryE428z7UeRjUOIXSSCbYkZEsZrKeeF0O+814H0y3ufGdqNcpcIoX03ZEDEuHCi
+ 5R1TeFyZ8j+p95Ix1mpy8Su9latCQ7N8JpNbstS7vFumhCN3HVK8sd8nQkOnXBaxjvwpjX8MCjA
+ KWWcGD2Hs42+n47bPWCK+o3PGcGxMD451feHET+3MfYpvoeOkTLyxNMiFwY4DObIQ/7aqn8Yrwy
+ UHUoUMTEeDGuUkGzAnNaFlCMGNo1rJeJJkZ5sXscxUyka1DIbtHiJaBVtmMXtUJ/5yuhLR1IonJ
+ YrHWM20Xow51F0Psqtn5+IRAuHMY3vndXo0HH2/Gh6t1/cCSirOSXn/hj/XMCYvhtW3/ErXTfIW
+ 9ni3F//AFTuBSRNI9kZHP4ShSv4/ZG6hfMzCILEEdxKFeGz8MzPF/wDyEe6eC5pF7poRBuAHso3
+ 9Ztn9
 X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
  fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-The transfer functions returns the amount of bytes read for
-DP_AUX_I2C_READ. By returning -EBUSY for short reads, the caller has
-less information available what is going wrong and possibly simply
-resends the read request. On sinks not supporting long reads, this will
-simply run into the same issue again.
+Add support to use USB-C connectors with the DP altmode helper code on
+devicetree based platforms. To get this working there must be a DRM
+bridge chain from the DisplayPort controller to the USB-C connector.
+E.g. on Rockchip RK3576:
 
-Instead it makes more sense to return the data from the short read with
-the length information, which allows drm_dp_i2c_do_msg() to read data in
-smaller chunks and succeed in the end.
+root@rk3576 # cat /sys/kernel/debug/dri/0/encoder-0/bridges
+bridge[0]: dw_dp_bridge_funcs
+        refcount: 7
+        type: [10] DP
+        OF: /soc/dp@27e40000:rockchip,rk3576-dp
+        ops: [0x47] detect edid hpd
+bridge[1]: drm_aux_bridge_funcs
+        refcount: 4
+        type: [0] Unknown
+        OF: /soc/phy@2b010000:rockchip,rk3576-usbdp-phy
+        ops: [0x0]
+bridge[2]: drm_aux_hpd_bridge_funcs
+        refcount: 5
+        type: [10] DP
+        OF: /soc/i2c@2ac50000/typec-portc@22/connector:usb-c-connector
+        ops: [0x4] hpd
 
-Due to lack of a sink, which only supports short reads, this change is
-effectively untested.
+It's fine to fatally error out when there is no follow-up bridge
+as the Rockchip Designware Displayport controller is the only
+user of the bridge helper and has the port marked as required
+in its binding.
 
-Fixes: 86eecc3a9c2e ("drm/bridge: synopsys: Add DW DPTX Controller support library")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
 Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 5a1138d7fc52..00eb9ad4f468 100644
+index 136032d44100..7d4bd9ef5d09 100644
 --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1510,7 +1510,7 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_aux *aux,
- 		if (msg->request & DP_AUX_I2C_READ) {
- 			size_t count = FIELD_GET(AUX_BYTES_READ, value) - 1;
+@@ -327,6 +327,7 @@ struct dw_dp {
  
--			if (count != msg->size)
-+			if (!count || count > msg->size)
- 				return -EBUSY;
+ 	struct dw_dp_link link;
+ 	struct dw_dp_plat_data plat_data;
++	struct drm_bridge *next_bridge;
+ 	u8 pixel_mode;
  
- 			ret = dw_dp_aux_read_data(dp, msg->buffer, count);
+ 	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+@@ -1894,7 +1895,21 @@ static int dw_dp_bridge_attach(struct drm_bridge *bridge,
+ 	enable_work(&dp->hpd_work);
+ 	enable_irq(dp->irq);
+ 
++	ret = drm_bridge_attach(encoder, dp->next_bridge, bridge,
++				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
++	if (ret) {
++		dev_err(dev, "Failed to attach next bridge: %d\n", ret);
++		goto err_disable;
++	}
++
+ 	return 0;
++
++err_disable:
++	disable_work_sync(&dp->hpd_work);
++	drm_dp_aux_unregister(&dp->aux);
++	disable_irq(dp->irq);
++
++	return ret;
+ }
+ 
+ static void dw_dp_bridge_detach(struct drm_bridge *bridge)
+@@ -2054,6 +2069,13 @@ int dw_dp_bind(struct dw_dp *dp, struct drm_encoder *encoder)
+ }
+ EXPORT_SYMBOL_GPL(dw_dp_bind);
+ 
++static void dw_dp_put_next_bridge(void *data)
++{
++	struct dw_dp *dp = data;
++
++	drm_bridge_put(dp->next_bridge);
++}
++
+ static void dw_dp_phy_exit(void *data)
+ {
+ 	struct dw_dp *dp = data;
+@@ -2150,6 +2172,16 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
++	dp->next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++	if (IS_ERR(dp->next_bridge)) {
++		dev_err_probe(dev, PTR_ERR(dp->next_bridge), "failed to get follow-up bridge\n");
++		return ERR_CAST(dp->next_bridge);
++	}
++
++	ret = devm_add_action_or_reset(dev, dw_dp_put_next_bridge, dp);
++	if (ret)
++		return ERR_PTR(ret);
++
+ 	dw_dp_init_hw(dp);
+ 
+ 	ret = phy_init(dp->phy);
 
 -- 
 2.53.0
