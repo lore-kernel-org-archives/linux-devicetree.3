@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100175;
-	b=bHR9NaoSEi8gvV4chxczqF1537FcDqgE1nYYV/tItTx8is+1NMRqS4UfbQDKGKlD5EoJ
-	 +GGWuakQkisK6mKTN6gLYiJkNSuInzFCwjLObCPxEJSz1U8cPBByEriTHNwF5yIrot88b
-	 lBxyHYXhvAyyvXqaGH7p9SlQAZ/8YMZ3EFFYtLsuqfVJ/7FYeEph2edYnEbIurG9GNAPE
-	 HjoRtJZlc/EF5MpEo64RCSqq67sFxryb8zr/YzgiqrCvnTcS1EIGHNUDYQWyoAQh7talM
-	 PDJid15QccZM+tUZfJk/RXw/zimg1je9IegSr3VHXZqQftiSZC7kY7/kGS1l+VPNVeA==
+	t=1797100254;
+	b=VXI9DIDoCzZcPmuQPHASG/UrDCFy0ZIUWynnyj9QQ8YOjaD65ov6l0DpVNJlqzTnHGga
+	 KSrVMiFhP/iGg9YrALCJIbw528oH2E+MIRuoPnt+31dDNpGw4JNCG4g01DPeKbk70GsuX
+	 syroGnxYCx5RuHXMfgvGpBx56pwWv0sjlP2/Ku9SLRVFZVyrSkU5LOkDwQb+kp1Jz6Pq0
+	 +MiTzRnlc5WMuHAXrzslJuYr1wchfNOVv+eRlCz6+3PYAeUtk1o/xs8KNII5TqfIJiJhc
+	 KBPydp35WL1NIMR/nmbhwnNpmmnDQVw1P4LLE9xp1Lk0aR3No4nedI50ZYQGc7lrr7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100175;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=3qpe6swvxevs86uS93H5Rn9LquppRi1Kg5iTG3JrkT4=;
-	b=OGIKE/wN2cWwdB+yW3yXEBHFrS1+JYucgT6mcmiL+odp78wF75ft10iVv1Wl43QSslsY
-	 RtV/konjh1c1j/Mck79MV2eL4uFE9AHBYw16ihGHmmtyfZI1PkJOEI1ODxikvw/69j3C7
-	 1BAfESg9ylLNkpldaOaatIn4U/6dZLcfVIw2n956gMk7jerc2vK7pTu0E5rCS7ihuv6cz
-	 c0bCRozkvrEt8oZMHFPc0eeszMSAvB7KFjv4CR00FwAGcZ7RW4f6xhPyXB5Kd99PKlC1a
-	 q4eRaetfklOLalC6rq7ryW1hjxK59mi4os95V2edhvwhAOdZZmcsR2UPJsulj1ZL2Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100254;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Px7JQuL64wmInyq7QE2W5KDfOTX63SpoL2pU8WyrmAQ=;
+	b=w1t1vP9KZqG2JsIptVojjg9V5Y0sSPCLBOy1oOKZaeXB24L5lp3nxbmhau6v6CZJbsGL
+	 8/r35hUbatH642q0biJp5xJN0IalZiuUhY/G8cHUiV4D8JSOnmS6YzuD5PCzxWOenEfp7
+	 lqATzp2NqMtlbJrajE4Io1rueTYsHkWTMWQi3sIJ6cwZ3XshJ7/2ldi3zi18AMlEl+VPR
+	 0h6QlDvxTwyqg2Sc9L53Ds4IqHdKsKTkEQrbUGwZuaBtLwZXPrsMZWT7V1d/dS/qjNBJG
+	 xfxcYy6Robj9EBwEVpjpqlBMTVyELGm9dov2DMDvJTJLxJNTU1p/2x2RS5r1GU55WTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=k8GmkKpM;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTRId3Xk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A65606A339;
-	Sat, 12 Dec 2026 18:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A65606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4CD606A31D;
+	Sat, 12 Dec 2026 18:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=k8GmkKpM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797100171;
-	bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=k8GmkKpMxuW5h3vqetJdUwYMvY5sfiqUBm4PNvlG783cl3na81IJy9UzIsE6Ckaif
-	 8CL1aCOYToW3br3eVF5eK47oDje8JMcWttEuSRB6zYPCaC3buO1xunRIrLx+AR4Rnh
-	 zCCCpnEzKL8eawkCm9AmXm5pHguSKaHZfgmGXWq9ZfLYjyWEG6NDP2MwHwBJOBOGDO
-	 c9m0veqkMeNsBj6wkxVlfdoPh+XKuHFqDBnQQz/TOLrpmdu3AxDQC9s9QTbA+Yz04K
-	 OtkmoN2OiVco8UrbcIVNpw8s+M+KJz5jFa27peQB924GPNLNaGWjE4JRLVzlL5H8Ol
-	 x7QMBkY+glE8g==
-Received: from jupiter.universe (unknown [100.64.1.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: sre)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9686417E3CB9;
-	Sat, 12 Dec 2026 19:29:31 +0100 (CET)
-Received: by jupiter.universe (Postfix, from userid 1000)
-	id 385E2480067; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-Date: Sat, 12 Dec 2026 19:26:05 +0100
-Subject: [PATCH v13 18/23] drm/bridge: synopsys: dw-dp: Drop useless
- reservation of first slot
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTRId3Xk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B821F00936;
+	Sat, 12 Dec 2026 18:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797100253;
+	bh=Px7JQuL64wmInyq7QE2W5KDfOTX63SpoL2pU8WyrmAQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QTRId3Xkx7LEUDAwpztvHgXAwnZWmwV1bPdCMClTxw6Bl2Ga3krwooRum3Hg9Y5UJ
+	 THp5LXKW6rEoaJZWplUPpuNky+0y3qfI2HUczNMGoRubL0t3t0c/c2mYIFui5NWdDy
+	 O1YPcnQx7Hl7IZXC1Zwl+tPVwf298uhyBYCr5+6RNUvxdd3pSkh+WgbSdirCFpKSE+
+	 5/alw5cVIHAN0uifzeYtE6Ju9gm+/FTb+DROyHnJTLRpUovu6WDjZE0D4jp+3aMJue
+	 RaRj2snvTiOxEhuy1wrk8h3LIq5vRwfok6aXVH7eGGZrs06wb1eJehMwEYYxRZFOFY
+	 okPxk8AgvGgHw==
+Message-ID: <sashiko-outbox-265889@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/5] Input: s6sy761 - Add optional reset GPIO support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261212-crosshatch_touchscreen-v2-2-fddfb2c4ab62@runbox.com>
+References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
+ <20261212-crosshatch_touchscreen-v2-2-fddfb2c4ab62@runbox.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,87 +60,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-synopsys-dw-dp-improvements-v13-18-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, kernel@collabora.com, 
- linux-arm-kernel@lists.infradead.org, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Igor Paunovic <royalnet026@gmail.com>, 
- Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1447;
- i=sebastian.reichel@collabora.com; h=from:subject:message-id;
- bh=eLMjULf/uqh9unQd90UJCBuZr7Nhjzwilsso0cd/NHM=;
- b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcC0mlt0is6TmuHdyvPUVPp0p1hnf0ceQ
- 9FEfZLsBgJdEokCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
- O/qaqMAP/2RPtr+UYUCMKBoWGU8SFJUAqFXVBiXxYJR9X1KSx946PvHtVAT/cN1JQZbWZPff/Gq
- K3DKvKKcCehtSStonbZ6p2oaVO8uq6r4WgB51StqOHina9B4BKbl/VERxgb6fc/VLHj0Ob8ibJZ
- 7MiSg5DpUza04Fc4y/yj98VpLzmN9j9vLRthWh4y8LGpv7wTvWs/fhZz63W2buoyP2aJe8bizw8
- MD/TB8snKIdO4T2usyEV71XbhTLt2ErmqVE6oVXtIvZK4neOlYwFmQxBZMKmdFdDFVrN6iePJdC
- a14/8WoRfvvGFpT+R4zfZNbfca7N3Ev9/S26nOlqa2c6gW1UuecXIi59wbnHc9QyzG57qDurBd6
- W0zlN0vMEmtSaFF/muTPrCuRbUnhD68MJV5jIBU+IF7NmgZiO89Y7L1+pvvsdb2NAxathOq6a/w
- 3A16HdQOa+p8BnbVG1yZH5aqKIdLAAL+cPI0FgOv4sO7/Rpnxvvq5X1H0VP6XNf5H17r7C5dIl/
- 95I8Y+shV0Os5XZRleh5v6Wa1GyLzV65FzMbWvu35Dd/bhgDlNPb0lS4Bqm4mAJ6PwqD9LhVfeu
- IfAtnlLMdRy2TPGZw0nS/WeGZ1MxirVKDW2TvT+sRDwwv7HxatFSLg4xQxvXydahICGHSBwH5U1
- vUS5DToWk/MRYvgkixSM0+w==
-X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
- fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
+Date: Sat, 12 Dec 2026 18:30:53 +0000
 
-The origin of this reservation is unclear, but it is a problem in the
-atomic_enable code since it potentially races with the audio SDP
-reservation once that feature is added. I suppose it was either meant to
-be bitmap_zero(), but that is obviously not needed (and would also be a
-problem for audio support) or some left-over development code before the
-VSC SDP slot was allocated automatically.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] input: s6sy761_power_on() omits reset re-assertion on error
+  path
+--
 
-From my tests SDP slot 0 works fine and can be used. If SDP slot 0
-really needs to be reserved for some reason, the bit should be set in
-the probe function to ensure there are no race conditions.
+commit 6ba294b691e8565eefedf0066fbcbd3f4e5ad64c
+Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
----
- drivers/gpu/drm/bridge/synopsys/dw-dp.c | 3 ---
- 1 file changed, 3 deletions(-)
+Input: s6sy761 - Add optional reset GPIO support
 
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-index 0d1c0b616323..31fc8d000e93 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-@@ -1710,9 +1710,6 @@ static void dw_dp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		return;
- 	}
- 
--	scoped_guard(mutex, &dp->sdp_lock)
--		set_bit(0, dp->sdp_reg_bank);
--
- 	ret = dw_dp_link_enable(dp);
- 	if (ret < 0) {
- 		dev_err(dp->dev, "failed to enable link: %d\n", ret);
+This commit adds support for an optional reset-gpios property in the
+s6sy761 touchscreen driver, releasing reset after enabling the regulators
+and re-asserting it before disabling them.
 
--- 
-2.53.0
+> diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscr=
+een/s6sy761.c
+> index c6cc5cba577a1..5972a3194a7dc 100644
+> --- a/drivers/input/touchscreen/s6sy761.c
+> +++ b/drivers/input/touchscreen/s6sy761.c
 
+[ ... ]
+
+> @@ -301,6 +303,8 @@ static int s6sy761_power_on(struct s6sy761_data *sdat=
+a)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	/* release the optional reset line, then wait for the boot */
+> +	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
+>  	msleep(140);
+> =20
+>  	/* double check whether the touch is functional */
+
+[Severity: Medium]
+Should the err_disable_regulators path in s6sy761_power_on() re-assert
+sdata->reset_gpio before disabling the regulators?
+
+If an I2C transfer or boot check fails after reset is released,
+err_disable_regulators disables the supplies with the active-low reset
+pin still deasserted, risking back-powering the unpowered controller.
+
+Because sdata->powered_up remains false on this path, s6sy761_power_off()
+also returns early during probe unwind or suspend, leaving reset
+deasserted if resume retries later.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-crosshatch=
+_touchscreen-v2-0-fddfb2c4ab62@runbox.com?part=3D2
