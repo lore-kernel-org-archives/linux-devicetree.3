@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797043712;
-	b=l7PdGenKlFQ0Gx/neOPR3mTwI0HUyQz33T5Iv7VZRFAgoP8txsw6v8d5ytqAUjWl4CX/
-	 lHsy1tIixZGVlDUMnFP73ATcGKgVdy4pidvi9R3FgiG+J6cfE/LkZ1DXdLBPVdQNu8owJ
-	 aSB5glz6g79E2E3N4DbP3hSj5OrdcRAeOF484iSXqFG2C3COwmzsoiF0jqWopYn0E/u/u
-	 Z9Ald1zmdkFzT/39xtbSbFJ99KglYhZZM6xzDwHvx8pxVXaIMAhTT2IbpBEFNYbtY8qQa
-	 zixZdTY9Eeouwcv3Mp853yLpFwDdXfr0VKJTmWg8V70Wi/l4G7XDWazODmkMcNErtDw==
+	t=1797043713;
+	b=EesO0BRYBt4OiikcSQ4FoW2Se8VuSRB9yEm1oddeaqRBbK616sltrfiTooA3HYbHM/Mt
+	 ss5TMRP6aL8B1yd7cWp+5ws3zq2fTMVA50PmrioabWCbglIVcx5XhX8S2YoQslbOBWwWk
+	 y50c53/d1Q8lFo5rpuuu5iljdRYNJrzSKRpyHJVy3D7w7qkTT+ez6Hy+qexy6ebwQSF1D
+	 Z8Enpn3V/37UDhOmmInIMmEIWNDFeeC2+3GHiuLF6t85HGvpIZxMAugQ612iSXELsTk76
+	 ddWjyiai5R9goxVjGR22c5VgghYm/2qsC0f4gTWIOcJnDlhmUjDYKkT9j1PV16iJFng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797043713;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SY0GdAnNIC9oWCHHAIl00RG6RCVZYPajXI/Vx4iGPUY=;
-	b=TLv+AJ1HXxNUZzoEVTr35osAxzegZmz4/Qw0k+KF8TczQgKlNwTQ5ejJCeMQ++yA8by0
-	 gQE1mOm/pOaZVl9r/51kDalCu5HtM9fxrkabyfD7pRSD0ZBbN2q2+C2c4K4GYPaCaaUvS
-	 cM1N4FT0Co2FRORpm1+NrHTdaL4qXQ7ZeYV9/kYy24o6bgCn5s+TD1sKf3YYP1rLpvc28
-	 nqXH2lSsDHovDNMkvY4Lkt6cXTEIJzPmAHqF8IvH8A29EA72XLdFguIVKcwLGUnIdeYUs
-	 ccoW/sE8xOcB4lDT5rYI1X1U2/xvf9zwlEz/vUbeSMasktwOPYrmcRZDaU5UjINP8Mw==
+	bh=vFeO7suVg9Qs0wFVcUWBpusi4kRwcJWhm2Aqi+cbI6Y=;
+	b=3c+XpsVi3HPJ3iZhEFG8aE+qlbzMsXS8WH0e42/CtkvmgrtDB/oNaA1LsoO2GaLaVAiX
+	 wkzK5mcOdAswc+Q+oI6lVa3iV7nv4W+SydlpU7iwYb6E1IaQivy1TqF0Q0mQUsWEp5XqQ
+	 gXyJUXyqqtOT/efzTu3EhgR0Ttr33QNZaExYactFNSxevGNKoPH5QzcYnol1WtXnoR2bP
+	 IhLKM17N2jXvHBWcku8p/tSL07q8YQ9KuGrKBUeGFiJHsnav1LqeAJb0VdejKXArEUlL3
+	 SFZ5Lu0DVITFykUnV7I/u41IOddWcw8Dtr5HA5vgDqb2ovxMRWuQR5zuMADLyiLT2hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJH9ejr8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CumQPP9N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C38606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147BC606A31D
 	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJH9ejr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37771F01566;
-	Sat, 12 Dec 2026 02:48:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CumQPP9N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ACF1F00936;
+	Sat, 12 Dec 2026 02:48:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797043712;
-	bh=SY0GdAnNIC9oWCHHAIl00RG6RCVZYPajXI/Vx4iGPUY=;
+	bh=vFeO7suVg9Qs0wFVcUWBpusi4kRwcJWhm2Aqi+cbI6Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EJH9ejr8nPAxNqaxJ0rZhmLoqBTwUnKFNiyA/Tj5W2d+Gre5mPoSScJZgd1kR6/xK
-	 1OPlaR4RnbVeNnxW2U/XUW5hsNS7rDaCzJstrCxTMmNp3FZTJmw+KiDJHcCJX3Clie
-	 9XsWjfA7k0rkp+7GfIG4gEDG/L2YSGc2oD9kV6G10X0nm0rT/OOIAvyQtKhCLIOqK6
-	 o77kp0u9RBjq7QdgnUvdEAmMYq36CQ7+NejJ6DJ1yIm14YVSO7SUc0cHzkQNrCAUFK
-	 qXz6GBxV3+c23eHBNFAh5iot6so2SKzttudNDR1r5UTHNToR6ObbU4KihaPupDK4d7
-	 /f2CY61uiz06w==
-Message-ID: <sashiko-outbox-264903@kernel.org>
+	b=CumQPP9NGtYlF2K9JGo1IZgXtm29jPPa1bO1BtSIFbvd3R63oXE9yKUbBaC3vCzZr
+	 ftod7cYKLMnMLRV+Hk4AFRs95Q6YhiVXCTRqCEGiNH7CQgu6qIaV01/p8CiOEoTfb/
+	 7xHOY8xHh8byKFEgmIhHddzzhd8Tc+tlQaXS8NvgAjMSxbasxXc5XOrIDakCg50VTu
+	 5qVfN6yAT7vgqT5BGIAmCcNBkeWq3Zw7HSq4xeSFoI83Z1ApAUDbmOxtE2/ouOeo8/
+	 PxGkK9LAPrH9yM9Myfwvwb98rQfoFgBH8kJBHKAzj9CrJtBVgU6ZATMrVYgl7Mr4T/
+	 6eMzwwlz4/WaQ==
+Message-ID: <sashiko-outbox-264904@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 03/11] net: dsa: microchip: prepare common code
- to work with IBA transport
+Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
+ transport
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Tristram.Ha@microchip.com
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211024928.12686-4-Tristram.Ha@microchip.com>
+In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-4-Tristram.Ha@microchip.com>
+ <20261211024928.12686-5-Tristram.Ha@microchip.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,419 +61,528 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 02:48:31 +0000
+Date: Sat, 12 Dec 2026 02:48:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 19 potential
 issues to consider:
-- [Medium] net: dsa: microchip: ksz9477_port_teardown() leaks acl_priv
-  when iba_off is set
-- [Medium] net: dsa: microchip: stale p->stp_state on iba_off in
-  ksz_port_stp_state_set()
-- [Medium] net: dsa: microchip: dropped hardware updates on iba_off
-  desync switch state
-- [Medium] net: dsa: microchip: unsynchronized iba_off and synthetic 0
-  PHY/PCS reads
-- [Medium] net: dsa: microchip: unsynchronized suspending flag races
-  with mib_read
-- [Medium] net: dsa: microchip: iba_off guards drop state updates and
-  return fake zeros
-- [Medium] net: dsa: microchip: ksz9477_port_teardown() leaks acl_priv
-  when iba_off set
-- [Medium] net: dsa: microchip: skipping SW_RESET leaves stale
-  VLAN/ALU/mirror state
-- [Medium] dsa: ksz: missing iba_off check in
-  ksz_phylink_mac_link_down() and MIB work
-- [Medium] net: dsa: microchip: ksz_resume() ignores conduit timeout and
-  overloads state
-- [Low] net: dsa: microchip: dev->no_reset silently skips CPU-port
-  phylink config
-- [Low] net: dsa: microchip: omit iba_off check in
-  ksz_ptp_irq_bus_sync_unlock()
+- [High] net: dsa: microchip: prepare_setup hook
+  ksz_iba_prepare_switch() never called
+- [High] net: dsa: microchip: ksz_iba_stop_transfers() cancels mib_read
+  before stopping
+- [High] net: dsa: ksz: missing rtnl_lock() and netdev_hold() on IBA
+  conduit
+- [High] net: dsa: ksz: ksz_iba_driver lacks shutdown callback for DSA
+- [High] net: dsa: ksz: unaligned MAC buffers passed to
+  ether_addr_copy/equal()
+- [High] net: dsa: microchip: ksz_iba_request() hardcodes 2-byte KSZ9477
+  tail tag
+- [High] net: dsa: ksz: ksz_iba_response_matches() allows port 0 IBA
+  reply spoofing
+- [Medium] net: dsa: microchip: reinit_completion() races with
+  ksz_iba_stop_transfers()
+- [Medium] net: dsa: ksz: reinit_completion() races with complete_all()
+  on stop
+- [Medium] net: dsa: ksz: unlocked read of private dev->links.status on
+  remove
+- [Medium] net: dsa: ksz: IBA management replies leak onto DSA user port
+  0
+- [Medium] net: dsa: ksz: ksz_iba_register_switch() ignores of_irq_get()
+  EPROBE_DEFER
+- [Medium] net: dsa: ksz: regmap debugfs exposed before regmap_mutex
+  init and on error
+- [Medium] net: dsa: microchip: ksz_iba.h guards KUnit prototypes with
+  CONFIG_KUNIT
+- [Medium] net: dsa: ksz_iba: complete() outside response_lock races
+  with timeout
+- [Medium] net: dsa: microchip: ksz_iba_transfer() toggles tail-tag on
+  read retries
+- [Medium] net: dsa: microchip: ksz_iba_remove() puts conduit before
+  regmap teardown
+- [Low] net: dsa: microchip: non-contiguous SW_IBA_PORT_M mask 0x2F in
+  IBA check
+- [Low] net: dsa: ksz: missing can_sleep in ksz_iba_regmap_config
 --
 
-commit 623748a7cad357b01b63c92bcfb0a77cdce47b1e
+commit 9435835cfb6a105663cf91da13cc0c40a6a23280
 Author: Tristram Ha <tristram.ha@microchip.com>
 
-net: dsa: microchip: prepare common code to work with IBA transport
+net: dsa: microchip: add KSZ9897 IBA transport
 
-This commit adds iba_off, no_reset, and suspending flags to struct
-ksz_device to skip switch reset, bypass register accesses when in-band
-access (IBA) is unavailable, and wait for the conduit on resume.
+This commit adds a platform driver and regmap bus for accessing KSZ9897
+family switch registers over Microchip in-band access Ethernet frames
+using the DSA CPU-port conduit.
 
-> diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microc=
-hip/ksz9477.c
-> index 43f86b134c486..aa36c0edf13cd 100644
-> --- a/drivers/net/dsa/microchip/ksz9477.c
-> +++ b/drivers/net/dsa/microchip/ksz9477.c
-> @@ -200,6 +200,10 @@ static int ksz9477_pcs_read(struct mii_bus *bus, int=
- phy, int mmd, int reg)
->  	int port =3D ksz_get_sgmii_port(dev);
->  	u16 val;
-> =20
-> +	/* If IBA is used and is off then access cannot be done. */
-> +	if (dev->iba_off)
-> +		return 0;
+> diff --git a/drivers/net/dsa/microchip/ksz_iba.c b/drivers/net/dsa/microc=
+hip/ksz_iba.c
+> new file mode 100644
+> index 0000000000000..bd410e350362c
+> --- /dev/null
+> +++ b/drivers/net/dsa/microchip/ksz_iba.c
+
+[ ... ]
+
+> +	u32 expected_command;
+> +	u32 response_value;
+> +	u8 destination[ETH_ALEN];
+> +	u8 sequence;
+> +	u8 expected_destination[ETH_ALEN];
+> +	u8 expected_sequence;
+
+[Severity: High]
+Will expected_destination cause unaligned access faults on strict-alignment
+architectures?
+
+Because expected_destination follows a 6-byte destination and 1-byte
+sequence, it sits at an odd byte offset.  Both ether_addr_copy() in
+ksz_iba_transfer() and ether_addr_equal() in ksz_iba_response_matches()
+cast their arguments to u16 * when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS
+is not set.  The local source array in ksz_iba_transfer() and
+default_destination in ksz_iba_probe() also lack __aligned(2).
+
+Aligning these MAC buffers with __aligned(2) (or reordering struct ksz_iba
+fields) avoids the fault.
+
+[ ... ]
+
+> +static const struct regmap_config ksz_iba_regmap_config[] =3D {
+> +	[KSZ_REGMAP_8] =3D {
+> +		.name =3D "8",
+> +		.reg_bits =3D 16,
+> +		.val_bits =3D 8,
+> +		.reg_stride =3D 1,
+> +		.max_register =3D U16_MAX,
+> +		.cache_type =3D REGCACHE_NONE,
+> +		.lock =3D ksz_regmap_lock,
+> +		.unlock =3D ksz_regmap_unlock,
+> +	},
+
+[Severity: Low]
+Should all three entries in ksz_iba_regmap_config[] set .can_sleep =3D true?
+
+When custom .lock and .unlock callbacks are provided, __regmap_init()
+copies config->can_sleep verbatim instead of defaulting map->can_sleep to
+true.  Because ksz_regmap_lock() takes a mutex and ksz_iba_transfer()
+sleeps, leaving .can_sleep unset causes regmap_can_sleep() to return false
+and makes regmap delay helpers busy-wait with udelay() instead of sleeping.
+
+[ ... ]
+
+> +VISIBLE_IF_KUNIT
+> +int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+> +{
+> +	if (!(control & SW_IBA_ENABLE))
+> +		return -ENODEV;
 > +
->  	port_sgmii_r(dev, port, mmd, reg, &val);
+> +	if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) !=3D cpu_port)
+> +		return -EINVAL;
+> +
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Should the dev->iba_off guards return an error instead of silently succeedi=
-ng
-or fabricating zero-valued reads?
+[Severity: Low]
+Does masking with SW_IBA_PORT_M silently drop bit 20 of REG_SW_IBA__4?
 
-Returning 0 from ksz9477_pcs_read(), ksz9477_pcs_write(), ksz9477_r_phy(),
-and ksz9477_w_phy() misleads XPCS and phylib callers into treating 0x0000 as
-a valid register value and dropped writes as successful; for example,
-phy_suspend() marks phydev->suspended true even though BMCR_PDOWN was never
-written, and ksz9477_resume() in micrel.c skips genphy_resume() when
-MII_BMCR reads as 0.
-
-Across the other guarded paths (STP state, IRQ masks, FDB/MDB deletion, and
-dynamic MAC flushes), updates are silently dropped while dev->iba_off is tr=
-ue
-with no resynchronization when IBA recovers, leaving hardware permanently o=
-ut
-of sync with kernel state.  In addition, during the recovery window in comm=
-it
-"net: dsa: microchip: update IBA driver to handle turning off conduit" where
-iba->stopping is cleared before dev->iba_off, unguarded sibling callbacks
-still transmit onto an unready conduit while these guarded paths drop
-updates, and plain bool dev->iba_off is accessed concurrently without locki=
-ng
-or READ_ONCE()/WRITE_ONCE().
+In drivers/net/dsa/microchip/ksz9477_reg.h, SW_IBA_PORT_M is defined as
+0x2F (binary 101111) for the 6-bit field at bits 21:16, omitting bit 4.
+A misconfigured register value with bit 20 set (such as 16 + cpu_port)
+will falsely pass ksz_iba_validate_control() and be misreported by the
+mismatch log in ksz_iba_prepare_switch().
 
 [ ... ]
 
-> @@ -357,11 +365,14 @@ static int ksz9477_reset_switch(struct ksz_device *=
-dev)
->  	u32 data32;
-> =20
->  	/* reset switch */
-> -	ksz_cfg(dev, REG_SW_OPERATION, SW_RESET, true);
-> +	if (!dev->no_reset) {
-> +		ksz_cfg(dev, REG_SW_OPERATION, SW_RESET, true);
-> =20
-> -	/* turn off SPI DO Edge select */
-> -	regmap_update_bits(ksz_regmap_8(dev), REG_SW_GLOBAL_SERIAL_CTRL_0,
-> -			   SPI_AUTO_EDGE_DETECTION, 0);
-> +		/* turn off SPI DO Edge select */
-> +		regmap_update_bits(ksz_regmap_8(dev),
-> +				   REG_SW_GLOBAL_SERIAL_CTRL_0,
-> +				   SPI_AUTO_EDGE_DETECTION, 0);
+> +	if (iba->tail_tagging)
+> +		put_unaligned_be16(KSZ_IBA_TAIL_TAG_LOOKUP,
+> +				   skb_put(skb, KSZ_IBA_TAIL_TAG_LENGTH));
+
+[Severity: High]
+Does ksz_iba_request() emit the wrong ingress tail tag for KSZ9563 and
+KSZ8563 switches?
+
+ksz_iba_dt_ids[] binds microchip,ksz9563-iba and microchip,ksz8563-iba,
+which use DSA_TAG_PROTO_KSZ9893 (a 1-byte ingress tail tag with lookup bit
+BIT(6) in net/dsa/tag_ksz.c) rather than KSZ9477's 2-byte BIT(10) tag.
+Appending KSZ_IBA_TAIL_TAG_LOOKUP as 2 bytes breaks IBA transfers on those
+models whenever tail tagging is active.
+
+[ ... ]
+
+> +		/* A warm reboot may leave CPU-port tail tagging enabled. */
+> +		iba->tail_tagging =3D initial_tail_tagging ^ (attempt & 1);
+
+[Severity: Medium]
+Should attempt 1 of every read retry unconditionally invert
+iba->tail_tagging?
+
+Once tail-tagging state is known in steady state, a transient packet drop
+on attempt 0 makes attempt 1 send a mismatched request format and expect a
+mismatched reply length, guaranteeing an extra 800 ms KSZ_IBA_TIMEOUT
+stall while holding swdev->regmap_mutex and iba->transfer_lock before
+attempt 2 restores the valid mode.  Restricting the toggle to warm-boot
+detection or tail-tag transitions avoids doubling recovery latency and
+wasting half of the retries.
+
+[ ... ]
+
+> +		reinit_completion(&iba->response_done);
+> +		spin_lock_irqsave(&iba->response_lock, flags);
+> +		iba->expected_command =3D command;
+> +		iba->expected_sequence =3D sequence;
+> +		iba->expected_tail_tagging =3D iba->tail_tagging;
+> +		ether_addr_copy(iba->expected_destination, source);
+> +		iba->waiting =3D true;
+> +		spin_unlock_irqrestore(&iba->response_lock, flags);
+
+[Severity: Medium]
+Can reinit_completion() here erase the teardown wakeup from
+ksz_iba_stop_transfers()?
+
+CPU0 (ksz_iba_transfer)           CPU1 (ksz_iba_stop_transfers)
+mutex_lock(&iba->transfer_lock)
+READ_ONCE(iba->stopping) =3D=3D false
+ksz_iba_request()
+                                  WRITE_ONCE(iba->stopping, true)
+                                  complete_all(&iba->response_done)
+                                  mutex_lock(&iba->transfer_lock) (blocks)
+reinit_completion(&response_done) <-- clears done back to 0
+dev_queue_xmit(skb)
+wait_for_completion_timeout(...)  <-- stalls 800 ms
+
+Because ksz_iba_receive() drops all replies once iba->stopping is true,
+neither thread can make progress until KSZ_IBA_TIMEOUT expires.
+
+[ ... ]
+
+> +	return ether_addr_equal(frame, match->destination) &&
+> +	       ether_addr_equal(frame + ETH_ALEN, match->source) &&
+> +	       get_unaligned_be16(frame + 12) =3D=3D KSZ_IBA_ETHERTYPE &&
+> +	       frame[KSZ_IBA_MODE_OFFSET] =3D=3D KSZ_IBA_MODE &&
+> +	       frame[KSZ_IBA_SEQUENCE_OFFSET] =3D=3D match->sequence &&
+> +	       get_unaligned_be16(frame + KSZ_IBA_LENGTH_OFFSET) =3D=3D
+> +			KSZ_IBA_LENGTH &&
+> +	       get_unaligned_be16(frame + KSZ_IBA_FORMAT_OFFSET) =3D=3D
+> +			KSZ_IBA_FORMAT &&
+> +	       get_unaligned_be16(frame + KSZ_IBA_CODE_OFFSET) =3D=3D
+> +			KSZ_IBA_CODE_NORMAL &&
+> +	       get_unaligned_be32(frame + KSZ_IBA_COMMAND_OFFSET) =3D=3D
+> +			match->command &&
+> +	       (!match->tail_tagging || frame[frame_len - 1] =3D=3D 0);
+
+[Severity: High]
+Can an untrusted L2 peer on external user port 0 spoof IBA responses?
+
+When tail tagging is enabled, a 60-byte frame arriving on external user
+port 0 is forwarded to the CPU port with egress tail tag 0x00, producing a
+61-byte frame ending in 0x00 that matches a switch-generated IBA reply.
+Because user port 0 inherits the conduit MAC address by default,
+iba->destination defaults to a fixed address, and ksz9477_port_setup()
+clears ACL rules without blocking EtherType 0x40fe on user ports, a peer
+on port 0 can spray all 255 8-bit sequence values to inject arbitrary
+32-bit values into kernel register reads and read-modify-write sequences.
+
+Installing an ingress ACL rule to drop EtherType 0x40fe on non-CPU ports
+would prevent port 0 spoofing.
+
+[ ... ]
+
+> +	spin_lock_irqsave(&iba->response_lock, flags);
+> +	match.destination =3D iba->expected_destination;
+> +	match.source =3D iba->destination;
+> +	match.sequence =3D iba->expected_sequence;
+> +	match.command =3D iba->expected_command;
+> +	match.tail_tagging =3D iba->expected_tail_tagging;
+> +	if (iba->waiting &&
+> +	    ksz_iba_response_matches(frame, frame_len, &match)) {
+> +		iba->response_value =3D
+> +			get_unaligned_be32(frame + KSZ_IBA_VALUE_OFFSET);
+> +		iba->waiting =3D false;
+> +		complete_response =3D true;
 > +	}
+> +	spin_unlock_irqrestore(&iba->response_lock, flags);
+> +
+> +	if (complete_response)
+> +		complete(&iba->response_done);
 
 [Severity: Medium]
-Does skipping SW_RESET leave stale VLAN, ALU, and mirroring state active
-across a warm reboot, kexec, or driver rebind?
+Can calling complete() after releasing iba->response_lock wake a later
+attempt with a stale iba->response_value?
 
-Nothing in ksz9477_reset_switch() or ksz9477_setup() invokes
-dev->prepare_setup or clears the hardware tables that SW_RESET normally
-wipes.  As a result, previously enabled VLAN filtering can strand standalone
-ports, ksz9477_port_vlan_add() and ksz9477_fdb_add() read-modify-write stale
-port masks into newly added entries, and uncleared PORT_MIRROR_SNIFFER bits
-in P_MIRROR_CTRL keep mirroring active while making ksz9477_port_mirror_add=
-()
-fail with -EBUSY for any other sniffer port.
+CPU0 (ksz_iba_transfer)           CPU1 (softirq: ksz_iba_receive)
+wait_for_completion_timeout(...)
+                                  spin_lock_irqsave(&response_lock)
+                                  iba->response_value =3D val0
+                                  iba->waiting =3D false
+                                  spin_unlock_irqrestore(&response_lock)
+(times out, returns 0)
+iba->waiting =3D false
+reinit_completion(&response_done)
+iba->waiting =3D true (attempt 1)
+wait_for_completion_timeout(...)
+                                  complete(&iba->response_done) <-- stale
+returns val0 as attempt 1 result
 
-When dev->no_reset is set, the switch should explicitly clear the VLAN tabl=
-e,
-ALU dynamic and static tables, and per-port mirroring and VLAN filtering
-registers (or invoke dev->prepare_setup).
+Because ksz_iba_transfer() reads iba->response_value without holding
+iba->response_lock or verifying that iba->waiting became false, the stale
+wakeup returns old data (and on a read retry commits the flipped
+iba->tail_tagging state).  Calling complete(), reinit_completion(), and
+the post-wait check under iba->response_lock avoids this race.
 
 [ ... ]
 
-> @@ -588,6 +599,11 @@ static int ksz9477_r_phy(struct ksz_device *dev, u16=
- addr, u16 reg, u16 *data)
->  			break;
->  		}
->  	} else {
-> +		/* If IBA is used and is off then access cannot be done. */
-> +		if (dev->iba_off) {
-> +			*data =3D 0;
-> +			return 0;
+> +static bool ksz_iba_management_receive(struct dsa_switch *ds,
+> +				       struct sk_buff *skb)
+> +{
+> +	struct ksz_device *swdev =3D ds->priv;
+> +	struct ksz_iba *iba =3D swdev->priv;
+> +	bool matched;
+> +
+> +	if (eth_hdr(skb)->h_proto !=3D htons(KSZ_IBA_ETHERTYPE))
+> +		return false;
+> +
+> +	matched =3D ksz_iba_receive(iba, skb);
+> +	if (matched)
+> +		consume_skb(skb);
+> +
+> +	return matched;
+> +}
+
+[Severity: Medium]
+Does returning false for unmatched IBA frames leak switch management
+replies onto DSA user port 0?
+
+During probe (between dsa_register_switch() and dev_remove_pack()) and
+remove (between dev_add_pack() and ksz_switch_remove()), iba->packet_type
+runs first in __netif_receive_skb_core(), matches the reply, and clears
+iba->waiting.  When the skb reaches ksz9477_rcv() ->
+ksz_iba_management_receive(), ksz_iba_receive() returns false (as it also
+does for late replies after timeout).  ksz9477_rcv() then decodes the
+trailing 0x00 byte as egress port 0 and delivers the IBA reply to user
+port 0.
+
+[ ... ]
+
+> +	swdev->no_reset =3D true;
+> +	swdev->prepare_setup =3D ksz_iba_prepare_switch;
+> +	swdev->management_rcv =3D ksz_iba_management_receive;
+
+[Severity: High]
+Is swdev->prepare_setup ever invoked anywhere in the KSZ driver?
+
+ksz_iba_prepare_switch() is assigned here, but neither
+ksz_switch_register() nor ksz9477_setup() calls dev->prepare_setup(dev).
+As a result, REG_SW_IBA__4 port validation via ksz_iba_validate_control()
+and the warm-reboot VLAN cleanup needed when swdev->no_reset skips
+SW_RESET never run, which can leave standalone DSA ports unable to pass
+traffic after a warm reboot.
+
+> +	for (i =3D 0; i < __KSZ_NUM_REGMAPS; i++) {
+> +		config =3D ksz_iba_regmap_config[i];
+> +		iba->map[i].iba =3D iba;
+> +		iba->map[i].width =3D config.val_bits;
+> +		config.lock_arg =3D &swdev->regmap_mutex;
+> +		config.wr_table =3D chip->wr_table;
+> +		config.rd_table =3D chip->rd_table;
+> +		swdev->regmap[i] =3D devm_regmap_init(&iba->pdev->dev,
+> +						    &ksz_iba_regmap_bus,
+> +						    &iba->map[i],
+> +						    &config);
+> +		if (IS_ERR(swdev->regmap[i])) {
+> +			ret =3D PTR_ERR(swdev->regmap[i]);
+> +			goto err_remove_packet_type;
 > +		}
->  		ret =3D ksz_pread16(dev, addr, 0x100 + (reg << 1), &val);
->  		if (ret)
->  			return ret;
-
-[Severity: Medium]
-Can the unsynchronized dev->iba_off check combined with returning 0 corrupt
-PHY and PCS registers during a read-modify-write?
-
-dev->iba_off is a plain bool written asynchronously in check_queue_work()
-without holding user_mii_bus->mdio_lock or the PCS mdio_lock.  A concurrent
-phy_modify() or XPCS modify can observe synthetic 0 on the read and then
-write the masked result to hardware once dev->iba_off clears:
-
-CPU0                                CPU1
-__mdiobus_modify_changed()
-  ksz9477_r_phy()
-    if (dev->iba_off) -> 0
-                                    check_queue_work()
-                                      dev->iba_off =3D false
-  new =3D (0 & ~mask) | set
-  ksz9477_w_phy(..., new)           <-- zeroes unmasked PHY bits
-
-This clears unrelated bits such as BMCR_ANENABLE, speed, duplex, or
-interrupt masks.  Returning a negative errno (such as -ENETDOWN) when IBA is
-unavailable and synchronizing dev->iba_off transitions avoids both the RMW
-clobbering and the data races across MDIO, ALU, and IRQ contexts.
-
-[ ... ]
-
-> @@ -860,6 +884,10 @@ int ksz9477_fdb_del(struct dsa_switch *ds, int port,
->  	if (ksz9477_link_local_is_trapped(dev, addr))
->  		return 0;
-> =20
-> +	/* If IBA is used and is off then access cannot be done. */
-> +	if (dev->iba_off)
-> +		return 0;
-> +
->  	mutex_lock(&dev->alu_mutex);
-
-[Severity: Medium]
-Will returning 0 here leave stale static FDB entries in hardware once IBA
-recovers?
-
-When the conduit is down and dev->iba_off is true, ksz9477_fdb_del() and
-ksz9477_mdb_del() report success to DSA/switchdev without removing the entry
-from the ALU tables, while ksz9477_flush_dyn_mac_table(),
-ksz_irq_bus_sync_unlock(), and ksz9477_phylink_mac_link_up() (for non-CPU
-xMII ports) silently drop their hardware writes.  Because check_queue_work()
-clears dev->iba_off without replaying these updates, switch hardware remains
-out of sync with kernel state after the conduit comes back up.
-
-[ ... ]
-
-> @@ -2214,6 +2246,10 @@ static void ksz9477_port_teardown(struct dsa_switc=
-h *ds, int port)
->  {
->  	struct ksz_device *dev =3D ds->priv;
-> =20
-> +	/* If IBA is used and is off then access cannot be done. */
-> +	if (dev->iba_off)
-> +		return;
-> +
->  	if (dsa_is_user_port(ds, port))
->  		ksz9477_port_acl_free(dev, port);
->  }
-
-[Severity: Medium]
-Does this early return leak dev->ports[port].acl_priv for every user port?
-
-ksz9477_port_acl_init() allocates acl_priv with unmanaged kzalloc_obj(), and
-ksz9477_port_acl_free() is the only place that calls kfree() on it.  Only
-ksz9477_acl_port_disable() touches switch registers, so the dev->iba_off
-guard should skip the hardware disable step rather than bypassing the
-kfree().
-
-[Severity: Medium]
-Can unbinding or hot-unplugging the conduit trigger this acl_priv leak
-deterministically?
-
-In ksz_iba_remove(), ksz_iba_stop_transfers() sets dev->iba_off =3D true be=
-fore
-ksz_switch_remove() runs dsa_unregister_switch() -> ksz9477_port_teardown(),
-so every teardown triggered by conduit supplier unbind or removal while the
-conduit is down skips ksz9477_port_acl_free() and permanently leaks the
-per-port struct ksz9477_acl_priv allocations.
-
-> @@ -2238,6 +2274,10 @@ void ksz9477_phylink_mac_link_up(struct phylink_co=
-nfig *config,
-> =20
->  	p->speed =3D speed;
-> =20
-> +	/* No need to change for IBA. */
-> +	if ((dev->no_reset && port =3D=3D dev->cpu_port) || dev->iba_off)
-> +		return;
-> +
->  	ksz9477_port_set_xmii_speed(dev, port, speed);
-
-[Severity: Low]
-Why is dev->no_reset used to skip CPU-port phylink configuration here and in
-ksz_phylink_need_config()?
-
-This silently ignores Device Tree CPU-port XMII and fixed-link pause
-settings (leaving P_XMII_CTRL_0/P_XMII_CTRL_1 at boot values even though
-ksz9477_port_setup() still sets the force flow-control bits), and the commit
-message only mentions skipping the switch software reset for dev->no_reset.
-
-> diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/mic=
-rochip/ksz_common.c
-> index 86959d5ac16eb..67697922f8dc4 100644
-> --- a/drivers/net/dsa/microchip/ksz_common.c
-> +++ b/drivers/net/dsa/microchip/ksz_common.c
-
-[ ... ]
-
-> @@ -2518,10 +2518,15 @@ void ksz_irq_bus_sync_unlock(struct irq_data *d)
->  	struct ksz_device *dev =3D kirq->dev;
->  	int ret;
-> =20
-> +	/* If IBA is used and is off then access cannot be done. */
-> +	if (dev->iba_off)
-> +		goto done;
-> +
->  	ret =3D ksz_write8(dev, kirq->reg_mask, kirq->masked);
->  	if (ret)
->  		dev_err(dev->dev, "failed to change IRQ mask\n");
-> =20
-> +done:
->  	mutex_unlock(&dev->lock_irq);
->  }
-
-[Severity: Low]
-Does ksz_ptp_irq_bus_sync_unlock() in drivers/net/dsa/microchip/ksz_ptp.c
-need the same dev->iba_off guard?
-
-On PTP-capable KSZ9477-family switches with an IRQ line, ksz_teardown() fre=
-es
-per-port PTP message IRQs via ksz_ptp_irq_free() -> free_irq(), which calls
-ksz_ptp_irq_bus_sync_unlock() and unconditionally issues ksz_write16().  Du=
-ring
-the window after NETDEV_UP where iba->stopping is false while dev->iba_off =
-is
-still true, teardown will emit failing IBA register writes and up to 800 ms
-timeouts per IRQ.
-
-> @@ -2758,6 +2763,13 @@ void ksz_phylink_mac_link_down(struct phylink_conf=
-ig *config,
->  	struct dsa_port *dp =3D dsa_phylink_to_port(config);
->  	struct ksz_device *dev =3D dp->ds->priv;
-> =20
-> +	/* This is called during system suspend where mib_read_interval is not
-> +	 * empty.  Even though the subsequent call will cancel the task, it is
-> +	 * better not to start it here.
-> +	 */
-> +	if (dev->suspending)
-> +		return;
-> +
->  	/* Read all MIB counters when the link is going down. */
-
-[Severity: Medium]
-Should ksz_phylink_mac_link_down() and ksz_mib_read_work() also check
-dev->iba_off?
-
-If the system suspends and resumes while the conduit stays down,
-ksz_switch_resume() clears dev->suspending while dev->iba_off remains true.
-A subsequent link-down event then schedules dev->mib_read, and
-ksz_mib_read_work() polls MIB registers across all ports without checking
-dev->iba_off and unconditionally reschedules itself every mib_read_interval,
-causing repeated IBA errors or spurious half-duplex errata warnings on
-zeroed reads.
-
-> @@ -2829,6 +2841,10 @@ void ksz_port_stp_state_set(struct dsa_switch *ds,=
- int port, u8 state)
->  	const u16 *regs;
->  	u8 data;
-> =20
-> +	/* If IBA is used and is off then access cannot be done. */
-> +	if (dev->iba_off)
-> +		return;
-> +
->  	regs =3D dev->info->regs;
-
-[Severity: Medium]
-Does returning early here leave dev->ports[port].stp_state stale compared to
-DSA's dp->stp_state?
-
-dsa_port_set_state() updates dp->stp_state unconditionally after calling
-port_stp_state_set(), so if a port transitions to BR_STATE_DISABLED or
-BR_STATE_BLOCKING while dev->iba_off is true, p->stp_state stays at
-BR_STATE_FORWARDING.  Once IBA recovers, ksz_update_port_member() reads
-stale other_p->stp_state and adds the disabled port to hardware forwarding
-masks, and ksz_port_bridge_flags() replays the stale forwarding state back
-into P_STP_CTRL.
-
-[ ... ]
-
-> @@ -3759,7 +3779,24 @@ int ksz_resume(struct dsa_switch *ds)
->  {
->  	struct ksz_device *dev =3D ds->priv;
-> =20
-> -	if (dev->mib_read_interval)
-> +	/* IBA needs to wait for link up and tx queue ready to be able to
-> +	 * send.  Note the suspending indication is false in normal suspend
-> +	 * but is true when called by IBA driver as waiting is already done to
-> +	 * get the variable iba_off to turn off.
-> +	 */
-> +	if (dev->management_rcv && !dev->iba_off && !dev->suspending) {
-> +		struct dsa_port *dp =3D dsa_to_port(ds, dev->cpu_port);
-> +		int timeout =3D 200;
-> +
-> +		/* For USB MAC driver like LAN78XX using old PHY model there
-> +		 * is no wait to get transmit queue ready, but for new driver
-> +		 * using phylink model the wait can be up to 200 ms.
-> +		 */
-> +		while ((!netif_carrier_ok(dp->conduit) ||
-> +			qdisc_tx_is_noop(dp->conduit)) && timeout--)
-> +			usleep_range(1000, 1100);
 > +	}
-> +	if (dev->mib_read_interval && !dev->iba_off)
->  		schedule_delayed_work(&dev->mib_read, dev->mib_read_interval);
->  	return 0;
->  }
 
 [Severity: Medium]
-What happens if the conduit is still not ready after the 200 ms poll loop
-expires?
+Are the regmap debugfs files exposed before swdev->regmap_mutex is
+initialized?
 
-ksz_resume() ignores the timeout and returns 0, even though
-check_queue_work() in ksz_iba.c itself allows 400 ms for phylink conduit
-MACs.  dsa_switch_resume() then runs dsa_user_resume() under rtnl_lock(),
-which issues IBA register transfers over noop_qdisc; noop_enqueue() returns
-NET_XMIT_CN (mapped to 0 by net_xmit_eval()), so each attempt stalls for the
-full 800 ms IBA timeout while holding rtnl_lock() and starving
-linkwatch_event() from activating the conduit qdisc.
+devm_regmap_init() calls regmap_debugfs_init() immediately, while
+mutex_init(&dev->regmap_mutex) does not run until ksz_switch_register()
+(after optional reset-GPIO sleeps).  A concurrent debugfs read can lock an
+uninitialized zeroed mutex.
 
-In addition, overloading dev->suspending as a "skip wait" flag for
-check_queue_work() lets an unsynchronized workqueue call clobber
-dev->suspending during a concurrent PM suspend.
+On probe failure, ksz_iba_probe() also drops put_device(&conduit->dev)
+without setting iba->stopping, leaving those debugfs entries live until
+devres_release_all() tears them down.
 
-> @@ -4186,6 +4223,7 @@ int ksz_switch_suspend(struct device *dev)
->  {
->  	struct ksz_device *priv =3D dev_get_drvdata(dev);
-> =20
-> +	priv->suspending =3D true;
->  	return dsa_switch_suspend(priv->ds);
->  }
->  EXPORT_SYMBOL(ksz_switch_suspend);
-> @@ -4194,6 +4232,7 @@ int ksz_switch_resume(struct device *dev)
->  {
->  	struct ksz_device *priv =3D dev_get_drvdata(dev);
-> =20
-> +	priv->suspending =3D false;
->  	return dsa_switch_resume(priv->ds);
->  }
+> +	ret =3D of_irq_get(iba->pdev->dev.of_node, 0);
+> +	if (ret > 0)
+> +		swdev->irq =3D ret;
+> +
+> +	ret =3D ksz_switch_register(swdev);
 
 [Severity: Medium]
-Can an unsynchronized write to priv->suspending race with
-ksz_phylink_mac_link_down() and re-arm dev->mib_read after ksz_suspend()
-cancels it?
+Does this drop -EPROBE_DEFER from of_irq_get()?
 
-dsa_switch_suspend() only suspends user ports (dsa_port_is_initialized()), =
-so
-phylink_resolve() on CPU or DSA ports can still run concurrently on
-system_power_efficient_wq:
+When the interrupt controller has not probed yet, of_irq_get() returns
+-EPROBE_DEFER, which is ignored here and overwritten by
+ksz_switch_register(), permanently registering the switch with
+swdev->irq =3D=3D 0 and disabling switch, PHY, and PTP interrupts.  Propaga=
+ting
+negative errors (or using platform_get_irq_optional() and failing on
+errors other than -ENXIO) avoids this.
 
-CPU0                                CPU1
-                                    phylink_resolve() [CPU/DSA port]
-                                      ksz_phylink_mac_link_down()
-                                        if (dev->suspending) -> false
-ksz_switch_suspend()
-  priv->suspending =3D true
-  dsa_switch_suspend()
-    ksz_suspend()
-      cancel_delayed_work_sync(...)
-                                        schedule_delayed_work(
-                                          &dev->mib_read, 0)
-                                          <-- re-armed after cancel
+[ ... ]
 
-This leaves background MIB register reads executing while the switch or its
-transport is suspended.  Using disable_delayed_work_sync() on suspend and
-enable_delayed_work() on resume (or serializing the state check and
-scheduling with a lock) would close the race.
+> +	dev->iba_off =3D true;
+> +
+> +	/* Suspend tasks like reading MIB counters. */
+> +	dev->suspending =3D true;
+> +	if (ds->ops->suspend)
+> +		ds->ops->suspend(ds);
+
+[Severity: High]
+Can calling ds->ops->suspend(ds) before setting iba->stopping stall
+teardown for minutes?
+
+ksz_suspend() blocks in cancel_delayed_work_sync(&dev->mib_read), and
+neither ksz9477_r_mib_cnt() nor ksz_iba_transfer() checks dev->iba_off.
+When a conduit unbinds while a MIB sweep is running, every remaining write
+(800 ms) and read poll (3 retries x 800 ms) across up to 36 counters per
+port times out before cancel_delayed_work_sync() returns.
+
+Setting iba->stopping and calling complete_all(&iba->response_done) before
+ds->ops->suspend(ds) lets active MIB transfers abort immediately.
+
+> +	WRITE_ONCE(iba->stopping, true);
+> +	complete_all(&iba->response_done);
+> +	mutex_lock(&iba->transfer_lock);
+> +	mutex_unlock(&iba->transfer_lock);
+
+[Severity: Medium]
+Is there an unlocked data race on iba->response_done.done between
+complete_all() here and reinit_completion() in ksz_iba_transfer()?
+
+complete_all() writes response_done.done under response_done.wait.lock,
+while reinit_completion() in ksz_iba_transfer() writes response_done.done
+without locking after a sleeping GFP_KERNEL allocation in
+ksz_iba_request().  If they race, the shutdown completion is overwritten,
+letting ksz_iba_transfer() transmit on a stopping conduit and stall both
+threads for KSZ_IBA_TIMEOUT.
+
+Serializing iba->stopping, reinit_completion(), and complete_all() under
+iba->response_lock closes the race.
+
+[ ... ]
+
+> +	conduit =3D of_find_net_device_by_node(conduit_np);
+> +	of_node_put(conduit_np);
+> +	if (!conduit)
+> +		return -EPROBE_DEFER;
+
+[Severity: High]
+Does ksz_iba_probe() leave iba->conduit unpinned against netdevice
+unregistration?
+
+of_find_net_device_by_node() only takes a struct device reference, not
+netdev_hold(), and is called here without rtnl_lock().  netdev_run_todo()
+waits only on netdev_refcnt_read() before enforcing
+BUG_ON(!list_empty(&dev->ptype_all)) and running free_netdev().
+
+If a USB Ethernet conduit is unplugged during probe (before DSA takes its
+own netdev_hold()) or during ksz_iba_remove() (after ksz_switch_remove()
+drops DSA's reference while iba->packet_type is still attached and before
+dev_close()), this can panic on BUG_ON(!list_empty(&dev->ptype_all)) or
+use-after-free conduit queues and dev_addr.  Acquiring netdev_hold() under
+rtnl_lock() (and checking reg_state before dev_open()) keeps the conduit
+alive for the driver's lifetime.
+
+[ ... ]
+
+> +	if (iba->conduit->dev.parent)
+> +		supplier_state =3D iba->conduit->dev.parent->links.status;
+> +	supplier_unbinding =3D ksz_iba_supplier_unbinding(supplier_state);
+
+[Severity: Medium]
+Should a driver reach directly into the private driver-core field
+dev->links.status without locking?
+
+drivers/base/core.c mutates dev->links.status with plain writes under the
+private device_links_write_lock() mutex (for example in
+device_links_busy()), so this plain read races with concurrent supplier
+unbinding and misses conduit unregistration when dev.parent is NULL or not
+unbinding.
+
+[ ... ]
+
+> +	ksz_iba_close_conduit(iba);
+> +	put_device(&iba->conduit->dev);
+> +	platform_set_drvdata(pdev, NULL);
+
+[Severity: Medium]
+Can putting iba->conduit here cause a use-after-free if a regmap debugfs
+reader is in ksz_iba_transfer()?
+
+CPU0 (ksz_iba_remove)             CPU1 (regmap debugfs read)
+                                  ksz_iba_transfer()
+                                    READ_ONCE(iba->stopping) =3D=3D false
+ksz_iba_stop_transfers()
+  WRITE_ONCE(iba->stopping, true)
+  mutex_lock/unlock(transfer_lock)
+put_device(&iba->conduit->dev)
+(conduit freed)
+                                    netif_running(iba->conduit)
+                                      <-- use-after-free
+(devres_release_all() runs later)
+
+devres_release_all() only tears down regmap debugfs after ksz_iba_remove()
+(or a failing ksz_iba_probe()) returns, and ksz_iba_transfer() dereferences
+iba->conduit both before acquiring and after releasing iba->transfer_lock.
+Using devm_add_action_or_reset() to release the conduit reference before
+devm_regmap_init() and keeping iba->conduit accesses under transfer_lock
+avoids this.
+
+[ ... ]
+
+> +static struct platform_driver ksz_iba_driver =3D {
+> +	.probe =3D ksz_iba_probe,
+> +	.remove =3D ksz_iba_remove,
+> +	.driver =3D {
+> +		.name =3D "ksz-iba",
+> +		.of_match_table =3D ksz_iba_dt_ids,
+> +		.pm =3D &ksz_iba_pm_ops,
+> +	},
+> +};
+
+[Severity: High]
+Does ksz_iba_driver need a .shutdown callback calling
+ksz_switch_shutdown()?
+
+As documented on dsa_switch_shutdown(), if the conduit unregisters its
+net_device during .shutdown (common for USB Ethernet controllers such as
+LAN7801), DSA's upper-device reference blocks unregistration and can hang
+reboot unless the switch driver implements .shutdown.  Omitting .shutdown
+also skips ksz_wol_pre_shutdown() and leaves mib_read and IBA transfers
+running during shutdown.
+
+> diff --git a/drivers/net/dsa/microchip/ksz_iba.h b/drivers/net/dsa/microc=
+hip/ksz_iba.h
+> new file mode 100644
+> index 0000000000000..68586e094f017
+> --- /dev/null
+> +++ b/drivers/net/dsa/microchip/ksz_iba.h
+
+[ ... ]
+
+> +#ifdef CONFIG_KUNIT
+> +bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+> +			      const struct ksz_iba_response_match *match);
+> +u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value);
+> +u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value);
+> +u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg);
+> +unsigned int ksz_iba_attempts(unsigned int operation);
+> +int ksz_iba_validate_control(u32 control, unsigned int cpu_port);
+> +bool ksz_iba_supplier_unbinding(enum dl_dev_state state);
+> +#endif
+
+[Severity: Medium]
+Should this guard use #if IS_ENABLED(CONFIG_KUNIT) instead of
+#ifdef CONFIG_KUNIT?
+
+VISIBLE_IF_KUNIT checks IS_ENABLED(CONFIG_KUNIT), so when CONFIG_KUNIT=3Dm
+all seven functions in ksz_iba.c are compiled with external linkage while
+their prototypes here are hidden, triggering -Wmissing-declarations and
+-Wmissing-prototypes build failures under CONFIG_WERROR=3Dy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024928.1268=
-6-1-Tristram.Ha@microchip.com?part=3D3
+6-1-Tristram.Ha@microchip.com?part=3D4
