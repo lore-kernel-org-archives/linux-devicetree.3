@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074092;
-	b=C/Ts3tcBc1Qn7VOBz+OHhSl6E6bXDLuMy9X49EAeURt3tZeIkIXq4RkQuN9g5/wr18pC
-	 OAk+QZvWfW2x0+297W4OC7ksSbr0Ib1U4iQoLbGAPChXyWIDFCoVpaKc5mHrnbzbJwFkV
-	 yBMk+JQJURpZwfx6EhHGhSD3QidG1OVAyhFtPC/9xcF+3+U/dxRIFRBjpkBfGyIhEbdhs
-	 RJLOMPb5A2M7t1ULsZIMTslzVN14GdntCES5SqxU9+s40l3Z+5UVmaOokB45yxaG6hRla
-	 yqow/tdHJAqYXx+Dm2rTlfig0u75zLlwsdANbrW3sjDBGgNWmN2hNCe0AVvTLDcaZ3A==
+	t=1797074111;
+	b=sblitQwUKFALugr2IpVfKxW/2DEU9G4WLyxG4VY+U0Gt1AiRDBjXxx/tRfGINWpVvT68
+	 RLIDZl81fC+KWf3QvLBos83vaojvf1IMVwbslxdRtYWQcg5NkNaqJAduomgyFrRXHNvYb
+	 4UeZvSmzn4pTbP4lF0XM0SrGN5rnyq3d58u9h1AOMWY1Hr57lZSECSs7Xa1vwl2hUNXBi
+	 exOOC54CMsc1XS+ZER82yLALgwJ065J6B9/Yibz6h0K6Jrc+ynDDCiLAcz2sw6OxKXvQf
+	 8EN1ySxR/kKgYa3t0u7v3MRCLzgl06KbrQ6eFFJLgBfs1I0g+BsdF2UukJXNpePUQPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074092;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
-	b=piMwPgBqFVeDueBVWTIiRztjdPgo7IPbqCZvCwLYl3yB5Ww6pRry7QgX0aN0G0Neq7Z8
-	 40P6JzD0fyZKA+d2DX3ts7wzch0fCLPzSW7E32gZ3H7B2DMfS61J0dzG074QXiSuwlDFU
-	 1gCNhuIv5AX6tiGqy+qGvym3GFkW2vuJVrxa5KXpcBWRzTg1ZHs1KuVpSgFxs8zeZ9LS5
-	 t2E3qG/6MlLS/5ByzNlX4cbUpQpYe8f163TOYfk/DWLFs0XnsodEx5EyEAi9Tw+F4bMd6
-	 hNlpDMmp+F8GTK0iL4G9LvN2pVV0/8zqP99YSEBL2hL4QTb9GOg6fGI1Ym3sKd6Gpkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074111;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JE3dJ1+18god9sJwnF8sEUgKYZhgtzlRiIny35m8dZE=;
+	b=EIdkc3MF5YqEImRC+uZNbqiiY8pV0Eh/xyx/LecfxAV6UbTST5fDJ0pbMals19ss8bX7
+	 S0ZC9nNUzQWwoxQLHLx5oh10QA3sKz3OipuWAEOGZ8bgDkwny8QePi0YpE2iDskO5Ymx1
+	 ov6VVsB6h9uawGUauvft9XIXfFvz/hNU07VG3a1rEn/wRgrB19TKZUno6iAkmHFzxJeoS
+	 ZcMvDHt2mGN7pbbAr8CSr6HnGA0KL6lp8L5ZkJ4re6t7Bl9kD+/C9w6bxoeRvV658K3FE
+	 T4hWjtfLHdRAUqoglTUXyYRnatZZuwu3umKq+A5g31Ub/dkqqbdHlzl+RxdZTZ6h6Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+wHZ3tU;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBikao4g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2035C606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2035C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEDB606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+wHZ3tU
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1935691a91.1
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 03:14:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797074091; x=1797678891; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
-        b=R+wHZ3tUcx30GYA/yITvvTQk9xgfqGPL6uNB7MX1eWuJmpbyEUVu/DCHxwvj9fWidF
-         mvDCYYJTeiLMNTsHBKHQMfGRaZOBQdV2/UlOMhZ+C6AEHMeEAk7C/tatIbSBOjxoFeeU
-         dNF9UcseoJyKpYLFKX21v13cwJqrD0fgxM3AeQbyPCw2sWRyqjgXlh2MXHy95sM3sy3D
-         1kCOCXsgiKfE3MoX7EQ9vTagp8ecPJ77R4wXKkLvED+QMis9+wIX9FKSZK8Ldp6GIvck
-         8e3cfMLPRc8rbwp+RmWZtjWZyB33qjIvt7OD8nXgyJqn5JSwe7ooMq+rBpbTtGhnOlHJ
-         pSbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797074091; x=1797678891;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZsJU6UYvvGYcXrRSx2rsYwVjT1UTn4NdvENrbP1WdEk=;
-        b=dlGSKbVBEN4P2W14EfhchhVBsVOkgSQdlCGNkSdsl4Nub4ECqLD+qS1wsFdeh0A7/w
-         6O1NqvKfEC1D345qH6215KCIC5I9uYb1ECWms8o5M2iaEQUA+ebrzNLP8tp1VNiOsrvD
-         rUE/K/AuhgTvu8hw9r24L/Al+qKnm72/mmryfVaTKQixA07GhiA/S26WvbDgOLYqRF7J
-         ZaYiHtNffwHBjLziRJzMF3q0JKSCDqJLzx5im0QifDIaCWLqbckObAICZ2dcJb55QlAC
-         JCy8CCd5+juQ7U08ZW4EGCQXHJDseuAD/llSk0d3wggoEhcb0WpEKXwur3GGXGRJB2Wo
-         vIow==
-X-Forwarded-Encrypted: i=1; AL+hErH7+dm6K3ORYSM7k6ju2GYr/N9zJt+I6EDQeLrRDU8GwmLAAw7RXC2mKgrofZB2+hpqrPJCNp5VW2j2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUjWRDEwowE5Pk5l4I7rZK+7TFlyI9eUB5SAC+A2BQUcCuMU0n
-	dPp4PaZgIv9nVJLDet1O1KcQKegijz2mSXejnzszWeeEaXM9IDN42N77
-X-Gm-Gg: AZFdTZdfKOJCJB4u/5urK6rbUMxdve+GkKS6bMN0MRlAuMqX184aQ+yXBPlt6gbO5kb
-	5uuqYozCF2qVKtQjqYrll8x4cxirgBa2h7KUMVj1sh71VSpBfojUo8MotkV5ZsJlrc5ZSiAjSfD
-	IdrS3u+7dDo2kzOU/9xLyqhu1Evibzt+pYd05fV+PD3GQPA4NmfTOKBb3KizKFnTE+x7IV6/V1P
-	Gr0ZVmkoTy5elLr99s8ZgEILyN7LMPRm5FVbeyYli0oXQZPp7lJXPmayNUi9Rgp5DEDEK6gj53x
-	LYZK9V45KJ3nteHf6pgtSguYprgx3C7YivLzTrQhlTlUkTmMiwGuJWcpCN7AGdGilYwqN+EeBFc
-	N0D61FyKc0guSaESDyfq8nb3x4V9pdpKKnO+6hshB68dPS2cOVQ0E2/XUHIoN89moYXQ69A5VOl
-	+x3nsGECVff4HSCc6psUrvHiSLE+IHNwPt0NG6C5c2/OzxZBRLvcItt7hyXGsPefxQ7rElxiHFw
-	Te0yPqGgY5x+3sTJnOh8WPV5LvScnBD+a9sM2vcM2kjk7vHhfH3XJmaRfiYWGZoEdvRc5k43CDI
-	XiQzY1oaGHkK5WAZZetJNE/SxeTyb80TgSO96zyccIVgZ2PsFLYBHMVWzY3x
-X-Received: by 2002:a17:90b:3f8d:b0:3a0:cca0:4a8c with SMTP id 98e67ed59e1d1-3b8dd738941mr907972a91.7.1797074091406;
-        Sat, 12 Dec 2026 03:14:51 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com ([2400:4053:d960:1a00:fc86:6903:8c67:e17b])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm8122991a91.0.2026.12.12.03.14.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:14:51 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: kuldeep.singh@oss.qualcomm.com
-Cc: neeraj.soni@oss.qualcomm.com,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	sophon@radxa.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 1/2] arm64: dts: qcom: kodiak: enable inline crypto engine for SDHC
-Date: Sat, 12 Dec 2026 20:14:36 +0900
-Message-ID: <20261212111436.1509928-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260707-ice_emmc_support-v9-1-701c86f3c25b@oss.qualcomm.com>
-References: <20260707-ice_emmc_support-v9-1-701c86f3c25b@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBikao4g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE25C1F00936;
+	Sat, 12 Dec 2026 11:15:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797074111;
+	bh=JE3dJ1+18god9sJwnF8sEUgKYZhgtzlRiIny35m8dZE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CBikao4gkasTUszU4+g2YMEJ9dwhIH9GsvNMNKtOFbTSwl8tid99XcQmuoCE5KIZn
+	 6+7IQhk7pxsh3m2zIXpLN5u0V2KxOPbb92ZlbCIQeJEpS0B9ji7n+oCjI5REUCeAnr
+	 HXqMuYM7NxDPznHypaVM/Wdm/LmQjycSMCLljNKhsGmw9D/936xjn5yq0XRv3BYNc1
+	 U0Hd23yI6PuVHylIXrUfCe0ic4ADIptOUY9l9VS5T41JBfK3Fq0uuCbosfXjgWgaK2
+	 rWdYrY9JJtX3TwHjDwgM55GuYPUbgeH7jGoKh9tuFGWoLiR6mfxTOCXu1YLXHgBa5A
+	 jkZEnYU2SFquQ==
+Message-ID: <sashiko-outbox-265472@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/5] arm64: dts: qcom: shikra-cqs-evk: Enable sound
+ card support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-shikra_audio_dts-v5-3-169069ec1cd7@oss.qualcomm.com>
+References: <20261212-shikra_audio_dts-v5-0-169069ec1cd7@oss.qualcomm.com>
+ <20261212-shikra_audio_dts-v5-3-169069ec1cd7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,36 +61,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 11:15:10 +0000
 
-I am running LibreELEC on the Radxa Dragon Q6A (QCS6490). I am reporting
-an issue that has arisen on the Q6A following the commit 2cbc3fca923e
-("arm64: dts: qcom: kodiak: enable inline crypto engine for SDHC")
-that enabled sdhc_ice by default.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: wrong TDM slot mask direction for
+  AIF_TDM_RX_2 cpu node
+- [Medium] arm64: dts: qcom: pm4125_rx maps COMP port to swr0 port 2
+  instead of 3
+- [Medium] arm64: dts: qcom: shikra-cqs-evk: duplicate vamacro 0 on VA
+  capture links
+- [Low] arm64: dts: qcom: decimal unit address dai@183 instead of dai@b7
+- [Low] arm64: dts: qcom: DMIC eLDO forced high via pinctrl instead of
+  vdd-micb-supply
+- [Low] arm64: dts: qcom: input-disable disables output on TLMM gpio2
+--
 
-Issue:
-With the device tree (DT) left as-is (i.e., with sdhc_ice enabled) and
-the kernel configured with BLK_INLINE_ENCRYPTION=y and MMC_CRYPTO=y, the 
-system resets during the boot process without any output, and then 
-enters a continuous reset loop. No eMMC module is inserted.
+commit ade4ddc5677ead91385e8c8c1fa964aba07e1a23
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-Observations:
-I have confirmed that the ICE probe completes successfully:
-  qcom-ice 7c8000.crypto: Found QC Inline Crypto Engine (ICE) v3.2.0
-  qcom-ice 7c8000.crypto: QC Hardware Key Manager (HWKM) version v1
-  qcom-ice 7c8000.crypto: A supported HWKM is not present. Supporting raw keys only.
+arm64: dts: qcom: shikra-cqs-evk: Enable sound card support
 
-Subsequently, the system resets when the deferred probe process resumes
-(occurring before the sdhci_msm entry for 7c4000.mmc appears).
-This was verified via UART with the keep_bootcon parameter enabled.
+This commit enables audio support on the shikra-cqs-evk board, including
+the sound card, PM4125 headset codec, WSA8855 speaker amplifier, LPASS
+macros, SoundWire buses, and related pinctrl states.
 
-Environment:
-The kernel 7.4-rc6 with https://lore.kernel.org/all/20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com/
-patch series; boot firmware is the Radxa WP version
-(BOOT.MXF.1.0.1-00549-KODIAKWP-1).
+> diff --git a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts b/arch/arm64/boo=
+t/dts/qcom/shikra-cqs-evk.dts
+> index 2ded25c4304e6..1eb722264152a 100644
+> --- a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
+> +++ b/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
+> @@ -23,6 +23,125 @@ aliases {
+>  	chosen {
+>  		stdout-path =3D "serial0:115200n8";
+>  	};
+> +
+> +	sound {
+> +		compatible =3D "qcom,shikra-cqs-sndcard";
+> +		model =3D "shikra-cqs-evk";
+> +
+> +		pinctrl-0 =3D <&i2s2_default>, <&dmic_eldo_en_default>;
+> +		pinctrl-names =3D "default";
+> +
+> +		audio-routing =3D "IN1_HPHL", "HPHL_OUT",
 
-Workaround:
-In LibreELEC, the issue was avoided by disabling sdhc_ice in the Q6A
-device tree (with MMC_CRYPTO also set to off).
+[ ... ]
 
-The problem was investigated with the help of Claude (AI).
+> +				"VA DMIC0", "vdd-micb",
+> +				"VA DMIC1", "vdd-micb",
+> +				"VA DMIC2", "vdd-micb",
+> +				"VA DMIC3", "vdd-micb";
+
+[Severity: Low]
+Should the DMIC eLDO be modeled as a regulator-fixed node supplying
+vdd-micb-supply on vamacro instead of forcing gpio71 high through
+dmic_eldo_en_default?
+
+lpass-va-macro registers a vdd-micb DAPM regulator supply widget, so
+snd_soc_dapm_new_control_unlocked() looks up vdd-micb-supply on vamacro.
+Because vamacro omits vdd-micb-supply, probe logs a dummy regulator
+fallback warning while the external DMIC LDO stays permanently powered
+on instead of being managed by DAPM on demand.
+
+[ ... ]
+
+> +		wcd-capture-dai-link {
+> +			link-name =3D "Headphones capture";
+> +
+> +			codec {
+> +				sound-dai =3D <&pmic4125_codec 1>,
+> +					<&swr1 0>,
+> +					<&vamacro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_1>;
+> +			};
+> +
+> +			platform {
+> +				sound-dai =3D <&q6apm>;
+> +			};
+> +		};
+> +
+> +		va-dmic-dai-link {
+> +			link-name =3D "VA DMIC Capture";
+> +
+> +			codec {
+> +				sound-dai =3D <&vamacro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_0>;
+> +			};
+
+[Severity: Medium]
+Should wcd-capture-dai-link bind to <&vamacro 1> (VA_MACRO_AIF2_CAP)
+instead of sharing <&vamacro 0> with va-dmic-dai-link?
+
+With both links bound to <&vamacro 0>, DMIC and headset AMIC decimators
+share VA_AIF1_CAP Mixer and va->active_ch_mask[0], leaving VA_AIF2_CAP
+Mixer unconnected.  When both decimators are routed, activating one
+capture link powers up the other mic path, and stopping one of two
+concurrent capture streams skips va_macro_digital_mute() in
+soc_pcm_hw_clean() because stream_active is still 2.
+
+[ ... ]
+
+> +		wsa-playback-dai-link {
+> +			link-name =3D "WSA Playback";
+> +
+> +			codec {
+> +				sound-dai =3D <&wsa8855>;
+> +				dai-tdm-slot-num =3D <2>;
+> +				dai-tdm-slot-width =3D <32>;
+> +				dai-tdm-slot-rx-mask =3D <1 1>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai =3D <&q6apmbedai AIF_TDM_RX_2>;
+> +				dai-tdm-slot-num =3D <2>;
+> +				dai-tdm-slot-width =3D <32>;
+> +				dai-tdm-slot-rx-mask =3D <1 1>;
+> +			};
+
+[Severity: Medium]
+Should the cpu subnode use dai-tdm-slot-tx-mask instead of
+dai-tdm-slot-rx-mask for AIF_TDM_RX_2?
+
+AIF_TDM_RX_2 is 183 (odd), so both q6tdm_set_tdm_slot() and
+sc8280xp_be_hw_params_fixup() select tx_mask via (dai->id & 0x1).
+Leaving tx_mask at 0 skips DT channel-count fixup and programs
+cfg->slot_mask as 0, so audioreach_audio_if_set_media_format() ignores
+the DT slot mask and falls back to the topology module->slot_mask (or
+sends 0 if topology has no fallback).
+
+[ ... ]
+
+> @@ -33,6 +152,16 @@ &pm4125_ss_in {
+>  	remote-endpoint =3D <&usb_qmpphy_out>;
+>  };
+> =20
+> +&q6apmbedai {
+> +	#address-cells =3D <1>;
+> +	#size-cells =3D <0>;
+> +	dai@183 {
+> +		reg =3D <AIF_TDM_RX_2>;
+> +		clocks =3D <&q6prmcc LPASS_CLK_ID_QAIF_IF2_IBIT LPASS_CLK_ATTRIBUTE_CO=
+UPLE_NO>;
+> +		clock-names =3D "bclk";
+> +	};
+> +};
+
+[Severity: Low]
+Should this node be named dai@b7 rather than dai@183?
+
+AIF_TDM_RX_2 is decimal 183 (0xb7), and devicetree unit addresses are
+hexadecimal, so dai@183 triggers a dtc W=3D1 unit_address_vs_reg warning.
+
+[ ... ]
+
+> @@ -109,3 +250,86 @@ &usb_2_hsphy {
+> =20
+>  	status =3D "okay";
+>  };
+
+[ ... ]
+
+> +&swr0 {
+> +	status =3D "okay";
+> +
+> +	pm4125_rx: codec@0,4 {
+> +		compatible =3D "sdw20217010c00";
+> +		reg =3D <0 4>;
+> +		qcom,rx-port-mapping =3D <1 2 3 4 5 >;
+> +	};
+> +};
+
+[Severity: Medium]
+Should qcom,rx-port-mapping be <1 3> instead of <1 2 3 4 5 >?
+
+PM4125 RX has only two SoundWire ports (PM4125_HPH_PORT and
+PM4125_COMP_PORT), and pm4125_probe() reads only the first two entries.
+Passing 2 as the second entry maps PM4125_COMP_PORT to swr0 master port
+2 (which shikra.dtsi configures for CLSH) instead of master port 3
+(configured for COMP), breaking SoundWire transport when the headphone
+compander is enabled.
+
+[ ... ]
+
+> +&tlmm {
+
+[ ... ]
+
+> +	wsa8855_spkr_sd_n: wsa8855-spkr-sd-n-active-state {
+> +		pins =3D "gpio2";
+> +		function =3D "gpio";
+> +		drive-strength =3D <8>;
+> +		input-disable;
+> +		output-enable;
+> +	};
+> +};
+
+[Severity: Low]
+Can input-disable be dropped from this TLMM state?
+
+In pinctrl-msm.c, msm_config_reg() maps both PIN_CONFIG_INPUT_ENABLE and
+PIN_CONFIG_OUTPUT_ENABLE to g->oe_bit, and msm_config_group_set()
+unconditionally clears g->oe_bit for PIN_CONFIG_INPUT_ENABLE.  Combining
+input-disable and output-enable momentarily clears g->oe_bit before
+re-enabling it, relying only on dt_params[] array order in
+pinconf-generic.c to leave output enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-shikra_aud=
+io_dts-v5-0-169069ec1cd7@oss.qualcomm.com?part=3D3
