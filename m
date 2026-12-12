@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797043718;
-	b=tuQj0gfLMnsgf1s9J+18C0ye7XcJzhuf8E6gLP4cXYUnRC97Nn6kl7obkZhH9ZYt4Gkz
-	 ARQy+TP6Uz4eS45XiT5RpDy3YnRAsM5WfC16B+RAu6IEgJ7I2rGBS4b6fvjIrc+EH5Cir
-	 1a58ep945qnXTYJhDuoZJFvGzxLlqzgpFFUgsZMp1exAOTfgvjKrehAJqvhwkPWZonHy+
-	 s7eEl+5QU6OPEfeOmspjr+u0UKeqb8hiCSuPDfAGSOoXvCrmk3zjdffF0Tyy/jDOWDI2Y
-	 ++0CMCBCuJvgGQM4sBO+Li9mXGuF+12/eBvqBebFyHeoOJmyl6OejXhlZJghIakTz+A==
+	t=1797044428;
+	b=0jTQ4NLVhZBV4r3CGES6pYLs0LLhQHNkvOjdbHRvOERGS/IXxR/wW52qCEF6okkVtrYw
+	 NIKHlJjjX8gs0hN4rLVM+4m/6Ibd7lnXkow1M91Rw9jIyOCYSKE8/GCZtrSgRwmz90oZh
+	 8BveAwZ4G94SHzTOMvi9tcdiM9WkIUiTSzsXo5tc0wwHfagEM6NHrxMpGsVh8T6EMsh6s
+	 6xJ4DL52EkNGY95gZytLSFyhv8XSkmAK/RmA+koXeKZcc/MFpSxGr00khnepRhWndEzB6
+	 rcKMFpeI1K7N5Uf43ZrNzShEMyGwwNcyU41dp/K5/xu1JxyD94tccO1cThQU7RbAfOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043718;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mzxxvY8/z91GyThpEI1P9R79m2686LMW+UlwKYl+n6E=;
-	b=OuipSbj7/yCKGtJvrQti+YGYUTjMBveUCK/3JW8Gl3GNSMT66gaclcUT5tVhhValU23E
-	 Q0671AWvrNwEmHKFyX1cribI/Gi/dlXFrWmqzskgoJ1HaRjSMXVzYp21qLGt9Qi4lRDHZ
-	 mq/rAeTfexNXAPhja5os0oBES2KOSUqiE7Rk/4VsD4/jfJwfF6DG3er1nGhLd+44z6vx7
-	 YFaOA66Y/tlfFtlZDYa1nNqoUHIcZuTPsskWBVbfxHWXswP03iwLgXfZNLi1EBnst6LWt
-	 CZoqUgJlNE9VGHrRlsgIq/VEMA5wC04EPrBOiyMyP1OYMKtR7Biu7D7UAk4ydVRW9KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044428;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
+	b=xB1wGQhBxgQ9SGNBFDmQ2zx16ecYSnK0HvG+JX7miyr8dkkiEfYdhUzsYRgC3XfxQaBE
+	 DZIObmS7ULb7BQmXKPKZpYbKHOQj2ec+wDPZwhE5XSCtsuMF+p66dup8YDHqqSHyUxlvb
+	 0JPZmdTMkgXMcOqSSQDxkedifdErBV5giMeX0CsXZGfkIB1/cs/JkKgKv0FwKUktbLawr
+	 nlxWQVCT7K1QWle6x1ZmBea3iMEuHDRl3HOikl8srB6T+zeEyxbKUsr/HaK6wgLWIF95r
+	 rEdAmTuh+9I2hbKags5er5uRZNYXNWq2n/1lJPTmJDIOKCLAS1ppMbyML0Ip26PM1EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VD+AGnH/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFA3606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A13606A31A;
+	Sat, 12 Dec 2026 03:00:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VD+AGnH/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B9911F01572;
-	Sat, 12 Dec 2026 02:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043718;
-	bh=mzxxvY8/z91GyThpEI1P9R79m2686LMW+UlwKYl+n6E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VD+AGnH/PI2POKNtblpaNfNObG6JUKEQjzx5JeP4baukxrKaKyOYhAgPRa3xbc+GE
-	 fdAmmVdgLyHhNCc/8fMiICLnAzep8TmH1xtHaH/2LKGSbyGLSkA+LctNaxgkQEamW/
-	 H7eLb0BY5cNb6fVsfXzUI7rpin7K91rjmHSlhyoAj/jC+luddgUgc4BKKmvo3ophLX
-	 bQpnEYGjQd8myPVn1n+PzGAPhg0OJMmI++oht5h/vUFoYW2Rs/alZHV54NoGRgJPuD
-	 exuKpbSxAUm834tm+N8lpvm1Mdhn46zpr4nmzW6W5ugVv+oIxsOXZrz2d5vp+qu/0x
-	 1lzq69Rq6NHoQ==
-Message-ID: <sashiko-outbox-264911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 11/11] net: dsa: microchip: add KUnit tests for
- KSZ IBA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Tristram.Ha@microchip.com
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211024928.12686-12-Tristram.Ha@microchip.com>
-References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-12-Tristram.Ha@microchip.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hfi3J3dw
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 2FB545340648;
+	Sat, 12 Dec 2026 04:00:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797044425;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=ATjeD7LrPmR0JlxYHySIg2SieD4XvNMbywX9e0O5FU8=;
+	b=hfi3J3dwRd9VNf7r6QIuQrCwL00rj+RU7eKHp5zz6cuF112zI3ILMnWVxGGlAlZrsdONNt
+	EdEViM2KOYnrIyDO9fmNWF1skca9bdYYJEzTpH8LktnNuLfS7zod017jctPnLPhBg4xr0x
+	sRasYL9vabUAyFU2X/APBYf6EykaOYc=
+Message-ID: <8333c3fb-9586-415a-a3c4-f1a5f091dc50@ixit.cz>
+Date: Sat, 12 Dec 2026 04:00:24 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,330 +60,119 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 02:48:37 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] media: dt-bindings: mipi-ccs: Support IMX371 and
+ IMX376K
+To: Rob Herring <robh@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+References: <20261123-op6-upstream-cameras-v1-0-234fb3b7bb18@ixit.cz>
+ <20261123-op6-upstream-cameras-v1-2-234fb3b7bb18@ixit.cz>
+ <20261207144249.GA4024754-robh@kernel.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261207144249.GA4024754-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] net: dsa: microchip: race and state corruption in
-  ksz_iba_receive()
-- [High] net: dsa: microchip: tailroom overflow and OOB write in
-  ksz_iba_request()
-- [High] net: dsa: microchip: UAF from uncanceled check_queue work in
-  ksz_iba_remove()
-- [High] net: dsa: microchip: odd-aligned expected_destination in struct
-  ksz_iba
-- [Medium] net: dsa: microchip: odd offset for expected_destination in
-  struct ksz_iba
-- [Medium] net: dsa: microchip: ksz_iba.h breaks CONFIG_KUNIT=3Dm builds
-- [Low] net: dsa: microchip: non-contiguous SW_IBA_PORT_M mask 0x2F
-- [Low] net: dsa: microchip: unaligned test arrays violate
-  ether_addr_copy()/equal()
---
+On 07/12/2026 15:42, Rob Herring wrote:
+> On Mon, Nov 23, 2026 at 02:21:47AM +0100, David Heidelberg wrote:
+>> Extend compatible list with these now supported sensors.
+>>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml | 6 ++++++
+>>   1 file changed, 6 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> index 44faa2f613f37..049eaee31175a 100644
+>> --- a/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> +++ b/Documentation/devicetree/bindings/media/i2c/mipi-ccs.yaml
+>> @@ -31,16 +31,22 @@ properties:
+>>       oneOf:
+>>         - items:
+>>             - const: mipi-ccs-1.1
+>>             - const: mipi-ccs
+>>         - items:
+>>             - const: mipi-ccs-1.0
+>>             - const: mipi-ccs
+>>         - const: nokia,smia
+>> +      - items:
+>> +          - const: sony,imx371
+>> +          - const: mipi-ccs
+>> +      - items:
+>> +          - const: sony,imx376k
+>> +          - const: mipi-ccs
+> 
+> These 2 can be 1 'items' list. Though ccs-1.x strings could be too.
 
-commit b4d111006a0a7bc20ce05bd983c0a1f3c78832d8
-Author: Tristram Ha <tristram.ha@microchip.com>
+Sure, I'll update patch for next revision.
 
-net: dsa: microchip: add KUnit tests for KSZ IBA
+> 
+> However, are these devices not 1.0 or 1.1 compliant? As these are the
 
-This commit adds KUnit tests for the KSZ in-band management (IBA)
-transport, covering response validation, register encoding and decoding,
-retry policy, control register validation, tail-tag transitions, instance
-isolation, and supplier unbinding.
+Well, I don't know. Sony is very open-source-focused, though I don't have any 
+datasheets, and the only person I've been able to ask for advice was, "Use the 
+exact same hardcoded sequence the Android driver uses," which, of course, isn't 
+good advice.
 
-> diff --git a/drivers/net/dsa/microchip/ksz_iba_test.c b/drivers/net/dsa/m=
-icrochip/ksz_iba_test.c
-> new file mode 100644
-> index 0000000000000..e53b00d5f0c8d
-> --- /dev/null
-> +++ b/drivers/net/dsa/microchip/ksz_iba_test.c
-> @@ -0,0 +1,265 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <kunit/test.h>
-> +#include <linux/etherdevice.h>
-> +#include <linux/unaligned.h>
-> +
-> +#include "ksz_iba.h"
+Even with a datasheet, I assume Sony doesn't claim MIPI support officially, but 
+I would be happy if someone chimed in and convince me otherwise.
 
-[Severity: Medium]
-Does ksz_iba.h break builds when CONFIG_KUNIT=3Dm?
+David
 
-drivers/net/dsa/microchip/ksz_iba.h guards the nine KUnit-visible
-prototypes with #ifdef CONFIG_KUNIT, which is false when CONFIG_KUNIT=3Dm,
-whereas include/kunit/visibility.h checks #if IS_ENABLED(CONFIG_KUNIT)
-and gives those definitions external linkage in ksz_iba.c.  Compiling
-ksz_iba.c with CONFIG_KUNIT=3Dm (such as allmodconfig) emits nine
--Wmissing-declarations and -Wmissing-prototypes warnings and fails under
-CONFIG_WERROR=3Dy.  Using #if IS_ENABLED(CONFIG_KUNIT) in ksz_iba.h fixes
-the mismatch.
+> 1st device specific compatibles you should say why. TBC, I'm not sure
+> why we even originally accepted the existing strings as device specific
+> ones are generally strongly preferred.
+> 
+> Rob
 
-[ ... ]
-
-> +static const u8 ksz_iba_test_host[ETH_ALEN] =3D {
-> +	0x02, 0x00, 0x00, 0x00, 0x00, 0x01
-> +};
-> +
-> +static const u8 ksz_iba_test_switch[ETH_ALEN] =3D {
-> +	0x00, 0x10, 0xa1, 0xff, 0xff, 0xff
-> +};
-> +
-> +static void ksz_iba_test_response(u8 *frame, u8 sequence, u32 command)
-> +{
-> +	memset(frame, 0, KSZ_IBA_TEST_TAGGED_FRAME_LEN);
-> +	ether_addr_copy(frame, ksz_iba_test_host);
-> +	ether_addr_copy(frame + ETH_ALEN, ksz_iba_test_switch);
-
-[Severity: Low]
-Are these MAC arrays and the stack frame buffers guaranteed to be u16
-aligned for ether_addr_copy() and ether_addr_equal()?
-
-ksz_iba_test_host, ksz_iba_test_switch, other_host, and the stack frame
-arrays in ksz_iba_response_validation_test() and
-ksz_iba_instance_isolation_test() are plain u8 arrays without
-__aligned(2).  On strict-alignment architectures without
-CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS (or under CONFIG_UBSAN_ALIGNMENT),
-passing them to ether_addr_copy() and ksz_iba_response_matches() ->
-ether_addr_equal() can cause unaligned memory accesses or faults.  Adding
-__aligned(2) to these arrays avoids the violation.
-
-[ ... ]
-
-> +	u8 frame[KSZ_IBA_TEST_TAGGED_FRAME_LEN + 1];
-> +	bool init_req =3D false;
-> +
-> +	ksz_iba_test_response(frame, match.sequence, command);
-> +	frame[KSZ_IBA_TEST_TAGGED_FRAME_LEN] =3D 0;
-> +	KUNIT_EXPECT_TRUE(test, ksz_iba_response_matches(frame,
-> +							 KSZ_IBA_TEST_TAGGED_FRAME_LEN,
-> +							 &init_req, &match));
-
-[Severity: High]
-Can ksz_iba_receive() and ksz_iba_response_matches() corrupt iba->first
-and iba->tail_tagging, and does the test suite miss the *init =3D true path?
-
-In drivers/net/dsa/microchip/ksz_iba.c:ksz_iba_receive():
-
-	if (complete_response)
-		complete(&iba->response_done);
-
-	/* When this variable is not cleared tail tagging is on. */
-	if (iba->first) {
-		iba->tail_tagging =3D true;
-		iba->first =3D false;
-	}
-
-Updating iba->tail_tagging and iba->first after releasing response_lock
-and waking ksz_iba_transfer() creates a data race on the first tail-tagged
-transfer:
-
-CPU0 (ksz_iba_transfer)           CPU1 (<softirq> ksz_iba_receive)
-                                  spin_lock_irqsave(&iba->response_lock)
-                                  iba->waiting =3D false
-                                  spin_unlock_irqrestore(...)
-                                  complete(&iba->response_done)
-wait_for_completion_timeout()
-  returns success
-next ksz_iba_transfer() starts
-  sees iba->tail_tagging =3D=3D false
-  sees iba->first =3D=3D true         <-- stale state
-                                  if (iba->first) {
-                                    iba->tail_tagging =3D true;
-                                    iba->first =3D false;
-                                  }
-
-Because the check does not test complete_response or iba->waiting, any
-stray 0x40fe frame arriving while !iba->waiting (or a non-matching
-61-byte 0x40fe frame while waiting) also forces iba->tail_tagging =3D true
-and clears iba->first.
-
-In ksz_iba_response_matches(), *init is cleared to false for any frame
-with frame_len !=3D 61 before validating MAC addresses, EtherType, sequence,
-or command, so an unrelated 0x40fe frame clears iba->first even when the
-function returns false.
-
-On an odd retry attempt while iba->first is true, ksz_iba_transfer()
-toggles iba->tail_tagging to true (expected_len =3D 61), but
-ksz_iba_response_matches() reduces both 64-byte and 61-byte frames to 60
-bytes, so frame_len !=3D expected_len rejects every valid response.
-
-Both ksz_iba_response_validation_test() and
-ksz_iba_instance_isolation_test() hardcode init_req =3D false and never
-exercise the *init =3D true transition.
-
-[ ... ]
-
-> +	frame[5] ^=3D 1;
-> +	KUNIT_EXPECT_FALSE(test, ksz_iba_response_matches(frame,
-> +							  KSZ_IBA_TEST_TAGGED_FRAME_LEN,
-> +							  &init_req, &match));
-
-[Severity: Medium]
-Is iba->expected_destination in struct ksz_iba placed at an odd offset?
-
-drivers/net/dsa/microchip/ksz_iba.c:struct ksz_iba {
-    ...
-	u32 response_value;
-	u8 destination[ETH_ALEN];
-	u8 sequence;
-	u8 expected_destination[ETH_ALEN];
-    ...
-}
-
-With u8 sequence between destination and expected_destination,
-iba->expected_destination always starts at an odd byte offset.  Both
-ksz_iba_transfer() (via ether_addr_copy()) and ksz_iba_receive() ->
-ksz_iba_response_matches() (via ether_addr_equal()) require u16-aligned
-pointers, causing unaligned 16-bit accesses or alignment faults on
-architectures without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS.
-
-[ ... ]
-
-> +static void ksz_iba_control_validation_test(struct kunit *test)
-> +{
-> +	const u32 port6_control =3D SW_IBA_ENABLE |
-> +				  (6 << SW_IBA_PORT_S) | KSZ_IBA_ETHERTYPE;
-> +
-> +	KUNIT_EXPECT_EQ(test, 0, ksz_iba_validate_control(port6_control, 6));
-
-[Severity: Low]
-Does SW_IBA_PORT_M drop bit 4 of the IBA port field in
-ksz_iba_validate_control()?
-
-drivers/net/dsa/microchip/ksz9477_reg.h defines SW_IBA_PORT_M as 0x2F
-(binary 101111) instead of 0x3F for the 6-bit field between SW_IBA_PORT_S
-(16) and SW_IBA_QID_S (22).  ksz_iba_validate_control() is the first user
-of SW_IBA_PORT_M, so a corrupted register value with bit 20 set (such as
-0x16 << SW_IBA_PORT_S) silently aliases to port 6 and passes validation;
-ksz_iba_control_validation_test() only tests port 6 and does not catch
-the missing bit.
-
-[ ... ]
-
-> +static void ksz_iba_tail_tag_transition_test(struct kunit *test)
-> +{
-> +	const unsigned int write =3D KSZ_IBA_CMD_WRITE;
-> +	const unsigned int read =3D KSZ_IBA_CMD_READ;
-> +	const u32 cpu_port_ctrl =3D 0x7000;
-> +	const u32 tail_enable =3D PORT_TAIL_TAG_ENABLE;
-> +	bool enabled =3D false;
-> +	bool transition;
-
-[Severity: High]
-Can ksz_iba_request() overflow skb tailroom, write out of bounds on
-KSZ9893 switches, and leak an uninitialized slab byte?
-
-drivers/net/dsa/microchip/ksz_iba.c:ksz_iba_request() {
-    ...
-	skb =3D alloc_skb(LL_RESERVED_SPACE(iba->conduit) +
-			KSZ_IBA_FRAME_LENGTH + KSZ_IBA_TAIL_TAG_LENGTH,
-			GFP_KERNEL);
-    ...
-		if (iba->first) {
-			if (tag_len =3D=3D 2)
-				tag_len =3D 3;
-		}
-		if (iba->ptp_running)
-			put_unaligned_be32(0, skb_put(skb, 4));
-		put_unaligned_be16(KSZ_IBA_TAIL_TAG_LOOKUP,
-				   skb_put(skb, tag_len));
-    ...
-}
-
-alloc_skb() reserves only KSZ_IBA_TAIL_TAG_LENGTH (2 bytes) beyond the
-60-byte base frame, but the first request puts 3 bytes and PTP requests
-put 5 to 7 bytes, which triggers skb_over_panic() when slab slack is
-insufficient.
-
-On KSZ9893-family switches, ksz_iba_register_switch() sets iba->tag_len =3D
-1, so put_unaligned_be16(..., skb_put(skb, 1)) writes 2 bytes into a
-1-byte slice (a 1-byte out-of-bounds write past skb->tail) and writes 0x04
-instead of KSZ9893_TAIL_TAG_LOOKUP (BIT(6), 0x40).
-
-When iba->first is true and tag_len =3D=3D 2, raising tag_len to 3 and
-calling put_unaligned_be16() leaves the third byte uninitialized, leaking
-1 kernel slab byte onto the Ethernet wire.
-
-[ ... ]
-
-> +static void ksz_iba_instance_isolation_test(struct kunit *test)
-> +{
-> +	static const u8 other_host[ETH_ALEN] =3D {
-> +		0x02, 0x00, 0x00, 0x00, 0x00, 0x02
-> +	};
-> +	const u32 command =3D ksz_iba_command(KSZ_IBA_CMD_READ, 32, 0x1000);
-> +	struct ksz_iba_response_match first =3D {
-> +		.destination =3D ksz_iba_test_host,
-> +		.source =3D ksz_iba_test_switch,
-> +		.sequence =3D 7,
-> +		.command =3D command,
-> +		.tail_tagging =3D true,
-> +	};
-> +	struct ksz_iba_response_match second =3D first;
-> +	u8 frame[KSZ_IBA_TEST_TAGGED_FRAME_LEN];
-> +	bool init_req =3D false;
-> +
-> +	second.destination =3D other_host;
-> +	ksz_iba_test_response(frame, first.sequence, command);
-> +	KUNIT_EXPECT_TRUE(test, ksz_iba_response_matches(frame, sizeof(frame),
-> +							 &init_req, &first));
-> +	KUNIT_EXPECT_FALSE(test, ksz_iba_response_matches(frame, sizeof(frame),
-> +							  &init_req, &second));
-> +}
-
-[Severity: High]
-Does the odd alignment of iba->expected_destination trigger deterministic
-unaligned accesses on every IBA transfer and response?
-
-In struct ksz_iba, placing u8 sequence before u8
-expected_destination[ETH_ALEN] guarantees that iba->expected_destination
-is at an odd address on every allocation.  Every IBA transfer passes it
-to ether_addr_copy() in ksz_iba_transfer() (along with the unaligned
-stack array u8 source[ETH_ALEN]), and every received response passes it
-to ether_addr_equal() in ksz_iba_response_matches(); default_destination
-in ksz_iba_probe() also lacks __aligned(2).  On strict-alignment
-architectures without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, this causes
-a deterministic kernel alignment fault during probe and register I/O.
-Moving expected_destination to an even offset and marking the MAC arrays
-__aligned(2) (or using memcpy() and ether_addr_equal_unaligned()) avoids
-the fault.
-
-[ ... ]
-
-> +static void ksz_iba_supplier_unbinding_test(struct kunit *test)
-> +{
-> +	KUNIT_EXPECT_FALSE(test,
-> +			   ksz_iba_supplier_unbinding(DL_DEV_NO_DRIVER));
-> +	KUNIT_EXPECT_FALSE(test,
-> +			   ksz_iba_supplier_unbinding(DL_DEV_PROBING));
-> +	KUNIT_EXPECT_FALSE(test,
-> +			   ksz_iba_supplier_unbinding(DL_DEV_DRIVER_BOUND));
-> +	KUNIT_EXPECT_TRUE(test,
-> +			  ksz_iba_supplier_unbinding(DL_DEV_UNBINDING));
-> +}
-
-[Severity: High]
-Can leaving iba->check_queue uncanceled in ksz_iba_remove() cause a
-use-after-free?
-
-ksz_iba_start_transfers() schedules iba->check_queue, whose work function
-check_queue_work() sleeps up to 400 ms in poll_timeout_us() polling
-iba->conduit before clearing dev->iba_off and calling
-ds->ops->resume(ds).  Neither ksz_iba_stop_transfers() nor
-ksz_iba_remove() cancels iba->check_queue:
-
-CPU0 (ksz_iba_remove)             kworker (check_queue_work)
-                                  poll_timeout_us(..., 400000, ...)
-ksz_switch_remove(iba->swdev)
-put_device(&iba->conduit->dev)
-devres frees iba and swdev
-                                  dev->iba_off =3D false  <-- use-after-free
-                                  ds->ops->resume(ds)
-
-On NETDEV_GOING_DOWN, ksz_iba_stop_transfers() also returns without
-canceling check_queue, allowing check_queue_work() to clear dev->iba_off
-and call ds->ops->resume(ds) while the conduit is down.  Canceling
-iba->check_queue with cancel_work_sync() in ksz_iba_stop_transfers() and
-ksz_iba_remove() prevents the use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024928.1268=
-6-1-Tristram.Ha@microchip.com?part=3D11
