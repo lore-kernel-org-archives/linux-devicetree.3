@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797059162;
-	b=qk2kvlfyEy+oaPSzj/PBInMCn2so1PkuEXDznNgCq5e+owuIBAhhdTL7q5J8ry/oLkzV
-	 /XKqogYqM/G5oT0L5kMB3P3TpiB92h1m93QBIoaRf+cu7oHv/R8FwWUexBQk+zSOHAw8V
-	 JLHwe1X4E0NTVxcZy7PsxJS7+N5+9ZJ8Mol3AwYEkJGWjNPUpfsRd+JKURJR2JLjkUWxB
-	 sj7Hm5TFnSSoqhkjxSiNMDr/byR2Hbbx7xQUkguFlT+LYJN75jGDXcW8F9oobTmviiOoU
-	 GnJUFAb4EKx43pnsT+tSKg4Tzp1wfp1eUYpFtYEkDtjjm+zDPCcIEHeV8DsfXi9cIhg==
+	t=1797059161;
+	b=aZu3JRWQixBoQKb37pyyvQODE148W0B8yyDpqXWywb+CSnuE+7M3DRjJUOCrYpZcO7r6
+	 ofBucaZyNL/tXwrJFCK28CKx0YN5x7fLPCRQPSelbDKoQCp0Gmr645JG1eJGor+d3lGlq
+	 QHZ1VT0bWAvVCUTZn7PsKIzNfdlP5JUWhnj1tsdK4VWBNIf4NB4q0/jUrAhm28RNuv+TY
+	 UQ27cJ6OopAmy2p23XcaLBdIDvlBsgsC7CVgm+6/8Ap08B8GteHUJiLulEnt3z9P+mH5M
+	 Tp/XhO+W334dr0DJABKvL4T18Nskt4mocotXW7G2LtISoaZ35ieueubn5jaGflWSw+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059161;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f23lyMcwMdjfwSLK4hxDJ2AmsrEhZmeF5SUWD9JG0L8=;
-	b=m6uy79tnchVmiGPWPqhG7Ob0pjoUVAtNe2MI6fTfQdQuiy7h2wEnk59cWfjhEkUYbWAm
-	 xnoK7l5pppOF5lCP/vEyzdCSyswAZt0KuWWWM3HLGADxnuP+1PbAhJ8Y1qqrq3+D0m0JE
-	 xtpcEwb7gegSaUeaxctkzNE+O3sd7YcuCUpJ130arhAXv5lTMwmOh0cvcN18vmkqOny/K
-	 5pWoseF8yeKyW9JZie8wYTr5bxJd0LaWZbmlfIPrPomEdNoacKY8HMeaIJks05Ugb86Gk
-	 sPMum1YjsdSBjzNHhbzrDPI1PM4d89NttdwjCrnFP9b0H3HgQ6k8sDfcqP73ErHx8XQ==
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
+	b=5bxBlk3qDFRjuFiixi4b8MH5G9kyjS/ioJl6UsuS3b1KnBklZqP7kQkIBnWgt80AodNy
+	 TK7zs8FBJibrW0fmdY5x8FueEmohuygUbiOZ9gT8yl3SBqPfHeVhDYB6Hnzi3ei3GjVml
+	 NJD/wrNBzhjwGBRFnMEQ3ycLlz1scxHciFVcs9ypDMWkXRXU/1kxTBLMqMUOvkjZY+1av
+	 4APcWD/4ub6fsVAKhhpgaZMZEuejuW36pIqkhMv4mMrlOxnad5DdaxQ0STv/maAjNYBDt
+	 6mC+j0N7qhdb/429JDurIgsPbmvDG79aioh9AV9HP4mwg5PiX4c67zf+b6SdtNZ7yWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8OBtiUL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc2Cwr0i;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7DB606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DADF606A329;
 	Sat, 12 Dec 2026 07:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8OBtiUL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc2Cwr0i
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797059161;
-	b=xXNu9kb7CHZQzYZQUQbXNAeySZqFadl/bSEaRPup+gOjTpgbOUkSwNU4FlGpTcSNzXNp
-	 CgSXu9MsOE8c7TELKEEaxgZoSPqyuBXkqma2hfUQtm3qeQeVVIuyr6brqx3sMuL2gZX/i
-	 vMnOVepYIi2d9+UbiUglfpLgT9breiCzCW13CvHDeWeE5qfRYA9IcGE20pU0P9lZvC4+o
-	 /H+9uxQ1mdCnufUOAEF8jUos9Hf8JlnxTr1ginLlU3/wHrtSJsebNDO4ubOIBuALS+gyM
-	 WrY/nrYlPOOzoYZ4hDIDbGSd/X2p4ABvhrQnGtJJfYMzicOf0zfHcEEbxF935okslOg==
+	b=xXDF4xsBfuc3nNlUWMhNcZJQyULEaogzs7W8qS5myg40OoEfVaNG+9qSzUxiV/LlNeH5
+	 UeYRyy3UpsKSg/THMZbvvR4Mes8nYy+HqQf5U0vgMvUfqCvML7SHDEi6lC200AvWRKMC8
+	 F2nGxmv9H/DLqGAz+ERBbUWPvHyXfI/wa8OCGRlQcmbpkNX70K6evf3tiEyxBJrvuuRLL
+	 9UqkLhDpG+4BCANB/eHs1ITvpfvQn7OWnYJcIZpeeRj+7C36N1M2ViHvj1188TsjqHSda
+	 rQRV/tR9e7fpt3VN3p2MO62YvmBWO89VJO6U2XCv40peuC79lmGRCuEtqLEHx1Gf+sw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797059161;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f23lyMcwMdjfwSLK4hxDJ2AmsrEhZmeF5SUWD9JG0L8=;
-	b=NwWueWzzT5VvE835zSb1zU5YDwGAFfb7cgpppDw79HmUBbquKd72pFgtiYbvJ6hFGCuw
-	 dT2bp3x0ABRs7GqjVkGlX07twZOeRfjUmBTgUWNfIn3Yx329JZ165KX0O/8Sco6RwFBUS
-	 Ts389ciuLgSmGuPKvV6Ie/9wk9x/RYGptlstEn8SIPIWm1PFfb1gnYfeAQdMIwZIYsYXE
-	 rbdxOOoolxcGOj2HX/5TeD3gnbUMcQIDanZvZTfMJRqPFyCCIsGACAqyeaeq9wXaT0UNs
-	 qdieXDvjFx4R1U6xag1+UaWNSaNJht8XshQJ9kMNvd8MrV8bQ3O3Z9qERXnMA4Mlztg==
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
+	b=0cMaGr3O79Jn40gUF4HFaxlVmgms7x3og091Y4uazgiAdC/Bcl1LJU/EFZQI+VqZOEk2
+	 jTIbXopMAZFXjYsgfok05n7BpD3bn5nMLkzGpQ/wD6W80xcK2MsXoc6652u5gVO5BTYLR
+	 vpOmiDgAUiYzxQvyYF3V5/yPVLaprliCV6zfbISiiP6MNlvvxMqWlNPO+pe4lQRSi2RfO
+	 X1YhLFwm84gZUXC4JYOqqFe9saaGwx1ekjz1O/MyRhkjY6qAMbeJHlfkTa4LMJc5zgnwi
+	 REKTqR0ZAmqZKzvVS41z4jdFdOvEgql8SAncXz5/kdZXsU8ZcVXeK94kw5JgLgZISQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A5891F01565;
-	Sat, 12 Dec 2026 07:06:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC2281F01562;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797059161;
-	bh=f23lyMcwMdjfwSLK4hxDJ2AmsrEhZmeF5SUWD9JG0L8=;
+	bh=a4V/9Jzos8hYVQSovVsekYAEk78/hbgZNEFb9W4agr8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=V8OBtiULv5afkc1UeVvi0TLvqEoBV5x/YRXj2HwWtk6hxf17RUkHn2qLsrwPZ+232
-	 DwoGpIBy+Ppb642ps9z0MM5WjYTVxmSTEUnL7AbybgHcpHrGszE4mhbCq4PBRCds+Y
-	 U10J4gSViy7xW/M8JXrhnTxHPpEDXBHRokCdGd5ypVLzhPef9x6ZyYB/k6/N9gZDeK
-	 KCGnZHdyWPZiBfNLTrylbdQ1MyCVfgGe7cEXPBm2MG4kM1G9laHBec1fhOOvU+6tp0
-	 BevZPtxeajbd0s66MuHsgtlLJYBhIm5m7r+RGBELG4o6jZjt1NUWLGwHpN7jT9uKH0
-	 8BVSfFaPa3t6A==
+	b=Dc2Cwr0iAM/zWQHQwoCCXiCVDm8NuTaU2Idc81FhM1C+n2K2JvqHsJIajhXvH1H+r
+	 pLu5kf66erHVRKE7866q2UaA+zYWYHzYoQ1g9MZsjZvpuhvFGI7FbTZ59OnpAzGV7/
+	 au7dK6wH/odsgR5jFwsg9MnkBeBofYZZBAlDnlM1MrvXIYGHl4I+ViEXUs8t2uDnMy
+	 Z5Pthwf0M2x8HK+63FoJg0M8TgvqjcZ5LMXw0B/9EP2F9FGX+wZojhz/mJONBPdzUW
+	 xC9eJRUXwdfwlLpCOO7YcQBQuYv5OTCRfBEuNVLUaLQx1RbItg0+pbdRCnM+Rf2A6H
+	 7spOCfayTlQcQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A797352D0E;
+	by lkml.kernel.org (Postfix) with ESMTP id 77DDB52D12;
 	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Sat, 12 Dec 2026 08:06:00 +0100
-Subject: [PATCH v2 2/3] remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP
- compatible
+Date: Sat, 12 Dec 2026 08:05:59 +0100
+Subject: [PATCH v2 1/3] dt-bindings: remoteproc: qcom,adsp: Add MSM8937
+ ADSP compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-msm8937-adsp-v2-2-ea68e838b441@proton.me>
+Message-Id: <20261212-msm8937-adsp-v2-1-ea68e838b441@proton.me>
 References: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
 In-Reply-To: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -95,11 +95,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059158; l=1038;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059158; l=1355;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=DOUSZ6s3R02WW553YAcOQRcqMLakydtWe2BFQWd1qX8=;
- b=8tNdswB61tKNfPownCtB5M/vWySCOlRC/uLBXYKIHGgBdWvSLqCiw9ZRNaxNb3WWmbTQIweWV
- dKc5mgcs+YFAvTtH6YpiMsv5d2fngOMKisXFzDmiPsVBdOLEIqsL2kL
+ bh=afaDekAZGWwi/pINHSAQjLdMmx4GbWJZzyS8BuI6G9w=;
+ b=YwyyLAdSRG0q5ozJjIR8ROGdSF4tBp9C4UbVTtE+2qELsYnJzhu3t/SZ2XVH2hoDY1CyJ/CV5
+ uyt7dRYDSvAC0Iu518Bvcekc2rSiREYyuU5TLvda6FvE+a91x9xqfKd
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -110,25 +110,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add qcom,msm8937-adsp-pil mapping to msm8996_adsp_resource.
+Add qcom,msm8937-adsp-pil to the compatible enum and to the CX
+power-domains and qcom,qmp: false conditionals.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index e7dfad27e..afd8126f8 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -2000,6 +2000,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
- 	{ .compatible = "qcom,milos-mpss-pas", .data = &sm8450_mpss_resource },
- 	{ .compatible = "qcom,milos-wpss-pas", .data = &sc7280_wpss_resource },
- 	{ .compatible = "qcom,msm8226-adsp-pil", .data = &msm8996_adsp_resource },
-+	{ .compatible = "qcom,msm8937-adsp-pil", .data = &msm8996_adsp_resource },
- 	{ .compatible = "qcom,msm8953-adsp-pil", .data = &msm8996_adsp_resource },
- 	{ .compatible = "qcom,msm8974-adsp-pil", .data = &msm8996_adsp_resource },
- 	{ .compatible = "qcom,msm8996-adsp-pil", .data = &msm8996_adsp_resource },
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+index 7e8ecae8e..813f926bc 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,adsp.yaml
+@@ -17,6 +17,7 @@ properties:
+   compatible:
+     enum:
+       - qcom,msm8226-adsp-pil
++      - qcom,msm8937-adsp-pil
+       - qcom,msm8953-adsp-pil
+       - qcom,msm8974-adsp-pil
+       - qcom,msm8996-adsp-pil
+@@ -95,6 +96,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,msm8226-adsp-pil
++              - qcom,msm8937-adsp-pil
+               - qcom,msm8953-adsp-pil
+               - qcom,msm8974-adsp-pil
+               - qcom,msm8996-adsp-pil
+@@ -153,6 +155,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,msm8226-adsp-pil
++              - qcom,msm8937-adsp-pil
+               - qcom,msm8953-adsp-pil
+               - qcom,msm8974-adsp-pil
+               - qcom,msm8996-adsp-pil
 
 -- 
 2.56.1
