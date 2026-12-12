@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050144;
-	b=xfCR4h7wjZaSUJUbhVrSyquwQhTbb7jsxF9w+NHJaq3QmOsm3MmbiRiUEmVXLxLBO9jb
-	 IeBmmLm4xTZQ+1owAl6TP3AcUojR88jMYlifLPVL3W47LUCzLWVdB1Ts94he4+hOd2/Qz
-	 2MScx2IhxwlsmkQnLtgSnyl9boYYQcATVEQJVgyhPj57/ncU9Y593peEsCsL021LBaNOM
-	 bn+rX7+xx05xtnhAiRcO5wwgfdSFZdhjhoPbnMKqqx/hN0MVNu+PehqK/IMeQmWGdT3ji
-	 ORFpdi94mSYORxE+gNIrqrCk2JTUC+YJTx6eXEF0UtUh+a1emMgWEbrG2iSCIRq1JDA==
+	t=1797051527;
+	b=NJknExyT5OCEIGhOPm413a6mCdfhMoz4N3kOBGCTlV83dM+bWhPhcg5tCYmXSOgy21NB
+	 05HCDKSXnCD5jxEdLRFgeiIVStHs9x9Gbar/dSHFgVT7ZgE9nUv+ei2GbVsWINYyjb1lh
+	 Tl5HfXUNGl5NHMHbybHupA8mUlME4As10WXv26ZrxygV3uOqnX6zjDDW96oT5SGpPt6uO
+	 Jk22lWKgvKoJI0VHrt9sRz9FehkSCPg0cnfduOAHMdoMKuCx4qawejPIO975CWSQ5e/xc
+	 skLvzdSyxNvgvAnC0Pl4XbXEJh7/8A/d/+VDKpuSe+kXGLD4DrgTrhbPm7/i+EZ50TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050144;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+sbqODTZbGj8alyBIU6Wzm86F6/y4qCiEGInjXLUBtk=;
-	b=LSzJPiuJst4PYsWUTgjgb3uPB2ezs57dCLZZLtbLG5GG36S5lGNUDR5iSSVa+WffkoMJ
-	 vzo/8bmClH3hFsT85kpdHptVzV5cGmFvHAgyWcwQ4phFrxWcgsR1BR1ovpiRw56mc3wJO
-	 JwJzxlGyf2pnjKRT5weOqy1ggFSDWTUGsUioclt8rWuBqiJfPiAXLt2N+QFYcoY4Gaidk
-	 oyvpnTjN4E3RtbOCToZxi+0lIh8hQAKD//B3bq6rDa53ca449WP3aXnYssux+V1Vl3l4F
-	 Q4SQtKreqCy+uUzDN1ubi+QmyYs+Xu4hvTRwB1nV1WEBV10VRk92jjSSRSgQSLfLwSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051527;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=t4lMqOSMOKE5P0QYGkTOEFvlcg6X4aSkrUd72/WPfv4=;
+	b=jzZsSR0YfIBEO89C1DzF9dIP8wvxXDR9+Bj+HeCTEshzD04xZ0AFRoT1vCWjS73To4Xr
+	 320KeVWfxSl3AKGRw8vLjFcI5q+77iESXl1C3BWRuYyhelsQN/zQkWJgco0ibnX8Hb+5D
+	 unpojH94IZ34xgfZ9RN6jHexr6w34Y+dOMGG1DT/mCn8FudYxHL0rh83Alj3flysYqFVe
+	 5OPGyaOAMFy688IJ3Jfc3mdKOS0+hw35+F2iXRtQywneZP7HAG0H7o6oAwQ2c6hhYW2hi
+	 Xz+chwVPzjf/rSSI6Xom2kbtTcaOUJ+ez8xsxqa+7/agXaQLVGd8g4JYz/loQrB8eVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOAWpNMe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E24D606A6B1;
-	Sat, 12 Dec 2026 04:35:43 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u+JcE7N5;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 972D0606A327;
+	Sat, 12 Dec 2026 04:58:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972D0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOAWpNMe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D321F00936;
-	Sat, 12 Dec 2026 04:35:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797050143;
-	bh=+sbqODTZbGj8alyBIU6Wzm86F6/y4qCiEGInjXLUBtk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JOAWpNMeY9vTGwWAYU6W4yINnFuc0nCdsSjFDg5QtwG92Wide8n+x6Hb29M281k9V
-	 rLym1reHJ6idF4MvFnNqS/QUAkWYC5EBjh2gzqIREd4HqGeIdSoozLJ4zkMFHUW98d
-	 9qYLiMtcUhkciBp6coy2PrdyfoTqHuLCv6cItakObaUW23N4dAu3rESrBQwMGToGcB
-	 JCoORekIQvYAs5N8gH7BEqr78LM+lIT4m4HnXeb6+sXiw6VCqxq5b9aLaSylIM3GZM
-	 /dyQW43S/sDFqWTIYur4wYUnK4rhWTC2e+2q7Y43g9PLR0bKF/OVg+QvHU5ZVU4uDW
-	 mlDa6cMgD0zVA==
-Subject: Re: [PATCH RESEND net-next v7 4/7] net: ftgmac100: Enable AST2700
- RMII support
-From: netdev-bot+sashiko@kernel.org
-To: jacky_chou@aspeedtech.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- ratbert@faraday-tech.com, edumazet@kernel.org, hkallweit1@gmail.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, conor.dooley@microchip.com
-Date: Sat, 12 Dec 2026 04:35:42 +0000
-Message-ID: <179705014233.3148.8597994851229648841@kernel.org>
-In-Reply-To: <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
-References: <20261208-support_ast2700-v7-4-02c08cf464e5@aspeedtech.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u+JcE7N5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=t4lMqOSMOKE5P0QYGkTOEFvlcg6X4aSkrU
+	d72/WPfv4=; b=u+JcE7N5/JvaA4FOH0MfrwlJpRDOKgep342ozf12GxawwaJBO0
+	SBgAtXEkuQiE/tVhO6b6gamGOhWJ8x6iLQNejMfbmz8erQ5/7eDLJxCMKDodITeb
+	sknN454nSjnZ9O5wrGS8QIs5kMkVf/oUvCSuLjtUtPXUM+zb09it7RUNk=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.176.8])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXkDR41BxrR45VAQ--.187S5;
+	Sat, 12 Dec 2026 12:58:36 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	konradybcio@kernel.org,
+	lumag@kernel.org,
+	abelvesa@kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v7 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block reset
+Date: Sat, 12 Dec 2026 12:58:32 +0800
+Message-ID: <20261212045832.2974122-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,162 +70,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXkDR41BxrR45VAQ--.187S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5Zw1DAw48XFyDZFW7CFg_yoW8uw1fpa
+	17Ca17Wr1v93WFgw17KrWjgw4rCwn5KryUGFZxK3yUCwsxtFn7XFn3KFnagFyUCFs5ua1r
+	WrWagr4IqF1kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
+	yTuYvjxU24rWUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARETB2sch6QIAAAesG
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+The SM8750 display clock controller provides two block resets for the
+MDSS core area: DISP_CC_MDSS_CORE_BCR and DISP_CC_MDSS_CORE_INT2_BCR,
+at 0x8000 and 0xa000.  The second one belongs to a domain that dispcc
+describes with its own GDSC (mdss_int2_gdsc) and its own clock family
+(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Bootloaders hand over with the display hardware still running, so the
+MDSS reset should return the whole group to a known state before any
+display hardware is programmed.  Describe both resets so that the
+array-API change in the previous patch asserts and releases the group
+together.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On this board, resetting only DISP_CC_MDSS_CORE_BCR leaves the display
+intermittently broken at cold boot (command DMA timeouts followed by a
+panel init failure, 5 of 9 cold PORs), while asserting the group gave
+15 clean boots out of 15.  That measurement used the three-reset shape
+that also included RSCC; it has not been repeated for this two-reset
+shape, and the second reset has not been isolated as a single variable.
+What is observable is that resetting the group correlates with a working
+display at cold boot.
 
-- [Medium] The commit message and the new comment in ftgmac100_start_hw()
-  both say that an opened AST2700 netdev always has a phy_device…
-- [Medium] On AST2700 RMII ports, the RMII interface-select bit
-  (FTGMAC100_MACCR_RMII_ENABLE, MACCR bit 20) is never set in the MACCR…
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ arch/arm64/boot/dts/qcom/sm8750.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---
-
-net: ftgmac100: Enable AST2700 RMII support
-
-This patch adds a quirks field to the ftgmac100 match data. A new
-FTGMAC100_QUIRK_RMII_ENABLE quirk is set for AST2700. When the attached
-PHY uses RMII, ftgmac100_start_hw() now sets the new MACCR RMII enable
-bit (bit 20).
-
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 67b1fa464a421..9b7becb017262 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-
-[ ... ]
-
-> @@ -355,6 +359,12 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
->  static void ftgmac100_start_hw(struct ftgmac100 *priv)
->  {
->  	u32 maccr = ioread32(priv->base + FTGMAC100_OFFSET_MACCR);
-> +	/*
-> +	 * Only reached once the device is open, so a phy_device is already
-> +	 * attached: a discrete PHY via "phy-handle", a "fixed-link" node, or
-> +	 * NC-SI's internal fixed 100M PHY.
-> +	 */
-> +	struct phy_device *phydev = priv->netdev->phydev;
-
-[Severity: Medium]
-Is the invariant in this comment and in the commit message accurate? The
-commit message says:
-
-  ftgmac100_probe_dt() always attaches a phy_device before
-  register_netdev() can succeed -- via a discrete PHY ("phy-handle"), a
-  "fixed-link" node, or NC-SI's internal fixed 100Mbit PHY
-
-ftgmac100_probe_dt() appears to return success without connecting any
-PHY in one case. That happens when the node has no "use-ncsi", no
-"fixed-link" and no "phy-handle", but does have an "mdio" child:
-
-ftgmac100_probe_dt() {
-    ...
-	if (!ftgmac100_has_child_node(np, "mdio")) {
-		...
-		err = ftgmac100_mii_probe(netdev);
-		...
-	}
-
-	return 0;
-}
-
-On AST2700, ftgmac100_setup_mdio() is not called either.
-
-The aspeed,ast2700-mac rule in faraday,ftgmac100.yaml only requires one
-of phy-mode or use-ncsi. phy-handle is optional, and an mdio child is
-allowed. So a node like this looks binding-valid:
-
-  compatible = "aspeed,ast2700-mac";
-  phy-mode = "rmii";
-  mdio { ethernet-phy@0 { ... }; };
-
-That node would register with netdev->phydev == NULL.
-
-Bringing such an interface up would oops in
-ftgmac100_open()->ftgmac100_reset_and_config_mac(), on the existing
-unguarded dereference:
-
-	if (priv->is_aspeed && priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
-
-That dereference predates this patch. However, the phydev->interface read
-added below in ftgmac100_start_hw() makes the same assumption a second
-time, and this comment documents it as an invariant.
-
-Other parts of the driver treat phydev as optional. ftgmac100_open()
-checks for it:
-
-	if (netdev->phydev) {
-		/* If we have a PHY, start polling */
-		phy_start(netdev->phydev);
-	}
-
-ftgmac100_phy_disconnect() also checks for !phydev.
-
-The later "net: ftgmac100: Require phy-mode for AST2700" patch in the
-series only adds a check inside ftgmac100_mii_probe(). That function is
-not reached when an "mdio" child exists.
-
-Should ftgmac100_probe_dt() reject an AST2700 node that gives no way to
-reach a PHY? Alternatively, the interface could be cached from
-of_get_phy_mode() at probe and used in both ftgmac100_start_hw() and
-ftgmac100_reset_and_config_mac().
-
->  
->  	/* Keep the original GMAC and FAST bits */
->  	maccr &= (FTGMAC100_MACCR_FAST_MODE | FTGMAC100_MACCR_GIGA_MODE);
-> @@ -383,6 +393,11 @@ static void ftgmac100_start_hw(struct ftgmac100 *priv)
->  	if (priv->netdev->features & NETIF_F_HW_VLAN_CTAG_RX)
->  		maccr |= FTGMAC100_MACCR_RM_VLAN;
->  
-> +	if ((priv->quirks & FTGMAC100_QUIRK_RMII_ENABLE) &&
-> +	    phydev->interface == PHY_INTERFACE_MODE_RMII) {
-> +		maccr |= FTGMAC100_MACCR_RMII_ENABLE;
-> +	}
-> +
->  	/* Hit the HW */
->  	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
->  }
-
-[Severity: Medium]
-This is the first place FTGMAC100_MACCR_RMII_ENABLE is set. It happens
-in the same write that enables TXDMA/RXDMA/TXMAC/RXMAC.
-
-Earlier in the open path, ftgmac100_reset_and_config_mac() builds the
-MACCR value used for both soft resets from the speed bits only:
-
-	case SPEED_100:
-		maccr |= FTGMAC100_MACCR_FAST_MODE;
-		break;
-	...
-	/* The doc says reset twice with 10us interval */
-	if (ftgmac100_reset_mac(priv, maccr))
-		return -EIO;
-	usleep_range(10, 1000);
-	return ftgmac100_reset_mac(priv, maccr);
-
-As a result, ftgmac100_reset_mac() asserts FTGMAC100_MACCR_SW_RST with
-bit 20 clear on AST2700 RMII ports. That includes NC-SI, which connects
-with PHY_INTERFACE_MODE_RMII.
-
-Does the AST2700 MAC need the RMII select bit to match the board wiring
-during SW_RST, or before the TX/RX engines are enabled? If it does, the
-reset could fail to self-clear ("Hardware reset failed"), or the RMII
-datapath could come up in a bad state.
-
-This depends on hardware behaviour that the code alone does not show.
-The AST2700 datasheet's required ordering would settle it.
-
-If the ordering matters, the bit could be set next to the speed bits in
-ftgmac100_reset_and_config_mac(). It could also be kept in the keep mask
-in ftgmac100_start_hw().
-
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index dd738d13df8e0..e8e2832f9187f 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -3071,7 +3071,8 @@ mdss: display-subsystem@ae00000 {
+ 				 <&gcc GCC_DISP_HF_AXI_CLK>,
+ 				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+ 
+-			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
++			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>,
++				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
+ 
+ 			interconnects = <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
+ 					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-support_ast2700-v7-0-02c08cf464e5%40aspeedtech.com
+2.53.0
+
