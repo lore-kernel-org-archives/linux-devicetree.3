@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797057692;
-	b=lRj0h3HodbLUVsJV+GgDSMykXcD3KDhd7/UKmyb601z9GaaZMRHbM/FmrT103De9n0lY
-	 KhHBlGbur6G31qqnBwtzIq4xZh+Fu1sKQbSSDDGknqcvXRQL3T/1UiiBGRg7LHQ4SbY15
-	 jPJKBX9Nu3jbUYAwioSIYestjvpUvg9jDdzmKSOfSv0GajT6M3qKuZM0xkjCum9F6l/oL
-	 T3vpEyFmvQ/J9thm7i4YakDazBkzw1j4djiLiSIJE3h5LfG+kAnPup2LP26jusn4VtBXQ
-	 gyPzLzCSt/SkCIkrWfpEtNJEUJ6uuSrh+fQ2QfX7bSUI9ncbIojvBPT9B/7qLWESwPQ==
+	t=1797057693;
+	b=UwwU8Z6QIhMgQs+VnrLmCpVvHL4iCsIHTWtkOfIR5dPiWUbcyHHjfMMhvAXGaMXStgmo
+	 ocS7clGmo4i0CiBi1Y2PLhbwJWLSsGxAxrV+dwIrvVL6NbsVw8zeY+ZgS7hhkdb+vhMkK
+	 sqzeIdB/hwW7oLeyFYcxGCOfVavehvbTrNfOXoSZyPa++pvrUiUqMxNLUJTEpASua8NjD
+	 onA+8mVdg5/D/ipnfrvx9+/8F1gY5H1ema96AcQ9M2TCsk7dkvJkjqjcEfj06jj26gzcW
+	 wuU/hJr8THJlpLG3j0m8jhX8u48xbOu4m6wbKKU0iVLJEdpmqcinOBeuV3YvYxyf0Bg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057692;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=bF9o99c+NNyfRyLZCpwFf4O/XJAuEuuKqZLOSEKKWME=;
-	b=fWMut+wVrNncUcncd+M2ZRzgu8bAh4mlZecAM3JVqe9YvVnjX72lDPE+T5AENbuRrn0X
-	 G605mlba+YHEOHMbtbvuK9ulLSr+nGPgwyfRNVeLKGRLS0b8LN28sjagLaEoqcshKopcI
-	 WWvucvAYXlUISwuTM4cPtc3MAyHTcdoKKwKqDqLoP77IjunL1sm7MmaOZz4s8z4janCjm
-	 rRN0ceslV2PoAWDJm3u7kZ+pTfow9UY9OG9xF7dup+fZKSEorxRbEBJpuBhME/H4nBXfh
-	 mzT5zKxArpb5hkoUnhsIly5v49OCQW30GAndgnqc4iVaj2kkDUN98GM42NbvWNTkwIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057693;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=ENzWqQCMaiR2Rb4qpW85tGYJEi4SVMfDn46WGiaReoM/GdXXNhBTk1AVX1HZR/Z6Gdzc
+	 HsSVVSD04+tT3yJPzEFDweN8PyYN588MZn7bTRurgdW0zT4h6FOoYcBMhMWKeio8tjJHz
+	 DF86F3elBcKofZNflD6A6d3Usnld1BNpgLeMTqoY6UiVOKIx48l2Si63uSsyVbgx6Hg3b
+	 QK96+AMb01YuvRJbLmWUfPl94UM9KNU35RoACtC8JJjJ3N9z2CviSmYS1eJxrbI0iqjZ3
+	 Bfu/pXuY/YuM90C0Q4yh6sWzomt534r6saSx5Qmta/Z8UeGSO2wggHoqFefO3q7O9Kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3bwTmyX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB2eFvts;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C5C606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5200F606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3bwTmyX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB2eFvts
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797057692;
-	b=3PviIZgXIioKofck/i8NLTzN9NZ6cP/nErf9U5eOHyNtGf/A17zSrKFWB+gNK9bPvk7s
-	 BR1T6GdvyjN17rT3tDjkVjBN7xHJn266owJOmrrAoXSKm84yMSUe8JrsESkXnY7/pY69a
-	 R/AOw+4p7pLfageF0NEmxF4NMh7IPBjohRo4o22RQCkiufFPMYuQaSjWPLaFtnIGkNoUu
-	 B4nWVJMWLKOfAq9UBQ0TDyG/a7qa/vEdZNSMJS1DkgQcFtPwXNfDbSOOQUpHI3Kt5hTGh
-	 jjPFTPFQZNT/HTnoo/UrO9tDjOMdLGrM/B2dhYNQls3p9eb93divkxBoK9MUVdjpSuA==
+	b=ld5Uy9J36+YKdFXA3t5a2L0c1omRE/KOY3V4yY3TgsiMH+i0LV+SwRH92YHlatV56HHx
+	 hnttqmAhbzELTA3ZiScFsBcs83Bq3WbbOIwxjcDmYLDw27O1dEmq0CYMxTgpMYsm4Pf2z
+	 +cULWJPtCI1bLfbZ/rPh/QY57IL1lQWpmKN1zgEJSbYZ5UgAsr1p6ztP0PVPUbwovkshU
+	 xvnTyHc2035bs5/d2s0ZQS4NHgmBSe2Sj10m9qS2ikk8rcP1Hs6xoFNB57vmfNcjzeORR
+	 J7sl0JlzmwUsCmBDv16ETntT34EBJAJ7GEdjJksHuBvm/TrBRC/VNQPC+DG878o9/nA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797057692;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=bF9o99c+NNyfRyLZCpwFf4O/XJAuEuuKqZLOSEKKWME=;
-	b=yaGMlaLbRoebZZOtoMsxxOvosERSApoVOkKu/1NCESuRCX0cplIiOvPXWzH2cW46rKxb
-	 tI72VTHyQIDPCezUK2yxt9piUnyLnHUHj1igdOMS+TSwOt1YFRWDBIlP3Huiu7UniuXxi
-	 cHaZlaotc74uGtS/H9QhQne4qb3vNfu01jy+++j9Dh/jWwf5ocjfzD5g/CL/3aNr0WZ+Y
-	 OjwEYyXv5Hc3h9yyXaxUPuve77NhS8q/3jNAOcJkqc2GScS2sjzt2o4ActdJzxNGyK2FC
-	 j/+sF66iXELIoDZ0jN48mxWj6rgyn7q5uvw/GZHzivH4PIYmDvPWvFb5VGBjxtFffWw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=xhkg0joWKVWNkvz643x5pKGM2u4RuVZTg9mfk0uOxwb+zBeWaU11aDDeCLhBe7tpluFJ
+	 XIF/K/PIvpZcfoM6oAIyZHs0FM2Mqjf2llixm097DmNyy2BQy5rQVnnb7H6nWnJlxCrbS
+	 JLoSINIE6/VSqBKjeOILhlsIrYayeTutS56W6odsbSNFxitrE6DqtRXWdIU4Fviyg+bRw
+	 fnkRvBUBRRlX8pr01rDLhc17N7WBZxTqco/4Ser57wB0Pjrzc7h5YX6kO/dN6cQ1AgV8b
+	 5Q9+MyEwnz4L/eYv/MNqPUs05q1u93DUs9MakOSTsLB16P+RzPBQCMdB2Qx1djWTJgg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B911D1F01564;
-	Sat, 12 Dec 2026 06:41:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DA0A1F01562;
+	Sat, 12 Dec 2026 06:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797057692;
-	bh=bF9o99c+NNyfRyLZCpwFf4O/XJAuEuuKqZLOSEKKWME=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=m3bwTmyX0PvIBcOfAUR68TfWIBgL9fd7iMK+6y7vz4GhzKBfM+aFJ8rTAZGm7A+Mx
-	 joK/7VFiZATImrPsWbDkYViPrway9ZRQIjbIKK8axIBJAG9KIvlwDCEMvxvMcjogfp
-	 +b7WlSr09QvzBtzgyJsrAmud2pIVXC4/EKaSkL5FmKEcCFBUY60ZrhmHgAcGUNI/Y9
-	 zHQZKVUmbN/0vldtY/LrHzFshgALDfljSN8kojFk0+/tJd4W9hm/ALrq4Q7RuhtIVk
-	 6Ww7z1nADUPqZGk+yMWK3yI55Vr3yJ3hpI/NjNRMqqnbgEztXpSkwqCiz3obv818XT
-	 REhSls4TZU83Q==
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CB2eFvts7Rultu8rUOehoWUq/arWR8pdXqCXPzLYkREqMUH4CoEBNF2X53QWZyZPs
+	 9s5KL5vuutzwf6Y358qHrc5PczwpFTBNXCg1Dj0H7EV0i/ILE75J3MXOdF54UIN2tK
+	 ChlLC487/wmMeWiQWtd4O56rczgEfg2Ig0/jQQS7TZAPVCVbhPZbzRF5vD2GU+8sfG
+	 zCv+G4o3dcq7psyNFmewCBhNXRKCc4HscIS/Az2iswc9kGbsnyu2hKA0HMB1ZsV/2p
+	 u6W8l7JOU+hLMaZeejV+a9L4wc8NJlMBYB+tJJbAOnE4k/jV0t6ls/NzELjNRNiZKd
+	 xTvbi98iEmMVQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 32F5B52CDC;
+	by lkml.kernel.org (Postfix) with ESMTP id 9C29252CE4;
 	Sat, 12 Dec 2026 06:41:31 +0000 (UTC)
 From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
-Subject: [PATCH 0/2] EDITME: cover title for b4/n94ap-dts
-Date: Fri, 11 Dec 2026 22:41:25 -0800
-Message-Id: <20261211-b4-n94ap-dts-v1-0-cba70d523765@gmail.com>
+Date: Fri, 11 Dec 2026 22:41:27 -0800
+Subject: [PATCH 2/2] dt-bindings: interrupt-controller: Add Apple AIC1
+ binding and Makefile
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,42 +84,115 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBA0avIrB1wQgi0VykuYjJpp4tUMipC8
- O5Gu3yL/ysoF2GFZ1eh8CYqv9xAfQfh4/ObUWIzmME4MkQ4WcwP62eMi6JNQ3DkYrLGQ0vmwkn
- 2e/ca/9Z1+nJYrgccxwmHIXYbcAAAAA==
-X-Change-ID: 20261211-b4-n94ap-dts-4f0c616df42a
+Message-Id: <20261211-b4-n94ap-dts-v1-2-cba70d523765@gmail.com>
+References: <20261211-b4-n94ap-dts-v1-0-cba70d523765@gmail.com>
+In-Reply-To: <20261211-b4-n94ap-dts-v1-0-cba70d523765@gmail.com>
 To: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org
 Cc: Shashwath <shashwath.manjunath@gmail.com>, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057690; l=648;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057690; l=2628;
  i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
- bh=hC84mPT6A7pJGl5INR3/8aeVW4GUAnH7/gbDfBp2Ryw=;
- b=eTMgbOdKZUCj3R2bA0XdBa7A/Wvc6AZZKklFCOIV+s4Nt9KcbKjT71qyjHXTv7up84xjDQvKz
- BgmXrcDd7d4A330NsoZaWXl0QaZ9/DSZFgWvACZW6tqKE8GrVBFbOFx
+ bh=4c+Vt81AGpSgDmnWJ7nUBFKgAOoMD2AkVvVcsu3ZEyM=;
+ b=f5geoFd48vsmeoASNg9bWJb1jKnU7hLSpn64CnoFJk1yxisivIwq0sGggcTDjdTiRo2T796Bp
+ UId8VgF8LxEBSVBzc0o/dyLZtqWTQVzRYYxZcmWxlCwNXpGfGC2A7nm
 X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
  pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
 X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
  with auth_id=1852
 X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
 Reply-To: shashwath.manjunath@gmail.com
+Content-Transfer-Encoding: 7bit
+
+From: Shashwath <shashwath.manjunath@gmail.com>
 
 Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 ---
-Shashwath (2):
-      ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X) device tree
-      dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
+ .../bindings/interrupt-controller/apple,aic1.yaml  | 67 ++++++++++++++++++++++
+ arch/arm/boot/dts/apple/Makefile                   |  1 +
+ 2 files changed, 68 insertions(+)
 
- .../bindings/interrupt-controller/apple,aic1.yaml  |  67 ++
- arch/arm/boot/dts/apple/Makefile                   |   1 +
- arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts      | 801 +++++++++++++++++++++
- 3 files changed, 869 insertions(+)
----
-base-commit: adc218676eef25575469234709c2d87185ca223a
-change-id: 20261211-b4-n94ap-dts-4f0c616df42a
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+new file mode 100644
+index 000000000..12bd136f9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/apple,aic1.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple Interrupt Controller revision 1 (aic,1)
++
++description: |
++  The first-generation Apple Interrupt Controller used on 32-bit S5L SoCs
++  (Apple A4 through A6X).  Found at 0x3f200000 on S5L894x (iPad mini 1 /
++  P105AP).
++
++  On aic,1 (P105 lab): per-CPU EVENT is at offset 0x5004 + (cpu << 7);
++  the shared 0x2004 view stays idle.  EVENT words are type<<16|num with
++  HW type=1.  Do not clock-gate PMGR id 0x4D while AIC must remain live.
++
++maintainers:
++  - Apple S5L Linux port <noreply@localhost>
++
++properties:
++  compatible:
++    oneOf:
++      - const: aic,1
++      - items:
++          - const: apple,aic1
++          - const: aic,1
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  "#interrupt-cells":
++    const: 1
++    description: Single cell is the hardware IRQ index.
++
++  apple,main-cpus:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Number of CPU targets wired to the controller.
++
++  use-ldrex:
++    type: boolean
++    description: Present in Apple ADT; driver may use LDREX/STREX for masks.
++
++required:
++  - compatible
++  - reg
++  - interrupt-controller
++  - "#interrupt-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        aic: interrupt-controller@f200000 {
++            compatible = "aic,1";
++            reg = <0xf200000 0x10000>;
++            interrupt-controller;
++            #interrupt-cells = <1>;
++            apple,main-cpus = <2>;
++        };
++    };
+diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/Makefile
+new file mode 100644
+index 000000000..39958e03c
+--- /dev/null
++++ b/arch/arm/boot/dts/apple/Makefile
+@@ -0,0 +1 @@
++dtb-$(CONFIG_ARCH_APPLE_S5L) += s5l8940x-iphone4s.dtb
 
-Best regards,
---  
-Shashwath <shashwath.manjunath@gmail.com>
+-- 
+Git-157)
 
 
