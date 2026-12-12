@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797115399;
-	b=XyRVtGWqIcd8NkVUvmw0b2q9GzXxBhE/SUn/E0r+LzdMkxOoFDf22+cH0Mccob9vGSYX
-	 Lin6m0UYggRRT6p3ADALbXybGYpW30VI+w9vqu7xc6dvPYTNE6DBNMqgSmJT4ZC8EOY1e
-	 T+vG4ttWWmjWKFXiaF1kin98rkTXvBGsP+C2i0kfoQj2IpHarC/OFGLVb6l2iweyoaRb0
-	 VjRM2dmNJaPkjnWvslo+lfKTvoOPnchN0Yt7S8YX0UPhsuVc3b14/h+xDdtqsQ2NEZJsx
-	 OZCQTy/RN4H6AEkCd7405hLEtqMOiS8DtHfMtdqKUdJmng9bL9yWtftCmITAceIog5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115399;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
-	b=GQaAydaH83L+fdgZgQ04BjWhjlXcyduB6VzaWaoeHMBwRLhE+Lqzenoxbg+rCbdEWpBo
-	 NCprALQKcbgrLU78dMYAVAGOU34w4XF7SkkG4i4g5h2MVv9aK2yGsJi954G/m8unwnOeU
-	 1Alm+LCeZW8IWVNhT6uUfHhHHJ/0ADuXaSzpCv9WdQqjuqi9UKsq+H1Ce946rN8GJiR2J
-	 hGYksK3cLuiA4ywmFWdhFTlksPHvIGspZ6l40MV+vs4ooRAg+eSAzmPpMnqYGKIV4Aumc
-	 GtZFyQ9f1v5ZJUm5H2+SpscWKtgoWcI4XdvV+sNpe1WEfWDvS3aaiTushX2iFUAWvBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhI3rkir;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797115754;
+	b=loZnwW6XZIgsdHC30/hAFfePvRfm1f8614JtGDi4EMcMvDREMNtJ9onjPYAQ3Vl5E2FG
+	 2ZuGZFogMdldOPi8UzpjMKOs7RwMxVpv+XoBwndcjdOY0G91MDDPipBvmZP9T8xJH5k8o
+	 wjeMpv/t1FRKXSMR1vXItL16lKRqMIi4lF2TWBpDAIfo8xU4ttI4PRtkEr6EarEjGePxW
+	 5aGue1LWvD0mDGc35yVO20/rOJW8DuP8Ncg9gg+SzH6GPm+hNnBJFTq1ZYlzns6z5hwgO
+	 RhaZv5TLCa1xc0i0gYVBMBQ5kq7pMN5FMsadoLjFei1Z4Nb3PIj5dKWqZA8UUYhI0Ew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115754;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=b5j5tbRYA6ga0n/Ib37N/k5zc2yEUl/C5C/2MvMC6Nw=;
+	b=YZiGzj0FlLZ4qLnbYi12w91aXFKRzTRFv2VFY23+OLu60biBs+DVKdYH/thdhLcnfwlz
+	 BuJNJI6L5IV2Q/uMnoQ5GN++Cng3GH/H6+oT5xiFamtQaGldT7nTQA95w3aNECEQmexE8
+	 k5AKt/2GFlKb0Inalyhztt0Ks5ZYQaNayxL9dVmz/emnOponUsIp33NXG+Hbl1QMkCSn5
+	 VWR7OaSJLe4fT+7ey13kcXPxAjWwRo/eA2lQfNyuP7v6qiHVtKMPktiPtjkkh2c/0yAXS
+	 AWLWS2EvmxS6Flio0UxHrwGVV9oQk1ukM2mAAEqYmwMunAFAjRDQEOqfH4Hs0Y9+KHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYm4kWgN;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1C2606A31D;
-	Sat, 12 Dec 2026 22:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41E8606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhI3rkir
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797115399;
-	b=Qahwed+GqfijS3tFbtveb9XjBXePq0u93jjzOsycMgSYgRHscFWzTji0GI9y8LQPY2mo
-	 ogLYzb4wbsPv36yzRcKn+/bZFUkjCGWg2i3gj+HhipgRk9DiIWbYYr0FpjVuLqP4z7WWy
-	 AeSoOEGvAKuR6ib86cX7ti1G8Lsgu0tWNObJL5Kc4S36UI1AjQDYGiYy+f8GezFOSmZp7
-	 A+M/B0GS6lSBs7mBuze0hTzzuAjJm61BXtTAFXzRPV9T9CI6I6ZNWqnrBdY39keke49QH
-	 FB4DX5TszcDRp7hqwMeZPgUG5/SsM4wAA+WgB4wiI9hluqm07xh5HHQaEb5YD8qsSPw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797115399;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
-	b=RTbRdseSG/IHb5c4GZLKl7hyM0ULxUqDakFUew7BEsO/9Makstyik2eH0eZLjJ+CcNWz
-	 JZPVoe/LmwKmRG9jJGnPojz2+fDAajB9R5fTQs/aP5H9cxsQMWUk8QFwc1l7WY/Z2w3XU
-	 lPgiiAyrx1lg4SkN2BKx5ri68qHyb84kWPnV+A4hhikhnGzkgEChPf4ComWgUnI/O3AT3
-	 5iIPnqXonnEiRxax4TzWNOaDdQkZ/1MxaJUvFvd6TpsKlCz3AMLFpQAdA2TCDsL+kFCoA
-	 xCpm2Unu/NMa9vF4BmxHfhAbt3FbNPM9bvY4etp5U68emOWYeHcYcwRdHSzTzMtUFwQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C57421F00936;
-	Sat, 12 Dec 2026 22:43:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYm4kWgN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563E71F00936;
+	Sat, 12 Dec 2026 22:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115399;
-	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IhI3rkirIVQqmwxsXjbv1/BptgFe0aFCpnGYm+mvjV8B8VoMUsMbRyv9IYtLjNAHE
-	 nXg6EVBHuzS1AZD1RGvvZSxwcGVF7DBoQf2iAEp2jqHmyi4CJLSod6kde2EIjdUR+9
-	 Bdl2HzlhRe8GLDjHhmfP46cFssPg4e+/CuweAxSG0k5IYeLgbmaj5tl0qTqJfTY5cw
-	 FSJ2FxwWi5KxB+OiDpEJYLRsEd4Wl9STZZ83jGPW0sjpy4o3Mg8zRQ9yF8SMMExLjr
-	 2jxXyvtw+30Oq2Wvrsc6o0sMrrD0Pm+88xeSpHsT1N+pzbVD7GdrSEih0+U6cycWeP
-	 Y9vz8cLGQ4hBQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 26362530F0;
-	Sat, 12 Dec 2026 22:43:18 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Sat, 12 Dec 2026 23:43:16 +0100
-Subject: [PATCH] arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to
- charger
+	s=k20260515; t=1797115753;
+	bh=b5j5tbRYA6ga0n/Ib37N/k5zc2yEUl/C5C/2MvMC6Nw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OYm4kWgNhy7XHeFfKFyV/x5H3K25jqXYQMkyVNIzAwFi6Q1mJPyhZpKIgSEhC39No
+	 l86pYhGsX3XhMTVBh6Ze0+VXjQETwyj7dhNSNwGD/EkL6Pw/PW15uEi6uPP1OLCMeR
+	 cIxTD8FGQ2KIAMJSr3pP3KaVMPJ1uuP2Zf6HhrsPiu/wWW/RIVm26v0qQ/t8bXAudA
+	 Bt11HyQcYecTEXEG7u+aWDpDKyX4RWjQE7EtvKY3LZL1HhZ3az2h/X1Z7HTnLVNkYJ
+	 ey26ppA3DoFimeUORW2baI3IxMXhXT8GDI5n8x6P84JRLMmxsAuWlKtYKySxh4dDVw
+	 K6gAPoROcvUXg==
+Message-ID: <sashiko-outbox-266096@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v18 03/13] dt-bindings: dpll: add SiTime
+ SiT95316 clock generator
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ali Rouhi" <arouhi@sitime.com>
+Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211224841.8862-4-arouhi@sitime.com>
+References: <20261211224841.8862-1-arouhi@sitime.com>
+ <20261211224841.8862-4-arouhi@sitime.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,81 +61,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-oneplus-link-bq-fg-v1-1-e76962a874f0@ixit.cz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTuJ7QKCVzEubPsDo6RgxxoSw
- t2psPwW762kSAKlW7VSwk9UplhgLhX54Rl7sIRisldbG2ssTxHzmJVHiW92H+56BtrG+TY0IYB
- KOCd0shzT++O0ZveC//5PtG07GPWR23YAAAA=
-X-Change-ID: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1072; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=cAv+Y05vKrjue6HGQnN2sIOoIOhOUmuT37rirMLqs9U=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHc4Fw6WPRsP+DZTBwfV2nLk9J/W9c858pxIg+
- clICpArE06JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax3OBQAKCRBgAj/E00kg
- cksFD/4oVcaxiJ9K2miIpl4i7mx3nrIDARB64/vNE7nQjYImK5jiDGxLZq8Wm3ShKqJ+UmaCO6Q
- z/7K3jEBlgKC9QMrdhgYzdl/vfqY4nkTAGXWni657SD7cNp9DTjBcy/k5uCPDzpCvJoKGZIPByG
- KI8oXoHUhUDwxtmT8/jcM4t7rO4AjVeysb79ZtilBVmApj15AM21RZGGAkezriO+C8wQmzJ2fmj
- ahEY9nqAUZxXEfHQpq8+2kLjQM4t8Hs1y/dWe/tZXImYQApsss3WIVwFu5BYoa0n+8nZNlvI410
- n0lq1bxdloDFmIb8Jv3RaNjaZDl7krsrBMVO+YiNTktxHcnURObdEYYe+VmvePJGKDOzyXOjqYs
- P5PS42+ZemOjsrdFTLAtKydQyi+FZZvwoWeGpN1at0DZIXCVrUZBlpPtZPs4d49zV6LJP5k31Us
- Q9Y6vH6hijzJcGSLxOwfPbbJISi0AihtKPOoJ/XNm4n4bRcbRM8FUgf4kPqhfeZCMj6JZsLfEKx
- s8wmlUOEbGJiey8JBc5BKmQkYKiFainGdxvMvnAbqQbezYuOjp074qMpCkXEA1gpKgjZFxIa+nJ
- pD6qKbqcjL3DlXPkjqMw6UQuvY6U3K8BPFjxb5ClQkG/nlvgSwyztp7/SjOnQK5LyiUmp2EXzY/
- gjuY5sxYfqXW63w==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 22:49:12 +0000
 
-From: David Heidelberg <david@ixit.cz>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: dpll: dead 1[01] alternative in sit95316
+  vddo*-supply regexes
+--
 
-Reference charger on the bq27441 fuel gauge node so OnePlus 6 / 6T
-receive external power change notifications from the charger.
+commit ac900b7f66ec36c7e338aaf42d48480abd2ad73e
+Author: Ali Rouhi <arouhi@sitime.com>
 
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+dt-bindings: dpll: add SiTime SiT95316 clock generator
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-index 4996ce24fee36..a42beda065703 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-@@ -506,16 +506,18 @@ nfc@28 {
- 
- &i2c10 {
- 	status = "okay";
- 	clock-frequency = <100000>;
- 
- 	bq27441_fg: bq27441-battery@55 {
- 		compatible = "ti,bq27411";
- 		reg = <0x55>;
-+
-+		power-supplies = <&pmi8998_charger>;
- 	};
- };
- 
- &i2c12 {
- 	status = "okay";
- 	clock-frequency = <400000>;
- 
- 	synaptics-rmi4-i2c@20 {
+This commit adds a Device Tree binding schema for the SiTime SiT95316 and
+SiT95317 DPLL clock generators and adds a MAINTAINERS entry for it.
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
+> diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml =
+b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> new file mode 100644
+> index 0000000000000..6e6a3dc9f5205
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
 
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+[ ... ]
 
+> +patternProperties:
+> +  "^vddo([0-9]|1[01]|0_1|10_11)-supply$":
+> +    description: |
+> +      Supply of an output driver, named after its VDDO pin.  The SiT95317
+> +      has one per output, VDDO0 to VDDO7, numbered as that part's
+> +      datasheet numbers its outputs; in the pin numbering of this binding
+> +      those are outputs 0, 3, 4, 5, 7, 8, 9 and 11, in that order.  The
+> +      SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11, the two shared
+> +      pins each powering the pair of outputs they are named after.
 
+[ ... ]
+
+> +allOf:
+> +  - $ref: /schemas/dpll/dpll-device.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: sitime,sit95317
+> +    then:
+> +      properties:
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  enum: [0, 3, 4, 5, 7, 8, 9, 11]
+> +      patternProperties:
+> +        "^vddo(8|9|1[01]|0_1|10_11)-supply$": false
+> +    else:
+> +      properties:
+> +        vdds-supply: false
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  maximum: 11
+> +      patternProperties:
+> +        "^vddo(1[01]|[01])-supply$": false
+> +
+> +unevaluatedProperties: false
+
+[Severity: Low]
+Can the 1[01] alternative be dropped from all three vddo*-supply regexes?
+
+Neither SiT95316 nor SiT95317 has VDDO10 or VDDO11 pins, and both branches
+of allOf set 1[01] to false.  With unevaluatedProperties: false, dropping
+1[01] from all three patterns (leaving ^vddo([0-9]|0_1|10_11)-supply$,
+^vddo(8|9|0_1|10_11)-supply$, and ^vddo[01]-supply$) keeps the same checks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211224841.8862=
+-1-arouhi@sitime.com?part=3D3
