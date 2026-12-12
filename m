@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089705;
-	b=pv6xMKQC1Tjvlc2nMNs9EVQBni2as8LryxEBxwtCTGRKZnWKUuYQbmkLlxhw3aOK6ZQu
-	 Q+Y5cpQhttpOYs9zikD9B7ah0ocm45OH0pjSECIk7B7Ij2wvUODs/xCq8PDB2OOWkRwyq
-	 dca4ZHaIc6eUHYQoOSHDT7gFL6jAx0U44VfkMIRTiFKVMNjOpiHV9AvwcW7/3JEtZSnxa
-	 YK0b+KrzDygyHA30OrROK1m3t+CCbxWpEOGDaimU9w/BL76xcRruc3GKld0zXOyyM5vce
-	 lxkiK22xhBOZnH5jlbhGtLgtzSyTQsXAK5EffexsE8uO2eUUVLwScI2Zx2RzXxU6VLQ==
+	t=1797089885;
+	b=1ASQcCemit2BLcWG/vPpiZqROtXckSgK/rULD3q120SFKDK5nBr9kb5mG6CGN2iuOL+B
+	 lm2bdEH8/mumlcKOmbmpr93DfI/KpMIUASSfNOXzPCVLjdkh9jrazTUjbsWEvUbetpk03
+	 XOZL0K0vBC+GvNjVPUBUr6xhSDMEgT17Na8NDDyFsBJ5J7iqHQwbM/pv8N0ZF7cTtdBpw
+	 EGpmTWUecM0azQcpmKtarINMTK3CnFTPD/atvb3/Q/vPYQ4YBOybXIpIU6i44y63gCoRV
+	 q7ELFYn7TgmAM2tSSZvW5bcA6V4c3BveTXhG6ihetnaOMoQGxBhWZnoY/TRBYAnO6pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089885;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JEgHnEGY+xlWqt2P9XWKBQWFcj2ZhVUiHxOXIO/od1c=;
-	b=WiZ3UCleDEpB58jfvemjNq6nnVTeP70S+efGG4DOw046WNnn3I+jbytCg8mB9osyabxE
-	 75GXFS9H/TdrYZN1zH96+WapVVo6PVhX8+B3Bywb+uGISe5/91OLW4pQlQhcVi/uuW0d9
-	 /oRoswio5WQLhhi6YWp+pIj89DwJYhXF1W9T4bI1ot+2mKDWhHzKNAWKq7Jxnyr2JrxOP
-	 tOhg/3Sr71Tz4JynUp9tNGDBKc5DthnAfgqOXBW/fWOO+owH1L5FPm96Y4tRuwj7tqo+/
-	 ZNCZRQAN4ftk0/iwtVfqINxtVxsg9FFFrNl8Ai6AhlzgPlTbewdTVBbt5qO8kTgN/Pw==
+	bh=kBokLvqTm0lDBsgWNbDfNPlF+b5cH1RDUQ73fHJ/LKQ=;
+	b=VDrxzoArNhX30N1OIk71YWH6D+e9BwqL4O41HfC4X+VjCLJ8opH8qVBQfI+8BJA6MmtV
+	 FsTraK8IhC6T34/BMtqGUUuGNvsbIevAKzLFFaz5kAdYzVPqkjTp4fE9n/pl8Xk8OT6QZ
+	 9iRjfkUBuY5vT5CRJCR6qz/K4G2kKR/JReVOMyHwOaZmub7SWLTO2Xzkpt+Ad79k22cNp
+	 r9HxFHZ0IJsBcHA3v8TxWYao7te6GsLF/rMOfZJlXvpsV6cSO4XN49zwFV695U9UOCYtY
+	 MmVs+TVlVwmaxLdus/LciB8GiQQ4hQMT+M9R3l10Np2T0V/DfOPPLrm2Lw5fAyGNvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJjKzWI+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hE4/DvQA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A3606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BAA606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:38:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJjKzWI+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D791F01562;
-	Sat, 12 Dec 2026 15:35:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE4/DvQA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D361F00936;
+	Sat, 12 Dec 2026 15:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089705;
-	bh=JEgHnEGY+xlWqt2P9XWKBQWFcj2ZhVUiHxOXIO/od1c=;
+	s=k20260515; t=1797089885;
+	bh=kBokLvqTm0lDBsgWNbDfNPlF+b5cH1RDUQ73fHJ/LKQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mJjKzWI+s0jbKUTQrPFYQdHmgu9bduEoujJhyGVHSd6ttKj7lWAnmdviNigAzCyJE
-	 9O7fYE9Vwz5nQOGAaB1SX3x+rHCuG1zSoRkIlOE0IOlCLIz3mOoAcjvT1qOJQFSZsT
-	 9L7Lw2dqaLm+EtNiz8WF54qU6EDDxjvhrt4cMgCdg8bCRNxx53DN8VSZC1RYEK4tpY
-	 y0H7N5+eLdvRX4NkY+jlyQdyVSO4p9bh8U6H6FnbGJLiMD9wzZY/bu3yULclu/cyfH
-	 /ct7L3E19qtMHh7ARrdDyHcQ5slUTHbvOZNFjP6LlTjEDE6hpj0fBjDuCN6//qQiNf
-	 mD1vMlgTjxZ7w==
-Message-ID: <sashiko-outbox-265740@kernel.org>
+	b=hE4/DvQAnzJoUv7UsrkB0w+gH8iTt5RtlWR8DR+yJ8Fpw3yZ3XS/6CGpZxQd2fIvF
+	 1fzzMbCav1DP80j+4P0OoxsGG6DeXztZ8zBmjEcVMBylMWbQUZWaZfq3fqD1/NA4en
+	 7EzfJJnstWBtKBhEVRQeyqjGWFndEHueYo4ChjRUkLch/myFvCKlYq/y19kOZew4iO
+	 Cb3tbMpF8n5aawdIxL3Au0J1zxpXEHAruU7O8VPQTwID0bogiax95rp3k+/p8tQo7T
+	 0Dd/uS5e6XynY6TNriulbulJyNObT8qf6gyieb8aWCK58b9jo5wRdpGxAzlVSUSIRq
+	 M0w2QkgBPpP+w==
+Message-ID: <sashiko-outbox-265742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
+Subject: Re: [PATCH v17 1/2] block: partitions: of: Attach partition fwnode
+ to the block device
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Miao Tianzhong" <3514767322@qq.com>
+To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
- <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
+In-Reply-To: <20261211-block-as-nvmem-v17-1-ffddcc5eeb74@oss.qualcomm.com>
+References: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
+ <20261211-block-as-nvmem-v17-1-ffddcc5eeb74@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,86 +61,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:35:03 +0000
+Date: Sat, 12 Dec 2026 15:38:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: adc: pcf8591_probe() ignores optional DT clocks property
-- [Medium] iio: adc: pcf8591 default fwnode_xlate mismatches DT channel
-  binding
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] block: partitions: subject contradicts diff and wraps of_node as
+  fwnode
 --
 
-commit f29b9db75d73d675e3283d6d370bffead381bf8d
-Author: Miao Tianzhong <3514767322@qq.com>
+commit d07ad3b4afbbfa20bb413098058564aec0c297a3
+Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-iio: adc: add NXP PCF8591 driver
+block: partitions: of: Attach partition fwnode to the block device
 
-This commit adds an IIO driver for the NXP PCF8591 8-bit ADC/DAC over
-I2C, exposing single-ended and differential input channels along with
-the analog output channel and its powerdown attribute.
+This commit carries each OF partition's device tree node through the
+partition parser and attaches it to the partition block device's of_node.
 
-> diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
-> new file mode 100644
-> index 0000000000000..2317e7fea9853
-> --- /dev/null
-> +++ b/drivers/iio/adc/pcf8591-adc.c
-
+> diff --git a/block/partitions/core.c b/block/partitions/core.c
+> index b5c59b79ca7cb..d609c424331b7 100644
+> --- a/block/partitions/core.c
+> +++ b/block/partitions/core.c
 [ ... ]
+> @@ -343,6 +357,8 @@ static struct block_device *add_partition(struct gend=
+isk *disk, int partno,
+>  	pdev->class =3D &block_class;
+>  	pdev->type =3D &part_type;
+>  	pdev->parent =3D ddev;
+> +	/* attach the device tree node only, leave the firmware node unclaimed =
+*/
+> +	pdev->of_node =3D of_node_get(to_of_node(fwnode));
 
-> +static const struct iio_chan_spec pcf8591_channels[] =3D {
-> +	PCF8591_CHAN_SE(0, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0), 0),
-> +	PCF8591_CHAN_SE(1, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 1), 0),
-> +	PCF8591_CHAN_SE(2, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 2), 0),
-> +	PCF8591_CHAN_SE(3, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 3), 0),
-> +	PCF8591_CHAN_DIFF(0, 1, PCF8591_MUX(PCF8591_AIP_2_DIFF, 0), 0),
-> +	PCF8591_CHAN_DIFF(0, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 0), 0),
-> +	PCF8591_CHAN_DIFF(1, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 1), 0),
-> +	PCF8591_CHAN_DIFF(2, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 2), 0),
-> +	PCF8591_CHAN_DAC(0),
-> +};
+[Severity: Low]
+Could struct parsed_partitions and static add_partition() carry struct
+device_node * directly instead of struct fwnode_handle *?
 
-[ ... ]
+Both are private to block/partitions/, and add_of_partition() is the only
+producer.  It wraps np with of_fwnode_handle() only for add_partition() to
+unwrap it with to_of_node().  Using struct device_node * directly would
+drop the round-trip, the fwnode_handle_put() loop, and linux/property.h.
 
-> +static const struct iio_info pcf8591_info =3D {
-> +	.read_raw =3D pcf8591_read_raw,
-> +	.write_raw =3D pcf8591_write_raw,
-> +};
-
-[Severity: Medium]
-Does omitting .fwnode_xlate in pcf8591_info mismatch the channel numbering
-documented in Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
-
-Without a custom .fwnode_xlate, __fwnode_iio_simple_xlate() indexes
-indio_dev->channels[] directly with the single io-channels cell, placing
-the differential inputs at 4 to 7 and the DAC output at 8.
-
-Commit "dt-bindings: iio: adc: add NXP PCF8591" instead documents AIN0 to
-AIN3 as channels 0 to 3 and the analog output as output channel 0.  As a
-result, a DT consumer requesting io-channels =3D <&pcf8591 0> always gets
-AIN0, and the analog output is only reachable at undocumented index 8.
-
-[ ... ]
-
-> +	ret =3D devm_regulator_get_enable_optional(dev, "vdd");
-> +	if (ret < 0 && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
-> +
-> +	ret =3D devm_regulator_get_enable_read_voltage(dev, "vref");
-> +	if (ret < 0 && ret !=3D -ENODEV)
-> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-
-[Severity: Medium]
-Should pcf8591_probe() also request and enable the optional clocks
-property from Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
-
-On boards where EXT is tied high and OSC is driven by a
-software-controlled clock, the external oscillator clock is never enabled
-(and may be gated off by clk_disable_unused()), preventing A/D
-conversions and D/A auto-refresh from working.
-
-Calling devm_clk_get_optional_enabled(dev, NULL) before chip init would
-keep the clock enabled and honor -EPROBE_DEFER from the clock provider.
+Also, the commit subject says "Attach partition fwnode to the block
+device", which contradicts both the commit body and the comment here
+leaving pdev->fwnode unset.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-iio-pcf859=
-1-v1-v3-0-ea1c1e66044b@qq.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-block-as-n=
+vmem-v17-0-ffddcc5eeb74@oss.qualcomm.com?part=3D1
