@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102221;
-	b=lQBoe7iQ648h0Uhxjmd9Wq8v8sJ7lOOBbehe4tZem3cT91yihBFb/Yxv//3OFdcGqQ18
-	 yZFyyMSf6J7cxL6K1Ls+oy50h5HrhCOA4tGcFTbimYF2kEMew5bDbJZeuaYX6EuAsNoR3
-	 OV9LGv5IY5gIGNyDCiCtieUTVOxqLWCeKM2ifXMYyZc+jt6Pa42XuayojCW28NZXChR8o
-	 ttK2YS/ARFvLCU30GQaOpPwnFJL1s4PZ101/ltdtwloSdUEm82D2uphRjASAyGBfIOVkq
-	 SXw1otJdtq/XvnSuO2DfefCfBTieKLu2CbAXVFPOhQr7HWprr/1Uk4TJhaXFpYyWwpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102221;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=P38upJBOeG7zMK2Q7B4+F19HcTCdxHq4onrmXxMsdKc=;
-	b=LCo3mY/Rb4H3kMauc/qpgZxab5YIkV5XzC4bE4qRLI0IWRMkU26dYEsRGE8hZ6xwnHl1
-	 TZ0m2w9Z40SxYxV7AVXRDJlhZFrUryZL+Mtm32/qs11hqXXXlc8NjzKTAxJmT/9TTbQQJ
-	 +RgprcB/bRZclMBUaUUDoPYO31NssnsH6yiJPNpNpJ/dxiFemwlz6l7V43ATO4CffyDS4
-	 f3HhKN5tGzkmGa0RWU+ZXggQYOCfI3XmMzOuHPVZpqlohd3iYewSvEJc5QHfiLAeRUnWa
-	 JLJAJTERY4R+3f1I6bqqBSIja/hyQLnThaURgoGD2uvN0xWUla4YV2603LuLGfbiMxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCZnG5IY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797104169;
+	b=UDkg3VaSYQWd4isojpRP/MTvZJwDrYSRSERRxM684FHXYddq8566/XpNtc0xOOU5/j5n
+	 gj9HR/8lifr2OVD7lmTM5PVAMrWTzgI6jSN5hpQrzVAJ1Q3UlDSOLcNwD3pwUIDPK/BB3
+	 CpP7ngahT7+jiSyKIE0IoBk5OT4Efispgaxs2DDfZ9aNFzSaqAVnPCgqTRYAq3p9GqL+L
+	 i/pSTX5zREYISdVe89AplKp+TRKj2PE9HHCDKssBcK8vC6qlY7ZQ6vxQTposubyX0ZExS
+	 rSEAJF3RoLxQWN/xiJ/13LaRXxTpeqJBR8h9Yz3gI26ooir//dhD/qhafHPtt1l6deA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797104169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zZ6akVeAAM9N6wp1Leh0mfD/HkTIEKI37rjcSGap/LU=;
+	b=JZ9czNzEdfQQ2+4Xy9+cw22atboK5DrOx0Jz9PMcI1kY1DI9lFlksSet/e2vvurjdiiB
+	 YNhQEApSmBoewMX1G1XxApVmpVEeM2vCbRKAF+kV6uS/WUlUcbfhL4mYXTtN/gcr8STVT
+	 zoRcFfbGFFWB26SWm7d1T41BDEO6Q4DSsIunLfACOBQbYnWd6rXhm/j3+O4MuADHwO0QB
+	 xFUizSTv2HTw+shPR/f+t6JO1YjMoyOzKpoI13M/IpOcNNrTroy4EAAzQ0OXKQn4R2nel
+	 93XtIXQ7PEbhWaJE9BUmeAVT4PDhyeA1CagTYtM2Q2vmshQx22GIxv4lhc8HXUBm00A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivHAR7YJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8442D606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 19:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C677606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 19:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C677606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCZnG5IY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDBFF1F01562;
-	Sat, 12 Dec 2026 19:03:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797102221;
-	bh=P38upJBOeG7zMK2Q7B4+F19HcTCdxHq4onrmXxMsdKc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hCZnG5IYHPoCO0FUTG0lFYpZ/52++XQT4KFKpHJo1AcHExW297XcvP5eYQVQqA+aa
-	 pdEA5ISSi5sHZv8Ub1jGCh2PFgzMkKhajyTrDDNNRNVKigi/Dr5Nv7+zF+1B4/WtYn
-	 QwhI2+4Jx96f7GAp4krD7MRUVfApB+pgxAZFBQQ8LnAwt70Rzn+mc1uQg10gS0CHBT
-	 NieO8pGqeGF2J8B5PHYs71JRhu7puuLTllqQ9DhwzXyHj1zMGVn7txJ91qeiFUXlwy
-	 YfYWGDLYL2SJLkKmte0iYrX0Gw/9e+L6fJdFJ2LqQYaJdJndu8AWUyzwDH0hz/NxnF
-	 oYkgyV9exHXcA==
-Message-ID: <sashiko-outbox-265933@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 22/23] drm/bridge: synopsys: dw-dp: Add audio
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivHAR7YJ
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70b875f6f13so2427290eaf.0
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:36:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797104168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GaAQgvpWtzv+y8NsvtckJg3JPP/gKb4p4tubmLIp5r0qpUbJ/gyY1vYv01PfNo5XL8
+         1B6ewYsid9INyIVQqHMaYX/rRQp7kErTQUlWMXrp1B5WM9QAUmNqVEpvBBYJ46PcJpOf
+         CfGAHxPAHX88mNZy2HYc9OOB6MY5rDeRm+xUOuUZvqW2aVphhNa+iZ7OyuFW6sFpOGKT
+         /9oJOk24iW+Cep+LSC9grj/WFyF7yYjuSV/NsFHY6i6r1b+hzpLv6KSrg2RbuTTi3362
+         AinOwSKDuOfHqLFy+a54/Kjm0CZiZDoGJJwnsI60tuXvnM9MIo9p8cyocgHHzWeOfSoI
+         ngrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zZ6akVeAAM9N6wp1Leh0mfD/HkTIEKI37rjcSGap/LU=;
+        fh=JW7e/AOAge/sAzNgd0/aXH3K7GQVg4Qx3zDvqv/fIY8=;
+        b=SLe4idoxxuG+cq8D4PqC4CH5+iZrEEFfCX2CmnQm4/hUg6xz5gAT+sBeUNfAp0x6k0
+         N9J0HaTDta8OdP28aHBtwreO822kAV1UT4/f/WaTzIE/LW0JUiKzmzjM3TADgAd49k/+
+         KdL3Wju3r0ajL7LEqYUyLs3uxeMmq7gr9DLa/J8Nh9L1cHQbUX4jGU0snvtufU2tWJ7r
+         bdbiXIFTOZ0mY5tE2QGybHqOiwthsPyb9lE0FGM8TvLuDWpamm2Swwr21aoMu0uB/2rc
+         BunHnKXHgihIs38nolpYGef5B5ZAJD9bzRUt1px0nyNGmB+PFBMGaXgIIuEQdvEzEVps
+         jzwA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797104168; x=1797708968; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zZ6akVeAAM9N6wp1Leh0mfD/HkTIEKI37rjcSGap/LU=;
+        b=ivHAR7YJ37zzb3t3yYR8oEkhLRsY7fAjfcTbzR/c/7QPKVdO6XFk9NH/8PVXx6Fn8G
+         /rkzqF3x3WIjutolURxt3DzVn6aB7mPQye5I1AOuiPtaa66Nfz/MiGqrn6auB0iRTmov
+         7PM8s6/FazViZsOwUUQ45T8rEg/Fz+DIj9WTo8nRdDG7Ss+7Cw/WCciaGfLMNTr18LQG
+         IvfPgNNPXZk8DRpr+9yrUPcYTcux4BAif7Y9EkkEHEMhJ0e/d5CkxGPdL1IB2R84Lt1A
+         b2cnO8KI+YRQ/Hjv5gJ30VUeFHASmmefupCvzZdWSCh1Y66IZrE0y7V64S2hbdbuVG7c
+         1hhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797104168; x=1797708968;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zZ6akVeAAM9N6wp1Leh0mfD/HkTIEKI37rjcSGap/LU=;
+        b=10G80RSEMP5mOuGmUnf9Lq199wRBx0SqtyyCno2VJJ5s9Dhowo24Vd8j6sr8Mz6HpL
+         Zdurh1quomCFVvCeLkjMZkELqjVo+PxUC306ZbCbRPLsBlBdI0SGbnCBTB/ptpKG46EF
+         moZLV7aoYomvB7E0czsICrP3iNm5K4erZ6xFQnMh2ijUEVn6Xf7k9P6S9fSReog64g8b
+         Q84WtHX1XTYUnIj6LrxLMgkBNrxYOahA9zCmgjPkVEOWoVscWjxGIdImxKwwdQWxZ7/a
+         WjqqNZMKWOdUU9G+FPjlkkmIn/CMlVQaHEhTqIFeOOv/OFGGpmLD1MTCykO/ea/0URQb
+         eQDA==
+X-Forwarded-Encrypted: i=1; AL+hErH3xrnHBoqR8LLH83yvzHwPLW3w/lVjybL+faD187e/os2RSmO9Hdai9nQe4Vgjfg6QW6G9VPiy4S4Z@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YR0vmMefN6Hv/6diDYF5TFJrnlGt5uJV+RqR7u57HJ3wp5Rjp
+	1XZ/8YX87ivNDqm7jLD6qzfnCzr5hvyB9E9R7EzWCFBYlxQKFG9/AHwPJ23E8dvIoG+tW8EHufK
+	dQldK81p2ivdKXdFar+Y5CCrvAaA1DV9nXePC
+X-Gm-Gg: AZFdTZfTVzl4QTrMQ9uO7S+EdP7ZDEjYVoVvzgfgnMla1a4+u9zIvG5LV14vFYU8Ynv
+	j9DAbPq9SmZUBywQXBFSNFc+A5oWvDI5e+dHw4tyvuN8aGXeNFdoPGDFd/TtUUkVHGROz5V2OKH
+	eLnPSdKyrAohMKOiEDVEaaejCgbtsEm34p/mjE5Gk2npvxCBkf/yLVdA+pvHlhvNNu+Yus91QdG
+	+9Tmayfc72BP/Pke6dyugYMV6gnwRcCY9n6ZuZbZeNi6xOKC4xOJlylGs0GsnxJAkzL+z4n4Lr2
+	3mJmWnksAk3Gmnqof5Eg4r69FsvbxnFR9aSlRHm+Hy3WjeOjsagZiP6LCW1Vb02ht+kiZ/rJQjY
+	VNxfhWo0wYha20clyC/5+DbtetXh1By97kqENnIdGCkJ6KI58jDgMO5UFh4QaJb7WSRol5TGe0g
+	gH1SA+JD+c78E=
+X-Received: by 2002:a05:6808:c138:b0:572:5cdf:78d4 with SMTP id
+ 5614622812f47-57fea235867mr3074284b6e.66.1797104168173; Sat, 12 Dec 2026
+ 11:36:08 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,266 +105,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 19:03:40 +0000
+References: <20261211223853.1543818-1-mmyangfl@gmail.com> <20261211223853.1543818-3-mmyangfl@gmail.com>
+ <sashiko-outbox-264713@kernel.org> <3173f4e1-73b1-4c4f-b061-45bcb29534db@roeck-us.net>
+In-Reply-To: <3173f4e1-73b1-4c4f-b061-45bcb29534db@roeck-us.net>
+From: David Yang <mmyangfl@gmail.com>
+Date: Sun, 13 Dec 2026 03:35:32 +0800
+X-Gm-Features: Aa3M54qMb8TYL3cyoHST3eS7mTEgVVu2lMWmGPqapRorDSUiU3G2fpW8uZq7-58
+Message-ID: <CAAXyoMOgxv8=kVjs8v0KFT-nDiF3aTWYyjKnR=H1rbzm4Y91fw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/4] watchdog: histb: Add HiSilicon STB watchdog driver
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org, 
+	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/bridge: dw-dp: unlocked drm_edid_connector_update() in
-  hpd_notify
-- [Medium] drm/bridge: dw-dp: missing Kconfig selects for DP audio
-  helpers and codec
-- [Medium] drm/bridge: dw-dp: stale ELD and missed refresh in
-  dw_dp_bridge_hpd_notify()
-- [Medium] drm/bridge: dw-dp: UAF in DP audio callbacks after device
-  unbind
-- [Medium] drm/bridge: dw-dp: audio clock left enabled in
-  dw_dp_runtime_suspend()
-- [Medium] drm/bridge: dw-dp: dw_dp_probe() advertises 4/6ch I2S
-  rejected at prepare
-- [Medium] drm/bridge: dw-dp: audio_lock inversion in
-  dw_dp_bridge_hpd_notify()
-- [Low] drm/bridge: dw-dp: duplicate EDID reads in
-  dw_dp_bridge_hpd_notify()
---
+On Sun, Dec 13, 2026 at 2:33=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> =
+wrote:
+>
+> On 12/11/26 15:00, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 5 potential
+> > issues to consider:
+> > - [Medium] watchdog: histb: rollover race in histb_wdt_get_timeleft()
+> > - [Medium] watchdog: histb: clk_enable() in atomic histb_wdt_restart()
+> >    risks deadlock
+> > - [Medium] watchdog: histb: clk_unprepare() on enabled clock during
+> >    nowayout unbind
+> > - [Medium] watchdog: histb: double clk_disable() in histb_wdt_stop()
+> >    during reboot
+> > - [Medium] watchdog: histb: TOCTOU race re-arms watchdog in
+> >    histb_wdt_set_timeout()
+> > --
+> >
+>
+> Too many issues reported by Sashiko for me to even look at details.
+> Please evaluate and fix, or explain as comments in the code why the
+> problems don't apply.
+>
+> Also, please consider using a less generic name for the series.
+> "STB" is way too generic, and the devicetree patches suggest that this
+> applies to a specific Hisilicon chip, not to all Set-Top-Boxes (assuming
+> that is what "STB" is supposed to mean).
+>
+> Thanks,
+> Guenter
+>
 
-commit 3b92ad7d1e94a94b0688c1f5d3f2e917395be3ac
-Author: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-drm/bridge: synopsys: dw-dp: Add audio support
-
-This commit implements DisplayPort audio support for the Synopsys
-DesignWare DisplayPort controller, adding I2S and S/PDIF audio callbacks,
-audio infoframe SDP transmission, and HPD audio plug notification.
-
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/br=
-idge/synopsys/dw-dp.c
-> index 7c528461ac1d3..af54f74781e36 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-
-[ ... ]
-
-> @@ -1694,6 +1726,264 @@ static int dw_dp_link_enable(struct dw_dp *dp)
-
-[ ... ]
-
-> +static int dw_dp_audio_prepare(struct drm_bridge *bridge,
-> +			       struct drm_connector *connector,
-> +			       struct hdmi_codec_daifmt *daifmt,
-> +			       struct hdmi_codec_params *params)
-> +{
-
-[ ... ]
-
-> +	ret =3D clk_prepare_enable(dw_dp_audio_clk(dp, audio_interface));
-> +	if (ret)
-> +		return ret;
-> +
-> +	dp->audio_infoframe =3D params->cea;
-> +	dp->audio_channels =3D params->channels;
-> +	dp->audio_sample_width =3D params->sample_width;
-> +	dp->audio_interface =3D audio_interface;
-
-[Severity: Medium]
-Does system suspend leave the active audio clock enabled when a PCM stream
-is open?
-
-During system suspend, snd_soc_suspend() suspends open PCM streams without
-calling hdmi_codec_shutdown(), so dp->audio_interface stays active.  In
-drivers/gpu/drm/rockchip/dw_dp-rockchip.c, dw_dp_pm_ops uses
-pm_runtime_force_suspend(), which invokes dw_dp_runtime_suspend().  That
-disables aux_clk and apb_clk, but leaves i2s_clk or spdif_clk (and
-potentially its parent PLL) running while the controller is powered off.
-
-Should dw_dp_runtime_suspend() and dw_dp_runtime_resume() disable and
-re-enable dw_dp_audio_clk(dp, dp->audio_interface) when audio is active?
-
-[ ... ]
-
-> @@ -1826,6 +2126,30 @@ static const struct drm_edid *dw_dp_bridge_edid_re=
-ad(struct drm_bridge *bridge,
->  	return edid;
->  }
-> =20
-> +static void dw_dp_bridge_hpd_notify(struct drm_bridge *bridge,
-> +				    struct drm_connector *connector,
-> +				    enum drm_connector_status status)
-> +{
-> +	struct dw_dp *dp =3D bridge_to_dp(bridge);
-> +	bool plugged =3D status =3D=3D connector_status_connected;
-> +	const struct drm_edid *drm_edid;
-> +
-> +	guard(mutex)(&dp->audio_lock);
-> +
-> +	if (plugged =3D=3D dp->audio_plugged)
-> +		return;
-> +	dp->audio_plugged =3D plugged;
-> +
-> +	/* The audio codec reads the ELD on plug, so update it first */
-> +	if (plugged) {
-> +		drm_edid =3D dw_dp_bridge_edid_read(bridge, connector);
-> +		drm_edid_connector_update(connector, drm_edid);
-> +		drm_edid_free(drm_edid);
-> +	}
-
-[Severity: High]
-Can calling drm_edid_connector_update() here race with mode_config.mutex
-readers and cause a use-after-free on connector->edid_blob_ptr?
-
-drm_bridge_connector_handle_hpd() (used for USB-C OOB and bridge HPD
-events) releases dev->mode_config.mutex before calling
-drm_bridge_connector_hpd_notify().  drm_edid_connector_update() requires
-dev->mode_config.mutex because drm_property_replace_global_blob() drops
-old_blob before updating *replace:
-
-CPU0                              CPU1
-drm_bridge_connector_handle_hpd()
-  mutex_unlock(&mode_config.mutex)
-  dw_dp_bridge_hpd_notify()
-    drm_edid_connector_update()
-      ...
-                                  drm_edid_connector_property_show()
-                                    mutex_lock(&mode_config.mutex)
-                                    edid =3D edid_blob_ptr->data
-      drm_property_blob_put(old)
-      *replace =3D new_blob
-                                    memcpy(buf, edid, ...)
-                                      <-- use-after-free
-
-Concurrent drm_bridge_connector_get_modes_edid() can likewise double free
-connector->display_info.vics or double-put old_blob.  Taking
-dev->mode_config.mutex inside dw_dp_bridge_hpd_notify() would also
-self-deadlock when entered via drm_bridge_connector_detect_ctx(), which
-already holds it.
-
-[Severity: Medium]
-Can connector->eld stay stale on disconnect or stay permanently empty after
-a transient EDID read failure?
-
-On disconnect, dw_dp_bridge_hpd_notify() does not clear connector->eld via
-drm_edid_connector_update(connector, NULL).  If an ALSA stream opens before
-userspace probes modes, hdmi_codec_startup() calls
-drm_connector_hdmi_audio_get_eld() and copies the stale connector->eld back
-into hcp->eld.
-
-On connect, dp->audio_plugged is latched to true before
-dw_dp_bridge_edid_read().  If that initial read fails transiently (for
-example on USB-C OOB hotplug before sink AUX/DDC is ready), or if the sink
-EDID changes while connected, the plugged =3D=3D dp->audio_plugged check sk=
-ips
-later refreshes and leaves hdmi-codec with an empty or stale ELD until a
-full disconnect and reconnect cycle.
-
-[Severity: Low]
-Does reading EDID in dw_dp_bridge_hpd_notify() duplicate the full DP AUX
-I2C EDID read and PHY power cycle on every probe and hotplug?
-
-Because dw-dp does not set DRM_BRIDGE_OP_HDMI,
-drm_bridge_connector_get_modes() falls through to
-drm_bridge_connector_get_modes_edid() and re-reads EDID immediately after
-drm_bridge_connector_detect_ctx() already read it here.  On long-HPD
-connect, drm_helper_hpd_irq_event() also holds dev->mode_config.mutex
-across this extra AUX I2C transfer.
-
-> +
-> +	drm_connector_hdmi_audio_plugged_notify(connector, plugged);
-> +}
-
-[Severity: Medium]
-Can holding dp->audio_lock across drm_connector_hdmi_audio_plugged_notify()
-cause an ABBA deadlock (or AA self-deadlock) with card->dapm_mutex?
-
-CPU0                              CPU1
-----                              ----
-lock(&dp->audio_lock)
-                                  lock(&card->dapm_mutex)
-lock(&card->dapm_mutex)
-                                  lock(&dp->audio_lock)
-
- *** DEADLOCK ***
-
-CPU0: dw_dp_bridge_hpd_notify() -> drm_connector_hdmi_audio_plugged_notify()
-      -> plugged_cb() -> snd_soc_jack_report() -> snd_soc_dapm_sync()
-CPU1: dapm_power_widgets() -> dapm_dai_link_event() -> snd_soc_dai_prepare()
-      -> dw_dp_audio_prepare()
-
-When an ASoC machine driver attaches DAPM pins to the hdmi-codec jack and
-connects the DAI through a codec-to-codec link, snd_soc_jack_report()
-acquires card->dapm_mutex while dapm_dai_link_event() invokes
-dw_dp_audio_prepare(), dw_dp_audio_mute_stream(), and
-dw_dp_audio_shutdown() under card->dapm_mutex.  Releasing dp->audio_lock
-before calling drm_connector_hdmi_audio_plugged_notify() would avoid
-nesting ASoC locks inside it.
-
-[ ... ]
-
-> @@ -2386,12 +2722,26 @@ int dw_dp_probe(struct dw_dp *dp)
-
-[ ... ]
-
-> -	bridge->ops =3D DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_=
-OP_HPD;
-> +	bridge->ops =3D DRM_BRIDGE_OP_DP_AUDIO |
-> +		      DRM_BRIDGE_OP_DETECT |
-> +		      DRM_BRIDGE_OP_EDID |
-> +		      DRM_BRIDGE_OP_HPD;
->  	bridge->type =3D DRM_MODE_CONNECTOR_DisplayPort;
->  	bridge->ycbcr_420_allowed =3D true;
-> +	bridge->hdmi_audio_dev =3D dev;
-> +	bridge->hdmi_audio_max_i2s_playback_channels =3D 8;
-
-[Severity: Medium]
-Is DRM_DW_DP in drivers/gpu/drm/bridge/synopsys/Kconfig missing select
-DRM_DISPLAY_HDMI_AUDIO_HELPER and select SND_SOC_HDMI_CODEC if SND_SOC?
-
-dw_dp_bridge_hpd_notify() unconditionally calls
-drm_connector_hdmi_audio_plugged_notify(), which has no stub when
-CONFIG_DRM_DISPLAY_HDMI_AUDIO_HELPER is disabled and fails to link if no
-other driver selects it.  SND_SOC_HDMI_CODEC is also a promptless symbol,
-so enabling DRM_DW_DP and SND_SOC without an unrelated driver selecting it
-leaves the registered hdmi-audio-codec platform device unbound.
-
-[Severity: Medium]
-Does setting hdmi_audio_max_i2s_playback_channels to 8 allow 4- and
-6-channel I2S PCM streams to pass hw_params and then fail with -EINVAL in
-dw_dp_audio_prepare()?
-
-drm_connector_hdmi_audio_ops leaves .hw_params NULL, so
-hdmi_codec_hw_params() returns 0, and rockchip_i2s_tdm_hw_params() accepts
-4 and 6 channels.  Userspace playing quad or 5.1 surround audio therefore
-succeeds in SNDRV_PCM_IOCTL_HW_PARAMS and fails at SNDRV_PCM_IOCTL_PREPARE
-when dw_dp_audio_prepare() rejects any channel count other than 1, 2, or 8.
-
-[ ... ]
-
->  	return devm_drm_bridge_add(dev, bridge);
->  }
-
-[Severity: Medium]
-Can ALSA callbacks use freed devm resources (dp->regmap, dp->audio_lock,
-clocks, and unmapped MMIO) if dw-dp is unbound while a DRM file descriptor
-is still open?
-
-CPU0                              CPU1
-dw_dp_rockchip_remove()
-  component_del()
-    drm_dev_put()
-    (fd open; connector alive)
-  devres_release_all(dp->dev)
-    regmap_exit(dp->regmap)
-    mutex_destroy(&dp->audio_lock)
-                                  dw_dp_audio_prepare()
-                                    mutex_lock(&dp->audio_lock)
-                                    regmap_read(dp->regmap, ...)
-                                      <-- use-after-free
-
-drm_connector_hdmi_audio_init() registers hdmi-audio-codec outside dp->dev
-devres and only unregisters it in drm_connector_cleanup() on the final
-drm_dev_put().  Because devm_drm_bridge_add() does not unplug the bridge
-and the DP audio callbacks do not guard device resource access with
-drm_bridge_enter() and drm_bridge_exit(), ALSA can still invoke them after
-dp->dev devres teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-synopsys-d=
-w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D22
+It actually applies to all Set-Top-Boxes, only the devicetree is
+trimmed to one chip per request.
