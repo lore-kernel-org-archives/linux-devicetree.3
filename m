@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797037001;
-	b=Yz51thWixFPhF+TFon+27fIr614JkMGIbjWtaMq2I0CHw2LzviNpxUoAMcvGIj93C0ry
-	 3x8kChly1WRhWh3kLjK3J94+0tOZ5MKHNcmYcgetcFtBZ/zch/KyeGIKNp2fcod1G6n7E
-	 x6+c02KsACT7CKZThxSNMRN8x9rkn0ULxxl+fvjM+aADegeCtY67zKKYpbTSe5OE2KOUy
-	 0j28dJ8CWjwLcKYrHVtH1xtkXJHXwN1abs8T0bVBpE8VUoofAxNHfsQlyRUX+UEcmGDAo
-	 oZ8bedI+O34Ce1LP43L+v4xvp4VDbOc4PtuiG1a99UnQI416REhEfbMqEwcIT8kC4ig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
-	b=s9k73yGC1bk7NETcSpkQCTA0vpUc6KyyWGeZ2Lq9lGkYhjJ5IqCBWfzVQKY8CAnmcezS
-	 lg3lb21s7gE9mj59rQjzkuSKY6LQrInAmOtVEBo8VZRJOJHpk0kjtjNJtTCYUAif0yW1P
-	 vXsThR4/7saE+Ip2ubLSG9eSA3FJCni8G6gy4G5Q4KMZ9qdnDIorHz0HbYPdxXWvAbMQI
-	 H63jBDGPmuasexbLheeE4PRFjZzXnPo4tbsP2hOP4KRwAds3eQl/+p9m6aHFb/mzzDK2/
-	 e2Fr/5l/yi/5vsN6mnCQ1udjkfjL32k/q2LjheVegDOs/A3TJcTvIJbKgXhqdCywEKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwfWMAOR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797037689;
+	b=VcMywIQ9Y13vax3Y+gcFCimyYervYB4Y36YAW+ydktI1NCN30joBk9tiMgbHfvtlidIA
+	 50MJ/RgqlCxWETuwba1UkgksjXyehFOzhbYjiSRx0a958+sn8H49Lm36eV8snV1O/pol8
+	 1uK5Gmh1vyeooJBBC/Q1a2l3gdYF8ez4/iAkFUhILazXMyaXGw6V92zQSKsh65zBv85mI
+	 lSeymN51OyJBSgJxpYMBzJHxAUPzjCFOfdULRnYnf+vhyPl3XSoV89WObHT1eqxiK97R2
+	 vcoOXVbeQiqYfICZG9P/YlspumHd3MeLFjdEfnkDYVEJJ7Osi4JHNFG39nj9FcOReNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037689;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fzWkFo98axkv6eowJkYc98z/WcNQG0Ge0iviqKkYDKY=;
+	b=VFV1JvDYSubgBGcFdfY1FOZ6hM4HNRQEqicZCTgxJDp3dztH0LJLV3AF2oneyNCYcBYl
+	 rleSSRMMD/aS1k/sq4lpA1wiU5dyxEtOOuP4na5X1Fk0gjuL6oeYBT8/5IpJuV8x69AxX
+	 /QymkxGHbzV1tw5qXrwub5+qnxyr8m4WstoU4fG3sNfuqg5UvB6hBk5MbVbta3eNjdFkT
+	 9hj1MHpdw168ERUhTa7BsyLZGHoG2vczDUOQ4wc3u6jS/p105D3V4zzpdQczrlNVYwsZQ
+	 22CTgFsCvWPsQqqOUnmT8XMWBQ/23SCvnLucD6VT7mVyVsgc9HDBAOVh5gwBgLH7pSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=je9Bq5oS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AFB606A327
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 00:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AFB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DEC606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 01:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CwfWMAOR
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4d07494b0so13535077b3.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:56:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797037000; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ol8BZ4nGjmXFVUme06B8W6jz+10jSQ2WqcIRUh1RobjGlAm6yusgaJvlsYq8lloH04
-         Nd35KYKAgNvWw/0+ShWzM6vYJqZAYoamKnD5o53u6ECQaTwz4d0mYE3nwEUZ2fRd35ok
-         S9KnqctoBgQT8iZ8pdBOlml6X7rtrrchWXRNaFUhyEikJFDxHogvKHk+z1u4gadBX089
-         /NNc4W+7lcUf6BQoUJEEgBRFplh9JDs0J/NX2O3hATXGcQddZNwI1N3ZGibhCTLWHoJB
-         pmP8Itp6RoBCYJfqFcseqIkgJvVOpCwrIS6zTomSbFlwL9Ps2dCt1ePWSCv8Lh+cUPMS
-         kGGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
-        fh=6VV9oB2kbFvdZHo6U2XzoyMK21TV63NxP0/wEg8TgKo=;
-        b=jnsanFgFxE3cAPuvDT0qa2GwDWqNuPGHmdA23G47XufO8HTopdWRoEwDeeNDkXkjRG
-         Tq0Y3Dk96rymas4wsWhk8n6TBQKIWDy+LQSQlhzv9N8ZAH1ZD63Tr+v69nVFZk458aLR
-         Aj5z0A0QVDmQrelFgz+kMIZPZ3S3zdr7PRY9VBiSBRo0pWGKapLtNPlWfcCNp+9JpjTs
-         xOsPf41zZlUOmb6LVmAC5FG2DqSUwPIepbB6y5XJWtdT7CrrWDQn0glWhtgnvelu3ruQ
-         P/i1bU7FP0sRPlEQjIyUSzIrSZxGijxMI1myhrBUAe1HYPaWBuVBvM2Npxq1qLmRpSw6
-         re0Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037000; x=1797641800; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
-        b=CwfWMAORPQf0IkARn2/TTU+Kb5xHvIHEj2y3DcZQ+VV/uKVGg2+bIktWTP50ceG090
-         /7lLFgCINSP1vN2Pw/y0m8it0nM5Ms3/NWHcH8o683p23NPq9QUWj81WzqcrM9JsIKIm
-         mFL+yH63jtPA0Ht56k43Q1trKOcLs9UgKOJqqh3DM3yUxWvV/0/0gg7th9+iom92oo5h
-         QJZvk17/TOcHYDTZsJ+EQS7S8dUsl/qEA7XkS6iDllKX3SPjE90qdI9wW+Pc0AaNAg5z
-         6HzY6OHWdHWnKqa5oYMZUbWaOPXHXt/rmFJBFEuQiFLwndLji4oQ9Zj7J1lCJHEZkhCO
-         MWmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037000; x=1797641800;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
-        b=MeE/qnGsRW9OE2BrjWDV0XcBbtBDFJ0RtliBGocJi7TfJF8lqkKlGbXaWi0DYw+ACN
-         fmZIynbjwLJ5eBL5Q9JYL+gQcX9+AKsh9XurTyGOOiQeSkTkq+rRKUmvwNXanWO2DXLr
-         JAmTFGei1qF1mPew3K/do5fmfoOUcMvdKSsR6FE5Ka/YLOuMLrNt0mAX8oNrymKEOww7
-         xqRBHaR09Guyl178I7s/Cc1/H4tvAQ1YfGtINmpYWjJjDdoQ4AuvjfkzHnBMgg44I7Y9
-         VwdRFdmuxByosgb1qnOq/brMyYBnSVIbJHFUgVdOp7NNjbSgYHz2tbiowONGVD3Gfqzp
-         g1wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHp7BFBXlAQTdx2fj+R473ZEFrH0Ocz2uVAqtqmM/+Q7xZ/2LwGSQXl4kEoSveZdHZ4HJaph//P19z/@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoXPND9lzrLMLsDvvuDd6Y8+Cw93DnjylMO5XFJlvUc+bhjgFv
-	nELV3spKdpiMTV77b3MugW/LBC6xnNZZ0fCh5FUgfQwTxd8AQWR+ci0I4MKU2wiCG/54Ri3vLzP
-	kEEnT9IAY5BfrSWuuYp4lY/B9agTFrg==
-X-Gm-Gg: AZFdTZcaiJan4NY2njZe0bLp9sNpKCxHZkOsBQiI9nG9QAi296qgfG1yFmtP4jSGRtu
-	5Jo9QgsGr4JWlxB5EC6C829Z5+G9l0wn0UiAkOpQfc75vKVd4gqzhxlbrqN9nrOGfbTODBxYpCX
-	l2axjUp8/my/mXFanNMt3PvhtA0GgcMZtFzje0t+aWYj7mWvoyiPq7EWTjtkYI9d3UxPWA7U/px
-	oM4CLaYLrpzxAD2wNqrd6YSzo88BlDcXJao7hX0Q9hbvZQF+CFoAdgfLdWf499Boy/xdtZ/YhKg
-	AfnGElhTskOQRJl+5A4a9oLRMcnqf7y0XnvbRZttcVX2ogjXqf0J8mxKgRasLwIaUbRB/J4Cgid
-	LfUbIb5bYw6fwx6cs5scvBSZqSRvlvbf60mXW8tao10fGTQTKQW+0vNirTXKYqYy0RvzAJeP6Up
-	UQFkPh3vQsN8SRE3u1XsxhoHeR67WoYD7RN6gWIWSyAck9SPWohjbmVuSIPg==
-X-Received: by 2002:a05:690e:4011:b0:67d:a565:a57f with SMTP id
- 956f58d0204a3-6805e65fc40mr470225d50.6.1797036999808; Fri, 11 Dec 2026
- 16:56:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=je9Bq5oS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CC51F00936;
+	Sat, 12 Dec 2026 01:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797037688;
+	bh=fzWkFo98axkv6eowJkYc98z/WcNQG0Ge0iviqKkYDKY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=je9Bq5oS+qBpDS15IS+h2gThgIgc+Ano6XrPlqP91C4Cgh6xnRS5g8QGIAxiMKhVD
+	 97MdttFkFHRppEmDmUpSTfhYHldKgBwLZQjxYA8+2KxQqC1YTk1JjXPZW9pHN66FYX
+	 dKCuva4bYqjgmue/1/p6wHzcTA173lMh+iXxSTegJ7++1dDBae8xCDkCRKH5SlWwb5
+	 3V25irnh28CrVeZwUEJrCdUOjYAcxRF5Xtky2DKIumhIhTdzkWpihgbri/YvBz7100
+	 wj1LAzZ2WGzl8/O+VaC0Vc+tnb2n5x8Zc0Lxz+ktUhSrbE+3V2D7c8//cjr/79FNvZ
+	 conE48DCYC/WQ==
+Message-ID: <sashiko-outbox-264852@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH iwl-next v4 2/4] e1000: use phylink for a CE4100 fixed
+ link
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev>
+References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
+ <20261210-e1000-phylink-v4-2-849aa0a0bf52@telaak.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,34 +61,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
- <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com> <LvYxWYr2RQGcc4T2_oG6ig@gmail.com>
-In-Reply-To: <LvYxWYr2RQGcc4T2_oG6ig@gmail.com>
-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Date: Fri, 11 Dec 2026 18:56:28 -0600
-X-Gm-Features: Aa3M54q-7CbsMnhhhZa4M4RleScWZTiRe55GD0l3kebB5KEDvb0jHE50pjODkO0
-Message-ID: <CANxy8yQG6rE0F-T8w+vg+8HvPHUCOksKH=d3wOkG+t_quzW+=w@mail.gmail.com>
-Subject: Re: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
-To: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, Andre Przywara <andre.przywara@arm.com>, 
-	Paul Kocialkowski <paulk@sys-base.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 01:08:08 +0000
 
-On Fri, Dec 11, 2026 at 06:31:53PM +0100, Jernej =C5=A0krabec wrote:
-> > +/* DCDC6 is not connected */
-> > +&reg_dcdc6 {
-> > + status =3D "disabled";
-> > +};
->
-> This node is redundant.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] e1000: unmarked NAPI reads of link_speed and tx_timeout_factor
+  under phylink
+--
 
-Thanks Jernej, I agree to it.
-I will drop the node in v4 and keep only the comment line.
+commit 2d8ab3639c27f659816719cec110666f1bb3aa00
+Author: Joseph Telaak <joseph@telaak.dev>
 
-Thanks,
-Rajan
+e1000: use phylink for a CE4100 fixed link
+
+This commit adds phylink support for CE4100 devices with a fixed-link OF
+node, routing link state, ethtool link and pause settings, and MII ioctls
+through phylink instead of e1000's own PHY code.
+
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
+ethernet/intel/e1000/e1000_main.c
+> index a52fff0259a17..9151f60e9f8d7 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
+
+[ ... ]
+
+> @@ -901,6 +943,130 @@ static int e1000_init_hw_struct(struct e1000_adapte=
+r *adapter,
+
+[ ... ]
+
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
+> +{
+> +	struct e1000_adapter *adapter =3D e1000_from_phylink(config);
+> +	struct e1000_hw *hw =3D &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	WRITE_ONCE(adapter->phylink_up, false);
+> +	WRITE_ONCE(adapter->link_speed, 0);
+> +	WRITE_ONCE(adapter->link_duplex, 0);
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+
+[ ... ]
+
+> +	WRITE_ONCE(adapter->link_speed, speed);
+> +	WRITE_ONCE(adapter->link_duplex,
+> +		   duplex =3D=3D DUPLEX_FULL ? FULL_DUPLEX : HALF_DUPLEX);
+> +	WRITE_ONCE(adapter->tx_timeout_factor, speed =3D=3D SPEED_10 ? 16 : 1);
+> +	WRITE_ONCE(adapter->phylink_up, true);
+> +
+> +	if (adapter->phylink_tx)
+> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+
+[Severity: Low]
+Should e1000_set_itr() and e1000_clean_tx_irq() use READ_ONCE() for
+adapter->link_speed and adapter->tx_timeout_factor?
+
+e1000_open() enables NAPI and interrupts before calling phylink_start(),
+and e1000_close() calls phylink_stop() before e1000_down() disables NAPI,
+so e1000_clean() can run concurrently with e1000_mac_link_up() and
+e1000_mac_link_down().
+
+While e1000_update_stats() was updated to use READ_ONCE(), e1000_set_itr()
+still reads adapter->link_speed directly and e1000_clean_tx_irq() still
+reads adapter->tx_timeout_factor directly without adapter->phylink_lock.
+
+This causes a KCSAN data race against the WRITE_ONCE() stores here and
+leaves WRITE_ONCE(adapter->tx_timeout_factor, ...) with no paired
+READ_ONCE() reader.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-e1000-phyl=
+ink-v4-0-849aa0a0bf52@telaak.dev?part=3D2
