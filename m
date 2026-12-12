@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089885;
-	b=ZwJADgbAdSAx55aPzovKvaKdQxnCFge7xbxWc2M6dr0w8/8h550tatr1kEWHuipBdqxj
-	 ezd4tN+bvH9oKsYd+jEzgbw1gVGMGjbwf3Rm/lxkIls5iKs6GmcZFFwq6+QNRPygC9BcF
-	 j5ZuhJ+02tNNedIOaDmGYKz3lGEy4d6cxcF94U8JdLVlxV5Xq9mJfeBmiN9s7wJbINiNn
-	 wHQLNpNr2Ift5oze1nlPpI5KlPVEa74o161pR2hSVnV8ek8JhGtslISJc0hJFgg+aWla/
-	 6nIHqrJAOBIljwbmZvK3abubMU7DO6hMh//JywzZAv/nqOqy4AHycZAIfBABDSH37wA==
+	t=1797091054;
+	b=fqkQBvRsv9s6BiyxL2kckMLVklhMYruEjFznD02L27IUEbLNFuO3IxTwkQ2fNMMC5kLv
+	 +VSB4hL55Ydf6pAcsD8ObQ36eUXargRxYkjsSrYghTGBpb6smukwvpMHLOMyQYagK3d2A
+	 z7XIis+buSso1DJbQTKqTGB4dnYJj97U809TQHJWB+JOSNarIgFtEa4UI5Wz1j6kKF9Fy
+	 ghv2Aff7BfD/87yBWhDf7NmozviHUD8fG/vdWGI/WTLs1jHefE+y2jPo0uckvkebF31l/
+	 CUBmI0bEZLIabB6jHTqPcCq5IEgtAB4GLmhm7aDoKivzpkd4dpf9sfIi5w/Ln5EWO9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089885;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fHUmnMfdZidbZaFT+va7GKA2FtkHqY9fa/EsPQKeWsQ=;
-	b=MgRMjfLGTt3ZABiADiiZsk8ola+g6q3SQPxS2pt9ipeJjKAiJ2soyriqjGMzs2cib6ZS
-	 lhcyGgBPLjodfjz2tzS5cqQjBCRgN4OUcf4dyFMBWgrG6ZAXNf3wkCZB740CxCXNxWWlE
-	 MpGnsSDGUq0e5iG/xm4hPNJ8lNjswKG/6xzKZAFVsPsAmTL8eVK396OH1/0++0tmYTw+Z
-	 pP0gurL9TZtzruC/LR2VUE3XhWgTiHdOU+l0rz78uzUo+L1n8w5uqqEkl0g6cxWy5gvnO
-	 SlqR0/tmW6SotxHpfuKzubhmcPWHALOwq2xjbhbS0V6RlBf1ABQHcZpGdeS2ImshNAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091054;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
+	 References;
+	bh=X4o6W06VbsA0/8LPaagzmPDDjGWkQpgObSqMuR9CspM=;
+	b=ZvvrVu9aOVCjVEpiIECVM6zhqaOA9ZGOU0raXY/npK48oP/ZjNtO4iic6+yoVQt4VAS/
+	 GLAOXZt9wKHmpM7NSRS8Nf6N1fe5zXC452DsI+1njMmreZcYipQA07zt2DxCfxUIJROJu
+	 /Bksx9qAA3HgBlZ151REo939adlqgi2S/8GCqtYITcXQzhT0zlwxULanTeDODfsT2o9Zt
+	 0zfrM290C314oWZfi84rFjv3XhnDO605TWEa9bzGZ8VYhTEK5apq0xWQCLJN5aWRxQlIh
+	 u9W9opguSQc1HMI9iTGXKLi2qdlGODb1mPnOcU9aqdt3/TIuBlqgj2tO3pc+UY6NvQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmZQt98Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=maxwelld.cc;
+	spf=pass smtp.mailfrom=maxwelld.cc;
+	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=ndlZSxvt;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=QIEjNPsW;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC608606A329
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EE7606A329
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EE7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmZQt98Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821851F00936;
-	Sat, 12 Dec 2026 15:38:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089885;
-	bh=fHUmnMfdZidbZaFT+va7GKA2FtkHqY9fa/EsPQKeWsQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GmZQt98QT7Yn/e46Q8z4Q2h2+NsIlsTdq2SQCevJQ04D5yn3sx/RvSURV6mMSnBO0
-	 Z6/8jPIsYqYgDtmSikFexIGVnTtd9cfQr3Dxx/AiHCEpt0spggBTQox3hXHNguFq9X
-	 +MB3mWI9t/b6YIcJvnlpuOjZG7cRSZygicu5cqkbVA6WtZPkz7slX42739W6t5Y2Ju
-	 ysfsmlL6XYMTzK00Vic3MBwBOi5tZDJX7JiVnCVhHpkWOd3HcV/yXYL1SKh33L5mKh
-	 WFDUQNqzghHVodQ2+lALsWDySGqRWPctUV0QVPIi67WLKlFJoOmU1IKtfhzWhm7neJ
-	 odrR716+V13+Q==
-Message-ID: <sashiko-outbox-265743@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 2/2] block: implement NVMEM provider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-block-as-nvmem-v17-2-ffddcc5eeb74@oss.qualcomm.com>
-References: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
- <20261211-block-as-nvmem-v17-2-ffddcc5eeb74@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=ndlZSxvt;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=QIEjNPsW
+DKIM-Signature: a=rsa-sha256; b=ndlZSxvtsCbFA91RFhMTXRAHzAQPhKDED7K7R2HDDrSFFC3LfC9jxvWjTosOV5x2uy3vpIdnY9QFKcw1aMuwJ9Hhr4zoDQ85vH56Us4lIEtkkO+N7cAS+XymOjpCJ0OpyD2a26NLRtrl1qfuw0oUw7GoPsD24DSGfRGAKaRRNUashiMK5kDApDHTJklZn2+nTqWLjYmXxtCaMWtYXhmBAMSHrz0esN7ulqrV6PdbCZit3VjlQwAdoXtc4YQ4cGCqmDy62GbzzLMculJTUS1qlGLXiHERqCBHpJCfH6IfMVzW0cEXPPa/42owwxt8REol6kUG7Dd61rapndaGxMBTmw==; s=purelymail2; d=maxwelld.cc; v=1; bh=HYdKfZLF6ra2mOiKOMWn7TsuSLSlDAqDBmZFZU4/+po=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=QIEjNPsWerln723xloXWCeDlHX/JcHfZc3gD53rK8t1B88heDDbhr94sCx1Bqn1F2Ot9LoAqhLns3yNCngdErO1QFlkeWB3tLmKPO1kEI5D8yfx23hlIakNd/8N7vgcDCNjeD98WEp6CHkqaDEbZgAtR/i4+akvY9qhbqUQ8+XlyDW1T3hw0pZWkwe1aeoawyTIlCs371jXGj+qLgCQZUp+JldHmCa0Q0mca2hWoT2wpmDn/Gw/fWmzJg/qVwfcaoybx1jMjNFsckjQI4Csi4W5L2zIGNfD3lWkeSWBgBjiBLem9PaHNSGM4BLJ/pxE+4vBpye/PIC3yGQQp9l/r0Q==; s=purelymail2; d=purelymail.com; v=1; bh=HYdKfZLF6ra2mOiKOMWn7TsuSLSlDAqDBmZFZU4/+po=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1013395:40550:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1735301466;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 12 Dec 2026 15:57:21 +0000 (UTC)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,114 +52,181 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:38:05 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 09:57:20 -0600
+Message-Id: <DNIVLUZ8KNLU.1124Q1XO25EJX@maxwelld.cc>
+Cc: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>, "Guenter
+ Roeck" <linux@roeck-us.net>, "Aurelien Jarno" <aurelien@aurel32.net>,
+ "Maxwell Doose" <maxwell@maxwelld.cc>, "Joshua Crofts" <crofts@kernel.org>
+In-Reply-To: <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
+Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
+From: "Maxwell Doose" <maxwell@maxwelld.cc>
+To: <3514767322@qq.com>, "Miao Tianzhong via B4 Relay"
+ <devnull+3514767322.qq.com@kernel.org>, "Jonathan Cameron"
+ <jic23@kernel.org>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
+ <20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] block: blk_nvmem_del() waits on throttled bios before
-  blk_throtl_cancel_bios()
-- [Medium] block: bdev_del_partition() and bdev_disk_changed() lack
-  NVMEM busy checks
---
+On Sat Dec 12, 2026 at 9:24 AM CST
+Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
 
-commit 9ee9d61abafd04ae399d24b49b1f9d9f1e25ca5f
-Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> From: Miao Tianzhong <3514767322@qq.com>
+>
+> The PCF8591 is currently supported by the hwmon driver, although it is
+> an A/D converter with a single D/A output. Add an IIO driver for it, so
+> that the support can move to the IIO subsystem.
+>
+> The driver is based on the old hwmon driver, which is referenced in the
+> file header together with its copyright.
+>
+> The driver exposes all input configurations as channels: the four
+> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
+> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
+> voltage channel; its powerdown state is available as an attribute.
+>
+> The reference voltage is taken from vref-supply; if it is not available
+> (for example when the device is instantiated from sysfs), only raw
+> values are exposed. The optional vdd-supply is enabled when present.
+>
+> The module is named pcf8591-adc so that it does not conflict with the
+> existing hwmon module, which is marked as deprecated in a following
+> patch.
+>
+> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+> ---
+>  drivers/iio/adc/Kconfig       |  10 ++
+>  drivers/iio/adc/Makefile      |   1 +
+>  drivers/iio/adc/pcf8591-adc.c | 358 ++++++++++++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 369 insertions(+)
+>
 
-block: implement NVMEM provider
+Sashiko has some comments so I'll put them in here.
 
-This commit adds a read-only NVMEM provider for block devices and partitions
-whose device tree node describes an NVMEM layout, serving reads via
-bdev_rw_virt() while refusing exclusive opens and partition resizes.
+...
 
-[ ... ]
+> +
+> +static const struct iio_info pcf8591_info =3D {
+> +	.read_raw =3D pcf8591_read_raw,
+> +	.write_raw =3D pcf8591_write_raw,
+> +};
+> +
 
-> diff --git a/block/genhd.c b/block/genhd.c
-> index 251a5b07baff9..92f173e4e8813 100644
-> --- a/block/genhd.c
-> +++ b/block/genhd.c
+"Does omitting .fwnode_xlate in pcf8591_info mismatch the channel numbering
+documented in Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
+Without a custom .fwnode_xlate, __fwnode_iio_simple_xlate() indexes
+indio_dev->channels[] directly with the single io-channels cell, placing
+the differential inputs at 4 to 7 and the DAC output at 8.
+Commit "dt-bindings: iio: adc: add NXP PCF8591" instead documents AIN0 to
+AIN3 as channels 0 to 3 and the analog output as output channel 0.  As a
+result, a DT consumer requesting io-channels =3D <&pcf8591 0> always gets
+AIN0, and the analog output is only reachable at undocumented index 8."
 
-[ ... ]
+> +static int pcf8591_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev =3D &client->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct pcf8591_state *st;
+> +	int ret;
+> +
+> +	if (!i2c_check_functionality(client->adapter,
+> +				     I2C_FUNC_SMBUS_BYTE |
+> +				     I2C_FUNC_SMBUS_BYTE_DATA))
+> +		return -EOPNOTSUPP;
+> +
+> +	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*st));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	st =3D iio_priv(indio_dev);
+> +	st->client =3D client;
+> +
+> +	ret =3D devm_mutex_init(dev, &st->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_regulator_get_enable_optional(dev, "vdd");
+> +	if (ret < 0 && ret !=3D -ENODEV)
+> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
+> +
 
-> @@ -736,6 +742,7 @@ static void __del_gendisk(struct gendisk *disk)
->  		blk_freeze_acquire_lock(q);
->  	xa_for_each_start(&disk->part_tbl, idx, part, 1)
->  		drop_partition(part);
-> +	blk_nvmem_del(disk->part0);
->  	mutex_unlock(&disk->open_mutex);
+"Should pcf8591_probe() also request and enable the optional clocks
+property from Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml?
+On boards where EXT is tied high and OSC is driven by a
+software-controlled clock, the external oscillator clock is never enabled
+(and may be gated off by clk_disable_unused()), preventing A/D
+conversions and D/A auto-refresh from working.
+Calling devm_clk_get_optional_enabled(dev, NULL) before chip init would
+keep the clock enabled and honor -EPROBE_DEFER from the clock provider."
 
-[Severity: Medium]
-Can blk_nvmem_del() and drop_partition() stall disk removal when a concurre=
-nt
-NVMEM read is throttled by blk-throttle?
+Also since this is a combined ADC/DAC shouldn't it go in iio/addac? On
+top of that we still need a MAINTAINERS entry for this.
 
-nvmem_reg_read() holds nvmem->srcu across blk_nvmem_reg_read(), which submi=
-ts
-a REQ_OP_READ bio via bdev_rw_virt() without REQ_META or REQ_SWAP.  In
-submit_bio_noacct(), blk_throtl_bio() runs before bio_queue_enter() and does
-not check GD_DEAD, so a reader in a throttled cgroup can sleep in
-submit_bio_wait() while still holding nvmem->srcu:
+Thanks,
+Max
 
-CPU0 (del_gendisk)                 CPU1 (NVMEM reader)
-                                   nvmem_reg_read()
-                                     srcu_read_lock(&nvmem->srcu)
-                                     blk_nvmem_reg_read()
-                                       bdev_rw_virt(..., REQ_OP_READ)
-                                         submit_bio_noacct()
-                                           blk_throtl_bio()  <-- queued
-                                           wait_for_completion()
-__del_gendisk()
-  lock(&disk->open_mutex)
-  __blk_mark_disk_dead(disk)
-  drop_partition() / blk_nvmem_del()
-    nvmem_unregister()
-      synchronize_srcu(&nvmem->srcu)  <-- stalls until throttle expires
-  ...
-  blk_throtl_cancel_bios(disk)
 
-Because blk_throtl_cancel_bios(disk) runs later in __del_gendisk(),
-del_gendisk() stalls holding disk->open_mutex and set->update_nr_hwq_lock f=
-or
-the full throttle delay.  Cancelling throttled bios before blk_nvmem_del(),
-or bypassing blk-throttle for NVMEM reads, would avoid this.
 
-> diff --git a/block/partitions/core.c b/block/partitions/core.c
-> index d609c424331b7..167bddb59d629 100644
-> --- a/block/partitions/core.c
-> +++ b/block/partitions/core.c
+> +	ret =3D devm_regulator_get_enable_read_voltage(dev, "vref");
+> +	if (ret < 0 && ret !=3D -ENODEV)
+> +		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
+> +
+> +	if (ret >=3D 0) {
+> +		st->vref_mv =3D ret / (MICRO / MILLI);
+> +		if (!st->vref_mv)
+> +			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
+> +		indio_dev->channels =3D pcf8591_channels_with_scale;
+> +		indio_dev->num_channels =3D ARRAY_SIZE(pcf8591_channels_with_scale);
+> +	} else {
+> +		indio_dev->channels =3D pcf8591_channels;
+> +		indio_dev->num_channels =3D ARRAY_SIZE(pcf8591_channels);
+> +	}
+> +
+> +	indio_dev->name =3D "pcf8591";
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->info =3D &pcf8591_info;
+> +
+> +	/*
+> +	 * Enable the analog output with an initial value of 0 and select
+> +	 * single-ended channel 0.
+> +	 */
+> +	st->control =3D PCF8591_CONTROL_AOEF | PCF8591_MUX(PCF8591_AIP_4_SINGLE=
+, 0);
+> +	st->aout =3D 0;
+> +
+> +	ret =3D i2c_smbus_write_byte_data(client, st->control, st->aout);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to initialize chip\n");
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+> +
+> +static const struct of_device_id pcf8591_of_match[] =3D {
+> +	{ .compatible =3D "nxp,pcf8591" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, pcf8591_of_match);
+> +
+> +static const struct i2c_device_id pcf8591_id[] =3D {
+> +	{ .name =3D "pcf8591" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, pcf8591_id);
+> +
+> +static struct i2c_driver pcf8591_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pcf8591-adc",
+> +		.of_match_table =3D pcf8591_of_match,
+> +	},
+> +	.probe =3D pcf8591_probe,
+> +	.id_table =3D pcf8591_id,
+> +};
+> +module_i2c_driver(pcf8591_driver);
+> +
+> +MODULE_AUTHOR("Miao Tianzhong <3514767322@qq.com>");
+> +MODULE_DESCRIPTION("NXP PCF8591 8-bit ADC/DAC IIO driver");
+> +MODULE_LICENSE("GPL");
 
-[ ... ]
-
-> @@ -520,6 +525,8 @@ int bdev_resize_partition(struct gendisk *disk, int p=
-artno, sector_t start,
->  		goto out_unlock;
-> =20
->  	ret =3D -EBUSY;
-> +	if (bdev_is_nvmem(part))
-> +		goto out_unlock;
->  	if (partition_overlaps(disk, start, length, partno))
->  		goto out_unlock;
-
-[Severity: Medium]
-Should bdev_del_partition() and bdev_disk_changed() also check for active
-NVMEM partitions?
-
-Because blk_nvmem_add() does not open the block device, part->bd_openers and
-disk->open_partitions stay 0.  bdev_del_partition() (via BLKPG_DEL_PARTITIO=
-N)
-and bdev_disk_changed() (via BLKRRPART) only check those counters, so both
-proceed to drop_partition() -> blk_nvmem_del() -> nvmem_unregister().
-
-That clears nvmem->ops in nvmem_disconnect(), permanently breaking existing
-in-kernel NVMEM consumers with -ENODEV.  For BLKPG_DEL_PARTITION, erasing t=
-he
-partition from disk->part_tbl also makes bdev_overlaps_nvmem() return false,
-bypassing the exclusive-open and resize checks.
-
-Returning -EBUSY from bdev_del_partition() when bdev_is_nvmem(part) is set,
-and from bdev_disk_changed() when !invalidate and any partition has bd_nvmem
-set, would close both gaps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-block-as-n=
-vmem-v17-0-ffddcc5eeb74@oss.qualcomm.com?part=3D2
