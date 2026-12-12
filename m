@@ -1,69 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048040;
-	b=X9RieH+BP1L6XNZYoXzDJxERY2D2p7AK5QNkaArRilM6Jzmag2VVp4Yx/1yzHJe5GGcx
-	 tN/2XYS1qbww5oM1MDjOF1duuVNQ/TJSk3Q4p+qw77HT5XfBaxdi8L506XL1shs6hjOtZ
-	 uoDPxE/5z1rjyJAd+dhRZfKYc+K1vgueBgcb7Po5CgjAIM16/xhLY1vlAHCg+ZwiKZOOX
-	 5RA/X0jli/yY2E9FvD3V7F3jjSPyI7b3hZp/pI0KaI6e7LN0x+ci1icNCHwAUx3NQefSE
-	 uELQIpELwyLp6MkkQRdQFHgFDytyVHrIMoH9uPunSJ34c+cshA0bq1zbUwl5IjShBMg==
+	t=1797049458;
+	b=XRboxR7X46eJ/3iFIz1+bZs+yIAizRYtJ/v773m2DxErE4NG4QhjX/NIf9/iU3zUM54R
+	 JEyEKvxDv4mHSImObSyLlDz7RvEXV5ApaS1QLuQV/U2vjAJM/ga8Itu13wF7ST7nOa1q4
+	 wH8l43mJdofDhTqhBg1amx92Tmz7o4WRd7v09yQag3TT6XxhZ/u4L7KPMjF/DghYjOPv8
+	 RtmBjbiYWIUpde/U35Ou3oXmSJOffPBWFNQhH+Obv3134GwM5u0T6mzSqh1iExshrGGG9
+	 ZFAB68PCTiUuFHJmwSscLyIRK5NNCmv334Z4lTFk0J5Y8MI8dldb9B3cpB7UkbZC7wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
-	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-	b=tvY/2UTVs26BbKkTRjL2iuw9M7JYITyp7j8LEx89/bYdif8DLpAGLmInJQ141CbKTcqd
-	 HrPBD3OF1ixkBpiMZij39gii/1RZSR0je0wcn8lZsUyzdEBVb0QNh/Qpdz/QXlJBxzhsN
-	 S+hBpEx8rK9H2+jIZrd1R7HLKuH7+OyS/rpy0w20rsLiu+XDUlAMyekRR6IXj3NlyPbRp
-	 iOMnwjEe6Bns6kx8htIt156lK9OVOedEbIMhDRdAnmOF1tRrdS4t/VJRLda27UhjEnzNp
-	 APMXUJos9/BW2k5ZnlCfBHv3jx3L9imR+hG20FiKX689BCuz5eu/XM/M6Peu/8h392A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049458;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
+	b=Y0yWBqjj2QtJL6CZl+56f8MsdwHh16b8wfYzCXKjxL2gDZdOW3Zp8fTuN2VQMmt+RmLd
+	 A/ubt0FySjMgIOByU7le0yEQM0DsS2X9kdd7Ppyev2F94XOlgxF3JHjRn4gSfxAbHrHGp
+	 jwKMqneQdxCW3Dkf9lCDk2nx0F8EzY0OoJVOPzzwrLBx4tv4iUQy4PWxXDlpMymJ521L3
+	 45CWinrE8bZyPL3xxNutgkujvfF8ItlhLBZlK1zux797ClqRl2OWYvHQhIgGfDpDMo+9P
+	 MWcvN99PSYGjia3rASTwC9PBKlLcYkoYXYKqE2d06Mh3MWTSt0jUSxz/hKjufSilDsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AAC606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 04:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9AAC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6AB606A31A;
+	Sat, 12 Dec 2026 04:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2139263a91.2
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 20:00:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797048039; x=1797652839; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-        b=b2LDMwCKmR01nPCqBmOn15tRFnWIlFPK0oTt+kv+ZJwYhExPnw2GoSmuapCmc+93TB
-         jh/S9qSSKKFLgdWH/3js+cEHwv6AUaFHeiY13tCsKA44qPcoBp2X+rOhOsnuZnctMxdo
-         Y+PvzMRV+oT0MTbdAKG2d9fIcE6iksYdRi6tV72j3goMu5EZmvSPLJ8yXrCZkFost/kH
-         AZxmjL3GgsyizQMriHDZGB1nRAUqlf8M/kNqEwiP+CDWzbb/qw5fQHL1JDp7HTC2YHIk
-         nVA1sredUbLa7meWnPLahgwqM5OpEB4xXJqh3ikMHDUnw1bTyjwDWzahyigpKpdCJk40
-         pyvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797048039; x=1797652839;
-        h=content-type:cc:to:from:subject:date:message-id:references
-         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
-        b=xkSBth5+BvcF7PygoS0Z/ye4JD5ZzEx9mJWWWyJmL+gspwZH7wDc+nTCKwbOVR1Z8e
-         lWXFQW68PPfeb5NPvwTPf80ktWAWE45p9LVjZBmrCvb9sPAtCgwGVV94O+MwANBGdd7C
-         DqEP0u83zV2M7Iyp5CN4Yq8Db6sH8PiZX4IBrWgxHi3Yp7iC0ByfIY3SOfAaLjTG6D4/
-         GXwI0ssGVkOaisADIMhNgtT4sJVj22FdfIGA9rMgmuJa443j73Slh9tlO+JXMwIlIE+J
-         HLkjk9nL3R7LLVEYTmd27WH0yYQeeRZpo8E+qg9sXNI3M3A/Q1BOd+hRkPcLjehHge09
-         eQQg==
-X-Forwarded-Encrypted: i=1; AL+hErH+lIaXNqW9ATSkl7uQmvaKpaY/zgDFGKdY7cD5eH/TyBQfCgoFTIeuUsLc5zR3PVWnk1/paEBb53j+@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGLAFio4ViVViO6lihd830t2va93dIti3WCd5JFJ2TghffZFA0
-	voSk1mYoXZZQFHrlmwsiZ7ttWzPNeZyd0JUMDq/nsgnLj/AcMMUAceDONFZ9sHsgSjOanlFEPiJ
-	Q0SJNZVx9IBA4P4fzFGm2Fw==
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6194440E0225;
+	Sat, 12 Dec 2026 04:24:16 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id I_CKRSeyeSzX; Sat, 12 Dec 2026 04:24:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797049452; bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=KbHA6wrfZfi0mSaDEuo/PpjWwMveiEln3x+AXblqL7RCIvepoYNQsF73m9I+nqGF8
+	 yfCLAhtIDF/qOgyHatdxQh/rG0xEpDj4W6Rx60vdIey5CiiLoVRRC4Oq2EUhkUgi3O
+	 1V/xHE+nHdtEjW59K0Q1BgJn3kcoONeYkf8vmUKGktp3VPSeAQzFAfEjyPSi4FH9OT
+	 qpDxTDMezLl2M06qaU/cHOf5eFNk/XdXF30ojVKLz/elCXE0JPJpi3yDLNXMphaRU2
+	 TdGOABFeWiIjRoZhw7C0wTvfsri2uWJAn2RVdD6ZmsOwjhaAWL8iWk9gmCtcwZILYL
+	 owd+tIbA2P6JwKFMIPImqDFgIDb5CzgDlDFTCYVGTqoDS/3qjWF4pRiZG9kUlcH46t
+	 7Rj1Xp/n7AOyEiR8XlZNC21S4+nKWPoqUqcBBxPCPny50/pATo6XL32DfQ+Ch33ny6
+	 mdICNi3fHLhRlMILGnY56W3WXwSWffLYG2zF2H8WXp3TUsES1kNQbDwd6sJSDd9YmK
+	 dKxzaUDMJ1O3hVPwpVbXHHP0f3GdZpGq72+yk8NAt34I9YBr5Bj1F2cY5Vkiy1VyGC
+	 T07L7eUhGrzdnmhb89FXwdBVg+Wvc+yUKMJopTdhERAtK8UDi+5GT/MHedh0KvzBX6
+	 sZ8x+Hqvu+VUfXqlGb67Ilpg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DF88D40E00DC;
+	Sat, 12 Dec 2026 04:23:57 +0000 (UTC)
+Date: Fri, 11 Dec 2026 20:23:54 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Tony Luck <tony.luck@intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
+Subject: Re: [PATCH v9 09/10] EDAC/aspeed: Add AST2700 support
+Message-ID: <20261212042354.GFaxzMWjErptOmzAZx@fat_crate.local>
+References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
+ <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
+ <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,68 +87,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: from pjyt4.prod.google.com ([2002:a17:90a:e504:b0:3b4:3d61:7517])
- (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1646:b0:3b5:8f72:e47d with SMTP id 98e67ed59e1d1-3b8ba7e28a7mr4245052a91.48.1797048038853;
- Fri, 11 Dec 2026 20:00:38 -0800 (PST)
-In-Reply-To: <sashiko-outbox-264408@kernel.org>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com> <sashiko-outbox-264408@kernel.org>
-Message-ID: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Date: Sat, 12 Dec 2026 04:00:38 +0000
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-From: Eric Chan <ericchancf@google.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>, 
-	James Clark <james.clark@linaro.org>, Mike Leach <mike.leach@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, coresight@lists.linaro.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
 
-On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
-> ETS device twice during kexec?
->
-> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
-> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
-> kexec, device_shutdown() runs before machine_shutdown() offlines
-> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->
-> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
-> csdev->mode were already CS_MODE_DISABLED.  The second
-> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
-> claim tag") in coresight_disclaim_device_unlocked().
->
-> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
-> the hardware disable in tmc_disable_ets_sink() when already disabled
-> would avoid the double disclaim.
+On Thu, Dec 10, 2026 at 10:51:51PM -0800, Borislav Petkov wrote:
+> On Fri, Dec 11, 2026 at 11:06:21AM +0800, Ryan Chen wrote:
+> > Add support for the memory controller in the Aspeed AST2700.
+> > 
+> > Unmask only the ECC interrupts and mask everything else, rather than
+> > trust whatever mask was left set, since the driver doesn't handle the
+> > other events on that line.
+> > 
+> > Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+> > ---
+> > Changes in v9:
+> > - Report errors through count_errors() and mark the AST2700 as having a
+> >   single address register.
+> > - Also clear the interrupt of every error whose counter is non-zero, so
+> >   that an error counted after the status was read isn't reported twice,
+> >   as reported by Sashiko.
+> > - Retest and update the log below.
+> > 
+> > Tested on an AST2700 by injecting a correctable error with the memory
+> > controller's error injection; the failure address is above 4 GiB:
+> > 
+> >   # mw 12c00000 1688a8a8; mw 12c00080 31
+> >   EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
+> > 
+> > Each injected error raised one interrupt and was reported once, and
+> > the interrupt status and error counters read back as zero afterwards.
+> > ---
+> >  drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 76 insertions(+)
+> 
+> Sashiko has a question here:
+> 
+> https://sashiko.dev/#/message/sashiko-outbox-262515%40kernel.org
 
-Hi Suzuki, Leo, James,
+In any case, all but this one enabling AST2700, queued.
 
-I verified this Sashiko report and it is a real issue during arm64
-kexec: device_shutdown() -> tmc_shutdown() runs before
-machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
+Thx.
 
-Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
-tmc_shutdown() (skipping the second hardware disable in
-tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
-concurrent enables on still-online CPUs cannot re-enable the sink after
-tmc_shutdown().
+-- 
+Regards/Gruss,
+    Boris.
 
-While auditing this path, I noticed ETR appears to have the same
-pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
-re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
-mode) after tmc_etr_disable_hw() has already disclaimed the device and
-cleared drvdata->etr_buf.
-
-Would you prefer that I:
-1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
-   for ETS) and send a separate fix patch for ETR, or
-2. Include the ETR shutdown fix as a preceding patch in v2?
-
-Thanks,
-Eric
+https://people.kernel.org/tglx/notes-about-netiquette
