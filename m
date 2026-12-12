@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104938;
-	b=qsqxHLThBSHWXvUHKKQ7/drPVbI7Gvb78SGyi8Rcrt4k5rC3gb1wdMW8IKigJiHHVX3A
-	 Zj/oLdm9sYtb41aielHBRJp4C1Gi2HJxIMXN1ReSwYpUUC8UQmOWbYPs1PYT5ZGMm/2DF
-	 w6y2qGjXcE7k1nbwFmFI7IWhQyb1i6QiQcBATNB6zzF+afH8cO9mCYCxooFAORwzKx9zm
-	 T66/nBB7E9V9ZU+AIjwww7qMYl8wHw1b/j74A97u/tvOZiEty1ZbipeEPGWZYBcaPvh0H
-	 GSdANqA+mJJLmMIopQO5Gz0Z0BRsOyOE2toL9OMl8NNMdiXMaa/andhLM7Kt2S2Qe8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104938;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=40sponzbQIlqpiuUYhvulfFMpo07TbiY0koElqoq6Jw=;
-	b=oXU2fnhTMWgckCJ69tO/mtUgyoXVyPQBhJWBlJ1qdl790YE2iXwve8XHcAv2k/2MAN+3
-	 h7s7bOYnM1F5VTBDQKKpHJrXc04QQ2YLzsIem9Vk13Bk7jjcTvE6s5Ci/7nB66S8tlE/9
-	 bdswKOe4Mnu1JfILZkEZNVeQzXtmNXis523KoXx/Xfsmb2C+okgA3kXGGfGBqxtw+f3eE
-	 Rs+47zqkuowenYZDe8+bfjH9C6S+GuxOMY6yNj0pzTG7WCT68eRhlu3giCHxyw/ltwqXV
-	 RQ7WubM7eZbyGxUzoJoNTqh2G14JaZimS0FW+q2dqhSOSITa2lcDao0IHTNF3dyukhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UB4eGxeY;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797105860;
+	b=iMR+DxU2f4dHO5XdcxSEyfct7jA3nyLogTIyKTfqoNFEzcFwFTgll2lw055FGANfp6U0
+	 pvsjTJ46zELPPPmzUXBzgB4aaCY/eCt/JzoLDabOF4whuX+4F2xm1UkBQ+5uIcct0JDcb
+	 NwxdS8OjrrU7QRFCFyf9//0xNnHZiD7Qj5z7gK2cgyyjeWbZoDcjZ11rKtwq8QtaQncjU
+	 l3YDo2ciTggG575V+j6inTU1dIM1lh9EOOMz24oNISBc57K5Jnm9ZnWENeHQdMXSGWFJ5
+	 mLH/kubF2wJeTri7v/qCj0uRI7WO9BTzOdioTTR3aVgjxckYiPleEamOVi/Rm0SM9VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105860;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=B0XWtgr9ncZekzfeCXwFLWF5dxPPrKvFOWkRB7jIRow=;
+	b=B1aJ1Sp+Q9FiBCb8IS1qmnaML3jSREMk+UMRXxGLrgABqxa19O535a/+bSZH9RqVLcgB
+	 ah9edL7S9QjHfxgbFpNHhgAPYXhi4rP7mrj/HyTatxaChu+BEQvm9Z+yOmAY0Hh6fdo+t
+	 cjeOfVI6eM5fJBj0HStqnOgOgBcmppz3yWCSXlH+HK4CmOWyKOiijkT4E0UHm7XzoMc37
+	 XTpODLBWOZcEdtL0tyrh/UVFwXaQugeXaEPFUFoTHGzg28RN9TqScqsU32Bg5F9L3Rmgo
+	 zPslgnAgNxIxX+AIcYiir7YNCcFR9I04aTCZZRPqWvHUes5GG+kVRMBOTJ3mYl8afWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpoXXIu3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E26B606A327
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 19:48:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E26B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CD6606A31A;
+	Sat, 12 Dec 2026 20:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UB4eGxeY
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id cNK1xdZ0G4vCDcT5VxqTOL; Sat, 12 Dec 2026 19:48:57 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cT5UxqVu1hDA5cT5Vx7g81; Sat, 12 Dec 2026 19:48:57 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1da529
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=VwQbUJbxAAAA:8 a=RW233cgQyt9mRvBOZSIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=40sponzbQIlqpiuUYhvulfFMpo07TbiY0koElqoq6Jw=; b=UB4eGxeYo/81
-	4i5Nq1nXvD7ZTMeL14J7J8p2mpvHHA/25bFaRqbEoV11Smt/Mes68I7QZX+JYn++T5pZ+fvjlM7qj
-	CZYOi9UM9Ki1IGbrUJA54FRDOE5MO+zzQyESnqA/PJtCxT3JEez1V6cIBduT5dg6ALPcdCNWbazOX
-	Z+lnfk/hEE4jRiML2j100lrDMkg5WI5ajj9MF4iG+tIkzOdOGLnFeaXgeNEe6ogC8OMm0sbNbnNVu
-	+zHD41YyNZaGY/OEzq29GqiOcw+kgnEe3B5LlJ1j/aZvswOO9Eav3WOpdXKdbEJJDOBCgcA4GqfxF
-	owh8LssYqYqiEO5LcWu6xg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33204)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcT5U-00000002T4B-2snc;
-	Sun, 13 Dec 2026 01:18:56 +0530
-Message-ID: <22b52b80-4a95-478d-8f09-879093a33a53@roeck-us.net>
-Date: Sat, 12 Dec 2026 11:48:55 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpoXXIu3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797105860;
+	b=qPPm4rUdtWZ2cWYk0/7WxLJQrDnJ52VPh5WAZIp/Kt6MaxC4OX2u0YOFySi6HtodZZJF
+	 PIFDQjUabVKWREZPf4szye2irNPJX1KPrMlf4vuiZwmhsulhr9KljO4Y8G+Fmq5u0fAWe
+	 FXQ64WkXi5PgP+tUfK0GBYNugEHJJcKKrfMBZMADkmVneDx5qrolEkQz0HvrRF6I2d3yQ
+	 3zKp+KtRBmft3ypIxFVk3GpalTwF0WpyfMM+tSo0ZunRQP1ybilnP84ArpyOQ1SxbS01c
+	 I9RvZKq+XMEaF83VUpBy45CCbjQvvUXnoPAaDKrmo/e3LjvzrvE7rQHupogFaumIJfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797105860;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=B0XWtgr9ncZekzfeCXwFLWF5dxPPrKvFOWkRB7jIRow=;
+	b=yib0hEakk7tScjvtcLP2IPhq9fb2P/r5UaSZ/NNM8UkFD0lHvGaP0P2GnMk/QTxiIEMX
+	 b1YBmJ5GeEnc9lsVMB+EaHzlgdGrZB7TA8VgUg5o9E9P8iKVlL5LMH+FTqXHJKY4Zsx+v
+	 WXCQ4qf4eNgo+MV2Fb/Z2BViq7uBgm+5n8wwnNAbXPlGQXKO7FcYr8/s1kFnfp0slW+S9
+	 EnTtBOFZuuuspwWnR9GOpy/B/zVQ4zisOEeN8SmxwUGSBy3Tnq0c7JfMFtx4pzubU4uIN
+	 d8n/iFnRzXsSpgFCqfhuJlbIR5ZKdM3fPhNEUpZZC9/xi2FSpS0wA+b0rR78Qkp82tA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 118821F00936;
+	Sat, 12 Dec 2026 20:04:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797105860;
+	bh=B0XWtgr9ncZekzfeCXwFLWF5dxPPrKvFOWkRB7jIRow=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WpoXXIu3ZTLdTticR/DjTT5jgT2Pp/JqZG5Osj7nhf0JRioOujB2l1WRoq8dB8Pcw
+	 F71b2CSD4kBdQFuqP0WwKzzD89hfqQHcOSJUy7KWb/cE2xYr21Etc0Ea8skEFV1bc8
+	 JBKtBnOqga87zHudJ//3n29uoDEobzdvRoX9c1+as3X1PZipxQ3VAXwZrUmGBUgdjf
+	 TKB4d6KSRr1G+eB7BLBIrHmoRJZEGSARmUrl8speI5lFt1ugJbPQa3sYyG248RkEt2
+	 8DmzbYC5wLpwLL+MiCbl1oWf2lqCOh2djFW5QPy0c853jIfHvC3dsK2FrDz8KVr2Zs
+	 6IB3ykLQpOBGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5E33A5304F;
+	Sat, 12 Dec 2026 20:04:19 +0000 (UTC)
+From: Vasiliy Doylov via B4 Relay <devnull+neko.altlinux.org@kernel.org>
+Subject: [PATCH 0/2] media: i2c: Add ON Semiconductor LC89821x VCM driver
+Date: Sat, 12 Dec 2026 23:04:05 +0300
+Message-Id: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,123 +83,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] watchdog: histb: Add HiSilicon STB watchdog driver
-To: David Yang <mmyangfl@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261211223853.1543818-1-mmyangfl@gmail.com>
- <20261211223853.1543818-3-mmyangfl@gmail.com>
- <sashiko-outbox-264713@kernel.org>
- <3173f4e1-73b1-4c4f-b061-45bcb29534db@roeck-us.net>
- <CAAXyoMOgxv8=kVjs8v0KFT-nDiF3aTWYyjKnR=H1rbzm4Y91fw@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAAXyoMOgxv8=kVjs8v0KFT-nDiF3aTWYyjKnR=H1rbzm4Y91fw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcT5U-00000002T4B-2snc
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33204
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfCKEDn0oSi4WfLibLk2jQAZ8vrKyZBodTpQ+QOenG1wMV2NxBjaMmhqOVcXl8YNO1bAdyonI43kEr12fS71yMtmntPOcnkh/NA4iw9u3mtVpwUCarNrQ
- GPNA8NZ9RWEtVtXADWJEEdlPyK80sLm6ESDAQdZXAkBFP1IinZfMnnE8qzs9xIbZQLCwOIYtZ6tcSqDasGZWquvh95NF4AVoS0Bba4W/9T6dohStZZyGY2cv
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQ5AMBAE0KvIfmuybUTKVcQHa7EiSItIGndXf
+ L7JzATw7IQ9lEkAx6d4WZcInSZAY7MMrKSLBoMm19rkaiZbWKMvRYhFTDKyiBDrm+Neru+qqn/
+ 7o52Y9ncP9/0AY4SeJmwAAAA=
+X-Change-ID: 20261126-lc89821x-c0091124c800
+To: Frieder Hannenheim <git@fhannenheim.net>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ David Heidelberg <david@ixit.cz>, David Sultaniiazov <x1z53@altlinux.org>, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, Vasiliy Doylov <neko@altlinux.org>, 
+ Vasiliy Doylov <nekocwd@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1928; i=neko@altlinux.org;
+ h=from:subject:message-id;
+ bh=JVQpdth3jonoXzdnZBfkR+huft3542dxkOrZSLeZvQY=;
+ b=owEBiQJ2/ZANAwAIARqnoh2z/c/oAcsmYgBrHajCdTgLjIClA0wF8+h/8JqafRCISZovX1m0x
+ 8EKIxCXATyJAk8EAAEIADkWIQSoUhUyqEiYsiHywZ4ap6Ids/3P6AUCax2owhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQGqeiHbP9z+hpnxAAmkM2MGQWwHFKc12KaE2H/DA60OhsSME
+ NOFStRxhoVL/GmBLFsZ6aRfOIHlhUkwqX093zQ42caBUyBd2WiUMaVQs6Mc4i/lOZN/YMohgTi2
+ zPnenUkDUYV4GRfOswZHl8KxK9NYNwMJ6ul8fuQcUS2OhUqBc5ImzJoWbZMmTBEgC0najgzzw9z
+ OgvQQB/TGXGHg+Gbmp9kyUI3d0p5W/HPwdJPngAoeq89NlbwJkyyGIw9rOQwYXSZyKkFRHeB9th
+ 9kKtRi58G9XEo6Olh+FpDXJlreBGe3ChPwv6TeVKrB9NBN+fV+oLwjsTr3Nn9K2HmUrFDF1Ue3V
+ 60SEOelwKYCDSlIokQLhxZgL0TUAcjkH5/EBaRQQ2BbldUYUL2tR9DmV7JcpVWqi/Nbz3DCWN4i
+ 3kfw1C0yif1rGuNu6iE8jyH5m2+y0txE0tlVYjcxmCD4sLTjRGm2u7ThqWvTWXHFI1hIG5QKQgJ
+ pwBvlXaxNpm1NNy8x1vnSZKkRc4n0gHtOONUW+0UBcoo4fOgzaJQ3xbbUz5ht2NvHZUZHDCnVeg
+ 193sXG935nnboldRplIzA2tjhPydeLdiQ3CPmUwgHK/XgiQXTmHIiLQkJgsF3kluBsG7tADNMFi
+ pCN0/FMcFzkfhITYb4U38ft9d1r3BwuIlz37q2EYXXhpuRXIPi5o=
+X-Developer-Key: i=neko@altlinux.org; a=openpgp;
+ fpr=A8521532A84898B221F2C19E1AA7A21DB3FDCFE8
+X-Endpoint-Received: by B4 Relay for neko@altlinux.org/default with
+ auth_id=966
+X-Original-From: Vasiliy Doylov <neko@altlinux.org>
+Reply-To: neko@altlinux.org
 
-On 12/12/26 11:35, David Yang wrote:
-> On Sun, Dec 13, 2026 at 2:33 AM Guenter Roeck <linux@roeck-us.net> wrote:
->>
->> On 12/11/26 15:00, sashiko-bot@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 5 potential
->>> issues to consider:
->>> - [Medium] watchdog: histb: rollover race in histb_wdt_get_timeleft()
->>> - [Medium] watchdog: histb: clk_enable() in atomic histb_wdt_restart()
->>>     risks deadlock
->>> - [Medium] watchdog: histb: clk_unprepare() on enabled clock during
->>>     nowayout unbind
->>> - [Medium] watchdog: histb: double clk_disable() in histb_wdt_stop()
->>>     during reboot
->>> - [Medium] watchdog: histb: TOCTOU race re-arms watchdog in
->>>     histb_wdt_set_timeout()
->>> --
->>>
->>
->> Too many issues reported by Sashiko for me to even look at details.
->> Please evaluate and fix, or explain as comments in the code why the
->> problems don't apply.
->>
->> Also, please consider using a less generic name for the series.
->> "STB" is way too generic, and the devicetree patches suggest that this
->> applies to a specific Hisilicon chip, not to all Set-Top-Boxes (assuming
->> that is what "STB" is supposed to mean).
->>
->> Thanks,
->> Guenter
->>
-> 
-> It actually applies to all Set-Top-Boxes, only the devicetree is
-> trimmed to one chip per request.
+Add devicetree bindings and a V4L2 subdevice driver for the ON
+Semiconductor LC89821x family of closed-loop autofocus voice coil motor
+controllers, supporting the LC898217XC (OnePlus 6 / 6T) and LC898219XI
+(Google Pixel 3 / 3 XL / 3a / 3a XL).
 
+Both chips use Hall-effect feedback with factory calibration stored in
+on-chip EEPROM and share the same core register interface, with the
+LC898219XI differing in chip ID, standby release sequence, and 12-bit
+signed target position range.
 
-Please consider the same request made for the watchdog driver.
-Driver names should reflect chips, not a generic group of devices.
+This series combines and builds on:
+ - LC898217XC v5 submission by Vasiliy Doylov:
+   https://lore.kernel.org/all/20260411-media-i2c-lc898217xc-initial-driver-v5-0-c71ddcf40bad@mainlining.org/
+ - LC898219XI driver work by Frieder Hannenheim:
+   https://gitlab.com/sdm670-mainline/linux/-/merge_requests/13
 
-Thanks,
-Guenter
+All review comments from the LC898217XC v5 thread (including squashing
+the MAINTAINERS additions into their respective patches) have been
+addressed. Krzysztof Kozlowski's earlier Reviewed-by tag on the
+LC898217XC-only binding was intentionally dropped because the binding
+now adds onnn,lc898219xi and updates the supply and hardware description.
+
+Signed-off-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Vasiliy Doylov <neko@altlinux.org>
+---
+Vasiliy Doylov (2):
+      dt-bindings: media: i2c: Add ON Semiconductor LC89821x VCM
+      media: i2c: Add driver for LC89821x VCM
+
+ .../bindings/media/i2c/onnn,lc898217xc.yaml        |  59 +++
+ MAINTAINERS                                        |   8 +
+ drivers/media/i2c/Kconfig                          |  10 +
+ drivers/media/i2c/Makefile                         |   1 +
+ drivers/media/i2c/lc89821x.c                       | 411 +++++++++++++++++++++
+ 5 files changed, 489 insertions(+)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261126-lc89821x-c0091124c800
+
+Best regards,
+--  
+Vasiliy Doylov <neko@altlinux.org>
+
 
