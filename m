@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797075153;
-	b=V191f27ePU/FNIMgs968uVAGUw9LzKSmqm/NR+JLROIOZdarhBeRT5Nq7YnNiGmcywPZ
-	 9j8MAe0K8JVk0uTzZ86bB9wZ6UEzmZ6wYS7B1URLy5iyRojd+mn0+OTfL4jvmfXptOxFU
-	 7yci+Kvx2TvUr8RlAd64lESp0f9GewdelF1LKoAECJPa4I9b7VI0JynIVSTjpphj/HErf
-	 FN2RA/X5Yt4Uykq2AmDac8RXI1BXUsia3pW297/u1o/l2uptqm70ytaRaGlch6iSFJIiU
-	 orFu70Ohf7QPlLsOF+DjU2L8hitzW4gm4xd0mFUmyznuBeriO7B4hEz3gEQw/PjP9pA==
+	t=1797075258;
+	b=AC+uoiEwdeGCa9U2paP49u+//BJShdMn38Ri0MFlSszEcRV5QtyAwa0R40nVTi8YdlLo
+	 K8JdIl01e+8gu+7GltpsHFkRSb3wbLllRew8OW67I9Lhs574cX4IrSZYACsXkF/2xtxdO
+	 hi1S7DaSYDJltGgJCB2xGUVtsABcz5BuUxE0zNM6GVGiFb6UXSBELWO9BRzKZocM+cHaj
+	 FJfeo91YV++o+Rvk0k0f/bvV66546qtUtSb5FvIckzrMCuyrUHX1FxgpPNHrbdkgZj1jw
+	 fNtxeDu33iqiYDeJVqYyjHzk7pSCCFUaQYI4bWLdAdU33c2utmW736aDJd0YU3kX48g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=M3w9kHiLJhwwDUcS60RdHONV76SkoH7sQNa3/kT5cB8=;
-	b=tDTpfS3a3EnzZ+57XehjYkTO9KmWuszwe9XH7DUURdyZifwAL6jKXA2ToLlTgZqRmpBC
-	 /nm0rnTHUo3Ya1E58izrh7+w+PrJO8aAynDPTCgl3KKaNzPNiu4JtvgYrCf93uRirDjL5
-	 UwBnI/vHY0g9l3QMZwQTZmdTLnqTgE2lDPKh0kltzHwdHntww0Z0pxfdOsnvLmT81UXoK
-	 CB1U9vuQWuuk1XSAkuR8ICgt7+POcm07yAZ8UdgeLxsFcDJcMqbpwS6sUAtnqum1ZZvwD
-	 IzH04GsYwPXaE2qA0Cq1tG+VnCZFYl2niYC1n4ReIADSf+nonDU5MLzryPV51KArVpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075258;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=pX64j7vATPoNshvPLzydkGG2AIKH63C+Sf9b+PF0yP4=;
+	b=Q0lnfZrd52htN2qVhEyHbADqbvI0srKkeVe8fFUO7AoldCLP+1tVcsytXkQMZfNv9Gx5
+	 rrme+45owG9FrVRYQaTty0NGIAVCHRY7CNlBOPmM1gowVkvUo62AhA861L8O66mvzjeok
+	 xA/w5XjDT49+zpUrWSx3Zf323oU+KtCFERslA6LO5S7AdbIVUEa4AZ3sehpyoWcSMq9lW
+	 lmW1i5wtf4jQlMTd9GSvCC0q6lLL+Sb6qBZXXyXHgdo9xyqigOHVhb3kr6DOfWf2X6gdE
+	 kWl7DT9+HXhdl7BWazqc7luSgHxBFZdX7ZGMd6LKPBu+bIUsmlFCNq5lBMxkKVKyxSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlmQGMMl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmvWuHZp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9428E606A31D;
+	Sat, 12 Dec 2026 11:34:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmvWuHZp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797075258;
+	b=qT7cmhw0v+TJRi59dtWiHVyLdj4J3Bbm8GoWidwLQF1r1nR3hdVNAqEaysVPufSLBjVh
+	 fxrawDIzB6VEMaanaRUne/E/3Y2jNDEJN5SID11RO7T+U4If/+EV4J/CQcHUjQvK5gzBw
+	 AR7AWPQpAs17ZgwUTMyE344lNGoJ1Q0muG+YyOji4piLn43ytf+8VXvS9RsMgyEhAQfEo
+	 9m8sTjnQCKf6PxTLyycDKCqGW+4z7cp2P27EZqdj4XfNgmnx0eZ1NFsuzr1pnyF52yuHT
+	 TB+0XVXhxy1HbtVYkIrAIB+QRSnLcXrvY6m9jHHiXTOiGO4bMfAPcyBV6WCpferK9Rg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797075258;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pX64j7vATPoNshvPLzydkGG2AIKH63C+Sf9b+PF0yP4=;
+	b=SPJPuudGRvopNwa71DMxR59d7hQgVeEJ1htOlBENs7Ag8q5iTBWHZ2YzYh2wiSlawF//
+	 5Csbh7hzVyWuJK9suGvaIbK71eofxFgrWL+lCKD/XSRGvz+K/ygcmRAJZb/Om6nM9V86/
+	 7a4EUKMsldXDQLjGmG6I2GYKTG9A86KGQxXn7ah01YVNtYTFfvEqIVoUGvoJJ9IvQOWWu
+	 0zdiaEdBJZDY4sM5WURu680MuZqWrghPKxIXDFvgylh2tsPDLpYfPjDcGP/RuItsz2pkL
+	 +MPzh2nbRYPecoUidWZbdpQto6S1rExN5xb0ZY1QNeanBX1JtYiQ40M3Y54lVLlP9cw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CDE606A32F
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CDE606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AlmQGMMl
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso1210421e87.1
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 03:32:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797075151; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KVRwEr488yuA+UAvq9HuUKTsx3q6fRmm44O9vimr6DA97/N038BdYD76Z9Ec0zr8/l
-         uG3aZzEEC/GOea3wbxkmzSQ0TpcSsv9s0i0Rkbb0WJ0P81X+XCI650kct+vQc3TAzTkp
-         SOhVAxkdgaDr7W2ZrTPokRNO6+794ah3t4MLd1+aekf6bFFmk3OYoBVhaw4WO7hybz+6
-         OM6/8IPD2bV7fNDrpjnNYOhX2qSexIjvefv0zJamtDZN59+gwnz+H6yP25djOpWFgQ3w
-         Jf7/Btp4j8TcayQS28lKUM2HgDdu6HK2IfaDI04eVsEeRpVN6zKpln/IxCrDnWXlg2rP
-         wc+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=M3w9kHiLJhwwDUcS60RdHONV76SkoH7sQNa3/kT5cB8=;
-        fh=/vGRPEwLn085bXtGQ+mXzoYhrTdUXzDOIFg9ElxRZPI=;
-        b=YXcS5rEDp7azQ8wbawDSOF3zOJjgibcefLmrYT8rTA6gW/QnYbmqA1jcIs7nPsrDW+
-         egNWpj+8l0um4wjVwDH848tIxEImMvrHCsPYrpwvS+qkIE4InmAObC+KOyJ1wkNicmUw
-         00Eo2YgL3h7/dRLtW3uLNWuUKg88fUZLY9uODDlNNABziaW2axPZ6fiXE2aiHngad8SC
-         RFqEa6hDiahXxiWlrlfpA96GTehd+JcvfeRgLaFy/Vb2faKMmbBQtzAUmKbYOn9V81Kp
-         PobHL2Nn8bulEBDi3zWzKQMPmUlM8vUBw3j+p81UHo+tu0VPHph6PKl7oGaPCnli21Hl
-         IX+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797075151; x=1797679951; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M3w9kHiLJhwwDUcS60RdHONV76SkoH7sQNa3/kT5cB8=;
-        b=AlmQGMMlv/+XSM7AdDsMuRcf/7kNyV0g9DWqBm+2ksXXC4HF4P4NzQH/u4Jplpo2pf
-         Vc+XRvXsDBIc03Fku82n7BAOmS7OoC2ECc1yBLAqlzYOLxJNDh5zED1iKCKMqSOZBgJu
-         Wkqr/Ol4JayeQ4BT2kdT1eRNLPFuaTwyDSMSqUBvIV2SyDxtNcZp1ZqrxuadIZ5AAB/n
-         KC6rlQOz6H/L4PqvpXYti1hraqTaUYvWLG0zTNglZEdCIrSEEN77hnEUtHP0yoozOUDq
-         xtgNJ25uO23vPazqYKMKHPkqtcSnQ88dKfKP2vyBVn6qEp67ElPXmTYbN1mMj1umgnfq
-         /Gjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797075151; x=1797679951;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=M3w9kHiLJhwwDUcS60RdHONV76SkoH7sQNa3/kT5cB8=;
-        b=IMl8df28tiMEmUncOChPMv34GUzsQUX5vLUlsxaKBRp8UfXCdEADW5hAz6/aDR4HUX
-         rtb/gcpz07lXTFtPGQrHqguHkiOgEB9YE3y6/7jYq0T35/xrcV6YhYycTY/baAXAv1iv
-         aWnaB3uyzRGkdQkmCb+13Fo+9hhgbLW6SWNCJmbgJDm2Ghxe2gutvA2QRBR5FYOc4RFs
-         6pDMSw/p6upvnyxqZlUVD5SmnGv38ZPa8VIzjoVufFh0UreTIBLf7rEadWxnoIh81DZF
-         tllpFEwZeZn/pD28Z2F8ZYhdSei20Z2i+iIY2v955NlSoLSDXVL3QT+4UDOkXwm9cszW
-         UbXA==
-X-Forwarded-Encrypted: i=1; AL+hErFGH3lxoBZN2gSK1j6YyP96ODevoBT+oRMq4hmRRn0DcGcjCNJ0eSs0P94TSS2j0Qf6xjr+KRwPdv/R@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqIYYVroQHtjSvZ8RvVGwrC1sA5DWHF4TpioxRHTFlvBZet5k/
-	PBKhnRSLN4Yg48wKL2lf0sk6VN8vQkWC9NAA3YMkPJYcPCrWSYlR5MGwt7i7Gf3VasztVvS2vKL
-	uJ0NCS3d/RVhlJsyapXXMRd84WoKmkY0=
-X-Gm-Gg: AZFdTZcYCNkZ0EPTzya9FT4yRQvhEhlzFz7rrrPjUEe6hNwXphEEMpIjSnS1PFK83Ko
-	R37PKpj7VW01OtOORNvrDzImJLbrwkmUqKJfnYslkrG9iG+T6pESHKe4dJ9GprGeBMhJ/ML6xgr
-	OGe0abBTN3zAIoRwYDD+D69ivj5NX8L9SSVKDmZO4bYSj4gPnhT67lZU7Lz1+GLZPS8s1MdFHEK
-	ZBf4EvRgdoWn9bNWxUboCq2a9YpwEq+0WjgcHO9YTUICzVr+m31fztUcD3CUFsVFVeyw19lRdyJ
-	kKC8yOonCL/06IlarXteuytmE/tGXVWTsPKiLmRRxgLy0XBct6Ir7n97B681hvJ3KlGExZ0ypj4
-	Nx9viBLtWPNHhs1e142BOvyXsI2JaKk1tqCRKjbIHzyEMw2qrK/xlCItw31fF
-X-Received: by 2002:a05:6512:32d5:b0:5bf:e241:cd4f with SMTP id
- 2adb3069b0e04-5c51891fad8mr161723e87.32.1797075150836; Sat, 12 Dec 2026
- 03:32:30 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9411A1F01562;
+	Sat, 12 Dec 2026 11:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797075258;
+	bh=pX64j7vATPoNshvPLzydkGG2AIKH63C+Sf9b+PF0yP4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NmvWuHZp3lp7dQOVS+SWD0/YpnA1Ym0hr9f2Y5/4ZwuhfFsMdCp5yL60BpcPEDJqt
+	 CPpHzynJUT1g6tV6dFcgOa3WBeAvYV2jyBO5vBTlIZ1wJtu4U+D5ujEOluUwjgGPzw
+	 N5dUxaquL8vhfEPHbFOm++6ezZhSur4A6d5Cx5gfwyPlC6a4xW2xPzcruPGEfLbFpr
+	 KBXX7/6qnvUhvppSNqmEnDSvke3gDT6lSk/Uek7rCa2yAxk+d9MlLPZw18I3VINHpu
+	 du/KcrqPdKKNxduXlsPxvqI5V+tKWP87A71tNfUitTOEyylanU+jSGC3JpSb9bg9Iw
+	 7mjOi44KM3ksg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E616552E1F;
+	Sat, 12 Dec 2026 11:34:16 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v2 0/2] arm64: dts: qcom: Add Motorola Moto G5S (montana)
+Date: Sat, 12 Dec 2026 12:34:15 +0100
+Message-Id: <20261212-b4-montana-dts-v2-0-df7648bf1c51@proton.me>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,33 +83,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-sdm660-adsp-proxy-rail-v1-1-b91784c69623@gmail.com> <9450dd2a-f4ac-40fe-a0f4-87d4da19cc36@gmail.com>
-In-Reply-To: <9450dd2a-f4ac-40fe-a0f4-87d4da19cc36@gmail.com>
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Sat, 12 Dec 2026 08:31:52 -0300
-X-Gm-Features: Aa3M54qe3Ji1QsEo6Y5hsMRg5kB7vJrIHbjO-G4U0bVcYZCxYn8OdmysA5ZYT_8
-Message-ID: <CANxzQdEG89aeO4G-K7hvKsJ5YOhy8mK8g3epfF95N9ypG93fOw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] remoteproc: qcom: pas: Vote the SDM660 ADSP's power
- domain while it boots
-To: Nickolay Goppen <goppennick2004@gmail.com>
-Cc: devnull+fabricioakio.gmail.com@kernel.org, abelvesa@kernel.org, 
-	alexeymin@minlexx.ru, andersson@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, konradybcio@kernel.org, krzk+dt@kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-remoteproc@vger.kernel.org, lumag@kernel.org, martin.botka1@gmail.com, 
-	mathieu.poirier@linaro.org, robh@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORvogky3VxEP7ZJphHXSVBFK3
+ 91Oj9/h/wuYJBWDqSuQ5K2mW2ygQwfz3ceboHIzkKOhp95hOOK6xeyjR86Gp4X5PAb2Azlo0TP
+ Jop/f8HL9217hIXPeL1DrF/BIVEJyAAAA
+X-Change-ID: 20261210-b4-montana-dts-7fdd89bda620
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797075255; l=2295;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=rrhvQMJGiNKK9MQDy1rTrGmbxr4KFhJOT5WhJTXc4dA=;
+ b=ab2GhfliWp4Av3bY3F6RDtykuN1KtJLpTUDas6F64katK1zOfaPBRSHTMruucK36HsNaN9zdL
+ g8fBM36lgIJDu5xkWtvUeR995PPspM4Laf7A7Jm1obQDSjOZ4IEXxLr
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-On Wed, Dec 09, 2026 at 10:44:58AM +0300, Nickolay Goppen wrote:
-> I've already added this in my series
-> https://lore.kernel.org/linux-arm-msm/20261114-qcom-sdm660-rproc-pmdomain-v1-0-980f956e5154@mainlining.org/T/#m854e5af51a0bfede1a27aae53b9fcdbd1d982682
+This series adds baseline Device Tree support for the Motorola
+Moto G5S (montana), based on the Qualcomm MSM8937 SoC.
 
-Sorry, I missed your series. Your patch 1 is the same change and was
-sent first, so it should be the one applied; mine can be dropped.
+The first patch documents the motorola,montana compatible in
+qcom.yaml. The second patch adds a minimal board devicetree
+enabling the PM8937 regulators, eMMC and microSD storage, the
+USB peripheral controller, WCNSS WLAN, NFC, the Synaptics
+touchscreen, the Lite-On light/proximity sensor and the volume
+keys.
 
-Patch 2 of this series is still needed on top of it: with the driver
-voting the node's current RPMPD_VDDCX, the ADSP on my SDM630 phone
-still times out on a start after a stop. It starts with RPMPD_SSCCX.
+Panel, audio and modem support depend on drivers that are not
+mainline yet and are intentionally omitted for now.
 
-Thanks,
-Fabricio
+Thanks to Konrad Dybcio for the v1 review.
+
+Changes in v2:
+- Link to v1: https://lore.kernel.org/r/20261210-b4-montana-dts-v1-0-8a6069e1070b@proton.me
+- Replace reg on simple-framebuffer with memory-region = <&framebuffer_mem>,
+  drop the @90001000 unit address, and drop the invalid stdout-path =
+  "framebuffer0" (verified simpledrm binds to chosen:framebuffer on hardware).
+- Rename vph-pwr-regulator to regulator-vph-pwr.
+- Document gpio-reserved-ranges = <0 4> with a comment (FPC1020 fingerprint
+  sensor SPI on BLSP1).
+- Sort &tlmm subnodes by ascending pin index.
+- Replace linux,extcon-usb-gpio with gpio-usb-b-connector and usb-role-switch
+  OF graph endpoints. Testing on MSM8937 confirmed that dropping extcon
+  altogether prevents USB enumeration (ci_hdrc_msm skips
+  HS_PHY_SESS_VLD_CTRL_EN without vbus_extcon or role_switch), whereas
+  gpio-usb-b-connector + usb-role-switch enumerates cleanly and recovers
+  across USB unplug/replug on v7.4-rc6 with CONFIG_USB_CONN_GPIO=y and no
+  extcon devices present (note that CONFIG_USB_CONN_GPIO is currently not
+  enabled in arm64 defconfig).
+
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+Devon Openheim (2):
+      dt-bindings: arm: qcom: Document Motorola Moto G5S (montana)
+      arm64: dts: qcom: Add Motorola Moto G5S (montana)
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |   1 +
+ arch/arm64/boot/dts/qcom/Makefile                  |   1 +
+ .../boot/dts/qcom/msm8937-motorola-montana.dts     | 421 +++++++++++++++++++++
+ 3 files changed, 423 insertions(+)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261210-b4-montana-dts-7fdd89bda620
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+
