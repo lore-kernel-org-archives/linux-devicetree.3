@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797086132;
-	b=FiQoPD9/8FjQ5yNT/FgrUTgDRfl8WHvBwQxKNWxohMnDM29SkSOaMhfdXmBmTTLgvPmn
-	 FwJqhni9MFrMrl7gW61Ovek0Lm5NDfbIgCZ0u4l9mKWxDAzftp9Hq+wzhiJr4ON5gdDaG
-	 em/57TNDvutCXZ1TywODbo5Z9DOsrjta2By6Ca9v7sdfuZrWIrum6v/omNA9duYS5W+9H
-	 KeFtqYr1peJ/CMMTNBRqa18o5E0GWjBnuwQzbTEQ8FaeOtLRaUDYQsaukSe0nuUK3ubsd
-	 rVyJC7mfCIu+HPwcFytRV+PrDo6TqMRf2Qjt4sxqXPq+2dekcaJ50CjH2B7dJqHVx7g==
+	b=2gtclKdMFFWifDRYWEe/mJjeF1uMFymI6ofDT8TeCUvyG75SGl4/OelDZHZdDnSLTb3s
+	 qoo8kaGfMbTJdp02F+x6dgiBR6NWEpint7pUf4/XkuhvS31Dql50jErcz9GvJfaI5hAnk
+	 uR7oaEtmcmxT86dISwv9546ifVr2IdulQB2PfLkpnCJmJbY6ykZDAkAcWm7v0IAfZJ+kg
+	 t+NsEH7ZrqI8SfK+vtJV/otIbgKnH4iPUMTEu84f6S4FidbP7Kosi3tFNvLOlMOddZFK4
+	 1rlqZpOgehuG8Q9wSzTvxAQGUFSumwJ7IUF5teT/Q3/rMK6goTzeZqTv6YHokQt+Qdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797086132;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IHEZEcIyLso5AcR/60E8rn4kE1tCSxYOS/HLlJtsSSM=;
-	b=m8m6682jXn1n+9hQKVDXWRoVygF8i5laHDCT41V+0J2G8ocVapMOABiU+vYvKzCEat3k
-	 3xbvoprSZuyxl4MOyud9Wg//fS2TH/tKXlMKDtq8uQBaxX2Eqk66t8xRLffMAhV3tWWBA
-	 etJj2pRvmO2/Y+GkpNI/OfuoflTx3AB2eD9K5R2Z+VZTy9lgt/CXjQGekRdi5f8iVrCeL
-	 0c0pUM7tmPoTcFvRF/NOczAlyA4zOr9jeRj43DrCYa7e316GBhLc458RhX2obmLVIrhfC
-	 Z1Bia8HAN2jrjwrmONN0ACYRqfShFeDM1+3CLCzZArFmadqvHX9VpCvnXy6yDFvS7Tg==
+	bh=mVgn2rwzM/wFHja1w+DgBs1QM45rGrK/8XGrqU5dZok=;
+	b=DBdB7QO4XBt36wY5S56gviDFSZwbUpc+u2BE1WMwhggtPN0y4mA2nXcjcp8ig3eTuyB9
+	 1xkKUzDD+w8KkzC/XMzaZfp5LxeNeMj0IMj/nfW3DesO38c4UQdMbq/MCrUcHmNGIVSWQ
+	 e6FNOslYdXFK/3x2WBqbIQ44fN1pOECpyQGsKBT3qStWbM5RPNWC3amMWPh9YWVV8oahJ
+	 t0TL1ee/3sJw6DdKM0/SUVT1lrfq14gVjA3Zm0DGy+L6G81dytIZhuu+569v6TcqtCPcU
+	 ROhQ/VrjzJ4VkVJVf4dCTSm2sQCUhsSIC/VQFGFNoYCvqNwIaEnCkiRHl9bP6cP2KPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPXWjNvb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayLF78dF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB60606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8026D606A327
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPXWjNvb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD641F00936;
-	Sat, 12 Dec 2026 14:35:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayLF78dF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E1E1F01564;
+	Sat, 12 Dec 2026 14:35:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086131;
-	bh=IHEZEcIyLso5AcR/60E8rn4kE1tCSxYOS/HLlJtsSSM=;
+	s=k20260515; t=1797086132;
+	bh=mVgn2rwzM/wFHja1w+DgBs1QM45rGrK/8XGrqU5dZok=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gPXWjNvbhECgfqDN1WGyEU5VvOKw3/ceCacvglKzdbz4iDil5DdTg/XSnDhUjdfXq
-	 zfGyf7eqXuLClOI5U4cZlLSEAcNHPGkuWG82yT2ScYr6SXrlCCgMaj4SEPsaqv2EhZ
-	 /KeKm2h2fYxbdJnylNaewDmmxpiSfa9snxYpx6gyzxTPgbx3wzwbc2AFiF/FbZzZtO
-	 oEI9vSGaKBefK1mLxtU0gTpDVFFS7ULJe8hnnNSTsdW373W1eGgin300qm7xpjIom5
-	 LYNzm89xLamClHcWsFeARn6JlzO4r7COuio71coSPmTRFr5MEPZDTQQ8EH7nP3E2qK
-	 gS7WfGjr2F1jQ==
-Message-ID: <sashiko-outbox-265657@kernel.org>
+	b=ayLF78dF/SRectcSHyJs8bjyUYIe+yQb2LszoKQVTiR9FDnNUU/LJthcgl8IYLbzh
+	 PjRtvLfha478Eo4EO7A3Dyh7BinlyL7HSTeqgmfsCy66i3SdjtZORGsix5gQ/8ds5Z
+	 ZudHn1Fh6ogY1LmmjGOVyFb3PsUH9EKxvC7MSyzUpetZw2lrQnIBwPrxE4wHbTzRvD
+	 BBuupFW10sgveAuFnNxJbBcTsn+NLM9MI6bVd+lHmDpz1N8KVXSHp4qUtYRIZ1dnZB
+	 zcFHERjwGzLWAfvnOXUbjHR0Kp3wjKSn4sPHNl/jMGBTDFT8zpaGSxhNBoc5pxYwAh
+	 rpQu3kcX86pgA==
+Message-ID: <sashiko-outbox-265658@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542
- MDIO controller
+Subject: Re: [PATCH net-next v9 2/3] net: mdio: Add Cortina CS7542 bus
+ controller
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fil Dunsky" <filipp.dunsky@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+In-Reply-To: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
 References: <20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com>
- <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+ <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -65,47 +65,48 @@ Date: Sat, 12 Dec 2026 14:35:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: net: missing minimum: 1 constraint for
-  clock-frequency
+- [Low] net: mdio: commit message re-adds Sashiko and review Link
+  trailers
 --
 
-commit 9d9716f49e7721be3fd56762b63e94509e5d2e32
+commit 813a998e6cab5b5c9ed23483dd7c55242d9a4374
 Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-dt-bindings: net: Add Cortina CS7542 MDIO controller
-
-This commit adds the devicetree binding schema for the Cortina Systems
-CS7542 Clause 22 MDIO controller, describing its APB input clock and
-optional clock-frequency property.
-
-Link: https://lore.kernel.org/all/96af4cef-4028-4681-b7d1-f7874af9c272@lunn=
-.ch/
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.ya=
-ml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-> new file mode 100644
-> index 0000000000000..bdf8941702563
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-
-[ ... ]
-
-> +  clock-frequency:
-> +    description:
-> +      Desired nonzero MDIO bus clock frequency in Hz. The lowest achieva=
-ble
-> +      frequency depends on the APB clock and the 16-bit MDC divider. If
-> +      omitted, a nonzero divider configured by firmware is retained. If =
-the
-> +      divider is zero, the default is the fastest rate at or below 2.5 M=
-Hz.
+> net: mdio: Add Cortina CS7542 bus controller
+>
+> Register a Clause 22 MDIO bus clocked from APB. Set MDC from
+> clock-frequency when supplied and retain a nonzero divider from
+> firmware otherwise. Scale the poll timeout for slow MDC rates.
+> Read the result before acknowledging DONE. Use one bounded poll per
+> transaction and return any timeout to the caller.
+>
+> Require firmware to leave the controller in manual mode. On Almond+
+> switching from active auto-poll stalled subsequent manual transfers,
+> including after the slot maps were disabled.
+>
+> Serialize system sleep and transfers with the MDIO bus lock. Reject
+> access while suspended. On resume restore the divider if the
+> controller retained manual mode. If manual mode was lost, report the
+> error and keep the bus unavailable.
+>
+> Link: https://lore.kernel.org/all/09627779-b27f-40e1-b93a-6092d267e3ab@lu=
+nn.ch/
+> Link: https://lore.kernel.org/all/sashiko-outbox-261883@kernel.org/
+>
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 
 [Severity: Low]
-Should clock-frequency specify "minimum: 1"?  The description requires a
-nonzero frequency, but neither this schema nor mdio.yaml constrains the
-lower bound, so a devicetree with clock-frequency =3D <0> will pass
-dtbs_check.
+As reported by Andrew Lunn on v6 [1], review-bot tags should not be placed =
+on
+new, unmerged code.  Should both Link: trailers be dropped from the commit
+message?
+
+Per Documentation/process/maintainer-netdev.rst, links to previous review
+postings belong in the version changelog below the --- separator rather than
+as permanent Link: trailers in the commit message.
+
+[1] https://lore.kernel.org/r/2049d255-3438-4862-90ba-af4fb93b50df@lunn.ch
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-cs7542-=
-mdio-v9-0-a51569316896@gmail.com?part=3D1
+mdio-v9-0-a51569316896@gmail.com?part=3D2
