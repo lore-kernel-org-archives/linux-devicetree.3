@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037845;
-	b=bZrMT+Wp9OfJhpyU5w9VShWs5/1ratk/9e25OhupDsmKb+YUMwuQcFzP99kSXJH8t7Bi
-	 NqqOPZUkEXANpb885cGuWYtJeXmLQZduK+ZU+12UXFwBW3OnttWMkyw8SdN4RUuefpIGB
-	 2dbmpKsPKUY0/jBkbX4HnI2v1BKToyMQrdFjFhMfApdddlNxY5jnXBf+v6IHLuJOcpajn
-	 2g8gaBahlB9ernKI0uqC+BFcCkZHhBTox2aW07eeZ/9Ss1VEK/nffWBQGm3w+h150CDqk
-	 /bmA6PBEn2x/W+atJQBdZVxMXPi35QGEKt0sFi7OqcYx5XI1f28azQbkFVuxfgzqdhA==
+	t=1797038832;
+	b=PGYnXREPTPzHwwhUi0RzelZscK7TrifGCBJvJzZmtACGSvOsfZGcFTHrSmvm3mqbobEv
+	 RsdJwzLw310w9fmWPG4bk6ZKsNReDMDfyaf80o7PPmUFfn7ys0W5uddyEtNph3nP4LRAy
+	 UIqf7EXzW8BlRVHf992v9oKsPuVvsDvdZWpeTlv5am/UWxLfvuQP2Fj0/rHK2ofLxbySl
+	 27/WjXoRE0molLgv44wM/V7ch+X5fQkS4h7hw/j6OX0hZoFqATeF4aQrO0P0BUdDgjCKA
+	 efay3q1hvbQ5+8P50atJdzIee81vVNtjMpcu0KtSAHzzyMPn0Vf5OoZYhw1Pyl3D4Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037845;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID;
-	bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
-	b=vMmOi/tPDQLBcJHJ36aBmmhThMk65BDFeXmP016Z4GgreLPOYdu7AWABedvVO6vJuP6+
-	 jM6Usrbg7gqtMlPADeyYZ2UpXpP36S/sWqUic6IAU8mfraurogzfPaHI1QTlyybRaTy12
-	 943/JaYVuHb62qzfm4k/bBMHY0D9S7t6oqYpX4U5w9JfCxps9Y4DtsVzong9H0qyGCuXc
-	 WFLO9zLShmvxujCCuKAtIOOx6iE+cbnoD+PytMDqJKEimWhv5awcZdRA5nmLDl9sds+xi
-	 rsUh2/MnQJeZ2FcDh1ePJpky9oh+PezjK78TU+VepcEgq3W0METbZvhvyck8AikQGHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038832;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=;
+	b=DXe/cLTbwracTxbyeO/oG5yCgUapF3jlXAokicbH5uzUO4EaAK3ygGRVMirZ+rsWaouJ
+	 VBYsMMeQ7NFDdL33jz/m4Z/O1s3cT7EMDHYp6zAYmyjDoIdcUHafN9ai+VwVRBz9ZU3Ay
+	 teePaRfQcggol+4e4QHR9HXotwjaQ1dhhPQJNwSxJboiHQ4/S4eoj06bna3c8WhJLXjLD
+	 hbESYK+14eb5pRZLC45v0Qd6pWCM+/QZrpZJPdJSObYdfG2q0yXsyDmxJaqhUFBR7sVQe
+	 iU1k5L6AqGVK1NG0ZeP/rckxAcvS3jPn2tRgiURbII7f9xMKi+Wvm3Bjn8HiJmC0J3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stJ8ne6U;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69846606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 01:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69846606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5808A606A31A;
+	Sat, 12 Dec 2026 01:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5808A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stJ8ne6U
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629ef48703so824611a34.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:10:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797037844; x=1797642644; darn=vger.kernel.org;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
-        b=stJ8ne6UB0dGQYh8SEn5lCdVU9KvToqiHzHBuAJjAvGiYTMrgPdKdQxP6UTOH1LTtH
-         6+JTzl+AlfuTcHtOMAtpO+7wwUom9OTPmVqsxA9KcrMU4Kc8PRJbGlsnuOA1Y8RIBJuO
-         2vqNmNIxHfqtV129FT/Y8KRb9Zic0fIN1aTh1zV6/8Bbgj2xyaz3nt2pSmIKv5NhmFmG
-         hHQu3nFt7G0Ngm1OCcV/MAELl/bXAch2Z69/LfhXmvaltgXPdTU1N9ryOAY1q3sXFrpA
-         p2hfZcHMg6VN8bvD9mFTOejwcMnc5ZdNaD5ySNpzii8OFHFdjC19/IOflWZQreAl9oKA
-         iITg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037844; x=1797642644;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
-        b=PEo39JYLxovKB62Y9xLzPsuEFWmGSJ4Le+O+Ud0PH/5chojQnfAQY4lqiYZcTQtN7v
-         RfdvRjO7D+BrY+LxhvxOiFf9XjG0eevVlB3DFv8OaHYrnlSprpFj0WEbC54ELoXBVy1Y
-         D/qlqIfCFO2bJDa/WfbctnPG6cr8UP+1KsuWqeS4Hs6wnVd6hqbxMM8Ut0nc0TXTZRjc
-         Dcc3c1uYQFRC/wpIp5TrMzXh+o9cwe9Fs7LCOOCkyUeTLdspFYlJkHjyr8pFO0Nj2b0K
-         zLN2nNoJ49B6xSohvnWRpYgBFFhvKZW8frkrCJ41n5Suwwxmudpw2QwegD/VKmkLDMaB
-         oj6g==
-X-Forwarded-Encrypted: i=1; AL+hErFsOWx6LDIyOACxbgt7l97ooRnUKXNXACxKdr0H7gF2WZvgwtfCq9V7hY9OiYPoXzWGbqpIoLmfYfxM@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WhZgr+5euBe/T5JVNocZH/zVrfGg9vOgRXzH1Ub3tvHl5cPq1
-	zLeRoWFYYF2hoFSyq80h4UpEYhnyZnQov1qxULKZhci1CpCfwOkCnfnjkCMk3Qtxeb2tRw==
-X-Gm-Gg: AZFdTZfyoziErUau4PpH6tLbQVfKIsPD2QncO8MuRWwVRz7+SO3cyQFRvbeycGDA8Bt
-	yK8x/NbYzooljuMxqtoXj4E0L/1M7OxLVugoBBVe0+unxao9PhrGTsBDL58nL9vPDtwI0Eehmi9
-	9ShScuVur/bV8V61cBI6gAMibApBn2vpi79KG6pspBADuvb6rKvDg/gfWycSUH8S56ep/ODr+6B
-	YEYQgoqZkJOQsj0tY9Et7+XWlyHpgFw6WG5G08l28C5hm2l0nveGnBphvON0jwBApYoL4bkXPcV
-	t3dFZwOeS74ICPG/MAu+c32igpEua8Rutwwmi3Os0e47jBf2bgHd0YOX2/nOXEbSCxJAxvefhpR
-	Tw5wHXBLqOoOWYf6YYpLGDlMJTlFt+J9+LPyJ8iBOimCGpaPFQQIUgmQ2xfHgVYe4O/gWWs8Itp
-	CfxPFhrTKw3ttLj4MOTN2Z+wVPKKDL1GoF3ZYGNgNAVDt2s1eSA1q1QbFQ/HhJsjHAZ/j1ksHFO
-	eJeWvoawZvcc7kNwozvkdkswImJlZI8k7bszsPsFUdWghk/lsEKmhW9rWPvaKXMkbvdztwnnLZU
-	8NBeZUgG08fLZ453kxaM9jgmZMJoqMsiuttiR2hFAvSwqApw6dnaE8BnlUwD3oblg9NlVx7B1lZ
-	5taYKwusLAsw5WVTxWx8E8HGa0PufwkSAxWFv2BihYSYlf7DQy5t8Sjqo9VF5
-X-Received: by 2002:a17:90b:5690:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b8ba1c7373mr3917757a91.9.1797037446748;
-        Fri, 11 Dec 2026 17:04:06 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2400:2410:bf75:9000:f002:185f:e0ac:bf9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm4460657a91.2.2026.12.11.17.04.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:04:06 -0800 (PST)
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-To: broonie@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- leilk.liu@mediatek.com, me@adomerle.pw, Roman Vivchar <rva333@protonmail.com>,
- devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] spi: dt-bindings: mediatek,spi-mt65xx: Add compatible
- for MT6789
-In-Reply-To: <20261127030542.11696-1-iasnezhkov@gmail.com>
-References: <20261127030542.11696-1-iasnezhkov@gmail.com>
- <20261201-futuristic-complex-koel-37ee1e@quoll> <7OBf8-EX63pSAPtqHY5XnBUbcG6tlajPzw45yI-jcCFLyElAXEW_Q_htwmvm3IEcsqPdThsKP3EabLGgsLIO88SSCwdDVxzrNPLLgB3F-Cc=@protonmail.com>
- <06979e95-93a6-41a9-b1e7-019fdb01d721@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Date: Sat, 12 Dec 2026 10:04:00 +0900
-Message-ID: <179703744063.99178.14380896636830179432@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=; b=bNuBGIadiJl1xF0GILBPv81sdT
+	PdhvLl/ozsBddwszQ6PnqbNMW5XHgvLVO0hV5yIW2pZTwbTbxVlKeNgzlFATh1UQ4aiU7YA/rG6U6
+	pur0Vf1PUm64fa53EmNFwYsOg9RGkcwJtR4T1/u2H6AYy5kmlRK14nZ1s05vk0ngXBs0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcBt5-004iLJ-72; Sat, 12 Dec 2026 02:26:59 +0100
+Date: Sat, 12 Dec 2026 02:26:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Luo Jie <jie.luo@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
+	quic_linchen@quicinc.com
+Subject: Re: [PATCH net-next 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
+ SoC
+Message-ID: <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
+References: <20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com>
+ <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,12 +74,92 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
 
-Hi Mark,
+> +static int ipq5210_ahb_mdio_offset(struct ipq5210_ahb_mdio *priv, int mmd,
+> +				   int reg)
+> +{
+> +	unsigned int offset;
+> +	u32 index;
+> +
+> +	switch (mmd) {
+> +	case MDIO_MMD_PMAPMD:
+> +		index = IPQ5210_AHB_MMD1;
+> +		break;
+> +	case MDIO_MMD_PCS:
+> +		index = IPQ5210_AHB_MMD3;
+> +		break;
+> +	case MDIO_MMD_AN:
+> +		index = IPQ5210_AHB_MMD7;
+> +		break;
+> +	case MDIO_MMD_VEND2:
+> +		index = IPQ5210_AHB_MMD31;
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	offset = FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
+> +		 FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
+> +	if (offset + sizeof(u32) > priv->size)
+> +		return -EINVAL;
 
-Gentle ping on this v4 binding patch. It has collected Krzysztof's
-Acked-by along with Reviewed-by tags from Roman and AngeloGioacchino.
-Please let me know if anything else is needed for spi/for-next.
+Can that happen? Is the window not sized to allow all 65536 addresses
+in MMD31?
 
-Best,
-Ilia
+> +static int ipq5210_ahb_mdio_parse_phy_addr(struct device *dev,
+> +					   struct ipq5210_ahb_mdio *priv)
+> +{
+> +	unsigned int count = 0;
+> +	int addr = -ENODEV;
+> +
+> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+> +		addr = of_mdio_parse_addr(dev, child);
+> +		if (addr < 0)
+> +			return addr;
+> +		count++;
+> +	}
+> +
+> +	if (!count)
+> +		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
+> +
+> +	if (count > 1)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "only one PHY node is supported\n");
+> +
+> +	priv->phy_addr = addr;
+
+The binding says only 0 is allowed. There should be a check that addr
+is actually 0. And since only 0 is allowed, you don't need to store it
+in priv.
+
+> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct ipq5210_ahb_mdio *priv;
+> +	struct reset_control *rst;
+> +	struct resource *res;
+> +	struct mii_bus *bus;
+> +	struct clk *clk;
+> +	int ret;
+> +
+> +	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
+> +	if (!bus)
+> +		return -ENOMEM;
+> +
+> +	priv = bus->priv;
+> +
+> +	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+> +	if (IS_ERR(priv->base))
+> +		return PTR_ERR(priv->base);
+> +
+> +	priv->size = resource_size(res);
+
+You know how big the window should be. So validate it here, return
+-EINVAL if it is not the expected size, and then you can simplify read
+and write.
+
+	Andrew
