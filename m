@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034150;
-	b=yV6iL4Is3lKYFlQNhZeHaYb2+Sz37TboS0kjFHik5YSMfVRzlh9utsinK8by1AS7NOhv
-	 GnV8C4p1tHHHJE5OodEApWyMYKEQ6kiWORG8620MOFOD+qDMTVcWGnyFD3iqwEoZPDTOY
-	 r+lgUJh0sv/EsRc7NiNhfCcJcmksfvV/+S1Mw+w8iGzVOotQEYbkic0fM26SR/qDeszSu
-	 GIJ/4YqaA4Eh6D1Oi4VhyQF3/raEC7yTrB+3SKZoHmg81q5mgnvi+IZoT8N+/x/GkF6B0
-	 FxJcySRoJMFUYLJM5O3DAlB1zDaX4HyrgyLquFwmhINr7VuqycvQP4+lcLXV65+GVTQ==
+	t=1797034536;
+	b=Wjrr7lp8kUxWv0Wx1AB652OaVkEzCZtorkqQp9QTHQw8TpIrdvQwkzugsjXQQJ3yth6t
+	 bSxIiSOS2nKM5CKNaN/D1gdZN9G15wB0mU89HRg9Aon+UgzKcUXsr77r/IYRyfmfP9fYA
+	 8UsnDAAY4j90mvF1i8/vThl0caYm7QBGnNL0lbtdN0k2fe1D1CBUZLmU/8sDE1VO2wEU3
+	 zcIdo9iMeZpfv9c3LI5tEqUbLvAGqY0kdc4ltA+oa+FfYsA4Y9znouNJZZ0vTq1RDBR3/
+	 Hdq4uBq0CnW+2cpOUviihtSz7OKL7+TQtP3S5tnyx1YtSO8gaxYtaSGDl+c3+jPaWxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034150;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dCyAJeL/WKTC/b5b2YeCvkyVl7mRITdBLV4co0Y/YE0=;
-	b=vTcCQbdETGFmAViVN1SeeaO06jUVV9TFC2GuefAgm9CB5XIDuGGvzIeR76j+YFWd+VU1
-	 lRiHqsXPZ828EFBOy93WJ7fXHk2gZmutHFEk2/9wD5KfPVR54LfRgzUVS6enaBgw7VrVT
-	 wTLEnAzCzIi+yOzsW7MPWokAFA00e28D6lHxmjm76EIUmcA0FD1BqF14+RXhCF6rodIRB
-	 MPo2DrYu+8OSWlTnkpN8B1l9D9mcEOSvEnJTN55vqhfvxDo6GbyAr6FCs5bftK7/w5woa
-	 19c6hR/txUL8d1ZKrvLz+VPTqgpyPKfTctJTPQK3a7BdM0xuMNVGcvd+RbiPcbjFbew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034536;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=mrX9r6AcEdQEp3D+ueVUzytv46N7OauX52R/VMiSgIA=;
+	b=miFrOrTx+F4G1WIGwbHg/GUtZ8xdq/vwllGHb2II7YLhjCY3V0meMobD+pbarRrs7KX0
+	 Ft6+f0zn6bnKWkwXy3QbA+6MZUQyQvuHQ/7soif5Y9JD+yrBauiwc2xS6Y6s3H/gl0Vqw
+	 EL4PagvGC12jfKpLgO4Aqrpuve5grDelJ9uvmbqQrJf7bptLhJ/wQ0lxdouOgilN1Sb0p
+	 MPAizkDO3Pka51jKb+SFAqr4Vf3NKoFZXUR5aJnjVnFlzpNxEgYdJz6hGg7z8JVDwDmmg
+	 csQnyQTLXOE4AxWasx20/3LtNYkmt+u7EZbu/ni1DPhb+4Q2ghtwYvB3CV4+QagBEsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="anwRf/l/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="BxB/W+R8";
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1184C606A31A;
-	Sat, 12 Dec 2026 00:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE075606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 00:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE075606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anwRf/l/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D191F00936;
-	Sat, 12 Dec 2026 00:09:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034149;
-	bh=dCyAJeL/WKTC/b5b2YeCvkyVl7mRITdBLV4co0Y/YE0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=anwRf/l/oMPFPFsKDuWJKZg9kydgHFRMNgQ1wRsESmN3V5uN+UqkaUnTesWo+9OI3
-	 fber29WlhrwLfyPgS9Wbwlpw2f5ClFd0rud8HJ+PxgoVdqzgWp9u5GAVJRiacA81Ip
-	 b74Ma8rYKI0ZZijxbqEvH5P/xcw3WVZJGcX/oTG218sS/farOp3Zhm/bCeqiFfULv/
-	 a9bmhZJqMqZLofa4mzip0C3LO74R23fpKLHy9c9/KWnEZrw5qMRu5DgM3QfmAK2aCL
-	 GrRDQhLqtMzgZ4OCU55ecx0JdqBJQUNsl703gnAsxDg3beZXI92iVy+XVYqJ6Q+XES
-	 OGwwfPInv04RQ==
-Date: Sat, 12 Dec 2026 01:09:05 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
-	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 07/11] dt-bindings: i2c: mv64xxx: add Allwinner B288
-Message-ID: <axyQiPfPj8tBwPPU@zenone.zhora.eu>
-References: <20261012100816.331033-1-pmazzini@gmail.com>
- <20261012100816.331033-8-pmazzini@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BxB/W+R8
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id c1AMxtJSPAR1icAlzxA9gK; Sat, 12 Dec 2026 00:15:35 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cAlyxIGYPDPUgcAlyxoljS; Sat, 12 Dec 2026 00:15:35 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1c9227
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
+ a=pGLkceISAAAA:8 a=i0EeH86SAAAA:8 a=EzMnSzzEw3wIddu2JaQA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=mrX9r6AcEdQEp3D+ueVUzytv46N7OauX52R/VMiSgIA=; b=BxB/W+R8TWCo
+	id3DCxK4mJX0uyXkkKvK+OqZNPeJ9WG0MrZ4TX6cbXooQrLuPzKvmEB2I2y6i0T0Eet4P65/tUgfB
+	OrpGx3j/QPejavyaOCe7HTuBOqk9z6sqln5wzkNAbhDa+EvipmShqk0UTbav+a5wrSAckwADk3ar/
+	A8VT0lxzI7queMmkg802V2aQiyTNAA66MRe/nemQ446QmDYRuY+puq9tQURZZlBLz+CpeUyZSYIDi
+	ug9W9Mg5u3JtzFKUpFK+frT1lq0olROiMOMlBw7U/5DjxyflJ7VG+3q+LL1jrGEvPBSeG+SVCYcwX
+	C20xvxTYpbiboyYW7Do7fA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35254)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcAly-00000001uSQ-13ks;
+	Sat, 12 Dec 2026 05:45:34 +0530
+Message-ID: <2fc9650b-e7f6-432a-b725-cbd91ea026bc@roeck-us.net>
+Date: Fri, 11 Dec 2026 16:15:32 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,21 +76,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261012100816.331033-8-pmazzini@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] MAINTAINERS: Add HiSilicon STB drivers entry
+To: David Yang <mmyangfl@gmail.com>, linux-watchdog@vger.kernel.org
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261211223853.1543818-1-mmyangfl@gmail.com>
+ <20261211223853.1543818-5-mmyangfl@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261211223853.1543818-5-mmyangfl@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcAly-00000001uSQ-13ks
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35254
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfO3JRrh7QgYU9ANnNFNJLswoufT5XEw6/lNVqU6XgNBZEaDn5y8VuRUucQLkI9NhXulFZtlOgipXvVOMzHDuhBuYhpSRqKqoF06koc0egAnKOWy8QUPB
+ Z5RuRFPL4YKs/rcAwT7SMsdOVHPTd77f7GNc6dw1LgD5NGEimTf75o3at8qNyejrrL+e241QIWJLoXvG1/DO1KcRUVitzuRvHe5uH47X8C6+HFrL051wSqsE
 
-Hi Pablo,
-
-On Mon, Oct 12, 2026 at 11:08:12AM +0100, Pablo Mazzini wrote:
-> The B288 controller follows the existing Allwinner variant.
+On 12/11/26 14:38, David Yang wrote:
+> Add a MAINTAINERS entry for the HiSilicon STB platform drivers, covering
+> the histb-wdt watchdog driver and the existing histb-rng hardware RNG
+> driver.
 > 
-> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-> Acked-by: Andi Shyti <andi.shyti@kernel.org>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: David Yang <mmyangfl@gmail.com>
+> ---
+>   MAINTAINERS | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2f49dfb82fa2..65967c098ad2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12188,6 +12188,14 @@ S:	Maintained
+>   F:	Documentation/devicetree/bindings/mfd/hisilicon,hi6421-spmi-pmic.yaml
+>   F:	drivers/mfd/hi6421-spmi-pmic.c
+>   
+> +HISILICON STB DRIVERS
+> +M:	David Yang <mmyangfl@gmail.com>
+> +S:	Maintained
+> +W:	https://github.com/histb-mainline
+> +F:	Documentation/devicetree/bindings/watchdog/hisilicon,hi3798cv200-wdt.yaml
+> +F:	drivers/char/hw_random/histb-rng.c
+> +F:	drivers/watchdog/histb_wdt.c
 
-pushed to i2c/i2c.
+This should be two entries, one for the watchdog driver and one for the
+hw_random driver.
 
-What's happening with the rest of the patches?
+What does "STB" stand for anyway ? Set-Top-Box ? That would be a bit
+generic. Normally the reference would be for a specific SoC variant.
 
-Andi
+Guenter
+
+> +
+>   HISILICON TRUE RANDOM NUMBER GENERATOR V2 SUPPORT
+>   M:	Weili Qian <qianweili@huawei.com>
+>   S:	Maintained
+
