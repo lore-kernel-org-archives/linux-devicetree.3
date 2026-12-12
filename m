@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797058741;
-	b=1zqm2YL33sCFIi1ZOFwRftfaqSadghO8K16BfKZB77cSrnh8vdytRd2GUHgmujtwUKC9
-	 dGeWy6FkrnYawgRHggpj/bsrGxxZxwkpy1QiFP/a6Zr4/wAdl2kAgzdau/w7K8+yKGKFh
-	 Ojq2goxvFqePFihU3ZRYIQg4QQMvZEGx65u+N2GYU49AIhalUPTSGQ+tfnvFRF8PgtUR/
-	 RwQJmWc7POG/uhEZS77FOwOAx6CifWiyLNyAnNIEPHb7DFjWcna/CFGhKN3Yx6plNK48J
-	 XeW2Kymks2psK6Wl0Xb0coyWvbqa92B3Fz6nCRzNTkCaqMzb34mduruvK6n5UPYzFBg==
+	t=1797058952;
+	b=jYNcFBHhMDWhm211YJaV87Q6XIyHLknjFn7rWGlVZVXHGvXPy5LDp1sDT2NiVzrS3cX/
+	 zGe5rV23WfxprfeNFgyPdehAKzVPec9p6bcFyw9kdXptvD7LSw8woZPnx06FV1/rJNGkf
+	 afLCAgzUskXr1v+m6AEBcHUMcRZFypKrqWzixK/5zv46x7hpwGR7umwEQ0yj+AVe/ksoy
+	 MGVhH4v503O4V41lEZ2tED8YLFHiR91OL/U1n3ksSC6CkEI2VdEhZxQRmoHF15u9hDUNM
+	 yFv5aPFkgbz3imIhsOSLmzsPyBEwX/7d99zuE3y96tRBDvZMuBYUjSOU6LeJ8ilP58A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058952;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GteJvzfwZU1QlIwdudieahop/4PwmOQc7ZnLV5zdKyo=;
-	b=rejmblWQmw8YfNWROY7PlT96Kz46bVnbcglegYnYDbXdVwOe1+dDX1zaUVjQTxDFus+p
-	 WKiSQd6ET98c70jkzvv1LaBedio9YiFjPgtmtRtYwf0djVtkmC5pnma6zXO3MEHtHJH6M
-	 gBS5he8I+waZHYnTQ69Yiz9PM1Ha57gunZCTgfb1qeIMeajT0cVwbjTal3KVn6eRRvf9A
-	 Oh+LH6NV+q4b3DzifCF8wFDXi/kCqN4c5Uic+SWMb/tyFx80t4xUPWgIcRarjdkZzeIUT
-	 VHDShy2yBf/YP4XImOybX0TDRMj8JKEtGfBWcf1D/x7KKrVDKha593j0afvQbabWcRg==
+	bh=ULoZs7+hDECj90GJ8agnlC5W8ZxcKLWamfh8olU+D+w=;
+	b=3ioti3UiCk50knJfoWG+4gPfMs+35tcaLSHj3EWhxmhhtx5z60cTD9Th0L8ZOP3zZ852
+	 pCz49MJavTkebMX3rRP0OrUYXtFgqRbtZ/TkS8kIcETMO0k8md7qeKLIh6lO4Nd8R2n2F
+	 vF8AbhMsSO8zM7dZ40/J+DDOtxkFgqP8ocTfcCThOgpJ7WLZpXNlJySgr4eAEHTIn2iNu
+	 W7fZbrLxlu+zd/e0WZ6Oyn53zwXG5OcGX9qaI7bPFpkFuljd3rrlIsXq5afZecoXi3DWQ
+	 uRxQSmKCumXCcrWCa20b2UquI/J5jEjcuu4nRf4LvC3hCOHUsk1QCsShPh0VZoQxHmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkJWc4Cp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB67NSsK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E713606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316F7606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 07:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkJWc4Cp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53851F00936;
-	Sat, 12 Dec 2026 06:58:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB67NSsK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A71F11F01567;
+	Sat, 12 Dec 2026 07:02:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797058740;
-	bh=GteJvzfwZU1QlIwdudieahop/4PwmOQc7ZnLV5zdKyo=;
+	s=k20260515; t=1797058951;
+	bh=ULoZs7+hDECj90GJ8agnlC5W8ZxcKLWamfh8olU+D+w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GkJWc4CpYlTx3iwCYyxA6gJtoC+9D9jByHAmn/xJHROHPrC3Fv7J/tqCwtCotJ8l/
-	 nwO4YbjuEUOH5TIwYqI+xuen0SrwiKnx9spskzUWikEjiBDZI/66oCHpqvsQ3010SH
-	 HQGvWXXEWO/nBqzgtVthlAmYA2fK9FZ4ZIZlxQzE2VAvngDtZ6qJnqtjPNttXgTL3S
-	 pXnE+hkp9eYOhpj9SvydWc+1XjXmiyXhgkIPhqpIIrQNqP2XhLf0xZcIMwzS1jntq9
-	 dNQNHZBYk+vveGE4kcOM0Pe9MslNkdUpC02UDH+OIG2AW+/kXUk1S2+2pjSMuKMRHR
-	 cE4JSm3vMPSPQ==
-Message-ID: <sashiko-outbox-265145@kernel.org>
+	b=nB67NSsKK+Rh6BKNZHDshbtMiGtYKMUIhuSY3Hv6IG3jG1zGZjs8gDfL7oI0gvu1l
+	 K5WeZrLvHLhyglfi2cpL/MCw6ORC8LBoOkPz2f9y0tOoJRfvVCKF+P5tAAml4UDI7K
+	 mCdsOb0UYgfQtRssACFcHpU8KOnTi8nwmY8mkRyN5zjMzFMloEOrSLVteNyMnMoQiM
+	 Y+D0F7jJaT+BkfDbhTf6LOH7cNqsgdijAyb9/mTyW6rn0Ujiy38ihRzi6L4PPONBKp
+	 lAmIcpPfHxJMMcZTyLGVxSzrhTRPSIN6Tr4ffRzj8RZJWqxY7f8hQBSn6P3mF0ZpY5
+	 dtCSd2dlaCssQ==
+Message-ID: <sashiko-outbox-265148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: interrupt-controller: Add Apple AIC1
- binding and Makefile
+Subject: Re: [PATCH 5/5] dt-bindings: interrupt-controller: Fix apple,aic1
+ schema and compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Shashwath <shashwath.manjunath@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-b4-n94ap-dts-v1-2-e8a88c9bd011@gmail.com>
-References: <20261211-b4-n94ap-dts-v1-0-e8a88c9bd011@gmail.com>
- <20261211-b4-n94ap-dts-v1-2-e8a88c9bd011@gmail.com>
+In-Reply-To: <20261211-b4-n94ap-dts-v1-5-01c7eb3459b1@gmail.com>
+References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
+ <20261211-b4-n94ap-dts-v1-5-01c7eb3459b1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,155 +61,115 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 06:58:56 +0000
+Date: Sat, 12 Dec 2026 07:02:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dt-bindings: apple,aic1: unregistered aic vendor prefix and
-  generic compatible
-- [Medium] dt-bindings: apple,aic1: additionalProperties rejects
-  #address-cells from DTS
-- [Medium] ARM: dts: apple/Makefile never traversed by Kbuild and lacks
-  SPDX header
-- [Low] dt-bindings: apple,aic1: unprefixed use-ldrex property describes
-  driver logic
-- [Low] dt-bindings: apple,aic1: placeholder noreply@localhost in
-  maintainers field
-- [Low] dt-bindings: subject repeats binding and bundles arch/arm DTS
-  Makefile
-- [Low] dt-bindings: apple,aic1: PMGR dependency omitted from schema
-  properties
+- [Medium] dt-bindings: apple,aic1: example still uses removed
+  compatible aic,1
+- [Low] irqchip/apple-aic1: duplicate IRQCHIP_DECLARE entry for
+  apple,aic1
+- [Low] dt-bindings: apple,aic1: missing SoC-specific compatible string
+- [Low] dt-bindings: apple,aic1: mixes binding, DTS, and driver changes
+  in one patch
 --
 
-commit ed7ce7b7db4df6edb949f7dac8c6673ee05c7d5d
+commit 585f276acb2e5abed34f7b9c5656ca7a61501459
 Author: Shashwath <shashwath.manjunath@gmail.com>
 
-dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
-
-This commit adds a Devicetree binding schema for the first-generation
-Apple Interrupt Controller (AIC1) and a Makefile under
-arch/arm/boot/dts/apple/ to build s5l8940x-iphone4s.dtb.
-
-> dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
+> dt-bindings: interrupt-controller: Fix apple,aic1 schema and compatible
+>
+> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 
 [Severity: Low]
-Should this drop the redundant word "binding" from the subject and move
-arch/arm/boot/dts/apple/Makefile into the ARM DTS patch?
+Should the DT binding, ARM board DTS, and irqchip driver changes be split
+into separate patches?
 
-Per Documentation/devicetree/bindings/submitting-patches.rst, the
-dt-bindings: prefix already indicates a binding, Documentation/ changes
-belong in their own patch separate from arch/ DTS files, and the binding
-patch should precede commit "ARM: dts: apple: Add Apple iPhone 4S (N94AP /
-S5L8940X) device tree" in the series.
+Documentation/devicetree/bindings/submitting-patches.rst requires binding
+changes to be submitted separately from DTS and driver changes so each
+subsystem tree can apply them independently.  With an empty body and a
+dt-bindings: prefix, the DTS and driver changes are also undisclosed.
+
+These changes could be split into separate patches or folded into the
+earlier commits in this series that introduced each file.
 
 > diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple=
 ,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,a=
 ic1.yaml
-> new file mode 100644
-> index 0000000000000..12bd136f93b53
-> --- /dev/null
+> index 12bd136f93b53..17aa2c616c6a4 100644
+> --- a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.y=
+aml
 > +++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.y=
 aml
 
 [ ... ]
 
-> +  On aic,1 (P105 lab): per-CPU EVENT is at offset 0x5004 + (cpu << 7);
-> +  the shared 0x2004 view stays idle.  EVENT words are type<<16|num with
-> +  HW type=3D1.  Do not clock-gate PMGR id 0x4D while AIC must remain liv=
-e.
-
-[Severity: Low]
-Should the PMGR clock or power-domain dependency mentioned here be
-declared under properties?
-
-Because additionalProperties: false forbids undeclared properties, DTS
-nodes cannot express this hardware dependency via clocks or power-domains
-(compare apple,aic.yaml, which models the PMGR dependency with
-power-domains).
-
-> +
-> +maintainers:
-> +  - Apple S5L Linux port <noreply@localhost>
-
-[Severity: Low]
-Should maintainers list a real maintainer name and deliverable email
-address instead of noreply@localhost?
-
-Documentation/devicetree/bindings/writing-schema.rst requires valid
-maintainer email addresses in DT binding schemas.
-
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: aic,1
-> +      - items:
-> +          - const: apple,aic1
-> +          - const: aic,1
+>  properties:
+>    compatible:
+> -    oneOf:
+> -      - const: aic,1
+> -      - items:
+> -          - const: apple,aic1
+> -          - const: aic,1
+> +    const: apple,aic1
 
 [Severity: Medium]
-Will aic,1 fail make dt_binding_check because "aic" is not a registered
-vendor prefix?
+Does narrowing compatible to const: apple,aic1 break validation of the
+binding's own example?
 
-Documentation/devicetree/bindings/vendor-prefixes.yaml registers
-^apple,.* for Apple Inc., not aic, so both the compatible schema and the
-example node using "aic,1" fail dtschema validation.  In addition,
-apple,aic1 is a generic versioned compatible without SoC-specific
-compatibles (such as apple,s5l8940x-aic), which conflicts with the
-existing apple,aic.yaml convention.
+The examples section in apple,aic1.yaml still declares compatible =3D "aic,=
+1",
+which is no longer permitted by properties.compatible and causes make
+dt_binding_check to fail.  The example node should be updated to match the
+schema.
 
 [ ... ]
 
-> +  apple,main-cpus:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Number of CPU targets wired to the controller.
-> +
-> +  use-ldrex:
-> +    type: boolean
-> +    description: Present in Apple ADT; driver may use LDREX/STREX for ma=
-sks.
+> diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boo=
+t/dts/apple/s5l8940x-iphone4s.dts
+> index fb0d8561012e9..d8e577ece7941 100644
+> --- a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+> +++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+> @@ -251,7 +251,7 @@ soc: soc@30000000 {
+>  		ranges =3D <0x0 0x30000000 0x10000000>;
+> =20
+>  		aic: interrupt-controller@f200000 {
+> -			compatible =3D "aic,1";
+> +			compatible =3D "apple,aic1";
+>  			reg =3D <0xf200000 0x10000>;
+>  			interrupt-controller;
+>  			#interrupt-cells =3D <1>;
 
 [Severity: Low]
-Should use-ldrex carry an apple, vendor prefix and describe hardware
-capability rather than driver behavior?
+Should the AIC1 binding and this node include a SoC-specific compatible
+(such as apple,s5l8940x-aic1) ahead of the generic apple,aic1 fallback?
 
-Documentation/devicetree/bindings/writing-bindings.rst requires vendor
-prefixes on device-specific properties and forbids describing OS driver
-choices.  Additionally, apple,main-cpus duplicates CPU topology already
-described by /cpus without bounds constraints, and neither property is
-parsed by drivers/irqchip/irq-apple-aic1.c.
+Because AIC1 spans multiple S5L SoC generations (A4 through A6X), using
+only a generic compatible prevents future kernels from handling
+SoC-specific quirks without breaking DT ABI.  Both apple,aic.yaml and
+apple,aic2.yaml pair a SoC-specific compatible with a generic fallback.
 
-[ ... ]
+> diff --git a/drivers/irqchip/irq-apple-aic1.c b/drivers/irqchip/irq-apple=
+-aic1.c
+> index c2eba37f83394..b5e6dded77be4 100644
+> --- a/drivers/irqchip/irq-apple-aic1.c
+> +++ b/drivers/irqchip/irq-apple-aic1.c
+> @@ -1074,5 +1074,5 @@ static int __init aic1_timer_init(void)
+>  }
+>  early_initcall(aic1_timer_init);
+> =20
+> -IRQCHIP_DECLARE(apple_aic1, "aic,1", aic1_of_init);
+> +IRQCHIP_DECLARE(apple_aic1, "apple,aic1", aic1_of_init);
+>  IRQCHIP_DECLARE(apple_aic1_vendor, "apple,aic1", aic1_of_init);
 
-> +additionalProperties: false
+[Severity: Low]
+Does this leave a duplicate IRQCHIP_DECLARE() entry for apple,aic1?
 
-[Severity: Medium]
-Does additionalProperties: false reject the #address-cells property in
-arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts?
-
-The interrupt-controller@f200000 node in s5l8940x-iphone4s.dts sets
-#address-cells =3D <0>, which dtschema does not implicitly allow when
-additionalProperties is false, causing make dtbs_check to fail.  Either
-declare #address-cells: const: 0 in the schema or remove it from the DTS
-node.
-
-> diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/M=
-akefile
-> new file mode 100644
-> index 0000000000000..39958e03cc09d
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/apple/Makefile
-> @@ -0,0 +1 @@
-> +dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D s5l8940x-iphone4s.dtb
-
-[Severity: Medium]
-Is this Makefile ever traversed by Kbuild?
-
-arch/arm/boot/dts/Makefile never adds subdir-y +=3D apple, so
-s5l8940x-iphone4s.dtb is never built or validated during make dtbs or
-make dtbs_check.  Unlike the sibling arch/arm/boot/dts/*/Makefile files,
-this file also lacks an SPDX license header.
+Both apple_aic1 and apple_aic1_vendor now emit identical of_device_id
+entries for "apple,aic1" in __irqchip_of_table, making the second
+declaration unreachable dead code.  The redundant apple_aic1_vendor line
+can be removed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-n94ap-d=
-ts-v1-0-e8a88c9bd011@gmail.com?part=3D2
+ts-v1-0-01c7eb3459b1@gmail.com?part=3D5
