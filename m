@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115200;
-	b=nu/+IoTx/juwyVROe7foDYL3CybaXTwPBHfFU0Q3rlJavhBB//wgkQxUDTbJ94d6S8fv
-	 30ASlAzvouxbkaBzPyj5oLdgnyBsRUH+oghaUidpMqNutHaba1PxyfEJ6T2WzoDOD8i/R
-	 d4Z+PqEco2fpF+kh8gRThpgUxDq/9u2BH58uCrGk6X/xwYGkuMP4suEHVLoBFpp6IMhtA
-	 JGJMO+D6HNeRuNWLPZiZ1/6pyZjX8gFTV5j0Y90H7CPXJgfSqrTE2VWqAZtYId1XiHrP+
-	 XQBNWuvrjJj5y04TUI6bIOpgCPIvn0olYaEfTC1lvsQ7CtBlZzUf25Ob/740CodKHPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VJNbi1AVCCpcU9Ca8Jf3xriuWZxwdFbaA3jqCvSANCc=;
-	b=lDXALyoNMCeytKPe9EkVnlRsgn/EXDxrxGUgScCS4qRSlH5VsG6vELFMqmX36H4vPUZb
-	 mTnvlsb5FG3nyfNvp8v1rcMVcVP+Sc/mzKFIzKAWgq74nJpCOU32ZhVxJ4HkZ6WPlxCDr
-	 T/jRD4kM3nZygNj7tOReuH5PRL6PHcSnYNr26mh61MvKYaRVvxL5hgEpuk5VP4xUNzWda
-	 IisXP9kLssyDp0F3J4tCTPpBsb6BDdfoiKwzimupdvf23TfAup0uLHSLVVWMgNvri1HSD
-	 cRPcUWVz+Pt9ntqLL06PrjTQtpAI54F6FMjAMNyOZyHp/0egvNOQCPCfQOW/ixFATLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IRq3e7NC;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797115399;
+	b=XyRVtGWqIcd8NkVUvmw0b2q9GzXxBhE/SUn/E0r+LzdMkxOoFDf22+cH0Mccob9vGSYX
+	 Lin6m0UYggRRT6p3ADALbXybGYpW30VI+w9vqu7xc6dvPYTNE6DBNMqgSmJT4ZC8EOY1e
+	 T+vG4ttWWmjWKFXiaF1kin98rkTXvBGsP+C2i0kfoQj2IpHarC/OFGLVb6l2iweyoaRb0
+	 VjRM2dmNJaPkjnWvslo+lfKTvoOPnchN0Yt7S8YX0UPhsuVc3b14/h+xDdtqsQ2NEZJsx
+	 OZCQTy/RN4H6AEkCd7405hLEtqMOiS8DtHfMtdqKUdJmng9bL9yWtftCmITAceIog5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115399;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
+	b=GQaAydaH83L+fdgZgQ04BjWhjlXcyduB6VzaWaoeHMBwRLhE+Lqzenoxbg+rCbdEWpBo
+	 NCprALQKcbgrLU78dMYAVAGOU34w4XF7SkkG4i4g5h2MVv9aK2yGsJi954G/m8unwnOeU
+	 1Alm+LCeZW8IWVNhT6uUfHhHHJ/0ADuXaSzpCv9WdQqjuqi9UKsq+H1Ce946rN8GJiR2J
+	 hGYksK3cLuiA4ywmFWdhFTlksPHvIGspZ6l40MV+vs4ooRAg+eSAzmPpMnqYGKIV4Aumc
+	 GtZFyQ9f1v5ZJUm5H2+SpscWKtgoWcI4XdvV+sNpe1WEfWDvS3aaiTushX2iFUAWvBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhI3rkir;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1C2606A31D;
+	Sat, 12 Dec 2026 22:43:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhI3rkir
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797115399;
+	b=Qahwed+GqfijS3tFbtveb9XjBXePq0u93jjzOsycMgSYgRHscFWzTji0GI9y8LQPY2mo
+	 ogLYzb4wbsPv36yzRcKn+/bZFUkjCGWg2i3gj+HhipgRk9DiIWbYYr0FpjVuLqP4z7WWy
+	 AeSoOEGvAKuR6ib86cX7ti1G8Lsgu0tWNObJL5Kc4S36UI1AjQDYGiYy+f8GezFOSmZp7
+	 A+M/B0GS6lSBs7mBuze0hTzzuAjJm61BXtTAFXzRPV9T9CI6I6ZNWqnrBdY39keke49QH
+	 FB4DX5TszcDRp7hqwMeZPgUG5/SsM4wAA+WgB4wiI9hluqm07xh5HHQaEb5YD8qsSPw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797115399;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
+	b=RTbRdseSG/IHb5c4GZLKl7hyM0ULxUqDakFUew7BEsO/9Makstyik2eH0eZLjJ+CcNWz
+	 JZPVoe/LmwKmRG9jJGnPojz2+fDAajB9R5fTQs/aP5H9cxsQMWUk8QFwc1l7WY/Z2w3XU
+	 lPgiiAyrx1lg4SkN2BKx5ri68qHyb84kWPnV+A4hhikhnGzkgEChPf4ComWgUnI/O3AT3
+	 5iIPnqXonnEiRxax4TzWNOaDdQkZ/1MxaJUvFvd6TpsKlCz3AMLFpQAdA2TCDsL+kFCoA
+	 xCpm2Unu/NMa9vF4BmxHfhAbt3FbNPM9bvY4etp5U68emOWYeHcYcwRdHSzTzMtUFwQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7443F606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7443F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IRq3e7NC
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so853606b3a.0
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:40:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797115200; x=1797720000; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VJNbi1AVCCpcU9Ca8Jf3xriuWZxwdFbaA3jqCvSANCc=;
-        b=IRq3e7NCMBMmx5scMr/LercJlgYSj+l3ltxOrcprqwYWNbrjXW5v7gZUps5trOzMsV
-         WIBJEqchCWd4GXlP7MP3ttrscxS7wVJSXp+nKzjrXZB3/DL9f00NZ31cf7iIuZGJE56y
-         Od4CNI2hNyiAxnjrtyPu5H8oc8U/UyFV9AlhGlgJx0EkPgnODxiheqNHOtgG9WMUoS8U
-         iYx1ax+VyaL98BUpnwohzh9YqIo7+6dX9sK7B26F085/CWhuarBh9OuDfNjGDxxMTuV2
-         m8QL5yJlfi02EZNgl4c3lyXcRf78mQY/QzhSOa9bB5DjGbBOM4ehLwWWte1yRQNk3rsV
-         LBFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797115200; x=1797720000;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VJNbi1AVCCpcU9Ca8Jf3xriuWZxwdFbaA3jqCvSANCc=;
-        b=VLrxcpchSWwUkZ002xhrlp0ORXBPKqRxUl3lL1V/Kr4LVodglr45ZdsI8014eUT8oz
-         HmGoEFWtML6h0/vlPQ7k4TVaSUexMrcgdLe14TPFi+8Ki3gWBOI7H0LSlBpBhYCw4tGj
-         9uciyjCYlYRIHPcs5rYvryBdLMiUqFfIg5OikKvXV2U1eDLhUe7XO98NeeuzDhDWAPWI
-         QnuQVLgCYIgfFU7cx8eu4CtOq4lJlb6tFsKTYvp06hmR3IiCBJZW7KWhlUdJbzPVRTdA
-         eYsXfvaEBm9NaB32lk+mznkJIv83qNCWC2WgAZq+8/imkobxI2T6st4IR8regQ0FeEfq
-         tBhA==
-X-Gm-Message-State: AB4q+uHKj3M2ZzVx16EuQ7YP5GBvGon/l01S0FSrm9bZK0+v4YTvQJMM
-	1sSy6d9/UzCvFaTJ73gYltlgm36IKLLWLi+OgfP1//Mfk7IQgUJj1Wc3GJZySQ==
-X-Gm-Gg: AZFdTZfVKTMtuYjuDRjifAbVMDAUuTaOQLI/ebE4eJYU+u6zCt2b7w+HeBrKYn2/PA1
-	Xc9fKPPOmdAO6NqZ7u7i328OXBt/1Vbq5YioyLgGQJCsbfrcUjSOR6suAaOoLD7kuDAyFk6qlxM
-	oHKCl+6vH590T1Rt3OzjslC7GFYGBwaWdj0/Y+QOlzRnWKP0kqUuD/oEH+l8PiYGZY74Vx6XFol
-	Vl4k0k3zT9LBxo1kIB4337JzEWzCA8hyuaB2c7lrQNvRA2HVTsu4y7wVhy1VQmsPIut0+DERIIy
-	EDZQ8iNQH7vQPAsjv4tlv6GjzHOS2lRN4el8d2Iae3iT+MEJ8OUPMOrfrx8hNc2MX488FOjcTGX
-	r44VwqTOc87G4e8/naKvcVS6oVTHqHlDycytrPxfh9orOiYRaUn8J597CbICi/23SR3WLN00FI5
-	a2/kJE71w0OYBFnS0rwCs2PWKh6ulnu2QwVsUBdRPrdo0wU2s9+OGLXzXW4H7qtlLrSLnjUYDEZ
-	ru6c0lJ4cMFxAcaXXI4yPU6difOEe3rIoEf32/2gon7e+p12ibd6TqkAnNTmALSf+qNNdD9T0xM
-	0whvYO/MgiXpVVX7z28ruCvLQ+UetdgKNfVSjAcXi6lCT0ujZEvcLytoUfaV6tgap+8mZH2O2rn
-	/uaxaI5UdZvKTgwlQWMrdp/rGdiZCVvhtwswCtafwekIVd7UyVALrhL1x8FzNMS7Ly2sjmIM6HW
-	YT2x4lztevcMC8Vu1j7+xV4QDGkVn09s+9dPawq5lIhA4eanddK3rcYbQrtns=
-X-Received: by 2002:a17:90b:3ece:b0:3b4:1997:3495 with SMTP id 98e67ed59e1d1-3b8e0723b06mr2112582a91.57.1797115199780;
-        Sat, 12 Dec 2026 14:39:59 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0c5c0bsm9773203a91.16.2026.12.12.14.39.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:39:58 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: devicetree@vger.kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Marvell Dove/MV78xx0/Orion SOC support)
-Subject: [PATCH] ARM: dts: marvell: orion5x: describe the SPI controller clock
-Date: Sat, 12 Dec 2026 14:39:55 -0800
-Message-ID: <20261212223955.127814-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id C57421F00936;
+	Sat, 12 Dec 2026 22:43:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797115399;
+	bh=kofeEqJe+IKPbFaQFoOoysFvWDU7YAmUUT5ECJK6Sqc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IhI3rkirIVQqmwxsXjbv1/BptgFe0aFCpnGYm+mvjV8B8VoMUsMbRyv9IYtLjNAHE
+	 nXg6EVBHuzS1AZD1RGvvZSxwcGVF7DBoQf2iAEp2jqHmyi4CJLSod6kde2EIjdUR+9
+	 Bdl2HzlhRe8GLDjHhmfP46cFssPg4e+/CuweAxSG0k5IYeLgbmaj5tl0qTqJfTY5cw
+	 FSJ2FxwWi5KxB+OiDpEJYLRsEd4Wl9STZZ83jGPW0sjpy4o3Mg8zRQ9yF8SMMExLjr
+	 2jxXyvtw+30Oq2Wvrsc6o0sMrrD0Pm+88xeSpHsT1N+pzbVD7GdrSEih0+U6cycWeP
+	 Y9vz8cLGQ4hBQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 26362530F0;
+	Sat, 12 Dec 2026 22:43:18 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sat, 12 Dec 2026 23:43:16 +0100
+Subject: [PATCH] arm64: dts: qcom: sdm845-oneplus: Link fuel gauge to
+ charger
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,35 +83,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-oneplus-link-bq-fg-v1-1-e76962a874f0@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTuJ7QKCVzEubPsDo6RgxxoSw
+ t2psPwW762kSAKlW7VSwk9UplhgLhX54Rl7sIRisldbG2ssTxHzmJVHiW92H+56BtrG+TY0IYB
+ KOCd0shzT++O0ZveC//5PtG07GPWR23YAAAA=
+X-Change-ID: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1072; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=cAv+Y05vKrjue6HGQnN2sIOoIOhOUmuT37rirMLqs9U=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHc4Fw6WPRsP+DZTBwfV2nLk9J/W9c858pxIg+
+ clICpArE06JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax3OBQAKCRBgAj/E00kg
+ cksFD/4oVcaxiJ9K2miIpl4i7mx3nrIDARB64/vNE7nQjYImK5jiDGxLZq8Wm3ShKqJ+UmaCO6Q
+ z/7K3jEBlgKC9QMrdhgYzdl/vfqY4nkTAGXWni657SD7cNp9DTjBcy/k5uCPDzpCvJoKGZIPByG
+ KI8oXoHUhUDwxtmT8/jcM4t7rO4AjVeysb79ZtilBVmApj15AM21RZGGAkezriO+C8wQmzJ2fmj
+ ahEY9nqAUZxXEfHQpq8+2kLjQM4t8Hs1y/dWe/tZXImYQApsss3WIVwFu5BYoa0n+8nZNlvI410
+ n0lq1bxdloDFmIb8Jv3RaNjaZDl7krsrBMVO+YiNTktxHcnURObdEYYe+VmvePJGKDOzyXOjqYs
+ P5PS42+ZemOjsrdFTLAtKydQyi+FZZvwoWeGpN1at0DZIXCVrUZBlpPtZPs4d49zV6LJP5k31Us
+ Q9Y6vH6hijzJcGSLxOwfPbbJISi0AihtKPOoJ/XNm4n4bRcbRM8FUgf4kPqhfeZCMj6JZsLfEKx
+ s8wmlUOEbGJiey8JBc5BKmQkYKiFainGdxvMvnAbqQbezYuOjp074qMpCkXEA1gpKgjZFxIa+nJ
+ pD6qKbqcjL3DlXPkjqMw6UQuvY6U3K8BPFjxb5ClQkG/nlvgSwyztp7/SjOnQK5LyiUmp2EXzY/
+ gjuY5sxYfqXW63w==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-The marvell,orion-spi binding requires a clocks property, but the
-orion5x SPI node has none, unlike the kirkwood and dove ones. dtbs_check
-does not notice because the node is disabled in the dtsi, but a board
-that enables it gets:
+From: David Heidelberg <david@ixit.cz>
 
-  spi@10600 (marvell,orion-spi): 'clocks' is a required property
+Reference charger on the bq27441 fuel gauge node so OnePlus 6 / 6T
+receive external power change notifications from the charger.
 
-The controller runs from TCLK. Describe it, as the other orion5x nodes
-and dove.dtsi already do.
-
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm/boot/dts/marvell/orion5x.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm/boot/dts/marvell/orion5x.dtsi b/arch/arm/boot/dts/marvell/orion5x.dtsi
-index 939259c57e05..0c3868a42cf7 100644
---- a/arch/arm/boot/dts/marvell/orion5x.dtsi
-+++ b/arch/arm/boot/dts/marvell/orion5x.dtsi
-@@ -82,6 +82,7 @@ spi: spi@10600 {
- 				#size-cells = <0>;
- 				cell-index = <0>;
- 				reg = <0x10600 0x28>;
-+				clocks = <&core_clk 0>;
- 				status = "disabled";
- 			};
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+index 4996ce24fee36..a42beda065703 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+@@ -506,16 +506,18 @@ nfc@28 {
  
--- 
-2.56.1
+ &i2c10 {
+ 	status = "okay";
+ 	clock-frequency = <100000>;
+ 
+ 	bq27441_fg: bq27441-battery@55 {
+ 		compatible = "ti,bq27411";
+ 		reg = <0x55>;
++
++		power-supplies = <&pmi8998_charger>;
+ 	};
+ };
+ 
+ &i2c12 {
+ 	status = "okay";
+ 	clock-frequency = <400000>;
+ 
+ 	synaptics-rmi4-i2c@20 {
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-oneplus-link-bq-fg-ee97bc9d7dde
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
 
