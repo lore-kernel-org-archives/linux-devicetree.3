@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116025;
-	b=lBs4vKHsDFXy/X6SgFIhmUW9OH+SKPspwuZJJeI1ZAGKaX+rQBC7hxX7+qydg3ZoBIIb
-	 tXrQBlgeTHGJlRMwcGq2aNndb5k9+blKKCi1O/CO8O9nkQvmEH0OFpmpjNW6ahNHtcZU5
-	 nzn5nLMIT9hYRdtGOQD3HOaBIwseLWuzozc5VLvvvacBudgyJ+Ca0yA1LfX7EVBnOOuzI
-	 TVn/SAuCftJt1AzmjAPxi5pYNmsGaeI6nJ5CaITQMDXK94kKG/HqXyIJSthWZTm7vILxf
-	 UBoMTOF4VuLm8FRRpY7UpjnqZeTmWFi53MAff5nCJhiMAjJNm2SzgoPGkQ433wLWiUA==
+	t=1797116557;
+	b=dbIOl4gYXRZ7iG0nAKUdbVVFf6EG057ms7xXeB0XnVKLjavrWsDN8V77CuBFCUl+0+fG
+	 mNW6lH6wteIBNhYmAgU66MlXi4N3+/j8vr8F7xT6z0m4mo0iF8zManT0Pk/IDWnbVYXdq
+	 IsKbx5pfqLoXBn52iB5bI9MLm/BixDWtSNcHJFircvw/8xDXCcJ+kVMw8tjaHNPxqiECG
+	 djAZ8qgmkY/WpPHMMRsgllrBUDAMOZdlpmCP35DzBxlIezBNEVDS5hYHxT9dhRjC3iJ65
+	 XH4YDYgiU8WuLTMMjEj89s8IOlLzB8PvWWaNthB9Z256ZGEQSTuJ1UmciNd0VwFSvTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116025;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6TDT2a3078m2f50wYFc9T54Vjjezo6yZ8eOUZf+AbyI=;
-	b=gJwgg5iu/bgeSm4AlJoPgsotsebqQrw0M2bR4ZCM8PkbQ8Taj86QfPyxbeBk5jDkGGgP
-	 xOpIdsVR+Pk164DoAfaxCJPL067w3bg9pbE7ngLMHcAl98IsEoUL3UlGsw0omuY0KpQuw
-	 hhw22SKWnttuu1BU2ZdgKB6ntbmcjol8TVgTN21gnqxiopQEMz38Hg9/FjSBxDEpEsUYV
-	 /vfeDaHnZL4tZSGobe3AV3rIU+ofXNunTLQypDqyqchRy10eMEwjIjLKN/Puyj13T3XZa
-	 Gq+Ihuz24i+nlE8PJBkE0fKbc3K0DU2ZGCAgAItV2ltl79fFdsGzBCDAQYH7YTARNEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116557;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RKiKpOucpCnd5SeUUmzFMTNge0okhWd/OA92I+oowLs=;
+	b=WLXs3pgAlTLwpner0PsMKu0kYbM7UAPOXQ1LClO0/faSWt8B26J6e83dYpoQZIWGIqtL
+	 4UMMNtpdwVOtTUqvS3Mm/ojLXSXA9Pn39y2uyY/GAXTK3ZsLxmCMJpmVCFPcyHGWgam/G
+	 cDyOVIbqYi2ScaZUacDC96lVAyPNNj2MWwTq1lKd1zvd19oJs7iT2+pO1apNVd0sY/P2u
+	 HvvV6nxBdv9UMQJ64v94/L6CNyouWbMKZ3XW0deJ0QnpBw8dgWZm7OaLXYs74D6J2mI1G
+	 TKokzw8287n9r58J0FMKYdouyVdO10mWFzEg5tyfhZheF5kmoWvqD4AoAkcwjkrc41w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fv+SqUi1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpRaS7Gx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90DD606A31A;
-	Sat, 12 Dec 2026 22:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B047606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:02:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fv+SqUi1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8BE81F01562;
-	Sat, 12 Dec 2026 22:53:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpRaS7Gx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3845A1F01569;
+	Sat, 12 Dec 2026 23:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116024;
-	bh=6TDT2a3078m2f50wYFc9T54Vjjezo6yZ8eOUZf+AbyI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fv+SqUi1ZvAub5bwY6X/oGy+MxlmbUSwmZmso9QZcNlG1Zu6kfHtIz8Qw7yimVi9g
-	 pZU1dz/lI8zTi7IkAZPKnY8pXeLwh1Uy5Bk98lEwZAv0okhhnvDYVxRC0iJruvomZI
-	 cQWK36a7Eg5+7Bql0oXNV9XH4IUTs1r53BcSUWwPsrUZc/NcXUGzxS1Lx5QcKebR79
-	 bJxMjs0YCIbYUjUKngESF9snUvRXaU9aVXixZzCD4HCF03UG9wOc0UQ9FbpVn2Vc+2
-	 O7H+QDy2LnlauoXb18UQc2mknpViaWOiV8R+oMq2GIOBIOhxgFXy34P9amFla2eq0M
-	 2nlQKwZ9fdNxw==
-Date: Sat, 12 Dec 2026 22:53:40 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: "Maxwell Doose" <maxwell@maxwelld.cc>
-Cc: <3514767322@qq.com>, "Miao Tianzhong via B4 Relay"
- <devnull+3514767322.qq.com@kernel.org>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, "Guenter Roeck" <linux@roeck-us.net>,
- "Aurelien Jarno" <aurelien@aurel32.net>, "Joshua Crofts"
- <crofts@kernel.org>
-Subject: Re: [PATCH v3 2/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261212225340.0c9406a1@jic23-hlaptop>
-In-Reply-To: <DNIVLUZ8KNLU.1124Q1XO25EJX@maxwelld.cc>
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
-	<20261212-iio-pcf8591-v1-v3-2-ea1c1e66044b@qq.com>
-	<DNIVLUZ8KNLU.1124Q1XO25EJX@maxwelld.cc>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797116557;
+	bh=RKiKpOucpCnd5SeUUmzFMTNge0okhWd/OA92I+oowLs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bpRaS7GxmPYT8iPsbAFFA1sohzH+9E42Q1JAA2EmJIipH9PUwfP7FDObtY+aFR2wg
+	 Ow94yiUwmAPi9LUv0Gu8X94CzL1GYM/dNS8JGAQl6tqc4/Vi9tVogxwtazR/JnSOxR
+	 I8Q1WhDiyTdjCraASxPSUP4cD5cX8fFf6a8esgDdT5ks8Djqw0UMxw7vLcvvkazKOk
+	 eZnMGMmtBghev5U9o+neGb8czJ6UnZ754/JmqhltOtyBUCUWcXuiBzMPm6r3OWevet
+	 Wjv+dvav4/1CvjsfGZ/4mIMCRAOxu8jdAwpTncuPtjstEcVvNIrg63n0wNEUS7pY0/
+	 QFpv4yNnWRPzw==
+Message-ID: <sashiko-outbox-266114@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] drm/solomon: Add SSD2677 e-paper driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pablo Mazzini" <pmazzini@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212224815.548589-4-pmazzini@gmail.com>
+References: <20261212224815.548589-1-pmazzini@gmail.com>
+ <20261212224815.548589-4-pmazzini@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,22 +60,276 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 23:02:36 +0000
 
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] drm/solomon: ssd2677_remove() unplugs before shutdown,
+  skipping power-off
+- [Medium] drm/solomon: ssd2677_fb_dirty() reads uninitialized ssd->next
+  on full update
+- [Medium] drm/solomon: unvalidated rotation in ssd2677_probe() causes
+  OOB heap write
+- [Medium] drm/solomon: order-8 contiguous drmm_kmalloc() allocations in
+  ssd2677_probe()
+- [Medium] drm/solomon: ssd2677_update() skips PTL clear on full-update
+  recovery
+- [Medium] drm/solomon: ssd2677_crtc_atomic_enable() ignores
+  init/power-on errors
+- [Medium] drm/solomon: ssd2677_write() ignores spi_max_message_size()
+  limit
+- [Medium] drm/solomon: ssd2677_spi_driver omits system sleep PM
+  callbacks
+--
 
-Indeed some good catches from Sashiko.  Not sure I'm awake enough to
-have spotted those :(  The missing xlate is a common thing but tends
-to only get fixed when someone runs into it on a board. Then we have
-to try and repair a mess.
+commit aec2a7cc4c34b06ba7759df68baeacebc0227445
+Author: Pablo Mazzini <pmazzini@gmail.com>
 
-> Also since this is a combined ADC/DAC shouldn't it go in iio/addac? On
-> top of that we still need a MAINTAINERS entry for this.
-Hmm.  Good question.  So far only devices where isn't clear if they are
-mainly DAC or mainly ADC have gone in there.  This one has a bunch more
-ADC channels than DAC ones so I'm not that worried if the author
-prefers to have it in iio/adc.
+drm/solomon: Add SSD2677 e-paper driver
 
-> 
-> Thanks,
-> Max
+This commit adds a DRM driver for Solomon SSD2677 SPI e-paper panels,
+starting with the 920x680 Good Display GDEH0576T81, along with Kconfig,
+Makefile, and MAINTAINERS entries.
+
+> diff --git a/drivers/gpu/drm/solomon/ssd2677.c b/drivers/gpu/drm/solomon/=
+ssd2677.c
+> new file mode 100644
+> index 0000000000000..01291fd3f83eb
+> --- /dev/null
+> +++ b/drivers/gpu/drm/solomon/ssd2677.c
+
+[ ... ]
+
+> +static int ssd2677_write(struct ssd2677 *ssd, u8 cmd, const u8 *data,
+> +			 size_t len)
+> +{
+> +	int ret;
+> +
+> +	ssd->buf[0] =3D cmd;
+> +	gpiod_set_value_cansleep(ssd->dc, 0);
+> +	ret =3D spi_write(ssd->spi, ssd->buf, 1);
+> +	if (ret || !len)
+> +		return ret;
+> +
+> +	if (data !=3D ssd->tx) {
+> +		memcpy(ssd->buf, data, len);
+> +		data =3D ssd->buf;
+> +	}
+> +	gpiod_set_value_cansleep(ssd->dc, 1);
+> +	return spi_write(ssd->spi, data, len);
+> +}
+
+[Severity: Medium]
+Can ssd2677_write() exceed the SPI controller's maximum message size?
+
+On a full-panel refresh, ssd2677_update() passes SSD2677_PIXELS / 4
+(156,400 bytes) in a single spi_write() call.  While the SPI core splits
+individual transfers within a message, message->frame_length stays at
+156,400 bytes, so controllers with a smaller max_message_size (such as
+spi-fsl-espi at 64 KiB) reject the transfer with -EMSGSIZE and full
+refreshes fail.  Chunking large payloads into separate SPI messages
+bounded by spi_max_transfer_size(ssd->spi), as in mipi_dbi_spi_transfer(),
+would avoid this.
+
+[ ... ]
+
+> +	if (!ret && !full) {
+> +		u8 win[] =3D {
+> +			s1 >> 8, s1 & 0xff, (s2 - 1) >> 8, (s2 - 1) & 0xff,
+> +			g1 >> 8, g1 & 0xff, (g2 - 1) >> 8, (g2 - 1) & 0xff,
+> +			0x01,
+> +		};
+> +
+> +		ret =3D ssd2677_write(ssd, SSD2677_PTL, win, sizeof(win));
+> +	}
+> +	ret =3D ret ?: ssd2677_write(ssd, SSD2677_DTM, ssd->tx, n) ?:
+> +	      ssd2677_cmd(ssd, SSD2677_DRF, 0x00) ?:
+> +	      ssd2677_wait(ssd, "refresh", 10000);
+> +	if (ret)
+> +		return;
+
+[Severity: Medium]
+Does a failed partial update leave SSD2677_PTL latched during recovery?
+
+If a partial update sends SSD2677_PTL with enable byte 0x01 and then fails
+in SSD2677_DTM, SSD2677_DRF, or ssd2677_wait(), ssd->valid stays false.
+The next commit then runs ssd2677_update() with full =3D=3D true, which ski=
+ps
+the if (!ret && !full) block and sends a full-frame payload while the old
+partial window is still active, corrupting display output until the CRTC
+is disabled and re-enabled.
+
+[ ... ]
+
+> +static void ssd2677_fb_dirty(struct ssd2677 *ssd, struct drm_framebuffer=
+ *fb,
+> +			     const struct iosys_map *vmap, struct drm_rect *rect,
+> +			     struct drm_format_conv_state *fmtcnv)
+> +{
+> +	unsigned int w =3D drm_rect_width(rect), x, y, s, g, s1, s2, g1, g2;
+> +	unsigned int pitch =3D w;
+> +	struct iosys_map dst;
+> +	int ret;
+> +
+> +	ret =3D drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
+> +	if (ret)
+> +		return;
+> +	iosys_map_set_vaddr(&dst, ssd->gray);
+> +	drm_fb_xrgb8888_to_gray8(&dst, &pitch, vmap, fb, rect, fmtcnv);
+> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+> +
+> +	for (y =3D rect->y1; y < rect->y2; y++) {
+> +		const u8 *src =3D &ssd->gray[(y - rect->y1) * pitch];
+> +
+> +		for (x =3D rect->x1; x < rect->x2; x++) {
+> +			ssd2677_map(ssd, x, y, &s, &g);
+> +			ssd->next[g * SSD2677_SOURCES + s] =3D src[x - rect->x1] >> 7;
+> +		}
+> +	}
+> +
+> +	if (!ssd->valid) {
+> +		ssd2677_update(ssd, 0, SSD2677_SOURCES, 0, SSD2677_GATES);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Can ssd2677_fb_dirty() transmit uninitialized bytes from ssd->next on a
+full update?
+
+After an earlier drm_gem_fb_begin_cpu_access() or ssd2677_update() failure
+leaves ssd->valid false, a subsequent non-modeset commit with partial
+FB_DAMAGE_CLIPS converts only rect into ssd->next before calling
+ssd2677_update() for the whole 920x680 panel.  Pixels outside rect still
+hold uninitialized drmm_kmalloc() heap bytes (or stale data from an older
+frame), which get packed into ssd->tx, sent over SPI, copied into
+ssd->cur, and latched as valid.
+
+Expanding rect to the full framebuffer when !ssd->valid before converting,
+and zero-initializing ssd->cur and ssd->next, would prevent this.
+
+[ ... ]
+
+> +static void ssd2677_crtc_atomic_enable(struct drm_crtc *crtc,
+> +				       struct drm_atomic_commit *state)
+> +{
+> +	struct ssd2677 *ssd =3D to_ssd2677(crtc->dev);
+> +	int idx;
+> +
+> +	if (!drm_dev_enter(&ssd->drm, &idx))
+> +		return;
+> +
+> +	if (!ssd2677_init(ssd) && !ssd2677_cmd(ssd, SSD2677_PON))
+> +		ssd2677_wait(ssd, "power on", 10000);
+> +	/* start with a full update */
+> +	ssd->valid =3D false;
+> +
+> +	drm_dev_exit(idx);
+> +}
+
+[Severity: Medium]
+Does ssd2677_crtc_atomic_enable() leave the panel unusable if init or
+power-on fails?
+
+Errors from ssd2677_init(), SSD2677_PON, and the power-on wait are
+discarded without logging SPI failures or recording that the controller is
+still uninitialized or in deep sleep.  Subsequent plane updates then keep
+sending refresh commands to an unpowered controller without retrying init
+until a full CRTC disable/enable cycle.
+
+[ ... ]
+
+> +	device_property_read_u32(dev, "rotation", &ssd->rotation);
+> +	ssd->mode =3D landscape;
+> +	if (ssd->rotation =3D=3D 90 || ssd->rotation =3D=3D 270) {
+> +		swap(ssd->mode.hdisplay, ssd->mode.vdisplay);
+> +		swap(ssd->mode.hsync_start, ssd->mode.vsync_start);
+> +		swap(ssd->mode.hsync_end, ssd->mode.vsync_end);
+> +		swap(ssd->mode.htotal, ssd->mode.vtotal);
+> +		swap(ssd->mode.width_mm, ssd->mode.height_mm);
+> +	}
+
+[Severity: Medium]
+Can an invalid rotation property cause an out-of-bounds write to
+ssd->next?
+
+ssd2677_probe() accepts any u32 for rotation without validating it, and
+only 90 or 270 swaps ssd->mode dimensions.  Any other unsupported value
+leaves ssd->mode in landscape (920x680) while ssd2677_map() falls through
+to the default 270-degree portrait mapping (*g =3D x), so x >=3D 680 writes=
+ up
+to 220,800 bytes past the end of ssd->next in ssd2677_fb_dirty().
+
+Validating ssd->rotation against 0, 90, 180, and 270 and returning -EINVAL
+otherwise would prevent this.
+
+> +
+> +	ssd->cur =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
+> +	ssd->next =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
+> +	ssd->gray =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
+> +	ssd->tx =3D drmm_kmalloc(drm, SSD2677_PIXELS / 4, GFP_KERNEL);
+> +	if (!ssd->cur || !ssd->next || !ssd->gray || !ssd->tx)
+> +		return -ENOMEM;
+
+[Severity: Medium]
+Do these drmm_kmalloc() calls request unnecessarily large contiguous
+allocations?
+
+drmm_kmalloc() is backed by kmalloc(), so three 625,600-byte allocations
+and one 156,400-byte allocation round up to three order-8 (1 MiB) and one
+order-6 (256 KiB) physically contiguous allocations, all above
+PAGE_ALLOC_COSTLY_ORDER.  This wastes roughly 1.32 MiB to power-of-two
+rounding and can stall or fail with -ENOMEM under memory fragmentation on
+embedded devices.
+
+cur, next, and gray are CPU-only and can use kvzalloc() with a
+drmm_add_action_or_reset() cleanup, and tx can either use kvmalloc() (SPI
+core maps vmalloc buffers) or chunked transfers.
+
+[ ... ]
+
+> +static void ssd2677_remove(struct spi_device *spi)
+> +{
+> +	struct ssd2677 *ssd =3D spi_get_drvdata(spi);
+> +
+> +	drm_dev_unplug(&ssd->drm);
+> +	drm_atomic_helper_shutdown(&ssd->drm);
+> +}
+
+[Severity: Medium]
+Does calling drm_dev_unplug() before drm_atomic_helper_shutdown() skip
+powering off the panel on driver removal?
+
+drm_dev_unplug() marks the device unplugged before
+drm_atomic_helper_shutdown() calls ssd2677_crtc_atomic_disable(), so the
+drm_dev_enter() guard in ssd2677_crtc_atomic_disable() always returns
+false.  On module unload or device unbind while the CRTC is active,
+SSD2677_POF and SSD2677_DSLP are skipped and the controller's high-voltage
+circuitry stays powered on.
+
+[ ... ]
+
+> +static struct spi_driver ssd2677_spi_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "ssd2677",
+> +		.of_match_table =3D ssd2677_of_match,
+> +	},
+> +	.id_table =3D ssd2677_spi_id,
+> +	.probe =3D ssd2677_probe,
+> +	.remove =3D ssd2677_remove,
+> +	.shutdown =3D ssd2677_shutdown,
+> +};
+
+[Severity: Medium]
+Does ssd2677_spi_driver need system sleep PM callbacks?
+
+Without .driver.pm (such as drm_mode_config_helper_suspend() and
+drm_mode_config_helper_resume()), system suspend leaves the e-paper
+controller actively powered whenever the CRTC is enabled instead of
+issuing SSD2677_POF and SSD2677_DSLP.  If the platform cuts panel rails
+during suspend, resume also skips re-initializing the controller while
+ssd->valid remains true, sending differential updates to an uninitialized
+panel.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212224815.5485=
+89-1-pmazzini@gmail.com?part=3D3
