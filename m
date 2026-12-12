@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115762;
-	b=jHf9Xx5ZfbtDmpJu9JtimXiWJgMlm/FUJcrqhinJnt9DTpTAw9e6SpPObyrUYNyAXEu2
-	 dt8Lf5kgmrlRpKBZz3CThtj2yCliRd+pxkMaR+ZYzTTOftcUmFSqlHMh8q1HWYN6Ng7YM
-	 sO32t0AIseh/N/6lWRVr3nGjTzmOubaVjrMa8QaU3ZSNoh4zl+UtvTGdsvFfBNdOULU7U
-	 Vm6TT/MeUmvBURJzswEhdW/a1eI6cwRermuRGtu3V40bjLmdBy4IdWtkQ9id3iNzpiLV9
-	 9qtdEJZAKu1GWCu3UCbuQTt4X3mZCO3dfBqmMPoOs0olzHiF/S/qoHsEk1cZ0YOGPDw==
+	t=1797115810;
+	b=WncQdCyQO2qk9oc9dTGQ6xbVkvghKxomCAO/0CgpTGTGdTHQ1Sf+Z5EmCXvjsZ3yxw0E
+	 q6e+5mCoJqzg90P651PEOEpzrn5fS6uTKuwNkdVeOIUSKfEDJWBHUlZ3zksiFhI1suBNL
+	 DSPtDZu3xPR94nemNL0gGcd1kjXVnVT/KPKQOpyf3Fu+/ibry691ZuSHyi/C0nnnZmZqP
+	 ryO2uonIsI3rkBecvclPpnjtbY0JNfSi7JtN2mSoUmtnVrQ3tZnO6FE0vBWEH5ec9M1eG
+	 gS4fbeEUg4m+ravPv548r5LfNJ22o/RZmrUmz0zdH5zETGajtyHIZ30tgUk12mikJ5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115762;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115810;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Sgy3jjNRksUknuEKo0mS4jyLq7fxYdwmgYOGbDI7i/Q=;
-	b=iQll+4OS8CGQCsFvNSGxOisueHzXBZ8T9NjPP5jFsG4tTPouzJ/01uALg3eWfahYyL7C
-	 kW1ROasShh+aVLu9ltbS/l/O9hk28lK3b5HN+3wk0j5nkvQSVloFmuK11vyh2IPo8aVeU
-	 AafhXW0P8ns9oCRgRcW7dqC9qjM4O534aGXKbUzBgnWF1SERveBAyYSJNibKkIo9iYbqO
-	 PZI3huO7Zg0PZdEc5Im7F1EyuOJ6dic8jlebdPbos2CDgBev+fH1JFVzY6rtBHumEUPmi
-	 JaGm/x0qLhzGOo1+WlUNtARMwXIooYGGxcu4gi87x02XSIEyiuwq6B8rFn70cwGvwBg==
+	bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
+	b=x2kudoszFQClZShTyMmR8mDyfvU996OlsPExiAGJ0IsdCX7xxZ2OqnUH/X94uFqj0tyM
+	 Gq4f89qYMxPJxNkWLCKbXYrWhg6N1bLLW0/YhtA2aFq4rkIaPwxb9o+U9PwtE2MFSco9g
+	 OEspvLvadb3zGA6m0HW63YYH73i4NjwxO0dteZ5yqZBEwDLHBHeP50pp5VrVOjbM413+t
+	 ha+WPUX/DhGxmgCoKzb0WCQ5NF0l4DUkB/NlLmG3uESTDyBwwzLb+7gE0PuW7gq4bWPxo
+	 NQwaxTlIB+GMOZn7kcNYKiBzSZxFHUzATXowcHKgRvwwKwLMmt3zH33FwnuV3+ckggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iq28hWjD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZM18h01V;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A92606A31D;
-	Sat, 12 Dec 2026 22:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E729B606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E729B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iq28hWjD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4911C1F00936;
-	Sat, 12 Dec 2026 22:49:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115761;
-	bh=Sgy3jjNRksUknuEKo0mS4jyLq7fxYdwmgYOGbDI7i/Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Iq28hWjDxYvSc2DwgBdTk1s44HFiT9OmNZmNZqeIyqyd4MFehRFd0ofUiTLOzwjYA
-	 n/YuiQxdNfWACyo8E5oRprFX69tMAVkg24tKoOYdritaAZEN505vyB9AgvTReDlHwH
-	 PibEoxyfKf7Z7UpxYXrjJIobkCVRXaes3uMGce2twZf7W/SPzxZIw1LfnytW/ZAp5z
-	 xk9PC14fFELb8fr5cE8q9VrQa1lHpLe+HiY4GApKJCX8Dju+Gw/7idSzP9NwODYksY
-	 rBLCMQZfBm+wu9pr90g1jlD9w3KdwPBftIrDVTrqL4dcRIdMgPty+4Da8p5MWsOc0l
-	 FcVrzEHSU0RKg==
-Date: Sat, 12 Dec 2026 22:49:17 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v3 0/3] iio: adc: add NXP PCF8591 driver
-Message-ID: <20261212224917.7de943ed@jic23-hlaptop>
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
-References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZM18h01V
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso3805005e9.2
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:50:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797115807; x=1797720607; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
+        b=ZM18h01VAIGudFMlqPr8UFTsmPyaYqQqg3GDCqaslhh2ZoNavXyNCxMe0JC4Jb62BD
+         X7n5TKd/elZNt5h1slLXWgO5Zxos5HqLRuGVqB7IqLV2s/5NU4eCfxadJYbXcXDcnA8T
+         Z8g69utXuP5LlRn0M9ooqlWzCQVnrl0oTYuRd9FetAM1bzvsa7V/jvvbql+MWtAsmHTL
+         laPISNQWXy8U2B8g3eoT0JHpLZvydp3xksgf7ejC+di1wO9ex22ZT0eoWwmbiXQLKmBj
+         lraQ140PKkwWHeFSn1Ove0YSVxNDzJeihf3WdfJgCuT4upkLJRcyrX/f31jFl4mhB+B2
+         VWJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797115807; x=1797720607;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8K1AZRn1BWfQZ3XWDozj35m9EJ7HR3kwFhRU6A+I0sg=;
+        b=tNxoBhsNr9zRMqWGWBxa+d43k1+myDUYcdeO8AGT4m9sKy6YnWerIk27/F/2Gg7G/w
+         EUNQZZra+Ff3S2B3INeeJ8YUKKKLoJnPQ6/lKLNyueRdKfc4GwmzvD8eAYH8eF76AA1j
+         vpeJrX3cS1wykGU6ZNTACj4y+fYxeKPBdOcqiTsZ8ksE66a2fgAeNfwG+2gX2Yt+QPls
+         8z+8ohJ/v/sWyEt17alLiaHTOrI5Dw1YK30CN8cVxyDE45BybeJ4VdIM60itPPoqF3D3
+         uUmnfs0c+OTC3SC5OvGOr72ulgyw2QhBjO4+ZhVMWzbrsJX4h0tcpWC3dW0IQMy2oR1J
+         sizA==
+X-Forwarded-Encrypted: i=1; AL+hErHsriUMVEn/wF57VOKKo5PkDZhkA9wfxh8GoW7KutAyWhE3z/Dx/jlIjnP3vkypx0tkEZ0Y4tqvzmNB@vger.kernel.org
+X-Gm-Message-State: APuU4Z/otjkRM56LTYeXmR2dj7+inwU2EDXDAsrfCqWJhXORMDRjhju/
+	h27B6Z21ksnkylxR45eAi+juzQa926KhFoWnvg3jmg2Q2wyZUMJVY7K5
+X-Gm-Gg: AZFdTZcTq1iyrc6JsjGbWTyQhEdH8GHGQQutStp2ba5psJkJMpmzr4dlZfnsYbvfF0f
+	C2dYucHRDNEHFGV/cT9bLEgX4M9Ku3wGtm8UWNXtOZQjCqihPVWFr6/lZaANshfpFU2Qazw6cQ1
+	pc9wSKn4upr2r94q9xchLqE4lwbiAy2xTYbGTFjAEY2sbegzPVETM7PCVsjPTCNbuXCevMXytxU
+	9FD83YHRogeo5XjPG8Kujvl/20VXalvFUzN8iG0ljv8rrKDyIH6zTHeZ/KQhVCmpXuSoFFFJKWp
+	lkkq1MZsg2neIG+S1Z6II52j1pfMxM90ePxG93d3Jzn565p0VUCEDZHRyAt40K6twooYOKT8H0D
+	tWlmN7UMHeFQPPzX/j/XZLRvogtYUJqTOhtPp7+fnBd7tJku2B7ivVH/uwnsIKpHWqUUt/0y+zo
+	We5LO1nHUMQBVIautbA99TF4xvK1dfBwY61N4v4KfqaAJynHv3sjiPoVbCAeQOODnVNx04kWZMO
+	Wwr8/sXvLAkj8Led8vx2XyIa54hTVkiaeXERELnItQYyDqKspWX9Uc7z1T+hp/opKmXj5Nl/cI/
+	dO8uvf7RcHwjGX3N+iTc8brKY/zNiqBTs2Lbx35oOrF3Pfs5BjRseP4=
+X-Received: by 2002:a05:600c:1988:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bc34d74314mr51475085e9.31.1797115807076;
+        Sat, 12 Dec 2026 14:50:07 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 14:50:06 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: javierm@redhat.com,
+	devarsht@ti.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] drm/solomon: Add SSD2677 e-paper driver
+Date: Sat, 12 Dec 2026 22:48:12 +0000
+Message-ID: <20261212224815.548589-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,81 +104,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 23:24:42 +0800
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+This series adds a DRM driver for the Solomon SSD2677 e-paper controller,
+with the Good Display GDEH0576T81 panel (920x680) of the Veidoo E7
+e-book reader.
 
-> The NXP PCF8591 is an 8-bit A/D and D/A converter that has so far only
-> been supported by the hwmon subsystem. As Guenter pointed out, it is a
-> pure A/D converter with a single D/A output and belongs in IIO, so this
-> series adds an IIO driver and a devicetree binding for it. It replaces
-> the earlier hwmon conversion series.
+The panel is driven in black and white. Updates only send the damaged
+area and use the fast differential waveform, and enabling the CRTC does
+a full 4-grey update. The waveforms are stored in the controller.
 
-Hi Miao,
+Patch 1 is the same as patch 1 of the SSD16xx e-paper series from TI
+(v3), which also adds the Good Display vendor prefix and is not merged
+yet. Whichever lands first, the other can drop it.
 
-Enthusiasm is good, but please slow down.  For new driver (which this
-basically is) send on version a week at most.  That gives time for
-multiple reviews to come in.  I hadn't finished reviewing v2 as I ran
-out of time.
+Tested on the Veidoo E7 (RK3126). Its device tree will be sent
+separately.
 
-Ah well, I will review this but if revisions are required, wait 1 week
-before sending them.  There is no rush as IIO is closed for this cycle
-anyway, so the earliest this will now go into Linus' tree is in about
-3 months time.
+Pablo Mazzini (3):
+  dt-bindings: vendor-prefixes: Add Dalian Good Display Co., Ltd.
+  dt-bindings: display: Add Solomon SSD2677
+  drm/solomon: Add SSD2677 e-paper driver
 
-Thanks,
-
-Jonathan
-
-> 
-> The chip is still used on embedded boards to read simple analog sensors
-> (thermistors, light sensors, potentiometers), and its DAC output is
-> useful for setpoints and control signals.
-> 
-> Patch 1 adds the binding, patch 2 the driver. Patch 3 marks the hwmon
-> driver as deprecated and makes it depend on !PCF8591_ADC, so that both
-> drivers cannot be built for the same device.
-> 
-> I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
-> PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
-> check. Thanks to Aurelien Jarno for confirming that moving the driver to
-> IIO is the right direction.
-> 
-> Changes in v3:
-> - Use the #io-channel-cells property name in the binding commit message
->   instead of referring to IIO channel cells.
-> - Drop the | from the binding description and document the channel
->   mapping through the #io-channel-cells property.
-> - Add Guenter's Acked-by to the hwmon deprecation patch.
-> - Keep only the copyright reference to the original hwmon driver and do
->   not carry over an authorship entry for it.
-> - No functional changes in the driver; it was rebuilt and re-tested on
->   the board for this revision.
+ .../bindings/display/solomon,ssd2677.yaml     |  73 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   7 +
+ drivers/gpu/drm/solomon/Kconfig               |  14 +
+ drivers/gpu/drm/solomon/Makefile              |   1 +
+ drivers/gpu/drm/solomon/ssd2677.c             | 593 ++++++++++++++++++
+ 6 files changed, 690 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
+ create mode 100644 drivers/gpu/drm/solomon/ssd2677.c
 
 
-> 
-> ---
-> Miao Tianzhong (3):
->       dt-bindings: iio: adc: add NXP PCF8591
->       iio: adc: add NXP PCF8591 driver
->       hwmon: (pcf8591) deprecate the driver
-> 
->  .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  62 ++++
->  Documentation/hwmon/pcf8591.rst                    |   6 +
->  drivers/hwmon/Kconfig                              |   8 +-
->  drivers/iio/adc/Kconfig                            |  10 +
->  drivers/iio/adc/Makefile                           |   1 +
->  drivers/iio/adc/pcf8591-adc.c                      | 358 +++++++++++++++++++++
->  6 files changed, 443 insertions(+), 2 deletions(-)
-> ---
-> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-> change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
-> 
-> Best regards,
-> --  
-> Miao Tianzhong <3514767322@qq.com>
-> 
-> 
+base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
+-- 
+2.53.1
 
