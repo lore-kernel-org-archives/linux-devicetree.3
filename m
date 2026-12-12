@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038832;
-	b=PGYnXREPTPzHwwhUi0RzelZscK7TrifGCBJvJzZmtACGSvOsfZGcFTHrSmvm3mqbobEv
-	 RsdJwzLw310w9fmWPG4bk6ZKsNReDMDfyaf80o7PPmUFfn7ys0W5uddyEtNph3nP4LRAy
-	 UIqf7EXzW8BlRVHf992v9oKsPuVvsDvdZWpeTlv5am/UWxLfvuQP2Fj0/rHK2ofLxbySl
-	 27/WjXoRE0molLgv44wM/V7ch+X5fQkS4h7hw/j6OX0hZoFqATeF4aQrO0P0BUdDgjCKA
-	 efay3q1hvbQ5+8P50atJdzIee81vVNtjMpcu0KtSAHzzyMPn0Vf5OoZYhw1Pyl3D4Sg==
+	t=1797039261;
+	b=oJ1KHDuWuQE+fdxM5QLfWWm7lYTHXe4rkDzJPhwkbLOmsZtf5WKV9EejHpltP0n+rB75
+	 /xJFR6V/VjUy35KbziKD92vv314uKUQGOr8DKB5LeTXK3Ma0kg6qedEIcZMmQfRyMa9Z8
+	 QCZStPhUjFBAeWVZJ9QeKXQrZ0IQAL9JNesRakkCyFQL2T+GOdv7mLldXVOKEO50dMwE9
+	 lUknACmeLRH3BeCIFuczMj06Sg43J57svtwLVmBLDzqkN36l1XJarVL9/49lW6owXUVNj
+	 MTGjmde8UY/ePZztLS8NndeKCKVs83gdMkAG/l0pwIwec9+DZWkqvNhU9GVvuVOZUPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039261;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=;
-	b=DXe/cLTbwracTxbyeO/oG5yCgUapF3jlXAokicbH5uzUO4EaAK3ygGRVMirZ+rsWaouJ
-	 VBYsMMeQ7NFDdL33jz/m4Z/O1s3cT7EMDHYp6zAYmyjDoIdcUHafN9ai+VwVRBz9ZU3Ay
-	 teePaRfQcggol+4e4QHR9HXotwjaQ1dhhPQJNwSxJboiHQ4/S4eoj06bna3c8WhJLXjLD
-	 hbESYK+14eb5pRZLC45v0Qd6pWCM+/QZrpZJPdJSObYdfG2q0yXsyDmxJaqhUFBR7sVQe
-	 iU1k5L6AqGVK1NG0ZeP/rckxAcvS3jPn2tRgiURbII7f9xMKi+Wvm3Bjn8HiJmC0J3g==
+	 In-Reply-To:References:Message-ID:X-Debian-User;
+	bh=cfHGLIXH1MJq7iVzIDWCh7guAEHaHCKeQ+VvsNLYTH4=;
+	b=IsRD1hvycnXPuVHViJPptRKmseutuqgyntWuyogLZJQiYWHeyjFh6mmtYFhSJr/MoHmB
+	 SNVB3rxAodJOebQxIUqV60J76mRj8KVcoYWVTBq82GihWL9r+gcADtHZC4cvFe5RUQ8Ro
+	 h4Fta47lds+JGEXPgEcWjRKOojhS6Nv6+fEcapbQDekRgpFhiBErzJXlfyJF0cR3T1poj
+	 yA3jJUxPzngG09289LXyRwCQnVT/gw2t6aKGIO46oLfHIDe9JPfjF7AbCHiucPeCleFm+
+	 4cBN5vdkStdRoJ9RTUKe9ZY5o23bCVy0YZTLCEAvHDfwdpCQrq1eYdaEqwdQAiq0uFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Y7aq5abw;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5808A606A31A;
-	Sat, 12 Dec 2026 01:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5808A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D500D606A31A;
+	Sat, 12 Dec 2026 01:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D500D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bNuBGIad
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=3Oiubv9Irtm768q/0M2x8Nw0PizJ2gj487FurqiI6sg=; b=bNuBGIadiJl1xF0GILBPv81sdT
-	PdhvLl/ozsBddwszQ6PnqbNMW5XHgvLVO0hV5yIW2pZTwbTbxVlKeNgzlFATh1UQ4aiU7YA/rG6U6
-	pur0Vf1PUm64fa53EmNFwYsOg9RGkcwJtR4T1/u2H6AYy5kmlRK14nZ1s05vk0ngXBs0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xcBt5-004iLJ-72; Sat, 12 Dec 2026 02:26:59 +0100
-Date: Sat, 12 Dec 2026 02:26:59 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Y7aq5abw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Message-ID:References:In-Reply-To:
+	Subject:Cc:To:From:Date:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=cfHGLIXH1MJq7iVzIDWCh7guAEHaHCKeQ+VvsNLYTH4=; b=Y7aq5abwkUfT44mpxuLbw031ly
+	RP4cEsh9ZHnNOZFABA0hZiyuAmx2JEziFsI+JjLz5UsxwZM5Qcbz4hOYoCV2waEb03RPGkse3HpyB
+	2Rb0HlcsTBUZm28KFXHHvqnxYd8mPiah2Nv8na9dEU2uUc76KLPT0nku21b6ZCVvlZWFBKSc2+5VE
+	MQ8T2iI+vjZyAhf6goNsRtvAvBgwvXRR0CAO/cvSGh7CoPPADIz4Q9mnzYwomIY8Zyef6T4KQ81MQ
+	y17sYWNxJzXdVMnxPpC4wB3kMk5WD/Ti9oCn+hWjnYM1wP1OHPGjcMne7FsDb4FbElnIG5uUI4Yx0
+	HfotVfPg==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcC03-001kXW-02;
+	Sat, 12 Dec 2026 01:34:11 +0000
+Date: Sat, 12 Dec 2026 09:34:03 +0800
+From: Emfox Zhou <emfox@debian.org>
+To: Daniel Palmer <daniel@thingy.jp>
+Cc: Conor Dooley <conor@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Romain Perier <romain.perier@gmail.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com
-Subject: Re: [PATCH net-next 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
- SoC
-Message-ID: <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
-References: <20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com>
- <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: add the MStar M7642 eMMC PLL
+In-Reply-To: <CAFr9PXnXe0JD1O2gu3TUWSZD630ue2dKNKk7c6Ts=S-34w_uVg@mail.gmail.com>
+References: <20261210082710.7-1-emfox@debian.org> <20261210082710.7-2-emfox@debian.org> <20261210-aviation-catcall-6e911dcccdd3@spud> <CAFr9PXnXe0JD1O2gu3TUWSZD630ue2dKNKk7c6Ts=S-34w_uVg@mail.gmail.com>
+Message-ID: <1797039226.emfox@debian.org>
+X-Debian-User: emfox
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,92 +76,19 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
 
-> +static int ipq5210_ahb_mdio_offset(struct ipq5210_ahb_mdio *priv, int mmd,
-> +				   int reg)
-> +{
-> +	unsigned int offset;
-> +	u32 index;
-> +
-> +	switch (mmd) {
-> +	case MDIO_MMD_PMAPMD:
-> +		index = IPQ5210_AHB_MMD1;
-> +		break;
-> +	case MDIO_MMD_PCS:
-> +		index = IPQ5210_AHB_MMD3;
-> +		break;
-> +	case MDIO_MMD_AN:
-> +		index = IPQ5210_AHB_MMD7;
-> +		break;
-> +	case MDIO_MMD_VEND2:
-> +		index = IPQ5210_AHB_MMD31;
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	offset = FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
-> +		 FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
-> +	if (offset + sizeof(u32) > priv->size)
-> +		return -EINVAL;
+Hi Daniel,
 
-Can that happen? Is the window not sized to allow all 65536 addresses
-in MMD31?
+Thanks, that is a useful pointer. The sigmastar DTS in your WIP tree show
+the power/gate/mux/clock split much more clearly than what I had guessed
+from the registers alone.
 
-> +static int ipq5210_ahb_mdio_parse_phy_addr(struct device *dev,
-> +					   struct ipq5210_ahb_mdio *priv)
-> +{
-> +	unsigned int count = 0;
-> +	int addr = -ENODEV;
-> +
-> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
-> +		addr = of_mdio_parse_addr(dev, child);
-> +		if (addr < 0)
-> +			return addr;
-> +		count++;
-> +	}
-> +
-> +	if (!count)
-> +		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
-> +
-> +	if (count > 1)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "only one PHY node is supported\n");
-> +
-> +	priv->phy_addr = addr;
+But I cannot hack on it for some days, though: I bricked my TV by
+accidentally spamming writes to MBOOT, so I have to open the TV up and
+recover it first before I can test anything.
 
-The binding says only 0 is allowed. There should be a check that addr
-is actually 0. And since only 0 is allowed, you don't need to store it
-in priv.
+Once it boots again I will rework the PLL node along those lines (power
+bit, gate, output mux, then the clock), split the gate register out as
+Conor suggested, and resend.
 
-> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct ipq5210_ahb_mdio *priv;
-> +	struct reset_control *rst;
-> +	struct resource *res;
-> +	struct mii_bus *bus;
-> +	struct clk *clk;
-> +	int ret;
-> +
-> +	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
-> +	if (!bus)
-> +		return -ENOMEM;
-> +
-> +	priv = bus->priv;
-> +
-> +	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
-> +	if (IS_ERR(priv->base))
-> +		return PTR_ERR(priv->base);
-> +
-> +	priv->size = resource_size(res);
-
-You know how big the window should be. So validate it here, return
--EINVAL if it is not the expected size, and then you can simplify read
-and write.
-
-	Andrew
+Emfox
