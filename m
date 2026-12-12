@@ -1,99 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650449;
-	b=uajshU/qyjLdYN/83rE+rdOWSzg88lpuu6Lvdilm4b63G9L3h1e/7f0jNvmLT1pS4kmV
-	 8OX2GLXdKy0RPlLJNb2l6jtmpcc+3ZkgPEe3ktmZ+nh6sFWEEWIEfX8gDgJRkFiFh+zlM
-	 Xh2IGueMnuLD1AA7zWLJ0zgoHR43yQpwAyqnrVIT0MLfesnb7cHQoJ3pzE3/5gjsK15AK
-	 UENyB5kuEiU4Iso9rTC1Bi8rUSPJayACJIXqwYyzG6JeUebaKnhM+bCCPj6aNsZlj76WO
-	 C28PiBbNGlXUtYoAmPvckAu5swiyoh7xcYxiDcr2c/VHMtVcdAvvVoZ4wcoT6HF5h9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pwIqkUze8qbmrETDNKrB/P9EZ5x9kulO2KVz0WR2DAk=;
-	b=ASnhKMeC1liqv9Kpbn5+PRsa4ddmxUHOkujw37IWzkbs0DCR3ZNOWTd39nw3VnwibtOU
-	 Cva/pAR8g86IItFF8jT10IP5PUvqCkos91XSvMVF2gSYYcKNWbDQBaX+vG1dUhj76TC7n
-	 kAgPn2AAZQcEeTRes4DoLHnGK1ZkyzF2L2ICdBU4N395tR9J1un83bLdRO39DdcKbP3GL
-	 3VPBDv+8XlWlbdIG25pHIwGqdaG0KLHJol7Hmz+r2IpJ69mXHhxNwPrevcew3fpUtUorp
-	 zKuHb4K3elw0nbEhB5ooujUmK70S9oH6M9PAQky91fSWdRCbSi0GeAHIE7YGz4QAu/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGL6hRTM;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796650630;
+	b=XHD7m1V7xSRnh5uqQEu2XcA2FEdo9ATakAUMfOKQwLi2AqevYSY3waumENpFsjOXvFdS
+	 aNaorh45IZnnJYuNBYI8fGITDhk5CC82XuBJXGU9m3/gJ6VUnFc4sWx2lZFcvs2B8yOmO
+	 +YHt9WIochzn1wwaA4UJqWkxkWxFkV8pjAjP8Ze6kGJK0ojkf19jp5uy0duJ5ZRi+5LAu
+	 hDwM4Zf7UTaHZHojtPIDgwpB7IZsFeYJXoRplopHdXemA1gKYfuJLXeZwWtZKwXhsZU4Z
+	 SYGKhFeM8uCsaOtzHuMy4m7JXK6QbpOeaG1WZF8FWUAt4TPYrgii/5kLZrxs5GfyQtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650630;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=DUQ0ya2Tp4BHhHxZDUJgu/4w6UsnHYDUPPn4Y8L5Owg=;
+	b=PaAAu0kt3y5ag+LXRzLX7GpEouw9OAYrVjTcRhMqoxxBrd2/hEtJqXAehZkK/CNCp9E4
+	 eb7b3bgygEdEb6YwjJrKQcJ2DaTQVKUsuXijPVmmg+fhJc4MFX6njFnhmV3JgCP6Zwu+S
+	 8eZELBaq1jpmlP5+U+yvwLv3TUIpmulI0ic2YzLJ1RJb/RklzRKrqVOG/YqWm84llZhEw
+	 Xol1DVkF2WF85d6IMDaJO8IBmEphm7/E6ju0YN2kbMrBBW1d8JAQP8i4n7izV6t3lTVqk
+	 E0qPRPjvpQ3cEIwB5L07xAup0OaEd6RYQsLGHtavf8ril6KrZu2mNhRYvw6R2YJCJyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IP4Z3KWM;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U8Du3lU8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C444606A339
-	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C444606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D90606A31D
+	for <devicetree@vger.kernel.org>; Mon,  7 Dec 2026 13:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D90606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGL6hRTM
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-6ddef424972so2886258eaf.3
-        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 05:34:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IP4Z3KWM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U8Du3lU8
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7CxYJ81751326
+	for <devicetree@vger.kernel.org>; Mon, 7 Dec 2026 13:37:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DUQ0ya2Tp4BHhHxZDUJgu/4w6UsnHYDUPPn4Y8L5Owg=; b=IP4Z3KWMMtd4lIEE
+	cwzIFdzPYucJuy+AU5zVPoFguyvbTA+THXofYCfJfkIC6uYg29l3/rHAYV8EYpoG
+	KsFxaXlf3no2n/F9uKwBnRMZ3Nl45H+HFP2Gtz4DHCCSolYjTqmcLTYUdrluT0I7
+	SiKxdkl3t0WSEB87oJ9IWzkBIuLWrBvyRYMvOSY5VHwwP6JNNUQsNx2WYRddxCeT
+	APvaaziZqGskcV9ZtLqj1JJhGIKq4Q3kQbaA6r0f+amGVQ0/vljJ5gwGJVJVgwti
+	wQlbOJuj+ep2GywfB1fi8smjEOXficakSeMznNJ+xGWEov1Q+JbQXqz8IPconnn9
+	rZuZOw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vr44n-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 13:37:08 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-948d83322f6so511761885a.1
+        for <devicetree@vger.kernel.org>; Mon, 07 Dec 2026 05:37:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796650628; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oF2i8TlGGBq1YsnDUbs4CWT4geXQrrvtPxup9sUFRsT72tJVKqRzN2glgpx/4V+35w
+         uJaUR8wBeRB60KhTQp1gxEgkyZBlslH8Zor5GyGFAhw6GW6YLxTBWfOdfoaNbJC96X1p
+         K6kkfdfS5UpUyhb2MxfxAVIrnjkCyBI/PPkmadFjn7Sp6x4V9KxnWzYYyg7QCcOFz2Co
+         IhE2wRTzWinTieU+GaRqdZpV1V2q5q8lUbJFr1vNPeUfz0Kxa6yEU2HTudp4x7OJS8MV
+         Jdv0AOVeYbrFTkkPt+piCliQaAC5+XGK3zz+Pc5rzoGPcwBdu6cAWHcOT1uoSwE9bCDZ
+         WGdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DUQ0ya2Tp4BHhHxZDUJgu/4w6UsnHYDUPPn4Y8L5Owg=;
+        fh=QA7j7u32r5OU8gdUZ3cZ3z6HRqviC/3SZJL0qN47W0M=;
+        b=Neuj1B68gUqYssThb5yBUincPNOGgiOQJdt093HHxJ7AVRGI9ZQqIIrVWNk7kvnXfL
+         8ct6FkK+gGNLe02h7pNTsOYwcP8b4Panq/ny7196PiG9mcItHy0g9bSUgjnCkN8Osvkh
+         V+u1WbuX7fOzRkoRkkGhMIuv+3C7+gJSDN+LFoYXRkPWbdV2LQ7b2TWHyfPXFWzU2+4w
+         +WNgiFVM4FoifwyQfZen7x+Y8FTDXdlnP8Ggo+HiyBuWeDqoc0q2C2bdvz0deLQ4bGCB
+         b76/D2AImvMnLMhjEtiJnl/bFzA7z6i9tTq1nSSpb9umOqdf7B4ZVG2JodF40UGPC3Cg
+         Yg7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796650448; x=1797255248; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pwIqkUze8qbmrETDNKrB/P9EZ5x9kulO2KVz0WR2DAk=;
-        b=lGL6hRTMYqqXbyEN/gY4hZNslpbzQkEmM2sH7NpObRa4O62cYPvQUdTXsgI0BCrL4C
-         IPnhyt+g0Cs95IV2GiNkHOxWWMVFgV7eoxodraecxpRU5JeFc5HmURzUU2nkDHAiKPjK
-         piIMu63dMKGdKPiGb9CAfjM6V8bQayREfVR/h+qfFYCLUqvWjeI+G/D66c0IqFJfcwyl
-         YsjFGROToZP8cD2o/orZuPoT0Sczb1H6IwXvS2sunJIKjzkA6kKTW10DZF4zjg3Cihyu
-         wPPwE8twJLd99wMHMrvik8vvvuxkrKZi39MaYMKF8nLIm6vUso5UHV6D6sFqrG/9mGzp
-         yxiQ==
+        d=oss.qualcomm.com; s=google; t=1796650628; x=1797255428; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DUQ0ya2Tp4BHhHxZDUJgu/4w6UsnHYDUPPn4Y8L5Owg=;
+        b=U8Du3lU84zyYP6I1K2ro5mlzHjCoKgob7xlck7Uo09K8RFptgpJrqYT1ZEtC3u7E/3
+         aafwPHk/Ng4b59DX4Fi2TECpGE7G8+oQN8cHMnvcAxuceyiwl98Tf+UtD5Y6XBrbP4k8
+         ylkBAtDpBupWRgzRcgymg68SM7cyj2UF5R19ePqA2TrU8KgyX4uvxB5FeTqWzAWT9DFX
+         G6qfCziqcFWWZeA3p2FaeoQjT1yDAU+7CLColmV42AMTLUrZ8hDlzkAN86ivu2s4mKv5
+         I2VuX7N3woNUV1U2UxB7M/ed3OqmIu0EO0cMbnk2WHWK9JA6FQWLd7bwFI3nhVh7OTlM
+         mZ1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650448; x=1797255248;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pwIqkUze8qbmrETDNKrB/P9EZ5x9kulO2KVz0WR2DAk=;
-        b=2ojshoGiyRpKhhZY78y3rSuJTfRzxLKF4jKwAvI0Sgl71VtFDzoRE5KuA7mRk3QTty
-         bet9Ke7Pr+Y/w6wsxh0mogKLMbMJSjXtPR8twiyI502t3Mc4Qor9fS8gRy4sOFQZGQ3x
-         5KR25T0A2Ixqwa5XwAMv/5GG0oeUBXEXy0l3r/J9dAeJ6sNoY2KWGuvs0D8HTDSTvHRr
-         sICCsQ9ZrWJ1kLxPhGAeeDljb8jinjK/h3ILH5QZgp43Owrz2V3u0HZeaQlJ8lYnWzQI
-         TUiSc8XBxsXCnLqq92TCvXOGdHkwEKEBdPtvqBtckPsmf3WYAcxvW2dw/oCk/HDKAv6/
-         P07Q==
-X-Forwarded-Encrypted: i=1; AL+hErFmciT66azKo2pGJQrshnDOsGSw/G1gZ0j2DGieHOH5+G3bkqG9d6+xbS8O4G50e/KSgQg4onUBv/Wc@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bgoPE+Tqd77xMRGkQzAIg9yGNGgy2nfccBTWdmm6c/vO4CR21
-	WYiMBvOXCSGL9oaD2CS2OTAVaNQDFJWuigW/rKy4fBJQLsKN5nboc2HS
-X-Gm-Gg: AZFdTZfBWVikIgtJQYH1C5MgQJ9+soHjaHJYydEOZkguRVwc9YSV1BmfF4dWN6nOJhQ
-	9Nmdo6VJRQWbvDISokMzTQdgLs8MY4NE0nAZmuoSPL/dFFTNqNDakqcHTTMo9C7YRZoFq+xp6d1
-	xPfd2Yg4qibd6sc6cALJZwOkZGzabwreQXYnC8ir+CVdmmzqjB0bo7Dbd1VPh+dmVvWKwqSPTfG
-	QclWzExeUm0I1o9grnDoFN1TUMSTdqgF2Oi1n0GJO7NlsLK8UfDrBcoa4jiGXPoHEsU+ioOcBkg
-	1GD0cYDCeTTM3XBDHS75n7ViFlZVPONv7XTHWoXFT48U1liWwbAQEDySnX/7+DqcWfjsoXvxSBd
-	GYTSCgDImuC4Gr823QpCc8gVKBPtOyZdxsb/5vAWij4BA+Awy0ENyTXAinGnoQeTp2dYHfSqjno
-	KJRKWQMriMKKEysd3I+vql1f0Hj5GIgNZpS3RkVs0ZTCmTl95EmN3XeYVazuji6iMtIhW4jxuVF
-	lQB/usc1p/4eaCK6Q967aiZ/UQJMtZSKnj8EqHYqhm8tRuTPSalf8/d0AoRE3jbgCKvWrk6tybP
-	k/AG11ut/6Bx7ovq5lW01h5sbu5qnMz1wjrDTTGqCzCtTlku
-X-Received: by 2002:a05:6820:8589:10b0:703:4a6a:5111 with SMTP id 006d021491bc7-71bf22e2c57mr5829484eaf.89.1796650448429;
-        Mon, 07 Dec 2026 05:34:08 -0800 (PST)
-Received: from jeffmr (63-152-9-78.cdrr.qwest.net. [63.152.9.78])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beef0644asm9534828eaf.1.2026.12.07.05.34.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:34:06 -0800 (PST)
-From: Jeff Roach <jeff.roach0@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 2/2] arm64: dts: qcom: Add HP OmniBook X 16-cp1
-Date: Mon,  7 Dec 2026 07:33:41 -0600
-Message-ID: <20261207133341.6866-3-jeff.roach0@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207133341.6866-1-jeff.roach0@gmail.com>
-References: <20261207133341.6866-1-jeff.roach0@gmail.com>
+        d=1e100.net; s=20260707; t=1796650628; x=1797255428;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DUQ0ya2Tp4BHhHxZDUJgu/4w6UsnHYDUPPn4Y8L5Owg=;
+        b=BsVoxJSW62dKXHcVcuyK40d5jOEt1Amu4ek2K0B2Rj/T6tzfMFynlQbXmDHDa1Th7e
+         1eTY34bob3sllJZ1yH2cqEbffr1KgHHKIZtXHWZ7oa+61uVLuVJfqMi99BxBFsdUbjpo
+         DoNNzUsCaYo0/HmQoZdwRrFiRNkIpzKJi302f8Iom0YUtU1z1hpqNP7MWiWwvcN5n8UM
+         0Bm0kghieZdFMhGi7BiusnLyHjErn243r+nVPECpCGTczcoGKSmgyCj0saVIjniwIfDz
+         S/8/dXEC1kpPz4pRPQZMLlueaPsSbAgoDv1t/TlZ0HHv4QbVlZHZTOUrtXBJ6PiTWB8B
+         AA7w==
+X-Forwarded-Encrypted: i=1; AL+hErFkiRN22+4O8Wgu5dwEKBz/ZAKJzcEupS3hCLAqFsnOV7ctxyKcGUneea5EKbnrcxVK/Fv1uq5e8FjQ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8N0JBlvDs6m39bJAB4lAVa+mPB1sIQM4lIheaSErgE83O5oxW+
+	aXauiDWcHIKeomQKSLbjph4Sn8L4OMFBGBzs9mzC/fXtyYjlhMoEQ9DEY+eo+6GicqG8GVMhFbc
+	GA4GVqszUwchSxj7p8u1TZgf9tgLKYaLCU9LmWXXwV9nkkCd2UhjYsyyTEyLBQM6eHRwVGrkrwc
+	JG3V+LhrRYQOd6jDTdI9ycWiWJmifbGParxRzAZwI=
+X-Gm-Gg: AZFdTZezl8EjVwA/LKMzvzwOhQcWWdM77YdrwdrqCf/WVCoEYeu8z9ALc6nv4/Ab+Z2
+	uncBEbmfAz9l9l/ok6dS/FzqvbZi/CekNRNdIkx2t0n7r+4v8KJZ4IAlfkta3FJeTTEZ6ehxi2u
+	g+xXzw/2Muvp2na9JHrqQiWruNMc+8seFNEqApzPwPaI0Fjc2b7DPC8n5MXyaw/D4Uo/lE7l5t/
+	ZTwSGcILOZpkij4gHx8rbQAMdUcAM799hYig/LkCD3kYQhhnVakaQgVsxmcXpqdFRDr2uFFPiLS
+	bCJA/nZpjafRWA55p6DS0lUoDZCs
+X-Received: by 2002:a05:620a:4384:b0:949:6530:816f with SMTP id af79cd13be357-94a82dec972mr1562893585a.42.1796650628349;
+        Mon, 07 Dec 2026 05:37:08 -0800 (PST)
+X-Received: by 2002:a05:620a:4384:b0:949:6530:816f with SMTP id
+ af79cd13be357-94a82dec972mr1562889485a.42.1796650627835; Mon, 07 Dec 2026
+ 05:37:07 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,693 +129,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com> <20261207-sc8180x-cci-v1-1-ecab520a9597@gmail.com>
+In-Reply-To: <20261207-sc8180x-cci-v1-1-ecab520a9597@gmail.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 00:13:00 +0100
+X-Gm-Features: Aa3M54pU0cJcXtvTG8ZYqXTNcICAkSIeh2W3zPc_IxpZz_Izjs9y0LfigBb56Lg
+Message-ID: <CAFEp6-2UrNHiH-H8X9fF44oAmifpjoKq5GCEKJ+W7c0ZM33nwQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
+To: robertijtsma@gmail.com
+Cc: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Wolfram Sang <wsa+renesas@sang-engineering.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b16b685 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=YzdV1Kk_kSow_s6W1ZoA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfXxJsRPYyPWSKi
+ p8t4LVUSY5FllDv6ziw9ihhtqvsUtKtSA1ljL5vztTBe82t7lj6oveLK/SM6kSP2JGFaqvdMn4J
+ Nf+xH4OnwqVeQvGQ5rNU/iE3EjZvvqSeuDbJLzwbSIecuSMX80j6J8BKbtf21FaicCDIjZH35yd
+ nXMdXjuz8YqNh8g59+53mB3ww2qerxh8bK2t+kSyPfItR00Xb3LVvK69bHxQnNxz/et7yMBaKE2
+ noWckOGDJFYRQYseFAjmjGMgX6Sri4zARcIuCQa7Hboznef7EyPMWgUhCgJui+VSNkeTg/JzILH
+ 2jIjotSLn/EDHgmSXkpbkpnA2V6QcAc+S9fTHkxYgN1gg+H3W2JETrNRgmFMDxipMfLqkT0fE7z
+ VqO5OFcOR1YfKmiadRYCxkfi8Mv/y5/nO9uw+KdiIFKItLbVQiGqCh5ZZ17QFbLnG5Nv/f2R2lE
+ udfHRBie2q2uph3+QEQ==
+X-Proofpoint-GUID: 2xoKxPeIY59zGtgmNbcu_tgKvWeWHdM7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NCBTYWx0ZWRfXz118bHbYKRKc
+ 47JEyNNyYozqGpITEElnQsIz8qs/WXU6VokSkj7a3OXOSGVQGYZ0vllJRNOyhw5TQJ67tVIBODq
+ BG/QrQhFizS0eOoby6WSW8J1VlNaSAg=
+X-Proofpoint-ORIG-GUID: 2xoKxPeIY59zGtgmNbcu_tgKvWeWHdM7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070044
 
-Add a device tree for the HP OmniBook X 16-cp1 laptop, based on the
-Qualcomm Mahua (Snapdragon X2 Elite, 12 cores) SoC.
+On Mon, Dec 7, 2026 at 8:50=E2=80=AFAM Robert Ijtsma via B4 Relay
+<devnull+robertijtsma.gmail.com@kernel.org> wrote:
+>
+> From: Robert Ijtsma <robertijtsma@gmail.com>
+>
+> Document the Qualcomm SC8180X Camera Control Interface (CCI) v2
+> compatible with qcom,msm8996-cci as fallback.
+>
+> Like SM6150 and SM8550, camcc-sc8180x wires the internal RCG parents of
+> the CPAS AHB and CCI branch clocks in the clock controller driver, so
+> the node consumes the three leaf clocks (camnoc_axi, cpas_ahb, and cci).
+>
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-Supported and tested:
-- Keyboard, touchpad and touchscreen over I2C HID
-- Lid switch
-- NVMe SSD (PCIe 5)
-- Qualcomm QCC2072 Wi-Fi (PCIe 4, M.2 key E slot)
-- Two USB-C ports with orientation switching, USB PD and battery
-  reporting through pmic-glink
-- USB-A port (usb_2)
-- Webcam on the internal USB 2.0 host
-- eDP OLED panel with DP AUX backlight
-- DisplayPort alt mode on both USB-C ports
-- ADSP and CDSP remoteprocs
-- Two speakers (WSA8845) and two digital microphones
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-This device tree was written with the help of an AI coding assistant
-(Claude), starting from glymur-hp-elitebook-x-g2q.dts and the laptop's
-ACPI tables. I reviewed it and tested every feature listed above on the
-laptop.
-
-Signed-off-by: Jeff Roach <jeff.roach0@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/mahua-hp-omnibook-x16.dts   | 638 ++++++++++++++++++
- 2 files changed, 639 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 38baa0d88b..9ea2b6192b 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -87,6 +87,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-ifp-mezzanine.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-sa8255p-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-vicharak-axon-pro.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= mahua-hp-omnibook-x16.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= maili-mtp.dtb
-diff --git a/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
-new file mode 100644
-index 0000000000..95acc8473f
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
-@@ -0,0 +1,638 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * Copyright (c) 2026 Jeff Roach <jeff.roach0@gmail.com>
-+ */
-+/dts-v1/;
-+
-+#include "mahua.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+
-+/ {
-+	model = "HP OmniBook X 16-cp1";
-+	compatible = "hp,omnibook-x16-cp1", "qcom,mahua";
-+	chassis-type = "laptop";
-+
-+	aliases {
-+		i2c0 = &i2c0;
-+		i2c4 = &i2c4;
-+		i2c8 = &i2c8;
-+		serial0 = &uart21;
-+		serial1 = &uart14;
-+	};
-+
-+	clocks {
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32000>;
-+			#clock-cells = <0>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&lid_default>;
-+		pinctrl-names = "default";
-+
-+		switch-lid {
-+			label = "lid";
-+			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			wakeup-source;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+		};
-+	};
-+
-+	pmic-glink {
-+		compatible = "qcom,glymur-pmic-glink",
-+			     "qcom,pmic-glink";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* Left rear USB-C port */
-+		connector@0 {
-+			compatible = "usb-c-connector";
-+			reg = <0>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in: endpoint {
-+						remote-endpoint = <&usb_0_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in: endpoint {
-+						remote-endpoint = <&usb_0_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+
-+		/* Left front USB-C port */
-+		connector@1 {
-+			compatible = "usb-c-connector";
-+			reg = <1>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in1: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in1: endpoint {
-+						remote-endpoint = <&usb_1_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	sound {
-+		compatible = "qcom,glymur-sndcard";
-+		model = "HP-OmniBook-X16";
-+
-+		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-+				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-+				"VA DMIC0", "vdd-micb",
-+				"VA DMIC1", "vdd-micb";
-+
-+		va-dai-link {
-+			link-name = "VA Capture";
-+
-+			codec {
-+				sound-dai = <&lpass_vamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wsa-dai-link {
-+			link-name = "WSA Playback";
-+
-+			codec {
-+				sound-dai = <&left_spkr>, <&right_spkr>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+	};
-+
-+	vreg_edp_3p3: regulator-edp-3p3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_EDP_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&edp_reg_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
-+
-+	vreg_wcn_3p3: regulator-wcn-3p3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_WCN_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&wcn_sw_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
-+
-+	/* Qualcomm QCC2072 Wi-Fi/Bluetooth module in an M.2 key E slot */
-+	wlan-connector {
-+		compatible = "pcie-m2-e-connector";
-+		vpcie3v3-supply = <&vreg_wcn_3p3>;
-+		vpcie1v8-supply = <&vreg_l15b0>;
-+
-+		w-disable1-gpios = <&tlmm 117 GPIO_ACTIVE_LOW>;
-+		w-disable2-gpios = <&tlmm 116 GPIO_ACTIVE_LOW>;
-+
-+		pinctrl-0 = <&wcn_wlan_bt_en>;
-+		pinctrl-names = "default";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				m2_e_pcie_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&pcie4_port0_ep>;
-+				};
-+			};
-+
-+			port@3 {
-+				reg = <3>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				m2_e_uart_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&uart14_ep>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&i2c0 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	keyboard@3a {
-+		compatible = "hid-over-i2c";
-+		reg = <0x3a>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&kybd_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c4 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchpad@15 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x15>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&tpad_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c8 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchscreen@10 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x10>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
-+
-+		post-power-on-delay-ms = <200>;
-+
-+		pinctrl-0 = <&ts0_default>;
-+		pinctrl-names = "default";
-+	};
-+};
-+
-+&lpass_vamacro {
-+	pinctrl-0 = <&dmic01_default>;
-+	pinctrl-names = "default";
-+
-+	qcom,dmic-sample-rate = <4800000>;
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dp0 {
-+	status = "okay";
-+};
-+
-+&mdss_dp0_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp1 {
-+	status = "okay";
-+};
-+
-+&mdss_dp1_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp3 {
-+	/delete-property/ #sound-dai-cells;
-+
-+	pinctrl-0 = <&edp0_hpd_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	aux-bus {
-+		panel {
-+			compatible = "samsung,atna33xc20";
-+			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
-+			power-supply = <&vreg_edp_3p3>;
-+
-+			pinctrl-0 = <&edp_bl_en>;
-+			pinctrl-names = "default";
-+
-+			port {
-+				edp_panel_in: endpoint {
-+					remote-endpoint = <&mdss_dp3_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dp3_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+
-+	remote-endpoint = <&edp_panel_in>;
-+};
-+
-+&mdss_dp3_phy {
-+	status = "okay";
-+};
-+
-+&pcie4 {
-+	pinctrl-0 = <&pcie4_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie4_phy {
-+	status = "okay";
-+};
-+
-+&pcie4_port0 {
-+	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
-+
-+	port {
-+		pcie4_port0_ep: endpoint {
-+			remote-endpoint = <&m2_e_pcie_ep>;
-+		};
-+	};
-+};
-+
-+&pcie5 {
-+	pinctrl-0 = <&pcie5_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie5_phy {
-+	status = "okay";
-+};
-+
-+&pcie5_port0 {
-+	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
-+
-+	status = "okay";
-+};
-+
-+&pmk8850_rtc {
-+	qcom,no-alarm;
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&swr0 {
-+	status = "okay";
-+
-+	/* WSA8845, left speaker */
-+	left_spkr: speaker@0,0 {
-+		compatible = "sdw20217020400";
-+		reg = <0 0>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrLeft";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <1 2 3 7 12 14>;
-+	};
-+
-+	/* WSA8845, right speaker */
-+	right_spkr: speaker@0,1 {
-+		compatible = "sdw20217020400";
-+		reg = <0 1>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrRight";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <4 5 6 7 13 15>;
-+	};
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <4 4>, /* EC TZ Secure I3C */
-+			       <10 2>, /* OOB UART */
-+			       <44 4>, /* Security SPI (TPM) */
-+			       <65 1>; /* EC reset */
-+
-+	tpad_default: tpad-default-state {
-+		pins = "gpio3";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio18";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	ts0_default: ts0-default-state {
-+		pins = "gpio51";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	kybd_default: kybd-default-state {
-+		pins = "gpio67";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	edp_reg_en: edp-reg-en-state {
-+		pins = "gpio70";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	lid_default: lid-default-state {
-+		pins = "gpio92";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	wcn_sw_en: wcn-sw-en-state {
-+		pins = "gpio94";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
-+		pins = "gpio116", "gpio117";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	edp0_hpd_default: edp0-hpd-default-state {
-+		pins = "gpio119";
-+		function = "edp0_hot";
-+		bias-disable;
-+	};
-+
-+	pcie4_default: pcie4-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio147";
-+			function = "pcie4_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio146";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio148";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie5_default: pcie5-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio153";
-+			function = "pcie5_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio152";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio154";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+};
-+
-+&uart14 {
-+	status = "okay";
-+
-+	port {
-+		uart14_ep: endpoint {
-+			remote-endpoint = <&m2_e_uart_ep>;
-+		};
-+	};
-+};
-+
-+&usb_0 {
-+	status = "okay";
-+};
-+
-+&usb_0_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
-+&usb_0_hsphy {
-+	phys = <&smb2370_j_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in>;
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in1>;
-+};
-+
-+&usb_1_hsphy {
-+	phys = <&smb2370_k_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in1>;
-+};
-+
-+/* USB-A port on the right side */
-+&usb_2 {
-+	dr_mode = "host";
-+
-+	/delete-property/ usb-role-switch;
-+
-+	status = "okay";
-+};
-+
-+&usb_2_hsphy {
-+	status = "okay";
-+};
-+
-+&usb_2_qmpphy {
-+	status = "okay";
-+};
-+
-+/* Internal USB 2.0 host for the webcam */
-+&usb_hs {
-+	dr_mode = "host";
-+
-+	status = "okay";
-+};
-+
-+&usb_hs_phy {
-+	status = "okay";
-+};
--- 
-2.55.0
-
+> ---
+>  Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Do=
+cumentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+> index 1e8def25ec0e..f43623895dfa 100644
+> --- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+> +++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+> @@ -33,6 +33,7 @@ properties:
+>                - qcom,qcs8300-cci
+>                - qcom,sa8775p-cci
+>                - qcom,sc7280-cci
+> +              - qcom,sc8180x-cci
+>                - qcom,sc8280xp-cci
+>                - qcom,sdm670-cci
+>                - qcom,sdm845-cci
+> @@ -257,6 +258,7 @@ allOf:
+>            contains:
+>              enum:
+>                - qcom,sa8775p-cci
+> +              - qcom,sc8180x-cci
+>                - qcom,sm6150-cci
+>                - qcom,sm8550-cci
+>                - qcom,sm8650-cci
+>
+> --
+> 2.56.1
+>
+>
