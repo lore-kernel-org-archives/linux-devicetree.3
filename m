@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046836;
-	b=KrNohNANuZYNZh+sacQH5ejpUoLKaSFMJBWjdfGfuXosgkdEHD88+4JXj8aG0DUzgghv
-	 06Qn+wReBC2Aj16XoLx9iehOUcz57BFSTSMm94G3u6dRVSyXtCqmiWWZE2m2uhdaO2vi/
-	 gGNMoEoxVFQvwX039C3V9DP8IvxM9sinKkJ0UBluMd2qZ9wDLNWG1leqjszil15Q53HyN
-	 oM5O3zuIqVA7q1qf7NnllMHBsbEmzTC2cfsPqp6exFUJGD8v01YOEmXKGoG8hm+iGek8G
-	 3pK/TWKqFNkk5n6BF2PT7tnPx3Oz92dH3W+rknDptQmPpxv5iMcRTM/iqfnsbDMKHZQ==
+	t=1797047220;
+	b=xr/VchKtvdD4vkd/Gz88FFmMboKzOzVArJ6iirF8tDjYQOL7U2qrjyXhYeKggBt0RLp2
+	 ZPLeQ44YeBUBSJIANBVwrSQ8i7Rmmz+SnSY7lpPxzRuDRE8ubxCIcGLtiTWTSqVTs+MKP
+	 oDt31MlDbH4VKyscTNx9VJD0QHAHEt7RPbL7/rkaSRbrVw9WALFX4zR7dhTWVoJlykzJk
+	 BK/r3rbSfh+BmtSq64OtPKq9Mjlxb5r5ILuzrfFV/CYdFYwxnXuyYH9/rqy41xYlCqDpy
+	 JVlggMlpyyDWgSGbNOHV6rYlr1Auu9Xw9VToTzslY4sCKO2ExoV/gKBuMVpea/E8RHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046836;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=PRl/skgzD4nj7L584Xlk14yXuwe9wa5XCZ7nRICclzA=;
-	b=KasQOsQyto0aPHJBd+Oqpv1elGy+mnJgg0bF5ZyP3hWITo0IsbrtorGjiTI5PTWYTtwG
-	 uPx/4TJU6bdnBtcUAfua/6zKy8vNAMmiUnpnMp5HPLb3/PcmcbbCjxRB3MdzVMwIHto+K
-	 Dww4hFQgOns72UEUhbiE5eLzZxuVxotVaJPer5Dezv/0tfe/U4sb2LQ37zpaMy1v92aTW
-	 chE88f6N3QNRzkOQUuhrF/TVZQcx7+5qs9hQlDA1kVKk8Mtl/UQVruik+zALAYAuFdz1J
-	 uwDbBWwD9ClaJbKhIqXSZLg9W0riH73tWxZo4qNNmZ+bIWgGlDFv3UPAFJvjEmRQGJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047220;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=m1QG824knepqhhulvPfFpiqaLNlZltoB8S/My0OsfL0=;
+	b=TxHUYJi4fx4ppPOt/UCuIchnUG97i9IT083qOLndfW+xAdQ8XwIV+JnPVPDA7BMHulNK
+	 iVqDw2YEarCfXJBSGCWyN1p43Jr6Xkcr2AFL6nACUzUXuy1k8PvXAQnAfJIRfCSrddMSb
+	 oYnDlL9JMvoM/LCH2iFBMrsXJTM/BJmiePDrq0wQXLRQmpuAC48AefGvDSUti81qdaM++
+	 LkK/s0aMC/yWRHWcPMi3lQQVxFoGOU0DK0qkb1R3KyYIVSH5SrzXmOY4verYBeRRQCO4m
+	 NBv+RhWhPUCr18XDAwafpOgEeURiR5sG+awN8Qn7hgmfeoZi7Kl9eVndflZj4b40ZHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noxgUE3g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKOF6SkR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4EF606A31A;
-	Sat, 12 Dec 2026 03:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6CC606A31A;
+	Sat, 12 Dec 2026 03:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noxgUE3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94BA61F00936;
-	Sat, 12 Dec 2026 03:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKOF6SkR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2EA51F00936;
+	Sat, 12 Dec 2026 03:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797046835;
-	bh=PRl/skgzD4nj7L584Xlk14yXuwe9wa5XCZ7nRICclzA=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=noxgUE3gxv3XcTvWCMwTkoEdGY/8SA/9Qtvq5+hl4tYGnIwbNBH/1QNpid28YhDkc
-	 KW/Cuf8h75EeBJTrhPNB5c1KoKL2cmGo+q7sOIDXZgnHXDlAgmE9bz/KPK1v7XVnPU
-	 +h2u3YAtZL7wvifdhwymT0ObgHknHNKcGycG+ZbT77yebIioi9XlY90pHbmKkzDBfA
-	 2Gcv7ym6SSbIgihZU/i44Cpk5sw+m8Ooo+JYVZmSoPBXEGXmj/IijHph++Fl4h/tmt
-	 AdGMyes/ebhQXzcwPDJiHmw17J+tvM1YamgA9b/dV+8BnlU0Pc+dnScLr4Co0jQnvu
-	 vGaYs42Cnv5BQ==
-Date: Fri, 11 Dec 2026 20:40:29 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Atish Patra <atish.patra@linux.dev>
-cc: patchwork-bot+linux-riscv@kernel.org, pjw@kernel.org, 
-    linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org, 
-    anup@brainfault.org, irogers@google.com, robh@kernel.org, 
-    mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org, 
-    james.clark@linaro.org, namhyung@kernel.org, 
-    linux-arm-kernel@lists.infradead.org, conor@kernel.org, 
-    linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-    devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
-In-Reply-To: <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
-Message-ID: <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org> <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+	s=k20260515; t=1797047219;
+	bh=m1QG824knepqhhulvPfFpiqaLNlZltoB8S/My0OsfL0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IKOF6SkRptyuq76ysovS3lbYhjoOFeaWUeSWmBI8mJ2shPn2T+TtdWn7YxTntHFRS
+	 lYsJLIQEytOCChB9rZe9cCSwtBu/z5TV1cmJvpK0pCrzKAxr+y4EYXOsQLyR6NAZ+8
+	 UzlWFtTJgfOUr4Zpy98vne+4YtnuAsd/XjdQ+kvb5SXbwYQEqe5u0yaLh9meu+E4mU
+	 DtpjmI5+JBO09rccDXZ1oyc+4LXTuQNLYhkWtBGyUavqqKEjXJo0VltEOamU7QD0vh
+	 ZufPS+g0VrKAtCvTa6yJo4Y3DKLZze+ScbiIt3DafT2ntnx8n7mxolKF0tZJBeitK/
+	 MqfX1Q2EVXPgQ==
+Message-ID: <sashiko-outbox-264952@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 5/6] Input: touchscreen: add LG SW42902 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Abdur Rofik" <rofikcoga@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261212033807.32422-6-rofikcoga@gmail.com>
+References: <20261212033807.32422-1-rofikcoga@gmail.com>
+ <20261212033807.32422-6-rofikcoga@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,23 +60,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Date: Sat, 12 Dec 2026 03:46:59 +0000
 
-Hi Atish,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] Input: sw42902: error holds transfer count in
+  sw42902_read()/sw42902_write()
+--
 
-On Fri, 11 Dec 2026, Atish Patra wrote:
+commit 0c3cb42afd7c43144ab98c10404f716fb00f16c7
+Author: Abdur Rofik <rofikcoga@gmail.com>
 
-> Hi Paul,
-> I have sent a v10 based on riscv/for-next that you can apply directly after
-> dropping the existing patches.
-> If it is too much hassle, please let me know. I can send the fix commits for
-> appropriate original commits that
-> you can squash as well. Please let me know whatever you prefer.
-> 
-> Thanks for rebase and queuing the patches!
+Input: touchscreen: add LG SW42902 support
 
-Thank you for updating the series so quickly.  I went ahead and replaced 
-the rebased v9 with your v10 in riscv/for-next.
+This commit adds a basic multitouch I2C driver for the LG SW42902
+touchscreen controller using its existing flash firmware.
 
+> diff --git a/drivers/input/touchscreen/sw42902.c b/drivers/input/touchscr=
+een/sw42902.c
+> new file mode 100644
+> index 0000000000000..0724f8a9c0bc9
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/sw42902.c
 
-- Paul
+[ ... ]
+
+> +static int sw42902_read(struct sw42902 *ts, u16 reg, void *data, u16 len)
+> +{
+> +	u8 command[] =3D { (reg >> 8) | (len > 4 ? 0x20 : 0), reg & 0xff };
+> +	struct i2c_msg msgs[] =3D {
+> +		{ .addr =3D ts->client->addr, .len =3D sizeof(command),
+> +		  .buf =3D command },
+> +		{ .addr =3D ts->client->addr, .flags =3D I2C_M_RD,
+> +		  .len =3D len, .buf =3D data },
+> +	};
+> +	int error;
+> +
+> +	error =3D i2c_transfer(ts->client->adapter, msgs, ARRAY_SIZE(msgs));
+> +	if (error < 0)
+> +		return error;
+> +	return error =3D=3D ARRAY_SIZE(msgs) ? 0 : -EIO;
+> +}
+> +
+> +static int sw42902_write(struct sw42902 *ts, u16 reg, u32 value)
+> +{
+> +	u8 command[6] =3D { 0x40 | (reg >> 8), reg & 0xff };
+> +	int error;
+> +
+> +	put_unaligned_le32(value, command + 2);
+> +	error =3D i2c_master_send(ts->client, command, sizeof(command));
+> +	if (error < 0)
+> +		return error;
+> +	return error =3D=3D sizeof(command) ? 0 : -EIO;
+> +}
+
+[Severity: Low]
+In the input subsystem, variables named error are expected to hold only 0
+or a negative errno, with an explicit return 0 on the success path.
+
+In sw42902_read() and sw42902_write(), error holds the positive transfer
+count from i2c_transfer() and i2c_master_send(), and both return via a
+ternary expression.  Consider using ret for the transfer count, returning
+-EIO on a short transfer, and ending with an explicit return 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212033807.3242=
+2-1-rofikcoga@gmail.com?part=3D5
