@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089114;
-	b=BZScWPzFCtCzMYTlxXpxQlAxnKlw7opG0E6n+8+wHFOQWe4WE3So4BwncX98Dsys1syR
-	 L/xNRlSCn+eMoz+71XoiZvzsMp2qeHmWYRYsTSJGfZafv01pTm6fVMI4WKzhXk0QSpuWB
-	 mivcLZ6fJUAePwB950A/wjA24cLULpEhNQ0Ji/llZjMXVs4CigxSZVPel+RDS7NkF5aE3
-	 2puES91yer5S5GAFBzSQK6KaUZB/GaqFD0OBl9QSdvUqfvte+5nCkzzqoX7KFWTUlg0n9
-	 4CRbyUOzed/413ysEKZTovwvhvLeE8HJdZIKGYioOSQn4WbSGsx6vwOV37HPuRPg2cQ==
+	t=1797089336;
+	b=shTm84RNo2P68n/SezHsvlMWD1jMYP2l30MEOSyo9X31H4yPvrX380CWYQsWie5qtEF0
+	 xZcWhaAe0VtCf+eWFQNvualuGjZ3seRh3ceDfWmCQ/PWyvr463dSA6ZrKRfUwckz8oDdu
+	 8jEoCvzFVN/lQGfP4Y7tR66YN+KyYGrMpAWTMUK/V4vroyjaWRvEjHFmzvPBRmxX0E6oc
+	 TS1bw7c/h5Wvxb2jVxiD9kCvt9+OTOhgFcmdslv81dXBxDvs6KKOQaMa86VLuK/fwqZpL
+	 8P9CcCoxjV9vTduyBDhUjbeFhhHXjqEbXGIqHpAjcxkzOUFqe3djFu/EXmuRvUcZq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089114;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:In-Reply-To:Subject:From:To:X-Mailer:
-	 References;
-	bh=vvFW406faKbvSHvVZSlvvBrGvJDECyYw20K/CbIWYDM=;
-	b=N50cAysl2XX6RZSvpWrHbXyAgGfvXRzVxm8xHoVXR0li4Pq7xPyh0tAaVYZlom16+wgk
-	 V5uE/TzX7G4MbOlOn/CIyXlyPwpD+Ol7KptuyoRO4+lDR10y8cQA1Mo72Qr+Feq50iRaA
-	 bTKB0SCBwRGuXe/zK7b0VlFEiTc+Ay0+4Fy9t/oLWzKlquo2Vxreu/S5H7myU39wrV7+Z
-	 fBXt7C2s86IWXERThDtvk+q8/HxiZmkO0Ba2lfYPIV+DAiMlKEgDL5ki/6ihTry16BZsJ
-	 M0N4XDYO9CU09p+FqmX3SFERm4+UWgDpucHJRPkE7LMX3be0C2CW1CwQ21TOE8TqesQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	b=wMQyvgorX7c8CdBBecajJFALsjl8me9b5LoX8nyuTF0NPpCXCWKJNhBQheKiOgtiBjAj
+	 ps6kcKfqWZ+h6mlMT4OXio/iHJMgmlv7UTRjABeSMQa/5e3ioPMHZGf7HoRwsBwYgo8FC
+	 DLaodGqijt9Z1AMvIr2fYuTyztLAZoM0rm3cP1eEj1N9slwP8K3c5Jkzh3vBePeiVevLB
+	 9aooju9FlgEMBQgiE3wtvvu1hu/I8t3sbuq0zCClumWL8vDUMWwDHaVDlqdEZ6iSBpuuZ
+	 ijvswWDzgFNrb/uThJWLVLZ/4L/J62JT/QDO5UzsoG8DhKn1bisF5wAkY5ZMsy1f+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maxwelld.cc;
-	spf=pass smtp.mailfrom=maxwelld.cc;
-	dkim=pass header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=mU9MekbM;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=XbrMlhnb;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA30606A32C
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:25:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EA30606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maxwelld.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maxwelld.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B10606A33E;
+	Sat, 12 Dec 2026 15:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maxwelld.cc header.i=@maxwelld.cc header.a=rsa-sha256 header.s=purelymail2 header.b=mU9MekbM;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=XbrMlhnb
-DKIM-Signature: a=rsa-sha256; b=mU9MekbMSB9aC786i7cRmFUKpA0FEedCpK82O4WqRj/2yjbw9HbbnvH+B8pl9oi53D5dcYLUs0E9HOZPDgGeKSGT+8wAsmS7tSAyrqPg6pL6ug/qHPZg2IBD74JJVceAi0E96j6hZNDntyFMdvlEfrCZKxW7A6+WZhN68ywrmfKeVCBt8/5o7GVcOK3HJYPsUlA9yiOuutclzcBg+oP5rcHIT6y9BNLqpr8hWQc6rTkK/BacfiKlxuaz3h7uQRsjDPVTeX91Oibi3IsgJ9dflWwSt0XXTozAUwpPcNlJPuiA6TMJVoyKnPRgASsG+iqxSMw5Qv9yGZw0Ewxc43xhWg==; s=purelymail2; d=maxwelld.cc; v=1; bh=LwpC4/cVL9yirX6+sRAdQq+uE5ApJx2JsiyYgUthbNA=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=XbrMlhnbiUqER1+O0HoOX+20IOX9MfWGah6503Fb3+N2+KZB3mlnZBXrDvNkrDgQNki0171BIgE7hURqqD+Ox8rz728YXS/nFFMf6DorJf1LjSffwvJBuIUsp/WHdGMXwuGbeHuUB8gd87+dBPuyvkRRxN/fu2cZnrXKpeQxMcJQd1ZaIGGgHT6ama0BWSSOKZsSoq+lg2Ri/zWN1i1RdWwJBFabSxs1YjK1Q+6tevFyhzMkaHW9e3uOfHBcl1xDdMP293iYU0YTBaY0a2mHV4fmiTNyfYqlB+Tz+SDRyIhCL0WbC/kFldi3sZCLMq+X7kzTjlng37ZdWjI/XBCOnw==; s=purelymail2; d=purelymail.com; v=1; bh=LwpC4/cVL9yirX6+sRAdQq+uE5ApJx2JsiyYgUthbNA=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1013395:40550:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 229713089;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 12 Dec 2026 15:24:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845701F00936;
+	Sat, 12 Dec 2026 15:28:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797089336;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fb5b1h+p+7QKt212YPNVojbOrDCxUdUkpY8uxnAnDJaDMCYgzxf++MvOcCDBdJq8/
+	 AMW59txOspTHbYqhdKwBKQ3uex1qe+fky/LfNWhv2vjcFcL1OEKx0Id3DoW1iog+gZ
+	 nuU7/tCVGXnjTd5ep7zXPNuepysTT5GbAFdaY24mcagOCFM5YkaGZFcbOeikSonQKa
+	 oqxoUDPi+UEFaLgOPpB4P3WbBI17s2LIFl5jITMLV5iQUP9uOHReTO1j5gOnmUXS3j
+	 NLozfAgYK/MjEkOgbpbd4ScnqEyUWNd0PeRLNsWOlsm+F/htxubd4OlsJLIjxwZPjT
+	 58qkEApBIseOA==
+Date: Sat, 12 Dec 2026 16:28:47 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,49 +69,77 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kqk5htd3kjchfvjj"
+Content-Disposition: inline
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
+
+
+--kqk5htd3kjchfvjj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 09:24:31 -0600
-Message-Id: <DNIUWQ5D9E9Z.INV7L9EMD7H0@maxwelld.cc>
-Cc: "Joshua Crofts" <crofts@kernel.org>, <3514767322@qq.com>, "Jonathan
- Cameron" <jic23@kernel.org>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-In-Reply-To: <fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
-Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
-From: "Maxwell Doose" <maxwell@maxwelld.cc>
-To: "Guenter Roeck" <linux@roeck-us.net>, "Aurelien Jarno"
- <aurelien@aurel32.net>, "Maxwell Doose" <maxwell@maxwelld.cc>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
- <20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
- <bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
- <DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc> <axw6CzCO2yZ2tQWD@aurel32.net>
- <fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+MIME-Version: 1.0
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-On Fri Dec 11, 2026 at 12:28 PM CST
-Guenter Roeck <linux@roeck-us.net> wrote:
+Ping^2
 
-> On 12/11/26 09:59, Aurelien Jarno wrote:
-> ...
->>>>> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
->>>>> +			    const struct iio_chan_spec *chan, int *val,
->>>>> +			    int *val2, long mask)
->>>>> +{
->>>>> +	struct pcf8591_state *st =3D iio_priv(indio_dev);
->>>>> +	int ret;
->>>>> +
->>>>> +	switch (mask) {
->>>>> +	case IIO_CHAN_INFO_RAW:
->>>>
->>>> Wrap the case with brackets, as guard() needs a scope for it to work.
->>>>
->
-> Maybe use scoped_guard() instead ?
->
-> Guenter
+Hi Kees, Andy, Steven,
 
-guard()() with {} is what we would usually use in IIO; scoped_guard()
-isn't used as much for some reasons I can't quite remember.
+Are there any issues with the patch set?  Or is it just lack of
+maintainer/reviewer's time?
 
-Max
+I wouldn't normally be concerned with my patch taking time to get
+merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+about it (I don't want to be blocking Bartosz's work).
+
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--kqk5htd3kjchfvjj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdaC8ACgkQ64mZXMKQ
+wqmdew/+LoiDeqt99ZNF62XIUN6EmJLPNMzjw+H0p5w8WiJlZNcFLcpe4Icsstg+
++k/UuFLq8KXSPFDpXkfamvIC9xf/Ssi04ryDsRGohKNNjoRdPzQXzvXkpdlghLJt
+O2WsnhiLlGshIvEId/6lBn2BS3henMm5s4jN3S9yKcNgmhHCgeKbWNmKMsvFcwZQ
+3Hq2+nn2Ae+pW7FNRRLQovzugBf03HGBZ7bEauF9vtzkKJufjByoUcf38MEpBh2e
+zZqRcd7R8ctXhEDZIe/lx8kLQtl45zru0Eirk6mQ8NAyzQtwxkidi5K3Q2zavsBm
+Aa//dHJ7VTe6Tj4dyoovsPcDXF61i0EhNPSJ/VFoSvlYpLcuXZymyj+pp3j0Y0OL
+FZVp2buFElWrwgt2mCkNkLx8OGfZtnLzjJGhL9ivSezN9svq1zVnAOwldHUwO7X5
+/JA2t1pwX5RDrYYj7nI4qg95Rtv12gqCSoK4hj7HFGvA+WalreKpIp6vkCxez5CT
+Btv0te+dleRJZISaK1iL12AKgo9QeaHw+rSvLabbRKRZWOepQ0TEoqXGhIdP/0Ap
+5k5pKWI24ZJqHWUH93LO3HwZotLSu6gtW4TQbg9Nfmi1TuZYfR5pomiWtsJO9G38
+Ni3AaHzr/MakT2vEF4/SYhOaF0FlJMOB6d72sWMvRyO26UKv2rI=
+=vB3c
+-----END PGP SIGNATURE-----
+
+--kqk5htd3kjchfvjj--
