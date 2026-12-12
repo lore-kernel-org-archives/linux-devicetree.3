@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797121089;
-	b=CFFZ9/2CFMu5wPeTo++RafVUIfmECCznA59F5fw08hjPS89za4fMKyHscg66ixjZ5Dz4
-	 kQc7eBhjT0ilrldfA5FABs2rqsCyjsfisgwZhSrlhsz5C/jpci5xtmz3ub4CXDSsZoLyg
-	 Enii6kRYq80v6g+1iFC+lEeKW59WE8FQya/uFU5JiRrwtgkDGRcua2B09bJrXdgFhjYLS
-	 fVuHDhWOAabd/FSJwAr81Clp4KgWbjXonCpZu993lTbvDTe0IRsYk+m1TvleLteIY/7Wx
-	 hu/AhuaffaN4ujTw31GkGnZs5TJomIjpMpoPmgEb/K1Mx4Xq4ITpKPYget0mT1b4Lsg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121369;
+	b=DcLT7C7JOzupUrsUXCNDR/5oM26NIJjHNTdmIu/Vufj7j0yjYhjTWWTkCu6gCCn6i7n5
+	 KeDCOmxWKwiShdLtbseddvG/3y8+f15K1lxnen7X/tUF+vTwHEgJ4GB584Z9vwB874Tbj
+	 rv5hkqYlW9QQIFxm7alv0KbUl4nijx6QjGrrwMhg4iFUoYnBap9EGsFK/gXGtHu9yCPDb
+	 8WLHyweZaZVlABZnTDZOQlvkT6JYyKqg9WW2HK9porunsivISI4IBDp/xEHe1KROzfzND
+	 xNwbC5DIesYRG5N4hSX63KoQnAC21EcDYGffrIF9DDVtnT26AJv+C95z4kBbcRPDjBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121089;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=;
-	b=laSRfnU7R/hzk/gEq0jDTlAxyeiYkNdfnh1wZ6jAh5B7FYg6nBbqKePfWBSiF0Mr4QsL
-	 dAMBapD9i2C6Swz8LnQcvknPYxQk3XbG7aZGrqd+flp+X/Gmpstt6zRG3w+DaUPJ9wUnB
-	 mOoJAYlBkHV6dvBlUQjoNskwT+veuUY3WzHd+qydIE0X9WBB0HlQ2i2qJPnzGHp5zdECg
-	 SSYFaaEICKykMDkfjoklKtRmhRUmpglT2ly7jcrZ/Y/Go6YvMtKeZQ/oQ+UTeq1cOb1uH
-	 gz9+yQ5g240B/hEca36ktWy2ojbokzPCQJBeBDrvVOl6jarrZd4I3zSLBrzWwxJj3Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121369;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=;
+	b=Njsx2izxZ0WxU3gyyk6Kba/NQpedwRd8L6wyh4G2sFr3utJyi7ItjXqRFSNHNIkiHhez
+	 9wKFKPMJlWubNviODQhCYdvuANmx2rUwFujIIgK+HbCWYM7bX/Zgx06ggynuJ4XT9oD0G
+	 ePJAqEjHBu+AtgU58jZotCwGBUl1NzWhq2FSCBgXsER3DVNb9hdJMEjPWn5eAQ/Vdf60m
+	 NILvIK41y96pZfhdIbfjctpyxq7OnH5MG5U509AQ4PWgFGLBE/WXc9SRBM9vKeWhB2sGR
+	 dyQeDQtJis8xccYlD0RwRBAc98cxWj3gkjTjffLBeQ1gWyzPDbeqr7q4pc8jERP5P6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYVyOqtR;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BBD606A69F;
-	Sun, 13 Dec 2026 00:18:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYVyOqtR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797121089;
-	b=A24nV9nh4zpPaFhhIjcfBRN1CBfa/jna7jgrdmgea5/87aj4u8aSXHlTw9etX6SQ1ATR
-	 U9cV2+SJUJdMlY8uA4LnJUmRCWlpaDSu9w9gvLBOkH1BoOPDPaJp6OpPwyJTlBUBjvbY/
-	 2SavMrpRNYNui9d+HsIy0ucQS9Zg9ufE6LHGwEBhLkET9B6NYhNLZyKUhKnS+M58oR0aS
-	 v1YhsAq9kYGAqimeWt0C8tKegnM7pTOC7ZCEKwzUtBxgKRDfaHcOW22LiaItJ/IEAmhSF
-	 vftDx6Mluiyxc87gmuP8NRJRwNbzD7rzQ68FbsQGJtM7Ry5JkOLcwzFrDV7SAuXtDLA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797121089;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=;
-	b=doSGspICZpDScTPwin1LBpN8qi+ezsVACLL21AkpwVVDPsVYQ1ouF3Z/kvkTxvOPYf32
-	 vHlhWhHxk6VQ+df4535bY908oNORWXK9mFCXrtSnwoDUYoWLlvdJMrsthKCIdPYE+lNrh
-	 etD/5yhp/X50cdPAF09wiissvMfN1DJ3ivdfw+McUzNQN/1V8o/bUkdcv2AmtGJBkEWtg
-	 VrWGhziwvdcVWPoS5C7Ldqh0Ok9107l40yqlluYDHurf/yOy8wtTiOD52jgTkx3QJ3UBL
-	 XSCHcgLrJCpOPj+7vxSSyuhZXlnnifAQ3ta8um73+8zz4+xrmy68NyhSxfF+QvZk2Aw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=deBSsxF+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C946B1F00936;
-	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121089;
-	bh=F7m9ULFBoEnqDi+VjYcuTHKC/cGhJClBVHerZQkZ9o4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JYVyOqtRnxKBX71HU96rCzHKqOyq9lyTA1dk4AnrC78BB0h8EGMxvaNlJ4aIa37fh
-	 BGg15Bvu20gWNJaKu+pAa+JsqpH96xuKNk708dcdtFCKvupZW5UIl4FPmT8+AH8Ayp
-	 xkSaClJDekw1mouXezzB0NiXZz7addk8y8ZfHjtLsqA7I/cG7hR/EFXe/bFkF1B7Ku
-	 7qQ2WayZepB++nrtETg0c8oAYCDBwEvne9IMrdigPeYZk2dqgGql8vkyEK5N8Vohrk
-	 0B2K2uUkMB+4PyJ1TlnIbqZdc+tvT4FSfwoGkeZ3jaWpqqA2i7xKHbbKu7C55RqJOD
-	 t0s+cKzSd9NYA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E47E5314B;
-	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 00:17:59 +0000
-Subject: [PATCH RFC net-next v5 3/6] net: ethernet: mtk_eth_soc: unregister
- the MACs together on removal
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A626F606A31A;
+	Sun, 13 Dec 2026 00:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A626F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=deBSsxF+
+ARC-Seal: i=1; a=rsa-sha256; t=1797121312; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=RBwMtkjfGIyiNQmLHDGyPzNAG3U6qfbN3d8l2ZDQhdsHjDEHcxq8QUcSs4vHrft2gYVA0oOtO7dfVQsTYZxyCVehCcTlrAmzZCbWrlhdGJQojpKTjI98xOB8+1IiMjnRThs5/oO1a2DmWO++0lfUqGiU1kJK6r4wchZQ6956nXc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797121312; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=; 
+	b=V0eQmKSjz+5MT5UwneHOqdGwTpyezFoXjWpFPg6/4gcdDg8xerkfWbUKv8Ws+qEmME4QJ/S2vBRTwQSEYYMBsqsTMXyOzYOA0j6sWMqf/j8scKjl9AgDViFffICNbBi2JyqwYyH1i7Ri5Z98ba5fLAyv3wTGHTFYURRlp9uWiiU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=deBSsxF+3NFTI4vCLhc6o5WkV6ArPrVLnNBvMC32PhSw3Z1GaTrQv2s3VN1pecwvMje2mCPFTjww/1Q7lUpOf85ZFWom4eXQKqEnrczL/lhjmUCnQX9KwkhVS3OHXVBogmYvKT1x4KYnvJ0jsa+gRvsh3/DHc60bSETGWaj9TWs=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=pLJaGaDDIGijzW/rQ9VDHYaUD5oJ/QMQSjlKlJZGAoQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797121308676517.845103412875;
+	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 356B1DBA307; Sat, 12 Dec 2026 19:14:50 +0100 (CET)
+Date: Sat, 12 Dec 2026 19:14:50 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	kernel@collabora.com, linux-arm-kernel@lists.infradead.org, 
+	Igor Paunovic <royalnet026@gmail.com>
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+Message-ID: <ax2LoOcb78ToHyfo@saturn>
+References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
+ <20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com>
+ <20261122152148.GC2881876@killaraus.ideasonboard.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,225 +83,179 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-ethernet-rfc-20261208-v5-3-a301d5ab45d2@gmail.com>
-References: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
-In-Reply-To: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>, Sean Wang <sean.wang@mediatek.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, 
- Nelson Chang <nelson.chang@mediatek.com>, Ho Jie Feng <hjf3108@gmail.com>, 
- Alex Guo <alexguo1023@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121085; l=6312;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=pZ+P7zoBU2h4g86pI3TqAv1JjsacLM3piwhk8+bvSTk=;
- b=RrKiHqQ2uzhrjIizcJesY86V7LvaZ/1nUs11jHygqhIUrTjukZ9suXm4IM8NWJmwKT3kccvuS
- iQnfcBn8262APbMWJ4Sb+fPsFtHI/bFXoV2xPbWAbTJyjri8DyQLPIH
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Gleb Pesin <dormancygrace@gmail.com>
-
-mtk_remove() calls mtk_stop() on every MAC, open or not, and then
-unregisters the net_devices, which runs ndo_stop once more for those
-that were up. A closed MAC gets a phylink_stop() and a dma_refcnt
-decrement that no open ever matched, and an open MAC is stopped twice.
-The hardware is also deinitialised and the NAPI instances deleted
-before the net_devices are unregistered, while the reset work and the
-interrupt handlers can still run.
-
-Unregister all registered MACs together, including on partial probe
-failure. The last close stops the shared DMA and releases outstanding
-TX buffers. Unregistering one MAC at a time could otherwise mask the
-shared IRQs in ndo_uninit and wait for device references before the
-last MAC has a chance to close.
-
-Disable and drain the monitor and reset work before taking RTNL.
-Release the IRQs before deleting NAPI, shut WED down before freeing
-the MACs and keep the clocks enabled through the last register access.
-
-Found by code inspection with OpenAI Codex. Sashiko identified the
-multi-MAC ordering problem in the previous RFC. A host test of the
-unregister loop with a model of netif_close_many() checked that all
-running MACs close before the first uninit. With the full series on
-a ZBT WE826-T2 (MT7620A), I unbound the switch, unbound and rebound
-the FE with the interface up and down, and checked traffic after
-rebinding. No pre-fix hang was reproduced. No multi-MAC hardware
-test or kernel selftest was run.
-
-Fixes: 79e9a4143852 ("net: ethernet: mediatek: fix issue of driver removal with interface is up")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 79 ++++++++++++++---------------
- 1 file changed, 37 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index c68e64d2102c..6267e3b67f33 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -4516,6 +4516,8 @@ static int mtk_free_dev(struct mtk_eth *eth)
- 			unregister_netdevice_notifier(&mac->device_notifier);
- 		phylink_destroy(mac->phylink);
- 		free_netdev(eth->netdev[i]);
-+		eth->netdev[i] = NULL;
-+		eth->mac[i] = NULL;
- 	}
- 
- 	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
-@@ -4527,21 +4529,35 @@ static int mtk_free_dev(struct mtk_eth *eth)
- 	return 0;
- }
- 
--static int mtk_unreg_dev(struct mtk_eth *eth)
-+static void mtk_free_irqs(struct mtk_eth *eth)
- {
-+	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SHARED_INT)) {
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_SHARED], eth);
-+	} else {
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX], eth);
-+		devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_RX], eth);
-+	}
-+}
-+
-+static void mtk_unreg_dev(struct mtk_eth *eth)
-+{
-+	LIST_HEAD(unreg_list);
- 	int i;
- 
--	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
--			continue;
-+	/* The monitor and TX watchdog can both queue a reset. */
-+	disable_delayed_work_sync(&eth->reset.monitor_work);
-+	disable_work_sync(&eth->pending_work);
- 
--		if (eth->netdev[i]->reg_state != NETREG_REGISTERED)
--			continue;
-+	/* Stop all users of the shared DMA before the first ndo_uninit. */
-+	rtnl_lock();
-+	for (i = 0; i < MTK_MAX_DEVS; i++) {
-+		struct net_device *dev = eth->netdev[i];
- 
--		unregister_netdev(eth->netdev[i]);
-+		if (dev && dev->reg_state == NETREG_REGISTERED)
-+			unregister_netdevice_queue(dev, &unreg_list);
- 	}
--
--	return 0;
-+	unregister_netdevice_many(&unreg_list);
-+	rtnl_unlock();
- }
- 
- static void mtk_sgmii_destroy(struct mtk_eth *eth)
-@@ -4552,17 +4568,6 @@ static void mtk_sgmii_destroy(struct mtk_eth *eth)
- 		mtk_pcs_lynxi_destroy(eth->sgmii_pcs[i]);
- }
- 
--static int mtk_cleanup(struct mtk_eth *eth)
--{
--	mtk_sgmii_destroy(eth);
--	mtk_unreg_dev(eth);
--	mtk_free_dev(eth);
--	cancel_work_sync(&eth->pending_work);
--	cancel_delayed_work_sync(&eth->reset.monitor_work);
--
--	return 0;
--}
--
- static int mtk_get_link_ksettings(struct net_device *ndev,
- 				  struct ethtool_link_ksettings *cmd)
- {
-@@ -5313,6 +5318,8 @@ static int mtk_probe(struct platform_device *pdev)
- 		err = devm_request_irq(eth->dev, eth->irq[MTK_FE_IRQ_RX],
- 				       mtk_handle_irq_rx, 0,
- 				       dev_name(eth->dev), eth);
-+		if (err)
-+			devm_free_irq(eth->dev, eth->irq[MTK_FE_IRQ_TX], eth);
- 	}
- 	if (err)
- 		goto err_free_dev;
-@@ -5321,7 +5328,7 @@ static int mtk_probe(struct platform_device *pdev)
- 	if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628)) {
- 		err = mtk_mdio_init(eth);
- 		if (err)
--			goto err_free_dev;
-+			goto err_free_irqs;
- 	}
- 
- 	if (eth->soc->offload_version) {
-@@ -5406,18 +5413,15 @@ static int mtk_probe(struct platform_device *pdev)
- err_unreg_netdev:
- 	mtk_unreg_dev(eth);
- err_deinit_ppe:
--	/* A netdev opened while probe was still registering can have queued
--	 * the frame-engine reset worker, which takes rtnl and drives the
--	 * hardware; cancel it before anything below is torn down.
--	 */
--	cancel_work_sync(&eth->pending_work);
-+	mtk_ppe_deinit(eth);
-+	mtk_mdio_cleanup(eth);
-+err_free_irqs:
-+	mtk_free_irqs(eth);
- 	if (eth->dummy_dev) {
- 		netif_napi_del(&eth->tx_napi);
- 		netif_napi_del(&eth->rx_napi);
- 		free_netdev(eth->dummy_dev);
- 	}
--	mtk_ppe_deinit(eth);
--	mtk_mdio_cleanup(eth);
- err_free_dev:
- 	mtk_free_dev(eth);
- 	mtk_hw_deinit(eth);
-@@ -5430,26 +5434,17 @@ static int mtk_probe(struct platform_device *pdev)
- static void mtk_remove(struct platform_device *pdev)
- {
- 	struct mtk_eth *eth = platform_get_drvdata(pdev);
--	struct mtk_mac *mac;
--	int i;
--
--	/* stop all devices to make sure that dma is properly shut down */
--	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
--			continue;
--		mtk_stop(eth->netdev[i]);
--		mac = netdev_priv(eth->netdev[i]);
--		phylink_disconnect_phy(mac->phylink);
--	}
- 
-+	mtk_unreg_dev(eth);
- 	mtk_wed_exit();
--	mtk_hw_deinit(eth);
--
-+	mtk_free_irqs(eth);
- 	netif_napi_del(&eth->tx_napi);
- 	netif_napi_del(&eth->rx_napi);
--	mtk_cleanup(eth);
-+	mtk_free_dev(eth);
-+	mtk_sgmii_destroy(eth);
- 	free_netdev(eth->dummy_dev);
- 	mtk_mdio_cleanup(eth);
-+	mtk_hw_deinit(eth);
- }
- 
- static const struct mtk_soc_data mt2701_data = {
-
--- 
-2.53.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="r7dyhwjghclvhdfo"
+Content-Disposition: inline
+In-Reply-To: <20261122152148.GC2881876@killaraus.ideasonboard.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
+X-ZohoMailClient: External
 
 
+--r7dyhwjghclvhdfo
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v12 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+MIME-Version: 1.0
+
+Hi,
+
+On Sun, Nov 22, 2026 at 05:21:48PM +0200, Laurent Pinchart wrote:
+> Hi Sebastian,
+>=20
+> Thank you for the patch.
+>=20
+> On Sat, Nov 14, 2026 at 06:00:47AM +0100, Sebastian Reichel wrote:
+> > Add runtime PM stubs to the Synopsys DesignWare DisplayPort bridge
+> > driver. Support is not enabled automatically and must be hooked up
+> > in the platform specific glue code.
+> >=20
+> > The early bits of the dw_dp_probe function are split into a new
+> > function called dw_dp_alloc, so that the platform driver can assign
+> > it before running dw_dp_probe. This is necessary because the runtime
+> > PM resume/suspend events land at the platform driver and must be
+> > forwarded to the helper once runtime PM is enabled in the middle
+> > of the probe function.
+> >=20
+> > Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5+
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/gpu/drm/bridge/synopsys/dw-dp.c   | 207 ++++++++++++++++++++++=
++++-----
+> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c |   8 +-
+> >  include/drm/bridge/dw_dp.h                |   7 +-
+> >  3 files changed, 187 insertions(+), 35 deletions(-)
+> >=20
+> > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/=
+bridge/synopsys/dw-dp.c
+> > index b4eed4d0a520..4d61ca8f0174 100644
+> > --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> > +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+> > @@ -329,6 +329,9 @@ struct dw_dp {
+> >  	struct dw_dp_plat_data plat_data;
+> >  	struct drm_bridge *next_bridge;
+> >  	u8 pixel_mode;
+> > +	bool usbc_mode;
+> > +	bool usbc_hpd;
+> > +	bool pm_active;
+> > =20
+> >  	DECLARE_BITMAP(sdp_reg_bank, SDP_REG_BANK_SIZE);
+> >  };
+> > @@ -1466,6 +1469,11 @@ static ssize_t dw_dp_aux_transfer(struct drm_dp_=
+aux *aux,
+> >  	if (WARN_ON(msg->size > 16))
+> >  		return -E2BIG;
+> > =20
+> > +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> > +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> >  	reinit_completion(&dp->complete);
+> > =20
+> >  	switch (msg->request & ~DP_AUX_I2C_MOT) {
+> > @@ -1681,6 +1689,13 @@ static void dw_dp_bridge_atomic_enable(struct dr=
+m_bridge *bridge,
+> >  	struct drm_connector_state *conn_state;
+> >  	int ret;
+> > =20
+> > +	ret =3D pm_runtime_get_active(dp->dev, RPM_TRANSPARENT);
+>=20
+> What's wrong with the usual pm_runtime_resume_and_get() (which
+> does not set RPM_TRANSPARENT)?
+
+I wrote the bridge layer in a way that it works with or without
+runtime PM support. It is only enabled when the platform sets
+plat_data.autosuspend_delay. The RPM_TRANSPARENT means that the
+call succeeds when RPM is not enabled instead of failing with
+-EACCESS.
+
+Note that the helpers like PM_RUNTIME_ACQUIRE_AUTOSUSPEND do
+the same. So RPM_TRANSPARENT is used throughout the driver and
+not just here.
+
+> The pm_active logic seems overly complicated. Runtime PM is
+> reference-counted, if you need more than get/put, please explain
+> why.
+
+The complexity is due to atomic_enable being void and me not simply
+ignoring the failed state and running into SErrors as a follow-up.
+See also Dmitry Baryshkov's talk at LPC:
+
+https://www.youtube.com/watch?v=3D5Ell3CpdCr4
+
+> > +	if (ret) {
+> > +		dev_err(dp->dev, "runtime PM failure\n");
+> > +		return;
+> > +	}
+> > +	dp->pm_active =3D true;
+> > +
+
+[...]
+
+> > @@ -2208,39 +2283,67 @@ struct dw_dp *dw_dp_probe(struct platform_devic=
+e *pdev, const struct dw_dp_plat_
+> >  	dp->rstc =3D devm_reset_control_get(dev, NULL);
+> >  	if (IS_ERR(dp->rstc)) {
+> >  		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n=
+");
+> > -		return ERR_CAST(dp->rstc);
+> > +		return PTR_ERR(dp->rstc);
+> >  	}
+> > =20
+> >  	dp->irq =3D platform_get_irq(pdev, 0);
+> >  	if (dp->irq < 0)
+> > -		return ERR_PTR(dp->irq);
+> > +		return dp->irq;
+> > =20
+> >  	ret =3D devm_request_threaded_irq(dev, dp->irq, NULL, dw_dp_irq,
+> >  					IRQF_ONESHOT | IRQF_NO_AUTOEN, dev_name(dev), dp);
+> >  	if (ret)
+> > -		return ERR_PTR(ret);
+> > +		return ret;
+> > +
+> > +	/*
+> > +	 * Disable IRQ a second time; this ensures the interrupt is only
+> > +	 * enabled when the bridge is attached AND runtime PM is enabled.
+>=20
+> I's quite unusual to disable interrupts manually when runtime-suspending
+> a device. Please explain why this is needed.
+
+It ensures there are no issues with spurious interrupts. Running the
+interrupt handler while the device is runtime suspended is a safe
+way into an SError. FWIW I don't expect any spurious interrupts to
+arrive, but it's also not very expensive to handle it in an
+always-safe manner.
+
+> > +	 * Also register a devm action to restore the correct balance during
+> > +	 * device removal.
+> > +	 */
+> > +	disable_irq(dp->irq);
+
+Greetings,
+
+-- Sebastian
+
+--r7dyhwjghclvhdfo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdjxYACgkQ2O7X88g7
++pr44A//e3nJWz/E3m7VCWqqMVfrrcRp0DgR6mr6Mm6NQYWJHRWIztruJh97gL/Z
+VJETc6ldbA/38eAL9FsNsScMySHC6ADxXtTTneVq32h/1P62gjD9SFkDCAg9ocNm
+yrR0Vv+ENdHDbbUPVABxBrQdg88qvjhMS2QH4iRKfdyXWLS8OdkT6Z84SPYXjqH2
+wp+jLi493vwwncvFJ7uuCQhIwkLsAL0zDoTVCVIMGfXfx6nFS8hQ3rQj8de963e8
+e/6rvbIdoBebMweY2H1XZfTIXOTmGG1F4a+hmKzQTUzDEAIvmNmfeqLQmBfivrT3
+NF6o7j7jGLhukJ4Jl7HVLIsAnA4oIHKXodJCjMx92spWWeTBisy8eHw8an+eVhos
+NK2rNwcWRXolwR2+6DQv4AjrVvsk6z55OoY5bLA+iS7y8q84+1XYdpp69GytRUOm
+GDch+D8EXwwvyQtxv/Vp7qcxN8JNMJt73g73td71Ip4vsXCcANxmS3VBmUuEq+w2
+8Z8KfcVLaZHQXbYF9k+8BY+6vo+oK2M4/u9OurySScVY9HxyCYEMeZcwncWE90+T
+JmXCi39Sod62C/EuIgbpl7+qRYlECIBj6iNrgZBaQNNDOF1XUC1PzGgLrqmVtVv1
+gtNqzmOL8wCRBJiZFz7MLPYTE4ui+OdKsYHael9SnlIxihpz3gE=
+=wdUF
+-----END PGP SIGNATURE-----
+
+--r7dyhwjghclvhdfo--
