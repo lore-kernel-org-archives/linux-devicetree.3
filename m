@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100461;
-	b=bI37DZOopTFtSyw611KV5LdgfImD5tRLAuhT5pylbvnxiIXRn9IY1LS+iPdcD8pSZU41
-	 q2ZmqgL99jPGqZB+m47jeKEo1/Kj9pHu1LztTUoMvFxROmqqQitjc991q4nijMZB66H4/
-	 sFueZaemexuvz9xL8iW5kbKk/N/5Y60LW3uXwdk3n2sKk9fX6qsbEASDjWg0Tm1u8J5B1
-	 149QLtP9X5Hw6s7T0zsdV6EaQxhJQLnFEIHGSb27H5EVr+znfHk9q/1EQDBFmSV+HJByB
-	 rWxrvTT6pd4py/pbjtKNJWsvjtvJM7B6Vr3AzNkssBJCEt8IwxsWxnk8xzzesY+WagA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100461;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9hwP7iLg5Yo4Ii0XphtEtlYaiZagpotug4+Mvp5D9Uo=;
-	b=S4Hr4fP+hOOvQB4Pv2rWVXQId8BQdop0lgwHypzIxqC9BbhgBt7pzjx7d3IaJa+wCG5q
-	 TDuwGoLMeRxohGPjbe8rTy7chX5+/HiQhRmer/p1re2lgsWVXYAVy035Ix96kjbqHdkgA
-	 ckk835+G2epRBgS26TpeF2RMRBjCHPJ9b1RJL655R6oA3qXNUnkWSA24iFsSNr3xx9P50
-	 /9ZCFvcipEJAEPYei8zEe6igpcLVWTMPG8TvTK/fU2jvt/ixbNp3ZGiuNgtsTZEKc9VHe
-	 ELdp83GP1oXoGUGhGX8IuKkNedawB3pwz+mLq31nOepwpENTh6uD/6QYvn+aR8Ufrvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB+hit3m;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797100757;
+	b=tnkvudoluoEHzvYAsTCp9tHY71MTZMdZiT0uuMLDOgfQyzJinbuLiARFBHDz2x90obOD
+	 PpM+V8xGzz5JQBq56pb8w17m4GrlQ6MF9or6TFIgrE1jD8e+aBL07lF688c8EjwrI7/yb
+	 r/tCfDey394LEIcltQjpt05r2DK4GU29VbhRozBIefAonFiKwsZk0AmBvA7III3O0WKSX
+	 3ozec1SXk0BcloT9xk7U5LoUEukfzEUBJbIyAU1ZAacj54cCUj2wwJo6Yj2R+ptMLKiZ6
+	 1CNyGZyCQv9rf4TDEx0s0Ra35G3myZs1XbbKIRQ73tkwQwQc8FJaCC3TDlPQ5iNZaqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100757;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wx6rY4GduOiWk+qSSGXc5LnOhAjsKC/EafTjT/hdyCg=;
+	b=fBXjVnx9Iz5qUHadVd20hALjPxLyUjjAaGcBokf6UGgkh1W2S/6poGm3em54ijS+wcKQ
+	 05XqBnueZLuuZyW54GNanGvQBzNUkC1ufrfZUyGJYXvmD4I/8msO+PqVef3MO9qLaN+17
+	 Cx1eWzTjeTZ1sf1H15jme4r3iPjTi3LENNO98cTAf5vxa5DT1Tcq1kdWsbvtcZRzHjyKD
+	 aXdRp0CeKY8LtM+vkk2c9L/fez51IxCR589nGABKFUxZRB928xerFB+d3+CQKjDpYHDyG
+	 yTLAzSt63SGNKDY5BkfCxooatk1guu3hpMSVPDp0oaOJ95EBbucTPkjlwkiQ/Wud95g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OdHe/hWa";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDF8606A31A;
-	Sat, 12 Dec 2026 18:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8E1606A684;
+	Sat, 12 Dec 2026 18:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB+hit3m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F11D1F01562;
-	Sat, 12 Dec 2026 18:34:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdHe/hWa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797100757;
+	b=tC8w8BBJ3HLiDBGJkCNfq5SBaTBDUd0MTvXcxndcn7/1ILOh8Nfl3sTj9AvvutLTVRCZ
+	 e6PZa/dZD1wt8Z9fgk3Qnw2aygLSxK7rHNgJOOQFL103vTEhss2FIU5zUJguIMicLUqa8
+	 kw3BFCJPfEBWmzQgyAZBa7VVM7IoFRTWdEuFWbSQU6ozgleMCFNwJeYPV4BUPKACqkrRD
+	 DDAOC+BGNVcn51etwobPoE3Q2d2a2nBuLIGpyh+U9iLG3CEvDUDZX+nPO7YCR6r51UAfW
+	 78GUPkHYreXwPWUsaJMHeAY6tGJPCYPjlhSLjeC/G9TXj4AUfmRQ4qXTKlutnrlWFsQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797100757;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wx6rY4GduOiWk+qSSGXc5LnOhAjsKC/EafTjT/hdyCg=;
+	b=JR9OXJ06N6NZyxzPCs/B1hkvEP7UMyl6a+rglj+biibyzc9e12wyjlAmR6Dl4ML3CLAR
+	 wIm1O+BU49I8buO5n3dL1+M8rVWlQrWGBmgehe0pmJLPQKp8/J9zDgA/7vWQFsQHznVoY
+	 gGshgGJ1yvRiVQ5TxJ/vCf/kcpXFHRHI3q0gHZPM+wcH/rSrgyX7+BeLB23cuE1Rr6ntd
+	 qoKM1QSuvWP/zi0VyFMu9ZC++eTrsomDu0HxCz0OYP4inSeIiuBe0/b5b/Aq5wzZeSwq5
+	 NK+o4FmNdmyHXJWynq4E/CVb1zTOmUB4Vq7pFPnEX2bP2K1OwGsgYLwrP0kzHLsR8mg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D92721F01566;
+	Sat, 12 Dec 2026 18:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797100461;
-	bh=9hwP7iLg5Yo4Ii0XphtEtlYaiZagpotug4+Mvp5D9Uo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LB+hit3mdTrmREV0DdLEnH+ESsweLaEPvtRK0V25dKg6z1hAxHsUzkwWqwzPboeaa
-	 +ygDiZ25hqXTHtiZBElsgAMQ1GYa55BggYCMBvi3KPkXw66QGxdYIkKk69+5v1fXpH
-	 VPAiHmJk8DG9VJXIEzvCCBwi9b2c3P8cTIGkyrHYJk34kpHNqKzQ0Q/EMj3lyJIXmF
-	 J/N1D2c0x/V4QSfMxwA6nLc5uHvK+taoDqOvlm6rgc+Fq3rvGR2EARLX7DmHXCLZ8p
-	 +lGjbUJoV9fnW9Rj/9/TF79QH6sLGj4tjVWGusssK/tIMIIopi7OeP3mZC4hIsB0oF
-	 O6dmgPRL7jxaw==
-Message-ID: <sashiko-outbox-265895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
- touchscreen support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
-References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
- <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797100757;
+	bh=wx6rY4GduOiWk+qSSGXc5LnOhAjsKC/EafTjT/hdyCg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OdHe/hWa4qCu7zdhrgtKILl/9xpsOMO+lzN7se/+8zvZXjd2IbBz2EEAE+bYA4zQp
+	 Xq42WXHLGheLBT/IUmotnaw7uZ+THFjwF7zN3sRycOdlc/29rg0BB6y+R0Xetj/FEn
+	 zdJb+mp+JjMKfAfVHTA9uIhjopoJG8hkTCuHRFKmPtZuhSzxLDy4mCV+biVG3RiAz0
+	 N3ZKkBkmR7mQndhI6AuSWrirbV2ROysTmeH6MGLzg9WUht2+/IQyrpPqvwJJ0jpwns
+	 of+asa1XknyxANLrVr+ORN8P/iyU838I7R0/toUV+Howh+gmhB+vfFrj3MwicWj9Wv
+	 4D3pJ+1H8Id1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 676485301B;
+	Sat, 12 Dec 2026 18:39:16 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 10:39:08 -0800
+Subject: [PATCH 4/4] ARM: dts: apple: Fix cpu-reset, uart0, gyro@68, and
+ Makefile SPDX
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,99 +83,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:34:20 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-n94ap-dts-v1-4-4b9006995990@gmail.com>
+References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
+In-Reply-To: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
+To: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org
+Cc: Shashwath <shashwath.manjunath@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797100749; l=2678;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=Ki9VIqx9HRcSX+MTwLXLUalGitQCIM+ttu4FWLGkBec=;
+ b=0AimBC4+n7YKQ7dzrCxOG/gQv01sO72KZDA5wNtoPwSYQ8D++XU8u6fughA95mxOsg6JGW6bM
+ U7DNgt8P4plBqpNkLAOmxC9dV67rllSLhc0eBz73RhgzkZldG43Z82P
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset GPIO
-  deasserted on error
-- [Low] arm64: dts: qcom: board-level I2C switch modeled on s6sy761 node
---
+From: Shashwath <shashwath.manjunath@gmail.com>
 
-commit 3a873fecdef5b8bd5baeb046b748874c008697ba
-Author: Marco Mattiolo <marco.mattiolo@runbox.com>
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+---
+ .../devicetree/bindings/serial/apple,s5l-uart.yaml  | 21 ---------------------
+ arch/arm/boot/dts/apple/Makefile                    |  1 +
+ arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts       | 10 +++++-----
+ 3 files changed, 6 insertions(+), 26 deletions(-)
 
-arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
+diff --git a/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml b/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
+deleted file mode 100644
+index 12b8e9f46..000000000
+--- a/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+-%YAML 1.2
+----
+-$id: http://devicetree.org/schemas/serial/apple,s5l-uart.yaml#
+-$schema: http://devicetree.org/meta-schemas/core.yaml#
+-
+-title: Apple S5L UART Controller
+-
+-maintainers:
+-  - Shashwath <shashwath.manjunath@gmail.com>
+-
+-properties:
+-  compatible:
+-    enum:
+-      - apple,s5l8940x-uart
+-      - apple,s5l-uart
+-
+-required:
+-  - compatible
+-
+-additionalProperties: true
+diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/Makefile
+index 39958e03c..33bc97a62 100644
+--- a/arch/arm/boot/dts/apple/Makefile
++++ b/arch/arm/boot/dts/apple/Makefile
+@@ -1 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0
+ dtb-$(CONFIG_ARCH_APPLE_S5L) += s5l8940x-iphone4s.dtb
+diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+index 893e8b112..18fa53d5c 100644
+--- a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
++++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+@@ -111,8 +111,7 @@ fb_region: framebuffer@9f8f4000 {
+ 		/* a core leaves reset at physical 0, an alias of this page;
+ 		 * platsmp.c keeps its trampoline here (2 MiB PMD-aligned) */
+ 		cpu_reset_page: cpu-reset@80000000 {
+-			reg = <0x80000000 0x200000>;
+-			no-map;
++			reg = <0x80000000 0x1000>;
+ 		};
+ 	};
+ 
+@@ -309,7 +308,8 @@ battery: hdq@2a00000 {
+ 		/* UART0: the 30-pin connector's serial console (ADT uart0,
+ 		 * "boot-console"). */
+ 		uart0: serial@2500000 {
+-			compatible = "apple,s5l-uart", "samsung,s3c6400-uart";
++			compatible = "apple,s5l8940x-uart", "apple,s5l-uart",
++				     "samsung,s3c6400-uart";
+ 			reg = <0x2500000 0x1000>;
+ 			interrupts = <21>;
+ 			clocks = <&uart_clk>, <&uart_clk>;
+@@ -780,9 +780,9 @@ accelerometer@19 {
+ 					       "0", "0", "1";
+ 			};
+ 
+-			gyro@6a {
++			gyro@68 {
+ 				compatible = "st,l3g4200d-gyro";
+-				reg = <0x6a>;
++				reg = <0x68>;
+ 				mount-matrix = "1", "0", "0",
+ 					       "0", "1", "0",
+ 					       "0", "0", "1";
 
-This commit enables I2C2 on Google Pixel 3 XL and adds the Samsung
-S6SY761 touchscreen node with its supplies, interrupt, reset, and
-mode-switch GPIOs.
+-- 
+Git-157)
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch=
-/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> index 3b788757b7303..17b09df49998d 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> @@ -21,6 +21,28 @@ &framebuffer0 {
->  	stride =3D <(1440 * 4)>;
->  };
-> =20
-> +&i2c2 {
-> +	clock-frequency =3D <400000>;
-> +
-> +	status =3D "okay";
-> +
-> +	touchscreen@48 {
-> +		compatible =3D "samsung,s6sy761";
-> +		reg =3D <0x48>;
-> +
-> +		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&touchscreen_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		reset-gpios =3D <&tlmm 99 GPIO_ACTIVE_LOW>;
 
-[Severity: Medium]
-Does enabling reset-gpios here expose an unbalanced error unwind in
-s6sy761_power_on()?
-
-In drivers/input/touchscreen/s6sy761.c, s6sy761_power_on() deasserts
-sdata->reset_gpio after enabling the regulators, then jumps to
-err_disable_regulators if any subsequent I2C boot check fails:
-
-drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
-    ...
-	/* release the optional reset line, then wait for the boot */
-	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
-	msleep(140);
-    ...
-err_disable_regulators:
-	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
-			       sdata->regulators);
-	return ret;
-}
-
-Because err_disable_regulators disables the supplies without first
-re-asserting sdata->reset_gpio, and s6sy761_power_off() returns early
-when sdata->powered_up is false, a failed probe or resume leaves
-active-low GPIO 99 driven high while vdd and avdd are off.
-
-This risks back-powering the controller through its reset pin and leaves
-no reset release transition on a later s6sy761_resume().  Re-asserting
-sdata->reset_gpio before regulator_bulk_disable() in
-err_disable_regulators would match s6sy761_power_off().
-
-> +		mode-switch-gpios =3D <&tlmm 136 GPIO_ACTIVE_HIGH>;
-
-[Severity: Low]
-Should mode-switch-gpios belong on the samsung,s6sy761 node rather than
-the bus or TLMM level?
-
-GPIO 136 controls an external AP/SLPI I2C bus switch shared by
-sdm845-google-common.dtsi across both Pixel 3 (ST FTS on i2c2) and
-Pixel 3 XL, and s6sy761_probe() only asserts it once without storing the
-descriptor.
-
-Encoding board-level bus routing in the samsung,s6sy761 binding leaks
-board topology into a generic controller ABI and ties GPIO ownership to
-driver probe lifetime.  It also prevents sharing the switch with Pixel 3
-without duplicating a non-IC property into other touchscreen bindings.
-
-Handling this at the bus or TLMM level instead (for example with
-output-high in switch-pins, as sdm670-google-common.dtsi does for
-ts-switch-pins) would avoid extending controller bindings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-crosshatch=
-_touchscreen-v2-0-fddfb2c4ab62@runbox.com?part=3D5
