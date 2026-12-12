@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089345;
-	b=jQk7yj9lEkqg6kIdPN/PvaXh26OZ0D1XLioTQoLJ6iM93Cm6fvd+uErIhS1a3MoZHNwB
-	 xDjMgQfxVDEx4LJ3WnS85q3N8O2y96/j/ifhtQOkai5eZ3xHhEY89JHQLMbbf45pHYbMF
-	 OEOOaWIPBUKeqlzUy4VCdd8hUrkuptVoxq5fOzT45gLttLzaNHPnqvzw/7u9rsErv4C+w
-	 W/JoG29UWH7KlDoD/snzwAXSwFuNyMLzFa2dKv/69kEiM503788KZthbrf6GbicSlRwVL
-	 rf9P7RhAgeMuecUDXkgHQ70aiY4dqwlYac/2WQMTAtDPoXBA3a6V2V1MOIi+exKRYbw==
+	t=1797089428;
+	b=yDPtWHqJSDUX18KwtpHYhtQXnlYH1rcSPTCpdjWOu/sa9WzuptzkczRS7KOhvHxyMWuo
+	 hfx95fX+hcwYBgHUCy4KiX9gizvrFDQr+NSeVitQEhsl/2kqJ5+ka4UO3Ym9reXyiySkF
+	 H/PdeHCAW6wFMvxx0MINdt4pMJxpXlxlft2vw7nSjhHhHiQoN3rSUKXmKrsg4kBxfvPfQ
+	 WHEwEPtn9jjEsPWq3mIE1uBwAQqWCj8Sq5pbEaq9trj/4NLGzMD5w72RDWOdg1JiIr1aq
+	 Rx3sHSmsG5x61Bk6ePlKXrx/YhSSAX9cTVZO9TuzspyezrozPpKQmd2mfdWCu8/s9Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089428;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=b94/iEhvFBtO4rX++0CFJeXQ89sG2olTJAGSgJq5SoA=;
-	b=V/tOU+tD7RUdh2F0/v/QQDJGbiNYqnaZVfT0y4itWfpILG/CSBa7rC825bw2crNXBfGw
-	 AlNt9qMjbiR8CUfqCPI1bxXv/YgE++xDiryuvUp8It6IC6AC/+zW5jImmrEp0R1PpXWNm
-	 Vy/sUNODu7Cju9kYoyge7E7nCa6Zry+33jWy14Ze+iSW2wsj576SL9L774nItW/RxF391
-	 8er3zmKvwM/4dXg6v/NPmwMlTxQcN5BqAIpN0QQLjbYOuJZnuM6XMIUe2/80cugmfAlvk
-	 aOwuN/A6ew068QMv54mgYW96eF0HxkLO0VbiLNrDQ4QdjAYCInf7XExJNDrlJ6P8xGw==
+	bh=Zlz9fEmlcK64e8qI//bl9TK6JaRCvUe/B+QsLfPILlI=;
+	b=nc3RZtVEq+rlXV16pDoaPtsjCzuzpW5Rot2e39zIikP1YrzTro+xTKpOzbXh+w9GSaJ6
+	 1LAIdXGbD7C3EWWpa2fq3U+QftZncyeeH0U53bRYXJHr/QghF58xWkbkZb6GBqn+/ODDO
+	 NFKXQyUmHj110cZvmEHckFFeKZPS+alD1RvKY3nYsnSNR+SvS08SDzfiyFMBWGSdRBxX7
+	 wzSjrOv/TLnmX/MPzWy4RZMEXaIX2k1NnPDsmsAJ1ftOyAfO0w5PeT6RvfbvPPr6aqFi1
+	 ysHXuLOdRTfFZeq18SuerapbGUR9N32kBmYNiBMkMpzM+TCfzo9Dd6MozsWlatqEVoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fxLzY69/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoFtrPYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A280B606A325
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830F9606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxLzY69/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F091F00936;
-	Sat, 12 Dec 2026 15:29:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoFtrPYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389AA1F01562;
+	Sat, 12 Dec 2026 15:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089345;
-	bh=b94/iEhvFBtO4rX++0CFJeXQ89sG2olTJAGSgJq5SoA=;
+	s=k20260515; t=1797089428;
+	bh=Zlz9fEmlcK64e8qI//bl9TK6JaRCvUe/B+QsLfPILlI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fxLzY69/VfPac0PCtihlWchN83W7bVMr9noGMelOsIg6tU/QIfhnHnHZaStcgrV16
-	 DG1VYPoJy6XsiSVR8DViPTMrM1/cAGw4604aF8sZ4Adf1CMlEKWtbQpc+suby7+IEE
-	 lXggL/HWKTxBmS7Zj84GlLrIpDmnEOWqQoxum3PGv9m0sWXAR9KLnWp6xJzZU/jTNc
-	 kmHTLnRT3/zupkNdEF0aKkAPEzfVOsmqakO2kN1r57ny6p6caCnzeMF0B010SAkRnM
-	 f21kCSvBXfVK30er+VbKFcLisBeDRoJ3vLMUpUXn79sHoEccYrsf/eGLV5aljuoFsY
-	 iPT/ZO7wJkSIw==
-Message-ID: <sashiko-outbox-265734@kernel.org>
+	b=hoFtrPYVs0Tg90owlhxXW4qr9qj7A9dhUZ7GdFoWG0DQWMT5haA5YIgkdmz1AV00M
+	 MrKFGZ8DZFhwnglHTOK3hEFDUeIdyNZGwHlc83OjVd35do+C314TM+P+Ioh+c5mwYp
+	 dc3Lk2ys4PkemiNLgY1RRKk9rEJp5dO2u29ceRZRV78jTeU9ZINfcfP1dS7x6HyYlP
+	 DEvkHa6f8HpwyJbjmXdeijfX7vi/VpLPgRUxfOA5Y0mIMtH29swGPZS9zA3M0s8Xa/
+	 mqpFAiAA+tEPPR7HlPtE6AGAUmaCFkxXCMfHDkVv60e7neypTakb3MshFf5DHl49pR
+	 +W/b3gyDwdW+A==
+Message-ID: <sashiko-outbox-265735@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] hwmon: (pcf8591) deprecate the driver
+Subject: Re: [PATCH v3 1/3] dt-bindings: iio: adc: add NXP PCF8591
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miao Tianzhong" <3514767322@qq.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-iio-pcf8591-v1-v3-3-ea1c1e66044b@qq.com>
+In-Reply-To: <20261212-iio-pcf8591-v1-v3-1-ea1c1e66044b@qq.com>
 References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
- <20261212-iio-pcf8591-v1-v3-3-ea1c1e66044b@qq.com>
+ <20261212-iio-pcf8591-v1-v3-1-ea1c1e66044b@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,47 +60,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 15:29:04 +0000
+Date: Sat, 12 Dec 2026 15:30:27 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] hwmon: !PCF8591_ADC dependency fails to exclude modular
-  SENSORS_PCF8591
+- [Medium] dt-bindings: iio: adc: ambiguous #io-channel-cells mapping in
+  nxp,pcf8591
 --
 
-commit a1521ecfc268f473b62356d8a5b019cde508737c
+commit a6387945f172e7d6b5d497870e6c88633c641134
 Author: Miao Tianzhong <3514767322@qq.com>
 
-hwmon: (pcf8591) deprecate the driver
+dt-bindings: iio: adc: add NXP PCF8591
 
-This commit marks the hwmon pcf8591 driver as deprecated in Kconfig and
-documentation, and adds a !PCF8591_ADC dependency to prevent building it
-alongside the new IIO driver.
+This commit adds a Devicetree binding schema for the NXP PCF8591 8-bit
+A/D and D/A converter, describing its required supplies, optional
+external clock, and #io-channel-cells property.
 
-> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-> index 37d8611932f1c..db22622ccdaaf 100644
-> --- a/drivers/hwmon/Kconfig
-> +++ b/drivers/hwmon/Kconfig
-> @@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
->  source "drivers/hwmon/occ/Kconfig"
-> =20
->  config SENSORS_PCF8591
-> -	tristate "Philips PCF8591 ADC/DAC"
-> -	depends on I2C
-> +	tristate "Philips PCF8591 ADC/DAC (deprecated)"
-> +	depends on I2C && !PCF8591_ADC
+> diff --git a/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml b=
+/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
+> new file mode 100644
+> index 0000000000000..6719536a23bf8
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
+
+[ ... ]
+
+> +  "#io-channel-cells":
+> +    const: 1
+> +    description:
+> +      The four analog inputs are channels 0 to 3 (AIN0 to AIN3). The
+> +      analog output is output channel 0.
 
 [Severity: Medium]
-Does !PCF8591_ADC prevent SENSORS_PCF8591 from being built when
-PCF8591_ADC=3Dm?
+As reported by Jonathan Cameron on v2 [1], does this #io-channel-cells
+description create an ambiguous channel mapping?
 
-Because PCF8591_ADC is a tristate symbol, !PCF8591_ADC evaluates to m
-when PCF8591_ADC=3Dm (such as in allmodconfig), leaving SENSORS_PCF8591
-selectable as a module.  Both pcf8591.ko and pcf8591-adc.ko export the
-same i2c:pcf8591 modalias, so they can race to bind the same device.
+With #io-channel-cells set to 1, __fwnode_iio_simple_xlate() maps the
+single cell directly into a flat indio_dev->channels[] index with no
+input/output namespace.  Since both AIN0 and the analog output are
+described as channel 0, io-channels =3D <&adc 0> always resolves to AIN0.
 
-Using PCF8591_ADC=3Dn instead excludes SENSORS_PCF8591 for both y and m.
+In commit "iio: adc: add NXP PCF8591 driver", the driver has no
+fwnode_xlate callback, so indices 0 to 3 are the single-ended inputs,
+4 to 7 are the differential inputs (omitted here), and 8 is the analog
+output.
+
+Should this document a non-overlapping 1-cell index mapping matching the
+driver, or use two cells with a matching fwnode_xlate implementation?
+
+[1] https://lore.kernel.org/r/20261212021216.7fa1ffba@jic23-hlaptop
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-iio-pcf859=
-1-v1-v3-0-ea1c1e66044b@qq.com?part=3D3
+1-v1-v3-0-ea1c1e66044b@qq.com?part=3D1
