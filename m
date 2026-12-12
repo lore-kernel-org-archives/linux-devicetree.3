@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101296;
-	b=XbfyNOY74VIkM9unreZfR2sC1L0RnWia34YctjOLDTjZiOAIxRlHBUyxB5KvZFt4J8SL
-	 rq5BQ9Kj1/UJBKpbulgI3DduHRQpaJy8CgG/1qzSWRi9UtNu5QBs0cbLhNOkc3K3rlw/B
-	 dOrq9QkHA8Ax1HzvxNqgC7vOFXd/nVoonFjDqt1PQ1c/gT9KxzTVQTFSxTqJk/QyL5Pq0
-	 BJmDuz8jLkyWVwXFWCZPShJ2CxJZZYM5R8DlOONkOhzF+CECVjvWptgJ0Af3Wkrq/zXna
-	 AvX2DCB5HSlqdK0cno9KYJ4llyhKiJqpMUb7suOI4CAejB7hz/6HF6K7Y3UdLeubRnw==
+	t=1797101302;
+	b=b8bjtv/2yeFdHc2GveA9MLo8ydD3N73IjCEYnNjWfMVIN1TQ6beGS1vS1zSaE7g5Tuh4
+	 W5GzI7m5Cwsqh21EdMRHLFY1cWkxmdK7Jy8ROnDDso2OUpOgeCIwpULZf9P0M00MH40CC
+	 Wl8P1aPVl9fuW4wVbgzRtES1ZRlKjVWylkG00l+BLALKAOvinzdbTLz5N0B8G5OZyviqm
+	 aoWQfskkPaG1tarWWC+PSTsxEj5FtEXa7zl8MFntDoCIc5tWMBdbohr/J2WEEBnDuiw0L
+	 bQ2eh3KkS/x4q0NKXFErpk7iHCmD4UPQeHGuSV6oVkSrr8x6S8ILPdkYumYMLa81Hiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101302;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=59Lm0vHz84KeoKbu1pctrHr56WNUUS4g4nmGBv9vn1I=;
-	b=oXSw8T25KyHsVCBPg/pXMTq7HSS4pyWnnnbkVdkcXTRSTiA4mEJiMXODCDmwPtx6mBYF
-	 6IuG4oONc6q48t/ddWjJ6WQQSuSbxBVCbPQCwCsmLnt4sIXIsxEIeYN7xgzU7b6gIrNbJ
-	 yMffJeEOyHMkMB0F2yVgS6f0trs8ldhLzxOybL+K64NNCtGqUo24QkBkZhMe5UaC65zE4
-	 wooNpRVGmNZQfNQ07Buo4rMM3cAXblzjc7oC5AobcaSWfJcAIUgEbFFH/Oaah3BLhaA7K
-	 ujcKIHya1geLdZHzwhs9mgMnIubKmngXE8i42BP9jm6CovmRgIvpUflNcSOjyHDkAww==
+	bh=sYYW2ga3qpB4NGG1WYu1qGb2yOYTR5fB08U2IDF3b7Y=;
+	b=mfyRrn9/MQfyZIjaDTcz+VrDV8/UPIvh183kQ3bMnnxQdF/7mdK1NAERuVnizvHdni8A
+	 HjGOwxVwWsD0FZSi56EkRngvTy83W9GlwXV1yLNI4TFoLUNpFfehkLT/1jmXvkFIDIM66
+	 +35kM4GuFwR7dN718IQZkS6TxfjUUUdlWIZGDMRswu7lr2PsH9S8SZ8mW8j5xDmVcuGur
+	 170qctaW1jz9DCSjmGcqI7OKXitN0IO3u/9zQS8sYAG1mMltxP4QubaNBcg9KeqbC4UgD
+	 bVtdbGwZGEnMxAYCHzVoXsntN1njBkoCNEWfRYTV/luPsTTAD5VN3H9eaHo5DAorfWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KQWX/2jg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgjIcU15;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE3C606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F44606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQWX/2jg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1AD91F01562;
-	Sat, 12 Dec 2026 18:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgjIcU15
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902341F00936;
+	Sat, 12 Dec 2026 18:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797101296;
-	bh=59Lm0vHz84KeoKbu1pctrHr56WNUUS4g4nmGBv9vn1I=;
+	s=k20260515; t=1797101301;
+	bh=sYYW2ga3qpB4NGG1WYu1qGb2yOYTR5fB08U2IDF3b7Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KQWX/2jgRIpJ0oJlFdg6UZrvf8G9h1rhvBumaFAkoG8wMJmz6o9pzbocmfMxVsgzO
-	 4OwXpcZi8ru7onQ5peIo6+rrOJgbZIMAD41Cs5+7OZkG4L9jWXRye+HPXnlvghnbeb
-	 tyIsuXBZ6F1jl1c17/caDTA9uVaktzUWkDa74vVnKNbuozlNn3kshejTG8Z3hczIWS
-	 WrRb4ZvOlL2JuiIIPJpvTYDwnMDQ3XKc/p8UJueWtHQDyR6yKhfkCm6F/uhP9z9ACd
-	 eWQHQXJlutGsvD4VUPX0uWJnKMQyIO2N6doN0ARSE/TABOky+ZOQAl8dN9JnCmTReN
-	 97qXaP/EKniGg==
-Message-ID: <sashiko-outbox-265918@kernel.org>
+	b=jgjIcU158V4JCLfeqxvJahUzz3hzaNrUXJIwxTYDpDeXdhIWwqino343IqpI43nMj
+	 XgbacFd2elGX/TytE+jZzJOCoIaooLSIbG0NsW9zTQLl44cyZZyxbWvE+Exf5zCqci
+	 cr9qeg9Uc4yVzn7fhFe1vK9vJPiQEX3/UnutANOKoVi6zdf8vip1AzgfbnK45QvQ0h
+	 NYqoRkjH1FcsptczTh6Mt6DjS+EctObNW2ty+H/t9gG6Yb2h0pJJpM6rwukGdnuOky
+	 2vWyzaE2p4MHK2ftpjOIadypSzS19Dstk9PzD/Ha0IxUq7UQdOacteR+MFcx+KP5YX
+	 T3ZYvRyCGksww==
+Message-ID: <sashiko-outbox-265919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 12/23] drm/bridge: synopsys: dw-dp: Support software
- triggered OOB HPD
+Subject: Re: [PATCH 4/4] ARM: dts: apple: Fix cpu-reset, uart0, gyro@68, and
+ Makefile SPDX
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
- <20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com>
+To: Shashwath <shashwath.manjunath@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-b4-n94ap-dts-v1-4-4b9006995990@gmail.com>
+References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
+ <20261212-b4-n94ap-dts-v1-4-4b9006995990@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,202 +61,190 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:48:15 +0000
+Date: Sat, 12 Dec 2026 18:48:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] drm/bridge: dw-dp: dw_dp_bridge_attach() enables IRQ before
-  hpd_sw_sel()
-- [Medium] drm/bridge: dw-dp: 200ms poll in dw_dp_bridge_oob_notify()
-  stalls TCPM/DRM
-- [Medium] drm/bridge: dw-dp: OOB HPD self-triggers controller HPD IRQ
-  and reprobe
-- [Low] drm/bridge: dw-dp: commit message conflicts with DW_DP_CCTL
-  FORCE_HPD
-- [Low] drm/bridge: dw-dp: dw_dp_bridge_detach() leaves SW HPD mux and
-  level set
-- [Low] drm/bridge: dw-dp: missing API docs and misleading param in
-  dw_dp_plat_data
+- [High] ARM: dts: apple: removing no-map from cpu-reset@80000000 breaks
+  SMP bring-up
+- [Medium] dt-bindings: serial: deleting apple,s5l-uart.yaml breaks
+  uart0/uart3 schema
+- [Medium] ARM: dts: apple: Makefile unwired in Kbuild and references
+  missing ipad-mini1
+- [Medium] ARM: dts: apple: memory@80000000 conflicts with hardcoded
+  apple_s5l_reserve()
+- [Low] ARM: dts: apple: non-generic gyro@68 node name and stale 0x6a
+  comment
+- [Low] dt-bindings: apple,aic1: missing SoC-specific compatible string
+- [Low] ARM: apple: leak MMIO mapping on error path in
+  apple_smp_prepare_cpus()
+- [Low] ARM: dts: apple: undisclosed deletion of apple,s5l-uart.yaml
+  binding
+- [Low] irqchip/apple-aic1: duplicate IRQCHIP_DECLARE entry for
+  apple,aic1
 --
 
-commit 7e7e11052b18cc2203e88caac0a84788acc64ff0
-Author: Sebastian Reichel <sebastian.reichel@collabora.com>
+commit ff6e9e45e77d721dafa8358947e521fbf67681eb
+Author: Shashwath <shashwath.manjunath@gmail.com>
 
-drm/bridge: synopsys: dw-dp: Support software triggered OOB HPD
-
-This commit adds USB-C DisplayPort AltMode out-of-band HPD support to the
-DesignWare DP bridge driver using platform-provided HPD mux callbacks and a
-bridge oob_notify() handler.
-
-> Add support for USB-C DP AltMode out-of-band hotplug handling. The
-> handling itself is implemented in the platform specific driver as the
-> registers to force HPD state are not part of the Designware DisplayPort
-> IP itself.
+> ARM: dts: apple: Fix cpu-reset, uart0, gyro@68, and Makefile SPDX
+>
+> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 
 [Severity: Low]
-Is this accurate given that DW_DP_CCTL in dw-dp.c already defines a
-FORCE_HPD bit?  If FORCE_HPD is unsuitable for USB-C OOB HPD (for example,
-if it cannot mask a floating physical pin or force HPD low), the commit
-message should explain that limitation instead.
-
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/br=
-idge/synopsys/dw-dp.c
-> index 7d4bd9ef5d099..a8373782e338e 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+The commit subject lists only DTS and Makefile changes and has no body, yet
+this patch also deletes Documentation/devicetree/bindings/serial/apple,s5l-=
+uart.yaml.
+Should the commit message explain why that DT binding schema is being remov=
+ed?
 
 [ ... ]
 
-> @@ -1902,6 +1915,13 @@ static int dw_dp_bridge_attach(struct drm_bridge *=
-bridge,
->  		goto err_disable;
->  	}
+> diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/M=
+akefile
+> index 39958e03cc09d..33bc97a625526 100644
+> --- a/arch/arm/boot/dts/apple/Makefile
+> +++ b/arch/arm/boot/dts/apple/Makefile
+> @@ -1 +1,2 @@
+> +# SPDX-License-Identifier: GPL-2.0
+>  dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D s5l8940x-iphone4s.dtb
+
+[Severity: Medium]
+Is arch/arm/boot/dts/apple/Makefile actually wired into Kbuild?
+
+arch/arm/boot/dts/Makefile is missing subdir-y +=3D apple, so
+s5l8940x-iphone4s.dtb is never built by make dtbs or validated by make
+dtbs_check.  At the same time, arch/arm/boot/dts/Makefile lists
+dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D ipad-mini1.dtb for a non-existent
+ipad-mini1.dts, which breaks make dtbs whenever CONFIG_ARCH_APPLE_S5L is
+enabled.
+
+> diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boo=
+t/dts/apple/s5l8940x-iphone4s.dts
+> index 893e8b1122247..18fa53d5cd20d 100644
+> --- a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+> +++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+
+[ ... ]
+
+> @@ -111,8 +111,7 @@ fb_region: framebuffer@9f8f4000 {
+>  		/* a core leaves reset at physical 0, an alias of this page;
+>  		 * platsmp.c keeps its trampoline here (2 MiB PMD-aligned) */
+>  		cpu_reset_page: cpu-reset@80000000 {
+> -			reg =3D <0x80000000 0x200000>;
+> -			no-map;
+> +			reg =3D <0x80000000 0x1000>;
+>  		};
+>  	};
+
+[Severity: High]
+Does removing no-map from cpu-reset@80000000 break SMP bring-up on iPhone 4=
+S?
+
+Without no-map, early_init_dt_reserve_memory() calls memblock_reserve()
+instead of memblock_mark_nomap(), leaving 0x80000000 linear-mapped.  When
+apple_smp_prepare_cpus() calls ioremap(reset_page, 0x100),
+__arm_ioremap_pfn_caller() hits WARN_ON(memblock_is_map_memory(...)) and
+returns NULL, aborting SMP setup before installing the trampoline or
+arm_pm_idle and leaving CPU1 permanently offline.
+
+Simply re-adding no-map at size 0x1000 would also fail on 32-bit ARM because
+adjust_lowmem_bounds() rounds the unaligned prefix up to PMD_SIZE (2 MiB),
+colliding with swapper_pg_dir and kernel text.  Keeping cpu-reset@80000000
+without no-map requires updating arch/arm/mach-apple/platsmp.c to use
+memremap(..., MEMREMAP_WB) or phys_to_virt() with explicit D-cache cleaning.
+Also, the comment above cpu-reset@80000000 still says "2 MiB PMD-aligned".
+
+[Severity: Low]
+In arch/arm/mach-apple/platsmp.c, does apple_smp_prepare_cpus() leak an MMIO
+mapping on its error path?
+
+When either tramp or pmgr_base is NULL, it returns early without calling
+iounmap() on the mapping that succeeded or clearing its static pointer.  Wi=
+th
+ioremap(reset_page, 0x100) failing above, pmgr_base is leaked on every boot.
+
+[Severity: Medium]
+Does memory@80000000 in s5l8940x-iphone4s.dts conflict with
+apple_s5l_reserve() in arch/arm/mach-apple/apple.c?
+
+memory@80000000 declares usable RAM up to 0x9f8f4000, but apple_s5l_reserve=
+()
+unconditionally calls memblock_remove(0x9f600000, 0xfc000) using the hardco=
+ded
+iPad framebuffer ceiling 0x9f6fc000.  On iPhone 4S this punches a 1008 KiB
+hole inside usable RAM and fails to trim [0x9f800000, 0x9f8f4000) below the
+4S framebuffer.
+
+[ ... ]
+
+> @@ -309,7 +308,8 @@ battery: hdq@2a00000 {
+>  		/* UART0: the 30-pin connector's serial console (ADT uart0,
+>  		 * "boot-console"). */
+>  		uart0: serial@2500000 {
+> -			compatible =3D "apple,s5l-uart", "samsung,s3c6400-uart";
+> +			compatible =3D "apple,s5l8940x-uart", "apple,s5l-uart",
+> +				     "samsung,s3c6400-uart";
+>  			reg =3D <0x2500000 0x1000>;
+>  			interrupts =3D <21>;
+>  			clocks =3D <&uart_clk>, <&uart_clk>;
+
+[Severity: Medium]
+Does deleting Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
+while adding apple,s5l8940x-uart here break dtbs_check for uart0 and uart3?
+
+apple,s5l8940x-uart is now undocumented under Documentation/devicetree/bind=
+ings/,
+and samsung_uart.yaml rejects both apple,s5l8940x-uart and this three-string
+compatible list.  In addition, keeping samsung,s3c6400-uart alongside
+apple,s5l-uart triggers mutually contradictory clock rules in
+samsung_uart.yaml (3 clocks for samsung,s3c6400-uart vs max 2 for
+apple,s5l-uart) and advertises a register-incompatible fallback.
+
+samsung_uart.yaml should add an items entry for apple,s5l8940x-uart with
+apple,s5l-uart as fallback, and samsung,s3c6400-uart should be removed from
+uart0 and uart3.
+
+[ ... ]
+
+> @@ -780,9 +780,9 @@ accelerometer@19 {
+>  					       "0", "0", "1";
+>  			};
 > =20
-> +	if (dw_dp_is_routed_to_usb_c(encoder)) {
-> +		dev_dbg(dev, "USB-C mode\n");
-> +
-> +		if (dp->plat_data.hpd_sw_sel)
-> +			dp->plat_data.hpd_sw_sel(dp->plat_data.data, 1);
-> +	}
-> +
->  	return 0;
-
-[Severity: Medium]
-Can enabling dp->hpd_work and dp->irq earlier in dw_dp_bridge_attach()
-before switching the HPD mux with hpd_sw_sel() fire spurious HPD
-interrupts?
-
-dw_dp_hpd_init() unmasks controller HPD interrupts during probe while the
-mux is still on the physical pin, and dw_dp_bridge_attach() does not clear
-pending DW_DP_HPD_STATUS bits.  On USB-C boards with a floating HPD pin,
-this can trigger dw_dp_hpd_work() before connector setup finishes.
-
-In addition, switching to software HPD without first calling
-hpd_sw_cfg(..., false) can latch DW_DP_HPD_STATE_PLUG if firmware or kexec
-left the register asserted, causing repeated failed AUX probes.
-
-Commit "drm/bridge: synopsys: dw-dp: Add Runtime PM support" later
-initializes hpd_sw_cfg() in runtime resume, though enable_work() and
-enable_irq() still run before hpd_sw_sel().
-
-[ ... ]
-
-> @@ -1921,6 +1941,33 @@ static void dw_dp_bridge_detach(struct drm_bridge =
-*bridge)
->  	disable_irq(dp->irq);
->  }
+> -			gyro@6a {
+> +			gyro@68 {
+>  				compatible =3D "st,l3g4200d-gyro";
+> -				reg =3D <0x6a>;
+> +				reg =3D <0x68>;
+>  				mount-matrix =3D "1", "0", "0",
+>  					       "0", "1", "0",
+>  					       "0", "0", "1";
 
 [Severity: Low]
-Should dw_dp_bridge_detach() reset hpd_sw_cfg and hpd_sw_sel back to false?
-
-On teardown or error unwind (such as drm_bridge_connector_init() failing in
-dw_dp_rockchip_bind()), leaving the software HPD mux and forced level
-asserted keeps stale HPD state latched in hardware.
-
-Because drm_encoder_cleanup() empties encoder->bridge_chain before calling
-drm_bridge_detach(), detach cannot query dw_dp_is_routed_to_usb_c() and
-needs to track the USB-C software HPD state or clear both callbacks.
-
-> +static void dw_dp_bridge_oob_notify(struct drm_bridge *bridge,
-> +				    struct drm_connector *connector,
-> +				    enum drm_connector_status status)
-> +{
-> +	bool hpd_high =3D status !=3D connector_status_disconnected;
-> +	struct dw_dp *dp =3D bridge_to_dp(bridge);
-> +	u32 value;
-> +	int ret;
-> +
-> +	if (!dp->plat_data.hpd_sw_cfg) {
-> +		dev_err_once(dp->dev, "Missing platform handler for OOB HPD handling\n=
-");
-> +		return;
-> +	}
-> +
-> +	dev_dbg(dp->dev, "Force HPD connected=3D%s\n", str_yes_no(hpd_high));
-> +	dp->plat_data.hpd_sw_cfg(dp->plat_data.data, hpd_high);
-
-[Severity: Medium]
-Won't toggling hpd_sw_cfg() while controller HPD interrupts remain enabled
-self-trigger dw_dp_irq() and dw_dp_hpd_work() on every OOB hotplug event?
-
-dw_dp_hpd_init() enables HPD_PLUG_EN and HPD_UNPLUG_EN at probe and after
-every dw_dp_reset().  During USB-C DP AltMode bring-up,
-dp_altmode_configured() sends the OOB hotplug notification before calling
-dp_altmode_notify() to switch the Type-C mux out of TYPEC_STATE_SAFE:
-
-TCPM port->wq                     kworker
-dp_altmode_configured()
-  /* mux in TYPEC_STATE_SAFE */
-  drm_connector_oob_hotplug_event()
-    dw_dp_bridge_oob_notify()
-      hpd_sw_cfg(..., true)
-      /* HPD IRQ schedules hpd_work */
-                                  dw_dp_hpd_work()
-                                    drm_helper_hpd_irq_event()
-                                      dw_dp_bridge_detect() <-- SAFE state
-  dp_altmode_notify()
-    /* switches mux to DP lanes */
-
-In phy-rockchip-usbdp.c, TYPEC_STATE_SAFE falls back to 2 lanes instead of
-4, so the premature dw_dp_hpd_detect_link() can record the wrong lane count
-or fail AUX and overwrite connector->status back to disconnected.
-
-The self-triggered dw_dp_hpd_work() also redundantly reprobes all
-DRM_CONNECTOR_POLL_HPD connectors via drm_helper_hpd_irq_event(), even
-though drm_bridge_connector_handle_hpd() already handles the OOB event.
-Masking HPD plug/unplug IRQs in attach and dw_dp_hpd_init() avoids this.
-
-> +	/* Wait for controller HPD debounce */
-> +	ret =3D regmap_read_poll_timeout(dp->regmap, DW_DP_HPD_STATUS, value,
-> +				       (FIELD_GET(HPD_STATE, value) =3D=3D
-> +					DW_DP_HPD_STATE_PLUG) =3D=3D hpd_high,
-> +				       1000, 200000);
-> +	if (ret)
-> +		dev_warn(dp->dev, "timeout waiting for HPD %s\n",
-> +			 hpd_high ? "plug" : "unplug");
-> +}
-
-[Severity: Medium]
-Can polling for up to 200ms inside dw_dp_bridge_oob_notify() stall USB PD
-protocol handling and concurrent bridge-chain operations?
-
-drm_connector_oob_hotplug_event() is called synchronously from
-tcpm_pd_rx_handler() -> tcpm_pd_svdm() on TCPM's single-threaded port->wq
-kthread worker.  Sleeping for controller HPD debounce or up to 200ms on
-timeout exceeds PD_T_SENDER_RESPONSE (24-30ms in spec, 60ms relaxed), which
-can cause missed USB PD responses and spurious Hard Resets.
-
-drm_bridge_connector_oob_hotplug_event() also invokes oob_notify() inside
-drm_for_each_bridge_in_chain(), holding encoder->bridge_chain_mutex across
-the poll and blocking other bridge-chain operations on that encoder.
-
-> diff --git a/include/drm/bridge/dw_dp.h b/include/drm/bridge/dw_dp.h
-> index 20391ce8561af..07ef7346a90df 100644
-> --- a/include/drm/bridge/dw_dp.h
-> +++ b/include/drm/bridge/dw_dp.h
-> @@ -21,6 +21,9 @@ enum {
->  struct dw_dp_plat_data {
->  	u32 max_link_rate;
->  	u8 pixel_mode;
-> +	void *data;
-> +	void (*hpd_sw_sel)(void *data, bool hpd);
-> +	void (*hpd_sw_cfg)(void *data, bool hpd);
->  };
+Should gyro@68 use the generic node name gyrometer@68?  Also, the comment
+immediately above i2c2 still states that the gyro is at 0x6a ("0x6a is
+described here"), contradicting reg =3D <0x68>.
 
 [Severity: Low]
-Should these new public fields in struct dw_dp_plat_data document their
-locking and lifetime expectations?
+In Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml a=
+nd
+the aic node in arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts, should
+apple,aic1 allow and use a SoC-specific compatible ahead of the generic
+fallback (such as "apple,s5l8940x-aic1", "apple,aic1")?
 
-hpd_sw_cfg() is called from dw_dp_bridge_oob_notify() with
-encoder->bridge_chain_mutex held (and later in the series both callbacks
-are called from runtime resume), while dp->plat_data.data is stored as a
-raw pointer whose target must outlive bridge detach and runtime PM
-teardown.
+Restricting the schema to const: apple,aic1 prevents distinguishing
+SoC-specific AIC1 quirks across the A4 through A6X generations without
+breaking DT ABI.
 
-Also, hpd_sw_sel() names its boolean parameter hpd just like hpd_sw_cfg(),
-even though it selects software-triggered vs hardware-pin HPD muxing
-rather than the HPD line level.
+[Severity: Low]
+In drivers/irqchip/irq-apple-aic1.c, is the second IRQCHIP_DECLARE() entry
+redundant?
+
+Both IRQCHIP_DECLARE(apple_aic1, "apple,aic1", aic1_of_init) and
+IRQCHIP_DECLARE(apple_aic1_vendor, "apple,aic1", aic1_of_init) register the
+same compatible string and init callback, leaving dead metadata in
+__irqchip_of_table.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-synopsys-d=
-w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D12
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-n94ap-d=
+ts-v1-0-4b9006995990@gmail.com?part=3D4
