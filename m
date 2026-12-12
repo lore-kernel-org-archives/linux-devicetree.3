@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035840;
-	b=YUeBAkZ3jw+hXNMvGyl4+u2UoW4PTn21ZTxTSYsB6Pm5JzlWkqZuFhlsRGFp43mXeq5E
-	 uTNuP/oQHtKSDGz2HNyh8ApxsSpjg8K2D+XUDhfN/nT5TfH7KMDFT+k2tqRBZ0Rpy+Pa5
-	 ydyYvuR9Odl0XjVonmXns+fIUeDWjRwSY4xkFNtxCLAXisC/Xj18CzSCU3fCuqS+yZcK0
-	 pkxaKCqBpKaz5fVFNDRgxkZ4goR4p6bv2g5rAA9M33ORFBYbozfQn8ICvm76LvdVpVFYa
-	 ebCkyq3Tf6kIq1MqcJ+U9gZK/sYJqGJGUB+Plf/VOapRw9XSA5zedNrsICQlldeWXgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035840;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
-	b=X7EKQqPOdDAOFp5Ua9X7pbRSQnKKIsfFDFC0J2CJX/wqQHvi/ktPcsR13xS9y1v/vSbD
-	 d+jOptlMQofMVysaALf1wBhuVDQFLmeEDTqorC+26yn9gM1CFTAmLUkuH9+eVSxS8r6kn
-	 AR045RxQZQP08AafArFNYBo9rGXaUqdCW8hULyjYvSDokKs7xS3a9IRgOIbvHziXVlb3n
-	 VCyWX6Q/elXX6qYx5PHp/H/lwscQB8O5X5dW+eUbXPRy3nmKEzU2mT2ggJ+3TNyCkrGas
-	 a/TI7hpg7e4ZTbaLA3PXkA6qvVmBQS/wy7P+cPA8DK7EA+CJtn/aBNofQMeMPKbYTqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CC02606A31A;
-	Sat, 12 Dec 2026 00:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797036267;
+	b=yCXh5iLbjsQfqkHGLY1HhYtCBwIq8TfhYq/+qsVXjI6+vfp33RqpzHnRoVdRvfe7SHGk
+	 mszmkycsmJRFaq4iuvCEstX7xO2jIgrFbt2Wgtx9UhPF97NK0k0jl39bXAwS5+EfVvchf
+	 QwVYQhFksvEGWaLeS3Ax51eMMwWr8Os1HL60jpKM46GFUYLRMF1o6ATf7CW+YSXrE3N+x
+	 VtL9H6F1UjAsFGRHY4z2PSdgh51bASgZQLNBTWx+ufHkdBi0w4etCCvqq5Sr2if4UnevF
+	 mXBQjpykwXHGvdb4mPrjEZLpQrSuUqEnYKRET6J4ULwsbOp8/xYI0/WV8M5NFgPQgHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+	b=paBrKjnW87pE3QS1QCSMXb+ZdIAl1fKRkIHzsWHBD0JBMrnfTjAZgYr8noiFdkxPbHTG
+	 oKYoNLuyqJ8DVvqm56fZc86FitNkn038CpaH19KZEojZsJ5Qnxno9sTT9/v9C3Et2mbWW
+	 jRA/jMajnoOcHP6Ptm2FAGga871CZqHbdD02XCFzE+0ibnVABeYKuV33/9m2XqNyk8aCJ
+	 4+aGHDfwZdJt0GIRJ0b4rQjELEQ0IJc0AJhTy+OaCEER4R9ikHbkqK+8bAjYUtcJ+izEu
+	 OEZe6vR9KjCyeqHqbcnTHOp4A/a/PN4/NDGXHEE4qUrKXwFFYYVACDbxIV2NPGWfE7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmiaXcL6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356B9606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 00:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 356B9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmiaXcL6
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso876036a12.0
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:44:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797036266; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mqOB1Y8fqi1Jqkyahwzmdwd9krC5beRW1nMpvugOeh1R1zm1q8SQOd2M2RC0Y5rEL1
+         VLv71abIc5YJI8ogQ0nyj1WGSZfxnJkx0iSwBArGq0F/KarwkGv1pX1Ad/c/i59otsxH
+         cEQmKjAkvdZw6nXoUjMCyftqdy+6JNodcP2w42hh6yVwhEMIXxfEL5icL+keiNZFNUHh
+         AdWQFl0Gg9PF33Y8Gz/4xMXoMp6InRYShf9aBu2g6hhF5NGKSryUBMdyFsyW6WgIdzUU
+         1MEH04zbGSIgZzN8PDQmO5gIDdaj6ngnJ4J+Ev2e/uGC1AGtYY7WIywNq/iFnitzt1KZ
+         /vZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        fh=TPnsxfzNXh1stDnFhOxTTKoSspVnlyqtzkOCVMD+4qU=;
+        b=n+Iv1peRHPP7GPo4vnDI25GszzyGIHXEvVdDvLrTGJtwOeXqGcnjdJF4MH/L9n1zBv
+         JQCB96E2jxBdT1eY26YAZkzJN+OzVx7fDdDEka18vm39BXN6rsayR4oOOSEPTXLQeAtD
+         HhnH37B3sY9mK+N1NiP9S8mKKVKv+GGjvcybcSwPmPRmN7o2Di7MAhY9UqqSHBe2nVOV
+         nkKhIIUlZ2KYKm9uPbCrx+B49+hhVTjG9JUQm+GELphuMJIp9pXPlmXeMeOBskTmX15b
+         /e+OJ8Ca4a9SN5NjAAL32WH+ibEG/1HdZkKCDrNIPi90JCc0gQIF2KMLQhoAVDUy0UC5
+         dkVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
-	b=nbrCCEBxohfXghecp9jt6BhWGyOb2sRyixgK0YxtwaIJcUNaE0cwtJ/Yu1MWMX
-	5/YqcWDm9NlG3y4b07CX1sDAiPBqGW7kfTEjWN5u3LIx2rCV1k/a4loi8SV6PEJj
-	BC4lUllLkj7Zohak7fIY7OpQ2lPkfs1W+NTQkrXGjwf7c=
-Received: from [127.0.1.1] (unknown [114.214.176.8])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBX4kY5lxxrXsJUAQ--.5947S2;
-	Sat, 12 Dec 2026 08:37:13 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marco Giunta <marco_giunta@outlook.it>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the
- applied series
-Date: Sat, 12 Dec 2026 08:37:13 +0800
-Message-ID: <179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>
-In-Reply-To: <SN6PR19MB23032A37439C9DC2310C9F00FC532@SN6PR19MB2303.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        d=gmail.com; s=20260707; t=1797036266; x=1797641066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        b=YmiaXcL63yAUF/Vio4/UUNiDFERg2TM9wZKRriJ7RctMgaatxDE5PCvA388HLT+a7s
+         bVmHX7QKvwoK+Gv2oDItHHTbC2V7gmHYD9jliMNJr4n/mqrB1q3Snk8V+G119ykfxBRT
+         yhJcZ3qv6xNlfQW/RNNvqvICRQEXdpCFwYJCGd5820GcNY1kBndzwddAG5Dww7PCyBdc
+         70Ic22x63dotCNrrsY1WlDCwmMXHle2Fidw4eI3OUF9D7tM0JrcKWdq3Yy6hrAVTRSAI
+         dLdUhNWg8HDfzn6O/+u0IG3Lp0+u2Tta0xGqXTBFrQjtanDWUVww2pfT2ZfizoEC2aGD
+         K6jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797036266; x=1797641066;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ggRggF9NL/IpuZvMQQyuWB6GD6O1TSS6utObhC/qj2M=;
+        b=rT2cFJsn8/CV0xFfJfVnovXL/Ny9MPp6pNX5NPJHRVXKfTwd+BVnYGBaugLeA1VVB8
+         8qZ4XQuaGlNtQVbF2acc/8sJa24HmXejWW9oYUFLc9mQIXDmV+JB4hjjbi5T7jZqTLmo
+         Qz9rZf/A0yJ89Qv4n46o4a3UGzKXGJVGHB0mLLPHVJiWE+KBcZ2aat3+IlQMkuoNWb3h
+         DTy5QQEL2HocbOUU4Ls8jFA2OObw9/qm2thMjmPwKn/toNtWObwzvHd7cWThUp/BAjCz
+         YxUJuMbXuzSbv/kjyBTpIHhOYdLEvZigqXozq7eW3eH65UNRuifRJ7pGyc5+GsXeuHSg
+         aXbA==
+X-Forwarded-Encrypted: i=1; AL+hErENcAGw/rH1bjgSUMuxZT19JcABM51wdtezPR/Y6iK+P4g3nhw6NwDwltsy5H3gy2H2zaqabFKkkJTi@vger.kernel.org
+X-Gm-Message-State: APuU4Z9v55XN6fS/xlVLvc2Z/Yb+ziyHFtkyaNpzegu3SuaqB1ovUE6e
+	2RML9tdDtZG+FtEbXWJNczorqeGFxsYmOdLx2jrWK40uWhkR7nBwjeyMEfaRLOsE9doOBcISemR
+	r3/jYZpAlqBLziM+/j0VGX+QXPoDOcOI=
+X-Gm-Gg: AZFdTZdoTQstG5NLwzZjlo2RDaHB4hZeNkdO8Eu2cTSU8YJ5gdKUAU/0kCeJRzCcLMW
+	SKjdGBD1xBMychEchEhmmQAy72rluHA+KizWAkxzb31Q0EwpAvK2DEnUwsW2N4+TJXdE13A7T0d
+	ccQPTLbStz6pcmbg6/2XYHwORltX0QHYZiTwVPlMVfOCJDawaYCUW0HRj4LHhshehkkgSLt31t1
+	PBURwpkxTbZnULFnlQ0y3PIMCYt2rH4wfbHcfNxRgI2bYsAjW16mhCRRjo5vGiy1bF+VQIkrI//
+	SDTdNR+i7+yNBsXsPziyjrJ4ZZzY7DGOvsstD7yQBEg88nwoIePD+Hc98Uiw13jafc9R9R3/054
+	kzAjYAYRdrJ16fqjRWGat+9/k8y36dpIHyRvq0EIqKidbktqDLOOw6Iv4ITOeT3sFm4wGYXz63u
+	opNC1kNHB22R3z
+X-Received: by 2002:a05:6a20:4305:b0:3e2:7c10:d482 with SMTP id
+ adf61e73a8af0-41f310801a9mr4735323637.16.1797036266435; Fri, 11 Dec 2026
+ 16:44:26 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,86 +105,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgBX4kY5lxxrXsJUAQ--.5947S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrWDAryktw1fZw45Xw15twb_yoW5Cry7pF
-	Waq3Z5Kr1vkay8Cr4kur48Ja4Fkw4ftFW7uryUGryUCan8Ww1fArWSga98Aa9rCrsYg3WY
-	vr4UW398CFs0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
-	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
-	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07betCcUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2sbNiR8ZABcsj
+References: <20261012100816.331033-1-pmazzini@gmail.com> <20261012100816.331033-8-pmazzini@gmail.com>
+ <axyQiPfPj8tBwPPU@zenone.zhora.eu>
+In-Reply-To: <axyQiPfPj8tBwPPU@zenone.zhora.eu>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Sat, 12 Dec 2026 00:44:18 +0000
+X-Gm-Features: Aa3M54pqWbgDnRp0lGnRzDfCc6Pu5PtUmqomHV0xkrRmUtSH0l5bKNlRmlAmcu4
+Message-ID: <CAAxh=jt-0NguWrP66Vm_Xxk9fR9COp7x-e8U+JsKfyEt+vVQBA@mail.gmail.com>
+Subject: Re: [PATCH v4 07/11] dt-bindings: i2c: mv64xxx: add Allwinner B288
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, Gregory CLEMENT <gregory.clement@bootlin.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Marco,
+Hi Andi,
 
-You are right on the substance and on the process, and I am not going to
-argue either.  Let me answer point by point, since several of them are
-things I can show rather than promise.
+On Sat, Dec 12, 2026 at 01:09:05AM +0100, Andi Shyti wrote:
+> pushed to i2c/i2c.
 
-Cc: the recipient list was built from the MAINTAINERS entry for the ASoC
-QCom drivers, and nobody added the people already in the thread.  That is
-my mistake, not a tool's.  The v2 send script now carries a static check
-that every human address seen in the previous thread appears in To/Cc.
+Thanks!
 
-DVDD: confirmed in the source, and you are right that it breaks probes.
-_devm_regulator_get_enable() returns PTR_ERR() directly, so the _optional
-variant yields -ENODEV when the supply is absent, and patch 1 had just
-made dvdd-supply optional for aw88461.  There will be no -ENODEV branch:
-the non-optional devm_regulator_get_enable() gives a dummy regulator when
-DT does not describe the rail, which is the assumption you described.
+> What's happening with the rest of the patches?
 
-I2SEN: I ran the test you asked for, on the board, with the driver that
-is in the tree (no follow-up patches applied), by reading/writing the
-codec registers through /dev/i2c-9.  Points that matter:
+The pin controller needed a pinctrl fix, which Linus applied this week:
 
-- The profile does set SYSCTRL.I2SEN at probe: idle SYSCTRL reads 0xd343,
-  i.e. PWDN=1, AMPPD=1, I2SEN=1.  The driver never touches that bit.
-- With I2SEN cleared before a start, the PLL still locks: SYSST reads
-  0x0211 (PLL_LOCK bits 0 and 4, BOOST_READY bit 9) and bit 5 (NOCLKS)
-  stays clear, including while the lock poll runs.
-- SYSST bit 8 (SWITCHING) only rises once I2SEN is set again, so the bit
-  does gate the audio path, it just does not gate the PLL reference.
+https://lore.kernel.org/all/20261210182619.377618-1-pmazzini@gmail.com/
 
-So the silent-second-playback failure does not reproduce here, but your
-conclusion is still the better one: there is no benefit in toggling the
-module, and the other Awinic drivers leave it to the profile.  v2 drops
-every I2SEN write.  What remains of that patch is the I2SCTRL1 part,
-which is a real bug: hw_params() and recover() wrote GENMASK(9, 0), so
-they clobbered I2SMD and overwrote I2SSR, and the I2SEN define pointed at
-bit 3 of the wrong register.
+I'll send v6 with the rest after 7.5-rc1.
 
-FW_LOADER: patch 4 goes away; select FW_LOADER stays.
+Pablo
 
-Fixes: added where a commit in the tree is being fixed
-(e316e097ee60 for the codec, 2f1e8c7f7cd3 for the binding).  The commits
-that only reword or tidy code get no tag.
-
-Comments and macros: the redundant comments are gone, and the delays
-become one enum like aw88261 instead of a macro per delay.
-
-Lumping: agreed.  The series gets split - the fixes first, the cleanups
-afterwards - and patch 3 becomes three patches (optional RSTN, default
-ACF name, DVDD) as you asked.
-
-Timing: v2 will not be posted before 2026-12-18, and it will not be
-posted until I have run it on the board.  The cover letter will say what
-was run, on which board, and the register readings that back it.
-
-I understand why you cannot tell whether a human is on this end.  The
-answer has to be the patches and the test numbers, not another apology,
-so that is what the next version will be.
-
-Thanks,
-Qianhui
-
-(AI-assisted; I reviewed the code and the measurements, and the decision
-to post is mine.)
-
+On Sat, Dec 12, 2026 at 12:09=E2=80=AFAM Andi Shyti <andi.shyti@kernel.org>=
+ wrote:
+>
+> Hi Pablo,
+>
+> On Mon, Oct 12, 2026 at 11:08:12AM +0100, Pablo Mazzini wrote:
+> > The B288 controller follows the existing Allwinner variant.
+> >
+> > Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> > Acked-by: Andi Shyti <andi.shyti@kernel.org>
+> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>
+> pushed to i2c/i2c.
+>
+> What's happening with the rest of the patches?
+>
+> Andi
