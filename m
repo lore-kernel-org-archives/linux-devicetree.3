@@ -1,108 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035362;
-	b=zHFVn/H9Z6rtg+igTdzUbNioWT7wMi9k10+8VI92zpsDz+t8QxjC2rSgoVF6lQb1i63E
-	 opTJOz5Qn0uEHIiVF67IOMQX2W91RuON7kahtwWJCsFaNSaPhi7YB2WMLb50q2xKS3Ydc
-	 ACWZDJAegr/qSl3Qk8FD9GrWiNi5O/3OEJLyJlBKPvzON1jqu+CJXTXZ/AIvyQPsxaVya
-	 eKQ4cSdfW+IzEtItlfZLmNMrC9bP3oqpoRMlGi+yYIn0Aj9GAVPr+rkTzBd+gtBo5jibD
-	 HfMyswLyce5UyMWHb0Y8d96+Z1PNQzldB0EyYwv2nY2L/xUJxSwdRajmbg6BTnW8i6w==
+	t=1797035840;
+	b=YUeBAkZ3jw+hXNMvGyl4+u2UoW4PTn21ZTxTSYsB6Pm5JzlWkqZuFhlsRGFp43mXeq5E
+	 uTNuP/oQHtKSDGz2HNyh8ApxsSpjg8K2D+XUDhfN/nT5TfH7KMDFT+k2tqRBZ0Rpy+Pa5
+	 ydyYvuR9Odl0XjVonmXns+fIUeDWjRwSY4xkFNtxCLAXisC/Xj18CzSCU3fCuqS+yZcK0
+	 pkxaKCqBpKaz5fVFNDRgxkZ4goR4p6bv2g5rAA9M33ORFBYbozfQn8ICvm76LvdVpVFYa
+	 ebCkyq3Tf6kIq1MqcJ+U9gZK/sYJqGJGUB+Plf/VOapRw9XSA5zedNrsICQlldeWXgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/gRlzfkD4x0UeK3rggqKkAF3cgz2AG8P1W9ND38WY6c=;
-	b=C+wWeWWIbKRNkYNr130Z3q9WbZij3nxNMm7ElujdPEy/TqxB1lglMO7Es6cbFn1rd7bE
-	 r2myWr+xsWGDy9AnbytQHVPb5Mr2Lf+Iprq+Fyp3xBkglZxzJMnEWbzxuYov6fWcX7X4D
-	 9bqdQpz2cA6yQIk8sLRRNvzN5rjI4y/JG+kLUqNkS+swoyIlar+Slaqnrp7TfLI1vQanG
-	 tp3tb45nbMcL76eOcoyxGqh47Q2NS7kbDSnzTBPNTOAp4V8IlW/ueLxlT8xeQdRPkBoF+
-	 1lJA8GWssuY+3Fm/XxOCCpZbnFojMlueVaYD+H3jXO/JWbg2zWUgHn9Ibrr9UWLGPSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797035840;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
+	b=X7EKQqPOdDAOFp5Ua9X7pbRSQnKKIsfFDFC0J2CJX/wqQHvi/ktPcsR13xS9y1v/vSbD
+	 d+jOptlMQofMVysaALf1wBhuVDQFLmeEDTqorC+26yn9gM1CFTAmLUkuH9+eVSxS8r6kn
+	 AR045RxQZQP08AafArFNYBo9rGXaUqdCW8hULyjYvSDokKs7xS3a9IRgOIbvHziXVlb3n
+	 VCyWX6Q/elXX6qYx5PHp/H/lwscQB8O5X5dW+eUbXPRy3nmKEzU2mT2ggJ+3TNyCkrGas
+	 a/TI7hpg7e4ZTbaLA3PXkA6qvVmBQS/wy7P+cPA8DK7EA+CJtn/aBNofQMeMPKbYTqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nko6zzvF;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A75606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 00:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A75606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CC02606A31A;
+	Sat, 12 Dec 2026 00:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nko6zzvF
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f49818eabfso4567495ad.0
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 16:29:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nbrCCEBx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797035362; x=1797640162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/gRlzfkD4x0UeK3rggqKkAF3cgz2AG8P1W9ND38WY6c=;
-        b=nko6zzvFE4qTe//Ke24X9tBR71LIfUfk95oIaXBx1TOEAi5ankoUl2T8cDJsg+AXFU
-         2iTjO0fJnYKZU2PdLg0fNofTDlD5kbDYYJbOVdc1vDR6/8diOEG9D2CoJHZILOdLnaog
-         wBZOy4gcACls9Dg8HYx8Dd+hAruApGlUwbw8+VtuX2yJi638Kba9LlSPw4absFZcL4Te
-         Ear50m4xT0/eIwmsPMeM92tww9bf6HJD25NhDECSziNkV0/UDSpbIUhog9/XJNfUHuoB
-         ClxOMTQo5ijBwDL/99/UU3U7iOFBSsa9koQrFB/ssiaRbHfI+Kn33c63zkpg6ReEZFt1
-         e6vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797035362; x=1797640162;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/gRlzfkD4x0UeK3rggqKkAF3cgz2AG8P1W9ND38WY6c=;
-        b=fn/8V5rnpeZ8zDrD7mKcvd7JDGqko87kvvj6bXSivfMW/v3oDagxeLHV3ACMu/GsmW
-         2NQNJ0usdvbxhrpN+AFdt7z1rlSb0FeTmglqhCBSPz8fsLyA+z0TMYPY3DFSboaoSNub
-         khqXZoviRYiVtOWnDSSNCbHJRZC9uYMo1NSAF5+aaasZn83DkWLEGfFL6OE6PqlwYa7V
-         3wGW16O2OqvILqsbIkVbLMJMzqirggo1mkJo85ttL1qlH4WuMk6KW2R18zEHaEgBDU/W
-         1XFBBKj5Cj6q+pn0HEizipyfGU2rx0zkvcDwY3w23rGr05ta3JN2pdQVSlPfKwHy8RxO
-         zqOA==
-X-Forwarded-Encrypted: i=1; AL+hErGOPbVv1uDZBmHxyhf3uz+sXizAQVhd7u029Veiw+bxrBuQoEmjlumRK6eCmoWM6QQCAAggpD3ZLWFi@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZQoOphzjxwoq07c80cYJX3WAS29AAr4f5GQ7mLr1xOJDfdkin
-	dnXLCx4gInibWvrf7wyctdXql+XUAPWF4ikXUbXacM10dIblOjYgCxAg0TEDXp5rpA==
-X-Gm-Gg: AZFdTZf5hzVx99keoI9BEAvddPyjqvnFI+fEbymypBahkASRuv0MmGf+U9TBXhNEs4f
-	Y9dycJP3mxR8SmL+USFSNQMMm41Klku+LcVzYquX86JpPPzuZXnEhiXSyNgezxhz40lkgOPAUzH
-	lDFpZkHbpsAGTSMxz3FQb6PsZedqKZrrlb4H74DQNf1w58gt16qlMoKalMePTKyUVgNmzcFEPw6
-	Rqh925/jIkR/+VTIFty6EBkEi3Mwd18PKL4L7N6wfw9NequKji/uufs45aB//oXA9jvyIQhm7VI
-	Rq25bOjY1FrS4v41LVpVf4KAhkIY/MWZmJNFq3RKO/XGIRhdmJqEDJSekw3eZFk/CggZKD+rHB1
-	CxRSQ4vGzfhYGvYI7qzLnqwHN30g+Q+tZsjSzLtMbzncdJ0SSi5k+MouA+SShnSNnfd6cerbGzF
-	AHYmuzL+CMDnmCcZgbpnwXBPuWjXULxmzHuaVmzi2uE0XK6/W6b+H2hvhsx/87Lq/Y3MbTOFEe/
-	TuMdpbeaI7hEmnvqzZghzb07r1ttZvgdRKRmergPEA58k3cUXLu+p0qeVA3Kuwij5MkBsrfzA6D
-	bpI+2tt9/IvxdZa7AXuMT7hb40+ERocIMVsYpJluCjR4zCiCnKTKejKQLmrA0QM0GgX7GFCfV3g
-	aeH33GOa0yCAvBvulNpk=
-X-Received: by 2002:a17:903:22c8:b0:2ef:ddd6:716a with SMTP id d9443c01a7336-2f47ba0b837mr45608405ad.50.1797035361713;
-        Fri, 11 Dec 2026 16:29:21 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm28102965ad.31.2026.12.11.16.29.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:29:21 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Subject: [PATCH net-next v3 2/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
-Date: Sat, 12 Dec 2026 07:29:04 +0700
-Message-ID: <d92d24a3bb46b3534e693fd1042194f899eb8fa2.1797033254.git.jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797033254.git.jjc@jclark.com>
-References: <cover.1797033254.git.jjc@jclark.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=TpSLwvnV9IfMqEAXpEHMHr5SzfEtN1p6J40fU7DEXbA=;
+	b=nbrCCEBxohfXghecp9jt6BhWGyOb2sRyixgK0YxtwaIJcUNaE0cwtJ/Yu1MWMX
+	5/YqcWDm9NlG3y4b07CX1sDAiPBqGW7kfTEjWN5u3LIx2rCV1k/a4loi8SV6PEJj
+	BC4lUllLkj7Zohak7fIY7OpQ2lPkfs1W+NTQkrXGjwf7c=
+Received: from [127.0.1.1] (unknown [114.214.176.8])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBX4kY5lxxrXsJUAQ--.5947S2;
+	Sat, 12 Dec 2026 08:37:13 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/10] ASoC: aw88461: fixes and cleanups on top of the
+ applied series
+Date: Sat, 12 Dec 2026 08:37:13 +0800
+Message-ID: <179703583346.2569142.3381923611816641105@mail.ustc.edu.cn>
+In-Reply-To: <SN6PR19MB23032A37439C9DC2310C9F00FC532@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,99 +62,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBX4kY5lxxrXsJUAQ--.5947S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXrWDAryktw1fZw45Xw15twb_yoW5Cry7pF
+	Waq3Z5Kr1vkay8Cr4kur48Ja4Fkw4ftFW7uryUGryUCan8Ww1fArWSga98Aa9rCrsYg3WY
+	vr4UW398CFs0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
+	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
+	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07betCcUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2sbNiR8ZABcsj
 
-On Agilex 5, an external timestamp trigger driven by the FPGA design
-never reaches the EMAC.
+Hi Marco,
 
-The EMAC's trigger input takes its signal from an HPS pin unless the
-ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
-Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
+You are right on the substance and on the process, and I am not going to
+argue either.  Let me answer point by point, since several of them are
+things I can show rather than promise.
 
-Add a set_phy_mode() for Agilex 5 that sets ppstrig_sel when the device
-tree has altr,f2h-ptp-aux-trig, clears it otherwise, and then calls the
-gen10 set_phy_mode().
+Cc: the recipient list was built from the MAINTAINERS entry for the ASoC
+QCom drivers, and nobody added the people already in the thread.  That is
+my mistake, not a tool's.  The v2 send script now carries a static check
+that every human address seen in the previous thread appears in To/Cc.
 
-Tested on a Terasic DE25-Nano, with a separate series that makes
-external timestamps work on XGMAC: with the property, external
-timestamp channel 1 reports one event per pulse from a header pin.
-The EMAC's FPGA interface (fpgaintf_en_3) was disabled during the test.
+DVDD: confirmed in the source, and you are right that it breaks probes.
+_devm_regulator_get_enable() returns PTR_ERR() directly, so the _optional
+variant yields -ENODEV when the supply is absent, and patch 1 had just
+made dvdd-supply optional for aw88461.  There will be no -ENODEV branch:
+the non-optional devm_regulator_get_enable() gives a dummy regulator when
+DT does not describe the rail, which is the assumption you described.
 
-Signed-off-by: James Clark <jjc@jclark.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+I2SEN: I ran the test you asked for, on the board, with the driver that
+is in the tree (no follow-up patches applied), by reading/writing the
+codec registers through /dev/i2c-9.  Points that matter:
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index bd0886058fc1..f2f60d6a51a0 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -28,6 +28,7 @@
- #define SYSMGR_EMACGRP_CTRL_PHYSEL_MASK 0x00000003
- #define SYSMGR_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000010
- #define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000100
-+#define SYSMGR_AGILEX5_TSN_PPSTRIG_SEL BIT(4)
- 
- #define SYSMGR_FPGAGRP_MODULE_REG  0x00000028
- #define SYSMGR_FPGAGRP_MODULE_EMAC 0x00000004
-@@ -69,6 +70,7 @@ struct socfpga_dwmac {
- 	void __iomem *tse_pcs_base;
- 	void __iomem *sgmii_adapter_base;
- 	bool f2h_ptp_ref_clk;
-+	bool f2h_ptp_aux_trig;
- 	phy_interface_t mac_interface;
- 	const struct socfpga_dwmac_ops *ops;
- };
-@@ -155,6 +157,8 @@ static int socfpga_dwmac_parse_data(struct socfpga_dwmac *dwmac, struct device *
- 	}
- 
- 	dwmac->f2h_ptp_ref_clk = of_property_read_bool(np, "altr,f2h_ptp_ref_clk");
-+	dwmac->f2h_ptp_aux_trig =
-+		of_property_read_bool(np, "altr,f2h-ptp-aux-trig");
- 
- 	np_splitter = of_parse_phandle(np, "altr,emac-splitter", 0);
- 	if (np_splitter) {
-@@ -494,6 +498,21 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 	return 0;
- }
- 
-+static int socfpga_agilex5_set_phy_mode(struct socfpga_dwmac *dwmac,
-+					struct device *dev)
-+{
-+	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-+	 * from the HPS I/O pin multiplexer. This must be set before the EMAC
-+	 * leaves reset, which socfpga_gen10_set_phy_mode() does last.
-+	 */
-+	regmap_update_bits(dwmac->sys_mgr_base_addr, dwmac->reg_offset,
-+			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL,
-+			   dwmac->f2h_ptp_aux_trig ?
-+			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL : 0);
-+
-+	return socfpga_gen10_set_phy_mode(dwmac, dev);
-+}
-+
- static int socfpga_dwmac_pcs_init(struct stmmac_priv *priv)
- {
- 	struct socfpga_dwmac *dwmac = priv->plat->bsp_priv;
-@@ -706,7 +725,7 @@ static const struct socfpga_dwmac_ops socfpga_gen10_ops = {
- };
- 
- static const struct socfpga_dwmac_ops socfpga_agilex5_ops = {
--	.set_phy_mode = socfpga_gen10_set_phy_mode,
-+	.set_phy_mode = socfpga_agilex5_set_phy_mode,
- 	.setup_plat_dat = socfpga_agilex5_setup_plat_dat,
- };
- 
-@@ -729,7 +748,7 @@ static void socfpga_agilex5_tsn_gmac_setup_plat_dat(struct socfpga_dwmac *dwmac)
- }
- 
- static const struct socfpga_dwmac_ops socfpga_agilex5_tsn_gmac_ops = {
--	.set_phy_mode = socfpga_gen10_set_phy_mode,
-+	.set_phy_mode = socfpga_agilex5_set_phy_mode,
- 	.setup_plat_dat = socfpga_agilex5_tsn_gmac_setup_plat_dat,
- };
- 
--- 
-2.56.1
+- The profile does set SYSCTRL.I2SEN at probe: idle SYSCTRL reads 0xd343,
+  i.e. PWDN=1, AMPPD=1, I2SEN=1.  The driver never touches that bit.
+- With I2SEN cleared before a start, the PLL still locks: SYSST reads
+  0x0211 (PLL_LOCK bits 0 and 4, BOOST_READY bit 9) and bit 5 (NOCLKS)
+  stays clear, including while the lock poll runs.
+- SYSST bit 8 (SWITCHING) only rises once I2SEN is set again, so the bit
+  does gate the audio path, it just does not gate the PLL reference.
+
+So the silent-second-playback failure does not reproduce here, but your
+conclusion is still the better one: there is no benefit in toggling the
+module, and the other Awinic drivers leave it to the profile.  v2 drops
+every I2SEN write.  What remains of that patch is the I2SCTRL1 part,
+which is a real bug: hw_params() and recover() wrote GENMASK(9, 0), so
+they clobbered I2SMD and overwrote I2SSR, and the I2SEN define pointed at
+bit 3 of the wrong register.
+
+FW_LOADER: patch 4 goes away; select FW_LOADER stays.
+
+Fixes: added where a commit in the tree is being fixed
+(e316e097ee60 for the codec, 2f1e8c7f7cd3 for the binding).  The commits
+that only reword or tidy code get no tag.
+
+Comments and macros: the redundant comments are gone, and the delays
+become one enum like aw88261 instead of a macro per delay.
+
+Lumping: agreed.  The series gets split - the fixes first, the cleanups
+afterwards - and patch 3 becomes three patches (optional RSTN, default
+ACF name, DVDD) as you asked.
+
+Timing: v2 will not be posted before 2026-12-18, and it will not be
+posted until I have run it on the board.  The cover letter will say what
+was run, on which board, and the register readings that back it.
+
+I understand why you cannot tell whether a human is on this end.  The
+answer has to be the patches and the test numbers, not another apology,
+so that is what the next version will be.
+
+Thanks,
+Qianhui
+
+(AI-assisted; I reviewed the code and the measurements, and the decision
+to post is mine.)
 
