@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071864;
-	b=0BpzaJXpWRClt5m8nK0rRh4/e26MAXjr0iRzTX14VssaSBLcoCKw852RTW1YxLpcOX7K
-	 gB6z/A5d9+tMtKSdHuc1XRJnmoPwT1Ylzr4luilPYLkYnHFVelIfdnm7ItlwEZ24O9iT9
-	 eGiXM47df00o3p75R1qVwOlXHs/Jhn7soOf+/VOq08AfFbhqi7T+cp3kT/TORcWdcJr53
-	 7L0Fpm0Ie2Xr4VIq5GdOa51sn0Wp8c8pDcWCW/wwx9RpOeoMQ635+e3cU/9Yu3cEXmUv4
-	 k1xQpHPJfWlMBJExnIaAvUmTNZgRiKXvfUaDaS/sKT21lZg5W+inius/PmBGDtuOLmg==
+	t=1797071919;
+	b=AtfiJIiH7JF63Qb7ngM7VqnRk+fNYmW3EpL/2GC+zpB8CGz5xPeD50gdmrZyjIxSuTkv
+	 Ekh2cLJ8W3JRm0DNviFDNymqtv0wzk1TWd8F13NvWIGhEX6tfNcsTAxVxJL4YbLpC4jVp
+	 VbSCQdsNnsTh7IgLClbIhgJWH5t6lXpunbABfeRRhyI6PDmZ6K0BNAIUHuSuZD8js1EpQ
+	 oFJpbAdu8lvyR/eQ+v0zfsov0rahrrNf96w+2TIZHpcXsub5ZcwPI7XgdBtyk2dmpM1oc
+	 LhERDxWUanBmihzzGq+C61INp5MVl1DpRbmO4lN5fikMHbjmRvAOiMnEMloB6VM58ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071864;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nqKlxiBeRSrOqsG9TkPaIp4oDLEVJXjsVqeZV3VzTIQ=;
-	b=1M1+pa877QgIfNnaBJhZPH29RzeVbIcjG7mm6HMa3RaUMRTQ6UsF2ZQ3ctc3aENSXROa
-	 f9YptRh0FrgREdE6wkKcveCDe6gH56EDJ9GHp0VzNaRpjYzcqY2wdX+e3N9SMFC8lIRbq
-	 OpLCUabpiVgP78FgbLpOwGwNcyijwGJl8ptnNszK3UtK5Ow5kLEvt/gK7mxlb2FIaybiw
-	 pEYMZL6hVcrG9KgVzhAlgiIexxCwF1GoCQYM96u1VYdFS4iLHBd5oQ7v/7OxxRWGjXCzL
-	 BiMBDDNDr1sKbJIBrVRbeadbo/cTGASobPd9OJVk+lyFRIOr7WbrrX628zg0SdyPPaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+	b=CIVgIkO0o+URNnJkWFt9kLzg9WUycj67Quf41T6BIIvBuBgerxbTwQ2B27FyP6PKJDmq
+	 qk5rHKBjEtoET1a0v/hFjof9geX6oh+EpL3p0Tz/0U4j+vqjzz5IZBYOPLWc0DNTwB/Em
+	 EkCWyTmw5KeOGfK2ue7tjibSftJJNYjUAmINDZo1kixKmzxJw8YpoKvgyPCB7yjP0SJon
+	 8mgqFfP2mkc69pCbnP+lK8C8fVlw7F4NeopqaVz13TyfJVVAW7nfhbNCQ0l8L89PtRvAP
+	 J92wJX4Fxf4Vf1Bg967H0IsEe/HP1i1CrqZ0UhEVOfSd54cykIlXf3o8gPP8YeG3wFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+57alIP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=emCL6RqN;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BC8606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 10:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4DC606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 10:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B4DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+57alIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E32E1F00936;
-	Sat, 12 Dec 2026 10:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071863;
-	bh=nqKlxiBeRSrOqsG9TkPaIp4oDLEVJXjsVqeZV3VzTIQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D+57alIPng/sPozwPlwV/Ap/B47LJRWJV5wEFf1T9uwCByYw6lI9TzqUgLoLuILnD
-	 17cLgQQ17YF83jJHQ56+4FsTslqGqtFqcZS22K+DKELJhSDo9XXEonOb+FIabh8qy/
-	 Bzf0gCqOSVrOp6fh7QLS/4rJ8t6EzkWgMJ1h9ZCnGq09obtA4ybtw0jigjt2OBdzFa
-	 YaDkV7iNdqNgW20X5WbuvV1DOnUNGAySuUyy9b/xvY3cVXK5f6Bf1Y+VcWXJI71Rzt
-	 X6ClMSFffG06vU/wQflAgLtdy0gXCxVdDxUZa1riX/kuBldFjJ7CJJbHTP/kOVyfxK
-	 7VlImybsglYkQ==
-Message-ID: <sashiko-outbox-265407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/5] arm64: dts: qcom: shikra: Add soundwire and
- macro nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-shikra_audio_dts-v5-1-169069ec1cd7@oss.qualcomm.com>
-References: <20261212-shikra_audio_dts-v5-0-169069ec1cd7@oss.qualcomm.com>
- <20261212-shikra_audio_dts-v5-1-169069ec1cd7@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=emCL6RqN
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so13423375e9.0
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797071917; x=1797676717; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+        b=emCL6RqNzm/bByDA/xR80aKxpPfOBSNZYvvh325jekj9kBegc/bvbDtWhA0bAjQ1lg
+         4Zea3C7RDTr8lrnz3rbqKBR6yX74ri32wiZ+FogUEnFuR6M448JaITDLS6KghIJrxxb3
+         wzEATB490LBfupxqT3+VBb7wQ2pLIh6yWGEQHSpurlfk96c+wWmdfSAFe15Gau3IcrP3
+         WrRqALe+YHoJ69Wtp8kNpgWht3IKlu1UEANp/0wNPc+H9ra4NaWmbt3S7stwHTdhlGAn
+         gbw09qC/A6GRFVO7gD5PumfupGhVh5cdtGc/Fjs+mYsMSyv8n28MLTLydlli9vNA+B+s
+         MsUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797071917; x=1797676717;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UrzxrMli9MqHWWOnlxIMwADX4Cy46LE3zjc1x1f9nRU=;
+        b=BH6FbMK6syTrfxWtqqmwheci3fA5Ax2IVPxIa82ln8zrTfUrgK3yOeFD9kHzzbLS4/
+         iYl+tXfcOYwZM5mK1rd8eN86hgh+UJ2AcDl3t8GMDJaC5zoFbnbAjSV2wnydd5UKDOG9
+         ueDbyEpbh2Ruhb8pK2MQAlwbc52K40TeclxfQnPfFHWUTxQyK0y5YEqUrCpUNbMtvnTo
+         TvUPH0lu7vfR6a4Qnrn4tspFhccD2DWFqKiEv4X9EeY9S/NILqLL1kM9HXxuA7eeSteH
+         aftcJT0GbcWNYiyPNKuCZHmB6MrjLofpjFGGw5KJzvc8X1E2THMFLB4Q2WS9I6tVPVb6
+         fNyw==
+X-Forwarded-Encrypted: i=1; AL+hErGR7oYWOBOPZQDvH1WjSIWv67/GIh2uBGlcb+2ubmhiSb4kWSFyPk62sVWCv5fhUO6EYG8htMkUCrCG@vger.kernel.org
+X-Gm-Message-State: APuU4Z/T0aN5x9GLMSMtmq88eiIJbbZdFwVPAaDKz1Zioup1p5roPi5f
+	Qt6sZ031hRCSMJUBcKRl9Kg+DY9Ots5gsTe24bC0TNV3bnJ802QUNHYa3PS17hPSoWo=
+X-Gm-Gg: AZFdTZeXocDzbXw28y1mCKWjx9JX62Gdkec3V7+2ksoqct0FFhxtjL2FW1iQmkc1pH4
+	dsfObg+iGRjxrXRtpZkNcjtobJMGDS2on8btSxwTQ8D6YFSsfjGcvlzlKS0fZO3CLzPM9HpGfCa
+	KnBnwFLN9qhqPabxtwTXKFo6qFWMcjpPfvy0wWHHcGPHpYfzIpu1c7pJNxJCmoMTxSLsdVn/OD5
+	KF3njG/rdKlEgK8Dy45RowScaPlkSFUtiKsxxupI8GPunnIZn1K3Aoyq1p4y8oNnTu6XeBq6YB+
+	29fqE9K67+ffBRGdCY7VMKtjePIgiJap/oFBiQZ13lRgY0qFA2cJEHlCSrl/jWVBeo/qY8YZpj+
+	KDKsz1zcwsKyeky2C9KhhJmaT8dApQTyM6NGeLUFEnjPcg6LmERFojKqEtuKe0h6A6zYDMqudkj
+	y1rT8E7ZPntdX4aFJZAiGeagmkJH+kUCPkJ39PUi+v2GnaqKPizPIGmpOWMQ4bzOAzhQoXSKmW+
+	OWCu6zL1kJ+OqLOogvkDo31iRtUDcEJqrlWOEVa31ft8Myz/6ffbamQcBU+BsPoxKs/bp0NRNqp
+	8uM7NII+DihhYc98PYq4SrymLcbuTd6ydrP5zQn6M2iv0min5zDog5LfcKPfRioyfMx0hN1TiPn
+	A+EtmGrnqRk7FxU//uMgAQsGsHimEGw==
+X-Received: by 2002:a05:600d:82c5:b0:4bb:e751:e04d with SMTP id 5b1f17b1804b1-4bc36887537mr16348535e9.13.1797071917384;
+        Sat, 12 Dec 2026 02:38:37 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:8882:314d:f46e:10bb? ([2a01:e0a:106d:1080:8882:314d:f46e:10bb])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm151248885e9.1.2026.12.12.02.38.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 02:38:37 -0800 (PST)
+Message-ID: <b364fa0b-2360-4d98-a073-0c4c71947621@linaro.org>
+Date: Sat, 12 Dec 2026 11:38:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,80 +93,138 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:37:42 +0000
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: amlogic: t7: add the USB controllers
+To: Lucas Tanure <tanure@linux.com>, Kevin Hilman <khilman@baylibre.com>,
+ Vinod Koul <vkoul@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Mathias Nyman <mathias.nyman@intel.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261212103055.170862-1-tanure@linux.com>
+ <20261212103055.170862-6-tanure@linux.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261212103055.170862-6-tanure@linux.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: shikra: swr1 port 1 uses nonexistent Data
-  Lane 1
-- [Low] arm64: dts: qcom: shikra: swr0/swr1 use deprecated
-  din/dout-ports
---
+On 12/12/26 11:30, Lucas Tanure wrote:
+> The two USB controllers of the Amlogic T7 and the USB 2 PHYs of their
+> ports are not described, so no T7 board can use USB.
+> 
+> The USB 3 PHY of usb0 is not described yet, so it runs at USB 2.0
+> speed; usb1 has no USB 3 port. USB 2 link power management stays off,
+> as in the vendor kernel. The nodes stay disabled because the board
+> decides which ports are wired and how they are powered.
 
-commit 1b51e48181f8508dd81699492c54d2b4cd825676
-Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-arm64: dts: qcom: shikra: Add soundwire and macro nodes
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-This commit adds the LPASS RX and VA codec macro nodes, the swr0 and
-swr1 SoundWire master nodes, and the DMIC and SoundWire pinctrl states
-to shikra.dtsi.
+Thanks,
+Neil
 
-> diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/q=
-com/shikra.dtsi
-> index 80357fe494da5..f6b99dfd049d9 100644
-> --- a/arch/arm64/boot/dts/qcom/shikra.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 48 +++++++++++++++++++++
+>   1 file changed, 48 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> index aacdd0db1ca2..28c98ce13526 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> @@ -247,6 +247,32 @@ soc {
+>   		#size-cells = <2>;
+>   		ranges;
+>   
+> +		usb1: usb@fdd00000 {
+> +			compatible = "amlogic,t7-usb";
+> +			reg = <0x0 0xfdd00000 0x0 0x8000>;
+> +			clocks = <&clkc_periphs CLKID_SYS_USB>;
+> +			interrupts = <GIC_SPI 131 IRQ_TYPE_EDGE_RISING>;
+> +			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
+> +			resets = <&reset RESET_USB>, <&reset RESET_U2DRD>;
+> +			phys = <&usb2_phy1>;
+> +			phy-names = "usb2-phy";
+> +			usb2-lpm-disable;
+> +			status = "disabled";
+> +		};
+> +
+> +		usb0: usb@fde00000 {
+> +			compatible = "amlogic,t7-usb";
+> +			reg = <0x0 0xfde00000 0x0 0x8000>;
+> +			clocks = <&clkc_periphs CLKID_SYS_USB>;
+> +			interrupts = <GIC_SPI 130 IRQ_TYPE_EDGE_RISING>;
+> +			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
+> +			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
+> +			phys = <&usb2_phy0>;
+> +			phy-names = "usb2-phy";
+> +			usb2-lpm-disable;
+> +			status = "disabled";
+> +		};
+> +
+>   		gic: interrupt-controller@fff01000 {
+>   			compatible = "arm,gic-400";
+>   			#interrupt-cells = <3>;
+> @@ -624,6 +650,28 @@ gpio_intc: interrupt-controller@4080 {
+>   					<10 11 12 13 14 15 16 17 18 19 20 21>;
+>   			};
+>   
+> +			usb2_phy0: phy@3c000 {
+> +				compatible = "amlogic,t7-usb2-phy";
+> +				reg = <0x0 0x3c000 0x0 0x2000>,
+> +				      <0x0 0x3a000 0x0 0x20>;
+> +				clocks = <&xtal>;
+> +				clock-names = "xtal";
+> +				resets = <&reset RESET_U2PHY20>;
+> +				reset-names = "phy";
+> +				#phy-cells = <0>;
+> +			};
+> +
+> +			usb2_phy1: phy@3e000 {
+> +				compatible = "amlogic,t7-usb2-phy";
+> +				reg = <0x0 0x3e000 0x0 0x2000>,
+> +				      <0x0 0x3a020 0x0 0x20>;
+> +				clocks = <&xtal>;
+> +				clock-names = "xtal";
+> +				resets = <&reset RESET_U2PHY21>;
+> +				reset-names = "phy";
+> +				#phy-cells = <0>;
+> +			};
+> +
+>   			uart_a: serial@78000 {
+>   				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
+>   				reg = <0x0 0x78000 0x0 0x18>;
 
-[ ... ]
-
-> @@ -4172,6 +4236,114 @@ qaif_cpu: audio@a000000 {
-
-[ ... ]
-
-> +		swr0: soundwire@a060000 {
-> +			compatible =3D "qcom,shikra-soundwire";
-
-[ ... ]
-
-> +			qcom,din-ports =3D <0>;
-> +			qcom,dout-ports =3D <5>;
-
-[Severity: Low]
-Can qcom,din-ports and qcom,dout-ports be dropped from swr0 (and swr1
-below)?
-
-Both properties are marked deprecated in
-Documentation/devicetree/bindings/soundwire/qcom,soundwire.yaml.
-qcom_swrm_get_port_config() reads the port counts from SWRM_COMP_PARAMS
-directly and only inspects these properties as a legacy override.
-
-[ ... ]
-
-> +		swr1: soundwire@a080000 {
-> +			compatible =3D "qcom,shikra-soundwire";
-
-[ ... ]
-
-> +			pinctrl-0 =3D <&tx_swr_active>;
-> +			pinctrl-names =3D "default";
-
-[ ... ]
-
-> +			qcom,ports-lane-control =3D	/bits/ 8 <0x01 0x00 0x00 0x00>;
-
-[Severity: Medium]
-Should the first entry of qcom,ports-lane-control on swr1 be 0x00 (or
-0xff if port 1 is unused) instead of 0x01?
-
-tx_swr_active only configures one data pin (gpio106, Data Lane 0), and
-swr0_tx_groups in drivers/pinctrl/qcom/pinctrl-shikra.c only has
-gpio105 and gpio106, so swr1 has no physical Data Lane 1.
-
-Setting 0x01 programs both master and slave (SWRM_DPn_PORT_CTRL_2_BANK
-and SDW_DPN_LANECTRL) to use that nonexistent lane, breaking audio
-capture for any codec mapped to swr1 port 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-shikra_aud=
-io_dts-v5-0-169069ec1cd7@oss.qualcomm.com?part=3D1
