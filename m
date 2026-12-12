@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073905;
-	b=0KDODNkvG8oj321Rc/aOvcpSnfCJjt8YVh7iF9LcOkNQGm6X6kkSSgoKesbwK5JrIwzP
-	 PLZuayohizryGljO+QGsvtMYLjLhOJqca/iUDZAB7MjUZHDQGGnpj41+PR9gNsEOBfTHS
-	 dire34a1IR0muGYisuXn9iREtpZnX5fhpEtOF4WJTw4Wz7Nmu9djcYs6g+Pu6V0wXFZnF
-	 ksCH1zn/wyuyNQ8YuMpXzYCn5tXcpGBmrGXiJ1K2TkhD8IW6AZqShTEUWGC9deYlptyAn
-	 AjYzZZen66xQidQTzwnyoW40AA0Uip6m6+KsT+MzbGPi4uaZr8KQcJkZ8DCv6p9a39Q==
+	t=1797074028;
+	b=MsZ0lxJu4fF4E71ZVGnPwEwRAUAhiAcU+AgVp8IaXKnDc7R/yw1GhzHt5eDjptshjJ+P
+	 JVo+dg0JK7nxBFECjAdZEoWJYoHTJY5B3S3ZOnhYghYJTZGwP1RajQWIib62iVZAGWm65
+	 3xAddlgToF6lk4IfYQTu7rBs1+hTEZJymMjPNM4zE+BMB6GEdcKUbLVZ8ezVpC1kjbTdb
+	 KinFY9zqR1K2x8kes6OQOPsj4mWktNi1FbRfBMYVEN4Zvw6DNvW4LdDcgR1VtzUJc7jX1
+	 aYpfPCtwHDnZz59PWQzZ7qgi/ciio+CVIxyyDEdtXqgFW/dingovLhJ9RcH69f9jtGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074028;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gU7ZgCrI+b5j7WBID42wmsAsxcscBtDRBPnJVDrVXak=;
-	b=IdxrFXgnCEGDBqGQTn453lKGxggx1VzdvAy0SIgpUZ7rDRlqScO9Hl+9PoCegVI6BFQd
-	 beDbegRuQjM0pS+DfskyT06wnPVWZSh/hfFF49XbqCZGPk++h2GnuVQIwRF32CMdNg2Z5
-	 6l9dzBrE9QNA8/7XYnh8bwSVeV2SwgZksBPfbIQwBkV4DAcJBu7M7WY2uhbxPCilDdLLE
-	 8phevRUqWunHCVIu2V7pZR64cIUb5BBWwP8Y9UsGwq+IoAmBiBj4rWpoMQhQ9wsZfq2ag
-	 wtIPPQBtaDoGKzE22wmGM2MZ0Pw0Nt2KJbRZ9KjbjEkQzTnhkcQy7B7eEITDXTn9igg==
+	bh=e8J2Lp6WsuzTpfbUd+ErZyzfCsRsisb4xC+m0VWidXg=;
+	b=3l36SreBYKnS4FIJoXb0pddVKj4/rZLDJm7r4JaHRcayy0+4Ey0UE3iHnII3FHpQ2LY9
+	 lk2qxO91b7yg/aBbhhtADijPhb/tXxUUNxqaGSIG8W6OVDJx3otNduWTi2+W1v8qVGCXu
+	 eQ7lpv0scD1uvt5BtrvNBSbwuXZ+BZhwSlUZz7VEK0JqUnBgavIrrXMirqXfGuEfZk2CW
+	 upX1mEhaP7jClEv4r9R5NalN0wlf3byjNddBx4s0zyV/maFEHANA9clp2BTH1859hfXvC
+	 85j6tB2qYGtW6mLeqeurdT+he0HZp0rLmhQMVHfi0zhCjTaOeEFAuv18r3lu+vtxQFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUumHRWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbDergAR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E41606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945B8606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUumHRWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4480E1F01564;
-	Sat, 12 Dec 2026 11:11:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbDergAR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A841F01562;
+	Sat, 12 Dec 2026 11:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797073905;
-	bh=gU7ZgCrI+b5j7WBID42wmsAsxcscBtDRBPnJVDrVXak=;
+	s=k20260515; t=1797074028;
+	bh=e8J2Lp6WsuzTpfbUd+ErZyzfCsRsisb4xC+m0VWidXg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CUumHRWLciW1GFEhW342PsI5k+W8v49DpBhnZKGkSYwgTsj33R92eGOiPChrRb55d
-	 x0L5c5HN+FQCQYncWFO9BTxpejXSMHmBX+6zWPv1R0olm3NHMJaaeSeNN1F58lGrEg
-	 tRr+ysTUC2AYexhogC1Qs5JhgdDwhws0/23Up4KUd5/qp/KS0vgfngnlLSoYCx9AuB
-	 x55kDRzPNluHhAjZXysw2/n0lKKc5h8G5KMX4eXp9GRK+rsVUsSL/5bN7kpK90qdz/
-	 aP+54Yomy0SD36tmVP4YYllghVxnAWB/HMuj5nIjf7LZUi2R0E/NiG92Uj7FAA/JDs
-	 Nowa5G7c95eYg==
-Message-ID: <sashiko-outbox-265468@kernel.org>
+	b=mbDergARqCN180xRhsILOrq+nTPbqty0FtXvrZSv52QlxlemcwoTtV5evLS+kJ2Ov
+	 95m57QPJR0P3Z9xDas5CZalyANxpEfqhhKIqpDBTBvU4K35IvfU4y3jj5vowp/5kuz
+	 k+0BofbDRRaS7gfSvh4SJNNmavJ31fbkg350IREIYvGSR1hiy4SFcNMMTBikwypbzH
+	 7ePCjOu8QlxC+Dsoqo2r8bGQm20wXjOev5K7/+ol5A2NNzGD7jS3luSb0OXHI1tMSG
+	 L1SzYOEHBcgFgVnEkwhAIyvTpHMzOxzblgmzsqBYiKAhE6ie/TFn1hcYn3iX4rV7LC
+	 JZiZx9tkwDOmg==
+Message-ID: <sashiko-outbox-265470@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/9] arm64: dts: apple: Correct the T8140 and T8142
- watchdog interrupts
+Subject: Re: [PATCH 9/9] arm64: dts: apple: t8142: Add the CS42L84 headphone
+ codec on M5 laptops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ryan Murray" <ryan@aurorasilicon.org>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-1-54315d7a72ec@aurorasilicon.org>
+In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-9-54315d7a72ec@aurorasilicon.org>
 References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
- <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-1-54315d7a72ec@aurorasilicon.org>
+ <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-9-54315d7a72ec@aurorasilicon.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,48 +61,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 11:11:44 +0000
+Date: Sat, 12 Dec 2026 11:13:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: apple: suspect T8142 watchdog AIC interrupt 361
-  outside NUB range
+- [Medium] arm64: dts: apple: cs42l84 reset-gpios polarity conflicts
+  with DT binding
 --
 
-commit 30861a20e5d576101d454f2c66525a9d3c2c179b
+commit f0a082a44d235c7da8a4466b71d12a2df862fdd8
 Author: Ryan Murray <ryan@aurorasilicon.org>
 
-arm64: dts: apple: Correct the T8140 and T8142 watchdog interrupts
+arm64: dts: apple: t8142: Add the CS42L84 headphone codec on M5 laptops
 
-This commit updates the AIC interrupt numbers for the watchdog nodes in
-the T8140 and T8142 device trees from 507 to 481 and 361 respectively.
+This commit enables I2C1 at 375 kHz and adds the CS42L84 headphone codec
+node to the shared M5 laptop devicetree include.
 
-> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/a=
-pple/t8142.dtsi
-> index 3befa95fb3376..a8003d144bdc1 100644
-> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
-> @@ -285,7 +285,7 @@ wdt: watchdog@3882b0000 {
->  			reg =3D <0x3 0x882b0000 0x0 0x4000>;
->  			clocks =3D <&clkref>;
->  			interrupt-parent =3D <&aic>;
-> -			interrupts =3D <AIC_IRQ 507 IRQ_TYPE_LEVEL_HIGH>;
-> +			interrupts =3D <AIC_IRQ 361 IRQ_TYPE_LEVEL_HIGH>;
+> diff --git a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi b/arch/arm64/boot/=
+dts/apple/t8142-jxxx.dtsi
+> index a5a01ec233209..54a901b425100 100644
+> --- a/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8142-jxxx.dtsi
 
-[Severity: Low]
-Is AIC interrupt 361 the right line for the T8142 watchdog?
+[ ... ]
 
-Across all 12 other NUB-based Apple Silicon SoCs (including T8140 here,
-473..479 -> 481), wdt uses last(pinctrl_nub) + 2.  On T8142, wdt stays in
-the NUB MMIO block above pinctrl_nub (IRQs 574..580), which would put it at
-582, whereas 361 sits just above pinctrl_ap (347..353).
+> @@ -45,6 +47,20 @@ reserved-memory {
+>  	};
+>  };
+> =20
+> +&i2c1 {
+> +	clock-frequency =3D <375000>;
+> +
+> +	status =3D "okay";
+> +
+> +	jack_codec: codec@4b {
+> +		compatible =3D "cirrus,cs42l84";
+> +		reg =3D <0x4b>;
+> +		interrupts-extended =3D <&pinctrl_ap 100 IRQ_TYPE_LEVEL_LOW>;
+> +		reset-gpios =3D <&pinctrl_nub 18 GPIO_ACTIVE_HIGH>;
 
-Since apple_wdt_probe() does not request this interrupt, boot testing
-cannot catch a misread IRQ number, and future watchdog interrupt support
-would listen on the wrong line or collide with an AP peripheral.  Could the
-M5 ADT watchdog node be double-checked to confirm T8142 moved it to 361?
+[Severity: Medium]
+Should reset-gpios use GPIO_ACTIVE_HIGH here when the cirrus,cs42l84
+binding specifies GPIO_ACTIVE_LOW?
+
+Documentation/devicetree/bindings/sound/cirrus,cs42l84.yaml specifies
+GPIO_ACTIVE_LOW, whereas cs42l84_i2c_probe() requests the reset GPIO with
+GPIOD_OUT_LOW and drives logical 1 to release reset (and logical 0 in
+cs42l84_i2c_remove() to assert it).
+
+Because gpiolib inverts logical values for GPIO_ACTIVE_LOW, changing this
+node alone would hold the codec in reset.  At the same time, merging
+GPIO_ACTIVE_HIGH as the first in-tree cirrus,cs42l84 user locks an inverted
+polarity into the DT ABI that contradicts the binding.
+
+Either cs42l84.c should be fixed to assert reset with logical 1 so this
+node can use GPIO_ACTIVE_LOW, or cirrus,cs42l84.yaml should be updated to
+document GPIO_ACTIVE_HIGH if existing DTBs rely on the inverted polarity.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-patchdrop-=
 arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasili=
-con.org?part=3D1
+con.org?part=3D9
