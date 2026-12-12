@@ -1,130 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057264;
-	b=qXHD8nHCbncUpbi7gNjlJlAy79PgIHvKMInmUbvKAO8WW+Bov+wYOEmng2BSfSKRg4EW
-	 W8L3MDN5gTHUTM0PgXqtihsy878DjcLYPzvv/36U3l2HuTAn+0QZvxilazyk+zDVoFEbL
-	 K0cU5NtA0oVRH3Tf1pJHnCvBE+k8jAzK6b/QReKUVinH0HRkd3ETMLafTVOJAZQGUJ0js
-	 GeGTE6maC7KXFGseSiE8gM6Gt4f+tG4nACbyAhDO7iZx8ONlwjHxRxuursvGZaY84lrut
-	 gVXEYgVi+PtN8gIK8sFiASFOcz8T7neZDTqMKg4cWoDE9JTAGm6ibsofy+Q0qaV+6JA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057264;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:
-	 Message-ID:From:To:Cc:Subject:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IAPImLgSt74yYNaUpNlgDSOlnqRtn6izYvrrUVSMp4g=;
-	b=EPu+QRMaPaXQxdJALjkCXhHwqUXIn0JBEceVxAD/LVjscTjvu553k2o+8FkghASbOtTG
-	 vMh/qHF2ZOUdP57AQfyC43VaI5Sl/TKEFIvb2lfQMCUfHB2pyapKxgL7YPBultH9luGWw
-	 PO3dpPJh9p4o4m+IWDGWBiPLRLulH3NglbnZo2unMcz7Tcj1qbFBPGn78vUwtDJXTNWV9
-	 kEBkCc6Jm7m0FYlHTDXzx5FXGDJe8TEc4rVRtaw/YjRQDrpN8SF1dBc7PA60TOKCXrNeL
-	 Nr2piJ7lKncyFmy4Fk4GOaw7+OY+A/pi8CvKuURYLRlKb89mVNj+3d61JbEHZ7Lek/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FP39cRQc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJWSG6he;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797057275;
+	b=WcPR+lgJlRWf7jb7Zd/Ybo7Yz0fRwJNB0payld3hfeewDUHFJkCrrfXFz2xxeHx58NXg
+	 QKptZ62Czv/FI38N/bWeA8zRtXJfIjyBcgSyBdF03tNb9celsunJTB823o36KVwo6Opo1
+	 hhmFF4+HgXGtEzVvs6pJ2eLBsSnI6sQlj3pz4rBo/wQV8AG7/VzqgDDrosi/7FZvOwoCZ
+	 T5niLj5cYLzTLElt9bbj1NZA0x9VDytdXGRgqeMIrRyqEUTfQDsWP7SoTez192e0qlU/3
+	 VuMlD+zeEzLmjCmBd3laVxzcnfLoJdBl7Js1BfJgAm8hHFwbntMhjDrised3lo6guRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057275;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
+	b=X3GQoNE5NGUOhXX2dWBjjWZH11zMFrV/oNC9njCGAjdpnOzNDlvvmwKU8VkqUZ1hCAyN
+	 ehkxSVPQXp8Ua7tmvirX0xxmG4PF95gsCnq33OI+Gv907BnNhYv9Js4OWezxPvZxm8aBq
+	 PbCMQ47cOKQ57arVoZY1AktEnrlqldEazWDzIyN47zj5aGIZlmsxTMW3Rv1TcovrHzEql
+	 qUlyubD74wcv4EFFXJs7jQggfzyhYgdg9NFw8uH1b2b+7fuXshOIu1kO3CT2c5PJDXfnp
+	 QPZLw+4mcYUqUxZQCA93SSSiUJl/YuzQ8eNZaFjSI/1aroPBo6uP+y18wSIeFYcb++g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8GgZP6f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E033C606A31D;
+	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8GgZP6f
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797057274;
+	b=H3XBHOspO5ZTSX4f9nQ7c/uuogXQy43T2IDE9+4wdRgO3bVVSTT1flP991KYd31oYfwU
+	 nc83RK4WdRBaq29W+80o2h1YoWFA6OYD8s+Gegxb3aG7586eqe8bLSS3lcmoAro9NhlL7
+	 Lrw9FvZqpBcPLz0zLjUo7Zmn5ho0qSCMXBD7Us1LH71785Kn7ldQXLCWQ/aly/4X0LMRA
+	 +xJbfGbjkLUdHP5NTbDRB6loV7gaxYvtSIRnbJYJMHg3Nng0bwGPJgjIm6ge0CRoi3QUW
+	 ENlYh9WD2YKZqTcWNgEErXaEMiDUZr36CJMn3go0CstXdmXIg2+NLHZEok9o9uHW2GA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797057274;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
+	b=FYW8vI20SnB398IndYbJtt43ZzGJoclChF9QaWGwbqeqXIEQ9BUzmmQXRawGRvSrg+ed
+	 YE5USve4XHZsakJk3w1Nyd5dp3JobSuDUaMlg+Z2DP0dmZBV6mqf1T4l+ATFO6hIZ/2RW
+	 f46QU0x2eEx+rwTXCz6GFNackQaYMkNz1T3UYOQE7NuwrpK1vdYkClYdF85U6kEKWNriE
+	 FcL9wHbZFeaJL8uNNpfCjDrXkrpqN7DnLRWhdtTwSFemUn/iUuzk0lZcyddTtUG1XTYu0
+	 VmZx/mpja/7Ym3hlDAvJz1XLP0q/qWl2caFZ948e5XjqfA0QDsyD9imRHM+cZOybGWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97AF606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97AF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FP39cRQc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJWSG6he
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC593FL3810118
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:34:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IAPImLgSt74yYNaUpNlgDSOlnqRtn6izYvrrUVSMp4g=; b=FP39cRQc8qlbaMK7
-	TH1mHmdfWMWlhj+vwtnOy/UKiQJFBHmBQwb3IbOzlZWVZCvc6iHdMDxfDEpKOQ7G
-	Fdcww7m7JgI98B0Dw5Twu18iZqiwqzcexR0dpADS4pnDC082ztJUwGS4DGAXNKoH
-	QLpTRHtMhYP69gSvdASvXH8kQYM+uyByTXDqHbYNegFOmdBxHkEbwPOpc8ODT9Yc
-	qIP5eZfns04L4C0orKoY0A+g3xgH6eCT1JZ1eT7Ir7ScEp9b7HjDT9XFtzpOepFb
-	jrTMrGOKDhzZjVUlVfEzoI/CWlSYpYB6DgBBL0KJ8DQ1H1EJK4W6Kg/tbUPANyKe
-	kT6pKA==
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyk605a0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 06:34:22 +0000 (GMT)
-Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67bdee091feso2120283d50.3
-        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 22:34:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797057262; x=1797662062; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IAPImLgSt74yYNaUpNlgDSOlnqRtn6izYvrrUVSMp4g=;
-        b=UJWSG6heE8x7iFkSrCHeV0dU8RaHCcd1BdBqi9SyUwBdLDo5prax3xjW+PUXnjRJmb
-         +W97gu1qq9sbOKZ4mowbqtt4eTZNsY+Y/ho05FeKSsxysfBFZvfgRXSG+9OiJO8h9GBt
-         dz4osVgIMgfetITcE0AiqgjGVNS6m27aBHgGlclnRtuQ//J+F8K6ZeBz9dWJXb2ZKcRt
-         2B1KfGnmAbJYo5JQLfL+mAUD1GH+DHC5/eOqXSrJzJIySwOSDCD5obuuXurjiqPgP+M+
-         E7jq/NsejO6FJ9pU0XEUVpFsa8o8vGBv7SLJT7ofnC7+pLHnQURSbiP8DTLKLCWAO76G
-         oAkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797057262; x=1797662062;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IAPImLgSt74yYNaUpNlgDSOlnqRtn6izYvrrUVSMp4g=;
-        b=llFsyYqjpc8uBH26VETIis713xRfIChSJALKiseKe2POZTvUCbQtRic6hoWw0176jO
-         ZRlWEZx2RmZ12lxVVQD97vWFRvAVyJAgG5A/DDWJ2d1MKD49rZ0jqz9jeFH74oGWpNGC
-         I/gGuEfQf7VBNdL3pAWQOLcNz5ItjF7PEPrndcmNCXuOhdg1Pj+/6R6IH6s47pOCeoAq
-         UyE3el3kK/Ux/rB6a6OKa5Si7P9jXsv+xGqlXoGA8rHRrfAuxodvEDHDdee3qbDwfepH
-         Q8/i0E5FilUuBDEt40j7sw2iqXvU6TWTvs9BfGlOHYrh97P4wM31PzqLl1j87xv1tlR4
-         b7Dw==
-X-Forwarded-Encrypted: i=1; AL+hErGjUqEoyyhkeplNayaJYJQQGiG3XTaGdtMcceAEiBS5EyGG3jvw199hkeW7G+jPxOg2/QROWe/Ws344@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPzBIyohTIaEGbZiVeE1BfTpQPSUruTqKHVUdhBf2RRkURjWH9
-	J5uWfwRC+88lHoPT6B1oqHGTedRo1RiaJGy2iE40nixzrpO5Vj7WGyELd28Db2KJB83pfGgCuKg
-	5W9+W0H5egTb9fQa6bxwSzb0Eky751dmmuxgkC7hQL5CWVu/xgI34JL/G1D7SEL0i
-X-Gm-Gg: AZFdTZeHqzVCPe3gp34qsJump+Lfs3JBZpcHg+G11of7byOM0SQAVY0oXo7LK8vrOOw
-	qRSor2vx7jaNf121U2Efs0r5OQxdnPdFlF1fmqZ17p230tHFJiMqrlgtrPdebtiSUChxi3elnHy
-	1QDAzyGWJaAgHzo3r7YaIuhnL5K4V45A39n67Aw5MCnhIlr5cZvCIkHlpWMkwvl1epwet6iu/Vu
-	9SW6yiQCHPlk7kNjDeFr0ObfEWUK8WTR80dzbUwumQ1yMQokvYwgVUD0Ez9z+LjLX71NReaz+K0
-	t1Ta6QEy4rWk68YX58e+eztJY6y45V9Wc3AmCfLGXlviK31oNgGwlncSfHkNLKWJDGODtCT79E5
-	Fb9rBgz1aoY5W9BD6s1b1k4EpQT+TvlKezrMxuZe2CZdVIK7/F//AOdkZXjvZSTtLV5eTmIwO90
-	2GaieFqE7ahPrqdpCvONKK
-X-Received: by 2002:a05:690e:408e:b0:67d:927b:5cb5 with SMTP id 956f58d0204a3-68064485affmr211265d50.62.1797057261666;
-        Fri, 11 Dec 2026 22:34:21 -0800 (PST)
-X-Received: by 2002:a05:690e:408e:b0:67d:927b:5cb5 with SMTP id 956f58d0204a3-68064485affmr211260d50.62.1797057260994;
-        Fri, 11 Dec 2026 22:34:20 -0800 (PST)
-Received: from localhost ([120.244.9.50])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050af3802sm2352790d50.12.2026.12.11.22.34.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:34:20 -0800 (PST)
-Date: Sat, 12 Dec 2026 01:34:11 -0500
-Message-ID: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-To: Yixun Lan <dlan@kernel.org>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Anup Patel <anup@brainfault.org>,
-        Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
-        Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
-        linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-        linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI node
-In-Reply-To: <20261207074256-GKA170650@kernel.org>
-References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com>
- <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech>
- <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com>
- <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 07A951F01562;
+	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797057274;
+	bh=xBtJKwksS8OUexzV0/A5wvFabWr0fRp0oVfGCUKlbK4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=R8GgZP6f58qMPXebEJtKQBK4hwLxfjebhmtevRWEcnAz4VLkWaw/9X2nDWGB/TyYN
+	 4kFA2FTpj9rZAMX9w9XHVclYMWPRwgyUqWoRzYPJ9CRPpz3QKSm6qWu2quufhYRTmg
+	 PeLnFIvlHcHGWQ3NsahXRAHPD1OO02H9ttEHrQ0qJHIAD50GJDo6+y29pCg5zHYnQH
+	 uV8bJPG0JA8mbtNODNgBH5E6/mEu8tQg2JoPOGvdnHQQ4rY7kU6mRUmGkOui4i3fX3
+	 KfgUt6FLeBrfMemv6W0seGD2j0uz9c9Ikxa2eHjkRaK0ex9xryOsyO4tt+hRJ7cZHq
+	 z1wyz2uTSySig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8FA8D52CCA;
+	Sat, 12 Dec 2026 06:34:33 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 09:34:32 +0300
+Subject: [PATCH v15 1/4] mtd: rawnand: Honor controller raw page callbacks
+ in ECC_NONE
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -134,69 +83,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAyNSBTYWx0ZWRfX94pUoxBWl7aG
- DTwaO+3eXPhhZrpCcLS4UodEoykV2BzNMGkVmY1jqstAEs5/N/MnnAWyU2jRl5mRRBUw+MCKxMw
- /HPiIUjf0t7qTJmlPSZnDA86b5NfY3JzjBpqymyNP/y+9XYStHEMB6HfnnWkVLagBDO2HyhrgNm
- lbu+8Fvyr3eH2E8eAQZWbPcT+XIksu28fyxygClHSlprJZU4Y/3psnazK52kLgx0je+TK8bv5Wo
- 6FIOz6X2ASn4Ym2zyw9c2QKf+BLBEZPZ2OwqmyqnCE+HZIWF9Q3uX52p14uHUQEP6zfese2398r
- iK27T1D2Zgurn6qoEbp4qcGVEisb88B7yGEfIV1rimyt7SdG08F/M1vrc04Pw2Tfpb7LqXTw4VD
- 8X109PrW1yFJ00nSXqnB2gA+t87yTJQMc3wtgNTWtii0IND25aKyKevlS3UeiJJfvOvTyquutZi
- Zjho9pPamCCN/BIgURA==
-X-Proofpoint-GUID: Pp01OlD0Gtu0dXI3TfZwdUW4iiAYNWRw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAyNSBTYWx0ZWRfX3+P3WU5lt1R4
- S3oUqW7Vs0JxGI06w0Ewm0QWHKZFX5GHvCYrFLvQa7YTLcuXoxpxbMaZCwC4HxnkdXDUvcLQWGJ
- sVv18F8zGDvDmx7Wi0fhQH9ZQqHRMh4=
-X-Proofpoint-ORIG-GUID: Pp01OlD0Gtu0dXI3TfZwdUW4iiAYNWRw
-X-Authority-Analysis: v=2.4 cv=A+P5rKWG c=1 sm=1 tr=0 ts=6b1ceaee cx=c_pps
- a=ngMg22mHWrP7m7pwYf9JkA==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=qiASNBr_GpeWl76xmWkA:9 a=QEXdDO2ut3YA:10
- a=yHXA93iunegOHmWoMUFd:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 adultscore=0 phishscore=0 spamscore=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612120025
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-cs7542-nand-v15-1-178a2b9d060e@gmail.com>
+References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
+In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057272; l=1619;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=ndNMXaNVt0TK7DnNpupiMIoJ+/vj81MtQTfkGEmXoqo=;
+ b=tyNdM+fS+WRE6bZoZGOdTsv6pSdAPoFCdoN4gnH7YxOSmWjqFQtkTLZJsZ9Epz6ZVUh2bWyz5
+ jatifUJq/6nCJjCiRtMfXaXl7KgdvVPwHksRg4Hy9y9QFogSLhDpmu0
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Yixun,
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
-> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
->> hi Guodong,
->>
-> ..
->> > >> +			status = "disabled";
->> I'd suggest to set as "reserved" status which mean it should not be enabled,
->> and can you add a brief comment for it? To let people know why we are doing 
->> like this
+The ECC_NONE path installs the generic raw page helpers unconditionally.
+These helpers split main and OOB accesses and split the program
+transaction. Controllers which require a single transaction provide
+monolithic raw callbacks, but the ECC_NONE path discards them.
 
-Thanks for the review. Will do in v2: "reserved", with a comment.
+Keep the controller callbacks when supplied and install the normal
+generic fallbacks otherwise. Use those same raw callbacks for page I/O
+when ECC is disabled. Preserve the existing OOB helpers and geometry.
 
->> This approach could also apply to aclint_mswi and aclint_mtimer, which are
->> not used.
->>
-> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ drivers/mtd/nand/raw/nand_base.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-According to Junhui, aclint_mswi is used by OpenSBI too. His commit
-cc6371a7f519 [1] says:
+diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
+index fe8c6dcc9c07..200d507b6889 100644
+--- a/drivers/mtd/nand/raw/nand_base.c
++++ b/drivers/mtd/nand/raw/nand_base.c
+@@ -6301,11 +6301,13 @@ static int nand_scan_tail(struct nand_chip *chip)
+ 
+ 	case NAND_ECC_ENGINE_TYPE_NONE:
+ 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
+-		ecc->read_page = nand_read_page_raw;
+-		ecc->write_page = nand_write_page_raw;
++		if (!ecc->read_page_raw)
++			ecc->read_page_raw = nand_read_page_raw;
++		if (!ecc->write_page_raw)
++			ecc->write_page_raw = nand_write_page_raw;
++		ecc->read_page = ecc->read_page_raw;
++		ecc->write_page = ecc->write_page_raw;
+ 		ecc->read_oob = nand_read_oob_std;
+-		ecc->read_page_raw = nand_read_page_raw;
+-		ecc->write_page_raw = nand_write_page_raw;
+ 		ecc->write_oob = nand_write_oob_std;
+ 		ecc->size = mtd->writesize;
+ 		ecc->bytes = 0;
 
-  "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
-  for supervisor software interrupts."
+-- 
+2.53.0
 
-and his cover has this OpenSBI log [2]:
 
-  Platform IPI Device         : aclint-mswi
-  Platform Timer Device       : aclint-mtimer @ 24000000Hz
-
-OpenSBI skips a node whose status is not "okay". Would you mind if I
-keep both as they are in v2?
-
-[1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech
-[2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmoral.tech
-
-Guodong
