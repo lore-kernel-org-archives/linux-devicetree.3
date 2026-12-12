@@ -1,56 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116557;
-	b=dbIOl4gYXRZ7iG0nAKUdbVVFf6EG057ms7xXeB0XnVKLjavrWsDN8V77CuBFCUl+0+fG
-	 mNW6lH6wteIBNhYmAgU66MlXi4N3+/j8vr8F7xT6z0m4mo0iF8zManT0Pk/IDWnbVYXdq
-	 IsKbx5pfqLoXBn52iB5bI9MLm/BixDWtSNcHJFircvw/8xDXCcJ+kVMw8tjaHNPxqiECG
-	 djAZ8qgmkY/WpPHMMRsgllrBUDAMOZdlpmCP35DzBxlIezBNEVDS5hYHxT9dhRjC3iJ65
-	 XH4YDYgiU8WuLTMMjEj89s8IOlLzB8PvWWaNthB9Z256ZGEQSTuJ1UmciNd0VwFSvTA==
+	t=1797117483;
+	b=oCPEqBAYirEIfARDZiNdmlELSkJkETKSse3gvfkNkqql7BIvX/MzfKKDSXNTDSN5ZI3y
+	 Czvfya3lW4xWH+su3qdGaXGaLHEi09x0FlyuJfUxj1mPQxPWzO2JGhci+G60uwblhTTYg
+	 MqEMRWqTo8P59t6Q6D8rgtHUl/ae9VpgtQHO6B3n+PMAPPwFFOKM8UN2RAgKSdz17EJL3
+	 qNJNFsi22+xtQexfHSl/dKGEd2YoUUqqNArqarnwKNdUl9MJKXXWUg3elIdgYgEVVeM6X
+	 DIMpfuBZdx7YvxsJPEguWh33uhXOZUQ9QiT0CLvO8GkN2MMxMuGrigsCwsAF6sm1aOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116557;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RKiKpOucpCnd5SeUUmzFMTNge0okhWd/OA92I+oowLs=;
-	b=WLXs3pgAlTLwpner0PsMKu0kYbM7UAPOXQ1LClO0/faSWt8B26J6e83dYpoQZIWGIqtL
-	 4UMMNtpdwVOtTUqvS3Mm/ojLXSXA9Pn39y2uyY/GAXTK3ZsLxmCMJpmVCFPcyHGWgam/G
-	 cDyOVIbqYi2ScaZUacDC96lVAyPNNj2MWwTq1lKd1zvd19oJs7iT2+pO1apNVd0sY/P2u
-	 HvvV6nxBdv9UMQJ64v94/L6CNyouWbMKZ3XW0deJ0QnpBw8dgWZm7OaLXYs74D6J2mI1G
-	 TKokzw8287n9r58J0FMKYdouyVdO10mWFzEg5tyfhZheF5kmoWvqD4AoAkcwjkrc41w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117483;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=OE/wckYu8hvO1RT1l1TDMy9Yp/cm3tBe0/oADyoMI8k=;
+	b=PAkNgUtaENHLus6Rj573RjrKqq/r7w1ToXF4yUaYuBqdeqSjGV3C0dMgAiJQTIzudSzV
+	 VOv2a567PpPh6qrE0lw/iO4a9nI5ecLIBSAC8e8fqnsU/0cf51BRUUhShjxzsqViM3Pp5
+	 V56Heqmmi6FlyZvTELVI2x+IWPuwzL8HeEjeMgCF1kR9kI++lYTzxDhdKmn4E0N7v2sZG
+	 LJmWeqrTSqPdf/JpcqwDnMCKleBSVHaZU4BKBZ3Gal6H4Pv89ru1pf3PVAlQBwBhYlg/I
+	 jRIRJhyk9AJ4301JGn+EY0svvzS4Dt6e9G+3Q38LJbp8Sgk0+9su6sSBn76bRHqXqng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpRaS7Gx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oGBfljWo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tg8sD9aO;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B047606A325
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:02:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9F1606A327
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9F1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpRaS7Gx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3845A1F01569;
-	Sat, 12 Dec 2026 23:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116557;
-	bh=RKiKpOucpCnd5SeUUmzFMTNge0okhWd/OA92I+oowLs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bpRaS7GxmPYT8iPsbAFFA1sohzH+9E42Q1JAA2EmJIipH9PUwfP7FDObtY+aFR2wg
-	 Ow94yiUwmAPi9LUv0Gu8X94CzL1GYM/dNS8JGAQl6tqc4/Vi9tVogxwtazR/JnSOxR
-	 I8Q1WhDiyTdjCraASxPSUP4cD5cX8fFf6a8esgDdT5ks8Djqw0UMxw7vLcvvkazKOk
-	 eZnMGMmtBghev5U9o+neGb8czJ6UnZ754/JmqhltOtyBUCUWcXuiBzMPm6r3OWevet
-	 Wjv+dvav4/1CvjsfGZ/4mIMCRAOxu8jdAwpTncuPtjstEcVvNIrg63n0wNEUS7pY0/
-	 QFpv4yNnWRPzw==
-Message-ID: <sashiko-outbox-266114@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] drm/solomon: Add SSD2677 e-paper driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pablo Mazzini" <pmazzini@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212224815.548589-4-pmazzini@gmail.com>
-References: <20261212224815.548589-1-pmazzini@gmail.com>
- <20261212224815.548589-4-pmazzini@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oGBfljWo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tg8sD9aO
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIak8Z2190224
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:18:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	OE/wckYu8hvO1RT1l1TDMy9Yp/cm3tBe0/oADyoMI8k=; b=oGBfljWojLC2ScO5
+	JSF5mFUJtDV1S2DuYwnXkLZ8q+oftCHCGt71Mi4m8DB5eI0VKvFDzkWbuuUuytpp
+	fNimjyti2Dxyl9X8ag0UYdsEO918bGrzooKOrngJ2/ICTO4JZTwIatkGxp9J6X0z
+	ytHEmPEK2g9tyAmN32821cjKoRvDMIpc4HEpvXadDKp2RLtKDFVmnxcZr99kMkco
+	isYMvfy1gj8hTL6O/16s+cvO5GZ3L9gy/sU7R/w3TdJw64wzjGC/PjJVUo616jur
+	qx+Ks0XM0KkZsJ2YEgxYM+EWsPIWNjqBiAsV1S24uU6i0C5m7tkHLyCX2Z0KbWFw
+	gMVTZA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq1mb8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:18:02 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d7544d113so44683391cf.1
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:18:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797117481; x=1797722281; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OE/wckYu8hvO1RT1l1TDMy9Yp/cm3tBe0/oADyoMI8k=;
+        b=Tg8sD9aOWlKOfoeuAymeHReZO2mXPcZMQXhY9LE6zJn2L3MPuLorplGa6VAGimplTc
+         mbBqm+kK+jQ9vfd1yTa2P6BppbQX7lpJ2RnfJCGRxnwcyo3x+2uTXIZdXmUU6P+eD5GX
+         uFy9iwXn40YqvPoI+QiJ41DH7OcJMrhCktRft1qYuhNSaUk3mQWOXi1IydALsllFIZKt
+         57msG8mCPu4OU4c2kXQkoc+vfstBg9i7/7pIEU2IAZbDxrYBNndt4kJtrnBsE46V/6aq
+         lFgXThdr9OnTCYD9f/lqMK0khOH1BPNVAuLOyGEf/kOrmWy9bWe4wPqfUBB5hIGTB4W8
+         6xyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797117481; x=1797722281;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OE/wckYu8hvO1RT1l1TDMy9Yp/cm3tBe0/oADyoMI8k=;
+        b=eKmNEyYH5QahhIzVuE+oTD7CmHii5VCikm7HUWrM5txWRuPsgEiAqD6gxFwNUxnM/y
+         fXR0d1Mv9dShmrkLtlWKoKyPr49Nzh1tRAX45j+WSy//74IlHe7BUnhYzV+O21FDiXF5
+         f6nyW6C8Go4SEsvoGY/cADxTdUd++lIwK6gyooLrfpjS+dH7+Dfvi63d+CwLED3PZJ0a
+         VG+Rd2U6ljddCRvVR7kaELIW/E1uOfTQ1RcbjyiQxeXqTJv7H4q9IYHin7QTtp2ul0cY
+         VL2HGLQ633uPfl2J6fIdd1Om9mDozHdP4UBsYwPZeCCa3Gz/f1bZIkvblFg+fwlnFxjW
+         l4mQ==
+X-Forwarded-Encrypted: i=1; AL+hErFHBlbwv3bWZXn523RXjzBG7XkHX+oLJwmuZKpiH90W/DCNKcEleF1Zj1gTP1WEneMdtEMEU51ZcLiM@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FL0PHmZGxUpKO4tPlvCSFo9JNd1pfQjcOA7dIAgU3RWjWjA/+
+	RV64024rajTnF/+EJi5/GaX3Kk0nTg8Ec6I0rLsGnjin0FI5ldPgWwdqyoXALVDGcWzuC58B4Qa
+	qp0K5soaySDs08uuZnTlBIz7xAmSfhSxYi0pbgBFAFT+DrVXMppU2kHgenMHfdg+U
+X-Gm-Gg: AZFdTZe7ERbttGBOWmAvFm+iAcZmL4jWkQbn4y6WZRm1feSg/r2v3FqXua1A2QSFvts
+	33gqkxaoZvIJjRtCb6to15qqRgErpUGGOr39XluS5qSTo8dWAXT9FIqMsAtZfCgtw6nFrSM9k41
+	ldzdA6a8UNgDxb0uyKhxFqeNpP8fXR0ZE9RKZDOXtUAk8F1paFMmWcbmQUMVX8Fm+ShwsNDqXkb
+	7Lyb8OlD3mCHhoB9lTCHaA0go876ErP/m2sIOtfeyjYwInO+p29o5XDdePbxmHxTniOdKlo28fB
+	tSCVRtSUQ3pwtGFR7rP4xFM7mkGQetgY90V8+VhV8UC8luDoA/rpYlsPfXzWMUotdbZXMsByfI2
+	19tMxhlqhGQN/8t5lBsnZq2rkibq1p3xDPH8Y2w/noJSoJ1YiA9fLwnY5CAIBeIvs8G6kxF8lvG
+	o24MAhBy3cib4Wm8U43sTQxYi3JolA7+zzty/2IZuXhhnNsvSA6koUkHv4wASs5Q==
+X-Received: by 2002:a05:622a:64f:b0:535:70b5:806 with SMTP id d75a77b69052e-55eab5d171amr39639281cf.62.1797117481471;
+        Sat, 12 Dec 2026 15:18:01 -0800 (PST)
+X-Received: by 2002:a05:622a:64f:b0:535:70b5:806 with SMTP id d75a77b69052e-55eab5d171amr39638811cf.62.1797117481046;
+        Sat, 12 Dec 2026 15:18:01 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.17.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 15:17:57 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH] dt-bindings: display/msm: qcom,sa8775p-mdss: Remove bouncing Mahadevan
+Date: Sun, 13 Dec 2026 01:17:34 +0200
+Message-ID: <179711279329.3092400.9643971607529594842.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261110130255.134252-2-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261110130255.134252-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,276 +134,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 23:02:36 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfXwHLn/6vRjoa+
+ ifNLDysOXGL0cMfIz8ed1bSKBi5rp9EbKvJk6/DskL8wzGQ85hNjK1SCLPwrC6cpWFjkbgDZc3J
+ 3TYm2nLUgaHq756a8+LZriDFW5kqTDTmlHPIGMKzdhAilbxiXoA9qW3gjOQ8x3cMb53YcbGq5mp
+ wbtl+7nZHqXw/iAnxFCv6wSeyXhmvmpwfq8FP9MsCfwo6Vsz3d6mLaJshROUaYQX/ExaMAYgr/s
+ dd/h9/W4CXl9sK6xwYivVgrT80DMKAootG9KVyXWQmFm3bSWzzSeuLW7PhuSibujV7jMyydY0P1
+ 2CZV+GxKyIpjKBs0kg+nhx6G8i2YBKcfcdj4QkAeDbmmNFSUAnIrEWVuWR4a6V9PmtqMHWFkGtj
+ IsAu2/gSe3tWGr02TcWh4Vp0De5E88HFgZcd5zbB3uWzpigIyW1dNiO5K7efSY/rN3tH+AF4I2T
+ IEWyXh9B9LOK0Uj+vag==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfXw1txYl6GYfU4
+ bMEfiGKTuTY7ufbdK4ACWyAcmgSaUp/zVEoktP9blbTYJ2KZ1El8BUORr3T5rq0qSB9EsYGotUU
+ yjIOnL9DF9m4Lw9N78RCtUBKm2xEfpA=
+X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1dd62a cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=e5mUnYsNAAAA:8
+ a=bW1_1zE_pmlXNi5yVFYA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: iZSu-24Mo5O1GFXN_srA7no7WeNX5lBp
+X-Proofpoint-GUID: iZSu-24Mo5O1GFXN_srA7no7WeNX5lBp
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612120092
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] drm/solomon: ssd2677_remove() unplugs before shutdown,
-  skipping power-off
-- [Medium] drm/solomon: ssd2677_fb_dirty() reads uninitialized ssd->next
-  on full update
-- [Medium] drm/solomon: unvalidated rotation in ssd2677_probe() causes
-  OOB heap write
-- [Medium] drm/solomon: order-8 contiguous drmm_kmalloc() allocations in
-  ssd2677_probe()
-- [Medium] drm/solomon: ssd2677_update() skips PTL clear on full-update
-  recovery
-- [Medium] drm/solomon: ssd2677_crtc_atomic_enable() ignores
-  init/power-on errors
-- [Medium] drm/solomon: ssd2677_write() ignores spi_max_message_size()
-  limit
-- [Medium] drm/solomon: ssd2677_spi_driver omits system sleep PM
-  callbacks
---
+On Tue, 10 Nov 2026 14:02:56 +0100, Krzysztof Kozlowski wrote:
+> Emails to Mahadevan bounce permanently (error 550), so change the
+> maintainer to DRM MSM maintainers (Dmitry Baryshkov and Rob Clark).
 
-commit aec2a7cc4c34b06ba7759df68baeacebc0227445
-Author: Pablo Mazzini <pmazzini@gmail.com>
+Applied to msm-next, thanks!
 
-drm/solomon: Add SSD2677 e-paper driver
+[1/1] dt-bindings: display/msm: qcom,sa8775p-mdss: Remove bouncing Mahadevan
+      https://gitlab.freedesktop.org/lumag/msm/-/commit/2cec38f5382a
 
-This commit adds a DRM driver for Solomon SSD2677 SPI e-paper panels,
-starting with the 920x680 Good Display GDEH0576T81, along with Kconfig,
-Makefile, and MAINTAINERS entries.
+Best regards,
+-- 
+With best wishes
+Dmitry
 
-> diff --git a/drivers/gpu/drm/solomon/ssd2677.c b/drivers/gpu/drm/solomon/=
-ssd2677.c
-> new file mode 100644
-> index 0000000000000..01291fd3f83eb
-> --- /dev/null
-> +++ b/drivers/gpu/drm/solomon/ssd2677.c
 
-[ ... ]
-
-> +static int ssd2677_write(struct ssd2677 *ssd, u8 cmd, const u8 *data,
-> +			 size_t len)
-> +{
-> +	int ret;
-> +
-> +	ssd->buf[0] =3D cmd;
-> +	gpiod_set_value_cansleep(ssd->dc, 0);
-> +	ret =3D spi_write(ssd->spi, ssd->buf, 1);
-> +	if (ret || !len)
-> +		return ret;
-> +
-> +	if (data !=3D ssd->tx) {
-> +		memcpy(ssd->buf, data, len);
-> +		data =3D ssd->buf;
-> +	}
-> +	gpiod_set_value_cansleep(ssd->dc, 1);
-> +	return spi_write(ssd->spi, data, len);
-> +}
-
-[Severity: Medium]
-Can ssd2677_write() exceed the SPI controller's maximum message size?
-
-On a full-panel refresh, ssd2677_update() passes SSD2677_PIXELS / 4
-(156,400 bytes) in a single spi_write() call.  While the SPI core splits
-individual transfers within a message, message->frame_length stays at
-156,400 bytes, so controllers with a smaller max_message_size (such as
-spi-fsl-espi at 64 KiB) reject the transfer with -EMSGSIZE and full
-refreshes fail.  Chunking large payloads into separate SPI messages
-bounded by spi_max_transfer_size(ssd->spi), as in mipi_dbi_spi_transfer(),
-would avoid this.
-
-[ ... ]
-
-> +	if (!ret && !full) {
-> +		u8 win[] =3D {
-> +			s1 >> 8, s1 & 0xff, (s2 - 1) >> 8, (s2 - 1) & 0xff,
-> +			g1 >> 8, g1 & 0xff, (g2 - 1) >> 8, (g2 - 1) & 0xff,
-> +			0x01,
-> +		};
-> +
-> +		ret =3D ssd2677_write(ssd, SSD2677_PTL, win, sizeof(win));
-> +	}
-> +	ret =3D ret ?: ssd2677_write(ssd, SSD2677_DTM, ssd->tx, n) ?:
-> +	      ssd2677_cmd(ssd, SSD2677_DRF, 0x00) ?:
-> +	      ssd2677_wait(ssd, "refresh", 10000);
-> +	if (ret)
-> +		return;
-
-[Severity: Medium]
-Does a failed partial update leave SSD2677_PTL latched during recovery?
-
-If a partial update sends SSD2677_PTL with enable byte 0x01 and then fails
-in SSD2677_DTM, SSD2677_DRF, or ssd2677_wait(), ssd->valid stays false.
-The next commit then runs ssd2677_update() with full =3D=3D true, which ski=
-ps
-the if (!ret && !full) block and sends a full-frame payload while the old
-partial window is still active, corrupting display output until the CRTC
-is disabled and re-enabled.
-
-[ ... ]
-
-> +static void ssd2677_fb_dirty(struct ssd2677 *ssd, struct drm_framebuffer=
- *fb,
-> +			     const struct iosys_map *vmap, struct drm_rect *rect,
-> +			     struct drm_format_conv_state *fmtcnv)
-> +{
-> +	unsigned int w =3D drm_rect_width(rect), x, y, s, g, s1, s2, g1, g2;
-> +	unsigned int pitch =3D w;
-> +	struct iosys_map dst;
-> +	int ret;
-> +
-> +	ret =3D drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
-> +	if (ret)
-> +		return;
-> +	iosys_map_set_vaddr(&dst, ssd->gray);
-> +	drm_fb_xrgb8888_to_gray8(&dst, &pitch, vmap, fb, rect, fmtcnv);
-> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-> +
-> +	for (y =3D rect->y1; y < rect->y2; y++) {
-> +		const u8 *src =3D &ssd->gray[(y - rect->y1) * pitch];
-> +
-> +		for (x =3D rect->x1; x < rect->x2; x++) {
-> +			ssd2677_map(ssd, x, y, &s, &g);
-> +			ssd->next[g * SSD2677_SOURCES + s] =3D src[x - rect->x1] >> 7;
-> +		}
-> +	}
-> +
-> +	if (!ssd->valid) {
-> +		ssd2677_update(ssd, 0, SSD2677_SOURCES, 0, SSD2677_GATES);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Can ssd2677_fb_dirty() transmit uninitialized bytes from ssd->next on a
-full update?
-
-After an earlier drm_gem_fb_begin_cpu_access() or ssd2677_update() failure
-leaves ssd->valid false, a subsequent non-modeset commit with partial
-FB_DAMAGE_CLIPS converts only rect into ssd->next before calling
-ssd2677_update() for the whole 920x680 panel.  Pixels outside rect still
-hold uninitialized drmm_kmalloc() heap bytes (or stale data from an older
-frame), which get packed into ssd->tx, sent over SPI, copied into
-ssd->cur, and latched as valid.
-
-Expanding rect to the full framebuffer when !ssd->valid before converting,
-and zero-initializing ssd->cur and ssd->next, would prevent this.
-
-[ ... ]
-
-> +static void ssd2677_crtc_atomic_enable(struct drm_crtc *crtc,
-> +				       struct drm_atomic_commit *state)
-> +{
-> +	struct ssd2677 *ssd =3D to_ssd2677(crtc->dev);
-> +	int idx;
-> +
-> +	if (!drm_dev_enter(&ssd->drm, &idx))
-> +		return;
-> +
-> +	if (!ssd2677_init(ssd) && !ssd2677_cmd(ssd, SSD2677_PON))
-> +		ssd2677_wait(ssd, "power on", 10000);
-> +	/* start with a full update */
-> +	ssd->valid =3D false;
-> +
-> +	drm_dev_exit(idx);
-> +}
-
-[Severity: Medium]
-Does ssd2677_crtc_atomic_enable() leave the panel unusable if init or
-power-on fails?
-
-Errors from ssd2677_init(), SSD2677_PON, and the power-on wait are
-discarded without logging SPI failures or recording that the controller is
-still uninitialized or in deep sleep.  Subsequent plane updates then keep
-sending refresh commands to an unpowered controller without retrying init
-until a full CRTC disable/enable cycle.
-
-[ ... ]
-
-> +	device_property_read_u32(dev, "rotation", &ssd->rotation);
-> +	ssd->mode =3D landscape;
-> +	if (ssd->rotation =3D=3D 90 || ssd->rotation =3D=3D 270) {
-> +		swap(ssd->mode.hdisplay, ssd->mode.vdisplay);
-> +		swap(ssd->mode.hsync_start, ssd->mode.vsync_start);
-> +		swap(ssd->mode.hsync_end, ssd->mode.vsync_end);
-> +		swap(ssd->mode.htotal, ssd->mode.vtotal);
-> +		swap(ssd->mode.width_mm, ssd->mode.height_mm);
-> +	}
-
-[Severity: Medium]
-Can an invalid rotation property cause an out-of-bounds write to
-ssd->next?
-
-ssd2677_probe() accepts any u32 for rotation without validating it, and
-only 90 or 270 swaps ssd->mode dimensions.  Any other unsupported value
-leaves ssd->mode in landscape (920x680) while ssd2677_map() falls through
-to the default 270-degree portrait mapping (*g =3D x), so x >=3D 680 writes=
- up
-to 220,800 bytes past the end of ssd->next in ssd2677_fb_dirty().
-
-Validating ssd->rotation against 0, 90, 180, and 270 and returning -EINVAL
-otherwise would prevent this.
-
-> +
-> +	ssd->cur =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
-> +	ssd->next =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
-> +	ssd->gray =3D drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
-> +	ssd->tx =3D drmm_kmalloc(drm, SSD2677_PIXELS / 4, GFP_KERNEL);
-> +	if (!ssd->cur || !ssd->next || !ssd->gray || !ssd->tx)
-> +		return -ENOMEM;
-
-[Severity: Medium]
-Do these drmm_kmalloc() calls request unnecessarily large contiguous
-allocations?
-
-drmm_kmalloc() is backed by kmalloc(), so three 625,600-byte allocations
-and one 156,400-byte allocation round up to three order-8 (1 MiB) and one
-order-6 (256 KiB) physically contiguous allocations, all above
-PAGE_ALLOC_COSTLY_ORDER.  This wastes roughly 1.32 MiB to power-of-two
-rounding and can stall or fail with -ENOMEM under memory fragmentation on
-embedded devices.
-
-cur, next, and gray are CPU-only and can use kvzalloc() with a
-drmm_add_action_or_reset() cleanup, and tx can either use kvmalloc() (SPI
-core maps vmalloc buffers) or chunked transfers.
-
-[ ... ]
-
-> +static void ssd2677_remove(struct spi_device *spi)
-> +{
-> +	struct ssd2677 *ssd =3D spi_get_drvdata(spi);
-> +
-> +	drm_dev_unplug(&ssd->drm);
-> +	drm_atomic_helper_shutdown(&ssd->drm);
-> +}
-
-[Severity: Medium]
-Does calling drm_dev_unplug() before drm_atomic_helper_shutdown() skip
-powering off the panel on driver removal?
-
-drm_dev_unplug() marks the device unplugged before
-drm_atomic_helper_shutdown() calls ssd2677_crtc_atomic_disable(), so the
-drm_dev_enter() guard in ssd2677_crtc_atomic_disable() always returns
-false.  On module unload or device unbind while the CRTC is active,
-SSD2677_POF and SSD2677_DSLP are skipped and the controller's high-voltage
-circuitry stays powered on.
-
-[ ... ]
-
-> +static struct spi_driver ssd2677_spi_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "ssd2677",
-> +		.of_match_table =3D ssd2677_of_match,
-> +	},
-> +	.id_table =3D ssd2677_spi_id,
-> +	.probe =3D ssd2677_probe,
-> +	.remove =3D ssd2677_remove,
-> +	.shutdown =3D ssd2677_shutdown,
-> +};
-
-[Severity: Medium]
-Does ssd2677_spi_driver need system sleep PM callbacks?
-
-Without .driver.pm (such as drm_mode_config_helper_suspend() and
-drm_mode_config_helper_resume()), system suspend leaves the e-paper
-controller actively powered whenever the CRTC is enabled instead of
-issuing SSD2677_POF and SSD2677_DSLP.  If the platform cuts panel rails
-during suspend, resume also skips re-initializing the controller while
-ssd->valid remains true, sending differential updates to an uninitialized
-panel.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212224815.5485=
-89-1-pmazzini@gmail.com?part=3D3
