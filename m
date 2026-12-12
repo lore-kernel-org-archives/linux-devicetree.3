@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089336;
-	b=shTm84RNo2P68n/SezHsvlMWD1jMYP2l30MEOSyo9X31H4yPvrX380CWYQsWie5qtEF0
-	 xZcWhaAe0VtCf+eWFQNvualuGjZ3seRh3ceDfWmCQ/PWyvr463dSA6ZrKRfUwckz8oDdu
-	 8jEoCvzFVN/lQGfP4Y7tR66YN+KyYGrMpAWTMUK/V4vroyjaWRvEjHFmzvPBRmxX0E6oc
-	 TS1bw7c/h5Wvxb2jVxiD9kCvt9+OTOhgFcmdslv81dXBxDvs6KKOQaMa86VLuK/fwqZpL
-	 8P9CcCoxjV9vTduyBDhUjbeFhhHXjqEbXGIqHpAjcxkzOUFqe3djFu/EXmuRvUcZq0g==
+	t=1797089345;
+	b=jQk7yj9lEkqg6kIdPN/PvaXh26OZ0D1XLioTQoLJ6iM93Cm6fvd+uErIhS1a3MoZHNwB
+	 xDjMgQfxVDEx4LJ3WnS85q3N8O2y96/j/ifhtQOkai5eZ3xHhEY89JHQLMbbf45pHYbMF
+	 OEOOaWIPBUKeqlzUy4VCdd8hUrkuptVoxq5fOzT45gLttLzaNHPnqvzw/7u9rsErv4C+w
+	 W/JoG29UWH7KlDoD/snzwAXSwFuNyMLzFa2dKv/69kEiM503788KZthbrf6GbicSlRwVL
+	 rf9P7RhAgeMuecUDXkgHQ70aiY4dqwlYac/2WQMTAtDPoXBA3a6V2V1MOIi+exKRYbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089336;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
-	b=wMQyvgorX7c8CdBBecajJFALsjl8me9b5LoX8nyuTF0NPpCXCWKJNhBQheKiOgtiBjAj
-	 ps6kcKfqWZ+h6mlMT4OXio/iHJMgmlv7UTRjABeSMQa/5e3ioPMHZGf7HoRwsBwYgo8FC
-	 DLaodGqijt9Z1AMvIr2fYuTyztLAZoM0rm3cP1eEj1N9slwP8K3c5Jkzh3vBePeiVevLB
-	 9aooju9FlgEMBQgiE3wtvvu1hu/I8t3sbuq0zCClumWL8vDUMWwDHaVDlqdEZ6iSBpuuZ
-	 ijvswWDzgFNrb/uThJWLVLZ/4L/J62JT/QDO5UzsoG8DhKn1bisF5wAkY5ZMsy1f+pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089345;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=b94/iEhvFBtO4rX++0CFJeXQ89sG2olTJAGSgJq5SoA=;
+	b=V/tOU+tD7RUdh2F0/v/QQDJGbiNYqnaZVfT0y4itWfpILG/CSBa7rC825bw2crNXBfGw
+	 AlNt9qMjbiR8CUfqCPI1bxXv/YgE++xDiryuvUp8It6IC6AC/+zW5jImmrEp0R1PpXWNm
+	 Vy/sUNODu7Cju9kYoyge7E7nCa6Zry+33jWy14Ze+iSW2wsj576SL9L774nItW/RxF391
+	 8er3zmKvwM/4dXg6v/NPmwMlTxQcN5BqAIpN0QQLjbYOuJZnuM6XMIUe2/80cugmfAlvk
+	 aOwuN/A6ew068QMv54mgYW96eF0HxkLO0VbiLNrDQ4QdjAYCInf7XExJNDrlJ6P8xGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fxLzY69/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B10606A33E;
-	Sat, 12 Dec 2026 15:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A280B606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 15:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845701F00936;
-	Sat, 12 Dec 2026 15:28:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxLzY69/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F091F00936;
+	Sat, 12 Dec 2026 15:29:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797089336;
-	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fb5b1h+p+7QKt212YPNVojbOrDCxUdUkpY8uxnAnDJaDMCYgzxf++MvOcCDBdJq8/
-	 AMW59txOspTHbYqhdKwBKQ3uex1qe+fky/LfNWhv2vjcFcL1OEKx0Id3DoW1iog+gZ
-	 nuU7/tCVGXnjTd5ep7zXPNuepysTT5GbAFdaY24mcagOCFM5YkaGZFcbOeikSonQKa
-	 oqxoUDPi+UEFaLgOPpB4P3WbBI17s2LIFl5jITMLV5iQUP9uOHReTO1j5gOnmUXS3j
-	 NLozfAgYK/MjEkOgbpbd4ScnqEyUWNd0PeRLNsWOlsm+F/htxubd4OlsJLIjxwZPjT
-	 58qkEApBIseOA==
-Date: Sat, 12 Dec 2026 16:28:47 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax1nWvlI-uZIE6DF@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
+	s=k20260515; t=1797089345;
+	bh=b94/iEhvFBtO4rX++0CFJeXQ89sG2olTJAGSgJq5SoA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fxLzY69/VfPac0PCtihlWchN83W7bVMr9noGMelOsIg6tU/QIfhnHnHZaStcgrV16
+	 DG1VYPoJy6XsiSVR8DViPTMrM1/cAGw4604aF8sZ4Adf1CMlEKWtbQpc+suby7+IEE
+	 lXggL/HWKTxBmS7Zj84GlLrIpDmnEOWqQoxum3PGv9m0sWXAR9KLnWp6xJzZU/jTNc
+	 kmHTLnRT3/zupkNdEF0aKkAPEzfVOsmqakO2kN1r57ny6p6caCnzeMF0B010SAkRnM
+	 f21kCSvBXfVK30er+VbKFcLisBeDRoJ3vLMUpUXn79sHoEccYrsf/eGLV5aljuoFsY
+	 iPT/ZO7wJkSIw==
+Message-ID: <sashiko-outbox-265734@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] hwmon: (pcf8591) deprecate the driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Tianzhong" <3514767322@qq.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-iio-pcf8591-v1-v3-3-ea1c1e66044b@qq.com>
+References: <20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com>
+ <20261212-iio-pcf8591-v1-v3-3-ea1c1e66044b@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,76 +60,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kqk5htd3kjchfvjj"
-Content-Disposition: inline
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
+Date: Sat, 12 Dec 2026 15:29:04 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: !PCF8591_ADC dependency fails to exclude modular
+  SENSORS_PCF8591
+--
 
---kqk5htd3kjchfvjj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax1nWvlI-uZIE6DF@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
-MIME-Version: 1.0
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
+commit a1521ecfc268f473b62356d8a5b019cde508737c
+Author: Miao Tianzhong <3514767322@qq.com>
 
-Ping^2
+hwmon: (pcf8591) deprecate the driver
 
-Hi Kees, Andy, Steven,
+This commit marks the hwmon pcf8591 driver as deprecated in Kconfig and
+documentation, and adds a !PCF8591_ADC dependency to prevent building it
+alongside the new IIO driver.
 
-Are there any issues with the patch set?  Or is it just lack of
-maintainer/reviewer's time?
+> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+> index 37d8611932f1c..db22622ccdaaf 100644
+> --- a/drivers/hwmon/Kconfig
+> +++ b/drivers/hwmon/Kconfig
+> @@ -1962,8 +1962,8 @@ config SENSORS_NZXT_SMART2
+>  source "drivers/hwmon/occ/Kconfig"
+> =20
+>  config SENSORS_PCF8591
+> -	tristate "Philips PCF8591 ADC/DAC"
+> -	depends on I2C
+> +	tristate "Philips PCF8591 ADC/DAC (deprecated)"
+> +	depends on I2C && !PCF8591_ADC
 
-I wouldn't normally be concerned with my patch taking time to get
-merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-about it (I don't want to be blocking Bartosz's work).
+[Severity: Medium]
+Does !PCF8591_ADC prevent SENSORS_PCF8591 from being built when
+PCF8591_ADC=3Dm?
 
+Because PCF8591_ADC is a tristate symbol, !PCF8591_ADC evaluates to m
+when PCF8591_ADC=3Dm (such as in allmodconfig), leaving SENSORS_PCF8591
+selectable as a module.  Both pcf8591.ko and pcf8591-adc.ko export the
+same i2c:pcf8591 modalias, so they can race to bind the same device.
 
-Have a lovely day!
-Alex
+Using PCF8591_ADC=3Dn instead excludes SENSORS_PCF8591 for both y and m.
 
 --=20
-<https://www.alejandro-colomar.es>
-
---kqk5htd3kjchfvjj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdaC8ACgkQ64mZXMKQ
-wqmdew/+LoiDeqt99ZNF62XIUN6EmJLPNMzjw+H0p5w8WiJlZNcFLcpe4Icsstg+
-+k/UuFLq8KXSPFDpXkfamvIC9xf/Ssi04ryDsRGohKNNjoRdPzQXzvXkpdlghLJt
-O2WsnhiLlGshIvEId/6lBn2BS3henMm5s4jN3S9yKcNgmhHCgeKbWNmKMsvFcwZQ
-3Hq2+nn2Ae+pW7FNRRLQovzugBf03HGBZ7bEauF9vtzkKJufjByoUcf38MEpBh2e
-zZqRcd7R8ctXhEDZIe/lx8kLQtl45zru0Eirk6mQ8NAyzQtwxkidi5K3Q2zavsBm
-Aa//dHJ7VTe6Tj4dyoovsPcDXF61i0EhNPSJ/VFoSvlYpLcuXZymyj+pp3j0Y0OL
-FZVp2buFElWrwgt2mCkNkLx8OGfZtnLzjJGhL9ivSezN9svq1zVnAOwldHUwO7X5
-/JA2t1pwX5RDrYYj7nI4qg95Rtv12gqCSoK4hj7HFGvA+WalreKpIp6vkCxez5CT
-Btv0te+dleRJZISaK1iL12AKgo9QeaHw+rSvLabbRKRZWOepQ0TEoqXGhIdP/0Ap
-5k5pKWI24ZJqHWUH93LO3HwZotLSu6gtW4TQbg9Nfmi1TuZYfR5pomiWtsJO9G38
-Ni3AaHzr/MakT2vEF4/SYhOaF0FlJMOB6d72sWMvRyO26UKv2rI=
-=vB3c
------END PGP SIGNATURE-----
-
---kqk5htd3kjchfvjj--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-iio-pcf859=
+1-v1-v3-0-ea1c1e66044b@qq.com?part=3D3
