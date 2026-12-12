@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797075259;
-	b=0Qo86AjSVLR7jtvbNwKfSLDINrL330LfbNyWZ6Fn3r92XAoe5nq+p5qV5bcpi9SmDhE6
-	 2YhC8LqiZUEKsdaiEhqI+5Rg7beEKwalH/shRgvnEZm+Dz0Y6D7hYrDwyXWj2E9hXmTvo
-	 QIXmpix7m6aX6uZ7YEAWztmNnElGDTBErh7tORxH0eypVzw2Xr/a3v69KfIzZnE64mljL
-	 3w5gMtPRebGJBn0OtspRqZKtnaBcUSdwP4QNKxi6Zi2yyX2rwFmwYltYqXC2etiNQumph
-	 92k2z7goZbg5Xy9uexbEXb135kOcZHTSV+kjPlUxIABZ15k2bCH6jRYa8WOEb4H9GFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075259;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9YL+JG/WJCU+hgDLLp6diJFAJiJXerrzQuToDlKV18s=;
-	b=5twoW06a0h2TGavi7gnmzcrf2jxdFPChw4kho3LkbbkVc1H8iES6jMnM70ODpXxNrguZ
-	 rNYC19X3KQ1TPMYQnAxYKkr4wg2V97Rzs06X/sICFCOX85JaXoR+dAEWMLs66GN59yWFZ
-	 c9VGnMXyP1gyfz+OSlbzSKE59Mn+7u7KYTiqFKRiTAVVXVxgiTHTwSk6PntRS0LmdmoEl
-	 LsJXA0q6U62p+ramI/EHZa3pSU6ygKYjGZhw4jVCePU9+qAoq4BHBNJwADG03QjFeHl6g
-	 sXyC8IHqQYQQyM6UGHeWgIWM8h4Z0O+pANYOSkqwq1v7HdUEHZXpJS4QYQ6fq/Uz27A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbNus+cy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD17606A329;
-	Sat, 12 Dec 2026 11:34:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbNus+cy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797075259;
-	b=sEoo9HxouMZA1wZNNzzZKBmJcYwTc1Rf/eEc1JYN1Rk4ACJnUBXd47WWcJ67ebmDxINy
-	 k6a0HHWMqiKKrZ60FXebdCqca+w14J79Wn+fjuWb0NurzOhyDj2rioY7815Y5ZA9jga4v
-	 90bZM7ooSC6BhIf4JUkrhB0ftHAD0CZ9lhWzRkLus+5rYOCvLiUeAXRCCpr1p/VFEwZR7
-	 r6MsIz3aDhgDFfkCf8rDuMfdnm1TJieQSYeq9fgd9vjOjPRpHGM9yj3ti8POe2mJH/6Fr
-	 YgBfmK7jkubmefFO4DPb8Uy6/KPY0J4IXM6pmNPeL7lAfCq2Cj75qACcgqlGCR7CqLw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797075259;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9YL+JG/WJCU+hgDLLp6diJFAJiJXerrzQuToDlKV18s=;
-	b=is13NtOZYOeqZHy282mjrvnJf6QOWPixSO8rP3p4o2jG/5G54SS3XAoT5fx4kcMTW5rH
-	 pSafyofU4yBKIIR8n1DLMZ8A+oUGFih2bCJmei1PjRi/ogtXx62zIpUrZ/ibIJUKM8+z5
-	 a1BG9iScQ5H+gjTp00U1pEVyTlh/i6fHFyAVH1HJVe0lGdrRfwgo0CWfWTBY4OkvRCO7l
-	 QOrcND3lxMi385ytD2UHo+WAGXJHGq4k5eSHF3rthOz0jatfcaVwOcSofo9My4yzLnT0Y
-	 bjb/rq6mQbFhZfGPLZkCq4FDwqHcaFEv8Jqf4TsQKCMJT0u+ewrs3ejXAWsULI2fhfQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.168
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797075405;
+	b=VT/CPfySw99akO9jnmSThYNcgdHfSeEZdKS312exj58t8vi3nii4tuNM8LBl4BPGXwdg
+	 bGWroCXmu+VB2vYmV53Ln6e8i3VnLK7+ev/rdN5yxfXOp6PfxZ43PhX6FmwYBKsNitW4K
+	 t/Yv7/Q5ayE02iZRmZyWlHCptasqYFWwzGve+mEbhSsAJ+PLEAO95Dp6LzP5B5GwWg3Ab
+	 lvH3wk3XHZl4J7OazB80pWMthy1iEZIdwdi34ug5jNLewVI1FnNrIMYF0NNGD/ydiV3U0
+	 yE6dOCp3ibFrwf4gzS/KCvGP0gva3pqHe36bTuS0M6KBfU99neKtXdfdzmFSSG9LDRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075405;
+	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:Date:
+	 Message-Id:From:To:Cc:In-Reply-To:Subject:References;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=4uqH4MuRVzZc8eJ7PCSS2bDFUvXlnb2Z1nKlpUg59bV8oA4g4HkN1qT9N7Gi0I3JHu70
+	 PDVsBDOuIJuTExCQtkpEqeTOWp7teTQonQ5kxzQO8aE+yQvT6Xj70QJIK1KRalSdO7XOH
+	 sOH+B1FsmnqTgwm2bgQHwktDlqkNxlG8RHy2XCuxWCKB5LaZPpZnQfh47HbxjRVistbme
+	 qr3Y6xQz07mmS5yue9bry948n6rDEchw4TZDuCmD2TOGpPUguaAC3xVaTvJCggaM7ObLE
+	 9L+cYmDvtMWOTrBy5nqZww+tbhdI7VPdWSKi9cAfLCzmmtK6SlyUKA7ZPtx9TX3pKlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE;
+	arc=none smtp.remote-ip=195.121.94.168
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47D021F0156D;
-	Sat, 12 Dec 2026 11:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075259;
-	bh=9YL+JG/WJCU+hgDLLp6diJFAJiJXerrzQuToDlKV18s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kbNus+cyMDzzLgvoGujEsSH7y36resHS4H1EKNdPkRzDAiLhnP19RnejyNeZIBWbo
-	 KSEh6cSdLXKBu3yXMyYPP5RvXd8xcEqtEp8NeuAGU2KBvppWDhwDQyYn5OaE+R8vGJ
-	 aozQq2JdvO9AdS+XGMe34XcUSLT1fTFiXs+h/LldPu6/KVJaa8fpP9LcDkZoVqhZ2e
-	 hPgjX4Wk4LkcAje4in8eDrXhiPmkQ/qRqxUjfJ7a3pAuUw85V+maJpgSu709C9z+DM
-	 7WBtWp1CErfh9RRMiCIa5zh3gJXO+8LEqI9vE7ibf5jMIqSi5WpSBkZBgIYUmrkgTP
-	 H34u8f/A9BwBQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C3D5952E23;
-	Sat, 12 Dec 2026 11:34:17 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Sat, 12 Dec 2026 12:34:17 +0100
-Subject: [PATCH v2 2/2] arm64: dts: qcom: Add Motorola Moto G5S (montana)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80790606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80790606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE
+X-KPN-MessageId: 499ab7db-f620-11f1-b8d4-005056aba152
+Received: from smtp.kpnmail.nl (unknown [10.31.155.38])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 499ab7db-f620-11f1-b8d4-005056aba152;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=subject:to:from:message-id:date;
+	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
+	b=fLlzwJnENB2ENYLjVFukoljGaKA7TB3zwSzDzR5wMjy0F/ODvIaLdwGPhVUGpQ6XcWULWGIG9p/av
+	 KqJKzBHaddt3Fvgc1dlsL2aGeB2EBDJrrWCsdQNgNWz/cMOxVheTc81ucyJHydlOT9/my4igO/MpIt
+	 1N7J0aCUPUUydDm+Yda3TZ3xdF62l78GB3Tq6laBTe5WWXvcsF411i1LiGh2gQJAZGQAUodD4SvL2P
+	 ZKNzJVuWCcn7BW/joM4m7tfS/GGSzii/BpjNB5A//bvBPJjz0o2uIvsf0RwxVADMLBlU68IjO7+kQQ
+	 fNzSgBSzjseZ+3G53ezH4dSCMimt34w==
+X-KPN-MID: 33|wOUkdA/gLX4AYGFk+KLh78erN7C5VL0RqcHSkUy91Ga+oNrhlW5Awg/9kbepu+A
+ GvKNuW+e/ungHeU8oEW/mukt1ZH72n78MdH82Ur/SIG0=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|swCGSzsAKmxTT5FPrGcB0pHlWVVCBzHDJYQ1ldvpBiMaCZQgJr6Jk+yUIPUs7mp
+ 0AHDyvpnHzDlPWZQ21XHrzA==
+Received: from bloch.sibelius.xs4all.nl (80-61-163-207.fixed.kpn.net [80.61.163.207])
+	by smtp.xs4all.nl (Halon) with ESMTPSA
+	id 4921a289-f620-11f1-bf29-005056abf0db;
+	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
+Date: Sat, 12 Dec 2026 12:36:35 +0100
+Message-Id: <87v74yg27w.fsf@bloch.sibelius.xs4all.nl>
+From: Mark Kettenis <mark.kettenis@xs4all.nl>
+To: Ryan Murray <ryan@aurorasilicon.org>
+Cc: sven@kernel.org, j@jannau.net, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, neal@gompa.dev,
+	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dj@aurorasilicon.org, ryan@aurorasilicon.org
+In-Reply-To:
+	<20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
+	(message from Ryan Murray on Sat, 12 Dec 2026 22:00:07 +1100)
+Subject: Re: [PATCH 4/9] arm64: dts: apple: Describe the full UART0 window on
+ T8140 and T8142
+References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org> <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,488 +79,55 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-montana-dts-v2-2-df7648bf1c51@proton.me>
-References: <20261212-b4-montana-dts-v2-0-df7648bf1c51@proton.me>
-In-Reply-To: <20261212-b4-montana-dts-v2-0-df7648bf1c51@proton.me>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797075255; l=10536;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=5ax7gSc9Yi2Tp9PBJlOzEadkHJx1y/TsM260QGyTMbU=;
- b=MctnK2KCIq6+CbMurePj2mxmowvBhz4H9/in9AuprzsxXEPNt+Ew32ZWRmRhnZ6x4SwES+jDF
- S0UMFVWskE5DLeii022ekNHZ43w8S4URhVbB3ydh1utb55Xr5aaxJH7
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Devon Openheim <devopenm@proton.me>
+> From: Ryan Murray <ryan@aurorasilicon.org>
+> Date: Sat, 12 Dec 2026 22:00:07 +1100
+> 
+> The Apple device trees give UART0 a 16 KiB register range on both
+> SoCs. Describe the whole resource so that the last three quarters of
+> the window are accounted for as well.
 
-Add a minimal devicetree for the Moto G5S (montana), based on
-MSM8937. Enable the PM8937 regulators, eMMC and microSD, the
-USB peripheral controller, WLAN (WCNSS), NFC, the touch screen,
-the proximity/light sensor and volume keys.
+Why?  Is there anything there?
 
-Panel, audio and modem support depend on drivers that are not
-mainline yet and are intentionally omitted.
+This would potentially just waste page table entries to map what's
+just a hole in the address space.
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- arch/arm64/boot/dts/qcom/Makefile                  |   1 +
- .../boot/dts/qcom/msm8937-motorola-montana.dts     | 421 +++++++++++++++++++++
- 2 files changed, 422 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 88230c4e0..4876a0c04 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -122,6 +122,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-riva.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-rolex.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8917-xiaomi-tiare.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8929-wingtech-wt82918hd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= msm8937-motorola-montana.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8937-xiaomi-land.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-asus-z00t.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-huawei-kiwi.dtb
-diff --git a/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts b/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
-new file mode 100644
-index 000000000..654fa1714
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
-@@ -0,0 +1,421 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026 Devon Openheim <devopenm@proton.me>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+#include "msm8937.dtsi"
-+#include "pm8937.dtsi"
-+#include "pmi8950.dtsi"
-+
-+/delete-node/ &qseecom_mem;
-+
-+/ {
-+	model = "Motorola Moto G5S (montana)";
-+	compatible = "motorola,montana", "qcom,msm8937";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		mmc0 = &sdhc_1;
-+		mmc1 = &sdhc_2;
-+	};
-+
-+	chosen {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&framebuffer_mem>;
-+			width = <1080>;
-+			height = <1920>;
-+			stride = <(1080 * 3)>;
-+			format = "r8g8b8";
-+
-+			clocks = <&gcc GCC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_MDSS_AXI_CLK>,
-+				 <&gcc GCC_MDSS_VSYNC_CLK>,
-+				 <&gcc GCC_MDSS_MDP_CLK>,
-+				 <&gcc GCC_MDSS_BYTE0_CLK>,
-+				 <&gcc GCC_MDSS_PCLK0_CLK>,
-+				 <&gcc GCC_MDSS_ESC0_CLK>;
-+			power-domains = <&gcc MDSS_GDSC>;
-+		};
-+	};
-+
-+	connector {
-+		compatible = "gpio-usb-b-connector", "usb-b-connector";
-+		label = "micro-USB";
-+		type = "micro";
-+		id-gpios = <&tlmm 97 GPIO_ACTIVE_HIGH>;
-+		pinctrl-0 = <&usb_id_default>;
-+		pinctrl-names = "default";
-+
-+		port {
-+			usb_con_hs: endpoint {
-+				remote-endpoint = <&usb_hs_drd_sw>;
-+			};
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&gpio_keys_default>;
-+		pinctrl-names = "default";
-+
-+		key-volup {
-+			label = "Volume Up";
-+			linux,code = <KEY_VOLUMEUP>;
-+			gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;
-+			debounce-interval = <15>;
-+		};
-+	};
-+
-+	vdda_touch_vreg: regulator-vdda-touch {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdda_touch";
-+		gpio = <&tlmm 59 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <300>;
-+		enable-active-high;
-+	};
-+
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	reserved-memory {
-+		qseecom_mem: qseecom@84300000 {
-+			reg = <0x0 0x84300000 0x0 0x2000000>;
-+			no-map;
-+		};
-+
-+		framebuffer_mem: memory@90001000 {
-+			reg = <0x0 0x90001000 0x0 (1080 * 1920 * 3)>;
-+			no-map;
-+		};
-+	};
-+
-+};
-+
-+&blsp1_i2c2 {
-+	status = "okay";
-+
-+	light-sensor@23 {
-+		compatible = "liteon,ltr559";
-+		reg = <0x23>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <46 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&ltr559_int_default>;
-+		pinctrl-names = "default";
-+
-+		vdd-supply = <&pm8937_l10>;
-+		vddio-supply = <&pm8937_l6>;
-+
-+		proximity-near-level = <800>;
-+	};
-+};
-+
-+&blsp1_i2c3 {
-+	status = "okay";
-+
-+	touchscreen@20 {
-+		compatible = "syna,rmi4-i2c";
-+		reg = <0x20>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <65 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&tsp_int_rst_default>;
-+		pinctrl-names = "default";
-+
-+		vdd-supply = <&vdda_touch_vreg>;
-+		vio-supply = <&pm8937_l6>;
-+
-+		syna,reset-delay-ms = <200>;
-+		syna,startup-delay-ms = <500>;
-+	};
-+};
-+
-+&blsp2_i2c1 {
-+	status = "okay";
-+
-+	nfc@28 {
-+		compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
-+		reg = <0x28>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <9 IRQ_TYPE_LEVEL_HIGH>;
-+
-+		enable-gpios = <&tlmm 93 GPIO_ACTIVE_HIGH>;
-+		firmware-gpios = <&tlmm 130 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&nfc_default>;
-+		pinctrl-names = "default";
-+	};
-+};
-+
-+&pm8937_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&pm8937_spmi_regulators {
-+	/* APC */
-+	pm8937_s5: s5 {
-+		regulator-min-microvolt = <1050000>;
-+		regulator-max-microvolt = <1350000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&rpm_requests {
-+	regulators-0 {
-+		compatible = "qcom,rpm-pm8937-regulators";
-+
-+		vdd_s1-supply = <&vph_pwr>;
-+		vdd_s2-supply = <&vph_pwr>;
-+		vdd_s3-supply = <&vph_pwr>;
-+		vdd_s4-supply = <&vph_pwr>;
-+
-+		vdd_l1_l19-supply = <&pm8937_s3>;
-+		vdd_l2_l23-supply = <&pm8937_s3>;
-+		vdd_l3-supply = <&pm8937_s3>;
-+		vdd_l4_l5_l6_l7_l16-supply = <&pm8937_s4>;
-+		vdd_l8_l11_l12_l17_l22-supply = <&vph_pwr>;
-+		vdd_l9_l10_l13_l14_l15_l18-supply = <&vph_pwr>;
-+
-+		pm8937_s1: s1 {
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1225000>;
-+		};
-+
-+		pm8937_s3: s3 {
-+			regulator-min-microvolt = <1300000>;
-+			regulator-max-microvolt = <1300000>;
-+		};
-+
-+		pm8937_s4: s4 {
-+			regulator-min-microvolt = <2050000>;
-+			regulator-max-microvolt = <2050000>;
-+		};
-+
-+		pm8937_l2: l2 {
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+		};
-+
-+		pm8937_l5: l5 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8937_l6: l6 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8937_l7: l7 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8937_l8: l8 {
-+			regulator-min-microvolt = <2850000>;
-+			regulator-max-microvolt = <2900000>;
-+		};
-+
-+		pm8937_l9: l9 {
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8937_l10: l10 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <3000000>;
-+		};
-+
-+		pm8937_l11: l11 {
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <2950000>;
-+			regulator-allow-set-load;
-+			regulator-system-load = <200000>;
-+		};
-+
-+		pm8937_l12: l12 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2950000>;
-+		};
-+
-+		pm8937_l13: l13 {
-+			regulator-min-microvolt = <3075000>;
-+			regulator-max-microvolt = <3075000>;
-+		};
-+
-+		pm8937_l14: l14 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8937_l15: l15 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8937_l16: l16 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8937_l17: l17 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2900000>;
-+		};
-+
-+		pm8937_l19: l19 {
-+			regulator-min-microvolt = <1225000>;
-+			regulator-max-microvolt = <1350000>;
-+		};
-+
-+		pm8937_l22: l22 {
-+			regulator-min-microvolt = <3300000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8937_l23: l23 {
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+		};
-+	};
-+};
-+
-+&sdhc_1 {
-+	vmmc-supply = <&pm8937_l8>;
-+	vqmmc-supply = <&pm8937_l5>;
-+
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	cd-gpios = <&tlmm 67 GPIO_ACTIVE_HIGH>;
-+	vmmc-supply = <&pm8937_l11>;
-+	vqmmc-supply = <&pm8937_l12>;
-+
-+	pinctrl-0 = <&sdc2_default &sdc2_cd_default>;
-+	pinctrl-1 = <&sdc2_sleep &sdc2_cd_default>;
-+	pinctrl-names = "default", "sleep";
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32768>;
-+};
-+
-+&tlmm {
-+	/* Fingerprint sensor (FPC1020) SPI on BLSP1 */
-+	gpio-reserved-ranges = <0 4>;
-+
-+	nfc_default: nfc-default-state {
-+		pins = "gpio9", "gpio93", "gpio130";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+	ltr559_int_default: ltr559-int-default-state {
-+		pins = "gpio46";
-+		function = "gpio";
-+		drive-strength = <6>;
-+		bias-pull-up;
-+	};
-+
-+	tsp_int_rst_default: tsp-int-reset-default-state {
-+		pins = "gpio64", "gpio65";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	sdc2_cd_default: sdc2-cd-default-state {
-+		pins = "gpio67";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	gpio_keys_default: gpio-keys-default-state {
-+		pins = "gpio91";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	usb_id_default: usb-id-default-state {
-+		pins = "gpio97";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-pull-up;
-+	};
-+};
-+
-+&usb {
-+	dr_mode = "peripheral";
-+	usb-role-switch;
-+	status = "okay";
-+
-+	port {
-+		usb_hs_drd_sw: endpoint {
-+			remote-endpoint = <&usb_con_hs>;
-+		};
-+	};
-+};
-+
-+&usb_hs_phy {
-+	vdd-supply = <&pm8937_l2>;
-+	vdda1p8-supply = <&pm8937_l7>;
-+	vdda3p3-supply = <&pm8937_l13>;
-+
-+	status = "okay";
-+};
-+
-+&wcnss {
-+	vddpx-supply = <&pm8937_l5>;
-+
-+	status = "okay";
-+};
-+
-+&wcnss_ctrl {
-+	firmware-name = "qcom/msm8937/motorola/montana/WCNSS_qcom_wlan_nv.bin";
-+};
-+
-+&wcnss_iris {
-+	compatible = "qcom,wcn3660b";
-+	vddxo-supply = <&pm8937_l7>;
-+	vddrfa-supply = <&pm8937_l19>;
-+	vddpa-supply = <&pm8937_l9>;
-+	vdddig-supply = <&pm8937_l5>;
-+};
-+
-+&wcnss_mem {
-+	status = "okay";
-+};
-+
-+&xo_board {
-+	clock-frequency = <19200000>;
-+};
-
--- 
-2.56.1
-
-
+> 
+> Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
+> ---
+>  arch/arm64/boot/dts/apple/t8140.dtsi | 2 +-
+>  arch/arm64/boot/dts/apple/t8142.dtsi | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
+> index 8d79c9f8a..091b65df6 100644
+> --- a/arch/arm64/boot/dts/apple/t8140.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8140.dtsi
+> @@ -341,7 +341,7 @@ i2c2: i2c@385018000 {
+>  
+>  		serial0: serial@385200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0x85200000 0x0 0x1000>;
+> +			reg = <0x3 0x85200000 0x0 0x4000>;
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+>  			interrupt-parent = <&aic>;
+> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/apple/t8142.dtsi
+> index eb0ffc6ea..b331865a6 100644
+> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
+> @@ -477,7 +477,7 @@ fpwm0: pwm@3a5040000 {
+>  
+>  		serial0: serial@3a5200000 {
+>  			compatible = "apple,s5l-uart";
+> -			reg = <0x3 0xa5200000 0x0 0x1000>;
+> +			reg = <0x3 0xa5200000 0x0 0x4000>;
+>  
+>  			clocks = <&clkref>, <&clkref>;
+>  			clock-names = "uart", "clk_uart_baud0";
+> 
+> -- 
+> 2.56.1
+> 
+> 
+> 
