@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113472;
-	b=1I6bvGqdekeeQty3S2Xym3tjDd3zCrakM+VxKHDs0ITV8r9MpSiYP1g82peHHyAoqHTZ
-	 sD3vLrRQPoq05eOw4d/Ju1thgMKTdh2uulMsDrP1VTC1R5dwa0mADqgavHr5nj80+UHdQ
-	 Sr31nzCeeJhv9JMyAYsP0dSHG1SQizWd2qnylIY2iGoYom9wL6jkf7KJx1Do06eZYy6xX
-	 xvogB37RG9diEhcWZub75tULvGRm753jO+dfxek1JCpegw5QfrEFCs906tPZAo5HSoOfn
-	 6ymoeKlhcOJDmd+yE/IaUClA54wHwrOGT6mRJ5XmjZNoLbTnFAgYb7DDIgUvtp0jL/w==
+	t=1797114527;
+	b=K5U9OyU5W7PXx1VtK+V67n8PQzNtY2juo0hODL8ZeNVcLvEkWR1UBPnzTh0KgUiwbhZt
+	 3IDn1AEEii2F4ojPTuFsZ1qca1wLUFPKFpfBPuUd073vlcTRyEsTamJ8aPXCRRuAGy3FG
+	 ug2GtSNEuoACs6W6NXi5+S98tTdukUeN7sG9F2hlR8ynjN8gOnVyFAOZczcSxI2nlycys
+	 vm6c5zVpSVt+qi7Vm03pT2uhYE0stvM/EHxLwrGXHXC2FN3XXzfZ30bh6tYmOgu+xAONO
+	 YI2bf+3irQNyDcWomd2cGIQwqM9eG5NQYACwnctbG6o6yOSvoqNGwU9t9NXwBxiN8Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113472;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PCpFKz4mwt48V/j676uAWgThwYphFcUf6896Z6QyubE=;
-	b=P9zz7yvC+RFtK3es5BZCdEVT2m8b8xJoIIgYvyeXx7D8UUageZ3r6++0jyasrA2mVnnV
-	 V/6+GuEJZIq131m79IdTAIPXo5EeZoBbnDzwwoj6yxhS72xTBmdLSjyuqkIjE/igNTgI4
-	 5HDLdg1p2GoimpHrf34a2VERuxoNonpPwo768fMDiLJuURzDrsIc6ROCi2+VNh3iCMfrk
-	 xfeg5G8rf5AkFBAYJdNcAd0O8HJ1H1faktegySxn+y+nYWhNI95C2ZScUSgO8kCFNFdQ/
-	 phvY+srlLvPcyqpqyuKk/r0+wLGS7K2JvQgU85eVaPsESJ6PVEfsGNcPm0LlQovEKNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114527;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IyfbdF1WI85Wk/C2Zfu6pYCSM64P9QdsVwEss1RVWRM=;
+	b=4KogTAuvyv6hJDd8kTIPungiyfQts2gxE9yQ9LOX246ZUe1a3lbAOte1eaRWJcAdFbk/
+	 PiQdMLjYg1bAggvalHMox6cBiHnIQrbKXoMmH+vP9o3kWMJ8IdgxP9YeXdFfZHDY/jGSB
+	 YyO5wcplQtWAhYolBCzR8xODrYKTOYnt1jQTJGsThUjTMugh/qwCtEB3qiaV6tbCiCNuT
+	 CgxzwpJzqxZvv1bM20nyJK6TZ3Ts0Rh/lIPHwI71IzplK0/Ku40mr8xb1E8oYPgnzqPl+
+	 bSB+XoWKoOB3XuzyI3ARVGHKlUHmNwFmPwBs8rq9bQUBMf1djdT+omdo3Nyv7OYwoNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vAFuTSJC;
-	arc=none smtp.remote-ip=185.70.43.100
-Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieey8MHk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF82606A31A;
-	Sat, 12 Dec 2026 22:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF04606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vAFuTSJC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797113469; x=1797372669;
-	bh=PCpFKz4mwt48V/j676uAWgThwYphFcUf6896Z6QyubE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=vAFuTSJC8OLsZuMUqIa73IkAPE/y9H+P8BpRaZxvRsM6Jtj3t/ivGI4T0Nf/yxSlX
-	 zyiG8XiudEfZWiwUXNbsu03mL2zgXiaOebJWBBSd6mZDlUhntKbxawCBqynK85XOlH
-	 p4TqZHO8aRXHiKLehrGyaYtfJAXXZNFwM0WYmoClzgMXibHkNrfTaHxPgkFwDueLbj
-	 hoPxjHt7IEK5kgz4k4Xpmx4QUBq5/8v8IPC0+Vqbosk9EfxADeEY3RRxxxak3h4yTm
-	 HMpLpQTqPHvRolroBQ91DJpzfG1k6gjcfrjUXPa4Fg+6UwEXOdckuLmsIcddoITeTE
-	 dFiRWyH4NDNsg==
-Date: Sat, 12 Dec 2026 22:11:03 +0000
-To: Daniel Thompson <danielt@kernel.org>, Lee Jones <lee@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] backlight: add ktd3137 support
-Message-ID: <UNTB3Q6pvBXvfJUGUQGnQ_6mu1Eb29Y8s1XkgbF1AdTCakgnqjqEqnFZNqujxvtCDfbNfUCwCxrY7ZiBo3QGULydQ6YS9eOTaYO8_DLWAWo=@protonmail.com>
-In-Reply-To: <20261117-6768-ktd3137-v3-0-b4fd957e3b00@protonmail.com>
-References: <20261117-6768-ktd3137-v3-0-b4fd957e3b00@protonmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 4a46581a17abcadf27647dad30d801847038e368
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieey8MHk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BDF41F00936;
+	Sat, 12 Dec 2026 22:28:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797114527;
+	bh=IyfbdF1WI85Wk/C2Zfu6pYCSM64P9QdsVwEss1RVWRM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ieey8MHkY/q9zutnzMCw2QEgTw5apF/q1d0aWETyl5A06Lz1Zoi9gwQvfQNa4NKeH
+	 iGvptqO4jxTjjFLbPztq/M6TVrS4RkN10IzD+mh3Vk2babVQ8HM8g7dvBqz1BnOkai
+	 XO942AXBVj4t2H5emLbbM9C4JGOVP6aegL4LLkhyuJhOc/+/8J9OEI0Q611ojERlXP
+	 oXs3JNNzdIglhLn90jLkFL9Z8iesdwUgUSpFBYXRt65O8ZfkjD37bwMXXHUcJfCmPP
+	 7kI5q3Q7hvxEv52w7/c75BYFFe6q41p73iG6+e2YFRtv8yLhzn98K/CVEGHgaMwKct
+	 izGxfxJl1R18A==
+Message-ID: <sashiko-outbox-266085@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next v4 1/5] net: ethernet: mtk_eth_soc: honour
+ the RX checksum feature flag
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gleb Pesin" <dormancygrace@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-mt7620-ethernet-rfc-20261208-v4-1-9c7c415f278f@gmail.com>
+References: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
+ <20261211-mt7620-ethernet-rfc-20261208-v4-1-9c7c415f278f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,27 +61,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 22:28:46 +0000
 
-On Tuesday, November 17th, 2026 at 7:41 PM, Roman Vivchar via B4 Relay <dev=
-null+rva333.protonmail.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: mtk_eth_soc: disabling RXCSUM leaves HW LRO active in
+  mtk_fix_features()
+--
 
-> This patch series adds support for Kinetic KTD3137 backlight IC. It
-> supports linear brightness range from 0 to 2047.
->=20
-> While the chip supports PWM and MSB modes, they weren't included, since
-> MSB mode supports only 8-bit brightness range, and PWM is not enabled on
-> this board. I have checked other Xiaomi vendor kernels, and their
-> configuration appear to be the same as on my board. I'm not aware if any
-> device uses PWM mode with this chip.
->=20
-> This series was developed and tested on the Xiaomi Redmi Note 9 board.
+commit 93620544adaff0c6eaa52cdafdbe919322b65cc0
+Author: Gleb Pesin <dormancygrace@gmail.com>
 
-Hi Daniel, Lee,
+net: ethernet: mtk_eth_soc: honour the RX checksum feature flag
 
-Gentle ping on this series. It has R-b tag for dt-bindings and addressed
-comments from v1 and v2.
+This commit gates setting skb->ip_summed to CHECKSUM_UNNECESSARY in
+mtk_poll_rx() on NETIF_F_RXCSUM being enabled in netdev->features.
 
-Thanks,
-Roman
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index ba0ba0e893098..4d2baee8a6450 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -2387,7 +2387,8 @@ static int mtk_poll_rx(struct napi_struct *napi, in=
+t budget,
+>  			rxdcsum =3D &trxd.rxd4;
+>  		}
+> =20
+> -		if (*rxdcsum & eth->soc->rx.dma_l4_valid)
+> +		if ((netdev->features & NETIF_F_RXCSUM) &&
+> +		    (*rxdcsum & eth->soc->rx.dma_l4_valid))
+>  			skb->ip_summed =3D CHECKSUM_UNNECESSARY;
+>  		else
+>  			skb_checksum_none_assert(skb);
+
+[Severity: Medium]
+Can disabling NETIF_F_RXCSUM now cause HW-LRO-coalesced TCP frames to be
+dropped when HW LRO flows are active?
+
+mtk_poll_rx() processes both the normal RX ring and HW LRO rings
+rx_ring[1..3].  netdev_fix_features() only drops NETIF_F_GRO_HW when
+NETIF_F_RXCSUM is cleared, while mtk_fix_features() never checks
+NETIF_F_RXCSUM and mtk_set_features() only disables HW LRO on NETIF_F_LRO.
+
+If NETIF_F_RXCSUM is cleared via ethtool -K with HW LRO flows configured,
+PDMA still coalesces TCP segments while mtk_poll_rx() leaves them at
+CHECKSUM_NONE.  Because mtk_hwlro_rx_init() only enables IPv4 L3 checksum
+updates (MTK_L3_CKS_UPD_EN), coalesced frames can fail L4 verification.
+
+In addition, mtk_set_rxnfc() checks dev->hw_features & NETIF_F_LRO rather
+than dev->features, allowing new HW LRO flows to be added while
+NETIF_F_RXCSUM or NETIF_F_LRO is disabled.
+
+Should mtk_fix_features() clear NETIF_F_LRO (or keep NETIF_F_RXCSUM on
+while HW LRO flows are programmed) and mtk_set_rxnfc() check dev->features?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-mt7620-eth=
+ernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com?part=3D1
