@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797063592;
-	b=xwcAj0C0wkIBzRcN66WC98xg+XJ+cm7kaT7bI02RDqTOrGvYYaGOGtHStXnxsnWqDC/l
-	 bjfDBXQaIiqzSecNpo1jvbBZO65Zb1i2krQLt3y3oOSEPAa+MysBF1X4UfLmbRnDtEUPn
-	 6F7B/KK1zvUUn8vf54frBieErE5DsVltSx/4ZeWHSS7o0ew1n/Bkd1TBG+PdMQrvVWfpC
-	 /BG9xmub7I9EePe/rzDik3ztCzYKWnvJ1Wi6WwqbR88K1DHEOL/g1MDa+6o5XXIrQ0wg+
-	 vsm1JC9FwtIFIcFGiFuN20xkwHoYNNJGp/3srNE9g3Q9LpkEakGI5nHXZktOqhYGxVw==
+	t=1797063593;
+	b=1YXL/mQBmL3nrWL9KpErd/j3Ev3DOjW6jwTthB/BBlACWTUOhd3nmewPJ6poizjE32J5
+	 /nZQGgkYpYDxkmVESz1PX+Wqp8hg190Em2LhpQM15YQmG3JZnxb8hqcLqkr/+MepTz5Kp
+	 sO5qE7xPQlkEQQ7n3tz39hWqm7O+nQhdsccYUbivoJotRnGHvkQvkhVWflGvqtzNLIc1i
+	 9cWbidx4fo76zAXZE1vAuhUMgdZHnSlCuhUXHCjb5dJttZTnLGBUN+lenB1+ksSA1evgR
+	 AZ2uozyxuBhkLefkvD/1v8M/Htwe6GYEMfVYExrvDSet8s4xDeMNeIdu/Y6RonkBXDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063593;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MebW34kEBdSU4JBPVAd01JlCTzaA+kunfYZu1GIVkU0=;
-	b=ud4QBkfmqH0Rkpg9nTZsYnF3No5yciOFFSWMJR+XZRFQ6AFf2L5DFMiNW/aHvPQnhvqc
-	 Yu8TSn6gfTJvsz8f3ok9/j3IQKpAy1rZ6D8q7RhjXM3laR0vuh3btTaxLeD78LOpGWoDK
-	 8WAwB1qPsyKhWW/ig88ea+uRqvwrxA9SEXgPGYQj5CrKPcdhykJ3700uXyAZMH9W0C8P4
-	 k05OjXTxxMx7KeOX2Vquf+W+Rniw9+3euyHZvtmaFGnoESalxGOOE8ueYC8+QVsTbw8jN
-	 jboB056c7mTjw61bo3m8K8aahGNMtMlPYUP2kKPC4/YHQavWSzz0zct+FZOEq57QR/A==
+	bh=wEKVDdtj1LClrY15sej6dIZfubuhOVT0QJMaA7EP3/I=;
+	b=k3gbHlixmxiP8Yti9rRzse02UfHzj1wVknx/dYPKfIlSd4dhe2T18eXsviHWyrt2Jx4k
+	 RdL4CK2F/F6QKwyDzZdQcuv4bDp5mLTCo3O/vAWvGldkroFCkK0A7b4Pu7ujngnOurbbo
+	 2EhnqY9+dRzW/uUQx0Faq2IAp/rlM6+16k/aTkGrUWC7Sv9S083mLRTCvSrgN1lyutlJc
+	 nlndfyr7jv4bd3yDyFTDfeBxVM+D1gMmsAvj7L7K8UMXtK5/CC7HoaKHCXTFPxGT43Loi
+	 2SVRSTW3mTA6Ky7IAwHiwPNcNcGwrO0tNbOxcUw+z+kOaU9H2rKB795bc8MQQED6pbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckGbUiW+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lt+kNU86;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9D2606A31A;
-	Sat, 12 Dec 2026 08:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918A0606A330;
+	Sat, 12 Dec 2026 08:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckGbUiW+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lt+kNU86
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797063592;
-	b=XlayQMnjLttrRs5GGED5fUx1O1hL+M0U+MqIwwHqwOe2W9R8MNE092tWnH+JebdoUzmD
-	 ZEmxzvKowMFgJEztLbbAv/hTRGo8rcee2QDs+gsoNd8RIVRmL1ulx5OCCgOkA4oVJmYIt
-	 P15JXd9voW/MDxxBTlmLqJc/BUE+lxlTjTbxMsY2imz9QMSExUflkiKdqbXhRwvjxfXX4
-	 F5L0bmLMx5isy8yifVtZRBsp/QN9SlQZMB2+3gxTF8eo4bl2JtnOm5Or1ZlMqc0dWtWWB
-	 7r/dp4wTkPvRMQRRc9C6Zk2L4jzDUyBWKX1/J2cJzGiPuM2X77cCvidQ8H2sIe7YlOw==
+	t=1797063593;
+	b=2yr9kp91Lv7J9qQAZ7RZ4LTLqQozhzaX+Ub1U+vwFxaGv/IHiqZbSdFzUS6yezCbiRUg
+	 NtkbgfMYsiGnX6LAH40O6Vrw3Fm50gAtRW5WzIXQ4ueeLjD1Ie79zsfhoH136QKi6JI38
+	 OLuvx8qR18U9uREKTbAZf5JNWZhfj2eVZd28eULlxQpRfHN/U2GN1C7AfoiG51UNERkwX
+	 Ldbs4FHXJVn77UpVsDAonlt6IIRfD65/VSrtOYVQEkirFqiDhVKbiBWTiUFdbKQE/CNfn
+	 JPbhcJjXngHLN7s0j3vod4tSzVxo6zogzwK285F3cPRJ6/o4GvUb9y1HygelesW0DEA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797063592;
+	c=relaxed/relaxed; t=1797063593;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MebW34kEBdSU4JBPVAd01JlCTzaA+kunfYZu1GIVkU0=;
-	b=d046ZgsB38fRjmYqTKLlOVjE4AcAwgvZsAiXzAK12L66R4u+mGS2peXHLF5Cq8SHVKHW
-	 RnQM1kh2YfaqC97jxPgdo71iqamIPGlPSn1E4rVSYdLUi/9qipS2RxtqV0V3YW4X+Tu93
-	 r8aag7AJDLdTdgDyJ/MreaManjDbAnUEJqh8JZr35s9boPfyUSIIp2gbl0TbIVyxeSEv3
-	 fG3F79cPAEqt7akUzD0d/L25JxuMGrcdfiQPTsCVV65fgWvwpxLil5ati1cEZMOO3RXbn
-	 6Qn8fO/R51l3+93j84VFZlI5NFvOzITUyN9mWJml2ua6lnri1XPUDMZoN1JSpuxgygg==
+	bh=wEKVDdtj1LClrY15sej6dIZfubuhOVT0QJMaA7EP3/I=;
+	b=L8uiMmtvurHP8uSd4iWDw9yJ6Hw+SoJ50F5kwG0BWjSITX5NDYG35jz7CA8xPl2szwDF
+	 whA3dYps7eaZR0ryLHIuaBbLWrogJ9XxGY7hqo07wx1OLW1iCfVHGRMEq6N15MaJvkLbd
+	 lm9wSjGP/VhJU7t8xtNt5pmGVqI6dt31JjBg9I5841aqr9EZ5vYmlKGeEithBDycmU5WL
+	 opJFDsOMFPRPt/latk3qJcbil8IrIlIBOyGc4oiCl3EsSqAu+f5uEfPzRnWlPfwv1+yV6
+	 EFEc/pNI5mbeUsecdSnuVNr9x++4PugZNmJS5sh6+E94rh0Ewf8g3dAapeTqcbfWLVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D3C81F01562;
-	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 099D41F01565;
+	Sat, 12 Dec 2026 08:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797063592;
-	bh=MebW34kEBdSU4JBPVAd01JlCTzaA+kunfYZu1GIVkU0=;
+	s=k20260515; t=1797063593;
+	bh=wEKVDdtj1LClrY15sej6dIZfubuhOVT0QJMaA7EP3/I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ckGbUiW+EDBl1HugVo2Rx/xMz+n0wXanFu3TBIy0adu0cHSDZkf5tPU9m8jDrgvAz
-	 FzKvfOd1i1qt+oqdJr86zWr0W5ylJdW5sx+OzJD+cCJc50csYYH2CmOaERA0o8Xm8H
-	 1qa3f5rALGQiKzV7cEyN8JBgqPW7agTE3k8EScPL56gdLYE5Qjd61bzOmVnLmKTJnm
-	 i/E95O2vs/KEMJh/BCSz+yJq4dh2Nuie5DxeCVtn+C6PvQYKnqxvlEfSUNp4Y4/Oog
-	 N8LQYlzDb1z9O66wfV9sVoeE54Z7dDnCKOPwhFhP2cgD6hTBcA0X36DNObIPidoIyc
-	 VpFZ3oUX7Hfbw==
+	b=lt+kNU8648xmxWHjv9f+Qng3Lklii7MsBFmX0kZdnUKQncl70+jYUOb0S2vsO/qd0
+	 /PF5SYvTBBHzmzymBIVPJhUQze1Wq75zLJheS594CPSDKKyLDSUnSgQ6/6yF7Seq61
+	 ZrwloFKWqHr1xPtSWUdAo7UGFHAYMPS7jdz9C9fgDqURSVOQXdOASOcU++0XPMILj+
+	 tgQwjFONeKRIoDLCUTquZ5YE7I4/5viDGRRWZcfutgUchmisrTqcwxvb8R7CfMPSR7
+	 o+XUrv5QNL5Vvb6JAfg+sRnpTBnrV8k2H7kERJrcD6p/KL7HtnzuIRfiQgZI4m9YAy
+	 N8qFfW9/SM60w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 191B652D39;
+	by lkml.kernel.org (Postfix) with ESMTP id 8667752D43;
 	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 11:19:49 +0300
-Subject: [PATCH v5 1/7] PCI: dwc: Export the multiplexed MSI interrupt
- handler
+Date: Sat, 12 Dec 2026 11:19:51 +0300
+Subject: [PATCH v5 3/7] dt-bindings: phy: Describe CS7542 Snow Bush SerDes
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-cs7542-pcie-v5-1-896fa694d6f6@gmail.com>
+Message-Id: <20261212-b4-cs7542-pcie-v5-3-896fa694d6f6@gmail.com>
 References: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
 In-Reply-To: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
@@ -99,11 +98,11 @@ Cc: Jingoo Han <jingoohan1@gmail.com>,
  linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=878;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=2439;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=GTM2dcmwo0iW4jXggjg5oFsaVaBvkKmvAM9TiaW5zOo=;
- b=DsGPrjzbOzHZm/kTSapOORxRLQIgWtvwaQe4LrBWzISM6Sht4HPdimm3litwP35+F2q0tDFxG
- twfcHzvtRpKCJQiLVcn50Sa3mUV7Mm2IOo4k+euVbSUdZVUn0h+3ndm
+ bh=XyvoRMv9jrNAirimtsrVz4HGlvaTuSSQbPK+rnU+Rg4=;
+ b=A0+Q0P/+/JOceo9ZPq2dZLZVQy4rSf3Z2E9m/BZnfz77dRKaD1Yb7RcCkerIswhHglzd4ax7q
+ Crw0H/Y0M8UDjHZjbAPN5kPiQAyzMvlvtQX+OBWuxpH1mCfG8TM1d3u
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -114,26 +113,88 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Allow modular host glue with a combined application interrupt to dispatch
-the internal MSI receiver without installing a second chained handler.
+Describe three Snow Bush lanes, their shared status bank, global reset
+controls and reference clock. The lane block is shared by PCIe and
+SATA.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/pci/controller/dwc/pcie-designware-host.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/phy/cortina,cs7542-serdes.yaml        | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index bbb02458af58..1d076bb62783 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -85,6 +85,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp)
- 			generic_handle_demux_domain_irq(pp->msi_irq_domain, irq_off + pos);
- 	}
- }
-+EXPORT_SYMBOL_GPL(dw_handle_msi_irq);
- 
- /* Chained MSI interrupt service routine */
- static void dw_chained_msi_isr(struct irq_desc *desc)
+diff --git a/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml b/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml
+new file mode 100644
+index 000000000000..9f7a828ebae3
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cortina,cs7542-serdes.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 Snow Bush SerDes
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  Three Snow Bush SerDes lanes shared by the PCIe and SATA controllers.
++  The PHY specifier is the lane number, 0 through 2. The status resource
++  contains the shared PHY status registers, with a stride of 0x80 bytes
++  per lane.
++
++properties:
++  compatible:
++    const: cortina,cs7542-serdes
++
++  reg:
++    items:
++      - description: Lane 0 programming registers
++      - description: Lane 1 programming registers
++      - description: Lane 2 programming registers
++      - description: Shared PHY status registers
++
++  reg-names:
++    items:
++      - const: phy0
++      - const: phy1
++      - const: phy2
++      - const: status
++
++  clocks:
++    maxItems: 1
++    description: SerDes reference clock
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon providing lane reset and mode selection
++
++  "#phy-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - cortina,global-syscon
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    phy@f00a1000 {
++        compatible = "cortina,cs7542-serdes";
++        reg = <0xf00a1000 0x400>, <0xf00a5000 0x400>,
++              <0xf00a9000 0x400>, <0xf00a0e00 0x180>;
++        reg-names = "phy0", "phy1", "phy2", "status";
++        clocks = <&ref24>;
++        cortina,global-syscon = <&global>;
++        #phy-cells = <1>;
++    };
 
 -- 
 2.53.0
