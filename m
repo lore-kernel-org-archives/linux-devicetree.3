@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086132;
-	b=2gtclKdMFFWifDRYWEe/mJjeF1uMFymI6ofDT8TeCUvyG75SGl4/OelDZHZdDnSLTb3s
-	 qoo8kaGfMbTJdp02F+x6dgiBR6NWEpint7pUf4/XkuhvS31Dql50jErcz9GvJfaI5hAnk
-	 uR7oaEtmcmxT86dISwv9546ifVr2IdulQB2PfLkpnCJmJbY6ykZDAkAcWm7v0IAfZJ+kg
-	 t+NsEH7ZrqI8SfK+vtJV/otIbgKnH4iPUMTEu84f6S4FidbP7Kosi3tFNvLOlMOddZFK4
-	 1rlqZpOgehuG8Q9wSzTvxAQGUFSumwJ7IUF5teT/Q3/rMK6goTzeZqTv6YHokQt+Qdg==
+	t=1797086184;
+	b=LRZHA+gZvICis4GGXzwMSvnwQ0D+lw7reRP7O771AlJvyfu1gPtuEtkuR7+M3QbWIMud
+	 00pIz8pUfxrwpUs32VutPc/btGDWarKLV3ZRsvhVT1cqxI5ZJwTfwSuSgQyr2IC4oaCXW
+	 u3InSZWq5pi0o4TzvCB3DVXm7lcZ4U7sR/Fyk6LUf4diECtdhpzkbuad/RzS2DG+VRW+L
+	 bg5mvydma0H5T/sh2JIudJLl8BUQm9wXgmNVr8mk8rvSDOCxFPfEcRi5F4K0izEVleHBV
+	 2y4v3Eg/OmMS4keO4VVe3D6OGGdsZ5xWo5ZLGa3akgkUMdSNjs2TLQ9KJv3eWEUogGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086132;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mVgn2rwzM/wFHja1w+DgBs1QM45rGrK/8XGrqU5dZok=;
-	b=DBdB7QO4XBt36wY5S56gviDFSZwbUpc+u2BE1WMwhggtPN0y4mA2nXcjcp8ig3eTuyB9
-	 1xkKUzDD+w8KkzC/XMzaZfp5LxeNeMj0IMj/nfW3DesO38c4UQdMbq/MCrUcHmNGIVSWQ
-	 e6FNOslYdXFK/3x2WBqbIQ44fN1pOECpyQGsKBT3qStWbM5RPNWC3amMWPh9YWVV8oahJ
-	 t0TL1ee/3sJw6DdKM0/SUVT1lrfq14gVjA3Zm0DGy+L6G81dytIZhuu+569v6TcqtCPcU
-	 ROhQ/VrjzJ4VkVJVf4dCTSm2sQCUhsSIC/VQFGFNoYCvqNwIaEnCkiRHl9bP6cP2KPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086184;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=A4DqiwF9QKJ/wCX3QKix30TAA+WRjtcivLqHGg4GwsU=;
+	b=MdY/uhX+gL0jDS7QdqjWzkTOE8zi4p/fSh9epyRi8Twr1uV4ZJvdx2wbX2EhB4ObrsJH
+	 zVIOOaSqF0yJ13shDGh9V4dgDePUSj4y2ryt5EVhdhyy9AaRojvzPzGr7+TAMKr3kjDB0
+	 KM2zFAMRSrFxqPmf48Yl3JYIf515pUjeRNE5dyOmtXhPqqYef1+X9k6BHAy4k5DJLCk1p
+	 uc0rEsZVft5+HomGgNPQP+DRuV1j6BzN9RD+ipNd/nOJo21hUB6XeSchj/2S37zDB+Ccv
+	 VtlY/k0w0mV0WeIWwdxU7JXWbGf88Vz0S/YakgbmQ8wBvl4srIM2K7lId5IKfuM/IkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayLF78dF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=e0Mg7brM;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8026D606A327
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEC7606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FEC7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayLF78dF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E1E1F01564;
-	Sat, 12 Dec 2026 14:35:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086132;
-	bh=mVgn2rwzM/wFHja1w+DgBs1QM45rGrK/8XGrqU5dZok=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ayLF78dF/SRectcSHyJs8bjyUYIe+yQb2LszoKQVTiR9FDnNUU/LJthcgl8IYLbzh
-	 PjRtvLfha478Eo4EO7A3Dyh7BinlyL7HSTeqgmfsCy66i3SdjtZORGsix5gQ/8ds5Z
-	 ZudHn1Fh6ogY1LmmjGOVyFb3PsUH9EKxvC7MSyzUpetZw2lrQnIBwPrxE4wHbTzRvD
-	 BBuupFW10sgveAuFnNxJbBcTsn+NLM9MI6bVd+lHmDpz1N8KVXSHp4qUtYRIZ1dnZB
-	 zcFHERjwGzLWAfvnOXUbjHR0Kp3wjKSn4sPHNl/jMGBTDFT8zpaGSxhNBoc5pxYwAh
-	 rpQu3kcX86pgA==
-Message-ID: <sashiko-outbox-265658@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v9 2/3] net: mdio: Add Cortina CS7542 bus
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-References: <20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com>
- <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=e0Mg7brM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1797086174;
+	bh=OOP2ITvLWZUSYKRM2XY81FkJpuIS+v94DqpUnrOz+2A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=e0Mg7brMzgNORf/6kk9v1M2qGSkV6+wSNnq+bKyGa2U0vOMbAJkQCqGb1+e0Suv5w
+	 Vq4gcKvBZMZck5tr5CAlQ/ucUW536SPzGcyx3M+Jb8jx5IUAfWZIUQ8QKt+QaDOB0+
+	 khFkYCVCk/bmMRahwfDYASnfHabtavtt06dbHmrhx9fmTFTVrEoSL2L8wnYroCXH/d
+	 ZvzB4GhOmQKEaJpVgV1a3ua38BjGnTvqmKMrnVxaez6BFmMi9venDbfq8FehbozMyr
+	 Og7p6ZJcNxf87A+WVJN4Qvt9ktnp+6ulUqVeDJFH23s+e0g2VkrnwRhXmsGzdOBz/h
+	 IQhG5r/LVQn4g==
+Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id ABFC21C01BD;
+	Sat, 12 Dec 2026 16:36:12 +0200 (EET)
+Message-ID: <f0dc94628c39b3c0f7169672973bdc2abb6ae510.camel@rendec.net>
+Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
+ newer kernels
+From: Radu Rendec <radu@rendec.net>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
+ Hauer <s.hauer@pengutronix.de>,  Pengutronix Kernel Team	
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Date: Sat, 12 Dec 2026 09:36:09 -0500
+In-Reply-To: <axw15OH1F69w2pRb@SMW015318>
+References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
+	 <axwLkS5ZadCC4ElF@SMW015318>
+	 <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
+	 <axw15OH1F69w2pRb@SMW015318>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,52 +75,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:35:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: mdio: commit message re-adds Sashiko and review Link
-  trailers
---
+On Fri, 2026-12-11 at 11:41 -0600, Frank Li wrote:
+> On Fri, Dec 11, 2026 at 11:06:17AM -0500, Radu Rendec wrote:
+> > On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
+> > > On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
+> > > > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PE=
+RST
+> > > > property") added a root port node, including the "reset-gpios" node=
+,
+> > > > which is now present in both the pcie0 node and its nested root por=
+t
+> > > > node.
+> > > >=20
+> > > > With more recent changes to the GPIO core, the pcie0 initialization
+> > > > fails. Because the same GPIO pin is referenced by two different nod=
+es,
+> > > > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
+> > > > which fails with -517. The error is propagated through the return p=
+ath
+> > > > of the whole initialization stack, making the pcie0 initialization =
+fail
+> > > > too. For the record, this is the (failing) call stack:
+> > > > =C2=A0 gpiod_find_and_request
+> > > > =C2=A0 devm_fwnode_gpiod_get_index
+> > > > =C2=A0 devm_fwnode_gpiod_get
+> > > > =C2=A0 pci_host_common_parse_perst
+> > > > =C2=A0 pci_host_common_parse_port
+> > > > =C2=A0 pci_host_common_parse_ports
+> > > > =C2=A0 imx_pcie_host_init
+> > > > =C2=A0 dw_pcie_host_init
+> > > > =C2=A0 imx_pcie_probe
+> > > >=20
+> > > > Remove the legacy "reset-gpios" node immediately under the pcie0 no=
+de.
+> > > > This breaks compatibility with older kernels.
+> > >=20
+> > > I think we have to go through this way.
+> >=20
+> > Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
+> > driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
+> > time when the PCIe controller probing occurs, the device tree as it is
+> > today (with the duplicated pin reference) should work.
+>=20
+> Yes, we already use it for some phy's reset pin
 
-commit 813a998e6cab5b5c9ed23483dd7c55242d9a4374
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+I tested, and with the shared proxy driver enabled/present, the PCIe
+initialization works as expected. So, nothing needs to change in the
+device tree. Sorry for the noise!
 
-> net: mdio: Add Cortina CS7542 bus controller
->
-> Register a Clause 22 MDIO bus clocked from APB. Set MDC from
-> clock-frequency when supplied and retain a nonzero divider from
-> firmware otherwise. Scale the poll timeout for slow MDC rates.
-> Read the result before acknowledging DONE. Use one bounded poll per
-> transaction and return any timeout to the caller.
->
-> Require firmware to leave the controller in manual mode. On Almond+
-> switching from active auto-poll stalled subsequent manual transfers,
-> including after the slot maps were disabled.
->
-> Serialize system sleep and transfers with the MDIO bus lock. Reject
-> access while suspended. On resume restore the divider if the
-> controller retained manual mode. If manual mode was lost, report the
-> error and keep the bus unavailable.
->
-> Link: https://lore.kernel.org/all/09627779-b27f-40e1-b93a-6092d267e3ab@lu=
-nn.ch/
-> Link: https://lore.kernel.org/all/sashiko-outbox-261883@kernel.org/
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+FWIW, gpiod_find_and_request() (which I mentioned in the patch) calls
+gpio_shared_add_proxy_lookup(), which is defined as a stub that just
+returns 0 when CONFIG_GPIO_SHARED_PROXY is disabled. From there, things
+go sideways because the gpiod_find() call below it fails.
 
-[Severity: Low]
-As reported by Andrew Lunn on v6 [1], review-bot tags should not be placed =
-on
-new, unmerged code.  Should both Link: trailers be dropped from the commit
-message?
+The other important thing to note (for those like me who are unfamiliar
+with gpiolib internals): the proxy devices are created automatically
+for all shared pins; and "reset-gpio" and "reset-gpios" have special
+handling in gpiolib-shared.
 
-Per Documentation/process/maintainer-netdev.rst, links to previous review
-postings belong in the version changelog below the --- separator rather than
-as permanent Link: trailers in the commit message.
+> > I don't know anything about how GPIO proxy is supposed to work, and I
+> > haven't had a chance to look at the code yet (will do tonight and
+> > follow up here). But if that's true, making the GPIO proxy driver a
+> > prerequisite for this board on newer kernels may be less horrible than
+> > breaking backwards compatibility.
+> >=20
+> > By the way, can someone please educate me as to why Sashiko replies
+> > only to a subset of the email addresses in the original message?
+>=20
+> It's depend on a yaml file at sashakio, difference subsystem have
+> difference reply policy. Some subsystem maintainer only reply to author
+> and maintainers.
 
-[1] https://lore.kernel.org/r/2049d255-3438-4862-90ba-af4fb93b50df@lunn.ch
+I see. Thanks for explaining it!
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-cs7542-=
-mdio-v9-0-a51569316896@gmail.com?part=3D2
+Best regards,
+Radu
+
+> > [1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
+> >=20
+> > > Frank
+> > >=20
+> > > >=20
+> > > > Signed-off-by: Radu Rendec <radu@rendec.net>
+> > > > ---
+> > > > I'm sending this as a RFC because I'm not convinced it's the right =
+way
+> > > > to fix the issue. Clearly the "reset-gpio" was kept in its original
+> > > > place to preserve compatibility with older kernels, which is now br=
+oken
+> > > > by the fix. But I don't have a better idea.
+> > > >=20
+> > > > One thing that comes to mind is that perhaps the GPIO core should n=
+ot
+> > > > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes wh=
+ere
+> > > > one is a descendant of the other. But that sounds more like a hack =
+and
+> > > > it can easily create confusion and/or problems when that scenario i=
+s
+> > > > intentional and the GPIO pin really is used by both nodes.
+> > > > ---
+> > > > =C2=A0arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
+> > > > =C2=A01 file changed, 2 deletions(-)
+> > > >=20
+> > > > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/ar=
+m64/boot/dts/freescale/imx8mp-evk.dts
+> > > > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b498=
+9e4985e187d7a2406f5fa 100644
+> > > > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > > > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
+> > > > @@ -819,8 +819,6 @@ &pcie_phy {
+> > > > =C2=A0&pcie0 {
+> > > > =C2=A0	pinctrl-names =3D "default";
+> > > > =C2=A0	pinctrl-0 =3D <&pinctrl_pcie0>;
+> > > > -	/* This property is deprecated, use reset-gpios from the Root Por=
+t node. */
+> > > > -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
+> > > > =C2=A0	/* This property is deprecated, use power supply from the Ro=
+ot Port node. */
+> > > > =C2=A0	vpcie-supply =3D <&reg_pcie0>;
+> > > > =C2=A0	vpcie3v3aux-supply =3D <&reg_pcie0>;
+> > > >=20
+> > > > ---
+> > > > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
+> > > > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
+> > > >=20
+> > > > Best regards,
+> > > > --
+> > > > Radu Rendec <radu@rendec.net>
+> > > >=20
+> > > >=20
