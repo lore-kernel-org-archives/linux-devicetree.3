@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041543;
-	b=rf60ttnlwxlsE+LwKIST9Q6eTewzp/l+Up4/9+dqo8lcVSjqox7EK5ijsregkf1z3MD/
-	 bR4RCwDN6IcBbNJuynGqF+4GmEdqaVsD93LuYcOzkVkovm5W49IGGjskLE4pIgOKX4c/Z
-	 l8G4TCDznT4k4BQxgCCiib39GYH0eK30EPC44Cmp4NvEsGJTK6wrjJPbQ8r6KTIbU5vJY
-	 GVWIep4qHdLfMefjuiZQ9xqBns55/IgZids1OHSuYLMvuQ3PZ1x3fgPIluR36T0Gt8hrZ
-	 2Tp+uVHTZLKQrDOzBBkC4/lkNgY0QjSb0q2Qs6z7o/ODoUojsiwpcnxO4nT+hQTLhPg==
+	t=1797043711;
+	b=kND0BaIbyPzHP8aYGx2fgrgpfQ4fyGkksIlvsO2b+e3ei61GiJZUEQGclL7ZEKhqJ/VM
+	 wMaeiuLguQ27PS2YlVQF4nLrAmQW1Hq/SdxB2EcUepo5wYuk9MC8vvhzaPRrvC7KhH2Z+
+	 1cmnTJ/i6LDTmpYtvXrVCdReLjfe0D5pAZeIY+hVG6JzxOIzM7M88Aux7TRwmEQYv0Qty
+	 amoffImEGgTwoIf5PEG1GBEvDfFZFWapsMURphFXX4UdLTmKs0nsI8idkN5GcAdDw0ZHg
+	 s5CCZWC6unT1AQbl6Oh4QOEo3D+E0csPzHjwGgU7tawCRZw2Z6ZYZ1tVAMlQKZaSWBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qvLJP14s8g120DkEV2KIgmaIAhzeNYcu3DkHyCA78Y4=;
-	b=VeeZaMlAIikly/oZZsLpQKgROwBGLzrkrCdgktQuj0BI9usbU0ogvCLbhej7spvnRKQL
-	 cdUsy4Mjjz5bjYAeW6yUBc0PGPdpHhbhnwLPGTxoKNET/LfvJ0K6CHg00hbZeAdxvKuoo
-	 TaTHUhkZLQMnDpB47Bg794ru0xW68xo1qFBP2atKYCIjW+krUZXJu8BU8/vXAYtfjtyDQ
-	 VrdVlOyaxRptXvv8FLaLkKIDqmbcyb1ltMn6IzBH2wf/0GWUoqlkOPC2a829CGqeJEh2i
-	 TKMe3G3uP+Ur3drMVfbsuT128HVfIB0r+y8mBbVlzVrWDaUzPFdG4fFi54EutiyjgWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797043711;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Hi3jexZo6p3RKD8XTtUbCA5dYbJjhVGfP/VBLxDVE6E=;
+	b=EXFpvky8NpH2//msrCYV1273DSeS6ISIqaxqeCE3JDbUsu27IXd2aZuqybUV6SDZD6Hl
+	 f2myF/8/0s866RMbl+l6nn+AOnPS7P4zZKR6DnS//q2kD4C7teEPvw7G1W+xXTipIrDT3
+	 3dZeq6/CueD72g14K5iI243HWvYd/NrfFQlvd/uujrSX3w9kuiax3BGs8+GGrIyKeDuxL
+	 LlaVmo4fJ+ZM4RJuIDjIjNJt1l66xiAb+eKEhxubZF64PiaK4XecG7SHfIENRaoKnZyXL
+	 pj9c9xBU6fcYpf1IyIwTy7kLomGxhg2bXhrBvYk5SXy5JXXs9UoR8Mjf7If4JVtCz4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKp+lOjo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGLsPT1R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E7A606A31A;
-	Sat, 12 Dec 2026 02:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187C7606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gKp+lOjo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296791F01562;
-	Sat, 12 Dec 2026 02:12:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGLsPT1R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85AF81F00936;
+	Sat, 12 Dec 2026 02:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797041542;
-	bh=qvLJP14s8g120DkEV2KIgmaIAhzeNYcu3DkHyCA78Y4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=gKp+lOjoZLdrVh8HAABRpG65hIIaU+BZrECrwYw1PXZZHI/g71PIDRGY73G3g09dy
-	 tknSb4FTlYOJIFI5u68c5zzRWCUln3boPdvel8p1J+3bw8C2Ma5eySlG8LJz6rDvOc
-	 uWckQU/8C/Ev5N4hYfNLcZUOeV7hj8/PN2K1WZPrJsb/qukjzisLo3b5BrI1NkglvZ
-	 Qx6EoV8vEtx1zsl68+rGKCbHjuYegdWaZlprXyYEnuxBqzPqn669GqLN2c6hXkbvlY
-	 +SxarBNyKo/e1FXOAinIwwJedTAmmH3Oa/2NEuFvMq+uZ/S+5NghfWGIWqc5l7KxeJ
-	 WvVCkUqElFulA==
-Date: Sat, 12 Dec 2026 02:12:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Cc: 3514767322@qq.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, Aurelien
- Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
- Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: add NXP PCF8591
-Message-ID: <20261212021216.7fa1ffba@jic23-hlaptop>
-In-Reply-To: <20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-References: <20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com>
-	<20261211-iio-pcf8591-v1-v2-1-803462724b7a@qq.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797043710;
+	bh=Hi3jexZo6p3RKD8XTtUbCA5dYbJjhVGfP/VBLxDVE6E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IGLsPT1Rr19ufVwt6FUHZ1birivmMcHFg8bGDxxx1QzLDDMZPsdOGxOeEtURvRmq4
+	 P1rqxkfW5HBJZkOAOl02gjYLfF7sDQOWQSY8hIddy+z9Vu2hyjIpb99h2dyfdqIq8m
+	 56Po4Dje33ueU1OcR8mloVDRua6D6KFcdi3QQp/+S3ur0A9PGMH8g6xTEOcSpOuD1H
+	 d27PoO1iBpvs1WYLOPF4A3/q5H7y+tZjNZvIfx6xxgKWCWc6pAj79F6Xu/Jt6wSG0u
+	 l7ItKEpoRSF5NLNywPV+ikTGiRHVeOscGqWO+3U/WtlBttMKQB+ct/PIrs2MEPy8eO
+	 pcgj4lEcIVTWg==
+Message-ID: <sashiko-outbox-264901@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ
+ IBA transport
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Tristram.Ha@microchip.com
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+ <20261211024928.12686-2-Tristram.Ha@microchip.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,57 +61,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 02:48:30 +0000
 
-On Fri, 11 Dec 2026 23:21:56 +0800
-Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] dt-bindings: net: dsa: avoid transport-suffixed -iba
+  compatible strings
+- [Medium] dt-bindings: net: dsa: missing KSZ9477 properties with
+  unevaluatedProperties
+- [Medium] dt-bindings: net: dsa: example usb_eth node fails
+  dt_binding_check validation
+- [Low] dt-bindings: net: dsa: example mdio node omits required
+  phy-handle on port@0
+- [Low] dt-bindings: net: dsa: mdio subnode omits unevaluatedProperties:
+  false
+--
 
-> From: Miao Tianzhong <3514767322@qq.com>
-> 
-> Add a devicetree binding for the NXP PCF8591 8-bit A/D and D/A
-> converter. VDD and VREF are required by the hardware, so describe them
-> as required supplies. The optional external clock input and the IIO
+commit 806b870dc79f2de866bdb6bff7aec20feef528cd
+Author: Tristram Ha <tristram.ha@microchip.com>
 
-Bindings shouldn't refer to linux specific parts (even though the
-directory name includes IIO!) io channel cells matches the term
-of the binding property.
+dt-bindings: net: dsa: add Microchip KSZ IBA transport
 
-> channel cells are documented as well.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+This commit adds a Devicetree binding schema for Microchip KSZ9897-family
+Ethernet switches managed over in-band access (IBA) frames on a DSA CPU
+port, and registers the new binding in MAINTAINERS.
 
-One trivial thing inline. Looks good otherwise.
-
-Might be worth documenting how the channel mapping via io-channel works
-given 4 input 1 output that could go in either order.
-
-> ---
->  .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   | 59 ++++++++++++++++++++++
->  1 file changed, 59 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
+> diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.=
+yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
 > new file mode 100644
-> index 000000000000..d7aa44361800
+> index 0000000000000..88f90f72d7573
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/adc/nxp,pcf8591.yaml
-> @@ -0,0 +1,59 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/adc/nxp,pcf8591.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF8591 8-bit A/D and D/A converter
-> +
-> +maintainers:
-> +  - Miao Tianzhong <3514767322@qq.com>
-> +
-> +description: |
-Drop the | as no formatting to preserve.
+> +++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> @@ -0,0 +1,100 @@
 
-> +  The PCF8591 is an 8-bit A/D and D/A converter with four analog inputs and
-> +  one analog output, controlled over I2C. The analog inputs can be used as
-> +  single-ended or differential inputs.
-> +
+[ ... ]
 
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - microchip,ksz9897-iba
+> +      - microchip,ksz9896-iba
+> +      - microchip,ksz9567-iba
+> +      - microchip,ksz8567-iba
+> +      - microchip,ksz9477-iba
+> +      - microchip,ksz9563-iba
+> +      - microchip,ksz8563-iba
+
+[Severity: Medium]
+Should these seven switch models reuse the existing un-suffixed compatible
+strings in Documentation/devicetree/bindings/net/dsa/microchip,ksz.yaml
+instead of adding -iba variants?
+
+Documentation/devicetree/bindings/writing-bindings.rst advises against bus
+or interface suffixes in compatible strings, and duplicating them fragments
+the DT ABI.  The existing SPI, I2C, and MDIO KSZ drivers already share the
+bare silicon compatibles.
+
+Multi-transport DSA drivers such as rtl8365mb_smi_driver and
+rtl8365mb_mdio_driver in drivers/net/dsa/realtek/rtl8365mb_main.c share one
+compatible across platform and MDIO buses (distinguished in realtek.yaml by
+reg).  Extending microchip,ksz.yaml with an optional reg avoids new strings.
+
+The top-level description also refers to Linux-specific details (platform
+DSA device, conduit net device, and driver rejection on mismatch) rather
+than describing the hardware.
+
+[ ... ]
+
+> +  mdio:
+> +    $ref: /schemas/net/mdio.yaml#
+
+[Severity: Low]
+Should the mdio subnode set unevaluatedProperties: false?
+
+Documentation/devicetree/bindings/net/mdio.yaml sets
+additionalProperties: true, and the top-level unevaluatedProperties: false
+does not apply inside child nodes.  Without it (and child PHY constraints
+as in microchip,ksz.yaml), invalid properties in mdio pass validation.
+
+> +
+> +required:
+> +  - compatible
+> +
+> +unevaluatedProperties: false
+
+[Severity: Medium]
+Does unevaluatedProperties: false reject standard KSZ9477-family hardware
+properties on IBA-managed boards?
+
+ksz_switch_register() parses reset-gpios, wakeup-source,
+microchip,pme-active-high, and the synclko properties, while
+ksz9477_parse_drive_strength() parses the drive-strength properties and
+ksz_mdio_register() parses mdio-parent-bus (along with interrupts).
+
+Because none of these are defined or referenced here, any board DTS
+describing those hardware features will fail make dtbs_check.
+
+> +
+> +examples:
+> +  - |
+> +    usb_eth: usb-ethernet {
+> +        compatible =3D "usb424,7801";
+> +
+> +        fixed-link {
+> +            speed =3D <1000>;
+> +            full-duplex;
+> +        };
+> +
+> +    };
+
+[Severity: Medium]
+Does this usb_eth example node fail make dt_binding_check?
+
+The compatible "usb424,7801" matches microchip,lan7800.yaml and
+usb-device.yaml, which require reg under a parent USB bus node.
+microchip,lan7800.yaml also references ethernet-controller.yaml, whose
+$nodename pattern (^ethernet(@.+|-[0-9]+)?$) rejects usb-ethernet.
+
+Placing usb_eth: ethernet@1 with reg =3D <1> under a USB bus node (or using=
+ a
+placeholder node without a schema-matched compatible) would fix validation.
+There is also a stray blank line before the closing brace of usb-ethernet.
+
+> +
+> +    ethernet-switch {
+> +        compatible =3D "microchip,ksz9897-iba";
+> +
+> +        mdio {
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            ethernet-phy@0 {
+> +                reg =3D <0>;
+> +            };
+> +        };
+> +
+> +        ethernet-ports {
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            port@0 {
+> +                reg =3D <0>;
+> +                label =3D "sw0p1";
+> +            };
+
+[Severity: Low]
+Does omitting phy-handle on port@0 cause switch registration to fail when
+an mdio subnode is present?
+
+On KSZ9897, port 0 uses an internal PHY.  When an mdio child node is
+present, ksz_mdio_register() calls ksz_parse_dt_phy_config(), which
+requires every internal-PHY user port to have a phy-handle pointing to its
+PHY node and returns -EINVAL otherwise.
+
+Adding a label on ethernet-phy@0 and referencing it via phy-handle on
+port@0 (or dropping the mdio subnode) would make the example valid for the
+driver.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024928.1268=
+6-1-Tristram.Ha@microchip.com?part=3D1
