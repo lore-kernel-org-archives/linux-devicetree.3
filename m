@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075405;
-	b=VT/CPfySw99akO9jnmSThYNcgdHfSeEZdKS312exj58t8vi3nii4tuNM8LBl4BPGXwdg
-	 bGWroCXmu+VB2vYmV53Ln6e8i3VnLK7+ev/rdN5yxfXOp6PfxZ43PhX6FmwYBKsNitW4K
-	 t/Yv7/Q5ayE02iZRmZyWlHCptasqYFWwzGve+mEbhSsAJ+PLEAO95Dp6LzP5B5GwWg3Ab
-	 lvH3wk3XHZl4J7OazB80pWMthy1iEZIdwdi34ug5jNLewVI1FnNrIMYF0NNGD/ydiV3U0
-	 yE6dOCp3ibFrwf4gzS/KCvGP0gva3pqHe36bTuS0M6KBfU99neKtXdfdzmFSSG9LDRg==
+	t=1797076257;
+	b=JBlN0BvvCJWtAuv+0DCsc1ptx20kausvFbP49IlD92tRaYVho0sJKJoIJxxS4R4jQ0+C
+	 mnkTX30MMWVSCgEeP/tNlIFo7CsOZvQFJtog+QaU0tImEhkjek8MYhHK3yUFJG8+jcPFV
+	 T9kbjlfC8neYUnQ7+1A3BzLZIxTUnpOLrqILdZ+r60p2xgDt7pjCNI3qLl0b95bEG8iJ4
+	 vTmWClAReQsDyFYBxM0FnO144RbbjdSl/yd+spTUPrFbgIj48BkYLgEvuITYlMeYPpkdS
+	 OV5f9US+Y13cBDwY1rGVF5tJFeQSSwyPybkG01i64KcJGnpbBubFl4GqQDlpgnfQMlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075405;
-	h=DMARC-Filter:X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
-	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:Date:
-	 Message-Id:From:To:Cc:In-Reply-To:Subject:References;
-	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
-	b=4uqH4MuRVzZc8eJ7PCSS2bDFUvXlnb2Z1nKlpUg59bV8oA4g4HkN1qT9N7Gi0I3JHu70
-	 PDVsBDOuIJuTExCQtkpEqeTOWp7teTQonQ5kxzQO8aE+yQvT6Xj70QJIK1KRalSdO7XOH
-	 sOH+B1FsmnqTgwm2bgQHwktDlqkNxlG8RHy2XCuxWCKB5LaZPpZnQfh47HbxjRVistbme
-	 qr3Y6xQz07mmS5yue9bry948n6rDEchw4TZDuCmD2TOGpPUguaAC3xVaTvJCggaM7ObLE
-	 9L+cYmDvtMWOTrBy5nqZww+tbhdI7VPdWSKi9cAfLCzmmtK6SlyUKA7ZPtx9TX3pKlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076257;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PtK8dJJr6t2kRYEKLOGjvlFFfGI9Iy1l8U8M8SPWLhA=;
+	b=eVS3mmp+xZtjiPh1SeV4pgii0Ct0FxSHbwi9jYPoO8dyHH1IyoIj71TgR7L3BmtNGBNV
+	 TjmRf2wnkxqbCtFo++Fqr5LgTLrNMFy+JMG6ON4To/a2/ZbERllvjKGVmX4NB/LwjpwDj
+	 0zC++m3FFGat4vCimTbsGcRVMX4Rd1z0Gq2gHrIyBES1q5O/mW0eDnObF6Lhej+GuS6DC
+	 wC8lpZsZX4Hd6y1eFoUH9gQqrZmHrUpGtThbV+5VU+XFPTjcQVxFI7IxcnHbJbTAVlnWF
+	 hfa3KQ5nsAv/ZlbAcuVAFQrKoiH++ZTSeJY8inPSvXGuUgK4fbTLN8NGEclVaeuUc2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE;
-	arc=none smtp.remote-ip=195.121.94.168
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.168])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6ch9mcc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80790606A325
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80790606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2563C606A32D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fLlzwJnE
-X-KPN-MessageId: 499ab7db-f620-11f1-b8d4-005056aba152
-Received: from smtp.kpnmail.nl (unknown [10.31.155.38])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 499ab7db-f620-11f1-b8d4-005056aba152;
-	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=subject:to:from:message-id:date;
-	bh=qgziXCmYBiYyo36KGH0Fh3zB6AqoaO6wTJOttuUQiNM=;
-	b=fLlzwJnENB2ENYLjVFukoljGaKA7TB3zwSzDzR5wMjy0F/ODvIaLdwGPhVUGpQ6XcWULWGIG9p/av
-	 KqJKzBHaddt3Fvgc1dlsL2aGeB2EBDJrrWCsdQNgNWz/cMOxVheTc81ucyJHydlOT9/my4igO/MpIt
-	 1N7J0aCUPUUydDm+Yda3TZ3xdF62l78GB3Tq6laBTe5WWXvcsF411i1LiGh2gQJAZGQAUodD4SvL2P
-	 ZKNzJVuWCcn7BW/joM4m7tfS/GGSzii/BpjNB5A//bvBPJjz0o2uIvsf0RwxVADMLBlU68IjO7+kQQ
-	 fNzSgBSzjseZ+3G53ezH4dSCMimt34w==
-X-KPN-MID: 33|wOUkdA/gLX4AYGFk+KLh78erN7C5VL0RqcHSkUy91Ga+oNrhlW5Awg/9kbepu+A
- GvKNuW+e/ungHeU8oEW/mukt1ZH72n78MdH82Ur/SIG0=
-X-KPN-VerifiedSender: Yes
-X-CMASSUN: 33|swCGSzsAKmxTT5FPrGcB0pHlWVVCBzHDJYQ1ldvpBiMaCZQgJr6Jk+yUIPUs7mp
- 0AHDyvpnHzDlPWZQ21XHrzA==
-Received: from bloch.sibelius.xs4all.nl (80-61-163-207.fixed.kpn.net [80.61.163.207])
-	by smtp.xs4all.nl (Halon) with ESMTPSA
-	id 4921a289-f620-11f1-bf29-005056abf0db;
-	Sat, 12 Dec 2026 12:36:35 +0100 (CET)
-Date: Sat, 12 Dec 2026 12:36:35 +0100
-Message-Id: <87v74yg27w.fsf@bloch.sibelius.xs4all.nl>
-From: Mark Kettenis <mark.kettenis@xs4all.nl>
-To: Ryan Murray <ryan@aurorasilicon.org>
-Cc: sven@kernel.org, j@jannau.net, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, neal@gompa.dev,
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dj@aurorasilicon.org, ryan@aurorasilicon.org
-In-Reply-To:
-	<20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
-	(message from Ryan Murray on Sat, 12 Dec 2026 22:00:07 +1100)
-Subject: Re: [PATCH 4/9] arm64: dts: apple: Describe the full UART0 window on
- T8140 and T8142
-References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org> <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-4-54315d7a72ec@aurorasilicon.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6ch9mcc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DF41F01562;
+	Sat, 12 Dec 2026 11:50:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797076256;
+	bh=PtK8dJJr6t2kRYEKLOGjvlFFfGI9Iy1l8U8M8SPWLhA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b6ch9mcc7k1I8LjQyQPoO6/2Btbklo/Ak/5xZ0WhNyMNvTiMrU0+gCT1gZH9jFbHX
+	 XapDz34VDI4STNgctUrCC24kpQvRh9q5vMwXbQwtZKKT0fiY4yvC7mUHxAm0z74ixJ
+	 B/devUwAxaogDN/Ifgnx5rw8dSaDI3+VWb/ulg/to92ArBpxsx+uxeqbzv3OtPAKZf
+	 MDARhB2FXbaN9n8ekbpVkfHCGlZUZ6YYHcAYV9Ztu+3kXKLAz0D01EvijGumSPjnPP
+	 700eFjHFcCbydMMY912n4ujScx/MK0Q+qhNqRNk+WhYA0VGGm6dYuEaA2AL0LB2vCD
+	 LthzH30pDeMIQ==
+Message-ID: <sashiko-outbox-265497@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: Add Motorola Moto G5S
+ (montana)
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-b4-montana-dts-v2-2-df7648bf1c51@proton.me>
+References: <20261212-b4-montana-dts-v2-0-df7648bf1c51@proton.me>
+ <20261212-b4-montana-dts-v2-2-df7648bf1c51@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,55 +60,82 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 11:50:56 +0000
 
-> From: Ryan Murray <ryan@aurorasilicon.org>
-> Date: Sat, 12 Dec 2026 22:00:07 +1100
-> 
-> The Apple device trees give UART0 a 16 KiB register range on both
-> SoCs. Describe the whole resource so that the last three quarters of
-> the window are accounted for as well.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: conflicting dr_mode peripheral and
+  usb-role-switch
+--
 
-Why?  Is there anything there?
+commit 4576e1449fafa7ddab2694b35910244e5be61cd1
+Author: Devon Openheim <devopenm@proton.me>
 
-This would potentially just waste page table entries to map what's
-just a hole in the address space.
+arm64: dts: qcom: Add Motorola Moto G5S (montana)
 
-> 
-> Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
-> ---
->  arch/arm64/boot/dts/apple/t8140.dtsi | 2 +-
->  arch/arm64/boot/dts/apple/t8142.dtsi | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/apple/t8140.dtsi b/arch/arm64/boot/dts/apple/t8140.dtsi
-> index 8d79c9f8a..091b65df6 100644
-> --- a/arch/arm64/boot/dts/apple/t8140.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t8140.dtsi
-> @@ -341,7 +341,7 @@ i2c2: i2c@385018000 {
->  
->  		serial0: serial@385200000 {
->  			compatible = "apple,s5l-uart";
-> -			reg = <0x3 0x85200000 0x0 0x1000>;
-> +			reg = <0x3 0x85200000 0x0 0x4000>;
->  			clocks = <&clkref>, <&clkref>;
->  			clock-names = "uart", "clk_uart_baud0";
->  			interrupt-parent = <&aic>;
-> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/apple/t8142.dtsi
-> index eb0ffc6ea..b331865a6 100644
-> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
-> @@ -477,7 +477,7 @@ fpwm0: pwm@3a5040000 {
->  
->  		serial0: serial@3a5200000 {
->  			compatible = "apple,s5l-uart";
-> -			reg = <0x3 0xa5200000 0x0 0x1000>;
-> +			reg = <0x3 0xa5200000 0x0 0x4000>;
->  
->  			clocks = <&clkref>, <&clkref>;
->  			clock-names = "uart", "clk_uart_baud0";
-> 
-> -- 
-> 2.56.1
-> 
-> 
-> 
+This commit adds a minimal devicetree for the MSM8937-based Motorola Moto
+G5S (montana), enabling PM8937 regulators, eMMC, microSD, USB, WCNSS, NFC,
+touchscreen, proximity/light sensor, and volume keys.
+
+> diff --git a/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts b/arch=
+/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
+> new file mode 100644
+> index 0000000000000..654fa17144b82
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/msm8937-motorola-montana.dts
+> @@ -0,0 +1,421 @@
+
+[ ... ]
+
+> +	connector {
+> +		compatible =3D "gpio-usb-b-connector", "usb-b-connector";
+> +		label =3D "micro-USB";
+> +		type =3D "micro";
+> +		id-gpios =3D <&tlmm 97 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-0 =3D <&usb_id_default>;
+> +		pinctrl-names =3D "default";
+> +
+> +		port {
+> +			usb_con_hs: endpoint {
+> +				remote-endpoint =3D <&usb_hs_drd_sw>;
+> +			};
+> +		};
+> +	};
+
+[ ... ]
+
+> +&usb {
+> +	dr_mode =3D "peripheral";
+> +	usb-role-switch;
+> +	status =3D "okay";
+> +
+> +	port {
+> +		usb_hs_drd_sw: endpoint {
+> +			remote-endpoint =3D <&usb_con_hs>;
+> +		};
+> +	};
+> +};
+
+[Severity: Medium]
+Does setting dr_mode =3D "peripheral" conflict with usb-role-switch and the
+gpio-usb-b-connector ID-pin wiring here?
+
+In drivers/usb/chipidea/core.c, dr_mode =3D "peripheral" causes ci_hdrc_pro=
+be()
+to skip ci_hdrc_host_init() and ci_get_role() to leave OTGSC_IDIE disabled,
+while still registering the usb_role_switch.
+
+When an OTG cable pulls gpio97 low, usb_conn_detect_cable() requests
+USB_ROLE_HOST via ci_usb_role_switch_set(), which drops VBUS and returns 0.
+With OTGSC_IDIE disabled, ci_irq_handler() ignores the ID event, so the role
+switch records USB_ROLE_HOST while the controller reports USB_ROLE_NONE.
+
+If dual-role switching is intended, dropping dr_mode =3D "peripheral" inher=
+its
+dr_mode =3D "otg" from msm8937.dtsi; if peripheral-only mode is intended,
+usb-role-switch and the connector wiring can be dropped instead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-montana=
+-dts-v2-0-df7648bf1c51@proton.me?part=3D2
