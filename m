@@ -1,57 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109542;
-	b=lA0xrtwHkqUVA2oiad4ZJYukAhovY7fsMsUiNet0vIg+H5MNddc+vIDFqEpz/LR2y+1R
-	 bdNg72nsPRq/vYD4Lb/8p5j083IRnZxWNhV4n3EM6qgqcN+wXbuXOBWwgCqbOa3XELzvO
-	 NT9G/MvDJIWaz6jitGyl8hzv+XeafWKiHP4xgB/nVeyTgLx4UuV8C93aCpa20eV1dxAdT
-	 15dGK5xZSpmBd6Ve4FNDkMDAFB6tlNGZbhHRoajwQw/nWoffEv8l60aXX7LatAk0v2JLI
-	 t15YcE4R//MN8dG9DOZWMrcsJYhyNOC80j+qwlA4xcH3aWRhAyRDb0sokaN9RZWkN2Q==
+	t=1797109550;
+	b=CTAA40DQ9lpElciWZaE/jC0STcIlwkNux1ojHWt8KP55rUmcCrWDUtY6NBrFiRRXu4ZO
+	 oCj/zIzLzH/XtbbpksdfXZtvRPZUbPwaAVb33HrzqIAu9HS1jFHjTmFjtveA/IgrVxmg3
+	 4TH8wFhZ+XXXepuMcTqPmBpoqsPNv18XmGcFlupuiNUSectrwC4qf4+8V/TN2D6QYTFE2
+	 4t89HPaaAqYqVJYapFzeKxyI8cxyOIBU1ySC/grwwTCnVk19S6XtI5ZGCUZwd38zG/3Qf
+	 F7yVAiXb4uAwe3lNn2ZbszYclBrf+MZrA1j3UwEXkRqZa8KhWtRcow295rlzIrvpziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109542;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NwW5TdZ88RtsnCoErCYA2+OqTyTGMYTE/4J3qKYeIRI=;
-	b=ZSJoLi4Ev802JYsKix4B8P34OblfcSEo8NarYn05D9t8Eq3mO9wezCOGjp63xw+68klX
-	 su9S2gqg1JXXx4uQWbojxPSJy+hVGb8Mp9eIuL65Rm2Vgs5fI4j60IpuW5SsD4C9as9Hn
-	 H6782XPXIqYS6GjmNSblrjbDgdvFwa+hJEclClRwvjYT+GsrGK8K9kxKE2A6Z5wI2ZtmS
-	 B815x8n9PmpInc+7BoQLmeSBVSuoBUi+AgsT/dw1zjUAwoiSyIYd/FSiqP6qCfu9k+82P
-	 PXKtH04uMQjQ/me2kvSHb/NfwqUjZQgvxh/wA4F+U9zbY4NBGbI5jusx+kxWqSSBY/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109550;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Z+zb77MAHYJyRYScTyLKNZi04hkUIeEQDquFub4q4z0=;
+	b=2UfXTkfMIGWIZhD06VDesj090xTTaA/bn/G1HWk24PCVCVOrIThBOW5t3sHzvX83yS9C
+	 dwotFfQPdZD87x74eht0woDILjSRDGtkvGqBEcm1O73vZW0F02thIbQDSnf5EGOf1qghx
+	 M8HT+bnutRA7NvS2GEFNoZBaJs47pIfBxfT4n0Wnbd090Dk45DOW0BHUxg/S2a4FSFxEx
+	 Slz2+uOZo8CR00tefBhM+zMA7v90HQNPGAoElY6G78ze64SRMSb/C59n7OSCvOxuDzxll
+	 D9hhgUdiS+u6NDoRcfQu6mrziSRGE+WRx0NpMrPrCsX1DJGvU6uXAYpDMjXZhTZOcJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9J1+e3K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NU02XRkD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4A2jjjX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E77E606A31A;
-	Sat, 12 Dec 2026 21:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476DE606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 21:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 476DE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9J1+e3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D0C01F00936;
-	Sat, 12 Dec 2026 21:05:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797109541;
-	bh=NwW5TdZ88RtsnCoErCYA2+OqTyTGMYTE/4J3qKYeIRI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h9J1+e3KnlfjMboK9/iO1CLSTpEpuDPdRD+wnVPwgbu1e2YfY9JSyNQjEM4yd773J
-	 imILoi5U2JjJVlVAT9hdX4NASLHOzhE0Bwmf8fbzmA2WBg/RqAJJPStzcZvTsr/Rpr
-	 z3Zrp7B/6LKBQ9Vxi4aATCLPqYn7TvI95tt78dlBytxaES2yZm137q/gvU6ZRIgpCt
-	 H0f86D7eQ4UyIvtC/ZHRACyUdCX2c8qJSILtJu69CRp0PupyBCxp3rX8k8HpYo25dw
-	 pOfcdyCdP7zrPlXb12onyiCmHWjcZF9gk37oKH7YgviWi1m/094kyon3ma1+4/GtVm
-	 PEZi+HUMq2WnA==
-Message-ID: <sashiko-outbox-266017@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH NOT FOR MERGE RFC/RFT v2 18/18] drm/meson: vclk: debug
- register dumps
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261212-aml_pll_clock-v2-18-e23b60e8a3d8@aliel.fr>
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-18-e23b60e8a3d8@aliel.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NU02XRkD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S4A2jjjX
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaUmY3860086
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 21:05:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=Z+zb77MAHYJyRYScTyLKNZi0
+	4hkUIeEQDquFub4q4z0=; b=NU02XRkDo4sriyAVP/m3FCWTSN5Z9sMcXzzto60x
+	pR3tT9jzgS7G7zJztqwqdqGAyTkIIoZXCXImy7rdaatDJ+W8Yc93V8v0O7PQarV5
+	yyICnHuuw+8RxVvPlF+JNbuua6Zge6lmdm/mI2HblYkMXcsb0SxEeqtIr7wDp3sf
+	tA6j0e9bVd6JDCvTxlPI7NLBfCiHJ6vZ7XVJpGAp7OjPdjJknZjpWrvg6Uw3is12
+	VjRM1grIfF/76305ycCNKoIOyWbLAumy/ZsITDKNQNoBuATYDNZD5uEbVVCW3yqp
+	uB598sPcY5xhcCozeaOyA1sqa5gwPqmyUl5Xnuhq8idQmQ==
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygd9eaq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 21:05:48 +0000 (GMT)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9210ad74fdeso38325076d6.0
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 13:05:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797109547; x=1797714347; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z+zb77MAHYJyRYScTyLKNZi04hkUIeEQDquFub4q4z0=;
+        b=S4A2jjjXsbn+Da7lm3+l8whf8MCxBd1Ffg2xz3BBEQvhMdFCHej3jldG5NoBEE1WFE
+         vtA6XVi2CGbQKvtDJ6NE0PfXOmH2mknc0x3y6rWTS8HScpoFAy5axJlFY5olSath7Urf
+         YsuBEHYKGHa7SOr6qgSWcUJsRkS9dkKnxaU7NpdLVRz/qmn4j/iWnhqAwKnGlQJLaYl7
+         VuU1i5Wj1aTeMjp2zvHoNEg+bArykhqUqEHKP76iblrS4hUOTQooOfnG3RV9bRit2dpV
+         TkDpRHQJ1uJCgLcrp/nh+Qwvpgea8Qf2PCp7BqO9/3IMMKzLBIWkKHhbHnbZC9gfwaWE
+         6XeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797109547; x=1797714347;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z+zb77MAHYJyRYScTyLKNZi04hkUIeEQDquFub4q4z0=;
+        b=Nzz1CDXZDAuHUDPBvEACjZLJVhh3YqseOY6rVhzee6l5E0omsds/lnXZh0sgD2H5cj
+         fKVe8zxg9m9Qcq3VDfL2/dArfqMerPbJlFE3kCEmGvMSmKEbc+JdPE/Xy3WLjq/Dap54
+         x6pxOEumyHjrF9gllg4peFkkphH6yaZ5KgbuuUcw3WQz63Q1cnNugHTlEJ64MOri4DIZ
+         mH/ymsY0x4AjzWhNG2wkR2IahdZqhnvIJ+2OZRkHM5O86R4CA/rcHSPEeowxmqjMfxK9
+         qsBpyieOeS7XmutrVDfmTD7ODvjKw5fdrN58XwfygCNU8xmWcDZbWthG9nac49Y2gHTt
+         mVHA==
+X-Forwarded-Encrypted: i=1; AL+hErFRWo24iVTz+7QciVJ2j8ch9R0oAY9m2+qhnwo2Nhns1xexihaWqbnFetxsnjL8TwFpqNEWRTANH+he@vger.kernel.org
+X-Gm-Message-State: APuU4Z9smDuDdYzTEBFHX+WLZ3O87UmhYvhVH2UulLSS24ZC73pPBoO4
+	UxOhwjUv0paz47UVLZvSXWb+wrfDmH0qtC2RQzfU4RTTpZK4e0/w5EHwJQepi1pA8KWt/5pUEp3
+	lORcaq1QoXWjXrQ4xGN9SokBKwqoTgySt5+FJJbBm/pgma4nBFcgMN2NYiMC06AsBvqX2lhji
+X-Gm-Gg: AZFdTZfkv/VjyC4/hNuKnnB+eXi9TisOghBhW/5fanQ7uZbYG65tW3UOlzmGUGFs95i
+	p+3Id24vdYJzILNAsM6Z15B8KpYzsU4Dp+G7n9mgHwgjSQ4pYKxL3fySRsESp5uEVHRnDUSQOyU
+	G3wrlW6Ne094I4VncL2NHcdXL2tuFgU+x1sPwVcfrW3n57mFU/q4HLMbCuhZg6W5mF1LLxTr4Z1
+	PKEygxP050TE7HJl/6IWY4XhOoTaixnbmNBfx2wY7AJU59O1825/T7KuU/KHFM3LVLUlxzugzpm
+	dDxwAHhMrbaMuGqpPdOb5iPXcw1p6nOJuCZdjJ4Uw6DFq0TUAhZ311tK2tnyZABQoM2z18L5MdX
+	GEDTL9Ka2hQ/PXNNFK+kYJT1TEivhSCnH6xysH34HPBgXvI8b9qZXae0VHdL/mhNgA2JqJC4Q
+X-Received: by 2002:a05:622a:1e97:b0:55e:b05f:2e13 with SMTP id d75a77b69052e-55eb05f2eb3mr14668721cf.73.1797109547309;
+        Sat, 12 Dec 2026 13:05:47 -0800 (PST)
+X-Received: by 2002:a05:622a:1e97:b0:55e:b05f:2e13 with SMTP id d75a77b69052e-55eb05f2eb3mr14668371cf.73.1797109546768;
+        Sat, 12 Dec 2026 13:05:46 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61c362fc9sm608414f8f.52.2026.12.12.13.05.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 13:05:46 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:05:43 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: marco.mattiolo@runbox.com
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-input@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        David Heidelberg <david@ixit.cz>
+Subject: Re: [PATCH v2 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
+ touchscreen support
+Message-ID: <kgzf3eay6iaafhc3r6uddslfupo7tsqqhjrbvgb6gimrg7h2f2@r6pfpqtyqzkn>
+References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
+ <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,187 +126,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 21:05:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA4NCBTYWx0ZWRfX6oMaFQzCStbS
+ /KaMR3lBQQMOGMmwgYMmZoE0j/7GHSY0ZAXYDIrchdvX4/Kdmw5DqeggBeyDThP+5CF/T1Mcyx3
+ xhVsA1aFA1aYjAwfo6fv/Bxu4HVU/fpDK2W/XZWfe4UYx68j/7mVEJuQRT535ypDH0FPVCeJXNI
+ tp/v3IWq6qcf7u7njU25tyw2zpRrLMLSM96p9ibWnFcuczGjTCgJWVIqivYTagjvcz8wPNBAvgf
+ Q5EYqWYl6sbwrj7hBFxAtyU47oVqAdfPUnlxlZG5IsMqLwO8rveNeJI5uOnYC8IWCIJ9irrk/uO
+ ag0du6V+M+tlfM15nMzfgFUNIA0Ijw7MLohw7pHzBxxYWdQ+fufBCZi7unicdIcw29PDUvsHnlf
+ WeZXqltUwkWfNCs85HbG342zejw/aqc6RGOE3r0uMtSWDKVifrcPq9+xn/F/1WgVGHnO/OhaXAB
+ 5TRwbnkyvugEQPbM0nQ==
+X-Proofpoint-ORIG-GUID: Z97zuvSBXG22nyET7qBTvy8aCFXT08Fi
+X-Proofpoint-GUID: Z97zuvSBXG22nyET7qBTvy8aCFXT08Fi
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1db72c cx=c_pps
+ a=UgVkIMxJMSkC9lv97toC5g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=7DrQrguiAAAA:8 a=EUspDBNiAAAA:8 a=p4HHUup9k92wg9ds5yoA:9 a=CjuIK1q_8ugA:10
+ a=1HOtulTD9v-eNWfpl4qZ:22 a=5p0t1moz68ydotlU2Z85:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA4NCBTYWx0ZWRfX7CohhdWcpeCJ
+ 9QMl3xxhT1h1gFllUdUXsesxlcui7dhA/b2Bo79k6G5OOe7mQr/DHQmkUvyjgLt3dOSxJQ4nhva
+ O0Trp1OYeL3u6ImLGPVcZ5W/ztLAZCQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120084
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/meson: throwaway debug commit adds dev_warn() dumps and
-  raw HHI reads
-- [Medium] drm/meson: unconditional dev_warn() debug dumps flood kernel
-  log on modeset
-- [Medium] drm/meson: uninitialized pll_params OD fields on failure in
-  meson_vclk_set()
-- [Low] drm/meson: format mismatches and wrong label in
-  meson_vid_pll_set() dump
-- [Low] drm/meson: unused HHI_HDMI_PLL_CNTL7 and incomplete G12A dump in
-  dump_pll()
-- [Low] drm/meson: wrong VID_PLL_DIV_3p75 multiplier in
-  meson_vid_pll_set()
---
+On 26-12-12 19:23:21, Marco Mattiolo via B4 Relay wrote:
+> From: Marco Mattiolo <marco.mattiolo@runbox.com>
+> 
+> Add support for the Samsung S6SY761X touchscreen controller connected
+> on I2C bus.
+> 
+> Suggested-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-commit 210cdaa0839d75dccb1b6eb35a33069a91184f43
-Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
-
-drm/meson: vclk: debug register dumps
-
-This commit adds temporary HHI register definitions, dump helpers, and
-dev_warn() logging around VCLK and CVBS clock configuration.
-
-> This commit is for quick debugging only.
-
-[Severity: Medium]
-Should this debug-only commit be dropped from the series before submission?
-
-Beyond being marked for quick debugging, it re-introduces raw HHI register
-macros and direct regmap_read(priv->hhi, ...) calls into meson_vclk.c,
-regressing the clock-controller separation from commit "drm/meson: vclk:
-convert to CCF".  Clock rates and hierarchy can be inspected through CCF
-debugfs (such as clk_summary) instead of bypassing CCF.
-
-> diff --git a/drivers/gpu/drm/meson/meson_vclk.c b/drivers/gpu/drm/meson/m=
-eson_vclk.c
-> index 9eebe06dbf3dc..0faecf211c3a5 100644
-> --- a/drivers/gpu/drm/meson/meson_vclk.c
-> +++ b/drivers/gpu/drm/meson/meson_vclk.c
-
-[ ... ]
-
-> @@ -139,6 +156,9 @@ static void meson_vid_pll_set(struct meson_drm *priv,=
- unsigned int div)
->  	}
-> =20
->  	parent =3D clk_get_rate(MESON_CLK(priv, HDMI_PLL));
-> +	dev_warn(priv->dev, "clk_hdmi_pll rate: %lu\n", parent);
-> +	dev_warn(priv->dev, "mult: %d, divider: %d, final div: %llu\n", mult, d=
-ivider,
-> +		 DIV_ROUND_CLOSEST_ULL((u64)parent * mult, divider));
-
-[Severity: Low]
-Should mult and divider use %u instead of %d since both are declared as
-unsigned int?
-
-DIV_ROUND_CLOSEST_ULL((u64)parent * mult, divider) also computes the target
-clock rate in Hz passed to clk_set_rate(), not a divider ratio, so labeling
-it "final div" is misleading.  In dump_pll() below, CNTL6=3D%08X also uses
-uppercase hex inconsistently with %08x used for all other registers.
-
-[ ... ]
-
-> @@ -149,6 +169,40 @@ static void meson_vid_pll_set(struct meson_drm *priv=
-, unsigned int div)
->  		dev_err(priv->dev, "Set rate vid_pll_div error: %d\n", ret);
->  }
-
-[Severity: Low]
-In meson_vid_pll_set(), does case VID_PLL_DIV_3p75 compute a /7.5 rate
-instead of /3.75?
-
-Commit "drm/meson: vclk: convert to CCF" sets divider =3D 15 and mult =3D 2=
- for
-VID_PLL_DIV_3p75, matching VID_PLL_DIV_7p5:
-
-drivers/gpu/drm/meson/meson_vclk.c:meson_vid_pll_set() {
-	...
-	case VID_PLL_DIV_3p75:
-		divider =3D 15;
-		mult =3D 2;
-		break;
-	...
-}
-
-drivers/clk/meson/vid-pll-div.c defines /3.75 as VID_PLL_DIV(0x6666, 2, 15,
-4), so mult needs to be 4 or any caller requesting VID_PLL_DIV_3p75 gets
-half the intended frequency.
-
-> +static void dump_viid(struct meson_drm *priv, const char *tag)
-> +{
-> +	unsigned int v0, v1, v2;
-> +
-> +	regmap_read(priv->hhi, HHI_VIID_CLK_CNTL, &v0);
-> +	regmap_read(priv->hhi, HHI_VIID_CLK_DIV, &v1);
-> +	regmap_read(priv->hhi, HHI_VID_PLL_CLK_DIV, &v2);
-> +	dev_warn(priv->dev,
-> +		 "%s VIID_CNTL=3D%08x VIID_DIV=3D%08x VID_PLL_DIV=3D%08x\n",
-> +		 tag, v0, v1, v2);
-> +}
-> +
-> +static void dump_pll(struct meson_drm *priv, const char *tag)
-> +{
-> +	unsigned int v[10];
-> +
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL, &v[0]);
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL2, &v[1]);
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL3, &v[2]);
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL4, &v[3]);
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL5, &v[4]);
-> +	regmap_read(priv->hhi, HHI_HDMI_PLL_CNTL6, &v[5]);
-> +	regmap_read(priv->hhi, HHI_VID_PLL_CLK_DIV, &v[6]);
-> +	regmap_read(priv->hhi, HHI_VID_CLK_DIV, &v[7]);
-> +	regmap_read(priv->hhi, HHI_VID_CLK_CNTL, &v[8]);
-> +	regmap_read(priv->hhi, HHI_HDMI_CLK_CNTL, &v[9]);
-
-[Severity: Low]
-Does dump_pll() miss the seventh HDMI PLL register on G12A/G12B/SM1 and
-mislabel the registers it dumps?
-
-In drivers/clk/meson/g12a.c, HHI_HDMI_PLL_CNTL0 through HHI_HDMI_PLL_CNTL6
-span 0x320..0x338, so stopping at 0x334 omits HHI_HDMI_PLL_CNTL6 (0x338) and
-logs G12A CNTL0..CNTL5 under off-by-one GXBB names CNTL..CNTL6.  Meanwhile,
-HHI_HDMI_PLL_CNTL7 (defined as 0x338, which is HHI_HDMI_PLL_CNTL_I on
-GXBB/GXL/GXM while CNTL7 is 0x33c) is never referenced.
-
-meson_venci_cvbs_clock_config() also calls dump_viid() and dump_pll()
-back-to-back, redundantly reading and logging HHI_VID_PLL_CLK_DIV twice.
-
-> +	dev_warn(priv->dev,
-> +		 "%s CNTL=3D%08x CNTL2=3D%08x CNTL3=3D%08x CNTL4=3D%08x CNTL5=3D%08x C=
-NTL6=3D%08X\n",
-> +		 tag, v[0], v[1], v[2], v[3], v[4], v[5]);
-> +	dev_warn(priv->dev,
-> +		 "%s VID_PLL_DIV=3D%08x VID_DIV=3D%08x VID_CNTL=3D%08x HDMI_CNTL=3D%08=
-x\n",
-> +		 tag, v[6], v[7], v[8], v[9]);
-> +}
-
-[Severity: Medium]
-Should these unconditional dev_warn() dumps use drm_dbg_driver() or
-dev_dbg() instead?
-
-Every normal HDMI, DMT, or CVBS modeset emits 6 unratelimited warning-level
-lines via meson_vclk_set() or meson_venci_cvbs_clock_config(), polluting
-dmesg and breaking automated tests that treat kernel warnings as failures.
-Any local user holding DRM master access can also trigger this repeatedly
-via DRM_IOCTL_MODE_ATOMIC or DRM_IOCTL_MODE_SETCRTC.
-
-[ ... ]
-
-> @@ -555,6 +614,8 @@ static void meson_vclk_set(struct meson_drm *priv,
->  	unsigned long long rate;
->  	int ret;
-> =20
-> +	dump_pll(priv, "before");
-> +
->  	/* Set HDMI PLL rate */
->  	if (!od1 && !od2 && !od3) {
->  		pll_params.freq =3D pll_base_freq;
-
-[Severity: Medium]
-Can meson_vclk_set() read uninitialized stack fields pll_params.od1,
-pll_params.od2, and pll_params.od3 when meson_hdmi_pll_generic_set() fails?
-
-In commit "drm/meson: vclk: convert to CCF", pll_params is declared
-uninitialized on the stack and meson_hdmi_pll_generic_set() returns void
-without setting od1, od2, or od3 when meson_hdmi_pll_find_params() fails.
-meson_vclk_set() then reads those uninitialized fields and programs
-HDMI_PLL_DCO and its OD clocks with the unmultiplied frequency and bogus
-dividers instead of aborting.
-
-This is reachable on a non-VIC DMT mode with MEDIA_BUS_FMT_UYYVYY8_0_5X24,
-where meson_encoder_hdmi_set_vclk() halves vclk_freq without matching
-halving in meson_encoder_hdmi_mode_valid().  Returning an error from
-meson_hdmi_pll_generic_set() and aborting meson_vclk_set() on failure avoids
-both the uninitialized reads and misprogramming the PLL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-aml_pll_cl=
-ock-v2-0-e23b60e8a3d8@aliel.fr?part=3D18
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
