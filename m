@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059139;
-	b=4EjgKz1h+/PRDNEbTPcwOWt66dU4CwWKhGXyFFP3adGUT7kz3INBVeC2R0xiRDy2hB/8
-	 X3l/2eLz2lz4ykHZNOG8P8nbopYisF7vs5KyZSU/KObkZXTPK2pMw/kMoqPKxANEuzcbi
-	 AhH7L7rmmJcSiR9LvLMAK8OOaRhcrFcvnxkZD26OTasEUtSHUQ6oroXSFw8GuZWE7XMxY
-	 79HiwhDX4O/Nok6SxGeXz7cIawQj86v8BDdP6nAnhR7SRlFbqDlLAZoQI5WuzYJFHiHgh
-	 i3slvAUa6DIfeuVUdI5u9rNUZUFDbaVuJXnAiIWWQ3REuF8g8uxXCXHTCHddq8tAJTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059139;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v+8T343cUyOXcprSsWT9uMzPzWJJXLlzdpO4neZ9Kko=;
-	b=FX7YQN9uxe2bl2dWbuQ6qK2HFLtSqfDkYQYqrN0pB8zn0zW3uxNpJEqiRI1D0BZt8lcK
-	 VnuttbMOA5LxsJwjabMTPRKGZtUeKq3QDu8y0rk/rlrP4FG1BxZm9iFaXX7eH0J06sZpo
-	 jZWU/YZm30i0HHaIAcaWyYlSE5vHLyYsTsEjWgR+UxgazTKSBtw7SRFkQ9hWgXj2HPbz/
-	 /eK8RLfJVA7FM6hr/RllM1KQTxPENG065R5eubvcFuHbnK7/acMCiN2i2I55QOcGwx8hU
-	 PAF/FQLBz5IoTnQ99airLrbPVZyPxZ4nZ/SA+Gm0hl5ZW0oYOWYJDUzkfAhcUbnZJPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXBYlotD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797059161;
+	b=k+o9lJZQ4JOK9g/k698NMeatVDsclXhiTMFoKKS8oyH1gAP9p2SFtZMR6xw+SKWVRQyz
+	 mGTzBWgmx31fcvAvhf5vGXaGZbwIy6v6/l5vTf3r3MT+3/u+ZPpZbmrKW2h+JEteFojJN
+	 lhKwK+/jDqCj44ltrU068UFRw6RsRL7/RTqDO0+kDociHUCQUVP0dNLle/Ki0EGhmi5QI
+	 c3YCwP4/ucpsvzur+X9f5eJ10xdDUlm/iEYK/FKuWKKtNzVERswbvp/e2YF6XDVD69Tix
+	 eFRViJoOFY7IqPykDiVdpVC2dG70Tm7VMHHUsLdtOdXUWPupmUfFv8e8xR3IB8F2v4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059161;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	b=1evxSgK1Pm8xtvZbyMbfyPl7BQNv7LQI4cInMFq19z064o+IkAQCsO9xCM/vcUftBEt+
+	 +tbzq53Jjb1LSWniaOZ5zr04lVtzo5C9jPFHkt+PpM253oKNMpIGKr79W4LCXw/NU5St/
+	 LIurVJoQTnVrmxSRCB9kmhRCWUbpfY78gCdm1F7Ipj15icRqvJ2Ptl6VycHiOallAlRIj
+	 xoOo2Kym8hr5LhJtr0xqCiJd/xUshU4wuj/P+0JdP9/ys+eO6FM7ZivahztlMLn7RxeNS
+	 VQ4OTEKiAdJNQm4poaSH7+QBYMxApiHdWcVlaNNEgVRo2h1NJ31V5jSJyawKWKWvEEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKnkjMgL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B4606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 07:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A73606A31A;
+	Sat, 12 Dec 2026 07:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXBYlotD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273D51F00936;
-	Sat, 12 Dec 2026 07:05:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKnkjMgL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797059161;
+	b=Tn60dCZOxblVhg/MiqclLLEg36xgfVZqBaN1nPfotq0FvjYNgy/njsYEa2YrNRhyqzBU
+	 woyHRuViWKWPbP3QwHH3X8Z9Kb6PWZACrZ/KluJpWVN7Dc5ygOqb9r2i7MduofJMo5UAs
+	 CDko15UFpGors1c3Re9xDkQMSh0SjRCkUrlHTU7VYsyhQAXCQYprLFbwzr9dcArBpFRfb
+	 NhQROeOdH6z/JCNeZONWdcy1tez8Z9NykThvTzsXnEPPXq5jBsFbKGQVRssnGhazLY1Hg
+	 Wb5m3NivWq+5rkt4Vj1O7fAVr9PaT0kSbKpORt537QosnDHWrb2fTLDj7kXus3zZqtA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797059161;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	b=PdQuElWA+U11MJjKgavxvpbMAP56MSN674Ur7bKWeet+3StoKbcElgcPsoz6kcTYtWKe
+	 +5+U24Y0dxoRYMxGORDhvOXe8hsX5n60f+GlRrHZMJzq+87Z32rXt6ma5sARQgKM4Fasa
+	 jKaMQA0JNXH1z/UrSk2qoCu70LduAmc1cH5qKyGAmD+EnAwFrvjm925e0YBLCyE73Teiq
+	 IZ4bMyTW9cbDZ5eYkHIobFf28aYNZa6SCobzvNO3+FagKnvPIGq1xlYaNZeyqdCMiXfjz
+	 qR563PI9P/x/OWxB7tFpHqHUH/2Ka5KtEe0ew+MVLWLY1eCbQdfTzZ6dKwN8ebThxDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B313F1F00936;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797059139;
-	bh=v+8T343cUyOXcprSsWT9uMzPzWJJXLlzdpO4neZ9Kko=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZXBYlotDPaZZN7Q+43h6fenRbwxci9xtfnSdfa5TIf3k9BTTkCYbJz/a7bkkQgMnu
-	 HJ3SrzLE+YtRqU1dB3FqSANAlIWebhX3i8xkxkcVoVcZiBxawTXXEIUVw6w8kWcyhU
-	 Sr4jdJPbTfE5EL91Op2exNBd9P0WInQstCa/lYviM36Buine6Z82J0t80uZUOS2Q0i
-	 oH2zlXkO4qOu4I458xPk3oaUIhBs6miPjzr+P/pCkBBcbOOAqhew7uLwQt7rkSFzHn
-	 hijAoamMiMYiEczyjAmj5+F+raar6d+n2183LsrexPgNVHX59NydGr/46+ahUOGa+4
-	 1IAj247KIJE0g==
-Message-ID: <sashiko-outbox-265150@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: interrupt-controller: Add Apple AIC1
- binding and Makefile
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Shashwath <shashwath.manjunath@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-b4-n94ap-dts-v1-2-01c7eb3459b1@gmail.com>
-References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
- <20261211-b4-n94ap-dts-v1-2-01c7eb3459b1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797059161;
+	bh=anJTZ7uRBhC2GSM7ozYVclMpDpf4aeLBDEKbbOcpBGs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IKnkjMgLLZEcX8bo4+eE1alhtggmP/D6gUhBHcTI7z/+Nt9KCzRoH3z+FrfHgl3de
+	 IUr/8m1jeCw369OxOOICzgjcUGu+eUpXdn32ApCCod+Ie7XhRDLlzYQaNPmQmfINDw
+	 TWNGvz2HphbTN7x8NDttvbctB3VuKqfhpZVgRuBqoFc4RldW+L+CmiE7H8NrW7WnWa
+	 P0yhaLtIv/ecsKu700PJemHSeSfQQkGSgzgGNHiOfd3i0Z9rp7fRPvmDQiRxCHq04P
+	 Hi74lOs4g3O0SRrQkje4pNds7Rg1YL3a/dtg5AwDGNMpcCpWlTXwu5dejIhI8giTtj
+	 5j+B/ShBNoiRw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1027352D00;
+	Sat, 12 Dec 2026 07:06:00 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v2 0/3] Add MSM8937 ADSP/LPASS remoteproc and APR support
+Date: Sat, 12 Dec 2026 08:05:58 +0100
+Message-Id: <20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,120 +83,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:05:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3dziXAtLY3PdxJTiAt1kY4sUE0sT49TENFMloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loA5pJIL3AAAAA=
+X-Change-ID: 20261211-msm8937-adsp-c38d4943eaf5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797059158; l=1039;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=iYQFJINDTJzFM/jjpi+ZcjVgXWFHTnpZKmOq4v154bE=;
+ b=sIvR28xoXrxCdlYN7EL/dAB0U15vCbUSzBgCHjlITh0PgbcWG8oZ9O3fYyepLIWKmIYkhwwdX
+ WTL6SoFm0r2CAqHCyEXaUC0kYverDhQb0uW9rUDxp2DGM3af5kjVzF3
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ARM: dts: apple Makefile is unwired from Kbuild and lacks
-  SPDX header
-- [Medium] dt-bindings: apple,aic1 uses unregistered aic prefix and
-  generic compatible
-- [Low] dt-bindings: subject repeats binding and bundles arch/arm DTS
-  Makefile
-- [Low] dt-bindings: apple,aic1: unused apple,main-cpus and missing PMGR
-  clock/PD
---
+Add remoteproc and APR support for the ADSP/LPASS Hexagon core on
+MSM8937. The node is left disabled for boards to enable.
 
-commit 0b6bd5cfc5d9791aff73780e5c4e7df4b97a6c55
-Author: Shashwath <shashwath.manjunath@gmail.com>
+---
+Changes in v2:
+- Fix lpass reg size to 0x4040 (Konrad Dybcio)
+- Put interrupt-names one per line (Konrad Dybcio)
+- Use RPMPD_VDDCX
+- Shorten commit messages (Konrad Dybcio)
+- Link to v1: https://lore.kernel.org/r/20261211-msm8937-adsp-v1-0-769130a489df@proton.me
 
-dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
+---
+Devon Openheim (3):
+      dt-bindings: remoteproc: qcom,adsp: Add MSM8937 ADSP compatible
+      remoteproc: qcom_q6v5_pas: Add MSM8937 ADSP compatible
+      arm64: dts: qcom: msm8937: Add ADSP remoteproc and APR nodes
 
-This commit adds a Devicetree binding schema for the first-generation Apple
-Interrupt Controller and creates arch/arm/boot/dts/apple/Makefile for the
-S5L8940X DTB.
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |   3 +
+ arch/arm64/boot/dts/qcom/msm8937.dtsi              | 113 +++++++++++++++++++++
+ drivers/remoteproc/qcom_q6v5_pas.c                 |   1 +
+ 3 files changed, 117 insertions(+)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-msm8937-adsp-c38d4943eaf5
 
-> dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
 
-[Severity: Low]
-Per Documentation/devicetree/bindings/submitting-patches.rst, the
-dt-bindings: prefix already implies a binding, so repeating "binding" in the
-subject should be avoided.
 
-Changes under Documentation/devicetree/bindings/ should also be submitted as
-a separate patch from architecture DTS changes like
-arch/arm/boot/dts/apple/Makefile.
-
-> diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple=
-,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,a=
-ic1.yaml
-> new file mode 100644
-> index 0000000000000..12bd136f93b53
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.y=
-aml
-> @@ -0,0 +1,67 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: aic,1
-> +      - items:
-> +          - const: apple,aic1
-> +          - const: aic,1
-
-[Severity: Medium]
-Does this schema fail make dt_binding_check because "aic" is not a register=
-ed
-vendor prefix in Documentation/devicetree/bindings/vendor-prefixes.yaml?
-
-Commit "dt-bindings: interrupt-controller: Fix apple,aic1 schema and
-compatible" later changes properties.compatible to const: apple,aic1, but t=
-he
-example node still uses compatible =3D "aic,1", so dt_binding_check continu=
-es
-to fail.
-
-Only a generic compatible is listed instead of SoC-specific compatibles such
-as apple,s5l8940x-aic.  The existing apple,aic.yaml binding already covers
-the first-generation Apple AIC register block using SoC-specific
-apple,<soc>-aic compatibles with an apple,aic fallback.
-
-[ ... ]
-
-> +  apple,main-cpus:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Number of CPU targets wired to the controller.
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Low]
-Is apple,main-cpus needed here?  It is an unconstrained uint32 that
-duplicates the standard /cpus topology and is never read by
-drivers/irqchip/irq-apple-aic1.c (added in commit "ARM: apple: Add S5L8940X
-(A5) SoC and driver support").
-
-Commit "dt-bindings: interrupt-controller: Fix apple,aic1 schema and
-compatible" removes use-ldrex but leaves apple,main-cpus in place.
-
-Also, the description notes a PMGR id 0x4D clock/power gate dependency, yet
-the schema omits clocks and power-domains while setting
-additionalProperties: false.  Unlike apple,aic.yaml and apple,aic2.yaml, DTS
-files cannot describe that hardware dependency.
-
-> diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/M=
-akefile
-> new file mode 100644
-> index 0000000000000..39958e03cc09d
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/apple/Makefile
-> @@ -0,0 +1 @@
-> +dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D s5l8940x-iphone4s.dtb
-
-[Severity: Medium]
-Can Kbuild ever reach this Makefile?  arch/arm/boot/dts/Makefile never adds
-subdir-y +=3D apple, even by the end of the series, so s5l8940x-iphone4s.dt=
-b is
-never compiled by make dtbs, validated by make dtbs_check, or installed by
-make dtbs_install.
-
-This Makefile is also missing an SPDX-License-Identifier header, unlike the
-other arch/arm/boot/dts/*/Makefile files.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-n94ap-d=
-ts-v1-0-01c7eb3459b1@gmail.com?part=3D2
