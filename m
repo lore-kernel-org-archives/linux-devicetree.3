@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073777;
-	b=I+OHTWwmOjffV5YfvFidszOnjSFo/f1xNqjkH7+0xC92+680bM1ZHHMVi6CPoRty6Ajk
-	 n89bUVUxFgBoPfN9Cmzzuyd4EewOKa+4DpwUlqNnnMF4z5h4ZIwbo9hBisttVCJsax2lT
-	 /AVUwV8ttS4/nYksfTWARLZIMz5kya/8p4PabhFPWuUWoCF2Bx97M8zEXx3DWU0kfZ0m9
-	 15lJni3jZvy9Ji/4HfZB3n18zLznSrJ2+0Gt6zGKs/aLKW61Qmh2i7D1WfpJfyeoE3Bem
-	 JDVLmdUx0d5Hq2ieqqDGqjwawCAu8K9kKrhGtMO9PgaInKe32hrO//ZvKilnNOXb8ig==
+	t=1797073905;
+	b=0KDODNkvG8oj321Rc/aOvcpSnfCJjt8YVh7iF9LcOkNQGm6X6kkSSgoKesbwK5JrIwzP
+	 PLZuayohizryGljO+QGsvtMYLjLhOJqca/iUDZAB7MjUZHDQGGnpj41+PR9gNsEOBfTHS
+	 dire34a1IR0muGYisuXn9iREtpZnX5fhpEtOF4WJTw4Wz7Nmu9djcYs6g+Pu6V0wXFZnF
+	 ksCH1zn/wyuyNQ8YuMpXzYCn5tXcpGBmrGXiJ1K2TkhD8IW6AZqShTEUWGC9deYlptyAn
+	 AjYzZZen66xQidQTzwnyoW40AA0Uip6m6+KsT+MzbGPi4uaZr8KQcJkZ8DCv6p9a39Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797073905;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Z+pYJzWwgFh/V7dr85eaDx66fyQiBotW0j1EhDZ0r4s=;
-	b=B27DImYskwwdBOEZd5XEnKyxBvLsw9o1L5eazQEkrGPdFVROoaJeJskMYjbTkF87LjtU
-	 /B6gtXVIqjKA3af1FNXL+huzHEb4bG3EsnvXTMXQHzmAkobXrvvhe8+l44PyFvwBNxsPE
-	 5+uYO9dkosWjb1VKF5fTa5+9X7re/HWBUHCCm1/28SYJeiGazQXtlPl6E6HgDgPNLZ7f3
-	 oqcGbx1OladW1fGZ83cJXEXNQhbzLZ5tW2bgMbVxKpoGEkoiZ0ce/I08cBFeZOb+9JV7V
-	 /tucwT1xZXnW872Nw/6bob84ScvRkG6jMzFXubCJ3mR5A61uip4JhHxXlCCwMs05TRQ==
+	bh=gU7ZgCrI+b5j7WBID42wmsAsxcscBtDRBPnJVDrVXak=;
+	b=IdxrFXgnCEGDBqGQTn453lKGxggx1VzdvAy0SIgpUZ7rDRlqScO9Hl+9PoCegVI6BFQd
+	 beDbegRuQjM0pS+DfskyT06wnPVWZSh/hfFF49XbqCZGPk++h2GnuVQIwRF32CMdNg2Z5
+	 6l9dzBrE9QNA8/7XYnh8bwSVeV2SwgZksBPfbIQwBkV4DAcJBu7M7WY2uhbxPCilDdLLE
+	 8phevRUqWunHCVIu2V7pZR64cIUb5BBWwP8Y9UsGwq+IoAmBiBj4rWpoMQhQ9wsZfq2ag
+	 wtIPPQBtaDoGKzE22wmGM2MZ0Pw0Nt2KJbRZ9KjbjEkQzTnhkcQy7B7eEITDXTn9igg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RxBO/HmJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUumHRWL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB10A606A31A;
-	Sat, 12 Dec 2026 11:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E41606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 11:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxBO/HmJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE5A1F01564;
-	Sat, 12 Dec 2026 11:09:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUumHRWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4480E1F01564;
+	Sat, 12 Dec 2026 11:11:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797073777;
-	bh=Z+pYJzWwgFh/V7dr85eaDx66fyQiBotW0j1EhDZ0r4s=;
+	s=k20260515; t=1797073905;
+	bh=gU7ZgCrI+b5j7WBID42wmsAsxcscBtDRBPnJVDrVXak=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RxBO/HmJO+kZk4o0gCW/UocW4UcgO4eqBFQeSJrd54R9AZV1wVOXftkuq2/IQa2kP
-	 RZiIWfKk40w+lQJrJGMmghN9VQYRZqPn8QJfIW2yGpQHbTbjhVU5J0mjDJRBMO1cEt
-	 1mTPDS1wvtlsoPiPLOA0lU4mx679KlUJOSE+RN9ncRrrklBnTaxyIpGncvoLjJUDrJ
-	 HMQCYWeNLC9rUPz4+aLqyStFDC1roMgMOv1T749PH33ao22hrOYJSN4Ve49UMfJXqj
-	 jaYHsPbEhQve/cgl/umTS3meo1p5gc9Hj82xdbxxnz8oSnhULAFr5dqm7erqVcbiSK
-	 SC4R+9c1ODm0A==
-Message-ID: <sashiko-outbox-265466@kernel.org>
+	b=CUumHRWLciW1GFEhW342PsI5k+W8v49DpBhnZKGkSYwgTsj33R92eGOiPChrRb55d
+	 x0L5c5HN+FQCQYncWFO9BTxpejXSMHmBX+6zWPv1R0olm3NHMJaaeSeNN1F58lGrEg
+	 tRr+ysTUC2AYexhogC1Qs5JhgdDwhws0/23Up4KUd5/qp/KS0vgfngnlLSoYCx9AuB
+	 x55kDRzPNluHhAjZXysw2/n0lKKc5h8G5KMX4eXp9GRK+rsVUsSL/5bN7kpK90qdz/
+	 aP+54Yomy0SD36tmVP4YYllghVxnAWB/HMuj5nIjf7LZUi2R0E/NiG92Uj7FAA/JDs
+	 Nowa5G7c95eYg==
+Message-ID: <sashiko-outbox-265468@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] usb: host: xhci-plat: add Amlogic T7 support
+Subject: Re: [PATCH 1/9] arm64: dts: apple: Correct the T8140 and T8142
+ watchdog interrupts
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261212103055.170862-5-tanure@linux.com>
-References: <20261212103055.170862-1-tanure@linux.com>
- <20261212103055.170862-5-tanure@linux.com>
+To: "Ryan Murray" <ryan@aurorasilicon.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-1-54315d7a72ec@aurorasilicon.org>
+References: <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasilicon.org>
+ <20261212-patchdrop-arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-1-54315d7a72ec@aurorasilicon.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,87 +61,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 11:09:36 +0000
+Date: Sat, 12 Dec 2026 11:11:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] usb: xhci-plat: unconditional host-mode bind to dual-role
-  amlogic,t7-usb
-- [Medium] usb: host: xhci-plat: omit XHCI_RESET_ON_RESUME for
-  power-gated Amlogic T7
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: apple: suspect T8142 watchdog AIC interrupt 361
+  outside NUB range
 --
 
-commit 423d9e2adfe3fbaf5e0255e50eff7d117d61822d
-Author: Lucas Tanure <tanure@linux.com>
+commit 30861a20e5d576101d454f2c66525a9d3c2c179b
+Author: Ryan Murray <ryan@aurorasilicon.org>
 
-usb: host: xhci-plat: add Amlogic T7 support
+arm64: dts: apple: Correct the T8140 and T8142 watchdog interrupts
 
-This commit adds the amlogic,t7-usb compatible string and platform quirks
-with XHCI_NO_64BIT_SUPPORT to xhci-plat.
+This commit updates the AIC interrupt numbers for the watchdog nodes in
+the T8140 and T8142 device trees from 507 to 481 and 361 respectively.
 
-> diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-> index 94ab45c10c168..4a5065193e390 100644
-> --- a/drivers/usb/host/xhci-plat.c
-> +++ b/drivers/usb/host/xhci-plat.c
-> @@ -121,6 +121,10 @@ static const struct xhci_plat_priv xhci_plat_marvell=
-_armada3700 =3D {
->  	.quirks =3D XHCI_RESET_ON_RESUME,
->  };
-> =20
-> +static const struct xhci_plat_priv xhci_plat_amlogic_t7 =3D {
-> +	.quirks =3D XHCI_NO_64BIT_SUPPORT,
-> +};
-> +
->  static const struct xhci_plat_priv xhci_plat_brcm =3D {
->  	.quirks =3D XHCI_RESET_ON_RESUME | XHCI_SUSPEND_RESUME_CLKS,
->  };
+> diff --git a/arch/arm64/boot/dts/apple/t8142.dtsi b/arch/arm64/boot/dts/a=
+pple/t8142.dtsi
+> index 3befa95fb3376..a8003d144bdc1 100644
+> --- a/arch/arm64/boot/dts/apple/t8142.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t8142.dtsi
+> @@ -285,7 +285,7 @@ wdt: watchdog@3882b0000 {
+>  			reg =3D <0x3 0x882b0000 0x0 0x4000>;
+>  			clocks =3D <&clkref>;
+>  			interrupt-parent =3D <&aic>;
+> -			interrupts =3D <AIC_IRQ 507 IRQ_TYPE_LEVEL_HIGH>;
+> +			interrupts =3D <AIC_IRQ 361 IRQ_TYPE_LEVEL_HIGH>;
 
-[Severity: Medium]
-Should xhci_plat_amlogic_t7 also set XHCI_RESET_ON_RESUME?
+[Severity: Low]
+Is AIC interrupt 361 the right line for the T8142 watchdog?
 
-T7_USB_COMB is registered with flags 0 in meson-secure-pwrc.c, so
-genpd_finish_suspend() powers off the USB power domain on system suspend.
-On resume, xhci_plat_resume_common() calls xhci_resume() with power_lost
-and priv->power_lost both false.
+Across all 12 other NUB-based Apple Silicon SoCs (including T8140 here,
+473..479 -> 481), wdt uses last(pinctrl_nub) + 2.  On T8142, wdt stays in
+the NUB MMIO block above pinctrl_nub (IRQs 574..580), which would put it at
+582, whereas 361 sits just above pinctrl_ap (347..353).
 
-Without XHCI_RESET_ON_RESUME, xhci_resume() runs the state-intact CMD_CRS
-restore sequence on a power-cycled controller instead of resetting it, which
-can cause resume timeouts or leave the host controller unresponsive.
-
-Omitting XHCI_RESET_ON_RESUME also causes xhci_alloc_dev() to skip
-pm_runtime_get_noresume(), letting runtime suspend power off T7_USB_COMB
-while USB devices remain attached when power/control=3Dauto is enabled.
-
-> @@ -148,6 +152,9 @@ static const struct of_device_id usb_xhci_of_match[] =
-=3D {
->  	}, {
->  		.compatible =3D "brcm,bcm7445-xhci",
->  		.data =3D &xhci_plat_brcm,
-> +	}, {
-> +		.compatible =3D "amlogic,t7-usb",
-> +		.data =3D &xhci_plat_amlogic_t7,
->  	},
->  	{},
->  };
-
-[Severity: Medium]
-Can xhci-plat bind and drive VBUS when the device tree configures
-amlogic,t7-usb with dr_mode =3D "peripheral"?
-
-Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml defines this
-compatible as a dual-role controller referencing usb-drd.yaml#, allowing
-host, peripheral, or otg (default).  Neither xhci_generic_plat_probe() nor
-xhci_plat_probe() checks usb_get_dr_mode() before calling usb_add_hcd().
-
-During usb_add_hcd(), usb_phy_roothub_init() -> phy_meson_g12a_usb2_init()
--> phy_meson_t7_usb2_port_init() unconditionally sets U2P_R0_HOST_DEVICE |
-U2P_R0_ID_PULLUP | U2P_R0_DRV_VBUS, forcing host mode and driving VBUS on a
-peripheral port, which risks VBUS contention with an upstream host.
-
-Validating usb_get_dr_mode() before usb_add_hcd() (priv->init_quirk runs
-after PHY init) or matching amlogic,t7-usb in a dedicated DRD driver would
-avoid binding host mode to unsupported roles.
+Since apple_wdt_probe() does not request this interrupt, boot testing
+cannot catch a misread IRQ number, and future watchdog interrupt support
+would listen on the wrong line or collide with an AP peripheral.  Could the
+M5 ADT watchdog node be double-checked to confirm T8142 moved it to 361?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212103055.1708=
-62-1-tanure@linux.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-patchdrop-=
+arm64-dts-apple-correct-the-t8140-and-t8-e5nkx-v1-0-54315d7a72ec@aurorasili=
+con.org?part=3D1
