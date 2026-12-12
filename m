@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797099812;
-	b=AZhpdmfLE2nzQjK4KIDExRfhZSfWs+1/4q+UIfzQvwk8iQKDva4VpEpFVLZ2gaDiwyC3
-	 QxEQ5dU/hkOtQnljjosXee4sPqwOV9Fky+6C3xFlVow1ImtnslPwgqXXW2u7ESVbeg/Fh
-	 ooxYLQr2wl1VtegL2l1OG9nMdQ5hHNnc89zHO/NYF6nzS/AT7s6lBucJMrdIkOBLh5QFK
-	 h6t02QSobODMSMSjZoOf6Zqf1jdOEOwOVbskhnSP4Cn5F4VXzSauJFNW1Km6l2yPZIT+6
-	 jYzcweA5hKAZ4vDH6HBELWzAZL00vQeb4Mc8TQ/ufHXnw0vfPCtn739c/LLXST8H/Hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099812;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GqtU2dIK3kl9vPUtjjs1hOh8V+ySymoZXrWuAl5yFN0=;
-	b=w9o1hjn00VxTS3I3ZDPT00rpbTJjBL8XyU0TBB2l049q9oNAQW7LSGSM2OMV0FfQvje2
-	 gh1P+f9fCn7nhs6fiPqRsqm3YiSenccCUqlsHARmpDUWQBwFeJ+Qa72J17/waJOUcvt4a
-	 xL9o6LvcDlHAyQrpHi0TcwUKr/Q2f+TMU91YvxqZ63+VR18mE37C+pgW40z1R04qNwlWR
-	 O+ZtgajW4T7YckjWhaqqR8qby/nRzumyuV5/CxIcizntzYWMpujarg12/6mmb3usiDU/Y
-	 PFB8BTUTx9nOXBHP2VrG+I7Csca0k07uLQtmMbpK9OXU0KymVXp+/Kc9efbgNCM3sXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GA2a9GDM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A585C606A32D;
-	Sat, 12 Dec 2026 18:23:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GA2a9GDM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797099812;
-	b=x424tyAk4pFGBvoBTj8FdOH8TzFq6aEieczPaCEJQSjNjT929uzQGUxP2xCQlHrOY5nH
-	 WC+xDiR/YqGvwKjKurh/w9FlnR92p6lekLTKo+tggp2vrhmEbxKrhXbQTidYlTrL04rjw
-	 KV4eenXBYDN47x/nQTxZtZWlJR558RxjdqTRBTCJVhKMtsFhF+lLpkUCbaFdjvTH8GlY3
-	 lcXZWJ+TycbE9JzUORJ/G7LgVjpTd8vq0kT1cbUfWAtUzMDWkAzWrj5tId1gB4tiLaY5i
-	 Z7cTRwxqkXPV+9ADyBwnD2VF/xS7YunK0jw4khiaBVtyI31MVzLzkl7jYBSkXNHKwrw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797099812;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GqtU2dIK3kl9vPUtjjs1hOh8V+ySymoZXrWuAl5yFN0=;
-	b=vPPGSTB/cnXxBH5hvFAGAAYoWP7I8sHgccavKTpAtfUrzU84WmyZ6z8YXkUK51YISMna
-	 zfzVTaJsBsgWEGwG7Fuh0n9bBBGc3hiL5Xn8PZrZ6Ar+RGIMsHMd3zL0fNTKw3JGcvYhL
-	 +eypeVZ2MGmTzIlswBqnhPWQdkzI5aKyQ5hgu7AbtRL580X7+QA/AA7zPrgAU/bjx1z8R
-	 bV/qhe2ttKDcNGDJy8xg7xEh6GU8B1qd2AUZOMu4j10wFWV3cNERUpfdGdlbIa3P8mo+W
-	 NbiGIp66x5i11Iw9Ml7pBHSGA65IWjHr3Z6xkcHm4Gc5h7293xk0Ku/3L6n2mpiU6Vg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797099978;
+	b=wO+PhkUm7ME0g2aXqGkxT3mWlh9Nd3+Uy6eYU7S1jBQ3YbPnRZKn9ArgVdH5CBtarDWN
+	 hiAkp4rvO5D6KUSVdaklWq8ATJOrGMWSJvcRYX1AJV2ghcVl3XN6mbSSr/OnHEkAs1IfT
+	 oiTXu6ii0OUkrWNomusdo0nTknLBWaDJU0gMS1FQFDPt35rW8cF479Oxpwe59SktOhl5c
+	 8/fpYrUiA+TIjvkej3V8y7t6cQgfJaDXJkM46agQZjneNi/HC5Q16+Q3BM3VPJm6arVd4
+	 Rhe5Kd/2tfzZmlVDYfN0ZmBN7/3GsWUan5olRFtB5b1uXnCs6m2q6s33QWGLtfmaQgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099978;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=uSc2inxCbf8Z5h7gekOUazG6WouppLbHWQ93hy9WRQY=;
+	b=bolzKmDW/1pPCUHiuc4Ckerhxvf0twZHzsEy+zGuA2B5D7wNwjAWPOYb6/Tyf1DSn/kx
+	 eZpErRsr3xjLd561zhHzdMleELM1qJRX7/TzI8YG97kG/RAgMEzQA54YvSuXOHjQrNcze
+	 KptSmTclVJ1s7U7ls1xwf8YK7DbYnfQJn3dGmYzVLCS7juRXZi4TsBTUoon8KyktE9s5V
+	 NOWBR1yc2LlY2oTB7910ZwD26SVJmcbuwOdlvxBKvJ56MMcgd2JivXoVsKRRuXrFvJXb/
+	 ckNM8gl98QsbtP2AdZhnfj8jB1utrv52oH+WRL0YyELo1x+SOas9++ddcmI35YkJIfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d9wm4mLz;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CDDF61F01562;
-	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099812;
-	bh=GqtU2dIK3kl9vPUtjjs1hOh8V+ySymoZXrWuAl5yFN0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GA2a9GDMJNbs82KVn7WgRuu9jwQImrmi8Wt46m7TMgQAPt9YKWRGvFl1eQAovL8lV
-	 NCWio8kr1SU1l7kxs5+v13JLVljc5oYGDh0qSDf4ae7pK+GEJpBoVMwlNm4GOzu2z+
-	 v4XJIO1NwitP8KWgQwS3SbPqKxzPz+78mugniObmudO1EDhtSJ6vmUagsgzYxccMlZ
-	 ubAkbvzccjyvQ9F5wvh3t/IwTmxRmYEkNE1bILir+lSnf1NO8A3/wmcCt0P9vtrYwh
-	 4Duekbu6QU4Ub2Pb55+OZQ/V0dpcfQrc+blTZbcd10BncjS4IX1giSxspBbh57armK
-	 6ecKsUEwUqg+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A1FE52FFA;
-	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
-From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
-Date: Sat, 12 Dec 2026 19:23:18 +0100
-Subject: [PATCH v2 2/5] Input: s6sy761 - Add optional reset GPIO support
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B0E606A31D;
+	Sat, 12 Dec 2026 18:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=d9wm4mLz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797099969;
+	bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=d9wm4mLz7fFN6XXUI3fX8qDrGWAEXieIV2uN8kUPnPhjWGzaFIM9ZazgYreto0OeM
+	 CIPYwNFQlpRjzsKCrT6gFjvCQwXSz03GhEQ5KegKBvuY/EPfZgkl8WoZF4sj1Tw6Hr
+	 x3kEj4s/FbTTW0ONVV1Oqi/qnF4pIbn0/wMhZ9CJBWq6eitNBoA7WgSDSD+0wqbhXE
+	 ZGZqFIPSPvIr5S2WZLaAGifH2U2nL+FlCzCVFJ2tvG3uh5IohPi+jjhcOVWAi0xN/B
+	 9X9E03+4xxtUDe9sM6VPrXHbCo75mrcLCYjf/zBB+o80Af2azVTr0B7AbqSVo6/+0v
+	 /kbdtWzlClu/Q==
+Received: from jupiter.universe (unknown [100.64.1.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: sre)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6F53717E15CF;
+	Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+Received: by jupiter.universe (Postfix, from userid 1000)
+	id 2118148003A; Sat, 12 Dec 2026 19:26:09 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Date: Sat, 12 Dec 2026 19:25:51 +0100
+Subject: [PATCH v13 04/23] drm/bridge: synopsys: dw-dp: Document missing
+ reset line deassert
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,106 +67,91 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-crosshatch_touchscreen-v2-2-fddfb2c4ab62@runbox.com>
-References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
-In-Reply-To: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Marco Mattiolo <marco.mattiolo@runbox.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2185;
- i=marco.mattiolo@runbox.com; h=from:subject:message-id;
- bh=v8IL2Pfch7klV0BxDHtlrGQkhtvc4Xd8g7a/vZzzYOY=;
- b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrHZEg8DimIHNjVu+N+p2qQkTExwb99D5VazFUB
- OIlnkIeaeiJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCax2RIAAKCRBzj5cqntfF
- x/IiEACoDLbLYTy+ZeJdzLo4q6g1lBUMli7tvh+Znp1SDQBKFJ2J7nMivYU4XvdcTOXNF1U5s1q
- 9rv1fSejMZPbWRSHwaWLv6uGTIrfVyk7Kdp7oC2CbYsdOTBpnC+MDaE9h4VWQGXbQFrjvwjzmgI
- Tb5+jPT0a73OO940FR/YiZ3ux5JLfzXvh/+5x7s6ypQyiunVC/m0GfFlakiCG2WYFserF/VQwsi
- dSz/E4dUtrgEv15Ypnd4Ws1LFUnuGcbOFpcL8QGy2QR7GyQofmA7uKnwRnW3wzqAZysKon8JZuP
- wpSl1JSL/zkln4NHPuf3EkNfo95EcmkoeWWdWbVV8T+llfdXrnFknzlOGgti5L+oKlWMB1v8t/y
- s66jyfpG93MeakzNoh8an0l+9AWITeBVeehWKa5BYTEF5SfEOTFFAOYCBuTpoLPBg2/J9PpcU/a
- TMThe5oYWjGcPxT5e0X/RxTP7lhTEck5DrFQJ2Gra3uyvWS5+RmrZ9Az390YNLEpzKdyl1+9TZR
- 1SKOmwkSCZstcC/InICPtDuqB3pT9vGHlQ33st8r+GxQd+S8b/UA+k971X0KqMzzNFyGWqOWRs8
- rbrXQsT///AdAhg1XeHWRShQ3uTp47/N6hiHzHFokwBcpZsj3CvsC1YwUKNLT32DUOkjKemNt5Z
- ICYo0ZxC4tKkx7Q==
-X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
- fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
-X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
- auth_id=1746
-X-Original-From: Marco Mattiolo <marco.mattiolo@runbox.com>
-Reply-To: marco.mattiolo@runbox.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-synopsys-dw-dp-improvements-v13-4-0570a9844237@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, kernel@collabora.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Ricardo Pardini <ricardo@pardini.net>, 
+ Andy Yan <andyshrk@163.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1741;
+ i=sebastian.reichel@collabora.com; h=from:subject:message-id;
+ bh=OFWULhTEesxxWFEUOXBRwgoGmMZBA3wYOmKa+GfBiXo=;
+ b=owJ4nAFtApL9kA0DAAoB2O7X88g7+poByyZiAGsdkcCzfDw0DKz5Dnt8LDZLiymQJKfnEQGWc
+ 3vNBR4wSRqjkYkCMwQAAQoAHRYhBO9mDQdGP4tyanlUE9ju1/PIO/qaBQJrHZHAAAoJENju1/PI
+ O/qaJOEP/2nlewL2bkuaUiAFXaipA6pjvz1HiSG/DZgmiSUUC+AUjGFW6AL8wPJ6hhxJASY0hJb
+ LNqUVTQYmutIkiNTNhO2ibv+WH9POghpJldo918JZThtT3+60VcMBqoND3c8ISPWy361xVQIvqM
+ GiGXgv1kfiZu5EFgdf0Uw13HxGZ21PESX2H1moRJ8W2tLBpuCehN+QJEIHNTwdm4XtES43xsqZY
+ JRd8BWmW02i+TsUqmzv6C8R69rnIgHIbY//tBKMAb+lZSzbqo0ZlkgX4Rd/9eY8dGozSSIhDKMz
+ jQZcRnZ7oPJe28Cu8fBSfNQXkynjMa6EIepQ+61lhga9JAq34JKAu01o2nukI9I4RjZf1wcl582
+ +R1ExksMfhhFibjY7d5YHYUCukHZ0NXgaGmeQnklUFvuANaKUpToDoqMFYhRnHRnIRBrSM8Vc06
+ xuWvXuWpLzp6vpY4yNYvB9194CNMM6Co1jWO+cfKkoSem0c/RM4ELonyDPUg++tFLR9CBdym6Hu
+ tAw3nWg+RsCwHo58f6WNRvmyfHRBwTqUi7AWtl8NMyygCventTn0Ww9MfrDViZcspeU0N0LwvCJ
+ S9C/w4JMqLdkPgqzOy/pwXcwMrbHPg085mPmEE51/4kLnfVmW5ofyPSiykUrfDJWUJSBqqjGNyw
+ Jbysio8ISU9f3yfYC1+MlAw==
+X-Developer-Key: i=sebastian.reichel@collabora.com; a=openpgp;
+ fpr=EF660D07463F8B726A795413D8EED7F3C83BFA9A
 
-From: Marco Mattiolo <marco.mattiolo@runbox.com>
+If the driver uses devm_reset_control_get_exclusive_deasserted() instead
+of devm_reset_control_get() and thus automatically deasserts during
+probe, the SoC will hang when the device is unbound.
 
-Add support for an optional "reset-gpios" property. If present, the
-controller is held in reset from probe until its supplies are enabled,
-released before the existing 140 ms boot wait, and put back into reset
-before the supplies are disabled.
+This does not happen, when runtime PM is being used (not yet supported
+in mainline), which suggests the power-domain involved requires this reset
+line to be deasserted.
 
-Suggested-by: David Heidelberg <david@ixit.cz>
-Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+Even with runtime PM there is no guarantee that the power-domain is
+disabled as it is shared. Considering the power-domain does not have
+the reset dependency described in DT, document the problem but leave
+things in the current state until a better solution is found as the
+reset line is deasserted by default on all supported platforms.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Andy Yan <andy.yan@rock-chips.com>
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/input/touchscreen/s6sy761.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-dp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscreen/s6sy761.c
-index c6cc5cba577a1..5972a3194a7dc 100644
---- a/drivers/input/touchscreen/s6sy761.c
-+++ b/drivers/input/touchscreen/s6sy761.c
-@@ -6,6 +6,7 @@
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-dp.c b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+index c4b78f5662e3..bb5cddf9cb02 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-dp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+@@ -2087,6 +2087,10 @@ struct dw_dp *dw_dp_probe(struct platform_device *pdev, const struct dw_dp_plat_
+ 		return ERR_CAST(dp->hdcp_clk);
+ 	}
  
- #include <linux/unaligned.h>
- #include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/input/mt.h>
- #include <linux/input/touchscreen.h>
-@@ -102,6 +103,7 @@ struct s6sy761_data {
- 	struct i2c_client *client;
- 	struct regulator_bulk_data regulators[2];
- 	struct input_dev *input;
-+	struct gpio_desc *reset_gpio;
- 	struct touchscreen_properties prop;
- 
- 	u8 data[S6SY761_EVENT_SIZE * S6SY761_EVENT_COUNT];
-@@ -301,6 +303,8 @@ static int s6sy761_power_on(struct s6sy761_data *sdata)
- 	if (ret)
- 		return ret;
- 
-+	/* release the optional reset line, then wait for the boot */
-+	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
- 	msleep(140);
- 
- 	/* double check whether the touch is functional */
-@@ -395,6 +399,7 @@ static void s6sy761_power_off(void *data)
- 	if (!sdata->powered_up)
- 		return;
- 
-+	gpiod_set_value_cansleep(sdata->reset_gpio, 1);
- 	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators), sdata->regulators);
- 	sdata->powered_up = false;
- }
-@@ -425,6 +430,12 @@ static int s6sy761_probe(struct i2c_client *client)
- 	if (err)
- 		return err;
- 
-+	sdata->reset_gpio = devm_gpiod_get_optional(&client->dev, "reset",
-+						    GPIOD_OUT_HIGH);
-+	if (IS_ERR(sdata->reset_gpio))
-+		return dev_err_probe(&client->dev, PTR_ERR(sdata->reset_gpio),
-+				     "Failed to get reset GPIO\n");
-+
- 	err = devm_add_action_or_reset(&client->dev, s6sy761_power_off, sdata);
- 	if (err)
- 		return err;
++	/*
++	 * This reset line is deasserted by default; asserting it hangs the SoC if the
++	 * related power-domain is still active.
++	 */
+ 	dp->rstc = devm_reset_control_get(dev, NULL);
+ 	if (IS_ERR(dp->rstc)) {
+ 		dev_err_probe(dev, PTR_ERR(dp->rstc), "failed to get reset control\n");
 
 -- 
 2.53.0
-
 
