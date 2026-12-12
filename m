@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079751;
-	b=urTBZDLxL3FQBBr2zsc3RRzJ5lzEJa9zmjy2OUnxdSqSmLGUlEV0EJXYPZ+ocHiv+Iek
-	 dNNgzdTP61gAEOrm0ukz5InNbi+d/km9/2gzJ9b0WvaEtFDN3ppIUGra9hpiLxpfpFOs0
-	 9qEZ7Ka3mzS4vFhWi+5SVmvt+ghFyydc71wu4aRfPJ1ZRJdX2bLEvDCsVIWl3k9I0YwjA
-	 cNyyO61qY47Tb0LXeSIGOp1zXz2I7N5StPo5ldFyGiPD8uVVZbnaa8+Zc4pazxTPzYaT+
-	 0qqFuAi1Mn3peoozd5Aia8euEz83ApueOaykwKgHF1qkcSFY3QQlsI6JPlumBCD8+6w==
+	t=1797079754;
+	b=IFpi/Sy/4YdB8gNlKuNjr7Xm1oa2tryoxlI3uMHJGxQwmmxfdmVMMayTCwRjCtuzIb8i
+	 iB5Qw3uP2lB5Lx2JzWXXdP4MNsfmdOX2e+8v2dCsi48D9pAkfiMvc5b6lIJpWxy/tjj6y
+	 n0j710OYtQ44NwrT0VEx00JArDd7ipagGuI221q61MZ02QGTL0/UD7qDFgELyNQvZzKiu
+	 UnOS3/EXrtIMwWlt62CxslTnImtqe48Ub7iHyyvUqq53JGdL05XKCQ0xfdiD19FzErZ1D
+	 0r/6JUsjCvzW/TlokmlNvCMyNHlzcrMPum/D4d09tomM2Hp02aHKnB/N/K6g9lI59tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
-	b=UMg17cbNtv46fNnIG7pf3mGwI+lmMojypJocDrKS/Fu7ZPpfObutzgmU4jR8EZfWZVVT
-	 7zkuDCnHYIdudPUFa34cvK+hEcZR0p4jiSX79YPIJQSk/PtWvqIgQnsdKu5pSogRVP2xQ
-	 8npFwYvN7YIb2EGgumPF7votds/IQFIBoG2QGrmr3IypxeohSJ1t7RQo9htEHuCntfhT2
-	 shlESRwYTLo4C73Ib0XShnq7Dld/e3UxHZgksGVfwR6pvlow/JKozArMi0bsKqE9Bs1gl
-	 LOcHh0KChPKv8coqjbQKDVOmJi2VDSEf/bxFDAsPDmB4a8GtV3pt7A4z9Uz9wdER4Og==
+	bh=ssoXVSYsVnD/8rnTi2tJoST0u307tfO8ndAt4G7WK+Q=;
+	b=Oa7yiwmb7Zeo9L4W5Vsqi4Ra7cDKRZsZGRytYKdhrigOCJDlE/TFYGhXWMRAUOiRqNza
+	 U+j81f+tsFdWRIWc5EtX7wYHrT1rcoJwD41YsKb6giiCc/qsoLbRUYd9MVCwgezWyTiVB
+	 +yWyOz8bJta13D67iJTfSGu1u1w25BQHEwCD7jZAYFuM1NFOAIy0Al/yosb+90yhUTAVg
+	 8hY6yHAwmG04Vch87h2wVqDgUN3c3pahhlnWpBV07W2yaS4UtcRtJ5+9nRgNdM9Uy5vTf
+	 6SGpn0OdyktcvjEC+1o/RzfhMpTTLUdvYbQuSUqPXwrO7stwhIi0MScv50RNNYr3x/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix01oCb+;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtZNjo0h;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B481606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 12:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B481606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE797606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 12:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE797606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix01oCb+
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so2980383a12.1
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 04:49:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtZNjo0h
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so313389366b.1
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 04:49:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797079748; x=1797684548; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797079752; x=1797684552; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
-        b=ix01oCb+HD2G8NBsUQOw6blg83mprB2fu6X0FP8JXsxzdlA571OT8BKz4nIiwBQlVu
-         SrhwyELriciLuTtNDmPy7T29gZqHZ5X5XtDk2Ftfy9vgJaC7apQwW/SiS5nNOt0k98Uy
-         HbQBwZtpcbedPbuuIiXy7zH0Nf/LKKu8CtqXyWhucSriJChixRz4LaSM9CI3Xl1ulAWB
-         tHJ6DwlKIkUL0aKPLKI30vPCvduI8YnVatcE2oBbnykScW2u4yCb2Loh6cDpTsP8id2Z
-         hh3+oUnmQJ22atTJhGEdJN/2E9UZxH4reytIv4vZ//PjsX139sGYz9HXs18v+c+b3ANm
-         HJlw==
+        bh=ssoXVSYsVnD/8rnTi2tJoST0u307tfO8ndAt4G7WK+Q=;
+        b=XtZNjo0hiO9eUfo/udXzyHhIA8ikBKymgE+9Kov2W3VaBE7vC0Rjl3Vq8fzxDIB0MV
+         GyfklGZahhnxCFAGzRZZAnuufcjd6VeaK1kzexwUaa+pPo0RQKGXbTIYENmXqbf0ALvG
+         vJCgM+VOBdNPSBNEn+Kd6J0A0DZ+mj+hffZ9FJCrbIZ0Uqa+TVis/s/DzgEBgy7PnkpG
+         MHTh8WfSJRCZ2F7+pK5Euem+Slo942tyvsCnWJ9LezYFOsyTiG7HiYfvWcMo0trD+VWk
+         HPxudEvNqzaoiyGFKqo2W6thBxdNlZjblhOxBRK+uBOazm4mrifwsgw7fgXcCX2L7b+m
+         rtAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797079748; x=1797684548;
+        d=1e100.net; s=20260707; t=1797079752; x=1797684552;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
-        b=BR7Ql/nSISwKdmrstyqElONRcvKYGPTtYVNEE6DvhHGxGxgtmec4N9EVqBw7tzUVE6
-         7FFSt+nF5g26bMWc5FYcvtdm1F3Sy08yhRNd3DaPav+XQiVeLujpvWjAn+mNtjuhNo2y
-         Mc4Y8eUGh9GPYqgV0i420IDl/ET5TZl4oipSAZsOiFe3LdnXyT8Ur3blQKUNaYLy8QqA
-         Bxzd+3VEpIwghiJkqDqqtpQYoS9Q2w16rqD9ZYUfVS1MhrhEYl+qFRHAroq1J5Y3Xb2z
-         VpMHO1Jkp3SwOkSzxo2risSOYCuC4SrqbakRpb1OWwJdFKq4HwhPfHBee45LEDV8eZEz
-         xK9w==
-X-Forwarded-Encrypted: i=1; AL+hErE/trRNEA0Na9sr6NNCy1le1t5cMT7cArTdYDHiLnPUfRvhfmPU9TTB8Pk1ChyyWDxBAgYt/w7hPh55@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmpVlchftXsMgIdsRJPR5fg8UwMNWwF13K934njU7uJ8MnWre+
-	lWIRb7qrkAbLCfWnMjX1S8EHUE3nAAl2lVo24QWKPaFlLhqoZMZWAFna
-X-Gm-Gg: AZFdTZe8dnYybEEDDasdlEfYTSkI4q7zaO09URo9HzOo6t+ZwFYUT3aS+kTb4RbVjsW
-	P2RmGDyA/xS7HRw+HNxi5KIstepFiBaI8kh7xktRm+kVego5n8evmmbfdMMnB9Me8Awu9oCO79T
-	8dY3DAI5EqBqUmEvdlDQTiCh2VwEEtVStab6i+s2p5sqsC4a4AIRpvF9poQcFeBRDAz+ifnFT9C
-	Ne6WWuLTFQVKspwD0on1UBSkC+1+3pe0JmcFGFxkQGey1S50l/SMCV8xejUpHQgW6HsrUdSp0nE
-	EkB5L1TBNHNLsLOt2mZc5nzlzml+db++2zfq7TICnumIY8pLZa6HaVom4EGL0U8tV+eRAsjS+cH
-	X4mIC2Wr3SbtzSzV4DfA7U9YAt7Q1n591NiXIf1L70RjpzhviT3UgiStQBLpmmzTqSy7eNPxVwo
-	OIw8PzYJK4kHa1/rXVlgoKKF0hYIvh3CcDVNHV+kjNHTabqZWL3XiepQbq4RZBL7jnpfQxHZUiP
-	oO8ZLLu8ZS0prcFsh6LgxWSyfwn1phsJI2Zf7x6YKBwR4R8KdpoYTZxxYJve3rbj7iXcin+/F6M
-	l08SdP1kpNccj+MkEMqe9GNI0bTlrPoq0gorvU9at8MKIYWVbSbjhKf9O8Gu5+xjp46j9t1AaA=
-	=
-X-Received: by 2002:a17:906:c14c:b0:c49:9231:5518 with SMTP id a640c23a62f3a-c55edda97e4mr102476566b.21.1797079748357;
-        Sat, 12 Dec 2026 04:49:08 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950074sm189118566b.15.2026.12.12.04.49.07
+        bh=ssoXVSYsVnD/8rnTi2tJoST0u307tfO8ndAt4G7WK+Q=;
+        b=yoejf17F5kH6Lg29ziF4iyzv0pR85wGblNymMyrjH2E5IZR4MpPU1ARmaPWr4JPZuY
+         MkCGT1j/70wv5QimH+2PqEW8BsBWYpI9Ici5UfMUMh7tXrrOx/qS1CtNaVtdgSfQr5tS
+         jn1A12GLMAM5p7gRTLqz84zpjKBAw75GuMNTon0Jk+AUG4QAp286a8daI/CQZJlJrZCT
+         2erJXCQuMiBD10CDQSTc3drZyL0VafzyHc4NsFcD1mXiSalfeERYvlYiMzpr3/L2BdUn
+         5iqMrh8v2C0zWfndfesghEUKBPEbfWcVmSDNMBZXnACcKeagsmTje7ojqdHVaYv/S+k6
+         HEww==
+X-Forwarded-Encrypted: i=1; AL+hErF2BfQ6+i7O2TfKDwmnlKmowpNxU2z/Tp2qBgqa8/J/B/pg2Vf5qvfQZ+qzk9xm8Pw0Ye96WBHnVVB9@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEblo5DWN10b9pJGLxcH7T50WlnB4cz1PQNsXg9CvqRS1KFNrY
+	sxHc3KZPfEG6YTVP83QzCjaeOklNMU5aPA3lXzJwlyVUByMZhfeESemF
+X-Gm-Gg: AZFdTZf5a/F7uD51x2W177tUQ4r5g1G0eBtw8JRMFB3FWRCKVPa/YuKaJdhMX+/gh/0
+	ZYbTKYw0/j3Om46sZY11HiSzdbgaVbaWcU+KcusW6mosNVJ7UMABczsPU6lbtftfR7LXXUK1J+6
+	KRXcfAXkpgBCoTx+zWgAv6EhHmg275oAhhJi0EvXaIexd1fXHxSL+07KSaSZER8L/85kTABYsso
+	N7ui5MAbP0bPzVz5PA7ljNYTKHLU90otOd4V6vFpA/+PKlX2EwVZXEHQNRf16dNAWIEuyRhamFm
+	95d3VDdKcmWWE410Ij4lLd91c6nAM79TlORk+tC8uSDYgXFPzTY7MbwigTmvmcefXP8YysEN5Q3
+	ESvTNUF/jvtIJsPw1A/TCIVrJk1siAgZgWTZBK2IGDfyBVrx6Pa1l5r9m4Q4iJ7khZltu6jCBFT
+	CrCl7xPlTYPeNLct6d+OtbeKAOS5yNTMrdQw3Y89CdkzhGNpjUv/kIFoMO/eMyNoamUmklFxweM
+	fC5Qz+22ReWcSp+jmoGgTXLzsrNhmLtrKif/Mgb8pea97OrYUXtzGKZUwbSupy6GOesBm8+tWON
+	fls8KDXEp9jAetad2XDjToc3Kv0=
+X-Received: by 2002:a17:906:c14c:b0:c49:9231:5518 with SMTP id a640c23a62f3a-c55edda97e4mr102483466b.21.1797079751922;
+        Sat, 12 Dec 2026 04:49:11 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d099265esm189985366b.48.2026.12.12.04.49.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:49:07 -0800 (PST)
+        Sat, 12 Dec 2026 04:49:11 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
+To: William Zhang <william.zhang@broadcom.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
-	William Zhang <william.zhang@broadcom.com>,
 	Anand Gore <anand.gore@broadcom.com>,
 	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Linus Walleij <linusw@kernel.org>,
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
 	Jie Feng <hjf3108@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -102,12 +100,12 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
-Date: Sat, 12 Dec 2026 13:48:57 +0100
-Message-ID: <20261212124900.1492494-1-wafgo01@gmail.com>
+Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
+Date: Sat, 12 Dec 2026 13:49:08 +0100
+Message-ID: <20261212124910.1492548-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
-References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-2-wafgo01@gmail.com> <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
+In-Reply-To: <CAHi4H7GmEmaPwHnyWZZTF7xjt+rLzxRu=xnoM4boCWkEc=Sc0g@mail.gmail.com>
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com> <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com> <CAHi4H7GmEmaPwHnyWZZTF7xjt+rLzxRu=xnoM4boCWkEc=Sc0g@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -120,13 +118,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Krzysztof,
+Hi William, hi Linus,
 
-On Thu, Dec 10, 2026 at 09:16:52AM +0100, Krzysztof Kozlowski wrote:
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On Thu, Dec 10, 2026 at 06:25:36PM -0800, William Zhang wrote:
+> Timer and watchdog are two different blocks in the bca chips.   Agree
+> watchdog@480 is the right way to define it.
 
-Thanks! But I will drop this patch in v4: Linus and William said the
-watchdog is a separate block at 0x480, so there is no TWD node for
-BCM47622 anymore.
+Thanks for checking. In v4 the watchdog is its own node:
 
+	watchdog@480 {
+		compatible = "brcm,bcm6345-wdt";
+		reg = <0x480 0x10>;
+	};
+
+like on bcm63178/bcm6846/bcm6855. Then nothing uses the TWD node, so I
+drop it and also the brcm,twd binding patch (1/4). v4 has 3 patches.
+
+Thanks,
 Wadim
