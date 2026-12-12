@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101302;
-	b=b8bjtv/2yeFdHc2GveA9MLo8ydD3N73IjCEYnNjWfMVIN1TQ6beGS1vS1zSaE7g5Tuh4
-	 W5GzI7m5Cwsqh21EdMRHLFY1cWkxmdK7Jy8ROnDDso2OUpOgeCIwpULZf9P0M00MH40CC
-	 Wl8P1aPVl9fuW4wVbgzRtES1ZRlKjVWylkG00l+BLALKAOvinzdbTLz5N0B8G5OZyviqm
-	 aoWQfskkPaG1tarWWC+PSTsxEj5FtEXa7zl8MFntDoCIc5tWMBdbohr/J2WEEBnDuiw0L
-	 bQ2eh3KkS/x4q0NKXFErpk7iHCmD4UPQeHGuSV6oVkSrr8x6S8ILPdkYumYMLa81Hiw==
+	t=1797101404;
+	b=Pr1UqgqYGlf+Te1y1ZYuEFy8mbBggo70nNTx+oEkUg1qJnWniyFlbOb34IvZ3ecuaSl3
+	 3O5Gu5tO2kK/DtS2bf8E49v8CmZuo4ZI0oJK9dVzfR6fb0LRiSZbjd3JirDmPGWiOCjW8
+	 9gCW6F5NHMrhNEB1VU6yaodMJ0rp0qLYgXgy/UNoQBCB9Pl97ZJM3C18JEeLySwBtzcoj
+	 ARUOHTkRWsJxneUiCGcpPaPm2c0Ph0YLBoJKHL13RCjgaBDxJdBSw4He6yY8kCjs2tFjT
+	 HdW3DMAaygEYK77NrccJfWs9eYqAEm+L3lmZbUXpiqpj2ahv2ONSOwx6TxMdi5uRViQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101404;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sYYW2ga3qpB4NGG1WYu1qGb2yOYTR5fB08U2IDF3b7Y=;
-	b=mfyRrn9/MQfyZIjaDTcz+VrDV8/UPIvh183kQ3bMnnxQdF/7mdK1NAERuVnizvHdni8A
-	 HjGOwxVwWsD0FZSi56EkRngvTy83W9GlwXV1yLNI4TFoLUNpFfehkLT/1jmXvkFIDIM66
-	 +35kM4GuFwR7dN718IQZkS6TxfjUUUdlWIZGDMRswu7lr2PsH9S8SZ8mW8j5xDmVcuGur
-	 170qctaW1jz9DCSjmGcqI7OKXitN0IO3u/9zQS8sYAG1mMltxP4QubaNBcg9KeqbC4UgD
-	 bVtdbGwZGEnMxAYCHzVoXsntN1njBkoCNEWfRYTV/luPsTTAD5VN3H9eaHo5DAorfWQ==
+	bh=6wo9pGJ1AwvceyVuLtuI6psM4NBwsQAYFDbhKfCXJZc=;
+	b=YA4Ii2BSDsNh5NmGfBFO6P+Jj583U4l2UImJeWH5STIlDfoslD8q/gOSqu7mGYvnb+Fj
+	 Hzk7iT1N3ivCcxvpOSHpqlm+I3jzzeG9z2nosJAnSCrmss+vNRQBkbrLgzL0CBZvdjeHU
+	 HTk8/c/xslu4N3sE7DskKQYsAA1a3tdb2ncXb9c6jRbPKJ9F7GjCqJaTulOcACfJceQVI
+	 W062wuJiIyq97tva9eNsGJ9LSSSpVSLwWe9cZMJN58YcM1Ihep1u7o45trLoqaGeNVpa/
+	 mzBU4U/uwbcihDGndp2Y8pz12k/kFZXZdEGgZbihPsGF+gYxRr7pYzUkICWhNzDlecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgjIcU15;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCM6gwsB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F44606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB08606A330
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgjIcU15
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 902341F00936;
-	Sat, 12 Dec 2026 18:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCM6gwsB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F01562;
+	Sat, 12 Dec 2026 18:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797101301;
-	bh=sYYW2ga3qpB4NGG1WYu1qGb2yOYTR5fB08U2IDF3b7Y=;
+	s=k20260515; t=1797101404;
+	bh=6wo9pGJ1AwvceyVuLtuI6psM4NBwsQAYFDbhKfCXJZc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jgjIcU158V4JCLfeqxvJahUzz3hzaNrUXJIwxTYDpDeXdhIWwqino343IqpI43nMj
-	 XgbacFd2elGX/TytE+jZzJOCoIaooLSIbG0NsW9zTQLl44cyZZyxbWvE+Exf5zCqci
-	 cr9qeg9Uc4yVzn7fhFe1vK9vJPiQEX3/UnutANOKoVi6zdf8vip1AzgfbnK45QvQ0h
-	 NYqoRkjH1FcsptczTh6Mt6DjS+EctObNW2ty+H/t9gG6Yb2h0pJJpM6rwukGdnuOky
-	 2vWyzaE2p4MHK2ftpjOIadypSzS19Dstk9PzD/Ha0IxUq7UQdOacteR+MFcx+KP5YX
-	 T3ZYvRyCGksww==
-Message-ID: <sashiko-outbox-265919@kernel.org>
+	b=OCM6gwsBR/oKwEYnOibwE89KMGPlcqqKdXB8KqrS+PS1MddfS6FgWW/34JEtpxkhv
+	 ixNFm72b6vUIQ5vthGZgZ/mCP+kN4NANgKU8+NPKbv352iDy3dmrPlzHk+3mAZ5pIh
+	 H2diHBLTQXwN7WTeuGbYaU0v9Ikgw0155ksaSrmUdjOYvDqWJXZYrOlYYDyl9gi2Fm
+	 75R6VDfJppqI4Lj4Z8Zy1XEio6vKW8cf0uIerCAW92kUuPHq77MomgSKbm5/tCubdR
+	 Cps8+i4/1MoCft+2Xk2N7A3/4E4dWHVhD9Wg76h0rz/k1NPV1NWRv7f9/1EcoUmhrq
+	 CgqiF3tMVvQGA==
+Message-ID: <sashiko-outbox-265922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] ARM: dts: apple: Fix cpu-reset, uart0, gyro@68, and
- Makefile SPDX
+Subject: Re: [PATCH v13 16/23] drm/rockchip: dw_dp: Add system PM support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: Shashwath <shashwath.manjunath@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-b4-n94ap-dts-v1-4-4b9006995990@gmail.com>
-References: <20261212-b4-n94ap-dts-v1-0-4b9006995990@gmail.com>
- <20261212-b4-n94ap-dts-v1-4-4b9006995990@gmail.com>
+To: "Sebastian Reichel" <sebastian.reichel@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
+References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+ <20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,190 +60,167 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:48:21 +0000
+Date: Sat, 12 Dec 2026 18:50:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] ARM: dts: apple: removing no-map from cpu-reset@80000000 breaks
-  SMP bring-up
-- [Medium] dt-bindings: serial: deleting apple,s5l-uart.yaml breaks
-  uart0/uart3 schema
-- [Medium] ARM: dts: apple: Makefile unwired in Kbuild and references
-  missing ipad-mini1
-- [Medium] ARM: dts: apple: memory@80000000 conflicts with hardcoded
-  apple_s5l_reserve()
-- [Low] ARM: dts: apple: non-generic gyro@68 node name and stale 0x6a
-  comment
-- [Low] dt-bindings: apple,aic1: missing SoC-specific compatible string
-- [Low] ARM: apple: leak MMIO mapping on error path in
-  apple_smp_prepare_cpus()
-- [Low] ARM: dts: apple: undisclosed deletion of apple,s5l-uart.yaml
-  binding
-- [Low] irqchip/apple-aic1: duplicate IRQCHIP_DECLARE entry for
-  apple,aic1
+- [High] drm/rockchip: dw_dp: race between dw_dp_hpd_work() and
+  pm_runtime_force_suspend()
+- [Medium] drm/rockchip: dw_dp: race between dw_dp_bridge_oob_notify()
+  and system PM
+- [Medium] drm/rockchip: dw_dp: 200 ms synchronous resume_early stall
+  per unplugged DP port
+- [Medium] drm/rockchip: dw_dp loses native DP HPD events across system
+  sleep
+- [Medium] drm/bridge: dw-dp: double pm_runtime_disable() leaks
+  disable_depth
 --
 
-commit ff6e9e45e77d721dafa8358947e521fbf67681eb
-Author: Shashwath <shashwath.manjunath@gmail.com>
+commit fac207f72875ef95303fe4c2d2eb011b6cf174d1
+Author: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-> ARM: dts: apple: Fix cpu-reset, uart0, gyro@68, and Makefile SPDX
->
-> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+drm/rockchip: dw_dp: Add system PM support
 
-[Severity: Low]
-The commit subject lists only DTS and Makefile changes and has no body, yet
-this patch also deletes Documentation/devicetree/bindings/serial/apple,s5l-=
-uart.yaml.
-Should the commit message explain why that DT binding schema is being remov=
-ed?
+This commit adds late system sleep PM callbacks to dw_dp_pm_ops using
+pm_runtime_force_suspend() and pm_runtime_force_resume() so the DP
+controller suspends and restores its state across system sleep.
 
-[ ... ]
-
-> diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/M=
-akefile
-> index 39958e03cc09d..33bc97a625526 100644
-> --- a/arch/arm/boot/dts/apple/Makefile
-> +++ b/arch/arm/boot/dts/apple/Makefile
-> @@ -1 +1,2 @@
-> +# SPDX-License-Identifier: GPL-2.0
->  dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D s5l8940x-iphone4s.dtb
-
-[Severity: Medium]
-Is arch/arm/boot/dts/apple/Makefile actually wired into Kbuild?
-
-arch/arm/boot/dts/Makefile is missing subdir-y +=3D apple, so
-s5l8940x-iphone4s.dtb is never built by make dtbs or validated by make
-dtbs_check.  At the same time, arch/arm/boot/dts/Makefile lists
-dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D ipad-mini1.dtb for a non-existent
-ipad-mini1.dts, which breaks make dtbs whenever CONFIG_ARCH_APPLE_S5L is
-enabled.
-
-> diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boo=
-t/dts/apple/s5l8940x-iphone4s.dts
-> index 893e8b1122247..18fa53d5cd20d 100644
-> --- a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
-> +++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
-
-[ ... ]
-
-> @@ -111,8 +111,7 @@ fb_region: framebuffer@9f8f4000 {
->  		/* a core leaves reset at physical 0, an alias of this page;
->  		 * platsmp.c keeps its trampoline here (2 MiB PMD-aligned) */
->  		cpu_reset_page: cpu-reset@80000000 {
-> -			reg =3D <0x80000000 0x200000>;
-> -			no-map;
-> +			reg =3D <0x80000000 0x1000>;
->  		};
->  	};
+> diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/drm/=
+rockchip/dw_dp-rockchip.c
+> index 070d2a92e6c51..85f24128a614a 100644
+> --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> @@ -280,6 +280,7 @@ static int dw_dp_rockchip_runtime_resume(struct devic=
+e *dev)
+> =20
+>  static const struct dev_pm_ops dw_dp_pm_ops =3D {
+>  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime_r=
+esume, NULL)
+> +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_res=
+ume)
+>  };
+> =20
+>  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
 
 [Severity: High]
-Does removing no-map from cpu-reset@80000000 break SMP bring-up on iPhone 4=
-S?
+Can dw_dp_hpd_work() access unclocked DP registers while
+pm_runtime_force_suspend() is turning the controller off?
 
-Without no-map, early_init_dt_reserve_memory() calls memblock_reserve()
-instead of memblock_mark_nomap(), leaving 0x80000000 linear-mapped.  When
-apple_smp_prepare_cpus() calls ioremap(reset_page, 0x100),
-__arm_ioremap_pfn_caller() hits WARN_ON(memblock_is_map_memory(...)) and
-returns NULL, aborting SMP setup before installing the trampoline or
-arm_pm_idle and leaving CPU1 permanently offline.
+dw_dp_irq() schedules dp->hpd_work on the non-freezable system_percpu_wq,
+and dp->irq stays enabled until dpm_suspend_late().  Inside
+dw_dp_runtime_suspend(), dp->irq is disabled and aux_clk and apb_clk are
+gated without flushing or canceling dp->hpd_work.
 
-Simply re-adding no-map at size 0x1000 would also fail on 32-bit ARM because
-adjust_lowmem_bounds() rounds the unaligned prefix up to PMD_SIZE (2 MiB),
-colliding with swapper_pg_dir and kernel text.  Keeping cpu-reset@80000000
-without no-map requires updating arch/arm/mach-apple/platsmp.c to use
-memremap(..., MEMREMAP_WB) or phys_to_virt() with explicit D-cache cleaning.
-Also, the comment above cpu-reset@80000000 still says "2 MiB PMD-aligned".
+CPU0 (suspend_late)               CPU1 (kworker)
+device_suspend_late()
+  pm_runtime_disable()
+  pm_runtime_force_suspend()
+    dw_dp_runtime_suspend()
+      disable_irq(dp->irq)
+      clk_disable_unprepare(...)
+                                  dw_dp_hpd_work()
+                                    PM_RUNTIME_ACQUIRE_AUTOSUSPEND(...)
+                                    // RPM_TRANSPARENT returns 0
+                                    dw_dp_aux_transfer() <-- unclocked MMIO
 
-[Severity: Low]
-In arch/arm/mach-apple/platsmp.c, does apple_smp_prepare_cpus() leak an MMIO
-mapping on its error path?
+Because PM_RUNTIME_ACQUIRE_AUTOSUSPEND() passes RPM_TRANSPARENT,
+rpm_resume() returns 0 without resuming the controller whenever
+dev->power.disable_depth > 0.  If dw_dp_hpd_work() is already running when
+pm_runtime_force_suspend() executes, clocks are gated underneath it as
+well.
 
-When either tramp or pmgr_base is NULL, it returns early without calling
-iounmap() on the mapping that succeeded or clearing its static pointer.  Wi=
-th
-ioremap(reset_page, 0x100) failing above, pmgr_base is leaked on every boot.
-
-[Severity: Medium]
-Does memory@80000000 in s5l8940x-iphone4s.dts conflict with
-apple_s5l_reserve() in arch/arm/mach-apple/apple.c?
-
-memory@80000000 declares usable RAM up to 0x9f8f4000, but apple_s5l_reserve=
-()
-unconditionally calls memblock_remove(0x9f600000, 0xfc000) using the hardco=
-ded
-iPad framebuffer ceiling 0x9f6fc000.  On iPhone 4S this punches a 1008 KiB
-hole inside usable RAM and fails to trim [0x9f800000, 0x9f8f4000) below the
-4S framebuffer.
-
-[ ... ]
-
-> @@ -309,7 +308,8 @@ battery: hdq@2a00000 {
->  		/* UART0: the 30-pin connector's serial console (ADT uart0,
->  		 * "boot-console"). */
->  		uart0: serial@2500000 {
-> -			compatible =3D "apple,s5l-uart", "samsung,s3c6400-uart";
-> +			compatible =3D "apple,s5l8940x-uart", "apple,s5l-uart",
-> +				     "samsung,s3c6400-uart";
->  			reg =3D <0x2500000 0x1000>;
->  			interrupts =3D <21>;
->  			clocks =3D <&uart_clk>, <&uart_clk>;
+Accessing DP registers after clocks and the VO0 power domain are disabled
+can cause a bus hang or SError on RK3588/RK3576, or hang
+dw_dp_aux_transfer() waiting on a disabled IRQ.
 
 [Severity: Medium]
-Does deleting Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
-while adding apple,s5l8940x-uart here break dtbs_check for uart0 and uart3?
+Can an asynchronous USB-C OOB HPD notification in dw_dp_bridge_oob_notify()
+race with pm_runtime_force_suspend() and pm_runtime_force_resume()?
 
-apple,s5l8940x-uart is now undocumented under Documentation/devicetree/bind=
-ings/,
-and samsung_uart.yaml rejects both apple,s5l8940x-uart and this three-string
-compatible list.  In addition, keeping samsung,s3c6400-uart alongside
-apple,s5l-uart triggers mutually contradictory clock rules in
-samsung_uart.yaml (3 clocks for samsung,s3c6400-uart vs max 2 for
-apple,s5l-uart) and advertises a register-incompatible fallback.
+The Type-C DP altmode driver runs dp_altmode_work() on the non-freezable
+system_percpu_wq with no system PM synchronization.  Like dw_dp_hpd_work(),
+dw_dp_bridge_oob_notify() relies on PM_RUNTIME_ACQUIRE_AUTOSUSPEND(), which
+does not resume the device or wait for an in-progress force-resume while
+runtime PM is disabled across suspend_late through resume_early.
 
-samsung_uart.yaml should add an items entry for apple,s5l8940x-uart with
-apple,s5l-uart as fallback, and samsung,s3c6400-uart should be removed from
-uart0 and uart3.
+CPU0 (suspend_late)               CPU1 (kworker)
+device_suspend_late()
+  pm_runtime_disable()
+  pm_runtime_force_suspend()
+    dw_dp_runtime_suspend()
+      clk_disable_unprepare(...)
+                                  dp_altmode_work()
+                                    dw_dp_bridge_oob_notify()
+                                      PM_RUNTIME_ACQUIRE_AUTOSUSPEND(...)
+                                      // RPM_TRANSPARENT returns 0
+                                      regmap_read_poll_timeout(...)
+                                        <-- unclocked DW_DP_HPD_STATUS read
 
-[ ... ]
+Polling DW_DP_HPD_STATUS with apb_clk and the power domain off risks a bus
+hang or SError.
 
-> @@ -780,9 +780,9 @@ accelerometer@19 {
->  					       "0", "0", "1";
->  			};
-> =20
-> -			gyro@6a {
-> +			gyro@68 {
->  				compatible =3D "st,l3g4200d-gyro";
-> -				reg =3D <0x6a>;
-> +				reg =3D <0x68>;
->  				mount-matrix =3D "1", "0", "0",
->  					       "0", "1", "0",
->  					       "0", "0", "1";
+During pm_runtime_force_resume(), dw_dp_runtime_resume() also reads
+dp->usbc_hpd without locking and calls hpd_sw_cfg(), which can race with a
+concurrent dw_dp_bridge_oob_notify() and overwrite a newer HPD state with a
+stale value.
 
-[Severity: Low]
-Should gyro@68 use the generic node name gyrometer@68?  Also, the comment
-immediately above i2c2 still states that the gyro is at 0x6a ("0x6a is
-described here"), contradicting reg =3D <0x68>.
+[Severity: Medium]
+Will this add a synchronous 200 ms stall to dpm_resume_early() for every
+unplugged native DisplayPort controller?
 
-[Severity: Low]
-In Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml a=
-nd
-the aic node in arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts, should
-apple,aic1 allow and use a SoC-specific compatible ahead of the generic
-fallback (such as "apple,s5l8940x-aic1", "apple,aic1")?
+On non-USB-C boards, dw_dp_bridge_attach() holds a runtime PM reference
+permanently, so usage_count is 2 during suspend_late.
+pm_runtime_force_suspend() therefore sets needs_force_resume =3D true and
+forces dw_dp_runtime_resume() to run during dpm_resume_early().
 
-Restricting the schema to const: apple,aic1 prevents distinguishing
-SoC-specific AIC1 quirks across the A4 through A6X generations without
-breaking DT ABI.
+Because async suspend is not enabled on this device, dpm_resume_early()
+runs synchronously on the main resume thread and hits the unconditional
+200 ms HPD_HOT_PLUG poll in dw_dp_runtime_resume().  With no monitor
+attached, HPD_HOT_PLUG never asserts, delaying every system resume by
+200 ms per unplugged port (up to 400 ms on RK3588 with two controllers).
 
-[Severity: Low]
-In drivers/irqchip/irq-apple-aic1.c, is the second IRQCHIP_DECLARE() entry
-redundant?
+[Severity: Medium]
+Are native DisplayPort plug and unplug events during system sleep lost on
+resume?
 
-Both IRQCHIP_DECLARE(apple_aic1, "apple,aic1", aic1_of_init) and
-IRQCHIP_DECLARE(apple_aic1_vendor, "apple,aic1", aic1_of_init) register the
-same compatible string and init callback, leaving dead metadata in
-__irqchip_of_table.
+When pm_runtime_force_resume() runs dw_dp_runtime_resume() on a non-USB-C
+port, dw_dp_runtime_resume() polls DW_DP_HPD_STATUS and unconditionally
+clears HPD_HOT_PLUG before calling enable_irq(dp->irq).  A monitor plugged
+in during sleep has its hotplug interrupt swallowed, and a monitor
+unplugged during sleep generates no unplug transition when the controller
+powers back up.
+
+Because dw-dp advertises DRM_BRIDGE_OP_HPD and does not implement
+hpd_enable, drm_mode_config_helper_resume() -> drm_kms_helper_poll_enable()
+skips polling the connector.  A newly attached display stays blank and a
+disconnected one remains stuck as connected until re-plugged.
+
+Notifying HPD on system resume, as dw_hdmi_qp_rockchip_resume() does with
+dw_hdmi_qp_hpd_notify(), would recover plug state changes across sleep.
+
+[Severity: Medium]
+Do the new system sleep callbacks silently become no-ops after a driver
+re-probe or unbind/rebind due to a leaked pm_runtime disable_depth?
+
+dw_dp_probe() registers both devm_pm_runtime_enable(dev) and
+devm_add_action_or_reset(dev, dw_dp_force_suspend, dp).  On teardown (such
+as a late probe failure, sysfs unbind/rebind, or
+CONFIG_DEBUG_TEST_DRIVER_REMOVE), dw_dp_force_suspend() calls
+pm_runtime_force_suspend() -> pm_runtime_disable(), and then
+devm_pm_runtime_enable()'s cleanup calls pm_runtime_disable() a second
+time, leaving dev->power.disable_depth at 2.
+
+pm_runtime_reinit() does not reset disable_depth, so on re-probe
+devm_pm_runtime_enable() only decrements it from 2 to 1 and runtime PM
+stays disabled.  dw_dp_probe() then falls back to calling
+dw_dp_runtime_resume() manually while runtime_status stays RPM_SUSPENDED,
+causing both pm_runtime_force_suspend() and pm_runtime_force_resume() to
+return early without suspending clocks/IRQ or restoring USB-C HPD state.
+
+Using raw pm_runtime_enable() alongside dw_dp_force_suspend() (or avoiding
+pm_runtime_force_suspend() in the devm cleanup when using
+devm_pm_runtime_enable()) would keep disable_depth balanced.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-n94ap-d=
-ts-v1-0-4b9006995990@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-synopsys-d=
+w-dp-improvements-v13-0-0570a9844237@collabora.com?part=3D16
