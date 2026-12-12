@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797043714;
-	b=ftntLsMtK4/BOci83wCh/Zp80LuAY9sewVNOU+9EUD6P1k7cb2kmr38MxNoMDUE1uCMe
-	 aPtreex7N1LXLZg7FT6zM1U0xSU8bnEihp9up5bXxAvKsXx6ZgIPlBjBxiNGHlfkGVhcq
-	 oucF+tRiy/wUVP3J43H4r5psNWWzEObVL4pVOEnAjlQhWNzPgd4+2QUnlXLX226ouCPVg
-	 Tf38LjoIJu84jQnByzRxU0a3NNWnomkoh6LoQFxXSsIuBfKZ5s8/0Q2r0kbIwslB/39pn
-	 R8I7vnaRbueS5YvfSGoORhZlimwLVuEdnN1hULZ/HPWuUWgv0FAe3OotdRpcjN7SsRw==
+	t=1797043716;
+	b=y3Xfz7N7gFicCIDOdPMYIU3MRiQ0fVFP0dGtXClhvfsHidFVZvJbsYbpFbLtsEzsCrtP
+	 cByL87DbGo83d+9CbAj8qvHauaN5kv+0Ca/JkoaVwL/rOVE+2hIcdu5KCXxkyPBICg2tF
+	 nGJ/EVoPl+RcjY80YygViGP9IklBmTZ6msz3js1WtWu4e93xEXOd705NpGHKyfFceuOyZ
+	 sSwrvpYIQiWW1YqWUT1Mw24IATXR+0qeNM287BbLqoj3zs4/5oE85NOcfLM+y2cSmtXY7
+	 rjagqyLYs0rCDX9YVm3b4IK9aexvs9LTiQm9p+oU3S8N5qTA3NqTRIB6JHUsl0X8dSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797043716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KlKyWgCuVsTlrwldSq6NAlVt98hX9EafRiPKUuFcXA0=;
-	b=uHJvq9WSSGRd0NLLewccXYKCS+N1pvqE5FoAYzsogps7rbW9mtlSYvTc7IFfJdXjz4pI
-	 Oo7zQ5dmdfNtkwe4fUldTP1OsLLUSPHPhP4o0rcrhY96U+PWr8KOhOrCbAHY7Lj0Y3KXC
-	 FwKsM8e4VD3KA3g0Cx2Czp2sUC8dbj55A2mirnGUKSy6OKhQ2eu2zYPUyqVnDs2WhM9+K
-	 Jnlw334h39TynCVMHqv4UOj10j3bSUibnP8cBOvIsVMJtshEjCQTLWSZev45XIjKiLW9M
-	 Rgyy17n3Zd23lAy80HfuqvhG5NvGVXTO+Qvyjt02Wru1/Qp9aVdv9JG3A9Fuj8nb9xw==
+	bh=AV36g8NVaIA6RfzMqmmdtTusjXeev75Q9CXCfxZkw78=;
+	b=TXA/nXbe6IH0//tKbQPJG5qmqv1nroZSFMqn2ONRRUZaOvSXFFkAPiS9o3zQUrE5fRdN
+	 7NLLTAs66+gBdUYlTL7KeC9p1zVprO4XAQKIjHR7fH15F7vQ8MAkBZQJvaPGkim05Rwny
+	 uiOGxdEMGXjis0caKHVnAOYuCjHXhuaRzkrJ7sQDJXWn4WSPz5EaDfWltCzc2gJTtZh1A
+	 hI5MTZ9PjhZe5OQYZKmNZHwB0sTGVkaARC0HXFckQHxIt44i9r2UJCmWk4AlNwtJMX5Q6
+	 sfD1u7edmYb5WAQBGVyoicldwzT7xoAH8P/soJ86oKPjoVucebvKTPmW3VJF2rhvV6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCFG2nSA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJlpNAOM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83A5606A32F
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A448606A330
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCFG2nSA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D371F01564;
-	Sat, 12 Dec 2026 02:48:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJlpNAOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FB091F01564;
+	Sat, 12 Dec 2026 02:48:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043714;
-	bh=KlKyWgCuVsTlrwldSq6NAlVt98hX9EafRiPKUuFcXA0=;
+	s=k20260515; t=1797043716;
+	bh=AV36g8NVaIA6RfzMqmmdtTusjXeev75Q9CXCfxZkw78=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GCFG2nSA1jxskJWf7fprjfH7EMKrglyuRLGr4xK2sjcM8V7Dffb3NU1VVkCNESDdf
-	 aZpPJTSqdjW7tUGdf7p+yIt7X/gJ4fE9AdFVeNCIOXdIAdjntNv9qYfUgLKkt1oJMD
-	 lIjhfntRnr0vPhXnA0RVeS5BiyExDqvnvti+mY3sfGcfn34Lzp4cjbaz7iSLq2ydid
-	 cvHynxFiLNy2NawfjcglGwvgwwAhy+X+CRczH5HS9Y+XQK0zy+9rc67I2Fldrnyklc
-	 /gnoRXiT1LAiLBNQpRogiBcxbJ7vsGop0fseNL1QTX6Pi5Aohh+RS01Ee6qekrJQg8
-	 KAGfqilFNx/Qw==
-Message-ID: <sashiko-outbox-264907@kernel.org>
+	b=NJlpNAOMagKccWXI+q16pR+qixmbwvTQJo/Gysw6zFtMqAooD7baCih9HOXtgsCzz
+	 v/VWTmDc3JyeMin42q4k2vr/57nc7eVYbLA3Af3TjQQw89GUXTV3hEm432w7lESlVW
+	 0rFtoQEo0HR4yOi/Sl47o1ayN/fy60UrmAz7H9foDEYV7XjwDFUnLt+dpbb364vRnv
+	 d94aUF0IgoCBRwhP9O1s61quIKuGFpt9TsKtKu6q6RTuOgeVJcIcl9+rodpoWj1VL0
+	 +oZPtxQ/oLnsmaOIoFPxymDSDYZrhlU1Q/vhD/HFICjvuJH3J5+7C4XS+efPJ+D+Wx
+	 RJmGoDnYSz8zw==
+Message-ID: <sashiko-outbox-264908@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 07/11] net: dsa: microchip: update IBA driver
- to support KSZ9893 switch
+Subject: Re: [PATCH net-next 08/11] net: dsa: microchip: update IBA driver
+ to handle the very first request
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Tristram.Ha@microchip.com
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211024928.12686-8-Tristram.Ha@microchip.com>
+In-Reply-To: <20261211024928.12686-9-Tristram.Ha@microchip.com>
 References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
- <20261211024928.12686-8-Tristram.Ha@microchip.com>
+ <20261211024928.12686-9-Tristram.Ha@microchip.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,146 +63,217 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 12 Dec 2026 02:48:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: dsa: microchip: 2-byte OOB write and wrong tail tag in
+- [High] net: dsa: microchip: OOB write and wrong tag in
+  ksz_iba_request() for KSZ9893
+- [High] net: dsa: microchip: unlocked post-complete() race in
+  ksz_iba_receive()
+- [High] net: dsa: microchip: retry attempt 1 rejects all replies in
+  ksz_iba_transfer()
+- [Medium] net: dsa: microchip: uninitialized tail-tag byte in
   ksz_iba_request()
-- [Medium] net: dsa: microchip: under-allocated skb for PTP tag in
+- [Medium] net: dsa: microchip: skb tailroom under-allocation in
   ksz_iba_request()
-- [Medium] net: dsa: microchip: lost wakeup between ksz_iba_transfer()
-  and stop_transfers
-- [Medium] net: dsa: microchip: IBA replies leak to user port 0 during
-  tap/tagger overlap
-- [Medium] net: dsa: microchip: missing microchip,ksz9893-iba match in
-  ksz_iba_dt_ids
+- [Medium] net: dsa: microchip: unmatched frames corrupt iba->first and
+  tail_tagging
 --
 
-commit ba95e0b2733e1fddcdd4ac9ff65120a3089f340a
+commit 711a4c73f58b03ad9cac276c745d0c7c8aa92679
 Author: Tristram Ha <tristram.ha@microchip.com>
 
-net: dsa: microchip: update IBA driver to support KSZ9893 switch
+net: dsa: microchip: update IBA driver to handle the very first request
 
-This commit adds a ksz_is_9893_family() helper and stores a per-switch
-tail tag length in struct ksz_iba so KSZ9893-family switches use a 1-byte
-tail tag instead of 2 bytes when building IBA requests.
+This commit adds an iba->first flag so the initial IBA request sends a
+padded tail tag that the switch accepts regardless of whether tail tagging
+is enabled, then infers the tail-tagging mode from the response length.
 
 > diff --git a/drivers/net/dsa/microchip/ksz_iba.c b/drivers/net/dsa/microc=
 hip/ksz_iba.c
-> index 9ee1e5226c8a3..d4b580a611c62 100644
+> index d4b580a611c62..3bc028fe62fe8 100644
 > --- a/drivers/net/dsa/microchip/ksz_iba.c
 > +++ b/drivers/net/dsa/microchip/ksz_iba.c
 
 [ ... ]
 
-> @@ -296,7 +297,7 @@ static struct sk_buff *ksz_iba_request(struct ksz_iba=
- *iba, u32 command,
+> @@ -293,11 +294,21 @@ static struct sk_buff *ksz_iba_request(struct ksz_i=
+ba *iba, u32 command,
+>  	put_unaligned_be16(KSZ_IBA_CODE_NORMAL, frame + KSZ_IBA_CODE_OFFSET);
+>  	put_unaligned_be32(command, frame + KSZ_IBA_COMMAND_OFFSET);
+>  	put_unaligned_be32(value, frame + KSZ_IBA_VALUE_OFFSET);
+> -	if (iba->tail_tagging) {
+> +	if (iba->tail_tagging || iba->first) {
+> +		u8 tag_len =3D iba->tag_len;
+> +
+> +		/* A quirk of hardware accepts request with larger length
+> +		 * whether the switch is using tail tagging or not.  This
+> +		 * length is different for KSZ9897 where the tag length is 2.
+> +		 */
+> +		if (iba->first) {
+> +			if (tag_len =3D=3D 2)
+> +				tag_len =3D 3;
+> +		}
 >  		if (iba->ptp_running)
 >  			put_unaligned_be32(0, skb_put(skb, 4));
 >  		put_unaligned_be16(KSZ_IBA_TAIL_TAG_LOOKUP,
-> -				   skb_put(skb, KSZ_IBA_TAIL_TAG_LENGTH));
-> +				   skb_put(skb, iba->tag_len));
+> -				   skb_put(skb, iba->tag_len));
+> +				   skb_put(skb, tag_len));
 >  	}
 > =20
 >  	skb->dev =3D iba->conduit;
 
+[Severity: Medium]
+Does skb_put(skb, tag_len) leave the last byte of the first KSZ9897 request
+uninitialized?
+
+skb_put_zero(skb, KSZ_IBA_FRAME_LENGTH) only zeroes the first 60 bytes.
+When iba->first is true and iba->tag_len is 2, tag_len is bumped to 3, so
+skb_put(skb, 3) appends three uninitialized bytes while put_unaligned_be16()
+only writes the first two.
+
+That leaks one byte of uninitialized slab memory onto the wire.  On a
+KSZ9897-family switch with tail tagging already enabled, hardware also reads
+the 2-byte ingress tail tag from the last two bytes before FCS, so the
+lookup bit is shifted out of position and the port-mask byte contains
+uninitialized data.
+
 [Severity: High]
-Can put_unaligned_be16() write 1 byte past skb->tail when iba->tag_len is
-1?
+Can put_unaligned_be16() write past skb->tail on KSZ9893-family switches?
 
-On KSZ9893-family switches, ksz_iba_register_switch() sets iba->tag_len to
-1, so skb_put(skb, iba->tag_len) reserves only 1 byte while
-put_unaligned_be16() unconditionally writes 2 bytes, corrupting struct
-skb_shared_info if no extra tailroom remains.
+ksz_iba_register_switch() sets iba->tag_len =3D 1 for KSZ9563 and KSZ8563.
+With iba->first now entering this branch unconditionally on probe,
+skb_put(skb, 1) reserves one byte while put_unaligned_be16() writes two,
+causing a 1-byte out-of-bounds write past skb->tail.
 
-In addition, KSZ_IBA_TAIL_TAG_LOOKUP is BIT(10) (0x0400), so writing it in
-big-endian puts 0x04 (BIT(2), a port mask bit with lookup cleared) in the
-single transmitted byte, whereas net/dsa/tag_ksz.c defines the 1-byte
-KSZ9893 lookup bit as KSZ9893_TAIL_TAG_LOOKUP (BIT(6), 0x40), breaking
-KSZ9893-family IBA register accesses.  When iba->tag_len is 1, this needs
-to write a single byte using the 1-byte KSZ9893 tail-tag format instead of
-put_unaligned_be16().
+In addition, KSZ_IBA_TAIL_TAG_LOOKUP is BIT(10) (0x0400), so the single byte
+inside skb->len receives 0x04 instead of KSZ9893_TAIL_TAG_LOOKUP (BIT(6)),
+which breaks KSZ9893 tail-tagged requests.
 
 [Severity: Medium]
-Does ksz_iba_request() under-allocate the skb when both tail tagging and
-PTP are enabled?
+Is the skb allocated with enough tailroom for the larger initial tag and
+optional PTP field?
 
-The alloc_skb() call in ksz_iba_request() only budgets
-KSZ_IBA_FRAME_LENGTH + KSZ_IBA_TAIL_TAG_LENGTH (62 bytes) past
-LL_RESERVED_SPACE(iba->conduit), omitting the 4-byte PTP timestamp tag
-added in commit "net: dsa: microchip: update IBA driver to handle enabling
-PTP" as well as iba->conduit->needed_tailroom.  When iba->tail_tagging and
-iba->ptp_running are both true, skb_put() consumes 65 or 66 bytes past
-LL_RESERVED_SPACE(iba->conduit), which triggers skb_over_panic() if the
-conduit's reserved space lands near the skb head cache or kmalloc bucket
-boundary.
-
-[Severity: Medium]
-Can ksz_iba_transfer() miss the shutdown wakeup from
-ksz_iba_stop_transfers() and stall for the full 800 ms timeout?
-
-CPU0                              CPU1
-ksz_iba_transfer()
-  mutex_lock(&iba->transfer_lock)
-  READ_ONCE(iba->stopping) -> false
-  ksz_iba_request()  /* sleeps */
-                                  ksz_iba_stop_transfers()
-                                    WRITE_ONCE(iba->stopping, true)
-                                    complete_all(&iba->response_done)
-                                    mutex_lock(&iba->transfer_lock)
-  reinit_completion(&iba->response_done)  <-- clears shutdown wakeup
-  dev_queue_xmit(skb)
-  wait_for_completion_timeout(...)        <-- stalls 800 ms
-
-Because ksz_iba_receive() drops all replies once iba->stopping is set, no
-reply can complete response_done, so CPU0 holds iba->transfer_lock for the
-entire KSZ_IBA_TIMEOUT and stalls ksz_iba_stop_transfers() during device
-unbind.  Re-checking iba->stopping under iba->response_lock after
-reinit_completion() (and synchronizing complete_all() with it) would close
-the window.
+ksz_iba_request() calls alloc_skb() with LL_RESERVED_SPACE(iba->conduit) +
+KSZ_IBA_FRAME_LENGTH + KSZ_IBA_TAIL_TAG_LENGTH, budgeting only 2 bytes past
+the 60-byte frame and omitting iba->conduit->needed_tailroom.  With
+iba->first && tag_len =3D=3D 2 this path appends 3 bytes, and with
+iba->ptp_running it appends up to 7 bytes, which can hit skb_over_panic()
+when slab rounding does not provide spare tailroom.
 
 [ ... ]
 
-> @@ -710,6 +711,11 @@ static int ksz_iba_register_switch(struct ksz_iba *i=
-ba)
->  	swdev->prepare_setup =3D ksz_iba_prepare_switch;
->  	swdev->management_rcv =3D ksz_iba_management_receive;
+> @@ -520,6 +531,20 @@ bool ksz_iba_response_matches(const u8 *frame, size_=
+t frame_len,
+>  	expected_len =3D ETH_ZLEN +
+>  		(match->tail_tagging ? KSZ_IBA_RESPONSE_TAG_LENGTH : 0);
 > =20
-> +	/* Assume KSZ9897 family is used. */
-> +	iba->tag_len =3D KSZ_IBA_TAIL_TAG_LENGTH;
-> +	if (ksz_is_9893_family(swdev))
-> +		iba->tag_len =3D 1;
+> +	/* The very first request uses a larger length.  The length of the
+> +	 * response can indicate tail tagging is enabled or not.  For KSZ9897
+> +	 * with tag length 2 the size is 64 bytes.
+> +	 */
+> +	if (*init) {
+> +		if (frame_len =3D=3D 64)
+> +			frame_len -=3D 4;
 > +
->  	for (i =3D 0; i < __KSZ_NUM_REGMAPS; i++) {
->  		config =3D ksz_iba_regmap_config[i];
->  		iba->map[i].iba =3D iba;
+> +		/* Tail tagging is not enabled. */
+> +		if (frame_len !=3D 61)
+> +			*init =3D false;
+> +		else
+> +			frame_len -=3D 1;
+> +	}
+>  	if (frame_len !=3D expected_len)
+>  		return false;
+
+[Severity: High]
+Will retry attempt 1 of the first transfer reject every valid response?
+
+If attempt 0 times out, iba->first stays true and ksz_iba_transfer() flips
+iba->tail_tagging and iba->expected_tail_tagging to true on attempt 1,
+making expected_len 61.  Inside if (*init), 64-byte, 61-byte, and 60-byte
+frames are all normalized to 60, so frame_len !=3D expected_len is always
+true.
+
+When tail tagging is enabled on the switch, the valid 61-byte reply on
+attempt 1 is rejected while *init stays true, ksz_iba_receive() then clears
+iba->first anyway, and attempt 2 falls back to an untagged 60-byte request
+that the switch drops, failing probe with -ETIMEDOUT.
+
+[ ... ]
+
+> @@ -568,7 +593,7 @@ static bool ksz_iba_receive(struct ksz_iba *iba, stru=
+ct sk_buff *skb)
+>  	match.command =3D iba->expected_command;
+>  	match.tail_tagging =3D iba->expected_tail_tagging;
+>  	if (iba->waiting &&
+> -	    ksz_iba_response_matches(frame, frame_len, &match)) {
+> +	    ksz_iba_response_matches(frame, frame_len, &iba->first, &match)) {
+>  		iba->response_value =3D
+>  			get_unaligned_be32(frame + KSZ_IBA_VALUE_OFFSET);
+>  		iba->waiting =3D false;
+> @@ -579,6 +604,12 @@ static bool ksz_iba_receive(struct ksz_iba *iba, str=
+uct sk_buff *skb)
+>  	if (complete_response)
+>  		complete(&iba->response_done);
+> =20
+> +	/* When this variable is not cleared tail tagging is on. */
+> +	if (iba->first) {
+> +		iba->tail_tagging =3D true;
+> +		iba->first =3D false;
+> +	}
+> +
+>  	return complete_response;
+>  }
+
+[Severity: High]
+Is there a data race and wakeup ordering bug on iba->tail_tagging and
+iba->first after complete(&iba->response_done)?
+
+ksz_iba_receive() drops iba->response_lock and wakes ksz_iba_transfer()
+before updating iba->tail_tagging and iba->first without holding either
+response_lock or transfer_lock.  Because ksz_switch_detect() issues a second
+IBA read immediately after the first completes, the next transfer can race
+with the softirq update:
+
+CPU0                                CPU1 (<softirq>)
+ksz_iba_transfer() [1st read]
+  wait_for_completion_timeout()
+                                    ksz_iba_receive()
+                                      spin_unlock_irqrestore(...)
+                                      complete(&iba->response_done)
+ksz_iba_transfer() [2nd read]
+  initial_tail_tagging =3D
+      iba->tail_tagging  /* false */
+                                      if (iba->first) {
+                                        iba->tail_tagging =3D true;
+                                        iba->first =3D false;
+                                      }
+  iba->tail_tagging =3D
+      initial_tail_tagging ^ 0  <-- overwrites back to false
+
+The second transfer then sends an untagged frame to a tail-tagged switch,
+stalling for KSZ_IBA_TIMEOUT (800 ms) or failing a write with -ETIMEDOUT.
+Updating iba->tail_tagging and iba->first under response_lock before
+complete() would close this race.
 
 [Severity: Medium]
-Can a KSZ9893 switch actually probe with this driver?
+Can an unmatched EtherType 0x40fe frame corrupt iba->first and
+iba->tail_tagging?
 
-ksz_iba_register_switch() checks ksz_is_9893_family(swdev), which includes
-KSZ9893_CHIP_ID, but neither ksz_iba_dt_ids[] nor
-Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml lists
-microchip,ksz9893-iba.  Because ksz_switch_detect() sets dev->chip_id to
-KSZ9893_CHIP_ID and ksz_check_device_id() rejects any mismatch against
-of_device_get_match_data(), a KSZ9893 cannot bind under the KSZ9563 or
-KSZ8563 compatibles either and fails with -ENODEV.
+This block runs unconditionally even when complete_response is false.  If a=
+ny
+0x40fe frame arrives after dev_add_pack() while !iba->waiting, or if a
+non-matching 61-byte frame fails header checks in ksz_iba_response_matches(=
+),
+iba->first stays true and this code spuriously sets iba->tail_tagging =3D t=
+rue
+and clears iba->first.
 
-[Severity: Medium]
-Do IBA replies leak to user port 0 while both the conduit ptype_all tap
-and the DSA tagger are registered?
-
-ksz_iba_register_switch() keeps iba->packet_type registered until after
-ksz_switch_register() returns (and ksz_iba_remove() re-adds it before
-ksz_switch_remove()), overlapping with ksz_iba_management_receive() once
-DSA attaches the tagger and schedules mib_read.
-
-In __netif_receive_skb_core(), skb->dev->ptype_all taps run before
-ETH_P_XDSA delivery, so ksz_iba_packet_receive() matches the reply first
-and clears iba->waiting.  When the original skb then reaches
-ksz9477_rcv() -> ksz_iba_management_receive(), ksz_iba_receive() returns
-false without consuming it, and ksz9477_rcv() decodes the zero tail byte
-as port 0 and delivers the internal management frame to user port 0.
+Conversely, ksz_iba_response_matches() clears *init whenever frame_len !=3D=
+ 61
+before checking MAC addresses, sequence, or command, so any stray 0x40fe
+frame of another length while iba->waiting is true prematurely clears
+iba->first and causes the real 61- or 64-byte initial reply to be rejected.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211024928.1268=
-6-1-Tristram.Ha@microchip.com?part=3D7
+6-1-Tristram.Ha@microchip.com?part=3D8
