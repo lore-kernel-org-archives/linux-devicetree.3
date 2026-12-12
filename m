@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797058130;
-	b=mmLz22UXMSkKS8meBwtu9HjS3INGqXb0AWed8d68WRPcBLCI44pD54Hp35EDbZkTK2yX
-	 ihF/hQoiaXVBPRuGPLVl3g6sIdhi89BSFq37IzkaaRvFlG5QsGMjJ+73C4ik0MJEswII5
-	 quH5zgk743uNa0foGq17AIqR4RWwdbG1yg6EaFDzxmIQAurni0n1VmZ4ffPpOut81yXrS
-	 4KZfP3wWvNXBLxIrzGmS1hwcDb8OcqkI9qd3AA3LykBMNRAUPXmOFB2R8VF+1lDfSAxnr
-	 Cu+NsVeiMrmXXINRS4LZ1sq2zxe0QOs6rGy7a/HXi6+XFuKocgrFucbzMD7kbbEaEQw==
+	t=1797058129;
+	b=ec7Ev6aYjLxkiog5EzUrI5LELYuoi9ajwqXCwpJUtFVXRoD2YlZXsNizMhAldFHH9bel
+	 iYlyCFeCbIUMWnpgbA0f5Bkti/DhVJND15lh4A5cl+cFefQ2/jTfUuZ48Q4rVXhJytH4F
+	 Lpq0/AKS864a/7qEkqxpyaLfy3imeuvBRJWU0NTgtFisCbmSIZGHZoqxYTrfcTmOz3CMF
+	 RZsQvjLNI9u+Jw6tN79RMUWZRtndtFlFBKjU1G6Jz8eucfHQX9l4bo8a1ZH+k9z0GrSxZ
+	 d07qgN1HUxLatUvHqbcrJ/bKX0ggqvj4C5SAJKzIB5GMPefIrEQ+PTfPIeD/32927SQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797058130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058129;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ltUMO20sGOLGFoQegHROb+wEZFlRnXVxHEq3Bz202TE=;
-	b=heXifDXrv+YOme4LzsoQLbEpgq4V0MQBwSdiFecspkTLQ0Y9atO3aT3tND6c4yCXwvTK
-	 NiILuM5uVBE8+INogGwDbTF9YXTwnsVbBu0jc5VsC1TEs7ZsivTMWZHrHn/GidduX2xXu
-	 yu4w/1zuukGxVd8SQ/DBJZjqvEUKT/smpUZvucMNfF8032gYKLVu87ebg2TRYsgJJom5M
-	 AVoNkBKe4nytbMaYvVfncZYOvplDZGHGz7mvX7jJ/nb3P6o9Isl74a0VsyD4azNMlOfoP
-	 zxs5npVO2+iWUiWcsQhp9R8Aj+GxoMgF4jjha4vgD9uVdLlBczvcK5vm+jvsOXwbwaA==
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=H0J5MyfW0/aP6R0eAr8f73LYjtCq44IT4sQ6eftg7m91QgpNRMRdjmJRYK0n9Apst3tB
+	 kmd9HbbXZU0KnGGYp3tkWDUwH2sFJU7yrmA2N2CA4UzIiGC2gHK8N+n/f60AirM5FK8i6
+	 yXeqYyGlM8MhtKZvoz9nzLQni9w0TmLsi2QZz5RxfLmnPIiczeO3D96BXZbggIQHB+KCg
+	 QhoAimSiY9PZI3Q18PIO3u5BT40hClzwWbkFfKo7jD1ACtm6Fr6AXr4EkutmT73tyJ6VZ
+	 tM2neTfmirZnicd5MQ0NmkKJZJuKsSPWFKAAC1o34dOm91ziDNdzFfEnYAHR/o4Yhgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izzZ5dsR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USfRoeQT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDA0606A336;
-	Sat, 12 Dec 2026 06:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9324A606A327;
+	Sat, 12 Dec 2026 06:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izzZ5dsR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USfRoeQT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797058130;
-	b=yEZ0z4dF2VkrZRYNQzfJEOV1CPcVXZhSKulOhv+HOKQqi+yNAarKYvcTmVKojeqLVxuU
-	 a6uWNpwljuXezjuqUyi3Y2EzX2mqrT0v1fdMcKKwUKr0ck+42XNIsyqIgG7JS/PeSgIBK
-	 hOqRhWs9ZjFVWz3/e6FQ9IXS2yBfcPyNOHOxFAHI4Mmot1niD++HdOVjE371XPjcHapnO
-	 8nLGIv37sc9wnjot53+NmbyEj7s8Awq4LBoebCM8zoIteRf98vGMKsyb51jfnvZoZT8CW
-	 grPn5L9vDgEg4V2+VESJ4+LhAy0ID9sbJCCYveCntXWIYJhcK77K5oyz+RJLGwnC4CQ==
+	t=1797058129;
+	b=X9RDQ6qFJYe84fWvOJLP7xYi2XiTZTCi51zFyAkQCp+jsa8A2kxkV80SbPO86zH6cHd4
+	 +Mjpcz8WCcH9WMSlbW9f9bDKOwnDwRlBc/ZU8jAfjrysFe0k9PTDIteBaWXlSPABWfBnm
+	 sE42fetTtypRRDY0k/JBxlTkqpsDPwBq1m8Z+Y0gdgVqPPMJX1nT9+hyU5drS7IVgLFKn
+	 iTb2/eSyCy/K7vDdjupkNpfyFoj9ha5uMTKVKlGuuSG+FjvvvemcvKg3dTkryOo5DeMx7
+	 wYF5ecOTBGGTCJXbT/fowqQKRZhVkp09tDbyfy72NbrJz9pllKxvdj+jc7lMkopvxRA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797058130;
+	c=relaxed/relaxed; t=1797058129;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ltUMO20sGOLGFoQegHROb+wEZFlRnXVxHEq3Bz202TE=;
-	b=xLR7W4DQ8HJhQ4YDgi7LymupXy8gkUljkzMuyLzKQWd9oodwNf0ozwoVvNkLkLTHM+zw
-	 0QbGcqz0D2d800Y9Y7euTTDR+zPRlMhxNhRtRM+0Tocb13VEQ4F869gkhEfd7xXdjZAf7
-	 CyO7ekx3RsIR/3BvJOHrCXe0shpePdPnKGB4UY1W9PR5X0b9m5ib4VxlwqWIY3CGdbCVE
-	 xmP4iE47GFhBvbiBqtAHb2m3y+7JBQhsRLRnt3vB8gk7IMp6gz58V5R3Rb0XzMWYmRBzL
-	 YUgt84IFptJuJhI9Me40E/VpsPlJiqROyV5Q7RUkd0ULXIeDeERFU3zY1EIVyDMl3Gw==
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
+	b=ZaZ8tsy90xKRY8YMuHXse8z/VMgcN2CsS7dGuOXe9cZ3NtG2ncjxO5J8tmVH5yJg1HvK
+	 MhG/Kb7/oU0UNJ86SzGKTKJ6N2DvyOcoTR8vX7jOG+WQ6wmfGcsOFI8EybTY7k/CzJNow
+	 MCHcZly3nuDZl6xPK1durYTFEO+AOGf8VU7trb8mhwDoIERR5B3SIcS0TbNL+VBubm1GO
+	 NLIuekrFkpZBruhuHkrJi2uK9EYbWpuu0442GuPLEZJE6dLcYvWa0iEd/SXsrx79bqSa4
+	 zJtiU2C6JAY0lLRZrrcvPMJdTY3dW0Abg9pPP4wP59ncll2Gi4UzV7aiNsxjquEhmrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 670061F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 36A3F1F01565;
 	Sat, 12 Dec 2026 06:48:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797058130;
-	bh=ltUMO20sGOLGFoQegHROb+wEZFlRnXVxHEq3Bz202TE=;
+	s=k20260515; t=1797058129;
+	bh=XhZ79SM4w5DrLotA+TsdHk+gkEAvz73SmQNOtqS9zbo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=izzZ5dsRi5Ee4TQD0tWjijiOpZhzx31R7Hl2TqFFsM4px8TObpUHJb5VgkV2eUMHi
-	 hZ3LvoI/647TGe69d6WOIFSuzv2dS2dscon3PRmTaAus5pI/QUQ4C2wnxmKNBpAhcE
-	 /80klaMXMg7R08pbB1k0uOMEJ7OyfKq1GuKj8TaYpbtN/+v5VC/4sA8iA44vQeQ3uj
-	 mEzae3NtHOyHjzfkTcI2a1GuPMByFK8ihMPLpKWtXdMc7BioTiZkgtG6TgRIXdC8gp
-	 kRKODlBRrQy8aaijp+fJD15fx+I8Kl0M/MEOq3gpgpFquFAhCHxLvwFRVVlp3M+wmv
-	 EaNORcckUO7dA==
+	b=USfRoeQThc80qmv4m+bvNP6vZz3Pio+jKLtezFm/a4tmVgGpoKbsjJ1a3L3WlwQ9A
+	 L7JOrl8iRRtiP+q0gL0QuGzhP8zzvGAdhErgA51nWgmWaB40gxyJDMo/AYQlBILVmW
+	 tfo2/bP+fy3gLHOqUqMUBsLqCcvfKcfG1vrijGD+cncjmD745TT5ASB4UnpR/sSGCz
+	 yOFk7np37KG/gCGd7d18PFIwiSyut0d0UMDBmdCZsTwrXiSDjreNAWeJrwGa+Clgr1
+	 J1vsvQkVQ1jkv+zpRf+y19wKskUIIzQbsQvuvsq+eHSmVt3qYG1nWeixZcoaUx+ATR
+	 Psv7aZ4b3tvhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E4F3152CF4;
+	by lkml.kernel.org (Postfix) with ESMTP id B4A8652CF0;
 	Sat, 12 Dec 2026 06:48:47 +0000 (UTC)
 From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 22:48:33 -0800
-Subject: [PATCH 3/4] dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S
- device bindings
+Date: Fri, 11 Dec 2026 22:48:32 -0800
+Subject: [PATCH 2/4] dt-bindings: interrupt-controller: Add Apple AIC1
+ binding and Makefile
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-n94ap-dts-v1-3-e8a88c9bd011@gmail.com>
+Message-Id: <20261211-b4-n94ap-dts-v1-2-e8a88c9bd011@gmail.com>
 References: <20261211-b4-n94ap-dts-v1-0-e8a88c9bd011@gmail.com>
 In-Reply-To: <20261211-b4-n94ap-dts-v1-0-e8a88c9bd011@gmail.com>
 To: robh@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org
 Cc: Shashwath <shashwath.manjunath@gmail.com>, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797058123; l=14510;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797058123; l=2628;
  i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
- bh=dEy/3ljspVJJmTTRTgWskIlxj495VfsHp69eBZhWQcQ=;
- b=Zko/WaOeYkeCyu3Ku3FXc5bviEOOOJJaVkCc2K7GxKFAMArESgm44543p/Ss6YG+PkuW2Relb
- RGJFU2pvus3CU4W9uyR6bmT/wbc1UbhSKwyZffk1Y4GLIuZaBCQHirm
+ bh=4c+Vt81AGpSgDmnWJ7nUBFKgAOoMD2AkVvVcsu3ZEyM=;
+ b=VrzCyWQHwosd/0qSCTQlXzEMTa9BAqwAWjKEFm0KcxWvsbMTQoV6kIaKZa6rIYt3xdahKvHgh
+ r9tZz/gQgpqCCTuE83v1gjrM13gPTollYJKuzvXmWrKLeVXDAxNvj4K
 X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
  pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
 X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
@@ -108,473 +108,90 @@ From: Shashwath <shashwath.manjunath@gmail.com>
 
 Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 ---
- .../devicetree/bindings/arm/apple,s5l8940x.yaml    | 23 ++++++++++++++++++++++
- .../clock/apple,s5l8940x-pmgr-clk-gate.yaml        | 20 +++++++++++++++++++
- .../bindings/display/apple,s5l8940x-clcd.yaml      | 20 +++++++++++++++++++
- .../bindings/gpu/apple,s5l8940x-sgx.yaml           | 20 +++++++++++++++++++
- .../bindings/i2c/apple,s5l8940x-i2c.yaml           | 20 +++++++++++++++++++
- .../input/touchscreen/apple,z2-multitouch.yaml     | 20 +++++++++++++++++++
- .../devicetree/bindings/mfd/apple,pmu-d1881.yaml   | 22 +++++++++++++++++++++
- .../bindings/mtd/apple,s5l8940x-fmi.yaml           | 20 +++++++++++++++++++
- .../bindings/phy/apple,s5l8940x-otgphy.yaml        | 20 +++++++++++++++++++
- .../bindings/pinctrl/apple,s5l8940x-gpio.yaml      | 20 +++++++++++++++++++
- .../power/supply/apple,s5l8940x-hdq-battery.yaml   | 20 +++++++++++++++++++
- .../devicetree/bindings/serial/apple,s5l-uart.yaml | 21 ++++++++++++++++++++
- .../bindings/soc/apple/apple,s5l8940x-pmgr.yaml    | 20 +++++++++++++++++++
- .../bindings/spi/apple,s5l8940x-spi.yaml           | 20 +++++++++++++++++++
- .../bindings/timer/apple,s5l8940x-wdt-timer.yaml   | 20 +++++++++++++++++++
- .../bindings/usb/apple,s5l8940x-dwc2.yaml          | 20 +++++++++++++++++++
- .../bindings/usb/apple,s5l8940x-ehci.yaml          | 20 +++++++++++++++++++
- 17 files changed, 346 insertions(+)
+ .../bindings/interrupt-controller/apple,aic1.yaml  | 67 ++++++++++++++++++++++
+ arch/arm/boot/dts/apple/Makefile                   |  1 +
+ 2 files changed, 68 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml b/Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
 new file mode 100644
-index 000000000..6ed26ef39
+index 000000000..12bd136f9
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml
-@@ -0,0 +1,23 @@
++++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+@@ -0,0 +1,67 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/arm/apple,s5l8940x.yaml#
++$id: http://devicetree.org/schemas/interrupt-controller/apple,aic1.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Apple S5L8940X (A5) SoC and Boards
++title: Apple Interrupt Controller revision 1 (aic,1)
++
++description: |
++  The first-generation Apple Interrupt Controller used on 32-bit S5L SoCs
++  (Apple A4 through A6X).  Found at 0x3f200000 on S5L894x (iPad mini 1 /
++  P105AP).
++
++  On aic,1 (P105 lab): per-CPU EVENT is at offset 0x5004 + (cpu << 7);
++  the shared 0x2004 view stays idle.  EVENT words are type<<16|num with
++  HW type=1.  Do not clock-gate PMGR id 0x4D while AIC must remain live.
 +
 +maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
++  - Apple S5L Linux port <noreply@localhost>
 +
 +properties:
 +  compatible:
-+    enum:
-+      - apple,n94ap
-+      - apple,s5l8940x
-+      - apple,arm
-+      - apple,pmgr-core
++    oneOf:
++      - const: aic,1
++      - items:
++          - const: apple,aic1
++          - const: aic,1
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  "#interrupt-cells":
++    const: 1
++    description: Single cell is the hardware IRQ index.
++
++  apple,main-cpus:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Number of CPU targets wired to the controller.
++
++  use-ldrex:
++    type: boolean
++    description: Present in Apple ADT; driver may use LDREX/STREX for masks.
 +
 +required:
 +  - compatible
++  - reg
++  - interrupt-controller
++  - "#interrupt-cells"
 +
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr-clk-gate.yaml b/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr-clk-gate.yaml
++additionalProperties: false
++
++examples:
++  - |
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        aic: interrupt-controller@f200000 {
++            compatible = "aic,1";
++            reg = <0xf200000 0x10000>;
++            interrupt-controller;
++            #interrupt-cells = <1>;
++            apple,main-cpus = <2>;
++        };
++    };
+diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/Makefile
 new file mode 100644
-index 000000000..fdec88ee8
+index 000000000..39958e03c
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr-clk-gate.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/apple,s5l8940x-pmgr-clk-gate.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X PMGR Clock Gate
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-pmgr-clk-gate
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/display/apple,s5l8940x-clcd.yaml b/Documentation/devicetree/bindings/display/apple,s5l8940x-clcd.yaml
-new file mode 100644
-index 000000000..3e3a801f0
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/apple,s5l8940x-clcd.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/apple,s5l8940x-clcd.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X CLCD Display Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-clcd
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/gpu/apple,s5l8940x-sgx.yaml b/Documentation/devicetree/bindings/gpu/apple,s5l8940x-sgx.yaml
-new file mode 100644
-index 000000000..c7c51d54f
---- /dev/null
-+++ b/Documentation/devicetree/bindings/gpu/apple,s5l8940x-sgx.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/gpu/apple,s5l8940x-sgx.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X PowerVR SGX543MP2 GPU
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-sgx
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/i2c/apple,s5l8940x-i2c.yaml b/Documentation/devicetree/bindings/i2c/apple,s5l8940x-i2c.yaml
-new file mode 100644
-index 000000000..bc7f6c10c
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/apple,s5l8940x-i2c.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/apple,s5l8940x-i2c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X I2C Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-i2c
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/apple,z2-multitouch.yaml b/Documentation/devicetree/bindings/input/touchscreen/apple,z2-multitouch.yaml
-new file mode 100644
-index 000000000..60c49abd2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/input/touchscreen/apple,z2-multitouch.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/input/touchscreen/apple,z2-multitouch.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple Z2 Multitouch Digitizer
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,z2-multitouch
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml b/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml
-new file mode 100644
-index 000000000..1933a8a88
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml
-@@ -0,0 +1,22 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/apple,pmu-d1881.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple Dialog D1881 PMU
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,pmu-d1881
-+      - apple,pmu-d1881-charger
-+      - apple,pmu-pwrsw
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/mtd/apple,s5l8940x-fmi.yaml b/Documentation/devicetree/bindings/mtd/apple,s5l8940x-fmi.yaml
-new file mode 100644
-index 000000000..dc2493f16
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mtd/apple,s5l8940x-fmi.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mtd/apple,s5l8940x-fmi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X H2FMI NAND Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-fmi
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/phy/apple,s5l8940x-otgphy.yaml b/Documentation/devicetree/bindings/phy/apple,s5l8940x-otgphy.yaml
-new file mode 100644
-index 000000000..887d27aed
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/apple,s5l8940x-otgphy.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/apple,s5l8940x-otgphy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X USB OTG PHY
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-otgphy
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/pinctrl/apple,s5l8940x-gpio.yaml b/Documentation/devicetree/bindings/pinctrl/apple,s5l8940x-gpio.yaml
-new file mode 100644
-index 000000000..8a98c00cf
---- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/apple,s5l8940x-gpio.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/apple,s5l8940x-gpio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X GPIO Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-gpio
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/power/supply/apple,s5l8940x-hdq-battery.yaml b/Documentation/devicetree/bindings/power/supply/apple,s5l8940x-hdq-battery.yaml
-new file mode 100644
-index 000000000..7bdca540e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/power/supply/apple,s5l8940x-hdq-battery.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/power/supply/apple,s5l8940x-hdq-battery.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X HDQ Battery Gas Gauge
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-hdq-battery
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml b/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
-new file mode 100644
-index 000000000..12b8e9f46
---- /dev/null
-+++ b/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
-@@ -0,0 +1,21 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/serial/apple,s5l-uart.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L UART Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-uart
-+      - apple,s5l-uart
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-pmgr.yaml b/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-pmgr.yaml
-new file mode 100644
-index 000000000..d6e021a7a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-pmgr.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/apple/apple,s5l8940x-pmgr.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X Power Management Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-pmgr
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/spi/apple,s5l8940x-spi.yaml b/Documentation/devicetree/bindings/spi/apple,s5l8940x-spi.yaml
-new file mode 100644
-index 000000000..0691cd46a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/spi/apple,s5l8940x-spi.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/spi/apple,s5l8940x-spi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X SPI Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-spi
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/timer/apple,s5l8940x-wdt-timer.yaml b/Documentation/devicetree/bindings/timer/apple,s5l8940x-wdt-timer.yaml
-new file mode 100644
-index 000000000..f6350f870
---- /dev/null
-+++ b/Documentation/devicetree/bindings/timer/apple,s5l8940x-wdt-timer.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/timer/apple,s5l8940x-wdt-timer.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X Watchdog Timer
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-wdt-timer
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/usb/apple,s5l8940x-dwc2.yaml b/Documentation/devicetree/bindings/usb/apple,s5l8940x-dwc2.yaml
-new file mode 100644
-index 000000000..a1531975c
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/apple,s5l8940x-dwc2.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/apple,s5l8940x-dwc2.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X DWC2 USB OTG Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-dwc2
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/usb/apple,s5l8940x-ehci.yaml b/Documentation/devicetree/bindings/usb/apple,s5l8940x-ehci.yaml
-new file mode 100644
-index 000000000..171c109e2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/apple,s5l8940x-ehci.yaml
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/apple,s5l8940x-ehci.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple S5L8940X EHCI/HSIC Controller
-+
-+maintainers:
-+  - Shashwath <shashwath.manjunath@gmail.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - apple,s5l8940x-ehci
-+
-+required:
-+  - compatible
-+
-+additionalProperties: true
++++ b/arch/arm/boot/dts/apple/Makefile
+@@ -0,0 +1 @@
++dtb-$(CONFIG_ARCH_APPLE_S5L) += s5l8940x-iphone4s.dtb
 
 -- 
 Git-157)
