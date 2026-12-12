@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100308;
-	b=plPEbM/05fR+c3WkqxzIrLKh5he+CATS9SIwEtz5mFmrRJ7hCdxTcoZ432XaESDhmBhA
-	 TUUIanpwFwgxVSQkZmVhArevHAMJheJTXFEyyajO4LJEPXKj7f8moYu4yXQfUVGbN4q+V
-	 6ZrLb3weKid3NEHtgQLwxgP6XV4yCDZz7L4JqQD77DCJBOuMXUe0SvCC0Ts+qCbDQiG6i
-	 a4ajcwgP70SmANMBnzvMnET+/2F4lJokEqgZmnfLCCltoU1pFlZ1rUfJWqNlCR1dgTeGR
-	 VGLuWcSqbNv/RMsOhMlxrSIqmND5d6XU9gwrAuNpN2amqXNt5nwv3VuQ/khuYVRldoA==
+	t=1797100407;
+	b=mtopsdRSXJfnBmxqLMajdYbV4pKei/x1xhODz4AqPE7bjEtrgwyDGBoIgTRSkSkoy+05
+	 VukVfFfBbzVrVzrx3QsfsBB6YNzn0cm42l+cnpp0yaczUk/Hfbrn2wwjH25w3lQJWzdmS
+	 rsG2j4a2zPSc94gpC0hxHU9n7jOmxRQcYhwpgJjGG1a+wld+4618FR1104GUu8tr5vV9y
+	 E1A8PiHOK7F1rn5kvUm+8Desp2VGRfkEpPFNH91BzbqhCDM3WNsS9p34gqmzvXqw3rmYY
+	 o9bs4FI3paVvZHvFaCKNtMg37qGrINX2BvVdq7e8ntE7NS26bWXD8W+lcJfbVCmsa+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100308;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=31zp1ym4qhyjjdKPPnKSehwlJGxh5HkCy+KSaHPaEWI=;
-	b=NVc72tvbSjfJJLF34lmbLHxMI7Q9qsy5cWSwGh6z36i3EPreZ4+aJJyBMi2FpqiQwnbc
-	 Qm+YHbcqRIn1NtFF2c83fpS5AGTPop4RM5qvl9R/QteQyhzDmv9UImr+fnKwjjEeZRE2j
-	 xXnwepfnS9W5I7nvQr5hM7KQNS5NM8POtMUBWhaEWigUr/jg5KF61bA8GvjI9oM9VqyPu
-	 qMZOjh18j1EzRkaAlg2Txx4AAoY8fisHkqVhctFIrOEzMgtvJnEKHg2tkAGeJ/5yGxLaN
-	 0IwD3FR3swB509NNb6z7HwzxarAfYiNMGKQNY3Hv5rWCgR+iPtrDkUHH0uPHt8wJpUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100407;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=vESVXfbcUB9dxLRej3769KPZqSkor0NY/i9f6wI/2Zo=;
+	b=b9Q5nrqH56N3b58h5Fiudrhn1UUR8N4MlNZvxyzKc6RqVA3Rf4d12AHM3wZXB3XIwP+w
+	 6Ak0ZEgEiSLViOE4YaUX/gUO/Rfz58yWbLjDQHa3bd0QPPa716TXf9Z2kgCYFGX8BRlaW
+	 SHANIjUYUfble7pv9SQ6L7CN6magG05M1Ev9/9dh7RKDvsBwlbJPOgPn2eTD2csagfGhb
+	 UsAp+SsdnjipBLTVOJlLGufuTU0Hc6gYK73pkrKXDd7CBnzwTze10o8xzrUQAeQjsfK/V
+	 4uq2tEcWVEBkaFtH+R0bR4LQTuB+yiEhuQ9CgGk6i+otxBw/lH+QTFNoR6Je9hPGzlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LmDd8W/r";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LYxucdd4;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DFA606A31A;
-	Sat, 12 Dec 2026 18:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FCE606A325
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FCE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmDd8W/r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1040E1F01562;
-	Sat, 12 Dec 2026 18:31:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797100308;
-	bh=31zp1ym4qhyjjdKPPnKSehwlJGxh5HkCy+KSaHPaEWI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LmDd8W/rgDCT505eXrkhr0CKbQY+FTUTqg0ynzGCWCeouengt9TWJTlJtHJMBf4hX
-	 BSRdyLbzrmRwzWwdezkR4pwY0VEj1i/F7iI6k2y3+3XPnDQuGY26iDO70yGwbBGJwf
-	 mqQLmIdfNTZeQtKoHkX0a0SOu/PGXNj7tjHYGzheYe2dVd5ShuJ5Tfk9hDHRR8mmE3
-	 LBOmqcKKrsMMD3iwYUNlngf++RVuCCszm0hYPtK0pFoGC3/VZQDRHU45b/mNQaNQqR
-	 C0OWESBEQr5uuClSmXzcCA2Z4Cr7s67oJTedAw8HaMrevRTZ3+OHZ0YaZvl7l3rjLu
-	 eA8jjLpiIUBQg==
-Message-ID: <sashiko-outbox-265893@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: input: touchscreen:
- samsung,s6sy761: Introduce reset and mode-switch GPIOs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212-crosshatch_touchscreen-v2-1-fddfb2c4ab62@runbox.com>
-References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
- <20261212-crosshatch_touchscreen-v2-1-fddfb2c4ab62@runbox.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LYxucdd4
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id c6mixZBLeV16IcRuQxUnYp; Sat, 12 Dec 2026 18:33:26 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cRuPxVsBOxnYNcRuQxRRBS; Sat, 12 Dec 2026 18:33:26 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b1d9376
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=mMzVUmHiwRJP-0FB-nMA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=vESVXfbcUB9dxLRej3769KPZqSkor0NY/i9f6wI/2Zo=; b=LYxucdd41Q02
+	xLCeIqIDomgQNcsU5FZCpyc8bBH/lJuveTrHGoE4HlcLJzocOzLanjTwAtJNsdK5u0PsaKEEKVP02
+	8ttd8GcZqs9i2ErtAUMdNSFQHBWf97zUddkzJ6SimECXa0x4fr1D/AqQyo6Ijkd+/D4q4X60WzJJs
+	quiIE2Apxka1yKqbH84ErUkNxdwwkSH7D5HnzkWE+qV0vux85PY+4uP5uam3L0bGYDc1Mcf+JJ/aF
+	wxgM4HDLoOrAeAjw6ZFRuZ4IOOrT2qj2B518edxrZr12WlkfOh+tY+x9vrG88fHEVwmaiuwbqdKp1
+	es3Fl9Cwwrhiv6jEnz4qdg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43662)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcRuP-00000001nWd-2uGF;
+	Sun, 13 Dec 2026 00:03:25 +0530
+Message-ID: <3173f4e1-73b1-4c4f-b061-45bcb29534db@roeck-us.net>
+Date: Sat, 12 Dec 2026 10:33:24 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,74 +75,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:31:47 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] watchdog: histb: Add HiSilicon STB watchdog driver
+To: sashiko-reviews@lists.linux.dev, David Yang <mmyangfl@gmail.com>,
+ linux-watchdog@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261211223853.1543818-1-mmyangfl@gmail.com>
+ <20261211223853.1543818-3-mmyangfl@gmail.com>
+ <sashiko-outbox-264713@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-264713@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcRuP-00000001nWd-2uGF
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:43662
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 70
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHYZnOV+gYXNwO786pXW/Hc1763ikW2f79RlWmxg3E6Kwbreo5clzunEasMwQz7CuMvrjdXOSK1XA2Gg2ncCdX8Qll8LHB/vAg95SSZ02KZMhBfF0qQV
+ f1yc3iy9OUZ4KUUa9xhqm8UCN5F0PKT5wzVSnJSHQ9iyJFYSWnXksKsM5mEU667ipWtJnW+d8LaDzNY33KqiSVIP05nO73PCPEwlfn2Sc/sZG1NOgjr+/tdS
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: samsung,s6sy761: board I2C bus switch modeled in
-  slave binding
-- [Low] dt-bindings: samsung,s6sy761: mode-switch-gpios active state
-  unspecified
---
+On 12/11/26 15:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] watchdog: histb: rollover race in histb_wdt_get_timeleft()
+> - [Medium] watchdog: histb: clk_enable() in atomic histb_wdt_restart()
+>    risks deadlock
+> - [Medium] watchdog: histb: clk_unprepare() on enabled clock during
+>    nowayout unbind
+> - [Medium] watchdog: histb: double clk_disable() in histb_wdt_stop()
+>    during reboot
+> - [Medium] watchdog: histb: TOCTOU race re-arms watchdog in
+>    histb_wdt_set_timeout()
+> --
+> 
 
-commit cae7a129455a745c7e0ef8580e52f1d3c6e0cb8e
-Author: Marco Mattiolo <marco.mattiolo@runbox.com>
+Too many issues reported by Sashiko for me to even look at details.
+Please evaluate and fix, or explain as comments in the code why the
+problems don't apply.
 
-dt-bindings: input: touchscreen: samsung,s6sy761: Introduce reset and mode-=
-switch GPIOs
+Also, please consider using a less generic name for the series.
+"STB" is way too generic, and the devicetree patches suggest that this
+applies to a specific Hisilicon chip, not to all Set-Top-Boxes (assuming
+that is what "STB" is supposed to mean).
 
-This commit adds optional reset-gpios and mode-switch-gpios properties to
-the Samsung S6SY761 touchscreen controller devicetree binding.
+Thanks,
+Guenter
 
-> diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,=
-s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,=
-s6sy761.yaml
-> index 1ffd17af3c53f..0754195a1a7dd 100644
-> --- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761=
-.yaml
-> +++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761=
-.yaml
-> @@ -25,6 +25,15 @@ properties:
->    avdd-supply: true
->    vdd-supply: true
->=20
-> +  reset-gpios:
-> +    description: Reset GPIO (active-low)
-> +    maxItems: 1
-> +
-> +  mode-switch-gpios:
-> +    description:
-> +      Switch between touchscreen SLPI and AP mode.
-> +    maxItems: 1
-
-[Severity: Medium]
-As reported by Dmitry Torokhov on v1 [1], does mode-switch-gpios belong
-in the Samsung S6SY761 touchscreen controller binding?
-
-The GPIO controls an external board-level I2C bus switch between the AP
-and SLPI rather than a pin on the touchscreen IC.  Adding it to slave
-schemas duplicates permanent DT ABI for a board quirk across unrelated
-touchscreen bindings such as st,stmfts.yaml and samsung,s6sy761.yaml.
-
-Modeling this via pinctrl (as sdm670-google-common.dtsi does with
-ts-switch-pins) or at the I2C bus level with i2c-mux-gpio.yaml would
-avoid polluting touchscreen slave bindings.
-
-[Severity: Low]
-Does the mode-switch-gpios description specify which mode the asserted
-state selects?
-
-The description only says "Switch between touchscreen SLPI and AP mode.",
-so it is ambiguous whether the logical active state selects AP mode or
-SLPI mode.  Future DTS authors could invert GPIO_ACTIVE_HIGH and
-GPIO_ACTIVE_LOW and route the touchscreen I2C bus to SLPI instead of AP.
-
-In drivers/input/touchscreen/stmfts.c, stmfts5_setup_input() requests
-mode-switch with GPIOD_OUT_HIGH to select AP mode, so the description
-should state that asserting the GPIO selects AP mode.
-
-[1] https://lore.kernel.org/r/axNsBVyU9JV0I6I3@google.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-crosshatch=
-_touchscreen-v2-0-fddfb2c4ab62@runbox.com?part=3D1
