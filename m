@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115757;
-	b=zjibn87UgxlNy79MqoJgzTntKj1Yg1XzqNVparGnkBfV3Pv/LT6QKNBUrJl+H3f+C92a
-	 uI5q4qY5u3bJFWTDwSedvJzoDKKOue9Cpb6DeqAdfv2sL4N5AHy9LKIIJaHlb6nupZYvz
-	 VRt8XRvEuXKXbU0s7hE8xhYATMWwY+NDzraGPK+QBW9cU6m40SvhfHGGIynzgxdmKuO56
-	 buqZSDwzezfzQQ4YF25ueruFF5pm713FKVYSdqMqw8c/AW4Dft8IxKqoN/1D5LFkcA7ub
-	 Pqjat6lKYD7rp8juqPW5Gbe4NyxSzYurkcydfHrUSriyBW3Os8IgdBZ+6PPMdjbdB/A==
+	t=1797115758;
+	b=WQdsVfVoh4qf3aG/S6/HK29HuD4k0Gk2NfTJps/UG4uI7xEcud4aIDcQQD2Zg/1b7exX
+	 EmkmZ8Nvy2EthVqxUiPvh871NcszfBcseML8qh2p9XLXDm0/MeSIY9Q2+WRCMKceER/fs
+	 D85R5E6zwH++v9ykdV0VIXyQq7Ja/KKG3Rawi7d1ppOleI0hVaOR1t0Eo3nryeQd6R8tV
+	 3Kn+9LqXcJJHFurJfOsE7Bf83UlisVZs1ImCqiGAuDWc6LLak3u5J/eKpJyFxhumhqy2X
+	 BKg1ywQnYg9YTNxPBmn4vSOqBkXi32jvqT5POcjruSLoNZicLC4RthFI3jH307DbzwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115758;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RIxftqhcU79U1A+kda6F6OMSLc9LzjpbKhFtwNOd0qM=;
-	b=aeJmpOP0a4Vxo3wIZ3T6EsNdIgTL0VHdQAAnYKeVarJvEvc/xJ/q3ORwxff71yevL4MH
-	 rj6omDdxyIvMgMCeVFEK5CisaXSdK3+NZZm85hq3WjiI5y2VCdUUTc3HB1SR6Q+ZC+78w
-	 tv87sIEdhJLG1XyFt/O3bkeAM1Ws+1hdycdcRpoZdUt72z8N7Y31K8GHWwuI+69MBm6En
-	 sbJDTVCED3wEBNy5tPnYMprl9AHf6q7O5lRQU5VodjnJXP/5UosP3x5vCYn2r4M0fpxfw
-	 Jh/7sqUrUHPGaag8NStkMZiLJ/nNgQeuC5xVMMCz6UyALXWZLiLowbRZJHzaBiqL9uw==
+	bh=K3qX8zEeTujf/Yp5dr7hpWDDhMbFfI3LtcEtocAuaVs=;
+	b=3frjXV1SbIOz7SmSeMhCnInFxEXFBhR0B8LdDJuANCpmj2wsATZQyJ5it41tN1rRB6Ih
+	 yHj3nxGSVSS+ZW/BV8pylZ/OpDT0DNLpfAWNiyGYWlkbFkHGnqWcAUKUefDiclUmf+ffD
+	 kD48Yk0DiVlTwU4007Z50Buf/GBxbSkT8emUqM1BmDEK5ECOIkIj3r8x9eapei0yb4m40
+	 KB8CU3oOAetbeDks2D0+LudzCdYJtej56E5H5XUNHJVYYPXBsg9Kp7K8R4vVGw4FjPv8r
+	 gWEq3OFkSM1nDXnH5EHW+NDdD43Lsp3Uepque60zJ3vb1GdoiCylupWYZghi3EH+crA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRm90Hr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqvaizga;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993CF606A32F
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86376606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRm90Hr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B6A51F01568;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqvaizga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9F11F01571;
 	Sat, 12 Dec 2026 22:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115757;
-	bh=RIxftqhcU79U1A+kda6F6OMSLc9LzjpbKhFtwNOd0qM=;
+	s=k20260515; t=1797115758;
+	bh=K3qX8zEeTujf/Yp5dr7hpWDDhMbFfI3LtcEtocAuaVs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AWRm90HrND3fmWcFtYh4KkJhLnqxX4b7SPtg2IgZy1m4U2mxI9RIeo1iqgRtdJvMI
-	 C5/Qp6wCOsdH6yLGM2pKAHYUm+aXMOvKzG+LPPD/BUURuvgyRGe36UU5/SZa6M9LTI
-	 DLtpP9ir9hAqyymsj1sTE9Phh+2Jo0rloidLnUwXIiiaOcdO8CRxXLbmwKSEIooKte
-	 CJOIZ7BjGQyo28X6U2BmE9t49uE9LJUwrsaHVAgMiWdp4xHLjkB4CQh9lz3/JVgQHV
-	 0jtf0YDHgj0dU4I9Sqqh6TRpbNRot6eiN0mwhTtuwJxkBrz5hjZSlIZeH8tA/tOF6U
-	 AP8AOJbPJ3OYg==
-Message-ID: <sashiko-outbox-266104@kernel.org>
+	b=bqvaizgaDjwq359ZAxM2LVmVfne07UUZrswFJ04soGfxpHtJJarqPYPmMh2BW5WzQ
+	 EI7C5mJn5mixIpyWMAk2ew4LoW5MAv1EPPUkmSofCq4uKAKaCtK5Q/963kegQR+jED
+	 BsZawUKFMZz4GNg7lYsVoLCyCuybkrShZQO1PZD+dBOqrvS6QZiHg9YeeMCN3dzclL
+	 6xoSTS0rK5a+DCPmOnxSr0fgpXm376ZlPdPoNE4wjF+nchBcmHvl3Hek8afvvL0xgL
+	 1dqXDz17N0ANj0+luOmsDS/KgP5hyJZdtkRq3Ue2yw36eMXPhIyKkU9D+yasxv2Nna
+	 nVVJK9XXAxrmg==
+Message-ID: <sashiko-outbox-266105@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v18 11/13] dpll: sit9531x: add support to
- adjust output phase
+Subject: Re: [PATCH net-next v18 12/13] dpll: sit9531x: add support to get
+ phase offset on the connected input
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211224841.8862-12-arouhi@sitime.com>
+In-Reply-To: <20261211224841.8862-13-arouhi@sitime.com>
 References: <20261211224841.8862-1-arouhi@sitime.com>
- <20261211224841.8862-12-arouhi@sitime.com>
+ <20261211224841.8862-13-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,82 +61,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 22:49:16 +0000
+Date: Sat, 12 Dec 2026 22:49:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dpll: sit9531x: unguarded retry loops repeat failing prg/flush
-  retries
+- [Low] dpll: sit9531x: missing break in
+  sit9531x_dpll_input_pin_phase_offset_get()
 --
 
-commit 18e8f2c1e36a97b2aa450b88538b0e00958347c5
+commit 83c0dcd400418304feee8fa675b6c4ded6aa29b2
 Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dpll: sit9531x: add support to adjust output phase
+dpll: sit9531x: add support to get phase offset on the connected input
 
-This commit adds output phase adjustment support to the sit9531x DPLL
-driver, including delay register encoding and readback, divider phase
-flushing, and poll/removal retries for pending delays and flushes.
+This commit adds phase offset reporting for connected input pins on
+SiT9531x devices by reading the on-chip TDC through the PLL debug window
+and restoring the modified debug taps afterward.
 
-> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index d0654c1fbf605..01038088487cc 100644
-> --- a/drivers/dpll/sit9531x/core.c
-> +++ b/drivers/dpll/sit9531x/core.c
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> index 6535634b3063d..8561bb48a5785 100644
+> --- a/drivers/dpll/sit9531x/dpll.c
+> +++ b/drivers/dpll/sit9531x/dpll.c
+> @@ -524,6 +524,112 @@ sit9531x_dpll_input_pin_prio_set(const struct dpll_=
+pin *pin, void *pin_priv,
+>  	return 0;
+>  }
+> =20
+> +/*
+> + * Report the loop's residual phase error, sampled with the loop closed.=
+ The TDC
+> + * compares against a signal the PLL drives, so a PLL driving no output =
+returns
+> + * -ENODATA.
+> + */
+> +static int
+> +sit9531x_dpll_input_pin_phase_offset_get(const struct dpll_pin *pin,
+> +					 void *pin_priv,
+> +					 const struct dpll_device *dpll,
+> +					 void *dpll_priv, s64 *phase_offset,
+> +					 struct netlink_ext_ack *extack)
 
 [ ... ]
 
-> @@ -2946,12 +3646,21 @@ sit9531x_dev_chan_states_update(struct sit9531x_d=
-ev *sitdev)
->  	} else if (sitdev->outsys_key_pending) {
->  		sit9531x_outsys_debug_close(sitdev);
->  	}
-> +	sit9531x_phase_flush_undo_retry(sitdev);
-> +	for (i =3D 0; i < sitdev->info->num_outputs; i++)
-> +		sit9531x_retime_retry(sitdev, i);
->
->  	sit9531x_input_off_retry(sitdev);
->  	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {
->  		sit9531x_table_back_retry(sitdev, i);
->  		sit9531x_ho_release_retry(sitdev, i);
->  		sit9531x_debug_back_retry(sitdev, i);
-> +		/*
-> +		 * A flush pulse sent into open loops may be lost when they
-> +		 * re-lock; a bank update after it changes the dividers again.
-> +		 */
-> +		if (!sitdev->loops_open && !sitdev->bank_pending)
-> +			sit9531x_flush_retry(sitdev, i);
->  		rc =3D sit9531x_chan_state_fetch(sitdev, i);
->  		if (rc) {
->  			sitdev->chan[i].stale =3D true;
+> +	for (i =3D 0; i < sitdev->info->num_outputs; i++) {
+> +		if (!sitdev->out[i].routed ||
+> +		    sitdev->out[i].pll_idx !=3D sitdpll->id)
+> +			continue;
+> +		if (sitdev->out[i].state_stale) {
+> +			rc =3D sit9531x_output_state_refresh(sitdev, i);
+> +			if (rc)
+> +				goto out;
+> +		}
+> +		if (sitdev->out[i].enabled)
+> +			drives =3D true;
+> +	}
+> +	rc =3D -ENODATA;
+> +	if (!drives)
+> +		goto out;
 
 [Severity: Low]
-Can these retry loops repeatedly re-run failing sit9531x_prg_retry() and
-sit9531x_phase_flush_undo_retry() calls while holding sitdev->multiop_lock?
+Can this loop break as soon as drives is set to true?
 
-In sit9531x_dev_chan_states_update(), sit9531x_retime_retry() runs for every
-output even if sit9531x_prg_retry() just failed and left loops_open or
-bank_pending set.  Because pending retimes also set phase_stale,
-sit9531x_output_phase_adjust_set() skips its unchanged fast path and
-re-enters sit9531x_prg_retry() -> sit9531x_prg_relock(), hitting its
-unconditional msleep(100) for each pending output on a flaky bus where reads
-succeed while programming writes fail.
-
-Similarly, sit9531x_flush_retry() checks loops_open and bank_pending but not
-flush_ctrl_pending or flush_arm_pending.  When
-sit9531x_phase_flush_undo_retry() fails, each PLL with flush_pending enters
-sit9531x_output_phase_flush() and immediately repeats the failing undo and
-its usleep_range() retry loops up to four more times per poll.
-
-Holding sitdev->multiop_lock across these amplified retries stalls
-sit9531x_irq_thread_fn() and concurrent DPLL netlink callbacks holding
-dpll_lock.  sit9531x_dev_stop() has the same unguarded loops after
-sit9531x_prg_retry() and its removal warnings.
-
-Guarding sit9531x_retime_retry() on !sitdev->loops_open &&
-!sitdev->bank_pending and sit9531x_flush_retry() on
-!sitdev->flush_ctrl_pending && !sitdev->flush_arm_pending would avoid these
-redundant retries.
+Without a break, a PLL with multiple routed outputs keeps scanning after
+finding an enabled one.  If a later output has state_stale set, this runs
+redundant sit9531x_output_state_refresh() I2C reads under dpll_lock and
+multiop_lock, and a refresh error aborts the sample with -ENODATA.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211224841.8862=
--1-arouhi@sitime.com?part=3D11
+-1-arouhi@sitime.com?part=3D12
