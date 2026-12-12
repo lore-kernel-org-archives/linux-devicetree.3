@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037689;
-	b=EWlxwl+n8pF9L40zdLkXgRjkqZekYWnOL2MbB0BGx1m0uWazJQfjn4s+sGjLV5cF8v7W
-	 CwY4pIifGlhzV1xu4eh47i19muHwMPcMy6iFt2FDkfd0J2DfXc+Lbz0vqLJjJv/SuMQBM
-	 KhkENkqE6Qts+wlSKypTXB8jO9Slr61NUSzOAujQi+4HeHh2nl4erz8vnbmhj/G+iOCdv
-	 AHaSMpaZfJZF+gQHJF1MjWpt//XsuRp6de7/jiMZmxzE+n5wzzVkUlLs49xUX8AKLIJCs
-	 6AJJK9qsuLuyKBVqPMcz1SVc3Y/ISQkuP0BESj7TGM1mzGaZ6uPhXffHUnijDIorjFA==
+	t=1797037845;
+	b=bZrMT+Wp9OfJhpyU5w9VShWs5/1ratk/9e25OhupDsmKb+YUMwuQcFzP99kSXJH8t7Bi
+	 NqqOPZUkEXANpb885cGuWYtJeXmLQZduK+ZU+12UXFwBW3OnttWMkyw8SdN4RUuefpIGB
+	 2dbmpKsPKUY0/jBkbX4HnI2v1BKToyMQrdFjFhMfApdddlNxY5jnXBf+v6IHLuJOcpajn
+	 2g8gaBahlB9ernKI0uqC+BFcCkZHhBTox2aW07eeZ/9Ss1VEK/nffWBQGm3w+h150CDqk
+	 /bmA6PBEn2x/W+atJQBdZVxMXPi35QGEKt0sFi7OqcYx5XI1f28azQbkFVuxfgzqdhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037689;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vUoZ+OQ++9S6gzn285iyZjlVlBsu0yqc/AkC+Zb4Mt4=;
-	b=kuliPubaN2AdqrTs6GD9+d0BzWQilcDIBmLWHhtQuCsk4rvRZt6BFi+uM7x+wxE62lQ9
-	 JTcIb/G2fnWMmGhLhTVIErmMHN3/H7AFHpu348Tu/ZQKcqTSisAToFclpfZdaF7CQ7b9O
-	 dbx4Ed3BjB4fds53sNJwA/bX3ACMCJz6wooUJNS9etvShGphjkYKPfWegbvFPOrfKADve
-	 /y/Bvj9iWcRg9EeJD0CTHEgXQ602een88nUPxDKJrjbly0uTxJforHXTAsNWn3L7JpmVg
-	 PlhU8oxOXc6JsroaNYRP8fO2S8LR5GNdKqqPHJu0PRbDt8VQNYqiYQd+SqDmgkh6gGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID;
+	bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
+	b=vMmOi/tPDQLBcJHJ36aBmmhThMk65BDFeXmP016Z4GgreLPOYdu7AWABedvVO6vJuP6+
+	 jM6Usrbg7gqtMlPADeyYZ2UpXpP36S/sWqUic6IAU8mfraurogzfPaHI1QTlyybRaTy12
+	 943/JaYVuHb62qzfm4k/bBMHY0D9S7t6oqYpX4U5w9JfCxps9Y4DtsVzong9H0qyGCuXc
+	 WFLO9zLShmvxujCCuKAtIOOx6iE+cbnoD+PytMDqJKEimWhv5awcZdRA5nmLDl9sds+xi
+	 rsUh2/MnQJeZ2FcDh1ePJpky9oh+PezjK78TU+VepcEgq3W0METbZvhvyck8AikQGHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy+kzVV+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stJ8ne6U;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEAA606A32E
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 01:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69846606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 01:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69846606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy+kzVV+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F181F01562;
-	Sat, 12 Dec 2026 01:08:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797037689;
-	bh=vUoZ+OQ++9S6gzn285iyZjlVlBsu0yqc/AkC+Zb4Mt4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Sy+kzVV+QSQr6217wtwqClmAZVi0yM437EctM3t3czzxZdDKMCwXK5p/z77eYoLhV
-	 fQM7f9F7XMBDJ0HdegGwWmTuPRFynmT27pd75ZgK1A1CbMRB4rFYfFyc7WkX/mH+Jf
-	 ZdhyQkonNqp5Zp5NPfNgR1qFD+mk2vSjFqBZXHdUXBXlIfRXTydEKkvGQBzaA+ZTfA
-	 Bbzj5tNDJVgs2y2Fe78s4kdm02Ze3aTOntwWbyZAwTEY0TPdQn7Ji2T5yeEDAbwS2N
-	 Ou3E+HyCNRLqG8GnUr8Vr1/voZpPtYiPN+D1Q9bRTSGWgu+39bcTkV+Q/l5gX8osoq
-	 shnQ6UehMr2Rg==
-Message-ID: <sashiko-outbox-264853@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next v4 3/4] e1000: attach a CE4100 PHY through
- phylink
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-e1000-phylink-v4-3-849aa0a0bf52@telaak.dev>
-References: <20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev>
- <20261210-e1000-phylink-v4-3-849aa0a0bf52@telaak.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stJ8ne6U
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8629ef48703so824611a34.3
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 17:10:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797037844; x=1797642644; darn=vger.kernel.org;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
+        b=stJ8ne6UB0dGQYh8SEn5lCdVU9KvToqiHzHBuAJjAvGiYTMrgPdKdQxP6UTOH1LTtH
+         6+JTzl+AlfuTcHtOMAtpO+7wwUom9OTPmVqsxA9KcrMU4Kc8PRJbGlsnuOA1Y8RIBJuO
+         2vqNmNIxHfqtV129FT/Y8KRb9Zic0fIN1aTh1zV6/8Bbgj2xyaz3nt2pSmIKv5NhmFmG
+         hHQu3nFt7G0Ngm1OCcV/MAELl/bXAch2Z69/LfhXmvaltgXPdTU1N9ryOAY1q3sXFrpA
+         p2hfZcHMg6VN8bvD9mFTOejwcMnc5ZdNaD5ySNpzii8OFHFdjC19/IOflWZQreAl9oKA
+         iITg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037844; x=1797642644;
+        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C7tAGgDTamJyOo0VCTiRo9uWYSmgakwiq+OtAWg1dCo=;
+        b=PEo39JYLxovKB62Y9xLzPsuEFWmGSJ4Le+O+Ud0PH/5chojQnfAQY4lqiYZcTQtN7v
+         RfdvRjO7D+BrY+LxhvxOiFf9XjG0eevVlB3DFv8OaHYrnlSprpFj0WEbC54ELoXBVy1Y
+         D/qlqIfCFO2bJDa/WfbctnPG6cr8UP+1KsuWqeS4Hs6wnVd6hqbxMM8Ut0nc0TXTZRjc
+         Dcc3c1uYQFRC/wpIp5TrMzXh+o9cwe9Fs7LCOOCkyUeTLdspFYlJkHjyr8pFO0Nj2b0K
+         zLN2nNoJ49B6xSohvnWRpYgBFFhvKZW8frkrCJ41n5Suwwxmudpw2QwegD/VKmkLDMaB
+         oj6g==
+X-Forwarded-Encrypted: i=1; AL+hErFsOWx6LDIyOACxbgt7l97ooRnUKXNXACxKdr0H7gF2WZvgwtfCq9V7hY9OiYPoXzWGbqpIoLmfYfxM@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WhZgr+5euBe/T5JVNocZH/zVrfGg9vOgRXzH1Ub3tvHl5cPq1
+	zLeRoWFYYF2hoFSyq80h4UpEYhnyZnQov1qxULKZhci1CpCfwOkCnfnjkCMk3Qtxeb2tRw==
+X-Gm-Gg: AZFdTZfyoziErUau4PpH6tLbQVfKIsPD2QncO8MuRWwVRz7+SO3cyQFRvbeycGDA8Bt
+	yK8x/NbYzooljuMxqtoXj4E0L/1M7OxLVugoBBVe0+unxao9PhrGTsBDL58nL9vPDtwI0Eehmi9
+	9ShScuVur/bV8V61cBI6gAMibApBn2vpi79KG6pspBADuvb6rKvDg/gfWycSUH8S56ep/ODr+6B
+	YEYQgoqZkJOQsj0tY9Et7+XWlyHpgFw6WG5G08l28C5hm2l0nveGnBphvON0jwBApYoL4bkXPcV
+	t3dFZwOeS74ICPG/MAu+c32igpEua8Rutwwmi3Os0e47jBf2bgHd0YOX2/nOXEbSCxJAxvefhpR
+	Tw5wHXBLqOoOWYf6YYpLGDlMJTlFt+J9+LPyJ8iBOimCGpaPFQQIUgmQ2xfHgVYe4O/gWWs8Itp
+	CfxPFhrTKw3ttLj4MOTN2Z+wVPKKDL1GoF3ZYGNgNAVDt2s1eSA1q1QbFQ/HhJsjHAZ/j1ksHFO
+	eJeWvoawZvcc7kNwozvkdkswImJlZI8k7bszsPsFUdWghk/lsEKmhW9rWPvaKXMkbvdztwnnLZU
+	8NBeZUgG08fLZ453kxaM9jgmZMJoqMsiuttiR2hFAvSwqApw6dnaE8BnlUwD3oblg9NlVx7B1lZ
+	5taYKwusLAsw5WVTxWx8E8HGa0PufwkSAxWFv2BihYSYlf7DQy5t8Sjqo9VF5
+X-Received: by 2002:a17:90b:5690:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b8ba1c7373mr3917757a91.9.1797037446748;
+        Fri, 11 Dec 2026 17:04:06 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2400:2410:bf75:9000:f002:185f:e0ac:bf9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm4460657a91.2.2026.12.11.17.04.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:04:06 -0800 (PST)
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
+To: broonie@kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ leilk.liu@mediatek.com, me@adomerle.pw, Roman Vivchar <rva333@protonmail.com>,
+ devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] spi: dt-bindings: mediatek,spi-mt65xx: Add compatible
+ for MT6789
+In-Reply-To: <20261127030542.11696-1-iasnezhkov@gmail.com>
+References: <20261127030542.11696-1-iasnezhkov@gmail.com>
+ <20261201-futuristic-complex-koel-37ee1e@quoll> <7OBf8-EX63pSAPtqHY5XnBUbcG6tlajPzw45yI-jcCFLyElAXEW_Q_htwmvm3IEcsqPdThsKP3EabLGgsLIO88SSCwdDVxzrNPLLgB3F-Cc=@protonmail.com>
+ <06979e95-93a6-41a9-b1e7-019fdb01d721@collabora.com>
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 10:04:00 +0900
+Message-ID: <179703744063.99178.14380896636830179432@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,123 +103,12 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 01:08:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] e1000: phy_init_hw() in e1000_resume() races with active
-  phy_interrupt()
-- [Medium] e1000: e1000_mdio_register() rejects valid DT mdio nodes
-  without phylink
---
+Hi Mark,
 
-commit a73457965c6fd2fc805990d472be0ec00b4cbbbb
-Author: Joseph Telaak <joseph@telaak.dev>
+Gentle ping on this v4 binding patch. It has collected Krzysztof's
+Acked-by along with Reviewed-by tags from Roman and AngeloGioacchino.
+Please let me know if anything else is needed for spi/for-next.
 
-e1000: attach a CE4100 PHY through phylink
-
-This commit adds phylink phy-handle support and MDIO bus registration for
-CE4100 devices, and reinitializes the attached PHY on resume.
-
-> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
-ethernet/intel/e1000/e1000_main.c
-> index 9151f60e9f8d7..3c4f6a097a1ac 100644
-> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-
-[ ... ]
-
-> @@ -943,6 +943,80 @@ static int e1000_init_hw_struct(struct e1000_adapter=
- *adapter,
-
-[ ... ]
-
-> +static int e1000_mdio_register(struct e1000_adapter *adapter)
-> +{
-> +	struct device *dev =3D &adapter->pdev->dev;
-> +	struct device_node *np;
-> +	struct mii_bus *bus;
-> +	int err;
-> +
-> +	np =3D of_get_available_child_by_name(dev->of_node, "mdio");
-> +	if (!np)
-> +		return 0;
-> +
-> +	/* Without phylink, e1000's own PHY code would drive the bus too */
-> +	if (!adapter->phylink) {
-> +		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-> +		err =3D -EINVAL;
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-As reported by Maxime Chevallier on v1 [1], should e1000_mdio_register()
-fail probe when an mdio child node is present without phy-handle or
-fixed-link?
-
-Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml permits an
-mdio child node without either property (for example when the CE4100 MDIO
-controller drives a switch or a PHY wired to another MAC).  Returning
--EINVAL here causes e1000_probe() to abort completely on such device
-trees, leaving both the MDIO bus and the MAC unprobed.
-
-Coordinating CE4100 MDIO accesses with the legacy e1000_phy_lock path
-would let the driver register the MDIO bus whenever an mdio child node is
-present, independent of phylink.
-
-[ ... ]
-
-> @@ -5420,8 +5516,12 @@ static int e1000_resume(struct device *dev)
-> =20
->  	if (netif_running(netdev)) {
->  		e1000_up(adapter);
-> -		if (adapter->phylink)
-> +		if (adapter->phylink) {
-> +			/* phylib leaves the PHY's setup to us on resume */
-> +			if (netdev->phydev && phy_init_hw(netdev->phydev))
-> +				e_dev_warn("PHY setup failed on resume\n");
->  			phylink_resume(adapter->phylink);
-> +		}
->  	}
->  	rtnl_unlock();
-
-[Severity: Medium]
-Can phy_init_hw(netdev->phydev) race with phy_interrupt() here?
-
-Because e1000_phylink_init() sets config->mac_managed_pm =3D true,
-mdio_bus_phy_suspend() returns early without setting phydev->irq_suspended
-or calling synchronize_irq().  On suspend, phylink_suspend() -> phy_stop()
-leaves phydev->irq unmasked (and with WoL enabled, phy_suspend() returns
--EBUSY, leaving the PHY powered and able to raise interrupts).  On resume,
-resume_device_irqs() re-enables phydev->irq before e1000_resume() runs,
-and phy_init_hw() runs without phydev->lock or IRQ quiescing:
-
-CPU0 (e1000_resume)               CPU1 (phy_interrupt)
-phy_init_hw(phydev)
-  soft_reset(phydev)
-    assert BMCR_RESET
-    phy_poll_reset()
-                                  /* irq_suspended =3D=3D 0 */
-                                  mutex_lock(&phydev->lock)
-                                  handle_interrupt(phydev)  <-- during reset
-                                    phy_error()
-  config_init() / config_intr()
-phylink_resume() -> phy_start()   <-- fails on PHY_ERROR
-
-A concurrent MDIO access during reset can fail and put the PHY into
-PHY_ERROR, triggering WARN_ON in phy_error() and preventing
-phylink_resume() -> phy_start() from bringing the link back up;
-handle_interrupt() can also re-trigger phy_state_machine() to call
-phy_suspend() concurrently with config_init() and config_intr().
-
-Quiescing phydev->irq across suspend/resume or disabling it around
-phy_init_hw() would serialize the reset and reconfiguration against
-phy_interrupt().
-
-[1] https://lore.kernel.org/r/80f76cd1-5fac-4809-8ab9-c6ccbce647fd@bootlin.=
-com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-e1000-phyl=
-ink-v4-0-849aa0a0bf52@telaak.dev?part=3D3
+Best,
+Ilia
