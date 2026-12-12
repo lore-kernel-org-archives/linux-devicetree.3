@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041032;
-	b=PmmY3NiNBhcxic/bT02f0RmRj2qSTcq62cp2zTBT3r44xEnvZIDA61wzlsLLf/bx8cXd
-	 WSsjKnH4MeT5NsIcONnGZf3poPNgdFI7uCTzYGSLlTix+6fR4I7kVgKH75eJI3VCqEzdO
-	 71Q3lRCr0oQLjqpN7F2BD8KmXwoufbcPpIqU2QCbFkN52bgbkIE8TNCW1dH8Ob7p7EvKP
-	 rNYDdTNVlvixkW4TYqVl1giJGWFd3fA3OGD6NEGYfZ5XTnRQl7kei1jYtaMtohQGCSmFA
-	 EXXSpnNN38+fbhIdtDRRP62eZu+oUNX9N87mu0G2DJ1EKRKVReD40fMxSuMmnsAJ78Q==
+	t=1797041275;
+	b=e8CHYfJNE8laKZiQPe00gxQ8xaqJ3nQPJsJL+kxHQ8R4LdxAvz5xD843BZl1LiKlZkrL
+	 v7rC90JwH6tup0K+ObPz9EdQh4VIc2jyqzfWxpfqzqQbtWhLJgAsbjQaGfruVsW4mlNvr
+	 jBom01Wet5EGNQkoNiwiN+zzN7YfeJYP8P6q5M5qFGPrD8WFclrpNQCme6g6YcOE4tb4U
+	 q9evGJcmjBm0a7ueAGy7rg5rfpV3ubyPFcxi7andbCMXq67SMd2UJe+LnlfOATbIYEZJb
+	 bB34CDrgjaRUII5OSkqCfi9KX8s6A6H9oxHREdMJLjRCEmdJZfes/gHAisLTbBUh/SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041032;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6BzfjoswOg7vaEVyMTIg85d0u4RNaIQkIjRJ5N+erhE=;
-	b=m5+OSjifXrSpJbno6WKLnrNtIPEXee3irRZZddJWKNNRF/wC86dmETO2m+ykKLFxkN6V
-	 +KptAH8g/5QpKIFoCCt4AdeFVzDKI6wENe5eGq4En5n3SJ3Bz0Ga5u529hpIa71wOVgUT
-	 IbaZXePxygmaL3tObIKneI4682hkFGKdZ4yWEArLv2t5mVA2jvfScfZWIG6cjjNDAZYNH
-	 V0xyzxP3qU0n8Fq1IaFdKOB1ZL0Z8H+9fPjSdx6qZ40LQiZWjQ72t2L+rvQnotwi8s/eE
-	 PlQNUuLkioWc87rIE/sV9YdHmB1yGWDMV3A0QCGT2oiTClQIJg0TkiApL4Tgw2JOAQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041275;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xtcXlhuYgNXQp5TkCho9qttHIZi5+r4TkkMf50dDRvQ=;
+	b=YGUYE2/Q7T6/tcmDZA3YBb2D1kDT4IXI1hPt4LtgyJRaMmq+ogrbSiQ5eBcBPTnTYWpb
+	 RYknu+njKHmr5Bcx0C4XJZqkuEn2uWOJT69gWxKorBjnCOKHoLz+cFz0fZDLuZUqegtdy
+	 cLkpjdceoRACpmxlG6Y4sDviEoTD3XhjJO0mg2JOnodQ0iQBJFWGzqP4Iw8O8C3E+vU5B
+	 CR+OLcsaOFzc+c4DoaXfLeWOCWs+MTNju99v7g9PXguYGWGErSklSmtHsyBpxtEStYM40
+	 zLIXsiUh4Bp2mn15Dfdj/66cYCEeSMB8vWUTbp1Y+GkH2RvqIaqq6WeQu8+IR6xdrcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GpWYK/VD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNoNDxjT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211D3606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 02:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABE1606A31A;
+	Sat, 12 Dec 2026 02:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpWYK/VD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 820BB1F01562;
-	Sat, 12 Dec 2026 02:03:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNoNDxjT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85BC1F00936;
+	Sat, 12 Dec 2026 02:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797041031;
-	bh=6BzfjoswOg7vaEVyMTIg85d0u4RNaIQkIjRJ5N+erhE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GpWYK/VDBbrvlyRmWRl5UUYJI/UmaTGhTjezxu393O3hH/x9xNccRaLslRW4Bi5Hu
-	 LsBJ4/O8RfIWyCJnAdchKw9Y9aQXAWVg4+XPAdVD866RuVMGIkY8MqiEBAz+Uo8fJ5
-	 MnxTTgDdC9SrEUTzgMlXH3lkQGnsl5GbUaS2GwlwYQK6VkkC68s0FNe/JHoEkuOnyl
-	 a7PH3DcP8cH0G/pzVgXF2c+GgGzUq0EakcNY6ImOiB4RLR6SykGb7tpMo6c4wP+PK9
-	 gQZaY44deQpyHWwqq3P3jrDnfJGEOwV8W07O60FkB/qcTWgPA954xLPLCoIZSEOF9t
-	 tctx252uwQ5dw==
-Message-ID: <sashiko-outbox-264882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: exynos: add initial support for Samsung
- Galaxy A6
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?xYF1a2FzeiBMZWJpZWR6acWEc2tp?= <kernel@lvkasz.us>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-a6lte-dts-v1-2-66de281c2791@lvkasz.us>
-References: <20261212-a6lte-dts-v1-0-66de281c2791@lvkasz.us>
- <20261212-a6lte-dts-v1-2-66de281c2791@lvkasz.us>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797041275;
+	bh=xtcXlhuYgNXQp5TkCho9qttHIZi5+r4TkkMf50dDRvQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jNoNDxjTZehuwNL+X1ZXOd58uG4zpk6UWrdB/ekteuJRwl/qTv0xQcQYAj3pYcNDw
+	 P6P1S4nGSUo/ip12nqXQCHBH805TTjnm51TGEhY8zADYAsiZtRcUUI2+LctJEBXUIu
+	 a13CG1M4bI47hcOD2K6x7bdWfkSY6WWLgs/fEcsx9A0LkXMwV+RpTuu3RWPBERvGdT
+	 QxCLkmL5Fy/urbCMrtI2SOWrYQcSsw1yYGiRH8Tn8sf6taCTf3S3ILhNB2rg4G14Mt
+	 V3ApuXXATh3xXEVEfC+GlvGBsygYI3qsJtaHZtvhXVagQBnZCVF1czdMxS5gMeCDxc
+	 IrHzFYnx97hWQ==
+Date: Sat, 12 Dec 2026 02:07:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Aurelien Jarno <aurelien@aurel32.net>, Maxwell Doose
+ <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>,
+ 3514767322@qq.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: add NXP PCF8591 driver
+Message-ID: <20261212020748.03ab4fac@jic23-hlaptop>
+In-Reply-To: <fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
+References: <20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com>
+	<20261211-iio-pcf8591-v1-v1-2-916dc73e6190@qq.com>
+	<bf3a5f90-cf3a-4808-a649-a0739b49356d@kernel.org>
+	<DNHX28NG7AG9.221N6RRJAH8X6@maxwelld.cc>
+	<axw6CzCO2yZ2tQWD@aurel32.net>
+	<fd688328-339c-4ab5-b857-d4cbc5988671@roeck-us.net>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,128 +65,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 02:03:47 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: exynos: vdd_ldo25 missing boot-on and always-on
-  on a6lte
-- [Low] arm64: dts: exynos: bluetooth node uses deprecated
-  host-wakeup-gpios
-- [Low] arm64: dts: exynos: unused pinctrl nodes and misconfigured
-  wlan_hostwake
---
+On Fri, 11 Dec 2026 10:28:24 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
-commit 000a3993fff028062a1deb7a533a42ceb1e7438e
-Author: =C5=81ukasz Lebiedzi=C5=84ski <kernel@lvkasz.us>
+> On 12/11/26 09:59, Aurelien Jarno wrote:
+> ...
+> >>>> +static int pcf8591_read_raw(struct iio_dev *indio_dev,
+> >>>> +			    const struct iio_chan_spec *chan, int *val,
+> >>>> +			    int *val2, long mask)
+> >>>> +{
+> >>>> +	struct pcf8591_state *st = iio_priv(indio_dev);
+> >>>> +	int ret;
+> >>>> +
+> >>>> +	switch (mask) {
+> >>>> +	case IIO_CHAN_INFO_RAW:  
+> >>>
+> >>> Wrap the case with brackets, as guard() needs a scope for it to work.
+> >>>  
+> 
+> Maybe use scoped_guard() instead ?
 
-arm64: dts: exynos: add initial support for Samsung Galaxy A6
++	case IIO_CHAN_INFO_RAW:
++		if (chan->output) {
++			guard(mutex)(&st->lock);
++			*val = st->aout;
++			return IIO_VAL_INT;
++		}
 
-This commit adds initial devicetree support for the Samsung Galaxy A6
-(a6lte), an Exynos7870 device, and adds the new DTB to the Exynos Makefile.
+Which has scope via the {} around the guard.
 
-> diff --git a/arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts b/arch/arm64=
-/boot/dts/exynos/exynos7870-a6lte.dts
-> new file mode 100644
-> index 0000000000000..915b8d8187150
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts
-> @@ -0,0 +1,558 @@
 
-[ ... ]
+> 
+> Guenter
+> 
+> 
 
-> +			vdd_ldo25: ldo25 {
-> +				regulator-name =3D "vdd_ldo25";
-> +				regulator-min-microvolt =3D <800000>;
-> +				regulator-max-microvolt =3D <2375000>;
-> +				regulator-ramp-delay =3D <12000>;
-> +			};
-
-[Severity: Medium]
-Should vdd_ldo25 set regulator-boot-on and regulator-always-on?
-
-Without a consumer or regulator-always-on, regulator_late_cleanup() will
-disable ldo25 at late init if the bootloader left it on.  All other
-Exynos7870 boards mark ldo25 boot-on and always-on; if it supplies an
-unmanaged SoC rail on a6lte too, turning it off can hang the system.
-
-[ ... ]
-
-> +&pinctrl_alive {
-> +	accel_irq: accel-irq-pins {
-> +		samsung,pins =3D "gpa2-3";
-> +		samsung,pin-function =3D <EXYNOS_PIN_FUNC_EINT>;
-> +		samsung,pin-pud =3D <EXYNOS_PIN_PULL_NONE>;
-> +		samsung,pin-drv =3D <EXYNOS5433_PIN_DRV_FAST_SR1>;
-> +	};
-
-[ ... ]
-
-> +	hall_irq: hall-irq-pins {
-> +		samsung,pins =3D "gpa1-3";
-> +		samsung,pin-function =3D <EXYNOS_PIN_FUNC_EINT>;
-> +		samsung,pin-pud =3D <EXYNOS_PIN_PULL_NONE>;
-> +		samsung,pin-drv =3D <EXYNOS5433_PIN_DRV_FAST_SR1>;
-> +	};
-
-[ ... ]
-
-> +	wlan_hostwake: wlan-hostwake-pins {
-> +		samsung,pins =3D "gpa2-2";
-> +		samsung,pin-function =3D <EXYNOS_PIN_FUNC_OUTPUT>;
-> +		samsung,pin-pud =3D <EXYNOS_PIN_PULL_UP>;
-> +	};
-> +};
-> +
-> +&pinctrl_top {
-
-[ ... ]
-
-> +	wlan_enable: wlan-enable-pins {
-> +		samsung,pins =3D "gpd3-6";
-> +		samsung,pin-function =3D <EXYNOS_PIN_FUNC_OUTPUT>;
-> +		samsung,pin-con-pdn =3D <EXYNOS_PIN_PDN_PREV>;
-> +		samsung,pin-pud-pdn =3D <EXYNOS_PIN_PULL_NONE>;
-> +		samsung,pin-pud =3D <EXYNOS_PIN_PULL_NONE>;
-> +		samsung,pin-drv =3D <EXYNOS5433_PIN_DRV_FAST_SR4>;
-> +		samsung,pin-val =3D <0>;
-> +	};
-> +};
-
-[Severity: Low]
-Are accel_irq, hall_irq, wlan_hostwake, and wlan_enable meant to be left
-unreferenced?  None of them appear in any pinctrl-0 property, so their
-pull, drive-strength, and power-down settings are never applied.
-
-In addition, wlan_hostwake sets gpa2-2 to EXYNOS_PIN_FUNC_OUTPUT even
-though mmc1's wifi@1 node uses gpa2 pin 2 as an active-low host-wake
-interrupt input.  If wired up, that would need EXYNOS_PIN_FUNC_EINT;
-accel_irq and hall_irq have no sensor nodes yet and can be dropped.
-
-[ ... ]
-
-> +&serial1 {
-> +	status =3D "okay";
-> +
-> +	bluetooth {
-> +		compatible =3D "brcm,bcm4345c5";
-> +
-> +		pinctrl-0 =3D <&bt_btwake &bt_hostwake &bt_enable>;
-> +		pinctrl-names =3D "default";
-> +
-> +		device-wakeup-gpios =3D <&gpa1 2 GPIO_ACTIVE_HIGH>;
-> +		host-wakeup-gpios =3D <&gpa1 6 GPIO_ACTIVE_HIGH>;
-> +		shutdown-gpios =3D <&gpd4 0 GPIO_ACTIVE_HIGH>;
-
-[Severity: Low]
-Can this use interrupts and interrupt-names =3D "host-wakeup" instead of
-host-wakeup-gpios?
-
-Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml marks
-host-wakeup-gpios as deprecated.  In bcm_of_probe(), trigger-type parsing
-only runs for the named "host-wakeup" interrupt, and gpa1 is already an
-interrupt controller.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-a6lte-dts-=
-v1-1-66de281c2791@lvkasz.us?part=3D2
