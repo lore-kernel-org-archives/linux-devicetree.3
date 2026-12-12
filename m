@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086184;
-	b=LRZHA+gZvICis4GGXzwMSvnwQ0D+lw7reRP7O771AlJvyfu1gPtuEtkuR7+M3QbWIMud
-	 00pIz8pUfxrwpUs32VutPc/btGDWarKLV3ZRsvhVT1cqxI5ZJwTfwSuSgQyr2IC4oaCXW
-	 u3InSZWq5pi0o4TzvCB3DVXm7lcZ4U7sR/Fyk6LUf4diECtdhpzkbuad/RzS2DG+VRW+L
-	 bg5mvydma0H5T/sh2JIudJLl8BUQm9wXgmNVr8mk8rvSDOCxFPfEcRi5F4K0izEVleHBV
-	 2y4v3Eg/OmMS4keO4VVe3D6OGGdsZ5xWo5ZLGa3akgkUMdSNjs2TLQ9KJv3eWEUogGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086184;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=A4DqiwF9QKJ/wCX3QKix30TAA+WRjtcivLqHGg4GwsU=;
-	b=MdY/uhX+gL0jDS7QdqjWzkTOE8zi4p/fSh9epyRi8Twr1uV4ZJvdx2wbX2EhB4ObrsJH
-	 zVIOOaSqF0yJ13shDGh9V4dgDePUSj4y2ryt5EVhdhyy9AaRojvzPzGr7+TAMKr3kjDB0
-	 KM2zFAMRSrFxqPmf48Yl3JYIf515pUjeRNE5dyOmtXhPqqYef1+X9k6BHAy4k5DJLCk1p
-	 uc0rEsZVft5+HomGgNPQP+DRuV1j6BzN9RD+ipNd/nOJo21hUB6XeSchj/2S37zDB+Ccv
-	 VtlY/k0w0mV0WeIWwdxU7JXWbGf88Vz0S/YakgbmQ8wBvl4srIM2K7lId5IKfuM/IkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=e0Mg7brM;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797087488;
+	b=KYFTbr2jWrkUd/3E+aZh59Lv5BZjTgLGuCykfJMEZKdifAry3kRrp0sU4Ju/0+1t2lUV
+	 7kFBgSctdI2a7RLcS7gnn4ZSX2jmDHmKMxy7dQeipB1NRMdmzArT6QyRB0Ut6V07riGg/
+	 Xd7RdiE3wAJb01HWAi2lWfRYYoBwCWFxJUevbRiougpV3gP5v7+NuH4F1ZSZrGkJ9XX2C
+	 HtA3ZWbu35gWIx59nme1tTOsX+lxo43yughOnlSqe8R2k8yPJlempTb6NbT9zFIvYy/2A
+	 pqrVZrJHzQbyv63Z20dguiV3ptsBfnYZtMXoBXIwKS7HRQf16oI0ukAMZ3OQfzIif9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087488;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	b=y6lavFVRLF8wm9O19BILdzi94lHMfWG8uV0SApFpjEoAH05HrlhljmBt9pzg1i8SYVyM
+	 xQBBrz2hUdp7q2YLzWXOLTyTWXXTWuTLo+IhC7tHZc4scjEetvGwLFV99XvAa291bYi0k
+	 yaZcIN/v4at2glRxy1U2bvKM+zcnaVpjbYRraeVASpVPuDYF9W+xFzt4l8cdbL8sV391e
+	 ABOUFzDacsbkSOdbMQSe+2mhFi2863fr6S3Qe6hCUPf6n9D/uAHM3GEsKBV8QYi6nMdAf
+	 SxnoIZrO0bA3ToYU8zXw3F5nZX5ikPke4ydZhQRRqcigpg66aCEEqMBPn8X5r0jhVZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5M63yhP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432F8606A329;
+	Sat, 12 Dec 2026 14:58:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5M63yhP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797087488;
+	b=WcPGNQdY94StyGE13d5BDip+MW2CqmD9/nYLRubAtOxOZ2xs3RJ644BgVXOHBird+wub
+	 idB8+iyMSx5zPoIiYTk0UkWnU1dmVjmaSrepA690MVZzX+l9v3iJgDf4Mj6YJd+QTMBoK
+	 1NX+IxyAocWgE5XwTz8P51PkYP9tkjgvR84nQGshljpZBI3mUZC1+NVvF3ch24wP6xwaG
+	 XX0m8HiYI4bFKaGd9xJNCEoJ5t7Vvnx32iOaV5DJmSiVr7hh0Jt2EPHybJBZBq/hbA3Nm
+	 XKKxaI+wD174w8aIEy6yexGTcFmj41KiRij4VWRmmHnyA2bTl+TckkPAHBViae7PfZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797087488;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	b=HVM0hAlIuTYyYHSqqlhZwB70w7NBd0wGrvvMpMfxfs4AszrZhqNlBOFve6NsI+S3Enr1
+	 Vs19T/6KSm3EIHTCosL1ghn3cx6BQdcr93Ig/nIH8xufXq6ya5HjS+4gOQBbaaeLDjRp9
+	 r4+Ipq67feKddSV14h2dOYHKcniN7zxEzIdNBUkW2MkLWBnjPlgiJhYaYdaHpeXPHl7NZ
+	 sPhS4O6d2msKWIH2NCxjn4/5EOKQNjyYPzftwocrly+aOzLfVP47eowS9mOkubDRfHAyG
+	 SUUqKNvB98Qlkjo8qiSAHLxGzlsG2DX22IfnIvlSCHLVLhnVwHegeXnOyMmvbiv7Fog==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEC7606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:36:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FEC7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=e0Mg7brM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1797086174;
-	bh=OOP2ITvLWZUSYKRM2XY81FkJpuIS+v94DqpUnrOz+2A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=e0Mg7brMzgNORf/6kk9v1M2qGSkV6+wSNnq+bKyGa2U0vOMbAJkQCqGb1+e0Suv5w
-	 Vq4gcKvBZMZck5tr5CAlQ/ucUW536SPzGcyx3M+Jb8jx5IUAfWZIUQ8QKt+QaDOB0+
-	 khFkYCVCk/bmMRahwfDYASnfHabtavtt06dbHmrhx9fmTFTVrEoSL2L8wnYroCXH/d
-	 ZvzB4GhOmQKEaJpVgV1a3ua38BjGnTvqmKMrnVxaez6BFmMi9venDbfq8FehbozMyr
-	 Og7p6ZJcNxf87A+WVJN4Qvt9ktnp+6ulUqVeDJFH23s+e0g2VkrnwRhXmsGzdOBz/h
-	 IQhG5r/LVQn4g==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id ABFC21C01BD;
-	Sat, 12 Dec 2026 16:36:12 +0200 (EET)
-Message-ID: <f0dc94628c39b3c0f7169672973bdc2abb6ae510.camel@rendec.net>
-Subject: Re: [PATCH RFC] arm64: dts: imx8mp-evk: Fix pcie0 initialization on
- newer kernels
-From: Radu Rendec <radu@rendec.net>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, Sascha
- Hauer <s.hauer@pengutronix.de>,  Pengutronix Kernel Team	
- <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Date: Sat, 12 Dec 2026 09:36:09 -0500
-In-Reply-To: <axw15OH1F69w2pRb@SMW015318>
-References: <20261211-imx8mp-evk-pcie-gpio-v1-1-f603e8a2d6c6@rendec.net>
-	 <axwLkS5ZadCC4ElF@SMW015318>
-	 <e5f8f1994ed233e7b9a8566f3032739dd74c0760.camel@rendec.net>
-	 <axw15OH1F69w2pRb@SMW015318>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by smtp.kernel.org (Postfix) with ESMTPS id 0A7BE1F01564;
+	Sat, 12 Dec 2026 14:58:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797087488;
+	bh=Fl84nBq7TrjaZtosvJTT4MOHa6hcCKzBEhaF+hAoDLY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O5M63yhPnPafIuOLEmCMWH/5yekUDPLnPlph5sjbv3a5nA4pF+gh/dLFP8lHKcMuQ
+	 LUO3Q54aDJvR2STeQHmYGmx/yPyzPDXTnQeflRojzZLWPto9DYA2tXGUPJ0RPgFj2g
+	 Z5utMK0hfdQUM/3G3gZuXe2qZYRFDhoZVoK4eGuTW+R4FTZnhQDI2A5OL6yzEZoTSC
+	 Urk6VcBmcmL3jFxWwexyg/EmVc9jPqhEcDG6ggrVrbB+BcVpBYFQb3G+tY82LahSNJ
+	 kEhyBUgpOoRubX8V1My3tnMlX5D9zO6PIVOrGs4BjcaAe/B7ncPfsQsSACdb5w7rIN
+	 3lYGiY7fBwiGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A50E52F30;
+	Sat, 12 Dec 2026 14:58:06 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 17:58:05 +0300
+Subject: [PATCH net-next v15 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,134 +83,215 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
+References: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
+In-Reply-To: <20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087484; l=5386;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=dvDIeTBp42c9RW9QoQiW6nZNxyDyZb097Ms9xPimZAA=;
+ b=SDGjZGVi/v/Yf7Gf23OOFMwgUkmL/faZ6307d6nSqqdguwBbAUzbZ86ggrAZXHAIj3LIYhTF/
+ YTHmYf6WbnhCX2Y7MtjLLDKWIiG3y9jTNfF6ph/iNHPHNpXYskY07jt
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-12-11 at 11:41 -0600, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 11:06:17AM -0500, Radu Rendec wrote:
-> > On Fri, 2026-12-11 at 08:41 -0600, Frank Li wrote:
-> > > On Fri, Dec 11, 2026 at 08:08:11AM -0500, Radu Rendec wrote:
-> > > > Commit 396fbe9a028d ("arm64: dts: imx8mp: Add Root Port node and PE=
-RST
-> > > > property") added a root port node, including the "reset-gpios" node=
-,
-> > > > which is now present in both the pcie0 node and its nested root por=
-t
-> > > > node.
-> > > >=20
-> > > > With more recent changes to the GPIO core, the pcie0 initialization
-> > > > fails. Because the same GPIO pin is referenced by two different nod=
-es,
-> > > > the GPIO core assumes GPIOD_FLAG_SHARED and takes a different path,
-> > > > which fails with -517. The error is propagated through the return p=
-ath
-> > > > of the whole initialization stack, making the pcie0 initialization =
-fail
-> > > > too. For the record, this is the (failing) call stack:
-> > > > =C2=A0 gpiod_find_and_request
-> > > > =C2=A0 devm_fwnode_gpiod_get_index
-> > > > =C2=A0 devm_fwnode_gpiod_get
-> > > > =C2=A0 pci_host_common_parse_perst
-> > > > =C2=A0 pci_host_common_parse_port
-> > > > =C2=A0 pci_host_common_parse_ports
-> > > > =C2=A0 imx_pcie_host_init
-> > > > =C2=A0 dw_pcie_host_init
-> > > > =C2=A0 imx_pcie_probe
-> > > >=20
-> > > > Remove the legacy "reset-gpios" node immediately under the pcie0 no=
-de.
-> > > > This breaks compatibility with older kernels.
-> > >=20
-> > > I think we have to go through this way.
-> >=20
-> > Thanks, Frank! Sashiko's reply [1] suggests that if the GPIO proxy
-> > driver (controlled by CONFIG_GPIO_SHARED_PROXY) is available at the
-> > time when the PCIe controller probing occurs, the device tree as it is
-> > today (with the duplicated pin reference) should work.
->=20
-> Yes, we already use it for some phy's reset pin
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-I tested, and with the shared proxy driver enabled/present, the PCIe
-initialization works as expected. So, nothing needs to change in the
-device tree. Sorry for the noise!
+Describe the register windows, interrupts, resets, GMACs and reserved
+queue-manager memory. LSO and SSP share the DMA register window and
+reset line.
 
-FWIW, gpiod_find_and_request() (which I mentioned in the patch) calls
-gpio_shared_add_proxy_lookup(), which is defined as a stub that just
-returns 0 when CONFIG_GPIO_SHARED_PROXY is disabled. From there, things
-go sideways because the gpiod_find() call below it fails.
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-The other important thing to note (for those like me who are unfamiliar
-with gpiolib internals): the proxy devices are created automatically
-for all shared pins; and "reset-gpio" and "reset-gpios" have special
-handling in gpiolib-shared.
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000000..6389f8bd5ca5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 network engine
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
++  share a register block and reset line.
++
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
++
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
++
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
++
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
++
++  interrupts:
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++
++  interrupt-names:
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
++      - description: Network interface XRAM reset.
++
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
++
++  memory-region:
++    maxItems: 1
++    description: Reserved no-map DDR region used by the packet queue manager.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon for network drive strength and status.
++
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        maxItems: 1
++
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++
++    required:
++      - reg
++      - phy-mode
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++  - cortina,global-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2";
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        cortina,global-syscon = <&global>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
++            phy-mode = "rgmii-id";
++
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
 
-> > I don't know anything about how GPIO proxy is supposed to work, and I
-> > haven't had a chance to look at the code yet (will do tonight and
-> > follow up here). But if that's true, making the GPIO proxy driver a
-> > prerequisite for this board on newer kernels may be less horrible than
-> > breaking backwards compatibility.
-> >=20
-> > By the way, can someone please educate me as to why Sashiko replies
-> > only to a subset of the email addresses in the original message?
->=20
-> It's depend on a yaml file at sashakio, difference subsystem have
-> difference reply policy. Some subsystem maintainer only reply to author
-> and maintainers.
+-- 
+2.53.0
 
-I see. Thanks for explaining it!
 
-Best regards,
-Radu
-
-> > [1] https://lore.kernel.org/all/sashiko-outbox-263497@kernel.org/
-> >=20
-> > > Frank
-> > >=20
-> > > >=20
-> > > > Signed-off-by: Radu Rendec <radu@rendec.net>
-> > > > ---
-> > > > I'm sending this as a RFC because I'm not convinced it's the right =
-way
-> > > > to fix the issue. Clearly the "reset-gpio" was kept in its original
-> > > > place to preserve compatibility with older kernels, which is now br=
-oken
-> > > > by the fix. But I don't have a better idea.
-> > > >=20
-> > > > One thing that comes to mind is that perhaps the GPIO core should n=
-ot
-> > > > set GPIOD_FLAG_SHARED if the same pin is referenced by two nodes wh=
-ere
-> > > > one is a descendant of the other. But that sounds more like a hack =
-and
-> > > > it can easily create confusion and/or problems when that scenario i=
-s
-> > > > intentional and the GPIO pin really is used by both nodes.
-> > > > ---
-> > > > =C2=A0arch/arm64/boot/dts/freescale/imx8mp-evk.dts | 2 --
-> > > > =C2=A01 file changed, 2 deletions(-)
-> > > >=20
-> > > > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts b/arch/ar=
-m64/boot/dts/freescale/imx8mp-evk.dts
-> > > > index 7bdd641292fb61d11acd488837c387c7d97a7b7e..8986a0e2d727089b498=
-9e4985e187d7a2406f5fa 100644
-> > > > --- a/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > > +++ b/arch/arm64/boot/dts/freescale/imx8mp-evk.dts
-> > > > @@ -819,8 +819,6 @@ &pcie_phy {
-> > > > =C2=A0&pcie0 {
-> > > > =C2=A0	pinctrl-names =3D "default";
-> > > > =C2=A0	pinctrl-0 =3D <&pinctrl_pcie0>;
-> > > > -	/* This property is deprecated, use reset-gpios from the Root Por=
-t node. */
-> > > > -	reset-gpio =3D <&gpio2 7 GPIO_ACTIVE_LOW>;
-> > > > =C2=A0	/* This property is deprecated, use power supply from the Ro=
-ot Port node. */
-> > > > =C2=A0	vpcie-supply =3D <&reg_pcie0>;
-> > > > =C2=A0	vpcie3v3aux-supply =3D <&reg_pcie0>;
-> > > >=20
-> > > > ---
-> > > > base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-> > > > change-id: 20261211-imx8mp-evk-pcie-gpio-67ebb1f92d9f
-> > > >=20
-> > > > Best regards,
-> > > > --
-> > > > Radu Rendec <radu@rendec.net>
-> > > >=20
-> > > >=20
