@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797094882;
-	b=yFO56Nj3BN8uokNHE6eB8v+oGO4nqOSh6XBn9jreK0St+G3PLYWnmQ8v+kG1dnczWH5K
-	 qASiL6LzSuabZ5FK7ysxBOILcfTDWOd0wz1VW4IxGFXEySgctHNZG+acNv8xmcBEv+BYo
-	 35zovvptNc9KWJjTR4g7ozZ+SGgGebxn3qDCAYEPKgssXSaIccPaG8jpsW3ybPD/mcmCH
-	 vwwz4TEWdIHRWrPWWJDyXk0Sh0n7lH/1xBsqGmn10Rm6QAJe0Qye0AqMud+TauvsNxkPx
-	 qGbAziqOSHrDqzvEyjlHejgZByaIVbVW60y/l+OH4kFj93WYxjtCBRECgKUvO3BC2uA==
+	t=1797096065;
+	b=rGawcmSbUYy7ZEfJrRloIUx2CTXNUyulXPIXRHpB0CFWsCVHCfxSgMZnC5xFw59k2Dk/
+	 bsBHt5RwD7hq5o3U479Kqg97VMxemJBdl2aoReOzntAIXHkS2lSRsRnjdGTCZS/I3VYlF
+	 h/K9c7G/p8lbRsWLXmrJ7K3Cbx50OZzOtC78E8Gk4YpQCzmijRqoES5l21u1rG/0XUthb
+	 MnOO3FbRlRcwiot7mQbhzCdR9xFKNCWCA+mlhPoW4wVmpPj+O5KZtpzXPJkKJOvU7GeFl
+	 GS9HXNvK5M+KvMICDinAEmrjBUBDF200HbCP3mF4N5Zod6n3zoWMTLl7BgxeZG/CVTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094882;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=;
-	b=hsOnzbgBRZYc1E3U1aA/N7dYWdFEAIFi3f19XoIUm8Lzuvnxs20CKrXHfv0oCFRuSVKm
-	 i+s5KocumVQNtvi0iGYw1vBarE3bcOYOUTsB9WjGssIXgMdOPaLLBpU8Ob7rm7TcEO0uM
-	 544rcNiIdMkLu38V9WchfaGl45D37xQHOnzyKBt7ClvwAIbLmmx6/C0F1yIQoTZOfFiTq
-	 timeZIHcK8bLEuk0/eaZaTQiEeVudzQ4jxL7STl0pX92XXNVN1Z9lmldxlbO7tVZ1dVYb
-	 Xgnrdlo0GIKuJx0vsb1l3RrNaxqPLkFxEvUJr850jd5V39EFu3mXTMW+50bhaBQLTHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096065;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2P2PXez66znA+M8D0Hb0lF/jBiZsmJWhtcEKJc2o+Ao=;
+	b=V/8L2l1pVFM7v67BarMLsF/QyO2sPvs0SDS6x3xIB9E5LYzCmOetxehGg6cVwajt2w+w
+	 apogc89H627nAiIy3Q8FBApEr1mNsHGWLui9AdgUK9ZS0Zw0p/BJoQ28JTKHhoCJ2+n04
+	 MAsOptwWlrKEvzK6wMJ71Sj51INSg6bwkvxy/CVged/3OX4vKQWXaQybJwvXWC1yuSQ54
+	 Mz++1kFnMo7FHY3CVkxB1o2kRu/96kel4Bg5q/UTXr3KV5v9wiOfRmrVfVe5fRdvdUV+C
+	 3R39SqzRZtuK8tMzW56kUMZfHizg4Lo34B2Mq+dyLN0ZAXUX06xpdapT/F7FtpaI7iQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdRGqNVh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2330E606A31A;
-	Sat, 12 Dec 2026 17:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2330E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C445C606A33B;
+	Sat, 12 Dec 2026 17:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=QZ705aOX
-ARC-Seal: i=1; a=rsa-sha256; t=1797094727; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LpuD8XHAD2HpCT9JI7qCMsswMJ+JX6vkU8XxfkQcI8td2YxlG7Yst875yGgPOHfIRiYVoN+yzWVGmdSohgH5kFySyWsrXFjAwf5t7sgUScKKX9OGIjs/aRd36iionqNB6znj8oMJwZtYFukxZky8lO7Ve3QEV6CpNbH7kTK7Exk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797094727; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; 
-	b=XyEMLxn0FS7unqYt8Fmj/BF1/mt2RApSxxSuNo6qei/GKmwKiDa9Nd7SHRbQhWrCA/iW3rdh3rrYZdICfyTjLcaoFQl7zanztRUqpKCdN4KgQUR+2+Cos13X4g0B6btDzBcUfqIaf4ixrEngZXnqXq+LLqyqzqC4joB5i7p04l4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=QZ705aOXIoe4Z4ZDXLjBodc771BGvhGhUyZjsxfftLVpAkQnRGDQLXsmrksMQlpm4k658rWPa5xNdSRSyVP5aECWIjKmGCdpLGtrtMXZkLMT10lgYsxpsz1jVLbQxGEdeTrVVOPnsHEd4veiBcDt3c0mEmko+DNtE4GlWz5SI6Y=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=z8sGtf3eoOGuVF54Hop/yV63y5ekAFiirJybDGxTHuQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797094724642806.730746768663;
-	Sat, 12 Dec 2026 08:58:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdRGqNVh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797096065;
+	b=CNDj01GQGaE+qnZXrCTDD4bhaUKa4tRxo4mmijsj9aZGNxiOX3smogqMu+SC8cw7Cbg6
+	 GJPAcoXe1a5xmQ9z0I6EIWBzsJlD7ND/urdF0nrLHNO8knxoHQU3t5kkwcFCPLX1PsQLc
+	 YASQEMX+U+OIgZipOt3bbSdWPJo+JkLv55gR7S7N+7Wcduwr6AX11fq1qW8ADzffynS+S
+	 ebyFLTAHZjrGjSXI6eKq4dqPIj6K8QpegIDy5Tvsi+oFDBbyuLmmdNfW/udirPjpVvobV
+	 j21XanFkQHCZa+B0XzhfTAVSvKoUSl7U+TK8Srv+34AgfGUJt5/PROcFjjnUUJGorIw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797096065;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2P2PXez66znA+M8D0Hb0lF/jBiZsmJWhtcEKJc2o+Ao=;
+	b=bi/nKAYW8VsZgvJiJcYndV8Wt8G9FESwUYqcoifIdvxdzpWJMoXdmzxS0zTtxupt7iHd
+	 YDEzrCUSKBb4/8GrY/uNY+2WUzEAH1AxGd0Ppbs9AWsEAqmU81ZcXQbEnl+tZq8DznIYA
+	 WGjzkFOuugvXAyrspCO6rHUfhOx0oK8nCdShYmaZRJg+zL+mUFb9J3PouHUyr6AXbIYGo
+	 vUcEkNtr2LaPeS/BGDBWA+ls9EQwcJaHH5zOaZj26RWaa8tHZDndPRRzUGym+JrOL4Dtn
+	 fIy93sBRD4xB/MjbcZNMSV+advfAlERkxfsB0omCmllZNBIAdtFqWX2hEyp+sKn/UXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C167F1F00936;
+	Sat, 12 Dec 2026 17:21:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797096065;
+	bh=2P2PXez66znA+M8D0Hb0lF/jBiZsmJWhtcEKJc2o+Ao=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XdRGqNVhXzpMPZGS8V6bKqj7ija314ERrz9OR75021Gn2KT3l7KCiEEtlhSxg+afN
+	 YEQMNc/SfTZvdyiEny7hcGi88D1mFYFsoiYALYPd/GNxcA4Tw2st0K+nj8LiHmlUH+
+	 jU1vLUFUUXfoFjEzCIdrFjYyvbD1CD0IVPE8HJDQjwd4+9t94St3iLW93ukEk3Xq6G
+	 F6ztKRMovnTWUh2wsHaXgKcRTU4UJOiqwtW0Ni3h4BJzS/jInbaPxhjGYFfmh4uUyn
+	 HHaE3JgBBsZib5aSZGTby3DmMUpnmMLlGP2RhvauY0IKsBTrKVECLo/SO+mJxY3wPP
+	 UPKQ0gt2HtJxw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0B6C752FCB;
+	Sat, 12 Dec 2026 17:21:04 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 09:20:32 -0800
+Subject: [PATCH 5/6] dt-bindings: interrupt-controller: Fix apple,aic1
+ schema and compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,88 +82,111 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 00:58:35 +0800
-Message-Id: <DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech>
-Subject: Re: [PATCH RFC] riscv: dts: spacemit: k3: Disable the ACLINT SSWI
- node
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>, "Yixun Lan"
- <dlan@kernel.org>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>, "Anup Patel"
- <anup@brainfault.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
- <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com> <DNCX31CXPHLC.37WA7PGMYW1Q4@pigmoral.tech> <dae3d6cf369264b2aff9defe3089cb0b.guodong.xu@oss.qualcomm.com> <20261207072305-GKD107080@kernel.org> <20261207074256-GKA170650@kernel.org> <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
-In-Reply-To: <dba6329fd1dcab98dc8b60f6317db599.guodong.xu@oss.qualcomm.com>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-n94ap-dts-v1-5-0d0516171be4@gmail.com>
+References: <20261212-b4-n94ap-dts-v1-0-0d0516171be4@gmail.com>
+In-Reply-To: <20261212-b4-n94ap-dts-v1-0-0d0516171be4@gmail.com>
+To: robh@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org
+Cc: Shashwath <shashwath.manjunath@gmail.com>, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797096037; l=3074;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=GsKeK81Gugj7BGNK02oHtsW6t3Gg0xtzX02Z7K8Y64k=;
+ b=2br32AHtF5TYaKbzagLulU8tQS+lAjYKrRXuly9NtwF3rEj1tNZLnRpHFgCfjlcapuiutnjG2
+ +ldKepCguo1DzcIhK0SYxqKl39XKXqdxcyaU3ISE+b9+VD0VlrF60h9
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Guodong,
+From: Shashwath <shashwath.manjunath@gmail.com>
 
-On Sat Dec 12, 2026 at 2:34 PM CST, Guodong Xu wrote:
-> Hi Yixun,
->
-> On Mon, 7 Dec 2026 07:42:56 +0000, Yixun Lan wrote:
->> On 07:23 Mon 07 Dec     , Yixun Lan wrote:
->>> hi Guodong,
->>>
->> ..
->>> > >> +			status =3D "disabled";
->>> I'd suggest to set as "reserved" status which mean it should not be ena=
-bled,
->>> and can you add a brief comment for it? To let people know why we are d=
-oing=20
->>> like this
->
-> Thanks for the review. Will do in v2: "reserved", with a comment.
->
->>> This approach could also apply to aclint_mswi and aclint_mtimer, which =
-are
->>> not used.
->>>
->> Correct myself, aclint_mtimer is still used by opensbi, so keep it.
->
-> According to Junhui, aclint_mswi is used by OpenSBI too. His commit
-> cc6371a7f519 [1] says:
->
->   "MSWI and MTIMER for machine-level firmware such as OpenSBI, and SSWI
->   for supervisor software interrupts."
->
-> and his cover has this OpenSBI log [2]:
->
->   Platform IPI Device         : aclint-mswi
->   Platform Timer Device       : aclint-mtimer @ 24000000Hz
->
-> OpenSBI skips a node whose status is not "okay". Would you mind if I
-> keep both as they are in v2?
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
+---
+ .../bindings/interrupt-controller/apple,aic1.yaml  | 22 ++++++----------------
+ arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts      |  2 +-
+ drivers/irqchip/irq-apple-aic1.c                   |  2 +-
+ 3 files changed, 8 insertions(+), 18 deletions(-)
 
-I checked this with OpenSBI on K3 Pico-ITX, with both M-mode IMSIC and
-ACLINT MSWI enabled in the DT. OpenSBI reports:
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+index 12bd136f9..17aa2c616 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.yaml
+@@ -4,27 +4,18 @@
+ $id: http://devicetree.org/schemas/interrupt-controller/apple,aic1.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Apple Interrupt Controller revision 1 (aic,1)
++title: Apple Interrupt Controller revision 1 (apple,aic1)
+ 
+ description: |
+   The first-generation Apple Interrupt Controller used on 32-bit S5L SoCs
+-  (Apple A4 through A6X).  Found at 0x3f200000 on S5L894x (iPad mini 1 /
+-  P105AP).
+-
+-  On aic,1 (P105 lab): per-CPU EVENT is at offset 0x5004 + (cpu << 7);
+-  the shared 0x2004 view stays idle.  EVENT words are type<<16|num with
+-  HW type=1.  Do not clock-gate PMGR id 0x4D while AIC must remain live.
++  (Apple A4 through A6X). Found at 0x3f200000 on S5L894x.
+ 
+ maintainers:
+-  - Apple S5L Linux port <noreply@localhost>
++  - Shashwath <shashwath.manjunath@gmail.com>
+ 
+ properties:
+   compatible:
+-    oneOf:
+-      - const: aic,1
+-      - items:
+-          - const: apple,aic1
+-          - const: aic,1
++    const: apple,aic1
+ 
+   reg:
+     maxItems: 1
+@@ -39,9 +30,8 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/uint32
+     description: Number of CPU targets wired to the controller.
+ 
+-  use-ldrex:
+-    type: boolean
+-    description: Present in Apple ADT; driver may use LDREX/STREX for masks.
++  "#address-cells":
++    const: 0
+ 
+ required:
+   - compatible
+diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+index fb0d85610..d8e577ece 100644
+--- a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
++++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+@@ -251,7 +251,7 @@ soc: soc@30000000 {
+ 		ranges = <0x0 0x30000000 0x10000000>;
+ 
+ 		aic: interrupt-controller@f200000 {
+-			compatible = "aic,1";
++			compatible = "apple,aic1";
+ 			reg = <0xf200000 0x10000>;
+ 			interrupt-controller;
+ 			#interrupt-cells = <1>;
+diff --git a/drivers/irqchip/irq-apple-aic1.c b/drivers/irqchip/irq-apple-aic1.c
+index c2eba37f8..b5e6dded7 100644
+--- a/drivers/irqchip/irq-apple-aic1.c
++++ b/drivers/irqchip/irq-apple-aic1.c
+@@ -1074,5 +1074,5 @@ static int __init aic1_timer_init(void)
+ }
+ early_initcall(aic1_timer_init);
+ 
+-IRQCHIP_DECLARE(apple_aic1, "aic,1", aic1_of_init);
++IRQCHIP_DECLARE(apple_aic1, "apple,aic1", aic1_of_init);
+ IRQCHIP_DECLARE(apple_aic1_vendor, "apple,aic1", aic1_of_init);
 
-  Platform IPI Device         : aia-imsic
+-- 
+Git-157)
 
-IMSIC can provide M-mode IPIs, making MSWI redundant in this
-configuration, similar to SSWI in S-mode.=20
-
-So I think it is okay to mark MSWI as "reserved" as well, using IMSIC
-for IPIs in both M-mode and S-mode. MTIMER should remain enabled.
-
->
-> [1] https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmor=
-al.tech
-> [2] https://lore.kernel.org/r/20260918-k3-aclint-v3-0-cf4fd4050e14@pigmor=
-al.tech
->
-> Guodong
-
---=20
-Best regards,
-Junhui Liu
 
