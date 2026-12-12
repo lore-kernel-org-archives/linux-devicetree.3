@@ -1,64 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121370;
-	b=rLxwW9YfQjU4zT77lag9NVG6FIoKRanOH31S2YBAIunlQRQwaUTK3nu87KFj8l4DhdK0
-	 lSORO06F+eAXIZrPf9eGqB1WEz72iaNbwqaGoyPtt4LaprSREv8sONnE4hnizvtHBgKKY
-	 /8atxe79OFbIJITl75eTMxXgdIzidiy6hnOKi/5HBqt4wNRPtKAk3GBSwhrppPzQ62OUu
-	 VfCEWhHd9UegSV/J5Vh0pb1vBWHxDJlh0FyxWlj53WpQkwGVev1YJIxhm/0Yc9IBbWjYC
-	 m6v+0QzbKUtIqd4GEA/KnLANZY2Q2MCr+O7J5b4S3hhLt78jvKHzBBbCs5uMBQFVzWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121370;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4LW6tYpbl5KHeTSMdRMVBmXasAHO8r225UIccp+6eoA=;
-	b=J/d2Bs1Ft2MRQt7lwPd5WzyOuBtIWqdiWx+gvW90LBbzw2/XDHvmSfZQKXJnyRcArJ9P
-	 v4zE4fCMxiYQsISiCccY85zFr2TiuhbTX0uKETLe52XUyzeauM+pfCSSnJVhNxHGjiNYu
-	 YvjXEm+eo/Q4bKcfEW4wLVJUBE2c01AdhpIHWTA/RIKxoK6eM8zls5GsFK+gqRsoCnW7q
-	 M5hBlqZ/AAfAegXpVCZBlxbUrjkCS+eZWSetGkLdyW6zcj8sNHa+XBOdw8WYDj7eNdz1Z
-	 JlSCYHhctYJHQR34rgPdrVkbVe15KvqwzCHj6j5fc6SKFkeQAEbaO0rQkzb2249ttnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh9mUeRO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121371;
+	b=lGk5ETRQv6KXev6pUfciNMM0dfhSbtH8OMQhVMbBrLvS3Bdng/M/Q1ktcyerNdbXUQNL
+	 pfPCzVyM5okJC78G1wtGtWAKKMCF9tZUprv0/LdJ1xdnCs1vPRansAzp7//tTjK5/mnwL
+	 SmdECSKc3WwbujWEyo+6CsdHA7uuA1KzFvZSTLV/kExks4ae3yi2mvAMuyH/3VffI2rMR
+	 pBAcFx7d89iq9Fu9SAojt2+MoqiSx39AgQZwvWCShMdvz+XAP6tkupVXq1hfty6b5CeZS
+	 dN/ywZ9GhHXGj8R9uxMJN30UbcCLUpLzjT5cTyjyUMHG+zo8YQFgnF/qHf+w6xxDuNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121371;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=;
+	b=uBD5pXhWt+S0zZlNDKuQBp5+EPs3fZNnJLQWzSr+OijLpmNTHAbttJ/3tNWyhJ9Jgel4
+	 /UWlebBwlZHrJL01Htr3+GOBtM7DmRx34/S7x6Fhxp2q6xq5dkwCmhrP2HbT4d7fFKjue
+	 ZmozEvXE0vxcAwr6nrcik4ijfhpQqdp8ry8D2BGum2TZFE1EjxSi1ozH4PpJW3bYVQbdS
+	 aGEaDljoFPLJtutT4qaLB3gy8mQaziefYVUU2Ch+7fYhvEOSCAw/e3D5pVDF+fWPrXiNo
+	 TINnefLwBcqgy7FveY8F50BddxT4uWcLZtzQWlzKAwUsZnvscSGm+GEmkbUjYM9fHIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BA8606A32C;
-	Sun, 13 Dec 2026 00:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA80606A334;
+	Sun, 13 Dec 2026 00:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA80606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh9mUeRO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3AD1F0156B;
-	Sun, 13 Dec 2026 00:22:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121370;
-	bh=4LW6tYpbl5KHeTSMdRMVBmXasAHO8r225UIccp+6eoA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sh9mUeRODG5hglVSzlxbW11tnUKYhpnIGhFeDGzKfjzzr0L+Gl40ObzbuYA0QBuxm
-	 Jv9GCYRfL1j0xT3yySBq5tUrzv+IicxangsrvTdxyV7ko3OaddN/tBI3CcfD7BQfNA
-	 gWecEUdqhP6nBXSsvbCKIgp9+U24ISgsq1TEpjDX4z10M+ljoZwEhpva6MJdnHLrbF
-	 6aHPJ0zfj8OWbAuYXHo64yT32Ke3JFwdihJeIY/qehx3aCqsjg3W1XtCp55ndSVL7x
-	 QdhJ1o3VenP+E9/5b3adylylSeP93EsD2Bul5SEUDGnXPSuLGrmaByh1SB//Z5Ak8w
-	 WG6gpnKLGrh6Q==
-Date: Sat, 12 Dec 2026 16:22:48 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: aousherovitch@rambus.com
-Cc: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>,
-	Joel Wittenauer <Joel.Wittenauer@cryptography.com>,
-	Thi Nguyen <thin@rambus.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-crypto@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Message-ID: <20261213002248.GC114276@quark>
-References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aqRcn5Ez
+ARC-Seal: i=1; a=rsa-sha256; t=1797121311; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PDsiaA/fEI5NDMiPNUa+zvRi+aN0oOkOHtID2YO1QI7TdbCG2Xz4/pJvVUKCOEKmllI2dMDTI7yLrqe2Nq5srOwqVJIHfuHzmOeeijbUzdtyGRHlPqKWR+42jZQxg8ZsFMIIoTEU3Bj5z0cNJa8UUW3bhR33HUa6keckdNgwDPE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797121311; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; 
+	b=gBnD2TIqsT4f1aELKvpTPlPYwjA7oPTgwQlNa4r4+La8x3tg+4QfX++WEHMA/5FZFXeVH3Jlk6uyA0WdQOl9z0YoJf064otTiwaC7M2dy0ZOOZXryt4utHxYLXVhq/DT0zX81Cv4BMEmgLVXo3+mb12N0mkFgPQAnvovk5WvhKE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=aqRcn5EzQIZ/vKBXzU1mIBOTFCioPiyVgNACWq5HrmGhvEeWu6cm6OfPgW5Xu6HbLrkglJDRZP5eR7yhqYGP0nl1jJHM7+H/KEVhU+uIJ7m/heR5c5S9HRK1d9lWKENBwuRAOE0dSOC7Ic/Ih7J4Bn4V1hwxB85I9T6ZoX/LGZ0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=99qZqhbian81ZVaAXfpRvA7NpiYrE5O9EG9w8NA6Gck=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797121308742292.430739688116;
+	Sat, 12 Dec 2026 16:21:48 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id D5AECDBA309; Sat, 12 Dec 2026 19:22:55 +0100 (CET)
+Date: Sat, 12 Dec 2026 19:22:55 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	kernel@collabora.com, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
+Message-ID: <ax2P0PS8Jhbr-vey@saturn>
+References: <20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com>
+ <20261114-synopsys-dw-dp-improvements-v12-16-d42d3dc5bdd4@collabora.com>
+ <20261122151518.GB2881876@killaraus.ideasonboard.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,60 +81,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4e5nf6lxujkjyte6"
 Content-Disposition: inline
-In-Reply-To: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+In-Reply-To: <20261122151518.GB2881876@killaraus.ideasonboard.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.98.2
+X-ZohoMailClient: External
 
-On Tue, Dec 01, 2026 at 02:32:46PM -0800, Alex Ousherovitch via B4 Relay wrote:
-> The Rambus CryptoManager Hub (CMH) is a hardware cryptographic
-> accelerator accessed through a mailbox-based VCQ (Virtual Command Queue)
 
-Is there any evidence showing this is actually useful, compared to just
-using the existing well-tested and supported CPU-based crypto code?
+--4e5nf6lxujkjyte6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v12 16/23] drm/rockchip: dw_dp: Add system PM support
+MIME-Version: 1.0
 
-In almost every other case, offloading the kernel's symmetric crypto
-operations via drivers/crypto/ has been shown to not be worthwhile.
-Most in-kernel users of symmetric crypto do not use or support this
-obsolete style of offload at all, and the existing drivers in
-drivers/crypto/ should be considered legacy at this point.
+Hi,
 
-Is there any demand for this patchset from actual users, along with
-benchmarking of it vs. the pre-existing code in a real use case?
+On Sun, Nov 22, 2026 at 05:15:18PM +0200, Laurent Pinchart wrote:
+> On Sat, Nov 14, 2026 at 06:00:49AM +0100, Sebastian Reichel wrote:
+> > Explicitly suspend the DP controller when the system goes to sleep and
+> > more importantly resume it properly after system sleep exit to recover
+> > USB-C HPD register state, which is lost when the system goes to sleep.
+>=20
+> When the system goes to sleep, the display controller should shut down
+> the whole pipeline in an orderly manner, and restart it when the system
+> wakes up. This should call dw_dp_link_disable() and
+> dw_dp_bridge_atomic_enable() respectively, which should in turn (with
+> patch 14/23 applied) runtime-suspend and resume the device. Why is there
+> a need for this patch ?
 
-Note that at least one of the claimed use cases (dm-crypt) does not
-actually work with this driver, so that must not have been tested.
-Earlier versions of this patchset also falsely claimed fscrypt as a
-user, showing that another claimed use case was never actually tested.
-Some of the proposed algorithms like "ecb(aes)" and "xts(aes)" are
-effectively dead code.  Two other users, SMB3 and Ceph, that could
-theoretically use this driver via "gcm(aes)" can pass messages > 1 MiB,
-which this driver actually fails to handle correctly, showing it was
-never tested with those.
+dw_dp_link_disable() does not runtime PM disable. It does runtime PM
+_autosuspend_. So if the system suspends within 500ms afterwards the
+DP controller is still RPM resumed.
 
-The driver also has a lot of overhead, such as excessive memory
-allocations which can fail, global spinlocks, and global kthreads, in
-addition to the usual overhead of going off the CPU and then back again
-(DMA, interrupts, etc.).  So any hypothetical use cases like IPsec are
-likely to encounter issues too.
+Greetings,
 
-There's also an idle 200ms watchdog timer, so this driver keeps waking
-up the CPU and wasting energy too -- even if the driver is just loaded
-and then never used for any crypto operations.
+-- Sebastian
 
-There are a lot of indications that this was never tested with *any*
-actual in-kernel user, besides maybe the crypto test suite.
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/gpu/drm/rockchip/dw_dp-rockchip.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c b/drivers/gpu/dr=
+m/rockchip/dw_dp-rockchip.c
+> > index 99d948a7c51f..4cfb40494379 100644
+> > --- a/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > +++ b/drivers/gpu/drm/rockchip/dw_dp-rockchip.c
+> > @@ -269,6 +269,7 @@ static int dw_dp_rockchip_runtime_resume(struct dev=
+ice *dev)
+> > =20
+> >  static const struct dev_pm_ops dw_dp_pm_ops =3D {
+> >  	RUNTIME_PM_OPS(dw_dp_rockchip_runtime_suspend, dw_dp_rockchip_runtime=
+_resume, NULL)
+> > +	LATE_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_r=
+esume)
+> >  };
+> > =20
+> >  static const struct rockchip_dw_dp_plat_data rk3588_dp_plat_data =3D {
+>=20
+> --=20
+> Regards,
+>=20
+> Laurent Pinchart
 
-There's also been no indication that this driver would work on any
-upstream SoC -- which is a requirement for upstreaming too.
+--4e5nf6lxujkjyte6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-This hardware may be useful in other contexts (e.g., firmware, secure
-boot, or hardware-isolated key storage), but that does not mean it is
-useful to expose it through the Linux kernel crypto API.
+-----BEGIN PGP SIGNATURE-----
 
-To be clear: I mentioned a few specific implementation issues above for
-completeness.  Please do not send a new version with just a few
-implementation tweaks or fixes, without addressing the core issues about
-whether in-kernel users actually benefit from this driver and whether
-the driver can be used on an upstream SoC.
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsdkP8ACgkQ2O7X88g7
++pqDmg/+KjAApjWjtxdQ/PlFG7RC8pspeWAQL2NqrA59pvfS/Ni4GGMI3N1llKwR
+d7/dcHf4y7zshLPtwowbFxIEu2HYxrERdp2wSpFfMT5hT//b30keJZF2sl8OWD3Y
+B/ntxEZuf3pjfO7nO0a+Tx2L7nPpoel9L8re5JPoUN6DWhsNEnnQgDC6xxC2OvNo
+BF7L9HJpQSjeKIoitcF+3dGmhlVrl2BKoEVMoLUDu5A1/DxIHVG9aZXNo2A97qdL
+0eCaaNoWJAxvkttyZHinlJWqv5CKFNhoapucBFvtXoZXHjccN1j0RGwYLfr1pNlu
+/pYC13KdHH7QPQ3/nRKjSw/B5FCTwlCGCgp1cCfxsIpNoHmBsq93b/B2cD3IMTXc
+uQ/hzAFwpQa86Mu8eiKOKrollF6HGR7TJTCXOtpkrxRxfTA2OPqUbfC4A1cNUYC2
+Fvmag0oZ9tEaDZwOOAgbySZK34HaBzqXA+STToP67pOjFFSoyTfQ/MBDF0N3cBnA
+M+DgGkfrOJw5py51FRn3MfhhkjD4gsW+GFxtMEwrcccwHeKoN4S/bzVpF7KySiqa
+XguC5XTjRCQQtpCY5KuADwAi7T39K+fzCy4ts2W2UhaJOBYND6Dx/KFVVqnkgrPh
+ZUrcvu+ts2m/Eot8ks2PzViqkso4u4Oc5PN/L2tWdeWbf3vUHXM=
+=LQQx
+-----END PGP SIGNATURE-----
 
-- Eric
+--4e5nf6lxujkjyte6--
