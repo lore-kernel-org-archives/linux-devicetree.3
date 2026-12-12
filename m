@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797046473;
-	b=k/yE1Rh6bOzJKKUa5f85/nPqIzDAvCt2kv46Y+iqEfcOz2/KCVNFmNDvZORCa5wbhuZ6
-	 FsDgpTqgJPsIM2H6n7EfleNZztxhjCMCBQhkzhaZbGTdQ3trwea1TRKS/lws5warT30+E
-	 zC1OBtJPk/8To4gMaegoyyZ0iCmX6EAtaLkxI8cf2wv9m6caWR1TbGvrrQEERZfC68efN
-	 enMSZAfcJ/jAknT4qo+bk9SK2y9BIpZ+gUZFUKjygiVLzJkfYvLcpiNYSIQFlD+mtvtia
-	 hH204VyINGeIGHMi2+Rq+iTU4mziBBQ7QacKYciu8IHBwGLBnUZqEsN2etBElgUPZzA==
+	t=1797046691;
+	b=jYa13x3Yr0HQAMXCaD+p2gL2c4Ll3Bm9FdMpR1wx5X0fA1RspX2oLTA1YEo0YhEAI7/3
+	 AOnf12lrODBTFKY3XKrssXg10Lax9F8BHA1HyMShnpfKnSaWKS1nBfNTBS9SUL0zOb7n6
+	 0MtQLe0lpcHJADFf3f4M7Rk/5fDvFTZV4Wyuqxy1hHrW0f/wGyGUzrUFApmRp56Le6RJ9
+	 AzP+tv8Pm7A1/ryfZzUfqWSPeOBGM7P01Isb7YYjwqdTc6Y8bIRIBUWJrE3drdhlejRcD
+	 hu45sGdBrb5t5e17RjsIhG7gTbS8+JyAn7jzkuc/xmFEwRx4AMc4RnLn/Cwz6UWkzLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797046473;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EKvSxgdA4nhmJXhJXDptAPQrj4THSFcJ3dbs/dWulH4=;
-	b=U5WpJTDJ9/xhGfI0bqyPe0HUKcG1kFsvOXgZqjyiZuq3UpXVDl122gmlqrlgT+4Saa84
-	 rK05d9LyZ25gaI9Yki7Ka83ZYEI+8oBOWbHCbUhT7y4wALaMg6wmj+iPsqAneRV0BHEc1
-	 AqR8B27WYcnEss3AqneZul0lk39p2VAIXgVmsMVxqhbFqaf3+V74CypqMsVa+LafKh3zF
-	 NMYn+B3Q+JGJcEfcj0hJXRXyjZUjUscsLESokyYkp2RqdFe7jIs7atAXjlycrLIyvGk/z
-	 94EEcU5ygAUtXAoITonOcUWL9J29e+kEyyGJ13oLSfrOW+8SPQiSoEiFx3+kY3ZHjjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0UAidEsAtGq12xdThsnoTPWbWug3VU47zLcpNZeA3wU=;
+	b=i/uptc8zfThtRnwMC7VV+FQyGjRG3UdHRWrZx4sa1AhYpmOn7rHZGKqtgR0Q01GGYbP1
+	 kbyTG/OzSpFdAVUkzQRfG2v2CNcPca/8wCNPdnMnFEeR2UDginJsLL9Sy7j4xwU51VOgD
+	 pfaGnsKjuaw+/wGzO8+vf3cU1d1zLticlgy4iaoE3B92E5QamNySdk8rydQYrAz5t5/XY
+	 xyoda+CQiomJvXDXr+zC3Xlc4VkP9sRbTmM7L+/oJ2+A7L4OL1JAtlO/AAj7+x7uvvGDN
+	 IfIzXM5kRHA5aM76+3buK3x/jqoMY5vRUkQgVAgc0ShvgudSI06b9Bj081r1OIONfAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf1rjvOv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCrwrNUO;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AF6606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 03:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAA7606A32F
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 03:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CAA7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kf1rjvOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF73D1F01562;
-	Sat, 12 Dec 2026 03:34:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797046473;
-	bh=EKvSxgdA4nhmJXhJXDptAPQrj4THSFcJ3dbs/dWulH4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kf1rjvOvpYh9ZqktZlT0qBwfqjeGUVUd2TOZHDtvoiIgltwsC+s2YvaS1/Zw8VMrQ
-	 d0gaP4yhuSet700HgxSOFO5l1Z3ldojMRE807o1Sp8RIvmlvPv3lnHN/iMBvcs8RQ6
-	 I+gwwO/driUQOLVsQY2bPEaZz5X/6QT2rV7M68LebN2BeW39L/kplujoEnc5TUpmAO
-	 o/Njs+s5HDQ+boMMA0oRkkuZl47ZyUXKD0iLK/XXHq1w/9dxGkC5kRQR5MTcAyGR5H
-	 DsTaBsTnh2F4jI4io/caP2jDnayIggihS46SOwo2ZOB8Bm6AqU3/X8voj89ic1cFRF
-	 DyzNe/Zp/5IDg==
-Message-ID: <sashiko-outbox-264939@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 2/5] riscv_cbqri: resctrl: Add cache allocation via
- capacity block mask
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RHJldyBGdXN0aW5pIChUZW5zdG9ycmVudCk=?= <fustini@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-2-bd3fd85c9eff@kernel.org>
-References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
- <20261211-dfustini-atl-sc-cbqri-dt-v14-2-bd3fd85c9eff@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nCrwrNUO
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e09aa5264so815948f8f.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 19:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797046690; x=1797651490; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0UAidEsAtGq12xdThsnoTPWbWug3VU47zLcpNZeA3wU=;
+        b=nCrwrNUOaxT+ASauAij59Fh7QzRrrbv1wEsKW3/Ssq9GS/rJlAGkUOdR31Sgn1K+ie
+         GkLvE7pMjF81uDUx+NEd/emTfOw+aQlVGM5GvUr9zgaIV5JF9DJP1VgdvX70riofiLZU
+         RKLJ53wPGGs8iN/e0RAIgvceLcUPELrYC06lPN3ApOrZMme1ip9XbLIbm6JZR6H2Gp9e
+         vYH+ZUw/vyYXZzYaTgfDXGRtbOZEMDYsfu2+vxvBAqG++ZjifZ9pD3WKTuSERl9KaSpl
+         w9/b776QOdhHuHWY5fRN/AkFFKz+jGT16HFr4xsprabATgmlHdJGXp4rtZEpRzbNBjJT
+         YQhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797046690; x=1797651490;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0UAidEsAtGq12xdThsnoTPWbWug3VU47zLcpNZeA3wU=;
+        b=pXxRu3LAmARTPedmwk7yg/GbP41iurwxvDUrZw7SsQBYuFY+M5zzoSMmpmL5Ax3oCg
+         26iiYclLpea1rjCfvJv9Dyb6aeHOT9MJsBSU2YKEwad1J77iq2r2dHdqyam8dhDVCz1m
+         9DoRfqFuqhqqfnJdP/H2lUKBHDXZtdk443F1mGT6hdGTPt5Qt2LBagjan4hkB6mB7g2U
+         SUfsxJ6CDT43qw7jLg3n2+q4BFQNiewDauddkDRN0jlDEyfb4ZV1mZgsWKFpHzIlr6cI
+         yAQ6+tnRBYt8mnBq6Gl0vSYgun1Ouwe9Ygd5lhH5rXFufWPhchSXDI7wK3jtXE1/1iTb
+         Y+tA==
+X-Gm-Message-State: APuU4Z8VvXrATpX+U1a6OugyJI8l7Ee7T6YTC1awSgYCwYR1aPGmptO4
+	lqYNUrgfLp1+HxiWVxtFbxbA/T5bz2DpqBvRI4F4+CBtWMTTDpvNeUb0
+X-Gm-Gg: AZFdTZfjoSrwxd2qaGMi4wyAJ9/eoiletMw4mOjoGBLFOnCYahJqNWhhX5QhOx1wTjv
+	eRVokv8J1Rk0Ni64kcgsAM8wbWNC1xI6h+0KOSiDHWe7y7lKFOZpcayrhTFhRu6FgSGpczPuTel
+	XA2tsW6ju36Rlq8sKzNpNeAd/uspWdhuMqVz2RrqeCJXsgk0WcYANWEHW7E8oiFwUNJfSirBr4s
+	tbwye7Q9mapLLuIRZsdLOags3tsK/+kwHHGMF3XL1QG1rkrIkSqoEStdJFQozVB4IPFQ9numsmI
+	A1crGnrLEqtSo1aDKcXETbn0PdU/pNNWaklA1D2FWfLDiJ7gy1VN8iJO9u/4VTd8GBg/JLsOiml
+	C83SL7U2gvxqTP39Fctq8xf+4M1pZDlKJKBHsIq79ELJFgryO/F/56sLnyqXEANfbiOPB7ZXiK+
+	iMcCIuDxZbZlK9T6HjXj+0uwh3BHBu+baViVwjRDPlX8DWBjwYp5CY2miNs25X9ezw0V68G0rBc
+	XZX5oZihCAgN/vc/DMBXlCH11keidj1TgO2BUbrXfEjMWoOZHT0YN5xQgbzNqpty8cP2J2hjq7y
+	CvROG5Lk+iE07tLAD1J22Lg+Sa7nrLeOuCJnxdMf7fThf9MMMv+EAv+cot1e2CX4ThsG97anyed
+	7EjwZqLad/3z8rP8VF9cOJLsLJg==
+X-Received: by 2002:a05:600c:4e56:b0:4bc:3200:f773 with SMTP id 5b1f17b1804b1-4bc3200f8f3mr24529195e9.10.1797046689421;
+        Fri, 11 Dec 2026 19:38:09 -0800 (PST)
+Received: from DESKTOP-BJ3EVC4.lan (91-83-111-125.pool.digikabel.hu. [91.83.111.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b1c383sm71347855e9.3.2026.12.11.19.38.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:38:09 -0800 (PST)
+From: Abdur Rofik <rofikcoga@gmail.com>
+To: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	dri-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abdur Rofik <rofikcoga@gmail.com>
+Subject: [PATCH v7 0/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
+Date: Sat, 12 Dec 2026 04:38:01 +0100
+Message-Id: <20261212033807.32422-1-rofikcoga@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,107 +100,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 03:34:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] riscv_cbqri: missing smp_mb() between rq->curr store and
-  __switch_to_srmcfg()
-- [Medium] riscv_cbqri: resctrl_arch_set_cdp_enabled() returns -ENODEV
-  not -EINVAL
---
+This series adds initial mainline device tree and driver support for the
+Qualcomm SM8250-based LG V60 ThinQ 5G (timelm / LM-V600) smartphone.
 
-commit 7a17f0fc6c4716d2989be472c281b621a814493b
-Author: Drew Fustini (Tenstorrent) <fustini@kernel.org>
+Hardware features supported in this stage:
+- Base board devicetree (sm8250-lg-timelm.dts)
+- PM8150, PM8150B, PM8150L, and PM8009 PMICs and regulators
+- UFS 3.0 storage and MicroSD card slot
+- GPIO keys (Volume Down, Assistant) and PON keys (Power, Volume Up)
+- Simple framebuffer (continuous splash handed off from bootloader)
+- Adreno 650 GPU with GMU and zap shader
+- LG SW43103 1080x2460 DSI command mode AMOLED panel with DSC
+- LG SW42902 I2C touchscreen controller
+- PM8150B USB Type-C controller in dual-role mode with USB-PD and
+  orientation switch
+- QCA6390 Bluetooth HCI controller on UART6
 
-riscv_cbqri: resctrl: Add cache allocation via capacity block mask
+Changes in v7:
+- Rebase onto v7.4-rc6.
+- Pick up Reviewed-by tags from Rob Herring on the two new bindings.
+- Panel and touchscreen bindings, drivers: no functional change.
+- Base board DTS, per Konrad Dybcio's review:
+  - Type-C: use dual-role for both power and data, enable the PM8150B VBUS
+    regulator, and switch the DWC3 controller to OTG with role switching so
+    source mode is actually usable.
+  - Touchscreen: move pinctrl-0 ahead of pinctrl-names, keep status last.
+  - QCA6390 PMU: match the property order used by glymur-crd.dtsi.
+  - Bluetooth and WLAN enable pinctrl states: drop output-low, the PMU
+    driver drives those lines itself.
 
-This commit wires RISC-V CBQRI capacity controllers into the resctrl
-filesystem for L2 and L3 cache capacity allocation, including CPU hotplug
-domain management and task/CPU RCID/MCID tracking.
+Changes in v6:
+- Series structure & DTS:
+  - Squash all board DTS additions (base board, panel, touchscreen,
+    USB Type-C, Bluetooth) into a single commit per review feedback.
+  - Reorder series so DT bindings and drivers precede the board DTS.
+  - Sort root and &tlmm child nodes alphabetically in sm8250-lg-timelm.dts.
+- Board binding (Documentation/devicetree/bindings/arm/qcom.yaml):
+  - Collect Acked-by from Krzysztof Kozlowski.
+- MAINTAINERS:
+  - Drop the individual board entry for LG V60 ThinQ 5G (timelm).
+  - Rename the touchscreen entry to LG SW42902 TOUCHSCREEN DRIVER and
+    order entries alphabetically.
+- Panel binding & driver (lg,sw43103):
+  - Drop redundant literal block indicator '|' from description in
+    lg,sw43103.yaml.
+  - Clarify vendor as LG only: drop boe,sw43103 compatible and "LG / BOE"
+    wording across binding, driver, and Kconfig.
+- Touchscreen binding & driver (lg,sw42902):
+  - Rename schema title, description, Kconfig text, input device name,
+    and MODULE_DESCRIPTION from Silicon Works SW42902 to LG SW42902 for
+    vendor consistency.
+  - Drop redundant literal block indicator '|' from description in
+    lg,sw42902.yaml.
 
-> diff --git a/arch/riscv/include/asm/qos.h b/arch/riscv/include/asm/qos.h
-> index cf19e8438bb93..33ee49625a6ab 100644
-> --- a/arch/riscv/include/asm/qos.h
-> +++ b/arch/riscv/include/asm/qos.h
-> @@ -24,7 +24,7 @@ static inline void __switch_to_srmcfg(struct task_struc=
-t *next)
->  	u32 thread_srmcfg, default_srmcfg;
-> =20
->  	thread_srmcfg =3D READ_ONCE(next->thread.srmcfg);
-> -	default_srmcfg =3D __this_cpu_read(cpu_srmcfg_default);
-> +	default_srmcfg =3D READ_ONCE(*this_cpu_ptr(&cpu_srmcfg_default));
-> =20
->  	/*
->  	 * RCID and MCID inherit from cpu_srmcfg_default independently.
+Link: https://lore.kernel.org/r/20261125032802.8460-1-rofikcoga@gmail.com
 
-[Severity: Medium]
-Is an smp_mb() missing between updating rq->curr and reading
-next->thread.srmcfg here?
+Abdur Rofik (6):
+  dt-bindings: arm: qcom: add LG V60 ThinQ 5G (timelm)
+  dt-bindings: display: panel: add LG SW43103
+  drm/panel: add LG SW43103 panel driver
+  dt-bindings: input: touchscreen: add LG SW42902
+  Input: touchscreen: add LG SW42902 support
+  arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
 
-In fs/resctrl/rdtgroup.c, __rdtgroup_move_task() and rdt_move_group_tasks()
-update the task via resctrl_arch_set_closid_rmid(), execute smp_mb(), and
-then check task_curr(tsk) to decide whether to send an IPI.  That Dekker
-protocol pairs with a full barrier between RCU_INIT_POINTER(rq->curr, next)
-in __schedule() and __switch_to_srmcfg() during switch_to().
+ .../devicetree/bindings/arm/qcom.yaml         |   1 +
+ .../bindings/display/panel/lg,sw43103.yaml    |  67 ++
+ .../input/touchscreen/lg,sw42902.yaml         |  72 ++
+ MAINTAINERS                                   |  13 +
+ arch/arm64/boot/dts/qcom/Makefile             |   1 +
+ arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts | 829 ++++++++++++++++++
+ drivers/gpu/drm/panel/Kconfig                 |  13 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-lg-sw43103.c      | 586 +++++++++++++
+ drivers/input/touchscreen/Kconfig             |  13 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/sw42902.c           | 360 ++++++++
+ 12 files changed, 1957 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/lg,sw42902.yaml
+ create mode 100644 arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+ create mode 100644 drivers/gpu/drm/panel/panel-lg-sw43103.c
+ create mode 100644 drivers/input/touchscreen/sw42902.c
 
-On RISC-V, switch_mm() is skipped when switching between threads sharing an
-mm or to kernel threads, and membarrier_arch_switch_mm() is conditional.
-Under RVWMO, the load of next->thread.srmcfg can therefore be reordered
-ahead of the store to rq->curr:
+-- 
+2.39.5
 
-CPU0 (resctrl move)               CPU1 (__schedule)
-resctrl_arch_set_closid_rmid()
-  WRITE_ONCE(tsk->thread.srmcfg)
-smp_mb()
-                                  READ_ONCE(next->thread.srmcfg)  <-- stale
-                                  RCU_INIT_POINTER(rq->curr, next)
-task_curr(tsk) -> false
-  (no IPI sent)
-                                  csr_write(CSR_SRMCFG, stale)
-
-The task then runs with the wrong RCID until its next context switch; during
-rdtgroup_rmdir_ctrl(), closid_free() can immediately reuse that RCID for
-another group while it is still active in hardware.  Adding smp_mb() before
-reading next->thread.srmcfg on the switch_to() path would establish the
-required pairing.
-
-[ ... ]
-
-> diff --git a/drivers/resctrl/cbqri_resctrl.c b/drivers/resctrl/cbqri_resc=
-trl.c
-> new file mode 100644
-> index 0000000000000..661d3e715253e
-> --- /dev/null
-> +++ b/drivers/resctrl/cbqri_resctrl.c
-
-[ ... ]
-
-> +int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
-> +{
-> +	struct cbqri_resctrl_res *cbqri_res;
-> +
-> +	if (rid !=3D RDT_RESOURCE_L2 && rid !=3D RDT_RESOURCE_L3)
-> +		return -ENODEV;
-> +
-> +	cbqri_res =3D &cbqri_resctrl_resources[rid];
-> +	if (!cbqri_res->resctrl_res.cdp_capable)
-> +		return -ENODEV;
-> +
-> +	cbqri_res->cdp_enabled =3D enable;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should resctrl_arch_set_cdp_enabled() return -EINVAL instead of -ENODEV when
-CDP is not supported?
-
-rdt_get_tree() -> rdt_enable_ctx() propagates this return value directly to
-userspace mount(2) when mounting resctrl with -o cdp or -o cdpl2.  Returning
--ENODEV causes mount(8) to report that the resctrl filesystem type is not
-configured in the kernel rather than rejecting an invalid mount option,
-unlike x86's resctrl_arch_set_cdp_enabled() which returns -EINVAL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dfustini-a=
-tl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org?part=3D2
