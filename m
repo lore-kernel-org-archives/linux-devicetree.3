@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797108356;
-	b=csALqqX6EUjEbDZqLMQTVCzNsQIJB0qtx7cOqAFlaLfCgSThaxKDA16RlCn/elRUyLoe
-	 Qw7Uet91GV8JjF2ybxyDKeFgECxXxyi7zhVFqDY77IM8e+ShWqVYYS9uJpL173ihj0zKW
-	 WvbH20zErXqq06EQQ6vfXUhlgB/RrbA6ItoeoPBnCXjnxAH+pgqPC50uHTsINcqUd+fLt
-	 8O0A/HD+BAE0/PHBFffD/JLvxvVWLmpESA5CPWMiFO0GkP73JhLNZK7f+a95LI5KhPJJq
-	 ZmZzuZ7WcGMexJgJMAIjDjLAi90WxqXYF3JZrUBU7odEC/d2WrLijumtAU/4Y+i5ENQ==
+	t=1797108362;
+	b=hEbCx8ibxvIPZTblHmZ80D9a0adZPHwwSGEGb5h4r2BULBnvGj7PGy7I/lsSZaA5TYl3
+	 C6Oy6WXiAete+AsXaWlA+xo9kpdwC4vS2p6k3EtgQjr7uNtW92Rx1VXChsGKrG/Ttpmxl
+	 ZAsFbdCaxVS/1bF82Dz7i8BsSCzZZpWCxWh7Igv+XZwVEjdj/hyFhBpCrcOnr+2O7CeDt
+	 j3TkVeWmE5JnJNtdxsJQ8GGXeCfF/4GMuLEGYeH96gb1+h+iE4ubs2dxiqHdsWUlBd1bF
+	 WDzY4PjBxYWrWEbVBNddebAKMumIkA5voojH/Nl9upHY5yVFE9cqjN4Qb+XHRVxop5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108362;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fsVPJDM40qQ1y+XfNrEcjXDk19Nn0zR6DN5BHHiYvfc=;
-	b=3J/Gc34xt8DLV0C/owoXxPElagtNC+ymgJxUN4NWcfqvqP6grQus0oNvbzJSUKM2KvAC
-	 j3v8GYo0OwjUNZ5o058iTBD23xYaGYvb2Acz9T7ClC8reksowrqLv7GCezn/Q37zaxAp/
-	 aOcD3SqHD8mpxRBnL97B68McgYqke2cxvZbn79EN5VhseBq8g0nt+MZw5UsachxDDowkm
-	 tv+uip+UUjnBmM8zd6J/fyIZ0hzlCFUoxmYsSS2tcJuAGGgsi0QnAqBHdpCiHiHOkyfPt
-	 /2L2vaZIeJD32/Yfc0Rwmll3AMptnaU5HnF1e6JcfweDsJmENPatfShoCQ9hRWHq4mQ==
+	bh=3XglN0hEc+XFjtDAx+8o/O5QeRIIrJKI9rw9hfaiJFo=;
+	b=Qe4jb1eoZEW6N0091a99Y3otZ19MYXjiWAFz+A+MHJX2JJG8l7auZp7pqFL9XPH0j5u9
+	 0M6j5/4UnhowdOuqxcR8eNkyuTrrV2gORIHKJ6ucOY1xu20K9kfoqilp1UYSQKZmsWzSv
+	 xpKsYxBOlAg+7uP4nSOUwS/k+eCl6wSzzZJ+Hxggre7kInd7yRP748PKJap6CIS7x6QOp
+	 +DzrDcC90/ZnjLIJXZauJrya1iawUjhi84/ZUWEHDpn1chDClyK/PPRHsRghtuyDQkQPM
+	 ACfyayk2kgyCkLHUb03jprSqrACeC0jhNQTMhxU+1u1taFPCDcPMH7gfs5xa/YrH1Gw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iH7o5/qE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+pJsMEN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B84F606A33F;
-	Sat, 12 Dec 2026 20:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD1960A262A;
+	Sat, 12 Dec 2026 20:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH7o5/qE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+pJsMEN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797108356;
-	b=z44bHbmcPDKA1uYfNitTdUBbqY/x/dRpHU1DPd3wy3ufC9QB9riVxRYLdv0RqJJeTwTN
-	 fHBD3KH0GGNyYodC/1iSpWfS9nL9Nk/vTiQtCksxuXoxbYnwWq1rOFBWJN4fUrLajqsld
-	 ZFJN/7rQXYPpf/ip50ID5umpDxv5oCR4EJo+3Ehg08DVYX2zkzRn9H3IlP3JmfEYonKAM
-	 YmKxlkm23fOyRsDv/OgzQ69FbejCh1xUn2mY7tu/uEFNK3W7A3wIdMVmdXHuZ/YvQjdUj
-	 43i0p/qDz6IHixmhB5Yl2z+e/ILzkTlJXH2ccOVyKgYyBK4h8j9eqDJgyWZxXkYtqhQ==
+	t=1797108361;
+	b=xEmgcgU/vbzVASnUXHqhU5coR//1MIValo2IZwd1ZSDwo8FItGWQY4FHu69p+YcljaDU
+	 2h57aa5lq4LCpdfa8PkXlB8KOi+Fx+tJoBQvZAJolEQm7Jpw5E/XuY/hRn7ybl/MJbxZ8
+	 X2WTIxA4P1eUmKt6Boj7YJCOiWl1d/X/ms0GfvxDfGhShO4x6FpWD0+wVU2Zkm0a2noFx
+	 f3cZ/Z1foZTDg75kdr0GCKUV3LipcS1rmiAKr5cweSoO1C1wVEJfJjzNzqj2j0jsU3AMi
+	 fe1U/Ca+ur8VTr40Aylrn/yeLTku/y5MGU/dJoJTGqJPtbmiP4n2R6lGo/O4VBBC6Lw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797108356;
+	c=relaxed/relaxed; t=1797108361;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fsVPJDM40qQ1y+XfNrEcjXDk19Nn0zR6DN5BHHiYvfc=;
-	b=CrtgRoWtE6a9T3xBXhWCVzQzUB2puCCqL4ruGdCUy9SOBDDxgWBfhfFCospznobzy+1l
-	 1bBKlfzTVV3il5FJZAyx0fMDY2VgccqomU/rkPVNs3D+PCrFFZFCEgNfoYRRMZad0bIOy
-	 Dze2IqVk8zPORAXI4fEofv1tSTemL2o0Y+ui700b63xRMqVrqGVG4m13hgvPwwBQY9HjZ
-	 ow0qmHOs6icaPTExgjg6+PpGoLgzBeWvHe2mK8ujWTZR2XzVVMvOtjbnSEt9wlfmavXQB
-	 klbw/sWB+iJ2JC/x+5Df+PCGNZcVSmL498JftAVWizGSher1SUJHGm0Et1adTZwi27w==
+	bh=3XglN0hEc+XFjtDAx+8o/O5QeRIIrJKI9rw9hfaiJFo=;
+	b=cufhcwFJCKl3Yw9Nir/Y8UA93/SFyPYu+GmumYM5Z7uqowoJuxjAgmnhpL6PSPwHm722
+	 0bVryDeRzJzPrGWTb/Mg2GVxFEMSvqnXAhGINOtCzaey7jh5GkaK63pGR/WmQpD+6GxsE
+	 LhrSTis+qoLsJIZ8D7fAwV9HgX9FUhmUrTprLhEA4Dh+vcnxMQZzvw+bPokuLhVJU6xDV
+	 V35cquZ7EJMNbtqcfKCSWRLg0LkMIzeXTkcUtOQNBbqOA9OzNDVWnwBEQYVgnPUWaYjKT
+	 LYqjVP1OFnHGYjjynhQgAVb1xJe6aozFhtIFAGoa+oZCFNDAYW2aYpaF0wIB2aeeTGA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 432211F01565;
-	Sat, 12 Dec 2026 20:45:54 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9FADB1F01567;
+	Sat, 12 Dec 2026 20:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108356;
-	bh=fsVPJDM40qQ1y+XfNrEcjXDk19Nn0zR6DN5BHHiYvfc=;
+	s=k20260515; t=1797108361;
+	bh=3XglN0hEc+XFjtDAx+8o/O5QeRIIrJKI9rw9hfaiJFo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iH7o5/qEuKrAl0cKNjWt4J6rM0FDG+BlXzMewzMU0909e1KL0z4/z0L0RQpqn8iDw
-	 PsPbXhGiJhhx65jYPFA8NGPRbC8K05Mre9f9aZhA81h/lhet6CNMKtHZ7dB2Os//13
-	 8j1APplLlezK0L45IW7ax8yFFIkSK+jWQs3ugGr/e4evoPb9knRxCFpRyXTz5NnzHg
-	 FReUUBMEtqL0ZpVyzzMOd4FYLZIx7i9G3zQRAALGhXVPNXElfEy6TWKfOaz/FATORl
-	 ChWS7rNsddt6b3l1lVMY9M7wrZPllYW1Ftx/XVYN48sgP8O08Ri4mfGoZOZ0aWMkSk
-	 HHLvbqMEP5Tyg==
+	b=N+pJsMENxUpR3HVP6KDb6Rl4CqZgFm12jpAFcUWvDckrztzROORMOrwDClIzEt8X6
+	 b+Mff1mOYS1WguGPYP41Bs4fGVXkSkV0xa2kXuUd8l0Y0DjZi3jNEyRdUjsue/zx1+
+	 Fns/ab8kY7lNF5+bSe4UMEC9JP3PdsSZZHtJ7SpY28DRH7k6AFWejZ1pPjaBO6wBr2
+	 ktk0QSNxRNviOpQYIq3hK+aN+/qAkczUzEQghuwhLXlOMXhw764RFu7gYoODdwdzzT
+	 2yGvkyBPFsz57junmKPjZpkfF93u/QuMHZ2CYsysbR5dSiY7p5nz9RTH/ae7haR7yy
+	 PGdIS5RtBDvYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0E015307D;
-	Sat, 12 Dec 2026 20:45:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CE2FD530A2;
+	Sat, 12 Dec 2026 20:45:55 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Sat, 12 Dec 2026 21:45:00 +0100
-Subject: [PATCH RFC/RFT v2 03/18] clk: meson: vid-pll-div: add set_rate and
- determine_rate support
+Date: Sat, 12 Dec 2026 21:45:10 +0100
+Subject: [PATCH RFC/RFT v2 13/18] drm/meson: vclk: convert to CCF
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
+Message-Id: <20261212-aml_pll_clock-v2-13-e23b60e8a3d8@aliel.fr>
 References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 In-Reply-To: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -102,13 +101,13 @@ Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3952;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=31774;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=ObCCiiq62o/VcTfGGpRCuMSdYDa3oSFaToa/XmSvNF0=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bsphzvnhmXnlevcgk+FLin7O6Kx8/mT5vu4JXFanL6b
- P0Vh9trO0pZGMS4GGTFFFn651qeeHf56Jmve9RTYOawMoEMYeDiFICJhH5jZHiumdDyRJgvednP
- pHuBT8NuJyyOd3PNdJ7iNpPZsWDWgr0M/8PuvarZ6LMvVm1TaD3v6Q7l5SEVmm8rNSYnHq87IHx
- chR8A
+ bh=aHjZYSaOg+v2xmmRSWjnAvXoBJ5EC/RoLYPBm9gAI8s=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bspvLV6z8efPborGGm5Z3DTKcmHd2c22265qZSabLak
+ UyHkvcCHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBEzE4wMryar8OQob/4U4ue
+ YbKLfVnnmT/z36cKdm9LLC80m9TfrMbwT1WxKfI5589ZehtX/lpz9vSxKhHG2w9eu+xv2Sx9c/t
+ tVVYA
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -119,126 +118,926 @@ Content-Transfer-Encoding: 7bit
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Currently, the Amlogic video PLL divider driver only provides read-only
-clock operations (`meson_vid_pll_div_ro_ops`).
+Replace the raw HHI register programming of the video clock tree with
+calls to the common clock framework, using the clocks obtained from the
+VPU node.
 
-Add a `preset` parameter to `struct meson_vid_pll_div_data` and implement
-`determine_rate()` and `set_rate()` callbacks to allow changing the
-divider ratio at runtime. Export the new `meson_vid_pll_div_ops`
-under the `CLK_MESON` namespace.
+This covers the HDMI PLL (DCO, OD, OD2), the vid_pll divider, the
+VCLK/VCLK2 dividers, and the ENCI/ENCP/VDAC/HDMI-TX muxes and gates,
+for both the HDMI and CVBS paths. The per-SoC PLL setup sequences and
+the associated lock polling are now the responsibility of the clock
+controller drivers, so the open-coded versions are dropped.
+
+meson_hdmi_pll_generic_set() no longer programs the PLL: it only
+computes the OD factors and the resulting rate, which meson_vclk_set()
+then applies through clk_set_rate() along the DCO -> OD -> OD2 -> PLL
+chain.
+
+Add meson_vclk_disable() to release the gates enabled by
+meson_vclk_setup().
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/clk/meson/vid-pll-div.c | 79 +++++++++++++++++++++++++++++++++++++++++
- drivers/clk/meson/vid-pll-div.h |  2 ++
- 2 files changed, 81 insertions(+)
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c |   2 +
+ drivers/gpu/drm/meson/meson_encoder_hdmi.c |   2 +
+ drivers/gpu/drm/meson/meson_vclk.c         | 713 ++++++-----------------------
+ drivers/gpu/drm/meson/meson_vclk.h         |   2 +
+ 4 files changed, 155 insertions(+), 564 deletions(-)
 
-diff --git a/drivers/clk/meson/vid-pll-div.c b/drivers/clk/meson/vid-pll-div.c
-index 2a3cdbe6d86a..0cf1657dd093 100644
---- a/drivers/clk/meson/vid-pll-div.c
-+++ b/drivers/clk/meson/vid-pll-div.c
-@@ -89,6 +89,85 @@ static unsigned long meson_vid_pll_div_recalc_rate(struct clk_hw *hw,
- 	return DIV_ROUND_UP_ULL(parent_rate * div->multiplier, div->divider);
+diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
+index cdb84d2283f8..a953f7997223 100644
+--- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
++++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
+@@ -204,6 +204,8 @@ static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
+ 		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
+ 		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
+ 	}
++
++	meson_vclk_disable(priv, MESON_VCLK_TARGET_CVBS, true);
  }
  
-+static int meson_vid_pll_div_determine_rate(struct clk_hw *hw,
-+					    struct clk_rate_request *req)
-+{
-+	const struct vid_pll_div *div, *best = NULL;
-+	unsigned long best_rate = 0, rate;
-+	unsigned long best_diff = ULONG_MAX, diff;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(vid_pll_div_table); i++) {
-+		div = &vid_pll_div_table[i];
-+		rate = DIV_ROUND_CLOSEST_ULL((u64)req->best_parent_rate *
-+					     div->multiplier, div->divider);
-+		diff = abs_diff(rate, req->rate);
-+		if (diff < best_diff) {
-+			best_diff = diff;
-+			best = div;
-+			best_rate = rate;
-+		}
-+	}
-+
-+	if (!best)
-+		return -EINVAL;
-+
-+	req->rate = best_rate;
-+	return 0;
-+}
-+
-+static const struct vid_pll_div *meson_vid_pll_div_get_div(unsigned long rate,
-+							    unsigned long parent_rate)
-+{
-+	const struct vid_pll_div *div;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(vid_pll_div_table); i++) {
-+		div = &vid_pll_div_table[i];
-+
-+		if (DIV_ROUND_CLOSEST_ULL((u64)parent_rate * div->multiplier,
-+					  div->divider) == rate)
-+			return div;
-+	}
-+
-+	return NULL;
-+}
-+
-+static int meson_vid_pll_div_set_rate(struct clk_hw *hw, unsigned long rate,
-+				      unsigned long parent_rate)
-+{
-+	struct clk_regmap *clk = to_clk_regmap(hw);
-+	struct meson_vid_pll_div_data *pll_div = meson_vid_pll_div_data(clk);
-+	const struct vid_pll_div *div = meson_vid_pll_div_get_div(rate, parent_rate);
-+
-+	if (!div)
-+		return -EINVAL;
-+
-+	/* Clear sel, preset, val */
-+	meson_parm_write(clk->map, &pll_div->sel, 0);
-+	if (MESON_PARM_APPLICABLE(&pll_div->preset))
-+		meson_parm_write(clk->map, &pll_div->preset, 0);
-+	meson_parm_write(clk->map, &pll_div->val, 0);
-+
-+	/* Setup sel, then val under preset */
-+	meson_parm_write(clk->map, &pll_div->sel, div->shift_sel);
-+	if (MESON_PARM_APPLICABLE(&pll_div->preset))
-+		meson_parm_write(clk->map, &pll_div->preset, 1);
-+	meson_parm_write(clk->map, &pll_div->val, div->shift_val);
-+	if (MESON_PARM_APPLICABLE(&pll_div->preset))
-+		meson_parm_write(clk->map, &pll_div->preset, 0);
-+
-+	return 0;
-+}
-+
-+const struct clk_ops meson_vid_pll_div_ops = {
-+	.init		= clk_regmap_init,
-+	.recalc_rate	= meson_vid_pll_div_recalc_rate,
-+	.determine_rate	= meson_vid_pll_div_determine_rate,
-+	.set_rate	= meson_vid_pll_div_set_rate,
-+};
-+EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ops, "CLK_MESON");
-+
- const struct clk_ops meson_vid_pll_div_ro_ops = {
- 	.init		= clk_regmap_init,
- 	.recalc_rate	= meson_vid_pll_div_recalc_rate,
-diff --git a/drivers/clk/meson/vid-pll-div.h b/drivers/clk/meson/vid-pll-div.h
-index c0128e33ccf9..297d05302dad 100644
---- a/drivers/clk/meson/vid-pll-div.h
-+++ b/drivers/clk/meson/vid-pll-div.h
-@@ -12,9 +12,11 @@
+ static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
+diff --git a/drivers/gpu/drm/meson/meson_encoder_hdmi.c b/drivers/gpu/drm/meson/meson_encoder_hdmi.c
+index c4355c5cc340..9649c967f77b 100644
+--- a/drivers/gpu/drm/meson/meson_encoder_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_encoder_hdmi.c
+@@ -262,6 +262,8 @@ static void meson_encoder_hdmi_atomic_disable(struct drm_bridge *bridge,
  
- struct meson_vid_pll_div_data {
- 	struct parm val;
-+	struct parm preset;
- 	struct parm sel;
+ 	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
+ 	writel_relaxed(0, priv->io_base + _REG(ENCP_VIDEO_EN));
++
++	meson_vclk_disable(priv, MESON_VCLK_TARGET_HDMI, priv->venc.hdmi_use_enci);
+ }
+ 
+ static const u32 meson_encoder_hdmi_out_bus_fmts[] = {
+diff --git a/drivers/gpu/drm/meson/meson_vclk.c b/drivers/gpu/drm/meson/meson_vclk.c
+index c0be0b7655bf..9eebe06dbf3d 100644
+--- a/drivers/gpu/drm/meson/meson_vclk.c
++++ b/drivers/gpu/drm/meson/meson_vclk.c
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2015 Amlogic, Inc. All rights reserved.
+  */
+ 
++#include <linux/clk.h>
+ #include <linux/export.h>
+ 
+ #include <drm/drm_print.h>
+@@ -46,72 +47,17 @@
+  * 1.5, 3.5, 3.75... to generate special 2K and 4K 10bit clocks.
+  */
+ 
+-/* HHI Registers */
+-#define HHI_VID_PLL_CLK_DIV	0x1a0 /* 0x68 offset in data sheet */
+-#define VID_PLL_EN		BIT(19)
+-#define VID_PLL_BYPASS		BIT(18)
+-#define VID_PLL_PRESET		BIT(15)
+-#define HHI_VIID_CLK_DIV	0x128 /* 0x4a offset in data sheet */
+-#define VCLK2_DIV_MASK		0xff
+-#define VCLK2_DIV_EN		BIT(16)
+-#define VCLK2_DIV_RESET		BIT(17)
+-#define CTS_VDAC_SEL_MASK	(0xf << 28)
+-#define CTS_VDAC_SEL_SHIFT	28
+-#define HHI_VIID_CLK_CNTL	0x12c /* 0x4b offset in data sheet */
+-#define VCLK2_EN		BIT(19)
+-#define VCLK2_SEL_MASK		(0x7 << 16)
+-#define VCLK2_SEL_SHIFT		16
+-#define VCLK2_SOFT_RESET	BIT(15)
+-#define VCLK2_DIV1_EN		BIT(0)
+-#define HHI_VID_CLK_DIV		0x164 /* 0x59 offset in data sheet */
+-#define VCLK_DIV_MASK		0xff
+-#define VCLK_DIV_EN		BIT(16)
+-#define VCLK_DIV_RESET		BIT(17)
+-#define CTS_ENCP_SEL_MASK	(0xf << 24)
+-#define CTS_ENCP_SEL_SHIFT	24
+-#define CTS_ENCI_SEL_MASK	(0xf << 28)
+-#define CTS_ENCI_SEL_SHIFT	28
+-#define HHI_VID_CLK_CNTL	0x17c /* 0x5f offset in data sheet */
+-#define VCLK_EN			BIT(19)
+-#define VCLK_SEL_MASK		(0x7 << 16)
+-#define VCLK_SEL_SHIFT		16
+-#define VCLK_SOFT_RESET		BIT(15)
+-#define VCLK_DIV1_EN		BIT(0)
+-#define VCLK_DIV2_EN		BIT(1)
+-#define VCLK_DIV4_EN		BIT(2)
+-#define VCLK_DIV6_EN		BIT(3)
+-#define VCLK_DIV12_EN		BIT(4)
+-#define HHI_VID_CLK_CNTL2	0x194 /* 0x65 offset in data sheet */
+-#define CTS_ENCI_EN		BIT(0)
+-#define CTS_ENCP_EN		BIT(2)
+-#define CTS_VDAC_EN		BIT(4)
+-#define HDMI_TX_PIXEL_EN	BIT(5)
+-#define HHI_HDMI_CLK_CNTL	0x1cc /* 0x73 offset in data sheet */
+-#define HDMI_TX_PIXEL_SEL_MASK	(0xf << 16)
+-#define HDMI_TX_PIXEL_SEL_SHIFT	16
+-#define CTS_HDMI_SYS_SEL_MASK	(0x7 << 9)
+-#define CTS_HDMI_SYS_DIV_MASK	(0x7f)
+-#define CTS_HDMI_SYS_EN		BIT(8)
+-
+-#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
+-#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
+-
+-#define HHI_HDMI_PLL_CNTL	0x320 /* 0xc8 offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL_EN	BIT(30)
+-#define HHI_HDMI_PLL_CNTL2	0x324 /* 0xc9 offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL3	0x328 /* 0xca offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL4	0x32C /* 0xcb offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL5	0x330 /* 0xcc offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL6	0x334 /* 0xcd offset in data sheet */
+-#define HHI_HDMI_PLL_CNTL7	0x338 /* 0xce offset in data sheet */
+-
+-#define HDMI_PLL_RESET		BIT(28)
+-#define HDMI_PLL_RESET_G12A	BIT(29)
+-#define HDMI_PLL_LOCK		BIT(31)
+-#define HDMI_PLL_LOCK_G12A	(3 << 30)
+-
+ #define FREQ_1000_1001(_freq)	DIV_ROUND_CLOSEST_ULL((_freq) * 1000ULL, 1001ULL)
+ 
++#define MESON_CLK(priv, name)	((priv)->clks[MESON_CLK_##name].clk)
++
++struct meson_hdmi_pll_params {
++	unsigned long long freq;
++	unsigned int od1;
++	unsigned int od2;
++	unsigned int od3;
++};
++
+ /* VID PLL Dividers */
+ enum {
+ 	VID_PLL_DIV_1 = 0,
+@@ -133,103 +79,74 @@ enum {
+ 
+ static void meson_vid_pll_set(struct meson_drm *priv, unsigned int div)
+ {
+-	unsigned int shift_val = 0;
+-	unsigned int shift_sel = 0;
+-
+-	/* Disable vid_pll output clock */
+-	regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV, VID_PLL_EN, 0);
+-	regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV, VID_PLL_PRESET, 0);
++	unsigned long parent;
++	unsigned int mult = 1, divider;
++	int ret;
+ 
+ 	switch (div) {
++	case VID_PLL_DIV_1:
++		clk_set_parent(MESON_CLK(priv, VID_PLL_SEL), MESON_CLK(priv, HDMI_PLL));
++		return;
+ 	case VID_PLL_DIV_2:
+-		shift_val = 0x0aaa;
+-		shift_sel = 0;
++		divider = 2;
+ 		break;
+ 	case VID_PLL_DIV_2p5:
+-		shift_val = 0x5294;
+-		shift_sel = 2;
++		divider = 5;
++		mult = 2;
+ 		break;
+ 	case VID_PLL_DIV_3:
+-		shift_val = 0x0db6;
+-		shift_sel = 0;
++		divider = 3;
+ 		break;
+ 	case VID_PLL_DIV_3p5:
+-		shift_val = 0x36cc;
+-		shift_sel = 1;
++		divider = 7;
++		mult = 2;
+ 		break;
+ 	case VID_PLL_DIV_3p75:
+-		shift_val = 0x6666;
+-		shift_sel = 2;
++		divider = 15;
++		mult = 2;
+ 		break;
+ 	case VID_PLL_DIV_4:
+-		shift_val = 0x0ccc;
+-		shift_sel = 0;
++		divider = 4;
+ 		break;
+ 	case VID_PLL_DIV_5:
+-		shift_val = 0x739c;
+-		shift_sel = 2;
++		divider = 5;
+ 		break;
+ 	case VID_PLL_DIV_6:
+-		shift_val = 0x0e38;
+-		shift_sel = 0;
++		divider = 6;
+ 		break;
+ 	case VID_PLL_DIV_6p25:
+-		shift_val = 0x0000;
+-		shift_sel = 3;
++		divider = 25;
++		mult = 4;
+ 		break;
+ 	case VID_PLL_DIV_7:
+-		shift_val = 0x3c78;
+-		shift_sel = 1;
++		divider = 7;
+ 		break;
+ 	case VID_PLL_DIV_7p5:
+-		shift_val = 0x78f0;
+-		shift_sel = 2;
++		divider = 15;
++		mult = 2;
+ 		break;
+ 	case VID_PLL_DIV_12:
+-		shift_val = 0x0fc0;
+-		shift_sel = 0;
++		divider = 12;
+ 		break;
+ 	case VID_PLL_DIV_14:
+-		shift_val = 0x3f80;
+-		shift_sel = 1;
++		divider = 14;
+ 		break;
+ 	case VID_PLL_DIV_15:
+-		shift_val = 0x7f80;
+-		shift_sel = 2;
++		divider = 15;
+ 		break;
++	default:
++		return;
+ 	}
+ 
+-	if (div == VID_PLL_DIV_1)
+-		/* Enable vid_pll bypass to HDMI pll */
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   VID_PLL_BYPASS, VID_PLL_BYPASS);
+-	else {
+-		/* Disable Bypass */
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   VID_PLL_BYPASS, 0);
+-		/* Clear sel */
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   3 << 16, 0);
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   VID_PLL_PRESET, 0);
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   0x7fff, 0);
+-
+-		/* Setup sel and val */
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   3 << 16, shift_sel << 16);
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   VID_PLL_PRESET, VID_PLL_PRESET);
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   0x7fff, shift_val);
+-
+-		regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				   VID_PLL_PRESET, 0);
+-	}
+-
+-	/* Enable the vid_pll output clock */
+-	regmap_update_bits(priv->hhi, HHI_VID_PLL_CLK_DIV,
+-				VID_PLL_EN, VID_PLL_EN);
++	parent = clk_get_rate(MESON_CLK(priv, HDMI_PLL));
++	ret = clk_set_parent(MESON_CLK(priv, VID_PLL_SEL),
++			     MESON_CLK(priv, VID_PLL_DIV));
++	if (ret)
++		dev_err(priv->dev, "Set rate vid_pll_sel error: %d\n", ret);
++	ret = clk_set_rate(MESON_CLK(priv, VID_PLL_DIV),
++			   DIV_ROUND_CLOSEST_ULL((u64)parent * mult, divider));
++	if (ret)
++		dev_err(priv->dev, "Set rate vid_pll_div error: %d\n", ret);
+ }
+ 
+ /*
+@@ -239,104 +156,40 @@ static void meson_vid_pll_set(struct meson_drm *priv, unsigned int div)
+  */
+ static void meson_venci_cvbs_clock_config(struct meson_drm *priv)
+ {
+-	unsigned int val;
++	unsigned long long rate;
+ 
+ 	/* Setup PLL to output 1.485GHz */
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x5800023d);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2, 0x00404e00);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0x0d5c5091);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x801da72c);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x71486980);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x00000e55);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x4800023d);
+-
+-		/* Poll for lock bit */
+-		regmap_read_poll_timeout(priv->hhi, HHI_HDMI_PLL_CNTL, val,
+-					 (val & HDMI_PLL_LOCK), 10, 0);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		   meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x4000027b);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2, 0x800cb300);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0xa6212844);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x0c4d000c);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x001fa729);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x01a31500);
+-
+-		/* Reset PLL */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-					HDMI_PLL_RESET, HDMI_PLL_RESET);
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-					HDMI_PLL_RESET, 0);
+-
+-		/* Poll for lock bit */
+-		regmap_read_poll_timeout(priv->hhi, HHI_HDMI_PLL_CNTL, val,
+-					 (val & HDMI_PLL_LOCK), 10, 0);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x1a0504f7);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2, 0x00010000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0x00000000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x6a28dc00);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x65771290);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x39272000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL7, 0x56540000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x3a0504f7);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x1a0504f7);
+-
+-		/* Poll for lock bit */
+-		regmap_read_poll_timeout(priv->hhi, HHI_HDMI_PLL_CNTL, val,
+-			((val & HDMI_PLL_LOCK_G12A) == HDMI_PLL_LOCK_G12A),
+-			10, 0);
+-	}
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_DCO), 2970000000);
++
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_DCO));
+ 
+-	/* Disable VCLK2 */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL, VCLK2_EN, 0);
++	rate = DIV_ROUND_UP_ULL(rate, 2);	/* OD = 2 -> 1.485 GHz */
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_OD), rate);
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_OD));
++
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_OD2), rate);	/* OD2 = 1 */
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_OD2));
++
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL), rate);		/* OD3 = 1 */
+ 
+ 	/* Setup vid_pll to /1 */
+ 	meson_vid_pll_set(priv, VID_PLL_DIV_1);
+ 
+-	/* Setup the VCLK2 divider value to achieve 27MHz */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_DIV,
+-				VCLK2_DIV_MASK, (55 - 1));
+-
+ 	/* select vid_pll for vclk2 */
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+-		regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
+-					VCLK2_SEL_MASK, (0 << VCLK2_SEL_SHIFT));
+-	else
+-		regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
+-					VCLK2_SEL_MASK, (4 << VCLK2_SEL_SHIFT));
++	clk_set_parent(MESON_CLK(priv, VCLK2_SEL), MESON_CLK(priv, VID_PLL));
+ 
+-	/* enable vclk2 gate */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL, VCLK2_EN, VCLK2_EN);
++	/* Setup the VCLK2 divider value to achieve 27MHz */
++	clk_set_rate(MESON_CLK(priv, VCLK2_DIV), 27000000);
+ 
+ 	/* select vclk_div1 for enci */
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCI_SEL_MASK, (8 << CTS_ENCI_SEL_SHIFT));
++	clk_set_parent(MESON_CLK(priv, CTS_ENCI_SEL), MESON_CLK(priv, VCLK2_DIV1));
+ 	/* select vclk_div1 for vdac */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_DIV,
+-				CTS_VDAC_SEL_MASK, (8 << CTS_VDAC_SEL_SHIFT));
+-
+-	/* release vclk2_div_reset and enable vclk2_div */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_DIV,
+-				VCLK2_DIV_EN | VCLK2_DIV_RESET, VCLK2_DIV_EN);
+-
+-	/* enable vclk2_div1 gate */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
+-				VCLK2_DIV1_EN, VCLK2_DIV1_EN);
+-
+-	/* reset vclk2 */
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
+-				VCLK2_SOFT_RESET, VCLK2_SOFT_RESET);
+-	regmap_update_bits(priv->hhi, HHI_VIID_CLK_CNTL,
+-				VCLK2_SOFT_RESET, 0);
++	clk_set_parent(MESON_CLK(priv, CTS_VDAC_SEL), MESON_CLK(priv, VCLK2_DIV1));
+ 
+ 	/* enable enci_clk */
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
+-				CTS_ENCI_EN, CTS_ENCI_EN);
++	clk_prepare_enable(MESON_CLK(priv, CTS_ENCI));
+ 	/* enable vdac_clk */
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
+-				CTS_VDAC_EN, CTS_VDAC_EN);
++	clk_prepare_enable(MESON_CLK(priv, CTS_VDAC));
+ }
+ 
+ enum {
+@@ -470,153 +323,6 @@ struct meson_vclk_params {
+ 	{ /* sentinel */ },
  };
  
-+extern const struct clk_ops meson_vid_pll_div_ops;
- extern const struct clk_ops meson_vid_pll_div_ro_ops;
+-static inline unsigned int pll_od_to_reg(unsigned int od)
+-{
+-	switch (od) {
+-	case 1:
+-		return 0;
+-	case 2:
+-		return 1;
+-	case 4:
+-		return 2;
+-	case 8:
+-		return 3;
+-	}
+-
+-	/* Invalid */
+-	return 0;
+-}
+-
+-static void meson_hdmi_pll_set_params(struct meson_drm *priv, unsigned int m,
+-				      unsigned int frac, unsigned int od1,
+-				      unsigned int od2, unsigned int od3)
+-{
+-	unsigned int val;
+-
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x58000200 | m);
+-		if (frac)
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2,
+-				     0x00004000 | frac);
+-		else
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2,
+-				     0x00000000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0x0d5c5091);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x801da72c);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x71486980);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x00000e55);
+-
+-		/* Enable and unreset */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				   0x7 << 28, HHI_HDMI_PLL_CNTL_EN);
+-
+-		/* Poll for lock bit */
+-		regmap_read_poll_timeout(priv->hhi, HHI_HDMI_PLL_CNTL,
+-					 val, (val & HDMI_PLL_LOCK), 10, 0);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		   meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x40000200 | m);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2, 0x800cb000 | frac);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0x860f30c4);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x0c8e0000);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x001fa729);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x01a31500);
+-
+-		/* Reset PLL */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				HDMI_PLL_RESET, HDMI_PLL_RESET);
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				HDMI_PLL_RESET, 0);
+-
+-		/* Poll for lock bit */
+-		regmap_read_poll_timeout(priv->hhi, HHI_HDMI_PLL_CNTL, val,
+-				(val & HDMI_PLL_LOCK), 10, 0);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL, 0x0b3a0400 | m);
+-
+-		/* Enable and reset */
+-		/* TODO: add specific macro for g12a here */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				   0x3 << 28, 0x3 << 28);
+-
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL2, frac);
+-		regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL3, 0x00000000);
+-
+-		/* G12A HDMI PLL Needs specific parameters for 5.4GHz */
+-		if (m >= 0xf7) {
+-			if (frac < 0x10000) {
+-				regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4,
+-							0x6a685c00);
+-				regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5,
+-							0x11551293);
+-			} else {
+-				regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4,
+-							0xea68dc00);
+-				regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5,
+-							0x65771290);
+-			}
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x39272000);
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL7, 0x55540000);
+-		} else {
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL4, 0x0a691c00);
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL5, 0x33771290);
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL6, 0x39270000);
+-			regmap_write(priv->hhi, HHI_HDMI_PLL_CNTL7, 0x50540000);
+-		}
+-
+-		do {
+-			/* Reset PLL */
+-			regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-					HDMI_PLL_RESET_G12A, HDMI_PLL_RESET_G12A);
+-
+-			/* UN-Reset PLL */
+-			regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-					HDMI_PLL_RESET_G12A, 0);
+-
+-			/* Poll for lock bits */
+-			if (!regmap_read_poll_timeout(priv->hhi,
+-						      HHI_HDMI_PLL_CNTL, val,
+-						      ((val & HDMI_PLL_LOCK_G12A)
+-						        == HDMI_PLL_LOCK_G12A),
+-						      10, 100))
+-				break;
+-		} while(1);
+-	}
+-
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL2,
+-				3 << 16, pll_od_to_reg(od1) << 16);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL3,
+-				3 << 21, pll_od_to_reg(od1) << 21);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				3 << 16, pll_od_to_reg(od1) << 16);
+-
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL2,
+-				3 << 22, pll_od_to_reg(od2) << 22);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL3,
+-				3 << 23, pll_od_to_reg(od2) << 23);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				3 << 18, pll_od_to_reg(od2) << 18);
+-
+-	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL2,
+-				3 << 18, pll_od_to_reg(od3) << 18);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL3,
+-				3 << 19, pll_od_to_reg(od3) << 19);
+-	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+-		regmap_update_bits(priv->hhi, HHI_HDMI_PLL_CNTL,
+-				3 << 20, pll_od_to_reg(od3) << 20);
+-}
+-
+ #define XTAL_FREQ (24 * 1000 * 1000)
  
- #endif /* __MESON_VID_PLL_DIV_H */
+ static unsigned int meson_hdmi_pll_get_m(struct meson_drm *priv,
+@@ -742,31 +448,31 @@ EXPORT_SYMBOL_GPL(meson_vclk_dmt_supported_freq);
+ 
+ /* pll_freq is the frequency after the OD dividers */
+ static void meson_hdmi_pll_generic_set(struct meson_drm *priv,
+-				       unsigned long long pll_freq)
++				       struct meson_hdmi_pll_params *p)
+ {
+-	unsigned int od, m, frac, od1, od2, od3;
++	unsigned int od, m, frac;
+ 
+-	if (meson_hdmi_pll_find_params(priv, pll_freq, &m, &frac, &od)) {
++	if (meson_hdmi_pll_find_params(priv, p->freq, &m, &frac, &od)) {
+ 		/* OD2 goes to the PHY, and needs to be *10, so keep OD3=1 */
+-		od3 = 1;
++		p->od3 = 1;
+ 		if (od < 4) {
+-			od1 = od;
+-			od2 = 1;
++			p->od1 = od;
++			p->od2 = 1;
+ 		} else {
+-			od2 = od / 4;
+-			od1 = od / od2;
++			p->od2 = od / 4;
++			p->od1 = od / p->od2;
+ 		}
+ 
+ 		DRM_DEBUG_DRIVER("PLL params for %lluHz: m=%x frac=%x od=%d/%d/%d\n",
+-				 pll_freq, m, frac, od1, od2, od3);
++				 p->freq, m, frac, p->od1, p->od2, p->od3);
+ 
+-		meson_hdmi_pll_set_params(priv, m, frac, od1, od2, od3);
++		p->freq *= p->od3 * p->od2 * p->od1;
+ 
+ 		return;
+ 	}
+ 
+ 	DRM_ERROR("Fatal, unable to find parameters for PLL freq %lluHz\n",
+-		  pll_freq);
++		  p->freq);
+ }
+ 
+ static bool meson_vclk_freqs_are_matching_param(unsigned int idx,
+@@ -825,6 +531,18 @@ meson_vclk_vic_supported_freq(struct meson_drm *priv,
+ }
+ EXPORT_SYMBOL_GPL(meson_vclk_vic_supported_freq);
+ 
++static struct clk *meson_vclk_src(struct meson_drm *priv, unsigned int div)
++{
++	switch (div) {
++	case 1:  return MESON_CLK(priv, VCLK_DIV1);
++	case 2:  return MESON_CLK(priv, VCLK_DIV2);
++	case 4:  return MESON_CLK(priv, VCLK_DIV4);
++	case 6:  return MESON_CLK(priv, VCLK_DIV6);
++	case 12: return MESON_CLK(priv, VCLK_DIV12);
++	default: return NULL;
++	}
++}
++
+ static void meson_vclk_set(struct meson_drm *priv,
+ 			   unsigned long long pll_base_freq, unsigned int od1,
+ 			   unsigned int od2, unsigned int od3,
+@@ -832,217 +550,67 @@ static void meson_vclk_set(struct meson_drm *priv,
+ 			   unsigned int hdmi_tx_div, unsigned int venc_div,
+ 			   bool hdmi_use_enci, bool vic_alternate_clock)
+ {
+-	unsigned int m = 0, frac = 0;
+-
+-	/* Set HDMI-TX sys clock */
+-	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			   CTS_HDMI_SYS_SEL_MASK, 0);
+-	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			   CTS_HDMI_SYS_DIV_MASK, 0);
+-	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			   CTS_HDMI_SYS_EN, CTS_HDMI_SYS_EN);
++	struct clk *cts_enc, *cts_enc_sel, *hdmi_tx_src, *venc_src;
++	struct meson_hdmi_pll_params pll_params;
++	unsigned long long rate;
++	int ret;
+ 
+ 	/* Set HDMI PLL rate */
+ 	if (!od1 && !od2 && !od3) {
+-		meson_hdmi_pll_generic_set(priv, pll_base_freq);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
+-		switch (pll_base_freq) {
+-		case 2970000000:
+-			m = 0x3d;
+-			frac = vic_alternate_clock ? 0xd02 : 0xe00;
+-			break;
+-		case 4320000000:
+-			m = vic_alternate_clock ? 0x59 : 0x5a;
+-			frac = vic_alternate_clock ? 0xe8f : 0;
+-			break;
+-		case 5940000000:
+-			m = 0x7b;
+-			frac = vic_alternate_clock ? 0xa05 : 0xc00;
+-			break;
+-		}
++		pll_params.freq = pll_base_freq;
++		meson_hdmi_pll_generic_set(priv, &pll_params);
++		pll_base_freq = pll_params.freq;
++		od1 = pll_params.od1 ? pll_params.od1 : 1;
++		od2 = pll_params.od2 ? pll_params.od2 : 1;
++		od3 = pll_params.od3 ? pll_params.od3 : 1;
++	}
+ 
+-		meson_hdmi_pll_set_params(priv, m, frac, od1, od2, od3);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+-		   meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
+-		switch (pll_base_freq) {
+-		case 2970000000:
+-			m = 0x7b;
+-			frac = vic_alternate_clock ? 0x281 : 0x300;
+-			break;
+-		case 4320000000:
+-			m = vic_alternate_clock ? 0xb3 : 0xb4;
+-			frac = vic_alternate_clock ? 0x347 : 0;
+-			break;
+-		case 5940000000:
+-			m = 0xf7;
+-			frac = vic_alternate_clock ? 0x102 : 0x200;
+-			break;
+-		}
++	if (vic_alternate_clock)
++		pll_base_freq = DIV_ROUND_CLOSEST_ULL(pll_base_freq * 1000, 1001);
+ 
+-		meson_hdmi_pll_set_params(priv, m, frac, od1, od2, od3);
+-	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+-		switch (pll_base_freq) {
+-		case 2970000000:
+-			m = 0x7b;
+-			frac = vic_alternate_clock ? 0x140b4 : 0x18000;
+-			break;
+-		case 4320000000:
+-			m = vic_alternate_clock ? 0xb3 : 0xb4;
+-			frac = vic_alternate_clock ? 0x1a3ee : 0;
+-			break;
+-		case 5940000000:
+-			m = 0xf7;
+-			frac = vic_alternate_clock ? 0x8148 : 0x10000;
+-			break;
+-		}
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_DCO), pll_base_freq);
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_DCO));
+ 
+-		meson_hdmi_pll_set_params(priv, m, frac, od1, od2, od3);
+-	}
++	rate = DIV_ROUND_UP_ULL(rate, od1);
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_OD), rate);
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_OD));
++
++	rate = DIV_ROUND_UP_ULL(rate, od2);
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL_OD2), rate);
++	rate = clk_get_rate(MESON_CLK(priv, HDMI_PLL_OD2));
++
++	rate = DIV_ROUND_UP_ULL(rate, od3);
++	clk_set_rate(MESON_CLK(priv, HDMI_PLL), rate);
+ 
+ 	/* Setup vid_pll divider */
+ 	meson_vid_pll_set(priv, vid_pll_div);
+ 
+ 	/* Set VCLK div */
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-			   VCLK_SEL_MASK, 0);
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-			   VCLK_DIV_MASK, vclk_div - 1);
++	clk_set_parent(MESON_CLK(priv, VCLK_SEL), MESON_CLK(priv, VID_PLL));
++	rate = clk_get_rate(MESON_CLK(priv, VID_PLL));
++	ret = clk_set_rate(MESON_CLK(priv, VCLK_DIV), DIV_ROUND_CLOSEST_ULL(rate, vclk_div));
++	if (ret)
++		dev_err(priv->dev, "Set rate vclk_div error: %d\n", ret);
+ 
+ 	/* Set HDMI-TX source */
+-	switch (hdmi_tx_div) {
+-	case 1:
+-		/* enable vclk_div1 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV1_EN, VCLK_DIV1_EN);
+-
+-		/* select vclk_div1 for HDMI-TX */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-				   HDMI_TX_PIXEL_SEL_MASK, 0);
+-		break;
+-	case 2:
+-		/* enable vclk_div2 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV2_EN, VCLK_DIV2_EN);
+-
+-		/* select vclk_div2 for HDMI-TX */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			HDMI_TX_PIXEL_SEL_MASK, 1 << HDMI_TX_PIXEL_SEL_SHIFT);
+-		break;
+-	case 4:
+-		/* enable vclk_div4 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV4_EN, VCLK_DIV4_EN);
+-
+-		/* select vclk_div4 for HDMI-TX */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			HDMI_TX_PIXEL_SEL_MASK, 2 << HDMI_TX_PIXEL_SEL_SHIFT);
+-		break;
+-	case 6:
+-		/* enable vclk_div6 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV6_EN, VCLK_DIV6_EN);
+-
+-		/* select vclk_div6 for HDMI-TX */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			HDMI_TX_PIXEL_SEL_MASK, 3 << HDMI_TX_PIXEL_SEL_SHIFT);
+-		break;
+-	case 12:
+-		/* enable vclk_div12 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV12_EN, VCLK_DIV12_EN);
+-
+-		/* select vclk_div12 for HDMI-TX */
+-		regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL,
+-			HDMI_TX_PIXEL_SEL_MASK, 4 << HDMI_TX_PIXEL_SEL_SHIFT);
+-		break;
++	hdmi_tx_src = meson_vclk_src(priv, hdmi_tx_div);
++	clk_set_parent(MESON_CLK(priv, HDMI_TX_SEL), hdmi_tx_src);
++	clk_prepare_enable(MESON_CLK(priv, HDMI_TX));
++
++	if (hdmi_use_enci) {
++		cts_enc_sel = MESON_CLK(priv, CTS_ENCI_SEL);
++		cts_enc = MESON_CLK(priv, CTS_ENCI);
++	} else {
++		cts_enc_sel = MESON_CLK(priv, CTS_ENCP_SEL);
++		cts_enc = MESON_CLK(priv, CTS_ENCP);
+ 	}
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
+-				   HDMI_TX_PIXEL_EN, HDMI_TX_PIXEL_EN);
+ 
+ 	/* Set ENCI/ENCP Source */
+-	switch (venc_div) {
+-	case 1:
+-		/* enable vclk_div1 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV1_EN, VCLK_DIV1_EN);
+-
+-		if (hdmi_use_enci)
+-			/* select vclk_div1 for enci */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-					   CTS_ENCI_SEL_MASK, 0);
+-		else
+-			/* select vclk_div1 for encp */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-					   CTS_ENCP_SEL_MASK, 0);
+-		break;
+-	case 2:
+-		/* enable vclk_div2 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV2_EN, VCLK_DIV2_EN);
+-
+-		if (hdmi_use_enci)
+-			/* select vclk_div2 for enci */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCI_SEL_MASK, 1 << CTS_ENCI_SEL_SHIFT);
+-		else
+-			/* select vclk_div2 for encp */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCP_SEL_MASK, 1 << CTS_ENCP_SEL_SHIFT);
+-		break;
+-	case 4:
+-		/* enable vclk_div4 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV4_EN, VCLK_DIV4_EN);
+-
+-		if (hdmi_use_enci)
+-			/* select vclk_div4 for enci */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCI_SEL_MASK, 2 << CTS_ENCI_SEL_SHIFT);
+-		else
+-			/* select vclk_div4 for encp */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCP_SEL_MASK, 2 << CTS_ENCP_SEL_SHIFT);
+-		break;
+-	case 6:
+-		/* enable vclk_div6 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV6_EN, VCLK_DIV6_EN);
+-
+-		if (hdmi_use_enci)
+-			/* select vclk_div6 for enci */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCI_SEL_MASK, 3 << CTS_ENCI_SEL_SHIFT);
+-		else
+-			/* select vclk_div6 for encp */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCP_SEL_MASK, 3 << CTS_ENCP_SEL_SHIFT);
+-		break;
+-	case 12:
+-		/* enable vclk_div12 gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL,
+-				   VCLK_DIV12_EN, VCLK_DIV12_EN);
+-
+-		if (hdmi_use_enci)
+-			/* select vclk_div12 for enci */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCI_SEL_MASK, 4 << CTS_ENCI_SEL_SHIFT);
+-		else
+-			/* select vclk_div12 for encp */
+-			regmap_update_bits(priv->hhi, HHI_VID_CLK_DIV,
+-				CTS_ENCP_SEL_MASK, 4 << CTS_ENCP_SEL_SHIFT);
+-		break;
+-	}
++	venc_src = meson_vclk_src(priv, venc_div);
++	clk_set_parent(cts_enc_sel, venc_src);
+ 
+-	if (hdmi_use_enci)
+-		/* Enable ENCI clock gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
+-				   CTS_ENCI_EN, CTS_ENCI_EN);
+-	else
+-		/* Enable ENCP clock gate */
+-		regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL2,
+-				   CTS_ENCP_EN, CTS_ENCP_EN);
+-
+-	regmap_update_bits(priv->hhi, HHI_VID_CLK_CNTL, VCLK_EN, VCLK_EN);
++	/* Enable ENCI/ENCP clock gate */
++	clk_prepare_enable(cts_enc);
+ }
+ 
+ void meson_vclk_setup(struct meson_drm *priv, unsigned int target,
+@@ -1129,3 +697,20 @@ void meson_vclk_setup(struct meson_drm *priv, unsigned int target,
+ 		       hdmi_use_enci, vic_alternate_clock);
+ }
+ EXPORT_SYMBOL_GPL(meson_vclk_setup);
++
++void meson_vclk_disable(struct meson_drm *priv, unsigned int target, bool hdmi_use_enci)
++{
++	if (target == MESON_VCLK_TARGET_CVBS) {
++		clk_disable_unprepare(MESON_CLK(priv, CTS_VDAC));
++		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCI));
++		return;
++	}
++
++	if (hdmi_use_enci)
++		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCI));
++	else
++		clk_disable_unprepare(MESON_CLK(priv, CTS_ENCP));
++
++	clk_disable_unprepare(MESON_CLK(priv, HDMI_TX));
++}
++EXPORT_SYMBOL_GPL(meson_vclk_disable);
+diff --git a/drivers/gpu/drm/meson/meson_vclk.h b/drivers/gpu/drm/meson/meson_vclk.h
+index 7ac55744e574..32214504869e 100644
+--- a/drivers/gpu/drm/meson/meson_vclk.h
++++ b/drivers/gpu/drm/meson/meson_vclk.h
+@@ -34,4 +34,6 @@ void meson_vclk_setup(struct meson_drm *priv, unsigned int target,
+ 		      unsigned long long venc_freq, unsigned long long dac_freq,
+ 		      bool hdmi_use_enci);
+ 
++void meson_vclk_disable(struct meson_drm *priv, unsigned int target, bool hdmi_use_enci);
++
+ #endif /* __MESON_VCLK_H */
 
 -- 
 2.56.1
