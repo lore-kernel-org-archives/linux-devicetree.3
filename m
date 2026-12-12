@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064162;
-	b=ag+7SkhbFk7N2hgLSkQxv/OdevStWegXUT5X+vqhWQjTAXRtGbEmfMJ+dNX819aE3DOU
-	 0H0Z2fHTpd0jTAFcwQ6QTgd+36xxtfkWW4AqBHptyXIG5X9ITJGyyrkywlvcfzgNshvmX
-	 r+7h39x9ns0ZGF+RF9zYhDSyMOzuKnhUludCdx8EnEM/7DBwwTkp2Khk+5eNWfapSFati
-	 OQGVAEjRCBnbqJtxG1Et9Qod9V5HQ/VVn/NAqQ0qkRkdyo/CUOK4O7cVxg3+SnFLB+fCd
-	 x/UlD2a4UgLHSagOgM3ZkVagTG7gvb1RGBSlaVfy0u6qEpRy5DaJCTqLwEeh0CSIE/A==
+	t=1797064543;
+	b=O/4bh26UyMWBjlxpVxTVrDrWvVCCtnxj9VmUwWK/hkNRc4k2E8+C9oRDK8xwhNoAEKRu
+	 Z6ZzWPQhX3wufNpVsRm1SLB0Sq9GHOdw7rlDFW700Lo5+lJnLdWUMjJOalbY0h0CyZZkd
+	 2GnsK0CrikNrsmOOrVZHYX/hA/e8EEf1mwddGqMUW4Y1u5feEqG4tcrfLjm6t8Y/DhKM3
+	 E0nhnROF6Rxan4G/RaoG0IiJxilHdI8+0sxI9LDYObYu0bdqLIJwCTumIVBhS2bWkbrTe
+	 oyoL/puZuI8OB1e3oWILFZapVPjdx40jramA2woQpsNk0aLJjjTQv+CX2i/tXlbCa9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064162;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=9uKb7CgHDzC06Cr3xu78aojfDJs9xbM6W6Ah6WPQVqQ=;
-	b=I5PIaacxa422LZ2Olxatq1znu8b9gNZpDaQkKku3ZEU10iWjMGnji7l0eCbIlRkyPLEy
-	 rPgbF/qJsSpyTHYv7CC02j3E4lz5rvgpuC4T/UBn6RjDN5ShOlXqdox+C42gzVxhJ/Nrx
-	 kWowAPGhx/HdJsm+Qm3PkrTmqjkUNBwcYimLYNbnPSPDZjJEgpyY3hEdT/i4up4OUF5Ea
-	 IpQYhEEEWlD/m78kLAioqxMh0gy62kMuTRwrOsdEu9G5ZY/0Kkpx5BAfW+UWeL4JtR/lV
-	 /3FRj9B7I/rAUJ7YkamqjkD9lqQT+fAjRkV9/UDlqRndi2o+0LxA5RvaAMQPuCO5pxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064543;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gFPTJlU03Y2Y6lNeUBre4L/en+UWoR43Ar4NuIRbE0o=;
+	b=m7Xhzb5qJCTSByD+4ATGuGFso2YpXfgVh+uIKrRl+jpGygemDZVKhLuH6M5EY+5Iuln/
+	 8qcuTCfJW2t1sPcOZYol76Mh/mtbN3j6+flIO/YyT5ELAifry2CtHP28Vc7HdNiryUjy0
+	 4AmV+KDYc9g6SQuMME+uxuHSuc5HwBsZdvF3vF83Ne6H9qrTuThr9/5ZCOcqaCTwkvtJa
+	 Sjo5Fz4RX54ZJmxi/AO6nBvEbnXJOTSfjvGkY1J531bcuA71Dg6jRvbvBkw02qhzbE4EZ
+	 dA1r4v4EWZPMoR1TVxBdIF7c1p8vSdzFOhJSnL+bWLd4ItQzJcEvXqOcZD0yM7smpBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWuCwsjV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDFB606A31D;
-	Sat, 12 Dec 2026 08:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDFB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowABX8rfOBR1rRsgTAw--.5928S2;
-	Sat, 12 Dec 2026 16:29:03 +0800 (CST)
-Message-ID: <215f370b1d1314f890f89a53407ffec4ce951374.camel@iscas.ac.cn>
-Subject: Re: [PATCH v6 0/2] phy: add support for TH1520 USB PHY
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>,  Drew Fustini
- <dfustini@tenstorrent.com>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Conor Dooley	
- <conor.dooley@microchip.com>, Drew Fustini <fustini@kernel.org>, Manivannan
- Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 16:29:02 +0800
-In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-Content-Type: text/plain; charset="UTF-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3542606A31A;
+	Sat, 12 Dec 2026 08:35:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWuCwsjV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D549B1F01562;
+	Sat, 12 Dec 2026 08:35:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797064543;
+	bh=gFPTJlU03Y2Y6lNeUBre4L/en+UWoR43Ar4NuIRbE0o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gWuCwsjVlcOAeArhElmpHAaZLVwpOEFlWySR6tQh1No5YnQPdl5wLe+nbpOjfoCYP
+	 bDfTGdDYd2K0JXuDjZrr5SBK1ZXCNIfn4w7TgsSLVa6nWR64lJQo62qvwVvQeuphYE
+	 wHaUANuOc4v0PMmi8x3EawfZs9sHHZL4Fx1XQh5nJj5ZX3eAQFdTg7SGffKwv2Mvhv
+	 J8muYTLKBiD/d31cpkNKYt3IL+9GkaEt+oqS+eK7oCot3+wppC1dxRhwRhNE5fuszd
+	 nLcoztm/PaS7SXrygcMh4B40ZejPb1tLNnyGzfnLiY1A1OUPlcehjSqUdutZbfDGdz
+	 WIR3JWx5XnYmA==
+Message-ID: <sashiko-outbox-265227@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/7] PCI: dwc: Allow a host to reuse a configured
+ link
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261212-b4-cs7542-pcie-v5-2-896fa694d6f6@gmail.com>
+References: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
+ <20261212-b4-cs7542-pcie-v5-2-896fa694d6f6@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,98 +61,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowABX8rfOBR1rRsgTAw--.5928S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF1DCw1fJFW8Jw43WFy3Jwb_yoW5GFWfpa
-	98Gr4Fkr4DtFnI9a1fGr18Ca4Fy3Zaqry5GFyfK345Za15uF18X3sxKr98Zr4DWrW8Zay7
-	K3W5uF1S9Fn7ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUqiFxDUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Date: Sat, 12 Dec 2026 08:35:42 +0000
 
-=E5=9C=A8 2026-12-03=E5=9B=9B=E7=9A=84 00:38 +0800=EF=BC=8CIcenowy Zheng=E5=
-=86=99=E9=81=93=EF=BC=9A
-> This patchset is split from the "Add TH1520 USB support" patchset,
-> with only the PHY binding/driver part.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI: dwc: bitfield data race on link_preconfigured in struct
+  dw_pcie_rp
+- [Medium] PCI: dwc: sticky link_preconfigured skips link setup in
+  dw_pcie_setup_rc()
+--
 
-Gently ping. The binding patch has already received an ACK from a binding
-maintainer and the driver patch received a R-b tag from a PHY reviewer.
+commit 3df7553434cb11a947804db2b89501dbc5417a66
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Thanks,
-Icenowy
+PCI: dwc: Allow a host to reuse a configured link
 
->=20
-> ---
-> Changes in v6:
-> - Removed `binding for` in the binding commit's subject per Sashiko
->   suggestion.
-> - Removed Kconfig dependency on RESET_CONTROLLER as suggested by
->   Philipp.
-> - Link to v5: https://patch.msgid.link/20261130-b4-th1520-usb-phy-v5-0-23=
-0a05b7e5bf@iscas.ac.cn
->=20
-> Changes in v5:
-> - Removed the platform device pointer in the PHY data struct as it's
->   never used.
-> - Added Drew's and Manivannan's R-b to the driver.
-> - Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxing=
-da@iscas.ac.cn
->=20
-> Changes in v4:
-> - Added Conor's R-b to the binding.
-> - Make exit callback always success to prevent PHY state machine desync
->   with clk/rst state as suggested by Sashiko.
-> - Re-wrap some comments targetting full 80 columns.
-> - Use dev_err_probe for PHY creation error handling, to prevent spamming
->   the kernel log with -EPROBE_DEFER.
->=20
-> Changes in v3:
-> - Re-add avdd33-usb3-supply to the required DT properties list.
-> - Add reg to the required DT properties list, as this is a MMIO
->   peripheral.
-> - Use fsleep() to replace udelay(), and add proper inclusion of
->   linux/delay.h for this function. (fsleep() suggested by Drew and
->   inclusion suggested by Sashiko)
-> - Adapt Drew's suggestion on the wording of the commit message's 2nd
->   paragraph.
->=20
-> Changes in v2:
-> - Lifted avdd33-usb3-supply from required DT properties list.
-> - Removed unreferenced register names.
-> - Changed the behavior to leaving bus clock on instead of binding it to
->   the regmap.
-> - Removed early return for reset deassert failure in phy exit callback.
-> - Tweaked the Kconfig item (removed default value and added "select
->   REGMAP_MMIO).
->=20
-> ---
-> Icenowy Zheng (2):
->       dt-bindings: phy: add T-Head TH1520 USB PHY
->       phy: add a driver for T-Head TH1520 USB PHY
->=20
->  .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
->  drivers/phy/Kconfig                                |   1 +
->  drivers/phy/Makefile                               |   1 +
->  drivers/phy/thead/Kconfig                          |  11 ++
->  drivers/phy/thead/Makefile                         |   2 +
->  drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++=
-++++++
->  6 files changed, 266 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
->=20
-> Best regards,
-> -- =20
-> Icenowy Zheng <zhengxingda@iscas.ac.cn>
+This commit adds a link_preconfigured flag to struct dw_pcie_rp so DWC host
+drivers can register a Root Port on an already-trained link without
+reprogramming link settings or starting link training.
 
+> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/=
+pci/controller/dwc/pcie-designware-host.c
+> index 1d076bb62783c..00ae5215f493c 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+[ ... ]
+> @@ -1133,7 +1139,8 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+>  	 */
+>  	dw_pcie_dbi_ro_wr_en(pci);
+> =20
+> -	dw_pcie_setup(pci);
+> +	if (!pp->link_preconfigured)
+> +		dw_pcie_setup(pci);
+> =20
+>  	dw_pcie_msi_init(pp);
+> =20
+> @@ -1162,7 +1169,8 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+> =20
+>  	dw_pcie_hide_unsupported_l1ss(pci);
+> =20
+> -	dw_pcie_config_presets(pp);
+> +	if (!pp->link_preconfigured)
+> +		dw_pcie_config_presets(pp);
+>  	/*
+>  	 * If the platform provides its own child bus config accesses, it means
+>  	 * the platform uses its own address translation component rather than
+> @@ -1179,9 +1187,11 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+>  	/* Program correct class for RC */
+>  	dw_pcie_writew_dbi(pci, PCI_CLASS_DEVICE, PCI_CLASS_BRIDGE_PCI);
+> =20
+> -	val =3D dw_pcie_readl_dbi(pci, LINK_WIDTH_SPEED_CTRL);
+> -	val |=3D SPEED_CHANGE;
+> -	dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
+> +	if (!pp->link_preconfigured) {
+> +		val =3D dw_pcie_readl_dbi(pci, LINK_WIDTH_SPEED_CTRL);
+> +		val |=3D SPEED_CHANGE;
+> +		dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
+> +	}
+
+[Severity: Medium]
+Can pp->link_preconfigured stay set across later resets or resume and cause
+dw_pcie_setup_rc() to skip link programming?
+
+dw_pcie_host_init() leaves pp->link_preconfigured set across
+pci_host_probe(), and cortina_pcie_probe() in commit "PCI: cs7542: Add
+CS7542 PCIe host support" only clears it afterward.  A Root Port reset
+during probe then invokes dw_pcie_setup_rc() with link_preconfigured set.
+
+Likewise, dw_pcie_suspend_noirq() stops the link without clearing
+link_preconfigured, so dw_pcie_resume_noirq() -> dw_pcie_setup_rc() skips
+dw_pcie_setup(), presets, and SPEED_CHANGE before retraining.  This can
+cause link training to fail or leave the link stuck at Gen1.
+
+Scoping the skip to an internal helper called only by dw_pcie_host_init()
+(or clearing pp->link_preconfigured before pci_host_probe()) would ensure
+dw_pcie_setup_rc() always runs full setup on resets and resumes.
+
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/c=
+ontroller/dwc/pcie-designware.h
+> index 6d788aa000117..279787049e373 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.h
+> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+> @@ -443,6 +443,8 @@ struct dw_pcie_rp {
+>  	bool			use_imsi_rx:1;
+>  	bool			keep_rp_msi_en:1;
+>  	bool			cfg0_io_shared:1;
+> +	/* Register a host on a live link without reprogramming link settings. =
+*/
+> +	bool			link_preconfigured:1;
+>  	u64			cfg0_base;
+
+[Severity: Medium]
+Does packing link_preconfigured:1 into the same bitfield byte as
+cfg0_io_shared:1 introduce a data race when a host driver clears
+link_preconfigured after dw_pcie_host_init()?
+
+pci_host_probe() exposes child devices before dw_pcie_host_init() returns,
+so dw_pcie_rd_other_conf() and dw_pcie_wr_other_conf() can read
+pp->cfg0_io_shared from the same byte while the driver clears
+pp->link_preconfigured.
+
+With a shared CFG0/IO outbound iATU, a concurrent Root Port reset can also
+lose the clear via a non-atomic read-modify-write on that byte:
+
+CPU0 (probe)                        CPU1 (Root Port reset)
+dw_pcie_host_init()
+  pci_host_probe()
+                                    cortina_pcie_reset_root_port()
+                                      dw_pcie_setup_rc()
+                                        dw_pcie_iatu_setup()
+                                          load byte (link_preconfigured=3D1)
+cortina_pcie_probe()
+  pp->link_preconfigured =3D false
+                                          pp->cfg0_io_shared =3D true
+                                          store byte <-- restores flag to 1
+
+Once restored, every later reset skips dw_pcie_setup(), presets, and
+SPEED_CHANGE.  Making link_preconfigured a standalone bool avoids sharing
+a storage unit with cfg0_io_shared without growing struct dw_pcie_rp.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-cs7542-=
+pcie-v5-0-896fa694d6f6@gmail.com?part=3D2
