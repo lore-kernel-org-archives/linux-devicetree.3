@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096611;
-	b=Cm6IJxmFWLNy+eAh6BGZ+b554j4za9G9w/4BsbMHmr+FGBP4pOXl9gCM+0msrvFivqWR
-	 64xY8MakR1PZPWcx89vhpzlIjiMzCuTCIRnfeGLQoSmGCpV4agm+H+XcAP0X0OSc4urJs
-	 8pA9mzBWC4a2Ile+Jr/+voE1+IzVvlHTzxI/YUbtobu1XOciadC6YzsDkMaDZ8z3iASt7
-	 xwEMxRk+7KhH9oRaEwOzV056su0Xqo04jdX9/d66AkayEyeTg14G3mfdXnXn/AX8OQytk
-	 waaluqHFK7SP+0Oi8nxersscgaDccNrSYDzqamwDVG8mgaKgzoJZIHsc2KiYCUVl09A==
+	t=1797096663;
+	b=oJhM+sN1Xaeb6rWruEKp2MxkgQUjH01GNRJalkAJBtZ+cyYdJyzFSum1E5w3lG2aKHey
+	 0uFrml+QT2my/Me4X75L4dBkzxxE2RDxsoEk0XnWnuFdLCfeOvZ4ykEb8Ne0oAVGuGaZ2
+	 zfZsXgdXtdIGYYGwpacZj9wiJ3oE1YMyNtlqS7z7GLJOxhtlUFhS1DhN+R1fYGe/irqWG
+	 jw/q7QR/REso0YEaNYwnuJV5O5XHWM+2dmFWK2xDI4FinC0l60PefDeovwDvi0un51mvy
+	 bc75OoUtOJGmiEzNAkmSmBJ5RVvrmtjbkJOCB3R6qA58luvmO8UybSpfHhk1pQWQvGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096663;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a8UvejctOTiGDL5pDcNMejMIifcVhZzhQToe0TgwMKs=;
-	b=XCHHC6+C9SBeXPZlNnDPqbF2zvwR0I91JKHKHva0+HbG4BcCbu8tv8uDs9hxwr+b0xIk
-	 6IXOGde1bPw8Cc/SZbgnJ/tx9qIXelwmDjujGB/sktNM8mnf/Zk0XFXmWHadcNxGeGiYD
-	 UqDynwBignvKoyg//b8EyzHOHs0fqVqHIIt6TDsnYuFsPcQA1gTzUvrojbiV/LsfsHvyL
-	 KkWzPRLxCKJfkoo4XfDFasqagtICItdPmUR5OnoI3TX8ZEPPuJoyDFofDfXr6BT1KOwrY
-	 h6p+SmBiqDD53m7bQN6QjWVgEYurallhFdZ3BEdrchkehn0PpZ5dwjtdK4M+tC46PPQ==
+	bh=CNOX255tmuBOyq2DsSt3m4Tny3GIDarnqqKIQPGyAYw=;
+	b=kg3ctxw2MU8hQAmsrUmwjp3sfRbpjyMPIpXwyAHBXUH2qf2C5OnCXF5iqlFdp94EMDZg
+	 MiNL+VHS2GvrWtk99lD7GaT5C3cB8q/M0hWLWIhnNbupaNPD6/Uocr89lXzrmNpb7fXpD
+	 fTBpArTHLgwq5kMbho0hZqWHlDFbZROOJBJYWLOqPrONSk6ibMHFgPp9nWYEgLEhB2+j7
+	 YsVA3W3AtXpkOK+SD15L1ssE0sk4XA3MtGaTP66+/MJccHLogrKvGt47ruwOa0Y+Onap/
+	 4m273W9TdVJPSwWXdd38485r87Fal71ZZZ/igASEZOAhpzC9PKd9I8u+IJwIWknVABA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPoa4qzo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2UjLUeq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD27606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 17:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0315606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 17:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPoa4qzo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5162D1F00936;
-	Sat, 12 Dec 2026 17:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2UjLUeq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860C11F00936;
+	Sat, 12 Dec 2026 17:31:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797096611;
-	bh=a8UvejctOTiGDL5pDcNMejMIifcVhZzhQToe0TgwMKs=;
+	s=k20260515; t=1797096662;
+	bh=CNOX255tmuBOyq2DsSt3m4Tny3GIDarnqqKIQPGyAYw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oPoa4qzoXJwv1gnFQ5ASsQchEfyH7LXDitTn2V+ywV9ng92DDJfBsBUk9SsBNuL15
-	 ADGKHAXgk/tjv0jjt/KLqLrbb72kK7iSlDK56LJWXN5+MyUjLzdqnIWSG9AwMrRnNW
-	 vrX8tp/kUSo4RYehMBnEqj/aRAmI8AWuLnmwVrcz6sNlzjYKE7iHNCDrj4qs9CSqsc
-	 xeWMbW+O2PxSXT3yn5K1rVjyZJQbSeUG3T/FlSkVzmL2KQPpn8R8DqIY6RapgHsXN0
-	 9UHDOWmaasaieuJeghcaNFfIc5w5uiNXjfsF+9qrZIiC3cBj7GulHxDmFRHwYcEfMm
-	 53f2gjlI4nxNQ==
-Message-ID: <sashiko-outbox-265836@kernel.org>
+	b=b2UjLUeqeOoUFegW2oMgUeV/cCLcJBXn5Y2TqqKyW+PRwKKBc9XczBAfA7WWeJaS7
+	 V0KP0noxt4WkFY5Wx03dP7o7w22UhnZbipypQG6OrmSVkB7813wlU/4gxh5pfnT1JS
+	 HgsY0Ggn0wWP8UJjagge75QTIcRCWHDbKqkoxrhLsIPcFQie05wqtCE9fZRjhMmDde
+	 4oJqcNICWX78RgBfmCl2NId9lbdOPPEpORB4i7ua7lHgN5i/p1NVMccoXh/jSckZLP
+	 JcYLYMWtrMF3wlUmAmzgUqXpla4cmOln0QN5Qntj8dc8C2l7FMnNPV9p7m2R1WDWXV
+	 lYsjgLBqoMhUA==
+Message-ID: <sashiko-outbox-265838@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S
- device bindings
+Subject: Re: [PATCH 2/6] dt-bindings: interrupt-controller: Add Apple AIC1
+ binding and Makefile
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Shashwath <shashwath.manjunath@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-b4-n94ap-dts-v1-3-0d0516171be4@gmail.com>
+In-Reply-To: <20261212-b4-n94ap-dts-v1-2-0d0516171be4@gmail.com>
 References: <20261212-b4-n94ap-dts-v1-0-0d0516171be4@gmail.com>
- <20261212-b4-n94ap-dts-v1-3-0d0516171be4@gmail.com>
+ <20261212-b4-n94ap-dts-v1-2-0d0516171be4@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,266 +61,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 17:30:10 +0000
+Date: Sat, 12 Dec 2026 17:31:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] dt-bindings: apple: 16 device schemas are stubs allowing
-  arbitrary properties
-- [Medium] dt-bindings: apple: new schemas collide with existing
-  canonical tree bindings
-- [Medium] dt-bindings: apple: flat compatible enums reject multi-string
-  DTS compatibles
-- [Medium] dt-bindings: arm: apple,s5l8940x misplaces cpu enable-method
-  in compatible
-- [Medium] dt-bindings: mfd: apple,pmu-d1881 flattens parent and child
-  node compatibles
-- [Medium] dt-bindings: apple: missing schemas for iPhone 4S compatibles
-  and properties
-- [Low] dt-bindings: apple: redundant bindings in subject and
-  multi-subsystem bundle
+- [Medium] ARM: dts: apple/Makefile unwired in Kbuild and missing SPDX
+  header
+- [Low] dt-bindings: subject repeats binding and mixes arch/arm DTS
+  Makefile
+- [Low] dt-bindings: apple,aic1 lacks SoC compatible and overlaps
+  apple,aic
+- [Low] dt-bindings: apple,aic1: unused apple,main-cpus and missing PMGR
+  clock/PD
 --
 
-commit 7895774ea610e832ddd0f71f4afa37c708435570
+commit 1369123c99797a4ce3aacfd327dc25eb34828eb8
 Author: Shashwath <shashwath.manjunath@gmail.com>
 
-dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S device bindings
+dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
 
-This commit adds 17 Devicetree binding YAML schemas for the Apple S5L8940X
-(A5) SoC and iPhone 4S peripherals.
+This commit adds a Devicetree binding schema for the first-generation Apple
+Interrupt Controller and a Makefile for building the iPhone 4S DTB.
 
-> dt-bindings: apple: Add S5L8940X (A5) and iPhone 4S device bindings
+> dt-bindings: interrupt-controller: Add Apple AIC1 binding and Makefile
 
 [Severity: Low]
-The subject repeats "bindings" after the dt-bindings: prefix, which
-Documentation/devicetree/bindings/submitting-patches.rst asks to avoid.
+Should this drop the redundant word "binding" from the subject and move
+arch/arm/boot/dts/apple/Makefile into the ARM DTS patch?
 
-This patch also bundles 17 schemas across 16 subsystem binding directories
-under a single dt-bindings: apple: prefix instead of splitting them per
-subsystem using dt-bindings: <binding dir>:.  In addition, it is ordered
-after commit "ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X)
-device tree", whereas binding patches should precede DTS commits that use
-them.
+Per Documentation/devicetree/bindings/submitting-patches.rst, the
+dt-bindings: prefix already denotes a binding, and schemas should be
+separate from architecture files and precede DTS consumers like commit
+"ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X) device tree".
 
-> diff --git a/Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml b/=
-Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml
+> diff --git a/Documentation/devicetree/bindings/interrupt-controller/apple=
+,aic1.yaml b/Documentation/devicetree/bindings/interrupt-controller/apple,a=
+ic1.yaml
 > new file mode 100644
-> index 0000000000000..6ed26ef394c57
+> index 0000000000000..12bd136f93b53
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/arm/apple,s5l8940x.yaml
-> @@ -0,0 +1,23 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/arm/apple,s5l8940x.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple S5L8940X (A5) SoC and Boards
-
-[Severity: Medium]
-Are several compatibles and vendor properties from
-arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts still missing binding
-schemas?
-
-Specifically, ti,ts3a8235 (headset-switch@3b), cirrus,cs42l63 (codec@4a),
-apple,cpu-reset-page (on /cpus), and apple,host-ready-gpios and
-apple,device-ready-gpios (on wifi@3) are not documented anywhere under
-Documentation/devicetree/bindings/, which will trigger checkpatch warnings
-and dtbs_check failures on those nodes.
-
-> +maintainers:
-> +  - Shashwath <shashwath.manjunath@gmail.com>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - apple,n94ap
-> +      - apple,s5l8940x
-> +      - apple,arm
-> +      - apple,pmgr-core
-
-[Severity: Medium]
-Should apple,pmgr-core be registered in
-Documentation/devicetree/bindings/arm/cpus.yaml instead of listed under
-compatible here?
-
-In arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts, apple,pmgr-core is used as
-enable-method on cpu@900 and cpu@901 rather than as a compatible string.
-Because arm/cpus.yaml validates enable-method against a closed enum, both
-CPU nodes will fail dtbs_check until apple,pmgr-core is added there.
-
-This schema also omits $nodename: const: "/" to restrict matching to the
-root node, unlike Documentation/devicetree/bindings/arm/apple.yaml.
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/apple,aic1.y=
+aml
 
 [ ... ]
 
-> diff --git a/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr-=
-clk-gate.yaml b/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr=
--clk-gate.yaml
-> new file mode 100644
-> index 0000000000000..fdec88ee8dc01
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/apple,s5l8940x-pmgr-clk-gat=
-e.yaml
-> @@ -0,0 +1,20 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/apple,s5l8940x-pmgr-clk-gate.ya=
-ml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple S5L8940X PMGR Clock Gate
-> +
-> +maintainers:
-> +  - Shashwath <shashwath.manjunath@gmail.com>
-> +
 > +properties:
 > +  compatible:
-> +    enum:
-> +      - apple,s5l8940x-pmgr-clk-gate
-> +
-> +required:
-> +  - compatible
-> +
-> +additionalProperties: true
+> +    oneOf:
+> +      - const: aic,1
+> +      - items:
+> +          - const: apple,aic1
+> +          - const: aic,1
 
-[Severity: Medium]
-Should this and the other 15 leaf device schemas declare their hardware
-properties and close validation with additionalProperties: false or
-unevaluatedProperties: false?
+[Severity: Low]
+Does this binding need SoC-specific compatibles, or should it extend the
+existing apple,aic.yaml instead?
 
-All 16 device bindings in this patch only define compatible and use
-additionalProperties: true, which writing-schema.rst reserves for common
-or bus schemas.  As a result, none of the properties used in
-s5l8940x-iphone4s.dts (such as reg, interrupts, clocks, supplies, GPIOs,
-vendor properties like apple,brn-31195, or unprefixed custom properties
-like pin-count and interrupt-groups) are documented or validated,
-subsystem $ref schemas are omitted, and there are no examples.
+"aic" is not a registered vendor prefix in vendor-prefixes.yaml, which
+breaks dt_binding_check until later commits "dt-bindings:
+interrupt-controller: Fix apple,aic1 schema and compatible" and "ARM: dts:
+apple: Fix PMD alignment, chosen framebuffer, and aic1 example" drop it.
 
-Also, Documentation/devicetree/bindings/pinctrl/apple,s5l8940x-gpio.yaml
-describes a pure GPIO and interrupt controller with no pinctrl properties
-and should live under Documentation/devicetree/bindings/gpio/.
+Even then, the schema allows only the generic versioned "apple,aic1"
+instead of SoC-specific compatibles (such as "apple,s5l8940x-aic") per
+writing-bindings.rst.  apple,aic.yaml already covers the first-generation
+AIC family with a 3-cell specifier, so a 1-cell apple,aic1.yaml splits it.
 
 [ ... ]
 
-> diff --git a/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml b=
-/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml
-> new file mode 100644
-> index 0000000000000..1933a8a885f70
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/apple,pmu-d1881.yaml
-> @@ -0,0 +1,22 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mfd/apple,pmu-d1881.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple Dialog D1881 PMU
-> +
-> +maintainers:
-> +  - Shashwath <shashwath.manjunath@gmail.com>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - apple,pmu-d1881
-> +      - apple,pmu-d1881-charger
-> +      - apple,pmu-pwrsw
-
-[Severity: Medium]
-Should apple,pmu-d1881-charger and apple,pmu-pwrsw be modeled as child
-subnodes of apple,pmu-d1881 rather than listed in the top-level compatible
-enum?
-
-In s5l8940x-iphone4s.dts, pmu@74 (apple,pmu-d1881) is the parent I2C MFD
-and GPIO controller, while charger and the power-switch nodes are nested
-under it.  Flattening them into one enum permits child compatibles as
-standalone nodes and prevents validating parent and child properties
-separately.
+> +  apple,main-cpus:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description: Number of CPU targets wired to the controller.
 
 [ ... ]
 
-> diff --git a/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml=
- b/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
-> new file mode 100644
-> index 0000000000000..12b8e9f46fb22
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/serial/apple,s5l-uart.yaml
-> @@ -0,0 +1,21 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/serial/apple,s5l-uart.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple S5L UART Controller
-> +
-> +maintainers:
-> +  - Shashwath <shashwath.manjunath@gmail.com>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - apple,s5l8940x-uart
-> +      - apple,s5l-uart
+> +additionalProperties: false
 
-[Severity: Medium]
-Does adding apple,s5l-uart here collide with
-Documentation/devicetree/bindings/serial/samsung_uart.yaml?
+[Severity: Low]
+Is apple,main-cpus needed here, and should the schema model the PMGR gate
+dependency with clocks or power-domains?
 
-samsung_uart.yaml already owns apple,s5l-uart for existing Apple Silicon
-device trees, so both schemas will match every apple,s5l-uart node while
-samsung_uart.yaml still rejects the unlisted apple,s5l8940x-uart and
-multi-string fallback combinations in s5l8940x-iphone4s.dts.
+apple,main-cpus is an unconstrained uint32 that duplicates the standard
+/cpus topology and is never read by drivers/irqchip/irq-apple-aic1.c.
 
-The same duplication affects usb/apple,s5l8940x-dwc2.yaml (colliding with
-usb/dwc2.yaml on snps,dwc2), usb/apple,s5l8940x-ehci.yaml (colliding with
-usb/generic-ehci.yaml on generic-ehci, which also rejects
-apple,hsic-ports), gpu/apple,s5l8940x-sgx.yaml (gpu/img,powervr-sgx.yaml),
-arm/apple,s5l8940x.yaml (arm/apple.yaml), and
-soc/apple/apple,s5l8940x-pmgr.yaml (arm/apple/apple,pmgr.yaml or
-mfd/syscon.yaml).  These compatibles should extend the existing canonical
-bindings instead.
+The description also notes that PMGR id 0x4D must stay ungated while AIC
+is live (still noted in the driver after commit "dt-bindings:
+interrupt-controller: Fix apple,aic1 schema and compatible" drops it here).
+Omitting clocks and power-domains under additionalProperties: false rejects
+DTS nodes declaring that PMGR dependency, unlike apple,aic.yaml.
 
 [ ... ]
 
-> diff --git a/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-p=
-mgr.yaml b/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-pmgr.=
-yaml
+> diff --git a/arch/arm/boot/dts/apple/Makefile b/arch/arm/boot/dts/apple/M=
+akefile
 > new file mode 100644
-> index 0000000000000..d6e021a7a26d0
+> index 0000000000000..39958e03cc09d
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/apple/apple,s5l8940x-pmgr.yaml
-> @@ -0,0 +1,20 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/soc/apple/apple,s5l8940x-pmgr.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Apple S5L8940X Power Management Controller
-> +
-> +maintainers:
-> +  - Shashwath <shashwath.manjunath@gmail.com>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - apple,s5l8940x-pmgr
+> +++ b/arch/arm/boot/dts/apple/Makefile
+> @@ -0,0 +1 @@
+> +dtb-$(CONFIG_ARCH_APPLE_S5L) +=3D s5l8940x-iphone4s.dtb
 
 [Severity: Medium]
-Will this bare compatible enum reject the two-string compatible
-("apple,s5l8940x-pmgr", "syscon") used in s5l8940x-iphone4s.dts?
+Is arch/arm/boot/dts/apple/Makefile ever reached by Kbuild?
 
-In DT schema, a bare properties.compatible.enum only allows a single
-string, whereas multi-string fallback lists require an ordered items list.
-The same issue affects arm/apple,s5l8940x.yaml (root node),
-serial/apple,s5l-uart.yaml (uart0 and uart3), usb/apple,s5l8940x-dwc2.yaml
-(dwc2), and usb/apple,s5l8940x-ehci.yaml (ehci), causing dtbs_check to
-fail on all six nodes.
+arch/arm/boot/dts/Makefile does not add subdir-y +=3D apple anywhere in the
+series, so scripts/Makefile.dtbs never descends into this directory and
+s5l8940x-iphone4s.dtb is never built by make dtbs, checked by make
+dtbs_check, or installed by make dtbs_install.
+
+CONFIG_ARCH_APPLE_S5L is also not yet defined in Kconfig at this commit,
+and the new Makefile is missing an SPDX-License-Identifier header.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-n94ap-d=
-ts-v1-0-0d0516171be4@gmail.com?part=3D3
+ts-v1-0-0d0516171be4@gmail.com?part=3D2
