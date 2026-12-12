@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797057276;
-	b=SW78LNWZp7XnE7gMtPq+WSRr1pmxrVkyq7YTHOWyFFuCD8GGUzZcHXoGAZqzrIKukYBj
-	 j50jDspxcFdu59uekGKbtgIaBXxLy+zNeFFkcZZv9pAZ6wZZIyDaTEQZZU6TbZbRRD1Ff
-	 SzYW4F0gYE5rFZ57cyb8cxqNYFpBRadZUZ/+a0y2xDN23kE3yCePzq+ll7jmLtY5L9jqS
-	 YkMo3XNfFpZaUnzCDeqi2qnPHQevKp6xpnkxZxVuno+L1G2ZeegZmYf0sv5M/BRKxjGmA
-	 nrs5vXbo08p5n/CzvtxMdxkQXgatCUHc3wO/aHLWWium+E70bH/VXjtjURFpATI598g==
+	t=1797057562;
+	b=K4I/dLorvlv9BbM8U0mrPF8mkxjCs1ZePXWDqx921jltKK/NPXIx5Iko6OqTXa+JPw4C
+	 nMYwdCymoLmdnbtVDw4DmWrLM7QMy6LEsnLfwvZwy29zzPMXJOQocvie1kZIkBb2FpB5i
+	 sIaHbZhsI3JWOw97R1U3HyFmnNaO8xgWC354DwaAMdYPSTZv3NOsOjvEFgyvAMmgprAEc
+	 /bTFzeRhqVXHm5jMicqU/YDsWf5NrI54aq+DSBF8b7h9Ulum9Daxxa+mr8H9OxbmSmWSp
+	 VFpatYwzwZRjUAYEvc15VYVaOI8iOk7wrmQp7VIi0KkIolsGZNEsoNvW6SvEBfYtKqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057562;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lXEOPTQmJqq/0aYAPncIW8PKfZ2nhKGusPdbhLz2K8A=;
-	b=zE3RZlH9/vNP3brMW3k+HOT0qViOFZn+1T8dmnVBHxZICl2ixY5oJKuHMsRClGi1hIEU
-	 lvP0NJLHbNEh8DHdUzTP0xlLWe71SBEPaP2xM+crU3PclIXy1pE3N2eRxqVTayKzTsSFQ
-	 iWVPF/FPnbl/WRM252AHyR3vZVBuJp1gJtwJIJPdCkIU0oZdbfwTuKn2c0kYMrOtVrRCK
-	 N/ii95LSQGMa6mj4ZaljlZ7UXRHeREjJ1te4KvwnnWHejmnjN0SW6z9GBSIiCruFg3o51
-	 Be2+mlc54dvr/CEz9+/68SPM6SDTzRKnij9a/Yvoqzx2TT33RKzKDiMCas9K2sGHNkw==
+	bh=msF9kIOjeRR0qmLeeU6jiZCSKt7wpgj3M6fCN2ls3Q4=;
+	b=e6ZwwbLp+ZKHOeoU6FpV0JB5+2aqnbkZN8nM3R9Qmu5ZCyXkUahdTmKZjezWbam9Ycjr
+	 u+MnE229P2S8V+GYaY7lpp5YHfvlADVW3cG0qYi0Shno6eUNHaV2cfvsFv8W3wb/21Z1D
+	 UNxinZA9OGV787C2d6A3ZiyryrP64HAocC5oeEuquFYFod6dd4YsMI3K1MSs/9tNLWk2N
+	 cl3gFPKhB67P6Rj7j34R60SZ0+oRYdzvOh7y/g28qq4XhV+LYTZZ22jpJXov8AyZT7RTz
+	 rb4vjOFfUDzdseQuGZ1ZnxMGefvuR2w8ZYDcVuKuoJwcjSTJD3dyIgr3YEHRsd9jVig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2gpEr9H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OotA2Vm3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F05606A684;
-	Sat, 12 Dec 2026 06:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3FB606A31A;
+	Sat, 12 Dec 2026 06:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2gpEr9H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OotA2Vm3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797057276;
-	b=Aj9/GtxhohU13IvWDaFGzCMe+M3wk4Pp3ez5gc0Xhye/aevFPFcuXURz5cgsx9qb9VIj
-	 u17YEq8TZEdrqc9NiJLE6i/mjtPDNpqQwWOastlpP1wdgnJVyoikN59rl04+hD9jTsedI
-	 n9mA3C5/RNUeO2mlr57ZIbxJ5zbx39nOjBT5IGk4LmptexaBv8KX+KTmcn8bfUWeovVbK
-	 aJzcbiWvDVfr4nkliFRTeux/uyNhog1+7wxIFNqTZlJozw2l6ppkN3G5FwD54HHD6QTxV
-	 Z71LaSnogw4z3uwZuC+vp8LwJT5kXltlAB3mzPYXdaZ9sQQQNodx+6tDu79pn3WqWmg==
+	t=1797057561;
+	b=eMUkGMVfIuMAECOw1l1d0GhkpHUnpUBXctf8Q5ihBjpa8cEYFRBgq9vM/Y0jxbQwYhm+
+	 pZyhI5PcnkVFsNpJ89KSOpikoe25G9xV4BDYkhPvTJ42SlC/XUWCVaDXffu6Csk3BMJFn
+	 e6OEVENWIMnZ2kwGa0If6Stsf92s5+ldzvoauEOQs+lCQPZEdbYfGIYp3X/+s7/To4FRb
+	 YHMy4Z4GXv6XdAnsgOy+b4utQevsbpdXM9f/IubZS8gSvYRhjPPz4iyRezWphshIndiA9
+	 hvOE21DJbm3UVrLXLX3L6tKtQ5GFwu4FPSCLoUoY+cjTfteeEpy4hZCSQ9odS68STwQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797057276;
+	c=relaxed/relaxed; t=1797057561;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lXEOPTQmJqq/0aYAPncIW8PKfZ2nhKGusPdbhLz2K8A=;
-	b=jpH1s2wXeRy9u4He5j/UlNoQHFvYJHzeivGMk01LuX5vvXaXo3n0h3t5/9ZoCZCEGWgM
-	 91UjS9AwS29oDkuXQgSxkKZk5IJIINFd5mcdfgtlOYnYJVWvoupBjJ3x2BcHI9MZ+DJOU
-	 +eD7al9LH7JcbxtNZj5aMWPuUjkgoWBJtNwahEwetpPEuekEOOGoqnRTjQqFOTzlTrSQS
-	 Pp/pofhsv1XS52fKaemuVCv8vhlPSOmDM/pTOaBs09XOQfkGQzgkthvJcOHKS2l0qmU7Y
-	 v8TWhjMiZZeRiBu5x95+k1WrNe56VThdttA/acEg4bkzK/BRwFLC4TjlEr/rk9nIMeQ==
+	bh=msF9kIOjeRR0qmLeeU6jiZCSKt7wpgj3M6fCN2ls3Q4=;
+	b=jc1Hs25pCaqJYwi9eUQ4cmC9rTM6tvImedOI9B3fZWVguu5eRyO7kZOILwT5bOBUtY3X
+	 Lu/ulszmRVF9NilF88/HYvx90iD0z0MyhOWRc7XPUvUq1UzitFH0jkngRKfrZtfWCC+JW
+	 PgBXIJ+pGgbgchwL4MyVhvm89u/hBIvv1xE8tQGw1+zUJZMgSwxtOoh5yEvQjdt4j6cGG
+	 RET9UjwgrsBP7zP2IfEA9ASpEoI+OypruAPc18i+vKDvFLL6aBs0ByMgyEwXx3vwN6GLB
+	 YS/NXEzszdJtK/DRjpM6+7zDlxI4xC/g0cOP/Lh5jkH6WZV29Jg0BTgkxgidF5+pXJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6A7941F01565;
-	Sat, 12 Dec 2026 06:34:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 30F181F01562;
+	Sat, 12 Dec 2026 06:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797057276;
-	bh=lXEOPTQmJqq/0aYAPncIW8PKfZ2nhKGusPdbhLz2K8A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E2gpEr9HxLgYiS8AiY5YAjRyo0FenZhiyfRE9YChhBdBBrmYWMjVDSm372KMiwwOe
-	 vvqC8zKGfoi7ZLcln8sVq/WwGEmIHJVDoBwHysfmATXY38VZmi5gbMNT+QYlM93kIe
-	 9iDhfhEoB+KSQerrblB7WH/73X79DneDfU2CjXRigcfktg/OY96EyVZZjB9pb3Xzpo
-	 0faBh2dq8Jruwp2iilqb6bBuBsduzpfQnKioUlhNVqi0Ee3CIittAWHXHjM+/d8kyf
-	 uQDdBS35+RN+LTZxYGDeMJjTZ5oSWPtceyV4jmC1L49tV1lPhZwPLP1+5338AAmUsv
-	 TOAsftph/yIYQ==
+	s=k20260515; t=1797057561;
+	bh=msF9kIOjeRR0qmLeeU6jiZCSKt7wpgj3M6fCN2ls3Q4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OotA2Vm3ExF2975agQ1kqZa9GtHUeewgfbxghReptw9xO380llzcznfumtIq5v+5p
+	 0UKdfBg/pmEz+HBFZvelL3iHRX500lq3V0gd5wxhe/WzKi93DgxuEJ0NLe86fqo8tr
+	 Uy0SfJB4fU+MfvzQP2NeNNQgxPv5ldZA7T0ZxXJ8TNYbxNkekTvsVQAxyoL8LvGSW5
+	 hDsZI1OCvq4tZDh7KLNe28kQ2q7dJp3VUygvsb4wkzVQXSyU+wlAqkbIya+clC93Bz
+	 EKCTy0sWoEnQro2Kc13PrCbXBXqj4DvssR/cM/z4JbVP+HAB0ub2/0LDzIC14CD0oj
+	 gK8Eo0Tz3/5gg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EEE9052CD0;
-	Sat, 12 Dec 2026 06:34:33 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 09:34:34 +0300
-Subject: [PATCH v15 3/4] mtd: rawnand: Add Cortina CS7542 controller
- support
+	by lkml.kernel.org (Postfix) with ESMTP id 8519052CD8;
+	Sat, 12 Dec 2026 06:39:19 +0000 (UTC)
+From: Shashwath via B4 Relay <devnull+shashwath.manjunath.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 22:39:16 -0800
+Subject: [PATCH] ARM: dts: apple: Add Apple iPhone 4S (N94AP / S5L8940X)
+ device tree
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,1019 +84,849 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-cs7542-nand-v15-3-178a2b9d060e@gmail.com>
-References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
-In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261211-b4-n94ap-dts-v1-1-6c99c9cd67e9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBA0avIrB1wQgi0VykuYjJpp4tUMipC8
+ O5Gu3yL/ysoF2GFZ1eh8CYqv9xAfQfh4/ObUWIzmME4MkQ4WcwP62eMi6JNQ3DkYrLGQ0vmwkn
+ 2e/ca/9Z1+nJYrgccxwmHIXYbcAAAAA==
+X-Change-ID: 20261211-b4-n94ap-dts-4f0c616df42a
+To: conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Shashwath <shashwath.manjunath@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057272; l=31590;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=9LClkWGV0kistaAUHUPsBBvOuxJB6ekttTVH9lxLTRI=;
- b=0dcyzOeKZ8mbIYguiUB2Kr8qAVslub2rrRTOyM6tQ2rnaX/KOrjBn3veoHMdsdCbteo0lJuIh
- +q1WhtuRu1gBdWZ8+cliyJkc06ZtWvb856d1mlHdDr1vJlOkDWIrfO/
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797057559; l=29774;
+ i=shashwath.manjunath@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=Ax6JGNoW2jQl7RDPZfTD5gqKsBmgXGASd5/ID3HS9yQ=;
+ b=GFynYIaWJA5Sj9TxgD15yNyZ5lJ78Yo3BCIP545eBW6mKKgO00B7ZSKnWABI6DFlhq3YukcIF
+ g5V6+/hAfqQC9sv7Mql9/0MyG5dwZBvqsl9rud2ymHNGYNmP4NPmEHP
+X-Developer-Key: i=shashwath.manjunath@gmail.com; a=ed25519;
+ pk=OqQm/YEIYLuONoRtwHHf3VSE6Jg4wn21ww0OWzg6Wgg=
+X-Endpoint-Received: by B4 Relay for shashwath.manjunath@gmail.com/20261212
+ with auth_id=1852
+X-Original-From: Shashwath <shashwath.manjunath@gmail.com>
+Reply-To: shashwath.manjunath@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+From: Shashwath <shashwath.manjunath@gmail.com>
 
-Add programmed-I/O support for the CS7542 NAND controller. Use the
-NAND operation parser to validate complete instructions and populate
-the native command, address and data registers. Transfer the requested
-bytes directly between the controller and the NAND core's buffer.
-
-The controller resets its PIO state between sub-operations. Keep data
-transfers in the command sequence. This lets the NAND core use Change
-Read Column for subsequent ONFI or JEDEC parameter-page copies.
-
-The flash controller owns the registers, clock and shared reset. Look
-up the NAND target below the NAND interface node. Keep the existing PIO
-accesses and hold the shared resources for the life of the controller.
-
-Reset the controller at probe and program its default asynchronous bus
-timing. Keep the AXI clock rate fixed while the timing is in use.
-Poll the controller and the NAND R/B pin with distinct timeouts.
-
-Keep the existing 256-byte Hamming step and OOB layout used by Almond+.
-Disable the on-host Hamming and BCH engines for software ECC and for
-raw NAND operations. The initial driver supports one 8-bit target on
-either of the two hardware chip selects.
-
-Block further operations before tearing down the hardware. Keep the
-host alive until the last MTD user releases it. Rely on MTD to pin
-the module across the callbacks. Invalidate the cached page with
-nand_get_data_buf() before releasing the registers and clocks.
-
-Reject GPIO chip selects before programming the controller.
-Only probe the shared controller when it describes an enabled NAND
-interface. A parallel or serial flash configuration may omit it.
-
-Yield between register requests while holding the controller mutex.
-Bound each request and the shared data and OOB transfer by explicit
-busy polling delays. Time spent off the CPU cannot consume that budget.
-
-Select parallel x8 NAND before identification and set the page mode
-once the NAND core supplies the geometry. Restore the original mode
-when the controller is released. Check both the data and ECC bytes
-for an erased step when the hardware reports an uncorrectable error.
-
-Codex assisted with the PIO, selector and ECC changes and their tests.
-
-Link: https://lore.kernel.org/all/sashiko-outbox-256632@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-258556@kernel.org/
-
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 ---
- drivers/mtd/nand/raw/Kconfig       |  11 +
- drivers/mtd/nand/raw/Makefile      |   1 +
- drivers/mtd/nand/raw/cs752x_nand.c | 897 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 909 insertions(+)
+ arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts | 801 ++++++++++++++++++++++++++
+ 1 file changed, 801 insertions(+)
 
-diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
-index 1f4053e531fd..d4796a7f1044 100644
---- a/drivers/mtd/nand/raw/Kconfig
-+++ b/drivers/mtd/nand/raw/Kconfig
-@@ -12,6 +12,17 @@ if MTD_RAW_NAND
- 
- comment "Raw/parallel NAND flash controllers"
- 
-+config MTD_NAND_CS752X
-+	tristate "Cortina Systems CS7542 NAND controller"
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the CS7542 controller with programmed I/O, software ECC, and
-+	  hardware Hamming ECC compatible with existing Almond+ firmware.
-+	  Transfers use bounded polling and the native command sequencer.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called cs752x_nand.
-+
- config MTD_NAND_DENALI
- 	tristate
- 
-diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
-index 619760138d32..3562f8940dd3 100644
---- a/drivers/mtd/nand/raw/Makefile
-+++ b/drivers/mtd/nand/raw/Makefile
-@@ -71,3 +71,4 @@ nand-objs += nand_micron.o
- nand-objs += nand_sandisk.o
- nand-objs += nand_samsung.o
- nand-objs += nand_toshiba.o
-+obj-$(CONFIG_MTD_NAND_CS752X) += cs752x_nand.o
-diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs752x_nand.c
+diff --git a/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
 new file mode 100644
-index 000000000000..682b7033a684
+index 000000000..fb0d85610
 --- /dev/null
-+++ b/drivers/mtd/nand/raw/cs752x_nand.c
-@@ -0,0 +1,897 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/kernel.h>
-+#include <linux/kref.h>
-+#include <linux/slab.h>
-+#include <linux/module.h>
-+#include <linux/sched.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
-+#include <linux/mtd/mtd.h>
-+#include <linux/mtd/rawnand.h>
-+#include <linux/mtd/partitions.h>
-+#include <linux/bitops.h>
-+#include <linux/err.h>
-+#include <linux/unaligned.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/jiffies.h>
-+#include <linux/of.h>
-+
-+#define CS75XX_PIO_WAIT_BUDGET_US	100000U
-+#define CS75XX_PIO_REQUEST_TIMEOUT_US	10000U
-+#define CS75XX_STATUS_POLL_US	20
-+#define CS75XX_NAND_RESET_TIMING	0x00041703
-+
-+#define FLASH_STATUS		0x08
-+#define FLASH_TYPE		0x0c
-+#define FLASH_NF_ACCESS		0x28
-+#define FLASH_NF_COUNT		0x2c
-+#define FLASH_NF_COMMAND	0x30
-+#define FLASH_NF_ADDRESS_1	0x34
-+#define FLASH_NF_ADDRESS_2	0x38
-+#define FLASH_NF_DATA		0x3c
-+#define FLASH_NF_TIMING		0x40
-+#define FLASH_NF_ECC_STATUS	0x44
-+#define FLASH_NF_ECC_CONTROL	0x48
-+#define FLASH_NF_ECC_OOB	0x4c
-+#define FLASH_NF_ECC_GEN0	0x50
-+#define FLASH_FLASH_ACCESS_START 0xa4
-+#define FLASH_NF_ECC_RESET	0xa8
-+#define FLASH_FLASH_INTERRUPT	0xac
-+#define FLASH_NF_BCH_CONTROL	0xd0
-+
-+#define FLASH_TYPE_MODE_MASK	GENMASK(14, 12)
-+#define FLASH_TYPE_WIDTH_16	BIT(11)
-+#define FLASH_TYPE_NAND_512	0x4000
-+#define FLASH_TYPE_NAND_2K	0x5000
-+#define FLASH_TYPE_NAND_4K	0x6000
-+#define FLASH_TYPE_NAND_4K_224	0x7000
-+
-+#define NF_ACCESS_EXTADDR(x)	((x) & 0xff)
-+#define NF_ACCESS_WIDTH8	(0x0 << 10)
-+#define NF_ACCESS_WIDTH32	(0x2 << 10)
-+#define NF_ACCESS_CE_ALT	BIT(15)
-+
-+#define NF_CNT_CMD(x)		((x) & 0x3)
-+#define NF_CNT_ADDR(x)		(((x) & 0x7) << 4)
-+#define NF_CNT_DATA(x)		(((x) & 0x3fff) << 8)
-+#define NF_CNT_OOB(x)		(((x) & 0x3ffU) << 22)
-+#define NCNT_EMPTY_OOB		0x3ff
-+#define NCNT_EMPTY_DATA		0x3fff
-+#define NCNT_EMPTY_ADDR		0x7
-+#define NCNT_EMPTY_CMD		0x3
-+
-+#define FLASH_START_REGREQ	BIT(0)
-+#define FLASH_START_CMD(x)	(((x) & 0x3) << 12)
-+#define FLASH_RD		0x2
-+#define FLASH_WT		0x3
-+
-+#define ECC_RESET_ECC_CLR	BIT(0)
-+#define ECC_RESET_FIFO_CLR	BIT(1)
-+#define ECC_RESET_NF_RESET	BIT(2)
-+
-+#define FLASH_INT_REGIRQ	BIT(0)
-+
-+#define ECC_CTL_CODESEL(x)	(((x) & 0xf) << 4)
-+#define ECC_CTL_EN		BIT(8)
-+
-+#define ECC_STS_STATUS(v)	((v) & 0x3)
-+#define ECC_STS_ERRBIT(v)	(((v) >> 3) & 0xf)
-+#define ECC_STS_ERRBYTE(v)	(((v) >> 7) & 0x1ff)
-+#define ECC_STS_DONE		BIT(31)
-+#define ECC_NO_ERR		0x0
-+#define ECC_1BIT_DATA_ERR	0x1
-+#define ECC_1BIT_ECC_ERR	0x2
-+#define ECC_UNCORRECTABLE	0x3
-+
-+#define FLASH_STATUS_NSTATE_MASK	(0x0f << 8)
-+
-+struct cs752x_nand_host {
-+	struct nand_controller	controller;
-+	struct nand_chip	chip;
-+	struct device		*dev;
-+	struct device_node	*flash;
-+	struct kref		refs;
-+
-+	void __iomem		*iobase_fl;
-+	u32			original_flash_type;
-+	u8			cs;
-+	bool			use_hwecc;
-+	bool			scanned;
-+	bool			detached;
-+
-+	u8			*ecc_calc;
-+	u8			*ecc_code;
-+};
-+
-+/* The controller sequences complete transactions; do not split CMD/ADDR. */
-+struct cs752x_nand_op {
-+	u32 command;
-+	u64 address;
-+	unsigned int ncmds;
-+	unsigned int naddrs;
-+	const struct nand_op_instr *data;
-+	unsigned int waitrdy_timeout_ms;
-+	unsigned int delay_ns;
-+	bool wait_ready;
-+};
-+
-+static inline struct cs752x_nand_host *to_host(struct nand_chip *chip)
-+{
-+	return container_of(chip, struct cs752x_nand_host, chip);
-+}
-+
-+static inline u32 fl_readl(struct cs752x_nand_host *h, u32 reg)
-+{
-+	return readl(h->iobase_fl + reg);
-+}
-+
-+static inline void fl_writel(struct cs752x_nand_host *h, u32 reg, u32 val)
-+{
-+	writel(val, h->iobase_fl + reg);
-+}
-+
-+static void cs752x_set_flash_type(struct cs752x_nand_host *h, u32 mode)
-+{
-+	u32 value = fl_readl(h, FLASH_TYPE);
-+	u32 mask = FLASH_TYPE_MODE_MASK | FLASH_TYPE_WIDTH_16;
-+	u32 next = (value & ~mask) | mode;
-+
-+	if (value != next)
-+		fl_writel(h, FLASH_TYPE, next);
-+}
-+
-+static void cs752x_restore_flash_type(void *data)
-+{
-+	struct cs752x_nand_host *h = data;
-+
-+	cs752x_set_flash_type(h, h->original_flash_type);
-+}
-+
-+static int check_flash_ctrl_status(struct cs752x_nand_host *h)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = readl_poll_timeout(h->iobase_fl + FLASH_STATUS, val,
-+				 !(val & FLASH_STATUS_NSTATE_MASK),
-+				 CS75XX_STATUS_POLL_US, 1000000);
-+	if (ret)
-+		dev_err(h->dev, "FLASH_STATUS busy: 0x%x\n", val);
-+	return ret;
-+}
-+
-+static int wait_reg(struct cs752x_nand_host *h, u32 reg, u32 bit, const char *what)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = readl_poll_timeout(h->iobase_fl + reg, val, val & bit,
-+				 CS75XX_STATUS_POLL_US, 2000000);
-+	if (ret)
-+		dev_err(h->dev, "%s timeout\n", what);
-+	return ret;
-+}
-+
-+static void reset_ecc_bch_registers(struct cs752x_nand_host *h)
-+{
-+	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR);
-+	fl_writel(h, FLASH_FLASH_INTERRUPT, FLASH_INT_REGIRQ);
-+	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR);
-+	fl_writel(h, FLASH_NF_BCH_CONTROL, 0);
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, 0);
-+}
-+
-+static void cs752x_nand_reset_fsm(struct cs752x_nand_host *h)
-+{
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, 0);
-+	fl_writel(h, FLASH_NF_ECC_RESET,
-+		  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
-+}
-+
-+static int cs752x_page_op_begin(struct cs752x_nand_host *h)
-+{
-+	int ret = check_flash_ctrl_status(h);
-+
-+	if (ret) {
-+		cs752x_nand_reset_fsm(h);
-+		return ret;
-+	}
-+	reset_ecc_bch_registers(h);
-+	return 0;
-+}
-+
-+static int cs752x_nand_request(struct cs752x_nand_host *h, bool write,
-+			       const u8 *data, unsigned int *budget)
-+{
-+	unsigned int retries;
-+
-+	/* No register request is in flight when we let another task run. */
-+	cond_resched();
-+	if (!*budget)
-+		return -ETIMEDOUT;
-+
-+	retries = min(*budget, CS75XX_PIO_REQUEST_TIMEOUT_US);
-+	if (data)
-+		fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(data));
-+	fl_writel(h, FLASH_FLASH_ACCESS_START,
-+		  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
-+
-+	/* Charge only explicit busy waits, excluding time off the CPU. */
-+	while (fl_readl(h, FLASH_FLASH_ACCESS_START) & FLASH_START_REGREQ) {
-+		if (!retries)
-+			return -ETIMEDOUT;
-+
-+		retries--;
-+		(*budget)--;
-+		udelay(1);
-+	}
-+	return 0;
-+}
-+
-+static int cs752x_nand_words(struct cs752x_nand_host *h, u8 *buf,
-+			     unsigned int len, bool write, unsigned int *budget)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	if (len % sizeof(u32))
-+		return -EINVAL;
-+	for (i = 0; i < len; i += sizeof(u32)) {
-+		ret = cs752x_nand_request(h, write, write ? buf + i : NULL,
-+					  budget);
-+		if (ret)
-+			return ret;
-+		if (!write)
-+			put_unaligned_le32(fl_readl(h, FLASH_NF_DATA), buf + i);
-+	}
-+	return 0;
-+}
-+
-+static int fill_hamming_oob_data(struct cs752x_nand_host *h)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	u8 *ecc_calc = h->ecc_calc;
-+	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
-+	int i, j, ret;
-+
-+	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL,
-+		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
-+
-+	for (i = 0, j = 0; eccsteps; eccsteps--, i++, j += eccbytes) {
-+		u32 v = fl_readl(h, FLASH_NF_ECC_GEN0 + 4 * i);
-+
-+		ecc_calc[j]     = v & 0xff;
-+		ecc_calc[j + 1] = (v >> 8) & 0xff;
-+		ecc_calc[j + 2] = (v >> 16) & 0xff;
-+	}
-+	return mtd_ooblayout_set_eccbytes(mtd, ecc_calc, chip->oob_poi, 0,
-+					  chip->ecc.total);
-+}
-+
-+static int hamming_correct(struct cs752x_nand_host *h, u8 *buf, int page)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	u8 *ecc_code = h->ecc_code;
-+	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
-+	int eccsize = chip->ecc.size;
-+	int i, max_bitflips = 0, ret;
-+	u8 *p = buf;
-+
-+	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL,
-+		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
-+
-+	ret = mtd_ooblayout_get_eccbytes(mtd, ecc_code, chip->oob_poi, 0, chip->ecc.total);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; eccsteps; eccsteps--, i += eccbytes, p += eccsize) {
-+		u32 sts, ctl;
-+		int step = i / eccbytes;
-+
-+		fl_writel(h, FLASH_NF_ECC_OOB,
-+			  ecc_code[i] | (ecc_code[i + 1] << 8) | (ecc_code[i + 2] << 16));
-+		ctl = fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_CODESEL(0xf);
-+		fl_writel(h, FLASH_NF_ECC_CONTROL, ctl | ECC_CTL_CODESEL(step));
-+
-+		sts = fl_readl(h, FLASH_NF_ECC_STATUS);
-+		switch (ECC_STS_STATUS(sts)) {
-+		case ECC_NO_ERR:
-+			break;
-+		case ECC_1BIT_DATA_ERR:
-+			if (ECC_STS_ERRBYTE(sts) >= eccsize || ECC_STS_ERRBIT(sts) >= 8) {
-+				mtd->ecc_stats.failed++;
-+				break;
-+			}
-+			p[ECC_STS_ERRBYTE(sts)] ^= BIT(ECC_STS_ERRBIT(sts));
-+			mtd->ecc_stats.corrected++;
-+			max_bitflips = max(max_bitflips, 1);
-+			dev_dbg(h->dev, "page %d step %d: 1-bit data error corrected\n",
-+				page, step);
-+			break;
-+		case ECC_1BIT_ECC_ERR:
-+			mtd->ecc_stats.corrected++;
-+			max_bitflips = max(max_bitflips, 1);
-+			dev_dbg(h->dev, "page %d step %d: 1-bit ecc error\n", page, step);
-+			break;
-+		case ECC_UNCORRECTABLE:
-+			ret = nand_check_erased_ecc_chunk(p, eccsize, &ecc_code[i],
-+							  eccbytes, NULL, 0,
-+							  chip->ecc.strength);
-+			if (ret < 0) {
-+				mtd->ecc_stats.failed++;
-+				dev_dbg(h->dev, "page %d step %d: uncorrectable\n",
-+					page, step);
-+				break;
-+			}
-+			mtd->ecc_stats.corrected += ret;
-+			max_bitflips = max(max_bitflips, ret);
-+			break;
-+		}
-+	}
-+	return max_bitflips;
-+}
-+
-+static int cs752x_nand_wait_ready(struct cs752x_nand_host *h,
-+				  unsigned int timeout_ms)
-+{
-+	const struct nand_interface_config *conf;
-+	u32 value;
-+
-+	/* R/B can remain high for tWB after a command has been issued. */
-+	conf = nand_get_interface_config(&h->chip);
-+	ndelay(NAND_COMMON_TIMING_NS(conf, tWB_max));
-+
-+	/* nflash_rbIn_d is the sampled NAND R/B input, not the FSM state. */
-+	return readl_poll_timeout(h->iobase_fl + FLASH_STATUS, value,
-+				 value & BIT(26), CS75XX_STATUS_POLL_US,
-+				 (u64)timeout_ms * 1000);
-+}
-+
-+static int cs752x_nand_hwecc_op(struct cs752x_nand_host *h,
-+				const struct cs752x_nand_op *p)
-+{
-+	struct nand_chip *chip = &h->chip;
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	bool write = p->data->type == NAND_OP_DATA_OUT_INSTR;
-+	unsigned int budget = CS75XX_PIO_WAIT_BUDGET_US;
-+	u32 count, access;
-+	int ret;
-+
-+	ret = cs752x_page_op_begin(h);
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_ECC_CONTROL, ECC_CTL_EN);
-+	count = NF_CNT_DATA(mtd->writesize - 1) | NF_CNT_OOB(mtd->oobsize - 1) |
-+		NF_CNT_ADDR(p->naddrs - 1) | NF_CNT_CMD(p->ncmds - 1);
-+	access = NF_ACCESS_WIDTH32 |
-+		 NF_ACCESS_EXTADDR(((p->address >> 16) << chip->page_shift) >> 27);
-+	if (h->cs)
-+		access |= NF_ACCESS_CE_ALT;
-+	fl_writel(h, FLASH_NF_COUNT, count);
-+	fl_writel(h, FLASH_NF_COMMAND, p->command);
-+	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ACCESS, access);
-+	/* Data and OOB share one transfer budget. */
-+	ret = cs752x_nand_words(h, write ? (u8 *)p->data->ctx.data.buf.out :
-+				       p->data->ctx.data.buf.in,
-+			       mtd->writesize, write, &budget);
-+	if (!ret && write)
-+		ret = fill_hamming_oob_data(h);
-+	if (!ret)
-+		ret = cs752x_nand_words(h, chip->oob_poi, mtd->oobsize, write, &budget);
-+	if (!ret && p->wait_ready)
-+		ret = cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms);
-+	if (p->delay_ns)
-+		ndelay(p->delay_ns);
-+	if (ret)
-+		cs752x_nand_reset_fsm(h);
-+	/* Read ECC registers remain live until the caller corrects the data. */
-+	return ret;
-+}
-+
-+static int cs752x_nand_pio(struct cs752x_nand_host *h,
-+			   const struct cs752x_nand_op *p, u8 *buf,
-+			   unsigned int len, bool write)
-+{
-+	unsigned int budget = CS75XX_PIO_WAIT_BUDGET_US;
-+	unsigned int i, step = write && len ? sizeof(u32) : 1;
-+	int ret;
-+
-+	ret = cs752x_page_op_begin(h);
-+	if (ret)
-+		return ret;
-+	fl_writel(h, FLASH_NF_COUNT,
-+		  NF_CNT_OOB(NCNT_EMPTY_OOB) |
-+		  NF_CNT_DATA(len ? len - 1 : NCNT_EMPTY_DATA) |
-+		  NF_CNT_ADDR(p->naddrs ? p->naddrs - 1 : NCNT_EMPTY_ADDR) |
-+		  NF_CNT_CMD(p->ncmds ? p->ncmds - 1 : NCNT_EMPTY_CMD));
-+	fl_writel(h, FLASH_NF_COMMAND, p->command);
-+	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
-+	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
-+	/*
-+	 * Explicit row cycles are in ADDRESS_1/_2. Match the vendor erase
-+	 * and OOB register-PIO paths, which leave aperture EXTADDR zero.
-+	 */
-+	fl_writel(h, FLASH_NF_ACCESS,
-+		  (write && len ? NF_ACCESS_WIDTH32 : NF_ACCESS_WIDTH8) |
-+		  (h->cs ? NF_ACCESS_CE_ALT : 0));
-+
-+	for (i = 0; i < max(len, 1U); i += step) {
-+		ret = cs752x_nand_request(h, write, write && len ? buf + i : NULL,
-+					  &budget);
-+		if (ret)
-+			goto out;
-+		if (!write && len)
-+			buf[i] = fl_readl(h, FLASH_NF_DATA) >> ((i % 4) * 8);
-+	}
-+	ret = p->wait_ready ? cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms) : 0;
-+	if (p->delay_ns)
-+		ndelay(p->delay_ns);
-+out:
-+	fl_writel(h, FLASH_NF_ECC_RESET,
-+		  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
-+	return ret;
-+}
-+
-+static int cs752x_nand_exec_subop(struct nand_chip *chip,
-+				  const struct nand_subop *subop)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	struct cs752x_nand_op p = {};
-+	unsigned int len = 0, i;
-+	u8 *buf = NULL;
-+	bool write = false;
-+	int ret;
-+
-+	for (i = 0; i < subop->ninstrs; i++) {
-+		const struct nand_op_instr *instr = &subop->instrs[i];
-+		unsigned int off, j;
-+
-+		p.delay_ns = max(p.delay_ns, instr->delay_ns);
-+		switch (instr->type) {
-+		case NAND_OP_CMD_INSTR:
-+			p.command |= (u32)instr->ctx.cmd.opcode << (p.ncmds * 8);
-+			p.ncmds++;
-+			break;
-+		case NAND_OP_ADDR_INSTR:
-+			off = nand_subop_get_addr_start_off(subop, i);
-+			p.naddrs = nand_subop_get_num_addr_cyc(subop, i);
-+			for (j = 0; j < p.naddrs; j++)
-+				p.address |= (u64)instr->ctx.addr.addrs[off + j] << (j * 8);
-+			break;
-+		case NAND_OP_DATA_IN_INSTR:
-+		case NAND_OP_DATA_OUT_INSTR:
-+			p.data = instr;
-+			write = instr->type == NAND_OP_DATA_OUT_INSTR;
-+			off = nand_subop_get_data_start_off(subop, i);
-+			len = nand_subop_get_data_len(subop, i);
-+			buf = write ? (u8 *)instr->ctx.data.buf.out + off :
-+				      instr->ctx.data.buf.in + off;
-+			break;
-+		case NAND_OP_WAITRDY_INSTR:
-+			p.wait_ready = true;
-+			p.waitrdy_timeout_ms = instr->ctx.waitrdy.timeout_ms;
-+			break;
-+		}
-+	}
-+
-+	if (!p.ncmds && !p.data) {
-+		ret = cs752x_nand_wait_ready(h, p.waitrdy_timeout_ms);
-+		if (p.delay_ns)
-+			ndelay(p.delay_ns);
-+		return ret;
-+	}
-+
-+	if (h->use_hwecc && p.data && p.ncmds == 2 && p.naddrs >= 4 &&
-+	    !(p.address & 0xffff) && len == mtd->writesize)
-+		return cs752x_nand_hwecc_op(h, &p);
-+
-+	/* The register engine starts a reset command in write mode. */
-+	if (!p.data && p.ncmds == 1 && p.command == NAND_CMD_RESET)
-+		write = true;
-+	return cs752x_nand_pio(h, &p, buf, len, write);
-+}
-+
-+static const struct nand_op_parser_pattern cs752x_nand_patterns[] = {
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(false, 5),
-+			       NAND_OP_PARSER_PAT_DATA_OUT_ELEM(false, NCNT_EMPTY_DATA),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(true, 5),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true),
-+			       NAND_OP_PARSER_PAT_DATA_IN_ELEM(false, NCNT_EMPTY_DATA)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(false),
-+			       NAND_OP_PARSER_PAT_ADDR_ELEM(true, 5),
-+			       NAND_OP_PARSER_PAT_CMD_ELEM(true),
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(true)),
-+	NAND_OP_PARSER_PATTERN(cs752x_nand_exec_subop,
-+			       NAND_OP_PARSER_PAT_WAITRDY_ELEM(false)),
-+};
-+
-+static const struct nand_op_parser cs752x_nand_op_parser = {
-+	.patterns = cs752x_nand_patterns,
-+	.npatterns = ARRAY_SIZE(cs752x_nand_patterns),
-+};
-+
-+static int cs752x_nand_exec_op(struct nand_chip *chip,
-+			       const struct nand_operation *op, bool check_only)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	unsigned int i;
-+	int ret;
-+
-+	if (!check_only && READ_ONCE(h->detached))
-+		return -ENODEV;
-+
-+	if (!op->ninstrs || (op->cs && !(check_only && op->cs == UINT_MAX)))
-+		return -EOPNOTSUPP;
-+
-+	for (i = 0; i < op->ninstrs; i++) {
-+		const struct nand_op_instr *instr = &op->instrs[i];
-+
-+		switch (instr->type) {
-+		case NAND_OP_ADDR_INSTR:
-+			if (!instr->ctx.addr.naddrs || instr->ctx.addr.naddrs > 5)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_DATA_OUT_INSTR:
-+			if (instr->ctx.data.len % sizeof(u32))
-+				return -EOPNOTSUPP;
-+			fallthrough;
-+		case NAND_OP_DATA_IN_INSTR:
-+			if (!instr->ctx.data.len ||
-+			    instr->ctx.data.len > NCNT_EMPTY_DATA)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_WAITRDY_INSTR:
-+			if (!instr->ctx.waitrdy.timeout_ms)
-+				return -EOPNOTSUPP;
-+			break;
-+		case NAND_OP_CMD_INSTR:
-+			/* The PIO path resets the FSM between command sequences. */
-+			if (instr->ctx.cmd.opcode == NAND_CMD_READCACHESEQ ||
-+			    instr->ctx.cmd.opcode == NAND_CMD_READCACHEEND)
-+				return -EOPNOTSUPP;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
-+	ret = nand_op_parser_exec_op(chip, &cs752x_nand_op_parser, op, true);
-+	if (ret || check_only)
-+		return ret;
-+
-+	return nand_op_parser_exec_op(chip, &cs752x_nand_op_parser, op, false);
-+}
-+
-+static int cs752x_nand_read_page_hwecc(struct nand_chip *chip, u8 *buf,
-+				       int oob_required, int page)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	int ret;
-+
-+	h->use_hwecc = true;
-+	ret = nand_read_page_op(chip, page, 0, buf, mtd->writesize);
-+	h->use_hwecc = false;
-+	if (ret)
-+		return ret;
-+	ret = hamming_correct(h, buf, page);
-+	if (ret == -ETIMEDOUT)
-+		cs752x_nand_reset_fsm(h);
-+	return ret;
-+}
-+
-+static int cs752x_nand_write_page_hwecc(struct nand_chip *chip, const u8 *buf,
-+					int oob_required, int page)
-+{
-+	struct cs752x_nand_host *h = to_host(chip);
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	int ret;
-+
-+	h->use_hwecc = true;
-+	ret = nand_prog_page_op(chip, page, 0, buf, mtd->writesize);
-+	h->use_hwecc = false;
-+	return ret;
-+}
-+
-+static int cs752x_nand_attach_chip(struct nand_chip *chip)
-+{
-+	struct mtd_info *mtd = nand_to_mtd(chip);
-+	struct cs752x_nand_host *h = to_host(chip);
-+	int ecc_total, ret;
-+	u32 mode;
-+
-+	/* The data port transfers four bytes per register write on an x8 bus. */
-+	if (chip->options & NAND_BUSWIDTH_16 ||
-+	    mtd->writesize + mtd->oobsize > NCNT_EMPTY_DATA ||
-+	    mtd->writesize % sizeof(u32) || mtd->oobsize % sizeof(u32))
-+		return -EOPNOTSUPP;
-+
-+	switch (mtd->writesize) {
-+	case SZ_512:
-+		mode = FLASH_TYPE_NAND_512;
-+		break;
-+	case SZ_2K:
-+		mode = FLASH_TYPE_NAND_2K;
-+		break;
-+	case SZ_4K:
-+		/* CS7542 uses a distinct encoding for 224-byte spare areas. */
-+		mode = mtd->oobsize == 224 ? FLASH_TYPE_NAND_4K_224 : FLASH_TYPE_NAND_4K;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+	cs752x_set_flash_type(h, mode);
-+
-+	chip->ecc.read_page_raw = nand_monolithic_read_page_raw;
-+	chip->ecc.write_page_raw = nand_monolithic_write_page_raw;
-+
-+	switch (chip->ecc.engine_type) {
-+	case NAND_ECC_ENGINE_TYPE_NONE:
-+	case NAND_ECC_ENGINE_TYPE_SOFT:
-+		ret = check_flash_ctrl_status(h);
-+		if (ret)
-+			return ret;
-+		reset_ecc_bch_registers(h);
-+		return 0;
-+	case NAND_ECC_ENGINE_TYPE_ON_HOST:
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
++++ b/arch/arm/boot/dts/apple/s5l8940x-iphone4s.dts
+@@ -0,0 +1,801 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
++/*
++ * Apple iPhone 4S -- iPhone4,1 / N94AP / S5L8940X (Apple A5, the original
++ * 45 nm part).
++ *
++ * Every address, interrupt and pin below was read out of the iPhone 4S's
++ * own Apple DeviceTree (DeviceTree.n94ap.img3, 12H321, decrypted with the
++ * build's public keys by tools/n94-extract-firmware.py, which writes it out
++ * as build/n94/firmware-12H321/adt.txt), not carried over from the iPads.
++ * The 4S is the iPad 2's SoC in a phone: the same AIC (0x3f200000), UART0
++ * (0x32500000) and UART3, GPIO block, PMGR, watchdog's 24 MHz counter,
++ * PL310 and its CIF, USB OTG PHY (0x36000000) and dwc2 (0x36100000), and
++ * the same Cortex-A9 pair.
++ *
++ * What is the 4S's own, checked against the ADT:
++ *
++ *   - the PMU is a Dialog D1881 ("pmu,d1881") at i2c0 0x74, not the iPads'
++ *     D1946.  It takes the same 8-bit register address and has the same GPIO
++ *     layout (0x61 + n, eleven pins), so apple-pmu-i2c.c binds it and its
++ *     registers dump at boot; the digitizer's two LDOs are described below.
++ *     Its own charger encoding, its WLED string enables and its shutdown
++ *     sequence are not reversed yet, so backlight, charging, poweroff and the
++ *     buttons' PMU wake events still wait.
++ *   - the display is a 640x960 portrait panel ("lcd,pinot" behind mipi-dsim)
++ *     on the CLCD at 0x3a100000, not the iPads' landscape scanout
++ *   - the buttons are SoC GPIO 0..4 (Home 0, Hold 1, volume down 2, volume up
++ *     3, the ringer/mute switch 4) -- the ADT's /buttons, encoded
++ *     (port << 8) | pin with eight pins to a port
++ *   - Wi-Fi is a Broadcom combo on EHCI/HSIC port 3 (ADT usb-ehci/wlan,
++ *     vendor 0x05ac product 0x12a0), as the mini's BCM4334 is, not SDIO as
++ *     the iPad 2's BCM4329; its Bluetooth half is on UART3
++ *   - the touch digitizer is "multi-touch,n94" on SPI1: reset SoC GPIO 39,
++ *     chip select GPIO 159, its attention line GPIO 21 (the ADT's
++ *     interrupt-parent is the GPIO block and its single interrupt is 0x15),
++ *     its power the D1881's LDO 19 + LDO 12 and its 32 kHz clock the D1881's
++ *     GPIO 0.  All of that is described below; what is not is its firmware
++ *     (Apple's, not in this repository): ./cascadia n94 mtprops reads it out of
++ *     the phone's own iOS into build/n94/keep, which every build lays over
++ *     the initramfs.  The file calls the personality N1F56,1, an N1 image
++ *     over the Z2 bootloader
++ *   - the audio codec is the same Cirrus CS42L63 at i2c0 0x4a, with the
++ *     TS3A8235 headset switch at 0x3b
++ *   - the sensors are the iPad 2's family: AK8975B compass (i2c1 0x0e),
++ *     TSL2581 light sensor (i2c1 0x49), LIS331DLH accelerometer (i2c2 0x19)
++ *     and an "ap3gdl" gyro (i2c2 0x68)
++ *
++ * The framebuffer iBoot leaves is not in the static ADT (its /vram reg is
++ * zero; iBoot fills it at boot), and it is not the iPads' 0x9f6fc000: the
++ * 4S's controller scans 0x9f8f4000.  That is measured, not assumed -- the
++ * A5 display controller's window 0 base register (CLCD + 0x44, 0x3a104044)
++ * reads 0x9f8f4000 on this board, filling that address with green paints
++ * the panel, and filling 0x9f6fc000 painted nothing.  The panel mode is
++ * 640x960 too: CLCD + 0x50/0x58/0x70 read 0x028003c0 (640 << 16 | 960).
++ * The loader reads the same register at boot (pongo/linux_boot.c) so its
++ * status lines land wherever iBoot put the frame.
++ *
++ * Boot protocol (32-bit ARM): r0 = 0, r1 = ~0, r2 = <dtb physical address>
++ */
++
++/dts-v1/;
++
++/ {
++	compatible = "apple,n94ap", "apple,s5l8940x", "apple,arm";
++	model = "Apple iPhone 4S (iPhone4,1)";
++	#address-cells = <1>;
++	#size-cells = <1>;
++	interrupt-parent = <&aic>;
++
++	aliases {
++		serial0 = &uart0;
++		serial3 = &uart3;
++	};
++
++	chosen {
++		/*
++		 * As the iPads' (p105ap.dts and k93ap.dts say why each one is
++		 * there), with the gadget's MACs in the iPhone 4S's own family
++		 * so a host that has seen an iPad keeps an interface name per
++		 * device.  earlycon on the 30-pin connector's UART0: that is
++		 * the only console until the panel and the USB gadget are up.
++		 */
++		bootargs = "earlycon=s3c6400,0x32500000 keep_bootcon lpj=5000000 root=/dev/ram0 rw rootwait panic=10 loglevel=8 ignore_loglevel g_cdc.host_addr=02:94:00:00:00:01 g_cdc.dev_addr=02:94:00:00:00:02 iomem=relaxed";
++		/* the loader patches both (scripts/assemble.py) */
++		linux,initrd-start = <0x88000000>;
++		linux,initrd-end   = <0x88000000>;
++	};
++
++	/* 512 MiB from 0x80000000; the framebuffer iBoot leaves sits above
++	 * this, at the top of DRAM. */
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x80000000 0x1f6fc000>;
++	};
++
++	reserved-memory {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		/* 640 x 960 x 4 = 2.4 MiB, at iBoot's address (above this RAM
++		 * node's end, so Linux never allocates over it) */
++		fb_region: framebuffer@9f8f4000 {
++			reg = <0x9f8f4000 0x258000>;
++			no-map;
++		};
++
++		/* a core leaves reset at physical 0, an alias of this page;
++		 * platsmp.c keeps its trampoline here */
++		cpu_reset_page: cpu-reset@80000000 {
++			reg = <0x80000000 0x1000>;
++			no-map;
++		};
++	};
++
++	/* iBoot's scanout, as it leaves it: the 4S's panel is portrait
++	 * 640x960, one line 640 x 4 bytes, at the controller's own base. */
++	framebuffer0: framebuffer@9f8f4000 {
++		compatible = "simple-framebuffer";
++		reg = <0x9f8f4000 0x258000>;
++		width = <640>;
++		height = <960>;
++		stride = <2560>;
++		format = "a8r8g8b8";
++		memory-region = <&fb_region>;
++		status = "okay";
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++		apple,cpu-reset-page = <&cpu_reset_page>;
++
++		/* MPIDR 0x80000900, the S5L8940X's cluster id 9 (as the iPad
++		 * 2's; the mini's 32 nm part is 0xa).  The ADT's
++		 * function-enable_core masks are 1 and 2. */
++		cpu0: cpu@900 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a9";
++			reg = <0x900>;
++			enable-method = "apple,pmgr-core";
++		};
++
++		cpu1: cpu@901 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a9";
++			reg = <0x901>;
++			enable-method = "apple,pmgr-core";
++		};
++	};
 +
 +	/*
-+	 * The hardware also has Hamming-512 and BCH engines. This driver
-+	 * implements the Hamming-256 format used by the existing flash.
++	 * The PL310 and Apple's CIF beside it, as on the other A5s.  The 4S's
++	 * ADT gives the same block at 0x3e000000 with the CIF's second range
++	 * at 0x3fd00000; latencies and prefetch are the iPad 2's, which turn
++	 * the L2 on and copy at ~580 MB/s (docs/research/p105-mesa.md M46).
 +	 */
-+	if ((mtd->writesize != SZ_2K && mtd->writesize != SZ_4K) ||
-+	    (mtd->oobsize != 64 && mtd->oobsize != 128) ||
-+	    (chip->ecc.placement != NAND_ECC_PLACEMENT_UNKNOWN &&
-+	     chip->ecc.placement != NAND_ECC_PLACEMENT_OOB) ||
-+	    (chip->ecc.algo != NAND_ECC_ALGO_UNKNOWN &&
-+	     chip->ecc.algo != NAND_ECC_ALGO_HAMMING) ||
-+	    (chip->ecc.size && chip->ecc.size != 256) ||
-+	    (chip->ecc.strength && chip->ecc.strength != 1))
-+		return -EINVAL;
++	l2: cache-controller@3e000000 {
++		compatible = "arm,pl310-cache";
++		reg = <0x3e000000 0x1000>, <0x3fd00000 0x2000>;
++		cache-unified;
++		cache-level = <2>;
++		arm,tag-latency = <2 2 1>;
++		arm,data-latency = <2 2 1>;
++		arm,shared-override;
++		arm,full-line-zero-disable;
++		arm,dynamic-clock-gating = <1>;
++		arm,standby-mode = <0>;
++		prefetch-data = <1>;
++		prefetch-instr = <1>;
++		arm,prefetch-offset = <5>;
++		status = "okay";
++	};
 +
-+	ecc_total = mtd->writesize / 256 * 3;
-+	/* The standard Hamming layout reserves the last 24 or 48 OOB bytes. */
-+	if (ecc_total > (mtd->oobsize == 64 ? 24 : 48))
-+		return -EINVAL;
++	uart_clk: clock-24000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++
++	refclk24mhz: refclk24mhz {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++
 +	/*
-+	 * The page callbacks generate and write ECC for every step. Partial
-+	 * programming needs to leave the ECC of untouched steps erased so a
-+	 * later write can program their data and ECC together.
++	 * The digitizer's 32 kHz clock, which is not a SoC clock on this board:
++	 * the ADT's function-clock_enable for the multi-touch node is PMU GPIO0,
++	 * i.e. the D1881's clock output behind register 0x61.  What gates it is
++	 * the pmu's touch_32k power switch, so this node only tells the driver
++	 * the rate; enabling the switch is what starts the clock.  (The iPads
++	 * make this clock in their PWM block instead -- p105ap.dts touchclk.)
 +	 */
-+	chip->options |= NAND_NO_SUBPAGE_WRITE;
-+	chip->ecc.placement = NAND_ECC_PLACEMENT_OOB;
-+	chip->ecc.algo = NAND_ECC_ALGO_HAMMING;
-+	chip->ecc.size = 256;
-+	chip->ecc.bytes = 3;
-+	chip->ecc.strength = 1;
++	touchclk: clock-32768 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <32768>;
++	};
 +
-+	h->ecc_calc = kzalloc(mtd->oobsize, GFP_KERNEL);
-+	h->ecc_code = kzalloc(mtd->oobsize, GFP_KERNEL);
-+	if (!h->ecc_calc || !h->ecc_code)
-+		return -ENOMEM;
++	/*
++	 * The ADT's /buttons: Home GPIO 0, Hold 1, volume down 2, volume up 3
++	 * and the ringer switch 4, all active low.  p105-keys does with them
++	 * what it does on the iPads once the PMU can reach the backlight;
++	 * until then the input events are still there for userspace.
++	 */
++	gpio-keys {
++		compatible = "gpio-keys";
++		autorepeat;
 +
-+	mtd_set_ooblayout(mtd, nand_get_large_page_hamming_ooblayout());
++		home {
++			label = "Home";
++			gpios = <&gpio 0 1>;
++			linux,code = <172>;
++			debounce-interval = <20>;
++		};
 +
-+	chip->ecc.read_page	 = cs752x_nand_read_page_hwecc;
-+	chip->ecc.write_page	 = cs752x_nand_write_page_hwecc;
++		hold {
++			label = "Hold";
++			gpios = <&gpio 1 1>;
++			linux,code = <116>;
++			debounce-interval = <20>;
++		};
 +
-+	return 0;
-+}
++		volume-down {
++			label = "Volume Down";
++			gpios = <&gpio 2 1>;
++			linux,code = <114>;
++			debounce-interval = <20>;
++		};
 +
-+static const struct nand_controller_ops cs752x_nand_controller_ops = {
-+	.attach_chip = cs752x_nand_attach_chip,
-+	.exec_op = cs752x_nand_exec_op,
++		volume-up {
++			label = "Volume Up";
++			gpios = <&gpio 3 1>;
++			linux,code = <115>;
++			debounce-interval = <20>;
++		};
++
++		ringer-switch {
++			label = "Ringer Switch";
++			gpios = <&gpio 4 1>;
++			linux,input-type = <5>;
++			linux,code = <14>;
++			debounce-interval = <50>;
++		};
++	};
++
++	soc: soc@30000000 {
++		compatible = "simple-bus";
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges = <0x0 0x30000000 0x10000000>;
++
++		aic: interrupt-controller@f200000 {
++			compatible = "aic,1";
++			reg = <0xf200000 0x10000>;
++			interrupt-controller;
++			#interrupt-cells = <1>;
++			#address-cells = <0>;
++			apple,main-cpus = <2>;
++		};
++
++		/* 28 ports of 8, IRQ 119, as on the iPads */
++		gpio: gpio@fa00000 {
++			compatible = "apple,s5l8940x-gpio";
++			reg = <0xfa00000 0x100000>;
++			interrupts = <119>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			#address-cells = <0>;
++			pin-count = <224>;
++			interrupt-groups = <1>;
++			status = "okay";
++		};
++
++		/*
++		 * The NAND: Apple's H2FMI driving the phone's PPN packages.  Six
++		 * windows in the ADT's own order -- FMI, FMC, ECC for bus 0, then
++		 * the same for bus 1 (ADT /arm-io/flash-controller0: reg
++		 * 0x1200000/0x1240000/0x1280000 and 0x1300000/0x1340000/0x1380000,
++		 * interrupts 33 and 34, one per bus).  The ADT's own child node
++		 * calls the part "nand"/"disk" and gives it ppn-ftl-ver 2,
++		 * ppn-device 0 and boot-from-nand 1, so this phone's flash is PPN,
++		 * not the iPad 2's raw NAND: the PPN controller is what drives it
++		 * (dts/n94ap-nand-rw.dts), and this node stays the read-only
++		 * H2FMI driver.
++		 *
++		 * The clock gates (ADT clock-gates 59, 61, 60, 62 -- PMGR
++		 * 0x3f1010c4..d0) are iBoot's: it booted iOS off this flash and
++		 * leaves the block clocked and the bus in DDR.  The driver does
++		 * not switch them, because the state it would have to restore
++		 * afterwards is not known -- a NAND reset drops the PPN to SDR and
++		 * only a reboot through iBEC gets DDR back.
++		 *
++		 * Read-only: mtd-apple-h2fmi.c has an opcode allowlist with no
++		 * program and no erase on it.  See docs/research/p105-nand.md.
++		 */
++		nand: flash-controller@1200000 {
++			compatible = "apple,s5l8940x-fmi";
++			reg = <0x1200000 0x1000>,	/* FMI0 */
++			      <0x1240000 0x1000>,	/* FMC0 */
++			      <0x1280000 0x1000>,	/* ECC0 */
++			      <0x1300000 0x1000>,	/* FMI1 */
++			      <0x1340000 0x1000>,	/* FMC1 */
++			      <0x1380000 0x1000>;	/* ECC1 */
++			interrupts = <33>, <34>;
++			status = "okay";
++		};
++
++		/* UART5 carries the bq27540's HDQ bus (ADT uart5/gas-gauge). */
++		battery: hdq@2a00000 {
++			compatible = "apple,s5l8940x-hdq-battery";
++			reg = <0x2a00000 0x1000>;
++			status = "okay";
++		};
++
++		/* UART0: the 30-pin connector's serial console (ADT uart0,
++		 * "boot-console"). */
++		uart0: serial@2500000 {
++			compatible = "apple,s5l-uart", "samsung,s3c6400-uart";
++			reg = <0x2500000 0x1000>;
++			interrupts = <21>;
++			clocks = <&uart_clk>, <&uart_clk>;
++			clock-names = "uart", "clk_uart_baud0";
++			status = "okay";
++		};
++
++		/*
++		 * UART3: the Wi-Fi combo's Bluetooth half (ADT uart3/bluetooth,
++		 * "bluetooth,n88", vendor 0x05ac product 0x12a0).  Its reset
++		 * is a PMU GPIO (event_name-gpio10 "bluetooth"), so it waits
++		 * for the D1881 driver; the port is described for then.
++		 */
++		uart3: serial@2800000 {
++			compatible = "apple,s5l8940x-uart", "apple,s5l-uart",
++				     "samsung,s3c6400-uart";
++			reg = <0x2800000 0x1000>;
++			interrupts = <24>;
++			clocks = <&uart_clk>, <&uart_clk>;
++			clock-names = "uart", "clk_uart_baud0";
++			status = "disabled";
++
++			bluetooth {
++				compatible = "brcm,bcm4330-bt";
++				max-speed = <3000000>;
++				status = "disabled";
++			};
++		};
++
++		/*
++		 * SPI1 and the digitizer (ADT spi1/multi-touch,
++		 * "multi-touch,n94"): reset GPIO 39 and chip select GPIO 159
++		 * from the ADT's OIPG records 0x0407 and 0x1307, attention
++		 * GPIO 21, IRQ 29 at the AIC.
++		 *
++		 * Its 32 kHz clock is the D1881's GPIO 0 (the ADT's
++		 * function-clock_enable) and its power the D1881's LDO 15 and
++		 * LDO 19, both of which the pmu node below exposes; the driver
++		 * (apple-z2.c) turns them on in that order and waits before the
++		 * reset.  docs/n94-bringup.md.
++		 */
++		spi1: spi@2100000 {
++			compatible = "apple,s5l8940x-spi";
++			reg = <0x2100000 0x1000>;
++			interrupts = <29>;
++			clocks = <&spi1_ps>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "okay";
++
++			touch@0 {
++				compatible = "apple,z2-multitouch";
++				reg = <0>;
++				spi-max-frequency = <5000000>;
++				/*
++				 * The ADT's OIPG records are (port << 8) | pin and a
++				 * pad is port * 8 + pin: function-reset 0x0407 is
++				 * port 4 pin 7 = GPIO 39, function-enable_cs
++				 * 0x1307 is port 19 pin 7 = GPIO 159.  The same
++				 * encoding on this tree's other boards gives the
++				 * iPad 2's speaker enable 0x0407 = GPIO 39
++				 * (docs/research/k93-audio.md), the iPad 2's touch
++				 * 0x1105/0x1307 = 141/159 and the iPad 3's
++				 * 0x1407/0x0907 = 167/79, all of which work.  Read
++				 * the other way round -- which is how this tree
++				 * first had it -- the reset landed on GPIO 60 and
++				 * the CS on GPIO 75, unrelated pads: the digitizer
++				 * was never selected and never released from reset,
++				 * and answered every transfer with zeros.
++				 */
++				reset-gpios = <&gpio 39 0>;
++				cs-gpios = <&gpio 159 0>;
++				irq-gpios = <&gpio 21 1>;
++				/*
++				 * The panel's y counts up from the bottom, so the
++				 * kernel has to complement it.  Measured on the 4S
++				 * 2026-12-06: with this property absent, taps on the
++				 * keyboard drawn at the bottom of the screen arrived
++				 * as ABS_Y 415..1125, the top quarter, and top and
++				 * bottom of the terminal behaved the other way round
++				 * (every tap of 900 captured in /tmp/ev0.bin).
++				 * p105ap.dts carries the same property for the same
++				 * reason, from its own corner measurements.
++				 */
++				touchscreen-inverted-y;
++				hv-supply = <&touch_ana>;
++				core-supply = <&touch_ldo>;
++				pmuclk-supply = <&touch_32k>;
++				clocks = <&touchclk>;
++				status = "okay";
++			};
++		};
++
++		/*
++		 * SPI1's power-state switch in PMGR -- device-clocks index 58,
++		 * clock-gates id 68, the same A5 block the iPads use
++		 * (p105ap.dts spi1_ps).  The SPI driver enables it as its clock.
++		 */
++		spi1_ps: spi1-ps@f1010e8 {
++			compatible = "apple,s5l8940x-pmgr-clk-gate";
++			#clock-cells = <0>;
++			reg = <0xf1010e8 0x4>;
++			clocks = <&refclk24mhz>;
++			clock-output-names = "spi1_ps";
++		};
++
++		/* The 24 MHz counter in the watchdog block: the clocksource,
++		 * sched_clock and delay timer (apple_wdt_clkevt.c). */
++		wdt: timer@f103020 {
++			compatible = "apple,s5l8940x-wdt-timer";
++			reg = <0xf103020 0x10>;
++			interrupts = <4>;
++			clock-frequency = <24000000>;
++			status = "okay";
++		};
++
++		/* Not driven; platsmp.c maps it to start CPU1 (PMGR +0x1214,
++		 * +0x1220, the ADT's function-enable_core). */
++		pmgr: power-management@f100000 {
++			compatible = "apple,s5l8940x-pmgr", "syscon";
++			reg = <0xf100000 0x7000>;
++			status = "disabled";
++		};
++
++		/*
++		 * USB.  The OTG PHY and the dwc2 gadget as on the iPads; the
++		 * 4S's ADT tunes the PHY with uotgtune1-device 0x349 and
++		 * uotgtune2-device 0xf13 (the iPad 2's 0x349/0xf13), and on a
++		 * USB boot the driver keeps what iBoot set.  The same port is
++		 * the console and the network (g_cdc), which is how Linux is
++		 * driven on the 4S.
++		 */
++		otgphy: phy@6000000 {
++			compatible = "apple,s5l8940x-otgphy";
++			reg = <0x6000000 0x1000>,	/* otgphyctrl */
++			      <0xf108000 0x1000>;	/* usb-complex */
++			#phy-cells = <1>;
++			/*
++			 * The combo's REG_ON.  On the iPads it is a PMU GPIO, which
++			 * is why the PHY takes it as a regulator; on this board it
++			 * is a SoC GPIO -- the ADT's wlan function-device_reset is
++			 * 0x000a, i.e. port 0 pin 10 -- so wlan_reg_on below is a
++			 * fixed regulator on that pin.  Its boot ROM needs nothing
++			 * else: there is no function-clock_enable on this wlan node
++			 * (the chip has its own crystal), unlike the iPads'.
++			 */
++			hsic-supply = <&wlan_reg_on>;
++			status = "okay";
++		};
++
++		dwc2: usb@6100000 {
++			compatible = "apple,s5l8940x-dwc2", "snps,dwc2";
++			reg = <0x6100000 0x10000>;
++			interrupts = <11>;
++			phys = <&otgphy 0>;
++			phy-names = "usb2-phy";
++			dr_mode = "peripheral";
++			g-rx-fifo-size = <512>;
++			g-np-tx-fifo-size = <128>;
++			g-tx-fifo-size = <128 128 128 128 128 128 128 128>;
++			status = "okay";
++		};
++
++		/*
++		 * EHCI/HSIC port 3 is the Wi-Fi combo (ADT usb-ehci/wlan, port 3,
++		 * port-type 3; HCSPARAMS reports three ports, so ehci-hcd scans
++		 * it).  Its power is the PMU's wlan_reg_on, taken by the host PHY
++		 * as hsic-supply.
++		 *
++		 * apple,hsic-ports = 0x4 is bit 2 = port 3, the iPads' value: an
++		 * HSIC port needs 20 ms to end a reset, not the 1 ms a wired port
++		 * does (ehci-hub.c reads the mask).
++		 */
++		ehci: usb@6400000 {
++			compatible = "apple,s5l8940x-ehci", "generic-ehci";
++			reg = <0x6400000 0x10000>;
++			interrupts = <12>;
++			phys = <&otgphy 1>;
++			phy-names = "usb";
++			apple,hsic-ports = <0x4>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "okay";
++
++			/*
++			 * The combo on that port, so the USB core has a node to
++			 * hand it (usb_of_get_device_node matches the child's reg
++			 * against the port number).  brcmfmac takes the two
++			 * out-of-band lines from it: the started firmware answers
++			 * nothing until it has seen the host wake (HOST_READY low
++			 * and high once), and tells the host it is ready on
++			 * DEVICE_READY.  ADT wlan function-host_ready is port 7
++			 * pin 5, GPIO 61, and function-device_ready port 7 pin 3,
++			 * GPIO 59 -- either side of the digitizer's reset, 60.
++			 */
++			wifi@3 {
++				compatible = "usb05ac,12a0";
++				reg = <3>;
++				apple,host-ready-gpios = <&gpio 61 0>;
++				apple,device-ready-gpios = <&gpio 59 0>;
++			};
++		};
++
++		/*
++		 * The GPU's two power states, straight out of the 4S's own device
++		 * tree: scripts/adt-pmgr-map.py on build/n94/firmware-12H321/
++		 * DeviceTree.n94ap.img3.dec names GFX_SYS-CLK at 0x3f101024 (clock
++		 * id 30) and GFX-CLK at 0x3f101028 (id 31), and gives the SGX's own
++		 * gate, id 92, no register at all -- these two are its parents, the
++		 * same pair the iPad 2 uses (p105ap.dts gfx_sys_ps/gfx_ps).
++		 * apple-sgx enables them in this order, as its power-on.
++		 *
++		 * They were missing, and the node below bound and then read
++		 * CORE_ID 0x00000000 ("is not an SGX543 -- powered?", on the 4S
++		 * 2026-12-06): the driver's power-on is exactly this clock enable,
++		 * so with no clocks it switched nothing on and saw a dead GPU.
++		 * With them the same boot prints "SGX543MP2 rev 1.2.2, 2 core(s)
++		 * up, clocks on", /dev/dri/card0 appears, the microkernel starts,
++		 * and a debugfs `fill` recolours the panel's framebuffer.
++		 */
++		gfx_sys_ps: gfx-sys-ps@f101024 {
++			compatible = "apple,s5l8940x-pmgr-clk-gate";
++			#clock-cells = <0>;
++			reg = <0xf101024 0x4>;
++			clocks = <&refclk24mhz>;
++			clock-output-names = "gfx_sys_ps";
++		};
++
++		gfx_ps: gfx-ps@f101028 {
++			compatible = "apple,s5l8940x-pmgr-clk-gate";
++			#clock-cells = <0>;
++			reg = <0xf101028 0x4>;
++			clocks = <&refclk24mhz>;
++			clock-output-names = "gfx_ps";
++		};
++
++		/* PowerVR SGX543MP2.  The 4S's own ADT (build/n94/firmware-12H321/
++		 * adt.txt, "compatible = gpu,s5l8940x") gives reg 0x05100000 size
++		 * 0x18000, IRQ 49, brn_31195 = 1 and power gate 92; its second
++		 * window, 0x0f10b000, reads all zero and is left out, as on the
++		 * iPad 2.  Six 16 KiB banks: 0 is broadcast and WRITE-ONLY (a read
++		 * hangs the bus), 1 is the master, 2 + n is core n.  Power is the
++		 * two PMGR states above, GFX_SYS then GFX, which the driver enables
++		 * in that order (drivers/gpu/drm/apple-sgx,
++		 * docs/research/p105-gpu.md).
++		 *
++		 * This node was missing, and that is why the display never came
++		 * up: the driver is in the kernel and registers itself, but it had
++		 * nothing to bind to, so no card was created -- no /dev/dri, and so
++		 * no KMS for labwc on top of it, while the console kept running on
++		 * the simple-framebuffer. */
++		sgx: gpu@5100000 {
++			compatible = "apple,s5l8940x-sgx";
++			reg = <0x5100000 0x18000>;
++			interrupts = <49>;
++			clocks = <&gfx_sys_ps>, <&gfx_ps>;
++			clock-names = "gfx_sys", "gfx";
++			apple,brn-31195;
++			status = "okay";
++		};
++
++		/* The display controller iBoot leaves scanning out the boot
++		 * framebuffer (ADT arm-io/clcd).  Nothing here programs it;
++		 * the simple-framebuffer above is what shows the console. */
++		display-controller@a104000 {
++			compatible = "apple,s5l8940x-clcd";
++			reg = <0xa104000 0x1000>, <0x9200000 0x1000>;
++			status = "okay";
++		};
++
++		/*
++		 * i2c0: the D1881 PMU at 0x74 and the CS42L63 codec at 0x4a
++		 * (ADT i2c0).  The PMU's register map is not in this tree yet,
++		 * so its node is described and disabled rather than bound to
++		 * the D1946 driver, whose register layout is a different
++		 * chip's -- writing one chip's registers to another is how a
++		 * PMU gets a board into a state iBoot cannot leave.
++		 */
++		i2c0: i2c@3200000 {
++			compatible = "apple,s5l8940x-i2c";
++			reg = <0x3200000 0x1000>;
++			clock-frequency = <100000>;
++			interrupts = <18>;
++			clocks = <&refclk24mhz>;
++			clock-names = "i2c";
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "okay";
++
++			/*
++			 * The D1881.  It takes an 8-bit register address and its GPIO n
++			 * is at 0x61 + n, eleven of them (the ADT's gpio-pin-config has
++			 * eleven entries) -- apple-pmu-i2c.c has the reading.
++			 *
++			 * Not here yet, and why:
++			 *  - no system-power-controller: the D1946's shutdown sequence is
++			 *    a different chip's, and the D1881's is not reversed yet
++			 *  - no backlight: the panel is already lit by the strings iBoot
++			 *    set up (0x3a..0x3c read 0x0a/0x0f/0x0e, and the bit the kext
++			 *    calls the string enable, 0x10, is clear in all three), so
++			 *    writing there would be a guess at what keeps it lit
++			 *  - no charger: 0x3d reads 0x99 here, not the D1946's input
++			 *    limit, so the encoding is this chip's own and unverified
++			 */
++			pmu: pmu@74 {
++				compatible = "apple,pmu-d1881";
++				reg = <0x74>;
++				gpio-controller;
++				#gpio-cells = <2>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				charger {
++					compatible = "apple,pmu-d1881-charger";
++				};
++
++				/*
++				 * The digitizer's rails, by the ADT's own indices:
++				 * function-power_ldo is 0x13 (flags 0x02 plus LDO 19) and
++				 * function-power_xxx 0x0c (LDO 12).  AppleD1881PMU's LDO
++				 * table (0x80ceeed0) gives LDO 19 register 0x23 bit 0x40,
++				 * LDO 12 register 0x22 bit 0x04 and LDO 15 register 0x22
++				 * bit 0x02.
++				 *
++				 * iOS itself, read out of `AppleRegisterDump` on this very
++				 * phone's 7.1.2 with the digitizer running (2026-12-06),
++				 * holds 0x22 = 0x2b and 0x23 = 0xe0: LDO 15 and LDO 19 on,
++				 * **LDO 12 off** -- the ADT's function-power_xxx is enabled
++				 * and nothing this chip needs comes of it.  So only LDO 15
++				 * and LDO 19 are switched here; LDO 12 was this tree's
++				 * addition and is left as iBoot leaves it.
++				 *
++				 * Nothing enables them until the digitizer's driver does.
++				 * (The voltage registers are 0x2e..0x38 here, one lower
++				 * than the D1946's 0x2f..0x39.)
++				 */
++				touch_ana: touch_ana@22 {
++					compatible = "apple,pmu-pwrsw";
++					reg = <0x22>;
++					mask = <0x02>;
++					enable = <0x02>;
++				};
++
++				touch_ldo: touch_ldo@23 {
++					compatible = "apple,pmu-pwrsw";
++					reg = <0x23>;
++					mask = <0x40>;
++					enable = <0x40>;
++				};
++
++				/*
++				 * The digitizer's 32 kHz clock: PMU GPIO0's line, register
++				 * 0x61 (the ADT's function-clock_enable for the multi-touch
++				 * node is GPIO0).
++				 *
++				 * iBoot leaves 0x10 there; iOS, read live on this phone's
++				 * 7.1.2 with the digitizer working (2026-12-06), holds
++				 * **0x51**: bit 6 selects the PMU's 32 kHz clock-out mode,
++				 * exactly as the iPad 3's D1946 does ("0x51 from iBoot's
++				 * 0x11, mode bits 7:5 = 010", j1ap.dts).  Bit 0 is set with
++				 * it, so both are driven here and 0x61 matches iOS.
++				 * Nothing here says the pin's rate; the DT's fixup for that
++				 * is touchclk.
++				 */
++				touch_32k: touch_32k@61 {
++					compatible = "apple,pmu-pwrsw";
++					reg = <0x61>;
++					mask = <0x41>;
++					enable = <0x41>;
++				};
++
++				/*
++				 * The Wi-Fi combo's REG_ON: PMU GPIO 10, register 0x6b.
++				 *
++				 * The ADT's wlan function-device_reset is an OIPG record
++				 * whose payload after the tag is a little-endian u16,
++				 * (port << 8) | pin, eight pins to a port.  The 0x0f (OIPG)
++				 * records are SoC GPIOs, so the digitizer's `07 04` is
++				 * 0x0407 -- port 4 pin 7, GPIO 39 -- and its `07 13` is
++				 * 0x1307, port 19 pin 7, GPIO 159: the two pads that made
++				 * the chip answer on the board (2026-12-06).  Read the
++				 * bytes the other way round they are 60 and 75, unrelated
++				 * pads, which is how this tree first had them.  The 0x24
++				 * (Lump) records all name
++				 * a pin in 0..10, the D1881's range (pmu_exton 1, bb_on 2,
++				 * bb_usb_mux 3, battery_swi 5).  The wlan's is 0x24, pin 10.
++				 *
++				 * Bit 1 is the level, as on the iPads' D1946 (the mini's
++				 * REG_ON, 0x64 + 3, is mask/enable 0x02).  The live chip
++				 * reads 0x09 here -- the same value the mini's pin holds
++				 * before Linux raises it -- so setting bit 1 is the rail.
++				 */
++				wlan_reg_on: wlan_reg_on@6b {
++					compatible = "apple,pmu-pwrsw";
++					reg = <0x6b>;
++					mask = <0x02>;
++					enable = <0x02>;
++				};
++			};
++
++			headset-switch@3b {
++				compatible = "ti,ts3a8235";
++				reg = <0x3b>;
++				status = "disabled";
++			};
++
++			codec: codec@4a {
++				compatible = "cirrus,cs42l63";
++				reg = <0x4a>;
++				#sound-dai-cells = <0>;
++				status = "disabled";
++			};
++		};
++
++		/* arm-io/i2c1: the AK8975B compass at 0x0d (the ADT's reg; the
++		 * iPad 2's part is at 0x0e) and the TSL2581 light sensor at 0x49.
++		 * Both run off iBoot's rails and need no PMU support. */
++		i2c1: i2c@3300000 {
++			compatible = "apple,s5l8940x-i2c";
++			reg = <0x3300000 0x1000>;
++			clock-frequency = <100000>;
++			interrupts = <19>;
++			clocks = <&refclk24mhz>;
++			clock-names = "i2c";
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "okay";
++
++			magnetometer@d {
++				compatible = "asahi-kasei,ak8975";
++				reg = <0x0d>;
++				mount-matrix = "-1", "0", "0",
++					       "0", "-1", "0",
++					       "0", "0", "1";
++			};
++
++			light-sensor@49 {
++				compatible = "amstaos,tsl2581";
++				reg = <0x49>;
++			};
++		};
++
++		/*
++		 * arm-io/i2c2: the LIS331DLH accelerometer at 0x19 and the
++		 * "ap3gdl" gyro at 0x6a (the ADT also lists a gyro1 at 0x68; the
++		 * iPad 2's single part is at 0x68, so which of the two is the
++		 * L3G4200D is for the first boot's probe to say -- 0x6a is
++		 * described here).  The 4S's panel is portrait, so these keep
++		 * iOS's portrait axes: the matrix below turns the chip's into
++		 * the screen's (Home at the bottom).
++		 */
++		i2c2: i2c@3400000 {
++			compatible = "apple,s5l8940x-i2c";
++			reg = <0x3400000 0x1000>;
++			clock-frequency = <100000>;
++			interrupts = <20>;
++			clocks = <&refclk24mhz>;
++			clock-names = "i2c";
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "okay";
++
++			accelerometer@19 {
++				compatible = "st,lis331dlh-accel";
++				reg = <0x19>;
++				mount-matrix = "0", "-1", "0",
++					       "1", "0", "0",
++					       "0", "0", "1";
++			};
++
++			gyro@6a {
++				compatible = "st,l3g4200d-gyro";
++				reg = <0x6a>;
++				mount-matrix = "1", "0", "0",
++					       "0", "1", "0",
++					       "0", "0", "1";
++			};
++		};
++	};
 +};
-+
-+static void cs752x_nand_release(struct kref *refs)
-+{
-+	struct cs752x_nand_host *h = container_of(refs, typeof(*h), refs);
-+
-+	if (h->scanned)
-+		nand_cleanup(&h->chip);
-+	kfree(h->ecc_code);
-+	kfree(h->ecc_calc);
-+	of_node_put(h->flash);
-+	put_device(h->dev);
-+	kfree(h);
-+}
-+
-+static void cs752x_nand_put_host(void *data)
-+{
-+	struct cs752x_nand_host *h = data;
-+
-+	kref_put(&h->refs, cs752x_nand_release);
-+}
-+
-+static int cs752x_nand_mtd_get(struct mtd_info *mtd)
-+{
-+	struct cs752x_nand_host *h = to_host(mtd_to_nand(mtd));
-+
-+	if (READ_ONCE(h->detached))
-+		return -ENODEV;
-+	kref_get(&h->refs);
-+	return 0;
-+}
-+
-+static void cs752x_nand_mtd_put(struct mtd_info *mtd)
-+{
-+	cs752x_nand_put_host(to_host(mtd_to_nand(mtd)));
-+}
-+
-+static void cs752x_nand_detach(struct cs752x_nand_host *h)
-+{
-+	/* Drain chip operations before devres releases the registers and clocks. */
-+	guard(mutex)(&h->controller.lock);
-+	WRITE_ONCE(h->detached, true);
-+	/* Discard a cached page so detached readers cannot hit in the cache. */
-+	nand_get_data_buf(&h->chip);
-+}
-+
-+static int cs752x_nand_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs752x_nand_host *h;
-+	struct nand_chip *chip;
-+	struct mtd_info *mtd;
-+	struct reset_control *reset;
-+	struct clk *clk;
-+	u32 cs, mode;
-+	int err;
-+
-+	struct device_node *controller __free(device_node) =
-+		of_get_available_child_by_name(dev->of_node, "nand-controller");
-+	if (!controller)
-+		return -ENODEV;
-+
-+	if (of_property_present(controller, "cs-gpios"))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "GPIO chip selects are not supported\n");
-+
-+	if (of_get_available_child_count(controller) != 1)
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "one connected NAND target is supported\n");
-+
-+	struct device_node *flash __free(device_node) =
-+		of_get_next_available_child(controller, NULL);
-+	if (!flash || !of_node_name_eq(flash, "nand"))
-+		return dev_err_probe(dev, -ENODEV, "missing NAND chip node\n");
-+	err = of_property_read_u32(flash, "reg", &cs);
-+	if (err || cs > 1)
-+		return dev_err_probe(dev, -EINVAL, "invalid chip select\n");
-+
-+	h = kzalloc_obj(*h);
-+	if (!h)
-+		return -ENOMEM;
-+	kref_init(&h->refs);
-+	h->dev = get_device(dev);
-+	h->flash = of_node_get(flash);
-+	/* Unwind this reference after all resources used at remove time. */
-+	err = devm_add_action_or_reset(dev, cs752x_nand_put_host, h);
-+	if (err)
-+		return err;
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "AXI clock\n");
-+
-+	err = devm_clk_rate_exclusive_get(dev, clk);
-+	if (err)
-+		return dev_err_probe(dev, err, "hold the NAND clock rate\n");
-+
-+	reset = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset), "flash reset\n");
-+
-+	h->iobase_fl = devm_platform_ioremap_resource_byname(pdev, "regs");
-+	if (IS_ERR(h->iobase_fl))
-+		return PTR_ERR(h->iobase_fl);
-+
-+	cs752x_nand_reset_fsm(h);
-+	err = check_flash_ctrl_status(h);
-+	if (err)
-+		return err;
-+
-+	h->original_flash_type = fl_readl(h, FLASH_TYPE) &
-+				 (FLASH_TYPE_MODE_MASK | FLASH_TYPE_WIDTH_16);
-+	err = devm_add_action_or_reset(dev, cs752x_restore_flash_type, h);
-+	if (err)
-+		return err;
-+
-+	/* RESET and READID use explicit counts before geometry is known. */
-+	mode = h->original_flash_type & FLASH_TYPE_MODE_MASK;
-+	if (mode < FLASH_TYPE_NAND_512)
-+		mode = FLASH_TYPE_NAND_2K;
-+	cs752x_set_flash_type(h, mode);
-+
-+	/* Use the controller's default asynchronous bus timing. */
-+	fl_writel(h, FLASH_NF_TIMING, CS75XX_NAND_RESET_TIMING);
-+
-+	nand_controller_init(&h->controller);
-+	h->controller.ops = &cs752x_nand_controller_ops;
-+
-+	chip = &h->chip;
-+	mtd = nand_to_mtd(chip);
-+	chip->controller = &h->controller;
-+	h->cs = cs;
-+	nand_set_flash_node(chip, h->flash);
-+	nand_set_controller_data(chip, h);
-+	mtd->dev.parent = dev;
-+
-+	err = nand_scan(chip, 1);
-+	if (err)
-+		return dev_err_probe(dev, err, "NAND scan failed\n");
-+
-+	h->scanned = true;
-+	mtd->_get_device = cs752x_nand_mtd_get;
-+	mtd->_put_device = cs752x_nand_mtd_put;
-+	/* Register polling can sleep. Do not expose a panic-write path. */
-+	mtd->_panic_write = NULL;
-+
-+	err = mtd_device_register(mtd, NULL, 0);
-+	if (err) {
-+		cs752x_nand_detach(h);
-+		return err;
-+	}
-+
-+	platform_set_drvdata(pdev, h);
-+	return 0;
-+}
-+
-+static void cs752x_nand_remove(struct platform_device *pdev)
-+{
-+	struct cs752x_nand_host *h = platform_get_drvdata(pdev);
-+	int err;
-+
-+	cs752x_nand_detach(h);
-+	err = mtd_device_unregister(nand_to_mtd(&h->chip));
-+	if (err)
-+		dev_err(h->dev, "cannot unregister detached NAND: %d\n", err);
-+}
-+
-+static const struct of_device_id cs752x_nand_dt_ids[] = {
-+	{ .compatible = "cortina,cs7542-flash" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, cs752x_nand_dt_ids);
-+
-+static struct platform_driver cs752x_nand_driver = {
-+	.driver = {
-+		.name	= "cs752x_nand",
-+		.of_match_table = cs752x_nand_dt_ids,
-+	},
-+	.probe		= cs752x_nand_probe,
-+	.remove		= cs752x_nand_remove,
-+};
-+module_platform_driver(cs752x_nand_driver);
-+
-+MODULE_AUTHOR("Fil Dunsky <filipp.dunsky@gmail.com>");
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("NAND flash driver for Cortina CS7542");
-+MODULE_ALIAS("platform:cs752x_nand");
 
--- 
-2.53.0
+---
+base-commit: adc218676eef25575469234709c2d87185ca223a
+change-id: 20261211-b4-n94ap-dts-4f0c616df42a
+
+Best regards,
+--  
+Shashwath <shashwath.manjunath@gmail.com>
 
 
