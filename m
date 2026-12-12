@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108293;
-	b=A/mVaWO1UEPAtdJrCPX9vgKr8LvV5tTQAGXZvzrlRbkx2liGmWSbyyqNGAeaVtsgBq2V
-	 YN7ho7t4FzDgGho3GamMZsT+zfWjuFyMSrgTbLZxNk5wFEQ+xzinTbgtqAqdxUBc0JpoP
-	 4qeB/HuHNK7LGI+2VjS5iHkp0mHMMEWCFrqWJfkcSrIVvg/ElzwRs8ayfgZoC5li1jO/g
-	 qUf3z5cvEqf50N+Ff+GHGvJmfZGhyQzr/BqMZM8ps2dv4fuCMlVHwDRGzAXUoj7NtmyU6
-	 ON7gBa2l/esiYi+ywjbd7t+uQbJ7RaF36zu1pUE72Dc04I9QKgGBYMbByIR5fq/M10w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=loIhYGCI9uAqsenspv5yIQ+5g41LJzxPjj5aP546I1w=;
-	b=lqAcQ6NG6gB3JwFZXnRTYd11s2lQXlDi3sWeUhu8rKbuTqWyx+iMVaSTYlgyy3vQZAiI
-	 4Q+0zgH7hZR+aSBQyAdmK1CRTIbObSwakymcguk2NMDRkVJfuMX9214kSGHpSjz+CdOPY
-	 m9kr2ljmbECKlVfUR9QOBD5NfRnLxS/w8YWKkOOmNlrj59+Xf4Di51UUo1FerUfqTefcc
-	 CT7v3DExCXmbGADXKdw2OtC561BiBmAfOvD7LQC5GdCKxVQtiscL92TqwrAqBsDriYKC3
-	 HX37lpbwwzDg16NB0bjladO81Ehge8Q7X01dSHujwcIRy6N0OOiVl2721hprtzdF+xQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/5LUvSf";
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797108354;
+	b=3BS/3DqYyiAie5QPS7alG9t8lRLxBEqWGOk/VItAK9PhTH/UB4U8il+EkjFmKLmss+Yu
+	 yqZPkcjJdSyf9G4obMDSQmEvzvrtTODfygFK7ScnZfEEeNk0UTvvMFDinz8tcR6gu6PaA
+	 Abjswk9y193HM47dkNc1lluUCo/ywbaXmln/UtnXEUO8ZDvEmjt1KxtpsyujunZ1piC77
+	 v48Pov16ZR2FttdcskCrop0lWvHdK2hR5YcSOKRi5mSUC5+K3nfPxk+pndJYbknVpnOwb
+	 /LHms/yN80qkllzE0xNXYUEXWOQVjBroN0IlOvy9axc5C38aepVXDpPclgToM7jCmfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108354;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=;
+	b=M1Dzne85aE/U6tEJi0nDo3+Gl/NBsOHNWO7HcsFVUD84cyzIrmyp1tZCWOdRgF0/DB5o
+	 hslN2tw8DUcHuwf66tdpzxtM7DoLo0fIj7h5KGOElAC2elK2EQXVfEEhV+vt0bQg4hB/R
+	 N4m+8tbU9sltrVICc1nKOZpQOQcRIr6Zf52ePm0gDKsJDyqgeQ5bcqUOVG1GkSEUIg7Sm
+	 0UkYBrT6Dgeo+ss8c9Kau9I5MODFHdMAuKBNLJqxBQs6Zip8adtyFg9Nux5qkhncGIGbw
+	 KS0YVn2JEt3AtW6WHVvwE2mU+tx8G07dQE6mNJsnVcpag2Gwj8xfmZOa1/nTzSG3Gqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZA/yewvW";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90379606A31A;
+	Sat, 12 Dec 2026 20:45:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA/yewvW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797108354;
+	b=fO67xfJj5qD1XcSYQQtT+3fcw6vZqExJJAOnXGZXCcqBhwHEIpw0Dtkjy4Bc1nYIMcnm
+	 SCpU5/ZbMvjHXJ+hyi3uM2Wiph8ORuO/PWbk4r15/5Y2e4G6gufyWHXW8QeqtFDj01gW8
+	 UK5U+XLTh53rF7Mat2mKAGKQ1z1x7fO0DgoQvEZDeWL5lUNSXHOtrkwCjp1DTVwElkKte
+	 NbXDqqww65+WjlNONOtzJbWcJPhofjPSNv64dJyUSQ5uxygTbHVX6V/n018qLIfv50k3j
+	 VGrrRYaoBH2MjiIw0gBOHkRu0/KVL7q3Ka+W9gL0YCmUEvZVdtWGA9jFBjsREv6OPjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797108354;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=;
+	b=WmfnD3NybMT1xaQmdw2aRloLnojJ934kji6AP4O5/X66kBJviVOKwDI/VnxGVloM2E3Q
+	 QAjrkVV7EuqUt6pF0ZOs/FiVit7wLtVpHSKMWWLoeqcvCOwfAOAtOpNTIBGdV61d54VzA
+	 zWb56T+Lk+A8oxHI3gaTg+Dflx4fHFlXR5EZJULESOWjghLaGpQyC86QjNoPHM/Xm8QHT
+	 iCfvDnWS6CUm9za4xFrSQq7Z/EzfbJ0YkJkito4yEFX27Ajo1aCh/9ZwJTgmbWpS+6NMM
+	 kVaXHXdASMPtUnBRNGJOo1JixWAtogaWejI9WPe9ROEFshkHeNclGPN352B80ZgiXzg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F8E606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 20:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F8E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/5LUvSf
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39d5028deso1469497e87.1
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 12:44:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797108290; x=1797713090; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=loIhYGCI9uAqsenspv5yIQ+5g41LJzxPjj5aP546I1w=;
-        b=e/5LUvSf0AQk4QsQ7yMAF2BChaqqpd7DicjLxtG+7KjaNBF0exHDcKVB5HTwA/WI7m
-         t1nU40ha5NtqDCmzb8Ll0Pxbk5dcrjQoMYY8OV918ehiYZxGVgqDsPh0Y0JdauMnakuA
-         v8Z1O0p3vtgtYoWnfX0y52eByrTZzIP+0yiIVa6PLztA3Q+L+p6Mne2qs0EY4TWoqhl5
-         YYrF99mLh5a+jJ2EsvJYmLrPG2UeaIWhHfTLAup0wLxqajSWQdnbWGNaeI/z0koPYPId
-         XDSIhQnXa7hzVURo4lQ377ewme8ioCQTqqgTqeC64Y+/ymwGKx15ua9EAKIlW5SaxfSy
-         Y7TQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797108290; x=1797713090;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=loIhYGCI9uAqsenspv5yIQ+5g41LJzxPjj5aP546I1w=;
-        b=T8Hrds3TIP/sisNi9Lh+ms1oC0YvmdOKSzCTmkhBRe7rczyw4QWfGMkz8n96CsW/+/
-         36mMDjFiTPUmTKKsThDnsxCcCkGP+XorOINXJUH0busJU4iaCD7JwZ71/RM4RnwHJRao
-         eDV/fiS6QGuCJZ0C9Y/DKcqueyh0BusUA1Bh7Rz2haO+9lwfBHSYld3OzTLrDuG7xRGF
-         t1iEb7dxkWW9gmj4j44mErCC66BzvpXHFAmJa0MD1kxOucimLRyWP5FGNygHgZKKyBy7
-         Hiemqx53xYHyNoy68iPwb6IbBQhHksx8yUgxsGiyao2qPNodn/8Q8Hx/JfQr/JlKvaYX
-         7MEA==
-X-Gm-Message-State: AB4q+uH9s1F/JQrz+MWd2w/qJPo/5gUzacfokHBaaY07wPeF9qcWALh3
-	2UiyqugUQxxGJfU7iRYO+49Z30BsLoM6OV9BEZ7o2Z1TYMBHeFmDjYC1ne6vqmbOaYE=
-X-Gm-Gg: AZFdTZdTjWLa0GJdNkHUELkH7wb/5YNaOWRRgD33Bz5rP4P6qz83Zi3EAWcn3+qP/PC
-	HCGd23eOmBQ/oMNCDZQKb62+UWotW8SoSijsgSkoqL2nYaR0uAodYnIvMWWJ+PmlLHR9nWsnEx9
-	F37sZx93BxYtQlN3aMpqeBUIrqe8s/V+YtTpEXczyTDR708icLfMdIC0FzSzo8t4QS0Pzf7voq5
-	6PGfouWDG23cFColjUFisFASPKjkn19F5dvLK3jtddYrvXbc9VzGNb4TSnyVm1+vlv/WpQ2WrqR
-	WCzGtvut6CmpmGsLtN7XawQQaGtTeNmta/jV0Mo1rRC+HqHK0594/sZf5mcjZ3zGtAWfUQhrSyS
-	djuGklUcR9x0lKYpeknD+XuQkdPtd0RZpzFLE3JnSbHC3AiTdntddr7WqZ+/uo5FpauD1XdC/Nf
-	xtV5Q/5npjdFFvJpZQCY6udA5vgppRCH7fM4SuxhNZ4gF350vMer68FvFjaI+ns0sX+iiiE84Fp
-	BCWoo/CMMQ3JQVtTT2ZeQn1SkN8V41zRTDpnwHrETUmxq6IR4uirCdGzM8hxsvJnsAVS63nCoY5
-	pUP3s6nad4qmVjo4f7f02cHf05G3uqHDB9tLbaylhLMbff8pOAxtmwVRrRQOrkoqYLWXCk9QVWB
-	E/6PuRA==
-X-Received: by 2002:a05:6512:3e1c:b0:5c3:36ad:3736 with SMTP id 2adb3069b0e04-5c515f6d599mr496246e87.52.1797108290097;
-        Sat, 12 Dec 2026 12:44:50 -0800 (PST)
-Received: from [172.18.0.9] ([213.176.17.252])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89b67sm300809e87.21.2026.12.12.12.44.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 12:44:49 -0800 (PST)
-From: Neko <nekodevelopper@gmail.com>
-X-Google-Original-From: Neko <neko@altlinux.org>
-Message-ID: <7587a32a-f0e7-491e-bc46-2ae462040fbd@altlinux.org>
-Date: Sat, 12 Dec 2026 23:44:49 +0300
+	by smtp.kernel.org (Postfix) with ESMTPS id D02011F01562;
+	Sat, 12 Dec 2026 20:45:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797108354;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZA/yewvWKUFgq9QzckU3FD7tBts6lutxHKQjAhDsJHkqj/G0lZqaZZC+6fj4Dh1fc
+	 yWiphxwferRmiMN3Qea5Sh7FGQeZRcDAWg1LYwC458On0XT52W+rmc7pY+0kw5Vp/C
+	 ZPYyioBLkKJ1HR8hvz8C6iijy46AooCnXeNpSoQwsIna4VRKhmhll50nC/62Y49cjr
+	 JK4tP6yyMrPS9xQx84sZk1eZfiEe51l1GBf9tkbPk2WTs0gYYB9/u+DqVKgsl9tJzx
+	 N5WKc7rgji7O+eujOP7nX9jhyMrJP0WTGiVkRfcongCmUzEg6EzklevuTf3XwEmS5p
+	 KtMTgt8HowmCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 57D085306B;
+	Sat, 12 Dec 2026 20:45:53 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Sat, 12 Dec 2026 21:44:58 +0100
+Subject: [PATCH RFC/RFT v2 01/18] clk: meson: g12a: fix hdmi_pll_dco
+ fractional width
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,77 +83,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add ON Semiconductor
- LC89821x VCM
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- media-ci@linuxtv.org
-References: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
- <20261212-lc89821x-v1-1-6cf5f1e1f5e0@altlinux.org>
- <sashiko-outbox-265980@kernel.org>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-265980@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-aml_pll_clock-v2-1-e23b60e8a3d8@aliel.fr>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+In-Reply-To: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1200;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=/298bio2MkNIAcqIjaB76uUw6lNn5vvuaNPWlc4p/3o=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bspqzmTU/3ZsW+4fWc2fmr4rvvpBuJb6bKHlSc0pLDY
+ 9y85QF3RykLgxgXg6yYIkv/XMsT7y4fPfN1j3oKzBxWJpAhDFycAjCRd90M/53Tr61asW7xWseV
+ M0rv73wQvmqz4Y1D84uVdf5eLo9lmpzC8L/+0OzrMfnsHDfSD32pdGW6praA/yWD6/RrGwJ9y+b
+ +XMUJAA==
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
 Content-Transfer-Encoding: 7bit
 
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-On 12/12/26 11:12 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] dt-bindings: media: commit Author and Signed-off-by email
->    addresses mismatch
-> - [Low] dt-bindings: media: onnn,lc898217xc example uses 1.8 V rail for
->    vdd-supply
-> --
->
-> commit ef8bf580a8d47b2a91738c4ec99ec81a36a277db
-> Author: Vasiliy Doylov <neko@altlinux.org>
->
->> dt-bindings: media: i2c: Add ON Semiconductor LC89821x VCM
->>
->> Add devicetree bindings for the ON Semiconductor LC898217XC and
->> LC898219XI closed-loop autofocus voice coil motor controllers.
->>
->> Signed-off-by: Vasiliy Doylov <nekocwd@mainlining.org>
->> Co-developed-by: Frieder Hannenheim <git@fhannenheim.net>
->> Signed-off-by: Frieder Hannenheim <git@fhannenheim.net>
->> Signed-off-by: David Heidelberg <david@ixit.cz>
-> [Severity: High]
-> Should the Author address match the Signed-off-by address?
->
-> The commit Author uses neko@altlinux.org while the Signed-off-by trailer,
-> the binding copyright and maintainers entries, and MAINTAINERS all use
-> nekocwd@mainlining.org, which triggers a checkpatch.pl mismatch warning.
-Will change to neko@altlinux.org in next version
->
->> diff --git a/Documentation/devicetree/bindings/media/i2c/onnn,lc898217xc.yaml b/Documentation/devicetree/bindings/media/i2c/onnn,lc898217xc.yaml
->> new file mode 100644
->> index 0000000000000..2508f88313bc3
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/media/i2c/onnn,lc898217xc.yaml
->> @@ -0,0 +1,59 @@
-> [ ... ]
->
->> +  vdd-supply:
->> +    description:
->> +      Regulator providing the VDD supply (2.6 V to 3.3 V) for the controller
->> +      and voice coil driver.
-> [ ... ]
->
->> +        camera-lens@74 {
->> +            compatible = "onnn,lc898217xc";
->> +            reg = <0x74>;
->> +
->> +            vdd-supply = <&mt6358_vcamio_reg>;
->> +        };
-> [Severity: Low]
-> Does mt6358_vcamio_reg match the 2.6 V to 3.3 V requirement documented for
-> vdd-supply above?
->
-> In arch/arm64/boot/dts/mediatek/mt6358.dtsi and
-> drivers/regulator/mt6358-regulator.c, mt6358_vcamio_reg (ldo_vcamio) is a
-> fixed 1.8 V regulator, which contradicts the schema description and can
-> mislead board devicetree authors.  Using a 2.8 V supply phandle such as
-> mt6358_vcama2_reg or reg_vcm_2v8 would match the documented range.
-Will change to reg_vcm_2v8 in next version
+On the G12A SoC family, PLL fractional parameters use 17 useful bits
+(with a 2^17 = 131072 denominator, matching HDMI_FRAC_MAX_G12A in
+meson_vclk). While fixed_pll_dco, gp0_pll_dco, and hifi_pll_dco all
+properly define a fractional width of 17 bits, hdmi_pll_dco was
+mistakenly configured with a width of 16 bits.
+
+This causes clk-pll to compute the fractional multiplier with a 2^16
+denominator instead of 2^17, and masks out bit 16 when reading or
+writing HHI_HDMI_PLL_CNTL1.
+
+Fix the fractional parameter width of g12a_hdmi_pll_dco to 17 bits.
+
+Fixes: 085a4ea93d54 ("clk: meson: g12a: add peripheral clock controller")
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ drivers/clk/meson/g12a.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+index 10e45e639b20..667ae27dcadc 100644
+--- a/drivers/clk/meson/g12a.c
++++ b/drivers/clk/meson/g12a.c
+@@ -866,7 +866,7 @@ static struct clk_regmap g12a_hdmi_pll_dco = {
+ 		.frac = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL1,
+ 			.shift   = 0,
+-			.width   = 16,
++			.width   = 17,
+ 		},
+ 		.l = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL0,
+
+-- 
+2.56.1
+
+
