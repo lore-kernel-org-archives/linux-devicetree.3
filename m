@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099792;
-	b=E7MmWxKpkKpju1JFuaTw70Lumz1BCX955DNLtyJsnrO8GkcTviY2fVqsX0z9WvAeAsEV
-	 G8gBMle/mPoEBcua3VeO7OKc3XnADmsJUMRhxCEvOnpsdR6txTFRWQ9MVRkIfaJkoJ4Zd
-	 0xWdqvotL156KP+NwJZeJfue3evpLKErzU+hOl7ZHW3cYXlX3bltOb3XmNqku4I2Od1ZX
-	 hycuoqUkaawnFz67geQ32l1RL1sVghJ64aqkCTOOs5kcfN5UuwxpWyD0CgAAA4K8dlggL
-	 Kmb1/0MtmqOP4dlLzMSgwUHNisUnOnV7jg4TwcbUJPJoo19IgxeKdu5dQ6oDx93IgAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099792;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WsURgswXJQwMwfOK4sYOEiFfDTiz+4/rUFjX6Yxnd74=;
-	b=l/ebhM5lDLu/ePCSfa/zPMWG5pBfKi/M9pN+WXBul1eUwERhfczdvkPLJjddLYx4pDV9
-	 JdLwwaIfxEW/ouJL1WJ53SoQX7625aQVoJxMUys/gCmFoHroH79Sz98BLtTFP2tnFB64z
-	 J7HpzneG7m/qY3BOd0DeI+8mK0CUmLQk+fQajndvUKAbaxTGSO4UhR2h4KRLsEfC1YZSl
-	 FAJp3jk05BxwsH/ZZEr4gMwYz8yLnUdn5x4+gEg1fU1McbRCxvpm4N+mH+9RwhZqKizvS
-	 Iflz0FVt9J5JrtGGuS7VJo2elFS7iI0mTGfcvs5uS0sTrfXo5ZLiTAqu7yM61H7Q7wQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aW6MMa//";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797099812;
+	b=WjCHG3AIMST1WZ6qPn4GlqP0xF5DLWk0nX3KwA0867gTpd61VxN+GlmWyrguXpwGJCmA
+	 NmvOSPsaZKCg7BqVq+HxlD9jMnjB2TT6JJWrPSZrR8/0GgS9TERP9fuDRWuJnwH+CVIqJ
+	 TVyOh1TP2p36vgVOzsTOdV1u4Z6V9Q8RvR1X1GOoh033Cib/vaQ+r1pz0CUKwc3jD58rX
+	 NSR5qplJVA0cq4XLn2xfY9h9tND5jEGfx8KLSf2Mnr0EPk8iLnqfNMVuK2UP9bsg3zDLh
+	 1dJr0aCBDHgZ8MyTBYeHUO4RJ0CCh9hv/xXGeC2bMXGwhkN5th8RdGKLjaOjnWrv5vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099812;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	b=2yrquNa8qsv2VWZEEaU5DPnLSxhMw5OpVlakM9M+XmaK+rYc68vrwPnBUS36D5C4+i/F
+	 tfmrJgX8oG0m7QxqdrhYosvvR9GVPOSIzR1tkfc2AR0zGA0lwoDuQxCfQoBsRsgcEIMxM
+	 dSc6cYgyDLsqxlCMGhmMV15O5+nj7UbzyT1MaF5oyUyLwJxGaqaQQSx/7bg2udqPa+bGR
+	 /nT5rR9pb+3RNJFl85wTmsvQXgnvYHaZkHA/c3zDdqnl2VA1xyrL5jgqw/pqe07bb41pv
+	 hDhb+OLKFYz0e76sTfdmZWJaHtXZSgh015OyXSZHpzh2jwPQhS9T29ZdIOguCIHnWEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2665F606A31A
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 18:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FE0606A31D;
+	Sat, 12 Dec 2026 18:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aW6MMa//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525B51F00936;
-	Sat, 12 Dec 2026 18:23:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797099812;
+	b=OKD0cCoet5VZaIdlwxqiIejN1RzQNARezzNtiP/il8VbvadGltutJ56cXzEptX04gYVZ
+	 0OZfyQM2rIdbfFMRjy3W0WCZ8i9ZsiFuhB5+gqcKWYNGNQYtveaoh/vcLPH399k17P8R1
+	 l1F1XJLgKuGv7fLoJXrvK1AmQfhHKC4mxtpGMcjb1Bt622mOUj9UWhj+nyljc0hVVK1Fy
+	 mJIFWS0wlCZyrajiEG0N4d9e/wQjNwFbWWzv9h1kHj0spkODQ5UcIZZVIsujFWUWAlCrk
+	 9hzCw6NH0FNmVyzuDm1VY2ez4E8dMTEDzRdYlNa7jf22cgsM7tNG8qrP2LfidtG810Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797099812;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	b=3L0EFW+r9h3A2Gyax2SQhwervdRyoYNnQpy+6qq++LqdvBpEFJgYHekNBd417kaq7F1m
+	 kCkqfm149XPhfwD02y69MBB+bUeTwpzbtAYqqn1dtbekv4pZB2jH+UD/EzK7TGSNq878I
+	 d4QW3pzjRfIInqNTocms5YpjU+hd8R+C4CckcS3oq05P1geBYaT6AA0EE+CcP4TsgeMip
+	 PQmnxtz2gfbgoy0NefO0KwWZVA6kNxRtnR2XBXJlS5yewI/54QSEHnciTfNZsBnmjwBEY
+	 tK0M539qSxCCk3B3COqG7g91eLNIlf7dPErPqxs4x+C6a0KZ2W7ue3EeSqGEu/+g7OQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 67A5D1F00936;
+	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099791;
-	bh=WsURgswXJQwMwfOK4sYOEiFfDTiz+4/rUFjX6Yxnd74=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aW6MMa//+Nw9Ha900FjU+pu21gRJ03H9g77TZHIJpnzGLT+R/g0aCX9guuTigAqe2
-	 JaLY2HfuarZIfS5vrwYqkMyR1U4h6QjF8L+cZJPU9oQVsF9KpFHVqmZbyY3+4zHJUr
-	 +1qJX6PFT3eZ9j8JeX8KJi/1NE0QPeZU5BWCPLpjcnAnFwaOZMdfe86PwDHAHCh8gG
-	 lTtfEmxWcsgbaWPHObScc5/fLT0wfE7DsY/ABW6CWidie7eah2K9wsNC0qbpaLu+BD
-	 ErgkMKnsR231hmUvxxC5/nDrfsJ6DN9rYVQ8nW56L2BIfygcJZZ8UOB2EMrTfBb2Iv
-	 qSF9Z+zv1ASWQ==
-Message-ID: <sashiko-outbox-265870@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marex@nabladev.com>, linux-phy@lists.infradead.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261212180851.160666-1-marex@nabladev.com>
-References: <20261212180851.160666-1-marex@nabladev.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797099811;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NDotncfooGApc00j4v4hZ+Z6ten51JszfkBCR4pyrkisvooxdyrCmvHkGKXTonadX
+	 pRjZYpNfOOEZoktbyAFnGF2V5T7Q09jIqoRRK4gK0v2upSXdKAdv7XCY5FM2eMxFuq
+	 9Sy/uQrMZ07E0IEdX4M21cq5YiuUewkKz9rZim6sUXrKQ/e2F2Xue+NOJ8ug8W+OHy
+	 tx/lvMFQ+J+fi3KAlPGtmfiTwn8bitD2w9deHQnIvbAJUdIQZ6S04xdY0pFXdSN1O1
+	 mjXgYiF1e1/91NEdSIvcJqg+8dntwsG/3Pbd3x+WyZSgFJz7uZgdyiqV48lzQMx+CU
+	 2WtDEAGH2yDCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B6CA452FF6;
+	Sat, 12 Dec 2026 18:23:30 +0000 (UTC)
+From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
+Subject: [PATCH v2 0/5] Introduce Samsung S6SY761 (Google Pixel 3 XL)
+ touchscreen.
+Date: Sat, 12 Dec 2026 19:23:16 +0100
+Message-Id: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,405 +84,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:23:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQrCMBBFr1KyNpKktaIr7yFF0nFiIpjITFoqJ
+ Xe3rQdw+eD992fBSAFZnKtZEI6BQ4oLmF0lwNv4QBnuCwujTKuNaiRQYvY2g7/lNIBnIMQo28b
+ Wtjm42jgtlvGb0IVpC1+7H/PQPxHyWlsNHzgn+mzPo169vyejlkqe3LF1Tiu0vb7QEPs07SG9R
+ FdK+QK36i2XzwAAAA==
+X-Change-ID: 20261204-crosshatch_touchscreen-64a3a45f32f1
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Marco Mattiolo <marco.mattiolo@runbox.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1731;
+ i=marco.mattiolo@runbox.com; h=from:subject:message-id;
+ bh=1d0gqRZqRU57wA4KiUNjwQeEkF0fKABSN8pdhRo8a4o=;
+ b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrHZEfJxWC5Df01rmZR1gDj/8y1vdfupgTybSqZ
+ qkwYFFC+fWJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCax2RHwAKCRBzj5cqntfF
+ xz5mD/9GcIPoStzdiHT6bRfbvBJWnXZTINmQdg0MneAyTIf3s63pwiVtFJCDkP/TpjSPh11Sv71
+ do/DZmJiVz41Ypu7fw0OcWcKVVCDe6Y7oW/pirN8NIph4ZDhNqo6LEUyStwPreU1ndaRrPMW7dw
+ mjZpQuoeXk0dnmsxKmCQ2diH5tjj982ggHQqWrWcqse2FGwIGoQGlI1SOLvhm+BWQItnw/6xUkV
+ yzY+KX8w+/qemml1pI/XDW/J7mxxaVwpXlXchiZtbc5wil0Zik/LScO/G8qjTLYEKEAULulxe0D
+ Gc8ExsLjESgcEP/7OzlSV+mV6uQLLQ57r2MDl++DZe5SaYHNlai0lL+C7t0NF9egL+VrnxPp5+p
+ mJ9rLu2ilc9AIrPDufj1HqYgHzW2oktFN7bP0CpzI3hGPjyjwTFx+h/ugbwoYh58aQn6lhrPA9f
+ JaZjWnhlFUHXMvqDnU+SJHdgJZcCUW3hk37loMJIZqf1/fsUa/76OaxQXhwQN1LI62KFSDtqBNj
+ 0oLAGKXUtUbyYGtuTTSrTvy4y1fee2hEtdRNTdQodeztP+AYmQcWsNAVyAHnlnfLp903hT31BZW
+ aiGhXq8BxcYCeWK3Q8ug22lfUgzcKAV/fjxXtLhARX5AJRJG4GVF/W0lxZHA9BT7aJsewuKOA5T
+ JgGyUebpLwPCrGQ==
+X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
+ fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
+X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
+ auth_id=1746
+X-Original-From: Marco Mattiolo <marco.mattiolo@runbox.com>
+Reply-To: marco.mattiolo@runbox.com
 
-Thank you for your contribution! Sashiko AI review found 15 potential
-issues to consider:
-- [High] phy: stm32: stm32_usb2phy_set_mode() breaks phy_set_mode() via
-  submode check
-- [High] phy: stm32: unsynchronized en_refcnt race in enable() and
-  disable()
-- [Medium] phy: stm32: stm32_usb2phy_suspend() unconditionally disables
-  and resets PHY
-- [Medium] phy: stm32: stm32_usb2phy_resume() omits cached mode and
-  submode restore
-- [Medium] phy: stm32: VBUSVLDEXTSEL stays set on device-to-host switch
-  in set_mode()
-- [Medium] phy: stm32: premature devm_of_phy_provider_register() risks
-  probe-failure UAF
-- [Medium] phy: stm32: en_refcnt underflow and resource leak in
-  stm32_usb2phy_disable()
-- [Medium] phy: stm32: missing en_refcnt rollback on error in
-  stm32_usb2phy_enable()
-- [Medium] phy: stm32: devm_regulator_get_optional() fails probe for
-  mandatory vdd33
-- [Medium] phy: stm32: missing reset_control_assert() before phyrefsel
-  programming
-- [Low] phy: stm32: missing MFD_SYSCON and RESET_CONTROLLER Kconfig
-  dependencies
-- [Low] phy: stm32: of_node_full_name() used for clock names in
-  stm32_usb2phy_probe()
-- [Low] phy: stm32: unchecked dev->of_node and device_get_match_data()
-  in probe
-- [Low] phy: stm32: PLL clock named _48m despite reporting 480 MHz rate
-- [Low] phy: stm32: uncoordinated USB2PHY2CMN writes in set_mode() and
-  clkcmn ops
---
+Includes refactoring of the existing S6SY761 driver to support
+reset and mode-switch pins. S6SY761 driver is already used by
+the Galaxy S9 (Korea version, sdm845-samsung-starqltechn) and
+a few others.
 
-commit 7bda870c5dddca65785dd285b805fc6a1dc9dcc3
-Author: Pankaj Dev <pankaj.dev@st.com>
+Applied and built on top of sdm845-next-20261120, successfully tested
+on the relevant Google Pixel 3 XL (google-crosshatch) device.
 
-phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Suggested-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+---
+Changes in v2:
+- dt-bindings: rephrase mode-switch-gpios description for clarity
+- sdm845-google-blueline.dts: drop blueline's touchscreen node included by mistake
+- sdm845-google-crosshatch.dts: relocate i2c2 stanza to where it alphabetically belong
+- Link to v1: https://patch.msgid.link/20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com
 
-This commit adds a USB2 PHY driver for the two STM32MP25 USB2 controllers,
-exposing both a Generic PHY interface and two clocks per PHY.
+---
+Marco Mattiolo (5):
+      dt-bindings: input: touchscreen: samsung,s6sy761: Introduce reset and mode-switch GPIOs
+      Input: s6sy761 - Add optional reset GPIO support
+      Input: s6sy761 - Add mode-switch support
+      arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin
+      arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
 
-> diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
-> index 49206185e5633..2835bb67bca9e 100644
-> --- a/drivers/phy/st/Kconfig
-> +++ b/drivers/phy/st/Kconfig
-> @@ -58,3 +58,13 @@ config PHY_STM32_USBPHYC
->  	  used by an HS USB Host controller, and the second one is shared
->  	  between an HS USB OTG controller and an HS USB Host controller,
->  	  selected by a USB switch.
-> +
-> +config PHY_STM32_USB2PHY
-> +	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
-> +	depends on ARCH_STM32 || COMPILE_TEST
-> +	depends on COMMON_CLK
-> +	select GENERIC_PHY
-> +	help
-> +	  Enable this to support the High-Speed USB 2.0 transceivers that are
-> +	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
-> +	  Synopsys FEMTO-PHY.
+ .../input/touchscreen/samsung,s6sy761.yaml         |  9 +++++++
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
+ .../boot/dts/qcom/sdm845-google-crosshatch.dts     | 22 +++++++++++++++
+ drivers/input/touchscreen/s6sy761.c                | 22 +++++++++++++++
+ 4 files changed, 73 insertions(+), 11 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261204-crosshatch_touchscreen-64a3a45f32f1
 
-[Severity: Low]
-Should PHY_STM32_USB2PHY also select MFD_SYSCON and depend on
-RESET_CONTROLLER?
+Best regards,
+--  
+Marco Mattiolo <marco.mattiolo@runbox.com>
 
-ARCH_STM32 on arm64 does not select either option, and stm32_usb2phy_probe()
-unconditionally calls devm_reset_control_get() and syscon_node_to_regmap().
-Without those options enabled, both calls compile to stubs that return
-ERR_PTR(-ENOTSUPP) and probe always fails.
 
-> diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm3=
-2-usb2phy.c
-> new file mode 100644
-> index 0000000000000..e173557a3cb59
-> --- /dev/null
-> +++ b/drivers/phy/st/phy-stm32-usb2phy.c
-
-[ ... ]
-
-> +static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
-> +{
-> +	const struct stm32mp2_usb2phy_hw_data *phy_data =3D phy_dev->hw_data;
-> +	unsigned int refsel;
-> +	unsigned long rate;
-> +	int ret;
-> +
-> +	/* Check if a phy is already init or clkpll in use */
-> +	if (atomic_inc_return(&phy_dev->en_refcnt) > 1)
-> +		return 0;
-
-[Severity: High]
-Is atomic_t en_refcnt sufficient to synchronize stm32_usb2phy_enable() and
-stm32_usb2phy_disable() across PHY and clock callers?
-
-On STM32MP25, usbh_ohci and usbh_ehci share usb2_phy1 through both the
-Generic PHY API (holding phy->mutex) and the clock API (holding CCF
-prepare_lock).  Because nothing serializes the two paths against each other,
-a concurrent disable can assert reset on an active PHY:
-
-CPU0                              CPU1
-stm32_usb2phy_clkpll_unprepare()
-  stm32_usb2phy_disable()
-    atomic_dec_return() -> 0
-    (preempted)
-                                  phy_init()
-                                    stm32_usb2phy_enable()
-                                      atomic_inc_return() -> 1
-                                      regulator_enable()
-                                      clk_prepare_enable()
-                                      reset_control_deassert()
-                                      return 0
-    reset_control_assert()        <-- resets active PHY
-
-In the reverse case, a second caller to stm32_usb2phy_enable() can observe
-en_refcnt > 1 and return 0 while the first caller is still sleeping in
-regulator_enable(), before the PHY is powered or out of reset.  Note that
-adding a mutex here must respect CCF prepare_lock ordering, since
-stm32_usb2phy_clkpll_prepare() already holds prepare_lock while
-stm32_usb2phy_enable() calls clk_get_rate() and clk_prepare_enable() on
-phyref.
-
-[ ... ]
-
-> +	ret =3D regmap_update_bits(phy_dev->regmap,
-> +				 phy_dev->cr_offset,
-> +				 phy_data->phyrefsel_mask,
-> +				 field_prep(phy_data->phyrefsel_mask, refsel));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regulator_enable(phy_dev->vdd33);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D clk_prepare_enable(phy_dev->phyref);
-> +	if (ret)
-> +		goto error_regdis;
-> +
-> +	ret =3D reset_control_deassert(phy_dev->rstc);
-> +	if (ret)
-> +		goto error_clkdis;
-> +
-> +	return 0;
-
-[Severity: Medium]
-Does stm32_usb2phy_enable() need to assert phy_dev->rstc before programming
-phyrefsel_mask and deasserting reset?
-
-If boot firmware such as U-Boot used USB and left the level-controlled reset
-bit deasserted, regmap_update_bits() updates phyrefsel_mask on a live PHY
-and reset_control_deassert() becomes a no-op, leaving stale bootloader state
-intact.
-
-> +error_clkdis:
-> +	clk_disable_unprepare(phy_dev->phyref);
-> +error_regdis:
-> +	regulator_disable(phy_dev->vdd33);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Do the error paths in stm32_usb2phy_enable() leak phy_dev->en_refcnt?
-
-en_refcnt is incremented to 1 at the start of the function, but none of the
-early error returns or unwind labels decrement it.  After any failure here,
-en_refcnt stays at 1 while the PHY remains off and in reset, so later
-stm32_usb2phy_enable() calls return 0 without enabling the hardware.
-
-> +static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
-> +{
-> +	int ret;
-> +
-> +	/* Check if a phy is still init or clkpll in use */
-> +	if (atomic_dec_return(&phy_dev->en_refcnt) > 0)
-> +		return 0;
-> +
-> +	ret =3D reset_control_assert(phy_dev->rstc);
-> +	if (ret)
-> +		return ret;
-> +
-> +	clk_disable_unprepare(phy_dev->phyref);
-> +
-> +	return regulator_disable(phy_dev->vdd33);
-> +}
-
-[Severity: Medium]
-Can an error in stm32_usb2phy_disable() underflow phy_dev->en_refcnt or leak
-phyref and vdd33 enable counts?
-
-en_refcnt is decremented to 0 before reset_control_assert() and
-regulator_disable() without rolling back on failure.  If
-reset_control_assert() fails during stm32_usb2phy_exit(), phy_dev->is_init
-and phy->init_count remain set while en_refcnt is already 0, so a retry or
-suspend decrements en_refcnt to -1 and double-disables phyref and vdd33.
-When called from void stm32_usb2phy_clkpll_unprepare(), the error is dropped
-with phyref and vdd33 still enabled, leaking an enable count on the next
-enable.
-
-> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, i=
-nt submode)
-> +{
-> +	struct stm32_usb2phy *phy_dev =3D phy_get_drvdata(phy);
-> +	u32 mask =3D SYSCFG_USB2PHY2CR_USB2PHY2CMN |
-> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
-> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
-> +	u32 val =3D 0;
-> +	int ret;
-> +
-> +	if (mode =3D=3D PHY_MODE_USB_HOST) {
-> +		if (submode !=3D USB_ROLE_NONE)
-> +			val =3D SYSCFG_USB2PHY2CR_VBUSVALID;
-> +	} else if (mode =3D=3D PHY_MODE_USB_DEVICE) {
-> +		val =3D SYSCFG_USB2PHY2CR_USB2PHY2CMN |
-> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
-> +		if (submode !=3D USB_ROLE_NONE)
-> +			val |=3D SYSCFG_USB2PHY2CR_VBUSVLDEXT;
-
-[Severity: High]
-Does checking submode !=3D USB_ROLE_NONE break callers of phy_set_mode()?
-
-phy_set_mode() expands to phy_set_mode_ext(phy, mode, 0), which collides
-with USB_ROLE_NONE (0).  DWC3 only calls phy_set_mode(), so on usb2_phy2
-every mode change clears VBUSVALID in host mode and clears VBUSVLDEXT while
-setting VBUSVLDEXTSEL in device mode, breaking VBUS valid signaling.
-
-> +		mask |=3D SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
-> +	} else {
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret =3D regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, v=
-al);
-
-[Severity: Medium]
-Is SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL left set when switching from device mode
-back to host mode?
-
-SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL is only added to mask in the
-PHY_MODE_USB_DEVICE branch.  When switching back to PHY_MODE_USB_HOST,
-VBUSVLDEXT is cleared while VBUSVLDEXTSEL stays 1, keeping the PHY muxed to
-the deasserted external VBUS override.  Including
-SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL in the initial mask would clear it in host
-mode.
-
-[ ... ]
-
-> +static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
-> +{
-> +	struct stm32_usb2phy *phy_dev =3D container_of(hw, struct stm32_usb2phy,
-> +						     clkcmn_hw);
-> +
-> +	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
-> +				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
-> +}
-> +
-> +static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
-> +{
-> +	struct stm32_usb2phy *phy_dev =3D container_of(hw, struct stm32_usb2phy,
-> +						     clkcmn_hw);
-> +
-> +	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
-> +			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
-> +}
-
-[Severity: Low]
-Can clkcmn_hw and stm32_usb2phy_set_mode() overwrite each other's
-SYSCFG_USB2PHY2CR_USB2PHY2CMN bit on usb2phy2?
-
-stm32_usb2phy_probe() exports clkcmn_hw on both usb2phy1 and usb2phy2.  On
-usb2phy2, clkcmn_prepare()/unprepare() toggle BIT(2) under CCF prepare_lock
-while stm32_usb2phy_set_mode() writes the same bit under phy->mutex with no
-coordination, so either path can clobber the other's hardware state if a
-consumer uses usb2phy2 clock index 1.
-
-[ ... ]
-
-> +	phy_dev->vdd33 =3D devm_regulator_get_optional(dev, "vdd33");
-> +	if (IS_ERR(phy_dev->vdd33))
-> +		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3=
-v3 supply\n");
-
-[Severity: Medium]
-Should this use devm_regulator_get() instead of
-devm_regulator_get_optional()?
-
-The binding marks vdd33-supply as required and probe fails on any error.
-Using the _optional variant skips dummy regulator fallback when the supply
-is omitted for an always-on rail and unconditionally fails probe with
--ENODEV when CONFIG_REGULATOR is disabled.
-
-> +	phy_dev->regmap =3D syscon_node_to_regmap(dev->of_node->parent);
-> +	if (IS_ERR(phy_dev->regmap))
-> +		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get reg=
-map\n");
-> +
-> +	offset =3D of_get_address(dev->of_node, 0, NULL, NULL);
-> +	if (!offset)
-> +		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
-> +
-> +	phy_dev->cr_offset =3D be32_to_cpu(*offset);
-> +
-> +	phy_dev->hw_data =3D device_get_match_data(dev);
-> +
-> +	phy =3D devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
-
-[Severity: Low]
-Can dev->of_node or phy_dev->hw_data be NULL here?
-
-If a platform device is bound via driver_override or name matching without a
-matching OF entry, dereferencing dev->of_node->parent or
-phy_dev->hw_data->phy_ops causes a NULL pointer dereference.
-
-[ ... ]
-
-> +	phy_provider =3D devm_of_phy_provider_register(dev, of_phy_simple_xlate=
-);
-> +	if (IS_ERR(phy_provider))
-> +		return PTR_ERR(phy_provider);
-
-[Severity: Medium]
-Can registering the PHY provider before the remaining fallible clock setup
-cause a use-after-free on probe failure?
-
-Once devm_of_phy_provider_register() succeeds, a concurrent consumer such as
-DWC3 can resolve the PHY via of_phy_get() and hold a reference to struct
-phy.  If any later devm_kasprintf(), devm_clk_hw_register(), or
-devm_of_clk_add_hw_provider() fails, devres unwinds and frees phy_dev while
-the consumer still holds struct phy, leading to a use-after-free on later
-PHY ops.  Registering the PHY provider last in probe avoids this window.
-
-> +	pllname =3D devm_kasprintf(dev, GFP_KERNEL, "clk_%s_48m",
-> +				 of_node_full_name(dev->of_node));
-
-[Severity: Low]
-Should this clock name match the 480 MHz rate returned by
-stm32_usb2phy_clkpll_recalc_rate()?
-
-Formatting it as clk_%s_48m contradicts the 480000000 Hz rate reported in
-clk_summary.
-
-> +	if (!pllname)
-> +		return -ENOMEM;
-> +
-> +	cmnname =3D devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
-> +				 of_node_full_name(dev->of_node));
-
-[Severity: Low]
-Should pllname and cmnname use dev_name(dev) instead of
-of_node_full_name(dev->of_node)?
-
-Devicetree bindings do not define the PHY node name as ABI, and
-of_node_full_name() should not be used on a device's own node.  Using
-dev_name(dev) avoids relying on DT node names and prevents clock-name
-collisions under !CONFIG_OF.
-
-[ ... ]
-
-> +static int stm32_usb2phy_suspend(struct device *dev)
-> +{
-> +	struct stm32_usb2phy *phy_dev =3D dev_get_drvdata(dev);
-> +
-> +	if (phy_dev->is_init)
-> +		return stm32_usb2phy_disable(phy_dev);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does stm32_usb2phy_suspend() break USB remote wakeup by unconditionally
-disabling and resetting an initialized PHY?
-
-Both usb_phy_roothub_suspend() and dwc3_suspend_common() intentionally skip
-phy_exit() during system suspend when device_may_wakeup() is enabled.
-Because phy_dev->is_init stays true, stm32_usb2phy_suspend() calls
-stm32_usb2phy_disable(), asserting rstc and turning off phyref and vdd33
-underneath a controller that expects the PHY to stay active.
-
-> +static int stm32_usb2phy_resume(struct device *dev)
-> +{
-> +	struct stm32_usb2phy *phy_dev =3D dev_get_drvdata(dev);
-> +
-> +	if (phy_dev->is_init)
-> +		return stm32_usb2phy_enable(phy_dev);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does stm32_usb2phy_resume() forget to restore the cached mode and submode
-for usb2phy2?
-
-stm32_usb2phy_resume() only calls stm32_usb2phy_enable(), which skips the
-stm32_usb2phy_set_mode() call that stm32_usb2phy2_init() performs when
-phy_dev->mode !=3D PHY_MODE_INVALID.  When DWC3 resumes in host mode with
-wakeup enabled, it does not call phy_init() or phy_set_mode(), leaving
-usb2phy2 without its mode and VBUS bits reprogrammed after suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212180851.1606=
-66-1-marex@nabladev.com?part=3D1
