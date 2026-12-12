@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085930;
-	b=sbE0zE9LWPAExNEp4Syq98K/nm8zydiHlmciEM9FrUi+5yAyD3XYL6zIeEMR4NffDphh
-	 MlkDbwNnGQnqAKh8OJqBix7+wCaEz7mvGT5hrZBII//vpZ7mIjuBZuFwVdmsewnEtDkiJ
-	 g5repnCO84H0M4vsnD1Yr+1Rn2VQDAKG29QvqgHC9Ui+AhLm6X93yX7NvdtOLo+oYdMAs
-	 w4RjWTMTosznm1FpRwQQa+jKkX16Wx4vCQd5+7SmS3JJ41fRzne3rSDJfyZ+xKgy37xnl
-	 AFDSIb+C4gO6mfV7e0scTEbnNqCaNvmy25HPWdKjrHkatBCJliad0feeBuzVTviN01A==
+	t=1797086132;
+	b=FiQoPD9/8FjQ5yNT/FgrUTgDRfl8WHvBwQxKNWxohMnDM29SkSOaMhfdXmBmTTLgvPmn
+	 FwJqhni9MFrMrl7gW61Ovek0Lm5NDfbIgCZ0u4l9mKWxDAzftp9Hq+wzhiJr4ON5gdDaG
+	 em/57TNDvutCXZ1TywODbo5Z9DOsrjta2By6Ca9v7sdfuZrWIrum6v/omNA9duYS5W+9H
+	 KeFtqYr1peJ/CMMTNBRqa18o5E0GWjBnuwQzbTEQ8FaeOtLRaUDYQsaukSe0nuUK3ubsd
+	 rVyJC7mfCIu+HPwcFytRV+PrDo6TqMRf2Qjt4sxqXPq+2dekcaJ50CjH2B7dJqHVx7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086132;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XoJJ376s9V78D9AcpSckr9ut2cJgJO8/h6Z1xGhx5n0=;
-	b=1DWFVMF8VpR2FtTAaw/kBhV2JQvBeXVFgRpG/zpRUZzglDYpPyFi7vhlmtbkKOhTbhlv
-	 b3jOOo8/eW3gtY2auFhvZuhbdHVD1041TgdGt5Th7Et63qLQWgRjka0omUjUc0ZtsaYtk
-	 4OBQ/TSeM2umHWAs0JY5GuP2bYOvoGGuqAQGWFLlJgMSc+Y8f1cffoeFJ3s6jwtMuQqkQ
-	 I0sF3H76ITTHmFLE64GYnTPdBCliElpARvW8GxdAWF9kn5BlLzgy6qpk2rxQnzIn2vu6i
-	 ZFNFhYwkS8MNbq1nrX0IvshPiqv7tonxVQevpkLyonqT+h+lrSGldgzGALz4f+1hx7A==
+	bh=IHEZEcIyLso5AcR/60E8rn4kE1tCSxYOS/HLlJtsSSM=;
+	b=m8m6682jXn1n+9hQKVDXWRoVygF8i5laHDCT41V+0J2G8ocVapMOABiU+vYvKzCEat3k
+	 3xbvoprSZuyxl4MOyud9Wg//fS2TH/tKXlMKDtq8uQBaxX2Eqk66t8xRLffMAhV3tWWBA
+	 etJj2pRvmO2/Y+GkpNI/OfuoflTx3AB2eD9K5R2Z+VZTy9lgt/CXjQGekRdi5f8iVrCeL
+	 0c0pUM7tmPoTcFvRF/NOczAlyA4zOr9jeRj43DrCYa7e316GBhLc458RhX2obmLVIrhfC
+	 Z1Bia8HAN2jrjwrmONN0ACYRqfShFeDM1+3CLCzZArFmadqvHX9VpCvnXy6yDFvS7Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7nDuKMj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPXWjNvb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A915F606A31A;
-	Sat, 12 Dec 2026 14:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB60606A31A
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7nDuKMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156A01F00936;
-	Sat, 12 Dec 2026 14:32:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPXWjNvb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD641F00936;
+	Sat, 12 Dec 2026 14:35:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797085930;
-	bh=XoJJ376s9V78D9AcpSckr9ut2cJgJO8/h6Z1xGhx5n0=;
+	s=k20260515; t=1797086131;
+	bh=IHEZEcIyLso5AcR/60E8rn4kE1tCSxYOS/HLlJtsSSM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i7nDuKMjnb2sUJMHt+RdHQXOtfsjzefcEH4ynbJob7BdAo7c50I6vWo2vVx60wtdh
-	 kvjBhDMewaK8VfUNwWU6LjJzzHgFVaGARp2tAFLGD3dw3baxySaioDyzkXKPnMTYUr
-	 XB9CfS2+MkBm37KBstknyz1Cxz9aVd7x21ovllIKJIlL2+UlfykNNM7HlNRCXA0rBs
-	 5Kalk7IDrU2UKOsNkFmoH5vKzN/bnRxyHrhkcpC/CziL7xizs5DtVU4p8h3/0kmM7+
-	 2Cq+uaHCeja8kRAUeOIEXL7YTLyDPlaVq18oKpr3rONlMcoQu8TShtby3fuF/4/S6a
-	 PuNRf4YXv+jqw==
-Message-ID: <sashiko-outbox-265655@kernel.org>
+	b=gPXWjNvbhECgfqDN1WGyEU5VvOKw3/ceCacvglKzdbz4iDil5DdTg/XSnDhUjdfXq
+	 zfGyf7eqXuLClOI5U4cZlLSEAcNHPGkuWG82yT2ScYr6SXrlCCgMaj4SEPsaqv2EhZ
+	 /KeKm2h2fYxbdJnylNaewDmmxpiSfa9snxYpx6gyzxTPgbx3wzwbc2AFiF/FbZzZtO
+	 oEI9vSGaKBefK1mLxtU0gTpDVFFS7ULJe8hnnNSTsdW373W1eGgin300qm7xpjIom5
+	 LYNzm89xLamClHcWsFeARn6JlzO4r7COuio71coSPmTRFr5MEPZDTQQ8EH7nP3E2qK
+	 gS7WfGjr2F1jQ==
+Message-ID: <sashiko-outbox-265657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/3] arm64: dts: rockchip: fix hdmi ddc on
- rk3588-h96-max-v58
+Subject: Re: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542
+ MDIO controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joachim Eastwood" <joachim.eastwood@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com>
-References: <20261212-dw-hdmi-qp-bridge_attach-v5-0-7cd2428bc15c@gmail.com>
- <20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com>
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+References: <20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com>
+ <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,39 +61,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:32:09 +0000
+Date: Sat, 12 Dec 2026 14:35:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: rockchip: wrong Fixes commit for hdmim0_tx0_scl
-  Schmitt trigger
+- [Low] dt-bindings: net: missing minimum: 1 constraint for
+  clock-frequency
 --
 
-commit 5cae5bc007355eff239fc8ba5427e3099168099e
-Author: Joachim Eastwood <joachim.eastwood@gmail.com>
+commit 9d9716f49e7721be3fd56762b63e94509e5d2e32
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-> arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58
->
-> Fix HDMI EDID reading by removing Schmitt trigger input on DDC SCL pin.
-> With Schmitt trigger disabled reading EDID works fine on two tested TVs.
-> Exactly why this is necessary for this board is not known. But there
-> must be some kinda design flaw and/or signal integrity issue.
->
-> Fixes: b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based =
-on RK3588 SoC")
-> Tested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> Suggested-by: Viktor Oreshkin <imselfish@stek29.rocks>
-> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+dt-bindings: net: Add Cortina CS7542 MDIO controller
+
+This commit adds the devicetree binding schema for the Cortina Systems
+CS7542 Clause 22 MDIO controller, describing its APB input clock and
+optional clock-frequency property.
+
+Link: https://lore.kernel.org/all/96af4cef-4028-4681-b7d1-f7874af9c272@lunn=
+.ch/
+
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.ya=
+ml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+> new file mode 100644
+> index 0000000000000..bdf8941702563
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+
+[ ... ]
+
+> +  clock-frequency:
+> +    description:
+> +      Desired nonzero MDIO bus clock frequency in Hz. The lowest achieva=
+ble
+> +      frequency depends on the APB clock and the 16-bit MDC divider. If
+> +      omitted, a nonzero divider configured by firmware is retained. If =
+the
+> +      divider is zero, the default is the fastest rate at or below 2.5 M=
+Hz.
 
 [Severity: Low]
-Should the Fixes tag cite af9feb0b85f9 ("arm64: dts: rockchip: Adjust the
-HDMI DDC IO driver strength for rk3588") instead?
-
-At b53864811b35 ("arm64: dts: rockchip: Add H96 Max V58 TV Box based on
-RK3588 SoC"), hdmim0_tx0_scl used pcfg_pull_none without Schmitt trigger
-or drive-strength 5.  Citing that commit can trigger invalid backports to
-stable trees where pcfg_pull_none_drv_level_5_smt does not exist.
+Should clock-frequency specify "minimum: 1"?  The description requires a
+nonzero frequency, but neither this schema nor mdio.yaml constrains the
+lower bound, so a devicetree with clock-frequency =3D <0> will pass
+dtbs_check.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dw-hdmi-qp=
--bridge_attach-v5-0-7cd2428bc15c@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-cs7542-=
+mdio-v9-0-a51569316896@gmail.com?part=3D1
