@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047962;
-	b=nxOnCXm0tv9/bObQLesmp+ZfxPXAlgyWou3rtRORBQ/zWF/6j5LslhMmbc0Xc+BM7+Wn
-	 xmGM2fLcjvuGDZh03aJMJahh/3zd2D57Pg4oEDekhK0kWYf2hXzEDi0A/0M95WYqwMt8G
-	 m+/Sy10YZ0uJn6f25nSQmbH9sO+FRNVGWmlpGlxFzz1g6zaIN26/IDnbYTizk9hBhw6gt
-	 DklV+fdSf5gAV0Lxp8T9TzkY5d/Oluq23YGU/rJ6gUluztnkeco1hnn8wOHgRFukz6L4H
-	 CF5+ZneQ5d97oKd+9Z7BDLGfrqWqzawoj7XY/S2uzKCREKA4HSohNEnMMQ+qsJRQy/g==
+	t=1797048040;
+	b=X9RieH+BP1L6XNZYoXzDJxERY2D2p7AK5QNkaArRilM6Jzmag2VVp4Yx/1yzHJe5GGcx
+	 tN/2XYS1qbww5oM1MDjOF1duuVNQ/TJSk3Q4p+qw77HT5XfBaxdi8L506XL1shs6hjOtZ
+	 uoDPxE/5z1rjyJAd+dhRZfKYc+K1vgueBgcb7Po5CgjAIM16/xhLY1vlAHCg+ZwiKZOOX
+	 5RA/X0jli/yY2E9FvD3V7F3jjSPyI7b3hZp/pI0KaI6e7LN0x+ci1icNCHwAUx3NQefSE
+	 uELQIpELwyLp6MkkQRdQFHgFDytyVHrIMoH9uPunSJ34c+cshA0bq1zbUwl5IjShBMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047962;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GsmKdByh0XKIBScXmwMxaNKfu2NkSKIzJ0Ijz4w22Ow=;
-	b=0y9co8w31rqvpM0qbGSAQrv9GU3gYyf3XD2PJVVoEqMtNX5SqvPCyz0wS0noLwctnRN0
-	 fBwncs7lJQliin8st9r2OPGvvOJIeyED8yU55fjwDc7lO/Z/NRQtv8jFZacOxhvXAQB/A
-	 rRu2SWCrYSHcxURqyAgT3Ds9+p2Ib/ijR6y2LYTPCf8DwX5olVfkjX+fPfO3sYafxTZfQ
-	 eos/9k2PFG/+yZ5ppPH3bzo0gL+A2pSnM+Dtr0Kx3QfqRUFz6LqBnYygyGMjLUOzKMatn
-	 CJa/yB9wYwY/tHAgY/FCcP1EvXxQekWGq14TxkEdWLYbjmIijBoarJ4BVL560qyq6nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:MIME-Version:X-Received:
+	 In-Reply-To:References:Message-ID:Date:Subject:From:To:Cc:
+	 Content-Type;
+	bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+	b=tvY/2UTVs26BbKkTRjL2iuw9M7JYITyp7j8LEx89/bYdif8DLpAGLmInJQ141CbKTcqd
+	 HrPBD3OF1ixkBpiMZij39gii/1RZSR0je0wcn8lZsUyzdEBVb0QNh/Qpdz/QXlJBxzhsN
+	 S+hBpEx8rK9H2+jIZrd1R7HLKuH7+OyS/rpy0w20rsLiu+XDUlAMyekRR6IXj3NlyPbRp
+	 iOMnwjEe6Bns6kx8htIt156lK9OVOedEbIMhDRdAnmOF1tRrdS4t/VJRLda27UhjEnzNp
+	 APMXUJos9/BW2k5ZnlCfBHv3jx3L9imR+hG20FiKX689BCuz5eu/XM/M6Peu/8h392A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+r9WkN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7353F606A31A;
-	Sat, 12 Dec 2026 03:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AAC606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 04:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9AAC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+r9WkN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92B91F00936;
-	Sat, 12 Dec 2026 03:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797047962;
-	bh=GsmKdByh0XKIBScXmwMxaNKfu2NkSKIzJ0Ijz4w22Ow=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Oq+r9WkNb+Ir2chMO6FNOQv1XyhCUMnrGYk+x3FsGcCdBLtiLIfa5zBnDhoU3Q4h4
-	 SEGwIoiyuEYwehmsMGzSNtUcxYlIc8M4sibh7+XVhgzCvTqQ8y2TLNeikvs3Z6B8Ix
-	 oBMFD4rMXWDcSvIm5wlqUFxwYc2NOC4Dq+3z4XCkMYfTKjr3dSUJCtm+fPzZMv6TMM
-	 qTRcoqd2UIla5VAnpFSeDs0bLUVELpSKsKuM12IG2Gjt3HGJAgw4wvsQ1r6+mQiBsb
-	 F/rumLVcr9nqmpJLMQQYebWgwm7ExFbd5PdiAwjmCzdZvk7ihpQvdw3K/p+z060ttj
-	 5mgjq2Wtt/8bA==
-Message-ID: <sashiko-outbox-264974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 6/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm)
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abdur Rofik" <rofikcoga@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212033807.32422-7-rofikcoga@gmail.com>
-References: <20261212033807.32422-1-rofikcoga@gmail.com>
- <20261212033807.32422-7-rofikcoga@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b2LDMwCK
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2139263a91.2
+        for <devicetree@vger.kernel.org>; Fri, 11 Dec 2026 20:00:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797048039; x=1797652839; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+        b=b2LDMwCKmR01nPCqBmOn15tRFnWIlFPK0oTt+kv+ZJwYhExPnw2GoSmuapCmc+93TB
+         jh/S9qSSKKFLgdWH/3js+cEHwv6AUaFHeiY13tCsKA44qPcoBp2X+rOhOsnuZnctMxdo
+         Y+PvzMRV+oT0MTbdAKG2d9fIcE6iksYdRi6tV72j3goMu5EZmvSPLJ8yXrCZkFost/kH
+         AZxmjL3GgsyizQMriHDZGB1nRAUqlf8M/kNqEwiP+CDWzbb/qw5fQHL1JDp7HTC2YHIk
+         nVA1sredUbLa7meWnPLahgwqM5OpEB4xXJqh3ikMHDUnw1bTyjwDWzahyigpKpdCJk40
+         pyvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797048039; x=1797652839;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4yPEHpYAU1V6JHBEZDZOr/FAYguEwEM/NjgKK+XFSCA=;
+        b=xkSBth5+BvcF7PygoS0Z/ye4JD5ZzEx9mJWWWyJmL+gspwZH7wDc+nTCKwbOVR1Z8e
+         lWXFQW68PPfeb5NPvwTPf80ktWAWE45p9LVjZBmrCvb9sPAtCgwGVV94O+MwANBGdd7C
+         DqEP0u83zV2M7Iyp5CN4Yq8Db6sH8PiZX4IBrWgxHi3Yp7iC0ByfIY3SOfAaLjTG6D4/
+         GXwI0ssGVkOaisADIMhNgtT4sJVj22FdfIGA9rMgmuJa443j73Slh9tlO+JXMwIlIE+J
+         HLkjk9nL3R7LLVEYTmd27WH0yYQeeRZpo8E+qg9sXNI3M3A/Q1BOd+hRkPcLjehHge09
+         eQQg==
+X-Forwarded-Encrypted: i=1; AL+hErH+lIaXNqW9ATSkl7uQmvaKpaY/zgDFGKdY7cD5eH/TyBQfCgoFTIeuUsLc5zR3PVWnk1/paEBb53j+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGLAFio4ViVViO6lihd830t2va93dIti3WCd5JFJ2TghffZFA0
+	voSk1mYoXZZQFHrlmwsiZ7ttWzPNeZyd0JUMDq/nsgnLj/AcMMUAceDONFZ9sHsgSjOanlFEPiJ
+	Q0SJNZVx9IBA4P4fzFGm2Fw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,145 +73,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 03:59:21 +0000
+X-Received: from pjyt4.prod.google.com ([2002:a17:90a:e504:b0:3b4:3d61:7517])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1646:b0:3b5:8f72:e47d with SMTP id 98e67ed59e1d1-3b8ba7e28a7mr4245052a91.48.1797048038853;
+ Fri, 11 Dec 2026 20:00:38 -0800 (PST)
+In-Reply-To: <sashiko-outbox-264408@kernel.org>
+References: <20261211191316.1122535-1-ericchancf@google.com>
+ <20261211191316.1122535-3-ericchancf@google.com> <sashiko-outbox-264408@kernel.org>
+Message-ID: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
+Date: Sat, 12 Dec 2026 04:00:38 +0000
+Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
+ Streamer (ETS)
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>, 
+	James Clark <james.clark@linaro.org>, Mike Leach <mike.leach@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, coresight@lists.linaro.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: timelm: missing mdp_vsync TE pinctrl for
-  cmd-mode panel
-- [Medium] arm64: dts: qcom: simple-framebuffer omits display clocks and
-  power-domains
-- [Low] arm64: dts: qcom: use generic regulator-* node names for fixed
-  regulators
-- [Low] arm64: dts: qcom: bias-pull-up without output-low on active-high
-  WLAN_EN
---
+On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
+> ETS device twice during kexec?
+>
+> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
+> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
+> kexec, device_shutdown() runs before machine_shutdown() offlines
+> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
+>
+> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
+> csdev->mode were already CS_MODE_DISABLED.  The second
+> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
+> claim tag") in coresight_disclaim_device_unlocked().
+>
+> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
+> the hardware disable in tmc_disable_ets_sink() when already disabled
+> would avoid the double disclaim.
 
-commit 4d54a44f4cfe77f7c1a6897eba23c3b905c997a4
-Author: Abdur Rofik <rofikcoga@gmail.com>
+Hi Suzuki, Leo, James,
 
-arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
+I verified this Sashiko report and it is a real issue during arm64
+kexec: device_shutdown() -> tmc_shutdown() runs before
+machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
 
-This commit adds the initial device tree for the SM8250-based LG V60 ThinQ
-5G smartphone and hooks it into the Qualcomm arm64 dts Makefile.
+Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
+tmc_shutdown() (skipping the second hardware disable in
+tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
+concurrent enables on still-online CPUs cannot re-enable the sink after
+tmc_shutdown().
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/b=
-oot/dts/qcom/sm8250-lg-timelm.dts
-> new file mode 100644
-> index 0000000000000..8d49c82f7f8b0
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-> @@ -0,0 +1,829 @@
+While auditing this path, I noticed ETR appears to have the same
+pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
+re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
+mode) after tmc_etr_disable_hw() has already disclaimed the device and
+cleared drvdata->etr_buf.
 
-[ ... ]
+Would you prefer that I:
+1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
+   for ETS) and send a separate fix patch for ETR, or
+2. Include the ETR shutdown fix as a preceding patch in v2?
 
-> +		framebuffer@9c000000 {
-> +			compatible =3D "simple-framebuffer";
-> +			reg =3D <0x0 0x9c000000 0x0 (1080 * 2460 * 4)>;
-> +			width =3D <1080>;
-> +			height =3D <2460>;
-> +			stride =3D <(1080 * 4)>;
-> +			format =3D "a8r8g8b8";
-> +		};
-
-[Severity: Medium]
-Should framebuffer@9c000000 specify the display clocks and power-domains?
-
-Without them, simpledrm leaves the bootloader-enabled display resources
-unreferenced.  With gcc-sm8250 built-in and DRM_MSM modular,
-clk_disable_unused() gates gcc_disp_hf_axi_clk and gcc_disp_sf_axi_clk at
-late_initcall_sync (and mdss_gdsc/MDSS clocks if dispcc-sm8250 is built-in).
-
-That blanks or freezes simple-framebuffer output until the native MSM DRM
-driver takes over, or permanently when booting without it.  See
-sm8250-sony-xperia-edo.dtsi for the SM8250 display clocks and MDSS_GDSC
-power-domain properties.
-
-[ ... ]
-
-> +	vreg_s6c_0p88: smpc6-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vreg_s6c_0p88";
-> +		regulator-min-microvolt =3D <880000>;
-> +		regulator-max-microvolt =3D <880000>;
-> +		regulator-always-on;
-> +	};
-> +
-> +	vph_pwr: vph-pwr-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vph_pwr";
-> +		regulator-min-microvolt =3D <3700000>;
-> +		regulator-max-microvolt =3D <3700000>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: Low]
-Can these fixed-regulator nodes use generic regulator-* names, such as
-regulator-s6c-0p88 and regulator-vph-pwr?
-
-Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
-node names outside the regulator-* pattern as deprecated, and
-regulator-ts-vcl/regulator-ts-vdd above already follow that convention.
-
-[ ... ]
-
-> +&mdss_dsi0 {
-> +	vdda-supply =3D <&vreg_l9a_1p2>;
-> +	status =3D "okay";
-> +
-> +	panel@0 {
-> +		compatible =3D "lg,sw43103";
-> +		reg =3D <0>;
-> +
-> +		vddi-supply =3D <&vreg_l14a_1p8>;
-> +		vpnl-supply =3D <&vreg_l11c_3p0>;
-> +
-> +		reset-gpios =3D <&tlmm 75 GPIO_ACTIVE_LOW>;
-> +		enable-gpios =3D <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
-> +
-> +		port {
-> +			panel_in: endpoint {
-> +				remote-endpoint =3D <&mdss_dsi0_out>;
-> +			};
-> +		};
-> +	};
-> +};
-
-[Severity: Medium]
-Is panel@0 missing a TLMM pinctrl state for the mdp_vsync TE pin?
-
-panel-lg-sw43103.c runs in DSI command mode and enables VBLANK TE output,
-while dpu_encoder_phys_cmd_tearcheck_config() expects external hardware TE
-sync.  Because mdp_vsync is an alternate TLMM function on SM8250, nothing
-muxes it without a DT pinctrl state.
-
-If the bootloader does not leave that pin pre-muxed, TE pulses never reach
-DPU INTF_TEAR, causing tearcheck to fall back to 2 * vtotal wraparound
-(halving refresh rate with tearing) or commit timeouts.  Attach an
-mdp_vsync pinctrl state to panel@0 (plus qcom,te-source if non-default).
-
-[ ... ]
-
-> +	wlan_en_state: wlan-enable-state {
-> +		pins =3D "gpio20";
-> +		function =3D "gpio";
-> +		drive-strength =3D <16>;
-> +		bias-pull-up;
-> +	};
-
-[Severity: Low]
-Will bias-pull-up without output-low assert active-high WLAN_EN prematurely?
-
-really_probe() applies wlan_en_state via pinctrl_bind_pins() before
-pwrseq_qcom_wcn_probe() requests wlan-enable with GPIOD_OUT_LOW.  If gpio20
-starts as an input, enabling MSM_PULL_UP pulls WLAN_EN high before the
-QCA6390 supplies are sequenced on, and leaves it high across probe deferral.
-
-Once pwrseq_qcom_wcn_probe() drives gpio20 low, msm_gpio_direction_output()
-also leaves pull_bit set against the low output.  Using bias-disable (as in
-bt_en_state) or adding output-low avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212033807.3242=
-2-1-rofikcoga@gmail.com?part=3D6
+Thanks,
+Eric
