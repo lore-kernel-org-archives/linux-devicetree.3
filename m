@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115820;
-	b=NyFuYXtJb2Kz6mbgqT9Lltbuj9zR2GUTT1sUBz9wjuWdDGf7YkNWM19ZiC8b8LxSAWWb
-	 YtwIS6WL8lhhnePsrgfF4dS+XZxwmjs7nOqkkD5S6mtjO+Jimm3nEnqf27I8D2Ov4Gnvq
-	 CZYDiU2iS1UBBVpgeKpuJwlqYt2C+kvkX9WkcfaODxvCCQrS2jTlFqHpUU7kmTp235OqT
-	 P1ZhcFPOs1/PjN5VjBTCqWbXWueNbtXhjAdueoiM27goEYappRWwbxKG6PLRCob9H0QJG
-	 seHWNbxflt8v8j6e8i6dMOYBnbAdm3OixwfmL4/1/IcsN/1pHqnzpRvnZ4PPeJ6yQ+A==
+	t=1797115826;
+	b=QmMyHZJeBoOz5OV59kL2GmD7pDDYhIHsS+beKBpTuBo/Wp58vPg9imdBINB1ivHiVFx5
+	 cL3Up9r9FDgWr9M78RziT+EnMEZQ74xmEpFqsSiBZi3c/FXWl8bAC34DBfJ2t9qD3J7c7
+	 IIwiH7uO55wuG2IBvi9ir6eg2J/TkZnZSMxHPphZflkwLTjpRtRn5NtZDJXNQzlAyzBWV
+	 DM4/L1LTR8jIZT1OPmOLq+RsGT5Volv42iGmz6yQEDJKw7gSG+IBuhPv7ihAyieNB3I7G
+	 8UBImVEST0+VDaa260cJmh4iozkKhqTBYT1TQeDLkJcS14QrjVZB6ugXj/D0loiICPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jy/xv68Aou7wPOPqgFF+Vn78RFNbXXNAmRyyUkn/ZdY=;
-	b=4JrvEG36khSdSec/aPeKVW573XZbwepsItqXO9knVhsSraoGSU45qmlY0FVDg4wRleTa
-	 R9udQSGfydBDyAdV7c+iR975Lbs1Y+mRu23w3pf2w1qLYlmsS87KFTILAYBpUusqpBWIE
-	 dsijaVaEjomSSjxLSe3qBVeccnNBaSqS8PwRj5jkMdksecySwg5+sgcPi5b8OfTkABTj2
-	 ttiDvYgZHeerUmofBAYxrflmKDZ/HhB5vcQf0LNQhsIasFf8H/dKhb7PM/pQLt9gcUu1i
-	 qigF+9nOwdUAU+HWYX6mc9q3+5df01cwbkip+MU/YmPEXy5Zw+wCceMNSySo1CChlsQ==
+	bh=0ySvPr2vIGdmK3nERGee4pb5yUth80WsFtvJzNfec3s=;
+	b=KOnlsLUsbBegpX94uCmuhrvB8p2aE/Mc5/qfPLuU8buIaWStcSksUJXFUgrO1gsmLgly
+	 URsDfSrvBr75kHjKRqqS0zU2rb4P6+sI4pY4tydd+QGpmJluvewaiifQbx0FTmi57inCH
+	 39u9iNe446kk1xlYXS2AIiIYKyd3nACZ8plaGdI7IsAiZ+VfZV4nh2xu+cnmOj+IAhUTG
+	 Z5Vh0625UD52WvbHxRFv++LzSH3dUZN0CAclc87ed8m8QklP2w0mR7GgWNxIdPr2Tn9Ix
+	 f26AJt313M8jhVnXI26muE5ROUW7BPj3F1YTZ32DgNaz4ZZbjcFCMibOP16Dov7CTTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d5VywF+/";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcGfGK2v;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46164606A31D
-	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46164606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE1E606A31D
+	for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 22:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE1E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5VywF+/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso22319375e9.0
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:50:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcGfGK2v
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so4841535e9.0
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 14:50:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797115819; x=1797720619; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797115825; x=1797720625; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jy/xv68Aou7wPOPqgFF+Vn78RFNbXXNAmRyyUkn/ZdY=;
-        b=d5VywF+/KGn+l7bYvOoQN+gzlZSeIl9DP0Kf70QqpYsWa4cmD4DtWL7d6J2wHKMIUD
-         pKIZJ8l2VXQevhU8D3gi0EokEASOhOi9CIU08rbDaFeNP9qRXHOLjQWGDRa+t9pVNhPm
-         dI+vj6VAQEC/+cPP9hsysDjBFDwvsCdbBnx1AagZ92m7L7KAll+0hhYiwEqyU06CHrGh
-         deouCG/xwvUe6/v5T64G9dVDw0h3/zWEWLLyCNclAIXEXic1s478IJNnuo/69Nz3vpZQ
-         2O1mUVp9fz0FFeVfTpxxknLnyT5NMY9Xh6VW8whnfRgYL7lmEoX5GJ+rx/w8LAOgz9g9
-         w14Q==
+        bh=0ySvPr2vIGdmK3nERGee4pb5yUth80WsFtvJzNfec3s=;
+        b=JcGfGK2vb9aQ/XdQLIUYuCH0868Zd0MqQ+VdoaJYIHEkl0KkNWQgIKgWO5RlPfRyEL
+         l4IScfBGmpgbUjcJ4dBeUcVznIFKVijrleJps0JThA7yOLjlvX3THQSWGrkvVyzVFDiq
+         elSAHg3rsqZoyOwSvucbR3qtlH9XNBnQjuQafve0z2fNcQs3qscSOnSODzl1LQQHiXv/
+         JDPxFbtaGylVAljquwLopxL4tZPb2Lqjy6hshZ+R85EfaPbffxqpKja1GD9IxMzCq8XE
+         h6QYrCqwYXJf8U6hTUrZ5KjggjzOJNDyE14l8IT19o9gUyp8MnJcIssCilpTL9d1LZyU
+         yeVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797115819; x=1797720619;
+        d=1e100.net; s=20260707; t=1797115825; x=1797720625;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jy/xv68Aou7wPOPqgFF+Vn78RFNbXXNAmRyyUkn/ZdY=;
-        b=pSm1t7OXsf1IS3TYhXwr+McFkieCKwW/k6trhiQmAvR9Tr3qZMwfsfci+s9VuvcSZz
-         Xe4ErFJsxXROxprINLGbDdzQKQRUoKlo5d0xkwxldgqivUeugoLBIt5jRWlY7oag1PEs
-         NcW4X3uzCythWKKpht0I4u30JWCJOx62iURlt/stIfEkU1HL9utu2376u5xJvE3FUf9Y
-         dzbHraBZgJZiQYpVFhSipJzlvekKeCNjS0NtkfUj2HLStmYpH70fWTI44j3nQC8CBPtO
-         H8W4KzFxmv1qcJPtvQioAZiiyVHinO3PxAt+Xzlu0+Ipnvu6mTSNP8WUTFxlq7ytKk3F
-         zuVw==
-X-Forwarded-Encrypted: i=1; AL+hErH7o/2WQPHaASnLb4LBujHKY2LeBmtPf5y4kxjAvf1QqUPZCxjVFVHkzNPfsUwEOkZOqKuo0ca6beNE@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TVLGX79JcAACoaanV7+aV9j914R0Mj5XrNvDqWsAhNSunLdDv
-	etpOKiqhUuekWhgOKaOSbv8FQaXyU0kOzYZON8b/4yj1FeDDdw3ZZMVk
-X-Gm-Gg: AZFdTZdZjKhikwI3F1zM5SngcEfNPbrJnnoXkCmnQiBOC2rNXWmGXbWabDKxr+AACyR
-	toULpIhyi87yLVJLyaKtCBzmUZ8KuxOInsan7QHVsrQNwIe9kSgpnzN2Jro27gdjPUCYfSNMBlE
-	zMVUHJxIokK19gbKd95Q2lVbiQrppmbgfeKC7LlbjkgQU6Gf2QrHBJ62Wyi7UflJm4meDNYPmaY
-	mS5aHGdrN7z611b8HG9y7bLYsseqCJ2xNrdKqeVSExRP1w45cucQMWXZfy770PFJC6enxvYned9
-	j0B+j2LycrQPB0sV8ZUr4MBtUK0pC60cLP8CavzZcf4m1FIGJskObAz5vu4ZjPkrNmTjKqlrSBu
-	5+2a9r3IZskEp7x2OWecDifYMgQPMWbtUjXtZRZTozojTCFsMBYsVzcXru8fg+BljjCHB5G9Ih+
-	CqNTorTL7xYho/iD8POG0gFqiJ/RYhAl/fSkdPUcjAINcANGkM8Z2CYucIiitrzAsqZ8o5y5qNe
-	6bfBeSwCuIlZQMOK3cs+t97a3oOWlf9YfFlxpLh/f6LIIluJFvpvkPSu/ZZnzcCeBweq13B/uZa
-	NiiVinP6mmBSj5ALuHAnfTufLgsNDQwyhuTGvRlefa2/Mktq7AGA9XA=
-X-Received: by 2002:a05:600c:b8d:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bc36816e5emr39632925e9.4.1797115818686;
-        Sat, 12 Dec 2026 14:50:18 -0800 (PST)
+        bh=0ySvPr2vIGdmK3nERGee4pb5yUth80WsFtvJzNfec3s=;
+        b=SgoBStCUS5IdG7Qgnvh/GsnhKs7xAd3joOKtqAQpNjymWFpGgkzg84HetwLwOb62OK
+         JOLD9iKDFp4hunOyn1dP6NUNYSKwYuwFlvrgOY66VEaI/uBPZVGlEtpfrFVe2P4j76QH
+         k0BzyhZShusohkwN1NwMKSMRdO9utgaTBDq7BETH6BpkZh9saAPXqv7jeqOJqHSJwCp7
+         bQr+OE9lO/+dRYhcWjZJ/OgPAkV5v5Oia7Ic0TzKv37YzcTByyVZZ9VNmQD1FPkCXoW2
+         Wi0eBg6FlleS0Y9iDxoqr9YJUZmx5ShxJgVTRw3mjz9uipLF6FhuWRvMLTePBLSEOToF
+         HQ3w==
+X-Forwarded-Encrypted: i=1; AL+hErFIWY+1vAhMTrWU6oMdEhNO1VNgEqKOfOt3DnRJeRLtNot33+YzduoBFjmF9c3ro+gfBxQ3vNYdT8dv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1nb3+9zL6ooNlGbK8/+C1IWG43aJFIdp33YmLbqK895TvwKfO
+	YqM0BnK/Is7hVgIv4wjzw+YWl9lWuXt4uq+OG4F9lCX3h5Ghm2zyLn1f
+X-Gm-Gg: AZFdTZd7tvRPkP1pORWGCMPhmhIAG7IwnNUokp0vWxGeY2ItJOhium2n9nODZ0Akvzh
+	/YfAXXLKpy8PobskeY5isTd9JrhMbnxacNuJYFW9Dl9mFOYiAxWQth5fBR8aCI92o/YvV9bP+KK
+	O1Zcmn1GGeYRxjeTDFPZYRVW7Z97RPMoYmO4zo82WBD2bTks/M+W4mCMRw1xPUUeozchi4bkcHK
+	LpDAqn9oU3mj6KGdVyYcKNcYz8sDxqRUAKRb55XvInAoFikRBpm2qYTsW6Sd38eSN5pFIpIXD5E
+	4x5N4RIBmCiRbf73q/9kC4IIHXIvk25bAH/OPZxw/7N9kqQhwtQzlr1U9VxqD6Wg/h1vWqIvrn6
+	32N37zwo3Iew8z+7i1nX9eUCl1p/B5S2H/vmUDVnB0/7rTUBvU087flIQoPFBhjTdrAJmrSxjKL
+	p3Cv9QumQCzNDhWgYlZYP0LQqP4t1T03z5sRfI3bMEgVZsiPXYYtOy7hDWcOiEkZLeewZsaBHJB
+	8vtQD/seBrIlcRbsAukciSfpJO6mbX9plVq8+t+pyRqKebewNpu/3tR4ldDQG0iVpphG+qqZpST
+	ErqxrabSpB1fKpIjRRfaxnwY/DzxPhJJtBjQJlykRPzEUkub6GkpcvZABiVnQ+SOUxGaySRi2CC
+	W
+X-Received: by 2002:a05:600c:5246:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bc34d8e635mr52040515e9.26.1797115824501;
+        Sat, 12 Dec 2026 14:50:24 -0800 (PST)
 Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm164040165e9.15.2026.12.12.14.50.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:50:18 -0800 (PST)
+        Sat, 12 Dec 2026 14:50:23 -0800 (PST)
 From: Pablo Mazzini <pmazzini@gmail.com>
 To: maarten.lankhorst@linux.intel.com,
 	mripard@kernel.org,
@@ -92,9 +93,9 @@ Cc: javierm@redhat.com,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] dt-bindings: display: Add Solomon SSD2677
-Date: Sat, 12 Dec 2026 22:48:14 +0000
-Message-ID: <20261212224815.548589-3-pmazzini@gmail.com>
+Subject: [PATCH 3/3] drm/solomon: Add SSD2677 e-paper driver
+Date: Sat, 12 Dec 2026 22:48:15 +0000
+Message-ID: <20261212224815.548589-4-pmazzini@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212224815.548589-1-pmazzini@gmail.com>
 References: <20261212224815.548589-1-pmazzini@gmail.com>
@@ -109,95 +110,674 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SSD2677 is an e-paper display controller with an SPI interface. Add
-it with the Good Display GDEH0576T81, a 5.76" 920x680 panel as found on
-the Veidoo E7 e-book reader.
+Add a driver for e-paper panels on the Solomon SSD2677 controller,
+starting with the Good Display GDEH0576T81 (920x680) of the Veidoo E7.
+
+The panel is driven in black and white. Each update only sends the
+damaged area and uses the fast differential waveform. Enabling the
+CRTC starts with a full 4-grey update, which also lets userspace clear
+the ghosting left by differential updates. The controller is powered
+while the CRTC is enabled and in deep sleep otherwise.
+
+Tested on the Veidoo E7.
 
 Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
 ---
- .../bindings/display/solomon,ssd2677.yaml     | 73 +++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
+ MAINTAINERS                       |   7 +
+ drivers/gpu/drm/solomon/Kconfig   |  14 +
+ drivers/gpu/drm/solomon/Makefile  |   1 +
+ drivers/gpu/drm/solomon/ssd2677.c | 593 ++++++++++++++++++++++++++++++
+ 4 files changed, 615 insertions(+)
+ create mode 100644 drivers/gpu/drm/solomon/ssd2677.c
 
-diff --git a/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml b/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
+diff --git a/MAINTAINERS b/MAINTAINERS
+index fa83a20d1216..827579218d49 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8796,6 +8796,13 @@ F:	Documentation/devicetree/bindings/display/solomon,ssd-common.yaml
+ F:	Documentation/devicetree/bindings/display/solomon,ssd13*.yaml
+ F:	drivers/gpu/drm/solomon/ssd130x*
+ 
++DRM DRIVER FOR SOLOMON SSD2677 E-PAPER DISPLAYS
++M:	Pablo Mazzini <pmazzini@gmail.com>
++S:	Maintained
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
++F:	drivers/gpu/drm/solomon/ssd2677.c
++
+ DRM DRIVER FOR ST-ERICSSON MCDE
+ M:	Linus Walleij <linusw@kernel.org>
+ S:	Maintained
+diff --git a/drivers/gpu/drm/solomon/Kconfig b/drivers/gpu/drm/solomon/Kconfig
+index 400a6cab3a67..b43ec7d84f3a 100644
+--- a/drivers/gpu/drm/solomon/Kconfig
++++ b/drivers/gpu/drm/solomon/Kconfig
+@@ -30,3 +30,17 @@ config DRM_SSD130X_SPI
+ 	  Say Y here if the SSD13xx OLED display is connected via SPI bus.
+ 
+ 	  If M is selected the module will be called ssd130x-spi.
++
++config DRM_SSD2677
++	tristate "DRM support for Solomon SSD2677 e-paper displays"
++	depends on DRM && SPI && MMU
++	select DRM_CLIENT_SELECTION
++	select DRM_GEM_SHMEM_HELPER
++	select DRM_KMS_HELPER
++	help
++	  DRM driver for e-paper panels on the Solomon SSD2677 controller,
++	  connected through SPI, as found on the Veidoo E7 e-book reader.
++	  The panel shows XRGB8888 framebuffers in black and white and only
++	  the damaged areas are updated.
++
++	  If M is selected the module will be called ssd2677.
+diff --git a/drivers/gpu/drm/solomon/Makefile b/drivers/gpu/drm/solomon/Makefile
+index b5fc792257d7..95847ce65755 100644
+--- a/drivers/gpu/drm/solomon/Makefile
++++ b/drivers/gpu/drm/solomon/Makefile
+@@ -1,3 +1,4 @@
+ obj-$(CONFIG_DRM_SSD130X)	+= ssd130x.o
+ obj-$(CONFIG_DRM_SSD130X_I2C)	+= ssd130x-i2c.o
+ obj-$(CONFIG_DRM_SSD130X_SPI)	+= ssd130x-spi.o
++obj-$(CONFIG_DRM_SSD2677)	+= ssd2677.o
+diff --git a/drivers/gpu/drm/solomon/ssd2677.c b/drivers/gpu/drm/solomon/ssd2677.c
 new file mode 100644
-index 000000000000..3c550a96f73a
+index 000000000000..01291fd3f83e
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/solomon,ssd2677.yaml
-@@ -0,0 +1,73 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/solomon,ssd2677.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/gpu/drm/solomon/ssd2677.c
+@@ -0,0 +1,593 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * DRM driver for e-paper panels on the Solomon SSD2677 controller
++ */
 +
-+title: Solomon SSD2677 based e-paper display panels
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/iopoll.h>
++#include <linux/module.h>
++#include <linux/property.h>
++#include <linux/spi/spi.h>
 +
-+maintainers:
-+  - Pablo Mazzini <pmazzini@gmail.com>
++#include <drm/clients/drm_client_setup.h>
++#include <drm/drm_atomic.h>
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_damage_helper.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_fbdev_shmem.h>
++#include <drm/drm_format_helper.h>
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_atomic_helper.h>
++#include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_gem_shmem_helper.h>
++#include <drm/drm_managed.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
 +
-+description:
-+  The SSD2677 drives e-paper panels of up to 960 sources and 680 gates, with
-+  2 bits per pixel. It sits on the panel glass and is connected through its
-+  4-wire serial interface (SPI with a data/command line), plus reset and busy
-+  lines. The waveforms are stored in the controller, so the panel model
-+  defines how it is driven.
++#define SSD2677_PSR		0x00
++#define SSD2677_POF		0x02
++#define SSD2677_PON		0x04
++#define SSD2677_BTST		0x06
++#define SSD2677_DSLP		0x07
++#define SSD2677_DTM		0x10
++#define SSD2677_DRF		0x12
++#define SSD2677_PLL		0x30
++#define SSD2677_CDI		0x50
++#define SSD2677_TRES		0x61
++#define SSD2677_GSST		0x65
++#define SSD2677_PTL		0x83
++#define SSD2677_LUT_SEL		0xa5
++#define SSD2677_CCSET		0xe0
++#define SSD2677_TSSET		0xe6
 +
-+allOf:
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-+  - $ref: panel/panel-common.yaml#
++/* Good Display GDEH0576T81 */
++#define SSD2677_SOURCES		920
++#define SSD2677_GATES		680
++#define SSD2677_PIXELS		(SSD2677_SOURCES * SSD2677_GATES)
 +
-+properties:
-+  compatible:
-+    items:
-+      - enum:
-+          # Good Display 5.76" 920x680 panel
-+          - gooddisplay,gdeh0576t81
-+      - const: solomon,ssd2677
++struct ssd2677 {
++	struct drm_device drm;
++	struct drm_plane plane;
++	struct drm_crtc crtc;
++	struct drm_encoder encoder;
++	struct drm_connector connector;
++	struct drm_display_mode mode;
 +
-+  reg:
-+    maxItems: 1
++	struct spi_device *spi;
++	struct gpio_desc *reset;
++	struct gpio_desc *dc;
++	struct gpio_desc *busy;
++	unsigned int rotation;
 +
-+  busy-gpios:
-+    maxItems: 1
-+    description: BUSY_N, low while the controller is busy
++	/* pixels (0 black, 1 white), [gate][source] */
++	u8 *cur;	/* on the panel */
++	u8 *next;	/* to be shown */
++	u8 *gray;	/* the damaged area as 8-bit grey */
++	u8 *buf;	/* commands and their parameters */
++	u8 *tx;		/* pixel data */
++	bool valid;	/* cur matches the panel */
++};
 +
-+  dc-gpios:
-+    maxItems: 1
-+    description: D/C#, high for data and low for commands
++static struct ssd2677 *to_ssd2677(struct drm_device *drm)
++{
++	return container_of(drm, struct ssd2677, drm);
++}
 +
-+  reset-gpios:
-+    maxItems: 1
++static int ssd2677_wait(struct ssd2677 *ssd, const char *what,
++			unsigned int timeout_ms)
++{
++	int busy, ret;
 +
-+  rotation: true
++	/* BUSY_N only goes low a moment after the command */
++	ret = read_poll_timeout(gpiod_get_value_cansleep, busy, busy <= 0,
++				1000, timeout_ms * 1000, true, ssd->busy);
++	if (ret || busy < 0)
++		drm_err(&ssd->drm, "%s: busy timeout\n", what);
++	return ret ?: busy;
++}
 +
-+required:
-+  - compatible
-+  - reg
-+  - busy-gpios
-+  - dc-gpios
-+  - reset-gpios
++static int ssd2677_write(struct ssd2677 *ssd, u8 cmd, const u8 *data,
++			 size_t len)
++{
++	int ret;
 +
-+unevaluatedProperties: false
++	ssd->buf[0] = cmd;
++	gpiod_set_value_cansleep(ssd->dc, 0);
++	ret = spi_write(ssd->spi, ssd->buf, 1);
++	if (ret || !len)
++		return ret;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
++	if (data != ssd->tx) {
++		memcpy(ssd->buf, data, len);
++		data = ssd->buf;
++	}
++	gpiod_set_value_cansleep(ssd->dc, 1);
++	return spi_write(ssd->spi, data, len);
++}
 +
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++#define ssd2677_cmd(ssd, cmd, ...) ({					\
++	static const u8 d[] = { __VA_ARGS__ };				\
++	ssd2677_write(ssd, cmd, d, sizeof(d));				\
++})
 +
-+        display@0 {
-+            compatible = "gooddisplay,gdeh0576t81", "solomon,ssd2677";
-+            reg = <0>;
-+            spi-max-frequency = <12000000>;
-+            busy-gpios = <&gpio2 15 GPIO_ACTIVE_LOW>;
-+            dc-gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
-+            reset-gpios = <&gpio2 16 GPIO_ACTIVE_LOW>;
-+            rotation = <270>;
-+        };
-+    };
++/* also the only way out of deep sleep */
++static int ssd2677_reset(struct ssd2677 *ssd)
++{
++	gpiod_set_value_cansleep(ssd->reset, 1);
++	msleep(20);
++	gpiod_set_value_cansleep(ssd->reset, 0);
++	msleep(20);
++	return ssd2677_wait(ssd, "reset", 1000);
++}
++
++static int ssd2677_init(struct ssd2677 *ssd)
++{
++	return ssd2677_reset(ssd) ?:
++	       ssd2677_cmd(ssd, SSD2677_PSR, 0x27, 0x0e) ?:
++	       ssd2677_cmd(ssd, SSD2677_BTST, 0x0f, 0x8b, 0x9c, 0xc1) ?:
++	       ssd2677_cmd(ssd, 0xe7, 0xc1) ?:
++	       ssd2677_cmd(ssd, SSD2677_PLL, 0x08) ?:
++	       ssd2677_cmd(ssd, SSD2677_TRES, SSD2677_SOURCES >> 8,
++			   SSD2677_SOURCES & 0xff, SSD2677_GATES >> 8,
++			   SSD2677_GATES & 0xff) ?:
++	       ssd2677_cmd(ssd, 0x62, 0x98, 0x98, 0x98, 0x75, 0xca, 0xb2,
++			   0x98, 0x7e) ?:
++	       ssd2677_cmd(ssd, SSD2677_GSST, 0x00, 0x00, 0x00, 0x00) ?:
++	       ssd2677_cmd(ssd, 0xe9, 0x01) ?:
++	       /* waveform selected by TSSET */
++	       ssd2677_cmd(ssd, SSD2677_CCSET, 0x02);
++}
++
++/* panel position of framebuffer pixel (x, y) */
++static void ssd2677_map(struct ssd2677 *ssd, unsigned int x, unsigned int y,
++			unsigned int *s, unsigned int *g)
++{
++	switch (ssd->rotation) {
++	case 0:
++		*s = x;
++		*g = y;
++		break;
++	case 90:
++		*s = y;
++		*g = SSD2677_GATES - 1 - x;
++		break;
++	case 180:
++		*s = SSD2677_SOURCES - 1 - x;
++		*g = SSD2677_GATES - 1 - y;
++		break;
++	default:
++		*s = SSD2677_SOURCES - 1 - y;
++		*g = x;
++		break;
++	}
++}
++
++/*
++ * Update the panel area [s1, s2) x [g1, g2) from cur to next with the fast
++ * differential waveform (2 bits per pixel: old, new). When the panel content
++ * is unknown, the whole panel is updated with the slower 4-grey waveform,
++ * which also clears the ghosting left by differential updates.
++ */
++static void ssd2677_update(struct ssd2677 *ssd, unsigned int s1,
++			   unsigned int s2, unsigned int g1, unsigned int g2)
++{
++	bool full = !ssd->valid;
++	unsigned int s, g, n = 0;
++	u8 cdi, temp;
++	int ret;
++
++	/* until the update has completed */
++	ssd->valid = false;
++
++	for (g = g1; g < g2; g++) {
++		const u8 *o = &ssd->cur[g * SSD2677_SOURCES];
++		const u8 *v = &ssd->next[g * SSD2677_SOURCES];
++
++		for (s = s1; s < s2; s += 4, n++) {
++			u8 b = 0;
++			int i;
++
++			for (i = 0; i < 4; i++)
++				b = b << 2 | (full ? v[s + i] * 3
++						   : o[s + i] << 1 | v[s + i]);
++			ssd->tx[n] = b;
++		}
++	}
++
++	/*
++	 * The waveforms are selected by a temperature value: 1Ah (26 degC) for
++	 * the differential one and F1h for the 4-grey one, both for a panel at
++	 * room temperature. With the internal sensor instead, differential
++	 * updates after a 4-grey one can keep the 4-grey waveform.
++	 */
++	cdi = full ? 0x77 : 0x97;
++	temp = full ? 0xf1 : 0x1a;
++	ret = ssd2677_write(ssd, SSD2677_CDI, &cdi, 1) ?:
++	      ssd2677_write(ssd, SSD2677_TSSET, &temp, 1) ?:
++	      ssd2677_cmd(ssd, SSD2677_LUT_SEL) ?:
++	      ssd2677_wait(ssd, "mode", 2000);
++	if (!ret && !full) {
++		u8 win[] = {
++			s1 >> 8, s1 & 0xff, (s2 - 1) >> 8, (s2 - 1) & 0xff,
++			g1 >> 8, g1 & 0xff, (g2 - 1) >> 8, (g2 - 1) & 0xff,
++			0x01,
++		};
++
++		ret = ssd2677_write(ssd, SSD2677_PTL, win, sizeof(win));
++	}
++	ret = ret ?: ssd2677_write(ssd, SSD2677_DTM, ssd->tx, n) ?:
++	      ssd2677_cmd(ssd, SSD2677_DRF, 0x00) ?:
++	      ssd2677_wait(ssd, "refresh", 10000);
++	if (ret)
++		return;
++
++	for (g = g1; g < g2; g++)
++		memcpy(&ssd->cur[g * SSD2677_SOURCES + s1],
++		       &ssd->next[g * SSD2677_SOURCES + s1], s2 - s1);
++	ssd->valid = true;
++}
++
++static void ssd2677_fb_dirty(struct ssd2677 *ssd, struct drm_framebuffer *fb,
++			     const struct iosys_map *vmap, struct drm_rect *rect,
++			     struct drm_format_conv_state *fmtcnv)
++{
++	unsigned int w = drm_rect_width(rect), x, y, s, g, s1, s2, g1, g2;
++	unsigned int pitch = w;
++	struct iosys_map dst;
++	int ret;
++
++	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
++	if (ret)
++		return;
++	iosys_map_set_vaddr(&dst, ssd->gray);
++	drm_fb_xrgb8888_to_gray8(&dst, &pitch, vmap, fb, rect, fmtcnv);
++	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
++
++	for (y = rect->y1; y < rect->y2; y++) {
++		const u8 *src = &ssd->gray[(y - rect->y1) * pitch];
++
++		for (x = rect->x1; x < rect->x2; x++) {
++			ssd2677_map(ssd, x, y, &s, &g);
++			ssd->next[g * SSD2677_SOURCES + s] = src[x - rect->x1] >> 7;
++		}
++	}
++
++	if (!ssd->valid) {
++		ssd2677_update(ssd, 0, SSD2677_SOURCES, 0, SSD2677_GATES);
++		return;
++	}
++
++	/* the panel window of two opposite corners */
++	ssd2677_map(ssd, rect->x1, rect->y1, &s1, &g1);
++	ssd2677_map(ssd, rect->x2 - 1, rect->y2 - 1, &s2, &g2);
++	if (s1 > s2)
++		swap(s1, s2);
++	if (g1 > g2)
++		swap(g1, g2);
++
++	/* the window starts and ends on whole bytes of the source data */
++	ssd2677_update(ssd, round_down(s1, 8), round_up(s2 + 1, 8), g1, g2 + 1);
++}
++
++static int ssd2677_plane_atomic_check(struct drm_plane *plane,
++				      struct drm_atomic_commit *state)
++{
++	struct drm_plane_state *plane_state =
++		drm_atomic_get_new_plane_state(state, plane);
++	struct drm_crtc_state *crtc_state = NULL;
++
++	if (plane_state->crtc)
++		crtc_state = drm_atomic_get_new_crtc_state(state,
++							   plane_state->crtc);
++
++	return drm_atomic_helper_check_plane_state(plane_state, crtc_state,
++						   DRM_PLANE_NO_SCALING,
++						   DRM_PLANE_NO_SCALING,
++						   false, false);
++}
++
++static void ssd2677_plane_atomic_update(struct drm_plane *plane,
++					struct drm_atomic_commit *state)
++{
++	struct drm_plane_state *old_state =
++		drm_atomic_get_old_plane_state(state, plane);
++	struct drm_plane_state *plane_state =
++		drm_atomic_get_new_plane_state(state, plane);
++	struct drm_shadow_plane_state *shadow =
++		to_drm_shadow_plane_state(plane_state);
++	struct ssd2677 *ssd = to_ssd2677(plane->dev);
++	struct drm_rect rect;
++	int idx;
++
++	if (!plane_state->fb || !plane_state->visible)
++		return;
++
++	if (!drm_dev_enter(&ssd->drm, &idx))
++		return;
++
++	if (drm_atomic_helper_damage_merged(old_state, plane_state, &rect))
++		ssd2677_fb_dirty(ssd, plane_state->fb, shadow->data, &rect,
++				 &shadow->fmtcnv_state);
++
++	drm_dev_exit(idx);
++}
++
++static const struct drm_plane_helper_funcs ssd2677_plane_helper_funcs = {
++	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
++	.atomic_check = ssd2677_plane_atomic_check,
++	.atomic_update = ssd2677_plane_atomic_update,
++};
++
++static const struct drm_plane_funcs ssd2677_plane_funcs = {
++	.update_plane = drm_atomic_helper_update_plane,
++	.disable_plane = drm_atomic_helper_disable_plane,
++	.destroy = drm_plane_cleanup,
++	DRM_GEM_SHADOW_PLANE_FUNCS,
++};
++
++static enum drm_mode_status ssd2677_mode_valid(struct drm_crtc *crtc,
++					       const struct drm_display_mode *mode)
++{
++	struct ssd2677 *ssd = to_ssd2677(crtc->dev);
++
++	return drm_crtc_helper_mode_valid_fixed(crtc, mode, &ssd->mode);
++}
++
++static int ssd2677_crtc_atomic_check(struct drm_crtc *crtc,
++				     struct drm_atomic_commit *state)
++{
++	struct drm_crtc_state *crtc_state =
++		drm_atomic_get_new_crtc_state(state, crtc);
++
++	if (!crtc_state->enable)
++		return 0;
++
++	return drm_atomic_helper_check_crtc_primary_plane(crtc_state);
++}
++
++static void ssd2677_crtc_atomic_enable(struct drm_crtc *crtc,
++				       struct drm_atomic_commit *state)
++{
++	struct ssd2677 *ssd = to_ssd2677(crtc->dev);
++	int idx;
++
++	if (!drm_dev_enter(&ssd->drm, &idx))
++		return;
++
++	if (!ssd2677_init(ssd) && !ssd2677_cmd(ssd, SSD2677_PON))
++		ssd2677_wait(ssd, "power on", 10000);
++	/* start with a full update */
++	ssd->valid = false;
++
++	drm_dev_exit(idx);
++}
++
++static void ssd2677_crtc_atomic_disable(struct drm_crtc *crtc,
++					struct drm_atomic_commit *state)
++{
++	struct ssd2677 *ssd = to_ssd2677(crtc->dev);
++	int idx;
++
++	if (!drm_dev_enter(&ssd->drm, &idx))
++		return;
++
++	if (!ssd2677_cmd(ssd, SSD2677_POF, 0x00) &&
++	    !ssd2677_wait(ssd, "power off", 1000))
++		ssd2677_cmd(ssd, SSD2677_DSLP, 0xa5);
++
++	drm_dev_exit(idx);
++}
++
++static const struct drm_crtc_helper_funcs ssd2677_crtc_helper_funcs = {
++	.mode_valid = ssd2677_mode_valid,
++	.atomic_check = ssd2677_crtc_atomic_check,
++	.atomic_enable = ssd2677_crtc_atomic_enable,
++	.atomic_disable = ssd2677_crtc_atomic_disable,
++};
++
++static const struct drm_crtc_funcs ssd2677_crtc_funcs = {
++	.set_config = drm_atomic_helper_set_config,
++	.page_flip = drm_atomic_helper_page_flip,
++	.atomic_create_state = drm_atomic_helper_crtc_create_state,
++	.destroy = drm_crtc_cleanup,
++	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
++};
++
++static const struct drm_encoder_funcs ssd2677_encoder_funcs = {
++	.destroy = drm_encoder_cleanup,
++};
++
++static int ssd2677_get_modes(struct drm_connector *connector)
++{
++	struct ssd2677 *ssd = to_ssd2677(connector->dev);
++
++	return drm_connector_helper_get_modes_fixed(connector, &ssd->mode);
++}
++
++static const struct drm_connector_helper_funcs ssd2677_connector_helper_funcs = {
++	.get_modes = ssd2677_get_modes,
++};
++
++static const struct drm_connector_funcs ssd2677_connector_funcs = {
++	.fill_modes = drm_helper_probe_single_connector_modes,
++	.destroy = drm_connector_cleanup,
++	.atomic_create_state = drm_atomic_helper_connector_create_state,
++	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
++};
++
++static const struct drm_mode_config_funcs ssd2677_mode_config_funcs = {
++	.fb_create = drm_gem_fb_create_with_dirty,
++	.atomic_check = drm_atomic_helper_check,
++	.atomic_commit = drm_atomic_helper_commit,
++};
++
++/* wake the controller up before the plane update */
++static const struct drm_mode_config_helper_funcs ssd2677_mode_config_helper_funcs = {
++	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
++};
++
++DEFINE_DRM_GEM_FOPS(ssd2677_fops);
++
++static const struct drm_driver ssd2677_drm_driver = {
++	.driver_features = DRIVER_GEM | DRIVER_MODESET | DRIVER_ATOMIC,
++	.fops = &ssd2677_fops,
++	.name = "ssd2677",
++	.desc = "Solomon SSD2677 e-paper",
++	.major = 1,
++	.minor = 0,
++	DRM_GEM_SHMEM_DRIVER_OPS,
++	DRM_FBDEV_SHMEM_DRIVER_OPS,
++};
++
++static const u32 ssd2677_formats[] = { DRM_FORMAT_XRGB8888 };
++
++static int ssd2677_probe(struct spi_device *spi)
++{
++	const struct drm_display_mode landscape = {
++		DRM_SIMPLE_MODE(SSD2677_SOURCES, SSD2677_GATES, 118, 87)
++	};
++	struct device *dev = &spi->dev;
++	struct drm_device *drm;
++	struct ssd2677 *ssd;
++	int ret;
++
++	ssd = devm_drm_dev_alloc(dev, &ssd2677_drm_driver, struct ssd2677, drm);
++	if (IS_ERR(ssd))
++		return PTR_ERR(ssd);
++	drm = &ssd->drm;
++	ssd->spi = spi;
++	spi_set_drvdata(spi, ssd);
++
++	ssd->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(ssd->reset))
++		return PTR_ERR(ssd->reset);
++	ssd->dc = devm_gpiod_get(dev, "dc", GPIOD_OUT_LOW);
++	if (IS_ERR(ssd->dc))
++		return PTR_ERR(ssd->dc);
++	ssd->busy = devm_gpiod_get(dev, "busy", GPIOD_IN);
++	if (IS_ERR(ssd->busy))
++		return PTR_ERR(ssd->busy);
++
++	ssd->buf = drmm_kmalloc(drm, 16, GFP_KERNEL);
++	if (!ssd->buf)
++		return -ENOMEM;
++
++	/* check that the controller responds, then leave it asleep */
++	ret = ssd2677_reset(ssd) ?: ssd2677_cmd(ssd, SSD2677_DSLP, 0xa5);
++	if (ret)
++		return dev_err_probe(dev, ret, "no response from the controller\n");
++
++	device_property_read_u32(dev, "rotation", &ssd->rotation);
++	ssd->mode = landscape;
++	if (ssd->rotation == 90 || ssd->rotation == 270) {
++		swap(ssd->mode.hdisplay, ssd->mode.vdisplay);
++		swap(ssd->mode.hsync_start, ssd->mode.vsync_start);
++		swap(ssd->mode.hsync_end, ssd->mode.vsync_end);
++		swap(ssd->mode.htotal, ssd->mode.vtotal);
++		swap(ssd->mode.width_mm, ssd->mode.height_mm);
++	}
++
++	ssd->cur = drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
++	ssd->next = drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
++	ssd->gray = drmm_kmalloc(drm, SSD2677_PIXELS, GFP_KERNEL);
++	ssd->tx = drmm_kmalloc(drm, SSD2677_PIXELS / 4, GFP_KERNEL);
++	if (!ssd->cur || !ssd->next || !ssd->gray || !ssd->tx)
++		return -ENOMEM;
++
++	ret = drmm_mode_config_init(drm);
++	if (ret)
++		return ret;
++	drm->mode_config.funcs = &ssd2677_mode_config_funcs;
++	drm->mode_config.helper_private = &ssd2677_mode_config_helper_funcs;
++	drm->mode_config.min_width = ssd->mode.hdisplay;
++	drm->mode_config.max_width = ssd->mode.hdisplay;
++	drm->mode_config.min_height = ssd->mode.vdisplay;
++	drm->mode_config.max_height = ssd->mode.vdisplay;
++
++	ret = drm_universal_plane_init(drm, &ssd->plane, 0, &ssd2677_plane_funcs,
++				       ssd2677_formats,
++				       ARRAY_SIZE(ssd2677_formats), NULL,
++				       DRM_PLANE_TYPE_PRIMARY, NULL);
++	if (ret)
++		return ret;
++	drm_plane_helper_add(&ssd->plane, &ssd2677_plane_helper_funcs);
++	drm_plane_enable_fb_damage_clips(&ssd->plane);
++
++	ret = drm_crtc_init_with_planes(drm, &ssd->crtc, &ssd->plane, NULL,
++					&ssd2677_crtc_funcs, NULL);
++	if (ret)
++		return ret;
++	drm_crtc_helper_add(&ssd->crtc, &ssd2677_crtc_helper_funcs);
++
++	ret = drm_encoder_init(drm, &ssd->encoder, &ssd2677_encoder_funcs,
++			       DRM_MODE_ENCODER_NONE, NULL);
++	if (ret)
++		return ret;
++	ssd->encoder.possible_crtcs = drm_crtc_mask(&ssd->crtc);
++
++	ret = drm_connector_init(drm, &ssd->connector, &ssd2677_connector_funcs,
++				 DRM_MODE_CONNECTOR_SPI);
++	if (ret)
++		return ret;
++	drm_connector_helper_add(&ssd->connector,
++				 &ssd2677_connector_helper_funcs);
++	drm_connector_attach_encoder(&ssd->connector, &ssd->encoder);
++
++	ret = drm_mode_config_create_initial_state(drm);
++	if (ret)
++		return ret;
++
++	ret = drm_dev_register(drm, 0);
++	if (ret)
++		return ret;
++
++	drm_client_setup(drm, NULL);
++
++	return 0;
++}
++
++static void ssd2677_remove(struct spi_device *spi)
++{
++	struct ssd2677 *ssd = spi_get_drvdata(spi);
++
++	drm_dev_unplug(&ssd->drm);
++	drm_atomic_helper_shutdown(&ssd->drm);
++}
++
++static void ssd2677_shutdown(struct spi_device *spi)
++{
++	struct ssd2677 *ssd = spi_get_drvdata(spi);
++
++	drm_atomic_helper_shutdown(&ssd->drm);
++}
++
++static const struct of_device_id ssd2677_of_match[] = {
++	{ .compatible = "gooddisplay,gdeh0576t81" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ssd2677_of_match);
++
++static const struct spi_device_id ssd2677_spi_id[] = {
++	{ "gdeh0576t81" },
++	{ }
++};
++MODULE_DEVICE_TABLE(spi, ssd2677_spi_id);
++
++static struct spi_driver ssd2677_spi_driver = {
++	.driver = {
++		.name = "ssd2677",
++		.of_match_table = ssd2677_of_match,
++	},
++	.id_table = ssd2677_spi_id,
++	.probe = ssd2677_probe,
++	.remove = ssd2677_remove,
++	.shutdown = ssd2677_shutdown,
++};
++module_spi_driver(ssd2677_spi_driver);
++
++MODULE_DESCRIPTION("DRM driver for Solomon SSD2677 e-paper panels");
++MODULE_LICENSE("GPL");
 -- 
 2.53.1
 
