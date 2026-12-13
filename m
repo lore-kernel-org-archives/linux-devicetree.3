@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156806;
-	b=rg3t21tdvwYy0m4/AUxsui6ggPKzeprgddPt/JjYJD7zvf73FJWnqLbKNybCHmieiCTd
-	 9QSWP05X0BJRcLo7JxL/RObDt0aVxRG3r3+DrfK8j6BXo1Yemx5mlhD/KQNKUpjFWrpUg
-	 f96m9+e7qG2jqKjiCQ93NSFrJpMPfz4RmkwYf6AN8IR1f/DQqTBedZQr2+hsdQDMnKNS2
-	 XWxtYvCLjps3Sa7vmAygLBnCvctVmg7qkz6NFa7welG5jIteiMYUjhjQKLPEBqhUJB8V+
-	 x5eo8z/Ihzv5l8HVlEkOWxT7DYkNLUYZb6OwOqcdeKcQ96CzDBMo5FJtrDxCk/Vy/mg==
+	t=1797156836;
+	b=mqZgt2HCmHJYGwrFt/RulQZqXeegG7urDHY2nr7M9s2rJ/gM+qdtLfIev7B3dO3Fr+np
+	 cYQSrQ9fd4Uz2iJKzLh6rdDv1Ingh4nNzWOS6hyrj+kj8XvkgChTEgQV53UpUBbeH+Qka
+	 68k4tytNph6yKUP7usir3q9nK+fc/3YqVb7FqdV73Lzq/1u5YwAO3DV+I+WEE/eKIzCD1
+	 aUbkxa08nFuhFmV45/KRGbD5bkV96ntAZExJYIdHFLjs81Hviy42szglhdBCqHtJKjFZH
+	 JR6En28OM2KNyBrdH+SxPCPNLdrTj+rBLT89PGDtWL4u9VfQTNoVAvgWzV2Ohez5xZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156806;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=uEr+5UuLQFm0RkFYTFuAJjO3xjRi5THHEf2Heo3Etag=;
-	b=ZwV3yuwtgwkmqSZolxIaTMq0mi/56xZpD3DyfaRJtt7yjtJv9igYHXlHyEf1bHq3beSc
-	 WWBFwtp0whS8cD3wItEuqo48wgv0q+CA19GnSmo5zfKEiZx6T69/GU9lA09UX7cEmANka
-	 k/7+CeL0o0ZGwZObvx+vwJdSUng5NQR/yJjtTtjXw+OGKWT+egloa+jbXd9B8dOP2ZkQK
-	 pdfzUfdPNkzqewEvHpY4RgUgbPMBdItd4GpbJosf3WOrwGyPANGUSDdRfq4rqDNAYMy9r
-	 5V0S+MKKpar+NnDEloC8gu76PdpdZ0ti/B8gHvJ+lPFhRnSsJDJpPDSoafKG5KiT+bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156836;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=t7AsIIWJYQkGME0QKN+imC6g8fkOt3f43rXDKl+wy04=;
+	b=NcO88z5tVjY4Sr20p/liFXv8ziezRbwX67u/3KvHzoTxXptGq6NkBCaB+X1UkW8D5BaH
+	 SqAvKjhiFVAwmd83fmm9t27yfFj0ZcZLqsL6L6MfZjnWCAIylxWXDmevKdPVfF/eAlvll
+	 QrdeA1AlAx5MdYjauhhx4mlAmQEaVeEimkwyM28sn8NSDbtzg3OauXMvcQEcfQ8o/m+jy
+	 oqyYgUke8iH6zqs8KeNQhxInLVhC99FaaUDWjQ7PHW3jZejlJr/u/BzKFLzkZuGgL3iCq
+	 aWutN5HFdoWLtHpJSI7VQBtHGcta+nMUt1UQ6dhs/XvFkTUt+cqMaA4elTbr9qgoCMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AXCIm15Y;
-	dkim=temperror header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KyaDOY9z;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7zswmMb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D287E606A697
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:13:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D287E606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44E7606A68F
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:13:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AXCIm15Y;
-	dkim=temperror header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KyaDOY9z
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCKVwg1734213
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:13:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uEr+5UuLQFm0RkFYTFuAJjO3xjRi5THHEf2Heo3Etag=; b=AXCIm15Y3OPqIiz0
-	IVGHXcaiWyrmtGiiOkU4A+1nGtjcVCZbTiUI1uei9mIbpZdc8r2UmOXQb1NmFGvi
-	DSk8rHj3bPEOC/KgIr7AT486IY4iqHfUUszMNglTEGP+BifphWWgJD6LplqVDw08
-	NkPjMlGLJHsZYjK8jdTAn8ltXfP3iGnFSpFEV6Sb3DxANfjFciABczQSJ0vqmQab
-	E6wPCHKT1U5d/ehpmI9jP+2tCqbeUPxsplCLh9eQKDON+1qQorrfA8qx0YyqH8rY
-	taHciV8JfN0wUeNFke/bu6U5IwSNIkKu+Ln910HnhFDRmdKjhCDuDBir0j62oNuS
-	bCXOrw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykt2f2v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:13:15 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f14314e32eso17094685ad.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:13:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797156794; x=1797761594; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uEr+5UuLQFm0RkFYTFuAJjO3xjRi5THHEf2Heo3Etag=;
-        b=KyaDOY9zHmno7gq9KB0RR4Co9eLcyxxFeeIJc+ayf9qKRuOx3obfPSaLqpA21v7H+l
-         i+EKhK2cNyJ4ba+QXuiexBxdFwxIKWrQcRgvhBf8W02XFeE+pHHFDuaZEXrKnU/P9B4h
-         OZ0BBk66/xaodqroFtmfyBqUQ253F3GOugebqWYT8L+ZbWXKqtB7y2JcttUS9HtYfpIR
-         IlE772BwppL5a3A+Gb6jEZVZ4gQosTGkftOKOaRzB+tvds6l5FhoCd9LK1efEbMs03ju
-         BonUlYSvsRAiWExWJEf9iA3XOUXrpvTvvb3/4UbhYOC3QYxPdjAwpPv/ikP9RpIDOJ3+
-         dT5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156794; x=1797761594;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uEr+5UuLQFm0RkFYTFuAJjO3xjRi5THHEf2Heo3Etag=;
-        b=iqW++RpqEK02yfznAMKldT77EGQ0OY1nX/Q1wp9OgXrfBaxa2WOXVkbvk/rbgmUtzl
-         cvTWv/aPUieEDgNNLuMp9CpEcpkjh8BAErF5sZ1wyEh/46mmd5+YqNfWWAnztG5/pAe0
-         zB3PY1XKucRoky1cQ3gyI9MqUxaHPLMRjtOmKT8Bdmdx3rU/PxzMFe3DUiOEpnucYgKG
-         Ksc5A3XKyJn9t3H/3fJvFM/Fup8gZWdedbkUVrqDSRgwnQj4JmRWTcm5rUQzUJecWJOe
-         nmJYWIdytM839LOqVupiWcmb5PvSPUfnn8UJcAu9wtsGhFuwv2R5j+z8xb3brD6krqCr
-         ST7g==
-X-Forwarded-Encrypted: i=1; AL+hErHOHIJtJ55FJI4GLF5rrZ2M9fVoOJ9kIYqgjm0Cfb671NgWcbg4RiHFBNrHR9ucNmtzUAj7iLzK46X/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk39uVHXEgujBy3nKus/HHUVKujlqKAfY5XwONiKyvEyyg7LUc
-	DDHHjFJ9JFpwSy/ClVKe42hSqwMjYQ7KVAzBBwyNdhPO9WAjEfG9m+D2V25ZB+fNHAbgqyu8Pgi
-	9bRDUkFbPGJGfJZWuoj4LqxjIOD0heGHROz8xKj8shm4gHNYRFNjtQAioDwgTxrco
-X-Gm-Gg: AZFdTZdTVZhTnaVl/GTlRrY3w83GgnSSsVnGa71iZOjqWUVRvLtfBMRoggiFgylKGq6
-	HgFH+8jVEIclDkb86bTB4HRSUnkPLmgXCoiLHykfyWdot9U0NbzY4+0CmeO6YUK9DldI9gUnq78
-	FIe/elQGJTeZBNRUErCTPCOEtoqg01pvAWaAad7OV+lQ46gVMw6QAj1AA8++Ws4rFy5h+9+W/gK
-	+sri/5SRxCJslRpdDBw2MLqYXn7Av1K20hkM9wzdFJsUOVbfbCdKQCxPhIqcVzYEV52XwJw2h57
-	KgFb/rLoFCqxYl7E0lHJjlda3d/ySETKOw60gp2rKgkT7BTeptq4jb1Lp/hFzF3FEyJnrnkvOyA
-	frAt4/axp3k0qoulal0jc2SwVmeJUIE7w3i9NhcQdrI4xyHFVnZU1E84l5ddoQsMI2IP4UReyGZ
-	R2Q/80TsZKNyI1rKffz2C+DlYnb3LwWxo7CtdBKw==
-X-Received: by 2002:a17:90b:314e:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8e06a150emr2935143a91.31.1797156794239;
-        Sun, 13 Dec 2026 02:13:14 -0800 (PST)
-X-Received: by 2002:a17:90b:314e:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8e06a150emr2935127a91.31.1797156793761;
-        Sun, 13 Dec 2026 02:13:13 -0800 (PST)
-Received: from [10.133.33.25] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b92b9a82sm7009829a91.1.2026.12.13.02.13.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 02:13:13 -0800 (PST)
-Message-ID: <217fa178-7531-4831-9d73-ce20faaa9bac@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 18:13:07 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7zswmMb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D22C1F01562;
+	Sun, 13 Dec 2026 10:13:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797156836;
+	bh=t7AsIIWJYQkGME0QKN+imC6g8fkOt3f43rXDKl+wy04=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F7zswmMb0Avyh6fK5+H0TM2hEW3ca0qC/rK6qIrUIMCdOm6tu4U2jdCg2/scvKzpu
+	 Q3K0u+DbFeTBStYt3T3KbwXaw9udvwUC0+kNinxE+87cAbmef24YwYZL6WRtMFkkT6
+	 cm1yeAJmyv9jskKDAHCEtmwyvhJvwT7stwlIhmx4zLXEP0bCM2AXAlWteWtK/BYN16
+	 Esfkl002hLSv982rcpzGxeSqTH7W4W441gjRkP8kS3zd6Wf5KhEXqxKYtsvenXEaeo
+	 y1ENZ5tOih6lu5sVQu1fQs/F2Af8k3LfJUe2CtxcbT1JzCEgBbJeiJS85aYH0//Mwo
+	 uSjq7gMpJsAvw==
+Message-ID: <sashiko-outbox-266616@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/7] media: mediatek: vcodec: Add the MT6983 VCP encoder
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261213-aries-vcp-v1-7-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-7-29d691be3039@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,160 +60,229 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
- SoC
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Philipp Zabel
- <p.zabel@pengutronix.de>, linux-arm-msm@vger.kernel.org,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, lei.wei@oss.qualcomm.com,
-        quic_kkumarcs@quicinc.com, quic_linchen@quicinc.com
-References: <20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com>
- <20261211-qcom_ipq5210_ahb_mdio-v1-2-74e61b918ae2@oss.qualcomm.com>
- <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
-Content-Language: en-US
-From: Jie Luo <jie.luo@oss.qualcomm.com>
-In-Reply-To: <275f6ecb-e9e8-48d4-8390-67bdbb7753fa@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Zs14uN7G c=1 sm=1 tr=0 ts=6b1e6fbb cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=X6-Py-XEPCrQe9NCFKkA:9 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzOSBTYWx0ZWRfX7QldyYSrfwqF
- byPVt3Ck7+Iay0SeNb4xYregzW7OKorzDhIzCJJyHkQz52KjbSlpVFgPIzMAJdZMhgUOcuHfY7B
- pDsnU67ySmuESGwtVDRH5R+DVWKLJz9kGg/szdMSVKBg8YiIkWZ+TYDq8+VUFbrfbCkIlg6mq6u
- u8FZumRx8uK3DmNCRpEL0bF4G0nCTbNyXQ0mD6H26G4zTM+FQmoXdtSvZAna974fprMe9+X1w8k
- /sHiRYqYGxyrTu9v7BLMql4FZTwdfIvY5c051NVM/tXxtVosqjsSXSmeOU0jxdk/H6IHaSkJClG
- 83HwMqSLOWZ2/swmR9rVvZE7nGgQzblxGKoYbcf4bHzd6s5h6olJrpA96Q6UQKOh7sD8F5bBatk
- NTjk1SpM2XPoNzLclzg+MPA/xPpy2reRZTWyJgMZZsi2FTPNKfxXSoZvvYmRgaZF2IQW2LSAbxl
- PzytoIJbXoZeEW+6R7g==
-X-Proofpoint-GUID: lNZ_AOexh9HUHcZuFWogaMbGPvjk2k1I
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzOSBTYWx0ZWRfXyyfxCy75zJMw
- 90RZsdcA4V5pBHQW7Z+7Z5IiyP+aIONP3NIYfpabasnCBIZaon0dfddayEP+d+vPmNCR9cEyQyz
- ud1FE2jS2ZIqxiyzdOFBG2vgdCZOozU=
-X-Proofpoint-ORIG-GUID: lNZ_AOexh9HUHcZuFWogaMbGPvjk2k1I
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 malwarescore=0
- priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130039
+Date: Sun, 13 Dec 2026 10:13:55 +0000
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] media: mtk-vcodec: missing system sleep PM callbacks for active
+  VCP sessions
+- [High] media: mtk-vcodec: unbind UAF from devm lifetime and unclosed
+  VCP sessions
+- [Medium] media: mtk-vcodec: missing MTK_VCP Kconfig dependencies for
+  VCP encoder
+- [Medium] media: mediatek: vcodec: unvalidated input_yuv_fmt in
+  venc_vcp_set_param()
+- [Low] media: mtk-vcodec: missing kernel-doc for dma_dev in
+  mtk_vcodec_enc_dev
+--
 
+commit ad1f9a78f927af083335631cf33913a4090be8ae
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On 12/12/2026 9:26 AM, Andrew Lunn wrote:
->> +static int ipq5210_ahb_mdio_offset(struct ipq5210_ahb_mdio *priv, int mmd,
->> +				   int reg)
->> +{
->> +	unsigned int offset;
->> +	u32 index;
->> +
->> +	switch (mmd) {
->> +	case MDIO_MMD_PMAPMD:
->> +		index = IPQ5210_AHB_MMD1;
->> +		break;
->> +	case MDIO_MMD_PCS:
->> +		index = IPQ5210_AHB_MMD3;
->> +		break;
->> +	case MDIO_MMD_AN:
->> +		index = IPQ5210_AHB_MMD7;
->> +		break;
->> +	case MDIO_MMD_VEND2:
->> +		index = IPQ5210_AHB_MMD31;
->> +		break;
->> +	default:
->> +		return -EOPNOTSUPP;
->> +	}
->> +
->> +	offset = FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
->> +		 FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
->> +	if (offset + sizeof(u32) > priv->size)
->> +		return -EINVAL;
-> 
-> Can that happen? Is the window not sized to allow all 65536 addresses
-> in MMD31?
-> 
+media: mediatek: vcodec: Add the MT6983 VCP encoder
 
-It can't once the window is the right size. The offset decode covers
-bits [20:0], so the window is 2MB and the largest offset used (MMD31,
-register 0xffff) is 0xffffc which is well within it. I will remove this
-check in the next version.
+This commit adds a VCP-backed H.264 encoder backend for MT6983 to the
+MediaTek vcodec encoder driver, using a DMA device provided by the VCP
+driver and copying sequence headers into capture buffers on the CPU.
 
->> +static int ipq5210_ahb_mdio_parse_phy_addr(struct device *dev,
->> +					   struct ipq5210_ahb_mdio *priv)
->> +{
->> +	unsigned int count = 0;
->> +	int addr = -ENODEV;
->> +
->> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
->> +		addr = of_mdio_parse_addr(dev, child);
->> +		if (addr < 0)
->> +			return addr;
->> +		count++;
->> +	}
->> +
->> +	if (!count)
->> +		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
->> +
->> +	if (count > 1)
->> +		return dev_err_probe(dev, -EINVAL,
->> +				     "only one PHY node is supported\n");
->> +
->> +	priv->phy_addr = addr;
-> 
-> The binding says only 0 is allowed. There should be a check that addr
-> is actually 0. And since only 0 is allowed, you don't need to store it
-> in priv.
-> 
+> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_en=
+c_drv.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv=
+.c
+> index 1ddc610e841ff..88cf292af73bb 100644
+> --- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
+> +++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
 
-Agreed. I will add a check so that probe fails if the PHY node is not at
-address 0, and drop phy_addr from priv.
+[ ... ]
 
->> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
->> +{
->> +	struct device *dev = &pdev->dev;
->> +	struct ipq5210_ahb_mdio *priv;
->> +	struct reset_control *rst;
->> +	struct resource *res;
->> +	struct mii_bus *bus;
->> +	struct clk *clk;
->> +	int ret;
->> +
->> +	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
->> +	if (!bus)
->> +		return -ENOMEM;
->> +
->> +	priv = bus->priv;
->> +
->> +	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
->> +	if (IS_ERR(priv->base))
->> +		return PTR_ERR(priv->base);
->> +
->> +	priv->size = resource_size(res);
-> 
-> You know how big the window should be. So validate it here, return
-> -EINVAL if it is not the expected size, and then you can simplify read
-> and write.
-> 
-> 	Andrew
+> @@ -255,7 +261,24 @@ static int mtk_vcodec_probe(struct platform_device *=
+pdev)
+> =20
+>  	INIT_LIST_HEAD(&dev->ctx_list);
+>  	dev->plat_dev =3D pdev;
+> +	dev->dma_dev =3D &pdev->dev;
+>  	spin_lock_init(&dev->dev_ctx_lock);
+> +	dev->venc_pdata =3D of_device_get_match_data(&pdev->dev);
+> +	if (pdev->id_entry)
+> +		dev->venc_pdata =3D (const void *)pdev->id_entry->driver_data;
+> +	if (!dev->venc_pdata)
+> +		return -EINVAL;
+> +
+> +	if (IS_REACHABLE(CONFIG_MTK_VCP) && dev->venc_pdata->uses_vcp) {
+> +		dev->dma_dev =3D mtk_vcp_venc_get_dma_dev(pdev->dev.parent);
+> +		if (IS_ERR(dev->dma_dev))
+> +			return dev_err_probe(&pdev->dev, PTR_ERR(dev->dma_dev),
+> +					     "getting the VCP encoder DMA device\n");
+> +		ret =3D devm_add_action_or_reset(&pdev->dev, mtk_vcodec_put_dma_dev, d=
+ev->dma_dev);
+> +		if (ret)
+> +			return ret;
+> +		goto register_v4l2;
+> +	}
 
-I will validate the window size (2MB) in probe and return -EINVAL if it
-does not match. That also lets me drop the size field from priv and
-simplify the read and write paths.
+[Severity: High]
+Can unbinding the encoder or parent VCP device while a /dev/videoN fd is op=
+en
+cause a use-after-free on dev, dev->dma_dev, and the parent struct mtk_vcp?
 
-Thanks for the review.
+Open contexts store dev->dma_dev in src_vq->dev and dst_vq->dev and hold an
+active VCP session referencing the parent struct mtk_vcp.  On unbind,
+mtk_vcodec_enc_remove() destroys encode_workqueue and m2m_dev_enc without
+closing active sessions in dev->ctx_list, and devres then drops dev->dma_dev
+and frees dev (and on parent unbind, struct mtk_vcp) before the fd closes.
 
+When userspace later closes the fd, fops_vcodec_release() dereferences the
+freed dev and calls venc_vcp_deinit() -> mtk_vcp_venc_close() against the
+freed session->vcp.  Shutting down active sessions in mtk_vcodec_enc_remove=
+()
+and deferring teardown of dev, m2m_dev_enc, encode_workqueue, and
+dev->dma_dev to video_device.release (as in mtk-vcp-vdec.c) would avoid thi=
+s.
+
+[ ... ]
+
+> @@ -464,6 +489,25 @@ static const struct of_device_id mtk_vcodec_enc_matc=
+h[] =3D {
+>  };
+>  MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
+> =20
+> +#if IS_REACHABLE(CONFIG_MTK_VCP)
+> +static const struct mtk_vcodec_enc_pdata mt6983_vcp_pdata =3D {
+> +	.capture_formats =3D mtk_video_formats_capture_h264,
+> +	.num_capture_formats =3D ARRAY_SIZE(mtk_video_formats_capture_h264),
+> +	.output_formats =3D mtk_video_formats_output,
+> +	.num_output_formats =3D ARRAY_SIZE(mtk_video_formats_output),
+> +	.min_bitrate =3D 64,
+> +	.max_bitrate =3D 40000000,
+> +	.core_id =3D VENC_SYS,
+> +	.uses_vcp =3D true,
+> +};
+> +
+> +static const struct platform_device_id mtk_vcodec_enc_ids[] =3D {
+> +	{ MTK_VCP_VENC_DEVICE_NAME, (kernel_ulong_t)&mt6983_vcp_pdata },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, mtk_vcodec_enc_ids);
+> +#endif
+
+[Severity: Medium]
+Should drivers/media/platform/mediatek/vcodec/Kconfig also depend on MTK_VC=
+P?
+
+VIDEO_MEDIATEK_VCODEC currently depends on VIDEO_MEDIATEK_VPU || MTK_SCP, so
+an MT6983-only configuration with CONFIG_MTK_VCP enabled and neither VPU nor
+SCP cannot select it.
+
+Without a matching "depends on MTK_VCP || !MTK_VCP", Kconfig also allows
+VIDEO_MEDIATEK_VCODEC=3Dy with MTK_VCP=3Dm.  In that build
+IS_REACHABLE(CONFIG_MTK_VCP) evaluates to 0 and silently omits
+mtk_vcodec_enc_ids and venc_vcp_if, while mtk_vcp_register_venc() still
+registers an unbound mtk-vcp-venc device.
+
+[ ... ]
+
+>  static struct platform_driver mtk_vcodec_enc_driver =3D {
+>  	.probe	=3D mtk_vcodec_probe,
+>  	.remove =3D mtk_vcodec_enc_remove,
+> +#if IS_REACHABLE(CONFIG_MTK_VCP)
+> +	.id_table =3D mtk_vcodec_enc_ids,
+> +#endif
+>  	.driver	=3D {
+>  		.name	=3D MTK_VCODEC_ENC_NAME,
+>  		.of_match_table =3D mtk_vcodec_enc_match,
+>  	},
+>  };
+
+[Severity: High]
+Does mtk_vcodec_enc_driver need system sleep PM callbacks to quiesce m2m jo=
+bs
+and close active VCP sessions before the parent mtk_vcp_suspend() runs?
+
+v4l2_m2m_schedule_next_job() runs m2mops_venc_device_run() on the
+non-freezable system_wq, where it synchronously issues VCP header-encode and
+parameter-update requests that can race with parent suspend:
+
+CPU0 (suspend)                    CPU1 (system_wq)
+mtk_vcp_suspend()                 m2mops_venc_device_run()
+                                    mtk_venc_encode_header()
+                                      mtk_vcp_venc_encode_header()
+  mtk_vcp_halt_and_reset(vcp)       ...
+  clk_bulk_disable_unprepare()        <-- races with active VCP request
+
+Even when idle during suspend, an open VCP session keeps the SMI LARB power=
+ed
+and vcp->codec_active set.  After resume, mtk_vcp_venc_live() permanently
+returns false so operations fail with -EIO while blocking other VCP users
+until the fd is closed.  Adding sleep callbacks via pm_sleep_ptr()/pm_ptr()
+to call v4l2_m2m_suspend() and close active sessions (like
+mtk_vcp_video_suspend() in mtk-vcp-vdec.c) would handle this.
+
+> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_en=
+c_drv.h b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv=
+.h
+> index 0cddfa13594f5..f2d3e1b1aa506 100644
+> --- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
+> +++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
+
+[ ... ]
+
+> @@ -194,6 +196,7 @@ struct mtk_vcodec_enc_dev {
+> =20
+>  	struct v4l2_m2m_dev *m2m_dev_enc;
+>  	struct platform_device *plat_dev;
+> +	struct device *dma_dev;
+>  	struct list_head ctx_list;
+>  	struct mtk_vcodec_enc_ctx *curr_ctx;
+
+[Severity: Low]
+Is @dma_dev missing from the kernel-doc comment for struct
+mtk_vcodec_enc_dev?  That triggers a W=3D1 kernel-doc warning.
+
+> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c=
+ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
+> new file mode 100644
+> index 0000000000000..d640e5c189313
+> --- /dev/null
+> +++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
+
+[ ... ]
+
+> +static int venc_vcp_set_param(void *handle, enum venc_set_param_type typ=
+e,
+> +			      struct venc_enc_param *param)
+> +{
+> +	struct venc_vcp_instance *inst =3D handle;
+> +	struct mtk_vcp_venc_settings settings;
+> +	u32 value;
+> +
+> +	switch (type) {
+> +	case VENC_SET_PARAM_ENC:
+> +		settings =3D (struct mtk_vcp_venc_settings) {
+> +			.format =3D param->input_yuv_fmt,
+
+[ ... ]
+
+> +		};
+> +		inst->planes =3D (settings.format =3D=3D VENC_YUV_FORMAT_NV12 ||
+> +				settings.format =3D=3D VENC_YUV_FORMAT_NV21) ? 2 : 3;
+> +		inst->prepend_header =3D false;
+> +		return mtk_vcp_venc_setup(inst->session, &settings);
+
+[Severity: Medium]
+Can an unvalidated param->input_yuv_fmt of 0 reach VCP firmware and set
+inst->planes to 3 for a 1-plane OUTPUT buffer?
+
+vidioc_venc_s_fmt_out() calls mtk_venc_find_format(), which searches
+capture_formats before output_formats without checking queue direction.
+Userspace can set V4L2_PIX_FMT_H264 (num_planes =3D 1) on the OUTPUT queue,
+causing mtk_venc_set_param() to leave param->input_yuv_fmt as 0.
+
+venc_vcp_set_param() then passes format 0 to mtk_vcp_venc_setup() and
+defaults inst->planes to 3, so venc_vcp_encode() submits zeroed dma_addr and
+size entries for planes 1 and 2, risking IOMMU faults or a VCP
+halt-and-reset.  Validating input_yuv_fmt with a switch in
+venc_vcp_set_param() (returning -EINVAL otherwise) and filtering formats by
+queue direction would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
+v1-0-29d691be3039@yahoo.com?part=3D7
