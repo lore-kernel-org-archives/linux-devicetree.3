@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198908;
-	b=ve0zAagvi6SkphwxEEHSfL7CHemwYfur9PHR5e2nQFBoHQabVF1MFEFTijfVhHTKaQ4H
-	 KFzOLFtDs+FQNjCGuOCaGDssgnM6rgbxpJnUgHDQKsJrdH/Am23drtQsOyLC0RH+cca0v
-	 0SQkEQOP/JK6c27EeIxD4BWDWuKHdUyTMb4PKmJUq1VjJ6mXBo4jfwwWXJGR/zLZ9eNoT
-	 jXuTo5qxoAvp9irAzISXcc37EAjUc1yYQpgT5RXnugf1uHFwpTMFdX4A1hkeH5x9bsdMT
-	 iwkponl7P/rMb45msJIxH0JHHOSfBqwRsgLs5EXSsCuDFDlPGK47JAZqnYqqevknReg==
+	t=1797199080;
+	b=YCzt/pD5kfyT4GoyH3GszBX+OVGTBDcnZ0vfhL/xJr4zgtzdAcHXN9TqKEwOhN92juic
+	 KWSItgEo3VvzySIp7IT/V4pnZHNTVhqAhVnovdY3b8XCIrQKNv//mPk/vrJHU3Whb71l8
+	 3pxbrZ8hP/W3zGXXxoQb6sRNasqa8rlAE9miaxzoXnLqgMhpXBl0xiaZQu7HQ3LQ+XYyr
+	 Qj/N9ApPypWlK/8J9uTy8io6RV3FhSVApQC4dTruOODw0DHtSAU9PsojlI3q86rqMhddS
+	 Xa4rl0JfJ7sScYqHkDWLL8Ap42acxwyJn2XbJxvcdeQIQRJ1rl+gBoauhrgH4hqcQHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198908;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WcCUKWrwJJHppcQ2YKHYukUTbkaqJLlelMyE9FnAdjM=;
-	b=AKqU8yazswMlHbRoN8/4yOCT5qvb+8u30FOxXeH8Hs1TG0byOj+RBgfKqabzM63tNGq3
-	 1g0yXIspFTenTBjwj3C7Ou+FG/vsFCr2RF+2xDKQBVmww40IxZGsBfZRBleeW5tQWmOEZ
-	 NKdMW19Od6ZSgNm4VC1hZRc6biXNwi0uwn99e+MsDwfZ+RGah6sy/bN0lXis9QRGx7/rC
-	 bA5k+AlPIDvvzhKXekyGQVtMLG4UujZCCvxP4h/2rfO3D1a+3MGg8YRF+2utotGTRA98f
-	 crJWX7vEChgCaHN5eAF8iarf4R4f/j69TfX6k7mQrR4UKfBF0rTOghT884Yk3AoF1Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199080;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=xUvrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=;
+	b=EWygkM65mBEUCNfbAA9v7t3KM/y5oY9+28xAWbLMwv01mNNIajSyOiGInOAcM4yjYyHJ
+	 A6ywvhyf5gclrILgSREFczH87eXpbD1UuPsXXyJZKnbngcAo1u4nMnkUf8YITZyHsKkVa
+	 EdhyrKeK/e36Oi67z17N3ej02JgKFVMnTce2x4I5yq6xDZW2gzeI0H1xc+U2WDMXNF3u2
+	 zbVspUzRT35+SRM37sS0+VQpAET2DmN8tAtJKDiBBU27U4O2nGv8sTgimQSVIolenM/Cs
+	 1zC9J2sIj0lsVcdLQhNj6KSCqiy7ksrLkuEA/cSpEj/AG16n3LJ7ln59LN3f4uTAgaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npTc+0dw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F486606A327;
-	Sun, 13 Dec 2026 21:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3CF606A327;
+	Sun, 13 Dec 2026 21:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3CF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npTc+0dw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AE01F00936;
-	Sun, 13 Dec 2026 21:55:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198907;
-	bh=WcCUKWrwJJHppcQ2YKHYukUTbkaqJLlelMyE9FnAdjM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=npTc+0dwWgrvCrBHvhOipPw4wlCIW6hDSUQb7B7ognX/9P22CqxRoiYw+MFpofNAx
-	 rR9dPPOjskBHfjhEUCdhNWs90wWaFRtPJBl4DcvWMXOQBg2XNshi0OsvA7/0YwHtyh
-	 Di1yAosRa+QoCuegGzykj6bf4VbL+yGLX5q8RgwkrE59XZd+TfCBP3qqUtgVM3kgJB
-	 FC3QU5t529JcAdjPD9txIJDObPFdIxwazKq60s1IRChdKwKi9JkOa0q1OS02Kd/mW5
-	 tjTCsA9aERHtIcR5AKjxphLHOqLn40ZJS55EAWiLAiOK95F+SMsKsEgFg9Q18Kh5JS
-	 TXEUqmC2Vqw6g==
-Message-ID: <sashiko-outbox-267331@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] dt-bindings: arm: sunxi: Add KickPi K5C
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rajan Yadav" <rajanyadav0307@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-k5c-dt-v1-v4-2-9405dbdd8940@gmail.com>
-References: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
- <20261213-k5c-dt-v1-v4-2-9405dbdd8940@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mPKoAYxN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xU
+	vrkTSEladMZpgllogwd/ZzyvVpXzHdP9ta6IghtG0=; b=mPKoAYxNv59VJGuhvQ
+	R0cPOCLpz94qqo05wOxp/2v6C+gFoulqKR5qi0Yg5RnmlHuCgp7vwtuF/O4Of16E
+	GlBYrhfNx2Gyo/bxvfqI9JWqkVMQ0j5H6jHl2zy7XkehisG6rcIq9td/wh7EMXK1
+	IwxMPRdeKGplP0/nG5NG+bPts=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAnBBDLFB9rej73OQ--.39815S2;
+	Mon, 14 Dec 2026 05:57:32 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4] dt-bindings: display/msm: dsi-controller: allow runtime reparenting
+Date: Mon, 14 Dec 2026 05:57:30 +0800
+Message-ID: <20261213215730.31385-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,55 +67,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:55:07 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAnBBDLFB9rej73OQ--.39815S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw18tw1xZr4UKFW7uF4rXwb_yoW8Kr1Upa
+	nxJFyrJw4Utr13Z3s5t3WkAw4Skrn5tF12yr17X3y3XanYy3W8Xa4ak3s5Way3JFWIvayf
+	WF13Wr9FgF97ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU1wZwUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Qza32sfFMzTqQAA32
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: arm: sunxi: sun50i-a133 compatible breaks
-  CPUFreq on KickPi K5C
---
+The DSI hosts on sm8550, sm8650 and sar2130p can take the DISPCC byte and
+pixel source clocks plus the PHY PLL clocks, and reparent the source
+clocks once the PHY has been enabled.  Add those clocks as optional
+clocks for these compatibles.
 
-commit 78372cb249637e0e9abc94a4cfb2e8a45472943f
-Author: Rajan Yadav <rajanyadav0307@gmail.com>
+Both forms stay valid: the legacy six-clock form with
+assigned-clock-parents, and the new ten-clock form which does not need
+them.  The clocks property accepts exactly one of the two counts, so a
+partial list is rejected.
 
-dt-bindings: arm: sunxi: Add KickPi K5C
+The assigned-clocks description still applies to the legacy form, so it
+is left unchanged.
 
-This commit adds the KickPi K5C board compatible entry to the Allwinner
-platforms device tree binding schema.
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ .../display/msm/dsi-controller-main.yaml      | 45 +++++++++++++++++--
+ 1 file changed, 42 insertions(+), 3 deletions(-)
 
-> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documenta=
-tion/devicetree/bindings/arm/sunxi.yaml
-> index 28437c47ac01b..01a21df69b6e5 100644
-> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> @@ -405,6 +405,11 @@ properties:
->            - const: jesurun,q5
->            - const: allwinner,sun4i-a10
-> =20
-> +      - description: KickPi K5C
-> +        items:
-> +          - const: kickpi,k5c
-> +          - const: allwinner,sun50i-a133
+diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+index e4fd1cbbd..ab39e4c51 100644
+--- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
++++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml
+@@ -347,7 +347,6 @@ allOf:
+               - qcom,milos-dsi-ctrl
+               - qcom,msm8998-dsi-ctrl
+               - qcom,sa8775p-dsi-ctrl
+-              - qcom,sar2130p-dsi-ctrl
+               - qcom,sc7180-dsi-ctrl
+               - qcom,sc7280-dsi-ctrl
+               - qcom,sc8180x-dsi-ctrl
+@@ -362,8 +361,6 @@ allOf:
+               - qcom,sm8250-dsi-ctrl
+               - qcom,sm8350-dsi-ctrl
+               - qcom,sm8450-dsi-ctrl
+-              - qcom,sm8550-dsi-ctrl
+-              - qcom,sm8650-dsi-ctrl
+     then:
+       properties:
+         clocks:
+@@ -381,6 +378,48 @@ allOf:
+         - assigned-clocks
+         - assigned-clock-parents
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,sar2130p-dsi-ctrl
++              - qcom,sm8550-dsi-ctrl
++              - qcom,sm8650-dsi-ctrl
++    then:
++      oneOf:
++        - properties:
++            clocks:
++              minItems: 6
++              maxItems: 6
++            clock-names:
++              items:
++                - const: byte
++                - const: byte_intf
++                - const: pixel
++                - const: core
++                - const: iface
++                - const: bus
++          required:
++            - assigned-clocks
++            - assigned-clock-parents
++        - properties:
++            clocks:
++              minItems: 10
++              maxItems: 10
++            clock-names:
++              items:
++                - const: byte
++                - const: byte_intf
++                - const: pixel
++                - const: core
++                - const: iface
++                - const: bus
++                - const: dsi_pll_pixel
++                - const: dsi_pll_byte
++                - const: byte_src
++                - const: pixel_src
++
+   - if:
+       properties:
+         compatible:
+-- 
+2.56.1
 
-[Severity: Medium]
-Does omitting an allwinner,sun50i-a100 fallback here prevent cpufreq from
-initializing on the KickPi K5C?
-
-Neither sun50i_cpufreq_match_list in drivers/cpufreq/sun50i-cpufreq-nvmem.c
-nor blocklist in drivers/cpufreq/cpufreq-dt-platdev.c lists
-allwinner,sun50i-a133; both match allwinner,sun50i-a100 instead.
-
-Without a match, sun50i_cpufreq_init() returns -ENODEV without setting the
-speed-bin property name, so cpufreq_dt_platdev_init() registers generic
-cpufreq-dt.
-
-Because sun50i-a100-cpu-opp.dtsi only defines opp-microvolt-speed0/1/2
-properties, opp_parse_microvolt() then fails with -EINVAL and CPU frequency
-scaling does not initialize.
-
-Either adding allwinner,sun50i-a100 as a fallback compatible or adding
-allwinner,sun50i-a133 to both cpufreq match tables would fix this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-k5c-dt-v1-=
-v4-0-9405dbdd8940@gmail.com?part=3D2
