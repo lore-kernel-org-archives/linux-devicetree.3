@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191302;
-	b=B/C0Ei6TwyQLCAYvbf11bPb1KsBIENLAdFlBp4BdQDkk3qvE+dyxAqk4buioj7LNp1Sq
-	 RBF2cceTHKar660rdVYms/XVxwUPDEvwr2C5ADWzwrPd+ApvAZY7tcK3Fb5jAWXZxOi6p
-	 Uv+4LJBU6YGsv8ZG40YOVKpnMICIPXUj/KqI2PAbxInmKu49z7cZA/7ABaGJRAum+kD4D
-	 7qbLXoMRz7hpMSFKxbnP8mn89E1Lv2q+i5U0VvpGIWZ64b5xw2btVbxswFwX9P/3i1Uzp
-	 kszj6Ac148o8lX8lvD/ET5Mi02//PQ2w0xi1WM+CBWkWYh43T00IQc8RHi+HQTl07yw==
+	t=1797191640;
+	b=R4MWVln2yzptYnmyK6q7DxPicYUOud8jhaK04gPp2O17OIr1dRNApVLK9hOjnnkdLmsB
+	 eD0I3E6xgW/R/lrShdumto4/k9GqhBg10QFFwB20wiLZlHZhY6HCiVjWjArridI6BuPh4
+	 bnyN8gVAFIVhqbimATKi1t1N1rOEMooGbAinXlysQ1bfy5Wz6IMkhJsgdy8Ds1yTnta9o
+	 Y7mCt2OblMNdlQZgdPhjf9VNdosQBE5+ObEPKf/fZ4aKHIg+Cc/wDRNr1B1MgSKy6hULr
+	 d38VtYpQU7c82NXYz7pDEyVPANE4qtJxy5xzVViPnp25Dd1rC1K8eoSSR207b79DnjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
-	b=gDMqevz3hMFWS+k1ewMlj560DRQQ3HT2kE7SycRTxxL+v3yB0zCpN4dVCIWNjXZfS5Xt
-	 W1ecOFVy3a6aqae3mLEcRvkJeBrZa91x9HhDoYJZMdiIFrdJj8vaQXRLlDPWYYPpGk9U1
-	 1snt0j5yRk8bYWO9ozGBvIxZDnDWy0Dw88A83Ifa0uewFisMBNHG7NcYikvOGQtiCFewD
-	 i+m0/cFZ0H5kMXqGdgvIB307/yQLvAkKzqI6fIhrGfTPRkyBRtOxY8aUr4cImoGiymv9Y
-	 SNA+czd3bmpXnv6k4W9eTxdlJYwVfIGiONHBACcoKl5kBv9IQEDeb1hHcAweK22K+iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191640;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
+	b=IRbf18l51qHE1tOJ9rn3AZsA5hQTgi2fRhN1ih9KAYBgWXUO/S7KVLKwwYFWQb1mHg20
+	 Ho0Q14PySSLPHlG2UQBI/waIZY7fmdtrxt+GNvMLuKLcWSzocifZWowZLzIqhN+2o/uNc
+	 f0ktKOxc6xWhZ1ORUgQL9Sn7UGWTjgqsJ9rQ0+253JfvDulH2Bc6xiS/743sCk70u/AZf
+	 0fS+CXhTr5AxXf79rk1AeYynu80/FkcRu0LC8ywIkdDmEeTz52hGub5v8Y3S74sC7ojdH
+	 GHzaDkR/URyF4HnGtKN7w5e2ZYBByAraXg2wr/tSW5pC1xrKNoYVBaSTdQWCtcWYz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qj5mxB0/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D40606A31D;
-	Sun, 13 Dec 2026 19:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A7606A31D;
+	Sun, 13 Dec 2026 19:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLgTizLe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97861F00936;
-	Sun, 13 Dec 2026 19:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj5mxB0/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E371F00936;
+	Sun, 13 Dec 2026 19:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191302;
-	bh=6M21k3zUSCHBYmUAVm3hKBIiFcNpjZe4wPbcexVOJng=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kLgTizLeQyqo8wg+DbyCE4bSuE/c6ae9mRIAEfCmDb7ZQDbKKxh9TVn1K9tNRs1ny
-	 Ys8I2LJX6Um0TjgC5p1H7MMB/yZGT3qdM3FoQw/zMiIhpfBShR5rNcZpj33ASbTZ/F
-	 Yq9l3hd38nIEk2Pk3BSYLOtqFCmb+D9YdgTx/kq2OzSxiUtV42jRpK3JhEZECgfEmj
-	 ygRM5qylDoxbQ1czr9PkQNpZYQfMLkGCPDtdeOFW1CZkwgMcKbn0GwE6yphjldyeek
-	 BiJxzXJqpiNwHTfQ9lrnOmLzvnQ/HXBTxVL8kqIwegToqiaqvTuj2bNGx3XQ1K231E
-	 xFHBl25xbmhQQ==
-Date: Sun, 13 Dec 2026 19:48:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ariana Lazar <ariana.lazar@microchip.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Marius Cristea
- <marius.cristea@microchip.com>
-Subject: Re: [PATCH v6 3/4] dt-bindings: iio: adc: add support for PAC1711
-Message-ID: <20261213194810.721e9108@jic23-hlaptop>
-In-Reply-To: <20261210-pac1711-v6-3-2be708c1376d@microchip.com>
-References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
-	<20261210-pac1711-v6-3-2be708c1376d@microchip.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797191639;
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Qj5mxB0/PSoW/mUmA1+CKewnfNlwzklGcRsdKXtUYQoIEBj21dtWzPuzRa3tshyM9
+	 CmTop8kAdy3/y9sfIAlmiE7tJvk4uLFgT+f15vGF52edcsoOmAtFwsIlWdsdwMUe/C
+	 jhWapftBZrre6GMVNYo2+Z1J545lHEnSwukT5Giqwb7X7xurgeRoiDeOBiFhx3IQyw
+	 kE1g1Eurxz2xvArFgHjwL+Nr0m6rE/inYf361WNTuSl7JYJ7/dBO2B7J+HjJSAKU4P
+	 bxaQohy/XyviGnuvWbdBizM0wFE/VeP+3ZeHDpONRImG8IXl+Ch8H3haoMS9CVHvOq
+	 Yx0rMlTmvWIZg==
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: pcs: renesas,rzn1-miic:
+ Document rzn1 resets
+From: netdev-bot+sashiko@kernel.org
+To: khendry@reliablecontrols.com
+Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, geert+renesas@glider.be,
+ magnus.damm@gmail.com, prabhakar.mahadev-lad.rj@bp.renesas.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org
+Date: Sun, 13 Dec 2026 19:53:58 +0000
+Message-ID: <179719163800.3136.7743069790568878746@kernel.org>
+In-Reply-To: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+References: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,60 +67,144 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 16:34:07 +0200
-Ariana Lazar <ariana.lazar@microchip.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> This is the device tree schema for Microchip PAC1711, PAC1721, PAC1811 and
-> PAC1821 single-channel power monitor with accumulator. The PAC1711 and
-> PAC1721 devices use 12-bit resolution for voltage and current measurements
-> and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
-> resolution and use 32 bits for power calculations. The 56-bit accumulator
-> register accumulates power (energy) or current (Coulomb counter).
-> 
-> PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
-> PAC1721 and PAC1821.
-> 
-> The accumulation-source property aims to specify what kind of hardware is
-> intended to be used/available for the user. There are two main cases here:
-> - the user wants to measure also the current/power consumed before the
-> driver insertion (e.g. from the boot to user control) and if this is a
-> runtime setting, the hardware accumulator will be reset by the default
-> configuration the driver starts with.
-> - the driver does not know what type of hardware it's dealing with. In
-> case the part is monitoring the charge/discharge current it does not
-> make sense in user-space to change the accumulator to calculate energy.
-> Same if the hardware is intended to calculate energy it does not make
-> sense in user-space to change to Coulomb counter. Changing the setting
-> from one mode to another will reset the hardware accumulator inside the
-> chip.
-> 
-> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3a19da74d00c9dfb48e900df71a86d4686d3ec2c..ebba9b0b3f834576b422b96283f9a3cc79405c3a 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17889,6 +17889,12 @@ F:	Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
->  F:	drivers/nvmem/microchip-otpc.c
->  F:	include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new RZ/N1 example in
+  Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml uses…
+- [Medium] The patch changes reset-names item 0 from `const: rst` to
+  `enum: [rst, tsrst]` at the top level of renesas,rzn1-miic.yaml, and…
+
+--
+
+dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1 resets
+
+This patch documents two optional resets for the RZ/N1 MIIC. It widens the
+first reset-names entry to accept either rst or tsrst. It also removes the
+resets: false and reset-names: false restriction from the RZ/N1 branch and
+adds resets to the example node.
+
+> diff --git a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> index f9d39114e6672..06cedcc372027 100644
+> --- a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> +++ b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> @@ -52,12 +52,12 @@ properties:
 >  
-> +MICROCHIP PAC1711 POWER/CURRENT MONITOR DRIVER
-> +M:	Ariana Lazar <ariana.lazar@microchip.com>
-> +L:	linux-iio@vger.kernel.org
+>    resets:
+>      items:
+> -      - description: Converter register reset
+> +      - description: Converter register or timestamp selector reset
+>        - description: Converter reset
+>  
+>    reset-names:
+>      items:
+> -      - const: rst
+> +      - enum: [rst, tsrst]
+>        - const: crst
 
-We are dropping the L entrees across the tree. The top level IIO one will
-provide that assuming anyone is using standard scripts or generally awake
-if they are gathering addresses by hand.
+[Severity: Medium]
+Should reset-names be constrained per compatible? This enum sits at the top
+level and nothing in allOf narrows it, so both names are accepted for every
+SoC.
 
-> +S:	Supported
-> +F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
-> +
->  MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
->  M:	Matteo Martelli <matteomartelli3@gmail.com>
->  L:	linux-iio@vger.kernel.org
-> 
+After this patch the rzn1 then branch no longer mentions resets. The else
+branch for renesas,r9a09g077-miic and renesas,r9a09g087-miic only lists
+resets and reset-names under required.
 
+That means an RZ/T2H or RZ/N2H DT with reset-names = "tsrst", "crst" passes
+dt_binding_check, but the driver only knows "rst":
+
+drivers/net/pcs/pcs-rzn1-miic.c:
+static const char * const rzt2h_reset_ids[] = {
+	"rst",
+	"crst",
+};
+
+The lookup then fails in miic_reset_control_init():
+
+	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
+						    miic->rsts);
+	if (ret) {
+		if (of_data->reset_required)
+			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
+		else
+			return 0;
+	}
+
+RZ/T2H has reset_required = true at the end of the series, so probe aborts.
+
+The reverse case also validates: an RZ/N1 DT that uses "rst". The later
+patch "net: pcs: rzn1-miic: Add resets to rzn1 info structure" sets
+rzn1_reset_ids = {"tsrst", "crst"} and reset_required = false. With that
+driver, the bulk get fails and miic_reset_control_init() returns 0.
+Wouldn't that leave crst asserted without any message?
+
+The combined description "Converter register or timestamp selector reset"
+also covers different hardware on each SoC. Could each branch get its own
+items list instead, tsrst/crst for rzn1 and rst/crst for the else branch,
+each with its own description?
+
+[ ... ]
+
+> @@ -229,6 +227,9 @@ examples:
+>                <&sysctrl R9A06G032_CLK_RMII_REF>,
+>                <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
+>        clock-names = "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
+> +      resets = <&sysctrl R9A06G032_RST_TS>,
+> +               <&sysctrl R9A06G032_RST_MIIC>;
+> +      reset-names = "tsrst", "crst";
+
+[Severity: Medium]
+Where are R9A06G032_RST_TS and R9A06G032_RST_MIIC defined? The example only
+includes dt-bindings/net/pcs-rzn1-miic.h and
+dt-bindings/clock/r9a06g032-sysctrl.h. The second header only has
+R9A06G032_CLK_* and R9A06G032_HCLK_* IDs.
+
+cpp leaves undefined names as bare identifiers. Won't dtc fail to parse the
+example, so that dt_binding_check fails for this schema?
+
+Is sysctrl a reset provider at all?
+
+renesas,r9a06g032-sysctrl.yaml only defines #clock-cells,
+#power-domain-cells, #address-cells and #size-cells, and it sets
+additionalProperties: false, so it can't have #reset-cells. The sysctrl node
+in r9a06g032.dtsi has no #reset-cells either. Also,
+drivers/clk/renesas/r9a06g032-clocks.c doesn't register a reset controller.
+
+On this SoC the clock gates handle the module resets. For example,
+HCLK_SWITCH_RG (the MIIC hclk) owns reset bit RB(0x188, 1):
+
+drivers/clk/renesas/r9a06g032-clocks.c:
+	D_MODULE(HCLK_SWITCH_RG, "hclk_switch_rg", CLK_REF_SYNC_D4, RB(0x188, 0),
+		 RB(0x188, 1), RB(0x188, 2), RB(0x00, 0),
+	...
+
+r9a06g032_clk_gate_set() then de-asserts that bit:
+
+	/* De-assert reset */
+	clk_rdesc_set(clocks, g->reset, 1);
+
+A new reset provider would have to sort out which driver owns these bits.
+
+The later patch "ARM: dts: renesas: r9a06g032: Add resets to mii converter"
+adds the same R9A06G032_RST_TS and R9A06G032_RST_MIIC references to
+r9a06g032.dtsi. No patch in the series adds any of the following:
+
+  - the reset ID header
+  - #reset-cells in the sysctrl binding or node
+  - reset controller support in the clock driver
+
+The commit message doesn't name a prerequisite series. Is a dependency
+missing here?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-miic-reset-consumer-v2-0-6fb77b895200%40reliablecontrols.com
