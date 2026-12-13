@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797175586;
-	b=GlDuROlGrUEY9Xm8xNC3C6eT60w1mGbn3bPG5GC+vX3Sur8W8KwcYm78RmKhwfxp3QLc
-	 jLCzJVjEUbHwrgkXuNBeDSkj2Yy6PqaACN7vBBYTXxlAPmFGkn+f8SCAaCcYu5gFtqQJN
-	 ia6qx5/foUSpefSuzw8RkEs/NLjIQHgdA1qEt+dm103x/S+Wr7TqUvgBu7rZJHF56Psmh
-	 /EN8FZcFCwtZzWEQFklEgZFKMUb/j2qT02k9wP/t93sGhqUqddcxOPRdMRG2TlOY5vjJU
-	 IjP6Szef/CCekRbfXfHpYg48+uRMj+6Agx7su3aX5mjG2KJDwHdKptrhGS7j0wA6j5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175586;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XZL2j6wdDteeCNGYeJZuGMUPfS0vFtAKu/68/GtgwW8=;
-	b=edbyCYvuhI7CdxGBaztC7BV3O0EV0UtWIMmQtP5Him/PfCseS0eZzN3ALpFsrC7eKoTL
-	 6UEUpLO2ov9U0nHBuDDxiNpFuyUys3oj7VOvhzupJDT4rCJU4z15Wu9JwS3Emv8eJfk0z
-	 7XJZRpraomKK6W+OaN7ikbNltiMYveI2DUBtEY7EKDyQIFCV+cBsGiRWst5CAYnMRkqMb
-	 miSs3Vl87jOakPcu40rrEvZH6wdF1iSh2ZD6vrIANkaa9Z4FZl0VMPqYqzfoFuRbo/IeP
-	 rb1/Lot1cQIfsqIlz9q1KtsNBiHky5STT6PMtXYQoTDKiZM66/96znAcUNxluemlhLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InZ5z2fE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797176205;
+	b=hmggyNyAkSqzfzrxiUz6qBASLsBkulVMODWs4UsnYGZ61SG5uyCVapeKnueg8p2K9Vy6
+	 8GbR+usltxEHJ8NkcVjbqgohKfmR5XvtON7xNZhYwMijghNb/f1eN42glKlJMqcHzQ2K4
+	 d+JN9Skf1WsT5dMf8M4cqNA3+E6zFbtdz7WtxuBX41xJcSTVLFyczaBVVD7z8LQGSshuN
+	 tEMoF03k8yuotuo66Pd+0TcE+y1094EA/mLyQ35mtvX6kapwzUv/rDgBtA9fOsb5Km/0R
+	 /eekDb0rro0LgvVme+hQ79recjf4AAXoSYR4d98tdVSl60gB5Sq2gR4Kgp5tF2u8Pcw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176205;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hZKjmHQLTz0fXQOyGviNKnYMeghOoaeiT+sFMSynqZg=;
+	b=nooJn4clyx7uwWTtO8sq8b6fKOXd4IAUvkNe4fsw6kYnbcfErdoPgdsHZQBuAh0uv24I
+	 QPwtwXs7EySgeba7HCM3SdTm6uUIjZyakCw2CVpmmLaX35ffXLj9ofAjq2pB2eJmGo4oL
+	 lERICBEZVBu25A4rnc0guIl/lFzo2CYMaKQ50h65brALaVF8aRA8rjKwFelNQ4PG/y5tg
+	 7Eo2EkUzfsMYLlTWOX3Pp5OFBYpJ2eFb794nBVPBv99AFDkAihnLyypjU74Wb/sYA6QXZ
+	 slNGEBTJ65vrW7HESMU+8llulOF4vDMrxNRdu+KGNu4omKwkbgMU7FapJ8QspGw5wYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e1Gpnv/p";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3739A606A32F;
-	Sun, 13 Dec 2026 15:26:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6217B606A31D;
+	Sun, 13 Dec 2026 15:36:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InZ5z2fE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797175586;
-	b=GptwbZs1o5aMwbZLAyZZ9FqO6kryuy2DaT7r0mJK5sx7ePsYBxT+1GnoPNMYvwhvZ8GF
-	 XuaZiLIksmajQp4k8c9H3HPbdDJDhv9spcmOIuHzCiSnnmLU/3uuAS6wsNhQf14vojdyn
-	 VqrEEcUv0Cr4dlHm3R5iQk4fvq53zGlnanTJSaaOo+DC3wXF/Zw/P2H9+Vj9RECIvE2Py
-	 VtL2foAkvBgVugFP3bChlAjO75ePB4PmwmknjjeSt1pzW9bxbACCyFUhLB+C6gXRrdDh7
-	 AKMiG53IqKBQJu+TfpiQZ8pvTRP8L5zv3j1rqI58cvkPdzKeyWLfPcehd1Hlp1QJXAw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797175586;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XZL2j6wdDteeCNGYeJZuGMUPfS0vFtAKu/68/GtgwW8=;
-	b=nj/aQN67Jt61DGgbMdQKrE9OO/Muk7sd4c0JuRSlPjpVeRPiDFk8e3aWK7CvgiqhD70l
-	 w17PlD5y4RxmZ1c29JivMOqLL2Yxa4JUKiJqHyeUX6ua2opwByW+bb2fOYKfeZzSVsAy6
-	 XTBRsnUNIVa0S0rYNOjakRknabBTl1ylZ/7+0FM2XSxM9Ru177dhW02vIsqrmQ75Cad9X
-	 IOsLDA5hAPQp2HfychIGwpPYznQMIg3P7AQ0a6FwveT2d3U6NK+l4lFMAEkb8aeAStMRY
-	 WxYzs4+DcksWButRMCZVxOuOid9uNY20WstmIR4aDUdFAMrO7nNgjWQf+Wkvbv4W0BA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E7491F01565;
-	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1Gpnv/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45731F01562;
+	Sun, 13 Dec 2026 15:36:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175585;
-	bh=XZL2j6wdDteeCNGYeJZuGMUPfS0vFtAKu/68/GtgwW8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=InZ5z2fEcwF5nyCHD41+mzL4HgV6mXiZS8u5ysDB68NUzH6wttEZCegfSY7MfhHCR
-	 zoiFW6w+r9zfl9hSqYk88zrussjXxb07d/XM8OTFd0mV3U3EMGyy8Jkrif0Lc3AQGJ
-	 D1Zo7zyaLgQgGw/zAhp0y7pDqNDvZHkVqULPYX/ZY6VmluP0p9F0NByARaBt4PB/sm
-	 OZ/bwo8Z1xmDwoeVdJh3nBLMmThUKp9i8bKHSe9t9xy5t2o8GDbP5w3wKIi3wsS6hM
-	 tVbhCbRwDpnoTlWI4THCvKk4qOQIs2pcRcBcXF+OU9VgGZcNT8EJHFx+OGygUjdRXE
-	 BE5maLVfeNYsg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2A1853543;
-	Sun, 13 Dec 2026 15:26:24 +0000 (UTC)
-From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Sun, 13 Dec 2026 15:26:10 +0000
-Subject: [PATCH 2/5] dt-bindings: mfd: mediatek,mt8195-scpsys: Add
- mediatek,mt6797-scpsys
+	s=k20260515; t=1797176205;
+	bh=hZKjmHQLTz0fXQOyGviNKnYMeghOoaeiT+sFMSynqZg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e1Gpnv/pYzwDAxVTs97P1EIXRGbVTmTMmaJGU09V7ZNZsE86z9QXl3s2QRcwH7gXy
+	 F2uQr5TYnIwaac7QJ5dtas9EYGiTwgSz+Nzru6mLi66SO1PsPodj6cDqGZWrboLsLr
+	 jvhvil0sv53U5JhB4XRPdLDBIl9INjimekYvMSLJ+6UetN8Brl0GzNgf+JvsYzDaMQ
+	 T+YkeFODhRy9dNHGB3WBFCse9tAcQV5IZ3m6ep6cRrhT6ss5ze51xMqW+gcPd5a2y8
+	 Th57evRChJDwo3ZWJ+clrMdrtGMrCBSd0TSoxVkga/QJQVqHq3P/37dAdw4C3cAhWG
+	 zIla2NXvnfyIg==
+Message-ID: <sashiko-outbox-266894@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ben Grisdale" <bengris32@protonmail.ch>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
+ <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,102 +60,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt6797-power-domains-v1-2-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
-In-Reply-To: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
- linux-pm@vger.kernel.org, Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797175583; l=2458;
- i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=wHNICnoRRUKjSpe5dhFgFGsny5bqP+Ji1wh0xU1z1zk=;
- b=SYrnZGMXOL1vzRZnlW03o01NHnqSZj6JZGcAN6wCt2TtGqfg0l3jPcwTXTtx/fTVu/sNlF66F
- a3l3t5t2R93BkbnCjCQXWQf8kE21bOq/ni1Dx5rIs7eGsFD/nOI3aoH
-X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
- pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
-X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
- auth_id=1233
-X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Reply-To: bengris32@protonmail.ch
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 15:36:44 +0000
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pmdomain: mediatek: MT6797 MFG omits MTK_SCPD_DOMAIN_SUPPLY
+- [Medium] pmdomain: mediatek: MT6797 MFG domain omits INFRACFG TOPAXI
+  bus protection
+--
 
-Move MT6797 SCPSYS to the new power domain controller binding, where
-it is a syscon with the power controller as a child node. Add its
-compatible there and drop it from the mediatek,mt2701-scpsys binding,
-so that it is only described by one schema.
+commit 12404741666c986477b4c2e4f19d89b4964c0f78
+Author: Ben Grisdale <bengris32@protonmail.ch>
 
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
----
- .../devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml |  1 +
- .../bindings/power/mediatek,mt2701-scpsys.yaml          | 17 -----------------
- 2 files changed, 1 insertion(+), 17 deletions(-)
+pmdomain: mediatek: Add support for MT6797
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-index 9f073d0c28ef..8febeafe7d6f 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml
-@@ -20,6 +20,7 @@ properties:
-     items:
-       - enum:
-           - mediatek,mt6795-scpsys
-+          - mediatek,mt6797-scpsys
-           - mediatek,mt6893-scpsys
-           - mediatek,mt8167-scpsys
-           - mediatek,mt8173-scpsys
-diff --git a/Documentation/devicetree/bindings/power/mediatek,mt2701-scpsys.yaml b/Documentation/devicetree/bindings/power/mediatek,mt2701-scpsys.yaml
-index 75c84abc865f..1d9ffc92b554 100644
---- a/Documentation/devicetree/bindings/power/mediatek,mt2701-scpsys.yaml
-+++ b/Documentation/devicetree/bindings/power/mediatek,mt2701-scpsys.yaml
-@@ -20,7 +20,6 @@ description: >
-   It provides the power domains defined in:
-     - include/dt-bindings/power/mt2701-power.h
-     - include/dt-bindings/power/mt2712-power.h
--    - include/dt-bindings/power/mt6797-power.h
-     - include/dt-bindings/power/mt7622-power.h
-     - include/dt-bindings/power/mt7623a-power.h
- 
-@@ -29,7 +28,6 @@ properties:
-     oneOf:
-       - enum:
-           - mediatek,mt7623a-scpsys
--          - mediatek,mt6797-scpsys
-       - items:
-           - enum:
-               - mediatek,mt2701-scpsys
-@@ -152,21 +150,6 @@ allOf:
-         clock-names:
-           items:
-             - const: hif_sel
--  - if:
--      properties:
--        compatible:
--          contains:
--            const: mediatek,mt6797-scpsys
--    then:
--      properties:
--        clocks:
--          minItems: 3
--          maxItems: 3
--        clock-names:
--          items:
--            - const: mfg
--            - const: mm
--            - const: vdec
- 
- examples:
-   - |
+This commit defines the MediaTek MT6797 power domains and registers them in
+the mtk-pm-domains driver.
 
--- 
-2.56.0
+> diff --git a/drivers/pmdomain/mediatek/mt6797-pm-domains.h b/drivers/pmdo=
+main/mediatek/mt6797-pm-domains.h
+> new file mode 100644
+> index 0000000000000..8062a444d77a5
+> --- /dev/null
+> +++ b/drivers/pmdomain/mediatek/mt6797-pm-domains.h
+> @@ -0,0 +1,170 @@
 
+[ ... ]
 
+> +	[MT6797_POWER_DOMAIN_MFG_ASYNC] =3D {
+> +		.name =3D "mfg_async",
+> +		.sta_mask =3D BIT(13),
+> +		.ctl_offs =3D MT6797_SPM_MFG_ASYNC_PWR_CON,
+> +		.pwr_sta_offs =3D MT6797_SPM_PWR_STATUS,
+> +		.pwr_sta2nd_offs =3D MT6797_SPM_PWR_STATUS_2ND,
+> +		.sram_pdn_bits =3D 0,
+> +		.sram_pdn_ack_bits =3D 0,
+> +		.caps =3D MTK_SCPD_KEEP_DEFAULT_OFF,
+> +	},
+
+[Severity: Medium]
+Will omitting MTK_SCPD_DOMAIN_SUPPLY from MT6797_POWER_DOMAIN_MFG_ASYNC and
+MT6797_POWER_DOMAIN_MFG break DT backwards compatibility when the flag is
+added later?
+
+In scpsys_add_one_domain(), MTK_SCPD_DOMAIN_SUPPLY calls
+devm_of_regulator_get_optional(), which returns -ENODEV if domain-supply is
+absent and fails scpsys_probe() for the whole controller.  Any DTB with
+enabled MFG nodes lacking domain-supply will break once the flag is added.
+
+Until then, the driver also ignores domain-supply on boards that provide it
+and lets scpsys_power_on() run without enabling the GPU rails if a consumer
+attaches.
+
+Because scpsys_probe() skips disabled or omitted child nodes,
+MTK_SCPD_DOMAIN_SUPPLY can be set now while keeping the MFG_ASYNC DT node
+disabled or omitted until the GPU regulators exist.
+
+> +	[MT6797_POWER_DOMAIN_MFG] =3D {
+> +		.name =3D "mfg",
+> +		.sta_mask =3D BIT(12),
+> +		.ctl_offs =3D MT6797_SPM_MFG_PWR_CON,
+> +		.pwr_sta_offs =3D MT6797_SPM_PWR_STATUS,
+> +		.pwr_sta2nd_offs =3D MT6797_SPM_PWR_STATUS_2ND,
+> +		.sram_pdn_bits =3D GENMASK(1, 0),
+> +		.sram_pdn_ack_bits =3D GENMASK(17, 16),
+> +		.sram_pdn_offs =3D MT6797_SPM_MFG_SRAM_CON,
+> +		.sram_pdn_ack_offs =3D MT6797_SPM_MFG_SRAM_CON,
+> +		.caps =3D MTK_SCPD_KEEP_DEFAULT_OFF,
+> +	},
+
+[Severity: Medium]
+Is MT6797_POWER_DOMAIN_MFG missing its INFRACFG TOPAXI bus protection in
+bp_cfg?
+
+MT6797_POWER_DOMAIN_MM uses BUS_PROT_INFRA_UPDATE_TOPAXI(), and every other
+MediaTek SoC with SPM-controlled MFG domains (such as MT6795 and MT8173)
+configures TOPAXI protection on its MFG domain.  With bp_cfg empty,
+scpsys_bus_protect_enable() and scpsys_bus_protect_disable() are no-ops.
+
+That leaves the MFG AXI bus unisolated before power-down, risking a bus han=
+g,
+and prevents clearing any boot-time protection bits on power-on.  Unless
+MT6797 uniquely needs no MFG bus protection, bp_cfg should be populated.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-mt6797-pow=
+er-domains-v1-0-2bb5854f6ed2@protonmail.ch?part=3D4
