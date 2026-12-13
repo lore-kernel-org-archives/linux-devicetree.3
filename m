@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152326;
-	b=K/hWEYR3+H5JOsKRiln/1M7vuRtfq3VhlngO0Ngcba+pMkrxN0A+wcSjQMnDfEnJu8SF
-	 RvcLn9tr4WZ+JJij3EYTG7zXWc5kqLdQUT76d1EqDtH3E8t6+brhwM44H54/dZksGJRIb
-	 5l2bcR7l/F+ehBmJBXfdRfARR1U3MqkryoPXw5D89k4TwQqvgubpzRL1AeSSaHUaX3Jf7
-	 g90D8Aglh/FMGJUYwnbsluvrAEYTVBxmQF80nkFAbUu+4caQrUaYMYDqRpmEB8Ik0Rq+/
-	 rkLKtFdLsiF360onGEMyL1Fw7IPjva1qwrJ1gAVQ+JMWSqkqlIEZnG9dRZob+UQ1Viw==
+	t=1797152391;
+	b=snFCrcOeZmZPmAfexYghScbbo4kWyY6NWWSWhSoZPWb/ZHQWTBsFsbl0cTKGvGrjHtG8
+	 NH1I99UT2m/N3hJCxRwAW1X+YCZrhR9rX4p9uP6MGMG9Hnuq+owLqzQbbsQE9p7POfFe7
+	 U3etpT0ZSezrDF5kR9Br0I7IY5pFanXTm6V6JYSodjoB2qPS27tlDeHTXZZuMMTamM8jX
+	 Egq1ft0c28WPgdbPb65OzVBUUEsbo5hQ6A2tTNkc/drDFd5hRRnnNtmpWBOx/tcEvbEZp
+	 Cl8/W3Vuu6dal6ybCbPcn7e+sN27H5ASM5j4Ft6wRgmBFDYt1gKn3mHCU+u930WQezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152391;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rDevMmxuG3TNOb/GeqdgTJX8q1iIX6GK9jI57XtAipU=;
-	b=5hMRnixK8seekP2QunSlrhiI/1Kj7V8U6ltDL/pmKYS9fDjqLUsFyFiyCaqO8/Dd1Ioe
-	 316afkUbSv7rfmbolji/Ro62Owt4SX5dIB26uuuJtBx8DPVJSr8hmOfnCdDuLte5X7xsd
-	 2kuzd+2gpf3q7eO3p9qGIVoJdaxNjLpzLV7VdY7AoEfQFTVHBuldYbonQCdc9a8CCjdJJ
-	 gid5Nu3YhHGhNdb52IxAB4ykQHKwcC9ivSKxyKVydzpdI6M4QTE43HS6SdWdulnsqUUrN
-	 rKXeTgT07INIeByrCecnOg4npX2bV/f4GtGKXJyQPbmJLEZCb8Tfiuu3pFn54z1Zxcg==
+	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
+	b=dEugFI9Gych9w6W822HmYHNzh3yXXhz/RMhrNN2FllVosIal0+7qTUe4xVSW8lElBbeM
+	 uKrkFtzUdGWgTQIkEc2nNGmUz1AiHpoYMuwGqnA+1XgAfcxjiAJ2d8ZZTPiL8ukeqRHCl
+	 h9T705UyjbmJfbLN+eeRSPlu3YSoCZ+8yTFiSGTLs9evSohZrQij5JIwae2un5vS7c3DE
+	 b/t83tRXk1+4bjuXwAK5ruWb6VS+/bmkHxZ8rJIgeUd+KpYg60TuJm20AGzpyxUtBLVHR
+	 AeDBk+wBAt6/KR+Y52nwPrH7ThQuYOHu82y4ZiAq1LKFgHtcXl1JSv9Tzq3YAFJ46OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGKoHFlb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300B0606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3D8606A327;
+	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGKoHFlb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92281F00936;
-	Sun, 13 Dec 2026 08:58:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5AC1F00936;
+	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152325;
-	bh=rDevMmxuG3TNOb/GeqdgTJX8q1iIX6GK9jI57XtAipU=;
+	s=k20260515; t=1797152390;
+	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VGKoHFlbjyEFbRqhKQRdAOerb3LVGDoh3DJ6AZ2A/WX8BXNbDjW5KoeFZXi/dtvT3
-	 QNW6cf0vqlajs88HHwuqqbYdJ+VT+Ogdk06sIfuPvwaOgygfzUtJsgjlw6nHaaEcHb
-	 0Oe8nVT1rR0aF8FkH5J4gajkvo9lpQRfp+k5/uBm4sZJzIHtCHXmH+cYUprd//JbKW
-	 MaHDzC/JGw8cWEe6pZ9vfPWXOjSH2loLt6oTL2x5paqxn7i2hgNZ25UQj0L3tKte4a
-	 pZwXuqiGQa5NMT7xWlyI+jvWLbbVFUNnVZb+hrjIeEQeVVV0iQaUt2UaYeei9f7+WB
-	 JTsuAJdt0rEGQ==
-Message-ID: <sashiko-outbox-266506@kernel.org>
+	b=ASrvCjA5KvfPSZ7sitM1bvFjA4XWDX3Hehp/UA4jUcfvXwPUDoQ1TTI5QlDMihSrF
+	 lOtwatlt46xiKrdGKM/1vAsRkNC/P674ysyFK2euVxEXW5q2zByAgzxAlqRWe2Ctep
+	 kzo15iaMllAPdPwMSfuXXTPWLJaCsOjipsILdLIWBTHDPN0CP/mHB9icVRmjWeF4WU
+	 Ejan/uvkRZEKUNBQ3eKbXcIcT8H5eyACzkVIZkKqYHx7R0DRZnY9RquHq9kBtWdRwT
+	 M1q20C5ClD/3VD9Laubo3MyytuNI7ToLHopsqDjYetdQ3TtgmcJCF9Vyxlt8RWMcal
+	 F8+cOSB27HlQg==
+Message-ID: <sashiko-outbox-266508@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] dt-bindings: soc: mediatek: Add the MT6983 tinysys
- SCP
+Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by
+ the interrupt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-scp-v1-2-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
- <20261213-aries-scp-v1-2-c971ecd4f07f@yahoo.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
+ <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,112 +61,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:58:45 +0000
+Date: Sun, 13 Dec 2026 08:59:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: soc: mediatek: missing items descriptions for
-  5-entry mboxes
-- [Low] dt-bindings: soc: mediatek: dead allOf conditional with
-  unreachable else
-- [Low] dt-bindings: soc: mediatek: custom mount-matrix properties lack
-  vendor prefix
-- [Low] dt-bindings: soc: mediatek: missing examples section in
-  standalone binding
-- [Low] dt-bindings: soc: mediatek: non-canonical property order mboxes
-  before clocks
+- [Medium] input: mtk-pmic-keys: IRQ order inversion desyncs key state
+- [Low] input: mtk-pmic-keys: missing Fixes trailer for commit
+  994673dc6657
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] Input: mtk-pmic-keys: missing key_release_irq in mt6357_regs
+  [1]
 --
 
-commit 0efffd615879b0924ccf68b2bfaecd2ffc43b1c9
+commit 9b2979936f90b57d8540011188f21563f35c7eb8
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: soc: mediatek: Add the MT6983 tinysys SCP
-
-This commit adds a devicetree binding schema for the MediaTek MT6983
-Tinysys System Companion Processor and its sensorhub child node.
-
-> diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,tiny=
-sys-scp.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,tiny=
-sys-scp.yaml
-> new file mode 100644
-> index 0000000000000..9a88aa42eccf7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp=
-.yaml
-
-[ ... ]
-
-> +  mboxes:
-> +    minItems: 4
-> +    maxItems: 5
+> Input: mtk-pmic-keys - Tell press from release by the interrupt
+>
+> With separate press and release interrupts, the interrupt already says
+> what happened. The debounced status read back may have changed again by
+> the time the threaded handler runs, which is likely on a slow bus such
+> as SPMI, and a quick press is then reported as two releases or two
+> presses.
+>
+> Use the interrupt when there is a release interrupt.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 [Severity: Low]
-Should mboxes define an items list with a description for each entry?
-Without per-entry descriptions (or mbox-names), the schema leaves the
-positional order and role of the five mailbox banks undocumented in the DT
-ABI.
+This fixes a bug in handling separate press and release interrupts.
+Should this include:
 
-> +
-> +  clocks:
-> +    maxItems: 1
+  Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
 
-[Severity: Low]
-Can clocks be listed before mboxes to match the canonical property order
-(compatible, reg, reg-names, clocks, then other standard properties)?  The
-same order should be kept in required once clocks is moved there.
+> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keybo=
+ard/mtk-pmic-keys.c
+> index 6f14318f3b87c..401e7143185ea 100644
+> --- a/drivers/input/keyboard/mtk-pmic-keys.c
+> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
+> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread=
+(int irq, void *data)
+>  	struct mtk_pmic_keys_info *info =3D data;
+>  	u32 key_deb, pressed;
+> =20
+> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> -
+> -	key_deb &=3D info->regs->deb_mask;
+> -
+> -	pressed =3D !key_deb;
+> +	/*
+> +	 * With separate press and release interrupts the interrupt tells
+> +	 * what happened; the debounced status may already have changed again
+> +	 * by the time a slow bus (SPMI) gets to read it.
+> +	 */
+> +	if (info->irq_r > 0) {
+> +		pressed =3D irq =3D=3D info->irq;
+> +	} else {
+> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> +		key_deb &=3D info->regs->deb_mask;
+> +		pressed =3D !key_deb;
+> +	}
+> =20
+>  	input_report_key(info->keys->input_dev, info->keycode, pressed);
+>  	input_sync(info->keys->input_dev);
 
-[ ... ]
+[Severity: Medium]
+Can trusting irq =3D=3D info->irq leave the input key state stuck released
+while the button is physically held?
 
-> +    patternProperties:
-> +      "^(accel|gyro|magn)-mount-matrix$":
-> +        $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-> +        minItems: 9
-> +        maxItems: 9
-> +        description: Rotation matrix from the firmware coordinate system=
- to the board.
+On MT6358 and MT6359, press interrupts sit at lower bit positions than
+release interrupts in PSC_TOP_INT_STATUS0, and mt6358_irq_sp_handler()
+dispatches all latched bits in ascending bit order via __ffs(status)
+before clearing them.
 
-[Severity: Low]
-Do these custom mount-matrix properties need a mediatek, vendor prefix?
+If a held key is released and quickly re-pressed before sta_reg is read,
+both bits are latched.  The press handler runs first (dropped by
+input_get_disposition() because dev->key is already set) and the release
+handler runs second, reporting a release to userspace while the key
+remains held.  Previously, reading deb_reg converged to the live button
+state.
 
-Only mount-matrix is a standard generic DT property, so device-specific
-variants need a vendor prefix (such as
-^mediatek,(accel|gyro|magn)-mount-matrix$) unless individual sensors are
-modeled using the standard mount-matrix property.
+[Severity: High]
+This problem wasn't introduced by this patch, but mt6357_regs omits
+key_release_irq [1] even though the MT6357 PMIC uses separate
+release interrupts ("powerkey_r" and "homekey_r", enabled via
+intsel_mask 0x5 and 0xa).
 
-[ ... ]
+Because mtk_pmic_keys_probe() skips fetching those interrupts and
+mtk_pmic_key_setup() never registers handlers for them, the power and
+home keys remain stuck in the pressed state once pressed.
 
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6983-scp
-> +    then:
-> +      properties:
-> +        mboxes:
-> +          minItems: 5
-> +      required:
-> +        - clocks
-> +    else:
-> +      properties:
-> +        mboxes:
-> +          maxItems: 4
-
-[Severity: Low]
-Is this allOf block needed?
-
-Since compatible only allows mediatek,mt6983-scp, the if branch always
-matches and the else branch (along with mboxes minItems: 4) is dead schema
-logic.  Moving clocks into required and declaring the five mboxes entries
-directly under properties lets this block be dropped.
-
-> +
-> +additionalProperties: false
-
-[Severity: Low]
-Is an examples section missing from this standalone binding?  Without a
-top-level examples key, dt_binding_check skips compiling and validating a
-sample SCP and sensorhub node against the schema.
+[1] https://sashiko.dev/#/bug/linux-6e61819c-d4e0-418a-8f85-2415af3114a4
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-scp-=
-v1-0-c971ecd4f07f@yahoo.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
+-v1-0-1ba26a95e838@yahoo.com?part=3D2
