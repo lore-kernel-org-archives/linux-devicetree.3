@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151979;
-	b=MYuIAMt2w6Jn1NkQh30ygenFEDp/yfCivFAMOcC0IkoIBohtfuFtNWZAw4uCxOuk/0UC
-	 J6EpHzLiVpQy6Qt1y/GQ4CMaZtY5B1i4HpysRzZcfaVRBLy4RbfWgjQ4CK23AYxlD5SXl
-	 Vg3Bjl7VdMI6gTpBswVNJesJf1LfFUagOwsOeGolr5MJXMtS+I2jMF77hJJHAJoa97NV4
-	 ZkbnV30rxHBUlpo4rJfpzc3+4Y1//tLlCCKnVsNtGlrsvha8a32LxCTylCD4k4q5BefDo
-	 OOJgdwj4kUTsLm2ecSNq5mBQv5oeauJrHgcVFLK3vzjDrr/e5rNVo2so7RKCJMDyVHw==
+	t=1797151987;
+	b=L4bXxjK4jUaN2IQWj40+0sMBi+yR3L2t3Qf8qFWm1o69pEapverThOOXha5+Y6cDuglo
+	 BpuCEWzGlcu98C/HY1R8hJtuYrWidlMc8g8+6IcgU1Xcc8HQtldIZO+SWKZKlW6ttOyqe
+	 nmYk13n5bXGF2zClpzp+FNJCjLIDhMUP0Nv4dO6zXJlmdEj2a47ImVaZZMVQK6To5jqXw
+	 ulVfS2/sGBkrw5xVuAOZtwPITlOZPmKvERn7N59UVSHfFJ6zdx64GGvbZEhsCeLdqzRS4
+	 rdxNjkpX9FEp2LOzIfHcfr8YHaY6h1UxJwRw9G2r0I3vi6LrwdQYALyaoJMnezN90rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151979;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FNLpFhvceocLXS6wElPe/VE1H3QI9DG2HOE0vMnMlb8=;
-	b=T187NIM2tDCJyMgT8NyfDiIjhJTBu3puZjL0cZGkmdUufpqGC7xIuS93osCZPilL3RZ3
-	 953RbrSzUuE3Csir5yhmdGKT6qk2hYQCWyVyRQb6GIs7F4Ww7UmoazTrd3F4TJjzod/46
-	 B296btRMkGtBgcs5hMZMH+Km+ToNfp9elG4y+MRHb8GHUhoNmuo4T+4JPlvBlWQ7DNHx+
-	 e9CsQYDzJbTeSkxHNjH+7uWOggJjMKgxUON79tQvPA04IoP8K3Q5Xmr0k/79wVcKyCu2j
-	 FkGC+Dy+wAZZgrKGlq0FwTMiM5x76aRnouXvE5RBqhxzOcv4yDDgRqwRL0K+o6Mz2sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151987;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	b=RE0gmyCGAO9K34JzvnGs95I1l/tFpBwmDEMDpGekj3jZcqmcuxt7rEEjJILSi20+7+ng
+	 gaNspnRLnoXqf2LhuTgOHMu74Cd0vt5SorG6CwG0y8zUz1J2CFugtipdqevcunjGOMDzb
+	 /Q/R+BmW6UTcOdA0/0sm2T94aH78baJlZOVp71Mn1Lrr7YndCeGu9Ya1N1XripfMuaKhy
+	 9Gk3zYjiajLNrqWjVd3+jFa4idt9ZAqIjghexJTYRrOaWLRg75JODfN43nIX5S6VrfK3e
+	 vciYm0bgmSuwBbyogPdDuhnfx9OAEIGqFr6qcFN5wL7bGnXlz8t6ziQYsVa5RXsra0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zG2rTDae;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65E1606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:52:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB054606A31D;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zG2rTDae
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797151976; x=1797411176;
-	bh=FNLpFhvceocLXS6wElPe/VE1H3QI9DG2HOE0vMnMlb8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zG2rTDae6+OVZme5Zd7G0NcGjtnFv6h1XdSwVim4Y3qYyiLFYUfWeIUtr7zsZFqB3
-	 MKEGWbWlYR+2S8dcuhrcRS0zZfVYnTmbOscUdrTsXGi4V13tv+2PuvZyPpcCJUL7pI
-	 Ougr3WsGMV8EOhI71//RH3V60zLTxxKAG/k5Eq6r4Yzbc7gpbAXx/iab86SHAaBHsI
-	 WVYRiB+upBcPlw4oqFJH2lS1tKScfYGCJi/Z5VbZCgyQferYkhIDIEqKj51Z2118IQ
-	 QiQ4sLCBev07xNxp6Qub6O34ZwfqsnYj2JRJAERdg+g1R+ixpbXRhi28Lpeet76OUq
-	 TkC6+aN2i8TpA==
-Date: Sun, 13 Dec 2026 08:52:51 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
-Message-ID: <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
-In-Reply-To: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com>
-References: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 9a92de63c0f32dd9d2927c78c2e08f6922474122
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A101F01569;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797151987;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XsZCW8qei0n/wJEA03ZtGkM3MPSf6nzyfFaKZxB1dVh8rPMb96knWXvhfoNQyOcFK
+	 pUBC6ZNkOxz40U99X+xX4B7wXTM9jcMEeK0dLQCKEZqAQo5ihO/UHax6UOeXo3axUr
+	 /jyHiJMZske6fJYNdt3M2jAfyc/Vz0OKRQMXXwbpMTZC/tH/ERDChoDzBD3eh8H6jX
+	 RM+Wuq5LpWPd45B3v7wHmaUu3PN6mJMmI1E7puHmxvmjyC9bRsYPgQlBEQltgjFae0
+	 gdQbrPfK90fRlKjhM4LRGLiAqstQq6y6MO3J6lT0SdayZct3dKIJ6+hdaKa87foa7W
+	 VxN1mvlpgEHpg==
+Message-ID: <sashiko-outbox-266491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] rtc: mt6397: Allow other spare bytes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,21 +61,170 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sun, 13 Dec 2026 08:53:06 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rtc: mt6397: NULL pointer dereference of rtc->data in
+  mtk_rtc_spares()
+- [High] rtc: mt6397: regmap_update_bits() breaks keyed spare writes
+- [Low] rtc: mt6397: mtk_rtc_nvram_write() conflates empty key with
+  write trigger
+- [Low] rtc: mt6397: open-coded __ffs() shifts instead of
+  field_get()/field_prep()
+--
 
-On Sunday, December 13th, 2026 at 10:40 AM, Venkat Yadlapati via B4 Relay <=
-devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+commit 8a006c11408e4cb9d648e41cc07f331c590880ad
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> The MT6983 (Dimensity 9000) watchdog is compatible with the MT6589 one.
+rtc: mt6397: Allow other spare bytes
 
-It's almost certainly not compatible with mt6589. Does mt6983 happen
-to share exactly the same reset bits? If no, either add reset support
-or at the very least make it a standalone compatible.
+This commit generalizes the MT6397 RTC nvmem spare bytes into a table of
+register, mask, and optional unlock key entries so SoC data can describe
+dedicated spare registers in addition to the default alarm register spares.
 
-Best regards,
-Roman
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index ab402f9f85c3c..5bac0836f4fe7 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
+> @@ -249,32 +249,49 @@ static const struct rtc_class_ops mtk_rtc_ops =3D {
+
+[ ... ]
+
+> +static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
+> +						  unsigned int *num)
+> +{
+> +	if (rtc->data->spares) {
+> +		*num =3D rtc->data->num_spares;
+> +		return rtc->data->spares;
+> +	}
+> +
+> +	*num =3D ARRAY_SIZE(mtk_rtc_alarm_spares);
+> +	return mtk_rtc_alarm_spares;
+> +}
+
+[Severity: High]
+Can rtc->data be NULL here and cause a NULL pointer dereference during prob=
+e?
+
+In drivers/mfd/mt6397-core.c, the mt6397-rtc cell is registered with
+MFD_CELL_OF().  When a board DT omits a mediatek,mt6397-rtc child node (for
+example arch/arm64/boot/dts/mediatek/mt8173-evb.dts), mfd_add_device() still
+registers the platform device with pdev->dev.of_node set to NULL, and
+mtk_rtc_driver binds by name.  of_device_get_match_data() in mtk_rtc_probe()
+then returns NULL.
+
+Before this patch, mtk_rtc_probe() did not dereference rtc->data, so probing
+succeeded.  Now mtk_rtc_probe() calls mtk_rtc_spares() unconditionally, whi=
+ch
+would oops at boot on those boards.  Validating rtc->data in mtk_rtc_probe()
+or providing fallback match data would avoid this regression.
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_read(rtc->regmap,
+> -				  rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -				  &data);
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		ret =3D regmap_read(rtc->regmap, rtc->addr_base + sp->reg, &data);
+>  		if (ret)
+>  			break;
+> =20
+> -		*buf++ =3D FIELD_GET(RTC_SPARE_MASK, data);
+> +		*buf++ =3D (data & sp->mask) >> __ffs(sp->mask);
+>  	}
+
+[Severity: Low]
+Can this and mtk_rtc_nvram_write() use field_get() and field_prep() from
+linux/bitfield.h instead of open-coding shifts with __ffs(sp->mask)?
+
+This file already includes linux/bitfield.h, which provides field_get() and
+field_prep() for non-constant masks, whereas __ffs() relies on an indirect
+include of linux/bitops.h and leaves linux/bitfield.h unused.
+
+[ ... ]
+
+> @@ -286,31 +303,48 @@ static int mtk_rtc_nvram_write(void *priv, unsigned=
+ int offset, void *val,
+>  			       size_t bytes)
+>  {
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_update_bits(rtc->regmap,
+> -					 rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -					 RTC_SPARE_MASK,
+> -					 FIELD_PREP(RTC_SPARE_MASK, *buf++));
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		if (sp->key[0] || sp->key[1] || sp->key[2]) {
+> +			for (i =3D 0; i < ARRAY_SIZE(sp->key); i++) {
+> +				ret =3D regmap_write(rtc->regmap,
+> +						   rtc->addr_base + sp->reg,
+> +						   sp->key[i]);
+> +				if (ret)
+> +					goto out;
+> +			}
+> +		} else {
+> +			trigger =3D true;
+> +		}
+> +
+> +		ret =3D regmap_update_bits(rtc->regmap, rtc->addr_base + sp->reg,
+> +					 sp->mask,
+> +					 (u32)*buf++ << __ffs(sp->mask));
+>  		if (ret)
+>  			goto out;
+>  	}
+
+[Severity: High]
+Does regmap_update_bits() break the unlock key sequence for keyed spare
+registers?
+
+regmap_update_bits() calls _regmap_update_bits() with force_write set to
+false.  Because the regmap does not set reg_update_bits or force_write_fiel=
+d,
+_regmap_update_bits() reads sp->reg after the key writes and skips the final
+_regmap_write() whenever the masked value is unchanged.
+
+When a caller writes the same byte back (or updates a range where one byte =
+is
+unchanged), sp->key[0..2] are sent without a following data write, leaving
+the register unlock sequence armed so the next write latches sp->key[0] as
+data.  Even when the value changes, the intervening read of sp->reg sits
+between sp->key[2] and the data write.
+
+Reading sp->reg before writing sp->key[0..2], computing the new value, and
+either skipping unchanged bytes or writing the keys followed by
+regmap_write() would keep the sequence intact.
+
+>  	/*
+> -	 * None of it reaches the always-on domain until the write trigger,
+> -	 * which commits every pending alarm register at once -- so this runs
+> -	 * under the same lock the alarm paths take, rather than landing in
+> -	 * the middle of one of them.
+> +	 * The alarm register bytes do not reach the always-on domain until
+> +	 * the write trigger, which commits every pending alarm register at
+> +	 * once -- so this runs under the same lock the alarm paths take,
+> +	 * rather than landing in the middle of one of them.
+>  	 */
+> -	ret =3D mtk_rtc_write_trigger(rtc);
+> +	if (trigger)
+> +		ret =3D mtk_rtc_write_trigger(rtc);
+
+[Severity: Low]
+Does setting trigger only when sp->key is all zero match the commit message?
+
+The commit message says dedicated spare registers "may need a key sequence"
+and that alarm registers are only committed when a spare byte lives in one =
+of
+them.  However, mtk_rtc_nvram_write() sets trigger whenever sp->key is all
+zero, so a dedicated spare register without a key would still invoke
+mtk_rtc_write_trigger(), while a keyed spare that needs WRTGR cannot be
+described.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-rtc-=
+v1-0-f47b95696e4f@yahoo.com?part=3D2
