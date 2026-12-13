@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127041;
-	b=u/efsMSgx2sOj1+GVKkNZmnnRJpPnMuJAU7Xo5oAqAaQfRnVO+1hzQNucnwiENeXDwpm
-	 s+98JdXJW0nxuvjujwzgRErqwhHKtBfw5HPM8VC3bQqsud8SKlpthTGEf90emt6SWjdUS
-	 8yC8Om8I7E3xtwPouPDPqKsbKKDMXaYh8iqni++hUuEDl9jQwU5DnM31OS5JDsQcTX9TP
-	 1mAC894URoS8hi4xICQ+PyBWzuGXMhnI3RwmmOY2J725lTw6E5JKFR+CTJwkRp9ivy33k
-	 ZKlFNMHyx9sfmFlAO1lWewBGRSMVCQ0sF+rgjs///rmf4Jtnjw7X59pQD0vMxYf90ag==
+	t=1797128662;
+	b=enmP9Cyay4sEa4uBsmPt4pWtvqAC2aKEqVZv1XSPBCjpjFS2yvkOtDtlesk0TwG5ci/P
+	 pavW64K7sMf8TnNTJRr/GiAAxk+OiHePLvwuh68EeAd/siUXs7ZknuaMMyWy3DwO9jLRO
+	 I9LMcE/It9fq7t/s9DSc6o5bCQnoUk1f+TFrFMCvcGgjJgEN+1J3sFwEIKu84G2OQWU+n
+	 HP24afbpddCrWKew6gow+/UncnapHLXNPUzJ7se8sPWelwBfnnequnsqsiEOSkpUgxmsB
+	 /oIe3tsvwKsAJXbCt4jcUt0qzGmOlWmHfkquolbFZ0KFpR+OD41hzl+nsbYnjXw56qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127041;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vD3r0/Ev6sQbyg6Wd+wLSiW3YEYwnG4zb80dzvb6x9E=;
-	b=jiXLDowvWDMgKZK2zkokyCG1ub6/gvP4iXFfZjMjXB43RvMxXMUbbAl2cd8uM8hFOdoC
-	 z2baa6T5O3w8GZwz4UqrUZlphf37lYrhnTcJcvSmi1dPN/jUAw3BBs3C/Xd0ClxJD38Cz
-	 zVq23gWkILZPB/qq3vufHHFrBUsDmJ7gS2z2l0D1QfJ46+WjRdqwuywVCaxWfUprmo0nI
-	 ry94oC51gfXJyreDrSyC6EOQ1d7MuqRUgTWs4FA/hZyTiUYUpI6wpgFRtQ5Q9qFT7CjTa
-	 6T4jUegwOPXTDZGL37RVdZTptJc8r6N5z4seGfaoG8sjzCx6jJdgT/RvyTJGzje4wQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128662;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
+	b=FRVmtH5DJcZvWnRhViP93oRbACplIImCaXF+E2hc6FywgZ26KkLpJjU52pXEYnzv00KO
+	 Spr0Liu0OWOkIkGFyKnT5XCBpNsrdBvgtrSDjmatyBmrg2FOB/1heQbV9Y11Gj2mtW9L2
+	 QrsFkRJ160FoQ0ahQsaRfM+dnSJvtPqXhhjc7TSW5w8aYL7AuetTd1ri2mRuCeACZAFgy
+	 NzN1qhBJfFgi59J8r0V3EOv64x2l4bSi8VOzCOP09WWnmqFXDLUeqfdLqmWBJWMe3Z7tY
+	 5jI8HjL58zgolhg5TTbHLGTjwpctQ2IHpdEp8TQiDI1q83CAy4NZh2oXvWdKFMmgccQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWxgoxEg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="CH72r/LM";
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DF3606A31A;
-	Sun, 13 Dec 2026 01:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF9D606A31D;
+	Sun, 13 Dec 2026 02:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF9D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWxgoxEg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73FA1F00936;
-	Sun, 13 Dec 2026 01:57:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797127041;
-	bh=vD3r0/Ev6sQbyg6Wd+wLSiW3YEYwnG4zb80dzvb6x9E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KWxgoxEgEJVUCWZGoYZ0BbQLV7RiHR8pSL3rxjvpNMrrgs+S6ckJa0P9p5T8WseQr
-	 rZ2MVfR91jJVgz9v+3AJoUdU9LOQw6yIsh7CcaKx2w2adN5WzwcslNLIvpio1OSYyV
-	 9zNsPxCDrunjQJ3AC0g7Skv79TnD3CyIsBOnQoDFp+LJtbv218G9GjNgZIwYbcXfXZ
-	 a1Opjnf6HjDnrT4rbuJiJ7kM2nPw78Kj6eKexYdl4liSS99aEVy73kelIPkjUUA2rw
-	 pzz03/F5+qMmRYcu+0oUZjUTNjtg0+EP2VHMkKiNIF0mqnYitfPE4hFdRUbdPw6JDJ
-	 Y5lEi6DG94XPg==
-Date: Sun, 13 Dec 2026 01:57:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- Michael.Hennerich@analog.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, songqiang1304521@gmail.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH 2/2] iio: adc: ad5940: add driver for AD5940/AD5941
-Message-ID: <20261213015714.54586d9e@jic23-hlaptop>
-In-Reply-To: <axwX3qjWeEI97M9F@ashevche-desk.local>
-References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
-	<20261211142812.852-3-johnerasmusmari.geronimo@analog.com>
-	<axwX3qjWeEI97M9F@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=CH72r/LM
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jn6ZV28pfz8vVW;
+	Sun, 13 Dec 2026 03:24:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797128658;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
+	b=CH72r/LMCb7Mc1IlxC2Ww5ICsKiO2yp7W5K3uWe3Ef0VPoQKE3Sn27ffilLaWZxa2iEkTZ
+	fjYhTKQii7Cr8IOuqzdHmIplP6P9197e8q4vYs5a4dazLEIY6Ya1M5jmDAOaNFMdvMZEZ4
+	R1Cas3oUD36LasHbj4n2GwRt3mzQ6fWjAqxboomXH+WEvYRxcUnZeGo01P38l9NLAQV3Pq
+	QjyZcF4R8kzzbPdNpqPxasCgdV9+g+RTxprSqI80PCD9hZG7bl7DLSS8tSR0pJRxRYZtsN
+	V6pCwFBtX5rcc8EWeciUYUxSrQDKsHm3YgNSIzSY+bmuHBRwPYn5dio11f44EA==
+Message-ID: <0dac2200-2129-40ee-9079-f6aa19e45d58@mailbox.org>
+Date: Sun, 13 Dec 2026 02:10:55 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,127 +62,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH/RFC 3/3] arm64: dts: renesas: r8a779h0: Add GPU node
+To: Alessio Belle <Alessio.Belle@imgtec.com>,
+ "geert+renesas@glider.be" <geert+renesas@glider.be>
+Cc: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
+ "robh@kernel.org" <robh@kernel.org>,
+ "tzimmermann@suse.de" <tzimmermann@suse.de>,
+ "anh.nguyen.pv@renesas.com" <anh.nguyen.pv@renesas.com>,
+ "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
+ "simona@ffwll.ch" <simona@ffwll.ch>,
+ "marek.vasut+renesas@mailbox.org" <marek.vasut+renesas@mailbox.org>,
+ "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "mripard@kernel.org" <mripard@kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+ "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+ "kuninori.morimoto.gx@renesas.com" <kuninori.morimoto.gx@renesas.com>,
+ "airlied@gmail.com" <airlied@gmail.com>
+References: <cover.1789028076.git.geert+renesas@glider.be>
+ <2eb9d054023049e1aa282c141981a39de4d4abe6.1789028076.git.geert+renesas@glider.be>
+ <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: babd46956d27e6c5053
+X-MBO-RS-META: eiudxxagb3oe5xqrzz5hji97ktkxetfs
 
+On 12/11/26 1:16 PM, Alessio Belle wrote:
 
-Keeping clear of specifics (I haven't even glanced at this patch yet so
-I'm very much talking in generalities!)
+Hello everyone,
 
-Quite a bit of the following is about folk who are doing IIO driver development
-as part of their day jobs as that can bring extra complexity to the discussion.
-I know many IIO developers don't fall in this category so you'll just need to
-skip past those bits.
-
+> On Thu, 2026-09-10 at 10:19 +0200, Geert Uytterhoeven wrote:
+>> Add a device node for the Imagination Technologies IMG BXS-4-64 GPU.
+>>
+>> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+>> ---
+>> TI K3 J721s2 uses the same GPU, and firmware is available in upstream
+>> linux-firmware.  The firmware is loaded, but fails to boot:
+>>
+>>      powervr fd000000.gpu: [drm] loaded firmware powervr/rogue_36.53.104.796_v1.fw
+>>      powervr fd000000.gpu: [drm] FW version v1.1 (build 6976702 OS)
+>>      powervr fd000000.gpu: [drm] *ERROR* Firmware failed to boot
 > 
-> Jonathan, others, should we in these rather tough times, *require* that there is
-> no patches will be accepted (except maybe simplest ones) from anybody who has no
-> review track in the subsystem?
-
-Whilst I do feel similarly about mixed quality of postings that we are getting
-I'm not (currently) going to start enforcing any strict rules.
-
-That's not to say I don't put repeated posters of less than ideal code (AI or
-otherwise) in a slow lane. They are less likely to get their code reviewed if
-I'm short on time (which is almost always the case!) and I'm more likely to
-bounce it back even when I 'could' tweak things and merge it.  Given I rely
-heavily on Andy and few others to keep up with the deluge, annoying any of
-us is a bad idea.
-
-Note this sort of email thread tends to get escalated inside companies and can
-lead to process changes, improved upstream training etc. I've escalated
-such things at my employers, been asked to help solve such situations and to
-help with processes to identify problems before they escalate.
-
-Note that whilst there are many teams inside large companies, folk outside
-generally aren't going to have the information to take that into account.
-So problems from one team can hurt the relationships of those elsewhere.
-That doesn't tend to be more than a minor annoyance for those with their
-own upstream reputations but it can poison the waters for newer contributors
-in the 'good teams'. I've seen this affect well behaved teams I have been
-part of :( 
-
-If anyone's management doesn't care at all that their folk are getting this
-sort of feedback, then that's a bigger problem!
-
-As to requiring review activity as a gate to merging. There are parts of the
-kernel doing this. So far I'd rather not go that way for IIO for a number
-of reasons, both of the more philosophical and the practical.
-
-Just for the avoidance of doubt (and it is not really the topic of this thread)
-it is absolutely fine if a given developer's only engagement with AI is
-responding to valid bug reports from automation. I doubt that will be true for
-many doing this as their day jobs, but if you are contributing for fun /
-learning, it is your choice how you want to do it!
-
+> Sorry it took a while to come back to this one. The DDK port for this platform
+> used by Yocto ([1]) does the equivalent of adding this to
+> rogue_axi_ace_list_init() (typo in function name), that gets the GPU working:
 > 
-> TBH I'm fed up with AI from every hole by people who now thinks they enabled in
-> a God mode.
-> 
+>      reg_val |=
+>          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_WRITE_EN |
+>          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_READ_EN;
 
-AI tooling is incredibly powerful, but it is just that, a tool - not something
-that grants super powers! The user is responsible for using it carefully.
-I'm not going to call out specific folk but we have both new contributors and
-old hands making good use of LLMs.  This is another reason to do more review -
-see how it is being used productively.
+I can confirm this does allow the firmware to be loaded.
 
-So a few general comments to folk who are getting feedback similar to this thread.
+I'll try to find out why this is necessary on this hardware.
 
-1) Do more review. That's true for anyone contributing to IIO or anywhere
-   else in the kernel. Yes it takes time, but it builds relationships that
-   are the key to delivering what your management is screaming about.
-
-   In a trivial example, I'm much more likely to take time in the week before
-   a cycle closes to help you get a final driver across the line if you are an
-   active and useful member of the upstream community beyond simply throwing
-   code over the wall. If anyone gets push back on doing review etc from
-   management, then talk to your colleagues. There are often folk in any given
-   company who are used to 'explaining upstream' to new teams and particularly
-   that reviewing is not a 'nice to have' but rather a fundamental part of
-   the process. There are also upstream folk, including me, who will help out
-   where we can with educating management.
-   We come with (rarely used) big sticks. On the other side of things,
-   I occasionally reach out to express appreciation, sometimes for a whole
-   team engaging upstream, sometimes for specific individuals.
-
-   For those doing IIO development on their own time, I'd also encourage you
-   to spend some of that time reviewing. You'll learn a lot - it is by far
-   the best way to learn good kernel coding - that applies to those of us 
-   who have been doing this longer than we'd perhaps care to remember.
-
-   To all, show willingness to learn and help others and folk will have
-   a lot more sympathy when something goes wrong.  
-
-2) Use AI responsibly. The newer models are excellent. I use them a lot!
-   As a public example, Sashiko is an amazing addition to our review process.
-   For some things unfiltered 'slop' is fine (throw away tests, experiments
-   etc - even posted to the list to support a discussion, just not for merge).
-   If people are using AI to write code, I'd expect the bug rate to go way
-   down because they can trivially write full test harnesses. I generally
-   don't want to ever see that stuff - but I will get grumpy if I know
-   someone is using AI for code generation but is letting dumb edge cases
-   through. I'm not going to burn my tokens to test your driver, but note
-   I do this a lot for specific support the my employer cares about.
-   It isn't yet an alternative to the best test engineers, but no one
-   lets me have a group of them full time (and they are probably all using
-   AI now to speed up their own testing!)
-
-   For kernel code, the standard are higher. Read the output carefully.
-   Make sure you understand why every element is there.  Definitely don't
-   use LLM generated commit messages without careful editing / rewriting.
-   They normally speak to 'what' and miss the much more important 'why'
-   which should be bulk of any lengthy commit message.
-
-3) Beware of annoying the reviewers.  They don't have to review your code.
-   We want to encourage new contributors so will often spend extra effort
-   to effectively hand hold / mentor them through a few series. However,
-   it is a lot easier to break down trust than it is to build it. Perhaps
-   consider that each bad patch destroys the trust built over at least
-   10 good ones.
-
-Anyhow, that's my immediate response, not something I've spent too much time
-finessing, so don't read too much into the specific statements.  Hopefully
-it does managed to express my personal view point.
-
-Jonathan
-
+-- 
+Best regards,
+Marek Vasut
