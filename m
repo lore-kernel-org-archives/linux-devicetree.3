@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153811;
-	b=ecUqa1ff0svqtAeNAHhsJqCGwpiLcu4MDTdv32h1DUVg6o6NFV3E2M+S/zA5RxISqjHk
-	 ehx2yBT7vWf1Oioj2vl2o6UAcV460bMO4sMTcyck5ttl/cw8aWVMjPJakWOuUKv4BlIGM
-	 Lj/NTS8/UhgwPbSh+IXjAIhUT7a7B2J75OZFxW6yLcOJ8WbCR9SrQs2E45X3Udp3eVw1k
-	 BxwPmuXXbzFPgrXdp62bjql+WYGLko6+zANQwm+u1CJ8AoAv4WJS5TB8zVep8N4lDuFJB
-	 eorTotPmHEb0IMjmqhDCVZKMFcgdUspGNLcjmUqLMP+LZ2aisLxTV8NBZLjBu6ddBcQ==
+	t=1797153828;
+	b=K8ajDKelqVIhxv2huczUc1IGWnixfuawH6OD1htuoxik07rbeJsPybAUkxxjgGblHjtG
+	 9P4xd8cH5cG1yGKMFASlm7J70kwrZRjuXbI0CpQg1X57QWWeUGqKfyDTZnOiLRPhb6bBt
+	 E/I3qQtNBTKNVLTEwrWY1kwJS2tQh7xGkWd3p52mzE4Nm8KYGUXULMYZuAjVa3w8DM1fK
+	 ecojFpGiZSx7i4bZFHUfgqhupxQutp/T5BXPla0rBy4TIvPEn3E4hhPa7ULQ7feTzNdqs
+	 KF3+iax3+0ju7Od0WxDyh8k4nwpkMUWuqpZtroKTHHXJfcw1l8wOUZ0oV6dpsDK0RZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153828;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eBekhl3hjaPQTZzeYspPS65ZGLToPwdmCn34tHvCz1I=;
-	b=al1CRuRXWhzj6UdKy4cEK5FSSMWH+7vp8bTOy3Nn2UjOtbsM0HaRN662qihDrcInLHQ3
-	 uSKKk+LFq+uSVh4qOZgggxIFwEDzekkhLHse4bJA0fMSVLCzzPFo23D2HooiPSAtX2U56
-	 a72pg9chaBVT66/uQ8S2gqS8wb+aQxEPF1ppol5cmmjmfXLeJsFFmv5XMI7k7nRscojrn
-	 qpYERA8ULe0e/YEfxchAI1X0kP2ATYQ5b4aVfC8j8D7JN9fkNlPMObhETH6HQkFj2gQOJ
-	 RsFEVMh+nMMF/pr95wVVv+iOQYx+V4xPQBVKY7A0Mm8NUkrR2R0g1EMF+7U92JTr66Q==
+	bh=10y/WVhw15DDiJSCLIkkPULgcwbQJzF2vXKsyg2RfnA=;
+	b=PePLAya9+RWQiqlTI/u5UinFGrH/n5s8EZo6slaGTNoKleTrDh6Dj218BjZeYh+R4ws6
+	 VTZw8jpD3RXSdvaDQWopIpqmWUD+v6JW2qNdr/idmvHelCZSkhsjD1VrEbDIJrTPmGPt2
+	 EQLAMB1g+ML0xq+ZNLFT5fuwztTkmsKJsQzKJy9DiX7LbAdTtZUdLbbaFxhVQBAuLn+nC
+	 fKpcVeqBz+9NpVJvgr+TjX4sCH/NtY4WnHxBRswsQ5ddDVamKRcGFy/Lfu178UBHDWXUm
+	 wttisbud0RK1hDQL2jwYfsxhnzjnRG1UXBurOQpHS/kxBZ24aZ8JABnH1pNxSW4Jzpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUvRHfbr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIGlrqeW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E766606A31D;
-	Sun, 13 Dec 2026 09:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD0D606A31D;
+	Sun, 13 Dec 2026 09:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUvRHfbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6A81F00936;
-	Sun, 13 Dec 2026 09:23:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIGlrqeW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF18D1F00936;
+	Sun, 13 Dec 2026 09:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153811;
-	bh=eBekhl3hjaPQTZzeYspPS65ZGLToPwdmCn34tHvCz1I=;
+	s=k20260515; t=1797153828;
+	bh=10y/WVhw15DDiJSCLIkkPULgcwbQJzF2vXKsyg2RfnA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RUvRHfbrpvd2niDvDYSUK3l73vVCl5mjx4L6+F6N7CUEc2fR3doU7KWCwG2pCi4/q
-	 cDVTpd9AUvWEoe1LFd9M8/Mn8Q6OP5zW4BEcr+KmaTiMPKLdwwoNZQMrxhvyLOF+EP
-	 OzdL6B9LNwsEy+alIRlCqEPf5BFbjLa2UcAGJnDWT2+c2yRKwPF6ZjmevhlFLuYV99
-	 gG73iOtAUxEiWMQ6TsdiabhgfnFyOMBTAJ8j1/1/QpSMe5LzJN4chhplO490oX/+NC
-	 e6pc5gUPHPRNWyqkUpL3k1TLItPXsY7mv/RYuSv2lMB2Dokin+kXrq/5kmfDhsSPnj
-	 k1MsJIqw3Sj3A==
-Message-ID: <sashiko-outbox-266548@kernel.org>
+	b=TIGlrqeWCgXl5LXa7K0CoT7QhyfYIYCND7ABgsyVJTMuiLkEQlPC6jF5fu6Secuba
+	 jekVJ2e0URQ2gWwvgjjIkciGKFTeimkVmXRWNRmquvca3HqP3XhINi3MQ9jt2bAbBa
+	 ZKvowPaUBLuIj/cUo0pqaYpsczp3mC4yYt4eKgQSiP+X1UNHiybJ+X2Vh5GeR9cf92
+	 YH2wVhp3vdgcgqcDUXRBVY59lyHTQ/fOySpFp0Yu5aDqeAFTpFbBeLWqhqysugDUtr
+	 Q/uzYI8k+mWt3VrUBMehrmtm8ux8CLJ0wMbIuWdoQpkZ3vrJjJrZV7X88MrLI8JtC3
+	 vmlEKXgtoV9og==
+Message-ID: <sashiko-outbox-266550@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] Input: mtk-pmic-keys - Add MT6363
+Subject: Re: [PATCH 4/7] phy: mediatek: xsphy: Add a BC1.2 detection submode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
- <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261213-aries-usb-v1-4-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+ <20261213-aries-usb-v1-4-6760cea7bdb0@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,125 +60,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:23:30 +0000
+Date: Sun, 13 Dec 2026 09:23:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] input: mtk-pmic-keys: unguarded regmap_update_bits() on zero
-  intsel_reg
-- [Medium] input: mtk-pmic-keys: Kconfig depends on MFD_MT6397, blocking
-  MT6363 SPMI
-- [Low] input: mtk-pmic-keys: IRQF_TRIGGER_HIGH overrides DT IRQ flags
-  on MT6363
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: mediatek: xsphy: BC1.2 mode skips IDDIG and repeater
+  updates
 --
 
-commit 7d2af280980da30d6e985a1bb067769ac8dad5c2
+commit ece5c4e9e03e280a2437894ce95824258f70f798
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Input: mtk-pmic-keys - Add MT6363
+phy: mediatek: xsphy: Add a BC1.2 detection submode
 
-This commit adds support for the MT6363 SPMI PMIC power and home keys,
-fetching the regmap from the parent device and skipping long-press reset
-configuration when pmic_rst_reg is unset.
+This commit adds the PHY_USB_DEVICE_BC12 submode for PHY_MODE_USB_DEVICE
+and handles it in the MediaTek XS-PHY driver by enabling P2A6_RG_BC11_SW_EN
+on USB2 ports, clearing it on other mode changes.
 
-> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keybo=
-ard/mtk-pmic-keys.c
-> index 401e7143185ea..a2541851cb19e 100644
-> --- a/drivers/input/keyboard/mtk-pmic-keys.c
-> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
-
-[ ... ]
-
-> @@ -134,6 +135,23 @@ static const struct mtk_pmic_regs mt6359_regs =3D {
->  	.key_release_irq =3D true,
->  };
+> diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/=
+phy-mtk-xsphy.c
+> index 4c2db497a8f80..091d25c89d0d5 100644
+> --- a/drivers/phy/mediatek/phy-mtk-xsphy.c
+> +++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
+> @@ -471,6 +471,15 @@ static int mtk_phy_set_mode(struct phy *phy, enum ph=
+y_mode mode, int submode)
+>  	struct mtk_xsphy *xsphy =3D dev_get_drvdata(phy->dev.parent);
+>  	int ret;
 > =20
-> +/*
-> + * MT6363 (SPMI): long-press reset is configured by the bootloader in
-> + * STRUP_CON11/12 and left alone (pmic_rst_reg =3D 0).
-> + */
-> +#define MT6363_TOPSTATUS		0x1e
+> +	if (mode =3D=3D PHY_MODE_USB_DEVICE && submode =3D=3D PHY_USB_DEVICE_BC=
+12) {
+> +		if (inst->type !=3D PHY_TYPE_USB2)
+> +			return -EINVAL;
 > +
-> +static const struct mtk_pmic_regs mt6363_regs =3D {
-> +	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =3D
-> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
-> +				   0x2, 0, 0, 0),
-> +	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =3D
-> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
-> +				   0x8, 0, 0, 0),
-> +	.key_release_irq =3D true,
-> +	.parent_regmap =3D true,
-> +};
-> +
+> +		mtk_phy_set_bits(inst->port_base + XSP_USBPHYACR6,
+> +				 P2A6_RG_BC11_SW_EN);
+> +		return 0;
+> +	}
 
 [Severity: Medium]
-Can leaving intsel_reg and intsel_mask as 0 here cause an unintended
-register 0x0 access during MT6363 probe?
+Does this early return leave XSP_U2PHYDTM1 and inst->repeater out of sync
+with phy->attrs.mode?
 
-mtk_pmic_key_setup() unconditionally calls regmap_update_bits() with
-info->regs->intsel_reg and info->regs->intsel_mask and aborts probe on
-error.  _regmap_update_bits() does not short-circuit when mask is 0, so it
-reads register 0x0 and fails probe with -EIO if register 0x0 is not
-readable in the parent regmap (or attempts a write if force_write_field is
-set).
-
-Guarding the regmap_update_bits() call in mtk_pmic_key_setup() with
-info->regs->intsel_mask would avoid this, matching the pmic_rst_reg check
-added to mtk_pmic_keys_lp_reset_setup().
-
-[ ... ]
-
-> @@ -306,6 +327,9 @@ static DEFINE_SIMPLE_DEV_PM_OPS(mtk_pmic_keys_pm_ops,=
- mtk_pmic_keys_suspend,
-> =20
->  static const struct of_device_id of_mtk_pmic_keys_match_tbl[] =3D {
->  	{
-> +		.compatible =3D "mediatek,mt6363-keys",
-> +		.data =3D &mt6363_regs,
-> +	}, {
->  		.compatible =3D "mediatek,mt6397-keys",
->  		.data =3D &mt6397_regs,
->  	}, {
-
-[Severity: Low]
-Does hardcoding IRQF_TRIGGER_HIGH in mtk_pmic_key_setup() override the
-Device Tree interrupt trigger flags for mediatek,mt6363-keys?
-
-Both devm_request_threaded_irq() calls in mtk_pmic_key_setup() pass
-IRQF_ONESHOT | IRQF_TRIGGER_HIGH.  __setup_irq() only preserves the
-trigger type from Device Tree when no IRQF_TRIGGER_* flag is specified, so
-if the MT6363 SPMI irqchip implements irq_set_type and DT uses another
-trigger type, this programs the wrong trigger or fails probe.
-
-Passing only IRQF_ONESHOT (as drivers/regulator/mt6363-regulator.c does)
-would let the firmware-provided trigger type take effect.
-
-[ ... ]
-
-> @@ -348,8 +372,13 @@ static int mtk_pmic_keys_probe(struct platform_devic=
-e *pdev)
->  		return -ENOMEM;
-> =20
->  	keys->dev =3D &pdev->dev;
-> -	keys->regmap =3D pmic_chip->regmap;
->  	mtk_pmic_regs =3D of_id->data;
-> +	if (mtk_pmic_regs->parent_regmap)
-> +		keys->regmap =3D dev_get_regmap(pdev->dev.parent, NULL);
-> +	else
-> +		keys->regmap =3D pmic_chip->regmap;
-> +	if (!keys->regmap)
-> +		return -ENODEV;
-
-[Severity: Medium]
-Should KEYBOARD_MTK_PMIC in drivers/input/keyboard/Kconfig also allow
-selection on SPMI systems without MFD_MT6397?
-
-KEYBOARD_MTK_PMIC currently depends on MFD_MT6397 || COMPILE_TEST, which
-prevents enabling MT6363 keys on SPMI-only platforms unless the unrelated
-MFD_MT6397 driver is enabled.  Widening the dependency (for example to
-MFD_MT6397 || SPMI || COMPILE_TEST) and ensuring REGMAP is selected would
-allow MT6363 SPMI configurations to build and use dev_get_regmap().
+On a 0 return, phy_set_mode_ext() sets phy->attrs.mode to
+PHY_MODE_USB_DEVICE.  Skipping phy_set_mode_ext(inst->repeater, ...) and
+u2_phy_instance_set_mode() means entering PHY_USB_DEVICE_BC12 from
+PHY_MODE_USB_HOST leaves the old IDDIG and repeater state intact.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
--v1-0-1ba26a95e838@yahoo.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
+v1-0-6760cea7bdb0@yahoo.com?part=3D4
