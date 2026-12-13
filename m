@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150858;
-	b=Z6VjG1GCseVHg8pRfB+rCYQx/7F60achzVXAihySkYAzXt5lt/OlcLUBLg6jRzFQcSVa
-	 a0OkYqfCLIFbUMJuXPzGYQQau1F/sRwPqnZ2+zjSBZw/GxV31uX7ePMPSyUuouKCa2Khx
-	 k0iXTWep/Wh7P581JVnbTQe7+Cv8ls/oUR7FF0SQxoQKYr1aXAZJiUCmeWYez6ISA092F
-	 ajDpB5gliMe8sWN+z/+DmxYdFPY6XdjuBMVnBSi3cWU3jKsmjBk/o2d+xXCaKv/tPfQnF
-	 Ci8XNP5IJCo4xjD5pEa27F8MefVk8IkfotiLeW+9BJe9GL3YVOJOy1d/Ij+DUxZfO+A==
+	t=1797150875;
+	b=Xz/Aun1B0n2e3QC66KdtuON1jQnkCGOjWih5NZiUYk+r1TCPM7MJRZxcJXXCaDMUJbZ6
+	 8qu0EGxdKXRRdDC4Kp+wTeLEKdR5x+vc8mTcczVUE8XsifTcyYwPz28cQGB1fAAFq8Hwk
+	 z2e9n4LQcyRUMm+iicjDGCN/EC4yINMzobAuZqArpZUjJ6GENflJIobOl3Hl0/M7E2eDB
+	 TYDM0WSB9FBsQo+1X97mEdDph3Ee7i+hs6wHtuvgPwh6ekRPaIpd7woTC0nnRAM3p4X8n
+	 uNUIp+0sdOInZCwgnHlGEvEYD8UyuyTyDX4dfMd/sO+8+RDVQPxUcoup6MGTWamblqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150858;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
-	b=wOfyw0LFdWZW+RBg/3G/waArccc4bSz41ALedvS1PJDQjgefx9NiATRMqNldzR/roW8d
-	 zv6kBXUgPyphnjByQTKODSarIwKK7p4q2a76E8q6fBeHDqFtvNk7pWmULAx12t4tHESXH
-	 hFYIby6oGJ8PpU8Ewu0ucXIPPeJR/O2XHyolVHWz1Oegbd7X1SFwTlGH0N5zbMlsNXnQk
-	 oO0wsx1iT9oojR4ZS7QmjmPaTKZydO9LU7PD6n4jRJ+VNryL3z8lddtnWtcxXe1KwFLBI
-	 Z4451e55R+Tuaf1L6/6WX/H5CTLbrtEZ6WTq324Eqa61LV4GcoZitiqV6SdE8Si0FxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150875;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DuWJ20Dln5g0oKsYVa/oy2niSLu/UPJE3weRUDVgx74=;
+	b=AZQYzSkvGCyaSfM6EaCmvV+hOCUPRev1KgiS3l7lZCJc0knxWlmMbMJrzdhE4n8NssW6
+	 YoHsc50podTRsOrmExiGpvHWUhUQHmZNwtI5CI/QJ1BasXEEzueJ9tDo8mWTsh0lk1cdR
+	 rSG3GMCfK8C0O9yXo/xbRFgLAasC26c+n3JifC725dBzlQZEoqgTIwwX4vOYce4DKk5j2
+	 DXT7VuE88XCws57UK9X79a+yJMW8nkLjKX7eXjMIAM5AzC3J+IaZzX+4ZwZlc5tMueZfq
+	 GZ+XZx1/fBduWsiPI72Gh9h9NprAGvggEurnxs43ohvCi1syWUw30UjkkU053NCE0SQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+BZuleK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6gfBqMF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6536060A3808;
-	Sun, 13 Dec 2026 08:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF8A607852C;
+	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+BZuleK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6gfBqMF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150858;
-	b=vwzBw9ndvI80XPrkChJYcf63u/+WvVqzrpvs0XJAQrc0Ujru0cnyUwO31/oTBAUeeXeX
-	 jyTBmyLjJyMe9RhrEGkk98t8JIwHEZH+GszG4EU8zybbuMLeZg4ys4SSayKVj1YaSumpv
-	 5W3fwH1SM872ajHivhqlp8lOSqrcyXYZCqyDDIAy4qxQ64JgwOmcwaJHsim2Uehc+Mh2y
-	 09ZBLrEhwy2wywI77RfrqqA4DmTYUlddFLXGCy9Gb06Jg0D3DnXZ2xs6BbbT3Kau0lb3k
-	 S5ctNP0+R96XY/LzRgwkQansnJJFe2gKhzLmuQVtQoI5nz6R1vWTBSFulzi1v4mk0VA==
+	t=1797150875;
+	b=2+qHl+0knxTlxBA1o4FjlLAQoNk/QARh4VgqRKMoYmaZ6P4c6Mkjim+Og+/kRp9RGMgM
+	 KoBRBID17blO5thbwEulNFZkEAlg5zOyuaQHo90aheb71YTN2KAcq0oBospyIZEESRtXv
+	 hNJNtsY2x1DCfHu9J8w8x8JoP4je1y8VXST72f/FXdcIMAlz7/jDnF6s+z0GoqjFGNlxf
+	 2iwNbnZohzV+p3GsGXuRo5g1/rcCcsCo+ohkYa3G2YiwBp+sRjwmBAcGq6k4593oxJvxF
+	 wSgcj2BeG/mbXu3Xye0ZmWlfRGD5Poqm2cme/uFTbS2A+A7D5dPCji5JyZqMa3nlgbg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150858;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
-	b=j2fv4savYGyJwxNE0jCncqmNEC/frS++do0563bZcXhyZbNOHMdLhuq0WrwbkW05jWaW
-	 +87BPp4W6PwzfdzmLGZfZop3IU/D0X5xOf2cDtWzEwt1GTRDKNnwJq3QnBIfonOBF/a+4
-	 wi1DKKjZfcQ8b8I+3hB3jly8W3wiRG1uLLCv9COipG3fS42EFDT2IeYGLS4tL72M61o3L
-	 1Jr6wl4wGGvfPMoz/THDj6Y9Wxd/uS8zT53ZpjKc3pJ0SCOVMYyMkichAa5WWFikKajbe
-	 Dn3fWoCdJ+RREfFfd3Jz7a++oZxO0bq05F0/UuHLXBTVGd/Ba+Crv7HKWpWWzRguAWQ==
+	c=relaxed/relaxed; t=1797150875;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DuWJ20Dln5g0oKsYVa/oy2niSLu/UPJE3weRUDVgx74=;
+	b=KOnz3HIwYOQJ+miPtVIGiIHMEdyfkdrC+PYLapCzsSGQllS6jSE50TyjOTgF49XVnp8S
+	 mM8ntNwRqkN7Br8iMSq84rOayZTkR8VwaIv4lggyyJPXUA8Ii85wzTJ488ukyXtXY4PCP
+	 Fe9DpNO7BHLHW6Q91u6Uiqn9anwl5noiqi45L+01y5IsFLRyCoQElqDt6BWn+g1xCiKUe
+	 AVkuQpOfW5WxK1DmX1Jn3HqbKKRPNgU4qH9XN0ThBkV8Tei5fQugJ+Yyd7kw21gV1Z7db
+	 y5IZao+6ogu1Q1wWqKihYHBaZI6T0cmvsCa0kmaszs80cM9kc/wIgWMduztZ+SMKjTg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D18111F01571;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A033B1F0156D;
+	Sun, 13 Dec 2026 08:34:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150858;
-	bh=pYhbt80mg04ZtkHQvGltV8Aby4lQasGo9Gh5TVpob/g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G+BZuleKiyJ6xL6/VfYNCvLY+m7typPgwqJfmVMCgIWhd2Y88y0EcPBT8OyuX3i8y
-	 57QIrLCX6X5B3qWswFqBBYmem9sAOvusl7wj8ByZMi5mkaj5xnp0+xJrpr2RsVKYYz
-	 3vVKE7YEX167qnMHx9TGMAj2rjeGS44SHclzIDGATZ2zsy46FnRAz1SNfPac70EUTy
-	 jNH93hG4yUUefac9wwIRpTxZzwYPwVZDfYvIdtiCR2cN+S71jdZ3USLipzG7BnzBnv
-	 DKOC2mVQgrbYDUYxExLcZG72rnbI5qClhACo6k3hdRdA2gIelWkIm60xKirBNN6KGC
-	 kKE/92pNbPGIA==
+	s=k20260515; t=1797150875;
+	bh=DuWJ20Dln5g0oKsYVa/oy2niSLu/UPJE3weRUDVgx74=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=d6gfBqMFQfkoOAn+VVkV9SWO5LXaMddx/LzsSQM5EQmojHtTW60WOos3sB2aT1eDE
+	 bweQ9AtLU7NUpsrmfMbgjQKfgDq8gcTTj8qzTjeU6WzLdSdBcNQCJrRjI+I7yEf6Oc
+	 Q8JjyPdQWLc74zzvuqkMo1hr1rP6D2HaJWDvGTUDlNrU8eVincL5HpV+nXu8eerz3q
+	 8Q1WPsKOOK3vb2lo/bUDIp9La+TYEP6EAgCykUiQDEUY5Jl0t65SUz+3KMgswyLD27
+	 HB7bAIANmu+L/hGmjiA6w3ow3rAMsxntdRtJyv0jR0y5ijNusuwrCpBdYCM0sN2bPd
+	 pnzN5vEPkVlXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5CC8F5334C;
-	Sun, 13 Dec 2026 08:34:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2D21C53317;
+	Sun, 13 Dec 2026 08:34:32 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:18 +0530
-Subject: [PATCH 4/4] rtc: mt6397: Add MT6685
+Subject: [PATCH 00/11] Add the MediaTek MT6375 subPMIC
+Date: Sun, 13 Dec 2026 14:04:23 +0530
+Message-Id: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,341 +84,102 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-rtc-v1-4-f47b95696e4f@yahoo.com>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-In-Reply-To: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSc0Vga9SrQwnWqCLmhFIL17V
+ ssPzvkDeHJMHuokgKOTPa9LBKYJmFEvAwm20SAzqVBiLvQ7F/Ou8qoUplJYoLSGeoR42Rz1fH2
+ 5pv3tj24is78NuO8Hd48SPHAAAAA=
+X-Change-ID: 20261213-aries-mt6375-c761412dcef1
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Eddie Huang <eddie.huang@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Lee Jones <lee@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150854; l=9402;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=3125;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=orCHy+nJ7j4cOz8jLPydePuNUf9Wy+ioS/zgHlP5H4Q=;
- b=FYiZsmVtgEk3yAL0jy+4idNdVFmWBlYM8vV41tl+QXdXWl5TwtSQoSBK8zrxtGYJ0hceHC5+X
- T+2j15mQiSODsDGzQCIO+faVZd3VAL43xh8DqGlc0LhXn/fZ9B2aEh8
+ bh=hxzhcqh7+7k1jO698GMZ9sOY3AsixWDwWU0r48bQhFM=;
+ b=5ybvixGCmc6LWvRYkF6vtOmirUElfmMlqdWl6elx5yLoBFacfiOn0L/6z4j34keS6Fu0hR9Gc
+ llbOPvzhb2ZBK4Q3/xB5FBK0p2shOSgYC/yVvRe7veWDESIIjfGzv/H
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+The MT6375 is the charger and USB Type-C companion PMIC of MediaTek
+MT6983 boards such as the OnePlus Pad: buck charger, fuel gauge, ADC and
+TCPC with BC1.2 detection. Add bindings and drivers for them, and let
+TCPM run BC1.2 detection through the port controller.
 
-Add the RTC of the MT6685 SPMI PMIC. Its registers are 16 bit wide but
-the SPMI bus is 8 bit: access them through a 16 bit regmap on top of the
-one of the PMIC. The RTC block needs its main clock ungated to be
-accessed.
+The Type-C driver (last patch) uses PHY_USB_DEVICE_BC12, added by
+"phy: mediatek: xsphy: Add a BC1.2 detection submode" in the MT6983 USB
+series sent at the same time. The other patches don't depend on it.
 
-Its battery backed storage is two fuel gauge bytes, each unlocked by its
-own key sequence. The alarm interrupt is optional.
+Tested on the OnePlus Pad: charging, the battery level and the Type-C
+port in gadget mode.
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/rtc/Kconfig            |   2 +-
- drivers/rtc/rtc-mt6397.c       | 176 +++++++++++++++++++++++++++++++++++------
- include/linux/mfd/mt6397/rtc.h |   5 ++
- 3 files changed, 160 insertions(+), 23 deletions(-)
+Venkat Yadlapati (11):
+      dt-bindings: power: supply: Add MediaTek MT6375 charger
+      dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge
+      dt-bindings: usb: Add MediaTek MT6375 Type-C port controller
+      dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+      mfd: Add MediaTek MT6375 SubPMIC
+      iio: adc: Add MediaTek MT6375 ADC
+      power: supply: Add MediaTek MT6375 charger
+      power: supply: Add MediaTek MT6375 fuel gauge
+      usb: typec: tcpm: Support BC1.2 charger detection
+      usb: typec: tcpci: Pass the BC1.2 operations through
+      usb: typec: tcpci: Add MediaTek MT6375 driver
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 4e5faa3a0a03..9d4e9c21fbf2 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -1970,7 +1970,7 @@ config RTC_DRV_MT2712
- 
- config RTC_DRV_MT6397
- 	tristate "MediaTek PMIC based RTC"
--	depends on MFD_MT6397 || COMPILE_TEST
-+	depends on MFD_MT6397 || MFD_MTK_SPMI_PMIC || COMPILE_TEST
- 	select IRQ_DOMAIN
- 	help
- 	  This selects the MediaTek(R) RTC driver. RTC is part of MediaTek
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index 840617635640..ddebfdd7e64e 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -17,6 +17,12 @@
- #include <linux/rtc.h>
- #include <linux/mfd/mt6397/rtc.h>
- 
-+/* MT6685 top registers */
-+#define MT6685_TOP_DIG_WPK		0x3a8
-+#define MT6685_TOP_DIG_WPK_H		0x3a9
-+#define MT6685_SCK_TOP_CKPDN_CON0_CLR	0x516
-+#define MT6685_RTC_MCLK_PDN		BIT(4)
-+
- static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
- {
- 	int ret;
-@@ -275,6 +281,14 @@ static const struct mtk_rtc_spare mtk_rtc_alarm_spares[] = {
- 	{ .reg = RTC_AL_MTH, .mask = RTC_SPARE_MASK },
- };
- 
-+/* Fuel gauge bytes of the MT6685, each unlocked by its own key sequence */
-+static const struct mtk_rtc_spare mt6685_rtc_spares[] = {
-+	{ .reg = RTC_RG_FG2_MT6685, .mask = GENMASK(7, 0),
-+	  .key = { 0xaf, 0xaf, 0x5e } },
-+	{ .reg = RTC_RG_FG3_MT6685, .mask = GENMASK(7, 0),
-+	  .key = { 0x66, 0x66, 0xf1 } },
-+};
-+
- static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
- 						  unsigned int *num)
- {
-@@ -370,10 +384,103 @@ static int mtk_rtc_nvram_write(void *priv, unsigned int offset, void *val,
- 	return ret;
- }
- 
-+/*
-+ * On PMICs connected over SPMI the RTC registers are 16 bit wide but the
-+ * bus is 8 bit: access them through a 16 bit regmap on top of the one of
-+ * the PMIC, covering only the RTC block.
-+ */
-+#define MTK_RTC_SPMI_MAX_REG	0x50
-+
-+struct mtk_rtc_spmi {
-+	struct regmap *pmic;
-+	u32 base;
-+};
-+
-+static int mtk_rtc_spmi_reg_read(void *context, unsigned int reg,
-+				 unsigned int *val)
-+{
-+	struct mtk_rtc_spmi *spmi = context;
-+	u8 buf[2];
-+	int ret;
-+
-+	ret = regmap_bulk_read(spmi->pmic, spmi->base + reg, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	*val = buf[0] | buf[1] << 8;
-+
-+	return 0;
-+}
-+
-+static int mtk_rtc_spmi_reg_write(void *context, unsigned int reg,
-+				  unsigned int val)
-+{
-+	struct mtk_rtc_spmi *spmi = context;
-+	u8 buf[2] = { val & 0xff, val >> 8 };
-+
-+	return regmap_bulk_write(spmi->pmic, spmi->base + reg, buf, sizeof(buf));
-+}
-+
-+static const struct regmap_config mtk_rtc_spmi_regmap_config = {
-+	.name = "rtc",
-+	.reg_bits = 16,
-+	.val_bits = 16,
-+	.reg_stride = 2,
-+	.max_register = MTK_RTC_SPMI_MAX_REG,
-+	.reg_read = mtk_rtc_spmi_reg_read,
-+	.reg_write = mtk_rtc_spmi_reg_write,
-+};
-+
-+static int mtk_rtc_spmi_init(struct platform_device *pdev,
-+			     struct mt6397_rtc *rtc)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_rtc_spmi *spmi;
-+	struct regmap *pmic;
-+	int ret;
-+
-+	spmi = devm_kzalloc(dev, sizeof(*spmi), GFP_KERNEL);
-+	if (!spmi)
-+		return -ENOMEM;
-+
-+	pmic = dev_get_regmap(dev->parent, NULL);
-+	if (!pmic)
-+		return -ENODEV;
-+
-+	ret = of_property_read_u32(dev->of_node, "reg", &spmi->base);
-+	if (ret)
-+		return ret;
-+
-+	spmi->pmic = pmic;
-+	/* The regmap below is relative to the RTC block */
-+	rtc->addr_base = 0;
-+
-+	/* The RTC needs its main clock to be accessed */
-+	ret = regmap_write(pmic, MT6685_TOP_DIG_WPK, 0x15);
-+	if (!ret)
-+		ret = regmap_write(pmic, MT6685_TOP_DIG_WPK_H, 0x63);
-+	if (!ret)
-+		ret = regmap_write(pmic, MT6685_SCK_TOP_CKPDN_CON0_CLR,
-+				   MT6685_RTC_MCLK_PDN);
-+	if (ret)
-+		return ret;
-+
-+	rtc->regmap = devm_regmap_init(dev, NULL, spmi,
-+				       &mtk_rtc_spmi_regmap_config);
-+	if (IS_ERR(rtc->regmap))
-+		return PTR_ERR(rtc->regmap);
-+
-+	rtc->irq = platform_get_irq_optional(pdev, 0);
-+	if (rtc->irq < 0 && rtc->irq != -ENXIO)
-+		return rtc->irq;
-+
-+	return 0;
-+}
-+
- static int mtk_rtc_probe(struct platform_device *pdev)
- {
- 	struct resource *res;
--	struct mt6397_chip *mt6397_chip = dev_get_drvdata(pdev->dev.parent);
-+	struct mt6397_chip *mt6397_chip;
- 	struct nvmem_config nvmem_cfg = {
- 		.name = "mt6397_rtc_spare",
- 		.word_size = 1,
-@@ -390,18 +497,28 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	if (!rtc)
- 		return -ENOMEM;
- 
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res)
--		return -EINVAL;
--	rtc->addr_base = res->start;
--
- 	rtc->data = of_device_get_match_data(&pdev->dev);
- 
--	rtc->irq = platform_get_irq(pdev, 0);
--	if (rtc->irq < 0)
--		return rtc->irq;
-+	if (rtc->data->spmi) {
-+		ret = mtk_rtc_spmi_init(pdev, rtc);
-+		if (ret)
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Failed to set up the SPMI RTC\n");
-+	} else {
-+		mt6397_chip = dev_get_drvdata(pdev->dev.parent);
-+
-+		res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+		if (!res)
-+			return -EINVAL;
-+		rtc->addr_base = res->start;
-+
-+		rtc->irq = platform_get_irq(pdev, 0);
-+		if (rtc->irq < 0)
-+			return rtc->irq;
-+
-+		rtc->regmap = mt6397_chip->regmap;
-+	}
- 
--	rtc->regmap = mt6397_chip->regmap;
- 	mutex_init(&rtc->lock);
- 
- 	ret = mtk_rtc_reset_alarm_status(rtc);
-@@ -414,19 +531,22 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	if (IS_ERR(rtc->rtc_dev))
- 		return PTR_ERR(rtc->rtc_dev);
- 
--	ret = devm_request_threaded_irq(&pdev->dev, rtc->irq, NULL,
--					mtk_rtc_irq_handler_thread,
--					IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
--					"mt6397-rtc", rtc);
-+	if (rtc->irq > 0) {
-+		ret = devm_request_threaded_irq(&pdev->dev, rtc->irq, NULL,
-+						mtk_rtc_irq_handler_thread,
-+						IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
-+						"mt6397-rtc", rtc);
-+		if (ret) {
-+			dev_err(&pdev->dev, "Failed to request alarm IRQ: %d: %d\n",
-+				rtc->irq, ret);
-+			return ret;
-+		}
- 
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to request alarm IRQ: %d: %d\n",
--			rtc->irq, ret);
--		return ret;
-+		device_init_wakeup(&pdev->dev, true);
-+	} else {
-+		clear_bit(RTC_FEATURE_ALARM, rtc->rtc_dev->features);
- 	}
- 
--	device_init_wakeup(&pdev->dev, true);
--
- 	rtc->rtc_dev->ops = &mtk_rtc_ops;
- 	if (rtc->data->year_offset) {
- 		/* 7 bit year counter starting in 1900 + year_offset */
-@@ -457,7 +577,7 @@ static int mt6397_rtc_suspend(struct device *dev)
- {
- 	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
- 
--	if (device_may_wakeup(dev))
-+	if (rtc->irq > 0 && device_may_wakeup(dev))
- 		enable_irq_wake(rtc->irq);
- 
- 	return 0;
-@@ -467,7 +587,7 @@ static int mt6397_rtc_resume(struct device *dev)
- {
- 	struct mt6397_rtc *rtc = dev_get_drvdata(dev);
- 
--	if (device_may_wakeup(dev))
-+	if (rtc->irq > 0 && device_may_wakeup(dev))
- 		disable_irq_wake(rtc->irq);
- 
- 	return 0;
-@@ -481,6 +601,17 @@ static const struct mtk_rtc_data mt6358_rtc_data = {
- 	.wrtgr = RTC_WRTGR_MT6358,
- };
- 
-+static const struct mtk_rtc_data mt6685_rtc_data = {
-+	.wrtgr = RTC_WRTGR_MT6358,
-+	.spmi = true,
-+	/* Same year 0 as the vendor kernel, which may share the RTC */
-+	.year_offset = 68,
-+	.reset_alarm_status = true,
-+	.alarm_no_oneshot = true,
-+	.spares = mt6685_rtc_spares,
-+	.num_spares = ARRAY_SIZE(mt6685_rtc_spares),
-+};
-+
- static const struct mtk_rtc_data mt6397_rtc_data = {
- 	.wrtgr = RTC_WRTGR_MT6397,
- };
-@@ -490,6 +621,7 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
- 	{ .compatible = "mediatek,mt6357-rtc", .data = &mt6358_rtc_data },
- 	{ .compatible = "mediatek,mt6358-rtc", .data = &mt6358_rtc_data },
- 	{ .compatible = "mediatek,mt6397-rtc", .data = &mt6397_rtc_data },
-+	{ .compatible = "mediatek,mt6685-rtc", .data = &mt6685_rtc_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
-diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index 019e473d6b09..aa917761e4d6 100644
---- a/include/linux/mfd/mt6397/rtc.h
-+++ b/include/linux/mfd/mt6397/rtc.h
-@@ -58,6 +58,10 @@
- #define RTC_AL_MTH             0x0022
- #define RTC_SPARE_MASK         GENMASK(15, 8)
- 
-+/* MT6685 fuel gauge bytes (vendor RTC_RG_FG2/3, relative to BBPU) */
-+#define RTC_RG_FG2_MT6685      0x004c
-+#define RTC_RG_FG3_MT6685      0x004e
-+
- #define RTC_AL_SEC_MASK        0x003f
- #define RTC_AL_MIN_MASK        0x003f
- #define RTC_AL_HOU_MASK        0x001f
-@@ -82,6 +86,7 @@ struct mtk_rtc_spare {
- 
- struct mtk_rtc_data {
- 	u32                     wrtgr;
-+	bool                    spmi;
- 	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
- 	int                     year_offset;
- 	/* The alarm status in BBPU must be reset before the next alarm */
+ .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 152 ++++++
+ .../power/supply/mediatek,mt6375-charger.yaml      |  47 ++
+ .../power/supply/mediatek,mt6375-gauge.yaml        |  93 ++++
+ .../bindings/usb/mediatek,mt6375-tcpc.yaml         |  58 ++
+ MAINTAINERS                                        |  13 +
+ drivers/iio/adc/Kconfig                            |   9 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/mt6375-adc.c                       | 272 ++++++++++
+ drivers/mfd/Kconfig                                |  12 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/mt6375.c                               | 259 +++++++++
+ drivers/power/supply/Kconfig                       |  18 +
+ drivers/power/supply/Makefile                      |   2 +
+ drivers/power/supply/mt6375-charger.c              | 466 ++++++++++++++++
+ drivers/power/supply/mt6375-gauge.c                | 604 +++++++++++++++++++++
+ drivers/usb/typec/tcpm/Kconfig                     |   9 +
+ drivers/usb/typec/tcpm/Makefile                    |   1 +
+ drivers/usb/typec/tcpm/tcpci.c                     |  19 +
+ drivers/usb/typec/tcpm/tcpci_mt6375.c              | 356 ++++++++++++
+ drivers/usb/typec/tcpm/tcpm.c                      | 104 +++-
+ include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  26 +
+ include/linux/usb/tcpci.h                          |   6 +
+ include/linux/usb/tcpm.h                           |  10 +
+ 23 files changed, 2535 insertions(+), 3 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-mt6375-c761412dcef1
 
--- 
-2.56.1
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
