@@ -1,109 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184216;
-	b=T2wIKDT+pnnB+GXleeFUVdb2NUOpziJmmsQ4mSCEX6wBSjhiiD8t1O+QiqL0ORDcKmXs
-	 0RHMmK1/ijtMt0+1yJfw180+k2BatiC36tslOMkqfgiaXGizhVFm+5EvMk87JSf7gWsK2
-	 gqAUipcypMOCzgskV598b+/yCnIPYNm2k09dqu9ufWk1enIQvroHQWpb+vH9hTuhaCelc
-	 mm8EEfXVkQT2Tl0kgkyUq3QIYJrqheUMHBGIPgLwEOFAV7uUFVAUOSIUNN8D/fE8Kw7XB
-	 UVfFh74pN9vqyEH0auIFdlCHdprNk+RSOkc+o+qbsQ2LeOFz0qCXCrAMhp9EKzxl1Uw==
+	t=1797184285;
+	b=JSww4mIFIarTlvYwP+GUUPPg/xO6NeYYCPVHdn/6BTo6E1opjillV4E3aDtmeNdtEVm5
+	 th7A/G8xo2YXCJZFwFxPWXlDHDQ++zpq2QW/oj6zGL2vnTfz6lR4xNTJkuAt5ACrRdTap
+	 qS//GFAlxa9cUKIx3PAt8FyGhy0O8fJ4MQphG872G2ldze4opv7wOl5pWV5oBsVmjjHlS
+	 0NunX8ElPaXyaKy7cggpiWHgDM+hZYEfEUv7gZ5RClcpPk0yYj6d1YrdvWKXDbl7DKPPv
+	 dI/BlChRRotyzlq2Sm+Xo+9HlaE2aD9ONF2R8UMCtWxUk13QZZ879o8wQlOyUAgzACw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184216;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-	b=azr1voZiMIiC0gP8e1gtKmvjGI3eczSp4OC1cpf4kAe6s90RuUOy/j+32hDwf3YjNowP
-	 q7Nf/+TvZgS8Nl7SwehXBdKYROczOCk/ewIviR/Dbwn9PgX1lSnHi4tfch9E6g/2r1Rq5
-	 Zr9cmlGCRryiBmWfj55Va/3UyYz3B6kz5SMiITYBRe8DfIRHnQxSsPQDDA9XkYHFreqBG
-	 BwElRo4dhN3bzF1XgXQP3nyKb2+SvQUSuFycae3huYF0yc43vFzI+Dyd9eZ/PdP69w7Ig
-	 nPjDAnai+IdnAu46wI80/GL2jwgztRWNnsVR3l696jxVHly1Bq9JQPTMd8pjrl3kekQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184285;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bc2v/yhqVI++3ioPc8dIpSVL+L5LIoDSaAKYOgW/wu0=;
+	b=eqZBexANiD30Ol04g2EX44vy9sCI6vRJEG5/Yj6WJAEPusGH9TyyamFznJToBYaKJ53c
+	 sAX2bEPnN19YZ6VuhaZlGFQGzDuL0gDQJTIDm6J3yJ15rTFp46r36jdAPA6zUqrUeahP7
+	 yW4eS+azCvtsECEtzI892MB/salgi3gS30BuASAbcYbeh1Uz4FZkEOmdjq9ZOiYKpehiP
+	 stP+cJm//OEAie6gHxNDPqPY23IS2cdSLrfahKSfmbwKlr2yihdyZiX5Ic6+K4hTR7S1W
+	 jX/PC6NR816vskf9e49n9fd3963ZhbneR8fX4QqwPvw+BgZr9MQTUqU/XjHVZ3a3wFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XvPjZo/l";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p4fbpeV4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SekMkScW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44473606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44473606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C1B606A689
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C1B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvPjZo/l;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797184215;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-	b=XvPjZo/lllWMe27VU177tjej3YpOFA2CCDBO32kNiD2QxRVOP9ayTAT/S/ZHDfPscXGqKQ
-	BPcjMY727qqdwjjvghEqoswtzfWt1+2TwVrvb9YkCrIkHgpCzQ6lOXx7C4wNhBpSZO87Eb
-	O1hRN7Tf3DojvmaJHtmEkvuscMvrBo8=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-650-EO6lnipQPYKhqYRYXhteDQ-1; Sun, 13 Dec 2026 17:50:13 +0000
-X-MC-Unique: EO6lnipQPYKhqYRYXhteDQ-1
-X-Mimecast-MFC-AGG-ID: EO6lnipQPYKhqYRYXhteDQ_1797184212
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso22703495e9.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:50:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p4fbpeV4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SekMkScW
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDEbCYO826195
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:51:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bc2v/yhqVI++3ioPc8dIpSVL+L5LIoDSaAKYOgW/wu0=; b=p4fbpeV4338jcio1
+	mAsxyMBEFnV658+dwiFd+RrGlR02hWJzHgiMGE03CQ9YV6EprhHshwh/oqUfj3Aq
+	uigH2DoXeFKdG9R6UZVhAA18vRgmKVgsoT8IrNfShCF8j8LjE3oPNYdO1CHaVaVT
+	tiZDSXqRxnG6ID0b9IE3G8ec7hl0ubObfh/D7UPjZI3cGRk9rva6KlggFUgt2iEU
+	GUMYULp70DSddjQriO3a8sLX5XXgac/8aa6R9fRMX2lxY1jKFRw3Dlyw2apRzOPF
+	nBNyuzguZmWjyp1Lm/eDfv3z611TpATVeLyGm3nsqCB4Ywj9Am+4lo4amH8p0cM7
+	iBADYA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfhb81m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:51:22 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-56022179fdcso1981701cf.2
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:51:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797184212; x=1797789012; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797184282; x=1797789082; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-        b=cev4j+4Nsw7xbGLShJ5Ne8NcH8ScaJn7y4AiwofNW2/ffproZAwn6LtEthD17HI6+h
-         IWRf1rtjqTtXFc3Lud18Ic4XAtMlCquexrEKHgA1o8SY2wFQ70cJLlFTd/DQJOaZFwxu
-         NLPMjgm5yTh6B27W6cZg2FJ1B/T1258a04h6bWBvszom0U+qmf/AEUlQNkLc8ym253Un
-         bjtFFjGVdV10zPOcFh43Gm0Y80JQjzcRyfAoywDcIuU14eOZlEHGf4Vqz4dqAmt9p0Cj
-         lAJs08oZOAy8mkFkb/8zOf1/vXEjQb3ta+ZlooZ+wX+E0laP7zPVO/TT8hOQ+VB0wp4s
-         l7lQ==
+        bh=bc2v/yhqVI++3ioPc8dIpSVL+L5LIoDSaAKYOgW/wu0=;
+        b=SekMkScWlAuowpwDaaGA9w2FhQmFj+OukOGsuRrW9tX/nIe3m8tzBNZJrSGrUquE5f
+         7yVrVx1X2MvlEIdSz248spdBNTMZEfj3k+lXXDETSMESI3NHt97W2ktd3a80ZtoEAHhH
+         Ke/pD90Z+Mq9SSZZvJAlHZN3IME+S5jYZcOsy7mvhegu9ogHvL3XBB5f9b4NmY2oKgAF
+         q0yUtYKs78EIOiYKSRylx+yiunRS013Mo6QRc9wVSnkSha07tGKzCmqrJSaxFJhKFwpc
+         kyVan7dW003yoM9Lkl64NRfiLh29l5uGKhSzdyA3bF/bwZR2UeUttBEYyPN8JhA5jYtj
+         rvrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797184212; x=1797789012;
+        d=1e100.net; s=20260707; t=1797184282; x=1797789082;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
-        b=susoxaDuF9i161xkUWEYaNbH3HTCRprGccxjlnpQ1Ct6PbSrfY/4wnZQ3hTMh+jRlK
-         Ox/bGqr/iPw6YKH4+fmu1CsuqpP08I9qiHiBXapBBulZG49ftIV1xO2PzJAjEwPPlWhM
-         L6f3ht72zbAsXcAXE+FBnwu9rtDMW4WC4HvuxDnLR1FctVvGmVGhmnFDKuWFV6LUIzir
-         5UbZ8HfyNjZcJ1Fm+B+rVTXf9PpCuqZ1RWOJSJ4SMvKUkwiAPPWK6pJ07p3ba3KbANCT
-         qA8KEouLJyE9jaNDCXSh9HD0kZM3EhUQJ2ghcJZvatKkYBgi0eB9jG8Vr7qddj05AjDJ
-         1vMg==
-X-Forwarded-Encrypted: i=1; AL+hErE+b4aT9dR9TwrKCJ/iX5CItx9svrq4gpeu11WVlxIaTjWfwRgPjzekmV8aTsSc/xnvmzlSVf1iVWOg@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WpD60d3/ttodbkyB+GXlhjMmshFjZDNXDQ/h5CrhJLI2WjUfx
-	AZWyrc0Qizp8ymEw95onJC5tyDcOpaxSrGAPsuF5cQJsu884JH6p2yH9sFBcovy7mqC6z0b7cgE
-	kbDRSBpBW0AbRd6heJiaJ8bWnTMTFCPJw1/MaA9JpK9e6P6KywDp3YYCGhp+8MJo=
-X-Gm-Gg: AZFdTZeGeIEIlJ7JNYRv+uvDXA/MlRvQzW2U33KZVY3MXCfWTQ4eX+v1O/Fbt10g/VF
-	e6YUCPL4r/6kQxVhLmefGkE6JpAAiDw9WUpwmyaxUaADf8VqR2Iv2GvSsPTR1So9c32wt7LpDJ8
-	lu+uV7AAMjP74gP34ejtWxpMBk52LdTZon0Shm96e3PG7KpuLF7GUQ/6WrYtrzc3aTAZIjIF0jo
-	+KRa3FNfIDcGq/o4MY1uFEiCFJUPGp7FuVc43iqk9UDH5AeQ2xJ6cAZWUvuxktAeE8oSetCNGSw
-	UG36Q/1GR7EloQmwKhvw2wqvrGCJBZPGcc6hzvkCDs5TJjGVudFCfUS5tqXB9GGtmv6Je0HocZy
-	gCv8+NPryIWwxZWS9vmnpVcMciVCK3JoVhM1O3px9P3kp5NI+ImG4eLHj3yllyH9UFPCxGcpGoy
-	zlBK/oyaEQfTpH+lfo2MV7VAj518E2Albqit4GYNU1ZJZFmnLlW8WEl4GS6WBxqvDK3Pcd10vha
-	6k2YfoW4cYjDsx/FVuG20Q9//X0etAnbW/3jom17bT9KsCKC3M18tVX
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67644045e9.11.1797184212287;
-        Sun, 13 Dec 2026 09:50:12 -0800 (PST)
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643765e9.11.1797184211948;
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm209612775e9.9.2026.12.13.09.50.09
+        bh=bc2v/yhqVI++3ioPc8dIpSVL+L5LIoDSaAKYOgW/wu0=;
+        b=J8b/mJ6bynJa6jkvgTS1x6FFtCteKtgqTbRJZG/U7p//0eCTfwhtmjJgdktoiylJss
+         5BRmrlD8YNOIS8Zagn4l+R9Sb97d9rfsTNitTpEakp9d9xUo1bdgLBf9nMoC1Mq3CWfM
+         0Ct08mjeAgRvxmMCxS3F8Y2BFvhO7AUVnmxgMmk7m0nBWQrs6ffywxWRPQEULBBzVKgA
+         g8IQDHNHgkiFAP3ZNnfF2BaTlEAS+V8pEXmZbcBgiTpKxSLFEsdWH5WIwz+M+f47UY6S
+         JiCPyLQ+etHyb/vBeuauq3oYC4XtqXzCCp4Zcn0xhRmcw4EPRM0dnU8kOfWnpL6r9ZG/
+         X5Sg==
+X-Forwarded-Encrypted: i=1; AL+hErHpZ4bDMAdgNisE5BFNPshjPOJ6hMsaS7WGd/G5tpSfCG+T6Hbue8oiO0JVxcOhJwa2bu25KmYhIQA3@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ti/hxxE1ycJynp1zxGUaIRYcgzEwFxMF+Qj69e4bNvsGFDt5z
+	/yFVpKej8t7xtxtCZvj4wR+gW1T4u9uJNBs8VWBUtyIil7jNR8bkp8LUV0/EpIpBM1wFN1AvT+j
+	wa73RGwgFJKKoeHKnwY9mK5st5I/BAf2nJoR2NfeiEP+2vd7idSxJlf2ipVIa0yD1
+X-Gm-Gg: AZFdTZcreZllU+dC+knNgWWFRaiTZTAg1AtmZywn0JMeC4ZGsg+Jdzht53KXTRhrFHx
+	1ZWroG8WKSOzf09t48lh6YaMp76r7ye2E5jNA7GXMQQmBAeGHsCh+zscY13wXCM9hIVhbQTqUXz
+	8P++RN1DAgdS8dXHGbDg9XgLD2rk05vIxrHp9Obv6aDBIgrEYk2NgzeiSzgrfDbAMSs8Xj7aiKl
+	JtFR1QlN6lHqJCIDv2s+g6rAhv6xPyrtqRr0OYc0bAPtTnr4RHlu2KhB9CRKmVDiTabcfr1bdXH
+	XDs1uaKYMyic++8LvEkD7VI8GTj82Rkwob0ZcifB9kDYFWva9GowXx47tC47FJOcarkg05l1XEr
+	GUnX95Rei5ufBui+NIBglHn4FGqCkaaA/QAwkxbEWIxhKlTWiRkJDh7dZCRpfDyXGY1+BbDXjVC
+	p0KnQG5vZcBjGRlRI+2JR4aWpvrCf0LedkYhE=
+X-Received: by 2002:ac8:5989:0:b0:536:9743:791d with SMTP id d75a77b69052e-55ea9daed21mr87890181cf.44.1797184282348;
+        Sun, 13 Dec 2026 09:51:22 -0800 (PST)
+X-Received: by 2002:ac8:5989:0:b0:536:9743:791d with SMTP id d75a77b69052e-55ea9daed21mr87889741cf.44.1797184281884;
+        Sun, 13 Dec 2026 09:51:21 -0800 (PST)
+Received: from ?IPV6:2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7? ([2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm195683895e9.0.2026.12.13.09.51.20
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
-Message-ID: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
-Date: Sun, 13 Dec 2026 18:50:08 +0100
+        Sun, 13 Dec 2026 09:51:21 -0800 (PST)
+Message-ID: <f85877be-4e87-4a3e-8434-71596af653a1@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 18:51:20 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,48 +117,86 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
- sensor
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org,
- alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com,
- devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu,
- srini@kernel.org, linux-pm@vger.kernel.org, spacemit@lists.linux.dev,
- krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org,
- palmer@dabbelt.com, troy.mitchell@linux.spacemit.com,
- p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-2-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
+To: Troels Vognbjerg <hekatombe@gmail.com>,
+        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
+ <ax5K6IAd_gZAVVxU@hekasnap.home.hekalab.eu>
+Content-Language: en-US
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+In-Reply-To: <ax5K6IAd_gZAVVxU@hekasnap.home.hekalab.eu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA3MCBTYWx0ZWRfXx6IJ1FJxekgu
+ 8/stIThI2dlOgdM1ZYMfmQC1Rp9cAZrIx/MTt0pvhxu093XMFy00AG11lYV9xwJYGSA1BzyVsnj
+ 6uyfQx04lOPoZgZfBRGQcDAlvXoHSrDi0IlTFCMxGAdZT4IGPnNALRRWhIviWQ4Vx1uGzUVR4XN
+ FvT3ixEaLxsDYVxBiiS+MEwxqqM67eW4mbN4N91dDJt6SEGwE3ZVnVlFnT6JNy4OSeBmNgmAW6X
+ SeoNnx6DtTmaLUgspYuJf3qNgji4ArnQh4OkbLWrKPXIne81kBU0Od00Ni+qM9QrRfFf7q+paKP
+ mEuFrhG0PdrOoPUyWXtuJrmsrNzcgfUELbyyR0Y4HEelQckiv2t7KeAoo7pVs/I44+MQKNEV9Ww
+ H10TwD82DGBh8X5VtDXnFBB3IGRnlrj3hOPezPztJnFWuJ8QvHgwJHo25Hlemr5s2uPJco7+bd9
+ 4apxf4ksyLa0neWC6rQ==
+X-Proofpoint-GUID: aBfIKyg2y0S2isYPtQW_MPbAOsb6Lb5j
+X-Proofpoint-ORIG-GUID: aBfIKyg2y0S2isYPtQW_MPbAOsb6Lb5j
+X-Authority-Analysis: v=2.4 cv=M6nYuCws c=1 sm=1 tr=0 ts=6b1edb1a cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=hOVMkT-L9p9rTQopddcA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA3MCBTYWx0ZWRfXxgC+sV8DvNd9
+ R2AzltKJ5yPA+7WwhW0Z9wVdc+WZxHCazQCPoq7UJZoVo/0PD/WB5HKLoVSi1Y+uYfrjhbWMeUW
+ WUEz2osKN2PQV36n6aO9V7jirFbPo/8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
+ spamscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130070
 
-On 4/12/26 15:23, Jiayu Du wrote:
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - interrupts
-> +  - resets
-> +  - nvmem-cells
-> +  - nvmem-cell-names
-> +  - "#thermal-sensor-cells"
+On 12/13/26 08:57, Troels Vognbjerg wrote:
+> On Fri, Dec 11, 2026 at 19:48:46 +0530, Manaf Meethalavalappu Pallikunhi wrote:
+>> This patch series introduces support for Qualcomm's SPEL (SoC Power
+>> and Electrical Limits) hardware, which provides power monitoring and
+>> limiting capabilities for various power domains in Qualcomm SoCs.
+>>
+>> The SPEL hardware enables:
+>> - Real-time energy consumption monitoring across multiple power domains
+>> - Hardware-enforced power limits with configurable time windows
+>> - Support for up to 4 power limits (PL1-PL4) per domain
+>> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
+>>
+>> The driver integrates with the Linux powercap framework, exposing SPEL
+>> capabilities through standard sysfs interfaces. This allows userspace
+>> applications and thermal management daemons to monitor energy consumption
+>> and configure power limits for optimal power/performance balance.
+>>
+>> This series is based on top of the powercap hierarchy patchset [1], which
+>> is already part of linux-next.
+>>
+>> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
+>>
+>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+> 
+> Hi,
+> I was trying out this patch set on Asus Zenbook A16 laptop (UX3607OA - Glymur) and the
+> wlan power readings seems high to me.
+> What is covered by the "wlan" power zone?
+> Are the numbers I am seeing expected?
 
-There is a bit of a mismatch across the series regarding interrupt
-handling: the binding marks "interrupts" as required and the dtsi wires
-up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
-text explicitly notes that threshold interrupts are not supported.
+Yes I also noticed a high wlan power on the Zenbook A16. When unplugging 
+the power supply, the power is reduced.
 
-Could you clarify the intended approach here? If hardware threshold
-interrupts are only planned for the future (or not going to be used),
-"interrupts" should probably be dropped from the required list or left
-as an optional property if the hardware line is genuinely present and
-you want to describe the hardware completely in the DT.
-
--- 
-Best regards,
-Iker Pedrosa
+However on other Glymur based platforms, the wlan power is normal. So at 
+the first glance, it does not seem related to the driver itself but with 
+the platform.
