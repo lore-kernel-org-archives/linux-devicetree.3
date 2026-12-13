@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177283;
-	b=AICDYmS/tmKprq0DRZQWt8Box2Ikp9uw94m2rZOY70efARqEkSXb1Kdu8vvecxU4OV9i
-	 gaBlyJid6yTs4AINDrcCnyyiJJYsHrtrCMLWhlMNJ4L0lbhRlOgm3dgAkLmzPomdHMNXx
-	 TPLVmk3B0CDb6F62ohsm63NsgaMo+Fp4d56ARRhOKBtHTUwHYBS95yjOPVPWXiU0sn84H
-	 GVjCcuZFUNQ07ZDRSExqzv7Iw/9HMFgUwWCiZo5HTqrotUsiuPEKrfzgm5cxb0GyrTZ/W
-	 +tXAWo+d3ru7R9Q+Ss62gKZnCUQ6O8kg/wIG8oA2DIcCOU3wVnHfMnAkIHrHsm9GtrQ==
+	t=1797177571;
+	b=TlSUZRuPAozrjHdOo85LmvZXmX4Icl1ENLoZqmZ7Us0W86Yz/qDIq/lUcdS0aj0enDXG
+	 OW+Yr5WQQLkFWQ/Bj3cMMwplQ4YCK5N5X27i4qVKSqhD1Ye99vYQrIqQXljWe3p6E/m4a
+	 +rXYh6m5ZsECZJZQIKJNnEb2tBo8J+sX/bdwQ+mOwuhPEn33TXmjyiQb6lKRL/Nq+aciJ
+	 ftLC7XymK4ZpFOg+eC4+PykW/qweMzEPCnClRvfgPAwV4IcCKExk7aFmpUuyRiKPPvBch
+	 e1z2FsGsxcOyU6K/VZ9tIrv3iBN9mnuo4an5wsy+qLqGRCLMAP2Cw9lQ7an+l7fO3Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177283;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
-	b=SBmQoVr/daEILJoGTC2s4M7MXzl4jWq8c4XSxIWyPO9vXvzatWuBVPU046MT49PkHtRk
-	 lDwBKUqSqNk87GN6r2NoCcNdYseNgSqulgZWLYaHIipmq2l8wKgmlMp8HfS6bAZ2Ws+3k
-	 tSmD6JbMCtjTOFexAf0ycA2cA/ni6nWR3qWQuE7fhzC+6mVuiSAZ5Y0E9fkFHN3nUtqgX
-	 fzw0vcgRngUSU7y3WdXrG8EXCuTVpoIoj9dIcZhZwWqWsGWyvgnwQBeGyF53qUw+Dq3q0
-	 fE4CSmqzDoW7GiBK05gLmUgmfpWxbEE1DJseDVQG2VOmqrs3M0Gqv555jsWbktg78BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177571;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=QrsEFkvRaw2DmjgpXM22D913FjUU2wIUfifEsTQYcZo=;
+	b=t8z7F+V+BJLzGpbn3M1xzc4uzRV1LTvvVpfZRtwPNwp73y+AABFXTs3gXGUvz/Hzjet2
+	 0UqNfxzzwifob+RmJy0/rMPHea7puf3/bnw9SwwADGtG65dx3aHR4A6o9HxjuGRTtiEBd
+	 acv5cxELY+ICyfn8JJY4UM+nW+h6GBbzVkMUjzW4uL19ok6GpN98BxMNqFmuvKAoE+4jU
+	 p2VqB24Y6sRN4Mcxp4OxF5JqAS5QpDvfwKOmw1dp/MvQiNU57FlLdBgHrOKf3Tm0c/KLX
+	 rE3CUxY829TfK2knIJPU1wkRHaMDu9MN+Sbdmz9UcNcq8zW2KGZZ07TgHAQKpjiG4Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mythread.it;
+	spf=pass smtp.mailfrom=mythread.it;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=ihz6u+Y4;
+	arc=none smtp.remote-ip=62.149.158.131
+Received: from smtpcmd04131.aruba.it (smtpcmd04131.aruba.it [62.149.158.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5793C606A327;
-	Sun, 13 Dec 2026 15:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5793C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCB0606A32D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 15:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBCB0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797177282; x=1828713282;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
-  b=O1MW0sa5d/z+qf5TpHKxmpitPqFoig8BCPDeL1zhUne7wDAfyPpxNQ7S
-   XGgvPRkirb+kTid0ZWmQdkSiBettf37BmoiB/QlnaHhjb4NMiuOkuBctR
-   j22U+PattDKlLKNdVUFXXw2W0q2o3w2XHtx655M2MwKsZxpvTwotAw3vc
-   xZZKZNJJxlPKUvtKJuB6q8MhH0q1eGgmNAhP+jvqSn64suxDcmCXqE1sl
-   9R/Rij68A1gCkSw6674TgRWv2bnF75vHpZhdcCvVdJ3w0E+aTmwQkB4aC
-   wjUD4eVemcHz3MRyN13P53dHX7rLSmuRXAL/pakXCDuvlObcwXrluwfPL
-   Q==;
-X-CSE-ConnectionGUID: kc/hhzD+RseJbD4e2PMDrQ==
-X-CSE-MsgGUID: saPPpnVITSWTyU4sN94f3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6081871"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6081871"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:54:41 -0800
-X-CSE-ConnectionGUID: vNo2AjY/ReKkjBtlTR4cXQ==
-X-CSE-MsgGUID: l0Hy9VqjTxK1mPh+SwvJoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18047308"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 13 Dec 2026 07:54:38 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcluF-00000000EwF-1w7e;
-	Sun, 13 Dec 2026 15:54:35 +0000
-Date: Sun, 13 Dec 2026 23:53:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
-	Vincent Huang <vincent.huang@tw.synaptics.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, Shujath Mohd <shujath@outlook.in>
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
-Message-ID: <20261213235002.Dtyz8HoM-lkp@intel.com>
-References: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=ihz6u+Y4
+Received: from fedora ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id clyqx7zHltleFclyrxNbI6; Sun, 13 Dec 2026 16:59:21 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797177561; bh=QrsEFkvRaw2DmjgpXM22D913FjUU2wIUfifEsTQYcZo=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=ihz6u+Y4CoJViiPUrfL1uszGhgiR9NqgteBZ7HAVKnj4dTisDOBaDrJ8rwF8ZeD4V
+	 UkunJLSx8p8+8OqgkCl1k+KgxGZXs370P2OwDH/0IPek9uGbWg4TpD1+NNGp8b05f3
+	 /JuOXsY/HWbIoHN6twTiB8wRZDqgpRA3Ku7fhcnuGcxLVMUH8Fd4h/YABqFmvHEwCv
+	 h6FgH1glcOS3wq1mgMQeDMTSgmBm2c4qnBu03dFxd1xMSGg9vtsUBqk48MsnfKB7qF
+	 8cu31jCLzXHdCbbtAqP8A3k4OExeuvLZo72D09l+GFF/mVOM9CmnIY87tGK8pyivX0
+	 4joIRcsKYqA/g==
+Date: Sun, 13 Dec 2026 16:59:20 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: wafgo01@gmail.com
+Cc: anand.gore@broadcom.com, arend.vanspriel@broadcom.com,
+ bcm-kernel-feedback-list@broadcom.com, brcm80211-dev-list.pdl@broadcom.com,
+ brcm80211@lists.linux.dev, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261213165920.492db17b@fedora>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,35 +69,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfGAI+29Xm49s1I/GLK3KnGp+Ep/KvoyrTu+YgZvmmS6oBnGrI7SbxzY2KgjaqZY+32O0BETsyevPdSp0f5z7iEmiZMXbqihQk/Qi1FFeu7QzUtcmdDC8
+ 8F7UqmhAxaobfQeKGnqWNU3zl9HdTOcZUJJLbS0sqr+VS48tW9o1EpQYN/29qKOfmDep+6k/gkDhaMb7AXCqs9t2Tuj1R/QsTKsncBXC5K5Deix6we2na9VN
+ tQp50PT7WmwB45OXh51a9e07hsXXgpwDp97TAzFWaV6mBzKOZQ1UypXC5y20c0Bu3yEjgYIIbkMKb4qFJazdoR2b+1WPFcxa8YSZoD0ClmVqjaI9uSULt4dA
+ Yq6yTQpj3mS/1vohT6tJBUoL7o1vpQkGgUvpft/Tl8L08pjvC72K75iSVj1Ov47if13AbGDxeNkgQBoMA1CSQ1qf8SzM/BOB4sqo3uCa5c91bjNsBP4yzJBR
+ Jq51/UM2LigmMeZqPmrqpkPyJMCPcZhiBb/X3N0KKZp2sELYErTJywpO9s3vSrdRAMX/mBtDeUuH8AvbiF5fkDjCCfzb6C71Fo6x2I3JjkRrEIBUnzB4HC1r
+ C23/ZFpDdjztqgzPO+tPGOXY7cai7dVcE45ZoaBva+Bs/yE86pmgQyNybdBVfIZXrzGwuI1KYriQWPNzcOJQYhHBDYTPK23CD+J7NWFD7pikDdKZ4bl6UtcZ
+ O7jTgd0OpidPBpYYxVQNg8uyaPAGuvPBNgHFr3J8+m3fYj4bGh7sTAGCPuGQ1OpVNqlyw/4hddxLXB6Ych3rL5BUukOFXIzMDwJv08Dr9lgWKxvjYyOjKMIi
+ koxaFFK5mFXTlppCE+9joqqK07ZU5Pa7EfVdWzzA+gxsacQQx0+u66gLB6q3PI/ZdQfcR4LGtcOK162uMWU=
 
-Hi Konrad,
+Hi Wadim,
 
-kernel test robot noticed the following build warnings:
+> Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+> microcode and initvals from the vendor wl.ko and the PHY and radio
+> init data of the vendor driver (as op lists for a small interpreter,
+> not as C tables). The format is described in ucode.c. I build the
+> file with my own scripts from the RT-AX56U firmware, but I can not
+> share it. Arend, would Broadcom be open to put it into linux-firmware?
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+if you share a mmio trace (or a mmio-like trace) from the proprietary
+wl with me plus your nvram, I can try to generate the proper
+calibration code, so it will actually works on other devices.
+I already did it for many broadcom chips, bcm4352 and bcm4360 too, they
+work perfectly.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Konrad-Dybcio/dt-bindings-input-syna-rmi4-Allow-panel-property/20261209-180146
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041%40oss.qualcomm.com
-patch subject: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
-config: x86_64-rhel-9.4-ltp (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213235002.Dtyz8HoM-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'panel_follower' not described in 'rmi_i2c_xport'
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'powered' not described in 'rmi_i2c_xport'
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'transport_registered' not described in 'rmi_i2c_xport'
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Alessio
