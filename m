@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151848;
-	b=j6eAHfvOGZsfXATv9Uo+H8MLmym+/vCXkfHJJNT2yhQJgq8dOvP73oX+FN6fMKLTkU+f
-	 CkrNYB03n4rmtYTE8eTGDY3BtHjYcx3G7SgIHoB0ZEQNOqDAB8cVAHFlRY9hXCdg6I15j
-	 jtVD3JYYfDX6Vi1c//wxN3ZkYL1objk99uMKjwfDqshMsdviT6i2aq10BmVIsYglxkp8N
-	 rA4Cib8/vDR+3IxDNUNJ/kNCjpXOZpIfTrief63mZUwh3M8m7LkNHrB+2YMK+9C+21xLA
-	 wpE8udhyhUjIWLBUDGJHMmiexTDVDFxhqcRTBkEzfvCYaWmVdcky+KNovgAo6zHm5CA==
+	t=1797151871;
+	b=GQSblBF2wRF+Dj8joOavz/gh++FaAYVJPDndjlZbv61caO2vs5QnlmKoQC6mDM4dNvoY
+	 NwFVm673mIW3zSqWCkXnMATNXNCE5up3EUZhfcFiJbJjsh2cC4ZG6pX95p1sQT1ebHyAf
+	 WhOSEMNUvqcSfWXKrqNS4cNIXJTw4fw+pbx7XsMt0CQNtCEA0Tha7mDjaPtU3jq0mzlP3
+	 k6ODPFdJjRBxypXVsgsOMCSZG5KlSvnDo6uqVVP3k/lDjMbbF/1UzooCb5R+l6eKXKyS8
+	 Ur4GtaU5YyAAruZrqjmfGOZAltWwtO2niy4Frb54mV5HO6HIks1kWVUaWP2RTq1yHuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151871;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WABmYSDUsvWZwp4s8av/A2DryhlL7mX3jWHlYzu5D7w=;
-	b=Bn/+SNozthTjtwCwshrZP2VGtc8ZuYJENw+09UBvIXPsSxkzcnQzFTP4/Zhln/4eO5UR
-	 FgivCmIIur0Z6bsLAvzCiZmIMjYliQa2RTljYbHb3qOOAgCkEgMm2J40Zqv6zC9UG5MZN
-	 XjMlIWzy029OHx9509VKdnUO0fCTtQvw7eiqPpgLSweTY+ypiaoNtplT1aznkfMp8/RKV
-	 eslglYznGv5ijRkW3leKjNpUxZ6iGwAneD4EmlqMMFCZnV/Ne6NaFlfB+BNhDNmgKfbeQ
-	 JkI95TXuGza1XuEadg2+idRZr2RGT1nxIN641M0BBw+MylMO3M/Ds4SFKRkPQVt8nkA==
+	bh=207EFmP42Q//QtsZii9XYDqTIyAzEMvCj46Ef5oiwy0=;
+	b=QOq+NMxjL1n7oRo/msu+35uzEfOVNkCZca76tQ/hi9KFaeNAmNkKYqQE9qP/bYaSjbEK
+	 v2EuW3dTUChe1jLQT4UR99bTsm8TyBu88xMBOpvde8oFnAz88K6TzTESO4tpmAOx1lyJJ
+	 9QHC01ya+Frq+y/i6W34dnr/h8u7QKDdOfBQJlQumuRR92T16mt0B0nuaeaCprhni+m0Y
+	 ddDz0QH+0Ya7SsAbdmyxtSKLaANYbuf12ngPRTL2OAy3vd4G2fevjJY3OnF3femIi4n+W
+	 BCGeug10wFEeKqow2Cyohqv2heGR8KlORXjOifkzfauUEXnv5lyrOpRfLGZUL6iISDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4gcTNdt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOaUc7jD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7E4606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:50:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82DC606A31D;
+	Sun, 13 Dec 2026 08:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4gcTNdt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0290F1F00936;
-	Sun, 13 Dec 2026 08:50:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOaUc7jD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82081F00936;
+	Sun, 13 Dec 2026 08:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151848;
-	bh=WABmYSDUsvWZwp4s8av/A2DryhlL7mX3jWHlYzu5D7w=;
+	s=k20260515; t=1797151870;
+	bh=207EFmP42Q//QtsZii9XYDqTIyAzEMvCj46Ef5oiwy0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C4gcTNdtML4hItH4rga33u1YKvUyc1IrBFbbWIjdGtEykqFoduJVh1TjonAR4dqvG
-	 jV1Qibn233YuJameN96CCt1ML4jaqCOesIUZW0e7lSSldhMDNEyzTbzNF78ygqdpKb
-	 ABt70H09GoGZLiKaiK4f+1Ix4etcfsaAwywUZ81VfFJCjJwZZoqcRMRQV5h/s88wOf
-	 wCe1QPsJvKvzErtjGYlwI1h61W4zqWTw6qjVnF/QdXQgruj6Vq1NVSSulz7glACWGh
-	 OPXqunGWg9Sz2Dp9u+lhGl2YV05fa0RyWan1ZJnlxZepwTihEY2liBmug95Y61IVRr
-	 9vmCtaWuUpKpA==
-Message-ID: <sashiko-outbox-266485@kernel.org>
+	b=KOaUc7jDL8jKCpQ+uCSpvgK/LbRvsjTaxuoQgODlQiKhBQd6KmcyuOsp9oH5fucUo
+	 FzJsRrp4LMn+KLpGAnL449T89fimkcbm+Ex2XeUEnn80O9+NxGCQP+Lo0kuqU5qNdI
+	 jeZZgBW1pkHSvKsHwW/NbY2+0KfR/8iesU56ZYWisi72gNvMjBdaj5dVS8KuYfM/l8
+	 sRPAKR1eQDVI1EnBwz/aGG6ACNm7krK8evNQyHKtn+AuYc/syegfEZeYhZah2LLjrF
+	 /aXSH/S3Djq3LbXEWTDW/JY6Df7DaKv80VpngXHCeATApiOW0CaR3yjSxaGWwo/SCz
+	 /ZS/Nb6l83Edg==
+Message-ID: <sashiko-outbox-266486@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: mailbox: mediatek,mt8196-vcp-mbox: Add
- MT6983
+Subject: Re: [PATCH 02/11] dt-bindings: power: supply: Add MediaTek MT6375
+ fuel gauge
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-scp-v1-1-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
- <20261213-aries-scp-v1-1-c971ecd4f07f@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-mt6375-v1-2-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-2-ec9d2d66f980@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +61,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:50:47 +0000
+Date: Sun, 13 Dec 2026 08:51:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] dt-bindings: mailbox: redundant per-peer MT6983 compatibles for
-  same IP
-- [Low] dt-bindings: mailbox: stale VCP-only description contradicts
-  SCP/VCP scope
+- [Medium] dt-bindings: power: supply: missing type $ref on pullup-ohm
+  and pulldown-ohm
+- [Medium] dt-bindings: power: supply: pulldown-ohm conflicts with
+  ntc-thermistor.yaml
+- [Low] dt-bindings: power: supply: missing dependentRequired for nvmem
+  and NTC props
+- [Low] dt-bindings: power: supply: nvmem properties placed after vendor
+  properties
 --
 
-commit c4829778413d83c15b64765e674f86a91b8f049a
+commit e3c7fb2071516af30caa2f8b43af955ff69740ba
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: mailbox: mediatek,mt8196-vcp-mbox: Add MT6983
+dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge
 
-This commit updates the MediaTek MT8196 VCP mailbox Devicetree binding to
-also cover the MT6983 SCP and VCP mailboxes, using mediatek,mt8196-vcp-mbox
-as the fallback compatible.
+This commit adds the Devicetree binding schema for the MediaTek MT6375
+SubPMIC fuel gauge, describing its ADC channels, shunt resistor, NTC
+thermistor parameters, and optional NVMEM cell.
 
-> diff --git a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vc=
-p-mbox.yaml b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp=
--mbox.yaml
-> index 7b1c5165e64e2..c6b358397c27c 100644
-> --- a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp-mbox.=
-yaml
-> +++ b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp-mbox.=
-yaml
-> @@ -4,7 +4,7 @@
->  $id: http://devicetree.org/schemas/mailbox/mediatek,mt8196-vcp-mbox.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
-> =20
-> -title: MediaTek Video Companion Processor (VCP) mailbox
-> +title: MediaTek SCP and VCP mailbox
-
-[Severity: Low]
-Should the description block below also be updated to mention SCP?  It
-still describes the hardware as only enabling communication with the VCP,
-which contradicts the updated title and the new SCP compatible.
+> diff --git a/Documentation/devicetree/bindings/power/supply/mediatek,mt63=
+75-gauge.yaml b/Documentation/devicetree/bindings/power/supply/mediatek,mt6=
+375-gauge.yaml
+> new file mode 100644
+> index 0000000000000..8e854c116d9a2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/supply/mediatek,mt6375-gaug=
+e.yaml
 
 [ ... ]
 
-> @@ -16,8 +16,13 @@ description:
-> =20
->  properties:
->    compatible:
-> -    enum:
-> -      - mediatek,mt8196-vcp-mbox
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - mediatek,mt6983-scp-mbox
-> +              - mediatek,mt6983-vcp-mbox
-> +          - const: mediatek,mt8196-vcp-mbox
-> +      - const: mediatek,mt8196-vcp-mbox
+> +  pullup-ohm:
+> +    description: Pull-up resistor from the reference voltage to the NTC.
+> +
+> +  pulldown-ohm:
+> +    description: Resistor in parallel with the NTC.
+
+[Severity: Medium]
+Are pullup-ohm and pulldown-ohm missing type definitions?
+
+Standard resistance suffixes in dtschema property-units.yaml are plural
+(-ohms, -milli-ohms, -micro-ohms), not singular -ohm, and neither
+power-supply.yaml nor any common schema defines these properties.  Without
+an explicit $ref to /schemas/types.yaml#/definitions/uint32 (or renaming
+to standard -ohms properties), make dt_binding_check fails on this schema.
+
+[Severity: Medium]
+Does unprefixed pulldown-ohm conflict with ntc-thermistor.yaml?
+
+Documentation/devicetree/bindings/hwmon/ntc-thermistor.yaml already
+defines pulldown-ohm as a series resistor between the NTC and ground,
+whereas here it is a resistor in parallel with the NTC.  Also, pullup-ohm
+omits minimum: 1 even though a zero value is rejected by the driver.
+
+Using vendor-prefixed -ohms properties (such as
+mediatek,thermistor-pullup-ohms with minimum: 1 and
+mediatek,thermistor-parallel-ohms) would avoid redefining the generic
+property and inherit the uint32 type automatically.
+
+[ ... ]
+
+> +  nvmem-cells:
+> +    maxItems: 1
+> +    description:
+> +      Battery state of charge in percent, kept across reboots in memory =
+that
+> +      survives them.
+> +
+> +  nvmem-cell-names:
+> +    const: state-of-charge
 
 [Severity: Low]
-Does MT6983 need separate compatibles for the SCP and VCP mailboxes if
-both are the same hardware block?
+Should nvmem-cells and nvmem-cell-names be moved above the vendor-specific
+mediatek,* properties?  Per dts-coding-style.rst, standard properties
+without vendor prefixes come before vendor-specific ones.
 
-Per Documentation/devicetree/bindings/writing-bindings.rst, distinct
-compatibles are for devices with different programming models rather than
-different peers behind identical instances of the same IP.  Adding both
-permanently encodes a redundant compatible in the Devicetree ABI.
+[ ... ]
 
-If both mailboxes share the same programming model as MT8196, a single
-SoC-specific compatible with the mediatek,mt8196-vcp-mbox fallback should
-suffice; otherwise, any programming model differences should be documented
-instead of sharing the same fallback.
+> +dependentRequired:
+> +  mediatek,thermistor-resistance-table: [ pullup-ohm ]
+
+[Severity: Low]
+Should dependentRequired also require nvmem-cell-names when nvmem-cells is
+present?
+
+nvmem-consumer.yaml only enforces nvmem-cell-names -> nvmem-cells, not the
+reverse.  Because the driver looks up the cell by name ("state-of-charge"),
+a node with nvmem-cells alone passes dtbs_check while silently disabling
+NVMEM persistence.
+
+Similarly, pullup-ohm, pulldown-ohm, and
+mediatek,thermistor-ground-micro-ohms do not require
+mediatek,thermistor-resistance-table, so a node can specify them without
+the table and have them silently ignored.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-scp-=
-v1-0-c971ecd4f07f@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
+75-v1-0-ec9d2d66f980@yahoo.com?part=3D2
