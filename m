@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151508;
-	b=nTjKsghs12Vk4JgOF5SbqjLX6/JwSsIa/ckY5yYZsBJg0Xr5gcyv+Z3tCMndoRKTgx+1
-	 RDp/ItGebOLWJPkDljkSB2a2RmlT8UdG1k9eOmXkV7ByyLw/YTi8rRZg4nD09jRHqxWN4
-	 5kbWRgnpvi0QGlRD3e3+Q5918IEPi+yGLkwkV9AfvBQ1M55GOG/KamyzcWSM24ymQWUQu
-	 nasfGFpwgU2WZBfWKd/vkjVsu6+2UY8Qkn5iRKP9A8sritCgtsCgMNnNPt94nI8049gU2
-	 0UPPFm/A5qKQuN4uuO3cQkOFqwG4nCp/0Zp5AbFbDk7WI2d8I4yIvV7THloh38/Aayw==
+	t=1797151540;
+	b=wEQhsEXetjRgoYqEhslqB8+7yAooXUG+jLeZkkhDO+pNa5uNIqIkYI9x7AJEReNR++BW
+	 ZGc76F4XOkJ1T6Dcqv1MuGzj4BTU6t2Gy6WcHSms5zHIRT4Ox/lfBO1EBgDlf3wXcyqxi
+	 CNkixlL9i01u/8TG0ULXqwU1KJEEJLzI/U4/1NbNH6zF+TB8sm2txousVnm5u6/zqXjTn
+	 B84VDn4iLVdJVjPTxa3chyAsbqbwb/vaXNawacOBXz0gDD7ETMbR2HTEUHXywhpWv9e12
+	 kXmqDH15FQIsQUFuvvnZwFfWDnWE6/GA9ocxU9obd0y5KQWK+pCzPphQgT0jE5F/pEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151540;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1YYShojcQPvniOIdpDat2jblpw/hzWig0YnMnEWsuLo=;
-	b=BW3svgaBG/Bpn6597L46q6A4VvYoEV5Z2biJHE7fmABk19E17QEZiGTVBlXSD0SXUG6y
-	 h1Cu6RCUqmPy6Zy62O3ro5s+cS5KmgSKN6pVOeuJuhsJv8lXEUhwiZelqmcTTfjZXoT0j
-	 6d8On+4rj0kQ6ED0++JP7vUGAssPdUvFmr9ELkSCoilkmOJoJ0elWkcM/yJRc4BvYwXBP
-	 8Ncc9D2A5Qhgap9gcLTOulWejnsvCKvNsRCST7Eo4+ApfP12TBS5g4oElXRI9coIcDLlK
-	 y17ORyrtZTLj5yqWBc0nDXtVCLJNPcP5oyO2S5SKxzv5xqrbJtz3qw1juzYP7OWq41w==
+	bh=TZA/ioR9J3I1fbXxnKwe7gzp+vJuF60XEVe0qBHb2Zk=;
+	b=sRbprTwUdcEbfrmKhSVEjGAAvgxkX8QR5eWZRDEZvQZ5qw9XCAcJt6wnwDCYjGmeyGW9
+	 2k2xKVE82e5xjexsmKz9a15yIuIQA81jk4zK1pt3yrtbpY/MVb6ko61Fnnd9mM88bcp/E
+	 r09diFFvs7AeNSI1s0PuIHcyDozMakigy6rOVw+O0UUgdIPlfFbMobRoEUm/gu9E2hS3D
+	 uCsRpg7wyPsOYrHm1B2nsA/5bdi+x4EjEsqI/9xg+tbWe4NUZzQhsg6BQZ5ca4efKxDa/
+	 f1aYIWn1DVAzCyAf7h78jdpLAuIRFA62BeRsIdl11il9iaBl35W8T1lMUqHHRLl3uZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c8T/uJ7f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQOdq2Ib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0516D606A32C;
-	Sun, 13 Dec 2026 08:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C20606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8T/uJ7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5804F1F00936;
-	Sun, 13 Dec 2026 08:45:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQOdq2Ib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C4D1F00936;
+	Sun, 13 Dec 2026 08:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151507;
-	bh=1YYShojcQPvniOIdpDat2jblpw/hzWig0YnMnEWsuLo=;
+	s=k20260515; t=1797151540;
+	bh=TZA/ioR9J3I1fbXxnKwe7gzp+vJuF60XEVe0qBHb2Zk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c8T/uJ7fxzmF+21PcUZz/OwaoHSuGMBZ4Hl2hbldx2IgWD8ahkMYoQxnd826O7bYx
-	 w0lHozjzDfy+5GpldssDvOKBV0+QacctOOAKnfQZ5h9N0EIwQA2Ks0a6ZWPTNZYRVE
-	 C39L5Vs9tevDhARyq++Q7Hv1VFPfD+Nis1Oma4xD/Jevo8Z43w+0wkYtXThN+YHn5X
-	 qaSNt1LQ/+/jUEP9nrw64gSo1109kJYQLg0S2ee2B1/mlJ8Jd1mX8hiZg6R8iBBE/Q
-	 IashMJa/R2a5Bvc9Nnahre4pDpI4MWUvIhS4Sbz++WIzE7sicGltlEB5mqo3XyAvJd
-	 AdtavAkHW33gA==
-Message-ID: <sashiko-outbox-266458@kernel.org>
+	b=AQOdq2IbVjTR+3KCW3Vj+OF9AML0LRkqMyvGtnIPSCALmD6FSWbc8G0tjygWpAiYe
+	 17rzmxVXa0Y0EVJWfoXOa/1Q4h5zXpzOMd81Sp2MXORK7NSO6ZxQXmE3B5aGhvzjyQ
+	 Eow6IKHDMM8TRdEcNk10dS6zY+IDUWVyDet51rlFWliBRG4vPd7l1dLXrmN/LQMduo
+	 Rd02AlbsXNQiQT0j80iPIxUUq4I1wHCfAEa+CZ63xrzQzUqcUx8C2OZwuMlACuKd60
+	 /k1aYtQKPqaF2tM50nZeD0zQAxcDmViaLjMmTt2qYNMZIYiY7tf4yPs/JGsSMk7q98
+	 XFMUweU5p3x+w==
+Message-ID: <sashiko-outbox-266461@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
- controllers
+Subject: Re: [PATCH 1/4] dt-bindings: memory: mediatek: smi: Add MT6983
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-clk-v1-1-040b3aa93f07@yahoo.com>
-References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
- <20261213-aries-clk-v1-1-040b3aa93f07@yahoo.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-iommu-v1-1-707362ad3b10@yahoo.com>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+ <20261213-aries-iommu-v1-1-707362ad3b10@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,207 +60,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:45:06 +0000
+Date: Sun, 13 Dec 2026 08:45:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dt-bindings: clock: mediatek: MT6983 ufscfg clock IDs missing
-  despite schema
-- [Low] dt-bindings: clock: mediatek: undocumented MT6983
-  dispsys0/dispsys1 clock IDs
-- [Low] dt-bindings: clock: mediatek: missing examples and schema issues
-  in MT6983 YAML
-- [Low] dt-bindings: reset: mediatek: misplaced UFSCFG_AO comment in
-  MT6983 resets
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: mtk-smi: mt6983-smi-sub-common wrongly requires
+  4 clocks
 --
 
-commit 1ad2e324c939e1819e99f23a48e40dcaa8086fd5
+commit ac93b95dada2893f94355396262164330b67b437
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: clock: mediatek: Add MT6983 clock controllers
+dt-bindings: memory: mediatek: smi: Add MT6983
 
-This patch adds Device Tree bindings for the MediaTek MT6983 clock
-controllers, including new schemas for camsys, vdecsys, and vencsys,
-compatible additions to existing MediaTek clock bindings, and the MT6983
-clock and reset ID headers.
+This patch adds Device Tree bindings for the MT6983 SMI common,
+sub-common, and LARB blocks, making power-domains optional for the
+always-on MT6983 SMI commons.
 
-[ ... ]
-
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-cams=
-ys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.ya=
-ml
-> new file mode 100644
-> index 0000000000000..98bc5622192d0
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-camsys.yaml
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/mediate=
+k,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/me=
+diatek,smi-common.yaml
+> index a2544f5685fad..8d4b6fbb4d91e 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-c=
+ommon.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-c=
+ommon.yaml
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: mediatek,mt6983-camsys
-> +      - const: syscon
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - '#clock-cells'
-> +  - power-domains
-> +
-> +additionalProperties: false
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdec=
-sys.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.=
-yaml
-> new file mode 100644
-> index 0000000000000..c22d823c31df7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6983-vdecsys.yaml
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - mediatek,mt6983-vdecsys
-> +      - mediatek,mt6983-vdecsys-soc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - power-domains
-> +  - '#clock-cells'
-> +
-> +additionalProperties: false
-
-[Severity: Low]
-Should mediatek,mt6983-camsys.yaml and mediatek,mt6983-vdecsys.yaml include
-examples sections?  Standalone device bindings are expected to provide
-examples so dt_binding_check can validate sample nodes against the schema.
-
-Does mediatek,mt6983-camsys.yaml need the syscon fallback compatible?  The
-camsys driver in commit "clk: mediatek: Add MT6983 multimedia clock
-controllers" uses mtk_clk_simple_probe() and device_node_to_regmap(), which
-do not require syscon.  mediatek,mt6983-camsys.yaml also omits description
-and orders #clock-cells before power-domains, reversing the order used in
-vdecsys and vencsys.
-
-In addition, mediatek,mt6983-vdecsys.yaml and mediatek,mt6983-vencsys.yaml
-define identical properties and requirements differing only in their
-compatible enums, so they could share a single schema.
-
-[ ... ]
-
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt8186-cloc=
-k.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> index f5d97aa9ec16a..cf5ecaf1e5442 100644
-> --- a/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml
-> @@ -23,6 +23,11 @@ properties:
->    compatible:
->      items:
->        - enum:
-> +          - mediatek,mt6983-imp-iic-wrap-c
-> +          - mediatek,mt6983-imp-iic-wrap-s
-> +          - mediatek,mt6983-imp-iic-wrap-w
-> +          - mediatek,mt6983-ufscfg-ao
-> +          - mediatek,mt6983-ufscfg-pdn
->            - mediatek,mt8186-camsys
->            - mediatek,mt8186-camsys_rawa
->            - mediatek,mt8186-camsys_rawb
-> @@ -137,6 +142,8 @@ allOf:
+> @@ -128,12 +144,26 @@ allOf:
 >          compatible:
 >            contains:
 >              enum:
-> +              - mediatek,mt6983-ufscfg-ao
-> +              - mediatek,mt6983-ufscfg-pdn
->                - mediatek,mt8188-camsys-rawa
->                - mediatek,mt8188-camsys-rawb
->                - mediatek,mt8188-camsys-yuva
+> +              - mediatek,mt6983-smi-sub-common
+>                - mediatek,mt8188-smi-sub-common
+>                - mediatek,mt8189-smi-sub-common
+>                - mediatek,mt8195-smi-sub-common
+>      then:
+>        required:
+>          - mediatek,smi
+> +    else:
+> +      properties:
+> +        mediatek,smi: false
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - mediatek,mt8188-smi-sub-common
+> +              - mediatek,mt8189-smi-sub-common
+> +              - mediatek,mt8195-smi-sub-common
+> +    then:
+>        properties:
+>          clocks:
+>            minItems: 3
+> @@ -143,15 +173,13 @@ allOf:
+>              - const: apb
+>              - const: smi
+>              - const: gals0
+> -    else:
+> -      properties:
+> -        mediatek,smi: false
+> =20
+>    - if:  # for gen2 HW that have gals
+>        properties:
+>          compatible:
+>            enum:
+>              - mediatek,mt6779-smi-common
+> +            - mediatek,mt6983-smi-sub-common
+>              - mediatek,mt8183-smi-common
+>              - mediatek,mt8186-smi-common
+>              - mediatek,mt8192-smi-common
 
 [Severity: Medium]
-Are clock IDs missing for mediatek,mt6983-ufscfg-ao and
-mediatek,mt6983-ufscfg-pdn, or are these blocks reset-only?
+Should mediatek,mt6983-smi-sub-common be in the 4-clock gals block here?
 
-mediatek,mt8186-clock.yaml requires #clock-cells =3D <1>, and the commit
-message says they gate the UFS host controller.  Yet mediatek,mt6983-clk.h
-has no UFSCFG clock IDs, and clk-mt6983-ufs.c in commit "clk: mediatek: Add
-MT6983 I2C, UFS and audio clock controllers" registers only resets.
+The commit message says MT6983 sub-commons are like the MT8195 ones
+(3 clocks: apb, smi, gals0) but without their clocks, yet this puts
+mediatek,mt6983-smi-sub-common under the gen2 gals rule that requires
+4 clocks (apb, smi, gals0, gals1).
 
-If these blocks gate UFS clocks, their clock IDs need to be added to
-mediatek,mt6983-clk.h; otherwise the commit message and schema should not
-require #clock-cells on reset-only nodes.
+In drivers/memory/mtk-smi.c, mtk_smi_common_probe() only ever requests
+2 or 3 clocks for MTK_SMI_GEN2_SUB_COMM, never gals1, and commit
+"memory: mtk-smi: Add MT6983 support" maps mediatek,mt6983-smi-sub-common
+to mtk_smi_sub_common_mt8195 (3 clocks).
 
-[ ... ]
-
-> diff --git a/include/dt-bindings/clock/mediatek,mt6983-clk.h b/include/dt=
--bindings/clock/mediatek,mt6983-clk.h
-> new file mode 100644
-> index 0000000000000..f317957fe5a75
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/mediatek,mt6983-clk.h
-
-[ ... ]
-
-> +/* DISPSYS0_CONFIG (0x14000000) */
-> +#define CLK_DISP0_DISP_MUTEX                    0
-
-[ ... ]
-
-> +/* DISPSYS1_CONFIG (0x14400000) */
-> +#define CLK_DISP1_DISP_MUTEX                    0
-
-[Severity: Low]
-Should these DISPSYS0_CONFIG and DISPSYS1_CONFIG clock IDs be accompanied by
-a DT binding update (for example in mediatek,mmsys.yaml) and mentioned in
-the commit message?
-
-This header adds 96 display clock IDs consumed by clk-mt6983-disp.c in
-commit "clk: mediatek: Add MT6983 multimedia clock controllers", but neither
-the commit message nor any binding schema in the series documents an MT6983
-mmsys or display clock controller.
-
-[ ... ]
-
-> diff --git a/include/dt-bindings/reset/mediatek,mt6983-resets.h b/include=
-/dt-bindings/reset/mediatek,mt6983-resets.h
-> new file mode 100644
-> index 0000000000000..51b1d085f8bae
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/mediatek,mt6983-resets.h
-
-[ ... ]
-
-> +/* UFSCFG_AO */
-> +/* INFRACFG_AO */
-> +#define MT6983_INFRA_RST0_THERM_CTRL_SWRST	0
-> +#define MT6983_INFRA_RST4_THERM_CTRL_MCU_SWRST	1
-> +
-> +#define MT6983_UFSAO_RST_UNIPRO		0
-
-[Severity: Low]
-Should the /* UFSCFG_AO */ comment be moved above MT6983_UFSAO_RST_UNIPRO?
-As written, MT6983_UFSAO_RST_UNIPRO (index 0) sits under the INFRACFG_AO
-section alongside MT6983_INFRA_RST0_THERM_CTRL_SWRST (also index 0).
+As written, dtbs_check will reject valid MT6983 sub-common nodes unless
+they supply an unused gals1 clock.  If MT6983 sub-commons have no clocks
+at all, clocks and clock-names also need to be conditionally required.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-clk-=
-v1-0-040b3aa93f07@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-iomm=
+u-v1-0-707362ad3b10@yahoo.com?part=3D1
