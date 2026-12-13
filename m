@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201360;
-	b=RPSTPWhn4H1ve/Z+9n2ZzS+34PN6Tyd7VBXweZQUN+0CTwyi8k14nwjf+JK6ADQLVvvp
-	 2lwlJf9IbtcPMPOh+rJaIbSW5GTbgfcPMORXDdL0fphD/rZyCYFEwjIm21qWQZjPTijui
-	 U8CSl8pvVFn72UFEsnXrAr8V7A7Kfv2+nlczLNicPR9R0H5hWzehXdTT15xob5jH+a3ok
-	 edT6h+TJTBIVIvRIvkavg109Em9Nu4pTUfJoVN7F89Ur5vg+DIaxASU/x4lm6FlN4emMd
-	 JAYX1jCRoltdnnbkdjKgcaoQtobytkssyzCmbkziE1w5ksy4El8g9nqguiwOQaCpidg==
+	t=1797201447;
+	b=rkuz+oAsHpezcV9tV2jaeqm7qQrty+tZYLkNvV1drLT1Ul2839scolarwB9cza9iUFyf
+	 LdEzHWeRyWCBF5xk20p6yqrbhbBSNbEaFu6yQ3m6J2GLygV6nBXiZqX56+7+/1RiL4D5s
+	 CBej4bwqRxSlHutOKxxDZHWHxlTJzPGyoScVm7x08MDJtcdBWXFHdCFux5EBmmcmhmUDg
+	 k5OIL2SG8MJvnNrJYvYqAkAUeDNpPKcDZLe7Jpw/O+8WddirTEkzFfItHLCGjDOB8M0Tm
+	 lrK/VBxfezBcjkYIJ9Pagj0TRBCJe0MPMl71vr+RStSG3d3ifqLL8rwOVlQMcbu9HIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-	b=qMijkgSKLkyDRAfT6szslFSbu5/VHcyQQtvudA+6SY4L2RpuFmuWLdKLJlFsvmeerIWw
-	 Fl3TPcTGX06puXlyQEM/62X2nVG+ewY1Toc54mHgm/YrUVHBOqTGSSOzc4qQOjjK0ZbgD
-	 F0j07aRcMyFFX4Kbp+9xUGX6iUqapwotNkQxNoIMPPYaeMcQCa8HM/3n41Ot0IxWesYfH
-	 nXVTR5WOZm5IpAy6jPR7st1iAcaVpA6n7NxXqkf4Dtl0nyhadShA5uM0nT1PnRStnxXBe
-	 NlN8O9OsebwvzQcvxzEOPv5xBeJh+Wyp8LG5rbszQD0FFAE5nGW6XSO28KUNPovlGKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=puwMofXSKdgFW4SA0H977hr+SemBedv0KyvY+hrB7ns=;
+	b=FHkyCys1tz06kGJ0nUoHMmSKMK/1FEDT7v9rHgO1aDkp5HKR1s4kN4YKHF9CdnluUrJQ
+	 CtaFtqrwwqlmGQWxVD93waWklcFO5ETFdIusJrWoCZs0lyC8/tL9jmigzcnajhl0A35Et
+	 0uDzIyP2lpxHbwxi/rNnle1/rvbjfir9QHFmjTjPfnqwOjwaaem1l2oeAW1mgBix0W/kh
+	 fmA/pDadW2BT7DSh1Nc6hH3BbBr6mrTxeq3PMlTiHgr6Ox8LUSoszKG+jrBuipcrN++tt
+	 QQc5Nr6LIgnMcK3EfAzVXJtw6X7WlSi21i8U1CwY8qRNIkqlwLrW5ow6KIQq0s6SD/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0rciV5c;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTLnJygG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964BF606A329
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 22:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 964BF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81CF606A31D;
+	Sun, 13 Dec 2026 22:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0rciV5c
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1806618e87.0
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 14:36:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201359; x=1797806159; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-        b=l0rciV5c9+MLWaH3wGJuFqEEAABuy21v0YmLpjcej+Leu84SVebPLnCPxIpYb1Ngc7
-         JO6ocCg6mgb0GavwU3XOqEPjRf2OIIgP3KaS/TM63c1Hvluk8PxGNWR6FvwOr2IYyrhP
-         tPHIADh0YhO8EzVWLgCW847yUy1/ruFtXZb65PdHnRSfWfJn5n95GSbBu02J8FC2fsfZ
-         MyHGVMJQ528pMg9urSCEBXvN2YTK76/cBZRSHl+NGKIwog6NHm/x+gvHMpvkdl4FYQyl
-         3eUqQ4LYedMyk9xL4um7uqyVuy8l5y9wB94UTPdQVpBMGKaUGoQ87qt5Q9FGZXr2thdQ
-         krJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201359; x=1797806159;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZdF8sU4dZ/Jf1ZDbLwOckI2jLjvF2lXchgk68+ky+LY=;
-        b=ctOr028Ok0IPCYlN+45eGLYT8knAgG4Q3qK6oQRJodUAlB2Au1hQ2lubWuEc1rd0X3
-         IhFMiYguUjT6APjKk+r92jbqLSfptQ+6BsW/atCUkWkcR32/OxopS035tXqkhQ/8ulV6
-         xC+lqskRibUb8+eNaB3BRUCMlWFdV7C0T9FpGWfZgp/2Ynhd/xdgIZ8LOQXumO4IhmuA
-         5XLf31oK0G+Zd7oD4b5OcKtTudozNEKHL1kl2sU+UgBSLTgeRTNlJpmK+RmtDZlK107s
-         MCr0Q5Xb+DRYZsgsyVFQk2MpYliaiD7CHQA2iKgyRS3QeGK2Pw8JVt5QIUYSlwPp3dCS
-         r99A==
-X-Forwarded-Encrypted: i=1; AL+hErELh9lB7ZEaNwwfwO2TyW2/2byzbIRscjLpYFAuVUnhybq5UKDCizj1NtUQJQ1pMVcIpz0sEQcPlfDl@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKCpTKamj7aBR1w/soWqMJH1P/YWG2auai7+vSPte6A39KJKbB
-	DXmAgz7v6zCKzsUfCL8RozJJZuLvkKxBiohBQ73ZzkX0K7R9JojAJDb1
-X-Gm-Gg: AZFdTZdDuEkPxD3f8TxuqSrxphcHQQItjXmPA91m0L4hVywkyqLtV09lCkcF0/FANIw
-	DSEzH+wW/3VJg1bVBGXTIFd+hCbcpCtuQfFYWSzn+Ht8jRJMtUbWRlXXHKIKvnLl+VIt2r/imBP
-	R48X+lwM3Z18sOcfRR80pKOO4D1C8pKDMFRcIASDpzqrHOGMqNnPlTt5uA5n010BQ9IKFSduZsz
-	hrIy163065QggrNW1Nvz38VBUAuJ8jQ8xwJ1qcJgCBcgiiLEFxCtIfcv78P+OYkE+xg9oS+V0OJ
-	Cg7gNkaQHnR6EX2TMEHsSDhIckNwi0gl5d99bO7PzOP6E92LLCPIGhtBnN8SPNELGkTSweoj5Rs
-	a30B16HD30ChOBn7tWgtAaXraTwrwttoluHG6RmNjOj8IrS5agH/IJv/vA/NMPNDyQQu2URDeB4
-	Qy1+ZP7iqkKxt8TRHreqhn+J3p15+ChGguzA/A5SRfE8jO6RjVNa+hSdz61GAose52isE4ZzfQC
-	k2imhstNHOOEVyKaioQfFRhpAewGWhBT60QnxGvBDP5oi3Q25d5WX549gg5z/gvYUPlLgi6XVu2
-	dcx63WUQFMC07QOB03veiv2y0FhAqrAG+4QIFM63lxN/6LbqQNB45ABPEcX4Z7YqUaDdoc+ZC/o
-	KhkVGR89mc5FRO65YTPDDZfSCBz/WqiB+sU9jzkyp03+tkhnCNSZsRgQfPSwDM7bXF24ZSr+4Ev
-	L19x74dSAPqk8wsEN2abewQQflVxXZFRTF/eqUeeGgH3JPRiOw8a8k
-X-Received: by 2002:a05:6512:3e16:b0:5c3:a5e2:e7f3 with SMTP id 2adb3069b0e04-5c51895094fmr1112640e87.36.1797201358435;
-        Sun, 13 Dec 2026 14:35:58 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bebf9710sm6109971fa.8.2026.12.13.14.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:35:57 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: Richard Acayan <mailingradian@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@linaro.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] SDM670 Basic SoC thermal zones
-Date: Mon, 14 Dec 2026 00:35:53 +0200
-Message-ID: <20261213223553.616046-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260330165237.101045-1-mailingradian@gmail.com>
-References: <20260330165237.101045-1-mailingradian@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTLnJygG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 333FB1F00936;
+	Sun, 13 Dec 2026 22:37:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797201447;
+	bh=puwMofXSKdgFW4SA0H977hr+SemBedv0KyvY+hrB7ns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GTLnJygG6fufZVCWgp14DIWZT9cBlaU8HalilymUEbxRHxegEhynwtl3JWeqmcHjs
+	 EeNszwY/YOX5hIvMRlSGgEND1JWZVVPA1EqR0b+qOAMd8V0FdAH9TurmcZdcqe+6vw
+	 4LT38z4pMgZj/NEIMSb2zI6hJaUk/A4QleJDBNykXeXdNBwKCHCOW+qoF3l6sY9Hrn
+	 Qc8O6YTEm/iJb0cs3jWzIJeDs8hmsqlkZPrGZZZQfeEP5ViMlvXiMaf+AlDw0M+eps
+	 KMitQ8oclBKYTTAi/uVGt7g7zaUDxI085ynmJccEmTZBHCI7SVZyMl+xQw4oWc/Zj9
+	 xdxHZGNEOhqNg==
+Message-ID: <sashiko-outbox-267359@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/7] clk: Forget the clk_core of an unregistered
+ clk_hw
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joseph Telaak" <joseph@telaak.dev>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-sf19a2890-sysm-v8-2-7a111a28557f@telaak.dev>
+References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
+ <20261213-sf19a2890-sysm-v8-2-7a111a28557f@telaak.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,38 +61,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 22:37:26 +0000
 
-On Mon, Mar 30, 2026 at 12:52:35PM -0400, Richard Acayan wrote:
-> This adds support for the thermal sensor, for thermal-based CPU
-> throttling via LMh, and for thermal zones.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: NULL dereference and race in
+  clk_hw_set_spread_spectrum() on hw->core
+- [Medium] clk: clk_unregister() clears hw->core causing NULL deref in
+  clk_hw_*()
+--
 
-Tested on a Xiaomi Mi 9 SE (SDM712) with sdm670-mainline 7.3.7. The
-TSENS zones read sensible values and both LMh instances probe.
+commit 2922a3ec16cac220d18fe32c30f031234e0421b0
+Author: Joseph Telaak <joseph@telaak.dev>
 
-To see LMh at work without heating the phone to 95 C, I lowered the LMh
-thresholds in a test DT to 55/69.5/70 C (arm/low/high) and kept all 8
-CPUs busy for 5 minutes. The gold cluster reached 70 C after about 20 s
-and then stayed at 69-71 C for the whole run; the silver cluster peaked
-at 68 C. With the default thresholds, the same load takes the CPUs from
-47 to 86 C in 3 minutes.
+clk: Forget the clk_core of an unregistered clk_hw
 
-One thing the series leaves out: the cpufreq_hw node doesn't take the
-LMh interrupts, the way sdm845.dtsi does with
+This commit clears hw->core under clk_prepare_lock() during
+clk_unregister() so that a concurrent lookup in clk_hw_create_clk() sees
+a NULL clk_core and returns -EPROBE_DEFER instead of taking a reference
+on a clk_core that is about to be freed.
 
-	interrupts-extended = <&lmh_cluster0 0>, <&lmh_cluster1 0>;
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 76fdfb82175e5..b65dcfd2e6539 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -4710,6 +4710,13 @@ void clk_unregister(struct clk *clk)
+>  	hash_del(&clk->core->hashtable_node);
+>  	hlist_del_init(&clk->core->child_node);
+> =20
+> +	/*
+> +	 * A lookup may still hold the clk_hw. Let clk_hw_create_clk() see that
+> +	 * it has no clk_core any more, instead of taking a reference on one
+> +	 * that is about to be freed.
+> +	 */
+> +	clk->core->hw->core =3D NULL;
+> +
+>  	if (clk->core->prepare_count)
+>  		pr_warn("%s: unregistering prepared clock: %s\n",
+>  					__func__, clk->core->name);
 
-LMh throttles without it as well (the temperature plateau was the same
-in both runs), but Linux doesn't see it: cpuinfo_cur_freq of policy6
-stayed at 2304000 and the LMh interrupt never fired. With the property
-added, dcvsh-irq-0 and dcvsh-irq-6 are registered, the interrupt fires
-when throttling starts, and cpuinfo_cur_freq follows the LMh limit
-(1958400-2016000 on the gold cluster in this test), going back up
-within seconds after the load stops.
+[Severity: Medium]
+Can clearing hw->core here cause a data race and NULL pointer dereference
+in clk_hw_set_spread_spectrum()?
 
-A side effect I noticed with the property added: the unthrottled LMh
-vote at 0x704 reads 156, so the driver reports 2995200 kHz, and
-cpufreq_policy_online() logs "Running at unlisted initial frequency:
-2995200 kHz" once for each cluster at boot. Nothing else changed.
+When a DT consumer with assigned-clock-sscs probes concurrently with
+clk_unregister(), __set_clk_spread_spectrum() passes __clk_get_hw(clk) to
+clk_hw_set_spread_spectrum(), which reads hw->core outside
+clk_prepare_lock() and calls clk_pm_runtime_get() without a NULL check:
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE
+CPU0                                 CPU1
+of_clk_set_defaults()
+  __set_clk_spread_spectrum()
+    clk =3D of_clk_get_from_provider(...)
+    hw =3D __clk_get_hw(clk)
+                                     clk_unregister(clk)
+                                       clk_prepare_lock()
+                                       clk->core->hw->core =3D NULL
+                                       clk_prepare_unlock()
+    clk_hw_set_spread_spectrum(hw, ...)
+      core =3D hw->core                <-- data race, reads NULL
+      clk_prepare_lock()
+      clk_pm_runtime_get(core)
+        core->rpm_enabled            <-- NULL pointer dereference
+
+Previously, hw->core stayed non-NULL pointing at the consumer-pinned
+clk_core with clk_nodrv_ops, so clk_hw_set_spread_spectrum() returned 0.
+Reading hw->core inside clk_prepare_lock() and checking for NULL in
+clk_hw_set_spread_spectrum() would avoid this regression.
+
+[Severity: Medium]
+Does clearing hw->core while consumers still hold a struct clk also cause
+NULL pointer dereferences in other clk_hw_*() helpers?
+
+Consumers such as omap_dm_timer_set_source() and qoriq_cpufreq_cpu_init()
+pass __clk_get_hw() to clk_hw_get_num_parents(), which dereferences
+hw->core->num_parents unconditionally.  Helpers like clk_hw_get_name(),
+clk_hw_get_parent(), and clk_hw_is_enabled() also lack a NULL check.
+
+Before this change, hw->core remained non-NULL pointing at the refcounted
+clk_core with clk_nodrv_ops after clk_unregister(), so those calls did not
+oops while the provider's clk_hw was still allocated.  Should those
+clk_hw_*() helpers guard against a NULL hw->core?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-sf19a2890-=
+sysm-v8-0-7a111a28557f@telaak.dev?part=3D2
