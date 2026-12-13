@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161683;
-	b=ycICMyPvIOBL1lUDfrz6edN0tTynhjWTkadEvm6meeB1Ku5oyidbWLzMpSJCrnSvqyzw
-	 WRMY/3G7seXMquV2sdn0HJHdu49macZL7vTWOOZEmqxCHsaNrWnpya0anbchlykVZEQTZ
-	 Ddkpb+/nfnTXAOC5/5TnFhVxGQv6lGtRHL2IFrZtNNWy8ORLJVEHhAlLFkyWzYlOI/NOm
-	 DxgVDmZVRvH4r0zOQwKfQolfe1J0khs2qX6kGHGwueHzPZm1LZSv7spUaiaL4UcdBCaGj
-	 cqnrSEPhWN/MR/whW+2dmPtlG8wiWW4ZM/BqrLNec8ymLW1sj3jT6/8NJlfhGCzumwA==
+	t=1797161684;
+	b=Hc6DWaq9FLTmEeNikEyW67JcbKu3eQvdTu5menPVlJ+IxNWkf/jO3x5RPdnGbbbzJEUR
+	 wy/oEuxiSLOU2M9QbdFuO1XqJAOeIXfF80a5lQqbbNc88HZHdFSmmIrPpYBQaajL+zBky
+	 q/4eqfzql82Q2T63Hwt8D8/z7yAW3k9WfGWpRJgNwY4itXos2pTJ9SiKFzkPi7tNnp/As
+	 rk4296T0g0xKgOq0iydIDX+ynA2ECwYA1sV4u+Cq7C0Go9zrMb0aTTUBWrj8rsb9UHqpo
+	 NqegWUbXYEDcUiH6PZTzGLYDOdym5/BfrzPZmN5NpZBEFyP4rG8OjJvfuwrzAwtrlxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
-	b=0Z8parDYS56KgvTMs0gvLoiU8OQIFSot9kKv9hfZh/o3/C9qke2wx8sy66n6vBk3t1hI
-	 m3QBFTKtfHoKnvNMfnSQHxVVPXr1XC/f1Fr1bPwp0atb+aDzZwwY1xnI7vjwUkrs2G/Ek
-	 bkG37GANn0wIUi7sdWUBRIeB+k49z3zf7GbPBWkudVaxPmTa3ehY7DY7gAPpru1pVbLWx
-	 c17BgOR+jvdi8t+gCRN0owWQiaVZgnmznW+0EEBeBuAl8fLxlSvCrDH1NMdpLY7KH0lit
-	 Pk/HA50spFcXkQRV+L/b/tdLcIUS28eSuwuj6BU4J/ANYv18XEhRFHbitjK9MCf3XKQ==
+	bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+	b=gbX2IwUEyZKga1foVaaAsHL8xOWN+h6cIsvtAy+mezfqFQanWlFuZto5mPpSsy16doX0
+	 lKzUIXagcSzMo01xzdyTEQ0xLGBm88DRpAvxU3jMQkn+TSwK8dk/ruyo/ehexBM9sLxqo
+	 +w2DVSib+4UuDRwAO9+3yFb8eE1btChQcvLw9L5cQNTYHdSlpcA3PM33TgaHGieNY/qMg
+	 c1i8DtzDpVbnACtBR9YARJSwB9TlrR42qzXv2fXfyzgblXxc7CRBFJuBmJ8n61tQL6zAE
+	 S1cOLLwsWAgdqelKGpZsurY1NV5bqJ/nYsV4q7uhNVp9KZcAMu/vcZsO5cICQ20g1rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXRTDFCh;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDFB606A690
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDFB606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24AB960A2625
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24AB960A2625
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXRTDFCh
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so406889766b.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 03:34:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2650610a12.3
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 03:34:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161681; x=1797766481; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161683; x=1797766483; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
-        b=VXRTDFChouo+V3yiIT/KThLVyuzIO1vODQOj2uJ/pkol1ERNKeSEfsEabZMYpmn5Ud
-         kaNEVwH26ILoOOuoi3Vogi2aLcg25vZPSOKtoB5kKBJ2z4RPMSGL9liFphO1n0+XOSe+
-         JdIEZ6DZRgjmIadRzuxIkUc86X6GMwOsyzP0kyQ/M81ph7LfiEMDAPC7Wgmh+9HImqgJ
-         piIrkE/cvPg2lIIAQ+mkp+S6sTGRddlXIP5S+VHjhRMm6YhiywMSQyNbDKmo35iHey3d
-         QYxYxyzGkP/HkeFja7CEwCy+I9s+jfHGtl/TN4OPpy2aR/Bpm3c4xVAqaBTTqwVaaLzn
-         wpEg==
+        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+        b=UV2s3YS4LhU1pFv2O/t+9Yze3kE+VcuiO/ypcWsZgTs9sj3rcQNp05nNSXVllgJ5OE
+         AhZGzyGr8f+klqmnwkJx7nNWHh+XdiDzEvHXMvC6+M4Fxo6GiRIDRvcCqzBbku+4n93Z
+         y0QjLQWZhtG8KgQP5UK4h8paPD3K555+PYqN8PmAFc27PEw5/rxtObnYrb35s1FmAH4B
+         xdR5dgZ1QgXdnIL1QJCD8N6mPESqJ+dR3ft3ghW2KSCthniW7scwuxcWof4bQGBX/lSw
+         gBnusD3akLOuZzogCFZvTpwrBNn6LmJ0mchR9pCRnG9oSOyQylM3SFAkVZoBJxUV9rf4
+         Q9Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161681; x=1797766481;
+        d=1e100.net; s=20260707; t=1797161683; x=1797766483;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P4UNtG8hLrLpEc8wJPdOcJEMFSqTv8g+d9gs7JZ4Aa4=;
-        b=aBL0uP3mW5H/Q+dfFZRlz/ng7dT3FUPMdSUBcLintiBJMZ2TbrHSLlBUL7IM/VGJAZ
-         5abeMzQlzj8Uy3WoVzxePY+zJfepAF8c/qt3j24XA+R5k11xZ+Uf64P+aXf53j8E05AV
-         2+dzRFxs2FOzGpBnRuBKE0Z63ZBaf3HnX6XYMN9RrBDwpjSnP/qjghoqU+qZwELyQSTF
-         2wnp9eZk4Gwp9du/OK3OWBb2fwCBjhSBXIC+HljCL4ucGKWf+ZrLnc2gcy29UUmnf1OE
-         KXCQF868YdoawNfwR9X22HkbldW3TscwavDoSrGuivPS79NH3jOmsG9nyISXgWNL2wDt
-         r7Qw==
-X-Forwarded-Encrypted: i=1; AL+hErGkBQhK5nwiPRha048ErrbClR8v1r8E0Pi0+6zNZv9HXsxcKldKiDMVwXpW3rUn531P8+qf9OwmRFou@vger.kernel.org
-X-Gm-Message-State: AB4q+uEd4WmLoaG8RP3EhP4/bMyVSfQkn/riTPwhLkFfzGRR3vZo2pUy
-	PgOW3N8/4G8Bx5z0ToapHvlt1tD0tWFoXa0Fw+bs+q00l5gO0pzxNANj
-X-Gm-Gg: AZFdTZfLnr+ndPeq/ECUM+Q/MtKcRsmTqEIPbcZXmyYdZnIoSfCtEp/pcJlTH6vj16b
-	rBi5l081bnLYAznafC6kyCL2lQdz8/DKNDZr9T+5pdc6GihnPG0Ofg6Ei6nKZwpwV2ff4bPUOQS
-	lyMYMy5PJFC8bsdxel4vplMQKU9aMwEJ6nSoJj+vRS32g6fptQXdna4WNOyDxmTZ92VtEARhcSq
-	BiNNkz4cUKhywROrrwI0kKW4rX4EwnwrlgEVLB56EaUAAh9xhf1vxzmO81yCMAwLnRSbSvrfmck
-	5Bn656hYMYNSpMdJFApjuH/JboeiMkidRU2GD4H49Ky833b+16ISMf3VqNdYphCEwy9gln3mf45
-	pSKvUTpWpbuUNH53/CCwyICPTNDKi2rb3re6tazwm1V9p7VMtshMjXRSk+pxuKE9mupSsS3rA3L
-	8PDomji2rmuFqpHEgYjaHkNhB4jU9V5MOhj45gHKBPv5eryJylziRjr+/7ltpb22tnJ7jzCGSJJ
-	/8pZeI6FHNSFgayJ2Phjs7aD1sEDLj6xJ/84fVLMTKlAB+YgslpY+1EDX7R3CrqHqiXaeZ4K7YJ
-	gdcbjZYLusvBosWxDIfZqEPAqIonxLY1hnNB5d6ehzgDCh20
-X-Received: by 2002:a17:907:d8e:b0:c50:d92b:6f40 with SMTP id a640c23a62f3a-c55edda78c8mr221303166b.20.1797161681064;
-        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
+        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
+        b=cCEeLb5GIxdjzrCLg5sveaBHJ6bEa/vIJn1RABh3NdcivN8RSYfvoDe4oH6gfKUsXZ
+         VIVwRlep4nTDQlLEJeWdEObBdaofqM8MUdNLz7Gkn9HXYV0VZvP2pE1TbkJgwgulc/Np
+         cW6CrkmGKa1pDxu9hsiKUkVaK7oW2Tui8D4i5R6qqscAADN3lOUpenV+c7SDJ4kGpUFp
+         4QS2rS7expdav4kZfykdhPbflbWLBlZkyQ4cYPfhYCVj2nX3oB8B3M7VNllLNB6A38wC
+         GevKabNM7uCc/s611OHGrtEUVBwvp4TIzCNrJEwly2wzhcUGhSEEHqB2fhVLJrQC+qhp
+         56vw==
+X-Forwarded-Encrypted: i=1; AL+hErFLPFFtpMgK86N2LZL6yvzli544+gtDxoN30piURScwH3CL/pyAxdoaaMahlLITi3/wuxMitm2lwVYy@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEa3R9R8KEG1Dp7/+J80V8u+QFf06sBxvxB1rxMD+i+xZODU3E
+	kmNIcrKIXFYeF3srmcrFVDt5pTeeCxL2Renyl1N1TsedTqJZngBcrXUE
+X-Gm-Gg: AZFdTZdvwMhMAFa96j0dlr2jqRXBB6bRZsEUJ/0Njq4I75RjkA9XAvVg0KcI0QqucTv
+	3s6fXzmCtjNsJ3mmU55Eu8lsfd9AvxoI94dOELihkMKhou/jjNHyC1/DQ6PcOFgx5k23Rz5+BTM
+	5oFwbMDipiAlrPvqfFr4hhgSZ1Cc+1IzHfLGhxSpTpr4u9DObzDNWebGGjFFd1b+uB5K9t5OoDE
+	oEfFssX1ncAGeGEC8zn6Mj5aYWvFfQCpSsz3UDKj4zMH9uzON6WLJBsGyffDEcg19LPaczdbpcY
+	e16veWg5g5xRawcvUT2O+nWoqS8tKKq2Bh0cCYB9kIx18oG8Q47qg6S99k/hs5eg9KJSIKF3Afz
+	XUgUun4unXzZzzlRs3qAH3oBlP9cDL/G19y7r8+Gphk5zDFZYM2IlEN0wNyTCI4bqMNYo0lVUcD
+	WXTMVDvXCwi6umvkaQnSChK6MMg9e0WGofqMVUlHq6h4p4ot289LXI3UtqZrVfCENH3fTc7LNoq
+	kpGM9w+1crjPEMJNyjECx+aX25kyFYLuhSKN65vNHjXtfLrL1r2FXIac++upMv0mm7F9ynBKQUj
+	aJ7yNkJeNVI43Pp+v83zQ7eDW00x0VI4qa6qXeoCghquyCM=
+X-Received: by 2002:a05:6402:4596:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6c36887845amr1723780a12.2.1797161682496;
+        Sun, 13 Dec 2026 03:34:42 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560181bb60sm56431466b.87.2026.12.13.03.34.40
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1036535a12.19.2026.12.13.03.34.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:40 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 13/25] bcma: host_soc: Add BCM47622 WLAN bus
-Date: Sun, 13 Dec 2026 12:33:48 +0100
-Message-ID: <20261213113411.2139181-14-wafgo01@gmail.com>
+Subject: [RFC PATCH 14/25] ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
+Date: Sun, 13 Dec 2026 12:33:49 +0100
+Message-ID: <20261213113411.2139181-15-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,40 +116,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the brcm,bcm47622-wlan-axi compatible. It needs the ranges
-translation, the fixes for the core revision and the zero address, the
-chip ID and the reset changes from the earlier patches. Without them the
-scan of the bus fails or reads the wrong addresses, so this patch comes
-last.
+An interrupt-map that points to the GIC needs #address-cells in the
+GIC node. Set it to 0, as the other GIC nodes do. A following patch
+adds the first interrupt-map on this SoC.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/host_soc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
-index d42777b7df8f..069e5417e10c 100644
---- a/drivers/bcma/host_soc.c
-+++ b/drivers/bcma/host_soc.c
-@@ -170,6 +170,10 @@ struct bcma_host_soc_data {
- 	bool embedded_wlan;
- };
- 
-+static const struct bcma_host_soc_data bcma_host_soc_bcm47622_wlan = {
-+	.embedded_wlan = true,
-+};
-+
- int __init bcma_host_soc_register(struct bcma_soc *soc)
- {
- 	struct bcma_bus *bus = &soc->bus;
-@@ -296,6 +300,7 @@ static void bcma_host_soc_remove(struct platform_device *pdev)
- 
- static const struct of_device_id bcma_host_soc_of_match[] = {
- 	{ .compatible = "brcm,bus-axi", },
-+	{ .compatible = "brcm,bcm47622-wlan-axi", .data = &bcma_host_soc_bcm47622_wlan, },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, bcma_host_soc_of_match);
+diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+index acaa19bc858d..4e9fc2a85b26 100644
+--- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+@@ -119,6 +119,7 @@ axi@81000000 {
+ 		gic: interrupt-controller@1000 {
+ 			compatible = "arm,cortex-a7-gic";
+ 			#interrupt-cells = <3>;
++			#address-cells = <0>;
+ 			interrupt-controller;
+ 			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+ 			reg = <0x1000 0x1000>,
 -- 
 2.56.1
 
