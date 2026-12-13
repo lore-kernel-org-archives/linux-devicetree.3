@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197962;
-	b=JV5Kt4YkUkAXqKI3oiDWfir+B5lRAqOfgbtPmH+vYLrll2N+Nf+Gol1AMZn4Q13B95jE
-	 4skd84po4PAXE4wsuI3MbZxpFNnKKf6hdl6CnGd30DXMbZ9uVGe2Vdshc1Heo0xgWSFTO
-	 g5fYOo9BXg7uyL37Zo4l9FVdqVgaaxsESoCXiV4uNBnd8jxe3bVjOdHOThUL9hh18Z2h5
-	 5NuaO9wiHBlH7/bI9OPGVedMmvpaC5VzFnRx/UGBAhTvpTQXprJnrhusIf9CnPL4l/IGG
-	 tCzcfGLAbtmYTvbeSwMrGagzc6iEcDGwSaPHarekx2fRC70AbD5CgusH11akS4NNH/Q==
+	t=1797197963;
+	b=CxfXy87GlWxAD9IRPtZhoTgmzOK8CxdF/icsoWVquv/OwFI1faNfYdfA12Z413F2UWoL
+	 7ypWx/pjDSRqaMClWK7xN00vIxS4lBVat5kvl0iffS5+UlEkewyjZ2hvW0z+lb2UKl7XJ
+	 1m9Hzp2g6JCe9bmJr3+QRVTy+y9vRtGlqPx4VjuZSI9mr4ejeK1A4i8y0DWh5wF03cYPt
+	 EKoqgBg6uFR5BzUN/nLkVT8ROVIj8fR+EOj+pm5GGUGFb4xYxRk959dgmFFpkbirjNevv
+	 3q3uxKU66iFOZ+qDNIkZvsSmaH2Ndn+VOoOPHUSgTOZ0+lJpC90KQSkMnM46KCc+hDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197963;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tuSQpXi089XmuP8AG/TNh48Oamq+W7/Aa2NjBuvd1WE=;
-	b=CTHI2YhkTn+mfDHeiFbA26xUWcAxdUYG5wtp8CqIWtT0TBkuQKzYe0wpaP4fd5voq57Q
-	 h2fnvTWQoMc6oG8hozzR06LYVkyfiaEQKCotI0e+cOCHBD8aB9mz7FE6YrrFcc2AxJJI1
-	 bS6RXqx+9EGj8VuVsS/CyMdBQQ62azORMsuBVld/S17J2jX0arQknjHKsVuYDEvAajPCZ
-	 A+RbmpBY1LUeCzD6fVRVUS2LgrZ+ihvxWy9Dko1lFzvTMTVlp5xC1XXegdxNPGazBycNR
-	 cpcBDT8PMDgCyCVkS5aBUERTj6SqQgEWj+pOflWX4ly/0O9OkZbesjozKdDhx25gZUA==
+	bh=G5o+xXryEKyFPOB/XK0LfAzlzuK7Y/wj3eRXvKHTquI=;
+	b=ol1nGyp+JkjmQE2eXSOZ0fikWlgd8bcfijEiOyUMC60Go1TaqpFWFt9BYnUXbRBVsvju
+	 IMryU/ZGmNgnUjbEAcCRZkXAJ5v5niNPnRQo6xHhBT5oT08W2WLkVtJbjZCjSaudQet32
+	 4bpwUKyhLiJb6eIRO6E9EX9PhyObsE/bGLVol3xtCOfXjMxiRLl/hoj5xCGIzfB1VjeiO
+	 ZDDqFcTQCHzrIQy6Vk0FCW/TsByKxJdV5Ofa87YSBrStBRiZQ8gK5mfXlw3wMsRgiPTKO
+	 5wiFJjRAVYxT+LJ2QwhTWNLGsFGAuXojfH4wBW1gefbn7v9vW59sR+9hw3mZqM8eARg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C5d/te0m";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB2QKx0Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71928606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172FA606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5d/te0m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230251F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB2QKx0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03251F00936;
 	Sun, 13 Dec 2026 21:39:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797197962;
-	bh=tuSQpXi089XmuP8AG/TNh48Oamq+W7/Aa2NjBuvd1WE=;
+	bh=G5o+xXryEKyFPOB/XK0LfAzlzuK7Y/wj3eRXvKHTquI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C5d/te0mOQ6hoqDYgSIjJ8KE4+PwiArAWlduBPrUnkLNFSUYzdstAGm8n/GezZYCZ
-	 z9/dSlutvtbwLGXXgLd5aL0LZioLeSGeZaWp8ylTmGhv7RPNuJGhbCEEldSdjplsCQ
-	 oQw1MgcBgNzebT4YJe1YB1bujPWSmFYFQYcmju6KUN5VyI16ZXg4vRNncmEfSdeyqI
-	 6OagdsbNDipDxSrUzg9dTcXgR12CTOnw/QMKfrcMJhDvNQ10qigw6kaa9KQPsckYvY
-	 1IX3qIkN6R5yixtALc8rB1uUQc8stH2/4O8SMrNGeVv8PDfxzTA9QXbFrmi9+UsJ1I
-	 sbCexjDAv32kg==
-Message-ID: <sashiko-outbox-267297@kernel.org>
+	b=UB2QKx0ZxeovynMqP8T8cEVXBjNt2+pZ3UEwCuik6IJ25TYxSkkaOyfnxM5X7KmCs
+	 /MpcUi7KNDANvm9IsanFTckg78Vs1ieSM02QZTblxjX7mLL8iwlUTNj9WZ7e05pOXM
+	 pRElQOXRYBiEa4vUQuz4xSHtXFu/BK+pJ+ZFVB8sXjY9YxWWniy4r7UoPxBngsX12A
+	 aqVvC3DTcE1Q2seAtnMuDgwxY7N6CukJ/iFINTiwVUS+PyGxyC9jhAB5QICj7bKpMb
+	 pE1J9XRjFdewX40IbFGI8dJKDhQNXmrHKxm26saUysK0AlhltzNTS7HpAoeMsLumBV
+	 kg3dHBm+7X9ag==
+Message-ID: <sashiko-outbox-267298@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v4 3/8] net: ethernet: mtk_eth_soc: carry
- MT7620 DSA ports in DMA descriptors
+Subject: Re: [PATCH RFC net-next v4 4/8] dt-bindings: net: dsa:
+ mediatek,mt7530: add the MT7620 switch
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gleb Pesin" <dormancygrace@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-3-a2e0513944e9@gmail.com>
+In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-4-a2e0513944e9@gmail.com>
 References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-3-a2e0513944e9@gmail.com>
+ <20261212-mt7620-dsa-rfc-draft-20261208-v4-4-a2e0513944e9@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,106 +61,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:39:21 +0000
+Date: Sun, 13 Dec 2026 21:39:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net: mtk_eth_soc: unlocked dev->dsa_ptr double read in
-  mtk_uses_mtk_oob()
-- [Medium] net: mtk_eth_soc: unconditional netif_keep_dst() adds TX dst
-  atomics on MT7620
+- [Low] dt-bindings: net: dsa: non-canonical property ordering for
+  MT7620 switch
+- [Low] dt-bindings: net: dsa: missing per-entry descriptions and stale
+  ethsys resets
+- [Low] dt-bindings: net: dsa: MT7620 schema leaves cells and
+  reset-gpios allowed
 --
 
-commit ee5f265b40b3059ffb2f7aa07d3c722125e361b6
+commit 630e2eeb28424066e2865005e99c6f716b2983a0
 Author: Gleb Pesin <dormancygrace@gmail.com>
 
-net: ethernet: mtk_eth_soc: carry MT7620 DSA ports in DMA descriptors
+dt-bindings: net: dsa: mediatek,mt7530: add the MT7620 switch
 
-This commit wires MT7620 DMA descriptors to the mtk-oob DSA tagger by
-writing the destination port bitmap to TXD4 and attaching per-port
-METADATA_HW_PORT_MUX destinations from RXD4 on receive.  It also
-allocates the metadata destinations in a shared helper and calls
-netif_keep_dst() on MT7620 netdevs.
+This commit adds the mediatek,mt7620-switch compatible to the MT7530 DT
+binding schema, along with its mediatek,sysc property, dual esw/ephy
+resets, and an allOf conditional constraining MT7620 nodes.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 28873d398cbdc..ca513af1df3d0 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> diff --git a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.ya=
+ml b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+> index 80cda7ec5cb63..41cfa3fa87a8c 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
 
 [ ... ]
 
-> @@ -3733,6 +3764,16 @@ static bool mtk_uses_dsa(struct net_device *dev)
->  #endif
->  }
+> @@ -164,14 +168,25 @@ properties:
+>        reset line is used.
+>      maxItems: 1
 > =20
-> +static bool mtk_uses_mtk_oob(struct net_device *dev)
-> +{
-> +#if IS_ENABLED(CONFIG_NET_DSA)
-> +	return netdev_uses_dsa(dev) &&
-> +	       dev->dsa_ptr->tag_ops->proto =3D=3D DSA_TAG_PROTO_MTK_OOB;
-> +#else
-> +	return false;
-> +#endif
-> +}
+> +  mediatek,sysc:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      MT7620 system controller containing the integrated PHY and Ethernet
+> +      pin configuration registers.
 > +
->  static int mtk_device_event(struct notifier_block *n, unsigned long even=
-t, void *ptr)
->  {
->  	struct mtk_mac *mac =3D container_of(n, struct mtk_mac, device_notifier=
-);
-
-[Severity: Medium]
-Can mtk_uses_mtk_oob() dereference a NULL dev->dsa_ptr when called from
-mtk_tx_map() or mtk_poll_rx()?
-
-Unlike mtk_uses_dsa(), which is only called from mtk_open() under
-rtnl_lock(), mtk_uses_mtk_oob() runs on the TX and NAPI RX paths without
-rtnl_lock() and reads dev->dsa_ptr twice without a READ_ONCE() snapshot.
-Unbinding the DSA switch while the conduit is up clears dev->dsa_ptr
-without closing the conduit:
-
-CPU0                              CPU1
-mtk_tx_map()                      dsa_tree_teardown_conduit()
-  mtk_uses_mtk_oob()                dsa_conduit_teardown()
-    netdev_uses_dsa(dev)
-                                      dev->dsa_ptr =3D NULL;
-    dev->dsa_ptr->tag_ops->proto  <-- NULL pointer dereference
-
-Separately, mtk_poll_rx() reads dev->dsa_ptr in eth_type_trans() and
-again in mtk_uses_mtk_oob(); if dsa_conduit_setup() installs
-dev->dsa_ptr between those reads, skb_dst_set_noref() attaches the
-port-mux destination to an skb whose skb->protocol is not ETH_P_XDSA.
-
-Snapshotting dev->dsa_ptr once with READ_ONCE() avoids the NULL
-dereference, and checking skb->protocol =3D=3D htons(ETH_P_XDSA) in
-mtk_poll_rx() avoids the RX protocol/metadata mismatch.
+>    reset-names:
+> -    const: mcm
+> +    oneOf:
+> +      - const: mcm
+> +      - items:
+> +          - const: esw
+> +          - const: ephy
+> =20
+>    resets:
+>      description:
+>        Phandle pointing to the system reset controller with line index fo=
+r the
+>        ethsys.
+> -    maxItems: 1
+> +    minItems: 1
+> +    maxItems: 2
 
 [ ... ]
 
-> @@ -5295,6 +5350,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struct =
-device_node *np)
->  	eth->netdev[id]->netdev_ops =3D &mtk_netdev_ops;
->  	eth->netdev[id]->base_addr =3D (unsigned long)eth->base;
+> @@ -273,6 +288,35 @@ $defs:
 > =20
-> +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-> +		netif_keep_dst(eth->netdev[id]);
-> +
->  	eth->netdev[id]->hw_features =3D eth->soc->hw_features;
->  	if (eth->hwlro)
->  		eth->netdev[id]->hw_features |=3D NETIF_F_LRO;
+>  allOf:
+>    - $ref: dsa.yaml#/$defs/ethernet-ports
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt7620-switch
+> +    then:
+> +      $ref: "#/$defs/builtin-dsa-port"
+> +      properties:
+> +        resets:
+> +          minItems: 2
+> +        reset-names:
+> +          items:
+> +            - const: esw
+> +            - const: ephy
 
-[Severity: Medium]
-Does calling netif_keep_dst() unconditionally here add per-packet TX dst
-refcounting on MT7620 systems that do not use mtk-oob DSA?
+[Severity: Low]
+Should resets in the mediatek,mt7620-switch branch use an items list with
+per-entry descriptions for the esw and ephy reset lines instead of only
+minItems: 2?  Under DT binding conventions, a fixed set of entries is
+documented with per-entry descriptions rather than a bare count.
 
-Clearing IFF_XMIT_DST_RELEASE switches __dev_queue_xmit() from the
-lockless skb_dst_drop() path to skb_dst_force(), adding an atomic
-dst_hold_safe() and deferred dst_release() on every transmitted packet
-even when CONFIG_NET_DSA is disabled or DSA is not attached.  VLAN and
-master upper devices stacked on the MT7620 netdev also inherit the
-cleared flag.
+Also, the top-level resets description still refers to a single ethsys
+reset line, which does not match MT7620 where the two resets come from
+ralink,mt7620-sysc and there is no ethsys block.
+
+> +        interrupt-controller: false
+> +        gpio-controller: false
+> +        mediatek,mcm: false
+
+[Severity: Low]
+Can #interrupt-cells, #gpio-cells, and reset-gpios also be set to false
+here?  All three are defined in top-level properties, so
+unevaluatedProperties: false still accepts them on mediatek,mt7620-switch.
+
+This node cannot act as an interrupt or GPIO controller, and because it
+forbids mediatek,mcm it bypasses the separate mediatek,mcm rule that
+otherwise disallows reset-gpios.
+
+> +      required:
+> +        - mdio
+> +        - mediatek,sysc
+> +        - resets
+> +        - reset-names
+> +        - interrupts
+
+[Severity: Low]
+Could this required list follow canonical DT property order, placing
+interrupts first before resets, reset-names, mediatek,sysc, and mdio?
+
+In the top-level properties block above, mediatek,sysc is also inserted
+between reset-gpios and reset-names, splitting the reset properties instead
+of sitting next to mediatek,mcm in alphabetical order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-mt7620-dsa=
--rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D3
+-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D4
