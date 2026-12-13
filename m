@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201610;
-	b=t8LND8OkF4cZFqG3pfAQdgNZVDksdRfXvx+YSq454bgf1lIqimI38A555ifCY8mL6w3L
-	 dzVDf8Rkrrmkwnv9EvWpTEoruoc8rC+sanmNmZDHv+8KkwbYXe6YtjbXRV+X6Bi5ssB/s
-	 U5nxUoMjdqHi5Zftk3U1Bibp2/uiGHYBvZ5eq0T947zo7CaN4qsZIwDkPxUbKMCTaxUVB
-	 /ISwS5Js6mrwa0KYvLnWWRFre1eJmL9NJ5otU4GKX+e8NilxqxdEC8v5yZDFYU3U5yKBs
-	 uKyxkSRxwoV5xZc9ijQwkrggNyncx8NIAmzFx18mUWA9hhPRP9k6mXqlzJldfPYzvIQ==
+	t=1797202056;
+	b=G4ApvPo9oOwFhLBecS1rNLxFFttqim1aIGjwjxj1ZkfVBFKtQjK2umUXrseNOOYijhEs
+	 9VkHfdlE+GCsv4VWZS4aB1W0i3RRNCITb0xIS4xM4M925jo14dWkp5TDTucxCve+yGrdC
+	 1g0gSvfrfV15ZTT8T8b9LblLiyXOJd5YzrYfPMfx2/Sp3g5AIhACjT96r2JdDHDRrcLCn
+	 ioSyV5JWLdtcKVz+sJyrJTrwuuLGGs3NSFt0Cr4sWAVga+cZ652dsyJgPvkmrYuMqMQgl
+	 W+EgIva6KkSEof48iQJUOpPwqSFCddLEdZnjQQaucb1wSfQUQEqvVwtb9pOmTuT+pQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201610;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=fjvaaT1h8BspMBXcZ1+WDmr1hTRPB1ennsURqcfL85CW3RYPOFrDT0fBPdjff6sixUn3
-	 tbWf/O3yXrjhWrdk1G4lUfp4x5+zE4Qi8yqx/QP2dH5yZKOc5gmUdpy4annj0/PaXHqHw
-	 4S5bnOSZDutqyJBMPkIm4BQecgSk5HRE9SyLYSngagmcMuTzp2O9HUSZKIn1h8bWTcB8f
-	 Kc5c4rBCqdiys2IeWHA7OILFOp0llW4y1MvxAqj8KkZvKjIBixkjb0CwOquSdq0GeymoV
-	 wN7ZboOvP09IJgqxfNgRa6YYvQAzjQqyuTVDUMqmGrQmfawt7R4mHny4OAbVrCgi96w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202056;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gjwx199eX1dPUh8WPYEJdMbSMxrUNwybLMbXE+VhnUE=;
+	b=h39aXvrbgWyDhC1Xru6OZzKAiUGu5df4jvU3jKrfrDLrdBOmxlkCq1QE0VETj8kyVQrJ
+	 wMuaekZJNWimGlDRCurvNlIm5dYapkc8AcVPUmChzaMd10ochSUV9oGTvGre3VXhTfKAd
+	 NqVMk8+p7FclRgaQzeBl4utwiMTmWjFwKMI9KAtF+wNB6lrvA8hiXikQoxXCDB4B0W8fv
+	 EpuIOmvh5Zv74DI8WAlaMIomZH2sC9Dwxapqi6rEFnGorfcUUuakc92IAWmhDgAa4jPbO
+	 qxRMGjT0BEtM1BO7qUANos9eXK9jcYu/WXqaZldqZAAKuAng/FOUWYtggFw+hNkkO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwgqb352;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D87606A31D;
-	Sun, 13 Dec 2026 22:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B603606A31D;
+	Sun, 13 Dec 2026 22:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 145BF1A1A8A;
-	Sun, 13 Dec 2026 22:40:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
-	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
-	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
-	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
-	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
-	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
-	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
-Date: Sun, 13 Dec 2026 23:39:58 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
-	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
-Message-ID: <20261213223958f0b42b34@mail.local>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
- <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwgqb352
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343741F00936;
+	Sun, 13 Dec 2026 22:47:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797202055;
+	bh=gjwx199eX1dPUh8WPYEJdMbSMxrUNwybLMbXE+VhnUE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kwgqb352vQ9+aTBnQKxV7xuQ8K1oh4vVHcQCRe0YkmdtIS1i6sGg6jncDPFCs27qe
+	 LXf1XKNgUnqgORKce8W4ZQDzT2NkLTSQuUA/qRA7icSMvG1U7Qu+/UVIeFya7bkk2o
+	 pxhFrcbul14VL65Qwxyr4qJ0oQX60NwIfy/zGcxffZtp4ukxMtxFdAMs+8NOgD8qm0
+	 IpBJRU3i8HqfxKAa9RIPMTv1VVpoAKuulQOWhG8yhujyfM8h8i3V9DDJ1iODo9nT/J
+	 kJ98vPOD6B4yGYB6LG/TGE8gf5qoKPUE1bFvTpsSQkENLYbEh8rEmnlLZV2feB5RrO
+	 XFVqe3j+Ef+Dg==
+Message-ID: <sashiko-outbox-267374@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] clk: qcom: dispcc-sm8550: enable byte/pixel RCG
+ parents
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213223643.15250-4-zy349931@163.com>
+References: <20261213223643.15250-1-zy349931@163.com>
+ <20261213223643.15250-4-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,186 +61,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Sun, 13 Dec 2026 22:47:32 +0000
 
-On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> The MT6685 RTC differs from the MT6397 family in a few ways:
-> - its year counter starts in 1968, as set by the vendor software that may
->   share it, instead of 1900;
-> - the alarm status in BBPU must be reset before the next alarm can fire;
-> - in one-shot mode, the alarm enable is cleared before the alarm
->   interrupt status latches, so the alarm never raises an interrupt.
-> 
-> Add SoC data for these.
-> 
-> No functional change for the existing PMICs.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
->  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
->  2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-> index 5bac0836f4fe..840617635640 100644
-> --- a/drivers/rtc/rtc-mt6397.c
-> +++ b/drivers/rtc/rtc-mt6397.c
-> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
->  	return ret;
->  }
->  
-> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
-> +{
-> +	int ret;
-> +
-> +	if (!rtc->data->reset_alarm_status)
-> +		return 0;
-> +
-> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return mtk_rtc_write_trigger(rtc);
-> +}
-> +
->  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  {
->  	struct mt6397_rtc *rtc = data;
-> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
->  				 irqen) == 0)
->  			mtk_rtc_write_trigger(rtc);
-> +		mtk_rtc_reset_alarm_status(rtc);
->  		mutex_unlock(&rtc->lock);
->  
->  		return IRQ_HANDLED;
-> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
->  	tm->tm_mday = data[RTC_OFFSET_DOM];
->  	tm->tm_wday = data[RTC_OFFSET_DOW];
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR];
-> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: qcom: CLK_IGNORE_UNUSED on SM8550 byte/pixel RCGs fails
+  to protect PLLs
+- [Medium] clk: qcom: CLK_OPS_PARENT_ENABLE triggers refcount underflow
+  when PHY is off
+--
 
-No, use start-year in your device tree.
+commit 56c872ecd5649a1874ce00a5840b5a1c479daf71
+Author: Yong Zhang <zy349931@163.com>
 
->  
->  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
->  exit:
-> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
->  	data[RTC_OFFSET_DOM] = tm->tm_mday;
->  	data[RTC_OFFSET_DOW] = tm->tm_wday;
->  	data[RTC_OFFSET_MTH] = tm->tm_mon;
-> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
-> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
->  
->  	mutex_lock(&rtc->lock);
->  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
->  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-> +		      rtc->data->year_offset;
->  
->  	tm->tm_mon--;
->  
-> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
->  				(tm->tm_mon & RTC_AL_MTH_MASK));
->  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
-> -				(tm->tm_year & RTC_AL_YEA_MASK));
-> +				((tm->tm_year - rtc->data->year_offset) &
-> +				 RTC_AL_YEA_MASK));
->  
->  	if (alm->enabled) {
->  		ret = regmap_bulk_write(rtc->regmap,
-> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  		ret = regmap_update_bits(rtc->regmap,
->  					 rtc->addr_base + RTC_IRQ_EN,
->  					 RTC_IRQ_EN_ONESHOT_AL,
-> -					 RTC_IRQ_EN_ONESHOT_AL);
-> +					 rtc->data->alarm_no_oneshot ?
-> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
->  		if (ret < 0)
->  			goto exit;
->  	} else {
-> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	rtc->regmap = mt6397_chip->regmap;
->  	mutex_init(&rtc->lock);
->  
-> +	ret = mtk_rtc_reset_alarm_status(rtc);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
-> +
->  	platform_set_drvdata(pdev, rtc);
->  
->  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	device_init_wakeup(&pdev->dev, true);
->  
->  	rtc->rtc_dev->ops = &mtk_rtc_ops;
-> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> -	rtc->rtc_dev->set_start_time = true;
-> +	if (rtc->data->year_offset) {
-> +		/* 7 bit year counter starting in 1900 + year_offset */
-> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-> +						   1, 1, 0, 0, 0);
-> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-> +						   12, 31, 23, 59, 59);
-> +	} else {
-> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> +		rtc->rtc_dev->set_start_time = true;
-> +	}
->  
->  	ret = devm_rtc_register_device(rtc->rtc_dev);
->  	if (ret)
-> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-> index 0f43ae61af52..019e473d6b09 100644
-> --- a/include/linux/mfd/mt6397/rtc.h
-> +++ b/include/linux/mfd/mt6397/rtc.h
-> @@ -15,6 +15,8 @@
->  #include <linux/rtc.h>
->  
->  #define RTC_BBPU               0x0000
-> +#define RTC_BBPU_PWREN         BIT(0)
-> +#define RTC_BBPU_RESET_AL      BIT(3)
->  #define RTC_BBPU_CBUSY         BIT(6)
->  #define RTC_BBPU_KEY            (0x43 << 8)
->  
-> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
->  
->  struct mtk_rtc_data {
->  	u32                     wrtgr;
-> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-> +	int                     year_offset;
-> +	/* The alarm status in BBPU must be reset before the next alarm */
-> +	bool                    reset_alarm_status;
-> +	/*
-> +	 * In one-shot mode the alarm enable is cleared before the alarm
-> +	 * interrupt status is latched, so no interrupt is ever raised
-> +	 */
-> +	bool                    alarm_no_oneshot;
->  	/* Spare bytes, if not the ones of the alarm registers */
->  	const struct mtk_rtc_spare *spares;
->  	unsigned int            num_spares;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+clk: qcom: dispcc-sm8550: enable byte/pixel RCG parents
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+This commit adds CLK_OPS_PARENT_ENABLE and CLK_IGNORE_UNUSED to the four
+SM8550 DISPCC byte and pixel RCGs (disp_cc_mdss_byte0_clk_src,
+disp_cc_mdss_byte1_clk_src, disp_cc_mdss_pclk0_clk_src, and
+disp_cc_mdss_pclk1_clk_src).
+
+> diff --git a/drivers/clk/qcom/dispcc-sm8550.c b/drivers/clk/qcom/dispcc-s=
+m8550.c
+> index 030fc7ef1fbff..cc668097aa3a3 100644
+> --- a/drivers/clk/qcom/dispcc-sm8550.c
+> +++ b/drivers/clk/qcom/dispcc-sm8550.c
+> @@ -308,7 +308,8 @@ static struct clk_rcg2 disp_cc_mdss_byte0_clk_src =3D=
+ {
+>  		.name =3D "disp_cc_mdss_byte0_clk_src",
+>  		.parent_data =3D disp_cc_parent_data_2,
+>  		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_2),
+> -		.flags =3D CLK_SET_RATE_PARENT,
+> +		.flags =3D CLK_SET_RATE_PARENT | CLK_OPS_PARENT_ENABLE |
+> +			 CLK_IGNORE_UNUSED,
+>  		.ops =3D &clk_byte2_ops,
+>  	},
+>  };
+
+[Severity: Medium]
+Does CLK_IGNORE_UNUSED on these four byte and pixel RCGs actually protect
+their parent DSI PHY PLLs during clk_disable_unused()?
+
+Neither clk_byte2_ops nor clk_pixel_ops implements disable or unprepare
+callbacks, so CLK_IGNORE_UNUSED has nothing to suppress on the RCGs
+themselves.  More importantly, clk_disable_unused_subtree() still enables
+and disables the parent when CLK_OPS_PARENT_ENABLE is set:
+
+drivers/clk/clk.c:clk_disable_unused_subtree() {
+    ...
+	if (core->flags & CLK_OPS_PARENT_ENABLE)
+		clk_core_prepare_enable(core->parent);
+
+	flags =3D clk_enable_lock();
+
+	if (core->enable_count)
+		goto unlock_out;
+
+	if (core->flags & CLK_IGNORE_UNUSED)
+		goto unlock_out;
+    ...
+unlock_out:
+	clk_enable_unlock(flags);
+	if (core->flags & CLK_OPS_PARENT_ENABLE)
+		clk_core_disable_unprepare(core->parent);
+}
+
+When the bootloader leaves a DSI PHY PLL active before DRM probes, this
+bumps the parent's prepare_count to 1 (pulsing PHY digital reset in
+dsi_pll_7nm_vco_prepare()) and drops it back to 0, running
+dsi_pll_7nm_vco_unprepare() and powering down the active PLL.
+
+If the parent DSI PHY is unpowered instead, dsi_pll_7nm_lock_status()
+busy-waits atomically for 5 ms per RCG under prepare_lock.  Avoiding
+parent toggling in clk_disable_unused() would need a fix in
+clk_disable_unused_subtree() rather than adding CLK_IGNORE_UNUSED here.
+
+[Severity: Medium]
+Can setting CLK_OPS_PARENT_ENABLE on these four RCGs trigger clock
+refcount underflow warnings when the DSI PHY is unpowered?
+
+With an older DTB that still sets assigned-clock-parents on the DSI nodes
+(prior to commit "arm64: dts: qcom: reparent the DSI link clocks at
+runtime"), of_clk_set_defaults() calls clk_set_parent() during probe
+before msm_dsi_phy_enable() powers the PHY.
+
+In __clk_set_parent_before(), clk_core_prepare_enable(parent) ignores its
+return value, so when dsi_pll_7nm_vco_prepare() fails with -ETIMEDOUT,
+prepare_count and enable_count stay 0.  __clk_set_parent_after() then
+calls clk_core_disable_unprepare(parent) unconditionally.
+
+That hits the zero-refcount WARN()s in clk_core_disable() and
+clk_core_unprepare().  The same unchecked prepare_enable/disable pair also
+runs in clk_change_rate() and clk_disable_unused_subtree().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223643.1525=
+0-1-zy349931@163.com?part=3D3
