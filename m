@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797121038;
-	b=0RSDi7rKF99iMKgcPMgcWCsHwZvuzjFF7qdvp8zgR361yJZ9jvs03d1AbmDJQIVuj5y7
-	 PVWmX5l5/gswvmdJR6+kmVcNmZNfV4hfILydZWK1MjYMtrwMpcH4h3dDK78pTEcSk1c9L
-	 Z88d09KTTzmtkr5Np+K1FQdPtrzMbQTX//TWZrBYg6VuNeJ/b4bUZvBE+fp7fHBJy1+N1
-	 4W+4jJWetOwl91p3N5Y+NqvtLkgTrSr/lQv7raeb6Ri/SFnENPaj+doH4ANBydM2ZjMSm
-	 CQc5qIb8uYKo0h7M+QKBgKqEwUuFQhVE/yfqavI+pOTlIlzy+tDYErj0+qnhHzyaPhg==
+	t=1797121088;
+	b=mhCuVrGOWvSLqAsrct6yiulkt/FmaouhbEUawgyF8jppg8jt7Iyzu5HcuTcnO/u8icXr
+	 GLx2tN/7NyUT2t4tTDveH8tKU7lL2N0r+twpwE9qTuB7zt8CorNuNWJPJ3rUKiCiIO4wM
+	 8v91dp7ZCMCLwzy5tz1xvQ5RKXW4AyrvAcVYmCHYka2sWMHJm7CNkJV+A3MVNwV17h44y
+	 egOOlXI8AMITDeUMOw6lYQGqWnIZd4xF6XnMXc2wHJ7/0OefpYIigRTkrOpR0Hj3XFMmK
+	 wm3puiS1xSvmC+Pq6XjsxcrSTJD7iH7PhAcBoZKLvv3aMQAY6karQgcg9bQ+oLF7hIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=q+zc2cScQnh712rYj017auM3Gziol9BVQD1rBvclfZI=;
-	b=cvIhGDYEsxdHoTkFDQIAtyCAgNDDytrKvzUy7PVLZFFTnrRnFfouRkaOCzLjsGp6gHPb
-	 XpO1XLeLxDy9VEkHebdK8rS9nkA55n5Bij/CXT2oqXYqbi93gGAkk55pOdLFqYRTusxX2
-	 TQGiZdi7755+HEYYRG/9g4P+y5b7eWFVwBOoq7yHvz6oWnkg5Mw+HLwbnAgbRqapVy8bE
-	 CeCG7Z51OICO+BDaHaE7VnwylOgF2TK8R1zsRdkDu40lso9j57xct1UYFEBLG6wJrM4dK
-	 M6D72lHMyIO8ql8VDuEySA+HAUN0XbQzcC+VyAQCPygdGU9Sa3irGgp5ejLWc6apAzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121088;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K08R8N+4Ws6JWG3oqGSge3VZvHh2v4Y06yLu7UbRAmA=;
+	b=UKqpWX62mYBVM7vk8xnG67w2cHryKL8/yesVYWUuTJhqBkikLWY5sqmKsDh6N0S6O3V+
+	 Wodea9q1ed3I03SUTu2ye1Dyhgx4GvaVcvAwIv3jcdjNP4wlxzFyZJhwn/EzEqlblhfPW
+	 YhnN/6JXg+HRlh+ymNzj2b6FYNagVZoMYJdPTcVIO5raM09LtGvWImY+trYDX2pPL/jgw
+	 Ivn66G6ZfiEjnApdd/DjABy66HKxXYZPQSrSveEBJW62/f0Z46mzBm8J3EdGmzHh0z+Bd
+	 3stXGdbU9raW61tn8hQn+LBN2r8yzuLszEMey+d1KCUxpJKUW2tAVZx1+xLJKHUWHVQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KB5Ngyq5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h8r//k80";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D02606A31D;
+	Sun, 13 Dec 2026 00:18:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8r//k80
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797121088;
+	b=EYNudigAvBnODYnWgm36LnFkZOBup3pPbVA0d0L4YxgiIa2HlAKW3SuuaimIg9Dju6L6
+	 44R17NyBGOiyry6JUD0teqKSKjKneDdd7xqMCgiP256SjAddMdOVd51coh3xw9UOOzSXn
+	 9j596ibhrM9xF7OcQyxlkqapm8dLi6gJlmh67V86Qbwu0v9iehLdyNnvm1dIQ7zTJ6v43
+	 C4eIMUcY3q07LNw0A02MxZ/j3IAQtv4GzG5wXYQiof47NOCCr9+IEp4UjdBHpgH+jhe8b
+	 15Y0Qeakx/cUHH8eG/9oQ6SlZHrfgv+AF8JY4Wst0bZN9BU52hqaIbsoDFSjaZR4S7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797121088;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K08R8N+4Ws6JWG3oqGSge3VZvHh2v4Y06yLu7UbRAmA=;
+	b=CMbX1NbGLgbWj1WXmlRyAVr7DHIu7Kova/GRKwhuWhc4lJz2ksD1MUuLF9ZtfcF9pivC
+	 zDK2dKQ1mnBCa6HUlinTBahUg8OEt+glD9dmBf//zKTm85j+V+17i/3pZ/uHOCq7xjKBw
+	 AyfU1xRLlHnav8Es1a4ymdk+lQ2AKxRElmuu+0+qD1oq+aeomseVFDUJwTd7PZ1nDPjji
+	 Al/SZP36VSeowr7Tpsk3Z8+dCNji+tMOVJk5QKF9mnFKv1yqG9gci+cQOkgacne22vpbB
+	 2YqMnWQ8/wcOYc25m8uzhOHQeschmMrKJ2GhMr4iOfmlNZ+eFlF6s8DJhXahHK2uF0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F13B606A31A
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 00:17:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F13B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KB5Ngyq5
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b6fc6923f7so21602497b3.3
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 16:17:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797121037; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ShX1o9FqtfldbHaSMNp6SNwWFvRVpDK5pPYuYLrrkUVe2ekZFBAx5bnJesHB6N4cxA
-         vRGIpDDcqMxZFGTDMKd/4V/bh48BhInwV3wo0PrXvSnDPN73m/lIC9FW8BKWy/vuc+q3
-         iClALjz6hheUv3Y/Z6QN1KRkh8iKJ3jpFeWIY3t+RSroF5/YlahYpov1OT3DXa+FIIR2
-         YEkIdBiDY9UsQ+9Jjnr+T3QJifUpNn8751BEgJtg2W18VFz8fzYoaC4uMKQYVeHW1/ou
-         aYW4ZkGqPdyfAW3k163BrhRGlM4I8zmMPdiQNE3U3K3YlYIvzIAOZZ7e4BJN9qP75lrG
-         l5/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=q+zc2cScQnh712rYj017auM3Gziol9BVQD1rBvclfZI=;
-        fh=dkx16dAxI+/v/4os7/FfjkHc5RMYeZFGHD2k/oMwlq4=;
-        b=heO5i126ZaNmVX/L87mx5bSU5mf4/BMsIdIlhdcKnrvNObjweFKdRdjne1mImPq44x
-         HV9TbadYLqWhOOAC9LWTKXvXhsKQjtj/iUpIAW8Ip7YAHLxfG4tftQ+Z1m0HSD9dRgnt
-         SR3jgAGkYPGtbshWUwbr8Sx4NK3x1BQIhr5fOp7+o3zL5YZKyDdxaFckbgRmqq12e+C5
-         hU6Q/IbGfmz1pawJ4NYAqMLBbQQhWB7ZYsPpUebTu3zVLFPcRya40Itz/r9jVvcJfi7M
-         PdkdamAD8eyoTf/RajM3V/I54mGuBJR1dNlC5g0r8tEGb9MzGvJDeVeqAwVasVjpLKNL
-         3xbw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797121037; x=1797725837; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q+zc2cScQnh712rYj017auM3Gziol9BVQD1rBvclfZI=;
-        b=KB5Ngyq5nkXBIJuT2ZFIDcToT/2GQRDqbuSzNibyITqH3Qt3HZ6HHdXJpUQXizIUMX
-         XUn8KER9ag9Ych5S64SJ7Qiq71KngH9WCMBBsjJaU+g5ucoq5bPTCcx4kC6aNp3pEPHX
-         6o32fERT9J0FT8FS4tJPret0vfzxjTpCOQB1mslXFLGjk54zEGDCqIZivIf+GH1yhXUn
-         w02jP4KV0fQ8WnWS6PoXfwKRWDt2R+Y9IbMXM3zQTT1n6A/Qs8jTVKJ3UOW5/YyW7iZC
-         dAdCg2ZhyMbNeypHSGsnwIV/TYHmn7zjmB6pNUlkTT9D5ybTkMN42O4Sw5To1QSBV+tG
-         94pQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797121037; x=1797725837;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q+zc2cScQnh712rYj017auM3Gziol9BVQD1rBvclfZI=;
-        b=m5FXzJ/b6tvEgpR8Vrf6N2lUbUqYwwSy2vVtEYZU8he1VDUH0a+DOykZ8QFnr8lUDv
-         9CXCGM56U4ebJ4Rek8LnV+g3KbSl+1rki4Hy/V8oQKsDWqOnbzFyoldGTzITm1fEd9k4
-         OtbSCe7RdhJsiWRaPgYqTKc3/ezS5WYGeqMbKEkVm1Zm8nveqPF+f9TZ2AGZjKSDzjmm
-         mnc85jUVvuFA5XpzZN28rXqX+yB+bRE/wKPQjCQ9s7YW/wa9iRIeERjMZvSbPTYErWuc
-         c+k+wyTjUc2W0Fc3bsfDTjLisQwchSGhZ5sQA8rfmK8uzFCakSpDJmaIufMg14Mtofza
-         o2Pw==
-X-Forwarded-Encrypted: i=1; AL+hErHowiaN1LNlVN3dvoJirNkQWTDxliOgxkiTjv5vT70NKPnyco3QtrXxgbCALzVylDLLP1wit+PPWmGr@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRHSEq3Xx/RcXZTUcGNcng5w8zNzfctyKhrV0pJ8oH2maSp2FK
-	ew/5/LaGs3FrKXaOeX4iT4nqqZKM78JMvvtC6lOnYCIsBU4GQl7rzsGLlDpxlpV1+mMMgcAru5M
-	wbKKcA6d4T6quEjJHb5CQyh93mWi6LlY=
-X-Gm-Gg: AZFdTZc+ojSXyjVvE6lda87MBmCNEar5qYTyfJZAbBYu1Bjcve7jvuW3RyJqu7xBhF+
-	NfVGQ5TZwrH0tsqMyL5HskA1jZNs99jw7dRSgoUre1usrP+qC8f4BDYugbG2CtMc3nr8209N45n
-	ohFdkZaBH2LsF74VmZCQgxxpDULFaKZk0cI6/EoW013UHDgG3kK+qM838brA92j7goxmb40UdMJ
-	JQIMhH/B5r2RZe+uGXL3FCUTHvfrU3iQN2Qnp0LzMfRrVC4jheEwk9shkVxGNT0WfGKK5B3AQc1
-	SctG+XgUXOPiFxUnkccL/2c4LGUH0aTBfrXBfj8+wlMMXwsrz9JDqpx50QN4ET+DvkwkzHtO0q/
-	hIfrUpNWhGUSwfKi2ehm0Hcg4LXaP+wByapwN0/EUYQeGfhQnQFuAQim5W0RL/0B7XLNNqo0RNf
-	/+BmpxFUiGkT/MHkNpRAhXTTOl/pA2gT85tw+qVPaReGHQXuWYbWH6AyspC46AF4YDOBwo0G90x
-	8le2XN+CJAvfZYPa9GufQAHVpIcGKUJHJWZWumT/3vRmmBx2oTsZ/lTxQQ2nMo=
-X-Received: by 2002:a05:690c:7001:b0:8b7:1e3d:ae7e with SMTP id
- 00721157ae682-8b77277c948mr11121877b3.67.1797121037301; Sat, 12 Dec 2026
- 16:17:17 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 12 Dec 2026 16:17:16 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 12 Dec 2026 19:16:33 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 6144D1F01563;
+	Sun, 13 Dec 2026 00:18:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797121088;
+	bh=K08R8N+4Ws6JWG3oqGSge3VZvHh2v4Y06yLu7UbRAmA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=h8r//k80P9DH0lXkHHsGmGTyF4s5JxAqbd6foSqvweF3QIrKIREEwf3+Vgt9YxKt2
+	 ub08Hw5/T/S0VWKG2T6YDzisR9xNgnqeZzSyaxckJVccA/NZem9zU18OjCmOFBUUKS
+	 hiQp5cnLXH1g03T25vuICOkTgjaaXczMWSv7c6HZrXwm3e9iWeX1yLmEebUjEZgZ2j
+	 q43FZF1PrW5PHxT1/ld71VC4eRvxFPnOm0SlB4+gl/eL6k0ktP6kBtJV0cFrYDJAhn
+	 4jmGJWkr+AciwpnsKWiU4hKGngSrCZ0U4uyArbPm7VGxeoztmknUywVdqa5A25Wcll
+	 v9x0N8GR+bmaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DD80653143;
+	Sun, 13 Dec 2026 00:18:06 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 00:17:57 +0000
+Subject: [PATCH RFC net-next v5 1/6] net: ethernet: mtk_eth_soc: honour the
+ RX checksum feature flag
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,46 +83,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Sat, 12 Dec 2026 19:16:32 -0500
-From: dormancygrace@gmail.com
-In-Reply-To: <sashiko-outbox-266086@kernel.org>
-References: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
- <20261211-mt7620-ethernet-rfc-20261208-v4-2-9c7c415f278f@gmail.com> <sashiko-outbox-266086@kernel.org>
-Date: Sat, 12 Dec 2026 16:17:16 -0800
-X-Gm-Features: Aa3M54rQ7JzNTme3gV1jmxW7INwfoYVajfP1rtV7D_lKf3YYraHNoh0EzI9bS4A
-Message-ID: <CAKb52UT72svuAKvpVZYeGXcpm6o+3DxA+xsirOAcGBy47jauWg@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next v4 2/5] net: ethernet: mtk_eth_soc: let
- unregister_netdev() stop MACs on removal
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-mt7620-ethernet-rfc-20261208-v5-1-a301d5ab45d2@gmail.com>
+References: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
+In-Reply-To: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Russell King <linux@armlinux.org.uk>, Sean Wang <sean.wang@mediatek.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, 
+ Nelson Chang <nelson.chang@mediatek.com>, Ho Jie Feng <hjf3108@gmail.com>, 
+ Alex Guo <alexguo1023@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797121085; l=3284;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=Cyv5cxsP3V0tSs9JrMh4voXtbcH+IUIvYPjPgmxaxFw=;
+ b=isXX7Mk53aGp4zUEcrCAZh8cYBJiGOomMKywgh7DFehxWDlVP+tTHeXB4sHpBjvQtMgr+q2S9
+ nEbgsrlmhzrApO81gePJiaJZwM1AYoqmsDT/jRrNbMjDaoxotgl0CZ3
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-> Can sequential unregister_netdev() calls in mtk_unreg_dev() deadlock removal
-> on multi-MAC SoCs when more than one MAC is up?
+mtk_poll_rx() marks a frame CHECKSUM_UNNECESSARY whenever the receive
+descriptor reports a valid L4 checksum, including after the user has
+cleared NETIF_F_RXCSUM. NETIF_F_RXCSUM is part of hw_features on every
+supported SoC, so it can be toggled, but turning it off has no effect.
 
-The ordering is wrong. The first ndo_uninit can mask the shared
-interrupts while a second MAC still holds the DMA reference. In v5
-I queue all registered MACs under RTNL and unregister them together,
-including on partial probe failure. The last close can then release
-the rings before any ndo_uninit runs.
+Only trust the descriptor bit while the feature is enabled. HW LRO
+relies on the transport checksum result for aggregated frames. Keep
+both features enabled while a flow is programmed. Otherwise clear LRO
+when RX checksumming is disabled and only accept new rules when LRO
+is active. Deleting a rule remains possible.
 
-> Does calling mtk_wed_exit() after mtk_free_dev(eth) introduce a use-after-free
-> regression on eth->netdev[]?
+The checksum issue was found by code inspection with OpenAI Codex.
+Sashiko pointed out the LRO dependency. A host test exercised the
+extracted feature and rule callbacks with and without active rules.
+On a ZBT WE826-T2 (MT7620A) with the rest of the series and DSA, I
+toggled RX checksumming with ethtool. In each mode a UDP socket
+received three valid IPv4 datagrams and none of three with a bad
+checksum.
 
-Yes. I moved WED teardown ahead of freeing the MACs. An attach can
-also drop its RCU read lock before looking up the hardware, so I
-serialize the lookup and removal with hw_lock in a separate patch.
-WED is published only after the MACs have registered. This addresses
-the lookup race. The lifetime of already attached WLAN clients is
-a separate issue.
+In a separate instrumented build on the same board I sampled eight
+descriptors with the L4-valid bit set per mode before GRO. All eight
+frames had CHECKSUM_UNNECESSARY with RX checksumming on and none
+had it with RX checksumming off. No pre-fix packet loss was
+reproduced. No HW LRO or kernel selftest was run.
 
-I tested unbind and rebind with the conduit up and down on MT7620A.
-It has one MAC and no WED, so I could not reproduce the multi-MAC
-hang or the WED race on hardware.
+Fixes: ee40681037c0 ("net: ethernet: mediatek: add HW LRO functions of PDMA RX rings")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Thanks,
-Gleb
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index ba0ba0e89309..37c68311a7f4 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2387,7 +2387,8 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+ 			rxdcsum = &trxd.rxd4;
+ 		}
+ 
+-		if (*rxdcsum & eth->soc->rx.dma_l4_valid)
++		if ((READ_ONCE(netdev->features) & NETIF_F_RXCSUM) &&
++		    (*rxdcsum & eth->soc->rx.dma_l4_valid))
+ 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 		else
+ 			skb_checksum_none_assert(skb);
+@@ -3227,16 +3228,14 @@ static int mtk_hwlro_get_fdir_all(struct net_device *dev,
+ static netdev_features_t mtk_fix_features(struct net_device *dev,
+ 					  netdev_features_t features)
+ {
+-	if (!(features & NETIF_F_LRO)) {
+-		struct mtk_mac *mac = netdev_priv(dev);
+-		int ip_cnt = mtk_hwlro_get_ip_cnt(mac);
++	struct mtk_mac *mac = netdev_priv(dev);
+ 
+-		if (ip_cnt) {
+-			netdev_info(dev, "RX flow is programmed, LRO should keep on\n");
++	/* Aggregated frames rely on the hardware checksum result. */
++	if (mac->hwlro_ip_cnt)
++		return features | NETIF_F_LRO | NETIF_F_RXCSUM;
+ 
+-			features |= NETIF_F_LRO;
+-		}
+-	}
++	if (!(features & NETIF_F_RXCSUM))
++		features &= ~NETIF_F_LRO;
+ 
+ 	return features;
+ }
+@@ -4750,7 +4749,7 @@ static int mtk_set_rxnfc(struct net_device *dev, struct ethtool_rxnfc *cmd)
+ 
+ 	switch (cmd->cmd) {
+ 	case ETHTOOL_SRXCLSRLINS:
+-		if (dev->hw_features & NETIF_F_LRO)
++		if (dev->features & NETIF_F_LRO)
+ 			ret = mtk_hwlro_add_ipaddr(dev, cmd);
+ 		break;
+ 	case ETHTOOL_SRXCLSRLDEL:
+
+-- 
+2.53.0
+
+
