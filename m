@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153571;
-	b=uvc+VDmPkdUaoAUOUJdw2wxMQVMc4pxO1gTWg09kLHG94+DuDlrsetdZWKsQf14dBp79
-	 js2NUGs5rUfEMKUvXpIEXilTtW0dlz6DKHh2z0uEPsNO/J0yet37XgV/KCtlcoStBOPC0
-	 Y2C3pN2x19OnnMS8EtthPY+xKZd4SeatTyhr+4HalilH8HvUquJqJnHnki2K3leRnqZ0E
-	 jmScadnv0INe41g2SwJebKOneW4S9L3P/70xTBc7JyQsMpxHgr54j4iJdCCP9oz2zEPQ6
-	 jPRfHOBhXhYD6GAAbw8VQuKmiYFSs8IQFbsueKGQMFkMFkjNyEpIBdHqTmXqIAmlZTg==
+	t=1797153591;
+	b=mWNpcuwobZTRqQINPOsfRIM/FBk65ChYb1nkkEhEa0p5HntZyApjX0nVJBFfX3BCYuws
+	 zKvLTB/F/GT+gws9QV+hYkcjuN2+/MVqzCeiSXMjXMaSXXXP869e6/wDSp9Xnt4NBt2xz
+	 Rb973ExX5Zw0P3qQy1dKMkgoxWavcidauG3LYId88hG5FuG3GEdG84xL8NC3GF/m4lNW1
+	 hc29TuxLxe686U4Z+LTNPPPLTUS++eXfSNXGoXrnAi3f4mfW1lWhtDAeAkKcATqW3NxWy
+	 IOshlBp/JA7kUiEDks9MsXpYUdeljpGaw8I/LmqdXMzkh5uX+J4+ebEdWEzK3EgU82w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153591;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
-	b=BguuR4w4XPY/j3gdtjJU4i9s8SiD5bhsfwvfMFQumywSerQcgOIDbAPeCteO3cTZs3MG
-	 KmdNKSIrs2vyKYIKmQlB/VHrHlyiDVqv+q419knIA679Fm8vpgpqPEuLs2wXPAUKZ0VwB
-	 DFQR1ZxeU+GwrbRXQXUcDyB5okPBDqjXea2wZN037EwL9GY8lXCkn1C+w5xlJ0uZSr75m
-	 VLY60WHw79NPpzEM9I+ev7WH4hnxD87QL53xNo/ZdyQYLdMmicvZ4Pktaw7pc+tYzcjpf
-	 v1BprciNCR35UR5mZKYMIo2lSphT8q6ytVakCZPjqNlth92kuYu9D2KHhAwOL7VvTNw==
+	bh=ZTJcMNlRuzmITWpAICYq7kP+O5byPyFd4WBCVMV1bzg=;
+	b=ROhuiugXKiwWlVs4pyASj7K7tP0BnwGnBz6m9dZQKcr8xhCniD4yaWPQwBkmqYHaauMn
+	 QONM3qvYr5qP3LyRAvxwNHiPO65Fcm+P3bRImUrGzFe3U8m7O4TyzDzqbG1PyPR3irtQS
+	 QnzIi3NS3lZb0TEr7BDFCXj1oqqhg1XeY8S1XlvzBFTzGJMF7PXhqLc7gfxMxDSLMOCgE
+	 mq+aAX2rvZkuwUWywRmhU8VhV/3usBqYA/rwTOuJ1ZVOqeW9e2hYJ03E3zFO9tkzaWIia
+	 McB4R/RssotnRLdQ57Uu4xy/UaYKVI7sL0hMESgWMmCAQ+N2tKZ5UfuwWEYHsjSqN+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QS6JAZX1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A4F606A338;
-	Sun, 13 Dec 2026 09:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A147606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23401F00936;
-	Sun, 13 Dec 2026 09:19:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QS6JAZX1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047DF1F01563;
+	Sun, 13 Dec 2026 09:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153571;
-	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
+	s=k20260515; t=1797153590;
+	bh=ZTJcMNlRuzmITWpAICYq7kP+O5byPyFd4WBCVMV1bzg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dyM+RtzdPHPOkNntU7TrUzqjbaY6KgrK91mb6HEaX20uth13Atwc7qJPMk+74zD2T
-	 SHmXcUmR0E2wp5vpT3gU1pCNaI1qy0PEFYkJfgFn4Be84i4BlYtdKvPq/70aOfWnns
-	 CQc4Cs5gj+lWqVNyu4RUD94Hb74DtgdFLKBivQ1M6EmdRxCeaMrgKLZrmT05E87xBI
-	 w00EET2FhivNRrJrlxvCQ6DR0aFFSQV1xB9IpC7L7Q+OYrpRDeAW85UVy1KqcOsVig
-	 q9QbS6FciTyjxRRh6wrugJbOhtdWeoTSe3HT5QNH2qC27cVKXc6/dbtPFqxOMUrmOH
-	 4mfGT5t7o4dDA==
-Message-ID: <sashiko-outbox-266536@kernel.org>
+	b=QS6JAZX1zKdfesf/SlXn9A7MoWHXJK6qKmWoij6uzMgJsi1GIr4sQT/Bxgv3fLzc6
+	 0/mdUlPO4RlEIW24uHgsGhlUcid9SUZogOrmDjlUW9KtIJX2glqijH+rR1nmRL4zn8
+	 rT1xQKRYPEuti9rbVsh1hyIApo8quXNKBHF1RdoewYKIsR6FFMWdFm1DfKglxwO7uv
+	 qndW8v+WCZmTNSEsxrJjEbfQ+0C3t94uwKXM/yPmpRk3bhGQOwvTACKFVRaZjFadvd
+	 YOvqU2sT2gV/k5qNVbcQoER7eC4Lmf9ajJYY9hAABxy5eNd0gQz+cU+9IRdqUaf/Mq
+	 +NnCmFEzbYTow==
+Message-ID: <sashiko-outbox-266537@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/11] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Subject: Re: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI
+ to the variant
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+ <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,83 +61,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:19:30 +0000
+Date: Sun, 13 Dec 2026 09:19:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: mfd: mediatek,mt6375 requires board-wired child
-  nodes
-- [Low] dt-bindings: power: supply: mt6375-gauge pullup/pulldown-ohm
-  lack uint32 type
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pmdomain: mediatek: mtk-mfg: unlocked reinit_completion() and
+  rx_data race
 --
 
-commit 455c513545860b61e919f241499c36898d22ea3b
+commit 06f0b0063d65d00375abff754cb2fce0fb63894a
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+pmdomain: mediatek: mtk-mfg: Move the firmware ABI to the variant
 
-This commit adds the Device Tree binding schema for the MediaTek MT6375
-SubPMIC MFD and a header defining its ADC channel indices.
+This commit moves the GPUEB IPI operations and shared memory offsets into
+struct mtk_mfg_variant, factors out IPI send and wait into
+mtk_mfg_ipi_xfer(), and reinitializes rx_done before sending each request.
 
-> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b=
-/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
-> new file mode 100644
-> index 0000000000000..cdc0e4ed5a338
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
-> @@ -0,0 +1,152 @@
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-controller
-> +  - "#interrupt-cells"
-> +  - adc
-> +  - charger
-> +  - gauge
-> +  - tcpc
-
-[Severity: Low]
-Should adc, charger, gauge, and tcpc be listed under required here?
-
-The referenced child bindings mandate board-level hardware:
-mediatek,mt6375-charger.yaml requires monitored-battery,
-mediatek,mt6375-gauge.yaml requires monitored-battery and
-shunt-resistor-micro-ohms, and mediatek,mt6375-tcpc.yaml requires connector.
-
-Requiring all of these children prevents a board that omits one of those
-functions (for example, using an external TCPC) from passing dtbs_check
-without fabricating nonexistent nodes.  Keeping only the parent MFD
-properties in required, as in mediatek,mt6360.yaml, avoids this constraint.
+> diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdom=
+ain/mediatek/mtk-mfg-pmdomain.c
+> index a52e71b3912af..8607da69caf4e 100644
+> --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
 
 [ ... ]
 
-> +            gauge {
-> +                compatible =3D "mediatek,mt6375-gauge";
-> +                io-channels =3D <&mt6375_adc MT6375_ADC_VBAT>,
-> +                              <&mt6375_adc MT6375_ADC_BATON>,
-> +                              <&mt6375_adc MT6375_ADC_BIF_VREF>;
-> +                io-channel-names =3D "vbat", "baton", "bif-vref";
-> +                monitored-battery =3D <&battery>;
-> +                shunt-resistor-micro-ohms =3D <2000>;
-> +                pullup-ohm =3D <12000>;
-> +                pulldown-ohm =3D <24000>;
+> @@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+>  	return 0;
+>  }
+> =20
+> +/* Send @msg on the gpufreq channel and wait for the reply to land in rx=
+_data */
+> +static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
+> +{
+> +	struct device *dev =3D &mfg->pdev->dev;
+> +	unsigned long wait;
+> +	int ret;
+> +
+> +	/*
+> +	 * A reply that arrived after a previous request timed out has already
+> +	 * completed rx_done: don't take it for the reply to this one.
+> +	 */
+> +	reinit_completion(&mfg->gf_mbox->rx_done);
+> +
+> +	ret =3D mbox_send_message(mfg->gf_mbox->ch, msg);
+> +	if (ret < 0) {
+> +		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
+> +		return ret;
+> +	}
+> +
+> +	wait =3D wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
+> +					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
+> +	if (!wait)
+> +		return -ETIMEDOUT;
+> +
+> +	return 0;
+> +}
 
-[Severity: Low]
-Do pullup-ohm and pulldown-ohm in mediatek,mt6375-gauge.yaml need an
-explicit uint32 type?
+[Severity: Medium]
+Can reinit_completion(&mfg->gf_mbox->rx_done) race with a late reply in
+mtk_mfg_mbox_rx_callback()?
 
-In commit "dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge",
-both properties lack a $ref.  Because property-units.yaml covers -ohms
-rather than singular -ohm, they remain untyped in JSON Schema and allow
-malformed non-uint32 values to pass validation unchecked.
+reinit_completion() writes rx_done.done without taking rx_done.wait.lock,
+while complete() in mtk_mfg_mbox_rx_callback() (invoked asynchronously from
+mtk_gpueb_mbox_thread() -> mbox_chan_received_data()) increments it under
+that lock.  When a previous request times out and its late reply arrives
+around reinit_completion(), the two race on rx_done.done, or the new
+request wakes immediately on the stale reply:
 
-Adding "$ref: /schemas/types.yaml#/definitions/uint32" to both properties,
-as in ntc-thermistor.yaml, enforces the expected type.
+CPU0 (mtk_mfg_send_ipi)           CPU1 (mtk_gpueb_mbox_thread)
+mtk_mfg_ipi_xfer()
+  reinit_completion(&rx_done)
+                                  mtk_mfg_mbox_rx_callback()  [late reply]
+                                    memcpy(rx_data, mssg, ...)
+                                    complete(&rx_done)  <-- data race
+  mbox_send_message(...)
+  wait_for_completion_timeout()   <-- wakes on stale reply
+msg =3D gf_mbox->rx_data
+                                  mtk_mfg_mbox_rx_callback()  [new reply]
+                                    memcpy(rx_data, ...)  <-- data race
+if (msg->u.return_value < 0)
+
+Once mtk_mfg_ipi_xfer() wakes on the stale reply, mtk_mfg_send_ipi() reads
+msg->u.return_value from gf_mbox->rx_data without locking while
+mtk_mfg_mbox_rx_callback() can concurrently overwrite rx_data when the real
+reply arrives, returning an erroneous IPI status or leaving rx_done
+signaled for the next transfer.
+
+Synchronizing request state and rx_data copies between mtk_mfg_ipi_xfer()
+and mtk_mfg_mbox_rx_callback() with a spinlock (ignoring replies when no
+request is active) would avoid both races.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-gpu-=
+v1-0-dce6149d3a96@yahoo.com?part=3D5
