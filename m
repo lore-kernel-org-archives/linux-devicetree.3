@@ -1,67 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178517;
-	b=a+9yKFddKqx1UXTN7tw61/u5MnrPYL6sTGOTg7F7DthDvXZDR3S0JFG+5zwo+Gm8CypU
-	 z0XW1Bbqwv2Hol2vHGxADqDAgbq+jBiip+UsCE1mBd+fbbPeYm7U2bUgMtuXaPvzGZUp7
-	 hRWjqiJvtf+uhHZoskrIIqcYW8YXkQxhxpoBjYrs2p7l6HJXHBOyMSoBI+nEShpXjii/9
-	 +WQ1BeT7kQqkdAhRU0/rCC/Q26iRw/1NIG1aXsN2LAP0ersErvpS9s/UzamcvpdptX23J
-	 OADaXGEN2/m8B9+jUmpu9/lUYRs00w6Od9SU0AuiQYTtEReB+ksKcWxQMSHYHRvBsYg==
+	t=1797178523;
+	b=fgqol5aXnTEcyH/vz3JQEEaFBS1DHhA+zB4CDYIUluvOAZ2mmjpMxP9Dp/90QgMSd1dH
+	 IhXxJB1RNmWgt/wNWneKxztBzHI3xeOddbt2sEv96TdpH0cJjdX83piCj9saqrWhv/MCu
+	 MBtHvNk94mLVdF/J/CmpT4ph2ES8XbJ7LanmdABzIh1/+9n6wsbORnL9HPfCq3vny7G7B
+	 ZfKbXdqZl9kYYIU4pJpDtrFm1N9iIXgbuRhzs8p0XtWgdLM7bb2NFbHoQJbYXvWzO420u
+	 QxhdWo2SN5pTk0AXfesX8fG7jW3SYoKyDsV564WbpG4FrA+44Fj5WwxYwEb9vGd2Xwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
-	b=ntxxH///MPtdRIUHisO9T/wbNcnzDYHCcOqJ96KOQJYTc0o1rbJhIb9D5Y7iqPVhsQ86
-	 +7c7+HD5H89ki0fJBK2qB8NvvFNdti+8+Kjn0d+/xtit1qujlmJW9ik9Tmn14Tnbn0oi5
-	 FZusWQ9G1nudmMst9KAzLWF3/HhSdMsX5TQIVonNn0IjhenFCcitiXvz4F7yR6ii8dCb6
-	 yYFQE0a0y+YYAjH5uoJ4PPNSINbfaisaiJ5/PPRftR4n0W8BxLUXXcFhb/pmqWRv1Dk5o
-	 ZbxTZDqmOQv/9QCoXxedZ5lM6DLQpoCXMlG/lW22N9ZCYT7l3rj/7VxPURs5UJbx2MQ==
+	bh=qZU4slambaF+rTknJ4gMM0gOhUGbjkc2EjPnRs5ef84=;
+	b=FjH5COhBhrUeANx5BgCcBz15+ySG06VYYjfk9gB9TlYT5bwNb6vKhnS/U2hVFX+A+T8T
+	 z+wvEZDb+PM5PBDsEstr9qaI70Go7/354nJgzBm1dBhIAbGO4OC9mtc6v+GVcIdBhS+YL
+	 QJFTwlRWjLxcKeaE+aNDCn6GhzTXIXG/j7k3zhrwXAou+KXewaAu8SkGjdLVi1W4VsvtY
+	 ym3ndiks3zUx96ZqnJGnfZuowg0Mxurv+pSXRRsuwY4jSc5K9a3cE9u7+upwt3yNBJiDU
+	 Zbh9gbqT6wghyCGssVRWmS3ZX+/BTYX0F7IiEFEkVslX9BgcCu/SF/xs7YEl5pLE/WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkWLyPuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B875D606A69A;
-	Sun, 13 Dec 2026 16:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCEA60A3820;
+	Sun, 13 Dec 2026 16:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirWj2eC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB4B1F00936;
-	Sun, 13 Dec 2026 16:15:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkWLyPuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B681F0156B;
+	Sun, 13 Dec 2026 16:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178517;
-	bh=PecQ6L4SKzchw/a7jTomEir43qiCooS8frEB4dMZA0M=;
+	s=k20260515; t=1797178522;
+	bh=qZU4slambaF+rTknJ4gMM0gOhUGbjkc2EjPnRs5ef84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FirWj2eCMR9UvJGXmaqWdmEXaDPhX4tKLfEe2b6tmgg4naQZ221M6WL72KAUnkGgI
-	 HfMcmsiKP4A4pbv5l3BkEO5UapQnSZ2kGMjl+KogGc7yv2ZpAzlwQ8zaByiKuxdjPj
-	 v8VsjBREm81OFV5kXsAaaUgzUKBe5pMJ3USiI/+8zSCzbsGH2Tb6JjHp9zre7vY1HP
-	 YBcWcFEd6/4jIup/XD87wUnQLqEDIpvILoReFLR5QC/x5bgXZ0PqE42180tBRyWUUG
-	 ByB87bMT/QzeDHrjGnhnqhxnrLYifAOECLr5Bh8OPVQid/rhTYqWScsXBM1nz8LAFR
-	 L9gQlpkIfYVSA==
+	b=CkWLyPuHDnpwy4LRECwNm49x1slfSXWS0ZFHOgJZunZpG1ugoJXeI7RDwI2Ch8/gu
+	 CHbdW5sKiN5qy+NXE8FwgehCY32h0OiB8Hu3yN+G1YfUVBzyhgS2NsrngSnKYa4niW
+	 5uCHoJqlsqbVpCpJBZa8qijCE68vjxVpQPQ4S4y2vVZRfbaU+9K0kjPamIyWwcIoEC
+	 UjSyHIX03Ll+lEHL7zKG5N5OCab6jh+TwzjdPuFhGdz0MHKGt8OkfmQ3npZcLbZJgo
+	 ouJM2TX27N7NPoLGJ4Jgqp6csBxI4SrKgcE6qbUJUguXuh3kSCDiNqNuz8W/dPT8+t
+	 eaDXAq9WI6ytw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Rob Herring <robh@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Oleg Keri <okerixx@gmail.com>
+	Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: (subset) [PATCH v6 0/3] platform/arm64: Lenovo Yoga Slim 7x Gen 11 embedded controller
-Date: Sun, 13 Dec 2026 10:14:48 -0600
-Message-ID: <179717849253.1234987.16791333777683901825.b4-ty@b4>
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v2 0/4] camcc-sm8750/eliza: Declare interconnect dependency for TITAN_TOP_GDSC
+Date: Sun, 13 Dec 2026 10:14:53 -0600
+Message-ID: <179717849266.1234987.3453862136081908954.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261014132315.4659-1-okerixx@gmail.com>
-References: <20261014132315.4659-1-okerixx@gmail.com>
+In-Reply-To: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
+References: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,22 +73,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 14 Oct 2026 15:23:12 +0200, Oleg Keri wrote:
-> The Lenovo Yoga Slim 7x Gen 11 is a Qualcomm Snapdragon X2 Elite (glymur)
-> laptop. It carries a Compal EF06 embedded controller on I2C at address
-> 0x70, which is the only source on this machine for the board thermistors,
-> the fan tachometer, the keyboard backlight, Fn-lock, and the mic-mute
-> and airplane-mode keys.
+On Thu, 03 Dec 2026 17:03:34 +0800, Wenmeng Liu wrote:
+> The TITAN_TOP GDSC hosts the camera NoC (camnoc). If MMNOC is left without
+> any client vote while TITAN_TOP is still on, MMNOC attempts a power
+> collapse while camnoc may still be active. The collapse then gets stuck,
+> and so does the MMNOC BCM, so any later bandwidth request through it times
+> out in RPMh:
 > 
-> Patch 1 documents the binding, patch 2 adds the driver, patch 3 adds the
-> node to the board.
+>   Error sending AMC RPMH requests (-110)
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: glymur-lenovo-yoga-slim7x: add the embedded controller
-      commit: b58098d4bf1f69d40452113c1c4743d7b23676e6
+[3/4] arm64: dts: qcom: sm8750: Add interconnects to camcc
+      commit: 8e5290b928cf8ac9d40cb398d57c388d7f815934
+[4/4] arm64: dts: qcom: eliza: Add interconnects to camcc
+      commit: 959c1c3804dcea7f4807fb99dea795d7130ed816
 
 Best regards,
 -- 
