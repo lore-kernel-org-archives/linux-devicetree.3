@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150826;
-	b=mZpsPdL6ptm1MszFp9UIa4V5Rk6+IzVEo8M8eVE64trE90X7cC9Etih5exvmRvDKpE/B
-	 vK56Z3qT4PiOl6sVitOn0sHgJe6O5cxTmGHll2aszR+Qsvm0v9RTsaNN7VlevaLWw+2JF
-	 /Lzwp4meN8huAy3fuwU8dnN7auDxUckZk6yhpvXBpbRsVsdUygyHCOJFSqmTVxK3Jw/fS
-	 ZoZkjskdaugpyek1mnUG8imdvzg08GIPUGwz+AoRPULx0wgMgU9ba8TgK4Fbr4P1c0JSI
-	 b/rVgS7a5Rnoz78pY8KY1x53ZXg1b54847IjBVUBpmR1zSWf7ENmr0hvVnG1kIesDog==
+	t=1797150816;
+	b=uipUH16/a9AH+/tomqqgt5M0IN502Q8ZhmdzyITz07wE2mXVVcHYGWF9g6NVpbJrpiTZ
+	 xRBNeRntVkI8Onl6AEQ+z8rmprWPP+qO0QcHKL4diWTJMJZ4Oyr8mxUQsgoo5J8T2XLyI
+	 qTfd5hk8rC+GAm4T1i6IvgYAkJMrrxMHxiAJ6B4NdkPA5Tzdhz5b5/RUgxnj+wxS1V2bU
+	 t+pUbq1Jl1fOOS7IWzQp9QHie99GyYMYM0Nq6Jv6HWdfH2gNZPm7tIUUWe3UA2tLJftQA
+	 et9JEe9xZzjKcXBbCFWhwyhVOuGu5Q2fDaJOeJijVRmOsO8G6f/E0B4bclBPfXw5+dw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150816;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
-	b=bLcUzjqHaM8PiOC4pUkM126Y2kX9ymxwr0NqJPtul/t0Wp6IPSqgyLjF8UxEf44tCA/k
-	 tXyw+SD+2rTm8nzIehR5DtSusIWCqQu89VZsTVMMPQZwvGzSyXDNjdHT2XNjwpPiUkoiO
-	 fD0zG6ibLsc8swFZSubF/jwJdrmo5VE4Gt//xKCwV34CPqq1v4wmlaT/vA+Is3geYR1sM
-	 ABjbqABPx8qc+Jea6FMklunbFifLI5OmKHfGUirq5Y3iL7dCFAOPmn/eZ7HC+fsaea14d
-	 USXp+cytgwRau+/l9nrNXmMonISJf8sjDEQzjY8hxcK1q9foIgYNohv849x1LkoCITg==
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	b=zmvx4sAA9wOxwLiFAi7OTpVf48JLsOQbQD+6+1WnkmQkbFVRZ10hpZcFG7IdaUt8n0O8
+	 NX+49XEWkBIdR7qOCUB5/S7aL31wQ3ElMayBtEdODD0K/lboGm9HNiT3MvK4Lhk9WzRt+
+	 xW8EB3MqKUXrzJmDj2wq3+GBr1HJugZmPz/pvYVnwA81hj4PRtiTKHKHrrWkKUm5ignbk
+	 YjuYjwQEK/wrNZRP95zNHouP88U4fC70E9oIc7WyMhx40PuRbh7cRa7wnRPD4AOg7uhjd
+	 ZqqVdqfOaa1jOUx7rwNZZ+ItNj9+BMxg5Cr70xnzvq4nSnCseGjRpKjl42eC7gGHpFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597060A3819;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A94606A680;
+	Sun, 13 Dec 2026 08:33:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWMDD2w9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150826;
-	b=aw1nfH4JSgHyEKOFWdk//po4p5KDPqt9wHTPeyXD9UaMihtZGI2R8/tW8pYZyaSBI5mA
-	 zuN7x0NKuE5+aDdjoiUBGiq8o4mrNcoGIlooa0ABQu7QNwdpcv83MVNNswxcIMi6eT6Ad
-	 LMrpd3FH8/Kf+6OdJr3n+MKgCy3yMSA3qqqjUXQCqELP3IJXiHAGHM0ro1GFSeY9WKAOJ
-	 golD7NDzdvvoq/FpcHkrQmYC4aG8YvQaNwboR2zdrKP9Cv/z47jIrdTydZG87tH8AYhK5
-	 ++lPdY1oKOEAteI/ROslWwXBg5JNBySsBLV3KwQtgK3JpQeTtOFaMNz2FMzQIyhrq0w==
+	t=1797150816;
+	b=xt9JrXnlXGOAH79FewFpca8uNGvFKznZL5MjB9edYsRJ21qxU73eGNr2aswv+1bmyCYR
+	 O3vpduV9nhkuGkyscnPTFXCy6l4ydOzQfeVb/FZTnEHfGEwec2qNbbOwLWg9v4D5dnTpQ
+	 RjTJd6LXdPQL+Hm12bMxvOFd/YBAky6Ls00OeUEwf8E/4hDJU4cd+0eyj/jCtT7VChiXA
+	 Rp1koonZDzRpiDGnygSyXrLZDc9BUGdgJz9OXjE5wETl21jmpo3Ml9c8W7ZzrhBz6q/V/
+	 kWju+EZjU5kB4qe+lV0RJMXiF9QB2KlbyxPmvU0XgJUVJIQZvw+wwRHR8LV+dSim9ug==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150826;
+	c=relaxed/relaxed; t=1797150816;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
-	b=bMuuLLy9P+FXRTFkGoxJqRzJQqCbiaKgHSzpyvNx3Wp2N1ctxnsHy+Z6LrDhqv+otqnQ
-	 mzoIyuTRdHzmtmBI7C9rU9565BcFOunY2CQDsKt9gZVMyYSLHkFoLYnvjrn4VFLnTuNzw
-	 qI07bPQZK4aAYovB/B9fxiW+2zsMLaMp3BFkp59T9bRMeqO9aqLfrMbnvOQFmfSIgEk1s
-	 UdyL/ef+mP0BAaDrc1B3mJ3XFXGpVJoHvTekqFa126GXJs8mvciDXQn6hddKmxpaHmSne
-	 mYeK9c93P2fDIlB5R+X9mHXlMEG8VQI4+05rFueYbES2Fp8ci0BLrfwqantnv2pI62g==
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
+	b=RVMZTc1Y9zpjEdkucHdMjKbgNtI3YjXnyQu8BODAtgX0vKWvjzFtarzjghEgqxyJQBLr
+	 PmZNu81JY2CBh1gwzGURu/A/ZoTv4/xc5RMbZnacN6zgl3QaX12Cs7NlSPefMPwtS0T+8
+	 VIybl1B+s7TiBEeTszmwBx8eAUkW++FqUeW8GrhthoBhKU/oRPfV5+sIs4V5+98viJpqc
+	 VEcY0AGi0cUbenkRsMbWi+Zp1VVihGBiPYXHoIOcX0i5VPPp0u+Qm/HtFbW6sKDaJXUGa
+	 abBs8V4WeselSjmZ9C4XblVXmxvcG9qjYJkKhgyqosrge+Il02Ec88YlscKAVyMIKdA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50C951F0157E;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1731B1F0157F;
+	Sun, 13 Dec 2026 08:33:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150826;
-	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	s=k20260515; t=1797150816;
+	bh=HxopceCNjhJoOg/YoXs9hwoTiXxz0zqG1HhPwM66mVI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZiCFerHczK+uQ0fPeKgKKsAgWhSpnb6ttLCK01dBnKFb+l0YVT9LcoYmjzEHuk3NN
-	 7velR4zY/6Ct/E2YqurjZegLWXpzl+2SS9dWsfX4Gb49Px/oR4+u6NAm8lAN7cd35A
-	 kSc3ytpEKKUuvJeM4REq2cw3a8HnRPxZoRjgQNN4j2bpHAYXLnkcawdKHqe0Yi5/qT
-	 MmX50/iLU1z0fhxCOpmiL9B7RY/LiTnrEUFHSK1VO2uopJFqptCmCRW3FToZ89vNax
-	 V0wQ9AwMKS9jfrrsIK2+In1SnFUpOnDas/Nlb3m23EKxB60Uz2ia0/5Kio2OyQr0Dt
-	 3EbIbVvYpICvw==
+	b=CWMDD2w9lbXoavwSME7H0phpVTMcR2wWsbQZ9O7W9bB6prL/S9Sl5nXGItfgQGyZe
+	 xHN2IL3qAooBkiHms4gf+1lUrnfG01BNuzgRSByJhOmO49sUgnia4BdhJFJjiIlMEc
+	 8Xnylknb5pPGAjQjE3kHVIaEnZPL+07O51Q+CvgpmQOmaVC1OX8/qDLmlVNkcVWmG6
+	 9GHU4I5a2BMOvz2GvPnHTbSzCWF8LdruHbgR12aRoDH9qcXFZVynL+W4RMXghJWbc+
+	 cPuKJooIxykt69vo89Zzitp/asuNFhf7CIZq4571R9T9Sh50bNQIulanolA1Sq2/SP
+	 FPdOrMtyRcRmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2216532DA;
-	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 982DC532C6;
+	Sun, 13 Dec 2026 08:33:34 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:44 +0530
-Subject: [PATCH 2/6] pmdomain: mediatek: Support extra SRAM bank enable
- bits
+Date: Sun, 13 Dec 2026 14:03:33 +0530
+Subject: [PATCH 2/3] pinctrl: mediatek: eint: Size the instance tables by
+ the highest index
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,25 +84,25 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-2-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-pinctrl-v1-2-1fa6a7131699@yahoo.com>
+References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
- phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2777;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150811; l=1418;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=il2XhknnyZYMk97rXTkDTYnw7j6WRODZgSH4Qy2xBg0=;
- b=Lmn/FlpEhKGUHr+auxlSoUqVXKTkFHeLJkseIjtvqrERuwkQHN/l3dQoMvSyHsZf5Zab3Jppn
- WHS6ow1NdjFBhaj9rKno/bVgzc4OvdW8cg4Je/pdXMvEfbXFe0/fg+R
+ bh=c6ovbZRRW+/AAYDjfkDsw03l1pZ1t67hPZDfsDQa06g=;
+ b=NNCpo73lsjl1okP+eOYeHVcLitL6xYmx9hO3qkUkvWZjfni8qAgcForL0EqiAsLvtaQaa8X/m
+ k3ZolKETLBnCP8KdQlQrNanlpzhgc0UeVYxCfxHSVk4FqnP1Lg6ap6g
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,74 +113,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The SRAM of the MT6983 VCP domain is split into banks, which have their
-own enable bits in a separate SPM register in addition to the usual
-SRAM_PDN bits of the domain.
+mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
+of each EINT instance. That assumes the indices within an instance are
+contiguous, which they are not on the MT6983: its instance 4 has eleven
+pins, with indices up to 17. The pin_list entries of the highest indices
+are then written past the end of their table.
 
-Add an optional register offset and mask for them, set before the SRAM
-is powered on and cleared before it is powered off.
+Size each table by the highest index used in the instance instead. Nothing
+changes on the SoCs whose indices are contiguous.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 15 +++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.h |  4 ++++
- 2 files changed, 19 insertions(+)
+ drivers/pinctrl/mediatek/mtk-eint.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 6ec77ed0dd66..29759aee5107 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -146,6 +146,13 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
- 	unsigned int tmp;
- 	int ret;
- 
-+	if (pd->data->sram_bank_bits) {
-+		ret = regmap_set_bits(scpsys->base, pd->data->sram_bank_offs,
-+				      pd->data->sram_bank_bits);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
- 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
- 		expected_ack = pdn_ack;
-@@ -175,6 +182,14 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
- 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
- 	struct scpsys *scpsys = pd->scpsys;
- 	unsigned int tmp;
-+	int ret;
-+
-+	if (pd->data->sram_bank_bits) {
-+		ret = regmap_clear_bits(scpsys->base, pd->data->sram_bank_offs,
-+					pd->data->sram_bank_bits);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_ISO)) {
- 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_SRAM_CLKISO_BIT);
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-index 45da83e9d649..a6ea5b343bf7 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-@@ -160,6 +160,8 @@ enum scpsys_mtcmos_type {
-  * @ctl_offs: The offset for main power control register.
-  * @sram_pdn_bits: The mask for sram power control bits.
-  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
-+ * @sram_bank_offs: Offset of the additional SRAM bank enable register.
-+ * @sram_bank_bits: Active-high enable bits for additional SRAM banks.
-  * @ext_buck_iso_offs: The offset for external buck isolation
-  * @ext_buck_iso_mask: The mask for external buck isolation
-  * @caps: The flag for active wake-up action.
-@@ -173,6 +175,8 @@ struct scpsys_domain_data {
- 	int ctl_offs;
- 	u32 sram_pdn_bits;
- 	u32 sram_pdn_ack_bits;
-+	u32 sram_bank_offs;
-+	u32 sram_bank_bits;
- 	int ext_buck_iso_offs;
- 	u32 ext_buck_iso_mask;
- 	u16 caps;
+diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
+index 1ee1ec309f38..18a9f3796ae9 100644
+--- a/drivers/pinctrl/mediatek/mtk-eint.c
++++ b/drivers/pinctrl/mediatek/mtk-eint.c
+@@ -557,7 +557,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
+ 			inst = eint->pins[i].instance;
+ 			if (inst >= eint->nbase)
+ 				continue;
+-			eint->base_pin_num[inst]++;
++			/*
++			 * The indices within an instance are not necessarily
++			 * contiguous, size the per-instance tables by the
++			 * highest one.
++			 */
++			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
++							 eint->pins[i].index + 1);
+ 		}
+ 	} else {
+ 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
 
 -- 
 2.56.1
