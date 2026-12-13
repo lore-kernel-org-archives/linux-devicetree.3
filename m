@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192989;
-	b=4DDxeBf6TV12MEAKXOvXKfaszMu4YPdnDsD3ppiM1zV2JDb74Sxg1oLj24hPMYYlm0dC
-	 gmdTibaH8yH2EwmM9J5bHuUOHqSLEMrkxuzeX+RwltNphXvkenalvc0CcktwO9ANHTUqG
-	 ZeDHiI8FxyZKi9fBoGDtDW9SfZMQlrXsE52jGRRPQebfSJBq0hHNmoToR/4CmdYCnwbS9
-	 Szn297xHM0M44cCn/utgsKsNHkiJg/Gs83TPsJfeygKFoPDjr9PeNsIdtp3BGWcdzSrpa
-	 uPSWN99voSLWjThw1YBi3qP7ejbVI1/E7SK5q5j7ykva+ZwDedimNC6OC8TmRb90YVQ==
+	t=1797193027;
+	b=nvBKssE2cAlBzBEAPHG39i8lX9EAXiWzhT7m4sI070UVrg5MZUyeg1rAbECzhxb67Dmw
+	 FpfjHztQGezuaggRLA8RvgAl30LkhuJQI/TGXBy4Ao/ZWbuyJxmQWyaU2stzD67AKHgG5
+	 xp6X9PxGLVS8UP1ftPEQcv4IquzU/rbBJuD7MqABYp8xA9DqfghXiyPI48rx9pmLiltSz
+	 pwA1Hw5Cu1Rjaj9D46xnC++j6xRoYYH81ENANHOMA0vIIxDH3usMI5crTljHeKZrJWVqD
+	 Q8KTziMJp/N4Lkah/6lAdhvE3jpXFWmU7vmFCvzgG+iNiQEGQSLM0wPGyzBr22OErHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192989;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iHXbpwRWn6Dj8wwXM6mh4Cs9qzewsq9KbbF1By5d2oM=;
-	b=f4hoGuhWczyCrpZiQVOmzcGm4LVy+eHgKJ6xFC7XZB1KBWxXmZ8KTJO+xc85yFAPFxcJ
-	 hAy8V2MXNz/FZNg02qCnUdiT/O+lxIqbUkBnYJxEmOGE5U0v6j0O/kq99KAzHWwMFegSH
-	 a49J1tGSqGwoi+vfutMnP3ZNJ1G2kmuk95DoLZY15lzEEssVPXv0xb9HZI0bvf9dB7mDg
-	 AlfOltPpdkgs+ylXHCSiX7ePMJZymhtGA7Cb+In0yJ66uJOtbpy9vF9vjmZkksvx4mhVl
-	 Mf+q1YsCLwuMXtvxG4QiPkvMat0b6NiF8IAEGEuzX/Jzv+DIimCVyrYfgYcjyOS8Clg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193027;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ocjKXPQtFSOGkIG+eUuqYa5geH+0DskB+k5jjseJcfA=;
+	b=FthbKPVdaaSA7roO2i+CJYPsOdo3pnELpccpR29TG8IMOTbXQOddcJSkZ5/2ZZJqLssd
+	 6rUZKmQlXrqhQ5jsb8fIYNNIPDrZpa1uzGLDFpQCtn8/bEW2ddmjmCZIXW8NqnJNHpWUJ
+	 ZvDKDv9EiNuXMWbK5LEl/ANEnOX5vQ5ZQal56PoJnrpdvdUrPjujgjaRQlxhV+XTyTumB
+	 ohkLUIAqw0UUzfInQFEB4XrjTIsmGPjyuzIbKAgfEmREYKQbcFgl4DhdA3FHhy2LtjfDf
+	 Gk+at9pMfAbxzTxojK4A87d0GLmFHDE4FNKX0XX1moERHlHiIxpHkaa2a+gwmRXuw5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acGIj6iL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lttlijNR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B858B606A339;
-	Sun, 13 Dec 2026 20:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9738A606A331;
+	Sun, 13 Dec 2026 20:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acGIj6iL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89B1F01563;
-	Sun, 13 Dec 2026 20:16:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lttlijNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41FCB1F01568;
+	Sun, 13 Dec 2026 20:17:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192989;
-	bh=iHXbpwRWn6Dj8wwXM6mh4Cs9qzewsq9KbbF1By5d2oM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=acGIj6iLT7ZfXfYe2PJZz5p9b8ag1UoA3gLzLC5eIU5eYZWnDM01CHzTd4IkcvRHR
-	 /rUAOdC+il23OmD0RiDRyjgb0SNdLHqnCdZTNOUemFeL9zRDbl5/7jvudL3zOq0uu4
-	 3vpHxkKlEoBwC4ByeTfoNwZR3gIDOOGZ5IgwXpMxRy2UhLhr1fHTKnHxKOzCrQbSsN
-	 iyQf3r2iAcqSJvArmtzvtFNxpzKs4YDDXYDyYsDF+ka6UMxj3ewXn+K1V7pqnj6WrE
-	 cbXIRALSbsjXcAEAD3tBpugS7G5u0p+Kgj50WLIIiDo7JfGAb/PghYs6rL93LZwIVy
-	 s88aZAFRZyckA==
-Subject:
- Re: [PATCH net-next v8 2/3] net: mdio: Add Cortina CS7542 bus controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 20:16:28 +0000
-Message-ID: <179719298811.3136.3545345440540909605@kernel.org>
-In-Reply-To: <20261209-b4-cs7542-mdio-v8-2-d94db449281a@gmail.com>
-References: <20261209-b4-cs7542-mdio-v8-2-d94db449281a@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797193027;
+	bh=ocjKXPQtFSOGkIG+eUuqYa5geH+0DskB+k5jjseJcfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lttlijNRZGaR9MW0uHsmHTjRRuD9ebnpwBQIqOhTFf7jiBvr0E7GNtrMwXk+BkGTB
+	 kk4IOdv7YISIRHNMhKbZO7WKJZzCy9Dm40FhyKfX09KK3FxueG8Ai6aLVTKxDKbBVz
+	 hJ7jPdkmu+YBcqAT8TFDFx3BJN5hR6FY6E6dCaqDyeWdZEfvot1sxgUnknQRVscnkt
+	 SmnKwhtqwffo4RAfvz3wwhEqK50jM7xE/BArAPy6J0UpOCEkvIs9Acd5GrfA1Ufm23
+	 5oyS8fojboMt5lLVAlNikFt81arooJKPmYfgcHEV1Cyy6utJwxzR5p0ctwkPKsHCJ7
+	 YerkKG73dt9iw==
+Date: Sun, 13 Dec 2026 20:17:01 +0000
+From: Will Deacon <will@kernel.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: linux-kernel@vger.kernel.org, Hauke Mehrtens <hauke@hauke-m.de>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	"moderated list:BROADCOM BCM5301X ARM ARCHITECTURE" <linux-arm-kernel@lists.infradead.org>,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	"open list:ARM PMU PROFILING AND DEBUGGING" <linux-perf-users@vger.kernel.org>,
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v2 0/3] Support for BCM5301X AXI trace PMUs
+Message-ID: <ax79Pcoc0R1cE241@willie-the-truck>
+References: <20261027175124.3518239-1-florian.fainelli@broadcom.com>
+ <auSHoj46Os6gSEUH@willie-the-truck>
+ <d1436c92-b7a9-4220-a69a-1ec72eb9f5bf@broadcom.com>
+ <763e3242-9d6e-4df0-bf72-6148b071531a@broadcom.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,189 +72,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <763e3242-9d6e-4df0-bf72-6148b071531a@broadcom.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Mon, Dec 07, 2026 at 04:36:29PM -0800, Florian Fainelli wrote:
+> On 10/30/26 10:11, Florian Fainelli wrote:
+> > Hi Will,
+> > 
+> > On 10/30/26 05:03, Will Deacon wrote:
+> > > Hi Florian,
+> > > 
+> > > On Tue, Oct 27, 2026 at 10:51:21AM -0700, Florian Fainelli wrote:
+> > > > This patch series adds support for the BCM5301x PMUs which are AXI trace
+> > > > engines present in the chip.
+> > > 
+> > > Do these replace/interact/support the series from Ian at:
+> > > 
+> > > https://lore.kernel.org/r/20261002175738.3242646-1-irogers@google.com
+> > > 
+> > > ?
+> > 
+> > This is a different piece of hardware, I was initially hoping we could
+> > cover it using Ian's PMU driver for 2835/2711/2712 but it's really much
+> > simpler and different on the BCM5301X SoCs. Thanks for checking though.
+> 
+> Will, anything I should be doing to get this moving forward? Thanks!
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Send beer!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Joking aside, I had to change this driver from tristate to bool when I
+applied it because it otherwise breaks arm64 allmodconfig:
 
-- [Medium] The resume path cannot restore manual mode, which contradicts
-  the commit message.
-- [Medium] One wedged MDIO transfer leaves the driver unable to recover
-  and blocks every later system suspend.
-- [Low] The MDIO_CS75XX Kconfig help says the driver supports the
-  controller "retaining the prescaler configured by platform firmware",…
-- [Low] cs75xx_mdio_configure() acks DONE in hardware (line 64:
-  writel(MDIO_CTRL_DONE, CTRL)) but never clears priv->pending, so…
+  | ERROR: modpost: drivers/perf/bcm5301x_axi_pmu.ko: symbol '__cpuhp_state_add_instance_cpuslocked' undefined!
 
---
+so please follow-up with a fix for that if you want the thing to be
+modular.
 
-net: mdio: Add Cortina CS7542 bus controller
-
-This adds a Clause 22 MDIO bus driver for the Cortina CS7542 controller.
-The MDC divider comes from clock-frequency when that property is present,
-and otherwise the firmware value is kept. The driver rejects firmware
-auto-poll mode, drains a pending command at suspend and reprograms the
-controller on resume.
-
-> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-> index 6f272fae4bb55..3fd35d6be760c 100644
-> --- a/drivers/net/mdio/Kconfig
-> +++ b/drivers/net/mdio/Kconfig
-> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
->  config MDIO_CAVIUM
->  	tristate
->  
-> +config MDIO_CS75XX
-> +	tristate "Cortina Systems CS7542 MDIO controller"
-> +	depends on OF_MDIO && HAS_IOMEM
-> +	help
-> +	  Support Clause 22 PHY register access through the CS7542 MDIO
-> +	  controller, retaining the prescaler configured by platform firmware.
-
-[Severity: Low]
-This isn't a bug, but is this help text accurate? cs75xx_mdio_probe()
-does not always keep the firmware prescaler:
-
-    if (device_property_present(dev, "clock-frequency")) {
-        ...
-        divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-    } else if (!divider) {
-        divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-                                     2 * CS75XX_MDIO_DEFAULT_HZ);
-    }
-
-cs75xx_mdio_configure() then writes this divider into PER_MDIO_CFG at
-probe and again on every resume. The commit message describes this
-correctly, but the Kconfig help does not.
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-> new file mode 100644
-> index 0000000000000..68bd0b436df5c
-> --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-> @@ -0,0 +1,230 @@
-
-[ ... ]
-
-> +static int cs75xx_mdio_configure(struct cs75xx_mdio *priv)
-> +{
-> +	u32 cfg = readl(priv->base + PER_MDIO_CFG);
-> +	u32 previous = FIELD_GET(MDIO_CFG_DIVIDER, cfg);
-> +
-> +	/* Switching from active automatic polling can stall the engine. */
-> +	if (!(cfg & MDIO_CFG_MANUAL))
-> +		return -EOPNOTSUPP;
-
-[Severity: Medium]
-The commit message says:
-
-    Drain a pending command at
-    system suspend and restore the manual mode and divider on resume.
-
-Does any code path actually restore manual mode? Nothing in the driver
-writes MDIO_CFG_MANUAL. cs75xx_mdio_configure() only checks the bit. When
-it is clear, the function returns here, before the divider write and the
-DONE ack, so the divider is not restored either.
-
-cs75xx_mdio_resume() is just cs75xx_mdio_configure() under mdio_lock.
-DEFINE_SIMPLE_DEV_PM_OPS() also installs it as the .thaw and .restore
-callbacks.
-
-Suppose the controller loses register context and CFG comes back with
-MANUAL clear. That could be the reset default, or firmware re-enabling
-auto-poll before a hibernation restore. In that case resume returns
--EOPNOTSUPP, which the PM core only logs, and the mii_bus stays
-registered.
-
-cs75xx_mdio_xfer() would then keep writing MDIO_CTRL_START without
-checking the mode. The commit message says an active auto-poll engine
-stalls manual transfers. Wouldn't each later PHY access then wait out
-timeout_us (at least 10 ms), fail with -ETIMEDOUT and leave
-priv->pending set?
-
-Should resume set MDIO_CFG_MANUAL itself, or should the commit message
-be changed to match what the code does?
-
-> +
-> +	/* Finish any outstanding manual frame at its original MDC rate. */
-> +	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
-> +	cfg &= ~MDIO_CFG_DIVIDER;
-> +	cfg |= FIELD_PREP(MDIO_CFG_DIVIDER, priv->divider);
-> +	writel(cfg, priv->base + PER_MDIO_CFG);
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	return 0;
-> +}
-
-[Severity: Low]
-cs75xx_mdio_configure() acks DONE here but does not touch
-priv->pending. If pending is still true when cs75xx_mdio_resume() runs,
-can this write consume the late DONE that cs75xx_mdio_drain() expects?
-
-The next cs75xx_mdio_xfer()->cs75xx_mdio_drain() would then poll for a
-DONE that never comes and return -ETIMEDOUT with pending still set.
-Every later transfer would fail the same way.
-
-For pending to be true at resume, a transfer has to run after
-cs75xx_mdio_suspend() succeeds, and then time out. That looks unlikely
-but possible. cs75xx_mdio_suspend() does not mark the bus as quiesced,
-and cs75xx_mdio_xfer() checks no such state. An MDIO user with no
-device link to the bus could therefore still issue commands after the
-controller has suspended.
-
-Would clearing priv->pending wherever configure() acks DONE avoid this?
-
-[ ... ]
-
-> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	/* Discard any late completion before changing the command. */
-> +	ret = cs75xx_mdio_drain(priv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(addr, priv->base + PER_MDIO_ADDR);
-> +	if (!(addr & MDIO_ADDR_READ))
-> +		writel(data, priv->base + PER_MDIO_WRDATA);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +
-> +	priv->pending = true;
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-When cs75xx_mdio_wait() times out here, priv->pending stays true and
-nothing aborts the outstanding command or resets the engine. pending is
-only cleared once DONE asserts, either in cs75xx_mdio_drain() or after
-a successful transfer.
-
-If the engine never completes the command, won't every later transfer
-busy-poll in cs75xx_mdio_drain() for timeout_us and then return
--ETIMEDOUT?
-
-cs75xx_mdio_suspend() also returns the same drain error to the PM core:
-
-    guard(mutex)(&bus->mdio_lock);
-    return cs75xx_mdio_drain(bus->priv);
-
-A non-zero return from a .suspend callback aborts the system suspend.
-pending never clears, so wouldn't every later suspend attempt fail the
-same way until the driver is rebound or the system reboots?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-b4-cs7542-mdio-v8-0-d94db449281a%40gmail.com
+Will
