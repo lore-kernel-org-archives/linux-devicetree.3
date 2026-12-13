@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200483;
-	b=rlrs1MVd2Ndci7VME5b26yTWIFoLgK+6kNtowzTETJMm1Zn8opxquVAAsMt+E9KHIKV+
-	 Ybz2O/WrY2Ppgi+KOc+3V8vtUSKOrgxretBquXe30KIat687kuvxpaUxbx81Qy0a35rtg
-	 LPIN8rn+M7ogchoiyTau0flNPntApmOsJ88B6iFTUOrFrO9EqPk2IZ/zQbBU+djOUGodG
-	 lsOmdntvusWzhhUhuDeGd8ld61IgKhz2uPQ87cdEy0QxF5U5o/nw1MgJ2wyuqHOwf8Xdo
-	 Nt85kihekdZa5If5Wu8E/V96NN4bugyXeE37eimia8VN5aonjVsDARZttjNVC+Bq1Ng==
+	t=1797200485;
+	b=HPeVEs1E25b15PGsAImAa5Ed5iQNhO5hEfzVeczFXhWREoMNYPVejdAsRzQRyTIp3W8u
+	 MQW1RdIyLCxHD6Z2y/J1rQ+G0Fy/74/Vyq8z4oTfKQDmttudjiSDgeWPM01Nozr8Yhynj
+	 MLb2TLaZUMmE2aFyJ5RYS2ibFt38n3dAaCj3y2FDlibLop7qIPbblvNs9x5LSzeBK7q85
+	 2YNPWxKg+kwFnPC40AGUfh0N+k4b8vXY67Wgjb/4FUbpG7/fuQ5scxTOHC4T1bYqw5Mzb
+	 2ePdiKMT7IX4LAlweJtzhnFNTgIi+iGfyxi/ftAuttPYp5I9Uj8UEPQXLD/6xh2SMLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200485;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=XXm36mYdd6m9b+aSW8gm0+aAU6CjLAFqJ+fUdUuwW6j9b/T43TC9VpVAIffqCPRSOjSt
-	 d4sxooKcKeS7PzsLZyiIa6i4iumz/HnstwwUnLzYDs6aUt1If4LPX5U0QAEdkoTMw7rhA
-	 5lS3IwghQFjY8BqbMNuLbw8Fg0KekupO6H3BvcYfXRD3Pp8hsMuWLUH5gbkZcHW1nh7Xv
-	 yOY3HhfiGeIA6jzGKaNDSXTML8gkm1wzjmsU2nB5vD3c3aS6zlWsZEKqdqgDarscAUl0n
-	 J59FzE7LE1r2k2tcSQNUzUD9dOmOheiKVdh0l69ecINQnAqiWekDWaMU61nWo5/QIvQ==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
+	b=v3ZvqBYl8ovQwvMOZOp9aQnnmZWeMKHYHrydKm5654Y6acKwkB0w/ZdHHzLH+q394Klk
+	 HJNV4fD3bKK6A6Ivu96YgkrmkDZUGC1/uub5xmbevpwz8uYsbqU9h7TYL3py/NwntWjB/
+	 CyooC7L+eJQ7sitAn/QdYYBr8n/IKlE8q3U/UnRiCo/RMj38K74QQSYPqAuy8MBmNF3jF
+	 CPIY4LoOVtyezUmVeSa2cZQ65Sm/RNKWuDvbBi5MnX73D6B9Dh6nEy1Jyn/aDfloG62Vo
+	 1SrKBiQao2h5/C7OVk1fCJsp6ms1knIZxUfR3/HHyao2YMdEiy2r+9io/HO4sQhRrzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEKrlbcU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C72606A31D;
-	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9B9606A690;
+	Sun, 13 Dec 2026 22:21:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFetzM9g
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEKrlbcU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797200483;
-	b=yR55wAqM0vALDkG0mA2Euvc/w97Q3rcDTzfiXPym8LTl6bNWCOLUjXCd9spFyg3piqHo
-	 rFnLw/hmyFVj02BhU93buXJclHONTd4c2hcNyohY7SXf21bDMIw6AX+7iveMPP/LmVxvz
-	 WF/jHqZVuu2PDwTaa89JECYetqBd1Sakp8SZWID/btMvnFvI2QgHlgwU6BqiAChxAJYdh
-	 9JnBU1/0v5O8686v4C/ElVJDDl93Lh4mfi+xbXVmAaiD8C4iqbyGyjPAQkQ+e3w3EvGq+
-	 0b1IPSbbu0vPfi+3QDBbEjYHs88rL7I5aVK8ObMTRfzcxFv7Knof7ryOcRf/Jf3miyg==
+	t=1797200485;
+	b=KyQgybq3TqtFkg+fcGRH4zbEWz+Y9ldpQbBqIaVGYYZoBFfbI7tBJmf2zXojQ22nePaE
+	 82ocxjPnTrQC5+t2nvqe471O5ml2cwvBjR8Bb14DLW8VLu77NUdq+LN3r7JcMAlelCzwn
+	 ESG3xcF0okM1ydqGjMiZMvn4Fdl9n2BzlIXrIGjZxJSQTYtBTlpDUVyDCZM8uV6oV/8Gy
+	 E9sEJckxjLLCEyDar+9q3/W0Z+/m/zu6Y8NG0Ayw1XQAXtXbk7Bt13ucVK6Ago1enz1z7
+	 xnj30/uJhoPIynacVnKyUkACCJCospW8Y9ju4CIjGQJ5S2ljvefjqXVswdk01BwBs5Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797200483;
+	c=relaxed/relaxed; t=1797200485;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
-	b=PQRBG/LoPZHk0YaqhaqUOVYv3ZmI+qw5P8+1tg25OpqtZOHOiy13WnbW9sExEavBXoJY
-	 b8SztCvHReX9dsQVqSPaUMq+2CcA2VLnCEf/ZoWClrwkFLIrlRT/k8D3oq2SO3P1eiyC8
-	 Mn54ieRxVnaMNvmSx5xEmuuUedrBoN9QMKOSecSqlzAfuMW9qnW1psY+rubAhUGHDwnP5
-	 8nPJGWF34gsLarmNhPE7pNNoDCUjROKnO8OHCr+8ZC29LjEzIdZ0PAIvU+oNUM83Wtxqp
-	 ZfUGms6c5gvCOwUGPTBh/mpwAzGfZoGk2n7Y+AV+X/f5QxyKb06XO61hsplqABGKEbg==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
+	b=r0+pu+5RR7osYZe+2cv0CCz0mhSLBYtw7WxaC++s/pBTKUO/F0OWpQfziSAMsdee2XNe
+	 /rdJ7vQp8sSjta5CKsjL8VeXEfbpyDvZVYFveCWzbBAd36xuGQaYaXVYVYH619SRhuxya
+	 xQdgHSh4AGC8L8rDf3ABo24mnX3cQQp9tI+zqk0mPeENb0qPcaOLV4z/0ygLPRWsaOvtK
+	 hpqb8ILckSjRnsWEw5BJgr2vND3R6pQ9WiC2UIDMWCkaRkJhsH78Vmz8DjqRqBw/MuU6s
+	 TuyeARzEhxgIC1UO+72zfOZKaSHynZ2WVB2WHyXhcj8gNZX+sl1U5o85T8Oo8ilNRWw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D13A11F01562;
-	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4138E1F01565;
+	Sun, 13 Dec 2026 22:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200483;
-	bh=eHu/fx4VSaQ9ucEgf8GnEJO+EAp6rK6SNjoENoiXwaE=;
+	s=k20260515; t=1797200485;
+	bh=aueaH1AKFkDJdtdeOHDC21WViuowYizxurnPQxGwN60=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DFetzM9gDu3iDgWTjz3sxCvZ4JTgycS2ANKQoDmTMWo4nmhKu9EOme26cXTKAjEIv
-	 IoUIj1JDMHH0VQA6/3G8kiaFjbxnjdbM07ZLh4fHnYOmzXRD2Hhyf6fAUktYvWMaHy
-	 FMQbRW9FgmY2t1IINhjcU2cgMv49mW3NyO0Nq8mqpvysteifPyu/fOZC1LFE0ovW3N
-	 l5LLnGLjbH3hl51qGxMV6dclrW0B7BojWDbYjVNZsfNTl05SsuhACZbfwFkinDbzdY
-	 yEvv15D8aiOfihODICjB47ZGiALFo62Ttqt+xXBS04N+siRJvfwjnORiPxgrOXI04d
-	 4rcCU3VISFYzA==
+	b=YEKrlbcUkkjU+rJj5NqP6p5xYQH0gjNONyJMpE4Y4LVEvsVeSvxvnPhpVDoBVgzzI
+	 4WOcaD2Os0KkNFTjrymWZi1T9l34+GZUkdsH7vh7aOZZiev+OaeReez476mY/FgeXm
+	 R2pdPtJYJph/3lfnqEj3LfzLt/edwMA74OOd1Xfr72A2KUUvGl3XxIkckfxQ4CSkAO
+	 L4T1GyTEcvymlA4J6uBtZjgJwTUZXiPLYPUd+3urBX8nCocxY3D+to95Sb8/xEZ+/s
+	 iWTtKCMk17f1mxv/66pACRfJxxNQnorp8IW0U1+nxwfI91Q/o5mfYUS80jka4pEsWh
+	 E9TQbxqkj+ffg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 608B553716;
+	by lkml.kernel.org (Postfix) with ESMTP id C465C53723;
 	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
 From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Date: Sun, 13 Dec 2026 17:21:18 -0500
-Subject: [PATCH v8 1/7] clk: Allow handing out a clk_hw before registration
- is complete
+Date: Sun, 13 Dec 2026 17:21:20 -0500
+Subject: [PATCH v8 3/7] dt-bindings: clock: Add Siflower SF19A2890 clock
+ manager
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,8 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-sf19a2890-sysm-v8-1-7a111a28557f@telaak.dev>
+Message-Id: <20261213-sf19a2890-sysm-v8-3-7a111a28557f@telaak.dev>
 References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 In-Reply-To: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -97,134 +96,155 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4022;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=4233;
  i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=p60D3AUsJqegaiz+kRV/fdeRLpfyQMvhjy3+OpiN3xA=;
- b=A+Aezi45HDpj8VKNjg0Qe82wsK4EqjsZCPZn7s2Bg7kheVlMvJcKOSf56gHe8DTtEBQlYTiYd
- BwOjGWbPeN1C78f4q6B/np5XkKR/CeeLBG4XmyonlQgDo6cTbSJ1kN7
+ bh=P+UbGiHgz0HCQ03MSo+o+CZrCwU6pMT+s7pwDfeyed8=;
+ b=T3ZVMou2B7jk6vpZ7VRno+OB68svB9HsOPr4458P8zCIH7ONfZ1rm9JE0d3juBgMXAyZqV+c1
+ /1ArPdm6zUYDfSDb5zY+V46QNJWwMZ/jDWoAsCEgLBBfKttbHNuo0ym
 X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
  pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
 X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
  auth_id=1404
 X-Original-From: Joseph Telaak <joseph@telaak.dev>
 Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-From: Brian Masney <masneyb@kernel.org>
+From: Joseph Telaak <joseph@telaak.dev>
 
-A clk provider can register one or more clocks early using
-CLK_OF_DECLARE_DRIVER() for clocks needed before the driver model is up,
-add its OF provider there, and register the remaining clocks later from a
-regular platform driver. Assigning those clk_hws into the already
-registered provider's table (e.g. clk_hw_onecell_data) before or after
-registering the clocks causes separate issues:
+The clock manager of the Siflower SF19A2890 holds the SoC's PLLs and
+the muxes and dividers that derive the bus, CPU and peripheral clocks
+from them. The peripherals' own gates and resets are in separate
+blocks.
 
-  - If the clk_hw is assigned before the clock is registered, a consumer
-    can look it up before __clk_core_init() has set hw->core.
-    clk_hw_create_clk() reads hw->core without a lock and dereferences
-    core->owner, so the consumer oopses on a NULL pointer. If
-    __clk_core_init() then fails, the core can be freed while a consumer
-    is using it.
+The header is Chuanhong Guo's, from his SF19A2890 branch, and keeps his
+license. It drops the count at its end, and names the NPU clock
+CLK_MUXDIV_NPU_PE, without the _CLK suffix that no other clock has.
 
-  - If the clk_hw is assigned after the clock is registered, the orphans
-    waiting on it are not reparented until the next time that a new clk
-    is registered.
-
-Address the first issue by having clk_hw_create_clk() read hw->core
-under the clk prepare lock, where it is either NULL or fully
-initialized. If it's NULL, return -EPROBE_DEFER. Also move the
-kref_get() inside the prepare lock so that the clk_core is not freed
-prematurely.
-
-Since such a provider writes to its table without holding of_clk_mutex,
-add a READ_ONCE() to of_clk_hw_onecell_get() that providers can pair
-with a WRITE_ONCE().
-
-Providers that fill their table before adding their provider are not
-affected.
-
-Signed-off-by: Brian Masney <masneyb@kernel.org>
-[joseph: no longer set clk->dev, removed by commit fddc7c78e93f ("clk: Remove
- unused clk.dev")]
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- drivers/clk/clk.c | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+ .../bindings/clock/siflower,sf19a2890-clk.yaml     | 57 ++++++++++++++++++++++
+ MAINTAINERS                                        |  7 +++
+ include/dt-bindings/clock/siflower,sf19a2890-clk.h | 27 ++++++++++
+ 3 files changed, 91 insertions(+)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4f6396725057..76fdfb82175e 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4245,6 +4245,8 @@ static void free_clk(struct clk *clk)
- 	kfree(clk);
- }
- 
-+static void __clk_release(struct kref *ref);
+diff --git a/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
+new file mode 100644
+index 000000000000..9b72f14c2bd9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
+@@ -0,0 +1,57 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/siflower,sf19a2890-clk.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- /**
-  * clk_hw_create_clk: Allocate and link a clk consumer to a clk_core given
-  * a clk_hw
-@@ -4256,6 +4258,10 @@ static void free_clk(struct clk *clk)
-  * This is the main function used to create a clk pointer for use by clk
-  * consumers. It connects a consumer to the clk_core and clk_hw structures
-  * used by the framework and clk provider respectively.
-+ *
-+ * A provider may hand out a clk_hw before it has finished registering it, so
-+ * that clocks registering at the same time can find it as their parent. Such
-+ * a clk_hw has no clk_core yet, and the consumer gets -EPROBE_DEFER.
-  */
- struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 			      const char *con_id, struct module *owner)
-@@ -4267,10 +4273,18 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	if (IS_ERR_OR_NULL(hw))
- 		return ERR_CAST(hw);
- 
-+	clk_prepare_lock();
- 	core = hw->core;
-+	if (!core) {
-+		clk_prepare_unlock();
-+		return ERR_PTR(-EPROBE_DEFER);
-+	}
-+	kref_get(&core->ref);
-+	clk_prepare_unlock();
++title: Siflower SF19A2890 clock manager
 +
- 	clk = alloc_clk(core, dev_id, con_id);
- 	if (IS_ERR(clk))
--		return clk;
-+		goto err_put_core;
- 
- 	/*
- 	 * Pin the provider module only when the consumer lives in a different
-@@ -4280,12 +4294,17 @@ struct clk *clk_hw_create_clk(struct clk_hw *hw, const char *dev_id,
- 	clk->pinning = owner != core->owner;
- 	if (clk->pinning && !try_module_get(core->owner)) {
- 		free_clk(clk);
--		return ERR_PTR(-ENOENT);
-+		clk = ERR_PTR(-ENOENT);
-+		goto err_put_core;
- 	}
- 
--	kref_get(&core->ref);
- 	clk_core_link_consumer(core, clk);
- 
-+	return clk;
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
 +
-+err_put_core:
-+	kref_put(&core->ref, __clk_release);
++description: |
++  The clock manager of the Siflower SF19A2890 holds the SoC's three PLLs
++  (CPU, DDR and common) and the clock muxes with dividers that derive the
++  bus, CPU and peripheral clocks from them. The peripherals' own clock
++  gates and resets are in separate peripheral clock and reset managers.
 +
- 	return clk;
- }
++  The clocks are defined in include/dt-bindings/clock/siflower,sf19a2890-clk.h.
++
++properties:
++  compatible:
++    const: siflower,sf19a2890-clk
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: 12 MHz oscillator
++      - description: 40 MHz oscillator
++
++  clock-names:
++    items:
++      - const: osc12m
++      - const: osc40m
++
++  "#clock-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - "#clock-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    clock-controller@19e01000 {
++        compatible = "siflower,sf19a2890-clk";
++        reg = <0x19e01000 0x800>;
++        clocks = <&osc12m>, <&osc40m>;
++        clock-names = "osc12m", "osc40m";
++        #clock-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bd762641de1d..45e28b15355e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25818,6 +25818,13 @@ N:	sifive
+ K:	fu[57]40
+ K:	[^@]sifive
  
-@@ -5080,7 +5099,7 @@ of_clk_hw_onecell_get(struct of_phandle_args *clkspec, void *data)
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	return hw_data->hws[idx];
-+	return READ_ONCE(hw_data->hws[idx]);
- }
- EXPORT_SYMBOL_GPL(of_clk_hw_onecell_get);
- 
++SIFLOWER SF19A2890 CLOCK DRIVERS
++M:	Joseph Telaak <joseph@telaak.dev>
++L:	linux-clk@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
++F:	include/dt-bindings/clock/siflower,sf19a2890-clk.h
++
+ SILEAD TOUCHSCREEN DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+ L:	linux-input@vger.kernel.org
+diff --git a/include/dt-bindings/clock/siflower,sf19a2890-clk.h b/include/dt-bindings/clock/siflower,sf19a2890-clk.h
+new file mode 100644
+index 000000000000..94bbebd0c1cc
+--- /dev/null
++++ b/include/dt-bindings/clock/siflower,sf19a2890-clk.h
+@@ -0,0 +1,27 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
++#ifndef __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H
++#define __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H
++
++#define CLK_PLL_CPU		0
++#define CLK_PLL_DDR		1
++#define CLK_PLL_CMN		2
++#define CLK_MUXDIV_BUS1		3
++#define CLK_MUXDIV_BUS2		4
++#define CLK_MUXDIV_BUS3		5
++#define CLK_MUXDIV_CPU		6
++#define CLK_MUXDIV_PBUS		7
++#define CLK_MUXDIV_MEM_PHY	8
++#define CLK_MUXDIV_UART		9
++#define CLK_MUXDIV_ETH_REF	10
++#define CLK_MUXDIV_ETH_BYP_REF	11
++#define CLK_MUXDIV_ETH_TSU	12
++#define CLK_MUXDIV_GMAC_BYP_REF	13
++#define CLK_MUXDIV_M6250_0	14
++#define CLK_MUXDIV_M6250_1	15
++#define CLK_MUXDIV_WLAN24_PLF	16
++#define CLK_MUXDIV_WLAN5_PLF	17
++#define CLK_MUXDIV_USBPHY_REF	18
++#define CLK_MUXDIV_TCLK		19
++#define CLK_MUXDIV_NPU_PE	20
++
++#endif /* __DT_BINDINGS_CLOCK_SIFLOWER_SF19A2890_CLK_H */
 
 -- 
 Git-155)
