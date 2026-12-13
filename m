@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198317;
-	b=kH/vtQ4K24iqefneXsL0CgahHZ/jYkGf5rCb64hUZENGZCFDcm51eYHR/raWSMOW+k5x
-	 UfJvCsiC5enZRxuzuaCJ+fScccYxgtlzLfzNwgZhXXXg1ZwnmfgE3ihw5vV4bxXmSyqk9
-	 ejgYXQ0+7mNbk7/4cchx0v5rWhjX7W4nRcm1Njy0cm+UraFPm/Sosod+kouEWz2BGrzhD
-	 PzMpvbDWKDGRjP1DfnzPc0ZBcE3EvWtbUzRDf4kFxbQYh7ozPaTqp/rfTy80xkfAEOSWi
-	 cpz2PgZKforKFtZp4ZPVLQjnH/QwFqKVL2FKwGNoQFReHaBULfwO6nbCwHpKaf6HRgQ==
+	t=1797198531;
+	b=p4wiYlYY6NUwUGFEzAmKUjTROB11F/EgIY2laGb0+JAzLkhhbo5Z8pd5hrRGQjc/gwJx
+	 pYY89x2PlTD2wkahnBqrrGxQzT4M+7GmdLiW1Ej3ISNdG4YWmlc8nxWxEOhuRF//V0Gfl
+	 4jfX4LLeE5fYIjNr4wd64ZEP6JxGzmyjjKjXDUG56QcM0ds3TFcqHywZdrK79hcMdsYTH
+	 9NtdWItfNRZwzNpJMVGR1t+ndsIvyn8mQMr5W7ti7+Mx+XOSgZZ1g5rnp4SkRH6EYomC/
+	 CDBHm7zwezuc6kl0ivv/QgzpMdLE5tXFW3WarbPnjIn+JmDY8BY1LTmciSHYn8bl7iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198317;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QKelCYOasrI+9vHmJpDtsdUaIcTmumqKmHkG/MIq6lo=;
-	b=pPZbxJe6aFA6Yo4Xbg3JuA8cWTLPsbQtTiN0P3vOL+NiQ+kmmZLDZGDfM2XCypsnmbRH
-	 JRD7n8eHOedsFirX/HXMhE59M9JTu36XqhVsoTIFugYCzwaUOUPsrte95ERBs1O7p81eL
-	 7EBwvqFVnxA3c8iLfZYlJ5cTSCbX+GW7nuEYsyv2WI5bvyH1a1rB9zgHQFSwIsbHBqFHH
-	 y7vyiW8r+RPJ83ZGjTUIkRUOMeVLo070zOfwM8DbFva/Kgs+iNWtFVl6vF3QlsihQh5z3
-	 28jwbUoSZiTQJNGxc8y+JLmbhr5/5M+K9Yu/Tb+yhOP5lrG1A2vEEkOkvra9V8GxylQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wye8vx5RtvyfNGwV53Xe41kmLWnqqzj7TAGIeMkuGgI=;
+	b=y5wsbB+8+IoDhKrP5NuZOOLvWMLQwKTR80lFq7fJP8Yo7LxA7d2YKSLjbpeS2mjh1CIy
+	 boL5qVB8suj0WmSaMHzFrWhpYwM011WCBsIFv8sc7FR8Wac0WK8TmHsGTEKuykSesZMg5
+	 6QhcTKq+0Ad2d6BjNw74WYPF0nyDqLzqgk6GZP2ZTHNtFzjHqskbviMIBo74Rj49UHOhP
+	 0iIVjuWsPIv7z5hpewyH5xvqEwKi/lYjJzFVLttPDnDnxh8Dh9ma9+87R2+DHQIe/n5Jc
+	 RZ3JGKr1xmTcSRmsCOxAGIc9w9KwAqEE8XJ3khJCWVitA72TPC/UqCcWd3w7rtQnd7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eajsynqM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDG4pxlH;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47BA0606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7A1606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D7A1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eajsynqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2821F01562;
-	Sun, 13 Dec 2026 21:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198316;
-	bh=QKelCYOasrI+9vHmJpDtsdUaIcTmumqKmHkG/MIq6lo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eajsynqMYe1SEyRU8a7hxr9836pmu0IeR7FyH+PdyqYEW1nIxsIa4cuYZnJX/sww5
-	 L19m8SYGmRODXEUQhsr48ttDKNxfs/3W07qCYj4F9mHMLE3K2zMxZYk1m1ixE3/Vb3
-	 XEdkCFtuvb7G3LKIQD7TEjTsBO1orW/0VS6s4gyAPjqdMVy/zxJHLkc1FwRRRslkSD
-	 7DzNC27Te19tD4Z1RJrFrf4li5dL7dLZ/ebQ1RKQNxwYXLXKE94lkuqqqyKIxeRwhm
-	 gfsLE0GcKfszw17RysMX8ObWKt1FBQUfjUDEA0oUTd4uvqWb1pruO8EcpLIConV6rx
-	 i7ixjXzUOEL3w==
-Message-ID: <sashiko-outbox-267317@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm6125-xiaomi-laurel-sprout:
- Enable Bluetooth
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Majid Hajiheidari" <majidhhdri@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213213422.81366-3-majidhhdri@gmail.com>
-References: <20261213213422.81366-1-majidhhdri@gmail.com>
- <20261213213422.81366-3-majidhhdri@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDG4pxlH
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c413d329b5so1548705a12.0
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 13:48:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797198530; x=1797803330; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wye8vx5RtvyfNGwV53Xe41kmLWnqqzj7TAGIeMkuGgI=;
+        b=FDG4pxlHnebTOZMZC4Gr2A6A+LR0ljiQlheG2Z0r7tKEOi38P7TLdaWBKqFAQf5B4x
+         NLYvvx9AVG/EEChPY9dM6q2dmMHcRsV52nPRw8FPlOGCVwfSzfPjvPJJinEBbvSJmVq7
+         l3XQ8Kb8qRrZggx/uK4c0nG/HwnAifvNzKUsPjFScShbDieDGJCQuFYrSCLisT1ccRnq
+         A4u06fDCF2cqYauLQRAse+1H4bkdiV6xD10+h6J53oKlT/h2c6yG3pZa2Sz6eUcee0yv
+         7kS118MetFLcXFakQ2fPlaTtSeopjxsy4DAr63pj7sTziYfxrR7/ux87J39OVLzcXq0z
+         plnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797198530; x=1797803330;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wye8vx5RtvyfNGwV53Xe41kmLWnqqzj7TAGIeMkuGgI=;
+        b=l6FYHA/HhBlnMnulsjkkOtdQRt1Vtk7pzIvb1uedVI9iP7SvNV/3UHmV9eLTIaEc7N
+         Oav+lm1dRDRwLjUFx6Nl+2HDqvXimuDFgYHiR+tOBA6M07dBQXMKWKMDc2eu2OyvuWg6
+         4BCbSibffxabeGP9ZzTh5VYv3c2LRrUio/ui6BEzfbY3Ij8BQf/fDhwCitOkAmmNrKcP
+         PcH6ENeMfe28yq3+6ceyd7YvqHp+uITxGUKRvyzrOU9vEfuAxXeR11McIVFAeXEjjpn2
+         5KauZEvZiCMApFssbl9lF9EZ21tPhaR7vIScownpmRcYom3fUbLa0gsCDkNj6uLvqxG3
+         aeNg==
+X-Forwarded-Encrypted: i=1; AL+hErF9gfGLqQtNLUnozdRwul7WFZp/m4UyVy4L1/MBVXdzJYBhbdEFTKxKb4I/Jel8OKDKo04K71wgeVw+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwl+3ZQpsPxwYg3gm9gzi2OFrDFX0uu3d7KX3gCUB4nSAqEJqk
+	0Unh3pd6gMc0sOkr6Zp0a83WBIXtfFlfgWBY906dct0mZvaJ+FNQeiseaif9qff1
+X-Gm-Gg: AZFdTZdBYhiO/VIXVJQv6vKHzH3AGz/AEeDiorl19I+6SwNZGRHP3OVYtqW9XVNDj1M
+	jCbzJrjt0Cwugpfjm3asL0m135jB8t+Mk1mfrg/Z9VebzIYylycZj0tl/mL7Qq5Yx+2vKAU8b+P
+	Bv0kQMLiI4C1JPWDcFw5eGR8k67gM12G9hroypazSYDb6DSNia9Fb3H72if0zYRLa5tmKBgbh9A
+	OBmL7KAc+do7scPDH4OU8bRyHIHercSvibXO/JgSwEGrU/h0VePpy7bMHGVbf3MIKj4WHN9/PD/
+	fNvTEL+xWn5vuOyArNaDbwkSOFtdXk8S+rUF+lcOIv4kXh8cA1gIZ3AajBA24Gc4x9nyH8CBPBd
+	Xka8DlgCvUHov1p2CSSMp8/Ooi3Zu1B5W3+Q+527NOtn29E7qmmY77aCVQhl88iJwAfIaeh6cJP
+	JeZFMTovcz59ZQFDoJxAp/BoPkdJrcrkLVV5C9YN8jRS0Jo3heRRgr61ineUawxk4zn2pzH3wOB
+	yWXnLPL/0R7529tRh73JC1+cqVRzB+kEmb99pcgtznCAsup2IRLapwgThLMzDBOQrQfAKTuxmgF
+	ee3kf8tVRlb0h7VQXRAuGdQ50ruBNO+fZvtvK2j6REZ4KuI=
+X-Received: by 2002:a05:6402:1955:b0:6c5:dff7:4f1c with SMTP id 4fb4d7f45d1cf-6c5dff75385mr383747a12.15.1797198529591;
+        Sun, 13 Dec 2026 13:48:49 -0800 (PST)
+Received: from localhost.localdomain ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1464689a12.19.2026.12.13.13.48.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:48:47 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v4 2/2] iio: proximity: add Imagis ISG5320A SAR sensor driver
+Date: Mon, 14 Dec 2026 00:48:44 +0300
+Message-ID: <20261213214843.2830338-2-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206234409.0ac7d635@jic23-hlaptop>
+References: <20261206234409.0ac7d635@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,80 +106,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:45:16 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: bluetooth uses direct LDOs instead of
-  wcn3950-pmu node
-- [Medium] arm64: dts: qcom: missing regulator-allow-set-load on WCN3950
-  BT supplies
---
+On Sun, 6 Dec 2026 23:44:09 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-commit 764b774136eb0d68426d3c923509ede1e50f94c9
-Author: Majid Hajiheidari <majidhhdri@gmail.com>
+Thanks for the review. v5 is out; what it picks up from your comments,
+and what is still open, below.
 
-arm64: dts: qcom: sm6125-xiaomi-laurel-sprout: Enable Bluetooth
+Done in v5:
 
-This commit enables QUPv3 wrapper 1 and UART9 with a serial1 alias on the
-Xiaomi Mi A3, and adds a WCN3950 Bluetooth node wired to PM6125 LDOs.
+> Any reason to not just make buf __be16 and be able to use
+> be16_to_cpu() as well as making it obvious what the data type is.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm6125-xiaomi-laurel-sprout.dts b/a=
-rch/arm64/boot/dts/qcom/sm6125-xiaomi-laurel-sprout.dts
-> index 139f2b401af50..766bf9f0beec8 100644
-> --- a/arch/arm64/boot/dts/qcom/sm6125-xiaomi-laurel-sprout.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm6125-xiaomi-laurel-sprout.dts
+Done, in both isg5320a_initialize() and isg5320a_read_sample(): the
+bulk-read buffers are __be16[] and the fields are set with
+be16_to_cpu(). <linux/unaligned.h> is dropped.
 
-[ ... ]
+> 	for (unsigned int tries = 3...
+> Might as well make the scope of that obvious.
 
-> @@ -556,6 +564,21 @@ panel_vci_3p0_en: panel-vci-default-state {
->  	};
->  };
-> =20
-> +&uart9 {
-> +	interrupts-extended =3D <&intc GIC_SPI 312 IRQ_TYPE_LEVEL_HIGH>,
-> +			      <&tlmm 13 IRQ_TYPE_EDGE_FALLING>;
-> +	status =3D "okay";
-> +
-> +	bluetooth {
-> +		compatible =3D "qcom,wcn3950-bt";
-> +		vddio-supply =3D <&vreg_l9a>;
-> +		vddxo-supply =3D <&vreg_l16a>;
-> +		vddrf-supply =3D <&vreg_l17a>;
-> +		vddch0-supply =3D <&vreg_l23a>;
-> +		max-speed =3D <3200000>;
-> +	};
-> +};
+Done.
 
-[Severity: Medium]
-Should the WCN3950 supplies be routed through a qcom,wcn3950-pmu node
-instead of wiring the PM6125 LDOs directly to bluetooth?
+> Also the need to check there is an irq.
 
-Without a qcom,wcn3950-pmu node, qca_serdev_probe() fails devm_pwrseq_get()
-and falls back to the legacy direct-regulator path.  That skips vddio-first
-sequencing in pwrseq-qcom-wcn.c and shared WLAN/Bluetooth power coordinatio=
-n,
-and causes DT churn once WiFi is enabled.
+Done: probe() now rejects client->irq <= 0 with dev_err_probe() before
+the chip is powered and calibrated, so a device instantiated through
+the i2c_device_id table cannot pass irq 0 to
+devm_request_threaded_irq().
 
-It also breaks power-off on this chip: qca_power_off() omits QCA_WCN3950 fr=
-om
-its legacy non-pwrseq switch, so the four LDOs are never disabled when
-Bluetooth powers down, whereas qcom,wcn3950-pmu takes the pwrseq_disable()
-path.  See qrb2210-rb1.dts for the expected qcom,wcn3950-pmu layout.
+The synchronize_irq() in the events shutdown you liked is still there,
+and events_off() now also keeps the state and the runtime PM reference
+on an IRQFUNC-disable error so a retry is not short-circuited.
 
-[Severity: Medium]
-Do vreg_l9a, vreg_l16a, vreg_l17a, and vreg_l23a need
-regulator-allow-set-load?
+Also in v5, power management is now runtime-PM only: the chip is left as
+it is over system sleep (RUNTIME_PM_OPS() alone, no
+DEFINE_RUNTIME_DEV_PM_OPS()), which matches the vendor and lets an
+enabled grip event still wake the system. I tested that on the device
+(probe/bind, runtime suspend/resume, raw reads and grip events with the
+exact code; the runtime-PM-only behaviour over an s2idle cycle on the
+device).
 
-qca_init_regulators() requests 15 mA (vddio), 60 mA (vddxo), 155 mA (vddrf),
-and 585 mA (vddch0) via regulator_set_load().  Because none of those four L=
-DO
-nodes set regulator-allow-set-load, drms_uA_update() silently drops all four
-votes instead of sending RPM_KEY_MA via rpm_reg_set_load().
+Still open (I did not want to hold v5 on these; planned for the next
+revision unless you would rather I respin):
 
-Without an active high-power-mode current vote to the RPM, the PM6125 LDOs
-risk voltage droop or brownouts under active RF/TX load.
+> For some of the corners of error handling it may not be worth trying
+> to paper over them. If we have to reset the device to recover that is
+> fine.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213213422.8136=
-6-1-majidhhdri@gmail.com?part=3D2
+Agreed in principle. Could you point me at the corners you have in
+mind? Most error paths already just propagate the regmap error; the
+chip is re-run through reset + initialize + mode_normal on the next
+bring-up, so "reset to recover" is the existing model. I am happy to
+drop any handling that only papers over a transient bus error.
+
+> I'd be tempted to use the __must_held() marking for the function
+> rather than runtime checks for this.
+
+read_irq_status() still uses lockdep_assert_held() in v5. I can switch
+it to __must_hold(&data->lock) if you prefer the static annotation over
+the runtime check; I kept the runtime check for now so the lock-not-held
+case is caught without sparse.
+
+> Not sure I like the getting two references part of this ...
+> Go back to old style manual handling of the pm state for this one.
+> That may also mean manual unlocking depending on how you do it.
+
+Not reworked in v5. I will switch events_on()/events_off() to manual
+pm_runtime_get_sync()/put handling (with manual unlock) in the next
+revision rather than the PM_RUNTIME_ACQUIRE_AUTOSUSPEND() +
+pm_runtime_get_noresume() pair, so there is a single explicit reference.
+
+Thanks again,
+Adil
