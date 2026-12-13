@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797184317;
-	b=EIN5ciXHHVoK/DELIRczmA54tL7qsOKYaz90eAuOTtE99k6MDDfdkjIvN/3V0VFZXVUL
-	 0Qe0eoGDXPg58MON1cZFLSFlZfWKWpIoSnydb7cNOISRdYwNDszyk/5edViX6xWN9lC7B
-	 xDylbEwaQ4mQx52ohxBHj6wHCL22CPCm/LEfm2Fh9/ECouh2m8L2OnbAqQ400MkQsxkXM
-	 4U68BJ6DXlaag8tz8ipit7vcSZqanm8e6ykxILA0FutJNqgZEnrtrtw7dN8kUWWBpdane
-	 ooWWlcARXc5ZTHE9z+Q6Fa0/8ri7GMTlifpQnKwm8Voa+ANbgNUHtV/gD1TzI12N7oQ==
+	t=1797184322;
+	b=OB3969sCjD9oe09PcsmCjWLv0z/CkIG6VANIyKBtkaNz7LZMvdozCx8d58h9RRcqIOdf
+	 PtX1he8EE6dvfS9D/jULUwr/QAqGRzJ0HxJdTrQQdxAevaaORMXRsN29ZgpJujGVxYyK+
+	 KGRc9mXRo7s4C+jWGz60DHD7ZhBshyeY/989DvVxS2ozeATAo5136ByhoxK+pk7x3GnZ7
+	 4RYtKM9q/elqoR3EUx5sQ40ikK1dFrfr6Ns2G7BwVqdifHB5uFDyn9gr/xN10+IKhKaSk
+	 JzYQpSKVw1gRs5QjbyC0TgFjCaKh4d0mQNUbLPgiS/E4TMELccn9e21TtQtk67WPlHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184317;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=YNEnHNaVDHCzKToTXHRismJgkSOn6ONgJBK8DVoOva0=;
-	b=u1XR/pt316E/qSjZHTSlzlTlw3YpUDfAzZAZBhtnNh/2xoIAaWT3p6FR3mt+BUkNRdlA
-	 5sltiQvUVanHP66/tdW/Knyujhkpcszg1fgH75RB6cAAQdgRXrwarJSNVWUNvZfFzPBd2
-	 Pj6PS+A7UToUYnTxn58hvQOAn1SPm/tvYg6fmdpI//WiNZQecgUwskGKQ4QrsET2PSCqT
-	 KsDMsA7inFuXyfbK3Jz0lvxxWaOGgFEaE0s6edHXR1SRyYAoEzeSokDkQFBwV8PaKmyJR
-	 V/lsl7QJK06Fx1KeyOAA1BA7mr+W9UHJk696C5ZzIThRszQiUgU9IkfvduTtew+NZDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184322;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
+	b=ojXdaCYoUQXqfk9nxeC8jNE3nSCfq66leelPMrOTJE25skNGngxjNgCPZCu6vFQXwJNL
+	 IlCHE6MJ4/l5YJvuXE3A+utd9guystDiPougYi9d/K3mY/4S981kQxWBR2uGiI8CBMHYo
+	 NWD2/ZspExkYz03x3Ws9RnKSN1wWxtT9QqNVFlqMzCLb+KE5roCj2DVGcpCpeFre6Ofwu
+	 J8Me9qiB22HacsiTeEVF34Ea6Jg2X1y0VWByg4NfnhferHSky1igtTknVNbjPLFKkaKdc
+	 QhRcnUySCEBWk4lJZxq94o/8M98m/ncUSIUh49OCE48RA5FEw2AC2z5sXMgvhvDipIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu7ZKKJr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD64Ajmr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75309606A31D;
-	Sun, 13 Dec 2026 17:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A854606A691;
+	Sun, 13 Dec 2026 17:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nu7ZKKJr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD64Ajmr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797184317;
-	b=22sFS1J/X+8n4+cqBbHiI20iOHxGc9stt3QVn1W2OKsIk2Rk0ogHZEwA0bf2lOca6xVt
-	 BeZqgGRSxnS4/JwI4H8If9SuYYAtXItKpLXzkhH0IbYEV8wRJzN6PU/gt2hPSTIDNcJ1R
-	 ej84ifmqJJtRFGS4LivoJbdj7sU0N8+bH/IRJTzRCtB9i2Q5LnhIsQuwgiNN7aIMXaIRV
-	 1X6lNGELO8oBKPCKrhNrLfpF+MOlIPkuYxWv13IMCBBojaibXmjbfPiXUN000Qbl0DWPU
-	 PEkjp+Wh1NBaWwgxkU3yqRQVV3vG5oeMwq5QYll4q1HsEph9QYEWeXIEGZOVobUzcoA==
+	t=1797184322;
+	b=tK/oHPaN9yzaO1iAxoUVKROogohA+jofmJ/57jdHSsL/pQslQVLlZV3kOxPbO/YLFjO4
+	 noWwYsg9AZfYrN+JmEKxf14iuLMC/lVTzfBVomniTocFpB9usmM/MDd7uYKJRrBxhxh21
+	 XWhI0pAtfq7f6X3UgZUBQf2iTrlE8E2pyaFI/OLMYBPAZ7PngFj7kFSCp+uXNAZcgyOY6
+	 zO1FFnHTRlKKNcyryYwTiBq8/aGgo2rq5k4SDU7UsBJY8OP9LEoULEZQu5rv66E7eailB
+	 1eD9YgkXkJ6mLAvTJHDLNr+mFQMmquohIOuVeLkix2dxDaeCm1EJ1nig+lvbVlc4jMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797184317;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=YNEnHNaVDHCzKToTXHRismJgkSOn6ONgJBK8DVoOva0=;
-	b=wdX/l1YNW0bh7ETgyVStkw2tB6LyFViTCQWetuHKzHz4oqDvSYGgugO9Jo/+VSwcNXtU
-	 dUsf9XYMC8k4fjI/E3PxgTBbQrfI63JYh3vG4Ekg6+o6b+R/n4tduQf+TxSEhQzH8z9/f
-	 LqfuO7zBY6WDcIOm8rLdMUV4q6DIz0f/pRq8ygnYTHWowyH/4U77lLS5mGPQWH/83gipF
-	 NSX/oVb4YHl8PKKS8sHZfInQeNjlUSJKVUT1RLvGNy3E0Q1FcjnQzzHBH1r0aFdKFqOlP
-	 rH0j3Ck9AaUembrCFfNXf+UUHYTncKpHaPa36SjzWTrbPgzFYIcAhOBQCovz6sSkwew==
+	c=relaxed/relaxed; t=1797184322;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
+	b=scbRQSqHf8/NmG1wXziccQ5IGAJhv+dxtd+jAx0VuHCdRGEk/CzQeq6+h4nljevAuz2O
+	 3hOFSyPyzOd3NxCWdRTP/ijA0nAEMKEtsr2A/GG4daNW5WVsZHzUX5XY7wYqNI1GXrT+q
+	 SPWdt0uRbD63bRF/CA8pNXUxvj1mJd/cIAwlVFjVF4Q5C/KgVdeQvpBErROSrXU+zNRii
+	 U7CSH2ralhi/HBha3H2OpNlueZlYZkI9suCe12VPwujpCcBhs4xsygdx2zS/wLI5KNNJd
+	 hShzpnaMnc/zMObI3KMZvHOGQCrBcPFg0N/KYaIYBI9TWXLQM3DGF6qm4uHwGSV1YXg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8FA241F00936;
-	Sun, 13 Dec 2026 17:51:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F3971F0157C;
+	Sun, 13 Dec 2026 17:52:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184317;
-	bh=YNEnHNaVDHCzKToTXHRismJgkSOn6ONgJBK8DVoOva0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=nu7ZKKJrobWZs+8XPIsd5T+k0ubWBAje9rPTbwXUI6B5UOaNeloHsTTTlRqWCPpPU
-	 XkBCG0oV9KbCPJXok9t1wotrvqeJ0h3uAC9e4ZGbzn2vbTdF3z3G8auz91y8Y9b7p9
-	 vs8e4fbXKFjbUZBbz7ppWMBh+LAWW7i9csZeZ+iNqCkcX/AygSTeTjmgn17DCF3xfS
-	 SsUXsBXRTt/zGNzLwst72WVhxv/A6fvwedmlAf8BeiiFYd5+lQtvzRRNr1HODdpSa0
-	 MQnpBNH/EpYtFPvT72zpefrH22yh0kvyA/ek5Fg+4oJYyRhB6LAOtSQRWTmykcRRd7
-	 gmF63nn4FLiCw==
+	s=k20260515; t=1797184322;
+	bh=b/0oJX+AfGjlqreKU2lyi3pQomPT0zBS2KvskZZddkk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oD64Ajmr3C7ZEfbaVjivaP2Lc5m31Lhs5LKCsDdI6ic57q9GaCZpztOWqkP8nfHHF
+	 s6fG+NgjweA5eQ7R2byKeC1BChNm18C+y5xoLPEoICbEt2/k+PxKGQ6pX/ZnFINcSO
+	 3jT1skv4eD3r4/IUQhbom1n1AEnSgDokapGWDNha469tio+f8s2q3qoZ2YxA6Spy2Z
+	 heKQBQjUj5RqiJByxaN4TxAcdKSqxddu3Q7flsuEswd4Hj5a0L7D1BnB/H10Xn3Mr+
+	 jSW9fBaYMQid0uUDbwIRSLJ8yg66XwBEpYWm/kvRio8CAAcXHJyNm5oa2G7ln7swNF
+	 waRpoobBxROlw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F53853611;
-	Sun, 13 Dec 2026 17:51:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1D1095362B;
+	Sun, 13 Dec 2026 17:52:01 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v11 0/3] Add Cortina Systems CS7542 MDIO
- controller support
-Date: Sun, 13 Dec 2026 20:51:54 +0300
-Message-Id: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
+Date: Sun, 13 Dec 2026 20:52:00 +0300
+Subject: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,115 +84,273 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33SzU7EIBAH8FfZcBbDDMOXJ9/DeCgUdjFua9rar
- Nnsu0vXg6REj3z8/jNDuLI5TjnO7OlwZVNc85zHoSwAHg4snLrhGHnuywZDgRoAJffEw2wUIT/
- 3eeQxEEWjTLRIrKCPKaZ8uSe+sCEufIiXhb3+nMyf/i2GZcvb7p7yvIzT1734CnfxV5kVuOAad
- S86EaWn/vl47vL7YxjP9/AV/+dYuBSkVbQSrJJ7LmuuGy43rox0nUgSUe051dw0nAovbZsURCD
- TN1z9chTUcFV4cN55BT4p28yua64argtHtFECpgTk99zUvG3ebC8fhBTg0cQu7bmtuWu4Lbx31
- Hsihxa6PXcVB2i4K7xToLSToK3Tew6i9tj+G7EFhJTI2ai9EHXA7Xb7BmlNXM4CAwAA
-X-Change-ID: 20261123-b4-cs7542-mdio-ec44e757e824
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Markus Elfring <Markus.Elfring@web.de>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+In-Reply-To: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184314; l=3969;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184319; l=7708;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=GIJhuXDUEi81/xdF4rmeBeDwEqxUDmSwOrOwHipMvnw=;
- b=myYsIVXR3UeTy0sF1rJ1wOz/gwgEouXxMmqqMEl8PyVt2EfXrDjQAyD6ARO2TIjm/3j6BxTju
- cl0senLqsj7CyiySeTQajpvVzkm4paGQ4Ol+9YBDIPSN8KXIt11a7tL
+ bh=+7haRLA21pwk+4BiDJ3uT3KufYUiM8ZNPGet3odDfKQ=;
+ b=65nITJQs13kiT5gPOCj4bIL6mfnEXido8EFABXTaKgEbT/krmneu2OAeKYIs1q5cCg6Dg6ib9
+ EIZKsmilnOPBPd0VhAyf0ZC7hY8GwXEk79UHEZRu9/nWsrnlXPirVj4
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds a Clause 22 MDIO controller with an APB input clock.
-It uses bounded, sleepable polling. The driver accepts an optional
-MDC frequency limit and preserves a nonzero firmware divider when the
-board omits that limit.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On Almond+ I slowed down a PHY ID read by setting the MDC divider to
-65535 while keeping the normal software timeout. START stayed set
-when the read timed out. A second request timed out waiting for idle
-and left the address intact. After the first command completed and I
-restored the divider, a fresh read of the other ID register returned
-the expected 0xd036. I also checked PHY ID reads between the driver's
-suspend and resume callbacks.
+Describe the register windows, interrupts, resets, GMACs and reserved
+queue-manager memory. LSO and SSP share the DMA register window and
+reset line. The global syscon contains the interrupt mask for the
+network engine.
 
-Changes in v11:
-- Wait for START to clear before changing the divider or issuing a
-  command. Discard a late DONE before starting the next transfer.
-- Keep PHY reads available during system sleep transitions. Check
-  manual mode and restore a lost divider under the MDIO bus lock.
-- Require COMMON_CLK and describe MDC rate selection in Kconfig.
-- Review: https://lore.kernel.org/netdev/179717394912.3136.14724983774892054825@kernel.org/
-- Link to v10: https://patch.msgid.link/20261212-b4-cs7542-mdio-v10-0-acff498e6b00@gmail.com
+Describe all nine CPU receive queues, the network engine
+and DMA aggregate interrupts and the three wake interrupts. Also
+accept the existing three-interrupt layout used on Almond+.
 
-Changes in v10:
-- Require a positive clock-frequency when specified. The binding
-  example passes with the property omitted, at 1 Hz and at 2.5 MHz.
-  The schema now rejects 0 Hz as the driver already does.
-- Add MODULE_AUTHOR() as suggested by Markus Elfring.
-- Move review references out of the commit messages. There are no
-  changes to the transfer or power management paths.
-- Reviews:
-  https://lore.kernel.org/netdev/b7cb6261-3aee-4449-8756-79775ed712cb@web.de/
-  https://lore.kernel.org/netdev/sashiko-outbox-265657@kernel.org/
-  https://lore.kernel.org/netdev/sashiko-outbox-265658@kernel.org/
-- Link to v9: https://patch.msgid.link/20261211-b4-cs7542-mdio-v9-0-a51569316896@gmail.com
-
-Changes in v9:
-- Drop the pending flag and drain path. No late completion was observed
-  with the normal divider and matching transaction timeout on Almond+.
-- Serialize system sleep transitions with the MDIO bus lock and resume
-  access after restoring the divider. Document that resume requires
-  retained manual mode.
-- Describe how the optional clock-frequency property selects MDC when
-  supplied, and how the controller selects a rate when it is absent.
-- Exercise the v9 system sleep callbacks on Almond+ using
-  pm_test=devices and freeze. With the controller suspended, the test
-  changes its divider from 75 to 512 and leaves manual mode enabled.
-  Resume restores 75, and PHY ID reads and a PHY register write/read
-  succeed before and after the cycle. This test exercises device PM
-  without entering a platform sleep state.
-- Link to v8: https://patch.msgid.link/20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com
-
-Changes in v8:
-- Accept a maximum MDC via clock-frequency and derive a frame budget
-  from the APB rate and divider.
-- Reject active firmware auto-polling and restore the divider on resume.
-
-Changes in v7:
-- Describe firmware-set MDC and the absence of preamble suppression.
-- Simplify the driver commit message to describe the final behavior.
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 MDIO controller
-      net: mdio: Add Cortina CS7542 bus controller
-      MAINTAINERS: Add Cortina CS7542 MDIO controller entry
-
- .../bindings/net/cortina,cs7542-mdio.yaml          |  61 +++++
- MAINTAINERS                                        |   7 +
- drivers/net/mdio/Kconfig                           |  12 +
- drivers/net/mdio/Makefile                          |   1 +
- drivers/net/mdio/mdio-cs75xx.c                     | 257 +++++++++++++++++++++
- 5 files changed, 338 insertions(+)
+The reset IDs in the example are defined by the Cortina CS7542
+global-controls series v7.
+Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
 ---
-base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
-change-id: 20261123-b4-cs7542-mdio-ec44e757e824
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 212 +++++++++++++++++++++
+ 1 file changed, 212 insertions(+)
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000000..d7f78cfeb84c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,212 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 network engine
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The DMA-LSO and DMA-SSP functions
++  share a register block and reset line.
++
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
++
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
++
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
++
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
++
++  interrupts:
++    minItems: 3
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
++      - description: CPU receive queue 3 interrupt
++      - description: CPU receive queue 4 interrupt
++      - description: CPU receive queue 5 interrupt
++      - description: CPU receive queue 6 interrupt
++      - description: CPU receive queue 7 interrupt
++      - description: CPU receive queue 8 interrupt
++      - description: Network engine aggregate interrupt
++      - description: DMA aggregate interrupt
++      - description: GMAC0 Wake-on-LAN interrupt
++      - description: GMAC1 Wake-on-LAN interrupt
++      - description: GMAC2 Wake-on-LAN interrupt
++
++  interrupt-names:
++    minItems: 3
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
++      - const: xram3
++      - const: xram4
++      - const: xram5
++      - const: xram6
++      - const: xram7
++      - const: xram8
++      - const: global
++      - const: dma
++      - const: wol0
++      - const: wol1
++      - const: wol2
++
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared reset for DMA-LSO and DMA-SSP.
++      - description: Network interface XRAM reset.
++
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
++
++  memory-region:
++    maxItems: 1
++    description: Reserved no-map DDR region used by the packet queue manager.
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global syscon for the network interrupt enable register.
++
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        maximum: 2
++
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++
++    required:
++      - reg
++      - phy-mode
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++  - cortina,global-syscon
++
++# Earlier descriptions list only the three GMAC receive interrupts.
++oneOf:
++  - properties:
++      interrupts:
++        maxItems: 3
++      interrupt-names:
++        maxItems: 3
++  - properties:
++      interrupts:
++        minItems: 14
++      interrupt-names:
++        minItems: 14
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2", "xram3", "xram4",
++                          "xram5", "xram6", "xram7", "xram8", "global",
++                          "dma", "wol0", "wol1", "wol2";
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        cortina,global-syscon = <&global>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* The PCB adds no RGMII clock delays. */
++            phy-mode = "rgmii-id";
++
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
+
+-- 
+2.53.0
 
 
