@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151306;
-	b=ixiELx2bz/Uuem1+dwOq6Y/J8lezjltaWxCivL+Y9BFM3dPtSfkYMhAWP6nCGpdusomd
-	 3j7JqFRZLE7lQCkwnIPd9XU3ZHyJVYd5TmZy0WLmR3sAuV75LdflVuNAcnUO0+V7FFmjM
-	 ZpUAgMzO/R0O6CAD7Y4QfkizKbXjavTMI5MceYki5jCpp8HqvUDfcUDDXd3Eis3uZj1Bc
-	 8AwExciU+r/vHHiJb33IJUAMkw+v2E+PhnF159J8+8md0U0N5/chqmApr/ovT66MZLfmK
-	 gOOSIBKmFt7H2xbVFCUa3tK/HwIqvoeAZ+QlL8RDLSMV05QbbU7Ujqu5TslKZyRGU+Q==
+	t=1797151337;
+	b=bBLfRtyRG72ODT0ApYclTtiPpZaN8GziaGQ/pCg5AR+cSELouK9JgoCegqbJw+lgovi4
+	 JLM/ZR70BEx9LhWLSv57/glJqJfOi9QLFtBuBPYLUsO8uLyNJ1HRZ//FG7LfkvxdTJCul
+	 sEYCVUbNjLEOZ44ijLqru1J7ZHCYTGptahUrQGJGrMSWwB69rO2S2N+zQ7A7EoW0OiW80
+	 T1pvisikP3lLVhz5j3OiJRi8NDSc8rH17FS077w3gxPvBtgTn+fpH5NJ9nzoiRGfP5Rzm
+	 5ZzmDpUssz8Zn02jxcmqiojufl2lCsZ5qfPBiRZXXyEcldSKHM1fAtI0pMAJPzm8NBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151337;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IWZ4WQFMBB1z8hN8rhv+oPVFNntGLQF7fbuBr7a1aZA=;
-	b=vU5RfM29kV3QVMcU4jMiYEOmq0Mag+G9cybaQkvRQ9xsR10elXBqJKwtnGaqPDyu2K+X
-	 AQ0roQnE+mKX16cZgm+N8FXyyhxEMq320tXp/sslo5GAVRImZaNg+tcg3BAVJKxwjQl2E
-	 LQ+2IfWbYocvctUM8afzbZlcZIsUkWYGgXWRK/Trz7jy4qfAc3l/m2k6uBE1855/HBpV0
-	 5OELkDFdCpi4o8kgSafDhWSziEZNJUUUplo+fWdGh4HcDiLkKbINjk8CSd8QM4KA7iqix
-	 +KZ/k8qgod+zZCrL+1rMTmzVLk/W05fBb0JkkYPNWw7jJA11zKQTG4r9bmFub0lm2Qg==
+	bh=Y9f89GcuSoW5ZwUlTHd+vC+yjmIiINz1q5NSJ+jKCcw=;
+	b=zrNFZ1hHE2exCP/7HzMp1qJ5Csn/8jv2SPCxrRhLO2KCpUHw6st93nmfNav1FPIrsA3j
+	 5BNCgxLXvrsoQ5oQcKcEVvIkyN0LNqrHAX6RjjodST9gVGWoaiX5FqykzouN+h8jPLQK2
+	 x5NYE7jEi3ouQWA8bf5FO+LU7dbRdfDmgiFO0qrnlalQ7DvNzPaMw/EjPKLrIBFsAMx02
+	 A91a548XYJJwWXsLCVTcGYNskoVBDbi194qv9AgyozzrTd7HX6MbpEYIP0ZPQveiEXbQ3
+	 P+o1UpFui2tDDm1HMd//Ach00QSK+cg6t5ZVRFzKf4n0qMrkkez1VUfnml+ppMEzT2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fQp/+heI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dF/654Ld";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C91606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFADB606A331
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQp/+heI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B2D1F01562;
-	Sun, 13 Dec 2026 08:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF/654Ld
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6B01F00936;
+	Sun, 13 Dec 2026 08:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151305;
-	bh=IWZ4WQFMBB1z8hN8rhv+oPVFNntGLQF7fbuBr7a1aZA=;
+	s=k20260515; t=1797151336;
+	bh=Y9f89GcuSoW5ZwUlTHd+vC+yjmIiINz1q5NSJ+jKCcw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fQp/+heIqiFLZD873Am+JavPlVNe9PXtW8JrSKmSFVufKyFqf5IpNitHOCksfCL1N
-	 DdYYDshZLlkeS+cUhY0Zikm/TyV2pa1u6yj5+uieuDk8eiGL+LhZmfBWSteOgoYdhQ
-	 iJK+THUYifH5HVL2dF+jB+JkQv9+WxLje8tUr6i0SmnpUymcf75QC04i5xP+sKYVO7
-	 6aI7U2jV8p1uPmO/xYjIKNYjua/dFNPlbKuI3+FNpo8u/6RhLqefXvYrOQHgabd8Kx
-	 MA9O1Q/fOplugsqRz6Fj2jBlfeaWJjGsIxwAHYBS5MrSSu0L/ST5HekFrsrsxsPDI9
-	 0kAQgFSSGLfrw==
-Message-ID: <sashiko-outbox-266442@kernel.org>
+	b=dF/654LdYLs0vUQI7azQVCxxRfEwBps3fk4Bxqah5rd2L83eywLyFCavcYsLIgcwe
+	 6D+2hPgaqc7ZlTyNA3uozXn381MBqJMWimjUzhtU58HUWBUeqxCOOQPoxGJmWIQE5I
+	 gipMzjA4J8DxH+KFa+QKpD+Oa4wWWqa1WZEUfeUkRuK/sHEUB0F6pNw5rZlUlgVPF8
+	 CetV/K5R4OTtvqlBMmTzkeo//7H/5vFbzoOIo6HoAZvClGOEp4UQfovk6q9Y6qPFys
+	 3X6F7r6/nZvPgjgAHcLQAL6W5yRGx+SHn1bzOiBYXxd6xq5cZR96oiq+s+AhXcQuU+
+	 sjmeq949JFROg==
+Message-ID: <sashiko-outbox-266445@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: i2c: i2c-mt65xx: Add MT6983
+Subject: Re: [PATCH] dt-bindings: cpufreq: mediatek-hw: Allow three
+ performance domains
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-i2c-v1-1-2fb1592c46cc@yahoo.com>
-References: <20261213-aries-i2c-v1-0-2fb1592c46cc@yahoo.com>
- <20261213-aries-i2c-v1-1-2fb1592c46cc@yahoo.com>
+In-Reply-To: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
+References: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,54 +60,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:41:45 +0000
+Date: Sun, 13 Dec 2026 08:42:15 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: i2c-mt65xx: dma clock still required for
-  DMA-less mt6983-scp-i2c
+- [Low] dt-bindings: cpufreq: mediatek-hw: missing SoC-specific
+  compatible for MT6983
 --
 
-commit 2b1e3927081d19adeb82ad9e844a416f380b11ba
+commit 035a00303dd764c6bc494a1e208d39c0156dd51d
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: i2c: i2c-mt65xx: Add MT6983
+dt-bindings: cpufreq: mediatek-hw: Allow three performance domains
 
-This patch adds MediaTek MT6983 I2C compatibles to the i2c-mt65xx binding,
-including a separate mediatek,mt6983-scp-i2c compatible with a single reg
-entry for the DMA-less SCP I2C channel.
+This commit increases the maximum number of reg entries in the MediaTek
+CPUFREQ HW devicetree binding from two to three to support the three CPU
+clusters on MT6983.
 
-> diff --git a/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml b/Docu=
-mentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
-> index ecd5783f001b3..fd148429b21d4 100644
-> --- a/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
-> +++ b/Documentation/devicetree/bindings/i2c/i2c-mt65xx.yaml
-> @@ -12,6 +12,18 @@ description:
+> diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-h=
+w.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+> index d0aecde2b89b1..3cb32c1a84b81 100644
+> --- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+> +++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+> @@ -20,7 +20,7 @@ properties:
 > =20
->  allOf:
->    - $ref: /schemas/i2c/i2c-controller.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6983-scp-i2c
-> +    then:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
+>    reg:
+>      minItems: 1
+> -    maxItems: 2
+> +    maxItems: 3
+>      description:
+>        Addresses and sizes for the memory of the HW bases in
+>        each frequency domain. Each entry corresponds to
 
-[Severity: Medium]
-Should this conditional also relax clocks and clock-names for
-mediatek,mt6983-scp-i2c?
+[Severity: Low]
+Should this also add a SoC-specific compatible for MT6983 instead of
+keeping compatible fixed to const: mediatek,cpufreq-hw?
 
-Both clocks and clock-names are required with minItems: 2, and the second
-entry is fixed to "dma".  Since this SCP I2C channel has no DMA engine, a
-DTS node that omits the DMA clock will fail dtbs_check unless clocks and
-clock-names are relaxed here as well.
+Keeping compatible as a single const prevents MT6983 devicetrees from
+using a SoC-specific compatible as required by writing-bindings.rst.  It
+also prevents per-SoC reg count validation and leaves the driver unable to
+distinguish MT6983 from earlier SoCs if register differences arise later.
+
+Using oneOf under compatible to keep the legacy mediatek,cpufreq-hw
+alongside a mediatek,mt6983-cpufreq-hw entry with mediatek,cpufreq-hw as
+fallback would preserve existing devicetrees and allow per-SoC reg limits.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-i2c-=
-v1-0-2fb1592c46cc@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-cpuf=
+req-v1-1-301f6418863a@yahoo.com?part=3D1
