@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180642;
-	b=yv5I1uf+eZI6Tmdrojx/qc+BUtcUaibBW+CLfMTr+eD6SAWlEPO94WYRZZVChQ+WS8vR
-	 rhB9MzJoau/Teh35mb1bR2HBlQmgOlihMLTlbx3BCOxOQ/Vmr1TtZAsYor16P/U3UyI5j
-	 ywsbtnwhBoCOunEUwZGzAg68ChSXHxNVEBUtuhBggII8I6F3MrwWgjzxmQGHFUzUP1sg4
-	 eTRUoB3qQx00EciCTgfJH1D3cfZ/FYDmliTviH5NSN3vJzqRiFRiklSzEkWzI8w9LgXQ2
-	 XPuLWJ6H8RFNbGsPtgUnQqBcZiUNVhyWJSulQbXKYfR4nWDRKsgCMxFl83fvLU9rJJw==
+	t=1797180638;
+	b=jBsMbs2Fso0etG/lWX5sd017qXIs5jsfFsYKqiSFx+hdPLyHUbG0IkXorX+3IwC8ALUD
+	 A8gnVmfhmTg8GHiJ1EkPYq+qKooN7Xyxa1p+pi2rG31hcGLWsYDimEu9qbUh7nCo3fgcM
+	 XUhW/7jkSGtflYOCGsANdUEIMBOVZwGgLhtheGmgwVzk5B4qOmhj7T2GJUgIj8umsEQW1
+	 Ato78NGZfmlUbfnqOdO0tOnvX/kxNJr75PeSCju5n/KHHj6kuuAU8aTMi48T/OuFr7hGA
+	 xeNxOK80JhntuiENWQlgFplxGnzOpY8Z6gp1YBl4JZQFXfoDREqMvpB1Qucqh/0puEw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180638;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0TocoRiH49m7ADxeHii1/HSUB4Dj4RdlGwfyx4UQibA=;
-	b=TeMwV1i5uHrzKa1puAXMG3PylpcvBejxEFHM+0gY5jQ8klHbr+POdhG9SZPwY2WLpELB
-	 dQ5elnG6Os0aIvJykeux45AYrwc93BcBfuMRbtIhUnKbIrtCKqNt1fr43k8lstET1pSTT
-	 FR837tD5fHJHVFesluI2mOu3yGgdBWYQQiYKI1DMj+jUMKMNGAkyiHr4qezSXpk6/RX8w
-	 gwpBGO75fylw3HAVJXcQKO5WMoWAeO7LFBx75fiVm7jqg5WGr4INv4yk6dM6/2Ss2JPtd
-	 b3+5nxCJTFqgCDtdu4t/SbwQk7YwGL+dgTJ14hN8g+xk88FKTeFcp6mNCUnVwhHasNQ==
+	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
+	b=MINhbUeEeMA1QVHysJ6icDxJAMNTwCOANLjYe/ouBGpzC4URgWtCVcxGke+DsJhQZuCn
+	 3EjbW92g7Ujihb93Y+CDHueT5sBe1bsyeur0rfg9HOnwTvmzo57qyPEJ72LTjnNDQqTC0
+	 vambx0MGs6QZoChb0DJooo7CVdQZ8YTNdMdSE4zdCyQsPGxwyZjyfug3vH5hItlWPQVxU
+	 9UtXd7Iv56whaqR7mfPcX3sc44UcVElzSlFqXQd6JooGc921sVixeuSJFWzH5PKKDdTLQ
+	 ldGpMdJju79Coj3kdi7nvNzFVt4/CZqm1uBbDr2QG4E0G4yBTb/CGSeF6PHVlbD77eQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOwPNRO4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvU73xdH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726F0606A6A2;
-	Sun, 13 Dec 2026 16:50:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89393606A329;
+	Sun, 13 Dec 2026 16:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOwPNRO4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvU73xdH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180642;
-	b=2n/LM53K9DM0XVHTUlCw6xsrxjIB/lmOmpeI1WjEj69uGs4UoyJs06M/AAno6t9/uvZB
-	 UkwetsVAC8szZ7ACru0D/FHF99a2S9dhZOYTe8v++0Y02CvbqPYD9RlAYntOJkT6TlvEv
-	 L3ldiZMtt4b9PFyqVua2z9y2Az8uPf7emNyOt2Qdr8EH1DL4whPxANHT5x20DPv7SZpUR
-	 SzWgfA9HigyM+qy5Sksy4NtgKJanTebqmYzXQVRYLZ/jvSKx/9phRd/2CZXFpVsvACT7o
-	 PkjJOzCghsQjj+Y+M6r1WIvKmRcwl822TVGyuqS9FEt4lrcIPWy0cKaZN+tnnqvBYuQ==
+	t=1797180638;
+	b=onylIqw+wX/dcFQ0ccevKufkEKQAI1fuqiCvzhC7V41UNQ44PBRGlC2oQqCoQAQw4e/D
+	 MWQ0pgOOqrL/332u/FEmIdVh/WebD1HvKlDBkKj1KH9pcGhu4LX9VV51tTa2lWw98lnYr
+	 XYtqpnaLwc0wQR5a++IyWvg5F7VrVWLKRcQ1IcEnvSzVUQnWq+HSL6/sjGA2SUT2jX+Co
+	 OHI6qtZN+08CGLu+gzMSP1CEsxX7l1rJwlF6Wqu6r1bwrDB7VcqrPb9efZDqSwi9gtwBz
+	 HILzFMSPRrdgD1fBRpu2CyQq9GXNsEhYqOYpLpRU50Eu+Mkgx3M3D3X9rsCYcVvEb/w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180642;
+	c=relaxed/relaxed; t=1797180638;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0TocoRiH49m7ADxeHii1/HSUB4Dj4RdlGwfyx4UQibA=;
-	b=EbWkJAGtbDx4Cn2AkvJ76k7651uRZq7SWIC5UUng204FPfMhZYt+pD+CEqeoK46livzI
-	 ExcyPNnLcIHPJ6JHzMfgv+PXTyWVjtXls4SO792U6F7h+SR+7jg7+v87d0w5y6IFwnzha
-	 TZct+nf7Ye1hlxPzPnUVUBveXjwq6hjKoo2QI58kemREbwqoLJY/lltDFEv9CKvJrn0vB
-	 jZ1cEioFVbNkkbg4HFitIs1m/jI1Xjx66Imoect6HkiU0DDvZElfR+lcPECZonqBKgjQr
-	 9A2UNyyiNZZ8Pnp0UTJZADRECEXztC/P6cQPMh5VzttjWYjBMPGOF6kDVwzBitXMUUA==
+	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
+	b=F5LbqKw5DaYig59AgyU9LQ1nve//LJy2InyKgLuxn0VoK6JqGSgrKb5LdDAzTa7U7MmC
+	 o+zufdz1NDVO85+pOqCc+vwI9Dp8YiyOedJdZlAbHUUcey0PB63E1iuyttPdP+72peFZ+
+	 ceAWqRwkAS70keSmHcsz7BXVKRtMQhLytakpN6mQIuYSWgCzUw05MT2yVinrBWnl0f00Q
+	 Jq7vW5R80xEXmYBfGCs7dNt/RWHCsmYYoi06hFKfyaSKjbmRw5EGkJ52E4VHAwbAJEqwY
+	 jKyxaf/7djTaMYIysnnZUHcOb/9IdMSm45IXM6lyXkwjdUlA5ZmZC0rYNQHRHiT5EKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47B501F01567;
-	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B0C71F01562;
+	Sun, 13 Dec 2026 16:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180642;
-	bh=0TocoRiH49m7ADxeHii1/HSUB4Dj4RdlGwfyx4UQibA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iOwPNRO46oXS+RQnxFYkeVkKhH1TbPF1lx0PbBH/1dgpTrH5H5EH5gzYfk/UvXEPr
-	 NIc7k3PX4vJznz+nc5oSv9kcPWhpcvVbXOG3SBztpSLuOGvZoLw2EU31pDCgW4+uqC
-	 rOx0w9PYI/9awV0Qo1cxslo8yILF2bf/mKT5upR2XUMjV3u8mInM43Yx5jy4RFxa7Y
-	 U7yg6wLFPlT/ST7pG2ZIfR1xn7o1ifTsrt3f0n0DzzdyIVSkWEU+uZDtIP9WL+e2np
-	 YyClvL+RTJ4dmJZZ3GwM3P6+h6wOkJNw3Rifz3RQWYZgiykUDkZmnsRsCH51Ig/1dD
-	 csT7QiGs2f0rg==
+	s=k20260515; t=1797180638;
+	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AvU73xdHeD5aBKJthfTH8yPImqskgIq5bGQNFOSTKXvm/fNiAmAyWEWRQyFM9Rqin
+	 eQ9D3FHafH4YdF3hfb8GmcDJBvTEGURHqauFwkrK1cBl1EiJcPWgTXohrIo+lAwRPK
+	 fR1yuCxZQJrJd0SMC/GRPDTt4g5TJbiFJtjIPDYO/9iLDkv4ypC+XUkhHWl03I21oP
+	 ko8OpdPjxvsH126s4c28RqL5LGCmt85i7yTNLE+tnuzpTV+rp19T6WY5h5SVPX4mnh
+	 4+DmNXUQG9If3p3DaL+RhoeTLIHv6KNajdyeEfQvWefieDbqOZdVCsddfBhhIHVmyc
+	 OVBrZFPZT5ZZA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDA7C5359B;
-	Sun, 13 Dec 2026 16:50:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2D12653576;
+	Sun, 13 Dec 2026 16:50:37 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:40 +0530
-Subject: [PATCH v2 2/3] pinctrl: mediatek: eint: Size the instance tables
- by the highest index
+Date: Sun, 13 Dec 2026 22:20:37 +0530
+Subject: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,25 +83,30 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pinctrl-v2-2-73445c27e3f6@yahoo.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
-In-Reply-To: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6DIBAFf8XsuTQuWEJ66n80HpAuhSYVBTU1h
+ n+v2HOPk8ybt0Gi6CnBtdog0uKTD/0O/FSBcbp/EvOPnYHXXCJHwXTRmRlmG2lkVire6eYiFBr
+ YN0Mk6z9H797+OM3di8xUIsVwPk0hrsfhgsX7116QIRM1WtmgUlLo26pdCGcT3tDmnL+V1r2Kv
+ AAAAA==
+X-Change-ID: 20261213-aries-cpufreq-f682ba45381c
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ Hector Yuan <hector.yuan@mediatek.com>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180638; l=3586;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180636; l=2321;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=azj4idgp518g9ml1lZQwjEbMynYstgakmWi3VKphDl4=;
- b=XVfaGljf2cXEA712yu67snX4d1FbvxBnZVjNHzv5zguCVoiB7DqRFW/MlwADIiGywdzm/EPJp
- asH1hPS9hF+CbePcRyX2vAGRyOhb7NdAaE5uKn3X5VBCkUynJ9xkxg6
+ bh=cHCTpLiHDK3fTzWxCiHvYUDWs84Q/cploEMEvbY/Voc=;
+ b=UM9p58yoYRp63YDfZyecURFp57F5imRK6Mv2TJjacyQCizjZJ3vIDkVP90Z3c8NkAliLZez9I
+ zmS1f62VjfbAWN+Jk8YLhC+60Vv4O/wsvciWN7RYuk1utxx9bhCv72h
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,94 +117,78 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-mtk_eint_do_init() sizes the per-instance pin tables by counting the pins
-of each EINT instance. That assumes the indices within an instance are
-contiguous, which they are not on the MT6983: its instance 4 has eleven
-pins, with indices up to 17. The pin_list entries of the highest indices
-are then written past the end of their table.
+The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
+Cortex-A710 and Cortex-X2, each with its own frequency domain and its
+own register range in the CPUFREQ hardware.
 
-Size each table by the highest index used in the instance instead. The
-indices without a pin are left as holes in the table: mark them with
-MTK_EINT_NO_PIN instead of the 0 that kzalloc() left there, which is a
-valid pin number, and have the interrupt handler mask and acknowledge a
-status bit with no pin behind it, or past the last pin of the instance,
-instead of handing it to EINT 0. Nothing else changes on the SoCs whose
-indices are contiguous.
+Add a compatible for it, with the generic one as fallback, and allow it
+three register ranges. The other SoCs keep at most two.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pinctrl/mediatek/mtk-eint.c | 35 +++++++++++++++++++++++++++++++----
- 1 file changed, 31 insertions(+), 4 deletions(-)
+I used an LLM-based coding assistant to help write and split this
+patch. I reviewed every change and tested it on the OnePlus Pad.
+---
+Changes in v2:
+- Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
+  and allow the third performance domain for it only, instead of for all
+  SoCs (Sashiko, Zhongqiu).
+- Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
+---
+ .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pinctrl/mediatek/mtk-eint.c b/drivers/pinctrl/mediatek/mtk-eint.c
-index 1ee1ec309f38..43d8c470ce33 100644
---- a/drivers/pinctrl/mediatek/mtk-eint.c
-+++ b/drivers/pinctrl/mediatek/mtk-eint.c
-@@ -73,6 +73,9 @@ const unsigned int debounce_time_mt6878[] = {
- };
- EXPORT_SYMBOL_GPL(debounce_time_mt6878);
+diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+index d0aecde2b89b..f595584be369 100644
+--- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
++++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
+@@ -16,11 +16,15 @@ description:
  
-+/* pin_list[] entry for an index with no pin behind it */
-+#define MTK_EINT_NO_PIN		U16_MAX
-+
- static void __iomem *mtk_eint_get_offset(struct mtk_eint *eint,
- 					 unsigned int eint_num,
- 					 unsigned int offset)
-@@ -371,6 +374,23 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
- 				shift = __ffs(status);
- 				status &= ~BIT(shift);
- 				mask = BIT(shift);
-+
-+				/*
-+				 * An index with no pin behind it, from a hole
-+				 * in the instance or past its last pin: mask
-+				 * and ack it, there is nobody to hand it to.
-+				 */
-+				if (shift + j >= eint->base_pin_num[i] ||
-+				    eint->pin_list[i][shift + j] == MTK_EINT_NO_PIN) {
-+					reg = eint->base[i] + port * 4;
-+					writel_relaxed(mask, reg + eint->regs->mask_set);
-+					writel(mask, reg + eint->regs->ack);
-+					dev_warn_ratelimited(eint->dev,
-+							     "spurious EINT, instance %u index %u\n",
-+							     i, shift + j);
-+					continue;
-+				}
-+
- 				eint_num = eint->pin_list[i][shift + j];
+ properties:
+   compatible:
+-    const: mediatek,cpufreq-hw
++    oneOf:
++      - const: mediatek,cpufreq-hw
++      - items:
++          - const: mediatek,mt6983-cpufreq-hw
++          - const: mediatek,cpufreq-hw
  
- 				/*
-@@ -557,7 +577,13 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
- 			inst = eint->pins[i].instance;
- 			if (inst >= eint->nbase)
- 				continue;
--			eint->base_pin_num[inst]++;
-+			/*
-+			 * The indices within an instance are not necessarily
-+			 * contiguous, size the per-instance tables by the
-+			 * highest one.
-+			 */
-+			eint->base_pin_num[inst] = max_t(u16, eint->base_pin_num[inst],
-+							 eint->pins[i].index + 1);
- 		}
- 	} else {
- 		size = eint->hw->ap_num * sizeof(struct mtk_eint_pin);
-@@ -589,9 +615,10 @@ int mtk_eint_do_init(struct mtk_eint *eint, struct mtk_eint_pin *eint_pin)
- 		goto err_cur_mask;
+   reg:
+     minItems: 1
+-    maxItems: 2
++    maxItems: 3
+     description:
+       Addresses and sizes for the memory of the HW bases in
+       each frequency domain. Each entry corresponds to
+@@ -38,6 +42,21 @@ required:
+   - reg
+   - "#performance-domain-cells"
  
- 	for (i = 0; i < eint->nbase; i++) {
--		eint->pin_list[i] = devm_kzalloc(eint->dev,
--						 eint->base_pin_num[i] * sizeof(**eint->pin_list),
--						 GFP_KERNEL);
-+		eint->pin_list[i] = devm_kmalloc_array(eint->dev, eint->base_pin_num[i],
-+						       sizeof(**eint->pin_list), GFP_KERNEL);
-+		if (eint->pin_list[i])
-+			memset16(eint->pin_list[i], MTK_EINT_NO_PIN, eint->base_pin_num[i]);
- 		port = DIV_ROUND_UP(eint->base_pin_num[i], 32);
- 		eint->wake_mask[i] = devm_kzalloc(eint->dev,
- 						  port * sizeof(**eint->wake_mask),
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6983-cpufreq-hw
++    then:
++      properties:
++        reg:
++          minItems: 3
++    else:
++      properties:
++        reg:
++          maxItems: 2
++
+ additionalProperties: false
+ 
+ examples:
 
--- 
-2.56.1
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-cpufreq-f682ba45381c
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 
