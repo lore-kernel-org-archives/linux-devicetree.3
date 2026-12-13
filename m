@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797151760;
-	b=e5NZOtAz6X7Rq2se9QQRutExyo39XYZtC7h36NHvvbLk07CqJGWzzCnhYBH0hJbpvoZK
-	 O2jfymYI3YMMXzibNrmmFTvZOeGEFQUhLgQ7nibClmAck+Dxgv+NSxKDQlsRMPbocKVNy
-	 63TbHWJds6Bl1jxQ86FXCO7vSKDSHQwpM9952XL3UdJgwhaZGopSjE0B1XY8Tpju7LN3T
-	 ZLKCbzr5Eg/Sn+PlmUYCV7rtfgIhrmmpusGWnn3ZTL4hY2FgRs6dNAj2SU0rbGBCcnQCy
-	 w+sm85CwA0V2u9GEpV0x3f2yTJPGU/7TMzE9KcSvro+GWAYe6o/mjpOWm70K5lxkaMQ==
+	b=yvrhx8/vQFW57rqSVcYsriueO+RWsW3jMGcIaqC7YAmPjAcQeKSQ3ZwjG12Rwa71dksz
+	 NYMAA0aEKOZC/YZ/SoqW0cbrhafuidDwpYS7M4e1OsB+2n5V3tKeE1jhHVusdCOS4D06x
+	 daPOvtlShtKAM2rAJyq0UFReiWa9gz80aB5kkL6/5fLKejhC5MkzLKrF/meWTGExrwyhM
+	 AW8lC/rNzUBAKheTcJWfZhTavwuY+BnI86fYEjXVGwgFyp/MmZXwRkuAhGtXebTPGCW4o
+	 cT1E6G9ltbyV0qGcK4BZcFZbZOK+6vjuMwkoWnqpa4G0jzE3EbOd6JQ1gL2MCfKwAHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797151760;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6+K+TevhU5l3Vy4+mFuX+JH9bpcAZl7O4EFZqu/zHUk=;
-	b=mRz3eQhd5h4OD5TkLffjDRYSvu3aGI8FOULLOO/6/0YGHmkpiyDvcfoPA49CiYqEQJe7
-	 SNWdYqm+cqT3UejOGgNx5LJT4q4+VvMkAgM4nP/8VpXMs7lerSK0aC9ci/NtXT97M7IOp
-	 HILRwqCaexud6I4mH4g80lF/igub8z+vhREOtihVJTXa6jvWDFY8I8+A7Y/rlULmnXS3F
-	 0gI5ip9h9FtiYlmkoYkyYWPUUteUuh5ltSxm/bHYtFqMzl90GQ8Qrx3+SE2w12N6SNF+W
-	 VH118L+m+H2bUHf+c4KvgRvfetTo5Mav/JMp1rt2wNwhg8vX8op93KwGJSb8uqXhabA==
+	bh=ct7BgRpOM+bgrJ1VPU4xE/UriSpeWVOXhK2mcfA3H5M=;
+	b=zEMvqO6cHlW+5hJo959aUlmt1nQrz9bhoXWoI9kDFRJDr7b1gzRIoCN9pmbTMSpUlNEx
+	 U3HNDUYvbywweZQCmtX3QwGrfj2RffTJleBuIGBid0RCpec3PBrT8ZZzyyN4KazOPMCfy
+	 32wwfmouRcyY7XI+0wcGllpj2l7+1fRUJeFfZ7yJwnl7rfTOJGQ2DHo2cBRrMyiyuQF3V
+	 5yhBFC+dwqrRVZI/dU8tJE+flxiWNodZPl2cWnqGdfej2hcUlczlChYDtlnio3w8EQI+1
+	 Gw1uXFtb7ztJn6Gdu4cywV5e+UD80DmW7NLL01Y6QUfeesTliLmoBXf3+kyfCrcL6+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSyuAB1K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4bSLlwV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463C0606A31D;
-	Sun, 13 Dec 2026 08:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54E1606A32F
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSyuAB1K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E05E1F00936;
-	Sun, 13 Dec 2026 08:49:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4bSLlwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556771F01562;
+	Sun, 13 Dec 2026 08:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151759;
-	bh=6+K+TevhU5l3Vy4+mFuX+JH9bpcAZl7O4EFZqu/zHUk=;
+	s=k20260515; t=1797151760;
+	bh=ct7BgRpOM+bgrJ1VPU4xE/UriSpeWVOXhK2mcfA3H5M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OSyuAB1K1MzQnPD2NGtCYa3KaN/O+c46jntTcT8NcVJ474hk4HEkOko9OyJAhwR2g
-	 FM7+1hSXw6yqLGn/OZxc/3iyvtZPShdHeqdpT/lfHGyYMw6rEMI5BQOBgKt4JkWc8L
-	 nVLcU8QNBnrumQz5joumJiKcmMNSodBfy6oTwTLvAQD9LPuScOZCGW0HD3Hil9a0jk
-	 PXFq4My1wl3lrFU9XN0MJGraPq3pfFNPX6tsNHDm8+mguU67T7pKGy5f92QKSdCkpC
-	 yAofOhjbZ3fhOPxPvOfOx9MAIclstW9NqtSvrBSYO33wI+m0eR3zYbmD48Sm2ZsyGW
-	 qEZciGzu5k1PA==
-Message-ID: <sashiko-outbox-266479@kernel.org>
+	b=Q4bSLlwV5f2wVY3Q9hpN6R+mZMdGhqmgKE9sAQTaOHSSXuzSk6ag95zF9HQ6J0HkJ
+	 P3+JfY2eezbVPZsP10qYVya03poQLq1umRb5UIX9ktY1l7y8AhOEf+O02qiw8RUrMs
+	 zwdxpWBbH6zFzpmOYnBowH3BnD2HyLOFejtIy2++v/fQEDZr80j8v79pGEV3Fwj37Q
+	 VWpR4SPNCWMmsGNDmOkv70vSpDjC4tmFLo8gKBNc15VnAtMZAE42vp4vMbezOw7Izg
+	 CwfNDt2dwD50YkUCsTEpJ37XXl0kpkPbV4Ly2Sj60Iw+X26YJL/4sdDMQCEd9Z1k5I
+	 VSOgbe2OEo5pA==
+Message-ID: <sashiko-outbox-266480@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: leds: Add Awinic AW36515
+Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
+ decoder engines
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
- <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
+ <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -62,44 +63,127 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sun, 13 Dec 2026 08:49:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: leds: awinic,aw36515.yaml omits expected examples
-  section
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Low] dt-bindings: interrupts ordered before clocks in properties and
+  required
+- [Low] dt-bindings: standalone mediatek,mt6983-vdec schema omits
+  examples section
+- [Low] dt-bindings: allOf else branch fails to forbid mediatek,larb on
+  vdec-lat
+- [Low] dt-bindings: drop redundant maxItems: 1 assigned-clocks
+  properties
+- [Low] dt-bindings: split divergent vdec-core and vdec-lat into
+  separate schemas
 --
 
-commit 2edeef41af2e27b6379b0033e05a33ae5dcec671
+commit 5359d89c2205ed43673421f3323a7fde26fc94aa
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: leds: Add Awinic AW36515
+dt-bindings: media: Add the MediaTek MT6983 video decoder engines
 
-This commit adds the devicetree binding schema for the Awinic AW36515
-I2C dual flash and torch LED controller.
+This commit adds a Device Tree binding schema for the MediaTek MT6983 video
+decoder core and latency engines.
 
-> diff --git a/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml b=
-/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
+> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec=
+.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
 > new file mode 100644
-> index 0000000000000..b795e82e1a9f2
+> index 0000000000000..b421a24b65fd2
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
-> @@ -0,0 +1,72 @@
+> +++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
+> @@ -0,0 +1,102 @@
 
 [ ... ]
 
-> +anyOf:
-> +  - required: [led@0]
-> +  - required: [led@1]
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    minItems: 3
+> +    maxItems: 3
+
+[Severity: Low]
+Should clocks be ordered before interrupts here, and in the required list
+below?  DT binding convention places clocks before interrupts and
+power-domains after interrupts.
+
+> +
+> +  assigned-clocks:
+> +    maxItems: 1
+> +
+> +  assigned-clock-parents:
+> +    maxItems: 1
+
+[Severity: Low]
+Can assigned-clocks and assigned-clock-parents be dropped from properties?
+Generic dtschema clock/clock.yaml already permits them on any node with
+clocks, and capping them at maxItems: 1 artificially prevents assigning more
+than one of the three engine clocks.
+
+[ ... ]
+
+> +  mediatek,larb:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: SMI local arbiter that supplies the decoder core.
+
+[Severity: Low]
+Does the else branch for mediatek,mt6983-vdec-lat need mediatek,larb: false?
+Because mediatek,larb is declared in top-level properties,
+additionalProperties: false does not reject this core-only property on
+vdec-lat nodes.
+
+[ ... ]
+
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt6983-vdec-core
+> +    then:
+> +      required:
+> +        - mediatek,larb
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +        reg-names:
+> +          maxItems: 1
+> +        clocks:
+> +          items:
+> +            - description: Decoder clock
+> +            - description: Active decoder clock
+> +            - description: Core engine clock
+> +        iommus:
+> +          minItems: 11
+> +    else:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        clocks:
+> +          items:
+> +            - description: Decoder clock
+> +            - description: Latency subsystem clock
+> +            - description: Latency engine clock
+> +        iommus:
+> +          maxItems: 9
+
+[Severity: Low]
+Would it be cleaner to split mediatek,mt6983-vdec-core and
+mediatek,mt6983-vdec-lat into separate schema files?  Five of the seven
+hardware properties (reg, reg-names, clocks, iommus, and mediatek,larb)
+differ between the two engines, forcing imprecise top-level ranges such as
+9 to 11 iommus (when 10 is invalid for both) and a large allOf override
+block.
+
 > +
 > +additionalProperties: false
 
 [Severity: Low]
-Should this binding include an examples section?
-
-Documentation/devicetree/bindings/writing-schema.rst expects an examples
-block for standalone device bindings.  Without one, make dt_binding_check
-cannot compile and validate a sample DTS node against this schema, leaving
-the child-node constraints and property ranges untested.
+Should this standalone binding include an examples section?  Without one,
+dt_binding_check does not validate any concrete DTS node against this schema
+or its allOf conditionals.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-came=
-ra-v1-0-88d84cb310dc@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
+v1-0-29d691be3039@yahoo.com?part=3D2
