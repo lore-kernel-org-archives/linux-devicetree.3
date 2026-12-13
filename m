@@ -1,57 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154407;
-	b=SitVpN2O12SYANdvCvzgEFmTsf/fhBRter/hjaYKS+L6e7jfAKlvKG37ydHSQslRKnrf
-	 RT39XT5ns2hqIzOZBTvpYJeqNciELes+uZ331qebUYa7hYfonwoH61DWaoy63VUaUkyYC
-	 /Tx9SMLsRNVbsFUvgui7QN4dG8NV7uiHOnw1+U8+DJFv/dkJDLkrm6UdM8vvKDGCQBgJH
-	 meRD1y5WNealOqJjJnZa21sgLNRXZ4VUEDpbnR9xX6KCLsEm74/doqBps8niqH5xuVnXQ
-	 1QSwwjHcknLsf8M2lS/V6AMFmAdPuOWoeDGG2Tb/VpRqycagM2Lw+qbHedEtmyZ7n1A==
+	t=1797154429;
+	b=LKB5UvgCYkWuZHvbOPx2bRf9wpjZlvdOjr1FCvOm9ssh9pnDO8e+ZQrbAcliYjsaXMv1
+	 0IP4BC6KlttPY1mhsmgeWzrb60ht85aaBkKHdtdTf62teIAfVUBuVIePwFvyBalQBmkg1
+	 t8aakxM9m0V/JOSEsdQOljbC8yhp10k46xEkBK1H8HYwoS/bIU8UX5mnSZl6WTx0yR8T7
+	 hNWqFCUeoQxseTJxUDOA6vwkHVhg4XScLRehM4Zd6T9GmX8dHLQuUJp+Wzmg15lomokQg
+	 onzrsRgC2Z1FEXHogiy9D4LrGXBTF7Z1L3MNNPcENWT5Wtz/AuyFJbWGf/iHHXhbYQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154407;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q5AxSXYy9pUUMo3sz/JTB5mbhJle6eOEf/NLyu7qDQ4=;
-	b=yand3RmAJrU9MQmvdoRY+M0Y6UGNA6eVEWd5IFyKOBRxEnRys9zvB9qRVWQKUrr+vaoF
-	 crK2QZaJDA/3xQ6ZA6kT1apdM2IFvAd4U2aZdgLIaXr6u3RKYWRnKFRVS3DyedAqOoylI
-	 oVqHPTRigjD9jyxlggG0nASSyL5ZQZKaYAcIvzAuh96v+0QozyGMtzZ97Bf8jEZU8tJEF
-	 jr6bxFJQ2hVJWjXxLeqBb9NpKX9hfAv4ujV9mCgFOa0RSRxENByBgj0sfVmLTUXZyc/ix
-	 yakUMhp37EC8MN1rX3p+Sr7HH6aI5AIyO9Nvj/4mgJOCuSsFH0pv65MBj+YUkcnEwSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154429;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=;
+	b=w9aS4qELa3+JWoakKk4OUAKG916sYEVJo/R79WPOgZBmZesA2SIVsCJ/FGKailBJyg/t
+	 djyuJ+T6h4so3teOOKu2QsWQ9rQ/nOFUWlPc5uGBHxb3YifhTIP8Y15bnq7bhn02Singe
+	 vvyC4fCdfgE7UA//MpNDpGBfpMuwbOHsgMhtgUl+KzMCO6rbSXFEKYyqS1jt7TXaIeBhR
+	 dsHqv9wuaX/2ZW1/e9vWHaX7iAqNF24rh03GDHYVKU98QoG7o0KMZnfPuDvu+6RKBrVQL
+	 yy2K2DlqGtAINwmBhpxPTF6oXS+limltBuuf5j/TMjz5QY4LW30OShQ5MFLvfy5K9sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ulh26J9l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A7frNsl4;
+	arc=none smtp.remote-ip=106.10.242.37
+Received: from sonic303-20.consmr.mail.sg3.yahoo.com (sonic303-20.consmr.mail.sg3.yahoo.com [106.10.242.37])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F50606A31D;
-	Sun, 13 Dec 2026 09:33:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF806606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:33:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF806606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ulh26J9l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562E71F00936;
-	Sun, 13 Dec 2026 09:33:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154406;
-	bh=Q5AxSXYy9pUUMo3sz/JTB5mbhJle6eOEf/NLyu7qDQ4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ulh26J9lyNz/EHLXKoTXSSiVegZIqfXwto9I6KgP5BCRuK3EbZUHRQ46h4OZE8jRu
-	 TaJ37unUeNzWgW7XdDbfTqD4nYdeL7xJgkuVuem4CRfPgRQmh6G5lSdpHBbxOafmWR
-	 QiMTxd8A9rmabXwOcdzlfKB2n2FJhJBkMK34jDx3x0pJCVk+yHWD/E9iIKu7cPxf2S
-	 Ik90HQpIm4yANtR024vIRRX7hnDrhUqpt78CR/5A09Fvkiv45yl+RLuUZWsp4VlWBU
-	 Ap8zSp/zUfUoKjGWPWUOiia+XfrNt/Z4v6PwfW7DXads89GCtRXrihbZx30aMFEOiL
-	 LX8+O1MTXgw3w==
-Message-ID: <sashiko-outbox-266571@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] dt-bindings: media: Add the MediaTek MT6983 SENINF
- and CAMSV
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-camera-v1-5-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
- <20261213-aries-camera-v1-5-88d84cb310dc@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=A7frNsl4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154427; bh=5EFQfinBI2DsQ1ZQWGbpYJETC8Y7k/C6lNLHi3WjYzY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=A7frNsl4KmsF74MEtMSZTw/lr1DaHD2H5D28lMsRnIbXV4hnXT65zhiEH4zZX6v4mbZ+43TOV6+
+ b0jR54RF1JzYtcPUnXJd9gJ+kVXfr69FH3/v+ASC+Yp7KliBX8zpChI1j+Z8G/sgZe5TRSjxPKJ0b
+ V6V8Np3HF3b9thKX0dYsIaK0sDLB8dQ9dBcpUlAvNBMo5Iolcuf7BGbOtZC6j4ejgAzPTjhIGFS62
+ GzKGcHLxr1zZwlA3Xi+4jvaNUwM20cGum4qKWkBrJWrr5emzrnGSA0xt0VSbK5MzFORzQsXwzxjWo
+ DDDkOn3uzQ8LVlzKcMYF10iUYD7qN+xx6C6g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154427; bh=DSACPDS4APpG72vY9IbL9H2VuJgx3umxvSHElEvs/oN=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=fupnxdQe8crooau59ZcsBCteqYF
+ QyW2XA42urdGgKYc+PdlG5J0HVRGM+JfJYi1gt8V6SICxPOXma9jm37W1HWnvz4H3ikG0K8ZVXu+g
+ 8UkT+bq7kev7TqRqykW7uNiLI7dyq7tOJhKVKiG0vHjewzNzWMsPtDtJIjj+MLsalfJr3ttijwd56
+ US5YqglbSP0ukdm/eVsqbcxDXCIYYhJQz+cQ1MUEaHCkroZUombWyotnz8RbgVPViDbkOHlmtmXla
+ jb3FUP/963sNtTTue0rwsWN3sqNBnuX6BYEIXwsGQ4ugoR43QkJJD1HVAUXCqhh26k9DTdJwBNtp1
+ a4iPTQw==
+X-YMail-OSG: mT2WTtoVM1lN67ROgTtErtGt58fgfWhn7S5Qs_EqggwdMSDOOBASnIlQmvi82bU
+ LVUSY45JtxdpCylg_xx5klucZTCDXy9k1NvYB4UQApVqC9xoRpEAgcYBc_UGV.UAOaSvTMn23VpS
+ PcOHaCkyynRmWOkU0vKiNsyV.P2Xp.E9jEDLqmqXBPywY8C8gRv5IQu_6Cfsu8srbCPR4jmW.3l6
+ 4AdIc_pdjlnGFpZHz3he65rg3q_EK5GnP_f4ATXcW6s8lwu2SEa4e0r9skwjAjlKtUGzvDdeIAT_
+ v.ZOil8h7fWXbNMeY2R1vYFXJ0fY13ewiIWM787WNTKHDAAecZYiW7...FLyHI5jvzX2PR0nib_I
+ kiO0cChLn15kD3iJfHc_pMn0vpdprBe3o3uTM5jTH3x8CUHtY51PA_pLTMpiA5effjpcEqo4NB6B
+ NNe6qHilIOffC_WsqpezlsBKnuUjstLLp_0UzDVnBgCDNMxnv4nVD.k.DoF5rbbtRGkcMS5zHVoI
+ 0tOsu3hSB.lYm8Z3sMTMTk6JVJhI8zjMSRyykoF.08qKkFfiOtXxx8.9k54.vYWddcIYlNChbeVq
+ aDvGAWtydZcab1VCcZg28Q7C5517CsShr_dYlmxV7vkfm3dQuwc7wht7gIBJQgmkYvLGEa1FSK3O
+ RqKVdSUs4k33ar4nwlaRjrH5LtMiqFLxQkJV8F05829oMWwbIhOkPp8T9Bpm2PAwom29QTvPtIFs
+ vSrPXW4Jnpm1_ic2MCmUAZ5T4zIlmImArQYjwXumd3ePTuMZl.tU3I7Jswcz2M_tTpRiOWhv0JI8
+ YvvcGqu9Oh1Ee4mFXnic8tOyCykC.hob.U8fdD2ZpedHqhveOSFSpPWFjhhcpz_YxwhC7WNZhK5O
+ rv1qCwS_AnNvyq2d556xrAueJIMss4t2C06DF.VB7siW0tlJIz8yzz_nSoAOJXUiqLGK0LhrThU6
+ XMFEsEOs8YtPPVADI7IbzW2NQtOwoCxNProNfG1udRPqZdlWzjBOZmMFWqADYtTtDN0sgCu69W02
+ r1iwgwTuNU9JWP28Ny4jDZIGmwpUN_ThBuXs4wfBSOOhrSkFxwFM63SuSZEvt2h0K.KLbb9Ech49
+ MznvAkkFUAnS1StMFFa.PvrzQkpIW5dzecHxqe2CIqMPAzNYmIq6.oetS.0om8Nxzh3TrUsgTB5v
+ OJXS0Tm43xQ7BhdAUDzQCxY3NrvjhN7dE63D4FjvtIlL_iuN3fbyAosz2zfwXkzT1BcSesWfXeMN
+ b0gfjaoyvu6p6jPzlaNVPvp_HjDFEXWnsiDakut_OC2vgST1Et74U77yEwpjirpl.0S5UXKiJMr2
+ ld2E8vDNerjRiq.rIflTy8dAztlnKkWsK_5T9zlEtLbVJ7Rk3Ev.wOJQKDwtQYgRq_OTyk8_I1Wg
+ cjuOsenR1b9LIvZ01eGhcocugmH5RAs5eU446NCCeDISPiuSuvxXY.0hp1Fquwwe1fkhr75s6qAt
+ Pn3zQyWwXqN9r3GsjdEL.tdTfoYtRqxg122KzAVA6nDLSjzgfS8da3WRBfRlO7nxvPVg7dM.kylv
+ PyEm6077wAS7jfdj6VwQ8zv0iWMbAZu2Avi8o9zfWtowgRDx5uxQAppf8WBo_R5Ixx6kZx1BrqGJ
+ 5hxm6SmpZpFI520w4XsgK1GoAnNmyNj8.RavNUbpVxL0uD62CQ6tiiNXSRKf0qqLWQ4GzhDRYRSG
+ ctVvhRd5rATrfP5lkubpzXHez3ebLYIdh6h00s.93MsPlyKQGrsYV8gxcmWZRxrUIi20dID6Sjeb
+ IyAkGFUSW.SpO1VzECyENO8b6pY45JJhJ9PjgOLZ42.wXiwYMY1HHlw9lDYQFRgmqspI5ek4_w3i
+ tKhP5xvZfTnnSwSTIB0C475t.B6nC4DC990x_zJTrzyefALtQ8PmH3txvSEFkRiLJRA1jNqCwEH9
+ tx8qATQS8by0k.6OYCjZAQcPicrOs38qK2ql3__kk9NjP8FUUnyuCPLY4lSF.MG33Lk82gS4Xk.r
+ pBkF8188P.SGZRqpEpuSNfA23aiG1pBgtexEDGJEFJQIYl0BUFuxxRAY9tcMyddfvHCGNc5OqC.B
+ CLCsA65OCJG5ViXPsFCJWFQCd4Q4P1qxmzLTmNUh7NhK3b_pMnmyNGSNlvEq04Z8iZkhJrvcauB5
+ 3rv54S6rFnmYZhOhk0SW5V6t954oI9F0qk6urlO4tSuBVqPxhAJQGYVlzZuufaEUX.1FSfkcRx1X
+ aKJZWIDIOWyaA9ODYKRwU7voTK6UgHhTO1YAOELxIMkGJ2wVry_TnislDpw--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: e3c1edcf-abe5-4974-af12-e86338bfe244
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:47 +0000
+Received: by hermes--production-sg3-5ff9d6888d-pz7qd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 0ea24f6cb3d648deb4c18e364a5ecd26;
+          Sun, 13 Dec 2026 09:33:42 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Date: Sun, 13 Dec 2026 15:03:21 +0530
+Message-ID: <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,102 +121,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:33:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: media: interrupts listed before clocks in MT6983
-  schemas
-- [Low] dt-bindings: media: missing examples section in MT6983 schemas
-- [Low] dt-bindings: media: SENINF data-lanes omits minItems and
-  requires 4 lanes
---
+Hi Roman,
 
-commit 15c5bf340549b7152863c090e8b439f863b934e6
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Sun, Dec 13, 2026 at 09:17 UTC, Roman Vivchar wrote:
+> This is the wrong layer to handle this. Nearly every mediatek mobile SoC
+> since early mt67xx (and even some mt65xx!) has this exact issue, including
+> many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
+> properly.
+>
+> This should be handled at the PHY level instead. Take a look at the T-PHY
+> draft [1] and check if XSPHY has similar way to force role.
 
-dt-bindings: media: Add the MediaTek MT6983 SENINF and CAMSV
+Thanks, that makes sense. I followed the MediaTek downstream driver,
+which forces VBUS in the MTU3 device MAC (U3D_MISC_CTRL) for this, but
+I agree a fix in the PHY would cover the MUSB SoCs as well.
 
-This commit adds Device Tree binding schemas for the MediaTek MT6983 camera
-sensor interface (SENINF) and CAMSV camera DMA engine.
+The XS-PHY has the same U2PHYDTM1 register as the T-PHY (the driver
+already uses its FORCE_IDDIG and RG_VBUSVALID/AVALID bits), so I'll try
+your approach there: force VBUSVALID/AVALID/BVALID and clear SESSEND
+when the role switch sets the PHY to device or host mode, and let the
+OTG mode drop the forced values when the Type-C controller reports no
+attachment. If the device MAC then sees the session end by itself, most
+of the MTU3 changes in this patch should go away.
 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-cams=
-v.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
-> new file mode 100644
-> index 0000000000000..4b196c9ebfd8e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
+Is your T-PHY patch going to be posted soon? I'd like the XS-PHY change
+to follow the same scheme (a per-SoC flag in the platform data rather
+than a DT property), and to point at it in v2.
 
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  iommus:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 11
-> +    maxItems: 11
-
-[Severity: Low]
-Should clocks and clock-names be ordered ahead of interrupts in both
-properties and required here, and in mediatek,mt6983-seninf.yaml as well?
-
-DT binding schemas follow the canonical property sequence of compatible, re=
-g,
-clocks, clock-names, interrupts, and power-domains (with iommus placed after
-interrupts and before power-domains).
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Low]
-Are examples sections missing from both mediatek,mt6983-camsv.yaml and
-mediatek,mt6983-seninf.yaml?
-
-Without an examples block in these standalone device bindings, make
-dt_binding_check cannot compile or validate a concrete DTS node against
-either schema, leaving the reg, clock, and graph port constraints untested.
-
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-seni=
-nf.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.ya=
-ml
-> new file mode 100644
-> index 0000000000000..5749028d0f4ac
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
-
-[ ... ]
-
-> +      '^port@[0-5]$':
-> +        $ref: /schemas/graph.yaml#/$defs/port-base
-> +        description: CSI-2 receiver input with the port number matching =
-the physical port
-> +        unevaluatedProperties: false
-> +        properties:
-> +          endpoint:
-> +            $ref: /schemas/media/video-interfaces.yaml#
-> +            unevaluatedProperties: false
-> +            properties:
-> +              data-lanes:
-> +                items:
-> +                  - const: 1
-> +                  - const: 2
-> +                  - const: 3
-> +                  - const: 4
-
-[Severity: Low]
-Does omitting minItems on data-lanes cause dtbs_check to reject 1-, 2-, and
-3-lane CSI-2 sensors?
-
-dtschema infers minItems: 4 and maxItems: 4 from a four-entry items list
-unless minItems is set explicitly, requiring all four lanes on every receiv=
-er
-port.  Adding minItems: 1 allows valid 1- to 4-lane sensor endpoints to
-validate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-came=
-ra-v1-0-88d84cb310dc@yahoo.com?part=3D5
+Thanks,
+Venkat
