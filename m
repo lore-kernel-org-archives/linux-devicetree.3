@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150885;
-	b=S9h1PuHegrnZ+psBn88n4nIMxSq+wRGR9pkBTcMULLPwMkifqefU/PbNf4CVvqE33InT
-	 q0za5NRFG19I/ENs8r6tsEGVpTT0L5wlLyi+Ml8Lv4KVbI+V6RCLjV9jVmg4LlvUZAoY9
-	 2oav2Ab/H+GJIhdrOt+/kf9yRun/QW9z+9Ng0xCPnU9j0txdtsuQOfWBG+kS5zsEIgHen
-	 8r7VdUUwwcozfGuzn+R2ijb+kTQY6TuI9JWxIxVyLh0fhiq9R1jPu8CROW5RXEuWAZuwi
-	 yljZuMGKZD7bRW5xP8/hqXVCN9Jg+y2Lx6YvHcM001/aWLhbWTXM5nRL1l7wUb9xUcg==
+	t=1797150893;
+	b=cEh9ZsPWa/ebVRN7LigLfNedPjFcbDDXgPWM1OWo5nD9bJAvtdvdTrEVmI898qcpZ4W2
+	 zlhputo3aCdDjlD1pKtSt9JIsCsYo2LXstt7e54If6Yb+CWIQ/vQ6v85AbbqeSuH3Wt6q
+	 4fJyiJuPIvzlPNIa9WCuH6y5NjVTNSVYAMMPn/lULWy94cXFfZ//YXMh/7ZMJbhzcO7qv
+	 tQGAVf8h6Z7xrxvFKfavGluZunQUMX5Jd2hx26U+vGi1Z+kW4ICGMvwOplj2WL37fxDqB
+	 Sfj6mN9o6JZIEl30TKhNgulXZ2Tq9RqCTEdlLGoSFRMbaSggTCPY2okBJK2BYNPlOMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
-	b=P6kj+me4xycIZ8AZUs7B69AuooIfvHooLFk1sQsX4HuX9VTKgzCVAGFj3900L3eKdQi5
-	 ZKHAhdmb/UxaNS0hJW328Ie93B1imOLUxDic/07LXlMhlGg/l8lpJYGFSmJKQsPL7At/0
-	 H4IvghyX/TeFVrpp4Hw5LTDJs9GgCe7G+Dxg7NX04oc1O5qGzXVtF5R2O4pPa+byX+clO
-	 7WwcwEI4qOCDgLDNqWgk/I76GSX8fd5/9qC65/sA1+kEnXCDkK14W3k+A4G0jwemRPy1H
-	 gX4ZYFuv7L0FjV2FUbpjScKW05x8KsiSW6fq3Q/VOLs0a9VR6OhcApqXQ7SUZamYvFA==
+	bh=BH14z1QVT/rw3yyZ8sPOKZWu4qP0ssaDYlcg32u2JJU=;
+	b=NKUvBlFk9VeC2E1kcF/IPn8XWjmh7wqeJ8Z/SXl1Yir/5o113EtJY+EE7UYltOWkOXOy
+	 v5TMIOHSwqc1JaItBLZNwgNxTiZsP6hNjcIlnUQkGPCpLt5OxwKbnY6Yczyf0pRoxbE16
+	 HS3jpGzlQhE9G5fHRmRB4RZSxHiA5wtpJp4F/QEreehg42MrIG791RjJga+jZDRNzSm4w
+	 guuy27uhrlKqDxIXCuQH0jSED8HsniOTXBIKfUOuZ82sE53YNkv6CvxUtdUH1We7Bo/k9
+	 VCuAHtML52Dt//mnK1y19Z9+axB9twWkSTuE3lXNk548gf+nyoh1q67AMdhwg2rVn6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUHkSGvv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvuJcBPM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73311606B57D;
-	Sun, 13 Dec 2026 08:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2016079EF7;
+	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUHkSGvv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvuJcBPM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150885;
-	b=o9YbStVvU7cKGsHtQINTW1+7grXojJFNLeusr3wYki/OU7hM+XZD/NhkNmf8okSWtpOA
-	 u2eIRBHpknE2p9dq8j+0azYVh7HzfRh3fO28xD9ohWs2YYR1m6wqy6QTJ/VLnIJvku15i
-	 j76roL+10iap7eqxFiUsE8y/FcOwoqKU9z/MbjS5HFGVnvKDu+4cpb1Z6l7LwccVhb5ZT
-	 tdKELWtZqO+BDKLtl/xo3haJFJceVFxmsY+8VEuCp3WNgcre4x9DetZsj8rpG6FbkJi04
-	 xNFAmT2bU8FRsECHmFGJUmmINhMGa8CR89KgAiHiKzbsF/QlBrdCpuY2ifEeoh9SqDA==
+	t=1797150893;
+	b=JuYzZGB6eztewcdBRRqBi+sEnb/Qpg5AP15aLosdmWP7lzVVDATcnLFucmckM97iZMI8
+	 5lPQd+/xwi0Pi/Yv0805mwUAOggizGfGiJnJLa/e08UwcpcFXIfNPK9X7bHRLsxuNMPrM
+	 oZifZg6g2jn86SgJUt4CkHA0LO/u4T27pujVCfk2rB3l3+K0HA16wa6S4pjhSjRHCruce
+	 jWyrCCZs4CepFhRFs8p8AGYmYdL+wLjki4RHshzmGQpDtOKlpUJcGaYNbE/ruIfMhS2Ya
+	 lmqQejgSbliWWnU0sZuILKkNRTM25iXjE+sbk8GzwHh+QJ1Ph7waq7cgLrb35+wNv7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150885;
+	c=relaxed/relaxed; t=1797150893;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
-	b=LtCpRXKEbMt5/vNXKBO6mXqyF3xrPa2LxEZKh0RNP6Nyl5kbCns25fPCyTZDuBT7/xXN
-	 244qZx1ohe5ffiB7M6nCB8zvUx2FZj7HL1uVsoSADrWGEE30fgrUF7EDL/kCO106X3i/V
-	 uqbGLNJYgNVy41hkPr+s6ZYykog393xSdf0f1v7D1+Ut9AqaN2BHy6TvMl2Fj2krkCojT
-	 xny5Lp/zfR7l82KmlmftVhbGgdtUN8OJbxsxKzeZwZFm2C1/vlGrJBmpc6C92mzUxX9z1
-	 9eINoSea8XkK2xS9oidYEHQ+blTJ+oV3FA3WCq83dDF97qFVfDc5Qq3s1fUrT1gYguA==
+	bh=BH14z1QVT/rw3yyZ8sPOKZWu4qP0ssaDYlcg32u2JJU=;
+	b=pZRlFuN63RUWJt3qgkdLhdElduBVxaBgowTT6mV8oEwtWHKSbK/t4l+GmfDl3YYMiR/I
+	 wpTa/fxZqwPAUSbZVphncMIaJrrPtSdH6DEzg6WTd/GZmP0g0lzmdOxv8I7D8ym5kw7YV
+	 oYFXz/sdnWkXMbDFUsOmK/V+DsW7PpUYcnAgHX7xkLAOhqaJ1XLOdlCjx9ymHPCZACGxF
+	 sHObaU1bq5dwZWxCPGIJYFTfX6Qtp0EsbrnvrybfoHKPTeezmVu4esVFOVIUvCw5DK8lZ
+	 emsg1jiq3Wt5OzMqjDEPviQBV5qHhLnN3SWUEQivLXCYyqSlrC+2H250DvmcoqyO44Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E986D1F0156B;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 44F151F01806;
+	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150885;
-	bh=dVkeCLb90VGzppKpLMGOkjdwYnr0Fl5DnuYfHw+TC+4=;
+	s=k20260515; t=1797150893;
+	bh=BH14z1QVT/rw3yyZ8sPOKZWu4qP0ssaDYlcg32u2JJU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HUHkSGvvBnCYPzXTZQut8YLDuXiyDuHMt53MH7gHYkA3NfEZNgxhhLQvCCukv7Jt8
-	 7txr5n3JVcC4Eaj+ttNNR1VM4IH34EYyWXDdMmKPDxplVmh3k+72rveJmepaFbLyYa
-	 mqZZWnkwflFdw3X4hWWKuqzmP28lRGot33SLXurgcJJhQzenMW1R+FiICfcc9ZRnZ1
-	 cUb5TKCPI77YbUchTGuRYHdjL68VQq7r7+ImhSqOsD/fqw72enoIhLUNezl9BPwkPN
-	 +MdvYZ0zWBAJRPHBb6oWXM9Y7SXy56q7Wrt5nodcpHAoPpSTDRtNs3iJv6YUDY+PnL
-	 b5WNiBJUUm5uQ==
+	b=gvuJcBPMjS8eTTZwZt0N0lodeAq1Gjb4P6YDwaODLgm2YF2fEtVCJg6G9KJuRXwAW
+	 BjefphLdYZDQhMVuheFrhpUXJ/CkecBB1hTA9b5Wr7szMYGbOJjwcJu+mviFB+uoiK
+	 cLcjnusZJO62SweZgt6QWheIEUGA13t/iLL24mqzEHPpSVYE+XLKkbC7iXUz2oAptA
+	 NklYLZeHjIbYfCQ1a6+RllnLkxJTWVMg1+aLpeFjNDtAFjuAJXrbF/GK9fKCRpHjuj
+	 did92cHOTlRU9xDk3421lCeZPAhdwluHa3ceF3eZ9sXzhZ8sCR6PeunyP8h+Q4MD1s
+	 NwuCpzAM7jOVw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6523053392;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C5D2153383;
+	Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:41 +0530
-Subject: [PATCH 4/6] mailbox: mtk-gpueb: Add MT6983
+Date: Sun, 13 Dec 2026 14:04:46 +0530
+Subject: [PATCH 02/11] dt-bindings: sound: Add MediaTek MT6338
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,37 +83,27 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-gpu-v1-4-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+Message-Id: <20261213-aries-audio-v1-2-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3168;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=1876;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=iDmisQeiXWLifq/jrq6m39QoUlzNlyvPAJjbTthlDho=;
- b=MJcxmqJXduKTk0nYkMEr5MSZDTtSBBHLuVOdUjln3q23WVG3Il1ZT8jH9UmaHVqtuUHXjNmc+
- L8O/K1UXtVbB/eI3muzRzWA3aynB8gIxL16/SrCOYKDl0UM7unuI7qD
+ bh=WOJHHj1fstFUkJ+ziQqBYsj68nCK747/5kWnS3/B2Kk=;
+ b=WiYI9sWHUTkI4nxMsGGTv7pN/4H+YhTjAQ7O/a1/pdgPntGIK4zasVkB2EoLL02PPaLqPJLmX
+ q0sKt/8znJtCPpldtBgea8/4jaqRqDLe1fnRjcx9Z5Aka9Jzj37HufZ
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -124,85 +114,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the GPUEB mailbox of the MT6983 (Dimensity 9000), with the channel
-layout of its firmware. Its clock isn't controlled by the kernel, so make
-the clock optional.
-
-The GPU power domain waits for GPUEB replies in the noirq suspend and
-resume phases: keep the interrupt enabled during suspend on MT6983.
+Add the MT6338 audio codec found on MT6983 (Dimensity 9000) boards. It
+is controlled over I2C, and returns its analog microphone inputs to the
+AFE of the SoC over MTKAIF.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/mailbox/mtk-gpueb-mailbox.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ .../devicetree/bindings/sound/mediatek,mt6338.yaml | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/drivers/mailbox/mtk-gpueb-mailbox.c b/drivers/mailbox/mtk-gpueb-mailbox.c
-index cb5d830f760a..34d229ef5746 100644
---- a/drivers/mailbox/mtk-gpueb-mailbox.c
-+++ b/drivers/mailbox/mtk-gpueb-mailbox.c
-@@ -75,6 +75,7 @@ struct mtk_gpueb_mbox_chan_desc {
- };
- 
- struct mtk_gpueb_mbox_variant {
-+	bool irq_no_suspend;
- 	const u8 num_channels;
- 	const struct mtk_gpueb_mbox_chan_desc channels[] __counted_by(num_channels);
- };
-@@ -150,6 +151,7 @@ static int mtk_gpueb_mbox_send_data(struct mbox_chan *chan, void *data)
- static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
- {
- 	struct mtk_gpueb_mbox_chan *ch = chan->con_priv;
-+	unsigned long irq_flags = IRQF_SHARED | IRQF_ONESHOT;
- 	int ret;
- 
- 	atomic_set(&ch->rx_status, 0);
-@@ -163,8 +165,12 @@ static int mtk_gpueb_mbox_startup(struct mbox_chan *chan)
- 
- 	writel(BIT(ch->num), ch->ebm->mbox_ctl + GPUEB_MBOX_CTL_IRQ_CLR);
- 
-+	/* The GPU power domain waits for GPUEB replies in the noirq phases. */
-+	if (ch->ebm->v->irq_no_suspend)
-+		irq_flags |= IRQF_NO_SUSPEND;
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
+new file mode 100644
+index 000000000000..ca5e5d922a9a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt6338.yaml
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/mediatek,mt6338.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	ret = devm_request_threaded_irq(ch->ebm->dev, ch->ebm->irq, mtk_gpueb_mbox_isr,
--					mtk_gpueb_mbox_thread, IRQF_SHARED | IRQF_ONESHOT,
-+					mtk_gpueb_mbox_thread, irq_flags,
- 					ch->full_name, ch);
- 	if (ret) {
- 		dev_err(ch->ebm->dev, "Failed to request IRQ: %pe\n",
-@@ -224,7 +230,7 @@ static int mtk_gpueb_mbox_probe(struct platform_device *pdev)
- 	if (ebm->irq < 0)
- 		return ebm->irq;
- 
--	ebm->clk = devm_clk_get_prepared(ebm->dev, NULL);
-+	ebm->clk = devm_clk_get_optional_prepared(ebm->dev, NULL);
- 	if (IS_ERR(ebm->clk))
- 		return dev_err_probe(ebm->dev, PTR_ERR(ebm->clk),
- 				     "Failed to get 'eb' clock\n");
-@@ -298,7 +304,23 @@ static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt8196 = {
- 	},
- };
- 
-+static const struct mtk_gpueb_mbox_variant mtk_gpueb_mbox_mt6983 = {
-+	.irq_no_suspend = true,
-+	.num_channels = 8,
-+	.channels = {
-+		{ "fast-dvfs-event", 0, 0x0000, 16, 0x00ac, 16 },
-+		{ "gpufreq",         1, 0x0010, 32, 0x00bc, 32 },
-+		{ "sleep",           2, 0x0030, 12, 0x00dc,  4 },
-+		{ "timer",           3, 0x003c, 12, 0x00e0,  4 },
-+		{ "fhctl",           4, 0x0048, 36, 0x00e4,  4 },
-+		{ "ccf",             5, 0x006c, 16, 0x00e8, 16 },
-+		{ "gpumpu",          6, 0x007c, 24, 0x00f8,  4 },
-+		{ "fast-dvfs",       7, 0x0094, 24, 0x00fc, 24 },
-+	},
-+};
++title: MediaTek MT6338 Audio Codec
 +
- static const struct of_device_id mtk_gpueb_mbox_of_ids[] = {
-+	{ .compatible = "mediatek,mt6983-gpueb-mbox", .data = &mtk_gpueb_mbox_mt6983 },
- 	{ .compatible = "mediatek,mt8196-gpueb-mbox", .data = &mtk_gpueb_mbox_mt8196 },
- 	{ /* Sentinel */ }
- };
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++
++description:
++  The MT6338 is an audio codec controlled over I2C, found on boards with
++  the MediaTek Dimensity 9000 (MT6983). Its analog microphone inputs are
++  returned to the AFE of the SoC over the MTKAIF interface.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: mediatek,mt6338
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: 26 MHz audio reference clock
++
++  '#sound-dai-cells':
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - '#sound-dai-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        audio-codec@6b {
++            compatible = "mediatek,mt6338";
++            reg = <0x6b>;
++            clocks = <&audio_xo>;
++            #sound-dai-cells = <0>;
++        };
++    };
 
 -- 
 2.56.1
