@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178509;
-	b=m05ByN+z8AqFivGsiCiuMDedqG7CSuVLrfs2ePWfQ9t+Z7U4b34LxGfr68a2ok+76Qo7
-	 KHjatzgrhuwpGrmqo4TDlGj8/0GLkTI6eroUXuQCro4YtX1OpPwsOx3YXzSchidwtDZ0L
-	 XYlP6sDLfWMzyp1MF4MqorcEeSkgaCW7MuVBetzCRJGq4OhGSoQ5miRS5hUwisowa8C+V
-	 0dywvXzs9LwxlbXR1ug1DXzZ4wYIqTib77vOapEX8YFYR1kqIvL00uMBLecW01ehtlpYe
-	 AVQhgo5FM7SclGI7OJa9+Dyb7Un7FaLVjDsv10iklbpeU4Qb4EdsVjQ+ZvGa9eyFaog==
+	t=1797178510;
+	b=ZYMnl8uBjJW1HKu3ZU2SDSqtt/fV9CbnIGZwKSfMa7MC8lxWH06c7RQqZcOA/3VhXUOn
+	 NvjkNZWB0hzKSIX4QQaNjtTK/L+qIsvd8HbeXtIHxxwnIcf0NVd3Xpc5oXMJuhRUaEVGv
+	 4vO2Hy8j+qDOFrX0bEgTtbyHsB5u4dLSLKQaOYDUMVvbX4Wz9alCK35tITesUG1RR1rR0
+	 hoJIV4wsOJnf0ckrpfiVaYZOzp09Ggv1L7qA9ssgdzm6hR4wW2K9MokEavTIQxTaVdtxH
+	 ee8AYRoOaaNXEDuycpD99ODyzP1AeJ+SRHRAfidc0XytwaPprlMsFBlVJKB8mTkvRGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
-	b=V252S0BLiSgGwcDObx4+D6j9xqqW/giWQZ05RNNY+jdGkuDtFxQWERvA4zkwIrDMZfs6
-	 CF63LgoqjUDKTc8o23jHkak5wXUjpQgXg1JwwCHUXOpD7pgR4Rm6OzhPQIjipJ8D6kcUK
-	 2q3r4D+qNToS6AJcX4DEPTyoYl56xmZT5FQtF0HpnvPmQmOA2eCcptj/JhUVRt30YqPfh
-	 jArR2tbOpzDCzlnUSJiXCAjt4rW7NM7Y2OZLcyHlAZNbxJAJZlXn88KrR+f9hkPiXvD+w
-	 kdEU22WDZoplI0Pd4rpSB2Mw6nLYPSTA60WP4N4XzWxEiMfwwEzNk4hoLX83GMMaQzQ==
+	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
+	b=BfATj1sE1ery2unLDkTMufQOMFAj9Q8R/JpxrijQxZ9YUUnThPC//R1p3FT+bMYlCzep
+	 /jzI7SkHphPg+x6NXXuJhZ6rOyLFNBVOHUhVGlUmUYyTK3EKabfo2pnC2uVnfk2wEJwWS
+	 RT10PzgA8Ws3xIzPjTNkrSTCu20oAzZtC4RuagFVoyklAsXKYU9HuhhG8Tu9gfV9XeTqH
+	 XN3olRjSLoYu9/9+nZbw1pS9Wl8CH3Q5VQ8k7IQk4HTUOw8d0Kq2l5UyyCzsyw87ZjzV5
+	 hygCMQq8HM4B3x34Uc7cRmkdlOwcc5V1/vOP+upny4TGZ/oEBzbJ1qU8cNeuaVwA45g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FCE606A698;
-	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D779606A680;
+	Sun, 13 Dec 2026 16:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISbqVcGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379891F00936;
-	Sun, 13 Dec 2026 16:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUoH206v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4191F01801;
+	Sun, 13 Dec 2026 16:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178509;
-	bh=P7V2k8LnPCk1t1Ok2HJJAymxqg1TdcxuFOAiZ5NJWqM=;
+	s=k20260515; t=1797178510;
+	bh=dsiOKp5Nj3vMkq5xRp2tokZt9SxifPuQnASAG/bigZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ISbqVcGf0ncjLAfL23338X7GKlS7XDCKPnLIh0SseavJI0bVQs4lKXtMkLnYUsqCX
-	 7g8XVg9zR6eXfK3HyQaGscEP3JcjBu/9F5MDxYXcFSibuK5g7ff17iThXVYYD1rL/P
-	 X9N+5aUQKLyHd6n31NFnTktbaupSuj8yTYzEWzGeZLJL+gBY3eF135cBEKKpQkj07O
-	 39J9IChb5y+pzfNQm0Y/5+e2oiPjTQroK8cRRgd20W9bHz6I2Y4DLwQc9tyGXmIS2j
-	 XWQZt0/GVqVyxTcDHXmpnbLaLkKFe2tmMjVcCJeO1QYlE3cBUVejNlOvY0KdFolLJ7
-	 GUTro+aZTjfPg==
+	b=PUoH206vtMlZwi3AHFmvM6uHBoA+tgMeTLypHgfd/g3hq0bayl36EPjRWADmsARqD
+	 5g4qrkdG+WYyFozPIXyDYdO/elBIHWrJZ7Wq0NxtbtPuxif//3KW4MRNhPFfa7Hyl3
+	 fpD1/4cOuyy0/dnr8YoJCAgtp9mMF+CVWFdjexHDae42QeNNTADttauscPRM4uNLY+
+	 zQFbVuNDkpI1j7sNW+3YuIttXWrIt2WbG5aWkim4W4E2xG44Z2g9f+HWnC2jWbYaCd
+	 xIYsc7v5Ef3qirn889L66/3i19brKJ9Swjz7dLSqUI7cz7pIxgGTZI5rpMaDvGezk4
+	 RBOlrcpq4wNMA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Luca Weiss <luca.weiss@fairphone.com>
-Cc: ~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
+	=?UTF-8?q?Dawid=20Wr=C3=B3bel?= <me@dawidwrobel.com>
+Cc: Jianhua Lu <lujianhua000@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
-Date: Sun, 13 Dec 2026 10:14:42 -0600
-Message-ID: <179717849302.1234987.16309052180626352593.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
+Date: Sun, 13 Dec 2026 10:14:43 -0600
+Message-ID: <179717849298.1234987.830062541882372444.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
-References: <20261211-fp6-gpu-v1-1-2059105a9356@fairphone.com>
+In-Reply-To: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
+References: <20261210-sm8250-xiaomi-elish-pmu-swctrl-v1-1-09645897922e@dawidwrobel.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,13 +70,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 11 Dec 2026 10:02:15 +0100, Luca Weiss wrote:
-> Configure the path for the zap shader firmware and enable the GPU.
+On Thu, 10 Dec 2026 14:11:48 +0100, Dawid Wróbel wrote:
+> Add the swctrl GPIO used by the qca6390 power management unit, following
+> the vendor device tree.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: milos-fairphone-fp6: Enable GPU
-      commit: 68a13cd991c4c273e5e49ad0fc2b9a43fd6a7c59
+[1/1] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU
+      commit: 0c94ac2a1d70691e7ae1c815e8593712891d9186
 
 Best regards,
 -- 
