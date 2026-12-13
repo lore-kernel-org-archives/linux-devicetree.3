@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156290;
-	b=srVsMtArMyLDyyPV30XPdkCV7nDUJR8uNXaU0CL62ylbI1wVJTHakC23z+a7RrerpiRY
-	 vUzcjb1TW2lQyh15UNcq325/zElB58rre/6OJxBW744CNtLYkftNlbX2DjnagcMhpUd9T
-	 cTkCpj/vgJ/dhsznqEPQoQy2NR6Rl3KB5fIIwHz77r6RDXR0rV+6gCPTkB1SYj7x7qUCQ
-	 HmtCDnSKy1D83wagboIlnrURiXUawEeCJnR/Cka52pfUt6z6hSXJX+E2d+dHojiIZeLPW
-	 gxcLqLE8xMZuqhAlsZfnb8rDnCzkkcsB/2YYXnqMlbHLHPBzQ8M4g3hyjm90XpvnPHQ==
+	t=1797156284;
+	b=A7kL3pWITGpg2MK7pb14pIzkJp91YdKOysOYeaFFnwMxU8sLNsBCPme64QHevQqtW4Go
+	 WgM81OjcHA43v/IgoUGCK2NFXu08I0Wxk7fXfwb5SxXcDMuNrbrzR+adKQGMHi/Qpgd6g
+	 Kw7PR0HUhxlAuKLj92ptZdXSnr1fOt1NYqaDJbzRhamYzL0h7bd/0aoX9hVix5WZKmspc
+	 mf3qkIdpTjHz7NGnTGlkYMO9XzM9NF5AL9m0oGxS/DJ78l1GEdyhNpNbFrl4LBmrsPuKx
+	 f9zQYFpVFII5UaKIdEu8wf6CyougyNgmp+sabF6ngr8lTye3//MrT3N2lrYU7AT2ssQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156284;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
-	b=eF4fdklZBZsTDfqm+FptJpixwna2mEmGV9jEfeEgjGIDPvRQVgDihXjn/xUnapJL7p5x
-	 KP4ackgMkuoIadLlVlac0ujFQQdiHl5aoPOfrxPnOZJy2dJC7sl3lUKVviKA8KDvru7Yv
-	 k+sF3OD3qkmd/DTR56aq+lfYJZ/Ipcmrd3Q/a3+P+GqApc4Pu9MQFSO8daxzUQeMHEWK+
-	 Qtjsyc5uGRvVQrE9H3xbu8Muztapoiqj5dKUDZ4jca39U3OAKoc4dL1C2wteTaKcqaAxi
-	 BjnmOhYRFkXNjIzMjjK3mIRwJiL2kMb76MzbAvI8NraeZgq+EQEJKR/vwkwji/UpayQ==
+	bh=iOrsUCLrzK6n7CKxnfC/KURkPEKU5Jn9fLe/ESPNXgo=;
+	b=rPCf3Kl/qLfvcf9CVN9Jcd5vg/nGlpI/S2kyOui6XhKG226g5ae5KFl8LILFU8nWvQRK
+	 IZvIaP7hpztZTgVWxsljuoQYc9+jRsBYnZp1bSHZsYr08hSZ6ax29FddYUgJBdB5LkVET
+	 7eFtf1PBJS+bk0spLK1MRASWuj4NlnIFyDivO+Wl2HwNOZL9E4ASVxck1CaHiLjgjqqVe
+	 pHpeyYxwrH4wu/kPtsvEPWrwdzR8B/U22ssy6PyANCM7D3OYWdI9j1yyueeJYIl+DBoXa
+	 PX6+GCAdaiW3wJcnFROPVLrNNGyOPg1rWifAqe1xAr8HhKvb3mg/Tn2NmflkgmTKmJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C81606BF02
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C81606BF02
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCC1606A6B9
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DCC1606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so18006575e9.3
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10028585e9.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156289; x=1797761089;
+        d=1e100.net; s=20260707; t=1797156282; x=1797761082;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
-        b=AJsNDLZIpIxx7Q/lzZRKYwgBQ1V3f4+ZiMMAxze+yAO1VsmpDLpwpu56INhJzClzGR
-         NOc4I4qEDQhbhiF9cL0LAqUxaXCEiaENxJNaFXUphqfajcklNxxOy6IbxIv4YLLatVIM
-         hkREwHOwVmaGnhFjf8MJ9YSfRNOXfFboTjmApWprUCqxLMmTUsZZRXbJFmlQQrI+Y3cq
-         qw4w9Hx+ygucvbZavACMOD/PU9dq8FPPLqUBo1ZqtGJQ5zCtgYVvNWKm8HaY2YCc7nnT
-         wAar2HpktpNZePHmv41ocWvTXO34KqpWJhGHUaCqr5YjQIvc3t5Ss2ucBmk6HP+gLx8B
-         8TpA==
-X-Forwarded-Encrypted: i=1; AL+hErGbycTlmcHGtsiei/vz0aGIeht2cp1fZoElzKV7ALdrOixUSVFkLUEj9RU1Uy810YOdo8uJeDrj5pok@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WLHKLf9z6wFbE40xAWiYIPWY5biONamFEjNl5MpRET25B5hfO
-	jUaa3mjPwzLvw3cFVhC8EAyJPK4LUho2/nmX+WGcRUWxVA2F9OZcpswfJMLcpP6I
-X-Gm-Gg: AZFdTZdB5Q02ela3T05KZ4w0SFksEFrFZLYpmfj30RAA14K6Zu6t7S20ISXNbDoeLkl
-	60ooUXPp5Vg/aPA5xpUx2cgJPKnq8x8ellkxe9dQ3wPFwdrF5k8N5SwU+ZuhRxt8bFemyn4RbMc
-	BQN7m3tVvj2HPRgWg+gFVGEtKm2ssXcUh42c+wles+hQ2JRtZ7CevV+Tplw9AmARonIjPvY51Qn
-	61a6H9iuoVlkIla7Ddpnx3SaAKHd/n3pcAGgaoutUOkgwpQZ0uJZhnNxgxvMwF1yjtmy7HXi9Is
-	sN4ARRSvJLll1+lee12xJ3/sOGG6PQKsqlZGVWwjdD9mLnKzgffraU6Q25mMIyb3UzwGVjeBs59
-	WqBS4gGEMhIutPJrM47aulpWBqiggbl+GwfCqwU/kJULkP/BtDCBK3oABfLDW5CNn2hHBUKMaJ+
-	mlUTRSkCZkVKBpY5NjmkKcA6hqur/KqrChvsIGnsCm4s7pIlp7gNmIkYHwwoeMFaeLEwkdErV6G
-	jmu2yJ5QOgtHcQ0gkJMWUgjIpYP5gkrxkiA6vF9i0RnRfCzW48otdjtCqWe/+0+yVRIjYKxbb/W
-	ohDegHuHhphR1qP0PMKSb7ekOLOTOS01eTNA+kyxbZeCq5z1cb64JE0vmbpZsgM24gvFdcfTWze
-	fgMJm6h53nSYkZVj8CxFSYqb98BbS+YPjSit7iAMuFRG2AA==
-X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052;
-        Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+        bh=iOrsUCLrzK6n7CKxnfC/KURkPEKU5Jn9fLe/ESPNXgo=;
+        b=lFeNr3Hu0ner3kNsc3FlIsfZVgYKhp3hOwAA6s1S6z+PjRHemnq4ymfC/B3QYxGHVV
+         ne5mrc8F8cdMG2D82wQPBySF5wTN8ECnfB1JRA68x5ccV4Of7mdZmEhp852bMlxm0OqT
+         ZzlLNcdu+ZmI5ZvS6WnvnK/y2veyFCb+wkTNDZZ1lqdtuX7YR79aorE9MyIzHCYE28kM
+         nsb/Xf6WE6LKwot+dEpz8DfxLwCbxMSl40b8WFu7kz7OYZ1w3FI/0TzVePylztJ7PExM
+         PMEYSsE3gpDHV9UQUN1R4nIWffCDKGNDNzviNJGXS+Kq5YQhsfmaeUk0L+SIdOeDWXyc
+         COmw==
+X-Forwarded-Encrypted: i=1; AL+hErHw7acJTAMZYbVPkhf9vCkFYyJez/9cOFrwmTiV+EMwg9hPCKaEjHQDRoFVb4DdUI7C5FD9JT6SdJsj@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fuEt5vNMliAgKpVYz6HkJJCt7Ee5eJE1Lt8D8u3Nukn8dQCOh
+	potvzDJhJYxTmUKUKVZJSF0YEPw4d4VET/pLlFItZbYnuXwQsTSbHAQB
+X-Gm-Gg: AZFdTZdk6CkZeL8QALckjGh/M1wO5r7i30ilcsZLrYmZgecJZxZ+VUqGNz2yggaM0fH
+	fkO00+epI+InOoO1XVrhGrvKamHC/LjkUXnAYyVqLYhV8+MroB3GB+ZrsuqUPQpctTfqVmtlJLK
+	Fa5I8MUCVCJ0GcG9C+vPAyeFyjcg0NVrVwGKFftOpelVKc4mu5zU4Pw3tiMttArhWWRfzZdoFBv
+	LYFHWhXirte9BZoBZNnuGk6yiDV5KqQSgV6/IfpVpIQgb1snRdW46kswDKX39IzkVFVJkiJwX97
+	P0GwBmZl8uCVuyiBKkmpzOjGzCUFmd4fbrp7yFDnulRtmrj/Roeow0LQueZIBMiiyyBlHFZI6Zu
+	i3ke3czFYI/puAmijWm1RF7dQOC/EACG2DlIPmYIsu6c0YSgtXQjjcK1oOUgfdk0OVAV+JL96ga
+	mHsN/s5W+GcXMgKa0ggB+f8f1NVyA3yd4SxiHOoPZUWFXHWNmhxdet0hZ51S+S5Kfxeyimlkcmg
+	0UsDUpcP/Aj9NL87hia8dSr6rn7yolSgmUw2HzDzSJsgY3lHKsKL4EKja6oRnYLuTg1MhLQ8iZN
+	tPup96mQSwOnQXPrAZvKoLgv6BZYbYaDi5234/qgQp+qk27PHRtAP/+3xoVkqUCpHhwLD1+Bs24
+	sg2lv535+NFeSNdtSsYTawapD
+X-Received: by 2002:a05:600c:a217:b0:4bc:3877:c85e with SMTP id 5b1f17b1804b1-4bc3877cacemr31716605e9.4.1797156281978;
+        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:48 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
-Date: Sun, 13 Dec 2026 10:04:21 +0000
-Message-ID: <20261213100421.907799-23-tanure@linux.com>
+Subject: [RFC PATCH 15/22] drm/meson: t7: add a cursor plane
+Date: Sun, 13 Dec 2026 10:04:14 +0000
+Message-ID: <20261213100421.907799-16-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,29 +112,243 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the Mali GPU and give it its supply.
+Without a cursor plane, compositors draw the mouse pointer into the
+primary plane, so every pointer move redraws and flips a full frame.
+
+Use OSD2 as a 256x256 cursor plane, on blend input 1. Blend input 3
+was tried first and made the whole screen black; the reason is not
+known. The bootloader leaves OSD2 dimmed to black, and the OSD2
+colour matrix must reorder RGB like the OSD1 one, otherwise the
+cursor shows wrong colours.
+
+A legacy cursor update does not wait for the previous flip, so a new
+flip event can replace one that is still pending; complete the older
+one then.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/meson/meson_t7.h     | 18 +++++++-
+ drivers/gpu/drm/meson/meson_t7_drv.c | 61 ++++++++++++++++++++++++----
+ 2 files changed, 71 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 7409f3b51d89..f69a3158c4d6 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -299,6 +299,11 @@ map {
- 	};
+diff --git a/drivers/gpu/drm/meson/meson_t7.h b/drivers/gpu/drm/meson/meson_t7.h
+index 9a6aec48a381..89b005bc1367 100644
+--- a/drivers/gpu/drm/meson/meson_t7.h
++++ b/drivers/gpu/drm/meson/meson_t7.h
+@@ -35,6 +35,17 @@ struct regmap;
+ #define VIU_OSD1_FIFO_CTRL_STAT		0x1a2b
+ #define VIU_OSD1_MALI_UNPACK_CTRL	0x1a2f
+ #define VIU_OSD2_CTRL_STAT		0x1a30
++#define VIU_OSD2_BLK0_CFG_W0		0x1a3b
++#define VIU_OSD2_BLK0_CFG_W1		0x1a3c
++#define VIU_OSD2_BLK0_CFG_W2		0x1a3d
++#define VIU_OSD2_BLK0_CFG_W3		0x1a3e
++#define VIU_OSD2_FIFO_CTRL_STAT		0x1a4b
++#define VIU_OSD2_CTRL_STAT2		0x1a4d
++#define VIU_OSD2_BLK0_CFG_W4		0x1a64
++#define VIU_OSD2_BLK1_CFG_W4		0x1a65
++#define VIU_OSD2_BLK2_CFG_W4		0x1a66
++#define VIU_OSD2_MALI_UNPACK_CTRL	0x1abd
++#define VIU_OSD2_DIMM_CTRL		0x1acf
+ #define VIU_OSD1_DIMM_CTRL		0x1adf
+ #define VIU_OSD3_CTRL_STAT		0x3d80
+ #define VIU_OSD4_CTRL_STAT		0x3dc0
+@@ -43,6 +54,7 @@ struct regmap;
+ #define MALI_AFBCD1_TOP_CTRL		0x1a55
+ #define MALI_AFBCD2_TOP_CTRL		0x1a56
+ #define VPP_OSD1_SCALE_CTRL		0x1a73
++#define VPP_OSD2_SCALE_CTRL		0x1a74
+ #define VPP_VD1_DSC_CTRL		0x1a83
+ #define VPP_VD2_DSC_CTRL		0x1a84
+ #define VPP_VD3_DSC_CTRL		0x1a85
+@@ -50,6 +62,8 @@ struct regmap;
+ #define VIU_OSD_BLEND_CTRL		0x39b0
+ #define VIU_OSD_BLEND_DIN0_SCOPE_H	0x39b1
+ #define VIU_OSD_BLEND_DIN0_SCOPE_V	0x39b2
++#define VIU_OSD_BLEND_DIN1_SCOPE_H	0x39b3
++#define VIU_OSD_BLEND_DIN1_SCOPE_V	0x39b4
+ #define VIU_OSD_BLEND_DUMMY_DATA0	0x39b9
+ #define VIU_OSD_BLEND_DUMMY_ALPHA	0x39ba
+ #define VIU_OSD_BLEND_BLEND0_SIZE	0x39bb
+@@ -59,6 +73,7 @@ struct regmap;
+ #define OSD1_HDR2_MATRIXO_EN_CTRL	0x38dc
+ 
+ #define T7_VPP_OSD_SC_CTRL0		0x5a08
++#define T7_OSD2_SC_CTRL0		0x5a48
+ 
+ /* VPP */
+ #define VPP_PREBLEND_H_SIZE		0x1d20
+@@ -75,6 +90,7 @@ struct regmap;
+ #define OSD1_BLEND_SRC_CTRL		0x1dfd
+ 
+ #define VPP_WRAP_OSD1_MATRIX		0x3d60
++#define VPP_WRAP_OSD2_MATRIX		0x3d70
+ #define WRAP_MATRIX_COEF00_01		0x0
+ #define WRAP_MATRIX_COEF02_10		0x1
+ #define WRAP_MATRIX_COEF11_12		0x2
+@@ -216,7 +232,7 @@ struct t7_osd_state {
+ 	u32 scope_v;
  };
  
-+&mali {
-+	mali-supply = <&vdd_gpu>;
-+	status = "okay";
+-#define T7_NUM_OSD	1
++#define T7_NUM_OSD	2
+ 
+ #define T7_NUM_VID_CLKS	5
+ 
+diff --git a/drivers/gpu/drm/meson/meson_t7_drv.c b/drivers/gpu/drm/meson/meson_t7_drv.c
+index c55f32c646d4..6d418046b0c1 100644
+--- a/drivers/gpu/drm/meson/meson_t7_drv.c
++++ b/drivers/gpu/drm/meson/meson_t7_drv.c
+@@ -58,6 +58,8 @@
+ #define OSD_BLEND_HOLD_LINES(n)		((u32)(n) << 29)
+ #define OSD_BLEND_SCOPE_NONE		0xffffffff
+ 
++#define T7_CURSOR_SIZE			256
++
+ #define VENC_INTCTRL_ENCP_VSYNC_EN	BIT(9)
+ 
+ #define OSD1_HDR2_TOP_EN		BIT(13)
+@@ -107,7 +109,27 @@ static const struct t7_osd t7_osd1 = {
+ 	.id = 0,
+ };
+ 
+-static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1 };
++static const struct t7_osd t7_osd2 = {
++	.ctrl_stat = VIU_OSD2_CTRL_STAT,
++	.ctrl_stat2 = VIU_OSD2_CTRL_STAT2,
++	.blk0_cfg_w0 = VIU_OSD2_BLK0_CFG_W0,
++	.blk0_cfg_w1 = VIU_OSD2_BLK0_CFG_W1,
++	.blk0_cfg_w2 = VIU_OSD2_BLK0_CFG_W2,
++	.blk0_cfg_w3 = VIU_OSD2_BLK0_CFG_W3,
++	.blk0_cfg_w4 = VIU_OSD2_BLK0_CFG_W4,
++	.blk1_cfg_w4 = VIU_OSD2_BLK1_CFG_W4,
++	.blk2_cfg_w4 = VIU_OSD2_BLK2_CFG_W4,
++	.fifo_ctrl_stat = VIU_OSD2_FIFO_CTRL_STAT,
++	.mali_unpack_ctrl = VIU_OSD2_MALI_UNPACK_CTRL,
++	.dimm_ctrl = VIU_OSD2_DIMM_CTRL,
++	.wrap = VPP_WRAP_OSD2_MATRIX,
++	.scope_h = VIU_OSD_BLEND_DIN1_SCOPE_H,
++	.scope_v = VIU_OSD_BLEND_DIN1_SCOPE_V,
++	.din = 1,
++	.id = 1,
 +};
 +
- &gpu_thermal {
- 	trips {
- 		gpu_active: gpu-active {
++static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1, &t7_osd2 };
+ 
+ static void t7_osd_disable(struct meson_t7_drm *t7, const struct t7_osd *osd)
+ {
+@@ -265,7 +287,9 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
+ 	t7_vpu_bits(t7, MALI_AFBCD2_TOP_CTRL, 0, 20, 1);
+ 
+ 	t7_vpu_bits(t7, VPP_OSD1_SCALE_CTRL, 2, 0, 3);
++	t7_vpu_bits(t7, VPP_OSD2_SCALE_CTRL, 3, 0, 3);
+ 	t7_vpu_write(t7, T7_VPP_OSD_SC_CTRL0, 0);
++	t7_vpu_write(t7, T7_OSD2_SC_CTRL0, 0);
+ 
+ 	t7_osd1_hdr2_bypass(t7);
+ 	t7_osd_matrix_set(t7, false);
+@@ -280,10 +304,11 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_CTRL,
+ 		     OSD_BLEND_HOLD_LINES(4) | OSD_BLEND2_PREMULT |
+ 		     OSD_BLEND_DIN_MUX(0, 1) |
+-		     OSD_BLEND_DIN_MUX(1, OSD_BLEND_DIN_NONE) |
++		     OSD_BLEND_DIN_MUX(1, 2) |
+ 		     OSD_BLEND_DIN_MUX(2, OSD_BLEND_DIN_NONE) |
+ 		     OSD_BLEND_DIN_MUX(3, OSD_BLEND_DIN_NONE));
+ 	t7_osd_disable(t7, &t7_osd1);
++	t7_osd_disable(t7, &t7_osd2);
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_DATA0, 0);
+ 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_ALPHA, 0);
+ 
+@@ -327,6 +352,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 				 struct drm_atomic_commit *state)
+ {
+ 	struct drm_plane_state *ps = drm_atomic_get_new_plane_state(state, plane);
++	bool cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
+ 	struct drm_crtc_state *cs = NULL;
+ 	int ret;
+ 
+@@ -334,8 +360,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 		cs = drm_atomic_get_new_crtc_state(state, ps->crtc);
+ 
+ 	ret = drm_atomic_helper_check_plane_state(ps, cs, DRM_PLANE_NO_SCALING,
+-						  DRM_PLANE_NO_SCALING, false,
+-						  true);
++						  DRM_PLANE_NO_SCALING, cursor, true);
+ 	if (ret || !ps->visible)
+ 		return ret;
+ 
+@@ -343,6 +368,10 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
+ 	if (ps->fb->offsets[0] & 0xf || ps->fb->pitches[0] & 0xf)
+ 		return -EINVAL;
+ 
++	if (cursor && (drm_rect_width(&ps->src) >> 16 > T7_CURSOR_SIZE ||
++		       drm_rect_height(&ps->src) >> 16 > T7_CURSOR_SIZE))
++		return -EINVAL;
++
+ 	return 0;
+ }
+ 
+@@ -544,6 +573,7 @@ static void t7_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	t7_osd_disable(t7, &t7_osd2);
+ 	t7_osd_disable(t7, &t7_osd1);
+ 	t7_vpu_write(t7, VPU_HDMI_SETTING, 0);
+ 	t7_vpu_write(t7, ENCP_VIDEO_EN, 0);
+@@ -588,8 +618,16 @@ static void t7_crtc_atomic_flush(struct drm_crtc *crtc,
+ 		drm_crtc_vblank_put(crtc);
+ 	t7->vbl_held = true;
+ 
+-	if (event)
++	/*
++	 * A legacy cursor update does not wait for the previous flip, so an
++	 * older event can still be pending here. Its frame is replaced by
++	 * this one, so complete it now.
++	 */
++	if (event) {
++		if (t7->event)
++			drm_crtc_send_vblank_event(crtc, t7->event);
+ 		t7->event = event;
++	}
+ 	spin_unlock_irq(&crtc->dev->event_lock);
+ }
+ 
+@@ -893,7 +931,7 @@ static struct drm_plane *t7_plane_create(struct meson_t7_drm *t7,
+ static int t7_kms_init(struct meson_t7_drm *t7)
+ {
+ 	struct drm_device *drm = &t7->drm;
+-	struct drm_plane *primary;
++	struct drm_plane *primary, *cursor;
+ 	int ret;
+ 
+ 	ret = drmm_mode_config_init(drm);
+@@ -904,6 +942,8 @@ static int t7_kms_init(struct meson_t7_drm *t7)
+ 	drm->mode_config.min_height = 64;
+ 	drm->mode_config.max_width = 4096;
+ 	drm->mode_config.max_height = 4096;
++	drm->mode_config.cursor_width = T7_CURSOR_SIZE;
++	drm->mode_config.cursor_height = T7_CURSOR_SIZE;
+ 	drm->mode_config.funcs = &t7_mode_config_funcs;
+ 	drm->mode_config.helper_private = &t7_mode_config_helpers;
+ 
+@@ -913,7 +953,14 @@ static int t7_kms_init(struct meson_t7_drm *t7)
+ 	if (IS_ERR(primary))
+ 		return PTR_ERR(primary);
+ 
+-	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, NULL,
++	cursor = t7_plane_create(t7, &t7_osd2, DRM_PLANE_TYPE_CURSOR,
++				 BIT(DRM_MODE_BLEND_PIXEL_NONE) |
++				 BIT(DRM_MODE_BLEND_PREMULTI) |
++				 BIT(DRM_MODE_BLEND_COVERAGE));
++	if (IS_ERR(cursor))
++		return PTR_ERR(cursor);
++
++	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, cursor,
+ 					 &t7_crtc_funcs, "venc0");
+ 	if (ret)
+ 		return ret;
 -- 
 2.56.1
 
