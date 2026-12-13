@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152485;
-	b=OD7s4lpqAHxa3MKtydvp/Vc9Nd8gTXYyYZRd7CjJdXIxfMOSSkeU22ihWmUCC9p3Zmfh
-	 Le7Rb5zHUfSvoXXmJuci22lu4oNcLqllVa52+xXsvr9ZSvgs0ME7xO9Gk2rVycgqmrPOP
-	 UHWOwh9upp4ibvmVhkKZ6ZLihe4jattTtF50E5lLsvp7PNyEkW4kpqypNj/uXJD0Cc6l7
-	 OAcVwvtnHLrz9De2GucXQey93Za3DAnuVKuLvjsA2mx4/aeLYyvZP8Dh6oBUw3p/AEF31
-	 4/TLt3MfEz07MCOzwmArTDSUdGTh80w5WrIhwZ4gUeLDiSln9jUeRJuITUBYFqZq7OQ==
+	t=1797152542;
+	b=KqsPRVhCCNNMTMQSrZ/TByqxdJ30V/YviehTtTE5TAwNd9NBFTsjhluLNi6cdvymPMQD
+	 9Kg2eI2sW8eLveQGwGfmbYLWDlWZjb8mcqqAj9biwRYbV4dvlMelVcaqrktlUq5JM9zp4
+	 ms2EO91lsc5xQVdcd4E/8S8i4ZfUaNGhBrftUkKuxXyY7BsmrNKNMF8Mou9kkfD32CELF
+	 9PYiFGbKSwoE7U310cFnrqATwS5uGMk3hNnUVYti0kLFeSn/TJaKfXHH49Q2tiVpSJGhe
+	 bZRTarOg1L/JOBrB8mOC89v6YSKF4FeuXMHg3O2DUQ2/NeZUiowNddKXsKSVLfq8jHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152542;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tVnG0MaC/NOfjk6wNjyU248vbC4TIlAj7ppCsQq6f+A=;
-	b=dC2cs5hXCc3nnALfJaiaRSIEw7x+Au6Wa88dw8Rz6VzjrM/ZuPoyrMD74Ll9kIsS0j6n
-	 ZnlpBBnYTgRr1Wn1k2CQJL6YxNwZypG78KVNwkr+xtYn2UkFGfZr42Uq4DMzMCmKKfNVT
-	 eR2/dIHTbILeOto+CQPIj5qhj6LaFZWn7HRz3vxUlqKlO4FdSuQz6fQlkGKYM7Ce1xnHR
-	 FpM3Azm88CrkAshKwEb5nzusMn3U+xT0bgOTpULZKDS+nCFibqokIIh72xqoxEZUwx8Nc
-	 dFFqU8FYkRkau8QNWdfyScmYBtrFFNkpNkzPsZknSaeTd0zIIuWUTWhyKosFMhVSD1Q==
+	bh=OQwGG6F331ldgbjD7ft/QN1V1B/lbz1A1oF/YaQgVuM=;
+	b=pUxLUddfVwen7WfqIEBRakJDXToka1a6hhzTbFLDNmdS1L/ELbu8mqjsQHrOUQ/Fxc4i
+	 CxOWF0avsGjvSLMt03oGITwKewdgjgqXocHh/JfoX5zWCAJZFzZic9ZJgXGRaTSIIjNoA
+	 sLdZCh+SVG0f6E6LkgGw6EFhyLX1f4ffBRdebTuYFVW3T/GSLn0k+0df400kcaQWsiW66
+	 GnSTnI5PLI7/yp7mYeLaA0pT6OQrZJ6VtjBpPra8s12GA3h1VaHNmnMyP+GPSwIc+dRGl
+	 whfYxVQ/ydUG43BbsSwii3+eYFX779b0+ko+jhrc2SFT+288iibd6sCW8UTDsb3E5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYh5gp+N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdRjwz8Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE30606A31D;
-	Sun, 13 Dec 2026 09:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83413606A31D;
+	Sun, 13 Dec 2026 09:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYh5gp+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32B81F00936;
-	Sun, 13 Dec 2026 09:01:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdRjwz8Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1FE1F00936;
+	Sun, 13 Dec 2026 09:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152485;
-	bh=tVnG0MaC/NOfjk6wNjyU248vbC4TIlAj7ppCsQq6f+A=;
+	s=k20260515; t=1797152542;
+	bh=OQwGG6F331ldgbjD7ft/QN1V1B/lbz1A1oF/YaQgVuM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TYh5gp+NUgJal8b6KVkd8mL8m78Y2AVrxNNbg3+L/ax5GIWcwMVVDXLav0fEdou2r
-	 eXW7FoK37BvnqBedMboH27p89IDXhPLLyTlObhsBBH4WC/rwv09qOWxOdrzYQkNr8Q
-	 s5ONk+heiUSNRFduumCW+EGwkldU2OjTfwvrcQpMZbxZagnmMvXSK2//DMOSrE5d/1
-	 UoIfHQzWX8h8mTWqPVTe1m/ZsPy/VOK7NuPJc2CWBG7YuvSBrm/Y/7XhL7z7iduVKS
-	 AuyQ9EFpYKi4NHyWPAXrbsKQU9E8rAeWZhEV5vbS0A/qXi9cPeWtOb2IZbeHZk001i
-	 0FjJWuyOh+uIg==
-Message-ID: <sashiko-outbox-266513@kernel.org>
+	b=hdRjwz8ZToVfdQo0gmQkpwFSM4y/raozTz6DlGH5sup52XAGkjtqbS++aeQJ2klYX
+	 TCY8NBIFX0RfOOGmX8cP43R6HYzs4NJTppANm4TfK7QxWGYehPqI4Y7nmYHkqUIe7e
+	 9311IX7ExBSbgEw9vlCODehv9xzGSwSH9tYSROpgKANyVJ0dKp2TJJz+9tmY/8+TRY
+	 GBvLjlY+MiSftOGwqW3CiAhXFzytpdsiTi8B7yoxe+G/wEwJhoaScZB8MSZIa2+O9o
+	 BDb7gXs9HTpyzaDpxOhu9Jg1yB+VWpXgzbQGy0nbCVN6V2Qk7vIfS3VrHihz/nj4mJ
+	 uSaXekLYRu+LA==
+Message-ID: <sashiko-outbox-266515@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] pmdomain: mediatek: Undo the bus protection of a
- failed power off
+Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-pmdomain-v1-3-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
- <20261213-aries-pmdomain-v1-3-325880e0685d@yahoo.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,96 +61,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:01:24 +0000
+Date: Sun, 13 Dec 2026 09:02:21 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] pmdomain: mediatek: scpsys_bus_protect_disable() stops
-  rollback on error
-- [Low] pmdomain: mediatek: missing Fixes trailer on bus-protection
-  rollback fix
+- [Medium] rtc: mt6397: NULL dereference in mtk_rtc_write_trigger()
+  during probe
+- [Medium] rtc: mt6397: race in mtk_rtc_irq_handler_thread() clobbers
+  next alarm
 --
 
-commit f1e38011efbca9825583b825c41d299a630ea955
+commit 6c457f81fdf880bd7abc6311f84c988f798730c2
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-> pmdomain: mediatek: Undo the bus protection of a failed power off
->
-> When enabling one of the bus protection steps of a domain times out
-> during power off, scpsys_power_off_internal() returns the error and
-> genpd keeps the domain on, but the bus protection steps that were already
-> enabled stay so. The domain is then on, but with part of its bus
-> isolated from the rest of the system.
->
-> That happens on MT6983 when the VDE1 video decoder domain is powered off
-> while its SMI arbiter can't acknowledge the protection request:
->
->   vdec1: bus protection 0x100000 at 0xc1c failed: -110 (rollback 0)
->
-> Disable the protection steps already enabled when a later one fails,
-> in reverse order, so the domain stays usable.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+rtc: mt6397: Add a year offset and alarm quirks
 
-[Severity: Low]
-This fixes a bug in the multi-step bus protection loop.  Should this
-include:
+This commit adds SoC data fields to support a configurable year offset,
+BBPU alarm status resets, and non-oneshot alarm mode in the MT6397 RTC
+driver.
 
-  Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection proto=
-col")
-
-> diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomai=
-n/mediatek/mtk-pm-domains.c
-> index 29759aee51078..ae2119949e1d4 100644
-> --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-> +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index 5bac0836f4fe7..840617635640f 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
 
 [ ... ]
 
-> @@ -288,6 +290,14 @@ static int scpsys_bus_protect_enable(struct scpsys_d=
-omain *pd, u8 flags)
->  			ret =3D scpsys_bus_protect_clear(pd, bpd);
->  		else
->  			ret =3D scpsys_bus_protect_set(pd, bpd);
-> +		if (ret && rollback) {
-> +			int undo =3D scpsys_bus_protect_disable(pd, flags, i);
-> +
-> +			dev_warn_ratelimited(pd->scpsys->dev,
-> +					     "%s: bus protection %#x at %#x failed: %d (rollback %d)\n",
-> +					     pd->genpd.name, bpd->bus_prot_set_clr_mask,
-> +					     bpd->bus_prot_sta, ret, undo);
-> +		}
->  		if (ret)
->  			return ret;
->  	}
-> @@ -295,9 +305,9 @@ static int scpsys_bus_protect_disable(struct scpsys_d=
-omain *pd, u8 flags)
->  	return 0;
->  }
+> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, =
+void *data)
+>  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
+>  				 irqen) =3D=3D 0)
+>  			mtk_rtc_write_trigger(rtc);
+> +		mtk_rtc_reset_alarm_status(rtc);
+>  		mutex_unlock(&rtc->lock);
 > =20
-> -static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
-> +static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags=
-, int last)
->  {
-> -	for (int i =3D SPM_MAX_BUS_PROT_DATA - 1; i >=3D 0; i--) {
-> +	for (int i =3D last; i >=3D 0; i--) {
->  		const struct scpsys_bus_prot_data *bpd =3D &pd->data->bp_cfg[i];
->  		int ret;
+>  		return IRQ_HANDLED;
 
 [Severity: Medium]
-Can scpsys_bus_protect_disable() abort the rollback early and leave earlier
-bus protection steps enabled?
+Can calling rtc_update_irq() before disabling the alarm and calling
+mtk_rtc_reset_alarm_status() race with reprogramming the next alarm?
 
-Rollback starts at the failing step i, and scpsys_bus_protect_disable()
-returns immediately on the first error.  When step i polls bus_prot_sta on
-disable (entries without BUS_PROT_IGNORE_CLR_ACK, or BUS_PROT_INVERTED), a
-second timeout on that arbiter exits before clearing steps i - 1 down to 0.
+mtk_rtc_irq_handler_thread() reads RTC_IRQ_STA unlocked and calls
+rtc_update_irq() before acquiring rtc->lock.  When another timer is queued,
+the work scheduled by rtc_update_irq() can run mtk_rtc_set_alarm() before
+the IRQ thread acquires rtc->lock:
 
-Because genpd keeps the domain on when power_off() returns an error, those
-earlier steps remain asserted and the domain stays bus-isolated.  During
-rollback, continuing best-effort through index 0 while recording the error
-would avoid leaving earlier steps asserted.
+CPU0                                CPU1
+mtk_rtc_irq_handler_thread()
+  regmap_read(..., RTC_IRQ_STA)
+  rtc_update_irq(rtc->rtc_dev, ...)
+                                    rtc_timer_do_work()
+                                      ...
+                                        mtk_rtc_set_alarm()
+                                          mutex_lock(&rtc->lock)
+                                          regmap_update_bits(..., RTC_IRQ_E=
+N)
+                                          mtk_rtc_write_trigger(rtc)
+                                          mutex_unlock(&rtc->lock)
+  mutex_lock(&rtc->lock)
+  regmap_write(..., RTC_IRQ_EN)       <-- disables newly armed alarm
+  mtk_rtc_write_trigger(rtc)
+  mtk_rtc_reset_alarm_status(rtc)     <-- resets BBPU after arming
+  mutex_unlock(&rtc->lock)
+
+This silently disables the newly armed alarm and resets the BBPU alarm
+status out of order, causing missed alarms or wakeups.  Acquiring
+rtc->lock before reading RTC_IRQ_STA and moving rtc_update_irq() after
+mutex_unlock() would avoid the race.
+
+[ ... ]
+
+> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pde=
+v)
+>  	rtc->regmap =3D mt6397_chip->regmap;
+>  	mutex_init(&rtc->lock);
+> =20
+> +	ret =3D mtk_rtc_reset_alarm_status(rtc);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm statu=
+s\n");
+> +
+>  	platform_set_drvdata(pdev, rtc);
+> =20
+>  	rtc->rtc_dev =3D devm_rtc_allocate_device(&pdev->dev);
+
+[Severity: Medium]
+Can mtk_rtc_reset_alarm_status() trigger a NULL pointer dereference if
+mtk_rtc_write_trigger() fails during probe?
+
+At this point rtc->rtc_dev is still NULL because devm_rtc_allocate_device()
+has not run yet.  When reset_alarm_status is set,
+mtk_rtc_reset_alarm_status() calls mtk_rtc_write_trigger(), whose error
+path dereferences rtc->rtc_dev:
+
+drivers/rtc/rtc-mt6397.c:mtk_rtc_write_trigger() {
+	...
+	if (ret < 0)
+		dev_err(rtc->rtc_dev->dev.parent,
+			"failed to write WRTGR: %d\n", ret);
+	...
+}
+
+If the poll times out or the regmap read fails during probe, this crashes
+the kernel instead of returning a probe error.  Moving
+mtk_rtc_reset_alarm_status() after devm_rtc_allocate_device() (before
+requesting the IRQ) avoids the dereference.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pmdo=
-main-v1-0-325880e0685d@yahoo.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-rtc-=
+v1-0-f47b95696e4f@yahoo.com?part=3D3
