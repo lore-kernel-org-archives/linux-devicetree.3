@@ -1,57 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.76.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168468;
-	b=MtmX2ANIw4kaz9WA1WKJpIcBEBeJw88ltkccIXvySuv4MYmNIl7lsLBR6HT4i2rE0YYx
-	 1sprbHLefh+LGE2HB1B4HGwMjSDqPNrvx6jrfiOCgdqAfMOY2GtgKq5KTwxu4WmiQel2r
-	 sS5mXUAoblkkeKHqxd58/BaF2MVvzcIXwm79KveLTOQGqcZO5I1ak0hbCmXveCGSrY880
-	 2CnUzrVA8GIaJlTtzxw3YX3MiByjYdmm2jXl3t9QOc8jQi/Cloipi67u/c1LXKLRVflvQ
-	 LO8aCf02g39Cj1tnAkVPYe1CnqYJxAUoOxDVFoJhzLOCDyN4Mgqm0fm89z6d9UzdRsg==
+	t=1797168644;
+	b=AYa5BSl6M99z/PGrDHCxO3qRGmDOMiW3+3+Amz+CyvauLTuqJ5md8a6jsQz/Xm4FraM9
+	 bgZ3VUrINxYQqipKEqgbOuT7hwUpomQBaGhl9ntplGA6RDlOGnVyIrpi9iCqc3TKHsc6w
+	 cxJ+p3GhSDq5vED7/HBprp+1TVBP0XQiglhdgqdv8dmtry3jl5d0KiXESfnTDa/q5JsdU
+	 6Q578jut0R3O/5P/AIzme2qU02bnQWjXK5moHmYbr/X/7FJhaWHkAx31CFDCKDK6lCsBL
+	 ErfwiybIaJnS1t5Kxx7ZFwztBc8B16dbA6b3Je/TgxWZblTP7GzA9equHQeWK84V8wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168468;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mLdvhZ2TdP10J8JXQtrJorXNdOXgFMl6lYMLs1ZctJU=;
-	b=nqTWrRGCTWyd5/uYcVk0vViq/7WuIQ5d/MY7+YcFXuag103nX0EhAri2sKvkkk4ti+9m
-	 259QXawF0OmecSWzfB8ZNbSoDIUiPqB+hV991ZA0g34dVSZnEN3Npl4GX4sGmb10vbC4v
-	 wL8ZmL4T+H1+A0aPUu0t0kkFTZcN0FPQRcrRE9/KGLWk/2//aWvkCHd8Wb5+8dCAS7/5B
-	 H+PS9Ori8feYoBo73eL1y1DSns3GBm4oSlNueOJ826kvfwEudlDXQPBveyXYwsxf+ScCx
-	 0ohugM3CcyhkjK3Rcd1VPbhHTctBSX5kVZIMNzA1fSzRDbBodl5cDu4xEVXIizKG4CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168644;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=LN9wV4b9wocmZ7+rp17yW1CoUmrpfuLMWHxFHVY4deA=;
+	b=Fw1SfA6/Ct8PDIyWrIBKr/J0fTNUKIcxHPW5zEw6jXh7bmd5KVcrj1AmyV3OSf55AoF4
+	 xoSNmuHwXySvagnqYdFV9HPx26qkakSZGlYxyhsAQ77YWY3U+/NXsY1sc8XIKFs3OAYqb
+	 sudl0qpzPt4rjdP3P4mYED5lbaRgpy2H0HBwne02Q5o0HXtqoZOumyWY45eAIscuPMMhi
+	 N2CKYWA/dAsFK/noGE1EFmSUxNiDPSINtpkeKCQfkX/+ejMvupkdMibsvTEKF7fwzvhat
+	 xUIW3uFKyg8uP6AB83OoB4xbH3tQSSGwNwfG7dV0WdfttkfBh7b6pKbosykxu0mBSGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRHz5d3t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	arc=none smtp.remote-ip=46.105.76.192
+Received: from 10.mo546.mail-out.ovh.net (10.mo546.mail-out.ovh.net [46.105.76.192])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF389606A32F
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 13:27:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRHz5d3t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B1A1F00936;
-	Sun, 13 Dec 2026 13:27:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168467;
-	bh=mLdvhZ2TdP10J8JXQtrJorXNdOXgFMl6lYMLs1ZctJU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dRHz5d3tsseqwnmrT26+z1XNySQHZBy7wvNCL5sG1FayG8TJrckdKfrE+/1IBrS3i
-	 72ETIOeGEtxfY7xj8y3DNwyyPtjAz7YdPPLZCZ3s8eNSet+CrQMSadYGLe++0gnvQZ
-	 TAr7KxTVtA7xUKXS7xkDH7Sxhco0/wKaAEYyT8ZHsgENbBiNzkLu3NoeLL8XqCRUQ5
-	 zAhTOaEYinnQXxuTFJWLeyWsd4VUnEpzv5KVNf3X/5bmc15sr4MlRc18/OBwuUliqE
-	 VGiOGbPzSEeRcqtp92myBHyPGiYdyhQt2Ay0YMDIuIxxLIxK8V9WScomDvKrr7xLGO
-	 m+Xok2/ORLmYw==
-Message-ID: <sashiko-outbox-266813@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] arm64: defconfig: Add modules for Qualcomm
- charger and RRADC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-oneplus-link-bq-fg-v2-2-971328fc8f8e@ixit.cz>
-References: <20261213-oneplus-link-bq-fg-v2-0-971328fc8f8e@ixit.cz>
- <20261213-oneplus-link-bq-fg-v2-2-971328fc8f8e@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEE4606A329
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 13:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEE4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
+Received: from ex.mail.ovh.net (unknown [10.111.174.106])
+	by mo546.mail-out.ovh.net (Postfix) with SMTP id 4jnPMD1PrTz5vY7;
+	Sun, 13 Dec 2026 13:30:32 +0000 (UTC)
+Message-ID: <8e6c01bd-0dfe-43b7-a803-17634b262568@aliel.fr>
+Date: Sun, 13 Dec 2026 14:30:30 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,47 +46,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:27:46 +0000
+User-Agent: Mozilla Thunderbird
+From: <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH v6 05/13] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
+ and G12A support
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome
+ Brunet <jbrunet@baylibre.com>, Vinod Koul <vkoul@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-phy@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
+	<linux-pm@vger.kernel.org>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
+ <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
+Content-Language: en-US
+In-Reply-To: <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: CAS11.indiv.local (172.16.1.11) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797168631; h=from:to:subject:date;
+ bh=AGCoxj2XLjKBu5DSGrZ3FLTBDJ+bZyNPoVtNKxWvETY=;
+ b=gx7eZDEGQuyPvO5HVSe7IfQjUJzOg89WK/kH5oU0V/fVvbcohgsj1ZGNjLfNxFW4nlutpkpHMjnWmvoRXux17ha6wFQI/jUUjfuwsv90S5sp2EzLv81B0kKO3AMX9ljtGs0CHZ8ER7uRFJAG9vFJ0Pgh7dwgKMTbiQVxMs2iMD+lcrzgt+jhnEkjXxvTuoYNtcVUoZ26PtpgdKhI8ZbeD876xbyw0Afb9Alq8RCmgTkL9mTYSKsbggv1YVRI9V7meLIdmJwflroRXDfiMxySgBCsjTCM96lT6ud1MW7+j33Ifq6qWvjkEc1uuCCZQH4Z6bDqyJxDp1I5qzkGhDrhXw==
+x-ovh-tracer-id: 11383129535908613484
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGk3IXqLdfSZNRRA2Rk/slcNI19ZN5TiDt7gP0XnoMiAGK5WT3z6fYMVvETRa6/4eNXmSukwNU6FGHxak8RXwJ7xlXQEm/xaXG5vem1OXR+syvzHDTxLqZ1TICfhM+7oVOQYavKfdtfgNBb/XlomquOSzmyZIsAJwQ0ErA3sVTUp3R+nCFrwMvYv5FNHgWZgRGb3YVwSG8aAomj7lTSUCwp0dcg1VyO7tfjc1yIFPMYAUefR5UVPvi7XvIbLY2PFUIgQXXIDcamLt2GPrEr+wwmCErLnUKidh3N5ONaNdlnThpktZdvZoZCGtBk18MQ2GTM36PJbuLPrSIIKHX1yCAeHupNotBBCsTf8aGu1KsV7YKZDRi2bO39zBPllniDO0m7BzqqXQyac9Wm5QXR8dr7YJex+WZ5ByEhTK9nDSpEC35LW6vtF8Ox8UlwO5qSZvMIa987hxI9y+3fU8fzN0wGohrYZMNUyqw8s1nKS5HfP7ek0LNjX1Nk/0X9k5t7NZWTvyIx+RL4AyAcfXbXodOlAKWNds2EWsaCzSsLafo/MJbpEdAxpWMAXEtQlKRoQ2QRjs8Vm0Z4viEk+ZtDuHta4Ukh1P8CeZ7wJGM3A9wCe41J44B2KJHXGo/h652upy0MsjFOUtvhFsXnG5NTmprl8G6WHqPEbaxQIAl81+Rhgg
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: defconfig: CONFIG_QCOM_SPMI_RRADC=3Dm placed outside IIO
-  ADC section
---
+On 12/13/26 01:10, Martin Blumenstingl wrote:
+> Hi Ronald,
+>=20
+> thanks for your great work!
+>=20
+> On Tue, Dec 1, 2026 at 9:13=E2=80=AFPM Ronald Claveau via B4 Relay
+> <devnull+linux-kernel-dev.aliel.fr@kernel.org> wrote:
+>>
+>> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>>
+>> Extend the Meson8 HDMI TX PHY driver for the HDMI TX PHY found on
+>> Amlogic GXBB, GXL, GXM and G12A SoCs. The PHY is controlled through
+>> the HHI_HDMI_PHY_CNTL0..5 registers of the same HHI system controller,
+>> but differs in the analog settings, in the CNTL1 enable bits
+>> (FIFO enable and FIFO write enable on GXBB and newer) and in the
+>> presence of CNTL3 to CNTL5. On Meson8, the PHY node is a child of the
+>> HHI syscon, so the regmap is still obtained from the parent syscon.
+>> GXBB, GXL, GXM and G12A are instead probed as auxiliary devices
+>> created by the meson-gx-hhi-sysctrl driver.
+>>
+>> To support this, move the Meson8 hardcoded values into per-SoC match
+>> data (register init values, rate table and maximum TMDS character
+>> rate). The TMDS clock is now only requested on Meson8, the only SoC
+>> where it is needed.
+> A while back Neil has shared a diagram with me which explains the
+> whole video clock hierarchy. I'm not sure if I can share it, but in my
+> words:
+> - HDMI PLL is the root of all clocks relevant for video signals
+> - the HDMI pixel clock is derived from it (via OD1, OD2, OD3, VID_PLL,
+> VCLK, ...)
+> - ENCP HDMI feeds video data to the HDMI controller
+> - HDMI controller creates TMDS packets
+> - at the same time HDMI PLL OD2 is the TMDS clock which feeds the HDMI PH=
+Y
+> - HDMI PHY receives the TMDS packets from the HDMI controller and
+> sends it out over the wire
+>=20
+> So my understanding is that HDMI PHY's TMDS input is still present on
+> the newer SoCs.
+> That doesn't mean that we have to use it at all: even on Meson8/8b/8m2
+> we can omit requesting/enabling it since it's implicitly requested and
+> enabled through the HDMI pixel clock tree.
+>=20
 
-commit 4b09d54c74f2754865e6f32821c7081eb7d27402
-Author: David Heidelberg <david@ixit.cz>
+Thanks for your feedback.
+So we can make this more generic, and maybe use the same binding as you
+suggested on v4, to keep everything uniform even with newer SoCs like S4/T7=
+.
 
-arm64: defconfig: Add modules for Qualcomm charger and RRADC
+>=20
+> Best regards,
+> Martin
 
-This commit enables the Qualcomm SMB2 charger and SPMI RRADC drivers as
-modules in the arm64 defconfig.
-
-> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-> index 0807f3df3d4d2..8710f49d6696d 100644
-> --- a/arch/arm64/configs/defconfig
-> +++ b/arch/arm64/configs/defconfig
-
-[ ... ]
-
-> @@ -813,6 +814,7 @@ CONFIG_GENERIC_ADC_THERMAL=3Dm
->  CONFIG_QCOM_TSENS=3Dy
->  CONFIG_QCOM_SPMI_ADC_TM5=3Dm
->  CONFIG_QCOM_SPMI_ADC_TM5_GEN3=3Dm
-> +CONFIG_QCOM_SPMI_RRADC=3Dm
->  CONFIG_QCOM_SPMI_TEMP_ALARM=3Dm
->  CONFIG_QCOM_LMH=3Dm
->  CONFIG_UNIPHIER_THERMAL=3Dy
-
-[Severity: Low]
-Should CONFIG_QCOM_SPMI_RRADC=3Dm be placed in the IIO ADC section instead
-of the Qualcomm thermal drivers block?
-
-QCOM_SPMI_RRADC is defined in drivers/iio/adc/Kconfig ahead of
-QCOM_SPMI_VADC, so placing it between CONFIG_MEDIATEK_MT6577_AUXADC=3Dm and
-CONFIG_QCOM_SPMI_VADC=3Dm matches make savedefconfig ordering and avoids
-churn on later defconfig refreshes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-oneplus-li=
-nk-bq-fg-v2-0-971328fc8f8e@ixit.cz?part=3D2
+Best regards,
+Ronald
