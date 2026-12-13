@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153396;
-	b=Uug2MbFaAyxn6QO8IsYqqRCpDxvJYE9hN4HJYt6WsZch/fOVT85pzPYYdvsaKZ06NBlE
-	 /HgWzKN0Rd5EMo2Hp/bqzRgw8UiucCuG7pTZtOvFjW7w6ayjKixdr9v5dlxX5eNf7jZ8e
-	 yFYaphLy6pb6J0IkCuNjOdUQcf3SF46ia/cwa2G20eJ3ZIsTeyE6Hae907nlORocD15WV
-	 qA8WQIUU0HqlJd62pTfKZEFUGEEYu3NJhHbuKyfmrWpMeET6rwoeYJS2BzEDIuDddXc6d
-	 7H7ef8c1o7bwQlJ08gS+bsA/uPXvK9+KC67SNaU3yQGi2ftW2n4V30QUE31877r+/Rg==
+	t=1797153473;
+	b=ni4T8EqouveRWZxzIulF62mTF6bFK8PFhDUbNWoVnW8Zc7Nh82eMUjL/MMXwf2AKN0tR
+	 P6fJH9xDMqoat/2sKOLnDRv3Aau0i5bjHXN1vKcjGsA4uX4rvyjxx34l6FgpLJc8elkce
+	 wqCw9BDfvIqb3AGdKAeRq3kmIEuzt9Et7iZcFuAbIMxodKfc15vQRP7A/KzibQsz9jBUx
+	 TLVD1ZNOaAnAUWKZGM1DPF0wxSHlQ8Ni4MeivfXDlqmmfcEZGSNE6zX8Xi2sDbQTXzcRc
+	 DwdaGH68I9+HX4YUCu52f9fy3a/1OZoC976UHaF5OLeU9StJYO/KTKXyOovYl6AeA3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153396;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EN4nhRF20ABq4k+BYWSA86F85oaqQ7YGpJ0qyydZ6B0=;
-	b=KrIvQ2jHW8Hw7KT+TonJQHX1WqwtgtSOSLoN2+JokzKB3KIneqye0iUZ86CWUJ1CSw9H
-	 aM3oMe6E/jF33uR3iZpcKqt5PnGI1bEX2lfOD/d6m9/8BAnE987cFceH9xh7DP4cbBIHP
-	 ReF/Ktqm+kM1LTxvwUlmUjbWpl2NLxH8UV3Vl3OxQTqspsz8nL0EqrW/aVZjmYqSK2nBj
-	 wU1xIu50PSZwYUTWEQgomBI9ACrFaNF8xXFISFAZ4jsEfxTlo70umVqZH+gDyoBPsM0b8
-	 CQ4YQChtdVbQAqqB1L6JATJ/NjmaaPoH3UIL6CqLjmtDiTUeZwHI6Hjws/V3FNoIs2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153473;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tCHRVmQOAJaXVP3PFbGNNIIuOTrmnnSYykHU9h12tj8=;
+	b=zN4rJWJplTX1m23f9B88XOkUKOouISyVz83Kv6uE7faZnmNq1CNwR+8+ygzjU55EwNtJ
+	 9rlAClrputhC1YIZ/i27ZsK/hRqZe4TU/cqcnjFXaiWQuLA3IM6MPq0fj0pvkezorrxu2
+	 RystPzSqygBUmqF/L+cbY8LvBoKy7H/ZCzCsayTqcSD8fWypc67zqhAieFEcf/HKLuMHF
+	 cfYkXk1sIh1tFQZCj0dY58dHJUqxlXwE7f2CQp2pMgVUPhgMD9A7IdMFbK3P/KReS5q9U
+	 CdWGBClf7IH9mW4KD3G8VKE0drqFH3UddvyhLS8yIDL0RrmEW9HvFhPICmi/2oAQGnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVQR5afG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Z4SQkl0e;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D916E606A31D;
-	Sun, 13 Dec 2026 09:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13FA606A329;
+	Sun, 13 Dec 2026 09:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13FA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVQR5afG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CAF1F00936;
-	Sun, 13 Dec 2026 09:16:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153396;
-	bh=EN4nhRF20ABq4k+BYWSA86F85oaqQ7YGpJ0qyydZ6B0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UVQR5afGQ6mUbW2Zp6WZgPv6pvvIgGhe6hvnWa26mrAUQhzgcw+8QfiPEzlNo8RyW
-	 xeAAAN26NXkwNjAogx8V/sLsi1sO/JxCWLkjwX7mfRoHtmjkNLoEpxBdLdP29gCQec
-	 T8PxcnvErKG/oe4LJKF5ir4/Yc3k3MZv+3D1d9srtfjN5756otauzQF79b/bUGfiqu
-	 HiElFY/L2Ro02VFRNQrxZ6NJTVvYKf4XQxDdcmFDCJFF6TkH1jpXjM7BwCXffbO3G2
-	 9aovg8GBtMCSkX5oz8vleQVHidvCM1ZKuaIXEL/Vd4GhvJXzQnmEwyU6QphzuTujdp
-	 LVNYAjzm+LNAQ==
-Message-ID: <sashiko-outbox-266526@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/11] dt-bindings: sound: Add MediaTek MT6983 sound
- card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
- <20261213-aries-audio-v1-4-686258d9d0d8@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Z4SQkl0e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797153467; x=1797412667;
+	bh=tCHRVmQOAJaXVP3PFbGNNIIuOTrmnnSYykHU9h12tj8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Z4SQkl0eFUJZN9o4i1s8rnsqUewrFXuDlGO0ANeE/KOa5L6Q6KnZ/Xwwset7FBiy2
+	 v142q8rIA+9YDFcJ0QVeJS0uEOmqtIpFCUh7+gnHK3bKySNv9Ca44O/hgGzJC2C3MG
+	 q+10vdMecQmgNKSneBRh1zwnFjSKLKPqp8xuCwpRQRTyrT0RtNbiLicJcne9uOvJoQ
+	 LOthUuf5KZQ2PLJxYD0PZpUQj1UTvpYq/AuJcYeR7sVs1h4ts8MaNOIL8MC2/fIFDf
+	 8A2oa3xVOvzN9QsgmdmUxjjK5KKa7NilhKHmJwBKkDwY2Mwrk+XJ9DtExvxvGkKpC/
+	 tMxs+xk1oqkFg==
+Date: Sun, 13 Dec 2026 09:17:45 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Message-ID: <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+In-Reply-To: <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 99639dd7a0d1507a5d893ab4262774c1bc37a41a
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,45 +64,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:16:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: sound: mt6983-sound omits required audio-routing
-  property
---
+On Sunday, December 13th, 2026 at 10:36 AM, Venkat Yadlapati via B4 Relay <=
+devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-commit 74d467c8ad608d6846bafbca4abab6de038b71c7
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> On the OnePlus Pad (MT6983), VBUS isn't wired to the controller: the
+> MT6375 PMIC senses it, and its Type-C port controller reports the
+> attachment through the USB role switch. Without VBUS, the device MAC
+> never sees a session, and leaving it in device mode while nothing is
+> attached keeps the controller and its PHY powered.
+>=20
+> With mediatek,force-vbus, force VBUS valid in the device MAC while it
+> works as a device, and start or stop the gadget session on the role
+> switch requests instead: USB_ROLE_NONE now really stops the device
+> controller, after the gadget driver has finished its disconnect, which
+> it may need the controller for. The role switch callback does this
+> synchronously, so TCPM can't use the connector again before the gadget
+> is detached, and the role starts as NONE until TCPM reports an
+> attachment.
 
-dt-bindings: sound: Add MediaTek MT6983 sound card
+This is the wrong layer to handle this. Nearly every mediatek mobile SoC
+since early mt67xx (and even some mt65xx!) has this exact issue, including
+many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
+properly.
 
-This commit adds the devicetree binding schema for the MediaTek MT6983
-ASoC sound card.
+This should be handled at the PHY level instead. Take a look at the T-PHY
+draft [1] and check if XSPHY has similar way to force role.
 
-> diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6983-soun=
-d.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
-> new file mode 100644
-> index 0000000000000..f0451496d1a48
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/sound/mediatek,mt6983-sound.yaml
-> @@ -0,0 +1,108 @@
+[1] https://github.com/mt6768-mainline/linux/commit/3ebfa3c6feb97a45716a095=
+a80b69191f8c9f55c
 
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - mediatek,platform
-
-[Severity: Low]
-Should audio-routing be listed under required here?
-
-sound-card-common.yaml only requires model, so a devicetree node without
-audio-routing passes schema validation.  In commit "ASoC: mediatek: Add
-MT6983 sound card", mt6983_pdata leaves soc_probe NULL, so
-mtk_soundcard_common_probe() fails with -EINVAL when audio-routing is absen=
-t.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-audi=
-o-v1-0-686258d9d0d8@yahoo.com?part=3D4
+Best regards,
+Roman
