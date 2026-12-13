@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178507;
-	b=q2XDd1ZhhhmKra30hOb3dtc8+1Oto7t7IVp/3BjcdYvm0qz+Okgm3ahVMczr9oOXn4q7
-	 gUTSKAqOIcXPDScIYN4BRzq7mFdUG3Mf2hdwlbchWfL5/w1dRukP9ko9aO6t5y/kBROAR
-	 fHQ8b6SFpbW7pcxJYDfMZ0R2gfyTOhWCZMsFExc2VO0Be/Ao1GyZV3+rozB5cqZ+BcL0r
-	 SFDlfnScAgIZV0qVdM/S0CvD7qv27/8emC81CB+aEs6n2Qa78M3U3OpBIV2GjmE2nZhHK
-	 K7hklMGBtFQ0Cxq6/se36EkX4zr1cKDswCwFZSItw32JOU0I5W05MeD8xUlr2pIFizQ==
+	t=1797178515;
+	b=eQ59H64DOpQAnZTOoIvlJAN0CWWpLoTW7enPstT9kLORx4/TPIaUOswxhTu/lq6u5j7W
+	 2fvKpwU/ZI5iJdV5QpsOoA3t+gZHzRwjRGNEkYczFWXv4i+JpXDouPqgPQz8+u8T9B7vc
+	 hu3mKHpG1Wdd9ta5af/2H6jXVlwwTXAxtMVuejkWM6wydXunTfCeXm0tOmoww74UiRCpT
+	 ZwjUVLbJfpvDqxj41nRrWTyJxwOgbZCmGSNRa1b7yMdNfqtAhB3h4MZKX1uXkZztvjtcs
+	 PXM5HYKPBuVo6h6aqGYvBQxPxCggMBc91ai02Hnzt52cx+rGE0DUI91PJD7+LF9LOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
-	b=pYG6xCLjIjUUl60+lUL18vUVGRuCJrkYq7X8TykossCykxCLoZrtB67Io4jPqjghgkDZ
-	 pPU3pLCtm/yzlOhKc235JdTtY3tXfjcwZ5esYwrGMUUmISPqKvZH7+05id1JvNUOsYiQh
-	 75/u74MtdJwPcaZAoyj93nUfGbKxCpQ8xNuiXTN6fGIuWYkzna1VIpP74uf0fbc99Di6U
-	 xrh8uiuPmRk+aRDO/wCOKcQ79NgFpSXYwRu4ef3X/V+UVM7w1H8QLkMg87+NZM3+pVZT7
-	 DuX/G2h7u/AxFw2bHPWW57z0dMJvQUK7sqT7W0719jERQ8HkpaNVmxU9xhSh5XaHIsg==
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
+	b=VEcUpcEfVkvWTJYe6otzEiLBKu7suCdA4E98p0C4IY5lX29iIwkDAuv8b6JRmJefyrod
+	 nNhauk9qeO3u2KcHjs+mUxi/IL1iTz+oEvX+tO/OlBNlpb6pVb9Q6XAwBaqqAuw0VhXh6
+	 I9v7BslbJv8UX0FFV7y5aZmCTpuRX93ARcy+e2iEiyRnv6aIhh/9fTpuY2RYWpjyGLsF6
+	 Kzee6zbAjQ4MevlocM204KTsghE2/Y4qK1DvFwaoA9HiAROwNu86EGuXqBEu4IQuwBioQ
+	 5XJ6CJ4XZ20e9VxJuRXxrOAY3N2xasocCzxwpurio/VBWHGwnDNGG+V5hro2SrrX9QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3047C606A6B6;
-	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336E260A2633;
+	Sun, 13 Dec 2026 16:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281841F01801;
-	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPI0EJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F711F01D63;
+	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178507;
-	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
+	s=k20260515; t=1797178515;
+	bh=N/U+c4Hv1/0yJR2C2PxZoAtRyvn0Jo0QAklJNNC16nQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CWO8eAdGxMhICFSssrlrtIx43/aRjmNv0lr8k+PynyhzWZj7TTRlk47NlX1NyMmbF
-	 QTYW+Sevs2YV/0qfn8TMx8BDgxL/YQMmwp4Lrsvr+tLmFDWtew5xJwOP2sCPT0x7cc
-	 zAIaKhLqrPxk8pn939XXl52PmMliO4H/Eg+z93PJjXLxskpiuB8ImgOf2KLQQ9f/sP
-	 sBgpH5y7AB0CwTc8dCi5y306MuokVVaiFU5RzjU5USDbrQPFWE+qpehpitiBpKoCso
-	 8KdyRDIiOIpRiF6rZm99j+7oBEapn2b7nnMIx9YF+aDXansZQww5TEAG5oqpVt++pm
-	 oItcO68/XnuQw==
+	b=dAPI0EJe5NIbmMc0Ywrlw+SdGtbFl+d8qXxqEygwmT6VysAcwSUcLAjr4TJvmKNbG
+	 fQqk0vhFI0/mHZyDn6UmUaLuNCEG52gi/pdlSyPxEWTUQY5Z15UrNS3c5oBGDDPLDc
+	 g0ENs1uWpQ33oTm5pSH8eg2833TcgYdDp6ONGSaL2FGBCESymPpMyB8wFjbbdxTelS
+	 Ycxip0wy1Bu/Pv05WTGVGp5lfBEplkeEtrrfO4ThQ0V28a3GokKKdou3CIVAxwC/Tc
+	 ia1IpiHytfZ8l8sRJm8n9jMKV+rhVVJpzzhjE9XV5xPBDmnmRtw/UWRLY++NMlxxN4
+	 FxlM0nbvMa+rg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Heidelberg <david@ixit.cz>
+	Nizat Mikayilli <nacht@dxdmail.cc>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
-Date: Sun, 13 Dec 2026 10:14:40 -0600
-Message-ID: <179717849291.1234987.5456441215665111921.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable more peripherals
+Date: Sun, 13 Dec 2026 10:14:46 -0600
+Message-ID: <179717849289.1234987.8244746368093222143.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
-References: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+In-Reply-To: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
+References: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,14 +70,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Dec 2026 22:40:53 +0100, David Heidelberg wrote:
-> As documentation says, every DP output (excluding eDP) has audio output,
-> thus must have #sound-dai-cells property
+On Wed, 09 Dec 2026 20:34:31 +0100, Nizat Mikayilli wrote:
+> Add the CDSP, the vibration motor, the rear flash LED, four board
+> thermistors, PM8550VS-C and the battery fuel gauge.
+> 
+> Patch 6 needs the fuel gauge binding, which is in power-supply for-next:
+> https://lore.kernel.org/r/20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc
+> 
+> Tested on the tablet. The LED was only tested as a torch, not as a
+> flash.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
-      commit: 403192ec301f16f8b8ce4eacbcc7a7d5b885277d
+[1/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable CDSP
+      commit: 7851090cd10c1206892700c14722a887fd4cbd59
+[2/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add GPIO vibrator
+      commit: 7779b97fe7cd5cfb817fd4c64da217499bc6b333
+[3/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add rear flash LED
+      commit: 0b32aec48489f25d051921ae9d269e385cb42d3e
+[4/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add board thermistors
+      commit: de7ca9aac861a23e3ba78e84295edd99b1657a3b
+[5/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable PM8550VS-C
+      commit: 871c4593eb4aa6d1e421dfc2bb02097eb882e727
+[6/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add battery fuel gauge
+      commit: 26e3b237e06196ad0b089ffd0c48cf1cba4ce2c8
 
 Best regards,
 -- 
