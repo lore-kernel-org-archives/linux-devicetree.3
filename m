@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169853;
-	b=dE7vfNpq4Aq4xc1Eg3z/PcMLICGlkUYpLk5B2jLkQBvwkYqUa/zRjHbm6b3lHvHp7q7k
-	 4XMg/lpCyQEn73NDjgPRKFIAbmDRVQ6CHe/hbrGA2umLpxTdGC50U1r8J2y6xhUDAI4pP
-	 zavIXfm1ZP6L4Vtp85TbAc4JGgEO2n4x69sP0XKMVspnq75mXIm9OO5oasY+jHv2wk3px
-	 D/dGFOukM8o+udEeFCmGIa8XUVmtqF6CIldkA0tnqoFExjcrg8NnVCcY1MDNSw69alzXL
-	 kBW2XQG8K+C9PQ9dlPf1oCxGs7l9ciqmLBcBjapzcbW2JLJ/FDYjA2w+9ewY5l5Q3Gw==
+	t=1797170647;
+	b=lxWpm6h/uDiAFo+qnJL4iUrUDQTo+t6MrEwLzfTH1FHWt93av5cJESiUMxO6uC2BTmoZ
+	 V3jAY/3ePylN21w6In95v7Pu8b7VMw0uQbjZsAFEGr8V1nAod/aZWNWohjvxCHUofZdrm
+	 TlMFxvl8tOuvSmARY+QcmrOgncsaGhy4yvWiYh1fVfLoeEyUbRQ3wQvF88SuS+UkkBQ4Y
+	 EsZ9Lnl0h8aa7QQnmE69xYYFT8AVa7fli0Y6imDl6B2ubzAPeBXUp0C9ADP+Vj+M5x7Fp
+	 X+Es97VgqsvuuGy3hzB8I+LjT8rju+NuFFWV6lPQcIzHYrAA3uh8hsLOBjc17TrTNWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169853;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
-	b=k5tpSjEkwV7JAMzzlZEAPTInbTulRy8qEB4eRHbyaCmkV5lMJZWRsMik35pS4PW/u/Jp
-	 LQtu3dnRiNB/GB9Y6sgD2WdfRPRKLKs9uLp+7T9xndIrs3aZynWz1yknps+7Zg5GARBmB
-	 LAfKCNer3qcgwVMvMGwVz42Lo1uJFyphHUmMOQwXq7objr2+x4VY4IHmuFVPZj/57JuiW
-	 XonDsDxlV92UMnWt8jO6B69jf8SsLeuQ+CUN8GpVBlhMxUTsFQ0ibbSypZ9uGVHcd4Llc
-	 R3v92GdHVU1D/vZ20v0YSVN3VEulGq6f57ZD2W8wQ2C+1X+1FrzYPIvs27qQV1G9zHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170647;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=CX2NkP6YNgAkH8/A0N8fTCU6Ixe/U2FoNftC49mauuo=;
+	b=tSyGYWEgILQUvdLpk4hesGA+COeTf/9J1l8vWwMDDmlnd0nqfWCPCt+OXEVEzzhISW73
+	 G41XmdMtQ0Z0F6VMOazFJZdpCSVNtmMjwXTgceFO1DsiNee2PQ3PfIFe25ysDtnswPKop
+	 5bduBwBXXasTkAr8pnNfS4qc/UhquVRNhlAexI8wciBFu4JHhv3U+GjN74rjiz/Z8eOiF
+	 ZiGzEOhAW/URfZnKsW7S3GAuoM2nnj2va0slYauJSD9Gd+EPvOoFmAt1R7+RWyMAK3GiO
+	 tqrRbc6ti2i4h3nQowryZ2EJ7ostNF3y+0QSKimdMQXPTsyxQdfsXkkY/1d62KX4aXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=XpOpE7wb;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20452606A31D;
-	Sun, 13 Dec 2026 13:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20452606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA87A606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 14:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA87A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hPVjYcGF
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 1C4B75340321;
-	Sun, 13 Dec 2026 14:50:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797169851;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=82HUbT4Xy9yLi45vnHHKlzMyCLg2saoNwt67JYubTFc=;
-	b=hPVjYcGFmaUCKQHkMinNmNxjak/SkVkrNzRHzrZq9NP/2j4DGwyYL9N0iEowc9NEwANTVA
-	nuhMJ3tVyNMIEJargKTcru/77MzzPXoCR8HHDjN8KEfPBsjn50UAZb8sB/LtJ3OiZEgRif
-	3yAHRvRXZpa6ym35YYyTMTA4Em3rgAo=
-Message-ID: <d4cb606c-3d28-4316-8f7d-4bab14afe63e@ixit.cz>
-Date: Sun, 13 Dec 2026 14:50:50 +0100
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=XpOpE7wb
+DKIM2-Signature:  i=1; m=1; t=1797170638;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=web.de;
+ s=s29768273:rsa-sha256:cxOmFLuHtE1Lq32xx0NFSX5PTDKT
+   D07IFuF7dEIGXiy1vP64yGrdE1v0e3Sg8ItsUsspncmam08NQ3l/gSuBAZVkB40o1PJhaQUcK/d
+   G4ESLRR+j5M9Y9u82znb0i9/3WG787c32bkjDjiNcAXsPBm0IMcZecZTVj1Pju2ABSiqiZc/eSm
+   Wk7LlyxvWaeHufn8zpAIFRku2LqpzhZjLRVReWrUga7TmtzsRy+RbK/ROF3PJdxglIqiwyD5rWt
+   kvQv+MgPeJV8y8paD7pyWm6FrdCoGSNhUZvWIJSNKQNzk9+YylaETvrk0uBNatl3q576aajMEba
+   5an5xe4COwfa2w==;
+Message-Instance:  m=1;
+ h=sha256:
+   XZrrgYYjqR7GPtLWJ+cWDO5two6z+Eu016do/e6KOwc=:
+   od350Dge7wFebuWeylpj5G+f+dPdg0m9AyZ8JfCC3mA=,
+  sha512:
+   gjdIJNsuL/CtdaQvcatQln/GseqhFMS+pGXQ7zapkIdIAmHdf9L+5jwtjVLg7W9pg6lUEEEWFJILv3OD5QHkug==:
+   sN+16TQZzjI6r6CjcOqmVhWOv78qAqd0/t7677FGT9Sr1T8sMpDOXmfc5nYqXHIST+qcCYNeJGeU8SoZ4djUtg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797170596; x=1797775396; i=markus.elfring@web.de;
+	bh=CX2NkP6YNgAkH8/A0N8fTCU6Ixe/U2FoNftC49mauuo=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=XpOpE7wbHVe9AtVgxbZGKPWvzTnaAq/MQwzpCVTpz8bXNFbdhbTDFSP+wyJaOzrv
+	 Pi4wPvVHppamerSsEaIRRjTnimAmkwZ4FOT3RqTecz/DJgjmNiFsD+xtGOAlivxeN
+	 6sHSwUCCO31DdTJAsbV49K4WyHKBCtmQjDiSrZnY0untFvqMIP/gQPCK8UCWtVHzU
+	 voLyCiU1Au48hlHVyFMeP3y6uvp3dMkhN72do0/7dUe39QuqHbKzAUyEMw6kfZtLK
+	 HdCfDMJE4/ZNmfKL8QDMf1435/X8FdojdrocRGcbzl/1s2QU9rtIOndi4ojHVu37x
+	 PPVIA9FDAWe6tF9nyQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1M5j1c-1xVcdN3NJy-007AJL; Sun, 13
+ Dec 2026 15:03:16 +0100
+Message-ID: <dd9fd831-ba89-4284-ace6-0cfa2b350573@web.de>
+Date: Sun, 13 Dec 2026 15:03:10 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,234 +80,168 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] power: supply: qcom_smbx: add SMB5 support
-From: David Heidelberg <david@ixit.cz>
-To: robin@snyders.xyz, Casey Connolly <casey.connolly@linaro.org>,
- Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+To: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ dri-devel@lists.freedesktop.org, kernel@collabora.com,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Andy Yan <andyshrk@163.com>, Conor Dooley <conor+dt@kernel.org>,
+ David Airlie <airlied@gmail.com>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Joel Selvaraj <foss@joelselvaraj.com>
-References: <20260820-submit-qcom-smbx-send-v1-v4-0-818dabb2771e@snyders.xyz>
- <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
-Content-Language: en-US, cs-CZ
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <138d527f-c19b-463a-b405-43fc0ec7c603@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+ =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>, Jonas Karlman <jonas@kwiboo.se>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Robert Foss <rfoss@kernel.org>,
+ Rob Herring <robh@kernel.org>, Sandy Huang <hjc@rock-chips.com>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: LKML <linux-kernel@vger.kernel.org>, Alexey Charkov
+ <alchark@flipper.net>, Cristian Ciocaltea
+ <cristian.ciocaltea@collabora.com>, Damon Ding <damon.ding@rock-chips.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+References: <20261212-synopsys-dw-dp-improvements-v13-14-0570a9844237@collabora.com>
+Subject: Re: [PATCH v13 14/23] drm/bridge: synopsys: dw-dp: Add Runtime PM
+ support
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-14-0570a9844237@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:yzOWpH5Smvdzz2L7kVW5DBHyVWtoTxF5Z8ac4TeUu+uLNGJjiHR
+ aHVZ0s7Khw9Us7gWW63JWDWuj6rTzPycAjTcxKdeYMt6YY842jExv1QnuKmblCrRyFBZF7D
+ uXzlukghO29TgY8csEs2FBZWYzsGeurqKmJB4xEzMaDVv+PcgHh6dxT2cVzoT3AmG6kAK7r
+ TqEew/p8Na0Af2aAdiQlw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:aRW4SOhl6Q0=;tEJlhrY4tVKEZfxSu0KZpTzrGNf
+ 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
+ jqw=
 
-On 16/10/2026 19:43, David Heidelberg wrote:
-> On 20/08/2026 12:03, Robin Snyders via B4 Relay wrote:
->> Add support for the SMB5 charger generation found in PM7250B and
->> PM8150B to the existing qcom_smbx driver.
->>
->> The series extends the binding and selects register layouts, charger
->> status encodings and electrical limits from per-PMIC match data. Encode
->> PM7250B as PM8150B-compatible in the binding and let the compatible
->> fallback select the shared charge-parameter block, including the +0x08
->> effective input-current status register. Convert the SMB5 0.2 V/A USB
->> current-sense voltage measurement to microamps while leaving the SMB2
->> current reading unchanged.
->>
->> SMB5 setup suspends USB input and disables charging before configuration.
->> The power-supply registration init callback programs battery limits and
->> completes final input and charging setup before device_add publishes the
->> properties, so public callbacks cannot observe partially initialized
->> hardware. Managed rollback restores the charging state before the USB input
->> state; if charging cannot be restored, USB input remains suspended. Managed
->> teardown cancels status work before unregistering the power supply.
->>
->> Enable periodic hardware AICL with the downstream twelve-second rerun
->> interval while leaving ADC-based AICL disabled by default. Clear the
->> unsupported HVDCP modes so firmware state cannot raise VBUS, and do not
->> override the firmware recharge policy without a binding input. The
->> dedicated TCPM and VBUS regulator drivers retain ownership of Type-C
->> power-role and VBUS control.
->>
->> On PM8150B, the SMB5 charger and VBUS regulator use the same DCDC
->> peripheral but do not write the same registers. qcom_smbx only reads
->> 0x1108 and 0x110b there; qcom_usb_vbus-regulator writes 0x1140, 0x1152
->> and 0x1153. The qcom_smbx write to 0x1153 belongs only to the SMB2
->> initialization sequence and is not executed for SMB5. The TCPM port and PD
->> PHY use the separate 0x15xx and 0x17xx peripherals. Patch 2 names the
->> USBIN BC1.2 integration register and SMB2-only OTG definitions explicitly
->> to document this boundary.
->>
->> Apply the five-patch qcom_smbx Fixes series before this one. This series is
->> based on power-supply for-next (99b38cda3f4c). The b4 dependency metadata
->> records all five prerequisite patch IDs. This ordering preserves the SMB2
->> watchdog, health, overvoltage and float-voltage fixes across the SMB5
->> driver refactoring. The prerequisite series is public at:
->> https://lore.kernel.org/r/20260812-qcom-smbx-fixes-v1-0-eb48246be599@snyders.xyz/
->>
->> The v3 implementation was tested on a OnePlus 7T Pro (HD1913) with
->> PM8150B. Register reads confirmed 4.40 V, 1.50 A and 500 mA limits. A
->> 180-second guarded charging trace and a subsequent 600-second runtime
->> trace completed with health Good and the input current below its 500 mA
->> limit. After a physical USB-C disconnect and reconnect, USB networking and
->> the charger recovered automatically; a further 60-second trace remained
->> Good and below the input-current limit. The final kernel log had no SMB5
->> warning, error, oops or lockdep report.
->>
->> The v4 driver was rebuilt and retested on the same device. A 180-second
->> trace and a 600-second, 121-sample guarded trace completed with the charger
->> online, health Good and no guard failure. With a powered USB-C dock, the
->> phone remained the data host and PD power sink; with the dock unpowered, it
->> remained the data host and enabled the VBUS regulator as the power source.
->> The USB 2 and USB 3 hubs, storage and RTL8153 interface enumerated in both
->> connector orientations, and 64 MiB read-only storage reads produced the
->> same hash in all four dock configurations. Reconnecting the phone directly
->> to the PC restored the power-sink/device roles, charging, NCM and SSH
->> without a reboot. Ethernet traffic and visual DisplayPort output were not
->> tested in this run because no Ethernet carrier or display was available.
->> The final kernel log had no SMB5, Type-C or VBUS warning, error, oops or
->> lockdep report.
->>
->> The driver builds with LLVM W=1 and passes Sparse. The binding passes
->> dt_binding_check, and both patches pass checkpatch --strict. A full LLVM
->> Image, modules and DTBs integration build completed and booted on the test
->> device.
->>
->> Signed-off-by: Robin Snyders <robin@snyders.xyz>
->> ---
->> Changes in v4:
->> - Make the PM8150B charger, VBUS regulator and TCPM register ownership
->>    explicit, including the shared DCDC peripheral's disjoint accesses.
->> - Rename the USBIN BC1.2 integration register and SMB2-only OTG definitions
->>    to prevent them from being mistaken for SMB5 TCPM/VBUS controls.
->> - Test powered sink/host and unpowered source/host USB-C dock operation in
->>    both connector orientations, including storage I/O and gadget recovery.
->> - Link to v3: https://lore.kernel.org/r/20260813-submit-qcom-smbx-send-v1- 
->> v3-0-27be0091d7c7@snyders.xyz
->>
->> Changes in v3:
->> - Complete SMB5 input and charging setup in the pre-device_add power-supply
->>    registration init callback instead of gating setters on a driver-specific
->>    probe flag.
->> - Register the power supply and initialize managed status work before
->>    requesting IRQs so handlers cannot observe an unassigned power supply.
->> - Let PM7250B match the required PM8150B compatible fallback and remove its
->>    duplicate match-data entry.
->> - Collect the binding Reviewed-by tag.
->> - Link to v2: https://lore.kernel.org/r/20260812-submit-qcom-smbx-send-v1- 
->> v2-0-f504b8f9bfad@snyders.xyz
->>
->> Changes in v2:
->> - Rebase onto power-supply for-next 99b38cda3f4c.
->> - Encode PM7250B with the required PM8150B compatible fallback.
->> - Leave SMB5 Type-C power-role and VBUS control to the TCPM and regulator
->>    drivers.
->> - Preserve the SMB2 3-second AICL interval and use the SMB5 downstream
->>    12-second interval; leave ADC-based AICL disabled by default.
->> - Disable unsupported HVDCP negotiation deterministically.
->> - Do not override the firmware recharge policy without a binding input.
->> - Model PM7250B with PM8150B electrical limits and the +0x08 AICL ICL
->>    status register.
->> - Convert the SMB5 0.2 V/A USB current-sense reading to microamps while
->>    leaving the SMB2 current reading unscaled.
->> - Program battery limits in the pre-device_add registration init callback
->>    and gate setters until probe completes.
->> - Order managed teardown so status work is cancelled before the power
->>    supply is unregistered.
->> - Restore charging before USB input on probe failure, and leave input
->>    suspended if charging restoration fails.
->> - Correct the SMB5 overvoltage register and charger-state decoding.
->> - Avoid repeated error logs when polling a persistent overvoltage state.
->> - Use battery-info property presence when selecting charge targets.
->> - Remove duplicate scaling from the already-prescaled USB voltage reading
->>    and clarify the binding IIO channel descriptions.
->> - Update the binding title, Kconfig prompt and module description for both
->>    charger generations.
->> - Move the five pre-existing SMB2 fixes to a prerequisite Fixes series.
->> - Link to v1: https://lore.kernel.org/r/20260811-submit-qcom-smbx-send-v1- 
->> v1-0-feec6cfa123a@snyders.xyz
->>
->> ---
->> Casey Connolly (2):
->>        dt-bindings: power: supply: qcom,pmi8998-charger: add SMB5 PMICs
->>        power: supply: qcom_smbx: add SMB5 support
->>
->>   .../power/supply/qcom,pmi8998-charger.yaml         |  17 +-
->>   drivers/power/supply/Kconfig                       |   8 +-
->>   drivers/power/supply/qcom_smbx.c                   | 757 ++++++++++++++++-----
->>   3 files changed, 609 insertions(+), 173 deletions(-)
->> ---
->> base-commit: 99b38cda3f4c486cfbc40f3c8ede1703594e9f13
->> change-id: 20260811-submit-qcom-smbx-send-v1-69acefa61977
->> prerequisite-patch-id: 3d8a9cf43b5e5eac64a60aeec5e9c90880bcf792
->> prerequisite-patch-id: de3e3b494f9644596cfa4cafc362ca0b48288c45
->> prerequisite-patch-id: d5e22a0fe7cd55374f60d7c2cb14ed3df8f94e0b
->> prerequisite-patch-id: 9eafa41402e97d6a3e5369bec46df4e9db3d2af6
->> prerequisite-patch-id: 5638b901cd10773fa9485605f84b25a1dd826a84
-> 
-> Hello Robin,
-> 
-> the prerequisites got in, since this patch is pretty big other fixes/ 
-> improvements are getting queued, could you please rebase on top of latest linux- 
-> next and send next version please?
-> 
-> Thank you for your work
-> David
-> 
-> P.S. so far your series still applied on sdm845 and no issues.
+=E2=80=A6
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-dp.c
+=E2=80=A6
+> @@ -2020,6 +2069,11 @@ static void dw_dp_hpd_work(struct work_struct *wo=
+rk)
+>  	bool long_hpd;
+>  	int ret;
+> =20
+> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dp->dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (ret)
+> +		return;
+> +
+>  	mutex_lock(&dp->irq_lock);
+>  	long_hpd =3D dp->hotplug.long_hpd;
+>  	mutex_unlock(&dp->irq_lock);
+=E2=80=A6
 
-Are you planing send another version? I currently have still sdm845-next build 
-on top of your change, but in case you would give up on it, I need to send some 
-fixes, which will conflict with your work.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(mutex, &dp->irq_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/cleanup.h#L=
+325-L328
 
-In case you won't get back to me or send v5 until end-of-the-year, I'll start 
-sending patches in January without the dependency on your patchset.
-
-Thank you
-David
-
-> 
->>
->> Best regards,
-> 
-
+Regards,
+Markus
