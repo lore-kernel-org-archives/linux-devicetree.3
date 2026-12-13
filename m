@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181619;
-	b=sGqZWC87zmJ1uY/w8tEQVZi/X5cJZCiV2EfQN4j1bLAC9j3YEttBg9BrdUqaszCTl3nX
-	 Jr+W+R6KeLiuEmZEnRPgoO3s9wIV2e/WxtYcfBsNsMXlkEh9c1HtuEVv4FR684v6V36Mb
-	 xux68lmtjEnOVLO7C+QSIMrdjLcfZtB73ziNHYF8/BPdY/rNkWYESTH0z1iQ1tsiY/XcU
-	 ivw9LWFXJZS1p6ORGoD5Agz0tDysckbLP4liIdSOdeucBVnS8TLW6PhulUvzQ8WTDENa/
-	 dAnbzN2LgpNrBqOvqruxh0591nADbvtI3vuWdLqhKN3stTYyd5BJi028bysFI/OB78A==
+	t=1797181727;
+	b=4rPWugztcgm/sQYLW7WUQjGovs2GudEtdLvkNM5+8W2ygy/nLBikgZ+8almtAVzdfi3b
+	 Pr6miZM+nyj7JgVi+u/k3sbVSjeeI5X10vzKSS9p0Lu2/GGWkFjntIxwM1+TdmOH3SV2F
+	 pAFARa81ha3oLPE3xoBW2ps2+G+6K7NnAKRvMwP7ECfe4TdpyZ2C1YYpxPjlike5x85Na
+	 Io+ND67MgYpWMZYQ2Cm0Sw02TRdDDuqn8yK1VimOsgAesiHzSke4vIIKdFc6OyII9aajT
+	 PUZQWDcXhY3s9RaeBVBigi9zcEJhZbUfbRNn0RUNZ/JThMiCNRqEW1XKaumIAVpFpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181727;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1mgB18SvL5ILCsl6Bgu+Tsx1u7PsQG6HKd/nEQOs0qo=;
-	b=PxQh+SwvFWebZ3aNWJX3y1fSiQIxpnM6mVRT34If/j34fG94+Xno93UrvDtl2lW410fP
-	 2AdcI+DSawqbBnOiNDAVpipcNADI4k2g1N1OTn9LyaDm9dReXyjDhlm0/iiQ72awPaobG
-	 rJt4CnSO1cRhBsM7yvyqxrygUVlaNYjaFYsQiTbjOfyV5lmX46FulCJvoFGlkYd+WxqEp
-	 3B/RlhwFyUgXjNjTL6eJ6lwksBB5fD3WZ/x7iJb9IAPOY8vxE4fjBd7WfW4SvjFECncgj
-	 VWRMKyWMnNh0THz6NO72Ch2ddvT7OeP+8+iL+q5Q1iVlSiYPQFtRntDuGTsj19B9u6g==
+	bh=oM/ytTPunUKlC6antoxObqXEBWVXidyVrsaNmofhxRM=;
+	b=qibjt2riQc3SMHKh7sG3MYdufsUu3DAZzkq+FAxPBNNouiuaEYHdVHzBDzf+mKmEdB9s
+	 p8+DFG3SSO5aMlQ+bunrT/zrFiGH3gsoQ/G9sEl1KatZ5qStNIuQeH4CYKADyf1k0voQQ
+	 4g74JaK0LWaKCEiBGF8Y0BXbvHoSaxZjjC1YtrFxOG0tVEz6qm0UQL9R23Twx4vVOuzH6
+	 /A9UmAA1hGf/0Asg1l7e/K0BynswqXo2IERjOW2GPaXWvwjGHQkGNdr/i3NUa+YffjF3E
+	 W79Xd/FsSoKC1TALIBCpmJJGBzloRxj1aj+FXv16P6uhPqcUyzI2qD/us4pdsPu4iDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+BjlDZL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USGfEXYq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71841606A31D;
-	Sun, 13 Dec 2026 17:06:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87679606A31D;
+	Sun, 13 Dec 2026 17:08:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+BjlDZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96EE1F00936;
-	Sun, 13 Dec 2026 17:06:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USGfEXYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30371F01562;
+	Sun, 13 Dec 2026 17:08:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181619;
-	bh=1mgB18SvL5ILCsl6Bgu+Tsx1u7PsQG6HKd/nEQOs0qo=;
+	s=k20260515; t=1797181727;
+	bh=oM/ytTPunUKlC6antoxObqXEBWVXidyVrsaNmofhxRM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k+BjlDZLurBkBx/HBg0Sm+9+U+YiY7HMzZq+bsyZ45dI37jLOr9eE3+q6fI7Ku+Wn
-	 C65FA4ePkvVUoVG594CAw6hJOeWk9VCWyy6i/dRHbBq/ppovDQD3qWotrAYLNruF3B
-	 vUjXnzfJ2UhJNa3Ps/rsoKBLPEKlP5zd0ErQ/5bsvEQ3+RYAWU+W7S0KZO+2a2S8iG
-	 Ovay+MusEV19loKPnv6isCjJeJ5yYUs3k+ls5oQbBcnB8WTck5PS6kOeQKyajsH//O
-	 IYzmU5CFRtTFnYnbDXbP7AFMwWkCDa6LW8jxQOtyXB6oXCHWGO6y12m4EKLRtOCpgp
-	 gjHi/eRyoIOyQ==
-Message-ID: <sashiko-outbox-267034@kernel.org>
+	b=USGfEXYqDyZUcheiYWXHyt3IXJITbMf2NV8kGD1hGnXAYqUcBHCniLHC5TC+zcLIi
+	 f15BsvXbUYdxpdM5LinuFNlCNn5+f1L7bf6qtNyTqqhkqynC7znVu43mr/mEZKEFZE
+	 7P+ffs4gkGOI0aV0zlouyEcuU5MaFO+VPqAdNJOJe/FYvb+n05C1oTfXTf1Jm1PHyy
+	 jIbKWRXMdfYBlDWGvsgNnXB+DOFhFfkteinfm7thlT7n08yn8/SpnXN2MGDL3kftX8
+	 96zhBtq3Y15c1vuFzElQdc2ZI3xEFSk1PaMR7Wa8p5otJTTuQ1C6pRdJSfjBPbVc7d
+	 auNBBPETXV83A==
+Message-ID: <sashiko-outbox-267040@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/5] usb: mtu3: Set the USB2 PHY mode with the role
- on MT6983
+Subject: Re: [PATCH v2 08/12] power: supply: Add MediaTek MT6375 fuel gauge
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261213-aries-usb-v2-5-0ed499698d2f@yahoo.com>
-References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
- <20261213-aries-usb-v2-5-0ed499698d2f@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-mt6375-v2-8-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-8-622da5156ad6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,117 +60,223 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:06:58 +0000
+Date: Sun, 13 Dec 2026 17:08:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] usb: mtu3: USB_ROLE_NONE with host default breaks disconnect
-  and PHY mode
-- [Medium] usb: mtu3: ssusb_mode_sw_work() spuriously resumes PM on
-  no-op role updates
-- [Medium] usb: mtu3: MT6983 USB2 PHY mode unset at probe in OTG
-  host-default paths
+- [High] power: supply: mt6375-gauge: missing IIO_CONSUMER namespace
+  import
+- [Medium] power: supply: mt6375-gauge: gauge->psy publication race in
+  probe
+- [Medium] power: supply: mt6375-gauge: uncanceled work in
+  mt6375_gauge_shutdown()
+- [Medium] power: supply: mt6375-gauge: unfreezable work can access
+  suspended I2C bus
+- [Low] power: supply: mt6375-gauge: deprecated system_wq in
+  external_power_changed
+- [Low] power: supply: mt6375-gauge: regmap_update_bits() may skip
+  trigger writes
 --
 
-commit a0ad08a62da7c4c8e3535bda756359316056c72e
+commit 059a6d5cec6d700147c62d542d2bde5981aa9576
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-usb: mtu3: Set the USB2 PHY mode with the role on MT6983
+power: supply: Add MediaTek MT6375 fuel gauge
 
-This patch adds a set_phy_mode platform data flag for MT6983 and calls
-phy_set_mode() on the USB2 PHY during role switches in
-ssusb_mode_sw_work() and during single-role probe in mtu3_probe().
+This commit adds a fuel gauge driver for the MediaTek MT6375 SubPMIC that
+tracks battery state of charge via OCV estimation and coulomb counting, and
+reports battery voltage, current, and temperature.
 
-> diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
-> index 262922057b13b..4b6b1a1a71399 100644
-> --- a/drivers/usb/mtu3/mtu3_dr.c
-> +++ b/drivers/usb/mtu3/mtu3_dr.c
-> @@ -136,6 +136,21 @@ static void ssusb_mode_sw_work(struct work_struct *w=
-ork)
-> =20
->  	current_role =3D ssusb->is_host ? USB_ROLE_HOST : USB_ROLE_DEVICE;
-> =20
-> +	if (pm_runtime_resume_and_get(ssusb->dev) < 0)
-> +		return;
-
-[Severity: Medium]
-Does moving pm_runtime_resume_and_get() before the current_role =3D=3D
-desired_role check cause spurious runtime PM resume/suspend cycles on
-non-MT6983 SoCs?
-
-On platforms where ssusb->set_phy_mode is false, ssusb_set_phy_mode() is a
-no-op.  Because usb_role_switch_set_role() does not filter redundant role
-updates, a no-op notification when runtime PM is allowed will now wake the
-controller, run clocks and PHYs up, and immediately suspend again.  Checking
-!ssusb->set_phy_mode && current_role =3D=3D desired_role before resuming wo=
-uld
-preserve the previous behavior.
-
-> +
-> +	/*
-> +	 * Without a role, put the PHY back in OTG mode. A PHY whose VBUS input
-> +	 * isn't wired then reports the end of the session, which the device MAC
-> +	 * sees as VBUS dropping.
-> +	 */
-> +	if (desired_role =3D=3D USB_ROLE_NONE)
-> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_OTG);
-> +	else if (desired_role =3D=3D USB_ROLE_HOST)
-> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
-> +	else
-> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_DEVICE);
-> +
->  	if (desired_role =3D=3D USB_ROLE_NONE) {
->  		/* the default mode is host as probe does */
->  		desired_role =3D USB_ROLE_HOST;
-
-[Severity: High]
-When otg_sx->default_role is USB_ROLE_HOST (the default in
-ssusb_role_sw_register()), does a USB_ROLE_DEVICE to USB_ROLE_NONE
-transition both suppress the disconnect interrupt and leave the PHY in the
-wrong mode?
-
-After setting PHY_MODE_USB_OTG, desired_role is immediately remapped to
-USB_ROLE_HOST and execution enters case USB_ROLE_HOST, calling mtu3_stop().
-mtu3_stop() disables and clears MAC interrupts and powers down the device
-IP before the threaded mtu3_irq -> mtu3_link_isr() can run.  Since
-mtu3_link_isr() is the only place that clears mtu->connected, calls
-mtu3_gadget_disconnect(), and drops the pm_runtime_get(mtu->dev) taken on
-connect, each connected detach skips driver->disconnect() and leaks a
-runtime PM reference on mtu->dev.
-
-In addition, case USB_ROLE_HOST then switches the controller to host mode
-and enables VBUS while the USB2 PHY remains in PHY_MODE_USB_OTG with ID
-unforced and session end asserted.
-
-> diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
-> index 3e8fc6064610d..22d95e32c5657 100644
-> --- a/drivers/usb/mtu3/mtu3_plat.c
-> +++ b/drivers/usb/mtu3/mtu3_plat.c
+> diff --git a/drivers/power/supply/mt6375-gauge.c b/drivers/power/supply/m=
+t6375-gauge.c
+> new file mode 100644
+> index 0000000000000..014feff3c1c54
+> --- /dev/null
+> +++ b/drivers/power/supply/mt6375-gauge.c
+> @@ -0,0 +1,702 @@
 
 [ ... ]
 
-> @@ -399,6 +417,7 @@ static int mtu3_probe(struct platform_device *pdev)
->  		}
->  		break;
->  	case USB_DR_MODE_HOST:
-> +		ssusb_set_phy_mode(ssusb, PHY_MODE_USB_HOST);
->  		ret =3D ssusb_host_init(ssusb, node);
->  		if (ret) {
->  			dev_err(dev, "failed to initialize host\n");
+> +static int mt6375_gauge_release_latch(struct mt6375_gauge *gauge)
+> +{
+> +	unsigned int st;
+> +	int ret, ret2;
+> +
+> +	ret =3D regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
+> +				 MT6375_FG_SW_CLEAR);
+> +	if (!ret)
+> +		ret =3D regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2,
+> +					       st, !(st & MT6375_FG_LATCHDATA_ST),
+> +					       50, 1000);
+> +	ret2 =3D regmap_clear_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_CLEAR);
+> +
+> +	return ret ?: ret2;
+> +}
+> +
+> +/* Latch and read the current (uA) and the raw coulomb counter */
+> +static int mt6375_gauge_read(struct mt6375_gauge *gauge, int *ua, u32 *r=
+aw_car)
+> +{
+> +	unsigned int st;
+> +	__le32 car;
+> +	__le16 cur;
+> +	int ret, ret2;
+> +
+> +	lockdep_assert_held(&gauge->lock);
+> +
+> +	/* Data still latched from an earlier failed read would be stale */
+> +	ret =3D regmap_read(gauge->regmap, MT6375_REG_FGADC_CON2, &st);
+> +	if (!ret && (st & MT6375_FG_LATCHDATA_ST))
+> +		ret =3D mt6375_gauge_release_latch(gauge);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
+> +				 MT6375_FG_SW_READ_PRE);
+
+[Severity: Low]
+Can regmap_update_bits() skip writing MT6375_REG_FGADC_CON3 when recovering
+from a failed read or latch release?
+
+If polling MT6375_FG_LATCHDATA_ST fails in mt6375_gauge_read() and the
+subsequent regmap_update_bits() in mt6375_gauge_release_latch() also fails,
+regmap_clear_bits() only clears MT6375_FG_SW_CLEAR, leaving
+MT6375_FG_SW_READ_PRE set while MT6375_FG_LATCHDATA_ST is still clear.  On
+the next read, regmap_update_bits() sees the register already matches the
+target bits and skips the bus write.  A similar skip happens for
+MT6375_FG_SW_CLEAR if mt6375_gauge_release_latch() fails both the poll and
+regmap_clear_bits().
+
+If the GM30 hardware requires a bus write to trigger latching or clearing,
+subsequent gauge reads will fail to recover.  Using regmap_write_bits() and
+clearing both control bits on release avoids skipping the write.
+
+[ ... ]
+
+> +/* Report the new charging status soon after the charger input changes */
+> +static void mt6375_gauge_external_power_changed(struct power_supply *psy)
+> +{
+> +	struct mt6375_gauge *gauge =3D power_supply_get_drvdata(psy);
+> +
+> +	mod_delayed_work(system_wq, &gauge->work, MT6375_SUPPLY_SETTLE);
+> +}
+
+[Severity: Low]
+Should this use system_percpu_wq instead of system_wq?
+
+system_wq is flagged __WQ_DEPRECATED, so queueing onto it triggers a
+pr_warn_once() deprecation warning in __queue_work() on the first external
+power change.  It also mixes system_wq with system_percpu_wq, which
+schedule_delayed_work() uses for gauge->work in mt6375_gauge_probe() and
+mt6375_gauge_update().
+
+[ ... ]
+
+> +	/* The supply may report changes as soon as it is registered */
+> +	gauge->last_capacity =3D -1;
+> +	INIT_DELAYED_WORK(&gauge->work, mt6375_gauge_update);
+> +
+> +	gauge->psy =3D devm_power_supply_register(dev, &gauge->desc, &cfg);
+> +	if (IS_ERR(gauge->psy))
+> +		return dev_err_probe(dev, PTR_ERR(gauge->psy),
+> +				     "Failed to register the battery\n");
+> +
+> +	/* Stopped before the supply goes away, and kept from being requeued */
+> +	ret =3D devm_add_action_or_reset(dev, mt6375_gauge_stop_update, gauge);
+> +	if (ret)
+> +		return ret;
+> +	schedule_delayed_work(&gauge->work, MT6375_UPDATE_PERIOD);
 
 [Severity: Medium]
-Should the USB_DR_MODE_OTG branch in mtu3_probe() also set the USB2 PHY to
-PHY_MODE_USB_HOST?
+Can mt6375_gauge_update() pass a NULL gauge->psy to power_supply_changed()
+during probe?
 
-In USB_DR_MODE_OTG, mtu3_probe() initializes the controller in host mode via
-ssusb_host_init() -> ssusb_host_setup(), while phy-mtk-xsphy leaves the PHY
-in PHY_MODE_USB_OTG.  With enable-manual-drd (or extcon when EXTCON_USB_HOST
-is already active at boot, or OTG with no switch configured),
-ssusb_otg_switch_init() never calls ssusb_set_mode(), so initial USB2 host
-mode stays broken with ID unforced and, under mediatek,force-vbus,
-P2D_RG_SESSEND asserted.  In manual DRD mode, writing "host" to debugfs is
-also rejected with -EINVAL because ssusb->is_host is already true.
+__power_supply_register() increments psy->use_cnt and enables supplier
+notifications before returning psy to mt6375_gauge_probe():
+
+CPU0                            CPU1
+mt6375_gauge_probe()
+  devm_power_supply_register()
+    __power_supply_register()
+      mt6375_gauge_init(psy)
+      device_add()
+      atomic_inc(&psy->use_cnt)
+                                power_supply_changed(charger_psy)
+                                  ...
+                                  mt6375_gauge_external_power_changed()
+                                    mod_delayed_work(..., &gauge->work, ...)
+  ...                           mt6375_gauge_update()
+                                  power_supply_changed(gauge->psy)
+                                    <-- NULL pointer dereference
+  gauge->psy =3D psy;
+
+Because gauge->last_capacity starts at -1, the first update always calls
+power_supply_changed(gauge->psy).  Once gauge->work is queued by
+mt6375_gauge_external_power_changed(), the later schedule_delayed_work() is
+a no-op and provides no ordering with the plain store to gauge->psy.
+Assigning gauge->psy =3D psy inside mt6375_gauge_init() before device_add()
+eliminates the race.
+
+[ ... ]
+
+> +/* Keep the latest capacity for the next boot */
+> +static void mt6375_gauge_shutdown(struct platform_device *pdev)
+> +{
+> +	struct mt6375_gauge *gauge =3D platform_get_drvdata(pdev);
+> +	int uah;
+> +
+> +	if (gauge)
+> +		mt6375_gauge_charge_now(gauge, &uah);
+> +}
+
+[Severity: Medium]
+Should mt6375_gauge_shutdown() stop gauge->work before returning?
+
+device_shutdown() only invokes driver .shutdown callbacks and does not run
+devm release actions, so mt6375_gauge_stop_update() never runs on reboot or
+poweroff.  Without calling disable_delayed_work_sync(&gauge->work) first,
+gauge->work can fire or be re-armed by mt6375_gauge_external_power_changed()
+and issue regmap/I2C transfers or NVMEM writes after parent devices have
+already shut down.
+
+[ ... ]
+
+> +static struct platform_driver mt6375_gauge_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "mt6375-gauge",
+> +		.of_match_table =3D mt6375_gauge_of_match,
+> +	},
+> +	.probe =3D mt6375_gauge_probe,
+> +	.shutdown =3D mt6375_gauge_shutdown,
+> +};
+
+[Severity: Medium]
+Can gauge->work run while the parent I2C bus is suspended?
+
+mt6375_gauge_driver has no dev_pm_ops to stop gauge->work across suspend,
+and the work is queued on unfreezable workqueues (system_percpu_wq and
+system_wq).  If the periodic or supply-settle timer fires after
+mtk_i2c_suspend_noirq() marks the parent I2C adapter suspended,
+mt6375_gauge_update() attempts an I2C transfer via regmap_read(), triggering
+a "Transfer while suspended" dev_WARN() in __i2c_check_suspended() and
+failing with -ESHUTDOWN.
+
+[ ... ]
+
+> +MODULE_DESCRIPTION("MediaTek MT6375 fuel gauge driver");
+> +MODULE_LICENSE("GPL");
+
+[Severity: High]
+Is MODULE_IMPORT_NS("IIO_CONSUMER") missing here?
+
+devm_iio_channel_get() and iio_read_channel_processed_scale() are exported
+in the IIO_CONSUMER namespace, so building CONFIG_BATTERY_MT6375=3Dm fails =
+at
+modpost without it.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
-v2-0-0ed499698d2f@yahoo.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
+75-v2-0-622da5156ad6@yahoo.com?part=3D8
