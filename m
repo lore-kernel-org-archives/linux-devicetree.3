@@ -1,64 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154387;
-	b=VGrmyHEKUh9SaZ4UgND3gGZFS610NeNoYTyP15ddufe2Ybq5wOuh84BueOjybWRRz7A9
-	 gllqF2e51hlnFQpfg62yh6qF3AWq9dHO550ha2USDOzaCvVig4zOvZwg4vrH2+tVl3Oku
-	 Qaz07nsAp5QFuiWcIKlyJTi85MIML07+EaSdCq7QsVhFwhi1IBS/l834xdPTWvlm4wyr3
-	 52UzQB9iKuPxwndZjIxWqfAV+7u4Xlq2w+hMZ79/oiWbdoRUE63kkJL573bfl8I23my/i
-	 2gR2n3QGnoxCPRtgc0T5+/IDDlt/kBQFTSX/1ghJruvvkbzpEXGuM+SCrj4Ib0K0vAg==
+	t=1797154389;
+	b=ittlBu9SwK3EdS9AQCGZ0uImk84A0nV0Szaf+5PRmwTq08t87EgcNeB1V/KTcfaWJeZq
+	 xu3NvTcMGRy5blLdChw+o1XhAMOCJdolCdj7q8PncTEYE+FSjv2RYegxQs8KVpI7529f/
+	 BkJ3kd/tTOqgnwAfyLwYcTcGLethSeWeR3IwYQzVf/Ty++i+iJokU7ZZvQMvoMSed9pqV
+	 SSL/qje4r9ZMrbcrgpDi2RTDmF2nQEDkXQek3bJwwHREEjsIRGtxYHHCUUwOwNDsOnH78
+	 fnL3J1gJzpAjlNlG8F9xP3pxwL9F5yMfh4ODVWEwbZ7zlPJFTRtgQqeXmQpEPOBg64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154387;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=6UGs8TMHwYKiVB6WshQQIZmaSHOxJtEsTJd/8/0DuQ8=;
-	b=dXlug/TG6SyazWb10Yp1bukN7W8s9pxugcVa0Hq+QJwmvjFjRRbStErWFfFMyB6nezHi
-	 7D6oLTrlaaCFQ5dPkJTYz5kJjOq0FaMOvIpSV6ujSjjYPl4CIxDX3WDyYseQPNiBdHq4V
-	 MwM7brvtRQIE8MrO88hSc56nCIjcBuYOZuYHMwqi3CHCeESXTWVMI22VtDcGEe2qiEjhp
-	 lYD4Qp42Qf/92XKnFUJRUetaXuwtQA8uUfwE8htxguocG9zz7GCTrlLiyBXYYdWbp3Ixk
-	 o3jJ73/nhiUNVGRmxqf5ZTahhI9y/FkbY+APKZ01uTnjqAuBfRPE/AeL6j9mt8za6lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154389;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=;
+	b=QiJ0ddwE1jzOe0NH74hwF0S/c1KNp9hinsvwo8nO0RtW1QyqIrhsSMk13NHthsm1x7EE
+	 4+ZUl8rIA8MhaYSmGhjyDH5ugs+Y3K7VJsRzBWN9GPhCKX794uqHvyTOd7Agw4l2qhPHV
+	 Qt03gJj+47XNSq9bxv8LpO2L9sSypp/g156gVtDplGoLNrG8/ntlDxh3L2lvEWuE7YXad
+	 KhWPsuX1rTt5cWX4qQQ3ZMuFWEl3JRHnwGQOcONDxmO6LIcl1ARvmIkUi7V5ZgaOd1Mwl
+	 Un/4PAfn5MCsKD6kyg8wa3Hs43+axjUonW5nUN3Y2JzY9IS6W12z/mRIBOGrDyEqnzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgoKLqPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Bf3g04qB;
+	arc=none smtp.remote-ip=106.10.242.37
+Received: from sonic303-20.consmr.mail.sg3.yahoo.com (sonic303-20.consmr.mail.sg3.yahoo.com [106.10.242.37])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4C1606A32D;
-	Sun, 13 Dec 2026 09:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102DF606A684
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102DF606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgoKLqPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97541F01566;
-	Sun, 13 Dec 2026 09:33:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154387;
-	bh=6UGs8TMHwYKiVB6WshQQIZmaSHOxJtEsTJd/8/0DuQ8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=LgoKLqPmisTQK5NWZTjt76Sh7bmIkhfoQWpkGxIjPYG0/8pAydA3ipC3t1KNtMeLW
-	 +AaTgDNP55JePB4mI2Wryn+9Td9vxlOFlgr7auMkdgCu5wrRhDjGQXdn9yOuTyN7xq
-	 3rdVKwUC44ejzFolrCGWbrNkogRA1XMbAb98Lxmm6si047ugTUH/hcBOTsKj1xMugW
-	 Sc+BzactKaRcuqqth5kHl5Rxm6I2vZR/ArTR8z4qvxiejF6qZZcA9vJDu5IOqeqyKe
-	 ESBgkiTn3Ade9si7rEjsAxBg2ix6+fRpaUEaStet+Oj3cImQ9pQ/Zk3D6+VaNdHJXX
-	 ZaFOohB0GzX/A==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
- Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
- Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
- Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
- Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, 
- Lukas Schmid <lukas.schmid@netcube.li>, 
- Cristian Filipescu <filipescu.cristian@gmail.com>, 
- Norman Herms <dockseed@proton.me>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
-Subject: Re: [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie
- A7 support
-Message-Id: <179715438357.448095.14825350320665827464.b4-ty@kernel.org>
-Date: Sun, 13 Dec 2026 17:33:03 +0800
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Bf3g04qB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154387; bh=ypBHclUMru8wiXJ79DMer/m8nJZ+LBu+b82GjL3WCfY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=Bf3g04qBSkSyGPnmXy+WfxjUK3lEicDqlzCrj91XUtra/P6VJDRMw/6g0SpdqBItWL41JIUuDlS
+ jYvVBGfzgOA5ii8FYXB3BaQcZpK971h8kFPx0Ip9exChvjbESKuxDdO8HjoCcGl/e1ZRpOhUTG/g6
+ sqH3CvOxubkJ/s8B3uwNFXBLaRSzOiRoytylCiAxUiCgCZEWzEUSaW96Q24+gShj9MLpcaR3cl9jj
+ +ZvyjwyYiD7F8mJWT/XzSwVt5dIAN9y7yGz8F0jTOSR1dHR6lz4VErvWiIYKQyqXl+UYWcDSr/c/S
+ JkhIKfSnzI/YTTJKtb3VsktKHeSP3RUUu/WA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797154387; bh=EM7Pjm/E6OLj8KRHNPSB4ihWctvcPK1HukiuXmjh6wy=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=WPNy74ZPcmB+U1whbwrb4EkWp6D
+ lUUwC/9YMQ096Dmn19+YMOn5Et9rEiGht5YFdahyPEPxo3nBhRb+bKn9W8h/0o1+dri+p9iYm9j3d
+ T3DgkseAgREops/RAzMoVyvZ3f9im49eHdW9f3Aw9cDfIL+pCzBWUuP4ZVNOK8LLYWLGrRfzzfSOu
+ 78AkwBNiPbzRmWhnR5pyXnfKrkYUAEgvfORL8nk09VuWvujiOMv3xMMUVkrddmju9b1g8tlRS+K8d
+ CtsO6iv6djQFb552ebUE/CorW/KLf7+ZMOUv/cIvHE0khnlIEJ8P4kcB7Puwl+tvCrcbPYNirmd+U
+ RMA9qpw==
+X-YMail-OSG: .bVaiNUVM1mFR4C8DgZkTbjZuKuhvQh7O6p70UyaPSmn8WYe0bc5zBXn3WizuoF
+ XGTUUOAP4EwoNexCWIRPD0ArYIBICbKRzOZCEZvZnHj5Ee0scDv4jfJlpdY2ymEiHs_wCl.wAYk8
+ Dec5Z86C2MJDrOUTKhQcQEFGyuAvUqhtuQB0wyHwyFBEm0zYRsCb1KNtgTT7LlErG744I6_SAhyz
+ xMXVKZmxrEI8oj50o8wYXX2kSJuNDs.lkyFv.PKKXPP7VoJipJonsjEebxV_VEe8YDKNtLozNq3x
+ G88C64.Gp3U3AimdfEKHL0aBzVNHax8ln9EdreVzxvh.0VaFMEHK0DDZfkPKMyNKklm.rc4FgLzN
+ K7EdgNMicgkVw03oSSYkSOd67lmYs.vw.ca1Td.AFAhhCMBk1lg.CUCCSDIOXIe2bycTMdVE31cq
+ 7mLJ3yQTJqRRXM6bn1OCwdxYqmqYrHclac8U8hoAHQkKlQ.DxiWrIaOztNR6a2y3418QDb2CQhie
+ IbMseR0vSOdbeH4xO89OcjNCxVXU9Mscz328jHEdiQIo8ekRf.Kvhm6Nyoq4wI7WHh0dpeARTqdl
+ w.l3Xp9xCLwtMLA1K2BUAIfOfhr0QfNDGzdkSa9gG579T.YXJ4RLzKyMU5cn5CpRmgdC5yPxL5aZ
+ zfEc_CgF0WaFAtpvOlLqSudBu7G5rhfMKFPsis9qleG.pt5F2VwH7L3r_wtcklqUDI7Wqk2NC7V0
+ yJN819TjxLvqYTybONSS3gnnqOXFr1uzpSRDLNEGejA1pPIReE5m.dyyy3TwttiwQS9eLR9Q3DJq
+ SiEFrsWAKo0HDZ6BZ4hjHTtMfJtzg0zWPlibl8KSfIw2cQwbh9gvpExNL_OgZYtEX0QpfFmSXFPL
+ YAxDdZPDD_ehF..R0OfKPq1TZYjG2dpDrtFYKCYCLFE60hPIOqAMeAothj.Nro7OgfXC0cN1at1M
+ h2Yppnov4PVhSZ.u0oB2j.KT9ZZLkQvEOJ79ojkFCCK0gs.fqjJjoCNqjEX0v0AbFi3WKZQ2oeal
+ lKAx_tXu1OzCcSiG286YGXZ3tCRKwgpLAUl1qwV_BtloPp1gyObQF020oC2Dz2dh0zBBPahlZuvH
+ gKiRE7ezI10Zkyb5WFGGtkwYRVtizhiImi6XKks5NjYvA.Bui01Wkvx0rMQgXiDiEBAetXvTZ52C
+ 7hDgj1WubH9JAGnXInnydprO678jxi.2YvuILHNCjTTxqSBCsOy9J1PaeP7jvIyu_t97SKGdvzLu
+ AEMH6gyqNF5v1d4iIwb_eodw8uSN9QxXMGMUf.DQ1jEG82a7_doaU3BgAE_lE3uYM2EwxeD0XxcO
+ 3CajNvmXVxqurIbVyBmowCV27OwFkTDoK7s1iLNbsEZj3IXVneji7RMXSKVkx.OVXe7Ev9I.NcsX
+ x_fHy8SKpwTcwLs2jnG0D6QlzE5GHuHWMzf2k_4bcHD4ig1qtC16Gql5w.VExcHLSia8iOv1bMtu
+ AzgMwVQoJAh6vaGPbugM0vFi7XSkfI3Mrrv0VyPc0n.lGwmEcIbx7GO66dYxESQ0UXreHFa6zlg9
+ e3D_YsNR.fLOmFptxe6XcX5zT_loiN_dF_mnhMp3j4mMrLfEiO95PLB6fCHzKvbgr27NvX.LLOGo
+ 2DBk4t5lyhY4SEXpxvVGWImY_2dNnCnrU8aOgXEmWYv1p6vid3GUGYy5WwG9h7DQt4JC6B3._7kQ
+ 5usMyLK2kntE1FiDvEjNCRyz25Hdl7lpUaGZtpadVwp9o5DO5ZhxrNKjzvBHF2BdRSazxN_CFnar
+ oxPkxqpz_GSDmSTQPv1P44suCnDzbCCoacVvyPlkqS0cROeuhP4gGnbf8wXN6xkrxc7kfsb9Ioea
+ c3mhBA3iDcrs5deVCwAkmRLwUJc7.qfiw25CShDzC.NQgQKp_xD4nsEUUE7keup7JdMb5Mba8ogb
+ qNPdKBjxftAvrkvHF_BQpEBWX6D7Zr8OSXOsD9wl8pHkacwpiUrJ3I1mW7Vg_GaqATLFvUNYuNau
+ AU19s.bty8RG0ZBhd.FDd7QCN9oB.6qkV5ieFMU3v6ZCVPDgEg7R7pyt43Q00GIurzwFdJIoHy7t
+ Et0A_em8QM6_fbNu8zslzrd2vyjVKy45v62aKEChKJ7vaswirZ5T9_7DfrTlvw8Ch0hlIjRk5hXj
+ y7mqJRxu3H4p_TzoDIvBO_fKhpahcdU5nmzW5cVQ7sKEgKSp_6qq5PGGxnVo4LKMSMcnTvWU4vug
+ JPvQ_R_Jy5Og_cXWtSAjD5nN5fq68dNoD8E8TOZTPlXzp.gNA8LcCe1o9bAPk
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 35fdf977-9fe9-4675-baa3-3f58fd7b001a
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 09:33:07 +0000
+Received: by hermes--production-sg3-5ff9d6888d-jg6lb (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8f35185d2881a39eb3cfccb160d08896;
+          Sun, 13 Dec 2026 09:33:02 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
+Date: Sun, 13 Dec 2026 15:02:57 +0530
+Message-ID: <20261213093259.1123480-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
+References: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com> <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,35 +115,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 15:35:26 -0500, Enzo Adriano wrote:
-> Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
-> A7S and A7Z support. V6 adds the tested A7A and A7Z board descriptions
-> and their shared pin and binding updates. The A7S ELDO1 voltage range
-> remains open pending Chen-Yu's answer on LPDDR5 VDD2L.
-> 
-> Base: sunxi/for-next (abcb290978fbfddb56fc77171918dd8b8ef3e81b).
-> V5: https://lore.kernel.org/r/20261121-a733-cubie-a7s-dt-v5-0@gmail.com
-> 
-> [...]
+Hi Roman,
 
-Applied to sunxi/dt-for-7.5 in sunxi, thanks!
+On Sun, Dec 13, 2026 at 08:52 UTC, Roman Vivchar wrote:
+> It's almost certainly not compatible with mt6589. Does mt6983 happen
+> to share exactly the same reset bits? If no, either add reset support
+> or at the very least make it a standalone compatible.
 
-[1/5] dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
-      https://git.kernel.org/sunxi/linux/c/0c98115d5393
-[2/5] arm64: dts: allwinner: add A733 SoC description
-      https://git.kernel.org/sunxi/linux/c/87267954416b
-[3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-      https://git.kernel.org/sunxi/linux/c/fcb1d7216142
-[4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-      https://git.kernel.org/sunxi/linux/c/bfe1c1a87372
-[5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-      https://git.kernel.org/sunxi/linux/c/05186677bce8
+You're right, I don't know that it does. I took the mt6589 fallback
+from the vendor device tree, which uses it too, but I have no
+documentation of the MT6983 TOPRGU reset bits, and nothing on this
+board uses them.
 
-Best regards,
--- 
-Chen-Yu Tsai <wens@kernel.org>
+I'll make it a standalone compatible in v2, as was done for MT6895,
+with the matching entry in mtk_wdt.c without reset data.
 
+Thanks,
+Venkat
