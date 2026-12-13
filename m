@@ -1,80 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184152;
-	b=bBNDu6hXP9Fc0v8Ob8WMiM3pIqvaCu/STic3FIsl6Aa2BKe3WND5RI6DmUZbs+6EHypI
-	 7rlFLccNUIT2gBrkn9q1EvaH3FhrlHY8K/124H53EN4xN3Hm1jZUMw7MtP82e8UNQLsQa
-	 OlNSYGYBDLcH9BZ1h8M90XHlM9C6nr5YHWKIhYaC9z7LsvixFyyv6nNYuMQT0Em24bF5Q
-	 8oQZhGu7gplYhQqyclThkYGLyT53XQjO3RxjItfxsow+urYmFQ1wfbgZTfz4KYJpXC/RF
-	 QBucyVAgeL3lxOhk4GwKjKPDt0qdV9JkniWD13Qw25wDD9U9TXpQKoH79uaGKa2GbpA==
+	t=1797184216;
+	b=T2wIKDT+pnnB+GXleeFUVdb2NUOpziJmmsQ4mSCEX6wBSjhiiD8t1O+QiqL0ORDcKmXs
+	 0RHMmK1/ijtMt0+1yJfw180+k2BatiC36tslOMkqfgiaXGizhVFm+5EvMk87JSf7gWsK2
+	 gqAUipcypMOCzgskV598b+/yCnIPYNm2k09dqu9ufWk1enIQvroHQWpb+vH9hTuhaCelc
+	 mm8EEfXVkQT2Tl0kgkyUq3QIYJrqheUMHBGIPgLwEOFAV7uUFVAUOSIUNN8D/fE8Kw7XB
+	 UVfFh74pN9vqyEH0auIFdlCHdprNk+RSOkc+o+qbsQ2LeOFz0qCXCrAMhp9EKzxl1Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184152;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184216;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HNzchbHSNQzjllkthQVsTozrKB3JUIe6S/mGvFhItKU=;
-	b=oUbuAB5yKOZpTkDNH98KtZLbkNA76MjbnKf1rMjpsv58ugo/zpfK5QN5WtrwI9uFb8Nf
-	 uTqV8gq2OudCBstkcEeQCOTR8p/gW2nmO3B3R4tN2kFQkIhtvB1lIj9EitWOxGz4Etzz0
-	 SYQKyVHFGvQAB9qpl5nw8J9Xcdsmm/ES3yLHbMGQGu0RVAlEKczD0YFXBto8skh6zuv0O
-	 TGHIqGSmIgZa0UEDroBodTgCZnZaKWBn9EemXz4BtEYQPVFBAxug8IYYD/0x4adE7fpjL
-	 YrxU9yFStDbP5agT/zYTSlZEw/9U/ZqehPFXAD7Hz4xyIXVbC+nEialESGi/UeUtO9w==
+	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+	b=azr1voZiMIiC0gP8e1gtKmvjGI3eczSp4OC1cpf4kAe6s90RuUOy/j+32hDwf3YjNowP
+	 q7Nf/+TvZgS8Nl7SwehXBdKYROczOCk/ewIviR/Dbwn9PgX1lSnHi4tfch9E6g/2r1Rq5
+	 Zr9cmlGCRryiBmWfj55Va/3UyYz3B6kz5SMiITYBRe8DfIRHnQxSsPQDDA9XkYHFreqBG
+	 BwElRo4dhN3bzF1XgXQP3nyKb2+SvQUSuFycae3huYF0yc43vFzI+Dyd9eZ/PdP69w7Ig
+	 nPjDAnai+IdnAu46wI80/GL2jwgztRWNnsVR3l696jxVHly1Bq9JQPTMd8pjrl3kekQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=j1fM8Las;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XvPjZo/l";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A6F606A33A;
-	Sun, 13 Dec 2026 17:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A6F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44473606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:50:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44473606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=j1fM8Las
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 6CA8C82FDE;
-	Sun, 13 Dec 2026 18:49:10 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uOhhZlJx3Wvw; Sun, 13 Dec 2026 18:49:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797184149; bh=l11MEzKqoRP1zwnZO00wK3A+XlbSg2lKrdy5b4DQHuo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j1fM8LasPhL1q8segDOe/jyf9ziR9v8iOmAlS4hDbRU9XFiwCmWL96uWTGOJkaRTM
-	 yJvqvZzOsR7hSvt7bx2xuZJlgkZ2tbX5x6fzsyxkElvewvvkKP5rcMQjkKRLieK8ge
-	 3tbiplW6XRj593FogpGzI1m5k0OpN9CU53NOs9m7mWjFNdHUn2QKAmj1bRA3EXBREC
-	 QT6WMeX9x/WBUQTXgWBDkxNngyZgea+5MkXhlQqheIc+wVJhRQc8bru3ZH5D0Idgep
-	 w62gLyH/XdBIv3R1GlVEQa2lM1NzCE0HGLfSy8om5qMoxZwPSC6dYChZcvqp2jRXtV
-	 xUP9JF0NCy9gQ==
-From: Rustam Adilov <adilov@disroot.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Rustam Adilov <adilov@disroot.org>
-Subject: [RFC PATCH v2 net-next 6/6] net: phy: realtek: add support for RTL9607C internal PHYs
-Date: Sun, 13 Dec 2026 22:47:17 +0500
-Message-ID: <20261213174812.54542-7-adilov@disroot.org>
-In-Reply-To: <20261213174812.54542-1-adilov@disroot.org>
-References: <20261213174812.54542-1-adilov@disroot.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XvPjZo/l;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cev4j+4N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797184215;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+	b=XvPjZo/lllWMe27VU177tjej3YpOFA2CCDBO32kNiD2QxRVOP9ayTAT/S/ZHDfPscXGqKQ
+	BPcjMY727qqdwjjvghEqoswtzfWt1+2TwVrvb9YkCrIkHgpCzQ6lOXx7C4wNhBpSZO87Eb
+	O1hRN7Tf3DojvmaJHtmEkvuscMvrBo8=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-650-EO6lnipQPYKhqYRYXhteDQ-1; Sun, 13 Dec 2026 17:50:13 +0000
+X-MC-Unique: EO6lnipQPYKhqYRYXhteDQ-1
+X-Mimecast-MFC-AGG-ID: EO6lnipQPYKhqYRYXhteDQ_1797184212
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso22703495e9.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:50:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797184212; x=1797789012; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+        b=cev4j+4Nsw7xbGLShJ5Ne8NcH8ScaJn7y4AiwofNW2/ffproZAwn6LtEthD17HI6+h
+         IWRf1rtjqTtXFc3Lud18Ic4XAtMlCquexrEKHgA1o8SY2wFQ70cJLlFTd/DQJOaZFwxu
+         NLPMjgm5yTh6B27W6cZg2FJ1B/T1258a04h6bWBvszom0U+qmf/AEUlQNkLc8ym253Un
+         bjtFFjGVdV10zPOcFh43Gm0Y80JQjzcRyfAoywDcIuU14eOZlEHGf4Vqz4dqAmt9p0Cj
+         lAJs08oZOAy8mkFkb/8zOf1/vXEjQb3ta+ZlooZ+wX+E0laP7zPVO/TT8hOQ+VB0wp4s
+         l7lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797184212; x=1797789012;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lpb2qvD9/fZ8l2ry7DENXwv3H8iRa4Tkbjl0cxff68w=;
+        b=susoxaDuF9i161xkUWEYaNbH3HTCRprGccxjlnpQ1Ct6PbSrfY/4wnZQ3hTMh+jRlK
+         Ox/bGqr/iPw6YKH4+fmu1CsuqpP08I9qiHiBXapBBulZG49ftIV1xO2PzJAjEwPPlWhM
+         L6f3ht72zbAsXcAXE+FBnwu9rtDMW4WC4HvuxDnLR1FctVvGmVGhmnFDKuWFV6LUIzir
+         5UbZ8HfyNjZcJ1Fm+B+rVTXf9PpCuqZ1RWOJSJ4SMvKUkwiAPPWK6pJ07p3ba3KbANCT
+         qA8KEouLJyE9jaNDCXSh9HD0kZM3EhUQJ2ghcJZvatKkYBgi0eB9jG8Vr7qddj05AjDJ
+         1vMg==
+X-Forwarded-Encrypted: i=1; AL+hErE+b4aT9dR9TwrKCJ/iX5CItx9svrq4gpeu11WVlxIaTjWfwRgPjzekmV8aTsSc/xnvmzlSVf1iVWOg@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WpD60d3/ttodbkyB+GXlhjMmshFjZDNXDQ/h5CrhJLI2WjUfx
+	AZWyrc0Qizp8ymEw95onJC5tyDcOpaxSrGAPsuF5cQJsu884JH6p2yH9sFBcovy7mqC6z0b7cgE
+	kbDRSBpBW0AbRd6heJiaJ8bWnTMTFCPJw1/MaA9JpK9e6P6KywDp3YYCGhp+8MJo=
+X-Gm-Gg: AZFdTZeGeIEIlJ7JNYRv+uvDXA/MlRvQzW2U33KZVY3MXCfWTQ4eX+v1O/Fbt10g/VF
+	e6YUCPL4r/6kQxVhLmefGkE6JpAAiDw9WUpwmyaxUaADf8VqR2Iv2GvSsPTR1So9c32wt7LpDJ8
+	lu+uV7AAMjP74gP34ejtWxpMBk52LdTZon0Shm96e3PG7KpuLF7GUQ/6WrYtrzc3aTAZIjIF0jo
+	+KRa3FNfIDcGq/o4MY1uFEiCFJUPGp7FuVc43iqk9UDH5AeQ2xJ6cAZWUvuxktAeE8oSetCNGSw
+	UG36Q/1GR7EloQmwKhvw2wqvrGCJBZPGcc6hzvkCDs5TJjGVudFCfUS5tqXB9GGtmv6Je0HocZy
+	gCv8+NPryIWwxZWS9vmnpVcMciVCK3JoVhM1O3px9P3kp5NI+ImG4eLHj3yllyH9UFPCxGcpGoy
+	zlBK/oyaEQfTpH+lfo2MV7VAj518E2Albqit4GYNU1ZJZFmnLlW8WEl4GS6WBxqvDK3Pcd10vha
+	6k2YfoW4cYjDsx/FVuG20Q9//X0etAnbW/3jom17bT9KsCKC3M18tVX
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67644045e9.11.1797184212287;
+        Sun, 13 Dec 2026 09:50:12 -0800 (PST)
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr67643765e9.11.1797184211948;
+        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
+Received: from [192.168.1.99] ([67.218.232.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a496beesm209612775e9.9.2026.12.13.09.50.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 09:50:11 -0800 (PST)
+Message-ID: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
+Date: Sun, 13 Dec 2026 18:50:08 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,267 +113,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
+ sensor
+To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
+ rafael@kernel.org
+Cc: me@ziyao.cc, linux-riscv@lists.infradead.org, robh@kernel.org,
+ alex@ghiti.fr, lukasz.luba@arm.com, dlan@kernel.org, rui.zhang@intel.com,
+ devicetree@vger.kernel.org, conor+dt@kernel.org, aou@eecs.berkeley.edu,
+ srini@kernel.org, linux-pm@vger.kernel.org, spacemit@lists.linux.dev,
+ krzk+dt@kernel.org, linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org,
+ palmer@dabbelt.com, troy.mitchell@linux.spacemit.com,
+ p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
+References: <20261204142313.137015-1-duge1256@gmail.com>
+ <20261204142313.137015-2-duge1256@gmail.com>
+Content-Language: en-GB
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The phy id is 0x001ccac0 for RTL9607C-VA and 0x001cc981 for RTL9607C-VB.
+On 4/12/26 15:23, Jiayu Du wrote:
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - interrupts
+> +  - resets
+> +  - nvmem-cells
+> +  - nvmem-cell-names
+> +  - "#thermal-sensor-cells"
 
-It has the same interrupt handling as on RTL8366RB and a very similar
-cable test procedure as RTL8224 PHY. As such, introduce a new private
-struct that holds the differences between them and use those in the
-rtl8224_cable_test_get_status.
+There is a bit of a mismatch across the series regarding interrupt
+handling: the binding marks "interrupts" as required and the dtsi wires
+up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
+text explicitly notes that threshold interrupts are not supported.
 
-Just like with RTL8365MB-VC PHYs, RTL9607C's internal PHYs have no MMD
-registers and stuff like EEE live in the switch's OCP address instead
-and the C22 indirect-MMD is not implemented by this hardware.
+Could you clarify the intended approach here? If hardware threshold
+interrupts are only planned for the future (or not going to be used),
+"interrupts" should probably be dropped from the required list or left
+as an optional property if the hardware line is genuinely present and
+you want to describe the hardware completely in the DT.
 
-But unlike in rtl8365mb phy driver, point the read_mmd/.write_mmd to
-rtlgen_read_mmd and rtlgen_write_mmd as it handles the OCP address
-conversion using the MDIO_MMD_VEND2 which the mdio bus will happily
-take.
-
-Signed-off-by: Rustam Adilov <adilov@disroot.org>
----
-Q: It was also observed that the cable length result on RTL9607C PHY's
-are bigger than the size of an actual cable which may be because it
-includes the PCB traces to the port. Do they need be accounted for or
-is it fine to leave them be?
-
- drivers/net/phy/realtek/realtek_main.c | 138 ++++++++++++++++++++-----
- 1 file changed, 110 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 124da01b5ec7..5ccba19e08af 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -198,7 +198,7 @@
- #define RTL8224_MII_SRAM_ADDR			0x1b
- #define RTL8224_MII_SRAM_DATA			0x1c
- 
--#define RTL8224_SRAM_RTCT_FAULT(pair)		(0x8026 + (pair) * 4)
-+#define RTL8224_SRAM_RTCT_FAULT			0x8026
- #define RTL8224_SRAM_RTCT_FAULT_BUSY		BIT(0)
- #define RTL8224_SRAM_RTCT_FAULT_OPEN		BIT(3)
- #define RTL8224_SRAM_RTCT_FAULT_SAME_SHORT	BIT(4)
-@@ -206,7 +206,7 @@
- #define RTL8224_SRAM_RTCT_FAULT_DONE		BIT(6)
- #define RTL8224_SRAM_RTCT_FAULT_CROSS_SHORT	BIT(7)
- 
--#define RTL8224_SRAM_RTCT_LEN(pair)		(0x8028 + (pair) * 4)
-+#define RTL8224_SRAM_RTCT_LEN			0x8028
- 
- #define RTL8224_VND1_MDI_PAIR_SWAP		0xa90
- #define RTL8224_VND1_MDI_POLARITY_SWAP		0xa94
-@@ -232,6 +232,10 @@
- #define RTL9000A_GINMR				0x14
- #define RTL9000A_GINMR_LINK_STATUS		BIT(4)
- 
-+#define RTL9607C_SRAM_RTCT_FAULT		0x802b
-+#define RTL9607C_SRAM_RTCT_FAULT_MISMATCH	(BIT(1) | BIT(2))
-+#define RTL9607C_SRAM_RTCT_LEN			0x802d
-+
- #define RTL_PHYSR				MII_RESV2
- #define RTL_PHYSR_DUPLEX			BIT(3)
- #define RTL_PHYSR_SPEEDL			GENMASK(5, 4)
-@@ -362,6 +366,13 @@ struct rtl8261x_priv {
- 	bool fw_loaded;
- };
- 
-+struct rtl_cable_priv {
-+	u16 rtct_fault_addr;
-+	u16 rtct_len_addr;
-+	int (*extra_result_trans)(u32 result);
-+	int (*len_calc)(int len);
-+};
-+
- static int rtl821x_read_page(struct phy_device *phydev)
- {
- 	return __phy_read(phydev, RTL821x_PAGE_SELECT);
-@@ -2580,35 +2591,20 @@ static int rtl8224_sram_read(struct phy_device *phydev, u32 reg)
- 
- static int rtl8224_pair_len_get(struct phy_device *phydev, u32 pair)
- {
--	int cable_len;
--	u32 reg_len;
-+	struct rtl_cable_priv *priv = phydev->priv;
- 	int ret;
--	u32 cm;
--
--	reg_len = RTL8224_SRAM_RTCT_LEN(pair);
--
--	ret = rtl8224_sram_read(phydev, reg_len);
--	if (ret < 0)
--		return ret;
--
--	cable_len = ret & 0xff00;
- 
--	ret = rtl8224_sram_read(phydev, reg_len + 1);
-+	ret = rtl8224_sram_read(phydev, priv->rtct_len_addr + pair * 4);
- 	if (ret < 0)
- 		return ret;
- 
--	cable_len |= (ret & 0xff00) >> 8;
--
--	cable_len -= 620;
--	cable_len = max(cable_len, 0);
--
--	cm = cable_len * 100 / 78;
--
--	return cm;
-+	return priv->len_calc(ret);
- }
- 
--static int rtl8224_cable_test_result_trans(u32 result)
-+static int rtl8224_cable_test_result_trans(struct rtl_cable_priv *priv, u32 result)
- {
-+	int ret;
-+
- 	if (!(result & RTL8224_SRAM_RTCT_FAULT_DONE))
- 		return -EBUSY;
- 
-@@ -2624,18 +2620,16 @@ static int rtl8224_cable_test_result_trans(u32 result)
- 	if (result & RTL8224_SRAM_RTCT_FAULT_BUSY)
- 		return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
- 
--	if (result & RTL8224_SRAM_RTCT_FAULT_CROSS_SHORT)
--		return ETHTOOL_A_CABLE_RESULT_CODE_CROSS_SHORT;
--
--	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+	return priv->extra_result_trans(result);
- }
- 
- static int rtl8224_cable_test_report_pair(struct phy_device *phydev, unsigned int pair)
- {
-+	struct rtl_cable_priv *priv = phydev->priv;
- 	int fault_rslt;
- 	int ret;
- 
--	ret = rtl8224_sram_read(phydev, RTL8224_SRAM_RTCT_FAULT(pair));
-+	ret = rtl8224_sram_read(phydev, priv->rtct_fault_addr + pair * 4);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -2651,6 +2645,7 @@ static int rtl8224_cable_test_report_pair(struct phy_device *phydev, unsigned in
- 	case ETHTOOL_A_CABLE_RESULT_CODE_OPEN:
- 	case ETHTOOL_A_CABLE_RESULT_CODE_SAME_SHORT:
- 	case ETHTOOL_A_CABLE_RESULT_CODE_CROSS_SHORT:
-+	case ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH:
- 		ret = rtl8224_pair_len_get(phydev, pair);
- 		if (ret < 0)
- 			return ret;
-@@ -2815,12 +2810,41 @@ static int rtl8224_config_init(struct phy_device *phydev)
- 	return rtl8224_mdi_config_polarity(phydev, port_offset);
- }
- 
-+static int rtl8224_len_calculate(int len);
-+{
-+	len -= 620;
-+	len = max(cable_len, 0);
-+
-+	len *= 100 / 78;
-+
-+	return len;
-+}
-+
-+static int rtl8224_extra_result_trans(u32 result)
-+{
-+	if (result & RTL8224_SRAM_RTCT_FAULT_CROSS_SHORT)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_CROSS_SHORT;
-+
-+	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+}
-+
- static int rtl8224_probe(struct phy_device *phydev)
- {
- 	struct device *dev = &phydev->mdio.dev;
-+	struct rtl_cable_priv *priv;
- 	u32 base_addr;
- 	int ret;
- 
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->rtct_fault_addr = RTL8224_SRAM_RTCT_FAULT;
-+	priv->rtct_len_addr = RTL8224_SRAM_RTCT_LEN;
-+	priv->extra_result_trans = rtl8224_extra_result_trans;
-+	priv->len_calc = rtl8224_len_calculate;
-+	phydev->priv = priv;
-+
- 	ret = rtl8224_get_base_addr(phydev, &base_addr);
- 	if (ret)
- 		return ret;
-@@ -3193,6 +3217,37 @@ static int rtl8365mb_read_status(struct phy_device *phydev)
- 	return genphy_read_status(phydev);
- }
- 
-+static int rtl9607c_len_calculate(int len)
-+{
-+	return len * 5 / 4;
-+}
-+
-+static int rtl9607c_extra_result_trans(u32 result)
-+{
-+	if (result & RTL9607C_SRAM_RTCT_FAULT_MISMATCH)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH;
-+
-+	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+}
-+
-+static int rtl9607c_probe(struct phy_device *phydev)
-+{
-+	struct device *dev = &phydev->mdio.dev;
-+	struct rtl_cable_priv *priv;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->rtct_fault_addr = RTL9607C_SRAM_RTCT_FAULT;
-+	priv->rtct_len_addr = RTL9607C_SRAM_RTCT_LEN;
-+	priv->extra_result_trans = rtl9607c_extra_result_trans;
-+	priv->len_calc = rtl9607c_len_calculate;
-+	phydev->priv = priv;
-+
-+	return 0;
-+}
-+
- static struct phy_driver realtek_drvs[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(0x00008201),
-@@ -3548,6 +3603,33 @@ static struct phy_driver realtek_drvs[] = {
- 		.soft_reset		= genphy_c45_pma_soft_reset,
- 		.suspend		= genphy_c45_pma_suspend,
- 		.resume			= genphy_c45_pma_resume,
-+	}, {
-+		PHY_ID_MATCH_EXACT(0x001ccac0),
-+		.name		= "RTL9607C-VA Gigabit Ethernet",
-+		.flags = PHY_POLL_CABLE_TEST,
-+		/* Interrupt handling analogous to RTL8366RB */
-+		.config_intr	= genphy_no_config_intr,
-+		.handle_interrupt = genphy_handle_interrupt_no_ack,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+		.read_mmd	= rtlgen_read_mmd,
-+		.write_mmd	= rtlgen_write_mmd,
-+		.cable_test_start = rtl8224_cable_test_start,
-+		.cable_test_get_status = rtl8224_cable_test_get_status,
-+	}, {
-+		PHY_ID_MATCH_EXACT(0x001cc981),
-+		.name		= "RTL9607C-VB Gigabit Ethernet",
-+		.flags = PHY_POLL_CABLE_TEST,
-+		.probe		= rtl9607c_probe,
-+		/* Interrupt handling analogous to RTL8366RB */
-+		.config_intr	= genphy_no_config_intr,
-+		.handle_interrupt = genphy_handle_interrupt_no_ack,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+		.read_mmd	= rtlgen_read_mmd,
-+		.write_mmd	= rtlgen_write_mmd,
-+		.cable_test_start = rtl8224_cable_test_start,
-+		.cable_test_get_status = rtl8224_cable_test_get_status,
- 	},
- };
- 
 -- 
-2.56.1
-
+Best regards,
+Iker Pedrosa
