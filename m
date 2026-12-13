@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156287;
-	b=EnXK7rT314ga9sg8c6BZIpwLYgs0tfJrsH8Fj6sDfrkXK75bE/ESBRspWRWQSNebNCrJ
-	 4CRVPJp2gbcELK5JkqU85WBPrHYDYB0KJmgM+1Sh1jlw1Svk2UQE61vgg7cg9xCLY20PO
-	 OIDtlxbrwB59Hutq1DOyoMshBm69iwVFf7tACgKOCBE3gbTzoRKSk7+ScSK4xuLOR3sxZ
-	 +jhqitZkrhtLFYLn/huNAsLQs6xeWYZ/lv3xAdS8/wSzsVgnS5qveSAD3gJzV8OXiHJrT
-	 MPYrHJJr8ju9eKsewulOqvav9eMU151RTyufpJ/hVAhWUL/yu4Sa/5cyo6aDixRC4fA==
+	t=1797156288;
+	b=nVweNPUpr+CGZ7pVeNPr/YD2HwSCt/6hxZrd8njAYNq50JYjp26IgGuW+wSsF0gHm9IF
+	 mTYE/yEsQKxrjBnwygruYO7uZyjqm0ba7j/xobwSc5iBs5+z31UVqrNRmSZmWkOVEh9Wx
+	 O8c8a0A+doSZLEsL3Y8OmhE1kpyPJR5p4SHfl8UOyXjRyJFOffzsw4YuZi6BqcJGK/1FL
+	 RnnQcr14oUIDLEUlbfBympnKxlUtaK0LD7jQRWXR0/wzdbKztfV73IDYpFM0OBiQe49Fz
+	 fHLmD31NCyLgTH/3DW9i+ciIl7dhChm5ccvwBS6jQ+RJ0ah2+9udcwKjyu4T76jhr0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156288;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
-	b=iwGLvVwWVluGlvuXy1Vi4Q+/J83je5uFmMKigIU6BL37QIMMjbrP4SBwOKkB3BmyxEcD
-	 4spDvMqLTQ4tAbS6jTjaWZD0Sfjdby1nV8i8GTl0lFge74qy6ZiQ6ChrmMt9HAtZCncrn
-	 eTVnSv7gjysnpbRLNL+UDR+H8pNdxpFH4ptAthytLyzeBeJ5/eK70F11v0QWC/tqt/9F+
-	 8+Z45smDR9MD6y0kaBrEyMOOQsTxCpAbYQxVOVwdQOfu7JLYVaCVT/plOsvyqWo7vtjd8
-	 YoeL1aFsKYkDoD5ZWTdGddtrUcSqa2uZBrV8B9IUtbkTdpidxnWGduVHA1l7YZcTXEw==
+	bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+	b=j1lQFFt7hz/MObyQFoWBTXJ72ivEiRTFuXWVDodvK870jycPzlZrFTHl+vRABmwEmukg
+	 pgCUELqH1zlTw9xzwhM/M5WQ0+mNQffX2KWpaxK63VVxEPENUmJEm9Z4JotuonxbeYUJJ
+	 zzsqN/2YWc11pXRobDIsjW15isqvKsWBOER8NwupEze7V+lfICLSj1ksLVcuXcrtdn9HS
+	 nrrRvo0wMoy4FdJVq620XtjNLHVl0A3luDD58AKiXwcO4lLZD2QnQl7I+ANeeevDefal4
+	 Zf62Tos/UQoIfhwXW1hfA7xv9lp3bD+B+RzyI29bzCNIHiK2JPd53XN6xLPHYbDAwug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
@@ -26,44 +26,44 @@ Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E59D60A262A
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E59D60A262A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BABB606AD16
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BABB606AD16
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1574355e9.3
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so202335e9.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156286; x=1797761086;
+        d=1e100.net; s=20260707; t=1797156287; x=1797761087;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
-        b=ZrrBHj+CNx7sdXYou42qqaZ0MclsvhLJC0vInHsH2DOdRcytULXBmKjedc/1BslcSY
-         /gz8UyJ7RcI/frMT5YIUC1FYwJ1lxjfZx9YcGoB0MYDCV/xD1FSRkGbn2v3+VoWg3968
-         9tizrPx3vxvBI7NPuYg21EwgdsJ12rAnUA4E8GAZ888CcGNcUzfEPLyb6rWMF1EPHK1T
-         PUUpEs1B61TsHCfd8mTcxCogqmZN+Rbq8exV7ZEs1PimZ3ro3ZBjldNunULbU1azTMBO
-         Av0eVcsnCvEjO2gkbDOCEW26dC1Su4ff2SewCEON8FYiKNAhq3H/LxiOE/6+kJ6UZOjb
-         4n0A==
-X-Forwarded-Encrypted: i=1; AL+hErGbZD5m1sPQyZVSTAkHRF4yAJpXkU2c86WE31KUrSQGm7pCzK9tPU77bLObp2g0Oqp3ye0ruUIuSErL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ornHfsBYl0hlfAEKpCJiCPj0Kk8vX/UHNYTcwkVVmPBFjKTMC
-	BWBxaU6mrs/6iJ6iJomrQguPP7BePBSXy7ifvqoHzcf+4MwMxTMHF4pQ
-X-Gm-Gg: AZFdTZcnz0XC5iPYtwd75+tclzPVkQSeE7nF5dv7OHT4j5YYQAKWExYyU/8VFkcgPGW
-	z7uahEUjToV+V3AwMPv/IhXa9+099QnTURRAIBBjMEg+K3nH0wIeplvcJI/XOybBOHxC6myQfzv
-	Uhc5l/TBVpUTvxze1FvlTdYd24zOB7crwkoBcCnMG3vCspz2lmBLP0fTo4ILQ0K3qGQUXZn2pqK
-	Q5e5MA+VbyeDbS8LOh7Poi2kW7ECohl0TwzMpifFdv7Foj7EgOJ5yf9k+ZmtGjiHR25oSThLs8H
-	JNNCF88lnm7ACJxcCxqjP0hfeRvHdhcu+e+sxP6BQSfRf0oij6CqMTgFZza9EuzmqIW9tjOg+aC
-	LGkcO8snOtr57j1X4IFM8lpagin8KA5nIjms49VZVUjO7Cx8qBsr98g9+oOl6I0m5NieqT7lFAc
-	IPf8wrRJnlBVLl2jVU+GHf9xHiSg7GBTSsE7Y1jtJ/+dI4rHO/u4CkVT+NEdE/xZI2rSq8TqLvT
-	zvNTRk5N5KMBp5rWlnR/UJoUe0zrAvawNrP+LvrfCksuE7Ueif07NJT6yQFEjjLMdVH6pKjxZ5Q
-	In7GeXVvg5JSp1WOh705SYpU+2st2q4o2bkgiLDJJobEBYJGT0ar5RWnBo3N14WVfwQ/tR6TbTy
-	fE8SjWH6AGWYF4lyMn4Fad6hi
-X-Received: by 2002:a05:600c:5397:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bc9068fde4mr24910885e9.19.1797156285892;
-        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
+        bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+        b=IcaJg6U0ot4+tOGVJmiIha1SO2RyzAXLfQ+6b3JUtVBEF1zNgZzqGuBqQmmx7JcYHy
+         780mhrfN5zqpUsobeGgOZk+VePZsycMcHBCtKR5rUJ5dLIKLLyNZXf+PoWJZJnHxPr4d
+         3ch9/anxSOFZsp9QbHUdF/xsiy4Jo9kcJrWxaEzGzAwJsb58ruJ5IZannSe34RmJE79O
+         CtGL0p1kmBZD3g5gU/eYoF7/6ViLQV1OIJIXKfiEOdQWcyMv7mNDMZ88yNmwFJe7QJkg
+         Mu5jhxgIbFC+iSAJWqL3YpRG7caAp3R0LMwwEYTDntMPzCi4sj+D+WVZXQdvM4jyzP9n
+         0vqg==
+X-Forwarded-Encrypted: i=1; AL+hErHEYIWzfd8hndmvYOZMz0iySlikLvXC87OYAs4uarAU5abnVe3NqKJlkd1V2WHEMQ6zWfVsAVYBPQYF@vger.kernel.org
+X-Gm-Message-State: APuU4Z9W1ZN4x1+YC3K52QDhr+TIryJhIN8MmCaswBQD2mbMP5fhvYUU
+	7srbkzEGnpG9g41PwarPZg9+04zzBJIdpzWuDHnhGhyH+nCEGnh/OpIb
+X-Gm-Gg: AZFdTZc91jiD0+kIQU40/+2cvRB8rtShevW0w8NmlU06mdYC+J4QbHAUGFbyl5PHf6N
+	beW9UUuZIFApjLM/y4+5StAcj+85nqVL/EYK7fx/ct+0ptuy3pWzUhK4KumN+szbRvu+Hrx4ppd
+	YZA+oUsICsofGTQYAu7UNunesAG/l8iL/3Ie7Q2DBlZl+WRcTLoBcpu9TbI6jmkCBwwLGpLH+Tw
+	1J/SurMhHHb4C9GYRSMDPnJI6EHllCFX2Qu4XRiHn8mFi+qjvFxkJ184KzEChVz6hbluGBEqiyB
+	oZmB65FfY8FwkFRpY6WrapMgI7MO9zw/9zRTQE7GtdH8jw8sPoxnYd8xEFVCCDC/0zTa0qvjQU5
+	OlFZq1EeKTOGusZhtYJo5IoGNrhH94wp12f0iEdGUgisUQi+7XDYd7Cs5mCA3LSBhiHifDSrnuH
+	6gY9ukF8z+TefsoCjYk1j9uvcyi0VAy5klW31BSBs02tmsN35ZyZWbiBBoKfjWnlj84T+TQ4uTh
+	bZzb/y+cSNhvSU9xxuYLAEib3RGdbhwnHUrgwv15wd74DC8Gx+UTFaS4aNck56XqvVmci3K9BHs
+	INX2Wa9jlq/N4U8Hf4b4tMh24KRFecpB9If6aI3uzSOylwgvlRAQxeo3m5rriWxxo00k/isp/Br
+	X5Z45WmmSEeDX7yO72kDIrPRO
+X-Received: by 2002:a05:600c:4513:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bc368de066mr57707975e9.31.1797156286957;
+        Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display driver
-Date: Sun, 13 Dec 2026 10:04:18 +0000
-Message-ID: <20261213100421.907799-20-tanure@linux.com>
+Subject: [RFC PATCH 20/22] dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+Date: Sun, 13 Dec 2026 10:04:19 +0000
+Message-ID: <20261213100421.907799-21-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,34 +112,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
-modules, for the HDMI output of the Khadas VIM4.
+The T7 has a Mali-G52 GPU, like the G12A, and needs the same Amlogic
+power-up sequence in the driver, so it falls back to the G12A
+compatible. A T7 compatible first in the list lets the driver handle
+a T7 difference later without a device tree change.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 2b815cdf0b63..ab5d84911fd3 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1027,6 +1027,7 @@ CONFIG_DRM_MEDIATEK_DP=m
- CONFIG_DRM_MEDIATEK_HDMI=m
- CONFIG_DRM_MEDIATEK_HDMI_V2=m
- CONFIG_DRM_MESON=m
-+CONFIG_DRM_MESON_T7=m
- CONFIG_DRM_MSM=m
- CONFIG_DRM_MXSFB=m
- CONFIG_DRM_IMX_LCDIF=m
-@@ -1654,6 +1655,7 @@ CONFIG_PHY_NXP_PTN3222=m
- CONFIG_PHY_SNPS_EUSB2=m
- CONFIG_PHY_XGENE=y
- CONFIG_PHY_SUN4I_USB=y
-+CONFIG_PHY_MESON_T7_HDMI_TX=m
- CONFIG_PHY_CADENCE_TORRENT=m
- CONFIG_PHY_CADENCE_DPHY=m
- CONFIG_PHY_CADENCE_DPHY_RX=m
+diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+index ece2b637cd41..dc26e2a9871f 100644
+--- a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
++++ b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+@@ -36,6 +36,10 @@ properties:
+               - rockchip,rk3576-mali
+               - samsung,exynos850-mali
+           - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
++      - items:
++          - const: amlogic,t7-mali
++          - const: amlogic,meson-g12a-mali
++          - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
+       - items:
+           - enum:
+               - mediatek,mt8195-mali
 -- 
 2.56.1
 
