@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151337;
-	b=bBLfRtyRG72ODT0ApYclTtiPpZaN8GziaGQ/pCg5AR+cSELouK9JgoCegqbJw+lgovi4
-	 JLM/ZR70BEx9LhWLSv57/glJqJfOi9QLFtBuBPYLUsO8uLyNJ1HRZ//FG7LfkvxdTJCul
-	 sEYCVUbNjLEOZ44ijLqru1J7ZHCYTGptahUrQGJGrMSWwB69rO2S2N+zQ7A7EoW0OiW80
-	 T1pvisikP3lLVhz5j3OiJRi8NDSc8rH17FS077w3gxPvBtgTn+fpH5NJ9nzoiRGfP5Rzm
-	 5ZzmDpUssz8Zn02jxcmqiojufl2lCsZ5qfPBiRZXXyEcldSKHM1fAtI0pMAJPzm8NBg==
+	t=1797151393;
+	b=o9gqIP0icQoTqzINSLStyTFSCpau7p+d5PSnUyvFEfM+eEBDWaKnKn3ORsIcHP/FOc7k
+	 hGjA68eNnay+60hPMYnYch60Fp1VG8DIUZyQ1MookifXgQtH6h3vK0W2RuaRxGaQiBy6K
+	 6rsm23eL6jLz0Gyj4p8wQmJYp7jvo97UYBjNNBRFKvC4mY3lTZE9Gdb3gPnRc86rbU3gl
+	 EVS8eN02kbsKg6ZCqy96KMGPe9wK1m9k45y2oqkFOj4VVD6yi0WafGTtQLw8dQvFi+a6V
+	 ODA/N0D/JJSHUaXHe+Bs72STNlipQniVnEd70keuczSejxdppl1tetdtY9oYfw4dSKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151393;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Y9f89GcuSoW5ZwUlTHd+vC+yjmIiINz1q5NSJ+jKCcw=;
-	b=zrNFZ1hHE2exCP/7HzMp1qJ5Csn/8jv2SPCxrRhLO2KCpUHw6st93nmfNav1FPIrsA3j
-	 5BNCgxLXvrsoQ5oQcKcEVvIkyN0LNqrHAX6RjjodST9gVGWoaiX5FqykzouN+h8jPLQK2
-	 x5NYE7jEi3ouQWA8bf5FO+LU7dbRdfDmgiFO0qrnlalQ7DvNzPaMw/EjPKLrIBFsAMx02
-	 A91a548XYJJwWXsLCVTcGYNskoVBDbi194qv9AgyozzrTd7HX6MbpEYIP0ZPQveiEXbQ3
-	 P+o1UpFui2tDDm1HMd//Ach00QSK+cg6t5ZVRFzKf4n0qMrkkez1VUfnml+ppMEzT2g==
+	bh=B+qh6yniu06XXteTgp5HVknNotF/JlF/SdDLCNZOJ04=;
+	b=jWUtD0Qq7+NPiz3sYn1cKKm6u3XeuIwu/wpsb0IjKsPLuyBUwTmdMtcdebBnZ6uWR4Tb
+	 AKdsIk+ZBZxCKy4AsP3yOBGvCy7nUSOmHuj8NaCNcHZ8WCHsJSI/IFZmRPNPxsBxD6URg
+	 sw504xm0zE5mPQ1NpGDLVz4Hut81oBDnqetCUOf6BlhDpGOjMPvy/zN15euzRCdUTL0H+
+	 cKu61VAweJ8PU2yH7w/em/emjoqfpzSE8bgsr+e59didTxCegq35+MTckKh7mbEfQXcUQ
+	 8pugWFWGdH3YuADMRsxHqKCHMPn9RE6E0hCdGUW53AqH0k5wvhzQiQTKpaeFJosoJCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dF/654Ld";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwDKDj2a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFADB606A331
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF82C606A331
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF/654Ld
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6B01F00936;
-	Sun, 13 Dec 2026 08:42:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwDKDj2a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D381F0156D;
+	Sun, 13 Dec 2026 08:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151336;
-	bh=Y9f89GcuSoW5ZwUlTHd+vC+yjmIiINz1q5NSJ+jKCcw=;
+	s=k20260515; t=1797151393;
+	bh=B+qh6yniu06XXteTgp5HVknNotF/JlF/SdDLCNZOJ04=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dF/654LdYLs0vUQI7azQVCxxRfEwBps3fk4Bxqah5rd2L83eywLyFCavcYsLIgcwe
-	 6D+2hPgaqc7ZlTyNA3uozXn381MBqJMWimjUzhtU58HUWBUeqxCOOQPoxGJmWIQE5I
-	 gipMzjA4J8DxH+KFa+QKpD+Oa4wWWqa1WZEUfeUkRuK/sHEUB0F6pNw5rZlUlgVPF8
-	 CetV/K5R4OTtvqlBMmTzkeo//7H/5vFbzoOIo6HoAZvClGOEp4UQfovk6q9Y6qPFys
-	 3X6F7r6/nZvPgjgAHcLQAL6W5yRGx+SHn1bzOiBYXxd6xq5cZR96oiq+s+AhXcQuU+
-	 sjmeq949JFROg==
-Message-ID: <sashiko-outbox-266445@kernel.org>
+	b=RwDKDj2ag5nqFdxhMh9L8n9x1T+Qbp23affT1C2HIvWMJaxuSEf4zevF5HtZDjfOU
+	 NkIQNowf2DfwORM7F7E/T4Lh6TzE9s+gmDxOYPbe/qVccMiooa7oA2KKet8D6q+MuK
+	 jveXo/QNdvPJ3Sf7EbuCKmwRVemsk4I69ISKzPyrvY31modr+LczlEo+oJq04cEnoV
+	 v94CSNIejDa/6uwqaST8GwoWl2O3u7mwNofNh7lYqTLrbPgiMmrY8/DjM8/rQ3KQR6
+	 iJiUFzsrDErOLEd3m/kE9iDOl/HdtxRO518UHbTZVuBeD5d+94E9m6CZZHDMhWfrrY
+	 D0ll+nQWLExjg==
+Message-ID: <sashiko-outbox-266451@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: cpufreq: mediatek-hw: Allow three
- performance domains
+Subject: Re: [PATCH 2/3] dt-bindings: spmi: mtk,spmi-mtk-pmif: Add MT6983
+ and the RCS interrupt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
-References: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
+In-Reply-To: <20261213-aries-spmi-v1-2-1a034162f18d@yahoo.com>
+References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+ <20261213-aries-spmi-v1-2-1a034162f18d@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,51 +61,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:42:15 +0000
+Date: Sun, 13 Dec 2026 08:43:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: cpufreq: mediatek-hw: missing SoC-specific
-  compatible for MT6983
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] dt-bindings: spmi: interrupt properties ordered before clocks in
+  schema
+- [Low] dt-bindings: spmi: wrong RCS acronym expansion in interrupts
+  description
+- [Low] dt-bindings: spmi: #interrupt-cells omits description of the
+  three cells
+- [Low] dt-bindings: spmi: missing else branch forbidding RCS IRQs on
+  SPMI 1.x
 --
 
-commit 035a00303dd764c6bc494a1e208d39c0156dd51d
+commit bcbdd75d0b61ac935b187212d20033e7527ff08a
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: cpufreq: mediatek-hw: Allow three performance domains
+dt-bindings: spmi: mtk,spmi-mtk-pmif: Add MT6983 and the RCS interrupt
 
-This commit increases the maximum number of reg entries in the MediaTek
-CPUFREQ HW devicetree binding from two to three to support the three CPU
-clusters on MT6983.
+This patch adds the mediatek,mt6983-spmi compatible and the RCS interrupt
+controller properties to the MediaTek SPMI PMIF binding, requiring those
+properties on MT6983.
 
-> diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-h=
-w.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> index d0aecde2b89b1..3cb32c1a84b81 100644
-> --- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> +++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> @@ -20,7 +20,7 @@ properties:
+> diff --git a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yam=
+l b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+> index dc61d88008a9c..8f61a3b7cd264 100644
+> --- a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+> +++ b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+
+[ ... ]
+
+> @@ -37,6 +38,19 @@ properties:
+>        - const: pmif
+>        - const: spmimst
 > =20
->    reg:
->      minItems: 1
-> -    maxItems: 2
-> +    maxItems: 3
->      description:
->        Addresses and sizes for the memory of the HW bases in
->        each frequency domain. Each entry corresponds to
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Remote Control Slave (RCS) interrupt, only on SPMI 2.x =
+controllers
 
 [Severity: Low]
-Should this also add a SoC-specific compatible for MT6983 instead of
-keeping compatible fixed to const: mediatek,cpufreq-hw?
+Should this say "Request Capable Slave (RCS)" rather than "Remote Control
+Slave (RCS)"?  The commit message and the MIPI SPMI 2.0 specification expand
+RCS as Request Capable Slave.
 
-Keeping compatible as a single const prevents MT6983 devicetrees from
-using a SoC-specific compatible as required by writing-bindings.rst.  It
-also prevents per-SoC reg count validation and leaves the driver unable to
-distinguish MT6983 from earlier SoCs if register differences arise later.
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: rcs
+> +
+> +  interrupt-controller: true
+> +
+> +  '#interrupt-cells':
+> +    const: 3
 
-Using oneOf under compatible to keep the legacy mediatek,cpufreq-hw
-alongside a mediatek,mt6983-cpufreq-hw entry with mediatek,cpufreq-hw as
-fallback would preserve existing devicetrees and allow per-SoC reg limits.
+[Severity: Low]
+Should #interrupt-cells document the meaning of the three cells?  Neither
+spmi.yaml nor this schema describes the 3-cell format from the commit
+message (SID, slave interrupt number, sense type), unlike the sibling
+mediatek,mt8196-spmi.yaml binding.
+
+> +
+>    clocks:
+>      minItems: 3
+>      maxItems: 3
+
+[Severity: Low]
+Can interrupts, interrupt-names, interrupt-controller, and #interrupt-cells
+be moved after clock-names?  DT binding schemas follow the canonical proper=
+ty
+order with interrupts after clocks, as in mediatek,mt8196-spmi.yaml.
+
+[ ... ]
+
+> @@ -60,6 +74,18 @@ required:
+>    - clocks
+>    - clock-names
+> =20
+> +if:
+> +  properties:
+> +    compatible:
+> +      contains:
+> +        const: mediatek,mt6983-spmi
+> +then:
+> +  required:
+> +    - interrupts
+> +    - interrupt-names
+> +    - interrupt-controller
+> +    - '#interrupt-cells'
+
+[Severity: Low]
+Does this if/then block need an else branch setting interrupts,
+interrupt-names, interrupt-controller, and #interrupt-cells to false?
+mtk_spmi_irq_init() skips RCS setup for SPMI 1.x compatibles, so without an
+else branch dtbs_check still allows those properties on SPMI 1.x nodes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-cpuf=
-req-v1-1-301f6418863a@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-spmi=
+-v1-0-1a034162f18d@yahoo.com?part=3D2
