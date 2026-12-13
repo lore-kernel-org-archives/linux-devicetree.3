@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178516;
-	b=lrBrABgGu0j2nXtq2FN+Q98QzqSA9riTbm6HRow9WTHfnECAwQ+EENsdzGmoiKB1Zi0s
-	 tT7DWG7tIBH0rwh1g4PdCKbng4qcIR8eikBY0NjauijFSow34d6S07D2T5uXjPpctNnB6
-	 oz+qLKR/rz7ZzFjsPzIB7MNaV6Xi0PmGzukIrEClneMbcPQFgx3f2kutuur6mZASDxMw2
-	 LG7mxztArufD8/OmdHajYiqdJyXfID3K9UPD7tQPrBVmrvpb0UTCIpzxbQIOWpFDmy8Dr
-	 8b0EQXUlwyOZp8XkeeQ5b3VxebealzvoEi6it879zsMbEzW5+/N2ac1i66IuA5DPx2Q==
+	t=1797178519;
+	b=5YKqC4cIvsI/pAIzjI0Tf5S6nmT35LgdlkJ3UpeFPgEXA6lhd7dmvei9eMPBorsUqXt3
+	 eTYF1n2rY21LgKfjuP2qYCCiOO2tv3nMuGiC/AKj479OaBPa9Q6IFAQ/4tpQeNwO++Gv2
+	 5VXuOo6loITDpVIVmKjIrCNFF2XziRhDg4NOcmBNr50sPdLYacT8j+j+b0RChMMpsoVeE
+	 H4/v2R6Xl1hVO4rXK0S8CEDX9D9W0LHiDK/rFKMxJ1cfcYLUfJUNwOh0fnkTfqWCbR82p
+	 djLQ7uC/323vDb0uzT5SPIcLimAXPMfQOQBTw0Tfp5AawHOAglRp4iS8R8MYjqOGxZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AtC4U1RwCx2FA8DMPqT6DqM/Xemr2+LkVCT8f+KzEic=;
-	b=Zr0Y9Yvn4J5pWbk/raroLG174Fi3T1rTDGCxhbX1Y2+dtgLb7GGOu6VhT7kVf9tfh+46
-	 ej2IhDHlveXekiTQ1qd5IjmSO84X112CvzDrUP/yRuE+7uu50yTusO259ykQYaesb3hM3
-	 gNaLORhdsvn8vvbpopOgj6Oxi5+R9cxijhrB0sjVf5NqFehXr8slFMak7N/Fo0sOfoTCk
-	 jMJA8AJAREZpACRl2xnAviGE7j5+J/OcMGT6qv7sEtx+b72isywNWkfEyZ8169h2WmhCb
-	 9OZMeJ017u+dgs4TxvLVZGN80OtH+yc76PDtgH7k3iNUyvWkNaLryEoiRNoMIOrHryg==
+	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
+	b=HMFxqhXxZninonrC0bXFblpVKHC0sFgM3NeXF6U5FERoaCZiWj6X2Z1UnstCsdtGo5tU
+	 iq6vL5cvuLySHglkKRwgmk1kvd/9WEFi1zeJK9ZVbpVY5mUM6j40ArnLoFybadpHzdJ0e
+	 eT8hGB6JxNvRG4e6dYccOnkghVHk0Tz/thuhqJeMTwCWs+N/WDxUhm03XLB8LGE/aiMHy
+	 JR4+AKZtxSALmyModsUPt5gGOVBQ6s+DePgeY5oYuaWV5l99xzYpdtimygX+HV7AMrPWb
+	 qq37zpAi+TSiGTcfjbp0dV24XxTvlM35fWqBH5JiFr4tU3ycKP08wc+TFSJvOfpxz9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W18pgA/P";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A52606A68E;
-	Sun, 13 Dec 2026 16:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9FB606A6A8;
+	Sun, 13 Dec 2026 16:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W18pgA/P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44DDD1F0156A;
-	Sun, 13 Dec 2026 16:15:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C81Yf+fW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD321F01568;
+	Sun, 13 Dec 2026 16:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178515;
-	bh=AtC4U1RwCx2FA8DMPqT6DqM/Xemr2+LkVCT8f+KzEic=;
+	s=k20260515; t=1797178519;
+	bh=jpcWSk0MKOeq9YI2u56isDhm9sZSoGoj5ZGZqXyq3r0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W18pgA/PlcPHpWEHn5NFNaw7Oa3W1YgbR0MMimsW2WFy8oHc7E4X+lceLk5tmSj4K
-	 ixCWPvW/tjQfYrwYJwWIpW6k6UyP5qcerFCYOCLaazDQMZvjpK8CU/F7tIG1f8eMvz
-	 8rGJkEPQ4lkRKp+ugQsm3JvA4WkGt+UdSa5MEi1ZnUezcIweEwgyzTTwggao/bK3X0
-	 XpJKi/oEutnaFQ4xRVmPGsZQcC8FEJ/BUhEdG5nrUCGIgEhij219+ADVLgbI9h/QKD
-	 buvW6ok4gpGlm7bRe+SKI6nB5PCZqy0hYpe/BRL0zIL9n1EWiMl3GbHmhcF4vdBDn8
-	 kWAv6j8EvHVCg==
+	b=C81Yf+fWn140mvQVxRIzrQ4Uw9HoTcqe4zLU+Dp/A0tqa9HpXM6oC5PDxuhIFnMdE
+	 Fbf92GgyExaCTXNmqbIO17D1DuGH3onfAbZXjztFTZMqrHLplEJ/r2T3MbxfNDcOXT
+	 zJIEPHXQDbHZdDHnlTbphaB85qKs2uDVlzdKcqdtYDBft1lKH2dx/Fhp4GX1ZZSgUz
+	 xqYiyaSmVg1YV9q1tiKligCKOFsvzLCRbXPPkkrs7HVEuYZEuz07YZYNdRhZ81m41H
+	 fKwKWseZpAN9Ypd8wEsb0M8IkFSmzAkSQg42b94vJBlP7Wiwfsf7iHoh/CDtYb8eZP
+	 eGsW+a0vsHbDA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/3] arm64: qcom: sm8650-valve-deckard: enable Type-C controller
-Date: Sun, 13 Dec 2026 10:14:47 -0600
-Message-ID: <179717849263.1234987.2247299785506698758.b4-ty@b4>
+	Deepti Jaggi <deepti.jaggi@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Fix SA8797P and add IQ10800MD SoC IDs
+Date: Sun, 13 Dec 2026 10:14:50 -0600
+Message-ID: <179717849294.1234987.2318752855442362191.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261125-topic-sm8650-deckard-tcpm-v1-0-4af33e89ea9e@linaro.org>
-References: <20261125-topic-sm8650-deckard-tcpm-v1-0-4af33e89ea9e@linaro.org>
+In-Reply-To: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
+References: <20261210030358.754233-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,21 +71,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 25 Nov 2026 12:54:05 +0100, Neil Armstrong wrote:
-> Describe the PM8550B OTG VBUS boost and the Type-C port controller,
-> set a regulator as always-on and enable the Type-C controller and
-> PHY on the PM8550b for the Valve Deckard headset.
+On Thu, 10 Dec 2026 11:03:56 +0800, Shawn Guo wrote:
+> The Qualcomm Nord (NordAU) SoC ships in several SKUs, each reporting
+> its own SoC ID through SMEM:
 > 
-> Depends on:
-> - https://lore.kernel.org/all/20261125-topic-sm8x50-pm8550b-tcpm-v1-1-f54040ccbbaa@linaro.org/
-> - https://lore.kernel.org/all/20261120-topic-sm8x50-pm8550b-usb-vbus-v1-0-bbda7b708359@linaro.org/
+>   - SA8797P    648  default chip info variant of the family
+>   - QAM8x97P   690  Snapdragon Ride modules (QAM8797P/QAM8397P)
+>   - IQ10800MD  798  Dragonwing Robotics module, e.g. on IQ10 RRD
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: sm8650-valve-deckard: add Type-C connector
-      commit: 19df9f9a7a7bedaf910d1dcdba5494b3eab2ef3f
+[1/2] soc: qcom: socinfo: Correct SoC ID for Nord SA8797P
+      commit: be21147c09f9cce8829c6cb411af345da69f75c0
+[2/2] soc: qcom: socinfo: Add SoC ID for IQ10800MD
+      commit: 3e52c22f16a55615369102fd385c98c5011d1a61
 
 Best regards,
 -- 
