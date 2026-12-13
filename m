@@ -1,77 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182153;
-	b=MG/ptFmNiZIvuNE4LM8yVwlzm0RU+XJMxOn7wG8nCWVNUsJ7SxEKnBIyFaYWOp8dpjxY
-	 i1kk66evXem74fDrH8PLpqkEvhUVJMadlh1ib2n86y7YUTqpvXVF6BtFz5b+nM4T1mxtZ
-	 3/3vNMYzBUjCa6VLZmJmu9C4IdTllm4fI2MYOCYCuO9XdJYDFosksQvWivTxl10XPj3Z9
-	 DY5UwewHWnLMI2Pid2FggktqEgRXlKBmDe2/ERY3JwgDMcH6O67DZT3tXG4IqiaFqDD5g
-	 VugykMn0viKD4Br90QYBlASFe/SfpD4Pt13XMXE6gA5UmjSxL63Om4DWajnvY0Fk9Zw==
+	t=1797182275;
+	b=iWmqpktbOZJ2hosU7dtq8MWGMPXpiTJcBXMstU41vu5b3ZS+++0Pdmmd8QaSziTf1jE9
+	 rRQSzlg00fB3IqJuxELj4CHjzZBptZe6Q+UjBgKVExSVGVk1s3impHleTXqB6e8XSz9Wj
+	 p104XaaE+QDJyEptcx4ZpnYYXdWMeutJKjny7QkF0nvGEzMzlhlQYKaiKULdwrsrEVtC1
+	 P/d3p3am/htbOpNu8nUW6FDl4/S4SwdIrN856S2mAep3mvBuUkSwAEjur2FfyNlD6MElB
+	 3smI5+2bBrbpmAyo33236m3o3aLbmljSIv7/7VjaR6NjCt6ix5LH6cgO4Xdc+G2E4wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182153;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HWWOlWdOf8hbIPGNSd0wm81wIQjSCIHMwLpRB0Q3pDA=;
-	b=FzmfDz/sxgt0fJ1px5rur8nRtX+gXJPxUsB9h+eP0Xji34p3BhNCxLxRTOy1EniII7Un
-	 fAxKhcwTY0Jtsn9srVYj6cVH3fOe/OaJQEF36zoHlpCPiwbMyBO9n2N0pYhuwmNpwV69Y
-	 TXEwjDrDTfCBgNVk3v0QzRCdYzxZLrBfAvm3Gaz59TdlS3zUn9Gzbh3x5q1ATi2VJDjEr
-	 qewMJgHkPzA/v+ZzUFI+m/hJgCqYCaYA3vVB3Ce7TcaTxvV8DcEl7wLixiZg9PjPT0O/0
-	 lKyTf0hYWy1alge8aZ/6rrpO6yP++GreqZFog9oqLlsjt9yxr6VbFh6VkSC6uC5BXtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182275;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6oFk8epAcQ6r9wBKOcWZ8OGkjakwIYOwGGp5nvJxs7c=;
+	b=PnYjf6x6R3DvPJOBvdXeF2MBFb4ZTCUvLdzG/QmnrQ0m18CBu47OWennIuoWeGyQx7hO
+	 nVt/3Y9l4PX0DhKdAqPQxdyfbrLaCmyiglJ4vUhwjY7xIvZSte8hZDS/BdIn73TxL4ZzV
+	 OfyipkVH4OKX6kc4oAHGg3RJbehyHb1zkCOUgVToTFAHwTghpq6/yh+4tezi2dICWECYf
+	 tMlouxtl7gXOkrBRyuZwUlJca/a/2tsEVpas66Oolz+72IHTS5rR0NyBUjxY9wfchcrv1
+	 ebNkJAiMR3Rq9BAw7cY1MWPZedfXAd3/Ag6uDTjcOBUostV41uv7FZ65ue4RB4pOrVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USKUVGXY;
-	arc=none smtp.remote-ip=91.218.175.207
-Received: from mta0.migadu.com (out-207.mta0.migadu.com [91.218.175.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pw9It6XC;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED6D606A6AD
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:15:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED6D606A6AD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CC4606A6A9;
+	Sun, 13 Dec 2026 17:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CC4606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=USKUVGXY
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=y46gpetrACjbiBb8S7+rAAC37XQx0M5lRpPdV74LQAY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797182145; v=1; x=1797786945;
- b=USKUVGXYRYjscE/ypK7nUcHttNkHHIl7RLz7Uv1plQmZDQ02ICVuo+0jYUTdeaQF5o2aWSKB
- fNRq0CCwU9JZxElWOnBD9xggXdRlpMaO4CnbtTmzwduNh2pOeVrhcYDExb/8CaZKUvIzeBvQ2cb
- S9Hpi15WsLn+Nomms23vITOA=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1b1981856d1da904;
-	Sun, 13 Dec 2026 17:15:44 +0000
-X-Mizu-Trace-ID: 1b1981856d1da904
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stanimir Varbanov <svarbanov@suse.de>,
-	Andrea della Porta <andrea.porta@suse.com>
-Cc: Stefan Wahren <wahrenst@gmx.net>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-hwmon@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pw9It6XC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=6o
+	Fk8epAcQ6r9wBKOcWZ8OGkjakwIYOwGGp5nvJxs7c=; b=Pw9It6XCtecBTTGAju
+	cjMIv6haUJsRFlie0Vs3HFhGEaSqVifo0R360cMI2C1qgpDb8gAROrRTDu4nQzeQ
+	WR9n+4iSubknbcZtpag6LQJl6hnrjKphXdpuBeXThvDe3nQlGrfRyt5ivBaw1ATB
+	BqpEBjx461jlOyc4cuepDeO6M=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3nzgs0x5rg6ujPQ--.29326S2;
+	Mon, 14 Dec 2026 01:17:33 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH v2 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
-Date: Mon, 14 Dec 2026 01:14:34 +0800
-Message-ID: <20261213171445.85910-2-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v2] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+Date: Mon, 14 Dec 2026 01:17:31 +0800
+Message-ID: <20261213171731.26596-1-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,117 +67,125 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nzgs0x5rg6ujPQ--.29326S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur1kXw1DuF47XrW5XFWrKrg_yoWrtw1fp3
+	W3CrWxWrs29F1YqFn8Xry5trs8Zws0kayDuF1DWFyUtw1UZw1jkr1ftFn3Gay5JFW5C3yj
+	9Fs09rWI9wnrAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRnqXdUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6Q1iZ2se0y0PBwAA3i
 
-From: Stanimir Varbanov <svarbanov@suse.de>
+The TX SoundWire controller at 6d30000 reports one output port, but the
+DT says zero.  The driver then logs a dout-ports mismatch and configures
+the ports from a table that is off by one.
 
-Add a binding for the ADC in the Raspberry Pi RP1 I/O controller, a
-12-bit SAR ADC with four external inputs and an internal temperature
-sensor. The binding also describes the ADC interrupt and DMA request,
-which a polling driver does not need.
+Fix the port table and, because qcom_swrm_register_dais() numbers the
+playback DAIs before the capture DAIs, move the capture link from
+<&swr2 0> to <&swr2 1> on every board that uses it: sm8550-mtp,
+sm8550-qrd, sm8550-hdk and qcs8550-ayntec-common.  This follows the
+sm8650 port fix (commit c0bec4b58b8e) and the x1e80100-crd DAI fix
+(commit 74de2ecf1c41).
 
-What the external inputs connect to depends on the board, so the
-binding includes #io-channel-cells, which lets a board describe devices
-that consume them. The hwmon driver added next does not provide these
-channels to other drivers, but an IIO driver could, without a change to
-the binding.
+Fixes: 61b006389bb7 ("arm64: dts: qcom: sm8550: add Soundwire controllers")
+Tested on the Xiaomi Pad 6S Pro (sm8550): the mismatch message is gone
+and playback and capture still work.
 
-Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+This change was developed with AI assistance: the analysis, initial patch
+text and the device testing were done with an AI coding assistant, and the
+submitter reviewed the result and takes responsibility for it.
+
+Signed-off-by: Yong Zhang <zy349931@163.com>
 ---
- .../bindings/hwmon/raspberrypi,rp1-adc.yaml   | 65 +++++++++++++++++++
- MAINTAINERS                                   |  7 ++
- 2 files changed, 72 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+ .../boot/dts/qcom/qcs8550-ayntec-common.dtsi  |  2 +-
+ arch/arm64/boot/dts/qcom/sm8550-hdk.dts       |  2 +-
+ arch/arm64/boot/dts/qcom/sm8550-mtp.dts       |  2 +-
+ arch/arm64/boot/dts/qcom/sm8550-qrd.dts       |  2 +-
+ arch/arm64/boot/dts/qcom/sm8550.dtsi          | 21 ++++++++++---------
+ 5 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
-new file mode 100644
-index 000000000000..6756226c97ab
---- /dev/null
-+++ b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
-@@ -0,0 +1,65 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/hwmon/raspberrypi,rp1-adc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Raspberry Pi RP1 ADC
-+
-+maintainers:
-+  - Stanimir Varbanov <svarbanov@suse.de>
-+  - Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-+
-+description: |
-+  The RP1 ADC is a five input successive-approximation ADC with 12-bit
-+  resolution (ENOB 9.5-bit) at 500kSPS. It has four external inputs
-+  and one internal temperature sensor.
-+
-+properties:
-+  compatible:
-+    const: raspberrypi,rp1-adc
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  dmas:
-+    maxItems: 1
-+
-+  dma-names:
-+    items:
-+      - const: rx
-+
-+  vref-supply:
-+    description:
-+      Reference voltage regulator 3.3V.
-+
-+  "#io-channel-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - vref-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    adc@400c8000 {
-+      compatible = "raspberrypi,rp1-adc";
-+      reg = <0x400c8000 0x4000>;
-+      interrupts = <52 IRQ_TYPE_LEVEL_HIGH>;
-+      clocks = <&rp1_clocks 30>;
-+      vref-supply = <&rp1_vdd_3v3>;
-+      #io-channel-cells = <1>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ffbaf454866b..be47745c7f22 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23461,6 +23461,13 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/media/raspberrypi,rp1-cfe.yaml
- F:	drivers/media/platform/raspberrypi/rp1-cfe/
+diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
+index d567708f1..c48011f25 100644
+--- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
+@@ -241,7 +241,7 @@ wcd-capture-dai-link {
+ 			link-name = "WCD Capture";
  
-+RASPBERRY PI RP1 ADC DRIVER
-+M:	Stanimir Varbanov <svarbanov@suse.de>
-+M:	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-+L:	linux-hwmon@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			cpu {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
+index e75e3b878..6dca8c59f 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
+@@ -239,7 +239,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
+index 7b191c955..269dda830 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
+@@ -146,7 +146,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
+index a3ab0bd3f..cfdc8786d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
+@@ -164,7 +164,7 @@ cpu {
+ 			};
+ 
+ 			codec {
+-				sound-dai = <&wcd938x 1>, <&swr2 0>, <&lpass_txmacro 0>;
++				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
+ 			};
+ 
+ 			platform {
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 03f6d40ed..8d3a10de2 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -3450,16 +3450,17 @@ swr2: soundwire@6d30000 {
+ 			pinctrl-names = "default";
+ 
+ 			qcom,din-ports = <4>;
+-			qcom,dout-ports = <0>;
+-			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x01 0x03 0x03>;
+-			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x01 0x01>;
+-			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00>;
+-			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff>;
+-			qcom,ports-lane-control =	/bits/ 8 <0x01 0x02 0x00 0x00>;
++			qcom,dout-ports = <1>;
 +
- RASPBERRY PI RP1 PCI DRIVER
- M:	Andrea della Porta <andrea.porta@suse.com>
- S:	Maintained
++			qcom,ports-sinterval-low =	/bits/ 8 <0x00 0x01 0x01 0x03 0x03>;
++			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x00 0x01 0x01>;
++			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00 0x00>;
++			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
++			qcom,ports-lane-control =	/bits/ 8 <0xff 0x01 0x02 0x00 0x00>;
+ 
+ 			#address-cells = <2>;
+ 			#size-cells = <0>;
 -- 
-2.56.0
+2.56.1
 
