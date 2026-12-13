@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180663;
-	b=fypoakg23e4CSP3ArB6ykwo+5ocgXwhiLNxsrFpSCxiC5xKSykScTbo3hEekr6NbWdKf
-	 kIJnN7zC/Z5IrFVqQEZIViq4NAfRIKDtKGeJlrfcoVEyD39Z7GyAZjrlweTNgGx/2xCwy
-	 I6BzGRF/hDt7tT6NmGtBVv/eNs3/NbTW+AMM4ICNndFdsjSktzXgGBVf7WU6fImjYLp/d
-	 EHisRVJG2/2bdIQ3JdjRW02XApJ0yWuF88O06OpU/Hh/fiChE3/lQJh/qTakNZ/WHav28
-	 yoVEQSV4PhmJBKwx0wE/CilrmYWe3Wl3fcPoXoZ8rVN+X1cmvB4IQBktPXZWBJWgnyw==
+	t=1797180665;
+	b=gvFqc2oTy43dnm2bA8iDF21ZNqCk4QaXU4fCfyKPnzpaJKE0BqBTLf/Y3l9uTi5xGDtN
+	 gfDhn+KV3kgtwC0Ie7w6IJdL26szy/0viUMZ6POSJyHHpd0GZHS+1fbX3H1WPLJ1OtBuM
+	 zDoMdq7hgcfDQ2nucX5WQOaaASfOANyuYo7hgZAgrpDlZnHMy4J/z/5PyxObVnpqmGsNk
+	 JMIiZYxMIaFa8O6e3alA1dkoAn++jLO4LNCJKFv319LNgHxu294CyDn6RqMEBGgeQYiPI
+	 vs1hXv2e24JUDBjsVNT2rpvhNzL9sPNDpWqYo8vBEA93IKH9w55Fz5IZXUUZhsCJP8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180665;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=;
-	b=MgMhwvveFIu7seO+gGoxB9y40+43MaJdlnqozCL7KXsm+g0DX/I+RvZ7ypyYo2wKb1EO
-	 6hd5QM6IVzdCNGImv5VsEI2UjKnrFTHgpMuXcGr/jzDoMj1Yaf666yhKU2j7urH6v5h4D
-	 t6Z79Ez0/scXny3zndnCp0r20uYtrA3PgCH2yKkafQShIiy9vZra5WEKnRTDU096ZIS91
-	 5zK5RVxrbZoUVedQPcK3EnJUSq2iZWtW8vufmleZu4Fzlx6g1vHiz40oYXBU8r9MTjw4a
-	 kC7oyc1XZcKTCoZrqWTUwSCE4DeA8bypafjFoH3aCMXljpwWTBuPo0sgpwyR+c0EeQw==
+	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
+	b=olOV2eWxWdbhYdyGB9Cr40CN5zgcOO+AXHf58aBCXrHkncNtmo2En1vv8elh6QnVMQt+
+	 6lMgnu8qhOpe6Ud28hTo2v/59t69+AcqYHAEpAe9Iqk5PGNITkNntdNe1Z36cwuCLFjo5
+	 jqZxsefXDeWDrHIs6v8vEzP+yjz4scOwewH0h/W830Bc4aIM1H4fd1kJuuXbA+tr0EqzX
+	 +xCzbYiTXuuGHfqveZXzJ+wh1MnLEvYxEWOTWYNOOZMjMAVtjeAvFqfTeOOdPOyvZTs+O
+	 z4DxOj6ZF0nJHk5ZnUVUcDdEwUzkZOjHTMwe9dg6+y/IRkVpm+OPfebkOrY8eq/U8+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7BeQra4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFDSrhhb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC7F606C7F6;
-	Sun, 13 Dec 2026 16:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711CF606AC53;
+	Sun, 13 Dec 2026 16:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7BeQra4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFDSrhhb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180663;
-	b=M5+/9SvR8MePU07835hkrUt3BqzvKKukC3bReSAu0TiyX0pXaL4p34tctsGr9PbZKsRg
-	 1HsShObzQwrHM7xPrPsN7JdjZKd3omxmaY/nM5rPSBotCfILtdgPkQ8ls24h0DH0GjypD
-	 P7d7xfJKVX0DTYVWIuw31fFyt/DBL+Y9kmK+o/5yqJZz6Z5qUl5I4zu62K796giaup6uK
-	 jR9lsqOwSMCfbUW3cBxpv78rbOUCMwjbpi1O5nfvvQ3j9nUGlAhcqw9EHvA4jFwl/rbR2
-	 uG2PRn4sVP7BuW2JEdDC26UhF3PpqY0L90HVW46Ux5TiYsnkqwy+V+5O6MdRPHxlrcQ==
+	t=1797180664;
+	b=O3PhTD9oG8D/wy92wXH9TK+8zMRk+3UyGpbVeQu2wRfD4HFNUtQ3UkgZOoOyItBpBjOw
+	 kv68iXaz7vFz/RT2MPsRS2XtOJ5ksdpvn1WLdWYaJFTTz9DFsur0GcKSoTliVNJJQH9lm
+	 qvIX7yz2S7Fw8/UFIrPa6gum//ptwyQPe83tY/KetS5CQsuHHLD5VArOuNUk3057Ha+4W
+	 LCVdn5kcumHp5ZdgcHiKEvD2E/MYVusgC02FAxrDDEJ8Gqk63g+TsQswGQ1sd8InL896b
+	 oFCKogXCNgWkelRTJYI6UcMDRRM/zqbUO0btRGBnIMpEZKgBLrWNgxK4IEex81JgCSQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180663;
+	c=relaxed/relaxed; t=1797180664;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=;
-	b=j2x/Ip1NVKHSpaVvcPsXFBAE82TnZW8dYENU6noXvk6mgBrj4zrUcSQGdu63t3hf5pYu
-	 LAFVg99XRfCUjZnyhuqjqirArpTVX90NZlf9F3s5dGmo4c+Tt233CaaW8DvNpT/LKbzTG
-	 v8EzRKFKqrjH//0BDKHMLuJQBirrPldrMyfDXjjA0lWgyczlryEdbkWMLrZWrs1jzuKkh
-	 I/vaqNsRk6s6QA9ncdje0M8NhXAXccbYEwUh1b3xOBhUI74pjaI9XTvbxD/py/+3GLgZC
-	 l/Vd0Ap32GdqQX27bBlLRkAWB4DTwH0HNJHKYSH/IYmH7Wm5XXRjSIKrwN3WU6xhoyw==
+	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
+	b=FSjVvRESzZ5vBpq/Y2dkKu9BMVPsxRiPLa5EYPUCl7O1vWpLTp974d60Rq3WKZIMjWJy
+	 JQ+SaXuyBZU0b5HBZFuA3VgSJ0TT1m6EzhsUHGE+uUNV+HC63hP60IJFGlejQHl5ochg1
+	 f48h6zMO+yOvO5dP1JiLwXEwi4pqIPAzBwProlTqRNOIifAcKsbLl7iKqptuxozjsslhu
+	 iASgn8EnLajynU8GUVeDlcMT64KItabPPqeTdK1VQPcs1rszRBJ2rdkJCCS+8hgr3cJdU
+	 Ub4QknZgUEQ2pfTzUS22SLnwJDN5JkAY6xv5Sm0G66jRNHkPHx2ZMPv8/C3yPpozfIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DADF1F01569;
-	Sun, 13 Dec 2026 16:50:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CC2E1F0156A;
+	Sun, 13 Dec 2026 16:51:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180663;
-	bh=YaAJrevMgGaQ8qCiLCYRxSSyOxzR5re3qTbpSweEUi0=;
+	s=k20260515; t=1797180664;
+	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=c7BeQra4weCw1hVGI5mayfOTdg17zAMPi8Imo2pbibjql5I1qbtJfHpVDooUbG9nq
-	 RLOeZk7ajGU4QPtHpMgfvpRhA47EOAtFLyJwtKzBPYrFrpFrJohQivGn1W6O8NtWSl
-	 eLApCXUY0wPW4xlLaycvDcA0ziptyfug2AU/fLF/ObD7YGp/cShcXWqLVxbp/PihO6
-	 claJ532AK4qtzAaNrVMNDXdn4aqi2JfQ8yI52XxRlTwcTy9z6jMEohgBT7oyzcAUXm
-	 aGUXJWzOoo9BrIVcbaUzvwuf0kJWYvKT2QFxRbqznB/SdDhebY8o3ut9zD2+bnAKR0
-	 i86RyYzGxPl7w==
+	b=hFDSrhhbiJcnQG1PPD/jTncNOt3VhwNGv4ENoz5FHCl6+MF0L2D0NqwaeYj15zE5L
+	 9FnQCpSrGTWeMP2hRQ8AHqmpgDdzYoJqxNmf4Fe0G//TvKw3EgmLDygWUC67gxBgdI
+	 mvnJ3eHOs4jR0V9DlBCqOB5itxbgmrtQ+IW0dS0evL9hWawX5KLSSrWUHuVGNIC/88
+	 cUI9lpau8THyX0Cdf79qyGlzsuZM8xUJ9VnK26lDuVp4CYW/IAppC6lUDxIewYqb5d
+	 aoluA+Zog1Nf5qqWfyLGawLjfWq5H/JPLK/LyMPc9u11NTvxwSnesYkAycxsOcJXp4
+	 Tq6zgoNQprVbg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC7E6535EB;
-	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6EB33535F3;
+	Sun, 13 Dec 2026 16:50:57 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:21:01 +0530
-Subject: [PATCH v2 10/12] usb: typec: tcpm: Support BC1.2 charger detection
+Date: Sun, 13 Dec 2026 22:21:03 +0530
+Subject: [PATCH v2 12/12] usb: typec: tcpci: Add MediaTek MT6375 driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-10-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-12-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -105,11 +105,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=9925;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=14454;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=3uLcoEHDWajMqd7zaDM+7HH4iEzENyZABf+I3zu5yHM=;
- b=CGFY1SWBwoiuOXy/c45uhQ9WZju2fvfZNh9gABW21CTFLINj1fQhFHukrTo0AKDjUvDUfoRsb
- zjJhRePB30YBOAQSR6cBaXRrs//XjsanihVe1pEy/nGFNrCTFNtQiB9
+ bh=YPtzzQaBMBCterAlrvpLwIX7xSMByq0rwydTwNPmIS8=;
+ b=mTVTr03jImFQCAw4FrSDVVy39F92Xh/H/XY24P1ZX7tLUPIw7LEnMXG/cJyvFQnu0tlLGH+GT
+ BjDJL860QfQARKcui7g1UtnGrDHeSM2Fu49PpjWwmyRf9Qf3NBxZ1NH
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,264 +120,465 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-When a Type-C source only advertises the default USB current, BC1.2 can
-tell a dedicated or charging downstream port, which allow 1.5 A, from a
-standard one. Some port controllers have a BC1.2 detector, which has to
-own the USB2 data lines during the detection.
+Add a driver for the TCPCI compliant USB Type-C port controller of the
+MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
+register setup of the MediaTek downstream driver.
 
-Add optional start_bc12 and stop_bc12 port controller operations. When
-the port attaches as a sink and device with default Rp, TCPM starts the
-detection and keeps the USB data role off until it has a result, then
-reports the port type and current limit in its power supply, and
-connects the USB device role, unless the port is a dedicated charger.
-The detection is stopped when the port detaches, when PD takes over, or
-when the port is unregistered.
+It also implements the BC1.2 detection of TCPM with the detector of the
+MT6375, during which the USB2 PHY hands it the data lines.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/usb/typec/tcpm/tcpm.c | 126 +++++++++++++++++++++++++++++++++++++++++-
- include/linux/usb/tcpm.h      |  11 ++++
- 2 files changed, 134 insertions(+), 3 deletions(-)
+ MAINTAINERS                           |   1 +
+ drivers/usb/typec/tcpm/Kconfig        |   9 +
+ drivers/usb/typec/tcpm/Makefile       |   1 +
+ drivers/usb/typec/tcpm/tcpci_mt6375.c | 394 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 405 insertions(+)
 
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index b95946d42162..4fcd138496fb 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -516,6 +516,8 @@ struct tcpm_port {
- 	bool vbus_never_low;
- 	bool vbus_source;
- 	bool vbus_charge;
-+	bool bc12_running;
-+	enum power_supply_usb_type bc12_type;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8427679fdf20..9c5d4dfe398e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17371,6 +17371,7 @@ F:	drivers/iio/adc/mt6375-adc.c
+ F:	drivers/mfd/mt6375.c
+ F:	drivers/power/supply/mt6375-charger.*
+ F:	drivers/power/supply/mt6375-gauge.c
++F:	drivers/usb/typec/tcpm/tcpci_mt6375.c
+ F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
  
- 	bool op_vsafe5v;
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
+index 00baa7503d45..5f3a3c4a590e 100644
+--- a/drivers/usb/typec/tcpm/Kconfig
++++ b/drivers/usb/typec/tcpm/Kconfig
+@@ -35,6 +35,15 @@ config TYPEC_MT6360
+ 	  USB Type-C. It works with Type-C Port Controller Manager
+ 	  to provide USB PD and USB Type-C functionalities.
  
-@@ -536,6 +538,7 @@ struct tcpm_port {
- 	u32 pd_events;
- 
- 	struct kthread_work event_work;
-+	struct kthread_delayed_work bc12_work;
- 	struct hrtimer state_machine_timer;
- 	struct kthread_work state_machine;
- 	struct hrtimer vdm_state_machine_timer;
-@@ -1285,6 +1288,11 @@ static u32 tcpm_get_current_limit(struct tcpm_port *port)
- 		limit = 3000;
- 		break;
- 	case TYPEC_CC_RP_DEF:
-+		if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP ||
-+		    port->bc12_type == POWER_SUPPLY_USB_TYPE_CDP)
-+			return 1500;
-+		if (port->bc12_type != POWER_SUPPLY_USB_TYPE_UNKNOWN)
-+			return 500;
- 		if (port->tcpc->get_current_limit)
- 			limit = port->tcpc->get_current_limit(port->tcpc);
- 		else
-@@ -1357,6 +1365,10 @@ static int tcpm_set_roles(struct tcpm_port *port, bool attached, int state,
- 		}
- 	}
- 
-+	if (role == TYPEC_SINK && usb_role == USB_ROLE_DEVICE &&
-+	    (port->bc12_running || port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP))
-+		usb_role = USB_ROLE_NONE;
++config TYPEC_TCPCI_MT6375
++	tristate "MediaTek MT6375 Type-C driver"
++	depends on MFD_MT6375
++	help
++	  Say Y or M here to support the USB Type-C and Power Delivery port
++	  controller of the MediaTek MT6375 SubPMIC, including its BC1.2
++	  charger detection. It is a TCPCI compliant controller which works
++	  with the TCPM framework.
 +
- 	ret = tcpm_mux_set(port, state, usb_role, orientation);
- 	if (ret < 0)
- 		return ret;
-@@ -5185,8 +5197,83 @@ static void tcpm_partner_source_caps_reset(struct tcpm_port *port)
- 	port->spr_avs_data.active = false;
- }
- 
-+static int tcpm_stop_bc12(struct tcpm_port *port)
+ config TYPEC_TCPCI_MT6370
+ 	tristate "MediaTek MT6370 Type-C driver"
+ 	depends on MFD_MT6370
+diff --git a/drivers/usb/typec/tcpm/Makefile b/drivers/usb/typec/tcpm/Makefile
+index 7a8cad0c0bdb..860dd95d74be 100644
+--- a/drivers/usb/typec/tcpm/Makefile
++++ b/drivers/usb/typec/tcpm/Makefile
+@@ -7,6 +7,7 @@ obj-$(CONFIG_TYPEC_TCPCI)		+= tcpci.o
+ obj-$(CONFIG_TYPEC_RT1711H)		+= tcpci_rt1711h.o
+ obj-$(CONFIG_TYPEC_MT6360)		+= tcpci_mt6360.o
+ obj-$(CONFIG_TYPEC_TCPCI_MT6370)	+= tcpci_mt6370.o
++obj-$(CONFIG_TYPEC_TCPCI_MT6375)	+= tcpci_mt6375.o
+ obj-$(CONFIG_TYPEC_TCPCI_MAXIM)		+= tcpci_maxim.o
+ tcpci_maxim-y				+= tcpci_maxim_core.o maxim_contaminant.o
+ obj-$(CONFIG_TYPEC_QCOM_PMIC)		+= qcom/
+diff --git a/drivers/usb/typec/tcpm/tcpci_mt6375.c b/drivers/usb/typec/tcpm/tcpci_mt6375.c
+new file mode 100644
+index 000000000000..298557b1031e
+--- /dev/null
++++ b/drivers/usb/typec/tcpm/tcpci_mt6375.c
+@@ -0,0 +1,394 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6375 Type-C port controller (TCPCI compliant)
++ *
++ * Based on the MT6370 driver; vendor register setup from the MediaTek
++ * downstream MT6375 TCPC driver.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/pm_wakeirq.h>
++#include <linux/power_supply.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <linux/usb/tcpci.h>
++#include <linux/usb/tcpm.h>
++
++#define MT6375_REG_PHYCTRL1	0x80
++#define MT6375_REG_PHYCTRL2	0x81
++#define MT6375_REG_PHYCTRL3	0x82
++#define MT6375_REG_PHYCTRL7	0x86
++#define MT6375_REG_VCONCTRL3	0x8c
++#define MT6375_REG_SYSCTRL1	0x8f
++#define MT6375_AUTOIDLE_MASK	BIT(3)
++#define MT6375_REG_PHYCTRL9	0xac
++#define MT6375_REG_TCPCCTRL1	0xb1
++#define MT6375_REG_TCPCCTRL2	0xb2
++#define MT6375_REG_TCPCCTRL3	0xb3
++#define MT6375_REG_LPWRCTRL5	0xbd
++#define MT6375_REG_WATCHDOGCTRL	0xbe
++#define MT6375_REG_HILOCTRL9	0xc8
++#define MT6375_REG_SHIELDCTRL1	0xca
++
++/* The alerts tcpci_irq() handles for this controller */
++#define MT6375_ALERT_MASK	(TCPC_ALERT_TX_SUCCESS | TCPC_ALERT_TX_FAILED | \
++				 TCPC_ALERT_TX_DISCARDED | TCPC_ALERT_RX_STATUS | \
++				 TCPC_ALERT_RX_HARD_RST | TCPC_ALERT_CC_STATUS | \
++				 TCPC_ALERT_FAULT | TCPC_ALERT_POWER_STATUS)
++
++#define MT6375_VENDOR_ID	0x29cf
++#define MT6375_PRODUCT_ID	0x6375
++
++#define MT6375_REG_BC12_CTRL	0x150
++#define MT6375_BC12_ENABLE	BIT(7)
++#define MT6375_BC12_DCD_MASK	GENMASK(5, 4)
++#define MT6375_BC12_DCD_600MS	2
++#define MT6375_REG_BC12_STATUS	0x151
++#define MT6375_BC12_PORT_MASK	GENMASK(3, 0)
++#define MT6375_BC12_SDP		0xd
++#define MT6375_BC12_CDP		0xe
++#define MT6375_BC12_DCP		0xf
++#define MT6375_REG_BC12_IRQ	0x1d3
++#define MT6375_BC12_IRQ_DONE	BIT(7)
++#define MT6375_BC12_TIMEOUT_MS	850
++
++struct mt6375_tcpc {
++	struct device *dev;
++	struct regulator *vbus;
++	struct phy *usb2_phy;
++	int bc12_irq;
++	bool bc12_done;
++	struct tcpci *tcpci;
++	struct tcpci_data tcpci_data;
++	bool sourcing_vbus;
++};
++
++static const struct reg_sequence mt6375_tcpc_init_seq[] = {
++	REG_SEQ0(MT6375_REG_TCPCCTRL1, 0x14),	/* tTCPCFilter 500 us */
++	REG_SEQ0(MT6375_REG_TCPCCTRL2, 0x00),	/* DRP toggle cycle 51.2 ms */
++	REG_SEQ0(MT6375_REG_TCPCCTRL3, 0x34),	/* DRP duty 308/1024 (LSB) */
++	REG_SEQ0(MT6375_REG_TCPCCTRL3 + 1, 0x01),	/* (MSB) */
++	REG_SEQ0(MT6375_REG_PHYCTRL1, 0x74),
++	REG_SEQ0(MT6375_REG_PHYCTRL2, 0x3a),
++	REG_SEQ0(MT6375_REG_PHYCTRL3, 0x82),
++	REG_SEQ0(MT6375_REG_PHYCTRL7, 0x36),
++	REG_SEQ0(MT6375_REG_PHYCTRL9, 0x3c),
++	REG_SEQ0(MT6375_REG_VCONCTRL3, 0x11),	/* VCONN current limit, OVP */
++	REG_SEQ0(MT6375_REG_LPWRCTRL5, 0x2f),	/* VBUS valid debounce 375 us */
++	REG_SEQ0(MT6375_REG_HILOCTRL9, 0xaa),	/* CC filter 250 us */
++	REG_SEQ(MT6375_REG_SYSCTRL1, 0xb8, 1000),	/* shipping off, autoidle */
++};
++
++static int mt6375_tcpc_init(struct tcpci *tcpci, struct tcpci_data *data)
 +{
-+	if (!port->bc12_running)
++	int ret;
++
++	ret = regmap_multi_reg_write(data->regmap, mt6375_tcpc_init_seq,
++				     ARRAY_SIZE(mt6375_tcpc_init_seq));
++	if (ret)
++		return ret;
++
++	/* CC open for 40 ms on PMIC system undervoltage */
++	ret = regmap_set_bits(data->regmap, MT6375_REG_SHIELDCTRL1, BIT(4));
++	if (ret)
++		return ret;
++
++	/* Auto discharge timer */
++	return regmap_set_bits(data->regmap, MT6375_REG_WATCHDOGCTRL, BIT(6));
++}
++
++static int mt6375_tcpc_set_vconn(struct tcpci *tcpci, struct tcpci_data *data,
++				 bool enable)
++{
++	return regmap_update_bits(data->regmap, MT6375_REG_SYSCTRL1,
++				  MT6375_AUTOIDLE_MASK,
++				  enable ? 0 : MT6375_AUTOIDLE_MASK);
++}
++
++static int mt6375_tcpc_set_vbus(struct tcpci *tcpci, struct tcpci_data *data,
++				bool source, bool sink)
++{
++	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
++						tcpci_data);
++	int ret;
++
++	if (source == priv->sourcing_vbus)
 +		return 0;
 +
-+	port->bc12_running = false;
-+
-+	return port->tcpc->stop_bc12(port->tcpc);
-+}
-+
-+/*
-+ * Stop BC1.2 detection and use its result, unless a PD source was found
-+ * meanwhile, then give the data lines back to USB unless the port is a
-+ * dedicated charger: it was kept off them while BC1.2 ran or found one.
-+ */
-+static void tcpm_finish_bc12(struct tcpm_port *port)
-+{
-+	bool was_running = port->bc12_running;
-+	bool data_off = was_running ||
-+			port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP;
-+	int type, ret;
-+	u32 ma;
-+
-+	if (!data_off)
-+		return;
-+
-+	type = tcpm_stop_bc12(port);
-+	if (type < 0)
-+		tcpm_log_force(port, "BC1.2 detection failed: %d", type);
-+
-+	if (port->pd_capable) {
-+		port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
-+	} else if (was_running) {
-+		/* Unknown or failed: keep the default Rp current handling */
-+		port->bc12_type = type > 0 ? type : POWER_SUPPLY_USB_TYPE_UNKNOWN;
-+		port->usb_type = type > 0 ? type : POWER_SUPPLY_USB_TYPE_C;
-+		if (port->vbus_charge) {
-+			ma = tcpm_get_current_limit(port);
-+			if (port->slow_charger_loop && port->state != SNK_READY)
-+				ma = min_t(u32, ma, PD_P_SNK_STDBY_MW / 5);
-+			tcpm_set_current_limit(port, ma, 5000);
-+		} else {
-+			power_supply_changed(port->psy);
-+		}
-+	}
-+
-+	if (port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP || !port->attached ||
-+	    port->pwr_role != TYPEC_SINK || port->data_role != TYPEC_DEVICE ||
-+	    tcpm_port_is_disconnected(port))
-+		return;
-+
-+	ret = tcpm_mux_set(port, TYPEC_STATE_USB, USB_ROLE_DEVICE,
-+			   typec_get_orientation(port->typec_port));
++	if (source)
++		ret = regulator_enable(priv->vbus);
++	else
++		ret = regulator_disable(priv->vbus);
 +	if (ret)
-+		tcpm_log_force(port, "Failed to enable USB data after BC1.2: %d", ret);
++		return ret;
++
++	priv->sourcing_vbus = source;
++	return 0;
 +}
 +
-+static void tcpm_bc12_work(struct kthread_work *work)
++static irqreturn_t mt6375_tcpc_bc12_irq(int irq, void *dev_id)
 +{
-+	struct tcpm_port *port = container_of(work, struct tcpm_port, bc12_work.work);
++	struct mt6375_tcpc *priv = dev_id;
 +
-+	guard(mutex)(&port->lock);
++	WRITE_ONCE(priv->bc12_done, true);
 +
-+	/*
-+	 * With a PD source, wait for the contract: switching the USB role can
-+	 * take longer than PD allows for a response. SNK_READY requeues this.
-+	 */
-+	if (port->pd_capable && port->state != SNK_READY)
-+		return;
-+
-+	tcpm_finish_bc12(port);
++	return IRQ_HANDLED;
 +}
 +
- static void tcpm_reset_port(struct tcpm_port *port)
- {
-+	tcpm_stop_bc12(port);
-+	port->bc12_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
- 	tcpm_enable_auto_vbus_discharge(port, false);
- 	port->in_ams = false;
- 	port->ams = NONE_AMS;
-@@ -5254,6 +5341,9 @@ static void tcpm_src_detach(struct tcpm_port *port)
- 
- static int tcpm_snk_attach(struct tcpm_port *port)
- {
-+	enum typec_data_role data = tcpm_data_role_for_sink(port);
-+	enum typec_cc_status cc;
-+	int bc12_ms = 0;
- 	int ret;
- 
- 	if (port->attached)
-@@ -5266,10 +5356,26 @@ static int tcpm_snk_attach(struct tcpm_port *port)
- 
- 	tcpm_enable_auto_vbus_discharge(port, true);
- 
--	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB,
--			     TYPEC_SINK, tcpm_data_role_for_sink(port));
--	if (ret < 0)
-+	cc = port->polarity == TYPEC_POLARITY_CC1 ? port->cc1 : port->cc2;
-+	if (READ_ONCE(port->registered) && port->tcpc->start_bc12 &&
-+	    data == TYPEC_DEVICE && cc == TYPEC_CC_RP_DEF) {
-+		bc12_ms = port->tcpc->start_bc12(port->tcpc);
-+		if (bc12_ms < 0)
-+			tcpm_log_force(port, "Failed to start BC1.2 detection: %d",
-+				       bc12_ms);
-+		port->bc12_running = bc12_ms > 0;
++static int mt6375_tcpc_start_bc12(struct tcpci *tcpci, struct tcpci_data *data)
++{
++	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
++						tcpci_data);
++	struct regmap *regmap = data->regmap;
++	int ret;
++
++	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
++				MT6375_BC12_ENABLE);
++	if (ret)
++		return ret;
++
++	/* Ignore a result left by the previous attachment or bootloader. */
++	ret = regmap_write(regmap, MT6375_REG_BC12_IRQ, MT6375_BC12_IRQ_DONE);
++	if (ret)
++		return ret;
++
++	/* The PHY may not be in use by the USB controller yet */
++	ret = phy_init(priv->usb2_phy);
++	if (ret)
++		return ret;
++
++	ret = phy_set_mode_ext(priv->usb2_phy, PHY_MODE_USB_DEVICE,
++			       PHY_USB_DEVICE_BC12);
++	if (ret) {
++		phy_exit(priv->usb2_phy);
++		return ret;
 +	}
 +
-+	ret = tcpm_set_roles(port, true, TYPEC_STATE_USB, TYPEC_SINK, data);
-+	if (ret < 0) {
-+		tcpm_stop_bc12(port);
- 		return ret;
++	WRITE_ONCE(priv->bc12_done, false);
++	enable_irq(priv->bc12_irq);
++	ret = regmap_update_bits(regmap, MT6375_REG_BC12_CTRL,
++				 MT6375_BC12_ENABLE | MT6375_BC12_DCD_MASK,
++				 MT6375_BC12_ENABLE |
++				 FIELD_PREP(MT6375_BC12_DCD_MASK, MT6375_BC12_DCD_600MS));
++	if (ret) {
++		disable_irq(priv->bc12_irq);
++		regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL, MT6375_BC12_ENABLE);
++		phy_exit(priv->usb2_phy);
++		return ret;
 +	}
 +
-+	/* Leave the gadget disconnected while PD proceeds on the CC pins. */
-+	if (port->bc12_running)
-+		kthread_mod_delayed_work(port->wq, &port->bc12_work,
-+					 msecs_to_jiffies(bc12_ms));
- 
- 	port->pd_capable = false;
- 
-@@ -6040,6 +6146,11 @@ static void run_state_machine(struct tcpm_port *port)
- 		if (port->pd_capable && port->source_caps[0] & PDO_FIXED_DUAL_ROLE)
- 			mod_enable_frs_delayed_work(port, 0);
- 		tcpm_aug_supply_req_complete(port, port->aug_supply_req_status);
-+		/* BC1.2 detection waits for the end of a PD negotiation */
-+		if (port->pd_capable &&
-+		    (port->bc12_running ||
-+		     port->bc12_type == POWER_SUPPLY_USB_TYPE_DCP))
-+			kthread_mod_delayed_work(port->wq, &port->bc12_work, 0);
- 
- 		if (port->ams != NONE_AMS)
- 			tcpm_ams_finish(port);
-@@ -8860,6 +8971,10 @@ static int devm_tcpm_psy_register(struct tcpm_port *port)
- 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS) |
- 				   BIT(POWER_SUPPLY_USB_TYPE_PD_PPS_SPR_AVS) |
- 				   BIT(POWER_SUPPLY_USB_TYPE_PD_SPR_AVS);
-+	if (port->tcpc->start_bc12)
-+		port->psy_desc.usb_types |= BIT(POWER_SUPPLY_USB_TYPE_SDP) |
-+					    BIT(POWER_SUPPLY_USB_TYPE_CDP) |
-+					    BIT(POWER_SUPPLY_USB_TYPE_DCP);
- 	port->psy_desc.properties = tcpm_psy_props;
- 	port->psy_desc.num_properties = ARRAY_SIZE(tcpm_psy_props);
- 	port->psy_desc.get_property = tcpm_psy_get_prop;
-@@ -8939,6 +9054,7 @@ struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
- 	kthread_init_work(&port->state_machine, tcpm_state_machine_work);
- 	kthread_init_work(&port->vdm_state_machine, vdm_state_machine_work);
- 	kthread_init_work(&port->event_work, tcpm_pd_event_handler);
-+	kthread_init_delayed_work(&port->bc12_work, tcpm_bc12_work);
- 	kthread_init_work(&port->enable_frs, tcpm_enable_frs_work);
- 	kthread_init_work(&port->vdm_discovery_work, tcpm_vdm_discovery_work);
- 	hrtimer_setup(&port->state_machine_timer, state_machine_timer_handler, CLOCK_MONOTONIC,
-@@ -9048,6 +9164,10 @@ void tcpm_unregister_port(struct tcpm_port *port)
- 	int i;
- 
- 	port->registered = false;
-+	mutex_lock(&port->lock);
-+	tcpm_stop_bc12(port);
-+	mutex_unlock(&port->lock);
-+	kthread_cancel_delayed_work_sync(&port->bc12_work);
- 	/*
- 	 * A timer handler that saw port->registered still set may queue
- 	 * work: wait for it before the worker goes away. Works that run
-diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
-index 93079450bba0..9e428d0943d6 100644
---- a/include/linux/usb/tcpm.h
-+++ b/include/linux/usb/tcpm.h
-@@ -65,6 +65,15 @@ enum tcpm_transmit_type {
-  *		current-limit detection method for the cc=Rp-def case.
-  *		For example, some tcpcs may include BC1.2 charger detection
-  *		and use that in this case.
-+ * @start_bc12:
-+ *		Optional; starts BC1.2 detection with USB data disconnected
-+ *		when attaching as a sink with default Rp. Returns the time in
-+ *		ms before checking the result, 0 if detection was not
-+ *		started, or a negative error.
-+ * @stop_bc12:
-+ *		Required with start_bc12. Stops detection and returns a
-+ *		POWER_SUPPLY_USB_TYPE_SDP, CDP, DCP, or UNKNOWN result, or a
-+ *		negative error. USB data comes back with the next USB role.
-  * @set_cc:	Called to set value of CC pins
-  * @apply_rc:	Optional; Needed to move TCPCI based chipset to APPLY_RC state
-  *		as stated by the TCPCI specification.
-@@ -137,6 +146,8 @@ struct tcpc_dev {
- 	int (*init)(struct tcpc_dev *dev);
- 	int (*get_vbus)(struct tcpc_dev *dev);
- 	int (*get_current_limit)(struct tcpc_dev *dev);
-+	int (*start_bc12)(struct tcpc_dev *dev);
-+	int (*stop_bc12)(struct tcpc_dev *dev);
- 	int (*set_cc)(struct tcpc_dev *dev, enum typec_cc_status cc);
- 	int (*apply_rc)(struct tcpc_dev *dev, enum typec_cc_status cc,
- 			enum typec_cc_polarity polarity);
++	/* Allow for data contact detection and primary/secondary detection. */
++	return MT6375_BC12_TIMEOUT_MS;
++}
++
++static int mt6375_tcpc_stop_bc12(struct tcpci *tcpci, struct tcpci_data *data)
++{
++	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
++						tcpci_data);
++	struct regmap *regmap = data->regmap;
++	unsigned int status = 0;
++	int ret;
++
++	disable_irq(priv->bc12_irq);
++	if (READ_ONCE(priv->bc12_done) &&
++	    !regmap_read(regmap, MT6375_REG_BC12_STATUS, &status))
++		status = FIELD_GET(MT6375_BC12_PORT_MASK, status);
++
++	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
++				MT6375_BC12_ENABLE);
++	/* The PHY gives D+/D- back to USB once the controller gets a role */
++	phy_exit(priv->usb2_phy);
++	if (ret) {
++		dev_warn(priv->dev, "Failed to stop BC1.2: %d\n", ret);
++		return ret;
++	}
++
++	switch (status) {
++	case MT6375_BC12_DCP:
++		return POWER_SUPPLY_USB_TYPE_DCP;
++	case MT6375_BC12_CDP:
++		return POWER_SUPPLY_USB_TYPE_CDP;
++	case MT6375_BC12_SDP:
++		return POWER_SUPPLY_USB_TYPE_SDP;
++	default:
++		return POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	}
++}
++
++static irqreturn_t mt6375_tcpc_irq(int irq, void *dev_id)
++{
++	struct mt6375_tcpc *priv = dev_id;
++
++	return tcpci_irq(priv->tcpci);
++}
++
++static int mt6375_tcpc_write_alert_mask(struct mt6375_tcpc *priv, u16 mask)
++{
++	__le16 val = cpu_to_le16(mask);
++
++	return regmap_raw_write(priv->tcpci_data.regmap, TCPC_ALERT_MASK,
++				&val, sizeof(val));
++}
++
++static int mt6375_tcpc_check_ids(struct mt6375_tcpc *priv)
++{
++	struct regmap *regmap = priv->tcpci_data.regmap;
++	__le16 vid, pid;
++	int ret;
++
++	ret = regmap_raw_read(regmap, TCPC_VENDOR_ID, &vid, sizeof(vid));
++	if (ret)
++		return ret;
++
++	ret = regmap_raw_read(regmap, TCPC_PRODUCT_ID, &pid, sizeof(pid));
++	if (ret)
++		return ret;
++
++	if (le16_to_cpu(vid) != MT6375_VENDOR_ID ||
++	    le16_to_cpu(pid) != MT6375_PRODUCT_ID)
++		return dev_err_probe(priv->dev, -ENODEV,
++				     "Unexpected TCPC ID %04x:%04x\n",
++				     le16_to_cpu(vid), le16_to_cpu(pid));
++
++	return 0;
++}
++
++static void mt6375_tcpc_unregister(void *data)
++{
++	tcpci_unregister_port(data);
++}
++
++static int mt6375_tcpc_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mt6375_tcpc *priv;
++	int irq, ret;
++
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	priv->dev = dev;
++	platform_set_drvdata(pdev, priv);
++	priv->tcpci_data.regmap = dev_get_regmap(dev->parent, NULL);
++	if (!priv->tcpci_data.regmap)
++		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
++
++	ret = mt6375_tcpc_check_ids(priv);
++	if (ret)
++		return ret;
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
++
++	/* Write the PD byte count, header and payload as one transaction. */
++	priv->tcpci_data.TX_BUF_BYTE_x_hidden = 1;
++	priv->tcpci_data.auto_discharge_disconnect = 1;
++	priv->tcpci_data.init = mt6375_tcpc_init;
++	priv->tcpci_data.set_vconn = mt6375_tcpc_set_vconn;
++
++	priv->usb2_phy = devm_phy_optional_get(dev, "usb2");
++	if (IS_ERR(priv->usb2_phy))
++		return dev_err_probe(dev, PTR_ERR(priv->usb2_phy), "Failed to get USB2 PHY\n");
++
++	if (priv->usb2_phy) {
++		priv->bc12_irq = platform_get_irq_byname(pdev, "bc12-done");
++		if (priv->bc12_irq < 0)
++			return priv->bc12_irq;
++
++		ret = devm_request_threaded_irq(dev, priv->bc12_irq, NULL,
++						mt6375_tcpc_bc12_irq,
++						IRQF_ONESHOT | IRQF_NO_AUTOEN,
++						"mt6375-bc12-done", priv);
++		if (ret)
++			return ret;
++
++		ret = regmap_clear_bits(priv->tcpci_data.regmap, MT6375_REG_BC12_CTRL,
++					MT6375_BC12_ENABLE);
++		if (ret)
++			return ret;
++
++		priv->tcpci_data.start_bc12 = mt6375_tcpc_start_bc12;
++		priv->tcpci_data.stop_bc12 = mt6375_tcpc_stop_bc12;
++	}
++
++	struct device_node *connector __free(device_node) =
++		of_get_child_by_name(dev->of_node, "connector");
++
++	if (!connector)
++		return dev_err_probe(dev, -EINVAL, "No connector node\n");
++
++	priv->vbus = devm_of_regulator_get_optional(dev, connector, "vbus");
++	if (IS_ERR(priv->vbus)) {
++		if (PTR_ERR(priv->vbus) != -ENODEV)
++			return dev_err_probe(dev, PTR_ERR(priv->vbus),
++					     "Failed to get the OTG regulator\n");
++	} else {
++		priv->tcpci_data.set_vbus = mt6375_tcpc_set_vbus;
++	}
++
++	/* Keep the alerts masked until the handler is in place */
++	ret = mt6375_tcpc_write_alert_mask(priv, 0);
++	if (ret)
++		return ret;
++
++	priv->tcpci = tcpci_register_port(dev, &priv->tcpci_data);
++	if (IS_ERR(priv->tcpci))
++		return dev_err_probe(dev, PTR_ERR(priv->tcpci),
++				     "Failed to register the TCPCI port\n");
++
++	ret = devm_add_action_or_reset(dev, mt6375_tcpc_unregister, priv->tcpci);
++	if (ret)
++		return ret;
++
++	ret = devm_request_threaded_irq(dev, irq, NULL, mt6375_tcpc_irq,
++					IRQF_ONESHOT, dev_name(dev), priv);
++	if (ret)
++		return ret;
++
++	ret = mt6375_tcpc_write_alert_mask(priv, MT6375_ALERT_MASK);
++	if (ret)
++		return ret;
++
++	device_init_wakeup(dev, true);
++	dev_pm_set_wake_irq(dev, irq);
++
++	return 0;
++}
++
++static void mt6375_tcpc_remove(struct platform_device *pdev)
++{
++	struct mt6375_tcpc *priv = platform_get_drvdata(pdev);
++
++	/* Stop the alerts before the handler and port go away */
++	mt6375_tcpc_write_alert_mask(priv, 0);
++	dev_pm_clear_wake_irq(&pdev->dev);
++	device_init_wakeup(&pdev->dev, false);
++}
++
++static const struct of_device_id mt6375_tcpc_of_match[] = {
++	{ .compatible = "mediatek,mt6375-tcpc" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mt6375_tcpc_of_match);
++
++static struct platform_driver mt6375_tcpc_driver = {
++	.driver = {
++		.name = "mt6375-tcpc",
++		.of_match_table = mt6375_tcpc_of_match,
++	},
++	.probe = mt6375_tcpc_probe,
++	.remove = mt6375_tcpc_remove,
++};
++module_platform_driver(mt6375_tcpc_driver);
++
++MODULE_DESCRIPTION("MediaTek MT6375 Type-C port controller driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
