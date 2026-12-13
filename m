@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170831;
-	b=ebUY2FtJIJepeX1jmqBs0XsEjwNlTKD/iCp4tKhpABZMUbv9wUkBC7J8v68+dwln2nYO
-	 oJc0LFLpBQsx1/fDmPoc+wNF6hKKc/hLweZwCXaEUoMUauOWyVe3aITNJ/Kt2XVXII6If
-	 LXwLzpYrxeSMQPNifG3cOaMsr6+TiQLrr1HHws1t+OoyEIhGVux1Z00YQRSYGrvOQ6YW8
-	 VwA+A6ZUUOybZo2itOJ16gWBf5XZ7GXESvuDTrYMi2//H0ev6wbIIzngGv5hDEbbZmbRD
-	 6kTct8Cktl/ccFbaRmRqhbrwQ7fYJAPF+DTIeSBeqzDTHEKosFbi8PRRhsY8A3HHQPw==
+	t=1797171015;
+	b=P/6WOAQldQMdfcsCanrbogxug9f77Sxf/06DZcenGo/S1pcmxFa8xziFBvjgI7kfxzer
+	 kpt47W6fqkayl/Md2gH3z/B58xaY6UPxhKkCo7vJMste952EVxq0M3bgUCFA7OXUEqPPB
+	 YNeRrqIYe3VvH0R69rn6gWYvXiAEYYcVZNvXx7IvSIR2IGEoRELv4yTfYUfLvlVd0AW2y
+	 MyGZ6c6J1Y9xgo/Yj7y16njV7gdY4EIFgAMIcYTa5G2sxVBagCU6LgOmeDIpf2TI/jeQ5
+	 K2yCi1cZ/Ks9oRaRxLygMeGBl089TAoAXCGqcPWRmwfq22Gji/i5Im76hgjUoE/QuPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170831;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=U2DHaR1Bft2j8YQXS9R5GCdWvjytAEndkCkA0rogmno=;
-	b=SFdq0b4d9+jTDXdWePTZa+gufzpPsz88a+B5PQ+AspGvqFTp3NEcifdPdZXxoYED8nBG
-	 eFjDu7aPYMuOd+WMYtuRnWy8CTjWaIGjzATDv0PnpTeYdcfrvNms0QJEJr9UF6GYXGWOm
-	 OsWifAyq1nvy3UBcJvzGpp5EtOERRqNO3WYkVhpDBTOpOTHPj6l5r/ZwKKMwNEIj/08eL
-	 ckjbLu5Gg6TPGHs9ILkGzoF5jJ/eZkctOhxm30RY0365fisidhh8rSkRAjcuuXc3MZTiO
-	 Gx3gGjGGyatRdXEGRNV4Ls/gQFKj0hCLUmKNcnkjWnRCqtRN/jR1mXI8SfkmUrvpwTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171015;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
+	b=NfsLukVQ6KhmSQdUFmXsqIL5/UMQlguHxembOE29tspWrKOHCK1XtP9Bu5CA9KxryA0q
+	 BBspi53E/hETZswyVzc9R3JRc+zKzyesrA3NlmP3YfzRfhdCHeaowC5tYg35H6dif6QEn
+	 omsgALyHoWliilQRUppR+iWUsCT/i23TPWp/vLzRzUvy/eKPtzHFA0+y2lYpgwxdBdmh3
+	 hIiAwCx9JdmpkZqWanRUQGpgttje6VYpDRjE/A7qMRyii8w5qmD3pxmV2KEmZ0CKqmkKm
+	 JgU7j/XTb8FAHb0IhWZxmGCKoC1QLUfFDe/HMUbvruI74sltlqiIVdUfp9OW9UwJQaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWFPZ9nG;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674E6606A31D;
-	Sun, 13 Dec 2026 14:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 674E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D2E606A31D;
+	Sun, 13 Dec 2026 14:10:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GWFPZ9nG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=U2
-	DHaR1Bft2j8YQXS9R5GCdWvjytAEndkCkA0rogmno=; b=GWFPZ9nGttYlAEcsHh
-	BEjq7KGBC49sz8Y67RL8pFPtBKgi3FRK1t3RVlJKjcQEFjxRJpRIQoSO5YxV4R0b
-	G7iyobjxK0caOAc5rX8/fTzH8mgqYQgFwOt7ULvLsEKo7fnOghV0AkC1V27fRxg8
-	H7fFZ5RhXjG3MUC7py2CqmorE=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3__GFph5rKr4tPg--.46747S2;
-	Sun, 13 Dec 2026 22:07:02 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: [PATCH] arm64: dts: qcom: sm8550: fix the swr2 port configuration
-Date: Sun, 13 Dec 2026 22:07:00 +0800
-Message-ID: <20261213140700.11366-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJcJcaJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B05C1F01565;
+	Sun, 13 Dec 2026 14:10:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797171014;
+	bh=t83541zzjl7/O17u/knvJJkFPla63LdGTfaIhnkD3sc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kJcJcaJ3GWGTnZDWDZUz7g5H41S+lGP3Wnpya2//a592m4Ggc4CS4dgOQLNUwiBVj
+	 wa/e01MqARjVf60RinQx9lpubrDIBuCWGfyZZzo1G2XdHhleTMtAnSU62ZoD3dTYQu
+	 ruFyVvs+3uIz5n7ur593CekP4GKjq4qswDO9NtmloAUpTk+45PbmH4xj2nLa1/l803
+	 zPOt0AJRSGwSgzeRr+lErciLCl7qfQLtVh1Ey7mEanWo3hO++eZcomBjinK/8qifnD
+	 GBnd/hLgEV9lgMKphs8dhWZNnapSUMg05t/bbwtbJQNyZzaUxWy9ZGBT3Bur7OBrKF
+	 2OyvZzGI48JyQ==
+Message-ID: <0098502f-8598-4d8e-a6bc-35441362c87e@kernel.org>
+Date: Sun, 13 Dec 2026 15:10:09 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,65 +51,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3__GFph5rKr4tPg--.46747S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrWrWw1rJr1ktrWfWFW3Jrb_yoW5Jryfp3
-	W3Gay7Wr4IkF1YqFs8Xwn5tr409390ka1DuF1ktFyUXw1UXw1jvr10yFn7Ja4DWF47Aa4Y
-	gFZ8ZrW8u3srAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR9IDrUUUUU=
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gYtMmsepoaGGQAA35
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] ARM: apple: Add S5L8940X (A5) SoC and driver support
+To: shashwath.manjunath@gmail.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+ robh@kernel.org
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261211-b4-n94ap-dts-v1-0-01c7eb3459b1@gmail.com>
+ <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261211-b4-n94ap-dts-v1-4-01c7eb3459b1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The TX SoundWire controller at 6d30000 reports one output port, but the
-DT says zero.  The driver then logs a dout-ports mismatch and configures
-the ports from a table that is off by one.  Set the output port count to
-one and prepend the matching entry to each port property, following the
-sm8650 fix (commit c0bec4b58b8e
-("arm64: dts: qcom: sm8650: fix soundwire ports properties")).
+On 12/12/2026 07:53, Shashwath via B4 Relay wrote:
+> From: Shashwath <shashwath.manjunath@gmail.com>
+> 
+> Signed-off-by: Shashwath <shashwath.manjunath@gmail.com>
 
-Tested on the Xiaomi Pad 6S Pro (sm8550): the mismatch message is gone
-and playback and capture still work.
 
-This change was developed with AI assistance: the analysis, initial patch
-text and the device testing were done with an AI coding assistant, and the
-submitter reviewed the result and takes responsibility for it.
+...
 
-Signed-off-by: Yong Zhang <zy349931@163.com>
----
- arch/arm64/boot/dts/qcom/sm8550.dtsi | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+>  init/main.c                                        |   93 +-
+>  kernel/fork.c                                      |   24 +
+>  net/bluetooth/hci_event.c                          |   10 +-
+>  sound/soc/apple/Kconfig                            |   14 +
+>  sound/soc/apple/Makefile                           |    3 +
+>  sound/soc/apple/s5l-audio.c                        | 1046 ++++++++
+>  sound/soc/codecs/Kconfig                           |   17 +
+>  sound/soc/codecs/Makefile                          |    4 +
+>  sound/soc/codecs/cs35l19.c                         |  408 ++++
+>  sound/soc/codecs/cs42l63-seq.h                     |  394 +++
+>  sound/soc/codecs/cs42l63.c                         | 1220 ++++++++++
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-index 03f6d40ed..8d3a10de2 100644
---- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
-@@ -3450,16 +3450,17 @@ swr2: soundwire@6d30000 {
- 			pinctrl-names = "default";
- 
- 			qcom,din-ports = <4>;
--			qcom,dout-ports = <0>;
--			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x01 0x03 0x03>;
--			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x01 0x01>;
--			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00>;
--			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff>;
--			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff>;
--			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff>;
--			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff>;
--			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff>;
--			qcom,ports-lane-control =	/bits/ 8 <0x01 0x02 0x00 0x00>;
-+			qcom,dout-ports = <1>;
-+
-+			qcom,ports-sinterval-low =	/bits/ 8 <0x00 0x01 0x01 0x03 0x03>;
-+			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x00 0x01 0x01>;
-+			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00 0x00>;
-+			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
-+			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
-+			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
-+			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
-+			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
-+			qcom,ports-lane-control =	/bits/ 8 <0xff 0x01 0x02 0x00 0x00>;
- 
- 			#address-cells = <2>;
- 			#size-cells = <0>;
--- 
-2.56.1
+Sorry, what?
 
+Best regards,
+Krzysztof
