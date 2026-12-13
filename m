@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201473;
-	b=4mMgrVehD2cNf6umJwp58tKP2bWxfcGQZ+qgPzr4DP9vIPP1zbj8ztnMoatBUy6R4VuA
-	 NiW2m/IpJ87arMzMLXhQlFZfb5E0zXb/d1Wf21frbvpu3BQXtJvfNYIgICBxWq8QC/ih8
-	 H3B+HrdoW4ZxHPtN1lBHxL3J1hix020yw4LQ9D94/BwymmDtHgpu8vAve3rC5xv6JNDox
-	 j1T9f6c3LnreR5ZCT1+SeYzYWz63bWHc2mGXzBHxKIQ4eiKEuQSVKJ92qnVPUFVmOuvHJ
-	 9++6Xp6vv0nHpILYNXaC1AgmUulaZEvhd/2PDnovX4IFXJedx7joQIrnH7y8gDhvQ3w==
+	t=1797201468;
+	b=xvsZjixzsoqSH+9PTWHHAExT/PS0VBgLATKKcseNqidaSKN2leWSkxKu0ceQz2dBoeWA
+	 MVjEHzpP1TS7gFFmQCGyC1cnXX3khQF9+bHtTxXF8J5JdI0jNxKx15UoDMkNGtdrqGYSh
+	 oME/UZ8oiln1aMouA7dqcEpNuVb4QpNOdDaFnHhTNQDJ13jl5yEtYprSAtAj1tvh2RfEv
+	 iPb/ir+5xxR3QkhxQQ+gsGyHaWCg5ycU7+4oKjGHo7hYVof2aXDVtgUgbg8LzbanZ1XhS
+	 Bt3zJUAXoEmAkwUOiKiaokrLL7lSCzTp1PUrn23NdQvUGeV/8Kr+WHAa7GY5+cSs86A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201473;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FUO6b+QOfbZF3R6kzfhg0+2tUu83xQ0Vp5By5TQ1Qcg=;
-	b=GHlyElf6ty+HgX1GatwgAOEZZMuRQuUjBLK8RvTi2Luk4fJcl1l05wqXhPl3+KOVvs5L
-	 uv5aEEXVCNnO37DzJNRVBWDDkQKdrOQqQIgEucfGJIne9jHFq3GQyKXt4Q0diZXxZBxzE
-	 j5l0CupFGOifMRISmLAuWvTzEqBJZ4RYUeuK5Vz67hmeYpls9/cnAL7BlCAIuGE4I8mhG
-	 K0sjvY6MrqguAlDFRRtlZzD2UVWmswucw8ur9N/d6SAAJPKJkdMnE0wQueZdRtUxzZMe9
-	 SoaAnnpAQg17VNhuE9nZPNnV1IxCxsk1kmFtKn8xlZBcBw1cwDgMNeMJoLuvvc1dfPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201468;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Hsq/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=;
+	b=4lgH2MyACixDN3Q0BEQSXAyJZYpcJQbcu81v2Jsd56wgDuGx+sRR23TBwVKn+M9YP0C0
+	 bfM9I/rsXQTiL5ARYG5lRm/H3X8+rzO4hsCib8sEtuHjvy6ESyb6m9TuQLSmfrQr33vUK
+	 +RJsG1uAVO1f0ED4S8yZHp5VtYUsOdJWi5gJRrd/XVuKXukcm9+R5UW7FyUxTZtxl5pz/
+	 kQw5bBwrKLqdHLvMLaE0srEt7iOXHVZs9QdtpLI34EPng5qFfxZTC/yoCnk9pI1Vt4zjZ
+	 anENBtDOovzM+PtIc0RXv/sLUGQxzLG2aiNym4ysjrAO3c3CXWeTPPaO+j0d+/HHutQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OImKaIb5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68949606A330;
-	Sun, 13 Dec 2026 22:37:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B630606A31D;
+	Sun, 13 Dec 2026 22:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B630606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OImKaIb5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7311F0156B;
-	Sun, 13 Dec 2026 22:37:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797201473;
-	bh=FUO6b+QOfbZF3R6kzfhg0+2tUu83xQ0Vp5By5TQ1Qcg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OImKaIb5CO9OaNS6WNx5XtjdSTwOGxi2Zqs2K/wJWUov99FNvW7GtL4kDh5XiRSYx
-	 hR/feEVDQD5LOUxmA8xDojP2rmWpKpWafFIyfRcqBOFEITOzowOimCF1GoZM7a97jB
-	 WZHEGeum0uZEVus0vtnBXrLSEiU1OcGAIzk6K/nt7o0k9bxUz3T4L5n2/VeQ1dibMW
-	 cpcajnNjE9ig1TOIR/nSZgwRi6Md5zhIV/4uYQSkm7BdhkD4oxL2gTrwCekVyxYmHw
-	 stE9XmHtyTSNFAAhVKmcdAgQsx8XpEalLG9qMTgmwRMEuhVmKX9DH0diifC4FRhRUS
-	 1pmjFuribfDDA==
-Message-ID: <sashiko-outbox-267360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/7] clk: siflower: Add SF19A2890 clock manager
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-sf19a2890-sysm-v8-4-7a111a28557f@telaak.dev>
-References: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
- <20261213-sf19a2890-sysm-v8-4-7a111a28557f@telaak.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qBGBs3MI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hs
+	q/Eqabfua7WKOZjKc1lDuX2znpN/kvygseYa6PjV0=; b=qBGBs3MIpVkTLkm/RY
+	wPbdTxJg7OiIHfH8fCOGp5KU1UVhPDVHVpeFLUGAbFTU07pVL0h8fyc11DFgUXXw
+	6ANuUx/Ef3uN+u7W8qObvl5V5fcuvPkJXBzZ3wBMKnko9ujucxfU8JXbjU+Lgntw
+	Y6jBV6Dn24O2DANtzxGJk4IME=
+Received: from localhost (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9X8HR9rE49_Pg--.65338S4;
+	Mon, 14 Dec 2026 06:36:47 +0800 (CST)
+From: Yong Zhang <zy349931@163.com>
+To: robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	sboyd@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	abelvesa@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yong Zhang <zy349931@163.com>
+Subject: [PATCH v4 2/3] arm64: dts: qcom: reparent the DSI link clocks at runtime
+Date: Mon, 14 Dec 2026 06:36:42 +0800
+Message-ID: <20261213223643.15250-3-zy349931@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213223643.15250-1-zy349931@163.com>
+References: <20261213223643.15250-1-zy349931@163.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,181 +84,256 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:37:52 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v9X8HR9rE49_Pg--.65338S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ary5ArykZFW5ZFWxJF43ZFb_yoW3CF45pF
+	y7Ca1agws2va4Ygry2yrnrJry8X3s7Ka48Jasrury8AayDAFykWrZrKFn2ga4qkr1kZ3y7
+	XFy5JF1xJrWrZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zi-eOAUUUUU=
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6QAqL2sfHgDuMAAA3Y
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] clk: siflower: early provider init fails on deferred
-  assigned-clocks
-- [Medium] clk: siflower: permanent EPROBE_DEFER and dev ref in
-  sf19a2890_clk_probe()
-- [Low] clk: siflower: unmasked REG_PLL_SRC_OVERRIDE read in
-  sf19a28_pll_get_parent()
-- [Low] clk: siflower: unmasked REG_MUXDIV_RATIO read in
-  sf19a28_muxdiv_recalc_rate()
-- [Low] clk: siflower: bypass and power-down ignored in
-  sf19a28_pll_recalc_rate()
-- [Low] clk: siflower: MUXDIV_USE_NCO ignored in muxdiv recalc_rate()
-  and set_rate()
---
+The DISPCC byte and pixel RCGs are reparented at runtime now, after the
+DSI PHY PLLs have been enabled, because the mux update cannot complete
+while the PLLs are off.  Drop the assigned-clock-parents from the DSI
+nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
+RCG clocks to the DSI host instead.
 
-commit 87dfe64fb45cce1599429687cdafdba2b05f653d
-Author: Joseph Telaak <joseph@telaak.dev>
+The bonded dual-DSI board that pointed the slave's link clocks at the
+master PHY (sm8650-ayaneo-pocket-s2) provides the master PHY PLL clocks
+for its slave host now, which the DSI driver picks up through the
+per-host clocks.
 
-clk: siflower: Add SF19A2890 clock manager driver
+Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
+work as before.
 
-This commit adds the clock manager driver for the Siflower SF19A2890 SoC,
-registering the CPU clock and PLLs early via CLK_OF_DECLARE_DRIVER and the
-remaining muxdiv clocks from a platform driver.
+Signed-off-by: Yong Zhang <zy349931@163.com>
+---
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi        | 32 ++++++++++++-------
+ arch/arm64/boot/dts/qcom/sm8550.dtsi          | 32 ++++++++++++-------
+ .../boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts | 15 +++++++--
+ arch/arm64/boot/dts/qcom/sm8650.dtsi          | 32 ++++++++++++-------
+ 4 files changed, 73 insertions(+), 38 deletions(-)
 
-Link: https://github.com/981213/linux/commit/0466d6303c25
+diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+index cc4077005..60f99ae21 100644
+--- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
++++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+@@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -2324,20 +2328,24 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 03f6d40ed..0b4d3abd6 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -4294,20 +4294,24 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -4389,20 +4393,24 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+ 				power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
+index 48fbf0650..cb4de399d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
++++ b/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts
+@@ -1229,8 +1229,19 @@ &mdss_dsi0_phy {
+ &mdss_dsi1 {
+ 	vdda-supply = <&vreg_l3i_1p2>;
+ 
+-	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
++	/*
++	 * DSI1 is the slave, its link is clocked by the PHY PLLs of DSI0.
++	 */
++	clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
++		 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
++		 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
++		 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
++		 <&dispcc DISP_CC_MDSS_AHB_CLK>,
++		 <&gcc GCC_DISP_HF_AXI_CLK>,
++		 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++		 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++		 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++		 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 
+ 	qcom,dual-dsi-mode;
+ 	qcom,sync-dual-dsi;
+diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+index 86fbb0fd6..c3af670d3 100644
+--- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+@@ -5771,18 +5771,22 @@ mdss_dsi0: dsi@ae94000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+@@ -5868,18 +5872,22 @@ mdss_dsi1: dsi@ae96000 {
+ 					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+ 					      "core",
+ 					      "iface",
+-					      "bus";
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "byte_src",
++					      "pixel_src";
+ 
+-				assigned-clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
+-						  <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
+-				assigned-clock-parents = <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
+-							 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
+ 
+ 				operating-points-v2 = <&mdss_dsi_opp_table>;
+ 
+-- 
+2.56.1
 
-> diff --git a/drivers/clk/siflower/clk-sf19a2890.c b/drivers/clk/siflower/=
-clk-sf19a2890.c
-> new file mode 100644
-> index 0000000000000..0cc4eb187d37b
-> --- /dev/null
-> +++ b/drivers/clk/siflower/clk-sf19a2890.c
-
-[ ... ]
-
-> +static unsigned long sf19a28_pll_recalc_rate(struct clk_hw *hw,
-> +					     unsigned long parent_rate)
-> +{
-> +	struct sf_clk_common *cmn_priv =3D hw_to_sf_clk_common(hw);
-> +	struct sf19a2890_clk *priv =3D cmn_to_clk(cmn_priv);
-> +	u32 refdiv =3D sf_pll_param_get(priv, PLL_REFDIV_HI, PLL_REFDIV_LO);
-> +	u32 fbdiv =3D sf_pll_param_get(priv, PLL_FBDIV_HI, PLL_FBDIV_LO);
-> +	u32 postdiv1 =3D sf_pll_param_get(priv, PLL_POSTDIV1_HI, PLL_POSTDIV1_L=
-O);
-> +	u32 postdiv2 =3D sf_pll_param_get(priv, PLL_POSTDIV2_HI, PLL_POSTDIV2_L=
-O);
-> +	u32 pll_pd =3D sf_readl(cmn_priv, priv->offset + REG_PLL_PD);
-> +	u64 rate;
-> +	u32 frac;
-> +
-> +	if (!refdiv || !postdiv1 || !postdiv2)
-> +		return 0;
-
-[Severity: Low]
-Should sf19a28_pll_recalc_rate() handle PLL_CFG_BYPASS and the power-down
-bits (PLL_PD and PLL_PD_POSTDIV)?  When a PLL is bypassed or powered down by
-firmware, this still computes the VCO-divided rate (or 0 if bypassed with
-zero dividers) and propagates wrong rates to downstream muxdivs.
-
-Without an is_enabled callback in sf19a28_pll_ops, the clock core also
-cannot detect a hardware-disabled PLL.
-
-[ ... ]
-
-> +static u8 sf19a28_pll_get_parent(struct clk_hw *hw)
-> +{
-> +	struct sf_clk_common *cmn_priv =3D hw_to_sf_clk_common(hw);
-> +	struct sf19a2890_clk *priv =3D cmn_to_clk(cmn_priv);
-> +	u32 cfg;
-> +
-> +	if (sf_readl(cmn_priv, priv->offset + REG_PLL_SRC_OVERRIDE))
-> +		return 1;
-
-[Severity: Low]
-Should this read of REG_PLL_SRC_OVERRIDE be masked with BIT(0)?  The comment
-above REG_PLL_SRC_OVERRIDE notes that only the first bit forces the 40 MHz
-oscillator, so any non-zero upper bit while bit 0 is clear would report
-osc40m instead of checking PLL_CFG_SRC and miscalculate downstream rates.
-
-[ ... ]
-
-> +static unsigned long sf19a28_muxdiv_recalc_rate(struct clk_hw *hw,
-> +						unsigned long parent_rate)
-> +{
-> +	struct sf_clk_common *cmn_priv =3D hw_to_sf_clk_common(hw);
-> +	struct sf19a2890_clk *priv =3D cmn_to_clk(cmn_priv);
-> +	u32 div;
-> +
-> +	div =3D sf_readl(cmn_priv, priv->offset + REG_MUXDIV_RATIO) + 1;
-> +
-> +	return parent_rate / div;
-> +}
-
-[Severity: Low]
-Can this unmasked read of REG_MUXDIV_RATIO wrap div to 0 or corrupt the
-calculated rate?  REG_MUXDIV_RATIO is bounded by MUXDIV_RATIO_MAX (0xff), so
-masking the register value before adding 1 prevents a divide-by-zero if the
-read ever returns 0xffffffff and avoids reserved upper bits skewing it.
-
-[ ... ]
-
-> +	div =3D DIV_ROUND_CLOSEST(parent_rate, rate);
-> +	if (div < 1)
-> +		div =3D 1;
-> +	else if (div > MUXDIV_RATIO_MAX + 1)
-> +		div =3D MUXDIV_RATIO_MAX + 1;
-> +	div -=3D 1;
-> +
-> +	sf_writel(cmn_priv, priv->offset + REG_MUXDIV_RATIO, div);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-What happens if a bootloader on another SF19A2890 board leaves
-MUXDIV_USE_NCO set in REG_MUXDIV_CFG?  sf19a28_muxdiv_set_rate() writes
-REG_MUXDIV_RATIO without clearing MUXDIV_USE_NCO, so the hardware stays in
-fractional mode and ignores the new divider while the clock core caches it.
-
-sf19a28_muxdiv_recalc_rate() similarly ignores MUXDIV_USE_NCO and would
-report the wrong initial rate.
-
-[ ... ]
-
-> +	ret =3D of_clk_add_hw_provider(node, of_clk_hw_onecell_get, data);
-> +	if (ret) {
-> +		pr_err("failed to add the clock provider: %d\n", ret);
-> +		goto err_unregister;
-> +	}
-
-[Severity: Medium]
-Can of_clk_add_hw_provider() fail with -EPROBE_DEFER here and tear down all
-early clocks?
-
-of_clk_add_hw_provider() immediately calls of_clk_set_defaults(np, true) and
-deletes the provider on any negative return.  If the clock controller DT
-node uses assigned-clocks for any of the 17 probe-registered clocks, looking
-them up in data->hws[] returns ERR_PTR(-EPROBE_DEFER).
-
-err_unregister then unregisters all 4 early clocks (including muxdiv_cpu
-needed by the MIPS GIC timer), frees data, and leaves sf19a2890_clk_data
-NULL so sf19a2890_clk_probe() later fails permanently with -ENODEV.
-
-sf19a2890_clk_probe() also never applies self-supplied assigned-clocks
-after registering the remaining clocks, as platform_probe() calls
-of_clk_set_defaults() with clk_supplier=3Dfalse.
-
-[ ... ]
-
-> +		/*
-> +		 * Not devm: the clocks use nothing of this device, and the CPUs,
-> +		 * the memory and every peripheral run from some of them, so
-> +		 * those registered stay registered if a later one fails.
-> +		 */
-> +		ret =3D clk_hw_register(dev, hw);
-> +		if (ret) {
-> +			WRITE_ONCE(data->hws[i], ERR_PTR(-EPROBE_DEFER));
-> +			return dev_err_probe(dev, ret, "failed to register clock %u\n", i);
-> +		}
-
-[Severity: Medium]
-Does this error path leave data->hws[i] and the remaining slots permanently
-set to ERR_PTR(-EPROBE_DEFER)?  Since __clk_register() only returns
-permanent errors, probe will not retry and consumers will defer until
-deferred_probe_timeout expires; storing ERR_PTR(ret) avoids stuck deferrals.
-
-In addition, clk_hw_register(dev, hw) records core->dev =3D dev, contradict=
-ing
-the comment above and risking a dangling pointer if the platform device is
-removed.  Using of_clk_hw_register(dev->of_node, hw) as in
-sf19a2890_clk_early_init() avoids retaining dev.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-sf19a2890-=
-sysm-v8-0-7a111a28557f@telaak.dev?part=3D4
