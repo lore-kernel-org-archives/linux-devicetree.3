@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150900;
-	b=jDiAm4C4dG1nvaDNN0p0od/DVk8+60WJrk0uNRC2JiE+d3VXMdS0i5VVOWaGLngQLJg1
-	 AYKN0DmPZQQRN/lesXJ1PA70flIJ6syUHFO68g6nrTwpr2PS/lq40tbTdx+utTu6Thr7t
-	 MemLONyRHDBt6rYxkYXnhcbLqVatIdz2Hz8XTS8EhdxHTctX+JOVOKdyg5VHEOvJZSfHI
-	 JFnxpis6i/6X6Fa93jq2hpTAOzHqIKCQ1HuqXhZgwfQhnpvsnQcD3Mi3gnton9VYzGFUd
-	 cfjWbrxMLj4joIhxd1E+4Hk3v63SNAVjdqYez9CvztlLUrQY8Jg2i8R9e1/9YMqnXjg==
+	t=1797150908;
+	b=3jUGzGpu5CCDanxsSjL5C+CjVyJBw0pajHzG76SnyutIaHtYAqHDfQ0solnQ6Q02CfY+
+	 RCdFHcQ0ZC7Nn85pwqpraCaSgRQpV/L+V6q7eFIelZqpLLRS9reAFrhmf59E47mZ5spPV
+	 vIasYGiQR66weqzOPcFTlG9G95KrE4RKHE5VN/IpacKo6bFuF1EvUon3L/y0HmesS6DD1
+	 SCc8hZ7FMffSGkwFWZtVKYD9Jh8pXV5Xce7TFLbmKbxWTbWozB9k+7vGsq1EQjtiUSKn+
+	 oXCOHusETkyEbGJsvME+yZpLl/aYgeDC8EQusv/rdptWuHgxSjM9Y7pArrlj6rfMFNg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150908;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y1VogwVYwqVWV8QBIhFtXEAQ80oGA7g1ut4QUDAuD+s=;
-	b=IFSj8Oq/EXv+ETY/09ox98TZ8OicH0TB6Hmjg/leHDv3Nh4gLW6f7OAg1J3m7xauFfRC
-	 3feL5SZWH58F5SVWANHlaq5KIVCLxibcIOd6HjZKhAiN8ZOxYlP5rOrE/DPK2Lm9ydlvW
-	 AlbbLLvKnZJYVxUrbs7veRbkk5CPteo1gCf8KRIyve2ZCv2x45J6iROsWY8P1xxOaUNMF
-	 kzkH0f1expUsdo34kxi05U2f1Sbx8XaIzawcmCKlCa1yiyLtDuQqruUC+F6rwafVgOWHv
-	 NVjxHwZ3Sgcc2ecsNrsNS5lzhBMSg7hElP0Ze51qfrxSGKz+YUfmfRUdJXLkHZ8BMHA==
+	bh=JguNTbo5XWkPa005NVJyo65zR0iK9fA1yPnvvOcmKNY=;
+	b=s41+xXWWPmJXSVBgnryy6B6b4jGaq4vn2c9tAWRhvRiAZsT2HhbIrioXOzelECoiQ7GU
+	 dYICyX9Z0qUNueyzWn7hyDrVY3WoduiAChrRBEOKmn0O9ABh03nI+e2kEFuivIsjb9b4t
+	 3ehD6h26YjTddKyM6K8enUhEIYYV0g5dMiOoyaLUliYFLMuaJMv/HtSB6D0Q33UXEuFmU
+	 JbUsHkwhV6YSvKtZNyJzVXedh0vPVlzq2JGaLYzbhY1+4Q3U3uz/rrTfASJnF9mp7TvxZ
+	 hcs7RMZoi8NMDOWQpq3n/Ybv5M3lrA44U1uZjbNr6oYFt843opUcLjkjpvYbRfCaqUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7k6BTig;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmPAEMKp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC602607E1DB;
-	Sun, 13 Dec 2026 08:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67923606B32C;
+	Sun, 13 Dec 2026 08:35:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7k6BTig
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmPAEMKp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150900;
-	b=nVkp1EVBw9asZSW2fT6Hw5qqHgWMK9t4KzkPqc4QN0KstX/bJ8nHNgnXBGrfniAzyLRH
-	 yLGQHFuErHcadC+w57mZXnaEAoSE+SsKR63jhoCIYaXswVYBwhy1I9zsOo51F+myUdVrI
-	 82Dg0OQ3EQ56LVmHXySc8aNXNTbTOHJXVls/WHw04251qGKPqEngvaXu2lQ4C7w3lumxb
-	 pZr57CZfXpnCBitqZmQiTXGXubv48evJN7VtBXj6PpSf5GIdrhdtykAQgqG9smggd5lIs
-	 s+k40MI3hUU/dAxJEoBeFheX2hw/UEpop79LMlQmMhp7r7o+pt4bJZLmM+Armw4uMWg==
+	t=1797150908;
+	b=IS+ie1gWh9T3B5XvGKt+Ui942P5DnzKpTwArFQ0E3bzgiA9qbTgyQnzKdS7nRXDh0HUg
+	 vA7x+cpYKyNRu6JXdCu8gGFg0w1a4283aXwqm7nDOGQi81wlt+prvWA5H7obzgxDdhl9j
+	 Cp1xBIsN7a0jore/ZBMzcUhHe4FMeI1QmIl3DbrdNFbZETSXmgB92M7H6S03CXkYyN36D
+	 /ncR4ShJ5NtHxQJ28MNmUNGmZQh/gSAME3UXAJpVDuNnzmIsV3P5eIxMohnI3HVGaLKEP
+	 V51lFKgsQGZsyjv3u/wdQ+C+LEnP1ajW1VHEeVgHtda8224BDHRl54WXYUpJ1BvjCyw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150900;
+	c=relaxed/relaxed; t=1797150908;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y1VogwVYwqVWV8QBIhFtXEAQ80oGA7g1ut4QUDAuD+s=;
-	b=PW6/++thFxVHZrR0f2PxxEk8GQX3BzR0t/7v+NEG7P+56Q1HxTE3HOQhuS1V2ZuTlMud
-	 kuYARhZPdqDYfqa0ZecckRSaza6FimeJ4TjfAZtpa7OL6JeLbf7MDatAmo9sZQ1QG0Kh5
-	 A3x6up2z6axx/pfInKFb9Yrav9e844WhnTi1hFLD7t6Hbz9waqTcUHMKvaqc8T8Ji2ipj
-	 ZX9JhxfLewkiC0QKOpI0K7fqzEDlV6zdCI14/CnpOrWP7AS6OgPsEbFymvEFJSj2PXQSv
-	 jH9SO0XryZJ+8oRNcQca62yZys/hRyfwGiZrH8DDZFjfqz3asi0FHGhUXSBkJV6SBaw==
+	bh=JguNTbo5XWkPa005NVJyo65zR0iK9fA1yPnvvOcmKNY=;
+	b=gsu0bsmK96/fqiWgLIxhBiRj5JJnttuQB73rIjqlXAjO3rs0AAo1KJ5M8qV9K5EQ3T8h
+	 PqgBgB8Fd+M9KilUnZY8xE3g70ZPZ1oJdvXW7IkakO/rbFDIvY352oGjgR2IWq0aFIAHk
+	 d2xNYZ0E6NiY4DsB7w2Z1vThU07eRgPZjKPrGHJAoPH9gktfBA698oseXq4mDWJg0eaMB
+	 BvGCr0OJW6vIO2LR2QZ05SnDig+AnfEMQ53jLqGB3WCW7DwSzJUYaDoxh3l3+pq84ifsA
+	 97iRAbBm4vn0QYbKH5uggiTmopd+pT7D8b4wmhMut3D05V9mCWmI2PdIbruPnJjeO9g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C2D631F01D60;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A94051F01809;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150900;
-	bh=Y1VogwVYwqVWV8QBIhFtXEAQ80oGA7g1ut4QUDAuD+s=;
+	s=k20260515; t=1797150907;
+	bh=JguNTbo5XWkPa005NVJyo65zR0iK9fA1yPnvvOcmKNY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q7k6BTig0loTouMpQGgMiu0ylODTNzkFrTZ5iVghUAZ4aZWkd1ZTsc2lpHuygC4uZ
-	 edgqw2u+2OnOnni4nqZXt7msDa4u8oisQhypiKrKWvxBoRoAyhCBp0O9foMwWjMJQf
-	 h0DN5okpQPqSX8TIOVR3J4Scyqa+5QgWEf2i0TDQbLDBFTkiuVkSnreJppEwdby33i
-	 TTQv7gOx+Grg88KZvo+rHvCfZd1F6fJhdn5eZK6gxDD0WDIm4b19CsNoSTNKt+Rh7s
-	 NhCpChxtUqxXGyJI/e+3XAZbklhYmG5BNpgfDq4g3tu0PpvlkMhussIPK99mdN/SSR
-	 aPcZz3DkUakqg==
+	b=dmPAEMKpD/Mx2Hmb9Nihy5goylY159CSLZT5m/6TNE6DOWBk1A8GehQa6fIMk1iOX
+	 8Ah44QLmnsGFNApOGGteAmRctMDAMjgou6+n7td58pYOyGs2vVoyJ3oiRK1Ffo8JzV
+	 gbEzFI1q9274jIeS9o9PTzsNZCJy+uRuNNQFRajKiJngg4Vyr3WchUTWMAOcpfAdJz
+	 u7YtDq+0ElJMezpc5GwSfivRbuFzpC8XTVkMwnNpsENuRyQKemTTd+q1vAxvNBB5WD
+	 0Ans4tjBNfFPjAIwnXmuylEoe/tVcqHaHLMz71wbCe0ygP6MKo/v5KQX31cdUCQKmR
+	 P7GmKGbGyuxWw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B1945338A;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 37C20533B8;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:54 +0530
-Subject: [PATCH 2/6] dt-bindings: soc: mediatek: Add the MT6983 tinysys SCP
+Date: Sun, 13 Dec 2026 14:04:59 +0530
+Subject: [PATCH 1/6] dt-bindings: leds: Add Awinic AW36515
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,28 +83,27 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-2-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=2867;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=2037;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=RiQWncVaZtQRzp4ue05IdD/t6ClfjH4Vltd2o1nw/dc=;
- b=tETY1dBF5uEebgxpDX7qEMKRzaasLbTo/jZSRAloxXwzf7ww7pPiQJVZggvFYB1qBDt32SFvQ
- p1lBuYdaslFCCEXiMM1dNB7l0kvnIy8q9goeJdd9uiJisOGXIpckR6z
+ bh=AGBi5cqh4x4mjxClrlYgCv7H6IR1WYVtWa0iKbHudqI=;
+ b=JODqTiIJgDHpq3HLuG2vWvATVKN2+OeVNGM3bc9+Q7QwUOs7/7TRT/bIM/QwEPJ12o8aHgKyj
+ SePILkH15THBu77tztMoaAqTbR5LDWk60BeYYS1tAyZaSWwqLh/AWkH
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,107 +114,90 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The System Companion Processor of the MT6983 (Dimensity 9000) is a
-RISC-V core running a "tinysys" firmware installed by the bootloader. It
-talks to the AP over mailboxes and shared SRAM, and hosts features such
-as the sensor hub, described as child nodes.
+The AW36515 is a dual flash and torch LED controller, controlled over
+I2C, with an enable GPIO.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../soc/mediatek/mediatek,tinysys-scp.yaml         | 87 ++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
+ .../devicetree/bindings/leds/awinic,aw36515.yaml   | 72 ++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp.yaml
+diff --git a/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml b/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
 new file mode 100644
-index 000000000000..9a88aa42eccf
+index 000000000000..b795e82e1a9f
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp.yaml
-@@ -0,0 +1,87 @@
++++ b/Documentation/devicetree/bindings/leds/awinic,aw36515.yaml
+@@ -0,0 +1,72 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/soc/mediatek/mediatek,tinysys-scp.yaml#
++$id: http://devicetree.org/schemas/leds/awinic,aw36515.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: MediaTek Tinysys system companion processor
++title: Awinic AW36515 dual flash LED controller
 +
 +maintainers:
 +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +
 +description:
-+  The Tinysys system companion processor runs RISC-V firmware loaded by
-+  the bootloader. Linux requests startup through the secure monitor and
-+  exchanges messages through a set of mailbox banks.
++  An I2C-controlled dual LED driver with selectable torch current, flash
++  current, and a hardware flash timeout.
 +
 +properties:
 +  compatible:
-+    enum:
-+      - mediatek,mt6983-scp
++    const: awinic,aw36515
 +
 +  reg:
 +    maxItems: 1
 +
-+  reg-names:
-+    const: core0
-+
-+  mboxes:
-+    minItems: 4
-+    maxItems: 5
-+
-+  clocks:
++  enable-gpios:
 +    maxItems: 1
++    description: Active-high HWEN input.
 +
-+  mediatek,infracfg:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Infracfg syscon containing the AP-to-SCP awake request registers.
++  "#address-cells":
++    const: 1
 +
-+  sensorhub:
++  "#size-cells":
++    const: 0
++
++patternProperties:
++  "^led@[01]$":
 +    type: object
-+    description: Sensor Hub 2.0 service running on the SCP
++    $ref: common.yaml#
++    unevaluatedProperties: false
++
 +    properties:
-+      compatible:
-+        enum:
-+          - mediatek,mt6983-scp-sensorhub
++      reg:
++        enum: [0, 1]
 +
-+      memory-region:
-+        maxItems: 1
-+        description: Shared DRAM region containing the sensor firmware data rings.
++      led-max-microamp:
++        minimum: 980
++        maximum: 249900
 +
-+    patternProperties:
-+      "^(accel|gyro|magn)-mount-matrix$":
-+        $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-+        minItems: 9
-+        maxItems: 9
-+        description: Rotation matrix from the firmware coordinate system to the board.
++      flash-max-microamp:
++        minimum: 3910
++        maximum: 2000000
++
++      flash-max-timeout-us:
++        minimum: 200000
++        maximum: 1600000
 +
 +    required:
-+      - compatible
-+      - memory-region
-+
-+    additionalProperties: false
++      - reg
++      - led-max-microamp
++      - flash-max-microamp
++      - flash-max-timeout-us
 +
 +required:
 +  - compatible
 +  - reg
-+  - reg-names
-+  - mboxes
-+  - mediatek,infracfg
++  - enable-gpios
++  - "#address-cells"
++  - "#size-cells"
 +
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: mediatek,mt6983-scp
-+    then:
-+      properties:
-+        mboxes:
-+          minItems: 5
-+      required:
-+        - clocks
-+    else:
-+      properties:
-+        mboxes:
-+          maxItems: 4
++anyOf:
++  - required: [led@0]
++  - required: [led@1]
 +
 +additionalProperties: false
 
