@@ -1,77 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173255;
-	b=RBDiznFT5Gd2957YR2jlGAzj4qh8NdBBT9nU+qF+r5s6ieLGWevqn8iaLwdYZzDLGJqi
-	 YBguC8RgggtMIzZRwXo4mQWZGmC+GvPGMQPIM30pdebfID9rJX1QCUnpsyuNKADCzwOIW
-	 mO5ludHFX+eJ8Thwmh7RdvrkzJQYODDPV0kaa/aLH9FkKsU/cmF6uGPvq4/zkwPDwjxy4
-	 2BmiNcOOYO41FwLRFnR2aYvrBoqm1Oj7Dlvzh7ayGO+icXJml/HYrhDX5yrwmj4bmDN9g
-	 CHg0QZ1O9Gr/0EiYvG92dIs2NkAKzjKR/sqX/i+9Q9uA9vdibqbGlNdlusRP380C7TQ==
+	t=1797173555;
+	b=3BQ+eq+jYpD4TE+F1QrHIWLgvDjV9Hz74q31mlICMdeNhRUeFAVGbfiMvg5zqp4ELl0z
+	 ePj28GhUeuEjiHWSb3TSO2kOQlgGcGIeqXF4VDiLLrmv7Opuvkq5w2NLdf/ulkmrpM58h
+	 HvMFawOSBggFzFAuPGMJ9h61C+FUiDMm4HEwmAY9pueA6MWufJsHD/d2eKofB+jr0XOHD
+	 XX7CzkKrbWcPmVE+h4f4FvizqT9TFnrYTrrwAR4zPQyFf+q+RWQINrnejtMtoCd0/NTGL
+	 FYewOYu4YLkDecoC4jRLbLDV0tzqFatBMLsJ5aJK3MSp+2w6fTCfZRSkbYMfjgiWVew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173255;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=lI7nCNOMB6X07mKL8rchh44cCF9cwSFE2WPtJnLLwy6BekmDF5noRLwcpBmh+rkdcUG1
-	 76JdikZxIYHd6gh8tzZ4Ul0LAJWHG4O++JISsf9Q2is6iZxXy72D7WRgRlGOkAugYrcno
-	 rY4xCpW0k8brjAtnwRDCkEPMc3lXwbMqRli9m65TGq1P69BzG0WsCwplvuuFJ1eL6QVew
-	 rIjgHKtvF2u8DNyaTymaPIteQvUvAoLYJ4yYMQd3KY6DAYFolWjBBaDGyGp6ilWjU7L8c
-	 85+Fygf69r6paM/VaJJGyShh8q/abdwfGkFWFUV+nZ1GuyWDjA37tqyEEAd0j7odBCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797173555;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=SPImumMDY1BQYGlCCUPIB5CAZ3elKyLQ/XMDSWq7JlA=;
+	b=Z74U3IVJowzKfjzVQTUS1u+E8HG3LODpWRPG7SX/SEydYUz50mTlOSYA27wVBvj7DgLJ
+	 KXbwWyOUdU2gAGTKWX5rhmhIwbsweUdqumYR82DLRzPtOOJrDjpQN5SazSRWZfX9KHgHd
+	 5RXEzKh5zGt61zE29NCJ6Ul+cwq0/gTTp2V4/qFZdrpvT1JLqN+fyWkq/Oq7N6NtQQqRz
+	 bX6nD33tFCmvrJorhVJOnPH8phDwHMvjIo1hz1xUgKW22PxUQSfeGEn0Z2jxmYLrT9Xy5
+	 D8aR361sPd6I/97t0RUYj+71Hl5xdMsPbcc+zfoGmHM4EzE2kwW0U7Gj32+yujuaq/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=awTDhxW2;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0864606A31D;
-	Sun, 13 Dec 2026 14:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0864606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3944D606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 14:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3944D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 7C26E4E4199F;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45C9660887;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0507511ED0448;
-	Sun, 13 Dec 2026 15:47:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797173252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=fO3NBofZTMKXzdcPx9jRdHJOVkeRrb6lgBaF3ToKKlBTxhY5lk8EpVSCgIXJNlQmTBnmhf
-	eQ9Fq7Eg9MnFZ7+CuT2gVjJKtl4TZCY5uGzgBsutIddOmA4xthrCv9ciHHMtmtNk5fNYqs
-	CkvRaHHoc7LkL4W8x67+8q6s7dqjKoevP+fIRVKRAssai9C/TY6uUvDYIfmq+PfE3oSGRN
-	s9rhhnJ9/vaO77jZlw58SnQFuDw5JP1xrkghqzXbd/uMxPFsSnAHOit0MZVQkx+w9b5dUQ
-	EmDtc//h3IkYNTNhVnEVZ/E296dD7Xp7YSlrPTUdGIxCUVdcxn03b+O/02JEZw==
-Date: Sun, 13 Dec 2026 15:47:25 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=awTDhxW2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=SPImumMDY1BQYGlCCUPIB5CAZ3elKyLQ/XMDSWq7JlA=; b=awTDhxW2P+Mglq5lRUsuFQiklL
+	3264wHPx6u2W5BmyxFfaWdk/i572Q20RpoB8pK7hg5vl2lwlS3+oRmv7GxaOtmjWC+FYl+o02VxHt
+	Lv6CmlSNUVUECFVAgGktNCjYpFAiGI03nE77Xw97137pz8O4/rKubPbnF/lUU9ERb4zk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xckwC-004w7Y-5A; Sun, 13 Dec 2026 15:52:32 +0100
+Date: Sun, 13 Dec 2026 15:52:32 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: devicetree@vger.kernel.org,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/6] i3c: renesas: Add RZ/G3L support
-Message-ID: <179717319993.226480.13456053664651974909.b4-ty@b4>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+	"moderated list:ARM/Marvell Dove/MV78xx0/Orion SOC support" <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [PATCH] ARM: dts: marvell: orion5x: describe the SPI controller
+ clock
+Message-ID: <c47fbf07-55be-4384-919b-5ea94b6c0fa5@lunn.ch>
+References: <20261212223955.127814-1-rosenp@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,34 +69,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <20261212223955.127814-1-rosenp@gmail.com>
 
-On Wed, 09 Dec 2026 11:36:58 +0000, Diogo Ivo wrote:
-> this series adds I3C support for the Renesas RZ/G3L (R9A08G046) SoC and
-> enables the controller on the RZ/G3L SMARC EVK.
+On Sat, Dec 12, 2026 at 02:39:55PM -0800, Rosen Penev wrote:
+> The marvell,orion-spi binding requires a clocks property, but the
+> orion5x SPI node has none, unlike the kirkwood and dove ones. dtbs_check
+> does not notice because the node is disabled in the dtsi, but a board
+> that enables it gets:
 > 
-> It starts with a driver fix, which is independently applicable and
-> marked for stable: on a pure I3C bus, the I3C core leaves the I2C SCL
-> rate at zero, and the driver used to derive a zero-width open-drain SCL
-> from it. It now falls back to min(1 MHz FM+, scl_rate.i3c) limit instead.
-> There is also a small cosmetic patch removing a comma after the sentinel
-> in the compatible table, for consistency.
+>   spi@10600 (marvell,orion-spi): 'clocks' is a required property
 > 
-> [...]
+> The controller runs from TCLK. Describe it, as the other orion5x nodes
+> and dove.dtsi already do.
 
-Applied, thanks!
+The clock is not gateable on Orion5x, which is why it works. But TCLK
+is the clock used.
 
-[1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
-      https://git.kernel.org/i3c/c/545e1e531bab
-[2/6] i3c: renesas: Drop comma after OF match table sentinel
-      https://git.kernel.org/i3c/c/a4e742e0dfd1
-[3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
-      https://git.kernel.org/i3c/c/4fdd9e7d0050
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 
-Best regards,
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+    Andrew
