@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153653;
-	b=GNZH8AKyDRrztWrj1K1MuOVVgfCphand7C3ZKBtVbuxnTYx5PjF+mQumBlGXDUDhpWTg
-	 oLcK1aZTjUb7ZAnDaNqjNkHPhbuL1ZmRreJ9dpk9Bhb0/Vsat/j1xS9cZE4LGQCCS5zoV
-	 rRExT4JMgDtEgVvQY5gTNH9XFHvUM9k2ObJi9pq+9oYJ+H2iEKeWfvBgadvkHg7ZCnCPp
-	 shRc9o9dnGt9xCL2JPacfYnFnixi4/J3QrdQftaTaK7gDnSVzIt4OvNBJeREckSSSWRAA
-	 VM3xroprFPwuy2XY5p4gAZu/5XFKNrthfaBaLJguQ5qHF3ddOnrxMqlLdaha5BQF7Bg==
+	t=1797153700;
+	b=GYiLiFn0n6Q2Y4BbtCXs2d7qBl9tN0H3wCNLaMQvgL4eZo6awdiolrpipYHCQLZje+2h
+	 X13ZtMHPb+pyFU2gzjXittZ0R8yaJWz5cQGLpZd4fuxVfbaTIdEkHVQo5smemrpUrC7i2
+	 2FTZdsUdWsxKFZeCIhghFkEm/1wuzD77oj/73sK0lMX1OcJEBVllk5/1UqjN6baROxeMs
+	 PfXi/hXYvlLhRwNenQan1PXRIXdg3H62mD4O6ow4E9k/pomioXJmRULLPGL/0gyejj+yb
+	 EF1aO3pn8P1v3Vc/8fI5PKsjLym8qOviw7fgBFxZ72rY2rJ3SldaIXymmSzbWJ6GV5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153700;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fJn7fd4Bx0iYsSkjrx6UmVzb3t9Zy4jlZ+kWeYz2Tcw=;
-	b=BYQG5o8+MqCqTdQ4BI+GOEpBSoaktFAv0lNUOs5CKG+Nun4yKJ+A3VvIS63Ifhd+kD/e
-	 aJhn+m9EqnlWOZWDhaUlUeiCRZSmpteuLqCGbI6bq9WbLqFLvOkQLNPz8VrHZHD2jGudZ
-	 hmhbQcbyDvgUZbleY1u6FVaOhU5w4fl0t7CHD49w70Y2UTAI+zCf5QUL+g3AcgX1PS8ve
-	 fmz5iWqykpm0OkdkA70E8uN070lO7+W6NC67HTMnF2B2RMFZ9RdHeUrf4Sfjinu71bPb8
-	 VMQQ2/fXdTVKTksbpp1gZwqCMXr1hznFAyAkDdePxKtGMQU39DL884Q9QD2RWlZHZIQ==
+	bh=NHBXKbgYgGO+0x7wEyDYz9hZ+qNNVqQhFq+3DYhHzXw=;
+	b=A89W9OZ5vLN/RbCig9/DTE5xaLEiaCelJjO9Ch8LiBbhNHvm3jEjLbEhOQ4XpWMDiZi9
+	 +QGNDPtLMwWvsrgP/JEHo7mC/XtTzh2TZpCFg+czmSEEOSKDFAgITZIxuknr8PY+wXogD
+	 7C67xJ4XoH8Q3+Vp2MH+BNLAoZ3qijOsB2oNOjICceZUTI20a7FeSAhit8C90+EZP3v1B
+	 KTIv+WxctP9KMRlwyjw5s9yq7ADODABRlv58HYhYnav3sW1fwFJ6VgRMiwqbBtxxIPEdz
+	 xt+j0NRvrjevMYaVt2c7I20pX9sEllsI8DXjDm9kZ89hfFqJ6tnESKosEG/r6ktBYlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STIJgmBs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/FoWo3F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C87606A31D;
-	Sun, 13 Dec 2026 09:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A9D606A31D;
+	Sun, 13 Dec 2026 09:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STIJgmBs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016351F01562;
-	Sun, 13 Dec 2026 09:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/FoWo3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F5C1F00936;
+	Sun, 13 Dec 2026 09:21:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153653;
-	bh=fJn7fd4Bx0iYsSkjrx6UmVzb3t9Zy4jlZ+kWeYz2Tcw=;
+	s=k20260515; t=1797153699;
+	bh=NHBXKbgYgGO+0x7wEyDYz9hZ+qNNVqQhFq+3DYhHzXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=STIJgmBsGQVr+zAvsVsF57yjE7gEyQiLlkjtlimYd1g4+VMXx6ps0Wjn62oC/+Xj9
-	 kMIrsy1XaIfxc1uEOMTtkiJsKHgRGc/rlYP3DkQy9W9Ago+os6tVmLYnJ5fHEIw8Yy
-	 mBO2sV7bQKsT/wfeTKUnaXlKKtye0WlZgfaVHPudxjml9J7xLaHOgfZWo/4m7r14Np
-	 qbnh80/O5Ci7nrngpet9Ngb4G8nM97bj5lW2fYMtgY0IBquLx9ivvd0tdTp97u1kDQ
-	 4fTfScH5nhf0FAc4jq276NH0j7EdeBQ19asQTBH2DliGEtlPAxfTsugRPEnetiL64C
-	 4Xl5YqqISomNg==
-Message-ID: <sashiko-outbox-266541@kernel.org>
+	b=U/FoWo3FVUIbzpjzEpS2ifMpueebVzPy4gUhEcD9XWiB+s888kkmtNgIvspdT2pn4
+	 PML+a546vqyK22p/if+pka6TvwW1ZLpYwufYL2yHs9+Zay2CJuZbb2YItgzReSs6bf
+	 vYFvtkzwXiu+3qRP1quzSW+IJfqmVoKUgd6Oq/lq/GL8jtMb+yA26NnOm9WRI14NdA
+	 99fI01jaOZA4mplkXbzRKDNibYqnXKRB0ZU763s4D8Nm20kpR0f0jL5TFyfQCWJVrg
+	 E/zKQVMJ6zMgqq5a81VTHP7waRCeGts8VCRDwEWuIShwDugmWPdLJZyNehGZce2ju1
+	 ETJ2WamKyqRgg==
+Message-ID: <sashiko-outbox-266543@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
+Subject: Re: [PATCH 7/7] usb: mtu3: Set the USB2 PHY mode on role switches
+ on MT6983
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261213-aries-usb-v1-7-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+ <20261213-aries-usb-v1-7-6760cea7bdb0@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,117 +61,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:20:52 +0000
+Date: Sun, 13 Dec 2026 09:21:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] mfd: mt6375: irq_base -1 leaks sparse IRQ descriptors with
-  dangling pointers
-- [Medium] mfd: mt6375: mt6375_irq_chip omits init_ack_masked for W1C
-  IRQ registers
-- [Low] mfd: commit subject omits required mt6375 driver prefix
-- [Low] mfd: mt6375: generic mt6375_info and info names violate MFD
-  naming convention
+- [Medium] usb: mtu3: ssusb_switch_role() skips phy_set_mode() on
+  NONE/DEVICE switches
+- [Medium] usb: mtu3: MT6983 PHY mode unset in single-role builds and
+  peripheral mode
 --
 
-commit c36a91e08b360cdc4a825f194f11e1b25026c812
+commit f566de86bbd66a86a402e67d96c0588eba8a57db
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-mfd: Add MediaTek MT6375 SubPMIC
+usb: mtu3: Set the USB2 PHY mode on role switches on MT6983
 
-This commit adds the core MFD driver for the MediaTek MT6375 SubPMIC,
-providing a banked I2C regmap, a regmap-irq chip, and child MFD cells
-for the ADC, charger, Type-C port controller, and fuel gauge.
+This commit adds MT6983 platform data to set the USB2 PHY mode via
+phy_set_mode() inside ssusb_set_force_mode() on role switches.
 
-> mfd: Add MediaTek MT6375 SubPMIC
-
-[Severity: Low]
-This isn't a bug, but the MFD subsystem convention for commit subjects is
-"mfd: <driver>: <Capitalized description>", so this should be
-"mfd: mt6375: Add MediaTek MT6375 SubPMIC".
-
-> diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
-> new file mode 100644
-> index 0000000000000..067a65f67c364
-> --- /dev/null
-> +++ b/drivers/mfd/mt6375.c
-> @@ -0,0 +1,259 @@
+> diff --git a/drivers/usb/mtu3/mtu3_dr.c b/drivers/usb/mtu3/mtu3_dr.c
+> index 2a257ba4f895a..4ac237ab9479d 100644
+> --- a/drivers/usb/mtu3/mtu3_dr.c
+> +++ b/drivers/usb/mtu3/mtu3_dr.c
 
 [ ... ]
 
-> +struct mt6375_info {
-> +	struct i2c_client *i2c[MT6375_NUM_BANKS];
-> +	struct regmap_irq_chip_data *irq_data;
-> +};
-
-[Severity: Low]
-This isn't a bug, but MFD drivers conventionally name the private data
-struct after the device (struct mt6375 or struct mt6375_ddata) and call
-the instance variable ddata rather than info (here and in
-mt6375_bank_client(), mt6375_regmap_read/write(), and mt6375_probe()).
-
-[ ... ]
-
-> +static const struct regmap_irq_chip mt6375_irq_chip =3D {
-> +	.name =3D "mt6375-irqs",
-> +	.status_base =3D MT6375_REG_CHG_IRQ0,
-> +	.ack_base =3D MT6375_REG_CHG_IRQ0,
-> +	.mask_base =3D MT6375_REG_CHG_MSK0,
-> +	.num_regs =3D MT6375_NUM_IRQ_REGS,
-> +	.irqs =3D mt6375_irqs,
-> +	.num_irqs =3D MT6375_NUM_IRQ_REGS * 8,
-> +};
+> @@ -271,23 +272,36 @@ void ssusb_mode_switch(struct ssusb_mtk *ssusb, int=
+ to_host)
+>  void ssusb_set_force_mode(struct ssusb_mtk *ssusb,
+>  			  enum mtu3_dr_force_mode mode)
+>  {
+> +	enum phy_mode phy_mode;
+>  	u32 value;
+> =20
+>  	value =3D mtu3_readl(ssusb->ippc_base, SSUSB_U2_CTRL(0));
+>  	switch (mode) {
+>  	case MTU3_DR_FORCE_DEVICE:
+>  		value |=3D SSUSB_U2_PORT_FORCE_IDDIG | SSUSB_U2_PORT_RG_IDDIG;
+> +		phy_mode =3D PHY_MODE_USB_DEVICE;
+>  		break;
+>  	case MTU3_DR_FORCE_HOST:
+>  		value |=3D SSUSB_U2_PORT_FORCE_IDDIG;
+>  		value &=3D ~SSUSB_U2_PORT_RG_IDDIG;
+> +		phy_mode =3D PHY_MODE_USB_HOST;
+>  		break;
+>  	case MTU3_DR_FORCE_NONE:
+>  		value &=3D ~(SSUSB_U2_PORT_FORCE_IDDIG | SSUSB_U2_PORT_RG_IDDIG);
+> +		phy_mode =3D PHY_MODE_USB_OTG;
+>  		break;
+>  	default:
+>  		return;
+>  	}
+> +
+> +	/* Some PHYs also need their USB2 ID signal forced. */
+> +	if (ssusb->set_phy_mode && ssusb->num_phys) {
+> +		int ret =3D phy_set_mode(ssusb->phys[0], phy_mode);
+> +
+> +		if (ret)
+> +			dev_warn(ssusb->dev, "failed to set USB2 PHY mode: %d\n", ret);
+> +	}
+> +
+>  	mtu3_writel(ssusb->ippc_base, SSUSB_U2_CTRL(0), value);
+>  }
 
 [Severity: Medium]
-Should mt6375_irq_chip set .init_ack_masked =3D true?
+Can ssusb_switch_role() skip phy_set_mode() on USB_ROLE_NONE to
+USB_ROLE_DEVICE transitions?
 
-MT6375 uses write-1-to-clear status registers (MT6375_REG_CHG_IRQ0) with
-status_base equal to ack_base, like mt6360-core.c.  Without
-init_ack_masked, regmap_add_irq_chip_fwnode() and
-regmap_irq_sync_unlock() skip acknowledging pre-probe and masked bits.
+In ssusb_switch_role(), ssusb_set_force_mode(ssusb, MTU3_DR_FORCE_DEVICE)
+is guarded by current_role =3D=3D USB_ROLE_HOST.  With mediatek,force-vbus
+and usb-role-switch enabled, transitioning from USB_ROLE_NONE to
+USB_ROLE_DEVICE bypasses phy_set_mode() before starting the gadget.
 
-Child drivers can then receive stale interrupts left latched from the
-bootloader or while masked.
+If an external BC1.2 detector sets the XS-PHY to PHY_USB_DEVICE_BC12
+(from commit "phy: mediatek: xsphy: Add a BC1.2 detection submode") while
+idle in USB_ROLE_NONE, P2A6_RG_BC11_SW_EN stays set and keeps D+/D-
+routed away from the USB2 transceiver, breaking device mode.
+
+USB_ROLE_DEVICE to USB_ROLE_NONE transitions also skip
+ssusb_set_force_mode(), and no caller passes MTU3_DR_FORCE_NONE, leaving
+the PHY_MODE_USB_OTG case unreachable.
+
+> diff --git a/drivers/usb/mtu3/mtu3_plat.c b/drivers/usb/mtu3/mtu3_plat.c
+> index cb4c9f320ae3d..70fb0a6cfdb4d 100644
+> --- a/drivers/usb/mtu3/mtu3_plat.c
+> +++ b/drivers/usb/mtu3/mtu3_plat.c
 
 [ ... ]
 
-> +	ret =3D devm_regmap_add_irq_chip(dev, regmap, i2c->irq, IRQF_ONESHOT, -=
-1,
-> +				       &mt6375_irq_chip, &info->irq_data);
+> @@ -327,6 +328,7 @@ static int get_ssusb_rscs(struct platform_device *pde=
+v, struct ssusb_mtk *ssusb)
+> =20
+>  static int mtu3_probe(struct platform_device *pdev)
+>  {
+> +	const struct mtu3_platform_data *pdata;
+>  	struct device_node *node =3D pdev->dev.of_node;
+>  	struct device *dev =3D &pdev->dev;
+>  	struct ssusb_mtk *ssusb;
+> @@ -346,6 +348,9 @@ static int mtu3_probe(struct platform_device *pdev)
+>  	platform_set_drvdata(pdev, ssusb);
+>  	ssusb->dev =3D dev;
+> =20
+> +	pdata =3D device_get_match_data(dev);
+> +	ssusb->set_phy_mode =3D pdata && pdata->set_phy_mode;
+> +
+>  	ret =3D get_ssusb_rscs(pdev, ssusb);
+>  	if (ret)
+>  		return ret;
 
-[Severity: High]
-Does passing irq_base =3D -1 leak 85 IRQ descriptors with dangling pointers
-on unbind or probe failure?
+[Severity: Medium]
+Does this leave the MT6983 USB2 PHY mode unset in single-role Kconfig
+builds and fixed peripheral mode?
 
-mt6375_irqs[] has 128 entries (MT6375_NUM_IRQ_REGS * 8), with 43
-populated and 85 zero-mask holes.  With a non-zero irq_base,
-regmap_add_irq_chip_fwnode() eagerly allocates and associates all 128
-descriptors, setting domain, chip, and chip_data on the holes too.
+phy_set_mode() is only called from ssusb_set_force_mode() in mtu3_dr.c,
+which is only built under CONFIG_USB_MTU3_DUAL_ROLE.  With
+CONFIG_USB_MTU3_HOST=3Dy, ssusb_set_force_mode() in mtu3_dr.h is an empty
+stub, so ssusb_host_setup() never sets PHY_MODE_USB_HOST.
 
-On teardown, regmap_del_irq_chip() skips entries with mask =3D=3D 0 before
-freeing d->domain and d:
-
-drivers/base/regmap/regmap-irq.c:regmap_del_irq_chip() {
-    ...
-	for (hwirq =3D 0; hwirq < d->chip->num_irqs; hwirq++) {
-		/* Ignore hwirq if holes in the IRQ list */
-		if (!d->chip->irqs[hwirq].mask)
-			continue;
-
-		virq =3D irq_find_mapping(d->domain, hwirq);
-		if (virq)
-			irq_dispose_mapping(virq);
-	}
-
-	irq_domain_remove(d->domain);
-    ...
-}
-
-Those 85 live descriptors are left with dangling pointers to the freed
-domain and chip, causing a use-after-free when later inspected (for
-example via /sys/kernel/irq/<N>/chip_name).  Passing irq_base =3D 0 avoids
-eagerly allocating and associating the sparse holes.
+Similarly, when dr_mode is USB_DR_MODE_PERIPHERAL (via device tree or
+CONFIG_USB_MTU3_GADGET=3Dy), mtu3_probe() only calls ssusb_gadget_init()
+and never calls ssusb_set_force_mode() or phy_set_mode(), leaving the
+XS-PHY USB2 ID signal unforced.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
+v1-0-6760cea7bdb0@yahoo.com?part=3D7
