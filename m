@@ -1,72 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193554;
-	b=z/qeXtiH8JOwtNPyuKWJBdMl5V0v/pMjuK05rz3fcWcBsCcfxGMxL4zqRZ/tNaxwqfHO
-	 2Ai6wXk022QHGaN9IhabIHmT7+RXNBhRVyooKa9OSRuwatT9IjeF/NJkP6Fy/Gf6zvT1A
-	 QIPtroLigSIr4ot2/IJO38tabVrFuyVJR9kKMkIMzasWXV9VL1Gs84tpYWjF+19QsAy/4
-	 YYmVgmxc+yFglYqiHl9Ke2MMJA7tDcs2mFDqGjCw4fNHS9eXhcdLKuolnFsb9hhdkpvSp
-	 evoz7Pvy0w+UWgvgzoRAwXG2Vs3jJvJT4xjul6iHmRT7OluFAsf/OGeXkj9YCXhqh6A==
+	t=1797193763;
+	b=Lj3PiNVPxFgAld1uKEXO48rMSZUwuTfUMgfx+UNjKDHBdq2P6f6GfmbdfZ2bLRmHZit3
+	 iRRsWDQnt+wlNMd5q0pVJZw4Mf5vg439DL7GPUctzbEO865O5Ngombm+SSaBiE4ZRZaRG
+	 4mSVCuEQDRKnLaC8y/IazoYMoeZ/4RS/Nh9N9woEr7pzeczxutqG1UTmQeAK/OgIztkwx
+	 6vt8nK9btvVTUxAJtBsd5XP25uzZCbfw7jWTkSzhnTP7a7NffUZFytSwC+Un4orUrceUg
+	 2CwO2QJFe7olDwggSPuPrGYRDIw10QG7X9zlgpS9QGL7g6IIehWjfScLPmoHi3K2wuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193554;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
-	b=5FgsHkmtTecAWSk/KwEQKb7zFVEhK7SBQEnxfFiXGRn07P4cnrryUCEazGeLSlPV3UUg
-	 lyM7yAvUOpDCGagdFs3I4z+ypCR5gvkZPO5v9fcVw5GG0JWRRNNDWIjZ9BsZ1//YYEDW2
-	 QZWxFX2r3mvRMNCq8tg/PZ250KZmCPEvJI1Vwk40ZqIrDBu1JSP5+WsnLrA4DV8leGOce
-	 uiuRcPLYcjWHLuNmni3iIGc+tZ8CJfpIph7yXpYzf6H4HunJrMma9618X1hLR+QuhoRK+
-	 jcZ8sh3zKs/a+mFR17JSyVRfN/Eu4bhUWoj86O9Ps7Su27yroeXF9K/ICz4WLwICW0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193763;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=acnKnz4Ba8B5KDbLtRLTN+m866d4uvb7jtn3wp5Pp2c=;
+	b=5VelHyWcDbYFxR5bOmoZP/+3Vh4+sbr8k7kUPH6nPD88BxDuJdI5EA2GhKB0LeX+7cfU
+	 uNo++cZtqqza9vXGlCzW9bZhf5KZrd9gc4Q72RSoSO/ISA082A/4JiLEp25jLXbW/PLfs
+	 cpn/ceCpsVKLpYZyB6ABD6qXtvgC7MMSL5RmLNLlGEoA4Ur2t4lnwfJETYxOeiNowyNZG
+	 ehn+cyewvPUw1aEHomzUOOg05TPvs9NYcky7/CJDFKMQ5+ACYhBC2eGrLalLWYKNfi6p0
+	 XAfL8A24ZYprG2S2TM+bCDCeeIGKTcb3cvjcnNU0BR7EcYXTJ54Y/X/o+sKBwhAXPUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkOZE7Gc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AE1606A31D;
-	Sun, 13 Dec 2026 20:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC487606A31D;
+	Sun, 13 Dec 2026 20:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771711F00936;
-	Sun, 13 Dec 2026 20:25:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkOZE7Gc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BAC01F00936;
+	Sun, 13 Dec 2026 20:29:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193554;
-	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fyCAohrz9cW+vIjzaLHRn48N2T0eupm4NZHbGO43qgMyBJ7WVyHe1Wf1fAh0D7z89
-	 07Bc1Y4Ea8rfu3nx/jQJqSyFcFG3PR+wk3LkBV9MGxh9ixGM3MxQPlPWHaEYvXSznC
-	 bFFS8tCnKZS/8x3TNkZQHCftefMP404NBdboBl3NgiQ2SeTuDgqlJ8cG4phdt5C880
-	 JbavmVvBxduwOfDUoSmPXw7Q2sxIWxvclNAY227YpsGrPEyNKfOxkqjxtVnmFo4rvU
-	 DsAs1qb3ryAuJkbMMaNj8YrNGu2+plcwsdN3qj+dptMhBqZm0tNropvyCIdczLMJrp
-	 9KlGBLQNez1VA==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Han Gao <gaohan@iscas.ac.cn>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Norman Herms <dockseed@proton.me>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-next@vger.kernel.org
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
-Date: Sun, 13 Dec 2026 15:25:51 -0500
-Message-ID: <20261213202551.3974476-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com> <20261213173918.1574091-1-sashal@kernel.org>
+	s=k20260515; t=1797193763;
+	bh=acnKnz4Ba8B5KDbLtRLTN+m866d4uvb7jtn3wp5Pp2c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nkOZE7Gczm1s4kLBcGE7l+/fMSng/q9V7BxLf+gB24GJBQ8pVBVFrsOoT4baYs05N
+	 /sLg6jbah018qcuXHyMRj0iI3mtVyVZp7LGqLdLTxEM/bDLvdR1Jq6wo9FslxWXjlz
+	 DKEG9kR9M6SgaJGOrFgWhxPto8BrVzIc8oJswkfnVGHr34yksPVMHYpCiOvELgmcnS
+	 W9tWVQVQuoZ371bpywS5KmaMACn4dKdcfmKyvv+AFPDgQZ4r9rz5qFqjKe1bYSNXcu
+	 iT96Gdao5iEkOBBaPsWKv+pA+1Ur7gHze9YEnN04ZOSrtBx2QokQmHNfpqhXv/htvu
+	 rL5tSR+AfvhPw==
+Message-ID: <sashiko-outbox-267216@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] hwmon: pmbus/mpq8785: Add support for MPS
+ mpq8645 device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Debjit Ghosh" <dghosh@juniper.net>, linux-hwmon@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213201746.4057929-3-dghosh@juniper.net>
+References: <20261213201746.4057929-1-dghosh@juniper.net>
+ <20261213201746.4057929-3-dghosh@juniper.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,63 +61,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 20:29:22 +0000
 
-On Sun, Dec 13, 2026 at 12:39:17PM -0500, Sasha Levin wrote:
-> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
-> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
-> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: mpq8785: unverified MPQ8645P limit scaling in
+  mpq8785_probe()
+--
 
-One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
-has the conflict markers in it. Under input-debounce:
+commit 749cbfa71049b23ba318036fbe85a7b1ba3a7ba1
+Author: Debjit Ghosh <debjit.ghosh@hpe.com>
 
-	    $ref: /schemas/types.yaml#/definitions/uint32-array
-	<<<<<<< HEAD
-	    minItems: 2
-	    maxItems: 10
-	=======
-	    minItems: 1
-	    maxItems: 11
-	>>>>>>> devel
+hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
 
-and in the a523/a733 block under allOf:
+This commit adds support for the MPS MPQ8645P PMBus buck converter to
+the mpq8785 driver, along with Kconfig and documentation updates.
 
-	        interrupts:
-	<<<<<<< HEAD
-	          minItems: 10
-	          maxItems: 10
-	=======
-	          minItems: 11
-	          maxItems: 11
-	        input-debounce:
-	          minItems: 2
-	>>>>>>> devel
+> diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
+> index bbde55028290a..6fdeb1d1be608 100644
+> --- a/drivers/hwmon/pmbus/mpq8785.c
+> +++ b/drivers/hwmon/pmbus/mpq8785.c
 
-The file no longer parses, which is the dt_binding_check error in the
-kernel test robot report on for-next [1]. It is not a false positive.
+[ ... ]
 
-The merge made "interrupts" at the top of the file 1 to 10, so I'd
-expect the same for input-debounce:
+> @@ -148,6 +151,7 @@ static int mpq8785_probe(struct i2c_client *client)
+>  	case mpm3695:
+>  	case mpm3695_25:
+>  	case mpm82504:
+> +	case mpq8645p:
+>  		info->format[PSC_VOLTAGE_OUT] =3D direct;
+>  		info->m[PSC_VOLTAGE_OUT] =3D 8;
+>  		info->b[PSC_VOLTAGE_OUT] =3D 0;
 
-	    minItems: 1
-	    maxItems: 10
+[Severity: Medium]
+As reported by Guenter Roeck on v2 [1], do the MPQ8645P VIN and IOUT
+limit registers use the same direct-mode scaling as telemetry?
 
-and for the second one:
+mpq8785_probe() copies mpq8785_info for mpq8645p, inheriting its
+PSC_VOLTAGE_IN and PSC_CURRENT_OUT coefficients, with
+mpm82504_read_word_data() passing non-temperature registers through
+unchanged and write_word_data left NULL.
 
-	        interrupts:
-	          minItems: 10
-	          maxItems: 10
-	        input-debounce:
-	          minItems: 2
+Because pmbus_core applies the same per-class coefficients to telemetry
+and limit registers, a different limit resolution (as on mpq8785) would
+make sysfs reads report wrong thresholds and writes program mis-scaled
+over-voltage or over-current protection limits.
 
-With those two the file parses again and is the devel version plus the
-three 11 -> 10 changes from f66cf5452334 ("dt-bindings: pinctrl:
-sun55i-a523: one interrupt per implemented bank"). I don't have dtschema
-here, so I have not run dt_binding_check on it.
+Could this be verified against the MPQ8645P datasheet to confirm
+whether limit and telemetry registers share the same scaling or require
+custom read_word_data/write_word_data conversion?
 
-[1] https://lore.kernel.org/all/20261213010400.SwAflD9U-lkp@intel.com/
+[1] https://lore.kernel.org/r/ab4ad7d2-edba-4309-866f-ac7030749e05@roeck-us=
+.net
 
--- 
-Thanks,
-Sasha
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213201746.4057=
+929-1-dghosh@juniper.net?part=3D2
