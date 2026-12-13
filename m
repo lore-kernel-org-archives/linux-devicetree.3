@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151665;
-	b=RZyQIb8QLMYrwjWQjcY4yiqby+bP4rt1iWr653l5AfcDPzl+JuzMzHBsC/zolzWMoX4X
-	 0xbxQ6THObYljUKaogQ1TiFyu4cjhrknb5+y1P2/RVaWWSVV5oCdGD8RPxIOuMCtySmQ+
-	 Ox0SaH1Sd9lY7Xf8x4kBP0Z/L6XMHzejBMHZjv4/CEvqbxqxVB2miTZoH/jhFW1nvWRTQ
-	 hG5QwmCIB3wd5xNN6p60L7h9I3JQuhlmLkA0KOgdiFRp+CPY/3guCmEoM+DZw1V7sIeiP
-	 gVj0blLgNg+ZJTcbsh70M2rHtVbUNW6B5zRrnxRiZbO1Y8qMnHFGn66XRLkcWuMVM+w==
+	t=1797151671;
+	b=TZyhuuVOr1ZOeeoZ8IiM31CTl3i3ZpMue2vLrK+G9NrgFk9sknf7Jo+6STqJU9ZXbnfy
+	 Sxi0JcHxRfbYtisOJ33MkXV+76hw8jcoNODK/B13P03NB9CrNk+YTef/6I4vUPb6B3Dwc
+	 FaqUZhNrRK/NoohOyujtV9enJ2MVA4+ReMQbLt8AboEd9S3trZiUYwZNpID+jqfEqnja7
+	 55oKqB8EkN91+74AzPtOh8CGQaRSjP4UhCxRUQHIzUDFJ0PB3cLWeI2MrntMejxp5qe2E
+	 YoUPEb1UOJQo2DroOGQrlTOWllESKPmr3UpZGOtsvC5YW4r0mo2kGdhAQkI739KAKUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151671;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VuWuIDt90MP1bIWU4XzmspDyL80POXG18SXawWxJezk=;
-	b=AlpnybrysTdk4hKFcCT3GTFH/FNpCV8EJh1kp8oiy9ibdQwJceTiskL+EOp87Rew9bPJ
-	 l6z2wsfQco0x4CDBVcpCLNnCuHlHWg3dZauVCQGEoaPTppx9JOAPdFyEIWpRJqzglfbuo
-	 xFWz8ZpB6GUmEZXoYsDuVr+wQnnMGDoMVtyOfVg1nOErJtfLxa92EP40oFxr5/6NeCD5J
-	 z+dCGFwThjpZM2Qqgib8Naoy4guQIGkoWWfMjo7aPfa44MqM7X3sR+FE2CMsRI4aTn1t/
-	 6BYpd0/zBx4okvQgFiY+rZYKpo4HW0KjXZ/BUlgHKbhPsDl4tEHQ/eHACBNNAGjIUyw==
+	bh=p5mQVIAoCGDNDDTGcgpwNPGT89VX6+6cxRMxcF8vReY=;
+	b=VDnQ+Guwps8Au5T36czyIebPbLjJSAsQ1wo98x3cKmoFJaoGiEkQ/QNWyvzXM3sF4hGW
+	 12ZmvsD6Uv4PW1y/kgWQE61TAjrl8KjYTA66soQWik9lYlATkZbJOnV8xDI7xQwA2TWYi
+	 zdkJqas/EJ/Qs5I5GIbLwq9K7jxYxCqgs+JWU0VdRG30MnWGd/qA+50P6A7B4Yc5mgQpT
+	 mX3ixriV3hAnGwgzoFEP0HwtOFGZZt8tV5oE9juBb45Il9B5+lsyh9ixmdZKmCoNqgFGt
+	 i0aNAoGApqV1zFhq06lcRXrXSBWnfJC8fFGvANDUzexmwTLV1ZQYZ8m9U8Zy3cF9I3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1O4Dh+8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P60ju3FR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2C6606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9214D606A31D;
+	Sun, 13 Dec 2026 08:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1O4Dh+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9601E1F00936;
-	Sun, 13 Dec 2026 08:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P60ju3FR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEA551F01563;
+	Sun, 13 Dec 2026 08:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151665;
-	bh=VuWuIDt90MP1bIWU4XzmspDyL80POXG18SXawWxJezk=;
+	s=k20260515; t=1797151671;
+	bh=p5mQVIAoCGDNDDTGcgpwNPGT89VX6+6cxRMxcF8vReY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O1O4Dh+8gMwlIUjUzxB2CageB7KeM81HMSMPQ+wRvA77FuMES8eIBEKI7H6K/zjNj
-	 13y/e4krP5U4rMmm0nqOAcmh7gHU2EoFkh1eG1BpTtdnMTcfd56GdBCE2iXV/0W6Qt
-	 4JZNKwdtt/XTpMBcnlQSFotF6Rcoh/mB0z2HN18NEs4J1icV9vy6skksn9JIRNqRw+
-	 zep/1F/0pPibc0i96sbh6ReSrfrThw3+bcrzxvQGrEelC5MDqRpSv9Q6/EE1uIKURW
-	 DPAXCOj9imO+nLKVP0NmqVhjTWsk2XsB9SnzoXouAoY6XnOiWlSuzxxCif8gggc9b0
-	 QpDFjNyupAc5Q==
-Message-ID: <sashiko-outbox-266473@kernel.org>
+	b=P60ju3FRz0ijFL1mJyr0lQayyK5pLgd9HEhrRBBXItMzr+zMo7ASLAABLoA7YkyMg
+	 duCfclwNthXZHuTJmm7ZyYhSL1YigCT3tyydzsXQl6uNRJZa8Vpo17zTAsgexfcOII
+	 qu13pVufZ8nxWd2wzRzrtlpDRPsnPFs8+mpXi4w8zXAQu3Boc2pxj+d4b7J1x9XmaW
+	 nNXrCrXYm+PLiCIZnghMuf43VlOhPd/SDqFzWC+lAree6sabN8b2E5XxpUAroCNz4S
+	 LZi1rt1dTKWj+OLRGftrAfTqvTny5ZHwNwxcnFwgF47l9asP58zcnovy6wpn5WQhr1
+	 CjRZjq2HGiW7w==
+Message-ID: <sashiko-outbox-266474@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/7] dt-bindings: media: Add the MediaTek MT6983 video
- encoder engines
+Subject: Re: [PATCH 4/4] clk: mediatek: Add MT6983 multimedia clock
+ controllers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-vcp-v1-3-29d691be3039@yahoo.com>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-3-29d691be3039@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-clk-v1-4-040b3aa93f07@yahoo.com>
+References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
+ <20261213-aries-clk-v1-4-040b3aa93f07@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,76 +61,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:47:44 +0000
+Date: Sun, 13 Dec 2026 08:47:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] dt-bindings: media: interrupts ordered before clocks in MT6983
-  VENC schema
-- [Low] dt-bindings: media: filename and $id mismatch single compatible
-  string
+- [High] clk: mediatek: mt6983-disp CLK_IS_CRITICAL causes unpowered
+  MMIO writes
+- [High] clk: mediatek: mt6983-disp bank-2 gates use wrong
+  disp0_sel/disp1_sel parents
+- [Medium] clk: mediatek: mt6983-vdec probe fails without
+  PM_GENERIC_DOMAINS or genpd
 --
 
-commit 8128c0ea6fbe267d5d21a7c3911c24689335e817
+commit 212c79fa804c30e3c8da76a3ed8b0121d4304443
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: media: Add the MediaTek MT6983 video encoder engines
+clk: mediatek: Add MT6983 multimedia clock controllers
 
-This commit adds a Device Tree binding schema for the MediaTek MT6983
-video encoder engines.
+This patch adds clock gate drivers for the MediaTek MT6983 camera,
+display, video decoder, and video encoder subsystems, including a genpd
+notifier in the video decoder clock driver to keep its LARB clock
+enabled during bus isolation.
 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-venc=
-.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-venc.yaml
+> diff --git a/drivers/clk/mediatek/clk-mt6983-disp.c b/drivers/clk/mediate=
+k/clk-mt6983-disp.c
 > new file mode 100644
-> index 0000000000000..f7922f67e82ed
+> index 0000000000000..aaba12744deff
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-venc.yaml
-> @@ -0,0 +1,74 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/media/mediatek,mt6983-venc.yaml#
+> +++ b/drivers/clk/mediatek/clk-mt6983-disp.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: mediatek,mt6983-venc-engine
-
-[Severity: Low]
-Should the filename and $id match the single compatible string
-mediatek,mt6983-venc-engine?
-
-Per Documentation/devicetree/bindings/writing-bindings.rst, a binding
-with a single compatible should be named after it (vendor,device.yaml),
-so this would be mediatek,mt6983-venc-engine.yaml unless the compatible
-is mediatek,mt6983-venc.
+> +	GATE_DISP_FLAGS(1, CLK_DISP0_APB_BUS, "disp0_apb_bus", "disp0_sel", 1, =
+CLK_IS_CRITICAL),
 
 [ ... ]
 
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: Encoder engine clock
-> +      - description: Bus bridge clock
-> +      - description: Bus bridge SRAM clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: venc
-> +      - const: gals
-> +      - const: gals-sram
+> +	GATE_DISP_FLAGS(1, CLK_DISP0_SMI_SUB_COMM, "disp0_smi_sub_comm", "disp0=
+_sel", 20,
+> +			CLK_IS_CRITICAL),
 
-[Severity: Low]
-Should clocks and clock-names be ordered before interrupts here?
+[Severity: High]
+Can marking these APB bus and SMI gates (and the matching disp1_clks
+entries) with CLK_IS_CRITICAL cause unpowered MMIO writes during probe?
 
-The canonical property order in DT bindings places clocks and
-clock-names ahead of interrupts (and power-domains after interrupts).
-The required list and the video-codec@17020000 example node also list
-interrupts before clocks and clock-names.
+Neither disp0_desc nor disp1_desc sets need_runtime_pm, and
+mtk_mmsys_probe() registers the child clock device without resuming the
+display power domain.  During clk_hw_register() -> __clk_core_init(),
+the clock framework immediately prepares and enables every
+CLK_IS_CRITICAL clock, writing to disp_1_cg_regs.clr_ofs while the
+domain (such as DISPSYS1 on single-panel devices) may still be powered
+off, risking an AXI bus hang or SError.
+
+This also keeps disp0_sel, disp1_sel, and their parent PLLs enabled
+permanently and leaves CCF enable counts out of sync with hardware state
+after a display power-domain cycle.
+
+> +	GATE_DISP(2, CLK_DISP0_DSI_CLK, "disp0_dsi_clk", "disp0_sel", 0),
+> +	GATE_DISP(2, CLK_DISP0_DP_CLK, "disp0_dp_clk", "disp0_sel", 1),
+> +	GATE_DISP(2, CLK_DISP0_26M_CLK, "disp0_26m_clk", "disp0_sel", 11),
+> +};
+
+[Severity: High]
+Should these bank-2 gates (and their disp1_clks counterparts) be
+parented to dsi_occ_sel, dp_sel, and clk26m instead of disp0_sel and
+disp1_sel?
+
+mtk_clk_register_gate() unconditionally sets CLK_SET_RATE_PARENT on
+every MediaTek gate.  When mtk_dpi_set_pixel_clk() calls clk_set_rate()
+on the DP pixel clock during modesetting, the request propagates to
+disp0_sel or disp1_sel instead of the TVDPLL-backed dp_sel mux,
+corrupting the display pipeline bus clock while leaving dp_sel
+unconfigured.
+
+Enabling these gates also leaves dsi_occ_sel and dp_sel disabled, and
+CLK_DISP0_26M_CLK and CLK_DISP1_26M_CLK report the dynamic
+disp0_sel/disp1_sel rate instead of 26 MHz.
+
+> diff --git a/drivers/clk/mediatek/clk-mt6983-vdec.c b/drivers/clk/mediate=
+k/clk-mt6983-vdec.c
+> new file mode 100644
+> index 0000000000000..f6c52df57e2c0
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6983-vdec.c
+
+[ ... ]
+
+> +	vdec->notifier.notifier_call =3D mt6983_vdec_clk_power;
+> +	ret =3D dev_pm_genpd_add_notifier(dev, &vdec->notifier);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "registering power-domain notifier\n");
+
+[Severity: Medium]
+Can mt6983_vdec_clk_probe() fail when CONFIG_PM_GENERIC_DOMAINS is
+disabled or no genpd is attached to the device?
+
+COMMON_CLK_MT6983_VDECSYS does not depend on or select
+PM_GENERIC_DOMAINS, and ARCH_MEDIATEK does not select it either.  When
+CONFIG_PM_GENERIC_DOMAINS is disabled, dev_pm_genpd_add_notifier()
+returns -EOPNOTSUPP (and -ENODEV when no power domain is attached, such
+as with CONFIG_MTK_SCPSYS_PM_DOMAINS disabled), leaving all video
+decoder clocks unregistered.
+
+Either COMMON_CLK_MT6983_VDECSYS should depend on PM_GENERIC_DOMAINS, or
+the notifier registration should be skipped when dev->pm_domain is NULL.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
-v1-0-29d691be3039@yahoo.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-clk-=
+v1-0-040b3aa93f07@yahoo.com?part=3D4
