@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178520;
-	b=ABNx1Ksd4VHid0y+bFD6g6c9Sg74vUDdMUEkBMdESsT781uP+EebOMpP8EGmwNzjN+Yh
-	 9Uy1knbt/NRa1uJNh2UPb7kAdUvkCs5YqjAXupcfA9gXH3WuE/WHN/19WkXTZ0/BjucmB
-	 GfcrQRIxMR9LOVTKySnolU8EZlaTNKGjyEi74rVtWoAlkCG980GmBRH6sFXTE9OIaXIn3
-	 DuG/KXfNacZfd32Ya8ltdOgBX4kicimK+E+BhJ3HavfSarHlHBjV53Fm7E6KZOQgh1QQ7
-	 5yv12b6UpmfCvbASF6pPwH0ZNstkLgXvqtLsF+Kl6mQrBn8pDon7hkxILnM5MNwFEvA==
+	t=1797178521;
+	b=pa1kSkWmWnsg6nX20y6SKVNCubAmPw2lIsaKkKNc/61xt8lZqffSh5Ol7s6fOirbFE/j
+	 +S99BkuNJiJ2iPTZvmKwxJcrxfdEVcOHcPcGThNB2Jhq6b6+olktnbTzo9xul5nDyb8Hx
+	 MWYAgfMI2IWjo865kjeGvlbRZeGl5yf6J6w7ua2mAOQ54mYWGnzwP29oSOM3h379m/0IQ
+	 9vEQMWnG3o8dLPL40UY96VyJjx2lvGqDb8TWk98cMwOUbxSHMNahfQ8QpBntJfV0oalNJ
+	 EhGU2wlyTJrS6wn8BpgRMKaGDZW4D2FlTVGFkhBEfhaw4vRfEoXyJjQk4bBkO4HufHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=c3fv9H5Es89MAayjAKJ09xI121pJaW3iIvf++WRYjV8=;
-	b=M7EV162wtXZUMYlSPVcFQXkePgjPR55a1h5NpQYTb+xmXoZjXEV23ntaWz2JYZN5UpaS
-	 GrPlSx2olQIIkns7MHDyMngsbasGDD4z+lbD87oxaEi+h/22BSuntQCUU/7Vl57GrzG05
-	 wLhzMcIUj9Fm1roJqZEMtPytCfA8xZpZku+e4ZPiAbMRAshK2XrBImIqkJyr3WXHYr8Aj
-	 7u6JE4A1fRT2IdpVP/9EiXO/DkuXdy5d1P7arX9bR1xGjFrQksfOr8/Q25UksCgsW1PSQ
-	 kolPXYQBF2NjEhlnFIysiWpkJCSJhIvEZuHAJlpZg3BjsjaQVeLfnBxq3UfJJK8xj6w==
+	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
+	b=VYJtZhNlqe/ufyYbyJeTXZj9RxWrKi9uvYKMD2juLgS5/ICMSidj8bSC1ZrQLN3+HvuD
+	 sXEeO3Law+6C6PlE4shUF+cTAAbzwzrMMsXhTkJViqKexLT4oGDFZ+1ZpqHh0fSrDGJBN
+	 N9V4ygnm0lk1XFpDOv/6USiGGSfbaCFjm+/PYvVZzOcnVxjPXxq8zO2jbTfQRhy5wNBh3
+	 PLB1jjh9ufnmDM8Kxw2GVVgLckfMEITpCO1d1qCyVnVBWDyzwNxiuHmOaPcHz7oRTVeFK
+	 Om4dIpMzkrpZZgqkVHkcZan9HoB1igHjPB3ETzlEgTN6bJ/QXpT8JwLMeMef1OFSBeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jzq/8LiW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F0860A3816;
-	Sun, 13 Dec 2026 16:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14C606A698;
+	Sun, 13 Dec 2026 16:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzq/8LiW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E17B1F01570;
-	Sun, 13 Dec 2026 16:15:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914A21F01569;
+	Sun, 13 Dec 2026 16:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178520;
-	bh=c3fv9H5Es89MAayjAKJ09xI121pJaW3iIvf++WRYjV8=;
+	s=k20260515; t=1797178521;
+	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jzq/8LiWSHcdSj1UNXmB5SSwSmeiph+2Q4R8dNxmPjgjOg5YLmCFk8YZ5OfP5staA
-	 tgbfvulVvRSK0eZfupsW39po7KYkXluHHbVWtDV22NQ8CST5GRg498/PR/hVHSYgdd
-	 5vtcB9m8vAAXFOsNwVo22LDBDmEStFOTGyVgV/KaEcHk9DQDEXM801hGH3CCLpFLJP
-	 iUKQSQdCkO/cO0kDrXh0e/Gl9/huHrEh9DEZR3o59ch1zCyF8zLFno7xUwf9qp62W/
-	 nFu3r2LIZnF0fiWNtPvpUB8zcPxfGZXWwzNV6jbF4q8EZ1A4r6mY8dN296VgAo+nC7
-	 Wko86NYIvIypQ==
+	b=nBNCHiAvpv53rQMZLXaKuEZuUCmePwltP9g9a8kZYYizf7kbEhQpczhrmYDjbq0wW
+	 8eipCnm6gXU9qD2AVUFKEI87qjioEBM7fw6dGb5iMUyv7/mGitkxubMTSsj2KkZdnD
+	 JOXAvCZL5O+XVssAwUASRzdBaS/z7RY2taeZgi07UOlLFPjYm9KE61f8FNJkVd7hiQ
+	 q3RtyMZG34Oj6nJSVJParLmxENh7SAhHy8kg3+0TiD1MkY1fzHY84mXax/CBgqOgzt
+	 hXjqjuuWh8UE4Jd/MK9ADpPb9JcS2zooJrUYLIWRGB7TChNHDidtDb/hs7AKDc7bRd
+	 RHh1UYVuHrIkA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Aaron Kling <webgeek1234@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: Add audio support for Nord platform
-Date: Sun, 13 Dec 2026 10:14:51 -0600
-Message-ID: <179717849255.1234987.8441852682855894291.b4-ty@b4>
+Subject: Re: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
+Date: Sun, 13 Dec 2026 10:14:52 -0600
+Message-ID: <179717849293.1234987.11059694514161757511.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
-References: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+References: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,27 +69,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 15:31:16 +0800, Shawn Guo wrote:
-> This series enables audio playback and capture on the Nord RRD and
-> Nord Ride (nord-ride-embedded) boards.
+On Wed, 09 Dec 2026 17:43:38 -0600, Aaron Kling wrote:
+> Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
+> permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
+> by aggregating bandwidth requests of all CPU core with reference to the
+> current OPP they are configured in by the hardware.
 > 
-> Changes in v3:
-> - Rebase on next-20261110
-> - Drop RFC tag as dependencies are cleared
-> - pd-mapper: Add adsp2 root PD (instance 124)
-> - pd-mapper: Add missing NULL terminator to nord_domains[]
-> - pd-mapper: Explain ADSP root PD and shared CDSP root PD in commit
->   message (Konrad, Bjorn)
-> - gpr: s/nord/Nord/ in commit message (Abel)
-> - ride-embedded: Add missing space in vcc-supply (Konrad)
-> - Link to v2: https://lore.kernel.org/all/20261021073633.2163128-1-shengchao.guo@oss.qualcomm.com/
+> The effect is proper caches & DDR frequency scaling when CPU cores
+> change frequency.
 > 
 > [...]
 
 Applied, thanks!
 
-[5/5] arm64: dts: qcom: nord-rrd: Add sound support
-      commit: 4675b47ac0a76cd302b0b19a56e84fa3967b90de
+[1/1] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
+      commit: d3fca61fa36db3c085d7c6cce05c97245db23309
 
 Best regards,
 -- 
