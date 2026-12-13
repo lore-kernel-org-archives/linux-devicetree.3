@@ -1,84 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146975;
-	b=BzP0ighs4aAVet7lr+BbFEoB9HtDxyzbFwl7A3A8aXtXrYMuEOSU3765IbSfBwjh+2Wz
-	 eNFYbwmHMBlhFknLv2ZJpJDtEvBCWTESTUVQh4T4quxQ8Q7f1DcaFr3aYhHOr5c3oXvLy
-	 A9AeQ9MRjfzRUmstQdbDL1Pp1ZqLa9Y0ar8/qrM6v6TmehrBbwSsyjMxI5JnMpq89yE/6
-	 FC5Fayqa4kpv5kxVgU7IkgjDN06Fvy5yr0TmWXXPv63Uizkf0aSsghfVjZNsNIASaLwN+
-	 WNDp08JKXquw/abuxt3gjEfJj8S5mDIhHACULslVcY5HEvCCOwGmru7KlSVcTA/WovA==
+	t=1797148507;
+	b=lfDtj2ZsDRE6EooJ+DC2MJkrMJN1fvFx0KgA6Ww6pT/bY/LTG+LS7GuzlvUCitAPCpaY
+	 8l003QXucQohY5sGT9g3CKk2Mdsyfsp6z/TMrg/SqsAXzZEu6ZDpjsuczNIOPVApZ2S1A
+	 2qbpMA9nIFkbS4r3N5/nHvG/8XNO3oGgFyjozNIRha3aUgPMU1iey+xr7R+EmRelV+szM
+	 BC6A04FdiYSsZ00+hIQ5L/XFNe67SuRD6oHe1JUiXQYEBtcTvQ0GtBLgAQtAh9QgYVg1a
+	 w3sOpD9Szg6lBIzt/ylFWWhUCR62MdK0CV/cG2sJMUN/JRY3biXiejPalI8iU+fUGuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146975;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
-	b=XMWbt/iWhefpHvUFTExbcfo91Q4KYHpDC+tQxpnmJux4icCB6A8Q5jwdN9VgP8ee/Jz5
-	 MDEpj6gC98B5wetLTNjgoN/qVNCdztsAP4yLQSAUcwYKNc0IpqDqIFIE92RiC4uyCZ0jQ
-	 y3N6TYhBdxRSethZH3rxLYo/wyJA7QfJv/1CY/p2TzHbfwpacBs8KtiYmeM28kAjYPLlv
-	 tn+u4xjk2UkZIukBLFJonvjFxB3ss/7c+Qu9sbe9q2nkUPgs65nSbL1LoKco1lMryQA06
-	 3QsNA5UlUp4DXUCnCyghsY2e0+jt2jlytlHH5yEwhifA0cuLtSILQHU5RHOil/2F1RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148507;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7vLrxRfKfYEpz2ofpuH487uXVDVjX9LjsXZZbUB18R4=;
+	b=ftx0RgkacRiOHh0I+laQugdXQiJCu31VTOD439Rjv3WrSZoSD+hiQqLusF3wj7ydandB
+	 RNJqjjmtNMPEfC+UFcVUmC4jReltRZLxFeXqJub/mzgxG2Z6SSmOccv9XqRpfIPR7IEyA
+	 RoqEh1tKw3e5Wy47GLHdJZFh/Hax+9z1xKOhghrez3CsgXdxSLDZAxgd72uHfU0rr7X2X
+	 ft/R869I39EtpdXp8n2HoT1cfMG4E7HHM87hNGU2XKpC+or+sk3L4dc9uFjoJMI76iKx3
+	 Qfr8CJhPMxyrUBCma0ske/Wnv62wbW5JmyXeDGFABJ9MRefkK6aYheC41DENLkXBQ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="b/m9+tsZ";
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CyqSAhsA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cRyLR/q9";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565FD606A327;
-	Sun, 13 Dec 2026 07:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565FD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB1B606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 07:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=b/m9+tsZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797146970; bh=pMDzWpwhijNHNzTUzPBKH6l4RFi+X8u79E9jFT0hLYg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b/m9+tsZrKoRGUVlJQ6A0h8MxYVR32tkRcRhYKWImpyxI0UpQ+g9KbqdzkgUbhyT5
-	 PP7i4LiHmYqFbmejK0dOnFmpCs1XLxEYH2Uh/ancHpPryjutXgrIn6gGh3FCKs+1E1
-	 mFnEwwytkqC0KfXTmH7l+3D+QV6MqY8fgxBacNVI=
-Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 75AAA24E; Sun, 13 Dec 2026 15:29:26 +0800
-X-QQ-mid: xmsmtpt1797146966t0f47y67x
-Message-ID: <tencent_84A3908D2864007945537425302295000005@qq.com>
-X-QQ-XMAILINFO: MQAOa38Yz/8/6VzOka20taOm97X8SzUmpQDN2nNg9wtu7Xg3Jq6ScNGUaKSJdb
-	 BrjlSUZYGOqUDf/BYvW+9yjkg457u6pViGTqjP3j3+JJJDv88UXtffbNfwxvknWVC+PjD3r08H1h
-	 N8N+iYBBKMngQPaSSadxQTsBVIIYImVdYpBszRpc2wwPELRtjq5o5/9jiwV3sLl6Ea7KlydG2x1O
-	 JWYlYZRcx3RJClGvywF6chQAUEkUS7QCoDm47xpFasuGudcKWXuWzpmrzf551H7MT4ge392baSKH
-	 pHUdSWU1ZuRH2MSmggbAFlprUHOBVyd/RTJHdPvY9KBhzsEXQMVNmPh1g3+rgn6p5A7GLKomrMDZ
-	 qrjfmDtjOJvNCbmLERPcdLADSNTl4eAEb2p6d1bgNoC1GG8hyE81B2CFOL/rsEK9gkThATWd+5hy
-	 9cmEBHhQRQgEzAb2AiAS0yr2IzAYabLz8ALfI2UCbZNqUIoCxhHCVX7IOxIZQTJAGueOVjCYMXIW
-	 akxUATp3B8DjQ4Sm288TLxfUtEJMmoCV0/baqmxbgaU7HMFgiziacDOEpewW56WVAVyoqsH1OjMh
-	 CnxjqjI9JwVEEctooL8izE+A6X86X2zUGyVt4Hu6/5+cPXjEljWyHxDyxgXpgmrA8KWUVUN83Jxa
-	 yEp13Wv0cGa2n2ebRt4c7OGvbYRpJ7wZm5dqtijvHUFscDcVjWd9ZDGtaxTAnHHXN2xEard9Pibs
-	 aGmzmj6jD1lKpmPXnJqKUOPAs50viVUoa3SiLNRIbqLzNU/5+pcIxKqnN5fXAD1ORiLFLLjjo8NQ
-	 A3yFKBrf1tTMa+uptkWB6fLUFHMv7bnMBGu+rsPfO6gkZR/lt3W0+49taaCCatPk3J2V5MxUGu3t
-	 MMt9PHHAuC/T9nyERB5LFIUxt9ZHq0vMwdONxejkl5ATcRZbEPvahhXU/Qkn1IanSNb9iQzuzsiV
-	 gTEbmBZJl0lg06tpynQyg/fckg0wpNufQPFEJM/3hDPLSBj/raMcIK18M8O1HeVR397n6KL4kzGl
-	 EPHsFX8dSr+AhsgSez0E8i9qlHZKYOxRBvUosPt8sWnp0VNFrTHIyU3VbzJ1GEncewKfpgESGwmo
-	 mkf2RmnY4/MM3z2xwrsEsPSiwfWVG9tsKJG2oA
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: NanamiKite <nanami@yosoro.hk>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iio: imu: Add driver for QST QMI8658C
-Date: Sun, 13 Dec 2026 15:28:51 +0800
-X-OQ-MSGID: <179714693109.2875179.7185244356747561494@yosoro.hk>
-In-Reply-To: <179709192435.8936.17878739446845630260.b4-review@b4>
-References: <20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk>
- <20261212-qmi8658-v2-v2-2-05e7dc8d1a7d@yosoro.hk>
- <179709192435.8936.17878739446845630260.b4-review@b4>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CyqSAhsA;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cRyLR/q9
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaQmm864555
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 07:55:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=7vLrxRfKfYEpz2ofpuH487uXVDVjX9LjsXZ
+	ZbUB18R4=; b=CyqSAhsAYBBFrLjpv5Jj/SeXfFxgmxP0oel0FBqr/1sNq8y1nO7
+	VYEF2sCFtSBKVipPppwxg9hWVZp5qshiYDrMzs3qYx2yjrloOertD0B7QnBJUlLh
+	LDqHvbbX6u6h2JYqA6lVTgHco+v2Jr647M4gPQ67bYdtFzvdt0f0bL5igZyh4RMz
+	wzJ6OCvWBpioLYTRAnYJuZJRBMzNI9E7CSOaz36ixuZG9BFGHwyB1ARTP/aKDGoY
+	LYKChXGu39Lmin80/y5oP5gF2TlUTc31GU6ZbLaxz0CTFWPKbn+HFBMizoiCBlzo
+	0IyAjRIr/ySS12QNZnB7fgXPRvABj3rI6VA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykva8ac-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 07:55:06 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso3187225eec.0
+        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 23:55:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797148506; x=1797753306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7vLrxRfKfYEpz2ofpuH487uXVDVjX9LjsXZZbUB18R4=;
+        b=cRyLR/q9xP/iN57URqPXcH0eHl8kyyMrtDtqedsqI9bo+8MfbjwdeKePY+U5GcTGB1
+         JheumjgTowCB8n0SJW7EWyseOD8OZtaWcg8/vvhsR9S2CYKg8LELmToQF1ICKSSuRYx3
+         K7GB/QgCJny50lmyIZxprCBYCwL4koejL7tzKrw0p1xxWvgVz3vsBRrkR8uPmI4/imLP
+         d7MIfH56IyvNkK8Hxq8kj1Zb8shr5VJsR4fa7LXZ5bwVaXhL0hCKujSVkhQuh8qWuNL8
+         dgwK3USjdEs2Pmd0hU4gvcFZC9cfBgPzwrNOJlGIEGnzJtQeOjkNnT2EMxYKci8tnC64
+         ICTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797148506; x=1797753306;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7vLrxRfKfYEpz2ofpuH487uXVDVjX9LjsXZZbUB18R4=;
+        b=lqq+Qk886OQptXkg8zmbhcHVQc9I8E1fD2c7XRNw0ulEhO9D1rACmVB6WDSxwVOM/R
+         TnS529NcIImDfm6D00zyHajVKhaT4WKCJWb2ZEEExTMi8UqYfoRSyT39uHa56nBn77GN
+         gmNwsxgrkm3R3JfrvTUI/ju+TDz5d8Z8WJgUNJ7N2dn48fAz4j0MxWHllYQqKwfZtxnl
+         Wf86DtpWJQLQQG4j0XRzJHcHIF5qyU1Rr//6f5i7FCDLQpg20iHQdE96KiFTDZO107uE
+         0BPh777q+ciODvYfFKzcLTnjTMW1xxv7XeO/GnNDyx8TEcdjIWtbmRT0Q4s2KhhbUFNW
+         KgkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuKciDT2STP4aPm7s3qrvo+iBC4bKman0jbmMjK49TbrmVbarUBgdq6ufT6/Fnp3I5FYyt10TVi2Aw@vger.kernel.org
+X-Gm-Message-State: AB4q+uFafDfc1zzNR3Ei2aoWEjpzdXtD8lltfq898ocLrEUAJAIFVQv1
+	JYsAdV4NopYbhcsoVCxSpsHa/CXTP/qcwkExdC1xutXIBCMPkRBt/CO93yzXVdWULUdz9VH+gaW
+	YgqoyhRexVX4gACAIuPA4tKxNtGSRDxfIlemX3+Lm+hULJ5bxrqqqKRIGDEL0S0dTVOP7fvxy
+X-Gm-Gg: AZFdTZfBI+jUZgWwzGXT0rq6OhNMIbdoBUe4vfUp19iVhpzp71Q/QQa/7Ovtuwewv0+
+	lYu2XUkfteLHBiu5wZChN6REFmobWaQIanp9fc4AXBgDEADlXKuLoCCWOXK4O2LYDcakdf3GCMU
+	Yo9BqF4Lkr5txFHCR/YpLtjegR0nnxoZvoHjqSEj207+3pwueVJ92Bgr2BIgR/1QsuiipaTQDHU
+	sy2CD8Ik8YyCyk8XiJ2uzUlMRe9XUKTG3yC40i/gadk1JldzPdgUvE177IeBSEsH1BWGsFMoqOD
+	Nugrt/0vWPfAmyLDUPBR5ZUEzr4P3MJllrZesLaSAgJb+rxUii7M2T4sqzqM6zAEhsA1PGEqZPE
+	vZ6JZoRJKJ7Ys6cO5rT3w0ZIVEohNIDE/QIzJwSmI9//SMqYiOvZe200diupvz33H52RPRAJT+m
+	VnkyJLcMSzEX9PUcUg5nyligm30hUesS5LCElWUVIYUB8=
+X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr4607217eec.41.1797148505443;
+        Sat, 12 Dec 2026 23:55:05 -0800 (PST)
+X-Received: by 2002:a05:7300:1911:b0:387:49fa:acd with SMTP id 5a478bee46e88-389f648ef1amr4607191eec.41.1797148504939;
+        Sat, 12 Dec 2026 23:55:04 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm27465322eec.14.2026.12.12.23.55.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 23:55:04 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH 00/14] arm64: dts: qcom: Fix fastrpc compute-cb unit addresses and reg values
+Date: Sun, 13 Dec 2026 15:54:27 +0800
+Message-ID: <20261213075441.37369-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,92 +123,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfXyheqNMvF2mNv
+ UMtpqnYvafWOq4PaPB00lnIP1LZZnM5zSm/p4dtAYeZciSbC3PVmaVRqMpoI9peDIypQa/vjGGC
+ vWiww/gF2ngeCQGmFmOohMXxWcvqeUg=
+X-Authority-Analysis: v=2.4 cv=c/8+0h9l c=1 sm=1 tr=0 ts=6b1e4f5a cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=yEyqoxvK__3C4kGJ0ZMA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: MGfzdjslh9WwQeFx0zqvFpmFh5-ken9b
+X-Proofpoint-GUID: MGfzdjslh9WwQeFx0zqvFpmFh5-ken9b
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAzMSBTYWx0ZWRfX06js8SXcGiP0
+ u1dJts4SLL3XexGWcoNGOxHDduLV9y1E6Ik5rd/NEuOGnjKDy2QjUmZFEyHvK8Z1mDhh0bsGd+/
+ SlYKtkdsWIAIAtQUgD8sRy3yLVfQmPiqH57DYl23h7SYqxXutWenmRQJPLd00iFewkoObdoo3wT
+ wh5FiRZYAKQLOIMoIbcHNJSD4um/SbgYlRmjJgS1x+gB8OBR3rcFQuXZJDyDWIcddm8CziY3PgI
+ aNL5RklUjzwB76L7VLgoxwDDtaa0xwzRf2Vo76W5eZ4S9sp/9K7VE3wtN5TV/UTZh2Bx9uBp/XG
+ eXdZFJTbGQnmk03Irz0OU8wEW/o4Enrn16C20yDob0cowD+Ipp9Rn0fLjynHdglYrKQBaYprfeW
+ CMzdNhU7mTVO3h2IfwG/ggeemFGhfqIa70deqywW0faXE65fswzX/i3pBX+IvfpZBQKtBhKFZEn
+ BMSwyHBGiJqLBvyBYYw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130031
 
-Hi Sirat,
+The fastrpc driver uses the reg value of a compute-cb node as the session
+SID. That value must match the context bank encoded in the low bits of the
+node's IOMMU stream ID. Devicetree unit addresses are hexadecimal, so they
+must also match reg written in hex. Many Qualcomm SoC dtsi files get this
+wrong for context banks 10 and above, as Ekansh pointed out in review of the
+Nord ADSP1/2 series [1].
 
-On Sat, 12 Dec 2026 22:12:04 +0600, Siratul Islam wrote:
-> > None of the existing drivers under drivers/iio/imu/ or the QST
-> > magnetometer drivers (qmc5883l, qmc6308) match this hardware: the
-> > QMI8658C uses the QST/FIS2108 register map (WHO_AM_I 0x05 at 0x00,
-> > CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
-> > 0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
-> > encodings).
-> >
-> > This initial submission covers I2C direct-mode reads with both sensors
-> > enabled while bound; hardware FIFO buffering and runtime PM are left for
-> > follow-up patches.
-> I thikng the reasoning for a new driver in the cover letter should be
-> enough.
+Patches 1-2 fix real bugs, where the reg values don't match the context banks:
 
-Will drop this paragraph from the commit message in v3 and keep it in
-the cover letter.
+ - sc8280xp: compute-cb@9 is the content protection context bank and
+   duplicates the next node's stream ID. compute-cb@10..14 carry reg 10..14
+   for context banks 0xb..0xf. Running fastrpc_test on the CDSP of a
+   Windows Dev Kit 2023 triggers SMMU faults and CDSP crashes. The patch
+   removes compute-cb@9 and fixes the reg values. I tested it on v7.4-rc6;
+   details are in the commit message.
 
-> > +#define QMI8658_RESET_DELAY_MS		20
-> Why define this as MS but the following as US?
-> > +#define QMI8658_READY_POLL_US		(10 * USEC_PER_MSEC)
-> > +#define QMI8658_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
+ - hamoa: compute-cb@10..13 carry reg 10..13 for context banks 0xc..0xf.
+   This is the same bug that was fixed on glymur in commit 59cfafdd4261
+   ("arm64: dts: qcom: glymur: Fix fastrpc compute-cb reg values for
+   cdsp"). Not tested on hardware.
 
-Will switch to QMI8658_RESET_DELAY_US (20 * USEC_PER_MSEC) and drop the
-multiplication at both fsleep() callsites in v3.
+Patches 3-14 only rename nodes. They change decimal unit addresses such as
+compute-cb@12 to compute-cb@c, and write the reg values of these nodes in
+hex. The values themselves don't change, so there is no functional change.
+Values below 10 are left as they are.
 
-> > +static const struct regmap_range qmi8658_volatile_ranges[] =3D {
-> > +	regmap_reg_range(QMI8658_REG_WHO_AM_I, QMI8658_REG_REVISION_ID),
-> You sure these are volatile?
-> > +	regmap_reg_range(QMI8658_REG_CTRL9, QMI8658_REG_CTRL9),
-> > +	regmap_reg_range(QMI8658_REG_STATUSINT, QMI8658_REG_GZ_H),
-> > +	regmap_reg_range(QMI8658_REG_RESET, QMI8658_REG_RESET),
-> This too?
-> > +};
+The hex node names need commit 05c781dfb322 ("dt-bindings: misc:
+qcom,fastrpc: Allow hex digits in compute-cb node names"), which is in
+linux-next, to pass dtbs_check. Backports of patches 1-2 to stable kernels
+would need it as well.
 
-Good catch on WHO_AM_I and REVISION_ID: they are fixed read-only IDs,
-so I'll drop that range from qmi8658_volatile_ranges[] in v3.
+[1] https://lore.kernel.org/r/e6bf5680-24cf-450c-98e4-cc37f891e41d@oss.qualcomm.com
 
-For QMI8658_REG_RESET (0x60), I think it needs to stay volatile: it is
-in wr_table and triggers a self-clearing soft reset on writing 0xb0
-(Table 27), outside regcache_drop_region(CTRL1, CTRL8). Keeping it
-volatile prevents REGCACHE_MAPLE from caching 0x60 =3D 0xb0 and replaying
-a reset if regcache_sync() is used later (e.g. for PM).
+Shawn Guo (14):
+  arm64: dts: qcom: sc8280xp: Fix fastrpc compute-cb nodes for cdsp
+  arm64: dts: qcom: hamoa: Fix fastrpc compute-cb reg values for cdsp
+  arm64: dts: qcom: eliza: Use hex for fastrpc compute-cb unit addresses
+  arm64: dts: qcom: hawi: Use hex for fastrpc compute-cb unit addresses
+  arm64: dts: qcom: kaanapali: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: kodiak: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: lemans: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: maili: Use hex for fastrpc compute-cb unit addresses
+  arm64: dts: qcom: milos: Use hex for fastrpc compute-cb unit addresses
+  arm64: dts: qcom: nord: Use hex for fastrpc compute-cb unit addresses
+  arm64: dts: qcom: sdm660: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: sm8650: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: sm8750: Use hex for fastrpc compute-cb unit
+    addresses
+  arm64: dts: qcom: monaco: Use hex for fastrpc compute-cb unit
+    addresses
 
-> > +static int qmi8658_set_samp_freq(struct qmi8658_data *data, int val, int=
- val2)
-> > +{
-> > +	unsigned int odr_field;
-> > +	u8 ctrl[2];
-> > +	int idx, ret;
-> Reverse xmas tree. Or if you like the "int ret" to be the last, declare
-> it separately.
+ arch/arm64/boot/dts/qcom/eliza.dtsi     | 12 ++---
+ arch/arm64/boot/dts/qcom/hamoa.dtsi     | 16 +++----
+ arch/arm64/boot/dts/qcom/hawi.dtsi      |  4 +-
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi |  8 ++--
+ arch/arm64/boot/dts/qcom/kodiak.dtsi    | 16 +++----
+ arch/arm64/boot/dts/qcom/lemans.dtsi    | 16 +++----
+ arch/arm64/boot/dts/qcom/maili.dtsi     |  4 +-
+ arch/arm64/boot/dts/qcom/milos.dtsi     | 16 +++----
+ arch/arm64/boot/dts/qcom/monaco.dtsi    |  4 +-
+ arch/arm64/boot/dts/qcom/nord.dtsi      | 64 ++++++++++++-------------
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi  | 29 +++++------
+ arch/arm64/boot/dts/qcom/sdm660.dtsi    |  8 ++--
+ arch/arm64/boot/dts/qcom/sm8650.dtsi    | 12 ++---
+ arch/arm64/boot/dts/qcom/sm8750.dtsi    | 12 ++---
+ 14 files changed, 108 insertions(+), 113 deletions(-)
 
-Datasheet Section 16.1 notes that configuration registers (Table 22) do
-not support burst writes, so I'm switching this back to two single-byte
-regmap_write() calls in v3. That drops ctrl[] and restores reverse Xmas
-tree order as well.
-
-> > +static void qmi8658_power_down(void *ctx)
-> > +{
-> > +	struct qmi8658_data *data =3D ctx;
-> > +	struct regmap *map =3D data->regmap;
-> > +
-> > +	regmap_write(map, QMI8658_REG_CTRL7, 0);
-> Could this "0" be more readable as a define or with a comment?
-
-Will add a comment here in v3.
-
-> > +static struct i2c_driver qmi8658_driver =3D {
-> > +	.driver =3D {
-> > +		.name =3D "qmi8658",
-> The part you are adding support for is "QMI8658C". So it should say that
-> here as well as in the filename.
-
-Using "qmi8658" for the filename, Kconfig symbol, and driver name while
-keeping "qmi8658c" for compatible, i2c_device_id, and indio_dev->name
-was intentional: comparing the QMI8658A (13-52-25 Rev A) and QMI8658C
-(13-52-27 Rev A) datasheets, both chips share WHO_AM_I =3D 0x05, the same
-register layout, and the same 28.025..7174.4 Hz 6DOF ODR table,
-differing for 6-axis operation only in gFS =3D 0b111 (+/-2048 dps on
-QMI8658A vs NA on QMI8658C). Keeping the base "qmi8658" name for the
-driver and module seemed cleaner given that overlap, though I'm happy
-to switch to "qmi8658c" if that's preferred.
-
-Thanks,
-NanamiKite
+-- 
+2.43.0
 
