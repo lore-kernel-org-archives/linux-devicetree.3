@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133199;
-	b=eRm9k31Np6+CNDht0l/N4fI21AA0bT1YsptEb+fBRMBEkk2JxQAdK4rIkxZ8ZEGoOYk1
-	 zbw66iQjmqFENNCwbb11mbA8J8K3NwSrptEyK7umTspDOhXUeJQdYLaz5gmf4XF20BAXc
-	 SVzZ2YB8SLQxIXSlwvE1+oiiNZzfWJyau0GoWRb7lWohxESM8lchtKyPj98Xtgr7xqV2I
-	 CXgcDOcD101nP5mbKhUBWBGdM7MqxnlJIIovy9h/vuLw6LSIO03m4N9BKj9nwiwQdT5EP
-	 05xla75LXNO/pfFoYEegyoPMmBzf4Zn3jF7GnXLTXLk+UmI19N/QfpDg/lJQB8tLDAg==
+	t=1797135357;
+	b=jurnEjHVSS1QGcS+rsZsTQDyG2yI1v1UCEMn5wANPiHptgz+sh0IJDFQBohTx4kUzx3i
+	 Yb+N9wbXoIrEg048Q9bqaT97LKoJvYQY+vyQOd1SataNhZMQ02CTS45psIJeaFgampAwB
+	 6Kqc7soex9P9spNkiN45yyHf72Ez+xLkivV1hooHa2/A6+FwvMel8xk03fjkE3LFjxjrY
+	 OXSueGJlsgCxpWGn8107HfBu5slbC1sqG/qfwwq2Thil/kEAhrwsTCkn7cJfkk5OfPiIx
+	 qB2zCVbyMoICvfA/sC4ud5E4zIWMRa7Ohrf1tmXoK9aJZZmio4v1PqXyQYYu9RGceAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135357;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tQDpLbWtheAh6D+72dSWIoFmq6qRNwq5bfWkOzlKd8A=;
-	b=MVaIb/fqG3+kffQt8/p7Zqrvqe3zgTUMX2i6h6C97BP7J3fgPeQRB5JHf3Ve8Bs+gQNF
-	 JNxZJd2TGv0G143VXsR+A4VIZko+HSQsjnxPV+Qmk0DOeB61XfBxHwZzhfZRSll1GNkq7
-	 r5dfrIN8UPX9ajNQtOm01Z8eWwkkg58EU7le9kp3zu7KHiojKzkm82kSg+KUMpJoNzcnX
-	 EhU6Y1bvN/5L0AN+aaq5rUJXWXmu5FmQ1PntbLunJ0c60+8bpZJmMKBhFs0Sdh3fuveje
-	 pn06bBOaeHl2vqSJWEi01NJByVYsKbRo5YbUh9coqfFSMjbB/J2HgTHPeXFy+qhRFdQ==
+	bh=yY19GmBRLenGiGPL5HmabMRA7msNIl9ek9moQ+/r+UQ=;
+	b=jDC33D3MWj5hDAfqB4SSp71n6/2G6islxljNz9WnTQ69qHIN5k/fZlHC98JquaKwgi2W
+	 ygl+naoeNDuMWFeppmIhucc5UDsnvLjLSk+ZsmdB+6hUO1S4mTQAkQAkeWvBaZP1YhVYb
+	 WMcenJDuwDy0IvAgPXYiscu+BEN+b9u+yjMusHIpbXON0V+HK6xhrsNsO7uT5WGi6c1rL
+	 gG4mym3V5/AJFuS94ijOhyYvbjl50eYu8dn5v0dX4zNeTvwUpb20Mu8mqjOoGwLYaQCS4
+	 hMjFac07Dqy+CGQ7IMD1ttWQulHym9luxbxcs+uPStxC4Unsv990QtEZ3EOVwiOJj9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX1oayoZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5uzL0L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E71606A31D;
-	Sun, 13 Dec 2026 03:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D64A606A31D;
+	Sun, 13 Dec 2026 04:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX1oayoZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFE2C1F00936;
-	Sun, 13 Dec 2026 03:39:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN5uzL0L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8FFD1F00936;
+	Sun, 13 Dec 2026 04:15:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133199;
-	bh=tQDpLbWtheAh6D+72dSWIoFmq6qRNwq5bfWkOzlKd8A=;
+	s=k20260515; t=1797135356;
+	bh=yY19GmBRLenGiGPL5HmabMRA7msNIl9ek9moQ+/r+UQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FX1oayoZgN+9UdXrjOT6qRoszWVmZE9KUrHNsRLH6ESjn4mndl8Yw0c8kcF9BFdFz
-	 rphvDRA6QP9fzBBpBdRUrqqEawalmim7ug2neJXfmOALhNaa+IEwcN2Mdrs2DqKLAa
-	 wCTvcufv6pcUaeVPVxef/1SxbUiucTBv/sAlcHBhvT1yoQGqAV/AALguORGFX1I+Pw
-	 IymDzUu/1Wn+MKOuip05q/eB+05mYqnRJiDq/A3fE6GY1Jp5Zcgygl6MgvjfTc4Sk7
-	 uub0vMqj2dTVISzEf963gLtbTfgHkfxllCMaCMIA/YBzUNCwxIvurxE8OTCWmgpmLT
-	 X+m90+4nZaNNQ==
-Date: Sun, 13 Dec 2026 03:39:54 +0000
+	b=PN5uzL0LQZVOS9U+j/4ns+l5FTFL8jF5fbdzA7DC4TXjDg/sMBddiqthhe7+oK6Ep
+	 hPiYE3EOSb9+QXHQunCFh+T4SJPqiY6YU8kcrjdq9eLQwFHr1+DuFCVCG5f+urmh7h
+	 q7JPZ+4ZcCPEy4OsRoP5A38XI1AoO3MtYorV0pKpgHUrpz0wpfs5oG8/P+v28wkSTN
+	 irMDE5lMqwXtXEk7Y2jrRdyuztW5hjeIj+ZsqzmjVtNUVVL28Qc5E9Yceib9/iFQ+u
+	 zCLTzmGoK047n1pB9nCAxRXCZ4eK3SjSM254SkWeNauuDjbhiOH87jQ/So0NcKFNpE
+	 AzMiupv377Vyg==
+Date: Sun, 13 Dec 2026 04:15:50 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
- joshua.crofts1@gmail.com, siratul.islam@linux.dev, maxwell@maxwelld.cc,
- u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 0/2] iio: chemical: Add driver and bindings for acd10
-Message-ID: <20261213033954.06af8851@jic23-hlaptop>
-In-Reply-To: <cover.1796958811.git.akhilesh.patil@linux.dev>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+To: "David Lechner (TI)" <dlechner@baylibre.com>
+Cc: Kurt Borja <kuurtb@gmail.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, Chris Hall <c-hall@ti.com>, Patrick Edwards
+ <pedwards@ti.com>
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: ti,ads1018: add
+ ti,dout-pull-up-disable
+Message-ID: <20261213041550.29a8c38a@jic23-hlaptop>
+In-Reply-To: <20261210-ti-ads1018-dout-pull-up-v1-1-a9857d195917@baylibre.com>
+References: <20261210-ti-ads1018-dout-pull-up-v1-0-a9857d195917@baylibre.com>
+	<20261210-ti-ads1018-dout-pull-up-v1-1-a9857d195917@baylibre.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -66,119 +68,42 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 04:11:55 +0000
-Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+On Thu, 10 Dec 2026 17:12:33 -0600
+"David Lechner (TI)" <dlechner@baylibre.com> wrote:
 
-> This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
-> dioxide) sensor driver in IIO subsystem. 
+> Add a property to disable the internal pull-up resistor on DOUT/DRDY.
+> 
+> The chip has a weak (400 kOhm) pull-up on DOUT/DRDY that is enabled by
+> default and only active while CS is high. Some boards may need the pin
+> to be high-impedance instead. For example, when another device on the
+> shared MISO line drives it low, current flows through the pull-up. Or
+> the board may already have its own pull resistor or bus hold on MISO.
+> 
+> Signed-off-by: David Lechner (TI) <dlechner@baylibre.com>
+Can we use any of the pinctl standard properties for this?
 
-Sashiko raises a possible race
-https://sashiko.dev/#/patchset/cover.1796958811.git.akhilesh.patil%40linux.dev
+bias-high-impedance seems to exist for instance.
 
-If that's wrong, then just reply here to say why.
-I haven't looked into this one.
-
-thanks,
-
-Jonathan
-
+> ---
+>  Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
-> Patch 1: Adds bindings for this hardware
-> Patch 2: Adds driver code for acd10 under drivers/iio/chemical
-> 
-> Why new driver under iio/chemical ?
-> I have checked existing chemical drivers from iio/chemical.
-> Many of the drivers are for other vendors and are I2C based with
-> different register layout. They do not match with serial interface of
-> acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
-> with a different protocol. There are few drivers with serial
-> interface - scd30, pms7003, sps30, and mhz19b. however their framing,
-> command positions, padding, checksum calculation, supported commands, reply etc,
-> all differ from acd10. Given the above differences from existing drivers,
-> it is my judgement to add a new driver for it.
-> 
-> Quick overview of acd10: 
-> - This is CO2 sensor based on NDIR technology.
-> - Can measure CO2 concentration up to 5000ppm
-> - Supports serial interface over UART with 1200 baud rate. 
-> 
-> Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> 
-> Protocol: 
-> acd10 defines 4 types of UART frames - read co2, get software version,
-> get instrument number and set single point calibration.
-> Frame format: fixed header, length of data, command code, Actual data,
-> checksum. Response from the sensor follows same format. 
-> Total length of each tx and rx frame for 4 commands is fixed and defined in
-> the datasheet. Driver uses this information to write and read from
-> sensor for each command over serdev interface.
-> 
-> Testing: 
-> Driver is tested on Texas Instruments am62x sk board with sensor
-> connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
-> bidirectional logic translator is used to interface with 3.3v IOs of
-> am62x. Values are read using iio sysfs interface. Also I have blown into
-> the sensor to observe sensor output increase due to CO2 in my exhale.
-> Waveforms for read co2, get sw rev and get ins num commands are
-> validated on logic analyzer. 
-> 
-> Slight deviation from datasheet: 
-> For command get software version, datasheet mentions frame length of 16
-> bytes including D11 reserved, however it is observed that sensor sends
-> 15 bytes with length field 0xb (11 bytes of data), but actual data is 10
-> bytes. Hence, this is handled in the driver.
-> 
-> Scope of this series:
-> Driver supports reading co2, getting sw version and instrument number(serialnumber).
-> As sensor serial protocol is fairly simple, I have intentionally kept receiver
-> implementation simple. Single point calibration and preheat implementation is left for
-> future contributions and are maked as TODO items in the driver file.
-> 
-> Changes in v3:
-> - Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
-> - Coding standard/style changes: remove extra commas
-> - Removed sw_rev[] member from driver state structure due to it's
->   limited usage.
-> - Directly printed sw rev from drv_state buffer and printed it as %.10s
-> - Made vcc-supply as required property in device tree bindings, updated
->   example accordingly. 
-> - Split MAINTAINERS file entry between dt-bindings patch and driver
->   patch.
-> - Reviewed AI tool Sashiko reports.
-> - Link to v2:
->   https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
-> 
-> Changes in v2:
-> - Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
-> - Added regulator support in driver.
-> - Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
-> - Dropped device.h from include files.
-> - Initialized all enum acd10_cmds members explicitly.
-> - Used __must_hold markings for acd10_serdev_transfer() mutex usage.
-> - Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
-> - Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
-> - Removed obvious comments from acd10_serdev_transfer().
-> - Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
-> - Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
-> - Used guard() instead of scoped_guard() inside acd10_read_raw()
-> - Arranged _probe function's local variables as per reverse xmas tree convention.
-> - Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
-> - Used dev_err_probe() to handle err during probe wherever applicable.
-> - Clean up of devm_iio_device_register() call from _probe function.
-> - Added section "Why new driver" in cover letter of the patch series.
-> - Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
-> 
-> Akhilesh Patil (2):
->   dt-bindings: iio: chemical: Add aosong acd10
->   iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-> 
->  .../bindings/iio/chemical/aosong,acd10.yaml   |  36 ++
->  MAINTAINERS                                   |   7 +
->  drivers/iio/chemical/Kconfig                  |  10 +
->  drivers/iio/chemical/Makefile                 |   3 +
->  drivers/iio/chemical/acd10.c                  | 384 ++++++++++++++++++
->  5 files changed, 440 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
->  create mode 100644 drivers/iio/chemical/acd10.c
+> diff --git a/Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml b/Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml
+> index 81ee024be2e3f..4c86b5560a4c0 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/ti,ads1018.yaml
+> @@ -45,6 +45,12 @@ properties:
+>        interrupts triggered by an SPI transfer.
+>      maxItems: 1
+>  
+> +  ti,dout-pull-up-disable:
+> +    type: boolean
+> +    description:
+> +      Disable the weak internal pull-up resistor on DOUT/DRDY, so that the pin
+> +      is high-impedance while CS is high. By default, the pull-up is enabled.
+> +
+>    '#io-channel-cells':
+>      const: 1
+>  
 > 
 
