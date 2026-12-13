@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182479;
-	b=Sb2ZrAB9027wUZ5UAFjUo+0LBh/h3h+rj9ZMaP35QUUs3YW9sUH5RKIXsB2kVEHAAMuR
-	 yZUN9cPNvqZzKF+NyLbe5C0BPu09U/mv9a5zfgkI4uxWODPymcuEFcrbxQMzy1Bpe2IfO
-	 zdNDeNmCdPjBzoWUDmBDrznQtb8rfetBtc8dlV7b1yWnXz32CgIeXvPq+lN1gXYXEJH6t
-	 7ohZjBGLE7BL8SiNMOdlelxHbnmBKnPcm3mJ+kdIlrKd4/n3CNfdwvdY3Ggsk9fKGdvPz
-	 8Kr65dsfIhdZuutCnaUG1Y8Fn22KnNHRicQACeDYJbVkRRYYe3NdhmleqYEBWY9ffpw==
+	t=1797182664;
+	b=RoScQm+OzASZ0IpwSDyCZfHaFcpIgolbMZELxFQFKe60kaFZ6UNfAplEqtuKQ60Tb5uQ
+	 Dm7vfP3ZxFuKHxVU7QyWzad0jdQXk/PPZxeDnfkkilp6DRNxKVmOMnJRUc8FyKbrxSrRo
+	 gx/I9/Fo3SnuC0t7jztzjltvTle++/O/9q2BZQ56ji2UFcP+E0NDYYfRfS8p0MC5P8Ieb
+	 ld/L4/Fi5N2kdOVmqbhGVmMH9TJCki51nPJV0hWv+1UXDJ1ew2TNqRNjh5AfqetI+RXbT
+	 P26O82uL6SsV3QzwfQvPR+1dGfy81h3OMkz179gF7AYsDhJDpiTrW/3LY9nWV1jaq2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182479;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ln4p5tulB/XJnpCXLFBX62aECLob9baq7aXisEOBk7c=;
-	b=OnZtKQzeqBQ5xdOIo4SASbcumcDni+rpW1s6QJc8RPF66Vs+7SKUIh9FeOhBA+xlRjv7
-	 xokxhyRiYSXXBgQx7t7HOIPUD+imTFd9cvYBtykVpVsMhoqih56BnnV8jyvo/GPMu6k7v
-	 eHC6971myq8Wyh0XYJlhBE946pJHnhm4INLJA64sBI4PtuzEqgRHaGNY0zv+aJW6q2DeU
-	 N52o9FiqN6VURh95w3b5mldxw6yQJ6ofK8gwWvPmvuJtdUZpe7oVWx+Wf3OgPRqsZziMr
-	 HLadQDqEnqqAvaJiGE5hXOm4XUM1uvnSoxak2twNz/ZapV+Tm+RGhOWLw3Ahp144M/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182664;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZMfmNjqmAFR3b49jWB4vIhAz5GlrzQL9WEb4AvI9wss=;
+	b=rdckFxuLgdXk/5sSRuQ3nr2YZdtmLrOGoRbVoCwMijhMsRKdfRlgK3/3tHipw0YfYEKN
+	 hfAbfSEHgTF2kMfTi17a+11U3TE8FLKRtVIKAkJuGhRRzBB9akH1HDy/2sEU+t3i3TfD7
+	 fPHghfVTljqQMv2pDkNg1c/wfNaw6DMSKppWRD13AXWDNZd4zT9nio+ERnbujSPBsD9gC
+	 QrYWmQY5qc2cyYzyM/1ahBx3hAsRMZlZZg1PtCfaQ18ONC/lSCmxrzDH/7bJix10809lX
+	 YdOiwx2RKlhr6dXA2mPHV4YK+ec5unOly7TvqoDWXQ3yQ9sRbmlq1hTdkJaXOeFReEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oYi7RjyZ;
-	arc=none smtp.remote-ip=91.218.175.1
-Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/xhFwSH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93481606A329
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93481606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B473606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 17:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oYi7RjyZ
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lkHx7sA6k5ycfYjVCohd5m3VyZCqnBB85nnNwdWt7Ak=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797182476; v=1; x=1797787276;
- b=oYi7RjyZyOX5yzX0PEM6yTsoe4PkrxLILAwOl9XhgMzJk82RS+EtlvO1ogsPXAHxaLZ4jqn5
- x+chLSF3D9tcuGp7D49qX87aBmgn+b/BF8XnwYzTj6r2EQ+oVXqGZ2yLe+EiP2be6WLqgYJeNZj
- d6RVwpCag1C+GGWfxchRIPWo=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dcaf944ab6eb7b99;
-	Sun, 13 Dec 2026 17:21:16 +0000
-X-Mizu-Trace-ID: dcaf944ab6eb7b99
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stanimir Varbanov <svarbanov@suse.de>,
-	Andrea della Porta <andrea.porta@suse.com>
-Cc: Stefan Wahren <wahrenst@gmx.net>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH v2 4/4] arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-Date: Mon, 14 Dec 2026 01:19:54 +0800
-Message-ID: <20261213171954.86438-3-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/xhFwSH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E307C1F01562;
+	Sun, 13 Dec 2026 17:24:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797182664;
+	bh=ZMfmNjqmAFR3b49jWB4vIhAz5GlrzQL9WEb4AvI9wss=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f/xhFwSH3C05zuPg7uk5Ju0Ppzyo2LIZop3Bz37sEiBMwwj6ZGVOwJKVt+93P/j7n
+	 UNuICZPRXLMTaayQkaUjMMenYT5hxKFJlkvz4HCUgK5sYdTg+ipO467EwbwQgh5J+X
+	 wM1YeKruGYiOIDiQp3rpJdsI47GfDN5ZLbloKwJ3ffWYnxHhpldfkMbAixB0sJ30px
+	 XZdR9ItKKjtc0j9m2XrwylEQF9VW56d1YKFbPvaB1nUZ/SidbXkf9ySTVTCc7BFUwj
+	 2MrdmhDGoGmL//eKYkQaimS0N/av9eDe50ATw3iM8qgQOWm5B+GrSFtl4VU928FtU6
+	 SVOZiRfANF9xQ==
+Message-ID: <sashiko-outbox-267073@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: sm8550: fix the swr2 port
+ configuration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yong Zhang" <zy349931@163.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213171731.26596-1-zy349931@163.com>
+References: <20261213171731.26596-1-zy349931@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,50 +60,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 17:24:23 +0000
 
-From: Stanimir Varbanov <svarbanov@suse.de>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: sm8550: Fixes tag placed outside final git
+  trailer block
+--
 
-The RP1 ADC on the Raspberry Pi 5 takes its reference from the 3.3V
-rail. Describe that rail as a fixed regulator and enable the ADC.
+commit cdc8398f68747846e0b2239da565b1b9fe1979b3
+Author: Yong Zhang <zy349931@163.com>
 
-Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
- arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+> arm64: dts: qcom: sm8550: fix the swr2 port configuration
+>
+> The TX SoundWire controller at 6d30000 reports one output port, but the
+> DT says zero.  The driver then logs a dout-ports mismatch and configures
+> the ports from a table that is off by one.
+>
+> Fix the port table and, because qcom_swrm_register_dais() numbers the
+> playback DAIs before the capture DAIs, move the capture link from
+> <&swr2 0> to <&swr2 1> on every board that uses it: sm8550-mtp,
+> sm8550-qrd, sm8550-hdk and qcs8550-ayntec-common.  This follows the
+> sm8650 port fix (commit c0bec4b58b8e) and the x1e80100-crd DAI fix
+> (commit 74de2ecf1c41).
+>
+> Fixes: 61b006389bb7 ("arm64: dts: qcom: sm8550: add Soundwire controllers=
+")
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the mismatch message is gone
+> and playback and capture still work.
+>
+> This change was developed with AI assistance: the analysis, initial patch
+> text and the device testing were done with an AI coding assistant, and the
+> submitter reviewed the result and takes responsibility for it.
+>
+> Signed-off-by: Yong Zhang <zy349931@163.com>
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-index 75b262e292cd..e387d6df3d9b 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-@@ -16,6 +16,14 @@ / {
- 	aliases {
- 		ethernet0 = &rp1_eth;
- 	};
-+
-+	rp1_vdd_3v3: regulator-rp1-vdd-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd-3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+	};
- };
- 
- &pcie2 {
-@@ -41,6 +49,11 @@ dev@0,0 {
- 	};
- };
- 
-+&rp1_adc {
-+	vref-supply = <&rp1_vdd_3v3>;
-+	status = "okay";
-+};
-+
- &rp1_eth {
- 	assigned-clocks = <&rp1_clocks RP1_CLK_ETH_TSU>,
- 			  <&rp1_clocks RP1_CLK_ETH>;
--- 
-2.56.0
+[Severity: Low]
+Should the Fixes: tag be moved into the final trailer block right above
+Signed-off-by:?
 
+Git trailer parsers and stable tracking tools only recognize trailers in the
+final paragraph of a commit message, so placing Fixes: above the testing and
+AI-assistance paragraphs prevents it from being detected.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213171731.2659=
+6-1-zy349931@163.com?part=3D1
