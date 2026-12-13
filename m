@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162158;
-	b=0rKXIPHrbxLa/ScOpl7NGzrRtO0IiGBL+jnBJV0bP/Am2nsEmFT72jj8Fe6BMcT3XPXs
-	 wdaQn0oUJi0rhqwSp6M+PC8k41I3rR5LWhYtU7O4ooge9wFqVuqHAJ0bODp+4FkyimDYG
-	 pjTECkreQ5kfYaru35XL8BOfJnu9guV6oRfBJWBfFmtuuiTCrIJjfVi7dZ3krPfyivLIq
-	 FVwWdozE3pdXk0rXd9+OVMLl65t2DTwnx5wwYo4tkOoxWauB8QxOvsNU5muC2OVZxPlfs
-	 5ogrqINCajZjKuLXGsGgOyYZXXEX61s5wY0fxSP6IhRRBDSbIqwnOE823l5ohWmZ+2w==
+	t=1797162179;
+	b=O7rP9VxSB44+yMjtaKuhhqSt6hd0P23UEfV73SAMVJMpFQ1CGM5GcGkoewipLiV20Mc9
+	 m+AJOijJtvsuRCZrJP8/hHtp49MeWXYCVsKRYlFlUf65XkuBnNFaAlZaKUm3fPrmExnLN
+	 t4VvvIddXagQ8/JtjoYLYI5L7eEu5UART8Gj/Ef/ixnfBDhZgq5SRfXjWxKY1gM+XCslK
+	 5fa702uXK+YL3yqxOzKaxWxcIieZwawbLSY4Nrm2SkUsT8E/R20tUB+GQX7u+zDFy3gOP
+	 XG6UPfLLKcnGqmiIzzTGFrUucKXjicF2wWjJm1DQ/Rt4u687exSgRShZV+T46kLXbcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162179;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=drJwIt9Fp3eTPVv8xieZgiC6usrUu/7/qpSJ3+sE+LE=;
-	b=FZT09OwQQkRr9tImEV1elZqJ2/AVhCEv0rsEyu1rgERp7gN2O0ARTcskX+/7egj6jaba
-	 2aMy5J7hxW9p0fkX5W/y6yJEsL+KXnTE+9tGxj6TyXBM5H4ujkqmXsitkEMP0gi7Hw04X
-	 ovY/NESrZq4geENUpTRj9aTs5KuZqkYixO+6dic1ebvg57I8fIlLs+cVr+zZnzhNftXhY
-	 20Pjb9VfioQD+SkvFOkWD1eSdzAaAK0hpJrkSSparTfAQYVrAKIDyCtxcBPueCq3hrp6u
-	 eN84NCmam8tJ7Pw3hL5bXOc/izpmy77fWwAapb3UnQsMhbQHGaBuW37KEaVGu7rYeVw==
+	bh=7F+cpiASinSexQNw7D3aaKHHWS+OX6VacarXPRo5pPc=;
+	b=BJbRVVD0DfHf+G/asCyOFCcarDI46W4czgHZYn4z14521QLp+ThclPO4cChTfqYgn8wn
+	 Bb2VcuuSPw3OzctVA9TQsk9OcAvnLQl3N7wl/jMv8S5gDm2aESayXNt9Xkk4f7buWOpPk
+	 jzbisskB6qxqWEvhGyFtvagrLblocMXJOp1a8+/rNOs+bjcf0Ci5B7CcDuxHHDjSn4vUJ
+	 fkuLWykIaeW+33SXWbLq19EMD9yIPPHh91mZUYgWZ4+pgUFSvsbZj2I7uWpwp5mUn616k
+	 cB4mSg7gts1R8BJvSvq6iSx6xurU1ZkfgYAWl01p8W14DyawRO0GTrLbxBZxJj1WKww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV996La0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfjS9cmJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A239606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:42:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45640606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV996La0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9E91F00936;
-	Sun, 13 Dec 2026 11:42:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfjS9cmJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8371F00936;
+	Sun, 13 Dec 2026 11:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162157;
-	bh=drJwIt9Fp3eTPVv8xieZgiC6usrUu/7/qpSJ3+sE+LE=;
+	s=k20260515; t=1797162178;
+	bh=7F+cpiASinSexQNw7D3aaKHHWS+OX6VacarXPRo5pPc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GV996La06q8oVuYOAFebTzH9FCFcNn1SFNyNFWngg5Dt/x2LfF76rUJJeTtmSdh66
-	 QUJw/bGPM47hqsIV6Wt3E+wKk+Og4rEaO/5G4QIGjwXIcLhEEXIBGTOqV75kiFyqN8
-	 s4SwC11nW5DQRFuU+HQhgmrAyLruD72z2l28ZjCAV5eE7oO+ZvJC3TSGijC0VrEWoS
-	 6nPW4OBODpsmnOk9jBcd+dFcJlOceS8/QiYW1IvC9NeDy3p4LSNUMxtkq2ja0UjEX1
-	 h3WzQoBbBjB2IeiDYUE4MfI5XJTEN2wwakXSZ54vBnEml4g1qWhmMw8MBSIvfKLwQV
-	 QvaMN66lAsSoQ==
-Message-ID: <sashiko-outbox-266731@kernel.org>
+	b=HfjS9cmJzzNxWLMRXr/zTTb8vxkCHgwPq71m35KBMfYr4a79Ei0Zbr1Obo2YILbBR
+	 exk0XikrDha+OwIgNqiDfPrAQcUReBG5vcDU4Ob0UsbllFtofBW34aDCbxdZE4AgUz
+	 ikjMVm7PKiL1rQjaui+Tyfmacb+aRmoGWG/LF89RH05Ihe3NWrnZw0++X6IMdIGJ0A
+	 4hP8i8nK+fZjvAOWCRsgzUX7X6KuhEgaWstdPS6zMkgnnGBlTqjoIShjo4leMVCP+h
+	 Jj4GLkUTevGuyzc97RUh5VKJ5rWJav8HDHERtaioMe3mjQZwVUrv9GXCVbmLqbjjwi
+	 4n6h6p2xktFXQ==
+Message-ID: <sashiko-outbox-266733@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 13/25] bcma: host_soc: Add BCM47622 WLAN bus
+Subject: Re: [RFC PATCH 05/25] dt-bindings: bus: brcm,bus-axi: Add BCM47622
+ WLAN subsystem
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wadim Mueller" <wafgo01@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213113411.2139181-14-wafgo01@gmail.com>
+In-Reply-To: <20261213113411.2139181-6-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
- <20261213113411.2139181-14-wafgo01@gmail.com>
+ <20261213113411.2139181-6-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,50 +61,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:42:37 +0000
+Date: Sun, 13 Dec 2026 11:42:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bcma: unused bcma_host_soc_bcm47622_wlan when CONFIG_OF is
-  disabled
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: bus: gic1 example node omits required reg and
+  uses wrong GIC
+- [Low] dt-bindings: bus: misordered power-domains in conditional
+  required list
+- [Low] dt-bindings: bus: unrelated pmb power-controller node in binding
+  example
 --
 
-commit cbc0a28524b02c33e497ec390bcedc07ca4d9993
+commit 86832ea9c4b5ce05f09d03a80077e06932be534b
 Author: Wadim Mueller <wafgo01@gmail.com>
 
-bcma: host_soc: Add BCM47622 WLAN bus
+dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
 
-This commit adds the brcm,bcm47622-wlan-axi compatible entry to
-bcma_host_soc_of_match with embedded_wlan set.
+This commit adds the brcm,bcm47622-wlan-axi compatible to the
+brcm,bus-axi DT binding along with its power-domains property,
+conditional requirements, and an example node.
 
-> diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
-> index d42777b7df8f6..069e5417e10ca 100644
-> --- a/drivers/bcma/host_soc.c
-> +++ b/drivers/bcma/host_soc.c
-> @@ -170,6 +170,10 @@ struct bcma_host_soc_data {
->  	bool embedded_wlan;
->  };
+> diff --git a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml b/Do=
+cumentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+> index 14a59b4828b6c..6aea7898e817e 100644
+> --- a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+> +++ b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+
+[ ... ]
+
+> @@ -57,6 +62,30 @@ required:
+>    - "#address-cells"
+>    - "#size-cells"
 > =20
-> +static const struct bcma_host_soc_data bcma_host_soc_bcm47622_wlan =3D {
-> +	.embedded_wlan =3D true,
-> +};
-> +
->  int __init bcma_host_soc_register(struct bcma_soc *soc)
->  {
->  	struct bcma_bus *bus =3D &soc->bus;
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: brcm,bcm47622-wlan-axi
+> +    then:
+> +      description:
+> +        WLAN subsystem inside the BCM47622 SoC. The enumeration ROM uses
+> +        addresses of the internal bus. The first entry of ranges maps
+> +        them into the CPU address space.
+> +      properties:
+> +        ranges:
+> +          maxItems: 1
+> +      required:
+> +        - ranges
+> +        - power-domains
+> +        - "#interrupt-cells"
+> +        - interrupt-map
+> +        - interrupt-map-mask
 
 [Severity: Low]
-Will bcma_host_soc_bcm47622_wlan trigger a -Wunused-const-variable warning
-when CONFIG_OF is disabled?
+Should power-domains be placed after interrupt-map-mask here to match
+the top-level properties section and canonical DT property ordering?
 
-Its only user is bcma_host_soc_of_match under #ifdef CONFIG_OF, while
-CONFIG_BCMA_HOST_SOC does not depend on CONFIG_OF.  Building with
-CONFIG_BCMA_HOST_SOC=3Dy, CONFIG_OF=3Dn and W=3D1 will warn (and fail with
-CONFIG_WERROR=3Dy).
+Documentation/devicetree/bindings/writing-schema.rst asks for properties
+and required lists to follow the same order, and both top-level
+properties and the new axi@85000000 example place power-domains after
+the interrupt-map properties.
 
-Moving bcma_host_soc_bcm47622_wlan and struct bcma_host_soc_data inside
-#ifdef CONFIG_OF avoids this.
+[ ... ]
+
+> @@ -100,3 +129,33 @@ examples:
+>              #gpio-cells =3D <2>;
+>          };
+>      };
+> +
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/soc/bcm-pmb.h>
+> +
+> +    gic1: interrupt-controller {
+> +        compatible =3D "arm,cortex-a9-gic";
+> +        #interrupt-cells =3D <3>;
+> +        #address-cells =3D <0>;
+> +        interrupt-controller;
+> +    };
+
+[Severity: Medium]
+Does this gic1 node cause a full make dt_binding_check run to fail?
+
+Because compatible =3D "arm,cortex-a9-gic" matches arm,gic.yaml, which
+requires a reg property, dt-validate rejects this example node when
+validating against all schemas.  Also, BCM47622 uses arm,cortex-a7-gic
+in arch/arm/boot/dts/broadcom/bcm47622.dtsi rather than cortex-a9-gic.
+
+Per writing-schema.rst, examples should not include unrelated provider
+nodes because phandles do not need to be resolvable.  Dropping gic1 (or
+omitting compatible if kept as a stub for dtc) would avoid the failure.
+
+> +
+> +    pmb: power-controller@80320100 {
+> +        compatible =3D "brcm,bcm47622-pmb";
+> +        reg =3D <0x80320100 0x20>;
+> +        #power-domain-cells =3D <1>;
+> +    };
+
+[Severity: Low]
+Can this pmb node also be dropped from the example?
+
+It is an unrelated provider node documented by brcm,bcm-pmb.yaml, and
+writing-schema.rst asks for examples to implement only the binding being
+documented rather than defining nodes solely to resolve phandles.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213113411.2139=
-181-1-wafgo01@gmail.com?part=3D13
+181-1-wafgo01@gmail.com?part=3D5
