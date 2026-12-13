@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151803;
-	b=WDYGTvinauWYVP2w05436YonFFSIKdZQyf9U/hT4RqRcxrh+XJPZWIfwTVle8OQzbOVs
-	 UO68fau2H0nq8ZeaeiyLC60+T5e9P3WjLIgBYoSKFkWdVo6Dst9SHclXrQ80T9YxW4jgH
-	 wRfanQzdentI3KQMgquELBQPd+uMd6xTQtliGJvK8eulpEaqPAv0gVbcojUCj2p5Rzizd
-	 cw7FnUfW7dKJ9JkG4G1vQg/KvaAB76e472Zcma1ZQPcJLMQ3FirGUL1EqAiJqBrOOiAuR
-	 Zf3rLYlxTp7/K0Hj2nxT3mjPamBNUB1Hm4Poz9wD3iYaUeFHBXQELhNSInq37jI/60g==
+	t=1797151815;
+	b=cygwmh00+nMyJ2Z7JTTaugce8GlDS/NfCdPNa+Den+br0kxKRi777dqm4TclKJEkSHN4
+	 LV9M1OMjsvY8JuL1qWyEQdzgJ3YGr3+NZCCmvNbfWw5lFeLKSUeNJ2oEdqBtxK+h/lBMH
+	 H0wAQbtw8gCoFLYquff+dRWQ98qeebzdEpph+8aYXzwCq4FXyIFMHnMc3GZfTPywecukg
+	 +nsTMh30QInpVaT78qdSiS4AY1IaHND+SlvisLDiU9LcJnmkAzrzBwhSELCQOfUTYG3Xd
+	 9c13GQC6P/5wJAWh4xchZzABkAHAZXpDniFJFARJbve5z56DWQLStO2ciuLnqkj/Vtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151815;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Wt6t2uehvbhXsc2A3EkfcnSQTuBIfq+eDpI4CAfBrPU=;
-	b=sacFZwMPw6Z04uO+T3Ykrqfr6duRAX2GTY9MSwDd47O06Dz/RJwC2SPWBgeM2r6yumoB
-	 5KC/sz36a1JVg6UTeEX3alNb2n2gNzB5tfrFJxVZHuS0Tw3QTZ0tw/o+MwCADn64rhvVX
-	 ZmraxmGVXKzqWijrwyd9mhx5nfo7b/Piyy3IIze/I/o8tGQQvLk7weEQKRLtblHjvg4X8
-	 bwpNY5Fr6zJWJuIwM+06ID9KX0nYKD2Vv81nq17gYgPycYVXjtuXETifk+Erocxwj81Fs
-	 eQL2jo67wNpnGBtYT7UeLbSSaKhxTHMC9jo3fH9KnAsR3NUNeHN8JFSYTInoCZ9j3Zg==
+	bh=jMMCv8FKfhVbUhCUps637tuTfWEIaezuxQ5kjoz0NY8=;
+	b=gLDxuEOIRExQBbKX88AaY61TXyE1LLT9THIYfTl1y+l9B4cuqGBighqc3TUkSE/4tRVI
+	 PYEexxdzrLHOv3KUPxuq394bpyIorxss8lvYTyUNXfzVNtG8SOWV/IR79spUIoI2cqSu5
+	 lXUUMCeCJvpOWhgmHzUbSkSSd9vkiCA3zECHFZeKPzNHNgXiLHHVcQMHve9/oFTO0PXUU
+	 R/vua4JRY5UI4x+BOs1UfhPb9z7Au79bI6vrcb+259OEkAPomDlaGGqw0i9sFKFzgiM0I
+	 xksjjUMAH8aPeaaNNA6a4h7pstf/fYx+q/cSnYLBgwta5C8cV6CVL2ID14hSOtJxKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGXrVuH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvrKmej1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A032606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523BC606A31D;
+	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGXrVuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C283E1F00936;
-	Sun, 13 Dec 2026 08:50:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvrKmej1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C100C1F01562;
+	Sun, 13 Dec 2026 08:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151803;
-	bh=Wt6t2uehvbhXsc2A3EkfcnSQTuBIfq+eDpI4CAfBrPU=;
+	s=k20260515; t=1797151815;
+	bh=jMMCv8FKfhVbUhCUps637tuTfWEIaezuxQ5kjoz0NY8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=avGXrVuHrGuv3780Hx74EWrBcTFO58K4OhEq4HKSMM1skg7WGbJ5hp45myMgAyTFC
-	 8hueh/umgsUqirtewAJlwLLVTxvQqSoa7j8vM0IuZnHCCjivk8lYEPSBLE0wCNEk6E
-	 yW0yfZOXjIhqJvSbAQvT0WeM+iFnQViEOO5FxowA2nsG2/Bvbr2Ckqi9yrLsgvX/61
-	 3ZfK7Ch89GUrAwoYncQ62FyLUE6BFDi88pG/SXIK32l6ssODz8A5fxMS5C590Afqjt
-	 +8ED6YJ0Zgmohm3DzhaQE2mHW3/i2xVNOWIwrU6q45TgJQBIvNlViS/ic0bWmkCuSm
-	 1CM5IWQ2mnuSA==
-Message-ID: <sashiko-outbox-266481@kernel.org>
+	b=WvrKmej1c2jTZEm8JDCDP5EzDcQu+37frHg7M82C9I4IlGxMV9Wh5aRNcIXqxWFL4
+	 Upsz70abUkMignzxzROTqE7K6x3OotYW5RyJmqBhiOiT6PqkhTOA0B1DsrO6iSfWuo
+	 eJIGjTh7ZywmkziJTutd7qPwW0Kj91y1YSHl9UzhAR4eDMNNQ+PAOubVcAOz0lQYV7
+	 6WiaphNV3QxddaPpciry761hlKDQyezhkzIZMcZ4HkGbb/ikHXPivXsYI26k7QXuYF
+	 +TT/48hGUWxN+0olxZjAiWnAN72Bu0R8jQBFxsTkz1tvp0v9FaGoyM/xfkHFdhaI3/
+	 StB2oKAmM+ylg==
+Message-ID: <sashiko-outbox-266483@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] i2c: mt65xx: Add MT6983 SCP I2C controller support
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-i2c-v1-2-2fb1592c46cc@yahoo.com>
-References: <20261213-aries-i2c-v1-0-2fb1592c46cc@yahoo.com>
- <20261213-aries-i2c-v1-2-2fb1592c46cc@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
+References: <20261213-aries-clk-v1-0-040b3aa93f07@yahoo.com>
+ <20261213-aries-clk-v1-2-040b3aa93f07@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,179 +60,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:50:02 +0000
+Date: Sun, 13 Dec 2026 08:50:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] i2c: mt65xx: omit I2C_CONTROL_RS for HS single transfers on
-  SCP channel
-- [Medium] i2c: mt65xx: missing IRQ sync in mtk_i2c_scp_transfer() after
-  wait
-- [Medium] i2c: mt65xx: mtk_i2c_probe() requires dma clock for DMA-less
-  scp_channel
-- [Low] i2c: mt65xx: sub-10 us sleeping poll in mtk_i2c_scp_transfer()
+- [High] clk: mediatek: mt6983 shared PLL fixed factors propagate rate
+  changes
+- [High] clk: mediatek: mt6983 MSDC muxes propagate rate changes to
+  shared msdcpll
+- [Medium] clk: mediatek: mt6983 GPU bypass muxes propagate rates to
+  shared PLLs
 --
 
-commit 31d862023249096dcd90c6dda3d16c9cb86af13b
+commit a542f7cc23defe5aa9c0db2321c8c6704e964d32
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-i2c: mt65xx: Add MT6983 SCP I2C controller support
+clk: mediatek: Add MT6983 basic clock support
 
-This patch adds support for the MT6983 SCP I2C controller channel, which
-uses the v3 register layout at offset 0x200 and transfers data through a
-16-byte FIFO without a DMA engine.
+This commit adds basic clock support for MediaTek MT6983, including the
+apmixedsys PLLs, topckgen and vlpckgen muxes and dividers, and infracfg_ao
+and pericfg_ao clock gates.
 
-> diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt6=
-5xx.c
-> index 45d0d7156d6e9..2556cd32b3d14 100644
-> --- a/drivers/i2c/busses/i2c-mt65xx.c
-> +++ b/drivers/i2c/busses/i2c-mt65xx.c
+> diff --git a/drivers/clk/mediatek/clk-mt6983-topckgen.c b/drivers/clk/med=
+iatek/clk-mt6983-topckgen.c
+> new file mode 100644
+> index 0000000000000..8b3a7c10db892
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6983-topckgen.c
 
 [ ... ]
 
-> @@ -993,6 +1032,80 @@ static void i2c_dump_register(struct mtk_i2c *i2c)
->  		readl(i2c->pdmabase + OFFSET_RX_4G_MODE));
->  }
-> =20
-> +static int mtk_i2c_scp_transfer(struct mtk_i2c *i2c, struct i2c_msg *msg=
-s)
-> +{
-> +	const u16 mask =3D I2C_HS_NACKERR | I2C_ACKERR |
-> +			 I2C_ARB_LOST | I2C_TRANSAC_COMP;
-> +	struct i2c_msg *rx =3D NULL;
-> +	void __iomem *channel =3D i2c->base + I2C_SCP_CHANNEL_OFFSET;
-> +	u16 control =3D I2C_CONTROL_ACKERR_DET_EN | I2C_CONTROL_CLK_EXT_EN;
-> +	u16 transactions =3D 1;
-> +	u16 value, start;
-> +	int byte, ret;
-> +
-> +	if (i2c->op =3D=3D I2C_MASTER_RD) {
-> +		rx =3D msgs;
-> +	} else if (i2c->op =3D=3D I2C_MASTER_WRRD) {
-> +		rx =3D msgs + 1;
-> +		control |=3D I2C_CONTROL_DIR_CHANGE | I2C_CONTROL_RS;
-> +		transactions =3D I2C_WRRD_TRANAC_VALUE;
-> +		mtk_i2c_writew(i2c, rx->len, OFFSET_TRANSFER_LEN_AUX);
-> +	}
+> +static const struct mtk_fixed_factor top_divs[] =3D {
+
+[ ... ]
+
+> +	FACTOR(CLK_TOP_IMGPLL_D2, "imgpll_d2", "imgpll", 1, 2),
+> +	FACTOR(CLK_TOP_IMGPLL_D5, "imgpll_d5", "imgpll", 1, 5),
+> +	FACTOR(CLK_TOP_MAINPLL_D3, "mainpll_d3", "mainpll", 1, 3),
+> +	FACTOR(CLK_TOP_MAINPLL_D4, "mainpll_d4", "mainpll", 1, 4),
+
+[Severity: High]
+Can peripheral clk_set_rate() calls reprogram the shared always-on PLLs
+(mainpll, univpll, mmpll, and imgpll) through these fixed factors?
+
+FACTOR() sets CLK_SET_RATE_PARENT, and the topckgen muxes and peripheral
+gates also propagate rate requests.  When a peripheral driver calls
+clk_set_rate() on a mux such as spi_sel, clk_factor_determine_rate()
+scales and forwards the request to the parent PLL, shifting the
+frequencies of active system buses like axi_sel and mem_sub_sel and
+risking instability or lockups.
+
+Using FACTOR_FLAGS(..., 0) on the shared system PLL dividers prevents
+this, as in 327eeb6c240a ("clk: mediatek: mt8195-topckgen: Drop flags
+for main/univpll fixed factors").
+
+[ ... ]
+
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFG_REF, "mfg_ref_sel", mfg_ref_parents,
+> +			     CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 24, 2, 31,
+> +			     CLK_CFG_UPDATE_0, 19),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MFGSC_REF, "mfgsc_ref_sel",
+> +			     mfgsc_ref_parents, CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 0,
+> +			     2, 7, CLK_CFG_UPDATE_0, 20),
 
 [Severity: Medium]
-Does single-message High-Speed mode need I2C_CONTROL_RS set in control?
+Should CLK_TOP_MFG_REF and CLK_TOP_MFGSC_REF drop CLK_SET_RATE_PARENT?
 
-When clock-frequency exceeds I2C_MAX_FAST_MODE_PLUS_FREQ, mtk_i2c_set_speed=
-()
-and mtk_i2c_init_hw() enable High-Speed mode in OFFSET_HS.  Unlike
-mtk_i2c_do_transfer(), which sets I2C_CONTROL_RS whenever i2c->speed_hz >
-I2C_MAX_FAST_MODE_PLUS_FREQ, mtk_i2c_scp_transfer() only sets it for
-I2C_MASTER_WRRD, so single-message reads and writes emit a STOP instead of a
-repeated START after the High-Speed master code.
+CLK_TOP_MFG_SEL_0 and CLK_TOP_MFG_SEL_1 use MUX_CLR_SET_UPD() with
+mfg_ref_sel and mfgsc_ref_sel as their bypass parents, so GPU DVFS rate
+requests propagate through these muxes into univpll_d6 and
+mainpll_d5_d2 and can retune shared system PLLs.  Using
+MUX_GATE_CLR_SET_UPD_FLAGS(..., 0) here matches clk-mt8189-topckgen.c.
 
 [ ... ]
 
-> +	if (rx !=3D msgs) {
-> +		for (byte =3D 0; byte < msgs->len; byte++)
-> +			writeb(msgs->buf[byte], channel + i2c->dev_comp->regs[OFFSET_DATA_POR=
-T]);
-> +		ret =3D readw_poll_timeout(channel + i2c->dev_comp->regs[OFFSET_FIFO_S=
-TAT],
-> +					 value, (value & I2C_SCP_FIFO_LEVEL) =3D=3D msgs->len,
-> +					 1, 40);
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC50_0_HCLK, "msdc50_0_hclk_sel",
+> +			     msdc50_0_hclk_parents, CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR,
+> +			     24, 2, 31, CLK_CFG_UPDATE_1, 0),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC_MACRO, "msdc_macro_sel",
+> +			     msdc_macro_parents, CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 0,
+> +			     2, 7, CLK_CFG_UPDATE_1, 1),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_1, "msdc30_1_sel", msdc30_1_parents,
+> +			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 8, 3, 15,
+> +			     CLK_CFG_UPDATE_1, 2),
+> +	MUX_GATE_CLR_SET_UPD(CLK_TOP_MSDC30_2, "msdc30_2_sel", msdc30_2_parents,
+> +			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 16, 3, 23,
+> +			     CLK_CFG_UPDATE_1, 3),
 
-[Severity: Low]
-Should this poll use readw_poll_timeout_atomic() or pass sleep_us =3D 0 ins=
-tead
-of 1?
+[Severity: High]
+Will clk_set_rate() on one MSDC controller retune the shared msdcpll for
+sibling MSDC and UFS controllers?
 
-With sleep_us =3D 1, readw_poll_timeout() calls usleep_range(1, 1) whenever=
- the
-first read does not match, arming a zero-slack hrtimer and scheduling out f=
-or
-a 40 us FIFO poll, which can burn the whole timeout budget on one wakeup.
-mtk_i2c_do_transfer() passes sleep_us =3D 0 for its 100 us poll.
+MUX_GATE_CLR_SET_UPD() sets CLK_SET_RATE_PARENT on these muxes, and
+msdcpll_d2 in top_divs[] also sets CLK_SET_RATE_PARENT via FACTOR().
+When mtk-sd switches clock rates on one controller, the request
+propagates to msdcpll (directly via msdc_macro_sel or through
+msdcpll_d2), overclocking or underclocking other MSDC controllers and
+ufs_sel and risking storage I/O failures.
 
-[ ... ]
-
-> +	mtk_i2c_writew(i2c, mask, OFFSET_INTR_MASK);
-> +	mtk_i2c_writew(i2c, I2C_TRANSAC_START, OFFSET_START);
-> +	ret =3D wait_for_completion_timeout(&i2c->msg_complete, i2c->adap.timeo=
-ut);
-> +	mtk_i2c_writew(i2c, 0, OFFSET_INTR_MASK);
-> +
-> +	if (!ret) {
-> +		start =3D mtk_i2c_readw(i2c, OFFSET_START);
-> +		writew(I2C_FSM_RST | I2C_SOFT_RST,
-> +		       i2c->base + i2c->dev_comp->regs[OFFSET_SOFTRESET]);
-> +		mtk_i2c_init_hw(i2c);
-> +		if (start & I2C_RESUME_ARBIT)
-> +			writew(I2C_RESUME_ARBIT, i2c->base + i2c->dev_comp->regs[OFFSET_START=
-]);
-> +		dev_dbg(i2c->dev, "SCP I2C address %#x timed out\n", msgs->addr);
-> +		return -ETIMEDOUT;
-> +	}
-> +
-> +	if (i2c->irq_stat & I2C_ARB_LOST)
-> +		return -EAGAIN;
-
-[Severity: Medium]
-Can an in-flight mtk_i2c_irq() race with controller reset or clock gating
-after wait_for_completion_timeout() returns?
-
-CPU0                              CPU1
-mtk_i2c_scp_transfer()
-  wait_for_completion_timeout()
-    (times out)
-                                  mtk_i2c_irq()  <hardirq>
-  mtk_i2c_writew(..., 0,
-                 OFFSET_INTR_MASK)
-  mtk_i2c_init_hw()
-  return -ETIMEDOUT
-mtk_i2c_transfer()
-  clk_bulk_disable()
-                                    mtk_i2c_readw(..., OFFSET_INTR_STAT)
-                                      <-- unclocked MMIO access
-
-Masking OFFSET_INTR_MASK stops new interrupts, but does not wait for a
-handler already running on another CPU.  On a timeout or after I2C_ARB_LOST
-wakes the waiter, a concurrent mtk_i2c_irq() can touch OFFSET_INTR_STAT aft=
-er
-clk_bulk_disable() gates the clocks (risking a bus hang or SError), or
-mutate i2c->irq_stat and call complete(&i2c->msg_complete) during the next
-transfer or immediate retry.
-
-Storing the IRQ number in struct mtk_i2c and calling synchronize_irq() after
-masking OFFSET_INTR_MASK (or serializing irq_stat and masking with a
-spinlock) would close this race.
-
-[ ... ]
-
-> @@ -1396,9 +1512,12 @@ static int mtk_i2c_probe(struct platform_device *p=
-dev)
->  	if (IS_ERR(i2c->base))
->  		return PTR_ERR(i2c->base);
-> =20
-> -	i2c->pdmabase =3D devm_platform_get_and_ioremap_resource(pdev, 1, NULL);
-> -	if (IS_ERR(i2c->pdmabase))
-> -		return PTR_ERR(i2c->pdmabase);
-> +	i2c->dev_comp =3D of_device_get_match_data(&pdev->dev);
-> +	if (!i2c->dev_comp->scp_channel) {
-> +		i2c->pdmabase =3D devm_platform_get_and_ioremap_resource(pdev, 1, NULL=
-);
-> +		if (IS_ERR(i2c->pdmabase))
-> +			return PTR_ERR(i2c->pdmabase);
-> +	}
-
-[Severity: Medium]
-Should mtk_i2c_probe() also skip requesting the "dma" clock when scp_channel
-is true?
-
-Further down in mtk_i2c_probe(), devm_clk_get(&pdev->dev, "dma") is still
-called unconditionally even though MT6983 SCP I2C has no DMA engine.  A DT
-node that omits a non-existent "dma" clock will fail probe with -ENOENT, or
-have to provide a bogus clock that gets toggled on every transfer.
-
-Since clk_bulk_*() tolerates NULL entries (as already used for "arb" and
-"pmic"), skipping the "dma" clock lookup when scp_channel is true (alongside
-relaxing clocks in the DT binding) would avoid requiring a dummy clock.
+Using MUX_GATE_CLR_SET_UPD_FLAGS(..., 0) on all four MSDC muxes avoids
+this, as in f235f6ae59e5 ("clk: mediatek: Remove CLK_SET_PARENT from
+all MSDC core clocks").
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-i2c-=
-v1-0-2fb1592c46cc@yahoo.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-clk-=
+v1-0-040b3aa93f07@yahoo.com?part=3D2
