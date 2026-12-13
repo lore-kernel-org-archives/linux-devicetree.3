@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151760;
-	b=yvrhx8/vQFW57rqSVcYsriueO+RWsW3jMGcIaqC7YAmPjAcQeKSQ3ZwjG12Rwa71dksz
-	 NYMAA0aEKOZC/YZ/SoqW0cbrhafuidDwpYS7M4e1OsB+2n5V3tKeE1jhHVusdCOS4D06x
-	 daPOvtlShtKAM2rAJyq0UFReiWa9gz80aB5kkL6/5fLKejhC5MkzLKrF/meWTGExrwyhM
-	 AW8lC/rNzUBAKheTcJWfZhTavwuY+BnI86fYEjXVGwgFyp/MmZXwRkuAhGtXebTPGCW4o
-	 cT1E6G9ltbyV0qGcK4BZcFZbZOK+6vjuMwkoWnqpa4G0jzE3EbOd6JQ1gL2MCfKwAHQ==
+	t=1797151803;
+	b=WDYGTvinauWYVP2w05436YonFFSIKdZQyf9U/hT4RqRcxrh+XJPZWIfwTVle8OQzbOVs
+	 UO68fau2H0nq8ZeaeiyLC60+T5e9P3WjLIgBYoSKFkWdVo6Dst9SHclXrQ80T9YxW4jgH
+	 wRfanQzdentI3KQMgquELBQPd+uMd6xTQtliGJvK8eulpEaqPAv0gVbcojUCj2p5Rzizd
+	 cw7FnUfW7dKJ9JkG4G1vQg/KvaAB76e472Zcma1ZQPcJLMQ3FirGUL1EqAiJqBrOOiAuR
+	 Zf3rLYlxTp7/K0Hj2nxT3mjPamBNUB1Hm4Poz9wD3iYaUeFHBXQELhNSInq37jI/60g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151803;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ct7BgRpOM+bgrJ1VPU4xE/UriSpeWVOXhK2mcfA3H5M=;
-	b=zEMvqO6cHlW+5hJo959aUlmt1nQrz9bhoXWoI9kDFRJDr7b1gzRIoCN9pmbTMSpUlNEx
-	 U3HNDUYvbywweZQCmtX3QwGrfj2RffTJleBuIGBid0RCpec3PBrT8ZZzyyN4KazOPMCfy
-	 32wwfmouRcyY7XI+0wcGllpj2l7+1fRUJeFfZ7yJwnl7rfTOJGQ2DHo2cBRrMyiyuQF3V
-	 5yhBFC+dwqrRVZI/dU8tJE+flxiWNodZPl2cWnqGdfej2hcUlczlChYDtlnio3w8EQI+1
-	 Gw1uXFtb7ztJn6Gdu4cywV5e+UD80DmW7NLL01Y6QUfeesTliLmoBXf3+kyfCrcL6+A==
+	bh=Wt6t2uehvbhXsc2A3EkfcnSQTuBIfq+eDpI4CAfBrPU=;
+	b=sacFZwMPw6Z04uO+T3Ykrqfr6duRAX2GTY9MSwDd47O06Dz/RJwC2SPWBgeM2r6yumoB
+	 5KC/sz36a1JVg6UTeEX3alNb2n2gNzB5tfrFJxVZHuS0Tw3QTZ0tw/o+MwCADn64rhvVX
+	 ZmraxmGVXKzqWijrwyd9mhx5nfo7b/Piyy3IIze/I/o8tGQQvLk7weEQKRLtblHjvg4X8
+	 bwpNY5Fr6zJWJuIwM+06ID9KX0nYKD2Vv81nq17gYgPycYVXjtuXETifk+Erocxwj81Fs
+	 eQL2jo67wNpnGBtYT7UeLbSSaKhxTHMC9jo3fH9KnAsR3NUNeHN8JFSYTInoCZ9j3Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4bSLlwV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGXrVuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54E1606A32F
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A032606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4bSLlwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556771F01562;
-	Sun, 13 Dec 2026 08:49:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=avGXrVuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C283E1F00936;
+	Sun, 13 Dec 2026 08:50:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151760;
-	bh=ct7BgRpOM+bgrJ1VPU4xE/UriSpeWVOXhK2mcfA3H5M=;
+	s=k20260515; t=1797151803;
+	bh=Wt6t2uehvbhXsc2A3EkfcnSQTuBIfq+eDpI4CAfBrPU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q4bSLlwV5f2wVY3Q9hpN6R+mZMdGhqmgKE9sAQTaOHSSXuzSk6ag95zF9HQ6J0HkJ
-	 P3+JfY2eezbVPZsP10qYVya03poQLq1umRb5UIX9ktY1l7y8AhOEf+O02qiw8RUrMs
-	 zwdxpWBbH6zFzpmOYnBowH3BnD2HyLOFejtIy2++v/fQEDZr80j8v79pGEV3Fwj37Q
-	 VWpR4SPNCWMmsGNDmOkv70vSpDjC4tmFLo8gKBNc15VnAtMZAE42vp4vMbezOw7Izg
-	 CwfNDt2dwD50YkUCsTEpJ37XXl0kpkPbV4Ly2Sj60Iw+X26YJL/4sdDMQCEd9Z1k5I
-	 VSOgbe2OEo5pA==
-Message-ID: <sashiko-outbox-266480@kernel.org>
+	b=avGXrVuHrGuv3780Hx74EWrBcTFO58K4OhEq4HKSMM1skg7WGbJ5hp45myMgAyTFC
+	 8hueh/umgsUqirtewAJlwLLVTxvQqSoa7j8vM0IuZnHCCjivk8lYEPSBLE0wCNEk6E
+	 yW0yfZOXjIhqJvSbAQvT0WeM+iFnQViEOO5FxowA2nsG2/Bvbr2Ckqi9yrLsgvX/61
+	 3ZfK7Ch89GUrAwoYncQ62FyLUE6BFDi88pG/SXIK32l6ssODz8A5fxMS5C590Afqjt
+	 +8ED6YJ0Zgmohm3DzhaQE2mHW3/i2xVNOWIwrU6q45TgJQBIvNlViS/ic0bWmkCuSm
+	 1CM5IWQ2mnuSA==
+Message-ID: <sashiko-outbox-266481@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] dt-bindings: media: Add the MediaTek MT6983 video
- decoder engines
+Subject: Re: [PATCH 2/2] i2c: mt65xx: Add MT6983 SCP I2C controller support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-2-29d691be3039@yahoo.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-i2c-v1-2-2fb1592c46cc@yahoo.com>
+References: <20261213-aries-i2c-v1-0-2fb1592c46cc@yahoo.com>
+ <20261213-aries-i2c-v1-2-2fb1592c46cc@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,129 +60,179 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:49:19 +0000
+Date: Sun, 13 Dec 2026 08:50:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] dt-bindings: interrupts ordered before clocks in properties and
-  required
-- [Low] dt-bindings: standalone mediatek,mt6983-vdec schema omits
-  examples section
-- [Low] dt-bindings: allOf else branch fails to forbid mediatek,larb on
-  vdec-lat
-- [Low] dt-bindings: drop redundant maxItems: 1 assigned-clocks
-  properties
-- [Low] dt-bindings: split divergent vdec-core and vdec-lat into
-  separate schemas
+- [Medium] i2c: mt65xx: omit I2C_CONTROL_RS for HS single transfers on
+  SCP channel
+- [Medium] i2c: mt65xx: missing IRQ sync in mtk_i2c_scp_transfer() after
+  wait
+- [Medium] i2c: mt65xx: mtk_i2c_probe() requires dma clock for DMA-less
+  scp_channel
+- [Low] i2c: mt65xx: sub-10 us sleeping poll in mtk_i2c_scp_transfer()
 --
 
-commit 5359d89c2205ed43673421f3323a7fde26fc94aa
+commit 31d862023249096dcd90c6dda3d16c9cb86af13b
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: media: Add the MediaTek MT6983 video decoder engines
+i2c: mt65xx: Add MT6983 SCP I2C controller support
 
-This commit adds a Device Tree binding schema for the MediaTek MT6983 video
-decoder core and latency engines.
+This patch adds support for the MT6983 SCP I2C controller channel, which
+uses the v3 register layout at offset 0x200 and transfers data through a
+16-byte FIFO without a DMA engine.
 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec=
-.yaml b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
-> new file mode 100644
-> index 0000000000000..b421a24b65fd2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/mediatek,mt6983-vdec.yaml
-> @@ -0,0 +1,102 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    minItems: 3
-> +    maxItems: 3
-
-[Severity: Low]
-Should clocks be ordered before interrupts here, and in the required list
-below?  DT binding convention places clocks before interrupts and
-power-domains after interrupts.
-
-> +
-> +  assigned-clocks:
-> +    maxItems: 1
-> +
-> +  assigned-clock-parents:
-> +    maxItems: 1
-
-[Severity: Low]
-Can assigned-clocks and assigned-clock-parents be dropped from properties?
-Generic dtschema clock/clock.yaml already permits them on any node with
-clocks, and capping them at maxItems: 1 artificially prevents assigning more
-than one of the three engine clocks.
+> diff --git a/drivers/i2c/busses/i2c-mt65xx.c b/drivers/i2c/busses/i2c-mt6=
+5xx.c
+> index 45d0d7156d6e9..2556cd32b3d14 100644
+> --- a/drivers/i2c/busses/i2c-mt65xx.c
+> +++ b/drivers/i2c/busses/i2c-mt65xx.c
 
 [ ... ]
 
-> +  mediatek,larb:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: SMI local arbiter that supplies the decoder core.
+> @@ -993,6 +1032,80 @@ static void i2c_dump_register(struct mtk_i2c *i2c)
+>  		readl(i2c->pdmabase + OFFSET_RX_4G_MODE));
+>  }
+> =20
+> +static int mtk_i2c_scp_transfer(struct mtk_i2c *i2c, struct i2c_msg *msg=
+s)
+> +{
+> +	const u16 mask =3D I2C_HS_NACKERR | I2C_ACKERR |
+> +			 I2C_ARB_LOST | I2C_TRANSAC_COMP;
+> +	struct i2c_msg *rx =3D NULL;
+> +	void __iomem *channel =3D i2c->base + I2C_SCP_CHANNEL_OFFSET;
+> +	u16 control =3D I2C_CONTROL_ACKERR_DET_EN | I2C_CONTROL_CLK_EXT_EN;
+> +	u16 transactions =3D 1;
+> +	u16 value, start;
+> +	int byte, ret;
+> +
+> +	if (i2c->op =3D=3D I2C_MASTER_RD) {
+> +		rx =3D msgs;
+> +	} else if (i2c->op =3D=3D I2C_MASTER_WRRD) {
+> +		rx =3D msgs + 1;
+> +		control |=3D I2C_CONTROL_DIR_CHANGE | I2C_CONTROL_RS;
+> +		transactions =3D I2C_WRRD_TRANAC_VALUE;
+> +		mtk_i2c_writew(i2c, rx->len, OFFSET_TRANSFER_LEN_AUX);
+> +	}
 
-[Severity: Low]
-Does the else branch for mediatek,mt6983-vdec-lat need mediatek,larb: false?
-Because mediatek,larb is declared in top-level properties,
-additionalProperties: false does not reject this core-only property on
-vdec-lat nodes.
+[Severity: Medium]
+Does single-message High-Speed mode need I2C_CONTROL_RS set in control?
+
+When clock-frequency exceeds I2C_MAX_FAST_MODE_PLUS_FREQ, mtk_i2c_set_speed=
+()
+and mtk_i2c_init_hw() enable High-Speed mode in OFFSET_HS.  Unlike
+mtk_i2c_do_transfer(), which sets I2C_CONTROL_RS whenever i2c->speed_hz >
+I2C_MAX_FAST_MODE_PLUS_FREQ, mtk_i2c_scp_transfer() only sets it for
+I2C_MASTER_WRRD, so single-message reads and writes emit a STOP instead of a
+repeated START after the High-Speed master code.
 
 [ ... ]
 
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6983-vdec-core
-> +    then:
-> +      required:
-> +        - mediatek,larb
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +        reg-names:
-> +          maxItems: 1
-> +        clocks:
-> +          items:
-> +            - description: Decoder clock
-> +            - description: Active decoder clock
-> +            - description: Core engine clock
-> +        iommus:
-> +          minItems: 11
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        reg-names:
-> +          minItems: 2
-> +        clocks:
-> +          items:
-> +            - description: Decoder clock
-> +            - description: Latency subsystem clock
-> +            - description: Latency engine clock
-> +        iommus:
-> +          maxItems: 9
+> +	if (rx !=3D msgs) {
+> +		for (byte =3D 0; byte < msgs->len; byte++)
+> +			writeb(msgs->buf[byte], channel + i2c->dev_comp->regs[OFFSET_DATA_POR=
+T]);
+> +		ret =3D readw_poll_timeout(channel + i2c->dev_comp->regs[OFFSET_FIFO_S=
+TAT],
+> +					 value, (value & I2C_SCP_FIFO_LEVEL) =3D=3D msgs->len,
+> +					 1, 40);
 
 [Severity: Low]
-Would it be cleaner to split mediatek,mt6983-vdec-core and
-mediatek,mt6983-vdec-lat into separate schema files?  Five of the seven
-hardware properties (reg, reg-names, clocks, iommus, and mediatek,larb)
-differ between the two engines, forcing imprecise top-level ranges such as
-9 to 11 iommus (when 10 is invalid for both) and a large allOf override
-block.
+Should this poll use readw_poll_timeout_atomic() or pass sleep_us =3D 0 ins=
+tead
+of 1?
 
+With sleep_us =3D 1, readw_poll_timeout() calls usleep_range(1, 1) whenever=
+ the
+first read does not match, arming a zero-slack hrtimer and scheduling out f=
+or
+a 40 us FIFO poll, which can burn the whole timeout budget on one wakeup.
+mtk_i2c_do_transfer() passes sleep_us =3D 0 for its 100 us poll.
+
+[ ... ]
+
+> +	mtk_i2c_writew(i2c, mask, OFFSET_INTR_MASK);
+> +	mtk_i2c_writew(i2c, I2C_TRANSAC_START, OFFSET_START);
+> +	ret =3D wait_for_completion_timeout(&i2c->msg_complete, i2c->adap.timeo=
+ut);
+> +	mtk_i2c_writew(i2c, 0, OFFSET_INTR_MASK);
 > +
-> +additionalProperties: false
+> +	if (!ret) {
+> +		start =3D mtk_i2c_readw(i2c, OFFSET_START);
+> +		writew(I2C_FSM_RST | I2C_SOFT_RST,
+> +		       i2c->base + i2c->dev_comp->regs[OFFSET_SOFTRESET]);
+> +		mtk_i2c_init_hw(i2c);
+> +		if (start & I2C_RESUME_ARBIT)
+> +			writew(I2C_RESUME_ARBIT, i2c->base + i2c->dev_comp->regs[OFFSET_START=
+]);
+> +		dev_dbg(i2c->dev, "SCP I2C address %#x timed out\n", msgs->addr);
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	if (i2c->irq_stat & I2C_ARB_LOST)
+> +		return -EAGAIN;
 
-[Severity: Low]
-Should this standalone binding include an examples section?  Without one,
-dt_binding_check does not validate any concrete DTS node against this schema
-or its allOf conditionals.
+[Severity: Medium]
+Can an in-flight mtk_i2c_irq() race with controller reset or clock gating
+after wait_for_completion_timeout() returns?
+
+CPU0                              CPU1
+mtk_i2c_scp_transfer()
+  wait_for_completion_timeout()
+    (times out)
+                                  mtk_i2c_irq()  <hardirq>
+  mtk_i2c_writew(..., 0,
+                 OFFSET_INTR_MASK)
+  mtk_i2c_init_hw()
+  return -ETIMEDOUT
+mtk_i2c_transfer()
+  clk_bulk_disable()
+                                    mtk_i2c_readw(..., OFFSET_INTR_STAT)
+                                      <-- unclocked MMIO access
+
+Masking OFFSET_INTR_MASK stops new interrupts, but does not wait for a
+handler already running on another CPU.  On a timeout or after I2C_ARB_LOST
+wakes the waiter, a concurrent mtk_i2c_irq() can touch OFFSET_INTR_STAT aft=
+er
+clk_bulk_disable() gates the clocks (risking a bus hang or SError), or
+mutate i2c->irq_stat and call complete(&i2c->msg_complete) during the next
+transfer or immediate retry.
+
+Storing the IRQ number in struct mtk_i2c and calling synchronize_irq() after
+masking OFFSET_INTR_MASK (or serializing irq_stat and masking with a
+spinlock) would close this race.
+
+[ ... ]
+
+> @@ -1396,9 +1512,12 @@ static int mtk_i2c_probe(struct platform_device *p=
+dev)
+>  	if (IS_ERR(i2c->base))
+>  		return PTR_ERR(i2c->base);
+> =20
+> -	i2c->pdmabase =3D devm_platform_get_and_ioremap_resource(pdev, 1, NULL);
+> -	if (IS_ERR(i2c->pdmabase))
+> -		return PTR_ERR(i2c->pdmabase);
+> +	i2c->dev_comp =3D of_device_get_match_data(&pdev->dev);
+> +	if (!i2c->dev_comp->scp_channel) {
+> +		i2c->pdmabase =3D devm_platform_get_and_ioremap_resource(pdev, 1, NULL=
+);
+> +		if (IS_ERR(i2c->pdmabase))
+> +			return PTR_ERR(i2c->pdmabase);
+> +	}
+
+[Severity: Medium]
+Should mtk_i2c_probe() also skip requesting the "dma" clock when scp_channel
+is true?
+
+Further down in mtk_i2c_probe(), devm_clk_get(&pdev->dev, "dma") is still
+called unconditionally even though MT6983 SCP I2C has no DMA engine.  A DT
+node that omits a non-existent "dma" clock will fail probe with -ENOENT, or
+have to provide a bogus clock that gets toggled on every transfer.
+
+Since clk_bulk_*() tolerates NULL entries (as already used for "arb" and
+"pmic"), skipping the "dma" clock lookup when scp_channel is true (alongside
+relaxing clocks in the DT binding) would avoid requiring a dummy clock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
-v1-0-29d691be3039@yahoo.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-i2c-=
+v1-0-2fb1592c46cc@yahoo.com?part=3D2
