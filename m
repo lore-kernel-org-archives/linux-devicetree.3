@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153538;
-	b=IVDUcjYyf4RCQ35zZMncf8ULUFCsFXUXQRQHaw1rADoKs/PmhRf/xx+qmSo1i/kfPXQS
-	 JhqTZB8YQAVn6zvUQdAXgB/k6ig4Jno40fVXWNVKQNYP9GbGl5DvfsEUpIQqyeCb5lF9s
-	 Hq1AQJJoJO7F67tUWqZgW+TRquwZdasMNmMAa113Jzqeuipg5eUtyGwrxYtTVdG9rZYN0
-	 Ncc2mIZkcWy7KQ1u+YvurLxnTbMtW3rN2HIW2yG4RR2n2o18aerF3WU/T/O7BnJPJfz2l
-	 ZzjmJFAYNwZzAg+xfi0FnCresEIyJW6GVWe27Kx8+KHRh5WjzyolWmieQS8GR6aYCFA==
+	t=1797153549;
+	b=x8kGa3dfBS5NGkSj2p08o5j53AVZ0Y+HWfVaM6dEYn981bpXEqjBb9u04VjoEzMHPc7l
+	 AB6wy5Yeh6zIE6LIYM3l7mtF2oiQrHOa0BlGIRe50g/2n9AgqhHK9yexy07mcIsckGCMu
+	 LFv/z2YgiJx9IXde8jfT3hkYAAAcfvb3PvokQf+H97oUMRLT4vC0+MPZAHqNnOrrjh6l/
+	 ASOtQ1GaK3HrGbP5VANDQnTLZbgdlspm87T1TNZgpqjYi5cP9sNMUCgwWeFnLXLJevYs9
+	 2Rl1UpQ29Y5KuqFnzGwcszplZ3ojge3kudzg2cR6r7cCnmuQ/FnFTiBjFG6OW1QSp8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153549;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sIFCpWCpv0ymQpkPkLzhzRk93f1w3JfeDM7Upp77McY=;
-	b=UBmjhjf7zG3KviWnqk5ftpAlDUtSRViTE2kjqhIlMBXf/jMNWHLckY0b1LVZMIAPtBk7
-	 LNPgONi//VObAPeiD0hsHzIHWS21vG/bGGz0oCkCPmnmu8g+AMNT6yPHYglAe/qs+QIWQ
-	 AOoN088blYq6MR30mx5BW4C/MRdyaAcI+vMY4FwlDcQL0N9L4hT5pBMC/XiTDCrt3j6zc
-	 65ldEz//YBT1/BZhH4PStCdP0E3aVfWj53ISeWsydNln6hQKX1oIUJvjmRpfikvIkn3kL
-	 qfBtvbGCvrqDiZtORIWQCgBDmp6oZ1ORwEnQv3Zz0ORaNQ+umK9TBhtrZImplwk3nJg==
+	bh=OTwhmPQ/UNZgw7cAij5VPaCpvq5dqVzOcx9nsVXnyh0=;
+	b=OYUyIWpVupbEnbXIOxWMapT348tyBVbLxVIxotsntIp6a3yNGjG9CZxjoFeroq5VvY4n
+	 vSsyf/XSW1BMtwT3WKK75MbQyl+Lmq2PECQhvtit8t02mfVtD3IAMf+9MeH5buTgNKR5Y
+	 B4v7l/Zh/GQY6XVcX8jCgmb3a9FKlb1Ww1sCnnFgcQOCIoO0gAxo+QFTOxg9MCQdvlRo5
+	 /VV4TVDYuBKiqb++WJLeVLL4jeuJV/cljeDQvvbPBZmAffR5cwO/eGZytQy/fdCxmKvsn
+	 5yvgNZ93+rPwSZAAnsWSki7+Tx2BI9HdwVbBQGMuSJ36ksRxVGf9Hdemy7YuTdJGoVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9micLlO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5Mr2+JL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46C5606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38817606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9micLlO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431FC1F00936;
-	Sun, 13 Dec 2026 09:18:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5Mr2+JL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7631F00936;
+	Sun, 13 Dec 2026 09:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153538;
-	bh=sIFCpWCpv0ymQpkPkLzhzRk93f1w3JfeDM7Upp77McY=;
+	s=k20260515; t=1797153549;
+	bh=OTwhmPQ/UNZgw7cAij5VPaCpvq5dqVzOcx9nsVXnyh0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j9micLlONgH9LImOqOY0gkw2IewuumDKXtFWCnZhgKaf3V5tU5j6vofidejQqFYQM
-	 dBF0bW6BXarxADpZyIUmTkbd9mZrx1pTUgV3fWfkr98vuAzW7AfJwWjX+eWwfNYjnY
-	 zsxjWqcy393fdkZ2+2pfgTIhw4+IMnkWnY/nxmHWQYFT1pWdIt1J6D+A3et1C9mCWI
-	 DH8EKRAHXwUjUNkDY827zXQBrs7wg34UwVXcfT3Da05R3f27wjG9g/57fwdcgOUy4T
-	 RPGqrMyNKbu0LXM8DDCUTJpqKGA8CFv8hX3iW+ETJCIAphwEID7LLWh6Mt+fmvxpSh
-	 fnl/1sEQDJkew==
-Message-ID: <sashiko-outbox-266532@kernel.org>
+	b=B5Mr2+JLwsTt9Ylw6IWFVseEyTzfkLcTJS8eptqqizJ/R4EOgBy/dqjXQH8lnerfM
+	 a/vTWE3QUyJKnLjTj9m2JvmM7qL05gS7U4B0stTxMRQ9XDyTEBoTiGBuZK0xb53TwF
+	 QfB68mH+YI37swbhHfo4zm13Oyei4apUyUR7baobyDVrACaI+u4WX9teEWFWFDLKHV
+	 veRewNzys2C8fZvwYUB4WmKPGDThd3v4WGSkap4uNJZPu4g1SFIN4kFvKjrPQzUEmr
+	 ybutr2ZP/03K654/ISWux3DRoWShAATw3RmHAKXrdv2NQalTevNVp4vU3aCSkLKMyQ
+	 p48uBvh7ncdzA==
+Message-ID: <sashiko-outbox-266533@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] thermal: mediatek: lvts: Support per controller RC
- calibration data
+Subject: Re: [PATCH 3/4] memory: mtk-smi: Add MT6983 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-thermal-v1-4-0629a8ab2e4b@yahoo.com>
-References: <20261213-aries-thermal-v1-0-0629a8ab2e4b@yahoo.com>
- <20261213-aries-thermal-v1-4-0629a8ab2e4b@yahoo.com>
+In-Reply-To: <20261213-aries-iommu-v1-3-707362ad3b10@yahoo.com>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
+ <20261213-aries-iommu-v1-3-707362ad3b10@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,122 +60,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:18:57 +0000
+Date: Sun, 13 Dec 2026 09:19:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] thermal: lvts: NULL deref of lvts_data->ops in
-  lvts_calibration_init()
-- [Medium] thermal: lvts: stale thresholds in lvts_set_trips() on owner
-  change
-- [Low] thermal: lvts: unnecessary dummy struct copy in
-  lvts_calibration_init()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] memory: mtk-smi: MT6983 sub-common omits required gals1 clock
 --
 
-commit 17ea8f01a26215519dab53478cfcee70557ce3b9
+commit 1d41c32d6609f6c923f1c224411d02a2531347ff
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-thermal: mediatek: lvts: Support per controller RC calibration data
+memory: mtk-smi: Add MT6983 support
 
-This commit adds per-controller RC efuse calibration offsets and an
-optional lvts_sensor_calibrate() platform op to compute per-sensor
-calibration data and temperature factors during lvts_calibration_init().
+This commit adds MT6983 (Dimensity 9000) SMI LARB, common, and sub-common
+platform data and OF match table entries to mtk-smi.
 
-> diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/me=
-diatek/lvts_thermal.c
-> index 00ad9dc6159f4..c3e41a7f58f6e 100644
-> --- a/drivers/thermal/mediatek/lvts_thermal.c
-> +++ b/drivers/thermal/mediatek/lvts_thermal.c
+> diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+> index 5b3c6ecb27ae6..f006d40711700 100644
+> --- a/drivers/memory/mtk-smi.c
+> +++ b/drivers/memory/mtk-smi.c
 
 [ ... ]
 
-> @@ -915,12 +921,28 @@ static int lvts_calibration_init(struct device *dev=
-, struct lvts_ctrl *lvts_ctrl
->  					size_t calib_len)
->  {
->  	const struct lvts_data *lvts_data =3D lvts_ctrl->lvts_data;
-> +	u32 rc_calib =3D 0;
->  	int i, ret;
->  	u32 gt;
-> =20
->  	/* A zero value for gt means that device has invalid efuse data */
->  	gt =3D (((u32 *)efuse_calibration)[0] >> lvts_data->gt_calib_bit_offset=
-) & 0xff;
-> =20
-> +	/* Some controllers also have a resistor-capacitor count in the efuse */
-> +	if (lvts_data->num_rc_cal_offsets) {
-> +		struct lvts_sensor_data rc =3D { 0 };
-> +
-> +		memcpy(rc.cal_offsets, lvts_ctrl_data->rc_cal_offsets,
-> +		       sizeof(rc.cal_offsets));
-> +
-> +		ret =3D lvts_decode_sensor_calibration(&rc, efuse_calibration,
-> +						     calib_len,
-> +						     lvts_data->num_rc_cal_offsets,
-> +						     &rc_calib);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Low]
-Could lvts_decode_sensor_calibration() take const u8 *cal_offsets directly
-instead of a struct lvts_sensor_data pointer?
-
-It is a file-local helper that only reads sensor->cal_offsets[] and is only
-called from lvts_calibration_init(), so changing its parameter avoids the
-dummy stack struct and memcpy().
-
-[ ... ]
-
-> @@ -933,6 +955,10 @@ static int lvts_calibration_init(struct device *dev,=
- struct lvts_ctrl *lvts_ctrl
->  		if (ret)
->  			return ret;
-> =20
-> +		if (gt && lvts_data->ops->lvts_sensor_calibrate)
-> +			calib =3D lvts_data->ops->lvts_sensor_calibrate(&lvts_ctrl->sensors[i=
-],
-> +								      calib, rc_calib);
-> +
->  		if (gt) {
->  			lvts_ctrl->calibration[i] =3D calib;
->  			if (lvts_ctrl->lvts_data->msr_offset)
+> @@ -1047,6 +1073,10 @@ static const struct of_device_id mtk_smi_common_of=
+_ids[] =3D {
+>  	{.compatible =3D "mediatek,mt6795-smi-common", .data =3D &mtk_smi_commo=
+n_mt6795},
+>  	{.compatible =3D "mediatek,mt6797-smi-common", .data =3D &mtk_smi_commo=
+n_mt6797},
+>  	{.compatible =3D "mediatek,mt6893-smi-common", .data =3D &mtk_smi_commo=
+n_mt6893},
+> +	{.compatible =3D "mediatek,mt6983-smi-common", .data =3D &mtk_smi_commo=
+n_gen2},
+> +	{.compatible =3D "mediatek,mt6983-smi-common-disp", .data =3D &mtk_smi_=
+common_mt6983_disp},
+> +	{.compatible =3D "mediatek,mt6983-smi-common-mdp", .data =3D &mtk_smi_c=
+ommon_mt6983_mdp},
+> +	{.compatible =3D "mediatek,mt6983-smi-sub-common", .data =3D &mtk_smi_s=
+ub_common_mt8195},
 
 [Severity: High]
-Can this cause a NULL pointer dereference of lvts_data->ops on MT7987?
+Does reusing mtk_smi_sub_common_mt8195 omit the required gals1 clock for
+mediatek,mt6983-smi-sub-common?
 
-mt7987_lvts_ap_data leaves .ops NULL and sets .gt_calib_bit_offset =3D 32.
-On ARM64, shifting a u32 by 32 masks the count modulo 32, so gt becomes
-efuse_calibration[0].  Whenever byte 0 of efuse is non-zero, probing
-mediatek,mt7987-lvts-ap crashes here.
+Commit "dt-bindings: memory: mediatek: smi: Add MT6983" requires four clocks
+(apb, smi, gals0, gals1) for mediatek,mt6983-smi-sub-common.  With
+MTK_SMI_GEN2_SUB_COMM and has_gals =3D true, mtk_smi_common_probe() only
+requests MTK_SMI_SUB_COM_GALS_REQ_CLK_NR (3) clocks and zero optional clock=
+s.
 
-Checking lvts_data->ops before dereferencing lvts_sensor_calibrate avoids
-the crash.
+As a result, gals1 is never acquired or enabled in mtk_smi_common_resume(),
+allowing it to remain disabled or be gated by clk_disable_unused() and
+stalling transfers through the sub-common.
 
-[Severity: Medium]
-Now that lvts_sensor_calibrate() allows sibling sensors on the same
-controller to have distinct temp_factor values, can lvts_set_trips() leave
-stale raw thresholds in LVTS_OFFSETL and LVTS_OFFSETH when threshold
-ownership changes?
-
-drivers/thermal/mediatek/lvts_thermal.c:lvts_set_trips() {
-    ...
-	owner =3D lvts_sensor;
-	lvts_recompute_thresh(lvts_ctrl, &new_low, &new_high, &owner);
-	should_update_thresh =3D new_low !=3D lvts_ctrl->low_thresh ||
-			       new_high !=3D lvts_ctrl->high_thresh;
-    ...
-}
-
-If sensor 0 and sensor 1 share a controller with different temp_factor
-values and request the same trip window, LVTS_OFFSETL and LVTS_OFFSETH are
-programmed with sensor 0's temp_factor.  If sensor 0 later moves to a
-lower window, ownership transfers to sensor 1 with the same bounds.
-
-Because new_low and new_high are unchanged, should_update_thresh is false
-and the hardware registers are not updated, leaving sensor 1's offset IRQs
-firing at raw thresholds computed with sensor 0's temp_factor.
+Conversely, if MT6983 sub-commons have no GALS clocks as the binding commit
+message suggests, reusing mtk_smi_sub_common_mt8195 with has_gals =3D true
+will fail mtk_smi_common_probe() with -ENOENT when requesting gals0.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-ther=
-mal-v1-0-0629a8ab2e4b@yahoo.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-iomm=
+u-v1-0-707362ad3b10@yahoo.com?part=3D3
