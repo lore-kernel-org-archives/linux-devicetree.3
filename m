@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178521;
-	b=pa1kSkWmWnsg6nX20y6SKVNCubAmPw2lIsaKkKNc/61xt8lZqffSh5Ol7s6fOirbFE/j
-	 +S99BkuNJiJ2iPTZvmKwxJcrxfdEVcOHcPcGThNB2Jhq6b6+olktnbTzo9xul5nDyb8Hx
-	 MWYAgfMI2IWjo865kjeGvlbRZeGl5yf6J6w7ua2mAOQ54mYWGnzwP29oSOM3h379m/0IQ
-	 9vEQMWnG3o8dLPL40UY96VyJjx2lvGqDb8TWk98cMwOUbxSHMNahfQ8QpBntJfV0oalNJ
-	 EhGU2wlyTJrS6wn8BpgRMKaGDZW4D2FlTVGFkhBEfhaw4vRfEoXyJjQk4bBkO4HufHg==
+	t=1797178524;
+	b=TvcHS7pCVkHOZnQOO3BZ9/oIuTxTHFJ/xoXzFag7Op9lO7l4akEmjI6uXfiDqUBtFMl3
+	 hGQ5C6g4Ldplqfwi0ocnb5/Fqdf/f2fh0QSi3Pm4yfzUQqpyYl3bUU4PwFWa4JOk+ADne
+	 Xjv/rSe1+pl8/6jlXThIC3vTovNMfJnPqzOcUicsejMSxdspl+k+lK0eN9ZUQ60HXuipZ
+	 MJhwJCJBvSFq4398CFdoIHH5He2MJ2G9j7RtKHHllTC6GVPSaiYj5zpsj1Pmhh8bkBBol
+	 lrtMiwx6Ek7PdWcwKjlgLPBf0xKJ8YDDWz6U/LJYFSWG2w3uJZrKbhMJ3qVpsjThouw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
-	b=VYJtZhNlqe/ufyYbyJeTXZj9RxWrKi9uvYKMD2juLgS5/ICMSidj8bSC1ZrQLN3+HvuD
-	 sXEeO3Law+6C6PlE4shUF+cTAAbzwzrMMsXhTkJViqKexLT4oGDFZ+1ZpqHh0fSrDGJBN
-	 N9V4ygnm0lk1XFpDOv/6USiGGSfbaCFjm+/PYvVZzOcnVxjPXxq8zO2jbTfQRhy5wNBh3
-	 PLB1jjh9ufnmDM8Kxw2GVVgLckfMEITpCO1d1qCyVnVBWDyzwNxiuHmOaPcHz7oRTVeFK
-	 Om4dIpMzkrpZZgqkVHkcZan9HoB1igHjPB3ETzlEgTN6bJ/QXpT8JwLMeMef1OFSBeQ==
+	bh=xdCA8Z6t/a4s14W6/s9OsZoIV4SFMTNcXh1EhUIXbpw=;
+	b=iuD3uoKhCMxqRAcgB+E1W2VGDnjmnevusNjI50zS8TE3fG84QtZy3pPGxS7bRvOffFkf
+	 G4m9Qa6yohoUUolzCplVLrcPnk3Jayf7YjlZ/cK1VNdb0KC86pNntGFa5wV449MNadjHs
+	 8/uoB6EgjxB+YWGcrz3h127fv4CXGjLvo93e6wsdb+rAPWmwBZk2Ps0ti6YOIe/YV6JHt
+	 M1M9CmBjUFOABd71C1nHfxax9s7wPPH4f1TbIq0/4hlE5VsqRPhR4jZlGz8ykLMTP+9FZ
+	 DXuA2BPVfKAoUd8g9kqqIyQRBbHmMYEwOth5r3JG43B0pYe5f8x3L8GUHuTMh8oF8Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU2F7x+b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14C606A698;
-	Sun, 13 Dec 2026 16:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBCD60A382B;
+	Sun, 13 Dec 2026 16:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBNCHiAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914A21F01569;
-	Sun, 13 Dec 2026 16:15:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RU2F7x+b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5F21F0156A;
+	Sun, 13 Dec 2026 16:15:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178521;
-	bh=8HkEO+4NC/IBo02VxukuwilEpX4gkGlr3jLzJjN7+GQ=;
+	s=k20260515; t=1797178523;
+	bh=xdCA8Z6t/a4s14W6/s9OsZoIV4SFMTNcXh1EhUIXbpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nBNCHiAvpv53rQMZLXaKuEZuUCmePwltP9g9a8kZYYizf7kbEhQpczhrmYDjbq0wW
-	 8eipCnm6gXU9qD2AVUFKEI87qjioEBM7fw6dGb5iMUyv7/mGitkxubMTSsj2KkZdnD
-	 JOXAvCZL5O+XVssAwUASRzdBaS/z7RY2taeZgi07UOlLFPjYm9KE61f8FNJkVd7hiQ
-	 q3RtyMZG34Oj6nJSVJParLmxENh7SAhHy8kg3+0TiD1MkY1fzHY84mXax/CBgqOgzt
-	 hXjqjuuWh8UE4Jd/MK9ADpPb9JcS2zooJrUYLIWRGB7TChNHDidtDb/hs7AKDc7bRd
-	 RHh1UYVuHrIkA==
+	b=RU2F7x+bEkdnd4TJQrwNVQUgk+N5sXEpv8hQGBswaI4CWaf0kkwUqAhE/e0jSF8J0
+	 C4K5hvoJTYo7KSPUsZThST2ZPftoX0OyAawuqL9StX6G+BejqxnSZdm3863u2aySmI
+	 ICDXn8vfVAt39VY/XCMzoCKz+y4YHxJLbVL2ZzIGyL/h5vYwKToRR3CD6h/G2qJJlX
+	 2asnKHLIEPtavWxcLvJUW3C/KyF5IeF7qgfB9TT9LRptRawFEXNp6cUPm6/YDj+P/O
+	 VFlHcZ4f930ANa6wR6166dK7ZvehvTGmY7uFYsTSmGsWtxzmY7Rs+4vWbdUZQYCHrF
+	 Q2sM/wMqVgO/w==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Aaron Kling <webgeek1234@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Zijun Hu <zijun.hu@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Zijun Hu <zijun_hu@icloud.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
-Date: Sun, 13 Dec 2026 10:14:52 -0600
-Message-ID: <179717849293.1234987.11059694514161757511.b4-ty@b4>
+Subject: Re: [PATCH v2] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to pcie-m2-e-connector
+Date: Sun, 13 Dec 2026 10:14:54 -0600
+Message-ID: <179717849296.1234987.8879937649021340129.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
-References: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+In-Reply-To: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
+References: <20261209-gly_cnss_dt-v2-1-50502d595cea@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,21 +72,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 09 Dec 2026 17:43:38 -0600, Aaron Kling wrote:
-> Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
-> permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
-> by aggregating bandwidth requests of all CPU core with reference to the
-> current OPP they are configured in by the hardware.
-> 
-> The effect is proper caches & DDR frequency scaling when CPU cores
-> change frequency.
-> 
-> [...]
+On Wed, 09 Dec 2026 21:14:00 -0800, Zijun Hu wrote:
+> Glymur CRD and all its derived variants attach WiFi/BT via an M.2 Key E
+> slot. Switch from the fixed "qcom,wcn7850-pmu" to the dedicated
+> "pcie-m2-e-connector" to support more types of WiFi/BT cards.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
-      commit: d3fca61fa36db3c085d7c6cce05c97245db23309
+[1/1] arm64: dts: qcom: glymur-crd: Switch WiFi/BT to pcie-m2-e-connector
+      commit: 814fc5256fc087c5426d6df68f4c5747828cc2e0
 
 Best regards,
 -- 
