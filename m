@@ -1,56 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155379;
-	b=WfzUnZEzDgWyBVu4gmZ64X9/LQKnHQqABl0ZaDkb226TRXth+71U18jkS3uUgjGkObVB
-	 hYvJokHyya3sVeSqBt6gLvOOgSRnfBSkSyqafMjcXYs0tjP3GjXWptBHNFnS97CK0ajg1
-	 rH/e1E0icMTOOP6P1jtA+DTsHEW0t4V4XL6Pnl8ifrkJ+ocGgxv8j8QTEgfYRfn8Qa1rH
-	 1EKQ4pRrMb1jBzIZuETS1sQ9a76ctKqUj0tMNEnjUicW2khcPGwbg2x1pHKK0bZsuwt46
-	 RfxBp2KT2t6KPft9+lGo6d2UApip4nJvebvUUEQYrk8bU8LySV3Xpt8ODMFeJC6rHHg==
+	t=1797155381;
+	b=3BwaJAu7NhcjbI6apJCRTfaC2YDy5Er2lMMEufw2RkEFqYuKaHqh8fI71uT9nySbr1SN
+	 ptVAhReXNY6k7MrOMQKAFDUt47cT+bKFeXhhqGe8ZIy8m0LT57dadCmP58EBnmAxnPYjT
+	 Lsbku2hviQEXf+MHqfhNTrExIHqZK80x7kBuSD/6mQbUENYoyLSiRbCfpHZMissCeTfji
+	 ealfVhdcXJOAlYEQG2PfbYjMr7TxsJlobu92WgSnKSn47yzozRxW2FxfQW09OVcStdwid
+	 pDjmMYl102P85NTuLx3m2rk9hGaKTk6fNE8IgXXi5TmwDwkGp4HzN9u4To7EDJFGGCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155379;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X83nb4iCEAyxXnpq+ioKy8xpMqVaE5j6anpmQXdHEZE=;
-	b=411WMcbaBTBL0XrecmzQOztdMg6TiygBPNatEZEK/bu/zPLRxSobg5QKbt58Dc771Ryi
-	 g3UMnpT98a6S0b+dw0u1nShEKz2kzUc3X7gwdqc5FMIEYg2MEFBeZAgaMJ7LGc1uxXSfk
-	 10X3xnn4WrNvMJztGL+msPVFwBCKj422rArGn4doC6Sr/wUP9BE9ZzsZG9FOfiKBFcq/M
-	 pXypv7fpvDC+j7UH6FpbEy5WoeNT9CxNuH5ZC6mHSGyeY8zlBmgkjlM46DqQqVscyh3U6
-	 wBmJgSt01glH7idqFCRGnyH3A7sck66nVg1qmJEGiyESTB85oV+whP+dc11/a8WHC+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155381;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=amGuWYEKIxqNQL5OT0Dyx/cei0wfpysSnbcEjLO8UHk=;
+	b=4yPg0H/9ufjiI+SV7kwCw8yRZBuRfood0g2IYEn+hPdyZXizXFx2Z4OjaZ+fqnDpw6tn
+	 u6e+vn7gbyIjcq/tqZi3jVbhYLTOEu28P6xwkKw9qhYXjUgy7CMo1cx529Ghsz1/OJjRK
+	 UJikyRGy378VQRZ899jYTmDKDBx2LJQ9LLWo1cLwo2k7HL8n8c7X5Onuk8Rl5hPjosSQV
+	 XLg/8yigsYGrjY4b9mgRw+5J/ot+CgnkWnn2mZDp5ySeXRY5yZQ+hMmk3RgaMG0cD0Ysi
+	 KKe0wZgH6c/5NwFh4H/FMSOiFvQmd220LjU+xd4JTqHGy64TpYlJWZR8aH2z1bcfEzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZbBJkjz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E6D606A329;
-	Sun, 13 Dec 2026 09:49:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZbBJkjz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7A21F01562;
-	Sun, 13 Dec 2026 09:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797155378;
-	bh=X83nb4iCEAyxXnpq+ioKy8xpMqVaE5j6anpmQXdHEZE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hZbBJkjzlmc8Rm22mbwG3f9pLMgmp8rqSaA70gjC+GY4DJ/SRTQQLrnA2b8czkOX8
-	 BKrzEEtHfVNPWiDX5kqL3aqLe+QI/quGPAZifs+d/qhV9Rlwfc8UYtUGd5xI7y8ndu
-	 0TnxsSuGd9AwbVwv4IwK/WuQO3YTlgLowIn7vNog6nwJZxYW5ohbk/uK3iT2diweh7
-	 FN3kgw9DWI5rfmbC+16feyon+12SRuE2SKneidrToLBqnWGlLVZG2JFpD7bmtpePno
-	 9mFht4SDZJf92lgQhWrOIDGy/kok16UYv7L349NkomqvWnsyABKc33qbBD6OR3jQwq
-	 stDWF5/PKiAXg==
-Message-ID: <sashiko-outbox-266585@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] media: mediatek: Add MT6983 raw camera capture
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-camera-v1-6-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
- <20261213-aries-camera-v1-6-88d84cb310dc@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F75D606A31D;
+	Sun, 13 Dec 2026 09:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F75D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip2t1797155363t9a9675e1
+X-QQ-Originating-IP: 5Iz7nTDvpTxN4FHYzR+K6qHGs32bKx6eQRJw4Pjqhto=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 13 Dec 2026 17:49:15 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3341302399119034913
+EX-QQ-RecipientCnt: 16
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH v3 00/10] arm64: dts: qcom: qcs6490: Radxa Dragon Q6A
+ feature enablement and fixes
+Date: Sun, 13 Dec 2026 17:48:58 +0800
+Message-Id: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,301 +55,137 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:49:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNywrCMBREf6VkbSSP0ocr/0Nc3OTethFsNamhU
+ vrvphXEjbg8zMyZmQXyjgI7ZDPzFF1wQ59A7zJmO+hb4g4TMyVUIXJRcvTQDj2/F8AbgpE3bqL
+ AC9CiKQxURlYsbW+etiBNT+c3h4e5kB1X2droXBgH/9yOo1x7/z6i5ILLHCzkNSJpPHrACfZ2u
+ LL1I6qPRSopf1lUsiipUVSmtiU235ZlWV47qkY6EgEAAA==
+X-Change-ID: 20260407-dragon-q6a-feat-fixes-6a30f6ba8b18
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shigeaki Asai <asai.6265@gmail.com>, Kel Modderman <kelvmod@gmail.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
+ Stephen Chen <stephen@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3724; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=swRFmJiJSPfZXebU7/5cNCNoMlLigYr6NmFg4efZSU0=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWTKZO5UUs/tWFUtHb1z5pcPNtdPQQW/2W5U91z3uL
+ 1pzYemUjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABMJr2f4X18qt3rRO+ukNHn1
+ uKK9scwvXi4KeNMX1S68Kug/u+rsvwz/3f5fmJqncL189QmnmxtqOW60BMse3PJzlqVw+u5PU/d
+ v4wIA
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OQwM5IT+lN6MZK53hT/yrBm4zTfaXbxkT9uSSwLLTJDNClip9K5NOSIt
+	iim8RkCbMDh6CXV+SG64YKjveLesS0KiHL6nzi2SQ7eBpSiZW79HUYSJb/JeU3cbTcxDZa8
+	EnsgFjQNJAPaOel6krm7GKPMEgyi38LnCipqpHDhyoWKmpzuusa+3TJoswi412/mWLyOK5g
+	MPFEZhtWxeyEBfD+bX0FgusZDoZMnXaAMJKUF/XIRpqyC11Vx2bXNgZc8BSyE8QST2DXN5d
+	neBS3WiSK5Q/GKICl6/UF74lfnI0OwWJFqMSIxfyY9Vq3f/0kgvKZr4uHPrxkVtAkHYbtn9
+	EA0DssoleMCX3KbTL4Cb0mE2Ne08seMppvKbcsXnoVzkxBP/GQEJqWqIpv3p7ZWMmy/qEtj
+	bz2bdLkdVlNQDwhRDlrhyczyikKQTXSh6/X22Is1vOi5BC1gZVjnTEWNZKQFY3fIYc15x8q
+	rQdqUk1ZpYohcacRuMhLqeFGTTCa6Rtlzw/pdnT1qMEbu66E3e9gaow0I2quH/JRWLcENW9
+	6Ww8vxb2eRNHz9rGyCLejwcMNyYU/W73792BamvND0NlJxGLWN19LakEk/9rqhQ6FkQ/WlR
+	thZ0C6CjnAnO7A6J7gL5J33B9BwcuLj2M+sDG50C1ZwSOCxAwpHAzF9T1c01EgDouAm8LFn
+	tho2/N9esD/I9mQcDgZcXvmPVWSUfL+QjvDemczCp/zIXQQZiEdYkRCo6RcYZsI4SRSan4G
+	X4GMtk86kdCBASGNoTu1pNiYhsnVJIvjr2mvr2T5drT7pzBVc9bxrZR38DKC6xmK1S6m4ad
+	eS7PELQ6zwCsx0afB9WNXeI+Sl1r/aWmS3vkUqkBBlsvtTXGqk0QApDgYr5g0urgGnMMMvr
+	sQ7deYcFO9BuicvyqrE+aYujFtFG/8ONmbf3pRvNdvPwI9htOLw/BMmi0dnmbcxaQPhae/H
+	uueelYmVVm1InxCfJYnsuuXJyWJr0QrRPhCaWdTI0bP8HHTz6jD2LwU+t6/wlKr0RWPjoZY
+	uz4LJSz8LFkqQunAJ8qzi4p4Tpn55xiVSQevuW+Fk7Ht8Z94lRvq0vGHtxDo0tRzITdrd+w
+	g==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] media: mtk-isp7: missing select VIDEO_V4L2_SUBDEV_API in
-  Kconfig
-- [Medium] media: mtk-isp7: writable subdev nodes allow format desync on
-  streamon
-- [Medium] media: mtk-isp7: stale format after link disable or bind
-  failure
-- [Medium] media: mediatek: IRQ completes vb2 buffer before
-  camsv_start_streaming() fails
-- [Medium] media: mediatek: camsv_set_fmt() mutates active sensor format
-  before validation
-- [Medium] media: mediatek: stale cam->format kept after camsv_unbind()
-  or bind error
-- [Medium] media: mediatek: camsv_remove() unregisters vdev before async
-  notifier
-- [Medium] media: mediatek: camsv_config() aligns CAMSV_IMGO_WIDTH to
-  4-byte stride
-- [Medium] media: mediatek: UAF and supplier-unbind race in
-  mtk_seninf_get()
---
+This series brings the Radxa Dragon Q6A (QCS6490) board support up to
+date with the latest official firmware and enables additional hardware.
 
-commit 2267fab37a68191caf5c00b4e1e0855103747d31
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Fixes and alignment with latest firmware:
 
-media: mediatek: Add MT6983 raw camera capture
+- Allow QSEECOM for UEFI/efivars support
+- Align reserved-memory with the latest firmware memory map
+- Drop QSPI node now restricted by TrustZone
+- Switch to board-specific CDSP firmware matching new WP boot firmware
+- Correct GPIO_27 label
 
-This commit adds a raw camera capture driver for the MediaTek MT6983,
-connecting the SENINF CSI-2 receiver to the CAMSV DMA engine.
+Hardware enablement:
 
-> diff --git a/drivers/media/platform/mediatek/isp7/Kconfig b/drivers/media=
-/platform/mediatek/isp7/Kconfig
-> new file mode 100644
-> index 0000000000000..f8c8670ae4157
-> --- /dev/null
-> +++ b/drivers/media/platform/mediatek/isp7/Kconfig
-> @@ -0,0 +1,14 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +config VIDEO_MEDIATEK_ISP7
-> +	tristate "MediaTek ISP7 camera capture"
-> +	depends on VIDEO_DEV && MEDIA_CONTROLLER && OF && PM
-> +	depends on ARCH_MEDIATEK || COMPILE_TEST
-> +	select V4L2_FWNODE
-> +	select VIDEOBUF2_DMA_CONTIG
-> +	select VIDEOBUF2_V4L2
+- Enable UFS controller (Gear-4 Rate-A)
+- Enable USB 3.0 and HDMI (via DP-to-HDMI bridge)
+- Mark secondary USB controller as wakeup source
+- Add I2C aliases for CCI buses
+- Add the DisplayPort0 sound DAI prefix to the Kodiak DP controller
 
-[Severity: Medium]
-Should VIDEO_MEDIATEK_ISP7 select VIDEO_V4L2_SUBDEV_API?
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+Changes in v3:
+- Patch 4: Fix the swapped vdda-phy and vdda-pll supplies of
+  usb_1_qmpphy (Sashiko)
+- Patch 10: Keep video_mem at 7 MiB (now at 0x85b00000), so that the
+  Iris HFI gen2 firmware still fits (Shigeaki Asai, Kel Modderman)
+- Link to v2: https://patch.msgid.link/20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com
 
-mtk-isp7-camsv.c unconditionally calls v4l2_subdev_enable_streams() and
-v4l2_subdev_disable_streams(), which are only declared and built when
-CONFIG_VIDEO_V4L2_SUBDEV_API is enabled.  Without selecting it, builds where
-no other driver enables that promptless symbol fail to compile.
+Changes in v2:
+- Rebase on next-20261126
+- Drop the LPASS CPU audio variant, its sound card binding and the
+  common dtsi split (patches 10-12 in v1), as the variant is not useful
+  enough to justify carrying it upstream
+- Patch 2: Merge the two single-line comments into one (Konrad)
+- Patch 3 (new): Add the DisplayPort0 sound DAI prefix in kodiak.dtsi
+  (Konrad)
+- Patch 4: Drop the unused connector label, add vbus-supply, and drop
+  the "Display Port0" prefix in favour of patch 3 (Konrad)
+- Patch 6: Reference the linux-firmware commit and state that the WP boot
+  firmware is the supported firmware going forward (Konrad)
+- Patch 7: State that the TrustZone restriction is permanent (Konrad)
+- Patch 10: Mention that the ADSP remote heap is a fixed carveout
+  reserved by the firmware (Konrad)
+- Pick up review tags
+- Link to v1: https://patch.msgid.link/20260407-dragon-q6a-feat-fixes-v1-0-14aca49dde3d@radxa.com
 
-> diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c b/driv=
-ers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
-> new file mode 100644
-> index 0000000000000..41c258c5ecfeb
-> --- /dev/null
-> +++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Xilin Wu <sophon@radxa.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[ ... ]
+---
+Stephen Chen (3):
+      arm64: dts: qcom: kodiak: Add I2C aliases for CCI
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label
+      arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source
 
-> +static unsigned int camsv_raw10_line_bytes(unsigned int width)
-> +{
-> +	return ALIGN(width * 5 / 4, CAMSV_STRIDE_ALIGN);
-> +}
+Xilin Wu (7):
+      firmware: qcom: scm: Allow QSEECOM for Radxa Dragon Q6A
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller
+      arm64: dts: qcom: kodiak: Add sound DAI prefix for DP
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins
+      arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map
 
-[ ... ]
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |   6 +
+ .../boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts     | 280 +++++++++++++++------
+ drivers/firmware/qcom/qcom_scm.c                   |   1 +
+ 3 files changed, 206 insertions(+), 81 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20260407-dragon-q6a-feat-fixes-6a30f6ba8b18
 
-> +	writel(camsv_raw10_line_bytes(pix->width) - 1, base + CAMSV_IMGO_WIDTH);
-> +	writel(pix->height - 1, base + CAMSV_IMGO_HEIGHT);
-> +	writel(pix->bytesperline, base + CAMSV_IMGO_STRIDE);
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
-[Severity: Medium]
-Should CAMSV_IMGO_WIDTH be programmed with the exact packed RAW10 line width
-(pix->width * 5 / 4) - 1 instead of the 4-byte-aligned stride?
-
-camsv_fill_pix() accepts any width divisible by 4, so widths that are not a
-multiple of 16 (such as 1928) produce packed lines whose byte length is not
-4-byte aligned.  Rounding CAMSV_IMGO_WIDTH up adds 1 to 3 extra bytes per
-line relative to CAMSV_TG_GRAB_WIDTH and CAMMUX_EXPECTED, which can cause
-DMA line-size mismatches unless the hardware packer pads lines to 4 bytes
-(or camsv_fill_pix() requires width % 16 =3D=3D 0).
-
-[ ... ]
-
-> +	spin_lock_irqsave(&cam->dma_lock, flags);
-> +	cam->sequence =3D 0;
-> +	cam->running =3D true;
-> +	camsv_submit_locked(cam);
-> +	spin_unlock_irqrestore(&cam->dma_lock, flags);
-> +	writel(CAMSV_INT_MASK, cam->base + CAMSV_INT_ENABLE);
-> +	enable_irq(cam->irq);
-> +	writel(CAMSV_TG_VFDATA_ENABLE, cam->base + CAMSV_TG_VF_CON);
-> +	writel(0, cam->base + CAMSV_TG_PATH_CFG);
-> +	ret =3D v4l2_subdev_enable_streams(sensor, input->pad, BIT_ULL(0));
-
-[Severity: Medium]
-Can camsv_irq() complete a vb2 buffer before v4l2_subdev_enable_streams()
-returns an error?
-
-Because cam->running is set, the first buffer is submitted, and the IRQ is
-enabled before v4l2_subdev_enable_streams() runs, a CAMSV_INT_IMGO_DONE
-interrupt firing while the sensor stream-on is in progress will call
-vb2_buffer_done() with VB2_BUF_STATE_DONE or VB2_BUF_STATE_ERROR and link
-the buffer onto q->done_list.
-
-If v4l2_subdev_enable_streams() then fails, vb2_start_streaming() hits
-WARN_ON(!list_empty(&q->done_list)), and a subsequent VIDIOC_STREAMON retry
-re-enqueues that buffer while it is still linked on q->done_list, corrupting
-the list on the next completion.
-
-[ ... ]
-
-> +	if (state)
-> +		v4l2_subdev_lock_state(state);
-> +	ret =3D v4l2_subdev_call(input->sensor, pad, set_fmt, NULL, state, &fmt=
-);
-> +	if (state)
-> +		v4l2_subdev_unlock_state(state);
-> +	if (!active)
-> +		__v4l2_subdev_state_free(state);
-> +	return ret ? ret : camsv_fill_pix(pix, &fmt.format, pix->bytesperline);
-
-[Severity: Medium]
-Does camsv_set_fmt() leave the sensor active format out of sync with
-cam->format when camsv_fill_pix() fails?
-
-For VIDIOC_S_FMT, set_fmt is called with V4L2_SUBDEV_FORMAT_ACTIVE before
-camsv_fill_pix() validates the resulting bus code and dimensions.  If a
-sensor picks a mode rejected by camsv_fill_pix() (for example a width over
-8192 or not divisible by 4), camsv_s_fmt() leaves cam->format unchanged
-while the sensor stays on the new active format.  Validating with
-V4L2_SUBDEV_FORMAT_TRY first would avoid mutating the sensor on error.
-
-[ ... ]
-
-> +	if (vb2_is_busy(&cam->queue))
-> +		return -EBUSY;
-> +	if (!(flags & MEDIA_LNK_FL_ENABLED))
-> +		return 0;
-
-[Severity: Medium]
-Should disabling the active link clear cam->format, and should the format
-and queue ioctls check that the link is enabled?
-
-Right now, disabling the link via MEDIA_IOC_SETUP_LINK leaves cam->format
-populated, and camsv_g_fmt(), camsv_enum_fmt(), camsv_set_fmt(),
-camsv_enum_framesizes(), and camsv_queue_setup() do not check
-MEDIA_LNK_FL_ENABLED.  After link disable, format queries and VIDIOC_REQBUFS
-keep succeeding with stale format state and VIDIOC_S_FMT still mutates the
-unlinked sensor until VIDIOC_STREAMON fails with -ENOLINK.
-
-[ ... ]
-
-> +	if (conn->index =3D=3D cam->input && !vb2_is_busy(&cam->queue)) {
-> +		ret =3D camsv_sensor_format(input, &cam->format);
-> +		flags =3D MEDIA_LNK_FL_ENABLED;
-> +	}
-> +	if (!ret)
-> +		ret =3D media_create_pad_link(&sd->entity, pad, &cam->vdev.entity, 0, =
-flags);
-> +	if (ret)
-> +		input->sensor =3D NULL;
-
-[ ... ]
-
-> +	mutex_lock(&cam->lock);
-> +	if (conn->index =3D=3D cam->input && vb2_is_streaming(&cam->queue))
-> +		vb2_streamoff(&cam->queue, cam->queue.type);
-> +	input->sensor =3D NULL;
-> +	input->link =3D NULL;
-> +	mutex_unlock(&cam->lock);
-
-[Severity: Medium]
-Does camsv_unbind() (and the error path in camsv_bound()) leave stale data
-in cam->format?
-
-Neither path zeros cam->format when clearing input->sensor, while
-camsv_g_fmt(), camsv_enum_fmt(), and camsv_queue_setup() check only
-cam->format.  After a sensor unbinds or media_create_pad_link() fails,
-userspace can still query the stale format and allocate buffers via
-VIDIOC_REQBUFS; once buffers are allocated, vb2_is_busy() is true so a
-rebinding sensor will skip format setup and leave its link disabled.
-
-[ ... ]
-
-> +static int camsv_complete(struct v4l2_async_notifier *notifier)
-> +{
-> +	struct mtk_camsv *cam =3D container_of(notifier, struct mtk_camsv, noti=
-fier);
-> +	int ret;
-> +
-> +	ret =3D v4l2_device_register_subdev_nodes(&cam->v4l2_dev);
-
-[Severity: Medium]
-Can userspace desynchronize the sensor active format from cam->format
-through the writable /dev/v4l-subdevX nodes registered here?
-
-This driver exposes a video-node-centric capture interface (without
-V4L2_CAP_IO_MC) and configures CAMSV and SENINF from cam->format, yet
-v4l2_device_register_subdev_nodes() allows userspace to change the active
-sensor format directly via VIDIOC_SUBDEV_S_FMT.  camsv_start_streaming()
-neither calls video_device_pipeline_start() nor validates the sensor active
-format against cam->format, so capture can start with mismatched dimensions
-or Bayer format.
-
-Using v4l2_device_register_ro_subdev_nodes(), starting the media pipeline,
-and validating the sensor format in camsv_start_streaming() would keep them
-in sync.
-
-[ ... ]
-
-> +static void camsv_remove(struct platform_device *pdev)
-> +{
-> +	struct mtk_camsv *cam =3D platform_get_drvdata(pdev);
-> +
-> +	vb2_video_unregister_device(&cam->vdev);
-> +	v4l2_async_nf_unregister(&cam->notifier);
-> +	v4l2_async_nf_cleanup(&cam->notifier);
-
-[Severity: Medium]
-Can unregistering cam->vdev before cam->notifier crash in camsv_bound()
-during device removal?
-
-When no /dev/videoX fd is open, video_unregister_device() synchronously
-unregisters cam->vdev.entity and clears its graph_obj.mdev while
-cam->notifier is still active:
-
-CPU0                              CPU1
-camsv_remove()
-  vb2_video_unregister_device()
-    ...
-      media_gobj_destroy()
-        entity.graph_obj.mdev =3D NULL
-                                  v4l2_async_register_subdev()
-                                    camsv_bound()
-                                      media_create_pad_link()
-                                        media_gobj_create(NULL, ...)
-                                          BUG_ON(!mdev)  <-- crash
-  v4l2_async_nf_unregister()
-
-Even with /dev/videoX open, a racing camsv_bound()/camsv_complete() can
-still create links or register subdev nodes after vb2_queue_release().
-Unregistering and cleaning up cam->notifier before
-vb2_video_unregister_device() avoids both races.
-
-> diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c b/dri=
-vers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-> new file mode 100644
-> index 0000000000000..d007cc37b586b
-> --- /dev/null
-> +++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
-
-[ ... ]
-
-> +	seninf =3D platform_get_drvdata(pdev);
-> +	if (!seninf || !device_link_add(consumer, &pdev->dev, DL_FLAG_AUTOREMOV=
-E_CONSUMER))
-> +		seninf =3D ERR_PTR(-EPROBE_DEFER);
-> +	put_device(&pdev->dev);
-> +	return seninf;
-
-[Severity: Medium]
-Can mtk_seninf_get() return a freed struct mtk_seninf if the SENINF device
-unbinds concurrently?
-
-platform_get_drvdata() is read without holding device_lock(&pdev->dev), and
-device_unbind_cleanup() frees the devm-allocated struct mtk_seninf before
-clearing driver_data.  device_link_add() also still returns a non-NULL link
-when the supplier is unbinding (DL_DEV_UNBINDING) or unbound:
-
-CPU0                              CPU1
-__device_release_driver(seninf)
-  device_links_busy() -> false
-  links.status =3D DL_DEV_UNBINDING
-  device_unbind_cleanup()
-    devres_release_all()
-      kfree(seninf)
-                                  mtk_seninf_get()
-                                    seninf =3D platform_get_drvdata(pdev)
-                                    device_link_add(...) -> non-NULL
-    dev_set_drvdata(dev, NULL)
-                                  camsv_add_sensors()
-                                    mtk_seninf_dev(seninf)
-                                      <-- use-after-free
-
-The same race triggers WARN_ON() in device_links_driver_cleanup() and
-device_links_driver_bound().  In addition, pdev->dev.driver is never checked
-against &mtk_seninf_driver.driver, so a DT endpoint pointing to another
-bound platform device would cast its drvdata to struct mtk_seninf *.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-came=
-ra-v1-0-88d84cb310dc@yahoo.com?part=3D6
