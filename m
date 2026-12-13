@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162484;
-	b=14AMej6D22YYLWFUeFzUMGeb/08QQ22jvstZ/6I7ToL5x27IFZ/MqGeriXWrThDutQGu
-	 xK0emJaZrmumpoTL5icB4M1fXCSbHXRTTw72KDeXEf3hEpVll/NFanyev4SXsa9ddjTYj
-	 3NsONqnLIp1zQ4ANzmkVff4ColVW4RrmwFBIHM1NQNX+GuvWAHlur6rZj+usoQvJHgooq
-	 JX9/G9iZRa6Kov+CcdNZPZoyPVUpPc/7PBEPE2avfLO9Xx49yw+0OCORfMevWdYRjv7cm
-	 geU60xLLcGcPXFxXrFwpr2TrqOpdlLk+xaDLEtGhxqJeZd27+2AlHEmGcIVHu1/oDbQ==
+	t=1797162505;
+	b=rkdspLTe144NDs8WZm+C7ePjse0FoIdN/KoshX43/lY0VdbxbO+JZkJqmwUEyaODhJ9J
+	 /zKUqj4UPSkxLlvnHJySReNJC6fufsRWTMqweMyw0yK73z71R1XeRmc+k5RlxJZZ5Yw7q
+	 X+W8P4yF/5qmNUwHSV0zPXD3nnOVaEthdcfd2NGf8s8wfcK/C9xcPQVOmZM06tgRD+QSx
+	 09FijR5GIj+U9+w0WmRAbIHla2DveqiANGlutADvDvWfs3Qdwg+GlGTkR0D91dtEWvGKx
+	 Y7CKaDOHt0MGAAUkWSqDbpycdCyMDz1q5lJWa8EX7Z/cN44PLq3duWhykLOq2Vlrtmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162505;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GRAFfVnQj6kdxgNUoNO8DmqvUFRGlajV/tzCBYsDSXw=;
-	b=bggnReBKygOma/byEW6I3eQcO76OlrM+0V74Wy/dfGDCZBfCTpNXGhf1yTM4w05cmksL
-	 hWVffhaXTEv2jvEaYELiEfT4EHBVxWp9WcPJ9429gXle3HJTbqQFCdGo6q7cJjD7elUhM
-	 UuIFu/dD+mQunNoX5WC/KapF4d7jN3MiVXx8bWdjUhSBTDZPcMd+Xeh+ALPM0CPf/UR8N
-	 qfk3ycPsJEN1eTeWqs4ikWN6zjSmTNojRCU33FmhDlgXcKhUWUank8dVuDjnE9Z7Ip9xJ
-	 2eEF+m0ki0pRvlWDqCQ1GBr8KiW1Uf3wHHZcGa+BFnXEg0zClOQNemdbXrm2tvtPWDw==
+	bh=pLCIvIBxVzRDNsMrpTkXniK1PMK3dpplHOZO14nKwM4=;
+	b=OKy+I8S02ps1e5DE8N3eXdsLoXXznobLMt1YaoRVIMJk3iDl4008jTIldUmtPYEOCC2P
+	 CuxV457hY7fz6ravSH8ZitHjels89qNTacOSsc2h9Fxd7e1kYOEVwpGOl3CMAORZLMEU7
+	 s1oAxnkbU9kszxgb8Ixsayuy+6WGOgcCs5XPCLC7i8DQTxFDd8uZ/lYd86B3U0WQpi7nC
+	 fM0wrCJSLaNuP+4VJqmZOtXJWbtGkm6RRBaHiN86fq4k2FapCzlnaeh/rosP/Qx/GmqNB
+	 1vg/w3w9OrYgeJiw8pMcHWiIEnGax19ypPBw9amvjHvRCtcgs9YR95pr/LvbzkIsglA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj89WYyf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHfvjm7h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C027C606A329
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0782606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj89WYyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63FAB1F00936;
-	Sun, 13 Dec 2026 11:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHfvjm7h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8AC1F00936;
+	Sun, 13 Dec 2026 11:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162484;
-	bh=GRAFfVnQj6kdxgNUoNO8DmqvUFRGlajV/tzCBYsDSXw=;
+	s=k20260515; t=1797162505;
+	bh=pLCIvIBxVzRDNsMrpTkXniK1PMK3dpplHOZO14nKwM4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wj89WYyfCAh3CZLaYRC373OLuIj2+CtVk3IL3yWEfpvoGmNPoqkt9mADjqxAJNdjI
-	 f/WLMCKrWSht9zEc8UWcU/4uRCo+6DvEnv3g6ujfl20gq0kO9F0VnWzToFTEqMyyYR
-	 XiUsuyTFZA4QnSHo06WjBblZqEAEvpiz2Qy7p0thyYNs9O6wsdXdsi1m0pqCJjOvoH
-	 hMurroFyLewbAFDoLBq8okBYjkkYSEvDsdZLyMoWOZdkQmziQOwms4wa11BiHRGmn0
-	 QrAFyothDEk2IB3gmf46D8eakHn15p/zfuEKs5jnUvSck9SvRCdbIcv9/6vca31Ui+
-	 dD4qtQ3dZkafQ==
-Message-ID: <sashiko-outbox-266741@kernel.org>
+	b=GHfvjm7hNJsr4reDjSL4IjGzXv2FNqP7A/il2k/wu7sc5dCwe1nf+Fifn7qApym1k
+	 BEsAwD+wMUJ7ohYQmuTO4+/eSdVpMoVlARtGVHNbZJJbProuxVXOuSuEnuJXPOZ2XE
+	 1J0GQ2Ay8byE5PNRldkwzrQ7yMRI+77DF3vwKf9fTrU+vERk9/t137ceM4BrTKffSo
+	 6wsgfFxMylj/5S7ZHA5J+94DJq9iP28EtmC7wKNSt4sJr6t8xX7dEVHxZU82JRMBBD
+	 z2dLDvETvvS2pTmlIjpwAsdzCvE4BuLcM68alFVZQTodMrdbbtKw0b9vGFEMYMSkRl
+	 Cq9PQr8yaVWwQ==
+Message-ID: <sashiko-outbox-266742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 16/25] wifi: brcmax: add headers for the BCM47622
- 802.11ax driver
+Subject: Re: [RFC PATCH 07/25] bcma: Translate core addresses through the
+ bus ranges
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wadim Mueller" <wafgo01@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213113411.2139181-17-wafgo01@gmail.com>
+In-Reply-To: <20261213113411.2139181-8-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
- <20261213113411.2139181-17-wafgo01@gmail.com>
+ <20261213113411.2139181-8-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,177 +61,167 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:48:03 +0000
+Date: Sun, 13 Dec 2026 11:48:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] wifi: brcmax: SoC firmware bundles board PA data and
-  hardcodes 28 dBm max
-- [Medium] wifi: brcmax: oversized struct brcmax forces high-order
-  kzalloc in mac80211
-- [Low] wifi: brcmax: hardcoding SoC physical addresses couples driver
-  to BCM47622
-- [Low] wifi: brcmax: BRCMAX_STA_RIDX() comment contradicts probe
-  indices 65..95
-- [Low] wifi: brcmax: rxhdr.h uses BIT() and GENMASK() without
-  linux/bits.h
-- [Low] wifi: brcmax: comment for brcmax_phyctl1() contradicts subband
-  formula
+- [Medium] bcma: bcma_scan_xlate_core() drops core on out-of-window
+  addr_s[]
+- [Medium] bcma: bcma_of_irq_parse() passes CPU address to
+  of_irq_parse_raw()
+- [Low] bcma: 64-bit overflow in bcma_host_soc_parse_ranges() cpu_addr
+  check
+- [Low] bcma: bcma_bus_scan() translates zero BCMA_CC_EROM when
+  range_bus is 0
+- [Low] bcma: bcma_scan_xlate() ignores BCMA_CORE_SIZE mapping length
 --
 
-commit c23987586736c7a32b9af4634af9cc1da1ef6d9d
+commit 04e5de683cac94fdf9ade75bf355d0794a874ae0
 Author: Wadim Mueller <wafgo01@gmail.com>
 
-wifi: brcmax: add headers for the BCM47622 802.11ax driver
+bcma: Translate core addresses through the bus ranges
 
-This commit adds the shared data structures, register definitions, and RX
-header macros for the new brcmax SoftMAC driver targeting Broadcom BCM47622
-family SoCs.
+This commit parses the first Device Tree ranges entry for embedded WLAN
+SoC buses and translates EROM, core, and wrapper addresses from bus
+address space to CPU address space before mapping them.
 
-> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h b/dr=
-ivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
-> new file mode 100644
-> index 0000000000000..66513ea77a86f
-> --- /dev/null
-> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
-> @@ -0,0 +1,441 @@
-
-[ ... ]
-
-> +#define BRCMAX_FW_NAME "brcm/bcm47622-d11.bin"
+> diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
+> index b40618a4fb434..d42777b7df8f6 100644
+> --- a/drivers/bcma/host_soc.c
+> +++ b/drivers/bcma/host_soc.c
+> @@ -205,6 +205,33 @@ int __init bcma_host_soc_init(struct bcma_soc *soc)
+>  }
+> =20
+>  #ifdef CONFIG_OF
+> +static int bcma_host_soc_parse_ranges(struct bcma_bus *bus,
+> +				      struct device_node *np)
+> +{
+> +	struct of_range_parser parser;
+> +	struct of_range range;
+> +	int err;
 > +
-> +#define BRCMAX_SLICE0_ADDR	0x85001000
-> +#define BRCMAX_SLICE1_ADDR	0x86001000
+> +	err =3D of_range_parser_init(&parser, np);
+> +	if (err)
+> +		return err;
+> +
+> +	/* Only the first entry maps the bus window */
+> +	if (!of_pci_range_parser_one(&parser, &range))
+> +		return -EINVAL;
+> +
+> +	if (range.cpu_addr =3D=3D OF_BAD_ADDR || !range.cpu_addr ||
+> +	    range.bus_addr > U32_MAX || !range.size ||
+> +	    range.size > U32_MAX || range.cpu_addr + range.size - 1 > U32_MAX)
+> +		return -EINVAL;
+> +
+> +	bus->range_bus =3D range.bus_addr;
+> +	bus->range_cpu =3D range.cpu_addr;
+> +	bus->range_size =3D range.size;
 
 [Severity: Low]
-Should slice selection avoid hardcoding BCM47622 physical addresses?
+Can range.cpu_addr + range.size - 1 overflow 64-bit arithmetic here?
 
-0x85001000 and 0x86001000 are SoC-specific AXI translations from
-bcm47622.dtsi rather than portable bcma core identifiers.  Matching
-bx->core->addr against them causes brcmax_phy_attach() to return -ENODEV
-on other BCM47622-family SoCs with different ranges.
-
-Deriving the slice or band from Device Tree properties or hardware
-capability registers would keep the driver portable.
-
-[ ... ]
-
-> +	BRCMAX_FW_SEQ_TBL,	/* static PHY tables from wl.ko */
+Both fields are u64, and range.cpu_addr > U32_MAX is not checked.  With a
+64-bit cpu_addr near U64_MAX (for example 0xfffffffffffff000 and size
+0x2000), the sum wraps modulo 2^64 to a value within U32_MAX, silently
+truncating bus->range_cpu and causing 32-bit wraparound in
+bcma_scan_xlate().  Checking range.cpu_addr > U32_MAX before the addition
+avoids the overflow.
 
 [ ... ]
 
-> +	/* optional: board PA parameters, without them the TX gain is fixed */
-> +	BRCMAX_FW_PAPARAMS,
-> +	BRCMAX_FW_NUM,
-> +};
-
-[Severity: Medium]
-Can a single SoC-scoped firmware file carry board-specific PA data?
-
-Combining SoC microcode, wl.ko-extracted PHY sequences, and board NVRAM PA
-parameters (BRCMAX_FW_PAPARAMS) inside brcm/bcm47622-d11.bin prevents
-sharing one firmware image across different BCM47622/BCM6755 boards and
-creates an upstream firmware ABI and redistributability issue.
-
-Similarly, BRCMAX_TXPOWER_MAX later in this header hardcodes a single
-28 dBm board limit for every channel, which risks overdriving boards with
-lower PA ratings in regulatory domains permitting up to 30 dBm.
-
-Separating per-board calibration and TX power limits from the SoC firmware
-(via per-board calibration blobs or Device Tree properties, as in brcmfmac)
-would avoid both issues.
-
-[ ... ]
-
-> +/*
-> + * TX PhyCtl1: bw code and the position of the primary 20 MHz channel
-> + * inside a frame of that bw
-> + */
-> +#define PC1_SB			GENMASK(4, 2)
-> +
-> +static inline u8 brcmax_phyctl1(u16 cs, u8 bw)
+> diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
+> index 84742408a59ca..a351c808f4d0a 100644
+> --- a/drivers/bcma/scan.c
+> +++ b/drivers/bcma/scan.c
+> @@ -153,6 +153,45 @@ static void bcma_scan_switch_core(struct bcma_bus *b=
+us, u32 addr)
+>  				       addr);
+>  }
+> =20
+> +/* Returns the CPU address, or 0 if addr is outside the bus window */
+> +static u32 bcma_scan_xlate(struct bcma_bus *bus, u32 addr)
 > +{
-> +	return bw | FIELD_PREP(PC1_SB, FIELD_GET(CS_SB, cs) >> bw);
+> +	if (!bus->range_size)
+> +		return addr;
+> +	if (addr < bus->range_bus || addr - bus->range_bus >=3D bus->range_size)
+> +		return 0;
+> +	return addr - bus->range_bus + bus->range_cpu;
 > +}
 
 [Severity: Low]
-Is the comment above brcmax_phyctl1() inverted?
+Should bcma_scan_xlate() verify that a full BCMA_CORE_SIZE window fits
+within bus->range_size?
 
-FIELD_GET(CS_SB, cs) >> bw yields the subband position of a bw-wide frame
-within the operating channel cs, not the primary 20 MHz position inside a
-frame of width bw.  For example, with CS_SB =3D 1 on an 80 MHz channel,
-bw =3D 0 (20 MHz) produces PC1_SB =3D 1 while bw =3D 2 (80 MHz) produces 0.
+This check only ensures the starting byte lies in the window, while
+bcma_bus_scan() and bcma_get_next_core() immediately ioremap()
+BCMA_CORE_SIZE bytes from the translated address.  If range_size is smaller
+than BCMA_CORE_SIZE or an unaligned BCMA_CC_EROM value lands near the end
+of the window, ioremap() maps past the configured bus window.
 
-[ ... ]
-
-> +#define BRCMAX_NSTA		32	/* index 0 unused */
-> +/* normal and probe entry of station sid, below the fixed entry 63 */
-> +#define BRCMAX_STA_RIDX(sid, k)	((sid) + ((k) ? 64 : 0))
-> +#define BRCMAX_LINK_MEM		0x10000
-> +#define BRCMAX_LINK_LEN		64
-> +#define BRCMAX_RLM_IDX		63	/* entry for frames without station */
-
-[Severity: Low]
-Does the comment on BRCMAX_STA_RIDX() contradict the macro?
-
-For valid sid values 1..31, probe entries (k !=3D 0) map to indices 65..95,
-above BRCMAX_RLM_IDX (63) rather than below it.  The + 64 offset avoids
-colliding with entry 63 and lets ridx & 0x3f recover sid, so the comment
-should reflect that probe entries sit at 65..95.
-
-[ ... ]
-
-> +struct brcmax_sts {
-> +	struct bcma_device *m2m;	/* NULL: no STS, no signal */
-> +	void *ring;			/* dma_alloc_coherent */
-> +	dma_addr_t ring_pa;
-> +	unsigned int rd, last_wr;
-> +	u64 entries, invalid, bad_wr, matched, unmatched;
-> +	u8 last[32];			/* start of the last entry */
-> +	struct brcmax_sts_seq seq[4096];	/* by 12 bit sequence */
-> +};
 > +
-> +struct brcmax {
-> +	struct bcma_device *core;
-> +	struct ieee80211_hw *hw;	/* bx is hw->priv */
+> +static int bcma_scan_xlate_core(struct bcma_bus *bus, struct bcma_device=
+ *core)
+> +{
+> +	int i;
+> +
+> +	core->addr =3D bcma_scan_xlate(bus, core->addr);
+> +	if (!core->addr)
+> +		goto out;
 
 [Severity: Medium]
-Will embedding seq[4096] and the TX/RX arrays in struct brcmax force a
-costly high-order allocation in wiphy_new_nm()?
+Does overwriting core->addr with the CPU address break
+bcma_of_irq_parse()?
 
-ieee80211_alloc_hw() allocates struct brcmax inline with ieee80211_local
-and rdev via a single contiguous kzalloc().  With sts.seq[4096] (32 KiB)
-and tx.q[5] (~10.5 to 20.8 KiB) embedded, that allocation reaches order-4
-on 32-bit and order-5 on 64-bit, above PAGE_ALLOC_COSTLY_ORDER.
+bcma_of_irq_parse() passes cpu_to_be32(core->addr) to of_irq_parse_raw(),
+which expects the child-bus unit address matching interrupt-map and child
+reg properties rather than the parent CPU address.  Unless
+interrupt-map-mask masks out the bits where range_bus and range_cpu differ,
+IRQ resolution silently fails and leaves core->irq at 0.
+Reverse-translating core->addr back to bus space in bcma_of_irq_parse()
+when bus->range_size is non-zero would keep the DT contract intact.
 
-Under memory fragmentation during a driver reload on a RAM-constrained
-router, this can fail with -ENOMEM, and it wastes 32 KiB per slice when
-sts.m2m is NULL.  Allocating sts.seq via kvcalloc() in brcmax_sts_init()
-would avoid this.
-
-> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h b/dri=
-vers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
-> new file mode 100644
-> index 0000000000000..6de3368a8e3ed
-> --- /dev/null
-> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
-> @@ -0,0 +1,54 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/* d11 rev 130 RX header, in front of every received frame */
-> +#ifndef BRCMAX_RXHDR_H
-> +#define BRCMAX_RXHDR_H
 > +
-> +#define RXH_LEN			0	/* pad + PLCP area + MPDU with FCS */
-> +#define RXH_MRXS		4
-> +#define  MRXS_PAD		BIT(3)	/* 2 byte pad before the PLCP area */
+> +	for (i =3D 0; i < ARRAY_SIZE(core->addr_s); i++) {
+> +		if (!core->addr_s[i])
+> +			continue;
+> +		core->addr_s[i] =3D bcma_scan_xlate(bus, core->addr_s[i]);
+> +		if (!core->addr_s[i])
+> +			goto out;
+> +	}
+
+[Severity: Medium]
+Should an out-of-window core->addr_s[] entry discard the entire core?
+
+Returning -ENXIO here causes bcma_bus_scan() to free and skip a core even
+when its primary register space (core->addr) and wrapper (core->wrap) are
+inside the window.  bcma_get_next_core() never maps core->addr_s[], and
+Broadcom AXI cores commonly place secondary slave apertures such as flash
+or SRAM outside the primary register window.  Clearing out-of-window
+core->addr_s[i] entries to 0 instead of jumping to out would avoid dropping
+valid cores.
+
+[ ... ]
+
+> @@ -466,6 +510,9 @@ int bcma_bus_scan(struct bcma_bus *bus)
+> =20
+>  	erombase =3D bcma_scan_read32(bus, BCMA_CC_EROM);
+>  	if (bus->hosttype =3D=3D BCMA_HOSTTYPE_SOC) {
+> +		erombase =3D bcma_scan_xlate(bus, erombase);
+> +		if (!erombase)
+> +			return -EINVAL;
+>  		eromptr =3D ioremap(erombase, BCMA_CORE_SIZE);
 
 [Severity: Low]
-Should rxhdr.h include <linux/bits.h> for BIT() and GENMASK()?
+What happens here if BCMA_CC_EROM reads 0 on a bus whose ranges entry starts
+at bus address 0?
 
-Without it, any translation unit or standalone header check that includes
-rxhdr.h before <linux/bits.h> will fail to build, unlike regs.h which
-includes <linux/bits.h> directly.
+bcma_host_soc_parse_ranges() allows range.bus_addr =3D=3D 0, so
+bcma_scan_xlate(bus, 0) translates 0 to the non-zero bus->range_cpu and
+bypasses the if (!erombase) check.  bcma_bus_scan() would then map
+bus->range_cpu and try to parse it as an EROM table instead of returning
+-EINVAL.  Checking if (!erombase) before calling bcma_scan_xlate() avoids
+this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213113411.2139=
-181-1-wafgo01@gmail.com?part=3D16
+181-1-wafgo01@gmail.com?part=3D7
