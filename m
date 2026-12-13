@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176885;
-	b=Sellhjd63lCEHoBr/Sa5sviQfodcPWYm5BYoC78RCq1St3ultIyufVs3eG6MwvYjCi7h
-	 s+zgywkIAS96MfFriQbyxmClxxVVO+zh8srvaTpld4fBRusfjJEnY3R0k42EV1d/kTExy
-	 uIR62uIBcjK8IQQYB74WS3AmofztegFwuzdqthsnHCZR9HdE99EdjDY1e1SNhv34wIlGR
-	 ZytPlTLaqNIe/qmFwu8q6blhCcHse6LGv4e/v/hBKSLIi9VsKfSlXx99RELGZrL8o/+y2
-	 F0++pYP9MuVfsc4k8JfJmFkLqXv4E59Gr8rrzIMXvE8iwelDaoYdqIyXwFnhegL+qKg==
+	t=1797177283;
+	b=AICDYmS/tmKprq0DRZQWt8Box2Ikp9uw94m2rZOY70efARqEkSXb1Kdu8vvecxU4OV9i
+	 gaBlyJid6yTs4AINDrcCnyyiJJYsHrtrCMLWhlMNJ4L0lbhRlOgm3dgAkLmzPomdHMNXx
+	 TPLVmk3B0CDb6F62ohsm63NsgaMo+Fp4d56ARRhOKBtHTUwHYBS95yjOPVPWXiU0sn84H
+	 GVjCcuZFUNQ07ZDRSExqzv7Iw/9HMFgUwWCiZo5HTqrotUsiuPEKrfzgm5cxb0GyrTZ/W
+	 +tXAWo+d3ru7R9Q+Ss62gKZnCUQ6O8kg/wIG8oA2DIcCOU3wVnHfMnAkIHrHsm9GtrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-	b=Z9CpvBj3+gGkoDcGOyVdV4flG/WyqUF9ysFymRcWGY71j0g0x9ar0AUrZx2lrfQjqjRe
-	 RB/DyWEGC64lM68i58M/l3C9sKlZ/iESLhMP+286CUo86zxCSheIFB01p+0Ob1XvvdSXm
-	 HtMcsOO5TYL0BFrtJEiLrpWT41z4Dq3aiViZUEgkIZ7Sd9/U9Ilp05vgtPS2OCX/H577K
-	 ++jL6ZDzW2nO0TeHHSK7SvHmYEchfw8aYdXGA2orLqjCX5LjMMbyVRJbxw853YmULfn1g
-	 7Uzs/1GjrhZKwR4LDfmoWET0pbbQmlVZQ7A+pX4mUf/HYz8O0MpRYXny+1VB3ywZwpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177283;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
+	b=SBmQoVr/daEILJoGTC2s4M7MXzl4jWq8c4XSxIWyPO9vXvzatWuBVPU046MT49PkHtRk
+	 lDwBKUqSqNk87GN6r2NoCcNdYseNgSqulgZWLYaHIipmq2l8wKgmlMp8HfS6bAZ2Ws+3k
+	 tSmD6JbMCtjTOFexAf0ycA2cA/ni6nWR3qWQuE7fhzC+6mVuiSAZ5Y0E9fkFHN3nUtqgX
+	 fzw0vcgRngUSU7y3WdXrG8EXCuTVpoIoj9dIcZhZwWqWsGWyvgnwQBeGyF53qUw+Dq3q0
+	 fE4CSmqzDoW7GiBK05gLmUgmfpWxbEE1DJseDVQG2VOmqrs3M0Gqv555jsWbktg78BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbEJejtp;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C27C606A329
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 15:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C27C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5793C606A327;
+	Sun, 13 Dec 2026 15:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5793C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbEJejtp
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1874478b3a.0
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 07:48:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797176885; x=1797781685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-        b=dbEJejtpONmBe2q69KMFveGBrdrKDsLd1klAkAsdS74o0LpemdfQzRU29Ev1IislId
-         9U0daESgEMMc5NHLx7csQtHS+AQXy7jlJf1PX+NTmO4TdIH/vggqQvdrH5ybTQ9xq08v
-         E64mCyiifRrjw3a2OxWoletz0EsrW4y0mSTG0+XNAKxgCCkrrVPWSi6Z4G/xCCzUda56
-         +oGK0j7rbVCt8fkV1qroZug4sWYZ+gct4qd56IZ69bBkfvbj3LxTllx1A0nsCGihNjBC
-         yZKtDcs2ImiUYbLlXOwerCtzpLYskjRupVUOnfoEafsoWpddnQSDzAUmw+6c9YKoqTjM
-         F9yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797176885; x=1797781685;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-        b=hpXI6RrSJohqh1WHqdjrNf28HLauR520a4SrBCxtXYOcDX5GJqOUBWQ9QLD//PrLLI
-         2Ka79Dcx7RFWJq4e8DbAgrGHZe4Q4lZJwlEAGmFIcDmFNtMv4GGC4yJcLanG8VRRdHmn
-         +eGz6wORXaVsibysJK9mADims6H/GFS2wWLLaViJY5dhsu+NlbPPEaafc9HUCVKZg2Lv
-         O5IaQ82r82iMYVxemzssLnojQHY7yx8VtjADJMJ3tCNTOPcaQ96ePr5Mub7LLWqQKMB8
-         MnKiMKMnvW6wV3mg5LGvnnt0IQJr07gSNgMW/60amFnts5ffM3M3RYTKR5pt8vfJtY0o
-         06HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGATH5ze9BThUfXoi6kUlbAJrL1ElHEiXntK4ZO5xpWYaP+SA0xTbPeMymanzFgnAF3r5/W8rYTGwCf@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8zWK1dnWs8sVOmlxGvkB7F7lizYRvLYvkcy4ZNF/iopLFumeP
-	JiCfKvBvP50uZ0awRdiAPwbn7qMEuxRxuTRRjp+5/hp4AahYn6fLQzJN
-X-Gm-Gg: AZFdTZcK7gF5mo8fJXccB5iBKElqVn2uMl5D9uriAc5fTqu+GvjUpMSyfMhwUBIFAlg
-	ReGxWjTWrRdJDIaFg3b7aWkLbsY9XpiQDW2+ho1fp9D+5hLMgfaS5qfS5YrziZI+gticjmVIeSs
-	TgL91jmpjZ0SQv32LnJ67cScpMIOpI8N4TZguTx06MIas8rBVN8P2q636NaQxrDRk2xI9I5vHxg
-	55BVGalqxlvKJY/g14gjGcJapWmgrt3YGiFLVc8Q0YJSKVxODdnvsDvDXvqDiYsSh9bjzY1Kpst
-	mwpJGT9vzTAqCBfQ6qCBhmOeEg0zkWzs2T5fugA1mk2KcyS5Wqemp/IoWWTV+IWYtClqRneu5bL
-	WL3GrdfoAjF52bfuJ9mm9UBJmamXSnj8s12Nq2ZSQqx8hxgxIclxjnbfG4nwJ9PsxU47stQYsgy
-	Nb3UOIlAYUyIoHGpCHmX98SepVbOulnnSeoDRuyeg1IQLSjeZgWpYLDX/l1n4sHak1x+C1vbslS
-	r0Ui2k35Rgmex9UURubfKKiZLaASHOckDCz3CIgqzLexyHVK5XXlSBeSE/xZRyq5Vk09woc4cfv
-	+2Zqsrk9pu23KmzM7ewsA6905ma8TmK3SdFM+7rY1AUiLOT0R4s1t7U8OzxGzannEH71yI1RSh9
-	XKnKxSkD9COls6lohBVKOAJPcRZFYxwuaxpUbBAfptEOzuxeL31JHb7g758dt6SeopAFez8D6xU
-	RP3j0IGxf+xf+4Esf8GUAhx/OU/CVZpXdw1sQBQR1ATKE1XqrXa9A2rd1peKNSFddEodDc
-X-Received: by 2002:a17:90b:3e85:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b8ea024a3fmr2925969a91.67.1797176884734;
-        Sun, 13 Dec 2026 07:48:04 -0800 (PST)
-Received: from localhost.localdomain ([2601:600:9200:2059:885a:5268:156d:4d83])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0024c1sm12273558a91.3.2026.12.13.07.48.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 07:48:04 -0800 (PST)
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797177282; x=1828713282;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
+  b=O1MW0sa5d/z+qf5TpHKxmpitPqFoig8BCPDeL1zhUne7wDAfyPpxNQ7S
+   XGgvPRkirb+kTid0ZWmQdkSiBettf37BmoiB/QlnaHhjb4NMiuOkuBctR
+   j22U+PattDKlLKNdVUFXXw2W0q2o3w2XHtx655M2MwKsZxpvTwotAw3vc
+   xZZKZNJJxlPKUvtKJuB6q8MhH0q1eGgmNAhP+jvqSn64suxDcmCXqE1sl
+   9R/Rij68A1gCkSw6674TgRWv2bnF75vHpZhdcCvVdJ3w0E+aTmwQkB4aC
+   wjUD4eVemcHz3MRyN13P53dHX7rLSmuRXAL/pakXCDuvlObcwXrluwfPL
+   Q==;
+X-CSE-ConnectionGUID: kc/hhzD+RseJbD4e2PMDrQ==
+X-CSE-MsgGUID: saPPpnVITSWTyU4sN94f3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6081871"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6081871"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:54:41 -0800
+X-CSE-ConnectionGUID: vNo2AjY/ReKkjBtlTR4cXQ==
+X-CSE-MsgGUID: l0Hy9VqjTxK1mPh+SwvJoQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18047308"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 13 Dec 2026 07:54:38 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcluF-00000000EwF-1w7e;
+	Sun, 13 Dec 2026 15:54:35 +0000
+Date: Sun, 13 Dec 2026 23:53:40 +0800
+From: kernel test robot <lkp@intel.com>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	linux-tegra@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Subject: [PATCH] ARM: tegra: tegra114: add missing nvidia,sample-rate to the DFLL node
-Date: Sun, 13 Dec 2026 07:48:02 -0800
-Message-ID: <20261213154802.5990-1-sidchintamaneni@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, Shujath Mohd <shujath@outlook.in>
+Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
+Message-ID: <20261213235002.Dtyz8HoM-lkp@intel.com>
+References: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,41 +92,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
 
-The nvidia,tegra124-dfll binding requires nvidia,sample-rate, and the
-clk-dfll driver fails probe with -EINVAL in dfll_fetch_common_params()
-if it is missing. The Tegra114 DFLL node in tegra114.dtsi omits this
-property, so any Tegra114 board DT that enables the DFLL without
-providing its own nvidia,sample-rate fails to probe it and gets no
-DFLL-backed CPU DVFS.
+Hi Konrad,
 
-Add nvidia,sample-rate = <12500> to tegra114.dtsi, matching
-tegra124.dtsi. Existing boards that already specify a board-specific
-value (such as tegra114-asus-tf701t.dts) continue to override it.
+kernel test robot noticed the following build warnings:
 
-Tested on a Microsoft Surface 2 (Tegra114) with the DFLL enabled in the
-board DT: clk-dfll probes, cpufreq-dt registers 17 OPPs, and the CPUs
-scale up to 1.9125 GHz.
+[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
 
-Fixes: 93ff9ffaf343 ("ARM: tegra: Add DFLL clock support for Tegra114")
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
----
- arch/arm/boot/dts/nvidia/tegra114.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+url:    https://github.com/intel-lab-lkp/linux/commits/Konrad-Dybcio/dt-bindings-input-syna-rmi4-Allow-panel-property/20261209-180146
+base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
+patch link:    https://lore.kernel.org/r/20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041%40oss.qualcomm.com
+patch subject: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
+config: x86_64-rhel-9.4-ltp (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/reproduce)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114.dtsi b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-index a5958f3a965b2..74c35fa3a4187 100644
---- a/arch/arm/boot/dts/nvidia/tegra114.dtsi
-+++ b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-@@ -987,6 +987,7 @@ dfll: clock@70110000 {
- 		reset-names = "dvco";
- 		#clock-cells = <0>;
- 		clock-output-names = "dfllCPU_out";
-+		nvidia,sample-rate = <12500>;
- 		nvidia,droop-ctrl = <0x00000f00>;
- 		nvidia,force-mode = <1>;
- 		nvidia,cf = <10>;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213235002.Dtyz8HoM-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'panel_follower' not described in 'rmi_i2c_xport'
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'powered' not described in 'rmi_i2c_xport'
+>> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'transport_registered' not described in 'rmi_i2c_xport'
+
 -- 
-2.50.1 (Apple Git-155)
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
