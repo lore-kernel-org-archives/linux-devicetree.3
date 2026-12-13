@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151929;
-	b=CLY/mNBIHfyQJCEk/iKJdNlVXFLR5Zp9YL8zDg1ZpQqUVfgu9fphnJQA9J4gLqspjCzJ
-	 QUVmE8GCwGr4Ny8xgxjnc8uJPsdMPoL0A39MIqpvfocpD/rM7ZmIxhMV/N/OqScqePxfa
-	 yVX7jZ5k9mm32RVKWBu5uhwr3GPqR7uu2RVvqrPU2oiRoyl2yBtlMtCHCfnFzbcCag1Nr
-	 D7SxbqGBXBXIbX65vp2VT/JRgDtC1wbZktsZa1ff98+9qiYRqUDoTIpx92DhL7Qw5k5lt
-	 WU6RNO7MEplL1mto/Y1GwFvMOAcX6bdnEB7sVPOJkXVG5VEiE89OfV1CFOloYoOgefg==
+	t=1797151979;
+	b=MYuIAMt2w6Jn1NkQh30ygenFEDp/yfCivFAMOcC0IkoIBohtfuFtNWZAw4uCxOuk/0UC
+	 J6EpHzLiVpQy6Qt1y/GQ4CMaZtY5B1i4HpysRzZcfaVRBLy4RbfWgjQ4CK23AYxlD5SXl
+	 Vg3Bjl7VdMI6gTpBswVNJesJf1LfFUagOwsOeGolr5MJXMtS+I2jMF77hJJHAJoa97NV4
+	 ZkbnV30rxHBUlpo4rJfpzc3+4Y1//tLlCCKnVsNtGlrsvha8a32LxCTylCD4k4q5BefDo
+	 OOJgdwj4kUTsLm2ecSNq5mBQv5oeauJrHgcVFLK3vzjDrr/e5rNVo2so7RKCJMDyVHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151929;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/bxyTPzxJKHu5EzxBm+9bk1Ta7qx7yIWT++2InHWqXw=;
-	b=cazcQO+mz5/sCaYqosEhshrcS23Sx/S1hqfElE2m+UR7IpNBvRCaA3G5vKDFG/8lOf41
-	 axBqTlqnskIGyB3zPMurm6r5QgYn3vxbW2Z48+Pm8gigFUcWtf8G4Oq92H5IBM/VB9YgN
-	 vwjd9JqtWZGBkL9pqSKtv4AKkshMVfQNlrH65MFjt53HQyX1EXwxfQoSgzQTlbHhI0PiB
-	 SbfRCkdmzie8N8jLgF3HlZ5oU94BQpRzAiPQtZrYtuCPIHZlub2YlqeiprVwyemLavvUI
-	 mHWKMNiQhBJ3MunL4khHMtRDhLzR3VcsPhTDmCNxP6k29L0nYjXZRZZGb2SVpIpExHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151979;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FNLpFhvceocLXS6wElPe/VE1H3QI9DG2HOE0vMnMlb8=;
+	b=T187NIM2tDCJyMgT8NyfDiIjhJTBu3puZjL0cZGkmdUufpqGC7xIuS93osCZPilL3RZ3
+	 953RbrSzUuE3Csir5yhmdGKT6qk2hYQCWyVyRQb6GIs7F4Ww7UmoazTrd3F4TJjzod/46
+	 B296btRMkGtBgcs5hMZMH+Km+ToNfp9elG4y+MRHb8GHUhoNmuo4T+4JPlvBlWQ7DNHx+
+	 e9CsQYDzJbTeSkxHNjH+7uWOggJjMKgxUON79tQvPA04IoP8K3Q5Xmr0k/79wVcKyCu2j
+	 FkGC+Dy+wAZZgrKGlq0FwTMiM5x76aRnouXvE5RBqhxzOcv4yDDgRqwRL0K+o6Mz2sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4g4raTI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zG2rTDae;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D65606A31D;
-	Sun, 13 Dec 2026 08:52:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65E1606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D65E1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4g4raTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3BA21F00936;
-	Sun, 13 Dec 2026 08:52:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151929;
-	bh=/bxyTPzxJKHu5EzxBm+9bk1Ta7qx7yIWT++2InHWqXw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L4g4raTI+f9lBDQGsEGT3kKL58qtwrK8QZO6HxQTQC/jcDoljxuLm4AXMq/baumvW
-	 NpBdCMNyZ+ejCkBGkTZw7UiX0Z+jJLlsa0DhfBCPT2ot4KGPklSz9gJn0mZi0IQ5kX
-	 AAflFiHS+jV4Ci1F+TDrV50EmXeQqM22+jxfKG7ItHzOJqFRJb9FWELJ/Emw4KGf0H
-	 1PhYKJePWopXoD3Kb/918prGi5PtZ7DqbeQFvd+z2o4Xvp9xEB/eaSxLOq7wTxSYCv
-	 mxcqlKEP8u2zc1iAXHvTvkP5OSqYyw80qg42bvD9jxv2q2dMDMtg/6lRoHyrky1ZnJ
-	 zDdGek4APz0hg==
-Message-ID: <sashiko-outbox-266488@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com>
-References: <20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com>
- <20261213-aries-pinctrl-v1-3-1fa6a7131699@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zG2rTDae
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797151976; x=1797411176;
+	bh=FNLpFhvceocLXS6wElPe/VE1H3QI9DG2HOE0vMnMlb8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=zG2rTDae6+OVZme5Zd7G0NcGjtnFv6h1XdSwVim4Y3qYyiLFYUfWeIUtr7zsZFqB3
+	 MKEGWbWlYR+2S8dcuhrcRS0zZfVYnTmbOscUdrTsXGi4V13tv+2PuvZyPpcCJUL7pI
+	 Ougr3WsGMV8EOhI71//RH3V60zLTxxKAG/k5Eq6r4Yzbc7gpbAXx/iab86SHAaBHsI
+	 WVYRiB+upBcPlw4oqFJH2lS1tKScfYGCJi/Z5VbZCgyQferYkhIDIEqKj51Z2118IQ
+	 QiQ4sLCBev07xNxp6Qub6O34ZwfqsnYj2JRJAERdg+g1R+ixpbXRhi28Lpeet76OUq
+	 TkC6+aN2i8TpA==
+Date: Sun, 13 Dec 2026 08:52:51 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6983
+Message-ID: <Ik3IdzcaKnmvcVPqOVWeAOv1s43Go6ayufUgTAe8mkjv_06-OsnETQ6gOeqJ8-UzhjNIUSke1XznZnOmJ8hFNRjbgC1hW36kDEjkIWTVkjs=@protonmail.com>
+In-Reply-To: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com>
+References: <20261213-aries-wdt-v1-1-de94f8a6eba0@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 9a92de63c0f32dd9d2927c78c2e08f6922474122
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,83 +64,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:52:08 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] pinctrl: mediatek: OOB read past mt6983_pull_type for virtual
-  EINT pins
-- [Low] pinctrl: mediatek: unused PINS_FIELD_BASE macro in
-  pinctrl-mt6983.c
---
+Hi,
 
-commit f50eb71291688f5e3d297ccad90924a3214b26c5
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Sunday, December 13th, 2026 at 10:40 AM, Venkat Yadlapati via B4 Relay <=
+devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-pinctrl: mediatek: Add MT6983 pin controller driver
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> The MT6983 (Dimensity 9000) watchdog is compatible with the MT6589 one.
 
-This commit adds the pinctrl and GPIO driver for the MediaTek MT6983
-(Dimensity 9000) SoC using the Paris pinctrl framework.
+It's almost certainly not compatible with mt6589. Does mt6983 happen
+to share exactly the same reset bits? If no, either add reset support
+or at the very least make it a standalone compatible.
 
-> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt6983.c b/drivers/pinctrl/=
-mediatek/pinctrl-mt6983.c
-> new file mode 100644
-> index 0000000000000..a791f11261b78
-> --- /dev/null
-> +++ b/drivers/pinctrl/mediatek/pinctrl-mt6983.c
-> @@ -0,0 +1,1590 @@
-
-[ ... ]
-
-> +#define PINS_FIELD_BASE(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_=
-bits) \
-> +	PIN_FIELD_CALC(s_pin, e_pin, i_base, s_addr, x_addrs, s_bit, x_bits, \
-> +		       32, 1)
-
-[Severity: Low]
-Is PINS_FIELD_BASE needed?  It is not referenced anywhere in this file.
-
-[ ... ]
-
-> +static const unsigned int mt6983_pull_type[] =3D {
-
-[ ... ]
-
-> +	MTK_PULL_PU_PD_TYPE, /* 232 */		MTK_PULL_PU_PD_TYPE, /* 233 */
-> +};
-
-[ ... ]
-
-> +static const struct mtk_pin_soc mt6983_data =3D {
-> +	.reg_cal =3D mt6983_reg_cals,
-> +	.pins =3D mtk_pins_mt6983,
-> +	.npins =3D ARRAY_SIZE(mtk_pins_mt6983),
-> +	.ngrps =3D ARRAY_SIZE(mtk_pins_mt6983),
-
-[ ... ]
-
-> +	.pull_type =3D mt6983_pull_type,
-> +	.bias_set_combo =3D mtk_pinconf_bias_set_combo,
-> +	.bias_get_combo =3D mtk_pinconf_bias_get_combo,
-
-[Severity: High]
-Can mtk_pinconf_bias_get_combo() and mtk_pinconf_bias_set_combo() read
-past the end of mt6983_pull_type[]?
-
-mtk_pins_mt6983[] includes 11 virtual EINT pins (234..244 via
-MTK_PIN_VEINT), making npins 245, whereas mt6983_pull_type[] only has
-234 entries (0..233).
-
-Reading /sys/kernel/debug/pinctrl/<dev>/pinconf-pins iterates through
-all 0..npins-1 pins and calls mtk_pinconf_get() ->
-mtk_pinconf_bias_get_combo(), which indexes
-hw->soc->pull_type[desc->number] without checking against the array
-length.  For pins 234..244 this causes a global out-of-bounds read in
-.rodata and interprets adjacent static data as pull-type bitmasks.
-
-Padding mt6983_pull_type[] with 11 trailing 0 entries for pins 234..244
-(as in pinctrl-mt6895.c) would prevent the out-of-bounds access.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pinc=
-trl-v1-0-1fa6a7131699@yahoo.com?part=3D3
+Best regards,
+Roman
