@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153560;
-	b=RdLxofl+krwIZxe2IRhJpluW/RUXpyXH61G5bR+wHFzSflSVVGiquYsT0FhgDd2hQcAz
-	 IZUTKLUMijZoV/vGwZ6Ozcn9BgGwjToVJVyo3DB7otVIAhzQbMR9hNlSzNTSAf6LwnCwa
-	 bqh6RrhsYn2nXxYqgo38apUmmfOz5z4lsENbgP+pIJadPuX1DfYbBCGnjdiSjgauS2m4t
-	 0zAqns6L38fYkP8hxU+4p57GALJyZJGSEcbpM89tEDagjClpazxRKIQ/qyAlQjoS6nrxf
-	 WVjdhDN3hBxi9gHv0ygg5rHfghIqiv/wfviqy8cjro9mypQwddNNJnosSTGAHpOZnNA==
+	t=1797153571;
+	b=uvc+VDmPkdUaoAUOUJdw2wxMQVMc4pxO1gTWg09kLHG94+DuDlrsetdZWKsQf14dBp79
+	 js2NUGs5rUfEMKUvXpIEXilTtW0dlz6DKHh2z0uEPsNO/J0yet37XgV/KCtlcoStBOPC0
+	 Y2C3pN2x19OnnMS8EtthPY+xKZd4SeatTyhr+4HalilH8HvUquJqJnHnki2K3leRnqZ0E
+	 jmScadnv0INe41g2SwJebKOneW4S9L3P/70xTBc7JyQsMpxHgr54j4iJdCCP9oz2zEPQ6
+	 jPRfHOBhXhYD6GAAbw8VQuKmiYFSs8IQFbsueKGQMFkMFkjNyEpIBdHqTmXqIAmlZTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153560;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7YFeg2+10fvd7F9C0hbo2gH0cg3tbBc0Fuu2xp6+nJk=;
-	b=4hAZRmLqhKEHkLqKi9W4oefDQVDEWjWuacDyoRnh8jdlSNKUD5a0LOSi4T36GKfHMNUG
-	 1FX2bio3wIXjnYA01Xk49/GOw/LgliVLGyXanN6A+1Zypeiu4Qon7TUKz8rx3I9+hA8TH
-	 fR7bGyXpSL5SZrMjNxUPLjD0BsE8atNQS8AGzZV+4eGfxS5xTDq438MT6IDJ0G87nx3uF
-	 7fhwDxE1CN1VOHcfGQ0WiOoPI2kN2QcQwz8cDvK2/9fn4x8d5D0pwiCq2WLtvGnpQoc67
-	 YAufZUisf0u8B4CLh4OW5F9RPxshwoC9diyCrTXBeNpjFKX/hY+ipNDbAmExK6GtK+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153571;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
+	b=BguuR4w4XPY/j3gdtjJU4i9s8SiD5bhsfwvfMFQumywSerQcgOIDbAPeCteO3cTZs3MG
+	 KmdNKSIrs2vyKYIKmQlB/VHrHlyiDVqv+q419knIA679Fm8vpgpqPEuLs2wXPAUKZ0VwB
+	 DFQR1ZxeU+GwrbRXQXUcDyB5okPBDqjXea2wZN037EwL9GY8lXCkn1C+w5xlJ0uZSr75m
+	 VLY60WHw79NPpzEM9I+ev7WH4hnxD87QL53xNo/ZdyQYLdMmicvZ4Pktaw7pc+tYzcjpf
+	 v1BprciNCR35UR5mZKYMIo2lSphT8q6ytVakCZPjqNlth92kuYu9D2KHhAwOL7VvTNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQR2yf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46C6606A31D;
-	Sun, 13 Dec 2026 09:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A4F606A338;
+	Sun, 13 Dec 2026 09:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQR2yf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5F71F00936;
-	Sun, 13 Dec 2026 09:19:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyM+Rtzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23401F00936;
+	Sun, 13 Dec 2026 09:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153560;
-	bh=7YFeg2+10fvd7F9C0hbo2gH0cg3tbBc0Fuu2xp6+nJk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cRGQR2yfRUOvvzwJSFZHBletre1xLJ2Kf1KZgrKTMOgb2Ix+0t3nh3GD5VmOGu6eY
-	 LvDkC2fSgLFOopJPb1n63f+GzyXO003G4IDL3dNvDY0W/Mw+ztZtU2sd1ytsw38C9e
-	 vlTu3/4MZY8gol9oLtiSqf8K/CfMa1/UJlvxIv245q72646Ixl3R/HDRgxG4TomWAd
-	 yscdu7Syod3n9ABDgNIxg2kFNpWPXaIbKxvlLfyLq+BMxYL7hr5KJxzH3S2VTj23+4
-	 4PzP9zuGHnds6wCLwYxP0y6p75HEv4i3R0nm14A+YyYdWJYkjIOZfohFGqd08pIPan
-	 vLFQphZTSRtBg==
-Subject:
- Re: [PATCH net-next v3 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-From: netdev-bot+sashiko@kernel.org
-To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hjf3108@gmail.com, william.zhang@broadcom.com,
- anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl,
- linux@armlinux.org.uk, bcm-kernel-feedback-list@broadcom.com,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 09:19:18 +0000
-Message-ID: <179715355895.3136.10388669317711800325@kernel.org>
-In-Reply-To: <20261209080642.24787-2-wafgo01@gmail.com>
-References: <20261209080642.24787-2-wafgo01@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797153571;
+	bh=StOmZGAxXHmt8jKop1pI6eVfusqNibX3Y5asdy8ATYI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dyM+RtzdPHPOkNntU7TrUzqjbaY6KgrK91mb6HEaX20uth13Atwc7qJPMk+74zD2T
+	 SHmXcUmR0E2wp5vpT3gU1pCNaI1qy0PEFYkJfgFn4Be84i4BlYtdKvPq/70aOfWnns
+	 CQc4Cs5gj+lWqVNyu4RUD94Hb74DtgdFLKBivQ1M6EmdRxCeaMrgKLZrmT05E87xBI
+	 w00EET2FhivNRrJrlxvCQ6DR0aFFSQV1xB9IpC7L7Q+OYrpRDeAW85UVy1KqcOsVig
+	 q9QbS6FciTyjxRRh6wrugJbOhtdWeoTSe3HT5QNH2qC27cVKXc6/dbtPFqxOMUrmOH
+	 4mfGT5t7o4dDA==
+Message-ID: <sashiko-outbox-266536@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/11] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-4-ec9d2d66f980@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,79 +60,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 09:19:30 +0000
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] The new binding
-  Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml…
-- [Low] This finding is speculative.
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: mfd: mediatek,mt6375 requires board-wired child
+  nodes
+- [Low] dt-bindings: power: supply: mt6375-gauge pullup/pulldown-ohm
+  lack uint32 type
 --
 
-dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+commit 455c513545860b61e919f241499c36898d22ea3b
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-This adds a new YAML binding for the SYSTEMPORT Ethernet controller in the
-BCM47622 SoC, which the commit says is also used in BCM6755. The commit
-says the block uses the same UniMAC as brcm,systemport. The DMA engine is
-different, so the two are not compatible.
+dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
 
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+This commit adds the Device Tree binding schema for the MediaTek MT6375
+SubPMIC MFD and a header defining its ADC channel indices.
+
+> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b=
+/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
 > new file mode 100644
-> index 0000000000000..e42f324454502
+> index 0000000000000..cdc0e4ed5a338
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-
-[ ... ]
-
-> +description:
-> +  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
-> +  variant of BCM47622 with the same block and uses the same compatible.
-> +  Not compatible with brcm,systemport, the DMA engine is different.
-> +
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: brcm,bcm47622-systemport
-
-[Severity: Low]
-Should BCM6755 get its own SoC-specific compatible here?
-
-The description says BCM6755 "uses the same compatible", and compatible is
-a single const. Schema validation would then reject a BCM6755 node written
-like this:
-
-    compatible = "brcm,bcm6755-systemport", "brcm,bcm47622-systemport";
-
-Documentation/devicetree/bindings/writing-bindings.rst says:
-
-    DO use a SoC-specific compatible for all SoC devices, followed by a
-    fallback if appropriate.
-
-It also says to add new compatibles when there are new features or bugs.
-If BCM6755 needs a quirk later, its DTs would look the same as BCM47622
-DTs. Fixing that would mean changing the DT ABI.
-
-Other BCM47622 blocks already use the per-SoC plus fallback form. For
-example, the hsspi node in arch/arm/boot/dts/broadcom/bcm47622.dtsi:
-
-    compatible = "brcm,bcm47622-hsspi", "brcm,bcmbca-hsspi-v1.0";
-
-There are two possible fixes. One is a oneOf with a plain
-brcm,bcm47622-systemport entry, plus an items list of
-brcm,bcm6755-systemport followed by brcm,bcm47622-systemport. The other
-is to drop the BCM6755 statement until BCM6755 support is submitted.
-The later driver patch in this series ("net: ethernet: broadcom: Add
-BCMBCA SYSTEMPORT driver") does not change the binding.
-
-[ ... ]
-
-> +      - description: Wake-on-LAN (magic packet) interrupt
+> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> @@ -0,0 +1,152 @@
 
 [ ... ]
 
@@ -148,37 +92,51 @@ BCMBCA SYSTEMPORT driver") does not change the binding.
 > +  - compatible
 > +  - reg
 > +  - interrupts
-> +  - interrupt-names
-> +  - phy-mode
-> +
-> +unevaluatedProperties: false
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
+> +  - adc
+> +  - charger
+> +  - gauge
+> +  - tcpc
 
 [Severity: Low]
-This one is speculative. Does this block have a clock, reset or power
-domain that the binding should describe?
+Should adc, charger, gauge, and tcpc be listed under required here?
 
-The binding defines no clocks, clock-names, resets or power-domains, and
-it sets unevaluatedProperties to false. Any DT that describes those
-resources for this node will fail dt_binding_check.
+The referenced child bindings mandate board-level hardware:
+mediatek,mt6375-charger.yaml requires monitored-battery,
+mediatek,mt6375-gauge.yaml requires monitored-battery and
+shunt-resistor-micro-ohms, and mediatek,mt6375-tcpc.yaml requires connector.
 
-The commit message says this block uses the same UniMAC as
-brcm,systemport. brcm,systemport.yaml documents a main clock (sw_sysport)
-and a separate Wake-on-LAN clock (sw_sysportwol). This binding requires a
-dedicated wol interrupt, but gives no way to describe a clock or power
-resource that keeps the WoL logic running during suspend.
+Requiring all of these children prevents a board that omits one of those
+functions (for example, using an external TCPC) from passing dtbs_check
+without fabricating nonexistent nodes.  Keeping only the parent MFD
+properties in required, as in mediatek,mt6360.yaml, avoids this constraint.
 
-Some evidence suggests the hardware has none of these controls:
+[ ... ]
 
-  - arch/arm/boot/dts/broadcom/bcm47622.dtsi only describes fixed clocks.
-  - include/dt-bindings/soc/bcm-pmb.h has no PMB ID for Ethernet.
-  - brcm,bcm4908-enet.yaml also has no clocks, resets or power-domains.
-  - bcmbca_sysport.c in this series does not use clocks or resets.
+> +            gauge {
+> +                compatible =3D "mediatek,mt6375-gauge";
+> +                io-channels =3D <&mt6375_adc MT6375_ADC_VBAT>,
+> +                              <&mt6375_adc MT6375_ADC_BATON>,
+> +                              <&mt6375_adc MT6375_ADC_BIF_VREF>;
+> +                io-channel-names =3D "vbat", "baton", "bif-vref";
+> +                monitored-battery =3D <&battery>;
+> +                shunt-resistor-micro-ohms =3D <2000>;
+> +                pullup-ohm =3D <12000>;
+> +                pulldown-ohm =3D <24000>;
 
-Can you confirm that the clock, reset and power for this block are always
-on or managed by firmware, including during WoL suspend? If they are not,
-writing-bindings.rst asks for the binding to be complete even when the
-driver does not use a resource. Optional properties could still be added
-later without breaking existing DTs.
+[Severity: Low]
+Do pullup-ohm and pulldown-ohm in mediatek,mt6375-gauge.yaml need an
+explicit uint32 type?
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209080642.24787-1-wafgo01%40gmail.com
+In commit "dt-bindings: power: supply: Add MediaTek MT6375 fuel gauge",
+both properties lack a $ref.  Because property-units.yaml covers -ohms
+rather than singular -ohm, they remain untyped in JSON Schema and allow
+malformed non-uint32 values to pass validation unchecked.
+
+Adding "$ref: /schemas/types.yaml#/definitions/uint32" to both properties,
+as in ntc-thermistor.yaml, enforces the expected type.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
+75-v1-0-ec9d2d66f980@yahoo.com?part=3D4
