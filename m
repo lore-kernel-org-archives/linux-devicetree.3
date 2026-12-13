@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151815;
-	b=QAJWkKU66gRCEIlrhp9YrOabdRitGC/ZzsVP5wVg7RBsFNLTwUvwUQPhUnr/RZFU4LMB
-	 TElvCNJdOIrXARTbO3myej+6b9n9zxlfzNQCpx/VJ1+p8UiKjkGNGICTcfnw+GKqBpWCg
-	 xirFmwcO05so6y3/zzLpD5ulUu6eap3mALf5uH6dVP7slpnuowSI1gU11t24K9esDHp8i
-	 9rDGVdABccGJpAdXL8Q+qfsOlyyyXQc71lQc2neKTgT++Ma5SYkZYoygQzHLka/Gx8gNC
-	 xqddl51FiC+0B8ahB54b1h9KZr/CWjPi7mZVhmAdQDY5q1F1dAZaHY1xreN+gpwJAEQ==
+	t=1797151848;
+	b=j6eAHfvOGZsfXATv9Uo+H8MLmym+/vCXkfHJJNT2yhQJgq8dOvP73oX+FN6fMKLTkU+f
+	 CkrNYB03n4rmtYTE8eTGDY3BtHjYcx3G7SgIHoB0ZEQNOqDAB8cVAHFlRY9hXCdg6I15j
+	 jtVD3JYYfDX6Vi1c//wxN3ZkYL1objk99uMKjwfDqshMsdviT6i2aq10BmVIsYglxkp8N
+	 rA4Cib8/vDR+3IxDNUNJ/kNCjpXOZpIfTrief63mZUwh3M8m7LkNHrB+2YMK+9C+21xLA
+	 wpE8udhyhUjIWLBUDGJHMmiexTDVDFxhqcRTBkEzfvCYaWmVdcky+KNovgAo6zHm5CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151848;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aE/S186F63jFO9jqLOWOlWbiGfqNKjSCd4i/5LHFI8M=;
-	b=ta/zrKxmhzOdgeAaNtQHMX2eLBwP2wjbtgHGHoimmhjJ1autgOQstgkYr/5OP+bMPCGM
-	 Z1H/GFlz1EffkzstZ39bDhxd01L8Xrk/WlfArRW9DpwrmIUQj6hTywY6ynzkTGcCnD3cL
-	 q9LbpjlRGHD0Pyx1QnmBtB3xVd/w4Y5vH5x7ALv/mmvQpLNBFFDcIsuLhrweVUjds2/+1
-	 OfHaSErN/+inBBULGyLjhxyptAsf7+3//psG9FX0P/u99pApX+3mheRXlhJKEPyrFR28t
-	 j14Ym5cvPFfh3KhFIxkfabi3+YrBOXrNSTGqM/HVzRHm5TWZ8OcSUYuobvDLVM81iTA==
+	bh=WABmYSDUsvWZwp4s8av/A2DryhlL7mX3jWHlYzu5D7w=;
+	b=Bn/+SNozthTjtwCwshrZP2VGtc8ZuYJENw+09UBvIXPsSxkzcnQzFTP4/Zhln/4eO5UR
+	 FgivCmIIur0Z6bsLAvzCiZmIMjYliQa2RTljYbHb3qOOAgCkEgMm2J40Zqv6zC9UG5MZN
+	 XjMlIWzy029OHx9509VKdnUO0fCTtQvw7eiqPpgLSweTY+ypiaoNtplT1aznkfMp8/RKV
+	 eslglYznGv5ijRkW3leKjNpUxZ6iGwAneD4EmlqMMFCZnV/Ne6NaFlfB+BNhDNmgKfbeQ
+	 JkI95TXuGza1XuEadg2+idRZr2RGT1nxIN641M0BBw+MylMO3M/Ds4SFKRkPQVt8nkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpWg1mO6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4gcTNdt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86C2606A32E;
-	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7E4606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpWg1mO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761321F01562;
-	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4gcTNdt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0290F1F00936;
+	Sun, 13 Dec 2026 08:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151815;
-	bh=aE/S186F63jFO9jqLOWOlWbiGfqNKjSCd4i/5LHFI8M=;
+	s=k20260515; t=1797151848;
+	bh=WABmYSDUsvWZwp4s8av/A2DryhlL7mX3jWHlYzu5D7w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cpWg1mO6PXSQSgbX9FZfnfgLOajm9hqqrSQfMg0o1F0ux9LiH1xXpG4VI3K95KD6d
-	 i4LjwC4tn0qlxk0aks/96Zzr9MeHT27azZYgn9ZLAPOzKPcDl67OMDdoeIUAf/7FlH
-	 M6W3PKg20t8B9rlA1VjT3dlH95NSCbffVdqJjJ7fNF3Y2eCf6QpdXzJn2p7KxrIFM4
-	 oZb8hNPi5jgrQ7bdE2CUmdn1/OqJ0n/7krwK8cc3GoT3WFpQQAxlMfzy/A+X8oC5qK
-	 7FJbO1agZfb0/r9eVvDpEoFHM5B4aWneuIQRRcjsd1Fu4sNa4oAi40Lyh77YtINqPP
-	 V8ZHcO9hjlz/A==
-Message-ID: <sashiko-outbox-266484@kernel.org>
+	b=C4gcTNdtML4hItH4rga33u1YKvUyc1IrBFbbWIjdGtEykqFoduJVh1TjonAR4dqvG
+	 jV1Qibn233YuJameN96CCt1ML4jaqCOesIUZW0e7lSSldhMDNEyzTbzNF78ygqdpKb
+	 ABt70H09GoGZLiKaiK4f+1Ix4etcfsaAwywUZ81VfFJCjJwZZoqcRMRQV5h/s88wOf
+	 wCe1QPsJvKvzErtjGYlwI1h61W4zqWTw6qjVnF/QdXQgruj6Vq1NVSSulz7glACWGh
+	 OPXqunGWg9Sz2Dp9u+lhGl2YV05fa0RyWan1ZJnlxZepwTihEY2liBmug95Y61IVRr
+	 9vmCtaWuUpKpA==
+Message-ID: <sashiko-outbox-266485@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: input: mediatek,pmic-keys: Add MT6363
+Subject: Re: [PATCH 1/6] dt-bindings: mailbox: mediatek,mt8196-vcp-mbox: Add
+ MT6983
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
- <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-scp-v1-1-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+ <20261213-aries-scp-v1-1-c971ecd4f07f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,92 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:50:15 +0000
+Date: Sun, 13 Dec 2026 08:50:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: input: MT6363 keys duplicates and allows
-  child-node interrupts
-- [Low] dt-bindings: input: MT6363 keys allows unpaired 3-interrupt
-  configuration
+- [Low] dt-bindings: mailbox: redundant per-peer MT6983 compatibles for
+  same IP
+- [Low] dt-bindings: mailbox: stale VCP-only description contradicts
+  SCP/VCP scope
 --
 
-commit bae42fb087c70d67f7d9318fe987eb2d47458d6f
+commit c4829778413d83c15b64765e674f86a91b8f049a
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: input: mediatek,pmic-keys: Add MT6363
+dt-bindings: mailbox: mediatek,mt8196-vcp-mbox: Add MT6983
 
-This commit adds the mediatek,mt6363-keys compatible to the MediaTek PMIC
-keys binding and requires interrupts and interrupt-names on the parent keys
-node for MT6363.
+This commit updates the MediaTek MT8196 VCP mailbox Devicetree binding to
+also cover the MT6983 SCP and VCP mailboxes, using mediatek,mt8196-vcp-mbox
+as the fallback compatible.
 
-> diff --git a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.y=
-aml b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> index 140a862ecfbeb..920f6510fb2af 100644
-> --- a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> +++ b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> @@ -11,6 +11,21 @@ maintainers:
+> diff --git a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vc=
+p-mbox.yaml b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp=
+-mbox.yaml
+> index 7b1c5165e64e2..c6b358397c27c 100644
+> --- a/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp-mbox.=
+yaml
+> +++ b/Documentation/devicetree/bindings/mailbox/mediatek,mt8196-vcp-mbox.=
+yaml
+> @@ -4,7 +4,7 @@
+>  $id: http://devicetree.org/schemas/mailbox/mediatek,mt8196-vcp-mbox.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
 > =20
->  allOf:
->    - $ref: input.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6363-keys
-> +    then:
-> +      description:
-> +        The interrupts of the MT6363 keys come from the interrupt contro=
-ller
-> +        of the SPMI PMIC, and are given in the keys node.
-> +      required:
-> +        - interrupts
-> +        - interrupt-names
-> +    else:
-> +      properties:
-> +        interrupts: false
-> +        interrupt-names: false
+> -title: MediaTek Video Companion Processor (VCP) mailbox
+> +title: MediaTek SCP and VCP mailbox
 
-[Severity: Medium]
-Should mediatek,mt6363-keys forbid interrupts and interrupt-names on the
-child key subnodes, or reuse the existing child-node binding instead?
-
-patternProperties already defines the same four interrupt names on each chi=
-ld
-key node.  Without disallowing them in the then branch, an MT6363 node pass=
-es
-dtbs_check with interrupts in both places, while mtk_pmic_keys_probe() reads
-IRQs only from the parent device and ignores child-node interrupts.
-
-If parent-node interrupts are intentional for MT6363, setting interrupts:
-false and interrupt-names: false under patternProperties in the then branch
-would prevent conflicting definitions.
+[Severity: Low]
+Should the description block below also be updated to mention SCP?  It
+still describes the hardware as only enabling communication with the VCP,
+which contradicts the updated title and the new SCP compatible.
 
 [ ... ]
 
-> +  interrupts:
-> +    minItems: 2
-> +    maxItems: 4
-> +
-> +  interrupt-names:
-> +    minItems: 2
-> +    items:
-> +      - const: powerkey
-> +      - const: powerkey_r
-> +      - const: homekey
-> +      - const: homekey_r
+> @@ -16,8 +16,13 @@ description:
+> =20
+>  properties:
+>    compatible:
+> -    enum:
+> -      - mediatek,mt8196-vcp-mbox
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - mediatek,mt6983-scp-mbox
+> +              - mediatek,mt6983-vcp-mbox
+> +          - const: mediatek,mt8196-vcp-mbox
+> +      - const: mediatek,mt8196-vcp-mbox
 
 [Severity: Low]
-Can interrupts and interrupt-names accept an unpaired 3-interrupt list here?
+Does MT6983 need separate compatibles for the SCP and VCP mailboxes if
+both are the same hardware block?
 
-With minItems: 2 and maxItems: 4, a node listing powerkey, powerkey_r, and
-homekey without homekey_r passes dtbs_check, even though MT6363 keys have
-paired press and release interrupts and mtk_pmic_keys_probe() fails probe if
-the release IRQ is missing for a configured key.
+Per Documentation/devicetree/bindings/writing-bindings.rst, distinct
+compatibles are for devices with different programming models rather than
+different peers behind identical instances of the same IP.  Adding both
+permanently encodes a redundant compatible in the Devicetree ABI.
 
-Using oneOf for the 2-item and 4-item cases (or fixing all 4 entries) would
-reject the 3-interrupt case.  Note also that fixing powerkey and powerkey_r
-as the first two items prevents describing a homekey-only board setup.
+If both mailboxes share the same programming model as MT8196, a single
+SoC-specific compatible with the mediatek,mt8196-vcp-mbox fallback should
+suffice; otherwise, any programming model differences should be documented
+instead of sharing the same fallback.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
--v1-0-1ba26a95e838@yahoo.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-scp-=
+v1-0-c971ecd4f07f@yahoo.com?part=3D1
