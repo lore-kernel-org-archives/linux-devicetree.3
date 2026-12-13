@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200386;
-	b=pH3rs8HM0jJ0mYCH/+7gHDGuvZ+akErytDQhRWqjgSFQxTOlliVWE1htqhh//MAHNFMu
-	 saIbKjZiXZA0GgtOmo0ynGPbmFQrrzozSGtbivqMjIOIQieYure+1Hn6ovnkfUNUganIs
-	 qjt9ApVus0/eWUAeuQQSiSIDd/GblNkbAEwKl+u63PtFaBkKp4Zv6jmWssEIhd1lddkOl
-	 4txRjPfDI7YPrK90JqgK0D+2w6YBVcLOKNkgUQD1biNzrp3AApX/eweUNIYHMx1GxJsU+
-	 TYoqPxe4vWjKbvKV7Nnb6v31s45UtwWLeZ+aOs1gslvpRZ0tlrOafaqF0lof9MjdkFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200386;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g22svzPRqptyCojVb/SwWWc/F/Wuf76FtWGwoA6cXL0=;
-	b=NFcjXetU1wNlXiGtNbrQOFFUdYIU2c33bXzWXystvpezs6/JzrGitUCPXTOeGMtsRp3E
-	 1LWUHpyN1aWvuYALt2iqYH+bmQHQR4DuNqW+rdcPkkUXuXBYqcOlYiVgDEWkPtVlrosg/
-	 MQgwvCg6pNhWERxs58am+I/ZkvCCrWclA5VZv9UgkplFDlj2GrDNpvkciqIo5w35Hoouz
-	 lDJWQ5/7pLL24hj34/uGgSRJk8X3961wKxeDG4vIp1FraTrzsBgpIgjc4Rlyiu97NqXza
-	 TIDs3iNjFeou2aWbtR/vCvyrO+Q/5ZtLmvpwuZHy950xv0D93ht7RXxLIXAM7g8uE0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XJ3m/Y+V";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200484;
+	b=s3mkNkrlw/WDR3rlEfx9K9zJyuqRBZ+vxrv1Of8jeqbMUR8XeIaZiNdyWU5JPIVQH8mE
+	 n1UAGg/qJGlwTSYodULLo0IkWxu/as2Mtz9nk/dt/uBBSuVxCrfi3FdxxurrRJhrfU1Zj
+	 04vKtA0SWxXg7Do/bt4ltvYjBd1OB8JK56SuP/JmL7whCqEAQT4akL1u1obp4FoITkuid
+	 mZDR3PEryNb64zWTP1XoQwEQTshB17hcw7jeGcBdXbHVfeLQsg3y2UJa5sTaIs83CoITn
+	 cZTGlpdh5q/aZLWXYZznkhL7m/BMkVBWzm+2j7zq7bPovXBA8Sh7NZfr344tgO/JZkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200484;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	b=YHmAcoUopSTLjnHoCVomiQYxwb9q/AC8+oNW1hNg6DURIPnh0Z4WCJpEmDhvjT7zGzuV
+	 a90qbNOSf2l0eB4vpK46Ggmvtv+CWht0ZQ5jcLKeI4OuFCSL+nBk+grO+kAluzMvGiNLw
+	 vIqtDXJrYYCg7MBH4hV0U0U8PzLAnJLPsnVYg7GnBib8oXCHY5JqgExKBGH9YxVr4n0a9
+	 kYTl3GO0t7xnAP3JwaYqI02g2r9tlmeCpa/VUD1ZX8UEJhyk98bKB1XnS0VXY5rPc+GcY
+	 kMdpUlkDixxubrl/nxc97AllpNipAZVzNd3IZubfwyduzFUr77ESpzF81diCl4ujEXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLizT1N6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE27C606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 22:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8998606A338;
+	Sun, 13 Dec 2026 22:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJ3m/Y+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 301451F00936;
-	Sun, 13 Dec 2026 22:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLizT1N6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200484;
+	b=PVEi/IMpUQjDA/nRBr5NiyY/M73UD80uORmsyesekLDJ8r5hx1qNYcibf0BxHaB72+zn
+	 tEnzL+tnOSnLvMfIleQZDxQhBlyLYkzM1KHLgKwIrfLATfqOZNHjapDuG3cPjrlUaK3KG
+	 gwd0oXfZS1435NLM7aO6PizQ4HByNJurjM1AUVf1Jop2U3CZ1jbK/EPAIoJbNNbAAXG1f
+	 JF1LSscWCNKq8Id4R1xAf22f3aTBLBDIMdDsHmM6fQhKxlYR7pxxwZq1DFGik33GS830i
+	 Tuw5AQq8nj0V7PQPUgX75v4BBp+AXLu5WkFvWu41uVIoHqaHH+IndjMbCFfK+/nNuyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200484;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	b=DlWoB+ROpI8L6sUCYHf4QQWRvtmJlnkao2q3IQmeLfGq1FqF5Wf9orRQemnXZtYOK84n
+	 lwUtW5RpItISsHTJl1RCmY3mFn3oGPemvD1f9zhS0CHpY3dsR+Ko4YNMl6o53hWsrz8bx
+	 qUQ3K0kOCxdNyVHo3x3gO4+drjbsTDDvBeJ8o/SoI21cOKPwMfkZU3SpmG9J17COCe7rB
+	 7pllyXOJ4/rdbVZj+qTE8Lx0yrIyIoy5LhdUALtNxFcxTmYJxOPsXkrVc07k8XV8WEzOG
+	 GoMMzY5sKB/wz/I92F0UqXqD554ff+Slx0LxTFulrvdEqY9hhnSqyGV4yrj7z1ymKjw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C26ED1F00936;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200386;
-	bh=g22svzPRqptyCojVb/SwWWc/F/Wuf76FtWGwoA6cXL0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XJ3m/Y+Vd2jPkUPT/nNQP9XYuMQvJnMTjG9rCdyk0sDjUeNc9SkwRmkpY10I7KpIw
-	 h5yB2l7UECC5NMasyT+PyvJjaZFglHpCziQzxkYEUTCIXUEPSFQZDRx6Vdu9TFDF1z
-	 8pXiCwAvB/kRa0JAYS2e1JHokvU5MDXXDp5HJXzsiE9RVi3IqaQGFqpbnbo+/IHWqa
-	 5qwP6MYEcnput8vTcvzsnNwaxT97Hyj2azqvQHP5tVFLlx5pNNM686iiZFrBctArv8
-	 zrBj7ZMUc8UwP0jgSBpLdHKR8QoPxQv36PlsTJwiSY07/0riCpBXX20BFuG0sZESyc
-	 4zHYEQONQMjXQ==
-Message-ID: <sashiko-outbox-267349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: reparent the DSI link clocks at
- runtime
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213220821.14011-1-zy349931@163.com>
-References: <20261213220821.14011-1-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797200484;
+	bh=W2yZ4DYYj4dBxyXwnTYnOYZd0eX1SBkZ3j0ic8r60GI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BLizT1N6UZPn9V0nWqJ0Tdj3Pluh5FajNbr6H1AqZ6gDQNcXjhwAH2B8yJniB6uL3
+	 Zf6KKLL6/HLu6yWsMU04OnqxdF7oqic8FLTXzrrfKzC7ADNeQYBun7DoZ+ZFaSARJk
+	 FbIaYYDiXcfnstYILAFvJTzzzdCCI7KlIe7fbZD85tJEveYxTFzP3cnMhDZ/ynsWTe
+	 Xd1j88giZOSb7arXnlbu7z8L9ycIGspPr6oLJQAXApnhrThO3PiVlOJNIUuUQnxKkM
+	 zeQM13n6kNMjUkQh/9uKujH3sYOAa6+BoHqv7tG2IneHRz6TQx/JdkxgdB2g/A0tz5
+	 jMfgu5K9T5G7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 236BE5371C;
+	Sun, 13 Dec 2026 22:21:22 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Subject: [PATCH v8 0/7] clk: Add the Siflower SF19A2890 clock manager and
+ peripheral clock and reset managers
+Date: Sun, 13 Dec 2026 17:21:17 -0500
+Message-Id: <20261213-sf19a2890-sysm-v8-0-7a111a28557f@telaak.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,107 +84,275 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:19:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XQSU4DMRAF0KtEXmPkKo/NinsgFh7KpBkSaHcso
+ ih3xx1AafDyW/V+WXVihaaRCrvbnNhEdSzjfteCu9mwuPW7J+JjapmhQAMgkJcMg0c3CF6O5Y3
+ 7CDnEgJCSZg29T5THz0vhw+N3LofwTHFeWn4mJvo4tE3zdWw7lnk/HS/fqLC8/m5U/zdW4IJ7l
+ X0UNmWH8n6mV+9fbhNVtnRVXHmAzmPzCXMMFiWpDJ2Xa286L5sPwoZonZTe2c6rlcfuYlUtPmS
+ CqAZNSJ3Xay87r5tXwSvlRQpgU+fN2uvOm+bBgbM6gjAOO2+vHkF03javvTQiJe/E8Pd+5/P5C
+ 0mtiptUAgAA
+X-Change-ID: 20261102-sf19a2890-sysm-ac1fbcb21dd5
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>, Joseph Telaak <joseph@telaak.dev>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797200481; l=12863;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=9N5ogX6qTF6lsPOW50RVzuCE+u54uNTt/FV2Zu8SSFs=;
+ b=fiFmDIUj69Ug2ytq1ONYHbSl2KThhaOkSuedos2O7FHuq+jJ/lrQVafpfsLBazzmYZ246evBB
+ HWo7HqUYdxuBzvSnNg15rGlorehIS+orj5KP6dfxjIGySR8hFTSjrSL
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: DSI link clocks left unreparented on
-  SM8550/SM8650/SAR2130P
-- [Medium] arm64: dts: qcom: DSI nodes violate dsi-controller-main.yaml
-  DT binding
-- [Medium] arm64: dts: qcom: dropping assigned-clock-parents breaks DT
-  ABI compatibility
---
+The Siflower SF19A2890, a MIPS SoC for home routers, has a clock manager
+with its PLLs and the muxes and dividers that feed the CPU, the buses
+and the peripherals, and for each peripheral block a small clock and
+reset manager with its gates, its resets and a bus output enable. This
+series adds bindings and drivers for both. The peripheral managers'
+resets have a reset driver of their own, which binds to an auxiliary
+device that their clock driver creates.
 
-commit 95fb9c6a6c3c54142b5cde641712e7a8b3c92a93
-Author: Yong Zhang <zy349931@163.com>
+The drivers are based on Chuanhong Guo's, from his SF19A2890 branch [1].
+The peripheral managers' binding is rewritten: Chuanhong's described
+every block with one compatible and its bit layout in properties
+(siflower,valid-gates, siflower,reset-masks and so on); here each block
+has its own compatible and the layouts are tables in the drivers. Clock
+N of a block is its input clock N, gated.
 
-arm64: dts: qcom: reparent the DSI link clocks at runtime
+Following Conor's review of Chuanhong's SF21 clock binding, the header
+has no count at its end.
 
-This commit removes assigned-clocks and assigned-clock-parents from the
-mdss_dsi0 and mdss_dsi1 nodes on SAR2130P, SM8550, and SM8650 (including
-the slave override in sm8650-ayaneo-pocket-s2.dts) and adds the PHY PLL
-and DISPCC RCG clocks to those nodes instead.
+The GIC timer runs from the CPU clock and probes before the platform
+bus, so the clock manager registers that clock and its PLLs from
+CLK_OF_DECLARE_DRIVER and the other clocks from a platform driver.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts=
-/qcom/sar2130p.dtsi
-> index cc4077005e666..60f99ae21b82c 100644
-> --- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
-> @@ -2228,20 +2228,24 @@ mdss_dsi0: dsi@ae94000 {
->  					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
->  					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
-> -					 <&gcc GCC_DISP_HF_AXI_CLK>;
-> +					 <&gcc GCC_DISP_HF_AXI_CLK>,
-> +					 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
-> +					 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> +					 <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> +					 <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
->  				clock-names =3D "byte",
->  					      "byte_intf",
->  					      "pixel",
->  					      "core",
->  					      "iface",
-> -					      "bus";
-> +					      "bus",
-> +					      "dsi_pll_pixel",
-> +					      "dsi_pll_byte",
-> +					      "byte_src",
-> +					      "pixel_src";
+Patch 1 is Brian's clk core change for that split, carried as he posted
+it: a consumer that finds a clk_hw before its registration has finished
+now gets -EPROBE_DEFER instead of a NULL clk_core, and
+of_clk_hw_onecell_get() reads the table with READ_ONCE(), which patch 4
+pairs with WRITE_ONCE(). Patch 2 makes a clk_hw forget its clk_core when
+it is unregistered, so that such a consumer gets -EPROBE_DEFER then too,
+instead of a freed clk_core.
 
-[Severity: Medium]
-Does this break dtbs_check against
-Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml?
+The drivers depend on MACH_SIFLOWER_MIPS, which is in mips-next [2].
+Until it reaches mainline they build with COMPILE_TEST.
 
-qcom,sar2130p-dsi-ctrl, qcom,sm8550-dsi-ctrl, and qcom,sm8650-dsi-ctrl
-still match the schema branch requiring exactly 6 clocks (byte,
-byte_intf, pixel, core, iface, bus) along with assigned-clocks and
-assigned-clock-parents.  No branch in dsi-controller-main.yaml accepts
-this 10-clock form, so make dtbs_check fails across all affected
-SAR2130P, SM8550, and SM8650 device trees.
+Tested on a GL.iNet GL-SFT1200: the rates in clk_summary match the
+vendor firmware's (CMN PLL 1.5 GHz, buses 300, 300 and 375 MHz, PBUS
+100 MHz, UART 125 MHz, GMAC reference 125 MHz, USB PHY reference
+50 MHz), and the CPU clock reads 800 MHz, the rate the GIC timer was
+checked at against a reference clock with the MIPS series; the console,
+DDR and buses survive the unused clock sweep; the UART, SPI NAND, I2C,
+GPIO, GMAC, USB and watchdog drivers probe with these clocks and resets;
+and the I2C controller works again after an unbind and bind, which
+cycles its reset. v4 was booted again on the same board: the GIC timer
+runs from the early CPU clock (0.02 s off the host over 292 s), the
+other clocks come from the platform driver at the same rates, with no
+orphans or deferred devices, and the same drivers probe.
+v5 was booted on the same board too: each of the twelve peripheral
+clock and reset managers binds and gets a reset device of its own, which
+the new reset driver serves, at the same rates and with no orphans or
+deferred devices, and an I2C unbind and bind asserts and releases its
+reset bit.
+v7 was booted on the same board with the other SF19A2890 series: no
+orphans or deferred devices, and the GMAC, the switch, the USB
+controller with a device enumerated and the USB PHY probe and come out
+of reset through the shared regmap. None of the 18 muxdivs has
+MUXDIV_USE_NCO set. Gating usb_axim while the USB device re-enumerates
+stalls the CPUs and hangs the SoC, which is why it stays critical.
+v8 was booted on the same board too, with the same rates and no orphans
+or deferred devices; all twelve reset devices bind, and the I2C reset
+cycles through regmap_assign_bits(). Read at the U-Boot prompt, the
+reset register of every peripheral manager is 0, so no reset is left
+partly asserted at boot.
 
-> =20
->  				power-domains =3D <&rpmhpd RPMHPD_MMCX>;
-> =20
-> -				assigned-clocks =3D <&dispcc DISP_CC_MDSS_BYTE0_CLK_SRC>,
-> -						  <&dispcc DISP_CC_MDSS_PCLK0_CLK_SRC>;
-> -				assigned-clock-parents =3D <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-> -							 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
+[1] https://github.com/981213/linux/commits/siflower-7.1
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/mips/linux.git/commit/?h=mips-next&id=efd967006189
 
-[Severity: High]
-Does removing assigned-clocks and assigned-clock-parents leave the DISPCC
-byte and pixel RCGs unreparented on SAR2130P, SM8550, and SM8650?
+---
+Changes in v8:
+- Patches 3 to 7 were patches 2 to 6 in v7.
+- Patch 2 (new): clear hw->core when a clock is unregistered, under
+  clk_prepare_lock(), where patch 1 reads it (Sashiko).
+- Patch 4: make the CPU clock critical (Sashiko).
+- Patch 4: pick a muxdiv's divider within the request's min_rate and
+  max_rate, and the one whose rate is closest to the request (Sashiko).
+- Patch 4: register the clocks at probe with clk_hw_register() instead
+  of devm_clk_hw_register(), so that a failed probe leaves the clocks
+  already registered in place instead of unregistering clocks that are
+  critical or in use (Sashiko).
+- Patch 7: update the reset bits with regmap_assign_bits(), and report a
+  reset as asserted only when all of its bits are set, with
+  regmap_test_bits() (Philipp).
+- Say MACH_SIFLOWER_MIPS is in mips-next.
+- Link to v7: https://patch.msgid.link/20261210-sf19a2890-sysm-v7-0-5a360dda8091@telaak.dev
 
-In drivers/gpu/drm/msm/dsi/dsi_cfg.c, dsi_cfg_handlers still binds
-MSM_DSI_6G_VER_MINOR_V2_7_0 (SM8550 and SAR2130P) and
-MSM_DSI_6G_VER_MINOR_V2_8_0 (SM8650) to msm_dsi_6g_v2_host_ops rather
-than msm_dsi_6g_v2_9_host_ops.  Neither dsi_clk_init_6g_v2() nor
-dsi_link_clk_set_rate_6g() requests the four new clocks or calls
-clk_set_parent(), contradicting the commit message's claim that the RCGs
-are reparented at runtime.
+Changes in v7:
+- Drop v6's patch 1, MACH_SIFLOWER_MIPS, so that only the MIPS series
+  carries it (Thomas).
+- Patch 1 (new): Brian's "clk: Allow handing out a clk_hw before
+  registration is complete", tested on the board with this series and
+  carried as he posted it, except that it no longer sets clk->dev, which
+  clk-next has since removed.
+- Patch 3: put the clocks registered at probe in the provider data and
+  take them out again with WRITE_ONCE(), paired with patch 1's
+  READ_ONCE() (Brian).
+- Patch 3: say why the bus and DDR PHY clocks are critical, that a rate
+  request keeps a muxdiv's parent and only picks a divider, and why
+  set_parent leaves MUXDIV_USE_NCO alone: no muxdiv of the board uses
+  it, and the driver supports only the ratio divider (Brian).
+- Patch 3: drop CLK_SET_RATE_NO_REPARENT from the CPU clock, which had
+  no effect (Brian).
+- Patch 3: keep the muxdivs' own ops rather than
+  clk_hw_register_composite_pdata(). A composite clock is allocated and
+  registered in one call, so it cannot be put in the provider data
+  before it registers, which its orphans in the peripheral managers need
+  (Brian).
+- Patch 5: say why usb_axim is critical, measured on the board, and that
+  it can stop being critical once the dwc2 binding takes the clock
+  (Brian).
+- Patch 5: keep the mask of the block's gates and test it when the bus
+  output goes off, instead of clearing other bits at probe (Brian).
+- Patches 5 and 6: the clock driver creates an MMIO regmap, and the
+  reset driver gets it with dev_get_regmap() instead of the mapped
+  registers as platform data (Brian). Philipp's Reviewed-by on v6's
+  reset driver is not added, since the driver changed.
+- Link to v6: https://patch.msgid.link/20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev
 
-On a cold boot without bootloader display setup (or on bonded dual-DSI
-slave mdss_dsi1 in sm8650-ayaneo-pocket-s2.dts), the DISPCC pixel RCGs
-remain parented to bi_tcxo (19.2 MHz).  Because clk_pixel_determine_rate()
-only evaluates the current parent, clk_set_rate() on pixel_clk returns
--EINVAL and aborts msm_dsi_host_power_on(), breaking DSI display
-bring-up.
+Changes in v6:
+- Patch 1: move the kmalloc.h override to the MIPS series, as a patch of
+  its own, and say in the help what the kernel leaves out (Brian).
+- Patch 3: put each clock registered at probe in the provider data
+  before registering it, so that its orphans find it as it registers
+  (Brian, Sashiko).
+- Patches 3, 5 and 6: add blank lines before returns (Brian).
+- Patch 5: prefix the gate names with gate_, so that names like gpio and
+  wdt cannot collide with another provider's clocks (Brian).
+- Patch 5: order the declarations in probe longest first, put each gate
+  in the provider data before registering it, and suppress the bind
+  attributes, as patch 3 does (Brian).
+- Patches 5 and 6: allocate with devm_kzalloc_flex(), devm_kzalloc_objs()
+  and devm_kzalloc_obj() (Philipp).
+- Patch 6: move the comment on the reset masks that cover several bits
+  to the masks field (Philipp).
+- Patch 6: depend on OF, since the driver only matches by its parent's
+  OF node (Sashiko, kernel test robot).
+- Link to v5: https://patch.msgid.link/20261123-sf19a2890-sysm-v5-0-4ba44a0db17d@telaak.dev
 
-[Severity: Medium]
-Even once runtime reparenting is added to drm/msm/dsi, does dropping
-assigned-clocks and assigned-clock-parents break DT ABI backwards
-compatibility?
+Changes in v5:
+- Patches 2 to 5 were patches 1 to 4 in v4.
+- Patch 1 (new): add MACH_SIFLOWER_MIPS, patch 2 of the MIPS series
+  without its MAINTAINERS line, for an immutable branch between the clk
+  and MIPS trees (Brian, Sashiko).
+- Patches 3 and 5: make myself the author, with Chuanhong's
+  Co-developed-by and Signed-off-by and a Link to his commit, in place of
+  the lists of my changes (Brian).
+- Patch 3: hand out each clock registered at probe as soon as it is
+  registered, and leave the orphans to the clock framework (Brian,
+  Sashiko).
+- Patch 5: describe the driver at a higher level in the commit message
+  (Brian).
+- Patch 5: move the resets to a reset driver, patch 6, which binds to an
+  auxiliary device that the clock driver creates; drop Philipp's
+  Reviewed-by, since the reset code moved (Brian).
+- Link to v4: https://patch.msgid.link/20261122-sf19a2890-sysm-v4-0-bbfe1c495e2e@telaak.dev
 
-SAR2130P, SM8550, and SM8650 are already-shipped platforms whose existing
-kernels rely on those properties (including the mdss_dsi1 slave override
-in sm8650-ayaneo-pocket-s2.dts) to parent the DSI link RCGs.  Appending
-the four new named clocks is backwards-compatible because drivers look up
-clocks by name, whereas removing assigned-clocks and
-assigned-clock-parents breaks DSI output whenever a newer DTB is booted
-with an older kernel, and this ABI break is not noted in the commit
-message.
+Changes in v4:
+- Patch 2: register only the CPU clock and the PLLs it may run from
+  early, from CLK_OF_DECLARE_DRIVER, and the other clocks from a
+  platform driver (Brian).
+- Patch 2: compute the PLL rate with div_u64() on the parent rate,
+  without first dividing it by refdiv (Brian).
+- Patch 2: map the mux values with a table and clk_mux_val_to_index()
+  and clk_mux_index_to_val(); a value outside the table now leaves the
+  clock an orphan instead of reading as the 40 MHz oscillator (Brian).
+- Patch 2: change only the source field when setting a mux parent,
+  keeping MUXDIV_USE_NCO (Brian).
+- Patch 2: drop CLK_SET_RATE_PARENT from the CPU clock, which had no
+  effect: the PLLs cannot change rate (Brian).
+- Patch 2: join lines that fit and add blank lines (Brian).
+- Link to v3: https://patch.msgid.link/20261116-sf19a2890-sysm-v3-0-b07bc7833a87@telaak.dev
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213220821.1401=
-1-1-zy349931@163.com?part=3D1
+Changes in v3:
+- Patches 1 and 2: name the NPU clock CLK_MUXDIV_NPU_PE, without the _CLK
+  suffix that no other clock has (Brian).
+- Patch 3: add Conor's Ack.
+- Patch 4: take the spinlock with guard(spinlock_irqsave) (Philipp).
+- Patch 4: explain each multi-bit reset group in the commit message, not
+  just the GMAC's (Philipp).
+- Patch 4: add Philipp's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261111-sf19a2890-sysm-v2-0-d2fcb723e4f1@telaak.dev
+
+Changes in v2:
+- Write my notes on Chuanhong's patches as lists, with Co-developed-by.
+- Use GPL-2.0-only, not the deprecated GPL-2.0 identifier, in the clock
+  header's SPDX line.
+- Add a MAINTAINERS entry for the drivers, their bindings and the
+  headers, with an F: line per driver, since drivers/clk/siflower/ will
+  also hold the SF21 drivers.
+- Include <linux/device-id/of.h> instead of <linux/mod_devicetable.h>
+  (Uwe).
+- Word the error messages the same way, and use the current SPDX
+  identifiers in the new files.
+- Explain in the commit message why some resets cover more than one bit
+  (Philipp, Chuanhong).
+- Patch 1: add Conor's Ack.
+- Patch 2: with the PLL's fractional modulator on, scale the fraction by
+  the reference rate, not by the integer VCO rate; and reject a rate of 0
+  in the mux dividers instead of dividing by it.
+- Patch 3: add include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h,
+  naming the clocks and resets of each manager, instead of listing the
+  resets in the description; patch 4 indexes its tables by it (Conor).
+- Patch 4: no comma after the match table's sentinel (Uwe).
+- Link to v1: https://patch.msgid.link/20261104-sf19a2890-sysm-v1-0-a4fac07df823@telaak.dev
+
+---
+Brian Masney (1):
+      clk: Allow handing out a clk_hw before registration is complete
+
+Joseph Telaak (6):
+      clk: Forget the clk_core of an unregistered clk_hw
+      dt-bindings: clock: Add Siflower SF19A2890 clock manager
+      clk: siflower: Add SF19A2890 clock manager driver
+      dt-bindings: clock: Add Siflower SF19A2890 peripheral clock/reset managers
+      clk: siflower: Add SF19A2890 peripheral clock driver
+      reset: Add Siflower SF19A2890 peripheral reset driver
+
+ .../bindings/clock/siflower,sf19a2890-clk.yaml     |  57 +++
+ .../clock/siflower,sf19a2890-periph-crm.yaml       | 166 +++++++
+ MAINTAINERS                                        |  12 +
+ drivers/clk/Kconfig                                |   1 +
+ drivers/clk/Makefile                               |   1 +
+ drivers/clk/clk.c                                  |  34 +-
+ drivers/clk/siflower/Kconfig                       |  24 +
+ drivers/clk/siflower/Makefile                      |   3 +
+ drivers/clk/siflower/clk-sf19a2890-periphcrm.c     | 321 +++++++++++++
+ drivers/clk/siflower/clk-sf19a2890.c               | 525 +++++++++++++++++++++
+ drivers/reset/Kconfig                              |  13 +
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-sf19a2890-periphcrm.c          | 184 ++++++++
+ include/dt-bindings/clock/siflower,sf19a2890-clk.h |  27 ++
+ .../clock/siflower,sf19a2890-periph-crm.h          |  87 ++++
+ 15 files changed, 1452 insertions(+), 4 deletions(-)
+---
+base-commit: c3c3f8335c27dbba9bdd330ff30250380f67fac1
+change-id: 20261102-sf19a2890-sysm-ac1fbcb21dd5
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
+
