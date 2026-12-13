@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155394;
-	b=UNeiJLff6TnP1EoRaBY+17gj1iOXnY2Py13MC/DICMHpJ7fgBv8fLY8jtgbq79KGxBd8
-	 cAALTiLkt8g1aMpigXL1lqgHbd+d1Fbkk0P6SNuGfPMIqW88aPj+cxImhM/jkbuILBAGI
-	 KwoKdj87CYYv3gwidyNoFRcUkPuvuWMgFFFY4snl7lQ0TpJj8dGc1nIGeReYXMdDomCq1
-	 XZMZ1RjEQTLMyO9CO3LaeXI5Ba6EccVY66C57lGbXajGbqi7Uj/G/B5XSFY6WGe1iQ6U4
-	 7Pf3K33/TGHOPvaUlINzwK4GeIbtuADuCDKSlH5SSPwh6XjaUtUaXbybAxJPmRkHPHQ==
+	t=1797155396;
+	b=aTWBsQ9DYOSih2bY2j0gE5kVA1y2/C5QzDWp9y9wew3ubmJNQ14aVLKpjlClT7krYIGQ
+	 sJY0KFGKCXr7YlxRnrI9j6xUKACicfAMMkbvDQkGyx399qusQxi5f2C06o0aOV9SM4uBH
+	 XloeVZP7reEEAPzk1NQC5SAlBwiyW0hgkIuNgGnB8ajFSOz3onQooI0+P26nmqa1P+hQb
+	 YgnjQDbsDnhZ9emuiy/1lpF7gWKZ1cFm+DmAhH6dttUq6v438teXHNakLq2urj4C5lZc9
+	 JLgSU8BmKdPX+5epiMMXiVbU9itnViVfggVLCh0wZ+ZSPwAV+XjRW7vL2VY+jRvXHwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155396;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=f3xqJx49lkbS/MrD8EN/qpVm6jIjeL5Y3iyf+2WUNAo=;
-	b=NnwG265wBVjw1XJ/13AS3lbvVF+WiwiA6YlehmiAo08kKGG2rgilosduD3zcuIssvi45
-	 wNln8lwrgKBG73XZL5Xf48kDnSuVeQkwD7rJtGz/DjEfy2Xv7SvlxdYLFUCLofsnhCKgu
-	 wTt322z22hLYn2yheEUq2KEeSV72QGs8mZCCPXae91w9pFEZfb32UtBYe+Q8ok8byFUrn
-	 J1hkyYygKoqcum7XMoF7GIWQpIzJrYJCK2Va4tIDpJ69px2lhcWEU8GHwAXIhjPv3CLUt
-	 trxrWQvmg5ePhgvfayWVwju1xBgJjZj+5KEU2LyMWLYI15BeZAp9LiJhfhuK6JJPcCw==
+	bh=NlRCWEjIPsvtjtAvNcZeRxaLPiVJ/imkhlVbTSZHK6Y=;
+	b=U3Xct96BVJ4ojT03lt3NbyJK+I/9140UHLyn3c2djCmG+whj2TNEJkISfhgWZ3GwXNzo
+	 0YezgnJx6uhxN4D6t5DrtrotJJk/11HJ4kPr9jobEZGgj5B9JSgiGRkKMpoyoPaen8OPu
+	 oWL10BGyM+M7nHJZG8a9RL0tqa7IPrCKty2MVewLWqSC/ikpweRLpSbnBNgwpCsWQ1CQa
+	 /Hrbk6Y2aZu4uJ3cD7s9urZwrsCydj2tnaN7pHj2QAtdcJmhTv3esAz01YbNV4AYGB3Zn
+	 0+jcall2eYtxJYM72WlxHaoS/hYAFarK6vPwXG7yOyByFUuRqRWTvnTsv3eIOEKGkOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7354D606A681;
-	Sun, 13 Dec 2026 09:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7354D606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA22460A2618;
+	Sun, 13 Dec 2026 09:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA22460A2618
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1797155379t56941c0f
-X-QQ-Originating-IP: OmcK6oo5hbp4L0BJ77ZTy9ow7z1Tg//L2a1TUtOZZVg=
+X-QQ-mid: zesmtpip2t1797155388t5baf1b8d
+X-QQ-Originating-IP: 4r2oXNr0fQ9P+3OkIibxgkEGyNoTfsP4eTUM/BWeAFw=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sun, 13 Dec 2026 17:49:38 +0800 (CST)
+	id ; Sun, 13 Dec 2026 17:49:46 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 11048324872804735562
-EX-QQ-RecipientCnt: 15
+X-BIZMAIL-ID: 12653465622638700495
+EX-QQ-RecipientCnt: 16
 From: Xilin Wu <sophon@radxa.com>
-Date: Sun, 13 Dec 2026 17:49:04 +0800
-Subject: [PATCH v3 06/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use
- board-specific CDSP firmware
+Date: Sun, 13 Dec 2026 17:49:07 +0800
+Subject: [PATCH v3 09/10] arm64: dts: qcom: kodiak: Mark secondary USB
+ controller as wakeup source
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-dragon-q6a-feat-fixes-v3-6-d8bd3ca545bf@radxa.com>
+Message-Id: <20261213-dragon-q6a-feat-fixes-v3-9-d8bd3ca545bf@radxa.com>
 References: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 In-Reply-To: <20261213-dragon-q6a-feat-fixes-v3-0-d8bd3ca545bf@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -68,66 +68,63 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Shigeaki Asai <asai.6265@gmail.com>, Kel Modderman <kelvmod@gmail.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
+ Stephen Chen <stephen@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1212; i=sophon@radxa.com;
- h=from:subject:message-id; bh=F3oGXOU2soY0wgIiLqWcuNB5Xx5vLsM3OXI/n2Uvr8k=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWQptzTOFZov2zm270PLxOv+V6uSK76fcDxXVvtwxx
- 9FSc9HbjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABNhu87IsD0sJe+kQ/S5vcV2
- W7dXr4l4Ll7/cy1jxY4pHtyTL7ZUHWX4754fOLFr5bUJUjfLveZ7b45/f8HHYt6S13//T5jCF8u
- tywQA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=784; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=GfZ9ThSJlXXAPwzoawCMY4yQkaEgOSqhZJjp0z0lNag=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlyWYoJ22qtnGpLr3V9SPq927Rd2OqrqT9nU0cxS7Ln3
+ 5vbvGd1lLIwiHExyIopsijEM8xlr8y99lSsVA9mDisTyBAGLk4BmAjDdIb/sZ9zTL3u7P/a9Ul+
+ gVdRU0drYWR015mYwl27657ZKvFPY/ifKuB75nNanPA3ex6XBJ5b2/4zFx5f9eSYWIbfDsmYiHA
+ WAA==
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: N42p3T2RvIR9l6/FeF6k2DeoJXSnv6J54Dtz3cMo2YpHNZuCZJliU7zx
-	t3IAbPuqFmyu1TM1H3/e8+Wiz0buuhc+tDIcoBEuVNbA2qk618TjWjy/y2a/Dmxls2XVH0y
-	Pa5BOdaFpmIOFpcQvqR7LUKovBS11e2W0PxKnFjU0KTv5gkLonHe4bUwTF3rX/B+t4yO3Ni
-	TumEfrvN/SAcA6tnu7PNvG2kh2nBmeIgdRXuRgEaZ8KHtBXfyyoDyV88zJGRymcyAbHOUfe
-	PxkoQZwOZF8BLQdHR6eN2vsW8jtDuByDGOIYu7P+/L4kchhYzbEWjgvysoBuGFzL5/wLaRV
-	Pv9ZpmqeFWRTTH62se0oUJfk7UtEE4RjVkFkmUnCIoOPlVqFGCLDWbVZth5js+KAWoitlaC
-	au7i0K9ydSY3iecQfsdOIZfYnuVbAZoGJibnQXTw50D/RveCx7Q1lCzEAS9fT05xxOCuQSJ
-	jMIkM+Wt4pdnPTy6AC0hJ14GUjhNggN2hupZsIy1QdtR0WKC0mFtRgMdRAAV9uogQR2p6dY
-	KMo5E7JhvtYPqT6MLiBAL+8fslPT/s/Yu2mc3fRG91mwyB12pULFneM2YzIZBj/4ovFOHD3
-	lodu12FpqK8gFIqr48m8UNExpyhqF5OXAD8LfWo2j+USP+MY7BXboVza8xl0B5vqfXwAbsW
-	EPSQ35jc6WxC8itLrN0OpJFvp6rnC+GBytqpEUc7RpvANlDaHBHfH5CGH+i7eyt/gTiLUyk
-	bkRcdmCukDcFmhAMf/+TWhkzuFF0WI1Dc9ct3T+xDmrv4FC0fZdraD/D56O/wnHjvEck38S
-	hIptVijaDCID+ZL84X2dq0VPbiTgm5NMFYf+YsbtOEcNJNuK1GxCye+N/Jm7dWyEuKR5hd8
-	qiANBs/MpM4oaFCcTgxUyoui330Gq4NHlZJKATusn/PvPAX2Oph6A+IZ02d+hlOSi4WKfNt
-	2pGTP7oPaLR48ULJWjteSYjoPCNFxxuiK4JVmdYFIvfqtQNLdF3X91Xob6zuju4vWkxgfch
-	q8hKGtRxlvqB4htWhC8p3jFkSf9NlxRS2ujZdKxqFNyIvVWztFgeP4Zb/LIiq3QgiOxujXp
-	f/rBqqbVXnat2+Y7ZB+kobo+jkHwNspAw==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: MoCey8H5NsCiCylLNDCx/P2KqblfoTorKvNF4XuLa8EaAFHxX19AQQow
+	PX/Ql+3nLGwK9uzjYrLmDW4DHycU6slQHas4i/M04L8c9ftAAo95nyAh2jE5r2E9pSYFUMY
+	ygvBOjCGW+/DcXQt5zg59B215r7xjWknGMGkWI3Rbp0EMRwyjx6/pnX+F1B68xXSfAbsMZT
+	zp84lt0VBMEJ+aex3YioqttJ54YFXCc93d5L9aj9gaSz5yL1KCMfYmZn9qhAOL7w4ALuWaG
+	WdAUxozWJ28dbUjs12eqbwvQOGlXwwQY+wavUu7VzI39M/KlPkCBowy0ta+Rl42dp6/uBXN
+	EOFEWpVrvf5ETFcBre6Z+ykoLPdM3ZIuE1E2uu3mbxZZ9+o1w7Nxuo2LJwSRj4XbS+t330W
+	dU1i5nXAYj9Pza1quz3WFYkE7ekDlfeRZbUf1j0ze9no7EPtJInr2qOfq8eaXNEmTgTz2nw
+	IBsFXFfJVRTkZaWq8Kuk8lFjE4AM3oFj+kIlD+lZ1zPsTSp3sLB2CZvpzJVrsm/CHIRWlIL
+	gQuLyJqUfCOOND+O1ZdeyU7d7sKjlo72dBQyz1B+of4EMwRlisdjc8TaHtKaTudYEgxw5NG
+	bZAhJB8+Ku02Z4ZYyiBvngs/0jITbGWR3isEHoBnZ4pccuSaEgwqWE4bxmR4pxnBfA4Ukrl
+	BaifuLZDorETXQTEX4BMEfsDUwFGUixn7BcTiaQgL3c78Z6xtdGUWqRo6z22hypL6TFkGkv
+	VTzwfbqkapOH5kho+VoAs8crklXuxazfgjh6vncBfxQVYl3K3RQWN6Bc71o1Kt4xbxM71D9
+	ZLIhMHX5N7Q6rTGg1jixGLhc0PyUGqVXOxLthFVeX7ZbtzNUPW72jhRC45SZPk64dH/+ELA
+	vp2YkgBvd/ryjQrsL42fAKH50E7QVFe9ACiBR8dSV8N6YYvQWWde/zzr/VrXTaKth3pbzrH
+	1XMlvB0XY3u1qzv4dZ090hZaGkQv9ShbOIfL91/hF7pgxM+8lbg6NAwW03TT1VZeYEUvc/t
+	18IzU3YM+b3Wsc09mSJKqBPgrFbSPRwsSyLVycOikcNJE+WSS5QcONc8u8cXDGnfNwWMIoY
+	D3Na4cS2bFlnQ3/sn9hntHW9ZqkIzvZiA==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 X-QQ-RECHKSPAM: 0
 
-The official boot firmware for Dragon Q6A has been switched to the
-Qualcomm WP (Windows) boot firmware, which is the firmware Radxa ships
-and supports for this board going forward. The generic
-qcom/qcs6490/cdsp.mbn does not match this boot firmware, so use the
-board-specific CDSP firmware, as is already done for the ADSP.
+From: Stephen Chen <stephen@radxa.com>
 
-The firmware has been merged into linux-firmware:
-https://gitlab.com/kernel-firmware/linux-firmware/-/commit/a7bd257ea49692c97699dddda8646d9949a46d3b
+Mark the secondary USB controller (usb_2) as a wakeup source so that it
+can be used to wake the system from suspend.
 
+Signed-off-by: Stephen Chen <stephen@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index 56de1d1c7f04..b0c07cb4d7dd 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -798,7 +798,7 @@ &remoteproc_adsp {
- };
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index 5ebaf63312f5..42f28a8c9089 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -4450,6 +4450,7 @@ usb_2: usb@8c00000 {
+ 			maximum-speed = "high-speed";
+ 			usb-role-switch;
+ 			dma-coherent;
++			wakeup-source;
  
- &remoteproc_cdsp {
--	firmware-name = "qcom/qcs6490/cdsp.mbn";
-+	firmware-name = "qcom/qcs6490/radxa/dragon-q6a/cdsp.mbn";
- 	status = "okay";
- };
- 
+ 			port {
+ 				usb2_role_switch: endpoint {
 
 -- 
 2.56.1
