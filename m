@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153328;
-	b=LIM5dplfZo1FH28QWk1ycO52/kPGRuSaWLTBBBhaiuw9l7Xk6JQC8XM1xp9GbKBloPrM
-	 jAm2Xd997AK395WfTdUmjvr8dbyC7scOSARFKXOwGI4d07AaXQypj3+28BQd+t8dtMjDK
-	 FjpskobHzEG9N2rM28VNLlvhDfiF2EQl5Gygqox/MiMXyju6b4AgCu4s5vE/fDehyHxO6
-	 rBUVSG0viXodxpv5IFxI3YKhr5XOL8GO0lqB/fnKdQCtj+nyS0ECkj6ZMfENK4MyUqclv
-	 6P0fq4/nAgic/LV/uXbMr9P3NljjNt2JRkg0RaAnf6/qfJ6dYL6i5BTfHzQ0J51xxSg==
+	t=1797153375;
+	b=foLwYATceC33kaG8k49FeI4AeLouO6B0utpFUk0ZJfdehQaALvJtli2BYwwKcbKamvtJ
+	 UYDubZHfmL7qcTHy1fNod9a7sFivtEUDkcuzIC12FZBO7bVlmWkGeqCbikstYzINNCQlW
+	 GzirmjWIp453tbYFvib94QRGee7MP3pquyIk+7aLIixDw1SUtvCa5aRN6HQ1R0TnVKyFO
+	 mX+icLNsqMwGgqFgU7dQtLFWIJbfnnB7v8MaEv6YyBlKDXSuXpkdYOwccB2ShsoV49aHn
+	 LyPYOTMVQlFFyigFW1IiLsPs+dWzaSjbKyveqhcyNwo/MI2YfpebLOKUiI6RWaXdFVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153375;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ArZKdGmquk6us/eCeeVAciN8sMCG8KnwjHxl9YrfoYI=;
-	b=kvAoUErZ8F4QI7oDwUECZzZutI32lMrFFdbNI4z1+heeUoMO3rvpSnxwc34w2dtVhv/q
-	 w+S6GLYAmkAqpPaWuXvdF/wU5ITUJgBrLBuvgCk88z7lO3CawPMu0Mt7H+IRS0MFnfnjb
-	 1Dzewgx3eEPvwQ6u0WvUUqD8ZKL58F10pxq2ig7s4p8DJKux9dWDNvgqewENK4VeNObWw
-	 MM8axT59LjOLCy4npPM7uMnTIEJYn+bJR/NstY43DAqVUjwxtVA0up9SsK0NTP62SBifH
-	 tTJt6w9rq53BCSoi9jEvhsCLi8bWQTztayuN6ii1GYwA8DTyPMj6b+EsUAffeLFvFIA==
+	bh=6U87Z+auiMMZPhhHRca4rB98PpUBkYvpMzpgg2VhyE8=;
+	b=TpnOuAX0+UDN5apimurtFWWCpnmvf9YM0MxmNh70IM0kc3PR0HSCenSxmNy99DQJFqfN
+	 VB4ge9ExayGl/xTd5OpcH9TGHI98ncFN4N4o282Lm1jemqKvO0Qv8yhwsRsiJPBnldqtu
+	 EesaQXv0pj1Nr8lDh+AK/mch+mvVIU67hZbQr64jmS/Ta9dIcc1iBiSFKPsqeUYfMmBfI
+	 caHJDNif2OYAHXqjQM8nqUQkIljJKnIZw3PzgPjLFai7hRiZsGtQe8i2KtpKTaGZthhhO
+	 bh9F3od/+OcAZFOxxXFJxHVEfAjGNMj6o1o8Y+l5trrsIZh8Nn17nvd38nmJ8EJksbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlzG+BC8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCt+PdAD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CB0606A31D;
-	Sun, 13 Dec 2026 09:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2D8606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:16:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RlzG+BC8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE251F00936;
-	Sun, 13 Dec 2026 09:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCt+PdAD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33E11F00936;
+	Sun, 13 Dec 2026 09:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153327;
-	bh=ArZKdGmquk6us/eCeeVAciN8sMCG8KnwjHxl9YrfoYI=;
+	s=k20260515; t=1797153375;
+	bh=6U87Z+auiMMZPhhHRca4rB98PpUBkYvpMzpgg2VhyE8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RlzG+BC8T3fegKiMo//fdGKLr7MrvLwedLRWCklln+1F7dqfAd/2GHzQFtGek9jTV
-	 9Cif1nSHpQXHWabaHPAnoUnJ8wEu5xpNkl2fTcLYYt/ZzGoVut98w/3ICwo9bDwLID
-	 5aAmp2FUNCD2WNxvWBjuiaHr6HY0jxDCbi2EJ3KJHKOHTnwARaP5n7bsFGM3uujjlb
-	 1jIvH1SKvpYkq8KMjlWdSCyivh4uClZ7W1fl9Xs0B4QECL6qBImVH3304yOXRZkhvW
-	 tLGFaiKo/eDRv+1YjUsytGPxnDaNSXc0tHMSr2ARG0QqmWtdATF5fOpUoGgYL2TCB8
-	 759og++qHZ6VQ==
-Message-ID: <sashiko-outbox-266521@kernel.org>
+	b=eCt+PdADg7v2NNxtpU47ps4/LfgT/8agkibsUO85T4SPUNaLtsWFhVeoald9w+MRC
+	 HuNwSpWzCv/Vsolv6L3JpOzORwQg1FswRa5QzJu+1lYag4QtNElCnVckcZ3th5st2U
+	 WIxnGQDH2hUPmDwzkiYNyFxsxd2RZtR6m7JZuLX+RAPTo/zkl+G+LeG/olxqO/uYK1
+	 nX2rC5VHVtNElCxaCaBPHRHILOxYwJ3YtifZVpprIRfKyA0DQ1EBHjVRhLeGcZd4Xn
+	 Wi6q7BEFx0sfIHRNJ2ZTFP6PCN01HkVu1yiC+GEVBRznL4uK62n0XEwCdcPWAsZ712
+	 0hGUMzBrjkcNA==
+Message-ID: <sashiko-outbox-266523@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] dt-bindings: media: i2c: Add SK Hynix HI1336
+Subject: Re: [PATCH 4/6] dt-bindings: soc: mediatek: Add the MT6983 MCUPM
+ timesync
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-camera-v1-3-88d84cb310dc@yahoo.com>
-References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
- <20261213-aries-camera-v1-3-88d84cb310dc@yahoo.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-scp-v1-4-c971ecd4f07f@yahoo.com>
+References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
+ <20261213-aries-scp-v1-4-c971ecd4f07f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,49 +61,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:15:26 +0000
+Date: Sun, 13 Dec 2026 09:16:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: media: i2c: hynix,hi1336.yaml omits top-level
-  examples section
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: soc: mediatek: standalone node for 16-byte
+  shared SRAM slice
+- [Low] dt-bindings: soc: mediatek: mailbox wording contradicts shared
+  SRAM
+- [Low] dt-bindings: soc: mediatek: non-generic mcupm node name in
+  example
 --
 
-commit a6fbd396bbfab7fc05c4d134758a51aa869a926b
+commit 28125d932be8f3c672902c80658f27de96110ca7
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: media: i2c: Add SK Hynix HI1336
+dt-bindings: soc: mediatek: Add the MT6983 MCUPM timesync
 
-This commit adds the Device Tree binding schema for the SK Hynix HI1336
-four-lane MIPI CSI-2 image sensor.
+This commit adds a Devicetree binding schema for the MediaTek MT6983
+MCUPM timesync shared SRAM region.
 
-> diff --git a/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yam=
-l b/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
+> diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt69=
+83-mcupm-timesync.yaml b/Documentation/devicetree/bindings/soc/mediatek/med=
+iatek,mt6983-mcupm-timesync.yaml
 > new file mode 100644
-> index 0000000000000..6fd0e36a88b23
+> index 0000000000000..ea89fba181b80
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
+> +++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcup=
+m-timesync.yaml
+> @@ -0,0 +1,36 @@
 
 [ ... ]
 
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - reset-gpios
-> +  - vddio-supply
-> +  - vdda-supply
-> +  - vddd-supply
-> +  - port
+> +title: MediaTek MT6983 CPU power management microcontroller timer mailbox
 > +
-> +unevaluatedProperties: false
+> +maintainers:
+> +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> +
+> +description:
+> +  The MT6983 CPU power management microcontroller uses a dedicated mailb=
+ox
+> +  window to correlate the ARM architectural counter with the host kernel=
+'s
+> +  timer reference. The firmware waits for the first reference during CPU=
+ idle
+> +  initialization.
 
 [Severity: Low]
-Should this binding include a top-level examples section?
-Documentation/devicetree/bindings/writing-schema.rst expects an examples
-block for standalone device bindings.  Without one, make dt_binding_check
-does not validate any example DTS node against this schema.
+Should the title and description refer to a shared SRAM region rather
+than a mailbox?  The commit message describes this as a shared SRAM area,
+and the binding exposes no #mbox-cells, interrupts, or doorbell registers.
+
+The description also refers to the host kernel's timer reference, whereas
+Documentation/devicetree/bindings/writing-bindings.rst avoids OS-specific
+terminology in hardware bindings.
+
+> +
+> +properties:
+> +  compatible:
+> +    const: mediatek,mt6983-mcupm-timesync
+> +
+> +  reg:
+> +    maxItems: 1
+
+[Severity: Medium]
+Does modeling this 16-byte shared SRAM slice (0x0c0afdb0, size 0x10 in
+the example) as a standalone top-level MMIO device create a future DT ABI
+conflict?
+
+Once an enclosing mmio-sram or MCUPM hardware block is added to MT6983
+device trees, its reg range will overlap 0x0c0afdb0..0x0c0afdbf and
+conflict on iomem_resource reservation (-EBUSY), as well as risk
+page-granularity memory-attribute mismatches with write-combining SRAM.
+
+Could this be described as a reserved child sub-node under an mmio-sram
+parent (per Documentation/devicetree/bindings/sram/sram.yaml, with a
+relative reg offset and registered child compatible) or as part of a
+complete MCUPM/SRAM hardware block binding?
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    mcupm@c0afdb0 {
+> +        compatible =3D "mediatek,mt6983-mcupm-timesync";
+> +        reg =3D <0x0c0afdb0 0x10>;
+> +    };
+
+[Severity: Low]
+Can the example use a generic device-class node name instead of
+mcupm@c0afdb0?
+
+Documentation/devicetree/bindings/writing-bindings.rst recommends generic
+class names rather than vendor-specific block acronyms, and mcupm@c0afdb0
+also claims the MCUPM block name for a 16-byte SRAM sub-region.
+
+Depending on the hardware modeling, a standard name such as sram@... (or
+a *-sram@... / *-sram-section@... child under mmio-sram per sram.yaml)
+would fit better.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-came=
-ra-v1-0-88d84cb310dc@yahoo.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-scp-=
+v1-0-c971ecd4f07f@yahoo.com?part=3D4
