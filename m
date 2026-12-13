@@ -1,107 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797123153;
-	b=q7Lw+Ygn/1/bGLDv1BYEscRysiRCzBKJteGyXULdqkzVgcKfvzRjE6/9agzzfXbQpoyE
-	 kbDChDsi0ml2IzMU8CsroK/+W5Qvf2SJJCjh8FKatNHfvexWpAw0YaOehjglHTu20iMXM
-	 Us32Y537AEs+DvxIlmK1SqGCBq+2ngOGC31JTMza3TWdfwAtW7Oan71oI0IBztJSfS/kw
-	 BNXYLfvx7S2xER1lZZXdw5hP3Zcfxx6Q7JJWjsTcElswgxD3zA4gUHmbDr18ygKZ+OHL/
-	 1u5Er2YS5elV6q0tXy1HBbf1eB8RsllTRiS78Vywkxl3ZpB11296PVnOWpMjv5LJhbQ==
+	t=1797124247;
+	b=sk0pwyl0eUGlw1FUmvAGyQVqvngKYGKL1LoNDX/ruPcvwbkylhIcx1EBHIM8qo/pDnEM
+	 dKqpmQpO6LalNZDtNmmm/YSUNqHpyKYEHtH73xEDzoV6+vHxlpkUzw/ZjVtzs67osSXtX
+	 MjawTgXL5odtIpm3IhmxAfUoUGSV5ntpKaVtn9ngDHpVJ31i2JT0Z5mcVmw3atMosgvpd
+	 /S52TA/X7DELeF6qkNQSugBwywtJIcydmDAUW+yT+ApCzNOMza+3Hbl1cAEMDN9z2RgkD
+	 icF0G50BGulJycphqyE9GnaYSOWyDhto9S/tkyxHtDeIVrqBv/OXAtQy99ReYqAqong==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797123153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=;
-	b=aJU18ZuaJMJt3sQJryEKnJfkg4xXMoo5qNZX8zfeqBKYbOKnaguop/J+qKwLxCTHxXd4
-	 gqbLiC3aRBLpSI2BNxvUiDqjRrz7+cS8VyQXuP0g0vIn2IGliqozGwvf3KGBB1gUS/avz
-	 H/0+6HOO8wI4oBKmlcKvt8erT/Qwmvrv/CgBo24sf+VMMW9VTrm//sXZS+vVYbEvUWkrA
-	 egyxuHe+wQC3O7Q5BROK6iTR7kI1oA+iD5WBNx7zzvcIxTaqMK2cPAH/1potFFun/7VyE
-	 JJXrW8r+8W14ookZ04RDiARce3OlaSeWcaNZ7366MH5lNNTpWfD2M0uH9WUah26E9NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124247;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rBj2/RQlkZgVykEc1KN3NqqAePWdF62TgPyOa2Yoe7s=;
+	b=On6kBSSJPuznChM5QWapkNlVkA1WYoirwdDN2t1qbcObzmp5toB3fY4wTzCQJXcGwU00
+	 F1KAEmdrnW6727/k2UcDd0T4WGbEmOzuOBNILDONUxE6F/CIxdyrCzRP6oJe8mF+9BM4U
+	 wibuKEIFVosC1SOeu4zqAF8hlZxGPMVxJjP6tcCzP98/m+Uf+4LsgnI2qxixYck8UFK9m
+	 tWzm2T0NtxPWj3lQjbjPXC9r7wsizuoaMxLf9bF8kmGgj75K0JkdPy1y8+DuIeVgvDTb/
+	 ND1/dRV4AEAIwE1O7khGNmLii3/RAVRYBJE5UwxF91tHV0uumMoecLEi+kBViPGNsyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=F1BC7U37;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhbgAyLn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDA9606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 00:52:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBDA9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BD8606A33E;
+	Sun, 13 Dec 2026 01:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=F1BC7U37
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so221669b3a.3
-        for <devicetree@vger.kernel.org>; Sat, 12 Dec 2026 16:52:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797123152; x=1797727952; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=;
-        b=F1BC7U3791EyXQKMwAegEspqG8o+nIBluPSAh3U5Q7UoThV6MpNBFzmAfsyaQSlK3t
-         yyjrVZRspDi1pjPcDuV5h48/9CBmDHYOeOaxGvLMXQ+pI2JnzHR90soJYn2zeQpmaA5f
-         axe4rU7JsugoOLKVIcX5N5Bb0yEttOvHskGc9NY8S6wXWeF1YZwUF9/tZ1P3+xz4QwrI
-         Ok2UTZmSJRKARtdSQp2N+SzHfaw72IYPTD4hpWM8OFwRNUW0Dx5zt8L14t6P+E+PchLP
-         IcFzIZGL5LhhwXeeChJMSJrG51AWQZkkmvDmEnN3IxADMDdB0ZPfOxDKTRHBIsEQdXO5
-         lUGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123152; x=1797727952;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UtI/s3zyk0WZ3Gjk1udt6bqtCvwbOpPIYK6Glk7R6Js=;
-        b=uKCJRXBKVEdqCbNRCPABgmOj25LiItpOOmoSmUz25yIm5MhDte9fWL/TMjR1ACe/4O
-         Q9TU4ShZmqVJtubM/j9eP/7QCnGp5C6RaI7Xb4S8yI+Dni4OF8k/7fuo7T3FSpjmORbq
-         19YcopWUIVmp6PoftOm3R+ypH3mYExCfAUTyus9lij7Dg+ZNDLVznroITKWQGvR1t0wp
-         xgT4HcltVb2xt8wD2z6eqkEqqx3V/ScJin4hiF2XU5o9DqCCnvUXNmmjkdk5s0XfS064
-         SwE8nMFWKSjv/wDkn5T95A+uFQdfOIrog7SlBIbonBBBHmvjcEI4BWS7g2+ngGp6bk2f
-         bS+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGlnOrivC2So3s0YmeDO+jrPIVOGSJ+L91cI6dk92FiVWGLxZfIO3BTihB74kJ3VqWFq60Z97/DSTd4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJGyHTc43wY8Mac7oGKTy8CivmSZ9+UXBMXitS9yJT2cTc2SkU
-	dFq3C91W1hvc/KxRhoWFClhn8gjunKn+VxbaCPFff5XcNgYZLWXrGpm2z2Q52gs0YmMbL/fKvXo
-	v0rkIxGQ=
-X-Gm-Gg: AZFdTZcC5OLZtUY/99B/XsHj3xghrTZ5bt7oVzftUBWk2iXAIBGzvgV/sSLxngURX80
-	qeL2FiZaW+MOdBydh4Ro4kP8IsXUGTv/LuVFwkZkfBs6Pwyq2CYj7ynKpa9K9STuwzjH8QXTyjQ
-	Pyvyve7ppEZro1trXjLTQELviNNMvVYo19zybtXNTWf3itEx+zGd4XSCB+ZMrqdvldTncnOwdnh
-	OE5PyU6meHQZLlQnlxqz27/Tpguh+B0i3P4Z9SaLTMiUs6/eKmMq9SLiTS1KyP44dPseCc+8Vo3
-	Tg0iwRJMAQjs/UTMvsU5y89yI4lPzq6GRBR+k1uPIgYuvW3xjZ7mItsWOR7vJsIZvhibTa2PnPb
-	XoTEAXt+3zVM5g/ipDrdE2lVWITCWAEYJbTZ4ZoQ0+2JCtSM4nijVe60+C0nHZ4AdWZlMcO21O/
-	ziwAgONbVMeq4daZgMKXvWDN4Nqz84J03OWL5aQ/yzZoI6Foo6ZX2xmYS/1JcdCoTABwo3bH32W
-	TE8UVwizjS7BjosoIqC8cOyeIouEfPAArMlmEn88Zyg+xSTKD0NiWXV4fyv0X8gfFXIrs6lfVOe
-	/xNUH9QA2/0YoybAbIMatSRPcTnjhpgJ5c1FP1rzGIca+caPFAWTNYx0tjMPLox8HdF38lU9Ata
-	mRF8/7iKeuKoEZucpDRLA9YFciV0LiEmObFY=
-X-Received: by 2002:a17:90b:5186:b0:3ac:bc3d:6fe8 with SMTP id 98e67ed59e1d1-3b8e9fef551mr1610473a91.34.1797123151987;
-        Sat, 12 Dec 2026 16:52:31 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm6396373a91.2.2026.12.12.16.52.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 16:52:31 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Joel Stanley <joel@jms.id.au>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH RESEND] ARM: dts: nuvoton: npcm7xx: Extend lpc_kcs reg size to cover KCS3IE
-Date: Sun, 13 Dec 2026 00:52:30 +0000
-Message-ID: <20261213005230.3679794-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhbgAyLn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E333E1F00936;
+	Sun, 13 Dec 2026 01:10:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797124247;
+	bh=rBj2/RQlkZgVykEc1KN3NqqAePWdF62TgPyOa2Yoe7s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QhbgAyLncE6KsD31VyKUs79bELp0K/QRJfT/aUQ8kZAJ9NjYdi5O2Xv2Sp6lCgkEY
+	 1D/9u9cBI05WWkWhLbqf81eLxthSh85NP29GXvwyYzI8Wpfd/igkpmaJndg8NQ/oZO
+	 BTPs1xpL2dnQEC/mF+TrJmG39rU4ceiJjTbNxKKK/g4CA76HCN7M4inoCjzPlPa/+w
+	 7LHw8+5rmzZjWQmLPY3uSrwVuE1uHrno1fsQZVDaVyFbO2YFTKlcC7mQLrIKeV49X6
+	 K6R/0rOSQHr3l8/KlY4QdPcn9bdv445//NrCg8L/7Q0Bd/jJkvxQPi/56ItT0pQ6T/
+	 LamoKJQc+1QiQ==
+Subject: Re: [PATCH net-next v18 03/13] dt-bindings: dpll: add SiTime SiT95316
+ clock generator
+From: netdev-bot+sashiko@kernel.org
+To: arouhi@sitime.com
+Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
+ Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 01:10:45 +0000
+Message-ID: <179712424542.3136.15866972597974054388@kernel.org>
+In-Reply-To: <20261211224841.8862-4-arouhi@sitime.com>
+References: <20261211224841.8862-4-arouhi@sitime.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,76 +66,415 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On NPCM7xx, the three KCS channels occupy even 8-bit register offsets
-from 0x0c (KCS1ST) through 0x40 (KCS3IE), with each channel spanning
-0x12 bytes (0x0c..0x1d, 0x1e..0x2f, 0x30..0x41) right before the BIOS
-POST code registers starting at 0x42.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Because lpc_kcs@7000 sets reg-io-width = <1> with a 0x40-byte reg
-region, of_syscon_register() computes max_register = 0x3f. Every
-regmap access to KCS3IE (0x40) in kcs_bmc_npcm7xx then fails with
--EIO, breaking channel 3 enable and quiesce.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Extend the lpc_kcs reg, ranges, and child kcs1..kcs3 reg sizes from
-0x40 to 0x42 so KCS3IE falls within the syscon regmap range without
-overlapping the BIOS POST code registers at 0x42.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 77c72b33f0b3 ("ARM: dts: nuvoton: Add new device nodes")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
-Resending unchanged: the original mail bounced from Gmail recipients
-before SPF/DKIM/DMARC records were published for wkennington.com.
-Link: https://lore.kernel.org/r/20261208184213.4102611-1-william@wkennington.com
+- [Medium] The generic DPLL pin property `supported-frequencies-hz` now
+  has two incompatible encodings in the tree.
+- [Low] The `required` list in
+  `Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml` (line…
+- [Low] dt-bindings: dpll: dead 1[01] alternative in sit95316
+  vddo*-supply regexes
 
- arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+--
 
-diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-index 83cd10b47..edd212272 100644
---- a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-+++ b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-@@ -293,16 +293,16 @@ apb {
- 
- 			lpc_kcs: lpc_kcs@7000 {
- 				compatible = "nuvoton,npcm750-lpc-kcs", "simple-mfd", "syscon";
--				reg = <0x7000 0x40>;
-+				reg = <0x7000 0x42>;
- 				reg-io-width = <1>;
- 
- 				#address-cells = <1>;
- 				#size-cells = <1>;
--				ranges = <0x0 0x7000 0x40>;
-+				ranges = <0x0 0x7000 0x42>;
- 
- 				kcs1: kcs1@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <1>;
- 					status = "disabled";
-@@ -310,7 +310,7 @@ kcs1: kcs1@0 {
- 
- 				kcs2: kcs2@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <2>;
- 					status = "disabled";
-@@ -318,7 +318,7 @@ kcs2: kcs2@0 {
- 
- 				kcs3: kcs3@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <3>;
- 					status = "disabled";
+dt-bindings: dpll: add SiTime SiT95316 clock generator
 
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+This adds a devicetree binding for the SiTime SiT95316/SiT95317 family
+of I2C-controlled clock generators, described as a DPLL provider. It
+also documents the XO as a clock or a clock-frequency property, and the
+supplies named after the device's power pins.
+
+> diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> new file mode 100644
+> index 0000000000000..6e6a3dc9f5205
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+
+[ ... ]
+
+> +  vdd-supply:
+> +    description: Core supply of the PLLs, 1.8 V (the VDD pins).
+> +
+> +  vddin-supply:
+> +    description:
+> +      Supply of the input receivers and dividers, 3.3 V (VDDIN).
+
+[ ... ]
+
+> +  input-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          reg:
+> +            maximum: 7
+> +
+> +          supported-frequencies-hz:
+> +            maxItems: 1
+> +            description:
+> +              The rate wired to the input, in Hz, as a single entry.  An
+> +              input runs at the rate the board feeds it and has no
+> +              frequency to select, so that entry is what the pin reports
+> +              as its frequency.  The rate is one 32-bit cell, as is each
+> +              rate an output pin lists.
+> +
+> +  output-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          supported-frequencies-hz:
+> +            items:
+> +              minimum: 1
+> +            description:
+> +              The rates the output may be set to, in Hz, one 32-bit cell
+> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
+> +              puts a zero cell ahead of each rate, does not validate.
+
+[Severity: Medium]
+Does this give the generic DPLL pin property supported-frequencies-hz a
+second encoding that conflicts with the one already in the tree?
+
+The shared schema in dpll-pin.yaml has only a description for this
+property and no $ref type, so it never sets the cell width:
+
+Documentation/devicetree/bindings/dpll/dpll-pin.yaml:
+  supported-frequencies-hz:
+    description: List of supported frequencies for this pin, expressed in Hz.
+
+The existing peer binding microchip,zl30731.yaml writes it in 64-bit cells
+in all of its examples:
+
+    supported-frequencies-hz = /bits/ 64 <1>;
+
+and zl3073x_pin_props_get() in drivers/dpll/zl3073x/prop.c reads it as
+u64:
+
+    num_freqs = fwnode_property_count_u64(props->fwnode,
+                                          "supported-frequencies-hz");
+
+This binding requires one 32-bit cell per rate. Input pins get
+maxItems: 1, and output pins get items: minimum: 1, which is there to
+reject the 64-bit form. The driver later in this series follows the
+binding: it reads the property with fwnode_property_count_u32() and
+fwnode_property_read_u32_array() in drivers/dpll/sit9531x/prop.c, and
+fails any zero cell as "malformed supported-frequencies-hz ... 0 Hz".
+
+So a board DT that follows the zl30731 style, for example
+/bits/ 64 <10000000> (cells <0 10000000>), fails dt_binding_check on a
+SiT node, and at runtime the SiT driver rejects the pin.
+
+The other direction breaks too. A 32-bit SiT-style value read with the
+u64 helpers counts as 0 entries, and two 32-bit rates merge into one
+wrong 64-bit value. That means a shared DPLL-core fwnode helper could not
+serve both bindings.
+
+The commit message does not mention this split. Would it be better to
+give the property a single type in dpll-pin.yaml and have the device
+bindings follow it?
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - reg
+
+[Severity: Low]
+Should vdd-supply and vddin-supply be in this required list?
+
+The binding describes them as the core supply of the PLLs and the supply
+of the input receivers, and the part cannot run without these rails. As
+written, a board node that leaves them out passes dt_binding_check.
+
+sit9531x_supplies_enable() in drivers/dpll/sit9531x/core.c, added later in
+this series, calls devm_regulator_bulk_get_enable() on "vdd" and "vddin".
+Its comment says these supplies "take a dummy regulator when the board
+does not describe them".
+
+Take a board whose VDD or VDDIN rail is controlled by a regulator driver
+but is missing from the DT. The driver gets a dummy regulator and never
+enables the real rail. The start-up wait then runs from an enable that
+never powered the chip, and the first I2C access goes to an unpowered or
+still-ramping part.
+
+If the supplies were required, boards with always-on rails could still
+describe them as fixed regulators.
+
+[ ... ]
+
+> @@ -0,0 +1,229 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/dpll/sitime,sit95316.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: SiTime SiT95316/SiT95317 DPLL Clock Generator
+> +
+> +maintainers:
+> +  - Ali Rouhi <arouhi@sitime.com>
+> +
+> +description: |
+> +  SiTime SiT95316 and SiT95317 are I2C-controlled programmable clock
+> +  generators with integrated DPLL for synchronization applications.  Both
+> +  variants contain four PLLs with automatic/manual reference selection,
+> +  DCO frequency adjustment, and phase offset measurement via an on-chip
+> +  TDC (Time-to-Digital Converter).
+> +
+> +  Both parts have 4 differential input pairs whose lanes can also be
+> +  driven independently as single-ended references, so 8 inputs are
+> +  individually selectable.  SiT95317 drives 8 outputs, SiT95316
+> +  drives 12.
+> +
+> +  Pin numbering.  An input pin's reg is its lane: 2k is INkP and 2k + 1
+> +  is INkN, 0 to 7.  A pair the loaded configuration runs differential is
+> +  one input, described at 2k.  An output pin's reg is its physical output
+> +  OUTn, 0 to 11; the SiT95317 bonds out the die's outputs 0, 3, 4, 5, 7, 8,
+> +  9 and 11, which its datasheet names OUT0 to OUT7 in that order.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - sitime,sit95316
+> +      - sitime,sit95317
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  clock-names:
+> +    items:
+> +      - const: xtal
+> +
+> +  clock-frequency:
+> +    description:
+> +      XO rate in Hz feeding XIN/XO_CLK, for firmware that describes the
+> +      oscillator as a property rather than as a clock provider, such as
+> +      ACPI.  Use either this or "clocks", not both.
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +    description:
+> +      GPIO connected to the chip's active-low reset pin (RESETB).
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description:
+> +      Interrupt from the chip's active-low INTRB output.  Asserted when
+> +      the device detects a status change such as lock acquisition or loss.
+> +
+> +  dpll-types:
+> +    maxItems: 4
+> +
+> +  vdd-supply:
+> +    description: Core supply of the PLLs, 1.8 V (the VDD pins).
+> +
+> +  vddin-supply:
+> +    description:
+> +      Supply of the input receivers and dividers, 3.3 V (VDDIN).
+> +
+> +  vdds-supply:
+> +    description:
+> +      Supply of the two GPIO pins that have their own rail (VDDS).  The
+> +      SiT95316 has no such pin.
+> +
+> +  input-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          reg:
+> +            maximum: 7
+> +
+> +          supported-frequencies-hz:
+> +            maxItems: 1
+> +            description:
+> +              The rate wired to the input, in Hz, as a single entry.  An
+> +              input runs at the rate the board feeds it and has no
+> +              frequency to select, so that entry is what the pin reports
+> +              as its frequency.  The rate is one 32-bit cell, as is each
+> +              rate an output pin lists.
+> +
+> +  output-pins:
+> +    type: object
+> +    patternProperties:
+> +      "^pin@[0-9a-f]+$":
+> +        type: object
+> +        properties:
+> +          supported-frequencies-hz:
+> +            items:
+> +              minimum: 1
+> +            description:
+> +              The rates the output may be set to, in Hz, one 32-bit cell
+> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
+> +              puts a zero cell ahead of each rate, does not validate.
+> +
+> +patternProperties:
+> +  "^vddo([0-9]|1[01]|0_1|10_11)-supply$":
+> +    description: |
+> +      Supply of an output driver, named after its VDDO pin.  The SiT95317
+> +      has one per output, VDDO0 to VDDO7, numbered as that part's
+> +      datasheet numbers its outputs; in the pin numbering of this binding
+> +      those are outputs 0, 3, 4, 5, 7, 8, 9 and 11, in that order.  The
+> +      SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11, the two shared
+> +      pins each powering the pair of outputs they are named after.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +dependencies:
+> +  clocks: [ clock-names ]
+> +
+> +oneOf:
+> +  - required:
+> +      - clocks
+> +  - required:
+> +      - clock-frequency
+> +
+> +allOf:
+> +  - $ref: /schemas/dpll/dpll-device.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: sitime,sit95317
+> +    then:
+> +      properties:
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  enum: [0, 3, 4, 5, 7, 8, 9, 11]
+> +      patternProperties:
+> +        "^vddo(8|9|1[01]|0_1|10_11)-supply$": false
+> +    else:
+> +      properties:
+> +        vdds-supply: false
+> +        output-pins:
+> +          patternProperties:
+> +            "^pin@[0-9a-f]+$":
+> +              properties:
+> +                reg:
+> +                  maximum: 11
+> +      patternProperties:
+> +        "^vddo(1[01]|[01])-supply$": false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        dpll@68 {
+> +            compatible = "sitime,sit95316";
+> +            reg = <0x68>;
+> +            clocks = <&xo2>;
+> +            clock-names = "xtal";
+> +            reset-gpios = <&gpio 78 GPIO_ACTIVE_LOW>;
+> +            interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+> +            vdd-supply = <&reg_1v8>;
+> +            vddin-supply = <&reg_3v3>;
+> +            vddo0_1-supply = <&reg_3v3>;
+> +            vddo10_11-supply = <&reg_1v8>;
+> +            dpll-types = "eec", "eec", "eec", "eec";
+> +
+> +            input-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                /* IN0P and IN0N: pair 0 runs single-ended */
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkin0";
+> +                    connection-type = "ext";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkin1";
+> +                    connection-type = "synce";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +            };
+> +
+> +            output-pins {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                pin@0 {
+> +                    reg = <0>;
+> +                    label = "clkout0";
+> +                    supported-frequencies-hz = <156250000>;
+> +                };
+> +
+> +                pin@1 {
+> +                    reg = <1>;
+> +                    label = "clkout1";
+> +                    supported-frequencies-hz = <25000000>;
+> +                };
+> +
+> +                pin@a {
+> +                    reg = <10>;
+> +                    label = "clkout10";
+> +                    supported-frequencies-hz = <10000000>;
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+
+[Severity: Low]
+Can the 1[01] alternative in this pattern ever match a property that
+validates?
+
+Neither part has a VDDO10 or a VDDO11 pin. The SiT95317 has VDDO0 to
+VDDO7. The SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11. The
+supply tables added to drivers/dpll/sit9531x/core.c later in this
+series list the same names.
+
+The top-level pattern still accepts vddo10-supply and vddo11-supply.
+Both branches of the allOf if/else then reject them again:
+
+  - the sitime,sit95317 branch through
+    ^vddo(8|9|1[01]|0_1|10_11)-supply$
+  - the else branch through ^vddo(1[01]|[01])-supply$
+
+compatible only allows these two parts, so 1[01] is dead in all three
+regexes. Dropping it gives the same validation result:
+
+  ^vddo([0-9]|0_1|10_11)-supply$
+  ^vddo(8|9|0_1|10_11)-supply$: false
+  ^vddo[01]-supply$: false
+
+This changes nothing for dt_binding_check or the driver. Still, someone
+reading only the top-level pattern would assume vddo10-supply and
+vddo11-supply are valid names for some variant.
+
+Is this meant to leave room for a planned part with separate
+VDDO10/VDDO11 pins? If not, could the alternative be removed from all
+three patterns?
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211224841.8862-1-arouhi%40sitime.com
