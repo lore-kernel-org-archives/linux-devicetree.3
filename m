@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156836;
-	b=mqZgt2HCmHJYGwrFt/RulQZqXeegG7urDHY2nr7M9s2rJ/gM+qdtLfIev7B3dO3Fr+np
-	 cYQSrQ9fd4Uz2iJKzLh6rdDv1Ingh4nNzWOS6hyrj+kj8XvkgChTEgQV53UpUBbeH+Qka
-	 68k4tytNph6yKUP7usir3q9nK+fc/3YqVb7FqdV73Lzq/1u5YwAO3DV+I+WEE/eKIzCD1
-	 aUbkxa08nFuhFmV45/KRGbD5bkV96ntAZExJYIdHFLjs81Hviy42szglhdBCqHtJKjFZH
-	 JR6En28OM2KNyBrdH+SxPCPNLdrTj+rBLT89PGDtWL4u9VfQTNoVAvgWzV2Ohez5xZA==
+	t=1797156867;
+	b=gZdHAyzYHZPWpTL/IQKXFKwkDqwvgrf8QYP8HJf+7X27SYoKfq6pCKASXyDhbxGcApuP
+	 HqkS+2eGyxWde+2npYzmgtgwNaEZAK3jN/xd12zWIasUvzCFae2nNMY09dIsJqIQmVhig
+	 uIQ+KYvzAR41JsfDoB+Wtup4301w7ymM2hyZkMI8WkiQQ2GFBatTLvfn7l4uPV66juT0A
+	 A+d/QrvDvvXAc/mhewC8JiWL85vaa54mXk4NsTAz781WjKl1KOZGmHSXETXdBf7QlBTte
+	 aov2wmR4cx/SJ0gXp2T/tTQAAm4CV+bg3Kef4l36nIO1tLvVsMwQEI4Z63LBmXRoChg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156867;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=t7AsIIWJYQkGME0QKN+imC6g8fkOt3f43rXDKl+wy04=;
-	b=NcO88z5tVjY4Sr20p/liFXv8ziezRbwX67u/3KvHzoTxXptGq6NkBCaB+X1UkW8D5BaH
-	 SqAvKjhiFVAwmd83fmm9t27yfFj0ZcZLqsL6L6MfZjnWCAIylxWXDmevKdPVfF/eAlvll
-	 QrdeA1AlAx5MdYjauhhx4mlAmQEaVeEimkwyM28sn8NSDbtzg3OauXMvcQEcfQ8o/m+jy
-	 oqyYgUke8iH6zqs8KeNQhxInLVhC99FaaUDWjQ7PHW3jZejlJr/u/BzKFLzkZuGgL3iCq
-	 aWutN5HFdoWLtHpJSI7VQBtHGcta+nMUt1UQ6dhs/XvFkTUt+cqMaA4elTbr9qgoCMg==
+	bh=blOkLcwmn9ypfPnGfQ6K7ilIeqEBUGSbuxPofzJ3E7I=;
+	b=CrE/LDs6jVfjPdqEpIPc3N/dOjlVw5BsB0JSel5pR4iNA6GgybpYuUPHGGxwZ5rtXbin
+	 S9PhYKCZKrKXEVOYFJrmwMLw2qX0jKdUgN47RtKyMlHZUYKoottfrBrZwy5km7xkq1f9k
+	 7oPNyGkPJCIcfRMz1moO5m8/i1i+soXMMzixcdsyjf2hquEPry7NfN0OL+M7XfalC0DKy
+	 xe+0zH/juh0nm+bu/QRQPTrADOlofaINhcLZvi8dU/VDmPVSJnrqYZ1geg8FtsQGZHxNA
+	 LYUQgwWv9312VX27JndcjOFdaSi6w6nXKj2WMBC53JluDRGTx1ZsedMkE/XNoPnuhAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7zswmMb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaKJF7uZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44E7606A68F
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FD4606A68E;
+	Sun, 13 Dec 2026 10:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7zswmMb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D22C1F01562;
-	Sun, 13 Dec 2026 10:13:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaKJF7uZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415971F00936;
+	Sun, 13 Dec 2026 10:14:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797156836;
-	bh=t7AsIIWJYQkGME0QKN+imC6g8fkOt3f43rXDKl+wy04=;
+	s=k20260515; t=1797156867;
+	bh=blOkLcwmn9ypfPnGfQ6K7ilIeqEBUGSbuxPofzJ3E7I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F7zswmMb0Avyh6fK5+H0TM2hEW3ca0qC/rK6qIrUIMCdOm6tu4U2jdCg2/scvKzpu
-	 Q3K0u+DbFeTBStYt3T3KbwXaw9udvwUC0+kNinxE+87cAbmef24YwYZL6WRtMFkkT6
-	 cm1yeAJmyv9jskKDAHCEtmwyvhJvwT7stwlIhmx4zLXEP0bCM2AXAlWteWtK/BYN16
-	 Esfkl002hLSv982rcpzGxeSqTH7W4W441gjRkP8kS3zd6Wf5KhEXqxKYtsvenXEaeo
-	 y1ENZ5tOih6lu5sVQu1fQs/F2Af8k3LfJUe2CtxcbT1JzCEgBbJeiJS85aYH0//Mwo
-	 uSjq7gMpJsAvw==
-Message-ID: <sashiko-outbox-266616@kernel.org>
+	b=oaKJF7uZkmbAmYUyZlQS9k19xf5U8XOcQAPmoDlIoO9751HBpbHyKLZ/e7qqgVYPF
+	 hn8/+gRBD5jPBTtpRy8onDJOSZNvuefU9oSLVhz/cxjuk55xrnbEZeu+JYtmcLMJmt
+	 xNA2g3IGuulSFgWdNrEGfwDxn/Dc+R6JyPk9rdpCCfP6eaX/wmcA/1ctZgr7GBe6q9
+	 mFxi3jA/cCwVnQCe78ILqXRbZ/pf3Oa/zVmDrpYYEIRSuPo3O4JBJ3reaaMmasmaIm
+	 kD3ldx5j5D5AhAfF36MMQFqILiR8nCw8rLAyG7v6lnj3hnDDRn+tN6E8Vzeo9UwEn8
+	 EH39eQDodijJA==
+Message-ID: <sashiko-outbox-266617@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] media: mediatek: vcodec: Add the MT6983 VCP encoder
+Subject: Re: [PATCH 09/11] ASoC: codecs: Add MediaTek MT6338
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261213-aries-vcp-v1-7-29d691be3039@yahoo.com>
-References: <20261213-aries-vcp-v1-0-29d691be3039@yahoo.com>
- <20261213-aries-vcp-v1-7-29d691be3039@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-audio-v1-9-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-9-686258d9d0d8@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,229 +60,155 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:13:55 +0000
+Date: Sun, 13 Dec 2026 10:14:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] media: mtk-vcodec: missing system sleep PM callbacks for active
-  VCP sessions
-- [High] media: mtk-vcodec: unbind UAF from devm lifetime and unclosed
-  VCP sessions
-- [Medium] media: mtk-vcodec: missing MTK_VCP Kconfig dependencies for
-  VCP encoder
-- [Medium] media: mediatek: vcodec: unvalidated input_yuv_fmt in
-  venc_vcp_set_param()
-- [Low] media: mtk-vcodec: missing kernel-doc for dma_dev in
-  mtk_vcodec_enc_dev
+- [Medium] ASoC: mt6338: reverse restore re-enables PGA precharge on
+  power-down
+- [Medium] ASoC: mt6338: hardcoded board-specific MICBIAS0 voltage and
+  fixed PGA gain
+- [Low] ASoC: mt6338: missing endianness flag in mt6338_component
+- [Low] ASoC: mt6338: omitted from SND_SOC_ALL_CODECS and unsorted in
+  Kconfig/Makefile
 --
 
-commit ad1f9a78f927af083335631cf33913a4090be8ae
+commit ffbd4db76dcb6f2e8f9bed2d49b6a2a1e0f9d8d9
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-media: mediatek: vcodec: Add the MT6983 VCP encoder
+ASoC: codecs: Add MediaTek MT6338
 
-This commit adds a VCP-backed H.264 encoder backend for MT6983 to the
-MediaTek vcodec encoder driver, using a DMA device provided by the VCP
-driver and copying sequence headers into capture buffers on the CPU.
+This commit adds an I2C ASoC codec driver for the MediaTek MT6338,
+supporting analog microphone capture on AIN0 over MTKAIF.
 
-> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_en=
-c_drv.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv=
-.c
-> index 1ddc610e841ff..88cf292af73bb 100644
-> --- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
-> +++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
-
-[ ... ]
-
-> @@ -255,7 +261,24 @@ static int mtk_vcodec_probe(struct platform_device *=
-pdev)
+> diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+> index f4f21560e5a3b..e09d8c5d03f76 100644
+> --- a/sound/soc/codecs/Kconfig
+> +++ b/sound/soc/codecs/Kconfig
+> @@ -2959,6 +2959,16 @@ config SND_SOC_MT6358
+>  	  Enable support for the platform which uses MT6358 as
+>  	  external codec device.
 > =20
->  	INIT_LIST_HEAD(&dev->ctx_list);
->  	dev->plat_dev =3D pdev;
-> +	dev->dma_dev =3D &pdev->dev;
->  	spin_lock_init(&dev->dev_ctx_lock);
-> +	dev->venc_pdata =3D of_device_get_match_data(&pdev->dev);
-> +	if (pdev->id_entry)
-> +		dev->venc_pdata =3D (const void *)pdev->id_entry->driver_data;
-> +	if (!dev->venc_pdata)
-> +		return -EINVAL;
-> +
-> +	if (IS_REACHABLE(CONFIG_MTK_VCP) && dev->venc_pdata->uses_vcp) {
-> +		dev->dma_dev =3D mtk_vcp_venc_get_dma_dev(pdev->dev.parent);
-> +		if (IS_ERR(dev->dma_dev))
-> +			return dev_err_probe(&pdev->dev, PTR_ERR(dev->dma_dev),
-> +					     "getting the VCP encoder DMA device\n");
-> +		ret =3D devm_add_action_or_reset(&pdev->dev, mtk_vcodec_put_dma_dev, d=
-ev->dma_dev);
-> +		if (ret)
-> +			return ret;
-> +		goto register_v4l2;
-> +	}
-
-[Severity: High]
-Can unbinding the encoder or parent VCP device while a /dev/videoN fd is op=
-en
-cause a use-after-free on dev, dev->dma_dev, and the parent struct mtk_vcp?
-
-Open contexts store dev->dma_dev in src_vq->dev and dst_vq->dev and hold an
-active VCP session referencing the parent struct mtk_vcp.  On unbind,
-mtk_vcodec_enc_remove() destroys encode_workqueue and m2m_dev_enc without
-closing active sessions in dev->ctx_list, and devres then drops dev->dma_dev
-and frees dev (and on parent unbind, struct mtk_vcp) before the fd closes.
-
-When userspace later closes the fd, fops_vcodec_release() dereferences the
-freed dev and calls venc_vcp_deinit() -> mtk_vcp_venc_close() against the
-freed session->vcp.  Shutting down active sessions in mtk_vcodec_enc_remove=
-()
-and deferring teardown of dev, m2m_dev_enc, encode_workqueue, and
-dev->dma_dev to video_device.release (as in mtk-vcp-vdec.c) would avoid thi=
-s.
-
-[ ... ]
-
-> @@ -464,6 +489,25 @@ static const struct of_device_id mtk_vcodec_enc_matc=
-h[] =3D {
->  };
->  MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
-> =20
-> +#if IS_REACHABLE(CONFIG_MTK_VCP)
-> +static const struct mtk_vcodec_enc_pdata mt6983_vcp_pdata =3D {
-> +	.capture_formats =3D mtk_video_formats_capture_h264,
-> +	.num_capture_formats =3D ARRAY_SIZE(mtk_video_formats_capture_h264),
-> +	.output_formats =3D mtk_video_formats_output,
-> +	.num_output_formats =3D ARRAY_SIZE(mtk_video_formats_output),
-> +	.min_bitrate =3D 64,
-> +	.max_bitrate =3D 40000000,
-> +	.core_id =3D VENC_SYS,
-> +	.uses_vcp =3D true,
-> +};
-> +
-> +static const struct platform_device_id mtk_vcodec_enc_ids[] =3D {
-> +	{ MTK_VCP_VENC_DEVICE_NAME, (kernel_ulong_t)&mt6983_vcp_pdata },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(platform, mtk_vcodec_enc_ids);
-> +#endif
-
-[Severity: Medium]
-Should drivers/media/platform/mediatek/vcodec/Kconfig also depend on MTK_VC=
-P?
-
-VIDEO_MEDIATEK_VCODEC currently depends on VIDEO_MEDIATEK_VPU || MTK_SCP, so
-an MT6983-only configuration with CONFIG_MTK_VCP enabled and neither VPU nor
-SCP cannot select it.
-
-Without a matching "depends on MTK_VCP || !MTK_VCP", Kconfig also allows
-VIDEO_MEDIATEK_VCODEC=3Dy with MTK_VCP=3Dm.  In that build
-IS_REACHABLE(CONFIG_MTK_VCP) evaluates to 0 and silently omits
-mtk_vcodec_enc_ids and venc_vcp_if, while mtk_vcp_register_venc() still
-registers an unbound mtk-vcp-venc device.
-
-[ ... ]
-
->  static struct platform_driver mtk_vcodec_enc_driver =3D {
->  	.probe	=3D mtk_vcodec_probe,
->  	.remove =3D mtk_vcodec_enc_remove,
-> +#if IS_REACHABLE(CONFIG_MTK_VCP)
-> +	.id_table =3D mtk_vcodec_enc_ids,
-> +#endif
->  	.driver	=3D {
->  		.name	=3D MTK_VCODEC_ENC_NAME,
->  		.of_match_table =3D mtk_vcodec_enc_match,
->  	},
->  };
-
-[Severity: High]
-Does mtk_vcodec_enc_driver need system sleep PM callbacks to quiesce m2m jo=
-bs
-and close active VCP sessions before the parent mtk_vcp_suspend() runs?
-
-v4l2_m2m_schedule_next_job() runs m2mops_venc_device_run() on the
-non-freezable system_wq, where it synchronously issues VCP header-encode and
-parameter-update requests that can race with parent suspend:
-
-CPU0 (suspend)                    CPU1 (system_wq)
-mtk_vcp_suspend()                 m2mops_venc_device_run()
-                                    mtk_venc_encode_header()
-                                      mtk_vcp_venc_encode_header()
-  mtk_vcp_halt_and_reset(vcp)       ...
-  clk_bulk_disable_unprepare()        <-- races with active VCP request
-
-Even when idle during suspend, an open VCP session keeps the SMI LARB power=
-ed
-and vcp->codec_active set.  After resume, mtk_vcp_venc_live() permanently
-returns false so operations fail with -EIO while blocking other VCP users
-until the fd is closed.  Adding sleep callbacks via pm_sleep_ptr()/pm_ptr()
-to call v4l2_m2m_suspend() and close active sessions (like
-mtk_vcp_video_suspend() in mtk-vcp-vdec.c) would handle this.
-
-> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_en=
-c_drv.h b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv=
-.h
-> index 0cddfa13594f5..f2d3e1b1aa506 100644
-> --- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
-> +++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h
-
-[ ... ]
-
-> @@ -194,6 +196,7 @@ struct mtk_vcodec_enc_dev {
-> =20
->  	struct v4l2_m2m_dev *m2m_dev_enc;
->  	struct platform_device *plat_dev;
-> +	struct device *dma_dev;
->  	struct list_head ctx_list;
->  	struct mtk_vcodec_enc_ctx *curr_ctx;
+> +config SND_SOC_MT6338
+> +	tristate "MediaTek MT6338 analog microphone codec"
+> +	depends on I2C
+> +	select REGMAP_I2C
+> +	help
+> +	  Enable support for the MediaTek MT6338 audio codec, found on
+> +	  boards with the MediaTek Dimensity 9000 (MT6983). Only analog
+> +	  microphone capture is supported: the codec returns it to the AFE
+> +	  of the SoC over the MTKAIF interface.
 
 [Severity: Low]
-Is @dma_dev missing from the kernel-doc comment for struct
-mtk_vcodec_enc_dev?  That triggers a W=3D1 kernel-doc warning.
+Should SND_SOC_MT6338 also be added to the imply list under
+SND_SOC_ALL_CODECS alongside the other MediaTek codecs?  Without it,
+COMPILE_TEST builds that rely on SND_SOC_ALL_CODECS will not compile
+mt6338.c.
 
-> diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c=
- b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
+Also, the new entries in Kconfig and Makefile are placed between MT6358
+and MT6359 instead of before MT6351.
+
+> diff --git a/sound/soc/codecs/mt6338.c b/sound/soc/codecs/mt6338.c
 > new file mode 100644
-> index 0000000000000..d640e5c189313
+> index 0000000000000..296920e397485
 > --- /dev/null
-> +++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vcp_if.c
+> +++ b/sound/soc/codecs/mt6338.c
 
 [ ... ]
 
-> +static int venc_vcp_set_param(void *handle, enum venc_set_param_type typ=
-e,
-> +			      struct venc_enc_param *param)
-> +{
-> +	struct venc_vcp_instance *inst =3D handle;
-> +	struct mtk_vcp_venc_settings settings;
-> +	u32 value;
+> +	/* 50 kHz DCC clock and the board's 2.7 V microphone bias. */
+> +	{ MT6338_DCCLK1_CFG1, 0xff, 0x20 },
+> +	{ MT6338_DCCLK1_CFG0, 0xef, 0x61 },
+> +	{ MT6338_DCCLK1_CFG2, BIT(4), BIT(4) },
+> +	{ MT6338_MICBIAS_PULL, BIT(0), BIT(0) },
+> +	{ MT6338_MICBIAS0_CFG, 0xff, 0x10 },
+> +	{ MT6338_MICBIAS0, 0x7d, 0x71, 1000 },
 > +
-> +	switch (type) {
-> +	case VENC_SET_PARAM_ENC:
-> +		settings =3D (struct mtk_vcp_venc_settings) {
-> +			.format =3D param->input_yuv_fmt,
-
-[ ... ]
-
-> +		};
-> +		inst->planes =3D (settings.format =3D=3D VENC_YUV_FORMAT_NV12 ||
-> +				settings.format =3D=3D VENC_YUV_FORMAT_NV21) ? 2 : 3;
-> +		inst->prepend_header =3D false;
-> +		return mtk_vcp_venc_setup(inst->session, &settings);
+> +	/* AIN0 to left PGA, 12 dB gain, then left ADC. */
+> +	{ MT6338_LEFT_PGA, 0xc7, MT6338_PGA_ENABLE | MT6338_PGA_DCC |
+> +				 MT6338_PGA_PRECHARGE, 1000 },
 
 [Severity: Medium]
-Can an unvalidated param->input_yuv_fmt of 0 reach VCP firmware and set
-inst->planes to 3 for a 1-plane OUTPUT buffer?
+Should the 2.7 V MICBIAS0 voltage be configured from Devicetree rather
+than hardcoded in mt6338_ain0_settings[]?  Because the driver matches the
+generic mediatek,mt6338 compatible string, applying a fixed 2.7 V bias can
+overdrive or damage lower-voltage microphones on other MT6338 boards.
+mt6357_parse_dt() handles this via mediatek,micbias0-microvolt.
 
-vidioc_venc_s_fmt_out() calls mtk_venc_find_format(), which searches
-capture_formats before output_formats without checking queue direction.
-Userspace can set V4L2_PIX_FMT_H264 (num_planes =3D 1) on the OUTPUT queue,
-causing mtk_venc_set_param() to leave param->input_yuv_fmt as 0.
+Likewise, hardcoding the 12 dB left PGA gain in the power-up table
+prevents userspace from adjusting capture gain through ALSA controls.
 
-venc_vcp_set_param() then passes format 0 to mtk_vcp_venc_setup() and
-defaults inst->planes to 3, so venc_vcp_encode() submits zeroed dma_addr and
-size entries for planes 1 and 2, risking IOMMU faults or a VCP
-halt-and-reset.  Validating input_yuv_fmt with a switch in
-venc_vcp_set_param() (returning -EINVAL otherwise) and filtering formats by
-queue direction would prevent this.
+[ ... ]
+
+> +	{ MT6338_LEFT_ADC, 0x7f, 0x46 | MT6338_ADC_ENABLE, 500 },
+> +	{ MT6338_LEFT_PGA, MT6338_PGA_PRECHARGE, 0 },
+
+[ ... ]
+
+> +		while (codec->applied < ARRAY_SIZE(mt6338_ain0_settings)) {
+> +			unsigned int index =3D codec->applied;
+> +			const struct mt6338_setting *setting =3D &mt6338_ain0_settings[index];
+> +
+> +			ret =3D regmap_read(codec->regmap, setting->reg, &codec->saved[index]=
+);
+> +			if (ret)
+> +				break;
+> +			++codec->applied;
+> +			ret =3D regmap_update_bits(codec->regmap, setting->reg,
+> +						 setting->mask, setting->value);
+> +			if (ret)
+> +				break;
+> +			if (setting->delay_us)
+> +				fsleep(setting->delay_us);
+> +		}
+> +		if (!ret)
+> +			return 0;
+> +	} else if (!codec->applied) {
+> +		return 0;
+> +	}
+> +
+> +	while (codec->applied) {
+> +		unsigned int index =3D --codec->applied;
+> +		const struct mt6338_setting *setting =3D &mt6338_ain0_settings[index];
+> +		int restore;
+> +
+> +		restore =3D regmap_update_bits(codec->regmap, setting->reg,
+> +					     setting->mask, codec->saved[index]);
+> +		if (!ret)
+> +			ret =3D restore;
+> +	}
+
+[Severity: Medium]
+Does the reverse restore loop re-enable MT6338_PGA_PRECHARGE on every
+power-down?
+
+Because MT6338_LEFT_PGA appears twice in mt6338_ain0_settings[], the
+regmap_read() before the second entry saves the intermediate value written
+by the first entry, with MT6338_PGA_PRECHARGE set.  On SND_SOC_DAPM_POST_PM=
+D,
+the reverse loop writes MT6338_PGA_PRECHARGE back to 1 while the PGA and
+ADC are still active and keeps it asserted until the earlier entry is
+restored.
+
+Precharge is a power-up transient step that mt6358_amic_disable() keeps
+cleared during shutdown; re-enabling it during teardown risks pop/click
+noise and leaves it latched if the later restore of MT6338_LEFT_PGA fails.
+
+[ ... ]
+
+> +static const struct snd_soc_component_driver mt6338_component =3D {
+> +	.dapm_widgets =3D mt6338_widgets,
+> +	.num_dapm_widgets =3D ARRAY_SIZE(mt6338_widgets),
+> +	.dapm_routes =3D mt6338_routes,
+> +	.num_dapm_routes =3D ARRAY_SIZE(mt6338_routes),
+> +};
+
+[Severity: Low]
+Should mt6338_component set .endianness =3D 1?  Without it,
+snd_soc_component_register() does not populate big-endian PCM formats and
+simple_component_is_codec() will not recognize MT6338 as a codec component
+in simple-audio-card or audio-graph-card.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-vcp-=
-v1-0-29d691be3039@yahoo.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-audi=
+o-v1-0-686258d9d0d8@yahoo.com?part=3D9
