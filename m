@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157421;
-	b=XqnFn1ji6nW7i2taC7mfQUhlyB3n2fPs7WYfnN01WJu82zb8xM+HJze+C1vuPmpUPqON
-	 OfN7MET8SCf1Ij5qe10hFfaWG1iePv6UgMzwGNHuOhjAjXtPGLusy2faVM8NZq0w9Rz0R
-	 OSAeA2Tpcidq5Ug4DTYS//hsC1H9iGokZ9uj4NsK4KbS3JPHDRwBGwsYLVX6uAH/p1qIv
-	 QMvfYwa0h6cls3wetIhgwnN3jvN3Cs5mE2dkqRjYVgSUqgu02Iq6XEhSUwxoSSq9Tg6bz
-	 0MRHvhL6L7QbEUhj8TU3b7JQQh4Ax6Cjsmwxou7OdWsDbLiS8cTFiMXxeCWpYDwPZqA==
+	t=1797157560;
+	b=niKWWzuHqlJ+V5jA8HkhdKvbb1myis4F2ERf4PYuJko+pNpQUqLbMUpuwl1oKYrEIWgx
+	 8V9xOdlb426Pw0tmpJCjD/qR1OycuVv+vb9F4635EVUcRv0K9vNDhtQgaVQF+rsbgG+HE
+	 kWt+FHxSMhoBO/lrGWE+QWe6+BwLp8R15DpYWKDwuksNSyPLv+DK6Yn0LxVLPzTCxUvUZ
+	 GMeinffknvqjSqbqOb4zV8W+ETTdDjdOby2SliC/7QBThB7wFk4KV26SfVpHu+tiyPIab
+	 dT+N0Jf54VRBUeKQ4IYNwi7My+gbTxIujPS/9xtwqk0gru13IuPWMuJuJaoap1hrClg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157421;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BuFdVgPFE25wckZ2hrd8W1yUKeyxz2x92J/bmDrEUmo=;
-	b=bcqH3E1d1F6vQOP7IgUSydSaJpbMrXIdG7nwW3Gi5dFxvPVPC8a5IgZgB78zPCafhBQq
-	 OUfqLR9tVXty0DN2Fd0ijl9Jd563oBSwXu7GDWoFTb0GD5OFaZRoLtrH6WrWPLPWiRXOw
-	 PtnW08AqFZhkJby0lGXYp3o8O7RlDwyAmLsu+RRMCflQUVsbYCB2+E2gr+HKrchViskIb
-	 QASMaGOnplveGFOOjF4EDaaSKoJXLEQ5VI3k8xZx3eZr/OCE4kvRubtYgDUUec7enNq9+
-	 J542O+lfkSlYWq64DXdLQLOR1/8fuDlKyoNdk2fj/XgxH6yVUVzHphJamHYDhHph9UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
+	b=w9tLzwyS5+p6MHrLGkl9lvQK2ZtAghNdrg5nbckWgrw0gSb4vJFvA6YJtxoBEEQCCIqY
+	 /TcuAHk0hrSsdNfsTexL/dEcEuReiQI+4s5+Vfu5Gvgujq1qNF9ymF0OJ7bKoTaE70tLG
+	 vzpkCNxp/WP7sKCFpz8MkYl9MM+68GKLWXZcSVulPo73Ky+3QbncM0HqyNX5K/IQ4o7kY
+	 duVMCJqmztfX53+ddWMGXZPiCVqCT9K5YJe2KHt4env+TA4HJ5CQt8QiDPX5rCk7mTDen
+	 DLQ33KeTo3ool35RyQ6GyAMfy4mDbdzwjQ2B5J8kLVSz5q0s5PFSd2hTI0i0alTHHhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCBz50oe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=mswin.me;
+	spf=none smtp.mailfrom=mswin.me;
+	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tfzwcPsY;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E04C606A682;
-	Sun, 13 Dec 2026 10:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB22E606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB22E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCBz50oe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F62D1F00936;
-	Sun, 13 Dec 2026 10:23:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157420;
-	bh=BuFdVgPFE25wckZ2hrd8W1yUKeyxz2x92J/bmDrEUmo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UCBz50oeqb/0D7slgNZg7nTP0pS88l59O8tja8Bw87GBVpwDZUbxjYlbD5Cp+5VR5
-	 B6TTwNy2gGGtJ3yySa4GpVZKCCM1/n8OyHXhxP6WnfTS35adDcpsd16gqOGk2zt/RP
-	 uoOQBRKsPC7vi6s2Az48RGqOpTm8gRzhzAsm7h6u/PSpiuxa7fsi5lo7ZoR+ZfFO9U
-	 WczVpC7UITKNzi98KtpQIMcZEYbfJEWFwzt5aSXvWvG0YpZaemN9a59u4djv73ZwFW
-	 E11rlCkdEWKJ9JHoQ8kgoBSPrAZKjcC+N3WaWxFDOgxjwZkt6ZG6rVAmSc9WI2OmJi
-	 f0W4eAqxnNb/g==
-Message-ID: <sashiko-outbox-266631@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 14/22] drm/meson: add a driver for the T7 VPU and
- HDMI TX
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261213100421.907799-15-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-15-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tfzwcPsY
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55ca0025c1so439651566b.0
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:25:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797157558; x=1797762358; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
+        b=tfzwcPsY4uJoT8WCRUoQgkKh9aYdoHcOhHXKrB4oRC/UbdEvH8pxU//AJhssTqo6Je
+         iFLNI9G9RdIvrmsy3fgEtaJ3LTYtkCJq3+aRsj1niHn1650emanUN6gB5qI9S0akb496
+         yoL3BXWsOQwgOV2qrKz5N1iitChRHRW/l8uH6zQ52cqFv7dIJlVNdUnzqKdY5hVHc59R
+         qDqR7By4Ohjz8dlGJiu33MQBzORZpqscfgIj3ucFjZ0Njkcu+38hiUBFvPW/gh1eugIo
+         1MhPDLAoMGbypisgBfBXpkzTUovRZVWknvGAspU1PVCEDaWRUpisZtY5qCRCkjlYnGs/
+         gv8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157558; x=1797762358;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IauKeMc/zu+SOczeApH+XHMR3mSEtsGzawhHqLJrSHI=;
+        b=psEkB9xSVyEdAZOHiSYr+2wRaVcSjDWzNatfwdsoAyOeH5Qdqmu/hRc5teGwbwRfYM
+         9KLWwXso25Upz0HWu3u3ekldBOZBrjJ93jVuF23AuRsquWxnu3OLJTuvnS7UzNe6X9nN
+         PrVHNTjJ5kTjz+Ar1pDTtV2SRDdoRiSmo/69sux/8LgJjacAm7tUM1AdDeG/glkvq8M5
+         LwKbbwwwDqCckWdQWgK8AbVVhTER0f1gmfBKaV11v7vhajpp1eIhgnM2c1u3jru8k/9B
+         ZvOIjNA+e75pS4KtsPSzNxhEXUnG4qXAolOYnVa9aLHZYmbD+ek3pUh/z1gRTh6jLFQy
+         YKNw==
+X-Forwarded-Encrypted: i=1; AL+hErELXAL1hYIs5NoWG7iGPVJyAaOCvDihhAik+vuAuNiTU1d6gCJKon1mL096e1adwXsV+sjU93KL1iri@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdqwsdRRwufwdYv9USO+KY2pCciYQhGQphYptliU88PDs7Dsz6
+	91U5naRzN2TS4rMX7/2/7qHzmBRzjpzagq/ATAVU3Xft9RQhOQC6QP/BF0TCWRAm6bY=
+X-Gm-Gg: AZFdTZf1D6RzAIi/mCQ/ZCI+dhcVxiW/vjk86g+6NbIZaP+V93RRYOb/HVnfZ5mXP9d
+	mXQgpmHwuwhfzV+m3hW+XNS0Iz4yJ2FYHzcMJR9r4ymmL32SjbcuSXVUgwjPwwHcNIw4BzBCJ9P
+	pGYjHaZd+oiCoLBbD7i3FpiINuWYRgDxGjBtqYrA8fUYMRDct79VvVw6nfe1ly2ruTW6C5V7EKE
+	6lmGLdCdBQaNE3l0sT+f/Xle3wEkLuXg2NCNFT8dPx6ljjNpO1Mm+mX5rOz+QGrTw87x0/8TrUs
+	itymZC/s8imeD8XNH5xaRAKCo6kIEcUR9rnNoAk70gDSbluHpOmYhUQnc/DjZErKdHZ3NKtV/aI
+	+hAjwF2ylNXh2+rvJrtFlKDnKSLKhiS5uGMc+UgFix8cqQFRXULQ0EMxlon6hv1y/H1SFNo85oo
+	cGD4oYrFcio60pzRy4FWi8Uzo0V6Wlnxc+ZpdKACD/Ko6l7oZJddZA+Go35MLF4tiBLS2Pvgxqh
+	359NpsjKWxcvBXo/+OF3m/OPOJN56H7Elpws2lpJRBbxJUYPDXIySfhvRBAOPF51KWdt5keF/rD
+	Y6XzHyhJi38t2I893eVh5cxo
+X-Received: by 2002:a17:906:730f:b0:c55:78a0:cf5 with SMTP id a640c23a62f3a-c55f39aef10mr195321666b.36.1797157557909;
+        Sun, 13 Dec 2026 02:25:57 -0800 (PST)
+Received: from zephyr.int.serkovo.ru ([169.40.129.30])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6811sm53230166b.49.2026.12.13.02.25.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:25:57 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lumag@kernel.org,
+	jonathan@marek.ca,
+	freedreno@lists.freedesktop.org,
+	robin.clark@oss.qualcomm.com,
+	dri-devel@lists.freedesktop.org,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Subject: [PATCH 0/2] arm64: dts: qcom: sc8180x: Correct the DSI PHY revision
+Date: Sun, 13 Dec 2026 13:25:47 +0300
+Message-ID: <20261213102549.870390-1-admin@mswin.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,404 +114,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:23:39 +0000
-
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] drm/meson: clipped src subtraction corrupts T7 OSD DMA address
-- [Medium] drm/meson: dumb_create() lacks 16-byte pitch alignment for T7
-  OSD
-- [Medium] drm/meson: missing firmware framebuffer handoff and nomodeset
-  support on T7
-- [Medium] drm/meson: missing drm_dev_enter() guards allow UAF on device
-  unbind
-- [Medium] drm/meson: t7_crtc_atomic_enable() enables vblank after clock
-  failure
-- [Medium] drm/meson: t7_plane_atomic_check() misses 12-bit pitch upper
-  bound
-- [Medium] drm/meson: missing vsync IRQ sync in CRTC disable and PM
-  suspend
-- [Medium] drm/meson: t7_crtc_mode_valid() allows vfront=3D1 exceeding
-  max_lncnt
-- [Medium] drm/meson: meson_t7_hdmi_disable() can underflow PHY
-  power_count
-- [Medium] drm/meson: t7_ddc_wait() discards start timeout and polls 4
-  ms per chunk
-- [Low] drm/meson: stray select REGMAP added to unrelated DRM_MESON
-  Kconfig
---
-
-commit c2273a7dc5db02875a0e57289df18dbc6c74eb8f
-Author: Lucas Tanure <tanure@linux.com>
-
-drm/meson: add a driver for the T7 VPU and HDMI TX
-
-This commit adds a new DRM driver for the Amlogic T7 VPU and HDMI
-transmitter, supporting OSD1 primary plane scanout, HDMI output up to
-165 MHz, infoframes, hotplug detection, and suspend/resume.
-
-> diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-> index 417f79829cf8f..ea8cb00b6d91a 100644
-> --- a/drivers/gpu/drm/meson/Kconfig
-> +++ b/drivers/gpu/drm/meson/Kconfig
-> @@ -8,6 +8,7 @@ config DRM_MESON
->  	select DRM_DISPLAY_HELPER
->  	select DRM_BRIDGE_CONNECTOR
->  	select DRM_GEM_DMA_HELPER
-> +	select REGMAP
->  	select DRM_DISPLAY_CONNECTOR
->  	select VIDEOMODE_HELPERS
->  	select REGMAP_MMIO
-
-[Severity: Low]
-Is this select REGMAP addition to DRM_MESON intentional?  DRM_MESON
-already selects REGMAP_MMIO (which implies REGMAP), and the commit
-message only describes adding the separate DRM_MESON_T7 driver.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/meson/meson_t7_drv.c b/drivers/gpu/drm/meson=
-/meson_t7_drv.c
-> new file mode 100644
-> index 0000000000000..c55f32c646d46
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/meson_t7_drv.c
-
-[ ... ]
-
-> +static int t7_plane_atomic_check(struct drm_plane *plane,
-> +				 struct drm_atomic_commit *state)
-> +{
-> +	struct drm_plane_state *ps =3D drm_atomic_get_new_plane_state(state, pl=
-ane);
-> +	struct drm_crtc_state *cs =3D NULL;
-> +	int ret;
-> +
-> +	if (ps->crtc)
-> +		cs =3D drm_atomic_get_new_crtc_state(state, ps->crtc);
-> +
-> +	ret =3D drm_atomic_helper_check_plane_state(ps, cs, DRM_PLANE_NO_SCALIN=
-G,
-> +						  DRM_PLANE_NO_SCALING, false,
-> +						  true);
-> +	if (ret || !ps->visible)
-> +		return ret;
-> +
-> +	/* The OSD takes the address and the line stride in 16-byte units. */
-> +	if (ps->fb->offsets[0] & 0xf || ps->fb->pitches[0] & 0xf)
-> +		return -EINVAL;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should t7_plane_atomic_check() also reject pitches that exceed the 12-bit
-hardware stride field?
-
-t7_osd_write() programs s->stride (fb->pitches[0] >> 4) into bits 11:0 of
-blk2_cfg_w4, so a 16-byte-aligned pitch of 65536 bytes or more passes
-validation and is silently truncated modulo 65536 (writing 0 for 65536),
-corrupting scanout.  Rejecting (ps->fb->pitches[0] >> 4) > 0xfff here
-would prevent that.
-
-> +
-> +static void t7_plane_atomic_update(struct drm_plane *plane,
-> +				   struct drm_atomic_commit *state)
-> +{
-> +	struct meson_t7_drm *t7 =3D to_t7(plane->dev);
-> +	const struct t7_osd *osd =3D t7_plane_osd(plane);
-> +	struct drm_plane_state *ps =3D drm_atomic_get_new_plane_state(state, pl=
-ane);
-> +	struct t7_osd_state *s =3D &t7->osd_next[osd->id];
-> +	struct drm_framebuffer *fb =3D ps->fb;
-> +	struct drm_rect *d =3D &ps->dst;
-> +	u32 src_x =3D ps->src.x1 >> 16, src_y =3D ps->src.y1 >> 16;
-
-[ ... ]
-
-> +	addr =3D drm_fb_dma_get_gem_addr(fb, ps, 0);
-> +	addr -=3D src_y * fb->pitches[0] + src_x * fb->format->cpp[0];
-
-[ ... ]
-
-> +	s->addr =3D addr >> 4;
-
-[Severity: High]
-Can subtracting src_x and src_y from drm_fb_dma_get_gem_addr() corrupt
-the OSD DMA base address when a plane is clipped at the left or top edge?
-
-drm_fb_dma_get_gem_addr() offsets obj->dma_addr by the unclipped
-ps->src_x and ps->src_y, whereas src_x and src_y here come from the
-clipped ps->src.x1 and ps->src.y1.  Because
-drm_atomic_helper_check_plane_state() clips before checking
-can_position, a plane with negative crtc_x or crtc_y whose clipped dst
-still covers the CRTC passes validation with ps->src.x1 > ps->src_x or
-ps->src.y1 > ps->src_y.
-
-Subtracting the larger clipped offset moves addr before the GEM buffer
-(or underflows it), so s->addr =3D addr >> 4 programs an out-of-bounds
-DMA address and causes the OSD to read physical memory preceding the
-buffer.  Computing addr directly from
-drm_fb_dma_get_gem_obj(fb, 0)->dma_addr + fb->offsets[0] would avoid the
-round-trip subtraction.
-
-[ ... ]
-
-> +static void t7_crtc_atomic_enable(struct drm_crtc *crtc,
-> +				  struct drm_atomic_commit *state)
-> +{
-
-[ ... ]
-
-> +	t7_vpu_write(t7, ENCP_VIDEO_EN, 0);
-> +	t7_vpu_write(t7, ENCI_VIDEO_EN, 0);
-> +	if (meson_t7_hdmi_set_clk(t7, m, conn_state->hdmi.tmds_char_rate))
-> +		drm_err(&t7->drm, "HDMI clocks failed\n");
-> +	t7_encp_set_timing(t7, m);
-
-[ ... ]
-
-> +	t7_vpu_write(t7, ENCP_VIDEO_EN, 1);
-> +	if (meson_t7_hdmi_phy_on(t7))
-> +		drm_err(&t7->drm, "HDMI PHY power on failed\n");
-> +
-> +	drm_crtc_vblank_on(crtc);
-> +}
-
-[Severity: Medium]
-If meson_t7_hdmi_set_clk() fails here, does calling drm_crtc_vblank_on()
-cause every subsequent atomic commit to time out?
-
-On error, meson_t7_hdmi_set_clk() leaves t7->vid_clks (including
-cts_encp) disabled, so ENCP cannot generate vsync interrupts.  Calling
-drm_crtc_vblank_on() anyway makes drm_crtc_vblank_get() succeed in
-t7_crtc_atomic_flush() instead of taking its immediate-completion
-fallback, stalling drm_atomic_helper_wait_for_flip_done() for 10 seconds
-on this commit and every later commit until the CRTC is disabled.
-
-> +
-> +static void t7_crtc_atomic_disable(struct drm_crtc *crtc,
-> +				   struct drm_atomic_commit *state)
-> +{
-
-[ ... ]
-
-> +	drm_crtc_vblank_off(crtc);
-> +
-> +	t7_osd_disable(t7, &t7_osd1);
-> +	t7_vpu_write(t7, VPU_HDMI_SETTING, 0);
-> +	t7_vpu_write(t7, ENCP_VIDEO_EN, 0);
-> +	meson_t7_hdmi_disable(t7);
-
-[Severity: Medium]
-Can an in-flight t7_vsync_irq() race with CRTC teardown and system
-suspend because vsync_irq is never synchronized?
-
-t7_crtc_funcs does not implement .sync_vblank, so drm_crtc_vblank_off()
-returns without waiting for an already-running t7_vsync_irq() on another
-CPU, and t7_pm_suspend() only disables hpd_irq:
-
-CPU0                                CPU1 (<hardirq>)
-                                    t7_vsync_irq()
-t7_crtc_atomic_disable()
-  drm_crtc_vblank_off()
-    t7_disable_vblank()
-  t7_osd_disable()
-  meson_t7_hdmi_disable()
-    clk_bulk_disable_unprepare()
-                                      t7_vpu_read(VPU_VENCP_STAT)
-                                        <-- unclocked MMIO read
-
-During a modeset, an unsynchronized t7_vsync_irq() also races with the
-unlocked write to t7->vsync_limit in t7_crtc_atomic_enable() and the
-unlocked t7->osd_hw_on update in t7_osd_disable().  Implementing
-.sync_vblank with synchronize_irq(t7->vsync_irq) would close these
-races.
-
-[ ... ]
-
-> +static enum drm_mode_status t7_crtc_mode_valid(struct drm_crtc *crtc,
-> +					       const struct drm_display_mode *m)
-> +{
-> +	if (m->flags & DRM_MODE_FLAG_INTERLACE)
-> +		return MODE_NO_INTERLACE;
-> +	if (m->flags & DRM_MODE_FLAG_DBLSCAN)
-> +		return MODE_NO_DBLESCAN;
-> +	if (m->flags & DRM_MODE_FLAG_DBLCLK)
-> +		return MODE_BAD;
-> +	/* t7_encp_set_timing() needs these minimum front porches. */
-> +	if (m->hsync_start - m->hdisplay < 6)
-> +		return MODE_HBLANK_NARROW;
-> +	if (m->vsync_start - m->vdisplay < 1)
-> +		return MODE_VBLANK_NARROW;
-> +
-> +	return MODE_OK;
-> +}
-
-[Severity: Medium]
-Does allowing a 1-line vertical front porch here break vertical DE
-timing in t7_encp_set_timing()?
-
-When vfront is 1 (as in standard VESA DMT modes such as 800x600@60Hz
-and 1280x1024@60Hz), t7_encp_set_timing() computes
-de_v_end =3D vtot - (vfront - 1) =3D vtot and writes it to
-ENCP_DE_V_END_EVEN, which exceeds ENCP_VIDEO_MAX_LNCNT (vtot - 1).
-Either rejecting vfront < 2 (matching the hfront < 6 check) or placing
-VSO at line 0 as meson_venc_hdmi_get_dmt_vmode() does would keep
-ENCP_DE_V_END_EVEN within range.
-
-[ ... ]
-
-> +static int t7_connector_detect_ctx(struct drm_connector *connector,
-> +				   struct drm_modeset_acquire_ctx *ctx,
-> +				   bool force)
-> +{
-> +	struct meson_t7_drm *t7 =3D to_t7(connector->dev);
-> +	enum drm_connector_status status;
-> +	int ret, idx;
-> +
-> +	if (!drm_dev_enter(&t7->drm, &idx))
-> +		return connector_status_disconnected;
-> +
-> +	status =3D meson_t7_hdmi_hpd(t7) ? connector_status_connected :
-> +					 connector_status_disconnected;
-> +	drm_dev_exit(idx);
-> +
-> +	/*
-> +	 * Always run the hotplug helper: a monitor can be replaced within
-> +	 * the debounce time, with no visible status change.
-> +	 */
-> +	ret =3D drm_atomic_helper_connector_hdmi_hotplug(connector, ctx, status=
-);
-> +	return ret =3D=3D -EDEADLK ? ret : status;
-> +}
-
-[Severity: Medium]
-Can calling drm_dev_exit() before
-drm_atomic_helper_connector_hdmi_hotplug() cause a use-after-free on
-device unbind?
-
-All hardware resources (t7->cor, t7->vpu, clocks, and PHY) are
-devm-managed and freed when t7_remove() returns, even while open DRM
-file descriptors keep struct meson_t7_drm alive:
-
-CPU0                                CPU1
-t7_connector_detect_ctx()
-  drm_dev_enter()
-  meson_t7_hdmi_hpd()
-  drm_dev_exit()
-                                    t7_remove()
-                                      drm_dev_unplug()
-                                      devres_release_all()
-                                        /* frees t7->cor, unmaps MMIO */
-  drm_atomic_helper_connector_hdmi_hotplug()
-    ... -> t7_read_edid_block()
-      cor_wr(t7, LM_DDC_IVCTX, ...)  <-- use-after-free
-
-The same missing drm_dev_enter()/drm_dev_exit() protection affects
-t7_connector_read_edid() (also reachable via sysfs status_store() ->
-force_ctx), t7_connector_tmds_char_rate_valid(), and the CRTC atomic
-and vblank callbacks.
-
-[ ... ]
-
-> +static const struct drm_driver t7_drm_driver =3D {
-> +	.driver_features =3D DRIVER_GEM | DRIVER_MODESET | DRIVER_ATOMIC,
-> +	.fops =3D &t7_fops,
-> +	DRM_GEM_DMA_DRIVER_OPS_WITH_DUMB_CREATE(drm_gem_dma_dumb_create),
-> +	DRM_FBDEV_DMA_DRIVER_OPS,
-
-[Severity: Medium]
-Will dumb buffers fail t7_plane_atomic_check() on displays whose line
-stride is not naturally 16-byte aligned, such as 1366x768?
-
-drm_gem_dma_dumb_create() calls drm_mode_size_dumb() with
-hw_pitch_align =3D 0, so a 1366-pixel framebuffer gets an unaligned pitch
-(5464 bytes at 32 bpp) that t7_plane_atomic_check() rejects with
--EINVAL.  Providing a custom dumb_create callback using
-drm_mode_size_dumb(drm, args, 16, 0) and
-drm_gem_dma_dumb_create_internal() (like meson_dumb_create()) would
-guarantee the 16-byte alignment.
-
-[ ... ]
-
-> +	t7_hw_init(t7);
-> +
-> +	ret =3D t7_kms_init(t7);
-
-[Severity: Medium]
-Should t7_probe() call aperture_remove_all_conflicting_devices() before
-t7_hw_init() to hand off from firmware framebuffer drivers?
-
-If U-Boot exposes a simple-framebuffer node, simpledrm or simplefb will
-remain bound while this driver reprograms the VPU and HDMI TX, breaking
-console handoff.
-
-Similarly, registering the driver with drm_module_platform_driver()
-instead of module_platform_driver() would honor the nomodeset kernel
-parameter via drm_firmware_drivers_only().
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/meson/meson_t7_hdmi.c b/drivers/gpu/drm/meso=
-n/meson_t7_hdmi.c
-> new file mode 100644
-> index 0000000000000..e9eeb4c0f4205
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/meson_t7_hdmi.c
-
-[ ... ]
-
-> +void meson_t7_hdmi_disable(struct meson_t7_drm *t7)
-> +{
-> +	phy_power_off(t7->phy);
-> +	if (t7->vid_clks_on) {
-> +		clk_bulk_disable_unprepare(T7_NUM_VID_CLKS, t7->vid_clks);
-> +		t7->vid_clks_on =3D false;
-> +	}
-> +}
-
-[Severity: Medium]
-Can calling phy_power_off() unconditionally underflow phy->power_count?
-
-If meson_t7_hdmi_phy_on() fails in t7_crtc_atomic_enable() (or the
-early return on NULL connector is hit), phy_power_on() does not
-increment phy->power_count.  A later CRTC disable then decrements
-phy->power_count from 0 to -1, does an unbalanced runtime PM put and
-regulator disable, and causes the next phy_power_on() to skip
-phy->ops->power_on() because power_count is no longer 0.  Tracking PHY
-state with a flag like t7->vid_clks_on would prevent the imbalance.
-
-[ ... ]
-
-> +/* Wait for the DDC engine to start, then to finish the transfer. */
-> +static int t7_ddc_wait(struct meson_t7_drm *t7)
-> +{
-> +	unsigned int st;
-> +
-> +	/*
-> +	 * A short transfer can end before the first read, so a timeout
-> +	 * while waiting for the start is not an error.
-> +	 */
-> +	regmap_read_poll_timeout(t7->cor, DDC_STATUS_IVCTX, st,
-> +				 st & DDC_STATUS_BUSY, 20, 4000);
-> +	return regmap_read_poll_timeout(t7->cor, DDC_STATUS_IVCTX, st,
-> +					!(st & DDC_STATUS_BUSY), 50, 100000);
-> +}
-
-[Severity: Medium]
-Does discarding the return value of the first regmap_read_poll_timeout()
-cause a 256 ms polling storm and mask DDC transfer failures?
-
-Whenever DDC_STATUS_BUSY is not observed as 1 (such as a DDC NACK on a
-disconnected sink or preemption before the first read), the first poll
-spins for the full 4 ms with 6-20 us usleep_range() wakeups, and the
-second poll then returns 0 immediately.  Across 16 8-byte chunks per
-EDID block this stalls for 64 ms while holding t7->tx_lock and DRM
-modeset locks, and because t7_read_edid_block() returns 0 with stale
-non-zero FIFO bytes, edid_block_read() runs all 4 retries (256 ms
-total).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213100421.9077=
-99-1-tanure@linux.com?part=3D14
+Content-Transfer-Encoding: 8bit
+
+On the Huawei MateBook E Go 2022 LTE, both DSI hosts bound but the
+panel displayed noise. Selecting the v4.0 PHY configuration restored
+readable 1600x2560 scanout at 60 Hz. A probe-time PLL warning remained.
+
+The generic PHY binding already covers this configuration, but the
+SC8180X MDSS binding restricts both PHYs to the v4.1 compatible.
+Patch 1 updates that binding and its example while keeping the old
+value as deprecated. Patch 2 switches both PHY nodes to v4.0 without
+enabling them. Can both patches go through the Qualcomm tree after
+DT and display review?
+
+The visual comparison used local overlays on Ubuntu mainline v7.4-rc3.
+A separate RAM boot on linux-qclaptops b46f2b89ca3d used patch 2
+unchanged, with both board PHY overrides removed. The live DT showed
+the v4.0 compatible on both PHYs. DRM reported DSI-1 connected and
+enabled with an active 1600x2560 mode at 60 Hz. This second run had
+no independent visual check.
+
+Host checks covered the binding and the Primus and Flex 5G DTBs.
+Neither board enables these DSI paths.
+
+An OpenAI coding assistant compared the sources and hardware records,
+prepared these changes and messages, and ran the host checks and
+the automated RAM boot.
+
+base-commit: 90a44fb36062b767370792952417b1bf5ba729dd
