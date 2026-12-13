@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200611;
-	b=hd/OsQrmGNr1UOU3JZEykhxU3RMC7swawdZOChSH99kzCBvm6GtpT57KTu1mFCMbTsMv
-	 qtJod9VvfJPJVbVsEHqHCP75DyZDp5GlZvp0mWOd7P5rd6351KnNk9HLtDiUds5ogPmCG
-	 ORHakIIPQhNb+Gp59nc1zx2JWPWyIghrrGVL28p9eDdQGi+mj+65ndmEQS/yPlG7I6++D
-	 AbNzmTFqQv95H5LqCWLeJ83jdrKfENdRJcGCMFQsnq9XaflutA348c+l4s5JyQrBsdMAb
-	 1rZnZu6MRw2SnC/ElYKIqJQK+cl86nO9pv/QUrT/aE563cfo2SyuRXVdojQvKmKRQ2Q==
+	t=1797200792;
+	b=pz4oyFtSLmqrfi7+3dsp19NtO+sIsoeMTlY8iXM/xN8PUuSgwcVJkO2TXXeScMRfiGjY
+	 F9FDPvo7RsI5SHwDxQJ7E1IcrzlZogpKGuh1nASQftzqj2KWJ6e/zbwlYLPYeTyh79J1S
+	 dAN+uCzgKgYgYJmxDOfihsSSd5ZxHhFKTheFYDqbq52CpG9W1p2op8pGANA5W4MzxwIEL
+	 dX+HsocctHwmA2i295fFQrKbrAhH2GP8ImsSqd3SS0GNJXHnoZ4qwLtlrd/UV98fkOoGE
+	 eEupgmbx48l/fiVTOYq2nYorawNtHYAkJ+aQa2LvaPMCqAXmIryN+5HghhJ0xIqsQQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200611;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=yws6w4c7OEZiF8MHZPuoMjSkw2ASuCTIW79DEI9MhaY=;
-	b=yie3spWP1keGx2TJCpeynVBd9cB9PU4NgLGDUzCp/XgwwRhgg9ivWYZLPhk9c/WIp3x2
-	 P0HuG+fc7+rk0RdRbURTHwpMU/aK4yTZwlix7vRV8cRctRyBV+9HvSbThHhzeIYR5Dalo
-	 9qVsVoPOuIQ558EVBVt5CTgkPsDKy8pWfpXJ8W2jdhbOxp6f6qRkpL63i6LCGaV6yzOiW
-	 DOEn66SDXyvtTDEb4uCWsRP9L/vjNQ6eCpnxn0o/A6CqKMZ5CpVGUcmTYqZldoeo20yom
-	 WLneM/iADaXNYeNRAIYk7i3s8ZgUOJVEKE4n6cl6hgFRhxOk5mCGbE3HfchJqwMphcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200792;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HmHr9/TnKrRfh8/wofOI12pAb0UJr6UOHaZCPtom5dY=;
+	b=rirTkPLpPu9yrlZeeCqmseePeXLtLE0iqj1v85bKzMjygSnUKYp7JBM00BJ1hIMKlYoK
+	 PB8uni1qxs/BpyBJe1c0WNxBp7GpkTrzT/QzJsnMDbOEdEcqQTJMtX2K/WBmN+2BonvT9
+	 aB3lD3KG+6LJjZliKjjBi7idS0pZ+jmWhCE8/QmtuQ4aeztgcXOURfVuPBj1RCgF2rkmO
+	 kELuxK3ImYgGwukJQ1LIAq8uz+tNf1ca0J1RXVo12wKqNcPuIyjQpmuDjXNH7Uff2PRBV
+	 G8U0XeGYkZeva04g+xRa54PUJE3I50B5bispiXacW0LG0EUJ+UTFOgfdrEi4vf9EZ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UD2AEDDg;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvx2uVzZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E80606A31D;
-	Sun, 13 Dec 2026 22:23:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E80606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A3606A32F;
+	Sun, 13 Dec 2026 22:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UD2AEDDg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yw
-	s6w4c7OEZiF8MHZPuoMjSkw2ASuCTIW79DEI9MhaY=; b=UD2AEDDgQpJanHy3QE
-	1TbLK0lrOxgDEvb+DKMlV/K5obI9mcm2ROWa8LFUakyf8v8wFsu3raOGe1kARufs
-	V2BNtCVrffJYXhUy+//xHbFC2pJk4TRxqJK98bI5iXBiJzLzw5NXxlCqDjbCPh3P
-	tvoy+nF2vIts1xySl3YnFcEvk=
-Received: from localhost (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3H2PTGh9rSS3gOA--.3859S2;
-	Mon, 14 Dec 2026 06:23:16 +0800 (CST)
-From: Yong Zhang <zy349931@163.com>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yong Zhang <zy349931@163.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: reparent the DSI link clocks at runtime
-Date: Mon, 14 Dec 2026 06:23:14 +0800
-Message-ID: <20261213222314.29076-1-zy349931@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-267349@kernel.org>
-References: <sashiko-outbox-267349@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvx2uVzZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C861F01567;
+	Sun, 13 Dec 2026 22:26:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200791;
+	bh=HmHr9/TnKrRfh8/wofOI12pAb0UJr6UOHaZCPtom5dY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jvx2uVzZXCrvW7qUZRUgu2idnWiVZRRlc6255OzjNgwwF21G3W01j0PsiF8dAYxq6
+	 gGxbhxXMyC9CRvgTceAnLIqky2Dznz6LuVvnPvxLVN47kb3dc2f5tPG1fbeWAU96cU
+	 eGX/K1cbq3vn7MPzVTk62SpiOvVb9ufIbKagqDClwjWp39mqNTFizjKbKH7enDppOl
+	 aQdApV28Npni+jSXU1hltxiUdiTLBJReonakbZLinrLriCBHtz1ge3AgG4jTQXjF50
+	 HNYzKMdTZ6SaoBbKlBwt4E9XnhxC/S93B9LvuFApwdwLqcqZDDkgpnGI5/7zwjDyWI
+	 KeZQXbir2U5JA==
+Subject:
+ Re: [PATCH net-next v2 3/4] net: dsa: b53: Allow 2.5G on BCM53134 IMP port
+From: netdev-bot+sashiko@kernel.org
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
+ jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux@armlinux.org.uk, rafal@milecki.pl,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 22:26:30 +0000
+Message-ID: <179720079024.3136.4513675757878101014@kernel.org>
+In-Reply-To: <20261209213540.409737-4-wafgo01@gmail.com>
+References: <20261209213540.409737-4-wafgo01@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,26 +67,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H2PTGh9rSS3gOA--.3859S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRM38eUUUUU
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6RReY2sfGtSb8wAA3S
 
-Hi,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The driver side and the binding are separate patches of the series and
-are not part of this review:
+Low priority / nit picks for your consideration:
 
-- "drm/msm/dsi: reparent the DISPCC link clocks at runtime" adds the
-  runtime reparenting, and
-- "dt-bindings: display/msm: dsi-controller: allow runtime reparenting"
-  (v4) allows the ten-clock form.
+- [Low] The commit message frames the change as specific to the BCM53134
+  IMP port ("Allow 2.5G on BCM53134 IMP port").
+- [Low] The commit message and the new code comment in
+  b53_phylink_get_caps() ("/* BCM53134 IMP port: 2.5G SGMII to the SoC…
 
-The DT ABI point is a deliberate trade-off: as long as the parents are
-assigned from DT, the mux update runs before the PLL is started and the
-RCG stays on the wrong parent.  Keeping the properties would keep the
-bug, so a new DTB needs a kernel with the runtime reparenting.
+--
 
-Yong
+net: dsa: b53: Allow 2.5G on BCM53134 IMP port
 
+This commit advertises 2500base-x and MAC_2500FD on the BCM53134 IMP port.
+It also makes b53_force_port_config() treat SPEED_2500 like 2000, which
+sets the 2000M override speed bit.
+
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index 4ba1b0dab1d15..5344071b2e2ac 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+> @@ -1457,6 +1457,7 @@ static void b53_force_port_config(struct b53_device *dev, int port,
+>  		reg &= ~speed2000;
+>
+>  	switch (speed) {
+> +	case SPEED_2500:
+>  	case 2000:
+>  		if (is5301x(dev) || is58xx(dev))
+>  			reg |= speed2000;
+
+[Severity: Low]
+The subject says this is for the BCM53134 IMP port. The new SPEED_2500
+case in b53_force_port_config() has no chip or port check, though. Does it
+also change how other b53 chips get programmed?
+
+On SRAB-attached 5301x/58xx switches, port 5 in SGMII mode maps to SerDes
+lane 0, and lane 0 already advertises 2.5G:
+
+drivers/net/dsa/b53/b53_serdes.c:b53_serdes_phylink_get_caps() {
+    ...
+	case 0:
+		/* It appears lane 0 supports 2500base-X and 1000base-X */
+		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+			  config->supported_interfaces);
+		config->mac_capabilities |= MAC_2500FD;
+    ...
+}
+
+In fixed-link mode, b53_phylink_mac_link_up() only changes the speed to
+2000 on 5301x/BCM58XX CPU ports:
+
+	if ((is5301x(dev) || dev->chip_id == BCM58XX_DEVICE_ID) &&
+	    dsa_is_cpu_port(ds, port)) {
+		tx_pause = true;
+		rx_pause = true;
+		speed = 2000;
+	}
+
+	b53_force_port_config(dev, port, speed, duplex,
+			      tx_pause, rx_pause);
+
+So a non-CPU port 5 with a 2500 fixed-link passes SPEED_2500 to
+b53_force_port_config().
+
+Before this patch, that hit the default case. It logged "unknown speed:
+2500" and returned without writing the override register. With this
+patch, GMII_PO_EN, GMII_PO_SPEED_2000M and GMII_PO_SPEED_1000M get
+written instead.
+
+This may well be the intended 2.5G setting. Could the commit message
+mention this change for other chips, or could the new case be limited to
+the BCM53134 IMP port?
+
+[ ... ]
+
+> @@ -1635,6 +1636,13 @@ static void b53_phylink_get_caps(struct dsa_switch *ds, int port,
+>  	if (!(is5325(dev) || is5365(dev)))
+>  		config->mac_capabilities |= MAC_1000;
+>
+> +	/* BCM53134 IMP port: 2.5G SGMII to the SoC */
+> +	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT) {
+> +		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+> +			  config->supported_interfaces);
+> +		config->mac_capabilities |= MAC_2500FD;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but the comment here and the commit message ("can run
+2.5G SGMII") both call the link SGMII. The code only advertises
+PHY_INTERFACE_MODE_2500BASEX.
+
+Phylink treats SGMII and 2500base-x as separate interface modes, and SGMII
+is not in supported_interfaces for this port. A board that sets
+phy-mode = "sgmii" on the BCM53134 CPU port would fail phylink
+validation.
+
+Could the comment and commit message say 2500base-x instead?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209213540.409737-1-wafgo01%40gmail.com
