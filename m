@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150903;
-	b=XJJaLtW+4oypOy6Nfh0fubqqNPOavI+j/ksRMS3dpYPYmkST7f82H+rihqtZxB9GjKZ4
-	 cwvaRe0hp40FIpArr7ar5Ejjd8sv36S4os2M5m/DQYP6nHGUv/CGNvR0OItrQtNni5PSe
-	 92WfSPfnWjrqao2HEuHPQE1ykrLnyPGAhwQyQXmc5fQdKJQMpjzi/MrsytQNsvbZ+tP8m
-	 3Bsa17LCh3NeK26/WA6IUbLtx1Dwy8rixSaUGt4FwNZqBzcuBQCglkJcwzKSITQEbkjLK
-	 Yoc9u3oDX0W5vtgY5sB2Op2fnhE4g6zVMDvVKyzV+3gzDFqLujAXKdNnvt39QiZLMPA==
+	t=1797150896;
+	b=1X9oz7r9u0sL7fNkHNN4Pq5yKCqtSz4wq3YUZsllcgVDgZhfWwky9mJyH4uGU07Qfcl5
+	 dWTm4iHXfx4L8L7ftFvr4HVfpODVFjvfbWpBHMgp+x71I0ArgjvNwWB7tgRtEIo6EB2xF
+	 0adu59JsvFQi/y4JCr1RyquYrXIfWt1VMIgabDiBud57fhmqlOJiXPqHi5koEOi7eh9Vs
+	 yByRv5WWzOmI1Fz3V2N2o4MPaiVSbT48fphZQ5kvm5u0F8tywTulb3ioZ8o8SEeU0YPdt
+	 RC/147snb2ZcBENcw6kKjwJX8Os6N/cMY3PHMW/Fd6fMUoG/h+UX0xlsrtYVaMZXlaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150896;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
-	b=GB1ATv5Qq1SqYMe/tL/8sTsb1ckRKJ8do02uNGUmSARiQzSD0TYGDmltcYpyWElqpk0o
-	 78bR0JQiAk314zjcck0bTHW4p1LCOCka264tr3t2yeYzPctI2AxtnTR4wQ2tgi50lDl4g
-	 LTr5nclmZkteLQY/43sGvyDsVL/CVwZWimjwnh1c4Akcrbds5uC5pn2in9itZ8QzOaEPj
-	 3ld/9kA9pwqDk/NkkT/9S1rsl5IKluXLQ8q2p7JEJ2sY5iWilEMog9vmnuTgbg/66QtLE
-	 X3qWvhlpGPoe29mc1yNG45Js55R7hp0MSoUQHO7hBtVi3sdQQzP53M6KLO1iCwDtt5Q==
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
+	b=zgGZvEPqcYOGX/z2VmcQPp4Ch+hqBdCCTAjSXPfEAQG1FKmwSNs3OWCTn4FIgvwC2si8
+	 wqaeE4J4GzHymo+1EXf6Jgzi/xyFr385GJc/NP6vG8jtiPbOkLvBcfsAYJ6Q16DQitw0l
+	 6d/IljAWDOO7lFi0j1JUFU50JYOXRswEdN0BhhgvTSTvhNjzFLvq01LwRK6BzKP0w+mBT
+	 G6zXkZm6JHCiiXkvdp2qsE/hDxzjijlJAhmAF0kK85syvVCD+4QR84ubwCcDklEnogdKY
+	 xbw8RS0PQEj7K7lqBJSUy/5AYqx1JSADDpbqIkj4RIWb0Es4mVoPoVfLWi/+KXYt7Xw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9ayFOKC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35890606B310;
-	Sun, 13 Dec 2026 08:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBA9607B56B;
+	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9ayFOKC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF9Zdcdk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150903;
-	b=I6xY0Zg6WZRx0PaWEQMuO3hWLa7Wvk9wlhcxL2dRkR2VtKLfxfnfZZ8hsC5v2o9T1MIp
-	 7plfdxs4BQz78acsJt/JL2Sd+pdBu9Nq76UUo7gRjbjFzHNAHDJBD31k+uFu7dI2w54j4
-	 5zEISI0CmHLN9baaUyjUgpyADk0jjC7b+gClmL5/3WQg4bT9+bOYatzw/nXxD6HrJXpnW
-	 f/YHb+33RqmK8ckORyfQcXHHRd+k4KnQGAV0ApXRJLnXa2ZrPnByS5qr7cIPcN6h/+d4j
-	 f9/dtOMk5go3RY2yhZsretajyGizmq0qszR0UyCewhxJCjrKBc7nLseDfHOauWalzMQ==
+	t=1797150896;
+	b=JKu04/ylXu4bHIImvNA5hQM+8YoeNYaUQGU31DEWL2RaSai93gGb4nhuNVtHD6W2/bz4
+	 /WuUgqxBUpqPoCUO7UeUE3+lBFl+8Rx0mJmUQ+DRGF84bvKNtVQIDBFG9gWO7ffz4Gk6s
+	 rU65ZZb+OSCHTgBNkUjD5VtZJnp4kcdcaPfX9cPzcDFgYECSlb24dsQB+wFf6dCJB7oHL
+	 QKMITxTKmZkVcz5SxskpIsiTX9HovmZXKFnB6b+e/NGiDLSC4tjG7tuA0j5BixDXFdziv
+	 6PIpQCTu83XJJMFSfqpdQIl4McVLjCUS0kN20BOJXJIwOzn7SYSlnU8pkiwkLzlMDIg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150903;
+	c=relaxed/relaxed; t=1797150896;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
-	b=fyB5vO1qkeEgq/Y9vY9XAtKmdUoy2t6bgSwdf1WrVuk2WEK+lFOsMTGV/9AEVA/vyPZk
-	 Fye1XjM/V+jinvzr2aFpRYWeuL7U27Teh1dvXp0idNRFSVmVq7Ta5/d0dFMKDzI78u7JX
-	 yjHXGvJNZtI2mEVVUJKnGsMxyabs8nArD/vaPISfBVsfixrFPyYw4AvYE3jqZ2f1q2jst
-	 d680sXyRunptgXzSpC7i3tB0zCldvXWXVyB9FvfywK5UWFnKFlk1odakR9ye6pEl8jupQ
-	 i+nRZJOp7dbQmKBEVsExGrNyOXEC0bHVBoyub4SgnrK+BY6g5i+MAKxcWREHNlsGGBg==
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
+	b=vbc8l7Gbz97qnWzk32VamkpNWEwDpfISd2e+KJuYTprEFuUXV6T37sh8vABpRtqsHmHN
+	 h6HM/4PPXoRDd3ucustCO69bBVHvH4Hs4el3dLRiVAGbkoNJ/h+IBnqDWzZrE0x1z6TvH
+	 fzQfnhyH94zv/ViwBBYF8E+qLCYVhgQ+Za0SwaLVqmiF7d40Jo7MJdGeHs+PTJHMngZKC
+	 lQMCFIy0asAn/XQHayvNJ6VRf6NV21mcQS8OB6lRPCpp5ryqwiWmra024QLmARD8jqeUL
+	 wSwugAaAPEfaOicv02JsWUsMhNMG23ZaSy7GTjrmybOMcDsTeHAznTjdecbQ+mSSCMw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 630311F01571;
-	Sun, 13 Dec 2026 08:34:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AFFFE1F01816;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150903;
-	bh=bhDljhgl2u3p9Lr0eOQLe+jgA2wNbJA7NfwvVlTp1G0=;
+	s=k20260515; t=1797150896;
+	bh=6BWcetSl2x/gMZX+83UuTOASbQ9vpCbUwpiZJm0GgN8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C9ayFOKCSHJxNOSj/JK3wn9idY28fBho/PCpgRJrYytu1Wry/7EjXUXZ+lhN+qqDs
-	 YbWvf+t1KVN/RwVsbJAW1CcbJp5dff4tcyLyBZir7JqP7qlOcL9pohW8+jFIghwxqe
-	 ihDxG4aCH0RXltboT46eDqqQKOkI+pSmzkRetZO74I0siYkJ+P70a2Vq/x2poYO3wF
-	 Rew0O0MZiSHo0lI886sGVFS8BBKfUeU6v73IMQI6DZFx+L5LSP4BIoxClNEDEED02e
-	 F2z/y0Vms1M4YXZ0Xm/zlG9Vf1D7thvGZbSXXowVBzVVdu9TQ8eREZa7cRHVtKZTGb
-	 w3/y3rl38EOiw==
+	b=KF9Zdcdk4zlYnS9QcEvDo7VE9cjOz/Vtook9qy4al8DPH+01zxH3VAWongAFPk1fs
+	 2Lrx20GofDrVNkN36hc6/qC+6OyxUNOjjcsRO9AIYUef4EryfFJJr00KdDaEVhJ80L
+	 WRK8PF3ZpDkkkn8lsMyJLlZetri/79ptrBLHljTabLhfcSlUHazDFmR6wQRlFwVY6x
+	 p/tWIz8xXs2/FRYGnKK2ACtNGFD6qzjqxkLdwkApYEOud2Qah+gSwEU1GeO8fKb7ud
+	 DNXOg+zMBye3iw4ELvaHiJ7Ps9uJUrxe5vq9HHKhVlrlVwjEqpp0SvNpoMjmtC1f1k
+	 jvoNNyG5Ye2nQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E71C2533CF;
-	Sun, 13 Dec 2026 08:34:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BDE4E53399;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:57 +0530
-Subject: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
+Date: Sun, 13 Dec 2026 14:04:43 +0530
+Subject: [PATCH 6/6] pmdomain: mediatek: mtk-mfg: Add MT6983
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,28 +83,37 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-In-Reply-To: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-6-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jjian Zhou <Jjian.Zhou@mediatek.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150893; l=6888;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=12326;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=wuzPtesZ1MXXn+Wg4WokHCt3HLYzq7FoT8sx7H+nBRM=;
- b=4puuNeHSUbSZCG9l4fwkyk4LTsbF9vNWmlv1ORZNE0VfBDfNUP+H2/h1GjHvWrle/KUGRWX8d
- R7MejGBdxEvDxFvob3sKtpXGyRNO7TY4NC/qnkI/FaJFpgtMLlhyQ0W
+ bh=28kMQJzbhs4K7v6Op8jY3OF4sJsQ/wL6gDjGYEAL1nk=;
+ b=sjrJgSoTUD1+QsV5puqo74u9supZM7rLGEnpJ6y9lklxkaDquNeEjftcwcqfLpq4m4ZtF45nC
+ 3GBSi5O+QVoBDlHzz2JuwafHPodRM1QU7QHmNN+qicZvJtrBrKFyTaz
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -115,212 +124,376 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The firmware of the CPU power management microcontroller (MCUPM) of the
-MT6983 (Dimensity 9000) uses a reference of the kernel timer to
-initialize CPU idle support and synchronize its timestamps.
+Add the GPU power domain of the MT6983 (Dimensity 9000), with the older
+GPUEB firmware ABI of that SoC: the firmware only gives the number of
+OPPs in the shared memory, and the frequencies are queried one at a
+time. Only the shader stack OPPs are exposed, as the firmware scales the
+GPU top clock with them.
 
-Publish the reference in the shared SRAM before the PSCI CPU idle
-initcall.
+The GPUEB is always on and has no power sequence or clock of its own.
+It keeps its OPP across GPU power cycles, and sending the same OPP again
+at every power on sometimes gets no reply, which stalls the GPU: only
+send it when it changed while the GPU was off. It can also take seconds
+to answer an OPP change: wait for replies up to 10 seconds, as the vendor
+driver does.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                               |  10 +++
- drivers/soc/mediatek/Kconfig              |   9 ++
- drivers/soc/mediatek/Makefile             |   1 +
- drivers/soc/mediatek/mtk-mcupm-timesync.c | 132 ++++++++++++++++++++++++++++++
- 4 files changed, 152 insertions(+)
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 250 ++++++++++++++++++++++++++-
+ 1 file changed, 245 insertions(+), 5 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..66693527f57c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17488,6 +17488,16 @@ L:	netdev@vger.kernel.org
- S:	Supported
- F:	drivers/net/wwan/t7xx/
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index 8607da69caf4..528db6463c50 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -125,6 +125,18 @@
+ #define GF_REG_LIMIT_TABLE		0x1d54
+ #define GF_REG_GPM3_TABLE		0x223C
  
-+MEDIATEK TINYSYS SCP DRIVER
-+M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,mt6983-mcupm-timesync.yaml
-+F:	Documentation/devicetree/bindings/soc/mediatek/mediatek,tinysys-scp.yaml
-+F:	drivers/soc/mediatek/mtk-mcupm-timesync.c
-+F:	drivers/soc/mediatek/mtk-tinysys-scp.c
-+F:	include/linux/soc/mediatek/mtk-tinysys-scp.h
++/*
++ * Older GPUEB firmware (MT6983) uses a smaller status area at the start of the
++ * shared memory, followed by a debug area. It holds no OPP tables; those are
++ * queried one entry at a time over IPI.
++ */
++#define GF1_STATUS_SIZE			0x400
++#define GF1_REG_GPU_OPP_NUM		0x0008
++#define GF1_REG_STK_OPP_NUM		0x000c
++#define GF1_REG_FREQ_CUR_GPU		0x0010
++#define GF1_REG_FREQ_CUR_STK		0x0014
++#define GF1_REG_SHADER_PRESENT		0x0068
 +
- MEDIATEK USB3 DRD IP DRIVER
- M:	Chunfeng Yun <chunfeng.yun@mediatek.com>
- L:	linux-usb@vger.kernel.org
-diff --git a/drivers/soc/mediatek/Kconfig b/drivers/soc/mediatek/Kconfig
-index 152f2fb65b8d..645c1e66bd49 100644
---- a/drivers/soc/mediatek/Kconfig
-+++ b/drivers/soc/mediatek/Kconfig
-@@ -56,6 +56,15 @@ config MTK_INFRACFG
- 	  INFRACFG controller contains various infrastructure registers not
- 	  directly associated to any device.
+ #define MFG_MT8196_E2_ID		0x101
+ #define GPUEB_SLEEP_MAGIC		0x55667788UL
+ #define GPUEB_MEM_MAGIC			0xBABADADAUL
+@@ -163,6 +175,39 @@ enum mtk_mfg_ipi_cmd {
+ 	CMD_NUM				= 19,
+ };
  
-+config MTK_MCUPM_TIMESYNC
-+	bool "MediaTek MCUPM timer synchronization"
-+	depends on ARM64 && ARM_ARCH_TIMER
-+	help
-+	  Publish the kernel timer reference to the CPU power management
-+	  microcontroller (MCUPM) on MT6983. Its firmware uses the reference
-+	  to initialize CPU idle support and synchronize its timestamps, and
-+	  needs it before the PSCI CPU idle states are used.
-+
- config MTK_PMIC_WRAP
- 	tristate "MediaTek PMIC Wrapper Support"
- 	depends on RESET_CONTROLLER
-diff --git a/drivers/soc/mediatek/Makefile b/drivers/soc/mediatek/Makefile
-index a4d9ca5ad897..13d41042836a 100644
---- a/drivers/soc/mediatek/Makefile
-+++ b/drivers/soc/mediatek/Makefile
-@@ -4,6 +4,7 @@ obj-$(CONFIG_MTK_TINYSYS_SCP) += mtk-tinysys-scp.o
- obj-$(CONFIG_MTK_DEVAPC) += mtk-devapc.o
- obj-$(CONFIG_MTK_DVFSRC) += mtk-dvfsrc.o
- obj-$(CONFIG_MTK_INFRACFG) += mtk-infracfg.o
-+obj-$(CONFIG_MTK_MCUPM_TIMESYNC) += mtk-mcupm-timesync.o
- obj-$(CONFIG_MTK_PMIC_WRAP) += mtk-pmic-wrap.o
- obj-$(CONFIG_MTK_REGULATOR_COUPLER) += mtk-regulator-coupler.o
- obj-$(CONFIG_MTK_MMSYS) += mtk-mmsys.o
-diff --git a/drivers/soc/mediatek/mtk-mcupm-timesync.c b/drivers/soc/mediatek/mtk-mcupm-timesync.c
-new file mode 100644
-index 000000000000..b019aeb13c59
---- /dev/null
-+++ b/drivers/soc/mediatek/mtk-mcupm-timesync.c
-@@ -0,0 +1,132 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <clocksource/arm_arch_timer.h>
-+#include <linux/bitfield.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/io.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/sched/clock.h>
-+#include <linux/slab.h>
-+
-+#define MCUPM_TICK_HI		0x00
-+#define MCUPM_TICK_LO		0x04
-+#define MCUPM_NS_HI		0x08
-+#define MCUPM_NS_LO		0x0c
-+#define MCUPM_TIME_FROZEN	BIT(31)
-+#define MCUPM_TIME_VERSION	GENMASK(30, 28)
-+#define MCUPM_TIME_HIGH_WORD	GENMASK(27, 0)
-+
-+#define MCUPM_REFRESH_INTERVAL	(30 * 60 * HZ)
-+
-+struct mtk_mcupm_timesync {
-+	void __iomem *base;
-+	struct delayed_work work;
-+	u32 version;
++/* IPI commands of the older (MT6983) GPUEB firmware ABI. */
++enum mtk_mfg_ipi_cmd_v1 {
++	CMD_V1_INIT_SHARED_MEM		= 0,
++	CMD_V1_GET_FREQ_BY_IDX		= 1,
++	CMD_V1_POWER_CONTROL		= 6,
++	CMD_V1_COMMIT			= 7,
 +};
 +
-+static void mtk_mcupm_publish_time(struct mtk_mcupm_timesync *sync, bool frozen)
++/* Targets of the older (MT6983) GPUEB firmware ABI */
++#define GF1_TARGET_STACK		2
++
++/*
++ * IPI message of the older (MT6983) GPUEB firmware. Like the one below, this
++ * is part of the firmware ABI. It has no magic, and the union is 8-byte
++ * aligned in the downstream definition.
++ */
++struct __packed mtk_mfg_ipi_msg_v1 {
++	__le32 cmd;
++	__le32 target;
++	union {
++		s32 __bitwise oppidx;
++		s32 __bitwise return_value;
++		__le32 freq;
++		__le32 power_state;
++		struct {
++			__le64 status_base;
++			__le64 debug_base;
++			__le32 status_size;
++			__le32 debug_size;
++		} shared_mem;
++	} u;
++};
++
+ /*
+  * This struct is part of the ABI of the GPUEB firmware. Changing it, or
+  * reordering fields in it, will break things, so don't do it. Thank you.
+@@ -268,6 +313,8 @@ struct mtk_mfg {
+ 	unsigned int shared_mem_size;
+ 	u16 ghpm_en_reg;
+ 	u32 ipi_magic;
++	/* OPP index GPUEB last accepted, -1 if unknown */
++	int committed_opp;
+ 	unsigned short num_gpu_opps;
+ 	unsigned short num_stack_opps;
+ 	struct dev_pm_opp_data *gpu_opps;
+@@ -284,6 +331,8 @@ struct mtk_mfg_variant {
+ 	unsigned int num_regulators;
+ 	/** @turbo_below: opp indices below this value are considered turbo */
+ 	unsigned int turbo_below;
++	/** @eb_always_on: EB has no GHPM sequence and is never put to sleep */
++	bool eb_always_on;
+ 	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
+ 	unsigned int ipi_timeout_ms;
+ 	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
+@@ -358,6 +407,9 @@ static int mtk_mfg_eb_on(struct mtk_mfg *mfg)
+ 	u32 val;
+ 	int ret;
+ 
++	if (mfg->variant->eb_always_on)
++		return 0;
++
+ 	/*
+ 	 * If MFG is already on from e.g. the bootloader, skip doing the
+ 	 * power-on sequence, as it wouldn't work without powering it off first.
+@@ -414,6 +466,9 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ 	u32 val;
+ 	int ret;
+ 
++	if (mfg->variant->eb_always_on)
++		return 0;
++
+ 	ret = mbox_send_message(mfg->slp_mbox->ch, &msg);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Cannot send sleep command: %pe\n", ERR_PTR(ret));
+@@ -667,6 +722,171 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
+ 	.set_oppidx = mtk_mfg_set_oppidx,
+ };
+ 
++/**
++ * mtk_mfg_send_ipi_v1 - send an IPI in the older (MT6983) firmware ABI
++ * @mfg: pointer to this driver instance's private &struct mtk_mfg
++ * @msg: message to send
++ * @reply: if not NULL, filled with the u32 value of the reply's union
++ *
++ * Returns 0 on success, negative errno on failure.
++ */
++static int mtk_mfg_send_ipi_v1(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg_v1 *msg,
++			       u32 *reply)
 +{
-+	unsigned long flags;
-+	u64 tick, ns;
-+	u32 header;
++	struct mtk_mfg_ipi_msg_v1 *rx;
++	int ret, tries;
 +
-+	local_irq_save(flags);
-+	tick = arch_timer_read_counter();
-+	ns = sched_clock();
-+	local_irq_restore(flags);
-+
-+	sync->version = (sync->version + 1) & FIELD_MAX(MCUPM_TIME_VERSION);
-+	header = FIELD_PREP(MCUPM_TIME_VERSION, sync->version);
-+	if (frozen)
-+		header |= MCUPM_TIME_FROZEN;
-+
-+	/* Firmware reads the pair when the headers in both high words match. */
-+	writel((upper_32_bits(tick) & MCUPM_TIME_HIGH_WORD) | header,
-+	       sync->base + MCUPM_TICK_HI);
-+	writel(lower_32_bits(tick), sync->base + MCUPM_TICK_LO);
-+	writel(lower_32_bits(ns), sync->base + MCUPM_NS_LO);
-+	writel((upper_32_bits(ns) & MCUPM_TIME_HIGH_WORD) | header,
-+	       sync->base + MCUPM_NS_HI);
-+}
-+
-+static void mtk_mcupm_refresh(struct mtk_mcupm_timesync *sync)
-+{
-+	mtk_mcupm_publish_time(sync, false);
-+	queue_delayed_work(system_freezable_wq, &sync->work, MCUPM_REFRESH_INTERVAL);
-+}
-+
-+static void mtk_mcupm_sync_work(struct work_struct *work)
-+{
-+	struct mtk_mcupm_timesync *sync =
-+		container_of(to_delayed_work(work), struct mtk_mcupm_timesync, work);
-+
-+	mtk_mcupm_refresh(sync);
-+}
-+
-+static int mtk_mcupm_timesync_suspend(struct device *dev)
-+{
-+	struct mtk_mcupm_timesync *sync = dev_get_drvdata(dev);
-+
-+	cancel_delayed_work_sync(&sync->work);
-+	mtk_mcupm_publish_time(sync, true);
-+
-+	return 0;
-+}
-+
-+static int mtk_mcupm_timesync_resume(struct device *dev)
-+{
-+	mtk_mcupm_refresh(dev_get_drvdata(dev));
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(mtk_mcupm_timesync_pm_ops,
-+				mtk_mcupm_timesync_suspend, mtk_mcupm_timesync_resume);
-+
-+static int mtk_mcupm_timesync_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_mcupm_timesync *sync;
-+	int ret;
-+
-+	sync = devm_kzalloc_obj(dev, *sync);
-+	if (!sync)
-+		return -ENOMEM;
-+
-+	sync->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(sync->base))
-+		return PTR_ERR(sync->base);
-+
-+	ret = devm_delayed_work_autocancel(dev, &sync->work, mtk_mcupm_sync_work);
++	ret = mtk_mfg_ipi_xfer(mfg, msg);
 +	if (ret)
 +		return ret;
 +
-+	platform_set_drvdata(pdev, sync);
-+	sync->version = FIELD_GET(MCUPM_TIME_VERSION, readl(sync->base + MCUPM_NS_HI));
-+	mtk_mcupm_refresh(sync);
++	rx = mfg->gf_mbox->rx_data;
++
++	/*
++	 * The late reply to a request that timed out can still be in flight:
++	 * drop replies to other commands and wait for the one to this one.
++	 */
++	for (tries = 0; le32_to_cpu(rx->cmd) != le32_to_cpu(msg->cmd); tries++) {
++		dev_warn(&mfg->pdev->dev, "Dropping IPI reply for command %u, expected %u\n",
++			 le32_to_cpu(rx->cmd), le32_to_cpu(msg->cmd));
++		if (tries == 2)
++			return -EPROTO;
++		reinit_completion(&mfg->gf_mbox->rx_done);
++		if (!wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
++						 msecs_to_jiffies(mfg->variant->ipi_timeout_ms)))
++			return -ETIMEDOUT;
++	}
++
++	if (reply)
++		*reply = le32_to_cpu((__force __le32)rx->u.return_value);
++	else if ((__force s32)rx->u.return_value < 0)
++		return -EPROTO;
 +
 +	return 0;
 +}
 +
-+static const struct of_device_id mtk_mcupm_timesync_of_match[] = {
-+	{ .compatible = "mediatek,mt6983-mcupm-timesync" },
-+	{ }
-+};
-+
-+static struct platform_driver mtk_mcupm_timesync_driver = {
-+	.probe = mtk_mcupm_timesync_probe,
-+	.driver = {
-+		.name = "mtk-mcupm-timesync",
-+		.of_match_table = mtk_mcupm_timesync_of_match,
-+		.pm = pm_sleep_ptr(&mtk_mcupm_timesync_pm_ops),
-+	},
-+};
-+
-+static int __init mtk_mcupm_timesync_init(void)
++static int mtk_mfg_v1_init_shared_mem(struct mtk_mfg *mfg)
 +{
-+	return platform_driver_register(&mtk_mcupm_timesync_driver);
++	struct device *dev = &mfg->pdev->dev;
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++	int ret;
++
++	if (mfg->shared_mem_size <= GF1_STATUS_SIZE)
++		return dev_err_probe(dev, -EINVAL, "GPUEB shared memory too small\n");
++
++	memset_io(mfg->shared_mem, 0, mfg->shared_mem_size);
++
++	msg.cmd = cpu_to_le32(CMD_V1_INIT_SHARED_MEM);
++	msg.u.shared_mem.status_base = cpu_to_le64(mfg->shared_mem_phys);
++	msg.u.shared_mem.status_size = cpu_to_le32(GF1_STATUS_SIZE);
++	msg.u.shared_mem.debug_base = cpu_to_le64(mfg->shared_mem_phys + GF1_STATUS_SIZE);
++	msg.u.shared_mem.debug_size = cpu_to_le32(mfg->shared_mem_size - GF1_STATUS_SIZE);
++
++	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
++	if (ret)
++		return ret;
++
++	if (!readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM)) {
++		dev_err(dev, "EB did not initialise shared memory correctly\n");
++		return -EIO;
++	}
++
++	return 0;
 +}
 +
-+/* The firmware needs a timer reference before the PSCI cpuidle initcall. */
-+arch_initcall(mtk_mcupm_timesync_init);
++static int mtk_mfg_v1_read_opp_tables(struct mtk_mfg *mfg)
++{
++	struct device *dev = &mfg->pdev->dev;
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++	unsigned int i, num;
++	u32 freq_khz;
++	int ret;
++
++	/*
++	 * The shader stack clock is what scales with load; the GPU top clock
++	 * follows it in firmware. Expose the stack OPPs only.
++	 */
++	num = readl(mfg->shared_mem + GF1_REG_STK_OPP_NUM);
++	if (num > MAX_OPP_NUM || num == 0) {
++		dev_err(dev, "Stack OPP count (%u) out of range %u >= count > 0\n",
++			num, MAX_OPP_NUM);
++		return -EINVAL;
++	}
++
++	mfg->gpu_opps = devm_kzalloc_objs(dev, struct dev_pm_opp_data, num);
++	if (!mfg->gpu_opps)
++		return -ENOMEM;
++
++	for (i = 0; i < num; i++) {
++		msg.cmd = cpu_to_le32(CMD_V1_GET_FREQ_BY_IDX);
++		msg.target = cpu_to_le32(GF1_TARGET_STACK);
++		msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(i);
++
++		ret = mtk_mfg_send_ipi_v1(mfg, &msg, &freq_khz);
++		if (ret)
++			return ret;
++
++		if (!freq_khz) {
++			dev_err(dev, "ran into an empty Stack OPP at index %u\n", i);
++			return -EINVAL;
++		}
++
++		mfg->gpu_opps[i].freq = (unsigned long)freq_khz * HZ_PER_KHZ;
++		mfg->gpu_opps[i].level = i;
++		if (i < mfg->variant->turbo_below)
++			mfg->gpu_opps[i].turbo = true;
++	}
++
++	mfg->num_gpu_opps = num;
++	mfg->num_stack_opps = 0;
++
++	return 0;
++}
++
++static int mtk_mfg_v1_power_control(struct mtk_mfg *mfg, bool enabled)
++{
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++
++	msg.cmd = cpu_to_le32(CMD_V1_POWER_CONTROL);
++	msg.u.power_state = cpu_to_le32(enabled ? 1 : 0);
++
++	return mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
++}
++
++static int mtk_mfg_v1_set_oppidx(struct mtk_mfg *mfg, unsigned int opp_idx)
++{
++	struct mtk_mfg_ipi_msg_v1 msg = {};
++	int ret;
++
++	if (opp_idx >= mfg->num_gpu_opps)
++		return -EINVAL;
++
++	msg.cmd = cpu_to_le32(CMD_V1_COMMIT);
++	msg.target = cpu_to_le32(GF1_TARGET_STACK);
++	msg.u.oppidx = (__force s32 __bitwise)cpu_to_le32(opp_idx);
++
++	ret = mtk_mfg_send_ipi_v1(mfg, &msg, NULL);
++	if (ret)
++		dev_err(&mfg->pdev->dev, "Failed to set OPP %u: %pe\n",
++			opp_idx, ERR_PTR(ret));
++
++	return ret;
++}
++
++static const struct mtk_mfg_variant mtk_mfg_mt6983_variant = {
++	.turbo_below = 0,
++	.eb_always_on = true,
++	/* GPUEB can take seconds to answer an OPP change: the vendor driver waits 10 s */
++	.ipi_timeout_ms = 10000,
++	.reg_freq_gpu = GF1_REG_FREQ_CUR_GPU,
++	.reg_freq_stack = GF1_REG_FREQ_CUR_STK,
++	.reg_shader_present = GF1_REG_SHADER_PRESENT,
++	.init_shared_mem = mtk_mfg_v1_init_shared_mem,
++	.read_opp_tables = mtk_mfg_v1_read_opp_tables,
++	.power_control = mtk_mfg_v1_power_control,
++	.set_oppidx = mtk_mfg_v1_set_oppidx,
++};
++
+ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+ {
+ 	struct mtk_mfg_mbox *mb = container_of(cl, struct mtk_mfg_mbox, cl);
+@@ -722,6 +942,16 @@ static void mtk_mfg_detach_dev(struct generic_pm_domain *pd, struct device *dev)
+ 	dev_pm_opp_remove_all_dynamic(dev);
+ }
+ 
++static int mtk_mfg_commit_opp(struct mtk_mfg *mfg, unsigned int state)
++{
++	int ret;
++
++	ret = mfg->variant->set_oppidx(mfg, state);
++	mfg->committed_opp = ret ? -1 : state;
++
++	return ret;
++}
++
+ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
+ 				   unsigned int state)
+ {
+@@ -737,7 +967,7 @@ static int mtk_mfg_set_performance(struct generic_pm_domain *pd,
+ 	if (mfg->pd.status != GENPD_STATE_ON)
+ 		return 0;
+ 
+-	return mtk_mfg_set_oppidx(mfg, state);
++	return mtk_mfg_commit_opp(mfg, state);
+ }
+ 
+ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+@@ -762,16 +992,24 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+ 	if (ret)
+ 		goto err_disable_clks;
+ 
+-	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
++	if (!mfg->variant->eb_always_on)
++		mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
+ 
+ 	ret = mfg->variant->power_control(mfg, true);
+ 	if (ret)
+ 		goto err_eb_off;
+ 
+ 	/* Don't try to set a OPP in probe before OPPs have been read from EB */
+-	if (mfg->gpu_opps) {
++	/*
++	 * An always-on GPUEB keeps its OPP across GPU power cycles, and the
++	 * vendor driver doesn't commit one at power-on: only do it when the
++	 * requested OPP changed while the GPU was off. Sending it on every
++	 * power-on sometimes gets no reply at all, stalling the GPU.
++	 */
++	if (mfg->gpu_opps && !(mfg->variant->eb_always_on &&
++			       mfg->committed_opp == (int)pd->performance_state)) {
+ 		/* The aforementioned deferred setting of pmdomain's state */
+-		ret = mtk_mfg_set_oppidx(mfg, pd->performance_state);
++		ret = mtk_mfg_commit_opp(mfg, pd->performance_state);
+ 		if (ret)
+ 			dev_warn(&mfg->pdev->dev, "Failed to set oppidx in %s\n", __func__);
+ 	}
+@@ -962,6 +1200,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 	mfg = devm_kzalloc_obj(dev, *mfg);
+ 	if (!mfg)
+ 		return -ENOMEM;
++	mfg->committed_opp = -1;
+ 
+ 	mfg->pdev = pdev;
+ 	mfg->variant = data;
+@@ -978,7 +1217,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(mfg->rpc),
+ 				     "Couldn't retrieve RPC MMIO registers\n");
+ 
+-	mfg->clk_eb = devm_clk_get(dev, "eb");
++	mfg->clk_eb = devm_clk_get_optional(dev, "eb");
+ 	if (IS_ERR(mfg->clk_eb))
+ 		return dev_err_probe(dev, PTR_ERR(mfg->clk_eb),
+ 				     "Couldn't get 'eb' clock\n");
+@@ -1088,6 +1327,7 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id mtk_mfg_of_match[] = {
++	{ .compatible = "mediatek,mt6983-gpufreq", .data = &mtk_mfg_mt6983_variant },
+ 	{ .compatible = "mediatek,mt8196-gpufreq", .data = &mtk_mfg_mt8196_variant },
+ 	{}
+ };
 
 -- 
 2.56.1
