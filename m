@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797197961;
-	b=X6r9xjeDhkyWjfSC8m0dtbgFGgQEMy057iJv00EXr6dpB67jhd5QOr/gQzSTT2zrQK0i
-	 JHHBDJ3DfSo3lqZ/ul3z69H4/b1aDy8nOlWtWoO5rzk6IvpJKqb49TXh7mecEgXln7f/M
-	 NTstz4zN394rx+5Irp6wF8ZEkS1SIvZc9ODRYWskKnrgTvu50incG/veimAh7xfnBt5vd
-	 fwRMIOueWNYHTf2oPDmeLv7XZS1iukrwSLUhkpq0YVl2vkAAnW5IzOCbRhFqXElWNM9LY
-	 QGvQGynd+7JqS/6tsRXeeNMDlUknWnCIc70Q5+T7o2kE2eie56s/cAWa2v2Yefe2xEw==
+	b=gAW8eppKCrr8Pym2ZNeHKW1OAVpx7js6zO+1G++kh/0m4BrCOH86kmdGlhMmetPNFpky
+	 096Eib/3dcXNwrURkBN6iZHDdJkfpmpn2+fc5vvIOgN+hji568hEMYlN+3dwcRgxRKf/M
+	 DpSv06t21CtMtkPPQejNEhvNv1FucGynTtNMO25dy5/JPE/PTVw9BCn1HGpcT9VOs4Ddo
+	 JRKE1o4kYI9CPBbuGEOLSB3War1LWxswsDE4VEJTrcUrcQCq/QBcrknqQVLojmN5WdOrM
+	 /yNLwBI/8YHFmMfdIZYL9APjVKlThe4Cuns5PgEXX5XTyFoopdsx82KYcPXBJxLs1AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797197961;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cmD29UKFoML4K050dv0Q8Qc9SnapMFTfcKAWDbBLVHA=;
-	b=WSHYFNPjfvhDhzTcv3FVdf1blQYi/78T0tJTj35qddKxELgAP3A8lnStuDCeYyNXRYVa
-	 Js3Jfk5IM4tt6XOa/duIuUEdujXvTlRIj3pxmSfhy+D//Zo16pZROOrAjjOKQJjowwjfD
-	 R0fl+IL/Mh25S0Cwb7zZ49Th6x2tEmkc/4ojw61r0PhZfd41DVTVPkGufHyddBwfhwP08
-	 rMyvfolQrKZU2FBlziwzgfzpmkl+dEMiAiCeUbN5TM5VHQcpAJ/ROLhdCn4qm1ERSqnBR
-	 ulJRUrYWaE9dwRN5noOaJjQhBESWAoHMOCdw8p0eb39f1tO9k+ABxUlKKExEauO+QWQ==
+	bh=H9NzVGU3yF/hOe+HUcneDIgnAY0kZ3g2HKmVL8E2+VA=;
+	b=WtbGUZObFWdhvAltQfDp6CX1EsyEhy8kPAY4rXm7adK4RcX50Cdz4T6LfKfARCrB15PE
+	 GR0dagzApEjiWEZ4KtUjUJso522lzHx/u5SZNlU/5srTh7Et6tV66EJkqFk2aX6o0r6eE
+	 JqUyTQnBlxjCE2urCwSrzx8TnqGKKVAl4Kt2fl0iBQm+B9ipNyi2y8L2TaGkuKrROstZF
+	 NYvtpq2O22cB4QnKiypBowMnMTbM1lOv9DB0gfneOYArJxuknFA5icvxEf2hHtgv6JiRa
+	 TDtpB+BKZAWCC+ofwim8EjBzrmSASc2U6tHSNKuPHVRnB5kA9h0q5Zhg7BA7tIAwDkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExuuoUKY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5XsYLNd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77405606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EAE606A32D
 	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExuuoUKY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28DB1F00936;
-	Sun, 13 Dec 2026 21:39:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5XsYLNd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793751F01563;
+	Sun, 13 Dec 2026 21:39:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797197961;
-	bh=cmD29UKFoML4K050dv0Q8Qc9SnapMFTfcKAWDbBLVHA=;
+	bh=H9NzVGU3yF/hOe+HUcneDIgnAY0kZ3g2HKmVL8E2+VA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ExuuoUKYBRYLiApF6qc/QHZnRvM0l1lfOsadaNctfjpX2f8eW0ldJMDpHPbbMzJ7g
-	 T5aNgL1d9TI4SwwrnOaCVh2oFg1ojjbEyWDoFmZZFWcZayaqL3ezvStetAO6OGwvNM
-	 xTm5KnK2bLbWjlw/Ay2ExI1Ys2biDSGU2cL5aDGNlPjSWW3rOgsOOClyUnTGzcFdE7
-	 7WW7zJcT973sGeCoGEDa1wn4Wqbx+A2JGPXgCCLWyK0BDTdvMB7qbUPWy5RkFHAY1Y
-	 ptLDRdWr4RYHoWICE5AG0mTlaQbWVf6+r5ksSJmiOhxd6fW9qdoul2AfiAMHhcm+z+
-	 fMShaDZvVEj6A==
-Message-ID: <sashiko-outbox-267295@kernel.org>
+	b=k5XsYLNdHQwBg0yczkkIY4LAZPfIC/FiTc0jxdIvlI/EDw6f8njQW+jRsvNzNmUgF
+	 lNSdLKC+VgOpJLmW/d9ewDcVg11v0JHIkd+mKUwFDyhEM6AG9/2i9EOwQYf/hGe+EQ
+	 cRxFo89ZoKFs3pQPIFwi7b8hVYG34CXAOqeNxRhSBccss0cnVmHg0LuI9su5CggfK4
+	 mpaeN8fxE8GLvTgfM2X1Jn78zXpLZBP1/zQ3Q6C7cKhWzdEr26rQSOGRePm1iJp65E
+	 ZT966K9i9NlsFfhoMOcyilrprUxB4rf1I7UQPbb2i3077Izmz9OdjDed+1Bfka7Lg0
+	 /NoJLNngMrWMg==
+Message-ID: <sashiko-outbox-267296@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v4 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
+Subject: Re: [PATCH RFC net-next v4 2/8] net: dsa: add a tagger for MediaTek
+ DMA descriptor metadata
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gleb Pesin" <dormancygrace@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-1-a2e0513944e9@gmail.com>
+In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-2-a2e0513944e9@gmail.com>
 References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-1-a2e0513944e9@gmail.com>
+ <20261212-mt7620-dsa-rfc-draft-20261208-v4-2-a2e0513944e9@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,72 +61,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:39:20 +0000
+Date: Sun, 13 Dec 2026 21:39:21 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net: phy: mt7620_ephy_config_init() permanently latches
-  shared init failure
+- [Medium] net: dsa: tag_mtk_oob: in-place dst mutation on shared skb in
+  mtk_oob_xmit()
 --
 
-commit e8185a961cbf02ae70fd4add87d3fd53fa7de3f7
+commit d772e032de66793dfb527314f8605f6629907979
 Author: Gleb Pesin <dormancygrace@gmail.com>
 
-net: phy: add a driver for the MT7620 embedded PHYs
+net: dsa: add a tagger for MediaTek DMA descriptor metadata
 
-This commit adds a PHY driver for the five integrated Fast Ethernet PHYs in
-MediaTek MT7620 SoCs, programming shared analog tuning registers once per
-package and per-port tuning values in config_init.
+This commit adds the mtk-oob DSA tag driver for MediaTek switches that pass
+the switch port in DMA descriptor metadata rather than an in-band tag.  On
+transmit it attaches a per-port METADATA_HW_PORT_MUX dst to each skb, and on
+receive it drops frames that arrive without hardware-port metadata.
 
-> diff --git a/drivers/net/phy/mediatek/mt7620-ephy.c b/drivers/net/phy/med=
-iatek/mt7620-ephy.c
+> diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
 > new file mode 100644
-> index 0000000000000..c7f6aea866402
+> index 0000000000000..93d8f3ad3a010
 > --- /dev/null
-> +++ b/drivers/net/phy/mediatek/mt7620-ephy.c
+> +++ b/net/dsa/tag_mtk_oob.c
+> @@ -0,0 +1,96 @@
 
 [ ... ]
 
-> +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> +static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
+> +				    struct net_device *dev)
 > +{
-> +	struct mt7620_ephy_shared *shared =3D phy_package_get_priv(phydev);
-> +	int addr =3D phydev->mdio.addr;
-> +	int ret;
+> +	struct dsa_port *dp =3D dsa_user_to_port(dev);
+> +	struct mtk_oob_tagger_data *data =3D dp->ds->tagger_data;
 > +
-> +	if (addr >=3D ARRAY_SIZE(mt7620_ephy_local))
-> +		return -EINVAL;
+> +	skb_dst_drop(skb);
+> +	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
+> +	dst_hold(&data->meta[dp->index]->dst);
+> +	skb_dst_set(skb, &data->meta[dp->index]->dst);
 > +
-> +	/* All ports must see the result of the one shared tuning sequence. */
-> +	phy_package_lock(phydev);
-> +	if (phy_package_init_once(phydev))
-> +		shared->init_err =3D mt7620_ephy_init_shared(phydev);
-> +	ret =3D shared->init_err;
-> +	phy_package_unlock(phydev);
-> +	if (ret)
-> +		return ret;
+> +	return skb;
+> +}
 
 [Severity: Medium]
-Can a transient MDIO error in mt7620_ephy_init_shared() permanently lock out
-all five MT7620 PHYs?
+Can mtk_oob_xmit() mutate skb->_skb_refdst in place on a shared skb?
 
-phy_package_init_once() sets bit 0 of shared->flags irreversibly for the
-lifetime of the package.  When config_init() fails, phy_attach_direct()
-detaches the PHY without unbinding the driver, so the devm-managed package
-state stays alive with shared->init_err latched.
+DSA user devices are set up with ether_setup(), which leaves
+IFF_TX_SKB_SHARING enabled, so pktgen can pass shared skbs (skb->users > 1)
+to dsa_user_xmit().  Because mtk_oob_ops has zero needed_headroom and
+needed_tailroom, skb_ensure_writable_head_tail() does not unshare them.
 
-Every subsequent mt7620_ephy_config_init() call on any of the five ports th=
-en
-skips mt7620_ephy_init_shared() and returns the stale error, leaving all fi=
-ve
-ports unusable until all PHY drivers are unbound and rebound.
+While a shared skb is still in flight on a qdisc-backed conduit on another
+CPU, mtk_oob_xmit() clears and replaces skb->_skb_refdst in place:
 
-Since phy_package_lock() is already held across the check and initializatio=
-n,
-tracking an init_done flag in struct mt7620_ephy_shared and setting it only
-when mt7620_ephy_init_shared() returns 0 would still serialize all ports wh=
-ile
-allowing later attempts to retry.
+CPU0                                CPU1
+pktgen_xmit() (shared skb)
+  dsa_user_xmit()
+    mtk_oob_xmit()
+      skb_dst_drop(skb)
+                                    conduit TX (qdisc)
+                                      skb_metadata_dst(skb)  <-- NULL dst
+      dst_hold(&meta->dst)
+      skb_dst_set(skb, &meta->dst)
+
+The conduit then transmits without the destination port map.  If an
+asynchronous conduit TX path also calls skb_dst_drop(skb), concurrent
+non-atomic drops can double-release the metadata_dst and cause a
+use-after-free on subsequent transmits.
+
+Calling skb_share_check(skb, GFP_ATOMIC) before updating the dst would avoid
+mutating a shared skb.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-mt7620-dsa=
--rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D1
+-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D2
