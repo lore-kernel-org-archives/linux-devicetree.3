@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180638;
-	b=jBsMbs2Fso0etG/lWX5sd017qXIs5jsfFsYKqiSFx+hdPLyHUbG0IkXorX+3IwC8ALUD
-	 A8gnVmfhmTg8GHiJ1EkPYq+qKooN7Xyxa1p+pi2rG31hcGLWsYDimEu9qbUh7nCo3fgcM
-	 XUhW/7jkSGtflYOCGsANdUEIMBOVZwGgLhtheGmgwVzk5B4qOmhj7T2GJUgIj8umsEQW1
-	 Ato78NGZfmlUbfnqOdO0tOnvX/kxNJr75PeSCju5n/KHHj6kuuAU8aTMi48T/OuFr7hGA
-	 xeNxOK80JhntuiENWQlgFplxGnzOpY8Z6gp1YBl4JZQFXfoDREqMvpB1Qucqh/0puEw==
+	t=1797180641;
+	b=ibjCJKXw2pCT40rgtcGEmD+f9RFmq5V4KIHhdPWRPGcK4dKsnXnT041AhPb1vqGqph9J
+	 m/p1lEbCy0H/OsXIOo+QJ1AFY1jgIy7zkfndZBQhYesYMlbQz8q/cH46Z1DPfLXmpIE0N
+	 xGl9EebOZipjpwC/9Wcwkmpn+9ZGTB6fLtf4SrdD6wzZltzkTlwwqIDlJmwjML9QTiAd9
+	 m3mC1MJZzY14zeoicEHq/CSnnNIk8rPCjAnsNpntva+qb/pmlx2jUN/1SJM5zwqYTQ/zy
+	 kuGKG4I2I3PUiaquZLgJskOfUHIZ2ngo/2pR0rKqNzDeRfbjz3faP6aLKPQqzHq3xrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180641;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
-	b=MINhbUeEeMA1QVHysJ6icDxJAMNTwCOANLjYe/ouBGpzC4URgWtCVcxGke+DsJhQZuCn
-	 3EjbW92g7Ujihb93Y+CDHueT5sBe1bsyeur0rfg9HOnwTvmzo57qyPEJ72LTjnNDQqTC0
-	 vambx0MGs6QZoChb0DJooo7CVdQZ8YTNdMdSE4zdCyQsPGxwyZjyfug3vH5hItlWPQVxU
-	 9UtXd7Iv56whaqR7mfPcX3sc44UcVElzSlFqXQd6JooGc921sVixeuSJFWzH5PKKDdTLQ
-	 ldGpMdJju79Coj3kdi7nvNzFVt4/CZqm1uBbDr2QG4E0G4yBTb/CGSeF6PHVlbD77eQ==
+	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=;
+	b=1c2MFo5dBYqOwTshhLAQ+DFExYD/SIHrpuQ6hdM6dAhjefqy7IuAH4nFduqVEoqfLB5t
+	 DATqtlQbvyFyibWWEj7AUmXt1jSN4QmeuUdsc1SysZ3qYzcxPgp3hw8yLCo+ZVqA13ASO
+	 studLxAOP3v95v7hSy03bRsAaa7AI8i02fR8B78Tpc2PDHcSMHX3gZ5gidMOAe70dozTV
+	 yu4ll1rOUSCRTNm5dX/GuN31gmKWy5Or+o0vX9KLY472H/jIRXvSQ3biM6kGi7XSW1VBB
+	 dWXn3GMkc81xnmQBKVTg2wloviIzL2TQw4DHSEoEnO7PpBJvPp8zVU9Rbgtmn2bRjng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvU73xdH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpB15zds;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89393606A329;
-	Sun, 13 Dec 2026 16:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2A2606A689;
+	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvU73xdH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpB15zds
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180638;
-	b=onylIqw+wX/dcFQ0ccevKufkEKQAI1fuqiCvzhC7V41UNQ44PBRGlC2oQqCoQAQw4e/D
-	 MWQ0pgOOqrL/332u/FEmIdVh/WebD1HvKlDBkKj1KH9pcGhu4LX9VV51tTa2lWw98lnYr
-	 XYtqpnaLwc0wQR5a++IyWvg5F7VrVWLKRcQ1IcEnvSzVUQnWq+HSL6/sjGA2SUT2jX+Co
-	 OHI6qtZN+08CGLu+gzMSP1CEsxX7l1rJwlF6Wqu6r1bwrDB7VcqrPb9efZDqSwi9gtwBz
-	 HILzFMSPRrdgD1fBRpu2CyQq9GXNsEhYqOYpLpRU50Eu+Mkgx3M3D3X9rsCYcVvEb/w==
+	t=1797180641;
+	b=glZnSeE3pSw11FUuWH5VGFqOBPHRzXV0/mr+9VT1+a7h2/kyKMxZ5kbgbCH7kt4aByBY
+	 IMn3eERKlX46AMc0qzN5y//IDftm1RC8vJKVypYEZUroy99uuFRteS/BvFeYt+piYTLbc
+	 fg1erCb0AAkHZJF1B5xMr/r5XM9HLkZd7FHM9ZfGJhaHr09sz1HMZgBKrIf3zx2eR2z1S
+	 LozGnidlHgvG+ds7lhkxLU7zLd0b3fBYDBHTEMX9fHRyf3UU/iljOAYe6q+6uPxDu91Lb
+	 7XAQ5P95Bm2sdS6ySYZHjszPl6VLf6GfwkBNf6PunsyPF8zbGrBJzTLODYFwbUuGRAQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180638;
+	c=relaxed/relaxed; t=1797180641;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
-	b=F5LbqKw5DaYig59AgyU9LQ1nve//LJy2InyKgLuxn0VoK6JqGSgrKb5LdDAzTa7U7MmC
-	 o+zufdz1NDVO85+pOqCc+vwI9Dp8YiyOedJdZlAbHUUcey0PB63E1iuyttPdP+72peFZ+
-	 ceAWqRwkAS70keSmHcsz7BXVKRtMQhLytakpN6mQIuYSWgCzUw05MT2yVinrBWnl0f00Q
-	 Jq7vW5R80xEXmYBfGCs7dNt/RWHCsmYYoi06hFKfyaSKjbmRw5EGkJ52E4VHAwbAJEqwY
-	 jKyxaf/7djTaMYIysnnZUHcOb/9IdMSm45IXM6lyXkwjdUlA5ZmZC0rYNQHRHiT5EKQ==
+	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=;
+	b=IgQFBYl4OhhP21qc0q3MZuFge7lfS0ksvfx5TdI3ojnrxyPI5jJHE3A7eTQhL2mu8xBt
+	 3CryXxMAex12dsHQa9TmHe3Uo+N4tISriBNMKiFA6FljvXr9wCCRg8PuK76vTxwNGjZK2
+	 eLNFStra5ysMN98humuq5Aq1QNx0mzrl9K5oB4JIbrUOaW+wwTa66W1JBNgPgOH6nEOzt
+	 hDwGcJFJX56q+i3VhpSqU8BS0DfyrtxSLm9BXGxP+tYYey/9pVvYYb+WmYpJcUI4uurXk
+	 vG/DxlXcNQtWLw6mCtRSqsuFC20c2y+Cj+T4d5yUpICXjC7sgNhyPi0Wguf09LoAdfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B0C71F01562;
-	Sun, 13 Dec 2026 16:50:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BCE91F00936;
+	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180638;
-	bh=JMCSWkP9U+/6u+us6LI6IBhMDciEWW3zuw8WiRacBk0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AvU73xdHeD5aBKJthfTH8yPImqskgIq5bGQNFOSTKXvm/fNiAmAyWEWRQyFM9Rqin
-	 eQ9D3FHafH4YdF3hfb8GmcDJBvTEGURHqauFwkrK1cBl1EiJcPWgTXohrIo+lAwRPK
-	 fR1yuCxZQJrJd0SMC/GRPDTt4g5TJbiFJtjIPDYO/9iLDkv4ypC+XUkhHWl03I21oP
-	 ko8OpdPjxvsH126s4c28RqL5LGCmt85i7yTNLE+tnuzpTV+rp19T6WY5h5SVPX4mnh
-	 4+DmNXUQG9If3p3DaL+RhoeTLIHv6KNajdyeEfQvWefieDbqOZdVCsddfBhhIHVmyc
-	 OVBrZFPZT5ZZA==
+	s=k20260515; t=1797180641;
+	bh=z75Mwf+MTayOHybseLnx2rnl/EJcv802ExVbk8RzVIY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=PpB15zds7N+AxDXZCzvEKaIPCV6+ooZNraYaaBSgI/LEJpdkLWL6uuptyLwjk1Fiv
+	 MMeS124Qt6p/T86XZYwqFYpx72APKOg++JE5ioL6Ea456wdx9msz+pcoHG11Gf/wC/
+	 PtQwq2kROq2sbkGwNybV+Mwu4nmR9CCZN+eWnUbv2lI2+FhR5xk6nCiXGeTevEZceo
+	 t8SgB7mV/nTNAAmSQ+EUi433VyiTm/a73+8QcMLkp7CYxH0AMMmDbJJ8RjO4LuXJN3
+	 qQGHX1jsVZ2XlARFfmDpJzvEAUHKI4qQdgg5vJtqxLq6r1cF6hBT8tgsKLS4PWGOyM
+	 NvjPh2R0R0A/A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2D12653576;
-	Sun, 13 Dec 2026 16:50:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A194353597;
+	Sun, 13 Dec 2026 16:50:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:37 +0530
-Subject: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
+Date: Sun, 13 Dec 2026 22:20:39 +0530
+Subject: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add
+ MT6983
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,30 +84,25 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6DIBAFf8XsuTQuWEJ66n80HpAuhSYVBTU1h
- n+v2HOPk8ybt0Gi6CnBtdog0uKTD/0O/FSBcbp/EvOPnYHXXCJHwXTRmRlmG2lkVire6eYiFBr
- YN0Mk6z9H797+OM3di8xUIsVwPk0hrsfhgsX7116QIRM1WtmgUlLo26pdCGcT3tDmnL+V1r2Kv
- AAAAA==
-X-Change-ID: 20261213-aries-cpufreq-f682ba45381c
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
+In-Reply-To: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Hector Yuan <hector.yuan@mediatek.com>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180636; l=2321;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180638; l=2398;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=cHCTpLiHDK3fTzWxCiHvYUDWs84Q/cploEMEvbY/Voc=;
- b=UM9p58yoYRp63YDfZyecURFp57F5imRK6Mv2TJjacyQCizjZJ3vIDkVP90Z3c8NkAliLZez9I
- zmS1f62VjfbAWN+Jk8YLhC+60Vv4O/wsvciWN7RYuk1utxx9bhCv72h
+ bh=dLMpS197RHE2vWcaqg6CuUnvaMVg/1cLEAMgDDi8ifw=;
+ b=T5BNqVFPdTQofK/cCLiON2Rd9jhUbLagYmKf7cqE2tpyLk8rxif8PVVSotl1gFjJYf7sMduO7
+ G5VluRxrFaLCHL64Pa7eB2MzWdt28JbAivCbanvZ7q2ooj1z7MkZhJl
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,78 +113,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
-Cortex-A710 and Cortex-X2, each with its own frequency domain and its
-own register range in the CPUFREQ hardware.
+The MT6983 (Dimensity 9000) pin controller has the same register layout
+as the MT6895 one: the same thirteen IO configuration groups and five
+EINT blocks, with the same names, and the same pin configuration
+properties.
 
-Add a compatible for it, with the generic one as fallback, and allow it
-three register ranges. The other SoCs keep at most two.
+Add its compatible to the MT6895 binding. The MT6983 has fewer GPIOs,
+234 plus 11 virtual EINT pins, so limit its gpio-line-names to 245.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-I used an LLM-based coding assistant to help write and split this
-patch. I reviewed every change and tested it on the OnePlus Pad.
----
-Changes in v2:
-- Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
-  and allow the third performance domain for it only, instead of for all
-  SoCs (Sashiko, Zhongqiu).
-- Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
----
- .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml   | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-index d0aecde2b89b..f595584be369 100644
---- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-+++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-@@ -16,11 +16,15 @@ description:
+diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
+index e3ecfffc084e..01bbb23ddc74 100644
+--- a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6895-pinctrl.yaml
+@@ -4,17 +4,19 @@
+ $id: http://devicetree.org/schemas/pinctrl/mediatek,mt6895-pinctrl.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: MediaTek MT6895 Pin Controller
++title: MediaTek MT6895 and MT6983 Pin Controller
+ 
+ maintainers:
+   - Alexander Letuchiy <asalde.le1@gmail.com>
+ 
+ description:
+-  The MediaTek MT6895 Pin controller is used to control SoC pins.
++  The MediaTek MT6895 and MT6983 Pin controllers are used to control SoC pins.
  
  properties:
    compatible:
--    const: mediatek,cpufreq-hw
-+    oneOf:
-+      - const: mediatek,cpufreq-hw
-+      - items:
-+          - const: mediatek,mt6983-cpufreq-hw
-+          - const: mediatek,cpufreq-hw
+-    const: mediatek,mt6895-pinctrl
++    enum:
++      - mediatek,mt6895-pinctrl
++      - mediatek,mt6983-pinctrl
  
    reg:
-     minItems: 1
--    maxItems: 2
-+    maxItems: 3
-     description:
-       Addresses and sizes for the memory of the HW bases in
-       each frequency domain. Each entry corresponds to
-@@ -38,6 +42,21 @@ required:
-   - reg
-   - "#performance-domain-cells"
+     items:
+@@ -108,7 +110,8 @@ patternProperties:
+             description:
+               Integer array, represents gpio pin number and mux setting.
+               Supported pin number and mux are defined as macros in
+-              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h for this SoC.
++              arch/arm64/boot/dts/mediatek/mt6895-pinfunc.h and
++              arch/arm64/boot/dts/mediatek/mt6983-pinfunc.h.
+ 
+           drive-strength:
+             enum: [2, 4, 6, 8, 10, 12, 14, 16]
+@@ -168,6 +171,16 @@ required:
+   - '#gpio-cells'
+   - gpio-ranges
  
 +allOf:
 +  - if:
 +      properties:
 +        compatible:
-+          contains:
-+            const: mediatek,mt6983-cpufreq-hw
++          const: mediatek,mt6983-pinctrl
 +    then:
 +      properties:
-+        reg:
-+          minItems: 3
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 2
++        gpio-line-names:
++          maxItems: 245
 +
  additionalProperties: false
  
  examples:
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-cpufreq-f682ba45381c
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
