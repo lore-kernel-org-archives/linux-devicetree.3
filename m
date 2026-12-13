@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797156286;
-	b=de7BL5KfV2xIkzClmGnW9aJzim0eIoCJskdnaR/bwNEpV7B1s6Nr5Az8SvvfGTrX/KEv
-	 bvQn8h0AqaV6/sASckrPP3ec6XGM+nsugngeL1ENqigW2mjx6imkcGPP+ilV9d6xeU1+1
-	 g0FQZQ4hpTDc/cn5avKMdzjZqY5N9yetLgKRYuCezJ8EkfzbageNNTDK4VzQk42A2E1vd
-	 3X7iSz3WxEfHIXaRzv+Ckmk3wI3GaDSGxS3SzgfrSF5KcVgg47YUgzwkx3AVuzN/iE/rh
-	 PEj9cmRAjp7Pu1pikg6SxyIS1M4aUPZua1ZHB44Tmvl5xP3wNGSmmc2er8ZoLaAolqA==
+	b=jY3aQk+mAUMWrXWU/HoY7b9i92HJrB0nlnvm6/QNbZHjo004/vTObXEgz8n3heEVHx0Z
+	 QicRJ7VgcGrr4R201jBeCKjrxE5HQ9RVhLaotctCAqCT8p8n2ljg91W0cryUvLHVJWm+C
+	 UnR4zQjaoHGMWDUSQwCdmpz/tQ++cEIaR5TkYNP58nUToj9nAiabuz7rlqI2oDQSi/PDV
+	 lHT+NuuPdS0FriQT0huL4krDTxtm/fann3CD1maT3m+53ZQPKhis1CrE3jEoMznTujngJ
+	 QKVNzJOf1ecDSD7pYbS4TdpCO2k22dYsFvZ8aqaaHSSpww1lbUbcFqd5HJfgKS/2oJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797156286;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YsRtQP+gXT+3SXvEQN11gh8z5rDJX+E4ocFeG4wumrQ=;
-	b=mo3y4TR1RPpQMst5Th+2E7nSDrTUS8HPnjwtTX/sq0l2FleHH6z68IqaqpjFSvsdu5Rz
-	 XhVDE3EYm6vIxQNlCFQsEpkNa+hw/+CRNUSI89K+QVUExTqFDbiZ08n2NxrYxBrvRE34I
-	 xWrMHlOuHHmyI4vmzCHKMpjTKC9lRE6+E1Kri69gBg1pr/APXz7ysdbzZj/l6GpYp+zgw
-	 XeWfue5boWCFWCiEyibTzZI4FBaze8aCZQBOJeLnVQeUU1hsmIFZeonkXtGyDN6XRNnPC
-	 cg+WAhf/d70ZJImQ/7grIVifGSLsb0nTWL7nQLwglpOA/clKvE1QGaOXvpjJdYjY2Eg==
+	bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
+	b=Ol4DSVGCNHEE9R8vGxjb1wuP7PbTMe7RzoABhklZXmiwP0nfq9wiKf0oVQZWjDd8ncuh
+	 mZqfWTbMqcdCz0xbhfadA3CDxl3oqReUU5PMtNS/g4aoxhiLL6UbKi1R6SQ0sDlv8zTzM
+	 /1x0fv/XRTLeCc8cCJSF3EvW/iZG6xOo6qTSKzyFQb5bCl56JNkEnPq//YnkV/5eMT184
+	 jxO6sqiGZwcpVgwPGHLO1ZvUWj6ZSyIFzvCI3+CJqah2vZx9ajjUwXCFoDLTtKybwYVRz
+	 cigMphUB5NWE/0BDkCVoy5qyDUX+Fb65Eg06E+4+e3USCLvnKJD1NpoBfgMpC7MjIOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B10608690C
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B10608690C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D38F6086928
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D38F6086928
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so23400175e9.3
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:45 -0800 (PST)
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd813865a0so783305e9.2
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156284; x=1797761084;
+        d=1e100.net; s=20260707; t=1797156285; x=1797761085;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YsRtQP+gXT+3SXvEQN11gh8z5rDJX+E4ocFeG4wumrQ=;
-        b=Qlz7vTyUS6TsBQzZiau7IoPtQuoCdy4RekZNkj/Uc31bAEIUuXOG42c1xvGiNNptB5
-         bZe/M009ke604fZf9RY9T4a7vD7mcOJ457OhYEdkll9tLo9tP084vfEQBcnPE+T7x3o0
-         /S8/ksyZgjq9L81cCmcWs1Qb3JeHyIBn81tthL0I8dIkx05h5KmuxUEuh1AWOG7XAd+U
-         EfnpHehLjtfR/CizTCuVFbTfakM39BBPkDXGqFYiD6XaqawqDs1yeGumSc/wpEkE4s7d
-         7X51YjuapftVXflk9Xbzj66ZwzO4ydLrayQHFgW3FJeptrmpCexFgyNBzg58NCezG1+g
-         EFsg==
-X-Forwarded-Encrypted: i=1; AL+hErEg/k+m24LzncoB8seZzSEFNE0aViW5XONFs9V0D+2flQBrplmZUDmvJEqSpobNWfdNTNguFwyIaMk3@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pWU8b4ZNlW1jTVaUV6n72+E87Hb8kGpRpMtQHUNlQOoaqmX3s
-	icuoi74+KO3ovsXs9QUg6yTXgm2V33fSsBwZnm1Y8BLHvMJFBL7VIc8l
-X-Gm-Gg: AZFdTZc0MiQgB2WtgejE7A7ROMtTPsOI8YGBgDTwhHYPh6Bhse7EJS+bObOSQAdN3LM
-	h4zXT26adX8sHt+P/szF5LBwjOfdhDIzeadGfGEJyBUYmtKTjz1U93zpg00O/eoY7xhqHTtIx3E
-	pTe8JOEbH6EBB7pO27fsAcrBSpmjwVXy75eMXpWMYvW1yjXsmt89wi5UgT2rH8lw1pGDV6+uBbN
-	7sc3QoJlFbv1ECmzbhorpWld0iBh8kAiA4EeY9q011RA8i7cSQMJo1P15J3xbhso/Fn6D3eQsq0
-	AwTEFeTsYroxoSq3a7d53HiZJu9Uwo0QSpHPg6xnolp8KvHc9mr8AqALTMnrPmSioMFiSLR3+M6
-	QQiq8XuwmAaODgExnf41KKvhnDU3L3uJLLd4IA4eXSZfN5AQkAVPmilG39ZdEnTCygAn8nDGY+V
-	nPjFFTBAPIvQTu7BBx4TQNa7hrDk1vVJshmvJ2m0aM7ID+QEUriWoFlR/EsIpacD11kIRSUb2Os
-	GqZyQw3/ABjbfUtLNwUrzcdY4SAkKEXku+TqsoJvMGOI7aErXZX1MHCmCdYGTC16QKFCAtM7Z9b
-	bKGfhqMPoWM49eO59ffiQlhEfq5QnuURiqomLjbr84QxzQK4ImNGHlbDTAfsbpeKsLVNgcSIlWD
-	WFOkA/U1ydO71wx1+mL+FSF5xtw==
-X-Received: by 2002:a05:600c:3b83:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bc368bb60amr58684475e9.34.1797156283927;
-        Sun, 13 Dec 2026 02:04:43 -0800 (PST)
+        bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
+        b=g3xr9+QmUFH5JlJNTXowpCC5Pmfv1kIP/O+LWVd117/XH4stmiwIsI8qFasoWu/Tfd
+         FsYrSmJlnD7IVA//ft7E9A4GKroZaITSLpkwc9OM54xlGdSdvDidSms6LEHjdxitep9S
+         44Q62WOcbPtPXtHOAnFB0MQ1qobhxZWMzAIt+cx+wUEk61BycurP43veKcSzBkhcju4G
+         OgvFPV4U1KGf7PnzBHHOueZborutDqazWrg+RL5Uba29dZ5xIsK0+tDmPkFLR0iVShnc
+         Pu0m9GcGU+jz/HzFg/IW62rNwHl+H9Cnk4uik3ETZ0ZNv296Q4ygDkWcsz0zGIXutvvh
+         /P/g==
+X-Forwarded-Encrypted: i=1; AL+hErHRSI871P4AfB6p1fBKbVLtZ6kbFYqkBu51DrbF9JZpoa9RsUhvJ+fBXcJjHp6aFzJ2TbajcOrKoYmk@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fRHABc7O3L23aqoR7EeWdHMPnpKUJqROS0w4m8doukjJAvuVp
+	vr3ZAiZVDP/wwRE1FhV7VRRb0b/ar5kJeNQ8bnjKLG3iZG/SWx4XzY/a
+X-Gm-Gg: AZFdTZcmHIcMcAsiwy10ubSb+vHYodgXdsiHRw8aXXoOrfoG4IrbE4TDEZZXsTWYXMX
+	eGxC3DuZJbgKMzUTkC1oS5b6SidWy89fZ3hLzvkER4uPqxEtbe7FCpudRkqD2tHZEcmKbgK9RyC
+	mTW3Qfd9vV9Fddtbhgizm77HQtlbhHQYrhYPkHGeAkKpzcFsZbpFD2iKkWYCA+wjwkN+mu88Ot9
+	IQqjq01ivOnTPy75dAdDMUN+EHnfY9yusX0FmQj5a8u5XS0N1nCg12hXISGV//L7MzIFevdI7o3
+	BUgz5BowI8G2BFko38gt8MbeqT7idwSZcYwaimQUZD1rKBdY4pTwtxk76xY64ekG+CLfZf1MexI
+	WRscKdQhNsa/wxMMqrRPOecqKcm/24qGxKwEXl0ZwbM3f9g0xfzhA7ULFzXHoeMnftV1EWjGcV8
+	FYynrtjHIaHP5DYH6bGH4Qff1ZcuEaQIC4xW0BNsE6DtDRN0WdaCAJu5HE9BlUeLdpHvbzRkdUq
+	vhVduSQr+6UOKIrT3VRpPzCIeL2gLmh8jM3DAq249cRf2u5FO0AHfjgJeJiWsfA4lx71AHcdoeT
+	jJ7+sjJLeByySfSqzqshYy6BA3/Lm88JjkDFcrKdNQXyp4asAm7kqYSxxTiUihZBydSSd3ZrEMx
+	Kq4L4WcP94aZN4zYCoM7BLKX0
+X-Received: by 2002:a05:600c:3b09:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bc368d1299mr57301385e9.32.1797156284932;
+        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:43 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 17/22] arm64: dts: amlogic: t7: add the VPU and HDMI TX
-Date: Sun, 13 Dec 2026 10:04:16 +0000
-Message-ID: <20261213100421.907799-18-tanure@linux.com>
+Subject: [RFC PATCH 18/22] arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
+Date: Sun, 13 Dec 2026 10:04:17 +0000
+Message-ID: <20261213100421.907799-19-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,198 +112,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the T7 display: the VPU and HDMI TX node with its registers,
-clocks, power domains, vsync and hot plug interrupts, and DDC and HPD
-pins; the HDMI TX PHY; and the system and power controllers. The
-display reaches the VPU secure bit through the system controller, and
-the power domain driver switches the HDMI TX memories through the
-power controller.
+Enable the HDMI output. The display allocates its buffers from CMA,
+and the default 32 MB is not enough for a desktop, so reserve 256 MB.
+Keep the pool below 4 GB, where the default CMA area also is, so that
+devices with 32-bit DMA masks can still use it.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 141 ++++++++++++++++++++
- 1 file changed, 141 insertions(+)
+ .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts   | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index bdc519a49aa2..43c4a2f5ab94 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -210,6 +210,7 @@ sm: secure-monitor {
- 		pwrc: power-controller {
- 			compatible = "amlogic,t7-pwrc";
- 			#power-domain-cells = <1>;
-+			amlogic,pwrctrl = <&pwrctrl>;
- 		};
- 	};
- 
-@@ -337,6 +338,17 @@ gpio: bank@4000 {
- 					gpio-ranges = <&periphs_pinctrl 0 0 157>;
- 				};
- 
-+				hdmitx_ddc_pins: hdmitx-ddc {
-+					mux {
-+						groups = "hdmitx_sda_w13",
-+							 "hdmitx_sck_w14",
-+							 "hdmitx_hpd_in";
-+						function = "hdmitx";
-+						bias-disable;
-+						drive-strength-microamp = <4000>;
-+					};
-+				};
-+
- 				emmc_ctrl_pins: emmc-ctrl {
- 					mux-0 {
- 						groups = "emmc_cmd";
-@@ -687,6 +699,12 @@ hdmi: clock-controller@81c0 {
- 				#clock-cells = <1>;
- 			};
- 
-+			hdmi_tx_phy: phy@8200 {
-+				compatible = "amlogic,t7-hdmi-tx-phy";
-+				reg = <0x0 0x8200 0x0 0x18>;
-+				#phy-cells = <0>;
-+			};
-+
- 			mclk: clock-controller@8300 {
- 				compatible = "amlogic,t7-mclk-pll";
- 				reg = <0x0 0x8300 0x0 0x18>;
-@@ -697,6 +715,16 @@ mclk: clock-controller@8300 {
- 				#clock-cells = <1>;
- 			};
- 
-+			pwrctrl: system-controller@c000 {
-+				compatible = "amlogic,t7-pwrctrl", "syscon";
-+				reg = <0x0 0xc000 0x0 0x100>;
-+			};
-+
-+			sysctrl: system-controller@10000 {
-+				compatible = "amlogic,t7-sysctrl", "syscon";
-+				reg = <0x0 0x10000 0x0 0x220>;
-+			};
-+
- 			sec_ao: ao-secure@10220 {
- 				compatible = "amlogic,t7-ao-secure",
- 					     "amlogic,meson-gx-ao-secure",
-@@ -894,6 +922,119 @@ hevc_tsensor: temperature-sensor@9a000 {
- 				amlogic,secure-monitor = <&sm 5>;
- 			};
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 91f81f7949bf..7409f3b51d89 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -43,6 +43,15 @@ secmon_reserved_bl32: secmon@5300000 {
+ 			reg = <0x0 0x05300000 0x0 0x2000000>;
+ 			no-map;
  		};
 +
-+		vpu_hdmi: display@ff000000 {
-+			compatible = "amlogic,t7-vpu-hdmi";
-+			reg = <0x0 0xff000000 0x0 0x40000>,
-+			      <0x0 0xfe300000 0x0 0x100>,
-+			      <0x0 0xfe380000 0x0 0x1000>;
-+			reg-names = "vpu", "hdmitx_top", "hdmitx_cor";
-+			interrupts = <GIC_SPI 197 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "vsync", "hpd";
-+			clocks = <&clkc_periphs CLKID_SYS_VPU_INTR>,
-+				 <&clkc_periphs CLKID_SYS_HDMITX_APB>,
-+				 <&hdmi CLKID_HDMI_PLL>,
-+				 <&clkc_periphs CLKID_VPU>,
-+				 <&clkc_periphs CLKID_VAPB>,
-+				 <&clkc_periphs CLKID_HDMITX_SYS>,
-+				 <&clkc_periphs CLKID_HDMITX_PRIF>,
-+				 <&clkc_periphs CLKID_HDMITX_200M>,
-+				 <&clkc_periphs CLKID_HDMITX_AUD>,
-+				 <&clkc_periphs CLKID_VCLK>,
-+				 <&clkc_periphs CLKID_CTS_ENCP>,
-+				 <&clkc_periphs CLKID_CTS_ENCL>,
-+				 <&clkc_periphs CLKID_HDMITX_PIXEL>,
-+				 <&clkc_periphs CLKID_HDMITX_FE>,
-+				 <&clkc_periphs CLKID_HDMITX_PNX>;
-+			clock-names = "vpu_intr", "hdmitx_apb", "hdmi_pll", "vpu",
-+				      "vapb", "hdmitx_sys", "hdmitx_prif",
-+				      "hdmitx_200m", "hdmitx_aud", "vclk",
-+				      "cts_encp", "cts_encl", "hdmi_tx",
-+				      "hdmi_tx_fe", "hdmi_tx_pnx";
-+			assigned-clocks = <&clkc_periphs CLKID_VPU_0_SEL>,
-+					  <&clkc_periphs CLKID_VPU_0>,
-+					  <&clkc_periphs CLKID_VPU>,
-+					  <&clkc_periphs CLKID_VAPB_0_SEL>,
-+					  <&clkc_periphs CLKID_VAPB_0>,
-+					  <&clkc_periphs CLKID_VAPB>,
-+					  <&clkc_periphs CLKID_HDMITX_SYS_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_SYS>,
-+					  <&clkc_periphs CLKID_HDMITX_PRIF_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PRIF>,
-+					  <&clkc_periphs CLKID_HDMITX_200M_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_200M>,
-+					  <&clkc_periphs CLKID_HDMITX_AUD_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_VID_PLL_SEL>,
-+					  <&clkc_periphs CLKID_VID_PLL_SEL>,
-+					  <&clkc_periphs CLKID_VCLK_SEL>,
-+					  <&clkc_periphs CLKID_CTS_ENCP_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_FE_SEL>,
-+					  <&clkc_periphs CLKID_CTS_ENCL_SEL>,
-+					  <&clkc_periphs CLKID_HDMI_TX_PNX_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PIXEL_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_FE_SEL>,
-+					  <&clkc_periphs CLKID_HDMITX_PNX_SEL>;
-+			assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV3>,
-+						 <0>,
-+						 <&clkc_periphs CLKID_VPU_0>,
-+						 <&scmi_clk CLKID_FCLK_DIV4>,
-+						 <0>,
-+						 <&clkc_periphs CLKID_VAPB_0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV5>,
-+						 <0>,
-+						 <&scmi_clk CLKID_FCLK_DIV3>,
-+						 <&clkc_periphs CLKID_HDMI_VID_PLL_DIV>,
-+						 <&clkc_periphs CLKID_HDMI_VID_PLL>,
-+						 <&clkc_periphs CLKID_VID_PLL_SEL>,
-+						 <&clkc_periphs CLKID_VCLK_DIV2>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_VCLK_DIV2>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_VCLK_DIV1>,
-+						 <&clkc_periphs CLKID_HDMI_TX>,
-+						 <&clkc_periphs CLKID_HDMI_TX_FE>,
-+						 <&clkc_periphs CLKID_HDMI_TX_PNX>;
-+			assigned-clock-rates = <0>,
-+					       <666666667>,
-+					       <0>,
-+					       <0>,
-+					       <250000000>,
-+					       <0>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <200000000>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>,
-+					       <0>;
-+			power-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>,
-+					<&pwrc PWRC_T7_VI_CLK1_ID>,
-+					<&pwrc PWRC_T7_VI_CLK2_ID>;
-+			power-domain-names = "vpu", "vi_clk1", "vi_clk2";
-+			phys = <&hdmi_tx_phy>;
-+			amlogic,secure-monitor = <&sm>;
-+			amlogic,sysctrl = <&sysctrl>;
-+			pinctrl-0 = <&hdmitx_ddc_pins>;
-+			pinctrl-names = "default";
-+			status = "disabled";
++		linux,cma {
++			compatible = "shared-dma-pool";
++			reusable;
++			size = <0x0 0x10000000>;
++			alignment = <0x0 0x400000>;
++			alloc-ranges = <0x0 0x0 0x0 0xe0000000>;
++			linux,cma-default;
 +		};
  	};
  
- 	thermal-zones {
+ 	dc_in: regulator-dc-in {
+@@ -475,6 +484,10 @@ &uart_a {
+ 	clock-names = "xtal", "pclk", "baud";
+ };
+ 
++&vpu_hdmi {
++	status = "okay";
++};
++
+ &vpu_thermal {
+ 	trips {
+ 		vpu_active: vpu-active {
 -- 
 2.56.1
 
