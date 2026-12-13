@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196841;
-	b=KQAy89ERKolkQY/rZwaWBdwMktpABWnWP0oPm2o7/GJGNxvuWztg1jrWLM45vg6dcRCo
-	 pf1Y6iyPCc2qNJq/8cy5/Hr1vv4ZRtLCiuvHrYkrU1RQ5w7H+nqEcBOSb2FkrjF/lis/+
-	 bCgfJATRb5V8wbSo/H05uUKRCsJtUvYePCIWTYWActkD6v2R4ZuUW4N30B5FQL1CX0nvd
-	 gwI8H5HgMExsdw+Xy4pwXFFm7CCt+BJOIMD3mkaKE0IFLGwzipeIjUYAVQA7wTzmDkhCI
-	 zJhFqt4PhK6qNWWxBoyhX3+ZLobpROrL5YCq6X29YHYHwy5L76K+IHjOww67tqF8T1A==
+	t=1797196847;
+	b=HzzIT5hydhY5Vx7VcnYqeVNsiV39ylAYauIks8J0WuEoEcCjnV/zRighDdutLL0F1kjz
+	 VNPOQipBCJk1ChEH6Vehq7m+F6lXTI149kPzq7I/HXdSXRyNwlGlG1BLJdxKhwEtayDnI
+	 IJGa01blNlUWJL6K4NTO+IArCvoABjdIdd5zer2RokoZaMn8iprROSMZpuUZlIxjulXjx
+	 NrAJl5P8+I+TjSLhMdMN2SKz/Mi47COPcT6a5P/p5xgDDPz9OQvk645azIhNDLaZCoXg2
+	 454hjnAkHVO0G+AJ0OA1gZvfmXM9frZ0pg4ciMTYUrZa0DcJ3YvqnO6ABsWPDnpEOEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VkkbFmusQW+EpSGt0iCmNZstykzNo4py3OKbneTWy7c=;
-	b=37UvjfNMIAhKmeHBqsU4T9iEOhf5ZpgOeOZwZBOGgway6VrAIi9ZzCq7yvOhAe2F+IVy
-	 cEohoBfQIRL2/6ZPBFm3Aas3s+rQDyLmOGDGhB1xqlvx3pHmplIECz1tmIrRaH/B4u/yU
-	 +A3HqwfzuZ9usZsFZd0TJgBrPRv1Atx90QBBguFmbxJJDBHDBYtcOhAjJDSQW+/od0tCt
-	 lr1d+kjiYGdttFdoBtBTQIbnnVpom5j+qnxkU094XiwGqjRSDTMEXLGXxBK67lCF4Pl/l
-	 T56zduYAIqCeRsc8IZQ/jKJfp/iGct743mDNBiAQbET/Sv01ZS2N2B8GHUBpxLI8TbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=yyeT7SNQENiqKKSVMWeTGsRtxNwWNrb8HDrd6CWmqAA=;
+	b=3PgzGZkqt0kjl3a0IMGnagZZHDY+sElNN0g8bJIV2rNBuyhPmgnEjqs9p0NRmJbGYNTs
+	 1/XI3MXebZX2X6Ba4VnCLY4gDQ47SR+e0m7kb2R0Elt178FmPEfGYvIBLnR155rxhQu1k
+	 y1+oyKqCOJmQrDApo5u8hTICeboMrcPv0gGBruihI7fChER1xhEMnvuuAJ3xqpiEN9QFQ
+	 HCspjd/zFjl6mHDuarG12W8KSyYF2CjgDEGTnAsO846eXAKZCBU8xleTh+p+9/bdd/hEn
+	 GT2jsV3F0vt7lie2+d0+eVa6IO646gY3eBLAsbXayU/hUitpOCCew/ONy7qsz531iYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="INFmFYn/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RE42BBQk;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD80606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D60606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D60606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INFmFYn/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419651F00936;
-	Sun, 13 Dec 2026 21:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797196840;
-	bh=VkkbFmusQW+EpSGt0iCmNZstykzNo4py3OKbneTWy7c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=INFmFYn/XJ0OxAMW0faDXuGiuTjpjTGoTNpvg/ARdGrT4dc8KIpW++udvY4nM8g15
-	 C3mUAlQRvZ4llDYbTIuUUNgOPGzRY82W+B5Mc5dBz3PjlcPhkT+lZvELnLUsarghE0
-	 2NmP7JHdGqBMVh2dbZxejwxGfOypb6thINk7N8boKIWDAkhy+j+4TNZRxjEZiFVsyj
-	 9NP7wsUqEGqs5ADv044PNoWsOHDKgDmmt4xknVjbo7sRNZsHkbkywtPpKd9dj2JjbY
-	 TEnf0EPzvftd0oYy4O9klq0L0UVIu4YTlBxDrSG6i4XZSUkTdUAS7WL2DSzK45kD5V
-	 HJXCxNJDLqBwg==
-Message-ID: <sashiko-outbox-267269@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dt-bindings: display/msm: dsi-controller: allow
- runtime reparenting
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yong Zhang" <zy349931@163.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213210941.3423-1-zy349931@163.com>
-References: <20261213210941.3423-1-zy349931@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RE42BBQk
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c521de65d01so440159666b.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 13:20:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797196844; x=1797801644; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yyeT7SNQENiqKKSVMWeTGsRtxNwWNrb8HDrd6CWmqAA=;
+        b=RE42BBQkqM1k0cwndb+lxmm1+w1PkGKF19ue4uJD+NL8YG5clS09NsW8hs/LkqAFms
+         zVAzk8bWP91h98355QjSK4Ipmwy57ymowg8hPtIkzyQEWHjOnH/qGijzybSHtOsuzgqF
+         wMyC5BinwvuGRYdVWG2l4r7frFcpkUJwEFJTVKHorgU80X2ILH04qzX3YcOmtoxqbY8F
+         2tL7ht+9GSN8ubyqqsN1wnaIz6ARj4CgNpNnCrvFr+kAgujXoVOWkQ/onYxQ56LVJDA/
+         wXKCKfXnTBOgDd7vEf2JEqsD65pOaovlMyR1fDj+zK0tGRccSXNUaO9P2aHDVPXXTcRv
+         AxKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797196845; x=1797801645;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yyeT7SNQENiqKKSVMWeTGsRtxNwWNrb8HDrd6CWmqAA=;
+        b=v2CkdMJltCnFx/2qLmWBvnQOy4O+b6Sw7gzB1HxShlj0HPn11r7sLM8LgzGEEYsz/S
+         Nd5G5cvnOlLRsQn/Z9oGVoWQ8ck+kxT5dzzcrKBE5njEhDRE83Bedkh0aAA02j/Y7mP5
+         +an64QFrCu6Q+ZJk4sG7/FUO3RVPwnRYqfCh+xKYMmvkdPIRRcaPidTa1ysFsU8p1vT1
+         LPqGbMc5YlkC8BCTyrES9fDlZte0yPXhcfkDBJIsbOIIRLut3Ctf4egohVlZHE60pnqz
+         K8U/3EokbETEsKggQWXAUGDAkUAH2aMvFkfRxqz4ROqWklNji6ZPlL00fFx2UlYtXeOu
+         mZSA==
+X-Forwarded-Encrypted: i=1; AL+hErHO6BFtJ8eYGuYEBlUAjie39QykFfXplW1UXbPk2IBSqz3/u5Ek8UrcXWCSQFuxscjSJfL+qrOa07ev@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbcrb/QorEcRG76m72PEFx8F8/ajfPI/FzYGrA1VlCT+LL4jrc
+	lvm5OUSujPD+KDWnFKbIQ9kjMYjCMQ0SULwJaEYXzvRRYgL1qjrhKoer
+X-Gm-Gg: AZFdTZcmD17aRGZaHN6GrBEtRRI7hRZMrLE66AnUG2p+NL3dlN1GsWlYs1yoZrIDDiN
+	EDqtnF6wlvr4NfTUNxlcVoYHaPuYfoRVO4edP35QFpBLFsNLZ0CoHG2TkyXzBDL1BsRGHvwKiI3
+	ETENz8ZuGqWVvyjHxANpg1qPgi35HdGeSPNSKCvd+k0Hl3738nKUUTaTysqViZqWYBDDe17Yq0W
+	rhtG+WiQDa1sj/TRub7YF9hBarA5i8StSIf4wzXB9I0e1fhMmz+dtLjjwF4hgvR5nuexk2hVQhm
+	qPG9vqfnjFd+4v7zdA5Hw4FKewIyO3M1B2jM99n1vtoaxNr0aBXyaY15faoKjRXVE4tgAK/mxvo
+	Pbmb4/86r+qxc46vydZxMZmWTvBBQMCcr0/vOw3Agfi0JbqkOsGAr5DkI9RxZtFFX5vgw9kyNwz
+	JWvlm3Lb9IfUmDUAY8TQKvoZV9rT9nAetQmTOHHJCFHgwNnfjJ6DTQRBIfbNKTFKq8yfbAzotJw
+	34NlYni54jj6Wqt6LeT5vCpj4GwqEL90KhLR7qasvGjiNn9VowV0+GxH+vcCEfO7/GUa3+v3K52
+	vC7TRZ7fuwcLw7ZJBY9dOQxkNGWK/aHYHQ==
+X-Received: by 2002:a17:907:1611:b0:c55:8df1:4045 with SMTP id a640c23a62f3a-c55eddfd289mr285507866b.39.1797196844338;
+        Sun, 13 Dec 2026 13:20:44 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a5a71sm99071066b.47.2026.12.13.13.20.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:20:42 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Subject: [PATCH v6 0/2] drm/panel: Add Novatek NT36525 (Samsung Galaxy
+ XCover5)
+Date: Mon, 14 Dec 2026 00:20:38 +0300
+Message-Id: <20261214-nt36525-v6-0-3f77e955d590@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,120 +92,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:20:38 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Oyw6DIBREf8WwLoYLothV/6NxgXoVGh8NoGlj/
+ Pf6SBqXJ5k5Mwvx6Cx6co8W4nC23o7DBuktIpXRQ4vU1hsTzngKwHM6BJFKLmmSgMjKDBTTJdn
+ Sb4eN/RymZ3Gyn8oXVmGv74nGjT0NxqG+GhlAAozFeaYgURRo0LXtzOS3N4+217aLq7Hf+8b6M
+ LrvcXWW+87p4Ez+X82SMqoq0bAMUQiAi6JY1/UH/SoFD/AAAAA=
+X-Change-ID: 20261129-nt36525-44137b7180ab
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Michael McAllister <me@michaelmcallister.org>, phone-devel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dt-bindings: display/msm: missing minItems on clock-names
-  breaks 6-clock DTs
-- [Low] dt-bindings: display/msm: flat 6-10 clock range allows invalid
-  subsets
-- [Low] dt-bindings: display/msm: commit message cites absent runtime
-  reparenting patch
-- [Low] dt-bindings: display/msm: assigned-clocks description
-  contradicts legacy support
---
+Add a driver for DSI panels built around the Novatek NT36525 display
+controller, and describe the first such panel in the bindings: the
+720x1480 video mode panel of the Samsung Galaxy XCover5 (SM-G525F,
+Exynos850), made by CSOT. The board DTS of this phone is not in mainline
+yet.
 
-commit 21d069cab6f42ace16e4e642194950225517a7ad
-Author: Yong Zhang <zy349931@163.com>
+Three points need a maintainer's decision. I will rename or move
+whatever you prefer:
 
-dt-bindings: display/msm: dsi-controller: allow runtime reparenting
+- Compatible "samsung,xcover5-csot-nt36525" with the fallback
+  "novatek,nt36525". I do not know the CSOT part number: Samsung's kernel
+  only has the vendor "CSO" and the model "CSO_5_31_inch". I read "CSO"
+  as CSOT.
+  The module label was not read (that needs disassembly of the phone),
+  and no part number is available from Samsung's kernel (only "CSO" /
+  "CSO_5_31_inch"), the vendor firmware, or market listings, so the
+  compatible keeps samsung,xcover5-csot-nt36525.
+  The name follows xiaomi,elish-csot-nt36523 in novatek,nt36523.yaml.
+- The panel is added to novatek,nt36672a.yaml and not to
+  novatek,nt36536.yaml, which I named in my reply to the v4 review.
+  nt36536.yaml uses panel-common-dual.yaml, which requires port or ports.
+  nt36672a.yaml is single link and has the same three supplies.
+- port is not required for this panel: it has no OF graph connection, it
+  is only a child node of the DSI host. I read "Drop port" as "do not
+  require it"; the property is still allowed through panel-common.yaml.
+  port stays required for the existing NT36672A panel so that its schema
+  does not change. If you meant to drop the requirement for both panels,
+  I will remove the if.
 
-This commit moves the SM8550, SM8650, and SAR2130P DSI controller
-compatibles into a separate allOf branch allowing up to 10 clocks for
-runtime reparenting, and narrows the assigned-clocks description to
-SM8450 and older.
+Michael, the driver is now built around per-panel data, so the Moto G10
+DJN NT36525B panel can be a second entry. DCS backlight and your reset
+timing are left to your patch because I cannot test them here.
 
-> The DSI driver reparents the DISPCC byte and pixel source clocks at
-> runtime now, after the PHY PLLs have been enabled, in the accompanying
-> "drm/msm/dsi: reparent the DISPCC link clocks at runtime" change.
+v6 is sent with b4 as a new thread, as asked.
 
-[Severity: Low]
-Does the driver actually reparent these clocks at runtime yet?  No commit
-titled "drm/msm/dsi: reparent the DISPCC link clocks at runtime" is
-present in this series or in the tree.
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) with this exact
+code: the driver probes and the DSI panel is brought up. The vddio, vddpos
+and vddneg supplies resolve to the board's regulators (1.8 V, and the
++/-5.9 V LCD bias) with no dummy-regulator fallback and are enabled on
+power-on, the DSI connector reports connected, a backlight device
+registers, and the display pipeline enables and scans out without error.
+The Moto G10 NT36525B path is untested (no hardware).
 
-In drivers/gpu/drm/msm/dsi/dsi_cfg.c, MSM_DSI_6G_VER_MINOR_V2_7_0 and
-MSM_DSI_6G_VER_MINOR_V2_8_0 still use msm_dsi_6g_v2_host_ops, where
-dsi_clk_init_6g_v2() does not request the four new clocks.
+An AI coding assistant (Claude Code) helped convert the vendor init
+sequence and draft these patches.
+I reviewed and tested them on the device.
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/dsi-controller=
--main.yaml b/Documentation/devicetree/bindings/display/msm/dsi-controller-m=
-ain.yaml
-> index e01569eb35d3b..57473196c3f64 100644
-> --- a/Documentation/devicetree/bindings/display/msm/dsi-controller-main.y=
-aml
-> +++ b/Documentation/devicetree/bindings/display/msm/dsi-controller-main.y=
-aml
-> @@ -129,7 +129,7 @@ properties:
->      minItems: 2
->      maxItems: 4
->      description: |
-> -      For DSI on SM8650 and older: parents of "byte" and "pixel" for the=
- given
-> +      For DSI on SM8450 and older: parents of "byte" and "pixel" for the=
- given
->        platform.
+Changes in v6:
+- driver: on the power-off and prepare() error paths, assert reset before
+  disabling vddio (previously vddio could be dropped up to 30 ms before
+  reset was asserted)
+- driver: use mipi_dsi_usleep_range() for the short 1 ms init delays
+  instead of mipi_dsi_msleep(1)
+- binding: unchanged from v5, carries Krzysztof Kozlowski's Reviewed-by
+- Link to v5: https://patch.msgid.link/20261205-nt36525-v5-0-8c3f07ee3311@gmail.com
 
-[Severity: Low]
-Should this description really be narrowed to SM8450 and older?  The
-legacy six-clock form on SM8550, SM8650, and SAR2130P still uses
-assigned-clocks (as do all current in-tree DTSIs for those SoCs), and
-newer compatibles like qcom,milos-dsi-ctrl still require it.
+Changes in v5:
+- binding: no new file, the panel is added to novatek,nt36672a.yaml
+- binding: compatible renamed to samsung,xcover5-csot-nt36525
+- binding: supplies are vddio, vddpos, vddneg; port is not required
+- driver: per-panel data selected by the compatible
+- driver: devm_drm_panel_add() and devm_mipi_dsi_attach(), no remove()
+- driver: include <linux/of.h>, drop <video/mipi_display.h>
+- driver: generic Kconfig text and comments, MAINTAINERS entry
+- shorter commit messages
+- Link to v4: https://patch.msgid.link/20261120114100.978148-1-tadilhusrev@gmail.com
 
-[ ... ]
+---
+Adil Hüsrev Tepe (2):
+      dt-bindings: display: panel: novatek,nt36672a: Add NT36525 CSOT panel
+      drm/panel: Add Novatek NT36525 panel driver
 
-> @@ -385,6 +382,32 @@ allOf:
->          - assigned-clocks
->          - assigned-clock-parents
-> =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,sar2130p-dsi-ctrl
-> +              - qcom,sm8550-dsi-ctrl
-> +              - qcom,sm8650-dsi-ctrl
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 6
-> +          maxItems: 10
+ .../bindings/display/panel/novatek,nt36672a.yaml   |  70 ++-
+ MAINTAINERS                                        |   7 +
+ drivers/gpu/drm/panel/Kconfig                      |  13 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-novatek-nt36525.c      | 514 +++++++++++++++++++++
+ 5 files changed, 587 insertions(+), 18 deletions(-)
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20261129-nt36525-44137b7180ab
 
-[Severity: Low]
-Should this then block use oneOf instead of a flat 6..10 clock range?
-Runtime reparenting in dsi_clk_init_6g_v2_9() needs all four additional
-clocks together, so 7- to 9-clock subsets are invalid.
+Best regards,
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
-This also drops the required assigned-clocks and assigned-clock-parents
-check for legacy six-clock nodes.  A oneOf splitting a 6-clock branch
-(with those required properties) from a 10-clock branch would enforce
-both valid forms.
-
-> +        clock-names:
-> +          items:
-> +            - const: byte
-> +            - const: byte_intf
-> +            - const: pixel
-> +            - const: core
-> +            - const: iface
-> +            - const: bus
-> +            - const: dsi_pll_pixel
-> +            - const: dsi_pll_byte
-> +            - const: byte_src
-> +            - const: pixel_src
-
-[Severity: Medium]
-Does omitting minItems on clock-names break validation of all legacy
-six-clock nodes?  When minItems is omitted on an items list, dtschema
-automatically sets both minItems and maxItems to the list length (10).
-
-That breaks make dt_binding_check on the existing six-clock MDSS examples
-(such as qcom,sm8550-mdss.yaml) and make dtbs_check on the in-tree
-sm8550, sm8650, and sar2130p DTSIs.  Adding minItems: 6 or splitting into
-the oneOf branches above avoids rejecting the six-clock form.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213210941.3423=
--1-zy349931@163.com?part=3D1
