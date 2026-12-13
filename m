@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155202;
-	b=R3rPbKkOcv5tDBU+At0Q8bEQ5rHt/5DbUKGjCDK20xtYtjg0bNmtCVZjXEPyEE5KZ+Y4
-	 Mey6Kv9Hjn7sfKx4J6TRIZY0WLKQNTBHOkW+P6/fcnOstv+WFTVKvSUOpMhoJ18/X/JE4
-	 0PyLBjQ41m87hDmsUWS+ucL0cZeLkndq0byC7Xo5vCQKMpwbo+3LO+OtX4l1xp2qk31QB
-	 tV0AmPqkLlUP/OuswwAez7JTBsu3Wjxwshr7U64+xiXqdQjg7mTFeU1kvJwgT8/zseyYQ
-	 XZteBK9Br7CDl16OJ5xMcRXtWcqXRktzNZSzEvVqJASEahTFVrWAy1X7JrFL8tQlduA==
+	t=1797155342;
+	b=ZjXH8PyHoMEyIawbeX3cuGFqpB1IhdeN2hfTiZ4ewTuAH98U4k2fiPfmvOiYgeTMheWu
+	 /eDwOKQUY8BHMTpZsuGhOOq21Kf1GDG7yAXXjb87VbishCtx4C0/nj06gR/+HZhXUItzX
+	 jQu8ONNilMrpsD4F/OR8r0mqPovTCIEfmjluDaqdNCLU0PV8dKj/whviDlRzD8eRqik14
+	 ytmh/kdNB6NIDSCirKcL0sHVjAjzkhbSFXQKx4hRlyXWibEcMybeQaOYkFE/EJ218VobN
+	 z+dFKr7RxqOIz58C9ty9jyfBvjUnXaeRJ9kJb6rxOAp9/1PD6wqJsX/0KBTGMlA6eYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155202;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tm9sfNNpu0xEKPanyatIp5YHzUBzwxpL3y7NWUJz7m4=;
-	b=3LLrgHKao8txvRUe6AmZtWhKWWLckOpt3xnYhTY18AFjBPcEXchQOLa97T8ECkr2IRdb
-	 FzJ+uPNGZziJlj5YrdDXDiwb5O0uOSrkeqDcCSAXMOAaSMvyOKjQKzTskPOPX2GNL21oM
-	 OCWqkoEreUX47w6t5nLquww5RcFUCfZjb4CBPljs7JbLvwuLIWo3kPHs+Q+rpw//FD5+6
-	 NIJFB0UBX5OL3kRHTMDF9HAYkdq7YekqdGU8hKvch3LjCjolMBbt45lDjjPFg6qJcZEZ3
-	 26qhPceq71RCyXNNIwVzQ8hXz3qY30NJnMwRmZ8g1LNaD7EhSSzT5vyYua4KcE0gVMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155342;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8//5fc3EIYyBca0ap1b3vS6jtpGk9uEBQOXVY9V+p1Q=;
+	b=EmerTPiDmm2W4ZGcCQfvTFhaCRy64T81ucO0Z+c2etP3iSXGP0N5vX4PERQxkR4d5C+j
+	 /e8C3YXHyME/a4jLsyzT8xgPDigimi2giK4iKNTgvl5mkei3uGs2VRDAAxsluOy+oU7bH
+	 VOUPmYkFgYtVpah7nDu3BJVSv6luborrh6MwpkHZnmJ83jz+wp0ODigkKEMd3XU6J3eNK
+	 cHbsFtDlfAG5Jew54D8WZAMOGOo9XEDExyfh81EU4QkiC8fKlZl1eYCAraJDpBRVV7qHI
+	 iXAosnpOzZpa96H0g21u3fcGgU0sPRKuHRwpwCUvuf/eDj3mxtbIXKPfl78uBaX+aSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vroDD5Dk;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8N3xnCZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97A8606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04793606A31D;
+	Sun, 13 Dec 2026 09:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vroDD5Dk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797155199; x=1797414399;
-	bh=tm9sfNNpu0xEKPanyatIp5YHzUBzwxpL3y7NWUJz7m4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=vroDD5DkTOqa9x7wj60mW99BmfjEKDHXfRVb+Px/EMxHfj/R1Kpu7ts2KX6tjgKfW
-	 HoGy4sS+lSZ7AnQeFW815k7+FCJU5qJDrXFAOgB4tiKOde03Hfxcqu0nhz0VMUjrLF
-	 0NaxVU02ja43Mfcjf2elLqEzxXA1DKvWqKeIhT9AuLdhazTaqwJ3f4lyPQj+jMvNhp
-	 fUb94sET3yJxh+Cmbv78iNgG4rOtNKfTijn4E6ho3Q/1IzU35+925+cXrF1XrpW/MJ
-	 gADnBfvInL8uuIAm+lNZvBRpCMUIuRF0Uh1kc2fZCedMPJMg3jfRGcwwCXZUo1ZcMt
-	 r5Hcp4BuDCmpg==
-Date: Sun, 13 Dec 2026 09:46:37 +0000
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
-Message-ID: <RDnDzSZWplWoK-RyYBxJEM9XYj-i3yAu0ZioNHkhs9HLIjRsM7hKfwvSdxr_NkfTWh_1LsREY2VwbUcNbbDSYZNpKWZ4wyFkd-cxgdnOCj0=@protonmail.com>
-In-Reply-To: <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ab4122db166aa537fd51aa4025d5cdce43484faf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8N3xnCZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597971F00936;
+	Sun, 13 Dec 2026 09:49:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797155341;
+	bh=8//5fc3EIYyBca0ap1b3vS6jtpGk9uEBQOXVY9V+p1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F8N3xnCZFr3lqT627apOdseVKLhr0RcB+ud88Z2aNnh8WyBF+moPbl1X6ZpMutQij
+	 0lWhsU1jBi0Jx9Eszt9W9EgFE/CzIuhuUN8lUoOIk+/YgBKZcypLwM4AFtNaSqNlqP
+	 1kZPr9GmPPuI1uo4shcQ8irQnDziHwQo+3/llE8GHYAQ/Ymc0IRhJhHvonsT15AbDE
+	 97aJqA6/gLUKPA+wiLODhsYqBfeQyA3nEe1mobEh4Qe1Gc71bPt4GElZRMtItzP1e2
+	 r0ky0902XXcueI5pX0L7k9RbX3V3w2XljgOVDCc8frORan8DkAGb+Ve4ejlGttEyyp
+	 rHFPFXXFH33ww==
+Message-ID: <sashiko-outbox-266584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 07/11] ASoC: mediatek: mt8192: Add the enhanced TDM
+ output
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-audio-v1-7-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-7-686258d9d0d8@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,52 +61,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sun, 13 Dec 2026 09:49:00 +0000
 
-On Sunday, December 13th, 2026 at 11:33 AM, Venkat Yadlapati <venkat.yadlap=
-ati@yahoo.com> wrote:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: mt8192: ETDMOUT omits set_fmt() and hardcodes DSP_A
+  master mode
+- [Medium] ASoC: mt8192: unlocked etdm_priv->rate race and DPCM
+  ETDM_OUT_EN ordering
+- [Low] ASoC: mt8192: MTK_ETDM_RATES advertises unhandled 64000 Hz
+  sample rate
+--
 
-> Hi Roman,
->=20
-> On Sun, Dec 13, 2026 at 09:17 UTC, Roman Vivchar wrote:
-> > This is the wrong layer to handle this. Nearly every mediatek mobile So=
-C
-> > since early mt67xx (and even some mt65xx!) has this exact issue, includ=
-ing
-> > many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
-> > properly.
-> >
-> > This should be handled at the PHY level instead. Take a look at the T-P=
-HY
-> > draft [1] and check if XSPHY has similar way to force role.
->=20
-> Thanks, that makes sense. I followed the MediaTek downstream driver,
-> which forces VBUS in the MTU3 device MAC (U3D_MISC_CTRL) for this, but
-> I agree a fix in the PHY would cover the MUSB SoCs as well.
->=20
-> The XS-PHY has the same U2PHYDTM1 register as the T-PHY (the driver
-> already uses its FORCE_IDDIG and RG_VBUSVALID/AVALID bits), so I'll try
-> your approach there: force VBUSVALID/AVALID/BVALID and clear SESSEND
-> when the role switch sets the PHY to device or host mode, and let the
-> OTG mode drop the forced values when the Type-C controller reports no
-> attachment. If the device MAC then sees the session end by itself, most
-> of the MTU3 changes in this patch should go away.
->=20
-> Is your T-PHY patch going to be posted soon?
+commit 5a31e4c7ab27018a216a0069ebef658b4eae60f9
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-We're mostly busy with mt6797 right now, where I can't test role
-switching due to lack of an OTG cable. I'd rather not send more
-mt6768 changes until at least initial DT support is merged.
+ASoC: mediatek: mt8192: Add the enhanced TDM output
 
-> I'd like the XS-PHY change
-> to follow the same scheme (a per-SoC flag in the platform data rather
-> than a DT property), and to point at it in v2.
+This commit adds the ETDMOUT DAI, its DAPM mixers and routes, and the
+MT6983 ETDM register definitions to the MT8192 AFE driver, registering
+it on SoCs with has_etdm set.
 
-I'm still not sure if it should be per-SoC or DT properly. On mt6595
-VBUS/ID pins are physically present, but as far as I remember, from
-mt67xx onwards they were completely removed. Your pinctrl driver
-should tell if you have physical pins.
+> diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c b/sound/soc/medi=
+atek/mt8192/mt8192-dai-etdm.c
+> new file mode 100644
+> index 0000000000000..a3d13b712f31f
+> --- /dev/null
+> +++ b/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c
+> @@ -0,0 +1,281 @@
 
-Best regards,
-Roman
+[ ... ]
+
+> +static int mtk_afe_etdm_apll_connect(struct snd_soc_dapm_widget *source,
+> +				     struct snd_soc_dapm_widget *sink)
+> +{
+> +	struct snd_soc_component *cmpnt =3D snd_soc_dapm_to_component(sink->dap=
+m);
+> +	struct mtk_base_afe *afe =3D snd_soc_component_get_drvdata(cmpnt);
+> +	struct mt8192_afe_private *afe_priv =3D afe->platform_priv;
+> +	struct mtk_afe_etdm_priv *etdm_priv =3D
+> +		afe_priv->dai_priv[MT8192_DAI_ETDM_OUT];
+> +	int cur_apll =3D mt8192_get_apll_by_name(afe, source->name);
+> +
+> +	return mt8192_get_apll_by_rate(afe, etdm_priv->rate) =3D=3D cur_apll;
+> +}
+
+[Severity: Medium]
+Can etdm_priv->rate race between mtk_afe_etdm_apll_connect() and
+mtk_dai_etdm_hw_params()?
+
+__soc_pcm_hw_params() calls mtk_dai_etdm_hw_params() under
+card->pcm_mutex alone, while DAPM mixer updates and debugfs reads call
+mtk_afe_etdm_apll_connect() under card->dapm_mutex alone:
+
+CPU0                              CPU1
+__soc_pcm_hw_params()             snd_soc_dapm_put_volsw()
+  lock(&card->pcm_mutex)            lock(&card->dapm_mutex)
+  mtk_dai_etdm_hw_params()          dapm_supply_check_power()
+    etdm_priv->rate =3D rate;           mtk_afe_etdm_apll_connect()
+                                        reads etdm_priv->rate
+                                          <-- data race
+
+Without shared locking or READ_ONCE()/WRITE_ONCE(), concurrent PCM
+configuration and DAPM updates on APLL1/APLL2 consumers cause a data
+race on etdm_priv->rate.
+
+Separately, during DPCM dynamic routing on an active front-end,
+snd_soc_dapm_put_volsw() runs dapm_mixer_update_power() before
+snd_soc_dpcm_runtime_update(), asserting ETDM_OUT_EN and evaluating
+mtk_afe_etdm_apll_connect() while etdm_priv->rate is still 0 or stale.
+
+mtk_dai_etdm_hw_params() then updates ETDM_OUT1_CON0/CON1/CON4 while
+ETDM_OUT_EN is already set, and dapm_power_one_widget() returns early
+on the follow-up SND_SOC_DAPM_STREAM_NOP because ETDM Playback is
+already powered, leaving the wrong APLL active for 44.1 kHz-family rates.
+
+[ ... ]
+
+> +	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_FMT_MASK_SFT,
+> +			   ETDM_FMT_DSP_A << ETDM_FMT_SFT);
+
+[ ... ]
+
+> +static const struct snd_soc_dai_ops mtk_dai_etdm_ops =3D {
+> +	.hw_params =3D mtk_dai_etdm_hw_params,
+> +};
+
+[Severity: Medium]
+Should mtk_dai_etdm_ops implement .set_fmt instead of hardcoding
+ETDM_FMT_DSP_A and CPU-master mode?
+
+Because .set_fmt is omitted, snd_soc_dai_set_fmt() returns -ENOTSUPP,
+which snd_soc_runtime_set_dai_fmt() silently ignores after configuring
+the codec DAI.  Meanwhile, mediatek,mt6983-sound.yaml allows five
+dai-format values and both cpu and codec clock providers on ETDM_OUT_BE.
+
+A board DT selecting another format or a codec clock provider will
+program the codec accordingly while ETDMOUT stays in DSP_A master mode,
+corrupting framing or causing BCLK/LRCK bus contention.
+
+Implementing .set_fmt to apply supported formats and reject unsupported
+formats or clock roles with -EINVAL would prevent this mismatch.
+
+[ ... ]
+
+> +#define MTK_ETDM_RATES (SNDRV_PCM_RATE_8000_192000)
+
+[Severity: Low]
+Does MTK_ETDM_RATES unintentionally advertise 64000 Hz?
+
+SNDRV_PCM_RATE_8000_192000 includes SNDRV_PCM_RATE_64000, but neither
+etdm_fs_timing() nor etdm_interconn_rate() handles 64000 Hz; both fall
+through to their 48000 Hz defaults and mtk_dai_etdm_hw_params() returns
+0 with the wrong timing programmed into ETDM_OUT1_CON4.
+
+Other mt8192 DAIs exclude 64000 Hz by listing SNDRV_PCM_RATE_8000_48000
+along with 88200, 96000, 176400, and 192000 explicitly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-audi=
+o-v1-0-686258d9d0d8@yahoo.com?part=3D7
