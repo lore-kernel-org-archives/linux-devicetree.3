@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178501;
-	b=nrwtB0helTDhRQDLegFfK0Ihy4YMFzNuj82+c5TrIc3gmh8CkKEEHJ/i3ensTqFlQZjO
-	 iL0sBcGuzI9ghnJKrcZ14fgQtKvyBS7VibEsjZQwAL7QlSaXwlTrAM2rL0UzWx298gQ0p
-	 9LkwlWalD5k3f+yMQy3gHyrojDKYODHAWKdx00ENvfx390etDmr/0lPn5GZ3Zt+gLJtrQ
-	 KYyINNbF124pi94DR375PRA2CRyq27NGF0GMY+6It/0+IEY6x427JLBcgZoo0j77OEzt/
-	 VYV504XiiIgiYqDO3KgYk3q1eZmwBgx3WK/Iu8xxsySQJsjDHNqMe5fprLIRb/YnbDA==
+	t=1797178507;
+	b=q2XDd1ZhhhmKra30hOb3dtc8+1Oto7t7IVp/3BjcdYvm0qz+Okgm3ahVMczr9oOXn4q7
+	 gUTSKAqOIcXPDScIYN4BRzq7mFdUG3Mf2hdwlbchWfL5/w1dRukP9ko9aO6t5y/kBROAR
+	 fHQ8b6SFpbW7pcxJYDfMZ0R2gfyTOhWCZMsFExc2VO0Be/Ao1GyZV3+rozB5cqZ+BcL0r
+	 SFDlfnScAgIZV0qVdM/S0CvD7qv27/8emC81CB+aEs6n2Qa78M3U3OpBIV2GjmE2nZhHK
+	 K7hklMGBtFQ0Cxq6/se36EkX4zr1cKDswCwFZSItw32JOU0I5W05MeD8xUlr2pIFizQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ptPleHIWWbW1BNb9RA06v6YILYiQWRxu/warzAdK4f8=;
-	b=ekUJtALtfsmNdtDOWBb8IK8azxHedjTA1VW2lKKBDanMNYwY7cQpQuVpaYBXGlkOQcSM
-	 QmqdrwuROct2CDLMwuJgTei63tlODFagVLYNse0ufThaqMtA0x4+Q7jMO1b1E8fyEpBJX
-	 ElcyTKoa7aF970b38seDL7XRHFH/30attqTmuy/TcWRjt0fwSjMrKq7aMytq/lykJuThT
-	 53vhBzxFYWFSPXn/6kpDMNv+STI7zoaw4wGvzedDLBKe9MysG4Qa3qyQ5qq6EWZida9sk
-	 +L6foPiKdy5yz+0pYXklNYvxNvnZ3QsXbpU4SPZewIvspiC3NLott28aJKZtUCIy8YQ==
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
+	b=pYG6xCLjIjUUl60+lUL18vUVGRuCJrkYq7X8TykossCykxCLoZrtB67Io4jPqjghgkDZ
+	 pPU3pLCtm/yzlOhKc235JdTtY3tXfjcwZ5esYwrGMUUmISPqKvZH7+05id1JvNUOsYiQh
+	 75/u74MtdJwPcaZAoyj93nUfGbKxCpQ8xNuiXTN6fGIuWYkzna1VIpP74uf0fbc99Di6U
+	 xrh8uiuPmRk+aRDO/wCOKcQ79NgFpSXYwRu4ef3X/V+UVM7w1H8QLkMg87+NZM3+pVZT7
+	 DuX/G2h7u/AxFw2bHPWW57z0dMJvQUK7sqT7W0719jERQ8HkpaNVmxU9xhSh5XaHIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1u+qPdM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8AA606A338;
-	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3047C606A6B6;
+	Sun, 13 Dec 2026 16:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1u+qPdM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F921F01574;
-	Sun, 13 Dec 2026 16:15:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWO8eAdG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281841F01801;
+	Sun, 13 Dec 2026 16:15:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178501;
-	bh=ptPleHIWWbW1BNb9RA06v6YILYiQWRxu/warzAdK4f8=;
+	s=k20260515; t=1797178507;
+	bh=IA2uZJtFEQQA06lhsYijYhjJu+gVhR2r7o6m6n0S0rM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1u+qPdMH3W8b9QmWkppN/0PMNx5itdXTzyP1ZhquY2cMtWG/JKVHUbMIc3D1rOoN
-	 codW8q3qy+rCUJb+/gWNqwApP7bS56MkoqPVOAqLO+KuAacJ6ziHNIjNQ7U0Y3EKFr
-	 fFOmMt7R2Pfg0bXggx1nMAvAY7+1jrbvEr1kh6egJEXypufnmPiGu8LN6Cox4PDq7p
-	 OutkUBVCUdSewA0u0xC2qkWWQcbK0hSIh19XS3ldZ7n00TapK6KSCer3wclsvEJryt
-	 zPdZD3VHRy13V5tTewPfHI3WBsXu5QlGDUYnA33GRuOekcmNeMMs9tvL2cb7KYaGLU
-	 TPMgNntwcDHnQ==
+	b=CWO8eAdGxMhICFSssrlrtIx43/aRjmNv0lr8k+PynyhzWZj7TTRlk47NlX1NyMmbF
+	 QTYW+Sevs2YV/0qfn8TMx8BDgxL/YQMmwp4Lrsvr+tLmFDWtew5xJwOP2sCPT0x7cc
+	 zAIaKhLqrPxk8pn939XXl52PmMliO4H/Eg+z93PJjXLxskpiuB8ImgOf2KLQQ9f/sP
+	 sBgpH5y7AB0CwTc8dCi5y306MuokVVaiFU5RzjU5USDbrQPFWE+qpehpitiBpKoCso
+	 8KdyRDIiOIpRiF6rZm99j+7oBEapn2b7nnMIx9YF+aDXansZQww5TEAG5oqpVt++pm
+	 oItcO68/XnuQw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Heidelberg <david@ixit.cz>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add touchscreen support
-Date: Sun, 13 Dec 2026 10:14:35 -0600
-Message-ID: <179717849300.1234987.11449992227376761063.b4-ty@b4>
+	phone-devel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+Date: Sun, 13 Dec 2026 10:14:40 -0600
+Message-ID: <179717849291.1234987.5456441215665111921.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
-References: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
+In-Reply-To: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
+References: <20261209-sdm845-sound-dai-cells-v1-1-10b05e531979@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,20 +71,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 10 Dec 2026 16:29:06 +0200, Abel Vesa wrote:
-> The touch SKU of the ThinkPad T14s Gen 7 has a Parade TC3408 I2C-HID
-> touchscreen at address 0x24 on QUP i2c8. Its interrupt is GPIO 51
-> (level, active low) and GPIO 48 is the active-low reset line. It is
-> supplied by the misc 3.3V rail and by the 1.8V L15B rail.
-> 
-> Describe it so the touchscreen works.
-> 
-> [...]
+On Wed, 09 Dec 2026 22:40:53 +0100, David Heidelberg wrote:
+> As documentation says, every DP output (excluding eDP) has audio output,
+> thus must have #sound-dai-cells property
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add touchscreen support
-      commit: 312933ec4dba49c43a2dc570be61ed9329046091
+[1/1] arm64: dts: qcom: sdm845: DP output must have sound-dai-cells property
+      commit: 403192ec301f16f8b8ce4eacbcc7a7d5b885277d
 
 Best regards,
 -- 
