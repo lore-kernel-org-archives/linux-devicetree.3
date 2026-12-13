@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797206046;
-	b=wjQKYbUatugLp1kR1ADj9IRAN54oKkylWe4zZ5mQkgP1fbIAl7o3gG4GDvacjr1aCHx8
-	 P8rbX7O3UxHExy3e6OHCP1RMx87YQW0Sdw1H50h4c+ljYaewHNe94QQE1hIf/hGl3nwrD
-	 iR9YB6LaYoP567JvIw8S8tWCJ5jPZLvzMSPQLDo/Ggv9o11m8woVs29wyJyyw8nwu6hdE
-	 ZeXJQ8iu5F6+34mOGEdJ6pGy3DVEIGD2SBsLa+bt2fuTqGPPAA//qu7pisZPkSDcFtupV
-	 ND+BBs+cnDssS3+t9A6oc5byuU22SlSCUkLt6MFqtsrrk5JxqBVOG6izAJszc1QFm4w==
+	t=1797206048;
+	b=hA3LfeiMQSNeC1EXVVkzc0bD2VwwQ9Oj4UgmqQvH1GawSrRv3eLVNdtN++joKFhc75hH
+	 coTxQ7epwyAvDHQuYXVLEwJ4TPkTzD1x/TlqUzylexqCx1Bq47r97ikh73FBiHLdx2qt9
+	 EXdojuHlsHHNoTyhHf02NBjr2Rnptf9Ian3tN6p3Qieq6rZNLMjccooEgyans853mF+W+
+	 KyvWwR0joMoYkDJXH24QiCWWDkZLcIehj9WV/DaZ+6BIIr6zA+lLw53fwkTnhmXGJDS9h
+	 i6pWcKKlLNQP0ffujA8XTC+GRqzmrl5Vm9jtMKkAFOA19OjsNY0V6I04gOQgrJ8ZR3A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797206046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206048;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OmAxF/CScy2c2IACH6i8QjkopwIkWb9wTtzvyIbmxhE=;
-	b=TepGtHxkkb8eH+5RdI8aURzSyqqdif1lpTh3Bt86eLPZoq3a0KHAl92I8hEf4MF2rPZM
-	 lul5egqIIdqnuVhTQgiWevvRmSs4qzFIGenJS55jASzvqHwNCzSF4CFIXfRXzFCIweB7w
-	 h7ycl7wtmG61CZhRzXJPeV/JfwlCH8JsL/AH1lPj23SUlxM4wHhX8+UQj3WttWx1gtLAL
-	 7GO4eDZAauw91UCeaz9mr6gWa70ekhy1SXU3T87PYiPLOkeVsayWzNQ/yO3uOb4tANCWb
-	 Vwl+9nIf/ec9sIXr/U4fwqWeOhF6n3WKRM2CGEgNwBXQN14U4UkpSd1UxQ60jvaMqlA==
+	bh=ia91f1Tm3guEdd6moonWpO4aXPtWp7ljPMEch61qzHI=;
+	b=ozz7U0U8rOI57pSYU3+RGaBILQfhnjVjmHE4qnuPngH4vq8t60W9af7gA+1e4YiPj3QV
+	 2Ulv3wErdVMpK+jwwAHm1Zy6ngPsifWkqbPRqF9hY4XJK+3XKAvShsJJGGQU7P7VSPnzV
+	 s5/xQ8vQs+n2fa2XkoefiQxuKkU8CfWpKsaYdvlY92gpEa83O95Zo66Y102H9Uar7wYzt
+	 cf1zO54ImWcskX2HSx7106JD17XzlXwdTCdPQkOmdZ2mEhe2fCOROTY0Fxgz5HBYg+uZd
+	 RS1vGllyA+kqsews1C1TyM5sVMYNXEOwiTfKJjKepfZylgYUBt9CY5RU9BePiVV6Xrg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqq75xY8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntAaclRY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461E5606A329
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 23:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 461E5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93732606A33A
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 23:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93732606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqq75xY8
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-6767d92cde6so2818156d50.0
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 15:54:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797206045; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntAaclRY
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5c0d8a835so21798607b3.2
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 15:54:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797206047; cv=none;
         d=google.com; s=arc-20260327;
-        b=FOS8HASwzg3K1OX2zTi2E+nZsFdUiDpd7pO3+tNtl25g1aXBQ8R9TvIZrWpp8e+0R8
-         S59YrJRB+vwquPLsTZppvK/EG8fgEl1QTL8YtyApHoonhrJNM8Nc/IqGW7fAU43D2AZ0
-         TVf8n8kVxPhTYYrsEYCVN+6kOj5iSX02Mcwb0ALOwx1ClK7GGWFrFhOwUYGRqdk4U5YT
-         gstJMRoypEXn9yxHgK3+sp8S8Xoc+9nOfN18yy5Exgc8nC+QBkWU7eM3MMzj8SnVGkDs
-         8k4QVyW1sKVebxrRMhe+RaYMw0fdx0WgtdPMRSWSMzPN8CaeguRvqGe6NcfFEBkOMvd/
-         ajRQ==
+        b=kNQTLzbibbUucbJ9/qa0dZ0J0c+LZeqTweCgmf/brIRfCdV7MCHgMwB91u7dOathpX
+         Q4IyzVu8a2afgrodNs/p/KuvDk3AjYRBmoQUkA6ZuSR592G1BrEfSqPLTkebsjIZnBIW
+         xS+vNfr2UGNEfq3dlXjulJLDmOU7lWVEG/ap2A2M5XZ1RZ/J6s4np4ZDkmBSSZs+Q7UH
+         udHoWTgetGxqe0WjtSZvzAxSV5ZtX1TkSKuqelKb209YllcQ18eVkurp1J4yHmE7ut0y
+         NpqvBTMwVtZMBGGGqjQvuTtP6NbdYeOjkjPpU5cDCQW0qRX5/YJDLbeHFEQvm6DKkK1P
+         mFtg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:references
          :in-reply-to:from:mime-version:dkim-signature;
-        bh=OmAxF/CScy2c2IACH6i8QjkopwIkWb9wTtzvyIbmxhE=;
-        fh=e6FE7XxuBokA5y5BwuITYp8ukiKzpmsVHTJ5V9mbSvM=;
-        b=hBDNidvNUuovZO8x8QXWdVl7osxOJly1WfxbKmrvOxGsl7fZT40Z8sCkppo2Frhv9n
-         mBL6Kn/p9y5NftoLVGUln0fRRf7i3nsH+Se4ET1Mf9SEzlY6uiEz2ScGLUn9xJTb4pvb
-         1mxNXhFymwKH5/9wsN5UnX90Prra4wpmZERE9UzXHBe7srMPuU2clYBkLatFCZD0EyfV
-         n6jpH3METpaLmco/fux26u3mu3jW9RwqwJI6khY9UtznUQ0smZljgETKpZtCW6rZXKHT
-         IoKnRwnphalB24o/yxzMvtFj/xvS87k3yBEsqE2wmd8j6IMnhoTRGEdEgLRHa0ggmvT2
-         GreQ==;
+        bh=ia91f1Tm3guEdd6moonWpO4aXPtWp7ljPMEch61qzHI=;
+        fh=B5KG/zj4+Xxr8n2fcb11CLZ/9QXks67xNdBLAJVCIrM=;
+        b=SyexKfqDqo8DRMCMYj3M9qZNblPD63Sqsck3HI3MXGB4ToEN2luFJtb7tgkaAu5zuK
+         sD5DI7NQKp92sZSa2rUbJ1CFk8j+qI5QWoCYon7Cr2dN+wq2lcjiHsJHYMbRhCwH+siw
+         bF5iEMlntvBBQPU++iJ8+TFSQCrurZ9Pwtband53Osm+2V4/HK8WUa2DxEpNdvLD9Koc
+         EmTEZcagHH6fTnm3IoWD0+vnkOqzEfnjebwPmr/ZklvFEW7jCDzHXOLM4dw/caZ4tNE6
+         369cmSxr971gaDt6mTpXSnHkP3RXCJQmkZ8RC5X4FH9HufsfOSKIPuOGikgEgk7Kh15d
+         KNIQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797206045; x=1797810845; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797206047; x=1797810847; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:references:in-reply-to:from:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OmAxF/CScy2c2IACH6i8QjkopwIkWb9wTtzvyIbmxhE=;
-        b=Nqq75xY8CBUZECYNQulGM2zZRVB37/kRmm6H7Z2Gv18cBtPJUXeUy2AgcWpHoQP9/B
-         aY7lS0z+DVNR85uKfIsZFow3PR5GjOlNV2yV3l4Pdsn33lURchKJegE69sxD1R5Ode1x
-         03n7z2yDds3W5ypDJ6edZUOXIbv3yImxyHERJnSQ3f+io8z6s44Ro5vM9nHjk3OcWhRc
-         TEp642Bl0n2DVhvq6BmmmfoIxa4PFuiiEvFhHt+taQjcdkSmyrTta10Iie9ktmsz9P3o
-         zB+k5Q4OgoeK8FLsTOs2OXlg4vT1Mbb7sN0bbY25k4vm8dPl+WAO31hnU00zJbSxdXJn
-         fCcQ==
+        bh=ia91f1Tm3guEdd6moonWpO4aXPtWp7ljPMEch61qzHI=;
+        b=ntAaclRYF8py9qvK87GA0OJbS4I6THaMtJZfAhXDgPMSqA+vM7zdUYI7cgf+iytZoA
+         SRsaTcUWvP9EJkzPMuWQNyFhRYOFpZlPAEy0qeI5vwmtd5ve/S3VxXVF8kgEn3N28NG/
+         6Lo3MJnpCNOc6AHBPPjZrHUEQ5nlTfieZfG2cSNm16NdF5Y+QQRXFuLmfH1pZX16yOjB
+         dvoNghLLrNrCHlEjaoTENDznW073KW3xl9+qhsYgPYpcw8Y8kmG/SKnw/OVLUA3c1tmS
+         JNIvjEVtt0MKqO2Fr6WM2053dZiOxudPSAnYCmI+U7jxCK80830ugyIQ5MOgijJ87aoQ
+         lJhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797206045; x=1797810845;
+        d=1e100.net; s=20260707; t=1797206047; x=1797810847;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:references:in-reply-to:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OmAxF/CScy2c2IACH6i8QjkopwIkWb9wTtzvyIbmxhE=;
-        b=r3dKucvqiF1BiStXGil+kieq36ttl6ziQY7rLx9VsXUNloTbWq4V0jykLvpdx2/fYA
-         VZaQ8v+0VHY+bIT73UyD+DgBYn2BiOYtm6qqqScpLzHw0mcrZ7VvoBTpLtcxGlm9qdLr
-         MpK6pwBOriFO3eQ2vkOQs9V6VvOise1JCTK0B7JHuo3hgMdD6dxyKKXm3onfnP8w4P/w
-         CBa+rjWpfwjQtg32ziVUHeQIr4a9MgtojpI8pyawOoG4E8vRDU2doPjtf8G7paR0Cus8
-         dLDzrgFIX5ZYEtXE4xY8HkVdufKGjNAXrRZfD2ZSsjQeD5jMvASZ69tS5Vfe0ZMzuat2
-         jodQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLT2+OoUOmOh4qCfvFUZX1kFlQJtyU+U9TpGWHUkbQfHC6KDTLdd0ZE50xPizUi7SiAfXyVVtoFmw/@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrupL2jInJ2Iceq0gLCVN8jvBs+mKtdhBM5DfghYIkJNJ3c0+0
-	31l4q0C2+mfRRPvRpytbjGFUCvdmK0lw2mSs6FwoGa3glMUxuAq7C77SLQI4wuEBJXW0maEeLp8
-	QddmBT3enp9eWDZC6MZO22n3OIulVlkU=
-X-Gm-Gg: AZFdTZcrLdJJ+AsD31N8ngOLEE+7wAt2WQPss+XvvQMeARARo9x6G9C4qzExbkNVBT6
-	RaXL8B60ddMeSkEFznH2CJ7zYD4yEi11dOFAPONQ6oXkcJeD94NJiNtjZKdM9n0pheUbe92JpMv
-	kkxBONz9ZhH1iHppWaP6eriS/IX8t1g4Fp+wCJta/ywRFeb8z/lnnOStevQCSyQtnEVx7T9aVHb
-	jUMkPDtnrD+wq5aN6GqGtMuGe4Pl6erUEbRnSJzxdmJWAsZ7QTiDPK9XE0ryaudOhewCfy17tDd
-	clb79bhffchz2Qyd4++yJ8EngDpOyH/KlN9nZqfhqv6cOT5Sf1HxoqJ2XeusL9yQclJlaBii26t
-	BtgQaoylKaXGPeYydQhLsQqUES9hNbDXDmw85r0BCTvdCMyhZm6LYuVG/3R88gi006wle2fiBXp
-	9qq8AKysXItAvA489JIWSo5k02xi+0xlNGYUeKBZtbeM4w5R5n5cJ/9Ap41oSJQm4xhNdRusyp+
-	BTWZQ+buHndstVdWtjH1nLNT9mycKx5lUu81HjTRA==
-X-Received: by 2002:a05:690e:d82:b0:67c:8ea:be13 with SMTP id
- 956f58d0204a3-68067df6966mr1758050d50.52.1797206045309; Sun, 13 Dec 2026
- 15:54:05 -0800 (PST)
+        bh=ia91f1Tm3guEdd6moonWpO4aXPtWp7ljPMEch61qzHI=;
+        b=gEwIeTv83osoEdK/6Bl1/wwcNwd7fn6pg3QqWy1Lq0cGi+O+1PS6ntpLOkqLjZY+zN
+         adoXU8l+7ytk1TtY8KtuBZEk5ZXSvwbZkvbPYQvnG/k+OgCPuV8sY1TAKfxWjY3A+14C
+         MZ1SsFUi0XHVHB3/SESlvImkwnTYt1QxdU/gQ1kyRRyApcyUjdAC+raY1Ikr3/Ob1/X+
+         PE7Tysj10jepY+iCe5GqytUcpuolO6+4TnJsvxrlciM/jkWFOP3zD9Gf4JUs3Emh/7ni
+         UOjPAdExJgB4HV+IwG2v9xQtX086oJPFRGgqPNPwRIvQQ8J6PwgNzDFA6gX7n3/83o+G
+         Jh0A==
+X-Forwarded-Encrypted: i=1; AL+hErH5mZb04X+1oJnG2S5RflFQrgu/JC1cUyi04XE8yeb8SiwqAvEPxklYXV3curNNeUzEFEIekWDxGeQO@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hs86vsZrgNwQVxc6AkDPYuSeWudlN2S+E/iqwXhPUSyDjAK/K
+	lz/TfIPn4N8Vwq2mQCsvCu7pnj7I7cF3KORiPtUs78RGsN7X9EooBoH92pNczfEZXWjUyL8gquJ
+	QsQ98dc2vkh8QisHPkyDQoysgHjL+Ygo=
+X-Gm-Gg: AZFdTZcN0/CPbMqdST4UApqpFu8/umvxhABEmmPjkhsjkmJrzuuedDhJxhNgUHgLIb5
+	poDSQKC2JnecOAvW97eo2tfBdryaTLAzlrLgJgpn5Qw/HyDBogYg+hC1QLlUXl48P9LNTufNbmd
+	8P7cBtO4dCDkIqjpQKRge9SzKSL5QNXvGcFvDe37kdYWCc1R0LUlGu25+A5cx4egY68W1r4YIRu
+	pi9Tyy4jzrOlIdIH2sSImwHH2T3Vm7Hjbr19u1X24HVMiAhUWCb8Hag8wYApV2yB6rQ+d8fD+H5
+	iwXe/DAZUTuOuDFHdFf5Xr3TTAH7JhwMJZ8Q0Hb80+NjGQ6Iy27Bqh+p/wsfvbjhmlfnMj7Y/Yo
+	F/QMk5w/G942I787iWYsE6eEJ3mu8WJWdATNQ6CvhpwS6aZvb3KgrIXbp45aFEvXlUDZ1IvFgTb
+	+C7ZdANgW1YPXjvYxdWmFrGYCkuyamoIqS7oTxuvzd70/fyJjMrhpd9WlMaj7EbJ8EsOJDqvjgO
+	7lR4GNsTTXdygOh1YSrA7j3z7dHPqvlXJ/sv0Drw+zAM3cxd/GJ4DFfad7B/ght
+X-Received: by 2002:a05:690e:1244:b0:67b:fe7e:3795 with SMTP id
+ 956f58d0204a3-680644e9e3bmr2072877d50.74.1797206047481; Sun, 13 Dec 2026
+ 15:54:07 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 13 Dec 2026 18:54:05 -0500
+ Sun, 13 Dec 2026 15:54:06 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,14 +109,14 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: dormancygrace@gmail.com
-In-Reply-To: <sashiko-outbox-267296@kernel.org>
+In-Reply-To: <sashiko-outbox-267297@kernel.org>
 References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-2-a2e0513944e9@gmail.com> <sashiko-outbox-267296@kernel.org>
-Date: Sun, 13 Dec 2026 18:54:05 -0500
-X-Gm-Features: Aa3M54qVeRXo1hw2Kf3vHDbZECwrg2mWZtpL_lAODvjRkomiPCP91PCCXUE7KeE
-Message-ID: <CAKb52UQ-jpN6wSgyG+FMLSwgUE9oa9EXf=9mBNiasWdUQ+mxrQ@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next v4 2/8] net: dsa: add a tagger for MediaTek
- DMA descriptor metadata
+ <20261212-mt7620-dsa-rfc-draft-20261208-v4-3-a2e0513944e9@gmail.com> <sashiko-outbox-267297@kernel.org>
+Date: Sun, 13 Dec 2026 15:54:06 -0800
+X-Gm-Features: Aa3M54rrFmQ7CK-oJhmHUKDLNe2rpLoVT1snXsgJvsy_lN4_3BdQClm62nK2sHo
+Message-ID: <CAKb52USw8mL6ktziFVGVDkGEDM_5SFZ_NKLVzDDDcw_4EJDMFw@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next v4 3/8] net: ethernet: mtk_eth_soc: carry
+ MT7620 DSA ports in DMA descriptors
 To: sashiko-reviews@lists.linux.dev
 Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
 	conor+dt@kernel.org
@@ -125,17 +125,29 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi,
 
-> Can mtk_oob_xmit() mutate skb->_skb_refdst in place on a shared skb?
+> Can mtk_uses_mtk_oob() dereference a NULL dev->dsa_ptr when called
+> from mtk_tx_map() or mtk_poll_rx()?
 
-Yes. In v5 the tagger calls skb_share_check(skb, GFP_ATOMIC) before
-dropping the old dst. This gives it a private skb header. If cloning
-fails, the helper has already consumed our reference, so the tagger
-returns NULL without freeing the skb again.
+The second lookup had no RTNL protection. I removed it in v5. On
+TX the driver checks for METADATA_HW_PORT_MUX, verifies that
+lower_dev matches the fixed conduit and limits the port ID to 0-4.
+On RX it uses ETH_P_XDSA from eth_type_trans().
 
-I verified the ownership rules in the code. I haven't reproduced
-the shared-skb case on hardware.
+Sequential unbind and rebind passed on the WE826-T2. I haven't
+reproduced a concurrent NULL dereference.
 
-https://lore.kernel.org/netdev/20261213-mt7620-dsa-rfc-draft-20261208-v5-2-=
+> Does calling netif_keep_dst() unconditionally here add per-packet
+> TX dst refcounting on MT7620 systems that do not use mtk-oob DSA?
+
+skb_dst_force() takes a reference only for a no-ref dst. In v5
+both netif_keep_dst() on MT7620 and RX metadata allocation are
+guarded by IS_ENABLED(CONFIG_NET_DSA_TAG_MTK_OOB).
+
+The conduit can already be up when the switch binds, so I still
+set the flag before registration. With the tagger configured, the
+extra cost for a no-ref dst remains even if no switch attaches.
+
+https://lore.kernel.org/netdev/20261213-mt7620-dsa-rfc-draft-20261208-v5-3-=
 04f79bebed10@gmail.com/
 
 Thanks,
@@ -143,81 +155,104 @@ Gleb
 
 
 On Sun, 13 Dec 2026 21:39:21 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] net: dsa: tag_mtk_oob: in-place dst mutation on shared skb in
->   mtk_oob_xmit()
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: mtk_eth_soc: unlocked dev->dsa_ptr double read in
+>   mtk_uses_mtk_oob()
+> - [Medium] net: mtk_eth_soc: unconditional netif_keep_dst() adds TX dst
+>   atomics on MT7620
 > --
 >
-> commit d772e032de66793dfb527314f8605f6629907979
+> commit ee5f265b40b3059ffb2f7aa07d3c722125e361b6
 > Author: Gleb Pesin <dormancygrace@gmail.com>
 >
-> net: dsa: add a tagger for MediaTek DMA descriptor metadata
+> net: ethernet: mtk_eth_soc: carry MT7620 DSA ports in DMA descriptors
 >
-> This commit adds the mtk-oob DSA tag driver for MediaTek switches that pa=
-ss
-> the switch port in DMA descriptor metadata rather than an in-band tag.  O=
-n
-> transmit it attaches a per-port METADATA_HW_PORT_MUX dst to each skb, and=
- on
-> receive it drops frames that arrive without hardware-port metadata.
+> This commit wires MT7620 DMA descriptors to the mtk-oob DSA tagger by
+> writing the destination port bitmap to TXD4 and attaching per-port
+> METADATA_HW_PORT_MUX destinations from RXD4 on receive.  It also
+> allocates the metadata destinations in a shared helper and calls
+> netif_keep_dst() on MT7620 netdevs.
 >
-> > diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
-> > new file mode 100644
-> > index 0000000000000..93d8f3ad3a010
-> > --- /dev/null
-> > +++ b/net/dsa/tag_mtk_oob.c
-> > @@ -0,0 +1,96 @@
+> > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/=
+ethernet/mediatek/mtk_eth_soc.c
+> > index 28873d398cbdc..ca513af1df3d0 100644
+> > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 >
 > [ ... ]
 >
-> > +static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
-> > +				    struct net_device *dev)
+> > @@ -3733,6 +3764,16 @@ static bool mtk_uses_dsa(struct net_device *dev)
+> >  #endif
+> >  }
+> >
+> > +static bool mtk_uses_mtk_oob(struct net_device *dev)
 > > +{
-> > +	struct dsa_port *dp =3D dsa_user_to_port(dev);
-> > +	struct mtk_oob_tagger_data *data =3D dp->ds->tagger_data;
-> > +
-> > +	skb_dst_drop(skb);
-> > +	/* Take a reference: netpoll may hold the skb beyond the RCU section.=
- */
-> > +	dst_hold(&data->meta[dp->index]->dst);
-> > +	skb_dst_set(skb, &data->meta[dp->index]->dst);
-> > +
-> > +	return skb;
+> > +#if IS_ENABLED(CONFIG_NET_DSA)
+> > +	return netdev_uses_dsa(dev) &&
+> > +	       dev->dsa_ptr->tag_ops->proto =3D=3D DSA_TAG_PROTO_MTK_OOB;
+> > +#else
+> > +	return false;
+> > +#endif
 > > +}
+> > +
+> >  static int mtk_device_event(struct notifier_block *n, unsigned long ev=
+ent, void *ptr)
+> >  {
+> >  	struct mtk_mac *mac =3D container_of(n, struct mtk_mac, device_notifi=
+er);
 >
 > [Severity: Medium]
-> Can mtk_oob_xmit() mutate skb->_skb_refdst in place on a shared skb?
+> Can mtk_uses_mtk_oob() dereference a NULL dev->dsa_ptr when called from
+> mtk_tx_map() or mtk_poll_rx()?
 >
-> DSA user devices are set up with ether_setup(), which leaves
-> IFF_TX_SKB_SHARING enabled, so pktgen can pass shared skbs (skb->users > =
-1)
-> to dsa_user_xmit().  Because mtk_oob_ops has zero needed_headroom and
-> needed_tailroom, skb_ensure_writable_head_tail() does not unshare them.
+> Unlike mtk_uses_dsa(), which is only called from mtk_open() under
+> rtnl_lock(), mtk_uses_mtk_oob() runs on the TX and NAPI RX paths without
+> rtnl_lock() and reads dev->dsa_ptr twice without a READ_ONCE() snapshot.
+> Unbinding the DSA switch while the conduit is up clears dev->dsa_ptr
+> without closing the conduit:
 >
-> While a shared skb is still in flight on a qdisc-backed conduit on anothe=
-r
-> CPU, mtk_oob_xmit() clears and replaces skb->_skb_refdst in place:
+> CPU0                              CPU1
+> mtk_tx_map()                      dsa_tree_teardown_conduit()
+>   mtk_uses_mtk_oob()                dsa_conduit_teardown()
+>     netdev_uses_dsa(dev)
+>                                       dev->dsa_ptr =3D NULL;
+>     dev->dsa_ptr->tag_ops->proto  <-- NULL pointer dereference
 >
-> CPU0                                CPU1
-> pktgen_xmit() (shared skb)
->   dsa_user_xmit()
->     mtk_oob_xmit()
->       skb_dst_drop(skb)
->                                     conduit TX (qdisc)
->                                       skb_metadata_dst(skb)  <-- NULL dst
->       dst_hold(&meta->dst)
->       skb_dst_set(skb, &meta->dst)
+> Separately, mtk_poll_rx() reads dev->dsa_ptr in eth_type_trans() and
+> again in mtk_uses_mtk_oob(); if dsa_conduit_setup() installs
+> dev->dsa_ptr between those reads, skb_dst_set_noref() attaches the
+> port-mux destination to an skb whose skb->protocol is not ETH_P_XDSA.
 >
-> The conduit then transmits without the destination port map.  If an
-> asynchronous conduit TX path also calls skb_dst_drop(skb), concurrent
-> non-atomic drops can double-release the metadata_dst and cause a
-> use-after-free on subsequent transmits.
+> Snapshotting dev->dsa_ptr once with READ_ONCE() avoids the NULL
+> dereference, and checking skb->protocol =3D=3D htons(ETH_P_XDSA) in
+> mtk_poll_rx() avoids the RX protocol/metadata mismatch.
 >
-> Calling skb_share_check(skb, GFP_ATOMIC) before updating the dst would av=
-oid
-> mutating a shared skb.
+> [ ... ]
+>
+> > @@ -5295,6 +5350,9 @@ static int mtk_add_mac(struct mtk_eth *eth, struc=
+t device_node *np)
+> >  	eth->netdev[id]->netdev_ops =3D &mtk_netdev_ops;
+> >  	eth->netdev[id]->base_addr =3D (unsigned long)eth->base;
+> >
+> > +	if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
+> > +		netif_keep_dst(eth->netdev[id]);
+> > +
+> >  	eth->netdev[id]->hw_features =3D eth->soc->hw_features;
+> >  	if (eth->hwlro)
+> >  		eth->netdev[id]->hw_features |=3D NETIF_F_LRO;
+>
+> [Severity: Medium]
+> Does calling netif_keep_dst() unconditionally here add per-packet TX dst
+> refcounting on MT7620 systems that do not use mtk-oob DSA?
+>
+> Clearing IFF_XMIT_DST_RELEASE switches __dev_queue_xmit() from the
+> lockless skb_dst_drop() path to skb_dst_force(), adding an atomic
+> dst_hold_safe() and deferred dst_release() on every transmitted packet
+> even when CONFIG_NET_DSA is disabled or DSA is not attached.  VLAN and
+> master upper devices stacked on the MT7620 netdev also inherit the
+> cleared flag.
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-mt7620-d=
-sa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D2
+sa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D3
