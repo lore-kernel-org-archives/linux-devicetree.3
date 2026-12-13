@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797128662;
-	b=enmP9Cyay4sEa4uBsmPt4pWtvqAC2aKEqVZv1XSPBCjpjFS2yvkOtDtlesk0TwG5ci/P
-	 pavW64K7sMf8TnNTJRr/GiAAxk+OiHePLvwuh68EeAd/siUXs7ZknuaMMyWy3DwO9jLRO
-	 I9LMcE/It9fq7t/s9DSc6o5bCQnoUk1f+TFrFMCvcGgjJgEN+1J3sFwEIKu84G2OQWU+n
-	 HP24afbpddCrWKew6gow+/UncnapHLXNPUzJ7se8sPWelwBfnnequnsqsiEOSkpUgxmsB
-	 /oIe3tsvwKsAJXbCt4jcUt0qzGmOlWmHfkquolbFZ0KFpR+OD41hzl+nsbYnjXw56qw==
+	t=1797129724;
+	b=Rat2n0hOjktH32qUMmC6LnoqhA3sQlpB6VRyi6rBL91Oc8s102xAWEkA4HFFPjPupSy3
+	 LZatQwWOU5ni0j8eFBLuMFwgB9Z200Zy/qOt3Xhbt9AwA54kmg2gWKqOlDH9BWMivIWI6
+	 rDPEZRkkJCguR/65QH8xEka77NiGgCskWi/gvQkt3YXxBxSri48ewP2xfRKaDTHWhxrDg
+	 x2AJINLNky5OzfIPhYTL45/XsvIkfARZsNInZ3RbGpTJIIh7z8/fd0kCXJhLn+O9RLZRy
+	 OirqMOKZVqafx6o90zUiL0dmjaLooYU1akDFzqmMuXQf0Amfzi3WSuT8ffB7FUZdJqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797128662;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
-	b=FRVmtH5DJcZvWnRhViP93oRbACplIImCaXF+E2hc6FywgZ26KkLpJjU52pXEYnzv00KO
-	 Spr0Liu0OWOkIkGFyKnT5XCBpNsrdBvgtrSDjmatyBmrg2FOB/1heQbV9Y11Gj2mtW9L2
-	 QrsFkRJ160FoQ0ahQsaRfM+dnSJvtPqXhhjc7TSW5w8aYL7AuetTd1ri2mRuCeACZAFgy
-	 NzN1qhBJfFgi59J8r0V3EOv64x2l4bSi8VOzCOP09WWnmqFXDLUeqfdLqmWBJWMe3Z7tY
-	 5jI8HjL58zgolhg5TTbHLGTjwpctQ2IHpdEp8TQiDI1q83CAy4NZh2oXvWdKFMmgccQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OYhSPxvk+Ji8ELYHAAtjCLHCLRyTodE3Uk9sYa2pxYo=;
+	b=on63HSUZ/4KFpY6+8y++ir6mBULoSvxlCsAzjxJapRcvW68SDmCajXr3jw+TVkUSbumN
+	 oJy/ab+72DiWUsWtW/mA3CwUpLxCRB3kpI9LvLd63EVEzboPUuHjC8M8Wr26wm4eObaPZ
+	 jwWOAzk+1kzGwvXURiLEkriW5+v46OnvtvW6A/PhoaIF++97NqW2L3CXGlsnTaVx1/Tk4
+	 UgArL+TD6sLjkcBeoROuMWtsmezv8DvBJfxjQnzSRjmihDvYpVy++ZlosrTKL1QD42QGX
+	 q98ySwuHxt3y8Y2WdoOXq7VbeseMjKcH+IM7vEqMU8gaFcFIi9wiWJRSQtNlBxyatvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="CH72r/LM";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbvnEKn+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF9D606A31D;
-	Sun, 13 Dec 2026 02:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF9D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0136606A31D;
+	Sun, 13 Dec 2026 02:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=CH72r/LM
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jn6ZV28pfz8vVW;
-	Sun, 13 Dec 2026 03:24:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797128658;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
-	b=CH72r/LMCb7Mc1IlxC2Ww5ICsKiO2yp7W5K3uWe3Ef0VPoQKE3Sn27ffilLaWZxa2iEkTZ
-	fjYhTKQii7Cr8IOuqzdHmIplP6P9197e8q4vYs5a4dazLEIY6Ya1M5jmDAOaNFMdvMZEZ4
-	R1Cas3oUD36LasHbj4n2GwRt3mzQ6fWjAqxboomXH+WEvYRxcUnZeGo01P38l9NLAQV3Pq
-	QjyZcF4R8kzzbPdNpqPxasCgdV9+g+RTxprSqI80PCD9hZG7bl7DLSS8tSR0pJRxRYZtsN
-	V6pCwFBtX5rcc8EWeciUYUxSrQDKsHm3YgNSIzSY+bmuHBRwPYn5dio11f44EA==
-Message-ID: <0dac2200-2129-40ee-9079-f6aa19e45d58@mailbox.org>
-Date: Sun, 13 Dec 2026 02:10:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbvnEKn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956C71F00936;
+	Sun, 13 Dec 2026 02:42:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129724;
+	bh=OYhSPxvk+Ji8ELYHAAtjCLHCLRyTodE3Uk9sYa2pxYo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nbvnEKn+jdvjHz00Rd1ZLmhNxvP1bUMKxPaEHFhMw0u7y7eAkFs+EhFokOd0OsEju
+	 EFm09e1iJFpmRP79Zc5nyIaJd1Y43UKGwJsB9l2u1T0+2PTeqjLgnmUH9riUkRz8xu
+	 sJkZwSD0HmtbFatrspnIh9iYzSTRMQSDnzrwnG2AsY4bnI5rcXyKUxnC2gt0HPr8Zu
+	 o1miVdSDRuqpAXa4h7viEN4WjXT8x0yu8Pf+AG/8O4sylJQonLIHmRkQko9VyYDQJR
+	 1nrfS5Q0srixd3yADCzhtdp9GYjuqVwcxI3MzA34/RF7HHRUneomkENeWrZDqfyJ5J
+	 NgJ7G05kWczUw==
+Date: Sun, 13 Dec 2026 02:41:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+ <Michael.Hennerich@analog.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+ <conor+dt@kernel.org>, <songqiang1304521@gmail.com>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux@analog.com>
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: add AD5940/AD5941
+Message-ID: <20261213024158.049a13aa@jic23-hlaptop>
+In-Reply-To: <20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
+References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+	<20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,65 +63,277 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH/RFC 3/3] arm64: dts: renesas: r8a779h0: Add GPU node
-To: Alessio Belle <Alessio.Belle@imgtec.com>,
- "geert+renesas@glider.be" <geert+renesas@glider.be>
-Cc: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
- "robh@kernel.org" <robh@kernel.org>,
- "tzimmermann@suse.de" <tzimmermann@suse.de>,
- "anh.nguyen.pv@renesas.com" <anh.nguyen.pv@renesas.com>,
- "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
- "simona@ffwll.ch" <simona@ffwll.ch>,
- "marek.vasut+renesas@mailbox.org" <marek.vasut+renesas@mailbox.org>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "conor+dt@kernel.org" <conor+dt@kernel.org>,
- "mripard@kernel.org" <mripard@kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
- "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
- "kuninori.morimoto.gx@renesas.com" <kuninori.morimoto.gx@renesas.com>,
- "airlied@gmail.com" <airlied@gmail.com>
-References: <cover.1789028076.git.geert+renesas@glider.be>
- <2eb9d054023049e1aa282c141981a39de4d4abe6.1789028076.git.geert+renesas@glider.be>
- <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: babd46956d27e6c5053
-X-MBO-RS-META: eiudxxagb3oe5xqrzz5hji97ktkxetfs
 
-On 12/11/26 1:16 PM, Alessio Belle wrote:
+On Fri, 11 Dec 2026 22:28:11 +0800
+John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
 
-Hello everyone,
-
-> On Thu, 2026-09-10 at 10:19 +0200, Geert Uytterhoeven wrote:
->> Add a device node for the Imagination Technologies IMG BXS-4-64 GPU.
->>
->> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> ---
->> TI K3 J721s2 uses the same GPU, and firmware is available in upstream
->> linux-firmware.  The firmware is loaded, but fails to boot:
->>
->>      powervr fd000000.gpu: [drm] loaded firmware powervr/rogue_36.53.104.796_v1.fw
->>      powervr fd000000.gpu: [drm] FW version v1.1 (build 6976702 OS)
->>      powervr fd000000.gpu: [drm] *ERROR* Firmware failed to boot
+> From: Song Qiang <songqiang1304521@gmail.com>
 > 
-> Sorry it took a while to come back to this one. The DDK port for this platform
-> used by Yocto ([1]) does the equivalent of adding this to
-> rogue_axi_ace_list_init() (typo in function name), that gets the GPU working:
+> The AD5940 and AD5941 are high precision, impedance and electrochemical
+> analog front ends with an SPI interface. They only differ in package:
+> the AD5941 has 3 AFE GPIOs instead of 8 and no AIN6 input.
 > 
->      reg_val |=
->          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_WRITE_EN |
->          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_READ_EN;
+> Add a binding for them. The ADC mux inputs of each channel are given as
+> numbers in diff-channels, and interrupt-names selects the AFE GPIO that
+> outputs the interrupt.
+> 
+> Link: https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+> Signed-off-by: Song Qiang <songqiang1304521@gmail.com>
+> [Jem: ported from the 4.14 GSoC branch, made the schema valid and
+>  aligned it with the Rev. G datasheet: 12.5 MHz maximum SPI clock,
+>  AVDD/DVDD/IOVDD supplies, reset-gpios, AD5941 support, standard label
+>  property for channels, documented the ADC mux inputs, interrupt
+>  names for the interrupt pin]
 
-I can confirm this does allow the firmware to be loaded.
+Too much info for here.  Just go with something vague like 'Adding missing
+elements of schema'. It's not a change log but rather an explanation of
+what scale of changes were made to support the DCO requirements.
 
-I'll try to find out why this is necessary on this hardware.
+As Andy suggested for the driver patch, looks like a missing Co-developed-by tag
+which would also serve much the same purpose.
 
--- 
-Best regards,
-Marek Vasut
+Various comments inline.
+
+> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+> ---
+>  .../bindings/iio/adc/adi,ad5940.yaml          | 173 ++++++++++++++++++
+>  MAINTAINERS                                   |   8 +
+>  2 files changed, 181 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> new file mode 100644
+> index 0000000000000..a6d37d42dca1b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> @@ -0,0 +1,173 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +# Copyright (C) 2019 Song Qiang <songqiang1304521@gmail.com>
+> +# Copyright 2026 Analog Devices Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/adc/adi,ad5940.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Analog Devices AD5940/AD5941 High Precision, Impedance and Electrochemical Front End
+> +
+> +maintainers:
+> +  - John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+> +
+> +description: |
+> +  Analog Devices AD5940 and AD5941 high precision, impedance and
+> +  electrochemical analog front ends with an SPI interface. The two parts only
+> +  differ in package: the AD5941 has 3 AFE GPIOs and no AIN6 input.
+> +
+> +  Datasheet:
+> +    https://www.analog.com/media/en/technical-documentation/data-sheets/ad5940-5941.pdf
+> +
+> +allOf:
+
+This is not normally in this location. Look at other bindings
+for the ordering that is expected.
+
+> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: adi,ad5941
+> +    then:
+> +      properties:
+> +        interrupt-names:
+> +          items:
+> +            - const: gpio0
+> +      patternProperties:
+> +        "^channel@[0-9a-f]+$":
+> +          properties:
+> +            diff-channels:
+> +              items:
+> +                - not:
+> +                    const: 22
+> +                - not:
+> +                    const: 14
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - adi,ad5940
+> +      - adi,ad5941
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  spi-max-frequency:
+> +    maximum: 12500000
+> +
+> +  avdd-supply:
+> +    description: Analog supply (AVDD), 2.8 V to 3.6 V.
+> +
+> +  dvdd-supply:
+> +    description:
+> +      Digital supply (DVDD), 2.8 V to 3.6 V. It must be driven before IOVDD.
+> +
+> +  iovdd-supply:
+> +    description: Digital input/output supply (IOVDD), 1.8 V or 2.8 V to 3.6 V.
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Interrupt controller 0 output of the AFE.
+
+If there are 3 names, why can't they all be wired?  Sure the OS may
+decide to use only one for the interrupt, but the DT binding is
+about the wiring not that choice.
+
+> +
+> +  interrupt-names:
+> +    items:
+> +      - enum: [gpio0, gpio3, gpio6]
+> +    description:
+> +      Name of the AFE GPIO that outputs the interrupt controller 0 signal.
+> +      Only gpio0 is available on the AD5941.
+
+Restrict that in the binding, not the comment.
+
+> +
+
+> +
+> +patternProperties:
+> +  "^channel@[0-9a-f]+$":
+> +    type: object
+> +    $ref: adc.yaml
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      reg:
+> +        description: Index of this channel, starting from 0.
+> +
+> +      diff-channels:
+> +        description: |
+> +          Positive and negative input of the ADC mux for this channel. The
+> +          inputs of the temperature sensor, the high speed TIA and the
+> +          excitation buffer are not supported yet. The low power TIA, the
+
+Why are those not described in the binding?  We don't care whether the
+driver supports them yet.  If there is something sufficiently complex and
+hard to describe, we might hold off on adding that to the binding but
+it is very unusual to do that.
+
+> +          excitation amplifier, VBIAS0 and VZERO0 inputs only give
+> +          meaningful readings when the block they belong to is enabled,
+> +          which is not supported yet either.
+
+Smells like a driver problem. Not a binding one.
+
+> +
+> +          Positive input: 0 floating, 4 to 7 AIN0 to AIN3, 8 AVDD/2, 9 DVDD/2,
+> +          10 AVDD_REG/2, 12 VBIAS_CAP, 13 DE0, 14 SE0, 16 2.5 V reference
+> +          divided by 2, 20 AIN4, 22 AIN6, 23 VZERO0, 24 VBIAS0, 25 VCE0, 26
+> +          VRE0, 31 VCE0 divided by 2, 33 low power TIA output, 35 AGND_REF.
+
+Use a formatted entry and put those in a bulleted list or similar.
+We may want to do something cleaner than a numbered list with holes
+in it.
+
+> +
+> +          Negative input: 0 floating, 2 low power TIA, 4 to 7 AIN0 to AIN3, 8
+> +          VBIAS_CAP, 12 AIN4, 14 AIN6, 16 VZERO0, 17 VBIAS0, 20 excitation
+> +          amplifier.
+> +
+> +          AIN6 is not available on the AD5941.
+> +        items:
+> +          - enum: [0, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 20, 22, 23, 24,
+> +                   25, 26, 31, 33, 35]
+> +          - enum: [0, 2, 4, 5, 6, 7, 8, 12, 14, 16, 17, 20]
+> +
+> +    required:
+> +      - reg
+> +      - diff-channels
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - spi-max-frequency
+> +  - avdd-supply
+> +  - dvdd-supply
+> +  - iovdd-supply
+> +  - interrupts
+> +  - interrupt-names
+
+It is very rare that a device fundamentally requires interrupts as timing tends
+to be well enough known that polling can be used. Whether the driver requires
+them is a separate question. It is absolutely fine to have a driver that
+is dependent on an optional bit of the dt-binding. If that binding element isn't
+present, driver fails to probe. 
+
+> +  - '#address-cells'
+> +  - '#size-cells'
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    spi {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        adc@0 {
+> +            compatible = "adi,ad5940";
+> +            reg = <0>;
+> +            spi-max-frequency = <12500000>;
+> +            avdd-supply = <&vdd_3v3>;
+> +            dvdd-supply = <&vdd_3v3>;
+> +            iovdd-supply = <&vdd_3v3>;
+> +            interrupt-parent = <&gpio>;
+> +            interrupts = <24 IRQ_TYPE_EDGE_FALLING>;
+> +            interrupt-names = "gpio0";
+> +            #address-cells = <1>;
+> +            #size-cells = <0>;
+> +
+> +            channel@0 {
+> +                reg = <0>;
+> +                diff-channels = <25 17>;
+> +                label = "Vce-Vbias";
+> +            };
+> +
+> +            channel@1 {
+> +                reg = <1>;
+> +                diff-channels = <4 17>;
+> +                label = "ain0-Vbias";
+
+If generally use of label is to say what the channel inputs
+are, you could generate default labels in the driver and only
+override them here if some board designer prefers something more
+unusual.
+
+> +            };
+> +        };
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 857422d8fd658..fd97aa0e27499 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -470,6 +470,14 @@ F:	drivers/iio/dac/ad5446-spi.c
+>  F:	drivers/iio/dac/ad5446.c
+>  F:	drivers/iio/dac/ad5446.h
+>  
+> +AD5940 ANALOG FRONT END DRIVER
+> +M:	John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+> +L:	linux-iio@vger.kernel.org
+
+Nope.  See patch on list removing all L lines from individual drivers for
+an explanation of why.
+
+> +S:	Supported
+> +W:	https://wiki.analog.com/resources/eval/user-guides/ad5940
+> +W:	https://ez.analog.com/linux-software-drivers
+> +F:	Documentation/devicetree/bindings/iio/adc/adi,ad5940.yaml
+> +
+>  AD714X CAPACITANCE TOUCH SENSOR DRIVER (AD7142/3/7/8/7A)
+>  M:	Michael Hennerich <michael.hennerich@analog.com>
+>  S:	Supported
+
