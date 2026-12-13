@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178500;
-	b=d0+ZgYZuMvBP7UaLlfj9u2K2ZyLcrM5nGdkXen+D6LkU3QyhgPTdqdItyxuZ61bPIaJN
-	 tfnZEnrauz7m77TmzjeCnMrM9Eghlp6D8RqZZuhe0R+aWzfmt1fSEeGayOnCJq4HKPVry
-	 c+8k2taFcliPbx1WDCJULz7sQlbvgXr2qr3W2EShtU4rsihvXgzy/p58b9CUT+/q8MYdy
-	 h1HS2Q4+8TA38cDh4PEIdDNRS71OYXX3wpUs0CeER7PpVpi9H3wXgOoY52byViVkWvnWa
-	 BNzWZr0enC+vmE98GTks34dMHzU4nOd7aI59n6Rr/s1fjOnCVQFjCVEFgD8fMkwmGhg==
+	t=1797178502;
+	b=JrpVoZ10euRZVAomMnAhh7wcnpOFfaVLMgF0YN0LQ24EcfDxvitCf0DJUSvBM42kcRbl
+	 Y+PtB5KxFGDXr67qUyRgRWO6EymvPBSQHgwIy5xidmK70XGJjUNtcRa3/CtCCpSZMhQ5m
+	 lckq6yol07sI0EJpg4n54DwpLttkDnzqObkb7qqO94+YNs+8h+NcH2iqPyhSTffgkmPWd
+	 k1XFPm50pqC0HzOtcPaEsw8wXTqvGlH89VSr2gBrvPxXYp48wdTks8pt1lT97+C9V3qm9
+	 X34pqECCLyVYBeOFwb2NgbvXZGHYacMwzcRuSgX/0C0RF3R0uC55avnXudXgZyyb/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=R8CwYb85hQjgNAvK9OTro+Vbm6U8CimxQ9foLlrttoI=;
-	b=KEPorJf3xp/a8fgmnhmnJekwd4H4iY14NW3eBIfGL8/kgudx8uhp1YcWUrkRN2EwAWbb
-	 kwkA5mf5fWWMvAJCXvQ1gAaP68yn95vs1Qsvx4jBN1G//fYjXtBp2GVec4VCSngRIJPl1
-	 iuR80+v+J3P01Ba9sZt59DL7Q89OOyHtajOR8yc1zsHewSat+OK7O6yRp0Cr4PgUdXsoL
-	 r0ZWJlE7wfPQnoopCmJojanFsMEr9aLG78h/Kv8Ea47BsZo+w+Tnkpfq/lUgF6Z3uWMg2
-	 lsbANTPP5cKU8GFKohC5CwldM7uZThT+4NFOsQErnrfMT04cSbco09bmnC3QgiEsOdw==
+	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
+	b=botzWU1IkSjxB6Ico5+ZGz1CFOHjjgCV35lXsw7J73IupnjBOScgjDRK8G+IqgFHTjrx
+	 tKnPdoGvneKb4Y/ixtH5icDxAjEItDxjdiajjHqro5Zy5RX4znpii+P4NILEJZ58CkkCM
+	 dc4YdQC5pHKFVJag/USIQrb7GbMtqYQyDOC5SanfmKG/tPqvpY2OTrGz8Tq8PrAkdJViL
+	 slHbXIOWyZXlXvh7bSOAGPagDq2tTwG326UW8lhhNxc2w9ckPkMdW1IlXUZs/tL1ifqTm
+	 OeI6HXjHKFtP2uwaZgUpIaIj1KRw9jeXTs54pRer4jENURmG+Skyi423AyGt71UrAPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csuJeRY2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C78606A32D;
-	Sun, 13 Dec 2026 16:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A2606A32F;
+	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csuJeRY2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703991F01568;
-	Sun, 13 Dec 2026 16:14:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5742B1F01567;
+	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178500;
-	bh=R8CwYb85hQjgNAvK9OTro+Vbm6U8CimxQ9foLlrttoI=;
+	s=k20260515; t=1797178502;
+	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=csuJeRY2qfdXmXScvqjxQYTiFbOET7C8ufZ2/Vfd7YE1lfhp9Ql8fHd1ESGYIN3H5
-	 Dsj+8et5W2jcdUU7jAsGvGjkAveFv+0hG7iNDdDg0RLj6Guo7WobXcsiHnBoAwqQW9
-	 nwa4a0bJBTRzh4j3o7g6Y+AjFygK8WJlvblF2+ghfy45p6/TvXzpMERJFBgKxLSDbC
-	 pH94nk2fn5AWY8vyL5/OwkeQd2dmQoWb3Dgp0oY7QlBD9qk25cIp8tmdGQWb6amA1B
-	 i6OcDNbtnfm119nBWdUo57IRyNa8UzLi3lPlUCUkwaem60Un/12zlymCFNtU6nZ/KZ
-	 w8Xje5i8ue/2Q==
+	b=jQdh6ELf0mHvz/6ZmGYrdISjV5y+irhYASp0VFcVFogCL1WF9GxOMEpkOamMbtCXh
+	 M/K3/1ggx3co2xhiAXVR4+dsrcxSr4kqpTw2gcsppfWYKYOMwuY/l6oDhSK3yMetRy
+	 UmpqNQkSPP7i3AJtlnlZmLj5nA56chvXvVrXVnfzTRd5X/D67RzrU5WIJypcxWItGT
+	 XuGMH3oflavp8rr+yC9vZYNeeeOCbnBg8qCepV0bY2YYwwtKPW6EtRk/pM8KsDLJfP
+	 HHPzXn0CuRovOQT/D5WkFrGu8Cqtmcd2TxTbtVpzb6VhrU2+b9LMzE5ahmJWpXWART
+	 B8ylXY71PfwmQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
+	Alexey Minnekhanov <alexeymin@minlexx.ru>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-dell-xps13-9345: Describe WiFi/BT M.2 connector
-Date: Sun, 13 Dec 2026 10:14:34 -0600
-Message-ID: <179717849305.1234987.11202991064332089274.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/3] arm64: dts: qcom: sdm630-sony-nile: A few fixes
+Date: Sun, 13 Dec 2026 10:14:36 -0600
+Message-ID: <179717849272.1234987.3955733361446988045.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211-xps13-m2-e-connector-v1-1-19e4a13d0574@oss.qualcomm.com>
-References: <20261211-xps13-m2-e-connector-v1-1-19e4a13d0574@oss.qualcomm.com>
+In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,26 +69,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 11 Dec 2026 16:42:36 +0200, Abel Vesa wrote:
-> The Dell XPS 13 9345 attaches its WiFi/BT through a soldered-down M.2
-> LGA module, wired to PCIe4 and UART14. There is no M.2 Key E socket on
-> the board: the module is a shielded can soldered directly to the
-> mainboard, matching the M.2 1620 LGA form factor.
+On Mon, 07 Dec 2026 10:08:22 +0300, Alexey Minnekhanov wrote:
+> 3 independent but distinct device tree fixes for the Sony Xperia Nile
+> family (sdm630-sony-nile and related boards):
 > 
-> Describe it the same way as on the Lenovo ThinkPad T14s, with a
-> "qcom,pcie-m2-1620-lga-connector" node falling back to
-> "pcie-m2-e-connector", instead of modelling the WCN7850 PMU-internal
-> LDOs as board regulators through the "qcom,wcn7850-pmu" power
-> sequencer. The pcie-m2 power sequencing driver now drives the
-> W_DISABLE1#/W_DISABLE2# lines and instantiates the Bluetooth serdev
-> device based on the PCI ID of the WiFi function.
+> 1. Set pin properties for the volume down key, which was missing a
+>    pinctrl description.
+> 2. Fix the touchscreen interrupt flags. The 0x2008 value looks like
+>    a downstream copy-paste.
+> 3. Add the missing SD card detect GPIO.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: x1e80100-dell-xps13-9345: Describe WiFi/BT M.2 connector
-      commit: f1716d2aa2a582703ccfbd00586b541003d2641f
+[1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
+      commit: 66a78925c9f8de4a6350a859baef7918da2f69fe
+[2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
+      commit: 55a5eb8d1a5fdad6ca971e505ccb4e59060c783f
+[3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
+      commit: 90a44fb36062b767370792952417b1bf5ba729dd
 
 Best regards,
 -- 
