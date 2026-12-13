@@ -1,80 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177841;
-	b=PT0Z1dJORQr/JA2HD0JmVTeWUybteRiqIIDRMP/z4zQwz3xImipVzAyn7Nw6uWM1x+xj
-	 gpwQCkc5/SSIMSl4IzADjJaJDavnvk9HkaeUw8JMINisGvJt+3y0XB2HDahvjpQn9ufgI
-	 vQE5f3TaP1X5wc09vDt2bH4thVxxNEfl4KQG2+R1h9ZzpnUdWJpake1h4wBDxfcQ+qJFj
-	 KtXvHyq8a/OzVeOxQqEIjICFwSyClnTlob+Xf3vqKag7eSTZdjk2/BOMAk0XYUm3AWZbs
-	 i39rXPqiOzaeAZFkpF05u8vqphoui4muOaGqpr/THsLBQWdzuoeqjFin0ghfKiG284w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177841;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=;
-	b=i9ZId+cn7jTLpesawpRIkBxafOdCk2O7BPiQgN6l5TeumFpeMzoKab1buHvBGIcs+c3y
-	 BUMyfGxF1zdtvd0kpXvDmrgQlBOZFj21tEBMLu7KVDRYnqBFmYuCuJu7RpbIrC7wwzqyc
-	 PH4/mrGoNK6tw2IoyrkxaMu/ayYfdL5AJo+rKlru3JLGSVhnH+WEa1baEsXoQWpuZxctI
-	 b6YqWoT+jdmBHsDehAckQJtJjaABAzLIOpUNHSxtBfgUF21ZFpJiZxFqB3UkIvZMFMGaj
-	 dPV0H2T5vdq7Gg4VWc+bLtNvmHq3BxSukX5Si4svnvFFZ17URXfZ1mlx7G9BS5vhH+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797177948;
+	b=41xr6yfDAm5vmafItYvVr9GuQ7eGl8OD7J9uclrVHYDuIL+rikEMJfPhQ8inxPGpNhtC
+	 wH3RfZ7f7hyQN3C8XV86qufBbNocmMCKSJLjiwzf1Igf1f6DDnGwwwj4x+Lg14rS6rxQM
+	 l0fczcqZUC7UPhT+WFiaSyKzBiJcOjtpUxtRwhLIZbcziLPestyKGfARKAnoATOZvSSH5
+	 w+Pqj5Ki6K5SlYndj24MKC729gLmKyRRdK0Q7/zWqUBlkZCdosqm0iw4vS/5WAS0F4gPe
+	 n81+eKIHO3NrqtBldtdff/3jignCRIJmyOfNjUg8OupUgigUw48otreDelAvRPqqdow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177948;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
+	b=DGRjMwPPUQlSqpxPLttU+QlCrRaohdR0L70KtPfzx6Q19s3JpuYpbHn2drpWK8yltfO2
+	 h+xK7jGCESz6OJ4DV/uZwsmlWGQfqEb2VKq5u2q4Ff4e3Z/wv7uO/iUGURkx8wXep0tzP
+	 MmugV2aai0hBMMWmBTZOMtS7q3IZRGPr1nHa3RrG6A8F4AONFpA/WquE2IKvfIfr0FAl3
+	 mus9OrUmXNiQCrMKNHYR9+El82WehGfTSZbXq6pAAwUd/GcNq+euh/TWKKE+CiVZ6kLYd
+	 YY/uIG5QLyqTSAw7OjWD8lVUH9dAhH0Pkh/WGIMkdIomJ6dDAUssBFg9af5LY+We4wQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EFcWiDjM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.5
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010005.outbound.protection.outlook.com [52.101.85.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596A1606A68A
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 16:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 596A1606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFC0606A336;
+	Sun, 13 Dec 2026 16:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFC0606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id ck8OxDRCtOOJncm3MxoNWu; Sun, 13 Dec 2026 16:04:00 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cm3MxGWDLDPUgcm3MxX37Q; Sun, 13 Dec 2026 16:04:00 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1ec1f0
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=CFK08d-iCcj1knPlhb8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=; b=NfB2ewT5zVtEOacBRjxtlzAzwI
-	+c3lGHttGNnAztErJ2vhzRa64FVIzb/Di9xc2Wo798JWUIS9bd8074oN6JfZr2SmV72HS/D5NKhJc
-	mVg1VBAK38zAgGrXuluhwX6ICvn69QLQweJz1dQKfNi2aXyJhulX6OCm/QY3KPbh9gXE7lO5tROFW
-	fx4UDv3Fj5C/Etqj7tZobXz+6IVaPC7MT2xbdhT6sfixJU1b+7V0lOKMe2Ws20+E8bN/4+BQDGJ6x
-	5/qnaayAr4sSIHzzZq8lSBJkpqgf/nliLaUuoKv5ybLJ/Ys5L8aYqfQfOsybF35bTN1Zsy4R8ri/K
-	Z3CI74DQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35006 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcm3L-00000003Vuw-3HzJ;
-	Sun, 13 Dec 2026 21:33:59 +0530
-Date: Sun, 13 Dec 2026 08:03:59 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: sashiko-reviews@lists.linux.dev
-Cc: Anatoliy Oleinikov <admin@wizle.tech>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v3 2/2] watchdog: gpio: Support enable GPIOs
-Message-ID: <2aef69ea-35a1-4109-b3db-64545aca5263@roeck-us.net>
-References: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
- <20261213-gpio-wdt-enable-gpios-v3-2-bed05f98a94c@wizle.tech>
- <sashiko-outbox-266562@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EFcWiDjM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bi1Otkg1QhuzdFYm2+NQqy475DNu4rwIRpWfz5+F1qsBtgO5w6/g6pKijy/DE0JprO0TIt79LoiLMvgEIsFFuyoF2RJkj7YNHBQl4bjcuXv1eoLLvH/tqMXs4eKAoboRnL3WWr/JUcdoMKMZ960xOarjRPclbkCXlUZaFnKgP6ZBea1qphVRGU3s1hprgBiJ6Au+zslMU5NYjjOuQDgR9NRbK6Y+JwwHAulbSipvvMrmLVrXsG+GqA3F/CaWQqernMLCAF0s0oGwWHuba2LFNtYn4WMvPgWO4o9Qr/hNlLXUv7/ocsdmawmjAotTDuWdn6gHDeR7oyWUOoEXfe7twQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
+ b=AoKD+2JIvSfafKGeOp5ztxRWGzP+rXs82mDGyAGvIY76RPExmnRQLc4fWptlRLzP++GEse+SaLaWtlFa8tVysUNfsHaCNZmP2WacDnkP70SbzE30V9MXgAWZha3pZEQuxcpRXi8SkwAAgrx8TJCk2bloMD+wWm8m8EWuuwAzs1rF2oTv8+K6DEp/MsCbYkMyg2SQ4YAefx1Wqp/nrQLY77iW4bm44m7mKzvQ7mhwZOyghY3FiQ9Pi0jCIoOOAzymOK2/WI3ljAYViww1B9T6+61VOfK6NFfWLnKvpZuDjOhuQwtpyDMyJG3EES0qv7C+PNhACOXmS3jLlxDBP8lP8Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=codeconstruct.com.au
+ smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
+ b=EFcWiDjMnoruFHX2xqtVNG/9zJal+hqnRvvCMF7+uaHYjnC3bCeK0YbmK36dJb+2c4cULfvpSS9Lwb1iTyAra4S6eFKXhggb3CmGDuGmeAfNefwE4058TRdmp8hNv9ky9lyBY0Bq3xoEvV8vXndnJEV6p+V5ZQkx+Z62h9lltMqHUvjWjdpEK5OnIDQB1H0RHHRYp/Voji8giFCuiTFLNGrLV6pGvWEFnaGomVm9dwzvNRlp+dJu/QTuU213AM53rJgbusJ66jlOGjPtoBlZGS/JHfL8vEp5A5abaqXbO6JhfyAoPR1/xUaxWz9ch7cehPWbAENd2Q0P4/6gm7khkw==
+Received: from DM6P244CA0015.NAMP244.PROD.OUTLOOK.COM (2603:10b6:5:174::24) by
+ SA3PR12MB7784.namprd12.prod.outlook.com (2603:10b6:806:317::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Sun, 13 Dec
+ 2026 16:05:41 +0000
+Received: from DS2PEPF00007109.namprd05.prod.outlook.com
+ (2603:10b6:5:174:cafe::8a) by DM6P244CA0015.outlook.office365.com
+ (2603:10b6:5:174::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.4 via Frontend Transport; Sun, 13
+ Dec 2026 16:05:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DS2PEPF00007109.mail.protection.outlook.com (10.167.23.72) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 16:05:40 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 08:05:27 -0800
+Received: from nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 08:05:25 -0800
+From: Jacky Huang <jackyhuang@nvidia.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>, Joel Stanley
+	<joel@jms.id.au>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrew Lunn
+	<andrew@lunn.ch>
+CC: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>,
+	<devicetree@vger.kernel.org>, <linux-aspeed@lists.ozlabs.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<openbmc@lists.ozlabs.org>, <jackyhuang@nvidia.com>
+Subject: [PATCH v5 1/2] dt-bindings: arm: aspeed: Add NVIDIA VR-NVL BMC
+Date: Mon, 14 Dec 2026 01:05:04 +0900
+Message-ID: <20261213160505.441064-2-jackyhuang@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213160505.441064-1-jackyhuang@nvidia.com>
+References: <20261213160505.441064-1-jackyhuang@nvidia.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,40 +118,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-266562@kernel.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcm3L-00000003Vuw-3HzJ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35006
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 12
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfE0m9DtdniY4EeN7XtF/5fWlKSubDgWfheojsnHSoMsAvCunEri2Z6NYrVpIyOCVHSgUC8u0TmpZ8/+zS5FuTnOrr8LcwnwsnU2tFr+1UoLT7OBP2mko
- g0/foLJh9ijIWqtBjLIW0yrL2pIOnBRTs79VkkzksAH1WhdUIJ2Qm15BGoG3QtgwnWGNvyRGj/R2n58BIQzYgbb1e+94uSzYtQwWPN528NJrFYtI6YdsSFUr
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00007109:EE_|SA3PR12MB7784:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5966c60f-3f8c-488b-5705-08df5932ef42
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|22082099003|18002099003|10067099003|261026121527099003|261102123227099003|261021121427099003|261009223027099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+ F3g/LDjpklwNJKThJfwuafKz8KEq1AjO9vxddTEQqdBqiqeftK5L0LOi+9hUyDH3H8AO/3CnzUX/oUxu2Oz2nteleF94ThfyNWVCpO8I/B9MaktabsJvD2Mg/D3+fRV6IobI5dUie3JkhWfnm/M9TZpJ6yIOM/drIGwx0pQ8MG02dkcOxZTd7gLNFZxkGdfdNpUJCUt1ZNpnFtyhpyswxN08U8tPiX0KjEGoqeh6pEDBe5cYx/BqS7xNA2pdwQrZmyw5C24PHQidjDxHwLtS3adBrKAwB9O9sdxjSficgpxfJJ3GiYR9Sui/ke3og4qkCVb3yFhUQpXu1NQ1Vo2k7mdO5NPOvi5L7V18N3Q/SliwFy0TUQgdWe0NRujWi2Yw8y5I9C2wG6rFSA7dh2uLfPA8Mt59jXzB4+y93jhbk1I4XfqNs6LB/pXeiSEbNSvufssCC5wo/kk7aqGUYlCVYKd0uStuadqJJHHBmCW606W79b1D6LAU9Vq6PLa1YpqYL+XmFWJBa/i4/k/Bx2Eppb8pWRo2Ht9oGSWQJ6VwicaAB6GZ0uJiOFJ+bysyLCHiVmSJiehwkgoHoEUWZqfTiFDxvyMljJvubYdUsGzYesqn8jyFFRdJwKD3X3O5sij8zl2AOoJkTjqzzTvInrwHFAJ1aJmCvZSelTQ/PQ1vZefJr8V+33aVIYl9QaLSCeHaO2CYcTp70x5eFmnnMEXwCw==
+X-Forefront-Antispam-Report:
+ CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(22082099003)(18002099003)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ 78sTh0AZAYkx7JAH1BmkIHoDaOgoECQ4ORkGyS3Ld4cDh/5V+tevmbJPczynV/2WejQ9sGubwsrDDxdiqrvRfkXJvkvths3XuQtlF2qHpPOJOPEkn1PCoyzWrVhZDe0RQk/wPCCBUEuh3r6bkKgPnPZ1MkhPyoUUnwIoFpChuYJfcp1pwbkdw7cfc5QUzhY93Kqxd+oG6c+wJLygAjoekqDbA+RwJ9Hm8LpbmzvUUOJ/mYnf4wwMOXztFiVsMK887A6+V+mEj+SDYNS+BiK/ikkrwxOSjAED7fqvQwBMRww29k1p0mggwsiLMEjR9F2E7hYUkAslZEZZPVrU5JstfkrAczbUKIub8U5xUIq6vGBCxrs+Afa5BHd4ZoRno0gICVi//st+xFCAglXGlISOhf8fyCcPOdV0RK9HvxQwLm2dBW4Z6hG8CIXRVCURRubc
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 16:05:40.5814
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5966c60f-3f8c-488b-5705-08df5932ef42
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF00007109.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7784
 
-On Sun, Dec 13, 2026 at 09:30:04AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] watchdog: gpio: gpio_wdt_start() leaves enable-gpios deasserted
-> - [Medium] watchdog: gpio: gpio_wdt_probe() disarms bootloader-enabled
->   watchdogs
-> - [Low] watchdog: gpio: gpio_wdt_ping() reconfigures enable-gpios on
->   every ping
+Add NVIDIA's VR-NVL BMC board compatible.
 
-Looks like real problems to me. Please fix.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Jacky Huang <jackyhuang@nvidia.com>
+---
+ Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
-Guenter
+diff --git a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+index 0c53ed2bf420e..ed0d5fd5053de 100644
+--- a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
++++ b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
+@@ -120,6 +120,7 @@ properties:
+               - nvidia,gb200nvl-bmc
+               - nvidia,msx4-bmc
+               - nvidia,vr-c2-bmc
++              - nvidia,vr-nvl-bmc
+               - qcom,dc-scm-v1-bmc
+               - quanta,s6q-bmc
+               - ufispace,ncplite-bmc
+-- 
+2.43.0
+
