@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152391;
-	b=snFCrcOeZmZPmAfexYghScbbo4kWyY6NWWSWhSoZPWb/ZHQWTBsFsbl0cTKGvGrjHtG8
-	 NH1I99UT2m/N3hJCxRwAW1X+YCZrhR9rX4p9uP6MGMG9Hnuq+owLqzQbbsQE9p7POfFe7
-	 U3etpT0ZSezrDF5kR9Br0I7IY5pFanXTm6V6JYSodjoB2qPS27tlDeHTXZZuMMTamM8jX
-	 Egq1ft0c28WPgdbPb65OzVBUUEsbo5hQ6A2tTNkc/drDFd5hRRnnNtmpWBOx/tcEvbEZp
-	 Cl8/W3Vuu6dal6ybCbPcn7e+sN27H5ASM5j4Ft6wRgmBFDYt1gKn3mHCU+u930WQezQ==
+	t=1797152396;
+	b=pv3T4WyJGb6inNaYFffPfuGXAV0I3/79TJmfFWSsLVlj7XbAYpAHfmp3pjHXQSts4sYx
+	 /f15O5ExEmAZAT/GtLjWOXGgQuEIWtb9+gy1SrcHfkzAWdtZQyQBUy+f4uAIH5RfDs5yT
+	 zvRZutqqaBjkzuieluAu39vXin/Pd+QnsQYC0eTgj/uj1WC6sNjfZs5HC03ucw+twldlI
+	 4LvEWmmTG8ym2NnXRxf8mDNbOXNEweAgEUOmNod8csdFdTWwBT6AHHewRxcAjqfPPMAhj
+	 5deKpyooYmF8YrHXXNuyRfCqzByNAgwp0Tx0hFgHzA00UdEDI4ruyDTg3U8qB4SmNlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152396;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
-	b=dEugFI9Gych9w6W822HmYHNzh3yXXhz/RMhrNN2FllVosIal0+7qTUe4xVSW8lElBbeM
-	 uKrkFtzUdGWgTQIkEc2nNGmUz1AiHpoYMuwGqnA+1XgAfcxjiAJ2d8ZZTPiL8ukeqRHCl
-	 h9T705UyjbmJfbLN+eeRSPlu3YSoCZ+8yTFiSGTLs9evSohZrQij5JIwae2un5vS7c3DE
-	 b/t83tRXk1+4bjuXwAK5ruWb6VS+/bmkHxZ8rJIgeUd+KpYg60TuJm20AGzpyxUtBLVHR
-	 AeDBk+wBAt6/KR+Y52nwPrH7ThQuYOHu82y4ZiAq1LKFgHtcXl1JSv9Tzq3YAFJ46OA==
+	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
+	b=BpM8GWUO3W051hP0JA3dXvudP9C/Xa/Sr9vcQ5dGoyglIJ6MPV3gyUi5GVF8exZ7w/84
+	 D/AERvPwSpw92Isnda/UUxvGD2fpRmqsFTLUIy6WuAXEDnqqNhyBN3o7YhQ4WIsq4QvZI
+	 oP1eX6uaJqCagtranXUA/C2jT8K///sHRMx+NzKSb9IAplklOHGAj7O3peVhBoh8rhBTZ
+	 wtnqNGEM5f3JGIkKzb3oLtVpFb1PoBzNg/z7bOSHiDsYOiiW5KdH1ldjHsaIh0olXYazm
+	 81EaYpaqUwDLpdCDrgOTlAzvECreSJ8qwoejwmQCAo8PaEj/lZgYyG5nDpVBGyzZEAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3D8606A327;
-	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6076606A31D;
+	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5AC1F00936;
-	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BE51F01563;
+	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152390;
-	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
+	s=k20260515; t=1797152396;
+	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ASrvCjA5KvfPSZ7sitM1bvFjA4XWDX3Hehp/UA4jUcfvXwPUDoQ1TTI5QlDMihSrF
-	 lOtwatlt46xiKrdGKM/1vAsRkNC/P674ysyFK2euVxEXW5q2zByAgzxAlqRWe2Ctep
-	 kzo15iaMllAPdPwMSfuXXTPWLJaCsOjipsILdLIWBTHDPN0CP/mHB9icVRmjWeF4WU
-	 Ejan/uvkRZEKUNBQ3eKbXcIcT8H5eyACzkVIZkKqYHx7R0DRZnY9RquHq9kBtWdRwT
-	 M1q20C5ClD/3VD9Laubo3MyytuNI7ToLHopsqDjYetdQ3TtgmcJCF9Vyxlt8RWMcal
-	 F8+cOSB27HlQg==
-Message-ID: <sashiko-outbox-266508@kernel.org>
+	b=CgCV7lkvCji/VIAcA8Hnm1DV3QC6MrfWZ3JAldL/sOXS+YnlTX2UUbAV2AdrodmPa
+	 YVhrj1+XpF/vuYpQsXHKsRtnu7AV4g3BYQyAYWcw7fPrPv1XAfRiBDC/LVRS6CkVPJ
+	 qj1uMkvcgO4eSyQMyaj7B4bsza+UAOhnZ/GqaY4xb1R/EYxc8pUvpuSmoudMIFAagy
+	 ebvb2p9eb3FV/JKwnjxQuN0oxL+CKs8Vdlu+KEWUs+OCGCPhlHQTMWXSBV70IggDVv
+	 U7CrUMxSp7kGxUPHWX8o2RjWBLmPc6xe7BkleLbZ3iEXb6X01zGIFnHv2jRAPwY2ni
+	 g7VrnXSLxhxmw==
+Message-ID: <sashiko-outbox-266509@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by
- the interrupt
+Subject: Re: [PATCH 03/11] dt-bindings: usb: Add MediaTek MT6375 Type-C port
+ controller
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
- <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,99 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:59:50 +0000
+Date: Sun, 13 Dec 2026 08:59:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] input: mtk-pmic-keys: IRQ order inversion desyncs key state
-- [Low] input: mtk-pmic-keys: missing Fixes trailer for commit
-  994673dc6657
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] Input: mtk-pmic-keys: missing key_release_irq in mt6357_regs
-  [1]
+- [Medium] dt-bindings: usb: bespoke otg-vbus-supply duplicates
+  connector vbus-supply
+- [Low] dt-bindings: usb: mt6375-tcpc omits required interrupt-names for
+  BC1.2
 --
 
-commit 9b2979936f90b57d8540011188f21563f35c7eb8
+commit 2fad227e773ab91acf4ba000f2a40487d0f47557
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-> Input: mtk-pmic-keys - Tell press from release by the interrupt
->
-> With separate press and release interrupts, the interrupt already says
-> what happened. The debounced status read back may have changed again by
-> the time the threaded handler runs, which is likely on a slow bus such
-> as SPMI, and a quick press is then reported as two releases or two
-> presses.
->
-> Use the interrupt when there is a release interrupt.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+dt-bindings: usb: Add MediaTek MT6375 Type-C port controller
 
-[Severity: Low]
-This fixes a bug in handling separate press and release interrupts.
-Should this include:
+This commit adds the Devicetree binding schema for the MediaTek MT6375
+SubPMIC USB Type-C and Power Delivery port controller, including its
+interrupt, regulator, USB2 PHY, and connector properties.
 
-  Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+> diff --git a/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.y=
+aml b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
+> new file mode 100644
+> index 0000000000000..187f8c13874cd
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
 
-> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keybo=
-ard/mtk-pmic-keys.c
-> index 6f14318f3b87c..401e7143185ea 100644
-> --- a/drivers/input/keyboard/mtk-pmic-keys.c
-> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
-> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread=
-(int irq, void *data)
->  	struct mtk_pmic_keys_info *info =3D data;
->  	u32 key_deb, pressed;
-> =20
-> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> -
-> -	key_deb &=3D info->regs->deb_mask;
-> -
-> -	pressed =3D !key_deb;
-> +	/*
-> +	 * With separate press and release interrupts the interrupt tells
-> +	 * what happened; the debounced status may already have changed again
-> +	 * by the time a slow bus (SPMI) gets to read it.
-> +	 */
-> +	if (info->irq_r > 0) {
-> +		pressed =3D irq =3D=3D info->irq;
-> +	} else {
-> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> +		key_deb &=3D info->regs->deb_mask;
-> +		pressed =3D !key_deb;
-> +	}
-> =20
->  	input_report_key(info->keys->input_dev, info->keycode, pressed);
->  	input_sync(info->keys->input_dev);
+[ ... ]
+
+> +  otg-vbus-supply:
+> +    description: Regulator sourcing VBUS when the port is a source.
 
 [Severity: Medium]
-Can trusting irq =3D=3D info->irq leave the input key state stuck released
-while the button is physically held?
+Should otg-vbus-supply be dropped in favor of the standard vbus-supply
+property on the required connector child node?
 
-On MT6358 and MT6359, press interrupts sit at lower bit positions than
-release interrupts in PSC_TOP_INT_STATUS0, and mt6358_irq_sp_handler()
-dispatches all latched bits in ascending bit order via __ffs(status)
-before clearing them.
+The connector node already inherits vbus-supply from usb-connector.yaml.
+Existing bindings follow this convention: mediatek,mt6370.yaml places
+vbus-supply under the connector node, and qcom,pmic-typec.yaml deprecated
+its controller-level VBUS supply property in favor of it.
 
-If a held key is released and quickly re-pressed before sta_reg is read,
-both bits are latched.  The press handler runs first (dropped by
-input_get_disposition() because dev->key is already set) and the release
-handler runs second, reporting a release to userspace while the key
-remains held.  Previously, reading deb_reg converged to the live button
-state.
+In commit "usb: typec: tcpci: Add MediaTek MT6375 driver", otg-vbus-supply
+is added to avoid i2c-mt65xx matching a descendant vbus-supply via
+of_get_child_regulator() and deferring on a regulator behind itself.
 
-[Severity: High]
-This problem wasn't introduced by this patch, but mt6357_regs omits
-key_release_irq [1] even though the MT6357 PMIC uses separate
-release interrupts ("powerkey_r" and "homekey_r", enabled via
-intsel_mask 0x5 and 0xa).
+Encoding a Linux regulator-core workaround into Devicetree adds a
+permanent, non-standard ABI property and leaves other bindings using
+vbus-supply broken.  Fixing the lookup in i2c-mt65xx or of_regulator.c and
+looking up vbus-supply on the connector node avoids this.
 
-Because mtk_pmic_keys_probe() skips fetching those interrupts and
-mtk_pmic_key_setup() never registers handlers for them, the power and
-home keys remain stuck in the pressed state once pressed.
+[ ... ]
 
-[1] https://sashiko.dev/#/bug/linux-6e61819c-d4e0-418a-8f85-2415af3114a4
+> +dependentRequired:
+> +  phys: [ phy-names ]
+> +
+> +required:
+> +  - compatible
+> +  - interrupts
+> +  - connector
+
+[Severity: Low]
+Does the schema need to require interrupt-names when phys is present, or
+unconditionally?
+
+In commit "usb: typec: tcpci: Add MediaTek MT6375 driver",
+mt6375_tcpc_probe() fetches the BC1.2 interrupt by name via
+platform_get_irq_byname(pdev, "bc12-done") whenever phys is present.
+
+The parent MFD cell in commit "mfd: Add MediaTek MT6375 SubPMIC" provides
+no static IRQ resources.  As a result, a DT node that passes validation
+with phys and unnamed interrupts (or only one interrupt) fails probe with
+-ENXIO.
+
+Either adding interrupt-names to required, or requiring interrupt-names
+and both interrupt entries when phys is present, would keep the schema in
+sync with the driver.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
--v1-0-1ba26a95e838@yahoo.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
+75-v1-0-ec9d2d66f980@yahoo.com?part=3D3
