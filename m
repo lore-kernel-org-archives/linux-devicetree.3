@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153591;
-	b=mWNpcuwobZTRqQINPOsfRIM/FBk65ChYb1nkkEhEa0p5HntZyApjX0nVJBFfX3BCYuws
-	 zKvLTB/F/GT+gws9QV+hYkcjuN2+/MVqzCeiSXMjXMaSXXXP869e6/wDSp9Xnt4NBt2xz
-	 Rb973ExX5Zw0P3qQy1dKMkgoxWavcidauG3LYId88hG5FuG3GEdG84xL8NC3GF/m4lNW1
-	 hc29TuxLxe686U4Z+LTNPPPLTUS++eXfSNXGoXrnAi3f4mfW1lWhtDAeAkKcATqW3NxWy
-	 IOshlBp/JA7kUiEDks9MsXpYUdeljpGaw8I/LmqdXMzkh5uX+J4+ebEdWEzK3EgU82w==
+	t=1797153631;
+	b=S5aky3PKuVf4TN+56h3I/na7UQIYA6UzL6/dYdA1FVAZVwLzhSJ1oVZNzbA+r9Cx9MPS
+	 wABgoCjllkzUZlQBi6Guo+ay8qvX9EVrBAa0Lwiw7lrUD2ZYbLZrWJMvuZbYcE1oNbh8S
+	 LuWJiOQiwF15vN/FZV7JovhRVAY2a8V5Lg3/fNkTxgYFMUqPtGcL+RsXky6Ei5pvhTZgj
+	 3kK8SY8gIOuTY86RC9mvXBBwoOy6iPpz2RwYaijDTd7I0ZYSSoy5FmvfDseUt0EMgSVyW
+	 tpyjyzCX1/RCcOgKQDIPgRHJYCUtZFxXadYn3S/qz046oJihhgYdwuy2k19NoDr0Enw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZTJcMNlRuzmITWpAICYq7kP+O5byPyFd4WBCVMV1bzg=;
-	b=ROhuiugXKiwWlVs4pyASj7K7tP0BnwGnBz6m9dZQKcr8xhCniD4yaWPQwBkmqYHaauMn
-	 QONM3qvYr5qP3LyRAvxwNHiPO65Fcm+P3bRImUrGzFe3U8m7O4TyzDzqbG1PyPR3irtQS
-	 QnzIi3NS3lZb0TEr7BDFCXj1oqqhg1XeY8S1XlvzBFTzGJMF7PXhqLc7gfxMxDSLMOCgE
-	 mq+aAX2rvZkuwUWywRmhU8VhV/3usBqYA/rwTOuJ1ZVOqeW9e2hYJ03E3zFO9tkzaWIia
-	 McB4R/RssotnRLdQ57Uu4xy/UaYKVI7sL0hMESgWMmCAQ+N2tKZ5UfuwWEYHsjSqN+w==
+	bh=PJadG9mJ3NtsABwhueHge//xqgbsfbrqndbKqvmz2g0=;
+	b=hc5MSf+jKIrCyQaznocPdy7xjyJJ259eVbcDN+Nb2sQ3SB/GpWnX7QqTlF4L1iRgPLP1
+	 axls21izm/Q+F5gvgG7M5O14UCNyeepYUdk+McQ6uDWqk+mG44xkAZDxV6WFy/tnoNoPi
+	 CQBXdze+x0Urytlip95qPFg3ANx+kg/JbWf7TSEoUHSzSYKj4ZLy6+WFZxoDOFNXVlBrk
+	 /ZIhmCQa3YLHO+ez+umI6vtgiGcoiSoohbW2R3ARDsY1/CnRDF+LcEF7vIWAffEv9Ua8V
+	 KjduSPd+26TRv1OdUGHQBktXwHDcNWTc/EnZPDf5nKYhkNBOdG0nL6IN9MGQf3KNvSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QS6JAZX1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf8DOLMv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A147606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:19:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE478606A31D;
+	Sun, 13 Dec 2026 09:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QS6JAZX1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047DF1F01563;
-	Sun, 13 Dec 2026 09:19:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hf8DOLMv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DA21F00936;
+	Sun, 13 Dec 2026 09:20:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153590;
-	bh=ZTJcMNlRuzmITWpAICYq7kP+O5byPyFd4WBCVMV1bzg=;
+	s=k20260515; t=1797153631;
+	bh=PJadG9mJ3NtsABwhueHge//xqgbsfbrqndbKqvmz2g0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QS6JAZX1zKdfesf/SlXn9A7MoWHXJK6qKmWoij6uzMgJsi1GIr4sQT/Bxgv3fLzc6
-	 0/mdUlPO4RlEIW24uHgsGhlUcid9SUZogOrmDjlUW9KtIJX2glqijH+rR1nmRL4zn8
-	 rT1xQKRYPEuti9rbVsh1hyIApo8quXNKBHF1RdoewYKIsR6FFMWdFm1DfKglxwO7uv
-	 qndW8v+WCZmTNSEsxrJjEbfQ+0C3t94uwKXM/yPmpRk3bhGQOwvTACKFVRaZjFadvd
-	 YOvqU2sT2gV/k5qNVbcQoER7eC4Lmf9ajJYY9hAABxy5eNd0gQz+cU+9IRdqUaf/Mq
-	 +NnCmFEzbYTow==
-Message-ID: <sashiko-outbox-266537@kernel.org>
+	b=Hf8DOLMvRaoCusAiS72DBktlVxIY2XDDms37QCqI5VRo6caTvyDwCnhYJHcl3JHeg
+	 E8c/386IpuyCSW0qlQG13MRm2gVunI4P7Dm5dlt/5eRhZdglElYRhdtfuSI3Ue/ykr
+	 XJokbCEhwYalwDUjcmwbKrdYsWwCvC+WHrhtpW/CnkhtV8MKSIITp7LKmeF3QdkIoo
+	 ZFtT3xjZo5JRJKzKJoN9YOKZ/Dn5RyitdbXId0cjpt0IZnD0ENnv8MNYcU4sS+93US
+	 PiEr6XmVL8kWaTQctP/AyiGn3xUt+g1Ixif+Pl10Ar6I2jMyjTv5Mlvm5DleD9PkyK
+	 eSLFFkVGdcOPw==
+Message-ID: <sashiko-outbox-266539@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI
- to the variant
+Subject: Re: [PATCH 5/7] usb: gadget: udc: Add usb_udc_vbus_handler_sync()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
- <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261213-aries-usb-v1-5-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+ <20261213-aries-usb-v1-5-6760cea7bdb0@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,97 +60,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:19:47 +0000
+Date: Sun, 13 Dec 2026 09:20:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pmdomain: mediatek: mtk-mfg: unlocked reinit_completion() and
-  rx_data race
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] usb: gadget: udc: usb_udc_vbus_handler_sync() ignores pending
+  vbus_work
+- [Low] usb: gadget: udc: usb_udc_vbus_handler_sync() omits locking
+  constraints in doc
 --
 
-commit 06f0b0063d65d00375abff754cb2fce0fb63894a
+commit 7441f7e892b54ee3f2a652f94c275849da4e2403
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-pmdomain: mediatek: mtk-mfg: Move the firmware ABI to the variant
+usb: gadget: udc: Add usb_udc_vbus_handler_sync()
 
-This commit moves the GPUEB IPI operations and shared memory offsets into
-struct mtk_mfg_variant, factors out IPI send and wait into
-mtk_mfg_ipi_xfer(), and reinitializes rx_done before sending each request.
+This commit adds usb_udc_vbus_handler_sync() to update the UDC VBUS state
+and run gadget connect or disconnect synchronously from sleepable context.
 
-> diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdom=
-ain/mediatek/mtk-mfg-pmdomain.c
-> index a52e71b3912af..8607da69caf4e 100644
-> --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-
-[ ... ]
-
-> @@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
->  	return 0;
+> diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+> index bc48d0479ff73..6bbcfa3263bc4 100644
+> --- a/drivers/usb/gadget/udc/core.c
+> +++ b/drivers/usb/gadget/udc/core.c
+> @@ -1193,6 +1193,28 @@ void usb_udc_vbus_handler(struct usb_gadget *gadge=
+t, bool status)
 >  }
+>  EXPORT_SYMBOL_GPL(usb_udc_vbus_handler);
 > =20
-> +/* Send @msg on the gpufreq channel and wait for the reply to land in rx=
-_data */
-> +static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
+> +/**
+> + * usb_udc_vbus_handler_sync - process a VBUS change before returning
+> + * @gadget: gadget whose VBUS status changed
+> + * @status: new VBUS status
+> + *
+> + * Use from sleepable context when the UDC must complete the gadget's
+> + * disconnect callback before losing access to its endpoint registers.
+> + */
+
+[Severity: Low]
+Should this kernel-doc document the locking rules for
+usb_udc_vbus_handler_sync()?
+
+struct usb_udc and udc->connect_lock are private to core.c, so UDC drivers
+rely on the kernel-doc for locking rules.  Unlike usb_udc_vbus_handler(),
+which defers to udc->vbus_work (and is called from ci_udc_start()), this
+helper takes udc->connect_lock and calls pullup() and disconnect() inline.
+
+Calling it from callbacks that already hold udc->connect_lock (udc_start(),
+udc_stop(), pullup(), udc_async_callbacks(), or disconnect()) will
+self-deadlock.  Calling it while holding a driver lock taken in those
+callbacks or in endpoint disable/dequeue paths will cause an ABBA deadlock.
+
+> +void usb_udc_vbus_handler_sync(struct usb_gadget *gadget, bool status)
 > +{
-> +	struct device *dev =3D &mfg->pdev->dev;
-> +	unsigned long wait;
-> +	int ret;
+> +	struct usb_udc *udc =3D gadget->udc;
 > +
-> +	/*
-> +	 * A reply that arrived after a previous request timed out has already
-> +	 * completed rx_done: don't take it for the reply to this one.
-> +	 */
-> +	reinit_completion(&mfg->gf_mbox->rx_done);
+> +	if (!udc)
+> +		return;
 > +
-> +	ret =3D mbox_send_message(mfg->gf_mbox->ch, msg);
-> +	if (ret < 0) {
-> +		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
-> +		return ret;
-> +	}
-> +
-> +	wait =3D wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
-> +					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
-> +	if (!wait)
-> +		return -ETIMEDOUT;
-> +
-> +	return 0;
+> +	mutex_lock(&udc->connect_lock);
+> +	udc->vbus =3D status;
+> +	usb_udc_connect_control_locked(udc);
+> +	mutex_unlock(&udc->connect_lock);
 > +}
 
-[Severity: Medium]
-Can reinit_completion(&mfg->gf_mbox->rx_done) race with a late reply in
-mtk_mfg_mbox_rx_callback()?
+[Severity: Low]
+Can a pending udc->vbus_work still run after usb_udc_vbus_handler_sync()
+returns?
 
-reinit_completion() writes rx_done.done without taking rx_done.wait.lock,
-while complete() in mtk_mfg_mbox_rx_callback() (invoked asynchronously from
-mtk_gpueb_mbox_thread() -> mbox_chan_received_data()) increments it under
-that lock.  When a previous request times out and its late reply arrives
-around reinit_completion(), the two race on rx_done.done, or the new
-request wakes immediately on the stale reply:
+Unlike gadget_unbind_driver() and usb_del_gadget(), this does not cancel
+udc->vbus_work before locking udc->connect_lock.  If a driver mixes the
+async and sync handlers and ops->pullup(gadget, 0) fails (leaving
+gadget->connected set), a queued work item can run after the UDC stops:
 
-CPU0 (mtk_mfg_send_ipi)           CPU1 (mtk_gpueb_mbox_thread)
-mtk_mfg_ipi_xfer()
-  reinit_completion(&rx_done)
-                                  mtk_mfg_mbox_rx_callback()  [late reply]
-                                    memcpy(rx_data, mssg, ...)
-                                    complete(&rx_done)  <-- data race
-  mbox_send_message(...)
-  wait_for_completion_timeout()   <-- wakes on stale reply
-msg =3D gf_mbox->rx_data
-                                  mtk_mfg_mbox_rx_callback()  [new reply]
-                                    memcpy(rx_data, ...)  <-- data race
-if (msg->u.return_value < 0)
+CPU0                                 kworker
+usb_udc_vbus_handler_sync(g, false)
+  mutex_lock(&udc->connect_lock)
+  udc->vbus =3D false
+  usb_udc_connect_control_locked()
+    ops->pullup(g, 0) -> error
+  mutex_unlock(&udc->connect_lock)
+(UDC stops controller)
+                                     vbus_event_work()
+                                       mutex_lock(&udc->connect_lock)
+                                       usb_udc_connect_control_locked()
+                                         ops->pullup(g, 0)  <-- UDC stopped
 
-Once mtk_mfg_ipi_xfer() wakes on the stale reply, mtk_mfg_send_ipi() reads
-msg->u.return_value from gf_mbox->rx_data without locking while
-mtk_mfg_mbox_rx_callback() can concurrently overwrite rx_data when the real
-reply arrives, returning an erroneous IPI status or leaving rx_done
-signaled for the next transfer.
+There is also a data race on udc->vbus: usb_udc_vbus_handler() writes
+udc->vbus without udc->connect_lock, and usb_udc_connect_control_locked()
+re-reads it, so a concurrent usb_udc_vbus_handler(gadget, true) can make
+usb_udc_vbus_handler_sync(gadget, false) connect instead of disconnecting.
 
-Synchronizing request state and rx_data copies between mtk_mfg_ipi_xfer()
-and mtk_mfg_mbox_rx_callback() with a spinlock (ignoring replies when no
-request is active) would avoid both races.
+Either cancel udc->vbus_work before locking udc->connect_lock (and
+synchronize udc->vbus updates or pass status directly), or document that
+drivers must not mix the async and sync VBUS handlers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-gpu-=
-v1-0-dce6149d3a96@yahoo.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-usb-=
+v1-0-6760cea7bdb0@yahoo.com?part=3D5
