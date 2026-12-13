@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160521;
-	b=NcOQs+48fxZdI5Xdg66pRDvmzs87B4WZ93qM8SVijF7MjZUlQwmC4eSiFZ0jJlQRGSgy
-	 DW/JAfq5zA9GTqjdDDcPWTFLEL5j53yM1MQnKjr8dS1NqLlJ4ZnV+mNdjw2CeEkXO6PmE
-	 48SnCxZmGIrYPxzeG7l3NtSXx9D8NuVRaYVnuetFhqcU4b6SD5yOBd2DWaRrZqLFROQBC
-	 hbzE4zgbNltU+o4rqs9rliCmrczvDx8QZuOtcutz0/dA+zXPCO91t/daObKimA2YgmBbl
-	 P+n9F8Dcwk6keXwgWH8Pk1UmAgdCNrNNSbGXWnYbFzqNbx3mmy5y7m0VEXlWKQSQJRQ==
+	t=1797160912;
+	b=hS76bZN9L0QJ6AFghHV7zbM8EDPTcMZlkrq6GV7gP+Gst95lU8DD2gxESatjrma9rIyI
+	 MevK8yPsMDJeTOdxv7kh+Q1IgIIAMtD0Tcx+Lf/p0+/6aLuaGktrSeRwlpjB2nd2EuaFl
+	 sMB89EqCoH5lOrbE75Madxm4LsOcgdoGpBO2AbNBZczmErFOUwHBpTEirR981yWijRVWf
+	 P+Op91o/FJIcugfxyZ7LTtdrY/DxHNSPXtp7S1U7ICFYdAgKALSXpkY4xCWletdp0BaKV
+	 NzK2NTL/fvnodvpWOhBPLxDZkAP1oVZyq9mXb1tejqm5JmRqfLTDpopZfe5XYBXEztQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160521;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=;
-	b=1kfCqcgv+KEZarckMUXvW4LTuK+PErV4qUWy5SvLZYblMxY46yYwpjuR5aa/LzAZuluP
-	 f99R9ovEr1KK1XTMe+ItDgxx13YOynxxIArTgTMbXnllhy4eCDNxS7YACFTLm2ZZdNBlF
-	 EbK3VJ58Rmjy363dFJA/F8TYQqOlaHyUKqlASKJBha1yNvnGdZyinXIxEpNr3Nk29DvxA
-	 ITYz885rBnsMAyaT5aZfOlxd5HLozet+wUKDxh547PnbOWOAxTF1Xbg5WlpWQ4Comu/7Y
-	 hUxx/I3IypIqKDVvL9f2qa+KKZn5TZMevdVZfLm2yKv6E0ND2H8/Dyc6Nk2xUJd4f+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160912;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
+	b=SX95gtTcm0kDvpeF7qz80ONlUya6kCz7bwNRtIKhw/NYAPjDrpdHYNspwtP06HnKYfhX
+	 cp5U9LKtkGIhhohS2PlRCtGL5MRyWi/DpY8iyVdrhZY9E0SqZprq8ctKhJtCcSxYzxUuO
+	 lRYEuN9Kx5V9D2RgWIxI31rs9/IQ589LEugHenjcppjTdDz/XDt5pPCQTzeX7uLIOxadb
+	 DZc5WKXYi3Kt7/GTF4ZoXkcGhemLO/0InC8E4nw1+hSRXgaGcXn3Czi/X8LG5tLk1vC4w
+	 ElcfGgD4F7YGkHnHMyLCL80dKz+55ALOLT3rylXiuFDFtvrtNE1Gg+CuC0q0MewzlBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN;
-	arc=none smtp.remote-ip=202.12.124.142
-Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/ZkL5Gd";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1F0606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73696606A327
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 69E2F1306716
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 06:15:19 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 13 Dec 2026 06:15:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797160514;
-	 x=1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=
-	O+SKfVwsJAZhrQV+xINnYeuHaD9rgUZ5qZjPntpXm7BehxtSEKED2SdEV10us6Mt
-	DtPVMnuzE/I2LrHaUmy02ctHna0Ayfugs2urHWXhKBmw8nna+nEj88auEgixXNuU
-	YXG968MjHBXJ9/LqOMo9HPJ10Let4Bf1g8nw2KIBRxmppyxgIAfE6ftmUzVycDrA
-	zQV6ZW5TNSGXdI94zBsbKHKcf8WiFTJBESxzV0p8WIUFL3itWf3p59+FU4xcEoke
-	r7PzOOODRq9aVIbadZK2VvSHTMdLDnp8ViSAqNT9YswYvhel+Mk8gnRFh21LZDQI
-	0Z7iSsTrxCPBHHg+7bArSQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797160514; x=
-	1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=O
-	7KgYDcNQQ6Q8htKPaUuuwEHiqltnnA1DwvhELX4aIpH5+1bRrofLGXYyC0CYvwoa
-	Y9Um8sJWCjJFj4cAsaKJtBSF2DnBK4U4zQmVQ9SynyZFj55GGAZQuPGBbByp9XJ6
-	StITPp9wIAVdHGvfJV3cUGBKeIydDo5s2RCJVQFiGaQcyNne5MeHKXAxPY7XTfZU
-	+TflSfveiA06tGeEyVz+SOqpwAgPsVfG8+Yniy3mm/u3Ob1jn/lscGjsiTNAkVR8
-	fQt84FToKc841IpvaLXMVC3UOQwxg6jg8soatEWeekn3WwCY5zLw8FXWBzeUX1WA
-	tiBvnlQbGHNLPg2J+RWyw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797160514; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:VgxochmTigPIUH4Wz27YKxFewMKEK4D7KPpzxTllPVL1i+N
-	HzTYwkUUNukngNVCnc1UJuJBlEAoM8mVbrqQN79QJUPDBc9zQqYHg1VVun0kPMoF
-	F+WQNhcfEZdvTbMalmqhB7BUv+3y4bVIKg+0fjJlmhmZDhmrggVnPqqaniWvBgzi
-	vz93h4VKhgIU5J9Bi3qct2lrky/paKD6r/Tq7l7VfQEbYE6ciMDJzEcb8Po3EqQt
-	nGZWlp26QXoku8M5aFdKxvC79qQHn4DZ+zZ9aO/2vhnvbpwOfUNsDW/6Kt9zRyMo
-	hmx6J1zkZhuGYsZec6ahOJqcjRTVUxgPfTG4RTw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Mfdn2d+6Kf3MKLDDDupgisPzy0E31Fn/CAYHfE+yF60=:9wV2LeDvO4bET0eunS2Rw/46PDQc6VxQ8N/+ZiF+NmA=;
-X-ME-Sender: <xms:Pn4eawyxEYXE-wNOlGcYwL7CK7asBhag9LXd875oK_x_9XafGFBldA>
-    <xme:Pn4ea_H9Nwi6RGagAQ78ZseRHMKOWxwq8f2Ps1XzEbjlJnR-6DyQcJ6fcYFynIiRO
-    Q1w1Y_wsVOsnnxNpeClMtg-dLXJVhCF0BF1pO8GYzEyH6csnz60m9GT>
-X-ME-Proxy-Cause: dmFkZTGTQNR6GHFngLihbOcRYM0A5ILlT12vKCl0o8WVv50wuLtT9y7WIdCdbQAxzfdTk0
-    fM7GKC40ykWV/QobltfSiEJZ8e1/6TB5s1msVQOtEHtwEI7tbblIxzIy0rKqYokp2pj/vl
-    vtOyJwzVp5rsNWpKoDdWAkJt/ACw6V5plqs6pMUeoI+V1mv3rSmnMGCrRypmOmZSWt/BC1
-    alZig4WidS8mF+Pgb2sEmAKCth4UJZ41mbYUcUKnMj5RnsP+Ypa9e2/f6tIBPLizjsPhsz
-    gKZgyDEDcQn1MMQorf549MousS7/jsiupop7aj1ZZYdXM1domCYADTVlTCJAnwLuU0j+X4
-    r/ebbu7IIWbixfbZFokZ7GJ6dmVmtk8vqFdfmM1nz1LwNXWJPWi8wbELoiCPQasbeBQd2e
-    bNgVhLSb4DpmD2Nt3TjQitI8tCAwttjERuPx+N1Uo6NhKjyPIfzyySpOQ+a8LVe5QGNWEf
-    WRe8ocAztNRo7l68CjVvSxz3fzAeXPV0HOTmIQvtvrgjA42pNZFKnGKMv3IjWkxcgffkMC
-    SSWUCGQHC5pPJ7HO3OhKUPAUZuvloajsTK6yySjDnE7SVYYnF6lzdU85HGeMcLj3nbAq3H
-    Kp8J7Eb/qgz4vi2U0v1YqLOTBNOIugHykwyukGT/WoKxed/ktzX84VZQiKmw
-X-ME-Proxy: <xmx:QH4ea_8iNcf4M2cqoXCLAcXqGbprZzucpYW8kIf9H5z4sSMx1a_rhg>
-    <xmx:QH4ea5-GnVZHD8mnh-UxBsan9IJqye9YGnNDo-lHctFoorCL5dypFw>
-    <xmx:QH4ea2Vv51sK6OTyEKss6UZwjFSM0_vsQ1Wn2rcCsMd_RWikqNbwcg>
-    <xmx:QH4ea-f-n03Dw7I6YCFuSahb7wy77FrBTatjGN-HqzgMK9njSzXMvA>
-    <xmx:Qn4ea3Ld0Wgmx-OhzIcKLXw8_3xq1qBNitCXH6cdwCHGj5uGY0TsJfCq>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 6FCC2F800A1; Sun, 13 Dec 2026 06:15:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/ZkL5Gd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD691F01568
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:21:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797160912;
+	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=i/ZkL5GdYUYKscbPX/YFhXtFTmZiu/yKuIv/3aEtHhfHwX+57U6I2jh9SXVlxD6Mn
+	 yvHoqHny2ZsSSsGVVjHl+FdnUWY4jIg7Yvj44lLyoGihntbrUA9WzgBFiNdD5OTUpJ
+	 1gvWiokqsXEbF17QKb1HVPlJnda1bKfIvxR0797SOFJ9DiXwowfnbw+6ETFHoLBNg1
+	 cSwjsqGCKvN8pvnHvFdExzaUIeWd4UtCeXcnpGmyDv+ZVyH79iCsUbHpgbvPKOxURL
+	 CDGP6UmCM2ZKKv8KpgP87w1RG6FjvYAYz/l1fKUg2ADN4U94uLgQVeoTf8Pw2sd5Yc
+	 SkxOChHj7IuVw==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b008db1662so21302561fa.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 03:21:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEGjzXdkbByBUJjY0VlWh/NuW4xRDAM4yCeHlmuaoJbuWeosGpTqUnwoauoVkmTxbpIMVnmr0enbkIC@vger.kernel.org
+X-Gm-Message-State: AB4q+uFclRVob+JXwMl/j46bBBUs+doU/vh3OHwPVAVmv6NjKwFXuc1n
+	QnA83kc17KGdJq/Buw8WVcc04R+SVNOM9wi6ivYrkE1e5cVPHcPRbUyLeNsHYYT5Zben33UXr00
+	9l4R2CU92QHu8xEmpZPw6j75pOE4paUw=
+X-Received: by 2002:a05:651c:1549:b0:3ae:2975:a195 with SMTP id
+ 38308e7fff4ca-3b417f8f194mr9737611fa.23.1797160910244; Sun, 13 Dec 2026
+ 03:21:50 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,118 +59,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A-EUj5bwVk_-
-Date: Sun, 13 Dec 2026 12:14:50 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
-Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-Message-Id: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
-In-Reply-To: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
- xHCI USB controller
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech>
+ <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org>
+ <awroPiqKWB6Wl7yE@makrotopia.org>
+In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 13 Dec 2026 19:21:34 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
+X-Gm-Features: Aa3M54r69IF2vEpJQzsSt_v_SaZP66_hPbTbQ_vnRVBX55TobvEawdOnXZYn_rY
+Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
+Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: "Alastair D'Silva" <alastair@d-silva.org>, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, 
+	Enzo Adriano <enzo.adriano.code@gmail.com>, Norman Herms <dockseed@proton.me>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Marek,
-
-On Sat, Dec 12, 2026, at 18:42, Marek Vasut wrote:
-> The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
-> controller with glue logic wrapper around them. Document the glue
-> logic and DWC3 controller.
+On Sat, Nov 28, 2026 at 10:42=E2=80=AFPM Daniel Golle <daniel@makrotopia.or=
+g> wrote:
 >
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Hi Alastair,
+>
+> On Wed, Nov 25, 2026 at 10:53:20PM +1100, Alastair D'Silva wrote:
+> > While bringing up GMAC0 on the OrangePi 4 Pro with this v7 CCU series,
+> > link-up and DMA broke as soon as clk_disable_unused() ran.
+> >
+> > ahb-msi-lite0 (0x5c0, BIT(16)) and mbus-msi-lite0 (0x5e0, BIT(29)) gate
+> > the shared MSI-Lite0 bus fabric used by GMAC0 and other masters, wherea=
+s
+> > bus-msi-lite0 is only its register configuration clock. Referencing
+> > ahb-msi-lite0 and mbus-msi-lite0 only in gmac0 does not model the
+> > shared fabric, and gating them off breaks GMAC0 DMA.
+> >
+> > Could you please mark ahb_msi_lite0_clk and mbus_msi_lite0_clk with
+> > CLK_IS_CRITICAL, matching ahb_store_clk and mbus_store_clk in this
+> > driver?
+>
+> I see the same on the Orange Pi 4 Pro, but I would rather not make
+> these two gates critical.
+>
+> A gate in front of a shared fabric is still a gate that each master
+> behind it depends on, and the clock framework already handles sharing:
+> every master that needs the fabric lists the gates, and they stay
+> enabled as long as one of them is in use. The A733 USB hosts are in the
+> same position with mbus-msi-lite2, which both EHCI/OHCI pairs and the
+> DWC3 controller need, and listing it in those nodes is enough there.
+>
+> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
+> The vendor CCU marks both gates CLK_IGNORE_UNUSED, and no node in the
+> vendor device tree names them, so the BSP does not tell us either.
+> CLK_IS_CRITICAL would keep the fabric clocked on every A733 system,
+> including those without Ethernet, and the next master that turns out
+> to need it would work by accident, with nothing in its node saying so.
 
-Thanks for your patch!
+As Norman mentioned, the user manual does have a diagram showing how
+things are organized.
 
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
-> @@ -0,0 +1,76 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Renesas R-Car Gen5 DWC3 xHCI USB controller
-> +
-> +maintainers:
-> +  - Marek Vasut <marek.vasut+renesas@mailbox.org>
-> +
-> +allOf:
-> +  - $ref: snps,dwc3-common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: renesas,r8a78000-dwc3
-> +      - const: renesas,rcar-gen5-dwc3
-> +
-> +  reg:
-> +    maxItems: 2
-> +
-> +  reg-names:
-> +    items:
-> +      - const: dwc3
-> +      - const: glue
-> +
-> +  clocks:
-> +    maxItems: 1
+For the AHB clocks, it would make sense to change the parents of the
+individual peripheral bus gates to match the diagram.
 
-According to the documentation, there are four clock inputs: two bus
-clocks (which are always-on, so can be ignored?), the programmable
-USB suspend clock, and the external reference clock input.
+For the MBUS clocks, if the peripheral doesn't have an individual mbus
+gate, we might have to model the MSI-LITEx block as a clock (power)
+domain provider, or as an interconnect? But then we'd also need the NSI.
 
-Missing clock-names: "usbssp" and "usbrefclk"?
 
-> +  power-domains:
-> +    maxItems: 1
+ChenYu
 
-There are actually 4 power domains (one for each interface?).
-
-Missing power-domain-names.
-
-> +  resets:
-> +    maxItems: 1
-
-There are actually 4 resets (one for each interface?).
-
-Missing reset-names.
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    usb@c8800000 {
-> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
-> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
-> +        reg-names = "dwc3", "glue";
-> +        clocks = <&scmi_clk 336>;
-> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
-> +        phys = <&usb30_phy>, <&mp_phy 2>;
-> +        phy-names = "usb2-phy", "usb3-phy";
-> +        power-domains = <&scmi_devpd 16>;
-> +        resets = <&scmi_reset 336>;
-
-The SCMI clocks, power-domains, and resets do not match the hardware.
-FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
-clock :-(
-
-> +    };
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+> So I would suggest letting the A733 GMAC binding take ahb-msi-lite0 and
+> mbus-msi-lite0 as two additional clocks, with GMAC0 in the dtsi
+> referencing them and the glue driver enabling them, in place of a CCU
+> change. Any other master found to depend on MSI-Lite0 can then list
+> the same gates. As you plan to rebase the Orange Pi 4 Pro Ethernet
+> support on Jerome's GMAC210 series, I will raise the binding side in
+> that thread.
+>
+> For transparency: an LLM coding assistant helped with the analysis and
+> with drafting this reply.
+>
+> Cheers,
+> Daniel
