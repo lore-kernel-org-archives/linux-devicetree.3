@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150912;
-	b=McsnyCvw3b4MnWt1qdCpitXKmdSg2VSNu0UKQESMYenmUCWy0X/4f5QcBQYHK77vld1Y
-	 Gw7wdYlSNKpko7j/KFpl5cqRxfleeLurZ15yR22MFuAkTJUenQ3nWedUn6WC6KNZdFKf6
-	 CXNnpHPisaOaXdQGzNogZsGR+z3F/KtIsN4VIXQK/DXmaOg3H5b1Xe9s9w8ulTlO65HSU
-	 PpflDvO6GuSDfscd7K1w7r3tB46jSeHxi2OTJ3RFWtLO+/qGRS5gW6Rs6s/yRKlEsx2A2
-	 VtlONI1272q2mM3A5MkbKV03QqiQTfvX30bMnDjDEkhJhYV8OcHCdkchNd/KpMqwBTQ==
+	t=1797150917;
+	b=q1Fg9q89dVCTv5Dq2pw8bl79vBFL9cNojVx3zY7ZtFPLSpkjftN/zx+pV7nZTS4rthMT
+	 BKsZvBoesj/Hpe8SFHGr5FJ7Kp+Xc/pgbnySf0FaVxppteHDDvrQTnvHtwaWxssE13w33
+	 mz8X9WJmhcgbU4P/nGnUqz1wSXiAXh3RNkSLg83bPd1xiHl4xjr0y+EeaRg9Xg3P6iEZq
+	 xjv+TVjr1uuPd2qCBu5MuD0FoKEDiYDHSunCah92GN8R7yaD05Om0uzsUSmskmtyL7PD/
+	 EfjlW/xmlgWwL88YI82x7oggxfrgaNQ0SGtFVSyQ987zNUSy6nR4BCTkwdokJVZCTSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150917;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X/32/j45HsKwwC/Z3dDHuQqWmHy9o5xN0cn7e2dWrKw=;
-	b=f7MH1gcLDVuCvCJDLGZagwlw3nCfgwurd1WepQaCMsXffVAe5UX1jgY6MeCz6lZFjFB4
-	 dT2fLG28U51diE/L/4VeEX06KM0PrNDbB5TGDuOuJEI7SjQH7zEa2QnXTpwfYkFmG03Dz
-	 r6IgnBJMdPbwyZQj4xCTvush3nFA33gdYAhl9aZNz4iHv/DJ9aDdP276m5SCbGvB7dER2
-	 WH47JEiEueBj2/JEfcG6VVIreUcrdcmgM6pbhfdN970z9l66rskeg1HEmPCd5fN3EoefF
-	 W9eLBwVn2vSDq7DTy3USfnEjG1X1UlGNjzaFlBKQgj3KkQovpdwEos51pXirluJgT/g==
+	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
+	b=Iuv9bVUJdza5pOTM8YmS/S9mINNrA/mm8cjTMfSm58tXG2VsQFIPRIHb2t752YEFZD9m
+	 S+LBrpjI4PcROxxlS85YWtEDAjQxFD9NbcrZzSMUAOuNd6HhnW62k0ngMtbrdELRU8819
+	 8qDOPKisn6vRijOy0n/dtk9Yk1qWa8ivXJWVNdlxWjro2q7ddV6xy25Z9uQuVJ1DXhIAl
+	 XgW0qBrpUk1KLWgIzKfQTJo994DNRKhLAiSQN1vg2zieXT0bPdiwB6aLWxEAzbPg423LH
+	 J8s7YJVSETOEDhrxBSeWf7HpQAOTrOR+bHehOPrQogzh0cbkjLrsa5oK6GhPWHPbiQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPFygFZ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0C06070789;
-	Sun, 13 Dec 2026 08:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B532960A380C;
+	Sun, 13 Dec 2026 08:35:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPFygFZ8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150912;
-	b=qU46MFU+JZZRmhfq4hRH3VNqK8VL/yBXyuvaPDYOWTpPbHW9NU1ibNHRX0ckELd8+Dg0
-	 CO5MK2V0Fxuu1PDYXwdIgOMqksEnqYggTqmLfaITpl61u8FByl+ehc+TbXAo1wrnbWX06
-	 +280Npjf7NmzFtF8jfcjYmA4q/2nf+LjCK4D2ct9GiMApi0QXKjtbBobHUzPBg2MWrffv
-	 7CWqMdY89fausEhOXcCuGXcJy57NT6tPBv266NNHLNYYhKi89W4sgQ6oHVCMiA9R2e18O
-	 RWO0VNWgtnVFuFtXpXZQRMv81uJun4Fyoa/OiZSU39+gf6hnxT1YiBhpEHqgHEfomhw==
+	t=1797150917;
+	b=TDVl905Vpmz6WM+7PgxMV0DkXJl92NkLkijZ+udWzOVAwZFGTSD0ZWFI+l7vZ7fYquml
+	 Q0W8xR9/e6nU8Cf2Vic+6zd3ScGPWRkf8cYhEloeF7Xnd7NhhueO6IbyoIqJ9OuNKrYJk
+	 oYG4cBTPOMY5GXIJVqmxmGifeCUdPbtQNa6K+NdRFO4MxnrQo1rBjPZqLFNxzyFv5+19J
+	 SY9V2ieba6PhzITGyWp97x79tnsVnMwLE0BmPONd55XKOQEUfU8h91NM9GH/jJtpz2iv9
+	 gZlCsri65da4q/XQy0kEG0Dxwp5jddrdN1x5p9dIOnsi5KK1M51NurY8jC3m86X5Y6w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150912;
+	c=relaxed/relaxed; t=1797150917;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=X/32/j45HsKwwC/Z3dDHuQqWmHy9o5xN0cn7e2dWrKw=;
-	b=r4e0kik+rGBV//xKekvbj1yAVon8ySl+xdmhl2VLGrgTld42ZNIr18OlGKE6zJRQqN7k
-	 cz5fqQ+TSEVNaF8d5ZvTyBqDXIyjxWoIzG3KHmsysrNyy/m2bG2wP5FBkOeBwy2KZGWfM
-	 t2y9KQJp/dLTSTw80cfA7FfF5qM2eIBszvf6yJ9MYfe0nwDpNVYZqETSBBKpv1Zz8RiKa
-	 2Ykuphfz6o18H2R03TLlJjXyMsvY+FnCh3A44BZcs+pzwgogHHJKvnUq1rFYOXCQ+nRI2
-	 DAJD45krs+uEP/BYgtozG79knkEy1IAM+AKmXaVP8XTb+G51rm9pB9YTv0BbFbS/ysg==
+	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
+	b=RcQOg0f3U1D94ddUKLC0JAhF59JF1yQD7ViHa4ZPJO7vZMu6TQiMmAhZ2R20dupk+paT
+	 higK/6jTGWcoJLTaZGAmUqhKyTQEnljwP4iH0VtBiQm5GyQfwN59LyPZhjInLvUVnT/5Y
+	 Cvvzph20bCSc2lYTBC9ZnxFLLnp1IIcq4B97VBR0HDtrMZ+w23reGFRIvc1iHUkgqzsFO
+	 gtkRnIMdzht2ynoFTJS/ah1hjh2cw11cQUUhwm3I28aZKWMgzEMpYUSBzL1Yas2xXMbXi
+	 jUkHEPjIIm9O5Xu0P65NW0abuyaTxY1Kb6AVgLk95CYH+BWdjDMrh0xO68KqyYfc+Cg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 52A601F01579;
-	Sun, 13 Dec 2026 08:34:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 46C531F01567;
+	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150912;
-	bh=X/32/j45HsKwwC/Z3dDHuQqWmHy9o5xN0cn7e2dWrKw=;
+	s=k20260515; t=1797150917;
+	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dPFygFZ8F481zPAWJY3sxZ05Jj4UTMpBNDQWCnzyC+Q/1dJATwUT8DnauQAQuK8yk
-	 /CeW66bqa3471P9Llwe/bZfWqVvONQmLOeOPbdDdbrVAmo9CMMo1VWqyHKi0154fjL
-	 rTBX8EkkX/O7PE0ro1bit3w/UlcoFixERIQ7HkJEqRJ6RPjeTVWuHc7M7T2bhg3W0Y
-	 v2BuyfZnFOXwN+s4wp4qmwdO+QMoElzS/6fROvZ5gcpJfL5747DufuyXhjgrlWh6XS
-	 IpglcjyWZnSum1ZAbtsKvngwyXU/5kmP5ypBw+7I0qSxNKEyz7WEFubCKnyi7Acvnp
-	 G6sWX11tpGiEw==
+	b=P41gvi0hW0R40G9WZ34foE3b0wcIjxMbo9QXX8n7tBDFjiVPzOGs9hsl5RrQFkIFD
+	 O/Hd9kc7+mMMOay5yoIhWRCnTmbJt9VNQyBsOgqwPxqhueW9zHJcH4y16+3ENzBLgn
+	 2P0v1vvzIPpvX+djIp5SXhIZh+P8U7CNt2a4Cv2ciW/tk3DRpclIzMSTAi+TWlP3kO
+	 7Km8VxKfuuBhNDCvWDLXwOMOPEnT1Md1Uqk7IJF4P+r+d3BOWFqh9D+Layo1PN+jrF
+	 6A4JeEVF125aYB1xhU1/HTxtkk9xeHlPxVMHOyjWdKTzKg934zPN15Ud2Ibxn4FCu/
+	 Liq2NAZ+BPzhQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDB66533B1;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C9D28533DF;
+	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:51 +0530
-Subject: [PATCH 07/11] ASoC: mediatek: mt8192: Add the enhanced TDM output
+Date: Sun, 13 Dec 2026 14:05:02 +0530
+Subject: [PATCH 4/6] media: i2c: Add SK Hynix HI1336
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,27 +83,27 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-7-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-camera-v1-4-88d84cb310dc@yahoo.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=16075;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51063;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=uOTM69GrKR/RNS1qHvJz+CQ8YQcuN7xNbxfTjwzt0gQ=;
- b=HSz80UlWglXiL3Z3X9DZa2Bm2w584VYO5g47oGQeAmz3n4IkYocHTV7qI2UsDYB1FF08GdybU
- 3ZWQ2qgExLNAA1+zk5QSIy2solK8vKA0bKgLccn9+Cok5XMhC+3stop
+ bh=eYEhrxM3KkLIyk9XUfKcU6aAlZYFilSFnJOvlEpgz/o=;
+ b=lO2TJBxJb8OPaBzRumzAHr3Z7jtfOA4wu6skIIbW6umxUPRvmkWbc+Zuru3lXA4ZAxjZuvigw
+ PNw3lBC0NvxCpLiz1hd6XLuklSXnN5e4SwFdfUxlaZYU/GlU/V/M3iM
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,439 +114,1579 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 AFE has an enhanced TDM (ETDM) output that the MT8192 one
-doesn't, which drives the speaker amplifiers of MT6983 boards.
-
-Add a DAI for its first output, with its interconnect, and register it
-on SoCs that have it.
+Add a driver for the SK Hynix HI1336 13 megapixel Bayer camera sensor,
+with a full resolution mode over four MIPI CSI-2 lanes, from a 24 MHz
+clock.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/Makefile            |   3 +-
- sound/soc/mediatek/mt8192/mt8192-afe-common.h |   4 +
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    |  11 +
- sound/soc/mediatek/mt8192/mt8192-dai-etdm.c   | 281 ++++++++++++++++++++++++++
- sound/soc/mediatek/mt8192/mt8192-reg.h        |  48 +++++
- 5 files changed, 346 insertions(+), 1 deletion(-)
+ MAINTAINERS                     |    7 +
+ drivers/media/i2c/Kconfig       |   11 +
+ drivers/media/i2c/Makefile      |    1 +
+ drivers/media/i2c/hi1336-regs.h | 1026 +++++++++++++++++++++++++++++++++++++++
+ drivers/media/i2c/hi1336.c      |  470 ++++++++++++++++++
+ 5 files changed, 1515 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8192/Makefile b/sound/soc/mediatek/mt8192/Makefile
-index d60c36bcdcce..242fd7e5b580 100644
---- a/sound/soc/mediatek/mt8192/Makefile
-+++ b/sound/soc/mediatek/mt8192/Makefile
-@@ -9,7 +9,8 @@ snd-soc-mt8192-afe-y := \
- 	mt8192-afe-control.o \
- 	mt8192-dai-i2s.o \
- 	mt8192-dai-pcm.o \
--	mt8192-dai-tdm.o
-+	mt8192-dai-tdm.o \
-+	mt8192-dai-etdm.o
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 15b5979c59c1..5e6e796b2cf0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12597,6 +12597,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/usb/hynetek,husb320.yaml
+ F:	drivers/usb/typec/husb320.c
  
- obj-$(CONFIG_SND_SOC_MT8192) += snd-soc-mt8192-afe.o
- obj-$(CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682) += \
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-index c9ef63e25d16..5d1fdba2f776 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
-@@ -62,6 +62,7 @@ enum {
- 	MT8192_DAI_PCM_1,
- 	MT8192_DAI_PCM_2,
- 	MT8192_DAI_TDM,
-+	MT8192_DAI_ETDM_OUT,
- 	MT8192_DAI_NUM,
- };
- 
-@@ -133,6 +134,7 @@ struct clk;
-  * @max_register: highest AFE register
-  * @has_audiosys_reset: the AFE has an "audiosys" reset
-  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
-+ * @has_etdm: the AFE has the enhanced TDM interfaces (MT6983)
-  * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
-  */
- struct mt8192_afe_data {
-@@ -140,6 +142,7 @@ struct mt8192_afe_data {
- 	unsigned int max_register;
- 	bool has_audiosys_reset;
- 	bool has_infra_dcm;
-+	bool has_etdm;
- 	bool own_regmap;
- };
- 
-@@ -173,6 +176,7 @@ int mt8192_dai_adda_register(struct mtk_base_afe *afe);
- int mt8192_dai_i2s_register(struct mtk_base_afe *afe);
- int mt8192_dai_pcm_register(struct mtk_base_afe *afe);
- int mt8192_dai_tdm_register(struct mtk_base_afe *afe);
-+int mt8192_dai_etdm_register(struct mtk_base_afe *afe);
- 
- int mt8192_dai_i2s_set_share(struct mtk_base_afe *afe, const char *main_i2s_name,
- 			     const char *secondary_i2s_name);
-diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index 042499929322..98805beeae74 100644
---- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2324,6 +2324,17 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
- 	/* init sub_dais */
- 	INIT_LIST_HEAD(&afe->sub_dais);
- 
-+	/*
-+	 * Sub DAIs are prepended to the list and the memory interface DAIs
-+	 * must come first: DL1 has ID 0, which ASoC replaces by the index of
-+	 * the DAI.
-+	 */
-+	if (afe_priv->data->has_etdm) {
-+		ret = mt8192_dai_etdm_register(afe);
-+		if (ret)
-+			return dev_err_probe(afe->dev, ret, "etdm register fail");
-+	}
++HYNIX HI1336 SENSOR DRIVER
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++L:	linux-media@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
++F:	drivers/media/i2c/hi1336*
 +
- 	for (i = 0; i < ARRAY_SIZE(dai_register_cbs); i++) {
- 		ret = dai_register_cbs[i](afe);
- 		if (ret)
-diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c b/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c
+ HYNIX HI556 SENSOR DRIVER
+ M:	Sakari Ailus <sakari.ailus@linux.intel.com>
+ L:	linux-media@vger.kernel.org
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 25fca08fcaab..a078a98423a7 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -119,6 +119,17 @@ config VIDEO_HI556
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called hi556.
+ 
++config VIDEO_HI1336
++	tristate "SK Hynix HI1336 sensor support"
++	select V4L2_CCI_I2C
++	help
++	  This is a Video4Linux2 sensor driver for the SK Hynix HI1336, a
++	  13 megapixel Bayer camera sensor, connected over four MIPI CSI-2
++	  data lanes.
++
++	  To compile this driver as a module, choose M here: the module will
++	  be called hi1336.
++
+ config VIDEO_HI846
+ 	tristate "Hynix Hi-846 sensor support"
+ 	help
+diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
+index 338b67feb189..bd67f9fcbeea 100644
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -45,6 +45,7 @@ obj-$(CONFIG_VIDEO_GC2145) += gc2145.o
+ obj-$(CONFIG_VIDEO_HI556) += hi556.o
+ obj-$(CONFIG_VIDEO_HI846) += hi846.o
+ obj-$(CONFIG_VIDEO_HI847) += hi847.o
++obj-$(CONFIG_VIDEO_HI1336) += hi1336.o
+ obj-$(CONFIG_VIDEO_HM1246) += hm1246.o
+ obj-$(CONFIG_VIDEO_I2C) += video-i2c.o
+ obj-$(CONFIG_VIDEO_IMX111) += imx111.o
+diff --git a/drivers/media/i2c/hi1336-regs.h b/drivers/media/i2c/hi1336-regs.h
 new file mode 100644
-index 000000000000..a3d13b712f31
+index 000000000000..394e36d6d1f4
 --- /dev/null
-+++ b/sound/soc/mediatek/mt8192/mt8192-dai-etdm.c
-@@ -0,0 +1,281 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/media/i2c/hi1336-regs.h
+@@ -0,0 +1,1026 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * MediaTek ALSA SoC Audio DAI ETDM (enhanced TDM) control of MT6983,
-+ * an MT8192 compatible AFE.
-+ *
-+ * Based on the MediaTek MT6983 vendor driver.
++ * SK Hynix HI1336 register tables from the OnePlus Pad vendor driver.
++ * Copyright (C) 2015 MediaTek Inc.
 + */
 +
-+#include <linux/regmap.h>
-+#include <sound/pcm_params.h>
++#ifndef __HI1336_REGS_H__
++#define __HI1336_REGS_H__
 +
-+#include "mt8192-afe-clk.h"
-+#include "mt8192-afe-common.h"
-+#include "mt8192-interconnection.h"
-+
-+enum {
-+	ETDM_CLK_SOURCE_H26M = 0,
-+	ETDM_CLK_SOURCE_APLL = 1,
++static const struct cci_reg_sequence hi1336_init_regs[] = {
++	{ CCI_REG16(0x0b00), 0x0000 },
++	{ CCI_REG16(0x2000), 0x0021 },
++	{ CCI_REG16(0x2002), 0x04a5 },
++	{ CCI_REG16(0x2004), 0xb124 },
++	{ CCI_REG16(0x2006), 0xc09c },
++	{ CCI_REG16(0x2008), 0x0064 },
++	{ CCI_REG16(0x200a), 0x088e },
++	{ CCI_REG16(0x200c), 0x01c2 },
++	{ CCI_REG16(0x200e), 0x00b4 },
++	{ CCI_REG16(0x2010), 0x4020 },
++	{ CCI_REG16(0x2012), 0x4292 },
++	{ CCI_REG16(0x2014), 0xf00a },
++	{ CCI_REG16(0x2016), 0x0310 },
++	{ CCI_REG16(0x2018), 0x12b0 },
++	{ CCI_REG16(0x201a), 0xc3f2 },
++	{ CCI_REG16(0x201c), 0x425f },
++	{ CCI_REG16(0x201e), 0x0282 },
++	{ CCI_REG16(0x2020), 0xf35f },
++	{ CCI_REG16(0x2022), 0xf37f },
++	{ CCI_REG16(0x2024), 0x5f0f },
++	{ CCI_REG16(0x2026), 0x4f92 },
++	{ CCI_REG16(0x2028), 0xf692 },
++	{ CCI_REG16(0x202a), 0x0402 },
++	{ CCI_REG16(0x202c), 0x93c2 },
++	{ CCI_REG16(0x202e), 0x82cc },
++	{ CCI_REG16(0x2030), 0x2403 },
++	{ CCI_REG16(0x2032), 0xf0f2 },
++	{ CCI_REG16(0x2034), 0xffe7 },
++	{ CCI_REG16(0x2036), 0x0254 },
++	{ CCI_REG16(0x2038), 0x4130 },
++	{ CCI_REG16(0x203a), 0x120b },
++	{ CCI_REG16(0x203c), 0x120a },
++	{ CCI_REG16(0x203e), 0x1209 },
++	{ CCI_REG16(0x2040), 0x425f },
++	{ CCI_REG16(0x2042), 0x0600 },
++	{ CCI_REG16(0x2044), 0xf35f },
++	{ CCI_REG16(0x2046), 0x4f4b },
++	{ CCI_REG16(0x2048), 0x12b0 },
++	{ CCI_REG16(0x204a), 0xc6ae },
++	{ CCI_REG16(0x204c), 0x403d },
++	{ CCI_REG16(0x204e), 0x0100 },
++	{ CCI_REG16(0x2050), 0x403e },
++	{ CCI_REG16(0x2052), 0x2bfc },
++	{ CCI_REG16(0x2054), 0x403f },
++	{ CCI_REG16(0x2056), 0x8020 },
++	{ CCI_REG16(0x2058), 0x12b0 },
++	{ CCI_REG16(0x205a), 0xc476 },
++	{ CCI_REG16(0x205c), 0x930b },
++	{ CCI_REG16(0x205e), 0x2009 },
++	{ CCI_REG16(0x2060), 0x93c2 },
++	{ CCI_REG16(0x2062), 0x0c0a },
++	{ CCI_REG16(0x2064), 0x2403 },
++	{ CCI_REG16(0x2066), 0x43d2 },
++	{ CCI_REG16(0x2068), 0x0e1f },
++	{ CCI_REG16(0x206a), 0x3c13 },
++	{ CCI_REG16(0x206c), 0x43c2 },
++	{ CCI_REG16(0x206e), 0x0e1f },
++	{ CCI_REG16(0x2070), 0x3c10 },
++	{ CCI_REG16(0x2072), 0x4039 },
++	{ CCI_REG16(0x2074), 0x0e08 },
++	{ CCI_REG16(0x2076), 0x492a },
++	{ CCI_REG16(0x2078), 0x421c },
++	{ CCI_REG16(0x207a), 0xf010 },
++	{ CCI_REG16(0x207c), 0x430b },
++	{ CCI_REG16(0x207e), 0x430d },
++	{ CCI_REG16(0x2080), 0x12b0 },
++	{ CCI_REG16(0x2082), 0xdfb6 },
++	{ CCI_REG16(0x2084), 0x403d },
++	{ CCI_REG16(0x2086), 0x000e },
++	{ CCI_REG16(0x2088), 0x12b0 },
++	{ CCI_REG16(0x208a), 0xc62c },
++	{ CCI_REG16(0x208c), 0x4e89 },
++	{ CCI_REG16(0x208e), 0x0000 },
++	{ CCI_REG16(0x2090), 0x3fe7 },
++	{ CCI_REG16(0x2092), 0x4139 },
++	{ CCI_REG16(0x2094), 0x413a },
++	{ CCI_REG16(0x2096), 0x413b },
++	{ CCI_REG16(0x2098), 0x4130 },
++	{ CCI_REG16(0x209a), 0xb0b2 },
++	{ CCI_REG16(0x209c), 0x0020 },
++	{ CCI_REG16(0x209e), 0xf002 },
++	{ CCI_REG16(0x20a0), 0x2429 },
++	{ CCI_REG16(0x20a2), 0x421e },
++	{ CCI_REG16(0x20a4), 0x0256 },
++	{ CCI_REG16(0x20a6), 0x532e },
++	{ CCI_REG16(0x20a8), 0x421f },
++	{ CCI_REG16(0x20aa), 0xf008 },
++	{ CCI_REG16(0x20ac), 0x9e0f },
++	{ CCI_REG16(0x20ae), 0x2c01 },
++	{ CCI_REG16(0x20b0), 0x4e0f },
++	{ CCI_REG16(0x20b2), 0x4f0c },
++	{ CCI_REG16(0x20b4), 0x430d },
++	{ CCI_REG16(0x20b6), 0x421e },
++	{ CCI_REG16(0x20b8), 0x7300 },
++	{ CCI_REG16(0x20ba), 0x421f },
++	{ CCI_REG16(0x20bc), 0x7302 },
++	{ CCI_REG16(0x20be), 0x5c0e },
++	{ CCI_REG16(0x20c0), 0x6d0f },
++	{ CCI_REG16(0x20c2), 0x821e },
++	{ CCI_REG16(0x20c4), 0x830c },
++	{ CCI_REG16(0x20c6), 0x721f },
++	{ CCI_REG16(0x20c8), 0x830e },
++	{ CCI_REG16(0x20ca), 0x2c0d },
++	{ CCI_REG16(0x20cc), 0x0900 },
++	{ CCI_REG16(0x20ce), 0x7312 },
++	{ CCI_REG16(0x20d0), 0x421e },
++	{ CCI_REG16(0x20d2), 0x7300 },
++	{ CCI_REG16(0x20d4), 0x421f },
++	{ CCI_REG16(0x20d6), 0x7302 },
++	{ CCI_REG16(0x20d8), 0x5c0e },
++	{ CCI_REG16(0x20da), 0x6d0f },
++	{ CCI_REG16(0x20dc), 0x821e },
++	{ CCI_REG16(0x20de), 0x830c },
++	{ CCI_REG16(0x20e0), 0x721f },
++	{ CCI_REG16(0x20e2), 0x830e },
++	{ CCI_REG16(0x20e4), 0x2bf3 },
++	{ CCI_REG16(0x20e6), 0x4292 },
++	{ CCI_REG16(0x20e8), 0x8248 },
++	{ CCI_REG16(0x20ea), 0x0a08 },
++	{ CCI_REG16(0x20ec), 0x0c10 },
++	{ CCI_REG16(0x20ee), 0x4292 },
++	{ CCI_REG16(0x20f0), 0x8252 },
++	{ CCI_REG16(0x20f2), 0x0a12 },
++	{ CCI_REG16(0x20f4), 0x12b0 },
++	{ CCI_REG16(0x20f6), 0xdc9c },
++	{ CCI_REG16(0x20f8), 0xd0f2 },
++	{ CCI_REG16(0x20fa), 0x0018 },
++	{ CCI_REG16(0x20fc), 0x0254 },
++	{ CCI_REG16(0x20fe), 0x4130 },
++	{ CCI_REG16(0x2100), 0x120b },
++	{ CCI_REG16(0x2102), 0x12b0 },
++	{ CCI_REG16(0x2104), 0xcfc8 },
++	{ CCI_REG16(0x2106), 0x4f4b },
++	{ CCI_REG16(0x2108), 0x12b0 },
++	{ CCI_REG16(0x210a), 0xcfc8 },
++	{ CCI_REG16(0x210c), 0xf37f },
++	{ CCI_REG16(0x210e), 0x108f },
++	{ CCI_REG16(0x2110), 0xdb0f },
++	{ CCI_REG16(0x2112), 0x413b },
++	{ CCI_REG16(0x2114), 0x4130 },
++	{ CCI_REG16(0x2116), 0x120b },
++	{ CCI_REG16(0x2118), 0x12b0 },
++	{ CCI_REG16(0x211a), 0xcfc8 },
++	{ CCI_REG16(0x211c), 0x4f4b },
++	{ CCI_REG16(0x211e), 0x108b },
++	{ CCI_REG16(0x2120), 0x12b0 },
++	{ CCI_REG16(0x2122), 0xcfc8 },
++	{ CCI_REG16(0x2124), 0xf37f },
++	{ CCI_REG16(0x2126), 0xdb0f },
++	{ CCI_REG16(0x2128), 0x413b },
++	{ CCI_REG16(0x212a), 0x4130 },
++	{ CCI_REG16(0x212c), 0x120b },
++	{ CCI_REG16(0x212e), 0x120a },
++	{ CCI_REG16(0x2130), 0x1209 },
++	{ CCI_REG16(0x2132), 0x1208 },
++	{ CCI_REG16(0x2134), 0x4338 },
++	{ CCI_REG16(0x2136), 0x40b2 },
++	{ CCI_REG16(0x2138), 0x17fb },
++	{ CCI_REG16(0x213a), 0x83be },
++	{ CCI_REG16(0x213c), 0x12b0 },
++	{ CCI_REG16(0x213e), 0xcfc8 },
++	{ CCI_REG16(0x2140), 0xf37f },
++	{ CCI_REG16(0x2142), 0x903f },
++	{ CCI_REG16(0x2144), 0x0013 },
++	{ CCI_REG16(0x2146), 0x244c },
++	{ CCI_REG16(0x2148), 0x12b0 },
++	{ CCI_REG16(0x214a), 0xf100 },
++	{ CCI_REG16(0x214c), 0x4f82 },
++	{ CCI_REG16(0x214e), 0x82a4 },
++	{ CCI_REG16(0x2150), 0xb3e2 },
++	{ CCI_REG16(0x2152), 0x0282 },
++	{ CCI_REG16(0x2154), 0x240a },
++	{ CCI_REG16(0x2156), 0x5f0f },
++	{ CCI_REG16(0x2158), 0x5f0f },
++	{ CCI_REG16(0x215a), 0x521f },
++	{ CCI_REG16(0x215c), 0x83be },
++	{ CCI_REG16(0x215e), 0x533f },
++	{ CCI_REG16(0x2160), 0x4f82 },
++	{ CCI_REG16(0x2162), 0x83be },
++	{ CCI_REG16(0x2164), 0x43f2 },
++	{ CCI_REG16(0x2166), 0x83c0 },
++	{ CCI_REG16(0x2168), 0x4308 },
++	{ CCI_REG16(0x216a), 0x4309 },
++	{ CCI_REG16(0x216c), 0x9219 },
++	{ CCI_REG16(0x216e), 0x82a4 },
++	{ CCI_REG16(0x2170), 0x2c34 },
++	{ CCI_REG16(0x2172), 0xb3e2 },
++	{ CCI_REG16(0x2174), 0x0282 },
++	{ CCI_REG16(0x2176), 0x242a },
++	{ CCI_REG16(0x2178), 0x12b0 },
++	{ CCI_REG16(0x217a), 0xf116 },
++	{ CCI_REG16(0x217c), 0x4f0b },
++	{ CCI_REG16(0x217e), 0x12b0 },
++	{ CCI_REG16(0x2180), 0xf116 },
++	{ CCI_REG16(0x2182), 0x4f0a },
++	{ CCI_REG16(0x2184), 0x490f },
++	{ CCI_REG16(0x2186), 0x5f0f },
++	{ CCI_REG16(0x2188), 0x5f0f },
++	{ CCI_REG16(0x218a), 0x4b8f },
++	{ CCI_REG16(0x218c), 0x2bfc },
++	{ CCI_REG16(0x218e), 0x4a8f },
++	{ CCI_REG16(0x2190), 0x2bfe },
++	{ CCI_REG16(0x2192), 0x5319 },
++	{ CCI_REG16(0x2194), 0x9039 },
++	{ CCI_REG16(0x2196), 0x0100 },
++	{ CCI_REG16(0x2198), 0x2be9 },
++	{ CCI_REG16(0x219a), 0x43d2 },
++	{ CCI_REG16(0x219c), 0x83c0 },
++	{ CCI_REG16(0x219e), 0x421e },
++	{ CCI_REG16(0x21a0), 0x82a4 },
++	{ CCI_REG16(0x21a2), 0x903e },
++	{ CCI_REG16(0x21a4), 0x0080 },
++	{ CCI_REG16(0x21a6), 0x2810 },
++	{ CCI_REG16(0x21a8), 0x421f },
++	{ CCI_REG16(0x21aa), 0x2d28 },
++	{ CCI_REG16(0x21ac), 0x503f },
++	{ CCI_REG16(0x21ae), 0x0014 },
++	{ CCI_REG16(0x21b0), 0x4f82 },
++	{ CCI_REG16(0x21b2), 0x82a0 },
++	{ CCI_REG16(0x21b4), 0x903e },
++	{ CCI_REG16(0x21b6), 0x00c0 },
++	{ CCI_REG16(0x21b8), 0x2805 },
++	{ CCI_REG16(0x21ba), 0x421f },
++	{ CCI_REG16(0x21bc), 0x2e28 },
++	{ CCI_REG16(0x21be), 0x503f },
++	{ CCI_REG16(0x21c0), 0x0014 },
++	{ CCI_REG16(0x21c2), 0x3c12 },
++	{ CCI_REG16(0x21c4), 0x480f },
++	{ CCI_REG16(0x21c6), 0x3c10 },
++	{ CCI_REG16(0x21c8), 0x480f },
++	{ CCI_REG16(0x21ca), 0x3ff2 },
++	{ CCI_REG16(0x21cc), 0x12b0 },
++	{ CCI_REG16(0x21ce), 0xf100 },
++	{ CCI_REG16(0x21d0), 0x4f0a },
++	{ CCI_REG16(0x21d2), 0x12b0 },
++	{ CCI_REG16(0x21d4), 0xf100 },
++	{ CCI_REG16(0x21d6), 0x4f0b },
++	{ CCI_REG16(0x21d8), 0x3fd5 },
++	{ CCI_REG16(0x21da), 0x430a },
++	{ CCI_REG16(0x21dc), 0x430b },
++	{ CCI_REG16(0x21de), 0x3fd2 },
++	{ CCI_REG16(0x21e0), 0x40b2 },
++	{ CCI_REG16(0x21e2), 0x1bfe },
++	{ CCI_REG16(0x21e4), 0x83be },
++	{ CCI_REG16(0x21e6), 0x3fb0 },
++	{ CCI_REG16(0x21e8), 0x4f82 },
++	{ CCI_REG16(0x21ea), 0x82a2 },
++	{ CCI_REG16(0x21ec), 0x4138 },
++	{ CCI_REG16(0x21ee), 0x4139 },
++	{ CCI_REG16(0x21f0), 0x413a },
++	{ CCI_REG16(0x21f2), 0x413b },
++	{ CCI_REG16(0x21f4), 0x4130 },
++	{ CCI_REG16(0x21f6), 0x43d2 },
++	{ CCI_REG16(0x21f8), 0x0300 },
++	{ CCI_REG16(0x21fa), 0x12b0 },
++	{ CCI_REG16(0x21fc), 0xcf6a },
++	{ CCI_REG16(0x21fe), 0x12b0 },
++	{ CCI_REG16(0x2200), 0xcf0a },
++	{ CCI_REG16(0x2202), 0xb3d2 },
++	{ CCI_REG16(0x2204), 0x0267 },
++	{ CCI_REG16(0x2206), 0x2404 },
++	{ CCI_REG16(0x2208), 0x12b0 },
++	{ CCI_REG16(0x220a), 0xf12c },
++	{ CCI_REG16(0x220c), 0xc3d2 },
++	{ CCI_REG16(0x220e), 0x0267 },
++	{ CCI_REG16(0x2210), 0x12b0 },
++	{ CCI_REG16(0x2212), 0xd0d4 },
++	{ CCI_REG16(0x2214), 0x0261 },
++	{ CCI_REG16(0x2216), 0x0000 },
++	{ CCI_REG16(0x2218), 0x43c2 },
++	{ CCI_REG16(0x221a), 0x0300 },
++	{ CCI_REG16(0x221c), 0x4392 },
++	{ CCI_REG16(0x221e), 0x732a },
++	{ CCI_REG16(0x2220), 0x4130 },
++	{ CCI_REG16(0x2222), 0x90f2 },
++	{ CCI_REG16(0x2224), 0x0010 },
++	{ CCI_REG16(0x2226), 0x0260 },
++	{ CCI_REG16(0x2228), 0x2002 },
++	{ CCI_REG16(0x222a), 0x12b0 },
++	{ CCI_REG16(0x222c), 0xd4aa },
++	{ CCI_REG16(0x222e), 0x12b0 },
++	{ CCI_REG16(0x2230), 0xd5fa },
++	{ CCI_REG16(0x2232), 0x4392 },
++	{ CCI_REG16(0x2234), 0x732a },
++	{ CCI_REG16(0x2236), 0x12b0 },
++	{ CCI_REG16(0x2238), 0xf1f6 },
++	{ CCI_REG16(0x223a), 0x4130 },
++	{ CCI_REG16(0x223c), 0x120b },
++	{ CCI_REG16(0x223e), 0x120a },
++	{ CCI_REG16(0x2240), 0x1209 },
++	{ CCI_REG16(0x2242), 0x1208 },
++	{ CCI_REG16(0x2244), 0x1207 },
++	{ CCI_REG16(0x2246), 0x1206 },
++	{ CCI_REG16(0x2248), 0x1205 },
++	{ CCI_REG16(0x224a), 0x1204 },
++	{ CCI_REG16(0x224c), 0x8031 },
++	{ CCI_REG16(0x224e), 0x000a },
++	{ CCI_REG16(0x2250), 0x4291 },
++	{ CCI_REG16(0x2252), 0x82d8 },
++	{ CCI_REG16(0x2254), 0x0004 },
++	{ CCI_REG16(0x2256), 0x411f },
++	{ CCI_REG16(0x2258), 0x0004 },
++	{ CCI_REG16(0x225a), 0x4fa1 },
++	{ CCI_REG16(0x225c), 0x0006 },
++	{ CCI_REG16(0x225e), 0x4257 },
++	{ CCI_REG16(0x2260), 0x82e5 },
++	{ CCI_REG16(0x2262), 0x4708 },
++	{ CCI_REG16(0x2264), 0xd038 },
++	{ CCI_REG16(0x2266), 0xff00 },
++	{ CCI_REG16(0x2268), 0x4349 },
++	{ CCI_REG16(0x226a), 0x4346 },
++	{ CCI_REG16(0x226c), 0x90b2 },
++	{ CCI_REG16(0x226e), 0x07d1 },
++	{ CCI_REG16(0x2270), 0x0b94 },
++	{ CCI_REG16(0x2272), 0x2806 },
++	{ CCI_REG16(0x2274), 0x40b2 },
++	{ CCI_REG16(0x2276), 0x0246 },
++	{ CCI_REG16(0x2278), 0x0228 },
++	{ CCI_REG16(0x227a), 0x40b2 },
++	{ CCI_REG16(0x227c), 0x09fb },
++	{ CCI_REG16(0x227e), 0x0232 },
++	{ CCI_REG16(0x2280), 0x4291 },
++	{ CCI_REG16(0x2282), 0x0422 },
++	{ CCI_REG16(0x2284), 0x0000 },
++	{ CCI_REG16(0x2286), 0x421f },
++	{ CCI_REG16(0x2288), 0x0424 },
++	{ CCI_REG16(0x228a), 0x812f },
++	{ CCI_REG16(0x228c), 0x4f81 },
++	{ CCI_REG16(0x228e), 0x0002 },
++	{ CCI_REG16(0x2290), 0x4291 },
++	{ CCI_REG16(0x2292), 0x8248 },
++	{ CCI_REG16(0x2294), 0x0008 },
++	{ CCI_REG16(0x2296), 0x4214 },
++	{ CCI_REG16(0x2298), 0x0310 },
++	{ CCI_REG16(0x229a), 0x421a },
++	{ CCI_REG16(0x229c), 0x82a0 },
++	{ CCI_REG16(0x229e), 0xf80a },
++	{ CCI_REG16(0x22a0), 0x421b },
++	{ CCI_REG16(0x22a2), 0x82a2 },
++	{ CCI_REG16(0x22a4), 0xf80b },
++	{ CCI_REG16(0x22a6), 0x4382 },
++	{ CCI_REG16(0x22a8), 0x7334 },
++	{ CCI_REG16(0x22aa), 0x0f00 },
++	{ CCI_REG16(0x22ac), 0x7304 },
++	{ CCI_REG16(0x22ae), 0x4192 },
++	{ CCI_REG16(0x22b0), 0x0008 },
++	{ CCI_REG16(0x22b2), 0x0a08 },
++	{ CCI_REG16(0x22b4), 0x4382 },
++	{ CCI_REG16(0x22b6), 0x040c },
++	{ CCI_REG16(0x22b8), 0x4305 },
++	{ CCI_REG16(0x22ba), 0x9382 },
++	{ CCI_REG16(0x22bc), 0x7112 },
++	{ CCI_REG16(0x22be), 0x2001 },
++	{ CCI_REG16(0x22c0), 0x4315 },
++	{ CCI_REG16(0x22c2), 0x421e },
++	{ CCI_REG16(0x22c4), 0x7100 },
++	{ CCI_REG16(0x22c6), 0xb2f2 },
++	{ CCI_REG16(0x22c8), 0x0261 },
++	{ CCI_REG16(0x22ca), 0x2406 },
++	{ CCI_REG16(0x22cc), 0xb3d2 },
++	{ CCI_REG16(0x22ce), 0x0b02 },
++	{ CCI_REG16(0x22d0), 0x2403 },
++	{ CCI_REG16(0x22d2), 0x42d2 },
++	{ CCI_REG16(0x22d4), 0x0809 },
++	{ CCI_REG16(0x22d6), 0x0b00 },
++	{ CCI_REG16(0x22d8), 0x40b2 },
++	{ CCI_REG16(0x22da), 0x00b6 },
++	{ CCI_REG16(0x22dc), 0x7334 },
++	{ CCI_REG16(0x22de), 0x0f00 },
++	{ CCI_REG16(0x22e0), 0x7304 },
++	{ CCI_REG16(0x22e2), 0x4482 },
++	{ CCI_REG16(0x22e4), 0x0a08 },
++	{ CCI_REG16(0x22e6), 0xb2e2 },
++	{ CCI_REG16(0x22e8), 0x0b05 },
++	{ CCI_REG16(0x22ea), 0x2404 },
++	{ CCI_REG16(0x22ec), 0x4392 },
++	{ CCI_REG16(0x22ee), 0x7a0e },
++	{ CCI_REG16(0x22f0), 0x0800 },
++	{ CCI_REG16(0x22f2), 0x7a10 },
++	{ CCI_REG16(0x22f4), 0xf80e },
++	{ CCI_REG16(0x22f6), 0x93c2 },
++	{ CCI_REG16(0x22f8), 0x82de },
++	{ CCI_REG16(0x22fa), 0x2468 },
++	{ CCI_REG16(0x22fc), 0x9e0a },
++	{ CCI_REG16(0x22fe), 0x2803 },
++	{ CCI_REG16(0x2300), 0x9349 },
++	{ CCI_REG16(0x2302), 0x2001 },
++	{ CCI_REG16(0x2304), 0x4359 },
++	{ CCI_REG16(0x2306), 0x9e0b },
++	{ CCI_REG16(0x2308), 0x2802 },
++	{ CCI_REG16(0x230a), 0x9369 },
++	{ CCI_REG16(0x230c), 0x245c },
++	{ CCI_REG16(0x230e), 0x421f },
++	{ CCI_REG16(0x2310), 0x731a },
++	{ CCI_REG16(0x2312), 0xc312 },
++	{ CCI_REG16(0x2314), 0x100f },
++	{ CCI_REG16(0x2316), 0x4f82 },
++	{ CCI_REG16(0x2318), 0x7334 },
++	{ CCI_REG16(0x231a), 0x0f00 },
++	{ CCI_REG16(0x231c), 0x7304 },
++	{ CCI_REG16(0x231e), 0x4192 },
++	{ CCI_REG16(0x2320), 0x0008 },
++	{ CCI_REG16(0x2322), 0x0a08 },
++	{ CCI_REG16(0x2324), 0x421e },
++	{ CCI_REG16(0x2326), 0x7100 },
++	{ CCI_REG16(0x2328), 0x812e },
++	{ CCI_REG16(0x232a), 0x425c },
++	{ CCI_REG16(0x232c), 0x0419 },
++	{ CCI_REG16(0x232e), 0x537c },
++	{ CCI_REG16(0x2330), 0xfe4c },
++	{ CCI_REG16(0x2332), 0x9305 },
++	{ CCI_REG16(0x2334), 0x2003 },
++	{ CCI_REG16(0x2336), 0x40b2 },
++	{ CCI_REG16(0x2338), 0x0c78 },
++	{ CCI_REG16(0x233a), 0x7100 },
++	{ CCI_REG16(0x233c), 0x421f },
++	{ CCI_REG16(0x233e), 0x731a },
++	{ CCI_REG16(0x2340), 0xc312 },
++	{ CCI_REG16(0x2342), 0x100f },
++	{ CCI_REG16(0x2344), 0x503f },
++	{ CCI_REG16(0x2346), 0x00b6 },
++	{ CCI_REG16(0x2348), 0x4f82 },
++	{ CCI_REG16(0x234a), 0x7334 },
++	{ CCI_REG16(0x234c), 0x0f00 },
++	{ CCI_REG16(0x234e), 0x7304 },
++	{ CCI_REG16(0x2350), 0x4482 },
++	{ CCI_REG16(0x2352), 0x0a08 },
++	{ CCI_REG16(0x2354), 0x9e81 },
++	{ CCI_REG16(0x2356), 0x0002 },
++	{ CCI_REG16(0x2358), 0x2814 },
++	{ CCI_REG16(0x235a), 0xf74c },
++	{ CCI_REG16(0x235c), 0x434d },
++	{ CCI_REG16(0x235e), 0x411f },
++	{ CCI_REG16(0x2360), 0x0004 },
++	{ CCI_REG16(0x2362), 0x4f1e },
++	{ CCI_REG16(0x2364), 0x0002 },
++	{ CCI_REG16(0x2366), 0x9381 },
++	{ CCI_REG16(0x2368), 0x0006 },
++	{ CCI_REG16(0x236a), 0x240b },
++	{ CCI_REG16(0x236c), 0x4e6f },
++	{ CCI_REG16(0x236e), 0xf74f },
++	{ CCI_REG16(0x2370), 0x9c4f },
++	{ CCI_REG16(0x2372), 0x2423 },
++	{ CCI_REG16(0x2374), 0x535d },
++	{ CCI_REG16(0x2376), 0x503e },
++	{ CCI_REG16(0x2378), 0x0006 },
++	{ CCI_REG16(0x237a), 0x4d4f },
++	{ CCI_REG16(0x237c), 0x911f },
++	{ CCI_REG16(0x237e), 0x0006 },
++	{ CCI_REG16(0x2380), 0x2bf5 },
++	{ CCI_REG16(0x2382), 0x9359 },
++	{ CCI_REG16(0x2384), 0x2403 },
++	{ CCI_REG16(0x2386), 0x9079 },
++	{ CCI_REG16(0x2388), 0x0003 },
++	{ CCI_REG16(0x238a), 0x2028 },
++	{ CCI_REG16(0x238c), 0x434d },
++	{ CCI_REG16(0x238e), 0x464f },
++	{ CCI_REG16(0x2390), 0x5f0f },
++	{ CCI_REG16(0x2392), 0x5f0f },
++	{ CCI_REG16(0x2394), 0x4f9f },
++	{ CCI_REG16(0x2396), 0x2dfc },
++	{ CCI_REG16(0x2398), 0x8020 },
++	{ CCI_REG16(0x239a), 0x4f9f },
++	{ CCI_REG16(0x239c), 0x2dfe },
++	{ CCI_REG16(0x239e), 0x8022 },
++	{ CCI_REG16(0x23a0), 0x5356 },
++	{ CCI_REG16(0x23a2), 0x9076 },
++	{ CCI_REG16(0x23a4), 0x0040 },
++	{ CCI_REG16(0x23a6), 0x2407 },
++	{ CCI_REG16(0x23a8), 0x9076 },
++	{ CCI_REG16(0x23aa), 0xff80 },
++	{ CCI_REG16(0x23ac), 0x2404 },
++	{ CCI_REG16(0x23ae), 0x535d },
++	{ CCI_REG16(0x23b0), 0x926d },
++	{ CCI_REG16(0x23b2), 0x2bed },
++	{ CCI_REG16(0x23b4), 0x3c13 },
++	{ CCI_REG16(0x23b6), 0x5359 },
++	{ CCI_REG16(0x23b8), 0x3c11 },
++	{ CCI_REG16(0x23ba), 0x4ea2 },
++	{ CCI_REG16(0x23bc), 0x040c },
++	{ CCI_REG16(0x23be), 0x4e92 },
++	{ CCI_REG16(0x23c0), 0x0002 },
++	{ CCI_REG16(0x23c2), 0x040e },
++	{ CCI_REG16(0x23c4), 0x3fde },
++	{ CCI_REG16(0x23c6), 0x4079 },
++	{ CCI_REG16(0x23c8), 0x0003 },
++	{ CCI_REG16(0x23ca), 0x3fa1 },
++	{ CCI_REG16(0x23cc), 0x9a0e },
++	{ CCI_REG16(0x23ce), 0x2803 },
++	{ CCI_REG16(0x23d0), 0x9349 },
++	{ CCI_REG16(0x23d2), 0x2001 },
++	{ CCI_REG16(0x23d4), 0x4359 },
++	{ CCI_REG16(0x23d6), 0x9b0e },
++	{ CCI_REG16(0x23d8), 0x2b9a },
++	{ CCI_REG16(0x23da), 0x3f97 },
++	{ CCI_REG16(0x23dc), 0x9305 },
++	{ CCI_REG16(0x23de), 0x2363 },
++	{ CCI_REG16(0x23e0), 0x5031 },
++	{ CCI_REG16(0x23e2), 0x000a },
++	{ CCI_REG16(0x23e4), 0x4134 },
++	{ CCI_REG16(0x23e6), 0x4135 },
++	{ CCI_REG16(0x23e8), 0x4136 },
++	{ CCI_REG16(0x23ea), 0x4137 },
++	{ CCI_REG16(0x23ec), 0x4138 },
++	{ CCI_REG16(0x23ee), 0x4139 },
++	{ CCI_REG16(0x23f0), 0x413a },
++	{ CCI_REG16(0x23f2), 0x413b },
++	{ CCI_REG16(0x23f4), 0x4130 },
++	{ CCI_REG16(0x23f6), 0x120b },
++	{ CCI_REG16(0x23f8), 0x120a },
++	{ CCI_REG16(0x23fa), 0x1209 },
++	{ CCI_REG16(0x23fc), 0x1208 },
++	{ CCI_REG16(0x23fe), 0x1207 },
++	{ CCI_REG16(0x2400), 0x1206 },
++	{ CCI_REG16(0x2402), 0x1205 },
++	{ CCI_REG16(0x2404), 0x1204 },
++	{ CCI_REG16(0x2406), 0x8221 },
++	{ CCI_REG16(0x2408), 0x425f },
++	{ CCI_REG16(0x240a), 0x0600 },
++	{ CCI_REG16(0x240c), 0xf35f },
++	{ CCI_REG16(0x240e), 0x4fc1 },
++	{ CCI_REG16(0x2410), 0x0002 },
++	{ CCI_REG16(0x2412), 0x43c1 },
++	{ CCI_REG16(0x2414), 0x0003 },
++	{ CCI_REG16(0x2416), 0x403f },
++	{ CCI_REG16(0x2418), 0x0603 },
++	{ CCI_REG16(0x241a), 0x4fe1 },
++	{ CCI_REG16(0x241c), 0x0000 },
++	{ CCI_REG16(0x241e), 0xb3ef },
++	{ CCI_REG16(0x2420), 0x0000 },
++	{ CCI_REG16(0x2422), 0x2431 },
++	{ CCI_REG16(0x2424), 0x4344 },
++	{ CCI_REG16(0x2426), 0x4445 },
++	{ CCI_REG16(0x2428), 0x450f },
++	{ CCI_REG16(0x242a), 0x5f0f },
++	{ CCI_REG16(0x242c), 0x5f0f },
++	{ CCI_REG16(0x242e), 0x403d },
++	{ CCI_REG16(0x2430), 0x000e },
++	{ CCI_REG16(0x2432), 0x4f1e },
++	{ CCI_REG16(0x2434), 0x0632 },
++	{ CCI_REG16(0x2436), 0x4f1f },
++	{ CCI_REG16(0x2438), 0x0634 },
++	{ CCI_REG16(0x243a), 0x12b0 },
++	{ CCI_REG16(0x243c), 0xc62c },
++	{ CCI_REG16(0x243e), 0x4e08 },
++	{ CCI_REG16(0x2440), 0x4f09 },
++	{ CCI_REG16(0x2442), 0x421e },
++	{ CCI_REG16(0x2444), 0xf00c },
++	{ CCI_REG16(0x2446), 0x430f },
++	{ CCI_REG16(0x2448), 0x480a },
++	{ CCI_REG16(0x244a), 0x490b },
++	{ CCI_REG16(0x244c), 0x4e0c },
++	{ CCI_REG16(0x244e), 0x4f0d },
++	{ CCI_REG16(0x2450), 0x12b0 },
++	{ CCI_REG16(0x2452), 0xdf96 },
++	{ CCI_REG16(0x2454), 0x421a },
++	{ CCI_REG16(0x2456), 0xf00e },
++	{ CCI_REG16(0x2458), 0x430b },
++	{ CCI_REG16(0x245a), 0x403d },
++	{ CCI_REG16(0x245c), 0x0009 },
++	{ CCI_REG16(0x245e), 0x12b0 },
++	{ CCI_REG16(0x2460), 0xc62c },
++	{ CCI_REG16(0x2462), 0x4e06 },
++	{ CCI_REG16(0x2464), 0x4f07 },
++	{ CCI_REG16(0x2466), 0x5a06 },
++	{ CCI_REG16(0x2468), 0x6b07 },
++	{ CCI_REG16(0x246a), 0x425f },
++	{ CCI_REG16(0x246c), 0x0668 },
++	{ CCI_REG16(0x246e), 0xf37f },
++	{ CCI_REG16(0x2470), 0x9f08 },
++	{ CCI_REG16(0x2472), 0x2c6b },
++	{ CCI_REG16(0x2474), 0x4216 },
++	{ CCI_REG16(0x2476), 0x06ca },
++	{ CCI_REG16(0x2478), 0x4307 },
++	{ CCI_REG16(0x247a), 0x5505 },
++	{ CCI_REG16(0x247c), 0x4685 },
++	{ CCI_REG16(0x247e), 0x065e },
++	{ CCI_REG16(0x2480), 0x5354 },
++	{ CCI_REG16(0x2482), 0x9264 },
++	{ CCI_REG16(0x2484), 0x2bd0 },
++	{ CCI_REG16(0x2486), 0x403b },
++	{ CCI_REG16(0x2488), 0x0603 },
++	{ CCI_REG16(0x248a), 0x416f },
++	{ CCI_REG16(0x248c), 0xc36f },
++	{ CCI_REG16(0x248e), 0x4fcb },
++	{ CCI_REG16(0x2490), 0x0000 },
++	{ CCI_REG16(0x2492), 0x12b0 },
++	{ CCI_REG16(0x2494), 0xcd42 },
++	{ CCI_REG16(0x2496), 0x41eb },
++	{ CCI_REG16(0x2498), 0x0000 },
++	{ CCI_REG16(0x249a), 0x421f },
++	{ CCI_REG16(0x249c), 0x0256 },
++	{ CCI_REG16(0x249e), 0x522f },
++	{ CCI_REG16(0x24a0), 0x421b },
++	{ CCI_REG16(0x24a2), 0xf008 },
++	{ CCI_REG16(0x24a4), 0x532b },
++	{ CCI_REG16(0x24a6), 0x9f0b },
++	{ CCI_REG16(0x24a8), 0x2c01 },
++	{ CCI_REG16(0x24aa), 0x4f0b },
++	{ CCI_REG16(0x24ac), 0x9381 },
++	{ CCI_REG16(0x24ae), 0x0002 },
++	{ CCI_REG16(0x24b0), 0x2409 },
++	{ CCI_REG16(0x24b2), 0x430a },
++	{ CCI_REG16(0x24b4), 0x421e },
++	{ CCI_REG16(0x24b6), 0x0614 },
++	{ CCI_REG16(0x24b8), 0x503e },
++	{ CCI_REG16(0x24ba), 0x000a },
++	{ CCI_REG16(0x24bc), 0x421f },
++	{ CCI_REG16(0x24be), 0x0680 },
++	{ CCI_REG16(0x24c0), 0x9f0e },
++	{ CCI_REG16(0x24c2), 0x2801 },
++	{ CCI_REG16(0x24c4), 0x431a },
++	{ CCI_REG16(0x24c6), 0xb0b2 },
++	{ CCI_REG16(0x24c8), 0x0020 },
++	{ CCI_REG16(0x24ca), 0xf002 },
++	{ CCI_REG16(0x24cc), 0x241f },
++	{ CCI_REG16(0x24ce), 0x93c2 },
++	{ CCI_REG16(0x24d0), 0x82cc },
++	{ CCI_REG16(0x24d2), 0x201c },
++	{ CCI_REG16(0x24d4), 0x4b0e },
++	{ CCI_REG16(0x24d6), 0x430f },
++	{ CCI_REG16(0x24d8), 0x521e },
++	{ CCI_REG16(0x24da), 0x7300 },
++	{ CCI_REG16(0x24dc), 0x621f },
++	{ CCI_REG16(0x24de), 0x7302 },
++	{ CCI_REG16(0x24e0), 0x421c },
++	{ CCI_REG16(0x24e2), 0x7316 },
++	{ CCI_REG16(0x24e4), 0x421d },
++	{ CCI_REG16(0x24e6), 0x7318 },
++	{ CCI_REG16(0x24e8), 0x8c0e },
++	{ CCI_REG16(0x24ea), 0x7d0f },
++	{ CCI_REG16(0x24ec), 0x2c0f },
++	{ CCI_REG16(0x24ee), 0x930a },
++	{ CCI_REG16(0x24f0), 0x240d },
++	{ CCI_REG16(0x24f2), 0x421f },
++	{ CCI_REG16(0x24f4), 0x8248 },
++	{ CCI_REG16(0x24f6), 0xf03f },
++	{ CCI_REG16(0x24f8), 0xf7ff },
++	{ CCI_REG16(0x24fa), 0x4f82 },
++	{ CCI_REG16(0x24fc), 0x0a08 },
++	{ CCI_REG16(0x24fe), 0x0c10 },
++	{ CCI_REG16(0x2500), 0x421f },
++	{ CCI_REG16(0x2502), 0x8252 },
++	{ CCI_REG16(0x2504), 0xd03f },
++	{ CCI_REG16(0x2506), 0x00c0 },
++	{ CCI_REG16(0x2508), 0x4f82 },
++	{ CCI_REG16(0x250a), 0x0a12 },
++	{ CCI_REG16(0x250c), 0x4b0a },
++	{ CCI_REG16(0x250e), 0x430b },
++	{ CCI_REG16(0x2510), 0x421e },
++	{ CCI_REG16(0x2512), 0x7300 },
++	{ CCI_REG16(0x2514), 0x421f },
++	{ CCI_REG16(0x2516), 0x7302 },
++	{ CCI_REG16(0x2518), 0x5a0e },
++	{ CCI_REG16(0x251a), 0x6b0f },
++	{ CCI_REG16(0x251c), 0x421c },
++	{ CCI_REG16(0x251e), 0x7316 },
++	{ CCI_REG16(0x2520), 0x421d },
++	{ CCI_REG16(0x2522), 0x7318 },
++	{ CCI_REG16(0x2524), 0x8c0e },
++	{ CCI_REG16(0x2526), 0x7d0f },
++	{ CCI_REG16(0x2528), 0x2c1a },
++	{ CCI_REG16(0x252a), 0x0900 },
++	{ CCI_REG16(0x252c), 0x7312 },
++	{ CCI_REG16(0x252e), 0x421e },
++	{ CCI_REG16(0x2530), 0x7300 },
++	{ CCI_REG16(0x2532), 0x421f },
++	{ CCI_REG16(0x2534), 0x7302 },
++	{ CCI_REG16(0x2536), 0x5a0e },
++	{ CCI_REG16(0x2538), 0x6b0f },
++	{ CCI_REG16(0x253a), 0x421c },
++	{ CCI_REG16(0x253c), 0x7316 },
++	{ CCI_REG16(0x253e), 0x421d },
++	{ CCI_REG16(0x2540), 0x7318 },
++	{ CCI_REG16(0x2542), 0x8c0e },
++	{ CCI_REG16(0x2544), 0x7d0f },
++	{ CCI_REG16(0x2546), 0x2bf1 },
++	{ CCI_REG16(0x2548), 0x3c0a },
++	{ CCI_REG16(0x254a), 0x460e },
++	{ CCI_REG16(0x254c), 0x470f },
++	{ CCI_REG16(0x254e), 0x803e },
++	{ CCI_REG16(0x2550), 0x0800 },
++	{ CCI_REG16(0x2552), 0x730f },
++	{ CCI_REG16(0x2554), 0x2b92 },
++	{ CCI_REG16(0x2556), 0x4036 },
++	{ CCI_REG16(0x2558), 0x07ff },
++	{ CCI_REG16(0x255a), 0x4307 },
++	{ CCI_REG16(0x255c), 0x3f8e },
++	{ CCI_REG16(0x255e), 0x5221 },
++	{ CCI_REG16(0x2560), 0x4134 },
++	{ CCI_REG16(0x2562), 0x4135 },
++	{ CCI_REG16(0x2564), 0x4136 },
++	{ CCI_REG16(0x2566), 0x4137 },
++	{ CCI_REG16(0x2568), 0x4138 },
++	{ CCI_REG16(0x256a), 0x4139 },
++	{ CCI_REG16(0x256c), 0x413a },
++	{ CCI_REG16(0x256e), 0x413b },
++	{ CCI_REG16(0x2570), 0x4130 },
++	{ CCI_REG16(0x2572), 0x7400 },
++	{ CCI_REG16(0x2574), 0x2003 },
++	{ CCI_REG16(0x2576), 0x72a1 },
++	{ CCI_REG16(0x2578), 0x2f00 },
++	{ CCI_REG16(0x257a), 0x7020 },
++	{ CCI_REG16(0x257c), 0x2f21 },
++	{ CCI_REG16(0x257e), 0x7800 },
++	{ CCI_REG16(0x2580), 0x0040 },
++	{ CCI_REG16(0x2582), 0x7400 },
++	{ CCI_REG16(0x2584), 0x2005 },
++	{ CCI_REG16(0x2586), 0x72a1 },
++	{ CCI_REG16(0x2588), 0x2f00 },
++	{ CCI_REG16(0x258a), 0x7020 },
++	{ CCI_REG16(0x258c), 0x2f22 },
++	{ CCI_REG16(0x258e), 0x7800 },
++	{ CCI_REG16(0x2590), 0x7400 },
++	{ CCI_REG16(0x2592), 0x2011 },
++	{ CCI_REG16(0x2594), 0x72a1 },
++	{ CCI_REG16(0x2596), 0x2f00 },
++	{ CCI_REG16(0x2598), 0x7020 },
++	{ CCI_REG16(0x259a), 0x2f21 },
++	{ CCI_REG16(0x259c), 0x7800 },
++	{ CCI_REG16(0x259e), 0x7400 },
++	{ CCI_REG16(0x25a0), 0x2009 },
++	{ CCI_REG16(0x25a2), 0x72a1 },
++	{ CCI_REG16(0x25a4), 0x2f1f },
++	{ CCI_REG16(0x25a6), 0x7021 },
++	{ CCI_REG16(0x25a8), 0x3f40 },
++	{ CCI_REG16(0x25aa), 0x7800 },
++	{ CCI_REG16(0x25ac), 0x7400 },
++	{ CCI_REG16(0x25ae), 0x2005 },
++	{ CCI_REG16(0x25b0), 0x72a1 },
++	{ CCI_REG16(0x25b2), 0x2f1f },
++	{ CCI_REG16(0x25b4), 0x7021 },
++	{ CCI_REG16(0x25b6), 0x3f40 },
++	{ CCI_REG16(0x25b8), 0x7800 },
++	{ CCI_REG16(0x25ba), 0x7400 },
++	{ CCI_REG16(0x25bc), 0x2009 },
++	{ CCI_REG16(0x25be), 0x72a1 },
++	{ CCI_REG16(0x25c0), 0x2f00 },
++	{ CCI_REG16(0x25c2), 0x7020 },
++	{ CCI_REG16(0x25c4), 0x2f22 },
++	{ CCI_REG16(0x25c6), 0x7800 },
++	{ CCI_REG16(0x25c8), 0x0009 },
++	{ CCI_REG16(0x25ca), 0xf572 },
++	{ CCI_REG16(0x25cc), 0x0009 },
++	{ CCI_REG16(0x25ce), 0xf582 },
++	{ CCI_REG16(0x25d0), 0x0009 },
++	{ CCI_REG16(0x25d2), 0xf590 },
++	{ CCI_REG16(0x25d4), 0x0009 },
++	{ CCI_REG16(0x25d6), 0xf59e },
++	{ CCI_REG16(0x25d8), 0xf580 },
++	{ CCI_REG16(0x25da), 0x0004 },
++	{ CCI_REG16(0x25dc), 0x0009 },
++	{ CCI_REG16(0x25de), 0xf590 },
++	{ CCI_REG16(0x25e0), 0x0009 },
++	{ CCI_REG16(0x25e2), 0xf5ba },
++	{ CCI_REG16(0x25e4), 0x0009 },
++	{ CCI_REG16(0x25e6), 0xf572 },
++	{ CCI_REG16(0x25e8), 0x0009 },
++	{ CCI_REG16(0x25ea), 0xf5ac },
++	{ CCI_REG16(0x25ec), 0xf580 },
++	{ CCI_REG16(0x25ee), 0x0004 },
++	{ CCI_REG16(0x25f0), 0x0009 },
++	{ CCI_REG16(0x25f2), 0xf572 },
++	{ CCI_REG16(0x25f4), 0x0009 },
++	{ CCI_REG16(0x25f6), 0xf5ac },
++	{ CCI_REG16(0x25f8), 0x0009 },
++	{ CCI_REG16(0x25fa), 0xf590 },
++	{ CCI_REG16(0x25fc), 0x0009 },
++	{ CCI_REG16(0x25fe), 0xf59e },
++	{ CCI_REG16(0x2600), 0xf580 },
++	{ CCI_REG16(0x2602), 0x0004 },
++	{ CCI_REG16(0x2604), 0x0009 },
++	{ CCI_REG16(0x2606), 0xf590 },
++	{ CCI_REG16(0x2608), 0x0009 },
++	{ CCI_REG16(0x260a), 0xf59e },
++	{ CCI_REG16(0x260c), 0x0009 },
++	{ CCI_REG16(0x260e), 0xf572 },
++	{ CCI_REG16(0x2610), 0x0009 },
++	{ CCI_REG16(0x2612), 0xf5ac },
++	{ CCI_REG16(0x2614), 0xf580 },
++	{ CCI_REG16(0x2616), 0x0004 },
++	{ CCI_REG16(0x2618), 0x0212 },
++	{ CCI_REG16(0x261a), 0x0217 },
++	{ CCI_REG16(0x261c), 0x041f },
++	{ CCI_REG16(0x261e), 0x1017 },
++	{ CCI_REG16(0x2620), 0x0413 },
++	{ CCI_REG16(0x2622), 0x0103 },
++	{ CCI_REG16(0x2624), 0x010b },
++	{ CCI_REG16(0x2626), 0x1c0a },
++	{ CCI_REG16(0x2628), 0x0202 },
++	{ CCI_REG16(0x262a), 0x0407 },
++	{ CCI_REG16(0x262c), 0x0205 },
++	{ CCI_REG16(0x262e), 0x0204 },
++	{ CCI_REG16(0x2630), 0x0114 },
++	{ CCI_REG16(0x2632), 0x0110 },
++	{ CCI_REG16(0x2634), 0xffff },
++	{ CCI_REG16(0x2636), 0x0048 },
++	{ CCI_REG16(0x2638), 0x0090 },
++	{ CCI_REG16(0x263a), 0x0000 },
++	{ CCI_REG16(0x263c), 0x0000 },
++	{ CCI_REG16(0x263e), 0xf618 },
++	{ CCI_REG16(0x2640), 0x0000 },
++	{ CCI_REG16(0x2642), 0x0000 },
++	{ CCI_REG16(0x2644), 0x0060 },
++	{ CCI_REG16(0x2646), 0x0078 },
++	{ CCI_REG16(0x2648), 0x0060 },
++	{ CCI_REG16(0x264a), 0x0078 },
++	{ CCI_REG16(0x264c), 0x004f },
++	{ CCI_REG16(0x264e), 0x0037 },
++	{ CCI_REG16(0x2650), 0x0048 },
++	{ CCI_REG16(0x2652), 0x0090 },
++	{ CCI_REG16(0x2654), 0x0000 },
++	{ CCI_REG16(0x2656), 0x0000 },
++	{ CCI_REG16(0x2658), 0xf618 },
++	{ CCI_REG16(0x265a), 0x0000 },
++	{ CCI_REG16(0x265c), 0x0000 },
++	{ CCI_REG16(0x265e), 0x0180 },
++	{ CCI_REG16(0x2660), 0x0780 },
++	{ CCI_REG16(0x2662), 0x0180 },
++	{ CCI_REG16(0x2664), 0x0780 },
++	{ CCI_REG16(0x2666), 0x04cf },
++	{ CCI_REG16(0x2668), 0x0337 },
++	{ CCI_REG16(0x266a), 0xf636 },
++	{ CCI_REG16(0x266c), 0xf650 },
++	{ CCI_REG16(0x266e), 0xf5c8 },
++	{ CCI_REG16(0x2670), 0xf5dc },
++	{ CCI_REG16(0x2672), 0xf5f0 },
++	{ CCI_REG16(0x2674), 0xf604 },
++	{ CCI_REG16(0x2676), 0x0100 },
++	{ CCI_REG16(0x2678), 0xff8a },
++	{ CCI_REG16(0x267a), 0xffff },
++	{ CCI_REG16(0x267c), 0x0104 },
++	{ CCI_REG16(0x267e), 0xff0a },
++	{ CCI_REG16(0x2680), 0xffff },
++	{ CCI_REG16(0x2682), 0x0108 },
++	{ CCI_REG16(0x2684), 0xff02 },
++	{ CCI_REG16(0x2686), 0xffff },
++	{ CCI_REG16(0x2688), 0x010c },
++	{ CCI_REG16(0x268a), 0xff82 },
++	{ CCI_REG16(0x268c), 0xffff },
++	{ CCI_REG16(0x268e), 0x0004 },
++	{ CCI_REG16(0x2690), 0xf676 },
++	{ CCI_REG16(0x2692), 0xe4e4 },
++	{ CCI_REG16(0x2694), 0x4e4e },
++	{ CCI_REG16(0x2ffe), 0xc114 },
++	{ CCI_REG16(0x3224), 0xf222 },
++	{ CCI_REG16(0x322a), 0xf23c },
++	{ CCI_REG16(0x3230), 0xf03a },
++	{ CCI_REG16(0x3238), 0xf09a },
++	{ CCI_REG16(0x323a), 0xf012 },
++	{ CCI_REG16(0x323e), 0xf3f6 },
++	{ CCI_REG16(0x32a0), 0x0000 },
++	{ CCI_REG16(0x32a2), 0x0000 },
++	{ CCI_REG16(0x32a4), 0x0000 },
++	{ CCI_REG16(0x32b0), 0x0000 },
++	{ CCI_REG16(0x32c0), 0xf66a },
++	{ CCI_REG16(0x32c2), 0xf66e },
++	{ CCI_REG16(0x32c4), 0x0000 },
++	{ CCI_REG16(0x32c6), 0xf66e },
++	{ CCI_REG16(0x32c8), 0x0000 },
++	{ CCI_REG16(0x32ca), 0xf68e },
++	{ CCI_REG16(0x0a7e), 0x219c },
++	{ CCI_REG16(0x3244), 0x8400 },
++	{ CCI_REG16(0x3246), 0xe400 },
++	{ CCI_REG16(0x3248), 0xc88e },
++	{ CCI_REG16(0x324e), 0xfcd8 },
++	{ CCI_REG16(0x3250), 0xa060 },
++	{ CCI_REG16(0x325a), 0x7a37 },
++	{ CCI_REG16(0x0734), 0x4b0b },
++	{ CCI_REG16(0x0736), 0xd8b0 },
++	{ CCI_REG16(0x0600), 0x1190 },
++	{ CCI_REG16(0x0602), 0x0052 },
++	{ CCI_REG16(0x0604), 0x1008 },
++	{ CCI_REG16(0x0606), 0x0200 },
++	{ CCI_REG16(0x0616), 0x0040 },
++	{ CCI_REG16(0x0614), 0x0040 },
++	{ CCI_REG16(0x0612), 0x0040 },
++	{ CCI_REG16(0x0610), 0x0040 },
++	{ CCI_REG16(0x06b2), 0x0500 },
++	{ CCI_REG16(0x06b4), 0x3ff0 },
++	{ CCI_REG16(0x0618), 0x0a80 },
++	{ CCI_REG16(0x0668), 0x4303 },
++	{ CCI_REG16(0x06ca), 0x02cc },
++	{ CCI_REG16(0x066e), 0x0050 },
++	{ CCI_REG16(0x0670), 0x0050 },
++	{ CCI_REG16(0x113c), 0x0001 },
++	{ CCI_REG16(0x11c4), 0x1080 },
++	{ CCI_REG16(0x11c6), 0x0c34 },
++	{ CCI_REG16(0x1104), 0x0160 },
++	{ CCI_REG16(0x1106), 0x0138 },
++	{ CCI_REG16(0x110a), 0x010e },
++	{ CCI_REG16(0x110c), 0x021d },
++	{ CCI_REG16(0x110e), 0xba2e },
++	{ CCI_REG16(0x1110), 0x0056 },
++	{ CCI_REG16(0x1112), 0x00ac },
++	{ CCI_REG16(0x1114), 0x6907 },
++	{ CCI_REG16(0x1122), 0x0011 },
++	{ CCI_REG16(0x1124), 0x0022 },
++	{ CCI_REG16(0x1126), 0x2e8c },
++	{ CCI_REG16(0x1128), 0x0016 },
++	{ CCI_REG16(0x112a), 0x002b },
++	{ CCI_REG16(0x112c), 0x3483 },
++	{ CCI_REG16(0x1130), 0x0200 },
++	{ CCI_REG16(0x1132), 0x0200 },
++	{ CCI_REG16(0x1102), 0x0028 },
++	{ CCI_REG16(0x113e), 0x0200 },
++	{ CCI_REG16(0x0d00), 0x4000 },
++	{ CCI_REG16(0x0d02), 0x8004 },
++	{ CCI_REG16(0x120a), 0x0a00 },
++	{ CCI_REG16(0x0214), 0x0200 },
++	{ CCI_REG16(0x0216), 0x0200 },
++	{ CCI_REG16(0x0218), 0x0200 },
++	{ CCI_REG16(0x021a), 0x0200 },
++	{ CCI_REG16(0x1000), 0x0300 },
++	{ CCI_REG16(0x1002), 0xc319 },
++	{ CCI_REG16(0x105a), 0x0091 },
++	{ CCI_REG16(0x105c), 0x0f08 },
++	{ CCI_REG16(0x105e), 0x0000 },
++	{ CCI_REG16(0x1060), 0x0008 },
++	{ CCI_REG16(0x1062), 0x0000 },
++	{ CCI_REG16(0x0202), 0x0100 },
++	{ CCI_REG16(0x0b10), 0x400c },
++	{ CCI_REG16(0x0212), 0x0000 },
++	{ CCI_REG16(0x035e), 0x0701 },
++	{ CCI_REG16(0x040a), 0x0000 },
++	{ CCI_REG16(0x0420), 0x0003 },
++	{ CCI_REG16(0x0424), 0x0c47 },
++	{ CCI_REG16(0x0418), 0x1010 },
++	{ CCI_REG16(0x0740), 0x004f },
++	{ CCI_REG16(0x0354), 0x1000 },
++	{ CCI_REG16(0x035c), 0x0303 },
++	{ CCI_REG16(0x050e), 0x0000 },
++	{ CCI_REG16(0x0510), 0x0058 },
++	{ CCI_REG16(0x0512), 0x0058 },
++	{ CCI_REG16(0x0514), 0x0050 },
++	{ CCI_REG16(0x0516), 0x0050 },
++	{ CCI_REG16(0x0260), 0x0003 },
++	{ CCI_REG16(0x0262), 0x0700 },
++	{ CCI_REG16(0x0266), 0x0007 },
++	{ CCI_REG16(0x0250), 0x0000 },
++	{ CCI_REG16(0x0258), 0x0002 },
++	{ CCI_REG16(0x025c), 0x0002 },
++	{ CCI_REG16(0x025a), 0x03e8 },
++	{ CCI_REG16(0x0256), 0x0100 },
++	{ CCI_REG16(0x0254), 0x0001 },
++	{ CCI_REG16(0x0440), 0x000c },
++	{ CCI_REG16(0x0908), 0x0003 },
++	{ CCI_REG16(0x0708), 0x2f00 },
++	{ CCI_REG16(0x027e), 0x0100 },
 +};
 +
-+enum {
-+	ETDM_RELATCH_SEL_H26M = 0,
-+	ETDM_RELATCH_SEL_APLL = 1,
++static const struct cci_reg_sequence hi1336_4160x3120_regs[] = {
++	{ CCI_REG16(0x3250), 0xa060 },
++	{ CCI_REG16(0x0730), 0x770f },
++	{ CCI_REG16(0x0732), 0xe0b0 },
++	{ CCI_REG16(0x1118), 0x0006 },
++	{ CCI_REG16(0x1200), 0x011f },
++	{ CCI_REG16(0x1204), 0x1c01 },
++	{ CCI_REG16(0x1240), 0x0100 },
++	{ CCI_REG16(0x0b20), 0x8100 },
++	{ CCI_REG16(0x0f00), 0x0000 },
++	{ CCI_REG16(0x1002), 0xc319 },
++	{ CCI_REG16(0x1004), 0x2bab },
++	{ CCI_REG16(0x103e), 0x0000 },
++	{ CCI_REG16(0x1020), 0xc10b },
++	{ CCI_REG16(0x1022), 0x0a31 },
++	{ CCI_REG16(0x1024), 0x030b },
++	{ CCI_REG16(0x1026), 0x0d0f },
++	{ CCI_REG16(0x1028), 0x1a0e },
++	{ CCI_REG16(0x102a), 0x1311 },
++	{ CCI_REG16(0x102c), 0x2400 },
++	{ CCI_REG16(0x1010), 0x07d0 },
++	{ CCI_REG16(0x1012), 0x018c },
++	{ CCI_REG16(0x1014), 0x0072 },
++	{ CCI_REG16(0x1016), 0x0072 },
++	{ CCI_REG16(0x1018), 0x0040 },
++	{ CCI_REG16(0x101a), 0x0072 },
++	{ CCI_REG16(0x1038), 0x4100 },
++	{ CCI_REG16(0x1042), 0x1108 },
++	{ CCI_REG16(0x1048), 0x0080 },
++	{ CCI_REG16(0x1044), 0x0100 },
++	{ CCI_REG16(0x1046), 0x0004 },
++	{ CCI_REG16(0x104c), 0x0000 },
++	{ CCI_REG16(0x0404), 0x0008 },
++	{ CCI_REG16(0x0406), 0x1087 },
++	{ CCI_REG16(0x0220), 0x0008 },
++	{ CCI_REG16(0x022a), 0x0017 },
++	{ CCI_REG16(0x0222), 0x0c80 },
++	{ CCI_REG16(0x022c), 0x0c89 },
++	{ CCI_REG16(0x0224), 0x002e },
++	{ CCI_REG16(0x022e), 0x0c61 },
++	{ CCI_REG16(0x0f04), 0x0020 },
++	{ CCI_REG16(0x0f06), 0x0000 },
++	{ CCI_REG16(0x023a), 0x1111 },
++	{ CCI_REG16(0x0234), 0x1111 },
++	{ CCI_REG16(0x0238), 0x1111 },
++	{ CCI_REG16(0x0246), 0x0020 },
++	{ CCI_REG16(0x020a), 0x0cfe },
++	{ CCI_REG16(0x021c), 0x0008 },
++	{ CCI_REG16(0x0206), 0x05dd },
++	{ CCI_REG16(0x020e), 0x0d02 },
++	{ CCI_REG16(0x0b12), 0x1040 },
++	{ CCI_REG16(0x0b14), 0x0c30 },
++	{ CCI_REG16(0x0204), 0x0000 },
++	{ CCI_REG16(0x0250), 0x0100 },
++	{ CCI_REG16(0x0258), 0x0001 },
++	{ CCI_REG16(0x025c), 0x0c5a },
++	{ CCI_REG16(0x025a), 0x0000 },
++	{ CCI_REG16(0x0256), 0x0000 },
++	{ CCI_REG16(0x0254), 0x0010 },
++	{ CCI_REG16(0x041c), 0x0048 },
++	{ CCI_REG16(0x041e), 0x1047 },
++	{ CCI_REG16(0x0b04), 0x037e },
 +};
 +
-+enum {
-+	ETDM_FMT_I2S = 0,
-+	ETDM_FMT_LJ = 1,
-+	ETDM_FMT_RJ = 2,
-+	ETDM_FMT_EIAJ = 3,
-+	ETDM_FMT_DSP_A = 4,
-+	ETDM_FMT_DSP_B = 5,
++#endif
+diff --git a/drivers/media/i2c/hi1336.c b/drivers/media/i2c/hi1336.c
+new file mode 100644
+index 000000000000..79486249246b
+--- /dev/null
++++ b/drivers/media/i2c/hi1336.c
+@@ -0,0 +1,470 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * SK Hynix HI1336 MIPI CSI-2 camera sensor
++ */
++
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++
++#include <media/v4l2-async.h>
++#include <media/v4l2-cci.h>
++#include <media/v4l2-ctrls.h>
++#include <media/v4l2-fwnode.h>
++#include <media/v4l2-subdev.h>
++
++#include "hi1336-regs.h"
++
++#define HI1336_REG_CHIP_ID_H		CCI_REG8(0x0716)
++#define HI1336_REG_CHIP_ID_L		CCI_REG8(0x0717)
++#define HI1336_CHIP_ID			0x1336
++#define HI1336_REG_STREAM		CCI_REG16(0x0b00)
++#define HI1336_STREAM_ON		0x0100
++#define HI1336_REG_FRAME_LENGTH	CCI_REG16(0x020e)
++#define HI1336_REG_EXPOSURE		CCI_REG16(0x020a)
++#define HI1336_REG_ANALOGUE_GAIN	CCI_REG8(0x0213)
++
++#define HI1336_XCLK_RATE		24000000
++#define HI1336_PIXEL_RATE		600000000
++#define HI1336_LINK_FREQ		714000000
++#define HI1336_WIDTH			4160
++#define HI1336_HEIGHT			3120
++#define HI1336_LINE_LENGTH		6004
++#define HI1336_FRAME_LENGTH		3330
++#define HI1336_EXPOSURE_MIN		4
++#define HI1336_EXPOSURE_MARGIN		4
++#define HI1336_CODE			MEDIA_BUS_FMT_SGBRG10_1X10
++
++static const char *const hi1336_supply_names[] = {
++	"vddio",
++	"vdda",
++	"vddd",
 +};
 +
-+enum {
-+	ETDM_WLEN_16_BIT = 0xf,
-+	ETDM_WLEN_32_BIT = 0x1f,
++static const s64 hi1336_link_freqs[] = { HI1336_LINK_FREQ };
++
++struct hi1336 {
++	struct device *dev;
++	struct clk *xclk;
++	struct gpio_desc *reset;
++	struct regulator_bulk_data supplies[ARRAY_SIZE(hi1336_supply_names)];
++	struct regmap *regmap;
++	struct v4l2_subdev sd;
++	struct media_pad pad;
++	struct v4l2_ctrl_handler ctrls;
++	struct v4l2_ctrl *exposure;
 +};
 +
-+#define ETDM_SLAVE_SEL_ETDMIN0_MASTER	0
-+#define ETDM_SLAVE_SEL_ETDMIN1_MASTER	2
-+
-+struct mtk_afe_etdm_priv {
-+	unsigned int rate;
-+};
-+
-+static unsigned int etdm_fs_timing(unsigned int rate)
++static struct hi1336 *to_hi1336(struct v4l2_subdev *sd)
 +{
-+	switch (rate) {
-+	case 8000: return 0;
-+	case 12000: return 1;
-+	case 16000: return 2;
-+	case 24000: return 3;
-+	case 32000: return 4;
-+	case 48000: return 5;
-+	case 96000: return 7;
-+	case 192000: return 9;
-+	case 384000: return 11;
-+	case 11025: return 16;
-+	case 22050: return 17;
-+	case 44100: return 18;
-+	case 88200: return 19;
-+	case 176400: return 20;
-+	case 352800: return 21;
-+	default: return 5;
++	return container_of(sd, struct hi1336, sd);
++}
++
++static int hi1336_power_on(struct device *dev)
++{
++	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
++	int i, ret;
++
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	fsleep(1000);
++
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++) {
++		ret = regulator_enable(sensor->supplies[i].consumer);
++		if (ret)
++			goto disable_supplies;
++		fsleep(1000);
 +	}
++
++	ret = clk_prepare_enable(sensor->xclk);
++	if (ret)
++		goto disable_supplies;
++
++	fsleep(1000);
++	gpiod_set_value_cansleep(sensor->reset, 0);
++	fsleep(3000);
++
++	return 0;
++
++disable_supplies:
++	while (i--)
++		regulator_disable(sensor->supplies[i].consumer);
++	return ret;
 +}
 +
-+static unsigned int etdm_interconn_rate(unsigned int rate)
++static int hi1336_power_off(struct device *dev)
 +{
-+	switch (rate) {
-+	case 8000: return 0;
-+	case 11025: return 1;
-+	case 12000: return 2;
-+	case 16000: return 4;
-+	case 22050: return 5;
-+	case 24000: return 6;
-+	case 32000: return 8;
-+	case 44100: return 9;
-+	case 48000: return 10;
-+	case 88200: return 13;
-+	case 96000: return 14;
-+	case 176400: return 17;
-+	case 192000: return 18;
-+	case 352800: return 21;
-+	case 384000: return 22;
-+	default: return 10;
-+	}
++	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
++
++	gpiod_set_value_cansleep(sensor->reset, 1);
++	clk_disable_unprepare(sensor->xclk);
++	return regulator_bulk_disable(ARRAY_SIZE(sensor->supplies), sensor->supplies);
 +}
 +
-+static const struct snd_kcontrol_new mtk_etdm_out_ch1_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN62, I_DL1_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN62, I_DL2_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH1", AFE_CONN62, I_DL12_CH1, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch2_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN63, I_DL1_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN63, I_DL2_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH2", AFE_CONN63, I_DL12_CH2, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch3_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN64, I_DL1_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN64, I_DL2_CH1, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH1", AFE_CONN64, I_DL12_CH1, 1, 0),
-+};
-+
-+static const struct snd_kcontrol_new mtk_etdm_out_ch4_mix[] = {
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN65, I_DL1_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN65, I_DL2_CH2, 1, 0),
-+	SOC_DAPM_SINGLE_AUTODISABLE("DL12_CH2", AFE_CONN65, I_DL12_CH2, 1, 0),
-+};
-+
-+enum {
-+	SUPPLY_SEQ_ETDM_EN = 3,
-+};
-+
-+static int mtk_afe_etdm_apll_connect(struct snd_soc_dapm_widget *source,
-+				     struct snd_soc_dapm_widget *sink)
++static int hi1336_identify(struct hi1336 *sensor)
 +{
-+	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(sink->dapm);
-+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv =
-+		afe_priv->dai_priv[MT8192_DAI_ETDM_OUT];
-+	int cur_apll = mt8192_get_apll_by_name(afe, source->name);
++	u64 high, low;
++	int ret = 0;
++	u16 id;
 +
-+	return mt8192_get_apll_by_rate(afe, etdm_priv->rate) == cur_apll;
-+}
++	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_H, &high, &ret);
++	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_L, &low, &ret);
++	if (ret)
++		return ret;
 +
-+static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH1", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch1_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch1_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH2", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch2_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch2_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH3", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch3_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch3_mix)),
-+	SND_SOC_DAPM_MIXER("ETDM_OUT_CH4", SND_SOC_NOPM, 0, 0,
-+			   mtk_etdm_out_ch4_mix,
-+			   ARRAY_SIZE(mtk_etdm_out_ch4_mix)),
++	id = high << 8 | low;
++	if (id != HI1336_CHIP_ID)
++		return dev_err_probe(sensor->dev, -ENODEV, "unexpected chip ID %#04x\n", id);
 +
-+	SND_SOC_DAPM_SUPPLY_S("ETDM_OUT_EN", SUPPLY_SEQ_ETDM_EN,
-+			      ETDM_OUT1_CON0, ETDM_OUT_EN_SFT, 0, NULL, 0),
-+};
-+
-+static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
-+	{"ETDM_OUT_CH1", "DL1_CH1", "DL1"},
-+	{"ETDM_OUT_CH2", "DL1_CH2", "DL1"},
-+	{"ETDM_OUT_CH3", "DL1_CH1", "DL1"},
-+	{"ETDM_OUT_CH4", "DL1_CH2", "DL1"},
-+
-+	{"ETDM_OUT_CH1", "DL2_CH1", "DL2"},
-+	{"ETDM_OUT_CH2", "DL2_CH2", "DL2"},
-+	{"ETDM_OUT_CH3", "DL2_CH1", "DL2"},
-+	{"ETDM_OUT_CH4", "DL2_CH2", "DL2"},
-+
-+	{"ETDM_OUT_CH1", "DL12_CH1", "DL12"},
-+	{"ETDM_OUT_CH2", "DL12_CH2", "DL12"},
-+	{"ETDM_OUT_CH3", "DL12_CH1", "DL12"},
-+	{"ETDM_OUT_CH4", "DL12_CH2", "DL12"},
-+
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH1"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH2"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH3"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_CH4"},
-+
-+	{"ETDM Playback", NULL, "aud_tdm_clk"},
-+	{"ETDM Playback", NULL, "ETDM_OUT_EN"},
-+	{"ETDM Playback", NULL, APLL1_W_NAME, mtk_afe_etdm_apll_connect},
-+	{"ETDM Playback", NULL, APLL2_W_NAME, mtk_afe_etdm_apll_connect},
-+};
-+
-+static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
-+				  struct snd_pcm_hw_params *params,
-+				  struct snd_soc_dai *dai)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_afe_etdm_priv *etdm_priv = afe_priv->dai_priv[dai->id];
-+	unsigned int rate = params_rate(params);
-+	unsigned int channels = params_channels(params);
-+	unsigned int width = params_physical_width(params);
-+	struct regmap *map = afe->regmap;
-+
-+	etdm_priv->rate = rate;
-+
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_INITIAL_COUNT_MASK_SFT,
-+			   0x5 << ETDM_INITIAL_COUNT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_INITIAL_POINT_MASK_SFT,
-+			   0x6 << ETDM_INITIAL_POINT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON1, ETDM_LRCK_RESET_MASK_SFT,
-+			   0x1 << ETDM_LRCK_RESET_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4, ETDM_OUT_FS_TIMING_SEL_MASK_SFT,
-+			   etdm_fs_timing(rate) << ETDM_OUT_FS_TIMING_SEL_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4,
-+			   ETDM_OUT_CLOCK_SOURCE_SEL_MASK_SFT,
-+			   ETDM_CLK_SOURCE_APLL << ETDM_OUT_CLOCK_SOURCE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON4,
-+			   ETDM_OUT_INTERCONN_EN_SEL_MASK_SFT,
-+			   etdm_interconn_rate(rate) << ETDM_OUT_INTERCONN_EN_SEL_SFT);
-+
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_FMT_MASK_SFT,
-+			   ETDM_FMT_DSP_A << ETDM_FMT_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_CH_NUM_MASK_SFT,
-+			   (channels - 1) << ETDM_CH_NUM_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_RELATCH_DOMAIN_MASK_SFT,
-+			   ETDM_RELATCH_SEL_APLL << ETDM_RELATCH_DOMAIN_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_BIT_LENGTH_MASK_SFT,
-+			   (width - 1) << ETDM_BIT_LENGTH_SFT);
-+	regmap_update_bits(map, ETDM_OUT1_CON0, ETDM_WORD_LENGTH_MASK_SFT,
-+			   (width <= 16 ? ETDM_WLEN_16_BIT : ETDM_WLEN_32_BIT)
-+			   << ETDM_WORD_LENGTH_SFT);
-+
-+	/* the outputs are the clock masters of the ETDM inputs */
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON0,
-+			   ETDM_OUT0_SLAVE_SEL_MASK_SFT,
-+			   ETDM_SLAVE_SEL_ETDMIN0_MASTER << ETDM_OUT0_SLAVE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON0,
-+			   ETDM_OUT1_SLAVE_SEL_MASK_SFT,
-+			   ETDM_SLAVE_SEL_ETDMIN1_MASTER << ETDM_OUT1_SLAVE_SEL_SFT);
-+	regmap_update_bits(map, ETDM_0_3_COWORK_CON1,
-+			   ETDM_OUT0_INTERCONN_MUX_SEL_MASK_SFT,
-+			   0x1 << ETDM_OUT0_INTERCONN_MUX_SEL_SFT);
-+
++	dev_dbg(sensor->dev, "detected sensor %#04x\n", id);
 +	return 0;
 +}
 +
-+static const struct snd_soc_dai_ops mtk_dai_etdm_ops = {
-+	.hw_params = mtk_dai_etdm_hw_params,
++static int hi1336_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct hi1336 *sensor = container_of(ctrl->handler, struct hi1336, ctrls);
++	u32 frame_length = HI1336_HEIGHT + ctrl->val;
++	int ret = 0;
++
++	if (ctrl->id == V4L2_CID_VBLANK)
++		__v4l2_ctrl_modify_range(sensor->exposure, HI1336_EXPOSURE_MIN,
++					 frame_length - HI1336_EXPOSURE_MARGIN,
++					 1, sensor->exposure->default_value);
++
++	if (pm_runtime_get_if_in_use(sensor->dev) <= 0)
++		return 0;
++
++	switch (ctrl->id) {
++	case V4L2_CID_VBLANK:
++		ret = cci_write(sensor->regmap, HI1336_REG_FRAME_LENGTH, frame_length, NULL);
++		break;
++	case V4L2_CID_EXPOSURE:
++		ret = cci_write(sensor->regmap, HI1336_REG_EXPOSURE, ctrl->val, NULL);
++		break;
++	case V4L2_CID_ANALOGUE_GAIN:
++		ret = cci_write(sensor->regmap, HI1336_REG_ANALOGUE_GAIN, ctrl->val, NULL);
++		break;
++	}
++
++	pm_runtime_put(sensor->dev);
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops hi1336_ctrl_ops = {
++	.s_ctrl = hi1336_set_ctrl,
 +};
 +
-+#define MTK_ETDM_RATES (SNDRV_PCM_RATE_8000_192000)
-+#define MTK_ETDM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | \
-+			  SNDRV_PCM_FMTBIT_S24_LE | \
-+			  SNDRV_PCM_FMTBIT_S32_LE)
++static int hi1336_init_controls(struct hi1336 *sensor)
++{
++	unsigned int hblank = HI1336_LINE_LENGTH - HI1336_WIDTH;
++	unsigned int vblank = HI1336_FRAME_LENGTH - HI1336_HEIGHT;
++	struct v4l2_fwnode_device_properties props;
++	struct v4l2_ctrl_handler *ctrls = &sensor->ctrls;
++	struct v4l2_ctrl *link_freq, *hblank_ctrl;
++	int ret;
 +
-+static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
-+	{
-+		.name = "ETDMOUT",
-+		.id = MT8192_DAI_ETDM_OUT,
-+		.playback = {
-+			.stream_name = "ETDM Playback",
-+			.channels_min = 1,
-+			.channels_max = 4,
-+			.rates = MTK_ETDM_RATES,
-+			.formats = MTK_ETDM_FORMATS,
-+		},
-+		.ops = &mtk_dai_etdm_ops,
++	v4l2_ctrl_handler_init(ctrls, 8);
++	link_freq = v4l2_ctrl_new_int_menu(ctrls, NULL, V4L2_CID_LINK_FREQ,
++					   0, 0, hi1336_link_freqs);
++	if (link_freq)
++		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++
++	v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_PIXEL_RATE, HI1336_PIXEL_RATE,
++			  HI1336_PIXEL_RATE, 1, HI1336_PIXEL_RATE);
++	hblank_ctrl = v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_HBLANK, hblank,
++					hblank, 1, hblank);
++	if (hblank_ctrl)
++		hblank_ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_VBLANK, vblank,
++			  U16_MAX - HI1336_HEIGHT, 1, vblank);
++	sensor->exposure = v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops,
++					     V4L2_CID_EXPOSURE, HI1336_EXPOSURE_MIN,
++					     HI1336_FRAME_LENGTH - HI1336_EXPOSURE_MARGIN,
++					     1, 0x100);
++	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  0, 240, 1, 0);
++	if (ctrls->error)
++		return ctrls->error;
++
++	ret = v4l2_fwnode_device_parse(sensor->dev, &props);
++	if (ret)
++		return ret;
++
++	ret = v4l2_ctrl_new_fwnode_properties(ctrls, &hi1336_ctrl_ops, &props);
++	if (ret)
++		return ret;
++
++	sensor->sd.ctrl_handler = ctrls;
++	return 0;
++}
++
++static void hi1336_fill_format(struct v4l2_mbus_framefmt *format)
++{
++	*format = (struct v4l2_mbus_framefmt) {
++		.width = HI1336_WIDTH,
++		.height = HI1336_HEIGHT,
++		.code = HI1336_CODE,
++		.field = V4L2_FIELD_NONE,
++		.colorspace = V4L2_COLORSPACE_RAW,
++		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
++		.xfer_func = V4L2_XFER_FUNC_NONE,
++	};
++}
++
++static int hi1336_init_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state)
++{
++	hi1336_fill_format(v4l2_subdev_state_get_format(state, 0));
++	return 0;
++}
++
++static int hi1336_set_fmt(struct v4l2_subdev *sd,
++			  const struct v4l2_subdev_client_info *ci,
++			  struct v4l2_subdev_state *state,
++			  struct v4l2_subdev_format *fmt)
++{
++	hi1336_fill_format(&fmt->format);
++	*v4l2_subdev_state_get_format(state, fmt->pad) = fmt->format;
++	return 0;
++}
++
++static int hi1336_enum_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_mbus_code_enum *code)
++{
++	if (code->index)
++		return -EINVAL;
++	code->code = HI1336_CODE;
++	return 0;
++}
++
++static int hi1336_enum_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
++			    struct v4l2_subdev_frame_size_enum *size)
++{
++	if (size->index || size->code != HI1336_CODE)
++		return -EINVAL;
++	size->min_width = HI1336_WIDTH;
++	size->max_width = HI1336_WIDTH;
++	size->min_height = HI1336_HEIGHT;
++	size->max_height = HI1336_HEIGHT;
++	return 0;
++}
++
++static int hi1336_enable_streams(struct v4l2_subdev *sd,
++				 struct v4l2_subdev_state *state,
++				 u32 pad, u64 mask)
++{
++	struct hi1336 *sensor = to_hi1336(sd);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(sensor->dev);
++	if (ret < 0)
++		return ret;
++
++	ret = cci_multi_reg_write(sensor->regmap, hi1336_init_regs,
++				  ARRAY_SIZE(hi1336_init_regs), NULL);
++	cci_multi_reg_write(sensor->regmap, hi1336_4160x3120_regs,
++			    ARRAY_SIZE(hi1336_4160x3120_regs), &ret);
++	if (!ret)
++		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
++	cci_write(sensor->regmap, HI1336_REG_STREAM, HI1336_STREAM_ON, &ret);
++	if (ret) {
++		pm_runtime_put(sensor->dev);
++		return ret;
++	}
++
++	fsleep(10000);
++	return 0;
++}
++
++static int hi1336_disable_streams(struct v4l2_subdev *sd,
++				  struct v4l2_subdev_state *state,
++				  u32 pad, u64 mask)
++{
++	struct hi1336 *sensor = to_hi1336(sd);
++	int ret;
++
++	ret = cci_write(sensor->regmap, HI1336_REG_STREAM, 0, NULL);
++	if (ret)
++		dev_err(sensor->dev, "failed to stop streaming: %d\n", ret);
++	fsleep(10000);
++	pm_runtime_put(sensor->dev);
++	return 0;
++}
++
++static const struct v4l2_subdev_video_ops hi1336_video_ops = {
++	.s_stream = v4l2_subdev_s_stream_helper,
++};
++
++static const struct v4l2_subdev_pad_ops hi1336_pad_ops = {
++	.enum_mbus_code = hi1336_enum_code,
++	.enum_frame_size = hi1336_enum_size,
++	.get_fmt = v4l2_subdev_get_fmt,
++	.set_fmt = hi1336_set_fmt,
++	.enable_streams = hi1336_enable_streams,
++	.disable_streams = hi1336_disable_streams,
++};
++
++static const struct v4l2_subdev_ops hi1336_ops = {
++	.video = &hi1336_video_ops,
++	.pad = &hi1336_pad_ops,
++};
++
++static const struct v4l2_subdev_internal_ops hi1336_internal_ops = {
++	.init_state = hi1336_init_state,
++};
++
++static const struct media_entity_operations hi1336_entity_ops = {
++	.link_validate = v4l2_subdev_link_validate,
++};
++
++static int hi1336_check_bus(struct device *dev)
++{
++	struct v4l2_fwnode_endpoint bus = { .bus_type = V4L2_MBUS_CSI2_DPHY };
++	struct fwnode_handle *endpoint;
++	unsigned long freq_bitmap;
++	int ret;
++
++	endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
++	if (!endpoint)
++		return -EINVAL;
++
++	ret = v4l2_fwnode_endpoint_alloc_parse(endpoint, &bus);
++	fwnode_handle_put(endpoint);
++	if (ret)
++		return ret;
++
++	if (bus.bus.mipi_csi2.num_data_lanes != 4)
++		ret = -EINVAL;
++	else
++		ret = v4l2_link_freq_to_bitmap(dev, bus.link_frequencies,
++					       bus.nr_of_link_frequencies,
++					       hi1336_link_freqs,
++					       ARRAY_SIZE(hi1336_link_freqs),
++					       &freq_bitmap);
++	v4l2_fwnode_endpoint_free(&bus);
++	return ret;
++}
++
++static int hi1336_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct hi1336 *sensor;
++	unsigned int i;
++	int ret;
++
++	ret = hi1336_check_bus(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "invalid CSI-2 endpoint\n");
++
++	sensor = devm_kzalloc_obj(dev, *sensor);
++	if (!sensor)
++		return -ENOMEM;
++
++	sensor->dev = dev;
++	sensor->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
++	if (IS_ERR(sensor->xclk))
++		return dev_err_probe(dev, PTR_ERR(sensor->xclk), "sensor clock\n");
++	if (clk_get_rate(sensor->xclk) != HI1336_XCLK_RATE)
++		return dev_err_probe(dev, -EINVAL, "sensor clock must be 24 MHz\n");
++
++	sensor->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(sensor->reset))
++		return dev_err_probe(dev, PTR_ERR(sensor->reset), "reset GPIO\n");
++
++	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++)
++		sensor->supplies[i].supply = hi1336_supply_names[i];
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(sensor->supplies), sensor->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "sensor supplies\n");
++
++	sensor->regmap = devm_cci_regmap_init_i2c(client, 16);
++	if (IS_ERR(sensor->regmap))
++		return PTR_ERR(sensor->regmap);
++
++	v4l2_i2c_subdev_init(&sensor->sd, client, &hi1336_ops);
++	ret = hi1336_power_on(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "sensor power-on\n");
++
++	ret = hi1336_identify(sensor);
++	if (ret)
++		goto power_off;
++
++	ret = hi1336_init_controls(sensor);
++	if (ret)
++		goto free_ctrls;
++
++	sensor->sd.internal_ops = &hi1336_internal_ops;
++	sensor->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
++	sensor->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	sensor->sd.entity.ops = &hi1336_entity_ops;
++	sensor->sd.state_lock = sensor->ctrls.lock;
++	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
++	ret = media_entity_pads_init(&sensor->sd.entity, 1, &sensor->pad);
++	if (ret)
++		goto free_ctrls;
++
++	ret = v4l2_subdev_init_finalize(&sensor->sd);
++	if (ret)
++		goto cleanup_entity;
++
++	pm_runtime_set_active(dev);
++	pm_runtime_enable(dev);
++	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
++	if (ret)
++		goto disable_pm;
++
++	pm_runtime_idle(dev);
++	return 0;
++
++disable_pm:
++	pm_runtime_disable(dev);
++	pm_runtime_set_suspended(dev);
++	v4l2_subdev_cleanup(&sensor->sd);
++cleanup_entity:
++	media_entity_cleanup(&sensor->sd.entity);
++free_ctrls:
++	v4l2_ctrl_handler_free(&sensor->ctrls);
++power_off:
++	hi1336_power_off(dev);
++	return ret;
++}
++
++static void hi1336_remove(struct i2c_client *client)
++{
++	struct v4l2_subdev *sd = i2c_get_clientdata(client);
++	struct device *dev = &client->dev;
++
++	v4l2_async_unregister_subdev(sd);
++	v4l2_subdev_cleanup(sd);
++	media_entity_cleanup(&sd->entity);
++	v4l2_ctrl_handler_free(sd->ctrl_handler);
++	pm_runtime_disable(dev);
++	if (!pm_runtime_status_suspended(dev))
++		hi1336_power_off(dev);
++	pm_runtime_set_suspended(dev);
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(hi1336_pm_ops, hi1336_power_off, hi1336_power_on, NULL);
++
++static const struct of_device_id hi1336_of_match[] = {
++	{ .compatible = "hynix,hi1336" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, hi1336_of_match);
++
++static struct i2c_driver hi1336_driver = {
++	.driver = {
++		.name = "hi1336",
++		.of_match_table = hi1336_of_match,
++		.pm = pm_ptr(&hi1336_pm_ops),
 +	},
++	.probe = hi1336_probe,
++	.remove = hi1336_remove,
 +};
++module_i2c_driver(hi1336_driver);
 +
-+int mt8192_dai_etdm_register(struct mtk_base_afe *afe)
-+{
-+	struct mt8192_afe_private *afe_priv = afe->platform_priv;
-+	struct mtk_base_afe_dai *dai;
-+
-+	dai = devm_kzalloc(afe->dev, sizeof(*dai), GFP_KERNEL);
-+	if (!dai)
-+		return -ENOMEM;
-+
-+	afe_priv->dai_priv[MT8192_DAI_ETDM_OUT] =
-+		devm_kzalloc(afe->dev, sizeof(struct mtk_afe_etdm_priv),
-+			     GFP_KERNEL);
-+	if (!afe_priv->dai_priv[MT8192_DAI_ETDM_OUT])
-+		return -ENOMEM;
-+
-+	list_add(&dai->list, &afe->sub_dais);
-+
-+	dai->dai_drivers = mtk_dai_etdm_driver;
-+	dai->num_dai_drivers = ARRAY_SIZE(mtk_dai_etdm_driver);
-+	dai->dapm_widgets = mtk_dai_etdm_widgets;
-+	dai->num_dapm_widgets = ARRAY_SIZE(mtk_dai_etdm_widgets);
-+	dai->dapm_routes = mtk_dai_etdm_routes;
-+	dai->num_dapm_routes = ARRAY_SIZE(mtk_dai_etdm_routes);
-+
-+	return 0;
-+}
-diff --git a/sound/soc/mediatek/mt8192/mt8192-reg.h b/sound/soc/mediatek/mt8192/mt8192-reg.h
-index b9fb80d4afec..f01fcbb4fd7e 100644
---- a/sound/soc/mediatek/mt8192/mt8192-reg.h
-+++ b/sound/soc/mediatek/mt8192/mt8192-reg.h
-@@ -3126,6 +3126,54 @@ enum {
- 
- #define AFE_MAX_REGISTER AFE_SECURE_MASK_TINY_CONN7
- 
-+/* MT6983 */
-+#define AFE_CONN62                                     0x1410
-+#define AFE_CONN63                                     0x1414
-+#define AFE_CONN64                                     0x1418
-+#define AFE_CONN65                                     0x141c
-+#define ETDM_OUT1_CON0                                 0x1454
-+#define ETDM_OUT1_CON1                                 0x1458
-+#define ETDM_OUT1_CON2                                 0x145c
-+#define ETDM_OUT1_CON3                                 0x1460
-+#define ETDM_OUT1_CON4                                 0x1464
-+#define ETDM_0_3_COWORK_CON0                           0x18b0
-+#define ETDM_0_3_COWORK_CON1                           0x18b4
-+
-+/* ETDM_OUT1_CON0 */
-+#define ETDM_OUT_EN_SFT                                0
-+#define ETDM_FMT_SFT                                   6
-+#define ETDM_FMT_MASK_SFT                              (0x7 << 6)
-+#define ETDM_BIT_LENGTH_SFT                            11
-+#define ETDM_BIT_LENGTH_MASK_SFT                       (0x1f << 11)
-+#define ETDM_WORD_LENGTH_SFT                           16
-+#define ETDM_WORD_LENGTH_MASK_SFT                      (0x1f << 16)
-+#define ETDM_CH_NUM_SFT                                23
-+#define ETDM_CH_NUM_MASK_SFT                           (0x1f << 23)
-+#define ETDM_RELATCH_DOMAIN_SFT                        28
-+#define ETDM_RELATCH_DOMAIN_MASK_SFT                   (0x7 << 28)
-+/* ETDM_OUT1_CON1 */
-+#define ETDM_INITIAL_COUNT_SFT                         0
-+#define ETDM_INITIAL_COUNT_MASK_SFT                    (0x1f << 0)
-+#define ETDM_INITIAL_POINT_SFT                         5
-+#define ETDM_INITIAL_POINT_MASK_SFT                    (0x1f << 5)
-+#define ETDM_LRCK_RESET_SFT                            15
-+#define ETDM_LRCK_RESET_MASK_SFT                       (0x1 << 15)
-+/* ETDM_OUT1_CON4 */
-+#define ETDM_OUT_FS_TIMING_SEL_SFT                     0
-+#define ETDM_OUT_FS_TIMING_SEL_MASK_SFT                (0x1f << 0)
-+#define ETDM_OUT_CLOCK_SOURCE_SEL_SFT                  6
-+#define ETDM_OUT_CLOCK_SOURCE_SEL_MASK_SFT             (0x7 << 6)
-+#define ETDM_OUT_INTERCONN_EN_SEL_SFT                  24
-+#define ETDM_OUT_INTERCONN_EN_SEL_MASK_SFT             (0x1f << 24)
-+/* ETDM_0_3_COWORK_CON0 */
-+#define ETDM_OUT0_SLAVE_SEL_SFT                        8
-+#define ETDM_OUT0_SLAVE_SEL_MASK_SFT                   (0xf << 8)
-+#define ETDM_OUT1_SLAVE_SEL_SFT                        20
-+#define ETDM_OUT1_SLAVE_SEL_MASK_SFT                   (0xf << 20)
-+/* ETDM_0_3_COWORK_CON1 */
-+#define ETDM_OUT0_INTERCONN_MUX_SEL_SFT                25
-+#define ETDM_OUT0_INTERCONN_MUX_SEL_MASK_SFT           (0x1 << 25)
-+
- #define AFE_IRQ_STATUS_BITS 0x87FFFFFF
- #define AFE_IRQ_CNT_SHIFT 0
- #define AFE_IRQ_CNT_MASK 0x3ffff
++MODULE_DESCRIPTION("SK Hynix HI1336 camera sensor");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
