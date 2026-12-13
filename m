@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150893;
-	b=dAIBoxtIj1WKhGmvw59oqMgM+c0zVI+Z43S/bq4s+RRPAIVsMDnbBjZst8w8gmm9nKVu
-	 rY3skjYBuUqV67LnmEqAeCfd3rxcSXw4LXtq77Z9qItuaywcMhb2zE7IRoUIrRPUQOMZI
-	 BDIhM7Ak0Gnw848s4bMLJnxJQl8ApIeAN6n39ZeeiSw87Nr482tkM4SKfw31SkOejzJQk
-	 QvYDaxxwWNxrmF7uyaP6BGeoAedsOhDz25uVaA+UHC9cYBFv9oeXhJWx9xtAymi27zNB0
-	 EQagtUTFxxqpUsXp7icxGp6EFkDp0vQDynVHrspf9LHBucZLtXtCc3ygMvHur+OIsTQ==
+	b=S8x/g83PVkczmAmjQ+9xaLROqgdgLc0dkhsVICF/bcffOn9SNkYC+gXcQqeW6YvH7oPN
+	 fVP4x45R9uXEEADlUMuUWH+r4WugE6BWzNYkaEd+g0ljxYECC99JSteeLV90pkBCx/jh+
+	 cFUcE2DKOqO08RHNSVv8Y1ICZ672/w676MZ3sPF17EAukz87k2dpV4RN5vSaxNnjdLTh4
+	 UwESKzzS0ZJ3F57QvGfSwTe4jQLzaXevmzeag+GjFhOgQnaSgBQ614KfTDQ7HRfhf5ZgS
+	 /KslaQjxs9m+/mGbarmB8SpeBW6gM7xm5cEh8fJ30OYjkhTztBJ44lwjapu5rt+anHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150893;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
-	b=ECqDY0XUJhcuRNlq98mhVekS+UtmH8qFXa1mFzhq/s5zNuEQ1B1lXxC4c37P53n9ewGW
-	 w1e7DspIgPqOgtRtIgknpvOY8xQUoyhdQ8aPPnC/jljT9i8ZWtqNncMaw21vkKruBclPI
-	 87va9aXz92OhFE/9jRiIkSi/B0UCOZGmn9fDL3iLOFb//OgV0yO9rnFSNStkqY/AP13Hj
-	 vwhcXVJ2mYyZhAw47IDPdTn39oPDQgHPBVi0ZaptnBwVXVfk5+IKq33nj/Nex8hdlOube
-	 xa8O7RH7TJlGs0ZUXu8jsq9x2d17WqwDXQd+2m1Lo2TlYwD2HlI+lTgHR4yKYkQe7/g==
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	b=P9Wj8h3Nfr42WzjrAZTFN2PBAc8SaYatGfnf2zGXXR3rDwmAw/NhU+Qo8mStYs6KwLUs
+	 J+lZo9Y5M6Qk3cwebh7x1MDiZBuTwHFo0sxDphq3NR6SSE0fN0HHGE3QibV5DH2/Cu/4C
+	 QuQBeMwltlHLDyMwFhS8GKmwuYHfNxL3PyQOJtzagA1L91pnHZ/Ykyg5OweXZOjTG0UhK
+	 dONVLnDYBHQFdEQyKxzJZd3ihvoRV6Qw1xKcjhn9b1hNT0MnLQ0g4SMXZPL7mrneQQwYV
+	 V6/AhkYHk7SXhKJJy2Icy/Ai8VxwLp4umjClOC3F+1VYS0mmCFfxyhOcfIsQddQgyXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsvJNqAH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DK/yzJwn";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B096079EF5;
-	Sun, 13 Dec 2026 08:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8273860A5BC8;
+	Sun, 13 Dec 2026 08:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsvJNqAH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK/yzJwn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150892;
-	b=tsmz2xHjN5dRCbqvDNar3LIl4g0M4SGOqKvFuI9oi+BIOhPOQ7DQ4WevNPwLYtaJqoh6
-	 WCeZhOtjlD6g2Ef4EMjK94vIIoxMkxyH/JklnEGioO1fPeXtDwfl9uXF/FScuNJ2VBcQF
-	 FJQUGKGWzRNJfbmWgl5umTTV5jo1llAZWo1LFTZuZVJ7UWhQoCae25JA/loAkJNAulAh/
-	 jAmS+HJgqEostRAm2orgCq9+69r6CUCx9LEFJXNM3DAUa/D5iyL0+SxpWTTS2AyVz9JmH
-	 XManrC7pRFiTeXovXNrHyrJwT5nUjRNpnS8DeMKCBBMHH7a8ibrRQAvea09i1+6OTlg==
+	t=1797150893;
+	b=S6AvrEux/DTaGekw3NCS6RiyinQIksqOmT/9X8LWmKCodJwG14FMR+DaFvx3ftD5uHgH
+	 EDN3v7ESA59ntHk2GDDOsYvOOWzbqChusDZvO0MI+HBnGexPcazBfNZmra45UwQQPHmMp
+	 q/i/yyeOmoFPfGtuIhYBfGZn6X5dRkf41lSaq+LCBTBGQir/hkku6M8gTqKpBI/Kpjbyh
+	 fO6Cs9yOa9VPe+gfx2jPRuSx+cDclB1QGHxy/u3LyKg5lwHh7O2rbvSQeDInbFBFGfes6
+	 PC9Wwf+bvHtkJO/nRuloEPC2i8wlgr/2qLqlvIrVH3pQh4gRyZtL9cVyM2RrdAUrISQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150892;
+	c=relaxed/relaxed; t=1797150893;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
-	b=xJRGGOH1ElLcnPMTDpsVGdWEU3iGLj5H/+SbrtBvbYNyg3/xqvoJMXbDF9PF03rnuhAn
-	 GtFv0JVmGAGBLAPzz0h/Be154JVagtw/bO+96VoTJrUiOKfoXzQaDmN3q7yssDV1D3gp2
-	 0D3vDUtED3tqgwIaWzD5zDeiZ3YrwLoFe0K9VbziwpYAckaAg9oA86ac90gXNYtUuMOlT
-	 9+5RLA5PUS8DL/mBmRIaGNpuPgD0g1KZ+sF+Jw4ZCahQFTizSPBenMkibbZXxTdZOPAiW
-	 ziJE6rPMm5/uc4t+fspfd7DcPF/k3Kj9PGYZez5RpgT1HAITnUTglqfWhvZb8tfItxg==
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
+	b=n5uwB05SBjbLeQTYuVxb078Rco3W90lsYfKR56U554zG2Z/3/YtZY0OIeM6GJG1SL6a1
+	 5gWG3s/Awm0Y1X6cCmCoE6SM7l0OMrAOG6sBn6cEfNOoChZTvYvHGs8CMTUK+Jb8sEzoN
+	 rbeZdz3+stdC6NrMTg7IpnaCjhzOD9FalY81BOhErRtKrWh1RTK9TPKH3joEWCRWfmXCU
+	 vi5ZPXAYaUMbRhCem/Ayq97rnd/oNllxC5RbtfzUE11C+eHJ7TMXbCy8azFPMKQDN/lWA
+	 i5mxXb6l3b3g9gNN4Nde7O0AUMhuCXsT0Pdg3iovI3F9PGYBaWzQQ6U22dYR0hKyxsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 75F481F01572;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A68351F01811;
+	Sun, 13 Dec 2026 08:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150892;
-	bh=xSobzysM4fxCW1Zg2cwq6ERRNeumS4YfngK6rlMVfB8=;
+	s=k20260515; t=1797150893;
+	bh=l54LRnU7MEHMTiiB/eRtk+h2X32uWMh6/TCA0oBlkn4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZsvJNqAHzUCRXE8e951XjiPj9VlEVHX1VthrWGZ6Hd1FamuySylF6PMGprBT5d1XW
-	 RryP+oImTjLnKxqN/tnJ+8pP2TJZYcdeqUpLJUiFaQPHZ7n//MB+Tx9kYjIa8ZRqMz
-	 2t/xyeT3MtN+S7CjO9wG44effhjzFsmybt+AYs9+YIKGXFNQXwoarhyIZehSf9RkxR
-	 Lc1kO7EyGX7MtbemZ1w1X9E8bFjXrT464lW4vyk5xFWahAG+iywg9ZnzdR4pzi3ATD
-	 GHfXL8Ke3qKnEcxjdIdAQBqWLnK71mrkHP1lO4a/to775S7rzUWuN9zms8KVZdHiGi
-	 570kQB+jreCFA==
+	b=DK/yzJwnAOvTAfeQ9/bSxtGOYjbz2vfZfR9j2ZX5OcMZ066mmwybuuosNqydrYQgl
+	 S64Z74nu679YYmKNogJIuL9FdcVZAdC0SQpOt3slsw01RrHnC7+LXZjP5w8zhCxXNq
+	 EkqXT4zBgX+b5C/+UdqU99arVvUceOYHxq6t2LSUzowH6YFJw3N0/qHfFlbtljm4Xd
+	 w3GfP8gNTHTEt/gH1DXB6+NcsPuV/1q3PHGUlLBtbfEYH86IMunHaoQYOMRwY4oyAP
+	 3uWmdRfTr/pulgaAGAitCEf9qWi+AQ4lcaFh2bhutQ+TdlkQHJpWetNasY5LymHNjq
+	 ooLBInnQ6CdUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 04182533A1;
-	Sun, 13 Dec 2026 08:34:47 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9176253396;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:47 +0530
-Subject: [PATCH 03/11] dt-bindings: sound: Add NXP TFA9873 and TFA9874
+Date: Sun, 13 Dec 2026 14:04:42 +0530
+Subject: [PATCH 5/6] pmdomain: mediatek: mtk-mfg: Move the firmware ABI to
+ the variant
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,27 +84,37 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-audio-v1-3-686258d9d0d8@yahoo.com>
-References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-In-Reply-To: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-5-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150884; l=2267;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=6373;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=6xupCc3DowtUUqL0HFLEQtMf2v91mj+sJRM40ElM+xM=;
- b=5Bau4yHsqb4Tbu+u56uDPpSGaUb1jeY7DJ3bBu0XRQukmwsPUkeVi95qQizXk8GDWk/9xTHxb
- Efj/D5t/FhMDDOP3nyWd1ISDi8Dx9YxIh4sLtVviqWcv5n1StkDQEIu
+ bh=V03GPXKV98FeMt5/6pnTU7iJGMZvZ6TKsSmCZ+LvwUw=;
+ b=2B72ytGLcJlieIUVIZGHPwvfwcgj/ZwB1Jdc5XUg2DlzLXDhjhTGJL/2Hgg6Ggue2D0r6TXtk
+ Z7o6xYc8b3nAfVAzZKoU7M/kawwhZjLexALk48akWxsmETvpQp1hRle
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,88 +125,179 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the NXP TFA9873 and TFA9874 mono class-D speaker amplifiers. Unlike
-the TFA989x, they have no on-chip DSP. Their board settings come from an
-NXP container file, which firmware-name can name.
+Older GPUEB firmware, as on the MT6983, has a different IPI message
+format and command set, and a different shared memory layout.
+
+Move the IPI commands and the shared memory offsets to the variant data,
+and factor out sending an IPI and waiting for its reply. Also clear a
+reply that arrived after its request timed out before sending the next
+request, so that it isn't taken for the reply to that one.
+
+No functional change otherwise.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../devicetree/bindings/sound/nxp,tfa9873.yaml     | 67 ++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 72 +++++++++++++++++++++-------
+ 1 file changed, 56 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml
-new file mode 100644
-index 000000000000..6a34da1504cc
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/nxp,tfa9873.yaml
-@@ -0,0 +1,67 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/nxp,tfa9873.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..8607da69caf4 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -284,7 +284,19 @@ struct mtk_mfg_variant {
+ 	unsigned int num_regulators;
+ 	/** @turbo_below: opp indices below this value are considered turbo */
+ 	unsigned int turbo_below;
++	/** @ipi_timeout_ms: how long to wait for a GPUEB reply */
++	unsigned int ipi_timeout_ms;
++	/** @reg_freq_gpu: shared memory offset of current GPU freq in kHz */
++	u16 reg_freq_gpu;
++	/** @reg_freq_stack: shared memory offset of current stack freq in kHz */
++	u16 reg_freq_stack;
++	/** @reg_shader_present: shared memory offset of the shader core mask */
++	u16 reg_shader_present;
+ 	int (*init)(struct mtk_mfg *mfg);
++	int (*init_shared_mem)(struct mtk_mfg *mfg);
++	int (*read_opp_tables)(struct mtk_mfg *mfg);
++	int (*power_control)(struct mtk_mfg *mfg, bool enabled);
++	int (*set_oppidx)(struct mtk_mfg *mfg, unsigned int opp_idx);
+ };
+ 
+ static inline struct mtk_mfg *mtk_mfg_from_genpd(struct generic_pm_domain *pd)
+@@ -307,7 +319,7 @@ static unsigned long mtk_mfg_recalc_rate_gpu(struct clk_hw *hw,
+ {
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_core_hw);
+ 
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_GPU) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_gpu) * HZ_PER_KHZ;
+ }
+ 
+ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
+@@ -315,7 +327,7 @@ static unsigned long mtk_mfg_recalc_rate_stack(struct clk_hw *hw,
+ {
+ 	struct mtk_mfg *mfg = container_of(hw, struct mtk_mfg, clk_stack_hw);
+ 
+-	return readl(mfg->shared_mem + GF_REG_FREQ_OUT_STK) * HZ_PER_KHZ;
++	return readl(mfg->shared_mem + mfg->variant->reg_freq_stack) * HZ_PER_KHZ;
+ }
+ 
+ static const struct clk_ops mtk_mfg_clk_gpu_ops = {
+@@ -420,6 +432,33 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ 	return 0;
+ }
+ 
++/* Send @msg on the gpufreq channel and wait for the reply to land in rx_data */
++static int mtk_mfg_ipi_xfer(struct mtk_mfg *mfg, void *msg)
++{
++	struct device *dev = &mfg->pdev->dev;
++	unsigned long wait;
++	int ret;
 +
-+title: NXP TFA9873 and TFA9874 Audio Amplifiers
++	/*
++	 * A reply that arrived after a previous request timed out has already
++	 * completed rx_done: don't take it for the reply to this one.
++	 */
++	reinit_completion(&mfg->gf_mbox->rx_done);
 +
-+maintainers:
-+  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
++	if (ret < 0) {
++		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
++		return ret;
++	}
 +
-+description:
-+  The TFA9873 and TFA9874 are mono class-D speaker amplifiers with an
-+  integrated boost converter and current and voltage sensing, and no
-+  on-chip DSP. They are controlled over I2C and receive audio over TDM.
-+  The board specific settings are loaded from an NXP container file.
++	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done,
++					   msecs_to_jiffies(mfg->variant->ipi_timeout_ms));
++	if (!wait)
++		return -ETIMEDOUT;
 +
-+allOf:
-+  - $ref: dai-common.yaml#
++	return 0;
++}
 +
-+properties:
-+  compatible:
-+    enum:
-+      - nxp,tfa9873
-+      - nxp,tfa9874
-+
-+  reg:
-+    maxItems: 1
-+
-+  reset-gpios:
-+    maxItems: 1
-+
-+  vddd-supply:
-+    description: Digital supply (1.8 V)
-+
-+  firmware-name:
-+    maxItems: 1
-+    description:
-+      Name of the NXP container file holding the board settings, if not
-+      tfa98xx.cnt.
-+
-+  '#sound-dai-cells':
-+    const: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - '#sound-dai-cells'
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        amplifier@35 {
-+            compatible = "nxp,tfa9874";
-+            reg = <0x35>;
-+            reset-gpios = <&pio 69 GPIO_ACTIVE_HIGH>;
-+            sound-name-prefix = "Speaker 35";
-+            #sound-dai-cells = <0>;
-+        };
-+    };
+ /**
+  * mtk_mfg_send_ipi - synchronously send an IPI message on the gpufreq channel
+  * @mfg: pointer to this driver instance's private &struct mtk_mfg
+@@ -434,20 +473,13 @@ static int mtk_mfg_eb_off(struct mtk_mfg *mfg)
+ static int mtk_mfg_send_ipi(struct mtk_mfg *mfg, struct mtk_mfg_ipi_msg *msg)
+ {
+ 	struct device *dev = &mfg->pdev->dev;
+-	unsigned long wait;
+ 	int ret;
+ 
+ 	msg->magic = mfg->ipi_magic;
+ 
+-	ret = mbox_send_message(mfg->gf_mbox->ch, msg);
+-	if (ret < 0) {
+-		dev_err(dev, "Cannot send GPUFreq IPI command: %pe\n", ERR_PTR(ret));
++	ret = mtk_mfg_ipi_xfer(mfg, msg);
++	if (ret)
+ 		return ret;
+-	}
+-
+-	wait = wait_for_completion_timeout(&mfg->gf_mbox->rx_done, msecs_to_jiffies(500));
+-	if (!wait)
+-		return -ETIMEDOUT;
+ 
+ 	msg = mfg->gf_mbox->rx_data;
+ 
+@@ -624,7 +656,15 @@ static const struct mtk_mfg_variant mtk_mfg_mt8196_variant = {
+ 	.regulator_names = mtk_mfg_mt8196_regulators,
+ 	.num_regulators = ARRAY_SIZE(mtk_mfg_mt8196_regulators),
+ 	.turbo_below = 7,
++	.ipi_timeout_ms = 500,
++	.reg_freq_gpu = GF_REG_FREQ_OUT_GPU,
++	.reg_freq_stack = GF_REG_FREQ_OUT_STK,
++	.reg_shader_present = GF_REG_SHADER_PRESENT,
+ 	.init = mtk_mfg_mt8196_init,
++	.init_shared_mem = mtk_mfg_init_shared_mem,
++	.read_opp_tables = mtk_mfg_read_opp_tables,
++	.power_control = mtk_mfg_power_control,
++	.set_oppidx = mtk_mfg_set_oppidx,
+ };
+ 
+ static void mtk_mfg_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+@@ -724,7 +764,7 @@ static int mtk_mfg_power_on(struct generic_pm_domain *pd)
+ 
+ 	mfg->ipi_magic = readl(mfg->gpr + GPR_IPI_MAGIC);
+ 
+-	ret = mtk_mfg_power_control(mfg, true);
++	ret = mfg->variant->power_control(mfg, true);
+ 	if (ret)
+ 		goto err_eb_off;
+ 
+@@ -756,7 +796,7 @@ static int mtk_mfg_power_off(struct generic_pm_domain *pd)
+ 	struct device *dev = &mfg->pdev->dev;
+ 	int ret;
+ 
+-	ret = mtk_mfg_power_control(mfg, false);
++	ret = mfg->variant->power_control(mfg, false);
+ 	if (ret) {
+ 		dev_err(dev, "power_control failed: %pe\n", ERR_PTR(ret));
+ 		return ret;
+@@ -896,7 +936,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 		return dev_err_probe(dev, PTR_ERR(nvdev), "Couldn't register nvmem provider\n");
+ 
+ 	cell.name = "shader-present";
+-	cell.offset = GF_REG_SHADER_PRESENT;
++	cell.offset = mfg->variant->reg_shader_present;
+ 	cell.bytes = 4;
+ 	cell.np = of_get_child_by_name(dev->of_node, cell.name);
+ 
+@@ -1006,13 +1046,13 @@ static int mtk_mfg_probe(struct platform_device *pdev)
+ 		goto err_free_mbox;
+ 	}
+ 
+-	ret = mtk_mfg_init_shared_mem(mfg);
++	ret = data->init_shared_mem(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Couldn't initialize EB shared memory\n");
+ 		goto err_power_off;
+ 	}
+ 
+-	ret = mtk_mfg_read_opp_tables(mfg);
++	ret = data->read_opp_tables(mfg);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Error reading OPP tables from EB\n");
+ 		goto err_power_off;
 
 -- 
 2.56.1
