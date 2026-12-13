@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797158186;
-	b=qDTI+qFR2qWr6+3ro2WA2W3lmXY1QRWO2TUauWtkcKjUPFOq2AaEOl2J4uYJh4UuNGGN
-	 DjvHCDB2ZLSs0ltUloyKYuskAnMmwYLckXJYlKCrh1+hNPC+nzUdRaam+jqlKG5YHCbCM
-	 mP7Gr9hrFtq95crwnsmzS15xO0nonDjKjWFevJ37udlGbDFvWXMS9hFoN+JfVQqhtI08C
-	 9zD08ACGle92bO1P4/6vJYLM6F5PVIC9dYzdufOYdLR3XkTJ/cLe1NHjjCg71r8ea4Ftz
-	 LeX6OXgQ/Zdv4km8kU0FNF0C3cyK6BUPhE9t8gsw9LEE+vZ4exBRMV34VXFH0HAb4sA==
+	t=1797158337;
+	b=ETvgKYWi7abTh95V/v6DbEKzg9kNV+Am5mjg8nRFePhVTBzlhyGboQKwMu4GNbDjpwkX
+	 Jj3PCRWThWC5rSS0i27vdD5QQ+Tr5fINV6h2klauOFfeDjpVzUNu1y32X7iBE+OTfOB39
+	 XWhDikaxFlx5COV/86WLx5ua4ymBHWENNxVNskr1HO2jXD2389U+OOn9xr8w3hLsqPFTa
+	 oxnHD4mKM1x9S1Jgt5u4JTVGpDvaRjl2ldatI9ziyRj0uFFhGQv/ZZzvVlY43bytgJn4u
+	 CDA9e1QjbJCaiwQQuBDYrp54DCCLXzU4Hd6lh7kaarEhwJsX7SwK1QSHkhGNg1h/4xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797158186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797158337;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e4Dfk3LxtdFIn9YeMnPeHX8RDH2EUFGstUo4/v1sRQ0=;
-	b=C6pMM9igB1pD4cm3F148E+aHgzkFg1N6RT6OpLZK41OdlgWw8kw5y/323JC6ZhXQI2EE
-	 dW+UoaBnM0NboRlU28Lgt0KcOIXgc+texuPcRQvh6XdnNYAGtzAa3ED/7ZZTwbg2I/bp4
-	 xEcJ39um/nd2e6fGyxQlW/dl4lj6BLqWMPN0BmlmgElgI29o1PNFzot8XGPk4Dp6r8oxJ
-	 Vs10/0jQUZKWcFUXoicJQcRitNndoh9c8eWuJDQJi1Uaa2sI+xwBBljfbKHk3xXHDKBsu
-	 7NZDLYaF2/f7yk8SeDOF9xOW8lIu2toPsyd6OzGgTxTm3w3twHLUZe4y+jL3CcKyu6A==
+	bh=vFgyrwigBORpuJ4FYBO/mKJKJ68zsMtS0WcFHj5Bp+s=;
+	b=kHPKLhK/qtnE407KDzZluRaYULHZNaAYQvLB8hSea3V1dBVtfmlJ4foAIHE/7lQVcvt0
+	 YpuhIJUd4WXh8v5J4+1zNrtdw1UH8GHtEdDIqMjdELStis/1kMqEIy7CnqdSvb43CkdVt
+	 L3yRAWF1rD0NKMu37Ut1hE/sR2VQK/sD0dk79/B93s2QWPj7Lw4CZ1UZDPnAjaVIrKdP+
+	 fjN2PgU7rGCFpvWFkssKrjUod70Lc8gfkH7JDUktiuykX1/sMwFfV/53T7X0bdnteb+iD
+	 ualWUSpTdiSDeXyd1kfMkF2p2tSOeLMsAlc8G3Krf7kU524F8jvZ4/oJKhp9EGr1ZkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGoaZ6RB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BANp/7lu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E9A606A682;
-	Sun, 13 Dec 2026 10:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E543A606A31D;
+	Sun, 13 Dec 2026 10:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGoaZ6RB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39F81F00936;
-	Sun, 13 Dec 2026 10:36:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BANp/7lu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383F31F01562;
+	Sun, 13 Dec 2026 10:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158186;
-	bh=e4Dfk3LxtdFIn9YeMnPeHX8RDH2EUFGstUo4/v1sRQ0=;
+	s=k20260515; t=1797158336;
+	bh=vFgyrwigBORpuJ4FYBO/mKJKJ68zsMtS0WcFHj5Bp+s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MGoaZ6RBfi0WKtSvP2tI6yi8IDheUF2B0c+7xNlIQn337DM22zNrfqPZBRxjkaZAj
-	 xscc/l8toEYFJUCv/MoKUldXVZgHIjWfPBAf6LWFokiHMNZ4ZbnFq3l+klLwsi0enD
-	 rvvf+b/2tnuhSSwQGQR8nPEYX4YwyfKv8CUFvzky38aNZDHLXgVSB0RFPvuUNunvGZ
-	 9fcA6iqilEqK8QVQZhXGZ1blBooVJa4sYDjo3u8bEGBr/bwOvmW8ddQw0s56HqAn18
-	 snXTV6SHKH05HdbdlM8jyWwiAA5jJ2JnrDKPjn1ricrxDS9YpIGYJTA9SJDQspB58b
-	 bK/1rVZmq7Bgg==
-Message-ID: <sashiko-outbox-266639@kernel.org>
+	b=BANp/7lusJ3bna7Vze/4uII+GsDxnRWtrxbMVJXg8ZkJWVV4F1qCAVYcd6SET66go
+	 VyC0EpRxvyhmJ7nZGNmnB6EROhtYUBrx00tKg7sYleJjghYcN7O9TrjTy8U0k04HPU
+	 zhY7GwHtf6qXN90DwKFxAMSWN5EPh/9xSPjU10s+1YIJ6Np/HS+tRdndqgZkGNqBHi
+	 h/VU+CG25kjA9ji4FsAb6hSinJlGP9nkI9Yg/zkZ0GDYTBRShFPOU4O3GlG7L0XQYa
+	 tJ9sKjsoj2ouFqpsU5csU5gil8AhMAwWLlya58TBe+kGvKQDArj5NSmElgFDU8xZxj
+	 kStpWYF9kV9tA==
+Message-ID: <sashiko-outbox-266641@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] arm64: dts: qcom: sc8180x: Use the x1 PHY layout
- for PCIe0
+Subject: Re: [PATCH 11/11] ASoC: mediatek: Add MT6983 sound card
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roman Linev" <admin@mswin.me>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261213102620.872440-1-admin@mswin.me>
-References: <20261213102620.872440-1-admin@mswin.me>
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-audio-v1-11-686258d9d0d8@yahoo.com>
+References: <20261213-aries-audio-v1-0-686258d9d0d8@yahoo.com>
+ <20261213-aries-audio-v1-11-686258d9d0d8@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,62 +60,146 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:36:25 +0000
+Date: Sun, 13 Dec 2026 10:38:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: bare SM8150 compatible omits SoC ID and
-  swaps PHY tuning
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: mediatek: unconstrained FE playback rate mismatches 48
+  kHz ETDM BE
+- [Medium] ASoC: mediatek: missing default CBC_CFC clock-provider on
+  ETDM_OUT_BE
+- [Medium] ASoC: mediatek: mt6983_capture_startup() aborts on positive
+  constraint return
+- [Low] ASoC: mediatek: mt6983_has_link() matches disabled DT child
+  nodes
 --
 
-commit 29cbfb13bf245492a8ac36a0ea250624444d293a
-Author: Roman Linev <admin@mswin.me>
+commit eddd9f60f8b22647092b84d3920e8b81324f7532
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-arm64: dts: qcom: sc8180x: Use the x1 PHY layout for PCIe0
+ASoC: mediatek: Add MT6983 sound card
 
-This commit changes PCIe0 on SC8180X to use a single lane and switches its
-PHY node to the SM8150 Gen3 x1 QMP PCIe PHY compatible.
+This commit adds the ASoC machine driver for MediaTek MT6983 boards with
+ETDM speaker amplifiers and optional MTKAIF microphone capture.
 
-Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84=
-443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sa8195p-pcie.dtsi#L175-L183
-
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/=
-qcom/sc8180x.dtsi
-> index bbdca7d0e4e4f..0396ba615c068 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediate=
+k/mt8192/mt6983-sound.c
+> new file mode 100644
+> index 0000000000000..acd01b209c337
+> --- /dev/null
+> +++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
+> @@ -0,0 +1,199 @@
 
 [ ... ]
 
-> @@ -1806,7 +1806,7 @@ pcie0_port0: pcie@0 {
->  		};
-> =20
->  		pcie0_phy: phy@1c06000 {
-> -			compatible =3D "qcom,sc8180x-qmp-pcie-phy";
-> +			compatible =3D "qcom,sm8150-qmp-gen3x1-pcie-phy";
+> +static int mt6983_capture_startup(struct snd_pcm_substream *substream)
+> +{
+> +	int ret;
+> +
+> +	ret =3D snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_P=
+ARAM_RATE, 48000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_P=
+ARAM_CHANNELS, 1);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return snd_pcm_hw_constraint_minmax(substream->runtime, SNDRV_PCM_HW_PA=
+RAM_BUFFER_BYTES,
+> +					    0, SZ_64K);
+> +}
 
 [Severity: Medium]
-Should pcie0_phy keep an SC8180X-specific compatible instead of using a
-bare qcom,sm8150-qmp-gen3x1-pcie-phy?
+Should these checks test ret < 0 instead of ret, and should this function
+return 0 on success?
 
-Per Documentation/devicetree/bindings/writing-bindings.rst, SoC devices
-should carry a SoC-specific compatible so the driver can distinguish the
-hardware later without breaking DT ABI compatibility.
+snd_pcm_hw_constraint_single() and snd_pcm_hw_constraint_minmax() call
+snd_interval_refine(), which returns 1 whenever the interval is narrowed.
+Since the rate interval starts unconstrained on open, the first call
+always returns 1 and skips the channel and buffer-size constraints.
 
-In drivers/phy/qualcomm/phy-qcom-qmp-pcie.c, qcom,sm8150-qmp-gen3x1-pcie-phy
-also binds to sm8250_qmp_gen3x1_pciephy_cfg.  Beyond switching to the v4 x1
-register layout, that replaces all SC8180X TX, RX, PCS, and PCS_MISC init
-tables with SM8250 tuning values, including equalizer and preset settings.
+As a result, Capture_1 exposes 1 to 4 channels from UL1 instead of mono,
+and returning 1 instead of 0 also skips soc_link_mark_push() in
+snd_soc_link_startup().
 
-Since only Gen2 x1 was tested, swapping those analog and equalization tables
-risks signal integrity issues or Gen3 link-training failures on SC8180X
-PCIe0.
+[ ... ]
 
-Consider adding an SC8180X x1 compatible to
-Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml,
-paired with an SC8180X x1 qmp_phy_cfg or with
-qcom,sm8150-qmp-gen3x1-pcie-phy as a fallback once Gen3 tuning is verified.
+> +static struct snd_soc_dai_link mt6983_dai_links[] =3D {
+> +	[MT6983_PLAYBACK1] =3D {
+> +		.name =3D "Playback_1",
+> +		.stream_name =3D "Playback_1",
+> +		.trigger =3D {SND_SOC_DPCM_TRIGGER_PRE,
+> +			    SND_SOC_DPCM_TRIGGER_PRE},
+> +		.dynamic =3D 1,
+> +		.playback_only =3D 1,
+> +		SND_SOC_DAILINK_REG(playback1),
+> +	},
+> +	[MT6983_PLAYBACK12] =3D {
+> +		.name =3D "Playback_12",
+> +		.stream_name =3D "Playback_12",
+> +		.trigger =3D {SND_SOC_DPCM_TRIGGER_PRE,
+> +			    SND_SOC_DPCM_TRIGGER_PRE},
+> +		.dynamic =3D 1,
+> +		.playback_only =3D 1,
+> +		SND_SOC_DAILINK_REG(playback12),
+> +	},
+
+[Severity: Medium]
+Can Playback_1 and Playback_12 end up running at a different sample rate
+than ETDM_OUT_BE?
+
+DL1 and DL12 advertise MTK_PCM_RATES (8 to 192 kHz) and connect directly
+to ETDM_OUT1 without an ASRC, while mt6983_etdm_hw_params_fixup() forces
+ETDM_OUT_BE to 48 kHz and only enables APLL2.
+
+Without dpcm_merged_rate =3D 1 or a 48 kHz startup constraint, opening
+playback at 44.1 kHz programs a mismatched memif rate and distorts audio
+instead of letting userspace resample cleanly.
+
+> +	[MT6983_ETDM_OUT] =3D {
+> +		.name =3D "ETDM_OUT_BE",
+> +		.no_pcm =3D 1,
+> +		.playback_only =3D 1,
+> +		.ignore_suspend =3D 1,
+> +		.be_hw_params_fixup =3D mt6983_etdm_hw_params_fixup,
+> +		SND_SOC_DAILINK_REG(etdm_out),
+> +	},
+
+[Severity: Medium]
+Does ETDM_OUT_BE need a default dai_fmt with SND_SOC_DAIFMT_CBC_CFC?
+
+In mtk-soundcard-driver.c, set_dailink_daifmt() preserves the existing
+clock-provider bits when the optional mediatek,clk-provider DT property
+is omitted.  If a board DT sets dai-format alone, those bits stay 0 and
+tfa9873_set_fmt() fails card binding with -EINVAL.
+
+Initializing .dai_fmt =3D SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_CBC_CFC
+would keep the optional binding property working.
+
+[ ... ]
+
+> +static bool mt6983_has_link(struct device_node *np, const char *name)
+> +{
+> +	const char *link;
+> +
+> +	for_each_child_of_node_scoped(np, child)
+> +		if (!of_property_read_string(child, "link-name", &link) &&
+> +		    !strcmp(link, name))
+> +			return true;
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Should this use for_each_available_child_of_node_scoped() instead?
+
+parse_dai_link_info() in mtk-soundcard-driver.c skips disabled child
+nodes, so a board DT that marks an inherited ADDA_IN_BE node disabled
+would still expose Capture_1, an unconfigured ADDA_IN_BE bound to
+COMP_DUMMY(), and the Internal Mic Switch control.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213102620.8724=
-40-1-admin@mswin.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-audi=
+o-v1-0-686258d9d0d8@yahoo.com?part=3D11
