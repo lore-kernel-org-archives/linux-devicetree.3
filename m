@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797156281;
-	b=NDcXetup62zMgNzkLnGC8+BNA0TYPM/MVsPjk72nXNK/Zk2GAjWvmdpVsQh1PUcErz+U
-	 8Sg6uJWX816H5hRlYZ6h87PG5Ehw/mNw/xd3RfHiXw69ezjnyFpvBnr6jEzSD4GWDqN47
-	 63xHVMarDPTEG2rUqMyV8RgteFePEPeOH8TNYJMw2Zx0Y8hOhGH8AQFRUvhX6f7A1hfDY
-	 NjFIcTiz0E1OW/cmedJBAIa/uV4j4PUATSGrtR071gARC6YAH8bGkplk7kmQkW8s/061S
-	 kH9PlLpYWLKOCx8XO0GwKgFJd3qnKmqswouKdRVXMsyXzwQuE0ACZ/SiK67yiXDSPvA==
+	b=oBwh758LI+E48R6X9qKwcUjdU+6jpn+whRUqzWaE22H4C5mZvMXVHHaSd3YsyZH/LIgA
+	 tdUbD9b3mhzNyHBSk19qj28uM8iRILZNq9LOMk3KMyl6nvGLTZTtRdv0ugo9vS40wmfIv
+	 jeYI6VLkS3+VsRskJO7j91DPUPdCFiCqdm8kAWwaHd/Ikw2XSRcBG2uFiJcEn3+NNwm5A
+	 3AFPT3dIqytQGNsDZzleYkqhUfc17VbQtmH21Agd/42/PXkQ0bgwjN59atOL14N5TxN4w
+	 FGL0lxqQ9lcVmVbe5aN96toQJ9YtY+4AfjVOnNR9TKW+4Nmg4gHBrL+gn4FyJcXkp5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797156281;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0cA1VWAX1My7JSLOOhiNWqbJXn7EwlsboAx1kI8Zy58=;
-	b=vLU3OaoxNhfMDns0xjPU8xi/Ps1+CCrraDWBiiAhdTHSZ9Gun8538K7KmFN4r/MhGgJ3
-	 9RmckbHAGnTG3LfuPPEZX5T8MoUUIF/baCD2EAslKBSDh6NCLd1kwRixLzE3ZPmISCl8Z
-	 j9SaGZeboSYxQpiZT94nDFm3awEX6lryGXIoa2CMjsVG5OwQm90WtCMIy8PagCR3Z4cb6
-	 vaKtACE0iCeQKZqaUgcn5LrVp1IwlSzUkbOXpJ1yNeBz2+uy1fLFQCkH9Bgk/R/ws9hqE
-	 iGLSkBfkmFXM4gkHnivIwyqu5A+QVPMPKXK3Nt6/U8e0cM1hJcV7sdPoi2yrkccHUgg==
+	bh=qMDpnnqRF+ht50YxV22f3zS0QiOXejjSt22GQIJcDZA=;
+	b=SDIRRn0pgeOuCFGC2jHvqO7/5so89JXeMkwhSaHJ1touJIpXwRhhBkjkzRikqn02ej2v
+	 frBmtRRfGOD7pgCahbVDYe1DK7fbGUvm6whbDnRtyuMs6MFb4T75YHn27Z4djsQVJuIPQ
+	 1zhk5luoheN4jjPf/LWSNZDjDoofWCFrlAxuLwFTt//N06+bBf0MeocrRsPld9wO6JqWF
+	 MYx0sSLU27CAgPsKnTb5FEyxz6HFcrKMV2HtvrOd9vzsPQ1oNvsAYwdEwxCF2tBqJF/Ew
+	 pdxnmJXn0cqHRuJbHon3PfCp0xfjJnV+WXJwOubqNTi8ukw3ior+FCmvdBTBNQnmHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2551660A6F4F
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2551660A6F4F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7F960A261F
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7F960A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23298085e9.2
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:39 -0800 (PST)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so3506385e9.0
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:41 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156278; x=1797761078;
+        d=1e100.net; s=20260707; t=1797156280; x=1797761080;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0cA1VWAX1My7JSLOOhiNWqbJXn7EwlsboAx1kI8Zy58=;
-        b=zAp2CRpZ5r50bMZPw+RY6UPFCzWoF1FFE/mn8hh5H905JlaYKFlFk9wcwLUe0ic6yU
-         IfD71g2UKvkIFXf1kxPSS87dtwWuPSIYR6r+cz02aojBP6rqg6MXDJbLeaOLKYXzJLZJ
-         4B6uWPFyRWsj9Bxrb/dvCEQ/ARcUefmRGKzFDlubPp6SXFcdeveE+C0W24x4bW22K3mF
-         dLmQPoYIcK1o1Sjg6zUYESF085QriQu7FMy0jGq5O42Eh+m2CeS5qyfdYv07LLUqr2wD
-         l7gjwJKT6K1jGgoR8e2XX3YwcFbB6aTinjAKiZLKUwx+DB/r1O7OdOrLBLR+MT0UCulH
-         kdjw==
-X-Forwarded-Encrypted: i=1; AL+hErHk1if6qL6QsiPg2MtQnCXAk1gEl0IDvzS0msm8sllx+gnRe24qeVOj0O8DPE0mAr8dv+VstT10bFiR@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wRjbh4+P4V26o+aTX9bNFAdz1bf1gM0bjr2c8gX6LLI+k61Nd
-	mThMzJXvsDb4kR1DnhwNX1qVodPdRc1dCSyhVCOwENrlJ7Gw3/53zuqS
-X-Gm-Gg: AZFdTZctkeV9znd4f6qCq+OOnmirxNvVA+q87ptByDXwwhjp6hHUz67oHRxAWn2LB+I
-	q89zyQxGQX/GF0xDjio38HsQ9lyrWfmmEPizHHkNe4rVQV3cwKXBL0gKNCIbeabWAdgZEG7kSUQ
-	4oCwUUhcQ9g+u+AgW6ZXWw6LhKsJdvKaV4s4jnxIr8xtAr4duDyMQ+sbvLBDzKqbtJgM24oeqKO
-	VpuaVaujEwGkdRpTaeQ3McnkKmfz6SN/GNUpRr529dqa/s+fWw2lK5d7coN9qaQBJ22wlVHVuLW
-	7hm8+sKTufg1SY7Bc4uZJLsocXDcoM37i5vPCEFEO+ukAi99IbM73kpEmxJZI9so/M/3fjyFFwB
-	ezkrybxLZHmZfpgSiCq+N10gyq5TVO17g3Dmw++dX1IgE5UMVx+SCvDJTyw06nB9tJP5t0KaMYj
-	aOpyNSO0Sh5clYSzh1YqHrLqo83DlXsQrXBqlKwZvUNuYVzoDeQLRLJtvnzlNv9CKmlp/XZ3xtf
-	yLGEHE+74q9UR7wNsHgjh8XHxAL2CM1Hgsi69qJR+4PMiJCpf5JCqB/0FyJavO/31He3724OQ4q
-	tvmF2WFgLWjxCudNrsOdEc2n/+qNBsxO67McxgUPLNsrLHqYRAjSjmgxtF4JgbGTQB8WNMH/AsG
-	ja6KG6ikKTCfbAoZopS8qIuxf
-X-Received: by 2002:a05:600c:4513:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bc368c02acmr58431775e9.31.1797156278542;
-        Sun, 13 Dec 2026 02:04:38 -0800 (PST)
+        bh=qMDpnnqRF+ht50YxV22f3zS0QiOXejjSt22GQIJcDZA=;
+        b=P7tgQso1mTt3lQqYZKTSipBi4BuMIU9zxMQXAo4FyvDAywdRUGQCH7hh7nVEFyyAOV
+         TKRKabhNicdFX+kKUKBVUHCkUuiigPKN+2ETQ1FdPiZP+teaLYc7M2m93WqiCSeYynWn
+         6fZDUdJ/7B0Ak7qLpjuVyrUXSxvJIRvgEXyUC2Od4K80GGT9zGTBf7H40BgqrWfKsKUK
+         oArUc8ogr4VIK/1GxH+3HKyX+NvGBwyABLYugsChIraWo0MzVkRTYgELP7fe6IBdBjx5
+         wsVseDcAS+i8Ed1DT+C3c/kU2YxCzoywxq0R9GXfXghKQmTmDolv6sP3OTqerhsEyb2p
+         LJ0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEPu/v0+06VbLcYaI3WAxxyaPuZhnfrbJdOArHS9WCR0/PW6EXxtQ+rLDjqlEb2gO/V4y8imvEquV/7@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IGevK2bd+Tqx2V2JphcydnLKj0ZqaSuCAx/M083ZJvkaNpWwn
+	mwPIsKixd8nxcIFmpC5JbJPXVZVBpIKoG+NnrmW1SesDDBN/jveqmNSX
+X-Gm-Gg: AZFdTZdNG99OpZU0LlRuUmXxXiBAfiFmZIAqn1XD0uHZ/ehKGG7IDH197obRdNI5S6V
+	Kj6w0xgCA6O11lL12RyYh+cNmklM0Q4fjt4zw63+s3Ob5ZLaY7bDmcKTLGm+zMOYgHB4PpoJjI/
+	kCSZuopiBI/VS5B85w+yt6vwt9zX9w2mQQUVpFJra6TYZdH2pCkl4UQBqu80Rk43u5gnAj6Rguz
+	RUr+LOKn3YGJ36x4exwYdXUH8zYevhF6RZ5HRzX8fR9uSRu3AoEo66gf2JjLPrmIC2RQu3hy+08
+	xxe08MOdBF7hcMOGvmb2opBE/E0VswnsStb7NEy5f/P520pQCrHvqgB6zLFZ70WT4s4GYmPrYPb
+	FjTBGdX6J3WPpRIskm/ApO1xqgVLvPBd/FOK5WZIZI5Ubd6+kNDVVaBcrxMDwRkM6qBdT7/KErp
+	p5G/39RGymZ8OA247FIqPuI0aAjEi+4yzrOGEtckYEyMTEjRHT2QrM3ozBzMwL2UNotLxe83hP/
+	8NI6LU3K5IUXNA2X0JzWKxQF+KyMoLsVtsOBMPG693N5I3ZYkHliN+Oo+2BNm2N76+JM5veqYmR
+	YnqINo5FuB3QogjcqLoS3FRMmaaDzMFkUSdHcz4trRIIn9hnqoutYoPMExzvhP+cEhiMSIKLJAG
+	a89MrzsphUC4lRgusNBlrlv5vEZBREAb4m0tBo/5fPQzExA==
+X-Received: by 2002:a05:600c:8b21:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bc3688acf9mr63675855e9.15.1797156279743;
+        Sun, 13 Dec 2026 02:04:39 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:37 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:39 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 12/22] clk: meson: t7: add the video, VPU and HDMI TX clocks
-Date: Sun, 13 Dec 2026 10:04:11 +0000
-Message-ID: <20261213100421.907799-13-tanure@linux.com>
+Subject: [RFC PATCH 13/22] dt-bindings: display: amlogic: add the T7 VPU and HDMI TX
+Date: Sun, 13 Dec 2026 10:04:12 +0000
+Message-ID: <20261213100421.907799-14-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,489 +112,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T7 peripheral clock driver does not describe the video clock tree,
-the VPU and VAPB clocks, or the HDMI transmitter clocks. A display
-driver then has to write these registers behind the clock framework.
-The framework sees the clocks as unused, shows wrong rates, and can
-gate them while the display uses them.
+The display of the Amlogic T7 has no binding. The existing
+amlogic,meson-vpu binding does not fit: the T7 HDMI transmitter is not
+the Synopsys one of the G12A, and the clocks, power domains and encoder
+routing differ.
 
-Add these clocks, so the display can set their rates and parents
-through the clock framework.
+Document the VPU and the HDMI transmitter in one node. The transmitter
+has its own register blocks, so it could instead be a separate node
+linked by a graph port; this is still open.
+
+The secure firmware selects the video encoder that feeds the
+transmitter, so the node has a phandle to the secure monitor. The VPU
+secure bit is in the system controller.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/Kconfig          |   1 +
- drivers/clk/meson/t7-peripherals.c | 415 +++++++++++++++++++++++++++++
- 2 files changed, 416 insertions(+)
+ .../bindings/display/amlogic,t7-vpu-hdmi.yaml | 179 ++++++++++++++++++
+ MAINTAINERS                                   |   1 +
+ 2 files changed, 180 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
 
-diff --git a/drivers/clk/meson/Kconfig b/drivers/clk/meson/Kconfig
-index 43de3653afc3..15f1c7086734 100644
---- a/drivers/clk/meson/Kconfig
-+++ b/drivers/clk/meson/Kconfig
-@@ -280,6 +280,7 @@ config COMMON_CLK_T7_PERIPHERALS
- 	select COMMON_CLK_MESON_REGMAP
- 	select COMMON_CLK_MESON_CLKC_UTILS
- 	select COMMON_CLK_MESON_DUALDIV
-+	select COMMON_CLK_MESON_VID_PLL_DIV
- 	imply COMMON_CLK_SCMI
- 	imply COMMON_CLK_T7_PLL
- 	help
-diff --git a/drivers/clk/meson/t7-peripherals.c b/drivers/clk/meson/t7-peripherals.c
-index 2f429ea86796..b219e2a026d0 100644
---- a/drivers/clk/meson/t7-peripherals.c
-+++ b/drivers/clk/meson/t7-peripherals.c
-@@ -9,6 +9,7 @@
- #include "clk-dualdiv.h"
- #include "clk-regmap.h"
- #include "meson-clkc-utils.h"
-+#include "vid-pll-div.h"
- #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
- 
- #define RTC_BY_OSCIN_CTRL0	0x8
-@@ -28,8 +29,19 @@
- #define DSPB_CLK_CTRL0		0xa0
- #define CLK12_24_CTRL		0xa8
- #define ANAKIN_CLK_CTRL		0xac
-+#define VID_CLK0_CTRL		0xc0
-+#define VID_CLK0_CTRL2		0xc4
-+#define VID_CLK0_DIV		0xc8
-+#define VIID_CLK0_DIV		0xcc
-+#define ENC0_HDMI_CLK_CTRL	0xd4
-+#define ENC_HDMI_CLK_CTRL	0xdc
-+#define HDMI_CLK_CTRL		0xe0
-+#define VPU_CLK_CTRL		0xe8
-+#define VAPBCLK_CTRL		0xfc
- #define MIPI_CSI_PHY_CLK_CTRL	0x10c
- #define MIPI_ISP_CLK_CTRL	0x110
-+#define HTX_CLK_CTRL0		0x11c
-+#define HTX_CLK_CTRL1		0x120
- #define TS_CLK_CTRL		0x158
- #define MALI_CLK_CTRL		0x15c
- #define ETH_CLK_CTRL		0x164
-@@ -46,6 +58,7 @@
- #define PWM_CLK_AO_GH_CTRL	0x1ac
- #define SPICC_CLK_CTRL1		0x1c0
- #define SPICC_CLK_CTRL2		0x1c4
-+#define HDMI_VID_PLL_CLK_DIV	0x204
- 
- #define T7_COMP_SEL(_name, _reg, _shift, _mask, _pdata) \
- 	MESON_COMP_SEL(t7_, _name, _reg, _shift, _mask, _pdata, NULL, 0, 0)
-@@ -1023,6 +1036,347 @@ static T7_SYS_PCLK(sys_pwm_ab,		SYS_CLK_EN0_REG3, 7,	0);
- static T7_SYS_PCLK(sys_pwm_cd,		SYS_CLK_EN0_REG3, 8,	0);
- static T7_SYS_PCLK(sys_pwm_ef,		SYS_CLK_EN0_REG3, 9,	0);
- 
-+static struct clk_regmap t7_hdmi_vid_pll_div = {
-+	.data = &(struct meson_vid_pll_div_data){
-+		.val = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 0,
-+			.width   = 15,
-+		},
-+		.preset = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 15,
-+			.width   = 1,
-+		},
-+		.sel = {
-+			.reg_off = HDMI_VID_PLL_CLK_DIV,
-+			.shift   = 16,
-+			.width   = 2,
-+		},
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hdmi_vid_pll_div",
-+		.ops = &meson_vid_pll_div_ops,
-+		.parent_data = &(const struct clk_parent_data) {
-+			.fw_name = "hdmi_pll",
-+		},
-+		.num_parents = 1,
-+	},
-+};
+diff --git a/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+new file mode 100644
+index 000000000000..748614e7fa2a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+@@ -0,0 +1,179 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/amlogic,t7-vpu-hdmi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+static struct clk_regmap t7_hdmi_vid_pll_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.mask = 0x1,
-+		.shift = 18,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "hdmi_vid_pll_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = (const struct clk_parent_data []) {
-+			{ .hw = &t7_hdmi_vid_pll_div.hw },
-+			{ .fw_name = "hdmi_pll", },
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
++title: Amlogic T7 Video Processing Unit and HDMI transmitter
 +
-+static struct clk_regmap t7_hdmi_vid_pll = {
-+	.data = &(struct clk_regmap_gate_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.bit_idx = 19,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "hdmi_vid_pll",
-+		.ops = &clk_regmap_gate_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_hdmi_vid_pll_sel.hw
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
++maintainers:
++  - Lucas Tanure <tanure@linux.com>
 +
-+static struct clk_regmap t7_vid_pll_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = HDMI_VID_PLL_CLK_DIV,
-+		.mask = 0x1,
-+		.shift = 24,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vid_pll_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = (const struct clk_parent_data []) {
-+			{ .fw_name = "vid_pll0", },
-+			{ .hw = &t7_hdmi_vid_pll.hw },
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
++description:
++  The display path of the Amlogic T7 (A311D2) SoC. The Video Processing
++  Unit (VPU) reads the OSD planes from memory, blends them and sends the
++  picture through the ENCP video encoder to the HDMI transmitter. The
++  secure firmware selects the video encoder that feeds the HDMI
++  transmitter.
 +
-+static const struct clk_parent_data t7_vclk_parents[] = {
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "gp0", },
-+	{ .fw_name = "hifi", },
-+	{ .fw_name = "mpll1", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+};
++properties:
++  compatible:
++    const: amlogic,t7-vpu-hdmi
 +
-+static struct clk_regmap t7_vclk_sel = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VID_CLK0_CTRL,
-+		.mask = 0x7,
-+		.shift = 16,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vclk_sel",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_data = t7_vclk_parents,
-+		.num_parents = ARRAY_SIZE(t7_vclk_parents),
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
++  reg:
++    items:
++      - description: VPU registers
++      - description: HDMI transmitter top registers
++      - description: HDMI transmitter core registers
 +
-+static struct clk_regmap t7_vclk_div = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = VID_CLK0_DIV,
-+		.shift = 0,
-+		.width = 8,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vclk_div",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk_sel.hw },
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
++  reg-names:
++    items:
++      - const: vpu
++      - const: hdmitx_top
++      - const: hdmitx_cor
 +
-+static struct clk_regmap t7_vclk = {
-+	.data = &(struct clk_regmap_gate_data){
-+		.offset = VID_CLK0_CTRL,
-+		.bit_idx = 19,
-+	},
-+	.hw.init = &(struct clk_init_data) {
-+		.name = "vclk",
-+		.ops = &clk_regmap_gate_ops,
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk_div.hw },
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
++  interrupts:
++    items:
++      - description: ENCP vsync
++      - description: HDMI transmitter hot plug
 +
-+#define T7_VCLK_GATE(_name, _bit)					\
-+static struct clk_regmap t7_##_name = {					\
-+	.data = &(struct clk_regmap_gate_data){				\
-+		.offset = VID_CLK0_CTRL,				\
-+		.bit_idx = (_bit),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data) {				\
-+		.name = #_name,						\
-+		.ops = &clk_regmap_gate_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) { &t7_vclk.hw },\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
++  interrupt-names:
++    items:
++      - const: vsync
++      - const: hpd
 +
-+T7_VCLK_GATE(vclk_div1, 0);
-+T7_VCLK_GATE(vclk_div2_en, 1);
-+T7_VCLK_GATE(vclk_div4_en, 2);
-+T7_VCLK_GATE(vclk_div6_en, 3);
-+T7_VCLK_GATE(vclk_div12_en, 4);
++  clocks:
++    items:
++      - description: VPU interrupt bus clock
++      - description: HDMI transmitter APB clock
++      - description: HDMI PLL, five times the pixel clock
++      - description: VPU clock
++      - description: VPU APB bus clock
++      - description: HDMI transmitter system clock
++      - description: HDMI transmitter PRIF clock
++      - description: HDMI transmitter 200 MHz clock
++      - description: HDMI transmitter audio clock
++      - description: video clock, the pixel clock
++      - description: ENCP video encoder clock
++      - description: ENCL video encoder clock, which drives the encoder timing
++      - description: HDMI transmitter pixel clock
++      - description: HDMI transmitter front end clock
++      - description: HDMI transmitter PNX clock
 +
-+#define T7_VCLK_FIXED_DIV(_name, _div)					\
-+static struct clk_fixed_factor t7_##_name = {				\
-+	.mult = 1,							\
-+	.div = (_div),							\
-+	.hw.init = &(struct clk_init_data){				\
-+		.name = #_name,						\
-+		.ops = &clk_fixed_factor_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) {		\
-+			&t7_##_name##_en.hw				\
-+		},							\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
++  clock-names:
++    items:
++      - const: vpu_intr
++      - const: hdmitx_apb
++      - const: hdmi_pll
++      - const: vpu
++      - const: vapb
++      - const: hdmitx_sys
++      - const: hdmitx_prif
++      - const: hdmitx_200m
++      - const: hdmitx_aud
++      - const: vclk
++      - const: cts_encp
++      - const: cts_encl
++      - const: hdmi_tx
++      - const: hdmi_tx_fe
++      - const: hdmi_tx_pnx
 +
-+T7_VCLK_FIXED_DIV(vclk_div2, 2);
-+T7_VCLK_FIXED_DIV(vclk_div4, 4);
-+T7_VCLK_FIXED_DIV(vclk_div6, 6);
-+T7_VCLK_FIXED_DIV(vclk_div12, 12);
++  power-domains:
++    items:
++      - description: VPU and HDMI power domain
++      - description: video input clock domain 1
++      - description: video input clock domain 2
 +
-+static const struct clk_hw *t7_vclk_div_hws[] = {
-+	&t7_vclk_div1.hw,
-+	&t7_vclk_div2.hw,
-+	&t7_vclk_div4.hw,
-+	&t7_vclk_div6.hw,
-+	&t7_vclk_div12.hw,
-+};
++  power-domain-names:
++    items:
++      - const: vpu
++      - const: vi_clk1
++      - const: vi_clk2
 +
-+#define T7_VCLK_LEAF(_name, _reg, _shift, _bit)				\
-+static struct clk_regmap t7_##_name##_sel = {				\
-+	.data = &(struct clk_regmap_mux_data){				\
-+		.offset = (_reg),					\
-+		.mask = 0xf,						\
-+		.shift = (_shift),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data){				\
-+		.name = #_name "_sel",					\
-+		.ops = &clk_regmap_mux_ops,				\
-+		.parent_hws = t7_vclk_div_hws,				\
-+		.num_parents = ARRAY_SIZE(t7_vclk_div_hws),		\
-+		.flags = CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT,\
-+	},								\
-+};									\
-+static struct clk_regmap t7_##_name = {					\
-+	.data = &(struct clk_regmap_gate_data){				\
-+		.offset = VID_CLK0_CTRL2,				\
-+		.bit_idx = (_bit),					\
-+	},								\
-+	.hw.init = &(struct clk_init_data) {				\
-+		.name = #_name,						\
-+		.ops = &clk_regmap_gate_ops,				\
-+		.parent_hws = (const struct clk_hw *[]) {		\
-+			&t7_##_name##_sel.hw				\
-+		},							\
-+		.num_parents = 1,					\
-+		.flags = CLK_SET_RATE_PARENT,				\
-+	},								\
-+}
++  phys:
++    maxItems: 1
 +
-+T7_VCLK_LEAF(cts_encp, VID_CLK0_DIV, 24, 2);
-+T7_VCLK_LEAF(cts_encl, VIID_CLK0_DIV, 12, 3);
-+T7_VCLK_LEAF(hdmi_tx, HDMI_CLK_CTRL, 16, 5);
-+T7_VCLK_LEAF(hdmi_tx_fe, HDMI_CLK_CTRL, 20, 9);
-+T7_VCLK_LEAF(hdmi_tx_pnx, ENC0_HDMI_CLK_CTRL, 24, 10);
++  amlogic,secure-monitor:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Secure monitor that selects the video encoder of the HDMI
++      transmitter.
 +
-+/*
-+ * Last stage before the HDMI transmitter: a source select, a divider and a
-+ * gate for each of its pixel, front end and PNX clocks. Source 0 is the
-+ * encoder 0 clock above; the encoder 2 clocks are not described.
-+ */
-+#define T7_HDMITX_OUT(_name, _parent, _shift)				\
-+static const struct clk_parent_data t7_##_name##_parents[] = {		\
-+	{ .hw = &t7_##_parent.hw },					\
-+};									\
-+static MESON_COMP_SEL(t7_, _name, ENC_HDMI_CLK_CTRL, (_shift) + 5, 0x3,	\
-+		      t7_##_name##_parents, NULL, 0,			\
-+		      CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT);	\
-+static T7_COMP_DIV(_name, ENC_HDMI_CLK_CTRL, (_shift), 4);		\
-+static T7_COMP_GATE(_name, ENC_HDMI_CLK_CTRL, (_shift) + 4, 0)
++  amlogic,sysctrl:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      System controller, which holds the secure enable of the VPU video
++      encoders.
 +
-+T7_HDMITX_OUT(hdmitx_pixel, hdmi_tx, 0);
-+T7_HDMITX_OUT(hdmitx_fe, hdmi_tx_fe, 8);
-+T7_HDMITX_OUT(hdmitx_pnx, hdmi_tx_pnx, 16);
++  "#sound-dai-cells":
++    const: 0
 +
-+static const struct clk_parent_data t7_hdmitx_parents[] = {
-+	{ .fw_name = "xtal", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv5", },
-+};
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - phys
++  - amlogic,secure-monitor
++  - amlogic,sysctrl
 +
-+static MESON_COMP_SEL(t7_, hdmitx_sys, HDMI_CLK_CTRL, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_sys, HDMI_CLK_CTRL, 0, 7);
-+static T7_COMP_GATE(hdmitx_sys, HDMI_CLK_CTRL, 8, 0);
++allOf:
++  - $ref: /schemas/sound/dai-common.yaml#
 +
-+static MESON_COMP_SEL(t7_, hdmitx_prif, HTX_CLK_CTRL0, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_prif, HTX_CLK_CTRL0, 0, 7);
-+static T7_COMP_GATE(hdmitx_prif, HTX_CLK_CTRL0, 8, 0);
++unevaluatedProperties: false
 +
-+static MESON_COMP_SEL(t7_, hdmitx_200m, HTX_CLK_CTRL0, 25, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_200m, HTX_CLK_CTRL0, 16, 7);
-+static T7_COMP_GATE(hdmitx_200m, HTX_CLK_CTRL0, 24, 0);
++examples:
++  - |
++    #include <dt-bindings/clock/amlogic,t7-peripherals-clkc.h>
++    #include <dt-bindings/clock/amlogic,t7-pll-clkc.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/amlogic,t7-pwrc.h>
 +
-+static MESON_COMP_SEL(t7_, hdmitx_aud, HTX_CLK_CTRL1, 9, 0x3, t7_hdmitx_parents,
-+		      NULL, 0, CLK_SET_RATE_NO_REPARENT);
-+static T7_COMP_DIV(hdmitx_aud, HTX_CLK_CTRL1, 0, 7);
-+static T7_COMP_GATE(hdmitx_aud, HTX_CLK_CTRL1, 8, 0);
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
 +
-+static const struct clk_parent_data t7_vpu_parents[] = {
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+	{ .fw_name = "mpll1", },
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "hifi", },
-+	{ .fw_name = "gp0", },
-+};
-+
-+static T7_COMP_SEL(vpu_0, VPU_CLK_CTRL, 9, 0x7, t7_vpu_parents);
-+static T7_COMP_DIV(vpu_0, VPU_CLK_CTRL, 0, 7);
-+static T7_COMP_GATE(vpu_0, VPU_CLK_CTRL, 8, CLK_SET_RATE_GATE);
-+
-+static T7_COMP_SEL(vpu_1, VPU_CLK_CTRL, 25, 0x7, t7_vpu_parents);
-+static T7_COMP_DIV(vpu_1, VPU_CLK_CTRL, 16, 7);
-+static T7_COMP_GATE(vpu_1, VPU_CLK_CTRL, 24, CLK_SET_RATE_GATE);
-+
-+static struct clk_regmap t7_vpu = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VPU_CLK_CTRL,
-+		.mask = 0x1,
-+		.shift = 31,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vpu",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_vpu_0.hw,
-+			&t7_vpu_1.hw,
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
-+static const struct clk_parent_data t7_vapb_parents[] = {
-+	{ .fw_name = "fdiv4", },
-+	{ .fw_name = "fdiv3", },
-+	{ .fw_name = "fdiv5", },
-+	{ .fw_name = "fdiv7", },
-+	{ .fw_name = "mpll1", },
-+	{ .hw = &t7_vid_pll_sel.hw },
-+	{ .fw_name = "mpll2", },
-+	{ .fw_name = "fdiv2p5", },
-+};
-+
-+static T7_COMP_SEL(vapb_0, VAPBCLK_CTRL, 9, 0x7, t7_vapb_parents);
-+static T7_COMP_DIV(vapb_0, VAPBCLK_CTRL, 0, 7);
-+static T7_COMP_GATE(vapb_0, VAPBCLK_CTRL, 8, CLK_SET_RATE_GATE);
-+
-+static T7_COMP_SEL(vapb_1, VAPBCLK_CTRL, 25, 0x7, t7_vapb_parents);
-+static T7_COMP_DIV(vapb_1, VAPBCLK_CTRL, 16, 7);
-+static T7_COMP_GATE(vapb_1, VAPBCLK_CTRL, 24, CLK_SET_RATE_GATE);
-+
-+static struct clk_regmap t7_vapb = {
-+	.data = &(struct clk_regmap_mux_data){
-+		.offset = VAPBCLK_CTRL,
-+		.mask = 0x1,
-+		.shift = 31,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "vapb",
-+		.ops = &clk_regmap_mux_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_vapb_0.hw,
-+			&t7_vapb_1.hw,
-+		},
-+		.num_parents = 2,
-+		.flags = CLK_SET_RATE_NO_REPARENT,
-+	},
-+};
-+
- /* Array of all clocks registered by this provider */
- static struct clk_hw *t7_peripherals_hw_clks[] = {
- 	[CLKID_RTC_DUALDIV_IN]		= &t7_rtc_dualdiv_in.hw,
-@@ -1243,6 +1597,67 @@ static struct clk_hw *t7_peripherals_hw_clks[] = {
- 	[CLKID_SYS_PWM_AB]		= &t7_sys_pwm_ab.hw,
- 	[CLKID_SYS_PWM_CD]		= &t7_sys_pwm_cd.hw,
- 	[CLKID_SYS_PWM_EF]		= &t7_sys_pwm_ef.hw,
-+	[CLKID_HDMI_VID_PLL_DIV]	= &t7_hdmi_vid_pll_div.hw,
-+	[CLKID_HDMI_VID_PLL_SEL]	= &t7_hdmi_vid_pll_sel.hw,
-+	[CLKID_HDMI_VID_PLL]	= &t7_hdmi_vid_pll.hw,
-+	[CLKID_VID_PLL_SEL]	= &t7_vid_pll_sel.hw,
-+	[CLKID_VCLK_SEL]	= &t7_vclk_sel.hw,
-+	[CLKID_VCLK_DIV]	= &t7_vclk_div.hw,
-+	[CLKID_VCLK]		= &t7_vclk.hw,
-+	[CLKID_VCLK_DIV1]	= &t7_vclk_div1.hw,
-+	[CLKID_VCLK_DIV2_EN]	= &t7_vclk_div2_en.hw,
-+	[CLKID_VCLK_DIV4_EN]	= &t7_vclk_div4_en.hw,
-+	[CLKID_VCLK_DIV6_EN]	= &t7_vclk_div6_en.hw,
-+	[CLKID_VCLK_DIV12_EN]	= &t7_vclk_div12_en.hw,
-+	[CLKID_VCLK_DIV2]	= &t7_vclk_div2.hw,
-+	[CLKID_VCLK_DIV4]	= &t7_vclk_div4.hw,
-+	[CLKID_VCLK_DIV6]	= &t7_vclk_div6.hw,
-+	[CLKID_VCLK_DIV12]	= &t7_vclk_div12.hw,
-+	[CLKID_CTS_ENCP_SEL]	= &t7_cts_encp_sel.hw,
-+	[CLKID_CTS_ENCP]	= &t7_cts_encp.hw,
-+	[CLKID_HDMI_TX_SEL]	= &t7_hdmi_tx_sel.hw,
-+	[CLKID_HDMI_TX]		= &t7_hdmi_tx.hw,
-+	[CLKID_HDMI_TX_FE_SEL]	= &t7_hdmi_tx_fe_sel.hw,
-+	[CLKID_HDMI_TX_FE]	= &t7_hdmi_tx_fe.hw,
-+	[CLKID_HDMITX_SYS_SEL]	= &t7_hdmitx_sys_sel.hw,
-+	[CLKID_HDMITX_SYS_DIV]	= &t7_hdmitx_sys_div.hw,
-+	[CLKID_HDMITX_SYS]	= &t7_hdmitx_sys.hw,
-+	[CLKID_HDMITX_PRIF_SEL]	= &t7_hdmitx_prif_sel.hw,
-+	[CLKID_HDMITX_PRIF_DIV]	= &t7_hdmitx_prif_div.hw,
-+	[CLKID_HDMITX_PRIF]	= &t7_hdmitx_prif.hw,
-+	[CLKID_HDMITX_200M_SEL]	= &t7_hdmitx_200m_sel.hw,
-+	[CLKID_HDMITX_200M_DIV]	= &t7_hdmitx_200m_div.hw,
-+	[CLKID_HDMITX_200M]	= &t7_hdmitx_200m.hw,
-+	[CLKID_HDMITX_AUD_SEL]	= &t7_hdmitx_aud_sel.hw,
-+	[CLKID_HDMITX_AUD_DIV]	= &t7_hdmitx_aud_div.hw,
-+	[CLKID_HDMITX_AUD]	= &t7_hdmitx_aud.hw,
-+	[CLKID_VPU_0_SEL]	= &t7_vpu_0_sel.hw,
-+	[CLKID_VPU_0_DIV]	= &t7_vpu_0_div.hw,
-+	[CLKID_VPU_0]		= &t7_vpu_0.hw,
-+	[CLKID_VPU_1_SEL]	= &t7_vpu_1_sel.hw,
-+	[CLKID_VPU_1_DIV]	= &t7_vpu_1_div.hw,
-+	[CLKID_VPU_1]		= &t7_vpu_1.hw,
-+	[CLKID_VPU]		= &t7_vpu.hw,
-+	[CLKID_VAPB_0_SEL]	= &t7_vapb_0_sel.hw,
-+	[CLKID_VAPB_0_DIV]	= &t7_vapb_0_div.hw,
-+	[CLKID_VAPB_0]		= &t7_vapb_0.hw,
-+	[CLKID_VAPB_1_SEL]	= &t7_vapb_1_sel.hw,
-+	[CLKID_VAPB_1_DIV]	= &t7_vapb_1_div.hw,
-+	[CLKID_VAPB_1]		= &t7_vapb_1.hw,
-+	[CLKID_VAPB]		= &t7_vapb.hw,
-+	[CLKID_CTS_ENCL_SEL]	= &t7_cts_encl_sel.hw,
-+	[CLKID_CTS_ENCL]	= &t7_cts_encl.hw,
-+	[CLKID_HDMI_TX_PNX_SEL]	= &t7_hdmi_tx_pnx_sel.hw,
-+	[CLKID_HDMI_TX_PNX]	= &t7_hdmi_tx_pnx.hw,
-+	[CLKID_HDMITX_PIXEL_SEL]	= &t7_hdmitx_pixel_sel.hw,
-+	[CLKID_HDMITX_PIXEL_DIV]	= &t7_hdmitx_pixel_div.hw,
-+	[CLKID_HDMITX_PIXEL]	= &t7_hdmitx_pixel.hw,
-+	[CLKID_HDMITX_FE_SEL]	= &t7_hdmitx_fe_sel.hw,
-+	[CLKID_HDMITX_FE_DIV]	= &t7_hdmitx_fe_div.hw,
-+	[CLKID_HDMITX_FE]	= &t7_hdmitx_fe.hw,
-+	[CLKID_HDMITX_PNX_SEL]	= &t7_hdmitx_pnx_sel.hw,
-+	[CLKID_HDMITX_PNX_DIV]	= &t7_hdmitx_pnx_div.hw,
-+	[CLKID_HDMITX_PNX]	= &t7_hdmitx_pnx.hw,
- };
- 
- static const struct meson_clkc_data t7_peripherals_data = {
++        display@ff000000 {
++            compatible = "amlogic,t7-vpu-hdmi";
++            reg = <0x0 0xff000000 0x0 0x40000>,
++                  <0x0 0xfe300000 0x0 0x100>,
++                  <0x0 0xfe380000 0x0 0x1000>;
++            reg-names = "vpu", "hdmitx_top", "hdmitx_cor";
++            interrupts = <GIC_SPI 197 IRQ_TYPE_EDGE_RISING>,
++                         <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "vsync", "hpd";
++            clocks = <&clkc_periphs CLKID_SYS_VPU_INTR>,
++                     <&clkc_periphs CLKID_SYS_HDMITX_APB>,
++                     <&hdmi CLKID_HDMI_PLL>,
++                     <&clkc_periphs CLKID_VPU>,
++                     <&clkc_periphs CLKID_VAPB>,
++                     <&clkc_periphs CLKID_HDMITX_SYS>,
++                     <&clkc_periphs CLKID_HDMITX_PRIF>,
++                     <&clkc_periphs CLKID_HDMITX_200M>,
++                     <&clkc_periphs CLKID_HDMITX_AUD>,
++                     <&clkc_periphs CLKID_VCLK>,
++                     <&clkc_periphs CLKID_CTS_ENCP>,
++                     <&clkc_periphs CLKID_CTS_ENCL>,
++                     <&clkc_periphs CLKID_HDMITX_PIXEL>,
++                     <&clkc_periphs CLKID_HDMITX_FE>,
++                     <&clkc_periphs CLKID_HDMITX_PNX>;
++            clock-names = "vpu_intr", "hdmitx_apb", "hdmi_pll", "vpu",
++                          "vapb", "hdmitx_sys", "hdmitx_prif",
++                          "hdmitx_200m", "hdmitx_aud", "vclk",
++                          "cts_encp", "cts_encl", "hdmi_tx",
++                          "hdmi_tx_fe", "hdmi_tx_pnx";
++            power-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>,
++                            <&pwrc PWRC_T7_VI_CLK1_ID>,
++                            <&pwrc PWRC_T7_VI_CLK2_ID>;
++            power-domain-names = "vpu", "vi_clk1", "vi_clk2";
++            phys = <&hdmi_tx_phy>;
++            amlogic,secure-monitor = <&sm>;
++            amlogic,sysctrl = <&sysctrl>;
++            #sound-dai-cells = <0>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..2e1279dc9eaf 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9086,6 +9086,7 @@ W:	http://linux-meson.com/
+ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+ F:	Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+ F:	Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
++F:	Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+ F:	Documentation/gpu/meson.rst
+ F:	drivers/gpu/drm/ci/xfails/meson*
+ F:	drivers/gpu/drm/meson/
 -- 
 2.56.1
 
