@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156277;
-	b=wgucuezTw99qr14kdFozKqH9GKxQ07bdq79dJcL+9DhNnHLx654eN+Te2ug1guqUtUPo
-	 EY2r767iCvT6E14EToQxIKxH661JuaFEu/jxZWmrhHbgGRBxZ7iWkpIBrrDc1JWCO8mRO
-	 o8MBwLh03cTlg55R4sLVC3Wfi+TCsz2QD7MUKQl2ofWxAyLa/VbfR5Sjufa6wgVLr/mhY
-	 1iMOE05d7bHhZ41XjBjZUz3mwsbNdaER+nR3bIVwdT9uewTdmpzIJN2S+AkrfYFZImGJv
-	 zM8SDemh6MbvvYQaU9gnJPcMtfTmwU04Y+US4zPvS6wsB0rLF0h7aK2h1ld+DafyDMw==
+	t=1797156285;
+	b=mLBcDEYuZNe2oImANehuF9HNGiF4XkI/9/BEVX7QY4gfOli7EAbfxaocBvs7avhnh9bc
+	 FPPlzrsucnR9mjIYHge+6XmO+72g1gnGZbWJrnfmdlwcQ983BhXCO1oc6yxAwVSGEqqJH
+	 5+wFNYjR9PuNFqe2xSpn/qTUhoxaOyTL4j3Ety2maxk819Y9RGdGqSELCcJSN7QFnaKKO
+	 KEe8F0/UnAcfDj47GdRYQf6No9kICGyCaLVhcvXuR8USPe0O0YKnKuPb5AlP/PX2iy6XQ
+	 tIEMkDvdwY8J8ZjFRjHHqT8GrgoPjj8BB2Ebzrnwp3njG55u90dOaAbJSdVctQFwmUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156285;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4IvKpcfKmtvk6CEz3iECrAnTBq8g+e7/CCfE4s018CQ=;
-	b=HROI+Dy9ynA/1JjiF4J4u4o1o5Y8UavZWNz+sETcDigofaShdaCSBqG2H4bJ9PyvZPo4
-	 caHPBG/IDTge/FGZsuvGrLwZw8pZWhFRGoqE8oiLAMv32AWtA0NzhP5CepNk28mOW0uTs
-	 CfnZpjP+eR/xarZbs/CQMD6ohgj3nFR7fsx6/sFNErhBwtWT6swrM5Hhrru8nD2bWcKcy
-	 0iCxyzvZ+ljFRL9A3z4SnT1rhuf0kfg21ZAeHJQwvb3Uq/O0/+NI9rk13U1KBrvl1VDxa
-	 s90FLhED9tTgQbqfp63IZnKeKZZx13lA3eLgjCOr8KRUPvdcS0ERIYp34QyaPxP4aZQ==
+	bh=KQOmj7h+JQpU093g9+Y25Yn1NX2xEHTXiXSFs64yfUc=;
+	b=sePj7AbsyAmA7i1Vz7ZcsLuzvj/f+VlkrtX5HMB2q/eVq9jd5l7/GlOKZWxMy3jfX6fh
+	 j3nrwtH9KPxc9+AlbFdzHtJIZs+kNthQYiYspwEA0FDdu+YuZipzXlnZbI/ey29dH4ilv
+	 nlMspvohMO3CbGSl7xbUCTVQqfNTDlEipPK33UMO6T7cacnO7XexxEw6thbfqGamoKiNZ
+	 XJSjCpprMiRW3xMZJuiFfZMXH4jEHy0w9DHCLQjaDO8+dFG6GX9aJNuDTozDk1wVu2AG3
+	 ZKUEYHk7hUyrYuDrIc/e1AAmvxSl3oF5LhW+v19j+93AmX2BACbhHk+Ky5YK48oVBmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E3D60A383D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E3D60A383D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E8460A2611
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 10:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E8460A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so24638285e9.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:36 -0800 (PST)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so16370495e9.3
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 02:04:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156275; x=1797761075;
+        d=1e100.net; s=20260707; t=1797156283; x=1797761083;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4IvKpcfKmtvk6CEz3iECrAnTBq8g+e7/CCfE4s018CQ=;
-        b=qbNOc3MCly6cd0nExjeAlvvCScN4AGZ8qvHR/4U9sdR8koBV9uX7+f9dgPNE0btXp2
-         cgMTk2ulMYFpR/BzgM1mP54s4oj0+IssagGiAbhh+Vffaz3G54GWIC1+FtRB3uLs9M9B
-         rXvp/mzmpLRx43g6NwRD1F1EUpWxmgK6nFi6JuLopXO9GpfDa4NlFxPAR/LfiHydamHJ
-         8sA1lLiszPZeBpMq1R2IDDL6xBTTIUIBkXpdwKpALmOj7YucN8TzR/QsPZOPmM0bCPkG
-         F7LY8W0gjTjTmglXDVLO4FX3UQ+fU0mdcrvjgcOujPWyIYzM+Ap+4GmkAbNnmRUw63hT
-         mNVw==
-X-Forwarded-Encrypted: i=1; AL+hErG5dgU4q4DUp67lNGoB79+NR7ghf5XnnYQRd7hpc9iHbaOvsV98EIj3l6ZR3czzE7OYfpXUiZi956YF@vger.kernel.org
-X-Gm-Message-State: APuU4Z9U9fH50BNJRIzT/Qv47p4AgYUHRC5ZW1XTjOrmEvlgSK/Gmti1
-	e6yXK8RqkvuCbNAhfO5nDLpXPCENZSVY1+iKI1em1Vkn2cwIyRn9yJtl
-X-Gm-Gg: AZFdTZcc/HnJ+kRcmIg4DJ/txZx772iYBeNpHNWlbJDu23fou8IYGztZgnXILQL1003
-	aPnGvrnfN71OnLbzetKXiMSzXYptpxKM9enjRzm0lcjKCbe/BEmKplD22qL940SjNJUw3E0iqKN
-	tgdIssA2RfiAjnuMwprU9TObr7CeF6LCv/aNYvjyKlIvuJ/4EiopxXblBTk/YZTZJDu9ixZ1YyA
-	dF0e7W4vL3m3VF23+KmZ6t0JTFvkhBIRD8jZ015k/CUQbo/7lKJ1fXuz+wyUgF3THWpD4Pp/GBf
-	Pn4QiAcJeR2RIUqQwesLqjLoJZh6xKlYhmDwsxi6ixyBFLT+MsdbfkzE9p5XOwdBV65dsWANoBp
-	HsmIErn+h35I6+RBKb1RkTvH+5wknTwPxEfabNXKhz5d3l+7NjkpC1GmyJR0Mro0Iv/p8TIpH3e
-	uzSOyWS6/g1DKsUA2aC4dG+Db42dPNS5Rp1vCZL2KOq0EwcdcYGxhUHEk1hQDksTzr42Uqhgrsu
-	wYw5poEy2edLlvoWS9iTJiLsANgdc9WIZfX/keEMZcVhGSk4bbikuZPYwrYtjIs72RJ3OXaRc4Y
-	bONRZMmc8kMvd7HMbisAFezs72fLcXo1QAFgdJ8GA8I+TszDWJWpBBGnN8ZIHAQ6VVW5k/hX5VE
-	IAPHIRd497yG5j8Su39Jhk760kyfnpUwm3smAZfyoS9zbEw==
-X-Received: by 2002:a05:600c:350c:b0:4bb:6a5a:7839 with SMTP id 5b1f17b1804b1-4bc368cb0f6mr56027425e9.34.1797156275197;
-        Sun, 13 Dec 2026 02:04:35 -0800 (PST)
+        bh=KQOmj7h+JQpU093g9+Y25Yn1NX2xEHTXiXSFs64yfUc=;
+        b=QGWvaM9iP37oKMD8bbvWTG6dARv1Szz8jN1YxvL/CbF/hn54ddYI0T2RdPLDS9F2Bv
+         gr6M3UIEz689QqvnPUEFUlpsDC+zp32AT2CUKRpT2RXfZZuGmF+kA+gnMxu3/E+t8DZu
+         ssf0Pl0PMT8mOloJNL4Jht9vpLoAKOTnHac0Rd7o1ch+Hi4Upih5pj5lcxUG84OipbRu
+         5uvARSiLfBiscULfXc3yuBKHq5p2+EsAWgcoVLz4t976awoaTDBQEiw6V+naQU9lL6xn
+         OxWxVzKQEhNL4gAzIkDt++dhb4RoCdwfHnkvh5f5fUS94LG1vdQJ16qcOcWQqimK7wDc
+         dJxQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLPpV1vFFplWTIOLLV5G7uEDB+Zjw+4BE/Co1YEMXrcnAGGKJlrYwCfrOF9R/6WYDiNpDUpiqujIN9@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RivwIG4hsujGiF/gxvdiTIQ9dXyzuWBMoqutXmKCTLGC1iR2e
+	kyhceKxkMjjwT80Y1oDhTc06Nso2Q8l5I5Y3X5zJW9lCU8l/u68Nfwxa
+X-Gm-Gg: AZFdTZclaRFl+DXly43YsiTG0UH0Yg8ENPzB7M215w5zte1qLi9lj/sYEdil0fFJM5h
+	dYA7yboassQfIOTuRe6I2cBiygyxkyLaX+moe+lwPnrHB4N/nNgGGlB6aKoExNMBrUciBImUnhb
+	4R3MEKJC0Xt8EWUQgOQLZUnF2RYRbD2q4tHphslfKWs/uIk0rMqjs5Z3fQv01TFdNjdwLjHLy96
+	cpTOrfEMkIDKB1nGvdVpATu/BR8cq9UKpkIBuutbzp2ToKn+U/ZqMv4ZNeyg3KayGOAhoDysNxS
+	bFczjmX7p4aHulaSlHK4wQdClFWR3Ufpe+YCRMQgMODmG6HIG+niUXbbJNoZ0duO+oWpWzMQAc0
+	3ogkVlNqJnRVIJudY/2SUSmrEAruDjnZEUIfCGygJXlyhVnFRFz9OSnSzFSZNqEKTpmX3iCosaZ
+	8CAKMcB9aaTOAEAiiyyTXwp3rZRFPfUTIoV0OMR54vpE0/1dBtIsKsBSlgODbRarD4CGu/FNEXC
+	87XSPtIvxHthgSlecFV79GU0/Sswrm/9ClwX+I+WYA+Bs7BMUVpmk3TMDwmAvbEKl3BSRd95GXM
+	9bN9r36HIP9k5gfAjB0H0SWY6VeMj1vWQJ4RUUr9OjFtMyoMrimCwu5kE6SqUGAIwpRnOJmypCP
+	62vdASEpIS4cQ8+XkU4ckWvXD
+X-Received: by 2002:a05:600c:1d23:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bc368cc6a6mr51800545e9.29.1797156282899;
+        Sun, 13 Dec 2026 02:04:42 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:34 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:42 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 09/22] clk: meson: t7: fix the HDMI PLL
-Date: Sun, 13 Dec 2026 10:04:08 +0000
-Message-ID: <20261213100421.907799-10-tanure@linux.com>
+Subject: [RFC PATCH 16/22] arm64: dts: amlogic: t7: describe the video clocks of the peripheral clock controller
+Date: Sun, 13 Dec 2026 10:04:15 +0000
+Message-ID: <20261213100421.907799-17-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,142 +112,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T7 HDMI PLL description is wrong, so the PLL does not lock, or runs
-at a wrong rate:
+The peripheral clock controller node maps only part of the controller
+registers, and it does not have the HDMI PLL as an input. The video
+clock tree, the VPU clocks and the HDMI transmitter clocks are outside
+that range, so the clock driver cannot provide them to the display.
 
-- the multiplier field has 8 bits, not 9, so the rate search picks a
-  pre-divider that does not lock;
-- the fractional part of the multiplier is missing;
-- the output divider is two 2-bit dividers. The third one divides only
-  by 2 or 4, and the HDMI PHY clock comes before it;
-- the PLL locks only with its reset held for 50 us after the enable.
+Map the whole controller and add the HDMI PLL input.
 
-The new init values (CTRL3/5 from the vendor U-Boot, CTRL4/6 from
-meson-drm) lock on a VIM4 up to 165 MHz. A PLL left running by the
-bootloader keeps its settings, so the boot picture stays.
-
-Fixes: 140f074c3127 ("clk: meson: t7: add support for the T7 SoC PLL clock")
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/t7-pll.c | 52 +++++++++++++++++++++++++++++++-------
- 1 file changed, 43 insertions(+), 9 deletions(-)
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
-index 0a622f45fa36..5d668282cc13 100644
---- a/drivers/clk/meson/t7-pll.c
-+++ b/drivers/clk/meson/t7-pll.c
-@@ -625,12 +625,13 @@ static struct clk_regmap t7_mpll3 = {
- };
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+index aacdd0db1ca2..bdc519a49aa2 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+@@ -268,7 +268,7 @@ apb4: bus@fe000000 {
  
- static const struct reg_sequence t7_hdmi_init_regs[] = {
-+	{ .reg = HDMIPLL_CTRL0, .def = 0x0b100400 },
- 	{ .reg = HDMIPLL_CTRL1, .def = 0x00000000 },
- 	{ .reg = HDMIPLL_CTRL2, .def = 0x00000000 },
--	{ .reg = HDMIPLL_CTRL3, .def = 0x6a28dc00 },
--	{ .reg = HDMIPLL_CTRL4, .def = 0x65771290 },
--	{ .reg = HDMIPLL_CTRL5, .def = 0x39272000 },
--	{ .reg = HDMIPLL_CTRL6, .def = 0x56540000 }
-+	{ .reg = HDMIPLL_CTRL3, .def = 0x6a685c00 },
-+	{ .reg = HDMIPLL_CTRL4, .def = 0x33771290 },
-+	{ .reg = HDMIPLL_CTRL5, .def = 0x3927200a },
-+	{ .reg = HDMIPLL_CTRL6, .def = 0x55540000 }
- };
+ 			clkc_periphs: clock-controller@0 {
+ 				compatible = "amlogic,t7-peripherals-clkc";
+-				reg = <0x0 0x0 0x0 0x1c8>;
++				reg = <0x0 0x0 0x0 0x208>;
+ 				#clock-cells = <1>;
+ 				clocks = <&xtal>,
+ 					 <&scmi_clk CLKID_SYS_CLK>,
+@@ -284,7 +284,11 @@ clkc_periphs: clock-controller@0 {
+ 					 <&gp1 CLKID_GP1_PLL>,
+ 					 <&mpll CLKID_MPLL1>,
+ 					 <&mpll CLKID_MPLL2>,
+-					 <&mpll CLKID_MPLL3>;
++					 <&mpll CLKID_MPLL3>,
++					 <0>,
++					 <0>,
++					 <0>,
++					 <&hdmi CLKID_HDMI_PLL>;
+ 				clock-names = "xtal",
+ 					      "sys",
+ 					      "fix",
+@@ -299,7 +303,11 @@ clkc_periphs: clock-controller@0 {
+ 					      "gp1",
+ 					      "mpll1",
+ 					      "mpll2",
+-					      "mpll3";
++					      "mpll3",
++					      "ext_rmii",
++					      "vid_pll0",
++					      "ext_rtc",
++					      "hdmi_pll";
+ 			};
  
- static struct clk_regmap t7_hdmi_pll_dco = {
-@@ -643,13 +644,18 @@ static struct clk_regmap t7_hdmi_pll_dco = {
- 		.m = {
- 			.reg_off = HDMIPLL_CTRL0,
- 			.shift   = 0,
--			.width   = 9,
-+			.width   = 8,
- 		},
- 		.n = {
- 			.reg_off = HDMIPLL_CTRL0,
- 			.shift   = 10,
- 			.width   = 5,
- 		},
-+		.frac = {
-+			.reg_off = HDMIPLL_CTRL1,
-+			.shift   = 0,
-+			.width   = 17,
-+		},
- 		.l = {
- 			.reg_off = HDMIPLL_CTRL0,
- 			.shift   = 31,
-@@ -663,6 +669,8 @@ static struct clk_regmap t7_hdmi_pll_dco = {
- 		.range = &t7_media_pll_mult_range,
- 		.init_regs = t7_hdmi_init_regs,
- 		.init_count = ARRAY_SIZE(t7_hdmi_init_regs),
-+		.rst_delay_us = 50,
-+		.flags = CLK_MESON_PLL_NOINIT_ENABLED,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_dco",
-@@ -678,8 +686,8 @@ static struct clk_regmap t7_hdmi_pll_od = {
- 	.data = &(struct clk_regmap_div_data){
- 		.offset = HDMIPLL_CTRL0,
- 		.shift = 16,
--		.width = 4,
--		.flags = CLK_DIVIDER_POWER_OF_TWO,
-+		.width = 2,
-+		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_od",
-@@ -692,18 +700,43 @@ static struct clk_regmap t7_hdmi_pll_od = {
- 	},
- };
- 
-+static struct clk_regmap t7_hdmi_pll_od2 = {
-+	.data = &(struct clk_regmap_div_data){
-+		.offset = HDMIPLL_CTRL0,
-+		.shift = 18,
-+		.width = 2,
-+		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
-+	},
-+	.hw.init = &(struct clk_init_data){
-+		.name = "hdmi_pll_od2",
-+		.ops = &clk_regmap_divider_ops,
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&t7_hdmi_pll_od.hw
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+	},
-+};
-+
-+static const struct clk_div_table t7_hdmi_pll_od3_table[] = {
-+	{ .val = 1, .div = 2 },
-+	{ .val = 2, .div = 4 },
-+	{ }
-+};
-+
- static struct clk_regmap t7_hdmi_pll = {
- 	.data = &(struct clk_regmap_div_data){
- 		.offset = HDMIPLL_CTRL0,
- 		.shift = 20,
- 		.width = 2,
--		.flags = CLK_DIVIDER_POWER_OF_TWO,
-+		.table = t7_hdmi_pll_od3_table,
-+		.flags = CLK_DIVIDER_ROUND_CLOSEST,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll",
- 		.ops = &clk_regmap_divider_ops,
- 		.parent_hws = (const struct clk_hw *[]) {
--			&t7_hdmi_pll_od.hw
-+			&t7_hdmi_pll_od2.hw
- 		},
- 		.num_parents = 1,
- 		.flags = CLK_SET_RATE_PARENT,
-@@ -976,6 +1009,7 @@ static struct clk_hw *t7_hdmi_hw_clks[] = {
- 	[CLKID_HDMI_PLL_DCO]		= &t7_hdmi_pll_dco.hw,
- 	[CLKID_HDMI_PLL_OD]		= &t7_hdmi_pll_od.hw,
- 	[CLKID_HDMI_PLL]		= &t7_hdmi_pll.hw,
-+	[CLKID_HDMI_PLL_OD2]		= &t7_hdmi_pll_od2.hw,
- };
- 
- static struct clk_hw *t7_mclk_hw_clks[] = {
+ 			reset: reset-controller@2000 {
 -- 
 2.56.1
 
