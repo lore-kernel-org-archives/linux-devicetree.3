@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180641;
-	b=lEJjuzMRlSryXjU5bm9EbncW1i5tbq3hWN7omc7fsGvVSGLTV730Q11vBBt8oB9RVmMh
-	 jwtz2RO5WJLtQP5iwH5VvHEv0WkO3KqjA8072uSPa6/UsA19e+FCEyaJDGoCE8u0dYjmu
-	 VlQZMaXQN5ZnxS5QIRlnvNAlfXOViyg9F46RCNzViE04xxmXeVCJwDWnAr1uHpH3rLBHi
-	 DfxwcKu/g45T4dmBPZu1X9cIgH/sKe55OepVqu15SfRzHvi9qchptnzItAWCWLPzCeC5+
-	 kuVt69MS/MiKhzY0KNoLtdy32tG8oBfOKC2GYJPN0Q/qGhWfoWjWCPB829L9AYjA/Ng==
+	t=1797180664;
+	b=cTaAwbYBT13xX9eC3XPq5N/eK0NnwYVeM4uwBle05dDIOCxro784TB0bpTzXMQXx8GfF
+	 xXWnrTIQX68/UTkVFfYMRkmg/9XojN3Bj0CB//tXc1cStn4eI6g0Ho2PkklGiCvI1WYIJ
+	 i9u3V3FupQ571t2ICpoiafE5vfC2LxJ7S5QFW0OPSO4RgrLuN8s6eQ2vvy6Ml3z/hPZgx
+	 5tFVlo2HgsyZfLT6JbJTnwEzxRR15RJsiXuehVPw8/N8nyI2h3I2ykX6F65HkDnxaYCBA
+	 YTckigv8R4+JPyXAlVypJ+DgKjcirRZvAqB2DJz9gCwnp6tEucx0lBC59nFDbRB0KUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180641;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=OxhYcGKGBzXFPPOggSU2akrFCKtVVtOG71kdreB1vkQ=;
-	b=UUeG0GtjK3gMjxm31xFadqNo5oxm67NMpluTsAeP2Y9y9N22ZjKLPCz5M/8hXQldGQoj
-	 /hi7PV/EiN1hrbo6C2Y/6U+/lCRdeTbS4liQNGrrCS6biZ5wT7TSobbBlb5Sy8Z3cW5ca
-	 8fUIUX9ubr+vtez6jTfEJunWZDMwsmDbGfu0zz9tJ/pAJw2dTujAi1F771HGpD506Weif
-	 k3EOBwPmK1nfrr0qYmi6HoUuzPbPBbLn/sjafMHAPIm9aZRutRnrNe4tzHrlnQny9KyDr
-	 XNb8jod2L/DoPIvU0nS2dzTl0lipGT05bEDMaf/fzvO3Im/t0gh3I4o1jjU6Neqc/jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180664;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
+	b=nYU7shz+1hg8IUcXv1Y0JapZf/JijPR2b9plYx3cGG9kmj6arHVNAg/9XY5+ZGdaow0b
+	 fUVq1LFmR6bX7IcFDdK3OQRN/y0VRhKSao/xpHRhR8WPI+Nsm7dmFA15jH6pk+1fQhXc8
+	 jvGoqpNSenPx0ffDcZuZfvkHlz8c1MOOdtxg+BTsrz9BI1JyGAXUe+tZekUdRplO52/A9
+	 tm3RLb1bFsS3E86aRv/1TTCzKNuJm/wKt4YNR/kCG8VH3QgxI/1YGoYI/RaVAYZpnzTRB
+	 Wd4NZOBqskFKh8XkYek9N2eku9Wrmt+KJTr1/K/QEW5v7O/l/yxtpTUlvcfvoXvTEGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+ZBWf8H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8iBxzOC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC335606A684;
-	Sun, 13 Dec 2026 16:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280C760A2628;
+	Sun, 13 Dec 2026 16:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+ZBWf8H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8iBxzOC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180641;
-	b=iNO2GPZFTjxn/PJOGEOFi1Ao9/MP3A8cpJ/0QzRMIzze3y4ED/FKmY4DL8MH8OTMbrru
-	 gQZ8aaUKXwBWN8y1hBfFDIVLy+uQgpBQT5FsKgFeu4WXCcoVKmt2/+iyKXzYzH5J/UcqJ
-	 JK8osdrfDPah+/YuGa59UZT5TEf+6okL79rqeOw+fK8Gm7oEMrsaVlfSWAgk5XbFiymMr
-	 UAXl+tLpfoY5t/6s5HSdHJQyMG+60RqqnuPaADvIZ05vO4c2tmlGU/oWRLjd8IlqXMn0T
-	 ogxSH4h6cXOHOmtOX/eAwQXI9IXTQWLd7r2/28s6SrdrUJ7u19mWyngRecwazVjQifQ==
+	t=1797180664;
+	b=gW1Op3Bj/cespLs58IPGF0nVRWBjd4Ju8qddMecF+EKItVUv1kLIZZ1wCFP+nOtWSkg8
+	 P7VmpWKIB+/BO39WmYpINYp1c1WXTmLTLxhcgan2WBeAM3ANb4xxyoGUby4TqsLgnwZjU
+	 +P7F1FGOnN+Ub0wsKJ2xhc8JEw9qM1sfOY1rdH8JX8u86+q3KF0k3HKE7/LFZcowqLQ7s
+	 gWr3UteI2De7uT+IviF8yRt0UHmpjGXifdA/QcAQI20zKNNnYzv/3J0QyadM09SykTUUq
+	 4IthG7aeRRrYUnYAvi0aJlsLbDLcpuLdQ6uMpmKglG42q4kfWE6spw/cRZwZ//BaApQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180641;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=OxhYcGKGBzXFPPOggSU2akrFCKtVVtOG71kdreB1vkQ=;
-	b=hw7pnI+BUnR0nAquMY6fFKgkP+5zWRDgasYV6IzEEJ52K7B4CYI+H5yXBpDDvRUnB/gP
-	 UWUPg+5FaVPbNv+wfcOc91XXOzzf1FaskQhnJ+jb02/x5IABiZHrgYbZPPUCUpUpcg7Nw
-	 DRl2aErfzmjsQ9UTPbhKN7d/yhoukLdt1It7pp2+8Ai78YiIJOIxyn9Cd8hY+jGP9OSGK
-	 QgggRUPKDryvj4AgtRGDp8iVCq8ept8EaN+evtaZxoxZD5pjp1oyDnL+xjDZ+qZMDNeYw
-	 7Y82FCh9LS1LZLa7pZ9uoQdZVJ8cVYfUYDpS6K7+N7JRT1k6As3HmZEgMfvMTVrwEqg==
+	c=relaxed/relaxed; t=1797180664;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
+	b=Joc34hkyGBtNuo516eQKoZAjTfhHxKIdiEIA4zBvKbArec3FNEvDn2yCGWfaM1EYtx66
+	 T0M05tTr6Wy3l6Hoek3WLcZFQBny8K7KJUdoQinyQM1IRIR6/3W0QVkqTF/A3VDIPxBcW
+	 tL+KT9LanRwrEVrxnt6bXZxAZCbq6DsOinqNpu3/vc4HUpWhD+5SSENQsgLTfY9rdml73
+	 uIdq4mR6q9FzfwytO68VtzxZqqVcSk7UuU4xvKv/8Sq3Wl7B78isfn5o4CI7h5Qm7VMoh
+	 eISVbqIBEdzsVUrd4dafochIDy/WS8GmBUZm4MV7MYuoTPoKzWzCDMUp0Wqz0ydcb2w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E41631F01562;
-	Sun, 13 Dec 2026 16:50:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D6D911F01824;
+	Sun, 13 Dec 2026 16:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180641;
-	bh=OxhYcGKGBzXFPPOggSU2akrFCKtVVtOG71kdreB1vkQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Q+ZBWf8HBOEa8/126elinZ4pXnmuCSSPwK5NFtQ7hlj1cXZQQ6ApnzpAsqVWmPwuR
-	 LEs+slmLXAZBeCs9t7Lh6f4SiD8D413dL30dSzL807n6rbm77jYIsbg2YNwLRu+OkO
-	 ZKCT/h1CpBx+szbCim1u60EmHSGSqWGQI6MbLKF8MjGfHAqZT90WG0UZbOqMC2ZARq
-	 sN5tiDxFbfMwEehd6t+6d5TzwOwMCU1aKJJn74kDKxXkNhgzriVns4TG+nuPEMGbbf
-	 zOPDt30EOKjT98OjPzlR+p1dQYX4jAph0Q0NVexZ1e43S6bhHkGnlnI+2H0SZPqvzi
-	 cOwVjtYdRV/pw==
+	s=k20260515; t=1797180664;
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=S8iBxzOCh3AuVYhXTTopsyScCahs5FB4fqjB4k0lsNx56LyZhg+iozOfQ1c+lP8L1
+	 CUQn7GWe49dpYjJ0UQnbNFoxD8ysQJ8rNSHA26pnRqkGwDuRWF6GKL2UYLFLQIot9a
+	 FZNtGT/TosE0kX/ZdhL0VHazNgcqa/8jl5gV9y0DMeNETBnEv6wyqsinjTO2stMCHD
+	 xs6GXyuVD2fxAKKYHhi1JaPZFfAFUyMVPff6I/ZX9IEfO3NsKDqNgjXMx6tN85KqKH
+	 u/JW9+rvIoV7f/oYiEycX45wQe0smp+fmlO7UElKtVbXpANwRJbAJourqSa3k9MZhg
+	 C0eEu22cYUHBw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7507A53596;
-	Sun, 13 Dec 2026 16:50:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E3914535D7;
+	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Subject: [PATCH v2 0/3] pinctrl: mediatek: Add MT6983
-Date: Sun, 13 Dec 2026 22:20:38 +0530
-Message-Id: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
+Date: Sun, 13 Dec 2026 22:20:56 +0530
+Subject: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,77 +83,403 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbU2nmJq68h6ERS2DjFFK2tpIC
- HeX4trlS95/f4FIgSnCpVogUObIftxAHSpwgx3vJLjbGJRUGhXWwhZdTDy6FJ7CdPZEZJw0nYN
- tMwXq+bP3mvbH8X17kEslUoyBY/Jh3g8zFu9fO6OQAnur7Rlr1MZcZzt4f3T+Be26rl9ECsb5v
- AAAAA==
-X-Change-ID: 20261213-aries-pinctrl-9da4ee9c09dc
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180638; l=2050;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=11490;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=Z+6rJuMfUM6D3Y8hEzT19F7vpgLuZqasDONXqvc7brk=;
- b=NFHRDjYYEgaA1X9AOtIg43N81kqdtjV0eh8hAm9JSkMo50GTZj7GPrC45YT8Itb5XYAnvbTJU
- mf2O2rstbJ2Cjb2AGzrV54ktR7jSjEhKaE/xnDLtjpKR/0om+PZ9P4W
+ bh=cKlhIR8GuAGdhtrNh65yxUP6JUet5NCFTZcENeul+x0=;
+ b=womf2MHRRMAfJOU1CKoKrWZHKDVT5YXkadMhWACSxp/4oG/oGV77J1ygQHQllQAoDxqNTCcDF
+ cNNWPInH3bSC8pKjxhbVqcuIlFt1xmbdi5FpI5DSTrCjW/FKt+prZ33
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Add the pin controller of the MediaTek MT6983 (Dimensity 9000), as found
-on the OnePlus Pad. Its EINT instances aren't numbered contiguously, so
-the EINT tables are first sized by the highest instance index instead of
-their count, and indexes without a pin are masked if they ever fire.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-I used an LLM-based coding assistant to help write and split these
-patches. I reviewed every change and tested them on the OnePlus Pad.
+The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+register bank. Register addresses are 16 bit for its function drivers:
+the high byte selects the bank and the low byte the register in it, and
+bank 0xf2 is the second page of the Type-C controller registers, which
+take a 16 bit address on the Type-C client.
+
+Add the core driver, which provides that regmap, and the interrupt
+controller for the charger, ADC and Type-C interrupts, and registers the
+ADC, charger, fuel gauge and Type-C functions.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
-Changes in v2:
-- 3/3: one PIN_FIELD per register range for mode, dir, di and do, and
-  range initializers for the pull types, like mt6895/mt6878; the tables
-  shrink from 1590 to about 900 lines. Generated from the vendor tables
-  and checked to be equivalent pin by pin (Roman).
-- 3/3: size the pull type table by the pin count, so that pins 234 to
-  244 don't read past it (Sashiko).
-- 2/3: pin_list entries without a pin get a sentinel, and the handler
-  masks and acks such indexes instead of handing them to EINT 0
-  (Sashiko).
-- 1/3: document the 245 gpio-line-names of MT6983.
-- Link to v1: https://patch.msgid.link/20261213-aries-pinctrl-v1-0-1fa6a7131699@yahoo.com
+ MAINTAINERS          |   9 ++
+ drivers/mfd/Kconfig  |  12 +++
+ drivers/mfd/Makefile |   1 +
+ drivers/mfd/mt6375.c | 279 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 301 insertions(+)
 
----
-Venkat Yadlapati (3):
-      dt-bindings: pinctrl: mediatek,mt6895-pinctrl: Add MT6983
-      pinctrl: mediatek: eint: Size the instance tables by the highest index
-      pinctrl: mediatek: Add MT6983 pin controller driver
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d1e5..5b682bcd2b94 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17361,6 +17361,15 @@ M:	Roman Vivchar <rva333@protonmail.com>
+ S:	Maintained
+ F:	drivers/nvmem/mt6323-efuse.c
+ 
++MEDIATEK MT6375 SUBPMIC DRIVERS
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
++F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
++F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
++F:	drivers/mfd/mt6375.c
++F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
++
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+ M:	Ryan Brue <ryanbrue.dev@gmail.com>
+ L:	linux-iio@vger.kernel.org
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..d6998dabb88f 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1179,6 +1179,18 @@ config MFD_MT6360
+ 	  PMIC part includes 2-channel BUCKs and 2-channel LDOs
+ 	  LDO part includes 4-channel LDOs
+ 
++config MFD_MT6375
++	tristate "MediaTek MT6375 SubPMIC"
++	select MFD_CORE
++	select REGMAP
++	select REGMAP_IRQ
++	depends on I2C
++	help
++	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
++	  management IC with a battery charger, a fuel gauge, a USB Type-C
++	  port controller and an ADC. This driver provides the register
++	  access and the interrupt controller shared by its function drivers.
++
+ config MFD_MT6370
+ 	tristate "MediaTek MT6370 SubPMIC"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 75c337797125..c2400245ee56 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -191,6 +191,7 @@ obj-$(CONFIG_MFD_MP2629)	+= mp2629.o
+ 
+ obj-$(CONFIG_MFD_MT6360)	+= mt6360-core.o
+ obj-$(CONFIG_MFD_MT6370)	+= mt6370.o
++obj-$(CONFIG_MFD_MT6375)	+= mt6375.o
+ mt6397-objs			:= mt6397-core.o mt6397-irq.o mt6358-irq.o
+ obj-$(CONFIG_MFD_MT6397)	+= mt6397.o
+ 
+diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
+new file mode 100644
+index 000000000000..f8fd878b25dd
+--- /dev/null
++++ b/drivers/mfd/mt6375.c
+@@ -0,0 +1,279 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * MediaTek MT6375 SubPMIC: charger, Type-C port controller, ADC, fuel gauge
++ *
++ * The chip answers on several I2C addresses, one per register bank. Register
++ * addresses are 16 bit: the high byte selects the bank (I2C client), the low
++ * byte is the register in that bank. Bank 0xf2 is the second (16 bit
++ * addressed) page of the Type-C controller.
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/mfd/core.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++#include <linux/types.h>
++
++#define MT6375_REG_DEV_INFO	0x100
++#define MT6375_VENID_MASK	GENMASK(7, 4)
++#define MT6375_VENID		0x7
++#define MT6375_REG_CHG_IRQ0	0x1d0
++#define MT6375_REG_CHG_MSK0	0x1f0
++#define MT6375_NUM_IRQ_REGS	16
++#define MT6375_BANK_TCPC_RT2	0xf2
++#define MT6375_REG_MAX		0xf2ff
++
++enum {
++	MT6375_BANK_TCPC,
++	MT6375_BANK_PMU,
++	MT6375_BANK_BM,
++	MT6375_BANK_HK1,
++	MT6375_BANK_HK2,
++	MT6375_BANK_TM,
++	MT6375_NUM_BANKS
++};
++
++static const u8 mt6375_bank_addr[MT6375_NUM_BANKS] = {
++	[MT6375_BANK_TCPC] = 0x4e,
++	[MT6375_BANK_PMU]  = 0x34,
++	[MT6375_BANK_BM]   = 0x1a,
++	[MT6375_BANK_HK1]  = 0x4a,
++	[MT6375_BANK_HK2]  = 0x64,
++	[MT6375_BANK_TM]   = 0x3f,
++};
++
++struct mt6375_ddata {
++	struct i2c_client *i2c[MT6375_NUM_BANKS];
++	struct regmap_irq_chip_data *irq_data;
++};
++
++static struct i2c_client *mt6375_bank_client(struct mt6375_ddata *ddata, u8 bank)
++{
++	if (bank == MT6375_BANK_TCPC_RT2)
++		return ddata->i2c[MT6375_BANK_TCPC];
++	if (bank >= MT6375_NUM_BANKS)
++		return NULL;
++	return ddata->i2c[bank];
++}
++
++static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
++			      void *val_buf, size_t val_size)
++{
++	struct mt6375_ddata *ddata = context;
++	struct i2c_client *client;
++	const u8 *reg = reg_buf;
++	struct i2c_msg msgs[2];
++	int ret;
++
++	client = mt6375_bank_client(ddata, reg[0]);
++	if (!client)
++		return -EINVAL;
++
++	if (reg[0] != MT6375_BANK_TCPC_RT2) {
++		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size, val_buf);
++		if (ret < 0)
++			return ret;
++		if (ret != val_size)
++			return -EIO;
++		return 0;
++	}
++
++	/* The second Type-C page takes the full 16 bit address */
++	msgs[0].addr = client->addr;
++	msgs[0].flags = 0;
++	msgs[0].len = 2;
++	msgs[0].buf = (u8 *)reg;
++	msgs[1].addr = client->addr;
++	msgs[1].flags = I2C_M_RD;
++	msgs[1].len = val_size;
++	msgs[1].buf = val_buf;
++
++	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	if (ret != ARRAY_SIZE(msgs))
++		return -EIO;
++	return 0;
++}
++
++static int mt6375_regmap_write(void *context, const void *data, size_t count)
++{
++	struct mt6375_ddata *ddata = context;
++	struct i2c_client *client;
++	const u8 *buf = data;
++	int ret;
++
++	client = mt6375_bank_client(ddata, buf[0]);
++	if (!client)
++		return -EINVAL;
++
++	if (buf[0] == MT6375_BANK_TCPC_RT2) {
++		ret = i2c_master_send(client, data, count);
++		if (ret < 0)
++			return ret;
++		if (ret != count)
++			return -EIO;
++		return 0;
++	}
++
++	return i2c_smbus_write_i2c_block_data(client, buf[1], count - 2, buf + 2);
++}
++
++static const struct regmap_bus mt6375_regmap_bus = {
++	.read = mt6375_regmap_read,
++	.write = mt6375_regmap_write,
++};
++
++/*
++ * No register cache: most registers the function drivers use are status, data
++ * or interrupt registers (Type-C alerts, ADC results, gauge counters), and the
++ * few control ones are rarely written.
++ */
++static const struct regmap_config mt6375_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.reg_format_endian = REGMAP_ENDIAN_BIG,
++	.max_register = MT6375_REG_MAX,
++};
++
++#define MT6375_IRQ(_n)	REGMAP_IRQ_REG_LINE(_n, 8)
++
++/* hwirq = 8 * (register - 0x1d0) + bit */
++static const struct regmap_irq mt6375_irqs[MT6375_NUM_IRQ_REGS * 8] = {
++	MT6375_IRQ(0),   /* fl_pwr_rdy */
++	MT6375_IRQ(1),   /* fl_detach */
++	MT6375_IRQ(2),   /* fl_rechg */
++	MT6375_IRQ(3),   /* fl_chg_done */
++	MT6375_IRQ(4),   /* fl_bk_chg */
++	MT6375_IRQ(5),   /* fl_ieoc */
++	MT6375_IRQ(6),   /* fl_chg_rdy */
++	MT6375_IRQ(7),   /* fl_vbus_gd */
++	MT6375_IRQ(8),   /* fl_vbus_ov */
++	MT6375_IRQ(9),   /* fl_chg_batov */
++	MT6375_IRQ(10),  /* fl_chg_sysov */
++	MT6375_IRQ(11),  /* fl_chg_tout */
++	MT6375_IRQ(12),  /* fl_chg_busuv */
++	MT6375_IRQ(13),  /* fl_chg_threg */
++	MT6375_IRQ(14),  /* fl_chg_aicr */
++	MT6375_IRQ(15),  /* fl_chg_mivr */
++	MT6375_IRQ(16),  /* fl_sys_short */
++	MT6375_IRQ(17),  /* fl_sys_min */
++	MT6375_IRQ(18),  /* fl_aicc_done */
++	MT6375_IRQ(19),  /* fl_pe_done */
++	MT6375_IRQ(21),  /* pp_pgb_evt */
++	MT6375_IRQ(22),  /* ft_dig_thr */
++	MT6375_IRQ(23),  /* fl_wdt */
++	MT6375_IRQ(24),  /* fl_otg_fault */
++	MT6375_IRQ(25),  /* fl_otg_bat_lbp */
++	MT6375_IRQ(26),  /* fl_otg_cc */
++	MT6375_IRQ(27),  /* fl_batpro_done */
++	MT6375_IRQ(29),  /* fl_dcd_done */
++	MT6375_IRQ(30),  /* fl_bc12_hvdcp */
++	MT6375_IRQ(31),  /* fl_bc12_dn */
++	MT6375_IRQ(32),  /* int_chrdet_uv */
++	MT6375_IRQ(33),  /* int_chrdet_ov */
++	MT6375_IRQ(34),  /* int_chrdet_ext */
++	MT6375_IRQ(43),  /* adc_vbat_mon_ov */
++	MT6375_IRQ(44),  /* adc_donei */
++	MT6375_IRQ(64),  /* otp0 */
++	MT6375_IRQ(65),  /* otp1 */
++	MT6375_IRQ(67),  /* qonb_rst */
++	MT6375_IRQ(68),  /* mrstb */
++	MT6375_IRQ(70),  /* vddaov */
++	MT6375_IRQ(104), /* gm30 (fuel gauge) */
++	MT6375_IRQ(112), /* usbid */
++	MT6375_IRQ(120), /* pd (Type-C controller) */
++};
++
++static const struct regmap_irq_chip mt6375_irq_chip = {
++	.name = "mt6375-irqs",
++	.status_base = MT6375_REG_CHG_IRQ0,
++	.ack_base = MT6375_REG_CHG_IRQ0,
++	.mask_base = MT6375_REG_CHG_MSK0,
++	.num_regs = MT6375_NUM_IRQ_REGS,
++	.irqs = mt6375_irqs,
++	.num_irqs = MT6375_NUM_IRQ_REGS * 8,
++	/* The status bits are write-1-to-clear */
++	.init_ack_masked = true,
++};
++
++static const struct mfd_cell mt6375_devices[] = {
++	MFD_CELL_OF("mt6375-adc", NULL, NULL, 0, 0, "mediatek,mt6375-adc"),
++	MFD_CELL_OF("mt6375-charger", NULL, NULL, 0, 0, "mediatek,mt6375-charger"),
++	MFD_CELL_OF("mt6375-tcpc", NULL, NULL, 0, 0, "mediatek,mt6375-tcpc"),
++	MFD_CELL_OF("mt6375-gauge", NULL, NULL, 0, 0, "mediatek,mt6375-gauge"),
++};
++
++static int mt6375_probe(struct i2c_client *i2c)
++{
++	struct device *dev = &i2c->dev;
++	struct mt6375_ddata *ddata;
++	struct regmap *regmap;
++	unsigned int devinfo;
++	int i, ret;
++
++	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
++	if (!ddata)
++		return -ENOMEM;
++
++	for (i = 0; i < MT6375_NUM_BANKS; i++) {
++		if (i == MT6375_BANK_PMU) {
++			ddata->i2c[i] = i2c;
++			continue;
++		}
++		ddata->i2c[i] = devm_i2c_new_dummy_device(dev, i2c->adapter,
++							  mt6375_bank_addr[i]);
++		if (IS_ERR(ddata->i2c[i]))
++			return dev_err_probe(dev, PTR_ERR(ddata->i2c[i]),
++					     "Failed to add I2C client 0x%02x\n",
++					     mt6375_bank_addr[i]);
++	}
++
++	regmap = devm_regmap_init(dev, &mt6375_regmap_bus, ddata,
++				  &mt6375_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
++
++	ret = regmap_read(regmap, MT6375_REG_DEV_INFO, &devinfo);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device info\n");
++	if (FIELD_GET(MT6375_VENID_MASK, devinfo) != MT6375_VENID)
++		return dev_err_probe(dev, -ENODEV, "Unknown device 0x%02x\n", devinfo);
++
++	dev_info(dev, "MT6375 rev %u\n", devinfo & 0xf);
++
++	ret = devm_regmap_add_irq_chip(dev, regmap, i2c->irq, IRQF_ONESHOT, 0,
++				       &mt6375_irq_chip, &ddata->irq_data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add IRQ chip\n");
++
++	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, mt6375_devices,
++				    ARRAY_SIZE(mt6375_devices), NULL, 0,
++				    regmap_irq_get_domain(ddata->irq_data));
++}
++
++static const struct of_device_id mt6375_of_match[] = {
++	{ .compatible = "mediatek,mt6375" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mt6375_of_match);
++
++static struct i2c_driver mt6375_driver = {
++	.driver = {
++		.name = "mt6375",
++		.of_match_table = mt6375_of_match,
++	},
++	.probe = mt6375_probe,
++};
++module_i2c_driver(mt6375_driver);
++
++MODULE_DESCRIPTION("MediaTek MT6375 SubPMIC driver");
++MODULE_LICENSE("GPL");
 
- .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml  |   21 +-
- drivers/pinctrl/mediatek/Kconfig                   |   12 +
- drivers/pinctrl/mediatek/Makefile                  |    1 +
- drivers/pinctrl/mediatek/mtk-eint.c                |   35 +-
- drivers/pinctrl/mediatek/pinctrl-mt6983.c          |  910 ++++++
- drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h      | 2921 ++++++++++++++++++++
- 6 files changed, 3892 insertions(+), 8 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-pinctrl-9da4ee9c09dc
-
-Best regards,
---  
-Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+-- 
+2.56.1
 
 
