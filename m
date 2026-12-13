@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178502;
-	b=JrpVoZ10euRZVAomMnAhh7wcnpOFfaVLMgF0YN0LQ24EcfDxvitCf0DJUSvBM42kcRbl
-	 Y+PtB5KxFGDXr67qUyRgRWO6EymvPBSQHgwIy5xidmK70XGJjUNtcRa3/CtCCpSZMhQ5m
-	 lckq6yol07sI0EJpg4n54DwpLttkDnzqObkb7qqO94+YNs+8h+NcH2iqPyhSTffgkmPWd
-	 k1XFPm50pqC0HzOtcPaEsw8wXTqvGlH89VSr2gBrvPxXYp48wdTks8pt1lT97+C9V3qm9
-	 X34pqECCLyVYBeOFwb2NgbvXZGHYacMwzcRuSgX/0C0RF3R0uC55avnXudXgZyyb/nw==
+	t=1797178503;
+	b=N/vM99bsrzEi2w2795jFrZtT1mJLBAK3S0y9iZV2gX2n4UvwjcPyQXOBejx5Qx2CW3Gs
+	 zNBSl+0kMdqkWr7bD0N5KBFzWOVhs9q8+4qj4zKqxx8WThegw6+hKAQvUTdrBgH111M8s
+	 n2I1xbx2fV7hHXLoit5PPgOuxzfY9WISF1hK0Ceco0sd4KIoWatV0/u9boCPakPNkCgmO
+	 oDX/W1iu91K0G2UK67B3XCSVfcHQaJG679Fre6TAbthLNcbWFepHJwgsILMnpsDvhX2Gc
+	 H8HI7sxY1A+jeK0D2z6tgheqXlz9GAsU77HanXihd8A6e+PJro19/VZEhguzLjbHTEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178503;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
-	b=botzWU1IkSjxB6Ico5+ZGz1CFOHjjgCV35lXsw7J73IupnjBOScgjDRK8G+IqgFHTjrx
-	 tKnPdoGvneKb4Y/ixtH5icDxAjEItDxjdiajjHqro5Zy5RX4znpii+P4NILEJZ58CkkCM
-	 dc4YdQC5pHKFVJag/USIQrb7GbMtqYQyDOC5SanfmKG/tPqvpY2OTrGz8Tq8PrAkdJViL
-	 slHbXIOWyZXlXvh7bSOAGPagDq2tTwG326UW8lhhNxc2w9ckPkMdW1IlXUZs/tL1ifqTm
-	 OeI6HXjHKFtP2uwaZgUpIaIj1KRw9jeXTs54pRer4jENURmG+Skyi423AyGt71UrAPw==
+	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
+	b=ymh1VQvFxpWfFSgUQA8vysisf6rQhbkmYVEqlqB1R1+lLea8ipQ5rLn0cq3D3/MJ3IFV
+	 AirRf2QWoaapA2ESxxHCYM6cF9J9fJVo7iS++T1v7g4gDAxGGUm3ZifgHQaOqqZANboiy
+	 hTzVtOb1dvj0kM9FOTDN6hSVZtx0Jv3rgMRa6FegQMg0wLHZVDx74T918j3MTkLzHOOVM
+	 KgYvYU279+R5RxB1VGqP/Hj8HRvRh80k9S/VctTpnZKzp67gybdYqJ1WidCQ/i6xm1neK
+	 IoAJw5lwrWxZZRpolilcg4VvHt7f2afXlqoJMl6yMyv2wKx9H68VdKvm10Zid7aGUkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z34ezq/L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3A2606A32F;
-	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8BA606A696;
+	Sun, 13 Dec 2026 16:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQdh6ELf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5742B1F01567;
-	Sun, 13 Dec 2026 16:15:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z34ezq/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440921F01566;
+	Sun, 13 Dec 2026 16:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178502;
-	bh=HDMCuGkkbrcxk380NCX6Sep+AempVr+P4FxcQb9Zgpk=;
+	s=k20260515; t=1797178503;
+	bh=o8eiIfOCkcTp1vABJdIM2fp32JE2z5AIMJXOB2zCzLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQdh6ELf0mHvz/6ZmGYrdISjV5y+irhYASp0VFcVFogCL1WF9GxOMEpkOamMbtCXh
-	 M/K3/1ggx3co2xhiAXVR4+dsrcxSr4kqpTw2gcsppfWYKYOMwuY/l6oDhSK3yMetRy
-	 UmpqNQkSPP7i3AJtlnlZmLj5nA56chvXvVrXVnfzTRd5X/D67RzrU5WIJypcxWItGT
-	 XuGMH3oflavp8rr+yC9vZYNeeeOCbnBg8qCepV0bY2YYwwtKPW6EtRk/pM8KsDLJfP
-	 HHPzXn0CuRovOQT/D5WkFrGu8Cqtmcd2TxTbtVpzb6VhrU2+b9LMzE5ahmJWpXWART
-	 B8ylXY71PfwmQ==
+	b=Z34ezq/LNADlDUMamHoSW11zPx1AgYyPSqg8Ty4U1z949Bge0//ieZJ27JG/dXbMO
+	 aVAKTHJ+nTqFI30YX9C4Sfo/mDdonL7Y9BvuVPtkm8YEze99CD2VwVG3miyaeczODJ
+	 Rvp9274/KsbzmufxmyIw+IJOFCXGBfwQmgHCDprDDWZe679fsUh7WWa66s7weoLg3u
+	 a5GfelqIoxATaFQD2GItWBtkrMx2eTURhhEhyyqHQIYXIRhA/puzShEcyn6wVcrJm0
+	 0+891e+VL5zAwAbPeuB2leZ23YcthhPKkKtop8cWJXMC9qpmbMRBcjSY12DcV5Tgv8
+	 BNhIRP36HihmQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
-Cc: linux-arm-msm@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Arpit Saini <arpit.saini@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/3] arm64: dts: qcom: sdm630-sony-nile: A few fixes
-Date: Sun, 13 Dec 2026 10:14:36 -0600
-Message-ID: <179717849272.1234987.3955733361446988045.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	mahadevan.p@oss.qualcomm.com,
+	rajeevny@qti.qualcomm.com,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Ayushi Makhija <ayushi.makhija@oss.qualcomm.com>
+Subject: Re: [PATCH v4] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
+Date: Sun, 13 Dec 2026 10:14:37 -0600
+Message-ID: <179717849261.1234987.11550067062684835080.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
-References: <20261207-sdm630-sony-nile-some-fixes-v1-0-14a00d0dba79@minlexx.ru>
+In-Reply-To: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
+References: <20261117-resend-upstream-attention-v4-1-3f11ab312d2f@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,26 +76,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 07 Dec 2026 10:08:22 +0300, Alexey Minnekhanov wrote:
-> 3 independent but distinct device tree fixes for the Sony Xperia Nile
-> family (sdm630-sony-nile and related boards):
+On Tue, 17 Nov 2026 11:24:44 +0530, Arpit Saini wrote:
+> The NT37801 Spec V1.0 chapter "5.7.1 Power On Sequence" states
+> VDDI=1.65V~1.95V, so set sufficient voltage for panel nt37801.
 > 
-> 1. Set pin properties for the volume down key, which was missing a
->    pinctrl description.
-> 2. Fix the touchscreen interrupt flags. The 0x2008 value looks like
->    a downstream copy-paste.
-> 3. Add the missing SD card detect GPIO.
+> While 1.65V is within the range accepted by the panel, the power grid
+> documentation specifies L12B as a 1.8V rail, so set the minimum to 1.8V
+> to match what the hardware is expected to use.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: sdm630-sony-nile: Set pin properties for volume down
-      commit: 66a78925c9f8de4a6350a859baef7918da2f69fe
-[2/3] arm64: dts: qcom: sdm630-sony-nile: Fix touchscreen interrupt flags
-      commit: 55a5eb8d1a5fdad6ca971e505ccb4e59060c783f
-[3/3] arm64: dts: qcom: sdm630-sony-nile: Add missing SD card detect GPIO
-      commit: 90a44fb36062b767370792952417b1bf5ba729dd
+[1/1] arm64: dts: qcom: sm8750-mtp: Set sufficient voltage for panel nt37801
+      commit: bf48271e14a32b44a0c287a41a54264f583e0902
 
 Best regards,
 -- 
