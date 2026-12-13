@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797177822;
-	b=kT+46hFDsf0+eahRPS6blMD0jPrGrQ2W4KcUM20gaEnRxj8aCUaZqrP9TTdMxjZol1Ax
-	 xegpIPULZtnO3lOTbPyaAuDmAluz6uR+aKVNa1VvTtiXiXht6GOBxzxrXKdzjFiC9s7Nu
-	 9z43JPA2Vo1JFONKdc/moI9JqOb+IQLGHHjesFlh21FC7+v2ML5U7Qr6AEpp94ijkXvN8
-	 VIMKwEea77ZrD/NOEU4y+VLX/rbB9KdpMcT+OxH+7Vpep2D766VI3JX3Ga9QGmWg9cDMm
-	 lVSqjuvOU/3iE8p0PNFVvnxBoFbEznP1ibVTxWo3PxBgBKKBiO56fsOHHKneIf5RVwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177822;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
-	b=tFi4XvmwIJSpqBUEymPk5kj2nZKA0meS6Ls1mNjIuRFv9DbZ0UPrf/Ym2bCySF1VV5Fa
-	 9EkIKIakWCKTzwiECOIIZHRFSAt6iCtwVRuzrkukS2ihOBkKlCg1N6UA2MKKU4cHo7gU/
-	 bqCRPp00vRZpzMYC9epLPLFtoyTZN6gFiU76v4qmjSporT5g0ub1LL2Pebl6K9fMaEroP
-	 qt/7+9iyfOXF7KdSR1B4FJmhpiDqlHUFhJrV6MLY1uCnwbkX74f7NbnHQKHTYrqLrAqtr
-	 Ebv/zIRt0kkr7c/3s9VxKN6tpW6wCxtbuqW6YuHypzDH0mIJWfL09lvhUzBS2bcwOpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT1N3fm0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797177841;
+	b=PT0Z1dJORQr/JA2HD0JmVTeWUybteRiqIIDRMP/z4zQwz3xImipVzAyn7Nw6uWM1x+xj
+	 gpwQCkc5/SSIMSl4IzADjJaJDavnvk9HkaeUw8JMINisGvJt+3y0XB2HDahvjpQn9ufgI
+	 vQE5f3TaP1X5wc09vDt2bH4thVxxNEfl4KQG2+R1h9ZzpnUdWJpake1h4wBDxfcQ+qJFj
+	 KtXvHyq8a/OzVeOxQqEIjICFwSyClnTlob+Xf3vqKag7eSTZdjk2/BOMAk0XYUm3AWZbs
+	 i39rXPqiOzaeAZFkpF05u8vqphoui4muOaGqpr/THsLBQWdzuoeqjFin0ghfKiG284w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177841;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=;
+	b=i9ZId+cn7jTLpesawpRIkBxafOdCk2O7BPiQgN6l5TeumFpeMzoKab1buHvBGIcs+c3y
+	 BUMyfGxF1zdtvd0kpXvDmrgQlBOZFj21tEBMLu7KVDRYnqBFmYuCuJu7RpbIrC7wwzqyc
+	 PH4/mrGoNK6tw2IoyrkxaMu/ayYfdL5AJo+rKlru3JLGSVhnH+WEa1baEsXoQWpuZxctI
+	 b6YqWoT+jdmBHsDehAckQJtJjaABAzLIOpUNHSxtBfgUF21ZFpJiZxFqB3UkIvZMFMGaj
+	 dPV0H2T5vdq7Gg4VWc+bLtNvmHq3BxSukX5Si4svnvFFZ17URXfZ1mlx7G9BS5vhH+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FFA606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 16:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34FFA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596A1606A68A
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 16:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 596A1606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT1N3fm0
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso3732379eec.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 08:03:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797177821; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eoxca89u6F55dCrzI1dOeeH8PXsNvFW/gScQfniWyDkisbmm5z8naLE4wAbSDOgiQt
-         FFgqlEWZOVAGZKzSCz3F5TI35RYSVY+SmDT8EOQUSSqCJiKfR186XmUfEfiH1EebjNOD
-         +APYnGfVFFzW5c//CW9Z97gf4qezvWgtVAwYjWUSfzKeG64pJGH1koHqeislgM+DwChu
-         i6WgcQdpBTlOYatJCX6WZ/uGuWTdQzvcRtEvcAiFNv2Dda5xAogSQT9Hc2KV7HvYS0LX
-         YAWo0+2KsJEQFBfg78i/rfJAU1EPn+tdxGYVz0dQUpdcOjC2MgM3MivGi7oX78znP6DL
-         kgDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
-        fh=jd9wH4ePRmjr5Wy6hEZxdsJsJflosFw0b0g3ZSwUTWw=;
-        b=B3nFouc4j1bHwxXttn22AOCvriManRrHk7T1MMNUEN0qyerAiKArR2OGEyJDVMmXFr
-         pNtRhz37kggjLKB6bZnB73VItegxxfGHJ8EXEcrbwqySC2DlXV6J394YIEj58FMO/4k1
-         MdKj1CzMhaxaDxXLiZVVbSxGCbCxmbdcI25loP/EpdcGRj8Zl/qbs5HcF9dEMRYDqOuF
-         K9xISNUIt7NkZHWqjy51QZ3fP+Vnyhj3Iy1aO2kUaRPe1Wo9p6RbHg0BqAtan2XyLKoP
-         9xmo7QGlE2oUxi9Pg3J/LSL0gJaBtTcZIZ5Ww9lXPEydy4uOo2orYZ92nTkcUVUdkoPA
-         BWdg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177821; x=1797782621; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
-        b=jT1N3fm0IVSYHcjsrJF3GUN3s64FN7uytBXKkeb1OVyl4BQrcdISEjDHcQE3wmXIe0
-         bJsnRbg6BUMp+Zg+LI/nUqcVdUCf3I2vZyXfMMbL2GnAP7tCAiBuewlC8KC9v1oxC+kB
-         5oUFdKtNSy2+wjSMXYEqrRZijkL7J6o1cp80PDm2MekBsisFzoZDrVlVtF1+TD6ThQ7h
-         pB8M8mEVF2eqZt5PdzLIZat9wkUrAW7Hs9l4qhZq623ULhNy0PXRBaF1OPhcDf/haG7C
-         9U3kpyMoBf5DXWNgsdXX5KzJAcNDdHgBEQkYMlgQ0/mulMDUOSQzH41ZjRCQf9X5+b8c
-         AGTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177821; x=1797782621;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
-        b=DKsixnZCsFBpY6BVSSbtZmirYMIpKpP+uLh3bYjryWCXpZDaF59mYhpZyh05gGP1kH
-         0ZTH4zItq6E14fFKKZit9+0ECwnQMZ+5x38KTqVTZfwvNSpSXUIknb4UDF8Geu7gxCWh
-         sRUQDKd7od8B1X41Fy6gQNms//jzobazB9DM90dT78zHZOpc/rg8kDdA1iYGPUvBmMvP
-         8BXitAiaUYyot5EWXd16JZE+DSKLv+3mv6OAdxYGyXFutrRCGsiv5yrMnTFwIpWhlXTr
-         jBepz2e7Ccxz3q1HFciV5pICznwhOCeHTPYMPykspSmv87TRtwbi4Tlw3yKHg2fbqOhs
-         KUbg==
-X-Forwarded-Encrypted: i=1; AL+hErFO6sF0Pan9qGxeg2GGKzi8d9m+7WISbTBc684u7X57b57SU6QNGvRXuc0XNznSv+NjGmKIC0lHTq0q@vger.kernel.org
-X-Gm-Message-State: AB4q+uENo6Way/rG4KzvXHHCeRI4KzoaTOCVKTnR7tGNoca/WZExFjVO
-	+7P0WGPXr3gKxMy1/pJ7TGbiHMvsBMAImkFo3LfsMWE9/Rikh8Q4tzex2a82ommUPMt+Bmlwlel
-	/+Vf4fpAVDXTmtp6/R7ThXvYx2vHNa7A=
-X-Gm-Gg: AZFdTZfO2tqFiePghtEz4jWIuIxvWGULAwS7uXj0VDnP2wnoq0baG7EGdG5aePPsujY
-	2/+nQyzyxeu/VflAEHPDBY6uV2A8eASssKCSFgbMc2MjJqPIGVDq77+hmG6lQgccXT9Ql+/78/2
-	EJqgVZlfRZ/NkeyFA937bf+3HhXB17HLp4ItW6XslLituKUe/rtcdgQeQ+Tc4rBSFSjYqwwQhKh
-	lZpl2WtlQtuv1NPkd9xfb7mIJ0kfONQ9ZkfcIzEpU8TzGG1wKRxa8ZlKZSFKBa9jRvOxWlKnuCE
-	PJUUlmyGezWx4ZTlDb19o9JPiGRY8FdvzX0jpEHJaDtynWNweUW7cqk9t4Q5dbWjLFvtioAYeyL
-	Fn3wq2P8Rp5Ke1TVn1CFdf9PPtZX/2ZG2SOddgH7LJp8wWi2y8NGSE2YUYWi0xJPxYvFWQHUp+p
-	vqEMj0fnen01gHWA0gO63GAKLvozaUtg==
-X-Received: by 2002:a05:7300:5b83:b0:386:fbc1:95ca with SMTP id
- 5a478bee46e88-389fc97a7c4mr4790697eec.33.1797177821212; Sun, 13 Dec 2026
- 08:03:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NfB2ewT5
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id ck8OxDRCtOOJncm3MxoNWu; Sun, 13 Dec 2026 16:04:00 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cm3MxGWDLDPUgcm3MxX37Q; Sun, 13 Dec 2026 16:04:00 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1ec1f0
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=CFK08d-iCcj1knPlhb8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=03JtFZzmm5c8XljHO+fc0Fk0vjVr2/D4g/UzMA1XdUI=; b=NfB2ewT5zVtEOacBRjxtlzAzwI
+	+c3lGHttGNnAztErJ2vhzRa64FVIzb/Di9xc2Wo798JWUIS9bd8074oN6JfZr2SmV72HS/D5NKhJc
+	mVg1VBAK38zAgGrXuluhwX6ICvn69QLQweJz1dQKfNi2aXyJhulX6OCm/QY3KPbh9gXE7lO5tROFW
+	fx4UDv3Fj5C/Etqj7tZobXz+6IVaPC7MT2xbdhT6sfixJU1b+7V0lOKMe2Ws20+E8bN/4+BQDGJ6x
+	5/qnaayAr4sSIHzzZq8lSBJkpqgf/nliLaUuoKv5ybLJ/Ys5L8aYqfQfOsybF35bTN1Zsy4R8ri/K
+	Z3CI74DQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35006 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcm3L-00000003Vuw-3HzJ;
+	Sun, 13 Dec 2026 21:33:59 +0530
+Date: Sun, 13 Dec 2026 08:03:59 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: Anatoliy Oleinikov <admin@wizle.tech>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org,
+	robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v3 2/2] watchdog: gpio: Support enable GPIOs
+Message-ID: <2aef69ea-35a1-4109-b3db-64545aca5263@roeck-us.net>
+References: <20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech>
+ <20261213-gpio-wdt-enable-gpios-v3-2-bed05f98a94c@wizle.tech>
+ <sashiko-outbox-266562@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,64 +84,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213154802.5990-1-sidchintamaneni@gmail.com>
-In-Reply-To: <20261213154802.5990-1-sidchintamaneni@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sun, 13 Dec 2026 18:03:30 +0200
-X-Gm-Features: Aa3M54qNbxZ1ucP6yvXfG6Uo8QcdcEUzBW8ZW6O-IqYb5aung1P-QOeBKp7a2zA
-Message-ID: <CAPVz0n0XiheJJ8w2xP2h10rFCrCW-0P1xFeebT5Rkky++CFk=w@mail.gmail.com>
-Subject: Re: [PATCH] ARM: tegra: tegra114: add missing nvidia,sample-rate to
- the DFLL node
-To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mikko Perttunen <mperttunen@nvidia.com>, linux-tegra@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-266562@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcm3L-00000003Vuw-3HzJ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35006
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 12
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfE0m9DtdniY4EeN7XtF/5fWlKSubDgWfheojsnHSoMsAvCunEri2Z6NYrVpIyOCVHSgUC8u0TmpZ8/+zS5FuTnOrr8LcwnwsnU2tFr+1UoLT7OBP2mko
+ g0/foLJh9ijIWqtBjLIW0yrL2pIOnBRTs79VkkzksAH1WhdUIJ2Qm15BGoG3QtgwnWGNvyRGj/R2n58BIQzYgbb1e+94uSzYtQwWPN528NJrFYtI6YdsSFUr
 
-=D0=BD=D0=B4, 13 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 17:4=
-8 Siddharth Chintamaneni
-<sidchintamaneni@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> The nvidia,tegra124-dfll binding requires nvidia,sample-rate, and the
-> clk-dfll driver fails probe with -EINVAL in dfll_fetch_common_params()
-> if it is missing. The Tegra114 DFLL node in tegra114.dtsi omits this
-> property, so any Tegra114 board DT that enables the DFLL without
-> providing its own nvidia,sample-rate fails to probe it and gets no
-> DFLL-backed CPU DVFS.
->
-> Add nvidia,sample-rate =3D <12500> to tegra114.dtsi, matching
-> tegra124.dtsi. Existing boards that already specify a board-specific
-> value (such as tegra114-asus-tf701t.dts) continue to override it.
->
-> Tested on a Microsoft Surface 2 (Tegra114) with the DFLL enabled in the
-> board DT: clk-dfll probes, cpufreq-dt registers 17 OPPs, and the CPUs
-> scale up to 1.9125 GHz.
->
-> Fixes: 93ff9ffaf343 ("ARM: tegra: Add DFLL clock support for Tegra114")
-> Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-> ---
->  arch/arm/boot/dts/nvidia/tegra114.dtsi | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/arch/arm/boot/dts/nvidia/tegra114.dtsi b/arch/arm/boot/dts/n=
-vidia/tegra114.dtsi
-> index a5958f3a965b2..74c35fa3a4187 100644
-> --- a/arch/arm/boot/dts/nvidia/tegra114.dtsi
-> +++ b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-> @@ -987,6 +987,7 @@ dfll: clock@70110000 {
->                 reset-names =3D "dvco";
->                 #clock-cells =3D <0>;
->                 clock-output-names =3D "dfllCPU_out";
-> +               nvidia,sample-rate =3D <12500>;
->                 nvidia,droop-ctrl =3D <0x00000f00>;
->                 nvidia,force-mode =3D <1>;
->                 nvidia,cf =3D <10>;
-> --
-> 2.50.1 (Apple Git-155)
->
+On Sun, Dec 13, 2026 at 09:30:04AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] watchdog: gpio: gpio_wdt_start() leaves enable-gpios deasserted
+> - [Medium] watchdog: gpio: gpio_wdt_probe() disarms bootloader-enabled
+>   watchdogs
+> - [Low] watchdog: gpio: gpio_wdt_ping() reconfigures enable-gpios on
+>   every ping
 
-NAK, nvidia,sample-rate was now added deliberately since 12500 rate
-may damage other Tegra114 devices if they do not overwrite it. See
-here https://lore.kernel.org/lkml/12734451.O9o76ZdvQC@senjougahara/
+Looks like real problems to me. Please fix.
+
+Thanks,
+Guenter
