@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153533;
-	b=iN/OEDAi1zz+2slC/Zr7TuNwsVcUcfuFZdMcUGrjAUGNaQ+Svo36IdCzcQko/JM8iG8Y
-	 NzuMsiTiCEKWcZrXDox+tu+dbABRGnzrtzQ3lJ4AEyYt5g4yzL6UGamhGFZ8QRpg+BVJd
-	 qJjiK927zx4T0HtMFnqi88emj1I7KOF5L+vCI9s1FkJgPfHoXrmlZbTNXFPHN/EttEdLz
-	 BR21m/JzQxvnXnOIj11+sQTHvUNJjrEVvOAZCPFGLMXTv6ye/I521Mh2kWfz/bfaY9nv7
-	 g8sTR87WwuxQWyv2OYpfAOwaYdAZSWE1U5HdlQjZNI/1DBCcYn1Grf9OX6sDtxlW/Aw==
+	t=1797153538;
+	b=IVDUcjYyf4RCQ35zZMncf8ULUFCsFXUXQRQHaw1rADoKs/PmhRf/xx+qmSo1i/kfPXQS
+	 JhqTZB8YQAVn6zvUQdAXgB/k6ig4Jno40fVXWNVKQNYP9GbGl5DvfsEUpIQqyeCb5lF9s
+	 Hq1AQJJoJO7F67tUWqZgW+TRquwZdasMNmMAa113Jzqeuipg5eUtyGwrxYtTVdG9rZYN0
+	 Ncc2mIZkcWy7KQ1u+YvurLxnTbMtW3rN2HIW2yG4RR2n2o18aerF3WU/T/O7BnJPJfz2l
+	 ZzjmJFAYNwZzAg+xfi0FnCresEIyJW6GVWe27Kx8+KHRh5WjzyolWmieQS8GR6aYCFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153538;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OE1I1ghpS/LbOiG0WugqbPn9LXv9XWn59XwY3denkyU=;
-	b=0Cl7oWNxF3WbgNXRKkr3XXsYJVA6HfpfQQHk5mSw8ZCQdANe7Jt34BSiaDYexA16k2Bc
-	 8N90fvUA6UjWvBTD1eC5ZTBUqyYb9an5O6GZSjON0zPO+8chRGGFakuTBh1NotjzlIzXL
-	 7MNfXQcKWklY+EKQy/pvKIx8xjb8V30/eGEsn2ZBcpZ5yaXfcAKQbixJuwOR1VTFsT1wj
-	 PAIpzAag0Gwo2lA2k3VqkraerdexeFwYQ9nm5PgvytU/jOiBVl4UxGacyB9Xp0mvPtHfN
-	 e7M+ozrEm+XUPpYyzDhRz0g9jpFinm0o5t+QDC2QTFJ6AJYVp79rAR0KnKWyIjnN6cw==
+	bh=sIFCpWCpv0ymQpkPkLzhzRk93f1w3JfeDM7Upp77McY=;
+	b=UBmjhjf7zG3KviWnqk5ftpAlDUtSRViTE2kjqhIlMBXf/jMNWHLckY0b1LVZMIAPtBk7
+	 LNPgONi//VObAPeiD0hsHzIHWS21vG/bGGz0oCkCPmnmu8g+AMNT6yPHYglAe/qs+QIWQ
+	 AOoN088blYq6MR30mx5BW4C/MRdyaAcI+vMY4FwlDcQL0N9L4hT5pBMC/XiTDCrt3j6zc
+	 65ldEz//YBT1/BZhH4PStCdP0E3aVfWj53ISeWsydNln6hQKX1oIUJvjmRpfikvIkn3kL
+	 qfBtvbGCvrqDiZtORIWQCgBDmp6oZ1ORwEnQv3Zz0ORaNQ+umK9TBhtrZImplwk3nJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN7iBpxl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9micLlO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7898606A31D;
-	Sun, 13 Dec 2026 09:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46C5606A31D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 09:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aN7iBpxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFE01F00936;
-	Sun, 13 Dec 2026 09:18:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9micLlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431FC1F00936;
+	Sun, 13 Dec 2026 09:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153532;
-	bh=OE1I1ghpS/LbOiG0WugqbPn9LXv9XWn59XwY3denkyU=;
+	s=k20260515; t=1797153538;
+	bh=sIFCpWCpv0ymQpkPkLzhzRk93f1w3JfeDM7Upp77McY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aN7iBpxl1q4FkFBkvaWCbYM1z5bHgp/XLSFjHxMqqkK0zh11n+I5l9Pvf/ciu0pyP
-	 4ohHYefh7GYT/q2kJ80YkaXFI+p3M1pgvRZEL7zArN6emKEk6mhKhNTAEdrHYuupdz
-	 cI4pOdAfg7lQF4A6jh7N2Jvj/RUGfbMOK1TnE1YJ4JgxV60e58KU1BG39yd4e1W41i
-	 nKovVsH2pN7z7e5wpqwsW0O32EiDmcvVE0v+GEr+t78t82h+rjMRF89iJNyYcVlqFR
-	 FeHcC8NNJq7Il4LNVJPAtuMfeeZhXCJcW2Kb9l8Rz25VVQx2xztfjL3YWjSls5HMmq
-	 sqaYRTL53UPhQ==
-Message-ID: <sashiko-outbox-266531@kernel.org>
+	b=j9micLlONgH9LImOqOY0gkw2IewuumDKXtFWCnZhgKaf3V5tU5j6vofidejQqFYQM
+	 dBF0bW6BXarxADpZyIUmTkbd9mZrx1pTUgV3fWfkr98vuAzW7AfJwWjX+eWwfNYjnY
+	 zsxjWqcy393fdkZ2+2pfgTIhw4+IMnkWnY/nxmHWQYFT1pWdIt1J6D+A3et1C9mCWI
+	 DH8EKRAHXwUjUNkDY827zXQBrs7wg34UwVXcfT3Da05R3f27wjG9g/57fwdcgOUy4T
+	 RPGqrMyNKbu0LXM8DDCUTJpqKGA8CFv8hX3iW+ETJCIAphwEID7LLWh6Mt+fmvxpSh
+	 fnl/1sEQDJkew==
+Message-ID: <sashiko-outbox-266532@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/11] iio: adc: Add MediaTek MT6375 ADC
+Subject: Re: [PATCH 4/5] thermal: mediatek: lvts: Support per controller RC
+ calibration data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213-aries-thermal-v1-4-0629a8ab2e4b@yahoo.com>
+References: <20261213-aries-thermal-v1-0-0629a8ab2e4b@yahoo.com>
+ <20261213-aries-thermal-v1-4-0629a8ab2e4b@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,146 +61,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:18:52 +0000
+Date: Sun, 13 Dec 2026 09:18:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] iio: adc: mt6375_adc_read_channel() ignores -ETIMEDOUT and
-  returns stale data
-- [Medium] iio: adc: mt6375_adc_read_channel() writes idle 0 for VBATMON
-  channel 0
-- [Medium] iio: adc: mt6375_adc_probe() does not disable continuous ADC
-  channels
-- [Low] iio: adc: mt6375_adc_read_channel() clobbers MT6375_REG_ADC_CFG3
-  bits 3:0
-- [Low] iio: adc: mt6375_adc_probe() lacks teardown to disable ADC on
-  error or unbind
-- [Low] iio: adc: MT6375_ADC_FGCIC1 is dead code and missing from
-  channel table
+- [High] thermal: lvts: NULL deref of lvts_data->ops in
+  lvts_calibration_init()
+- [Medium] thermal: lvts: stale thresholds in lvts_set_trips() on owner
+  change
+- [Low] thermal: lvts: unnecessary dummy struct copy in
+  lvts_calibration_init()
 --
 
-commit 823ef7487b0f83a83db374c7af00994e110c4167
+commit 17ea8f01a26215519dab53478cfcee70557ce3b9
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-iio: adc: Add MediaTek MT6375 ADC
+thermal: mediatek: lvts: Support per controller RC calibration data
 
-This commit adds an IIO ADC driver for the MediaTek MT6375 SubPMIC covering
-charger voltages and currents, USB Type-C pins, battery thermistor, and die
-temperature.
+This commit adds per-controller RC efuse calibration offsets and an
+optional lvts_sensor_calibrate() platform op to compute per-sensor
+calibration data and temperature factors during lvts_calibration_init().
 
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
-> new file mode 100644
-> index 0000000000000..acc3fe0330472
-> --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,272 @@
-
-[ ... ]
-
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int=
- *val)
-> +{
+> diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/me=
+diatek/lvts_thermal.c
+> index 00ad9dc6159f4..c3e41a7f58f6e 100644
+> --- a/drivers/thermal/mediatek/lvts_thermal.c
+> +++ b/drivers/thermal/mediatek/lvts_thermal.c
 
 [ ... ]
 
-> +	if (chan !=3D MT6375_ADC_FGCIC1) {
-> +		ret =3D regmap_write(adc->regmap, MT6375_REG_ADC_CFG3,
-> +				   chan << MT6375_ONESHOT_SHIFT);
-
-[Severity: Low]
-Can this regmap_write() clobber bits 3:0 of MT6375_REG_ADC_CFG3?
-MT6375_ONESHOT_MASK only covers bits 7:4, so regmap_update_bits() would
-preserve any reset or bootloader configuration in the lower nibble.
-
+> @@ -915,12 +921,28 @@ static int lvts_calibration_init(struct device *dev=
+, struct lvts_ctrl *lvts_ctrl
+>  					size_t calib_len)
+>  {
+>  	const struct lvts_data *lvts_data =3D lvts_ctrl->lvts_data;
+> +	u32 rc_calib =3D 0;
+>  	int i, ret;
+>  	u32 gt;
+> =20
+>  	/* A zero value for gt means that device has invalid efuse data */
+>  	gt =3D (((u32 *)efuse_calibration)[0] >> lvts_data->gt_calib_bit_offset=
+) & 0xff;
+> =20
+> +	/* Some controllers also have a resistor-capacitor count in the efuse */
+> +	if (lvts_data->num_rc_cal_offsets) {
+> +		struct lvts_sensor_data rc =3D { 0 };
+> +
+> +		memcpy(rc.cal_offsets, lvts_ctrl_data->rc_cal_offsets,
+> +		       sizeof(rc.cal_offsets));
+> +
+> +		ret =3D lvts_decode_sensor_calibration(&rc, efuse_calibration,
+> +						     calib_len,
+> +						     lvts_data->num_rc_cal_offsets,
+> +						     &rc_calib);
 > +		if (ret)
 > +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
 > +	}
 
-[Severity: Medium]
-Does reading MT6375_ADC_VBATMON (channel 0) fail to start a conversion?
-
-With chan =3D=3D 0, this writes 0 << MT6375_ONESHOT_SHIFT to MT6375_REG_ADC=
-_CFG3,
-which is the idle value that the poll loop below checks for.  Reading
-in_voltage0_raw sleeps 4400 us, exits the poll immediately, and returns sta=
-le
-or zero data from MT6375_REG_ADC_MONRPTH.
-
-> +
-> +	ret =3D regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3, regv=
-al,
-> +				       !(regval & MT6375_ONESHOT_MASK),
-> +				       MT6375_ADC_POLL_US, MT6375_ADC_TIMEOUT_US);
-> +	if (ret && ret !=3D -ETIMEDOUT)
-> +		return ret;
-
-[Severity: Medium]
-Why is -ETIMEDOUT ignored here?  If a conversion does not finish before the
-poll timeout, falling through reads stale report register contents and
-returns IIO_VAL_INT to userspace or in-kernel consumers such as the fuel
-gauge.
-
-[ ... ]
-
-> +static const struct iio_chan_spec mt6375_adc_channels[] =3D {
-
-[ ... ]
-
-> +	MT6375_ADC_CHAN(SBU1, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(SBU2, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(BATON, IIO_VOLTAGE, 0),
-> +	MT6375_ADC_CHAN(BIF_VREF, IIO_VOLTAGE, 0),
-> +};
-
 [Severity: Low]
-Should MT6375_ADC_FGCIC1 be listed in mt6375_adc_channels[], or should the
-special case in mt6375_adc_read_channel() be removed?
+Could lvts_decode_sensor_calibration() take const u8 *cal_offsets directly
+instead of a struct lvts_sensor_data pointer?
 
-include/dt-bindings/iio/adc/mediatek,mt6375-adc.h exposes MT6375_ADC_FGCIC1
-(16), but omitting it here makes the chan !=3D MT6375_ADC_FGCIC1 branch dead
-code and causes mt6375_adc_xlate() to reject DT references to channel 16
-with -EINVAL.  mt6375_adc_scale() also lacks a case for it.
-
-[ ... ]
-
-> +static int mt6375_adc_probe(struct platform_device *pdev)
-> +{
+It is a file-local helper that only reads sensor->cal_offsets[] and is only
+called from lvts_calibration_init(), so changing its parameter avoids the
+dummy stack struct and memcpy().
 
 [ ... ]
 
-> +	/* Keep the ADC enabled, no continuous channels */
-> +	ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
+> @@ -933,6 +955,10 @@ static int lvts_calibration_init(struct device *dev,=
+ struct lvts_ctrl *lvts_ctrl
+>  		if (ret)
+>  			return ret;
+> =20
+> +		if (gt && lvts_data->ops->lvts_sensor_calibrate)
+> +			calib =3D lvts_data->ops->lvts_sensor_calibrate(&lvts_ctrl->sensors[i=
+],
+> +								      calib, rc_calib);
+> +
+>  		if (gt) {
+>  			lvts_ctrl->calibration[i] =3D calib;
+>  			if (lvts_ctrl->lvts_data->msr_offset)
+
+[Severity: High]
+Can this cause a NULL pointer dereference of lvts_data->ops on MT7987?
+
+mt7987_lvts_ap_data leaves .ops NULL and sets .gt_calib_bit_offset =3D 32.
+On ARM64, shifting a u32 by 32 masks the count modulo 32, so gt becomes
+efuse_calibration[0].  Whenever byte 0 of efuse is non-zero, probing
+mediatek,mt7987-lvts-ap crashes here.
+
+Checking lvts_data->ops before dereferencing lvts_sensor_calibrate avoids
+the crash.
 
 [Severity: Medium]
-Does this leave continuous ADC channels enabled if reset defaults or the
-bootloader turned them on?
+Now that lvts_sensor_calibrate() allows sibling sensors on the same
+controller to have distinct temp_factor values, can lvts_set_trips() leave
+stale raw thresholds in LVTS_OFFSETL and LVTS_OFFSETH when threshold
+ownership changes?
 
-The comment says "no continuous channels", and MT6375_REG_ADC_CHEN and
-MT6375_ZCVEN_MASK are defined above, but neither is cleared here.  Active
-background channels waste power and can contend with oneshot conversions in
-mt6375_adc_read_channel().
+drivers/thermal/mediatek/lvts_thermal.c:lvts_set_trips() {
+    ...
+	owner =3D lvts_sensor;
+	lvts_recompute_thresh(lvts_ctrl, &new_low, &new_high, &owner);
+	should_update_thresh =3D new_low !=3D lvts_ctrl->low_thresh ||
+			       new_high !=3D lvts_ctrl->high_thresh;
+    ...
+}
 
-> +
-> +	indio_dev->name =3D "mt6375-adc";
-> +	indio_dev->info =3D &mt6375_adc_info;
-> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
-> +	indio_dev->channels =3D mt6375_adc_channels;
-> +	indio_dev->num_channels =3D ARRAY_SIZE(mt6375_adc_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
+If sensor 0 and sensor 1 share a controller with different temp_factor
+values and request the same trip window, LVTS_OFFSETL and LVTS_OFFSETH are
+programmed with sensor 0's temp_factor.  If sensor 0 later moves to a
+lower window, ownership transfers to sensor 1 with the same bounds.
 
-[Severity: Low]
-Should mt6375_adc_probe() register a devm_add_action_or_reset() callback to
-clear MT6375_ADCEN_MASK?
-
-If devm_iio_device_register() fails or the driver is later unbound, the ADC
-block is left enabled in MT6375_REG_ADC_CFG1.
+Because new_low and new_high are unchanged, should_update_thresh is false
+and the hardware registers are not updated, leaving sensor 1's offset IRQs
+firing at raw thresholds computed with sensor 0's temp_factor.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-ther=
+mal-v1-0-0629a8ab2e4b@yahoo.com?part=3D4
