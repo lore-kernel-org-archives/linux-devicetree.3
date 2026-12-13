@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197963;
-	b=JCFs6TljSLdEPrq/gBkLIsr/Kq4b8aBNu3pCZDo4WrP5z+c2LRjQVCSHSNvTfO2DXsm5
-	 lWiAKp7nw/wGX+mtHzqVzVDzLEpau4gqSBvrSgYNkfSG/Bw31FMIhecQRjaCvc0Wz1aUl
-	 GwQi/gpZrN3nUkzBcIbogbY4jyFeqvdhxBq7d/3tjc4m1FSDonZhiH+6XGo0/ou50MsEJ
-	 Qo1JmVZOX7hRuhMt2cFsi67D2DwFRzgF5OdNj1UCCXurN5sTH6A4REgcumtEcmjrqTCdg
-	 OSk0vjSVI0aIUrEZ4wA1AAYDoAS4jSnP7j1fRDN/1vugw3Nn6zygi8PCvglD46rR9SA==
+	t=1797198058;
+	b=MzcgIvP+gJRd3R8S3V7VxO/VZOEjn5ReucjXnIQVDLutunLa99hhY3dIG37bgfNJ73jR
+	 m0H0ATq352SGxqTTbSCjW8UVdSVrVSDZ0fTc6KWQYkLZZ3ym4D/Cq7wpdX21quereXSCF
+	 UFD6O0qRbWEcfT5sq79rUWuMws+F4mnoMVyCwRZlg0+8gTEEuKrnP5gmsqEtJESuwKLVx
+	 T2/08nV0ra41qYfYkOzFU/tWv3mJqgIvhqlyxQssw0LorFWkpT+hMjIwJ2G7zmVlL1jzt
+	 EscbcE7voa650Co4mSFT3EN9x4E4UTAMPIBci+OS0FpgTedVNrfyCJQ34jNbm61laZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197963;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tGF8PlaIhROXjHfat5kVZul5A8alMc3a1Vas/CCgiEs=;
-	b=Yqj+mUK5bQ6VBT9bwRdxmM1SrLf2TmocqmEI0/rD1ciE9L7hQsEmnejhsIXsoGnMeeLp
-	 RyFE9rfimLnhx6tsU6CCMFKsfMckjdYBIwICbn+Ud0cpREgEYF+WsGrOSfcY18hMooYzU
-	 2ffhZbb7Ifzx2W/0iXliRQ3DUe/4tqFOvK9f9MZCeLfXl4JEL4v+IMimb7XUa3cx83Did
-	 hcxxHqMqoP+iUZeqGpjxb8yUXk3qqXP7r33tYYct27JMaN+NSUJRGV+Xa88fabSZVdo0R
-	 RoFqlrdaAkEoJ2Grw3uAFDMgjT1oQN/mTHs7m8zDuxKl+9dijOPFGp7AbaQ4Jtdd0Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+	b=rwy3Hn1qEpV+VTXzh51n1UUGfCSP4TEHgZiCwuOK6ZnB+mpIuF0iHULKJ90/PyKVua4B
+	 VQQWz1LESzew64aVLWP4KUZTiyp+WNkrOA+uMVwKRk0YZNbww4pzGSwaxxfMsXCND4maX
+	 CAjSFHxEzgc1CFUJitByOdKenRpiegUasAolW0s/2VVXbvUYrXvEH1VlcSx7iqanaFY/f
+	 qOd+H1rS0PmvVkUT/77J6jSuQJpKmovjD+blAD7HbOItu5Fab8Lqn3L7CCju53x2FGXzx
+	 FdaHU2KIYwCjvRNZ9ta9dmY0PpUWrAkwU+XhPb9hFwTxWTW87gFIjJiqIisiYhrIH7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SinFsKb8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhbAAcwl;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E9F606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E59C606A32D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 21:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E59C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SinFsKb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68DF81F00936;
-	Sun, 13 Dec 2026 21:39:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797197963;
-	bh=tGF8PlaIhROXjHfat5kVZul5A8alMc3a1Vas/CCgiEs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SinFsKb8YAm7q9CQiufUTM+b4ZYGqP1rd75w3o4/LOPQzI5e00fwCPBX0JHOHHbzH
-	 tq/kUyXSdvMTGZqlqsF8z/vaOLwomLGq5BqnN+AUV1nJ5ALBNF6aezhCZXwx8/gh9n
-	 dzJgsKqG/iDfngmau8v45p4NBWRNaOy0/koUH+uNLjTOqEGfKk3R2nbYkz0VvszHSl
-	 a20qLgROUDP7RwSCwn9gPK8KVlyQUQmEgYivXcQdO6NROazsSnBSAwIImyfCNgr5cU
-	 Gqd0XW/fyCuXT+Eyu7ufj/GAMaO1sUIyN808glCSnQZdpbX0pmoiYP5u+ljjVGh7AB
-	 5azgBKYWXlPXQ==
-Message-ID: <sashiko-outbox-267302@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v4 8/8] net: dsa: mt7530: add the MT7620
- integrated switch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gleb Pesin" <dormancygrace@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-8-a2e0513944e9@gmail.com>
-References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-8-a2e0513944e9@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhbAAcwl
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso2945672a12.1
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 13:40:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797198057; x=1797802857; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+        b=LhbAAcwlXB0FRWIkJ3bXkpmME18CTCXMb8XphpSrogCyrvzi+XMhEuxTeCv8Xcxwgt
+         MpmJBiVEQ1oo99BHun23Xgh/ktoguJ5SO+nDQxLCGrEUHvKOggptVPOnprq8RLHylRMz
+         GYv7Kb9u/PccoCSp48+Ih3Nla2nKmqpkCU0h52/eba4UbLROtkmj92QUqdtQu35yZ5ZX
+         LySpZR0uDTGCLaSbdKD+EmJYLKmBYsbapMxrQWgPsxsNSNMvT010QbOu/rUdD+ra6IeU
+         DxTj8YBwGyMjqp7T9Ayp7ltsQLbBL+2wwRbjpUuYfYlte1qtunr7IxNvrC9v9mvRoin/
+         aZLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797198057; x=1797802857;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=huNKSBLlx/WjgmDPIUheAWf2xWamZKIIk9xOs0jEMoU=;
+        b=z8y3JtxwPIKQVu9H11IB0AS+SeDLcvlJP7eAD59GJy2JKk0Fn3bPbiCIDiSfCU6jfP
+         GWfhpYS9S8S/yQ9M0tXKSdV4iRbNBNeq4WpVE/SXBO3iJk/ji8BgTBhIBXuJxkSoHyZU
+         +jmllV685olJjE1u+mmd4qV60NMIzrH14DPSXXlYwzTTcV8RMndI2LLfqELD7xnpvbp7
+         45XwOyPIjxnVwu6hVJDnvT/ynQYT6dRSovl3AZLqQdAPxlMBdo82/oQwdv0cOTfwEaCH
+         w44z3QHEaBL1nuB8LDIxaVwKN+46pBR1bgg0zrqIU87kbb/NWE1CDmTRV6OWXaYrByHY
+         YKCA==
+X-Forwarded-Encrypted: i=1; AL+hErFFwBz+XqgC/1o/7YWplRyRGYnul1TJ0o2uPO5gEyFryK0rQz9Adf2wpQkaPluD+Dqs8hKVSgKSer6j@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7YsWHbFi0Z9ThVKls5AThKggslb+zmyeuC6vorYOeTv/EzWpy
+	gzDk0hma6Ww2rahZQsv+vR5/Oyo+bK9ZixHE+I4xTbC2HzcYG8pOvPWa
+X-Gm-Gg: AZFdTZc3EOIoP+NHdtPNADyTmQ2TVMH9iwSiJI/IGJUkhd4WzaPMcqu0MzqeuH37/qS
+	ehZY43nI8S3yW9VEE75rEi7rfc95aZF6vRIgbGwh8bobdQMDIvie7zDNXeUFyWnRfXvMrFNYj/u
+	X6nPLk1Ej0mmAZnLVO+1FZNlYvJFdkyQgmclOdNrIaFQRS5EnZS3avICyWssYnjtaVtpcG3LN+E
+	jppzqTTOuMe7bW4F/NeefZI6bSNcG0qMF+yctGN2dYl9QxH33QP27ZgqW7cJmKR1dawLxfMgMsb
+	Nh2QqNsF150bk55yE2zBXaCZCxGLIh5ULxsHTw6YvJOApuk0akWCGjngybLaUc9106cZVxs3Ryw
+	opet28X9du/Rc346/BCvF5aToIE5r++4WQiWS9RHn5hTQkeIR15YXk0Fq0Mp+vB9FQ1i1T0TiQO
+	tkWyUkre9Auu/kNZRks78+IqZspNNGU7HyGtMW7Xs6Y+kdAIhwrNMd8hrUtURyv6RJSbwsQQ776
+	xjC2pJFUEjl32tYIOaFcbFd8KcS722tG0XK7VkzPJRpp4D9nXPD6OA/QVPDGGAXhv/MktE35uSM
+	VaQmJ93pW8i8wAkRTl7MviFruP1isWmXdQ==
+X-Received: by 2002:a17:906:1014:10b0:c51:5589:31dd with SMTP id a640c23a62f3a-c55e9746305mr200552966b.22.1797198056291;
+        Sun, 13 Dec 2026 13:40:56 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.168.196])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04b794sm1386445a12.8.2026.12.13.13.40.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:40:54 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Subject: [PATCH v5 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy
+ XCover5)
+Date: Mon, 14 Dec 2026 00:40:49 +0300
+Message-Id: <20261214-isg5320a-v5-0-de5c0b012d65@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,454 +92,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:39:23 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OSw6DMAxEr4KyblASSICueo+KhQEDrvhUCaBWi
+ Ls3wKJ496SZ51mZQ0vo2D1YmcWFHI2DB30LWNnC0CCnyjNTQhkpleLkGh0pAdwgygwqACME8/G
+ 3xZo+h+qZn+zm4oXltPf3RG3Hnk+tRbgoZSKTyF8oUx1lqeGST1BR187O73k0PVAXlmO/C1py0
+ 2i/x9gl3h+dEiX0f9cSc8EhK4pUJ1EpTHxx5Nu2/QBSqZZ68wAAAA==
+X-Change-ID: 20261122-isg5320a-6ee19adaa600
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [Medium] net: dsa: mt7530: imply weakens mandatory tagger dependencies
-  in Kconfig
-- [Medium] net: dsa: mt7530: unconditional dsa_supports_eee() breaks EEE
-  reporting
-- [Medium] net: dsa: mt7530: mt7620_setup() omits LOCAL_EN in MT753X_AGC
-- [Medium] net: dsa: mt7530: mt7620_phylink_mac_link_up() ignores pause
-  settings
-- [Medium] net: dsa: mt7530: bus->read_c45 set on C22-only MT7620 fails
-  MDIO scan
-- [Medium] net: dsa: mt7530: unbalanced devm resources in mt7620_setup()
-  and mdio
-- [Medium] net: dsa: mt7530: mt7988_shutdown() leaves MT7620 stats_work
-  running
-- [Medium] net: dsa: mt7530: mt7620_link_irq() triggers PHY work while
-  PHY_HALTED
-- [Medium] net: dsa: mt7530: unlocked ISR/IMR reads race in
-  mt7620_link_irq()
-- [Medium] net: dsa: mt7530: wasteful 50 Hz polling and reads in
-  mt7620_mib_update()
-- [Low] net: dsa: mt7530: MT7620 ethtool -S duplicates standard
-  rtnl_link_stats64
-- [Low] net: dsa: mt7530: mt7620_setup() allows CPU or DSA roles on port
-  5
---
+This series adds an IIO driver and its DT binding for the Imagis
+ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
+Samsung Galaxy XCover5 (SM-G525F, Exynos850).
 
-commit 3b430240dad7de201a5aada97ac31f24b2157035
-Author: Gleb Pesin <dormancygrace@gmail.com>
+Andy asked on v1 why this is a brand new driver: mainline has no driver
+for this chip or its register map. The two Imagis drivers in the tree,
+drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+devices, and the SAR drivers in drivers/iio/proximity are for chips
+from other vendors (Semtech, Awinic, TYHX).
 
-net: dsa: mt7530: add the MT7620 integrated switch
+v4 reworks the driver along the v3 reviews from Jonathan Cameron and
+Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
+addressed, and fixes the two Sashiko AI findings on v3:
 
-This commit adds support for the memory-mapped MT7620 integrated switch to
-the mt7530 DSA driver, including its 16-entry VID-mapped VLAN table,
-software-extended MIB counters, MAC-managed PHY link interrupt, and fixed
-MAC configuration.
+- Reads much less like a vendor driver: the per-line vendor references,
+  the init-table read-back check, the CHIPID read and the dev_info()
+  noise are gone, constant write sequences use regmap_multi_reg_write(),
+  and the 16-bit registers use get_unaligned_be16().
+- The init table was checked against the values read back after a soft
+  reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
+  The other 27 are next to a register that the table changes and stay,
+  because the register layout is not documented.
+- The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
+  v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
+  instead of the _optional variant and always applies the power-on
+  delay.
+- Power management is simpler: no disable_irq(), no wakeup support for
+  now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
+  no shutdown(), and the chip is put back to sleep if probe fails after
+  starting it.
 
-Link: https://github.com/openwrt/openwrt/pull/24493
+Per-patch details are below each patch's "---" line.
 
-> diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-> index 5af8bc1a4dce3..e21145b03da31 100644
-> --- a/drivers/net/dsa/Kconfig
-> +++ b/drivers/net/dsa/Kconfig
-> @@ -30,8 +30,9 @@ source "drivers/net/dsa/lantiq/Kconfig"
-> =20
->  config NET_DSA_MT7530
->  	tristate "MediaTek MT7530 and MT7531 Ethernet switch support"
-> -	select NET_DSA_TAG_MTK
->  	select REGMAP_IRQ
-> +	imply NET_DSA_TAG_MTK
-> +	imply NET_DSA_TAG_MTK_OOB
->  	imply NET_DSA_MT7530_MDIO
->  	imply NET_DSA_MT7530_MMIO
->  	help
+v3: https://lore.kernel.org/r/20261117173333.1853986-1-tadilhusrev@gmail.com
 
-[Severity: Medium]
-Should NET_DSA_TAG_MTK and NET_DSA_TAG_MTK_OOB stay selected rather than
-implied?
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) as a module
+on a v7.4-rc3 based tree (7.4.0-rc3-00023-gdcb8b91fb779+), this exact
+code for probe/bind, runtime suspend/resume, raw reads and threshold
+events: with the thresholds at 300 (rising) / 150 (falling), gripping
+the lower-left of the back swung in_proximity0_raw from a ~4 baseline
+to ~13000 and back, and iio_event_monitor reported the matching
+proximity threshold rising-on-grip and falling-on-release events, the
+chip's GPIO interrupt count tracking them one for one. The chip can
+occasionally need a calibration retry at resume, which the driver
+handles; it stayed calibrated through the grip run. The runtime-PM-only
+behaviour across a system-sleep (s2idle) cycle was checked on the
+device with grip events enabled: the chip is left as it is and keeps
+its interrupt armed over suspend/resume, and runtime PM resyncs on
+resume. Deep (mem/S3) suspend was not tested.
 
-Replacing select with imply allows configurations where NET_DSA_MT7530=3Dy
-while the required tagger is disabled or built as a module, causing
-dsa_register_switch() to fail at runtime.  net/dsa/Kconfig states that
-drivers must select the appropriate tagging formats, and this dependency
-relaxation is also not mentioned in the commit message.
+Build-tested on arm64 with W=1 (no warnings); dt_binding_check passes
+for the binding. checkpatch.pl --strict reports one warning on each
+patch, the reminder to check MAINTAINERS for the new file.
 
-> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-> index 4fab10e89f0fc..c0aa0aacdc824 100644
-> --- a/drivers/net/dsa/mt7530.c
-> +++ b/drivers/net/dsa/mt7530.c
+Based on v7.4-rc1.
 
-[ ... ]
+Tool usage
+----------
+This series was developed during XCover5 mainline bring-up with the
+help of an AI coding assistant (Claude Code, Anthropic), which drafted
+the IIO driver from the Samsung vendor driver's register map, reworked
+it for v4 along the reviews, and drafted these changelogs. I reviewed
+every line and take full responsibility for the contribution. Review
+comments are welcome and I will answer them myself.
 
-> @@ -52,6 +53,142 @@ static struct mt753x_pcs *pcs_to_mt753x_pcs(struct ph=
-ylink_pcs *pcs)
->  	return container_of(pcs, struct mt753x_pcs, pcs);
->  }
-> =20
+---
+Changes in v5:
+- PM: runtime PM only. Replace DEFINE_RUNTIME_DEV_PM_OPS() (which also
+  put the chip to sleep on system suspend) with a dev_pm_ops that has
+  RUNTIME_PM_OPS() alone, so system sleep leaves the chip as it is, as
+  the vendor does, and an enabled grip event can still wake the system.
+- probe: reject a missing or zero IRQ (client->irq <= 0) before
+  powering and calibrating the chip, so a device instantiated through
+  the i2c_device_id table cannot pass irq 0 to
+  devm_request_threaded_irq().
+- read_irq_status(): read IRQSRC first so acknowledging the interrupt
+  (releasing the INT line) is not gated on anything else, and drop the
+  unrelated sample read; read_raw() reads the sample on demand.
+- events_off(): on an IRQFUNC-disable error keep ev_enabled and the
+  runtime PM reference so a retry is not short-circuited, and
+  synchronize_irq() before dropping the reference so a handler latched
+  just before the disable cannot run against an autosuspended chip.
+- events_off_action() (unbind): always drop the runtime PM reference,
+  even if the disable write fails, so it stays balanced.
+- initialize()/read_sample(): use __be16 buffers with be16_to_cpu()
+  instead of u8 buffers with get_unaligned_be16(); drop
+  <linux/unaligned.h>.
+- mode_normal(): scope the retry counter to the for loop.
+- Add a MAINTAINERS entry for the driver and its binding.
+- binding: collect Krzysztof Kozlowski's Reviewed-by (v4 1/2); the
+  binding is otherwise unchanged from v4.
+- Link to v4: https://patch.msgid.link/20261205-isg5320a-v4-0-a9bb8573c064@gmail.com
 
-[ ... ]
+---
+Adil Hüsrev Tepe (2):
+      dt-bindings: iio: proximity: add Imagis ISG5320A
+      iio: proximity: add Imagis ISG5320A SAR sensor driver
 
-> +static void mt7620_mib_update(struct mt7530_priv *priv)
-> +{
-> +	u32 raw[MT7530_NUM_PORTS][ARRAY_SIZE(mt7620_mib)];
-> +	unsigned long ports =3D BIT(6);
-> +	int port, i;
-> +
-> +	if (++priv->mib_port_intervals =3D=3D MT7620_MIB_PORT_INTERVALS) {
-> +		ports =3D GENMASK(MT7530_NUM_PORTS - 1, 0);
-> +		priv->mib_port_intervals =3D 0;
-> +	}
-> +
-> +	for_each_set_bit(port, &ports, MT7530_NUM_PORTS) {
-> +		for (i =3D 0; i < ARRAY_SIZE(mt7620_mib); i++) {
-> +			const struct mt7620_mib_desc *m =3D &mt7620_mib[i];
-> +			u32 val;
-> +
-> +			regmap_read(priv->regmap, 0x4000 + port * 0x100 +
-> +				    m->offset, &val);
-> +			raw[port][i] =3D (val >> m->shift) & m->mask;
-> +		}
-> +	}
+ .../bindings/iio/proximity/imagis,isg5320a.yaml    |  54 ++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/proximity/Kconfig                      |  11 +
+ drivers/iio/proximity/Makefile                     |   1 +
+ drivers/iio/proximity/isg5320a.c                   | 791 +++++++++++++++++++++
+ 5 files changed, 864 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261122-isg5320a-6ee19adaa600
 
-[Severity: Medium]
-Can mt7620_mib_update() avoid polling unsupported and disabled ports and
-reading packed registers twice?
+Best regards,
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
-With always_poll set and poll_interval_ms at 20, this work item runs at
-50 Hz from probe onward even when no user ports are enabled, preventing
-idle sleep on the single-core MIPS SoC.  Every 10th tick it also polls
-unsupported port 5 and any disabled ports.
-
-In addition, mt7620_mib[] packs two 16-bit counters into each of offsets
-0x10, 0x20, 0x2c, and 0x30, so iterating per entry issues 13 regmap_read()
-calls per port (each taking an irqsave spinlock in regmap-mmio) instead of
-9, adding 320 redundant locked MMIO reads per second.
-
-[ ... ]
-
-> +static irqreturn_t mt7620_link_irq(int irq, void *data)
-> +{
-> +	struct mt7530_priv *priv =3D data;
-> +	struct phy_device *phydev;
-> +	u32 status, mask;
-> +	int port;
-> +
-> +	regmap_read(priv->regmap, MT7620_ISR, &status);
-> +	regmap_read(priv->regmap, MT7620_IMR, &mask);
-> +	status &=3D GENMASK(4, 0) & ~mask;
-> +	if (!status)
-> +		return IRQ_NONE;
-> +	regmap_write(priv->regmap, MT7620_ISR, status);
-> +
-> +	for (port =3D 0; port < MT7530_NUM_PHYS; port++) {
-> +		phydev =3D mdiobus_get_phy(priv->internal_mdio, port);
-> +		if ((status & BIT(port)) && phydev)
-> +			phy_mac_interrupt(phydev);
-> +	}
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Can reading MT7620_ISR before MT7620_IMR without a lock shared with
-mt7620_port_irq_enable() lose a fresh link interrupt?
-
-If port p is closed with a stale bit set in MT7620_ISR while another port
-triggers mt7620_link_irq():
-
-CPU0 (mt7620_link_irq)            CPU1 (mt7620_port_irq_enable)
-regmap_read(MT7620_ISR, &status)
-  /* includes stale BIT(p) */
-                                  regmap_write(MT7620_ISR, BIT(p))
-                                  regmap_clear_bits(MT7620_IMR, BIT(p))
-regmap_read(MT7620_IMR, &mask)
-  /* BIT(p) is now unmasked */
-regmap_write(MT7620_ISR, status)  <-- clears fresh event on port p
-phy_mac_interrupt(phydev_p)       <-- spurious interrupt before start
-
-Because MT7620_ISR is write-1-to-clear and the port uses PHY_MAC_INTERRUPT
-without polling, clearing a newly latched event on port p can drop a link
-transition.  Serializing MT7620_ISR and MT7620_IMR accesses under a shared
-lock and reading MT7620_IMR first avoids pairing stale status with newly
-unmasked bits.
-
-[ ... ]
-
-> @@ -688,6 +825,9 @@ mt753x_phy_read_c45(struct mii_bus *bus, int port, in=
-t devad, int regnum)
->  {
->  	struct mt7530_priv *priv =3D bus->priv;
-> =20
-> +	if (!priv->info->phy_read_c45)
-> +		return -EOPNOTSUPP;
-> +
->  	return priv->info->phy_read_c45(priv, port, devad, regnum);
->  }
-> =20
-> @@ -705,9 +845,40 @@ mt753x_phy_write_c45(struct mii_bus *bus, int port, =
-int devad, int regnum,
->  {
->  	struct mt7530_priv *priv =3D bus->priv;
-> =20
-> +	if (!priv->info->phy_write_c45)
-> +		return -EOPNOTSUPP;
-> +
->  	return priv->info->phy_write_c45(priv, port, devad, regnum, val);
->  }
-
-[Severity: Medium]
-Will returning -EOPNOTSUPP here abort MDIO bus registration if Clause 45
-scanning runs on MT7620?
-
-mt7530_register_mdio() unconditionally assigns bus->read_c45 and
-bus->write_c45 even though mt753x_table[ID_MT7620] leaves phy_read_c45 and
-phy_write_c45 NULL.  When __mdiobus_register() invokes
-mdiobus_scan_bus_c45() (for example when no mdio DT child node is present
-and an unmasked address does not answer C22), get_phy_c45_devs_in_pkg()
-converts -EOPNOTSUPP to -EIO, causing mdiobus_scan_bus_c45() to abort
-registration.  Only setting bus->read_c45 and bus->write_c45 when the
-chip provides those callbacks prevents C45 scanning altogether.
-
-> +static void mt7620_get_ethtool_stats(struct dsa_switch *ds, int port, u6=
-4 *data)
-> +{
-> +	struct mt7530_priv *priv =3D ds->priv;
-> +	int i;
-> +
-> +	spin_lock_bh(&priv->stats_lock);
-> +	for (i =3D 0; i < priv->info->num_mib_counters; i++)
-> +		data[i] =3D priv->ports[port].mib[i].value;
-> +	spin_unlock_bh(&priv->stats_lock);
-> +}
-
-[Severity: Low]
-Does exporting all 13 entries of mt7620_mib[] via ethtool -S duplicate
-standard statistics already reported by mt7620_get_stats64()?
-
-Counters such as tx_good_packets, tx_bad_packets, tx_bytes, tx_dropped,
-rx_good_packets, rx_bad_packets, and rx_bytes are already exposed through
-rtnl_link_stats64.  ethtool -S should only expose driver-private counters
-that have no standard interface, as mt7530_mib[] does.
-
-[ ... ]
-
-> @@ -1405,6 +1586,22 @@ mt753x_cpu_port_enable(struct dsa_switch *ds, int =
-port)
->  			   PCR_PORT_VLAN_MASK, MT7530_PORT_FALLBACK_MODE);
->  }
-> =20
-> +static void mt7620_port_irq_enable(struct mt7530_priv *priv, int port)
-> +{
-> +	/* The PHY has been attached before the user port is opened. */
-> +	regmap_write(priv->regmap, MT7620_ISR, BIT(port));
-> +	regmap_clear_bits(priv->regmap, MT7620_IMR, BIT(port));
-> +}
-> +
-> +static void mt7620_port_irq_disable(struct mt7530_priv *priv, int port)
-> +{
-> +	if (port >=3D MT7530_NUM_PHYS)
-> +		return;
-> +
-> +	regmap_set_bits(priv->regmap, MT7620_IMR, BIT(port));
-> +	synchronize_irq(priv->irq);
-> +}
-
-[Severity: Medium]
-Can mt7620_link_irq() re-queue phydev->state_queue while the PHY is
-PHY_HALTED?
-
-dsa_port_disable_rt() calls phylink_stop() before mt7530_port_disable(),
-so MT7620_IMR stays unmasked while phy_stop() powers down the PHY (which
-itself drops the link and asserts MT7620_ISR) and calls
-phy_stop_machine().  synchronize_irq() waits for mt7620_link_irq(), not
-for the phydev->state_queue work it just scheduled:
-
-CPU0 (port close / unbind)        CPU1 (mt7620_link_irq / kworker)
-dsa_port_disable_rt()
-  phylink_stop() -> phy_stop()
-    phydev->state =3D PHY_HALTED
-    phy_suspend() /* drops link */
-    phy_stop_machine()
-                                  mt7620_link_irq()
-                                    phy_mac_interrupt(phydev)
-                                      mod_delayed_work(&state_queue, 0)
-  mt7530_port_disable()
-    mt7620_port_irq_disable()
-      synchronize_irq(priv->irq)
-dsa_user_destroy()
-  phy_disconnect() /* PHY_HALTED: skips phy_stop() */
-  free_netdev(user_dev)
-                                  phy_state_machine()
-                                    phy_suspend()  <-- use-after-free
-
-Because MT7620 PHYs bind to the dedicated mt7620-ephy driver,
-phy_detach_internal() neither unbinds the driver nor cancels
-phydev->state_queue, allowing phy_state_machine() to outlive
-free_netdev(user_dev) and mutex_destroy(&priv->reg_mutex).  On port
-reopen, the same window (and unmasking IMR before phylink_start()) lets
-phy_state_machine() run phy_suspend() outside phydev->lock after
-phy_start() resumes the PHY, powering the link back down.
-
-[ ... ]
-
-> @@ -3075,6 +3393,44 @@ mt7531_mac_config(struct dsa_switch *ds, int port,=
- unsigned int mode,
->  	}
->  }
-> =20
-> +static void mt7620_phylink_mac_config(struct phylink_config *config,
-> +				      unsigned int mode,
-> +				      const struct phylink_link_state *state)
-> +{
-> +	/* Integrated PHY status is synchronized by the switch's PPSC. */
-> +}
-> +
-> +static void mt7620_phylink_mac_link_down(struct phylink_config *config,
-> +					 unsigned int mode,
-> +					 phy_interface_t interface)
-> +{
-> +	struct dsa_port *dp =3D dsa_phylink_to_port(config);
-> +	struct mt7530_priv *priv =3D dp->ds->priv;
-> +
-> +	if (dp->index =3D=3D 6)
-> +		return;
-> +	regmap_clear_bits(priv->regmap, MT753X_PMCR_P(dp->index),
-> +			  PMCR_MAC_TX_EN | PMCR_MAC_RX_EN);
-> +}
-> +
-> +static void mt7620_phylink_mac_link_up(struct phylink_config *config,
-> +				       struct phy_device *phydev,
-> +				       unsigned int mode,
-> +				       phy_interface_t interface,
-> +				       int speed, int duplex,
-> +				       bool tx_pause, bool rx_pause)
-> +{
-> +	struct dsa_port *dp =3D dsa_phylink_to_port(config);
-> +	struct mt7530_priv *priv =3D dp->ds->priv;
-> +
-> +	if (dp->index =3D=3D 6)
-> +		return;
-> +	regmap_write(priv->regmap, MT753X_PMCR_P(dp->index),
-> +		     PMCR_IFG_XMIT(1) | PMCR_MAC_MODE |
-> +		     PMCR_MAC_TX_EN | PMCR_MAC_RX_EN |
-> +		     PMCR_BACKOFF_EN | PMCR_BACKPR_EN);
-> +}
-
-[Severity: Medium]
-Why does mt7620_phylink_mac_link_up() ignore tx_pause and rx_pause when
-mt753x_phylink_get_caps() advertises MAC_ASYM_PAUSE and MAC_SYM_PAUSE?
-
-When userspace configures manual flow control via ethtool -A, phylink
-accepts the settings and reports them as active in ethtool -a, but
-leaving PMCR out of force mode lets PPSC auto-polling keep overriding MAC
-flow control.
-
-[ ... ]
-
-> @@ -3296,6 +3652,122 @@ static const struct phylink_pcs_ops mt7530_pcs_op=
-s =3D {
->  	.pcs_an_restart =3D mt7530_pcs_an_restart,
->  };
-> =20
-> +static int mt7620_setup(struct dsa_switch *ds)
-> +{
-> +	struct mt7530_priv *priv =3D ds->priv;
-> +	struct reset_control *rst_ephy;
-> +	int ret, port;
-> +
-> +	if (!dsa_is_cpu_port(ds, 6) || dsa_is_user_port(ds, 5))
-> +		return -EINVAL;
-
-[Severity: Low]
-Should this check !dsa_is_unused_port(ds, 5) instead of
-dsa_is_user_port(ds, 5)?
-
-A device tree describing port 5 as a CPU or DSA port bypasses this check
-even though MT7620 does not support port 5 and mt7620_mac_port_get_caps()
-leaves it with no supported interfaces or capabilities.
-
-[ ... ]
-
-> +		regmap_update_bits(priv->regmap, MT7530_PPBV1_P(port),
-> +				   G0_PORT_VID_MASK, 0);
-> +	}
-> +
-> +	regmap_update_bits(priv->regmap, MT7620_GMACCR,
-> +			   MAX_RX_JUMBO_MASK | MAX_RX_PKT_LEN_MASK,
-> +			   MAX_RX_JUMBO(2) | MAX_RX_PKT_LEN_JUMBO);
-
-[Severity: Medium]
-Does mt7620_setup() also need to set LOCAL_EN in MT753X_AGC after
-resetting the switch?
-
-Both mt7530_setup() and mt7531_setup_common() set LOCAL_EN in MT753X_AGC;
-without it, local-port mirroring (mirroring traffic received on the
-monitor port back out the same port) silently drops frames even though
-mt753x_port_mirror_add() succeeds.
-
-[ ... ]
-
-> @@ -3324,7 +3796,7 @@ mt753x_setup(struct dsa_switch *ds)
->  	if (ret && priv->irq_domain)
->  		mt7530_free_mdio_irq(priv);
-> =20
-> -	if (!ret && priv->bus) {
-> +	if (!ret && (priv->bus || ops->always_poll)) {
->  		ops->update(priv);
->  		schedule_delayed_work(&priv->stats_work,
->  				      msecs_to_jiffies(ops->poll_interval_ms));
-
-[Severity: Medium]
-Will priv->stats_work keep running after mt7988_shutdown() on MT7620?
-
-mt7988_shutdown() only calls dsa_switch_shutdown(), which does not invoke
-ds->ops->teardown(), and device_shutdown() does not run devres cleanup.
-During reboot, poweroff, or kexec, the 20 ms stats_work will continue
-issuing MMIO reads after shutdown completes.
-
-> @@ -3338,13 +3810,20 @@ mt753x_teardown(struct dsa_switch *ds)
->  {
->  	struct mt7530_priv *priv =3D ds->priv;
-> =20
-> -	if (priv->bus)
-> +	if (priv->info->irq_teardown)
-> +		priv->info->irq_teardown(priv);
-> +	if (priv->bus || priv->info->stats_ops->always_poll)
->  		cancel_delayed_work_sync(&priv->stats_work);
->  }
-
-[Severity: Medium]
-Should the devm resources acquired in mt7620_setup() and
-mt7620_setup_mdio() be released symmetrically in mt753x_teardown() or
-moved to probe?
-
-mt7620_setup() acquires an exclusive ephy reset control into a local
-variable via devm_reset_control_get_exclusive(), and mt7620_setup_mdio()
-registers the internal MDIO bus, a non-shared IRQ, and a devm action.  If
-ds->ops->setup() is called again after ds->ops->teardown() without device
-unbind (for instance in a multi-switch DSA tree),
-__reset_control_get_internal() hits WARN_ON(!rstc->shared || !shared) and
-returns -EBUSY, and the IRQ/MDIO registrations leak or fail with -EBUSY.
-
->  static int mt753x_set_mac_eee(struct dsa_switch *ds, int port,
->  			      struct ethtool_keee *e)
->  {
-> +	struct mt7530_priv *priv =3D ds->priv;
-> +
-> +	if (!priv->info->phylink_mac_ops->mac_enable_tx_lpi)
-> +		return -EOPNOTSUPP;
-> +
->  	if (e->tx_lpi_timer > 0xFFF)
->  		return -EINVAL;
-
-[Severity: Medium]
-Does guarding only mt753x_set_mac_eee() leave ethtool --show-eee
-succeeding on MT7620?
-
-mt7530_switch_ops still sets .support_eee =3D dsa_supports_eee
-unconditionally.  Because mt7620_phylink_mac_ops omits mac_enable_tx_lpi,
-phylink sets mac_supports_eee_ops to false, so phylink_ethtool_get_eee()
-skips its MAC EEE guard and calls phy_ethtool_get_eee(), returning 0
-instead of -EOPNOTSUPP; ethtool --set-eee also returns -ENODEV before
-reaching mt753x_set_mac_eee() if no PHY is attached.  A .support_eee
-callback returning !!priv->info->phylink_mac_ops->mac_enable_tx_lpi
-handles both paths.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-mt7620-dsa=
--rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D8
