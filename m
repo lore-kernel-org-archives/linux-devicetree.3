@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173951;
-	b=qPPiy6Ln1tWhzdW0s0HCaknk9flrBYmKhFCJPntWNJ8QIXJOVFW6pYL2j/OmrL6qeal3
-	 zix0vKdhcCn605hEKaLUpOnf9WBrrO9C1b3gnRVS3+otRkGZHfHMs66+fZJQSB7CirNrX
-	 wbWaqQl+HppHzxkuYq1xLee8a9Mi07gv58ex9ZFIIFjXiYVQ+6p8kARmkYm6krgnrHrlW
-	 SUyFWAERF9iDdBrg9KClr5tFJeCPVvZNL6DnUY4pEYJMbE+A6eGG6CJfnLdhzE3sfMxHq
-	 NI723s1ZpyYQpNsj1gJt3F9s6NaeFOo1N6t0ipQuVuKfRJY4LlgxAPjkqz7+UD0zJ8w==
+	t=1797175277;
+	b=mNgyJ5vFzCY5FVkv/OhlBaFJb3SVFsseaeKEP7ndJSr5cDwo/Nplg1j/LQPHB3DlchMM
+	 R3FsCjBgVlWietIILnTf3l02w2tbleUpNYI7hLSNYRGTqXbniEntE11NGT5xLst+uAvOY
+	 8XpZMoANd0QK5VlRN89fbefIiiew2a4aLFczbftuYX+jlFr28VZ1oeXcfp9L6SYH4QBjk
+	 PEkQwZCk2+Kop2Py82tD82a3sMDIxdR4/KZWJZsDO5h7ljX0JkIn9v/VCts4Xi/FDv3sJ
+	 /7qbXbgAXgprX9sswBT4NYTIWcAyP9R1PQ4Zshw/ZpV1E7aTDBnBb8U0H9K7D1r1o4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175277;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
-	b=wz1J4HrO5+P075d30QCzWOOY+VPzI3wsPR/GV/tlm5tP8fNaeujqzQMp2bL8WFVbTiNy
-	 kpQAsLGDQaz6TKSBItM0QPKHYiZYtUUJxFvq5T6FX5XTg9uaZZs/sawWTtCyTfbu4Lqml
-	 nUeCtCjfLHR9mNU2g8G4HWyaIDSTIuQ3NiaXH9/yhdXGxbEroTsiUwtStKIZS1HLFV3Rp
-	 mosmVYyC/WlbDN2ePWLRJldIq2H1YD6uGL2cqXd3AXbMruvW/eu5goRb8SL4vtUQW5vG5
-	 onwEeG9noBC76AaxuErNBFvK4PtVj3Z6aHn+TaVYv8Jeea0hIEvxlZikq2XRnmCWl8w==
+	bh=DfTt1+8pgrDtJKm3dy1qo0Oe/H0wC/exsOnWnvkZzwk=;
+	b=WAGGWx0yyqGC+6ryC2R02agDRi7RbIC+z1lPFfs2gBLK0sUjIeASAeHZWd+LpZAqR2mm
+	 Xqx3WdMcGxRRqouOJxWfm1GM6NztAD/TsOQQhuPNeQKEvFALyddVzZf3lehQ8S1BsTtDX
+	 R3xIzuzQPZPGOSlco7ehGUaMniOmyRQwNNQE+QFkZVCz486XPxQFJ/iJHJDhvcjiTGWvm
+	 dwcVKm81KW1d2xb7FWtYv0s9K9q/bVVsjdX24z741e58hqwfLaYL8MNOZFB9uVsS1mXdw
+	 VSg4EKIa5DwFogud3FHwU6Vd0T17/jb7piNwxtKh/CtgWeVSXi7S+P3cW7v6lLW0oPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlOC3CGK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E104F606A31D;
-	Sun, 13 Dec 2026 14:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B595A606A31D;
+	Sun, 13 Dec 2026 15:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92EEA1F00936;
-	Sun, 13 Dec 2026 14:59:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlOC3CGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E121F01562;
+	Sun, 13 Dec 2026 15:21:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797173950;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
+	s=k20260515; t=1797175277;
+	bh=DfTt1+8pgrDtJKm3dy1qo0Oe/H0wC/exsOnWnvkZzwk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SyjQ3d7frB3oEBlZUxbeNsdv8VK690QoFg18iJguhFIPv0p3gfNirdaEX2mbGYj0Z
-	 /WQ/np+Us6EWD4Lep/Bht9KI3MLUnKeEPtU15KQozXTYiDGr0ot+dMP7ynZl7i44P9
-	 YcVhX4lRc/sw0CEuBuANXvJLjSHwP99chW2NH7m7uvjgO2wjO7yII+AC3wd3sV0Sc8
-	 B9qg4IpxiI+cHMkzuQk98ZZxb6cDSsZoDcm4EjpRwGChcuGrcV152wOWAZijPZ8n2x
-	 nxziwyKGLx8X76FC5vpfijfcZZshpXtAztf9+WNBaK+v0v+1iKWAv3mySzdNDbsAaP
-	 xpmlkg/Tm0hCg==
-Subject:
- Re: [PATCH net-next v10 2/3] net: mdio: Add Cortina CS7542 bus controller
+	b=OlOC3CGKVeJngzJfPeSPseWUX29HV/v23OI96F6fUpXndtPMLN/xpZKLxD8+XzSr4
+	 bBpLfEdh71Qv3FBugfqH6klCJtqC2LmQQu/9hBgY2XNJU/FKGeO73IlxYJScBoQbsv
+	 CwQ4DC5NtNCSaMqq1Coe3Bto4tx8x4oCVoZc/2qUm0H/rjL/FwWs6olRVmOf/R9Ozy
+	 TXbEbkkCz+ukmuXTHRMHpwN14H3YGpLA+RfK4jxETTaEgc2Qq2KVaBvQippr0cZqBQ
+	 v8+TgLUcDCbEi0gIBaiIfeuEnJT+LSKAsxlo2oGVQKkZIIq1zzeTMzPOsmiBh/zlGX
+	 vZLo3ZtLOgMSw==
+Subject: Re: [PATCH net-next v15 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 From: netdev-bot+sashiko@kernel.org
 To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, Markus.Elfring@web.de, willemb@google.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 14:59:09 +0000
-Message-ID: <179717394912.3136.14724983774892054825@kernel.org>
-In-Reply-To: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
-References: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 15:21:15 +0000
+Message-ID: <179717527587.3136.4918588885641847150@kernel.org>
+In-Reply-To: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
+References: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,172 +78,172 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The driver rejects MDIO transfers while marked suspended, and
-  the error it returns puts the PHY into PHY_ERROR.
-- [Low] cs75xx_mdio_xfer() does nothing to recover the engine after a
-  timeout.
-- [Low] The MDIO_CS75XX Kconfig help says the driver supports access
-  "retaining the prescaler configured by platform firmware".
-- [Low] MDIO_CS75XX depends only on OF_MDIO && HAS_IOMEM, but
-  cs75xx_mdio_probe() cannot succeed without a clock framework.
+- [Medium] The binding example in
+  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
+- [Low] The binding requires the vendor phandle 'cortina,global-syscon',
+  described as 'Global control syscon for network drive strength and…
+- [Low] In the ethernet-port child schema, 'reg' has only 'maxItems: 1'
+  (lines 98-99) and no value range.
+- [Low] The DMA reset entry (line 64) is described as 'Shared DMA-LSO/SSP
+  reset, exclusively owned by this consumer.' That is software ownership…
+- [Low] The binding lists only three interrupts, eth0-eth2, all described
+  as 'GMACn CPU receive queue interrupt' (lines 45-49).
 
 --
 
-net: mdio: Add Cortina CS7542 bus controller
+dt-bindings: net: Add Cortina CS7542 network engine
 
-This adds a Clause 22 MDIO bus driver for the Cortina CS7542 controller.
-The bus is clocked from APB, and the MDC divider comes from
-clock-frequency or from firmware. Firmware must leave the controller in
-manual mode, and each transaction uses one bounded poll. System sleep is
-serialized with the MDIO bus lock, and transfers are rejected while the
-device is suspended.
+This adds a new YAML binding for the Cortina CS7542 network engine. It
+describes seven register windows, three per-GMAC receive interrupts,
+seven resets, a reserved queue manager memory region, a global control
+syscon phandle and up to three ethernet-port child nodes.
 
-> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-> index 6f272fae4bb55..3fd35d6be760c 100644
-> --- a/drivers/net/mdio/Kconfig
-> +++ b/drivers/net/mdio/Kconfig
-> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
->  config MDIO_CAVIUM
->  	tristate
->  
-> +config MDIO_CS75XX
-> +	tristate "Cortina Systems CS7542 MDIO controller"
-> +	depends on OF_MDIO && HAS_IOMEM
-
-[Severity: Low]
-Should this also depend on a clock framework, such as HAVE_CLK or
-COMMON_CLK?
-
-With CONFIG_HAVE_CLK=n, the stubs in include/linux/clk.h make
-devm_clk_get_enabled() return NULL. NULL passes the IS_ERR() check in
-cs75xx_mdio_probe(), and clk_get_rate() always returns 0:
-
-	priv->apb_rate = clk_get_rate(clk);
-	if (!priv->apb_rate ||
-	    cs75xx_mdio_frame_us(priv, U16_MAX + 1U) > UINT_MAX / 2)
-		return dev_err_probe(dev, -EINVAL, "invalid APB clock rate\n");
-
-So the driver can be built in that configuration, but every probe fails
-with -EINVAL and a misleading "invalid APB clock rate" message.
-
-> +	help
-> +	  Support Clause 22 PHY register access through the CS7542 MDIO
-> +	  controller, retaining the prescaler configured by platform firmware.
-
-[Severity: Low]
-Is this help text accurate? cs75xx_mdio_probe() keeps the firmware
-prescaler in only one of three cases:
-
-	if (device_property_present(dev, "clock-frequency")) {
-		...
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-	} else if (!divider) {
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-					     2 * CS75XX_MDIO_DEFAULT_HZ);
-	}
-
-If "clock-frequency" is present, the firmware divider is replaced. If
-firmware left the divider at 0, a divider for the 2.5 MHz default is
-computed instead. In both cases cs75xx_mdio_configure() writes the new
-value to PER_MDIO_CFG at probe and again on every resume.
-
-The commit message mentions the clock-frequency override, but it does not
-mention the 2.5 MHz fallback for a zero divider.
-
-> +	  Transactions use bounded polling.
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
 > new file mode 100644
-> index 0000000000000..61b88c7c6726d
+> index 0000000000000..6389f8bd5ca5c
 > --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> @@ -0,0 +1,162 @@
 
 [ ... ]
 
-> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
+> +  interrupts:
+> +    items:
+> +      - description: GMAC0 CPU receive queue interrupt
+> +      - description: GMAC1 CPU receive queue interrupt
+> +      - description: GMAC2 CPU receive queue interrupt
+
+[Severity: Low]
+Only the three GMAC receive queue interrupts are described here. The
+top-level description also lists packet DMA, QM, TM, FE and the scheduler
+as parts of the engine. Does this block route TX completion, DMA or error
+interrupt lines to the GIC?
+
+The driver added later in the series ("net: cortina: Add CS7542 CPU
+network datapath") reaps TX completions from NAPI and an hrtimer. In
+cs_ne_ni_init() in drivers/net/ethernet/cortina/cs752x_ne.c it also clears
+an engine interrupt enable register through the syscon:
+
+    ret = regmap_write(ne->global, GLOBAL_NETWORK_ENGINE_INTENABLE_0, 0);
+
+If more lines exist, should they be described now? Adding them later means
+appending entries to keep the interrupts order compatible. If the hardware
+really has only these three lines, could the description say so?
+
+[ ... ]
+
+> +  resets:
+> +    items:
+> +      - description: Network interface reset.
+> +      - description: Forwarding engine reset.
+> +      - description: Traffic manager reset.
+> +      - description: Scheduler reset.
+> +      - description: Queue manager reset.
+> +      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
+
+[Severity: Low]
+This isn't a bug, but "exclusively owned by this consumer" reads like a
+software ownership policy, not a hardware description. It matches the
+driver's choice in cs_ne_probe():
+
+    ret = devm_reset_control_bulk_get_exclusive(dev, CS_NE_NUM_RESETS, ne->resets);
+
+The reg entry "Complete DMA-LSO and DMA-SSP registers" also gives the
+whole window to this node. Would it be better to state the hardware fact
+instead? For example, the binding could say that the SSP function is part
+of the network engine and cannot be used on its own.
+
+If an SSP function is ever described as a separate node, this wording and
+the exclusive reset model would conflict with it.
+
+> +      - description: Network interface XRAM reset.
+
+[ ... ]
+
+> +  cortina,global-syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: Global control syscon for network drive strength and status.
+
+[Severity: Low]
+This vendor phandle is listed in required, but the commit message doesn't
+mention it. The message says only:
+
+  "Describe the register windows, interrupts, resets, GMACs and reserved
+  queue-manager memory."
+
+Could the commit message describe this dependency and explain why it is
+needed?
+
+The driver later in the series uses the syscon to set GMAC pad drive
+strength directly in cs_ne_ni_init():
+
+    ret = regmap_update_bits(ne->global, GLOBAL_IO_DRIVE_STRENGTH,
+                             GMAC_DS_MASK, GMAC_DS_MASK);
+
+Pad drive strength is normally pin configuration, described with pinctrl-*
+properties. Here the maximum strength is hard-coded, so board DTs cannot
+tune it. Would pinctrl be a better fit for the drive strength part of this
+syscon dependency?
+
 > +
-> +	if (priv->suspended)
-> +		return -EHOSTDOWN;
+> +patternProperties:
+> +  "^ethernet-port@[0-2]$":
+> +    type: object
+> +    $ref: ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+
+[Severity: Low]
+The port reg has only an item count constraint, no value range. The node
+name pattern checks only the text of the unit address. Something like this
+would pass dt_binding_check and dtbs_check, even though only GMAC0-2
+exist:
+
+    ethernet-port@1 {
+        reg = <7>;
+        ...
+    };
+
+The driver rejects this at probe in cs_ne_cache_addresses():
+
+    if (ret || id >= CS_NE_PORTS || (present & BIT(id)))
+        return -EINVAL;
+
+So there is no out-of-range access. Should reg still get "maximum: 2" or
+"enum: [0, 1, 2]" so that schema validation catches this?
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
 
 [Severity: Medium]
-Can this push a polled PHY on this bus into PHY_ERROR across system sleep?
+Does this header exist anywhere in the tree? The only cortina headers under
+include/dt-bindings are reset/cortina,gemini-reset.h and
+clock/cortina,gemini-clock.h. Nothing in this series adds
+include/dt-bindings/reset/cortina,cs7542-reset.h.
 
-cs75xx_mdio_suspend() only sets priv->suspended = true. The hardware stays
-clocked and usable. From then until cs75xx_mdio_resume() runs, every
-transfer returns -EHOSTDOWN.
+dt_binding_check runs each example through cpp. The missing include is a
+fatal error, so the tree-wide dt_binding_check run fails once this patch is
+applied. Without the header, the CS7542_RESET_* macros in the example
+resets property are also undefined.
 
-A PHY state machine can still be running in that window. When the PHY
-has mac_managed_pm set, mdio_bus_phy_suspend() returns before calling
-phy_stop_machine():
+No binding in the tree describes the global control/reset/syscon node that
+&global and cortina,global-syscon point to either. So the reset index ABI
+is not defined anywhere in the tree.
 
-	if (phydev->mac_managed_pm)
-		return 0;
+This commit message doesn't mention a dependency. Only the later driver
+commit "net: cortina: Add CS7542 CPU network datapath" says it needs "the
+CS7542 global reset provider from global-controls v7", which is an
+external series. Could this patch state that dependency explicitly, or be
+sent together with the global control binding and header?
 
-The same applies to phylink_suspend() with mac_wol=true. That path only
-sets PHYLINK_DISABLE_MAC_WOL and turns the carrier off, without stopping
-the PHY. stmmac with PMT WoL is one example.
-
-The poll work runs on system_power_efficient_wq, which is not freezable.
-It can run after this device's suspend callback. On resume it can also
-run before dpm_resume() reaches this device. After a sleep longer than
-the 1s poll interval, the timer has already expired and fires right away.
-
-_phy_state_machine() tolerates only -ENODEV:
-
-	if (err == -ENODEV)
-		return state_work;
-
-	if (err < 0)
-		phy_error_precise(phydev, func, err);
-
-phy_error_precise() calls WARN(1, ...) and sets phydev->state to
-PHY_ERROR. phy_is_started() is then false, so the poll is not re-queued.
-On the MAC-WoL path, phylink_resume() does not restart the PHY either.
-
-Would this cause a WARN splat, or a panic with panic_on_warn? Would it
-also leave the link down after resume until the interface is brought down
-and up again?
-
-No other driver in drivers/net/mdio/ gates access this way. Returning
--ENODEV instead would not fix it either, because on -ENODEV
-_phy_state_machine() returns before re-queuing the poll.
-
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(addr, priv->base + PER_MDIO_ADDR);
-> +	if (!(addr & MDIO_ADDR_READ))
-> +		writel(data, priv->base + PER_MDIO_WRDATA);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-What state is the engine left in after a timeout here?
-
-When cs75xx_mdio_wait() returns -ETIMEDOUT, the engine is not aborted or
-reset, and DONE is not acknowledged. The next call clears DONE, rewrites
-PER_MDIO_ADDR and PER_MDIO_WRDATA, and sets MDIO_CTRL_START. It does not
-check first that the abandoned frame has finished.
-
-cs75xx_mdio_wait() polls only MDIO_CTRL_DONE. If the stalled frame
-completes after the new call's DONE-clear write, the poll sees DONE
-straight away. Could the next read then return the old frame's
-PER_MDIO_RDDATA as its own result?
-
-The controller may sample ADDR and WRDATA live rather than latching them
-at START. In that case, could rewriting them mid-frame also put a mixed
-frame on the wire, for example a write to the wrong PHY register?
-
-The commit message notes that the engine can stall. How the hardware
-behaves when a timed-out frame completes late is not documented, so this
-has not been verified.
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-cs7542-mdio-v10-0-acff498e6b00%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3%40gmail.com
