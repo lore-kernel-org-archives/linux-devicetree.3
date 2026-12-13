@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193860;
-	b=npGFV4UHEUEvbnMw3nIk5UFZ3IW2rd/Ob+bPeukk+atyeV0QStWkAnhFdLO8Q1+XUpBa
-	 ZFHN17GXjviz4aYccey2XFva4U0drXWRbdYrlD6eo5A515S2SHxK82Q77DlngOrjZ++KV
-	 bqO3DD/MkB7IWdPjnxe10/MTqfVHL8M86QekXo5N4wGyoxM4oH9uaSJqwEQI1rXdqSSsl
-	 2beis0G4HmpLdkSyxpHjctxSsrC2fN9lc9IR76+N3mfvxrQuuXBHQsyITFA++Re0gNHUi
-	 7vACHIUdwOS1UDeI4XtODJ+SaHCOIn9tEXmKzi+53akmi75Du7bUJpRz/CRFknSGuaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193860;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=aFCnVa4PSybsymQeBmZnCHS/yFQVMn9syVb4DQOALFw=;
-	b=aJEf627Ea1Xh9c1c0MnZXlW+PPhEmkR2CesfhiwjE0VykA9YCELFmE9UI68qbl+BIPLt
-	 6b+wGMrQy74ynDduudywNPd0JHNr3s/hT/5xv01KBrAt9wa2p7gv6kX6quCDkjxUasBZp
-	 CX/mC+2LNtbu3qdzOFIF+DfyERFnh6zGUmp1LZgTGIddQQh8bmAGC+MIoXuXGeUKoBsIZ
-	 z1RmQoHBGBEN+oYBytVSVmqCAAvBe9J4nGMb4/kp5ybv31wMEl2nF7bSrQBdlgb7CpYQO
-	 L3+igYQ7DmlLhOt9oSC8/fg5InfqpsQO6Zj/nPK3OWFDDopyKWqJr1KbFAZU57Lb6cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=hwHrKHjT;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797194024;
+	b=ePswWtMf5CQ/7VmnWXhPPyIaC34ZmwVWct/3qHfI2+qWm6Y6VYpfuRAkCunK8x8wBPJq
+	 efpchq1gOk+LW+6lWcnvPiUd5Dz2gdiBdlcSzFcsimufx+sXhZ8kI0oqkc3V0lwKMf6Sd
+	 RfHpOQzdK3JnXdrN+X2x0d2jmQJsp2qR7Cm9kffSduYffEJbWy+2Z7PLydPsZVuGpCxs8
+	 TQaoyzSYsHifgn7wTGrkOQj6BDvdFqX2GwyrIcB5VRMeoL0UVefMfowE4Y/tEZYP0xcAB
+	 1kZwmFTBndLbws3zFeco3a/Xqm/jtl93qx40eZDEzFUWw7NdltZPCD2ZZ2+1dnecshA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194024;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
+	b=5CZ+Y5zn1/XJNfldoxoITROdVS8hnXVyFf8Vt7In19r34OjSqNppFSjKHtACgq3fC+2k
+	 pVmJTT/Yh/TwHIZ3khbTZvE1X4T3kYza+ccaSqno1+p46qEBxzYQem4rtM9HybQMIp2jg
+	 yJDX5BnUqGnstYBwjRH9OXwdJC7RPRm46CsWcPSKa8K/nQZIp9jdNtLHwOVTVkcmusCkK
+	 BdZgxoOoXFMUeqyIoVK+DQY4boAli+8cHy3MqxZmVE6al/+sRXWMgC+jaTrvZC8Gdg43b
+	 gjLyRJDlgzhN4WLSkTLJZZ/TL2K+eJH7rJiDPDN1c1vLKkgn4vaBcn4Bgpw16HCtYKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipQX+UbC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5172F606A31D
-	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 20:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5172F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2331606A31D;
+	Sun, 13 Dec 2026 20:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=hwHrKHjT
-DKIM2-Signature:  i=1; m=1; t=1797193857;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.net;
- s=s31663417:rsa-sha256:XoUloNa8EToEg7RZobAhPR4dW63z
-   vzFW5M1LUQaJoH45zUguybVvA5g7XmLLHtMLlSEmwNtU9gdbs9BE1kMaiTrbxyzN7hoqq0mJIvW
-   b+XJlBgmvyEv3vCZhvusiYwwD4xx4n7wpz4zyyZZ67niUXid3FyUMp2S9YIPGVFJYX8hv3iMoFb
-   u1nWOqs1bEW7Zn7BTQDFXpMAKhFcSxf646gGlK6r3udcm8zbA/g+dVVAheUWDUWH/NOh4lRYD3F
-   PSaXi6Jsb81Av9+ti0lZpYGytCKMvU/8XkEi1BvAZjg2zf//6GV3qbjK+MUTWxmtJ/C5pKYUwX0
-   cZVqO4VQm+6EzA==;
-Message-Instance:  m=1;
- h=sha256:
-   +Nv/YDv5MvqWifNntDEZeEhSqiAYf3d5d5yKXglV1Mk=:
-   LPLNHoe2bFkussy3g60O4gYPC3SWeJa8FgrcklL0mPQ=,
-  sha512:
-   1StPW/RGhOWU5G9lVDB/wf+ErN3xVuhzT+4L30ciEZ0RoS5rci10dEz4vyrV6eVjczg+emoLKGZDtU+b2AkpdA==:
-   fvsc34ZFOcvR8p63JTD084pMWijyF5ab91iKj8n/JfoRr/ClhfbF/pEiK9ZCBMrF/ffcRfj4MOXMbTtXMxacWQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797193853; x=1797798653; i=wahrenst@gmx.net;
-	bh=aFCnVa4PSybsymQeBmZnCHS/yFQVMn9syVb4DQOALFw=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=hwHrKHjTenrvDfUOGHqPM6r4HJTwgnqY/c5aqCd+eSYswZ9elImIaOfa8A40wV2l
-	 pZ/Ix3fKOezc/zvcoTC2YYEd/Ba6bSBSyam1BZcDAfTKpy6XGuj8WqrRFJ9TpTiNM
-	 XRj6iS2NFtaD+K+zAH8uuKqWzlfItCvubSuRRuTQRl/98YTN0Sxh5XO7ilkh8oonU
-	 UyxAf/m3Derd4vsdFeJqRBB+E9jrCkY2NDD7e2Y+mTAtRuje50ZPHHOTLuMBBpcR9
-	 1hKUR3VfcymD94iIUM7YEMWPr6lkYfqekt0A5H6uYGAg3OolOXwJLYpkBHUTk21yV
-	 nOP+gLUheaq4gnFaPw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MLQxX-1xtgeE03kJ-00PAzQ; Sun, 13
- Dec 2026 21:30:53 +0100
-Message-ID: <0529c9b1-7fbb-414f-85f3-92c9529ef52b@gmx.net>
-Date: Sun, 13 Dec 2026 21:30:49 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipQX+UbC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797194023;
+	b=mhGfVguSEz++s3TrEnJ72m3vD1STmJZpc/tBJ6jDM6AcVD/Dmp2RkO8FtG5CzbGhu4dl
+	 ZiPL2jZaRwBb9Nc9rtBx15VZBh7/qErPR5qBMXGOAumVeYdPHvaaALRoeHodCJHRFA0o1
+	 /FEvm5awbEogTmg5j8/WaM/4pnMBUbuqCXP7ag2B9aW3r9e060Kht6JTHiRxcpXWrBPz2
+	 saKeeaK/et3hu0vRzcHv/kubp0bg2ryduBYu02N3SHxZCEMdAOoeojbaL4N+dmpt87/xt
+	 +rcBbNUS+ZscHEd9IS/18UgrXMft5lB6JDnXb2WP5/ZqTcDZBUJSzlbWM6GZ0QkvHZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797194023;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
+	b=uu9JmD6aoujSB0Q8WevlDNQJoivk3ZJSC3O5iZmU2ihj9A5pWlpg567R+NVnjSfsheSJ
+	 PXQ5Hoy8COd6GUz5e20T0ThAU621Dry2AQ/nPN10faqvkI9iNPcmfaVTi9HIChB3ZKyK5
+	 i7Mtdk+tmCey3Aet+2V1ix/jv0HAzekSvVNvfBJAdPKJusyrJqwNc2IECPade9MZK1owr
+	 qPN0blQuAl65MF0pV4DkPvhCa9qYb8IARlxO/E5c5h0lAi3NZpFLXgDcPcoCQexj6wIne
+	 qadAqs28FCM8bGzhqQAHAIuQlrCxDKJy4clzWqHrPmN/L6FZQPKd31UbtsVxzQK1Pww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E35F71F00936;
+	Sun, 13 Dec 2026 20:33:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797194023;
+	bh=5sG2RMNKj5IDM7Y/gDvwdiHu3v8OZUq5yZ7WWiaRSIY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ipQX+UbCyM+OGe6VfyjmX7LVN2FQMXEVh2XHsIIrwHTdiHfbnuUyLjAd/imwkzMiw
+	 /Sx/7K6UtdTMZPJQ+ckLDoYN5MYHyX51arQ156Nbcj1fXkzodWx6gUW7vMVfTLu9vU
+	 zdNhYFgq0t5BUAAiM/QRA7ifumpyAB9Ce79XANIaBFpCOLeTo+WZZvbe2PdFpE32Ar
+	 VPuV4e4h5+9pa+t+O9Q2EReI6/3BInHGDBmjPmGbqlA5Sz6zA2iaUIyuHarvndsOrS
+	 8Nlkf/oC6x52D6VBxwav7aZLzDY34N4C/FgnuwNKqKP0Tx4Am8+rIC/lz/0puab+AG
+	 u58GiRwsq9kwQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6F47C53696;
+	Sun, 13 Dec 2026 20:33:42 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sun, 13 Dec 2026 21:33:34 +0100
+Subject: [PATCH] arm64: dts: qcom: sdm845-oneplus: Align battery design
+ values with BQ27411 OTP
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,205 +83,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>,
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Stanimir Varbanov <svarbanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>
-Cc: Phil Elwell <phil@raspberrypi.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
- Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-3-cheng-yang.chou@linux.dev>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261213171954.86438-3-cheng-yang.chou@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:88vnfugSQQbqvAtk+uRE1AGkWG03ncQ1+h6ZCSb9GM/OwX9JVxb
- cQJiFGCUle5Ecl8vkdTmOJfv3zO6VzO4CH1icU2SxSaQv5d+AqpAjMP5ENdlZNS/CRutPSg
- 3j/Q8wmt9YEliaYKPdwBRYndIkbU4w3sytldrRXh8hk2YLOYE8EfhbzQ07g+Zh2OJYOv5rb
- Wi3eO0OJWGL2o/OLwKd2Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:e+9Fmt5x+y0=;t4wiAcRbO/UChVJM95xqWYGO3UX
- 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
- ZJoiMJ8uxFuhq5Lbgw0eYKnC0cvMfgMZv6V7g==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-oneplus-battery-energy-v1-1-bf04c78ccf78@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJraRGr2JclPKDNaaQmUIkh
+ LtTdfkt3ttIIRFKt2ojwRI1jqnAnCoKT58GcOyKydbWGWvOPCZM71m59TlDVkaCDCsHoLnWl85
+ 511OJJ0EfP7/x/fG3zu0LIX9vtO8HuXkW/noAAAA=
+X-Change-ID: 20261213-oneplus-battery-energy-cee4907d6a6f
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3491; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=b0HfgECitlViCK8p6g8O/LAq6ETcdAJfJdcxrHUCMV0=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHwElDX3VI4SZsuJKKZj7Ega9h/GlTjQUy0La3
+ hyxDnQB9CuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax8BJQAKCRBgAj/E00kg
+ chsbD/9fF6rNXm8QmokO+0LXDfTbaIp8qv8P3Knt6duz3khrKlazXqxEo17Ya2aeQbEsx6RUCwQ
+ wscPNMzK9pkEGPDgNQ9py7PJLPvJPeQL3zoC2IVjg6AzVA7rXElcG2Xx5Gookq/xVCDsALMpJzz
+ 9IMeCqf7PKrPZdiGqZHzRvUSKRygIu1qsye+2df9MuoXHOyqGjhBmd07rwFIwJqpv+3acj/P8OW
+ VD0IqxdI4hBeFDJ0VkM/MjpPuASG4HpfGnRT3JeBdB/pwNy5MieH4glii7mId3K6x6Vi21p0C5b
+ /v8MOyS0q4mMI9Q7xegDsXEbsT6XFnuAUjCh46/m1K8CJC7tkU+sOK3cxf45Q/gNXqZE9M/eI0s
+ aSr+60EXm4DCkZOSviyAlriTTX9pyIsMtgfszEZSr1apBS/9CtaKxEga/6BymNpg0R9GrQcV+cr
+ Y6OAYmLv/0D6gQgCNsDT5FsYVTDgEWtdJO+Wzj+DaWNQrYkCJi4pCbuNPcZUyRLh3zi8Iy9QdF/
+ VliR5WqEUcBfn2jXXHt/wB8o/Cy8Js3tto7rrqt1xbLQVWahoZldSxGX2mwW/X6HXDxEKDKEZsD
+ 1OQRQanwrF/LtjYejOYPKVDs18QWeMIJw0y5m+SXUuCs87BQxBQX3VtKi7KIV5CcP/DRxk1SDwk
+ 3fvUDg4EbNY3P6w==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: David Heidelberg <david@ixit.cz>
 
-Am 13.12.26 um 18:19 schrieb Cheng-Yang Chou:
-> From: Stanimir Varbanov <svarbanov@suse.de>
->
-> The RP1 ADC on the Raspberry Pi 5 takes its reference from the 3.3V
-> rail. Describe that rail as a fixed regulator and enable the ADC.
-according to [1] & [2] there are multiple 3.3V rails on the Raspberry Pi=
-=20
-5 PMIC. So we better use the exact name VREF_3V3. AFAIK the reason why=20
-we need to use a fixed regulator is that the PMIC is controlled by the=20
-VideoCore firmware. Please add this reason to the commit log or maybe=20
-even better as a comment in the devicetree.
->
-> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> ---
->   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 13 +++++++++++++
->   1 file changed, 13 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm=
-64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> index 75b262e292cd..e387d6df3d9b 100644
-> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> @@ -16,6 +16,14 @@ / {
->   	aliases {
->   		ethernet0 =3D &rp1_eth;
->   	};
-> +
-> +	rp1_vdd_3v3: regulator-rp1-vdd-3v3 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vdd-3v3";
-Please adjust the name (see above)
+The TI bq27411 fuel gauge driver expects both
+charge-full-design-microamp-hours and energy-full-design-microwatt-hours
+on the monitored simple-battery node, warning on boot when design energy
+is missing and otherwise reprogramming the RAM-backed data memory
+(Class 82 Block 0) and soft-resetting the gauge whenever DT values
+differ from the chip's factory OTP configuration.
 
-Thanks
+Dumping BQ27411 Data Memory Class 82 Block 0 (DeviceType 0x0421,
+CHEM_ID 0x3859) over I2C on both devices shows the factory-calibrated
+OTP values:
+- OnePlus 6 (enchilada):  3240 mAh, 12474 mWh (3.85 V), 3200 mV terminate
+- OnePlus 6T (fajita):    3640 mAh, 14014 mWh (3.85 V), 3200 mV terminate
 
-[1] -=20
-https://github.com/schlae/cm5-reveng/blob/7fe61ca8/README.md?plain=3D1#L12=
-4
-[2] - https://rpi.dpetzel.info/pi5/pmic/
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +		regulator-always-on;
-> +	};
->   };
->  =20
->   &pcie2 {
-> @@ -41,6 +49,11 @@ dev@0,0 {
->   	};
->   };
->  =20
-> +&rp1_adc {
-> +	vref-supply =3D <&rp1_vdd_3v3>;
-> +	status =3D "okay";
-> +};
-> +
->   &rp1_eth {
->   	assigned-clocks =3D <&rp1_clocks RP1_CLK_ETH_TSU>,
->   			  <&rp1_clocks RP1_CLK_ETH>;
+Add energy-full-design-microwatt-hours and align
+charge-full-design-microamp-hours and voltage-min-design-microvolt with
+the fuel gauge's factory OTP values so bq27xxx_battery_settings()
+validates cleanly without warning or overwriting the gauge RAM.
+
+Fixes: 12dfb002ca01 ("arm64: dts: qcom: sdm845-oneplus-*: add fuel gauge")
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts | 5 +++--
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts    | 5 +++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
+index 276217f7216b5..31f06267e914d 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-enchilada.dts
+@@ -11,18 +11,19 @@
+ / {
+ 	model = "OnePlus 6";
+ 	compatible = "oneplus,enchilada", "qcom,sdm845";
+ 	qcom,board-id = <8 0 17819 22>;
+ 
+ 	battery: battery {
+ 		compatible = "simple-battery";
+ 
+-		charge-full-design-microamp-hours = <3300000>;
+-		voltage-min-design-microvolt = <3400000>;
++		charge-full-design-microamp-hours = <3240000>;
++		energy-full-design-microwatt-hours = <12474000>;
++		voltage-min-design-microvolt = <3200000>;
+ 		voltage-max-design-microvolt = <4400000>;
+ 
+ 		/*
+ 		 * Typical designs have multiple charger ICs which can handle more
+ 		 * current but the OnePlus 6/T do not, hence the lower limit. This
+ 		 * does not apply when using the Dash Charger, however this is not
+ 		 * yet supported.
+ 		 */
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+index e9d1a1c6ac596..c586ea838b42d 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+@@ -10,18 +10,19 @@
+ / {
+ 	model = "OnePlus 6T";
+ 	compatible = "oneplus,fajita", "qcom,sdm845";
+ 	qcom,board-id = <8 0 18801 41>;
+ 
+ 	battery: battery {
+ 		compatible = "simple-battery";
+ 
+-		charge-full-design-microamp-hours = <3700000>;
+-		voltage-min-design-microvolt = <3400000>;
++		charge-full-design-microamp-hours = <3640000>;
++		energy-full-design-microwatt-hours = <14014000>;
++		voltage-min-design-microvolt = <3200000>;
+ 		voltage-max-design-microvolt = <4400000>;
+ 
+ 		/*
+ 		 * Typical designs have multiple charger ICs which can handle more
+ 		 * current but the OnePlus 6/T do not, hence the lower limit. This
+ 		 * does not apply when using the Dash Charger, however this is not
+ 		 * yet supported.
+ 		 */
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-oneplus-battery-energy-cee4907d6a6f
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
 
