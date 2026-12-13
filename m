@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150827;
-	b=Lbn4pmkANGOh7d8+YuttaGE4DXrAE6EP+ooxmAWgm38Vy4fZp8+uc+NCF4Fp+kK/bhuP
-	 /SCHakCa7/Q/DJnd3KwLZyJ2NmyAgLd0c2Sr5QukV9EfZk39MyOrwjmmR3Mc6A78M5CKI
-	 gGrul3d5MQH2bBxPXkQaEMbrCzNzI2DfZWOIClkB7jSbcPkAbhTXNV/T3E1/y7Ba72pcl
-	 w+TrYpYy5dLZT/FuLrsvEbge2Cjbld8RRt+UewyHhSNS8JsF4Ox6GZwZ0F+ve1f43yc0o
-	 VCdkue3nU9Hj9Sv4BEjg+fr20nKk4+Aqf8q2zBKMk+k5evVncTvD9EomqEuEL9glpQQ==
+	t=1797150832;
+	b=TY3m5jpov3Km64NZdrW8sQnE3HSUMOfoYbBuUZqcSC6KApTG81+fPBBK/GRHgQVWuzwA
+	 36MjHRPnrspkMld2C9hz7O99x1ZWq0T3ppTPJOmQrEsyMRg2ohgAAv7hvvUdRmturz11C
+	 6LKaPcSNUvQJIFcfdJrSbppcR/kh7cGi/H51rKmgEnvP9LIceCCWwTHbgQ0jnnXrdsfTZ
+	 nwOVCxJ68OgiQ+Ip1iqGapBvlIdjtfrX12S90Wj32+/ut1gac5wGaa59vN1ELohbUPfkn
+	 Kna36dxTu9MtnpGaXeXQv8MNHM+Cwh+6GcKOykvdvrpFHN40HilMhwciO44Mi5Dj6cQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150832;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
-	b=vF00n2U2Xeo9edDGIYWlbLkebVoXYQ6ex8H5yOr0cfaNokBg/mlINuI8aoP5wromyfV1
-	 0DUQXDMVItmTCgQEKiEBqFk2A+ODfos8r67S5O9IvAMWYXg8C6O1wx+BRCPGD+dG+APsL
-	 MBUMHJxnShTTjsslBHmWHJW8COVAQ42D4jwqNAdRQgyGA3g9K6rG+zGs+FDZeRED5uMOn
-	 2fEZPOJhsn5TALXwLZpNJ7IeCgG1MEFHsiJYUKwG6hwPjnj0d5yWfWkbciXp1rsRHt9FM
-	 ovrHGzEWy0LaoKMWtaI9Kc5QyV0FVbUFMD2IQJpK+z/+D+xSKo9xdpFUpJIYkbl8ypg==
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
+	b=HH6nUkDsmXPgmjQehTD61TnmjQnVoAXb76I1xVcrz+IQ2ZlU7LCtHKWvdFRDqcqVEEWf
+	 NSzkiV7ghRR3BrnOz2GRvn1SyqYHH8VJkWFCMqHTTi/3Q0ilCGIXykTk2+KOH9vE+6340
+	 42Tq1/r94+aBqVK2HtVbZngprfWeaZNrckJm4Onjq/UkaivjeDnNLgk1fLREwFOQkBT9F
+	 fs2yFSeQweHE+gDp6cw9D+L7FlQPUpQjpUIogEJbqLl3/Jg0UvzwUFl2uEvHh/TMIg7Vo
+	 aOfd08clfPrutpaF0nUdweUg9HJZJ2tzGc7NCn8sV871LVdesDrBLXU8EIgrvTsZtdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThhEKdWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ702zSi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEAB606E40E;
-	Sun, 13 Dec 2026 08:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704026070BCF;
+	Sun, 13 Dec 2026 08:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThhEKdWM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ702zSi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150827;
-	b=E0NXPHOHv+LO/5iOnBzLG5HSn7fSNe47np2hheW8I6RHVG9RqxJGRRYoEZ+8O1QfWcsM
-	 nA1lZ1/RsduqkKV0PGVav6b67KtYfsr+7RTg4vdBzszJUSb5DlRtm2lkrzgRZ07Mbj/Vf
-	 qH7dYMwAkRKHbA1x/u9GTNDTX9sURJNOnDUjFHxu6RR+kVcK2Yh4tJ4bW1+6tQ4ITqR4Q
-	 SROuXp9+8C656rE/FdCRGQM8fpSlzuYe65+LVrWASf2jUtEob58INp6a1zAreu83RRHUU
-	 oe3+edHDneaHcqAAiMSdfiNj+uCzoaQm4IeqWYHnnea+/7ETJXfuk9B6LrPlGvJHK8Q==
+	t=1797150832;
+	b=CudHNj2KLs+L8cvtWLPNAQaLHrPCKmfkw1MMf7aFjOS4QQMqalL3UCvtFxp9KhUFMNy+
+	 ab650A+Bs78igp3EP2dSjwmZqcTszVwFeek8aafUBEgcuqJacon4MD36OD8AQpYVfvtJp
+	 W/kdENIG6NuEJPTtV2kuSI81PFwDsbkuHBtUi80xExvOJ/gZ2ZMYSg2R456b2gS0I0xJ/
+	 AvEdTsRXqEGZ1z4Qrzz3kfvUv6iBvmPApYkkYFRuwZ/V8fTXMSxdL9uDxu5Hc5cxpYUFh
+	 f0QXJTbw33bik48SrVmiYby54py+v40L+FhgtldJEgJ8LR1/bDnxNNAXkppRBClppiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150827;
+	c=relaxed/relaxed; t=1797150832;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
-	b=3mSZ2uawDlEu/ctSHazeaziwjX4wBUpRKFZeHDvWgzVzOOcMUeLGl/SsHN5CI4ucQpyR
-	 BGhKTixt9FDSMQ4oY3aglyBH7H5SzYu0obsvRJS9pQrqZtuIZTvmCQBxFmXvrhD3euVBp
-	 p9WXxBNSw108gVIeQOWhMOWx1wz7y2VvG/nCSxCnoGuTb8O8azjwni+SRTwVu6a6927KM
-	 jMq5sNNwMPGDrHobluuOB0MzJCvJJzUw9UBabp8pnk0J8yBAFpFUcbr76dM9GdyMD4sy+
-	 QRkLzNEtIcaz/+5YtgoD2+Ls6BAsqxle9RMlKRuhL8gUz2UIhtIMeO32JcJOM5lzs9Q==
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
+	b=DFxxz+RlrZTmnmDPlCjMTMUTnd9/QV0R9rxD7rPbYT4PAVmrORbj98Oo07A7U4EEIKoK
+	 sRIgqXL5rMO9aNwU5TcwTQ3yhXJy94ARvuH+LrJHu8U2trbM4wSbexicWxFjMBXl9hU+W
+	 4K9AtOKDyPfR/eQokYvYH1AYPtYVbIMqQWw99iC+UJrAU2PkRDQPAaCZid37PevGQS9xZ
+	 8kw9nDsB+oBY1C4qc9nQhWd1uswkGWxyhyFqb/facsLz1jTxGSj0+FZrAMIDxBSRwJrMv
+	 1xa+tLD8624AYiGEWpJGihAgpHHv7HgQzg5Zm2fePrO4FjYgAS0kqtjYzeQCfzruiAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EEA41F01572;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 33EFF1F01569;
+	Sun, 13 Dec 2026 08:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150827;
-	bh=lW3PJAaS2M6ym2geGEZxZoF64AgrNBTRw5dxhJy94Yo=;
+	s=k20260515; t=1797150831;
+	bh=dgJ9XcfVxTZirmat0L4+XfViUsfznVOB3EDhkUGZMEA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ThhEKdWMAtTVly6VkswWTjyFMi0fd6FByDdrepNWf5L2Sx6yoBx5TG1hDKSl/RVLg
-	 1Kna6JEYEbfxa/9QpFTYRIAStoazwIEZZqVcbzPiLwnUdwZMBp8OsVSdAdMRwpyWrG
-	 9r6kjipL0Tf9YK/UBK5la9iwhyqp9zubcPDizqK7nYH+WkerLPSHTHA/iKd3CxU0VT
-	 IygQpplU+Bwop3uB0FRtFX+EdeK9BaWaj/zsO5hFQ//MoaCJevrDVB4sCuirvoL1i+
-	 KTGOzDFOCxBotYkP/OBkZkbfh5aBEyb+7bLwnk47NM9fY1++RbrQR9Q+CjrSzJVz2L
-	 OsIpREiBA5fXA==
+	b=OQ702zSijrKMK3eCVtGkyTgOw40m04VaDB9ui4GkdLbKa02oGz72YsiHpYDxZ33kt
+	 QtlHMsKo8LTiYINImHnKn2DsTm4ujCUNq83OFKHOshsh6D953YSpOSfI2dc6zWcGCT
+	 68gIc7w4JuUXk9TeKG+Yxz9lSzR+ciMjmbWmM3MRChTc17eUJ1WaH/QswkyinreMeR
+	 /xq/sGVoA/il701nn0SxmtBFV4LE8LgWR/Rdydpz8dTFwU8lJA43NmlSSyOUOwmWkH
+	 8J/F+qvp1NrYyRShvG5LWA32o3G3QYuLhdbLLJr0RpE2NkUURVQ2MCVnXfz255KOpX
+	 rVGM0XsmXH08w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F7DD532ED;
-	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B6179532ED;
+	Sun, 13 Dec 2026 08:33:50 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:47 +0530
-Subject: [PATCH 5/6] pmdomain: mediatek: Allow ten bus protection steps per
- domain
+Date: Sun, 13 Dec 2026 14:03:50 +0530
+Subject: [PATCH 2/3] dt-bindings: spmi: mtk,spmi-mtk-pmif: Add MT6983 and
+ the RCS interrupt
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,25 +84,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-5-325880e0685d@yahoo.com>
-References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
-To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
+Message-Id: <20261213-aries-spmi-v1-2-1a034162f18d@yahoo.com>
+References: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+In-Reply-To: <20261213-aries-spmi-v1-0-1a034162f18d@yahoo.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Hsin-Hsiung Wang <hsin-hsiung.wang@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=965;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150829; l=1926;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=t/rwD5NvDplo9flbBXHkHv5V9gE4ZGpLS8hz2wxO958=;
- b=9sqq7XJlBkcs1yvmrskpESSl7OCZL2WZ4Hv+yUnZpfiusdMYcMdZ2tgtd36Tw/VmR0CEvzxLZ
- MKKKe5iGLjpBk7dHr9YfRxhKQhqTGBATNlGq0QtLzYlt1QwuMbtZfQH
+ bh=YIQGJ/5ZWAYevEtXZJ+GfmKwLOGKv1ZcFHX+o4GHJJ8=;
+ b=P1x5Tl+1ZmR99ihT0dDGqcLuCOVGaPlsAiLHn0PXCZmmL/vnaZyMG6v8Rphr1oBtULuVL0TEk
+ 9ATC5qBEMvFCChweDr6SMu3vpPNQylaTS2LE+64ZAieYmj1vSt7PUvg
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,31 +114,72 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The MT6983 multimedia infrastructure domain needs ten bus protection
-steps, over the INFRACFG_AO multimedia, infrastructure and EMI banks,
-three more than SPM_MAX_BUS_PROT_DATA allows. Raise it to 10.
+The MT6983 has a SPMI 2.0 controller compatible with the MT8195 one for
+its register layout, with in addition the Request Capable Slave (RCS)
+interrupt that the driver already supports: the slaves signal their
+interrupts through it, and the controller acts as an interrupt
+controller for them, with three cells (SID, interrupt number of the
+slave and sense type).
 
-The bus protection loops skip unused entries, so the domains of the
-other SoCs are not affected.
+Document the compatible, the RCS interrupt and the interrupt controller
+properties, and require them on MT6983.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../bindings/spmi/mtk,spmi-mtk-pmif.yaml           | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-index 1abc49a9bab5..ef321e3a9862 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
-@@ -52,7 +52,7 @@
- #define PWR_STATUS_AUDIO		BIT(24)
- #define PWR_STATUS_USB			BIT(25)
+diff --git a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+index dc61d88008a9..8f61a3b7cd26 100644
+--- a/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
++++ b/Documentation/devicetree/bindings/spmi/mtk,spmi-mtk-pmif.yaml
+@@ -21,6 +21,7 @@ properties:
+     oneOf:
+       - enum:
+           - mediatek,mt6873-spmi
++          - mediatek,mt6983-spmi
+           - mediatek,mt8195-spmi
+       - items:
+           - enum:
+@@ -37,6 +38,19 @@ properties:
+       - const: pmif
+       - const: spmimst
  
--#define SPM_MAX_BUS_PROT_DATA		7
-+#define SPM_MAX_BUS_PROT_DATA		10
++  interrupts:
++    maxItems: 1
++    description: Remote Control Slave (RCS) interrupt, only on SPMI 2.x controllers
++
++  interrupt-names:
++    items:
++      - const: rcs
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 3
++
+   clocks:
+     minItems: 3
+     maxItems: 3
+@@ -60,6 +74,18 @@ required:
+   - clocks
+   - clock-names
  
- enum scpsys_bus_prot_flags {
- 	BUS_PROT_REG_UPDATE = BIT(1),
++if:
++  properties:
++    compatible:
++      contains:
++        const: mediatek,mt6983-spmi
++then:
++  required:
++    - interrupts
++    - interrupt-names
++    - interrupt-controller
++    - '#interrupt-cells'
++
+ unevaluatedProperties: false
+ 
+ examples:
 
 -- 
 2.56.1
