@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161526;
-	b=1k1XPO8E/6lLG7T+TlJpgy/Vp0DVOXBjlbiJmgu6Xj9ZJUveEg6ZplyKCaSd+w57WGMn
-	 KAFQbTqeEJTO1sarChfdbQTKom5mAvaOZBKtEcK7/nT9FhvqDlfJBDo1NusYRljTtXy1o
-	 LaceFDZ4cXpSLAzwEFesZh9KXW0C8jnnmGpC5cKYhf341SDRVa4KfPDPpX9RDixUYw4vL
-	 Qf+GLZtyy6n6Dgt0jRbTkQ7j1hwFcNTKp+qfXblcHnI0D+fvW6Ble4qtrZvIXt96aleQd
-	 ctCOrS01TVv0UEOGGWUtscdkn4NVNvp+IefeB+q//GAMAPssIR6Yvv6qR68w5VmvQJA==
+	t=1797161662;
+	b=o9CKo6W3X1GA9wxB/SY8rEkqxiPT7pF0GzhVD1dYUaBfn/+x9rzVxuN2JCggK117mEAL
+	 ChooEWrBTtmp7QkJd2mUfRhqWu2+PYOPthhsqOSP+pYhEEE4rXr9g5TPmJ9jscK0fHuqX
+	 mXYOPOiO8Mgkerx4QakLMUnXdi64AKrPKqXzz+okIAsdVVTCf6pA7VrNxD5gLK+TSAgNc
+	 mbtzUhwW/R8YApLLHXqoZzYgKF7Y5xd/ADegbggLNic29HRZ5q3vfr2hNF51KmCTDoVrj
+	 u7IAs3U+RFs+Hi0rUgYD3pzYAln5cHe9S9XrGow46bJdXNh9eSp5cJ8nJIR8l6uvWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161526;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=n1rGYK6Dqbe+i4mSeuBdfYxB/CmKm4QXuTfS2+/TZwY=;
-	b=qkEy+Y4S5TuU/mrCSqnm7RE3q96j8YhJEmf1lKtclFUVCPQhPO0WP9UbJOaFsFlaAybz
-	 ZG0I9vpQ0I03pTGohGxIAbgWLMBDEYqLeaiczSy4WiRksiSMoyC6JlxNWZLTQzOn9Z5Nk
-	 RzmGDxogPei09bT+h9wtvoeXD8VYaR6Q3wu9l96vzRDQvAaB+j2MoLn0xXMEaMjpMafDL
-	 m1dIv7147aI+z6O11daWdJdzvgeAfakOdbJYgsp10yA573urkWGizCzaUb2OApj0ctpwX
-	 k38XnaRli+P3KHO/U2TYbpZOfkWjxWuUbs4eWsL2EKSiniDiNE5CIwPqZkoWsb+f1Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+	b=NXXiVACH36Oswti5L7Qs48a6qMVJ3Fo561+an9rh8oW/zYyRxwPgAJP6IIYVevRQY5MN
+	 XpG8rbbpnTzrolr9PBhORcTsrjmPYo3UWFIV0GkqecPIRmZFK8T9ATi8LKS3HIQ+SQCJh
+	 AvemlnzNmfbBaorNm7gd2iHT/NCxU+qYcyKwWjulLapbiNMwMSd7LiV6kmGnpGNAPJvhn
+	 oSemGJAChyTQV8BRoF47I4W2lnk9EDhWCQoxKOrTkwebAtQpqN9bFOmFzfk/pIzG5Fc2K
+	 ZBRkl47ZW3b3E7Jf0XrBqq3UcMZRC3X4VjtkueuOxidU4V2dWpUlWHflYRNAXq0w0PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqPoGZl8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C12606A31D;
-	Sun, 13 Dec 2026 11:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4EB1606A32D
+	for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 11:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4EB1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oqPoGZl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754331F00936;
-	Sun, 13 Dec 2026 11:32:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161525;
-	bh=n1rGYK6Dqbe+i4mSeuBdfYxB/CmKm4QXuTfS2+/TZwY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oqPoGZl8uipXW1igiEFgnBQyd9m8VQzrntLcOed5WKVZDip1GdAegKLPY1egAMstO
-	 gf8XyscX/ot5IKDyLFUxEViQPwcI3ULlLu6alIfqSkPlbRTpivvReNuEpUCIZbvduo
-	 RCr6rdARRcdGDOmRZEg2BZTdmY0PTGtcw5pleYlmqiiPHe6zbvHfkUD6Y6WKhqqd2K
-	 d7D+xbLXzv/EJDR0bQPAD5of4jC67M8kXMLtbcQRM+nIgONerMUzTjOKR5pTKH42s9
-	 fJjKwVyxZOvwVWvMKHufSWYsYbvOWdwKZd4gS37M1SQtICvtykKDkZDlZSppl5/FTL
-	 5h5WqcSa3c5bQ==
-Message-ID: <sashiko-outbox-266696@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/10] arm64: dts: amlogic: khadas-vim4: enable the
- USB ports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261213112510.961141-7-tanure@linux.com>
-References: <20261213112510.961141-1-tanure@linux.com>
- <20261213112510.961141-7-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55d67e5a29so339401666b.3
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 03:34:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797161660; x=1797766460; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+        b=lR4xZk6rh3H5gVAU5+xtfoEEQy98fo0sX/gjDAW46if4USU0RT3yEhs4E4xGfMsIRx
+         NJPQbPMey8YwMjiZdJkXa6Bx3BP/jCGPakbHgolZv/iquDl3+tELoztOefYXC+CgFJ8/
+         jxD3bIqhOUBGNoq0pdRs7pVkdk7qpN5gOMRE8Dp7i+nMx483Z4mD56A+88jBpZ63qalI
+         bP74d2JFkd7SFFk67LJectksimInZDFCZqRZX1YZC+9qjuMuIUlE5Wr99+T52gFi5c3Q
+         1HhZzRK+Pv4rTIDwl+O91H2w2j/5pxf08L1gbgH1HkHjtquhbhCLj7o8RCFDnQYH7rmL
+         VX8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797161660; x=1797766460;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+        b=VJNKY2aW0FFGslXD28Qxt+0HC6b4tcWjO0XoauAzvPKosbRj+831drnVN1xHRri4QZ
+         LIGVCvCNr5YWDJjEtJspLuJ5NGZasqDmM92STXYVapQteUeSQBhMS8S98XorJAHDvPMO
+         dwioqc95vLkjbhdjXwV/rPEbKWE+CCWjo1m+rGOHracDFeOnYqb+jtl81/9m+tTI6Jdh
+         H5ygz5TF9lEiSKQ02Uv53xc1hxmAOpEVCS7tYgJcUB/rARHtfzUMx5NhD8oxO9cl1hdo
+         HLmDJXJ5EIwWdOj/3lTlcWMsGJt8zLbq8EXgTNAbTxWRvvuZMX2s3FVwv++lOws4DGj/
+         /JTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKv9OqiIXvl6zET0MkwUHXE/MaYQnRyEjv6DhhVBk6tjS525y0Act0uozg7e47WsjBIO580gwoiGhm@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgJumw/xQE91xp8cbBQYwbdQOS87n69bCiMWTJb8GiC12N2uUc
+	BJkfZ+tGVclK9BnYGhzxsLztI6/BGPpqmt6EeGQ6yTBjWxXPPH7ViK4t
+X-Gm-Gg: AZFdTZcl3Z6/i04x8Y0kj1W9INcVuky3yyONfcq+bLr9nYwdCHubtjU/9GiZPfXPYHU
+	vCqlmnB9eQ+zLqPIGKly8jpmuSstjqBUhF4S1GmVdS59P6v6mCaNwrG3fLuV0s0IGatJv7fKOTs
+	KW/JLVLegQznKtUe8Gkfaz2jTpEkh40cvo2ZswG8qYkdyTpDJuEQFMb+EqRYpp49WuPBWTeh8dK
+	8Pq9fchTXvhUXk1g7QGU/3M7rPQ2ZS1cdI8OY0E9DQCX/XeAYRTGt+W02zkDCom98i1LRnQrCI4
+	6u+KWi7NcewNmTNRhE0DoG0sWuWQYAVM6C3dMVPmxmTRU3Vt/A6T2Yt2Es3spjNCVmniAB2ighE
+	XUPWF+Zg5zLRR8g2tAchyIQJxxicSErb8xe4b3itzHHCYH5wvPJbJCt5a60gdgHUOX6ciZv7okG
+	o8KSFMzcqPuzySmUQM2ndfZ2TxZ22j04cfb89oIcYGGoSVvG8s3PRtFHx4VxKHp2R1a3IQXtR7Z
+	kNOQYh1N+nzSJpiX6B0p5mRcL3B4Tq+0rt3awiwv4MxpK+V2+ySqmd4oxtZg9CFHNxA5Ib6aUrO
+	EJ8hin4s6QHgMEWQkoen26yu1jdMlmuVaMuYxEd8AmbFKPw=
+X-Received: by 2002:a17:907:9494:b0:c55:a19e:e2b8 with SMTP id a640c23a62f3a-c55edd851f6mr235775066b.40.1797161660131;
+        Sun, 13 Dec 2026 03:34:20 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788edfsm58122666b.13.2026.12.13.03.34.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 03:34:19 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: linux-wireless@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Sun, 13 Dec 2026 12:33:35 +0100
+Message-ID: <20261213113411.2139181-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,49 +111,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:32:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: khadas-vim4: usb1 hardcodes host dr_mode on
-  dual-role port
---
+This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
+cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
+in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
+5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
+embedded bcma bus. There is no firmware CPU, the host runs the MAC
+like brcmsmac does. The vendor uses the closed wl.ko.
+I wrote the driver from reverse engineering of the vendor wl.ko
+(disassembly) and from register dumps of the running vendor driver on
+the same board. No vendor source code was used.
 
-commit 1c17d2213fe42ab8c74846acba10b229dc8a336d
-Author: Lucas Tanure <tanure@linux.com>
+What works on both slices:
+- AP mode with hardware beacons and station mode (one interface per
+  slice)
+- HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
+- A-MPDU TX, RX block ack, one TX fifo per access category
+- hardware CCMP keys, multicast after the DTIM beacon
+- channel change inside the band
+- hardware TX power control with the mac80211 power limit
+- monitor mode with the signal per frame
 
-arm64: dts: amlogic: khadas-vim4: enable the USB ports
+Not done: HE and power save as a station, MU-MIMO, OFDMA,
+beamforming, radar detection, scan of the other band (each slice has
+one fixed band).
 
-This commit enables the usb0 and usb1 controllers in host mode on the
-Khadas VIM4 and hooks up the 5V regulator supply for usb2_phy0.
+I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
+WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
+275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
+rebind and kmemleak loops are clean.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
-s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> index 91f81f7949bf8..31868a1b4d4fa 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> @@ -475,6 +475,20 @@ &uart_a {
+Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+microcode and initvals from the vendor wl.ko and the PHY and radio
+init data of the vendor driver (as op lists for a small interpreter,
+not as C tables). The format is described in ucode.c. I build the
+file with my own scripts from the RT-AX56U firmware, but I can not
+share it. Arend, would Broadcom be open to put it into linux-firmware?
 
-[ ... ]
+Questions for this RFC:
+- Is a new driver below brcm80211/ fine, and the name brcmax?
+- Is it ok to keep the PHY init data in the firmware file?
 
-> +&usb1 {
-> +	dr_mode =3D "host";
-> +	status =3D "okay";
-> +};
+Structure:
+- 1-3: bcm-pmb power domains for the two WLAN slices
+- 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
+- 6-13: bcma support for the embedded WLAN bus and d11 rev 130
+- 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
+  BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
+  The other patches also apply to net-next.
+- 16-25: the driver, split by file to make the review easier. It
+  builds with the last patch.
 
-[Severity: Low]
-Should &usb1 use dr_mode =3D "otg" or omit dr_mode instead of setting
-dr_mode =3D "host"?
+Wadim Mueller (25):
+  pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
+  dt-bindings: power: brcm,bcm-pmb: Add BCM47622
+  pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
+  dt-bindings: bus: Convert brcm,bus-axi to DT schema
+  dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+  bcma: host_soc: Add support for an embedded WLAN bus
+  bcma: Translate core addresses through the bus ranges
+  bcma: scan: Fix core revisions of 128 and above
+  bcma: scan: Skip cores with slave port at address 0
+  bcma: Add BCM63178 chip ID
+  bcma: Reset the second master wrapper
+  bcma: core: Pulse FGC after reset on d11 rev 128 to 132
+  bcma: host_soc: Add BCM47622 WLAN bus
+  ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
+  ARM: dts: broadcom: bcm47622: Add PMB and WLAN buses
+  wifi: brcmax: add headers for the BCM47622 802.11ax driver
+  wifi: brcmax: add core, firmware and microcode loading
+  wifi: brcmax: add PHY and 20704 radio init
+  wifi: brcmax: add RX calibrations and noise measurement
+  wifi: brcmax: add TX power control
+  wifi: brcmax: add DMA, buffer memory and RX status ring
+  wifi: brcmax: add MAC control, beacons and keys
+  wifi: brcmax: add TX path and rate entries
+  wifi: brcmax: add mac80211 support and debugfs
+  wifi: brcmax: add Kconfig, Makefile and MAINTAINERS entry
 
-The USB-C port on usb1 is dual-role hardware, and xhci-plat does not read
-dr_mode, so forcing "host" has no effect on current host-only operation.
-Since usb-drd.yaml already defaults dr_mode to "otg" when omitted, setting
-"host" here encodes a temporary driver limitation into the DTB.
+ .../devicetree/bindings/bus/brcm,bus-axi.txt  |  53 -
+ .../devicetree/bindings/bus/brcm,bus-axi.yaml | 161 +++
+ .../bindings/power/brcm,bcm-pmb.yaml          |  11 +
+ MAINTAINERS                                   |   7 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  38 +
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    |   8 +
+ drivers/bcma/Kconfig                          |   4 +-
+ drivers/bcma/core.c                           |  91 +-
+ drivers/bcma/driver_chipcommon.c              |   7 +-
+ drivers/bcma/driver_chipcommon_pmu.c          |   3 +
+ drivers/bcma/host_soc.c                       |  50 +
+ drivers/bcma/main.c                           |  30 +-
+ drivers/bcma/scan.c                           |  79 +-
+ drivers/net/wireless/broadcom/Makefile        |   1 +
+ .../net/wireless/broadcom/brcm80211/Kconfig   |  14 +
+ .../net/wireless/broadcom/brcm80211/Makefile  |   1 +
+ .../broadcom/brcm80211/brcmax/Makefile        |   6 +
+ .../broadcom/brcm80211/brcmax/beacon.c        | 214 ++++
+ .../wireless/broadcom/brcm80211/brcmax/bmc.c  | 177 ++++
+ .../broadcom/brcm80211/brcmax/brcmax.h        | 441 ++++++++
+ .../wireless/broadcom/brcm80211/brcmax/cal.c  | 705 +++++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/core.c | 233 +++++
+ .../broadcom/brcm80211/brcmax/debugfs.c       | 269 +++++
+ .../wireless/broadcom/brcm80211/brcmax/dma.c  | 219 ++++
+ .../broadcom/brcm80211/brcmax/iqcal.c         | 396 +++++++
+ .../wireless/broadcom/brcm80211/brcmax/key.c  | 122 +++
+ .../wireless/broadcom/brcm80211/brcmax/mac.c  | 390 +++++++
+ .../broadcom/brcm80211/brcmax/mac80211.c      | 737 +++++++++++++
+ .../broadcom/brcm80211/brcmax/noise.c         | 316 ++++++
+ .../wireless/broadcom/brcm80211/brcmax/phy.c  | 176 ++++
+ .../broadcom/brcm80211/brcmax/phy_ac.c        | 321 ++++++
+ .../broadcom/brcm80211/brcmax/radio20704.c    | 636 +++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/rate.c | 552 ++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/regs.h | 222 ++++
+ .../broadcom/brcm80211/brcmax/rxhdr.h         |  54 +
+ .../wireless/broadcom/brcm80211/brcmax/seq.c  | 313 ++++++
+ .../wireless/broadcom/brcm80211/brcmax/shm.c  |  24 +
+ .../wireless/broadcom/brcm80211/brcmax/sts.c  | 199 ++++
+ .../wireless/broadcom/brcm80211/brcmax/tpc.c  | 457 ++++++++
+ .../wireless/broadcom/brcm80211/brcmax/tx.c   | 987 ++++++++++++++++++
+ .../broadcom/brcm80211/brcmax/ucode.c         | 204 ++++
+ drivers/pmdomain/bcm/bcm-pmb.c                | 270 ++++-
+ include/dt-bindings/soc/bcm-pmb.h             |   2 +
+ include/linux/bcma/bcma.h                     |  15 +
+ 44 files changed, 9097 insertions(+), 118 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
+ create mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/Makefile
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/beacon.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/bmc.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/debugfs.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/dma.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/key.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac80211.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy_ac.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/radio20704.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/sts.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tpc.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
 
-Once device or OTG support is added for amlogic,t7-usb, a Khadas VIM4
-booting a newer kernel with this DTB would remain locked to host-only
-mode and require a DTB update.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213112510.9611=
-41-1-tanure@linux.com?part=3D6
+base-commit: 7e987df82b4e02d4c742dfdf4185593cc0536302
+prerequisite-patch-id: fa57f49dce9a06e296351ad8cd6a8276cb335e6f
+prerequisite-patch-id: 778e52b5260b8115cff2ab3ac419b666c9557a61
+prerequisite-patch-id: 8fe12b26c9f4e791154653fe2a8549b65e7944ad
+-- 
+2.56.1
+
