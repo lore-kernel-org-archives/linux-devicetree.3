@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291509;
-	b=5M5CTrPgboUmrA1tTtIgJ7LQbecde0BQ62DBpfUalRdnH/UhNum08B7SnWiL7Qj6O+uh
-	 2L7hWx/5V46sAmbFhkZOdc0tO/XhaXkg4A4OQgCk3qM9WZo24yJXYyrLGJRScl9f98ZpA
-	 fUGF1+fJ9WYsl3ELCahrlSygVvOe2GmTC9ZcQ1iCNdw+SHUh82tV8RbngjmuyyjrU112i
-	 rR0QChXiPO1PnSmi9db1NkQnzoFNM/C371OsH+/108irtZ0XXtzEae7icDJLF+qTmxWIz
-	 spuyqNn3U94dMueVdz34v2qxVqYZPXZXFqhW1WOY/nG2pFYUYuTfHS4PDB1n311j+Cg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291509;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w7qVz74+2nmAGfjDd+0qQXnWRwxCBwB7TyhxN9LZTaA=;
-	b=DpOJvhgL29lkJn9KjW7GcH3lh9UF2QntF9J0VKajpVZy7Ii+ZBU6nqA/BD+KNBuQqxU2
-	 VdTQ2wT0ngWWL0KoCE1gXyrpYEU8LR8LSvAY/BNzP6r6P1vGeJYKY5URKGi2aPTj0PMbc
-	 Lyt4WDlQuLI0GdLeoI+N7kq3hO8fRr+qiul0oZROkfoIt65EUNyjh/nKPmVcSY5IvExky
-	 nOB7Jy98vR4+yB8/b1+IWJk5X9XGXVJPqpwlzC2qwamFH1hP+ZHMz158nelWmTBxJtd9t
-	 WGkBUK6FsncjZHMERBzD36YPD7luAZWuimr3/Rd7b0pVjjctQ+kKlQZmTyubPEy2dEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4S1xYfa;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797291520;
+	b=mxpsx1T3+J7PPiwdfKlZmxXrjA68PGMUjHu/8uk6K3ENooFFGrQOIjLyDwyT6johLdiY
+	 CBUUsjx7nq9oVfYOnMb6iADO8iBZIQOFxK2ow8L4apD4nlhDYdK0Wl19vqlmUCX5KSQ6u
+	 S2F98pFZMIgOuyFoCoDSa++dL1ef0Mnx5/Q/COw+c6mIinxDAOlQZXvGeLnE/p9p4wyIk
+	 e+/tBMPf95jUn0aOVsmEsl1Iogrj1tWjBiE2mtc52uSv5bWQV51sj2+w0HSGSFkvm0y9A
+	 tSUANBBxh+BCpZbtpeE6JA4ZkPY4GctboAT+AWFfpOzFSg5AGFcyaDLXGSPWgcFoTmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291520;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	b=hDLPdO43/JpyK7KIeYeNMahcpGMIgRbPv9m1Fw3HHFbj508DeGoj5vK4NeQjIBmV/fmN
+	 2xiAl8GI5WS6P8JBIcdmDgAkwKVcY+2r9jGDpMOx4viECmAmqDKfMQg4b1EGJIoUlLcc9
+	 f0Zj4Xr4srWaY0m2Loq2fAXFfqHdZJySzLAD7gL7I5WAowo0hpI59VvQHdQjsO6M4WxRD
+	 3HOaMSw5ICqu2e03AaPsKRzjdatR+4jrowAm9kmw9n+jR2qFfte6Gh+6eK77Yq1R9nCuu
+	 sM9xBuIpVL4W64daQJf/bm7uQAznvs4jSV/qqNt4RgJT2v/sgmkHSBA/igIEMAArnEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H19lhHM1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D35A606A31D;
-	Mon, 14 Dec 2026 23:38:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0827606A33C;
+	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4S1xYfa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409D81F00936;
-	Mon, 14 Dec 2026 23:38:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H19lhHM1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797291520;
+	b=ZZGriEbkx08hHEvGLyScvBf4opzpev0f4dumg7U4w1HSbgaENTIZn7dHAdi7GdrCgxvk
+	 n9mFj7FscHvouzHKxWPLl3ljglnWUBsK+yo+oipO0vE7l8K2meHh3ijl4wvc2MnMXKeWQ
+	 c8Ukhut0mAzFHH5i2xNh3Xb8QwHY4tWLucFanZtKeLKPtYe1e6KRp7A58fWCBQuy1cz2e
+	 Qhgu/Uw0S54D/KfPbV/IqrSYXsQTR2adj1Wki4aHhjpL1dZCvqb/Ij3wMkAF96BaJXCBH
+	 OG6YiV5e4aRcz0ou89U4UYZ6O2bC6YyJryO4nfJOxDH6WbXVgVVW5glxJ/TlLXqISag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797291520;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	b=uXkcskCx7lMZo44qHsT5XS0FqpcolQIAVRTEoyc1ItizO1dNXEkogkiDgwCC73Sws5DN
+	 n++GvcWywBqCRcf9DemCHKqNOh/QIhtHu8yvH+ezks+0G6aK8U028TWHWs7VKg70HcAtv
+	 bIDeavswtIi1oa9Ft3ojz9vR8vsdOiSaOyo8kXN3qXvzMxXJVgo/bd/TgV179rBnBJtEc
+	 WnW6Clrro2Poh08nTWWuhvkwwfJtvdlXivYT7daM153iZKZTsx4ZpsG+ldblw8gOnfM16
+	 /1Kz/rNaQREmMlwnbr/4tqsnp4vtbu/XOKauOd+qkoCtSWSiE2lboRcE9CkP073BrQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EB7371F01564;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291508;
-	bh=w7qVz74+2nmAGfjDd+0qQXnWRwxCBwB7TyhxN9LZTaA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l4S1xYfaC4kVr4jePR8kiIvjmFtLKwqyQzk1kSXu16eXbgOLno/caOmVB+lgZS2pK
-	 kiC+Vr6QeiAgErD1T9EXPjNaGuCH14nI8/SiKZG9Qidklch0rZwjQtn4ndFPFcC1N2
-	 RZHRgVjDfiob77kODDfxvF5paV9gi/hGF8oX1N1PRECdba4MWZQoTh9vNQT6fjUNgv
-	 GCQWwlMMCUo+daWralclGMpSZfsvSxlSIfsSDNSHj0wr60rYhD6/KXJ8is3H+D7tqb
-	 v1ce4k1u68ENXcuI2kyNi4v5IcgYTBhkOTT5yM72uIMKaKvNmCPG+/4hjXh/i9KprX
-	 Y+QkAg5yi5Q6w==
-Date: Mon, 14 Dec 2026 23:38:24 +0000
-From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate
- clocks
-Message-ID: <20261214-oxidizing-jujitsu-51c2ab687cef@spud>
-References: <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
- <20261214-mt2824-clk-v2-2-ef58d51270ff@bootlin.com>
+	s=k20260515; t=1797291520;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=H19lhHM1MSydqUI73nly0YGs1KemDxWBzoNgRgyPDLWM7aQExM1H1m5wC069BoYZ7
+	 N/kFqSIrn7+YlLgsYXpc/2C78Q3PAUKs9PbUBe3QA9NRqhNWnRRqRgNpSs5Pm8OtCs
+	 7XlBeF9Pz3ts3z/isO6WU1JYIOTAofT23/gQRE41w94lKaOmla5XozKojSYxUO10O+
+	 1poYj1rP5eoB48XTl6cMRTOAN/vi8u2c5oKAHHSzlcGGJucgHawnR6w3UKhdzCpFBl
+	 n+i8SPR+drtNOaS7M7dB3CPdxk1VzYs6/M7yFOVWmdepWSv2qhruUNrdpWjlNMsHeq
+	 zXidQHf7DRasA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74A4353DD2;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
+Date: Mon, 14 Dec 2026 15:38:00 -0800
+Subject: [PATCH net-next v14 01/15] dt-bindings: net: add onsemi's S2500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,169 +82,193 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LvmwSqZJI+3Lf1hE"
-Content-Disposition: inline
-In-Reply-To: <20261214-mt2824-clk-v2-2-ef58d51270ff@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-s2500-mac-phy-support-v14-1-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Richard Cochran <richardcochran@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>, 
+ Piergiorgio Beruto <piergiorgio.beruto@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Jerry Ray <jerry.ray@microchip.com>, 
+ Ciprian Regus <ciprian.regus@analog.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=4417;
+ i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
+ bh=yXnG3yR2eh5XiVODirTC6KeqEilami6ukk9Sv0q/oDU=;
+ b=adtt5i01P9ASufnjr8MZvlP2z7d/kfs7rdp7sd98h62l4GxV1ZpQo5z8YGVZVLu+99dbiZuee
+ uR169vTAJ+nCHiBmVsWzhmOFa1krQpdIWO9OeWbAOWNorgM+9vm8uKg
+X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
+ pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
+X-Endpoint-Received: by B4 Relay for
+ Selvamani.Rajagopal@onsemi.com/20260531 with auth_id=803
+X-Original-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+Reply-To: Selvamani.Rajagopal@onsemi.com
+Content-Transfer-Encoding: 7bit
 
---LvmwSqZJI+3Lf1hE
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-On Mon, Dec 14, 2026 at 04:38:49PM +0100, Beno=EEt Monin wrote:
-> Document the MT2824 CFG clock gate provider. In hardware the gates are
-> a sub-block at offset 0x404 of the shared CFG system controller. The
-> gate provider consumes the platform clock pclk/2 and pclk/4 dividers
-> and exposes the peripheral gates.
->=20
-> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
-> ---
->  .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    | 64 ++++++++++++++++=
-++++++
->  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
->  2 files changed, 99 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.=
-yaml
-> new file mode 100644
-> index 000000000000..dc6f49c75a34
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk.yaml
-> @@ -0,0 +1,64 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg-clk.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Metanoia MT2824 CFG Clock Gates
-> +
-> +maintainers:
-> +  - Jun Chang <jun.chang@metanoia-comm.com>
-> +
-> +description:
-> +  The MT2824 CFG block is a shared system controller (syscon/simple-mfd).
-> +  The clock gates described here are a sub-block of the CFG register
-> +  space. The gate provider consumes the platform clock dividers and
-> +  exposes one gate clock per peripheral.
-> +
-> +  The parent "metanoia,mt2824-cfg" syscon node is described by its own
-> +  binding.
+Add device tree binding for the onsemi S2500 IEEE 802.3cg
+compliant Ethernet transceiver device.
 
-Sashiko's comments here are correct. This ideally should be part of the
-parent syscon node, unless there's some mitigating circumstance.
+S2500 has both Media Access Controller (MAC) and 10BASE-T1S
+Ethernet PHY. MAC implements 10 Mbps half duplex Ethernet
+MAC. Communication between the host and MAC-PHY is defined in
+OPEN Alliance 10BASE-T1x MACPHY Serial Interface document.
 
-pw-bot: changes-requested
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Thanks,
-Conor.
+---
+changes in v14
+  - No change
+changes in v13
+  - No change
+changes in v12
+  - No change
+changes in v11
+  - No change
+changes in v10
+  - No change
+changes in v9
+  - No changes
+changes in v8
+  - Changed the interrupt type to level triggered
+  - Added reset-gpios entry that was recently supported.
+changes in v7
+  - Added the missing review tag
+  - Removed the word YAML from the commit message
+changes in v6
+  - Moved the signed off information to the right place.
+changes in v5
+  - no changes
+changes in v4:
+  - added spi-max-frequency as suggested by AI review
+  - changed interrupt to IRQ_TYPE_EDGE_FALLING as it is
+    being taken care in net (stable) branch
+changes in v3
+  - Removed URL link that failed verification
+changes in v2
+  - removed spi-max-frequency entry
+  - changed the compatible string to s2500
+changes in v1
+  - Added the first version of YAML file for onsemi MAC-PHY
+---
+ .../devicetree/bindings/net/onnn,s2500.yaml        | 71 ++++++++++++++++++++++
+ MAINTAINERS                                        |  6 ++
+ 2 files changed, 77 insertions(+)
 
-> +
-> +properties:
-> +  compatible:
-> +    const: metanoia,mt2824-cfg-clk
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: platform clock divided by 2
-> +      - description: platform clock divided by 4
-> +
-> +  clock-names:
-> +    items:
-> +      - const: pclk-div2
-> +      - const: pclk-div4
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +    description:
-> +      See <dt-bindings/clock/metanoia,mt2824-cfg-clk.h> for the valid in=
-dices.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - '#clock-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/metanoia,mt2824-pll.h>
-> +
-> +    /* Child at offset 0x404 of the MT2824 CFG system controller */
-> +    clock-controller@404 {
-> +        compatible =3D "metanoia,mt2824-cfg-clk";
-> +        reg =3D <0x404 0x4>;
-> +        clocks =3D <&pll MT2824_PLL_PCLK_DIV2>,
-> +                 <&pll MT2824_PLL_PCLK_DIV4>;
-> +        clock-names =3D "pclk-div2", "pclk-div4";
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
-e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> new file mode 100644
-> index 000000000000..b646498cd0a4
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> @@ -0,0 +1,35 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
-> +/*
-> + * Copyright (C) 2026 Metanoia Communications Inc.
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +
-> +#define MT2824_CLK_GPIO		0
-> +#define MT2824_CLK_DMA		1
-> +#define MT2824_CLK_QSPI		2
-> +#define MT2824_CLK_SPI0		3
-> +#define MT2824_CLK_SPI1		4
-> +#define MT2824_CLK_SPI2		5
-> +#define MT2824_CLK_SPI3		6
-> +#define MT2824_CLK_SPI4		7
-> +#define MT2824_CLK_SPI5		8
-> +#define MT2824_CLK_SPI6		9
-> +#define MT2824_CLK_SPI7		10
-> +#define MT2824_CLK_I2C0		11
-> +#define MT2824_CLK_I2C1		12
-> +#define MT2824_CLK_I2C2		13
-> +#define MT2824_CLK_UART0	14
-> +#define MT2824_CLK_UART1	15
-> +#define MT2824_CLK_UART2	16
-> +#define MT2824_CLK_UART3	17
-> +#define MT2824_CLK_LVDS0	18
-> +#define MT2824_CLK_LVDS1	19
-> +#define MT2824_CLK_IQB		20
-> +#define MT2824_CLK_DPD0		21
-> +#define MT2824_CLK_DPD1		22
-> +#define MT2824_CLK_OTG		23
-> +#define MT2824_CLK_MSHC		24
-> +
-> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H */
->=20
-> --=20
-> 2.56.1
->=20
+diff --git a/Documentation/devicetree/bindings/net/onnn,s2500.yaml b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+new file mode 100644
+index 000000000000..e1df674c0f1e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/onnn,s2500.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: onsemi S2500 10BASE-T1S MACPHY Ethernet Controllers
++
++maintainers:
++  - Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
++
++description:
++  The S2500 combines a Media Access Controller (MAC) and an
++  Ethernet PHY to enable 10BASE-T1S networks. The Ethernet Media Access
++  Controller (MAC) module implements a 10 Mbps half duplex Ethernet MAC,
++  compatible with the IEEE 802.3 standard and a 10BASE-T1S physical layer
++  transceiver integrated into the S2500. The communication between
++  the host and the MAC-PHY is specified in the OPEN Alliance 10BASE-T1x
++  MACPHY Serial Interface (TC6).
++
++allOf:
++  - $ref: /schemas/net/ethernet-controller.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++properties:
++  compatible:
++    const: onnn,s2500
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description:
++      Interrupt from MAC-PHY asserted in the event of Receive Chunks
++      Available, Transmit Chunk Credits Available and Extended Status
++      Event.
++    maxItems: 1
++
++  reset-gpios:
++    description:
++      GPIO connected to the active-low RST_N pin of the MAC-PHY.
++    maxItems: 1
++
++  spi-max-frequency:
++    maximum: 25000000
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - spi-max-frequency
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    spi {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      ethernet@0 {
++        compatible = "onnn,s2500";
++        reg = <0>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&eth0_pins>;
++        interrupt-parent = <&gpio>;
++        interrupts = <25 IRQ_TYPE_LEVEL_LOW>;
++        spi-max-frequency = <15000000>;
++      };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..bd1d091ab23a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21012,6 +21012,12 @@ S:	Supported
+ W:	http://www.onsemi.com
+ F:	drivers/net/phy/ncn*
+ 
++ONSEMI S2500 10BASE-T1S MACPHY ETHERNET DRIVER
++M:	Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
++L:	netdev@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/net/onnn,s2500.yaml
++
+ OP-TEE DRIVER
+ M:	Jens Wiklander <jenswi@kernel.org>
+ L:	op-tee@lists.trustedfirmware.org (moderated for non-subscribers)
 
---LvmwSqZJI+3Lf1hE
-Content-Type: application/pgp-signature; name=signature.asc
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayB98AAKCRB4tDGHoIJi
-0mX+AQDIQ2jBq3ShIYX4JqYl7pbqdr7w2Ejx1WWvRoeDCiRGUAD9FaBentDKRtXU
-ZJPLpabLU5J6BLTs+bYOOCq5x+w57Ag=
-=aYpQ
------END PGP SIGNATURE-----
-
---LvmwSqZJI+3Lf1hE--
