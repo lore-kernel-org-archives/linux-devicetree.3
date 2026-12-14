@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263987;
-	b=uuZLjWoRZUaXYXZQdTjRjYezLcLTB7ruYCfrbI7b1WlHF3ATHHfISX2sQwWW+5xVbAIA
-	 wTBdOM1RBCN311Wfwe7YdR+SkgOmcTwMPLAC/yqI/a8ykyRuwXbsxLwob9ve5wc3UTyGt
-	 DV/y+sz4TRSmU/kIoe7kyPWOxt7CMTElLNnxrHyF3i10PgYc2QZ2KepA2rLOhRvUKcuxE
-	 KKOek/WfLE+dIPfqYS1Fa19Rv471MtRAqvEKaQJq4d0dL9RhglxrxS6Zquxgdy8P3wsGF
-	 ZuAqcI2iRrffCMZHfTFgrdmaf2Wyo0N4ac0yw5pT7foXRplFesSZGFvdWTtU1Ye+rVQ==
+	t=1797264251;
+	b=ogY5uFjl4H2nXfq3SAdqOTjrp2lhfcXtCaMNOr3xX8t73FHFBJQ5VoS4icDUxEiGE/gI
+	 6gRTi6vApTvIougR3RgUZl4QYhuR9Soilt4K6pk1ytWuA6yFlta0rQJuX33DfS00Pj52i
+	 eJtlD9OoLSMh4eGP3ltZsLx2cBINJL+1fURZDq8HtXqUgPv5MN3cxwMtZQ3O3KriuNW74
+	 ALfphJCdyigFQDN3K6Iw/Swd/SgOOnMqBOgC/FDQrr6AhBHE16Zv2Ae62vhqabqMZcsel
+	 9tvLsj2zaLCi3rTIpBUbUL3GPjdvB26aGBXK/DFBXdLjeiZiSjgCBQJz5hzgDNKdihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263987;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=aUVZ1/sXQG1nQ3SeI20ULNl3fkIlITb/Bj8ZYv2dZFU=;
-	b=0CIKFbYiO9JCRdw7fGL4VquRLs027LWzHYSJvKYPZg0g66QJOJIKAlsTlsJtvN8/Knb+
-	 baMu1vzvZWmoLwoNMxOITS3CmPNIEdmeb5BFvR4jetAY+rdivj4na2pmMy1F8vamcYupF
-	 8NXU5fhwi/gCi0zkNkqht/zYDUPfDRjih6vXBZyzio6Ir4+9+VAEXLPoPAGa17weg0SAw
-	 aA47lb1bk8K2uXaWqWfZd8H/WazQYEL3jDWLDt9b7+A+7JboU6JOKXPzE49F+Z4IzvYse
-	 dXGUpgBNFQMoAytfC3hUzcZZW+WGDyfegkmCK7m+d0W5X/wL/crSvHHGQarROtf5sxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264251;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yEeUoMiMaopQKJKa1A60aMrgvb48laJdWQzLg/NmZiE=;
+	b=D98jWgIDthkuGyZ7Ju2mh9EOFypiIwKuQAiKQXCURKXlNjKaATxnYcGRj/ytd9NtnRWR
+	 jIndmic4uWnscuL4yRbTkr2ZAsUrczfh3S9Jtpn1+19Icm4Av9RoLnLJnkHXn17X9q4AD
+	 BD3BebX/wPxKPUTWt4tF5qn7f6yH9MBl+73snDfKGgy0uEN79DdHS36/x5lR5mJJjhTry
+	 lsncvKPRmuf9rY+h7323OuO3YJ0IOBy4oNoC5GB+mi/62UVkirPcNDa9iikdMLMMHypRy
+	 OY7MlKoflh7m+SkxZkLl6hafgaNZZU0dlJHyM2EpJxpDiRpcaXmWQDmNAAjRC2BjRQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=irl.hu;
-	spf=pass smtp.mailfrom=irl.hu;
-	arc=none smtp.remote-ip=95.85.9.111
-Received: from irl.hu (irl.hu [95.85.9.111])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EFC6C606A339;
-	Mon, 14 Dec 2026 15:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC6C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
-Received: from [192.168.2.4] (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
-  (AUTH: CRAM-MD5 soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
-  by irl.hu with ESMTPSA
-  id 00000000000A00A6.000000006B201270.0001EE14; Mon, 14 Dec 2026 16:59:44 +0100
-Message-ID: <885d5c6afe953b565386b08e3c47bf7f33c82295.camel@irl.hu>
-Subject: Re: [PATCH v3 RESEND 3/3] arm64: dts: qcom: sm7325-motorola-dubai:
- Add vibrator support
-From: Gergo Koteles <soyer@irl.hu>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
-  robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-Date: Mon, 14 Dec 2026 16:59:39 +0100
-In-Reply-To: <sashiko-outbox-268690@kernel.org>
-References: <cover.1797256849.git.soyer@irl.hu>
-	 <8278b709bd23b2973be7809edbd2d818b3332c79.1797256849.git.soyer@irl.hu>
-	 <sashiko-outbox-268690@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A359E606A31D;
+	Mon, 14 Dec 2026 16:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A359E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797264251; x=1828800251;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sgUApfSl23lOjbfK0PAdEiw4HB/1BqZXivEBxtbp6t4=;
+  b=qEiCJwnCst3FxaBzk1kn35G+Wkxr8cnDrYATtLxL662UooYItJwx15la
+   Ursy07xh2TiDJp78jWoaLZ8ZTUEV+zWbHB/+P2SfD+IykTRgGGbXkhUHL
+   nXkDeirRCUStNoRI63O0UIA65WDXw6JArkXA3cN9N3SuGdTTG9/R+AHTe
+   TQk4p5fhtQAH2OCvYpL1z+n/rIHqVeO6zjj8QYd7CGaM9lzsGinQ2yE82
+   9MT806pjBxsDyJNY1Gua/Hk4SPnOYL54mqCYNOC+2nUgFvju6eVhJCFDe
+   WDfzIFtRfecR7Ig8TPKp5j+VdY1OMKPUOo1tcMz5BStxinO7gnfIiU7t9
+   g==;
+X-CSE-ConnectionGUID: XUkrVOaXS8Gx2uQ1VTM2+w==
+X-CSE-MsgGUID: ieXS+8ArROyf6/ZsaCJzpA==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="299302272"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 09:04:10 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 09:04:09 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 09:04:08 -0700
+Date: Mon, 14 Dec 2026 11:04:05 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: Thomas Gleixner <tglx@kernel.org>
+CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+Message-ID: <ayATdSkfZEMcJjrb@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <87tsktmhu4.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,55 +85,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <87tsktmhu4.ffs@fw13>
 
-On Mon, 2026-12-14 at 14:25 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: qcom: vibrator@58 missing in
->   sm7325-motorola-dubai.dts
-> --
->=20
-> commit 471d43f278ec114cfdeaa4aef7ef4da698e8de20
-> Author: Gergo Koteles <soyer@irl.hu>
->=20
-> arm64: dts: qcom: sm7325-motorola-dubai: Add vibrator support
->=20
-> This commit adds the awinic,aw86224 vibrator node under i2c4 in
-> sm7325-motorola-dubai-common.dtsi to enable haptic playback.
->=20
-> > diff --git a/arch/arm64/boot/dts/qcom/sm7325-motorola-dubai-common.dtsi=
- b/arch/arm64/boot/dts/qcom/sm7325-motorola-dubai-common.dtsi
-> > index 3860ab8508a09..a90407a404511 100644
-> > --- a/arch/arm64/boot/dts/qcom/sm7325-motorola-dubai-common.dtsi
-> > +++ b/arch/arm64/boot/dts/qcom/sm7325-motorola-dubai-common.dtsi
-> > @@ -721,6 +721,17 @@ fsa4480_sbu_mux: endpoint {
-> >  			};
-> >  		};
-> >  	};
-> > +
-> > +	vibrator@58 {
-> > +		compatible =3D "awinic,aw86224";
-> > +		reg =3D <0x58>;
-> > +
-> > +		interrupts-extended =3D <&tlmm 47 IRQ_TYPE_EDGE_FALLING>;
-> > +		reset-gpios =3D <&tlmm 46 GPIO_ACTIVE_LOW>;
-> > +
-> > +		pinctrl-0 =3D <&aw86224_int_default>, <&aw86224_reset_default>;
-> > +		pinctrl-names =3D "default";
-> > +	};
->=20
-> [Severity: Medium]
-> Should vibrator@58 also be added to sm7325-motorola-dubai.dts?
->=20
+On Fri, Dec 04, 2026 at 12:00:03PM +0100, Thomas Gleixner wrote:
+> On Tue, Dec 01 2026 at 11:06, Charles Perry wrote:
+> > All source interrupts in a subsystem share a single APLIC line, so their
+> > affinity cannot be set individually. The driver therefore registers a
+> > regular IRQ handler rather than a chained handler. This lets userspace set
+> > the affinity of the parent NVM interrupt, which then applies to all the
+> > sources behind it.
+> 
+> I just read this again when answering and noticed that I forgot to
+> comment on this in the initial review.
+> 
+> You might have a look at generic_handle_demux_domain_irq(), which allows
+> you to set the affinity of the demultiplexed interrupts individually.
+> 
 
-There is no such file in the QCOM tree anymore.
+Ok, thanks. I'll add that in V3.
 
-> sm7325-motorola-dubai.dts does not include sm7325-motorola-dubai-common.d=
-tsi,
-> even though arch/arm64/boot/dts/qcom/Makefile still builds
-> sm7325-motorola-dubai.dtb alongside the csot and tianma variants.
->=20
-> It defines its own i2c4 node without vibrator@58, leaving its
-> aw86224_reset_default and aw86224_int_default pinctrl states unused and
-> systems booting sm7325-motorola-dubai.dtb without haptic playback support=
-.
+-- 
+Thanks,
+Charles
