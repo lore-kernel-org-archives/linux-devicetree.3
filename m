@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797248602;
-	b=W9ZDtWf74yzJy+MHKneprM2tqiMHIRi7eNSdTehOUR6SpYjZBgNFQq+ckgnhCjisGI1y
-	 An9AQEVbIolcNCclvIeKOvpKfCppg8OTEz8WMgyk8xukoEbiSsmD69k0Yen+26kyMugYw
-	 1IQ6yJgIf2WDlisWFQ87NeU0u4v3QTVEH6K9mtb6oLVMR/6VmsTmAqcfzuAmHLtFfc9N+
-	 KKalLbFpOH2F/4Ac3y/UbjxRc9BEZ6NE6c6HyRHAPOLJB3KOAPPSfAof48D7NDFWXs8fc
-	 OnZpjFl5EU0eOhoxcrshDdloox2Hq8Ksh7Vj1Upyq4R8xyBENvKrh8y/cspJ9CZ5HIg==
+	t=1797248603;
+	b=wUP0Zg68bNsUVFa/EBOa3SAO8BlYoqMAn6DBGqFeR2qgs99/jrENv3gIgbyDkACB4ybB
+	 yP07zYKJ/GC7T3F3GUtNhgdKn2ivBfr7Q8z+Zxv3P3xQXZZ+jNyJ1zX9uAe2zm/84zBZ8
+	 XxCMtZtH0szZTTCVQFW0WiccvTQsm6sMG38QWra2dvYMK7W8MXTcX4O90JQ5GIvDkuV9C
+	 UP57e4jUpiBbuDhaQbbHspgB3W5UhoiJKj3zaOioFNTmwJO7RBQNwIMO9tSPE+L5xTAU0
+	 xoVOiFgP1r9qEMTPajvfoSgvfXKmZm7//gxfoToBzfNnERDaEbNDoTKzrwiMkyLo5Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248603;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=X1gs5KeCo1v5nVzDOONX/rjGPthdxfNaqSCGYiFENeg=;
-	b=tHVnmTafWBL30oLnm4N7DnxAh8CHrV7O4tqFfxbdvdjgNkkdSYji4e8VAzKcfE48kTuT
-	 iSmNpqd8tTGiJAuDvaN5488SZMoxA32XASHCrqKM/Ts/8dHTZ6hKKEeom4CKkIWqUR9DQ
-	 rGjdmHh5LhAPBL4DBZhWGnYnjK3LCm8qXT4qCGCmyT8F26OeKtjPH524EURaoncDM0jIE
-	 susC03ouHhdgelFQzB5jRGum+4LgiG0PvKul76D17hCawDYPpdiLXb9CfYHw4WRvxK8x2
-	 3ymsyt7HQ99eJkFKE1zZMEOUJca2+D8MYjeqwWXF91Hq7r9oKHxV/B9f9rDa16j/6jg==
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
+	b=dDUb/mRnbC2BfqkShNY1gjdGcnBcqueZgf/usLq0aBAPuFJK2SgVtd1bF/gE2YbL9kP0
+	 orYoeG+Wf36Yob++dxNNCYG7owDGosuQzpQh4QhjhKe8SOJAgKY6oCqW49Y+UxQuM80eX
+	 Opeh+Jf+ifhy5P21Un3b64SsSUwnsivvM/g6zeKWucllm6JfVtYxYWgREtA/xqCTLT2sl
+	 9rn5fbNduxEGg0QtLNd7480GeFIodmR08xzGZM6iwXqUHYeqVt7iCAWtHxMyXhr2ZxgEv
+	 Uki15GGiDRT88JBC4TkR62+mE7dG6Pg94N2YzZEnpvPxkQTC5HyLrVIn+4lZlCkE6EQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+BWI7pV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vho1v+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F5C606A31D;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A7B606A336;
+	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+BWI7pV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vho1v+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248602;
-	b=pZvA/0lUNl1lFFaBGapEuwx+Fy6NuUwvjMGDdQUbQp5H5HFI3wlmZl4gOvA48v144A6E
-	 9c4FvoA2XliGOKX+xMiWuy6LFB7BgkY0p440v76nJndrv2+nd0TQRLL8GiMHfe8zwi6m+
-	 IiYgpFyWA2EymawbNyZoGunREIO2hEBXe2wb/AVmX9laHDNx1Rq/V7zkYY3/par/UC7UG
-	 J+kgQHqDqJoyocuESqJ5p8h70j1xD95h6nRRCbQVw3oDXm0xMGLeNmFepTMAkHles6u1V
-	 9fTmaPwH4oP2pm2KVfWUgSqcErzqq2xrwtMlOzpiJ9gGwBx1WFUlHGLiFrgfcChGPVA==
+	t=1797248603;
+	b=ndpLYJ5dur2s2IOo30tt0jD46foJxMygNS9HpM83YfcU0f/1bL98mpf5+Q7Ec7nrBIGl
+	 ZIjt3q4+tJMi92xMc6Jfs7oroc/KXHkziVQ1lpqLtsNYQkdi9PJGMnCQAGEDPS54+dX39
+	 mnI1MPQ2sJitZemiHazhLDBPJcWvZZiCsQ1PxNR/EM99vLOqQgJYoqPbX7eBiim5cQzcP
+	 qHWvYN9AlfhaMCy0ojl10h58helPvPUUTp9e/etTBC1KpxALxZIP4COSq7EP1ngSNZ3zg
+	 AM4ccBkBPzQZFV7vrr1OEDTE3yezeveOBBGcMzco6oAKIke1OWEYRasfwG5XUhmKO+A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248602;
+	c=relaxed/relaxed; t=1797248603;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=X1gs5KeCo1v5nVzDOONX/rjGPthdxfNaqSCGYiFENeg=;
-	b=RuyasRATuJ4IA9+lzZk3urQGNcghwqEiHx+IxbWc+gdmtHBPER2M/usPHlkDDOz9ZHod
-	 7f2Qxg/zgxqNABOR6ophgrsN3sOWtVDVDucBSbDXJei6RH2fIG0hY4RRgkrd/V+2YRGC5
-	 b/tIpjel0twbl+VfH0g8ViCxfexgNx15JusWy4YpY7IT+vKZEWzVJ82ojUf72xsQxzJRZ
-	 6Lg1yTWimvovUQpZD+Ik7oXIzUgaX9W6Oa/RUpQJkcIP+BkyIAVANx9Usq7zgynI/GKsn
-	 /xKook8c1ahsFcoJCPJVmzTG1vmxe3bKeIi0F1TCmG8fYQ6oWaQRIuFEvPPASMb/xWA==
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
+	b=XJhu3JAeKlXxSc4y0WeCE1RrCDF586YD3J7ZYfao7O6CgGegKea+psAEn52DVX1dkpqS
+	 FOuxcIJu9+kQUOLSVRs1G9FPDBrjK0T46fjqikgW0gwCZ70hSY4dsOUYU+yjdy6Psmry/
+	 QbaaV1FPtJbJR4z8rLhjd2V4vh0W5iu/4gnT56ZSf0TccgxOK9tJ3dw2WTkqVONues1pU
+	 SQZYtfTQBhFag/9q5477sEDCNff+2GZOkfSLNaBWfvRwTue+NbyNAh1E9qdwTTXyhoiyk
+	 b4VIB+/olE3Sv46jFssIvYtRPlctSPtIbdQHOijBxtcgS2j7RdtUtgJVRf0uOY9wH5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF4121F01563;
-	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 252011F01564;
+	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248602;
-	bh=X1gs5KeCo1v5nVzDOONX/rjGPthdxfNaqSCGYiFENeg=;
+	s=k20260515; t=1797248603;
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z+BWI7pVjWJ3lFQc61MJW27E+4E/D2Pk2RhXM55Nf6UaPeVeGRpa+EMrwqZXi3Is6
-	 P8u9YESGPwrhpyP6vkMwG++z3MR9E04BgzpJkHajKJvcHcMpx35r86samr9blAu4UT
-	 xis3hInO9IOHURdyCgBrH/+Jyv27vvNWSESrLMS686Sx9NI018fDGidXrwKgT/nzwU
-	 JLromC3MAvI1IVgvOFlLyS6IOUxNxHpr8k0zEBZdb0iKu0TwOy4yQuabQiCVRVKy8w
-	 eQthlIDzMzGx0oqy+6nlL6YFo12mqvzrVI6uoKg+A7SV6UyZKgJa6C7jM+4ayrh0Io
-	 Oi6AtLKTDYLew==
+	b=G1vho1v+7ADRsjmvCOz6daKFK0YV+tTart2sSI0HtOnsUGwameZjYXkggv5mBeqzi
+	 /7JqKALyDUvJP4wgTvJcgB1sqT1JQnqf+OKPB/jbfsoUxq4RBviGQQMHGS+FVuodxG
+	 WdoWmv8dn/CZTIvo/uL/Ci0iOBXiLAwAjeVTSSCBjKmUobyFpDpxrKvFSlGh44KakG
+	 RJLljz8WzyNRRhUoaf676cbgG54xCoczwfPgjdCmz2TzucC/d/wMIlQjEf/Gu0QOKr
+	 6nQHur5XNPxpHSYF1HMde65bfdPhEKqGK8HLkEVbR80oSOn63/CS+7b/Urz58IPsMS
+	 dxgofTD8HOQcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A16253B38;
+	by lkml.kernel.org (Postfix) with ESMTP id A5F1453B48;
 	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:09 +0800
-Subject: [PATCH v5 01/12] riscv: add Zhihe A210 support
+Date: Mon, 14 Dec 2026 19:43:11 +0800
+Subject: [PATCH v5 03/12] dt-bindings: interrupt-controller: add Zhihe A210
+ PLIC
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-a210-scmi-v5-1-11697f355c38@iscas.ac.cn>
+Message-Id: <20261214-a210-scmi-v5-3-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -106,13 +107,13 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>
+ Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248597; l=1016;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248597; l=1014;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=Xvkj+SoMFEM0aCTapUCLJM3XOLxV9bGDyfr9qshYbdY=;
- b=FwmZjqzhvcfAUU2VWmGCjm5kCWMTmH/ZfmN9TxP41XlQriqb61MnrFR87hanBz0FqeKJvAhEm
- 9zeqLfd13qJAOxQTuAImXHxlXbv87xWYQ263jhSei/nT5RZUF+8g71R
+ bh=AEoDt8k53w5dy3iSBlDwYkPfz+bxGBpVIveGLfYHoNA=;
+ b=E8kkZYW+AbmXjad3mDZ65v9dD16X09sA42oqH/lpO8D6pSHxZDo9DpFbjTcFZXkrfZhbaXaej
+ mzNWBhnytNFAObyFtV38mP/xyjlX60s/o9KYAOFNPKidnDw0Zg372Jv
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -122,36 +123,27 @@ Reply-To: gaohan@iscas.ac.cn
 
 From: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
 
-Add the ARCH_ZHIHE option for the Zhihe A210 SoC.
+Add the A210 PLIC compatible with the thead,c900-plic fallback.
 
 Signed-off-by: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
-Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/Kconfig.socs | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml      | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
-index cecbce0c4983..9e096feb79b9 100644
---- a/arch/riscv/Kconfig.socs
-+++ b/arch/riscv/Kconfig.socs
-@@ -91,6 +91,16 @@ config ARCH_ULTRARISC
- 	  This enables support for UltraRISC SoC platform hardware,
- 	  including boards based on the UR-DP1000.
- 
-+config ARCH_ZHIHE
-+	bool "Zhihe SoCs"
-+	depends on 64BIT && MMU
-+	select ARCH_HAS_RESET_CONTROLLER
-+	help
-+	  Enable support for the Zhihe A210 SoC.
-+	  A210 has four C908V and four C920V2 RISC-V CPU cores.
-+	  Supported boards include the Melon Pi V1 and V2.
-+	  Say Y here to build a kernel for these boards.
-+
- config ARCH_VIRT
- 	bool "QEMU Virt Machine"
- 	select POWER_RESET
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+index cde4bb691897..fd5b61db3f5f 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+@@ -80,6 +80,7 @@ properties:
+               - sophgo,sg2042-plic
+               - sophgo,sg2044-plic
+               - thead,th1520-plic
++              - zhihe,a210-plic
+           - const: thead,c900-plic
+       - items:
+           - const: ultrarisc,dp1000-plic
 
 -- 
 2.55.0
