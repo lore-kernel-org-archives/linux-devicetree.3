@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240272;
-	b=wdmiP2xtArjKnNW7aMBW0ur9eNLVi7TBc9dM8hdBCovfizAyBMvB23bzXwmfpBujb4Z5
-	 xWgWUQ1c9M0k0ZVeycZp8xVEM4lsEZ8v9SkVUHVpx/oMlA4vhIezAE11zj/Tn0pw+l1EY
-	 j/D2wT4vzGzeOFrs+uas3wafOlYYL0VWH+z8VDtehF/seYNoJESbIczzXKX5C8TigvXUc
-	 1BtRPHZxSTIE8Vq2dhZs//TLmnNqchIRddBwK+QW5ZIs3yp2m6L5YEGqrJlJaFfVx96Ec
-	 Y45Toa8aiOVZbshLbyi4TisG1AVIBHl9AYU3OwJIHA54B6+KPZLWx0nr0vyApZSEZHA==
+	t=1797240368;
+	b=KkXgo2k7aY52E7lETfWEG4BE2F9/GfsuQPqny7BFNoPsBX12mV4qPB62jwTtujsyB8u7
+	 dG4scAX6oD3SjFPfVZHM5TjeKbdEsDhw00e/aDvQ4tIxCDIKxzB6yJW9JEik642dk42yL
+	 sD0WNqYG1WYM2kcohwaOIG8cj9RdoF8qH/ap6/gp2MjX6yoDNm07dCuCKwKNtfo1b/DIZ
+	 B6zWs87YdDSlbtJQEkFXXdMf1dx1DrM8UceDXSjioNOSEPCIECCGKtcgSQJD/YYnO7IEm
+	 dXOoeJFLRGRDcFCel8ewodWIgVIYy3FgSkCsggGgSgF5ykdygtkN2cM4JgNcxo6/RUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240272;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4o1CDyUlCxk+KUGgdpzT6IiS6Bl9HQBIGKPGqfyrTDA=;
-	b=PzUcbZQhwxJL7bL2MJQGakzDkDIf2AO71mGBInYBy+zK2ifg8EC2J3wqGukHcz7yCOhg
-	 u5BI8XhZ61yP9A3+x2bEZ94nCTWgqsjdOP9SE8eKtr/FMgPMHrZv1jfnAGIKprr75W4gC
-	 0HfiYo+3CBeuGja3aFkuKRqJJ9ccklLAZNySZUgFUv4ewKuZyVQqztQWjeNv3LzIV0yvD
-	 jOyeDcJ2RDy1n/JRGbVT20jsKo7w9dHsRJ5wW1bauhHfCnZ9dvQ+N8yfOoo5bRjcu0Sen
-	 iEsbaWN62HbM7A6KqMD+VG5gDDvXsFEY5THgEkQwbR/LBRgrx62qQ75PbRq5jroUG8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240368;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
+	b=M3UuuDdao6xw0E/ADwcbGQktj+ctbRKvokODndHxnl5OBCHGE4VzaxI+0DtmJzhd1GFh
+	 EBVQ49uzr2k0axoH+7y+HTRJWVwntvht0HFKvpoepdgSuiWRYsIXbdqCUKh4RRAPbt8CI
+	 yFExK8WQWDTF327gpkZxD77q7waTpCQqnF7L4Jk71WRvllngL5/5MwCz/Sui3XgNiQL27
+	 BsqPWyRGDrfRNFIUbTOdHwIHB07WHymLvJlHor64OFLY3aKLeMSSt4DFbCm6CROqLQSNN
+	 G6Bk/XDD0bemU6whrGK0q2eu8qx9DPKu8tsPZkO+LKd4+0yjdAtoP2GWzIJbdF8LqQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=exY715ZA;
-	arc=none smtp.remote-ip=95.215.58.232
-Received: from mta1.migadu.com (out-232.mta1.migadu.com [95.215.58.232])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F67606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F67606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120A5606A327;
+	Mon, 14 Dec 2026 09:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=exY715ZA
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hrJaKNycDq+r4EWqayTIQH6h/P/sefGjDgQRSTQER3M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797240269; v=1; x=1797845069;
- b=exY715ZAIKL1IctkUtbVaBiEs6fpbeLFFft4TzWNH0DWQ4X3EUxntRvozMqiqJy+5UtE7Ncy
- bj+ooKuvefv64NszW+O3VrZBpwJzO65lhmho633zVQqI2Av/RbX3SNX0Hb5BEF0yQxiP00pyAbB
- 2P/j9CAUB0wKfhgpTEsNNoIs=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 37f6cb75efcae02b;
-	Mon, 14 Dec 2026 09:24:29 +0000
-X-Mizu-Trace-ID: 37f6cb75efcae02b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
-Date: Mon, 14 Dec 2026 01:24:24 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46991F00936;
+	Mon, 14 Dec 2026 09:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797240367;
+	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QrtzoAbWMPgupjJXYJuG05myL+iec5Qu70JEGXh63vwJrUolon6lWZHmoBFszGY4B
+	 9qWt7A/n4u1Z/N6i8AoWdzFHmfYpBBngekSh+LqxzLvLd86gAvUxf889jcThGBCzZO
+	 XVgAaEpSyKuxh2+DjLb1/bLNCmYg+HRannc8sblLE7wSytkOiOnmnRQcXacJmOHpgD
+	 +eOSSRjUNvlTx4PxICSlayrMeDZ/his987DJxKO021buNIuCu7Lr+045luHaUvngeM
+	 0FKUM/mAGM2M9ScldToK8/h9YfRZuKgaeg8dpxjp9xkNv8YCJq03bY2s8nzY/mJtpx
+	 FxC7t3v6SAH5w==
+Date: Mon, 14 Dec 2026 10:26:04 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Tristram.Ha@microchip.com
+Cc: Woojung Huh <woojung.huh@microchip.com>, 
+	Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, UNGLinuxDriver@microchip.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ
+ IBA transport
+Message-ID: <20261214-durable-strict-booby-01a6a5@quoll>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+ <20261211024928.12686-2-Tristram.Ha@microchip.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,51 +63,119 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/20] Add Counter delegation ISA extension support
-To: Paul Walmsley <pjw@kernel.org>
-Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
- will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
- robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
- <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
 
+On Thu, Dec 10, 2026 at 06:49:18PM -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> Describe a KSZ9897 managed through Microchip in-band access frames on
+> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
+> document the optional management destination address and security
+> constraints.
+> 
+> Assisted-by: Codex:gpt-5
 
-On 12/11/26 7:40 PM, Paul Walmsley wrote:
-> Hi Atish,
->
-> On Fri, 11 Dec 2026, Atish Patra wrote:
->
->> Hi Paul,
->> I have sent a v10 based on riscv/for-next that you can apply directly after
->> dropping the existing patches.
->> If it is too much hassle, please let me know. I can send the fix commits for
->> appropriate original commits that
->> you can squash as well. Please let me know whatever you prefer.
->>
->> Thanks for rebase and queuing the patches!
-> Thank you for updating the series so quickly.  I went ahead and replaced
-> the rebased v9 with your v10 in riscv/for-next.
->
-Thanks. Sashiko found couple of minor regression against mainline this time
-due to previous rebase errors. I will send a separate fix for that. If 
-you can squash
-it, that would be great.
+Drop
 
-The other sashiko review comment/proposed fixes are new corner case bugs 
-that I will
-send a separate series that can be merged later.
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
+> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+> ---
+>  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
 
-> - Paul
+And please test your patches.
+
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 101 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> new file mode 100644
+> index 000000000000..88f90f72d757
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> @@ -0,0 +1,100 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Microchip KSZ9897 Ethernet switch accessed using IBA
+> +
+> +maintainers:
+> +  - Woojung Huh <Woojung.Huh@microchip.com>
+> +
+> +description:
+> +  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
+> +  Ethernet frames. The switch is a platform-described DSA device. Its CPU
+> +  port's standard ethernet phandle identifies the conduit net device. The
+> +  switch must describe exactly one CPU port and that port must contain the
+> +  ethernet phandle. The controller and switch must have a fixed,
+> +  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
+> +  must select that DSA CPU port as the switch's hardware IBA ingress port. The
+> +  driver verifies the selection and rejects registration on a mismatch. IBA
+
+You keep describing schema and drivers. Don't. Encode schema as schema
+and drop driver references.
+
+> +  does not authenticate commands or replies, so the selected CPU-port link
+> +  must not be exposed to untrusted peers.
+> +
+> +allOf:
+> +  - $ref: dsa.yaml#/$defs/ethernet-ports
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - microchip,ksz9897-iba
+> +      - microchip,ksz9896-iba
+> +      - microchip,ksz9567-iba
+> +      - microchip,ksz8567-iba
+> +      - microchip,ksz9477-iba
+> +      - microchip,ksz9563-iba
+> +      - microchip,ksz8563-iba
+> +
+> +  microchip,iba-destination-mac-address:
+> +    $ref: /schemas/types.yaml#/definitions/uint8-array
+> +    minItems: 6
+> +    maxItems: 6
+> +    description:
+> +      Valid unicast destination address used for IBA request frames. The
+> +      all-zero address and multicast addresses are invalid. If omitted, the
+> +      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
+> +
+> +  mdio:
+> +    $ref: /schemas/net/mdio.yaml#
+> +
+> +required:
+> +  - compatible
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    usb_eth: usb-ethernet {
+> +        compatible = "usb424,7801";
+> +
+> +        fixed-link {
+> +            speed = <1000>;
+> +            full-duplex;
+> +        };
+> +
+> +    };
+
+Drop entire node, redundant.
+
+All this fails tests, so not doing further/full review.
+
+Best regards,
+Krzysztof
+
