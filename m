@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797284111;
-	b=tPlVgwbnOf8BQUV4fkbSZH5Ltt17LdxlmSTIrcUVYVuhuUUQPMVWHfZDpMObcaEvqKqc
-	 M4yIaEOtQipn1DHDnloJDEZKpP7+rSpmFCdda+UtITdlqZBp50HSeGDqRiJAdN9ArYD61
-	 mpne1syiHo7RDN47GBhwaF1h3/jVz8sB15thewtWQbQ+MqHnVo9v3ZRLirTSjvYZsGVii
-	 G2kf7Uvp2T8NHSv9YMDORhzN+EWWDE3KfOeEFZFEChSWrosaFOAbqQkmm3pjavF4RVGno
-	 0avO+kR0ZPBjf8CQw8P0pA+7SvM9u5D6tkE0VFQPIiyV+0aZ1niIW3Z+ledb0RInc4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284111;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797284969;
+	b=3quq0ZAkmrIHPfwadBlQifYrBwNBVbmSXvKE9tXtYzdWfCPjZh86XxmRPd4fwBvbsAl8
+	 uuVYHcVegFNkLDklKSm873dgNR2flQ9JaDBenoX2IHwHPuDx8bnWLsfwmftVh9yUjdlxj
+	 96SLbRdYIrISJ/uRiSwX7covs1VpZY9TVxMeVNK9bdg0gn6X9VKhCwp8uXfMb10yejVXS
+	 KgPcFFE07Va47I+m9GZaV5d5mfU8qxHjtQ3iRHvJ69svk5SLWJlhoLyub0BStforQih/b
+	 adpefYL6Yi71rlkMOS5DvRP0dVtU1frefSE/k8V+aCILSE1bfh7l584miJqmnQ8FKRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
-	b=cL2IxS/qNq9D4ZThLvs7cVeQyIqt8Ihn9ZaUSuLEs9h0jEl7wzk3LzSLxZsiAO58ZskC
-	 QKLW4qv3zEltFQQ29Ifm6dDetdN0Mcvdk7jKEJ0Lkc6L8M8ws/pcrtIFAoVxtZMuG97XE
-	 hwgk6WRdBwYu3WmJkpNSgGREWVAuX7cfbjC2LoaEk//62uCCC+wYqgSG2nxE9QD+jaZM8
-	 xkAqtsdkpED+EdrsJLT0v3kz0YOK0HxwDIn9j4VSgbBHM39hHTys6JGF4i/xkLxNm+/3x
-	 Njshq7utaKzMnaPEmiyF+HzL1LEmbVaJUhpMmW4CQBCLa4uo39aqq/ZRQdnsINem5xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+	b=2xoQMGhJ3fvXbWLL6ZNMcoO21tww5iupjujzf0U+Z5NUdMBj4k2Zhsqki5a625A1V5wo
+	 A1zYtNM2eA84aWcGmxi35vCavN5p7LSh8hu2KLjFYL+ckifpaRm58RRFhno6BTxCTilTy
+	 GOfa9Sn0tgzBBB3L+5VgKlr4obt2sFtAJbZDogTJDyvC/3MCs2k9pqrBtdkiM1m5QgYj5
+	 xniPSO7EHUEnJD+YczK8W1Fc2h/Zh5z2JBAP7nU3uvkmoXql0Y5RXOFDwfTnIOYGrUp2r
+	 16QY4woKIQHu6cs+rNxwANgeEmpSwDapcDZhhkV5RJAhK3G+h2mn79nw6/s7VItxcTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMizRalf;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6DF606A6AE
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6DF606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829E5606A31F
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829E5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso964701fa.2
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:35:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797284109; cv=none;
-        d=google.com; s=arc-20260327;
-        b=puUHXBBNObC9Ut4xm+8M2jimdvbBQ7A+955zFvXD/Gqg7+UtYdS1jiSwAg/eAA8Lef
-         1ad8x1f9WECBBtc6DKpoJsdx1JcMIvNImpWreD8hpNhFA/Ci+BmcwVt7maMOFOg2p26H
-         mgFgFj5MuinsoPK5yCFCgcnhEPYbtUjGguYxd27hOao0v2Y5Ao3vvVLVAwmhZjv8V7br
-         T9s2sBoO4AAQSqn2fj8Af+LxdkjFwyLAUDnPK0WajK0Qfqb9erGy7ONZVvruj3CLK0PA
-         fUsbFrXGAFCu70wf2OK/zmizH+UtrmhwiQHmSfCEuVd50tyrw38d3tgDbxDL6LVRwrrn
-         e8HA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
-        fh=u/UfA0hZdhbaj9TU+C81yFQdBYH78m5JEV2FhZqJg1g=;
-        b=lpkqfeT7iMhE2nPm2ET4kGc7NGoSmB1XA5DGRbAoWZswXvR/Jreqkh9kP2MzvhRorL
-         y1lLah9jiyli3tndNpIFMZWezMGmvG7LnRikXTWNg2CO9RSEIWpZVdo4+15kXV8Jvw/d
-         No1gP9ZEkaFu874gRLSBInhlMhfYxsftOXAqU9SKgpnxSKvrpRvRE8lLKG499Bh4jTzC
-         KGA1WNMvVY7qcXtXqi9CIlww1RBKdfIB+hwk4cE2aHz+fmsUCvHA+j5QC/E3y/RSVAFr
-         JSof96hAmlxi1ZzuA7TRfmsMpVd5Q/kj+alRav/hnSuLE1uvEANP/siXbuqqNYX7fWuY
-         07vA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMizRalf
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c559e9bf774so14016666b.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:49:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797284109; x=1797888909; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
-        b=JvPJDFQWF3iqRks30N0mTJdqnt2cU/Vo2nJuHkbXeyg2BpzE16Ac5jxc2M+VhdcBIN
-         i1C8IPVXLJv6RCinoGLgqHJ0KBGx3n9V2+jyTSyyp6xWedpPuon8GhKhiGnfVS6erdXC
-         0+HCGO+30x5zETYXCEnhXHcNt9WoLwGeVgL4KDFihWsrCjSTmZJf5lAlkNU3xBUA8ypR
-         2he5dUV8e0nqSzE79uk8KXHnZ4AcaMv6mGLUI4neGiy5YtQLwzAHww7FlpWOjNjuJOzh
-         3gYpnnp6pHeuVtzV901PUKo5oHjCCbJ7O4KSPl2h0466iHDEcDM/8PUYcbGBB8Gz7T0z
-         st1g==
+        d=gmail.com; s=20260707; t=1797284967; x=1797889767; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+        b=bMizRalfGxRUeTAtT2qjGR4WNv3WvHAa8i/eFImflYfHvrbEjFMaE5rDToxKNXP/vk
+         NXx0xlxe+QZm8bK+9lMLoER9FANv1vUjzitQDBHLkV57o162F5UNoZRePsF9jW7oDX2V
+         x1ClA6v4Z2bzY9xdP2CWr0tYtaolMpJO1x/7omU8PcmVjXDXr2A4SioCLBK5ivwbMkxv
+         strniOvV+1IvMtw3ejtmcCXXbXE+ilqRsgO1QUqF6Xozx3BRHdwopwTuOOfezfAXJvGe
+         TNTHsDHT7vOk9V6rEATOLL397rGrxXCWg6KLQG+cilRtbvL9/3xLNYv2bw0b8No5Zs6n
+         JzLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797284109; x=1797888909;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
-        b=sXbEcjIU0gCmU/wqlpfCxSyY8MT80vvbjeredvjnPqH3Nt2hSdkYrRszcp6IvtV/IG
-         ThqBjDldJyY2Cy04lzEYJKQksnQxgSYgwEsKF1Afj9a6APyFmvzP9WCkPTN94lsr6Run
-         VKZLLZmSWSLb39RCLC8g0+5sHsozWZL2P5HGsPtX5dfUL3KSyrr9AgStzaCkXZihrD1w
-         iFXfjHL9qzQMfysij0rZXHJ9tA49qesNsn9icQBixFDYBhVjq1qZjR7mjK1LRR+seUrU
-         CTem8MXLoThD8p7J5GuiUzL8AcG68CP6yNjQIom7p37fhzXtxBqX8R/KtA+tYb3YmYhL
-         QFkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGoG7SAK2ayx/43mXzF3ZhZ+GiLs7z6RHUSmPSe1ZwEbz8QyYdJMPGSOlOY//fQZvu9v6aEOxQc4C50@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIVr+VbOAW7qCoa60ocFHGdxbaMwBSVM9VCgwMywpQpK071Dup
-	k0g77ISE/JXsxu3I0QaBJD4aUVN3VPW/KDiOuy+fq1TSwLPWAF2dZhbKxhRGfPPIN7dKCqDezZQ
-	TExglM1Z0BcsSeuK98jDsD86+3k9UvHE=
-X-Gm-Gg: AZFdTZeiIg+QbwSS6qT+XqlIOz+yEY9Mu/Lbvi/zAOJLo+m9VKQQ3JQsG6eGh6YlZZp
-	6islc8RNdOu/d/t0xd/FeKQ+jw79SUs0xGFg59dE7RBK+tyyKNcccU4QMN9gkE95tCHuQ2HFIUi
-	h4us5j7o5+ljqDgIiqTLoB5leLdCSAehiQ1RgccU5YM4Tyq9/EhnC0URJ8O3vxUhOIF+A+EyNmI
-	Kc/j/HseNrY90HUL23M6hOrMoBOrePyA1Fk1f8kDGq2VIzvQ7nsYAECKiOz2asm8Fop6O37cQMm
-	bFcJ7hup/sXG7xUoAT8h2/38mvSjmDIr3Tn9i59qXt1mZZznxX/5p+cZCOoQ9pkbFElTUHjyUre
-	f5Si6TAmwU92l6coBAhmJHr0hyjqkgYMHj8AqTMvc1TysCGK+9GpdwGGOpxFzXc/6Z1+89PYkp8
-	FbFrTuMeDYYbN4ryqu5uydN8ZHCh6tqvETznhHPb0=
-X-Received: by 2002:a05:651c:a334:b0:3b0:2ea:3cf4 with SMTP id
- 38308e7fff4ca-3b4c1ab98f3mr21024441fa.8.1797284108813; Mon, 14 Dec 2026
- 13:35:08 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 14 Dec 2026 16:35:08 -0500
-In-Reply-To: <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
- <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com> <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1797284967; x=1797889767;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aldck7OTNu5i5bAgc/nn7U4o4mw0s5IG1p3ygmXMErU=;
+        b=NS1XRMee8788BTing68FJyubH60y6vRLUTxoz+3NQlof29GrMo8bEzNExdxV1CtHXc
+         boFR6QaC9V0uO2LouU38rrkgavnQvd0PHyja/COD0t5Q/7lSFFTRhbEhYwQN2UUNpnP6
+         P6+GR39gSQfiSVr+8G5+tQhLn2+inf8YF5iKHTcNbFyfD0vkrGGOUqUT7VEa6YFEKNwA
+         PSoXHmULFioRi/85y7nos7R8hGRXqHJw7hvr3/ix1ngaF9ajyAf3T4+1sE+HYn5LKuHv
+         WmtcbRbaKrJbE7x4OBixsmXCyM4Id9bhULS70aP/GVdDSY9x448J8Mo/J82a4g6Sb6aP
+         pInA==
+X-Gm-Message-State: APuU4Z95V4iJQLKzeA+Pl9ivhob5jsmxy8oKQ36cCX+IdCHayZ3XUnAp
+	1c+DfK7IJF6/7hFm3adSew4qMJ5zySi1Ugq48nwihTh6MpFqUCJA5SZR
+X-Gm-Gg: AZFdTZd5lKSrBdmJgxU8ei3GCI5sC505NMd8y77SPxhGoWBV38fvJ3WgAXOauPnyt7P
+	s5EVlNxwScCh4RNBCLhM5wr5JyVuQwEcV1enUsVRwFVaz38GoL/wfi2L8ntvsPbnmlxgsWLKzfu
+	qPbxWzxD9RODxxQwKOKpd5QjWzJ8gwI90mUhErYD9ihAtfOySuhxrFJjRVvlZmNyFxub4XEX5XW
+	Ziw8JIFYS41Z7YoEQi0WE4coTSKllJjuTleS4WtdNeQ9BH+Dn7aBgCN6msTHaT645Sjm/4Q9bGO
+	fGWmCzCLHn0wxgb3tSkMe/uIjlGycuuB6wEI7584bxKcfwhM8Xs0k6adeI2czC1tGBUfOl4EmPn
+	QnqwQLnApwPf5BQMQoebAyAmqGzQu3z6+yJXxxfHj7r+AXb18EnpEb5Y7Nzjt2G7N26WNpxsP/p
+	br6fGkw61934xuCFgPRJ5+8szMnEv+2hgrBwMP4oCL0rxt5YtqA8+677Q4EE1inNOlZl3IX6Gip
+	w1Uox3ce6eGZKtFLtNq6+pZAtiThqG0WGZQpK1Y3cnPAKixkV0W/6Silf5yHFnunH5gEhgxLL+N
+	OFTqIg4Yhdgj92VrxW+CgbYb6O+ikMHASiPwWobtTQSorwIha+WCbCwCzfEd
+X-Received: by 2002:a17:907:72cc:b0:c55:822b:18c9 with SMTP id a640c23a62f3a-c55f399d38emr510029866b.27.1797284966663;
+        Mon, 14 Dec 2026 13:49:26 -0800 (PST)
+Received: from localhost (89-68-83-101.dynamic.play.pl. [89.68.83.101])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3ccbsm230992266b.32.2026.12.14.13.49.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:49:26 -0800 (PST)
+From: Michal Gagos <michal.gagos.dev@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Steven Eckhoff <steven.eckhoff.opensource@gmail.com>
+Cc: devicetree@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: dt-bindings: tempo,tscs454: Convert to dtschema
+Date: Mon, 14 Dec 2026 22:49:25 +0100
+Message-ID: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,44 +98,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Mon, 14 Dec 2026 16:35:08 -0500
-X-Gm-Features: Aa3M54p4-zmYIVXdAawFnigwYG4fD3oPzdKDMRUA172jyxgLo3PqSg0u2uXYOOY
-Message-ID: <CAPcTEm8BeLLXMx-svT-Sb0UE0Z8C2r1oBfh5JfEv6gChnLb6mA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
-To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, robertijtsma@gmail.com, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-i2c@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 06:50:27PM -0800, Vijay Kumar Tumati wrote:
-> > +			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-> Does CCI require CAMNOC AXI clock on this target for any specific reason?
-> > +				 <&camcc CAM_CC_CPAS_AHB_CLK>,
-> > +				 <&camcc CAM_CC_CCI_0_CLK>;
+Convert tempo TSCS454 audio codec devicetree binding from .txt to .yaml
 
-Hi Vijay,
+Signed-off-by: Michal Gagos <michal.gagos.dev@gmail.com>
+---
+This is my second kernel patch, feedback is welcome.
 
-Unlike downstream (where a separate cam-cpas driver manages
-TITAN_TOP_GDSC and cam_cc_camnoc_axi_clk on behalf of CCI), upstream
-i2c-qcom-cci attaches TITAN_TOP_GDSC directly and enables its own
-clocks during standalone I2C transfers (such as sensor probe while
-qcom-camss is unbound or runtime-suspended). I followed the existing
-3-clock Titan entries in qcom,i2c-cci.yaml (sm6150, sa8775p, sm8550,
-sm8650, x1e80100, and similarly sdm845/sm8250/sc8280xp), which include
-camnoc_axi alongside cpas_ahb and cci while TITAN_TOP_GDSC is active.
+ .../bindings/sound/tempo,tscs454.yaml         | 57 +++++++++++++++++++
+ .../devicetree/bindings/sound/tscs454.txt     | 23 --------
+ 2 files changed, 57 insertions(+), 23 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+ delete mode 100644 Documentation/devicetree/bindings/sound/tscs454.txt
 
-That said, I noticed newer entries (sm8750, kaanapali, glymur) only
-take cpas_ahb and cci. Since Andi has already queued v2 in i2c/i2c, if
-Titan 175 does not actually need CAM_CC_CAMNOC_AXI_CLK running for
-standalone CCI transactions or clean TITAN_TOP_GDSC collapse, please
-let me know and I will gladly test dropping it on Surface Pro X SQ2.
+diff --git a/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml b/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+new file mode 100644
+index 000000000000..a169e16bfd17
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+@@ -0,0 +1,57 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/tempo,tscs454.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Tempo TSCS454 Audio CODEC
++
++maintainers:
++  - Michal Gagos <michal.gagos.dev@gmail.com>
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: tempo,tscs454
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description:
++      Phandle of the clock that provides the codec sysclk. If not provided,
++      the bit clock is assumed.
++
++  clock-names:
++    enum:
++      - xtal
++      - mclk1
++      - mclk2
++
++  '#sound-dai-cells':
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - '#sound-dai-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      audio-codec@69 {
++        compatible = "tempo,tscs454";
++        reg = <0x69>;
++        clocks = <&audio_mclk>;
++        clock-names = "mclk1";
++        #sound-dai-cells = <1>;
++      };
++    };
+diff --git a/Documentation/devicetree/bindings/sound/tscs454.txt b/Documentation/devicetree/bindings/sound/tscs454.txt
+deleted file mode 100644
+index 3ba3e2d2c206..000000000000
+--- a/Documentation/devicetree/bindings/sound/tscs454.txt
++++ /dev/null
+@@ -1,23 +0,0 @@
+-TSCS454 Audio CODEC
+-
+-Required Properties:
+-
+-	- compatible :	"tempo,tscs454"
+-
+-	- reg : 	<0x69>
+-
+-	- clock-names:	Must one of  the following "xtal", "mclk1", "mclk2"
+-
+-	- clocks:	phandle of the clock that provides the codec sysclk
+-
+-	Note: If clock is not provided then bit clock is assumed
+-
+-Example:
+-
+-redwood: codec@69 {
+-	#sound-dai-cells = <1>;
+-	compatible = "tempo,tscs454";
+-	reg = <0x69>;
+-	clock-names = "mclk1";
+-	clocks = <&audio_mclk>;
+-};
+-- 
+2.56.1
 
-Thanks,
-Robert
