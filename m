@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797273990;
-	b=5isP/8p/QXc5GQk9gEaedkHI4/+JGWtLIOGEjB9X0T2QY4xKWDSfWS2FrGXRuAFf1Lh1
-	 uyVojP3Osi5qbcDN8zsjq6VyD2S9IQaklg99Y9PHcLI4JCswp1iiexWO+zDna5ndgB2+d
-	 vWz1Upc2TkkLJQCu6azrTD3Dt9VpalDhMFOKL6zqQBjckwu80K95ED/06daFC6dtf3ek4
-	 duPvFqPB96gavGVwzlWAmTsi4jpGUKlqucixsd5HQ51RZxrqTscxMQrAsBeF1h3zIh3tf
-	 aArHlv5SbPusP7oNqG2aqTHl3Cei5AM8D/ZqezSChPGWsyxSuiv1l2tnHtjOGoezcbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273990;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=;
-	b=UDpCfrm2hz5NtrmqHePXhKh3oX3d4Z4XOK2QvUtWyNMtGA11uDiVS9FKOxlMWSflJNVC
-	 GLdbEOYCV44YeOxHG9HNTnmnU04kGNBiqs7e6cqXrzZipuiEIAvjWpVFaSyEOR2mlA1jp
-	 s/7xeKfx23MvukrXQXE5X2RrAi5a4aAzQ75xpxDNxrCndHXjfJGakG1IV6OQr2WBIjAvA
-	 RgjjiRg7WQR8KCStI1xQyONf1+DQlJQnCTzRZ1pIvet8b9BlJT4QmVF2G0Zr7g/S190AK
-	 iCSa9opoV+IdUMADXNZzUn2MKm4tREgmuPG8rz1j3C5QAEdOZb0S6ZEhYs+x7wbtIiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=IIp4Q+nu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797274350;
+	b=OQXfYJrKPwB8xTxi2D9nmMLO+pEzgHePk1Zs4ukVYEB51zqzTzVmNVgqR/JVF5zp/pcR
+	 6Qjd8kN4mXT6tmlV41czHKUhhNwW5m9z2o+hYgAGXFHEgquhkpL1kh7zroK5mNrwLflY2
+	 osMOvXnM4aEWst0AT6RqbWFCf6ecrXr7Ma0DeJNQE4TqW7qwVXYZ6SN3g6vk2dvlHKyMw
+	 n6/yajvNb3RjrbJHNLmapGhlR4+9B6RA2BBTjfdz4Jm5htGJjPpOFm5AfS2YvZVmk4+O7
+	 /tDp6bTBKSfV/7GF2DwgKUfaXt5c+GnoxhW4dNS/oehw2clkFxLesaYtXMpqSh9ZRzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274350;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=kZ1s/F0jJYrajbNN2lInKj5l2T6oWDJ1QJ9fyFeXZXw=;
+	b=LX+b1XIzyCTTkfyhrHh5KkMZcjb1BFPXCkmPcTj8ILad2uFHv40It9li91OuxTNe86Ur
+	 fPFFxHK9rO82H35XN8AESgJMl1H3lBoA5JpxoIUF02OeZeMzfiAzp9ynD34H3mYkE+SqE
+	 crZhIc4oGw2XKVP/nog5LaLeIzT6cgR0AkcwyDgXrtvNddDG+VP1LXd1eUMETqJ3vYY5m
+	 EiE4JmvsCVnHhBt3cFi6aUHh9WVzf9bTsHb+g30/W+LpLLmCG1dcgaYc10i1qmwbZySYd
+	 N3yvaVJ+dQOIZPQ+Xs/JZw5sbJFuZO+jvdeIJTjH9YwKy1jpypqEIKtH1Ip+l8MfEbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjYyXHdc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558FA606A32C;
-	Mon, 14 Dec 2026 18:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558FA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE90606A31D;
+	Mon, 14 Dec 2026 18:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=IIp4Q+nu
-ARC-Seal: i=1; a=rsa-sha256; t=1797273973; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=Cl0pTEUlRGEh5NRl+d8wpTisGMQAX0jNlMDtvCsC6qoGOiAmSpAzxC4+G55fn6FDFi5D/WIsPBuTq+SU5sqFORgN99MZ8oaFuexDTzvuhGULixIjzI/t84wVZZGcIoG9VqpsdWiTVq+FaWQWIKtE5vgM0rpZHHy7OlRZzEm8CCw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797273973; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; 
-	b=DhGQVyMG4j6jguChIn17hjx6UHCxeVwd1rVuM1vgm4m1p2Ur+qyFP5ZXJ5WSNl5C3ehB3HQsBpaqxRKHWQllXoSLU7oBxlEQMGsVayQp/MixYPcyq+zFm2b6IaTpeTKr3VuqzCrNj1KM3PPDhMaMrJxl+sQ39F8Gg1z5Wba0TcE=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=IIp4Q+nucf+7MVXYD9rFNs85opogSBlN6zbAdKnPS8HdrgciBTFM7tOklm1lViM+9bOcwhtdVm6eAiCdQH820B+fS/Hkq4EBR6b962O6UKk+CbR15wBgevipmNlzgtawsPVHI69VNSUNStIyMcYbY8rnrrYzZKOUkeRM06LsJrI=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797273972293252.22587591322497;
-	Tue, 15 Dec 2026 00:16:12 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 18:45:43 +0000
-Subject: [PATCH v2 3/3] remoteproc: qcom: pas: Add Camano CDSP support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjYyXHdc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75AF01F01564;
+	Mon, 14 Dec 2026 18:52:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274350;
+	bh=kZ1s/F0jJYrajbNN2lInKj5l2T6oWDJ1QJ9fyFeXZXw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=hjYyXHdcOaTa+rKRy3Cmi0wwbOITlQR3YUS0XY6szMUaxac9n2o++RAl9NnHt4lAZ
+	 4hkPg6Uxz/KF9iTvT4H+nN49Y3Aa/z8CMinS5p/lxDeD7+vaYd1sgHvhv0TpXPJqe/
+	 onci91aninEjTeB8wf0/Uz+EgUk88O+AObb8KgxOI+HWbztqmb1YIv7r1o4npl4Ocy
+	 2j5x9NJflWgec0DaDwtwVWKzep0ju9HKLiU4+JPrO2sDI523MJNo5EsBLqBXhdqTT3
+	 IHtMPqTMtJzHVHMZPX/5CBP0XIlBJJ0CeCwhlZKXmTHMpy6mYy7yWqVPhoBR6DF+KX
+	 BNbPhsQ5mnh0w==
+From: Mark Brown <broonie@kernel.org>
+To: linux-spi@vger.kernel.org, Long Zhao <longzhao@ambarella.com>
+Cc: Serge Semin <fancer.lancer@gmail.com>, 
+ Conor Dooley <conor+dt@kernel.org>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+References: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+Subject: Re: [PATCH v3 0/3] spi: dw: add Ambarella CV75 quirks
+Message-Id: <179726644060.34690.5166915172298189668.b4-ty@b4>
+Date: Mon, 14 Dec 2026 16:40:40 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,71 +63,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-remoteproc-v2-3-a04dc8dc8d0f@inferno0230.in>
-References: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
-In-Reply-To: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Luca Weiss <luca.weiss@fairphone.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
- devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1545; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ggR3Q6U69I4+Kb5yx0952O4e/hAJaPny+gNNC9xBMzk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVrF45/GDaH3t62m/5nQL8v+/tXHXNxln5rRXj3ZrDA
+ n/KVY+EdJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiv14xMkyZEDpTdZu3JNsZ
+ p1sOM7evVJydwTBdrSWw7sqm2ZpJ15gY/tcJyLH/qGST45n9naX2jPWZr/ttjAO+O5lUd3vPC9z
+ NzwUA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Add dedicated driver data for the Camano CDSP remote processor. It looks
-the same as for Milos, except Camano uses the MXC power domain instead of
-MX. Tie the new driver data to the Camano specific compatible.
+On Mon, 14 Dec 2026 16:11:23 +0800, Long Zhao wrote:
+> spi: dw: add Ambarella CV75 quirks
+> 
+> The Ambarella CV75 SPI controller is Ambarella IP, not a Synopsys
+> DesignWare licensed block, but close enough at the register level to
+> reuse spi-dw with a small platform hook in spi-dw-mmio.c.
+> 
+> Where it differs from DW APB SSI:
+> 
+> [...]
 
-The ADSP, MPSS and WPSS fall back to the SM8550 and Milos compatibles and
-need no entries here.
+Applied to
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- drivers/remoteproc/qcom_q6v5_pas.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index ff2483529d73..183f0b479d2c 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -1571,6 +1571,26 @@ static const struct qcom_pas_data sdx55_mpss_resource = {
- 	.ssctl_id = 0x22,
- };
- 
-+static const struct qcom_pas_data camano_cdsp_resource = {
-+	.crash_reason_smem = 601,
-+	.firmware_name = "cdsp.mbn",
-+	.dtb_firmware_name = "cdsp_dtb.mbn",
-+	.pas_id = 18,
-+	.dtb_pas_id = 0x25,
-+	.minidump_id = 7,
-+	.auto_boot = true,
-+	.proxy_pd_names = (char*[]){
-+		"cx",
-+		"mxc",
-+		NULL
-+	},
-+	.load_state = "cdsp",
-+	.ssr_name = "cdsp",
-+	.sysmon_name = "cdsp",
-+	.ssctl_id = 0x17,
-+	.smem_host_id = 5,
-+};
-+
- static const struct qcom_pas_data milos_cdsp_resource = {
- 	.crash_reason_smem = 601,
- 	.firmware_name = "cdsp.mbn",
-@@ -2008,6 +2028,7 @@ static const struct qcom_pas_data eliza_cdsp_resource = {
- };
- 
- static const struct of_device_id qcom_pas_of_match[] = {
-+	{ .compatible = "qcom,camano-cdsp-pas", .data = &camano_cdsp_resource },
- 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
- 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
+Thanks!
 
--- 
-2.56.1
+[1/3] dt-bindings: spi: add ambarella,cv75-spi
+      https://git.kernel.org/broonie/spi/c/bca07c2fedce
+[2/3] spi: dw: mask the whole IMR on reset
+      https://git.kernel.org/broonie/spi/c/eae7099f7fc9
+[3/3] spi: dw: add Ambarella CV75 quirks
+      https://git.kernel.org/broonie/spi/c/3b2578433362
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
