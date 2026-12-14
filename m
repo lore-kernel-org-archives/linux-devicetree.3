@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243174;
-	b=HlessqoocIPaziphL8kP5aNPb3wNeZUTzt1wzFQtXXuteA5WGWBz5QPfjYQq8CjuGY9A
-	 5w8+VF0xPR6C57GentBXX83QGn55ABqfUwWX5JPBel87VbczIs17OZgXYftAAe4u2bbhV
-	 rpchxvPnLldqAwePpJIGxvAWa+xgEXMIt1ML/PvYBl6jI3hAfwniS3zJMrteD5NhCcH1t
-	 EiaGQc6GlRBTpqEcEZaVIBifWpF6f9lGFHiAV5uoL3bE1PnWuhbJ6LNakw573okn2oTyw
-	 ubj3sqY+xfeel8FcY6AhnG2ZuJoa6EJvUPUJKFRmAQecKYbyb+28+OO5LTx2GiRR8OQ==
+	t=1797243184;
+	b=YN/bw34XOk4KGh1mgjq8TEzlu9XyFkXnrY2FjPagAg6ufckSA6COZ5iuN46jYbO5pGgr
+	 0ZtW+sFN3JpdaOGRcKdVVyuAbAVr3m2lS3XONuzGDDrEnAOIKYTYgHJHLbFSENmYuuBOi
+	 2hpeILlmSN9yD7DAZY2nRimPOEN3IMUOlp61Fw8z4YJUVr/YJB2c0mNkgmcRm2iY9PcCT
+	 9bDuK9nItmEFYAWD79Z/jaRO51zt3MdUUvT69dv10XD/SX6MYN1SPrviybKIOxN0FZ8rH
+	 h5ahulRRknHGURby9KOOBYlMpFOXpq45nWtI9AIaBfz0WLtq45GO9MX5wMZ1lwWphsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243184;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JaNLK/5rwg/nw/dT8nsaybAw0ih748qdFEnGbYUAbqs=;
-	b=NhNYu0O0FLKCWZIMS2BpAYGC9/ofwQh2yEuyOn/7RQj0U4dEZx02pmnPs4byb0bsKl0U
-	 LKlRayEeF3GkJb6EmJiOzJWCsIniHmU6UCLv8pw5qeFLDugKQKhqCcoYmmwYCsG0cfdCS
-	 +q23LEkOjzGUGI5wPagssTnYoIdS0YJz4l5qtWVn5171wigZYPyjsZLrropuViMHMGMJN
-	 mOowTX1plvMJXEb/OeQiZnomLBzNSzRg5vMH1CYqeFhlQyzIuT8RBVE1npSSMO+XZmVmA
-	 /z9jScBCYSlwAeI7UnoDaWJ0H8pWb+cR2xXl10VdKOek1LEXbbSu10t4caJsCHcxqYg==
+	bh=UALRq/nq9QWRnYujUqGk0Os8+MdCFNc8RHeidR4b9JA=;
+	b=ZxpLqGgCm7T8CnscobjaCnd4XJUb53FUwdDcdY/VS0MVoAkOjmV0+iYcgz8zuMWe/490
+	 g5ml2XROQRGZPMwCT7FoauQ9q9LVebTr4MJzl+Zv/S+POXt7XinenK3ayLdzucUbVnV0M
+	 hXSNNRO5jbWNPnS051qs4kAqW8QDqWQ7hwuqY4YNnQcQw8p5Nxy9cbcP+Ti/6RtzT2uoE
+	 x6Oani5g4jO8AeI/CCtkvPfOWpAC+ldl/QYFXP4P1LYL+2cWtQyrXbYlT7ICndYKaXRwR
+	 GJyZ/HekcPmhWnlMVR89R9hYtEh5TTDojkWIrklwkv1XQHA6HD7SodKGtKZ9/9IlJtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F42rAKC1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOQljYu6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9B1606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A4F606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F42rAKC1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95BFA1F01566;
-	Mon, 14 Dec 2026 10:12:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOQljYu6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7E61F00936;
+	Mon, 14 Dec 2026 10:13:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243173;
-	bh=JaNLK/5rwg/nw/dT8nsaybAw0ih748qdFEnGbYUAbqs=;
+	s=k20260515; t=1797243184;
+	bh=UALRq/nq9QWRnYujUqGk0Os8+MdCFNc8RHeidR4b9JA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F42rAKC1uxJf+6RotxVharITqfnpiWorRmIUVo5Wvtu2h1Iu4QKfa12YIQydrE1xG
-	 BLBauLhzVgUHDsnOM1GC9jZ/WtC+9jdMe/ieIpEoI6pk9QEqnTEzp1YC1sMU7xpqNa
-	 xslF//9iZumY6lr5xQmCjuHB1Z2xbwZWALkdCokcbikhJgpKvTF6BT2sFwxDDzTojB
-	 kN+4wTmgpR6l1k3jtp2yH3zjOn443gdwMvgJilKVizshVipu+2Gy9jfjuKCJ9YIGP+
-	 /3nhkXQudG6cQaSGNbQe5qzDx8dj5jd06gjlmd4+rgaHBbALn0v/n9NRDjBbmv54MQ
-	 sB2jKQIpSoYPA==
-Message-ID: <sashiko-outbox-268274@kernel.org>
+	b=SOQljYu612lQda7ulGGg6b0mFRRnbI9v+tnD36BI0okgPLCbTABnZUglcOSK33wxQ
+	 6pmQAtQQ8sRuME7SZM2W0g1jIlzSF/iAEtgTAZFKpgl00mRTYYsqkDlyUBQ08Alrwc
+	 VTkyuAd37n+/OnUBfUzljr0pIBnLTNQZo6OiubUp6LqDdevB7cJdjNfYkVmpNh9k9N
+	 mdQp2TkoLItnrUjMiYDnafAdCekprQwXPncu50F2dNyOPF0lklIPKaVwI/QvGR6+hg
+	 hNmq5Xhg46FL3PNk5NfcD9iGt2byWaunEYJS4s1EupP/fOwF8CPR6AEz//lSReZuzZ
+	 BlkaRpB223k1A==
+Message-ID: <sashiko-outbox-268275@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] riscv: dts: sophgo: sg2042: Add ACLINT supervisor
- timer compare registers
+Subject: Re: [PATCH 4/6] clocksource/drivers/timer-riscv: Let another driver
+ handle the timer interrupt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-b4-sg2042-stimer-v1-6-1b6fd4be939c@iscas.ac.cn>
+In-Reply-To: <20261214-b4-sg2042-stimer-v1-4-1b6fd4be939c@iscas.ac.cn>
 References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
- <20261214-b4-sg2042-stimer-v1-6-1b6fd4be939c@iscas.ac.cn>
+ <20261214-b4-sg2042-stimer-v1-4-1b6fd4be939c@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,119 +61,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:12:53 +0000
+Date: Mon, 14 Dec 2026 10:13:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] riscv: dts: sg2042: clint_stimer nodes unconditionally
-  enabled
-- [Medium] clocksource/thead-c900-stimer: per_cpu() alias for
-  non-possible CPUs
-- [Medium] clocksource/thead-c900-stimer: leaked of_iomap() for unused
-  clusters
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clocksource: riscv_timer_set_interrupt_handler() returns 0
+  after init failure
 --
 
-commit dcd0b58b50e8948b648e5e4f42aa0a781d57f1b3
+commit fcdbbc30b38cd0fe97858b6b7a1917816e0c5165
 Author: Han Gao <gaohan@iscas.ac.cn>
 
-riscv: dts: sophgo: sg2042: Add ACLINT supervisor timer compare registers
+clocksource/drivers/timer-riscv: Let another driver handle the timer interr=
+upt
 
-This commit adds 16 ACLINT supervisor timer compare nodes (clint_stimer0
-through clint_stimer15) at offset 0xd000 of each cluster's CLINT timer
-bank in sg2042-cpus.dtsi.
+This commit adds riscv_timer_set_interrupt_handler() so another clock
+event driver can register a per-CPU callback invoked from
+riscv_timer_interrupt().
 
-> diff --git a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi b/arch/riscv/boo=
-t/dts/sophgo/sg2042-cpus.dtsi
-> index d084f0a424fe2..62c56eb006cc2 100644
-> --- a/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
-> +++ b/arch/riscv/boot/dts/sophgo/sg2042-cpus.dtsi
-> @@ -2344,6 +2344,15 @@ clint_mtimer0: timer@70ac004000 {
->  					      <&cpu3_intc 7>;
->  		};
-> =20
-> +		clint_stimer0: timer@70ac00d000 {
-> +			compatible =3D "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stim=
-er";
-> +			reg =3D <0x00000070 0xac00d000 0x00000000 0x00001000>;
-> +			interrupts-extended =3D <&cpu0_intc 5>,
-> +					      <&cpu1_intc 5>,
-> +					      <&cpu2_intc 5>,
-> +					      <&cpu3_intc 5>;
-> +		};
-
-[Severity: Medium]
-Should clint_stimer0 through clint_stimer15 default to status =3D "disabled"
-so firmware enables them only when supervisor access is actually permitted?
-
-thead,c900-aclint-stimer.yaml states that an available node asserts
-firmware has enabled the registers and allowed supervisor access.
-stimer_starting_cpu() in timer-thead-c900-stimer.c only checks
-THEAD_C900_SXSTATUS_CLINTEE before an unguarded stimer_write(U64_MAX).
-
-On existing SG2042 firmware that sets CLINTEE while keeping M-mode PMP
-protection over the legacy 0xc000 MTIMER range, that write traps with an
-unhandled Store Access Fault at boot.  If CLINTEE is clear instead, the
-driver leaves 16 unused of_iomap() mappings and logs 64 boot warnings.
-
-[Severity: Medium]
-Does adding these 64-hart nodes expose an out-of-bounds per_cpu() access
-in stimer_map() when SG2042 boots with nr_cpus < 64 (for example nr_cpus=3D1
-in a kdump crash kernel)?
-
-drivers/clocksource/timer-thead-c900-stimer.c:stimer_map() {
-	...
-		rc =3D riscv_hartid_to_cpuid(hartid);
-		if (rc < 0)
-			continue;
-
-		cpu =3D rc;
-		if (per_cpu(stimer_cmp, cpu)) {
-			rc =3D -EEXIST;
-			goto err_unmap;
-		}
-		per_cpu(stimer_cmp, cpu) =3D base + i * sizeof(u64);
-	...
-}
-
-Because of_parse_and_init_cpus() maps harts beyond nr_cpu_ids while
-setup_per_cpu_areas() leaves __per_cpu_offset[cpu] at 0 for non-possible
-CPUs, non-possible harts alias the static stimer_cmp in .data..percpu.
-
-Under nr_cpus=3D1, the second non-possible hart in clint_stimer0 triggers
--EEXIST and err_unmap, which clears CPU0's slot, unmaps the region, leaves
-a dangling pointer in static stimer_cmp, and causes clint_stimer1 through
-clint_stimer15 to fail with -EEXIST.
-
-stimer_map() should skip harts where rc < 0 || !cpu_possible(rc).
+> diff --git a/drivers/clocksource/timer-riscv.c b/drivers/clocksource/time=
+r-riscv.c
+> index c1e1b38f67c24..1867776c2dd33 100644
+> --- a/drivers/clocksource/timer-riscv.c
+> +++ b/drivers/clocksource/timer-riscv.c
 
 [ ... ]
 
-> @@ -2354,6 +2363,15 @@ clint_mtimer1: timer@70ac014000 {
->  					      <&cpu7_intc 7>;
->  		};
+> @@ -140,11 +143,39 @@ void riscv_cs_get_mult_shift(u32 *mult, u32 *shift)
+>  }
+>  EXPORT_SYMBOL_GPL(riscv_cs_get_mult_shift);
 > =20
-> +		clint_stimer1: timer@70ac01d000 {
-> +			compatible =3D "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stim=
-er";
-> +			reg =3D <0x00000070 0xac01d000 0x00000000 0x00001000>;
-> +			interrupts-extended =3D <&cpu4_intc 5>,
-> +					      <&cpu5_intc 5>,
-> +					      <&cpu6_intc 5>,
-> +					      <&cpu7_intc 5>;
-> +		};
+> +/**
+> + * riscv_timer_set_interrupt_handler() - Set the supervisor timer interr=
+upt handler
+> + * @handler: function that handles the supervisor timer interrupt of thi=
+s CPU,
+> + *	     or NULL to use the clock event device of this driver
+> + *
+> + * Another driver can provide timer hardware that raises the supervisor =
+timer
+> + * interrupt. Call this function on the CPU with interrupts disabled. Set
+> + * @handler when the clock event device of the other driver starts to us=
+e the
+> + * interrupt, and set NULL when that device stops.
+> + *
+> + * Return: 0 on success, or -ENODEV if this driver has no timer interrup=
+t.
+> + */
+> +int riscv_timer_set_interrupt_handler(void (*handler)(void))
+> +{
+> +	if (!riscv_clock_event_irq)
+> +		return -ENODEV;
+> +
+> +	__this_cpu_write(riscv_timer_handler, handler);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Does stimer_map() leak the of_iomap() mapping for clint_stimer1 through
-clint_stimer15 when none of a cluster's harts map to a valid CPU?
+Can riscv_timer_set_interrupt_handler() return 0 after timer-riscv
+initialization fails?
 
-Under CONFIG_SMP=3Dn, riscv_hartid_to_cpuid() returns -1 for every hart
-other than boot_cpu_hartid, so all four iterations in stimer_map() hit
-continue and return 0 without calling iounmap(base).  On SG2042 that
-permanently leaks up to 15 4 KiB ioremap mappings.
+riscv_timer_init_common() assigns riscv_clock_event_irq from
+irq_create_mapping() before calling clocksource_register_hz(),
+request_percpu_irq(), and cpuhp_setup_state(), and leaves it non-zero
+if any of them fail.
 
-stimer_map() should track whether any CPU was mapped and call
-iounmap(base) when none were.
+Another clock event driver probed afterwards would install its handler
+even though riscv_timer_interrupt() was never registered or enabled, so
+no timer interrupts would be delivered.  Clearing riscv_clock_event_irq
+on error, or only publishing it once init succeeds, would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-sg2042-=
-stimer-v1-0-1b6fd4be939c@iscas.ac.cn?part=3D6
+stimer-v1-0-1b6fd4be939c@iscas.ac.cn?part=3D4
