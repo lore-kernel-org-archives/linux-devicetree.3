@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797243383;
-	b=bYSWkSVxytPAufwW04KXSmgyIw37hl79LC6E7auZDRPM/2fYQWxzs3ogqg64Eoq+t0sf
-	 J1c8Iauh622T66sTPuXBvxFD+C5Ab4aDcmE6XM0ge+4jgzpjDEH627ADZ6n+lTBpcAU0v
-	 s3CsLozSf+gjAwGk7iOze36+tfYITj1bXorJg6nN9oinenuHf/2U0ZtSjx0dlBzAceB4J
-	 GueZsh1gYbwmUt8YYe8THOlPaRIEfR+FnwKGHup0z0F9ifPMP2dKpXx6iKo+9+iKlDSES
-	 Kcw8p2l7HtZV2pcjZcYaueUFPZHzyKOTM1g7XABsIzgGqTFGwyXny0xCPgreaGUOWwA==
+	b=HtcDLrSI8Ws4TP0oyBT2H4bFtFuWUSmFpGjuJGyS2nP2VfrMhW8cWYvqkvsU7zqFft2s
+	 JS60BCyJcOt5y/9mwvjcE2Dvm0+9+5BCu8oQjMCwcuJAZZ433F5psgkOO6fBfWuZ6uLCq
+	 Khn7deSxmT2JmvIEGYRFhs/QkB/p9IkpZR12UcE0Q+XwYpE2i2hYguY76DUoyLE5lW6fy
+	 rKSgJvheiE7HZMznFUgGut62H8vMXh2orHYZPIDBQ7iA3b1yWIeWnOZOgpLD03wuyyG1j
+	 S1pc8xdgongU3i9XcWWV8Wc4GQJi5/+lzQZ9GeyoIJML5dYt8OjQA3JGjzpLGp3TPfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797243383;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UW4gwZBPEKv13hLzPT2FgSejYZO5fP5pCQGeVs7inHE=;
-	b=HwMYfMlgKII6cvDgNKc9mR19y4e4xB80T3psKzjYaClurAswnOvVfSR63nMnDbSm1AaO
-	 MWEzMlZ2bEuIHNHzB/tA/4asEUb7VGNzpBsmy+MzG21zQMRLw6LmyMlDxcS1idxvVmxVs
-	 oSGdQpMmT9VjC37daujexDFt8lbotZ1EnKGRnom0bXprAqQecgZr3aTRufqbTOxjKPAKV
-	 PZquwyKuuSIWAMZJXO1bbOk5OCgVsidUB3WNbw70gnV/NA9mydydr3Yop79K56GbYPdNp
-	 udeps0qtzIISxr9ltXV8Gp1eBiuzSnyxUXUXP/HOq+FlS+gnWR79m74kPQeVFdhbJDg==
+	bh=W0SQtRBZ6CrILur4deAIaiPQOBeiLpgxgmfnXuX1UxU=;
+	b=fMqnxFkjxK8DisUWbqg/RafiwfQcQQyy7ZUlrX53Umk0YUMlCQOZ6Jgr5Aom0VThmIdM
+	 9DE+P3cSG9o67FBQbEkqMXb5sWcO/xJltxY8kONd4u9RN9TSMqhGq3T06JIpNYR/qx7z5
+	 YKaf2qEDdDHkKDDKAafYGbTKaYQXhSYMAZ8bYFOfnovJLFVnLoIIDux5BujtKGUxv/mSG
+	 O+gf1lGRMqHUEQebn5mEKpgK40q7hMNdRWSFHaowm/Az1JDRJ2zXKYTsLe2abkofixluF
+	 l+9tnRURV6seMQ1obAhFO7G7PjVZ55v+izmlu4EOJIPpZ1ZDxDaAMONWX6utfY/fXow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bv105Knz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eymps1b0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A56606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A19D606A329
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bv105Knz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A48401F00936;
-	Mon, 14 Dec 2026 10:16:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eymps1b0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0021F01564;
+	Mon, 14 Dec 2026 10:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243382;
-	bh=UW4gwZBPEKv13hLzPT2FgSejYZO5fP5pCQGeVs7inHE=;
+	s=k20260515; t=1797243383;
+	bh=W0SQtRBZ6CrILur4deAIaiPQOBeiLpgxgmfnXuX1UxU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bv105Knzbt6fmJ9ZuwhLGqT50bbv58FD6fYo5oUav/k5vegzqobXVbnFVazSmbug1
-	 wd39fSg9m1IT2EKF5cgnihaOPIn1H5sc7g5lKS0eOGBY3LGlzjGOOwYYxOslst8oNv
-	 mdy0Bkjr6PJd9kp0MkFFMgfei6cByKYmeB+FsXlGruBOnuTwfq8utB+oIXuc4ZlCeG
-	 3CJzgf1qEEGDahKYFjndQu/crhmatbPS8Cgdd9Ji1wFbCRIG+q/UhQDaMdpnq5jByp
-	 g2ma6fDh33xCjXgaUWZRdcaMqU+gk/DyZp2lF5i64s/4+MmBZNHQOV5EzpxEVdPcDx
-	 A2DXYHAFMHgwg==
-Message-ID: <sashiko-outbox-268284@kernel.org>
+	b=Eymps1b0SfgoQr4SYyogF1NfZqnvXmEK0pBeq+qo13BVRvDHXLwxDrOCtpYLDmsG9
+	 hapxBwq/hwnTQg9gqdwqDVpRL1WPIf6yV0kzdKdfIvgBhjuIweC+1cWPUpBHzNHIhn
+	 EUGVA11WC2/wl0sG/53dtvB+exvoLYWHXxMlYC5IeIkcY/AUhhnYTsp5n3HTYlrV5P
+	 nmtFQZc1sXRVI2y3PxoXAgW9BfVsAj1RaiCQcpyQL3lu229TuzaghlCmr8GIA7t3qi
+	 NAoOtYJNVVefcOxUMAzjjrEZe35/gWx9uc0Kub0wL4mNRmolhE8HH8Nre7MLWrzsuG
+	 1SqdBRaOUm7VA==
+Message-ID: <sashiko-outbox-268285@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v3 4/6] arm64: dts: qcom: sm8250-hdk: Enable the
- PCIe ports
+Subject: Re: [PATCH RESEND v3 3/6] arm64: dts: qcom: sm8250-hdk: Add FSA4480
+ USB-C protocol chip
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "ShiTou Hong" <redstone.dcity@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214100225.2115624-5-dc_redstone@outlook.com>
+In-Reply-To: <20261214100225.2115624-4-dc_redstone@outlook.com>
 References: <20261214100225.2115624-1-dc_redstone@outlook.com>
- <20261214100225.2115624-5-dc_redstone@outlook.com>
+ <20261214100225.2115624-4-dc_redstone@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,81 +63,156 @@ Precedence: list
 MIME-Version: 1.0
 Date: Mon, 14 Dec 2026 10:16:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] arm64: dts: commit Author email mismatches Signed-off-by email
-- [Low] arm64: dts: qcom: sm8250-hdk: non-generic fixed regulator node
-  name
-- [Low] arm64: dts: qcom: sm8250-hdk pcie2 uses no-op vreg_3p3 without
-  M.2 connector
+- [High] arm64: dts: qcom: sm8250-hdk: Author and Signed-off-by email
+  mismatch
+- [Medium] arm64: dts: qcom: sm8250-hdk: usb_1_qmpphy missing
+  mode-switch for DP altmode
+- [Medium] arm64: dts: qcom: sm8250-hdk: i2c15 enabled without gpi_dma2
+  supplier
+- [Medium] arm64: dts: qcom: sm8250-hdk: power-role source conflicts
+  with dual-role PDO
+- [Medium] arm64: dts: qcom: sm8250-hdk: unusual FSA4480 I2C address
+  0x43 vs 0x42
+- [Low] arm64: dts: qcom: sm8250-hdk: non-generic node name fsa4480@43
 --
 
-commit 5c64c699b23247df37f8dd6828e6bc9c1d48af79
+commit ba70eba6dbbda08bb497379646d2e81f4bf9b1e9
 Author: ShiTou Hong <redstone.dcity@gmail.com>
 
-> arm64: dts: qcom: sm8250-hdk: Enable the PCIe ports
+> arm64: dts: qcom: sm8250-hdk: Add FSA4480 USB-C protocol chip
 >
-> The sm8250-hdk has 2 PCIe ports which are not enabled in the dts.
-> The pcie0 is for the on-board ath11k WiFi/BT module;
-> while the pcie2 is for the M.2 connector.
+> The sm8250-hdk has a USB-C port supporting OTG and DP altmode.
+> This is implemented with the FSA4480 chip,
+> which hasn't been added in the dts file.
 >
-> Add the 3V3 regulator node for pcie2.
-> Enable the 2 pcie controllers and phys.
+> Change the USB controller mode to OTG.
+> Enable the i2c controller for the chip and the dp controller.
+> Configure the PM8150b type-c module and vbus regulator.
 >
 > Co-developed-by: KancyJoe <kancy2333@outlook.com>
 > Signed-off-by: KancyJoe <kancy2333@outlook.com>
 > Signed-off-by: ShiTou Hong <dc_redstone@outlook.com>
 
 [Severity: High]
-Should the Author email address (redstone.dcity@gmail.com) match the
-Signed-off-by email address (dc_redstone@outlook.com)?  This mismatch
-causes checkpatch.pl to warn about a From:/Signed-off-by: email address
-mismatch.
+The Author email address (redstone.dcity@gmail.com) does not match the
+Signed-off-by email address (dc_redstone@outlook.com), which triggers a
+checkpatch FROM_SIGN_OFF_MISMATCH warning.  Should both use the same email
+address?
 
 > diff --git a/arch/arm64/boot/dts/qcom/sm8250-hdk.dts b/arch/arm64/boot/dt=
 s/qcom/sm8250-hdk.dts
-> index 1efa9d53e3f1e..fe89af06770cd 100644
+> index 9dd380fbebb6e..1efa9d53e3f1e 100644
 > --- a/arch/arm64/boot/dts/qcom/sm8250-hdk.dts
 > +++ b/arch/arm64/boot/dts/qcom/sm8250-hdk.dts
-> @@ -55,6 +55,15 @@ vph_pwr: vph-pwr-regulator {
->  		regulator-max-microvolt =3D <3700000>;
->  	};
-> =20
-> +	vreg_3p3: vreg-3p3-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vreg_3p3";
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: Low]
-Should vreg-3p3-regulator use a generic regulator-* node name such as
-regulator-3v3?  The fixed-regulator binding schema deprecates non-matching
-node names, so this triggers a dtbs_check warning.
 
 [ ... ]
 
-> +&pcie2 {
-> +	vddpe-3v3-supply =3D <&vreg_3p3>;
+> @@ -445,10 +446,42 @@ lt9611_out: endpoint {
+>  	};
+>  };
+> =20
+> +&i2c15 {
+> +	clock-frequency =3D <400000>;
 > +
 > +	status =3D "okay";
-> +};
+
+[Severity: Medium]
+Does i2c15 need gpi_dma2 enabled here, as gpi_dma0 is enabled for i2c1?
+In sm8250.dtsi, i2c15 references gpi_dma2 in its dmas property while
+gpi_dma2 is disabled by default.
+
+If SE15 firmware sets FIFO_IF_DISABLE, geni_i2c_init() cannot fall back to
+FIFO mode and setup_gpi_dma() will defer probe indefinitely, preventing
+both fsa4480 and pm8150b_typec from probing.
+
+> +
+> +	fsa4480@43 {
 
 [Severity: Low]
-As reported by Konrad Dybcio on v2 [1], is vreg_3p3 missing an enable
-GPIO?  Without a GPIO or vin-supply, it performs no hardware power
-control, so if the M.2 3.3V rail is GPIO-gated, pcie2 will fail to power
-on or power-cycle across suspend/resume.
+Should this node use the generic name typec-mux@43 instead of the chip
+name fsa4480@43?  The fcs,fsa4480 binding and the other qcom board dts
+files use typec-mux.
 
-Can pcie2 also describe the M.2 slot with pcie-m2-m-connector or
-pcie-m2-e-connector instead of wiring vreg_3p3 directly via
-vddpe-3v3-supply?
+> +		compatible =3D "fcs,fsa4480";
+> +		reg =3D <0x43>;
 
-[1] https://lore.kernel.org/r/fcdb97d3-58c6-4996-9c66-f0dc99c6f699@oss.qual=
-comm.com
+[Severity: Medium]
+Is the FSA4480 strapped at I2C address 0x43 on SM8250-HDK?  Every other
+fcs,fsa4480 node in the tree (including the other HDK boards) and the DT
+binding example use 0x42.
+
+If the address is wrong, fsa4480_probe() fails with -ENODEV on the
+FSA4480_DEVICE_ID read and pm8150b_typec will defer probe indefinitely.
+
+[ ... ]
+
+> @@ -466,6 +499,68 @@ &mdss_dsi0_phy {
+>  	status =3D "okay";
+>  };
+> =20
+> +&pm8150b_typec {
+> +	status =3D "okay";
+> +
+> +	vdd-pdphy-supply =3D <&vreg_l2a_3p1>;
+> +
+> +	connector {
+> +		compatible =3D "usb-c-connector";
+> +
+> +		power-role =3D "source";
+> +		data-role =3D "dual";
+> +		self-powered;
+> +
+> +		vbus-supply =3D <&pm8150b_vbus>;
+> +
+> +		source-pdos =3D <PDO_FIXED(5000, 3000,PDO_FIXED_DUAL_ROLE |
+> +					 PDO_FIXED_USB_COMM |
+> +					 PDO_FIXED_DATA_SWAP)>;
+
+[Severity: Medium]
+Does power-role =3D "source" conflict with PDO_FIXED_DUAL_ROLE in
+source-pdos?  TCPM advertises PDO_FIXED_DUAL_ROLE to the partner, but
+tcpm_pd_ctrl_request() rejects PD_CTRL_PR_SWAP whenever port_type is not
+TYPEC_PORT_DRP.
+
+In addition, TYPEC_PORT_SRC puts PM8150B into EN_SRC_ONLY (Rp only) in
+qcom_pmic_typec_port_start_toggling(), so switching usb_1_dwc3 to otg with
+usb-role-switch prevents CC attachment to source-only USB hosts for
+peripheral mode.  If the board cannot sink VBUS, drop PDO_FIXED_DUAL_ROLE
+from source-pdos; otherwise configure dual power role.
+
+[ ... ]
+
+> @@ -587,28 +692,35 @@ &usb_1_qmpphy {
+>  	vdda-pll-supply =3D <&vreg_l9a_1p2>;
+>  };
+> =20
+> -&usb_2_qmpphy {
+> -	status =3D "okay";
+> -	vdda-phy-supply =3D <&vreg_l18a_0p92>;
+> -	vdda-pll-supply =3D <&vreg_l9a_1p2>;
+> +&usb_1_qmpphy_dp_in {
+> +	remote-endpoint =3D <&mdss_dp_out>;
+>  };
+> =20
+> -&usb_1 {
+> -	status =3D "okay";
+> +&usb_1_qmpphy_out {
+> +	remote-endpoint =3D <&pm8150b_typec_mux_in>;
+>  };
+
+[Severity: Medium]
+Does usb_1_qmpphy need mode-switch enabled for DP altmode to work?
+sm8250.dtsi only sets orientation-switch on usb_1_qmpphy, and neither
+sm8250.dtsi nor this patch adds mode-switch.
+
+In drivers/usb/typec/mux.c, fwnode_typec_mux_get() matches remote endpoints
+via typec_mux_match() with id "mode-switch", so usb_1_qmpphy is skipped.
+As a result, qmp_combo_typec_mux_set() is never called and the PHY stays in
+its default QMPPHY_MODE_USB3DP instead of switching to QMPPHY_MODE_DP_ONLY
+or QMPPHY_MODE_USB3_ONLY.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214100225.2115=
-624-1-dc_redstone@outlook.com?part=3D4
+624-1-dc_redstone@outlook.com?part=3D3
