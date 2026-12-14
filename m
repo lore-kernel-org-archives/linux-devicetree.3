@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233364;
-	b=Cog62UGIktqak/Xyo5Ufl4pLd8HKNWP8c7kuPKqjs852c5BSMYPWZBoxF4Cnge0HVBTN
-	 pByzmUg2qLLyhydAqCITjdsipBWuRzq/FFQMQYV1EfhBuEwrLQaMm1rgHzMXr1Oa/ivit
-	 V6eRX8aqTyMeTSygL2CHmcpdguF6Q1O1tflkCVUjXvNbxRGNk14Wxk4nPPKwrOqj4lwTC
-	 fVs3pjDTw/bcfhD1MHonvZzJQnhsJyHsKh/tx9KEjfFYhwTnIU5+iYPM6UGOjCN32RMbU
-	 KqjmgnCxB8ePVJgHgQaCOpGeCVAPyqaSUNYbo7ra4eh5xW+xk+iXtRQT9IZCUGAgomw==
+	t=1797233588;
+	b=GhwMSH7dNTzgi4STOt8qPz3+a2ib3YLZhG76TSUxrmwrAUKoDhR/nB0RedlCdf2Lw3L/
+	 05QxeiexQcgP4oDhh7NJDArAzCchZhnnqc7Uni7RZtsA+MAIuEgRXqpz7WckBP8MhYyhd
+	 paftlfI2uGsq5AL5ch+fLT0k6gKF0hbiLuM+tt3ZB2M0uGyowpGNbyHKEuugyOiyq8pE7
+	 vDSNswESOkE0pJOaW5zv752ymrF+yOzjeiNr2OdUsJ3cRLz4MABbZWDkzTUCtFqY03Ex5
+	 GtJbcyz2++kQeM9jy6Z7P8hP380e4Yq4vm+MxAvFq8altoSRmnzT8Y3tWzNBnsKihwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233364;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
-	b=JARvb244Tsod6Fw65CFmbs454WNZpE/8O/Y8fesWv20xYWpBlf8I3ofLwZZcqlEJFtY5
-	 BtCX8KZE1MkavDd4t8WoOImVYY6+N7+Gyo+nCgtOYCvQHyBOB919koJwAxxscL1724Qbk
-	 /gP4kITJguLPrGDKZAEQARcNWcaMAMztiWLsp6RdfX801P5QGKHmlDuu8b3HzjbUUZAd7
-	 dRxWaZ3BdfLmC/Y+4t3yr1ze57i09ShiCayDS2p1VgbgIiXuznzLiV14n0ybJQl8bhz83
-	 8/a9LKTRRAJ1WuBvMYI8Ez8FidokVebfRprK8pGmRfDlAe0vm7c69CQ9IN6VOFs/0Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233588;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
+	b=WeQllwwqBw6X4I+VR6P1DsB7M2RF1rtkF4xGlc3BdIbYPJyt8JyPH5Hp9XUTL7codKfd
+	 acRSr8fRkinUwVMsG/nxy1Ax4RreZavYte8OSX5CtJHYfLIaO8d87GxbGcw4pVXm20CHz
+	 aucUDU3H06FzC99M3RvZMxu27d5v6rV2f+QKdNSOXLiSW119WWPiODAUmSPaG1nqTEzm+
+	 d0oVFo4EvBNqaR+A4hZsGkDHIr8bXcq4iFiT2RQmYhkTo1JRGRHgE2YbFQZUjxe2dNzRL
+	 dnfENdXXeSrRtDU3SWWPnDyWW/oZdbDpitrFR81DyxkxGplJRNQDj2X4fKRmIWw33Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12E8606D307;
-	Mon, 14 Dec 2026 07:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12E8606D307
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C33E606A32D;
+	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1FvtBnUO
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=kXbASzy6yunatSBxfGqf2RwEZy9ROLJXi5tumaNyNHM=;
-	b=1FvtBnUODoC1L8B6wMMUtt9ii4UXV78XrExR5+ceQsxRU3rG7vF5ipbOM3OxuRYGfLK/AUl0Z
-	X3mxoXP2pYiQJAXwDxIRskRdcwSpgwJYbK5svTzNJ6xVY3bY7qs3iv1jYRiDVfwEkXZqzkStzdx
-	J/Ti2dIz+jkOgFfOqdqhb0U=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jnsFy2RWqz1cyr8;
-	Mon, 14 Dec 2026 15:27:34 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C24FC40561;
-	Mon, 14 Dec 2026 15:29:11 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:29:09 +0800
-Message-ID: <7ab293da-88f5-4b14-ae80-ded83765c7d0@huawei.com>
-Date: Mon, 14 Dec 2026 15:29:09 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2539A1F00936;
+	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797233588;
+	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=okk1id8kD0SrL0XZpGnaZ1zHp/ryn14XlI+t43o46zLKOz/vCndgs/Od4H5xaHfbv
+	 5hfLDf4BkIF3sWWcT+IRR033N31iFUW25iY/wYSMpp9r0gxitoxtiLi2qjIwYdVKww
+	 G5xsuHDps8YNGkS7+rbxnT1MciaFhpojwu9jlRmLdKANmr27G1cjpgUvdKLsDoj75b
+	 Iq1HVMklDrshrv9Hqw8K8n5boDJ+RsvB0nM0QLS8Gt3GuSNCDl10iqJCm793LA8RWw
+	 g5NtEjbuXDPV4Aqz61gDujt2j0awYX0RbCydtv5UyZVPsbl4G0KtLDMokcHhz9Iwny
+	 ikehScsMV37xA==
+Message-ID: <sashiko-outbox-267981@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/5] clk: qcom: Add Global Clock controller (GCC) driver
+ for Camano
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
+References: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
+ <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,152 +61,161 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/11] powerpc: kexec_file: Use the common segment
- helpers
-To: Mike Rapoport <rppt@kernel.org>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-8-ruanjinjie@huawei.com>
- <179717188471.3624414.7555114513021755089.b4-review@b4>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188471.3624414.7555114513021755089.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Date: Mon, 14 Dec 2026 07:33:07 +0000
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] clk: qcom: gcc-camano PHY muxes lack clk_regmap_phy_mux_ops
+  parking
+- [High] clk: qcom: gcc-camano: missing suppress_bind_attrs crashes on
+  rebind
+- [Medium] clk: qcom: gcc-camano: GDSC_SLEEP_ENA_VOTE not cleared for
+  PCIe GDSCs
+- [Medium] clk: qcom: gcc-camano: missing udelay on video AXI ARES
+  resets
+- [Low] clk: qcom: gcc-camano: sentinel in num_post_div causes
+  divide-by-zero
+--
 
+commit e1244590ffa1a5b41cf4236602873dcaf95a6d4c
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-在 2026/12/13 22:24, Mike Rapoport 写道:
-> Hi Jinjie,
+clk: qcom: Add Global Clock controller (GCC) driver for Camano
 
-Hi Mike,
+This commit adds the Global Clock Controller (GCC) driver for Qualcomm
+Camano (SM7550) platforms, along with its Kconfig and Makefile entries.
 
-> 
->> load_elfcorehdr_segment() builds the elf core header from the powerpc
->> crash memory ranges and places it as a segment.  The header needs
->> powerpc specific post processing, so keep building it here, but use
->> kexec_add_elf_core_header() to place it.
->>
->> elf64_load() also loads the initrd by hand, use kexec_add_initrd()
->> for it.
->>
->> Cc: Michael Ellerman <mpe@ellerman.id.au>
->> Cc: Nicholas Piggin <npiggin@gmail.com>
->> Cc: Christophe Leroy <chleroy@kernel.org>
->> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Baoquan He <baoquan.he@linux.dev>
->> Cc: Mike Rapoport <rppt@kernel.org>
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  arch/powerpc/kexec/elf_64.c       |  9 ++-------
->>  arch/powerpc/kexec/file_load_64.c | 14 ++++----------
->>  2 files changed, 6 insertions(+), 17 deletions(-)
->>
->> diff --git a/arch/powerpc/kexec/elf_64.c b/arch/powerpc/kexec/elf_64.c
->> index d9a466cd602e9..1ef4444946411 100644
->> --- a/arch/powerpc/kexec/elf_64.c
->> +++ b/arch/powerpc/kexec/elf_64.c
->> @@ -96,18 +96,13 @@ static void *elf64_load(struct kimage *image, char *kernel_buf,
->>  
->>  	kexec_dprintk("Command line: %s", cmdline ? cmdline : "");
->>  
->> -	if (initrd != NULL) {
->> -		kbuf.buffer = initrd;
->> -		kbuf.bufsz = kbuf.memsz = initrd_len;
->> +	if (initrd) {
->>  		kbuf.buf_align = PAGE_SIZE;
->>  		kbuf.top_down = false;
->> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
->> -		ret = kexec_add_buffer(&kbuf);
->> +		ret = kexec_add_initrd(image, &kbuf);
->>  		if (ret)
->>  			goto out;
->>  		initrd_load_addr = kbuf.mem;
->> -
->> -		kexec_dprintk("Loaded initrd at 0x%lx\n", initrd_load_addr);
->>  	}
->>  
->>  	ret = get_reserved_memory_ranges(&rmem);
->> diff --git a/arch/powerpc/kexec/file_load_64.c b/arch/powerpc/kexec/file_load_64.c
->> index 0cf03cee35a7e..77652db7d1caa 100644
->> --- a/arch/powerpc/kexec/file_load_64.c
->> +++ b/arch/powerpc/kexec/file_load_64.c
->> @@ -416,9 +416,8 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	/* Fix the offset for backup region in the ELF header */
->>  	sync_backup_region_phdr(image, headers, false);
->>  
->> -	kbuf->buffer = headers;
->> -	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
->> -	kbuf->bufsz = headers_sz;
->> +	image->elf_headers = headers;
->> +	image->elf_headers_sz = headers_sz;
->>  
->>  	/*
->>  	 * Account for extra space required to accommodate additional memory
->> @@ -427,13 +426,9 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	kbuf->memsz = headers_sz + kdump_extra_elfcorehdr_size(cmem);
->>  	kbuf->top_down = false;
->>  
->> -	ret = kexec_add_buffer(kbuf);
->> -	if (ret) {
->> -		vfree(headers);
->> +	ret = kexec_add_elf_core_header(image, kbuf);
->> +	if (ret)
->>  		goto out;
->> -	}
->> -
->> -	image->elf_load_addr = kbuf->mem;
->>  
->>  	/*
->>  	 * If CONFIG_CRASH_HOTPLUG is enabled, the elfcorehdr kexec segment
->> @@ -442,7 +437,6 @@ static int load_elfcorehdr_segment(struct kimage *image, struct kexec_buf *kbuf)
->>  	 * memory in the FDT prepared for kdump.
->>  	 */
->>  	image->elf_headers_sz = kbuf->memsz;
-> 
-> kexec_add_elf_core_header() already sets elf_headers_sz to kbuf->memsz
-> when it is larger, so this assignment is redundant now.
+> diff --git a/drivers/clk/qcom/gcc-camano.c b/drivers/clk/qcom/gcc-camano.c
+> new file mode 100644
+> index 0000000000000..52a1a0ce62466
+> --- /dev/null
+> +++ b/drivers/clk/qcom/gcc-camano.c
+> @@ -0,0 +1,3294 @@
 
-v9 do not set elf_headers_sz to kbuf->memsz in
-kexec_add_elf_core_header(),  becaude we have already agreed in the
-discussion of v8 to keep the elf core header reservation of crash
-hotplug in x86 and powerpc.
+[ ... ]
 
-v8: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
+> +static const struct clk_div_table post_div_table_gcc_gpll0_out_even[] =
+=3D {
+> +	{ 0x1, 2 },
+> +	{ }
+> +};
+> +
+> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_even =3D {
+> +	.offset =3D 0x0,
+> +	.post_div_shift =3D 10,
+> +	.post_div_table =3D post_div_table_gcc_gpll0_out_even,
+> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_even),
+> +	.width =3D 4,
+> +	.regs =3D clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
+> +	.clkr.hw.init =3D &(const struct clk_init_data){
+> +		.name =3D "gcc_gpll0_out_even",
+> +		.parent_hws =3D (const struct clk_hw*[]){
+> +			&gcc_gpll0.clkr.hw,
+> +		},
+> +		.num_parents =3D 1,
+> +		.ops =3D &clk_alpha_pll_postdiv_lucid_ole_ops,
+> +	},
+> +};
 
-> 
-> The helper also sets elfcorehdr_index on powerpc with CRASH_HOTPLUG and
-> MEMORY_HOTPLUG, where it used to be found by the ELFMAG scan in
-> crash_handle_hotplug_event(). That also excludes the segment from the
-> purgatory digest. It's harmless since powerpc purgatory does not verify
-> the digest, but it's a behaviour change that should be spelled out (or
-> avoided if the index assignment stays in arch code as suggested on
-> patch 2).
-> 
+[Severity: Low]
+Can gcc_gpll0_out_even trigger a divide-by-zero in
+clk_alpha_pll_postdiv_fabia_recalc_rate()?
 
+num_post_div uses ARRAY_SIZE(post_div_table_gcc_gpll0_out_even), which
+includes the trailing { 0, 0 } sentinel.  If the hardware post-divider
+field reads 0, clk_alpha_pll_postdiv_fabia_recalc_rate() matches the
+sentinel, sets div to 0, and divides parent_rate by 0, returning 0 Hz on
+arm64 or faulting on architectures that trap on integer divide-by-zero.
+
+Using ARRAY_SIZE(post_div_table_gcc_gpll0_out_even) - 1 avoids matching
+the sentinel.
+
+[ ... ]
+
+> +static struct clk_regmap_mux gcc_pcie_0_pipe_clk_src =3D {
+> +	.reg =3D 0x6b070,
+> +	.shift =3D 0,
+> +	.width =3D 2,
+> +	.parent_map =3D gcc_parent_map_5,
+> +	.clkr =3D {
+> +		.hw.init =3D &(const struct clk_init_data){
+> +			.name =3D "gcc_pcie_0_pipe_clk_src",
+> +			.parent_data =3D gcc_parent_data_5,
+> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_5),
+> +			.ops =3D &clk_regmap_mux_closest_ops,
+> +		},
+> +	},
+> +};
+
+[Severity: High]
+Should gcc_pcie_0_pipe_clk_src (and gcc_pcie_1_pipe_clk_src,
+gcc_ufs_phy_rx_symbol_0_clk_src, gcc_ufs_phy_rx_symbol_1_clk_src,
+gcc_ufs_phy_tx_symbol_0_clk_src, and gcc_usb3_prim_phy_pipe_clk_src) use
+struct clk_regmap_phy_mux with clk_regmap_phy_mux_ops instead of
+clk_regmap_mux_closest_ops?
+
+clk_regmap_mux_closest_ops has no enable or disable callbacks, and the
+in-tree Qualcomm PHY and controller drivers (such as qmp_pcie_power_on())
+only enable and disable the child branch clocks without calling
+clk_set_parent().  Without clk_regmap_phy_mux_ops, these muxes are never
+switched to the PHY clock source on enable or parked on BI_TCXO on
+disable, which can break PHY bring-up, GDSC power transitions, or
+suspend/resume.
+
+[ ... ]
+
+> +	[GCC_VIDEO_AXI0_CLK_ARES] =3D { 0x32018, 2 },
+> +	[GCC_VIDEO_AXI1_CLK_ARES] =3D { 0x3201c, 2 },
+
+[Severity: Medium]
+Do GCC_VIDEO_AXI0_CLK_ARES and GCC_VIDEO_AXI1_CLK_ARES need .udelay =3D 1000
+like sibling Qualcomm GCC drivers (for example gcc-sm8550.c)?
+
+When .udelay is omitted, qcom_reset() holds the reset asserted for only
+1 us.  Consumers such as iris_vpu3x_power_off_hardware() rely on
+reset_control_bulk_reset() to meet the hardware reset hold time, so a 1 us
+pulse can leave the video AXI reset incomplete or hang the video
+subsystem.
+
+[ ... ]
+
+> +static void gcc_camano_regs_configure(struct device *dev, struct regmap =
+*regmap)
+> +{
+> +	/* FORCE_MEM_CORE_ON for ufs phy ice core clocks */
+> +	qcom_branch_set_force_mem_core(regmap, gcc_ufs_phy_ice_core_clk, true);
+> +}
+
+[Severity: Medium]
+Does gcc_camano_regs_configure() also need to clear GDSC_SLEEP_ENA_VOTE
+at 0x52024?
+
+The four PCIe GDSCs are marked VOTABLE with .collapse_ctrl =3D 0x52020,
+matching the vote register layout in gcc-sm8550.c where
+gcc_sm8550_regs_configure() writes 0 to 0x52024 so APPS GDSC votes are not
+auto-removed in sleep.  If 0x52024 is left set, active or retained PCIe
+power domains can collapse during sleep behind genpd's state tracking.
+
+[ ... ]
+
+> +static struct platform_driver gcc_camano_driver =3D {
+> +	.probe =3D gcc_camano_probe,
+> +	.driver =3D {
+> +		.name =3D "gcc-camano",
+> +		.of_match_table =3D gcc_camano_match_table,
+> +	},
+> +};
+
+[Severity: High]
+Should gcc_camano_driver set .suppress_bind_attrs =3D true?
+
+gcc_camano_clocks[] holds file-scope static clk_regmap structs passed
+directly to qcom_cc_really_probe() -> devm_clk_register_regmap() ->
+__clk_register(), which clears hw->init to NULL on the first probe and
+unconditionally dereferences init->name.  Without suppress_bind_attrs,
+unbinding and rebinding the device via sysfs causes a NULL pointer
+dereference in __clk_register().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-camano-clk=
+-v1-0-46819cc1f5fb@inferno0230.in?part=3D2
