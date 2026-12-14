@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230427;
-	b=irBUMetS0S57dhc5UOBFzy6iZjWDQDL9dE6NHwWBmBd9du61AaeVSM+hKqd3evGNZPy4
-	 8MibwOsbN+buw9zmITohX10B9YGzGLcVJfO5L2sTTqhnjjl5wl1EWdXXcER/4PRufcKGn
-	 6fYOqG+EjylRjNghExOm8Nus/n2zU25E+9tKJBB5uSfHk/W+8WoWlRRDOHpTQp1IsOCrj
-	 L8swAjz64lBDoEdWWfqueM0D4UhYE/WR6OfK3Gzx7a8illndV/AWUgc1Cg1d9DBxVwMQ9
-	 z0Ng228R1+caRQyqAjfR1wVAKMZi3Y+LPqDP5Ejb6yj8JPUTODW93yYJEgRJcTF1WBw==
+	t=1797230483;
+	b=q2rH3Ph+vU4eyFnEWFdsIsNbpxkOUqbRrMUaD3N3zwFadtFJkBZE6Jz0hTY0X8G2ORgX
+	 24EB9T56hJRrnNjfusGDRcNFuGC15cKy3sF5Nxe29jizxlhncgcFyT9Se8g0pc8goY9mD
+	 R32gisQUZdhV3jxX+rLorpcDgLEDv4/s6myUzF4hf1jqnl2Q1Sbmvxs2E02lvvdmToyQb
+	 FfGBvHUiyIgnDfD+bLtafN1oEeM63DRutPU/n9rhQaMhE4A+sXBOZOub7Vg/Ta5rfigLy
+	 uu90sp9MOoYfBRF2QmdlYDmE7Hksi/yNCO7KvOioLetK16x2WpeUXas8ze0N1AiBJTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230483;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TwmY5biab26dkhS2Cc5xUvU7CaJKlZJ2/Pj1YdHvV4o=;
-	b=snwVohntVaN/7DW3GYIZlQC+j6j1MH7Gv6EqPNj/qOeHVunOVIsSkXhvbYbre7BwlmQC
-	 ewnQRdhRofSL0iDGi8NnKKC6O1DMesHxV7wswKVZNzZF7qubgXzCy8eKU4QPF4q4bdpSR
-	 rOavNPfD+rxBqRvOI95upBwa9zaQb1IfwRL35Nf3X7PXLt+2pAuZ+m7erMQk44Tkb2ReX
-	 kvEEaVNTEnW2HnwzApjgFuFTBQeQD/7Q5e9iKJHFVOFyQY6vbDGQ1yQ6GhU6hg9+PlmcU
-	 CncmYst5JR1gwo2iyQLA0iSd75ajFaEB5RadB8zVyOIfto8QKp+ycQWPvXY0BCQk2/Q==
+	bh=9ZUGrJbxD6ql0PdNbyOup+UJFQgs1hQEL7SFWQa1igk=;
+	b=aUzMHVmsY9aKzoHfMK8t3R+9kefaTYgfdROWw2LSzTEBIDPwQSvwesAU6DspQDJboNHW
+	 B/ZEiOkv+M4BVFW1F50Q5NH8aBL1Mx60gBhkxbuIqfi7NixUnwZF0JEp8I/9LSUwvX5I1
+	 XBB/712wK9/9Nh6NCIlEcU82VUOkCsp+0wEzg4T/pKuCEMMcw+ibR0z78W7Pr/O5bHjpB
+	 /9tt4E8OwOywJFaBGNXrmk9p9hdMJfcom2JNohOIgK8yCvAxBcR9VcpsRYt+nGUfDw2ht
+	 +J7kC2k9N1KieG8YdK18Qhw5kU+1rWmuNLP5VSPE5+HQdMaZGp8TGPiP5UD2rSob28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdku4WR3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuVCY+Uf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CA8606A32C
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE340606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdku4WR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A29FE1F01563;
-	Mon, 14 Dec 2026 06:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuVCY+Uf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EF351F00936;
+	Mon, 14 Dec 2026 06:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230426;
-	bh=TwmY5biab26dkhS2Cc5xUvU7CaJKlZJ2/Pj1YdHvV4o=;
+	s=k20260515; t=1797230483;
+	bh=9ZUGrJbxD6ql0PdNbyOup+UJFQgs1hQEL7SFWQa1igk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pdku4WR3WPmYWpySui+QH0lDvYWKvcKCPTg4yvteiHjXeTZr1henUa2kGmhpSD2bL
-	 JvbV8hV8NQ7oo9BwtfeTtDoQHfpyPaaLSVJbHVBQusLEcs2vOTdjz3R3OlmDRiwS/w
-	 P6OThZW5kUf2Z2duzPEhUmhf0tujY/zs0mNaJ5BTLB0/9GgblEKgu3qG0uuflC+Bp5
-	 n80rofrHYo/C/ZeoVdsgOfTJiv793OVfz+EgI9qvfEjH2OyGlJVNCpmiPH+lDWu3vt
-	 TP7gUHF2o9JLCZbZxMVMel+kIswWKUUrwVlgKbqJgugj8OnP8wc6YQd4LMDkPZ8skz
-	 v5kXdvf+2sZAQ==
-Message-ID: <sashiko-outbox-267915@kernel.org>
+	b=IuVCY+UfUAjPoQbDEZT47R7DqhsljshMSKTn+aXVOLMhLbiaWKvVRHWoa0BPTqmjW
+	 SymgSVeeV8EGmukhqOMIm5cOkwDOyn/pKtx4wCUYvYHmVmwU2dLA63NQjAbc6xTGio
+	 xo6f3RE02fWG2vdj2qNK7ppmQ47szuPyjnRhF+mxECEKjwVom2mwLO6e4mYD8A9ywH
+	 oLgYtCoJgiCiGmYLu0lgK8DLg96cePClJtjwAJ8oudbv89R7IRY8cIL/FMG1geRwEB
+	 pp9xMr8oXV50uSW2z9qm1sVh4pvnqEcy02USKE3t2ox0J15M6ctLb/PtuI71rfU4KO
+	 zH+CUUcDkAWTw==
+Message-ID: <sashiko-outbox-267917@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/12] mailbox: th1520: acquiring remote ACK polling
- info from flags
+Subject: Re: [PATCH 02/12] dt-bindings: mailbox: th1520: add a cell for
+ channel flags
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Icenowy Zheng" <zhengxingda@iscas.ac.cn>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-7-248d1d2eb083@iscas.ac.cn>
+In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-2-248d1d2eb083@iscas.ac.cn>
 References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
- <20261214-mailbox-th1520-add-a210-v1-7-248d1d2eb083@iscas.ac.cn>
+ <20261214-mailbox-th1520-add-a210-v1-2-248d1d2eb083@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,89 +61,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:40:26 +0000
+Date: Mon, 14 Dec 2026 06:41:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mailbox: th1520: th1520_mbox_xlate() races and clobbers
-  remote_polls_ack
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: mailbox: th1520: #mbox-cells flags encoding
+  undocumented in schema
+- [Low] dt-bindings: mailbox: th1520: 2-cell migration breaks older
+  kernels on new DTB
+- [Low] dt-bindings: mailbox: th1520: deprecated 1-cell allowed for new
+  compatibles
 --
 
-commit fc735d4c8517ab95924acc304c545e428e6096c1
+commit 7aadedb51a52be13798621d0760c67036344719b
 Author: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
-mailbox: th1520: acquiring remote ACK polling info from flags
+dt-bindings: mailbox: th1520: add a cell for channel flags
 
-This commit parses an optional second mailbox specifier cell in
-th1520_mbox_xlate() to determine whether the remote CPU polls for ACKs,
-falling back to the hardcoded TH1520 channel IDs when only one cell is
-present.
+This commit deprecates #mbox-cells =3D <1> in favor of #mbox-cells =3D <2>
+in the TH1520 mailbox binding so mailbox specifiers can carry per-channel
+flags, and updates the example node accordingly.
 
-> diff --git a/drivers/mailbox/mailbox-th1520.c b/drivers/mailbox/mailbox-t=
-h1520.c
-> index 2bd45234d0bfa..7df1b78252b54 100644
-> --- a/drivers/mailbox/mailbox-th1520.c
-> +++ b/drivers/mailbox/mailbox-th1520.c
+> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.=
+yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> index 2d548abe8fd6f..3e160c9ace499 100644
+> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> @@ -55,9 +55,12 @@ properties:
+>      maxItems: 1
+> =20
+>    '#mbox-cells':
+> -    const: 1
+> -    description:
+> -      The one and only cell describes destination CPU ID.
+> +    oneOf:
+> +      - const: 1
+> +        deprecated: true
+> +        description: The one and only cell describes destination channel=
+ ID.
+
+[Severity: Low]
+Should #mbox-cells =3D <1> be restricted to thead,th1520-mbox instead of
+being allowed for all compatibles?
+
+The compatibles added in commit "dt-bindings: mailbox: th1520: add
+compatibles for other mboxes" have no legacy 1-cell DT users or default
+flag semantics, so allowing const: 1 unconditionally lets them validate
+with the deprecated format.
+
+> +      - const: 2
+> +        description: The destination channel ID and flags for the channe=
+l.
+
+[Severity: Low]
+Should this binding document the valid flag bits, the meaning of zero,
+and the default flags assumed for the deprecated 1-cell form?
+
+Without a description or a reference to the constants header added later
+in commit "dt-bindings: mailbox: th1520: add definitions for channel ACK
+poll flags" (include/dt-bindings/mailbox/thead,th1520-mbox.h), DTS
+authors cannot tell what values the flags cell accepts.
+
+The first cell description also changes from "destination CPU ID" to
+"destination channel ID" without explanation in the commit message.
 
 [ ... ]
 
-> @@ -356,27 +358,50 @@ static struct mbox_chan *th1520_mbox_xlate(struct m=
-box_controller *mbox,
->  					   const struct of_phandle_args *sp)
->  {
+> @@ -88,6 +91,6 @@ examples:
+>          clock-names =3D "clk-local", "clk-remote-icu0", "clk-remote-icu1=
+",
+>                        "clk-remote-icu2";
+>          interrupts =3D <28>;
+> -        #mbox-cells =3D <1>;
+> +        #mbox-cells =3D <2>;
 
-[ ... ]
+[Severity: Low]
+Does migrating thead,th1520-mbox from #mbox-cells =3D <1> to <2> break
+older kernels booted with an updated DTB?
 
-> +	chan =3D &mbox->chans[chan_id];
-> +	con_priv =3D chan->con_priv;
-> +
-> +	if (sp->args_count =3D=3D 2) {
-> +		flags =3D sp->args[1];
-> +
-> +		con_priv->remote_polls_ack =3D !!(flags & TH1520_MBOX_REMOTE_POLL_ACK);
-> +	} else {
-> +		/* Handle legacy device trees for TH1520 */
-> +		switch (chan_id) {
-> +		case TH_1520_MBOX_ICU_CPU1:
-> +		case TH_1520_MBOX_ICU_CPU2:
-> +			con_priv->remote_polls_ack =3D true;
-> +			break;
-> +		default:
-> +			con_priv->remote_polls_ack =3D false;
-> +			break;
-> +		}
-> +	}
-> +
-> +	return chan;
->  }
-
-[Severity: Medium]
-Can this overwrite con_priv->remote_polls_ack on an already-active channel
-and race with th1520_mbox_isr()?
-
-mbox_request_channel() calls mbox->of_xlate() before __mbox_bind_client()
-checks chan->cl and returns -EBUSY.  A second client requesting an
-already-bound channel therefore overwrites con_priv->remote_polls_ack
-before failing:
-
-CPU0                          CPU1 (<hardirq>)
-mbox_request_channel()
-  th1520_mbox_xlate()
-    con_priv->remote_polls_ack =3D ...
-                              th1520_mbox_isr()
-                                if (!cp->remote_polls_ack)  <-- data race
-  __mbox_bind_client()
-    chan->cl !=3D NULL -> -EBUSY
-
-This leaves the active channel permanently in the wrong ACK mode, either
-suppressing TH_1520_MBOX_GEN_TX_ACK interrupts or sending spurious ones to
-a polling remote.  A concurrent request can also race with an in-flight
-th1520_mbox_isr() during mbox_free_channel() before chan->cl is cleared.
-
-Checking chan->cl under chan->lock with spin_lock_irqsave() in
-th1520_mbox_xlate() and returning ERR_PTR(-EBUSY) when already bound would
-prevent both the corruption and the race.
+Existing kernels check sp->args_count !=3D 1 in th1520_mbox_xlate() and
+return -EINVAL for 2-cell specifiers, which would break AON mailbox
+channel acquisition on updated DTBs.  Could an optional property carry the
+polling configuration instead so older kernels keep working?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-mailbox-th=
-1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn?part=3D7
+1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn?part=3D2
