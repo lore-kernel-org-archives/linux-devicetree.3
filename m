@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797255436;
-	b=0HXgQY9MIUc1s3W+0k1oyUKiW0+iPTPgda+MLa6EZWgdBo1SuVcOpn7q3KWz0hufpSX9
-	 4VDeiNAeMBLvU1WWP1KZGZWv9qHpLvSnGJSsvjy7xIbD1ceGofxBwCLR3hqqQCduwZEK6
-	 MeUDdHe7P0mmVZDRNXM8l9fYLvbFuG5XoBYxCRPF1i9TJJKgtSxw2lJmycSphjbDczPRy
-	 OGMwtf8CUuyk7SSfT+v28SaLMUB6QL77ZgDM3oXFRoYZNFgBBAavLggBIexTioKBl6Zu/
-	 +9CKTXxxMjHN5B1Fk8G4NrpeUhlfeyuYUqJqWzWSh9KPIF2xDU/a32mjTOyOWght31g==
+	b=l2X2tUwLpIXfZeyxYbKTO6Bg9Z6TwYcr1eCMw857gCusHPrXMWwimmHjK8U6lBoM0Pyk
+	 fXEKUoCFF+D+AdU/ISHcv4v1dmWbKpCfIZ6iUGvJBolLQpYMxTGS6aTjs+yiwFuTbToHL
+	 kyg42vkGaYcsXQiTrqDOzCNAEwKr5W+pZjL9RAgZ/TDojZzx1gN8fp8oDKyYl44xemLNn
+	 RggSr3Wdx+PgmTf6j9UdT0IqDi5Ci2ckxAU9hXfeazJTYRMH5jFB2/3henrije5NqKHga
+	 7gbAqlpG4X8vp/VRn+TU6bNyP6qOC20aAN2IILgRdnT9fk2h8uVaWVcKITH2zUv9DGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797255436;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=T+pv5SxddygZXTooBJ4Os4SyCoZ0nP0J9QhGCHEAkDg=;
-	b=eiLJb1Y5tIfVQ4/5hcqbc+3FbMbXfhtf8Z6un9kziziIfGzBUkJBDdU1CkcOSWgJnqye
-	 FYS82kEB5G4MaZgUHkg3dn9MX/qCJuoaqYxHlc+q1GbPUDypIVQ0bMU0Oud3+QdVs9r9a
-	 6YzVxwkMengibXlykNzCr1KoGqfv79IKPtWK1ZX9H8VfIz0+QbqpuYL0oN6Z96UmmGmOi
-	 1ewJo4CBQsJZc9pxBW2ktqtIaQUVvBB1wOqHILY32Vy3Z+RzHu61JwJTe6atnqgCQOwdd
-	 79zuQBJMzzJa0p/IyrxX5hUrHZsYzyzqEqvRL+k11iCyom2IjZrndrZn4uUTySxNOFg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y38M6OsG3nO3HgU5XlntzeMZ46nzn39s22/BI/mIcwo=;
+	b=GLlGaHrHX5jtHaFCN1au10GGFOBuZWp3ehj5Y8yQRrPMWM4Jt/Pag7C2+6L2hrSGxGi5
+	 YKlVd17JEu5rvZlaynd+2/Iws10rGAvqJ907AU1bq3+Pklq+B9jUaDyOl/Kgb69iA4B2Y
+	 UvjBm6GNqC68EmCtcaDEY5fef8cvvQPc+kZ5Egq/3Ar7rhg/MI4Wh6bgmIkgY5cSfm9PW
+	 UUOCVBHGpJFB006Mc5t7b/S3auu1sipcDFbiAfFfkYUjoOYgpPKcRbJYHigfVa+BnxG3I
+	 DGzGTmwFfka+kIE6kDwT5woUHFECMu/TVokVF/WAHZ8eo5JVfMwFpOrAxzxGU6lzPRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CKGYN8qw;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56F5606A31D;
-	Mon, 14 Dec 2026 13:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56F5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA63606A327;
+	Mon, 14 Dec 2026 13:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA63606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CKGYN8qw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1797255434;
-	bh=G6797o3TI6IthFLlIunmGzXeeb3hLG61Kz4vxLNepUs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=WjZ7ur0z/OKVqHPwDPjfCgjsM0jKNFucXOjHnV4GIVEpcnzJSKEk9mxPz+eii9M92
-	 9yB5y9NmwjH9pMsCyyuK1d+y/VhpOrSjIl9R6T6FOEU0oSvXg8WgGc0wFnnyOll008
-	 msAVjQh+gbwt7ZSF1CBvpYC4ExNBuWzdyctsZcqMH9ZJb4Hf2GEN56oCE4a0tSEj9+
-	 TqjOHD/BNwYeN7HIBUsYtVv8jjemE5mIe2cOx2A9YtWECaWtyTwNM3DJeGIwmFsEEW
-	 9O09rQYKK/pQ6z20/BA4YfLIJdcSBJw6FUII1qK26DzWSFZdjavJnq8wX6NQojq1Ll
-	 nrHu9aYMzD52Q==
+	bh=6rZ3pnl5YuDWFDD2dy6FVbxYgRhlKChOMsmUT7M31Yw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=CKGYN8qw8UHmsTivaVvU7jIxRi++Nq79Sh6pSLliePpXnKGEt6wNrYiOzWPyYv8Gz
+	 D02vI8OHiuFi9PiYJv0ycgzWEHAMbYgeqyqkQzJLXY+ijNJWt2FJAHDP+wSj+I6P0l
+	 vHtEQnD+NkP/6Bml1pSRSUsCUUFgnP04VBlv1/UdLGHbHz1rjl6oSZ/ALRf3lBJLyf
+	 267Iw8DcDGfkccH2zBSFffZVZnTp+6Fhph0acqGNIaKrN/sqSFSsjBgc4PHZG3fv2/
+	 bfjZ1bdguC94CtRXdiGzi2FR6yC9Y3vUeP0VybKFbzsXGMeNmzYykcWOYGvRD7HAl0
+	 ObpPAaZmUnlNg==
 Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B3C5917E03CA;
-	Mon, 14 Dec 2026 14:37:13 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4B04317E03FB;
+	Mon, 14 Dec 2026 14:37:14 +0100 (CET)
 From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 To: lgirdwood@gmail.com
 Cc: broonie@kernel.org,
@@ -61,10 +62,12 @@ Cc: broonie@kernel.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH v14 0/2] Add support for MediaTek MT6373 SPMI PMIC regulators
-Date: Mon, 14 Dec 2026 14:37:08 +0100
-Message-ID: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+Subject: [PATCH v14 1/2] regulator: dt-bindings: Document MediaTek MT6373 PMIC Regulators
+Date: Mon, 14 Dec 2026 14:37:09 +0100
+Message-ID: <20261214133710.2161662-2-angelogioacchino.delregno@collabora.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+References: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,68 +79,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changes in v14:
- - Removed unused variable leftover
- - Fixed VMCH EINT polarity disguised as pulldown (after rechecking,
-   that was not controlling regulator pulldown, but only polarity of
-   the eint)
- - Added missing MODULE_DEVICE_TABLE (oops..)
- - Removed ULP mode support from both driver and binding (not enough
-   info to actually implement that, and it actually was a development
-   leftover)
- - Added missing IRQ_DOMAIN selection in Kconfig for REGULATOR_MT6373
- - Fixed set_ocp rejection error value, now using -EOPNOTSUPP
+Add bindings for the regulators found in the MediaTek MT6363 PMIC,
+usually found in board designs using the MT6991 Dimensity 9400 and
+on MT8196 Kompanio SoC for Chromebooks, along with the MT6316 and
+MT6363 PMICs.
 
-Changes in v13:
- - Fixed minor typos in various descriptions in the binding
- - Added vrf18-aif, vrfio18-aif to vs1-ldo1-supply description text
- - Migrated to use the (finally) newly introduced SPMI subdev helpers
- - Fixed the commit description to indicate the correct number of LDOs
- - Reworked the VMCH EINT regulator handling to avoid race conditions
-   during enablement or disablement and to handle pulldown/pullup
- - Added locking for operations requiring unlocking/relocking with an
-   unlock key
- - Fixed error path for mt6373_irq_remove devm action, as it would
-   previously call irq_dispose_mapping() twice
- - Rewritten overcurrent interrupt handling to use the API provided
-   regulator_irq_helper with REGULATOR_OVER_CURRENT, which allowed to
-   also remove the custom interrupt handling and delayed_work (which
-   needed fixes anyway, but then now the helper resolved that in a
-   nifty and simple way)
- - Fixed regmap_bulk_write() call to explicitly use the number of 
-   registers to write to instead of a sizeof(buf).
-
-This adds support for the regulators found in the MediaTek MT6373
-SPMI PMIC, used in board designs featuring the MediaTek MT8196
-Chromebook platform, MT6991 Dimensity 9400 Smartphone platforms,
-and the MT8894 Genio Pro 5100 AIoT platforms.
-
-This series was split from the previous one that was sent (way too
-many) months ago as
-
-[PATCH PARTIAL-RESEND v12 0/5] Add support MT6316/6363/MT6373 PMICs regulators and MFD
-https://lore.kernel.org/all/20260511101355.122478-1-angelogioacchino.delregno@collabora.com/
-
-...and hence getting versioned as "v13".
-
-For the history between v1 and v12, please look at the cover letter
-of the previous submission, which included both the MFD driver and
-the regulator driver for MT6373 regulators.
-
-AngeloGioacchino Del Regno (2):
-  dt-bindings: regulator: Document MediaTek MT6373 PMIC Regulators
-  regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
-
- .../regulator/mediatek,mt6373-regulator.yaml  | 130 +++
- drivers/regulator/Kconfig                     |  11 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/mt6373-regulator.c          | 762 ++++++++++++++++++
- include/linux/regulator/mt6373-regulator.h    | 155 ++++
- 5 files changed, 1059 insertions(+)
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+---
+ .../regulator/mediatek,mt6373-regulator.yaml  | 130 ++++++++++++++++++
+ 1 file changed, 130 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
- create mode 100644 drivers/regulator/mt6373-regulator.c
- create mode 100644 include/linux/regulator/mt6373-regulator.h
 
+diff --git a/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml b/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
+new file mode 100644
+index 000000000000..2acc92ce5d58
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
+@@ -0,0 +1,130 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/mediatek,mt6373-regulator.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MediaTek MT6373 PMIC Regulators
++
++maintainers:
++  - AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
++
++description:
++  The MT6373 SPMI PMIC provides 10 BUCK and 21 LDO (Low DropOut) regulators
++  and can optionally provide overcurrent warnings with one ocp interrupt
++  for each voltage regulator.
++
++properties:
++  compatible:
++    const: mediatek,mt6373-regulator
++
++  reg:
++    maxItems: 1
++
++  vsys-vbuck0-supply:
++    description: Input supply for vbuck0
++
++  vsys-vbuck1-supply:
++    description: Input supply for vbuck1
++
++  vsys-vbuck2-supply:
++    description: Input supply for vbuck2
++
++  vsys-vbuck3-supply:
++    description: Input supply for vbuck3
++
++  vsys-vbuck4-supply:
++    description: Input supply for vbuck4
++
++  vsys-vbuck5-supply:
++    description: Input supply for vbuck5
++
++  vsys-vbuck6-supply:
++    description: Input supply for vbuck6
++
++  vsys-vbuck7-supply:
++    description: Input supply for vbuck7
++
++  vsys-vbuck8-supply:
++    description: Input supply for vbuck8
++
++  vsys-vbuck9-supply:
++    description: Input supply for vbuck9
++
++  vs1-ldo1-supply:
++    description: Input supply for vant18, vaud18, vcn18io, vrf18-aif, vrfio18-aif
++
++  vs2-ldo1-supply:
++    description: Input supply for vrf12-aif, vrf13-aif
++
++  vs3-ldo1-supply:
++    description: Input supply for vrf09-aif, vsram-digrf-aif
++
++  vsys-ldo1-supply:
++    description: Input supply for vcn33-1, vcn33-2, vmc
++
++  vsys-ldo2-supply:
++    description:
++      Input supply for vaux18, vcn33-3, vefuse, vfp, vibr, vio28, vtp, vusb
++
++  vsys-ldo3-supply:
++    description: Input supply for vmch, vmch-eint-high/low
++
++patternProperties:
++  "^v(ant|aud|aux)18$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vbuck[0-9]$":
++    type: object
++    $ref: regulator.yaml#
++    properties:
++      regulator-allowed-modes:
++        description: |
++          Allowed Buck regulator operating modes. Valid values below.
++            0 - Normal mode with automatic power saving, reducing the switching
++                frequency when light load conditions are detected
++            1 - Forced Continuous Conduction mode (FCCM) for improved voltage
++                regulation accuracy with constant switching frequency but lower
++                regulator efficiency
++            2 - Forced Low Power mode for improved regulator efficiency, used
++                when no heavy load is expected, does not limit the maximum out
++                current but unless only a light load is applied, there will be
++                regulation accuracy and efficiency losses.
++        maxItems: 3
++        items:
++          enum: [ 0, 1, 2 ]
++    unevaluatedProperties: false
++
++  "^v(cn18io|cn33-[123]|efuse|fp|tp|ibr|io28|sram-digrf-aif|usb)$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vmc(h)?$":
++    $ref: "#/$defs/ldo-common"
++
++  "^vrf(09|12|13|18|io18)-aif$":
++    $ref: "#/$defs/ldo-common"
++
++$defs:
++  ldo-common:
++    type: object
++    $ref: regulator.yaml#
++    unevaluatedProperties: false
++    properties:
++      regulator-allowed-modes:
++        description: |
++          Allowed LDO regulator operating modes. Valid values below.
++            0 - Normal mode with automatic power saving, reducing the switching
++                frequency when light load conditions are detected
++            2 - Forced Low Power mode for improved regulator efficiency, used
++                when no heavy load is expected, does not limit the maximum out
++                current but unless only a light load is applied, there will be
++                regulation accuracy and efficiency losses.
++        maxItems: 2
++        items:
++          enum: [ 0, 2 ]
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
 -- 
 2.56.1
 
