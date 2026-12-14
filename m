@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291912;
-	b=dkcA70UFyxnBssVRkRu5jMW2mwuDE4tlfuFZTuh3DB5MmKjBr6Eqw/J+5Sv4h+n0ti7+
-	 j1W7vDN2Vz0IFVwoMg00qGphH7gSj5XRbRYBy4LTKQu43AzRkof3yBFSCZkaoNDuhxkut
-	 yT1JzBxrx8QsnH0yDuSGWfmSfbil65Jf7CgmoBVmFLxe//vSR2SXiMnqhcyuSay21vrgq
-	 UQNDSXm6VUCSfaEWdUgFo9baF8REE7VTiFKBJb04ICipWWuq/77XjlgMz+rr1Jj2gLnix
-	 SKFQRMaIReIax+2qksdYbi6o6QHBAfQDLyQZ/fWfT1cg0LSyMWzazIodRaejPidYKFg==
+	t=1797292024;
+	b=BZ+1RRz+Tgd+YER4UL2orMBdYiu6I5KTzKFYMy515CUunyfZt+xW+MC9Xw5v5At0eVOP
+	 yl4mJnpYYzGCi4XVZNi4qqKdSNF3XrM+JG9+SUPeMgpCfK5K/uFXGaSYTGBMZesHfKcLj
+	 p48dV7q2GTrVjWl36jemOYxkELFtDAc5auWV+iVYcX24DnYoUqkca6jXtDpfUaI4fSo3W
+	 pDESysw66rYbjf3nEtD76NBghj09xYzBNC9aGeTM0sON0znt4K0GecpEo/KVQAz/MhQU3
+	 80/gr8IuNInjCL/eusVw3E/nyn4gSREMCeZ2ewPVVmHPiA0kCWnJzAf6/gSTOB2O12w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291912;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HBUlTUwv42oOlOmUIvxp8QuSwfbmy/MeD9dy+Ouvr2w=;
-	b=uNdS5RSyUMCtz6B3BY1267YAblXHt36TnuWHABa6WcPE9mb3HwzQCsbXxHrDoUdRuMj4
-	 vXO+D+bnox5XyHnP5fk4GyolXxLa0PW3iAI1I18M3VrLHKnhn+ZiyTLKgICWY+WlyAiS0
-	 GKgRlcjnr8Jz2qESbutNY2GUgbQiOu+SMk3D4u0liw6dO2Ht5QYC0mJQ8iqiUUbrw14jX
-	 5ximjLf0Jz/Kfy07mdtD5GHb/qFvSwIuqLaYzjvo+ikVxT7WSJYA5xlcOdW0JMuUVe4NJ
-	 UClyx2z2WJjLh9S5tL4KBKPch+Nnfe+233KV1I8J1toWKlTj2hkBdv3MB3Nvcnk3v+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292024;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aLDMJqSbVGbm+C9uCsUFrgsuQuwA+VbF8pYfeK3HYXE=;
+	b=ngwNULkutSfoornGjngXkVHLAsKLpaZz3LRjBN3jJG0WFRwUdqPzwZa7pe+a770u6+08
+	 xDAZTnbMBtaPSXOkMFCSObUVzl8vZwumXOKlQfJtO9JU6hWuFIkFPoRbArIJJxYN51ktE
+	 H5ElRRYzrxybIi13olj/FeEU+Bvwk/uw18eNo9ou2QglACk47kMqh2Fd2BU2cfOgt2Y4p
+	 QdXOGZTEiLmMX+6rostO5jC5pidHXCpNKp1Cz2gm//86CUfc9dJ57QRtf1+ZL4y86vSi9
+	 982BCPA3lt5Zb/QfC2M8zQ1zItA4i8nExVv5f+IdaE88ycbVFZAxq7sAJyBqzNiLNhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AGU/vhBE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOODYQl0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF0A606A337
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 23:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C5C606A31D;
+	Mon, 14 Dec 2026 23:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGU/vhBE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6531F01564;
-	Mon, 14 Dec 2026 23:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOODYQl0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8811F00936;
+	Mon, 14 Dec 2026 23:47:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291912;
-	bh=HBUlTUwv42oOlOmUIvxp8QuSwfbmy/MeD9dy+Ouvr2w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AGU/vhBE0TKKizLHdeFhhLoJx77bhMC46TY00jS3eycOYcVSU5/kMW4FnP44a1ju1
-	 70idM/AKeFUX5SyHsUG0j2jRK3paU3kYf0Dtb4qcmf0C+gP2Kvof5RZKQsejfKPlw6
-	 QnXJ1Gg8bZfjvVTbp8uLDbZ0hgJtZqfgoPbwaGw/gjzKG7QLCRt+U8o93pLm5ACJmD
-	 MhVz5T1k97owE2iGUki7z5q2w6gPwX36kHVS8Ru21cuqWfh2Tlyxd1yGEMZQXSpzPx
-	 bti/qyGWHn8lbYHZcDyY/A0x4VRuYq7umQpzyuOao/NZDTz/xKNQStodkOs7PODJpc
-	 Ne75cfTqvGF6Q==
-Message-ID: <sashiko-outbox-269637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v5 8/8] net: dsa: mt7530: add the MT7620
- integrated switch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gleb Pesin" <dormancygrace@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797292024;
+	bh=aLDMJqSbVGbm+C9uCsUFrgsuQuwA+VbF8pYfeK3HYXE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mOODYQl0k+pwH548In/xeaQFqNCBndkobzoEwWZ+wUtj2YbMLF4pxmGVaAMmYQDAI
+	 S2tv/3nq1QanElLOB9C6eMl3gjnhKCQzJTuge4/r4uz3Nc6vNUTDniHCi1DRVAVyKz
+	 Sia4qIhnejUE5gvktSC+/aShjHXW2YgM9StIYpWc3OM82xuNS6ADDlYzKdfWUi71M7
+	 fdPA4kkKOPuO8gU+jG6Q+6Hjtjd8XQt8igxosV8KoknTvAx1tuumGeJ41cIAmrTkii
+	 u46CiXiWvz/YxpwOhvtxeEHffJZ0JL13nrk5RXKFyVD2zD4dgnMlMYTvyPxGTJn9Uq
+	 4prIRsIG1idVg==
+Date: Mon, 14 Dec 2026 23:46:59 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: cache: qcom,llcc: document the LLCC on
+ Seca
+Message-ID: <20261214-ended-grumpily-80daaee01122@spud>
+References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
+ <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
+ <179630630797.127483.15554865989425074560.b4-reply@b4>
+ <20261203-famished-tacking-2be5db6a412c@wendy>
+ <ryrn4oiarck6uqnbp3kmft56apkekfe4ik5ybokmh5cpozojqx@7iotxgl2izxs>
+ <20261214-rethink-backpedal-79f090cbb22f@spud>
+ <a52egift2zuaupzqrqcq4vi2cujbtxjn2wojcvdw4caccsw742@bn7veu7ugamy>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,187 +70,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:45:11 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3CB96oJjcRFhCLEk"
+Content-Disposition: inline
+In-Reply-To: <a52egift2zuaupzqrqcq4vi2cujbtxjn2wojcvdw4caccsw742@bn7veu7ugamy>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] net: dsa: mt7530: mt7620_setup() leaves stale port isolated
-  and pvid state
-- [Medium] net: dsa: mt7530: mt7620_mib_update() contends on
-  priv->reg_mutex at 50 Hz
-- [Medium] net: dsa: mt7530: 50 Hz MIB polling runs while all user ports
-  have link down
-- [Medium] net: dsa: mt7530: uncleared MT7620_VTIM slots allow duplicate
-  VID entries
-- [Low] net: dsa: mt7530: NET_DSA_MT7530_MMIO omits imply MT7620_EPHY
---
+--3CB96oJjcRFhCLEk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit ebe18946fa0cfb9a734c063af84967b8521a29bf
-Author: Gleb Pesin <dormancygrace@gmail.com>
+On Mon, Dec 14, 2026 at 03:39:22PM +0100, Bartosz Golaszewski wrote:
+> On Mon, Dec 14, 2026 at 02:32:36PM +0000, Conor Dooley wrote:
+> > On Mon, Dec 14, 2026 at 10:53:03AM +0100, Bartosz Golaszewski wrote:
+> > > On Thu, Dec 03, 2026 at 02:12:51PM +0000, Conor Dooley wrote:
+> > > > On Thu, Dec 03, 2026 at 02:58:27PM +0100, Krzysztof Kozlowski wrote:
+> > > > > On 2026-11-30 16:25 +0100, Bartosz Golaszewski wrote:
+> > > > > > The LLCC on Qualcomm Seca has eight banks and the broadcast OR =
+and AND
+> > > > > > regions, the register layout already described for X1E80100. Ad=
+d the
+> > > > > > compatible to that list.
+> > > > > >=20
+> > > > > > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qua=
+lcomm.com>
+> > > > > > ---
+> > > > > >  Documentation/devicetree/bindings/cache/qcom,llcc.yaml | 2 ++
+> > > > > >  1 file changed, 2 insertions(+)
+> > > > > >=20
+> > > > >=20
+> > > > > Please organize your patches per patchsets targetting the same
+> > > > > subsystem. This is qcom-soc, so should not be sent separately fro=
+m other
+> > > > > qcom-soc patches.
+> > > >=20
+> > > > As far as I can tell, it may as well be qcom-soc. Since the cache s=
+ubdir
+> > > > was made, I reached out about the qcom llcc stuff but was ignored.
+> > > > I decided that I didn't care since the driver was in soc and going =
+to
+> > > > stay in soc because it didn't match the role of the drivers in the =
+cache
+> > > > subdir, and this stuff going with the user was more straightforward=
+ than
+> > > > splitting it.
+> > > >=20
+> > >=20
+> > > Hi!
+> > >=20
+> > > Sorry but I'm not exactly sure what I should do about this series.
+> > > Bjorn: do you mind this kind of split or will you take it with an Ack
+> > > from DT maintainers?
+> >=20
+> > In case it wasn't clear, I have no problem with it going through
+> > qcom-soc with the driver.
+>=20
+> Would you mind leaving an Ack then? :)
 
-net: dsa: mt7530: add the MT7620 integrated switch
+Sure,
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+I usually leave qcom stuff to be acked by Krzysztof, but I can make an
+exception for cache stuff if you like.
 
-This commit adds DSA support for the memory-mapped integrated Ethernet swit=
-ch
-in the MediaTek MT7620 SoC to the mt7530 driver, including VID-mapped VLAN
-entries, software-extended 16/32-bit MIB counter polling, and MT7620-specif=
-ic
-reset, MDIO, and MTU handling.
+--3CB96oJjcRFhCLEk
+Content-Type: application/pgp-signature; name=signature.asc
 
-Link: https://github.com/openwrt/openwrt/pull/24493
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-> index 5af8bc1a4dce3..969bfa6687c05 100644
-> --- a/drivers/net/dsa/Kconfig
-> +++ b/drivers/net/dsa/Kconfig
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayB/8wAKCRB4tDGHoIJi
+0u2SAQDbOYpRvt6GY+fCjej009nvASfcf/EndpnmR/CbfBLfdAEAqDa9+DiFeRo2
+1ZPHf1lk36kZ/orRrcxN8e5x4Kg92AY=
+=A2J3
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> @@ -55,13 +55,12 @@ config NET_DSA_MT7530_MMIO
->  	tristate "MediaTek MT7530 MMIO interface driver"
->  	depends on NET_DSA_MT7530
->  	depends on HAS_IOMEM
-> +	select NET_DSA_TAG_MTK_OOB
->  	imply MEDIATEK_GE_SOC_PHY
-
-[Severity: Low]
-Should NET_DSA_MT7530_MMIO also imply MT7620_EPHY alongside
-MEDIATEK_GE_SOC_PHY?
-
-Without it, kernels enabling NET_DSA_MT7530_MMIO on MT7620 fall back to the
-generic PHY driver and miss the BGA/QFN analog tuning in mt7620-ephy.c.
-Because MT7620_EPHY depends on SOC_MT7620 || COMPILE_TEST, implying it does
-not pull it in on other platforms.
-
-> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-> index 4fab10e89f0fc..fa465939bc7ae 100644
-> --- a/drivers/net/dsa/mt7530.c
-> +++ b/drivers/net/dsa/mt7530.c
-
-[ ... ]
-
-> +static void mt7620_mib_update(struct mt7530_priv *priv)
-> +{
-> +	int port;
-> +
-> +	mutex_lock(&priv->reg_mutex);
-> +	mt7620_mib_read_port(priv, 6);
-> +	if (++priv->mib_port_intervals =3D=3D MT7620_MIB_PORT_INTERVALS) {
-> +		for_each_set_bit(port, &priv->mib_ports, MT7530_NUM_PHYS)
-> +			mt7620_mib_read_port(priv, port);
-> +		priv->mib_port_intervals =3D 0;
-> +	}
-> +	mutex_unlock(&priv->reg_mutex);
-> +}
-
-[Severity: Medium]
-Can taking priv->reg_mutex in mt7620_mib_update() at 50 Hz stall MIB reads
-past the 44 ms CPU-port wraparound window?
-
-mt7530_port_fdb_dump() holds priv->reg_mutex across up to 2048 FDB polls and
-netlink callbacks, and mt7531_ind_c22_phy_read() holds it across sleeping
-MDIO polls during 1 Hz phylib polling.  Stalling past 44 ms silently drops
-65536-packet increments on the gigabit CPU port.
-
-Because MMIO regmap reads are already serialized by regmap's spinlock and do
-not touch indirect switch state machines, a dedicated mutex for MT7620 MIB
-state would avoid contending with slow indirect-register operations.
-
-[ ... ]
-
-> @@ -1429,6 +1632,9 @@ mt7530_port_enable(struct dsa_switch *ds, int port,
-> =20
->  	mutex_unlock(&priv->reg_mutex);
-> =20
-> +	if (priv->info->stats_ops->port_enable && dsa_port_is_user(dp))
-> +		priv->info->stats_ops->port_enable(priv, port);
-> +
->  	if (priv->id !=3D ID_MT7530 && priv->id !=3D ID_MT7621)
->  		return 0;
-
-[Severity: Medium]
-Does starting stats_work in mt7530_port_enable() keep 50 Hz MIB polling
-running even when all user ports have link down?
-
-dsa_port_enable_rt() calls port_enable() on admin-up before phylink detects
-carrier, so idle routers with admin-up ports and no cables plugged in still
-run non-deferrable 20 ms timer wakeups and uncached MMIO reads even though
-mt753x_phylink_mac_link_down() has disabled MAC TX and RX.
-
-Gating priv->mib_ports and stats_work on mac_link_up and mac_link_down would
-avoid preventing tickless idle sleep when no link is up.
-
-[ ... ]
-
-> @@ -2135,10 +2424,18 @@ mt7530_port_vlan_del(struct dsa_switch *ds, int p=
-ort,
->  				   G0_PORT_VID_MASK, G0_PORT_VID_DEF);
->  	}
-> =20
-> +	if (slot > 0 && slot < priv->info->num_vlan_entries) {
-> +		u32 val;
-> +
-> +		regmap_read(priv->regmap, MT7530_VAWD1, &val);
-> +		if (!(val & VLAN_VALID))
-> +			priv->vlan_used &=3D ~BIT(slot);
-> +	}
-> =20
-> +out:
->  	mutex_unlock(&priv->reg_mutex);
-> =20
-> -	return 0;
-> +	return ret;
->  }
-
-[Severity: Medium]
-Can freeing a VLAN slot without clearing MT7620_VTIM(slot) leave duplicate
-VID entries in hardware?
-
-mt7530_port_vlan_del() clears priv->vlan_used without clearing
-MT7620_VTIM(slot), mt7530_port_vlan_add() does the same on error rollback,
-and mt7620_setup() only initializes slot 0, leaving slots 1..15 at reset
-defaults.  Because mt7620_vlan_prepare() allocates the lowest free slot,
-deleting and re-adding VLANs in a different order can place the same 12-bit
-VID in both a valid lower slot and an unused higher slot, causing ambiguous
-lookups that can drop frames.
-
-Writing reserved VID 0xfff to MT7620_VTIM(slot) on setup, deletion, and
-rollback would prevent stale duplicate VIDs.
-
-[ ... ]
-
-> +	for (port =3D 0; port < MT7530_NUM_PORTS; port++) {
-> +		priv->ports[port].pm =3D port =3D=3D 6 ?
-> +			PCR_MATRIX(dsa_user_ports(ds)) : 0;
-> +		regmap_write(priv->regmap, MT753X_PMCR_P(port),
-> +			     PMCR_IFG_XMIT(1) | PMCR_MAC_MODE |
-> +			     MT7530_FORCE_MODE | PMCR_BACKOFF_EN |
-> +			     PMCR_BACKPR_EN);
-> +		regmap_update_bits(priv->regmap, MT7530_PCR_P(port),
-> +				   PCR_MATRIX_MASK | PCR_PORT_VLAN_MASK,
-> +				   port =3D=3D 6 ? PCR_MATRIX(dsa_user_ports(ds)) |
-> +				   MT7530_PORT_FALLBACK_MODE : 0);
-> +		regmap_set_bits(priv->regmap, MT7530_PSC_P(port), SA_DIS);
-> +		regmap_write(priv->regmap, MT7530_PVC_P(port),
-> +			     STAG_VPID(ETH_P_8021Q) |
-> +			     VLAN_ATTR(MT7530_VLAN_TRANSPARENT) |
-> +			     PVC_EG_TAG(MT7530_VLAN_EG_CONSISTENT));
-> +		regmap_update_bits(priv->regmap, MT7530_PPBV1_P(port),
-> +				   G0_PORT_VID_MASK, 0);
-> +	}
-
-[Severity: Medium]
-Does mt7620_setup() leave priv->ports[port].isolated and
-priv->ports[port].pvid stale across a DSA tree teardown and reprobe?
-
-Neither mt7530_port_bridge_leave() nor DSA core's
-dsa_port_clear_brport_flags() resets BR_ISOLATED.  After reprobe on the same
-platform device, stale isolated=3Dtrue silently blocks L2 forwarding between
-non-isolated bridge ports in mt7530_update_port_member(), and a stale pvid
-causes mt7530_port_set_vlan_aware() to program an obsolete PVID and skip
-tagged-only frame filtering even though mt7620_setup() reset
-MT7530_PPBV1_P(port) to 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-mt7620-dsa=
--rfc-draft-20261208-v5-0-04f79bebed10@gmail.com?part=3D8
+--3CB96oJjcRFhCLEk--
