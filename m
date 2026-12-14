@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234616;
-	b=g+jWKN7/Y3UmBI0oQyNLAq32gDhW8AQr87KNbB6YtqMFkiEv29zmPHqWj86MIc58DCWC
-	 Ymp/G1Y2g9DcJikJPVave/pq4Z8U37JGJg+V8cLRCjb0t4k/XxF4qRaOye4Cf0smz6vjm
-	 UPhUahfj8GmdF2Iu3lSjIHWgOwkpdFUcdjg3y5ArquCyFyMhiURPLj/GWNstr8aVUVQBx
-	 hBLtLJeZQGRJiNFDYbbjXYAU+elK2HObf9Hmi/Vhz8CE8rUoUDi4/HHpRSmD24L6q2mxy
-	 mBWM2Qo4RdVA2kuvJaQo5TPq4aKV8pzgCkV8AbtxZb+sVfkxw7rhoOyPT+nXfBkRmig==
+	t=1797234669;
+	b=snyQ/7ntQgNsVhS8dFZr3xaxQ6h72wMnt+6OjRGQWHXibjBjvBAwZhHbJjAAWyaLahwD
+	 E80sgt0peJNO4PrpZMeeWNFFi9qTz1i1NARZ0/vawdQgwKiF21EBhrBVmlLygj0I6NfA5
+	 8hcX4DUQC81eq/EAtNzQ3DxG8V+jDS4kijnV2/2WI8eZ7FB0pWNxkWYXf8yTolgK0RYfF
+	 Og5iESZ3yYQA/VDQo1KwUvtbce62nFf1t8HNfPaqYgnBgb/Tt3K+NaGUPjbE9XCGE9hzS
+	 ol/5+5TxpXIJYnHFaJhRXtgMNmbqX/YAFmBFG9MpDoQ4XAbxUjnvbAOzzu7pOO3B47g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=;
-	b=pBRowr981wb/60ULYBTlp+es4RQ32bJ1gsp6q1OG4xjzhhsslT2lWU+k3N52VcwcxKIG
-	 nCftHlJZV+ctR9C9mWwCH7HcOt4iMPfFx3bKcPgSopUzpGu3lnKQyhRaiY78zn7fZR3pq
-	 vfB8SQncmIAw9CL7MOtBBZEj41nXuTHFJZToNOF6scW9yBU9WQQ02OeKENkuaQfAPJwzD
-	 YCA64GsCcr10qXBablCeY4aVs9lKhQhC+wDho6nufz+KijKmYgDDTKu4DAKj+faAJVYix
-	 bIweMn+rrs4fRLKoTANRctFXRy67Fy9FEqbLaWPswB6gbcT7rxwQfY1YsuayhVf7ThQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234669;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f2WWmkSjWbzU5LloSO7+8xkLG357aOtLoUwJuDwDe/A=;
+	b=EHHCdxzIySvVyPMS4DtuSSV//Q1L+h/FaqlbAULfwnd7fypox7oEfywCgZ8Oztz+Qfo0
+	 5itMsHmF4SZuS2H/buIMLcrgLdbXfMe5l74CSjm4OewHKm193pvVoPkRnYxE+uQpPyXBu
+	 8Q4xGbnuJcvzZuy4o1w2UEaWtqgBGONINQVgCDLthF7FGfC7BlIsWQdpI7mHQDKYw0l96
+	 aG1xp0c2OUgXW3iCIYfpWQu9no+EGHuQkOMHybZfqjUbSiAShK4pqFYSaL7JIG3tao18A
+	 xcoIHLSXA00BxOCKEnR41inznlhx59sIlAjJui2c4AF3jaU+2BxuESUOiU/m4PdGfgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mh3DTH75;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emuA4YND;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C92606A330
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C92606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09C2606A31D;
+	Mon, 14 Dec 2026 07:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mh3DTH75
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso1432935e9.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 23:50:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797234615; x=1797839415; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=;
-        b=mh3DTH75H2aot69Byb9lKgwRDc/KD1jWlxSu7qKaNZzt9C9Nasa6+qpB1lqOBaLyRz
-         iwrkpBerBDrbUpm115QZ93MLsgqezonlNSAdwCwX+8uJKOzlR6jtAW77wsi9gyvhjd6Q
-         IWV/aIKg+as/09mINSE6cnRevFCZVCHb73Qc+blUKd77jGqWff2YeE06p1D21Lg63jSK
-         cug1XRr5YJgojfhi5g4lyoLx985Ilv7hs31o2hWQST27XaurS5cMobE7mSdE1DaM9jDz
-         8tXcT6E6znY+f6JYA9PRxmZa7oujKOR20hsGJWrEaa6U4w4ehtlz2U2bKMwXkglLe8QS
-         2xsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234615; x=1797839415;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rgVjSprgSKhSXFAJfNxmExxfvhwPkfftgz0oiHQTXwg=;
-        b=BETf3wbwAMPqQRLcjP2iNkgjBh0+melQmVpBxyki+iulvFS5o2MBNpflSxrV03uFIB
-         Fww3QE2YUNiyTTW4NtuPp1Gz9yETPaDf0ztQe96ogUNUrb9GOA/s1YjryL6w494vjf6Z
-         YZV0zK+EwkiFNTuOKnkZg+as/TtkW1byoeKTD6Qm32mevxcAlI95f51mNv801q16t7NQ
-         cjfbQ3wAeDUv8KGE/lpOk7HEP3CIJfm5LQ4bedkqO7iL2dEyeFaf2fh8q+WrysGunoEB
-         Zlt/qU/5S7zLqbuzbhyeqRYkqcMlSrEUWmbBgOlIZDoh0hDa6yXB2++dmXsBuHgut9xF
-         RaPA==
-X-Forwarded-Encrypted: i=1; AL+hErGa/xspgS1NuDmy3ck3klPJJGdroDBm+nbU4y4/2HUQ8PeLc8pZISpKC3h2WZPa4A9/gft9fTZbAqE1@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q9Auzm0LnoFCEJcEYVDinotHi3Gn/Mp+Zt6c38Pbl2sYRaO1/
-	MQF4Un2NJG9v1RmDpvAnZMzO/KPLPEqyEo1a2NHFv0FI9l/GZ9kfLqz3B5JYghLsIOg=
-X-Gm-Gg: AZFdTZczgogbm8ImN7QPqkvfgL5kS2jvBHZN/nVqo5WktWh4yd76duFYoE1ea+CZb1V
-	871gcuBo0mkMre6h8VWj5dL3rr7gC6gE3bcvPoAVbPL7+nmo9KxGgzrvVtptOvPTFoM82nMoKQ+
-	SsGYVbNYjoQT8Xg09wjKE/fUNcrFB1j7BVVZwlwayd5vBSrpKTbN0jzEKJyOXxQvKKuweKbpokh
-	T0aplhm4tckAH1CwDVkFavzsii973tJGn8Xm4XH8wCmWPT2adw9FIRsN1jO495lVGb0GZT1EkGA
-	illRE+tb2MkqnuuwIAzuyRun02wDp2Gt7pW6HqFwMwlJZZEZUdgoVrpDinGTH5vRd3ZCwPlKGqi
-	a6XCQeHSthsv0cSrRtXWtEFvjE3UNEmavkqmzOHOMAFvKe41N4Bafb0IH9rgk76GoKREDQB3/Of
-	PG1hgn4JnTn3qRv3icwg/iYX7r9Kucz4IEYFWBIiddv21H2TzJzq8Ka5OzvTr85C8w3T+hF+lam
-	LPH724EGUo+nV/DEo5KEaM1Kauoglu7DgOjJLeAtR12fkItTLLOf+GRLq/ph1Hkzy+5h80kYWWo
-	QtGLvaNoL/K3s22NLyEThvMH7SP2BwO0vCRZtfX+CZNcdJBuOebo0Pkm9NgD3yJ7x6uLrHjqtGg
-	mpLPJZmBd77Bii6ClDa/PXgtj9HlEhr3Jp4IYcg==
-X-Received: by 2002:a05:600c:e548:20b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bc39f8ebdbmr44643465e9.30.1797234614863;
-        Sun, 13 Dec 2026 23:50:14 -0800 (PST)
-Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm247573985e9.14.2026.12.13.23.50.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:50:14 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:50:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jjian Zhou <Jjian.Zhou@mediatek.com>, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
-Message-ID: <ax-feuhKmIGi6P5O@monoceros>
-References: <20261213-aries-scp-v1-0-c971ecd4f07f@yahoo.com>
- <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emuA4YND
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797234669; x=1828770669;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=spPt6GaAj8JiDJuqwGcQEkv/q96CuE4oaRm+G5s41Rk=;
+  b=emuA4YNDyRpEPr5FzwggfvOCY7AqB2GTvdHLlPIs/86H21KB9Fjuz8Uo
+   iRFWd7v/lA2Fu2jYfsn6M6fVlQGJp7Y57JDhqINN2x2St3EIkv0cZqBuf
+   Bo2AdRbgsSIByCEHBCPp3HVY2Lty7danPSbfEO+z4xxjBccA+xLZQtuZx
+   XXjperpULpnYjAUV4mHXToofeA8Xaf1h6s+XCb4YOIC+EoNNd3RoVChS3
+   r8q6S8Q5381b3g5RFYYsWwcAGPwtdmXMiyzuY6A996qN/pjbYqPaXbjvE
+   Y7cw1pnQ9yd7jd5Y0AwqaO7gt806hMfnQmbNEoLayPozlLqNTkZUd2qBL
+   w==;
+X-CSE-ConnectionGUID: XQWRuoEDTReCpFdB23lTkQ==
+X-CSE-MsgGUID: gzEbNttnSM+rKfb5Ac45Sw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="567619"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="567619"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:51:08 -0800
+X-CSE-ConnectionGUID: roNcXb8HSPSZnpHG2dYEdg==
+X-CSE-MsgGUID: RJCWh5hXRweux7CcR7OxaA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16313089"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 13 Dec 2026 23:51:05 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd0pp-00000000GGB-3uEp;
+	Mon, 14 Dec 2026 07:51:01 +0000
+Date: Mon, 14 Dec 2026 15:50:50 +0800
+From: kernel test robot <lkp@intel.com>
+To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
+	Dipinder Chhabra <dipinder_chhabra@dell.com>,
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Tristram Ha <tristram.ha@microchip.com>
+Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
+ transport
+Message-ID: <20261214154436.C0HtbFDI-lkp@intel.com>
+References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,42 +90,119 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xfzwolfmk46w6trt"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-scp-v1-5-c971ecd4f07f@yahoo.com>
+In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+
+Hi,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
+patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214154436.C0HtbFDI-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214154436.C0HtbFDI-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214154436.C0HtbFDI-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for 'ksz_iba_encode' [-Wmissing-prototypes]
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         |     ^~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for 'ksz_iba_decode' [-Wmissing-prototypes]
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         |     ^~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for 'ksz_iba_command' [-Wmissing-prototypes]
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         |     ^~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for 'ksz_iba_attempts' [-Wmissing-prototypes]
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         |              ^~~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for 'ksz_iba_validate_control' [-Wmissing-prototypes]
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         |     ^~~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for 'ksz_iba_response_matches' [-Wmissing-prototypes]
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
---xfzwolfmk46w6trt
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 5/6] soc: mediatek: Add the MT6983 MCUPM timesync
-MIME-Version: 1.0
+vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
 
-On Sun, Dec 13, 2026 at 02:04:57PM +0530, Venkat Yadlapati wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
+   199	
+   200	VISIBLE_IF_KUNIT
+ > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+   202	{
+   203		switch (width) {
+   204		case 8:
+   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
+   206		case 16:
+   207			value &= 0xffff;
+   208			if (!(reg & 2))
+   209				value <<= (reg & 1) ? 8 : 16;
+   210			return value;
+   211		default:
+   212			return value;
+   213		}
+   214	}
+   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
+   216	
+   217	VISIBLE_IF_KUNIT
+ > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+   219	{
+   220		switch (width) {
+   221		case 8:
+   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
+   223		case 16:
+   224			if (!(reg & 2))
+   225				value >>= (reg & 1) ? 8 : 16;
+   226			return value & 0xffff;
+   227		default:
+   228			return value;
+   229		}
+   230	}
+   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
+   232	
+   233	VISIBLE_IF_KUNIT
+ > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+   235	{
+   236		return (operation << KSZ_IBA_CMD_SHIFT) |
+   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
+   238	}
+   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
+   240	
+   241	VISIBLE_IF_KUNIT
+ > 242	unsigned int ksz_iba_attempts(unsigned int operation)
+   243	{
+   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
+   245	}
+   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
+   247	
+   248	VISIBLE_IF_KUNIT
+ > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+   250	{
+   251		if (!(control & SW_IBA_ENABLE))
+   252			return -ENODEV;
+   253	
+   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
+   255			return -EINVAL;
+   256	
+   257		return 0;
+   258	}
+   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
+   260	
 
-Same as for your clk series here: Please don't include
-<linux/mod_devicetable.h>, <linux/platform_device.h> already gives you
-of_device_id.
-
-Best regards
-Uwe
-
---xfzwolfmk46w6trt
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfn7EACgkQj4D7WH0S
-/k6HjQf/QK/RWKTqwSeuEaHulwR1NwhY2yIydR03UjPQ5oUN2+/67KISvMGCCtzt
-wBQwjUzzOZ0gJ59zcNwop9nGNiUM2ck5HWcQlpdmoZMf2LFrX22Wf7dYEWhmjbeq
-QB8hs2j+rqyfB71YFokQ3TvY1wYs0BzevpBM3LF7kuiY8qEMRUaGZn4dly606nGv
-5p/rK9cnjk92Xmu1FpMoIJg+MDXfFS/I8z6wmzwws12QTv46XTrmz5aM5uAwtR2G
-PnBtIpQ52B1ri02YnTAzFMci1mdO3G7tJdkYgSYQWb21stvQTWSghGvC3FQ7W63A
-lxY1MPSJizcQj2GudrLXqhmmwRVaxw==
-=bvda
------END PGP SIGNATURE-----
-
---xfzwolfmk46w6trt--
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
