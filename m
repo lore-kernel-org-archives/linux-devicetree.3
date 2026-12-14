@@ -1,42 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230313;
-	b=WeVw1IfVNVw/rY85rAnClet295gOypsJay9ZTC8VNXaAyW0UPgqmDRIXm8crUPxD5Rn+
-	 SR2/G0HjAe6wI9YS4bXS2ncb1+eS6d58Ebs8t68CTAnbqs/CX5EkEK9Dk+KYPXDJBW23d
-	 s5r2dbtgWgvcxj5LsOaIHVeoUSxvthsaiu3Hp40fwSFo+8U8AMT3SkQr2od/1M3Hn+CNU
-	 TyFE4T5K1U3uSnS3nkEC0vgDkDlvQAuJro0ZKo6R5vHjFTuIeFNavGl1/vWhHXMTk6XVp
-	 TXfAnwQLoMdgDd6l0VcEzuKvo5EMneFz8IIMiX/hdjInsEXGRYg86LYYi0PlbKN8MVA==
+	t=1797230400;
+	b=xJeKoerxOFbwut4nCVJhLYNND249kf04synYowdSuivdC7U6KBndlsqwh4piWRDGSTcF
+	 V52AMJnykXmg8q0cGYZ8bOBADeipW7ocT3Njb2t+N+6eDJNHZZgDtVwUfXIT4iOzWi5/a
+	 FeCwuIsO+B4IxJAECsSaob2O4oyKGOtofBPl9UMKOj3qbJFgtHYy/SV/v0XxuFjsFaLiM
+	 UJ4AJmT+uoqfTvugQITv3pKSOpwqX9o8gWvtMdUVELjthq5IeJ6LMrkOtvOb6Pv0hNYwM
+	 I7K4IHeED/O2dwBAqJbZOodJ3xEXGwx7HDBmw9HsYd6Qm1dtf1w1/Bl2mdxd/Ctbj3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230313;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=1fLDx44d/YZjWClJn4o0EGpVOoauvsQuafRxhzPiYzY=;
-	b=sz/lCx/yFXq6zRRiLW/fFgwBzju45xPzJvc9FrtlFPy0x+z4zk+NtCpZIwL7/qHxBd5l
-	 LWpSyGSAZRHuUSwNdKUY1qGO3ScfDdPu6Jn12lMw/Vy0d5Qkgq/nzWZAt4965M7tMWFuE
-	 cr08eAc+4A1bikrrerHeUz6+lVT9WxxnOZCYWq4LPfDBmiOK3L8buOmJTI5tB19wwIDBM
-	 ixvo5ixGJNTAG3KYXh9K97Zm2/EM+I8/a9sQzsI2J44IuZ6mKG45ZOuhl3YLdXhbB8nau
-	 1PI9IVuC6bT3eAZJhVvnzKhup3XYicBs3ApDsOYLMo9P6anBUKR1qq1640dRRrpuFPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230400;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+UrFSmOXdbxzAr//IFk4uAK1y5xyS1TecxY2ZbUcNkU=;
+	b=N0yfKf7mIutndbg/1F7zok5gwO1F+8M07hu+7wtb18j0o+LDig9jXLxqlxO75PM5vbOV
+	 56/cmtOb3DWdUAj9C0Inbst+Nah7vlhvJCllIOqYMWrC0K4KhnAW0DM2IEfA+29vew8zG
+	 GmBgPnsElKyP5loGRRcF5x6NyFkySu7ahVjEc8JBRULAA9Q9EMwvJaJlpKVdGRDS/pkMU
+	 GNklcdpl6lYzsQfXuQgdxp8gxPaM5AhwNQyqdDCnGY/LmEZkEL0vqmCIHfuzSULnrjTLo
+	 a2DrqEH2yBS7Oxd/Jefe+C4KCvf/ZntqxXdEkvTe3dJXmEMCWyZIc7bQEgOoZgYr1Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqAC1Aoc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B97606A31D;
-	Mon, 14 Dec 2026 06:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.100.186])
-	by APP-05 (Coremail) with SMTP id zQCowAAXsrc3jR9rv409Aw--.1685S7;
-	Mon, 14 Dec 2026 14:31:25 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 14 Dec 2026 14:31:17 +0800
-Subject: [PATCH 05/12] mailbox: th1520: remove the hardcoded 0x4000 offset
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75199606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:40:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqAC1Aoc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AB61F00936;
+	Mon, 14 Dec 2026 06:39:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797230400;
+	bh=+UrFSmOXdbxzAr//IFk4uAK1y5xyS1TecxY2ZbUcNkU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YqAC1AocWvEHFFNwjCHWdzEBqE1OSSR4PUHIsJVtlUHBj1rrO4i4gLuvqfo24YnzE
+	 GTl3VZRYDyF82iOoEHBDoTge1BZ/rVj5MVQPgZi7yi9jO++TcWkUuw1TQrTRBXBeZj
+	 b3KzmtVQS8cI1Wr736UBvXF4fO4NJ+KxUxjQzcoutThiemQMFvf2J5vuDhuSopQfGu
+	 5EuxJDExRH16c3CDOxsmeMKDILTTkv2WmHL9DyhOU4uNJojTYub+DFfJ8R4t0nX8CU
+	 V4yHZQ355KggBfQk/wZPT8q5WlXE8FyTc/0h7O0F35UTzQ3vntSZTC6Kb9Ye5cxUml
+	 PT5Nx85O3JHlw==
+Message-ID: <sashiko-outbox-267914@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/12] dt-bindings: mailbox: th1520: add compatibles for
+ Zhihe A210 mailboxes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Icenowy Zheng" <zhengxingda@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-4-248d1d2eb083@iscas.ac.cn>
+References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
+ <20261214-mailbox-th1520-add-a210-v1-4-248d1d2eb083@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -46,130 +61,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mailbox-th1520-add-a210-v1-5-248d1d2eb083@iscas.ac.cn>
-References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
-To: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Han Gao <gaohan@iscas.ac.cn>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowAAXsrc3jR9rv409Aw--.1685S7
-X-Coremail-Antispam: 1UD129KBjvJXoWxJF4kWFWkWF4UAw4DCw4xtFb_yoWrGF18pF
-	13uFWSkF4rJF13WFWDtw17Awn5Aw1IqayrZwnIkw17A3sxAry5JF10kFWFgry8JF92vrWa
-	ya98AF1xGFWDJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE
-	3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2I
-	x0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2
-	ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIY
-	CTnIWIevJa73UjIFyTuYvjTRNdb1DUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Date: Mon, 14 Dec 2026 06:39:59 +0000
 
-The MMIO resource assignment of the SoC device tree overfits the SoC
-memory map without any consideration of the mailbox internal structures,
-thus the "remote-icu0" address points to the start of the 2nd mailbox
-instead of the intended channel for sending interrupt to that mailbox.
-Then in the driver the address is offseted with 0x4000 to get the real
-address of the intended channel. This overfit would prevent the driver
-from supporting other mailboxes in TH1520 or mailboxes in a newer SoC,
-A210.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: mailbox: unregistered zhihe vendor prefix in
+  thead,th1520-mbox
+- [Medium] dt-bindings: mailbox: 4-ICU reg/clocks schema conflicts with
+  2-mbox A210
+- [Low] dt-bindings: mailbox: missing TH1520 fallback or justification
+  for A210
+--
 
-However, by happy coincidence, the offset could be removed without
-hurting the operation of the first mailbox:
+commit b7a845ac1c63e0c7829b1a356d96f6ef638cc9fa
+Author: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
-- Each mailbox in the SoC is sized 0x4000, and duplicated in the memory
-  map for TEE/REE access control. The first copy is assigned wholly to
-  the world that the mailbox belongs to for receive and the second copy
-  have individual channels assigned for different worlds for sending.
-- The 2nd mailbox, E902, belongs to the same world of the 1st mailbox,
-  C910T. So that the page at 0x0 and 0x4000 not only points to the same
-  register block, but also have the same access control assignment. This
-  means that both pages are interchangeable.
+dt-bindings: mailbox: th1520: add compatibles for Zhihe A210 mailboxes
 
-Remove the 0x4000 offset for compatibility with further mailboxes.
+This commit adds the zhihe,a210-mbox-aon and zhihe,a210-mbox-ap compatible
+strings to the T-head TH1520 mailbox devicetree binding.
 
-Testing with unmodified devicetree from v7.4-rc5 shows no regression on
-GPU activation and system reboot.
+> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.=
+yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> index 3e160c9ace499..6c6ee3c93c07a 100644
+> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> @@ -22,6 +22,8 @@ properties:
+>        - thead,th1520-mbox-e902
+>        - thead,th1520-mbox-c906
+>        - thead,th1520-mbox-c910r
+> +      - zhihe,a210-mbox-aon
+> +      - zhihe,a210-mbox-ap
 
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
----
- drivers/mailbox/mailbox-th1520.c | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+[Severity: Medium]
+Does Documentation/devicetree/bindings/vendor-prefixes.yaml need a
+^zhihe,.* entry before adding these compatibles?  Without it, make
+dt_binding_check will reject zhihe,a210-mbox-aon and zhihe,a210-mbox-ap
+as using an undocumented vendor prefix.
 
-diff --git a/drivers/mailbox/mailbox-th1520.c b/drivers/mailbox/mailbox-th1520.c
-index f908b2c0a54b8..3195803b10ef7 100644
---- a/drivers/mailbox/mailbox-th1520.c
-+++ b/drivers/mailbox/mailbox-th1520.c
-@@ -373,7 +373,7 @@ static struct mbox_chan *th1520_mbox_xlate(struct mbox_controller *mbox,
- }
- 
- static void __iomem *th1520_map_mmio(struct platform_device *pdev,
--				     char *res_name, size_t offset)
-+				     char *res_name)
- {
- 	void __iomem *mapped;
- 	struct resource *res;
-@@ -385,8 +385,7 @@ static void __iomem *th1520_map_mmio(struct platform_device *pdev,
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	mapped = devm_ioremap(&pdev->dev, res->start + offset,
--			      resource_size(res) - offset);
-+	mapped = devm_ioremap(&pdev->dev, res->start, resource_size(res));
- 	if (!mapped) {
- 		dev_err(&pdev->dev, "Failed to map resource: %s\n", res_name);
- 		return ERR_PTR(-ENOMEM);
-@@ -438,27 +437,20 @@ static int th1520_mbox_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	/*
--	 * The address mappings in the device tree align precisely with those
--	 * outlined in the manual. However, register offsets within these
--	 * mapped regions are irregular, particularly for remote-icu0.
--	 * Consequently, th1520_map_mmio() requires an additional parameter to
--	 * handle this quirk.
--	 */
- 	priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0] =
--		th1520_map_mmio(pdev, "local", 0x0);
-+		th1520_map_mmio(pdev, "local");
- 	if (IS_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]))
- 		return PTR_ERR(priv->local_icu[TH_1520_MBOX_ICU_KERNEL_CPU0]);
- 
--	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0", 0x4000);
-+	priv->remote_icu[0] = th1520_map_mmio(pdev, "remote-icu0");
- 	if (IS_ERR(priv->remote_icu[0]))
- 		return PTR_ERR(priv->remote_icu[0]);
- 
--	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1", 0x0);
-+	priv->remote_icu[1] = th1520_map_mmio(pdev, "remote-icu1");
- 	if (IS_ERR(priv->remote_icu[1]))
- 		return PTR_ERR(priv->remote_icu[1]);
- 
--	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2", 0x0);
-+	priv->remote_icu[2] = th1520_map_mmio(pdev, "remote-icu2");
- 	if (IS_ERR(priv->remote_icu[2]))
- 		return PTR_ERR(priv->remote_icu[2]);
- 
+[Severity: Low]
+Should zhihe,a210-mbox-aon and zhihe,a210-mbox-ap use a TH1520 fallback
+compatible, or should the commit message explain why they are not
+compatible?
 
--- 
-2.56.1
+The commit message says A210 has the same mailbox design as TH1520 and
+the diff adds no property differences, so writing-bindings.rst expects
+either a fallback compatible or an explanation of the incompatibility.
 
+Also, since each compatible in this binding encodes the hardware mailbox
+index that selects the 4K interrupt control page, neither the schema nor
+the commit message states which index maps to zhihe,a210-mbox-aon versus
+zhihe,a210-mbox-ap.
+
+>
+>    clocks:
+>      items:
+
+[Severity: Medium]
+Can two-mailbox A210 devicetree nodes validate against the unconditional
+four-entry clocks, clock-names, reg, and reg-names schema?
+
+The commit message says Zhihe A210 has only two mailboxes, implying one
+local mailbox and one remote ICU rather than three.  As written,
+dtbs_check will reject two-mailbox A210 nodes unless per-compatible
+constraints are added (or, if A210 actually has four, explain that).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-mailbox-th=
+1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn?part=3D4
