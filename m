@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287745;
-	b=42r4rs6uUVfPNH1cC98y9JoI6RKCgxcSgPwpN4816Pal5ADgJVFz3IpR5tpkWpJnkVoA
-	 iOAzV08yFqcTgoKxq99AUgQkGrZ78QQJbzVeelJUJSxjUo2hIrCKMXlgDbuyRMHDrmyYW
-	 gmWHVuih7MmdaVmQCoKUjb9wdMKlNmTT01EBvwAw7O8iYghAdLBtmTa5wDjS8tnCiJBMP
-	 7PaDBUjI+Pn9pUHNAT/uWh4VbfXpxMh2ho+3yAvNGT/3G4GwRykiy+EYxqh75Vm4thbmH
-	 HQTyOawH+ziTQdtXUwOCIzTubAktkmfQEgC7pw/a89xGOAhEwkOUs9kDe5WRweRnjRg==
+	t=1797287858;
+	b=fwx29xx0xfw5ZpNjwItDDvwAif8g43R2NL/cFYvRVmnWdemvQbyKTcxhgwHwr8Eu3udG
+	 XrnDfvXiqLgJGHRddZYMyPas9JkPkSEVvv4eHFQh+h1b2SughuZvGOu31iVlreMBLGKi6
+	 +Oqj4sqigmLsKc64bZv3G7/0uQWhTFCg5C0fqgIuwVUmS6E5gMzIs9doKi7rzu5H3o5M5
+	 OFGGL0aR0YMdwHL8XXPei6vqtM89Dk/pJdEZkleGmBx4Vksy1SUnM8cqHS0BLsLqj5pOr
+	 9W4yI5AEHXixmnHRwqkejcdDRFXfrNMSL0ibkp7Gual1CCsy7wTY8ngTG9byU2Plwfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287858;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QnwB6+TcTeeiJWP7HRwd+uGEi+Ib1Rwf7r8vz/c3lwY=;
-	b=cffYWYZHVM+REa2U9NuLQds6aQtsm/F1A2lNtOy2vdjWgpAKV4TYAnVbUkMGxBv0up2D
-	 T54J0pTTLkc2LIlMt/9uAd7ZubMQoVMNjsdOVseMyyEH63ujUlqAoib0Xo8aCwXxVviUn
-	 7YtAJJD4LuODu28i1winvEtqwXOI3jw8D/OY5fnbIpUQuVDLgCs16eZ0tIEO799Q5gPdU
-	 nxSIwmcMATXRIQ2PDT62AO9OXYWCzhOJ2UPhsBZOa3J1tNsG2uzOIU+qgbSBYLYfwrbJs
-	 t72qntIhj9qeCnHRZhnm+bnSZprdWrjnNJz12m8s9+7dVzUMYPEavYO7atQozaLszqA==
+	bh=x+Irbk9r5v6zcG2X8BuXCgHnKDItuSVM9kSGkTgW1iM=;
+	b=w4O93l6SLk3fIwtkb1ptu396OnDh47W6CalOvQkjoiheiBeq07ZaFHamjtWPZRsOXttM
+	 IWSscXaPm1JTmvMvvxoT8/zndh6VqgIqVpBiNdi1kJT7Iqzg07scSygwjlJEOLI7gH7PR
+	 0JYxcDgN+QIf7GXFOMcitdkQ0BVgrltjVMKTOEpbEhgcRRAgB8cy6KP1gQPh2xPDewF9v
+	 scKlpOlM/2/801QtkiNZvhHoW0AlmXztfNcV9HXljnMp/9Aicr78XyWTn2D4v0yMXxGA5
+	 Nq0hdyqvo4ExroaAQB4jGms/l06G2T0lU7VP2iKcPc16JN+pCFty9+EEWU0JwFVnXyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7qMrqBU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggwjPu/p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDDF606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 22:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B43606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 22:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7qMrqBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3221F00936;
-	Mon, 14 Dec 2026 22:35:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggwjPu/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2DF1F01564;
+	Mon, 14 Dec 2026 22:37:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287745;
-	bh=QnwB6+TcTeeiJWP7HRwd+uGEi+Ib1Rwf7r8vz/c3lwY=;
+	s=k20260515; t=1797287857;
+	bh=x+Irbk9r5v6zcG2X8BuXCgHnKDItuSVM9kSGkTgW1iM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U7qMrqBUHZaZycjE/CUiVY+QYQurpak7IP4w1GBHZXglNtqM1Qb9APoEnI6KlfXM6
-	 V1UaILQEu6ZaPh5liBf2BYzQ8b0OgKgj8vXCiKhdPwFbKCmMmvnkGQkjc0telvuRq3
-	 7jWohuSsvpZWKe8hgq4qhn6e6Kin1EUw/lprwDevu3DQjMev5eY4jHEuI9X+ZpdjZF
-	 wmv0Zvti9eD6Ig23xpxikmgnOtCX4xn3MciDpGP5Sq4+T+ZFcvrAOexRvgbXgRNmwc
-	 V5oNeFJutceud5hb6md6iDRe3BmS8AsE2H4OP7kIqbY2r4HgZlX5OeAlQW+FuqhLqt
-	 lXxiwFfhGchJw==
-Message-ID: <sashiko-outbox-269550@kernel.org>
+	b=ggwjPu/pN72Ufu4UCipzDHQNqzOaW8IUKUV5d21DDow4FTzmBsQkKoMNJqyiBzUAR
+	 zypd+HFfZ2GVIqguxIDFoQWI5nbqr81mTtQiEv/v0sbiw7i/DDLaGq1xMuxt1gVt4L
+	 8ymKlb3MYnQz4peItGtG99LtJ/x15o9BXYkvnUAq6AaKni9Qw6OoPGqkLGlj2vhdUJ
+	 C1VRKxM2vYPZEHsJcEiawJhTPIGiQEY4bVOwpE03tzOKD8C9clROzbJdCZ4saq3uNh
+	 3pRRZcXFQ8WaFaSJmr1H6zAWMMU5cmixz2MbD9kEuucMclI+mA0USAFp+eh+473ijD
+	 YyGb4hMyBTclA==
+Message-ID: <sashiko-outbox-269552@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] arm64: dts: qcom: hawi-mtp: enable audio
+Subject: Re: [PATCH v2 4/4] arm64: dts: qcom: maili-mtp: enable audio
  playback and capture
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Prasad Kumpatla" <prasad.kumpatla@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214222601.1920473-3-prasad.kumpatla@oss.qualcomm.com>
+In-Reply-To: <20261214222601.1920473-5-prasad.kumpatla@oss.qualcomm.com>
 References: <20261214222601.1920473-1-prasad.kumpatla@oss.qualcomm.com>
- <20261214222601.1920473-3-prasad.kumpatla@oss.qualcomm.com>
+ <20261214222601.1920473-5-prasad.kumpatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,37 +61,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:35:44 +0000
+Date: Mon, 14 Dec 2026 22:37:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: hawi-mtp: wrong TDM slot mask on
-  AIF_TDM_RX_1 cpu node
-- [Low] arm64: dts: qcom: hawi-mtp: dai@40 unit-address mismatches
+- [Medium] arm64: dts: qcom: maili-mtp commit message contradicts board
+  and VDD_PX rail
+- [Medium] arm64: dts: qcom: wsa-playback-dai-link cpu uses rx-mask for
+  AIF_TDM_RX_1
+- [Low] arm64: dts: qcom: q6apmbedai dai@40 unit-address mismatches
   AIF_TDM_RX_1
 --
 
-commit 45cc5e296f0cc5a40d49e2cc021116b31b660a2b
+commit 46bea8e6fbc280d5d5336eb6a37c6bbcd2315db6
 Author: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-arm64: dts: qcom: hawi-mtp: enable audio playback and capture
+> arm64: dts: qcom: maili-mtp: enable audio playback and capture
+>
+> Wire up the audio use cases on the Maili MTP board on top of the LPASS
+> nodes added to the SoC dtsi, mirroring the Maili QRD board.
+>
+> Add the sound card with the TDM playback, WCD playback/capture and VA
+> DMIC capture DAI links and the associated audio routing. Describe the
+> WCD9395 codec, enable the RX and TX SoundWire controllers with their
+> WCD RX/TX satellite ports, and add the WSA8855 speaker amplifier on
+> i2c3. Configure the VA macro DMIC supply and the required TLMM pin
+> states (WCD reset, WSA IRQ, WSA shutdown).
+>
+> The MTP and QRD boards share the same SoC and PMIC rails, so the same
+> regulators (vreg_l2d_1p8, vreg_l4g_1p2, vreg_l15b_1p8, vreg_bob1,
+> vreg_l1g_1p2, vreg_l10b_1p8) and the pmh0110_f_e0_gpios speaker
+> shutdown GPIO from the shared pmh0110-kaanapali.dtsi apply unchanged.
+>
+> Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-This commit enables audio playback and capture on the Hawi MTP board by
-adding the sound card, WCD9395 codec, WSA8855 speaker amplifier, SoundWire
-devices, and related pin and DAI configuration.
+[Severity: Medium]
+Does this commit message match the patch and the Maili MTP hardware?
 
-> diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/=
-qcom/hawi-mtp.dts
-> index c38e5fab7a2cb..de2604d25c1a8 100644
-> --- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
+There is no Maili QRD devicetree in the tree, and the patch never uses
+vreg_l1g_1p2 for audio; instead, wcd939x sets vdd-px-supply to
+vreg_l3f_1p2 (1.2V-2.0V).  Which 1.2V rail physically supplies WCD9395
+VDD_PX on Maili MTP?
+
+The second paragraph also describes WSA shutdown as a TLMM pin state,
+whereas wsa885x_spkr_sd_n is defined under pmh0110_f_e0_gpios.
+
+> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
+/qcom/maili-mtp.dts
+> index a5d6f4107290b..7c5bee318d5c8 100644
+> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
 
 [ ... ]
 
 > @@ -126,6 +156,94 @@ pmic_glink_dp_out: endpoint {
-
-[ ... ]
-
 > +		wsa-playback-dai-link {
 > +			link-name =3D "WSA Playback";
 > +
@@ -110,17 +133,27 @@ qcom/hawi-mtp.dts
 > +			};
 
 [Severity: Medium]
-Should the cpu node set dai-tdm-slot-tx-mask instead of
+Should the cpu subnode use dai-tdm-slot-tx-mask instead of
 dai-tdm-slot-rx-mask?
 
-AIF_TDM_RX_1 is 181 (0xb5), so q6tdm_set_tdm_slot() and
-sc8280xp_be_hw_params_fixup() select tx_mask via (dai->id & 0x1).  Leaving
-dai-tdm-slot-tx-mask unset leaves cfg->slot_mask as 0, so the DT slot mask
-is ignored and the channel count fixup is skipped.
+AIF_TDM_RX_1 is 181 (odd), and both q6tdm_set_tdm_slot() and
+sc8280xp_be_hw_params_fixup() select the slot mask with:
+
+sound/soc/qcom/qdsp6/q6apm-lpass-dais.c:q6tdm_set_tdm_slot() {
+	...
+	case AIF_TDM_RX_0 ... AIF_TDM_TX_12:
+		slot_mask =3D (dai->id & 0x1) ? tx_mask : rx_mask;
+	...
+}
+
+With dai-tdm-slot-tx-mask unset, tx_mask is 0 and the DT slot mask is
+discarded.  q6tdm_set_tdm_slot() stores cfg->slot_mask =3D 0 (falling back
+to topology module->slot_mask in audioreach_audio_if_set_media_format())
+and sc8280xp_be_hw_params_fixup() skips deriving channels from DT.
 
 [ ... ]
 
-> @@ -885,6 +1045,15 @@ &pon_resin {
+> @@ -953,6 +1113,15 @@ &pon_resin {
 >  	status =3D "okay";
 >  };
 > =20
@@ -134,10 +167,11 @@ is ignored and the channel count fixup is skipped.
 > +};
 
 [Severity: Low]
-Does dai@40 mismatch reg =3D <AIF_TDM_RX_1>?  AIF_TDM_RX_1 is 181 (0xb5), so
-this triggers dtc unit_address_vs_reg and dtbs_check warnings; the node
-should be dai@b5.
+Should this node be named dai@b5 instead of dai@40?
+
+AIF_TDM_RX_1 is defined as 181 (0xb5) in qcom,q6dsp-lpass-ports.h, so
+dai@40 triggers a dtc W=3D1 and dtbs_check unit_address_vs_reg warning.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214222601.1920=
-473-1-prasad.kumpatla@oss.qualcomm.com?part=3D2
+473-1-prasad.kumpatla@oss.qualcomm.com?part=3D4
