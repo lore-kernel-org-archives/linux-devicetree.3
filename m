@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264427;
-	b=POKJWWqScYhERYh3T73OUU1Xqus0gzT6653Wtj5tIy9Zg4eyTAdXae+07iylEKJM/hKd
-	 Q+1Z4OM7/hMCKmsPjgyf59G0GvtBDo/Sjaj2GkeCY2+RnYvros0wCE1qmJcXgu+lWCanR
-	 vS4jRaDimKQEZJCyP9GkLYFszhWlwjmvXqM22XvMwXbKi3QUDPtxzRqn0XbWVrk2ZM4h+
-	 Mblgo2aNUdLJEA2gfESzwkiaqpk/8rPwQeF+buFrx9qpEuJsS2UebzBWbKy9nizB011an
-	 33iqd+6SdygyLhszyz+zTlqLcW3gH4/1EOPAVajlMVLXfTVdGMaGdw9+jAXhbJZwMaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264427;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
-	b=5MSIs4RPIRbCidtVY1u28pP3C4LCCcAkvxJ/w261tATKuGifPADWCRcugvIYgYX2Kt14
-	 A+22LFdXVY8Jy7K30MY+2hVMlwYk0Yf+HDcOgQzLsJJWSUrJK00Lvk6sXHpC/gYWLrSK4
-	 4hxBv6fkadUNzE1ey+aCtVHungY5BMmKJTv9mtpdkwxwBvX1SUHYCaEXfJjk+CkHe4Uhv
-	 wt/vz/Io4oLJ3utahRnSzmfHFSwz66rIll5VuAzeXS9V3Lj6lVl7GdEbuGlcDszFHOlOm
-	 F2m20zRBFSv7NAtxa0jPJua3u10YGQ8BZSG2wP8I1d89/RnbR9R8m3BWmHFkD4eH2dQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797264560;
+	b=KbKH0aSr1mYId3uStV3ViIbUBuB3dV49S4RpBwK4P/W1sjqwCR1fKW57LDHL2e6aUUPH
+	 MWb3/6aSE0+cVFnMfgiBFmay+/6Tf/t5WenWy01RJkrD4zTCmll8lYBdI4gcRmhWjluvM
+	 7bOqQwG8cHB042GPHiYWXH6VtfVKrpVXPulggUnmnhgrjqkdIG/ChrjYlijoAYPNuuIvw
+	 ME229uuau8Nu2P1HTF+SdAK0oDn/PRamb67AIo19Uvup4RSDaCAqMJ+WwIQwxha8/V35s
+	 SC7t0wH9i9AZ+mFiA94Ski7D8yzgXU6Yu+ARuT8plqZS2xPDAS/34LVSnUccxnaBM6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264560;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=ydGuAiVugdr6WoA0QeqzAeHaCqOFJh7anp//Yp6tk/0=;
+	b=T6STRux3A0KJ65MYJQuqG4gOU9bHN6l8fDEL1d+SnFtvHF5CyyMfoCLAxRZzNvAJZ2xs
+	 RsItx5kSMqsqcSPEyX4AKf2aO2Ygk1uXxjqaQ+SOoQ5O4Ju/4pa7loZoAKXut8XnBRi0F
+	 GDWGBe6TIR3Zu++2SOhoDjmf/acyO3wHlJYy+OCaCLr4YGJZmz2KAYqjP7jbeI6DbsO+Z
+	 eDz1gVEvhfB12FhUnURAfpR4wmKxWXiJJvxRZmiwLN8Uw3A3eoIlsuYYBOi0MV+vodaAL
+	 NKX0lwUNaMsW2tNmkS9lSu60yvzNqSFQ9FgzyZkRQj0vzAI0yiqUxnPoAIhch4SMamw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WibggqqJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C33606A330;
-	Mon, 14 Dec 2026 16:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF990606A31D;
+	Mon, 14 Dec 2026 16:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF990606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elxQF2To
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB781F01565;
-	Mon, 14 Dec 2026 16:07:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264427;
-	bh=jUNvVrKNx/2JjKkXcRclTBSZsUDdqAG5QAc5W+fq1uc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=elxQF2TojaDQEPBgtGInE0GPq4zkLl0ZkoYWsNrvREO3vF287emtMeiqL8if1G+J7
-	 saSp46KYF/bcTSljY732wmR8rPke6aQ9L9QtK9ip1fI39pgTzRZw+olZRuAp8A95yp
-	 uMlEu7jEnCSVJCGQEom5XHnFtFInQmC3OIUmB59KMPVqheUi/1y52Z+AsLm3ybknYb
-	 AkNxl8Ek5gvkFj1zdDb/hLfVasUNG9EnQy44JuAsI5/lh+79z2PL7fAMgDZ9dNaHw8
-	 NfYmqfniBXAffdljGV8KChuLVW7JhcWwBHVRVHTSCtl33vnNAcZl2SxAbtmRNw2EYH
-	 M7JsnJApS3NxQ==
-Date: Mon, 14 Dec 2026 16:06:59 +0000
-From: Will Deacon <will@kernel.org>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com,
-	liviu.dudau@arm.com, robin.murphy@arm.com, joro@8bytes.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	gary.yang@cixtech.com, fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com, aliceryhl@google.com,
-	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
-	karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com
-Subject: Re: [PATCH v4 1/6] iommu/io-pgtable-arm: Support PBHA bits for
- AArch64 stage-1 PTEs
-Message-ID: <ayAUI5iDhXGD_vRi@willie-the-truck>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
- <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WibggqqJ
+ARC-Seal: i=1; a=rsa-sha256; t=1797264549; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=Aa2mQUZZPb4kY71AFOT72+XrDrXQ4qks6+ceuhCflLiJz8K0aN6uQBXGS6aclIakV9AGGOaD8K3aV9cWz6uKGx7Q8W7RjOt9PGobmDrOpKBlelqp+QyCSKMsnUNmS1wMeg4IGYSRhEFZdwiWkiiQTDe2BdIFy8dCeYtK+/E/680=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797264549; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ydGuAiVugdr6WoA0QeqzAeHaCqOFJh7anp//Yp6tk/0=; 
+	b=VqN328mG8Y3Dj1nsNokBYl6GP5R7reDnwxRE9KOI1IS1Yx1vwNV5mQdcqFtMg/jkXCDnMy0fhSN9S3O3t8gDnlrlBdfCzx5JoY3vnlnVQOBoejhdT0OyENvfGnw6AABS8EnqMrhUAi0QJpgdSVM12klA5VDKAoN4e5GF2h6DTDM=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WibggqqJpVrn7h/4K5dnBQqmflvCUvXkHgX2S2traAlwvlmyD4everXfxY7fB0IckJahtkEgdnlmOqkBdy5TBDmY88icvoA3uG9UV7JcLjCUUg8cm0xmJMbPPoGfY+wwYD0NexvFhEzpO5YvJFfewznrsMxLuNbMf2wvtM5o01I=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ydGuAiVugdr6WoA0QeqzAeHaCqOFJh7anp//Yp6tk/0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 17972645472851003.4782216936474;
+	Mon, 14 Dec 2026 21:39:07 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v2 0/2] pinctrl: qcom: Add Camano TLMM support
+Date: Mon, 14 Dec 2026 16:08:55 +0000
+Message-Id: <20261214-camano-pinctrl-v2-0-bbc722e61a6b@inferno0230.in>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,38 +60,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208094420.1363742-2-cunyuan.liu@cixtech.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NQQ6CMBBFr0K6tqYdBIwr72FYlHYqY3RKWmw0h
+ LsLGDcuX/L++5NIGAmTOBWTiJgpUeAFYFcI2xu+oiS3sAAFtQatpTUPw0EOxHaMd6nc0bsKjev
+ AiWU0RPT02oKX9svp2d3QjmtlNXpKY4jv7THr1fvFD//xrKWSviktqLprqqo8E3uMHBSUak8s2
+ nmeP4tR3lfDAAAA
+X-Change-ID: 20261211-camano-pinctrl-0d8fd5eadb2d
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On Tue, Dec 08, 2026 at 05:44:15PM +0800, Cunyuan Liu wrote:
-> ARMv8.2 AArch64 stage-1 page table entries provide a 4-bit Page-Based
-> Hardware Attributes (PBHA) field in bits [62:59].
-> 
-> Mali CSF GPUs (drm/panthor) use ARM_64_LPAE_S1 page tables and can use
-> PBHA together with GPU SYSC_PBHA_OVERRIDE registers to control the
-> system-level cache (SLC) policy per mapping. On SoCs such as CIX Sky1,
-> display and other bus masters cannot access the SLC, so GPU mappings of
-> imported dma-bufs need to bypass the SLC while keeping GPU L2 caching
-> enabled. Clearing IOMMU_CACHE would also disable GPU L2 caching, so
-> PBHA is needed to override only the SLC policy.
-> 
-> Add IO_PGTABLE_QUIRK_ARM_PBHA for ARM_64_LPAE_S1 (rejecting it on
-> ARM_32_LPAE_S1) and define IO_PGTABLE_ARM_PBHA() and
-> IO_PGTABLE_ARM_PBHA_MASK in <linux/io-pgtable.h>. Reject non-zero PBHA
-> bits in arm_lpae_map_pages() when IO_PGTABLE_QUIRK_ARM_PBHA is not set.
-> Keep these definitions in <linux/io-pgtable.h> instead of
-> <linux/iommu.h> because PBHA is an ARM-specific page table attribute
-> used directly by io-pgtable users.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> ---
->  drivers/iommu/io-pgtable-arm.c | 21 ++++++++++++++++++++-
->  include/linux/io-pgtable.h     | 13 +++++++++++++
->  2 files changed, 33 insertions(+), 1 deletion(-)
+Add the Top Level Mode Multiplexer binding and pinctrl driver for the
+Qualcomm Camano SoC (e.g. SM7550).
 
-We can't really support PBHA, as we don't have a clue what the bits end
-up doing and, even if we did, it would be an SoC-specific property that
-would need to be described somehow by firmware.
+Tested on the OnePlus Nord CE 4.
 
-Will
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Changes in v2:
+- Add the gp_mn, gp_pdm_mira, gp_pdm_mirb, grfc and rffe functions
+  (Konrad)
+- Link to v1: https://patch.msgid.link/20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Aditya Choudhury (2):
+      dt-bindings: pinctrl: document the Camano Top Level Mode Multiplexer
+      pinctrl: qcom: Add Camano pinctrl driver
+
+ .../bindings/pinctrl/qcom,camano-tlmm.yaml         |  131 ++
+ drivers/pinctrl/qcom/Kconfig.msm                   |    9 +
+ drivers/pinctrl/qcom/Makefile                      |    1 +
+ drivers/pinctrl/qcom/pinctrl-camano.c              | 1495 ++++++++++++++++++++
+ 4 files changed, 1636 insertions(+)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261211-camano-pinctrl-0d8fd5eadb2d
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
