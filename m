@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260888;
-	b=e2272otCsxLkYg0D8ta9ixn6/msflkBWeORgQpChST5R0BqTLxG9zbqWj/pp9DXs4ix0
-	 8m1X7YUS1ytD0M+9u34HZhHGY94EmcwPOvWWH1nV4GG00T66gVqc/rTw4VeoG8bgMgesN
-	 eMZCfy2s8KhiM/otbck5fGN3y/3Mk1PLLpyV4l4NtI3EdiXZao7MpVdId0qs2oVHdYshh
-	 t4hmkTudhbhmIFWBaFIo9Z2vV4V1WGsCYHrexPPQBFMNEvWZMnnnnWYsbzFveUJSf65uo
-	 MOnDIlP0JlAxr/11CP/MiWMdsdNXG3TcwrijMCVVu5ygWs38CHqqgCLVZYXyF+Lvxrg==
+	t=1797260892;
+	b=Eyfm9ThsKqWkz++dZo1sgEZV6pjb9A6xEHYzdROiISn28RsRS4W7iH3m4C5q/xHGKkEn
+	 O/PWwjrDIq2GMKg9mUxxNFp0Jn/zE0raJpv4ysuOBzGJN5unC4WdCbFTX6yvOAB/kvvbX
+	 +sMXUGOp4GE9KfucDJSWfiFUk9e0vWfAwUJKCXzwQy9ksFVjtWS3WtNCfGj36Slf3u9UI
+	 x16PzbSkAGCvsD7mgXHWOBFKwC6u6HDiRtyLEtoV93cU2HOWxHI2nqVmV6hCh3F7SPcyE
+	 s/6Uljl5eQQ1erz/v5v/smmBI8+YDhI7gSq7/wxya/qSezbEXzmIHtMezCji5IOCwIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260892;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k3kCalC5/mTRLxuuo+EV/kr63VyJ+T30edytJmo+A2M=;
-	b=ify6X+xn8xT+nYhgVwWomBBfBUOFBy0TdDKgK4rXFRUYffLsJ1AACOG6Sfr4kTGCOg6k
-	 izi88FnYE9B4Xh8W7oYHq9xuxhxXtNYuILMxp6G8l/R+rM6Q/lvZlCrtQM2DlXIT/Zayr
-	 4ZT/cqGGneSy+6iugVv0bgwX0itiZd5ltslzeXCRZpApF1qituV79YqL000p/HZWMNJtG
-	 To5xMMNDR/ZPxyGGk29YzyiWzIV1POTcJ3lav8V5ETSb1B8NXIDnKIyh991bXqrBMMf7H
-	 IbyeSgZzY2WyFBkKcWLQSbCjaOjgZDmkWZXKsQvFO21gY0AKEwZ0kvp8EDV3jQq5a/Q==
+	bh=ymID8oqHCFAIWyYfqk6ucVD1Jsgmc6jMBtt8WzDyRFw=;
+	b=eqhCx4hUFKDjVuQuvatd9bfoDmjfN656QbxBVyUylpNDXdrDvaQQ24KY0N9ojTkaV7gd
+	 uzERTomDXmv5HHVR4uDpmfLll3DC6GHAKILWah8GNr5uo3v6KkMMtMmsEJ2KBlruCQy+6
+	 W08odIjujYPbMwNt98J9wNFjzd6TUx/BZ030N03mtjMNY20qrIe96FPzn7HwxHLpmr1WU
+	 qBfpvW0o4ghgKeog/ZkBfU9gk709CYkVWe0k/XiUEkgXwTsR6qeRYp4Simtfd8qX5ET4m
+	 3bBW4qIi9lqPcbLEY5x6orctVCZuWhO4s1mDbzprljIJhl7lXIBYwmxvQ9kWMgsV0KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bqulhagq;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyiZmqS2;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46096606A31D;
-	Mon, 14 Dec 2026 15:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46096606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AB64606A6A7;
+	Mon, 14 Dec 2026 15:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB64606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bqulhagq
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyiZmqS2
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E2D90143D;
-	Mon, 14 Dec 2026 07:08:04 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1905143D;
+	Mon, 14 Dec 2026 07:08:08 -0800 (PST)
 Received: from e142021.fritz.box (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 09EC73F632;
-	Mon, 14 Dec 2026 07:08:03 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0323E3F632;
+	Mon, 14 Dec 2026 07:08:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797260887; bh=+mY3b2bhJc7Wt6GheJ+F/8yKgJTgFImvY3o3V7m0rS4=;
+	t=1797260891; bh=eXLo4l00IuxcldPkqFxylRH7Wps8yF41ZAkJADgaRHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bqulhagq+V0yAZL/VjzZHxtbJ9HJvSf4hXWtszRVzki0bHj0+Nb+ZrsUT0B7nIYDG
-	 ZHACQI7zARO4EWZsKnV/0DxiPL+DpKkCf8/7BgLS9vWya1YpoB57gvN2HfoDKFMy/l
-	 NXNY2C91GpSzhCDlRSW4w78uPMiLGAWXwZ8qUUwc=
+	b=GyiZmqS2fSx43lkp7PJWoKJSsIEahyKoYgV2fonE6M5Kn5zTU3Pt3peOf5KP38E76
+	 5IJp8oi3pfJqYWc0Yi/KT1QNx5d1gmjjPnvKGJ0S53Ag0HXiPi8TiGvmBoTYVQRkz7
+	 OrVaPwbnkt84e3q1Am51mtKJdkq/VDHPbRP8tpyA=
 From: Andre Przywara <andre.przywara@arm.com>
 To: Mark Rutland <mark.rutland@arm.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Salman Nabi <salman.nabi@arm.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org
-Subject: [PATCH v6 5/6] firmware: smccc: lfa: Register DT interrupt
-Date: Mon, 14 Dec 2026 16:07:32 +0100
-Message-ID: <20261214150734.984329-6-andre.przywara@arm.com>
+Subject: [PATCH v6 6/6] firmware: smccc: lfa: add sysfs ABI documentation
+Date: Mon, 14 Dec 2026 16:07:33 +0100
+Message-ID: <20261214150734.984329-7-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214150734.984329-1-andre.przywara@arm.com>
 References: <20261214150734.984329-1-andre.przywara@arm.com>
@@ -76,108 +76,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Arm Live Firmware Activation spec describes an asynchronous
-notification mechanism, where the platform can notify the host OS about
-newly pending image updates.
-In the absence of the ACPI notification mechanism also a simple
-devicetree node can describe an interrupt.
-
-Add code to find the respective DT node and register the specified
-interrupt, to trigger the activation if needed.
+Document the sysfs attribute files as exported by the LFA driver.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 ---
- drivers/firmware/smccc/lfa_fw.c | 43 +++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+ Documentation/ABI/testing/sysfs-firmware-lfa | 106 +++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-firmware-lfa
 
-diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
-index 067747c3a320c..4951e28bfd4fd 100644
---- a/drivers/firmware/smccc/lfa_fw.c
-+++ b/drivers/firmware/smccc/lfa_fw.c
-@@ -42,12 +42,15 @@
- #include <linux/delay.h>
- #include <linux/fs.h>
- #include <linux/init.h>
-+#include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/kobject.h>
- #include <linux/ktime.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/nmi.h>
-+#include <linux/of.h>
-+#include <linux/of_irq.h>
- #include <linux/psci.h>
- #include <linux/rwsem.h>
- #include <linux/stop_machine.h>
-@@ -183,6 +186,7 @@ static struct kset *lfa_kset;
- static struct workqueue_struct *fw_comps_update_wq;
- static struct work_struct fw_comps_update_work;
- static struct attribute *component_default_attrs[LFA_ATTR_NR_ATTRS + 1];
-+static unsigned int lfa_irq;
- 
- /*
-  * A successful component activation might change the number of available
-@@ -1074,6 +1078,37 @@ static void lfa_remove_acpi(struct device *dev)
- }
- #endif
- 
-+static irqreturn_t lfa_irq_handler_thread(int irq, void *dev_id)
-+{
-+	activate_pending_components();
+diff --git a/Documentation/ABI/testing/sysfs-firmware-lfa b/Documentation/ABI/testing/sysfs-firmware-lfa
+new file mode 100644
+index 0000000000000..4e93a1aea91f7
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-firmware-lfa
+@@ -0,0 +1,106 @@
++What:		/sys/firmware/lfa
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		The Arm Live Firmware Activation (LFA) spec describes an
++		interface between platform firmware (an agent) and any user
++		on the non-secure side (like the Linux kernel) to activate
++		pending firmware updates at runtime. The actual firmware
++		update would be provided independently (out-of-band, or
++		via any existing explicit firmware update mechanism), then,
++		if supported, can be activated immediately, without rebooting
++		the system.
++		This directory contains one subdirectory for each of the LFA
++		capable firmware components supported by the agent, identified
++		by its UUID. Within each directory, the same set of sysfs files
++		provides access to the properties and actions for this
++		particular firmware component.
 +
-+	return IRQ_HANDLED;
-+}
++What:		/sys/firmware/lfa/<UUID>/activate
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(WO) Write a boolean 'true' value to trigger the
++		activation of that firmware component. An update must be
++		pending for this to be successful.
 +
-+static int lfa_register_dt(struct device *dev)
-+{
-+	struct device_node *np;
-+	int ret;
++What:		/sys/firmware/lfa/<UUID>/activation_capable
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) A boolean value to show whether this firmware component is
++		capable of being activated.
 +
-+	np = of_find_compatible_node(NULL, NULL, "arm,lfa");
-+	if (!np)
-+		return -ENODEV;
++What:		/sys/firmware/lfa/<UUID>/activation_pending
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) A boolean value to show whether this firmware component
++		has an updated image ready to be activated.
 +
-+	lfa_irq = irq_of_parse_and_map(np, 0);
-+	of_node_put(np);
-+	if (!lfa_irq)
-+		return -ENODEV;
++What:		/sys/firmware/lfa/<UUID>/auto_activate
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RW) Write a boolean 'true' value to allow this firmware
++		component to be automatically activated once a new firmware
++		update becomes available ("pending"). This depends on a working
++		notification scheme, for instance via an ACPI notification
++		or an interrupt to notify the kernel.
 +
-+	ret = request_threaded_irq(lfa_irq, NULL, lfa_irq_handler_thread,
-+				   IRQF_ONESHOT, NULL, NULL);
-+	if (ret) {
-+		irq_dispose_mapping(lfa_irq);
-+		lfa_irq = 0;
-+	}
++What:		/sys/firmware/lfa/<UUID>/cancel
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(WO) Write a boolean 'true' value to cancel a recently
++		triggered activation, if that has not finished yet.
 +
-+	return ret;
-+}
++What:		/sys/firmware/lfa/<UUID>/cpu_rendezvous
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) A boolean value to show whether this component requires
++		a CPU rendezvous in firmware to be activated. If true, this
++		means all CPUs will enter the firmware during the activation
++		process, so will not be able to execute kernel code or
++		handle interrupts for a brief moment.
 +
- static bool lfa_smccc_has_all_functions(void)
- {
- 	struct arm_smccc_1_2_regs regs = { 0 }, res;
-@@ -1150,6 +1185,10 @@ static int lfa_smccc_probe(struct arm_smccc_device *sdev)
- 		err = lfa_register_acpi(&sdev->dev);
- 		if (!err)
- 			pr_info("registered LFA ACPI notification\n");
-+	} else {
-+		err = lfa_register_dt(&sdev->dev);
-+		if (!err)
-+			pr_info("registered LFA DT notification interrupt\n");
- 	}
- 
- 	/*
-@@ -1171,6 +1210,10 @@ static void lfa_smccc_remove(struct arm_smccc_device *sdev)
- {
- 	if (!acpi_disabled)
- 		lfa_remove_acpi(&sdev->dev);
-+	if (lfa_irq) {
-+		free_irq(lfa_irq, NULL);
-+		irq_dispose_mapping(lfa_irq);
-+	}
- 	clean_fw_components_tree();
- 	flush_workqueue(fw_comps_update_wq);
- 	destroy_workqueue(fw_comps_update_wq);
++What:		/sys/firmware/lfa/<UUID>/current_version
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) Shows the currently running version of that firmware
++		component, as reported by the agent (if supported).
++
++What:		/sys/firmware/lfa/<UUID>/force_cpu_rendezvous
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RW) Write a boolean 'true' value to force whether the kernel
++		will perform a CPU rendezvous during activation. This has no
++		effect if the firmware already *requires* a CPU rendezvous.
++		Firmware components might provide services to the kernel, at
++		which point is might be unsafe to continue running the kernel
++		while the activation is performed. Sending all CPUs into
++		firmware provides the safest option for the kernel. If you know
++		for certain that there are no services provides by that
++		component or the firmware component can handle requests during
++		the activation, you can write a 0 in here to avoid the brief
++		kernel downtime.
++
++What:		/sys/firmware/lfa/<UUID>/may_reset_cpu
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) A boolean value to show whether this firmware component
++		requires a CPU reset during the activation.
++		Currently this type of firmware component is not supported by
++		the kernel driver, as we cannot handle a CPU reset.
++
++What:		/sys/firmware/lfa/<UUID>/pending_version
++Date:		May 2026
++Contact:	Andre Przywara <andre.przywara@arm.com>
++Description:
++		(RO) Shows the version number of a pending firmware update
++		image, as reported by the LFA agent (if supported).
++		If not update image is provided, this returns zero bytes.
 -- 
 2.43.0
 
