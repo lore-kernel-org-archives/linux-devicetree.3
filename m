@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239003;
-	b=vRq1taPMX01lPe2A2Mg3Ufsin3wnJ2iPWBjiwuKyrBFZg/mz8jazp+cpInoUaY+WYoAR
-	 b/M0kmhitNOp6rY8dNydKEhPI+tigm/7d3KLbCfC/mYf7XSw5p6g3DRTNSu7To+nhBJc5
-	 WsYOftrQz/KGBH3zvmyieytvqaPPUOdJllL8kQrFGdQ9BGdknqVp+faTPaXBntoFBTPk+
-	 IX2AmpC7hBeDqvOIkzsG7mCYQJPgD7y/1HnsHWtL/FqSPbdr3h1ZuUBJNDCit2fZEcEsM
-	 7fQWfk74LUCJ+ABYzRmQ7c0ClJoXZaejG552AbkODFVXvLyv7SFN1uKpd0QkrGLgH2A==
+	t=1797239155;
+	b=Q0T5m7THSvcgiLGGKGFS97KL/O4kcmU8emt0wMKUNNGcw+quFZ0SHDpRbQWe1TTxrjrj
+	 AdjcCdqjFijcOmK7xy0cI9b0BC7vvDrs6rnRCkVh5tg9XR8oOyK/lB3Zds4Dtmw99sv8d
+	 lGjpyq1scfBhzpFiLgCTnrrwRjMJxxdq804xaJvzKe3naybBNxb2D5jBwLOCGCVNPepYM
+	 AaE9sqOwav+BHJd1fKwvPy3vyrfTs1pr0CAILv8rd1DBhZvnquO7CsCjv/v1R4qtWTEwm
+	 +m6OEfOiNE5TaC8PAsgdMTCi8E93x0MJn358Nb2PTx1z2miEUS1W+TX1zYTuNcT2EKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239003;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fD4suG9oWa/AcRdKfJgdGM5zEUV67LtPVp1qkWDppyQ=;
-	b=tl2zokue36j2RAbn70EksIs/DYQ5XUCv8iyDNn3qirIekBj6cTsowe8zeI3MHIPG8Rho
-	 mNGGZO7HZ/bu9WX9wJ268L/tFaunYd7OEMdby4n5YR9zYfQ/w2bjmEbYq2ZifUkFrkjc8
-	 ky6C3GNu7Xj60ToxbZidlWLOah1BlvOBjUnNnfsBfjXSWlVSibTcZLVmdmL6L0whz1KTn
-	 KpVUk3lYUF3cTTzcT3lukOEr7Kj9h5a5Yr7ExY4I3bPaHNkDpJZqUeWZ3120jFK/Y3YUG
-	 813FqmZvK8LWsro2rUwxVZj1jeMUewhOIsaQ5NP4HVlDknOZeF8rWnRwnspr7RRTHZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239155;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=CB2wuJ8Xbh/i1iE/zM0XfyO1+9Mat2W/8EzDTxcAce8=;
+	b=0GDHxYaHm8FI8f23Tz3PAvAm9T6A/fZCNo8dR9h7j9jHcC74qlsDc0fHrPa6f+H+Wrtb
+	 7K2vVHSGoKaj05JHnACPjUZgKbUowwGZyXv9iaDFm2/NXOHpg8ZLK7162vqN8T48gQizs
+	 x/4KjSlPXg+STSPdGZeYJpVbm0EoGEv1BvM4/yuvhud6sj/dKBKsQE7kjNyC1kgkzq6xL
+	 1uKb/8WrESakbtexvZ/wlU3z4q1eZWK7dfIufdQjnsy2ePYeUE7nVfewK/c1tyzZWNF4T
+	 ynvNgWdKYZdnPjlwwZTgD7jCxI10i+TnZ4srEiycVgb9Nw3rzkoP35NhtdAvJXNB16g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vYIwqbD2;
-	arc=none smtp.remote-ip=95.215.58.242
-Received: from mta1.migadu.com (out-242.mta1.migadu.com [95.215.58.242])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdwlNegH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSYhBvAy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B4F606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:03:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B4F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC0B606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:05:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CC0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vYIwqbD2
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fKiSXFK7+JOOro+nc99jz8SHU7xbFu2XFBt7nP8GuQg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797239001; v=1; x=1797843801;
- b=vYIwqbD2prX69ZX3qSMsTnxhKDM82ELIYJ8TTKp7z9AplF7xz647APh8X4BEamiXS2DMbw9/
- W+ds8DzAk/PdVGzwcfbJosTw1vkLIyRKvPRH0eagGIjdogB2Z4IbU8Vm631YnHdOa00qtDmKv3k
- VcdnxObMKTTuj3sSBrDOpaCA=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 024b5006e77e2c52;
-	Mon, 14 Dec 2026 09:03:21 +0000
-X-Mizu-Trace-ID: 024b5006e77e2c52
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 17:03:10 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261214164925.b452@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <sashiko-outbox-267092@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdwlNegH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSYhBvAy
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8vgGg2988415
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:05:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	CB2wuJ8Xbh/i1iE/zM0XfyO1+9Mat2W/8EzDTxcAce8=; b=LdwlNegH03RasO0P
+	ptSeNCX1m4d7EimBjnBRbakm7EAsHheK4aIp06aO2T13ojgMymVL3xnaRD8D09sT
+	OhHd4hLf8yO2Ab4zr7aSmtu5yI7ZLNGBwyGaU8mg0fENuOgpSN39ueeSi83wzC+p
+	nOl1m++SeQQMRWUemO0tt43tH0lkR203DfDLd034SJj9n7sf1b0ZYpJiZBKy3iGE
+	tkWaXiT9odPLAcQkPQY492UbccmueURQtRqoXbNECkhKREYtZiWTjtD1RdqCIUP1
+	J7Is4vwGDH62/F8MNWdxmkSePRSPozeXJ5F7ivmE06PmzkfhIQUzxNofgsQdOpiF
+	rDgOyQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd9811y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:05:54 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b036d5778so7247985a.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 01:05:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797239153; x=1797843953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CB2wuJ8Xbh/i1iE/zM0XfyO1+9Mat2W/8EzDTxcAce8=;
+        b=MSYhBvAy2ODwF2AniQMxGzoxy0oR8oMKJu/LdZlZTpE5vwOQ0OsEwRPC1hrZZnUaj+
+         p+GpJkwL34ymG43KTZ+GI5FpE0wJDE16lJ075mi0QJ0jalQTq+1YSgoQp7tKOnDpr9Ge
+         pANUgxLOjFafJ9zWz7vBV/ba/I2cjXIZdOqgmJ9uteh8sVfNUGdZsJK5hrIUzG2HTuZ2
+         bY2k+mCeq4NTQHlJIfVwKKxIDjnaF69VD1DfedItVh1JxBiEtHxOThbCBv0OStAQHnSA
+         XRKmyE4yjIfsMOBc94/CJfQvQaA1suh8OZglF9qXqLEK4j2DQdT0ULPZeKfJ9FmoIoVt
+         oXCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797239153; x=1797843953;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CB2wuJ8Xbh/i1iE/zM0XfyO1+9Mat2W/8EzDTxcAce8=;
+        b=POsVbutdkKMZfRedFs14zM5RoWVf8CsAbNAtSigS1TsbAlLQ4/U24gqsE4Kg6x97gJ
+         0QUPs9kLBES7PJcOMl2P3qCF9NQ6quOPWHik3kksc+umv5LrwSDIZdcFT02jyfpvzIKC
+         Jp9kZHpj97Qo0q7SZyrYbG5q+sVwMjcR0VNG/xWJiCZyH4TF+Sni/IKhcr9JF8fDHhGG
+         4Vl0Ycz71vQoHGZyKKPF7I5PHM66PHHxaUmLsSNSuIcGQiQEFwfl/McfnEQQpndwUliK
+         DcK7RU9mWSpZ238k5k7NofbLsp39PHvq96Uz2TrmA/CO/IYHM6gEyrU2L1a9vt/kPjp4
+         hV6Q==
+X-Forwarded-Encrypted: i=1; AL+hErH3VLMWQ+JZm+SfbDLOjOTldOj8IT2H5I464piyB3zXbeaminXy19gG6g/+3ubvpdvUmvQwdKTUv6jo@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcCBNk91mqn86VlGjfiMSLe4Ig7htOcrhaVdmV84/mJmMgwd1u
+	0bIqdNBQZyienGqBcyWpN2njCmMOYS38lu2kRKk/XWwZ3QggbM/Dvp9eKz2mQNsynrL4kYTv/3u
+	xwkYVe81PRlAviy0NFsw2hu9mMgwRbtGE9SP3OBESpAWGoV3MxNnszZ8k7YEgU2Ly
+X-Gm-Gg: AZFdTZdN4Ylip1+ikwXMeKBRLr9rKBJPWp3u6ktnowuCS11wcAagEzujPzinXeC5yBX
+	uCXqJfqKhfo34WQhVjyRtm3mnc/0aK4QPkYY42naZTqV9TpAOrx03oYeKPu1hHiiYSC49+KsTUK
+	h2olc6UvmGuj0JJ2UYFw6GpwHWfCy/ZoJAAwU4J4zKix2gXc5Cxecoz1XYiRV9RHRJBF/DQ7UIH
+	7ktSwS//rBMrYnOVTj3kjneE9+T8Ig3K385NeTlMMKkjyGT+JgzQKXg+/HChiuEu4VslbBpaB0h
+	JLWwZuQ71ev2iYnlTVjkZvnO44LYD+XGn8P633vm4ApXBN1jpzWjTTA2Xqitx0kZZHhrhKr3lGG
+	oxCtysOyI14eFRk/zRgTTsrvgT4+y84h9hXrDeaXTes/nUQe/h8uSqFDhQPQpgvDyZkMYcmo=
+X-Received: by 2002:a05:620a:561b:b0:94c:9c7c:ab5c with SMTP id af79cd13be357-94c9c7cabaemr183133985a.6.1797239153080;
+        Mon, 14 Dec 2026 01:05:53 -0800 (PST)
+X-Received: by 2002:a05:620a:561b:b0:94c:9c7c:ab5c with SMTP id af79cd13be357-94c9c7cabaemr183128385a.6.1797239152499;
+        Mon, 14 Dec 2026 01:05:52 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e0f148fsm1920212a12.28.2026.12.14.01.05.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:05:51 -0800 (PST)
+Message-ID: <e9602a66-914d-4144-aa76-97fd0d9826f7@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 10:05:47 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,192 +115,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-267092@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at
+ runtime
+To: Krzysztof Kozlowski <krzk@kernel.org>, Yong Zhang <zy349931@163.com>,
+        robin.clark@oss.qualcomm.com, lumag@kernel.org, andersson@kernel.org,
+        konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
+        jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+        airlied@gmail.com, simona@ffwll.ch, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261213232043.9933-1-zy349931@163.com>
+ <c115e689-f39a-4a7c-951a-37a8906b2726@kernel.org>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <c115e689-f39a-4a7c-951a-37a8906b2726@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fb172 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=yVgkzcpbXMcUTM2A3iIA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-GUID: O9n9uIj-P1GJ6zDcomCttAYgkTIGGlr_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNSBTYWx0ZWRfX0Hc2E9E6cRRj
+ pWF19Ad4fAWMwcn3PmeVbs0+A2ez8nnqVt9nnZLpuPlaStvO/9Ae7KmBGi7LpBbxxcvcV6t2x1s
+ 5Sy7cEDwL908WP/aJ01tpWqe1OxEDTnnIRdrAlv8fnJiIYvi8LrEyDi3fLS6eQ4kKuTeJYTnQyN
+ HLiqHDrmNaiTg139aMiPHRgCJyXGu/LEo6PIBgPICdaiqEy4iTsVWdmnHgrrMBb1VYDNfn1xKki
+ C9F20WlYgt03pgnsCjYcr0/17p1YxfP4442nmsuOoIMzSlGmZbx6+hxSOaVoibwKuZONO/a+YQp
+ vQki0UpVqfvvXcrVTqm39QzeGHGglZ6rM2tse/zkTTJyA89b7yamSGDBsmCxIOh6uN8rBv334RB
+ VRXMGJk8xgMC7tMytw0qZWvBupdd90qmNrteTWtXqL0nrKfCY8yhYH4+7P7f2vLNiDD2MYa7pR0
+ ajxJHfRdowlm6/xHPeQ==
+X-Proofpoint-ORIG-GUID: O9n9uIj-P1GJ6zDcomCttAYgkTIGGlr_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNSBTYWx0ZWRfX2YBcIhlwm56Z
+ vo82VRWySylBO7Nf/LqlMzBPhm8fSJyKauAVTK/D/Hp46Cl5iBMQMBRbXUIgsdn3zMFJdWYxiCy
+ ADOPOqgQEbB3xjmVt5pQJeYoLLHtOjA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140035
 
-Hi sashiko-bot,
+On 12/14/26 9:51 AM, Krzysztof Kozlowski wrote:
+> On 14/12/2026 00:20, Yong Zhang wrote:
+>> This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
+>> PLLs at runtime instead of through assigned-clock-parents, which are
+>> applied at probe time while the PLLs are not running.
+>>
+>> Patch 1 moves the reparenting into the DSI driver, after the PHY has been
+>> enabled.  The link clocks are not enabled yet at that point, so the
+>> driver prepares the PLLs around the mux update and the rate changes and
+>> drops the reference afterwards; the link clock enable takes its own
+>> reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
+>> the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
+>> PHY PLL clocks.
+>>
+>> The clocks are fetched optionally, so platforms that still assign the
+>> parents in DT are not affected.  The new DT requires a kernel with the
+>> runtime reparenting; the DTB and the kernel are shipped together.
+>>
+>> The dsi-controller binding update that allows the additional clocks was
+>> posted separately.
+>>
+>> Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
+>> work, and no RCG update or PLL lock failure is logged.
+>>
+>> Yong Zhang (2):
+>>   drm/msm/dsi: reparent the DISPCC link clocks at runtime
+>>   arm64: dts: qcom: reparent the DSI link clocks at runtime
+> 
+> NAK to all patches from you till you slow down and read the docs or
+> tutorials how to submit patches upstream.
 
-On Sun, Dec 13, 2026 at 05:34:03PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] hwmon: rp1-adc: precision loss from integer mV truncation in
->   rp1_adc_read()
-> - [Medium] hwmon: rp1-adc: missing RP1_ADC_CS_READY wait in hw_init()
->   and read()
-> - [Low] hwmon: rp1-adc: missing ADC and temp sensor disable on suspend
->   and teardown
-> - [Low] hwmon: rp1-adc: use pm_sleep_ptr() instead of pm_ptr() for
->   rp1_adc_pm_ops
-> --
-> 
-> commit e76205717117c771a43ece61b38edb92b92b6b21
-> Author: Stanimir Varbanov <svarbanov@suse.de>
-> 
-> hwmon: Add Raspberry Pi RP1 ADC driver
-> 
-> This commit adds a hwmon driver for the 12-bit SAR ADC and internal
-> temperature sensor in the Raspberry Pi RP1 I/O controller, along with its
-> Kconfig/Makefile wiring, documentation, and MAINTAINERS entries.
-> 
-> > diff --git a/drivers/hwmon/rp1-adc.c b/drivers/hwmon/rp1-adc.c
-> > new file mode 100644
-> > index 0000000000000..251d8ef968d1e
-> > --- /dev/null
-> > +++ b/drivers/hwmon/rp1-adc.c
-> > @@ -0,0 +1,243 @@
-> 
-> [ ... ]
-> 
-> > +static int rp1_adc_read(struct rp1_adc_data *rp1, int channel, int *mv)
-> > +{
-> > +	u32 regval;
-> > +	int ret;
-> > +
-> > +	writel(RP1_ADC_CS_AINSEL_MASK << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_CLR + RP1_ADC_CS);
-> > +	writel(channel << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +	writel(RP1_ADC_CS_START_ONCE,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +
-> > +	ret = readl_poll_timeout(rp1->base + RP1_ADC_CS, regval,
-> > +				 regval & RP1_ADC_CS_READY, 10, 1000);
-> > +	if (ret)
-> > +		return ret;
-> 
-> [Severity: Medium]
-> Should rp1_adc_read() and rp1_adc_hw_init() wait for RP1_ADC_CS_READY
-> before starting a conversion?
-> 
-> rp1_adc_hw_init() enables the block and returns without polling
-> RP1_ADC_CS_READY, and rp1_adc_read() reprograms AINSEL and asserts
-> RP1_ADC_CS_START_ONCE without checking that the ADC is idle.  If a read
-> runs right after probe or resume, or after an earlier read timed out while
-> a conversion was still in flight, START_ONCE can be ignored or disturb the
-> active conversion, causing rp1_adc_read() to return a stale or
-> wrong-channel reading from RP1_ADC_RESULT.
-> 
-> Polling RP1_ADC_CS_READY in rp1_adc_hw_init() (propagating any timeout
-> from probe and resume) and before programming AINSEL in rp1_adc_read()
-> would ensure the ADC is ready before each conversion.
+Likewise Yong, I'm dropping all of your patches from my review
+queue. Please have your LLM read the documentation thoroughly
+and have it scan the last 10'000 messages on linux-arm-msm to
+adjust its behavior accordingly
 
-The RP2040 ADC has the same registers, and its datasheet [1] (4.9.2)
-says READY goes high a few cycles after CS.EN is set. v3 will poll it
-once in rp1_adc_hw_init() and return the timeout from probe and resume.
+Konrad
 
-But rp1_adc_read() does not need it. Every read ends with READY set, and
-a conversion takes about 2 us, so READY is only low at the start of a 
-read if the ADC is stuck.
-
-[1] https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
-
-> 
-> [ ... ]
-> 
-> > +	regval = readl(rp1->base + RP1_ADC_RESULT);
-> > +	*mv = rp1->vref_mv * regval / RP1_ADC_RAW_MAX;
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int rp1_adc_read_temp(struct rp1_adc_data *rp1, long *val)
-> > +{
-> > +	int ret, mv;
-> > +
-> > +	writel(RP1_ADC_CS_TS_EN, rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +
-> > +	ret = rp1_adc_read(rp1, RP1_ADC_TEMP_CHAN, &mv);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/* T = 27 - (ADC_voltage - 0.706)/0.001721 */
-> > +	*val = 27000 - DIV_S64_ROUND_CLOSEST((s64)(mv - 706) * 1000000, 1721);
-> > +
-> > +	return 0;
-> > +}
-> 
-> [Severity: Medium]
-> Does truncating the ADC result to integer millivolts in rp1_adc_read()
-> introduce avoidable error in temp1_input and in[0-3]_input?
-> 
-> Because the temperature sensor slope is -1.721 mV/C, up to 1 mV of
-> downward truncation becomes up to +581 mC of upward bias on temp1_input.
-> At 3.3 V vref, 1 ADC LSB is 0.806 mV, so adjacent 12-bit codes collapse to
-> the same millivolt value (for example, raw codes 875 and 876 both truncate
-> to 705 mV and report 27581 mC instead of 27507 mC and 27038 mC).
-> 
-> Keeping vref in microvolts from devm_regulator_get_enable_read_voltage()
-> in rp1_adc_probe() and scaling in microvolts with 64-bit rounded division
-> would preserve the full 12-bit resolution for temperature and remove the
-> downward bias on voltage inputs.
-
-Right, for example raw values 875 and 876 both give 705 mV. v3 will
-keep vref in microvolts and round instead of truncating.
- 
-> [ ... ]
-> 
-> > +	rp1_adc_hw_init(rp1);
-> > +
-> > +	hwmon = devm_hwmon_device_register_with_info(dev, "rp1_adc", rp1,
-> > +						     &rp1_adc_chip_info, NULL);
-> > +	return PTR_ERR_OR_ZERO(hwmon);
-> > +}
-> > +
-> > +static int rp1_adc_suspend(struct device *dev)
-> > +{
-> > +	struct rp1_adc_data *rp1 = dev_get_drvdata(dev);
-> > +
-> > +	clk_disable_unprepare(rp1->clk);
-> > +
-> > +	return 0;
-> > +}
-> 
-> [Severity: Low]
-> Should RP1_ADC_CS_EN and RP1_ADC_CS_TS_EN be cleared on teardown and
-> suspend?
-> 
-> rp1_adc_probe() enables the ADC block via rp1_adc_hw_init() without
-> registering a devm cleanup action, and rp1_adc_read_temp() sets
-> RP1_ADC_CS_TS_EN without ever clearing it.  In rp1_adc_suspend(), gating
-> rp1->clk without first clearing RP1_ADC_CS leaves the analog ADC and
-> temperature sensor bias circuitry powered when RP1 is not powered off, and
-> the same happens on driver unbind or if hwmon registration fails.
-> 
-> Registering a devm_add_action_or_reset() callback right after
-> rp1_adc_hw_init() to write 0 to RP1_ADC_CS, and clearing RP1_ADC_CS in
-> rp1_adc_suspend() before disabling the clock, would power down the analog
-> block cleanly.
-
-Yes, v3 will clear CS in suspend before gating the clock, and on unbind
-through a devm action.
-
-> 
-> [ ... ]
-> 
-> > +static DEFINE_SIMPLE_DEV_PM_OPS(rp1_adc_pm_ops, rp1_adc_suspend, rp1_adc_resume);
-> 
-> [ ... ]
-> 
-> > +static struct platform_driver rp1_adc_driver = {
-> > +	.probe = rp1_adc_probe,
-> > +	.driver = {
-> > +		.name = "rp1-adc",
-> > +		.of_match_table = rp1_adc_match_table,
-> > +		.pm = pm_ptr(&rp1_adc_pm_ops),
-> > +	},
-> > +};
-> 
-> [Severity: Low]
-> Should this use pm_sleep_ptr(&rp1_adc_pm_ops) instead of pm_ptr()?
-> 
-> DEFINE_SIMPLE_DEV_PM_OPS() only populates system sleep callbacks gated on
-> CONFIG_PM_SLEEP, so with CONFIG_PM=y and CONFIG_PM_SLEEP=n, pm_ptr() keeps
-> an all-NULL rp1_adc_pm_ops struct referenced and prevents dead-code
-> elimination.
-
-Good catch, will switch to pm_sleep_ptr().
-
--- 
-Cheers,
-Cheng-Yang
