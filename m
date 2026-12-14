@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249542;
-	b=E8uuD38jMwDaaJbPfs9WMzb/thGosngIuvFAesE8FNr9+v153WtutHaZxkssGaglvQKN
-	 GZc2C+lR9i9UBsrW10xaXQuafsAuIpkPP08w8eaZ811HXksXcLCCaqYJREZTIvw7PRovA
-	 lIm9qyNBE7mkiq3YD5LlFfYXnbhaPHXN6WRnPWMPoniW7sjT0KbN/DfkXteDDw3ZxKO9t
-	 +a4UP0Xu/9XWY90UH4FqsABUIGNYOg7dZyFzXvn4fXNqRJK4cLD7LEm6qN1GO9fyHrvzy
-	 NDJAA1VrKnwxmbsyvpxyH+C7SCmfZqqwOWJux98MTnoNxAPjZKswvtc9tAaooIXAKkg==
+	t=1797249549;
+	b=YJqdlP7nRexPmDRwE3Q1mKBYnS8DMH8nP4lRMwl7jW/DBX6TvehR1NJhayUPP3GZSM3p
+	 KgHRXMKkvlkXHwZ6fKciCYqfXDoqeglDSEvuBExm+fl0m0GhOTPHntq+oUtvR8y6L+y0r
+	 HDFc2vuXm9nCGqAlhlO6XVPJQy+pYBpwy2XWwaTIIhl2dYctAo+izpMulzV/b0/fQ6CCa
+	 dUYsf2NPT1bgvrDjYbL34xyBYuq9CsdLJw1LWKN+xpvkZBJ+FLURYfV0WeYkzD92ifM1s
+	 3TrRwB5vyEmZ7RTqO7P6aDDCP9t3LkwrcJKXu+623QnVUEz4vpOdv0epI8zRu21yuAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249542;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tJSbk1bM8sOc1BHB2PSeIG/2p5qbD1/8WxGx1Wn4wTQ=;
-	b=FJ8hahQiUd7rcTf9oH2t/5mv6gv/JlGTWM9URviYPMbgRijaZSF76y4lgUd1ct1WfbTj
-	 6q/fHd8ahR4ssoapEN+fzugD89gv7UOHzDeDOBc2E7l2QSMMdepl17T7xvVscyhhQm/Di
-	 OIsGmJYEZ1QBDcBzQjVASANqbHP28SUKHPGUD0/SgsYY9+pPcHNGYC4HraICQAaDObxbw
-	 Q8x4y0YYaflv51yu6crb9zhRNbJQ+/pRZR1OHa5471oEsbTbmzT0LgZJTcDv3HHeNopEg
-	 Bybsm9pLsNh7CyaqyMIIt5EmyrbtRBdh3YNMc0DFE7YqgW0D2K/hdYbSBo6+Sbxz+Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249549;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kwZxBVgFeCKmPriMQDJvercigdr//X6gjSyi0UlVJnU=;
+	b=CDXUBj/g5tuodGPtezQelX9QQoUt/88L45niFT1eO723gVnXYFhtii0uVWDsHCVtSIwr
+	 245+D3EtEqYTWp145gXKkNQ3iB22YQ9shP5AEiMkf53J48BtUfhrWua8h8KmdFvTpf6jO
+	 6diq6jcPfIK53Iiry6VdE6atKaqf6cb8uRvWe7IQ1DBHs+5DvJoUlZYh8LRkDYJBjQPSG
+	 andYY1NsMINwJsvePmxdps09FM/Mn1jIwvgxU5TiQn5q9Bp8m/IV3YkzQvM4BLEEB/0Eh
+	 jkqq2ouAkENNEH4Ao00gO1ex4nJN8biRq3AmjWPu8A3yyAkZguhvsNOpGPDgBYFCvtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NL++Qx1B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=oKhJWqJX;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874F2606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F22A606A327;
+	Mon, 14 Dec 2026 11:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F22A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NL++Qx1B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB2D1F01563;
-	Mon, 14 Dec 2026 11:59:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249542;
-	bh=tJSbk1bM8sOc1BHB2PSeIG/2p5qbD1/8WxGx1Wn4wTQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NL++Qx1BTHtzRkBLp2ux3/5sT/OpChuLYI8RIe1xWDuD0SQIRtZ1ovekPb/vp+pDb
-	 SPSmMuRRrEhLMOsZo8mJkXdoueWVEpyowicVOXWEjsZkVnULktYs+3n7n1lhWzl9zb
-	 kAyW5Y2J8JkzPNUtfMNxu3Zs9Kr7o6D7Raqu4geYG/zvfWVRmmz2l8Ko0ZcmbQ7i0m
-	 C3t/6fPbjagyx8NKEbQ3Ne+tnjJsT0pPLmEazlRM7O7pu96dkYE5Z5bf3MTQWxWpdf
-	 +R4ryFK+wr18B3fROrm0KhofKBEy9/Fw/LtKzY8D6arIzbtZsUAXxOJaYqNkuQof3Z
-	 HS32Zu/AzdpMQ==
-Message-ID: <sashiko-outbox-268494@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Cercueil" <paul.cercueil@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214114339.83862-2-paul.cercueil@bootlin.com>
-References: <20261214114339.83862-1-paul.cercueil@bootlin.com>
- <20261214114339.83862-2-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=oKhJWqJX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797249547;
+	bh=mFA+F7G7zaSrzurFR52P5paM2RVtqlVgqtVgmGTfzJM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=oKhJWqJXQn510SXJhLom61S9YlofwJzDHZRs1ABiCHXspDSuEbkgTyRiWbaVQfGw9
+	 lWqMkwZSggvauoj9D+bXmcdQBTZbdMfVuCyqeQhkLQDaQn2jefaULRZRVuydaL75fp
+	 CsPQGBxYROf0dolWC96+HtvPncn6/Db+vhoNAtcG93Nxd9Vp87nQiRFZ6dpkipkdPF
+	 uS8K6+bC2CWt7867trg97TkqaGENGOHByPRZqB5uW+c5TxLdYRzmOIh00bWcMUrVQk
+	 g9C7Ze5dl/CirsuZRSV4v0G1Ff1Bx/rSq40+PWjrndyOxTvcrAwMm3tz/T6sVnuxYE
+	 ab/3C5HWI+VLA==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A954C17E034E;
+	Mon, 14 Dec 2026 12:59:06 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: tglx@kernel.org
+Cc: radu@rendec.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	kernel@collabora.com
+Subject: [PATCH v2 0/2] Introduce MediaTek VDisp Interrupt Crossbar driver
+Date: Mon, 14 Dec 2026 12:59:00 +0100
+Message-ID: <20261214115902.1974147-1-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,123 +78,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:59:01 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] mailbox: marvell-mhu: RX IRQ left enabled in
-  mrvl_mhu_shutdown()
-- [Medium] mailbox: marvell-mhu: missing MMIO barriers in
-  mrvl_mhu_rx_interrupt()
-- [Medium] mailbox: marvell-mhu: pass NULL to mbox_chan_received_data()
-  instead of &val
-- [Low] mailbox: marvell-mhu: unflushed MMIO clear before enable_irq()
---
+Changes in v2:
+ - Fixed structure members code style (tabs)
+ - Clarified description of return value of irq_mtk_vdisp_find_free_slot()
+ - Remvoed spinlocks from domain_alloc, domain_free
+ - Added check for nr_irqs != 1 in domain_alloc, domain_free
+ - Rewritten irq_mtk_vdisp_resume function
+ - Migrated to devm_irq_domain_instantiate()
+   - Now uses irq_domain_info's .init(), .exit() functions to register
+     and unregister syscore ops
+   - Moved interrupt selection registers zeroing and crossbar start
+     at domain init time
+   - Added disablement of crossbar at domain exit time
+ - Migrated to be a module_platform_driver
+ - Removed static irq_mtk_disp pointer as not needed anymore (and should
+   never been there in the first place anyway)
 
-commit 2a424d42f07ddeffdebfc9e343a2945772226818
-Author: George Cherian <gcherian@marvell.com>
 
-mailbox: marvell-mhu: add Marvell MHU driver
+This adds support for the Interrupt Crossbar IP found in the multimedia
+portion of newer MediaTek SoCs, like the MT8196 Kompanio Ultra 910,
+MT6991 Dimensity 9400, MT8894 Genio Pro 5100 (as having exactly the
+same crossbar IP), and MT6993 Dimensity 9500 (which should have the
+same IP, but can't verify as I don't have this hardware, so this is
+effectively left out of the advertised support, but still saying it
+here for anyone potentially interested in that).
 
-This commit adds the Marvell Message Handling Unit (MHU) PCI mailbox
-driver for OcteonTX and OcteonTX2 platforms, providing a single channel
-between the SCP and AP for SCMI communication.
+This crossbar is mainly used for routing interrupts from the Display
+Controller, but also supports some IRQs for the Media Data Path 3 IP
+and potentially others (especially on future SoCs).
 
-> diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-> new file mode 100644
-> index 0000000000000..9c061642b237b
-> --- /dev/null
-> +++ b/drivers/mailbox/marvell_mhu.c
+The vdisp interrupt crossbar driver (and binding, as in, was used in
+a real and practically final devicetree) was tested on the MT8196/8894
+SoC, on an Acer Chromebook Plus Spin 514, and also on a MediaTek Genio
+Pro 5100 board.
 
-[ ... ]
+AngeloGioacchino Del Regno (2):
+  dt-bindings: interrupt-controller: Add MediaTek VDisp IRQ Crossbar
+  irqchip: Add support for the MediaTek VDisp Interrupt Crossbar
 
-> +static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
-> +{
-> +	struct mrvl_mhu *mhu =3D p;
-> +	u64 val;
-> +
-> +	/* Read interrupt status register */
-> +	val =3D readq_relaxed(mhu->base + SCP_TO_AP0_MBOX_RINT);
-> +	if (!val)
-> +		return IRQ_NONE;
-> +
-> +	/* Poke mbox */
-> +	mbox_chan_received_data(&mhu->chan, (void *)&val);
+ .../mediatek,mt8196-vdisp-irq.yaml            |  55 +++
+ drivers/irqchip/Kconfig                       |  15 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-mtk-vdisp.c               | 398 ++++++++++++++++++
+ 4 files changed, 469 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-vdisp-irq.yaml
+ create mode 100644 drivers/irqchip/irq-mtk-vdisp.c
 
-[Severity: Medium]
-Should this pass NULL instead of &val for a doorbell-only controller?
+-- 
+2.56.1
 
-SCP_TO_AP0_MBOX_RINT is only an interrupt status register, not a message
-payload.  When bound to mailbox-test without an rx_mmio region,
-mbox_test_receive_message() copies MBOX_MAX_MSG_LEN (128) bytes from a
-non-NULL message pointer, causing a 120-byte stack out-of-bounds read.
-
-> +
-> +	/* Clear the interrupt */
-> +	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Are readq_relaxed() and writeq_relaxed() safe here without MMIO barriers
-around mbox_chan_received_data()?
-
-On ARM64, the relaxed accessors omit dma_rmb() after the status read and
-dma_wmb() before clearing it.  Client shared-memory reads can reorder
-before the status check, and writes like shmem_clear_channel() can
-reorder after the interrupt clear.
-
-Using readq() and writeq(), as in the rest of this driver, restores the
-ordering.
-
-[ ... ]
-
-> +static int mrvl_mhu_startup(struct mbox_chan *chan)
-> +{
-> +	struct mrvl_mhu *mhu =3D chan->con_priv;
-> +
-> +	/* Clear any pending interrupt */
-> +	writeq(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-> +
-> +	/* Enable interrupts only if there is client for data */
-> +	writeq(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
-> +
-> +	enable_irq(mhu->irq);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can enable_irq() race with the posted PCIe clear write above?
-
-On ARM64, writeq() does not flush posted PCIe writes to BAR0.  Without a
-readback such as readq(mhu->base + SCP_TO_AP0_MBOX_RINT) before
-enable_irq(), a previously latched MSI-X interrupt can fire before the
-clear reaches the hardware, producing a stale RX callback or IRQ_NONE.
-
-> +
-> +static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-> +{
-> +	struct mrvl_mhu *mhu =3D chan->con_priv;
-> +
-> +	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was =
-*/
-> +	disable_irq(mhu->irq);
-> +}
-
-[Severity: Medium]
-Does leaving the hardware RX interrupt enabled in mrvl_mhu_shutdown()
-allow stale interrupts across reopen, driver reload, or kexec?
-
-mrvl_mhu_startup() sets SCP_TO_AP0_MBOX_RINT_ENA_W1S, but shutdown only
-calls disable_irq().  SCP doorbells arriving while the channel is closed
-or after unbind still latch pending interrupt state in hardware and
-MSI-X, which can surface as stale or spurious interrupts later.
-
-OcteonTX2 CSR interrupt blocks pair RINT_ENA_W1S with a write-1-to-clear
-RINT_ENA_W1C register to disable the hardware source.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214114339.8386=
-2-1-paul.cercueil@bootlin.com?part=3D2
