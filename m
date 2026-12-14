@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245812;
-	b=41pk0yYlNMc5zEQ0VtUkBdVFQiilVG8kniHGSqNylxD5w1EEfbcd0DDCZqxX9KuRooTI
-	 5IK7pZigwNSXRE8ea/YCbr8DWI3YYxVQgNf6I4H8itGvI0sqXHB4JVmTtxce2n0jOf39T
-	 TO+3lnV2fofdtLJ4sCP0JOWBzP6DNT5pxG2xdBblVL5KoWqtnzaQsZ1zXbIP8kKJRRoAW
-	 Ie3ID2hnBoO2+pz3CUmJtR87GW3mK9VgOrWfwPbBrOuyW9R/C9M9c8bTrlx86lIHDo8NY
-	 sRTmawlauLXtmg8FsQHR9rQz8/6vOYdYnFrXKvFgp+fImxI/W8DQg84uetL26Vwk2Iw==
+	t=1797245809;
+	b=XBrvmlRnFTf9rgY6cxj5sAA8BnWdn9PJ4MGsokq4nDQky0UquHFbWJcotM0oXUMRSWeH
+	 t8KIWNpXmgpMl7jNxCe3CyHK9J9FeNVvb32OElttLZi4o+C1N4qt1878nmBpl5XN1+oA+
+	 XzysAqd3qN54HFqEXPA7BjBX14t9rQfWnqSwa8AJLyEOt+Ar4wmnlNoswkOi769bfYaRX
+	 vht/JxG5ppRsDbuLFDk9ianCtZiyzaobyAVD1OIfsgYYwASH6VwpLuMZDaF+BUI6hYf/C
+	 3V3XDVzg5CAlDUCuCjkpr0+LbM6X7gq7wx/gwnQq1XFX9kvWzuiwnb32vODqKU6tjvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245809;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9ZGZpFQ+jxq78nzpIAXQHv8BxLjE6gQpUWNYO4Iw5HM=;
-	b=H4+7ZikQmrWZ1+NMs+ulqHmWUsirDUlXJD1v47yL04VsK9oJQLYENn/y7h5F2hPPq9fA
-	 ndrVE8MfyRHZiCcOsUi2JeOxv9hLXfGdiLr5nztVr64I4JF3Rn3LFtqUfTdQKzu0+wTtr
-	 CHUWsUcrPKJdpVimLkB5IKWDWilnzrmhSZwhe6zZ/jkE3IV2SVHxnkJOQiUFtea/hRj9h
-	 pRArd2HI5yQL3z+N7c7nYpY7ghDUOklec9lpRzUoAXXNvuqK48f625y6u2zFz+vVzV6Xf
-	 oytze4YjZuwCF8SXLiKrZJLjU4OMQE8vCBU7vIXzjTiiMl2rt1BCVZkXi3piJ28B5Ew==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kj2q6tPGraYqM+2g6myavdQIjPd2NzY3kNq7iYrKwY8=;
+	b=nOs6GpEIxUVo7WLdYgyQLNCbss/DH8kF+tb+AvyaFBkVodvmUr8DyBOp6sh3DCdGer2m
+	 q0g5pggVIFiebP7s9fXd1tQjqs7sCiGxamroSQQhRjmWI597P1Ze7f8ayFETMXlBSosdf
+	 vzenQZ4ohyhgtNp5Ef4WlvXmhqlnutVMf87/Ue4BAZCHGLgmcAZNeXN3oMNQv0f3ITx7I
+	 PNQ7cN2gfyR+fY4M3T8XaY/L2FrN1p0ErfyyxVahKXSODXmaAZ2EIphfsfL1UCI9miRtj
+	 5yWpr7a3QgY8/Z7H+Q964jKnteUnRxvlCfYXf+uQqKPOWL8ryl7FsufZ7j3OgePfh5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Fiax8QOG;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=FSzLOuYu;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66061606A687;
-	Mon, 14 Dec 2026 10:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66061606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DB9606A31D;
+	Mon, 14 Dec 2026 10:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DB9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Fiax8QOG
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=FSzLOuYu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245918;
-	bh=9ZGZpFQ+jxq78nzpIAXQHv8BxLjE6gQpUWNYO4Iw5HM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Fiax8QOGXEZraq3tlslluiwI1XPsay6WHmOIkw5AAQXPBbquhLKhvb7ztBvh4V+Li
-	 CTKDxhEZ4laH1js4AFszVimYqeQzZ8Mw0w3mT9nLx9ABqJgnQUj81KEyorTSziyYAG
-	 TPX4WgYCdP4+jL6TafGXay05hLntcHGdWjowFZcM0fFgYDQ4FwrJS2UzsiFdIjLeNc
-	 OCZLpx9EO6OctAmMmzCW37vED0ohLDQxAFcJtlNjXywMIGd9xlxPSeIys/rcGz4fpn
-	 3/rl6pJZJc/cid1hOUebEq/Ti5Hl/p9payYqynadwdjPT2EbVplHaP2TZeSnhaYsUS
-	 YB9yk9OBPxCZw==
+	s=smtp-int; t=1797245911;
+	bh=kj2q6tPGraYqM+2g6myavdQIjPd2NzY3kNq7iYrKwY8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=FSzLOuYuf8x74DjXZFcqWQvRJDlBI615J9eUTV1CQSx/C5QNblWdgaZ2lncwd1+q8
+	 IIdkmaWyfZVknzAQgteO4iGzvf1Gjy+RlLRyWcMU+RpZhyL8Bs/i0xNCP8H8vkgkPI
+	 qPZW56Rt0XdZ/UfOYkmVYuNEJv2p5QoDML1bCidPRJ/pWsMHat2M4kAcdFuT1IWN9n
+	 iFiW+p+uq8dFC0q44C0sFmFyvs0pOITmPJMNILwhqbwB20BzBjikBRob5+7ydEDb3y
+	 AgFUeWyFudR+KdPFelVXDQd5mxKDCRtb0v1MCJAprWBM3H8vmyw9UeVduZX+JUyztJ
+	 oUT9mZhtT7ocQ==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -56,12 +55,10 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 04/15] dmaengine: arm-dma350: Initialize channel coherency
-Date: Mon, 14 Dec 2026 18:56:21 +0800
-Message-ID: <20261214105632.1938335-5-jelly.jia@cixtech.com>
+Subject: [PATCH v8 00/15] dmaengine: arm-dma350: Add slave support and Sky1 integration
+Date: Mon, 14 Dec 2026 18:56:17 +0800
+Message-ID: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,32 +72,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Command preparation chooses memory attributes from dch->coherent, but probe
-only uses the device's coherency for the command-link attributes. The zero-
-initialized channel field therefore selects noncoherent memory attributes
-even for a coherent controller.
+Hello,
 
-Initialize each usable channel's coherency from the DMA device attribute.
+This series adds scatter-gather and cyclic peripheral transfers to the
+Arm DMA-350 driver and describes the CIX Sky1 clock/reset integration.
+The companion AUDSS v6 interrupt-path series builds on these changes.
 
-Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
----
- drivers/dma/arm-dma350.c | 1 +
- 1 file changed, 1 insertion(+)
+Patch 1 switches to managed registration. Patches 2-6 fix trigger,
+DMA mask, coherency, IRQ/termination and queued-status handling, with
+the queued-status lookup updated in the shared virt-dma helper.
+Patches 7-9 prepare command bookkeeping and isolate mechanical cleanups.
+Patches 10-13 add the command pool, peripheral configuration, slave SG
+and cyclic transfers. The final two patches describe and handle the
+integration clocks and optional reset.
 
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 8f1146086754..78253460d241 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -625,6 +625,7 @@ static int d350_probe(struct platform_device *pdev)
- 		reg |= FIELD_PREP(CH_LINK_MEMATTR, coherent ? MEMATTR_WB : MEMATTR_NC);
- 		writel_relaxed(reg, dch->base + CH_LINKATTR);
- 
-+		dch->coherent = coherent;
- 		dch->vc.desc_free = d350_desc_free;
- 		vchan_init(&dch->vc, &dmac->dma);
- 	}
+Linked commands use cacheline-aligned coherent DMA pool allocations.
+Peripheral resource addresses are mapped during device_config(), and
+descriptors retain references to their mapped configuration so that
+reconfiguration does not invalidate previously prepared descriptors.
+DMA API address translation is retained.
+
+Changes since v7:
+- Move managed registration first so it can be picked independently.
+- Separate include ordering and guard conversions from functional changes,
+  and drop unrelated blank-line changes.
+- Search submitted cookies in the shared virt-dma helper instead of a
+  driver-private helper.
+- Split the former slave/cyclic patch into command-pool infrastructure,
+  peripheral configuration, slave SG and cyclic support.
+- Cacheline-align coherent command allocations and use a flexible array
+  for descriptor metadata, retaining separate DMA-safe command buffers.
+- Map peripheral addresses in device_config(). Reference-count mapped
+  configurations so prepared descriptors survive reconfiguration.
+- Allocate OF slave channels only from the registered channel list.
+- Collect Frank's granted reviews and retain existing binding reviews.
+
+Previous version:
+https://lore.kernel.org/all/20261117094335.1393735-1-Jelly.Jia@cixtech.com/
+
+Jelly Jia (15):
+  dmaengine: arm-dma350: Use managed device registration
+  dmaengine: arm-dma350: Fix source trigger bit
+  dmaengine: arm-dma350: Check DMA mask setup errors
+  dmaengine: arm-dma350: Initialize channel coherency
+  dmaengine: arm-dma350: Serialize IRQ and termination state
+  dmaengine: virt-dma: Find submitted descriptors by cookie
+  dmaengine: arm-dma350: Track descriptor byte lengths explicitly
+  dmaengine: arm-dma350: Order includes
+  dmaengine: arm-dma350: Use scoped channel locking
+  dmaengine: arm-dma350: Add linked-command pool infrastructure
+  dmaengine: arm-dma350: Configure peripheral transfers
+  dmaengine: arm-dma350: Add slave scatter-gather transfers
+  dmaengine: arm-dma350: Add cyclic transfers
+  dt-bindings: dma: arm,dma-350: Describe the CIX Sky1 integration
+  dmaengine: arm-dma350: Support integration clocks and resets
+
+ .../devicetree/bindings/dma/arm,dma-350.yaml  |  30 +-
+ drivers/dma/arm-dma350.c                      | 939 ++++++++++++++++--
+ drivers/dma/virt-dma.c                        |   4 +
+ 3 files changed, 885 insertions(+), 88 deletions(-)
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
 2.54.0
 
