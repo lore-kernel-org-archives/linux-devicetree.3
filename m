@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238517;
-	b=zR0DAGU9hkhACCwTe5POz8CsoK9S3I2cgUKWTxUYwl1jwyqz360DdSmrTwKwFKuSsQEN
-	 9NL5ku6NpyJehI/5DASG8slUiMKgLy7EyeNqGqjukT8DQN53wPApoJlJFAPTWWLKyiYvL
-	 7T+qE/vJPAlJYb7GjecHW9Ejm9lWSayCFYOrUAysXzbVv9m0xtM5WniQYuNude+p9yirb
-	 xhIq3gF5EMw1eRybU0haeUxGNqKWY1U+dAFy/fomP/0QaOa034DW8uNGrNPmlsEMZGBOv
-	 gi+x3KkCFsAKajJsebMdc/BhG1od9AZrP4eCOgcxmQ74oNSMgpsniaHlKRffgv32B1g==
+	t=1797238574;
+	b=XnnLjFZN/hNwHgP5KTqJKBs9ENZmV/MXhFub46q8p5t7Rq/jWzVWvNX0AbOfEsvQCtqg
+	 LTDYg2IkQL9cNNfMBYCcWi+SFg+jNsD++RLMoSfGROYvA5Q0sT+69rx6ZdcnI2yf6wfaK
+	 y6RetJAtw5fMRXA0o9tZvV8Ojy/7aNubJ8BhPPpZLDyMLlSlFSkQJO5ykO5t6n3uXMUi/
+	 TK5nvngpyebNgv+/KobSGcm1nRS8bLeeDZ7juRTEpuItrJbqKyt7PUHS49VNa1gHPgZhV
+	 BMzoCpqe9L1DrCgg5Je9uPAcHk4H4y8pohFLXFjmovXLBg75rQayIDftModTeBwMbBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238517;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+tPxgkExSfiaEXEJlSa5eW38JoDDUSu/1V83mQJ5y+I=;
-	b=ln4F3Md5ZAXt5zOdzJyPs1aMD9svNml6Ltm/IXxC0edU5U9mUy62fxnuI2Sf3cI0q0in
-	 4YtOQ8LeTHNKiMKqj1wewTbw3+7azHrfv3kdieWn5A2vnddAM7p+oseaxw4Md8we81Y4R
-	 8tURuGF1+NWG2/HAsMV17Q6ejxu9GV6vusG8gXbIK0jpUI+LZvEyUzeS2FVoIe549xCGm
-	 AvXDMYR/xUlsfEoG+cTg9elUNwVRLhFPG/b9BYx2lw+kEmgS41M2tgi9GjpkGV9YoPjdH
-	 CPweeBi/eaUPxI/dT/GKS4GLXxrVL8FM9KcwqraxnWyPRPAblaiNiIWnqF+YT1VNygw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238574;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
+	b=SVLXpNBnJQ0jFCAndizukpf7x/jG+bJOT04Y2TU7DZhaOSXHRG3w603b0i72cfUs0mUI
+	 xD1GShRAhKoxcR9Hs5qXgOMsqFLz2DMVwTplAqHV81VcWGTJl3OayQ6O3bOLx5jTvn0gR
+	 ELuW4DI88q7So+Y0anonae7lmYH/Bzh6RIowoBRrTl0itlXI5OCaQ5qqaRzqhFsGyOWYr
+	 +pXtu5ykuTXp1hv3AqtNcVSCCfMImPuZcBPPVh0Ml26D5Rgsiq9p9PL4HEQi6ptGz344X
+	 TJBrIZ/QIMwXHkvQoeNJifMhnG0TekOiX4TTvkXK5c/TPXIBYYZ2m4WYOKeVVzXbYqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm7QV4UN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EE1606A32C;
-	Mon, 14 Dec 2026 08:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458EA606A31D;
+	Mon, 14 Dec 2026 08:56:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm7QV4UN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BF701F01563;
-	Mon, 14 Dec 2026 08:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMycLVrd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE1C1F01563;
+	Mon, 14 Dec 2026 08:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238516;
-	bh=+tPxgkExSfiaEXEJlSa5eW38JoDDUSu/1V83mQJ5y+I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dm7QV4UNpBhbNyHdBJczwYBVHelQOx7Ijq0UXbUt7r8+jdUHZAD8HWdl3P3KdaPXy
-	 tYUWHxwEkxWgyM/jae4akJaQMDie8uZ9KErsJKlLU/cpWotS19QWKP0qKD8cqmqUER
-	 WoAwyHemDgNO9SXTJKjQO6ETHHJjdmQC+Stfx2uplzVefxkq6IuX8O9TpE1EsHWxsI
-	 iO2EHbrufPcxJP2mD8Xk927Y0uOFgWHbJe7KNoO/4d+f1edJQ3O75XTOofWEKtzFxr
-	 7+uXbTxqKWQF8xEfef3YwoZObkJZIUkA5V/zzg+hkMHjawGAgq+HJBIf+gormbN7fR
-	 qW6moz6YG5ILw==
-Message-ID: <sashiko-outbox-268164@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 06/12] serial: 8250: expose RX trigger controls for
- custom callbacks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-6-e5ffcdff34d8@gmail.com>
-References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
- <20261214-submit-h616-uart-fifo-v1-v13-6-e5ffcdff34d8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797238574;
+	bh=xobpUYRyXDIVOe6Mu/LyxHv5KPZzYqgVtBQuXZFca9c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GMycLVrdxxNHG21YrlNmb8PNNwdrB/gI/+HPGprwJSulWsyMQeV2+U5qqh3LYs3MM
+	 8ZIvUZg4pQqObQfsk0Ybb/DFtUcxUsehuL2oWe7KB9icTr3Bff1ej4L8dFIjHazMB/
+	 irBfwSCV9/Fws7mVkjKna9HeawSlnLCFQpuLxww2W8c+HGAxCtcBQHBrJ2+IJCmI+E
+	 Cou//aTY2EVBuSbmaBvNvlNxoFfUaT9/VaTQvEd/UU6ILdNJrvoxgkCQSGReRhZsJQ
+	 tkzNowq9rRbzPKdakGgPYVjLhADM7xwNe/++C3CgTvSrO41QqlRUuKTgix+gXTumTM
+	 k7wNaMjWlxKDg==
+Message-ID: <39d8c152-b5ba-4235-89a8-2cd2b4ca839a@kernel.org>
+Date: Mon, 14 Dec 2026 09:56:08 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,55 +51,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:55:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+To: Bjorn Andersson <andersson@kernel.org>, konradybcio@kernel.org,
+ Yong Zhang <zy349931@163.com>
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261213140700.11366-1-zy349931@163.com>
+ <179717914059.1271300.3942264572832079392.b4-ty@b4>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <179717914059.1271300.3942264572832079392.b4-ty@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] serial: 8250: register_dev_spec_attr_grp() exposes attr for
-  PORT_UNKNOWN
---
+On 13/12/2026 17:25, Bjorn Andersson wrote:
+> 
+> On Sun, 13 Dec 2026 22:07:00 +0800, Yong Zhang wrote:
+>> The TX SoundWire controller at 6d30000 reports one output port, but the
+>> DT says zero.  The driver then logs a dout-ports mismatch and configures
+>> the ports from a table that is off by one.  Set the output port count to
+>> one and prepend the matching entry to each port property, following the
+>> sm8650 fix (commit c0bec4b58b8e
+>> ("arm64: dts: qcom: sm8650: fix soundwire ports properties")).
+>>
+>> [...]
+> 
+> Applied, thanks!
+> 
+> [1/1] arm64: dts: qcom: sm8550: fix the swr2 port configuration
+>       commit: 0d3ab4b8d41e6f0e90a51fa8b8c7db8c232a50fc
 
-commit 76b34d981cb3b7c2398e0f302a2088ec1a7e4e45
-Author: James Hilliard <james.hilliard1@gmail.com>
+Bjorn, this is most likely wrong. There were three or more postings of
+this, with multiple issues. Maybe last posting fixed previous issues,
+but you took the first. :/
 
-serial: 8250: expose RX trigger controls for custom callbacks
-
-This commit registers serial8250_dev_attr_group in
-register_dev_spec_attr_grp() when a port provides both get_rxtrig and
-set_rxtrig callbacks, even if its port type has no static rxtrig_bytes
-table.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 9aefdd2272519..d01e756cb521f 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -3121,7 +3121,8 @@ static void register_dev_spec_attr_grp(struct uart_=
-8250_port *up)
->  {
->  	const struct serial8250_config *conf_type =3D &uart_config[up->port.typ=
-e];
-> =20
-> -	if (conf_type->rxtrig_bytes[0])
-> +	if (conf_type->rxtrig_bytes[0] ||
-> +	    (up->port.get_rxtrig && up->port.set_rxtrig))
->  		up->port.attr_group =3D &serial8250_dev_attr_group;
->  }
-
-[Severity: Low]
-Can this expose rx_trig_bytes when up->port.type is PORT_UNKNOWN?
-
-When autoconfig() fails in serial8250_config_port(),
-serial8250_release_std_resource() frees the port resources and clears
-port->membase under UPF_IOREMAP before register_dev_spec_attr_grp() runs.
-Previously, PORT_UNKNOWN had rxtrig_bytes[0] =3D=3D 0 so no group was attac=
-hed.
-
-Because serial_core_add_one_port() still registers the tty device for
-PORT_UNKNOWN, sysfs accesses to rx_trig_bytes will invoke the custom
-callbacks on an unconfigured port with released resources.  Checking
-up->port.type !=3D PORT_UNKNOWN would preserve the existing behavior.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-submit-h61=
-6-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com?part=3D6
+Best regards,
+Krzysztof
