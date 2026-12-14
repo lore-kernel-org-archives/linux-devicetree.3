@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268711;
-	b=ZDbiAQBXQuyqocnnrPZjGgcCJyAXNZ2EPoKJIRfHkyIP83yofqmgw1ncVphm94aBYEzW
-	 jUWq6cNr/Qlm6WisgGvAB1gZ593nRkY0Cm59xlWKK/XXaj8RMtLagQOQhzT0qzFT5yLm0
-	 cxVOhrXdEKsEnfJHbx2fW9IK3veoJcNVGXVr279uNzsTnFI2zqYgZ7El0iB2ExoJAY5rG
-	 F8K8897/sN1nU7/bsCJUIm/VJMSaVD4bJOUn0i+z0Dj2onInLgHut2IQJjcxnMcURHBel
-	 HCLTbwSSAwKb5+a6LlKNbGQW7/E1kcuutdxomevGToGH8HkJ93bWsxzoFJx496seIeA==
+	t=1797268752;
+	b=K4Q6EPaqR+ZebP/HQGNcwqsG/E7cp+5mvONh/TXt6Us/VF6Zs4h/kfLvTz3fWsFyttUC
+	 bb2P0tZN5lVaSfOXSlZlmOcOapI3nFe+0qxdffiAPvIOpDsI1q66fgdiIoGPD+trcvtxi
+	 kwwWgwnKVyWre6/MhzyiR4oXt07O3ZccpkquNK4z1cZp9tVcfyFfjxOERbbKeWqH6UcOE
+	 szWsmtBotx255J35v+Zs1X5xah1d7Z86uO7gJRh5wb8bcXEqe4OAL5s0ZYuYbdLkl62g1
+	 9UlLdRIevm7KahQ/aWVpYuav6lPkNJp73qOTteJDca4+wyjU36kZ1HaOul2Gmy4a6nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268711;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ar0QBkxhGcNL7bLcLz/X+YrbPOr/90xrlDHFbeRn5OM=;
-	b=FbhWSCzUdpoSyPlbzOEZamw7+gIXfNmmo7oZSxs4A+tbqhlhFHHXPRH4LDyS8OpqbOkF
-	 VTujEXwfhbs8rDUP/kFbJv8n9WAIdYr3Db7lWD4idLOJcogBmeP0oPUknUsakEMTe3tnT
-	 Ek7yz/I7IadEzNGhG05OOMnR78n2G3on2SBDw1qsQHoQZSL98fJcEdOad+D6mzSu1++pr
-	 2k3IefTm2oSHu/bE0Acd9kPyDdJg55CvXtLwOP1XWzGDYpLOHq1H5UTPLL8RqxsUe1IFK
-	 Rx5Xf05ObY9y5MUkVVFAVP2kLm3ZThc1/uewPIOUAsoqGBJqup4MlHtsF3Hue6YI4DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268752;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=Rjk7wo87y6S0076R3Pv0yIvl2bCpr69jKRaRWFDQRTY=;
+	b=f7vYgTZvKAFgMH9jFxCcY8yjFtkAa59kKbDY8jcZnB5g7zFWelPgOsBxrGWcmeJDEXU8
+	 z4nOrjnppEhQpcsDhQds9kqAKbM1HxfsuOUK5l8zNil4wvx+5bbrdaAGomQIfLADXnFvN
+	 2gW9BsEE3NmMdxcFh+MJu5dEH4nIiYRFJvJzfdTFy3C1HuQ1H+pypRGrdshmskJOm2R5t
+	 vI5WGLWHh+YkhOSJvWRTrPyKVwQbkOV7oleYLry3WiPu871n135MAkAa2Wqs76puLpZn8
+	 U2+f/V3VbzK1JiwZ/QSkADq+gyH9X7wuKIFr6PeIbkFQne6eN16nJJcRWqC2iwbY0Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYauEJj3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HhwfkNI6;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7AD606A31D;
-	Mon, 14 Dec 2026 17:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E5060A2603
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E5060A2603
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYauEJj3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7071F00936;
-	Mon, 14 Dec 2026 17:18:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268711;
-	bh=ar0QBkxhGcNL7bLcLz/X+YrbPOr/90xrlDHFbeRn5OM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WYauEJj31HTVF5YBK+AdqEH91qmV2petHIUFo+YqGjL2+7JF+1z+OIR/M+kaBFcKR
-	 MF8818XT+Ltt2pEbP2DbYMi7Ljy65pYTiPKoqe86Kd/OgDnekZiowlFWqS4G/1XrIY
-	 pY7SUG5ukS8Mk3SlTzTiUlmGteNgdGPZIvzCrFdJCNaa6dOIOOXgIlKB95fccOx45M
-	 RfwpDNmGpUCUE6TuboX6Tb7gKKE0Ee8T+RINKZG4U6CI1Y7OLCn4xrS7VY+RUI4DXz
-	 8xwU602aheN3vM9S5dzH9J1dxzPldGN4Zp6sVwITsksJ+pVsryQywJL0ztnSwscinw
-	 IfvOPLSmJFBZQ==
-Message-ID: <sashiko-outbox-269134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/5] gpio: fxl6408: Add pull-up and pull-down bias
- configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
- <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HhwfkNI6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 7B39D4E419B3;
+	Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3F36060223;
+	Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 441DF103C1BE6;
+	Mon, 14 Dec 2026 18:19:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797268747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Rjk7wo87y6S0076R3Pv0yIvl2bCpr69jKRaRWFDQRTY=;
+	b=HhwfkNI63KqVDjs4HPHeDenYmWt+xvE+v8qhuW9uciuyven+FfPpXLbW38RW+3lHSBdyUx
+	HsSyEQzFWaC5usLgN1PXMgTppmmQHSImf/V25OMFPtM8Qb62YiZzDJSV6Zh/dlN9UgI7aB
+	VOamtRJgKF1HmozIyG8IKLg4yMDP7FOxFf0L/0GMVv0KsPhI2/XIQA5QzXm7wb/aGQ7J1y
+	7BppY1aYCDZA3z/KlGNCNcXVFURYzWydTIFIILhcjXxqZpIVUgbJ4qLm6vy2pKc3KYDyt+
+	peiGgR9FCxFxdcvY27kWsFx+Am06pZEqAUS9GQSWDGMuc+NexGjccu9toErBqg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,111 +59,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:18:30 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+ <sashiko-outbox-256926@kernel.org>
+ <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+Date: Mon, 14 Dec 2026 18:19:04 +0100
+Message-Id: <179726874485.265576.1906484425266749163.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpio: fxl6408: unprimed pull registers split-restore or lose
-  bias on resume
-- [Medium] gpio: fxl6408: unlocked two-register pull update races on
-  same GPIO line
---
+Hi Köry,
 
-commit 81b7350ff6bea8f5383dbdb9b1cd421e927f0b7d
-Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+On 2026-12-09 10:29:38+01:00, Kory Maincent wrote:
+> On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
+>
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
+> >    2-lane panels to 4
+> > - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
+> >    in probe
+> > --
+> >
+> > commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
+> > Author: Kory Maincent <kory.maincent@bootlin.com>
+> >
+> > drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+> >
+> > This commit adds two-lane DSI support to the ILI9881C panel driver by
+> > programming page 1 register 0xB7 when configured for two lanes, and reads
+> > the lane count from the remote endpoint's data-lanes property with the
+> > panel descriptor as a fallback.
+> >
+> >
+> > [ ... ]
+> >
+> >
+> > [Severity: Medium]
+> > Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
+> >
+> > drm_of_get_data_lanes_count_remote() only returns 3 when the remote
+> > endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
+> > back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
+> > -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
+> >
+> > Also, since port and data-lanes are optional in the binding, valid device
+> > trees that omit them will log "No or wrong devicetree lanes number" on
+> > every boot.
+>
+> Yes but either we report nothing if there is something wrong, or we
+> report it every times it's not described. There is no way to differ
+> between no data-lanes property or a wrong one.
 
-gpio: fxl6408: Add pull-up and pull-down bias configuration
+We shouldn't all of a sudden start logging something when the property is
+missing, which was silent so far. And there are ways to differentiate
+missing-property from invalid-value, just not from the
+drm_of_get_data_lanes_count_remote() API. Unless another API does that,
+you'd have to check for property existence and correctness separately.
 
-This commit exposes the pull-enable and pull-up selection registers in
-the regmap access tables and adds a gpio-regmap .set_config callback to
-configure pull-up, pull-down, and bias disable on FXL6408 pins.
+Also a probe should be silent in the "probe OK" cases, so dev_info() should
+be used rarely.
 
-> diff --git a/drivers/gpio/gpio-fxl6408.c b/drivers/gpio/gpio-fxl6408.c
-> index 7a5b078c395b7..05fb0a0d1eade 100644
-> --- a/drivers/gpio/gpio-fxl6408.c
-> +++ b/drivers/gpio/gpio-fxl6408.c
+I think the right thing to do here is:
 
-[ ... ]
+  if (property not present)
+      use ctx->desc->lanes
+  else if (property value absent or illegal)
+      log an error, use ctx->desc->lanes (*)
+  else if (property value > ctx->desc->lanes)
+      log an error, use ctx->desc->lanes (*)
+  else
+      use property value
 
-> @@ -95,6 +107,38 @@ static const struct regmap_config regmap =3D {
->  	.cache_type =3D REGCACHE_MAPLE,
->  };
-> =20
-> +static int fxl6408_gpio_set_config(struct gpio_regmap *gpio,
-> +				   struct gpio_chip *chip,
-> +				   unsigned int offset, unsigned long config)
-> +{
-> +	struct regmap *regmap =3D gpio_regmap_get_drvdata(gpio);
-> +	unsigned int mask =3D BIT(offset);
-> +	unsigned int enable =3D 0, pullup =3D 0;
-> +	int ret;
-> +
-> +	switch (pinconf_to_config_param(config)) {
-> +	case PIN_CONFIG_BIAS_DISABLE:
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_UP:
-> +		enable =3D mask;
-> +		pullup =3D mask;
-> +		break;
-> +	case PIN_CONFIG_BIAS_PULL_DOWN:
-> +		enable =3D mask;
-> +		break;
-> +	default:
-> +		return -ENOTSUPP;
-> +	}
-> +
-> +	if (enable) {
-> +		ret =3D regmap_update_bits(regmap, FXL6408_REG_PULL_UP, mask, pullup);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return regmap_update_bits(regmap, FXL6408_REG_PULL_ENABLE, mask, enable=
-);
-> +}
+(*) in principle here we should dev_err() and return an error; but if there
+    are dts files around with such values, that would create a probe
+    regression; I think it would be OK if all in-tree dts are legal, though
 
-[Severity: Medium]
-Can skipping FXL6408_REG_PULL_UP here cause resume to flip a pin's pull
-polarity after suspend?
+Unrelated to your patch, but out of a quick look I think the
+drm_of_get_data_lanes_count_remote() kdoc is wrong. It says [0]:
 
-Because regmap uses REGCACHE_MAPLE without reg_defaults, registers enter
-the cache only when accessed.  fxl6408_probe() primes FXL6408_REG_OUTPUT
-with regmap_read() to preserve bootloader state across fxl6408_resume(),
-but neither pull register is primed.
+  | * Return:
+  | * * min..max - positive integer count of "data-lanes" elements
+  | * * -EINVAL - the "data-lanes" property is unsupported
+  | * * -ENODEV - the "data-lanes" property is missing
 
-If a bootloader set a pull-up on pin A and Linux disables bias on pin B,
-only FXL6408_REG_PULL_ENABLE is cached.  On resume after a reset,
-regcache_sync() restores it while FXL6408_REG_PULL_UP stays at its reset
-value of 0, flipping pin A to pull-down.
+But it actually returns -EINVAL if the property is missing, via
+drm_of_get_data_lanes_count -> of_property_count_u32_elems [1].
 
-Even if fxl6408_gpio_set_config() is never called, bootloader pull
-settings are lost across resume.  Priming both FXL6408_REG_PULL_ENABLE
-and FXL6408_REG_PULL_UP with regmap_read() in fxl6408_probe() would
-avoid both cases.
+Can you double check whether I'm correct, and if I am send a patch fixing
+the kdoc?
 
-[Severity: Medium]
-Can concurrent .set_config calls on the same pin race between the two
-regmap_update_bits() calls and leave the pin in a mismatched pull state?
+[0] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/drm_of.c#L548-L551
+[1] https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/of.h#L1240-L1241
 
-regmap_update_bits() releases the regmap lock between calls, and
-gpio_do_set_config() and linehandle_set_config() hold only an SRCU read
-lock.  Two concurrent GPIOHANDLE_SET_CONFIG_IOCTL calls on the same line
-can interleave across the I2C transfers:
+>
+> >> +	} else {
+> >
+> > [Severity: Medium]
+> > Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
+>
+> Yes, but I think the devicetree should prevail on the driver config.
+> As data-lanes parameter devicetree was not parsed until now I don't
+> think will be a lots of it in the devicetree.
 
-CPU0                              CPU1
-set_config(..., PULL_UP)
-  update_bits(PULL_UP, 1)
-                                  set_config(..., PULL_DOWN)
-                                    update_bits(PULL_UP, 0)
-                                    update_bits(PULL_ENABLE, 1)
-                                  set_config(..., BIAS_DISABLE)
-                                    update_bits(PULL_ENABLE, 0)
-  update_bits(PULL_ENABLE, 1)  <-- pull-down left enabled
+If the dts declares more lanes than the driver claims as supported, it
+looks like either a bug in the dts or in the driver. So, as said above,
+either erroring out or at least logging an error would be the right thing
+to do.
 
-Both hardware and regcache end up with pull-down enabled, matching
-neither CPU0's pull-up request nor CPU1's final bias-disable state.
-Serializing the two updates with a driver mutex would close this race.
+Luca
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214170603.1212=
-55-1-gianfranco.mariotti94@gmail.com?part=3D4
