@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270559;
-	b=ijOCkmM8vvvdb5Cxi9aYn0wgpnNeuXKtOWCXGtiKCGMu7Ht//7vzYS1blPhbMV9CAjo4
-	 IHug2Ew+UOUOb//zi/l16uyYt5i4Xpzz3qVyuGxeMJv0MPP9QPT2O1z9pn6nseEvbhNQS
-	 b55YUPm9tU7CYkylUqzY7ZhJ/rafRZmgNrHvwY7pzFercqjvfK6bdHExXBkx3yBJYkmK1
-	 MO3ERGElkt3BjCdZ+aHEo2/XUVVFZV1K9DIITypbLmbKQuYQSAfLiDFLJSRouzwnirRF+
-	 wyw06WbxuWne89lyUjF7EIxxrcpMwV+FGlVlxefpHKXI1KjXtm4XZ/F4OPPXEeB6DaA==
+	t=1797270560;
+	b=Cu1y2j5YsvJuwUo8vnK6ImzcRBBWqPKpBhPhqxt9+zllgSEqrDvtW4LVPrbw+UunJF1t
+	 d7145PFaefoAm96JdN28unMuRa8NLkdPX46/Zk1kHLaAW0MEqyYxNIRGx1h7Se8s6cKj1
+	 B+XsRDsUwbFWuxENchjz0XXpIdSgNG4VRgkhaDxPnj8SP0twyAxuz261BAq2LCvamFqlQ
+	 YhmiUyep+X5faT16wmkVa3p9eaGrUC825YWKVKSe+lBNq8FcxIgQZc9eE47DVphsrYWKF
+	 MMNLfSa7SErl7JYHy3hbL700j5mgMKcFjoBbUXCRz8LvSESqYnrbDb/b4A8SSUOOAeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270560;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZVHO7LfVKzSSnKKULWNvHHiwnwTyBO4kH3G1a+4f/pI=;
-	b=0ts1eIUMNDAqvvMTWt4UytuMoVOxpnkDKNvP8UrdXQG3jui72CBTNozwyTzzcu6yRoIV
-	 rtMWzhKDIOfIc2+9E53v83H/lq/m6UOfHBOywwOxs9TKUahHPYTWJksf1TZljgLuncN9r
-	 RSV9zyFYTksMj3FUtOkSTXyveFtTCO9p9te0UgYVWktLM+0eFlsi7zf0GKWJnpXGy46Zn
-	 D7V85y67E5lJMexMgmQW2ybj/zrI2ARJ0gs2dZcTiHQ5mzGukFiOygpexDbtce0yQKghK
-	 KkdIJMUhAtjXBmosSo/WedX8rUZ2cHqQZRHS+AVx96Onj5RspIOHlTUz7nMulrqa+fw==
+	bh=Rs5AxpCA/jN9rl44tq+1UbYfmKbThvCDBU5qWrRUre4=;
+	b=vbmk3qWCVHnMsz8Ja14P0VyVHwA1XFjAkmu+RVFA87O0/ugOiZCQULQqjmpYZtNtZzsZ
+	 QhfC2chNZrYJpAieVwwz9ZQKREobsnoM9WCpZ2ww9VP0pRfPAxNA7gulVPcg9VwqOlcgl
+	 FsUA+GojLAZNY5BFQC6qfmonAu5UdqO4jRyVgZKK46m2lM6dYycyodrQwDTwhjJ/Y5NYr
+	 1teBDm+GOe4oqe9ob6q1uFZgIw6vHWmlfkAs8aapUGbDfUTpY/tO/yq3oPva9fLxqLYLQ
+	 rFGX8WV6TLtSncg+Es0NT3XuHcKIdfpo3Fh1YD/1iDPyKQcA++xkTfXkOrcb2Wk1VTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnmxDB6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+sKKfXw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9866D606A322
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A408606A322
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnmxDB6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495101F01564;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+sKKfXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE8F1F01565;
 	Mon, 14 Dec 2026 17:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270559;
-	bh=ZVHO7LfVKzSSnKKULWNvHHiwnwTyBO4kH3G1a+4f/pI=;
+	s=k20260515; t=1797270560;
+	bh=Rs5AxpCA/jN9rl44tq+1UbYfmKbThvCDBU5qWrRUre4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JnmxDB6d6bJvHVpiFqU8780ysh0OBumm7mey6j3hNqcnHcK8963TCWVerRibrtRW9
-	 xLUcdIg/+acqRdWmD8taX+3iFjhQvOj733SM3QzKaBgF0VkSUucHllRhQlIIVGRa1+
-	 F0cyoTlyl9uLsQKSiWAgvylonUfQkKPoOiOqdx1LWsqXbUrsqfIwn5S40WRl4VxnBh
-	 iFSw+tbJTQpbQ5KRNXcf7PWwRVjwkTFeCvwlSb13MxgHhqmY4eLn3radKKKQSDVtZp
-	 XUWHkU4EDMB9tB+GAvhOrVSVdYhIlwLH4ewDY1G1rVkjUi54ALfQHuf+TDgWkkfJ7B
-	 tglUT72DmfwOw==
-Message-ID: <sashiko-outbox-269195@kernel.org>
+	b=U+sKKfXw2Fi16W7BNyrdlDHxIwjbwgQyyOm0B58x1kc7pfhtKmbIlhouIoWxY9Mzi
+	 VeSJ10DJIQ1G4MiLYi7i8/Ommjw6gJmXhBe9E4TedeYLd3Et2n8SLQlk6GoNbvEInc
+	 mBZdJ8rupIn1D04ZQifVB4428SnHVNzwK8P37a1VrK92j88rpShtRpz5ADK5aFz/sO
+	 wy4V2hqGKmA81PR8kA4RjE4i49vrNvs1nsTbz0z7QiX2BupMqdBKpxAQITFP3uL1SO
+	 N9hkdSlPaEjX2ozoYytC18KqBJvugDWxIrJ+K8bz11Y7AtKDFqD+3SJfahFNe/ZvXC
+	 UTPiNOJ8oaHrw==
+Message-ID: <sashiko-outbox-269196@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
- interface for drivers
+Subject: Re: [RFC PATCH v2 net-next 3/6] dt-bindings: net: dsa: realtek: add
+ new rtl9607c switch compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rustam Adilov" <adilov@disroot.org>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213174812.54542-3-adilov@disroot.org>
+In-Reply-To: <20261213174812.54542-4-adilov@disroot.org>
 References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-3-adilov@disroot.org>
+ <20261213174812.54542-4-adilov@disroot.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,166 +61,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:49:18 +0000
+Date: Mon, 14 Dec 2026 17:49:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net: dsa: realtek: double exclusive reset acquisition in
-  rtl83xx_probe()
-- [Medium] net: dsa: realtek: rtl83xx_probe() skips GPIO reset and delay
-  for syscon
-- [Low] net: dsa: realtek: missing OF dependency for
-  NET_DSA_REALTEK_MMIO
-- [Low] net: dsa: realtek: realtek-mmio.h omits driver
-  register/unregister wrappers
+- [Medium] dt-bindings: net: dsa: realtek: compatible enum rejects
+  syscon/simple-mfd
+- [Medium] dt-bindings: net: dsa: realtek: reg branch applies SPI schema
+  and bans mdio
+- [Medium] dt-bindings: net: dsa: realtek: undeclared address/size cells
+  in example
 --
 
-commit cb1891e2d8e075c97cf05ab91259f0f10cff39f2
+commit 5e7a2ab4f63e5441b40ca5b35b96ee9da849e4a7
 Author: Rustam Adilov <adilov@disroot.org>
 
-net: dsa: realtek: add new mmio interface for drivers
+dt-bindings: net: dsa: realtek: add new rtl9607c switch compatible
 
-This commit adds an MMIO platform interface driver for Realtek switches
-that retrieves its regmap via syscon, and updates rtl83xx_probe() to
-support syscon-backed regmaps.
+This commit adds the realtek,rtl9607c-switch compatible string, documents
+MMIO-connected switches, and adds an RTL9607C device tree example to the
+Realtek DSA switch binding.
 
-> diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kc=
-onfig
-> index f1530ba0db612..aa4955fef4aa9 100644
-> --- a/drivers/net/dsa/realtek/Kconfig
-> +++ b/drivers/net/dsa/realtek/Kconfig
-> @@ -30,6 +30,13 @@ config NET_DSA_REALTEK_SMI
->  	  Select to enable support for registering switches connected
->  	  through SMI.
-> =20
-> +config NET_DSA_REALTEK_MMIO
-> +	bool "Realtek MMIO interface support"
-> +	depends on MFD_SYSCON
-> +	help
-> +	  Select to enable support for registering switches connected
-> +	  through MMIO.
-> +
-
-[Severity: Low]
-Should NET_DSA_REALTEK_MMIO also depend on OF like NET_DSA_REALTEK_MDIO
-and NET_DSA_REALTEK_SMI?
-
-MFD_SYSCON does not depend on OF, so this option can be enabled with
-CONFIG_OF=3Dn even though rtl83xx_probe() requires of_device_get_match_data=
-()
-and dev->of_node and will always fail with -EINVAL.
+> diff --git a/Documentation/devicetree/bindings/net/dsa/realtek.yaml b/Doc=
+umentation/devicetree/bindings/net/dsa/realtek.yaml
+> index b7bb60af623ca..cac3686e39e06 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/realtek.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/realtek.yaml
 
 [ ... ]
 
-> diff --git a/drivers/net/dsa/realtek/realtek-mmio.h b/drivers/net/dsa/rea=
-ltek/realtek-mmio.h
-> new file mode 100644
-> index 0000000000000..e10e535f6b20a
-> --- /dev/null
-> +++ b/drivers/net/dsa/realtek/realtek-mmio.h
-> @@ -0,0 +1,29 @@
-> +/* SPDX-License-Identifier: GPL-2.0+ */
-> +
-> +#ifndef _REALTEK_MMIO_H
-> +#define _REALTEK_MMIO_H
-> +
-> +#if IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO)
-> +
-> +int realtek_mmio_probe(struct platform_device *pdev);
-> +void realtek_mmio_remove(struct platform_device *pdev);
-> +void realtek_mmio_shutdown(struct platform_device *pdev);
-> +
-> +#else /* IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO) */
-> +
-> +static inline int realtek_mmio_probe(struct platform_device *pdev)
-> +{
-> +	return -ENOENT;
-> +}
-> +
-> +static inline void realtek_mmio_remove(struct platform_device *pdev)
-> +{
-> +}
-> +
-> +static inline void realtek_mmio_shutdown(struct platform_device *pdev)
-> +{
-> +}
-> +
-> +#endif /* IS_ENABLED(CONFIG_NET_DSA_REALTEK_MMIO) */
-> +
-> +#endif  /* _REALTEK_MMIO_H */
-
-[Severity: Low]
-Should realtek-mmio.h also provide realtek_mmio_driver_register() and
-realtek_mmio_driver_unregister() wrappers to pair with these #else stubs?
-
-realtek-smi.h and realtek-mdio.h define those wrappers so multi-interface
-subdrivers avoid registering a platform_driver whose probe always returns
--ENOENT when the interface is disabled.  If MMIO subdrivers always depend
-on NET_DSA_REALTEK_MMIO, the unused #else stubs could be dropped instead.
-
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/=
-rtl83xx.c
-> index ad42c05d0a88d..73179fe8ce04d 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
-
-[ ... ]
-
-> @@ -189,20 +188,29 @@ rtl83xx_probe(struct device *dev,
->  	if (ret)
->  		return ERR_PTR(ret);
-> =20
-> -	rc.lock_arg =3D priv;
-> -	priv->map =3D devm_regmap_init(dev, NULL, priv, &rc);
-> -	if (IS_ERR(priv->map)) {
-> -		ret =3D PTR_ERR(priv->map);
-> -		dev_err(dev, "regmap init failed: %d\n", ret);
-> -		return ERR_PTR(ret);
-> -	}
-> +	if (interface_info->syscon) {
-> +		priv->map =3D syscon_node_to_regmap(dev->of_node);
-> +		if (IS_ERR(priv->map))
-> +			return dev_err_cast_probe(dev, priv->map,
-> +						  "regmap init failed\n");
-> +	} else {
+> @@ -53,6 +56,7 @@ properties:
+>      enum:
+>        - realtek,rtl8365mb
+>        - realtek,rtl8366rb
+> +      - realtek,rtl9607c-switch
 
 [Severity: Medium]
-Does calling syscon_node_to_regmap() here cause a double exclusive reset
-acquisition when the DT node specifies a resets property?
+Does this flat enum reject the "syscon" and "simple-mfd" fallback
+compatibles used in the new example?
 
-syscon_node_to_regmap() calls of_syscon_register() with check_res set,
-which acquires and retains the node's reset control via
-of_reset_control_get_optional_exclusive().
+A flat enum on compatible restricts it to a single string, so the
+example's three-string compatible fails dt_binding_check.  Meanwhile,
+rtl83xx_probe() calls syscon_node_to_regmap(), which returns
+-EPROBE_DEFER without "syscon", so no usable MMIO node can validate.
 
-rtl83xx_probe() then calls devm_reset_control_get_optional() on the same
-node, hitting WARN_ON(!rstc->shared || !shared) in
-__reset_control_get_internal() and failing probe with -EBUSY.
+Also, "simple-mfd" has no MFD child bindings modeled in realtek.yaml.
+Either allow the required fallbacks with oneOf/items (and model any MFD
+children), or drop "syscon" and "simple-mfd" and map reg directly in the
+driver.
 
 [ ... ]
 
-> @@ -237,7 +245,7 @@ rtl83xx_probe(struct device *dev,
-> =20
->  	dev_set_drvdata(dev, priv);
-> =20
-> -	if (priv->reset_ctl || priv->reset) {
-> +	if ((priv->reset_ctl || priv->reset) && !interface_info->syscon) {
->  		rtl83xx_reset_assert(priv);
->  		dev_dbg(dev, "asserted RESET\n");
->  		msleep(REALTEK_HW_STOP_DELAY);
+> @@ -421,3 +427,55 @@ examples:
+>                      };
+>              };
+>        };
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/mips-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    ethernet-switch@1b000000 {
+> +            compatible =3D "realtek,rtl9607c-switch", "syscon", "simple-=
+mfd";
+> +            reg =3D <0x1b000000 0x1000000>;
 
 [Severity: Medium]
-Does skipping this block for interface_info->syscon break reset-gpios
-handling and post-reset startup timing?
+Won't the existing "if: required: [reg]" branch reject this MMIO reg
+property and forbid the switch's MDIO bus?
 
-syscon never manages reset-gpios, so acquiring priv->reset with
-GPIOD_OUT_LOW and bypassing this block skips the reset pulse and
-REALTEK_HW_START_DELAY before detect() runs when var->num_supplies is 0.
+When reg is present, realtek.yaml unconditionally applies
+/schemas/spi/spi-peripheral-props.yaml#, which limits reg to single-cell
+values in 0..256 and spuriously allows SPI-only properties.  Omitting reg
+instead falls into the SMI branch rather than requiring reg.
 
-Similarly, of_syscon_register() does not sleep after deasserting resets,
-and a syscon pre-registered via of_syscon_register_regmap() never
-deasserts them at all.  Skipping the hardware reset also contradicts the
-rtl83xx_probe() kernel-doc and is not noted in the commit message.
+That same branch also sets mdio: false, leaving no valid way to describe
+the MDIO bus for the internal PHYs (phy0..phy3) that
+rtl83xx_setup_user_mdio() requires and returns -ENODEV without.
+
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <1>;
+
+[Severity: Medium]
+Are #address-cells and #size-cells rejected here by
+unevaluatedProperties: false?
+
+Neither realtek.yaml nor its referenced schemas define #address-cells or
+#size-cells on the switch node, so dt_binding_check fails.  No direct
+child in the example has a reg property either, so drop them unless
+addressed child subnodes are modeled in the schema and example.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213174812.5454=
-2-1-adilov@disroot.org?part=3D2
+2-1-adilov@disroot.org?part=3D3
