@@ -1,80 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220175;
-	b=BrDHrpOHj5bR3mY+KI6SqeMlpBqWDCTuTe/D6jiBs9XcvS9sv5TOjmrpDA9HneXgXiru
-	 qrdzwlJDyYgoajh23aTaAn/jZhGYQ3cw1cnk6+kZvZvdTaiCaZtAvaNOIxgFaoGGhcKrT
-	 qR24375U8hh4WbiRLgZE61mCeVRa3H2CWR3VHlZL5aUvG1gpSK4X6JykoRz2SJa9/UKYS
-	 nW+tsCx+Wu7yBIqHiV9+pvQfOyEMw6R/rUGrM7ufxV2bIbGYc/Fm5IzVGRIvi7G62dPx1
-	 uotlfrXxTOyxAUBTbUSMBTDUlyJoMldN4h/io8AviBBkcISKOK/cdkY0dtLDYD2lI1Q==
+	t=1797221135;
+	b=5IW5Pui/iBy5fIDJ/4L9y03uOBpJNYXuG2sWvkVYj6qYYS2EA/khLdB8CqzThMGfD5vl
+	 2W1vILTfO2S6DMOzXK9b/FuA/h62K3uTwMrAhbgeVlPFRT3VBxkyiQnNYubxJZNHBmT0O
+	 wQVY44+iZe7C0LwiwBNq03FlHdF7eXqX5NwFCLc+2Ftva12mqZzgU7SAUUQZI/B2XMl/D
+	 x4Hn+TWwfYimkyKW+vnk95bv51+lp7BjxQyIfrN9PZ05aIqVKwtytymcwNv4f+6yWi9Z6
+	 L0LU7QHIBMbOBNBTgosk+gyZ2X1CcNv/lp8OkQTYo2NdhXfCWH1OGr57+usaotZI40A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220175;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221135;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
-	b=thbG65toJ8VG8rA4eJiY4Mjo/C9JqbuHhnWRANtxxu+F7O9W2OIaC+AOuiFwxfq0cYg4
-	 nvT7KvN6/Klck6gozh3AM+b9cMNYhDH46dLAUMY8+ZoOW8/AWIiOMiXjy3eMX/tkupsvf
-	 a867ROrI9LLkAVC/PtOj5EHHWwS6GikozDbNyevZaNorpM64ylJFZXsxtUf7e6LoCXuMF
-	 3wQS//5ByLrySK+oR2Nyrge62TRYDGP5elxzOer60HX1EhC6NEobDDpkwxKtLCCcx/JXz
-	 kJp8yeC+y5If77eN5p49Tt02ydG1MLMW8/b9tFjJXSRvR2FMFaX6FhuiWwT3yLFSkTw==
+	bh=MJ7RArNMYTfvGUbwuQfNqxI4emG/gvMoXaNt3DA3eZE=;
+	b=anEhzt7Xs6d1+QXvs5J9xV9z74cLBovfAYaGNAtp2bCxyGae4J0bWRxIG3F9lqlsmzmO
+	 vcrpHHWkT312QE1jQmmLApv9/Kv/ui8GY6KUoCIgfQXQcO9lu4rM3BcfiqNUv2L4c+pdJ
+	 o8tsK0zaFyuuFuV9R7X+Iz5TeWA+dKnn3qLfU0qXLpwl/t4vEif2oXDZ1bS1RK9naficE
+	 WGRnuYM/ROri35YXw5b9XIH3TSsseeJpVAU3++HMNc+JajnZ2/EGCf7V/TuJoPxIYHG10
+	 jVDB37TO9thRfToQG7hdjorF5JAPAWFlSwuk4KU2sDQYKC6DTpmaqSlDwwFHaFs2s9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f7V/jx+1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WmKOfZL/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCBF606A31D;
-	Mon, 14 Dec 2026 03:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94564606A31D;
+	Mon, 14 Dec 2026 04:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7V/jx+1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7771F01563;
-	Mon, 14 Dec 2026 03:49:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmKOfZL/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758D51F01563;
+	Mon, 14 Dec 2026 04:05:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220175;
-	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f7V/jx+1oR2Gfyic3qvBQ0LjIOD4KOy4lFstxiq+Yqx+g18CbWQUVHuQyZ7MgwRfB
-	 aZznoPiSoZ/3myqgNfkRHxqYOq2quaNuIfQpqd21oIQDOF5rHubTAr8Wmq45E3FJMY
-	 8MSLftgHcwsJjokn9VPfo4yPdg5ElYxQBGlIHHu08fZxwkRLYEcHXaGicpeDUq0F7X
-	 wMzsgR+vwzk8seqS2CKzGdesWmBwx8+2OKaMNJtmN5JRDn3koEH9oXset8LJK4SAh9
-	 28rM/zgBLCQ8JVpl4eS/WWNC2CbQ9QKTb6Qxks5Wk6PulDxP5MOe8a7/LnDUOh6XDo
-	 EiZUNc6NpFYRA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Sreeshankar K <sreeshankar0910@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Petr Vorel <pvorel@suse.cz>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
-Date: Sun, 13 Dec 2026 21:49:29 -0600
-Message-ID: <179722016189.1367844.8269469647512611580.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
-References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+	s=k20260515; t=1797221135;
+	bh=MJ7RArNMYTfvGUbwuQfNqxI4emG/gvMoXaNt3DA3eZE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WmKOfZL/52jUHAk2GYTv7RpTeP9Glq9UIECWRFshHki5xQH1y5hPwyG0jHJzLJE/W
+	 H1EsfQZZFCN6xLoQR8T4sNQweUtEkkqo5BOhF2NyYCfTwvf0rys/xSxLwCWwURRVZ9
+	 KQUX3buOe8ZOKXFr2qoNnLE8JjZZb0cGUZ0t2hEI4+mHm0FdjUw28LNbFecFT+QHs/
+	 TKO0iEs5dojDrKyE27Xxl68hAcA5PjAGvPeMITPjQPssLvQxRrVPDSTrMNvbba04M8
+	 BNto7y+xsaU8gaavSz2yL0m6qjuMk5P/dwTM4XVxwikct7tObj36mvfics5wCb+i2W
+	 VB+ZmxAz7RtwQ==
+Date: Mon, 14 Dec 2026 04:05:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>
+Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+ linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
+ upconverter
+Message-ID: <20261214040525.01282218@jic23-hlaptop>
+In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,25 +68,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Mon, 07 Dec 2026 20:07:12 -0600
+Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
-On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
-> This patchset introduces foundational upstream support for the Qualcomm SM7250
-> SoC (internally codenamed Lito).
-> 
-> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-> and 6x Silver Cortex-A55) and Adreno 620 GPU.
-> 
-> [...]
+> The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
+> with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
+> with tunable filters and I/Q phase/offset trims, low and high band RF
+> chains with filters and attenuators, a temperature sensor, and two
+> lookup tables (LUTs) for fast switching of its settings.
+https://sashiko.dev/#/patchset/20261207-admv1355-driver-v1-0-4d025b50725c%40analog.com
+Lots for this one.
 
-Applied, thanks!
+It may be getting a bit too paranoid about some of the recovery paths, but
+otherwise seems like some good things to deal with in there.
 
-[6/8] dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-      commit: 6a303ed5f5d03d367491956d2c0cc996df75ef0a
-
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+Jonathan
