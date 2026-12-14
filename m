@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234503;
-	b=pPgRhT93IW27bv+17bngfAJRQRidgT8jTdsmskQkcaI+KUTjuty3TvLSSPO02ZolNn2d
-	 YMuVBg6NcPulTTuCMkM94VpSf3Ccd00EY1nVreBZ8rq2+9pgVSZaqGmHBcCPYaLv9vmbS
-	 ycmXNVOeK7JCv426hwxYPgiHu+C/c3HXdsWpelb3u9KN9eDIKlh5BZU48SFXElZSu3pGs
-	 iwPYyoiBkS0CqYEP3gDsZM38Frx1FuIXMJjcI+JszJUGG8JCh9QrDJIbymDnOb4p0eru6
-	 tvCGjbokK8kQz+RkeG1D4cTAokCH+XFEWq7SB2ohSZsFdm+w7qKzuMIbc6qhfWz1H/A==
+	t=1797234525;
+	b=HoeA6xwPYYaMsfUHcVnKGIzOkW0Yf5gGqHno6dl0giiZveJlQBmayPC0surpnbG6PWzz
+	 Xv9E1vWlz27qVEKFetauHp5yH6XTYKj6nW0NsNpZPL1Txanz4mo4GrMlOLTsaqzks8cNG
+	 6S9YD1wL3A4jyqT6Kdv1HXBRvditf5hxwvut5K0djrpk2wj/rl7pdUpbYVkQZ9E5MjlBE
+	 H429zAcycI2AIPBfZI+YOHANKzCaEommlUOr+7NHyGoVY7yl92f/sQfJe2Zzu18bkQKLa
+	 R2M+NMmChoh1oRPsh/6wBn/DwgqpmTmIGy7MnIGh7ptJJ77oAL0scBxUPNNmV/WqlIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234503;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=9nDZDBCEpJmpjt+QrawN+5sKhShObxkMNTWciXCmVos=;
-	b=zzSVeM/1axzlNgqNXevsCXljwdRPeIr61h+sXnGMARcVQSCdeNjb5j2my6JgwVXrXcJW
-	 U6XlxSzGLmRETsjMUB8UfCOCKOxMocrhkgecLtHqHWn8Q7r4LuU8EEU3YJjt1F2iNgGQP
-	 PzgYtXp/C79W6/p0W+bro6VQwDYbGTLV16lF6WFP0MvNbhoM0QD8VhnP6ha0TtfJ2kGJ9
-	 hCeyRRcie6EeuZ2OLvyDBzG3woXl/LFqiw+H2UOP9IFzuCxLJMOwUkx1Rf+rHW++c6Bqf
-	 HLNrGb/jvahxz4vi59j3V7kh72OsCvrx5pjYWfP9FCZ23XOq9FnDY8KdvrGCzRiqmYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234525;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
+	b=qrMwP+3ba5Vub0zHftWFHjm1E3mwL1HDhy1HWSBZ6ek6k9lvgPZGSCCx3ydX3Ov51K6b
+	 6+9UkH6f11aPr2ny6lzj/T4anTH4tjFNYH8o2mUBc9YzNI3XRHB2uovRf/uoCO6zdSq8x
+	 wOtX7YTRFa714dvaphuwGxTmxh/hP11FB6ZuB7RrRAzGRSdH9zDwOAvUERXYfZTMG2Dib
+	 Qm1Q1KJHpNtcLccBFGwuA7hF69RV3Byi3xPmem1CgkGIdb7YpCP7D/ZKJ1fTHparXRSBS
+	 YWFfBotte1AVinN3X1cGDlK5819wa2qNe71kUbCdg/KGrBUMM+9Ik8P/UnQoPal2FXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=X1N4D7bM;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B9A606A33E;
-	Mon, 14 Dec 2026 07:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B9A606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3C4606A327;
+	Mon, 14 Dec 2026 07:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3C4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=X1N4D7bM
-X-UUID: b8732f72f79211f1a7aecdb2598be72c-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=9nDZDBCEpJmpjt+QrawN+5sKhShObxkMNTWciXCmVos=;
-	b=X1N4D7bMPTJcLQzkxh7jpSsbQ5fsTHtyFfUTGSCXQwo/ZvUgGxos2iq0nK8WTQkloXVDkjfkE+9lvb4vg044pToC678rA8CnE0khjbHMK4MDRz1XvPofSt0w9CZ+r+JBhnyjwRTQ8LMz/xy9H+uIEeJSeqOD8Qh6nqsJzfbUTIc=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:3b64762c-7d1e-4be2-a95e-0ad97189b42c,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:85d5c765-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b8732f72f79211f1a7aecdb2598be72c-20261214
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2030362274; Mon, 14 Dec 2026 15:48:15 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 15:48:14 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 15:48:14 +0800
-Message-ID: <a0827350a615e476df937e52aae33fc5d8bbaa59.camel@mediatek.com>
-Subject: Re: [PATCH v13 03/15] ufs: unipro: Move Tx/Rx FSM state definitions
- to unipro.h
-From: Peter Wang <peter.wang@mediatek.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
-	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
-	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
-	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
-	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
- Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
-	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
-	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
-	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>,
-	"Frank Li" <Frank.Li@nxp.com>
-Date: Mon, 14 Dec 2026 15:48:14 +0800
-In-Reply-To: <20261211-b4-ufs-s32n7-v13-3-9c196a0a00a8@oss.nxp.com>
-References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
-	 <20261211-b4-ufs-s32n7-v13-3-9c196a0a00a8@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iV3ZZ3xt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797234526; x=1828770526;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
+  b=iV3ZZ3xtNlZ0vAA0c9CcgiIMGPkt1BQnPUj8oZkCrzyC4Jl0pt+7pSIU
+   waS4XO/YVGqGOzL2cgEyaSTp6HCLnf3j5xnDs972y18cTZcs/d0Zmy0cU
+   6gPnp94dmXpy5w6mPlF4CQQ7vJe16XGaf9AisTGlakFkeq/SjEQFR+Xpa
+   fi9kGT8aUXxXeDWvGozzcAQ37xhzFeQylNeZ5geOl5J3CiunLXAFVfUPu
+   1qQU8w7t+MWJXIqKOAfbZzapVLb43r03ditAC+Fd/HfnvU+1mDfoqvf59
+   jVx0s445ZAkFbIXgQSX5MfNxV2Sb/OaU9v8XJ1RYNzURuV/mi9cmyP+Xa
+   Q==;
+X-CSE-ConnectionGUID: FsKdrUZLS32Aoz4fEJxk7A==
+X-CSE-MsgGUID: z9nAufG7TZ2AaskvzlJARQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240401"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6240401"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
+X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
+X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16717291"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
+Received: from [10.245.97.97] (unknown [10.245.97.97])
+	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
+	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
+Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+Date: Mon, 14 Dec 2026 08:48:38 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,33 +76,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
+ =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
+To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
+ <tbevis@amazon.com>,
+ "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
+In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
-> Move the Tx/Rx FSM state definitions from ufshcd-dwc.h to
-> include/ufs/unipro.h.
->=20
-> These state values are UniPro/M-PHY related and are not specific to
-> the DesignWare UFS host controller implementation, so unipro.h is a
-> more appropriate location for sharing them.
->=20
-> As part of this move, drop the driver-private TX_FSM_HIBERN8 define
-> in
-> ufs-hisi and ufs-qcom and repoint their Hibern8 checks at the shared
-> UFS_TX_STATE_HIBERN8 enum constant. This is a no-op change.
->=20
-> Since the definitions become visible to every user of the shared
-> header, prefix the enum constants with UFS_ (e.g. RX_STATE_HIBERN8
-> becomes UFS_RX_STATE_HIBERN8) to avoid polluting the global
-> namespace,
-> and update the existing AMD Versal2 users accordingly.
->=20
-> This also prepares for using these definitions in a subsequent
-> commit.
->=20
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-> ---
+On 12/11/2026 8:34 PM, Frank Li wrote:
+> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+>> On 12/11/2026, Shulzhenko, Oleksandr wrote:
+>>> Hi, would you mind submitting this binding separately?
+>>
+>> Sure. I'll post it on its own, with Frank's Reviewed-by and the
+>> description style fix he asked for, and Cc you. The AST2700 series will
+>> then depend on it.
+> 
+> Needn't post it single one if not other person depend on that.
+> 
+> Frank
+> 
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Hi Frank,
+
+I would like to submit the patchset for implementing the same properties 
+in the DW master driver. Since this particular binding was reviewed, and 
+HCI submission may take more time I asked Billy to submit the binding 
+separately.
+
+Would you prefer that the binding remain part of the original HCI 
+patchset, or is submitting it separately appropriate in this case?
+
+Thanks.
+
+>>
+>> Thanks
+>> Billy Tsai
+
