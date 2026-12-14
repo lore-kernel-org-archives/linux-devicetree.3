@@ -1,57 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262390;
-	b=0CvHyzbRD7f5ntYa4Xmw1d6L2NMejJUme8iEr4XzV6sNgiMieZ4Gqkkg3Gq4i1pT+Uc2
-	 e1OcxLRINTy+S9kX0g6nqKKlmPoyaZB+G2h4o/oj902VV1GMKvfyIVJW8LTilTNvew0S3
-	 lMKfqKV89KfRyJnwKjz572ZyPrYlMCUAoniOnJ7rRiLJGyRWziVSDAtTiFK0Rw83X/sH6
-	 22kODYNYlivWuEyzONqUBrprkQqicwqnnSdt1tUqbz9tOstZWsw74/tqqI3t+yIod5cAd
-	 57+THFDY5sdLs/K5/csYDCZG6zhpYqcEly1Z7Ge0PL5wj2LZrFQallkgonWfhE+bzeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262390;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0EbGw6JGfjCMCmwHmyOuzgKgpQJ5ebezwjImjoiA1Pw=;
-	b=alop56QP6ocM8+9lN9ZPQtWWQ6PA2lMrUHQsvBQfettNzqW1q7karnhNusmwsb4o/P+S
-	 wbZOjn1mUFTrUcT/9MqbmTLy99R+6B581gKiih/v2sKQ2SdRFF2G9T28axqfU8ypwgPK3
-	 M6gGd83UT5L3iTmTtFygjmr2ef9qYgqAl56rhNAwUsXbHk0CyPOgiAEf8H9ptC4kLzm1Y
-	 pug3LTXpYKcrKkO8e4xkgP0E2TE+9mRd8EsV7GMPNcokcRCWT9h3jw3GCBBF6Ny0PmZNI
-	 Ovh02+5txe0+45L6mJoLMPTfFZXBln8hpIX1bsdMmP0wm182nD8Zuhfs/24+bfyIDug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBFl5gN8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.47
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797262477;
+	b=Uv88kavBndwn98efZY+yFBsB7g2GqYTer7mXv3MFJ0pFKNdRYrF4VUtt2+LqRiCqM/xI
+	 rGsV2MYJUGkG3rJZGVDApnUp/0EAzGqxxbtgGWtImlNYrlNOYGVRk+oUnekOnj2RDREJ9
+	 n9S6PhvqZQybV/6qvrwIE8PvCrleL7AJ0EM6jcg5cdpDKXaZq42OdAoSYr9/ZEKkcTg8J
+	 T/0fmEZZ5tDZWzNR/+5dMddl9rKhTAZqmJJ5yfEpbc43HtHjSOLy8gyOoPhG71ZHipLd6
+	 qYR3jD6AXLn8wf99agk+1Qq3h0RqIYmPPr+QXaIUO1s4+XQCsVMGGPQBp8MEWd1EfkQ==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262477;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:
+	 Message-ID:Date:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:x-checkrecipientrouted:NoDisclaimer:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gICvLPuFMRcWConlBuc2xbTwo74Y+vbd5k8XS88wwsk=;
+	b=YbxZANciIRioGTo+c3FaUXkSKQoE9wqph0NBiN1cbG6kzZDbp4X1l08Ya4DpcwYlzgsw
+	 036VwY+I42hxxfxML1CwZRxnsYWbQoMbaMv9xV/y9fp5Om8ycy5ScwgTMMDDcjxEWa8U1
+	 nPom2gCTrNL1aSOpLNbPOn4Hfq7fOOqbA/sNN/ShdeKf19QAvTg6TWmYFmMgmi6ng4woB
+	 q7oLT+HKisv/3M3XsBA8EbtZKvdwK+YxWKRY8C8ojtk9QL+i0Yk5Lkz0Qp6LIee5coA6W
+	 av5FYF3E/60nA2To+NsBDKV674p24FocVd4fbW32BjFoRk7JOY1hoGP6sXk61YOdKEQ==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="fYvPZz/m";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="fYvPZz/m";
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.47
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011047.outbound.protection.outlook.com [52.101.70.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561F6606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 15:33:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9077606A329;
+	Mon, 14 Dec 2026 15:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9077606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBFl5gN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 917301F01564;
-	Mon, 14 Dec 2026 15:33:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262389;
-	bh=0EbGw6JGfjCMCmwHmyOuzgKgpQJ5ebezwjImjoiA1Pw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TBFl5gN84gjIJNPf02igX/t9rrshUJYyRGDGK57f92KAfjBqOWajaQZe2S15FYWp/
-	 ohii/biuGj1Lz3rFerY9v7SxDdzuEIJV+Q0IzXdKoxCY9KiFEvywyohVFrVPWW4isb
-	 j2fPCKrEyirafllYo7CX2E7izI0OwPVrgE5K6AWnU0eKkNdvsBw6fWTnAUijBhlrlh
-	 NMkyYEoAlEN9E6BOh0xBoHa/peQqZoZzkPKhm4LNaqaxdGRa8WglaE2zWR37ev6fxC
-	 nCBjMVrIC9ZDdL89TgwgVxdTqiyPaxsWMXW7N2INbVNORPTOF2+3L7jpliKpfnmhj/
-	 d2VTjphe2+SXg==
-Message-ID: <sashiko-outbox-268881@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/6] firmware: smccc: Add support for Live Firmware
- Activation (LFA)
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andre Przywara" <andre.przywara@arm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214150734.984329-3-andre.przywara@arm.com>
-References: <20261214150734.984329-1-andre.przywara@arm.com>
- <20261214150734.984329-3-andre.przywara@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=fYvPZz/m;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=fYvPZz/m
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=ApE5kl/AW4PSflNDLBLGmAPbgppcyvL5dcO1Pfvky4wDBWPNa0dbLTyAUULt0uPlGDN5pgDD9XTKqK7jaJvsQyE+9s+6ohaUtrXP0N0jr5jIfU5g7jXZgFjfCvQWe2eJ7Ov8FTMwbCfN6G2yer/7VOZ4H/r/XsCAsuhgcN1DK19c+Iq6R8lGQzxWuWvNJToPziwj4xWGxrRXi9puzxqtoteVyPf92Oi7F9Scz0A6PMW7gZnITALpGe/vtUzvCrfYWmGybM+k5hVSPZcA2wq8Vkbz6nSH7K/7L46n83CGz8wVR2XxZPCMdcs1JXx2Z/Aldvrl/ZERXKHJkVUSB7IYJg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gICvLPuFMRcWConlBuc2xbTwo74Y+vbd5k8XS88wwsk=;
+ b=KtKrTXi/QhypP61ceHblgKgMp3uqNMDS/x0jBS7cadWFyNCJ8KDJvwukoR7EVB/9WKAYVop+dLroqG3FJmX++D//E34WIxNOKPyshs68WaryGQNTmY/kHbzFu9w8ixmpSF3pucOkuQfWLvaBNjyxinUhmTT3NDKsGLEZnhtWhjdrdjIzgsmN3B2Ls9IT5fbM71B81idx4e9MtlxTt57jdAuuitAyC6IA0kar/+JrBZnMkRdqFEkgI34nE07o/QAQwka2mXdUo16vixFGumv5Pe6mHXd59dLVfKuas1MRbLnwQGs+K7w6mWoA+YtgH/loLJvQ10YM/uLBdT7MnANTXw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gICvLPuFMRcWConlBuc2xbTwo74Y+vbd5k8XS88wwsk=;
+ b=fYvPZz/mk1Qek0DOa1IiRzb8Uk0QBx8jgSb26uBniI4DyoPULgok5PdtwByAvymxlz5YX85CG2X7WHABwFlzqdWQ077fI2NbkCVVrEpyHk0R5eDSWuq0i8KQK2vM61ofg6wKddKyjIXnTzdJ3dAPWNwM+Khm6SMxmJsWL1M8dX0=
+Received: from DUZPR01CA0238.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b5::9) by DU0PR08MB9727.eurprd08.prod.outlook.com
+ (2603:10a6:10:445::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
+ 2026 15:33:19 +0000
+Received: from DB1PEPF000509FF.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b5:cafe::b) by DUZPR01CA0238.outlook.office365.com
+ (2603:10a6:10:4b5::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 14 Dec 2026 15:33:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ DB1PEPF000509FF.mail.protection.outlook.com (10.167.242.41) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Mon, 14 Dec 2026 15:33:16 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BxFdG0KTv5wweKjvJOBl+k4Dr4FCkBp5p7tQDj1ywTKUG4z7ngTajY5UllIEKfDRhxE6IbzYwcEXb0B5w5/RX9sw4kJUHDGuvYR0Aj/hNS/FdJp9+Yj+ATgdPByomOYgP6Wx80EAvMeTktVFxc+fvt3NWywm7DLP8aQ0e2lBGToiTiQwACxq+tlWcbq7O+XlkD3ZCTQfylZp3Mxcrdik9lGi5mmdCGbUYuPh5Qpkjn/Pdmy75itm8PhI+f43vhxmHqNsgOkgn1futZ1a+lSFu5lhosZZp3VGPCpVqjZONdyEbDyhtQXg/BXJaRBcw7z2CDa6UFF4tgCkontUFovL/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gICvLPuFMRcWConlBuc2xbTwo74Y+vbd5k8XS88wwsk=;
+ b=r9XLBAU9KjWAtfegqyt3xPpEy9K90B2IFX6+6kIyzq8IqAsLIoMAowupjd6kAWVhn889A3tLOjheLNGo32Ewz9ZrmUsU+3JgHgnueJNqa/cbuX/+ic20EcZQOcJ388utOjap8jVXoEJf8LstHbSD++ceyiV72SKJhse3kdMkjqL3AP7ljxciAo/jOb8rrsuOq/+i5s254YwG+0baT5cozL66LdNwN7GstvgkvxVvZvUAgdAJUsrkcBK/wVUUEHdqkSCnUD5AtYZNWp9HDKFQ523BoJbW7z8HZkdj4I72qBHAZZQLRitZDvf1H1iwGNeuexquLUXeZe+epfeqE85JQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gICvLPuFMRcWConlBuc2xbTwo74Y+vbd5k8XS88wwsk=;
+ b=fYvPZz/mk1Qek0DOa1IiRzb8Uk0QBx8jgSb26uBniI4DyoPULgok5PdtwByAvymxlz5YX85CG2X7WHABwFlzqdWQ077fI2NbkCVVrEpyHk0R5eDSWuq0i8KQK2vM61ofg6wKddKyjIXnTzdJ3dAPWNwM+Khm6SMxmJsWL1M8dX0=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from VI0PR08MB11823.eurprd08.prod.outlook.com (2603:10a6:800:324::5)
+ by DBBPR08MB10556.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 15:32:38 +0000
+Received: from VI0PR08MB11823.eurprd08.prod.outlook.com
+ ([fe80::694c:3790:be1a:8ddd]) by VI0PR08MB11823.eurprd08.prod.outlook.com
+ ([fe80::694c:3790:be1a:8ddd%4]) with mapi id 15.21.0688.018; Mon, 14 Dec 2026
+ 15:32:38 +0000
+Message-ID: <f984c1ec-90f8-4d1e-8b6f-f99c58d25675@arm.com>
+Date: Mon, 14 Dec 2026 15:32:32 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 03/22] ACPI: APEI: GHES: track error status pool
+ allocation size
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck <tony.luck@intel.com>,
+ Borislav Petkov <bp@alien8.de>, Hanjun Guo <guohanjun@huawei.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-3-157aac88560b@arm.com>
+ <20261210002537.63ff5fb3@jic23-hlaptop>
+Content-Language: en-GB
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+In-Reply-To: <20261210002537.63ff5fb3@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PAWP194CA0011.EURP194.PROD.OUTLOOK.COM
+ (2603:10a6:102:4c5::28) To VI0PR08MB11823.eurprd08.prod.outlook.com
+ (2603:10a6:800:324::5)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,614 +167,157 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:33:09 +0000
+X-MS-TrafficTypeDiagnostic:
+	VI0PR08MB11823:EE_|DBBPR08MB10556:EE_|DB1PEPF000509FF:EE_|DU0PR08MB9727:EE_
+client-request-id: 9a21a225-2903-4da1-a338-ca7b2f0882e6
+request-id: 71009c78-0d3b-4fc3-b66b-08df59f77bda
+X-MS-Office365-Filtering-Correlation-Id: b649c187-7891-4009-ad5e-08df59f792ac
+X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|18002099003|22082099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ i/GyXLDoYv1J3NCAZdKB/ICYgUiEu6C5n9kl2/2/BtF/GUMjaTZ/BozU82LwUs6QGOo/8c8u7Slj/ulJWLYv/xK7vB8FyrmRIVK5C/uTVIntHqIz3ysirZEI5G+gyxGLSBPXiv+CA4ZxLxLdvjzxzW8D1C72AIZiyQmiSSUojcmEi+NjYzDbcFDj2SZa89f6YRWI927K+2JMKIANiK3JrEE7YhA/p7OfqSAWQTpZ/vgzLLwGgKEbXijVcCS18RlL3o6xV/+K9lDKW8EiK/zg5pK7L6ifO5esQuqRc8l+fdKwhy3xB2rb6rLISqpBLAGxTiOgv/Zm4nKHDSLTt+ccNibsYdH7hMNXHZBQFuPWArnrzwQZn8xr2l9dHtHxyFdztgcJG+edl3MULHDiMuRH/GQJYV+VkWInfc8YuCSTRjHD7iH6kM5dZq4vxmgjAh37PFjbDz8kn/+Urra4AZRh0/t9A+ng35Lx2uGJvjC5Yb4aCeGVPs+GkebzVhwYcKkQHTv8Bu00GEDb7x+aPjhwztfk907Fia7JhIGvZalhIMXsBw91LOn08N/o2LB7sHSPWtEUGPuQk3Xs263xfEwMHvB59Xmpu2OqxUSn4QVe3xw=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ Sf+QSpGlwkBKW44gFq3dw96scuYeBu0aAJT9latEbEqXqLSzY4WMrW7WfOxgzgclNDKyxjjv9DCDCtVUEsExf5PEzzwLgwC90JevgcdT8mHbLpLNkjZMk/nQSTFPDY5XtVR9bwvdD85CjGLMmUEQJ4tIaED0qXnNMZL5SI/agoOmfPTTwSYT2kz60kDeG6xJXE8Wmva17J7atkrlveYQWV+YwxS8mQvTyik52HGx2jd9Muh+b+HUCjvPPay619/jB5OX4hCfQvOMggF5tBOtSOJ9knQTRo9VxRJPxQuHcfN5ESusOxdqwyBXAJ/e2Gk6Oqc1rEfa4t4GAv5D8pi9lA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR08MB10556
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ DB1PEPF000509FF.eurprd03.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	71009c78-0d3b-4fc3-b66b-08df59f77bda
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|35042699022|376014|7416014|14060799003|1800799024|82310400026|18002099003|22082099003|261102123227099003|10067099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|11063799006|56012099006|4143699003|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	cR5e1wqPsV0CQN5Dt3mh2n7UrOL4aWO8s2660S0LmmwnHfxps7RJR2GU0HypQCikAGJsZcUJE3AIQikvpdi2HvMmWNhY2QPk1W4Fl1kPWDJbT2PgyTio07Jp0cSS7Zr6dsekxvAJ02+Y9kORZhcMm2uE7S4eryAc5s6V3KiiN32Xo8af1xcqvhIo7s+dt9jxTM/nDH/GmET2T4X2uKrKW/ht2JNFC8N6v3vEk1QcTcfV7P8CkjeF+fm3MMK6m2us2uf69y2lSwHajOAhiieNhAlX6k2T2PTYKQ4prgwqoz8LtgIU3h+RKeA/cF28SGI/sIouxNNX9A/wtm81CsI2w3eeuiq7eZ+Q79OSHLSJye/e1gIywKJyMWhlBiHO8hGlv/pp9puRJkvuFDrUSlU7UZHKx69A5Pt03rtUtrP3tC8jQgqxeodRDBJQ/4qsgAn6vDQDFMdTUzMtJeS2rUrKS72rmll8ha9/q1VhjkouKDf2lyLgRKe2Q9hbcCVR+zx/L+RjvwsqRA+t+bHYLWOmVZIe+ozT3vDpMFizoCF1794+F2p4cq15cHMDcfMzCPrlCGDTqQTcTegtNETtirB3En4rCoqVsdpKHYrDRCw9F3b2Kci1DU5ZlruEDLkBZiQilr1ZAuouKceCM2QEKMr3Fg==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(35042699022)(376014)(7416014)(14060799003)(1800799024)(82310400026)(18002099003)(22082099003)(261102123227099003)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006)(56012099006)(4143699003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	3tVfZEGi/K6Pvk9qS4gfv07IJGojqynl/6bdOhv2S3zB5RttBR98Qf6232GPu6KvhwHxGuzjfiOwcgxo/nDkAFQjekrId7Uq7PIxciP+BctKgeelNnRjaUysA59TwSXuT5aZBmpT8vKwYzOPD3PNCyqM0lK2z3HI45roRwbGWh8YoOaFZ/CqLtu2S+wLxI1CdK4ua2bEGWb8jJMxKlSrF5UhbdSJzFdmpKPfeZAJpeNvaneiRC9kV+5NsyIEbflmQah8pgXZ4lHYzu3DM88iiSy6h33WUm6pE8bU1yrSd8aalnNnGNwdMeEGJ0DAdAVaKvIwtEO6jffslF6W5v18YylElRJTi1WO29zc7LQEH8Jq1Y/+MKM44JBREsSEa6c24ANzr/Gec20aE1HVSSOoOgDraccUIcQwMCxu880wgto7+MYiPmjmciSVh2NoT+Ga
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:33:16.1471
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b649c187-7891-4009-ad5e-08df59f792ac
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509FF.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9727
+
+On 10/12/2026 00:25, Jonathan Cameron wrote:
+> On Thu, 03 Dec 2026 13:40:08 +0000
+> Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+> 
+>> ghes_in_nmi_queue_one_entry() allocates a queue node using the error
+>> status length read from the initial header. The subsequent full read
+>> accepts a shorter error status, but ghes_proc_in_irq() recalculates the
+>> size to free from that shorter record. This leaves part of the original
+>> allocation in ghes_estatus_pool permanently allocated.
+> 
+> Why would that error status length change?
+> 
+> The Sashiko talks about malicious firmware changing it.
+> If we actually care about that (I don't think we do as guarding this
+> stuff against firmware that is messing with us is a hard job)
+> then defend it where we take a snap shot.  So in
+> ghes_in_nmi_queue_one_entry() check the length hasn't changed between
+> the header read and the full read.  If it has "scream" and fail as someone
+> is attacking us.  So basically same as the too long question which
+> will fail (I think) in cper_estatus_check_header().
+> 
+> So as far as I'm concerned,
+> 1. Not a fix.
+> 2. Maybe not hardening that we want to do.
+> 3. If we do, then harden at source for malicious firmware, then we don't
+>     to worry about the size changing anywhere else.
+> 
+> Jonathan
+> 
+
+Given that this primarily adds protection against malicious firmware, 
+would you recommend dropping this patch and ignore Sashiko?
+
+>>
+>> Store the allocation size in the queue node and use it whenever the node
+>> is returned to the pool.
+>>
+>> Fixes: d9f608dc1564 ("ACPI / APEI: Only use queued estatus entry during in_nmi_queue_one_entry()")
+>> Reported-by: sashiko-bot@kernel.org
+>> Link: https://sashiko.dev/#/message/20260708141940.75EA51F000E9%40smtp.kernel.org
+>> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+>> ---
+>>   drivers/acpi/apei/ghes.c | 8 +++-----
+>>   include/acpi/ghes.h      | 1 +
+>>   2 files changed, 4 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+>> index 18dc77491277..03eee0b2500e 100644
+>> --- a/drivers/acpi/apei/ghes.c
+>> +++ b/drivers/acpi/apei/ghes.c
+>> @@ -1348,7 +1348,6 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
+>>   	struct ghes_estatus_node *estatus_node;
+>>   	struct acpi_hest_generic *generic;
+>>   	struct acpi_hest_generic_status *estatus;
+>> -	u32 len, node_len;
+>>   
+>>   	llnode = llist_del_all(&ghes_estatus_llist);
+>>   	/*
+>> @@ -1361,8 +1360,6 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
+>>   		estatus_node = llist_entry(llnode, struct ghes_estatus_node,
+>>   					   llnode);
+>>   		estatus = GHES_ESTATUS_FROM_NODE(estatus_node);
+>> -		len = cper_estatus_len(estatus);
+>> -		node_len = GHES_ESTATUS_NODE_LEN(len);
+>>   
+>>   		ghes_do_proc(estatus_node->ghes, estatus);
+>>   
+>> @@ -1372,7 +1369,7 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
+>>   				ghes_estatus_cache_add(generic, estatus);
+>>   		}
+>>   		gen_pool_free(ghes_estatus_pool, (unsigned long)estatus_node,
+>> -			      node_len);
+>> +			      estatus_node->node_len);
+>>   
+>>   		llnode = next;
+>>   	}
+>> @@ -1431,6 +1428,7 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
+>>   	if (!estatus_node)
+>>   		return -ENOMEM;
+>>   
+>> +	estatus_node->node_len = node_len;
+>>   	estatus_node->ghes = ghes;
+>>   	estatus_node->generic = ghes->generic;
+>>   	estatus = GHES_ESTATUS_FROM_NODE(estatus_node);
+>> @@ -1467,7 +1465,7 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
+>>   
+>>   no_work:
+>>   	gen_pool_free(ghes_estatus_pool, (unsigned long)estatus_node,
+>> -		      node_len);
+>> +		      estatus_node->node_len);
+>>   
+>>   	return rc;
+>>   }
+>> diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
+>> index 7acf209061ea..56274dbe3bff 100644
+>> --- a/include/acpi/ghes.h
+>> +++ b/include/acpi/ghes.h
+>> @@ -37,6 +37,7 @@ struct ghes_estatus_node {
+>>   	struct llist_node llnode;
+>>   	struct acpi_hest_generic *generic;
+>>   	struct ghes *ghes;
+>> +	u32 node_len;
+>>   };
+>>   
+>>   struct ghes_estatus_cache {
+>>
+> 
 
-Thank you for your contribution! Sashiko AI review found 21 potential
-issues to consider:
-- [Medium] firmware: smccc: lfa: unserialized concurrent prime,
-  activate, and cancel
-- [Medium] firmware: smccc: lfa: stale may_reset_cpu and cpu_rendezvous
-  flags on updates
-- [Medium] firmware: smccc: lfa: update_fw_components() leaves stale
-  sysfs on 0 count
-- [Medium] firmware: smccc: lfa: update_fw_components() skips cleanup on
-  add failure
-- [Medium] firmware: smccc: lfa: skipped cleanup work on
-  add_new_fw_components() failure
-- [Medium] firmware: smccc: lfa: stale fw_seq_id left active after
-  refresh failure
-- [Medium] firmware: smccc: lfa: silent GET_INVENTORY errors in
-  enum_fw_components()
-- [Medium] firmware: smccc: lfa: unlocked state writes and uevent loss
-  in sysfs reads
-- [Medium] firmware: smccc: lfa: world-readable sysfs files trigger
-  unprivileged SMCs
-- [Medium] firmware: smccc: lfa: race deletes revived component in
-  removal worker
-- [Medium] firmware: smccc: racy last-writer-wins error aggregation in
-  stop_machine()
-- [Medium] firmware: smccc: repeated stop_machine() polling storm in
-  activate_fw_component()
-- [Medium] firmware: smccc: unaddressed objection to
-  force_cpu_rendezvous_store() ABI
-- [Medium] firmware: smccc: update_fw_components() skips cleanup work on
-  add error
-- [Low] firmware: smccc: lfa: incomplete LFA_VERSION and LFA_FEATURES
-  checks in probe
-- [Low] firmware: smccc: lfa: pending_version_show() suppresses
-  KOBJ_CHANGE uevent
-- [Low] firmware: smccc: lfa: get_nr_lfa_components() truncates 64-bit
-  SMCCC regs
-- [Low] firmware: smccc: lfa: unlocked sysfs accesses race with
-  component updates
-- [Low] firmware: smccc: lfa: kfree() called on embedded kobject member
-  pointer
-- [Low] firmware: smccc: unhandled duplicate UUIDs in
-  enum_fw_components()
-- [Low] firmware: smccc: driver-private LFA function IDs left in
-  arm-smccc.h
---
-
-commit 50650459586610d451b1da1259c6c19e6940a3d7
-Author: Salman Nabi <salman.nabi@arm.com>
-
-firmware: smccc: Add support for Live Firmware Activation (LFA)
-
-This commit adds a driver for Arm Live Firmware Activation (LFA) over
-SMCCC, exposing firmware components and activation controls under
-/sys/firmware/lfa/.
-
-> diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa=
-_fw.c
-> new file mode 100644
-> index 0000000000000..085c08dd6beed
-> --- /dev/null
-> +++ b/drivers/firmware/smccc/lfa_fw.c
-
-[ ... ]
-
-> +static void remove_invalid_fw_components(struct work_struct *work)
-> +{
-> +	struct kobject *kobj;
-> +	bool found_item;
-> +
-> +	do {
-> +		struct fw_component *comp;
-> +
-> +		found_item =3D false;
-> +
-> +		spin_lock(&lfa_kset->list_lock);
-> +		list_for_each_entry(kobj, &lfa_kset->list, entry) {
-> +			comp =3D kobj_to_fw_component(kobj);
-> +			if (comp->fw_seq_id =3D=3D -1 &&
-> +			    kobject_get_unless_zero(kobj)) {
-> +				found_item =3D true;
-> +				break;
-> +			}
-> +		}
-> +		spin_unlock(&lfa_kset->list_lock);
-> +		if (found_item) {
-> +			kobject_del(&comp->kobj);
-> +			kobject_put(&comp->kobj);
-> +			kobject_put(&comp->kobj);
-> +		}
-> +	} while (found_item);
-> +}
-
-[Severity: Medium]
-As reported by Vedashree Vidwans on v5 [1], can remove_invalid_fw_component=
-s()
-delete a live component that was revived by a concurrent inventory refresh?
-
-kobject_del() leaves the kobject on lfa_kset->list while sysfs_remove_dir()
-drains active sysfs readers, until kobj_kset_leave() runs.  Because
-remove_invalid_fw_components() does not hold smc_lock and
-update_existing_fw_components() does not skip entries with fw_seq_id =3D=3D=
- -1,
-a reappearing UUID can be matched and deleted:
-
-kworker                             CPU1
-remove_invalid_fw_components()
-  spin_lock(&lfa_kset->list_lock)
-  match comp (fw_seq_id =3D=3D -1)
-  kobject_get_unless_zero(&comp->kobj)
-  spin_unlock(&lfa_kset->list_lock)
-  kobject_del(&comp->kobj)
-    sysfs_remove_dir() ...
-                                    update_fw_components()
-                                      update_existing_fw_components()
-                                        match comp on lfa_kset->list
-                                        update_component_flags(comp, cur)
-                                        kfree(new_comp)
-    kobj_kset_leave(&comp->kobj)
-  kobject_put(&comp->kobj) (x2)     <-- live component destroyed
-
-The revived component then disappears from /sys/firmware/lfa/ until the
-driver is reloaded.
-
-[ ... ]
-
-> +static int get_nr_lfa_components(void)
-> +{
-> +	struct arm_smccc_1_2_regs regs =3D {
-> +		.a0 =3D ARM_SMCCC_LFA_GET_INFO,
-> +		.a1 =3D 0,		 /* lfa_info_selector =3D 0 */
-> +	};
-> +
-> +	/* No need for the smc_lock, since no sequence IDs are involved. */
-> +	arm_smccc_1_2_invoke(&regs, &regs);
-> +	if (regs.a0 !=3D LFA_SUCCESS)
-> +		return (s64)regs.a0;
-> +
-> +	return regs.a1;
-> +}
-
-[Severity: Low]
-Can get_nr_lfa_components() truncate 64-bit SMCCC return registers?
-
-regs.a0 is returned raw without lfa_to_linux_errno(), so a positive non-zero
-status would be treated as a component count while negative LFA errors are
-all collapsed to -ENODEV by update_fw_components().  regs.a1 is also
-narrowed to int with no upper-bound check before kzalloc_objs().
-
-> +static int enum_fw_components(int num_of_components, struct list_head *n=
-ew_list,
-> +			      struct uuid_regs *uuids)
-> +{
-> +	struct arm_smccc_1_2_regs regs =3D { 0 }, res;
-> +	struct kobject *kobj, *temp;
-> +	struct fw_component *comp =3D NULL;
-> +
-> +	if (!num_of_components)
-> +		return 0;
-> +
-> +	regs.a0 =3D ARM_SMCCC_LFA_GET_INVENTORY;
-> +	for (int i =3D 0; i < num_of_components; i++) {
-> +		regs.a1 =3D i; /* fw_seq_id to be queried */
-> +		arm_smccc_1_2_invoke(&regs, &res);
-> +		if (res.a0 =3D=3D LFA_SUCCESS) {
-> +			comp =3D kzalloc_obj(*comp);
-> +			if (!comp)
-> +				break;
-> +
-> +			comp->cpu_rendezvous_forced =3D true;
-> +			set_component_flags(comp, i, res.a3, res.a4, res.a5);
-> +			list_add_tail(&comp->kobj.entry, new_list);
-> +
-> +			uuids[i].uuid_lo =3D res.a1;
-> +			uuids[i].uuid_hi =3D res.a2;
-> +		}
-> +	}
-> +	if (!comp) {
-> +		list_for_each_entry_safe(kobj, temp, new_list, entry) {
-> +			struct fw_component *cur =3D kobj_to_fw_component(kobj);
-> +
-> +			kfree(cur);
-> +		}
-> +		return -ENOMEM;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does enum_fw_components() silently drop components when LFA_GET_INVENTORY
-fails for some sequence IDs?
-
-Because the loop only checks if (!comp) at the end, a partial failure
-returns 0 with a truncated new_list, causing update_existing_fw_components()
-to invalidate and delete live components from sysfs.  If every
-LFA_GET_INVENTORY call fails, it returns -ENOMEM instead of
-lfa_to_linux_errno((s64)res.a0), and the cleanup loop frees entries without
-calling list_del().
-
-[ ... ]
-
-> +			comp =3D kobj_to_fw_component(kobj);
-> +			update_component_flags(comp, cur);
-> +			list_del(&new_comp->entry);
-> +			kfree(new_comp);
-
-[Severity: Low]
-Should this call kfree(cur) instead of kfree(new_comp)?
-
-new_comp is a pointer to the embedded struct kobject member rather than the
-allocated struct fw_component, which only works while kobj remains at offset
-0.
-
-[ ... ]
-
-> +		if (!ret) {
-> +			kobj->kset =3D kset;
-> +			snprintf(comp_id_str, sizeof(comp_id_str), "%pUb",
-> +				 &uuids[cur->fw_seq_id]);
-> +			ret =3D kobject_init_and_add(kobj, &component_ktype, NULL,
-> +						   "%s", comp_id_str);
-> +			if (ret)
-> +				kobject_put(kobj);
-> +			else
-> +				kobject_uevent(kobj, KOBJ_ADD);
-> +		} else {
-> +			kfree(cur);
-> +		}
-
-[Severity: Low]
-As reported by Mark Rutland on v4 [2], what happens if firmware returns
-duplicate component UUIDs from LFA_GET_INVENTORY?
-
-enum_fw_components() does not deduplicate UUIDs, so kobject_init_and_add()
-fails with -EEXIST and aborts registration of all remaining valid components
-in new_list, failing probe or post-activation updates.
-
-[ ... ]
-
-> +static int update_fw_components(struct kset *kset)
-> +{
-> +	int num_of_components, ret;
-> +	struct uuid_regs *uuids;
-> +	LIST_HEAD(new_list);
-> +	bool remove_items;
-> +
-> +	num_of_components =3D get_nr_lfa_components();
-> +	if (num_of_components <=3D 0) {
-> +		pr_err("Error getting number of LFA components\n");
-> +		return -ENODEV;
-> +	}
-
-[Severity: Medium]
-Should num_of_components =3D=3D 0 be allowed here instead of returning -ENO=
-DEV?
-
-If a live activation removes the last firmware component, returning early
-leaves all previously registered kobjects in sysfs with stale fw_seq_id
-values, and makes the if (!num_of_components) check in enum_fw_components()
-unreachable.
-
-[ ... ]
-
-> +	remove_items =3D update_existing_fw_components(&new_list, uuids, kset);
-> +
-> +	ret =3D add_new_fw_components(&new_list, uuids, kset);
-> +	kfree(uuids);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * Removing no longer valid component directories cannot be done from
-> +	 * within a sysfs handler, since the kobject_del() would wait for this
-> +	 * handler here to finish first. So postpone the list cleanup to a
-> +	 * workqueue.
-> +	 */
-> +	if (remove_items)
-> +		queue_work(fw_comps_update_wq, &fw_comps_update_work);
-
-[Severity: Medium]
-Does returning early on add_new_fw_components() failure skip queuing
-fw_comps_update_work?
-
-update_existing_fw_components() has already marked removed components with
-fw_seq_id =3D -1, so skipping queue_work() leaves those invalidated
-directories stranded in sysfs when called from activate_fw_component().
-
-[ ... ]
-
-> +		if (comp->use_cpu_rendezvous)
-> +			ret =3D stop_machine(call_lfa_activate, comp,
-> +					   cpu_online_mask);
-> +		else
-> +			ret =3D call_lfa_activate(comp);
-
-[Severity: Medium]
-Can stop_machine() mask a fatal LFA_ACTIVATE error when CPUs return
-different non-zero errnos?
-
-cpu_stopper_thread() stores each non-zero return into a shared done->ret
-without synchronization (last writer wins), so -EAGAIN or -EBUSY from one
-CPU can overwrite a fatal error such as -EIO from another, causing
-activate_fw_component() to keep retrying instead of cancelling.  Aggregating
-results in per-CPU or atomic state with fatal errors taking precedence over
--EAGAIN/-EBUSY would avoid this.
-
-> +		if (!ret)
-> +			uret =3D update_fw_components(comp->kobj.kset);
-> +		up_write(&smc_lock);
-> +
-> +		if (!ret) {
-> +			if (uret)
-> +				pr_err("LFA_ACTIVATE succeeded, but GET_INVENTORY returned %d\n",
-> +				       uret);
-> +			return 0;
-> +		}
-
-[Severity: Medium]
-As reported by Vedashree Vidwans on v5 [1], can a failed
-update_fw_components() leave stale pre-activation fw_seq_id values active?
-
-Because a successful activation can reorder sequence IDs, an early failure
-in get_nr_lfa_components(), kzalloc_objs(), or enum_fw_components() leaves
-existing components intact, so subsequent sysfs calls can target the wrong
-firmware component in EL3.
-
-[Severity: Medium]
-When update_fw_components() fails in add_new_fw_components() after marking
-removed entries invalid, activate_fw_component() only logs uret and returns
-0 without scheduling fallback cleanup, leaving those fw_seq_id =3D=3D -1
-kobjects leaked in lfa_kset until unload or a later removal.
-
-[Severity: Medium]
-Similarly, because activate_fw_component() does not schedule
-fw_comps_update_work when uret is non-zero, any invalidated directories left
-behind by an early return in update_fw_components() remain exposed under
-/sys/firmware/lfa/ returning -ENODEV on SMC-backed reads and stale values on
-cached attributes.
-
-> +		if (ret =3D=3D -EAGAIN || ret =3D=3D -EBUSY) {
-> +			if (ktime_before(ktime_get(), end)) {
-> +				if (msleep_interruptible(LFA_ACTIVATE_DELAY_MS))
-> +					ret =3D -EINTR;
-> +			} else {
-> +				ret =3D -ETIMEDOUT;
-> +			}
-> +		}
-> +	} while (ret =3D=3D -EAGAIN || ret =3D=3D -EBUSY);
-
-[Severity: Medium]
-Can this polling loop cause a stop_machine() storm on sustained -EBUSY or
--EAGAIN responses?
-
-Every iteration halts all online CPUs with hard IRQs disabled for up to 10
-seconds at a fixed 10 ms interval without backoff, causing severe latency
-spikes on large multi-core systems.  The fixed 10 ms jiffy-rounded sleep on
-every CALL_AGAIN in both activate_fw_component() and prime_fw_component()
-also caps cooperative chunked progress to 50-100 SMCs per second.
-
-[ ... ]
-
-> +static int prime_fw_component(struct fw_component *comp)
-> +{
-> +	ktime_t end =3D ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
-> +	bool prime_pending =3D false;
-> +	bool retry;
-> +	int ret =3D 0;
-> +
-> +	if (comp->may_reset_cpu) {
-> +		pr_err("CPU reset not supported by kernel driver\n");
-> +		return -EINVAL;
-> +	}
-
-[Severity: Medium]
-Can a runtime-staged firmware update bypass the may_reset_cpu check or
-mandatory CPU rendezvous?
-
-may_reset_cpu and cpu_rendezvous are only refreshed during probe and after a
-completed activation; _update_fw_component_pending() and
-pending_version_show() discard BIT(2) and BIT(3) from regs.a3, and neither
-prime_fw_component() nor activate_fw_component() queries fresh flags before
-calling LFA_ACTIVATE with a NULL (0) entry point in a3.
-
-[ ... ]
-
-> +static ssize_t force_cpu_rendezvous_store(struct kobject *kobj,
-> +					  struct kobj_attribute *attr,
-> +					  const char *buf, size_t count)
-> +{
-> +	struct fw_component *comp =3D kobj_to_fw_component(kobj);
-> +	int ret;
-> +
-> +	ret =3D kstrtobool(buf, &comp->cpu_rendezvous_forced);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return count;
-> +}
-
-[Severity: Medium]
-As reported by Mark Rutland on v4 [3], should the writable
-force_cpu_rendezvous sysfs ABI be exposed at all?
-
-Letting administrators disable CPU rendezvous when firmware marks it
-optional allows other CPUs to keep calling firmware services during
-activation, which can break kernel drivers that depend on those services.
-
-[ ... ]
-
-> +static ssize_t current_version_show(struct kobject *kobj,
-> +				    struct kobj_attribute *attr, char *buf)
-> +{
-> +	struct fw_component *comp =3D kobj_to_fw_component(kobj);
-> +	u64 current_version =3D comp->current_version;
-> +
-> +	return sysfs_emit(buf, "%u.%u\n",
-> +			  upper_32_bits(current_version),
-> +			  lower_32_bits(current_version));
-> +}
-
-[Severity: Low]
-Are these unlocked reads and writes of struct fw_component fields data
-races?
-
-current_version_show(), activation_capable_show(), may_reset_cpu_show(),
-cpu_rendezvous_show(), force_cpu_rendezvous_show(), and
-force_cpu_rendezvous_store() access fields without smc_lock or
-READ_ONCE()/WRITE_ONCE() while update_component_flags() and
-activate_fw_component() access them under down_write(&smc_lock).
-
-> +static ssize_t pending_version_show(struct kobject *kobj,
-> +				    struct kobj_attribute *attr, char *buf)
-> +{
-> +	struct fw_component *comp =3D kobj_to_fw_component(kobj);
-> +	struct arm_smccc_1_2_regs regs =3D { 0 };
-> +
-> +	/*
-> +	 * Similar to activation pending, this value can change following an
-> +	 * update, we need to retrieve fresh info instead of stale information.
-> +	 * Update the activation_pending status on the way.
-> +	 */
-> +	down_read(&smc_lock);
-> +	if (comp->fw_seq_id =3D=3D -1) {
-> +		up_read(&smc_lock);
-> +		return -ENODEV;
-> +	}
-> +	regs.a0 =3D ARM_SMCCC_LFA_GET_INVENTORY;
-> +	regs.a1 =3D comp->fw_seq_id;
-> +	arm_smccc_1_2_invoke(&regs, &regs);
-> +	up_read(&smc_lock);
-> +	if (regs.a0 =3D=3D LFA_SUCCESS) {
-> +		comp->activation_pending =3D !!(regs.a3 & BIT(1));
-> +		if (regs.a5 !=3D 0 && comp->activation_pending) {
-> +			u32 maj, min;
-> +
-> +			comp->pending_version =3D regs.a5;
-
-[Severity: Medium]
-Can pending_version_show() clobber post-activation component state with
-stale values after releasing smc_lock?
-
-CPU0                                CPU1
-pending_version_show()
-  down_read(&smc_lock)
-  LFA_GET_INVENTORY -> pending=3D1, v2
-  up_read(&smc_lock)
-                                    activate_fw_component()
-                                      down_write(&smc_lock)
-                                      LFA_ACTIVATE (v2)
-                                      update_component_flags(pending=3D0, 0)
-                                      up_write(&smc_lock)
-  comp->activation_pending =3D 1      <-- stale overwrite
-  comp->pending_version =3D v2
-
-Similarly, _update_fw_component_pending() writes comp->activation_pending
-under a shared down_read(&smc_lock) while activation_pending_show() reads it
-unlocked, which can also emit duplicate KOBJ_CHANGE uevents.
-
-[Severity: Low]
-Does setting comp->activation_pending here suppress KOBJ_CHANGE uevents?
-
-If pending_version is read before activation_pending after an update becomes
-pending, comp->activation_pending flips from false to true without calling
-kobject_uevent(kobj, KOBJ_CHANGE), so a later read of activation_pending
-sees before =3D=3D true and skips the uevent.
-
-[ ... ]
-
-> +	ret =3D prime_fw_component(comp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D activate_fw_component(comp);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-What serializes concurrent activate, cancel, and force_cpu_rendezvous
-writes?
-
-prime_fw_component() and lfa_cancel() only take shared down_read(&smc_lock)
-around individual SMCs and drop it across polling sleeps, and
-activate_fw_component() drops down_write(&smc_lock) across retries and
-before lfa_cancel().  Concurrent writers can invoke LFA_PRIME and LFA_CANCEL
-simultaneously, abort each other's activation, flip use_cpu_rendezvous
-mid-retry, or bypass the unlocked may_reset_cpu check.
-
-[ ... ]
-
-> +static struct kobj_attribute comp_attrs_group[LFA_ATTR_NR_ATTRS] =3D {
-> +	[LFA_ATTR_CURRENT_VERSION]	=3D __ATTR_RO(current_version),
-> +	[LFA_ATTR_PENDING_VERSION]	=3D __ATTR_RO(pending_version),
-> +	[LFA_ATTR_ACT_CAPABLE]		=3D __ATTR_RO(activation_capable),
-> +	[LFA_ATTR_ACT_PENDING]		=3D __ATTR_RO(activation_pending),
-
-[Severity: Medium]
-Should pending_version and activation_pending be restricted to 0400 instead
-of world-readable 0444?
-
-Every read synchronously invokes an EL3 ARM_SMCCC_LFA_GET_INVENTORY SMC
-while holding down_read(&smc_lock) and mutates cached component state,
-allowing unprivileged local users to flood EL3, contend against activation,
-and suppress KOBJ_CHANGE uevents by polling pending_version.
-
-[ ... ]
-
-> +static bool lfa_smccc_has_all_functions(void)
-> +{
-> +	struct arm_smccc_1_2_regs regs =3D { 0 }, res;
-> +	u32 fn_id;
-> +
-> +	regs.a0 =3D ARM_SMCCC_LFA_FEATURES;
-> +
-> +	for (fn_id =3D ARM_SMCCC_LFA_GET_INFO;
-> +	     fn_id <=3D ARM_SMCCC_LFA_CANCEL;
-> +	     fn_id++) {
-> +		regs.a1 =3D fn_id;
-> +		arm_smccc_1_2_invoke(&regs, &res);
-> +		if (res.a0)
-> +			return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
-> +static int lfa_smccc_probe(struct arm_smccc_device *sdev)
-> +{
-> +	struct arm_smccc_1_2_regs regs =3D { 0 };
-> +	int err;
-> +
-> +	/* The LFA spec requires SMCCC v1.2 or higher. */
-> +	if (arm_smccc_get_version() < ARM_SMCCC_VERSION_1_2)
-> +		return -EOPNOTSUPP;
-> +
-> +	regs.a0 =3D ARM_SMCCC_LFA_VERSION;
-> +	arm_smccc_1_2_invoke(&regs, &regs);
-> +	if ((s32)regs.a0 =3D=3D LFA_NOT_SUPPORTED)
-> +		return -ENODEV;
-
-[Severity: Low]
-Are the LFA_VERSION and LFA_FEATURES checks too loose and too strict,
-respectively?
-
-lfa_smccc_probe() only rejects LFA_NOT_SUPPORTED (-1), accepting other
-negative error codes or an incompatible future major ABI version, while
-lfa_smccc_has_all_functions() treats any non-zero res.a0 as unsupported
-instead of checking for a negative error status in case future minor
-revisions return positive feature flags in a0.
-
-> diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
-> index 4de81848fe2ee..381d527c16a4c 100644
-> --- a/include/linux/arm-smccc.h
-> +++ b/include/linux/arm-smccc.h
-> @@ -304,6 +304,21 @@
->  			   ARM_SMCCC_OWNER_STANDARD,		\
->  			   0x53)
-> =20
-> +/* Live Firmware Activation (LFA) calls (defined by ARM DEN0147) */
-> +#define ARM_SMCCC_LFA_FN_BASE					\
-> +	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,			\
-> +			   ARM_SMCCC_SMC_64,			\
-> +			   ARM_SMCCC_OWNER_STANDARD,		\
-> +			   0x2e0)
-> +#define ARM_SMCCC_LFA_FN(n)		(ARM_SMCCC_LFA_FN_BASE + (n))
-> +#define ARM_SMCCC_LFA_VERSION		ARM_SMCCC_LFA_FN(0)
-> +#define ARM_SMCCC_LFA_FEATURES		ARM_SMCCC_LFA_FN(1)
-> +#define ARM_SMCCC_LFA_GET_INFO		ARM_SMCCC_LFA_FN(2)
-> +#define ARM_SMCCC_LFA_GET_INVENTORY	ARM_SMCCC_LFA_FN(3)
-> +#define ARM_SMCCC_LFA_PRIME		ARM_SMCCC_LFA_FN(4)
-> +#define ARM_SMCCC_LFA_ACTIVATE		ARM_SMCCC_LFA_FN(5)
-> +#define ARM_SMCCC_LFA_CANCEL		ARM_SMCCC_LFA_FN(6)
-
-[Severity: Low]
-As reported by Sudeep Holla on v3 [4], should ARM_SMCCC_LFA_FEATURES through
-ARM_SMCCC_LFA_CANCEL be moved into drivers/firmware/smccc/lfa_fw.c?
-
-Only ARM_SMCCC_LFA_VERSION is referenced outside lfa_fw.c (in smccc.c for
-device probing).
-
-[1] https://lore.kernel.org/r/705b63c3-297a-4bf8-9eb2-b826e280e7da@nvidia.c=
-om
-[2] https://lore.kernel.org/r/aq1XmaBemuGybxp2@J2N7QTR9R3
-[3] https://lore.kernel.org/r/atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com
-[4] https://lore.kernel.org/r/20260717-bipedal-courageous-alpaca-4fb54d@sud=
-eepholla
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150734.9843=
-29-1-andre.przywara@arm.com?part=3D2
