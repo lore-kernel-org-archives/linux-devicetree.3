@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249169;
-	b=YfiVMFFLeY67lZuaMo5WlJlg+bGFTA55JVjLHLHBT5b4/8xturwSCqvlm46Bfxrpirid
-	 Aq1Ye5zYZPdz3I5GawMj4rIrzGeJ3V50vpvSKaEmHYCoKUVyIS/GU51/NzvOgvrJk2+lS
-	 ZIgrIdPxSuk7AF+AM1hxvGme59HWnQcCamL5oP30Aq5jMZRGyxdt6AHyKPzKquUkO37qj
-	 SMkosY+kiXGvn0oAu2XPi917oq+eqo1EYCC1JHMEbG0waSU/CtOPfO5hSgAhiK/xlBbtY
-	 r0tY1B+byybW3VEGD9L9g2JvfP2jg9umQxwvjay8iBNRlcnsSBpbeglrSK90ohNw+3A==
+	t=1797249242;
+	b=nvTlfEmr/uPj9L3LTUHOiga0w5+foo8h56kKbxs593mHAxeDNS+Svw3MhuMckB68Z90e
+	 hyc24MrshyiSyyJMhza9jtEo4bz6bpWz2zbJLLGAEb2kbQn4L8Pel5K6PeBPX6ksp4v+p
+	 vpiqLu4kEHGJjWSX3ELwOXsl8PBgw3PlmEtAuwj/Tq6JgzfKsLup7qGNjx4xLi1IctaKw
+	 CuB84BxUn7/p+0pxBbQhqGkISqvaEbOMiNsHAuNEqogmZh+pe8ePL1C7AtKrBx8GmUdzG
+	 p7LJTct7B2JwHBFtc506kqOI/6GWTX2LjZDNGicleFLxQq0JgkhBK/CqQlkjcu4gPKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
-	b=fhxBzXX3T5Xmp314i5+qqf9jQQuZCicTxi+tgO7Qba5W7ZS+7AMUEbZzT9f/PdlVdSKM
-	 XH+fj++uf0tUfHEQV/doprWLRd03GKslSeZ/cjUR57zggQOlNxH0p51J5Km8mD8bLBgoi
-	 2eKD1WsIuw4GQ68/2qS8aLK6MCjM8Q5IcnwcWDJOsRbwKtctgtEavuOtsyVvUmhz8IaqG
-	 qClzTdq9GISKnr+nsEwDThNiATPJXOHr64jjsVmpHfKO0NOMxw9xCcAKdcnie6CPIAvQm
-	 c6yn3SREs1tTMBdksEWM8Er6JQHLqMjjWv/so0L5k4AcvpeurcqbUZeUrgLlC4dZzfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
+	b=jLJDUHJamESOh5uokNP43nDYT7na/1hyM/R1k6ln3ghVFMPbBZSHfakZzUzLPzlWeKfc
+	 5S1sq+lDCqhExaZPVvXc0pM7lrVDk0mCDc/qXI+cnKJsx3awEZ9N9yIGgRKl97D0vXApv
+	 +HilDnmt0uuINLfG+BlBhiQJXO0/GOmEkdAVf34wlE/05wG1xaB3xVQkHQFpzhJCBfipv
+	 SwPzBrkCaRIHyNUI6AGkNYg/SUOLZxcLluZybYgzGJKINgb35UgXK43llXHkw02Pos4Al
+	 dXnBZ1gSEgRiCI38YxLLVDF2oZdqDNXWW16t/VsSOkCxBnyxB2SOfE6nxTek0vNxpKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3+XlMqp;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984F6606A31D;
-	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6860C606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6860C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4558A1F00936;
-	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249169;
-	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ih7ThFx27QV0K/ew7q0QAl+PdNd79RKgbNbI+NTMClPchHR5yHoHLUeTsvop5/GfJ
-	 mBpgniTrDrMnjP6QIki0AFYlQoMb0iLnUouTp164immH8HrFSp74Lr8UEsE9NOxa7H
-	 8VcL7Hq9MKq/Do49XfoNrG6VRhgKqfotk9FwnsU8LGncEP88/exUBvKj6tpQ8A4zCm
-	 FaIDDmFi55G9BEgS4a2NHchVrDXSTPRNFdn08x9EyzbMeb+iWhKGZSowPub5V/kFri
-	 mBMEirzKeT23TS7wpKOQQHJjnrlWju1rPeHZI6NE99IjXLt3f/OdG11EZ/2rNshdoo
-	 eMfHLf53w6qHA==
-Message-ID: <sashiko-outbox-268488@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 07/12] riscv: dts: zhihe: add A210 core support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
-References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
- <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3+XlMqp
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso29618245e9.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:54:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797249240; x=1797854040; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
+        b=N3+XlMqp7qmnqWTybUofq3HsBcvoPqIw/prPpyv5nVNsct/8dWcVRbznWU/XuKHK6N
+         aK1SYZEhu2amKC3bbHBAi2Y2NwbYoRVYCd1t5+O33zrar2mY6UdoeQXoT0ESCOBlTNhM
+         SLozZbhRvofuEvG3KzioXkqtZM6OdtILV1K1fbruCi+shVUbKl/wYkg1RSloaNE2jKZ0
+         v4KBU2KaOXMv9iXhV8D17NsocJ1JnsIVAQDENb/pDUtpgTVP8kl1x1lDSrsy/1RBbqkn
+         3bwg4VWuNkbCvBGNOU4sW65I5B04D+pvugYyRkxuLKDM6kkSH91W+6HgxlbhaMcNxJCK
+         OWPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797249240; x=1797854040;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6Wjnxh8BT5o2EaVHQKU2z3uuuVkI4LEQKEHI7BxO3tM=;
+        b=eWRRV97BmCyCl2m65zZedwoqb5s5uJ5IYv4CDEuqOrjxRoshr4nLLmBCa6wZM+JdIP
+         gxmixwN8X1UKKTQqagpyJHNJqNoR+BksqN2oJbkdS3t555h6nqYzNwr4w2YER3RORDU/
+         lU2bOsVcudzqVohGvEGY34rcBJWOAiBkzEAyH/0r5kzfLSGrw8/EY6O1/UHZMF9dKh6e
+         GlleyeMXeJiUcU9/bIdi0ud47VT6pXmvAGnhsky5c/rjwmEk9eDL8pZ7tjhvqgBMaDGD
+         qFL85YDrVzJVZgIkwgaqo9jEoZVzpfEm+oNVQLy6/4Rz8lCOEIOQx64E0reEBR0c1q/Z
+         1hsw==
+X-Forwarded-Encrypted: i=1; AL+hErEPvIE7HJABWruFcw+WUpFHN9xG6p5xrqdId1ESx/I8uREJGhA2efAprxMgm+Izm660/MZjAFpZX//p@vger.kernel.org
+X-Gm-Message-State: APuU4Z98VC7OmCaB3LBTno/HOFeWNDxmCaWA3LNzTuAVcWe8dwJjvfDK
+	34Yh/Z4q+gs23ovgqfzqiowe7JPxdz1VbmMycbjtVdEcBdwFS7TCJb9g
+X-Gm-Gg: AZFdTZcmTEQ1kA3f2aJV7NSZYhwLyfWYzA+xUaFfDfTKhDPQa7nJfKkGYiygY6B+AXq
+	2xcjbY9/tzvj9ITjWmT6r969uuTgkyip9ww9Qw2G9qwZBOUgLCQLyI4XhXVVRAZpwWeFEXN5fLU
+	ipASLgqxYZJyJfgFEu7EAJtIGJplLS7XMKDfoM4KnRpjt0NQsQmeiwCMoTHn+ogMTz6/aND5uHX
+	i+wO/RcxP++uLFaS5Zaz158M7YDCyu41A4vgFdFi3WbrmXjB9NS5Su8k6KIVctkv0D2nG9LX2DY
+	gdmXLqanR1sRV7tVS581XxXXrAQYMckiko/lCOwMzasVGWt7ThbXqDBMXp++pgz5wEPoiPZBuRR
+	0irFVT4VC3LW/0x77zR43AluoFnnPP/vC9O/vytCpY6D3ROyhI0OnUDMkndHr1DjPOOihC1XBC1
+	YOyrTVj+XUIMh9MUSDN4tY58/fBYsUl8dKqEqHTnYu58ZRbPc5q3rcXk47itgD+g4WO8YDXwskj
+	3Dj1I2NogeNp/zIWy7YD5IAztFJzqWqT9LREZcvB8pRX7lyRQtFs2EvwXfe6j6C7y1aG0eqzROj
+	jCbekJvN9xpjQ6Ws3m05RcPNrCKza6Ip4OJSuEbRsv2K7PETvcB/CnU0
+X-Received: by 2002:a05:600c:8589:b0:4bd:812a:57c with SMTP id 5b1f17b1804b1-4bd812a07c4mr50639075e9.12.1797249240440;
+        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
+Received: from SMW032656.wbi.nxp.com ([165.85.255.136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm273124025e9.1.2026.12.14.03.53.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:54:00 -0800 (PST)
+From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Elena Popa <elena.popa@nxp.com>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] arm64: dts: imx95-navq: use "dma-channel-mask" to reserve channels
+Date: Mon, 14 Dec 2026 13:52:31 +0200
+Message-ID: <20261214115231.1039-1-laurentiumihalcea111@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,103 +102,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:52:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] riscv: dts: zhihe: missing TH1520 mailbox header, binding, and
-  driver support
-- [Low] riscv: dts: zhihe: use generic timer node name for CLINT in
-  a210.dtsi
---
+From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
 
-commit 55ae447c181c100103a081cc3af64c59d3aef97c
-Author: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+Use "dma-channel-mask" instead of "dma-channels" to reserve channels.
+The index of the error interrupt is equal to the value of "dma-channels".
 
-riscv: dts: zhihe: add A210 core support
+In particular, for MR-NAVQ95, what would happen is SPI 143 (index 30)
+would be used as the error interrupt even though no error interrupt is
+specified!
 
-This commit adds the core devicetree include for the Zhihe A210 SoC
-along with its SCMI clock and reset ID headers.  It describes the CPU
-clusters, PLIC, CLINT, pad controllers, E902 mailbox, and SCMI firmware
-interface.
+Fixes: 3893cb7b4674 ("arm64: dts: freescale: add MR-NAVQ95 basic board support")
+Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+---
+ arch/arm64/boot/dts/freescale/imx95-navq.dts | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> diff --git a/arch/riscv/boot/dts/zhihe/a210.dtsi b/arch/riscv/boot/dts/zh=
-ihe/a210.dtsi
-> new file mode 100644
-> index 0000000000000..ea80728b53156
-> --- /dev/null
-> +++ b/arch/riscv/boot/dts/zhihe/a210.dtsi
-> @@ -0,0 +1,463 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * Copyright (C) 2021 Alibaba Group Holding Limited.
-> + */
-> +
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/mailbox/thead,th1520-mbox.h>
+diff --git a/arch/arm64/boot/dts/freescale/imx95-navq.dts b/arch/arm64/boot/dts/freescale/imx95-navq.dts
+index b668c752905b..bab62e5dfcfd 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-navq.dts
++++ b/arch/arm64/boot/dts/freescale/imx95-navq.dts
+@@ -50,8 +50,11 @@ &edma1 {
+ };
+ 
+ &edma2 {
+-	/* channels 30-63 owned by M7 */
+-	dma-channels = <30>;
++	/*
++	 * channels 0-1 reserved for V2X fast hash
++	 * channels 30-63 reserved for M7
++	 */
++	dma-channel-mask = <0xc0000003>, <0xffffffff>;
+ };
+ 
+ &enetc_port0 {
+-- 
+2.43.0
 
-[ ... ]
-
-> +	firmware {
-> +		scmi {
-> +			compatible =3D "arm,scmi";
-> +			/* E902 takes no ACK interrupt. SCMI marks TX done itself. */
-> +			mboxes =3D <&mbox_e902 0 (TH1520_MBOX_REMOTE_POLL_ACK |
-> +						TH1520_MBOX_LOCAL_POLL_ACK)>,
-> +				 <&mbox_e902 2 (TH1520_MBOX_REMOTE_POLL_ACK |
-> +						TH1520_MBOX_LOCAL_POLL_ACK)>;
-> +			mbox-names =3D "tx", "rx";
-
-[ ... ]
-
-> +		mbox_e902: mailbox@320000 {
-> +			compatible =3D "zhihe,a210-mbox-ap";
-> +			reg =3D <0 0x00320000 0 0x4000>,
-> +			      <0 0x00311000 0 0x1000>,
-> +			      <0 0x00312000 0 0x1000>,
-> +			      <0 0x00313000 0 0x1000>;
-> +			reg-names =3D "local", "remote-icu0", "remote-icu1",
-> +				    "remote-icu2";
-> +			clocks =3D <&mbox1_pclk>, <&mbox0_pclk>, <&mbox0_pclk>,
-> +				 <&mbox0_pclk>;
-> +			clock-names =3D "clk-local", "clk-remote-icu0",
-> +				      "clk-remote-icu1", "clk-remote-icu2";
-> +			interrupt-parent =3D <&intc>;
-> +			interrupts =3D <336 IRQ_TYPE_LEVEL_HIGH>;
-> +			#mbox-cells =3D <2>;
-> +		};
-
-[Severity: High]
-Are the prerequisite TH1520 mailbox header, binding, and driver updates
-missing from this tree and series?
-
-dt-bindings/mailbox/thead,th1520-mbox.h does not exist in the tree, and
-TH1520_MBOX_REMOTE_POLL_ACK and TH1520_MBOX_LOCAL_POLL_ACK are undefined,
-so compiling any board DTB that includes a210.dtsi fails in preprocessing.
-
-In addition, thead,th1520-mbox.yaml only permits compatible
-"thead,th1520-mbox" and #mbox-cells =3D <1>, and mailbox-th1520.c only
-matches "thead,th1520-mbox", so dtbs_check fails and no driver binds to
-mbox_e902, leaving SCMI and its clock and reset consumers deferred.
-
-The current mailbox-th1520.c driver is also incompatible with this node:
-th1520_mbox_probe() subtracts 0x4000 from the 0x1000 remote-icu0 size,
-th1520_mbox_xlate() rejects 2-cell specifiers and channel 0, and
-txdone_irq =3D true blocks SCMI from marking TX done itself.
-
-th1520_mbox_send_data() also dereferences data unconditionally, which
-would fault when SCMI clears the channel with NULL.
-
-[ ... ]
-
-> +		clint0: clint@1c000000 {
-> +			compatible =3D "zhihe,a210-clint", "thead,c900-clint";
-
-[Severity: Low]
-Should this node use the generic name timer@1c000000 instead of
-clint@1c000000 to match Devicetree node-naming conventions and
-Documentation/devicetree/bindings/timer/sifive,clint.yaml?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-a210-scmi-=
-v5-0-11697f355c38@iscas.ac.cn?part=3D7
