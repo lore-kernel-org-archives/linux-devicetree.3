@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.95
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797257820;
-	b=v7WR+77F+jzETEei2zF9CIztioGNyUY/aGlDxwNY5NkWBzzbK2BNENoOq4aUFnEPAfqv
-	 3Z+peePltYiggt9IOI9qtPb1DyQPDQhYzzeSpHL8AwRaUUaAL1fB9/ZamzBFiVJm4Yk0Q
-	 /hEUvZkUJ+XR69vYa5mHj5aGCjZPLp3o8og0qysvOMQHYsmxdn8IGgmQtqywHqvvZ8uxN
-	 g7NwXyBeqyFi6YPBVUyTWktkzg4nJBXRNiHsIJ8TqH+vljKJiiVi1BbwV63mhDVfWFTJp
-	 mqwTCEiZwBVtfsvM3TXh4se/jvSFOxwbf6XFZF9ZGpS9zlTrWOFeqDl4fWaNDZF/egg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257820;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
-	b=vnjvpoxKTopbFpnt/tkqY8BAGqi9zcIhcn/NnEZvn8NbUvnkYGodf5ZLNdB5qOMCwBwu
-	 HpSiEJzUallndJZTrenj7O51PCk/f4MY/ChqYXySqkUhUILsOd1hI1ByGoZfMdEH2xWcK
-	 glm6hBeQxGza01fXd4691IdLRKR/RnOi0XzcThvCyTz3sawfqhvkZ0jZn/22Opbxjlm7L
-	 t9v7BzKLyIUCzX+FgPSSO7VaJEkkRWw1TyTMTPIF6kWKrHF3YnF3Uzr3Bnd3oo+yVGm3L
-	 tKydSC/0TUjeRaJPa5H/X+onRym9vjb7uf5mZHl3yXT4wqSufqzf5SVR4BG0RdT6ObA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=vK7bfMqy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.95
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023095.outbound.protection.outlook.com [52.101.127.95])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797257897;
+	b=xiyiP8P4eoU2cMWl5XivIP7d1B3acHmiH4+OLSEVpVuO50ilBrQMFQc+di+0WtReXAF6
+	 3ZeTVWNCnwDOry5PRFir+GT6tYhj39WTlUINtvAzJytkD8xy8efe5BEyB6OJxF/yB5ecq
+	 fk8i31xjSL4jyTq4x0Aeoyq0PlGX/t6sjCnelfUUTu1jq8z6jGCz65Ik1h3BFRLbVKWu0
+	 JaMF/FjC8ndiTll7j9WBk+g3Hd1O/exboA8iFem0XGEv5dotyieMuhkdSHC8GDZY+qidV
+	 zfgN1rbQCgK/Ut+pcu6c4RKFXojymF8m+nMFoNW0Anec8e4h1qzG3CBxsTkQMSNQPxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257897;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mime-Autoconverted;
+	bh=BC65XyT6j2L0AtirVw15tP3bKFZGjJIF6ll5NJ0j2dA=;
+	b=zNDy/J1J2p6mob+N9rREZqkvKU5vub9QW/0CXRhvz4rjrAvgt3gQA8t6aqT3dpgwNUEr
+	 Utx1QL3prs0p4BDZSnn0qtqXvPjaLUD6gLjLKDRMp8510Ctc9vi2pq9W6+/nHG7tu6oET
+	 Gon7+REik8mGAX8i/C/Bb5F0Z78Jhc6zRFmlLESD8ZHjbTIvOpaSGEdYHQG6sFD382NIb
+	 VRJmUojyJgZgZhLoTVOW8q1D7knRtdBD25BK5lyWn/iYpainy7nYC0o6KatLMCi5Cv2T6
+	 CXIlk1vzXxBZn6YrHU5ivVh3nkjtJZ5tIOI4j1d7KNp97pZKU4G5MzlM5ufmI5GmrZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=irl.hu;
+	spf=pass smtp.mailfrom=irl.hu;
+	arc=none smtp.remote-ip=95.85.9.111
+Received: from irl.hu (irl.hu [95.85.9.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25934606A327;
-	Mon, 14 Dec 2026 14:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25934606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=vK7bfMqy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D0Q277L1qGsdlOCjjlttby4RHCN9M6nMmfYQW7i0xe3oY3Zb4OjrgOCVIqpRIe+lNombDsU82faMm4j4FLuE+jfscqneZWCtXE2595kZF95aAJE+eiVDO0+M/qmRjit2VfI9GHNl08iR73xOtxWSm1Cj59C1ubHNJab7UXs9UwtuNTLWRhLk++rxhuB/vjVFYu7Y/gEHLkVlY7L6qd9LiihBvmNq8oGXz1qnw/EzxyX3H2bZm0NucX7YLJMTX8+H9lt3cdAyKpD/+Q1z/1BYTAFYTgTlPwBv8JQ4IbNT3g56WDFjDtIi+K6h7zf66msNv6NUNxUx2MV1HTviA6DRZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
- b=PCFUmIGsAazCyHqwlYL86OjK1KMkS7VjCHUXMXbDPFrwi5O3LGFhIQabHqJQshLtyB77OF4QfzARSlNQMQ4DKX31v4eAYIXfevahB69QcKXpubzApTPZT/ANbV18FgsGpVLjCrkDmajMqG2YWpAaxSDCF58usU0mAw0jIQYctc4nzpMgqx1vrL2uVlbcAO1rYR4mi9Oqe+LTSHxO8t9xNBoKi62j/B8wae/yD+feej1uA6SF3zuLrEWuFzFWpJj1n+RtTuS2ji5xOUqYM8QraCPn4IVF7G5D9E6MBnK7iymXW2ry2YEGriVNbbPp1JtbLJFU1hk/6BGc6D/Aqwn4qw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SRzL/pF9KjkZUZkHeCfXiOW5T5ML9rETx4COgmYKqKI=;
- b=vK7bfMqy85hKsIadzftuq0mycPWoArw6sn5yNZTH6NOsB1IGYSs6h86ne+IbZnhIykdvHT+ZaOVTfEDgEihIPCzSPQ3w6Q+5TvlAF0yeoU8aW9wNxYEy51IWE12xKdd65oP0O/W8EWFu43PfMa6FTfDNMj+tjola3dq3ysu5DAZtVPjWwI5OfknRC1e0EjLsaCCi/qy+MHslRE6rj600j6X4V+Tzh8zMAHJ4cpLoa1pAncIB5vun15SJmCK97zI+aAzG916suGb651q4S+wb89EcxQeu8oC38RQYhXHUxEkmRy5MXlpPbOcEImTtaVxgA87Smks/MGu0WJSpVuu8CQ==
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by KUZPR03MB9783.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 14:16:55 +0000
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 14:16:55 +0000
-Message-ID: <bb4e217b-4c82-4eec-807b-696f7c1a88bb@amlogic.com>
-Date: Mon, 14 Dec 2026 22:16:50 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC/RFT v2 06/18] clk: meson: gxbb: enable rate setting
- for vid_pll_div
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
-From: Chuan Liu <chuan.liu@amlogic.com>
-In-Reply-To: <20261212-aml_pll_clock-v2-6-e23b60e8a3d8@aliel.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI3PR01CA0006.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::19) To KL1PR03MB5778.apcprd03.prod.outlook.com
- (2603:1096:820:6d::13)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 27F0C606A32E;
+	Mon, 14 Dec 2026 14:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F0C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
+Received: from fedori.lan (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
+  (AUTH: PLAIN soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
+  by irl.hu with ESMTPSA
+  id 00000000000A0087.000000006B1FFAA8.0001E921; Mon, 14 Dec 2026 15:18:06 +0100
+From: Gergo Koteles <soyer@irl.hu>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  Rob Herring <robh@kernel.org>,
+  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,
+  Bjorn Andersson <andersson@kernel.org>,
+  Konrad Dybcio <konradybcio@kernel.org>,
+  Arnd Bergmann <arnd@arndb.de>, Gergo Koteles <soyer@irl.hu>,
+  Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+  phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+Subject: [PATCH v3 RESEND 1/3] dt-bindings: input: Add compatibility for Awinic AW86224
+Date: Mon, 14 Dec 2026 15:17:40 +0100
+Message-ID: <aa98740cf4564e76a319883fe280ce7ea03376bc.1797256849.git.soyer@irl.hu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797256849.git.soyer@irl.hu>
+References: <cover.1797256849.git.soyer@irl.hu>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,128 +60,45 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUZPR03MB9783:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a48c6ea8-d3cf-4464-8c61-ad6ed1065fa3
-request-id: a759f189-eaef-4f9e-2a1a-08df59ece837
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|18002099003|22082099003|921020|261022075727099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Df+LpcT7jFeuhrtFQlzjJAaf179kHa4FuMCOgsVrg7405ditwjQg8KXbqQX4PaGuTHLEVXnZL43LREkQdgNKxu1rIEi3GCuoiNj1/wzS0W8nx9qqbJqxP04e1lXYK3PPk2n9ytuYbGJFQ0Q2RG950t/RBZiLiU1NbKzPu7TsL49alX9gnShTmNSPSDI/KciN4xUzc88OkpbIvlMMaTGRfvo8cPjQ1uwCanQgcpwqN1K20Jt1dCpcoA5J9MVCyRBL8ZDSM420S6PHyqal5Txh9d9nLfns05oB6wRBOFMCSP8iDyfnqzQqluEIWOyr9B6uAYBjXwsd/YwsKoU+z8QI6NsGuxPiQeCLzBoUck5c9jMFUIOq0LP0nyFYIJW4+1/DCkt4Z0/5av8wfEpnZLk7aqAjlHYBc0tNJ4fczJTqbslp7z1eTG9zUNINHvuNZQRqT2SUf3SBiJJRRAGJNCP0kj77pNBBcZXMVDdJyDe0+VS6oGVgQouKMrLjz/TfMmh56zPzmQF9O/efjz/vpXaf7oggPvyuhkyoTcmS1U3vwtZ9T1hqxcusqSYvGihYXYauMvrHA1shtB6guu9SnaiBtvo0mOknTeovpf1axz0hvZN9SkjzFee7e0Lgv+PfNjpSvX097ldN27oAXxDEUhlPd4sFMcYdHBmgN5iomSymq07iLpyyImVXDr+oWKOQR7Pxl44oCUZvkk5TzKDW5FCCjQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(921020)(261022075727099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WE03YkxTRjROblZyVW04WVpoZGpxUS9LWWc4d2sxeThhZnYwK0dEcWVpVmhz?=
- =?utf-8?B?ZlQrMjhWYTNZS01tNTFWRUlYVWt6UlZMdGM4ZktITTl5bkV2SjNlSmFla2JQ?=
- =?utf-8?B?RDd3d3VVYUMyMkJqdkZOUndCTisvN1pGUUdzampIejA2dE1lSHZUbkJrZThH?=
- =?utf-8?B?UkoxSVlpVzRoYnZWQjl5eEFQVUZXWGI0aTUvUkIzSHd6amV3ZVQ1dWYwNHQy?=
- =?utf-8?B?V2JycUdiSDFScmFIZW92TStES2pCc1l6OUxiRXJ3KzVtYzZsUS9zc0FsdFc5?=
- =?utf-8?B?Mmk5aFpLM2puUm1PMEJUNkcyQ2hqNFBqd1JYRktIZUo1UjVrZmoyQXpyLzh1?=
- =?utf-8?B?dHhzUG5QNEtyTVFSZWdjczlrdU5TVXBuUzM0WmQ0OWhRd2VCMjhKZ2N0dFJs?=
- =?utf-8?B?bnZDUmtVSjJXbUpEM2V2VXNEbDhuaXNEbzJUYm5QZVd3YzlwZ2ZucGRDV1Rv?=
- =?utf-8?B?OVJiV1g2RXlyQ0lFWVBOa3FWU3hiSGJuNEJFTVUrQWIvTEVmRklhRnZSQk41?=
- =?utf-8?B?elhoRWlhZ0lLemplUytJT2hPQWp5YXUrQUlKankyOE1PTHo2Z2tnR1U4M3JX?=
- =?utf-8?B?cDJuNDRKK0lmY1lZWXN4MkU3aDJmU2RTR0tya09LdnlRYll1Yk1hbTJpK21T?=
- =?utf-8?B?cXdMT0U2QW5TRnA4SS8zMFdCeTdVVElSd2ZuQysvTG1YWE03bWNTTENHVGJM?=
- =?utf-8?B?ZVpwWENXaXBnS0h6ZVRJT0Q4ZEkxa3dhRk5OWHh3Uy9ScklkcUFpaW5wMjFD?=
- =?utf-8?B?Ui8rS1NrUDZNblQrUERWMlVhV1o2QWhueGxsbHdYTnFGNjg5Y3BGM2U0SFdL?=
- =?utf-8?B?TnNZZ1Vob1dzdDd1S2JNN0NxVzRSVElocmtKdzJMaFQ1L05Ia0ZXRTAxbExL?=
- =?utf-8?B?RDBUTjdudncvUm5qOHBBOENaaGFvVmV2am9HSlpUSkhCVzlBYUx4c1lpbm0x?=
- =?utf-8?B?Q1JQdFYrTFZremYrMGVHMGdzM3dSVitDOHBDandtdTRPaW8rL2t1bHAzTGxk?=
- =?utf-8?B?TUVWVkV0NXJQaE1DajREQ0JWekw2dE9ZOGs3MlJKbEh5aGR6bjZPbnNsQnpH?=
- =?utf-8?B?N3pycUJ1VWpFWi94bU0vQ0VreU8xaHAxYVU3L2ZuVXF6VlVoWVFGNnFjWmdu?=
- =?utf-8?B?Rkt0VS9DSldqZ05WZXJyUUhKZFRFMWRNK08wdW1iMXFQb215QlZiaG5mNFgv?=
- =?utf-8?B?RGFJY0RSQ1FlZlJ3SGhxL1pTSkhuV1FobUdkcXRTMTdCbE14Y2F2d0JzU01D?=
- =?utf-8?B?K09Ga0NrNENIV3UwQW1pQ0pRSmN3K083WXdsNVhySW9ZdTBhY3hrNEx3ZkNT?=
- =?utf-8?B?bzNaZXRqWVJhSlVacFM1ZGtrZGdEOGNMSkRhOTFOUThUNVRxanRUR2pkYnY5?=
- =?utf-8?B?TTk5T2ZkdzAyQWN6a2hoVFJCV0RWZDVrSzZ6QlhGaHN2Z3NEb2xyd09DbGVu?=
- =?utf-8?B?UjBwV3V6M0JaR1JyTkJ1RnR2VXdFd3NrN1lFTE4vdmV1dURwSjl6MlFQSU5W?=
- =?utf-8?B?M0YyampOU1lMUmltYk5lWThpNXFwM2l3NHZOZ3dxcFQ1VlZCeU1ZcyttZjN6?=
- =?utf-8?B?d0M0TUE3clV5cnVyU0hCLzFqWnRzcXlQVUFGeXdteWh2UXc1RzllMGVoVGEz?=
- =?utf-8?B?QXRSYml4cEJ4VjIzK09WUTVHS3lDdklObm5WVjg2WFZET01WcWo5aWd3aXBy?=
- =?utf-8?B?WHE4YStDa05wSXhXNG1JZWwyR25XcEMwQWpBb1NVVU95R3JaR2wwdWRhRWtM?=
- =?utf-8?B?U2FnN1RHT3BWcC93NUIySCsvTGFrT3U3VDh3ZEhvUmd6V2hiZXdZSTI5Y1Ix?=
- =?utf-8?B?TU01Q2hFRGlFNndzcXNjaUhxOFlSY2k4YzVsWkFGSTBvK0lQWisvVlpvdHly?=
- =?utf-8?B?UjdsajNsZDVDaUpyMXRBRDJWV2JaekJxQU5QSHJOUFltNVkrWG9CTFU2YXgy?=
- =?utf-8?B?MURNbHl0cnZWUTlIaUQ3ZXp4dU5xcXJGME9QemFGRUZHMWhuT2xaZjA2OVJP?=
- =?utf-8?B?ODJldi90LzB3cWFLR21YUldWMWxTV1RVYVVFSFRzcXRDczg1eXdYTXFGeFB5?=
- =?utf-8?B?Y3pzM0hNMVoxdmRveU5COEg0YVFiNldlUUVhRFBwSVdoOVRYcHJTNHhIbVpQ?=
- =?utf-8?B?anlaSjQzVDhEdTZnRi9QcnpEdTFpUFRIck1pUUNDemswSVBNY1lvN3NQRm9W?=
- =?utf-8?B?eDhkRFRHUWdWZzR5ekxwTlg1ckdpS1A1aEFxYjZ3WGpSR0l2VzdDYk5LKzk5?=
- =?utf-8?B?TEVwUUJmcThWemJSUDY3RnVDMVgrTUduUkxhNStxekFyTk1rdkxXYTcxOE1k?=
- =?utf-8?B?KzRMNXN0Uy9OL1lSWjRsRWdmZm5WMzQ0TUlLV0VKVlF6VUZtNzV1dz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a759f189-eaef-4f9e-2a1a-08df59ece837
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:16:55.4193
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rtXAxlT94MNV4WPALZ57W5idRY+lGnDvwcEoqnJvjeJ3rFF7/euLjnIMNVvwfA55QgFJlmVnLEVK/nZ7IVKKeQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9783
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-Mime-Autoconverted: from 8bit to 7bit by courier 1.0
 
-Hi Ronald,
+Add the AW86224 haptic device to the binding documentation for the
+AW86927 and AW86938, as this binding needs the same properties.
 
-On 12/13/2026 4:45 AM, Ronald Claveau wrote:
-> Now that `meson_vid_pll_div_ops` supports rate configuration, switch
-> `gxbb_vid_pll_div` from read-only to read-write clock operations.
-> 
-> Add the `preset` bitfield definition in `HHI_VID_PLL_CLK_DIV` and drop
-> `CLK_SET_RATE_PARENT` so the video PLL divider can adjust its ratio
-> independently of its parent clock.
-> 
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> ---
->   drivers/clk/meson/gxbb.c | 9 +++++++--
->   1 file changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index c2175da6c8d8..d30c38a31f85 100644
-> --- a/drivers/clk/meson/gxbb.c
-> +++ b/drivers/clk/meson/gxbb.c
-> @@ -1967,6 +1967,11 @@ static struct clk_regmap gxbb_vid_pll_div = {
->   			.shift   = 0,
->   			.width   = 15,
->   		},
-> +		.preset = {
-> +			.reg_off = HHI_VID_PLL_CLK_DIV,
-> +			.shift   = 15,
-> +			.width   = 1,
-> +		},
->   		.sel = {
->   			.reg_off = HHI_VID_PLL_CLK_DIV,
->   			.shift   = 16,
-> @@ -1975,7 +1980,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
->   	},
->   	.hw.init = &(struct clk_init_data) {
->   		.name = "vid_pll_div",
-> -		.ops = &meson_vid_pll_div_ro_ops,
-> +		.ops = &meson_vid_pll_div_ops,
->   		.parent_data = &(const struct clk_parent_data) {
->   			/*
->   			 * Note:
-> @@ -1988,7 +1993,7 @@ static struct clk_regmap gxbb_vid_pll_div = {
->   			.index = -1,
->   		},
->   		.num_parents = 1,
-> -		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
-> +		.flags = CLK_GET_RATE_NOCACHE,
+They are not compatible though, because the chip identification works
+differently compared to the 86927/86938
 
-vid_pll_div needs its input clock driver to work (here "hdmi_pll"), so 
-you may need to add "CLK_OPS_PARENT_ENABLE" here?
+Signed-off-by: Gergo Koteles <soyer@irl.hu>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+Changes in v3:
+ - none
 
->   	},
->   };
->   
-> 
+Changes in v2:
+ - add only the new element (Krzysztof)
 
+---
+ Documentation/devicetree/bindings/input/awinic,aw86927.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+index bd74b81488f6..264c4c8f7a65 100644
+--- a/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
++++ b/Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+@@ -12,7 +12,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
+-      - const: awinic,aw86927
++      - enum:
++          - awinic,aw86224
++          - awinic,aw86927
+       - items:
+           - enum:
+               - awinic,aw86938
 -- 
-Best regards,
-Chuan
+2.56.1
 
