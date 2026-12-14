@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243527;
-	b=wVKqkGB7pZWBdlaqJLGQpze2dvOuiHnoszEe3N/O7Zz9N1P4bprFMa0jXJV4eu2HDfu5
-	 2Cf8cIxOIE14iL+HrJSmjJkFNIbgqpCip4iGquXmvUVplcALazopxpcp8y+wkuTKhBZNE
-	 mpxPhIqAkFwUFWX2nwjlZfQALrrVNQ1nveyXS5vnK61QGpLE317PAEgnoL7Grkgnq2sQY
-	 j+yJXAY4wJc1zePBau89Vj6N4rzMuvhtcp68J99+jG5t9jMmF7woZGm9RpIpBxLZ2vdC8
-	 DN9vHeCfC3RHanREpE1HMEd6td4o69zfpKoqbYAqoRvvGLH3g8wFnZDwTSOCknDQNxg==
+	t=1797243623;
+	b=siqGjQvrdzRWM1d7h5FvyPuahXhNy4MhpA3b1J5Ga0PtYGy/QHGGM1e2+9+YUNsDvs/7
+	 /tDcRGL2D8taAZ81N51QdePUpPeooNZ4PTEUjctEdA3Irv/2tmnlgYlhLU7YVOL8oCfgu
+	 hQvKhBoVjSzRY6VV3besVY2kR221XZubX/9KLumKG4CT//LEpsqt2d5prFjenxkihNQEN
+	 W/syV+MLEvvgbhSdgwBhvk1zXD0zENVCL5yVWryOgiqgOL5bemUdmKSpNhe+uTEzBfLer
+	 t6gtASq5k1o/iqeQsojNqUpQryOyoUa9Zsq/piiZfumLwV78S4FMqajviJtY9QZUp1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243527;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ocCkSWZqeELCKVSBr51yEqsmdPmrr5YVHJ7fa4Eyod0=;
-	b=uVXq3H4XH2X21XLb1S5/nhAKjrDQSnfLYG5MSXGheFjPLc4Dh+04k4TbrXsyPjAMdhSp
-	 cpZzk+z7XYC9xPId8QcKVCxYWWE2obHcN2NeUnfTjVa+cBzV+ukLEaMLmsjMxzCpT2gGK
-	 NFEAz/sfoezUFbWCBCaR4Vv6gbp7v7azwh9msyvs1u7JOSKIJViGsp/UsM+E3tUcj/95C
-	 2bNY0tAat5ZP6XWgCJZQxeKAXa4h2eN+SChEenlIyJr+lhYJqc5RsYj4IpO9A4WY90Vcd
-	 q1TwdhrN8exWdefOMkQ+vNOrCvsNY1Qol30F79fMvSIJ7cDyuo7JsDpE2z8fHqNii9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sj93e03aKXPDmLUmhFOAEUHwEBghn/MwTgfqSKTEGuk=;
+	b=o/jVOV0Q8qJM+8biGH8IRS2MugSdgoc1kriuXqK79WtXC89VflMj3oma7fMB60SbvDX9
+	 TRUM5u2F7H45khj90+4yDt45iz5uU+ZNmtQ8qVcX1s6I0ZdGwFpshSxrIoqOoD/wBLv6g
+	 hm4YEDa79E9ORipmPoZE7dsbikpGpEMuwQIeOfVT61dESTvLiijrDbqxXg8FCVgLJKWpb
+	 JZgMbVC9acN2AcWUZKNQkfRrA06lCTYaHkY3YE8h42vRVkAYRnmKN3NWjhIkjxlfMjUK/
+	 QBZHYwpr7WXoeOtN2hrpAYPSD7E3Fy+0aKuYqceJDaewtwGw/IFjy8mD3O/4XiYmTZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9Aks5AL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmG8q48p;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BF4606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD382606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD382606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9Aks5AL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B999D1F00936;
-	Mon, 14 Dec 2026 10:18:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243526;
-	bh=ocCkSWZqeELCKVSBr51yEqsmdPmrr5YVHJ7fa4Eyod0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c9Aks5ALkYj6NE7v8zB26yaW/aEaTd+XeEQiMy24EeczcTFzH7QjghqV01hO7ffCT
-	 rMfXOfnjJiljHUXlO3TjcPS6fkZOYG5aDXR0qMqNLT7MHBL/QaVtwZX4AyfRkuTxLz
-	 UX9Br1lRq+29Fq5ENkij7CoHXmDTVyhZ9WRyupVJ6AeqBHKNdXg61qCtDSwTJTEuz+
-	 iZhiU92j8MXc37H/BhHLgo/HgUNN9MYEmQrBSWtI0tYV4rhk12o7ckcz/9NGusTS14
-	 oCm8LNlbuCIeNeQhVGl642C6k569puCcY8WDDSZYjnNjVj8Nndr2oiOXtArXUSW8V1
-	 xdMOXMK0b3JoQ==
-Message-ID: <sashiko-outbox-268290@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v3 5/6] arm64: dts: qcom: sm8250-hdk: Add support
- of QCA6390
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "ShiTou Hong" <redstone.dcity@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214100225.2115624-6-dc_redstone@outlook.com>
-References: <20261214100225.2115624-1-dc_redstone@outlook.com>
- <20261214100225.2115624-6-dc_redstone@outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PmG8q48p
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso2209542e87.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 02:20:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797243621; x=1797848421; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sj93e03aKXPDmLUmhFOAEUHwEBghn/MwTgfqSKTEGuk=;
+        b=PmG8q48pQyrUhmjd0T3KbfA87M5B1G2elsv5B5n73OYR3vdWLmQM5SeKQV3KjXa8RN
+         mT/IN5St+hxieTzLOTUdU1H160CROYcp1FUq4fO/ItxuD7RKaGCaSpZNEjKd4mJu104w
+         IULLqhxaaCGcGOo3j2AMw9U1KbxRCF38KAlV8bHuvkb1Nm7UstPsw6lqdsCImGf0/v/i
+         oed3IfIUvDRiTayWH7zmDEXWduMSpYg5hUM9z8ojkKKb2sPBQ1OPF4E1PpG5GzwrC/Ym
+         I4fUYuOdzBrfBQhBSz3+QIvpNWuyat6gmrQaIeVKjNCirZpZnNB3tb6khK+6npLqb/bz
+         ZGRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243621; x=1797848421;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sj93e03aKXPDmLUmhFOAEUHwEBghn/MwTgfqSKTEGuk=;
+        b=CSoU3YOz6BdQ4ds8bZtV5Nq2YT1jJ3e3zaf5nKtsx2Gv53jVI7BvvvI38X7D6o7L0/
+         28XEBPsWzIf8PBhIe4R3zxuOR46bZobrTOnd/b3vSilrJCYObRpJbzvH8O3tl42RsGkd
+         dk1G7MJfKDQaOHnJA6MXZowvSIRo2mvJWsRn0wiIxLWhJZ0sbv/w6txOOGtNuoKreKCC
+         0nGIMUJR3LQ/TXz/Dj+WbB3kAvhsZYhsK2/OLktgCmcRvmyIrrELf4tzTEeXEwVHZKI5
+         2WvHQ4Mnw61b3MIi3JeKAyWIqDbLZHPXMEsWjMUk7wGw8oWc8rmjqLjQUJlsOUpCb8cQ
+         5jHw==
+X-Forwarded-Encrypted: i=1; AL+hErGhoTBwpGHVFj5arWszE/NtuJVBFKtYnO0US5UwDIcBGJnyVDahluP+aVW/7q4ttw8E+OvweNwQR5iw@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPZuy+aM8JnF8V7owFWQaZlJLVx7x6+hNMiyafHS+MKf5JXk2U
+	76qT7YpGTgPx3DRBbjHeNR/4HzF83n53xtD+Z2t+2IwxJIaSSdtjiXbI
+X-Gm-Gg: AZFdTZeulFL0y+wmOJIwThITew4UBAruLv8Ki7Da9WWrglhDHourhqkgh/AwJKNjgth
+	/I/cwfHM5EILRhxxqONwLN8PjN1QPSmtYUG8qaXofdrjrenS0nMfX3gC2jslIy+6iU6NGGd5R9U
+	Gp+/FakfS/zqDRTf2X3FtJJW26AdJIFYSW6u7IfA5o9bQi+MzF/XFFhgzmfQQYaKMqxb01oNOuP
+	fGC6kAR8XhycEltqLUxI+/Hjmmgwpm5dJM6DOPeL+VKwxTYokqZQm/VYxPY0UB+txZQuahWER9t
+	OzknH1R96zsZRTM/QRybI4E+pSrUt1hpRxPUO6E1kz0Da2Q3CVBE51ijDMWNxktSDn1dhWqRdm7
+	8qrx090E+BT0iQw5Jh14r6lqsGxDsNXtMmx74n5UT9+vbGQuX7rTjUHZPDEignOf+CAdnl2JCTs
+	tuGHCqHXJt/UwAOO4lGYzA0/q0qC4JRyN2ufblWbiiyp5Qx/biqDEUDxo8k+KiEtzJcqEgdda/B
+	XgU+o8TcRu0s9KIzCkXPjv+I7osd4DzptZPfyr0SKT2FPU6SprasiuvvZkBbhs6WBk9RTm83PD0
+	PyiOcJ8h2AVLPX8vzRMvQV1cPRD2YcNov0rOplISraE=
+X-Received: by 2002:a05:6512:1251:b0:5c3:90e1:12c4 with SMTP id 2adb3069b0e04-5c51897cf56mr1326437e87.50.1797243620589;
+        Mon, 14 Dec 2026 02:20:20 -0800 (PST)
+Received: from CIDTD-L-P-1505.lan ([31.41.93.217])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51aff13b8sm1197314e87.67.2026.12.14.02.20.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:20:20 -0800 (PST)
+From: Artem Martus <artemmartus2012@gmail.com>
+To: Peter Robinson <pbrobinson@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Andrea della Porta <andrea.porta@suse.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
+Date: Mon, 14 Dec 2026 12:20:17 +0200
+Message-ID: <20261214102017.132957-1-artemmartus2012@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209153639.727669-1-pbrobinson@gmail.com>
+References: <20261209153639.727669-1-pbrobinson@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,107 +110,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:18:46 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: sm8250-hdk uses pm8009 instead of pm8009-1
-  for 0.95V smps2
-- [Low] arm64: dts: qcom: sm8250-hdk: redundant output-low in
-  qca6390_pins
---
+Hi Peter,
 
-commit 3f2f89a0b881640fa275975f049484dd93192546
-Author: ShiTou Hong <redstone.dcity@gmail.com>
+On Wed, 9 Dec 2026 15:36:20 +0000, Peter Robinson wrote:
+> This series cleans this up to make adding the other devices more
+> straight forward as it doesn't require overridding various settings.
 
-arm64: dts: qcom: sm8250-hdk: Add support of QCA6390
+Stefan asked me for initial mainline support for the Compute Module 5
+[1], and I've built it on top of this series: a module dtsi that
+includes bcm2712-rpi.dtsi, plus one carrier board file. With your
+common dtsi the CM5 part stays small.
 
-This commit adds devicetree support for the onboard QCA6390 WiFi/BT
-module on sm8250-hdk, including its PMU, pinctrl, PM8009 smps2 supply,
-PCIe WiFi node, and UART6 Bluetooth node.
+I tested it with next-20261211 on a CM5 (D0, 4 GB, eMMC) in a Waveshare
+CM5-Nano-B carrier. It boots from the eMMC (8-bit DDR52), and PCIe, RP1
+and Ethernet work: the link comes up and eth0 gets the firmware MAC
+through the ethernet0 alias.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250-hdk.dts b/arch/arm64/boot/dt=
-s/qcom/sm8250-hdk.dts
-> index fe89af06770cd..f25447f1d46c5 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250-hdk.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8250-hdk.dts
+Two things I ran into:
 
-[ ... ]
+- Patch 1 doesn't apply to next-20261211 because of d986569ba4df
+  ("arm64: dts: broadcom: bcm2712: Add reboot modes to firmware node").
+  I moved the mode-normal and mode-tryboot properties into
+  bcm2712-rpi.dtsi. After that the D0 5B dtb is unchanged, and the C1
+  one only gains the AON line names from patch 5.
 
-> @@ -346,7 +407,6 @@ vreg_l11c_3p3: ldo11 {
-> =20
->  	regulators-2 {
->  		compatible =3D "qcom,pm8009-rpmh-regulators";
-> -		qcom,pmic-id =3D "f";
-> =20
->  		vdd-s1-supply =3D <&vph_pwr>;
->  		vdd-s2-supply =3D <&vreg_bob>;
-> @@ -354,6 +414,15 @@ regulators-2 {
->  		vdd-l5-l6-supply =3D <&vreg_bob>;
->  		vdd-l7-supply =3D <&vreg_s4a_1p8>;
-> =20
-> +		qcom,pmic-id =3D "f";
-> +
-> +		vreg_s2f_0p95: smps2 {
-> +			regulator-name =3D "vreg_s2f_0p95";
-> +			regulator-min-microvolt =3D <900000>;
-> +			regulator-max-microvolt =3D <952000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
-> +		};
+- The stock firmware (bootloader 2025/11/27) didn't start the kernel
+  with my CM5 dtb until I set os_check=0 in config.txt. I haven't
+  checked whether the 5B and 500 dtbs are affected too.
 
-[Severity: Medium]
-Should regulators-2 use "qcom,pm8009-1-rpmh-regulators" for this 0.95 V
-smps2 rail?
+I'll post the CM5 patches on top of your v2 once it's out, unless you'd
+rather carry them in this series.
 
-Under "qcom,pm8009-rpmh-regulators", qcom-rpmh-regulator binds smps2 to
-pmic5_hfsmps515 (896/912/928/944/960 mV steps) instead of
-pmic5_hfsmps515_1 (900/916/932/948/964 mV steps), added in commit
-951384cabc5d ("regulator: qcom-rpmh-regulator: add pm8009-1 chip revision").
+[1] https://lore.kernel.org/r/dc374caa-d62a-48f8-9ed8-2804965ff7e0@gmx.net
 
-Because of_get_regulation_constraints() sets apply_uV for this range,
-machine_constraints_voltage() clamps vreg_s2f_0p95 to 912..944 mV and
-caches an off-grid selector (912 mV when VRM has no prior vote) that is
-flushed to VRM when pwrseq-qcom-wcn enables the rail.
-
-Commit c3da02421230 ("arm64: dts: qcom: qrb5165-rb5: fix pm8009
-regulators") switched qrb5165-rb5 to "qcom,pm8009-1-rpmh-regulators" for
-the same rail.
-
-[ ... ]
-
-> @@ -650,6 +736,24 @@ rst-pins {
->  		};
->  	};
-> =20
-> +	qca6390_pins: qca6390-default-state {
-> +		wlan-enable-pins {
-> +			pins =3D "gpio20";
-> +			function =3D "gpio";
-> +			drive-strength =3D <16>;
-> +			bias-pull-up;
-> +			output-low;
-> +		};
-> +
-> +		bt-enable-pins {
-> +			pins =3D "gpio21";
-> +			function =3D "gpio";
-> +			drive-strength =3D <16>;
-> +			bias-pull-up;
-> +			output-low;
-> +		};
-> +	};
-
-[Severity: Low]
-As reported by Konrad Dybcio on v1 [1], should output-low be dropped
-from both wlan-enable-pins and bt-enable-pins?
-
-pwrseq_qcom_wcn_probe() already requests both bt-enable and wlan-enable
-with GPIOD_OUT_LOW and manages their direction and level, so setting
-output-low in pinctrl duplicates GPIO ownership.
-
-[1] https://lore.kernel.org/r/7c287dda-9e81-4e98-8a8e-0984afa5507d@oss.qual=
-comm.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214100225.2115=
-624-1-dc_redstone@outlook.com?part=3D5
+Best regards,
+Artem
