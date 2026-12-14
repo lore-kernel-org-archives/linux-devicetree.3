@@ -1,64 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282138;
-	b=q17vdF2NbKhyf3OyLyGSaRMMy9KInmEok+A82Dofbt+9lVQ/aN5YNq1aBf7MO1uwF/wu
-	 /U4oYdYKJUXKntTLbvasMCPaWvpdgzcEFDhBAkMku7gII4Rk+nZ4v7Ir9yA1XpTlhYol3
-	 UDyplq5CyHzG/6qm2ZbXxQvFdvmX50B6Gc8LPsqBUURG8CwLjoPqAqlaH4sQGzj7gE0aq
-	 HP3ZBKEVc1OxurNZ4J2CBl2pWSpZfxXjoEEA7gY7NF1u7j0jdp7CkHVBSfggJEl51xWHu
-	 ZsLaf/iLF0m40hkIIopmHmwdAlnr50MpR8hsMkgwVB2KW4M8GYIiOLIgdOPZWbAmEEg==
+	t=1797282470;
+	b=NGHMQROtjGfXX67Qt/KRSPSEQ9K2755pJaiAcaGk5EmHtIfvWy/kBmM23J67mNxJumZZ
+	 MWLQJjvmyzliEiGRgkgFY3YYfSzA5LaVQXOHM8YTHXoGpvPr6DgQORq0bGoNGzNfmWGIB
+	 fl/MNu0AHZfg6i7lffKlq/5AviHfkTpwiwhbcT6UtGgwTv0dm6xtWkJmQhnFXyumYyjJ7
+	 2jndGGfEK4kUfaTItMLdSBxIyNWXgxnzpVK6gv2oY7t6NBf1UReZiHOxysa/9B/qjvOMr
+	 n59K7JNYwriAwIhLxZQbknsFvuNp+3SK6k+Z4Rv2byNHYfp0nwIIuT+/hj0t26DZ+IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282138;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
-	b=EitulVTrO3vtEfANZwApMuS7cg84w247hmxvhhw/PkpjySwnXmvCh5moLQsh1V4c3vej
-	 cQbZwKhbZ7s6dIDBUd5AzQkIJkUwwQSUKbUCBvYHaGWRfhU0H1todGAAPybwd15FkeQ3C
-	 wHcLQQo/ggpGfWMMQSpiOBli8S0hx5Rf8ADpJvt5LW3g+tEvE/K1SGjeRfyeWxMFvfeTG
-	 IOcdG/W0h6m19eJT3R3KM4iw93K2wTgVbmDaef40XmzQ3tYRfB4rRI1481i14apjFtHh7
-	 CtLBQalbDVaClG6wloFxZtI2h6wyaIBnYbAPJhSnmSCizGg+LsFULJKW6UcYpNFZg7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+	b=bYXXQHAGFAfU+SySObIiVZ4e0YyGQm7N/Y+Q/Hp8Rd2VVlrduU4S4CKVMDZ59HibkpAm
+	 upfwa/sy9V90VhSs0EJ1zsx9dvAHuuDpNpTouZuXK+Qaf+SJdKjN0WtuqWYjZvV5kdfWt
+	 u09J22+6KlccvArekdXc8MTtJOi/22DY0luJ/lSNWgNWEJDHIW8iV90ZBDh7xP8NnDlpr
+	 6mW17DlDLvUHenw734GiWm90vxgt3EtNlqo6/SF/5WKaN2P2T0yoUrAWvgJk97m3FIZKm
+	 h3H2WLJDkO/ZMdyPyPXI2jm6uKYEyVMbIyZ0qyqCXEdyVNkYZXNvIGTuKYMfryYn4eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E162606A332;
-	Mon, 14 Dec 2026 21:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BFB606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BFB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy21oaQR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74B41F0156F;
-	Mon, 14 Dec 2026 21:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282137;
-	bh=ivv6bwsy4nCedElP4Lu6qXhHojmMwScapEtVZPCc5qU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cy21oaQRviaZov23XS9cSkgGKcCvWvzAtLJMQw4745tr89LWzEZMTuhRKqmHVhY7H
-	 UAmGSJal3D6Xw1Fg8X5MWORXeUF4qzQJNfP8wgyN8wof8K9FzeWqK3dLGNGgB4L/3r
-	 DIFq/lCltI8nCubuX4MYAsq07Lzr4GAu5+YD0E3PxFqLv/ifMIhBba9jxcCzFBepwU
-	 L2WLtJoPY+L2Q0ByRNhUskxow9gW5rXvUgQfm/FCYjDC8aJ/BlMbSVpgcXAkKEGKjR
-	 6a6OsnW2fNgAEtHE5A+T5wiewtBFQKoomsUyxAhTmUGCnoZWW+B2OEQngALaG7n4cv
-	 JjkWaSsmzzpBg==
-Subject: Re: [PATCH net-next v7 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- richard.genoud@bootlin.com
-Date: Mon, 14 Dec 2026 21:02:16 +0000
-Message-ID: <179728213625.3136.17431840282018644955@kernel.org>
-In-Reply-To: <20261211145940.9010-3-jszhang@kernel.org>
-References: <20261211145940.9010-3-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eqq4Bxxw
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so436805e9.3
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:07:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797282468; x=1797887268; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+        b=Eqq4BxxwbpSAanmIajBBYU4MTJ7oeb978PlbZUFMteQv7zgZPO5qcwi+5BLivLBpNj
+         OelKiWYFkvPWb+95UW2PlgqjuVNJhrfCsCe4XO3xI+5jZ5wmLATEFM6SjVZzM05UaZAx
+         121jec1mrAuyL31D/TGPsmsf6uKu6oe/wosrh735Gy5X4Zbc/vpezlJBUdf/h8AFK5yL
+         zj0HLb6X57QLVxshZqbxpbVnpx48nknU2NjJ/F4MWC9K6LMYDwJwoVkxYoL/cG60HDA3
+         8UMa9+pGqHAJ7C6VqR9S982aULuBqFsy4r0nlrkT256PGxz3lzExo0vkJNAisPQ9GbMF
+         hAkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797282468; x=1797887268;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=haAFn4T1u64pxUBgeShiAUSaTmJJr7O1MBjvPfpL0bM=;
+        b=BrvQhmDXIENpCjS0s4qFWovv6bto05nfS1i0frzTiHTTPAvr3lOZLUCfOsDkVBW+nW
+         8KMUjp3Cg9470gEZkmzUQxT9xofXfwJ6W7GrjRKoBH0gCkog/jAPNi8RIfScyMqGGm+0
+         nMYn6BHNfDQbrkrTyegipigXlw5Uxh6KvYFduRM0rBzwEDWsOLkNyLk065ZnSk3VYPOL
+         RlsE593qHUUN3mYi4INQ8wRVON1DgH26vmS0IB++vWiAOm3aqSSz34ZzfbhjLZLymBi4
+         QlImDHOE8Qu3jiB1rJPyE71UsfrsbtmU1XfPemipYN8GyBulLJrYYDL5zl8MDQ3/wqHe
+         UNPA==
+X-Forwarded-Encrypted: i=1; AL+hErEi6OjyZnJtvyEm5mfnPZXipX1dcTbNYpkeBy7JR9faE2Bh9Rto9Efe8dOmH4gpfDL94m6HzuoEpd0V@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PIIZh9FsrLz8xgVXXf6O2cXPzukhJ3zHhRnBOO+nm84pUcmLK
+	BeV9PDEX+i916c6V7mTwsn1MO4sJV5AVmK1vkRepTCdlO3IcwwicvE4=
+X-Gm-Gg: AZFdTZeNyNJoo/cUbKaRqDifSGaPyUjM2A7pSbvJCwRz8fwz5LNhwiQVSbx9vzKLV3y
+	+pqormT0Oep/IwT/Az14SbuqrFQmfQsvCIk4tvz2riko0c6GbdURtLQH7GBVcJDBc4u9pwGi4xY
+	25AhDXUCwnxPWmQuVYBcJmP9WoYNzDxbnO58/yiJyH8Y+bADBnMfQQGxBqIka6D0iVuXF9uk5ac
+	AcbNgvJnvMPHqFjdq/ALEO/q3IIW9DgJCkQr0jtfxJj1dZJ4lP4zQXkTPT5q5ayebn2xpZPxF3T
+	mH7uqbggwilLi3ImV+RbtJbzH+VS0YfFY/a3T5eU/bf/WtxA17CoSYkgLGjkf7PvVYHtBNm4fsm
+	PJZBNlrc5CAyorZv5AreaYNgOlW1949fY7ab7LkY765gsq8DQcG0UVpFVoB6ahckJbxJFTwqrYC
+	PsKQjPJ5BG3BKC5Fe4p7+uICAs54ok1cPFSn+1gZIUcYSr5YiIbqF1HDo6mLUoX8Bt8MpQ5MF1e
+	EBnpJpB4LvwQdHaZAPeFzkDpvijwW+1q/LP1F75cHwpBz8DWeyBIK6mXf6hNML2SFpm+05/AyVj
+	mMi23Plboc1Nh7UXNNjvHigq2efcZq8AGUQXY+mfIKN0PBkzfm1R0c5HSuUztUCpJ418BY8=
+X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr108037065e9.7.1797282468343;
+        Mon, 14 Dec 2026 13:07:48 -0800 (PST)
+Received: from gm-5411 ([94.32.51.130])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm85705e9.4.2026.12.14.13.07.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:07:47 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: andy.shevchenko@gmail.com
+Cc: brgl@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com,
+	francesco.dolcini@toradex.com,
+	francesco@dolcini.it,
+	gianfranco.mariotti94@gmail.com,
+	krzk+dt@kernel.org,
+	linusw@kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mwalle@kernel.org,
+	robh@kernel.org
+Subject: Re: [PATCH v2 5/5] gpio: fxl6408: Add interrupt controller support
+Date: Mon, 14 Dec 2026 22:07:31 +0100
+Message-ID: <20261214210731.147497-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-6-gianfranco.mariotti94@gmail.com> <CAHp75Vc75PZ44Q6+r39qJeZHxw7kepjpXC22ZTPm9e33=wg5FA@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,104 +109,131 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello Andy,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Mon, Dec 14, 2026 at 07:37:45PM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
+> <gianfranco.mariotti94@gmail.com> wrote:
+[...]
+> >  #include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> >  #include <linux/delay.h>
+> > +#include <linux/device.h>
+> > +#include <linux/device/devres.h>
+> >  #include <linux/err.h>
+> > +#include <linux/find.h>
+> >  #include <linux/gpio/consumer.h>
+> >  #include <linux/gpio/regmap.h>
+> >  #include <linux/i2c.h>
+> > +#include <linux/interrupt.h>
+> > +#include <linux/irq.h>
+> > +#include <linux/irqdomain.h>
+> >  #include <linux/kernel.h>
+> > +#include <linux/lockdep.h>
+> >  #include <linux/module.h>
+> > +#include <linux/mutex.h>
+> >  #include <linux/pinctrl/pinconf-generic.h>
+> > +#include <linux/pm.h>
+> >  #include <linux/regmap.h>
+> >  #include <linux/regulator/consumer.h>
+> > +#include <linux/seq_file.h>
+> > +#include <linux/types.h>
+> 
+> It's a bit too much. First of all, create a prerequisite patch that
+> follows the IWYU principle.  With that, some of the headers will be
+> gone and some will be added. This makes this patch look better (and
+> previous ones that add some headers).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Makes sense, I will split the header cleanup into a preparatory patch at
+the start of the series.
 
-- [Medium] The clock description in the SL2610 binding conflicts with how
-  the stmmac core uses that clock, and the new glue driver does not…
+> > +static int fxl6408_irq_set_type(struct irq_data *d, unsigned int type)
+> > +{
+> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
+> > +       u8 mask = BIT(irqd_to_hwirq(d));
+> > +
+> > +       switch (type) {
+> > +       case IRQ_TYPE_EDGE_FALLING:
+> > +               chip->irq_default_state |= mask;
+> > +               break;
+> > +       case IRQ_TYPE_EDGE_RISING:
+> > +               chip->irq_default_state &= ~mask;
+> > +               break;
+> > +       default:
+> > +               return -EINVAL;
+> 
+> Where do you lock the IRQ handler?
 
---
+genirq takes chip->irq_lock via fxl6408_irq_bus_lock() before calling
+.irq_set_type(), and the flow handler is set in fxl6408_irq_map(). Or
+were you referring to something else here?
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
+> > +{
+> > +       struct fxl6408_chip *chip = irq_data_get_irq_chip_data(d);
+> > +       u8 mask = BIT(irqd_to_hwirq(d));
+> > +
+> > +       if (on) {
+> > +               if (!(chip->irq_wake & mask)) {
+> > +                       chip->irq_wake |= mask;
+> > +                       chip->wake_count++;
+> > +               }
+> > +       } else {
+> > +               if (chip->irq_wake & mask) {
+> > +                       chip->irq_wake &= ~mask;
+> > +                       chip->wake_count--;
+> > +               }
+> > +       }
+> > +
+> > +       return 0;
+> > +}
+> 
+> IRQ core has a reference counting on a wake IIRC. Why do you need all this?
 
-This adds a glue driver for the DesignWare GMAC controllers in the
-Synaptics SL2610 SoC. It configures the PHY interface mode through the
-system controller and selects which MAC drives the shared external MDIO
-bus, using a driver-wide atomic claim so that only one MAC can provide
-it.
+You are right, genirq already refcounts wake depth per child IRQ and
+only calls .irq_set_wake on state changes. I will simplify this to just
+update the wake mask and call irq_set_irq_wake() on the parent line.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-> new file mode 100644
-> index 0000000000000..07f60e152d444
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> > +static int fxl6408_irq_map(struct irq_domain *domain, unsigned int virq,
+> > +                          irq_hw_number_t hwirq)
+> > +{
+> > +       struct fxl6408_chip *chip = domain->host_data;
+> > +
+> > +       irq_set_chip_data(virq, chip);
+> > +       irq_set_lockdep_class(virq, &fxl6408_irq_lock_class,
+> > +                             &fxl6408_irq_request_class);
+> > +       irq_set_chip_and_handler(virq, &fxl6408_irq_chip, handle_simple_irq);
+> > +       irq_set_nested_thread(virq, true);
+> > +       irq_set_parent(virq, chip->irq);
+> > +       irq_set_noprobe(virq);
+> > +
+> > +       return 0;
+> > +}
+> 
+> Why can't you use the gpio-regmap IRQ domain facilities? Yes, you
+> might need the MIchael patch series to be applied for that, but that's
+> fine.
 
-[ ... ]
+I just saw Michael's v4 series on the list adding .create_irq_domain()
+and .remove_irq_domain(). That also solves the probe/teardown ordering
+race that Sashiko flagged on config.irq_domain, so I will base v3 on top
+of Michael's series and use those callbacks.
 
-> +static int syna_dwmac_probe(struct platform_device *pdev)
-> +{
+> Can't you split PM amendments to a separate patch?
 
-[ ... ]
+Sure, I will split the suspend/resume changes into a separate patch.
 
-> +	dwmac->dev = &pdev->dev;
-> +	dwmac->plat = plat;
-> +	plat->bsp_priv = dwmac;
-> +	plat->init = syna_dwmac_init;
-> +	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
+> This code reminds me a lot of gpio-pca953x, are you sure this HW is
+> too far from that family of I²C expanders?
 
-[Severity: Medium]
-Will the stmmac core use the wrong CSR clock rate on this SoC?
+The irq_chip bus lock code is inspired by gpio-pca953x, but the register
+map is completely different from PCA953x/PCAL6524. FXL6408 has registers
+only at odd addresses, inverts the direction bit with 1 as output,
+boots with outputs forced into High-Z and a reset interrupt bit in the
+Device ID register, and triggers interrupts by comparing inputs against
+a default state register rather than input latches.
 
-The SL2610 binding (syna,sl2610-dwmac.yaml) describes the stmmaceth clock
-like this:
-
-    MAC reference clock, divided by two by the SL2610 clock logic
-    before reaching the MAC. [ ... ] The reference clock must run at
-    250 MHz for RGMII or 100 MHz for RMII.
-
-It also lists pclk separately as the "Peripheral register interface
-clock".
-
-The stmmac core treats plat->stmmac_clk as the CSR clock and uses its
-undivided rate directly. One example is dwmac4_core_init():
-
-	clk_rate = clk_get_rate(priv->plat->stmmac_clk);
-	if (clk_rate >= 1000000)
-		writel((clk_rate / 1000000) - 1,
-		       ioaddr + GMAC4_MAC_ONEUS_TIC_COUNTER);
-
-The same rate is also used in these places:
-
-  stmmac_clk_csr_set(), to pick the MDC divider when plat->clk_csr is
-  not set
-  stmmac_usec2riwt() and stmmac_riwt2usec(), for rx-usecs coalescing
-  stmmac_safety_feat_configuration(), for csr_clk_mhz
-
-syna_dwmac_probe() does not set plat->clk_csr. It also does nothing else
-to account for the divide-by-two or for the separate pclk.
-
-If the divided clock feeds the CSR domain, the 1us tick is programmed as
-249 instead of 124 for RGMII, or 99 instead of 49 for RMII. The EEE LPI
-timers would then run twice as long, and the RIWT conversions would be
-off by a factor of two.
-
-If pclk is the real CSR clock, all of these calculations are based on an
-unrelated clock. In RMII mode, stmmac_clk_csr_set() picks the /42 divider
-for 100 MHz. That would drive MDC above the IEEE 802.3 limit of 2.5 MHz
-whenever pclk runs faster than about 105 MHz.
-
-Should the glue set plat->clk_csr and adjust the other derived values?
-Or should the binding's clock description be brought in line with what
-the core expects from the stmmaceth clock?
-
-> +
-> +	ret = syna_dwmac_claim_mdio(dwmac);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145940.9010-1-jszhang%40kernel.org
+Thanks,
+Gianfranco
