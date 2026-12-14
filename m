@@ -1,72 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247704;
-	b=Z+pMkuaXPSqfUS8iMIOLbAlmZx5dI5ENQoXYKxfTgJemZUJ124sAN3vN8kNdNju6G3TJ
-	 uZ3L/gnGBJSYfG+t/lAsgM/tSFbMDDjY7l9lUBiX5wzyLV/CczBVRMKDtgyS68aUHiN3B
-	 1D/QSjuDNukDVN70mGvit5HhWEg/n+MpQuw8n+9L/q1/yVC54oWhgfrhnW+M+JiqOOp+T
-	 rf1YRPp7YhrjBRiGNIBUnKC2QRZN6h8cugokshmjuzsyWuLXk7uu4XJ3h8/aXiY2IWPai
-	 7NKOImpg4O8+/Hmv5XTlNgEee/KKi93LddZA8IwHvPF4nkD0A4uxbqhkgCTJ+f3TtWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247704;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hpW3GdGBeMUMJg2AQoHFiqM1sCl1Ozdx0d0hvlMY2kg=;
-	b=3A6NoOTlFg5XYq8IsjBeB58Zg2DoS3S2QUDFayAQUd/hwtzboSRGqAbUZecydhzG5DaX
-	 WTeSZxAK1aRtymlsdZAByHKhxVP/NtkWuOL3prBtFadX0xF2cJL0FEeCJhfK1BdtFRg/1
-	 A8ynUaYDL4fE3uPrSwLtaIp5IJKsk1DYTU0chIBLsbirjjKN4F9nRnbptVHm72B2jk/I1
-	 jaeDflMHTSWbK6/sYKU/GiHdX9PmRr3XFdkVXhstMBA4uILl+4daLTa9tKl/X0qWmz3qa
-	 bb2Bjj07eg7ySPj3xLEAlRbwQE8MQomsRfOFycY2aIgVxgQzNHSoc3wILOJ5zWYHQWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnNKeV6T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247802;
+	b=HNBg/uYcbJfqf25Hbg7h/tk+INbd1MAASsVjfMHY+mvOZ5fsIWyuBDiVvc7OZ+uUQlh7
+	 ybDRPhc3gzZs6PFyi9Ee/zLau3riNWOwYa4GjREwO2tHHvRHPyg/+sZnfufePzYtWHlUm
+	 YwjT3eny6CplFHIHsYUVc4RVCz8XPmWcQcBfaCbB9YUEcAT4N7ZSNQoIZPqlckYvsjA7k
+	 V2dpC+NTkLjS5RIp3ws5l8ETH7K4p0Ee4GJF3Obc/dx7N8IiD3Db1gxP4dcBSEG6+11Lk
+	 +Pfic1XE1n4Po8xkA5yqlmy1613gNjYxvuOr8U5pWRFtsuEUkKjVnl9Ho0aMvMo5Scg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247802;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Reason;
+	bh=oJaqkLKiVJgBka2yDVzom9YLdWpVazLOw1hquODstfI=;
+	b=ed4DVc2T5LxViBSUSV9eyFuhqyZkEDjJ5aqt5PONVuJiRR4SQuQLdYGPOO+/cBAbuA+h
+	 UEL/2w4Dpytf43Zu2AyGmvUwrjFhFXtlXrOY3ZgohBRU0QqMU1mNqCCXVQ8InJX/6R15e
+	 BPRfl20zCD9B8tSD5UNNv60vJPV904yoQO9H+uhfmjoyQHv72+j8ju3/ZlHg1Iy39Bbls
+	 ZcGQIS/F16ZV/BzDmu0Fy7NtFw7kVXydM0tPJsP6jmCCQ1ODvWQl59D9rvbPLpCTQVs54
+	 uHMMKQv+oNJnd8M9aKns/KnW5yfAiMcfdC1Ids1NuaV48TfImGMVE4THlWHMpcMEXFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=HBOFVdP9;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=W32OSWnU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7E0606A685;
-	Mon, 14 Dec 2026 11:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEAF606A696;
+	Mon, 14 Dec 2026 11:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBEAF606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnNKeV6T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760FF1F00936;
-	Mon, 14 Dec 2026 11:28:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247704;
-	bh=hpW3GdGBeMUMJg2AQoHFiqM1sCl1Ozdx0d0hvlMY2kg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mnNKeV6TcS8yJ5zpVSB1drMcHNB/yrrGgxikZXCrGN0D/JeSn0eVlC/WPzxMwmoN+
-	 AcIRFtcEvfQ2yYA1CBVgueSJ8szMF1Ec4tEnolC+lt27WYUwLtI/qW4Wfijqc1o5qx
-	 id77PSTKMifmxiC2oi2+3tZQkNbSoIK7mchPJsa4k9FZ1vsukGADz3XNa/H+hH+nVC
-	 rHHMnlsXP/lEK0CrLM694m8alVfnEVFsy4sS+5BY6niHJB54eBjpaMaH2Zmvq6/TgE
-	 ZzeX7ORsy7JB1b04ZUzicQ0G/Oio3Fk2YLsxn7ovMndGLi9PXzc1NmNZyE7/Bh7ZVJ
-	 NOKcgUk5p81Ew==
-Message-ID: <sashiko-outbox-268438@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 21/22] arm64: dts: qcom: Add initial Camano dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-21-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-21-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=HBOFVdP9;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=W32OSWnU
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEA6AtN488527;
+	Mon, 14 Dec 2026 05:29:32 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=oJaqkLKiVJgBka2yDV
+	zom9YLdWpVazLOw1hquODstfI=; b=HBOFVdP9rvbKVOEX47AWJX0gryasUhzFFo
+	EroJbgSwJmr8BpLh416mzVeb9JkSkx3B8ZmhiVbBb9xEZ+jCK2TTfrlhx4L2zIUr
+	72PnXqMWSSeASJqVvf8JeFyD0yeGuyP6FAugafMqmGFbHm741Rj1domt2asQaJ1p
+	yfP9p2cutL3dIe0G+pykBmd8YGKGf/7l3JWuGgdahiXiocqJgwApikRWBIOxNUCF
+	b0fuXCU1cy+T8S3fl/I4h8r3tmT7iLmt09Oweu2QIZ1nN1+ZUk0Qbgt0/rZ7wZ9l
+	JyxT4WqF02+jJkCyKmf7ajlMNT/iZ9OA95ShfYEAgkqNHxumVjMQ==
+Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11022130.outbound.protection.outlook.com [40.93.195.130])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jhn5j19v6-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 05:29:31 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aBphq2qPyINAnAt1m4Gt0Ob2DmXLVheqjMe1Sc4BCH7rHKlYsySqQ/x9w2I4aics7OhXcYSPEmy1kWTkeiBBTQf62yB89K5+n9Y6nRYZk4vzb5bJPA6HvferEGCtuJBngdJJFTkd552qMPX3qSC2gp7EfrPZYFk0usG2yEoyb9qWa8VCbeuZTHoPbT20+9hGewtVKDyy2spIvi5PK8c/9FFaMZKnLjWJxh9rK4ETLf+eqbDFpV2uXrz3ZzKN01qOV8xtQ6JiYkor+DzhlSDPpo/G4PtZn/Mfj9TFuUmsaU+PK6Hk12B6XonM7PcehjV5gOho6R3AYfNPA+w52+ugHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oJaqkLKiVJgBka2yDVzom9YLdWpVazLOw1hquODstfI=;
+ b=EZ3N1aINUGrxiujQ20c7AY+OH/cv2MzCZqGFjIbDVeflEDCa4eL/opktTLCNcMvFNmuuA6mR3DKIJY1cidHRM5ZBfhwuvKbXqNR4dKS4kZcUnYPhcHruDH3w5RylxMs+K2B3GC4rp5edcRzdX4kyYA3Q5oCPUVCeJNXTjVgN0f0Ko/1J0elRC3Okz6vWdXPSAVA4Q1FL4LSI16Goi7KL+Z5q2blSDB145x6qRbuPMV5ASa1lHcttnuoqhEqb/L0dx4D0a3lx0hTZE42hZfNC3+54ezh4850isxWbk37rPy6y0SsY0ysDOxtc+dfdqX3qeTz/3KMq3AsSaMbKNKZKSQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oJaqkLKiVJgBka2yDVzom9YLdWpVazLOw1hquODstfI=;
+ b=W32OSWnUFtU0JwhW2y7mK3IQgKIuvp3RB8OeDtMaf5c8rrvaD6Oqpe/WuMk/GWdGFfRjBIXWs0CN9qCxVd3N4YmaDpKtwJnGEidrqW8JeOt2AewVOijHdBcj4TeIal2xLhfQnTtUlas5d/6RpGHJYKZnsAvBsRoSm63HJFhqPOs=
+Received: from BN9P221CA0020.NAMP221.PROD.OUTLOOK.COM (2603:10b6:408:10a::32)
+ by DS3PR19MB9415.namprd19.prod.outlook.com (2603:10b6:8:2dc::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 11:29:26 +0000
+Received: from BN7PEPF000000A6.namprd05.prod.outlook.com
+ (2603:10b6:408:10a:cafe::f) by BN9P221CA0020.outlook.office365.com
+ (2603:10b6:408:10a::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 11:29:26 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ BN7PEPF000000A6.mail.protection.outlook.com (10.167.245.230) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Mon, 14 Dec 2026 11:29:25 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 06FBE406556;
+	Mon, 14 Dec 2026 11:29:24 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id E1E6F820273;
+	Mon, 14 Dec 2026 11:29:23 +0000 (UTC)
+Date: Mon, 14 Dec 2026 11:29:22 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: devopenm@proton.me
+Cc: David Rhodes <david.rhodes@cirrus.com>,
+        Richard Fitzgerald <rf@opensource.cirrus.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+        patches@opensource.cirrus.com, devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/2] ASoC: Convert CS35L35 binding to DT schema and fix
+ Class H OF parsing
+Message-ID: <ax/TEvcUv+leIa9c@opensource.cirrus.com>
+References: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,236 +136,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:28:22 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A6:EE_|DS3PR19MB9415:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7eb52582-fa18-44e6-3528-08df59d5820d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|61400799027|23010399003|7416014|11063799006|56012099006|261009223027099003|6133799003|3023799007|16102099003|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	/uc9gblxzigaK5R6wZ2nw51yaLlcRPkQ3o55Qhd4bxCcPgkIJQXR57yBaSVH/ctkC+xM5BGJSg3nKUSrD4EatPJc1Unhb1tF4aSWsEyxpMlMoSRHR+XD5yFUpV57av2wjJyyHigZ7KJjNLu5qdipVMLVpbiVide74uhmgC8IeTKGc76NqyCefd9tONg9ndacKaAh++dZZFBNnqc0P613HGTOLrlKMcG1IK6XuHllfmRltzOYiKNWTrhRYQTudavmDsPrjkCQxO6x+qx3Pf7Yiom2Mx5ZkvSXBhfSNFQeYnKmzrIQEHBLH1NSDHp6Czriig95BsooTqkSDivpTfLijJ3Th1PR2Cx+Wak0MDx24kb0hmBnMejuLhhfN1xZ92h2pVZDs8ZfDHMbwHkESLZrDXQmJJRiDUqTTW++1/lO/Hz9smPlYaZ5GSXbI/gp/5rCM+MIV8k+MiqMUlZdXBcQ1J2/UN+TyGcdGrgfc4CgwJrp1zbSfKquPQtlYI+R1RXQRL/cE++QlAmmMTEiFxldZkwNlGiBlB0LhPd/1BYzyNUIHJ2IZ5HI+1EGiSkWdvebrP5bEIVT2GfB2xwTw+++9ffHOzFh1j6u3ECPg+h9urOtTIg2gbrMqbmwLIgT1Ah4qV4uz7VlQpcyt+8+W7vx30QH37jR7Vm2fWslIFxOFyvwkNAepE9GjvJHsnqWsjmrfsCuSN8L93l4WEwFNGOUNA==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(61400799027)(23010399003)(7416014)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(16102099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	urDrbrjjxX0IwMv2gZZco9/QvgUsagLs7d7Ya+Dbyvc1LGbVGF7i+5oW3xtZi3JK3SoxNx90bKrQpemVHdSry0zKMN96sTpm0pgBcQVAOZP4XJ/yQpLVvPkjNufV2NVb6YyTmagPQcynA9PRfPAh6QJz5umc3N8EE06QF60cLxy/Igj3cqNdodlnHTFuj38UrdiF4T8PH3k49ozBko4f9bHcDpXs9n+qTC39HqDUd8Jj+QCTOSRJ4CqH4F+Run7CQUC0KO+GO7G5jZ2UBtKgBjZy+SHAqe0D54XI4izpLg+wRhH38vHUmlkH2nvfP28B6BROV0gvsj1iAyv+8fvebYR4Xhp4ir3KnjRpw/IAdsa7zYy3iewUJiGMNoIOeH9YG0ITJ44RgMBtVSrC05qyzcy7yBBCbv6zXdhvwojCYh+JyRr/2KKjBN+0r4+pvtoq
+X-Exchange-RoutingPolicyChecked:
+	NmIiDJ0AFbcOEcnp/4oeuMwFthqWPcwDM82O3YvkwwyLjSWvE4pbzzMWLa4S8boVIQyqkoJkjYBBvOUAKKttBAGYCvsqfhwVL0FA+tYCOhrlyiq5h+0uLuacb0botGF1+EFv/5YkXs50iU33tIfPV2a2s8Qlgg5D9JbczwNTqelrTIPwcrxi4gfVvL4Py4GVGmwp7+jeIAnV0WnHA0MSx5btlhcqFD0+gsOm/y8OI6+CZa8ZpOVChW/c1J03y6WY84gPkz47zwzpDyoQlOFm2qWb3dNdlR/PbF5xHcJwlcRw+0Yc3NHwupD462skvUfCYU9ybJlXKzSPWhUqlbD+iw==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:29:25.2505
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7eb52582-fa18-44e6-3528-08df59d5820d
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-BN7PEPF000000A6.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR19MB9415
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX0btA8G8qCdbp
+ oOwndrDQU1dMREYDIs4YXAxy6zrA4UvII8Bi2WziEAEBA+Jwj8EgMWuflyPikHrCgbWQQc8UyQd
+ 3VhRWZlPObt+P0DpMRnre7V3ttgB0AY=
+X-Authority-Analysis: v=2.4 cv=eYmo7LEH c=1 sm=1 tr=0 ts=6b1fd31b cx=c_pps
+ a=3EBeExtWu2EVQLokDhbCbw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=w1d2syhTAAAA:8 a=1pzrjC9KfRnWmiR1mpcA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: p9iO-nDpHWWV51I1qOavqduq77rBFw4d
+X-Proofpoint-ORIG-GUID: p9iO-nDpHWWV51I1qOavqduq77rBFw4d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX6IGtekDWd2IU
+ MP/NG5s3njC5i0OrTsWf579f/UGOzvZ49ei2XXUpqAK3KBGHIOLAftqrlJA0bepRf6L7or1X+Bb
+ jpISFKtbyzz9UfKpjHx3UHTMQ0QYjE8PFKklmFBwxU1H/yP/VlBQE7jrtKFqCsEYAmH5NlRxl8t
+ 2P02M7Yy3W/AmII9JvWwKt8jfAO46MlvBugKl0p4GyvKQtOsyEenoQ1Y4j5zeFh8fOTAub7lbld
+ 6YfuFdrgCBZlcCvhUMUefThZz8OF1LFJGbsCgy2ssEIil7VVBORR9SAsUGLZYYHKnkM/ouPgjUI
+ tIkqEhotavaKlc0zgeV0hWAz+A9jAA8LkzUkOSBYnlQNN43dGcZxARAabWHz4n/FgbMO2pTu7NR
+ p5tS4axUQR7Cb2hNDNJE6XXw1VbgvzEAGSyqMZZH1hE2AOSF1qubBRU16Jhzt82sqFnYtMbu0+k
+ XnVsSDod1PqiDiUcM6g==
+X-Proofpoint-Spam-Reason: safe
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] arm64: dts: qcom: camano: missing rpmhpd binding and driver
-  support
-- [High] arm64: dts: qcom: camano: missing tlmm binding and pinctrl
-  driver
-- [High] arm64: dts: qcom: camano: remoteproc_cdsp lacks driver match
-  and binding
-- [High] arm64: dts: qcom: camano: heterogeneous PMUs share PPI 5
-  without partitions
-- [Medium] arm64: dts: qcom: camano: remoteproc PAS nodes violate DT
-  binding schemas
-- [Medium] arm64: dts: qcom: camano: ufs_mem_hc compatible missing
-  binding and driver
-- [Low] arm64: dts: qcom: camano: usb_1_hsphy omits SoC-specific
-  compatible
-- [Low] arm64: dts: qcom: camano: CPU thermal zones place passive trips
-  above critical
-- [Low] arm64: dts: qcom: camano: usb_1 omits phys reference to on-SoC
-  usb_1_hsphy
-- [Low] arm64: dts: qcom: camano timer sets GICv2 CPU mask in GICv3 PPI
-  flags
---
+On Thu, Dec 10, 2026 at 03:23:24AM +0100, Devon Openheim via B4 Relay wrote:
+> This series converts the Cirrus Logic CS35L35 devicetree binding
+> from txt to DT schema, and fixes two OF-parsing bugs in the driver
+> found while converting:
+> 
+> 1. The new cirrus,cs35l35.yaml binding documents all properties
+>    read by cs35l35.c, with ranges derived from the register masks
+>    in cs35l35.h. It fixes the cirrus,bst-pdn-fet-on typo from the
+>    old txt binding (the driver reads cirrus,boost-pdn-fet-on),
+>    the cirrus,classh-headroom-millivolt example typo (the driver
+>    reads cirrus,classh-headroom), and the 3-byte cirrus,imon
+>    example (the driver reads 4 bytes). It also adds
+>    #sound-dai-cells.
+> 
+> 2. cs35l35_handle_of_data() read cirrus,classh-bst-overide from
+>    the parent node instead of the cirrus,classh-internal-algo
+>    child node, and read cirrus,classh-bst-max-limit twice.
+>    Fix the node lookup and remove the duplicate read.
+> 
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
+> ---
+> Devon Openheim (2):
+>       ASoC: dt-bindings: cirrus,cs35l35: Convert to dtschema
+>       ASoC: cs35l35: Fix classh-bst-overide node lookup and duplicate read
 
-commit 6ae12c0b7438bd7ada3fb89b3f8e02a096c4b602
-Author: Aditya Choudhury <mail@inferno0230.in>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-arm64: dts: qcom: Add initial Camano dtsi
-
-This commit adds the initial devicetree description for the Qualcomm
-Camano SoC in arch/arm64/boot/dts/qcom/camano.dtsi.
-
-> diff --git a/arch/arm64/boot/dts/qcom/camano.dtsi b/arch/arm64/boot/dts/q=
-com/camano.dtsi
-> new file mode 100644
-> index 0000000000000..253adcd73bf29
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano.dtsi
-> @@ -0,0 +1,3943 @@
-
-[ ... ]
-
-> +	pmu-a510 {
-> +		compatible =3D "arm,cortex-a510-pmu";
-> +		interrupts =3D <GIC_PPI 5 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-> +
-> +	pmu-a715 {
-> +		compatible =3D "arm,cortex-a715-pmu";
-> +		interrupts =3D <GIC_PPI 5 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-
-[Severity: High]
-Should pmu-a510 and pmu-a715 use GICv3 PPI partitions to specify their
-CPU affinities?
-
-intc uses #interrupt-cells =3D <3> with no ppi-partitions subnode, so
-gic_irq_get_fwspec_info() returns cpu_possible_mask for both PMUs.  Both
-PMUs then claim all 8 CPUs, allowing armv8pmu_probe_pmu() to probe on
-the wrong microarchitecture, and causing armpmu_request_irq() on the
-second PMU to see PPI 5 already claimed and skip registering its handler
-so Cortex-A715 overflow IRQs dispatch to pmu-a510.
-
-Switch intc to #interrupt-cells =3D <4> with ppi-partitions for the A510
-and A715 clusters and reference them in the fourth interrupt cell.
-
-[ ... ]
-
-> +		ufs_mem_hc: ufshc@1d84000 {
-> +			compatible =3D "qcom,camano-ufshc", "qcom,ufshc",
-> +				     "jedec,ufs-2.0";
-
-[Severity: Medium]
-Is qcom,camano-ufshc missing from
-Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml and
-ufs_qcom_of_match[]?
-
-Without the binding entry, make dtbs_check fails.  At runtime, the host
-controller falls back to generic qcom,ufshc with NULL drvdata instead of
-setting no_phy_retention as qcom,milos-ufshc and qcom,sm8550-ufshc do,
-which risks breaking UFS suspend/resume if Camano shares the same PHY
-retention constraint.
-
-[ ... ]
-
-> +		remoteproc_adsp: remoteproc@3000000 {
-> +			compatible =3D "qcom,camano-adsp-pas", "qcom,sm8550-adsp-pas";
-
-[Severity: Medium]
-Are the Camano PAS remoteproc compatibles missing from the DT bindings?
-
-qcom,camano-adsp-pas is absent from
-Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml (both
-compatible and the 6-interrupt allOf branch).  Likewise, remoteproc_mpss
-("qcom,camano-mpss-pas", "qcom,milos-mpss-pas") and remoteproc_wpss
-("qcom,camano-wpss-pas", "qcom,milos-wpss-pas") are undocumented and
-violate the single-string compatible enum in qcom,milos-pas.yaml, so
-make dtbs_check fails for all three nodes.
-
-[ ... ]
-
-> +		usb_1_hsphy: phy@88e3000 {
-> +			compatible =3D "qcom,sm8550-snps-eusb2-phy";
-
-[Severity: Low]
-Should usb_1_hsphy include a qcom,camano-snps-eusb2-phy compatible ahead
-of qcom,sm8550-snps-eusb2-phy?
-
-Every other non-SM8550 SoC in
-Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml lists its
-own SoC-specific compatible first so future Camano-specific PHY quirks
-can be applied without breaking existing DTBs.
-
-[ ... ]
-
-> +		usb_1: usb@a600000 {
-> +			compatible =3D "qcom,camano-dwc3", "qcom,snps-dwc3";
-> +			reg =3D <0 0x0a600000 0 0xfc100>;
-
-[Severity: Low]
-Should usb_1 reference the on-SoC usb_1_hsphy via phys and phy-names
-here?
-
-Although camano-oneplus-benz.dts in this series provides them, any other
-board enabling usb_1 without repeating phys =3D <&usb_1_hsphy> and
-phy-names =3D "usb2-phy" will silently hit -ENODEV in dwc3_core_get_phy()
-and dwc3_qcom_probe(), skipping eUSB2 PHY initialization and leaving
-qcom->has_eusb2_phy false.
-
-[ ... ]
-
-> +		tlmm: pinctrl@f100000 {
-> +			compatible =3D "qcom,camano-tlmm";
-> +			reg =3D <0 0x0f100000 0 0x300000>;
-
-[Severity: High]
-Is qcom,camano-tlmm missing both a DT binding and a pinctrl driver?
-
-No schema under Documentation/devicetree/bindings/pinctrl/ or driver
-under drivers/pinctrl/qcom/ matches qcom,camano-tlmm, so make dtbs_check
-fails and tlmm never probes.  Because the QUPv3 serial engines
-(including uart5), sdhc_2, and board peripherals depend on &tlmm pinctrl
-states and GPIOs, those consumers defer probe indefinitely.
-
-[ ... ]
-
-> +			rpmhpd: power-controller {
-> +				compatible =3D "qcom,camano-rpmhpd";
-> +				#power-domain-cells =3D <1>;
-> +				operating-points-v2 =3D <&rpmhpd_opp_table>;
-
-[Severity: High]
-Is qcom,camano-rpmhpd missing from
-Documentation/devicetree/bindings/power/qcom,rpmpd.yaml and
-rpmhpd_match_table[]?
-
-Without a binding entry or a match in drivers/pmdomain/qcom/rpmhpd.c,
-make dtbs_check fails and rpmhpd never probes.  Since gcc depends on
-power-domains =3D <&rpmhpd RPMHPD_CX>, GCC and downstream SoC peripherals
-defer probe indefinitely.
-
-[ ... ]
-
-> +		remoteproc_cdsp: remoteproc@32300000 {
-> +			compatible =3D "qcom,camano-cdsp-pas";
-> +			reg =3D <0x0 0x32300000 0x0 0x10000>;
-
-[Severity: High]
-Does remoteproc_cdsp lack a DT binding and a matching entry in
-qcom_pas_of_match[]?
-
-qcom,camano-cdsp-pas has no fallback compatible, is undocumented in the
-PAS bindings, and is absent from drivers/remoteproc/qcom_q6v5_pas.c, so
-make dtbs_check fails and CDSP can never probe.  Its power-domain-names
-("cx", "mxc") also match neither milos_cdsp_resource nor
-sm8550_cdsp_resource, so dedicated qcom_pas_data and binding support are
-needed.
-
-[ ... ]
-
-> +				cpu-critical {
-> +					temperature =3D <110000>;
-> +					hysteresis =3D <1000>;
-> +					type =3D "critical";
-> +				};
-> +
-> +				reset-mon-config {
-> +					temperature =3D <115000>;
-> +					hysteresis =3D <5000>;
-> +					type =3D "passive";
-> +				};
-> +
-> +				thermal-engine-config {
-> +					temperature =3D <125000>;
-> +					hysteresis =3D <1000>;
-> +					type =3D "passive";
-> +				};
-
-[Severity: Low]
-Are the 115 C and 125 C passive trips in the 12 CPU thermal zones
-(cpu-0-0-thermal through cpu-1-7-thermal) unreachable above the 110 C
-shutdown trip?
-
-Once a CPU sensor reaches 110 C, the thermal framework initiates
-shutdown, so reset-mon-config and thermal-engine-config can never be
-reached.
-
-[ ... ]
-
-> +	timer {
-> +		compatible =3D "arm,armv8-timer";
-> +		interrupts =3D <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LO=
-W)>,
-> +			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
-> +			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
-> +			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>;
-> +	};
-
-[Severity: Low]
-Should GIC_CPU_MASK_SIMPLE(8) be dropped from the timer PPI flags?
-
-intc is an arm,gic-v3 controller, and per
-Documentation/devicetree/bindings/interrupt-controller/arm,gic-v3.yaml
-the third interrupt cell defines only trigger type bits[3:0] with no
-GICv2 CPU mask in bits[15:8].  Although Linux masks out the upper bits
-in gic_irq_domain_translate(), setting GIC_CPU_MASK_SIMPLE(8) violates
-the GICv3 binding.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D21
+Thanks,
+Charles
