@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797248605;
-	b=MkC7IZfCQ1MjtyuDZFtLpYYVWXzQyYss5syL8yukHjbqFI3ADnAoaOI24noUOdUQqyB0
-	 Ba36MLqjuA5gjBfpl5W1R4nQfchaatOgzygO64wUPle6gTV0ut01wRxxayEdrHPNU3DFx
-	 +nhO/cStMN6Iu3LNKkIOGC1sipq7lV5aJRB4jg3b8m7mMPLbRTw8zEvm4p0Zb3qk0sNCw
-	 lbJGXgLxgzrUBKLHygGO95Ph7T5RJjoEwDgeb190NC41y6XI+Qu25rdMHA/+5vz7X98ur
-	 xCleen2djV+0S/IAj1Rx2LOjVssrtqUwWwa4u/s8kGPt32Idxdll067XzgWmOpOmQNA==
+	b=hZ2yboaaa/jPwtl6Zj7IpKRWbpwk2Tc0sqlg5EV8oMhCTHzR44vx6V2+co+thuKn/9YR
+	 ZWkPBqk3V1fYvhATOStxcAKEic2zhaLiecs3ORftN4wdYib+RjlSfK1T1hUiNmxFbtBQ+
+	 5P83wiex0Vts9d+CzSSo1fJri/xN3SPFkBVGfNcpRB2VOl/EaxgcV0lO67KosDBtBGKS1
+	 QVHFmpbalqJpUw5BorH18G3tcDfN62YwRajtnwRWdnvGaihhXVxMq+WDswn35zKjJ8GGv
+	 x8vWsRKYaZwXxwGHN1hJziwgHEqUvUrrJp6BrkardM1K6doXFGL2pIG3W6dd1k6EtIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797248605;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E+Sl1Gk0Izp8iNjXVvH7BXDYK1wVBrrJEHxdo0B8yl4=;
-	b=O1K3i8ePY2dryexvr/ZJgmu6+RRWhCAhsxpPw+qaoQ7xVRVZbejHG3XyMHOA8YsTa4ym
-	 sNUaFkdy8s6eW7/5RTOneKZYYEYZ+31O2XI4iWLRc4LlEVcTPFGn0fVQKWaf4QiWLR4tv
-	 Kori0lBK5EmxMy607uNPDdBLuAgkpaRpkkfUYiAThwBIYULaUmzR8gBokSEk9dbZFSHcK
-	 pgesXE0mb8hMr78MtcCcC9/5tmCefDMhVCcbbaAEbdwgqjLowWjhjD0WrcFh3w1m2p4Uv
-	 ed9L/SRefNk18E0QSTSphuAliRdNYSX6qXWDkHpu0kBltQmoUdThK2TgY3iJdobh8rw==
+	bh=G3DqfY2C74nAVn4Yv07Gu5cQSSJ5yZzLw1v5Ql3e2io=;
+	b=MJ3Y9mzA0s4c5Josy2r7/Wz2Prw39GtCLpCW/iXF+KDjKmHhEbwsEWlwuy6W3pJ+G5Xj
+	 fr+FDvBYpO+tcWe8stuiH0mLUsWLq10YxMON06jrh4eWcVC4C4mCC+0o2F0vRNK4XdAI4
+	 HI2dNK5N4qhfnvg0lEmt2QFbmJXbnk+ztqBfBfDKDEEoHnZXPMRBXUarQz+e23MNOqHLx
+	 VH47BsaeL+g9F8a6Eb2Kc7Rrn+6juasmk/lqpRmzfBdPvmjkj4dL5WLnZQ8l8kdmBJn6D
+	 qNsHcKV4yeRRJqfZUyo4Kf4hvvuwLAnp0QQtBd1hzbJmSZM3+we3QPDtPdQyu1COrTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAViowM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSHuVlwB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11F8606A331;
-	Mon, 14 Dec 2026 11:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B5E606A681;
+	Mon, 14 Dec 2026 11:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAViowM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSHuVlwB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248604;
-	b=y5ZSEMCMPzzbFgo6gJuFYz3Os9Jze3SB67iaT8uIwKdBlSqavJ+sgi4jD8r9bu/3ogRB
-	 6EP96Ht+Bo3BsAMBy59/KRhKUK3HNO3atvSKYSXh7UEyQYr8UpN/hiClyP3bCDzZSGf1M
-	 y1ZhyJZvOd+pXcAfbA+9u5sEPLvjjK/7Sh4kIppND9HmhLXBvEwaOJrH2rOVKVO/rkewl
-	 6xhdR3C7R6/RBAq7H8hFc3PmtRJ2OmmboFfLe97xlXPs0bHgr4UJibepKmVSQ4CjMDWhH
-	 OzGesiHmAPJmYTUyMPr5ENX9uJOFqdMQw6a2yPOrpim3K1ecE+YvSRO0Y/rbRxm9ALw==
+	t=1797248605;
+	b=ljsR4SJK/ngJKu56pab30lBb1a9ohLAZeDVQUZYf/pTBUl6pMBJQNW511BKVG0bo0FUr
+	 zVExJEDSj48CYSP2V/tOFzvZXnjY7XKNT1JUWv13Ijniw84ef23ZelKga8kCEQnEKsMjL
+	 qmV0KlUZS0Aq5oQ3HUmOFHDud2Mjk5nooLvhXAi5oLslWNnroafMvS8Abx4hmVxM02/Cd
+	 bMGTaz1AsznpaA14FgF/bZBcmrm/Ayikk2rDcvvk04sDBUd9ubg3MDpgHSWTgGkyK+Thi
+	 K3nfUkuIx6UJQpNxknEEztVfykL0V18X5bKOIw2YDC/gP6zZwY4T/jSFusE7CfLPdJA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248604;
+	c=relaxed/relaxed; t=1797248605;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E+Sl1Gk0Izp8iNjXVvH7BXDYK1wVBrrJEHxdo0B8yl4=;
-	b=rSOpj6VI+ls5mEc3MbEL1Ci4NObFeZI37IEa57ELAwYIAsO14VqxOaliWAoBSnA6cz06
-	 psum18BwQBuy8i+H41SmzjEb5sr6+DVNOXQQZQrxgtWR6ARuPowfe97h9KBuS5WJO3Qn6
-	 SYgnZ3gZ7ljSHbnkss/HLjJN4i6cV4Zsq4s0c/90WYQ9u4vmD/RRJmWZn1Gzxf4E0Sm/J
-	 JcXYJhsGAQ2LAzE9EgTVlKBz6LZCS5Ds1KgrsVqsA/Q30Fagng5sTYa2ASar1Qio3VBdZ
-	 2PHoNFXCiLQ6AHwStl1o9QGXv++tTCyh8BFNEccxpfQQGpL1LdX2qdsHuBVZ6sAV41A==
+	bh=G3DqfY2C74nAVn4Yv07Gu5cQSSJ5yZzLw1v5Ql3e2io=;
+	b=YrdlJ0PAOb8mGbeI47gJOuvGtYh9FGYuJ3NY2mX8ZONhFD9ZP+Ex2ZwuNp+s4DwCfRo3
+	 LG2XTYDwx9F90rhl+VoQ353H2+TSPxI0cKYN1ENo2SswteFRLu2bs937UfSNg7Hobv+s0
+	 bSGjLCz0zB5n9Rb83nE7GqklQkNbz7/v5afFhTbt4iD2aWpcJN5kLzDFkMnmdTINEFbc1
+	 6yabwJcSS1f887xwBuRWCKaOh5YVMiOkRcdjB579vprxSejDJHP2gaphGCGj19LMaHfiH
+	 dxq+bfEjL7bg2TUhjt0Jx2VBmDEdLHOYmzrCzQWtnZ+WhraDFLTO0GucIQ7RxPpwPPA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9091A1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id D07601F0156B;
 	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248604;
-	bh=E+Sl1Gk0Izp8iNjXVvH7BXDYK1wVBrrJEHxdo0B8yl4=;
+	s=k20260515; t=1797248605;
+	bh=G3DqfY2C74nAVn4Yv07Gu5cQSSJ5yZzLw1v5Ql3e2io=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YpAViowM5oBCGaZxDnh3UZ/VwqbtUDZNGBHq0QyOES1fuOS8hDTv7hoDSSt7dEvRt
-	 12rZwjEEBAd6Wne2nPG06ezY2cliOTEeU7wDgKRB4xXUkS2CjrWhjtCdXVZeAQHHQw
-	 GLvsf6ijSycidhpSe80T08ikWsT2fgkvDcOOFLn+PjbPbxpDO8zp6FIfJXKH3yvSLP
-	 RYs5VK/EHg2KmPNUmvyRdp4mZVqPj3Jm7LMHKHeOYep/ERwifJ47EqKj9LPmyMZxdS
-	 Q+hz9OdhekqZUg8FlC0r0ZYVv35eCGODlRsYFzmB49bBNc/T4zQmRS//5dTkb8omnw
-	 0ZJJHUoXqx6eQ==
+	b=BSHuVlwBCDavRiEc1tVd2Of2dKWYo1S861jdAstNe7KilAgoEaqicyy8OUIsgB3Ie
+	 uNCBegSVI4u8QzzR+mUY+Jj8J9LvE47PpDFL59pZLBLRK4699ymgIqkMq+s14wT1+r
+	 gT0L4UKa0CLyuzSqxLbRuXomrDOywqiPbVaE9tWG0Ro96B2aWN4eP5/WEiMrhyVMbC
+	 HvqtcM7wLEEFaapiV5+J3j8L8YCmtX8JMSU0vZ41QxH3mSuFaJ34JeK3DI3iGkVfi7
+	 aNPS06Ul7Iewwh36q/cjSH5bLq+5QNPocb7FZSkM50SJfMt83EhDGcj3f26lIQe1wS
+	 FTLWlOy//bCXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EBEE853B5F;
-	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6045553B65;
+	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:17 +0800
-Subject: [PATCH v5 09/12] riscv: dts: zhihe: add A210 module memory
+Date: Mon, 14 Dec 2026 19:43:19 +0800
+Subject: [PATCH v5 11/12] riscv: defconfig: enable A210 support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-a210-scmi-v5-9-11697f355c38@iscas.ac.cn>
+Message-Id: <20261214-a210-scmi-v5-11-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -107,11 +107,11 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
  Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=777;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=2127;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=YcgMhPuDLQowVTt+MvNEeWTBEwtrbKzVnPLSZwTdXCU=;
- b=6ly5vTsTZdQ4EXFhThjS6XstfnsPwn7UAnUXNzYAy/ikEHFBJAvbxGcAPdTH9ETund9Di/yAG
- Jxah5S5mCPfDF54Ggt9mvjIvpwmoLLdxfyJClF4yXPggH4Di+F6CbDl
+ bh=WaVlv+/XxU+r5Hh46lmPVEE/dzLzvuuydE6IvD4gFl4=;
+ b=FMLmQPUXXL3KtOD+AfxOpeHJDCpaNMSui6u6B/7SE01BXQ5BROOH9nSngLj7q0+jU4aaOGvl/
+ pX6VycPUpowDNsdP/TvCJ1LurSP2pqT//R2A9fjPuAD4GmAdobUwH1f
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -122,31 +122,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-Add the A210 module memory node with a default 4 GiB range for boot
-firmware to update with the detected capacity.
+Enable the A210 pinctrl and mailbox drivers, SCMI and the SCMI clock
+driver. The SCMI mailbox transport and reset driver follow SCMI by
+default.
+
+The A210 has 10 UARTs. With the default of 4, UARTs beyond the 4th
+don't get a fixed ttyS index and end up in whatever slot is free. Set
+SERIAL_8250_NR_UARTS and SERIAL_8250_RUNTIME_UARTS to 10 to keep the
+index stable.
 
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/boot/dts/zhihe/a210-som.dtsi | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/riscv/configs/defconfig | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/zhihe/a210-som.dtsi b/arch/riscv/boot/dts/zhihe/a210-som.dtsi
-new file mode 100644
-index 000000000000..a77447e402d7
---- /dev/null
-+++ b/arch/riscv/boot/dts/zhihe/a210-som.dtsi
-@@ -0,0 +1,11 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+
-+#include "a210.dtsi"
-+
-+/ {
-+	/* The loader replaces this reference capacity after DDR training. */
-+	memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x1 0x0>;
-+	};
-+};
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 383fdd07a99f..05c7e64bfd38 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -34,6 +34,7 @@ CONFIG_ARCH_SUNXI=y
+ CONFIG_ARCH_TENSTORRENT=y
+ CONFIG_ARCH_THEAD=y
+ CONFIG_ARCH_ULTRARISC=y
++CONFIG_ARCH_ZHIHE=y
+ CONFIG_ARCH_VIRT=y
+ CONFIG_ARCH_CANAAN=y
+ CONFIG_SMP=y
+@@ -112,6 +113,7 @@ CONFIG_PCIE_STARFIVE_HOST=m
+ CONFIG_DEVTMPFS=y
+ CONFIG_DEVTMPFS_MOUNT=y
+ CONFIG_SIFIVE_CCACHE=y
++CONFIG_ARM_SCMI_PROTOCOL=y
+ CONFIG_MTD=y
+ CONFIG_MTD_BLOCK=y
+ CONFIG_MTD_CFI=y
+@@ -150,6 +152,8 @@ CONFIG_KEYBOARD_GPIO=y
+ CONFIG_KEYBOARD_SUN4I_LRADC=m
+ CONFIG_SERIAL_8250=y
+ CONFIG_SERIAL_8250_CONSOLE=y
++CONFIG_SERIAL_8250_NR_UARTS=10
++CONFIG_SERIAL_8250_RUNTIME_UARTS=10
+ CONFIG_SERIAL_8250_DW=y
+ CONFIG_SERIAL_OF_PLATFORM=y
+ CONFIG_SERIAL_EARLYCON_RISCV_SBI=y
+@@ -169,6 +173,7 @@ CONFIG_SPI_SIFIVE=y
+ CONFIG_SPI_SUN6I=y
+ # CONFIG_PTP_1588_CLOCK is not set
+ CONFIG_PINCTRL_TH1520=y
++CONFIG_PINCTRL_ZHIHE_A210=y
+ CONFIG_PINCTRL_SOPHGO_CV1800B=y
+ CONFIG_PINCTRL_SOPHGO_CV1812H=y
+ CONFIG_PINCTRL_SOPHGO_SG2000=y
+@@ -257,6 +262,7 @@ CONFIG_VIRTIO_PCI=y
+ CONFIG_VIRTIO_BALLOON=y
+ CONFIG_VIRTIO_INPUT=y
+ CONFIG_VIRTIO_MMIO=y
++CONFIG_COMMON_CLK_SCMI=y
+ CONFIG_CLK_SOPHGO_CV1800=y
+ CONFIG_CLK_SOPHGO_SG2042_PLL=y
+ CONFIG_CLK_SOPHGO_SG2042_CLKGEN=y
+@@ -264,6 +270,7 @@ CONFIG_CLK_SOPHGO_SG2042_RPGATE=y
+ CONFIG_SPACEMIT_K1_CCU=y
+ CONFIG_SPACEMIT_K3_CCU=y
+ CONFIG_SUN8I_DE2_CCU=m
++CONFIG_THEAD_TH1520_MBOX=y
+ CONFIG_SUN50I_IOMMU=y
+ CONFIG_RPMSG_CHAR=y
+ CONFIG_RPMSG_CTRL=y
 
 -- 
 2.55.0
