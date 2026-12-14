@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240202;
-	b=5te6vQb4go2EmOWQCZVRTmE1i/amdTwHAOh6cuLI8XUzzKl0dorVMVb4VROspMxwvQaD
-	 P7RZ35yGr2kn9nV/mqmz7z0iznePof3LcRw87N+oYbMzEjn8JLCZ04PyE6K4lHl/dJVHm
-	 Mh/umT4XHm2Ns2JgSjb9jZITDk22WiM/oAWR85VaOYipOC167msfnvdKfLuWQ2rBSvJtr
-	 N6H/H8L7T0IGUnJQNlf1iQTv4XfRc1G5Ly+JWixZBwBeLOKHQqVV51x2rFM6WK2t0RuHQ
-	 nARwFhqIFRQ+tJe5mi+RbFRFa8KCZK843/rks+RrIS4dd3ODLmusE6a/vW/gXw/SkTg==
+	t=1797240250;
+	b=QJHrcuErM28iuQnNa49qOxtmDLfn9rtgez2WKHpQCfpvllFz0IPlVyt7ibO1WpN4mWWQ
+	 QH+zFm8u7PX907/ZwzNavha2g2dic8s1CiViAwo2i+BZZAb9odwsNUEmhsrkvmCIeLdRx
+	 S7Cjt8mDn9O1QGf8kBCP+gapsPb6q3mL+fTNYlVjzmq5vFVvff4HZb50JDTnM52+jA5YQ
+	 44i+ohTR/FpIwEauJ68xCDeGGEp2ViS+CHZ+f/XFLn19G9aPkyyvjP+voLVRZUf9qghqj
+	 K8uDh2y2BFOkSIR431uOmFQvFpxyYjbc6heLiSlLpAQvWvzBFYawA1GMqV5gWKrhLaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240202;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M2VNBhg8gdcXhW0LXtHqaBKHBoyA9j3MbfsNEyQq8P4=;
-	b=ahl70k9PC6p83UwvOjaUA1yW3LWwJN8yTFbaonPlZOVqgaL8LygnLDDFWHJiKYK8qrEx
-	 iQjVONJhsbR3dC4vhsn2hRMJK/93/LBD894b9VdQxS9xKpCJvXQk9+108tPyU4oQL2emS
-	 i0fG2ck/edSsuZZHQXygg6Dk7SX87P46So5j63Qsvvkhsh76TJpjaP66+c5oueexXL7ms
-	 CLngh2S68lenX/BmAu8JdwRESE4h4LpZJ/we0qHTv618T2gCeCg0Vt3erv3iJ6IDDq5GM
-	 /SByhembxFVVJG0QtZMd9AG2I8rsLe4JXRot7fIhdviQ/ZfCm8Mu2RRd5pAfQwFXpgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240250;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ClBV72yDkbyfPOjSDK6Rlk/MyO5QhHvboXDod3Codrc=;
+	b=InX2pcjN1VVgZ6cAdO3MeMunCm0l6Jg11LuLW7Cqk3k4ckJj9WZ9By6nhb+2H4Kx6DBC
+	 QIXILfAVck1HNo+F4CeFG2Ak9dt77srZ/FEC9jQpuCqj2T3yV1jKkbYPce1w2nJongdjd
+	 lwmHQLV5wmnbYXax1Nu2cPjH0sLhuluWYafMvtQH0ili75ryha5yqJgiRQ8XECBLXfuwK
+	 2o833qZH07tMJaJuNNLD4p4obpY6GjAl1rMLAvJhWMxbz7UolqStuVl1NYwXeDSodi3pE
+	 64/oViG3oQ0DDEKzc/ljA43ao+rR1dpsYF467aE4gvbbKhytLQg6pne4Hr90C8QT45Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epXjgKnX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqJTcWD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38B9606A31D;
-	Mon, 14 Dec 2026 09:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A3F606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epXjgKnX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6C91F00936;
-	Mon, 14 Dec 2026 09:23:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdqJTcWD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABEF01F01563;
+	Mon, 14 Dec 2026 09:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240202;
-	bh=M2VNBhg8gdcXhW0LXtHqaBKHBoyA9j3MbfsNEyQq8P4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=epXjgKnXOJ2a4+7xsDhZRB63/U4JQLKChEGrN7n0pTgD4aSfTVCrXOj0IYaxhHDcG
-	 NwF32T74kJd9WRaknYiy4QtcWT0tsHZcnW9fW/1xk94RKSFtuk6GoN0oKUfZoIRN1C
-	 0oQVRndNa/dzadQDhxFsRIKsYMe7RTQZG7lFWdSnqDG4eMX26y0cLi8q2YH4cPJIyB
-	 Hy0mg/LAKE272js4+TSa3N3i6seKYOpLagggoXdFbpXmWy5u66mKU6qDZCzr9JE9Ya
-	 5BAihxDz5lR+5z3HOyML3Rjuco6no7aBD3alJtTv8GboAr2j4qVPCe1XISDLglQy0J
-	 Ti14JpT3UkY2g==
-Date: Mon, 14 Dec 2026 10:23:18 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Daniel Palmer <daniel@thingy.jp>, 
-	Romain Perier <romain.perier@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-watchdog@vger.kernel.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: watchdog: add the MStar M7642 watchdog
-Message-ID: <20261214-premium-ethereal-oyster-dbc5ac@quoll>
-References: <20261210085155.7-1-emfox@debian.org>
- <20261210085155.7-2-emfox@debian.org>
+	s=k20260515; t=1797240249;
+	bh=ClBV72yDkbyfPOjSDK6Rlk/MyO5QhHvboXDod3Codrc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TdqJTcWD0DGzj7tA8jx5DwZZJ1e/gnhmT1BLWGVInUMizGYwj3BOtCuQo+r9/+nZX
+	 YC/0YhZXf7MjT970b2gv0JTggTUzIev24z3MHddaRUUelXBs6XHOC2/CtC/lXM7KxW
+	 lz5yguxI3mAbWQe62brH+AErVUu9XE2HEcjyx+5atXw2cwu3V8xe2t4Qvmk43OHJgo
+	 ADwZDCEXH/bdaC162casOKsT1VoIbcv8k9MDZVTnpduv2ExjXI9ffFDXz/FyNaXRoo
+	 uEB204WCeLNta/YbY+z2sbRjpJbbIUqq+xx9NKYjhxfN/zONQgXYzaS5Qp/2d07L4h
+	 glosuUYSnhPLw==
+Message-ID: <sashiko-outbox-268178@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: remoteproc: qcom,sm8550-pas: Add
+ Camano ADSP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-camano-remoteproc-v1-1-baa2d65934cd@inferno0230.in>
+References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
+ <20261214-camano-remoteproc-v1-1-baa2d65934cd@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,21 +61,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210085155.7-2-emfox@debian.org>
+Date: Mon, 14 Dec 2026 09:24:09 +0000
 
-On Thu, Dec 10, 2026 at 04:51:54PM +0800, Emfox Zhou wrote:
-> The watchdog built into the MStar M7642 (MediaTek MT9652) TV SoC runs off
-> the 12 MHz crystal; the timeout is a 32-bit tick count split across two
-> 16-bit registers and the current count cannot be read back.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: remoteproc: qcom,sm8550-pas: missing Camano ADSP
+  allOf entry
+--
 
-Except build failures, please also address somehow Sashiko reports. Let
-us know if something is unclear.
+commit 24aafdac0971443d8e63a38ce7f6b5735a90a36e
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-Best regards,
-Krzysztof
+dt-bindings: remoteproc: qcom,sm8550-pas: Add Camano ADSP
 
+This commit adds the qcom,camano-adsp-pas compatible string to the SM8550 P=
+AS
+binding as a fallback to qcom,sm8550-adsp-pas.
+
+> diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas=
+.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
+> index 99e9aeeb4f62c..7845e984ce977 100644
+> --- a/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
+> +++ b/Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml
+> @@ -34,6 +34,7 @@ properties:
+>            - const: qcom,hawi-cdsp-pas
+>        - items:
+>            - enum:
+> +              - qcom,camano-adsp-pas
+>                - qcom,eliza-adsp-pas
+>                - qcom,glymur-adsp-pas
+>                - qcom,hawi-adsp-pas
+
+[Severity: Low]
+Should qcom,camano-adsp-pas also be added to the allOf conditional for
+6-interrupt, 2-memory-region variants?
+
+Every other compatible in the qcom,sm8550-adsp-pas fallback list is in that
+allOf block to enforce maxItems: 6 for interrupts and interrupt-names and
+maxItems: 2 for memory-region.  Without it, qcom,camano-adsp-pas falls back
+to the top-level schema and dtbs_check permits up to 5 memory-region entrie=
+s.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-camano-rem=
+oteproc-v1-0-baa2d65934cd@inferno0230.in?part=3D1
