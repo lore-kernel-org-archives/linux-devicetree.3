@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267976;
-	b=B7TFx/o217ges+/Pq6mwaVQFmYMBHybHAJoxCwLj+Nj/lk5yZdV7KPqQwD9ybKR20qCG
-	 EExuA5ADs+iMdYu8hYb9Zz/VN1WxcH6vL//f4C1EaZC/ZAoLOSbSJhjIZzAvAyopdgN4r
-	 3Xs3MULRjS0X24l8/pqerARveA1RKFxQ5ehVcR2U4fxM4VbKLMkiFK/WDkhAs6dcOyGzZ
-	 f9Ak+tLHXfdqVyZsvIBUdUKd58ci2wouD1o2MrhAIlG0Ltv0+m2ndoaRTv/XB6MwAPPLr
-	 OUpGDRVhTq8GWrbru+VhCwzF7rbrMdxYVgwq61mK7i+cb2+4FpjiF6Gb8sUkjL7f1eQ==
+	t=1797267979;
+	b=OnMEcdCbW1O5Xd8t4u43cDJPLU7aT5UT0wkzVNXomaHLPCE6ra8R38zSOoPr+GK3+7kZ
+	 yT9r1BCQSDKT9rfEHks2U1V7OGH4kFQ+1pQeQu+CTO1ZxfIl2STMniyV4kOCeL6vKel4O
+	 SG7XK8+VAAfKAo/hHK+J9duIfSaeu+6fJsPAccfq0Qwlf+ZztofFMgDlPlsMr/acaEgrJ
+	 YHWeCzlWQByDqKZyizJy6najC2IJbsRkcsVampQyMoMaLgAFOgx7Y9JCKVWniiyfWRlXL
+	 59Mqd1TaYFGiZMOBprTnVzKp/MoGubKDINTxo/iqD8q23puTqwFLnK7dysho/xGUwSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wv3alA3kT2/0aZW2qnabkG+uLxa1tjPP/DYWOzFwFSQ=;
-	b=rPuq0IHDLiRIHcazWVtkYI4hdviTv84uWPKbISsYrnpOh5D15x84asUPGPXJyVL4FOtW
-	 qLGxMcpTqNJ/wCGPm41FL95ZcTmcNRx3qNaxDZcITRnIUHcUCgtdRpLtkjGRN/sqYWJaI
-	 TwmKAae6cdmyVYwKT1+o9k02u39XNjm7uWE6ktxcDpiju0uAE0q4KU7KtA01GkBZTxGgG
-	 JR8O+MbJRBpka0mqfqJ0/IZW4oF7XwwJfj8q8aJWd1+3/jF81qhRL4309Ao5WfkftJFxd
-	 yfSEZ4qBI+IIurI1Z7rbuQFB81i+vRX8q7VPF9iy0KDm50djEXdhnYPY4mmGsSTN46g==
+	bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
+	b=5T2dfIEOkWVzq1pCO+rJd43LwaFn9S51QHbsuhML0Fzx/uHQ74uP3LbJ0vb1ECIegaGX
+	 9CZQmI+kCLosbJl0YVTiuU680rpkVpVt++xAmopGO9LcNfLFoaWLBoHUmDwUSi6XEnb+g
+	 Eb0ZdOftwxq1/sYa8BpdGUvBLTJPsFrF6GCuY0CLX9lkWFC1qjcug7Eox/IbQMrQLY7bG
+	 MGNIIuE3ToN6fuBthmIrZgBLgvB4l6vuX64iukqDW27To21tREoFQWPGk4lot1/F4Y7vy
+	 Dqtm9+8QgkOkw3ytqf0UPgf5M7BNAe6CtaDWLbI/syh1mGF4t3cs/L5Xj+RPenxV1MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm5Huw43;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QYLyW/kf";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8670B606A686
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8670B606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F2F606A688
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F2F606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm5Huw43
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2126276f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:06:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYLyW/kf
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2673456f8f.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:06:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797267975; x=1797872775; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797267977; x=1797872777; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wv3alA3kT2/0aZW2qnabkG+uLxa1tjPP/DYWOzFwFSQ=;
-        b=nm5Huw43Ndi+FKnxIhQQVPfgTaNS9+EZQI+jSb4rtE/Wkt2/e19S+QxiqJBC2T3ylO
-         Ey3ALqGxpxa91TKJxmpfOX14zZB8rQuq958FUNeo/vYtqPNw6agqGd3UB47U0N+5xzIQ
-         bTQD8Tb5ZJakuHEwSUnlDQG4DE5xLw8NnRynD+e8YS7GLz0uiaaYBkr5MWZvcIgPE9Qp
-         tJJuOR5+Mb3hYr4qhp6nS4utPcgQkhaLYDpFn12vkdZDcWA6pEtmIoSBRM9own0NvW7V
-         0m9dw9x9PkizOm51TnEiTAIUIbs4aJ6rO6acC9kMrLGcNHX62dyAQxoNMWLisTq3yFtn
-         i6qQ==
+        bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
+        b=QYLyW/kfhBqYRPwnCLyuNzhG7GldYokiPk4CvIrEXqXlBxMSvPfUOtCgYZwFIRp2pz
+         T7VNWHnhgs5ohDUabrpgO8CBzbpN89pQ+bMNBNQfIk+FlAQZlAb+oW4rBiPBxFX+3Kss
+         KvXFoqmdGIgGxZKrjRdTR66kd7qN6bwdp4LSfW/7PHnKcfSKVOuJJITm7/dunRF0U0aE
+         V1Vpt140j61ySATc2xLxIsuDJGYzEjKUnKb2Ld7y2agfEXihMwS15ULSIQbQzLPfAr+w
+         /5erOrBLeg6+YxND1ULI+PmNxrLveKs7T/TsITm/KeaNF3RTfn0RHCJ2qqQ1NN2JYfI+
+         229w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267975; x=1797872775;
+        d=1e100.net; s=20260707; t=1797267977; x=1797872777;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wv3alA3kT2/0aZW2qnabkG+uLxa1tjPP/DYWOzFwFSQ=;
-        b=Dsge3RWRdpzvydqSwOEmkYtxSwc1dWCiVFmFbp6VG8UT2xFwwW8zbsSDonZt/x+VR9
-         +1Dv+hqTYguM8ErrLL8QQ0KLWeOhnpqqoPCOmZ6Ju4E/kT/dXw6l68TdfYlx0RUTMySB
-         XbjQIJpmM6IODyQWlCrXkG3Zi68Dx2/0hTUR691Vc4uMbj/eWGJLRcCxYTNB40MRY3lv
-         9bDv2c66u5q2SFdJLWXB1kEDEvSCKfEEsuKnXSDrIVGXp/AzA2mE0a4zh5huaCLhwMqc
-         8YRuEHcCIbUbV64rdZkUfAddP4+adjA1KrYiTkL/rOD4sZH8cVwkl0OVg3MkaG+nX1VN
-         Y27g==
-X-Forwarded-Encrypted: i=1; AL+hErFQDWsOgXhgZaq2B2Vg9LUO7j8UOYZuKYpREHQ5d5lUOwLEIq6myRPA1YA9CFA8fMiDwisOreZvGmG0@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZrrtMEicpqxtNy+Mk9S44NmUq17RzIo1EvtMPxa6d8cwNnYj7
-	B2lV6icST7BX+AaMCjlzoDRqSzL0C25onIDtn9mfM5riJ8nDBYr62Co=
-X-Gm-Gg: AZFdTZd2Cj1yhmcmrzIlAtQwiviYGuHK1gJTThQdjUtkuZIDkdIj/cpbMvOrHRWMTAM
-	vpiIhd9FvXj1S96fFffjB7jytdZbyutyqLPtipO0urYVVYWqOHfdjLkcOBQzsG+xr0N5/PAyEF6
-	JLAMnCrBrGs0pL2bKhf3/ptFCjNdanVng0ot9Xx1nlrFH/Cfn6elp13RFxjIvyZI4ils8sgDa+G
-	eHv6rdMUQ+Q7MijuhrP+qNHsBtGF9O3+QRwwpBV6Y1RvgusCh3FTcMaDdb2KqqPGwy350Xtb1hr
-	x8pJZWKWVpPcviaYbw8icDnDNj/9D4QMC+B0aerumFqjaWPYTIlbgstnL14Szd35DEW5Hp/+4Ke
-	PSK8i/Tdr9R3qx7vxgjS3kpnGvTdWTXE1EC3LPy7TvFPsohlfvflaJDTA2/Y65KyZ054FRI9Eom
-	auqntBR+BicLxpEqJd2MFj9j3zy69UerDOKAoifMHRM/kuwmKatU3TnHY36BocuhYsXL8AYjNIp
-	s66Nfh8Kt5zbQ/xgibvVwqpKDlGsn8E/IbcnetHH8W033bYaNoajIIQfZowTtuitfj1nJrLcF91
-	1powQYqdC2umN4uoA6oMOmSRPln34Lshn1rmf71YsRY+uQLdIJGopV26CilGXkWfY595HTDeQha
-	VeMdyl5EsZD6A2MAzVg==
-X-Received: by 2002:a05:6000:29d9:b0:48c:4f6f:62e3 with SMTP id ffacd0b85a97d-4e4e69a11e1mr9257744f8f.18.1797267974471;
-        Mon, 14 Dec 2026 09:06:14 -0800 (PST)
+        bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
+        b=s8QBNoWR4HWOo/es93I6437SqbPgKPOuxum5fTFFfpNNefWqsIXFnhzVV7xIxZTyL8
+         K4li1szKqi1i9ZO/TV2rZvxv85rEvzkURI6zfWiwhrMQJJ7+ihogpG8IRL9WfKns4faA
+         XpMim02lgsJI3cU+vhKIcNOPlRIUugaS5JudQkKUNkjzmMMtK1u1pGLArsDbDy9PpZwh
+         BUBq6JZPEaz14pRKHm0w46VWHX9qkp2oY2h7TFdEYQYgQQst6W+LKLJXULGq2Mj8Bcvx
+         09YKcIWPyRtC27V9FE+YOa6u5rQK4JmXD2cLXFglSMRop83ggh82UuiePIeKnhDRf9ax
+         Zcdw==
+X-Forwarded-Encrypted: i=1; AL+hErHEUpzjAACAfFB9w3Luo43jHOiAXD8FePercWky1X8InDyR7WTAURqzws7F1DFnlTmHM8bKv0SE/qiv@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5IrqTzCB+kFwPT/nQd9Ba7BUik08r8tr+5O3B0bfQpt7XlXUd
+	4MikqiB+BDQAmnL03gAA3zTVNHE22Y8HM86ExlTAfXKilgmD7vSE/RQ=
+X-Gm-Gg: AZFdTZf7C2dzsvoxeAXJ4CFNGXDfEHD+5hl3ZHghBJMFHpA6RImgJzwF7hPLHrKpftK
+	/cXTQh25r51qf0J4A8Fg5GDjHP1ng3qZ/gt+JIm0vUXJdtRngEZ10G0r+zEsdebWdskzlzJRfEK
+	EPvNc69WUqPnPxadx+B5HZ7J7H01uvgN6fWhy7Fj1n1mks0ZArGxBRyO9RF9rRHTNIsIyV4nfam
+	b0Zfye2PvRnbmtwf+KzP/sSbR+kyAqsVqqaHkLMkr0RxHfxtR9Lger93pcmqCEU+u1BVtpEguEZ
+	vh4mI4Qq4IXGqA+K4Y0rSofQWsk562z/dCHptjZ8jolyqjGrv+M7vLbELrVuHK0qC1vCGCJR6/p
+	aD348gi/gWSkY+TH/6vI7QmEIHOOkJvZAlLGK0cZ9+ZamaAnAhiET23iF4W7IrEeOB8FyA4XA+6
+	iR4RNVB+yPKHS2N3zYVzwPFxXqDoXyuUdO2Cu4deR8oYsoHbx9fzrjhjMUTeYRFxiG0mPx3eQoe
+	i+XGvbG2nY1GrU9O5eIiwe/QR/9aIfEPRJ1D3BZT2xEO6bXk7+jFHNomiQAFcUHcuLYnpBPG/kB
+	Uh7mmhkysDbgnVAdBpl0KIwZBMuVVz4BcJ0n2ZvEC9Hmt52PKTMwi+RyVF08+c6n6RbGoznb
+X-Received: by 2002:a05:6000:4211:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4e4e5586cd6mr14555840f8f.11.1797267976480;
+        Mon, 14 Dec 2026 09:06:16 -0800 (PST)
 Received: from gm-5411 ([193.207.92.227])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm11242040f8f.28.2026.12.14.09.06.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm11242040f8f.28.2026.12.14.09.06.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:06:14 -0800 (PST)
+        Mon, 14 Dec 2026 09:06:16 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -94,9 +93,9 @@ Cc: Michael Walle <mwalle@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v2 2/5] dt-bindings: gpio: Split fcs,fxl6408 from trivial-gpio and add diodes,pi4ioe5v6408
-Date: Mon, 14 Dec 2026 18:06:00 +0100
-Message-ID: <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v2 3/5] gpio: fxl6408: Support optional power supplies and reset GPIO
+Date: Mon, 14 Dec 2026 18:06:01 +0100
+Message-ID: <20261214170603.121255-4-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
 References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
@@ -111,142 +110,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Fairchild FXL6408 and its pin- and register-compatible second source
-Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-interrupt output.
-
-Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-to document reset-gpios, power supplies, and interrupt controller
-properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-fcs,fxl6408.
+Enable the optional vcc and vddio power supplies and pulse the optional
+reset GPIO (minimum pulse width and recovery time of 150 ns according to
+the FXL6408 / PI4IOE5V6408 datasheets) prior to initializing the I2C
+regmap and reading the device ID.
 
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
-Changes in v2:
-- Drop redundant "#interrupt-cells" dependency enforced by core schema.
-- Pick "^.+-hog(-[0-9]+)?$" for hog patternProperties to match
-  dtschema's schemas/gpio/gpio-hog.yaml ("-hog(-[0-9]+)?$").
+ drivers/gpio/gpio-fxl6408.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
- .../devicetree/bindings/gpio/fcs,fxl6408.yaml | 96 +++++++++++++++++++
- .../bindings/gpio/trivial-gpio.yaml           |  1 -
- 2 files changed, 96 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-
-diff --git a/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-new file mode 100644
-index 0000000000000..bc65903bb3e62
---- /dev/null
-+++ b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-@@ -0,0 +1,96 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/gpio/fcs,fxl6408.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpio/gpio-fxl6408.c b/drivers/gpio/gpio-fxl6408.c
+index c82a5242dcedc..7a5b078c395b7 100644
+--- a/drivers/gpio/gpio-fxl6408.c
++++ b/drivers/gpio/gpio-fxl6408.c
+@@ -7,12 +7,15 @@
+  * Author: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
+  */
+ 
++#include <linux/delay.h>
+ #include <linux/err.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/gpio/regmap.h>
+ #include <linux/i2c.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
+ 
+ #define FXL6408_REG_DEVICE_ID		0x01
+ #define FXL6408_MF_FAIRCHILD		0b101
+@@ -105,9 +108,15 @@ static int fxl6408_identify(struct device *dev, struct regmap *regmap)
+ 	return 0;
+ }
+ 
++static const char * const fxl6408_supplies[] = {
++	"vcc",
++	"vddio",
++};
 +
-+title: Fairchild FXL6408 I2C GPIO Expander
+ static int fxl6408_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
++	struct gpio_desc *reset_gpio;
+ 	unsigned int val;
+ 	int ret;
+ 	struct gpio_regmap_config gpio_config = {
+@@ -119,6 +128,21 @@ static int fxl6408_probe(struct i2c_client *client)
+ 		.ngpio_per_reg = FXL6408_NGPIO,
+ 	};
+ 
++	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(fxl6408_supplies),
++					     fxl6408_supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable supplies\n");
 +
-+maintainers:
-+  - Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
++	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(reset_gpio),
++				     "failed to get reset GPIO\n");
++	if (reset_gpio) {
++		fsleep(1);
++		gpiod_set_value_cansleep(reset_gpio, 0);
++		fsleep(1);
++	}
 +
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - const: diodes,pi4ioe5v6408
-+          - const: fcs,fxl6408
-+      - const: fcs,fxl6408
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#gpio-cells":
-+    const: 2
-+
-+  gpio-controller: true
-+
-+  gpio-line-names:
-+    minItems: 1
-+    maxItems: 8
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  "#interrupt-cells":
-+    const: 2
-+
-+  reset-gpios:
-+    maxItems: 1
-+    description: Active-low GPIO connected to the RESET pin.
-+
-+  vcc-supply:
-+    description: I2C-bus interface power supply (VCC / VDD(I2C_bus)).
-+
-+  vddio-supply:
-+    description: GPIO port power supply (VDDIO / VDD(P)).
-+
-+  wakeup-source: true
-+
-+dependencies:
-+  interrupt-controller: [ interrupts ]
-+  wakeup-source: [ interrupts ]
-+
-+patternProperties:
-+  "^.+-hog(-[0-9]+)?$":
-+    type: object
-+    required:
-+      - gpio-hog
-+
-+required:
-+  - compatible
-+  - reg
-+  - gpio-controller
-+  - "#gpio-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        gpio@43 {
-+            compatible = "diodes,pi4ioe5v6408", "fcs,fxl6408";
-+            reg = <0x43>;
-+            gpio-controller;
-+            #gpio-cells = <2>;
-+            interrupt-parent = <&gpio1>;
-+            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
-+            interrupt-controller;
-+            #interrupt-cells = <2>;
-+            reset-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
-+            vcc-supply = <&reg_1v8>;
-+            vddio-supply = <&reg_3v3>;
-+            gpio-line-names = "Wi-Fi_W_DISABLE", "Wi-Fi_WKUP_WLAN",
-+                              "PWR_EN_+V3.3_WiFi_N", "PCIe_REF_CLK_EN",
-+                              "USB_RESET_N", "USB_BYPASS_N", "Wi-Fi_PDn",
-+                              "Wi-Fi_WKUP_BT";
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-index fe9b14a72d698..aca42dd1ad20a 100644
---- a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-+++ b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-@@ -21,7 +21,6 @@ properties:
-           - cirrus,ep7209-gpio
-           - cznic,moxtet-gpio
-           - dlg,slg7xl45106
--          - fcs,fxl6408
-           - fsl,ls1046aqds-fpga-gpio-stat-pres2
-           - fsl,lx2160ardb-fpga-gpio-sfp
-           - gateworks,pld-gpio
+ 	gpio_config.regmap = devm_regmap_init_i2c(client, &regmap);
+ 	if (IS_ERR(gpio_config.regmap))
+ 		return dev_err_probe(dev, PTR_ERR(gpio_config.regmap),
 -- 
 2.50.1
 
