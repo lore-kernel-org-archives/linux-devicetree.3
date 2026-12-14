@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238056;
-	b=4POiS7VM9JbnzendpBStnjLpg/sEMhwNyGfDl0sEy7Zh4Yd8Tmom8vDExGkBbjVhRqot
-	 JIjCSpNoT9QtaD4zySy72UMaL6S5eOlg3PG5YklKy1NYjpbEuKAVNlf3fqlvSi0oVBlRf
-	 PJnSrySiAx3jkae7h1VPrx6xAF3e92DtdosBBku4dHctM8fNuNW4yZtTlagIP/sW6++5Y
-	 kc2toR90LLirwe+yGEVlG2g7qtVymtFv81IEd3W/4LmtgR4sJT1xPBQaKqrH3VQO1HMtE
-	 13ixPYJLARfY8qNDvXKTopsG3sCI2+ahHgZFZ3sUdfe/hUyqS9n6DhqMzM6ah/NqPzQ==
+	t=1797238128;
+	b=jyYRaHw7mDnYAq/l1n5NkU3Tn+CCydZFzw/+lv3pkSQLV+ibQ+Lm9WhDrw4809Sb6Ryq
+	 NIuz3oS2y4zjjyRCnhdqtggeQHR9nsjdFCgP5jFwhBP/lFb0aaXG2tcFKG9lf/eFvZ0SD
+	 9D7PcXMIjdthDV4BdPeuDn4qv/2+RZ+pKdebTTBp9lKDB+OGkv+Av0gHN0j6rs7m6SUEf
+	 IuPWwm8td7GOewBx7qy76LEA+0Fo17Xc0QClgFuj7KTFYG7nRXK8tHdRLp/594ji9AbHZ
+	 e7Wb0W8KeFi6bz7HIeZJ5rjbeW8rBcfSW04f3xTaBscSWOMdKaTwXQ1NKoPxoyw9x6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238056;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
-	b=othZLTaijPlDhPmlnrUSuM6aAhqvKAF6AlnBQfu10afPee0a5vL2gycbe/dplDUsfr6y
-	 DpAl9QMsmi3FC3e9xUAB5woHGpSfnIe51iIXEJrF8C8rqaG9wASwkQl1C1yjncvI2W243
-	 zz2LKLmzsaLStxIWoFof5DIZ46GW1EmXgu9Pa8DWDzuYAhjKBNImaHpfBWSSxbnRRqwmz
-	 KbHyWvL7jMnS4FbUFZu4Bkd5vH0BYhD6qVEOZh/iZ00GhuC7O0w3eNVJ/4NqQOzMZLPV+
-	 BCdcrk/gS+yT+fl3gCeKAL4TrD3BQfKgc0G0EKfZwEnCdNj5DbP3RLCZPCN7+MOUA6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238128;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=75P++6mvmsHx4WN6s3ZrCsjlR7Af7Ac0Ina8ItuoxCA=;
+	b=eaFYpFb69NxKjIVgE/B7lzUp22aMATmwV7AJWT7Lc2QUSBZyBAE1EVUb+rb44N6MtgWT
+	 d9nQ0l1PBg7bL7x4MVRQpXImTyd8MADAVvXRiVV/9RQMKYJC0hsAXgOG6X6DpOFA81xUF
+	 Urp2qm4CKTu+GPViiJCPTWXFQmeDIrRoD9ZHMvixB4QiRYlur2RGFca3FTvhMoWei+1GB
+	 dLCtiEk1ek9LToURKunQ/NWsP9N4Ab/QMS+cqjUj4s+YxwSoX4UI2cPB815vaqShbD19F
+	 3pz6IKLKTAiX6tCdQFveNq1mrOGqC9D7TSq8RqtzXmZamTHIridgM5ebaULVhc7u6jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F1hhmvSV;
+	arc=none smtp.remote-ip=91.218.175.16
+Received: from mta0.migadu.com (out-16.mta0.migadu.com [91.218.175.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E01CD606A31D;
-	Mon, 14 Dec 2026 08:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB42606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:48:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB42606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94FAF1F00936;
-	Mon, 14 Dec 2026 08:47:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238055;
-	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nimvqR1pzoPhGoRCCPY0nv7EjUIOCvBVNQOy3irGSknUz9fJssqTWOPz4MMtQOXY7
-	 s8atO3dG1uqh8F14Ba/RL1ed88MM2w4p7l/Dvk+pG/ZcVRdV2cOoYFYIjmroJWH+yV
-	 G33v7+Er3ZXoM1jwXXmOyQBjaKKQ038j6UJpVX3v5RyBjTP0MM7qQ3UPiC7JsyWWxn
-	 edTYMQGznOoKhSJJGh3idkwKrmI2WwYnNLOW4nK+YoaypQb9Vq6AAAdMqtQdV5JaZk
-	 CIJZNIirecKpQ9Xj2GPASs4LjqTVfvexJzurgZj8z4HGk/zhgONMBFNQhqyx8wMYWs
-	 j4Ow4t8kwI1tw==
-Date: Mon, 14 Dec 2026 09:47:32 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F1hhmvSV
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=M5d/LFDxsnmVgGrHc70a4iIfrCRnz1+GyOkLmAalpjE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797238125; v=1; x=1797842925;
+ b=F1hhmvSVmSqQGUqmsk+nhVYhS/d7dGFmzeSNtWaw87L8P339gOz0cK6Y5mWsiqGeKpjuBrJ3
+ 7a0KeqandwUOS1odkQ1oZp4FVy6KloPrL8SkXO6b8pt5pNtez5f0oMZ9fFlsHc07HFhpmBm8a7U
+ KeX0mcqlN5PKOK9002J7J3Zw=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0f3b96115ce99080;
+	Mon, 14 Dec 2026 08:48:45 +0000
+X-Mizu-Trace-ID: 0f3b96115ce99080
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 16:48:34 +0800
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
+Message-ID: <20261214164712.a1e8@ccyhp.duckdns.org>
+References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+ <20261213171445.85910-2-cheng-yang.chou@linux.dev>
+ <sashiko-outbox-267080@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,25 +66,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <ax1nWvlI-uZIE6DF@devuan>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-267080@kernel.org>
 
-On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
-> Ping^2
-> 
-> Hi Kees, Andy, Steven,
-> 
-> Are there any issues with the patch set?  Or is it just lack of
-> maintainer/reviewer's time?
-> 
-> I wouldn't normally be concerned with my patch taking time to get
-> merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-> about it (I don't want to be blocking Bartosz's work).
->
+Hi sashiko-bot,
 
-I think it's not clear from the cover letter what the merging strategy
-is for this series. I'd suggest an Ack from Kees and have it go through
-the driver core tree but it's not explicitly said anywhere.
+On Sun, Dec 13, 2026 at 05:25:50PM +0000, sashiko-bot@kernel.org wrote:
+[...]
 
-Bart
+> > +examples:
+> > +  - |
+> > +    #include <dt-bindings/interrupt-controller/irq.h>
+> > +
+> > +    adc@400c8000 {
+> > +      compatible = "raspberrypi,rp1-adc";
+> > +      reg = <0x400c8000 0x4000>;
+> > +      interrupts = <52 IRQ_TYPE_LEVEL_HIGH>;
+> > +      clocks = <&rp1_clocks 30>;
+> > +      vref-supply = <&rp1_vdd_3v3>;
+> > +      #io-channel-cells = <1>;
+> > +    };
+> 
+> [Severity: Low]
+> Should clocks be listed before interrupts in properties, required, and the
+> adc@400c8000 example node?  DT binding conventions use the canonical
+> property order (compatible, reg, clocks, interrupts) across both the
+> schema and examples.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261213171445.85910-1-cheng-yang.chou@linux.dev?part=1
+
+Every node in rp1-common.dtsi that has both properties lists interrupts
+first, so I'll keep as-is.
+
+Thanks.
+
+-- 
+Cheers,
+Cheng-Yang
