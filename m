@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235791;
-	b=RXMeeD+G7IthtdLV6gvGpDFF5CY5vecyxWuqftcaP/2XeTzLOPeCmjLy628dzZ1jVdZ4
-	 RofZJyPHn2ar0USUVa5pq9bSMNWiVK7/XourE3tfNs2D5SsV1HhzLxx4eOW4EtZbSLxHA
-	 PaGGGpxFeDZOKTOCGwjkCdD075mfxe2pkAjRiVCxKXLYUF99kk5RlHiC0GYfKujMrftb2
-	 NFqzsKRzMY4ETDUwK/Lpk+5xRf90GArEUhT7csANCfJbdZ1zAQsYK6t0iF5S8o0bj01cn
-	 FaIOIRbdLp14KQZ2RD8RHthpwEy+qjLLhXE2G0TGXaLAykm6JzQbpepDYfMqSlsFEpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235791;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
-	b=ese0DNtBiY5cGumB3lZYTiq3vQyhhqWZBhMqTnhhT2ye30ZMWJlW343A/sjdRSRDr8A7
-	 7LRHoov0/6DRcoRebzExAAjLwHuBhgGOXy5iq4gsA8E395ouk5vS9/QM4XowG3xaYfM1p
-	 oeZQAFknYsb+drr1cezZO1rruAH1e3bph9nC0nPQBOETORrFjx+Wk1WPIkm2rzqK1NKt2
-	 Zyll9HwfCsc6OAN+oIrtMrEpEwW1i6S/8aZJJP2sRM5poOvaTvONoHdZXg5+v3kxbK7/+
-	 S/MgfxW+dA7UFfLwRh0Tpomus5UWq6ZIzSUqXTVfdFcRAecho2y6HoN2GKMusMSySmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797235888;
+	b=ZuPEJC6X7sZklnUbE9WLQHMNe9s3Hj7rOa/F2q9WtBHqq7CBKG+In0qeSU75qkeY7N1n
+	 zCcihdOicX+W71SIWRGJGIVldj9UcsJ8OJjPSpZHXb2FqGMXzROZQXeec170vKFitpj6V
+	 XOaqT9g3yUTzEq4SV0vyHRDzPejuzXBqEAeNuIW0WXIlH86bIqfMKSsAcPT+LdzRD00xJ
+	 DTQR2HFDQ+IcbBk88l7FTy1vc2xR/6NbXCWOXHJZhNpdrAhSx9DVtDojb3b2aMMrvOGRS
+	 54xZYRoqhgLA6p+xH05ggmyJ4Xe6JT0tNqUbtM6OMMtRB9DdywbiXgVmtaB5kIWcmnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235888;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	b=3lwG7sgh6Cfg4wACBKvfT6oMe0t2983VgTiX9Sftd2TdwvJcUns6lQK4MYYojoy/jtnx
+	 zBj1ySF6yBot0BtUI90phSIKOLqq/4jmlMQbfJK2QuW8P5yXEQKpkCEuzAQE+CASXf48b
+	 e4URzZZHFtqIkhAXQwbzOviPj5ciMxzIa1yp8iWK6GmPkbH9HYitOHFb2ujK86OgdzZLO
+	 obACxFrlJ4AGPNAOu5Hh9Di6ptNQmBlKlhtFIDXELmnm3Zl317tgtA2bmleQlYCfkKdqL
+	 AdR3RxPGIMdU/rww6vMPwbfv8V+8gTL08ZYL3yHd4O0N1Js5X/utYIKYEMl+oC2rtzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aX901umV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96192606A329;
-	Mon, 14 Dec 2026 08:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A557606A329;
+	Mon, 14 Dec 2026 08:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4r5Td5l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F2A1F00936;
-	Mon, 14 Dec 2026 08:09:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aX901umV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797235888;
+	b=NqkMSpzP361l/Fvhap3o3NkXlBP4/pwUyPDLbmc5el/Wy3SX0Rng5ljKdPSen8hmRZvZ
+	 WqkeioQ4vhypHaVGdqWFeZI8SRFLYdEjik2uQ1HNPEl40qg1X67DzeLfh0sfTcTMj7x9S
+	 MWaUqkKv0HVeEPYsOfNtOKSX+R7sIilNrO0BrXqMaY3A2RuXRLTXkURzhGJF7kcLGayM1
+	 T+PSjqxAiuUSsxn2qdMfOE3Eg4unGeUNpjRR/iLVjG/cGD6HfyWS1KR6QYvbFD6NH6CZp
+	 A6xCrtEv9k4Rkh7dP4Cl+oTuSeLnD9/2jer4n0otgWTUA5pVuDMKqljjMcFaVbh/b6A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797235888;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	b=DJtKx+jRfW+oucynxmNYt0nNvGkL0LljvZcDOvp5O+jU5TP+M3Vit1WaVLOdaA2Pegpc
+	 vt3jsNOTMzNWAbTTsi8DPCtnrShJgXeII5GAmCNRcHl7cD1TmPN50WYk25uj1BefJ9y/W
+	 11ZcWfJUb05Apu1xCCB9lFNS6K7NSXpelEFYObw6rKZ1ZVh17ljJyWDjDS5wCmR8ZAzp0
+	 dUBtdW45P071alCJjnDTx0Q7o9cuNyoOZ45S3gGbGBLs+yEApYykoNZbSy9bbVlwmqTSE
+	 P5QOi05rNG6GSAD+mU1wRZcgGEkfvVdcLanGN+Aj9j/oSdnpEyhdEuigdxzmPsgkh9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C73C71F01567;
+	Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235791;
-	bh=2YnrT3xV9MF+hM53ydjLwasWj6Q5L1PaeHff0kGqm4w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f4r5Td5lFMRNSb+j7dSSvnzXHQu0WJ1NucIJVJHPKHLXeQEiMd1TAc/zYRUHIEt1r
-	 tn+UueSFtQum5yMPw9MSMl382IxXe3T2DCOCSg79szJZAFbW/f6RuG9nwZ2jSp4sbM
-	 n+P0ZETgZ3OD5lyAQ9JOny3zq/OXqr5IpOt6TWsxtAPAIo7eIW90d89EQkcQNm694B
-	 se1eYbz+t1buHxzNwtHgzAzJ2er2xh8qE+mZdcCTCBLgnEneM6QVKBJUuPjsDMOAD/
-	 D1Cs6lXqgRNDJfSegt7OSJMAX1NbPjPMQiFbs/Gj1nrCCUJREnPD1dxpaWH0R7mQwe
-	 5qOKMej7wFpJw==
-Message-ID: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
-Date: Mon, 14 Dec 2026 09:09:44 +0100
+	s=k20260515; t=1797235888;
+	bh=oBym5Tvjw+NlvY46+OL5DknsgiB7fc5fB+6ScLWq+sM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aX901umVSB6tzbVPLtvmc2utJIEVVD2PXkxLWA00KnHV+++/XcJ6ipGth68Bzs5ur
+	 /gweHKNrh9lq7vlwffz0jQJbdsGJ/B85X2BQhCcgQt8AQ7+OUNxmmHmel5jdJrlNtg
+	 18k0xspyBWBfVpB8LOnye5y/8UY3KmRw+ThBYgf/AdE4lwQlvYaTrY0sZNfs34HYXx
+	 FTabUY++K+lvrdyFJGQPXlkV9CPmgl2CSEfA6lgXTg2Y6iuqQuvVTdBk2taxQ5jGmm
+	 U6GFlitQaQcVggRc0zf8h4JRXDF+v6oplnYNWzV45p+IfHpyOwPrijztpuN55P3Tog
+	 U962EFmhrJJqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 52AC953A61;
+	Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Date: Mon, 14 Dec 2026 16:11:24 +0800
+Subject: [PATCH v3 1/3] dt-bindings: spi: add ambarella,cv75-spi
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,77 +82,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
-To: venkat.yadlapati@yahoo.com, Yong Wu <yong.wu@mediatek.com>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, phone-devel@vger.kernel.org
-References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-cv75-spi-v3-1-388f32ffb61e@ambarella.com>
+References: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+In-Reply-To: <20261214-cv75-spi-v3-0-388f32ffb61e@ambarella.com>
+To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Cc: Serge Semin <fancer.lancer@gmail.com>, 
+ Conor Dooley <conor+dt@kernel.org>, Long Zhao <zl020895@163.com>, 
+ linux-kernel@vger.kernel.org, Long Zhao <longzhao@ambarella.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235885; l=1347;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=2yY9StPDehfODXNbPmLY3h2WxpT0ewWGzdDXW8wczDU=;
+ b=ExtoVHNfO7o4v1wzNU1518hP/jGyjmhipfkRlkOQ1kbwE6forrrrGjj5u+Xqpl3Nki66XW+FE
+ vJeQW+aL7S3AdutKCHmtk3mvrKQuCCOKCCa4seuAnaUrOmHFcY0kjFi
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
 Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 09:34, Venkat Yadlapati via B4 Relay wrote:
-> Add the SMI and the multimedia IOMMU of the MediaTek MT6983 (Dimensity
-> 9000).
-> 
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+From: Long Zhao <longzhao@ambarella.com>
 
-Any reason why two subsystems are clamped together into one patchset?
+Add the Ambarella CV75 compatible string to the Synopsys DW APB SSI
+binding, next to the other vendor variants.
 
-Best regards,
-Krzysztof
+ambarella,cv75-spi is standalone on purpose: a DT that binds only to
+snps,dw-apb-ssi would run the generic dw_spi_pssi_init() path, which
+cannot operate this IP. writing-bindings.rst forbids such a fallback.
+
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+
+---
+Cc: Conor Dooley <conor.dooley@microchip.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: devicetree@vger.kernel.org
+---
+ Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+index 41ec69f5dceb..005bc2f7d0e7 100644
+--- a/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
++++ b/Documentation/devicetree/bindings/spi/snps,dw-apb-ssi.yaml
+@@ -71,6 +71,8 @@ properties:
+         const: microchip,sparx5-spi
+       - description: Amazon Alpine SPI Controller
+         const: amazon,alpine-dw-apb-ssi
++      - description: Ambarella CV75 SPI Controller
++        const: ambarella,cv75-spi
+       - description: Vendor controllers which use snps,dw-apb-ssi as fallback
+         items:
+           - enum:
+
+-- 
+2.34.1
+
+
