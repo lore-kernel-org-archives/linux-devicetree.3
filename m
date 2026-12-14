@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257608;
-	b=LBkxTXm9M4kwrM2aJZLr4wTKmSWPhsdf/aFj8tcTFTMoG0mn1Zq8PiMbhlpwcPOgLaOI
-	 0JGLp7wB3v5kT+7qvdVDogOstz/E2CU14NDUMiRLXRd0mRs0KTKLEneTX9z1DCL4waGFl
-	 T8JJnTdvd1YGVuDKo2GlA/nm0TBcaaGtwp4HbiewsQXkyk/NmiOhH9Uj/C4ruhfknRdkG
-	 Rf0zO2FW3LUgDl832gqaoLun3/bGK0S4HiQL420zDsWdQK2r0rx1hf3wECM7LeICDRP6i
-	 8KeAgRSFyyLz44eg7VZ9Suef6PWr/JxdhFnw1sGYkyVPJYNadnujJ8ZcOSe3ePsVoMg==
+	t=1797257607;
+	b=IegHRIMLE9EsI7rN1JaMNrc92yO6L6OAQ1sVP+6rSWFUD5EO4SswjWihStkqDWQ2y6DW
+	 BS/hoHHwl8iZCLIItS1aG02ed8+YlyIPH4FzI3TfHFj5W2XktIVIOKXHjDWRWfSp/rg42
+	 VZ3f0US11hE/H9OnJtyM06Hj/8afa/sIs1RyUS8YzuO5tZwNzh2WYUayZm9oJSzzsePLC
+	 SgbitfstRMxZuV9shSuJtGZY9++BCez321cxQ+AHB+L4GtAtJ/UyVEPAuoqAoVh+L93eZ
+	 C98q7MVmuxB4cBTS7K/Y+mdyh8408DuiS2NOjiNOr3jgYbymZD0k7kkO85CK6ln1KQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257607;
 	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=qKEWX8KjWaRK4YDdeOsjNYlubJ93s43L5kj+xpKHHa0=;
-	b=aM0yHkpbqy7ZoU3TRnpEy8mNQXe4LvfHZOzKT9Y4tgE25upmf7RR5VuRGi9dTyHZEdnF
-	 pcz6TLyv0xEGf3h3gmSRWLw5v2NN6Iv18KG1zdk8WECRcHrQatg41sOov+C0nZUUMfEpo
-	 9ZF+DNvcgZkTRg9oOud9oEEQB/1jTQDEqjbPjlK3vLCTpApc2o4Q/cYeCQKSsUU9RDIOq
-	 bnGtAcVQh2yQqnp+uuMpdCx02D9quwXiNEW5trKbtukWBMXiKFs897oKlcB6VCKocXFkR
-	 X3q4cAiYAQp4n5qbqI9lKnOBuhevEsxvolhdjJ+JX3h6GZfoLw+eABLR+IiadKR/QDQ==
+	bh=Ewf0osLvGZfb3Y3zpjn1Bql10uRewagIIScu/3jycf0=;
+	b=O8JgQCPasp6fUICWPgZsDv9ufTi6sR4/YvvtvPcE/bs7EX9C5jsg4Wc68O+ClQXs630h
+	 EGQu1vYfTwjojMC+kcaW4EaUWREC0KVKRaQpiJpjUorB85WwP5zfSQbo+5pmbRr7dQ56C
+	 Ug/G6Xer1ZzC/b7LWX/xGlN10RdaAaW9C1Oz5WzDPAA1eNXCzda+0a94QuU5qEql2Ro1+
+	 lx2hbKoIlp9xsP1nHeE5S+/ucZrRc7XQXuUPpW+rT5CL/Ka2ifS5WxVvYWFdKCz7Sj6Bo
+	 edpciyZ5fmhaaczi6bM4BvSZsKyXtR526+ljST8fPl5lFz/97BihJ/57MK4rmArVa3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR0m5NhB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXO55QSl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E016606A6AF;
-	Mon, 14 Dec 2026 14:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7769606A339;
+	Mon, 14 Dec 2026 14:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TR0m5NhB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25BC1F0156C;
-	Mon, 14 Dec 2026 14:13:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXO55QSl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673281F0156D;
+	Mon, 14 Dec 2026 14:13:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257608;
-	bh=qKEWX8KjWaRK4YDdeOsjNYlubJ93s43L5kj+xpKHHa0=;
+	s=k20260515; t=1797257606;
+	bh=Ewf0osLvGZfb3Y3zpjn1Bql10uRewagIIScu/3jycf0=;
 	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=TR0m5NhBqpnH/BsxBMSDxv8lhUmUJwXIx7DioS36/uxLvSpc/tSPnsyOoLlIeS2wL
-	 c82TPALAwseyG3MonZL82WJeEJfnZHDUQDUeeb8IGG077n9nEB2Csi7P3wtZ96JpgN
-	 tysnYggpjTA4vH3IRDYk0JhAISyg7B/RZl1ZgvDt2SnZG8iFksUXSf4zbFrNaeWstR
-	 WZBspRKO6EI2gXEq1bmPrSFfL/ce6EwP7lX5fkQ5jQQUVVKO8pQ/xAS2snyu7nKKZl
-	 r2SP1TynvWDzKgAICjmmd80btRpwNHBEEJG/M31M9uPN3YsJsJbF4a28BA7o3NbKL1
-	 1XbW3NmA/clVA==
-Date: Mon, 14 Dec 2026 08:13:26 -0600
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	b=gXO55QSlkZdrp12eyyA7NXy8B4sQ5hUjDfJWW6AX2kdVmgehpfu2Cyc3ALfR8ZDfI
+	 G73LS5L0J0ih8bGlxmRfnK1wkHOZeOj5E4mMJzYH3z+TPRgNmgTW60O/QO3qizXt0T
+	 BZH+OGEEjzrQXrQ8xmUhpnAB1mV/Yq5eJHGxwqEcu0u7dqsQWNkN2TMuTQooA2utV3
+	 WhbiD9xjmLLxDAs/B9d1RZj/zE/Q5eRi4tt/jwefw2htA6+MRiNIs9hpAWXvphDrnq
+	 o63nIEfuRxDcMOBu2RPFGuYECpbCqih4mcAnpI6cerD9lCVtpS+gMw86YDEgKKEY7U
+	 BVSU9ar+FCp1Q==
+Date: Mon, 14 Dec 2026 08:13:25 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,36 +52,36 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- linux-i2c@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-In-Reply-To: <20261214103439.870334-5-jonas@jonasjelonek.de>
-References: <20261214103439.870334-1-jonas@jonasjelonek.de>
- <20261214103439.870334-5-jonas@jonasjelonek.de>
-Message-Id: <179725751320.3772933.6258254357444477379.robh@kernel.org>
-Subject: Re: [PATCH 4/5] dt-bindings: i2c: realtek,rtl9301-i2c: add support
- for RTL9330 family
+Cc: Luca Weiss <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org, 
+ Manivannan Sadhasivam <mani@kernel.org>, devicetree@vger.kernel.org, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, linux-remoteproc@vger.kernel.org, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+In-Reply-To: <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
+References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
+ <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
+Message-Id: <179725751064.3772537.14119239714800867060.robh@kernel.org>
+Subject: Re: [PATCH 2/3] dt-bindings: remoteproc: qcom,milos-pas: Add
+ Camano CDSP, MPSS and WPSS
 
 
-On Mon, 14 Dec 2026 10:34:38 +0000, Jonas Jelonek wrote:
-> RTL9330 SoCs have four independent I2C masters with dedicated SCL/SDA
-> pairs, so its clients sit directly below each master node rather than below
-> intermediate SDA channel nodes.
+On Mon, 14 Dec 2026 09:17:10 +0000, Aditya Choudhury wrote:
+> Document the CDSP, MPSS and WPSS Peripheral Authentication Services on
+> the Qualcomm Camano SoC.
 > 
-> Extend the binding for this layout and the switch-core-relative MST_CTRL_0
-> offsets, retaining the SDA-channel layout for existing variants. Restrict
-> RTL9330 clock frequencies to 50, 100 and 400 kHz and disallow SCL
-> selection.
+> The MPSS and WPSS are fully compatible with the ones on Milos, so use
+> those as fallback. The CDSP uses the MXC power domain instead of MX, so it
+> gets its own compatible.
 > 
-> Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback, following the
-> existing RTL9310-family pattern.
+> Switch the allOf blocks from enum: to contains: so the constraints also
+> apply to the fallback form.
 > 
-> Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  .../bindings/i2c/realtek,rtl9301-i2c.yaml     | 75 ++++++++++++++++---
->  1 file changed, 63 insertions(+), 12 deletions(-)
+>  .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
+>  1 file changed, 44 insertions(+), 13 deletions(-)
 > 
 
 My bot found errors running 'make dt_binding_check' on your patch:
@@ -89,12 +89,18 @@ My bot found errors running 'make dt_binding_check' on your patch:
 yamllint warnings/errors:
 
 dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/i2c/realtek,rtl9301-i2c.example.dtb: syscon@2000000 (syscon): compatible: ["syscon","simple-mfd"] has less than 3 items
-	from schema $id: http://devicetree.org/schemas/mfd/syscon-common.yaml
+Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.example.dts:18:18: fatal error: dt-bindings/clock/qcom,camano-gcc.h: No such file or directory
+   18 |         #include <dt-bindings/clock/qcom,camano-gcc.h>
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.dtbs:138: Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.example.dtb] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1711: dt_binding_check] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261214103439.870334-5-jonas@jonasjelonek.de
+See https://patchwork.kernel.org/project/devicetree/patch/20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
