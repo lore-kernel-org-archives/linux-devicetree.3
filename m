@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260803;
-	b=LD5z1rUfkkaLOrfhbga0O9WC2nspTgMVDlAYN+JfYVxMx+XIs6IfkHEpw6UyMk3pf4oA
-	 R3CIupwbpU9HFH3hfuhPcnX83kZtNqt98sF8EuYw6+c6UoI0j+4ZDI/3wK06/E20/Ihrg
-	 4ffV6LPSY9iPD/P6IJGu5gHc13rRvWn8uHHoU0hn8ahENpQSWWVBtgH0Bc2+Mo14SdKpX
-	 fekajTSBjeXcfJTidmTey8v8yHvHXh6HehZMF6jwEM/PR5TEYjmifUuBhYDeAnQnX4cAn
-	 Nceh29YDH37by5oZk0NMhsk7i6G8DL+R7e+lWW194ZfFWm92AvB55qRBosOBPiHJF/w==
+	t=1797260868;
+	b=DVyxt5gGp4S6ljT4ibaBvLX/qfs8SqCLYAvia4IL/mQLPGsvblgEo38V9gpdpfVeik3Q
+	 Ds0BXgRnolMtQh+Zh/I8/+AKc/ysBNBOIx+V2RC5PThU4mRoFxkO602WTMVbdaUqekG2G
+	 dGcIC7q8HH5dwooTCUZDbH+K9IBRrT6Wh3mbUBWR815JeZwdjI8KdRxbbKw6zQQMntxSo
+	 JnItoTKr9KxCb6bmC5wiGexd+nX+wMaluTBaXqvPdeMLE6bJIK9SSLUKvoaLDX70I5jZe
+	 JFiD7eS7EXc2ppFKUhlgfgVshLU55ze2hvk2jkfhmo0333mA3MnxDuZpfNga0fdFUbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
-	b=TbIpkzZdTHUk/WG8IZlT4V9cLUG2w0JPNaQb9bD1czx0MsC+tmqRyOl0IM8EZnGwaKLn
-	 UmT8EBa9vuune6RFoA9T86RQv1KYfiOWsoHrjNfk8h0HhE+SXxHL4unZ3T86B+HWR2AQS
-	 /p+crxfwE4cnpZU7V71CzuQhyx0XRamkzTh19p6oIz4fgkjap9Yj5jloP+qDdXBemQNgd
-	 F7t1lt8FRjZYfvoEEW5tVzWWAAy5Ht3G9VIv1t1I4IwPbscLvOPOHDNySEXCcLqiYZBl7
-	 ujhSjBuD8/MTtFT+k1LrbZCexovxUHxi7T8h1wHNxudak0JSVO/dCAzMSBLawyCj/XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260868;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=clNAnOlCOHqkgKZtBPGowo7YUl6TJB/cWOHkzfetUYY=;
+	b=plRiIqjHINGvU5UK46enUAFBO+YWQK4A/ceCfyjuYtQPwwlrMfCte2zqe8J2h0Kyojtw
+	 NGQgPvJv2HVd27Y4oOYueopRgNNUZxwWkiNMWg0dWXKhHG6jGveJbVosVZF5EQuoPZGd+
+	 YdhTuScV+d2HgH5VN1Pbtt/cPr0np+RXZgDb3/ckirpie3bP0hO0GuuQrSbu7NO929txZ
+	 DV+FF5FHPc8qBjHwMRsWXVeb8JVG1WyM1FdmBJlZRk30wQf72QyVHAMzfJN1+u9bQpYhU
+	 y+vv6iYWSURQKpPbrNxAy4Vf1+yqP/8AV8Kf6D0H8suCStie3V3MK85UHON87y58ITw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLpJgjdx;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5F6606A32C
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 15:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5F6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ian1kvfW;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 126D5606A31D;
+	Mon, 14 Dec 2026 15:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 126D5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLpJgjdx
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b22635df33so34285881fa.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:06:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797260801; x=1797865601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
-        b=gLpJgjdxsa6UfFZdGLnBojJoyS9O1LuI1fEDzS/E3ujcZzPHcWjYTspmtqYvEa6Jka
-         zmOMizgzgehXP3cS/W2sXTTVH1HkSG3brcqkO9cGlys++sUnb6RYZTq+PQwbQW0JJe/V
-         jfeG8CIk6eTg1GJtD4BbbNlWRnUhow7TxaDCWY4S33AV7mAvqh3Nm1H72YLaySR+R1wN
-         DJSNsZrE47kkeNYhyBDqmQ0iXCe5y2d5YF7TnBovwpak2700yGztL4hKk5RL7OiJn587
-         QSOYYsN65LUk9ayiDexhog8eXRrdf2nTH9UCpx3hB4THrK+OM2r9N4fEyzHcnyGVjNGF
-         0iDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260801; x=1797865601;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HjLOiwk0ie6M8+w2un3xIPklJSrSY1hfHtamDhfUqQk=;
-        b=U+NkRr3PJuatchP40LaaP8nhb5sifpE4C22nX7F689u1rrIVgk5OlTb9Q2PnLQunJc
-         Q/e1Wu06jvoMWIqqoaGIUeE1rMV/EVamTllUvDH1JdkD2GkNnxAMjA9h4QzjsfakWsO2
-         G2uVq+AqnCouY9Bw815XQVf3+O7tnYBBOggibIIUH+ukfBE7anUYrS8utBXN3gb8zDtG
-         c0eQC7pU40F0XBcqttihB26/5PHHPtOEQp7uRIF2NzvmPhYP7OOi1b62Si8RBV5kIOVI
-         EPLCqlfiL0346sl4ilPFCCGDfMRbm1hSiQeNPT9ZUCrRIQoGUlf7dW5epM50T3m9+8j8
-         nG9g==
-X-Forwarded-Encrypted: i=1; AL+hErHDU5/STrbPL4I0B4OJyOwAyAvMQeQuVsplhsEzVRx26mj5Tbsm9aTZFezjX3Jag2Mh6V+A5Jw7jiM9@vger.kernel.org
-X-Gm-Message-State: AB4q+uExvZJ6lgGUU2aWhaxH8g0xnDNIgziZ2/RTZhjZvhCZzG1wbgZw
-	KGrkKqadJEckDe0OyeAoAEfP53LbYpcs/bqNO0WJNAJyr58Safhwnn8q
-X-Gm-Gg: AZFdTZf84S5VSQKz+WB/7SO5BKE3n9T3W6a77/QC4YFdV8bLM4SLfnItubR6/oAqmxy
-	vo7eFitjrmYtJuF0IjZInJj88YnCpupQE7hZQXE7aigblFWcuZGROwnevSYApJsAwqlbthK5IX7
-	C+mbRZc/ok5LjRXtUeWvJpYwsjqTVYFEIeV146IvO87APX4/2ZLPXmef2xCxHuZuO2I9wgaCyas
-	ombnSuuAe3EGua26u7CnDv8F9aB1b+1wGW9Tc3ZqE+yAfulcsNIzB/pORVmbBR7Hmbkplme1Ufb
-	enbKX+TX6g4X/MGpfz/Yur9bC+ezceIIzQSx/UtijjmeSdae8/+y7NUXlIPLYvxcRFGnH+Q9hd+
-	wfIBiH1pD8P1rWQRNbT+Ebs3zb60eajYCxZN3A3ASIUpytRcZqTLxgpSu3Sr7qiyGKMQ18HyhcV
-	D2+nTgPZSB/bBm8YoGKqIdrgGcDX2Tr1P8/WRZMT9nFQfhSAYg/j0MFxlHOxX3tvZHIQTf8rdSH
-	z8pVL6DM0XWh9t8jWXgCozGh8J8xwy1X4yaOE6hupLw/G4x5SsEpE06I+qbmBWGKh+oHMPR6xEC
-	V0D65nSLWr7DalKC3mlRMY+va5eoFnRmxbtmC/AJIS5nFffSCRMDpAx4nyqa1EK3lcU7hrHQou/
-	UpEsxmhb+WkaulxQiFt5fcdLyyBPbKBtgkH/eVjvi7v9lGciBfjHcsGpLXCK1TYb2D9uFcGqDoS
-	hK0v7SThjJND+O8c+C2BmyJpSsGwdqw6aVckFYYN4gWH+UtpDgT+gS
-X-Received: by 2002:ac2:5691:0:b0:5c1:4beb:c7df with SMTP id 2adb3069b0e04-5c5160fbc05mr1736980e87.62.1797260800693;
-        Mon, 14 Dec 2026 07:06:40 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af8a2efsm1429174e87.20.2026.12.14.07.06.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:06:40 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ian1kvfW
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82F9B143D;
+	Mon, 14 Dec 2026 07:07:44 -0800 (PST)
+Received: from e142021.fritz.box (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 88DE33F632;
+	Mon, 14 Dec 2026 07:07:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797260867; bh=Jr7TI92kZNFujhSTN54B0YJnFqDmJv1VldN0hCCXfec=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ian1kvfWJOxoBGV5/aVJ5zKLVx8YsQ4Amo2BJ9fKVnZDb1ExcTx3YtQj/EmKjh7Tf
+	 C/rQrKa9h9V3s2bkzewZ1jseW2fG/vYOdY6/39kZSaloetjA8FLU8/TyWAsFhRP4Uw
+	 VV2JfQVCYAFVQK/DnQq7ow0GB5i3HXrijiDRHEmE=
+From: Andre Przywara <andre.przywara@arm.com>
+To: Mark Rutland <mark.rutland@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Salman Nabi <salman.nabi@arm.com>,
+	Vedashree Vidwans <vvidwans@nvidia.com>,
+	Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
+	Nirmoy Das <nirmoyd@nvidia.com>,
+	vsethi@nvidia.com,
+	Varun Wadekar <vwadekar@nvidia.com>,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
-Date: Mon, 14 Dec 2026 17:06:20 +0200
-Message-ID: <20261214150620.107790-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-268735@kernel.org>
-References: <20261214143351.94173-1-gabin278@gmail.com> <20261214143351.94173-3-gabin278@gmail.com> <sashiko-outbox-268735@kernel.org>
+	devicetree@vger.kernel.org
+Subject: [PATCH v6 0/6] Arm Live Firmware Activation (LFA) support
+Date: Mon, 14 Dec 2026 16:07:27 +0100
+Message-ID: <20261214150734.984329-1-andre.przywara@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,18 +72,231 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 14:42:02 +0000, sashiko-bot@kernel.org wrote:
-> Should mipi_dsi_dcs_exit_sleep_mode_multi() and the 70 ms delay come
-> before mipi_dsi_dcs_set_display_on_multi()?
+Hi all,
 
-No, this order is the vendor's. The stock on-command for this panel
-(qcom,mdss_dsi_nt36672a_tianma_fhd_video) ends with display on (0x29,
-no delay) and then exit sleep (0x11, 70 ms), and the driver sends the
-same. The panel works with it: it comes up on every boot, and the
-picture was right after three screen off/on cycles.
-panel-jdi-fhd-r63452.c uses the same order.
+a rework of the series for the Arm "Live Firmware Activation" kernel
+support, addressing Sashiko comments and some helpful input from the list.
+This adds some simple udev support, to help automating workflows in
+userland, thanks to Nirmoy for the idea and some code snippets. The
+firmware component (re-)enumeration got completely rewritten, to avoid
+consistency issues with the flagging of a component with an (invalid) -1
+sequence ID. The temporary -1 is now gone outside of the locks, it will
+only be used for cleaning up, so any users can safely return an error now.
+Also fix many subtle errors in various teardown paths, and other corner
+cases that Sashiko highlighted, including locking issues.
 
-If there is a v2, I will add a comment saying the order comes from the
-vendor sequence.
+For a high level overview of LFA see the rest of this commit message and
+the commit message of the main features patch (2/6). Some simplified
+overview of the spec is in the top comment in patch 2/6. Also the sysfs ABI
+documentation in the last patch contains some more information.
+
+This is not very well tested, so please put the series through its paces.
+I will do so myself, in preparation for an updated post after -rc1.
+
+Based on v7.4-rc1. Changelog below.
+====================================
+
+This series implements the kernel side support of the Arm Live
+Firmware Activation (LFA) specification [2]. LFA enables the activation
+of updated firmware components without requiring a system reboot,
+reducing downtime and allowing quicker deployment of critical bug fixes
+in environments such as data centers and hyperscale systems.
+It requires explicit firmware support, both via an agent running in EL3
+(for instance in TF-A, already merged), but also in the firmware
+component to be activated. TF-RMM recently merged support for this.
+
+Unlike the usual firmware update process (which may use tools like
+fwupd), LFA focuses solely on the activation of an already updated
+firmware component, called "pending activation" in LFA lingo. This works
+by signalling the LFA agent (part of the EL3 runtime firmware) via an
+SMC call, which then does the heavy lifting of the live update, in
+cooperation with the to-be-updated firmware component.
+
+Key features of the driver:
+* Detects LFA support in system firmware (EL3).
+* Lists all firmware components that support live activation, identified
+  by their UUID.
+* Exposes component attributes (e.g., activation capability, and
+  activation pending) via sysfs under /sys/firmware/lfa/<UUID>/.
+* Provides interfaces to:
+  - Trigger activation of an updated firmware component.
+  - Cancel an ongoing activation if required.
+A more detailed list of features can be found in patch 2/6.
+Based on v7.4-rc1.
+
+This work is conceptually similar to Intel’s Platform Firmware Runtime
+Update and telemetry (PFRUT) [3] and TDX module updates [4], but
+targets Arm platforms. The driver has been used to successfully activate
+a Realm Management Monitor (RMM) firmware image in a controlled test
+environment. RMM is analogous to Intel’s TDX module.
+
+There is effort on similar work from the OCP [5]. Future work may
+include integration with utilities like fwupd to automatically select
+the appropriate driver, based on platform architecture, for Live/Runtime
+firmware updates.
+
+Please have a look, test and comment!
+
+Best regards,
+Salman and Andre
+
+Changes in v6:
+- add missing interrupt.h header to fix compilation with certain configs
+- drop redundant locks around stop_machine()
+- fix retry logic in prime_fw_component()
+- add newline to LFA_PRIME message
+- use LFA_ATTR_NR_ATTRS as a better sentinel name
+- prevent any SMC call with an locked sequence ID (-1)
+- remove redundant comp_attrs[] member from component struct
+- completely rework inventory update to avoid locking issues
+- add uevent calls: for directory creation and pending status update
+- fix bail out paths in various functions
+- return specific return value in lfa_cancel()
+- cast SMC return values to proper type in printk() calls
+- observe errors when updating activation_pending variable
+- prevent potential tearing when printing version number
+- fix order of tear-down calls when cleaning up
+- fix check for error condition in probe(), before cleaning up
+- always use workqueue when cleaning up all components
+- use common printk prefix
+- log firmware re-enumeration error after activation, but keep it a success
+- cancel pending LFA_PRIME operation when it still fails later
+- rework IRQ request and removal, also dispose of IRQ mapping
+
+Changes in v5:
+- merge the timeout and the lock patch into original feature patch
+- drop "name" attribute altogether
+- rename firmware "image" to "component" everywhere
+- add explanation of LFA concepts in top comment
+- use switch/case for error strings and error mapping
+- define error codes with negative numbers
+- rename SMCCC register variable to from "reg" to "regs"
+- don't open code bit masking
+- use only one SMCCC register set where possible
+- rewrite retry:/goto into do/while() loop
+- make example IRQ to be edge triggered
+- update activation_pending in pending_version_show()
+- check SMCCC version to be v1.2 or higher
+- check all SMCCC functions are implemented
+- remove blank lines before return statements
+- use UUID instead of GUID everywhere
+- improve comments
+- filter for ACPI notification 0x80 only
+- update ABI doc to use "component", not "image"
+- add activation_pending attribute
+- fix IRQ/ACPI registration error handling
+- add comments documenting lock requirements
+- print LFA error number when printing error strings
+- explicitly free IRQ in remove() routine
+- reorder functions to avoid early empty prototype
+- adjust SMCCC function ID names to match spec
+- copy list of activatable images to avoid infinite loop
+- update pending status when showing pending_version
+- cast error returns to s64
+- replace "N/A" error return with empty string
+
+Changes in v4:
+- streamline threaded IRQ handler (drop empty hard IRQ part)
+- add lfa_to_linux_error() conversion function
+- use Linux errno codes in more functions
+- drop bogus LFA error numbers for -EAGAIN and -EBUSY
+- clarify interrupt purpose and edge trigger requirement in binding
+- honour signal related return from msleep_interruptible()
+- call clean_fw_images_tree() first in driver teardown
+- streamline ACPI and DT registration
+- cache rendezvous status to avoid race during activation
+- only trigger activation when writing 1/Y/true to sysfs file
+- adapt to new version of Aneesh's SMCCC bus patches ([1])
+
+Changes in v3:
+- change node name in DT binding example
+- move SMCCC function identifiers into generic SMCCC header
+- rework to use the new SMCCC bus instead of a using a faux device
+- add missing workqueue cleanup in probe() routine
+- squash former patch v2 3/8 into base patch
+- use get_image_name() more consistently
+- also consider -LFA_BUSY return in activate call
+
+Changes in v2:
+- restrict build to arm64 (the LFA spec only supports AArch64)
+- rename and extend central data structure to fw_image
+- use separate GPR register sets for some SMC calls
+- provide wrapper for error messages to prevent out-of-bound access
+- return GUID in the "name" sysfs file when image is unknown
+- fix wrong attribute in pending version number show function
+- add missing include files and order them properly
+- fix memory leaks in error cleanup paths
+- handle lifetime using embedded kobjects and a kset
+- drop global lfa_lock, use kset list lock and kobject refcount instead
+- add DT binding documentation
+- add timeout and watchdog re-arming (contributed by Veda)
+- relax timeout period and do not block while waiting
+- register ACPI notification (contributed by Veda) and DT interrupt 
+- refactor ACPI notification code to allow sharing with DT code
+- use faux device instead of platform driver
+- add auto_activate file to control automatic activation
+- introduce rwsem mutex to prevent using stale sequence ID
+- use labels and goto instead of infinite loop when retrying activation
+- initialise workqueue only once (thanks to Nirmoy)
+- various cleanups on reported messages and code formatting
+- rebase on top of v7.0-rc1
+
+Changes in v1:
+- Updated SMCCC version 1.1 to 1.2 per the LFA specification requirement.
+- Changed "image_props" array to a linked list to support the dynamic
+  removal and addition of firmware images.
+- Added code to refresh firmware images following a successful activation.
+- Added a work_queue to handle the removal of firmware image attribute
+  from it's respective kobject "_store" handle.
+- Refactored prime and activate into separate functions.
+- Kernel config for LFA now defaults to "y" i.e. included by default.
+- Added individual kernel attribute files removal when removing the
+  respective kobjects using kobject_put().
+- mutex_lock added to activate_fw_image() and prime_fw_image() calls.
+- Renamed create_fw_inventory to update_fw_image_node.
+- Renamed create_fw_images_tree to update_fw_images_tree.
+- Added two more attributes due to specs update from bet0 to bet1:
+  current_version: For retrieval of the current firmware's version info.
+  pending_version: For retrieval of the pending firmware's version info.
+- Minor changes such as, improved firmware image names, and code comments.
+- do...while loops refactored to for(;;) loops.
+
+[1] https://lore.kernel.org/linux-arm-kernel/20260914060511.277948-1-aneesh.kumar@kernel.org/
+[2] https://developer.arm.com/documentation/den0147/latest/
+[3] https://lore.kernel.org/all/cover.1631025237.git.yu.c.chen@intel.com/
+[4] https://lore.kernel.org/all/20250523095322.88774-1-chao.gao@intel.com/
+[5] https://www.opencompute.org/documents/hyperscale-cpu-impactless-firmware-updates-requirements-specification-v0-7-9-29-2025-pdf
+
+
+Andre Przywara (4):
+  dt-bindings: arm: Add Live Firmware Activation
+  firmware: smccc: lfa: Add auto_activate sysfs file
+  firmware: smccc: lfa: Register DT interrupt
+  firmware: smccc: lfa: add sysfs ABI documentation
+
+Salman Nabi (1):
+  firmware: smccc: Add support for Live Firmware Activation (LFA)
+
+Vedashree Vidwans (1):
+  firmware: smccc: lfa: Register ACPI notification
+
+ Documentation/ABI/testing/sysfs-firmware-lfa  |  106 ++
+ .../devicetree/bindings/arm/arm,lfa.yaml      |   50 +
+ drivers/firmware/smccc/Kconfig                |   10 +
+ drivers/firmware/smccc/Makefile               |    1 +
+ drivers/firmware/smccc/lfa_fw.c               | 1239 +++++++++++++++++
+ drivers/firmware/smccc/smccc.c                |    5 +
+ include/linux/arm-smccc.h                     |   15 +
+ 7 files changed, 1426 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-firmware-lfa
+ create mode 100644 Documentation/devicetree/bindings/arm/arm,lfa.yaml
+ create mode 100644 drivers/firmware/smccc/lfa_fw.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.43.0
+
