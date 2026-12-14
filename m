@@ -1,66 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236973;
-	b=hFNOPzEpQnio1TpSj4mhbXHqzJzn0fb5hiKVy2AFLx/9q0kKvrZf3mOZBS37W3DDOUqP
-	 cAWPsLG0+5JGAav6XYy/7ifg/4c7B5Qsyk3B6VKMB01BGIPf82DBYiRhNOQojnYzAEBVw
-	 +GScgFVuZXG/cglE+Ae2ZCbcw56nkVyPvTmdPj8T42p0BwwqqT0HXHwfADdnyg804Iyqv
-	 Puv9h9IKC++VJvDrVlJvIFvxVtndPs7q1030K2ECC8KgbrAq6/qKXUOrfY77yvcpnAZ3B
-	 xJuGhzsJ/zQyugiNe5rn3hZrJQyLfFjjfyvJarm40ggMjw0z5S50E09c1nmbS/Rqf/g==
+	t=1797237348;
+	b=GK8X7ghbagjjJap4kP4omfmbjWCS4rOoIw1wzYKv9C1C9dBIw/rfnTDrIyqv/m2ESIEV
+	 uXyEH95GB+5Yn3gICJHmq9WNumaalJB7NU67Yig0vEKQu0KrJXlZxHASVaNLHq7h6n0Ty
+	 s3VeHbtm7qH2CgA9aS8eXYfk9vElHwgsYO3qWjCqBbdNQ8gwGcYpbl2tkrz/2HrycToh8
+	 VZfOUGs6Lmba+AksASOpzWuH5NeBJQtemKsfrR4+Zl+Z9kDbQwIJTz6eGvo/iq5sY9lLm
+	 gj5TngBMRkDUa5v676b0Opbs+/+0C8ZNx+jo0EV5P7hBtqcpL04ICoywIMNxWlV2MCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236973;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1Mv0u0cwtYWVcHJFFo2yz1VEmLOR+V10j3JU3jlXatg=;
-	b=hWDenR2202u8UcHjTB6/kCkGqjl9VULwPMbPo7SCj89jpG/u8U3mwsv+gUBw1bXXU0wX
-	 41Jyuvizbk2VNUEPKuFuOd8EEPorMFb9WYjqCGRfUHYP6qMtjAv4yoLxrsn918sUp1MKn
-	 hOTuiZJ3kKfAUtLwCrUhywuuPbhA3hmewEPooroOmDzFrzs1PkSUadX2XBxpPHpSN3xys
-	 VaXb0h3qzf/GVaz5vsg6KEh47Mzt0Ib/ro73xQJr0c0MnM7bgH62sHI3xAyg90UWclYVY
-	 E3jTvwPlHzrNrSti+atxElQKU/f1vgCPd+l6q8XeW5+9QJtsTJNpKr6upNC18q7RyAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237348;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
+	b=ezQwvKEOG6KEHkeKbjs0IljqUDErARY6J9ut+ylkR4/Vm8NzCMt88OJodvuxiY1bnM08
+	 UsJJXbRPfi2Vz/LVtfjRXh6dmsMVZSt7k0+FLpG0MHjHuMrdQft1yMJfokIP7RGlbAXNU
+	 N0s792CkbZ2E7lXdiK+oCJu74ppBjXrQaWaKhOMfUH8eBdQwtZD4cawO9Uu6kcT6Mbuil
+	 EpjiO2GZi1XJqlJrOWCuUnvtgVdzE88j/au860oOl6hAFLQrtxnoN+wgnqHFakOGMbakV
+	 kAKXtQgNqlgHQBMcFItzRFhQB6vl9K9SsS48exnmiSAah83t/ExgOMsIpSvqRpNFhpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fx1JssD7;
-	arc=none smtp.remote-ip=91.218.175.4
-Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5167D606A6B5
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5167D606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F708606A680;
+	Mon, 14 Dec 2026 08:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F708606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fx1JssD7
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ve0XA4aLTj+a2Em63av76w/cBYX5jE9i5RbVN4ANr1c=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236970; v=1; x=1797841770;
- b=fx1JssD7Vw3/gpMHul41Stabt+N+iW1GqwWLnMxsGzGs0zt2vWuXf4bWxnpj8j9vOaDMh2q4
- ItBTOP7lcC6mNCn2mRBtQMhdSPFJLDWQ8o32DSM/6HvHW3j4IYLGn2rp2CUDPsjPI+xrY8LE3CX
- z9TTSj4uLjM2C8E/yVfSX7fE=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ea57a5266dce6115;
-	Mon, 14 Dec 2026 08:29:30 +0000
-X-Mizu-Trace-ID: ea57a5266dce6115
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 16:29:19 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
-	Andrea della Porta <andrea.porta@suse.com>, Phil Elwell <phil@raspberrypi.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
-Subject: Re: [PATCH v2 4/4] arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-Message-ID: <20261214162332.baf5@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-3-cheng-yang.chou@linux.dev>
- <0529c9b1-7fbb-414f-85f3-92c9529ef52b@gmx.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8kgdh8R
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797237349; x=1828773349;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=lRaMqfg403E9Hr5UFxXtzOvAodv3K5XBE8Kmh1KKpcs=;
+  b=L8kgdh8RLnP1TQwWZWNUToNnu0dd6S4g5uhrK1znql5xYDLxmYCFYNGp
+   GsySV0sDzn4t5YqadpECmGGb4m/z05KjGVoNh3dv6b+SCkTNMpSB/vq5K
+   qDVagrZrb/I6m7LBGAJBTo3OL2tdYye58sENXkpZD6ZsRsuMjOFc8hrQT
+   r/pzrLv6E7b6ZYK9XbL6pmweEzZ5xhl+Jo/7RCNnjlMHbfxPy6Vfodtbs
+   XbTBRvi9t1V084Rngea7jh5Ao5pJTJO345i2rnBaiMZyDOplrJ1r0cuRd
+   LXSfYH5txDJYf/mNsSeEp+Ad7/LgVFQU9tWJz57ht9wDgbX4FO0H5rutD
+   w==;
+X-CSE-ConnectionGUID: aLHw4qIkSTSm3LT4KRPCQQ==
+X-CSE-MsgGUID: RYdT5iKJThGX1ZrODFj2hQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6126631"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6126631"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:35:48 -0800
+X-CSE-ConnectionGUID: HelCL09NQL2N2yTZid6qvQ==
+X-CSE-MsgGUID: COJTvIG4RZ6yYpqOtCW+LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18546524"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa013.fm.intel.com with ESMTP; 14 Dec 2026 00:35:46 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id E626499; Mon, 14 Dec 2026 09:35:44 +0100 (CET)
+Date: Mon, 14 Dec 2026 09:35:44 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Akash Kumar <akash.kumar@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Wayne Chang <waynec@nvidia.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] usb: typec: ucsi_ccg: Add CC orientation sensing
+ via GPIO
+Message-ID: <ax-qYJjn6lJgJDPS@black.igk.intel.com>
+References: <20261124-ucsi-ccg-cc-orientation-v3-0-73cd114e5393@oss.qualcomm.com>
+ <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,75 +88,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0529c9b1-7fbb-414f-85f3-92c9529ef52b@gmx.net>
+In-Reply-To: <20261124-ucsi-ccg-cc-orientation-v3-4-73cd114e5393@oss.qualcomm.com>
 
-Hi Stefan,
+Him
 
-On Sun, Dec 13, 2026 at 09:30:49PM +0100, Stefan Wahren wrote:
-> Hi,
-> 
-> Am 13.12.26 um 18:19 schrieb Cheng-Yang Chou:
-> > From: Stanimir Varbanov <svarbanov@suse.de>
-> > 
-> > The RP1 ADC on the Raspberry Pi 5 takes its reference from the 3.3V
-> > rail. Describe that rail as a fixed regulator and enable the ADC.
-> according to [1] & [2] there are multiple 3.3V rails on the Raspberry Pi 5
-> PMIC. So we better use the exact name VREF_3V3. AFAIK the reason why we need
-> to use a fixed regulator is that the PMIC is controlled by the VideoCore
-> firmware. Please add this reason to the commit log or maybe even better as a
-> comment in the devicetree.
+>  static irqreturn_t ccg_irq_handler(int irq, void *data)
+> @@ -1506,6 +1553,34 @@ static int ucsi_ccg_probe(struct i2c_client *client)
+>  	if (uc->info.mode & CCG_DEVINFO_PDPORTS_MASK)
+>  		uc->port_num++;
+>  
+> +	device_for_each_child_node_scoped(dev, fwnode) {
+> +		struct gpio_desc *desc;
+> +		u32 port;
+> +
+> +		status = fwnode_property_read_u32(fwnode, "reg", &port);
+> +		if (status < 0) {
+> +			dev_err(dev, "missing reg property of %pOFn\n", fwnode);
 
-I'll rename it to VREF_3V3 and add the comment in v3. Thanks for the
-review.
+Are you going to fix the format specifier?
 
-> > 
-> > Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> > Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-> > ---
-> >   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 13 +++++++++++++
-> >   1 file changed, 13 insertions(+)
-> > 
-> > diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> > index 75b262e292cd..e387d6df3d9b 100644
-> > --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> > +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-> > @@ -16,6 +16,14 @@ / {
-> >   	aliases {
-> >   		ethernet0 = &rp1_eth;
-> >   	};
-> > +
-> > +	rp1_vdd_3v3: regulator-rp1-vdd-3v3 {
-> > +		compatible = "regulator-fixed";
-> > +		regulator-name = "vdd-3v3";
-> Please adjust the name (see above)
-> 
-> Thanks
+Thanks,
 
-Ack.
-
-> 
-> [1] -
-> https://github.com/schlae/cm5-reveng/blob/7fe61ca8/README.md?plain=1#L124
-> [2] - https://rpi.dpetzel.info/pi5/pmic/
-> > +		regulator-min-microvolt = <3300000>;
-> > +		regulator-max-microvolt = <3300000>;
-> > +		regulator-always-on;
-> > +	};
-> >   };
-> >   &pcie2 {
-> > @@ -41,6 +49,11 @@ dev@0,0 {
-> >   	};
-> >   };
-> > +&rp1_adc {
-> > +	vref-supply = <&rp1_vdd_3v3>;
-> > +	status = "okay";
-> > +};
-> > +
-> >   &rp1_eth {
-> >   	assigned-clocks = <&rp1_clocks RP1_CLK_ETH_TSU>,
-> >   			  <&rp1_clocks RP1_CLK_ETH>;
-> 
+> +			return status;
+> +		}
+> +
+> +		if (port >= CCG_MAX_PORTS) {
+> +			dev_warn(dev, "invalid connector number, ignoring\n");
+> +			continue;
+> +		}
+> +
+> +		desc = devm_gpiod_get_index_optional(dev, "orientation", port, GPIOD_IN);
+> +
+> +		/* If GPIO isn't found, continue */
+> +		if (!desc)
+> +			continue;
+> +
+> +		if (IS_ERR(desc))
+> +			return dev_err_probe(dev, PTR_ERR(desc),
+> +					      "unable to acquire orientation gpio\n");
+> +
+> +		uc->orientation_gpio[port] = desc;
+> +	}
 
 -- 
-Cheers,
-Cheng-Yang
+heikki
