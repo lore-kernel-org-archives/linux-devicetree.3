@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230483;
-	b=q2rH3Ph+vU4eyFnEWFdsIsNbpxkOUqbRrMUaD3N3zwFadtFJkBZE6Jz0hTY0X8G2ORgX
-	 24EB9T56hJRrnNjfusGDRcNFuGC15cKy3sF5Nxe29jizxlhncgcFyT9Se8g0pc8goY9mD
-	 R32gisQUZdhV3jxX+rLorpcDgLEDv4/s6myUzF4hf1jqnl2Q1Sbmvxs2E02lvvdmToyQb
-	 FfGBvHUiyIgnDfD+bLtafN1oEeM63DRutPU/n9rhQaMhE4A+sXBOZOub7Vg/Ta5rfigLy
-	 uu90sp9MOoYfBRF2QmdlYDmE7Hksi/yNCO7KvOioLetK16x2WpeUXas8ze0N1AiBJTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230483;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9ZUGrJbxD6ql0PdNbyOup+UJFQgs1hQEL7SFWQa1igk=;
-	b=aUzMHVmsY9aKzoHfMK8t3R+9kefaTYgfdROWw2LSzTEBIDPwQSvwesAU6DspQDJboNHW
-	 B/ZEiOkv+M4BVFW1F50Q5NH8aBL1Mx60gBhkxbuIqfi7NixUnwZF0JEp8I/9LSUwvX5I1
-	 XBB/712wK9/9Nh6NCIlEcU82VUOkCsp+0wEzg4T/pKuCEMMcw+ibR0z78W7Pr/O5bHjpB
-	 /9tt4E8OwOywJFaBGNXrmk9p9hdMJfcom2JNohOIgK8yCvAxBcR9VcpsRYt+nGUfDw2ht
-	 +J7kC2k9N1KieG8YdK18Qhw5kU+1rWmuNLP5VSPE5+HQdMaZGp8TGPiP5UD2rSob28g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuVCY+Uf;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797230537;
+	b=tRyYOyubWA9xtGyar5LGgfMjX6eNGKWAUsK+bJJ3lqSq8jzPQXp5QGM3jmWytwxtR8wq
+	 K7bFlPRQJSL/yi4vdEkIEw2EguEPunrqcviTjvMuV1Dw47Kzg3+zTBNMcoJzTqCBmx0xi
+	 012grfFBFCYZ1VqHD+J2qKDGf/MTNkZIKpEq5cdthZFbxcE+fYhNv8A9rtMJZQMFbbUBV
+	 krxwSl/k4qiu3IEHcUJAaUy4FybJyzAswAQJbv3cRkIiWOkx6Q2Q1zQIYbM745VqywXAX
+	 /wOcdY2n/9djvFySNj/QSfhHiyFZSjgWw+i1jzrrYy6winkXCqQXjvwAshCsheAHyjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230537;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
+	b=e8on5yaxqFnO35Iv1VLMpemv16BcYNmxuT3Lo/KZWb9zntDhik3PAHCj/yqeRIdqaww6
+	 NVAu1iILM4ppHr9I/NYkX2463rGA+LnsbBw74Y2+5sZs5KPOzyY9wpqf7X4mxDknLZymA
+	 FqQM/0Lm4lz+42CvLZcmyxRSYnrpxnW0Lc+8UNI9Rgi9HXxt8uBP1Z5e5dh8KpLcdnI4O
+	 riNCp6MiQdYRo2OPIVGCXTsdTjwMa13suk0Yfm5CLXxpNsHsb5Q+N4TPZrlNZYx0o7oQp
+	 GZwDwAsqzB7vNnkzJ2b5wUXGyNlyXkz2UwZenRVIhoA0k9eREBUn26kKV/9+0+7qYKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ7rE1MS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE340606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0417606A327;
+	Mon, 14 Dec 2026 06:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuVCY+Uf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EF351F00936;
-	Mon, 14 Dec 2026 06:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ7rE1MS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797230537;
+	b=3ZzLa3Y5VInKdXsXps8uU0+eIB2m2lLV4fkr5h7eoB+AxD+mk2rKVSdFCd54G75WPojK
+	 PF9p7EpafMxvcbFgTerjzhGv2/E+80CW1lMaBM0yn17NJ5vUqkP8UQ0tq42kMYatxqIYH
+	 Pq9srA+eTUB9X3b9CQSAY0ckh2Rj3iwh5739KwszOFHNqfgqBJRAObP9tUb+XW2nx8J0Q
+	 ahJoXq7XPRQMvPDUKA8DaA8ZiKKCjCpTs8XvhjI6LnnFTY+j14G8/e4quF1HykIZM7vrQ
+	 L6N8bjCg2of8qQyw+jFlOIXdRJr6Tn+XFJh9n6hkHqDbGaADwspOO304uegAIalcl5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797230537;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
+	b=OcAqMumQLobfov7hzqdecGxB+9Rmj2umh6ThKrdh15vq5yBNFeK28F8o3iVhts8u7bG9
+	 O0PHdH4zccjk/9yQy94Z7jBs1aLv9sCY3FYBTHtEx4idIoEAfKN+ftYFEy8d81LQ2R7NX
+	 MHvpMfIN9sv2LxeNYdovvuetQA3viCRkIFDqJauE3ohoG73E1m09BrnC+NWsSyB/4K2Ze
+	 WynRYqsVWEXjYrc3fDSOTHqX0exhTAybNDsGmrJdVvX9f4jDrzpYqvH51O46qqnQMZGtQ
+	 hJTdejYO8XzhrYsD9Z9PUq0zj1IVcezmTUCu/uL/reJBIpSv8093IKHs7li1zBYSXsQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D80361F00936;
+	Mon, 14 Dec 2026 06:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230483;
-	bh=9ZUGrJbxD6ql0PdNbyOup+UJFQgs1hQEL7SFWQa1igk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IuVCY+UfUAjPoQbDEZT47R7DqhsljshMSKTn+aXVOLMhLbiaWKvVRHWoa0BPTqmjW
-	 SymgSVeeV8EGmukhqOMIm5cOkwDOyn/pKtx4wCUYvYHmVmwU2dLA63NQjAbc6xTGio
-	 xo6f3RE02fWG2vdj2qNK7ppmQ47szuPyjnRhF+mxECEKjwVom2mwLO6e4mYD8A9ywH
-	 oLgYtCoJgiCiGmYLu0lgK8DLg96cePClJtjwAJ8oudbv89R7IRY8cIL/FMG1geRwEB
-	 pp9xMr8oXV50uSW2z9qm1sVh4pvnqEcy02USKE3t2ox0J15M6ctLb/PtuI71rfU4KO
-	 zH+CUUcDkAWTw==
-Message-ID: <sashiko-outbox-267917@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/12] dt-bindings: mailbox: th1520: add a cell for
- channel flags
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Icenowy Zheng" <zhengxingda@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-mailbox-th1520-add-a210-v1-2-248d1d2eb083@iscas.ac.cn>
-References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
- <20261214-mailbox-th1520-add-a210-v1-2-248d1d2eb083@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797230537;
+	bh=HJaLfajozIZsvrZlW8dpKjmHki5kO+BOTAgES+brb6k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hQ7rE1MSGrDCgxkKYUr2/MPf4p3u4KqDwvYMi8gdiSG5eVzoNWTJPtsfOTtqWxvqA
+	 R41AcRIxAXhG4jVXc6WJfC/tpgX6TK/VpxIPoqdwFG5j/cBS+UUF54lHDQH/hDsQkj
+	 g4rQCGuIVJzMVib75Qo9wQPVj7npwpkT7Hv2/R4Sle0xfzrCHJerLLj7d1IpvShYda
+	 3Njzpmmj1pREQY/xwNWRO9X5q59YfJ8AKMnCI8vddTIBJMDyg1zrSV34G+GTaJuwYL
+	 RivOH0VHnxIQaO7UbcpMR2z1R50EbIK4iGdY49L4FOlaECazTiy75BwJl9o4d7JdRC
+	 W5bF18iZ8wlAg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65C48539E4;
+	Mon, 14 Dec 2026 06:42:16 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 07:42:15 +0100
+Subject: [PATCH v3 1/2] dt-bindings: arm: qcom: Document Motorola Moto G5S
+ (montana)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,89 +83,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:41:22 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-montana-dts-v3-1-865f84ac41c8@proton.me>
+References: <20261214-b4-montana-dts-v3-0-865f84ac41c8@proton.me>
+In-Reply-To: <20261214-b4-montana-dts-v3-0-865f84ac41c8@proton.me>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797230534; l=688;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=yaYJ5OMhus9ccgUpwBlSzzDjKa445d+0XU07jogVWm8=;
+ b=Z9G979BGNgyPY4Urp2zC77NJY5qdSBCp4o6v7vSkN91p8BYwXVKZd4BTwd5c0Pn0qnUwQtfd9
+ PifrVYb3VMlC5pWmvlxJclpEYZ7trV04I6sEOit7QcLvqMimhpk1Smq
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: mailbox: th1520: #mbox-cells flags encoding
-  undocumented in schema
-- [Low] dt-bindings: mailbox: th1520: 2-cell migration breaks older
-  kernels on new DTB
-- [Low] dt-bindings: mailbox: th1520: deprecated 1-cell allowed for new
-  compatibles
---
+From: Devon Openheim <devopenm@proton.me>
 
-commit 7aadedb51a52be13798621d0760c67036344719b
-Author: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Add the motorola,montana compatible for the Motorola Moto G5S,
+based on the MSM8937 SoC.
 
-dt-bindings: mailbox: th1520: add a cell for channel flags
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit deprecates #mbox-cells =3D <1> in favor of #mbox-cells =3D <2>
-in the TH1520 mailbox binding so mailbox specifiers can carry per-channel
-flags, and updates the example node accordingly.
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 121ca557c..d4d56e5a3 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -295,6 +295,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - motorola,montana
+               - xiaomi,land
+           - const: qcom,msm8937
+ 
 
-> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.=
-yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> index 2d548abe8fd6f..3e160c9ace499 100644
-> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
-> @@ -55,9 +55,12 @@ properties:
->      maxItems: 1
-> =20
->    '#mbox-cells':
-> -    const: 1
-> -    description:
-> -      The one and only cell describes destination CPU ID.
-> +    oneOf:
-> +      - const: 1
-> +        deprecated: true
-> +        description: The one and only cell describes destination channel=
- ID.
+-- 
+2.56.1
 
-[Severity: Low]
-Should #mbox-cells =3D <1> be restricted to thead,th1520-mbox instead of
-being allowed for all compatibles?
 
-The compatibles added in commit "dt-bindings: mailbox: th1520: add
-compatibles for other mboxes" have no legacy 1-cell DT users or default
-flag semantics, so allowing const: 1 unconditionally lets them validate
-with the deprecated format.
-
-> +      - const: 2
-> +        description: The destination channel ID and flags for the channe=
-l.
-
-[Severity: Low]
-Should this binding document the valid flag bits, the meaning of zero,
-and the default flags assumed for the deprecated 1-cell form?
-
-Without a description or a reference to the constants header added later
-in commit "dt-bindings: mailbox: th1520: add definitions for channel ACK
-poll flags" (include/dt-bindings/mailbox/thead,th1520-mbox.h), DTS
-authors cannot tell what values the flags cell accepts.
-
-The first cell description also changes from "destination CPU ID" to
-"destination channel ID" without explanation in the commit message.
-
-[ ... ]
-
-> @@ -88,6 +91,6 @@ examples:
->          clock-names =3D "clk-local", "clk-remote-icu0", "clk-remote-icu1=
-",
->                        "clk-remote-icu2";
->          interrupts =3D <28>;
-> -        #mbox-cells =3D <1>;
-> +        #mbox-cells =3D <2>;
-
-[Severity: Low]
-Does migrating thead,th1520-mbox from #mbox-cells =3D <1> to <2> break
-older kernels booted with an updated DTB?
-
-Existing kernels check sp->args_count !=3D 1 in th1520_mbox_xlate() and
-return -EINVAL for 2-cell specifiers, which would break AON mailbox
-channel acquisition on updated DTBs.  Could an optional property carry the
-polling configuration instead so older kernels keep working?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-mailbox-th=
-1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn?part=3D2
