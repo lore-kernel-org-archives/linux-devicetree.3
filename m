@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249569;
-	b=qegYggkyKFnHkuxfYtzBExM2X4HOCuJ3ITmX8TwRzsVo61BPmywaAzdYuWVWbywBZLOH
-	 uHfEoQD+4sLoO5ogPNdXLZIEWlBpAlSsq9raQYBVvZAQEvIpDC03WwFqooff0WxZLbJ6u
-	 t7s6jrD8ozItTwsJZO/5p/JGQdP1KDZFV6QPYLJ+fvAr8TU4lsFoZl6Jsjddz8c07VFbA
-	 vCCZi17fwE04hxHdWqqWalnmCIVdAn4b1rLwUAN6KLQc5G4Nm7iQ5VnDvBvEiOf42fWsV
-	 vozor8jPS31Mxxp7isgvWM7l9AlGmOUQjBlr1yMnfT/wvN2jPFtgGDxX/CILur0451A==
+	t=1797249580;
+	b=40RMefCp56RWHnreyeqiTE0LC87ZFfadMwenD9slndNI/hRBqCfTa2NScMpZOLrf17+m
+	 56W4zk+xpDonhh5St4tFfJgIv/TpOahYM7Y9ahpZV1cnYiJlayW9S4HK+e3UYYh3XscNs
+	 HDa3g/xpu40R9HcIDzB06cmMHcU3/Szb3j/pmM7aU8DiNuYZBulQddwSqBQ9qEcMr1VVv
+	 89R2X46pl0r7ElIrrqLAFyGPpK/gs+PJHYgsPWqom3/7E+XBn2tZHsLnjALu6oP1XNXZu
+	 jWJS9NXG1fh9SNR2NJLJAhmQamscXOmlwuFlT5hFWnxp4OQEv+zxigQP3Ix5t0tq+9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249569;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=o93MnVzWCbLjNYXgygpsi4/NTbaPxgdvIknO1OgQXmc=;
-	b=BkK8tLPr1pTiNq1mphALOKvHT7jeqWk0Ffmdo295WpkBD1Ff/9a5N4Kfwybtx9O+xAft
-	 lojB2Xjs3fhSKK1PYXRcvelir5G1onzvlFkAwPcmqQekxSf6YANeCzhRo3BqNF8DW06Qr
-	 IR38doWeXWdyKOqkhGs/P0stKdDWgsmoEE9E/mX19AKhcTgCFvFI5rUvmCQz2qo7w1Tfe
-	 uxUfEKcUuErtLH6kFZNawE9DxM7RrKp3SV1W39jp2kVGvmB6gckhbdmKI9wAEYWm2w2LJ
-	 uQzHKzpEhrINg0Z2lYEZGoyFCPsUeZdlILEdC/mYDBOHFsWX7Nr18HAbLnX1kP3RoPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249580;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:Message-ID:
+	 References:X-Pmail-ID:From:To:Cc:Subject:Content-Transfer-Encoding:
+	 Date:MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=RCPxOKqmpExPYuwz4tcI4g9vwg8rxe2/pdCx17Ha2RU=;
+	b=clZPJrpi2jUz+vszBDppla/BbadxC2QY/iPa77ot2qyM0ylDtB8d8BXgaC8pldQcRIyW
+	 ZA2BmEdD5U3x3d7QdDxwL4oF3N63XOHvtS+U3wlW3U04I/NJCwPLDPTfwLa3xHdhIqUiY
+	 Z5MjOoofcPCRdse+O/IeX+2RZoImxzuRJ4+eJMtWrtLDMB6yr9gKwtETCKJTc/w5EbYu/
+	 4xHOnpswAczmmFzkU05VJQsOwa2vWe9T/X884YOryLem5htV7mlidM7A6ICrTLSgKQGSB
+	 Rsm318XHEy+C6xBqHroZabJH0UN4i6HfmeOcMn1VE/goJgn4mu8bgY7PCLFtXuGrR9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQUX6B7F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=brar.si;
+	spf=pass smtp.mailfrom=rsend.brar.si;
+	dkim=pass header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=ieB58H7w;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=oxe5Fiv7;
+	arc=none smtp.remote-ip=23.251.234.54
+Received: from e234-54.smtp-out.ap-northeast-1.amazonses.com (e234-54.smtp-out.ap-northeast-1.amazonses.com [23.251.234.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA81606A31D;
-	Mon, 14 Dec 2026 11:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E6F606A31D;
+	Mon, 14 Dec 2026 11:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E6F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=brar.si
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.brar.si
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQUX6B7F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE451F00936;
-	Mon, 14 Dec 2026 11:59:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249568;
-	bh=o93MnVzWCbLjNYXgygpsi4/NTbaPxgdvIknO1OgQXmc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PQUX6B7Fkqt22V1h+rldC/nDqEzygLO25F/TGaLkWly4ckhqhEZuq7el9zU6N6+8K
-	 gyEvJv8trO6cE+yiInrdu29GkzIyJWlWiTjCKMiZe/EKLhWtB0qHgpw7gCbhcAzVZx
-	 KTl64UsehyiQlMIMjBglYUeNUsZbUHe9Q/NuFWHDsiN9SDDwobJJ8+3EGGyOwfzaqa
-	 WONITg/a52u01N79us9x+hlWukatw6QZWhu1z5LMYD38TIMxTx5H7PezfftNymBfrH
-	 5y7FvFV1kMcgRbwGKXn+mSuiTFwOVdHZmKUWJCxQnCsPS5sO9yIPWfwe69hKuqNu2h
-	 ORRj/fYudj/Tw==
-Message-ID: <sashiko-outbox-268496@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/12] riscv: defconfig: enable A210 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-a210-scmi-v5-11-11697f355c38@iscas.ac.cn>
-References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
- <20261214-a210-scmi-v5-11-11697f355c38@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=ieB58H7w;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=oxe5Fiv7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=brar.si; t=1797249578;
+	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=RCPxOKqmpExPYuwz4tcI4g9vwg8rxe2/pdCx17Ha2RU=;
+	b=ieB58H7wo+3wnFUEFybfsjyhm13znWsfCzzjH4YXThVvFdUcaxuVYNltJhZV54Dg
+	3j5N1NMOrHqFQqO98HLFIZaeTInCqqBewwCzu++gg2NI50KpAK07IBI9MwmKKZdXPL5
+	QEdbPrSQhJkxgjTTNMnZprFeqT8oAFAJHC6Jsmac=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797249578;
+	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=RCPxOKqmpExPYuwz4tcI4g9vwg8rxe2/pdCx17Ha2RU=;
+	b=oxe5Fiv7kfjB4BKo0l8xEMkdR2m4pwRWzJiYMWk0XO+TToq3kMTSd3uqw3nRIEQe
+	KLFPwCWHsQeT/E2gW+6dMSFysJGQ0/194LpXoXkvYMWvVQWoqybxi7g3b2bO3BJ0yT0
+	P9I6txHTHebJ39hPDLJP9G5DLTZmgpRsY2fJOw/8=
+In-Reply-To: <20261024-adsp-sm7250-v2-1-ef278af8da5d@brar.si>
+Message-ID: <010601a2746c346e-d963196d-8db5-4fe3-b060-154ad53e968b-000000@ap-northeast-1.amazonses.com>
+References: <20261024-adsp-sm7250-v2-1-ef278af8da5d@brar.si>
+X-Pmail-ID: <1797249577650.6d5607222271@brar.si>
+From: Ishu Brar <patches@brar.si>
+To: andersson@kernel.org, mathieu.poirier@linaro.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	mani@kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] dt-bindings: remoteproc: qcom,sm6350-pas: Document
+ SM7250 ADSP
+Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 11:59:38 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,72 +72,13 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:59:27 +0000
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.5YL5VvZ+qZ0e19wo5UdMspzrKjMAjMWs/SlfuwHJq77JVCQWpVGwyETo7FaXf+sztO4bYMxF6WHssrYHSY+K7X2T1EZhOskwm44pQQStdKG0Jdj3d5ybzIXFkMTcPBXllY63oWIrFhJN26LFqLzTuHiXuqj9UCHxIuFhxi7IM0GCfceBHtKocmWdFsR9dK9X:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
+X-SES-Outgoing: 2026.12.14-23.251.234.54
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] riscv: defconfig: ARCH_ZHIHE breaks dtbs build due to missing
-  mailbox header
-- [High] riscv: defconfig: TH1520_MBOX cannot bind or translate A210
-  mailbox DT node
---
+Hi Bjorn, Mathieu,
 
-commit f594bd1b9d1dd33728bbc2ec0f7b9a927f96f8e3
-Author: Han Gao <gaohan@iscas.ac.cn>
+Gentle ping on this one.
 
-riscv: defconfig: enable A210 support
-
-This commit enables Zhihe A210 platform support in the RISC-V defconfig,
-including pinctrl, the TH1520 mailbox driver, SCMI, SCMI clocks, and 10
-8250 UARTs.
-
-> diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-> index 383fdd07a99f8..05c7e64bfd386 100644
-> --- a/arch/riscv/configs/defconfig
-> +++ b/arch/riscv/configs/defconfig
-> @@ -34,6 +34,7 @@ CONFIG_ARCH_SUNXI=3Dy
->  CONFIG_ARCH_TENSTORRENT=3Dy
->  CONFIG_ARCH_THEAD=3Dy
->  CONFIG_ARCH_ULTRARISC=3Dy
-> +CONFIG_ARCH_ZHIHE=3Dy
->  CONFIG_ARCH_VIRT=3Dy
->  CONFIG_ARCH_CANAAN=3Dy
->  CONFIG_SMP=3Dy
-
-[Severity: High]
-Does enabling CONFIG_ARCH_ZHIHE here break the default RISC-V dtbs build?
-
-With CONFIG_ARCH_ZHIHE=3Dy, arch/riscv/boot/dts/zhihe/Makefile builds
-a210-melonpi-v1.dtb and a210-melonpi-v2.dtb, which include a210.dtsi.
-
-a210.dtsi includes <dt-bindings/mailbox/thead,th1520-mbox.h> and uses
-TH1520_MBOX_REMOTE_POLL_ACK and TH1520_MBOX_LOCAL_POLL_ACK, none of which
-exist in the tree, so dtbs compilation fails in preprocessing.
-
-[ ... ]
-
-> @@ -264,6 +270,7 @@ CONFIG_CLK_SOPHGO_SG2042_RPGATE=3Dy
->  CONFIG_SPACEMIT_K1_CCU=3Dy
->  CONFIG_SPACEMIT_K3_CCU=3Dy
->  CONFIG_SUN8I_DE2_CCU=3Dm
-> +CONFIG_THEAD_TH1520_MBOX=3Dy
->  CONFIG_SUN50I_IOMMU=3Dy
->  CONFIG_RPMSG_CHAR=3Dy
->  CONFIG_RPMSG_CTRL=3Dy
-
-[Severity: High]
-Can the in-tree TH1520 mailbox driver bind to or drive the A210 mailbox
-node?
-
-In drivers/mailbox/mailbox-th1520.c, th1520_mbox_dt_ids[] only matches
-"thead,th1520-mbox", whereas mbox_e902 in a210.dtsi uses compatible
-"zhihe,a210-mbox-ap".
-
-Even if it matched, th1520_mbox_xlate() rejects two-cell specifiers and
-channel 0, and th1520_mbox_probe() maps "remote-icu0" with a 0x4000 offset
-that exceeds the 0x1000 window in a210.dtsi.  Without those driver updates
-in the tree, SCMI, clocks, resets, pinctrl, and UARTs on A210 fail to probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-a210-scmi-=
-v5-0-11697f355c38@iscas.ac.cn?part=3D11
+Thanks,
+Ishu Brar
