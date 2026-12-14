@@ -1,106 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245045;
-	b=fS5dQCPnZWX4IzI8uZnSc9+4iRTu1Sam2JaQuDrCc8Eko7pSpNRDe1S471PqB1u0rdBh
-	 kPwEk3DXv1qCLUso9Cg/c79mLKv2EsI79Uc+Z3MSAVdU9UGWef/uQw/ClF3m9Yshe0dpc
-	 ZMp9Iqcmu44102M2VFYik3uGwmaUx8btMmbHFNxYlwN+VwgDrgQf1IFluO2t+WMk0Cyuu
-	 ueTC9PsPXbJO7DnpkCagxQbxM/5T1N/Yz7aZs1Rq2nfLxgDkESM90RGSaQqE2v1w8HYP2
-	 d51WAjMVN5bO/ySH3OFkmw+9p/wqQR82uexGadcawjaoMEPpc1XaB6Vimbmy8axB0lg==
+	t=1797245152;
+	b=Yjgf0nanzx8P2o0oG1VS0IY8O9IX6Y+TK5AutrDkEaKqk6c+hLI9cgXEBFc82rwC8rAy
+	 1IGZnKkefoc13VW5VidjeD6EtKrLUI91xwXB+trvGo24x0PtPTqbnhFq1WSOd9twRR74e
+	 UH3sy6weSdhMUNJMwzri6LOiJNX+pd9JEz9eMCnuqCWxdq5xOvdTVirLTsNt5gAVYTMhS
+	 lq4aKen/3zReL3ec7m9Vp+GEsucwnZJcElRI1Y8TAkuKO+LxDwtv+fIOfG4XAnI1h+NpW
+	 6qQQH54klfroRV1DxNgzvaEGRTouscPnypqTprgaoqYi+MqWdo4ZM0lKGH5vqt7I6Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245045;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oXZ0RgncPttyryz4c4IvGD1JRxJxJw74ldo4/Uf5M4M=;
-	b=ANVexkqiAy/xZgLtvTSC8kvDIl0iozEtJA+IaHy8m9tKKRqqp5Beyrvr5ZZvJWLTyZYd
-	 AFkp1zGmJiLJVnWKga4dCCBBOR/5/UWDeXvINbvThJ5plpvh6Fu5opbjyOWml8I7g5XXC
-	 DzmoncDAg7rBSz/Fn8IWJjDlzXQii6QrErKodyEOyffdVF825u7GjoCokybfjopWGOZYN
-	 oiKpLAMpkngDaiJqMnQOQt+SbgB7Pf017QtMuCIgGe3Z6JbHPkIQ1XKuAi2tl/9UQeo6C
-	 ymekK0wTpOfEKScDoNTfMbtFT/iyP67A7YRGTI/2ZbcVqmjJ0T13iR0pxtam/tQD1wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245152;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Ohn0ZFTJpdMUkDfurPlhMsSLPPIDJcEITlpOwhFlmLE=;
+	b=cUPy+wN/9QKKFArTA88s+l2H0ERsumfoZ9PASsDlqFNyNInrhs3+F9hBXDPjDYGNDuzp
+	 4bzeUEj77o8WwfaETUEPtR/t0z2TvqIg1qXkgVvwhRWAGA8pYmFOaCmSWGDBxQ0T1q07v
+	 vSbIlqkA9rYpMrFl0uGueHO2286vNkra/xjpUcjW9ELIibQ5WzMdg0huIetIYPsyHKdmq
+	 CprUPwoPfVIB7znWxK9aDOX4x6Zu1mpw8sSxzOydFmDKfIEFGWQ8SdYPij4W/XamY/gKT
+	 1lB6i+M9q2jhW/Nz62DV4y2JQBAt/D6+1tPUR5emSSeSRvAZxDFjifsMG4uvrQFKBLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6rbPPQP;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IbegoxAB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GYfeCw3C;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFDE606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFDE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459E7606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6rbPPQP
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5be4fea434bso2707395e87.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 02:44:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IbegoxAB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GYfeCw3C
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAh6Bn3230116
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:45:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Ohn0ZFTJpdMUkDfurPlhMs
+	SLPPIDJcEITlpOwhFlmLE=; b=IbegoxABnEUQR5EOy/GOXRNuNXs1Q+O3vsfjqp
+	Gsaa40KGAoNts3J0XjId+zV5Hs5WKzNKTzpMy2+H6NLer/9W947i4kcoxK0LNIIJ
+	gnGgbYn/4hz2DQ2yEOh55NpYfiumycYLlA1ItXUy3eUSC6BMMeJGM8yHtL3jiY2n
+	nI/fVG6YYSgVoc71Bu5gtPGeEDYZzdki0IP7l8RQE8Gv0KKl6dC+lzK840y6r8rx
+	h9dmXwkwdc9ATgzwNpA/6sS8TpA7LPZ4M3GLVgzJCkCp1ZcJ+ZKS6zEJ7irOqe0V
+	HaBLgrMwovAFX3nwideBm2+/Vp9CGzqANhqCpUF/H+qK0Hog==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd98dm4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:45:49 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso1703985a12.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 02:45:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797245043; x=1797849843; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oXZ0RgncPttyryz4c4IvGD1JRxJxJw74ldo4/Uf5M4M=;
-        b=q6rbPPQPGa+Q0+9FOCVdTmpAJceMRZUMbKQTx+weroRRqaG4EHLM6HxB9tKPqFYCaF
-         rvU69ItwpEmOLpXTNqccJH9+oThD7HOYUMfnYBdifBlO/lBbnqgLm0hl7kS9FA7RE/7a
-         DuEqfO9+QbEMWJ6BAaivGM1bujCOD09FwMlqVWK1WDAX3ADjLYdG903GSMTW5+KqBK4I
-         pwJgE6dMVwLrgW5hit6B9aTkfjdO+j2vqfxGjjBFOyv9/OlztICqM8p1Y0jT0mvXU90z
-         9lUN4zbSzNlo1tsXbm76f6TwiF7tuBO8x7nnxGOQRUaBmR0hZwrjT30unKcJ+EcLJdne
-         XSuQ==
+        d=oss.qualcomm.com; s=google; t=1797245149; x=1797849949; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ohn0ZFTJpdMUkDfurPlhMsSLPPIDJcEITlpOwhFlmLE=;
+        b=GYfeCw3CPVlZSovssPWJ+JknkhbMrXor/baeR5YoAV3fBxRsczt75yVfCadVG3elDW
+         C0D+32P5hys/DSBgB7x6oliZ7YW68aQHJ4dCoudgIb9Wi0kjUKXVAv04vo5RVcsBKNz0
+         xS4ChPK/oWOQZmuRNwXgYYE85hPahMJHpR10S+LsZ3QSnCTGmQEdXzZwl8jzb1z67/KJ
+         EQh9nQDMBQZVaFgI8lzjXOqUfSrN6a46zJdRG58kNwq74sJwkPORdEB7Iu+YPRcR+UNo
+         darJooSRpt0dBquarLg5qwb6/R+C8ZpOCvt70oiewTT0RGCPQHUm+VMkEO+jEeYlZnmI
+         LHog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245043; x=1797849843;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oXZ0RgncPttyryz4c4IvGD1JRxJxJw74ldo4/Uf5M4M=;
-        b=S82B29AjGJmuw483TwLmWIqqTQdo35zh84x8TiGtQGeBNL2Eodz0UPMOfHBOZCBS0+
-         G0tS1VijJrkVTs9FLjq8hzNdxZbNsqyrd4FphocmxPFaIxL3H8vS6QEH2md2vb6wl0NW
-         Ga+D9OvjaUL0g63RXBSAyn8siHzkwWYyCgCJxg0H8jEenD90jRtNgqnAYbFSZ9d48D1e
-         6/FWKr+zCyaZY6qM8RJe5hBI2LLBisrLJQKVw2p2EKXYrDJrk/nzPpY0eVmsgOchK+py
-         vJaej2jah3KcpRpL8Xzwmt04U4Bu/pybh2LVWqZmYiRBpE13vwD0Cdki8JsqStkVe4/p
-         Uzqg==
-X-Forwarded-Encrypted: i=1; AL+hErGOcLw0h4dnSNVIwrU228EnWHqU2wC0LT8ddezhrfgr1xDNwvOEvfpyN0K911d11YLg5cp52a6YRfcD@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkCO6Tw+Th1GuNPpeGeuxEg6sU2lh0X8cJ0Vv1gyH3MaLTF2Yl
-	rA8NFlg2dehL5iJs8dB3snfsDe24ATYGUYTb005oBxDyTcPyTnV9Yydk
-X-Gm-Gg: AZFdTZfrR5aX/4ct1vvD6G7YyDcchrYWEHEhQxy09XzhyTYNVoMavjyKzM81oQlNlJx
-	7T2EunhyrKtigooTxPA1zrEh2cOlzWE68bcbMGtMwqVKzIljOMU0Ph7mcDKLiXvk3s6uTm5yJwZ
-	ozaHhzFPe8V7XMJOUjNapsulhIPohnKbBNi4i8Dyv486vl6sDcruIwn/mJuUVNk+cEdlHJrUU2W
-	sMMrjozYh3yPwfbS6Wdmgdntbri03BokSoRVgm3Hlf89u75CbaMKv3knWmVZShmUpe8HVDu4dsN
-	KTepAxyNiLB5QyiBj07g8s9+R4O5FRsQ+bDz15cZhydVlxnRWqB87f/AE+opCHlPYNAQWtAP0kk
-	xTSObgRAGePv6YGV9e4WmbTf7+aEMQs938gIhgGmgfah1KfDV4Nnc+A/Rx0HcE/rb07+yyPGVVr
-	Bvob+HKl/IWa/Ao2LLTb0iydvrNNfdJUnK7GYg6IC3VMSJbdZKCaeRnpWM99ktcEuu+n736USbu
-	rg5CYMl0STTlp4U9BkP1oREpzRqVIZKhQfL3E5rTAHOJ8ZefezMucjdbt2+C3n0XqvqBf4qOG9t
-	oQHO6X7z1hKDw/kH29sZq3yn2gaC0QbTG2uDZqfVvBE=
-X-Received: by 2002:a05:6512:a8e:b0:5c1:5988:d223 with SMTP id 2adb3069b0e04-5c512797f47mr1414646e87.14.1797245042637;
-        Mon, 14 Dec 2026 02:44:02 -0800 (PST)
-Received: from CIDTD-L-P-1505.lan ([31.41.93.217])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bf5a5672sm11337901fa.23.2026.12.14.02.43.59
+        d=1e100.net; s=20260707; t=1797245149; x=1797849949;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Ohn0ZFTJpdMUkDfurPlhMsSLPPIDJcEITlpOwhFlmLE=;
+        b=WWhTbs+fpmhN5KudnSGktjnm8Y+X1Zis8D6/UQ5kFetPYacEDHCFjb/PLXT2IgeC7t
+         Dh8ZCLAq60D8/F90YbxpSDPlGTzTf6nMzcvBB46rghatgkpyI48gzKLKS/tQs1HClD1D
+         fOKtZh5+Gd5KCxqpjR1YfvwcWpGkXSodaMGdv9PEhQwpS9EvpQxdoNZ3d2j7E9e9/M8M
+         lQ4PDjUR4MkK+TQMheASbpoqCjaf/FihTQL5F8jkLEcpXTaveu7qSubEdzzUrAk5cPEx
+         +xpPXaTxzKBdMjvAl33HUjfgOJqEUYrKcPryIB+BWdEo7KsJs8ee4NoJgMpDREMzyoKt
+         njDw==
+X-Forwarded-Encrypted: i=1; AL+hErH3NBg0BnEmA9j+Pc9DO8gLyKgSMDAclRKF2ctVJaXFVKttbQRP76oOm8T6pfiVtj/Cdvo2qMKx4d4v@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZW2V1lY7xcr5QtOC/hPQt77B7VCGNxpi6+uQmWb/EmpTvMkUj
+	lrjNABlVTDvmkxCXYnXyXabyvllesuqUXZdjASUaaTHB3E4sz4fN8CvL84Ja88Admn83nC+l3TQ
+	DS9excZ23736EyVgsyM7OXsyl/HvZWPViSeln4tLMiypAWhvIzRUNC283tUIHNMHZ
+X-Gm-Gg: AZFdTZf+HrWAUXRVq1z3JeVxD/G/LHAzvhi9y0/+OBSA6mwOVKOhc/07zJ6fZp63TZj
+	yB1BQHZorKupKHU/+GWENv18ODjX8jKADrGjMNwKujZ0EjLXrBVE78DxEgnLe3x0aMEfTja9aLE
+	mA6U65czr5cOUo6onruFJ0dwkbiAoaYwafFXB2E1cbbNLHE+mznLFbcQRqDhOXaNAlzEtNesv3M
+	ic6MIwcVxPDNcVrdRaYSojvpQRdqJ37xMOHD+KHHomFhIjJQdQgrk0SiGhp6iho7TMrTrAMue4N
+	suhFoktsmreeGYC9AjquZRk+7+8WtL/5C0xyIKEyOi1+e+lsBHkthgZfr4YW6yIRNKinNALx3oj
+	fR+Vl3Dh5F9O/mudgy1YMYzV+9j0btz6fTJgy+RpolPYJ62OliIjoBzVArJcrpv4lfIHBTnBlWb
+	o6X8qWcZFPbQfISGg7WqvTtq20pUSfqQg0g3ccwSyJgLFPQh0UYw==
+X-Received: by 2002:a05:6a20:c885:b0:3de:b120:bb88 with SMTP id adf61e73a8af0-4233e53c565mr4910227637.2.1797245148767;
+        Mon, 14 Dec 2026 02:45:48 -0800 (PST)
+X-Received: by 2002:a05:6a20:c885:b0:3de:b120:bb88 with SMTP id adf61e73a8af0-4233e53c565mr4910185637.2.1797245148046;
+        Mon, 14 Dec 2026 02:45:48 -0800 (PST)
+Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd84fsm3237735a12.7.2026.12.14.02.45.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:44:00 -0800 (PST)
-From: Artem Martus <artemmartus2012@gmail.com>
-To: Peter Robinson <pbrobinson@gmail.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
-Date: Mon, 14 Dec 2026 12:43:58 +0200
-Message-ID: <20261214104358.138226-1-artemmartus2012@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214102017.132957-1-artemmartus2012@gmail.com>
-References: <20261209153639.727669-1-pbrobinson@gmail.com> <20261214102017.132957-1-artemmartus2012@gmail.com>
+        Mon, 14 Dec 2026 02:45:47 -0800 (PST)
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH v25 0/8] coresight: ctcu: Enable byte-cntr function for TMC
+ ETR
+Date: Mon, 14 Dec 2026 18:45:26 +0800
+Message-Id: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,36 +116,532 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMjIH2sC/43SzU7DMAwH8FeZeiZT7Hxz4j0QhyZxWKWxQttNT
+ NPeHW8H1gOJuESy5fzyV+RLN9M00Nw9by7dRKdhHsYDF2ieNl3a9Yd3EkPmRocSrVQyCDr0cU8
+ inhcS6bBMooyTSEs6ilK8JQvBR1c6vv85URm+7/jrG9e7YV7G6Xx/6wT61v4Py6NCiiS9R0Wm9
+ 2Rfxnnefh37fRo/PrZ8dDf+BGZFgmqShklwzhXQlBWEGmlXJLZJy6TrNaiMANHnGukepEZoko7
+ JkIqypRhTkqyR/kEa6ZqkZxIjZhOktqpXNTI8SIumSQYmfYmxIJJXHiokwi8JILFF8rdwSgUkb
+ YjOm1pKxBUJskkik9Jk7ZOkyMM1Uq1J3yQVk9aVHHK0kdkaqVcktlPeVh2zC5hs1P7Pvbxerz8
+ cNY7TtwMAAA==
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+        Jie Gan <jie.gan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.14.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797245140; l=26291;
+ i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
+ bh=ZfDwYyNMsqyG/WSm/prslvpEAmv5KrxCqCtlXQpyRGc=;
+ b=DQiZquRWAnjrsAPkXm/hFPbIbFpg/qBBlfsVfED84Hmt5xNXNlqeCAIOSLD2cP4xmUHI8onju
+ osd98TgIl45CsXsEVllEam0/EJDihoHQYLF422HHFkjYh0lG5UziYU2
+X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
+ pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
+X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fc8de cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=MqYgYAfUyh8Nv-TUX9YA:9
+ a=6k8Wtjmf8DvpLw8h:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-GUID: 0JsvW9bLDKw0mhBCl2Ql3i_Vg0u0UUM-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfXxZzGkLgArq9g
+ JOK55BeTQTXVkJSHgTrYscYKzuo1r6NVzEXPTMXmzPpGnapBL+KFEMKYbZfIpCgawjNuVsGESse
+ DMja+FduxC3N3qhVef8jk0uuFeAzaMswh6mXkB+Ruwlkiwe12NE5vp8ZCDDR9B1K+spyd8yVQUj
+ Aw7yuwBQ8RqVw4WYPjc9jWudWbq8tHw9UEgQA+KU6WJCN8l4vO6JKfGY1c/FmFugyKmkLGzhQls
+ Ql3GE4EMIG2QV8MWAeYy6su+UNimbDN4Yaq3w+XGq+KzsdM1Gj10arJT1FsF5YolB+Bgyqcb/ts
+ +oaD+NVvEL9pzv0OatS0IMm7cfQg/W1f2uKXG1eT2GmaZ+XTofAKqYZdvUw92G/+gTX3rWvFQkv
+ OfIuU+byd8AOomacti3B5V3Y7Wd78UBe55GxGOXAfeJ+8/3HUIXJTOynsVuGk3D8z9nVoqukzCM
+ SIF1dbqFA3EnvmZFE7A==
+X-Proofpoint-ORIG-GUID: 0JsvW9bLDKw0mhBCl2Ql3i_Vg0u0UUM-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfX6beQFzqd1o8+
+ hROmuydjEKFsfdQ2PA0CuFYwk+bbUMObHq3R6VAtJHW+hZemt+o25ql+gW9N1t95p9V50agjjyt
+ 9tYGPXOdDWkT14xDZ2TjB0c6bkUOcqk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140042
 
-Hi Peter,
+The byte-cntr function provided by the CTCU device is used to count the
+trace data entering the ETR. An interrupt is triggered if the data size
+exceeds the threshold set in the BYTECNTRVAL register. The interrupt
+handler counts the number of triggered interruptions.
 
-On Mon, 14 Dec 2026 12:20:17 +0200, I wrote:
-> - The stock firmware (bootloader 2025/11/27) didn't start the kernel
->   with my CM5 dtb until I set os_check=0 in config.txt. I haven't
->   checked whether the 5B and 500 dtbs are affected too.
+Based on this concept, the irq_cnt can be used to determine whether
+the etr_buf is full. The ETR device will be disabled when the active
+etr_buf is nearly full or a timeout occurs. The nearly full buffer will
+be switched to background after synced. A new buffer will be picked from
+the etr_buf_list, then restart the ETR device.
 
-It looks like the check wants "brcm,bcm2712" in the root compatible.
-With os_check enabled, my CM5 dtb boots once "brcm,bcm2712" is added
-after "brcm,bcm2712-d0", and nothing else in the dtb changed. Without
-it the board doesn't come up and needs a power cycle. The vendor DT on
-this CM5 (D0) has "brcm,bcm2712" as its only SoC compatible.
+The byte-cntr reading functions can access data from the synced and
+deactivated buffer, transferring trace data from the etr_buf to userspace
+without stopping the ETR device.
 
-The D0 5B and 500 dtbs in this series also end in "brcm,bcm2712-d0"
-alone, so I expect the stock firmware to refuse them in the same way,
-but I don't have those boards to check.
+The byte-cntr read operation has integrated with the file node tmc_etr,
+for example:
+/dev/tmc_etr0
+/dev/tmc_etr1
 
-The binding doesn't allow "brcm,bcm2712" after "brcm,bcm2712-d0" at
-the moment. In next-20261211 the only kernel code that matches
-"brcm,bcm2712" but not "brcm,bcm2712-d0" is the broken EL2 virtual
-timer workaround in arm_arch_timer.c. My CM5 doesn't reach it with or
-without the extra string, because bcm2712.dtsi doesn't describe the
-EL2 virtual timer interrupt.
+There are two scenarios for the tmc_etr file node with byte-cntr function:
+1. BYTECNTRVAL register is configured and byte-cntr is enabled -> byte-cntr read
+2. BYTECNTRVAL register is reset or byte-cntr is disabled -> original behavior
 
-Dave, Phil: is the firmware meant to require "brcm,bcm2712" on D0
-boards? If so, should the mainline D0 dts files list it as a fallback,
-or is os_check=0 the intended setting for them?
+Shell commands to enable byte-cntr reading for etr0:
+echo 1 > /sys/bus/coresight/devices/ctcu0/irq_enabled0
+echo 1 > /sys/bus/coresight/devices/tmc_etr0/enable_sink
+echo 1 > /sys/bus/coresight/devices/etm0/enable_source
+cat /dev/tmc_etr0
+
+Reset the flag of the BYTECNTR register for etr0:
+echo 0 > /sys/bus/coresight/devices/ctcu0/irq_enabled0
+
+---
+Changes in v25 - addressing Sashiko comments
+1. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Don't switch the etr_bufs of the CATU mode in
+     tmc_etr_switch_buf_node(), the CATU is only programmed with the
+     etr_buf in use when the path is enabled.
+2. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Check whether a byte-cntr read session is in progress before the
+     sink mode in tmc_read_prepare_byte_cntr(), so that the generic read
+     is rejected with -EBUSY while the etr_buf_list of the session is not
+     set up yet or is already cleaned, even if the trace has stopped.
+   - Don't start the byte-cntr in ctcu_byte_cntr_start() unless the sink
+     is disabled, so a sysfs enable while the sink is used by perf
+     doesn't program the byte-cntr register before the sink enabling
+     fails.
+   - Extend the comment in ctcu_byte_cntr_start() to explain why a
+     byte-cntr read session of the previous trace isn't checked.
+   - Pin the CTCU module while the tmc driver calls the byte-cntr ops, so
+     that unloading it can't free the CTCU device or the ops in use. Add
+     an owner field to tmc_sysfs_ops for the module providing the ops.
+   - Fix the comment of ctcu_platform_remove(), the device is only removed
+     by unloading the module as the bind attributes are suppressed.
+   - Document that concurrent readers of one file descriptor are not
+     supported by the byte-cntr read, as with the generic read.
+   - Update the Date and KernelVersion of the irq_enabled ABI entry to
+     December 2026 and 7.6.
+   - Don't reset the byte-cntr register in ctcu_platform_remove(). No
+     path can be enabled then as it pins the module, so the CTCU may be
+     unpowered, e.g. when the sink was left enabled by a generic read.
+     The register is reset by ctcu_byte_cntr_stop() when the path is
+     disabled.
+   - Don't start the byte-cntr for the CATU buffer mode.
+   - Rename the spinlock of the byte-cntr ops in the tmc driver, and fix
+     some comments.
+- Link to v24: https://lore.kernel.org/r/20261120-enable-byte-cntr-for-ctcu-v24-0-2d792c6b4819@oss.qualcomm.com
+
+Changes in v24
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Allocate all the nodes at once, as their number is known, and the
+     buffers first into a local list, and add the list to the
+     etr_buf_list in one critical section once the state of the sink is
+     checked again, instead of adding every node as it is allocated. The
+     array of the nodes is freed at once when the list is cleaned. The
+     drvdata is not touched on failure, so drop the special handling of
+     the live sysfs_buf when cleaning up.
+   - Don't set up the drvdata->sysfs_buf in tmc_create_etr_buf_list(),
+     it is done by the sink enabling only. The live sysfs_buf is wrapped
+     into the first node and the new nodes are free.
+   - Use a common helper to check the state of the sink and a single
+     exit path, instead of repeating the unlock, kfree and return.
+   - Fail with -EBUSY if the etr_buf_list already exists, as there must
+     be only one owner of the list.
+   - Rename the is_free of the etr_buf_node to free.
+   - Fix a typo in the commit message.
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Remove tmc_etr_reset_sysfs_buf(), __tmc_etr_enable_hw() programs the
+     RRP/RWP/STS.Full for the ETR retaining them, and the other ETRs
+     reset them when disabled.
+   - Rename the is_free of the etr_buf_node to free.
+   - Keep the switched out buffer as the current one if the ETR fails to
+     restart in tmc_etr_switch_buf_node(), as the ETR may retain its
+     pointers, so a later sync matches the hardware.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Drop the buf_node before the etr_buf_list is freed in
+     tmc_read_unprepare_byte_cntr(), so a reader entering while reading
+     is still set can't use the freed node.
+   - Stop the byte-cntr in tmc_read_prepare_byte_cntr() when it can't
+     serve the trace (e.g. the buffer is of the reserved mode) and the
+     generic read is used instead, so the enable flag and the byte-cntr
+     register are not left set if the path is disabled with the generic
+     read still open.
+   - End the byte-cntr reading with -ENODEV in tmc_byte_cntr_get_data()
+     whenever the byte-cntr is stopped while the sink is still running,
+     instead of checking the removing flag, which is not ordered with the
+     enable flag. The generic read can't be used for the unsynced buffer
+     in use.
+   - Start the byte-cntr even if the byte-cntr read of the previous trace
+     is still in progress: the sink can't be enabled while its
+     etr_buf_list exists, and ctcu_byte_cntr_stop() stops the byte-cntr if
+     the enabling of the path fails. A trace enabled while the read is
+     being finished or prepared now gets the byte-cntr.
+- Link to v23: https://lore.kernel.org/r/20261118-enable-byte-cntr-for-ctcu-v23-0-67fd9db6bc0e@oss.qualcomm.com
+
+Changes in v23 - addressing Sashiko comments
+1. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Serialize the readers of tmc_byte_cntr_get_data() with a per-port
+     mutex, so multiple readers of the same file descriptor can't race on
+     the buf_node and cause a NULL pointer dereference.
+   - Don't start byte-cntr for a sink in the reserved buffer mode, as the
+     reserved buffers share one memory region and can't be switched.
+   - Return -EBUSY from read_prepare() when a generic read session is in
+     progress, instead of marking byte-cntr as reading temporarily, which
+     misleads the reader of that session.
+   - Start the byte-cntr function only with the first path of a sink, by
+     checking the mode of the sink, instead of the enable flag. A path
+     enabled later can't start byte-cntr on a running sink, which would
+     otherwise leak the enable flag if the enabling of that path fails.
+   - Reject changing irq_enabled while the byte-cntr function is running,
+     so the generic read can't be forced on an armed byte-cntr. Update the
+     ABI file accordingly.
+   - Disable the byte-cntr IRQ in ctcu_platform_remove() when byte-cntr is
+     running, as ctcu_byte_cntr_stop() skips the register once the enable
+     flag is cleared.
+- Link to v22: https://lore.kernel.org/r/20261110-enable-byte-cntr-for-ctcu-v22-0-05d48c0eb110@oss.qualcomm.com
+
+Changes in v22 - addressing Sashiko comments
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Don't free the live sysfs_buf when tmc_create_etr_buf_list() fails,
+     even if the sink was disabled while the lock was dropped for the
+     allocation. The buffer holds the captured trace data.
+   - Fail with -EINVAL if the wrapped sysfs_buf or a newly allocated
+     buffer is of the reserved mode, as the reserved mode may be selected
+     after the sink was enabled or while the buffers are allocated.
+   - Allocate the buffers of the list with the size of the live sysfs_buf,
+     so all of them match, and match the IRQ threshold, even if the
+     buffer_size was changed after the sink was enabled.
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Don't pick a buffer which is being read when switching, so the ETR
+     can't be restarted into it.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Don't treat a zero-length read as the end of the buffer in
+     tmc_byte_cntr_get_data(), which dropped the unread data.
+   - Don't call the byte-cntr read_unprepare() when closing a generic
+     read session (drvdata->reading is set), so it can't tear down the
+     state of another session or unbalance disable_irq_wake() and
+     module_put().
+   - Return the errors of read_prepare() to open(), except the -EINVAL
+     and -ENODEV which mean byte-cntr is not applicable, instead of
+     falling back to the generic read, which stops the ETR.
+   - Start the byte-cntr function only once for a sink: a path enabled on
+     a running sink keeps the threshold programmed by the first path, and
+     no start while the previous byte-cntr read is still in progress.
+   - Return -ENODEV from tmc_byte_cntr_get_data() when the CTCU device is
+     removed while the sink is still running, instead of reading the
+     buffer in use which is not synced.
+   - Drop the byte-cntr ops after the sessions ended and before the CTCU
+     device is unregistered, instead of when the devres is released.
+     Each device drops its ops user only once.
+   - Make ctcu_byte_cntr_init() return the error of
+     devm_add_action_or_reset() and fail the probe.
+   - Describe in the ABI file when the irq_enabled takes effect.
+- Link to v21: https://lore.kernel.org/r/20261102-enable-byte-cntr-for-ctcu-v21-0-231e069b7853@oss.qualcomm.com
+
+Changes in v21:
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Make the byte-cntr read and the generic sysfs read of the TMC
+     exclusive: tmc_create_etr_buf_list() returns -EBUSY if a generic
+     read is in progress and tmc_read_prepare_etr() returns -EBUSY if the
+     etr_buf_list is not empty.
+   - Wrap the live sysfs_buf into the list only while the sink is enabled
+     in sysfs mode, and keep it in tmc_clean_etr_buf_list() only in that
+     mode, as the sink enable path may reuse or free the sysfs_buf
+     otherwise.
+   - Don't create the list in the reserved buffer mode, as all the
+     etr_buf of this mode share the same reserved region.
+   - Fixed the kernel-doc of struct etr_buf_node and
+     tmc_create_etr_buf_list().
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf (new):
+   - Move the buffer switch out of the byte-cntr patch to a TMC helper,
+     which stops the ETR, swaps the etr_buf and restarts the ETR in one
+     critical section. The switch was done in three separate critical
+     sections before, so tmc_disable_etr_sink() could run in between and
+     leave drvdata->etr_buf out of sync with the hardware.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed the drain of the last etr_buf after the trace is stopped:
+     tmc_etr_get_sysfs_trace() falls back to the generic read when
+     byte-cntr has no more data (v20 returned EOF and lost the last
+     etr_buf). Other results of the byte-cntr read, such as the one of a
+     signal, are returned as they are.
+   - Program and reset the byte-cntr register when the path is enabled
+     and disabled, instead of in the read prepare/unprepare. The CTCU may
+     be powered off once the trace path is released, and accessing its
+     register from the read unprepare, which runs when the file is
+     closed after the trace is stopped, hangs the bus.
+   - Serialise the CTCU register programming with the ATID programming
+     with drvdata->spin_lock, as both unlock and lock the same register.
+   - Fixed the use-after-free of the byte-cntr data between
+     ctcu_platform_remove() and the read unprepare: the remove waits for
+     a completion which is the last access of the read unprepare, and a
+     new path can't start byte-cntr once the device is being removed.
+   - Wake up the blocked reader once the byte-cntr is stopped, instead of
+     waiting for the timeout.
+   - Start byte-cntr in ctcu_enable() only in sysfs mode and after the
+     trace ID is set.
+   - Check the interrupt returned by of_irq_get() against 0.
+   - Report the interrupt overwrite of the etr_buf which is handed over
+     for reading, instead of the one which is tracing.
+   - Make byte_cntr_sysfs_ops static and fixed the kernel-doc of the
+     structs in coresight-ctcu.h.
+   - Count the byte-cntr interrupts since the trace is started, and not reset
+     the count when the read session starts, so the first etr_buf is switched
+     at the right fill level for a reader which opens after the trace started.
+   - Ignore the ports which are not initialized by ctcu_byte_cntr_init().
+   - Updated the commit message.
+- Link to v20: https://lore.kernel.org/r/20261030-enable-byte-cntr-for-ctcu-v20-0-bd5c3ac9f916@oss.qualcomm.com
+
+Changes in v20:
+1. coresight: core: refactor ctcu_get_active_port and make it generic:
+   - Check the port number returned by coresight_get_in_port() against
+     ETR_MAX_NUM in ctcu_set_etr_traceid() to avoid an out-of-bounds
+     access of the per-port arrays with a bad DT port number.
+2. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Take drvdata->sysfs_buf and add the first node to etr_buf_list in
+     one critical section, and do all etr_buf_list updates (add and
+     delete) with drvdata->spinlock held.
+   - Return -EBUSY from tmc_etr_get_sysfs_buffer() while etr_buf_list is
+     not empty, so the ETR sink enable path cannot free or replace a
+     buffer that is still owned by the list during a byte-cntr session.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed a NULL pointer dereference in ctcu_get_byte_cntr() when the
+     opened ETR is not connected to a CTCU device, since the byte-cntr
+     sysfs ops are global to all the TMC ETRs.
+   - Fixed the sysfs read fallback: tmc_byte_cntr_get_data() now returns
+     -EINVAL unless a byte-cntr read session is active, and
+     tmc_etr_get_sysfs_trace() falls back to the generic read only for
+     -EINVAL. Errors and EOF of the byte-cntr read are returned as-is
+     instead of reading the live buffer.
+   - Fixed a race between the buffer switch and the sink disable path:
+     tmc_etr_enable_disable_hw() now checks the sink mode with
+     drvdata->spinlock held, so the ETR is not restarted after the sink
+     has been disabled.
+   - tmc_read_prepare_byte_cntr(): check irq_enabled with the
+     byte_cntr_data->spin_lock held, and clear reading under the lock
+     and wake up the waiter on the buffer list allocation failure path.
+   - Pin the module with try_module_get() for the duration of a byte-cntr
+     read session, so unloading the module fails with -EBUSY instead of
+     blocking in ctcu_platform_remove(). Documented that a manual unbind
+     still waits for the tmc_etr file to be closed.
+   - Dropped IRQF_SHARED from the byte-cntr interrupt: the handler does
+     not check the interrupt source.
+   - Read curr_buf with drvdata->spinlock held and handle a missing
+     current node in ctcu_byte_cntr_switch_buffer().
+   - Initialize the lock and waitqueue of every port before requesting
+     its interrupt, skip the ports without a registered IRQ in
+     ctcu_platform_remove(), and only expose irq_enabled for the ports
+     with a registered IRQ.
+   - Refcount the byte-cntr sysfs ops registration across CTCU devices
+     with a devm action, so removing one CTCU no longer disables
+     byte-cntr for the others. Replaced the single-CTCU-instance comment
+     on byte_cntr_sysfs_ops accordingly.
+- Link to v19: https://lore.kernel.org/r/20260625-enable-byte-cntr-for-ctcu-v19-0-8fbbf22e8381@oss.qualcomm.com
+
+Changes in v19:
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Simplified the kernel-doc "Locking:" note on tmc_create_etr_buf_list()
+     and tmc_clean_etr_buf_list() to state only the required contract
+     (caller must guarantee exclusive access to drvdata->etr_buf_list),
+     dropping the over-specific call-path details.
+   - Lock the required code block in create/clean functions.
+2. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed a stale reading-state / double-free when irq_enabled was
+     cleared between prepare and unprepare: the byte-cntr read_unprepare
+     would return an error and tmc_read_unprepare_etr() would fall back
+     to the normal unprepare path, freeing drvdata->sysfs_buf while it
+     was still owned by the byte-cntr buffer list. irq_enabled_store()
+     now returns -EBUSY while byte_cntr_data->reading is set, so the flag
+     can no longer change mid-session, and tmc_read_unprepare_byte_cntr()
+     additionally guards on byte_cntr_data->reading.
+   - Moved enable_irq_wake()/disable_irq_wake() out of the
+     byte_cntr_data->spin_lock critical section in
+     tmc_read_prepare_byte_cntr()/tmc_read_unprepare_byte_cntr().
+     irq_set_irq_wake() may sleep on slow-bus irqchips, so it must not
+     be called under a raw spinlock. The threshold IRQ is already
+     disabled by the in-lock register write before disable_irq_wake() on
+     the unprepare path, so no wake event can race in the gap.
+   - Added a comment on the byte_cntr_sysfs_ops pointer documenting the
+     single-CTCU-instance-per-system assumption.
+- Link to v18: https://lore.kernel.org/r/20260507-enable-byte-cntr-for-ctcu-v18-0-2b2d590463a3@oss.qualcomm.com
+
+Changes in v18:
+1. add a NULL check for the in_conns instance in patch 1.
+2. fix a bug in patch 2: the tmc_alloc_etr_buf never return NULL and the
+   previous check for the return value is incorrect.
+3. add more kernel_doc description for tmc_clean_etr_buf_list function
+   in patch 2
+- Link to v17: https://lore.kernel.org/r/20260421-enable-byte-cntr-for-ctcu-v17-0-9cf36ff55fc0@oss.qualcomm.com
+
+Changes in v17:
+1. fix race issue during allocat buffer.
+2. fix user after free issue observed when remove module.
+- Link to v16: https://lore.kernel.org/r/20260323-enable-byte-cntr-for-ctcu-v16-0-7a413d211b8d@oss.qualcomm.com
+
+Changes in v16:
+1. Remove lock/unlock processes in patch "coresight: tmc: add create/clean
+   functions for etr_buf_list" because we are allocating/freeing memory.
+- Link to v15: https://lore.kernel.org/r/20260313-enable-byte-cntr-for-ctcu-v15-0-1777f14ed319@oss.qualcomm.com
+
+Changes in v15:
+1. add lockdep_assert_held in patch "coresight: tmc: add create/clean
+   functions for etr_buf_list"
+2. optimize tmc_clean_etr_buf_list function
+3. optimize the patch "enable byte-cntr for TMC ETR devices" according
+   to Suzuki's comments
+   - call byte_cntr_sysfs_ops from etr_sysfs_ops
+   - optimize the lock usage in all functions
+   - remove the buf_node parameter in etr_drvdata, move it to
+     byte_cntr_data
+   - move the tmc_reset_sysfs_buf function to tmc-etr.c
+   - add a read flag to struct etr_buf_node to allow updating pos while
+     traversing etr_buf_list during data reads.
+Link to v14: https://lore.kernel.org/r/20260309-enable-byte-cntr-for-ctcu-v14-0-c08823e5a8e6@oss.qualcomm.com
+
+Changes in V14:
+1. Drop the patch: integrate byte-cntr's sysfs_ops with tmc sysfs file_ops
+2. Replace tmc_sysfs_ops with byte_cntr_sysfs_ops in byte_cntr_start
+   function and restore etr_sysfs_ops in byte_cntr_unprepare function.
+3. Remove redundant checks in byte‑cntr functions.
+Link to V13: https://lore.kernel.org/all/20260223-enable-byte-cntr-for-ctcu-v13-0-9cb44178b250@oss.qualcomm.com/
+
+Changes in v13:
+1. initilize the byte_cntr_data->raw_spin_lock before using.
+2. replace kzalloc with kzalloc_obj.
+Link to V12: https://lore.kernel.org/all/20260203-enable-byte-cntr-for-ctcu-v12-0-7bf81b86b70e@oss.qualcomm.com/
+
+Changes in v12:
+1. Add a new function for retrieving the CTCU's coresight_dev instead of
+   refactor the existing function.
+Link to v11: https://lore.kernel.org/r/20260126-enable-byte-cntr-for-ctcu-v11-0-c0af66ba15cf@oss.qualcomm.com
+
+Changes in v11:
+1. Correct the description in patch1 for the function coresight_get_in_port.
+2. Renaming the sysfs_ops to tmc_sysfs_ops per Suzuki's suggestion.
+Link to v10: https://lore.kernel.org/r/20260122-enable-byte-cntr-for-ctcu-v10-0-22978e3c169f@oss.qualcomm.com
+
+Changes in v10:
+1. fix a free memory issue that is reported by robot for patch 2.
+Link to v9: https://lore.kernel.org/r/20251224-enable-byte-cntr-for-ctcu-v9-0-886c4496fed4@oss.qualcomm.com
+
+Changes in v9:
+1. Drop the patch: add a new API to retrieve the helper device
+2. Add a new patch to refactor the tmc_etr_get_catu_device function,
+   making it generic to support all types of helper devices associated with ETR.
+3. Optimizing the code for creating irq_threshold sysfs node.
+4. Remove interrupt-name property and obtain the IRQ based on the
+   in-port number.
+Link to v8: https://lore.kernel.org/r/20251211-enable-byte-cntr-for-ctcu-v8-0-3e12ff313191@oss.qualcomm.com
+
+Changes in V8:
+1. Optimizing the patch 1 and patch 2 according to Suzuki's comments.
+2. Combine the patch 3 and patch 4 together.
+3. Rename the interrupt-name to prevent confusion, for example:etr0->etrirq0.
+Link to V7 - https://lore.kernel.org/all/20251013-enable-byte-cntr-for-ctcu-v7-0-e1e8f41e15dd@oss.qualcomm.com/
+
+Changes in V7:
+1. rebased on tag next-20251010
+2. updated info for sysfs node document
+Link to V6 - https://lore.kernel.org/all/20250908-enable-byte-cntr-for-tmc-v6-0-1db9e621441a@oss.qualcomm.com/
+
+Changes in V6:
+1. rebased on next-20250905.
+2. fixed the issue that the dtsi file has re-named from sa8775p.dtsi to
+   lemans.dtsi.
+3. fixed some minor issues about comments.
+Link to V5 - https://lore.kernel.org/all/20250812083731.549-1-jie.gan@oss.qualcomm.com/
+
+Changes in V5:
+1. Add Mike's reviewed-by tag for patchset 1,2,5.
+2. Remove the function pointer added to helper_ops according to Mike's
+   comment, it also results the patchset has been removed.
+3. Optimizing the paired create/clean functions for etr_buf_list.
+4. Remove the unneeded parameter "reading" from the etr_buf_node.
+Link to V4 - https://lore.kernel.org/all/20250725100806.1157-1-jie.gan@oss.qualcomm.com/
+
+Changes in V4:
+1. Rename the function to coresight_get_in_port_dest regarding to Mike's
+comment (patch 1/10).
+2. Add lock to protect the connections regarding to Mike's comment
+(patch 2/10).
+3. Move all byte-cntr functions to coresight-ctcu-byte-cntr file.
+4. Add tmc_read_ops to wrap all read operations for TMC device.
+5. Add a function in helper_ops to check whether the byte-cntr is
+enabkled.
+6. Call byte-cntr's read_ops if byte-cntr is enabled when reading data
+from the sysfs node.
+Link to V3 resend - https://lore.kernel.org/all/20250714063109.591-1-jie.gan@oss.qualcomm.com/
+
+Changes in V3 resend:
+1. rebased on next-20250711.
+Link to V3 - https://lore.kernel.org/all/20250624060438.7469-1-jie.gan@oss.qualcomm.com/
+
+Changes in V3:
+1. The previous solution has been deprecated.
+2. Add a etr_buf_list to manage allcated etr buffers.
+3. Add a logic to switch buffer for ETR.
+4. Add read functions to read trace data from synced etr buffer.
+Link to V2 - https://lore.kernel.org/all/20250410013330.3609482-1-jie.gan@oss.qualcomm.com/
+
+Changes in V2:
+1. Removed the independent file node /dev/byte_cntr.
+2. Integrated the byte-cntr's file operations with current ETR file
+   node.
+3. Optimized the driver code of the CTCU that associated with byte-cntr.
+4. Add kernel document for the export API tmc_etr_get_rwp_offset.
+5. Optimized the way to read the rwp_offset according to Mike's
+   suggestion.
+6. Removed the dependency of the dts patch.
+Link to V1 - https://lore.kernel.org/all/20250310090407.2069489-1-quic_jiegan@quicinc.com/
+
+Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+
+---
+Jie Gan (8):
+      coresight: core: refactor ctcu_get_active_port and make it generic
+      coresight: tmc: add create/clean functions for etr_buf_list
+      coresight: tmc: add a function to switch the ETR to a free etr_buf
+      coresight: tmc: introduce tmc_sysfs_ops to wrap sysfs read operations
+      coresight: etr: add a new function to retrieve the CTCU device
+      dt-bindings: arm: add an interrupt property for Coresight CTCU
+      coresight: ctcu: enable byte-cntr for TMC ETR devices
+      arm64: dts: qcom: lemans: add interrupts to CTCU device
+
+ .../ABI/testing/sysfs-bus-coresight-devices-ctcu   |  13 +
+ .../bindings/arm/qcom,coresight-ctcu.yaml          |  10 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi               |   3 +
+ drivers/hwtracing/coresight/Makefile               |   2 +-
+ drivers/hwtracing/coresight/coresight-core.c       |  27 ++
+ .../hwtracing/coresight/coresight-ctcu-byte-cntr.c | 499 +++++++++++++++++++++
+ drivers/hwtracing/coresight/coresight-ctcu-core.c  | 197 ++++++--
+ drivers/hwtracing/coresight/coresight-ctcu.h       |  94 +++-
+ drivers/hwtracing/coresight/coresight-priv.h       |   2 +
+ drivers/hwtracing/coresight/coresight-tmc-core.c   |  55 ++-
+ drivers/hwtracing/coresight/coresight-tmc-etr.c    | 426 +++++++++++++++++-
+ drivers/hwtracing/coresight/coresight-tmc.h        |  47 ++
+ 12 files changed, 1297 insertions(+), 78 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260309-enable-byte-cntr-for-ctcu-ff86e6198b7f
 
 Best regards,
-Artem
+-- 
+Jie Gan <jie.gan@oss.qualcomm.com>
+
