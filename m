@@ -1,94 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.65.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797280598;
-	b=W/+Qm/eXrm/hsWXYk5VkE6zw8KJ+BFEB8fbq5cqk7u2vjFtMuYhyr8BzD7FAMX754IN8
-	 q1YXiTdcROAVGrlBS39g1dG77tC0Q4CCAXm+QiJEYLruJxaprPgoQ2TDA+4p+sH7CS2NJ
-	 VypHfpSe6N8/UpHudUEtlArMWs782YOZAxCadz7T5CIZYO6skltq1MG8Sw7XgpwixBi0p
-	 T8/Vpvxt1kYPOCVkx2dnfyVDbXKdqJb1Wd2DsdN7QNV9TjlNivTSzqLP7tlnUj8kXIWiu
-	 Veibcg8/6ZPWUG0CLvxHFcSVH6fzHd9LjIPGlUnOepoSQR5yjuaqzelA09haBlYVlaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280598;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZeSVuKTvLb89hBXnLnDv+eGCnRQbfvO8Xb0RBjUM96E=;
-	b=IoH0k2yrsjHTKrKAtwocR5JrIOUXjYTQDrXm6PeLHrB0zGBwJn0mIUPrtH4U6E1nu1UA
-	 ggsAaTeW69ZwpglO74lwEZyLl8jS4zJAklzX5UFskn0FvjbWAlmQnJM7kzoGafr1ntF+u
-	 JK8yWSVYyIcdHnifBcIvyZ9xJ3TbVp/g/JCmsn867zO8orTZ5CtmEljoPJZj1KvB2+gQA
-	 2ptUCquGqvcaja4rLxpUqaqXjbER1t9JMb9peGh+srWwZpPFQNDlRqoYld8/6SxP5n6tL
-	 Dsv1t/QflUbNlKyQwpjcUSvPnSt3nDyWcrZ12zHMrD2aVWG1KfPID+417iWavyfEQJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mHeA1qM7;
-	arc=fail smtp.remote-ip=52.101.65.23
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011023.outbound.protection.outlook.com [52.101.65.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797280764;
+	b=JB0/4S9sxqCSrkhlbokb83y+K2VK51TSNH5WJ43WOm+7utIoXglbyvzyDLutnv5jw99g
+	 95Ue6WkDKypB40ciMqXdK+OjzvbxTRYgWTiVlcVRKzBTFxjfK1cQqeGWCcHeXtNU9OTFS
+	 rHwmu1qY0KciU7jdN5WUPIyV0ZPLohAlGPB2TbY8MBcBKdmc0sv7BiFQFf+b66U4qjKXK
+	 NLLd8cgTldtnadeVqmvmeVJcZ0yHxNFqSTREWq2HgYdPMYJ2VpnD1fOD0cfjrGms9/llF
+	 Jz3KSVVKQIpEdMaM+G7nN8k1/UYPNip0Li5haOOd8aWIMPd8HM+POAULytx2Rl96BVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
+	b=oJHVv9WzlZVLNpKKUwOIp77484Sm/KI9radSK9VmOJT5hlbki12np8JIFKhQyEI/icxB
+	 9k6QQDO8b5aB1j2MCc9JVcQce3TrIIdJHWo6HWZfAe+yW03AIaJefo9uXE1a7tD7ekwAI
+	 AEPbn1/EPEZC8i0hXz/pOUnXGkNoctkVe3fuouvHeT08HURh0EfyjhhNf2k1XB30sO0c2
+	 80Od6JGQ2UUPqEpyGBjRg19KnzML8SxtRapnFfgbGlt2cG9QJpWrQ/QK7gXF6cu53USCd
+	 837NiGM4xRADFcviP62jgSAZFQbzI9UdX++ow5cSbfrTH1PSkhtBBvM5OvdQsX/KpUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdILQ9nV;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D6D606A31F;
-	Mon, 14 Dec 2026 20:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68D6D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4523F606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4523F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mHeA1qM7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L9YS5LkfEj1/hvW5PUnT+N7YrvnfKy6fm7+CqTTSlNEpBeq4W/onNKa+a/HIyUXnb6fHMTiJPos/knrK0Cb9J9dcyvCuC1v/fdtWhlanv4ytFsvTjagCnbqS0MQwgKAoyafBwYAWAbbYpaFQlDt90jSk3XGh8qyqMQTBl5ylcPeIQqYLEzPdFA/nehBBm9kAxlU1Hc8pbUYfMkF3AtdiK4fyYK34+WSCxi08e7Z6zcGTjdDuVyAlySAmjEkiTiwbt3BfS2IC6ua2Wo+sjsKel0EsCJ3lQX8XnoWhEmEiXNRL+QZEEjDleMuDDVNtkNRFJyICmQHpKVuV4wyWBwWzVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JawjPxef4qgJlssa8jCCm5biJAz+0amEDqBicyxvJZU=;
- b=Juf7rdM1cC679vj3tYjo+96Kq+gJeaOv1jQC8+OkglFQJhAUM896/TlwP3xxCkg/46853ISiYlzYy1QP1qyWui+xO3N/ZwUpEDVVPo6sFrGJ+jrdVHFIXgwU/4kBBEkp9+m0QS/IRAo14LcGti2p0AcKQi86JX6w3BEpHjF3ZF3x5YHqIiDBHHg7YmcNuJVz+wk51L/7l49OPyYtVKlgnWpI9NLMtLmuICfzBIbAOx3mnDFmUddJJsvLA1BH/b5+8fW0RbjStgjfA3WPUEhjaD0lO7e301KIPs47z+EsvG8HaCt4i+McjUHkMN7276+Ue3u6tcgE+60yg6fcUYinpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JawjPxef4qgJlssa8jCCm5biJAz+0amEDqBicyxvJZU=;
- b=mHeA1qM7OerameNPrs/H+iWDq+MfLW3oJQ43UCFim5g8lPC1Z3ujurbiD2twJfdW3aXzydEWe2KEu6FA3SCXY63dUselrUGet+NRM3iiYuEbJ3iwHOI+zodEva4eDEDd9fC4E78JyyMI2WggI9DZK/jYbAOJw/XMD/Tzx+/a5x/MasXSXtsejGDIWBw59/nnX9tSJrT6xjcGghzEAQTYYdHEycvBRmGMQP7aVEhpHrsXSN6FSWbm8ktT8HdKLxtbGT0eUxTvrAe2s/zmw7ur1hzdYTLoHaSWkM6VTs65tECMK00n/eXWsTSgY/XDUhzWorghckFelx9z8pgwXCLWew==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VE1PR04MB7264.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 20:36:31 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 20:36:31 +0000
-Date: Mon, 14 Dec 2026 14:36:25 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sai Sree Kartheek Adivi <s-adivi@ti.com>, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
-	vkoul@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v14 12/20] dmaengine: ti: k3-udma: pin owning module
- while glue clients hold a udma_dev
-Message-ID: <ayBTSb6i5eL51JSx@SMW015318>
-References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-12-016c68ce1fba@ti.com>
- <sashiko-outbox-264549@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-264549@kernel.org>
-X-ClientProxiedBy: CPBP307CA0005.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::8)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdILQ9nV
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd84544573so425455e9.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:39:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797280763; x=1797885563; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
+        b=AdILQ9nVh7a7yS8+HJUVK5hqoEyZCErU4oUKlNUgjfofW4k5dJeUbpeluXxmJ3DtSL
+         3FAGC1GZCqVtvHlkTiBstBDbyoYY1RDWKU6Ug7xV6gJwvq/YxZ6khmKzXpg0k7/IMrcb
+         K1Ui604FcoCr2vMUNuyekuJDOWA8fecqY0W9c6G/BwuWNgYbnnValEly+zjvmsQ4BcOg
+         HlfDzYqOfrc2Q8Wq9wXa2AWJcBntPb0DRUaXzAvs3RunEnXda6B+ILrkR8GecXtL3ZbU
+         QGjcv4UbN163hGoymCn60USh2h7QHMB95XV3lEcvamaz4maiiKEzpl8imZPeRBB9XdPc
+         fuOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280763; x=1797885563;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
+        b=cgvB3KZyzCZf7dKaOJzLCP+o/lhdMSmHRYxvbmnK4vmtTzjW1nhvvbrF19PBbjmXR4
+         LiTdQgkBCLAHmo3LtHtxVMrFR9mEGgOTpF2qB2lt8ScVJVO/URL6I4Hh/rOiFMmFBp0w
+         JGp0vWRnznw+CoC1oys7I9L7RkkoeEBQz9vKhWDFPiyDuM1r9aALDsuCq1SP2qfkjI9F
+         7rAIuGXCggrPkFtH2z86FpuknTVKZBwpmhTKR1rGEJz0U/OHAtUB7MUhxsxXD5iShufu
+         tWXvd5Hx7w2BH8DXVv8VfJ+VJ0riv3/sxnV8QiODeQ2zUnDjapkh3b2m47WwE2NK6WSA
+         bDtA==
+X-Forwarded-Encrypted: i=1; AL+hErFTbKpp5KHIFAPp7xvHLK7ImFQRlysJkXa3Qg6v7JufvWLmd2F6HFJ7rH3/h7PclJQrjz4f22eM4wa1@vger.kernel.org
+X-Gm-Message-State: APuU4Z9faFTCheR9BTNUdGzD/2ut9dm2x0aBG7fj4U2ydIEw/Le3AfiM
+	dYzgDK3CtfjfCJV4t3Opft+BG0YQbYxSJDG5zAFY9CgbVUBxXP7EbGc=
+X-Gm-Gg: AZFdTZc0OufynI4Y8h5Sni5fWwjNCCdE6yLR1SlJolLjOgPJ33rZA8bCCpXfqGVhHjt
+	dfsm0rLwYEcwYk+Dw+Hbyli2PpTQFD3qpg4CCTlPE/ecNhsKeAw3HQDQF2C0zBJHkMHQ+p7dkKK
+	c6gHGckWEDnCqUZDw3TpQqvnaSOyqUDmsdENkKFtdKK7yFcSq5oL0zBgYNL2pFs558zuhzdtKM2
+	un3lJTIyM3208V6e1vTVomiSxHMDeVhrO7XkQPpjwYOnxUpaKyeuFxVTyQiQkhQVX+ZOHm0M+4u
+	ikKPRi/T2Pl6f/vzDXeh1S60V81Hz53SAPsRgob40DbQzukOv2AhRac7ftREuQchq7UWIDMDfFe
+	j9CJwUXci2X8DUGvH7DPPw0fDbSi6TMC+9+92PgvFSaBCI9NGtn+fKuqCdObgVBLWPgdvORP8o1
+	JN41DLF0RVzD62frfnLf4u8qpw9Nt4Crqj0AL8v23apzI8Q7y5WDOxOIjq7nXY8Rqvj19M9QJFw
+	oB/FDaMc5SxgE2AdYoCJ5Vaz4ccBvh2zRmsAN+f87slMCLXrgL/+NbpCtkK6QCtXFmpXoVovuaN
+	s6vdNtZZBSinxqpPi5VVSOJ8xnbJKsh+X8yxlAbq4t+nhUrqsueWnd4FZEERtsBgQYRYPlep
+X-Received: by 2002:a05:600c:8b12:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bc34d2cca6mr152510695e9.12.1797280762559;
+        Mon, 14 Dec 2026 12:39:22 -0800 (PST)
+Received: from gm-5411 ([193.207.92.227])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8ba914e7sm3116865e9.2.2026.12.14.12.39.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:39:22 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: andy.shevchenko@gmail.com
+Cc: brgl@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com,
+	francesco.dolcini@toradex.com,
+	francesco@dolcini.it,
+	gianfranco.mariotti94@gmail.com,
+	krzk+dt@kernel.org,
+	linusw@kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mwalle@kernel.org,
+	robh@kernel.org
+Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and disable burst transfers
+Date: Mon, 14 Dec 2026 21:39:13 +0100
+Message-ID: <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-2-gianfranco.mariotti94@gmail.com> <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,209 +109,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VE1PR04MB7264:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1c9ad4b8-86cd-4ea5-bde7-93d508f75c2e
-request-id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Office365-Filtering-Correlation-Id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|19092799006|22082099003|18002099003|10067099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261102130727099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	cuVpeU5aTIgTRSS/LL1FEVFkav3wEXsLusCjM8pXvVKR87OVe+88oygWqlm3s6rvMgOKbRB+pbeDhmDWUTOoCaInMPO8CTAkel/rKrQqaCLYC/9V40xhjTvq4Ds48MBjvgpOQf0i+RBhI3AF/Dql2gnQQlTjEVtdLG1jbNNUuDDeakjlIeqKbfs6bp6wlYrlZHCI1GuzRz23H0gSAVDjYhUS6awWs0cAaTeLisohum3qwaX2UwQAVddcGf14kUi9tVMdlYi4rDs6ht4SQHtdwZj9qdmhahmvVnBobenMDIo3foDAfAO9RkowgcV9Jvh8fULZpuz0a2eOM4c5F8VgcWjXK9LoTJNz0EwLDHAjQx5Uxkk/11lLHx3U2GHCc8wNMCXc1Esm2BlccxhgHfUJsVeyzIiSfCo2M/XNVuky04KeFAkPl/bfByO7vP3ygudP0iUML2TPZZix5bRtym1LP1vDhbXyhWp8S4sC1801Fv87EFz23YJavsl8AHD94HteRHfUHVufFmL9cHWDjNBafiaIIdQt5aIFE35+8sbOhIve0Evjbe6lloK0naiWRjL8s/fNONknKN3G+XJmg29UxGr6+/jKHKipZrbp6GbP8F0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261102130727099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?GFLLpxnSf1du94o2kzY7XSWLl+hE26uTE2LXKmf3QrfAa8N6oAl3TSQOH1?=
- =?iso-8859-1?Q?tFTcLt8Tkp4oHknL8s15zm2KPrGUXOQZUj7/lD2TIX8ciyC5zYXesXnrOr?=
- =?iso-8859-1?Q?0RDqzu2Ooi+45gaKKDb08n3AAOcyq4iKNhDQPxwLKRraIrIn4QF4Zv2l7W?=
- =?iso-8859-1?Q?NrD8UW6A22XnCxcvYIuzwACe+0UqOnlKb8Wo5E8IW5lx/BYM59Sn17a+zp?=
- =?iso-8859-1?Q?WruU+89WkqEOsU87122zNUjM/5tMhYXJfAEkGLdaLWUn7oIaX6QfyfynCt?=
- =?iso-8859-1?Q?4pMPvErvSya0TNyFhQN5HQEUf1BWW3pKAmOASatHe5LNVYNXc+1Fq4eXA7?=
- =?iso-8859-1?Q?v4gn8Vu1DfygtDAXx/ADPaTtTvhVp+NJ/DfA/2NiRsaKQNhuoKrMeBXQsV?=
- =?iso-8859-1?Q?VAGlxr/J8GdOBYH5hHdoank7rQNGjf+etaqp8le2CkGJMrGImXwnJpHQi0?=
- =?iso-8859-1?Q?SpdznUc/s/H8uFZeI1d9IwuI6QyjALzeOUGkjh5O+CxygytlYYF5uPwISa?=
- =?iso-8859-1?Q?vfaaNsYKYfKlfv3GKYUO39RXdyBc6jJvWKp1vDvJOBGxWuQn9hr2dMWXY6?=
- =?iso-8859-1?Q?IWFE872OGkCKVPGhhpNW643ORtwN6WU00WDk0o2mceGGAckc5UJmmhD/gP?=
- =?iso-8859-1?Q?C6UUVIOQ84NT3wji2Tl0UFbY7tS5fY6xD+j6CYFNqG6rCLhCcyAl6kt408?=
- =?iso-8859-1?Q?gioec/FsEkq4yls21vF66hBBjS+fGlXCoGw+6vHV/dNQrZ4BHxky7Vhqs0?=
- =?iso-8859-1?Q?2vSJe4bqfyWZ3FpTcrhEwzJ5vip/SD/x9pwr0Sw2nk5AmyVEVDF4FLRkKy?=
- =?iso-8859-1?Q?IgwyHFVZ6X8c/Tg2tlMEm6FmTcxVRsfWaVjVEC8P/dTZ4LveVxGXctp+WV?=
- =?iso-8859-1?Q?GycqccANzZZC1tS50Fr3Cqsp1t0oDisTx8HEM78OzeSuCMbC7LddlQUxrT?=
- =?iso-8859-1?Q?4yC4NSj30taTbL8ovYH2S4fL0kNkykPIo7MRN7NtKK1lJtpdzZS17upDLR?=
- =?iso-8859-1?Q?i3guF9grui7gqQOvJqhxm/dTRcW3Z17fIZl5vzXi2R+1f7qI+vWWk+ryf9?=
- =?iso-8859-1?Q?/Fy4XYg5p56ujyI1M8i3yOcFlA3lt5utsQ67vZkOnWD4Fk+n4bT/Pt5cSf?=
- =?iso-8859-1?Q?qWEI+bE8tc+8dKr1dti2fEiitlAZUrtAm8sd7U3pbgGoQ8n+ngsiWJdvZJ?=
- =?iso-8859-1?Q?ra/8ZpeZYKTmIBSIVCLw54xmKg7Jkx+h6vA0d8SDEim5bwkDh0K5eNPHJf?=
- =?iso-8859-1?Q?tqOny7XEppwqQ5SNtEobfOcIzbelwQKZZSpIvsfDVr0JEkbGYjPGiO1/h9?=
- =?iso-8859-1?Q?bZsDnVlCHNHYdL7/RMYPbHsAVhwHqam61qGnReLEg+OqveHy7R6XI9xOhY?=
- =?iso-8859-1?Q?xo6N/t5wah4yAqDa/ojwLa23q+7y8oLq8Xu5VoZMWNXv0PniYgru/98/9C?=
- =?iso-8859-1?Q?FDsvFV3dejEbDMUtx5Qqrp70loTKH1UikM3ibyGCTpT4jAUrerkqs70VIc?=
- =?iso-8859-1?Q?bFAwhnFAOIrtb7NEjO1NUfisWbB9CNeE5iVcuvBWo9DaDe52IDxkU9o/HH?=
- =?iso-8859-1?Q?k2QHjMcjW9Mj9d7WzJs2OVmm4kTz7CRcRzS4JGQicyUZ+N0Rv+tgPY7YyD?=
- =?iso-8859-1?Q?+hvn3O+kFy9msr50s9DRMrRybUfbmSIDmY478QmXTCTHNF6EbJrf4tdqtj?=
- =?iso-8859-1?Q?4I3YCf+keOEu2c1ZfaRoGtSXwaqrKch8EnPIdyRUHHfiaAfLTnmDJrYL0E?=
- =?iso-8859-1?Q?5aIkdF7ySaPjpaZIjgMRN9f4+qgXZf3N4cvD2QXCytXMreykwzFRJhy37N?=
- =?iso-8859-1?Q?IRu34xtuCxyVliO/HWq9dH5zVirHuTt9H7z5LiBs3m3NLHgx54qr?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:36:31.5870
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wWWNTf3AK7CbxLT6ltmVSoqPhh44BG6K3GADGc2gn5fIoS7e/IFsz86t58Kjag2uAspzqA81vWOgDQhb/JNyTORxdFSke4ib6W3LKekXjhM1QFyF52mms6/vvOQUZiZH
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR04MB7264
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 08:33:00PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] dmaengine: ti: k3-udma: race in of_xudma_dev_get() without
->   device_lock()
-> - [Medium] dmaengine: ti: k3-udma-glue: double module_put() on repeated
->   channel release
-> - [Low] dmaengine: ti: k3-udma: dead ddev.owner assignment in
->   udma_probe()
-> --
+Hello Andy,
 
-Please check these problem
+On Mon, Dec 14, 2026 at 07:27:25PM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 14, 2026 at 7:06â€¯PM Gianfranco Mariotti
+> <gianfranco.mariotti94@gmail.com> wrote:
+> >
+> > All valid registers on the FXL6408 are at odd addresses (0x01..0x13),
+> > while all even addresses (0x02..0x12) are marked Reserved in the
+> > datasheet. In addition, the FXL6408 datasheet explicitly states that I2C
+> > burst read and write modes are not supported.
+> >
+> > Currently rd_range and wr_range specify { FXL6408_REG_IO_DIR,
+> > FXL6408_REG_OUTPUT } (0x03..0x05), exposing the reserved register 0x04
+> > and causing REGCACHE_MAPLE to group 0x03..0x05 into a contiguous block
+> > that regcache_sync() attempts to restore with a multi-byte raw I2C write
+> > on resume. Meanwhile, the read/write OUTPUT_HIGH_Z register (0x07) was
+> > omitted from rd_range, and setting num_reg_defaults_raw without
+> > reg_defaults_raw causes regcache_hw_init() to issue raw reads across all
+> > addresses 0x00..0x13 (bypassing rd_table and volatile_table) and to
+> > snapshot pre-existing register values as hardware defaults, which skips
+> > restoring OUTPUT_HIGH_Z on resume if it was already 0 at probe time.
+> 
+> I read this, I saw in the cover letter that you have a real HW, but I
+> still didn't get it. Does any of this (except maybe Hi-Z case) doesn't
+> work or work in an unexpected way?
+> 
+> > List only valid odd registers in rd_range and wr_range, include
+> > FXL6408_REG_OUTPUT_HIGH_Z in rd_range, enable use_single_read and
+> > use_single_write, and drop num_reg_defaults_raw so the Maple cache is
+> > populated on access (priming FXL6408_REG_OUTPUT during probe) and synced
+> > unconditionally on resume.
+> 
+> Yes, yes, but no reason why. Datasheet may list reserved registers and
+> so on, but is it not working?
 
-Frank
->
-> commit 1485198a9ca5f63f6104b4b1778e85909884fc4b
-> Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
->
-> dmaengine: ti: k3-udma: pin owning module while glue clients hold a udma_dev
->
-> This commit sets ud->ddev.owner in udma_probe(), takes a module reference
-> in of_xudma_dev_get() with try_module_get(), and adds xudma_dev_put() to
-> release it when glue clients release TX and RX channels.
->
-> > diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-> > index f10f61a40f914..34b282d9a727a 100644
-> > --- a/drivers/dma/ti/k3-udma-glue.c
-> > +++ b/drivers/dma/ti/k3-udma-glue.c
-> > @@ -466,6 +466,9 @@ void k3_udma_glue_release_tx_chn(struct k3_udma_glue_tx_channel *tx_chn)
-> >  		device_unregister(&tx_chn->common.chan_dev);
-> >  		tx_chn->common.chan_dev.parent = NULL;
-> >  	}
-> > +
-> > +	if (!IS_ERR_OR_NULL(tx_chn->common.udmax))
-> > +		xudma_dev_put(tx_chn->common.udmax);
-> >  }
-> >  EXPORT_SYMBOL_GPL(k3_udma_glue_release_tx_chn);
-> >
-> > @@ -1258,6 +1261,8 @@ void k3_udma_glue_release_rx_chn(struct k3_udma_glue_rx_channel *rx_chn)
-> >  		device_unregister(&rx_chn->common.chan_dev);
-> >  		rx_chn->common.chan_dev.parent = NULL;
-> >  	}
-> > +
-> > +	xudma_dev_put(rx_chn->common.udmax);
-> >  }
-> >  EXPORT_SYMBOL_GPL(k3_udma_glue_release_rx_chn);
->
-> [Severity: Medium]
-> Should common.udmax be set to NULL after xudma_dev_put() in both
-> k3_udma_glue_release_tx_chn() and k3_udma_glue_release_rx_chn()?
->
-> am65_cpsw_nuss_free_rx_chns() releases rx_chn->rx_chn without clearing
-> the pointer.  If am65_cpsw_nuss_update_tx_rx_chns() removes RX channels
-> and returns early on a TX init failure, a later remove or ethtool -L
-> retry calls k3_udma_glue_release_rx_chn() a second time.
->
-> Because rx_chn->common.udmax is still non-NULL, the IS_ERR_OR_NULL()
-> guard at the top of k3_udma_glue_release_rx_chn() is bypassed and
-> module_put() runs twice for a single try_module_get(), underflowing the
-> k3-udma module refcount or dropping another client's pin.
->
-> > diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-private.c
-> > index 44c097fff5ee6..2f40dc1b01a73 100644
-> > --- a/drivers/dma/ti/k3-udma-private.c
-> > +++ b/drivers/dma/ti/k3-udma-private.c
-> > @@ -48,16 +48,35 @@ struct udma_dev *of_xudma_dev_get(struct device_node *np, const char *property)
-> >  	}
-> >
-> >  	ud = platform_get_drvdata(pdev);
-> > -	put_device(&pdev->dev);
-> >  	if (!ud) {
-> > +		put_device(&pdev->dev);
-> >  		pr_debug("UDMA has not been probed\n");
-> >  		return ERR_PTR(-EPROBE_DEFER);
-> >  	}
-> >
-> > +	/*
-> > +	 * Callers keep using ud (via function pointers stored in it, e.g.
-> > +	 * ud->psil_pair) after this call returns, bypassing the dmaengine
-> > +	 * core's own try_module_get() protection. Pin the owning driver's
-> > +	 * module here so it can't be unloaded out from under a live glue
-> > +	 * client; xudma_dev_put() releases it.
-> > +	 */
-> > +	if (!try_module_get(ud->ddev.owner)) {
-> > +		put_device(&pdev->dev);
-> > +		return ERR_PTR(-ENODEV);
-> > +	}
-> > +
-> > +	put_device(&pdev->dev);
-> >  	return ud;
-> >  }
-> >  EXPORT_SYMBOL(of_xudma_dev_get);
->
-> [Severity: Medium]
-> Can of_xudma_dev_get() race with driver unbind and trigger a
-> use-after-free on ud or ud->ddev.owner?
->
-> of_find_device_by_node() only pins struct platform_device; it does not
-> serialize against driver unbind or probe teardown.  Since ud is
-> devm-allocated and device_unbind_cleanup() frees devres before clearing
-> drvdata under device_lock(&pdev->dev), rmmod k3-udma can race with it:
->
-> CPU0                              CPU1
-> of_xudma_dev_get()                rmmod k3-udma
->   of_find_device_by_node()          delete_module()
->   ud = platform_get_drvdata(pdev)     driver_detach()
->                                         device_lock(&pdev->dev)
->                                         device_unbind_cleanup()
->                                           devres_release_all() (frees ud)
->                                           dev_set_drvdata(dev, NULL)
->                                         device_unlock(&pdev->dev)
->                                       free_module()
->   try_module_get(ud->ddev.owner)  <-- use-after-free
->
-> The same missing lock lets of_xudma_dev_get() observe ud and pin the
-> module right before udma_probe() fails in of_dma_controller_register()
-> and frees ud, returning a dangling pointer.
->
-> Holding device_lock(&pdev->dev) across platform_get_drvdata() and
-> try_module_get() would serialize against both paths.
->
-> [ ... ]
->
-> > diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> > index 8a8e2b5e0f473..1df869ecab2cb 100644
-> > --- a/drivers/dma/ti/k3-udma.c
-> > +++ b/drivers/dma/ti/k3-udma.c
-> > @@ -2693,6 +2693,7 @@ static int udma_probe(struct platform_device *pdev)
-> >  	}
-> >
-> >  	ud->ddev.dev = dev;
-> > +	ud->ddev.owner = THIS_MODULE;
-> >  	ud->dev = dev;
-> >  	ud->psil_base = ud->match_data->psil_base;
->
-> [Severity: Low]
-> Is setting ud->ddev.owner needed here?
->
-> dma_async_device_register() unconditionally sets device->owner from
-> device->dev->driver->owner (already THIS_MODULE via
-> module_platform_driver()) before platform_set_drvdata() exposes ud.
->
-> struct dma_device documents @owner as automatically populated by the
-> core, so this assignment (and the corresponding commit message claim) can
-> be dropped.
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com?part=12
+Yes, multi-byte writes actually fail on the hardware with -EIO because
+the chip NACKs after the first data byte:
+
+  # i2ctransfer -f -y 6 w4@0x43 0x03 0x08 0x00 0x08
+  Error: Sending messages failed: Input/output error
+  # i2cget -f -y 6 0x43 0x03
+  0x08
+  # i2cget -f -y 6 0x43 0x05
+  0x00
+
+So when regcache_sync() tries to sync 0x03..0x05 as a block on resume,
+only 0x03 is written and regcache_sync() aborts with -EIO before
+restoring 0x05.
+
+I will include this in the commit message for v3 so the actual failure
+is clear.
+
+Thanks,
+Gianfranco
