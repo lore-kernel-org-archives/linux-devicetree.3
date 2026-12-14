@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264251;
-	b=ogY5uFjl4H2nXfq3SAdqOTjrp2lhfcXtCaMNOr3xX8t73FHFBJQ5VoS4icDUxEiGE/gI
-	 6gRTi6vApTvIougR3RgUZl4QYhuR9Soilt4K6pk1ytWuA6yFlta0rQJuX33DfS00Pj52i
-	 eJtlD9OoLSMh4eGP3ltZsLx2cBINJL+1fURZDq8HtXqUgPv5MN3cxwMtZQ3O3KriuNW74
-	 ALfphJCdyigFQDN3K6Iw/Swd/SgOOnMqBOgC/FDQrr6AhBHE16Zv2Ae62vhqabqMZcsel
-	 9tvLsj2zaLCi3rTIpBUbUL3GPjdvB26aGBXK/DFBXdLjeiZiSjgCBQJz5hzgDNKdihA==
+	t=1797264362;
+	b=4grL2tYWp3NXcdEtcy75lfEL7i/OzlUgvqWgg6mpGsJ6d6xs20Kl2W7CK/H/21zfDGZs
+	 ErBYKuu38scKEuDD3uHQIxerlrdf3mvTC1WmtW0WQSl9kudO0odRRcBTdX3Th0su6CXJN
+	 7T8N4w+/lqQRUTbJEYtTPUzpWByymaSakeh9wj0RatlWjDCafMvP75tt82NQxIkvVZnHG
+	 vx3dGNU6+e2IACadhn+mV+6rQVuaoQsIfXGoQNOGDmMB8wCn4Oq4m5M60p0QbJH3teo6Y
+	 /K8VnUl0o9TLae224aam4BpefyQ4aznCC81gVHgeZtzzxzGZfHczvGUfAUuQWsE18Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264251;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yEeUoMiMaopQKJKa1A60aMrgvb48laJdWQzLg/NmZiE=;
-	b=D98jWgIDthkuGyZ7Ju2mh9EOFypiIwKuQAiKQXCURKXlNjKaATxnYcGRj/ytd9NtnRWR
-	 jIndmic4uWnscuL4yRbTkr2ZAsUrczfh3S9Jtpn1+19Icm4Av9RoLnLJnkHXn17X9q4AD
-	 BD3BebX/wPxKPUTWt4tF5qn7f6yH9MBl+73snDfKGgy0uEN79DdHS36/x5lR5mJJjhTry
-	 lsncvKPRmuf9rY+h7323OuO3YJ0IOBy4oNoC5GB+mi/62UVkirPcNDa9iikdMLMMHypRy
-	 OY7MlKoflh7m+SkxZkLl6hafgaNZZU0dlJHyM2EpJxpDiRpcaXmWQDmNAAjRC2BjRQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264362;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=asMdjLgLv4dq5jXvbPAzxUJXVfh/cXyBtWXDTkn8cS8=;
+	b=AUYnZS6xuE/EaTXwMBHXd8OBBnRQHgbigO8CKsNg00WVAU8C0Zm+Sp32Hu9/Vdq2kwYQ
+	 cJ2I4321GRlio73lErvvJoiZ0bReafWJ2swHoFzjpfCsNml4sHTlHzoqxj9lr9hdNNtIU
+	 g0tj+MpKGsYc4FyfkWtzZbtqoN9bJMR4y07IwsNT+LXbnUo8ji0dDp2G5zZ4ILgGM2fT8
+	 yTi6Hf1iFJZaYtEhV5c+ze+YVm1dJ2n8O3ReuIL8HtO3VFRrN/7TJsDHZmn6J9bGIq2Sq
+	 LrB9Y0PQzIuDfzpV0LccFIHBCCxFUE018OxxW3Ryy72KV5inFKV8J3/xOK1XdFntTpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+cojsV3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A359E606A31D;
-	Mon, 14 Dec 2026 16:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A359E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AB4606A338
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 16:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=qEiCJwnC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797264251; x=1828800251;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=sgUApfSl23lOjbfK0PAdEiw4HB/1BqZXivEBxtbp6t4=;
-  b=qEiCJwnCst3FxaBzk1kn35G+Wkxr8cnDrYATtLxL662UooYItJwx15la
-   Ursy07xh2TiDJp78jWoaLZ8ZTUEV+zWbHB/+P2SfD+IykTRgGGbXkhUHL
-   nXkDeirRCUStNoRI63O0UIA65WDXw6JArkXA3cN9N3SuGdTTG9/R+AHTe
-   TQk4p5fhtQAH2OCvYpL1z+n/rIHqVeO6zjj8QYd7CGaM9lzsGinQ2yE82
-   9MT806pjBxsDyJNY1Gua/Hk4SPnOYL54mqCYNOC+2nUgFvju6eVhJCFDe
-   WDfzIFtRfecR7Ig8TPKp5j+VdY1OMKPUOo1tcMz5BStxinO7gnfIiU7t9
-   g==;
-X-CSE-ConnectionGUID: XUkrVOaXS8Gx2uQ1VTM2+w==
-X-CSE-MsgGUID: ieXS+8ArROyf6/ZsaCJzpA==
-X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
-   d="scan'208";a="299302272"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 09:04:10 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 14 Dec 2026 09:04:09 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 09:04:08 -0700
-Date: Mon, 14 Dec 2026 11:04:05 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Thomas Gleixner <tglx@kernel.org>
-CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
-	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
-	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-Message-ID: <ayATdSkfZEMcJjrb@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <87tsktmhu4.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+cojsV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A67D1F0156D;
+	Mon, 14 Dec 2026 16:06:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264362;
+	bh=asMdjLgLv4dq5jXvbPAzxUJXVfh/cXyBtWXDTkn8cS8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R+cojsV3Iyf1g9RgCWvsJJ2hr9ztxxtD75iTZ4E0W47NrphcRD7rHCZJmdsbd3vrs
+	 sX5xBWLcvds5Rsl2y48+sD85NHHvun4tiIkLaz+Lid2IuG15wEg/233PDK5SWUAGeK
+	 rUY0i9qXnloMQWF1d96qUAyhPZ9+qIQRpra4jzkIz3KerTmtznMCT1FoNRMUay4g8B
+	 YkG4vdg5UmhpxiO2YJa333d8IX8vClK+3sWCxK6s842EkM/k3EPXPrCVsQEchdsIM+
+	 6at2mKPKnfo2FwrQ745G5H7II/tzAMrj0Dpwu0oUJ0NMBpxggAHzvHi5hufaCvgOZL
+	 0AG5RVMGmEeSw==
+Message-ID: <sashiko-outbox-268960@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 5/6] firmware: smccc: lfa: Register DT interrupt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andre Przywara" <andre.przywara@arm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214150734.984329-6-andre.przywara@arm.com>
+References: <20261214150734.984329-1-andre.przywara@arm.com>
+ <20261214150734.984329-6-andre.przywara@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,27 +60,192 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <87tsktmhu4.ffs@fw13>
+Date: Mon, 14 Dec 2026 16:06:01 +0000
 
-On Fri, Dec 04, 2026 at 12:00:03PM +0100, Thomas Gleixner wrote:
-> On Tue, Dec 01 2026 at 11:06, Charles Perry wrote:
-> > All source interrupts in a subsystem share a single APLIC line, so their
-> > affinity cannot be set individually. The driver therefore registers a
-> > regular IRQ handler rather than a chained handler. This lets userspace set
-> > the affinity of the parent NVM interrupt, which then applies to all the
-> > sources behind it.
-> 
-> I just read this again when answering and noticed that I forgot to
-> comment on this in the initial review.
-> 
-> You might have a look at generic_handle_demux_domain_irq(), which allows
-> you to set the affinity of the demultiplexed interrupts individually.
-> 
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] smccc: lfa: lfa_register_dt() drops -EPROBE_DEFER and IRQ
+  errors
+- [Medium] smccc: lfa: lfa_register_dt() ignores disabled DT node status
+- [Medium] smccc: lfa: lfa_smccc_remove() does not reset lfa_irq to 0
+- [Medium] smccc: lfa: partial allocation leak in
+  activate_pending_components()
+- [Medium] smccc: lfa: data race on activation_pending across sysfs and
+  IRQ
+- [Medium] smccc: lfa: unserialized prime/activate sequence between IRQ
+  and sysfs
+- [Low] smccc: lfa: NULL devname passed to request_threaded_irq()
+--
 
-Ok, thanks. I'll add that in V3.
+commit fdd7cc93d18390913798f2ce40454c0a8b4eaed5
+Author: Andre Przywara <andre.przywara@arm.com>
 
--- 
-Thanks,
-Charles
+firmware: smccc: lfa: Register DT interrupt
+
+This commit adds devicetree support to the Arm Live Firmware Activation
+driver by locating an "arm,lfa" node and registering its interrupt to
+trigger pending firmware component activation.
+
+> diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa=
+_fw.c
+> index 067747c3a320c..4951e28bfd4fd 100644
+> --- a/drivers/firmware/smccc/lfa_fw.c
+> +++ b/drivers/firmware/smccc/lfa_fw.c
+
+[ ... ]
+
+> @@ -1074,6 +1078,37 @@ static void lfa_remove_acpi(struct device *dev)
+>  }
+>  #endif
+> =20
+> +static irqreturn_t lfa_irq_handler_thread(int irq, void *dev_id)
+> +{
+> +	activate_pending_components();
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Can activate_pending_components() leak all_comps or need_uevent on a
+partial allocation failure?
+
+drivers/firmware/smccc/lfa_fw.c:activate_pending_components() {
+	...
+	all_comps =3D kmalloc_array(list_count_nodes(&lfa_kset->list),
+				  sizeof(*all_comps), GFP_NOWAIT);
+	need_uevent =3D kmalloc_array(list_count_nodes(&lfa_kset->list),
+				    sizeof(bool), GFP_NOWAIT);
+	if (!all_comps || !need_uevent) {
+		spin_unlock(&lfa_kset->list_lock);
+		up_read(&smc_lock);
+		pr_warn("automatic activation failed: -ENOMEM\n");
+		return;
+	}
+	...
+}
+
+Under memory pressure, if one of these GFP_NOWAIT allocations succeeds and
+the other fails, the function returns without calling kfree() on the
+buffer that succeeded.
+
+[Severity: Medium]
+Can concurrent sysfs reads race with activate_pending_components() on
+comp->activation_pending and comp->pending_version?
+
+pending_version_show() drops smc_lock before updating those fields with no
+lock held, and activation_pending_show() reads comp->activation_pending
+unlocked and updates it without lfa_kset->list_lock:
+
+CPU0                                  CPU1
+                                      pending_version_show()
+                                        down_read(&smc_lock)
+                                        arm_smccc_1_2_invoke(...)
+                                        up_read(&smc_lock)
+activate_fw_component()
+  ...
+  update_component_flags()
+    comp->activation_pending =3D false
+    comp->pending_version =3D 0
+                                        comp->activation_pending =3D true
+                                        comp->pending_version =3D regs.a5
+                                          <-- stale overwrite
+
+When the next DT interrupt runs activate_pending_components(), it sees
+before =3D=3D true and skips emitting KOBJ_CHANGE for that component.
+
+[Severity: Medium]
+Is there anything serializing prime_fw_component() and
+activate_fw_component() between lfa_irq_handler_thread() and
+activate_store()?
+
+prime_fw_component() only holds down_read(&smc_lock) around each
+ARM_SMCCC_LFA_PRIME call and drops it while sleeping and before returning:
+
+CPU0                                  CPU1
+lfa_irq_handler_thread()
+  activate_pending_components()
+    prime_fw_component()
+      LFA_PRIME -> LFA_PRIME_CALL_AGAIN
+      prime_pending =3D true
+      msleep_interruptible(...)
+                                      activate_store()
+                                        prime_fw_component() -> 0
+                                        activate_fw_component()
+      LFA_PRIME -> busy/error
+      lfa_cancel(comp)                <-- cancels CPU1's activation
+
+Serializing the prime-and-activate sequence with a mutex would prevent
+concurrent automatic and manual activations from interfering in EL3.
+
+> +
+> +static int lfa_register_dt(struct device *dev)
+> +{
+> +	struct device_node *np;
+> +	int ret;
+> +
+> +	np =3D of_find_compatible_node(NULL, NULL, "arm,lfa");
+> +	if (!np)
+> +		return -ENODEV;
+
+[Severity: Medium]
+Should this check of_device_is_available(np) before using the node?
+
+of_find_compatible_node() matches nodes regardless of their status
+property.  If a board devicetree marks an "arm,lfa" node from a SoC dtsi
+as status =3D "disabled", lfa_register_dt() will still map and enable its
+interrupt, and will not skip past it to an enabled node.
+
+> +
+> +	lfa_irq =3D irq_of_parse_and_map(np, 0);
+> +	of_node_put(np);
+> +	if (!lfa_irq)
+> +		return -ENODEV;
+
+[Severity: Medium]
+Does irq_of_parse_and_map() lose -EPROBE_DEFER and interrupt parsing
+errors here?
+
+irq_of_parse_and_map() returns 0 both when the interrupt parent domain has
+not probed yet and when the interrupts property is invalid.  Converting 0
+to -ENODEV causes lfa_smccc_probe() to treat the failure as an absent
+optional node, so the driver finishes probing without registering the
+interrupt instead of deferring or reporting the error.
+
+Using of_irq_get(np, 0) and propagating negative errors would preserve
+-EPROBE_DEFER and report DT interrupt setup failures.
+
+> +
+> +	ret =3D request_threaded_irq(lfa_irq, NULL, lfa_irq_handler_thread,
+> +				   IRQF_ONESHOT, NULL, NULL);
+
+[Severity: Low]
+Should dev_name(dev) or DRIVER_NAME be passed as devname instead of NULL?
+
+Leaving action->name NULL names the IRQ thread "irq/<N>-(null)", prints
+"(null)" in /proc/interrupts and /sys/kernel/irq/<N>/actions, and skips
+creating /proc/irq/<N>/<name>.
+
+[ ... ]
+
+> @@ -1171,6 +1210,10 @@ static void lfa_smccc_remove(struct arm_smccc_devi=
+ce *sdev)
+>  {
+>  	if (!acpi_disabled)
+>  		lfa_remove_acpi(&sdev->dev);
+> +	if (lfa_irq) {
+> +		free_irq(lfa_irq, NULL);
+> +		irq_dispose_mapping(lfa_irq);
+> +	}
+
+[Severity: Medium]
+Should lfa_smccc_remove() reset lfa_irq to 0 after disposing the mapping?
+
+smccc_lfa_driver does not set suppress_bind_attrs, so sysfs unbind/rebind
+retains the static lfa_irq value.  If the driver is rebound when no
+"arm,lfa" node is present, lfa_register_dt() returns -ENODEV without
+clearing lfa_irq, lfa_smccc_probe() succeeds, and the next remove calls
+free_irq() and irq_dispose_mapping() on the stale virq again.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150734.9843=
+29-1-andre.przywara@arm.com?part=3D5
