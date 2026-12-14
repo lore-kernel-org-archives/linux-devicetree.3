@@ -1,87 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255422;
-	b=i/EMUSCoEfoKdJI3cq0QU+7WwIKUZ0rrKDEj/li/OuiwUvqtGbT2r/ENK+iiqYP+0X0d
-	 bDcVKswFdt3A6iBlWWmxaqdSL/KU2sv4Nc2Lmk2JT/b/HDHogDXlzLiw3b72bi98J8gfb
-	 zQCYznEtku9+poYzM04Iyg2G3FRRBGhRyIm8Rjf3ywJyMW0D4PdYHRxWH1FG6TLDxWDlj
-	 KwQmDwwq7H86LjdDuXODlORNz+Nn34n87Cpyxj4pAwQsiz7nk7tq9tD5prwRZzZfW6Ozu
-	 umD/A72Zw6WJgl24WFyYDWGgFIuKwBTtjivacZsZarhm3XScvonP7jRG8wI4AwKSZIg==
+	t=1797255436;
+	b=0HXgQY9MIUc1s3W+0k1oyUKiW0+iPTPgda+MLa6EZWgdBo1SuVcOpn7q3KWz0hufpSX9
+	 4VDeiNAeMBLvU1WWP1KZGZWv9qHpLvSnGJSsvjy7xIbD1ceGofxBwCLR3hqqQCduwZEK6
+	 MeUDdHe7P0mmVZDRNXM8l9fYLvbFuG5XoBYxCRPF1i9TJJKgtSxw2lJmycSphjbDczPRy
+	 OGMwtf8CUuyk7SSfT+v28SaLMUB6QL77ZgDM3oXFRoYZNFgBBAavLggBIexTioKBl6Zu/
+	 +9CKTXxxMjHN5B1Fk8G4NrpeUhlfeyuYUqJqWzWSh9KPIF2xDU/a32mjTOyOWght31g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-	b=vdk9L9ftmndDOlooSBhDkDlxHNDcPuCg7E2rP91PpDxZMIM0mEdvBPaCzY6V68OV7pik
-	 IlHN8oTZC38YVr5ukNvs+rDF4A5Upy+c+z5tZOBRBUJldcd1oE3izKL1pEBUQcl4ft4Xc
-	 mcJuLUpcr968oWfG9dldoebv4kgmnGtDpQ5nhoSPnsDKS58xMZfp6qqnxLiVZIuUgL8yF
-	 xpymyXlmX5nw+V7FclMW9v+CA+6yVjSZ1d/UUS0EbKUAC4TWvba/JF2V8gm2YIdpbIR66
-	 7XTfre8fu54MRydKVgGmyokzBqXgOIIsXlxQ27rRSQDuhAIrkgYr/m1ybxi+hKETdRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=T+pv5SxddygZXTooBJ4Os4SyCoZ0nP0J9QhGCHEAkDg=;
+	b=eiLJb1Y5tIfVQ4/5hcqbc+3FbMbXfhtf8Z6un9kziziIfGzBUkJBDdU1CkcOSWgJnqye
+	 FYS82kEB5G4MaZgUHkg3dn9MX/qCJuoaqYxHlc+q1GbPUDypIVQ0bMU0Oud3+QdVs9r9a
+	 6YzVxwkMengibXlykNzCr1KoGqfv79IKPtWK1ZX9H8VfIz0+QbqpuYL0oN6Z96UmmGmOi
+	 1ewJo4CBQsJZc9pxBW2ktqtIaQUVvBB1wOqHILY32Vy3Z+RzHu61JwJTe6atnqgCQOwdd
+	 79zuQBJMzzJa0p/IyrxX5hUrHZsYzyzqEqvRL+k11iCyom2IjZrndrZn4uUTySxNOFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A74606A330;
-	Mon, 14 Dec 2026 13:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A74606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56F5606A31D;
+	Mon, 14 Dec 2026 13:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255422; x=1828791422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
-   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
-   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
-   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
-   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
-   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
-   A==;
-X-CSE-ConnectionGUID: c4OpxoCuSGWFMstYbgguig==
-X-CSE-MsgGUID: 8rjRGPFKQr6wm7ZITDBZZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350795"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6350795"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
-X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
-X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16431712"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd6E6-00000000GqR-2qjI;
-	Mon, 14 Dec 2026 13:36:26 +0000
-Date: Mon, 14 Dec 2026 21:36:22 +0800
-From: kernel test robot <lkp@intel.com>
-To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
-	Dipinder Chhabra <dipinder_chhabra@dell.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Tristram Ha <tristram.ha@microchip.com>
-Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
- transport
-Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
-References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WjZ7ur0z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797255434;
+	bh=G6797o3TI6IthFLlIunmGzXeeb3hLG61Kz4vxLNepUs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=WjZ7ur0z/OKVqHPwDPjfCgjsM0jKNFucXOjHnV4GIVEpcnzJSKEk9mxPz+eii9M92
+	 9yB5y9NmwjH9pMsCyyuK1d+y/VhpOrSjIl9R6T6FOEU0oSvXg8WgGc0wFnnyOll008
+	 msAVjQh+gbwt7ZSF1CBvpYC4ExNBuWzdyctsZcqMH9ZJb4Hf2GEN56oCE4a0tSEj9+
+	 TqjOHD/BNwYeN7HIBUsYtVv8jjemE5mIe2cOx2A9YtWECaWtyTwNM3DJeGIwmFsEEW
+	 9O09rQYKK/pQ6z20/BA4YfLIJdcSBJw6FUII1qK26DzWSFZdjavJnq8wX6NQojq1Ll
+	 nrHu9aYMzD52Q==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B3C5917E03CA;
+	Mon, 14 Dec 2026 14:37:13 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: lgirdwood@gmail.com
+Cc: broonie@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH v14 0/2] Add support for MediaTek MT6373 SPMI PMIC regulators
+Date: Mon, 14 Dec 2026 14:37:08 +0100
+Message-ID: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,148 +74,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Changes in v14:
+ - Removed unused variable leftover
+ - Fixed VMCH EINT polarity disguised as pulldown (after rechecking,
+   that was not controlling regulator pulldown, but only polarity of
+   the eint)
+ - Added missing MODULE_DEVICE_TABLE (oops..)
+ - Removed ULP mode support from both driver and binding (not enough
+   info to actually implement that, and it actually was a development
+   leftover)
+ - Added missing IRQ_DOMAIN selection in Kconfig for REGULATOR_MT6373
+ - Fixed set_ocp rejection error value, now using -EOPNOTSUPP
 
-kernel test robot noticed the following build warnings:
+Changes in v13:
+ - Fixed minor typos in various descriptions in the binding
+ - Added vrf18-aif, vrfio18-aif to vs1-ldo1-supply description text
+ - Migrated to use the (finally) newly introduced SPMI subdev helpers
+ - Fixed the commit description to indicate the correct number of LDOs
+ - Reworked the VMCH EINT regulator handling to avoid race conditions
+   during enablement or disablement and to handle pulldown/pullup
+ - Added locking for operations requiring unlocking/relocking with an
+   unlock key
+ - Fixed error path for mt6373_irq_remove devm action, as it would
+   previously call irq_dispose_mapping() twice
+ - Rewritten overcurrent interrupt handling to use the API provided
+   regulator_irq_helper with REGULATOR_OVER_CURRENT, which allowed to
+   also remove the custom interrupt handling and delayed_work (which
+   needed fixes anyway, but then now the helper resolved that in a
+   nifty and simple way)
+ - Fixed regmap_bulk_write() call to explicitly use the number of 
+   registers to write to instead of a sizeof(buf).
 
-[auto build test WARNING on net-next/main]
+This adds support for the regulators found in the MediaTek MT6373
+SPMI PMIC, used in board designs featuring the MediaTek MT8196
+Chromebook platform, MT6991 Dimensity 9400 Smartphone platforms,
+and the MT8894 Genio Pro 5100 AIoT platforms.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
-patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
+This series was split from the previous one that was sent (way too
+many) months ago as
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
+[PATCH PARTIAL-RESEND v12 0/5] Add support MT6316/6363/MT6373 PMICs regulators and MFD
+https://lore.kernel.org/all/20260511101355.122478-1-angelogioacchino.delregno@collabora.com/
 
-All warnings (new ones prefixed by >>):
+...and hence getting versioned as "v13".
 
->> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         |              ^
-   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         | ^
-         | static 
-   7 warnings generated.
+For the history between v1 and v12, please look at the cover letter
+of the previous submission, which included both the MFD driver and
+the regulator driver for MT6373 regulators.
 
+AngeloGioacchino Del Regno (2):
+  dt-bindings: regulator: Document MediaTek MT6373 PMIC Regulators
+  regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
 
-vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
-
-   199	
-   200	VISIBLE_IF_KUNIT
- > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-   202	{
-   203		switch (width) {
-   204		case 8:
-   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
-   206		case 16:
-   207			value &= 0xffff;
-   208			if (!(reg & 2))
-   209				value <<= (reg & 1) ? 8 : 16;
-   210			return value;
-   211		default:
-   212			return value;
-   213		}
-   214	}
-   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
-   216	
-   217	VISIBLE_IF_KUNIT
- > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-   219	{
-   220		switch (width) {
-   221		case 8:
-   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
-   223		case 16:
-   224			if (!(reg & 2))
-   225				value >>= (reg & 1) ? 8 : 16;
-   226			return value & 0xffff;
-   227		default:
-   228			return value;
-   229		}
-   230	}
-   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
-   232	
-   233	VISIBLE_IF_KUNIT
- > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-   235	{
-   236		return (operation << KSZ_IBA_CMD_SHIFT) |
-   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
-   238	}
-   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
-   240	
-   241	VISIBLE_IF_KUNIT
- > 242	unsigned int ksz_iba_attempts(unsigned int operation)
-   243	{
-   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
-   245	}
-   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
-   247	
-   248	VISIBLE_IF_KUNIT
- > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-   250	{
-   251		if (!(control & SW_IBA_ENABLE))
-   252			return -ENODEV;
-   253	
-   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
-   255			return -EINVAL;
-   256	
-   257		return 0;
-   258	}
-   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
-   260	
+ .../regulator/mediatek,mt6373-regulator.yaml  | 130 +++
+ drivers/regulator/Kconfig                     |  11 +
+ drivers/regulator/Makefile                    |   1 +
+ drivers/regulator/mt6373-regulator.c          | 762 ++++++++++++++++++
+ include/linux/regulator/mt6373-regulator.h    | 155 ++++
+ 5 files changed, 1059 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
+ create mode 100644 drivers/regulator/mt6373-regulator.c
+ create mode 100644 include/linux/regulator/mt6373-regulator.h
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
