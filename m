@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254045;
-	b=dvI7d/beE3SY6Hlqyu8Eoa8V2DK9J/lZ0NJSpfMibPfR32zxRKioWNI7+F6WFBQ51lL/
-	 sR7vBkMPvwj4OOPwjvSEs0o6Drs/FE7dtqm8XYU7HZgaoHcpwfFSOK2xGuGwcdHtuPV4X
-	 e8fQNFOn/cnZkzfDYS1bpi2ZRGAYo8sDgYvgyjEkjF0aBxsmmInYhuPASEr0c5mtACqNc
-	 5cmDwpKMwjrsFYat/jl+EIrHDlaF0NuXvWilEUfdIo4QnI4dd2tOmbTMkC9yBExA1CZae
-	 E/fcwTcXQo8nnyb3x7DTKXCnBBI9mHyBuVIa76cmuTtD+bXya2GAZR8HaP3mEEi7MAg==
+	t=1797254245;
+	b=a/yu1Wfv3oK6SyTQ4ngE3udtJZKIeziXPCLG3KhoK+jrOP1diwKjcPf4199wkyaVD5E/
+	 pZTCC3u/ws5PtPCubIGSMBJchVtjxNS0DQ/+WtSFGBmIDHT0TNte40ieGcfd0IC7F4NIs
+	 dsd4hSHDQvGutQUieRXxKSdEVLyjx/s7xvhE4xqjhYyx4tVLMzjUyNbV62KppMv/LZ5ca
+	 w6DIZkCQlE+wjs7P3CxpbKgAoGI3KNsENNxlXvYBsdcuFzPTuDQGHCixs7lvjENi8dsox
+	 aVcgPSLW48LUpvoBP8ji+pyeXDNGSDjMTyKbn/W2J246Npt/I4tQhYCcvWsrLmCY8JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254245;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sUQ9x3GzVF6z2WugcYMSWP9mrvTGnYKA2t9LcMJklmE=;
-	b=xKsS1mRd6JYltf3mC8GJvNV4nP3/2og/k3rYNLs5EW/tahJlcjxrfmcZIXo+aZcK1twZ
-	 1ZMOyl7+Hi2mwEqt2KqI5B2Y+yKpWhURHZ/b2Fx/6DtkiXnz6bSTS4xeggM98tdUFpZOq
-	 tykuc64VRA1b78q8lPq8k25oXWCnKit4zs63vyjJCrQv5POAbhzH9A+Sfe1qYS6Qz1CZ6
-	 EF8TqzUzGjAw5V05BevTtTXJiZvXDYMmkFcPrPVpNsjuagfjfATkcTvsHUI1M3KTXQfaC
-	 mzooZfguFfwZ4jxbdcasCBR/pSgt7idoOoqCDwY4CjDgX/DpFpzXsdnUIs1Mi3kU9tA==
+	bh=9Sm+4FE2T9i36XA3Xvk1ZXK16H1tQBeHt5+wD1L0VT0=;
+	b=kZC5sMlr4Y400TpIB3jBdtZZtAWEhr3+mT9wDLp2yP4mENjchtfxFPxNjwTV4f206lIn
+	 QIBEKf1ALSiXUm3INEvREmMdI47iKIl1/tq3oxpOiFS3gY/q5CMSZnw8jMc9ia9/Ccr+n
+	 nwVM06/kaQ3yECPdAyliDsoqfL93gOoxCPaxSU8B4Mff+0N399hxoJmoycpCxOSbaRn6y
+	 DofhzToZTlxd4zI81bb3w7PCtyW0XqIidbVW1ZgIXcFBjansq4i/LPkXMag90QbjC9rJp
+	 zlDIvPeJD2w1QMmmYCraRANQiIAEI5giQtedtL8BlMHluHB8PVSphALkElbqBS2LPPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3xRdtee;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mWFi/hAy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2694606A31D;
-	Mon, 14 Dec 2026 13:14:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687EC606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3xRdtee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAAE1F00936;
-	Mon, 14 Dec 2026 13:14:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWFi/hAy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7E981F00936;
+	Mon, 14 Dec 2026 13:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254045;
-	bh=sUQ9x3GzVF6z2WugcYMSWP9mrvTGnYKA2t9LcMJklmE=;
+	s=k20260515; t=1797254245;
+	bh=9Sm+4FE2T9i36XA3Xvk1ZXK16H1tQBeHt5+wD1L0VT0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V3xRdtee9ZCzNVDMnJAtvB7gyJAkIzxJqYUHL640Ih9hVOfag8RFWQxQfjExscda2
-	 WZ+riMdeLTbeAK6RQbNwev5Xm2ECv6UtMghSAR7DjwKXyQmAs3YR7hAMgDTRt4bYqL
-	 hZMKMJnUKmiWqBZ6i+pUu959qUQ+wzJ7TdqpxAdCuYlbC6iMRwh3o2EhtCXk0U+8dn
-	 ls1EyPRvKx+6I+qGMHJO+b3+faGMEjMvgO5XXOJDvUiW2pjVVeW8rFnQ+sKNrbEl8r
-	 gHP2o+D74oDirOi0/IkK02lk08aiDqDYCXMipgc11gVD1nFwac+MiZTWCj7ujSgszg
-	 rh+crQSDsMFUQ==
-Message-ID: <sashiko-outbox-268565@kernel.org>
+	b=mWFi/hAyLH+uWuRnOG0KpuZ1zTCJaWStFpPY9Bi1s9zHJ8o2q6A7C5j9NKp7ON75E
+	 Nm8ixbwzRXD5ZI//qvHIzezWmvpccr0Cxj9FNttA/VKtehtPrM8Umh/zyteRvgb6SF
+	 AkjMhUaXGnd6YMsshXQ+VDjdmXMcFf2FBT8FyeMxwHohhGit/d0TGIVdHSyws76XJA
+	 WjgcF42hg5GQ8Yxx1SfUdLH1TQlrWHkgdZLodM4IL45eU84HjI3xcTr1+g04yNYV/u
+	 YnGhIB/xrwDS2tykJw3WObmB312OXwWEcIdPdJ7Uqv7Iypdyn8P1WIiosqSJPDjQLT
+	 7KiuVNfvwrrBg==
+Message-ID: <sashiko-outbox-268571@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/3] pwm: atcpit100: Add ATCPIT100 PWM driver
+Subject: Re: [PATCH v5 1/4] dt-bindings: remoteproc: qcom: Add Glymur OOBMSS
+ PAS
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "CL Wang" <cl634@andestech.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214130146.1575633-3-cl634@andestech.com>
-References: <20261214130146.1575633-1-cl634@andestech.com>
- <20261214130146.1575633-3-cl634@andestech.com>
+To: "Anvesh Jain P" <anvesh.p@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-oob-support-glymur-v5-1-7099b03ecc9b@oss.qualcomm.com>
+References: <20261214-oob-support-glymur-v5-0-7099b03ecc9b@oss.qualcomm.com>
+ <20261214-oob-support-glymur-v5-1-7099b03ecc9b@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,109 +61,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:14:04 +0000
+Date: Mon, 14 Dec 2026 13:17:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pwm: atcpit100: atcpit_pwm_apply() may skip disabling active
-  channel
-- [Medium] pwm: atcpit100: register write order in atcpit_pwm_config()
-  causes glitches
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: remoteproc: interrupts listed before clocks in
+  property order
 --
 
-commit 2176840fdc9ae422d5bd5a76325a5b24f7231c62
-Author: Ben Zong-You Xie <ben717@andestech.com>
+commit cf78b951e1f6a0a5ff09a411b7d310ddcf1c0bac
+Author: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
 
-pwm: atcpit100: Add ATCPIT100 PWM driver
+dt-bindings: remoteproc: qcom: Add Glymur OOBMSS PAS
 
-This commit adds a PWM driver for the Andes ATCPIT100 controller, supporting
-four normal-polarity channels with APB and optional external clock sources.
+This commit adds the Device Tree binding schema for the Qualcomm Glymur
+Out-of-Band Management Subsystem (OOBMSS) PAS remoteproc node.
 
-> diff --git a/drivers/pwm/pwm-atcpit100.c b/drivers/pwm/pwm-atcpit100.c
+> diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,glymur-oob=
+mss-pas.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,glymur-oob=
+mss-pas.yaml
 > new file mode 100644
-> index 0000000000000..9df662dffe609
+> index 0000000000000..3aa96d2262f12
 > --- /dev/null
-> +++ b/drivers/pwm/pwm-atcpit100.c
-> @@ -0,0 +1,439 @@
+> +++ b/Documentation/devicetree/bindings/remoteproc/qcom,glymur-oobmss-pas=
+.yaml
+> @@ -0,0 +1,154 @@
 
 [ ... ]
 
-> +	if (!low_cycles) {
-> +		high_cycles =3D min_t(u64, period_cycles, ATCPIT_PWM_CYCLE_MAX);
-> +		low_cycles =3D period_cycles - high_cycles + 1;
-> +	}
+> +  interrupts:
+> +    items:
+> +      - description: Watchdog interrupt
+> +      - description: Fatal interrupt
+> +      - description: Ready interrupt
+> +      - description: Handover interrupt
+> +      - description: Stop acknowledge interrupt
+> +      - description: Pong interrupt
 > +
-> +	/*
-> +	 * With PARK set, a stopped channel outputs high and an enabled one
-> +	 * counts the high phase first, so every period starts high as required
-> +	 * for normal polarity.
-> +	 */
-> +	ctrl |=3D use_pclk ? ATCPIT_PWM_CH_CTRL_CLK : 0;
-> +	ret =3D regmap_update_bits(ap->regmap, ATCPIT_PWM_CH_CTRL(channel),
-> +				 ATCPIT_PWM_CH_CTRL_MASK, ctrl);
-> +	if (ret)
-> +		return ret;
+> +  interrupt-names:
+> +    items:
+> +      - const: wdog
+> +      - const: fatal
+> +      - const: ready
+> +      - const: handover
+> +      - const: stop-ack
+> +      - const: pong
 > +
-> +	reload =3D FIELD_PREP(ATCPIT_PWM_CH_RELOAD_HIGH, high_cycles - 1) |
-> +		 FIELD_PREP(ATCPIT_PWM_CH_RELOAD_LOW, low_cycles - 1);
-> +	ret =3D regmap_write(ap->regmap, ATCPIT_PWM_CH_RELOAD(channel), reload);
-> +	if (ret)
-> +		return ret;
+> +  clocks:
+> +    items:
+> +      - description: XO clock
 > +
-> +	return atcpit_pwm_enable(chip, channel, duty_cycles < period_cycles);
-> +}
+> +  clock-names:
+> +    items:
+> +      - const: xo
 
-[Severity: Medium]
-Can this write order produce glitches on 100% duty transitions and when
-enabling a stopped channel?
+[ ... ]
 
-When transitioning a running channel to 100% duty (!low_cycles), this
-writes ATCPIT_PWM_CH_CTRL and the synthetic ATCPIT_PWM_CH_RELOAD value
-(for example, a 50% duty reload when period_cycles is 1) while
-ATCPIT_PWM_CH_ENABLE_PWM is still set.
-
-Because chip->atomic uses spin_lock() without disabling interrupts, a
-phase rollover or interrupt before disabling the channel lets hardware
-latch the synthetic reload and emit a spurious low pulse.
-
-Similarly, when starting a stopped channel, setting
-ATCPIT_PWM_CH_CTRL_PARK before writing ATCPIT_PWM_CH_RELOAD and enabling
-the channel drives the output high immediately while stopped, stretching
-the first high pulse.
-
-Disabling the channel first on 100% duty transitions, and writing
-ATCPIT_PWM_CH_RELOAD before setting ATCPIT_PWM_CH_CTRL_PARK when starting
-a stopped channel, would avoid both glitches.
-
+> +        interrupts-extended =3D <&intc GIC_SPI 86 IRQ_TYPE_EDGE_RISING>,
+> +                              <&smp2p_oobmss_in 0 IRQ_TYPE_EDGE_RISING>,
+> +                              <&smp2p_oobmss_in 1 IRQ_TYPE_EDGE_RISING>,
+> +                              <&smp2p_oobmss_in 2 IRQ_TYPE_EDGE_RISING>,
+> +                              <&smp2p_oobmss_in 3 IRQ_TYPE_EDGE_RISING>,
+> +                              <&smp2p_oobmss_in 9 IRQ_TYPE_EDGE_RISING>;
+> +        interrupt-names =3D "wdog", "fatal", "ready", "handover", "stop-=
+ack", "pong";
 > +
-> +static int atcpit_pwm_apply(struct pwm_chip *chip, struct pwm_device *pw=
-m,
-> +			    const struct pwm_state *state)
-> +{
-> +	unsigned int channel =3D pwm->hwpwm;
-> +
-> +	if (!state->enabled) {
-> +		if (pwm->state.enabled)
-> +			return atcpit_pwm_disable(chip, channel);
-> +
-> +		return 0;
-> +	}
+> +        clocks =3D <&rpmhcc RPMH_CXO_CLK>;
+> +        clock-names =3D "xo";
 
-[Severity: Medium]
-Can this skip disabling a channel that hardware left active or parked high?
+[Severity: Low]
+Should clocks and clock-names be ordered before interrupts and
+interrupt-names in both the properties block and the remoteproc@1f000000
+example node?
 
-When a channel's selected clock has a zero cached rate (for example, an
-omitted optional extclk or a clock above NSEC_PER_SEC clamped to 0),
-atcpit_pwm_get_state() reports it as disabled without checking
-ATCPIT_PWM_CH_CTRL_PARK or ATCPIT_PWM_CH_ENABLE.
-
-If firmware left that channel parked high, applying a disabled state
-returns 0 without clearing ATCPIT_PWM_CH_CTRL_PARK because
-pwm->state.enabled is false.
-
-Since atcpit_pwm_disable() only clears register bits with no per-channel
-refcounting, could it be called unconditionally when !state->enabled?
+The canonical DT binding property order places clocks and clock-names
+ahead of interrupts (or interrupts-extended) and interrupt-names, before
+power-domains and power-domain-names.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214130146.1575=
-633-1-cl634@andestech.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-oob-suppor=
+t-glymur-v5-0-7099b03ecc9b@oss.qualcomm.com?part=3D1
