@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247022;
-	b=VAtSNgBMMMR4E+2n+h6VoEtlobeC98aQXapwNEjTK9+AmSxCV6TTiCks38fEkWAmh+m+
-	 awBWvUYYQfHterCssK6vAtyBGw3MfTaF/CiR5PMlLbzRXuOdEnRZg6Eil0FoqWaBn7FBJ
-	 9LdmXKlgeck42mcrcHUElXyQ4LmEnkULV7/Gi+jFWVetrPRcOLNjvSFkiZnW+mkKLx3yC
-	 tlEHqsaATCoK76AY3a2aH4Y5zEGzKxjmzk57UxHVtn/9Tg444i5L4s7b/9coBhxrqC686
-	 OWvbfp00F7Q6z6OAdwJe4vbbLLFDabqb00pc4If8tffTLu2coDS3g0rauzyulpe9AnA==
+	t=1797247060;
+	b=1Kff3IHEohU2RaXNhdQ0+CNQnqX1NiIayQwhS8RiK3oIHpamavYf98ynI6Eaku6nQRla
+	 HVWEmzFve7UKjIRAU9VLMWTaFdidiK4wjN3zVzXR+sIBRjswg1fTCS4QMiK6ICpKiSTUK
+	 gqM2bIAmJJIUqiP6bcE+ChMSA+cZHWb6bvYOHvT8zDOT4DbxAW80VPkGWcy7Lx4TJekgD
+	 7yvNrJlwglHr9UxWL98vgtKzdko6Y9VgX3VF8NJVdKYdHOSZPFhSij8NOiY5qpNcDgTdF
+	 A0FwxgN8Sr7qN1hoVZbOnsLB2kk3gr5JIyKNY6V4+h/Xfr1970Kb7HmuQyNHlNtS4OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247022;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
-	b=jQWe4hh22wb74/4R6UzVYDyzHHBIn2zKD8jSY17at7214f5n1vqK0lqi2fXoyUJSXTfJ
-	 TcOjk7P7yRaTHJZhrVGIFVYGp42B/NM587ZKYGkdqaJPxzLJenDA+bBZnPVOLt7rvbmH0
-	 QL+xToXFoMvE6E2VcRBrII7VYUpSMCVDCAL84k08QJKIVQ8MvNM22+jzn/66oxR3IHs4W
-	 0VZgOMcNfvPAuOfEoRNBJ5eGO+uS3fwKUw41qMtLyYGHvxu/mSaxf8icPJyZQ80ncRqll
-	 6/0QvH1b1GOarzpcljYBDtAVql8pgzTqlSEmbl/EYTAKZTrX5J+eWh55EJ2XkGVFhNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247060;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=a42XNpUud1piDtIuv43Jz1G35epmmfuLj8y9SseKjEo=;
+	b=IIZ86N/hZjY7wDpp5wnDRkOnQGywFBQuc34R/wX1KiYOG5zzYY5PMia161xggSuD5Uk8
+	 AdyGQYbhjIirmS4erlFbe0ZNSYr1b2BCq0Q/XRyYGv4LWcWc8NCLOr+cnfUSLue4hEvjJ
+	 Z011ynaUKRGVa02i3W89CgQIlGC3YBHg8TT8hFB5i59tU1F82G6oc3jF5uWiUHPqNZXoq
+	 9k6YxKf/OOSCTMMaCue5knaGZmI37XSGcpgCtYoZ4HHtDIiZ6ib9MrSRMiJuuW44+5l64
+	 TLp6yApwV34dRxp2hZ61COX3mHPnLNhRz3G4978qFBN2AjLH8vFxLTHx+6zpx9AUcSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ur13/lcz";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mythread.it;
+	spf=pass smtp.mailfrom=mythread.it;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5;
+	arc=none smtp.remote-ip=62.149.156.41
+Received: from smtpcmd0641.aruba.it (smtpcmd0641.aruba.it [62.149.156.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC0A606A6B3;
-	Mon, 14 Dec 2026 11:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7EE606A69F
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7EE606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur13/lcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C0D1F00936;
-	Mon, 14 Dec 2026 11:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247022;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ur13/lczbJeSsAJxEIdWWn+xrsKeyv0leDDRuFch2B0RVR+BVV/VJvVRYzRyKqhph
-	 NA/6pftLMC5+M34kdatG4zw5+dZT7kWFCPNOPtiku1UzY/FN3WbjnJpBwszRxu94MZ
-	 UdWRdKJ2SZP8aE8+ReAVjE9ZGIQh5kTRmDa6eRzdPpCsKA3PI2CA86oQUOeJucJla3
-	 17Hr8AV8kei8+ofExLJ5H/j9aXPw9vugJMb1sIsHHZ6pTzTurNio63Pcq+UJhntAjr
-	 id5cYwsw1lDbBC+7y+BQ/ziFNCKB7L1Lgb+44WYiF8ZKTe/SwMFZc/rqxv+eLKFQ2I
-	 8A3U5NoD+jvYg==
-Message-ID: <sashiko-outbox-268420@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy:
- document the Camano QMP UFS PHY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5
+Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id d43ixrs84NNN9d43ixV9wm; Mon, 14 Dec 2026 12:17:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797247055; bh=o8y6dv1RUBNM9xPbPQiw2XCAJySkjSHcGnS0ZDKF5kA=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=Rr1nrwr5QfxfW72xsgKJcUpLkW0FQRqGe6X7+tjcV9tkk8nxYLzAdfPMPpxcZelCl
+	 ZF4Z5zbDK+PMtHrnpgdkrYvaL7afBi5X24MAWoaYViGFN9akTEU4B+okAglq+MfM0J
+	 Q4gqIB+7Xi0rgF/LtK7QU47YX6PBpUoVPv9t8mCqnGFBXMvEf9CqIUa1k1HD2iTNCr
+	 16IPInRkQe2rFoLl3xS6QVzu/p6rrD7tmRUUal5OltM3CNXcCSq3/Nn5TQcRzPM2MJ
+	 jhu/NKUo1Rkm6a/YPEY6GB44sJQz+I9y5y7FEissyVf9VCUf+Fig3yeFEzfLoHUukX
+	 +frw/vgEQ56KA==
+Date: Mon, 14 Dec 2026 12:17:33 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Jie Feng <hjf3108@gmail.com>, anand.gore@broadcom.com,
+ arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+ brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev,
+ conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261214121733.71d6013e@DELL-MOBILE03.ad.smart.it>
+In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+	<20261213165920.492db17b@fedora>
+	<20261214072724.2754410-1-wafgo01@gmail.com>
+	<20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+	<20261214104148.2958113-1-wafgo01@gmail.com>
+X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,45 +76,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:17:00 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfAD3CX0nGJaU4a65oLqiDxrI+cK/T4BxAm7so8oIUbPC2mJ6tXVXLjeP2SLr7Xaw9XdcMvl4o8Z/L99jOmfnNy4KHC6J0w5Der0MTuPQfIWIoKjZGee5
+ PQhUya+Ce555Oqr05hR+G/sAx4gunUKGF9ICQt2H14HbNNgSDJehwyBmUrmeUTAJskDShrL6/vIA4N+fjxfSkNPY6S7cpeBr1YUU5Y++yhFIO27as8aL8was
+ Z1q0rEj59Xqb+tAah9R9ZkliaoPLS3ACFQFCqqUjLQKOVVGVnvxPU2pd4pNgAt8iZiesioVkRaeBDNk/WJCBExjCIRP3BFhynlS5z2NKTilfnwWRFTE8RoII
+ AUEPwjtEr3iXjfh+CHc3vUe5mKemzE2YolpDVFLrV8NeQhgao5rljiIzcc4/aMMe95rkuMHI7Jd0xK3T+A/0e2YEMjLp+T+NtTgIZNDolIBY93aMwPJI8ezQ
+ G+Zdyldk099pzz/6Uf6lGH4LAr/WuJ6dDXNbv2FSm6+h9iEfssmkZJmp+aMMtvkN5XLvIiAGZobIJAkpjXtJ0hS3f3n6T7IKpKJApQjImsXuC/9OOv/PjPYi
+ vrP8z1f2ehgRTgtDUnT9D/xWDvveE/PGRTBieGLJBuxQqE2Bap6OSjdWUOVu7SPITG3VUi+TPsQi78LKh6fiTi69qPqfsDi03kNcOgjG3aykSrMpmAm7kXlu
+ jAqjyHQudDkiimqItI0XbcH2ogcRGo+A4RuP7rWJ8pXvzPTDFseiVtoAiNn2nXcW+PqnXgL3JruGjxrGTX3l9OTBwG7vAt6uC8wTEgwB8YW8FwLvLbG0YiQj
+ qLPAhd1avg29/qH59ruTD5+AtNCaUZ0mDcKnE2Pv4ABFiG/XYx+IbUFDrxT/h5Ec7tsbQMQZoffYeBZDQ0ZOSwHNRj5aowUC+VYKnc+1ovbkShjOjKxga3eN
+ DQW1sxyNeEwbNYfl4jVjaZq0mxM=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: unsorted Camano
-  fallback entry
---
+On Mon, 14 Dec 2026 11:41:48 +0100
+Wadim Mueller <wafgo01@gmail.com> wrote:
 
-commit a00ee5f2fd7c160adf66e8f505d9cab608845742
-Author: Aditya Choudhury <mail@inferno0230.in>
+> Hi Alessio,
+> 
+> (Cc Jie, see the b67 question at the end.)
+> 
+> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> > From insmod wl to wl up with bss out, some rounds of perical, and wl
+> > down.  
+> 
+> Ok.
+> 
+> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+> >
+> > Probably need some adapting for kernel 4.1, because I did it for
+> > kernel 4.4, but I can help you.  
+> 
+> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+> through /dev/mem, but the module can read it from the kernel itself
+> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+> A32 emulator should fit. The d11 cores are not behind PCI, both slices
+> sit on an embedded backplane, so I will use win_phys= with the two
+> slice windows. I will report back when the self-test passes.
+> 
+> > Not enough, I need to recreate a virtual chip that wl can drive.  
+> 
+> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+> ucode). Would you model the SoC like your bcm4708 machine, or put the
+> cores behind a fake PCI device? And does the PSM interpreter already
+> handle the rev 130 ucode?
 
-dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+I would put the core behind a fake PCI device, the emulated hardware
+should resemble the real thing.
 
-This commit adds the qcom,camano-qmp-ufs-phy compatible string to the
-qcom,sc8280xp-qmp-ufs-phy binding with qcom,milos-qmp-ufs-phy as its
-fallback.
+> 
+> > Which kind of secrets your nvram contains? I plant all values on the
+> > fake router board for wl to read them.  
+> 
+> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+> passphrases. I will replace these with dummy values and send you the
+> rest as it is, off-list.
 
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-=
-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.=
-yaml
-> index 10435a0b52308..25071bf84786e 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> @@ -41,6 +41,10 @@ properties:
->            - enum:
->                - qcom,kaanapali-qmp-ufs-phy
->            - const: qcom,sm8750-qmp-ufs-phy
-> +      - items:
-> +          - enum:
-> +              - qcom,camano-qmp-ufs-phy
-> +          - const: qcom,milos-qmp-ufs-phy
+Ok, you can drop or fake all of this parts, just hand me the keys empty
+or with fake data.
 
-[Severity: Low]
-Should this entry be placed between the qcom,hawi-qmp-ufs-phy and
-qcom,sa8775p-qmp-ufs-phy fallback blocks?  The existing fallback items
-under compatible are sorted alphabetically by their const fallback
-compatible, and keeping them sorted avoids unnecessary merge conflicts
-across concurrent SoC patches.
+> 
+> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> > initial AX support, using some of the tools I described.  
+> 
+> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is
+> for the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+> similar" you wrote about? On which board did you test it, and how does
+> it work today?
+> 
+> Upstream will not take two drivers for the same core, and I do not
+> want to compete with you. I would prefer to work on one driver
+> together. I can test b67 on my RT-AX56U and compare with brcmax, if
+> you tell me where the b67-bcma tree is. Then we can see what to keep
+> from each.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D3
+By the way, when I wrote to you yesterday, I didn't know that Jie had a
+PR ready.
+
+> 
+> Thanks,
+> Wadim
+
