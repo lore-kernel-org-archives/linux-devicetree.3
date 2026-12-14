@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269014;
-	b=G1DNEfm5+4WcOImUnPFKQyx3W5WPR5N2XAq4SXtcdV4Mni9K1k043KAS0dLMRm11AVtQ
-	 BLEsGYcdFlHer3/75OEhvsRnHP6uWlQrw+8DYTjmWFhkDejldj592hoBiNeGHCYg6wYPN
-	 kMUdjg8jiXz1eghLfCsfg6Mssi2bsMBtBStsrRz9QeZ2gVCXtPXSjtZJ53RBu66SAEXfu
-	 p6e2qV0ZW2l/cRGltGi5iVYYjyrBJbGgHkMnEOgo8MtbOl8EUaXNJe1RfNiVyWz1q8Pcj
-	 emolVkHHnMIFkrvUEbjPI3cimehy1KCFjKEYrtnSaO9zAFUR3vLF6VxyiM/SX497+aw==
+	t=1797269150;
+	b=i9CbFB4cJf3wSC7wO3G9oYW1/RUqNyooqj9nXa+iWKwqDkEq1ISdF/Fmt3oqO53ExJGU
+	 5p5nzzHfONMxtYc7f0zzVf0SmqPhqF4PiaU6s1ojvIkwPZsvYdMFRVFn9U83fmiu38h2G
+	 N6SkDdbTX8oVSq8k7X+24XJ9s6ubeOwHaS355whWEA75pR0JEddVU2HZyyO1+HlEfv95w
+	 ZtRPtPAgZAHuipyfzQtcySTiFu1TPJJnecRrgEiKTozJxNZEG7S+fvoOiVBCZkKNI5GZ3
+	 elqky1dUa7m9vb/RXLdp4OVKnrikUg0k8I6vDKL6tQkscLsiRKOBTBBiNUkm5xaUsbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269014;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-	b=dt/H//seet7ySevsrvF1CpbNRdywJdde1rezaBjoSa5PEwBi1u6dLuJxn+97+68DSHot
-	 Zy5thLzmkG92bvtvHqYSGTsiOUJr2I1nimAqTENm27dl5WEE+jxLNf8NrVga7gJL64tJX
-	 B8qC5EcRv/o4RTAZ5vJgSSzjY1BkARypVCjGwRA/Cv2te4iMJGLTVuzFEa+fhlBAiPao2
-	 N/QDU/kJ7cig1thetsLraFd6o8bg3mUOS+IVmgC5NTqj8VSEdFgvqLimKtZYqjVYx7c18
-	 OnZzx6XIHZ3iN4lRFS9eUswIXjBUfvApOFeRXEW6al7/GXAdnfiPx/tv53dl7ntQ3dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269150;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
+	bh=nDYNaJ4WwEJVyOUY7ytS8w0/f52OpI6Yp2zvyt71DuU=;
+	b=3JdYN9ZADkAQr8n8rQo+1+STHRlnvp4RROwMqprDK/8jquCXlM58pH9ikFJAy4ngFfxo
+	 uRO7kjhpLxvamazL7iJNhAAxM+6Nk10LHkv8CMFxkN9ThptVwsxs3vsBsmdMOPkqZSyJZ
+	 UGRm2tUmSt7l3Rutr4s6yiEaC9boib2CPDB/jtFwqYcKng3YBogZrPGZp+PdpCzjhr2zE
+	 E2c2xuczzRx7tnSBkPooRqcoSMzB57KB8TR6s4Bp1DN3KYo7QpQp9RgU84+uOVlq3a5a/
+	 WQahgZaeOvHpHrYR4Kp6qAJ6g1PxYBkBSpG6r5omDb8vHgum5FLSEkdPtM99avsyN0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="Ix/lb6MX";
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=elLTkXtm;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BD7606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BD7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A65E606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A65E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Ix/lb6MX
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5273da69b9so654709966b.0
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:23:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797269012; x=1797873812; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-        b=Ix/lb6MXIBEeRVzn1FZu++iWvp+T8CgpGmYapSO7JeFcpc/6HaZrRDRMAtfwauQZyo
-         IkjQdO4XJu9otEeo6odwUQPiSDlh92WktY5wIOvN8unzCl11JP5/mOScg06mbdQP/Coj
-         mAGOOKkmgxOgnPuL1KoQ6W/Ys+DPWF8u37IaM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269012; x=1797873812;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FWJ/foOzgxH0fu6zZZScza8SSgG1QPC9I/5MdNWD8+k=;
-        b=En+fyzlYdMKk/JoT0WPbgv9f2ZV+xj5uTpMDc3hREU9mhfAX+2TgrBBi4Z03PR+CZQ
-         M7tAvgQKmGC+MWRX+LyHyb3IGbYKZOn8hdCIg4O9lLckVKgz3whxoso5aJHQX03LKXfn
-         I81T0o2HIVPsJFV8sfPjivpMgwb3uD7fI7WPy8nF7NZjEXR8/6b/w8gGnsmDN479EgOJ
-         8NsAlvPwYE0VZNrcRUES8e1XrrXSI5wI8JY6ZIbjigAyzeI2WLgGKlvIKN4HYzp1IwAf
-         3B7Onk+jr1CJzbC3LzSOXa4AVL42W7D6IySXP6omFtsoE9k/hnbkkqrdQ6SQzZ2kVWOd
-         9oWg==
-X-Forwarded-Encrypted: i=1; AL+hErHK2aHRqNrnK+MNOjfCpgUPyNqs6RcEq3Ym77ozZp8zNGP+Ai5W69h1X64Tg0/mucKbOkr+USi6FYqs@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6OcevpCmki9lFqOJc0Fe4g4FTp0CNOnYmtOvC9pTabMKoBya1
-	x6cSxyqxwZynpBm1+B6SqU8/pMJcqy3kS/eJPXs2zfw8osNGZvMuHjTkA1EH2ugiecv7vyg/uUX
-	cXWeq5Q==
-X-Gm-Gg: AZFdTZfB6I53tV7I4dU+1+Dcb8dsm+kvh+PekRyDGaN9G2nJqGC0eHHIx2Gl+VJ8qxr
-	iAg4iB6OffZlvvWthNYBD8desIqgtDGZxNBvhF5kr+eCAqLgtw9YfwGMV8iIGd9QWAUNygD+zZu
-	K2In6agMXSUHqlLki/Qs3Ntc5Wremi8/7QPBnb1HVFpgmYj4Fh69d/IwnOtnahr6/0qrHKt8Wpv
-	mNbL5hZqzoY4nLHdbXvQnHTTs8/S7ummSIMBayNxft3kWiwyG583NgHamuoJBqNWOisCOZrzFT6
-	//W7thH7/CSM3dO+WYElrf4/1bG5jmVyS7mxfjHmF2ZsO9HXu7TaWqovQRfAqjZAx5EOPXDoXxF
-	sqd8LKkc70GuPYWTStm85pbSbr4i+OFsDOPBAvGBTjqJTqlTRsRT6NaSD/Wu315bTw5szg+UfYv
-	Jhogp41zCkhV9EPgoYCQxDcDboHLHT23uV41rJ8EYtCaBm5SkLayw4bI9Dcy/npyJPkGiyfQU05
-	vAPGO6S5D09Xx9TrQlGMJsZ+yZVWZSw7pehfKVYatkcvh/ezh9OSGqsTRqAIA1KRb7q6Sr8+eBZ
-	WHWLr7YNXleaxbuB3M1zCBDKh+D2cSH+up3buRL/YAADF3HqPPxqBJ0cPddNs+BpM2vPQjo3j9e
-	M4ljdo4jrTjRWBg==
-X-Received: by 2002:a17:906:c156:b0:c42:3a77:80e5 with SMTP id a640c23a62f3a-c55f39b66a5mr474640466b.29.1797269012396;
-        Mon, 14 Dec 2026 09:23:32 -0800 (PST)
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com. [209.85.128.41])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560181b47dsm200084866b.86.2026.12.14.09.23.29
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 09:23:31 -0800 (PST)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so26124585e9.3
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:23:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH/kmBVngP6cogTDf5Oa8NGyZIPtkk1/bu/R4wCwgLm7p7hFWUWqN1OAR1oFvMQpNWXNopnIGZduHHc@vger.kernel.org
-X-Received: by 2002:a05:600c:4e89:b0:4bc:d9d:530b with SMTP id
- 5b1f17b1804b1-4bc368bea5amr122368905e9.23.1797269008796; Mon, 14 Dec 2026
- 09:23:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=elLTkXtm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 19CFBC0A2BA;
+	Mon, 14 Dec 2026 17:26:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6D4F060223;
+	Mon, 14 Dec 2026 17:25:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0C710103C1B4C;
+	Mon, 14 Dec 2026 18:25:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797269146; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nDYNaJ4WwEJVyOUY7ytS8w0/f52OpI6Yp2zvyt71DuU=;
+	b=elLTkXtmymL8MV1mYZHq+mjoPZOUrsiRrrccA5bau4kLQCwRZC+n2ip/FeFotp3dWksJNr
+	3ezZGBLHUQBn9saZVCQxgoDdsSZaJ8UWCo+p/PDK7z1ZwE5tClD6qoVS06ttK95NUPiu53
+	BIfVE4X+P3YsWxb7+6B9xs0CSt8u0p1VQ7HOtG4NC8aMuL1zLtC+ni+QqpUD6wPJNxDHNl
+	f0KmevvlvXPy8gx29dRRxkzCvDElNtQZd/ba2NTBdLcGstR+Y+rvVH/6ZbpzMMhIDWV1Rs
+	hoGISWAuppqK7gRbkl4ItNUub/Rt2OktKxLpuI2VqMTJBwabtZZRyPvECcrGBw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,90 +59,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
- <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com> <sashiko-outbox-267975@kernel.org>
-In-Reply-To: <sashiko-outbox-267975@kernel.org>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 14 Dec 2026 09:23:16 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
-X-Gm-Features: Aa3M54pvuksFZa3eibH7ofyQuYIvKWTBBDD2C2kJ0ucK200QX6Z1zuJOmePF4Nc
-Message-ID: <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm <linux-arm-msm@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
-	tingwei.zhang@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, luca.ceresoli@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+Date: Mon, 14 Dec 2026 18:25:38 +0100
+Message-Id: <179726913802.265576.11502954984296058607.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+> Enable support for two-lane configuration which is done by setting the
+> LANSEL_SW_EN and LANSEL_SW bits in the Pad Control register.
+>
+> Configure the number of DSI data lanes from the data-lanes property of
+> the remote (DSI host side) endpoint.  This property takes priority over
+> the panel descriptor value, which is now only used as a fallback.
+>
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> index 0854c4cf7ebd..f0fa2f995bbd 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> @@ -2612,6 +2612,16 @@ static void ili9881c_send_cmd_data(struct mipi_dsi_multi_context *mctx, u8 cmd,
+>  	mipi_dsi_dcs_write_buffer_multi(mctx, buf, sizeof(buf));
+>  }
+>
+> +static void ili9881c_set_lanes_cfg(struct mipi_dsi_multi_context *mctx)
+> +{
+> +	if (mctx->dsi->lanes != 2)
+> +		return;
+> +
+> +	ili9881c_switch_page(mctx, 1);
+> +
+> +	ili9881c_send_cmd_data(mctx, 0xB7, 0x3);
+> +}
 
-On Sun, Dec 13, 2026 at 11:25=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/panel-edp: CH7513 bridge added to edp_panels with
->   hardcoded short delays
-> --
->
-> commit bf94fb289dd351d9e94c40399230f806b7c71166
-> Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
->
-> drm/panel-edp: Add Chrontel CH7513
->
-> This commit adds an entry for the Chrontel CH7513 eDP-to-LVDS bridge
-> (panel ID CHR 0x408c) to edp_panels[] in panel-edp.c using the
-> delay_200_500_e50 timing profile.
->
-> > diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/=
-panel-edp.c
-> > index 66bef06f2c5e3..26c288af9ee9b 100644
-> > --- a/drivers/gpu/drm/panel/panel-edp.c
-> > +++ b/drivers/gpu/drm/panel/panel-edp.c
-> > @@ -2081,6 +2081,7 @@ static const struct edp_panel_entry edp_panels[] =
-=3D {
-> >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140=
-FHM-T0A"),
-> >       EDP_PANEL_ENTRY('B', 'O', 'E', 0x3910, &delay_200_500_e50, "NV116=
-WH2-M32"),
-> >
-> > +     EDP_PANEL_ENTRY('C', 'H', 'R', 0x408c, &delay_200_500_e50, "CH751=
-3"),
->
-> [Severity: Medium]
-> Should an eDP-to-LVDS bridge chip like CH7513 be added to edp_panels[]
-> with hardcoded short delays?
->
-> find_edp_panel() falls back to matching panel_id alone, so every CH7513
-> reporting CHR 0x408c gets delay_200_500_e50 (enable 50 ms, disable 0 ms,
-> unprepare 500 ms).  generic_edp_panel_probe() then overwrites the whole
-> desc->delay struct, wiping out DT HPD delay properties as well.
->
-> Because CH7513 can drive arbitrary downstream LVDS panels that routinely
-> require longer sequencing delays (for example 200 ms enable, 110 ms
-> disable, and 1000 ms unprepare), forcing these short timings can cause
-> visual glitches, power-off display flash, or failed power-cycle recovery.
->
-> The commit message also calls delay_200_500_e50 "the generic delays",
-> but it is one of the shortest panel-specific presets rather than the
-> driver's generic fallback in panel_edp_set_conservative_timings().
->
-> Modeling CH7513 as a drm_bridge chained to a downstream LVDS panel
-> driver (as done by parade-ps8622 or nxp-ptn3460) would let the bridge
-> and panel each enforce their own power-sequencing constraints.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-hamoa_co=
-me_edp-v1-0-a1e60279ce19@oss.qualcomm.com?part=3D1
+I'd feel safer if you always write the register value, not only in the
+2-lane case:
 
-While I haven't dug into all the details of your bridge chip,
-Sashiko's review here seems sensible. If you believe Sashiko is
-incorrect, please let us know.
+	ili9881c_send_cmd_data(mctx, 0xB7,
+	                       mctx->dsi->lanes == 2 ? 0x3 : 0x??);
 
--Doug
+>  static int ili9881c_prepare(struct drm_panel *panel)
+>  {
+>  	struct ili9881c *ctx = panel_to_ili9881c(panel);
+> @@ -2652,6 +2662,8 @@ static int ili9881c_prepare(struct drm_panel *panel)
+>  					       instr->arg.cmd.data);
+>  	}
+>
+> +	ili9881c_set_lanes_cfg(&mctx);
+> +
+>  	ili9881c_switch_page(&mctx, 0);
+>
+>  	if (ctx->address_mode)
+> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+>  	if (ret)
+>  		return ret;
+>
+> +	dsi->mode_flags = ctx->desc->mode_flags;
+> +	dsi->format = MIPI_DSI_FMT_RGB888;
+> +	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
+> +	if (ret < 0 || ret == 3) {
+
+Out of curiosity, is 1-lane a potentially valid configuration?
+
+> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
+> +		dsi->lanes = ctx->desc->lanes;
+
+Luca
+
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
