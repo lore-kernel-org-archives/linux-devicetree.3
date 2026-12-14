@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277237;
-	b=Y5Fi/t0jmYnzI4yWupD7VdFQHzaVXOgIzE7FWrTIed7cJ6zvjthMP7rWbotS2DkO8yI0
-	 OQf8fKb+UesVyfQ03YEbTu1XC2HKaorwpNCtx0k4IC55pGENSrWyN8/DALFAOTKsLgZFu
-	 /yTXG5NYdHKbupUTQuSekYzZOMiwp6f3MwdTE6xGJfAJ4JSyfb0kVSFyJkkhuHIkO+u/m
-	 l62RvmfI1JnEKAR3YGuyXqwaAUlCt+Fejhee0wSKNHEPJW1O7pWgF+RRADbId1wCpUfL1
-	 FrQWUqfU4LbyXysT+LV+Q8Vw0gdzXiFlTzmuJ7DfTbNP+ExFQDNt/wUx3AAZbA1ucjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZImAQmn3B/bDscr8GEuhTdt9YhaTU7DTPwQFAGNP1CE=;
-	b=YKyACCjULkNYgI/suHVY0GN7s+j9NBUn+tb+jWDbMlwJGGicsBivENnQnw2b/PqOwq9+
-	 mD7f+4CmHSYfiiyIZ1Lai/eNNgJ4mVh0GZAZ8qL9q8ICSKZM6Od0V5jRGVKeUa3xxqAJq
-	 dLvmrwUpnniV9Q0vhhZ399N4ZOavo5fphV3GRb7JzWyf12iTbxhe96YE+jDljxbz1M81Z
-	 KZLQnxZFUS996P7QeZYBXhV48kHq+d6oUipA5ET1hZI4dmdZniGHWJCXGf7OEyesBFshi
-	 0KWZR19oVeV9GfaZfdzzA1+d0glJnHEvgD6Z6E/EazC88MFI6h3D23UJQyvnU+aQlVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="QP3ra/Kn";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797278365;
+	b=pFoj++bMvPt4fJt78KQnZ7YNn5E5cOYdrgLaBMgnoJYkCRW4L/h4HjA+jIuUnr3RwrQn
+	 i3ZElOwD0MSG09cPhW5Bnxk03qoALD9itmXOMW1CwYO5ya/YtfWwCuVYGucZAn4nrL9tF
+	 pF+WAfv8hb+Zb+bXMhKoSP8sFBMMhWE7FkNIO++/arF4weCfBe/9jkKdJZY95TeE4HohH
+	 pdFAxW74Hd5oHQC1c8pwhJoo3PO9cm8zQpROaBCgy3TQ8uU2nr+zVU9f2z0ky1BJ5vnE2
+	 bMvcbsZzIevOsyuPkX4fSs/pmHNfPqo2cuejaq9/p2U13U3/C7yyZu5wV5b8lGjCXvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278365;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=CVZFIWdLz9/DDS1ZxYNfWD7gKoRNpEWNG/pi9U8rVx8=;
+	b=1wQFiqbNpClMutbBuqI+4pIibBjyb2Y7LhxsGvQFbjvn4jHSTh9lrriMODNnteiRwhtH
+	 cDfhKzGl0Hnd8E3mDAqkaYhuFnA1LXMdsYTUZA5vIaujeVEFs5mXvoyvcMDQAHxbtJIjI
+	 zdjV0NQKXbjS06tE0+mAA61JJustoIeH/PfLdIuTjBKysF7czL/IEoOglyZ4DSj0P0XBM
+	 dms7LFPRN5AFf9auOgAT3jESobj6HMjg62I6z/EpB7ujYFThpn9J9XafaKdAG9Fa4zJNG
+	 NYQHR/VL0lXA8BM8RcxSXYmQMJOI+UpP8sGdus2njWTLQ4P9D04s+XvLNYGMzU4Yn/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGESTlOP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718A3606A31F;
+	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGESTlOP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797278365;
+	b=bu5AK4CVg5tFqzaZmULPkV23gu1X5bGQDO/LiCNREbzOVOOUGOKvHwZmxH8luqIdw/+t
+	 pHendNSEEr5wzxs12d1eVLerXMwSd2k/0gK1dCqjTy2nsZrgPo26TPay6epHUOCWbeMiq
+	 KlX3I96R+mEeTW6XnKJBIC1q8QeBpTYdgjMwxfH8qH1P0erNu02qaLLno2JM8Qt/AX4lF
+	 GA17k19VjaewgzMOdrS7Nd69kBYd+XlhIl1XFCuVBmsLqGSlHff+H6IGghHGJC5mxxIt5
+	 s3E8fR5VH7/5eJjcUIdFnrc4qGfsL2c1/Nq2TLpwNVKxVZpyFOdrNrM4LieNJvDgA/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797278365;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=CVZFIWdLz9/DDS1ZxYNfWD7gKoRNpEWNG/pi9U8rVx8=;
+	b=0xBQ3FD7gTHx2KVyd2yBVvTkpduTksdxupkCaF60k4+aBOQRrlmQnopMejaUWKo2zxyh
+	 uKcGatPAP5mH3ISsUnUas1nYa7OopugBAGB4HSjtnBosWPfSLonLwjqbe//2TPfvr2f9+
+	 QV2Kxpd9RrngTX+wLlBILKdKPna8O2vaipUHsStT5JgyoE46pjRFgbN8I4tCMjCYWjdBA
+	 7swCQw+Yn/iP+3T9vkqm4tA0HyIDXAx91lN5NAFaDoft+DOJIhNIE80eJBNakJR6RXk2c
+	 5rRncBFuCwYJ0ZlQDv+LZezkEWuV8KbSXETYDWxuMsiPe5TyYm4+SScjnqOI7sD1ZeQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0032606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 19:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0032606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QP3ra/Kn
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so5426576eec.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:40:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797277236; x=1797882036; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZImAQmn3B/bDscr8GEuhTdt9YhaTU7DTPwQFAGNP1CE=;
-        b=QP3ra/KnKmHubwzVtQo8eTZYY0nUoLpcUiN6peRp30fGGRzxrWl1HopCDxT95jzSPR
-         FXvRzR/9DNCqMgLp1HjzPkJfOPpRfhUcUDvJ1KwTIz8sRWBuh0UWYbw4xsYRD7tSGLVl
-         Lw0i3QIW58ziQ2EObKqOsu0rCLBkcoZ6HAuqo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797277236; x=1797882036;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZImAQmn3B/bDscr8GEuhTdt9YhaTU7DTPwQFAGNP1CE=;
-        b=ir/DT4LBxLDAtT4Nt0GDeKl+IpyyCCMxA+nqvjepbcOxUYLjyucQg34TFAVpYroxX5
-         J4VDYyXV89ili9Ui0o5xgCCMYbQQNf35PTaBGLRuqORnfCcDAJiyV+wX5dxvwGE4PJbZ
-         XeYw5sF8A0YjjnEWiMRtC2OjeUNUdv14T+B17Hln1GWxbiwCM2ypMA6Yz7TtO3Yf6QK1
-         KkPuSYNHID3EN4hYP2VWihosdLy93KfGVMOciHOaVz8gyxgN6xDbkCdPXE7qiyo0DHCQ
-         VafD1+YqhEmmEVRjthZcakspWyujHsigKgFfksuI9cja6zksuMyz99hCmbvCNIsk3Hx5
-         oHyA==
-X-Forwarded-Encrypted: i=1; AL+hErEp/P/cZqCas5Gb36tIia/c/6pHhL66hPRbo5QY7n1r9F3qjwe+zXZyT1W8DVVRz5we80ktTvCSGHs6@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJNduusCYqwmFCFIyN7ijBqWmcKuX4GDUSyU5Jzs/0/BTraK3q
-	gq/p4YUQqXfFVQpQKdInMkCZIYXLXhrNO56dTPvI5HlCCY9kdiUafvVEKP3QeydabQ==
-X-Gm-Gg: AZFdTZe11nS90GSYI0w4Jyz2MRscjONxu/A+j+fFTs3FlanY4mh8EA1L3CgDo/wHDhZ
-	UexUNoJQibvGNXCLSvukOYUZr2u2wrWStqyluQ4ys3QKPtMHZsAXWFFULcEJ5LuqfieJlIw9HfK
-	6+bgqD0QZozq8KhwLEX01SX9CLxVF7nYZDKIkNhnPT1I1JwedmkyBUJtpq++ChjHJ2lEnf7Vna8
-	R8tYTBsPWnlra6ZvRR1LE3N8b0WCx/5alY9mwpdI68SgL/Z4eE8ecV8wV9LqGnZ1WO+kD/XB+vO
-	f3VdxUGuk+TRhDR71Rop2pltrdA88qUv0RDVbDCxr5eKD7h9Op65U+mmrrcImyDAVwYW1Bmj9hk
-	A+T2HnEh9om7uyghkwMt6ol8h6TOuuELMXS+1jlwJdVnMrecyXQ+RxBt39LzWkTVulUouLxHYSD
-	tKZQD6K8i3oN4JY0OkArPjiiapHu3yDrD4y/e78gPFmnX5pvoFZ5Oybtfow8PkGTEgBW9fiv8ul
-	/1QooHYuvGMf4SlUWEMUzqfrrLbhSeqE4fNdPC3NTy7z2+IO3HfNZ8nb84ononNc5n6HEqTbQpX
-	JIN/TL8HWwL7IvkInTibtYURJQekjCKEvhV4rFV1+ERib0PxmQA9Dnun3LrhvNu7ItmEvMy5M5J
-	78/S3vE9p90xrgPQRYgqvFLGbL+sVxOzTFg==
-X-Received: by 2002:a05:7300:e2c7:b0:387:3248:15b9 with SMTP id 5a478bee46e88-389f643f534mr9602301eec.36.1797277235623;
-        Mon, 14 Dec 2026 11:40:35 -0800 (PST)
-Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:1f6:a1f6:67ea:f7c0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm27395024eec.23.2026.12.14.11.40.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:40:34 -0800 (PST)
-From: Douglas Anderson <dianders@chromium.org>
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Brian Norris <briannorris@chromium.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Lucas Wei <lucaswei@google.com>,
-	Joonwon Kang <joonwonkang@google.com>,
-	Subhash Jadavani <sjadavani@google.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH v5 1/2] dt-bindings: mailbox: Add Google Laguna MailBox Array
-Date: Mon, 14 Dec 2026 11:39:03 -0800
-Message-ID: <20261214113855.v5.1.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261214193959.1899277-1-dianders@chromium.org>
-References: <20261214193959.1899277-1-dianders@chromium.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 51E061F00936;
+	Mon, 14 Dec 2026 19:59:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278364;
+	bh=CVZFIWdLz9/DDS1ZxYNfWD7gKoRNpEWNG/pi9U8rVx8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PGESTlOP8yJQvH1pJUsWryL2YvdXPEV4DEpDrnbFBrpgyK1IcJhqUgAWrG+nhCSHJ
+	 itEaPtFzC3BofAX34ANAOdHh1k4Z8MFMg0mmIxVuSAoEDJZkRrdt4HTYGpe2dHYnXJ
+	 uI1nhsN+O9EnNtO93Rzuiz4jy+BhoB9ucbsdAckd5iayCCFvSv7Wc0tJVJjuNwr8kt
+	 b+OclaHYuE8fgnBlq+8QylNNIizoqJpOn70Raq7/4pe2ziZjN0lXLpPYyWZ3HQxskc
+	 ptvfiu9JkcY/MFC6O41Hfuv4cnseX8Vin4T1KclaWN2SALM9UOHHUz/d4YL9MAeT2y
+	 B3ibCpGGmE8sA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C5DBE53D01;
+	Mon, 14 Dec 2026 19:59:23 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Subject: [PATCH v5 0/3] Add T7 PWM bus clock support
+Date: Mon, 14 Dec 2026 20:59:13 +0100
+Message-Id: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,362 +83,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJFKIGsC/33NTQrCMBCG4atI1o7MTP9deQ9xkTQTDdYqiVRFe
+ nejCylSXL4fzDNPFSV4iWq9eKogg4/+3KcolgvVHnS/F/A2tWLkEhvOQVsL1wriI8LldoK2O4J
+ Dca4mI8Kk0uEliPP3D7rdpT74eD2Hx+fHQO/1LzcQIGBhGpK6cqibje68dCsX1FsbeCoUswInw
+ XGmmU1Fumh/hGwqVLNClgSqbVlqIzq39CPkX4EQaVbIk1CLZUOCrXUyEcZxfAGtoPgYeQEAAA=
+ =
+X-Change-ID: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3419;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=KGwWJrCmYADMqVO0hZMRbbV5m33notU5r1CbA0x1CQk=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7aC19QnO6Md5XLlQ12nJ3TyvU25cO/1FL2NkkdkQ74uP
+ nX3xCOtjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAiZ8UYGT5eZ5DxiJoinNsX
+ GBrmn6HH/P/dKdVt7x/oGj2Yv2udozQjwx3jaRFRs7cc+7fKpneFHnPSW/YF/86afJO1nf17oVv
+ OeWYA
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
 
-Introduce bindings for the MailBox Array IP block present in Laguna
-SoCs (AKA "lga", AKA "Google Tensor G5").
+The PWM controllers on the Amlogic S4 SoC have a system clock that
+controls access to the controller, in addition to the two input
+clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+this third clock too.
 
-Note that the parent node uses the generic "mailbox" node name even
-though it is only a container for the array and is not itself a mailbox
-provider; each child sub-node is an individual mailbox provider with its
-own `#mbox-cells` property.
+It is currently not described in the device tree, so it is neither
+referenced nor enabled by the driver.
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
+This series adds support for it:
+
+  - patch 1 extends the binding with a third "bus" clock for
+    amlogic,meson-s4-pwm, and makes clock-names required for it;
+  - patch 2 makes the driver get and enable the optional "bus"
+    clock, leaving existing DTS' unaffected;
+  - patch 3 describes the system clock in the A1-C3-S4-T7
+    device tree for all the PWM controllers.
+
+`dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml` test is ok
+
+W=1 dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  LINT    /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  STYLE   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
+  DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+
+Process finished with exit code 0
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+
 ---
-
 Changes in v5:
-- Add convention-to-property mapping table to description (Tudor).
-- Add maximum: 0x1000 constraint on child reg size (Tudor).
-- Remove blank lines between properties in the example (Tudor).
-- Collect Tudor's Reviewed-by tag.
+- Rebase onto next-20261201
+- Patch 2: Manage "bus" clk retrieval with recently added
+  devm_clk_bulk_get_all(). Uwe's feedback.
+- Link to v4: https://patch.msgid.link/20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr
 
 Changes in v4:
-- Drop redundant "bindings" and stale "goog-mba" from subject (Sashiko).
-- Order reg before ranges in required (Sashiko).
-- Clarify that global registers are read-only for clients (Tudor).
-- Drop client-inaccessible host region from parent reg, keeping only
-  the global registers (Tudor).
-- Constrain ranges to maxItems: 1 (Tudor).
-- Enforce 0x1000-byte alignment on child mailbox node names and reg
-  offsets (Tudor).
-- Drop redundant default value wording from google,rx-payload-words
-  description (Tudor).
-- Replace google,mba-queue-mode and google,tx-payload-words with
-  mutually exclusive google,tx-queue-payload-words,
-  google,rx-queue-payload-words, and google,rx-payload-words (Tudor).
-- Use generic mailbox@ parent node name in the example and note that
-  the parent is not itself a mailbox provider (Tudor).
-- Add comments describing the non-queued example sub-nodes (Tudor).
-- Update copyright year to 2025-2026.
+- PATCH 1-2-3: Replace clock name "core" to "bus". Thanks to Chuan's feedback.
+- PATCH 1: Remove unnecessary duplicated example. Thanks to Conor's feedback.
+- Link to v3: https://lore.kernel.org/r/20260927-add-t7-sys-pwm-clk-v3-0-18d66abea4d1@aliel.fr
 
 Changes in v3:
-- Use core.yaml# instead of base.yaml# for $schema (Sashiko).
-- Use 4-space indentation in the example DTS (Sashiko).
-- Require both Host and Global reg entries for google,lga-mailbox-array
-  and drop "(if they exist)" / "(not present on newer IP blocks)"
-  wording (Krzysztof).
-- Document the 0x1000-byte stride between mailbox sub-nodes and how
-  each offset maps to its index in the global registers (Jassi).
-- Expand the example to show a mailbox array with sparse slots and
-  mixed queued, non-queued, and doorbell-only mailboxes (Krzysztof).
-- Enforce that google,mba-queue-mode requires exactly one of non-zero
-  google,rx-payload-words or google,tx-payload-words, and set minimum: 1
-  for google,tx-payload-words.
-- Move the binding's MAINTAINERS entry into this patch.
-- Fix typos in queued RX/TX descriptions ("fixed-size" and
-  "fixed-sized payload" -> "fixed-size payload").
+- PATCH 1: Require the third clock for S4 and all SoC which fallback to it.
+- PATCH 3: Add the third clock to A1, C3 and S4.
+- Link to v2: https://lore.kernel.org/r/20260925-add-t7-sys-pwm-clk-v2-0-f23a22b71a5c@aliel.fr
 
 Changes in v2:
-- Rename binding file to google,lga-mailbox-array.yaml.
-- Drop generic "google,mailbox-array" fallback compatible.
-- Add "google,tx-payload-words" property for queue-mode TX message size.
-- Remove unused labels in DT example.
+- PATCH 1: Permits to use "core" clock on S4 SoC and all the ones that fallback to it.
+           Rename "clk_a" and "clk_b" to "channel-a" and "channel-b". Thx to Conor's feedback.
+- PATCH 3: Rename channel clock-names as done on patch 1.
+- Link to v1: https://lore.kernel.org/r/20260924-add-t7-sys-pwm-clk-v1-0-05b91e87f0a9@aliel.fr
 
- .../mailbox/google,lga-mailbox-array.yaml     | 271 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 2 files changed, 272 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+---
+Ronald Claveau (3):
+      dt-bindings: pwm: amlogic: Add bus clock for S4 like
+      pwm: meson: Add optional bus clock for S4 PWM
+      arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes
 
-diff --git a/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
-new file mode 100644
-index 000000000000..10b3d8e8c11b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
-@@ -0,0 +1,271 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright 2025-2026 Google LLC
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mailbox/google,lga-mailbox-array.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Google MailBox Array
-+
-+maintainers:
-+  - Douglas Anderson <dianders@chromium.org>
-+
-+description: |
-+  The Google MailBox Array (MBA) is an IP block in Google-designed SoCs
-+  starting in Laguna (AKA "lga", AKA Google Tensor G5). In a typical SoC
-+  that includes this IP block, there are a number of instances of the MBA
-+  controller with each instance having slightly different hardware
-+  parameters and intended for communication with a different remote
-+  processor.
-+
-+  An MBA instance has a "host" that is defined as the processor "providing"
-+  a "service". This is typically not the main Application Processor (AP) but
-+  is instead some specialized co-processor in the SoC like the Central Power
-+  Manager (CPM). A processor (like the AP) talking to the "host" of the MBA
-+  is a "client" of the MBA. A given MBA instance only ever has one host, but
-+  it may have several clients. For instance, the CPM (an MBA "host") may need
-+  to send/receive mailbox messages not just from the AP but from other
-+  processors in the SoC and each of these other processors can be "clients"
-+  of the same MBA.
-+
-+  The "host" of an MBA instance has full access to everything in the MBA
-+  instance. It can access its own private set of "host" MBA registers, the
-+  "global" MBA registers, and all of the "client" MBA registers.
-+
-+  A "client" of an MBA instance has access to the "global" MBA registers
-+  (which are read-only from the client's perspective and expose hardware
-+  configuration such as per-mailbox buffer sizes) and one or more sets of
-+  "client" MBA registers.
-+
-+  These bindings are focused on describing the MBA from the point of view of
-+  a single client. The parent node represents the MBA instance as a container
-+  and is not itself a mailbox provider; each child sub-node is an individual
-+  mailbox provider.
-+
-+  As per above, a client may have access to several sets of MBA "client"
-+  registers. Each set of "client" registers represents a logical mailbox
-+  "channel". However, because each channel may have different configuration
-+  parameters and a mailbox "channel" in typical usage means one of a number
-+  of identical channels, each channel in a Google MailBox Array is typically
-+  referred to as a full "mailbox" and the whole collection of mailboxes as
-+  the "mailbox array".
-+
-+  Mailboxes in an MBA instance have these features:
-+  * 1 to 256 32-bit words of shared memory.
-+  * The ability for the client to ring the main doorbell of the host and be
-+    notified when the host Acks the doorbell.
-+  * The ability for the host to ring the main doorbell of the client and be
-+    notified when the client Acks the doorbell.
-+
-+  Some mailboxes may also have the ability to have counted doorbells. This
-+  means that the receiver of the doorbell can tell how many times it rung.
-+  This is intended for implementing "queued" mailboxes. See below.
-+
-+  The MBA hardware doesn't have any specific directionality. That is to
-+  say, both the host and the client have full read and write access to
-+  their shared memory. All mailbox instances have doorbells going both from
-+  the client to the host as well as the host to the client.
-+
-+  The mailboxes can only be used for communication if the host and client
-+  both agree on conventions. These conventions are described in the
-+  device tree as they describe how the remote firmware is expecting to
-+  communicate.
-+
-+  Current known in-use conventions:
-+  1. An RX mailbox with payloads that are of a well-defined size.
-+     On mailboxes of this type, the host is the only one to write shared
-+     memory. After placing a fixed-size message in shared memory, it rings
-+     the main doorbell of the client. The client reads the message and Acks
-+     the doorbell.
-+  2. A TX mailbox with payloads that could vary in size.
-+     On mailboxes of this type, the mailbox client is the only one to write
-+     shared memory. The client always writes a payload to the start of shared
-+     memory and rings the main host doorbell. The client then looks for the
-+     host to Ack the doorbell. The clients of the mailbox have ways to know
-+     the size of any given message.
-+  3. A half-duplex TX/RX mailbox. This is a mailbox that can switch between
-+     convention #1 and #2 above. Since both sides write data to the start of
-+     shared memory, the two sides must have some convention to know whose
-+     turn it is to send a message.
-+  4. A "queued" RX mailbox with a payload of a well-defined size.
-+     This type of mailbox is only possible if the MBA instance can count
-+     doorbells. On mailboxes of this type, the host is the only one to write
-+     shared memory. When the client doorbell rings, the client reads a
-+     fixed-size payload from the next "slot" in shared memory and then
-+     updates its internal state. The shared memory is treated as a circular
-+     queue.
-+  5. A "queued" TX mailbox with a payload of a well-defined size.
-+     This type of mailbox is only possible if the MBA instance can count
-+     doorbells. On mailboxes of this type, the mailbox client is the only one
-+     to write shared memory. The shared memory is treated as a circular queue.
-+     The client writes a fixed-size payload to the next "slot" in the shared
-+     memory, updates its internal state, and rings the host doorbell. The
-+     client can keep writing more messages as long as the circular queue isn't
-+     full. The client gets an interrupt when the host Acks a doorbell and can
-+     tell how many doorbells still haven't been Acked.
-+
-+  Conventions are selected via properties on each mailbox:
-+    1 (RX):            google,rx-payload-words = <N> (omit for doorbell-only)
-+    2 (TX):            no property
-+    3 (half-duplex):   google,rx-payload-words = <N>
-+    4 (queued RX):     google,rx-queue-payload-words = <N>
-+    5 (queued TX):     google,tx-queue-payload-words = <N>
-+
-+properties:
-+  compatible:
-+    const: google,lga-mailbox-array
-+
-+  reg:
-+    maxItems: 1
-+    description: Global registers
-+
-+  ranges:
-+    maxItems: 1
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+patternProperties:
-+  "^mailbox@(0|[1-9a-f][0-9a-f]*000)$":
-+    type: object
-+    description:
-+      Each sub-node is a single-channel mailbox in the array. Mailboxes in
-+      the array are spaced 0x1000 bytes apart starting at offset 0x0 of the
-+      client register region mapped by `ranges`, so a mailbox at offset
-+      `index * 0x1000` corresponds to entry `index` in the global registers.
-+
-+    properties:
-+      reg:
-+        items:
-+          - items:
-+              - multipleOf: 0x1000
-+                description:
-+                  0x1000-byte aligned offset of this mailbox's client register
-+                  window within the region mapped by `ranges`, matching the
-+                  mailbox's index in the array.
-+              - maximum: 0x1000
-+                description:
-+                  Size of this mailbox's client register window.
-+
-+      interrupts:
-+        maxItems: 1
-+
-+      "#mbox-cells":
-+        const: 0
-+
-+      google,rx-payload-words:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        maximum: 256
-+        default: 0
-+        description:
-+          The number of 32-bit words in each mailbox message received from the
-+          remote processor on a non-queued mailbox (RX-only or half-duplex).
-+          May be 0 for doorbell-only.
-+
-+      google,rx-queue-payload-words:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        minimum: 1
-+        maximum: 256
-+        description:
-+          For a queued RX mailbox, the number of 32-bit words in each message
-+          received from the remote processor. The shared memory is treated as
-+          a circular queue of slots of this size. Only usable on instances
-+          with counted doorbell interrupts.
-+
-+      google,tx-queue-payload-words:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        minimum: 1
-+        maximum: 256
-+        description:
-+          For a queued TX mailbox, the number of 32-bit words in each message
-+          sent to the remote processor. The shared memory is treated as a
-+          circular queue of slots of this size. Only usable on instances with
-+          counted doorbell interrupts.
-+
-+    allOf:
-+      - if:
-+          required:
-+            - google,tx-queue-payload-words
-+        then:
-+          properties:
-+            google,rx-queue-payload-words: false
-+            google,rx-payload-words: false
-+      - if:
-+          required:
-+            - google,rx-queue-payload-words
-+        then:
-+          properties:
-+            google,rx-payload-words: false
-+
-+    required:
-+      - reg
-+      - interrupts
-+      - "#mbox-cells"
-+
-+    additionalProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - ranges
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        mailbox@5250000 {
-+            compatible = "google,lga-mailbox-array";
-+            reg = <0x0 0x05250000 0x0 0x00010000>;
-+            ranges = <0x0 0x0 0x05260000 0x00020000>;
-+            #address-cells = <1>;
-+            #size-cells = <1>;
-+
-+            mailbox@0 {
-+                reg = <0x0000 0x1000>;
-+                interrupts = <GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH 0>;
-+                #mbox-cells = <0>;
-+                google,tx-queue-payload-words = <4>;
-+            };
-+
-+            mailbox@1000 {
-+                reg = <0x1000 0x1000>;
-+                interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
-+                #mbox-cells = <0>;
-+                google,rx-queue-payload-words = <4>;
-+            };
-+
-+            /*
-+             * Mailboxes at 0x2000 and 0x3000 are allocated to another
-+             * processor, so they are omitted here.
-+             */
-+
-+            /* Non-queued RX or half-duplex mailbox with 8-word RX payloads */
-+            mailbox@4000 {
-+                reg = <0x4000 0x1000>;
-+                interrupts = <GIC_SPI 254 IRQ_TYPE_LEVEL_HIGH 0>;
-+                #mbox-cells = <0>;
-+                google,rx-payload-words = <8>;
-+            };
-+
-+            /* Doorbell-only or variable-size TX mailbox (0-word RX) */
-+            mailbox@5000 {
-+                reg = <0x5000 0x1000>;
-+                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
-+                #mbox-cells = <0>;
-+            };
-+        };
-+    };
-+
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index aaa778b95277..45aad063b3a5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11424,6 +11424,7 @@ S:	Maintained
- P:	Documentation/process/maintainer-soc-clean-dts.rst
- C:	irc://irc.oftc.net/pixel6-kernel-dev
- F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
-+F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
- F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
- F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
--- 
-2.56.1.987.g2ec0ab4260-goog
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 13 +++++++---
+ arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi        | 28 ++++++++++++++++------
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        | 28 ++++++++++++++++------
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi          | 12 +++++++---
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 20 ++++++++++++----
+ drivers/pwm/pwm-meson.c                            | 15 +++++++++---
+ 6 files changed, 88 insertions(+), 28 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+
+Best regards,
+--  
+Ronald Claveau <linux-kernel-dev@aliel.fr>
+
 
