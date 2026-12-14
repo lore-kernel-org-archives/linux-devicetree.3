@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797278367;
-	b=zQHC8E13yX1vrQDoDF4+b9VQd60BLoPElnvFvjLD4wRTiW7wDp/Oghr2XaejNYWuLjSe
-	 wydojEj6CFhLvYhCcZNvGFcv3PIhEYUv83ofJ55vu3fOIjYxzDMdJS5poEe7NvjeTQKY1
-	 V6N2Y1BgtQNafF6FghjC+bRskicrIxJOzb2BqUmNQNO8mYSokg7NnAUK6Q/4fmgfot8CB
-	 aaO46ff7c51ICFyzZkXf3rglBDjXN5ARmgTrL570DhN/KWD9VCySS/gdQCONBxgnRx1Uj
-	 kDUMugij8fXaNEdtfV+SZ5F5inNgj115HrFITpVYVnsagEEfxTgal9usgb2o1ct3qXw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278367;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2FwiydDxJlTXgFH06bQqEuypnFW3DATndRYay3tXZ9I=;
-	b=AfsOkgN04IREkZ+68X7fRLz6kSPdB6QlrsYWrAblGRu9daiqXXm2nUzCictrC+qf0dwk
-	 aDcJ+IWMcuZnf3YzmB2MLmVrMThkmWP2sdEshRCv3IDxm6AZpf+NcTJs4o1b6Chox5mqK
-	 NNSu8oi4+G+6FoX4jhe67oxO/x+e3xTBP45NU/rtQIXLo3WsfEZcsvDFB4YLCialX/JAF
-	 Wv4fE8snOj8TZSx2VNyIyUzSR8BkeErMfgNY+6tBUmsIQqZAF29Z5Et2MqDfVRS3yYx/2
-	 8zd2yBN9pV0OxxUoPLhvCiM2xdVThw/psASz9jID5WVjOfD2fJJdWaQ4n9Uwf6sdQ/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A16GENAG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48C0606A32F;
-	Mon, 14 Dec 2026 19:59:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A16GENAG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797278366;
-	b=nidxRx2JyPOFKnCIRAepPK04qF9C+kgA1E17zpRnZe3J6fpDgx8yG4WhvQuVouuGsG2w
-	 +j8kFNQZ3RHuG2Vonrm8NV0lhJ7VjnegVDyc8tcafGIYg5LCdDRb3LP2ZcnAtFQwI+wyb
-	 SIAdDNVAbPYR5Ptnz1sISVrj74ENQ+Yl3e9eQrf6ocfQHtGIwg0RGhXtU7Cq0dgelk1Go
-	 rUoHy/FCa9q8l8h4QRAMc7CsDOZfSTsL9AKeRV+5UnJQicsxcDkKvr3rH53NRiej5I+pv
-	 K0/eCPJLty7giNeY0E9vAxaN8vt+LyH4Jfl+XE+ys/WwJhqGQgSFZL5B8vPc8NgdaQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797278366;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2FwiydDxJlTXgFH06bQqEuypnFW3DATndRYay3tXZ9I=;
-	b=z6DpPK9gJrSC2eE8ohInkWGWZ87erd15WlM3nrtMQdKjO1qreM9zos6J8HcAH9mD/QPE
-	 oGnD13YDX4hilVwSkVXxvVScNoYlMkIpjzg+mPP5IPorDSw00jHGcliP8gJn5S3rFaplW
-	 IdRLbrYuHKyRjtvqyiqefBF4yxrveWbeRlVHYfauZmYysjLtNBbiPRKwf53EoHYmXzgle
-	 McbDCY6xD9LyxmvjF4yOUlilAgXx5KwFvq4+LWr0x4xet33TcbWbRt2NjDijFil6eRTnU
-	 63XFzVYVAHXQW15AYsrU6tbVA7RWczB5CME7BAUxvPgwZ/fqc9wxPN+++aOm7Sl0Thw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797278446;
+	b=I7y/hgk6gIk1qA7CqDvf8bMui7ZDihR8F6fFUP6cuMXY1BJFjmY5CZYYDJE76wvrcPaF
+	 qE658JEjD7zaSydpy+F7g0E2QlyMBcx24nl1vMm7Ahag32rlNU2KJwAT6EFRc2NVD+Byg
+	 NFqrG7qIseDGUW6sWd21xmX3PE+SzGbHx3pnxNQWRQaLy5B8N65uOWGs3Ys88U4s4CbGs
+	 E3Hb01EJtWOjdtZZNcVqHbbTZ5HemVxsJHlSdJia3uhMarbMTa3UKJT6+8/I00HnKh0mi
+	 nDTK3CCw/5WroRZ1lnOSoUkA5NsJMF9hh51HRU1rDP5diXtUFhZLrxwXXcV5WiXCEoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:Date:Subject:To:CC:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5Yf77yGZOHNJAbSkKyNgQPT9HssNNpCQor1jilmSaW4=;
+	b=J5Tdg4wbLMRKtK0c0GjlDMqE+Z6Dp7OrBOU3H7UTSO5Jrh+aZg/8/BbDMtIXl8PA9q20
+	 bWzATYpXbLv2mjLCtkSlOEnA12OZfVqbQWC/awLwPKmmogkgTPb/u1dJkG06vOMeOLEOV
+	 wwJasOo04k4418/rDZbkYRCwxbevZNY9Jue8PpssVWBeLRJNAsx04ZMmJiNJWB7ac9CBA
+	 5AKXPSrLkLUX3u0E/X8Y1SOuCYhyxAMwycekM0XO3jDpnwM+21BNWKes1w992jB/WFS4w
+	 fxHNCa3WmqF6xNKOHcaxDLxcW+DGzQe8uVh+yBcxKrqwlvEP5KKQ7iEpcBAnvpdBtyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmKgo3AB;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F16C91F0156A;
-	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278366;
-	bh=2FwiydDxJlTXgFH06bQqEuypnFW3DATndRYay3tXZ9I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=A16GENAG45niV6Q332MnGDmELnpteSjehIshulO5lVXL+FfdHPQDBZTbfLRv3/s9u
-	 TqudQSPSwnWgzbLPL0lqsbytXmDcAJd78lYCQeyDUUGaL6P/SEjb0DPI9MmMZnmjMw
-	 Xi61LSQRFc6Rrgzm9njEZcNda7/K0qYdVEjPpTosVoAznSCYrmYM+lkkphkd+LIr8t
-	 mliJ+yB/vhlkQ82Y0XAedh7YpryiuSdoa38mPLj1i7nj31w+XCPNnlP3v/QFce3Zii
-	 kYLeF76ZZSa1gglso/zLjGB41irGaLJMHiEBKDGrwwO+WyQLrXltEXHIm7qfhLJhng
-	 H75V8i3NxSFCw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F4D153D08;
-	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Mon, 14 Dec 2026 20:59:16 +0100
-Subject: [PATCH v5 3/3] arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to
- PWM controller nodes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD3B606A321
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD3B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmKgo3AB
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso2946612e87.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797278444; x=1797883244; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
+         :date:from:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Yf77yGZOHNJAbSkKyNgQPT9HssNNpCQor1jilmSaW4=;
+        b=nmKgo3ABPqft04sVByWqUIR3E2g2GAjdPhkDTKx2BGchfXzxE1GFAvpaCUuEMNC8hk
+         VVnjkcjCeiG7Mm3f6pCc9Z0GBRLIpy/bWu79EMbU9WU50Tf+gWbgFWGuj5rG60FYxa+b
+         J7UOYoYaMw5MYD/fEqjfcdBxGiq1VMu8MFdGHZau+zMkX8gP9dzHXzqHOcGdaiecIbkC
+         LcFkh0g6F/RS/5QeuD9KsuXX8qAyo1EdzzXn/Pqg74JzpzgNsAFSwQ3+ltOaIi7iBCjN
+         IG+Y67pXSSK5QFAkluNR8tsavk6zoKiDGvczj01+2Vr0JBZBsQeyQR1Nc+3H8Q0qGe9o
+         bIMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797278444; x=1797883244;
+        h=content-transfer-encoding:content-type:mime-version:cc:to:subject
+         :date:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5Yf77yGZOHNJAbSkKyNgQPT9HssNNpCQor1jilmSaW4=;
+        b=m9fpAyPaHkmLAd2YIbtL78kVgAJVS0GQYp9OK68ou7FigvS5J/yh26izESqMtLylPs
+         y8z4Rq7YeuRuHqUZj8TJuarDcZU5xg+NZNGbu6dcMS8CXu1t0LQFXXU/R2LdjnJyqPTK
+         P8TlYY65X8dmgVfCttXJG6IHLmQStnXV2PbEh+Xl1A/CGXTF8Do4Knnmps5lNd1gA7c7
+         AMo6Ra7VDovNVvdHg/5CS2vP5cK0tNXsXYz7XlxEt8hmy0/jWvc0oFgxCJOwZw/JCaJ0
+         trmbF6tgS5KsYsWvIoo9zFo2niIM+bKQPeHewQZ5YelV8Kb1e6iESWrfLInUyZYyDjgf
+         O+mg==
+X-Forwarded-Encrypted: i=1; AL+hErGWak9ogI6pwEpO17upbOnw/+G0euwEo+UILU/cgNfkYlkUemltx+KbS2d8Zv5d+6iJ864Ljw9+b4YI@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhcFbP+P9gqdIjxjM8JulwfgD+5OfYvfjfDxkXIzxZcXTEPLb+
+	XeP/Bkru4wvTdWJAlSK3rqEuKi/yMfHM3h6Mdqe2NcrROCrgW2qwgGaO
+X-Gm-Gg: AZFdTZeijQb5HSIBDK7flp4GLKgqb5nvhN8pX9fcFBDUEgHtSf7bDVqsBPHzs0CZBOT
+	4iXQihFighZmB6Ur4GcO9URFb+vMQQvyi7sDI9WRT/NpTdtE36KGeq3wkDFlD2PINN/hW8k80Sn
+	Ms70PngfPOEsEm0UPO7c/tAetuuhPYfuoHNUDR4ZNcPnLRCTNmWudx0zHEu07D+xnmO9MHPuZXA
+	CcBPzqwc5/PNNlkZuh6RAjRVZb5RU9+/Hz2P8GmS0aHq9YotO4zdviOZ7sbQTKyGNLDxzRQdAqh
+	l98Xil2LUMVyD4Pjf0/mr3+9JQHkI43F4wGkOEj7fY983Dn8FrAWIdHO404Wp19lsz2JufX9w3g
+	84nyrRIpAOfRYIzmgwcvevAKjzyOPT6DSojugZCe7tz6CNFV8uaFB8CymX1DLsnVaMoCQoavsms
+	Y7ivH0uZFbMWRP04xQ1qlgrOwtVtr31oFULEOvugM9NAdEbzR2Xz82iR6W7WHpIUG3OruqA6aXm
+	wFGRfKu7wLdJrVbxiw+T9T7EqALofsgHnp8d8aa4eFLZpFgF7+ozl9yXtDGicrNZ6GM/Ug2uNgL
+	DMYRSb3i2zu+WOohJA8iR9de1HjmPMZvasFb
+X-Received: by 2002:a05:6512:2214:b0:5bf:ce24:b1a with SMTP id 2adb3069b0e04-5c515f571fbmr2003255e87.12.1797278443622;
+        Mon, 14 Dec 2026 12:00:43 -0800 (PST)
+Received: from ACME.lan ([178.184.250.4])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51aff244bsm1539643e87.78.2026.12.14.12.00.41
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 12:00:43 -0800 (PST)
+Message-ID: <6b204aeb.f2bb4143.1bef7e.878e@mx.google.com>
+From: Nikolay Vostrikov <anergo@gmail.com>
+Date: Mon, 14 Dec 2026 23:59:54 +0800
+Subject: [PATCH] arm64: dts: rockchip: Fix USB Type-A wiring on NanoPi NEO3
+ Plus
+To: Heiko Stuebner <heiko@sntech.de>
+CC: Jonas Karlman <jonas@kwiboo.se>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,310 +98,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-add-t7-sys-pwm-clk-v5-3-72108de3dd4e@aliel.fr>
-References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
-In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10370;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=AewiOYHIHeo05Jtjk5jniLD38sSEJQwTTIXTwxEOPoo=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7aC16yGO1fjF3LPNTqqdK+j7P/VWvZMORuuv3zyCruVH
- CUkNC90lLIwiHExyIopsvTPtTzx7vLRM1/3qKfAzGFlAhnCwMUpABOpesLIMCP85aqPy9I4D39O
- s3gx80xtQW10oc9N5pVGTBr/A8zW/2Zk6Ov/+ntZMR/fSX3/q5FZS/wr7wq8vLrUwdO26Up6pUk
- gBwA=
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+The USB1 Type-A connector on the NanoPi NEO3 Plus is wired to OTG0.
+Its USB 2.0 data lines go to the OTG port of the USB2 PHY used by
+DWC3. R3922 pulls the ID pin low for host operation.
 
-Describe the system clock of each PWM controller as a third clock,
-and add the clock-names property expected by the updated binding:
-"channel-a", "channel-b" and "bus".
+The USB_HOST_5V switch supplies this connector, but its regulator
+is assigned to the separate host port used by EHCI and OHCI.
+This ties VBUS to the wrong PHY. Move phy-supply to usb2phy_otg
+and configure DWC3 as a fixed host without the extcon reference.
 
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Fixes: 6782665f70d6 ("arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 Plus board")
+Link: https://wiki.friendlyelec.com/wiki/images/a/ae/NanoPi_NEO3_Plus_2601_SCH.pdf#page=15
+Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi | 28 +++++++++++++++++++++-------
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 28 +++++++++++++++++++++-------
- arch/arm64/boot/dts/amlogic/meson-a1.dtsi   | 12 +++++++++---
- arch/arm64/boot/dts/amlogic/meson-s4.dtsi   | 20 +++++++++++++++-----
- 4 files changed, 66 insertions(+), 22 deletions(-)
+Hi Heiko and Jonas,
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-index 4e6757a57fb9..2de68d2a2fb5 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-@@ -824,7 +824,9 @@ pwm_mn: pwm@54000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x54000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_M>,
--					 <&clkc_periphs CLKID_PWM_N>;
-+					 <&clkc_periphs CLKID_PWM_N>,
-+					 <&clkc_periphs CLKID_SYS_PWM_MN>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -843,7 +845,9 @@ pwm_ab: pwm@58000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -853,7 +857,9 @@ pwm_cd: pwm@5a000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -863,7 +869,9 @@ pwm_ef: pwm@5c000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -873,7 +881,9 @@ pwm_gh: pwm@5e000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_G>,
--					 <&clkc_periphs CLKID_PWM_H>;
-+					 <&clkc_periphs CLKID_PWM_H>,
-+					 <&clkc_periphs CLKID_SYS_PWM_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -883,7 +893,9 @@ pwm_ij: pwm@60000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_I>,
--					 <&clkc_periphs CLKID_PWM_J>;
-+					 <&clkc_periphs CLKID_PWM_J>,
-+					 <&clkc_periphs CLKID_SYS_PWM_IJ>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -893,7 +905,9 @@ pwm_kl: pwm@62000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x62000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_K>,
--					 <&clkc_periphs CLKID_PWM_L>;
-+					 <&clkc_periphs CLKID_PWM_L>,
-+					 <&clkc_periphs CLKID_SYS_PWM_KL>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..36add9392996 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -721,7 +721,9 @@ pwm_ao_ef: pwm@30000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x30000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_E>,
--					 <&clkc_periphs CLKID_PWM_AO_F>;
-+					 <&clkc_periphs CLKID_PWM_AO_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -730,7 +732,9 @@ pwm_ao_gh: pwm@32000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x32000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_G>,
--					 <&clkc_periphs CLKID_PWM_AO_H>;
-+					 <&clkc_periphs CLKID_PWM_AO_H>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -744,7 +748,9 @@ pwm_ab: pwm@58000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -753,7 +759,9 @@ pwm_cd: pwm@5a000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -762,7 +770,9 @@ pwm_ef: pwm@5c000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -771,7 +781,9 @@ pwm_ao_ab: pwm@5e000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_A>,
--					 <&clkc_periphs CLKID_PWM_AO_B>;
-+					 <&clkc_periphs CLKID_PWM_AO_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -780,7 +792,9 @@ pwm_ao_cd: pwm@60000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_C>,
--					 <&clkc_periphs CLKID_PWM_AO_D>;
-+					 <&clkc_periphs CLKID_PWM_AO_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-index f59495c1885a..d52a86ae60a8 100644
---- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-@@ -544,7 +544,9 @@ pwm_ab: pwm@2400 {
- 				reg = <0x0 0x2400 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-@@ -555,7 +557,9 @@ pwm_cd: pwm@2800 {
- 				reg = <0x0 0x2800 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-@@ -655,7 +659,9 @@ pwm_ef: pwm@5400 {
- 				reg = <0x0 0x5400 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-index a0b47c505ab5..8f6bc50ad25c 100644
---- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-@@ -685,7 +685,9 @@ pwm_ab: pwm@58000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -694,7 +696,9 @@ pwm_cd: pwm@5a000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -703,7 +707,9 @@ pwm_ef: pwm@5c000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -712,7 +718,9 @@ pwm_gh: pwm@5e000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_G>,
--					 <&clkc_periphs CLKID_PWM_H>;
-+					 <&clkc_periphs CLKID_PWM_H>,
-+					 <&clkc_periphs CLKID_PWM_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -721,7 +729,9 @@ pwm_ij: pwm@60000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_I>,
--					 <&clkc_periphs CLKID_PWM_J>;
-+					 <&clkc_periphs CLKID_PWM_J>,
-+					 <&clkc_periphs CLKID_PWM_IJ>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
+I based this change on the Rockchip v7.5-armsoc/dts64 branch.
+The schematic for PCB 2601 shows the SoC connections on page 7,
+GPIO4_B5 on page 9 and the connector and power switch on page 15.
 
--- 
-2.56.1
+I tested the Type-A port on a NanoPi NEO3 Plus (RK3528A, PCB 2601)
+with OpenWrt on Linux 6.18.67 and with Linux v7.4-rc7. Both kernels
+used the standard USB2 PHY driver. A DN2101 enumerated at 480 Mbit/s
+and an RTL9201 USB-to-SATA bridge at 5000 Mbit/s. I tested hotplug,
+SSD reads and a reboot with the SSD attached. I did not test the
+Type-C data path.
 
+For these tests I kept the VO bus active to work around an early
+boot failure. The separate RFC is titled "pmdomain: rockchip: Keep
+the RK3528 VO bus active". This DTS change applies independently.
+
+I built the DTB on the Rockchip branch and ran dt-validate on it.
+The only W=1 dtc warning concerns /soc in rk3528.dtsi and is
+present with and without this change.
+
+I used OpenAI Codex to help compare the schematic with the DTS,
+draft the change and commit message, and check the UART logs.
+
+Thanks,
+Nikolay
+
+ arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+index 26f7aa4fe1ae..24bd7ce98760 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+@@ -78,7 +78,7 @@
+ };
+ 
+ &usb_host0_xhci {
+-	extcon = <&usb2phy>;
++	dr_mode = "host";
+ 	status = "okay";
+ };
+ 
+@@ -87,10 +87,10 @@
+ };
+ 
+ &usb2phy_host {
+-	phy-supply = <&usb_host_5v>;
+ 	status = "okay";
+ };
+ 
+ &usb2phy_otg {
++	phy-supply = <&usb_host_5v>;
+ 	status = "okay";
+ };
+
+base-commit: 3130811628a9e030116ea98c9802da48f3a0ba19
 
