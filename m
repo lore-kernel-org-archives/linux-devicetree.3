@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233588;
-	b=GhwMSH7dNTzgi4STOt8qPz3+a2ib3YLZhG76TSUxrmwrAUKoDhR/nB0RedlCdf2Lw3L/
-	 05QxeiexQcgP4oDhh7NJDArAzCchZhnnqc7Uni7RZtsA+MAIuEgRXqpz7WckBP8MhYyhd
-	 paftlfI2uGsq5AL5ch+fLT0k6gKF0hbiLuM+tt3ZB2M0uGyowpGNbyHKEuugyOiyq8pE7
-	 vDSNswESOkE0pJOaW5zv752ymrF+yOzjeiNr2OdUsJ3cRLz4MABbZWDkzTUCtFqY03Ex5
-	 GtJbcyz2++kQeM9jy6Z7P8hP380e4Yq4vm+MxAvFq8altoSRmnzT8Y3tWzNBnsKihwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233588;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
-	b=WeQllwwqBw6X4I+VR6P1DsB7M2RF1rtkF4xGlc3BdIbYPJyt8JyPH5Hp9XUTL7codKfd
-	 acRSr8fRkinUwVMsG/nxy1Ax4RreZavYte8OSX5CtJHYfLIaO8d87GxbGcw4pVXm20CHz
-	 aucUDU3H06FzC99M3RvZMxu27d5v6rV2f+QKdNSOXLiSW119WWPiODAUmSPaG1nqTEzm+
-	 d0oVFo4EvBNqaR+A4hZsGkDHIr8bXcq4iFiT2RQmYhkTo1JRGRHgE2YbFQZUjxe2dNzRL
-	 dnfENdXXeSrRtDU3SWWPnDyWW/oZdbDpitrFR81DyxkxGplJRNQDj2X4fKRmIWw33Vg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797233816;
+	b=N6+wa7k5lqOT+B3v+u+Q7Dn/bWMF3aeQhYWD+Y7YyacDlWDa2YZyigt69VLX17YFFY/r
+	 JffM3ZGfIroegO91dw4d4eq3+NMAQfSXFaHJKgG1I/dZmxkEoPZqGfetdDPTUibFLf8/2
+	 zTPp0I4LoDtZlpyXqteJsVL5wn8Q6qEn20gE6YLF7y//H8XXfQBZaKwSOkjbhzPg9sk31
+	 dvu/LYZ+ilzSwcPXkotndA88Cldf2K7i6jFw7GPIeGU8ZPtW8lZHJn4ApRZLEnUO3jmCW
+	 NCcrBnNsVd3ZrWziF+SgrnaPXJueAYvMnwWNTtDuYQZJOTu0vwyxjZQr2SKRqVNHnGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233816;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=abeu1Dcc5ssk10p7rs6DEwmcgfpOrsZXZiHxLOeKqn0=;
+	b=WFjRfaGeA7OuVMFJnWMZjHwXkBed3DC7MZW63WIT2eVlV2MY8QYl0qxopJ4cIQBB3KHQ
+	 UjJlMWYmBKLUmnjAu23YiLU9ALfPtl9Uc5oniJ6diFm8WPuCdjRrzBixXRkNHZkLU+sL0
+	 yfw+ZWNgBFe2lLFBDZGJ5i6xED23ldrncaqKlTQX1V6Vvh9Dtgxqt3klml9tQV2hSbhSt
+	 6hH8T4G51KeLQcI6KxGK7hbpIu54rqNLfIQQZBvO0wGxQgd19R+UVw5R7OLIGhK4pU7cU
+	 xAy3698FFwqMIU8Lv/baCp0jBCEHxYKTJOXmzdlTaU+1gOMvYQ0g9kRERjKxaG+Uiqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2138.outbound.protection.partner.outlook.cn [139.219.17.138])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C33E606A32D;
-	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okk1id8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2539A1F00936;
-	Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233588;
-	bh=gxvgSZa0867E3F9gevWbfMOPfbEdcdHvP38VP/G4yZY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=okk1id8kD0SrL0XZpGnaZ1zHp/ryn14XlI+t43o46zLKOz/vCndgs/Od4H5xaHfbv
-	 5hfLDf4BkIF3sWWcT+IRR033N31iFUW25iY/wYSMpp9r0gxitoxtiLi2qjIwYdVKww
-	 G5xsuHDps8YNGkS7+rbxnT1MciaFhpojwu9jlRmLdKANmr27G1cjpgUvdKLsDoj75b
-	 Iq1HVMklDrshrv9Hqw8K8n5boDJ+RsvB0nM0QLS8Gt3GuSNCDl10iqJCm793LA8RWw
-	 g5NtEjbuXDPV4Aqz61gDujt2j0awYX0RbCydtv5UyZVPsbl4G0KtLDMokcHhz9Iwny
-	 ikehScsMV37xA==
-Message-ID: <sashiko-outbox-267981@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] clk: qcom: Add Global Clock controller (GCC) driver
- for Camano
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
-References: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
- <20261214-camano-clk-v1-2-46819cc1f5fb@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31ED606A327;
+	Mon, 14 Dec 2026 07:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31ED606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=YOfRRDxeA5SFCnwXWnDBskASnliWGXZPRlGUSrVvX+FN0Wn1pYQikupvyJs+v8b/Ohet511/t9vkkyq/YstRPVmW4yY4FCbHLYoUNkBUVGpsNCwDQxlMY1JQEoIGPeV8yXbPDIghwofufv5mRkKjkMKogjgp8sJKQ/TEshRKTaLG7ld/sg+XRUBGwEG+HFkJLfZoaMpxgw9f7CRszqpm3wLAsLqwOiH7Eo2IuPh/FoRpf7QBY3jJpgJw5Uh4hV7MJPD+pudxLaTUOsNxsiv/5aJPXPP9+Sty2QiyMzovjjoWzWf6aqXQa7ufqQ0R3Ey+9PHVJ+KuqapmSgdvy3RnmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=abeu1Dcc5ssk10p7rs6DEwmcgfpOrsZXZiHxLOeKqn0=;
+ b=DBNaWZJ7dvjoxjc6DorTpcYUyH2Ys/7CgdOHrp2PdJzNOAM8tr+ugP76m503A+u4Clocd3HUdvrreD723LJ0EXOaOgVRlillZSAtyD+Ni1S5j7l81Oqjb+BTpmmswRNejdNBjiuIU54QePI0YmAm6BBDPpnaAcIXxB5lhEwg02EDvOi1svtdGMjk9IEAXspEPTgj1gx1qYFFkJYSJlYxYaWVkH89NvIzy3/y0USx/13v5rfGcGz0k2VK0D3QRJs3QmZrxEDAX2mV195DvuN9ucA0dA6TgkJ2sn3IEwuW4uU6TINLnV7Dl+dFqlqefW0dOqutlVm50xPOGyNBFYamog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0561.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:f::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Mon, 14 Dec
+ 2026 07:36:36 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
+ with mapi id 15.21.0688.013; Mon, 14 Dec 2026 07:36:36 +0000
+From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-edac@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH v2 0/2] EDAC: Add RISC-V RERI error bank driver
+Date: Mon, 14 Dec 2026 15:36:27 +0800
+Message-Id: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SH0PR01CA0021.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:5::33) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,161 +95,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:33:07 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0561:EE_
+X-MS-Office365-Filtering-Correlation-Id: a328f784-3edc-45fb-de4f-08df59b4fbf1
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|7416014|52116014|23010399003|366016|56012099006|5023799004|261009223027099003|18002099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261021121427099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	rx7QBW2XJ0K8PeQvcd32ITFc4CvhcUfn2sz9c9JhSdn0g3fhR5GIicSCeFZMOwApAhiBcx8/vJ2bG7Buu1W7a4+7X0wsAK0E6XEDlqtpYgOf9s9sAYEtwXkqM1dR7Oaw03UXtz+2C6xRMwNArZV69FR3Xu58qjVl8QspC3SRLLkhEkwzFddYQsdTVCl5m6qhhcBnbKTB5oS+uvqZAFlxaIQ+JgkXN3zWaMlA8Nh+PqLKGjCbhiHWsyOSqXGOoscICilnvvgzJ7n1dFyAwomMinVOKtj0UTfGOL8MI9CWi+FzL8RZvWMvwSttXO8aypdmiWR6UxdQ5wHsm0yoddDFpP3y01sqWfW8GJcGAUnMlOp5CjmRHr9xaY1YM1oz5l5AWr863/C4r/jeDpiJ4oRvAKl6spRDGca396nUjtBFsmUhtNcqDo2FxKoEJVYMZK39i5cqgiAYXp+M0pYdODeYygG8D/cQdbHhy3emvGplwWYM0oQqx6ZSvWJR7yKBdzhPu4wNea3Cu2WXN3gwGfXszDDmcGxV1vKv0no5+V0+HbJv91aI8foX58MKfUdm0vfE
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(52116014)(23010399003)(366016)(56012099006)(5023799004)(261009223027099003)(18002099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261021121427099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+Qz1aQ5YBy8HusAI1SbJ/kAoNJoDEiG1gZ2PkMtMqLgv+UPMWlY+R4pIgDau?=
+ =?us-ascii?Q?BSsbCt7/mkH4GScpEBGO0QrnlmRrulA1bkIMrW/gSPOOuwQ7O0/jSeziczyf?=
+ =?us-ascii?Q?zi3jQCZrFUHWd61GCNKihGxeS6F6CFlzxWFpkB0KSi712TIWTefEj+gv37Kh?=
+ =?us-ascii?Q?IIz1CVBpQeS09zMiPcnv17/wgSEQS1QSfI0M0R0YPhmcr2SZDYcdmgjuXvJH?=
+ =?us-ascii?Q?66Npcu5jLo3cCCSNnTFMf/cVcMGXjGi3kh/4TkCH4XM+DeXzEn8fJ8ldRhwI?=
+ =?us-ascii?Q?LyxmDyg6xXcxUDlqwstPZY5+FA9+yIhmJUmF/A500uBn+ztDXwJ6i3P1WQwI?=
+ =?us-ascii?Q?TPWa9ofoKS5QhhsXEFWYFgpUZnoSE3mkJGwPn7SYg7uwLYQsHj3MMCNJy+WX?=
+ =?us-ascii?Q?cTqrwOCb+K2+5BpotoY95mEgcDzha2sG/IsPWTRKuPaezOMhFHJGb74350gS?=
+ =?us-ascii?Q?DpwPJAs1233t8NhIb7ccIaWgOtJ/UPsjkvqxQRoesELtLAUObKe+ja2IdDck?=
+ =?us-ascii?Q?3WmmOdd4IK30o1foXgoGaa+EFINn1kDpVbhTJtabWWYEoweAaZSfHKQ29p52?=
+ =?us-ascii?Q?zedKwbCZywKhtDKWtd4UUgNzlKFuIk9THTkYw1FnAyfJI8c5LV+8nQchEwvV?=
+ =?us-ascii?Q?Dteqff/sWmwN8WlyWXfi/LcfozXI0HUsK7w2dm/4dY9EW9ct0q3FptSrKa2i?=
+ =?us-ascii?Q?2xPGqG2CF/+2XyXiFRTLW/ttIn9mRJAqRBJG00B2rD5fh54NoDhg4MfCjM9u?=
+ =?us-ascii?Q?5dEnqanZ1orMotEKQM2tvjTfXjZuBkUjmj+EoLczOVJadAL+tRiMQXvikqJU?=
+ =?us-ascii?Q?Lu9ePKaEPDK8AJijqRgNcfccr9gHvqzvrg1ZtOz2IY2HMzBXzCHE69ttcby6?=
+ =?us-ascii?Q?nv3GGn9PV0vUszrqPvuwvgZgduc7rK6aK7Dlj3VvlNk3fn39EfbCi7qteKBC?=
+ =?us-ascii?Q?8nCjvsvI9SNGIJKVcTGmqRdZDxSLasFIKrRLhP0Srq0tg3kCc73ebPRSbdNW?=
+ =?us-ascii?Q?aBgAi14BDihKIV6kieww70CoVmSYeCTBIY8qAJP8Ra0+pLhs52jaL8t6s1xb?=
+ =?us-ascii?Q?KG1/ma10JW7Iff8eJepuUvuGL+lcIqnKdclasv5bEDAn/oRE/P01QZEw19In?=
+ =?us-ascii?Q?fLqDf4lOqw6fvtNJXiWEShKApbWHF5ovqjU6d8eZhAP0eY/nhQrgf1pj8Qn4?=
+ =?us-ascii?Q?/C2ku0Y584m/XljWIQJYJcGcRAw30mgbNH6T1N9R4mYbWT5dekGgwdPbf0nC?=
+ =?us-ascii?Q?nhJft4Z3uxkMzWCSgzpum08f/V/mFuVKHeHbo3J8nQ+6I4qRi0hyerOV7Lry?=
+ =?us-ascii?Q?q/PyfahEt2miYhk8lAamH7c0+KcYVtWctQCO9/6pP0FFd0+ZewPFIr5m/aeg?=
+ =?us-ascii?Q?VOAW9m8ZCkeYCCeF1nsrIjwc3hvg2moEHu8Pp4YaaFZrhZ3m3XCH/BC1TXR/?=
+ =?us-ascii?Q?2IYjNtgzUj2yEJij5YuCQyY2D/aXVRxv6MiH0UwFdeLy2UI/MESYX+PLoIMI?=
+ =?us-ascii?Q?QdXRbFdR8NtcJ0xKuFD/4ooJqEF+kHJuH1tIWeJw1VV7O/F2L2IwKFP/BeIV?=
+ =?us-ascii?Q?IRTUInM28YYa7RsWrf9UV4t5z2O6FGFEGhwKAC6u8OcaAKIkOVSRnfKAN7h5?=
+ =?us-ascii?Q?qykzUvB2L3yHZ4m5J7FbVBBJf91SChr2HB6rBRU8P0T7/qyARyDQccxyfsgc?=
+ =?us-ascii?Q?hopIHZPe6hsLB3gxWqwkzHM+1VrkdnVSgfn7cuZOWnapxf/41y3YgU2FL+UB?=
+ =?us-ascii?Q?x11Dx80y9osags13uDztmfrKMCbGC+7cn8B0z3tSJgjHVVZHN/jR?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a328f784-3edc-45fb-de4f-08df59b4fbf1
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 07:36:36.7607
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eAEgZhXvTT3Canu32otitRqpYwZLQVIVDfF9jpIpM6b9A41rloH7QrK3WCuuSB+4iNRsReMSbF4ijUqXOEvkBsupENKsFw6BFcZNTQI4XSPaz2mLxFoAvhkaQbI6qPwZ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0561
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] clk: qcom: gcc-camano PHY muxes lack clk_regmap_phy_mux_ops
-  parking
-- [High] clk: qcom: gcc-camano: missing suppress_bind_attrs crashes on
-  rebind
-- [Medium] clk: qcom: gcc-camano: GDSC_SLEEP_ENA_VOTE not cleared for
-  PCIe GDSCs
-- [Medium] clk: qcom: gcc-camano: missing udelay on video AXI ARES
-  resets
-- [Low] clk: qcom: gcc-camano: sentinel in num_post_div causes
-  divide-by-zero
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+
+Error banks that implement the RISC-V RAS Error-record Register
+Interface (RERI) [1] log the errors detected by a hardware component in
+error records. This series adds a common DT binding for them and an EDAC
+driver that reports the errors logged in them. The first user is the
+StarFive JHB100 SoC, which collects the SRAM ECC and datapath parity
+errors of its partitions in five RERI error banks.
+
+Patch 1 adds the DT binding, patch 2 adds the driver.
+
+RERI error records can also be handled by firmware, which then reports
+the errors to the kernel through SSE and APEI/GHES, as proposed in [2].
+That depends on ACPI. This driver is for systems that boot with a
+devicetree and leave the error banks to the kernel.
+
+The JHB100 devicetree is not upstream yet, so this series does not add
+the nodes for the error banks. Neither is the JHB100 clock driver, which
+has to keep the clock of the error banks running: the driver leaves it
+alone, as the error banks do not record errors while it is gated.
+
+The driver was developed with the help of an AI coding assistant. It
+proposed most of the code as diffs over several review rounds and
+drafted the changelogs. I reviewed, applied and built every change, and
+tested the result as described below.
+
+v2 was tested on a JHB100 EVB1 board, with a kernel based on v7.4-rc6
+(7.4.0-rc6-gcd04a6dbfcf8-dirty) and CONFIG_EDAC_DEBUG=y. All five error
+banks report version 1 and layout 0 in bank_info.
+
+The driver was unbound from the DDRSS error bank. A corrected error with
+the custom error code 0x40 was then written into record 1 with devmem
+and made valid through eid; a second write to the status register while
+v was 1 was ignored, as RERI requires. When the driver was bound again,
+it reported the error as a custom one, not as an injected one:
+
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/unbind
+  EDAC MC: Removed device 0 for riscv-reri riscv-reri: DEV 130e0000.reri
+  # echo 130e0000.reri > /sys/bus/platform/drivers/riscv-reri/bind
+  EDAC DEVICE5: Giving out device to module riscv-reri controller riscv-reri: DEV 130e0000.reri (POLLED)
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS1 count: 1 'Unspecified custom error'
+
+Then a corrected and an uncorrected error were injected through debugfs
+into each of the records 0 and 3. Before that, ce_count was 1 for the
+instance reri-DDRSS0 (the error above) and 0 for the block DDRSS0, and
+ue_count was 0 for both:
+
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject CE'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ce
+  EDAC DEVICE5: CE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject CE'
+  # echo 0 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE5: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS0 count: 1 'Manual Error Inject UEC'
+  # echo 3 > /sys/kernel/debug/edac/reri-DDRSS/inject_ue
+  EDAC DEVICE5: UE: riscv-reri instance: reri-DDRSS0 block: DDRSS3 count: 1 'Manual Error Inject UEC'
+
+Afterwards ce_count was 3 for the instance and 1 for DDRSS0, and
+ue_count was 2 for the instance and 1 for DDRSS0. Each injected
+uncorrected error raised the high-priority interrupt once, the injected
+corrected errors were reported by the poll without an interrupt.
+
+The name attribute of DDRSS0 read "Port 0 Read SRAM ECC".
+
+Changes in v2:
+- Make the binding and the driver generic for RERI error banks, as
+  Drew suggested: the binding is riscv,reri.yaml, with the "riscv,reri"
+  fallback compatible and the "riscv,record-names" property, and the
+  driver, now riscv_reri_edac, binds to "riscv,reri". The driver does
+  not bind to an error bank with an unsupported register layout, and
+  only decodes the custom error codes of the errors it injected.
+- Fix the issues found by the Sashiko AI review of v1 [3]: the EDAC core
+  freed the devres allocated private data on unbind, a CE counter
+  overflow and a record that logged both a deferred and an uncorrected
+  error were undercounted, corrected errors were reported again after
+  the driver was bound again, a record could be invalidated before
+  checking whether it was updated while it was read, and the error
+  injection delay was written back to the control register.
+- dt-bindings: add the clocks and resets properties, the JHB100 error
+  banks are clocked and reset by the Peripheral-1 clock and reset
+  generator. The driver leaves both alone.
+
+[1] https://github.com/riscv-non-isa/riscv-ras-eri
+[2] https://lwn.net/Articles/1096717/
+[3] https://sashiko.dev/#/patchset/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+
+---
+v1: https://lore.kernel.org/r/20261208083558.2658-1-lianfeng.ouyang@starfivetech.com
+
+Lianfeng Ouyang (2):
+  dt-bindings: edac: Add RISC-V RERI error bank
+  EDAC/riscv-reri: Add RISC-V RERI error bank driver
+
+ .../ABI/testing/sysfs-devices-edac-riscv-reri |   8 +
+ .../devicetree/bindings/edac/riscv,reri.yaml  |  96 +++
+ MAINTAINERS                                   |   9 +
+ drivers/edac/Kconfig                          |  16 +
+ drivers/edac/Makefile                         |   1 +
+ drivers/edac/riscv_reri_edac.c                | 721 ++++++++++++++++++
+ 6 files changed, 851 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-edac-riscv-reri
+ create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
+ create mode 100644 drivers/edac/riscv_reri_edac.c
+
 --
+2.43.0
 
-commit e1244590ffa1a5b41cf4236602873dcaf95a6d4c
-Author: Aditya Choudhury <mail@inferno0230.in>
-
-clk: qcom: Add Global Clock controller (GCC) driver for Camano
-
-This commit adds the Global Clock Controller (GCC) driver for Qualcomm
-Camano (SM7550) platforms, along with its Kconfig and Makefile entries.
-
-> diff --git a/drivers/clk/qcom/gcc-camano.c b/drivers/clk/qcom/gcc-camano.c
-> new file mode 100644
-> index 0000000000000..52a1a0ce62466
-> --- /dev/null
-> +++ b/drivers/clk/qcom/gcc-camano.c
-> @@ -0,0 +1,3294 @@
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_gcc_gpll0_out_even[] =
-=3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_gcc_gpll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_even),
-> +	.width =3D 4,
-> +	.regs =3D clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-> +	.clkr.hw.init =3D &(const struct clk_init_data){
-> +		.name =3D "gcc_gpll0_out_even",
-> +		.parent_hws =3D (const struct clk_hw*[]){
-> +			&gcc_gpll0.clkr.hw,
-> +		},
-> +		.num_parents =3D 1,
-> +		.ops =3D &clk_alpha_pll_postdiv_lucid_ole_ops,
-> +	},
-> +};
-
-[Severity: Low]
-Can gcc_gpll0_out_even trigger a divide-by-zero in
-clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-num_post_div uses ARRAY_SIZE(post_div_table_gcc_gpll0_out_even), which
-includes the trailing { 0, 0 } sentinel.  If the hardware post-divider
-field reads 0, clk_alpha_pll_postdiv_fabia_recalc_rate() matches the
-sentinel, sets div to 0, and divides parent_rate by 0, returning 0 Hz on
-arm64 or faulting on architectures that trap on integer divide-by-zero.
-
-Using ARRAY_SIZE(post_div_table_gcc_gpll0_out_even) - 1 avoids matching
-the sentinel.
-
-[ ... ]
-
-> +static struct clk_regmap_mux gcc_pcie_0_pipe_clk_src =3D {
-> +	.reg =3D 0x6b070,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_5,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_pcie_0_pipe_clk_src",
-> +			.parent_data =3D gcc_parent_data_5,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_5),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-
-[Severity: High]
-Should gcc_pcie_0_pipe_clk_src (and gcc_pcie_1_pipe_clk_src,
-gcc_ufs_phy_rx_symbol_0_clk_src, gcc_ufs_phy_rx_symbol_1_clk_src,
-gcc_ufs_phy_tx_symbol_0_clk_src, and gcc_usb3_prim_phy_pipe_clk_src) use
-struct clk_regmap_phy_mux with clk_regmap_phy_mux_ops instead of
-clk_regmap_mux_closest_ops?
-
-clk_regmap_mux_closest_ops has no enable or disable callbacks, and the
-in-tree Qualcomm PHY and controller drivers (such as qmp_pcie_power_on())
-only enable and disable the child branch clocks without calling
-clk_set_parent().  Without clk_regmap_phy_mux_ops, these muxes are never
-switched to the PHY clock source on enable or parked on BI_TCXO on
-disable, which can break PHY bring-up, GDSC power transitions, or
-suspend/resume.
-
-[ ... ]
-
-> +	[GCC_VIDEO_AXI0_CLK_ARES] =3D { 0x32018, 2 },
-> +	[GCC_VIDEO_AXI1_CLK_ARES] =3D { 0x3201c, 2 },
-
-[Severity: Medium]
-Do GCC_VIDEO_AXI0_CLK_ARES and GCC_VIDEO_AXI1_CLK_ARES need .udelay =3D 1000
-like sibling Qualcomm GCC drivers (for example gcc-sm8550.c)?
-
-When .udelay is omitted, qcom_reset() holds the reset asserted for only
-1 us.  Consumers such as iris_vpu3x_power_off_hardware() rely on
-reset_control_bulk_reset() to meet the hardware reset hold time, so a 1 us
-pulse can leave the video AXI reset incomplete or hang the video
-subsystem.
-
-[ ... ]
-
-> +static void gcc_camano_regs_configure(struct device *dev, struct regmap =
-*regmap)
-> +{
-> +	/* FORCE_MEM_CORE_ON for ufs phy ice core clocks */
-> +	qcom_branch_set_force_mem_core(regmap, gcc_ufs_phy_ice_core_clk, true);
-> +}
-
-[Severity: Medium]
-Does gcc_camano_regs_configure() also need to clear GDSC_SLEEP_ENA_VOTE
-at 0x52024?
-
-The four PCIe GDSCs are marked VOTABLE with .collapse_ctrl =3D 0x52020,
-matching the vote register layout in gcc-sm8550.c where
-gcc_sm8550_regs_configure() writes 0 to 0x52024 so APPS GDSC votes are not
-auto-removed in sleep.  If 0x52024 is left set, active or retained PCIe
-power domains can collapse during sleep behind genpd's state tracking.
-
-[ ... ]
-
-> +static struct platform_driver gcc_camano_driver =3D {
-> +	.probe =3D gcc_camano_probe,
-> +	.driver =3D {
-> +		.name =3D "gcc-camano",
-> +		.of_match_table =3D gcc_camano_match_table,
-> +	},
-> +};
-
-[Severity: High]
-Should gcc_camano_driver set .suppress_bind_attrs =3D true?
-
-gcc_camano_clocks[] holds file-scope static clk_regmap structs passed
-directly to qcom_cc_really_probe() -> devm_clk_register_regmap() ->
-__clk_register(), which clears hw->init to NULL on the first probe and
-unconditionally dereferences init->name.  Without suppress_bind_attrs,
-unbinding and rebinding the device via sysfs causes a NULL pointer
-dereference in __clk_register().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-camano-clk=
--v1-0-46819cc1f5fb@inferno0230.in?part=3D2
