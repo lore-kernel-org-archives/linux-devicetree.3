@@ -1,75 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261460;
-	b=tQ6S7JBNE3+1/PJfia8/v9rFavzeD7TOIf8sDGTwRQekU99kx664QEeYLJ6lc0cTnEzf
-	 Zr036vsnxBm/VCbfCQUEiDfuzIXeeks+VcOOrLC9s4UAl93Alcrk5NQeo6iDccOFuWy+H
-	 5gioeASCApSkCOWC44ips6ihT0ZmOAZppmoAP+GZaZ5VQTMjhJtRU7eGihemMoA3Zb8pK
-	 TW2HZeDNFKiEa2/1c3vEdPuprDFL9JlXzcu+3pNlITnPMRL9HEUg3JWHQ4xrbwG1pSCD0
-	 16NMRMqq+wmbujURzp76rA2pHqdLckDN3v6dpietxO+HCkfIjuUV10ptDna/6m+nbpQ==
+	t=1797261487;
+	b=ewR2Zch6cabDDVZZFxAGTeIQUn+7P9t0UgMyvc2vOcOkOm4Q4183RgpOq6fydjthDN7u
+	 hvnTtK5SE3o6mz3n3/W8WviPnWbcdpMbxqL372UJmksEFlbOZYNGiD43zDkJEBGwF7xgh
+	 c2ajA2knyC5EYG6LnO/9eJ2LLgTl3Ttnhzq4v+Zs6gVeMrYS3jBIfPGfWKl5efIRqRTmC
+	 LqrQng8hbrjOeZd7zO629bv8kYKUnlDFjKpdEUHkH3eZHXSuRhrTb48wswVM7E3aVwUjT
+	 XreA4eMWtLYcghPZAlNBq+gS8xK3fHeqwmEG3R6Uahpsc3lNPkoA/nNEy1MSzZCp00Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iRSSgwjLge1mzvPg32+sgvt1Z+6LwTaFw3f3LNk/GSs=;
-	b=txKESwqzZTS2s0RIe6IR09eaeyag2jgQb3iI4JjGsso/SrD6tZnnnCyKRlvoCvDkFkES
-	 0Fw9RqFnMzFfvyfPxVjr6ZdDsVXHY4jCSoHS/OU4ztWFsvyRIhzZfWkIyWns539qoYPMu
-	 jhB3qh5XaOfA2XmcSL2++v9EBVaWPLUlmmmfDVwxy0l5QMRv/CBf5cJpkpgCm2L88o0Xc
-	 5B1wXrK7PTGdgAqH3CVWlJYjIk2+pCW6R5eY1QTPBMF4SqyQumUM6C1IsmJDdOUh6agJ6
-	 HdpwOM4rTYM+3JPCmGOOA9KQJ2kEREpE1v2FfrqepxDMvGMgORuatKCPr+W+xcknR3g==
+	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
+	b=R2A6LAhxLT3R141kMVaW5URsvHlDkIlXJW55b3p8B89HJi9bxgYdbdvZxM8hVF6wmWr7
+	 KhEHIjQrd6xLRpbtplTfpr5EuSJK1Dn6xem81sdzYGYBffFl+f7gI85hwQ9PwhcgJ5rT6
+	 fheyc0mJS2jj//fdvVzfaahJdQ13JUlU50Fg2mQwycIAcgoMNtJWEKJpPqCUAu4EZ0LdL
+	 oqgdeMORX/O7Mu153H1DQkWRciSN5ooEqr+P0P6biqyIievB12Zuc1eSv8jFcnQ600X9d
+	 p0NZtDSsm5pFJ4zNubj4voBL9yju+VtmzncWp13JcDtfQLZGMHaDyHwlu4Y1mXtpx3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFJPB7tM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E54606A32D;
-	Mon, 14 Dec 2026 15:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F33606A31D;
+	Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFJPB7tM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680541F01564;
-	Mon, 14 Dec 2026 15:17:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9823D1F00936;
+	Mon, 14 Dec 2026 15:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261459;
-	bh=iRSSgwjLge1mzvPg32+sgvt1Z+6LwTaFw3f3LNk/GSs=;
+	s=k20260515; t=1797261487;
+	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lFJPB7tMz52Crk03n+BFyfQsiVA3uE0uO4An/VTDLJhTeE3ryRgHCswgUaFY6h56D
-	 r7YTLabPtV4yE3a8+jQmMy90WlQnlBphBgDca5lHV2cYFVrUSaDJMM4k6cs1UiJEra
-	 V8l5/iDGKbn6KWrSjfnMothuf1a9NnE3++mGJwTtdItUutg09ZiQEGN9wBRj0Q8jsv
-	 qQar9gdOUsD9oQewMXj7k6vg1ZPDgM0krvPS/PRfCa9ULoTqWDxDEmHXP3ubfbON7N
-	 5Ujn51emrzRRSeREtGgvm+lSE5EQ+9MEjLfp8U9fbaffiXwvAJV7LwGEw3U+gCUiMq
-	 0DkFUSoZwpKjA==
+	b=YHi7uZvia4dYN6nLjHoFjBtTapAS7LdDLbMW7iiSbxoiqm5Me02kzG3udT8c8iQKn
+	 Wbftl22hlpnLpkRhcwLeSrxgtllfxQxuya6XQm7EeMMMAiQwZUks7OMhCoAH08o/jw
+	 Z6dceJ1tuMIaLXLsHBALGWYQ6ahZD5Dphh1agSlC0Vnyh59rZcoAIJw30mWgzP7Vmy
+	 KbppzWnRF9K3tqfKDtQtcgWrTJai1tlazb/pP6IetSnsE1aP5rKJ11E5MtyILkZjGZ
+	 3YudIXCvHMmbKUnaXDtLVsMqcZ9QMbODmrL7pZR/RlNVL6i5gPdzun6gQIfkXoEgal
+	 udsKjNm8iJqrw==
 From: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-crypto@vger.kernel.org,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Val Packett <val@packett.cool>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v5 00/21] iommu/arm-smmu: Add interconnect bandwidth voting support
-Date: Mon, 14 Dec 2026 15:16:52 +0000
-Message-ID: <179725281219.398646.16974624088282117580.b4-ty@kernel.org>
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v5 00/10] Add initial support for Qualcomm Halliday and Samsung Galaxy XR
+Date: Mon, 14 Dec 2026 15:16:59 +0000
+Message-ID: <179725588170.445748.6282745945605361189.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
+In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,21 +91,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 21:01:30 +0530, Bibek Kumar Patro wrote:
-> On Qualcomm platforms using the ARM MMU-500 as the adreno SMMU,
-> the GPU TCU is a separate hardware block with its own AXI master
-> port (alm_gpu_tcu) on GEM_NOC, independent of the GPU rendering
-> data ports. Without an explicit interconnect bandwidth vote, the
-> GEM_NOC path to DDR can be left unvoted during sleep/wakeup
-> transitions while the TCU is still active, causing intermittent
-> SMMU register access failures and SError aborts.
+On Thu, 10 Dec 2026 14:20:40 +0000, Stanislav Aleksandrov wrote:
+> This series introduces initial Devicetree support for the Qualcomm Halliday
+> (SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
+> (board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+> 
+> With this DT and the driver series, the headset boots to an initramfs
+> with a shell over USB NCM.
 > 
 > [...]
 
-Applied driver change to iommu (arm/smmu/updates), thanks!
+Applied SMMU bindings change to iommu (arm/smmu/bindings), thanks!
 
-[02/21] iommu/arm-smmu: Add interconnect bandwidth voting support
-        https://git.kernel.org/iommu/c/fc543b428340
+[02/10] dt-bindings: arm-smmu: Add Halliday SMMU
+        https://git.kernel.org/iommu/c/38f890edea54
 
 Cheers,
 -- 
