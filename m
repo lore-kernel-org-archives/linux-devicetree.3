@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267979;
-	b=OnMEcdCbW1O5Xd8t4u43cDJPLU7aT5UT0wkzVNXomaHLPCE6ra8R38zSOoPr+GK3+7kZ
-	 yT9r1BCQSDKT9rfEHks2U1V7OGH4kFQ+1pQeQu+CTO1ZxfIl2STMniyV4kOCeL6vKel4O
-	 SG7XK8+VAAfKAo/hHK+J9duIfSaeu+6fJsPAccfq0Qwlf+ZztofFMgDlPlsMr/acaEgrJ
-	 YHWeCzlWQByDqKZyizJy6najC2IJbsRkcsVampQyMoMaLgAFOgx7Y9JCKVWniiyfWRlXL
-	 59Mqd1TaYFGiZMOBprTnVzKp/MoGubKDINTxo/iqD8q23puTqwFLnK7dysho/xGUwSA==
+	t=1797267980;
+	b=FUxrKTZcV3ZXfUfT00klEwMyBWVwWwxgLAp5MtvzTycFRoMMOJVAG43rZSTnGZNdn3ok
+	 4nvR04HBvNjMBXZikKAvNzwkuqVZwQbYvH9qg5C9Hqhg+g3IW3unO/TAD1Zwp2c789tGi
+	 IVG4L551otVf4b7WIwaYy9OAbd5nJR4GGW/nVhj4VOq/5g999yrwHhZMY55IzvkGN2Xsx
+	 HiCdfbAVuyTih7xecB74dFb7Tw42KmM6X6cxRM2BvlOCQFIKOxrXn+CJKOzrSAxfmazC1
+	 7kck4nLK5Ouz3RvxpZbEW9NRYPw0vvaOwPfxNOMDU6SjUxJDLNe8orw9FpGWkXs1o+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
-	b=5T2dfIEOkWVzq1pCO+rJd43LwaFn9S51QHbsuhML0Fzx/uHQ74uP3LbJ0vb1ECIegaGX
-	 9CZQmI+kCLosbJl0YVTiuU680rpkVpVt++xAmopGO9LcNfLFoaWLBoHUmDwUSi6XEnb+g
-	 Eb0ZdOftwxq1/sYa8BpdGUvBLTJPsFrF6GCuY0CLX9lkWFC1qjcug7Eox/IbQMrQLY7bG
-	 MGNIIuE3ToN6fuBthmIrZgBLgvB4l6vuX64iukqDW27To21tREoFQWPGk4lot1/F4Y7vy
-	 Dqtm9+8QgkOkw3ytqf0UPgf5M7BNAe6CtaDWLbI/syh1mGF4t3cs/L5Xj+RPenxV1MQ==
+	bh=1OnUg7HU5AEmshJ/ka789dSErQnWiewuXr1vZZkWuqA=;
+	b=EpWXnSBM6aZVmFCWGrEZaESmnhZ/B3J44PWoh2qaTs+hy3+7sFtwyTwiHqJkbiQV4GDI
+	 2zih+ZjaqQNygdZCAttIKK3NpdI27PHhLqNFim/2MDjNIWqr687dIgHdZGq6jIcCABh3e
+	 JrX/2lzB+UR6bDga+ahaTCm1euqzHCh/tvBzg7mRxFN3a21dF9MCh+NqFk2XM0kHil/C1
+	 EDBvgBGAF4sad7/CbAIA4BeQhC9khf7lhRzq62VX89TtUSD6W6zgx4ANTCYMcG9ELcqMf
+	 HaiP+u1fWpizawMJaMgoSM85J77RZgVXs2FBACwuYqKgtmHsYeqR04lSHwfgQa/1QsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QYLyW/kf";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9ZDyIKe;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F2F606A688
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F2F606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25290606A688
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:06:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25290606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYLyW/kf
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2673456f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:06:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9ZDyIKe
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so2516915e9.1
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797267977; x=1797872777; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797267979; x=1797872779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
-        b=QYLyW/kfhBqYRPwnCLyuNzhG7GldYokiPk4CvIrEXqXlBxMSvPfUOtCgYZwFIRp2pz
-         T7VNWHnhgs5ohDUabrpgO8CBzbpN89pQ+bMNBNQfIk+FlAQZlAb+oW4rBiPBxFX+3Kss
-         KvXFoqmdGIgGxZKrjRdTR66kd7qN6bwdp4LSfW/7PHnKcfSKVOuJJITm7/dunRF0U0aE
-         V1Vpt140j61ySATc2xLxIsuDJGYzEjKUnKb2Ld7y2agfEXihMwS15ULSIQbQzLPfAr+w
-         /5erOrBLeg6+YxND1ULI+PmNxrLveKs7T/TsITm/KeaNF3RTfn0RHCJ2qqQ1NN2JYfI+
-         229w==
+        bh=1OnUg7HU5AEmshJ/ka789dSErQnWiewuXr1vZZkWuqA=;
+        b=H9ZDyIKe5RjCGo+UzrOFjajf/NRswGhTvv10ihpGaa51OMbW4ZehTFeVjyKLR+w562
+         z83kMjev8FWhz4hf95whMIxIGYuxtoDN4w79GtRH5i6/VG/VeW1F23TefkA5hpKikJxm
+         YLntC+eOeT9eGIQLEcpBjMFSR1bXoeKgkQ/Ie831pOfU8kN1XqB+j/Kcb5AaeYVfCO9s
+         sN5a/dz80Yd7bUEGiVx/hhmjxogiKPiCE+bO0dho9JZw5oSHWajlnDEul/8PVyUxaVPz
+         231xibqVczwmmO/jWErXOyhD+V/TYijV2eF68+Z9XMuCcl2t63RkKUUKSfO+Y/RSjQHX
+         asqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267977; x=1797872777;
+        d=1e100.net; s=20260707; t=1797267979; x=1797872779;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jGJLSMs1y716YdvO5b8FSvKVvuoIj1o9wovBrm9hMxc=;
-        b=s8QBNoWR4HWOo/es93I6437SqbPgKPOuxum5fTFFfpNNefWqsIXFnhzVV7xIxZTyL8
-         K4li1szKqi1i9ZO/TV2rZvxv85rEvzkURI6zfWiwhrMQJJ7+ihogpG8IRL9WfKns4faA
-         XpMim02lgsJI3cU+vhKIcNOPlRIUugaS5JudQkKUNkjzmMMtK1u1pGLArsDbDy9PpZwh
-         BUBq6JZPEaz14pRKHm0w46VWHX9qkp2oY2h7TFdEYQYgQQst6W+LKLJXULGq2Mj8Bcvx
-         09YKcIWPyRtC27V9FE+YOa6u5rQK4JmXD2cLXFglSMRop83ggh82UuiePIeKnhDRf9ax
-         Zcdw==
-X-Forwarded-Encrypted: i=1; AL+hErHEUpzjAACAfFB9w3Luo43jHOiAXD8FePercWky1X8InDyR7WTAURqzws7F1DFnlTmHM8bKv0SE/qiv@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5IrqTzCB+kFwPT/nQd9Ba7BUik08r8tr+5O3B0bfQpt7XlXUd
-	4MikqiB+BDQAmnL03gAA3zTVNHE22Y8HM86ExlTAfXKilgmD7vSE/RQ=
-X-Gm-Gg: AZFdTZf7C2dzsvoxeAXJ4CFNGXDfEHD+5hl3ZHghBJMFHpA6RImgJzwF7hPLHrKpftK
-	/cXTQh25r51qf0J4A8Fg5GDjHP1ng3qZ/gt+JIm0vUXJdtRngEZ10G0r+zEsdebWdskzlzJRfEK
-	EPvNc69WUqPnPxadx+B5HZ7J7H01uvgN6fWhy7Fj1n1mks0ZArGxBRyO9RF9rRHTNIsIyV4nfam
-	b0Zfye2PvRnbmtwf+KzP/sSbR+kyAqsVqqaHkLMkr0RxHfxtR9Lger93pcmqCEU+u1BVtpEguEZ
-	vh4mI4Qq4IXGqA+K4Y0rSofQWsk562z/dCHptjZ8jolyqjGrv+M7vLbELrVuHK0qC1vCGCJR6/p
-	aD348gi/gWSkY+TH/6vI7QmEIHOOkJvZAlLGK0cZ9+ZamaAnAhiET23iF4W7IrEeOB8FyA4XA+6
-	iR4RNVB+yPKHS2N3zYVzwPFxXqDoXyuUdO2Cu4deR8oYsoHbx9fzrjhjMUTeYRFxiG0mPx3eQoe
-	i+XGvbG2nY1GrU9O5eIiwe/QR/9aIfEPRJ1D3BZT2xEO6bXk7+jFHNomiQAFcUHcuLYnpBPG/kB
-	Uh7mmhkysDbgnVAdBpl0KIwZBMuVVz4BcJ0n2ZvEC9Hmt52PKTMwi+RyVF08+c6n6RbGoznb
-X-Received: by 2002:a05:6000:4211:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4e4e5586cd6mr14555840f8f.11.1797267976480;
-        Mon, 14 Dec 2026 09:06:16 -0800 (PST)
+        bh=1OnUg7HU5AEmshJ/ka789dSErQnWiewuXr1vZZkWuqA=;
+        b=Yx7SQ305scfQX1Noz+IQVM/CZEOZvIjKxk3oUXe320/XavzytVN2dBkz5CHRsKltDx
+         OvxbknU3EdfFD4VYZjjAEffpvabBKbtIYS+Z98DRsBXr86IymHVQxjWP3V5M1iSxwoo/
+         z6oG+CvDyXlJQYzSSQRYYmoEbDEm7VH5iNX4vXFRkpt9I+Q6t7c7kEIfT68u+9F9UCC7
+         xs8kzyy5UOA4zLQvhgHe/A+8vWccbyG5lKSAnwJq21qVaY6A+qNkQVfUnlWam/PTtA96
+         efGkH1l33u/srXHxkI4W18WzD1w8LZzJT+PFXu0YqSq1cLvuM4jmjJN8SikAKRY1hQDn
+         4Ovg==
+X-Forwarded-Encrypted: i=1; AL+hErGqzB7Z7BMwDy09t8fy/ZbbUKclOA14cSjtr/HRcQxL5Bkj2cZmhOnU1pmpTAu8sLR1Z0ra6MTSG+Ik@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gaeac1AQ4c6GgxS+0wCDl0SVwTwjIdsCpUpLRX6BLVmIGfBY1
+	46ljdcbs8WriS/k5+GDNrU3CkyCCTc+VOhDa8m2dvyTHOv7CuMV5tec=
+X-Gm-Gg: AZFdTZe8VEgkIT0UK7+Fq5roHp2hWbn+oTGRsh2TI8syFI1ZhGnPHcegZtdVj3EHsZZ
+	6zYxcA+y75kJlq0myKcCj629mrMBBOWL7W28orUzffl3SFp3Mx5ZhUVr876keC0+95cJC44rSGa
+	dGGxnMOQLhlVqjmBREdnV+DnV6jsdNbti3h5JM8k3TtM1Id+xdZbMhJ1qEDMcuF8nPNFW3cYHen
+	fsAcmBYjJR2jLjHc8QFsD1+SUJV1QxlLQytv1s05QVm4YEldO0yMEpXUl3GlXXffefE+H1Tf6rQ
+	kpCdlkQ3CU65j8VTWRaywaDAqPQOYUJvP+yMwduiPHHv8ICUIV9OMSfdCD8gNGg7Q2MZl5Wzgzj
+	dbVa6e3EQx5l7bpFh90cthqUshjYDXrsuncwMpYg/ry9IuPJNkDEoSvJvdD2lpbr04UA+eIm/cX
+	Gi9YxdrD1pIfBX7MI2d0r5MED7Otb9P5NBqQicnJFaVvT6eZKXT5oWw6shyYRqGP2HDzjHjggEF
+	MsDdVhdeOP3d7WV7oQfJto7hQmXKW0LmlYC0mpVQ5O2QCRYCnLPFLBvSl9o66mh4hsKP+x1XzWS
+	nQWyU2FqqgFEnntSq9/QuNRKdHLmeFs42SxHr31TaytgV+uZt8g5LYxw2VxGrNMpVAmdTFPjEm/
+	mQyMINlc75CGLSEXmGA==
+X-Received: by 2002:a05:600c:4896:b0:4bd:8165:d03a with SMTP id 5b1f17b1804b1-4bd896dc3fbmr9187415e9.13.1797267978473;
+        Mon, 14 Dec 2026 09:06:18 -0800 (PST)
 Received: from gm-5411 ([193.207.92.227])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm11242040f8f.28.2026.12.14.09.06.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d9477sm11242040f8f.28.2026.12.14.09.06.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:06:16 -0800 (PST)
+        Mon, 14 Dec 2026 09:06:18 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
@@ -93,9 +94,9 @@ Cc: Michael Walle <mwalle@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v2 3/5] gpio: fxl6408: Support optional power supplies and reset GPIO
-Date: Mon, 14 Dec 2026 18:06:01 +0100
-Message-ID: <20261214170603.121255-4-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v2 4/5] gpio: fxl6408: Add pull-up and pull-down bias configuration
+Date: Mon, 14 Dec 2026 18:06:02 +0100
+Message-ID: <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
 References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
@@ -110,74 +111,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the optional vcc and vddio power supplies and pulse the optional
-reset GPIO (minimum pulse width and recovery time of 150 ns according to
-the FXL6408 / PI4IOE5V6408 datasheets) prior to initializing the I2C
-regmap and reading the device ID.
+The FXL6408 and PI4IOE5V6408 GPIO expanders provide per-pin programmable
+pull-up / pull-down resistor selection (register 0x0d) and enable
+control (register 0x0b).
+
+Expose both registers in the regmap access tables and wire up the
+gpio-regmap .set_config callback to support PIN_CONFIG_BIAS_DISABLE,
+PIN_CONFIG_BIAS_PULL_UP, and PIN_CONFIG_BIAS_PULL_DOWN.
 
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpio/gpio-fxl6408.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/gpio/gpio-fxl6408.c | 47 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
 diff --git a/drivers/gpio/gpio-fxl6408.c b/drivers/gpio/gpio-fxl6408.c
-index c82a5242dcedc..7a5b078c395b7 100644
+index 7a5b078c395b7..05fb0a0d1eade 100644
 --- a/drivers/gpio/gpio-fxl6408.c
 +++ b/drivers/gpio/gpio-fxl6408.c
-@@ -7,12 +7,15 @@
+@@ -7,6 +7,7 @@
   * Author: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
   */
  
-+#include <linux/delay.h>
++#include <linux/bits.h>
+ #include <linux/delay.h>
  #include <linux/err.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/gpio/regmap.h>
+ #include <linux/gpio/consumer.h>
+@@ -14,6 +15,7 @@
  #include <linux/i2c.h>
  #include <linux/kernel.h>
  #include <linux/module.h>
++#include <linux/pinctrl/pinconf-generic.h>
  #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
+ #include <linux/regulator/consumer.h>
  
- #define FXL6408_REG_DEVICE_ID		0x01
- #define FXL6408_MF_FAIRCHILD		0b101
-@@ -105,9 +108,15 @@ static int fxl6408_identify(struct device *dev, struct regmap *regmap)
- 	return 0;
- }
+@@ -33,6 +35,12 @@
+ /* Bits here make the output High-Z, instead of the OUTPUT value. */
+ #define FXL6408_REG_OUTPUT_HIGH_Z	0x07
  
-+static const char * const fxl6408_supplies[] = {
-+	"vcc",
-+	"vddio",
-+};
++/* Bits here enable either pull-up or pull-down according to FXL6408_REG_PULL_UP. */
++#define FXL6408_REG_PULL_ENABLE		0x0b
 +
- static int fxl6408_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
-+	struct gpio_desc *reset_gpio;
- 	unsigned int val;
- 	int ret;
- 	struct gpio_regmap_config gpio_config = {
-@@ -119,6 +128,21 @@ static int fxl6408_probe(struct i2c_client *client)
- 		.ngpio_per_reg = FXL6408_NGPIO,
- 	};
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(fxl6408_supplies),
-+					     fxl6408_supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable supplies\n");
++/* Bits set here (when PULL_ENABLE is set) select pull-up instead of pull-down. */
++#define FXL6408_REG_PULL_UP		0x0d
 +
-+	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(reset_gpio),
-+				     "failed to get reset GPIO\n");
-+	if (reset_gpio) {
-+		fsleep(1);
-+		gpiod_set_value_cansleep(reset_gpio, 0);
-+		fsleep(1);
+ /* Returns the current status (1 = HIGH) of the input pins. */
+ #define FXL6408_REG_INPUT_STATUS	0x0f
+ 
+@@ -51,6 +59,8 @@ static const struct regmap_range rd_range[] = {
+ 	{ FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+ 	{ FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+ 	{ FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
++	{ FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
++	{ FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+ 	{ FXL6408_REG_INPUT_STATUS, FXL6408_REG_INPUT_STATUS },
+ };
+ 
+@@ -59,6 +69,8 @@ static const struct regmap_range wr_range[] = {
+ 	{ FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+ 	{ FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+ 	{ FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
++	{ FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
++	{ FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+ };
+ 
+ static const struct regmap_range volatile_range[] = {
+@@ -95,6 +107,38 @@ static const struct regmap_config regmap = {
+ 	.cache_type = REGCACHE_MAPLE,
+ };
+ 
++static int fxl6408_gpio_set_config(struct gpio_regmap *gpio,
++				   struct gpio_chip *chip,
++				   unsigned int offset, unsigned long config)
++{
++	struct regmap *regmap = gpio_regmap_get_drvdata(gpio);
++	unsigned int mask = BIT(offset);
++	unsigned int enable = 0, pullup = 0;
++	int ret;
++
++	switch (pinconf_to_config_param(config)) {
++	case PIN_CONFIG_BIAS_DISABLE:
++		break;
++	case PIN_CONFIG_BIAS_PULL_UP:
++		enable = mask;
++		pullup = mask;
++		break;
++	case PIN_CONFIG_BIAS_PULL_DOWN:
++		enable = mask;
++		break;
++	default:
++		return -ENOTSUPP;
 +	}
 +
- 	gpio_config.regmap = devm_regmap_init_i2c(client, &regmap);
- 	if (IS_ERR(gpio_config.regmap))
++	if (enable) {
++		ret = regmap_update_bits(regmap, FXL6408_REG_PULL_UP, mask, pullup);
++		if (ret)
++			return ret;
++	}
++
++	return regmap_update_bits(regmap, FXL6408_REG_PULL_ENABLE, mask, enable);
++}
++
+ static int fxl6408_identify(struct device *dev, struct regmap *regmap)
+ {
+ 	int val, ret;
+@@ -126,6 +170,7 @@ static int fxl6408_probe(struct i2c_client *client)
+ 		.reg_set_base = GPIO_REGMAP_ADDR(FXL6408_REG_OUTPUT),
+ 		.reg_dir_out_base = GPIO_REGMAP_ADDR(FXL6408_REG_IO_DIR),
+ 		.ngpio_per_reg = FXL6408_NGPIO,
++		.set_config = fxl6408_gpio_set_config,
+ 	};
+ 
+ 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(fxl6408_supplies),
+@@ -148,6 +193,8 @@ static int fxl6408_probe(struct i2c_client *client)
  		return dev_err_probe(dev, PTR_ERR(gpio_config.regmap),
+ 				     "failed to allocate register map\n");
+ 
++	gpio_config.drvdata = gpio_config.regmap;
++
+ 	ret = fxl6408_identify(dev, gpio_config.regmap);
+ 	if (ret)
+ 		return ret;
 -- 
 2.50.1
 
