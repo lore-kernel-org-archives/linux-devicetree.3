@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245737;
-	b=VBbhik2xSuLUEtiR8Ho6DX6EL+RdB/ItajQXyB0tIdemkZc0qilyILkvqbyygLLs3sn0
-	 2WwQMWTABiWb3mi6DVyN5gxHvSfEySbqxgSw9uSsxQ9nOw025EYMxReiFOGXXuu8t+qyS
-	 m4k7bdWB12u6Heiv1mW/ft6LKFhGhfJuhBa8qQVN5iH5vbuE5yZ8tf6E/2/wlWUv3e0pb
-	 xcR+JNNWWlxzPRg0EEoZJ6zzUnrqFK4ngmu7d9UnI9aK83+kHrNpi/1B5c94I7Bg25RB3
-	 lJztBqmj3bWNN/f3ciDti4y0yZvDIZvib0B9CQNuaguwiN2CzrDoRHwAVyOpkK574hw==
+	t=1797245809;
+	b=chrQ4f1htJYnLlwmDuTQnPojP6LfbfWqKxrJX+mYjFdi5UH4xope+r5urrcHlY6Kg6Ek
+	 PcRXAbgu5kriOjXhVihOw922MdY7+eGrHba102s2wgRD8KMXiJFPWMfLCwl4FwXlMTcmd
+	 p1RzxM+vg8OxmGDTELWHcEyO1dYUUlHij5FCxoUNNrALOn10ggiNxb1tuJmOzMIh3k5Fn
+	 97DjsAgJd3X89q/0PuwHqf5fD4XQKHD2v7ZFQsRD4fO+OFKWz6TXYvE/MJnn468JNBA7Y
+	 eJbG/87l+aFdYPiFWd/BY4mG43hfMyddOpBxqdynRnhZZPaRWX8TCn+IybvXg9YOs1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245737;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5RVbK7nxpYk5PGC3j9E/bz54ka/PBMzhOr3y82BEh1U=;
-	b=ofcWQvF6dsEWtyYjf780+OFDTpg40jhLIz9HqDcE0rwD0PiXURPMs18rFgoucXS/b7Mg
-	 aHGFj/OcaljtRGy7uSDdF1fDKq8LUeia5sJguE2+e0CWt1N3onaky6HzKwAifzo8sdjpc
-	 DrFDHZziCgP55ogvVAsFxuFN4d3ds0AE7q8XTqc4+/x6Hip5Q8hdY7sd2QhWuotnARv/L
-	 GsyqtDdz7a/2QqoCMRXbammWrgNJxwB0kqnJQrQV7sT6rok2QxQAq0KMss9H7PRRgrnZW
-	 Aqy68kco5LSZrr4lsUZ2r+r1atX7252DRonvMNa93YRRFxIUFcSEfjkQmqChlUt2ZIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245809;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FEvCtoB7+CqKbP0+2+7xfSTvs4NN2vaYWWY9fMa/XLA=;
+	b=dfhO+XorHKoIwK7eDe5+PNb0KGpUCshCL9kHSFSOipFGcNRc0qvBw5ieBSnywDOlEitK
+	 DzuzQJcbtqPSgwJutEJOqeOEjyLrHRJmdecI7pNohZ5s4/QI6f3dt2nzp6rIukYHx4uln
+	 nkbgyx6cs5hqR9jSELTtk3MxXOJGymWp/UhynMPubPuAbbgNKTHiqCCdUH/xQiolg7Wkb
+	 64MGycTJ1w7stWHCj2AHKx7PjbIxA5LRf5EPeaoiuGBO3CHliNJQnPFi417iVBUYLD9UM
+	 YI+m8mOb0vEuEEKuazuz97W3JRp3lOy34sqHSReKKDwQ4G1I45nfxHdUtJT37V8TzNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImC72V7R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=L+cRK0mS;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2890A606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F831606A327;
+	Mon, 14 Dec 2026 10:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F831606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImC72V7R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F901F00936;
-	Mon, 14 Dec 2026 10:55:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245736;
-	bh=5RVbK7nxpYk5PGC3j9E/bz54ka/PBMzhOr3y82BEh1U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ImC72V7Rci4j1pzmdjYVY6KseofY9ITQADU28ShXw+x1HSzBiG4MHANBBKHaAwOA/
-	 0TgQDTLaX1xvdLSCgPsCUKzz0hS0YWEEwi8wTM4jN/Eh29z5nMbaijJDzqAwJWYpQd
-	 TwM/s/61k1NfCx9mz2Az1LXd9nBjVaRMb8CE7bmrohFbynZEtjg+oXpvicF31dRj20
-	 Mhtmpg/pJS7Lz5KyIzTI77pGJTryuTbvFyzUjzsAoSyTe+YGmYDKUSpNN2WusIovqj
-	 ex0K3pLeaVxa62O1Mk2tk+/Ffev8GJqdwVReKPOp7fBkRxTx3KG7QN5YjykETD4upn
-	 TfTwFeUPavr8g==
-Message-ID: <sashiko-outbox-268347@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 1/8] coresight: core: refactor ctcu_get_active_port
- and make it generic
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jie Gan" <jie.gan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-1-3b2a3b132149@oss.qualcomm.com>
-References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
- <20261214-enable-byte-cntr-for-ctcu-v25-1-3b2a3b132149@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=L+cRK0mS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797245913;
+	bh=FEvCtoB7+CqKbP0+2+7xfSTvs4NN2vaYWWY9fMa/XLA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=L+cRK0mSuQ9LpJm4JxUMnyvMFjaCqtLys19OQvyjLziqyYLWOCwJDCUvQnsYb7geN
+	 G2zSg4bjj9ED+JsFieb10unURs5dnJ6FQS+vth1za0I+JpF+izuk53cPGvQtZN4DFy
+	 F6jJzwR2uFm2hrhlEzGkvbgDSOx32QG1e7pMDyFgQOJvS5Yz3VJtcYYm7xh5UL6uSO
+	 OK3UQtBslGrVxelZmcqMtrwmrW3m7S7ResbSdTUnIz5noz9AjLrdlUj0rNu1fHuDwD
+	 9LXKoOdsDWGEGE7p+CY67Nr1F28Ncw6ko/0j3ZtDFDXlc3KCq+9eYpIKs676K8FSzJ
+	 dQ0LzvP+ZgTjA==
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	jelly.jia@cixtech.com
+Subject: [PATCH v8 01/15] dmaengine: arm-dma350: Use managed device registration
+Date: Mon, 14 Dec 2026 18:56:18 +0800
+Message-ID: <20261214105632.1938335-2-jelly.jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
+References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,47 +71,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:55:36 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] coresight: commit message omits NULL-deref and bounds-check bug
-  fixes
---
+From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-commit 62d1169fd2c5205b631ac33ead4e4085237278ad
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+Use managed DMA device registration so probe unwind and device removal
+unregister the DMA device before its managed resources are released. Drop
+the explicit remove callback.
 
-> coresight: core: refactor ctcu_get_active_port and make it generic
->
-> Remove ctcu_get_active_port from CTCU module and add it to the core
-> framework.
->
-> The port number is crucial for the CTCU device to identify which ETR
-> it serves. With the port number we can correctly get required parameters
-> of the CTCU device in TMC module.
->
-> Reviewed-by: Mike Leach <mike.leach@arm.com>
-> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ drivers/dma/arm-dma350.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-[Severity: Low]
-Should the commit message mention the two bug fixes bundled with this
-refactor, or should they be split into a separate fix commit?
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 52f5242ea332..ef305a61de36 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -634,20 +634,13 @@ static int d350_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, dmac);
+ 
+-	ret = dma_async_device_register(&dmac->dma);
++	ret = dmaenginem_async_device_register(&dmac->dma);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
+ 
+ 	return 0;
+ }
+ 
+-static void d350_remove(struct platform_device *pdev)
+-{
+-	struct d350 *dmac = platform_get_drvdata(pdev);
+-
+-	dma_async_device_unregister(&dmac->dma);
+-}
+-
+ static const struct of_device_id d350_of_match[] __maybe_unused = {
+ 	{ .compatible = "arm,dma-350" },
+ 	{}
+@@ -660,7 +653,6 @@ static struct platform_driver d350_driver = {
+ 		.of_match_table = of_match_ptr(d350_of_match),
+ 	},
+ 	.probe = d350_probe,
+-	.remove = d350_remove,
+ };
+ module_platform_driver(d350_driver);
+ 
+-- 
+2.54.0
 
-coresight_get_in_port() adds a NULL check on pdata->in_conns[i] before
-dereferencing src_dev, avoiding a NULL pointer dereference when
-coresight_remove_conns() leaves sparse entries.
-
-ctcu_set_etr_traceid() also adds a port_num >=3D ETR_MAX_NUM check before
-__ctcu_set_etr_traceid(), preventing out-of-bounds indexing into
-drvdata->atid_offset[] and drvdata->traceid_refcnt[].
-
-Describing these changes or splitting them out with:
-
-  Fixes: f78d206f3d73 ("Coresight: Add Coresight TMC Control Unit driver")
-
-would keep them visible to reviewers and stable backport selection.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-enable-byt=
-e-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com?part=3D1
