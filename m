@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275707;
-	b=C1MTRkzfvH8rh7atTNvb7YZiFyM70YsWZKpD9HY59lhZ9IImFz0ZANYIwfy7t80rg72y
-	 O7eHCrkDNnpxnjC61KWuLAkoDq6WGt23VDoSaEsBnMcZoQYkRrvBi5QbIlLyakmbdUjoE
-	 jnj5JP5RIxSnpkoIAYjaeo7IUXodNd3y+Yp8YKDAvO0l4uRRfQJHeQ+aPPHFYkZjx+rrS
-	 IycB0rfsvD4LvI8O4Qn+Xektbw+p2MYkfP1p1Iv4DkddhCHNf0+7MLAbkYFzQ2RXMdBDN
-	 n66c+LvUzZGjKf0KmdSEqA0ZW6famoQWzEbf9Cryqc635tkhyNZKN4qg7wyiQ7SY59Q==
+	t=1797275703;
+	b=cqzOuvpoPgkN2czAAy5I3AJbhAon432e+6hYk5O+2IaVtf9dMyiLBD7MPyLbjMg3yVHc
+	 FFahcxIUIsyjqCm7dDKv4qZe/Rxf5QHLVy13DpVPiTBPXFM4W77ON5DbwmVY4ZhKI28aT
+	 Jqm+JSuZDBL5ArFYOh3xZ5+CjB46pjnEmavVYywKffj7wRiO1/WjnZwYCdIfcbNduh9nE
+	 ea9Wotl56guK+dDVaMCAkJ1yd1PXzr/yqlV4kpGLaiec6NGDCuM0Vg5M3E1/CmJqsU3vo
+	 fXqGqZDWvaEqONP4GorqjdGLO5czxzYSaYg8WE5gUCbmHs5YaVrWYht1tXLVQp3UywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275703;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=g1OUHDDUubgfY+qkdNpsCuOIEBb5s7joRFGY/Kw1ois=;
-	b=q2kZpbZYztTDUPt0XLMIdDc8QmLPM7xWhMNsoiEX0iC2sqAsUcyTnOciPUafL1OYbxlG
-	 xW2x/+bAxaEJj3sBlP4F7zlozti8lrWOoiMisMVnzd5br0z0o2IgxfDQJ/D3zNtlHjuvd
-	 dfAK7ypO552218smFFy7lRAmVbucOA1L6vdxeZl8NIy/Mefmk9S0teHdj6v23B6F4IOPL
-	 8k9lWRoyCpGrHcwxtKv+t+bjS4Ub8yc5LYTvRSYMstwO9IwYhUSxyEm9Lkh/7n/FTQ5P9
-	 vORAFWrAsBjRqHM3S8PoRS4e0sRR2VVpzw0RCrZQF1UIH5gpSYhRdXZh+vcI+uVO6bA==
+	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
+	b=HECSgj5+HHSJcwZxbreADKFO1SAAgwFSR4HC5eejOsuf+JCrhwMj3Qipc2pAizdKjDwQ
+	 JgVGwmXDWh0dMNptYZMXAGP0Se9OAWabR+fph3N7+hvfHr1k8g8h20/2aAMbFbJ7KJSzn
+	 7apOElIR8WLjqwpByFCwSnguSysEd5xwtHPh4QYHK3Ziesna3lMPHFeCSTpCgYP9F0vlT
+	 dZfXlkmhrleBhZSed/zIsCCfNxRg9YvFR8SEjR6oSnuA72MWV7pejFP6nGCJ/5aShgI+1
+	 yYll9SGn3oYy70s5E4tTvGXIVeW0r8XwVZXAJqtNaLBNNuYqnzFo9cERTEFYOhUTKbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC1AD3Zp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA68E606A327;
-	Mon, 14 Dec 2026 19:15:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF3F606A321;
+	Mon, 14 Dec 2026 19:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC1AD3Zp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203C81F01574;
-	Mon, 14 Dec 2026 19:15:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1331F01565;
+	Mon, 14 Dec 2026 19:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275707;
-	bh=g1OUHDDUubgfY+qkdNpsCuOIEBb5s7joRFGY/Kw1ois=;
+	s=k20260515; t=1797275703;
+	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jC1AD3ZpyPFGaKWepGoHArkVqQTjFXG+nACilG6btctxDh/3/JEbkaf97vHHHgrLH
-	 3Yp6bQhn1SseeAKeImZPNIOAdIUfbqI4M58FQgftYv7CISNDacc92iXXR8MCk1Iqsu
-	 CT1HXcR844klS0Utlfg9Oawvmey3o9CBQa4a4en1fnmK2RxqAXRXYTiBHECFKXgqj4
-	 4cNili5PtShMOAER/FXvLzWPgpauR0ZvIEGhxSIWBgujeoe8YXeq1QwSI6OpySUM7u
-	 P7KG1SX7+l1Xqi6vsRB9pjAu/+3pOLctGCEY/fQYrPtv7AekBAnLul2sYsQZULtYw3
-	 5DjZGxAYnQmGg==
-Message-ID: <sashiko-outbox-269340@kernel.org>
+	b=ExNgmIevw+9QrjO2RWXbv0YQSl6P+jaceCR7rXuZ1IW+a8Y15pr/11jL2VDmbvYe4
+	 L6fkQgCTA44wQ2KM4DvtGoVCg+kIvyaN8GNZnqGb7bKR/4saEjmd4d2c7taXZIEl3Z
+	 0uFcSW2STrigXeHaRT0vu3ql9xLvlmVkLnah7rHeoPbRrHr7WBa+5QmvhNfN6uisXH
+	 myEfAC7RR3n4dXVwz0TQLTlkLWP/O/st0hw299hcLOBYCjszuQ5XzohpJf+3WXbdgL
+	 HuayFf5u1XFkiHYivAbWFF7r1N5I4B5s296RS81VqQjknuupuOPaTcVMRgud09OY1J
+	 I2w3fkkkQKhjQ==
+Message-ID: <sashiko-outbox-269335@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/16] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH v3 04/16] dmaengine: qcom: bam_dma: add a runtime
+ configuration API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-qcom-ipa2-support-v3-9-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-9-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,152 +61,157 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:15:06 +0000
+Date: Mon, 14 Dec 2026 19:15:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] net: ipa: swapped v2.x 48-bit tag decoding in
-  ipa_status_extract()
-- [Medium] net: ipa: TX pipe used for ROUTE_FRAG_DEF_PIPE on v2.x
-- [Medium] net: ipa: incomplete RX status bounds checks in
-  ipa_endpoint_status_parse()
+- [Medium] dmaengine: bam_dma: bam_dma_set_config() export breaks =3Dy/=3Dm
+  and scoping
+- [Medium] dmaengine: bam_dma: bam_dma_set_config() ignores remote
+  control/power modes
+- [Medium] dmaengine: qcom: bam_dma: use IS_REACHABLE() for
+  bam_dma_set_config()
+- [Low] dmaengine: qcom: bam_dma: missing BAM_CNFG_BITS macros in public
+  header
 --
 
-commit a4498c1495d676e4ea3b5423d292804c50eae7ea
+commit 5bf8248db9d2620ecf9e52b8303da26a32c3043f
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2.x endpoints
+dmaengine: qcom: bam_dma: add a runtime configuration API
 
-This commit adds IPA v2.x endpoint handling for status decoding, tagged
-transfers, aggregation workarounds, filter map setup, and register
-programming.  It also fixes ipa_endpoint_init() to fail with -EINVAL
-when ipa_endpoint_max() returns zero.
+This commit adds bam_dma_set_config() so DMA clients can override BAM global
+workaround bits, descriptor and event thresholds, and RX interrupt
+descriptor flags at runtime.
 
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index eff6d9770de64..ece8ffa97f2d2 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index d3db2c0978a87..851b8ea7a6d67 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
 
 [ ... ]
 
-> @@ -156,46 +163,85 @@ static u32 ipa_status_extract(struct ipa *ipa, cons=
-t void *data,
-
-[ ... ]
-
->  	case STATUS_TAG_LOW32:
-> +		/* IPA v2.x: word 5 is the full 32-bit time of day, and the
-> +		 * 48-bit tag is in word 3 bits 16-31 (high) and word 4 (low).
-> +		 * This is not the v3+ tag split shifted one word earlier:
-> +		 * v2.x uses words 5 and 6 for entirely different fields
-> +		 * (time of day; router and NAT), so the tag placement is
-> +		 * specific to v2.x hardware.
-> +		 */
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_to_cpu(word[4]);
->  		return le32_get_bits(word[4], GENMASK(31, 16)) |
->  			(le32_get_bits(word[5], GENMASK(15, 0)) << 16);
->  	case STATUS_TAG_HIGH16:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_get_bits(word[3], GENMASK(31, 16));
->  		return le32_get_bits(word[5], GENMASK(31, 16));
-
-[Severity: High]
-Does ipa_status_extract() invert the low and high parts of the v2.x
-48-bit status tag?
-
-On IPA v2.x, word[3] bits 31:16 hold tag_f_1 (the low 16 bits) and
-word[4] holds tag_f_2 (the high 32 bits, matching
-IPA_IP_PACKET_TAG_FMASK_V2 in drivers/net/ipa/ipa_cmd.c).  Here
-STATUS_TAG_LOW32 returns word[4] and STATUS_TAG_HIGH16 returns word[3]
-bits 31:16, while ipa_endpoint_status_tag_valid() checks IPA_COOKIE
-against tag_high16 and (tag_low32 >> 16), which compares word[3] bits
-31:16 and word[4] bits 31:16 instead of word[4].
-
-As a result, pipeline sync status packets carrying IPA_COOKIE in word[4]
-never match the cookie check and are delivered to rmnet_ipa0 as corrupt
-RX frames, while ordinary tagged downlink packets matching those two
-halfwords are dropped.
-
-For v2.x, STATUS_TAG_LOW32 should combine word[3] bits 31:16 with
-word[4] bits 15:0 shifted left by 16, and STATUS_TAG_HIGH16 should
-return word[4] bits 31:16.
-
-[ ... ]
-
-> @@ -1591,6 +1712,16 @@ static void ipa_endpoint_status_parse(struct ipa_e=
-ndpoint *endpoint,
->  		if (endpoint->config.checksum)
->  			len +=3D sizeof(struct rmnet_map_dl_csum_trailer);
+> @@ -486,6 +492,49 @@ static void bam_reset(struct bam_device *bdev)
+>  	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
+>  }
 > =20
-> +		if (ipa->version <=3D IPA_VERSION_2_6L &&
-> +		    (len > resid || length > buffer_size)) {
-> +			u32 word0 =3D le32_to_cpu(*(__le32 *)data);
-> +
-> +			dev_err_ratelimited(dev,
-> +					    "invalid RX status length %u (resid %u, word0 0x%08x)\n",
-> +					    length, resid, word0);
-> +			break;
-> +		}
-> +
->  		if (!ipa_endpoint_status_drop(endpoint, data)) {
+> +/**
+> + * bam_dma_set_config() - configure a BAM instance at runtime
+> + * @dma_dev:	the dma_device of the BAM instance to configure
+> + * @config:	configuration values; zero fields keep the defaults
+> + *
+> + * A DMA client that needs a non-default hardware configuration calls th=
+is
+> + * before queuing transfers.  The engine programs the registers as given
+> + * and stays agnostic of which client it serves.  It is safe to call aft=
+er
+> + * the instance has already been reset; the values are re-applied.
+> + */
+> +int bam_dma_set_config(struct dma_device *dma_dev,
+> +		       const struct bam_dma_config *config)
+> +{
+> +	struct bam_device *bdev =3D container_of(dma_dev, struct bam_device,
+> +					       common);
 
 [Severity: Medium]
-Can ipa_endpoint_status_parse() still underflow resid on IPA v3+ or read
-past the receive page?
+Should this configuration go through dmaengine_slave_config()
+peripheral_config instead of exporting a direct symbol?
 
-Gating len > resid on ipa->version <=3D IPA_VERSION_2_6L leaves IPA v3+
-unprotected against resid -=3D len underflow and out-of-bounds page walks
-if a status length exceeds resid.
+Exporting bam_dma_set_config() breaks the CONFIG_QCOM_IPA=3Dy and
+CONFIG_QCOM_BAM_DMA=3Dm build (undefined reference to bam_dma_set_config),
+and even an IS_REACHABLE() stub would silently return -EOPNOTSUPP at
+runtime and break IPA v2.x probe.  It also relies on an unchecked
+container_of() on struct dma_device and stores per-pipe settings
+(event_threshold and rx_int_desc) in controller-global bdev->config with
+no per-channel scoping or teardown.
 
-In addition, total_len is not validated against buffer_size - NET_SKB_PAD
-on entry (bam_rx_result_callback() can underflow trans->len), and
-length > buffer_size ignores the NET_SKB_PAD + IPA_STATUS_SIZE prefix,
-letting ipa_endpoint_skb_copy() read past the end of the page.
-
-Validating total_len <=3D buffer_size - NET_SKB_PAD on entry and checking
-len > resid for all IPA versions avoids both issues.
+Sibling Qualcomm DMA drivers (gpi.c and qcom_adm.c) pass vendor settings
+via peripheral_config/peripheral_size, which dispatches through
+dmaengine_slave_config() across all =3Dy/=3Dm combinations.
 
 [ ... ]
 
-> @@ -1665,8 +1801,19 @@ void ipa_endpoint_default_route_set(struct ipa *ip=
-a, u32 endpoint_id)
->  	val =3D reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
->  	val |=3D reg_bit(reg, ROUTE_DEF_HDR_TABLE);
->  	/* ROUTE_DEF_HDR_OFST is 0 */
-> -	val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> -	val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		/* Stock v2.5/2.6L: fragments go to the AP's modem TX pipe
-> +		 * and the default route does not retain the header.
-> +		 * ipa_endpoint_default_route_clear() passes endpoint_id 0,
-> +		 * which also clears the fragment pipe.
-> +		 */
-> +		if (endpoint_id)
-> +			val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE,
-> +					  ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id);
-> +	} else {
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> +		val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	}
-> =20
->  	iowrite32(val, ipa->reg_virt + reg_offset(reg));
+> +	ret =3D pm_runtime_resume_and_get(bdev->dev);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	bdev->config =3D *config;
+> +
+> +	val =3D readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
+> +	val &=3D ~bdev->config.ctrl_clr;
+> +	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
+> +
+> +	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
+> +		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
+> +	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
+> +		       bam_addr(bdev, 0, BAM_CNFG_BITS));
 
 [Severity: Medium]
-Should ROUTE_FRAG_DEF_PIPE point to an RX consumer pipe instead of
-IPA_ENDPOINT_AP_MODEM_TX?
+Can bam_dma_set_config() touch global registers on remotely controlled or
+remotely powered BAM instances?
 
-IPA_ENDPOINT_AP_MODEM_TX is a unidirectional AP-to-IPA TX producer pipe
-(toward_ipa =3D true, DMA_MEM_TO_DEV in bam_channel_init_one()) with no RX
-ring or buffer replenishment, so unmatched IP fragments routed there
-cannot be delivered to the AP and are dropped or trigger exceptions.
+When bdev->controlled_remotely is set, global registers (BAM_CTRL,
+BAM_DESC_CNT_TRSHLD, BAM_CNFG_BITS) are owned by a remote execution
+environment and writing them can trigger an xPU fault or corrupt remote
+configuration.  When bdev->powered_remotely is set, bdev->bamclk is
+optional so pm_runtime_resume_and_get() does not power the hardware, and
+calling this before active_channels > 0 accesses unpowered MMIO, risking a
+bus stall or SError.
 
-Gating ROUTE_FRAG_DEF_PIPE on if (endpoint_id) also conflates
-ipa_endpoint_default_route_clear() passing 0 with a valid RX endpoint ID
-of 0.  Encoding endpoint_id (an RX consumer pipe such as
-IPA_ENDPOINT_AP_LAN_RX) avoids both issues.
+[ ... ]
+
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
+m_dma.h
+> index 97e136a8d59a4..e07fdece9258c 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -10,6 +10,47 @@
+>  #include <linux/bits.h>
+>  #include <linux/dmaengine.h>
+
+[ ... ]
+
+> +struct bam_dma_config {
+> +	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
+> +	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 =3D engine default) */
+> +	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 =3D engine default) */
+> +	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 =3D hw defaul=
+t) */
+> +	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
+> +};
+
+[Severity: Low]
+Should the BAM_CNFG_BITS bit definitions also be exported in this header?
+
+ctrl_clr has BAM_DMA_CTRL_* macros defined right above, but all
+BAM_CNFG_BITS macros remain private in drivers/dma/qcom/bam_dma.c, forcing
+clients to pass raw magic bitmasks for cnfg_bits.
+
+> +
+> +#if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
+> +int bam_dma_set_config(struct dma_device *dma_dev,
+> +		       const struct bam_dma_config *config);
+> +#else
+> +/*
+> + * The engine is not built: provide stubs so that clients treating BAM
+> + * as an optional transport still compile and link.
+> + */
+> +static inline int bam_dma_set_config(struct dma_device *dma_dev,
+> +				     const struct bam_dma_config *config)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+
+[Severity: Medium]
+Should this guard use IS_REACHABLE(CONFIG_QCOM_BAM_DMA) instead of
+IS_ENABLED()?
+
+IS_ENABLED(CONFIG_QCOM_BAM_DMA) is true when CONFIG_QCOM_BAM_DMA=3Dm, so a
+built-in client such as CONFIG_QCOM_IPA=3Dy sees the extern declaration
+instead of the inline stub and fails to link vmlinux with an undefined
+reference to bam_dma_set_config.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
-support-v3-0-1f3397d83fa1@mainlining.org?part=3D9
+support-v3-0-1f3397d83fa1@mainlining.org?part=3D4
