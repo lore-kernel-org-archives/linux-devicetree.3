@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270454;
-	b=eoYrgs8pYe2PWiLubPJcYH954s65NB3/v5YX8jSWxWqrj+a4PLFmmeFx4+BKOwXmA64f
-	 PRYzJYPIDpO0lmB8ExZJqRHVkbXMz/GLcrNOd5StMu9bbkO09CG3HMokyXgJfYjhRHwJ1
-	 RrE1cQmAk49lCIwleZ+EvOOIiBimgQi8i9GFPLz3BU/rxahJLh5ntgbtvTt7LPPZ8TcuG
-	 PFwKcpwupejqBQr9QYLQr4QihfDHQA6X3DgNwk+1qxc0xK3XgV1QBWEYNwRwlvZ/wvSEA
-	 03E1ByPxJ8OZU/KBWZqfUywaZm5PaKvGXL6QecOZSl0nPeTnaPxq6MANOW3WnmyxGRQ==
+	t=1797270559;
+	b=NXh9Wzwh5jvlrgiBxB6U2kw58q/vWM4zOwKihEv2IVpLue07GDCIDbQia5Jvn9xXIQia
+	 pJkVk74jpk71gU0k4CjoHxc5Skr7B/ITVHaXdohTXTdE8dTZskT14MtuJ7HBAeM3bDvg+
+	 NiRC+kU14pcE0gd4UQudKnDva09P5y5dXt4W5oALvWRD4xlhEVDYONk39KIutsSmx0sz+
+	 6pa6kt4P0bPCwY/620fjsvgWsuiaO3egOVpBIvmz20VqebbVf70ZdIXJGNsCG1lLLY/Ny
+	 hOew+odtLLAo/N1sTqLaN5k0m0X8jYM5lazbd+EnzEq+AFSWqRpB3tAd3VvNwZVMssQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270559;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qiCJnlfWTY9XFdKRG5iEfk6wSr3JEIN9mqQ1gtCDOu4=;
-	b=cH8DtZZdDMXhknAdBL5xJ7zs2QaHBpZoD1JYa+jXBm+mhVQOJ+rk1mtp6mWwneBCv9ue
-	 LPrutZTXlJU/Zl2yjkWs6LI3gmIprIFKkMOXFSGOS1SXOeLnCNSnWOOleGSmKUiq9EfUE
-	 /CRiCVeOLumnlhuOas9DlzCl7wVKc68ONJcG860YJEx5eCzplFPXi0+VSIHF0Gk5yecBK
-	 pDDOQnfm39q3qm+g0CRFkM7rZsg3J67uAB2ncuKZRiPBStvhifdhnAuNnfhhdvxci4oTn
-	 TX/ytp3ZTVReq72TQGb0/HayJ072r4bHxWkchVcyCg80bySpnD67dPXFC8fub99oJGQ==
+	bh=Gjnf32w0IHyeDYNZ4OJiIaxVbfsNDLKWqPVNopel8jo=;
+	b=JQ3zgNTwgHxfIu65sLjFF31yYicEqDxQKR5w3bSUJwJXV5OMIia/ks9zZMTPGrVJFuEI
+	 w7jAyXbq7czxGC1m0m+1QcGe46vQvZU79nGgFGUzHdCn204uc+P0GGrjSOvg5qATpaT8K
+	 UMyeEYCV7NVsy+zRw8Q8Mx55YRABR/RR8TKIEU/ZGHQcxBmejFPrQqzJjIq5Di0m3Wtmf
+	 yYWk1wkcJ9lU6cHb7RfYIgZbw2NvvEdlPw6/Q7ChClkIEcvz9FVcYiDKOl2t/BQeu8P13
+	 q44E51xuFdSyDocz50XYOwgSvfPD7Ur91XTvKafpt6ZSy6YgyUIf3WGpdFSQBEN1Hrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxpN8d1r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZWFF1/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4169606A324
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36587606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxpN8d1r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910291F00936;
-	Mon, 14 Dec 2026 17:47:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZWFF1/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D26F1F00936;
+	Mon, 14 Dec 2026 17:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270453;
-	bh=qiCJnlfWTY9XFdKRG5iEfk6wSr3JEIN9mqQ1gtCDOu4=;
+	s=k20260515; t=1797270558;
+	bh=Gjnf32w0IHyeDYNZ4OJiIaxVbfsNDLKWqPVNopel8jo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FxpN8d1rq/bmbVdX7JiKybgy+B7DkiL1F63NlZpR6IFxOY9lIFAMvNYg8oqLFA/iN
-	 9QMxMrOeKWA8waTEynADEnIuDY8C+zGV0lrJNHvMukteyerQpJGsZl/JqdWvE5jO5c
-	 l7JRE2bvCPUQGFJuXeFLZyX2nK7Kqo0eCw7GrC1ivfzNyOjk7EmwbDuZfrmVZ4KgMF
-	 JcjPrEKLlyR2jMoeH7k7sUZKcAciDMCI2voXvlgfvD5Ky1M5yceNwKspsyYqCgxO7d
-	 31k03iB0R1dr8EO4TsyB63Ww7xyV5cSCad9Au5Fytv6OXfOnunhtzjQE4blLnV06rn
-	 OfdEl7b4HyHUg==
-Message-ID: <sashiko-outbox-269191@kernel.org>
+	b=BZWFF1/xEmgkW0kTOzzoaR8/wMlShStYZDEQYcWurAFdfmyAw9pGk6J7FYA++nvbm
+	 uo3FtX0WLmDq43cgOD1qolMdGOTTeDzbVlo6A843k3yK1lxeUvueohWoghIfSRBK1e
+	 OSH/8OkiMnovrjfT9BL+ifD8ZPnALuPhPUP5ua1DlCnFbnYTu0liSHVzlGGtwY+I81
+	 IktwfJw5n/ILXlNShx/6CGAfwhIEsgELODGw5XwUjSBzMZ7/MM1s8MP2woejCFCWjp
+	 NIWQQnCQD6xwIpQ9924RfjMLw0geojStAnXMryCR++ORQiT2JBzG3fuzJl2gEA8yS6
+	 uFZk70vIjW0XQ==
+Message-ID: <sashiko-outbox-269194@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: msm8937: add interconnect nodes and
- wire MDP5 bandwidth
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Devon Openheim" <devopenm@proton.me>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-msm8937-interconnect-v1-1-dddef293b601@proton.me>
-References: <20261214-msm8937-interconnect-v1-1-dddef293b601@proton.me>
+To: "Rustam Adilov" <adilov@disroot.org>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213174812.54542-2-adilov@disroot.org>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,133 +61,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:47:33 +0000
+Date: Mon, 14 Dec 2026 17:49:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] arm64: dts: qcom: msm8937: incomplete icc wiring drops bus
-  clocks at boot
-- [Medium] arm64: dts: qcom: msm8937: interconnect nodes use deprecated
-  1-cell ABI
-- [Medium] arm64: dts: qcom: msm8937: mdp0-mem on mdp hides path from
-  msm_mdss_enable()
-- [Low] arm64: dts: qcom: msm8937: NoC reg sizes mismatch driver
-  max_register
+- [High] net: dsa: tag_rtl8_4: broken rtl8_4ap_tag_rcv() signature and
+  missing wrapper
+- [High] net: dsa: tag_rtl8_4: undeclared RTL8_4_PROTOCOL_RTL9607C
+  breaks build
+- [Low] net: dsa: tag_rtl8_4: commit message falsely lists PSEL as
+  shared RTL8_4 field
 --
 
-commit 253bdc6449df31c1f3c8c28491f9d18050604e50
-Author: Devon Openheim <devopenm@proton.me>
+commit 0f13547f1a101dbb36bc53670d2e935e470d476f
+Author: Rustam Adilov <adilov@disroot.org>
 
-arm64: dts: qcom: msm8937: add interconnect nodes and wire MDP5 bandwidth
+net: dsa: tag_rtl8_4: add support for RTL9607C tag variant
 
-This commit adds the BIMC, PCNOC, SNOC, and SNOC-MM interconnect
-provider nodes to msm8937.dtsi and wires the mdp0-mem interconnect path
-on the MDP5 display controller node.
+This commit adds the rtl8_4ap DSA tag protocol variant for the Realtek
+RTL9607C embedded switch to tag_rtl8_4.
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8937.dtsi
-> index 7de6447de48fe..7d8339d4a30a3 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
-
-[ ... ]
-
-> @@ -659,6 +660,12 @@ rng@e3000 {
->  			clock-names =3D "core";
->  		};
-> =20
-> +		bimc: interconnect@400000 {
-> +			compatible =3D "qcom,msm8937-bimc";
-> +			reg =3D <0x00400000 0x62000>;
+> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
+> share the same semantics as in RTL8_4 tag.
 
 [Severity: Low]
-Should these NoC register windows match the max_register values in
-drivers/interconnect/qcom/msm8937.c?
+Does the RTL8_4 tag have a PSEL field?  The existing RTL8_4 format
+comment documents VSEL for VLAN classification selection, and this
+patch's own header comment lists PSEL as a new RTL9607C field for PON
+stream ID / LLID index selection.
 
-The driver defines max_register as 0x5a000 for bimc, 0x13080 for pcnoc,
-and 0x16080 for snoc, so bimc over-maps 32 KB past 0x5a000 while pcnoc
-and snoc round up to 0x14000 and 0x17000.  Sibling DTSIs such as
-msm8953.dtsi use the driver's max_register sizes directly.
-
-> +			#interconnect-cells =3D <1>;
-> +		};
-
-[Severity: Medium]
-Can bimc, pcnoc, snoc, and snoc_mm start with #interconnect-cells =3D <2>
-instead of the deprecated 1-cell format?
-
-Documentation/devicetree/bindings/interconnect/qcom,rpm-common.yaml
-deprecates #interconnect-cells =3D <1> in favor of 2 cells.  With 1-cell
-specifiers, qcom_icc_xlate_extended() leaves ndata->tag at 0 and
-qcom_icc_bw_aggregate() defaults every vote to RPM_ALWAYS_TAG.
-
-That prevents consumers from passing RPM_ACTIVE_TAG so buses can scale
-down in RPM sleep state, and locks in a deprecated DT ABI that cannot be
-changed later without breaking DTB compatibility.
+> diff --git a/net/dsa/tag_rtl8_4.c b/net/dsa/tag_rtl8_4.c
+> index 4da3beebef75e..96e9247dfbb1e 100644
+> --- a/net/dsa/tag_rtl8_4.c
+> +++ b/net/dsa/tag_rtl8_4.c
 
 [ ... ]
 
-> @@ -700,6 +707,23 @@ restart@4ab000 {
->  			reg =3D <0x004ab000 0x4>;
->  		};
+> @@ -242,6 +339,60 @@ static struct sk_buff *rtl8_4t_tag_rcv(struct sk_buf=
+f *skb,
+>  	return skb;
+>  }
 > =20
-> +		pcnoc: interconnect@500000 {
-> +			compatible =3D "qcom,msm8937-pcnoc";
-> +			reg =3D <0x00500000 0x14000>;
-> +			#interconnect-cells =3D <1>;
-> +		};
-> +
-> +		snoc: interconnect@580000 {
-> +			compatible =3D "qcom,msm8937-snoc";
-> +			reg =3D <0x00580000 0x17000>;
-> +			#interconnect-cells =3D <1>;
-> +
-> +			snoc_mm: interconnect-snoc {
-> +				compatible =3D "qcom,msm8937-snoc-mm";
-> +				#interconnect-cells =3D <1>;
-> +			};
-> +		};
+> +static int rtl8_4ap_tag_rcv(struct sk_buff *skb, struct net_device *dev,
+> +			    void *tag)
+> +{
+
+[ ... ]
+
+> +	/* Parse Protocol */
+> +	proto =3D FIELD_GET(RTL8_4_PROTOCOL, ntohs(tag16[1]));
+> +	if (unlikely(proto !=3D RTL8_4_PROTOCOL_RTL9607C)) {
 
 [Severity: High]
-Will enabling bimc, pcnoc, snoc, and snoc_mm without wiring active
-consumers drop the bus clocks at boot?
-
-Before this patch, rpm_smd_clk_probe() kept all four fabrics clocked via
-clk_smd_rpm_handoff().  Now msm8937_noc_driver registers
-.sync_state =3D icc_sync_state, and bimc, snoc, and snoc_mm all have
-keep_alive =3D false.
-
-Because mdp sits under disabled mdss and CPUs, eMMC/SD, GPU, USB, WCNSS,
-and simple-framebuffer have no interconnect properties, icc_sync_state()
-fires at late_initcall on msm8937-xiaomi-land.dts and commits 0 kHz RPM
-votes for BIMC, SNOC, and SNOC-MM (and 19.2 MHz for PCNOC).
-
-That drops bus clocks out from under active simple-framebuffer scanout
-and collapses DDR and bus bandwidth for the unwired system masters.
+Does this break the build because RTL8_4_PROTOCOL_RTL9607C is not
+defined?  Only RTL8_4_PROTOCOL_RTL8365MB is defined in this file, and
+rtl8_4ap_write_tag() already uses it for protocol 0x04.
 
 [ ... ]
 
-> @@ -1074,6 +1098,9 @@ mdp: display-controller@1a01000 {
+> @@ -268,9 +419,23 @@ DSA_TAG_DRIVER(rtl8_4t_netdev_ops);
 > =20
->  				iommus =3D <&apps_iommu 0x15>;
+>  MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_RTL8_4T, RTL8_4T_NAME);
 > =20
-> +				interconnects =3D <&snoc_mm MAS_MDP &bimc SLV_EBI>;
-> +				interconnect-names =3D "mdp0-mem";
+> +/* Ethertype RTL9607C version */
+> +static const struct dsa_device_ops rtl8_4ap_netdev_ops =3D {
+> +	.name =3D RTL8_4AP_NAME,
+> +	.proto =3D DSA_TAG_PROTO_RTL8_4AP,
+> +	.xmit =3D rtl8_4ap_tag_xmit,
+> +	.rcv =3D rtl8_4ap_tag_rcv,
+> +	.needed_headroom =3D RTL8_4_TAG_LEN,
+> +};
 
-[Severity: Medium]
-Does putting mdp0-mem on the child mdp node instead of the parent mdss
-node (and omitting cpu-cfg) hide both paths from msm_mdss_enable()?
+[Severity: High]
+Does assigning rtl8_4ap_tag_rcv() to .rcv break the build due to an
+incompatible function pointer type?
 
-msm_mdss_parse_data_bus_icc_path() only looks up mdp0-mem and cpu-cfg on
-the mdss node, so msm_mdss->num_mdp_paths stays 0 and reg_bus_path stays
-NULL.  msm_mdss_enable() then enables GCC_MDSS_AXI_CLK and
-GCC_MDSS_AHB_CLK without voting MIN_IB_BW or reg_bus_bw first.
-
-On DPU1 runtime resume after dpu_runtime_suspend() drops mdp0-mem to 0,
-this can cause AXI clock unhalt failures or bus hangs on register access.
-Moving mdp0-mem and cpu-cfg onto the parent mdss node serves msm_mdss,
-mdp5, and dpu1 because msm_icc_get() falls back to dev->parent.
+struct dsa_device_ops.rcv expects struct sk_buff *(*)(struct sk_buff *,
+struct net_device *), while rtl8_4ap_tag_rcv() takes three arguments and
+returns int like rtl8_4_read_tag().  It is also missing the EtherType
+receive wrapper (like rtl8_4_tag_rcv()) to call pskb_may_pull(), locate
+the tag with dsa_etype_header_pos_rx(), free skb and return NULL on
+error, and strip the tag with skb_pull_rcsum() and
+dsa_strip_etype_header() before returning skb.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-msm8937-in=
-terconnect-v1-1-dddef293b601@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213174812.5454=
+2-1-adilov@disroot.org?part=3D1
