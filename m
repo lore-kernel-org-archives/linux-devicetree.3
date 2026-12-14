@@ -1,67 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282941;
-	b=10qopdcLkpCAxnuIvtTKoFWNWZxdoyMF7qlWJjw+gMxS7uL8Xj6EXUCV7nSPccunhVM2
-	 z7VXEUvdUSBHsm1DbaEsBfHD5OLk6jE4Di6e1A9ovQ41km3S+WVTe1CdMOn5eUgwAsM4t
-	 ZIBNgMn950Swf3p93NoP4cF0ps9GiAHrl6eCVTJVk+cQqQDUPQutOQ7D+iJ8/bgyTqn5t
-	 /+AZCxBUKo/wCdD9DGjVkKLACXUG60ATNWmwr+B8MT1Q6DAur8xxAkW0OnsxBvHUVfuyK
-	 P/p1JDmVyo+f5icJ3AKdktwykh8WenZkJeYRjmMNSyX+LYep72nmlEnDtN4WjnzI7lg==
+	t=1797282964;
+	b=h5Qa/T84W9NEyjS5PM1cvjWH7XJtIJsVNOmUYlGE4xlzztqhoIls1HBMFPEA4679XvrF
+	 XGcHqmyCy5lAS/d3c1aGFABIu3ps6cMMorOFIqrBm3zRhg5UHg+rPHzQsW8/BdTf00jt+
+	 0I6v/DEgfR6x1zFxWRNCoAuC8f6exCNWQkJBUrH1G2ZFxu9QKwA6DqXqnczToYPgaNGdy
+	 y53bE9N4E+l3FLpCipaosFobBWkQaVpjnRYaO15DUmDISm8sjhFgT9k+IzTkGiKo0vrzV
+	 ifk0iAX7ZsEN32pkfYVryxTpNXVkXNL2iPZQn25b7EbnI8x+H6ww3JiKeuw0r7MT7hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282941;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=k5w2830g5MX6qcGBsZdPPOQ9Kgiz5udpMr9nJpNHBKM=;
-	b=wu59WO+l0gQVjN9AtB+yMd5k1QmN64ptAsShIXCyGwvIY2ijOMG0o9U9OnvSS+Ltk0DF
-	 5LrfcRVu3Sr4+fB74lznfu6tltD4qpW3zCT0R6IXA0Nz86ezLKpElFkV9Y07VD/8/Iuts
-	 bf5PMd4Q2bvJvIIe/ns/mMcPmps/4YkUnBtoMGScx+Uw4xhxnkyYB+8pJLv5Jk8uTu97Z
-	 65DLfP4QZhDZ1FspUhdf6jiGCQabra2hU8bpnh8v4vG1EUwqlcwJvLf5ltvKzC6LCcYd/
-	 K1qHpXXrcziV+m05pOCXv/xhLPNQ+sFYCVrClenk+1mB6fWXK/CRm8h7TTYDDH1O9pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282964;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gkmlfbaTZpRnz41sHRCqJZFsm/AK5hk/Ef6JO8tsLDQ=;
+	b=sh67+0yUd9UAS42QQpw1GFIflGEG8GuGdotp3X4Cs7B2wFoXEn9Hz9eb41VHrMlrDvLV
+	 9BYLSP4Pt1WWic4omS8dVMAVXtgjfwPDmUDSaCw2dfxE5J8jwu0MD4B8r5Q2S6hKlaCbd
+	 nYRXvpHaNQZC9Tvb/UV7md12hkB/lj4qJ226ubXjvS60iFkwMMFiTaTaxOL0CdK/+sXdT
+	 ldePZgsIle0Ia3rGJUz1RLkhaZe70ERVNakSjpeUzS7gwMTIExEQdVBhdHNvGBFS1JxO+
+	 v6Fm+T+24hv//XH8mf7PhGM/nWEzSO6yWbZYVpw6gl6QnPI5IdHkZbUpA4pokoZ4J2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Av+ebLUv;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0fL7ZBdM;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35AE606A31D;
-	Mon, 14 Dec 2026 21:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96C6606A326
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A96C6606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Av+ebLUv
-Received: from abreu (ip-095-090-243-030.vkd79.pools.vodafone-ip.de [95.90.243.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id E49894C5E4F566;
-	Mon, 14 Dec 2026 22:13:35 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0fL7ZBdM
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso21696f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:16:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797282962; x=1797887762; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gkmlfbaTZpRnz41sHRCqJZFsm/AK5hk/Ef6JO8tsLDQ=;
+        b=0fL7ZBdMXj6QZadIr8sfJtjzPeNbEXac/NCyBJnJV7lPSklPZrUBkQJvVPdzkKoegQ
+         2M4C7aBKW99wT7H9et7ydmaqXU/mKa8Xe5m5VfD+omckkcctTnLyEqdK4OHHHMS/mDoP
+         uTLRF4YgDVsn9BjOhBALps7T3rlPDAjOyWbZoX9hsIqKrwl4adg3ya/rVy9UAjxZ91TY
+         tgIjoff8Xd7Bj9NV+CYlewpR7t1CyBhujvKluErOjaiDmEIJcgHoq85kdqiWmZ67PHm/
+         x5Pee3Tg0aYHhPXK+b3kD3cbV/ju1KqqruCscaVHZa95NvBDRxnGDGkZQwFH/wvJp3Zc
+         TC6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797282962; x=1797887762;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gkmlfbaTZpRnz41sHRCqJZFsm/AK5hk/Ef6JO8tsLDQ=;
+        b=iD3JyFDUvIhKma7EYyTqyimr/nR5DLE/AHq1wuFHk4Iyj8Gh6PoPRXORl2hKP/t8Fk
+         np4wYyEvHlV9nrD1CBntNZ1PXyvkwcd6OKQjEHQ+C+TK8hChbEXJ/oQoUjduJDFcRDMV
+         z/8TUoSXdD6kFDheoNWTkN6oJVC1GUeIpfwr7CnIWk63WY6IT1HKj88WPqbT/57LpYM1
+         MJfrW6aTWIvHSsKmReGAluBpCF4172L5JJyRrA5q5bAhVehu/V51JTBnfBN5tHtpNvBz
+         UEq34hNgglkxSbOZQqi6ExD3m2ygLXAnlv0H28P2GYhLygGruzGzgixTvrx2AkN/ChcF
+         bMJA==
+X-Forwarded-Encrypted: i=1; AL+hErFi27unLwwF8Oa7Jd3y3Cfd7yyG806J08lcjlf522gXZzSSElfFGAu+GAXTxdZ3NQecD0I2gQLSVVP2@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNJuHk1D/2cfJ4o7GgDvZJVS5mI23Hjr8GAt1w8nSgdWUv3OfE
+	sHY1dr9KUeJCqh+H0dtDyF/GALGAnHw+a0Kd8JCt+F28N9ihCCcBx2M=
+X-Gm-Gg: AZFdTZdzjcWdl04u+tQyOqMlMxjqRbZEIw/deQeoPUfK8kRWcuWyX5+Bqlf7QHEqZW/
+	MgqUOllaVvtnJt5R2ie16omgO2dgIuH7Cl0m1WPe0n3U7hXK4NRYzaHeHajql3wxfZrRkKFbIfu
+	xZeK0oKUEQtd70vwzNhSPWHMKcJhHnu97NKfxECU6+DRAnYuC7OlHkQuuIa+aTL/O9xkZd37xh+
+	2Y4BVNqVWTaFrxsI2u4umFQLavf4oySGr9LEI5pW6szE55RTCZInWrkPkWP0f56woX94eWC5fAM
+	NGUIwe7g1bBowj79VJRkhuLOcTfNfD4jTbL0wY8hEqYnanKjcrijnzSg/+XPTyfkDCPxg02YdCc
+	4C0Atf5HvMvh9ZPvxxEwuMqfoPUXX1v3vg+tosblpb1t1EofB6jvi14n5HWkTRmQDNXrj/WbySf
+	kIk0H1cwkzwadfb+TNq98OlNGfN8Tepv/Bn2jbjqNzK+wQ6OR47WUR1fElJNdJHWTOwWqjJ6WGS
+	0LHcwBKvj+hF3seICMXEEovOd4bs8cVhEVNpfEAEaaROTi+SQQtVQzjmcGY7j16ACHuKqB5R7oD
+	NX8xVedKBDVJti+aOoEyF3+eGcUKHG8I0kRJuU0bRcORuqnQM7l9p6aVC3WehNkjTBwtKA==
+X-Received: by 2002:a05:6000:1a86:b0:4a5:2e5b:51c2 with SMTP id ffacd0b85a97d-4e4e51b23c5mr14062135f8f.29.1797282961897;
+        Mon, 14 Dec 2026 13:16:01 -0800 (PST)
+Received: from gm-5411 ([94.32.51.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea1e9sm435956f8f.21.2026.12.14.13.16.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:16:01 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: conor+dt@kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH v2 3/3] arm64: dts: exynos: exynos7885: Add the watchdogs
-Date: Mon, 14 Dec 2026 22:12:01 +0100
-Message-ID: <20261214211201.1020786-8-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
-References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+	dri-devel@lists.freedesktop.org,
+	gianfranco.mariotti94@gmail.com,
+	robh@kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: bridge: Add Rockchip RK628 video interface bridge
+Date: Mon, 14 Dec 2026 22:15:56 +0100
+Message-ID: <20261214211556.148770-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <sashiko-outbox-269283@kernel.org>
+References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com> <20261214183334.133780-2-gianfranco.mariotti94@gmail.com> <sashiko-outbox-269283@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,77 +104,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1797282816; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=k5w2830g5MX6qcGBsZdPPOQ9Kgiz5udpMr9nJpNHBKM=; 
-	b=Av+ebLUvIfikstaQeoR+RMhfIKIY4Phh9dl/yxDCUPcgLAJhw1Nbdn4bbEbTha4KFAnLm3MrlNIq
-	IdMzqsfJ/UYNEL5CoUVxO3tC+lN93wieWPil7hZ5Lj3u3lFAJ8ys0W447UWTiygl5QGtVg0r2HkrPb
-	CUQd4EyIBpNK3IB8OSo1tn5oN77bF9GeEwJGvtZ95vmatyNlgtDHNkbF4MIgQagu/Sr/DndPvAEwkg
-	9zCvoeO4stQUcj6g0bohLCAOCMPjL1lL0iHfPJl5WLa9Rd8mVVd7YPIZfPR2ch+ZIOny97sLrQj9gJ
-	Y90kuOmjrtNcWiaWbMOI9+BceF3Py+2Q==
 
-Add the two watchdogs, at 0x10050000 (cluster 0) and 0x10060000
-(cluster 1), disabled by default like on Exynos850. The cluster 1 one
-follows Samsung’s vendor device tree for the SoC (SPI 233,
-WDT_CLUSTER1 gate, OSCCLK as counter clock). The vendor device tree
-does not describe the cluster 0 one; its address and SPI 232 were
-probed on the SM-T510, where its interrupt becomes pending when it
-expires with interrupts enabled, and its clock is the WDT_CLUSTER0
-gate.
+On Mon, Dec 14, 2026 at 06:44:40PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Does 8-lane GVI on port@1 conflict with Channel A (TX0..TX4) and port@2?
+>
+> port@1 is described as the 5 pairs of Channel A, so 5..8 GVI lanes spill
+> into Channel B (TX5..TX9).  Since dependencies does not forbid port@2 when
+> port@1 uses more than 4 data lanes, the schema accepts a device tree that
+> assigns 8 lanes on port@1 and 4 on port@2, double-allocating Channel B.
+>
+> In addition, video-interfaces.yaml uses 0-based data-lanes indices when no
+> dedicated clock lane is present, so enforcing minimum: 1 imposes 1-based
+> numbering on clockless GVI without documenting the mapping to TX0..TX9.
 
-Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510), whose
-device tree enables both: each resets the SoC 60 s after an unexpected
-close of its /dev/watchdog device.
+8-lane GVI indeed uses both TX channels, so port@2 cannot be used when
+port@1 has more than 4 lanes. I'll add that constraint and clarify the
+lane numbering in v3.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+> [Severity: Medium]
+> Can a device tree attach a MIPI DSI panel or downstream DSI bridge when
+> additionalProperties: false forbids DSI child nodes and subnodes?
+>
+> mipi_dsi_host_register() enumerates DSI peripherals from child nodes with
+> reg under host->dev->of_node.  Without referencing dsi-controller.yaml (with
+> unevaluatedProperties: false) or defining DSI host subnodes, any DT
+> attaching a DSI panel or bridge fails dtbs_check.
+>
+> Exposing both DSI0 (port@1) and DSI1 (port@2) on one flat bridge node also
+> cannot disambiguate which host a panel@0 child or
+> of_find_mipi_dsi_host_by_node() lookup targets.
+>
+> Adding dsi-controller.yaml at the root later would also conflict with its
+> ^dsi(@.*)?$ nodename pattern against bridge@50 and bridge@51, so defining
+> separate DSI host subnodes up front avoids a future DT ABI break.
 
-Notes:
-    Changes in v2:
-    - Add the cluster 0 watchdog at 0x10050000 (SPI 232, WDT_CLUSTER0),
-      label watchdog_cl0 and watchdog_cl1 (Sashiko).
-    
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the probe of the cluster 0 watchdog, the change, the commit message, the schema checks and the test runs on the SM-T510.
+That's a fair point on DSI child nodes when there are two DSI hosts
+(DSI0 and DSI1). Before changing the binding structure for v3 (e.g.
+adding dsi subnodes vs. dropping DSI from the port descriptions until
+DSI support is actually added), I'll wait to see what the DT maintainers
+prefer.
 
- arch/arm64/boot/dts/exynos/exynos7885.dtsi | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-index 6b994b487107e..d0405946fac7a 100644
---- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-+++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-@@ -222,6 +222,30 @@ cmu_peri: clock-controller@10010000 {
- 				      "dout_peri_usi2";
- 		};
- 
-+		watchdog_cl0: watchdog@10050000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10050000 0x100>;
-+			interrupts = <GIC_SPI 232 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT0_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+			samsung,cluster-index = <0>;
-+
-+			status = "disabled";
-+		};
-+
-+		watchdog_cl1: watchdog@10060000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10060000 0x100>;
-+			interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT1_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+			samsung,cluster-index = <1>;
-+
-+			status = "disabled";
-+		};
-+
- 		cmu_core: clock-controller@12000000 {
- 			compatible = "samsung,exynos7885-cmu-core";
- 			reg = <0x12000000 0x8000>;
--- 
-2.54.0
-
+Best regards,
+Gianfranco
