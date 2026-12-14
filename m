@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248808;
-	b=TTrpd/iDb5cjTWjFxwU4euRvhg3z/pukrelUvSni+089qJYxySF6VFpEC/FH8hKiUcHT
-	 qEmQu0kC2JCHBxjBW4+3pI49rjFSwlWhA7o/K6PUJHCtkUUf5QJv6ydjh+sGThRzaBJYb
-	 CDWKj8RDKMrHTUTGuPha7W5gjFgP+dI+E8MbpJkkNveRysFv9id1Jgr13pOsJx61XVJ5c
-	 xnbtfkARuhbEW2fVuchbBHQzQKLav85KYydo3awecb3c6tZiwb538AjJexzv9nB7rC495
-	 Zwxvxyo3xPB27utuM4WXZvCbsaS8SzM0FMxPhK7o2oGLwCMnUQ4ovGXJxXbLTyUAnAA==
+	t=1797248902;
+	b=Zdkf+OVbBFSImstNfN28UA9O3GoNh7BV0pTmFh/KNiNS4Dz7E3d83v4S6qLe5UYXJOFL
+	 iftEv0mTr2ehr3nIuHkrI36OleDMG49ZotPz8HpdiLnWJ2zmmpKbP8kACKnZ4u32srtYR
+	 q7Q0ZSSYjWUQmHsJfd+k649QHWlvj1lFURcGffXaT+O9qb45/pn8d1btSIPK05aFQR6uu
+	 NexU7UW9Dhk9qTKXz7tC5UR6+MUS3lsFrvqhfKh/usI/bTX88cOaSIX3cO0GebIm9Gtms
+	 pdfway9MqGjRx7LB8noVXjnkG8Qz8mplLJzpvDuJK2/VYshOHdAaiGxRRs/ApQBTAjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248808;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=9G15lowTa1/bKSELQtAE5llKf1iRs+7nHu3qTl/XYqg=;
-	b=UpqFBUOtPhbJ9rMc78gRlH9eO/N7NY8ejGns21EOcQ6Y1p7r7xa8aNbFO0cTC7xoPxL/
-	 brQ+Oxpo8b2gZQKujJzFo2zTl+0jnIwrZx0LkryxxL0vci+wWGybmYeYdzs846YCjSLtU
-	 Uw/RCmxwiwbVLRa8whgBO/Tf+zg1yLGyDbUQjI4Tp8t+0D9cNTzLe4t91/7yN8EuuEJY8
-	 +heQ+FahDDQKAE/9DrMWfjKmobNgvlIamk5dW2NPWeLQSNeUZn6Gswx0LyjDhMPuTU3JM
-	 emQw8lW51hUWdtDGNOUuEj5mDeKH6j6dVyzWsTIPrVaUqcDaKIis9FRiJhXnp6hqjLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248902;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v1v13IMuvVabMRfqQiK3JOzj2T8fJyv58erkfeYNIs8=;
+	b=fpV+y6qS65+3NYJw6J8lzO57QO9FpMWWeDMWNVdq4CBgHxYWmBjfAoR/BtdrKRYtj1AM
+	 cR8ucfUt9/2AtPDV8g7YouMZRldnUsc57MSQvl8/shIiqLzYq1F61ygWxbAuUb7D3CzBw
+	 yVsbEu1pbjQFFbT7RwLTideMaSO+/hoRest3h5U584U1t550QlLQUjrL+3JU3GwFTDXDu
+	 XrqJ9+Y0e0GIBVigkDbUSTIt0LsKVANlVfe3X3hWe2QErafUz1htaq/TqACChNKLdEd5B
+	 q1zI6JSkkkrxtZ8K0AiAaJY99gKpjpxQ+jnBII+tur6a2o6uYy3mqZAF9RyY46+X/ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmeKZ9Gt;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rvLoR6tw;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85B1606A32D;
-	Mon, 14 Dec 2026 11:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85B1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003F1606A329
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003F1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CmeKZ9Gt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id E47EF1A19FE;
-	Mon, 14 Dec 2026 11:46:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AA40660223;
-	Mon, 14 Dec 2026 11:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E5D211ED2D75;
-	Mon, 14 Dec 2026 12:46:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797248800; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9G15lowTa1/bKSELQtAE5llKf1iRs+7nHu3qTl/XYqg=;
-	b=CmeKZ9Gt2vpvKiN+dCh1wQBWo7lQv/VsUmvfrkZSbI/d24JBtXclJzBlNhS0hU03rND8ML
-	J3cjq8yb7Fyha7w5u523+kp555oXWxiBwabbIHMoNbyJavI9yrI3qSeWZr1EEQAx/G4Vqs
-	8+snCV6Whc2+UjA9f6FSJUkIB3/Kzq+4qIlJnzLaRCh/Bl6c7RxgudxGPnTo5/Vv6LUrTe
-	ASk1nsxIZlQyIidocsDrnb5YIs5RD3vn11wVxVuZQIibYfNI809mdYdf90JsmBJjjDt2my
-	fqLVz5TfZ2PHNmC5YjOZJUWu1c3H2Odfg36BVQ5TRtboiRNDEXS6fIliuG3LGw==
-Message-ID: <e8c83ffc29a8b516e3bdfad248d0b313af92d7cd.camel@bootlin.com>
-Subject: Re: [PATCH v8 1/2] dt-bindings: mailbox: add Marvell MHU
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Petazzoni	 <thomas.petazzoni@bootlin.com>,
- Sunil Kovvuri Goutham <sgoutham@marvell.com>, 	gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org, George Cherian
- <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
-Date: Mon, 14 Dec 2026 12:46:34 +0100
-In-Reply-To: <20261214-girlish-avocet-of-luxury-ade61b@quoll>
-References: <20261211114750.102115-1-paul.cercueil@bootlin.com>
-	 <20261214-girlish-avocet-of-luxury-ade61b@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rvLoR6tw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797248899; x=1797508099;
+	bh=v1v13IMuvVabMRfqQiK3JOzj2T8fJyv58erkfeYNIs8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rvLoR6tw+gRYCZM7qFAAKzNoyKk57iWcA9Mn3aZPmd/ipYmwwOJ3eUt8XCtpUcOUu
+	 tfWK5H8RvdAZ24E8XgA6NFK/DYCKxyQq0bSoLNAwvdTmHp3iF1LxES2S9ahJ5/Xknn
+	 OR5VLnovQuhjkS300WQ2gcqmee4VOxdX3YG6ZUVIMSt4tFQx+M/DckoCqeQiUvcarB
+	 u4CMnDraoQWMFLHrSIPnXqJVtO53YSuRs599v/9SdsU7EtWCEzFq238FLlcHD2EJbj
+	 mrqGso/ZIr7Y9bZaFVyfu+BNMSfK7ATdtEBL7P58eileczNRqWmUSIIYp+RAPiPfRS
+	 lVPvpiMtrNQ7Q==
+Date: Mon, 14 Dec 2026 11:48:14 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andrew-CT Chen <andrew-ct.chen@mediatek.com>, Lala Lin <lala.lin@mediatek.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: nvmem: mediatek,efuse: Add MT6983
+Message-ID: <j6VuA9Htk1IZ5_OsG1Iuy0K0rIW8L98paHtU1IWs3Ph5sLIHkAxeqR9oo0gzNwJ6H5QiG6tsZ_Ofj3_KodMd9t0NLh6w3tOqW39pLnzQ7QA=@protonmail.com>
+In-Reply-To: <20261213-aries-efuse-v1-1-7e602b459359@yahoo.com>
+References: <20261213-aries-efuse-v1-1-7e602b459359@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: a0fd6d4c72b694a68aab29737faa06a8c92be616
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,24 +64,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Le lundi 14 d=C3=A9cembre 2026 =C3=A0 11:03 +0100, Krzysztof Kozlowski a =
-=C3=A9crit=C2=A0:
-> On Fri, Dec 11, 2026 at 12:47:49PM +0100, Paul Cercueil wrote:
-> > From: George Cherian <gcherian@marvell.com>
-> >=20
-> > Marvell Message Handling Unit is a mailbox controller present in
-> > Marvell OcteonTx and OcteonTX2 SoC family.
-> >=20
-> > Signed-off-by: George Cherian <gcherian@marvell.com>
-> > Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> > Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
-> > ---
+Hi,
+
+On Sunday, December 13th, 2026 at 10:33 AM, Venkat Yadlapati via B4 Relay <=
+devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 >=20
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> The MT6983 (Dimensity 9000) eFuse is compatible with the generic
+> MediaTek one.
 
-Terribly sorry, I missed it on my v9. My mistake.
+Correct me if I'm wrong, but I'm pretty sure mt6983 has speedbins for
+both CPU and GPU. In this case, fallback compatible should be mt8186.
 
--Paul
+Best regards,
+Roman
