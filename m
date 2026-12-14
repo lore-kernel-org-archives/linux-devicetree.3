@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234888;
-	b=UKR5cefLi1co0z+FnMCbZmtB+oaMdnkmAApgX0U48pBBBEw+SXAgtF7dZmjOg5ynnEkR
-	 k3+4OvlPuZq22xLYhngN2FwATdpyJwXhdDvba5OTxGI5XHuUy7phn/MovKF3PDA3fNtPH
-	 YFktu8uMAeOPWWQhDVMnkLZd99LJz1v5RCnLLxu0Jyz1zLhRbBbN2JDAO9byIIv3QrWgM
-	 jasWdHf3xXh4WOeoNDCkrfe9MKPHHTo0cZj8WWpKLlTRsdYYPpe1EDsOF3rlnZnH7o6SH
-	 oWIkJl78nZZAiBtMk9ITD0r3mKiOQo9mgLGaDf0q1yQQJGXRts2RnGRn8sas8j88WWQ==
+	t=1797235108;
+	b=JsWRXRRCA88NG5ggT80bWkdH37ANKPBrGhrQN6gzrK/3KjkOJ9WOO/nhZH/Zr9lMsMV1
+	 kizRgvSxWLcj25MuPXXFHG2rgMrF2v+5bTH1TpKndEMfYYxGVED2E11q0XuEEi0uqRqR6
+	 BlHBxHsGjjRqe+izSeOjH+4+U1UWkmZ3X40PzYYMISVdVjlaTYB7UZj6yVHnPRYJqTLIM
+	 peU3MUyqvjPqj8oeLrj7uQLbRN5ge8R2mzz/T9Al+2kaeM15lqZBG1QXHK7aM9c+dhN0D
+	 k6nWM8xC4CoiyB9I9tvCf6S65j/EHTYomYqPb8w23U015a/sA3gyzMPtXlP1SuB7ayg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234888;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HquqALOw7VNSIc4Hgqvv+TfwZt6wNmhJsRwmwYL4BBA=;
-	b=kO+y5wv0nlqCRZ8nPVUKnwzhFmtjjdJGnDBgikko2WwNOi1fhsvBL+VL0p8LSi6vOmX9
-	 UFT7rG5ql4XFDQ+P58ebb+BD9kxOcmu7Gem3h8cZmBRZvUkEjgeXaDoZ6cpnPj6y0WCMF
-	 d5h/jfiTpSJb2qRcmquAfHYv+KRHvnzUeIpT7C8SNIk3LyFGoAozxD1WOvo0gisEKEKji
-	 Kxh3nZQeeArbcpT5CuNQR7cWnko7JZjDDcbfZUF6T/A0GtHTnH286E/OpPz4eFALer60o
-	 hYaqfr7Uhqtp3v4k2fF5/3ktEpzq7n4QTKpAXzB2CsomUYHpDtHAvnuTWVwJMvB827g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235108;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
+	b=qLiyje9C9uTYpL0WiGFkK7MIVX4oaUt/h3Q8EYM1tSgcMF7KCaOIjTNX8dGsVGGv2xE0
+	 u68F3KPUjM0jF+GWDX6xxTqhJUjQqVFK+6mPJNaks28vD1BMxGBj9W7awl5qGCF0CJ74R
+	 YrKF855ujHqPo2HSPlLZww363XFV9uThj14vWiTQuoyi4k1SOS1XfDbFCS4rwifxX3xoz
+	 YZlj0BENxtzelyjiXC0WnvJjX4mEZu7F02wOwA/Q6+azhHLloPg0DOA6dZTdAl/WyTMB7
+	 Bvw4KU4zLf0dufpvYP8RTAjN4hDP6ba97BHuYiRpwTJIab8CzUBpiOyteTrITHy90+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbxUNhce;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17953606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1DE606A31D;
+	Mon, 14 Dec 2026 07:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SbxUNhce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8658C1F00936;
-	Mon, 14 Dec 2026 07:54:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234887;
-	bh=HquqALOw7VNSIc4Hgqvv+TfwZt6wNmhJsRwmwYL4BBA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SbxUNhcetNE0/1A/3RGHYw0rPV4i4YWGFSqYmyB0dwZLWSYFVRshJAw2nErjb22b3
-	 7axz9zA35sbCI1+tI0o3G0Ib4DQKoh/Hui2aJFfQSE35h7cqf28mMqw1dXV7c98U5+
-	 1oVen6eKGBFpo9PHoYjSRRd1GlJq+iqST4m6dJ0Ycnbd5Gd9Ih8yuQCOlhRE4reW0t
-	 NZvCJ/ttAv9bXpa9or2zQS+yFiEBWSHOlhThdQcp1fTvRPCNnGFP4chqAs/WCQFLvU
-	 UZL/QqQY+eRIht03JPp1zMkI+9R2GQqVy32RxKGBfwN32z9W7IQFnyElHQt+IUeRz8
-	 p9F9/sZEtNgeA==
-Message-ID: <sashiko-outbox-268039@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] EDAC/riscv-reri: Add RISC-V RERI error bank
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214073629.3042-3-lianfeng.ouyang@starfivetech.com>
-References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
- <20261214073629.3042-3-lianfeng.ouyang@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
+	b=bXPGFLSDvEXeQ4kQV9e7z9uC0l40zrncMeOtu53/zZGYekRSLhMdg/0iigjApROA70E5tN1zv
+	8Pt3TRfFCVKhgr1n9qQwbk/HcQRnadVnjV+QwDLooSWl4oDXXTYNtUpDGqTXsLqDuefOk4/p395
+	VdWfZmNEBxpiX2JGittv2sM=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnsvY5KwyzLlTP;
+	Mon, 14 Dec 2026 15:56:41 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4B51040563;
+	Mon, 14 Dec 2026 15:58:19 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 15:58:16 +0800
+Message-ID: <c66454ea-9572-4dcd-8394-9750f1c6fcc2@huawei.com>
+Date: Mon, 14 Dec 2026 15:58:16 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,201 +62,229 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:54:47 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
+ common helpers
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-4-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] edac/riscv-reri: non-atomic 64-bit MMIO tearing on 32-bit
-  platforms
-- [Medium] EDAC/riscv-reri: riscv_reri_probe() ignores DT clocks and
-  resets
-- [Low] edac/riscv-reri: riscv_reri_check_record() returns false after
-  clearing CECO
-- [Low] edac/riscv-reri: unused write-only bank_name field in
-  riscv_reri_device
-- [Low] edac/riscv-reri: stale record->injected flag when injection is
-  cancelled
-- [Low] EDAC/riscv-reri: race in riscv_reri_check_record() can lose CECO
-  overflow
-- [Low] EDAC/riscv-reri: riscv_reri_check_record() double-counts CE
-  after max reads
---
+Hi Catalin, Breno,
 
-commit df762c981c5edd1d31a88aaf424137dccec8d5be
-Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Do you agree with this refactoring direction? As Mike pointed out, your
+acked-by and reviewed-by are very much needed.
 
-EDAC/riscv-reri: Add RISC-V RERI error bank driver
+Thanks,
+Jinjie
 
-This commit adds an EDAC driver for RISC-V RAS Error-record Register
-Interface (RERI) error banks, exposing each error record as an EDAC device
-block and reporting corrected and uncorrected errors via interrupts and
-polling.
+在 2026/11/27 18:09, Jinjie Ruan 写道:
+> Use the common segment helpers to load the elf core header, the initrd
+> and the DTB instead of open coding them.  The initrd and the command line
+> come from the image.
+> 
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Baoquan He <baoquan.he@linux.dev>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> ---
+>  arch/arm64/include/asm/kexec.h         |  4 +-
+>  arch/arm64/kernel/kexec_image.c        |  3 +-
+>  arch/arm64/kernel/machine_kexec_file.c | 81 ++++++--------------------
+>  3 files changed, 20 insertions(+), 68 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kexec.h b/arch/arm64/include/asm/kexec.h
+> index 0be042ec22c1..f844fb5fe3ef 100644
+> --- a/arch/arm64/include/asm/kexec.h
+> +++ b/arch/arm64/include/asm/kexec.h
+> @@ -127,9 +127,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image);
+>  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
+>  
+>  extern int load_other_segments(struct kimage *image,
+> -		unsigned long kernel_load_addr, unsigned long kernel_size,
+> -		char *initrd, unsigned long initrd_len,
+> -		char *cmdline);
+> +		unsigned long kernel_load_addr, unsigned long kernel_size);
+>  #endif
+>  
+>  #endif /* __ASSEMBLER__ */
+> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+> index f4ad22447259..a2a7c283b331 100644
+> --- a/arch/arm64/kernel/kexec_image.c
+> +++ b/arch/arm64/kernel/kexec_image.c
+> @@ -104,8 +104,7 @@ static void *image_load(struct kimage *image,
+>  		/* Try to load additional data */
+>  		kernel_segment = &image->segment[kernel_segment_number];
+>  		ret = load_other_segments(image, kernel_segment->mem,
+> -					  kernel_segment->memsz, initrd,
+> -					  initrd_len, cmdline);
+> +					  kernel_segment->memsz);
+>  		if (!ret)
+>  			break;
+>  
+> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
+> index 097ee397e949..dff2cd613f87 100644
+> --- a/arch/arm64/kernel/machine_kexec_file.c
+> +++ b/arch/arm64/kernel/machine_kexec_file.c
+> @@ -68,54 +68,33 @@ int arch_crash_populate_cmem(struct crash_mem *cmem)
+>   * valid locations, this function will undo changes to the image and return non
+>   * zero.
+>   */
+> -int load_other_segments(struct kimage *image,
+> -			unsigned long kernel_load_addr,
+> -			unsigned long kernel_size,
+> -			char *initrd, unsigned long initrd_len,
+> -			char *cmdline)
+> +int load_other_segments(struct kimage *image, unsigned long kernel_load_addr,
+> +			unsigned long kernel_size)
+>  {
+> -	struct kexec_buf kbuf = {};
+> +	unsigned long initrd_load_addr = 0, orig_segments = image->nr_segments;
+> +	struct kexec_buf kbuf = {
+> +		.image = image,
+> +		/* not allocate anything below the kernel */
+> +		.buf_min = kernel_load_addr + kernel_size,
+> +		.buf_max = ULONG_MAX,
+> +	};
+>  	void *dtb = NULL;
+> -	unsigned long initrd_load_addr = 0, dtb_len,
+> -		      orig_segments = image->nr_segments;
+>  	int ret = 0;
+>  
+> -	kbuf.image = image;
+> -	/* not allocate anything below the kernel */
+> -	kbuf.buf_min = kernel_load_addr + kernel_size;
+> -
+>  #ifdef CONFIG_CRASH_DUMP
+>  	/* load elf core header */
+> -	void *headers;
+> -	unsigned long headers_sz;
+>  	if (image->type == KEXEC_TYPE_CRASH) {
+> -		ret = crash_prepare_headers(true, &headers, &headers_sz, NULL);
+> -		if (ret) {
+> -			pr_err("Preparing elf core header failed\n");
+> +		ret = kexec_prepare_elf_core_header(image, true, NULL);
+> +		if (ret)
+>  			goto out_err;
+> -		}
+>  
+> -		kbuf.buffer = headers;
+> -		kbuf.bufsz = headers_sz;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = headers_sz;
+>  		kbuf.buf_align = SZ_64K; /* largest supported page size */
+> -		kbuf.buf_max = ULONG_MAX;
+>  		kbuf.top_down = true;
+> +		kbuf.memsz = image->elf_headers_sz;
+>  
+> -		ret = kexec_add_buffer(&kbuf);
+> -		if (ret) {
+> -			vfree(headers);
+> +		ret = kexec_add_elf_core_header(image, &kbuf);
+> +		if (ret)
+>  			goto out_err;
+> -		}
+> -
+> -		vfree(image->elf_headers);
+> -		image->elf_headers = headers;
+> -		image->elf_load_addr = kbuf.mem;
+> -		image->elf_headers_sz = headers_sz;
+> -
+> -		kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
+>  
+>  		ret = crash_load_dm_crypt_keys(image);
+>  		if (ret)
+> @@ -124,56 +103,32 @@ int load_other_segments(struct kimage *image,
+>  #endif
+>  
+>  	/* load initrd */
+> -	if (initrd) {
+> -		kbuf.buffer = initrd;
+> -		kbuf.bufsz = initrd_len;
+> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -		kbuf.memsz = initrd_len;
+> +	if (image->initrd_buf) {
+>  		kbuf.buf_align = 0;
+>  		/* within 1GB-aligned window of up to 32GB in size */
+>  		kbuf.buf_max = round_down(kernel_load_addr, SZ_1G)
+>  						+ (unsigned long)SZ_1G * 32;
+>  		kbuf.top_down = false;
+>  
+> -		ret = kexec_add_buffer(&kbuf);
+> +		ret = kexec_add_initrd(image, &kbuf);
+>  		if (ret)
+>  			goto out_err;
+>  		initrd_load_addr = kbuf.mem;
+> -
+> -		kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -			      initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+>  	}
+>  
+>  	/* load dtb */
+> -	dtb = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
+> -					   initrd_len, cmdline, 0);
+> -	if (!dtb) {
+> -		pr_err("Preparing for new dtb failed\n");
+> -		ret = -EINVAL;
+> -		goto out_err;
+> -	}
+> -
+> -	/* trim it */
+> -	fdt_pack(dtb);
+> -	dtb_len = fdt_totalsize(dtb);
+> -	kbuf.buffer = dtb;
+> -	kbuf.bufsz = dtb_len;
+> -	kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> -	kbuf.memsz = dtb_len;
+>  	/* not across 2MB boundary */
+>  	kbuf.buf_align = SZ_2M;
+>  	kbuf.buf_max = ULONG_MAX;
+>  	kbuf.top_down = true;
+>  
+> -	ret = kexec_add_buffer(&kbuf);
+> +	ret = of_kexec_add_fdt(image, &kbuf, initrd_load_addr,
+> +			       image->cmdline_buf, &dtb);
+>  	if (ret)
+>  		goto out_err;
+>  	image->arch.dtb = dtb;
+>  	image->arch.dtb_mem = kbuf.mem;
+>  
+> -	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+> -		      kbuf.mem, kbuf.bufsz, kbuf.memsz);
+> -
+>  	return 0;
+>  
+>  out_err:
 
-> diff --git a/drivers/edac/riscv_reri_edac.c b/drivers/edac/riscv_reri_eda=
-c.c
-> new file mode 100644
-> index 0000000000000..c736fab24225d
-> --- /dev/null
-> +++ b/drivers/edac/riscv_reri_edac.c
-
-[ ... ]
-
-> +struct riscv_reri_device {
-> +	void __iomem *base;
-> +	const char *bank_name;
-> +	const char **record_name;
-
-[Severity: Low]
-Is bank_name in struct riscv_reri_device still needed?  riscv_reri_probe()
-assigns it, but nothing in the driver ever reads it.
-
-[ ... ]
-
-> +	/* cec keeps counting no matter what the record holds, it wraps around =
-*/
-> +	cec =3D FIELD_GET(RERI_STATUS_CEC, status);
-> +	ce_count =3D (u16)(cec - record->last_cec);
-> +
-> +	if (!(status & RERI_STATUS_CECO)) {
-> +		record->ceco_counted =3D false;
-> +	} else {
-> +		/*
-> +		 * The counter wrapped around. Unless it ended up below its
-> +		 * last value, the difference does not show the wrap.
-> +		 */
-> +		if (!record->ceco_counted && cec >=3D record->last_cec)
-> +			ce_count +=3D RERI_CEC_OVERFLOW;
-
-[Severity: Medium]
-Can readq() and writeq() tear on 32-bit RISC-V here?
-
-EDAC_RISCV_RERI depends on RISCV || COMPILE_TEST without requiring 64BIT,
-so on 32-bit RISC-V readq() falls back to lo_hi_readq(), which reads the
-low 32-bit word (containing RERI_STATUS_CECO) before the high 32-bit word
-(containing RERI_STATUS_CEC).  If CEC wraps from 0xFFFF to 0x0000 between
-the two reads, this sees CECO clear with CEC equal to 0x0000, leaves
-ceco_counted false, and updates last_cec to 0; the next check then sees
-CECO set with cec >=3D last_cec and reports 65,536 phantom corrected errors.
-
-The same lo_hi_readq() tear in riscv_reri_init_records() can initialize
-last_cec to 0 with ceco_counted false while CECO is set in hardware.  In
-riscv_reri_inject(), lo_hi_writeq() writes RERI_CONTROL_ELSE in the low
-word before RERI_CONTROL_EID in the high word, re-enabling hardware logging
-before arming the injection countdown.
-
-> +		/*
-> +		 * ceco is cleared by writing the status register. Hardware
-> +		 * only accepts the write while the record is invalid, so a
-> +		 * corrected error that is logged in between makes hardware
-> +		 * drop the write instead of losing the new count.
-> +		 */
-> +		if (!(status & RERI_STATUS_V))
-> +			writeq(status & ~RERI_STATUS_CECO, status_reg);
-
-[Severity: Low]
-Can riscv_reri_irq_handler() return IRQ_NONE after clearing RERI_STATUS_CECO
-here?
-
-riscv_reri_init_records() initializes ceco_counted from hardware without
-clearing a pre-existing CECO bit.  Once riscv_reri_enable_signals() enables
-the low-priority signal, a record with CECO set and V clear asserts the lp
-interrupt, and riscv_reri_check_record() clears CECO via writeq() while
-skipping the V loop with ce_count equal to 0, returning false.  Setting
-handled =3D true when CECO is cleared would avoid the spurious IRQ_NONE.
-
-> +		record->ceco_counted =3D !!(readq(status_reg) & RERI_STATUS_CECO);
-> +	}
-> +
-> +	record->last_cec =3D cec;
-
-[Severity: Low]
-Can re-reading status_reg here lose a fresh CE counter overflow?
-
-If status has V clear, CECO set, and CEC equal to 0xFFFF, the writeq()
-clears CECO while CEC remains 0xFFFF.  If a corrected error arrives before
-the readq(status_reg), hardware wraps CEC to 0x0000 and sets a new CECO,
-causing this code to mark ceco_counted true while saving the pre-wrap
-0xFFFF in record->last_cec.  If 65,535 more CEs arrive before the next
-check, ce_count is 0 and ceco_counted suppresses RERI_CEC_OVERFLOW, losing
-65,536 corrected errors.
-
-> +	/* A logged CE that was not counted, e.g. an injected one */
-> +	if (ce_logged && !ce_count)
-> +		ce_count =3D 1;
-> +
-> +	if (ce_count) {
-> +		handled =3D true;
-> +		edac_device_handle_ce_count(edac_dev, ce_count, 0, idx, ce_msg);
-> +	}
-
-[Severity: Low]
-Can this fallback double-count a hardware CE when the RERI_MAX_READS loop
-exits with RERI_STATUS_V still set?
-
-If a new CE updates the record on the last iteration, the loop exits while
-the record stays valid in hardware, but status already holds the
-incremented CEC so this call counts it and advances record->last_cec.  On
-the next check, draining that still-valid record sets ce_logged with
-ce_count equal to 0 if no further CEs occurred, and this fallback reports
-the same CE a second time.
-
-[ ... ]
-
-> +	/*
-> +	 * Keep hardware from logging into the record while it is written,
-> +	 * and stop an injection that is still counting down.
-> +	 */
-> +	control =3D readq(control_reg) & ~RERI_CONTROL_EID;
-> +	writeq(control & ~RERI_CONTROL_ELSE, control_reg);
-> +
-> +	status =3D readq(status_reg);
-> +	if (status & RERI_STATUS_V) {
-> +		writeq(control, control_reg);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Low]
-Does returning -EBUSY here leave reri->records[idx].injected set after
-cancelling a pending injection?
-
-If a prior injection is still counting down and a real hardware error sets
-RERI_STATUS_V before RERI_CONTROL_ELSE is cleared, clearing
-RERI_CONTROL_EID cancels the countdown while injected remains true, so a
-real error with vendor custom code 0x40 or 0x42 will be misdecoded as a
-manually injected error.  The same happens in riscv_reri_check_record()
-when a real error sets RERI_STATUS_V during an active countdown, since
-masking RERI_CONTROL_EID cancels the injection without clearing
-record->injected.
-
-[ ... ]
-
-> +	base =3D devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	ret =3D of_property_read_string(dev->of_node, "label", &bank_name);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read label\n");
-> +
-> +	count =3D riscv_reri_count_records(dev, base);
-
-[Severity: Medium]
-Can ignoring the DT clocks and resets here allow clk_disable_unused() to
-gate the bank clock while the driver is bound, or cause MMIO faults during
-probe?
-
-Because riscv_reri_probe() never enables the optional clock described by
-the riscv,reri binding, clk_disable_unused() will disable any clock with
-enable_count =3D=3D 0 unless the clock provider sets CLK_IGNORE_UNUSED or
-CLK_IS_CRITICAL, halting error recording or breaking riscv_reri_check().
-Platforms where firmware leaves the clock gated or reset asserted, or where
-probe runs before the clock or reset provider, would also hit uninitialized
-MMIO in riscv_reri_count_records().
-
-Calling devm_clk_get_optional_enabled() and deasserting any optional reset
-without re-asserting it on unbind avoids both issues while still letting a
-CLK_IS_CRITICAL clock stay enabled across unbind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214073629.3042=
--1-lianfeng.ouyang@starfivetech.com?part=3D2
