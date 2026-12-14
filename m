@@ -1,59 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241988;
-	b=hUFVRJCQDuCxR2j2TtcTEOl4MGkQ4hFdRZZGkdIUbF1lbH5kwr6MoC5aD2Z5UjBY0XiK
-	 5DV4RmZn9DWF18MH6RvtwHqzCOkSjStp6GDjPZg7AwARPcJ0kd5Ujr5rK5vOL6FD6Iy/d
-	 KeJsXsaEea7HzO9Dcj0rK599k2xjRkWfQ7h9xsLu7aJTz1uMBqCS/G3Pwq03FEdbWxFBV
-	 9ZnAK9kKDbx49OgXFALyptjnPd7D8GKv63bQw4D5zjNLSvpFEFFn4HBjcRyAg4zTwOjny
-	 yZjeY6mn7so15POAPkflP4fw4m4r/wQWQaekeYUON2pXGiMgxWXNejJZnHYPCOorOzg==
+	t=1797242156;
+	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
+	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
+	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
+	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
+	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nn2DJWcbOAQYL8JN64yzbi7bOADoJ7VnQUW/3GyaoAA=;
-	b=vIBehBZcVgOMdNqozFe8YJKzTd6ZmH6DeuMXG9ABI+vQNWNsSBO0X3KwUaG7xJlS6dPN
-	 HQoucCvLBm5lrdHVc2exzEE3ypdq3tqoRIO4kla5nxbfJl/yFcl4ZQ9MBz4eRUbMEdt2Q
-	 /7nqP8BXhpbPiJP34/08SrZ5dHE1TMIKJrRAqfILgBsXX15aPTqLj8y9Ob5fXZrdkTCcI
-	 RPvuXIo76Eh4dujZhMuPBcbdsMCnbZp1lDqdjlVYHuP6a5x3yS4rnI3/Q1R5rfwNlFG5M
-	 6v80Fo+HYC8tgVzZp5xvRz2bBBmXR1jkTx28Wm0e8lU4CloculHl+AK8sILtO0PT3qA==
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
+	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
+	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
+	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
+	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leEdDOt7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1C00B606A31D;
-	Mon, 14 Dec 2026 09:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
+	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leEdDOt7
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C4BF61F00936;
-	Mon, 14 Dec 2026 09:53:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
+	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241987;
-	bh=nn2DJWcbOAQYL8JN64yzbi7bOADoJ7VnQUW/3GyaoAA=;
+	s=k20260515; t=1797242155;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=leEdDOt7YtdhvCnwmZE5UcXXoJh9m7jJnh+95CFFs3jI4Uzex/5MPURS4vglo4UxD
-	 Z69sHO/UjHTH6Qjm0gbGx0DgB8T1A8PLBnZpdJ816sAqRcXEdhAkMWUkewXQ/BaHqn
-	 GjrTSDvec6fwt00wvPTI8N2nsPA2jn+p2xEZm2KygJGMYOd37Zw/x+kBUjxaVs2RLS
-	 RTQrn0RF8kwEcmX8gNxwbfn/QEU8IGfO+NCx1hOZs//4lwWY42T7G4PZncfA/6R/2p
-	 cd75txQQOhAGU4Y/wGvvYqkafy2uCtu+CiWMZJlO7G+0Cgtnu8tplPWdecJZgOxK+Y
-	 NIa108QAZ2G7Q==
-Date: Mon, 14 Dec 2026 10:53:03 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Conor Dooley <conor.dooley@microchip.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: cache: qcom,llcc: document the LLCC on
- Seca
-Message-ID: <ryrn4oiarck6uqnbp3kmft56apkekfe4ik5ybokmh5cpozojqx@7iotxgl2izxs>
-References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
- <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
- <179630630797.127483.15554865989425074560.b4-reply@b4>
- <20261203-famished-tacking-2be5db6a412c@wendy>
+	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
+	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
+	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
+	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
+	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
+	 6Kk6Cb2d6QQnA==
+Date: Mon, 14 Dec 2026 10:55:46 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,40 +72,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
 Content-Disposition: inline
-In-Reply-To: <20261203-famished-tacking-2be5db6a412c@wendy>
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
-On Thu, Dec 03, 2026 at 02:12:51PM +0000, Conor Dooley wrote:
-> On Thu, Dec 03, 2026 at 02:58:27PM +0100, Krzysztof Kozlowski wrote:
-> > On 2026-11-30 16:25 +0100, Bartosz Golaszewski wrote:
-> > > The LLCC on Qualcomm Seca has eight banks and the broadcast OR and AND
-> > > regions, the register layout already described for X1E80100. Add the
-> > > compatible to that list.
-> > > 
-> > > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > > ---
-> > >  Documentation/devicetree/bindings/cache/qcom,llcc.yaml | 2 ++
-> > >  1 file changed, 2 insertions(+)
-> > > 
-> > 
-> > Please organize your patches per patchsets targetting the same
-> > subsystem. This is qcom-soc, so should not be sent separately from other
-> > qcom-soc patches.
-> 
-> As far as I can tell, it may as well be qcom-soc. Since the cache subdir
-> was made, I reached out about the qcom llcc stuff but was ignored.
-> I decided that I didn't care since the driver was in soc and going to
-> stay in soc because it didn't match the role of the drivers in the cache
-> subdir, and this stuff going with the user was more straightforward than
-> splitting it.
-> 
 
-Hi!
+--wzd7rtqapn2zxogp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+MIME-Version: 1.0
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
-Sorry but I'm not exactly sure what I should do about this series.
-Bjorn: do you mind this kind of split or will you take it with an Ack
-from DT maintainers?
+Hi Bartosz, Kees,
 
-Thanks,
-Bartosz
+> Date: 2026-12-14 09:47:32+0100
+> From: Bartosz Golaszewski <brgl@kernel.org>
+>
+> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
+> > Ping^2
+> >=20
+> > Hi Kees, Andy, Steven,
+> >=20
+> > Are there any issues with the patch set?  Or is it just lack of
+> > maintainer/reviewer's time?
+> >=20
+> > I wouldn't normally be concerned with my patch taking time to get
+> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+> > about it (I don't want to be blocking Bartosz's work).
+> >
+>=20
+> I think it's not clear from the cover letter what the merging strategy
+> is for this series.
+
+I don't know about merging strategies.  I've only contributed a few
+patches here and there in the kernel.
+
+> I'd suggest an Ack from Kees and have it go through
+> the driver core tree but it's not explicitly said anywhere.
+
+Thanks!!  I'll resend the series with that information, adding
+driver-core@.
+
+Kees, would you mind reviewing the patch set?
+
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--wzd7rtqapn2zxogp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
+wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
+2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
+U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
+PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
+GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
+3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
+3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
++ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
+zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
+YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
+TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
+=qbqk
+-----END PGP SIGNATURE-----
+
+--wzd7rtqapn2zxogp--
