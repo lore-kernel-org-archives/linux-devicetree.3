@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275703;
-	b=cqzOuvpoPgkN2czAAy5I3AJbhAon432e+6hYk5O+2IaVtf9dMyiLBD7MPyLbjMg3yVHc
-	 FFahcxIUIsyjqCm7dDKv4qZe/Rxf5QHLVy13DpVPiTBPXFM4W77ON5DbwmVY4ZhKI28aT
-	 Jqm+JSuZDBL5ArFYOh3xZ5+CjB46pjnEmavVYywKffj7wRiO1/WjnZwYCdIfcbNduh9nE
-	 ea9Wotl56guK+dDVaMCAkJ1yd1PXzr/yqlV4kpGLaiec6NGDCuM0Vg5M3E1/CmJqsU3vo
-	 fXqGqZDWvaEqONP4GorqjdGLO5czxzYSaYg8WE5gUCbmHs5YaVrWYht1tXLVQp3UywA==
+	t=1797275713;
+	b=xsua5D8+P9Mz+92cOugWTKcL1zs9//+lPI1Ii45KMeJNf1LejXlMJQjRgtmjtd1CWl4u
+	 PzMLREaZA2O4n+yqJb6gyFL2vTxcWrq8Q2z0MXVLl7pJsM3pKQYQhDMQgqOroiBoQFLGy
+	 4AL5Z7vOfSYx5w00PoFsW7CYXJPSOjLC4FzakggKXDQj+qYJ7JLnNA4kyFwp3eWg4nHvY
+	 aDXweIe4m35hB+01vBJ2RdHorT6DzT2QwKvrLx/A3uGCkL6JNPefu5urtLav2rLzcyeco
+	 lqpfC1IDKFIm09IwCmjIuXSrNLnNlmWTREY7tW/CI4cpLQn8U61/c+MIqSCljDfd3dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275713;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
-	b=HECSgj5+HHSJcwZxbreADKFO1SAAgwFSR4HC5eejOsuf+JCrhwMj3Qipc2pAizdKjDwQ
-	 JgVGwmXDWh0dMNptYZMXAGP0Se9OAWabR+fph3N7+hvfHr1k8g8h20/2aAMbFbJ7KJSzn
-	 7apOElIR8WLjqwpByFCwSnguSysEd5xwtHPh4QYHK3Ziesna3lMPHFeCSTpCgYP9F0vlT
-	 dZfXlkmhrleBhZSed/zIsCCfNxRg9YvFR8SEjR6oSnuA72MWV7pejFP6nGCJ/5aShgI+1
-	 yYll9SGn3oYy70s5E4tTvGXIVeW0r8XwVZXAJqtNaLBNNuYqnzFo9cERTEFYOhUTKbw==
+	bh=CSNyWkX+1MxvH1yDecd+gHKjCsYll27RtfXWQHbq154=;
+	b=w4QSJbqmpr+MbUomUUoJwGd5cKmkzwPY8nebrTQ6XjuSXEgA+rwkm9G8ve0CTLWDUf/n
+	 L+8zlktRCJj/rxEQJBPXdQfgTqSR1PFqZIWlucROPJq2paaYXQi9v8DXqlEor+wTzP45t
+	 m4B4P+mampCq1Tjv0eJMhGENqO4xzDEMcL/vGgyhcmqxfEaNniNAno3CW8WY3x6tmxkFD
+	 dWUCXf1J7wujYn5PyZcUqVXrF/3EGcZPgbrXi1vTIm4vKAH3WSufHhTlNNdnmUASneKb2
+	 ShOSeWFJl5rLVMH0YAbJ/ldFWWRCGSMimWF7S2LrbKCYrdc8eQp4ZnLASWzzencuXpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h9NDg/xn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF3F606A321;
-	Mon, 14 Dec 2026 19:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECB2606A6BB;
+	Mon, 14 Dec 2026 19:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExNgmIev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1331F01565;
-	Mon, 14 Dec 2026 19:15:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9NDg/xn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB651F01572;
+	Mon, 14 Dec 2026 19:15:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275703;
-	bh=os4yf5n1rTF4ALBgN6ZkA2GCAtXVWoJRLAb7GN8FT5k=;
+	s=k20260515; t=1797275713;
+	bh=CSNyWkX+1MxvH1yDecd+gHKjCsYll27RtfXWQHbq154=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ExNgmIevw+9QrjO2RWXbv0YQSl6P+jaceCR7rXuZ1IW+a8Y15pr/11jL2VDmbvYe4
-	 L6fkQgCTA44wQ2KM4DvtGoVCg+kIvyaN8GNZnqGb7bKR/4saEjmd4d2c7taXZIEl3Z
-	 0uFcSW2STrigXeHaRT0vu3ql9xLvlmVkLnah7rHeoPbRrHr7WBa+5QmvhNfN6uisXH
-	 myEfAC7RR3n4dXVwz0TQLTlkLWP/O/st0hw299hcLOBYCjszuQ5XzohpJf+3WXbdgL
-	 HuayFf5u1XFkiHYivAbWFF7r1N5I4B5s296RS81VqQjknuupuOPaTcVMRgud09OY1J
-	 I2w3fkkkQKhjQ==
-Message-ID: <sashiko-outbox-269335@kernel.org>
+	b=h9NDg/xnrsYNni1QxAqSaSGO9izOw/tASQc3swvV5j898KaWAejvsrOZhgLHIjZ/P
+	 2h7rTtYB0UT3BZDmrGcGIxkgB0N4iK0E0+ToswinRThJ7fWtWXmx34qnom1HcfMqNO
+	 cAoFdXFlB1A+/O3acjUzbjXntKFWduP9+T6Q3BhvmTr90+1Y3vgQJiDnplIAhmofbd
+	 vPTZMEWJBQl4KN5h+PMRabJgS6o9NM+oxZOB2V/pkTU7gHE9+cSMLFBVlzS6E/LdZ4
+	 vMihJg0Jk/B4bBBknT8W0TxbwZl2xWDDaesEgw6oEt6SOTUjhG874B9XhQuQnqKV6q
+	 WlbbQ9u17lorg==
+Message-ID: <sashiko-outbox-269344@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/16] dmaengine: qcom: bam_dma: add a runtime
- configuration API
+Subject: Re: [PATCH v3 13/16] net: ipa: add IPA v2.6L initialization
+ sequence support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261213-qcom-ipa2-support-v3-13-1f3397d83fa1@mainlining.org>
 References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-4-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-13-1f3397d83fa1@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,157 +61,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:15:02 +0000
+Date: Mon, 14 Dec 2026 19:15:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dmaengine: bam_dma: bam_dma_set_config() export breaks =3Dy/=3Dm
-  and scoping
-- [Medium] dmaengine: bam_dma: bam_dma_set_config() ignores remote
-  control/power modes
-- [Medium] dmaengine: qcom: bam_dma: use IS_REACHABLE() for
-  bam_dma_set_config()
-- [Low] dmaengine: qcom: bam_dma: missing BAM_CNFG_BITS macros in public
-  header
+- [Medium] net: ipa: vmlinux link failure when QCOM_IPA=3Dy and
+  QCOM_BAM_DMA=3Dm
+- [Medium] net: ipa: pm_runtime_active() on panic writes unclocked MMIO
+  during suspend
 --
 
-commit 5bf8248db9d2620ecf9e52b8303da26a32c3043f
+commit 7aa2d942364c14ae7e6ca028ffe095597bb3286b
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-dmaengine: qcom: bam_dma: add a runtime configuration API
+net: ipa: add IPA v2.6L initialization sequence support
 
-This commit adds bam_dma_set_config() so DMA clients can override BAM global
-workaround bits, descriptor and event thresholds, and RX interrupt
-descriptor flags at runtime.
+This commit adds the IPA v2.x initialization paths for hardware
+configuration, BAM DMA setup, skipping GSI firmware loading and resource
+group configuration, and registering the microcontroller panic notifier
+without SMP2P.
 
-> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> index d3db2c0978a87..851b8ea7a6d67 100644
-> --- a/drivers/dma/qcom/bam_dma.c
-> +++ b/drivers/dma/qcom/bam_dma.c
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index 51487ae6210d0..a29c416d901fc 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
 
 [ ... ]
 
-> @@ -486,6 +492,49 @@ static void bam_reset(struct bam_device *bdev)
->  	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
->  }
+> @@ -864,8 +894,12 @@ static int ipa_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		goto err_mem_exit;
 > =20
-> +/**
-> + * bam_dma_set_config() - configure a BAM instance at runtime
-> + * @dma_dev:	the dma_device of the BAM instance to configure
-> + * @config:	configuration values; zero fields keep the defaults
-> + *
-> + * A DMA client that needs a non-default hardware configuration calls th=
-is
-> + * before queuing transfers.  The engine programs the registers as given
-> + * and stays agnostic of which client it serves.  It is safe to call aft=
-er
-> + * the instance has already been reset; the values are re-applied.
-> + */
-> +int bam_dma_set_config(struct dma_device *dma_dev,
-> +		       const struct bam_dma_config *config)
-> +{
-> +	struct bam_device *bdev =3D container_of(dma_dev, struct bam_device,
-> +					       common);
+> -	ret =3D gsi_init(&ipa->dma_subsys, pdev, ipa->version, data->endpoint_c=
+ount,
+> -		       data->endpoint_data);
+> +	if (IPA_HAS_GSI(ipa->version))
+> +		ret =3D gsi_init(&ipa->dma_subsys, pdev, ipa->version,
+> +			       data->endpoint_count, data->endpoint_data);
+> +	else
+> +		ret =3D bam_init(&ipa->dma_subsys, pdev, ipa->version,
+> +			       data->endpoint_count, data->endpoint_data);
+>  	if (ret)
+>  		goto err_mem_exit;
 
 [Severity: Medium]
-Should this configuration go through dmaengine_slave_config()
-peripheral_config instead of exporting a direct symbol?
+Does calling bam_init() here break linking vmlinux when CONFIG_QCOM_IPA=3Dy
+and CONFIG_QCOM_BAM_DMA=3Dm?
 
-Exporting bam_dma_set_config() breaks the CONFIG_QCOM_IPA=3Dy and
-CONFIG_QCOM_BAM_DMA=3Dm build (undefined reference to bam_dma_set_config),
-and even an IS_REACHABLE() stub would silently return -EOPNOTSUPP at
-runtime and break IPA v2.x probe.  It also relies on an unchecked
-container_of() on struct dma_device and stores per-pipe settings
-(event_threshold and rx_int_desc) in controller-global bdev->config with
-no per-channel scoping or teardown.
+bam.o is linked unconditionally into ipa-y and calls bam_dma_set_config()
+and bam_dma_poll(), whose declarations in qcom_bam_dma.h are guarded by
+IS_ENABLED(CONFIG_QCOM_BAM_DMA).  Because QCOM_IPA lacks a dependency on
+QCOM_BAM_DMA || QCOM_BAM_DMA=3Dn, a built-in IPA driver fails to link.
 
-Sibling Qualcomm DMA drivers (gpi.c and qcom_adm.c) pass vendor settings
-via peripheral_config/peripheral_size, which dispatches through
-dmaengine_slave_config() across all =3Dy/=3Dm combinations.
+Adding "depends on QCOM_BAM_DMA || QCOM_BAM_DMA=3Dn" to QCOM_IPA (and
+switching qcom_bam_dma.h to IS_REACHABLE(CONFIG_QCOM_BAM_DMA)) would
+prevent this link failure.
 
 [ ... ]
 
-> +	ret =3D pm_runtime_resume_and_get(bdev->dev);
-> +	if (ret < 0)
-> +		return ret;
+> diff --git a/drivers/net/ipa/ipa_smp2p.c b/drivers/net/ipa/ipa_smp2p.c
+> index 331c00ad02c05..b0625baf983a8 100644
+> --- a/drivers/net/ipa/ipa_smp2p.c
+> +++ b/drivers/net/ipa/ipa_smp2p.c
+> @@ -122,6 +122,22 @@ static int ipa_smp2p_panic_notifier(struct notifier_=
+block *nb,
+> =20
+>  	smp2p =3D container_of(nb, struct ipa_smp2p, panic_notifier);
+> =20
+> +	/* SMP2P is not used on IPA v2.x; just tell the microcontroller
+> +	 * to save state, and only if the device is runtime-active (a
+> +	 * panic must not wake it up).  The check must be lockless: this
+> +	 * runs on the panic path with interrupts disabled, and taking
+> +	 * dev->power.lock (as pm_runtime_get_if_active() does) could
+> +	 * hang if a stopped CPU holds it, or violate atomic context
+> +	 * rules on PREEMPT_RT.  No reference is needed: no other CPU
+> +	 * runs to suspend the device in the meantime.
+> +	 */
+> +	if (smp2p->ipa->version <=3D IPA_VERSION_2_6L) {
+> +		if (pm_runtime_active(smp2p->ipa->dev))
+> +			ipa_uc_panic_notifier(smp2p->ipa);
 > +
-> +	bdev->config =3D *config;
+> +		return NOTIFY_DONE;
+> +	}
 > +
-> +	val =3D readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
-> +	val &=3D ~bdev->config.ctrl_clr;
-> +	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
-> +
-> +	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-> +		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-> +	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-> +		       bam_addr(bdev, 0, BAM_CNFG_BITS));
+>  	ipa_smp2p_notify(smp2p);
 
 [Severity: Medium]
-Can bam_dma_set_config() touch global registers on remotely controlled or
-remotely powered BAM instances?
+Can pm_runtime_active() return true here while IPA clocks and
+interconnects are off during system suspend?
 
-When bdev->controlled_remotely is set, global registers (BAM_CTRL,
-BAM_DESC_CNT_TRSHLD, BAM_CNFG_BITS) are owned by a remote execution
-environment and writing them can trigger an xPU fault or corrupt remote
-configuration.  When bdev->powered_remotely is set, bdev->bamclk is
-optional so pm_runtime_resume_and_get() does not power the hardware, and
-calling this before active_channels > 0 accesses unpowered MMIO, risking a
-bus stall or SError.
+pm_runtime_active() evaluates to true whenever dev->power.disable_depth is
+non-zero.  During system suspend, ipa_suspend() calls
+pm_runtime_force_suspend(), which disables runtime PM and powers down the
+IPA clocks and interconnects while ipa->uc_loaded remains true.
 
-[ ... ]
+If a panic happens before ipa_resume() re-enables runtime PM,
+ipa_uc_panic_notifier() -> send_uc_command() will write to unclocked IPA
+SRAM and IPA_IRQ_UC MMIO, risking a bus hang or SError before the panic
+handler can finish.
 
-> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
-m_dma.h
-> index 97e136a8d59a4..e07fdece9258c 100644
-> --- a/include/linux/dma/qcom_bam_dma.h
-> +++ b/include/linux/dma/qcom_bam_dma.h
-> @@ -10,6 +10,47 @@
->  #include <linux/bits.h>
->  #include <linux/dmaengine.h>
-
-[ ... ]
-
-> +struct bam_dma_config {
-> +	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
-> +	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 =3D engine default) */
-> +	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 =3D engine default) */
-> +	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 =3D hw defaul=
-t) */
-> +	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
-> +};
-
-[Severity: Low]
-Should the BAM_CNFG_BITS bit definitions also be exported in this header?
-
-ctrl_clr has BAM_DMA_CTRL_* macros defined right above, but all
-BAM_CNFG_BITS macros remain private in drivers/dma/qcom/bam_dma.c, forcing
-clients to pass raw magic bitmasks for cnfg_bits.
-
-> +
-> +#if IS_ENABLED(CONFIG_QCOM_BAM_DMA)
-> +int bam_dma_set_config(struct dma_device *dma_dev,
-> +		       const struct bam_dma_config *config);
-> +#else
-> +/*
-> + * The engine is not built: provide stubs so that clients treating BAM
-> + * as an optional transport still compile and link.
-> + */
-> +static inline int bam_dma_set_config(struct dma_device *dma_dev,
-> +				     const struct bam_dma_config *config)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +#endif
-
-[Severity: Medium]
-Should this guard use IS_REACHABLE(CONFIG_QCOM_BAM_DMA) instead of
-IS_ENABLED()?
-
-IS_ENABLED(CONFIG_QCOM_BAM_DMA) is true when CONFIG_QCOM_BAM_DMA=3Dm, so a
-built-in client such as CONFIG_QCOM_IPA=3Dy sees the extern declaration
-instead of the inline stub and fails to link vmlinux with an undefined
-reference to bam_dma_set_config.
+Checking pm_runtime_enabled(dev) && pm_runtime_active(dev) stays lockless
+while matching pm_runtime_get_if_active(dev) > 0 semantics.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-qcom-ipa2-=
-support-v3-0-1f3397d83fa1@mainlining.org?part=3D4
+support-v3-0-1f3397d83fa1@mainlining.org?part=3D13
