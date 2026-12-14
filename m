@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797247515;
-	b=WQemkPQ/6m8sSZgRMlHzNdy9s84jwOISYg9uS/yQI9qQdLmek0ryNkACDvHWkuIH2/E7
-	 lrPIDcnUBDZ3aIlh3WZk0y/upUEC7DaE0KZdfZOvW8oRdGUoIxaKc8NFY5E/qxebpimLa
-	 L5LIc34u40SD6UtAergKdipdzmAI89KC13yNLEHTs7mMO9JuFNYfKaIb9W7e24NIc4p/v
-	 YFgb3g3/lbGyR19yLUuS/oBeHSKppPuP3d0Yx6FwAjBbKwh46ZE0ki0sa64dxN2pjGcXF
-	 6zz2LsHWCzaiuMRecpKp2GQtbgajBstF8hP00+c1+plH9QfQYCRh0rknpxm9Tm8TNVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
-	b=LTEQMa7k/8kq0YZqyTwNhVO1ulnEmkr7CDL2M90BOTBPQ7FqShtAXjfXNI45OTD+RokS
-	 qtrl4odnL6/C752S9PkwuvwDSvBWk9YlMXolvfOyS+ljFPrfgj/7iXxlR6AaRwxmBiUGI
-	 BxDpB2m7uSiN1S7rVpdnlMwr3IM6gB+OI5b2CkauhthhP1GgagDY2n3/sVijlsEINCLO3
-	 eF7Ou43hgpJKhReEplPTsTFMHH2yrbAKMkXdGo9iRtSh+Gng2wYPxsT4wGlmCrGkuUZek
-	 kMIul5KMik1oEY/+mRJUi77ohX9Oq1cM3Nh9X3Zadl9H9oy0txMU9WqvD0Sdv5+DX4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797247545;
+	b=S7us2iNFEeIkOPtx10gu5qTl7sSzLV/HBlPklvt4FeR5hia+QwjOrMap+K2C4uz/wBFA
+	 qbWV0iW4AndzSI/f9UakcG4KA26KH5NIh8J3cfxAcEBVNamwO1cZ/mDFbinFxEl4MONNR
+	 T6M4LVhiz52f8b3KllF62+xLz+AxB68xsJs0lEkHHT9zF0RRjzbO7/0guWRFsacLYzn8a
+	 E6nuuruydSMhBtzusV5iCpvV1+gMLESdPLOEB9c/iE7e7Sqq+X2Sjpkh3Hyp4VZ7CGLXj
+	 PFWENMsJn00t2//Me9oRucA9/CfYZV9wejo9yPNOVK+zwx+SmkBaCtKvfsKkvX+h7mQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247545;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
+	b=ff5Q3uZEUjb6LHVaqZMrAhMBMNN3VVdp8iTvXkVCbD7mOPNmJBkEVjBE3ZgCp0FgI3gv
+	 cRPmP5gxanvRkaZRpJxgqTmxeLusqPSvd0mCBadOj7H4TVv1bSJHPOcsKrYn5RlgASNUw
+	 MGhJPufG7WRMbw5zSZgMBWDrFbXtsH/knXriFgzFlmWOSTt8BjISbN65JizAUyRTNZU1m
+	 w93xYVJQincaQsX9RSbOAe8YpRMCZGyqdIwGg5vIOGNAqV21ApK+nmZk0yNZDLn716847
+	 CyBHqrvV3njPsyhhA8VRuz3OT0spNc+hA610jZ08N47yFT5mW4G5YIH4N6lTluMxKuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25467606A329
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25467606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805E4606A68A;
+	Mon, 14 Dec 2026 11:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 805E4606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f05b465cd1so18165385ad.3
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:25:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797247514; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U7cGY4y5nObzi3KdmBBp7yGXk/sopiXyAEFK8WFAUt80WlmYUJlgFJuoXWeeLxFjwu
-         gjT/Mif36N6IhW4CVrMZcfmmEDTpTQAIicNqIPLJZDXZSS7yXstSbxvCw4xpmD2z3cLY
-         b/BKP98xlTCcfWMs4v9MvhY1QJ1YKdmBDU5/0TWQiwpEHyHo5e6UL03G7WQaREVcIf9p
-         u1H93DpbklWkL722H5MfwIGUklfGFGTXq6CrzJ6AHdI5rAsOI+TzHzE/KIiSTq3J4btt
-         pvtdfUM4VnqSLffMbjJQJ6ujD6+7C4MFokjC1W4OF/U13NEWLmKHwoSv2am3Rsk+XiPn
-         TrHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
-        fh=lowllA28HH59pR7x2xHOaW2Adyrn7h2VMZy8LDTU5eI=;
-        b=fTMd2lbeJTVeZLmyz9WoZskr+cwqcwdzCCa17aHn2PaZZmJurLIdbTiZnPJR5A2VRO
-         GlPEl3X+HHOAxwvUZ5wIuysLoXyjeCAWyZAzXCzXmSPoHhQAu2h3omKMGmlJz02QKlwC
-         6PD/uZqf3UrHQHB999/5Qq1pq2SFMLAW2K2V7dKemlXJZp3SFPBZolwiGU/k75eEo0QO
-         kWnvbEVwTNXmjR6NmqkySZpoalqppSXTOmEjcM9eFSsNC3p0367A4Dy0QGsq4Kik4cmQ
-         JepMEnK5M5c8TZWg4J7Y6wXD4TBWEvH6NdSO7CVdpvEm/CQoj9IXgvj5FnO4qe7Hj8Rl
-         BEew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797247514; x=1797852314; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
-        b=QPv3ZJCQiBRflBvqGpgj5GqWC8LF7nnJ8EPJ0g3ubkQM8ePh0hOc9WoRObYR5x6zIh
-         2dVqTgvfgVgSMDDL1aFXnkAzM7mO6A5G1QZNSiwRUfqqgIvnGEQjwseSaqK4H5PT2nNY
-         3UBR3Wa6rK5/sLaLpn0+5IIENqnLCb34GRpEbeQsVOLjOLqdQKEOB/5rRxQ3ReoSnvAL
-         UeZ2F1IDn63daerTomD8ajCvLfQrQCNVVY6sx7hN8B4viO+mZKIRm8GdVjRijnlokKF8
-         /XCllb3EmhzL2Ftaov9IyYIM4qSlR8juIbBKfLrPjcblodF1Vmuy83C7XdMkpjAQXqR3
-         vr+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247514; x=1797852314;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
-        b=mtTj5rTL/IG+XM6gs76oFxBgTkRhCyH5Fg9rFnImT8QcSsw1qPwIB/3LQGLxrKKOqp
-         4XPKl1KpBkO4LpL7Dea8lID5Mkpf2cXsMha8gMWuX3Ab1px0ipx9MQ1i4hZxxgmFuZE3
-         0bFBLWFGzDvSIgORSazMFMDEdZR64pmtxGDt8ObzBAGAwkcKu3UIvTkZukV8UGe6kZPX
-         qsSdvIi1i2i/F7nqFBT5AyOKJt/dt2JamsHScFvsgVU1AdK4Smmvs7JMVhKX1lg05IhJ
-         UHaJTBhmQcRWLRIGWxOPP5x4mrY03NQnc46KKaqM+9btKZIpyH30n4PkavrSRTJ6Kotl
-         QwoA==
-X-Forwarded-Encrypted: i=1; AL+hErGDAd1/N+9R+eFw60tSSZZbwLMFXW/I8w98KOCKc8C/eDAm0hKHiTebX26ClpbhxcZRcsrLHbqFeGHv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOFW0Jhf9rxxXfS819XrMU46lo3KaTA2OuaM7yzzy3E5iSMXpm
-	xDtaGpNZ+of2Y2YlQvY9JVGB8UIccJL7qpyXFy+SRhx6r5rEXZWr1y0Peid1hC4IoRWz/ACg2DK
-	v6ndb2rYxysfAGznhpS6Vw+YE/rImm8o=
-X-Gm-Gg: AZFdTZdwAY3haRdlVT/sTBKiBiKaXs3abm1GgxTg9luvEC3qp7WgqrJ8gP6D0mX8C4G
-	CNjSEuPgBDf29JBXmuKv4xYqPC6BS+QoYdlnhLSADyxPc83zka0sJaf60kL5Z5L2q+GlqMuwkze
-	KzxHIejERS0wcaqIEH4rHCRLPgbMFuj0CLqt/jebPE5KGRS5JArsah0o03z/eFPLYt1EwV9LHhr
-	RwD1cexU+B7ce54fH5fijVcGz9QB9yudT+BuNhinlfwxRCkjYJWXnAkI8wfd3b3XpDljrfDK4XD
-	0fbs+dGdArxJ2EdocDT0aBjwx2PknlvsU4BmFS40MirhRC98dfFPdl+3RunbghYK9ZvBlCtVJ2m
-	zaBLNv127Qn/3z4+vq4FT35mQsX4SCfG48DFb75ej39HIjKMaWn0hOmj9ArG1Ezc6SRnxXXZ/pT
-	FU8Dx63OC5ADl2
-X-Received: by 2002:a17:902:ce8c:b0:2f1:950d:f7ef with SMTP id
- d9443c01a7336-2f49f53cb42mr49620815ad.34.1797247514395; Mon, 14 Dec 2026
- 03:25:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797247542; x=1797506742;
+	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=OJoOGjYUcgYhWeLOhGcDIkeE7pcuBHgsI6DV4hZkCYctGoSWOfvB+Ch7kPH11XFaH
+	 QFrCQ6D8Ff0nuAPNA9jY0tpwgaKT3G8TDKYHUWmGN/P1Q1XUDjAMiOU0zlOanJPSKM
+	 W/kPG6RKmQgHKulRCAX9sekjEzstGgaLEQDu3uNMuFS03zuStKcqd4swt5tKTyk5xy
+	 EcVzTFecRYQepBUNQ7S/k81qgAKKBoQ53lWK+YWKj6CwnZrnAdyw+4Y+GY6E+vER8C
+	 I4o3AxbbMmY82n3MIzCfYtSoNLw/kuR6NaX2TV0ClyG/fLU99wENxGy5BEgiEivOS0
+	 fXdjqYF8fbrBg==
+Date: Mon, 14 Dec 2026 11:25:37 +0000
+To: bengris32@protonmail.ch
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
+Message-ID: <WgtFZzztuTet4alqG0J9cFg3JfE52viFGxyfQ6Aj9cvJcOM8Mo5KLmFU4QVTbYEN2IrK7NTgwgN5NaksJ9_GITK-Miu2p06eAqEujyZhdZQ=@protonmail.com>
+In-Reply-To: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f2a367b10923eba10e0d7aabc898fa31aaf290ee
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,39 +64,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <20261210182619.377618-3-pmazzini@gmail.com>
- <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
-In-Reply-To: <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Mon, 14 Dec 2026 11:25:07 +0000
-X-Gm-Features: Aa3M54rqMHittXI4yqsGSM592jWvU50Unfhd5UfQFjJz1HnJEj1R-UI9LkKsGII
-Message-ID: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
- interrupt per implemented bank
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
-> And how does driver going to behave with older DTB?
+On Sunday, December 13th, 2026 at 5:26 PM, Ben Grisdale via B4 Relay <devnu=
+ll+bengris32.protonmail.ch@kernel.org> wrote:
 
-DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
-DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
-Their PA interrupt was added to work around the off-by-one numbering
-this series fixes.
+> From: Ben Grisdale <bengris32@protonmail.ch>
+>=20
+> Define the MT6797 power domains for the mtk-pm-domains driver.
+>=20
+> Compared to the legacy mtk-scpsys driver, this also adds the MFG and
+> MFG_COREx domains. The MFG_COREx domains have their SRAM power-down
+> bits in their own control registers, while their ACK bits, along with
+> the SRAM power-down and ACK bits for the main MFG domain, reside in a
+> shared MFG_SRAM_CON register.
+>=20
+> The MFG domains are kept off by default because MFG and MFG_ASYNC
+> require the VGPU and GPU SRAM supplies, which are not yet supported
+> in the tree. Later patches will add MTK_SCPD_DOMAIN_SUPPLY to these
+> domains together with their regulators, but for now they are left
+> without it so that the driver can still probe on existing boards.
+>=20
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
 
-> I see no driver patch (#1) so impossible to say.
+Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
+)
 
-Sorry, you were not on Cc for it: "pinctrl: sunxi: dt: number the IRQ
-banks from the first one that has IRQs",
-<20261210182619.377618-2-pmazzini@gmail.com>.
-
-> Please start using b4 to send patches correctly
-
-Will do.
+Best regards,
+Roman
