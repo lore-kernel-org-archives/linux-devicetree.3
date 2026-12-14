@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797355533;
-	b=JI3vblE7p9UDaygBqIfOoUlcVwiUYcbw/JffJcRVFkwtlo7B+l3Tmycu67NyCLuPdUHe
-	 otVVOVFmhHMLDxP82Urohu1D4V9Y7e8o0UD6Vxts/dEdukF/UK0NUmBFxXZai2ijqGtF3
-	 ndYsmkAECBl/vlJiNr1S+apwiBvkT68anusNWZMYcqTtkoBprBzWgHx6Vnuxg2hZc319c
-	 vn/0ft16CTSyiMlYuBFwk3D4jTqJC3NnmfmHHsFuN/0J0GgPqE0R5X/DCcIJ1N96/9Ur6
-	 X0K62kNcroPRkAYFwcxxJ4RyG7n5npAsWRbajax8fnZ2P9A5we24n8+RwuHd0MxZLIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=lEs6QsV15xh1zLuyWbyjN4pZIbjjqf6/iG+7syi8FMw=;
-	b=EB07d3QAAHvzAFv4RHmXc97eGWsxTL08Ain6lHjwDeDnZDu+TgdQZ1HWR61yxbmuPlBO
-	 tEuhEKv1AXCitypY9Bu6XBlkXKothBJ/dYasCj8bEN9QaapRXZ8ubXcPU51XsJZTg/nF9
-	 UwhGiQ+tdv4u7LY+CMjtiA+j1xBzp2p3COKU9Plmtt21EC6CConXq6i0no4/CtaHo8yuF
-	 aHpmUfS33DXnKE/bmoiY3NQfxo0f3MbZYHwLgyHRbFNnCFydzOny+gq53MV6goyTyePbI
-	 CMI8XtCbApTijg8gN28Sv/5MUkrpGbMN3s4bLtnRaq35mr/UaJqYOSxCQgupmnky9iA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=ieGQ507C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797355538;
+	b=qGD2+7HGc6Ry0SAFv9QurTp3f3Y7Qf3eLdctLfJthvu4hyeP38rkKwdV5rgjBVjaqnhY
+	 QQ8PcryJteY/B8uI+UyTipRSHEFQwYGpBZlNDFAIrE7yfGNkhzDf7/iofRwcEcI5e7r+D
+	 m0ccGr7YvTxnZTxq3Ug2JuLvynzjCS2lBgi6uGOOjUUXFsQn/1IzCNZ2pXmJy4vDqLGDA
+	 iwrMQuizzZDVGGO7rDCuR8tEQcta1gqGVpHIl7dGlsRUb4pXsFxM9iIoOam1KHFTp1FFG
+	 Q9ZrIJgS3o4FaymTN0CVLL6i8Hhs2hObxSBB4sMUUY44/Te83WillizDfW6ABVziNPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355538;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9EX9Ycq+ho3y0C4xR/VUsuAgTerHkZedNpwVXpAvQtM=;
+	b=0Qkln7LFhlXAXWDJ3SNS5irDTNFgoxfbgXgE21IwGXMr4YJcmA//xGj/Vuy4rRh179sw
+	 EuzmKb4TKXrWHiklUmbIcxQ7aCuq9ajEJL/y8n7HtYA+qaW25q7gzkUQopmlfVclN4IaJ
+	 pgCBRUwlxoo11THvI5kdixazxrN7gmsTaT+MlEGJ+1BBzr3tc0FTYG3Zo+VhhTphUiKVE
+	 v2OCSuF+IPaiwyGvjMKIYf+ttJmSDgx8Vb2kpJ4RjseiNcr0kkmX0FIpkE23QIA2bNeI5
+	 JjkEIQRZGiOGmT2uLSful4P9ESqeyTWPnrzSBrsvhG8ocQHouGEA1V4mD28ORVIjC8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgEOcVUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998F8606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3F0606A31D;
+	Tue, 15 Dec 2026 17:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=ieGQ507C
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso1207397a12.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:25:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797355531; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RtbzgWsnHWO7xF2o7B3lBaryYJQAg6bh7yFSKJf+AH1EJNWeiZ+aehKcEAbPQoX5Jd
-         7vQ8yvOD82DIIp24yTaCIK/GDVtdMnfrAieudA+eR0HnTVeGR2metl8D5g8EDaLKqZw8
-         NhcoZTDv76gVfmL5IPPsRQzU2MfqxVmKDoIm+ybwce2fWD0aFXOYRC6eAo0L3hXl1aX7
-         7DCsVx/vpO0/ppQkRnLQAI/jNNfQQdyWUm7ObTOncYxBCqRk3yBGGmNVdZ/VTP2uS4yb
-         4LWHUwoIny0hlzye4+rc5/4o2seSqZ3Dvd9JqGCz2t7GV/M+7Vii4FK+mN7Pcxn5tV2P
-         0g/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=lEs6QsV15xh1zLuyWbyjN4pZIbjjqf6/iG+7syi8FMw=;
-        fh=ICzLLpOHuTcRtwyK1OIaaIaa8OaUblnHNAQ8zsntPEI=;
-        b=MeyIZ7UN0yjLL/qGl4hx1MphHhoBYqFVL0t5sJ7Ie2m9eAhzHqx8Qqj+3AiIdKANFb
-         jsg4aq1I1rLX7DxZMTCvE7EUpivzuxU89gUBPB+PqXijaufCKOAcWV6moGu88f72j64R
-         d2dIGN6BvtMUUwtsASc6308OHWCwbaQCT2z1GVdDo3CxudCSOyDd1idOG9HWLmLPnuNJ
-         ERbXmDZ0t9JbSStzBTrdKHbYqtdn+e+IGWmnZFnhJEgjhmUoJF1dzpWHoP1mW/KRW4M1
-         33XJcdmF1aYdnJDLBbLIFJ3d+MOFnGCY09cBOdTkzE8fNeECXDnpXsJmfgvcb0gKkusy
-         me9g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1797355531; x=1797960331; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lEs6QsV15xh1zLuyWbyjN4pZIbjjqf6/iG+7syi8FMw=;
-        b=ieGQ507CX+ox+d4ikzvjDJEIoJ8ryTfftIBzCX6NysN9iWLPxykt0bG9Vf4TMCbGzo
-         DF9KfeUV4+2ZBgXMbO1+qa68Ln+sJsl2J6wm++l6EMSghXm62AIjaVZnDz7xpp2O/HmQ
-         qj7yg3dOO865olvFKa53LTZBcapKTg/bEuV27mrfVzYdmdZIoE8fsT0+9HAmdF2uVnPx
-         IxpjyfHjrdVk1nWJZXocmLHTeq4gG44barsHX94CYcuDtzqS0zltPtN3n+bg3QyxAiLk
-         YATdfYvewdrZRMIWQWePPopvBSysbmgESYmnMAUV70dXPMqR+m5him/LOY5YtZIiNxm3
-         Tvog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355531; x=1797960331;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lEs6QsV15xh1zLuyWbyjN4pZIbjjqf6/iG+7syi8FMw=;
-        b=yOHANf6V/fzqgDWjMHIHIFIyyc6Td6Pj1LJeO4RWrN++vdoUfNgmImKBrIaMPPa4eX
-         Tg3Dx9HniAdBhi0tvdnnxAiQH2Ymfvm7GtMM94oj8EOXGo4BMq3z4gtioiaFLbXuaGcq
-         DGXF1UkUIHR9uOyVtb67y4Gz1O4QlbOjCWNuWcBc5/6lEVI8BDqeeWz5IJ6ozm6Vkolc
-         7p7UiY9TJMuFcnlD9qlUCRo9MiP6jWo/0wpwiIqVy8y6tAeyav6+7L/cLEPmgQW6zgRl
-         ny9rnBxIUR5UjAAVxRJ80oABkhOBfXuEjx9AcNvt/2GHtWQwOVCFzUer082kATPudtX0
-         7qFA==
-X-Forwarded-Encrypted: i=1; AL+hErFfOcYo1uRaANiCYoVlbNIogvl+upAiZoRvCUfAyuKcEzpj547dx4eo9iYck+wsmgsWvQuxS02eASI+@vger.kernel.org
-X-Gm-Message-State: AB4q+uF63weeqMMBxZieCxKCG67d4JN0mB/+GgSb+a2//9NatvH9Gp9x
-	05RmVz2s29DWa5mlJJ8/XeW7qG/s3bXj0steQ3wgJeTQ9/9M3mveI6TwjTPbBZn1WR8LJ63o3K5
-	DHHNerihxrKYSl8kLElwXAl78X087p40VCB2LOhrStA==
-X-Gm-Gg: AZFdTZf2YabEtSI+l9RyNXmIJIDsACFI1I8KGhbHSbHLbdbxUpEJtP06aYwPtkmkkf2
-	lIv5NAH57ntrjEZS+C1Fsi6tXofzFzvo0n9QeOVREJTRQ1aqA6qG40wxrgSF6ut8mtsvbKdNDCL
-	e7bxbDowhohytng3++NZzqYpBJa2BJ72lq+OM281rjJKJsQu40qNF+Int8pzVFrpONUpNzLnuL7
-	KpI3coRqEVkyRK97xvHCYj4auL93383wlQGnm2PEi7Nf3U1Wrqh4lLtGy7hEY9dxERuOSfLzdKq
-	pfD+TQr1lLcmWmMjVqqDbWe08JaooxUeoPLmjx4hGbV4YeyFYm0SC32H9ChVWzd6qMKVKf951he
-	qkLjNUTAw2gsNPMdyqJ+z4r1FUmxxDJJojxz+CTxkpn98MmQ0pZ70GwG3PoxCptQK3mNc
-X-Received: by 2002:a17:907:3d55:b0:c55:8c17:3784 with SMTP id
- a640c23a62f3a-c566e2614c1mr32141266b.4.1797355530935; Tue, 15 Dec 2026
- 09:25:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgEOcVUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322E31F01564;
+	Tue, 15 Dec 2026 17:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355538;
+	bh=9EX9Ycq+ho3y0C4xR/VUsuAgTerHkZedNpwVXpAvQtM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QgEOcVUEJ5QKDTT4b3p4iDXSbxXi6cVIB1l0x6SKZ/xeIqS4Drl9nyQuZLy39lf5M
+	 H44xFygU8R+OHtBvPbHWWKGHyOpDGgxEQ6vcxrhNSwfsvbJZYJVJ4JSe1qor0H5sx/
+	 pqWkCUrr/jqny+BOfTNv5cQMb2Dr1qaLAwETnMPl5cs6aTObmjdJ3O1R7pYBmPBUOQ
+	 LIdwCe38XTHILl1MVLCDXbcCFxOVAsaUs6+VQ+GFxX1ZL/PRE8Cki59yT90uTyn/vu
+	 Pn0LNDEZ9uy7C/63tHiCKF5if0WD1oCXcAmkIUqNSaSW0jYNPCaeaME2mnuANdC62/
+	 luvaCYFWdI8bw==
+From: Mark Brown <broonie@kernel.org>
+To: lgirdwood@gmail.com, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ matthias.bgg@gmail.com, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+In-Reply-To: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+References: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v14 0/2] Add support for MediaTek MT6373 SPMI PMIC
+ regulators
+Message-Id: <179727917087.34690.15857191310381609374.b4-ty@b4>
+Date: Mon, 14 Dec 2026 20:12:50 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,60 +62,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209153639.727669-1-pbrobinson@gmail.com> <20261214102017.132957-1-artemmartus2012@gmail.com>
- <20261214104358.138226-1-artemmartus2012@gmail.com>
-In-Reply-To: <20261214104358.138226-1-artemmartus2012@gmail.com>
-From: Phil Elwell <phil@raspberrypi.com>
-Date: Tue, 15 Dec 2026 17:24:54 +0000
-X-Gm-Features: Aa3M54qDPqY9vfW6jRJKazW-_IEOg61brldrlhOhLZaWZF6lcOjNmF8SPlCFbQ8
-Message-ID: <CAMEGJJ1Eo5GRFG-y6U8_Q_eyOMJQN0fLd-Ux7ME_PY5x=aMYKA@mail.gmail.com>
-Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
-To: Artem Martus <artemmartus2012@gmail.com>
-Cc: Peter Robinson <pbrobinson@gmail.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren <wahrenst@gmx.net>, 
-	Gregor Herburger <gregor.herburger@linutronix.de>, =?UTF-8?B?TWHDrXJhIENhbmFs?= <mcanal@igalia.com>, 
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1873; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=j2SI/OHMGamlpPM7wfeTvVNXHKzV1rVx7Ep0yRrEp4w=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVK/jOFmZv/uOt9UO5vsRqh6uApNNHZ6YVjrE17xq65
+ 7f6b1zdUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgImsLmNkmDYhe6Hf7KVTEyUi
+ N/xUPnf19QGDsLaJUYGvFa6o2jbMDmBkWOXxbWb7/jMv01KSBC7nm5ZcbFQ78Lfrfu5C+Y8cTjv
+ z+AE=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Artem,
+On Mon, 14 Dec 2026 14:37:08 +0100, AngeloGioacchino Del Regno wrote:
+> Add support for MediaTek MT6373 SPMI PMIC regulators
+> 
+> Changes in v14:
+>  - Removed unused variable leftover
+>  - Fixed VMCH EINT polarity disguised as pulldown (after rechecking,
+>    that was not controlling regulator pulldown, but only polarity of
+>    the eint)
+>  - Added missing MODULE_DEVICE_TABLE (oops..)
+>  - Removed ULP mode support from both driver and binding (not enough
+>    info to actually implement that, and it actually was a development
+>    leftover)
+>  - Added missing IRQ_DOMAIN selection in Kconfig for REGULATOR_MT6373
+>  - Fixed set_ocp rejection error value, now using -EOPNOTSUPP
+> 
+> [...]
 
-On Mon, 14 Dec 2026 at 10:44, Artem Martus <artemmartus2012@gmail.com> wrote:
->
-> Hi Peter,
->
-> On Mon, 14 Dec 2026 12:20:17 +0200, I wrote:
-> > - The stock firmware (bootloader 2025/11/27) didn't start the kernel
-> >   with my CM5 dtb until I set os_check=0 in config.txt. I haven't
-> >   checked whether the 5B and 500 dtbs are affected too.
->
-> It looks like the check wants "brcm,bcm2712" in the root compatible.
-> With os_check enabled, my CM5 dtb boots once "brcm,bcm2712" is added
-> after "brcm,bcm2712-d0", and nothing else in the dtb changed. Without
-> it the board doesn't come up and needs a power cycle. The vendor DT on
-> this CM5 (D0) has "brcm,bcm2712" as its only SoC compatible.
->
-> The D0 5B and 500 dtbs in this series also end in "brcm,bcm2712-d0"
-> alone, so I expect the stock firmware to refuse them in the same way,
-> but I don't have those boards to check.
->
-> The binding doesn't allow "brcm,bcm2712" after "brcm,bcm2712-d0" at
-> the moment. In next-20261211 the only kernel code that matches
-> "brcm,bcm2712" but not "brcm,bcm2712-d0" is the broken EL2 virtual
-> timer workaround in arm_arch_timer.c. My CM5 doesn't reach it with or
-> without the extra string, because bcm2712.dtsi doesn't describe the
-> EL2 virtual timer interrupt.
->
-> Dave, Phil: is the firmware meant to require "brcm,bcm2712" on D0
-> boards? If so, should the mainline D0 dts files list it as a fallback,
-> or is os_check=0 the intended setting for them?
+Applied to
 
-Yes, "brcm,bcm2712" is the compatible string it looks for. It makes
-sense from both an semantic point of view - C0, C1 and D0 are all
-flavours of BCM2712 - and from a backwards compatibility stance.
-Otherwise, "os_check=0" is your friend.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-Phil
+Thanks!
+
+[1/2] regulator: dt-bindings: Document MediaTek MT6373 PMIC Regulators
+      https://git.kernel.org/broonie/regulator/c/98c27bee6c66
+[2/2] regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
+      https://git.kernel.org/broonie/regulator/c/688326acd545
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
