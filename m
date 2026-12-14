@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797239858;
-	b=W3PVUmzBdYBOm/61ZwhYYsTO/sgBuCgi6c1Os2YXrAi6ZXbWl987txgWrwLpDQZnEQY5
-	 G6SxWt4DN27ks0euejfvDFR6KelabvwvjKV1+MjTjF/d7XCVuLxCVwi6asoSvCdxZov7z
-	 UA9ra+36YFCcKrgY1oA5VHs8pd9YuarS5qzAOmyeffPmslrvYZ1M4VE8+6CK692AvUjRx
-	 h0nyEBtRHlqacl3NzDKp0fT/0pAQcRgueMcJy1utQ6Oc7k8pIXcz94kWGxad6qJMhkEGq
-	 CEjVKVmdvULfaHYsFwUypKEGuN7067c7MiCT30wYapXRDJmAi82fcFnVUaidlCNN/mQ==
+	b=Tr+vEdu4iRgiFb11+mmM2rvQ6SWXrGD6AtInpot6MCDGqcfGC0H/k962TzVA+r2teEf1
+	 3whvCSIBQ5Ef3sk+nzlLtjOkp6oBK9/jhgB6Up+NtWFszimkPsA1LN0YKMsmClEiFErRO
+	 Zl0bH9Bs1acoK7mAF9Xhc6nKQ+gKFi7amPf8lzVyXGwg25CUfN67PtnFEDJbCw84JqbKz
+	 gnh5SJse6LIENOC1SkuR+QyJQNFLRE3hnLwqfXI8llkvxdnAGCAoPenKgokaW9mCVF4q8
+	 CGcx7pw94t2DR6nTr1cbi4GWe8sGUOqpW8M0ACTwzQUscJJLxjtLi4+S0RmDbXgdvUg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239858;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=;
-	b=iKb1WnQrquvVBdAr2VrvgbBybfsvwktEJjLVtG3snSm4iKoqy4+8HApLZbGVNOgWWMfX
-	 /l5x556KYWj/uylEHjUjwOo+t4MZLzk/qSWA4j2/IgMuuJX5BxI37eMDSEwa8IW93y70B
-	 OFpxYD3A4oPZsA1a+WIkEN5JySJUgLL6zUOFb+jX86HUtStFfXeF6zyMKqwWrNO+qNR0j
-	 IzDnVHPmwA4Kg98pteawqX9DTXlytjej0rrrbK9zJruNNoIOsCWq9/KRkm0/2vgsb1d+F
-	 lyejGzt0dCUK3dVNrf+13V+smZjcXDc0lIbj9cOmjCKUT6KluEU6li7qR1Kct8NfOkA==
+	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=;
+	b=CSeUkj4e2MGgawge/Mav/Gz6Vxcxko16j5TW0b5rnkaLCd6MRGE6x4wYPrBZmu+ZtRi1
+	 /+Swv5UbV2gzQBBl+ujfEo6aKU8JoZFvbWMFIoKUWnh+d2PGvI4zs2r59P/ewN36JQuYR
+	 uo85YpAWrXKl4HDmjMnfhkZ3d/Ekn0q6D/cKurg/J6Hq3P5s8u90ud1hH6QRaQHMdk8dA
+	 RwuiQCLWmoCb97QjIbw3MQUs7/ouVVqV3MCqkdlUDyyOJlQae0NtJ+7exfjeMxvvFZ/sl
+	 yGJ1YN9WZQdkQHpMVTK+jq29ASv/lXcipHREQvbAw4ou3TQpLkJXhMGR/h1SzbyCtcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=MVz0tlvQ;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=aOim3sTH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD09C606BF67;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1951A606BF6A;
 	Mon, 14 Dec 2026 09:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD09C606BF67
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1951A606BF6A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=MVz0tlvQ
-ARC-Seal: i=1; a=rsa-sha256; t=1797239839; cv=none; 
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=aOim3sTH
+ARC-Seal: i=1; a=rsa-sha256; t=1797239840; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=akyY+BgmlT9bW0fj7FvGhzlLyZPR66IS7MPC8rTtcJPTby1Wq2/oE7qEgzqVD4smmn3JJHoERBHW9E8/vjcFZWQehb8lC7btmo/ecGP8tU7T9TMPe1pzB0N54gPGDoXKUvx4gF/efw1CSvpGpZUVPVNGaC9OdrzkjOka4G4hbJo=
+	b=C28mznaVkHWlgfW+Ni1iuKoPrrHLqd9lV++8W4DORzpkVUBWfS/liEDAlwcsy3QCQEeIintBTw25yaAlyJjRxzRfopclzos/ChIq/hCpwMqtQbf0o69zREtSUaVOt5TpwieyI8QGD5Mlo7H7TAFDqFieGG4clKFFHEK0k3NNMCI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797239839; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=; 
-	b=RDD9iWXhjOayzq70FNQIWqs6s5c2PJXe0beBoenPcbnwlxKoU53djS8Iktuo52RQZygKJ4VaTszzWgMN68FXGAwv4CEzv9OZkswtbmyicHhWpkzQlgTJmIwl6FugM1xjWaAtqaHW/Au+PErUlQAbPGCCpdIiBFq4kO84MJdObEo=
+	t=1797239840; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; 
+	b=a+S0imqi1dbqrGyZ7y8OrG1jFGwP+mrGFS5iY6W738kNqyX1KVRE6GaCnL2PrXG/8yg/ydkhaEvRbhdFkgvd7jk/FMX9uNWpS7eNzrWhjxhLNtK1e5+EjlvIGh3yOue2N9skzgV8qgZmZubNo18rx1lw0Ow9XmjmqXsLu0cxeQU=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=MVz0tlvQwd72fGCsgkmsZ+RahUaca6KcOvz+4WDTh3MFlSz/Kj9poyD9XScVFz1TS3hhr+69hKOp3vGiTT+Ga32qH9xSvbfHOvRtKFsTC6VXFx/lh4dAufZmaJCDLen7KwvOanqeEhKSIGGXUBX6aYHoPRod6GYc68gshWlRhA8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=c51sIjCfHrOfPwMy2RXLrCdzpPcKOJ11H26DJ7nl0+k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797239838040224.3158084211575;
+DKIM-Signature: a=rsa-sha256; b=aOim3sTHnFxFSyGt0SWJRMaTt+EEYtngnxkw1ttqv4LXC/ABc5C6j5m/ItpR8rC123EgR6Z+zPLApgGCZc5VjDRB7+O/F3h/lD3UPzL4RnFkQ6Ky+/OP5PxRRpljQVjAqEWDaCaAHPdej7EoXBOgs0cbS0FOqpoO+/9ubfiJcCo=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=yyG5BLe+SPv3mbv+eW0LR/W5AIe9wjm3t54sQun0Bjw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797239838621233.31240891031257;
 	Mon, 14 Dec 2026 14:47:18 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 09:17:10 +0000
-Subject: [PATCH 2/3] dt-bindings: remoteproc: qcom,milos-pas: Add Camano
- CDSP, MPSS and WPSS
+Date: Mon, 14 Dec 2026 09:17:11 +0000
+Subject: [PATCH 3/3] remoteproc: qcom: pas: Add Camano CDSP support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-remoteproc-v1-2-baa2d65934cd@inferno0230.in>
+Message-Id: <20261214-camano-remoteproc-v1-3-baa2d65934cd@inferno0230.in>
 References: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
 In-Reply-To: <20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -75,110 +74,57 @@ Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Document the CDSP, MPSS and WPSS Peripheral Authentication Services on
-the Qualcomm Camano SoC.
+Add dedicated driver data for the Camano CDSP remote processor. It looks
+the same as for Milos, except Camano uses the MXC power domain instead of
+MX. Tie the new driver data to the Camano specific compatible.
 
-The MPSS and WPSS are fully compatible with the ones on Milos, so use
-those as fallback. The CDSP uses the MXC power domain instead of MX, so it
-gets its own compatible.
-
-Switch the allOf blocks from enum: to contains: so the constraints also
-apply to the fallback form.
+The ADSP, MPSS and WPSS fall back to the SM8550 and Milos compatibles and
+need no entries here.
 
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
- 1 file changed, 44 insertions(+), 13 deletions(-)
+ drivers/remoteproc/qcom_q6v5_pas.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
-index b24e6f6eaf37..fef9fde53dea 100644
---- a/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
-+++ b/Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml
-@@ -15,11 +15,21 @@ description:
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index ff2483529d73..183f0b479d2c 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -1571,6 +1571,26 @@ static const struct qcom_pas_data sdx55_mpss_resource = {
+ 	.ssctl_id = 0x22,
+ };
  
- properties:
-   compatible:
--    enum:
--      - qcom,milos-adsp-pas
--      - qcom,milos-cdsp-pas
--      - qcom,milos-mpss-pas
--      - qcom,milos-wpss-pas
-+    oneOf:
-+      - enum:
-+          - qcom,camano-cdsp-pas
-+          - qcom,milos-adsp-pas
-+          - qcom,milos-cdsp-pas
-+          - qcom,milos-mpss-pas
-+          - qcom,milos-wpss-pas
-+      - items:
-+          - enum:
-+              - qcom,camano-mpss-pas
-+          - const: qcom,milos-mpss-pas
-+      - items:
-+          - enum:
-+              - qcom,camano-wpss-pas
-+          - const: qcom,milos-wpss-pas
- 
-   reg:
-     maxItems: 1
-@@ -86,9 +96,11 @@ allOf:
-   - if:
-       properties:
-         compatible:
--          enum:
--            - qcom,milos-adsp-pas
--            - qcom,milos-cdsp-pas
-+          contains:
-+            enum:
-+              - qcom,camano-cdsp-pas
-+              - qcom,milos-adsp-pas
-+              - qcom,milos-cdsp-pas
-     then:
-       properties:
-         memory-region:
-@@ -122,9 +134,10 @@ allOf:
-   - if:
-       properties:
-         compatible:
--          enum:
--            - qcom,milos-cdsp-pas
--            - qcom,milos-wpss-pas
-+          contains:
-+            enum:
-+              - qcom,milos-cdsp-pas
-+              - qcom,milos-wpss-pas
-     then:
-       properties:
-         power-domains:
-@@ -139,8 +152,26 @@ allOf:
-   - if:
-       properties:
-         compatible:
--          enum:
--            - qcom,milos-mpss-pas
-+          contains:
-+            enum:
-+              - qcom,camano-cdsp-pas
-+    then:
-+      properties:
-+        power-domains:
-+          items:
-+            - description: CX power domain
-+            - description: MXC power domain
-+        power-domain-names:
-+          items:
-+            - const: cx
-+            - const: mxc
++static const struct qcom_pas_data camano_cdsp_resource = {
++	.crash_reason_smem = 601,
++	.firmware_name = "cdsp.mbn",
++	.dtb_firmware_name = "cdsp_dtb.mbn",
++	.pas_id = 18,
++	.dtb_pas_id = 0x25,
++	.minidump_id = 7,
++	.auto_boot = true,
++	.proxy_pd_names = (char*[]){
++		"cx",
++		"mxc",
++		NULL
++	},
++	.load_state = "cdsp",
++	.ssr_name = "cdsp",
++	.sysmon_name = "cdsp",
++	.ssctl_id = 0x17,
++	.smem_host_id = 5,
++};
 +
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,milos-mpss-pas
-     then:
-       properties:
-         power-domains:
+ static const struct qcom_pas_data milos_cdsp_resource = {
+ 	.crash_reason_smem = 601,
+ 	.firmware_name = "cdsp.mbn",
+@@ -2008,6 +2028,7 @@ static const struct qcom_pas_data eliza_cdsp_resource = {
+ };
+ 
+ static const struct of_device_id qcom_pas_of_match[] = {
++	{ .compatible = "qcom,camano-cdsp-pas", .data = &camano_cdsp_resource },
+ 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
+ 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
+ 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
 
 -- 
 2.56.1
