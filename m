@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263774;
-	b=DjJB/rfGB4W8GcG1w+hVlLIUwZTLk35aINdDMsvxOgiag8i7nCxvIYyKHnBMfMmldrSS
-	 b5iPGaQH60A87xic8U6YH77m6IcSaL0W8c4zYJ5HFVQZ1l9JvGdDFBJ90SpW0ySTkOFVG
-	 mG30aXye15Lf+eC1EPtFGWKYoNRldntwSjL1BVFhhPu862hqeQTlF3cBLwRrx8TLkTMUL
-	 pPWb9KGgAYljnlrdDaPnRqqyKkwUpRKbVCWJZyVvWnAWouPjSKS1Yfz84Fro0gUQOC5Bm
-	 Yr4dkB79jUuQt8sLQgoyZLukcBP0YKjtfbzVHhq2FmHeqTty99DsPhZqa795LUXLS3w==
+	t=1797263851;
+	b=SUJDowPB4NmmG9Vg0RODrjgw7fUnLK4Y9R36GZ2EpXZF1fAGnqE6e1GR6RlaH+UAjHxd
+	 RoITJmJLnJ/MGZ3YqaBjDlpVUxuLefV/x5CLe4JE3t98Jg79M/NrAIZxcnRHbIiiIfmAQ
+	 i42MwHOGDJOlPFHli8sT8XDtfXNPmqvyp5EdR7ijRplmdQFnlQmZs8DS4bUZaBWnoCTq3
+	 XTsm6U7RlRpkFeI5U3QzIKgr0S9+hz6DutNMiA2ighQ83w3rruXays54QLVwHj+s1YEr3
+	 fc66fmKXl2GmvIFLZeApPY30u0qnEV1cBHp/YGW8eZz9LDwkjbo0GFSSK+LJSPpErRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263851;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZG5RBFvluGVFz+lSGtX8dCN86pRMPMTJ+yUIMFCVBBs=;
-	b=YT16Pa4dQTipRokjQZdaZaqL6/RLx9cacOGm8iDVg5orwpDG7XIMxAMM/8k3XXoX3j/V
-	 2BtPsYQ73YeATGjkTTxkGv3Xy4tU2pMxtmjxB1qOrhwKuwFfPAFLxarYfGRUeVsvaYs9z
-	 lmcTOm6+KiEmRX0+Z1o+mQ78LZtDZWu1tn5XmnQTvQCwlGdvvwIzYIceCOM/PeUaZtwdI
-	 2nDAbh+TlV2oRT94DBLbQlrwXKEgcjWbllpK02QziMxCdHF7z/IuBPGljtbACnVeSgvV/
-	 r+rzK2KOcJfYLR2Bwh4HTIywzdL66vWDxmWb/YQs7JrbEKz/f0CLdw4KXz0NV1BCGMQ==
+	bh=KdL3fx+RPj9Hg2Bcl6l5LQzYS6RlX68smztFyFgYI+0=;
+	b=Jh/K3+jTAJBpSP+fYTOEHT2PuzSZTHjhvn+hEI6HyzYyXK/w4poH5UEXyBAdRv8LDnk1
+	 zz5464fqIXfVCx2BusHJIqtesaElHGP0lnLn4nuZDdcwwviQsVLL8SslI4dNg2FOEiCaJ
+	 Hk0Fi3R1KehP8tL1jFbph9iDzB6EOBeS3+9oXyRJAXrxx0gwCEf2hvP7Jo+5tisp4cpDl
+	 Nh8WfFfUDNgKHW//jLbuDosyFxIsuTJnXy8eO/lVZ6khW+EVrWbjLENprQtbef1G50CRs
+	 s5fMQCmb62q1vqRfZS4J5lqf+FiCmo0LTUztndJ5pvq5B2vGePFwkuHixk87fipZfZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgUjtCI+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQCaKO6A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5C7606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 15:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2221F606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 15:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgUjtCI+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8101F01564;
-	Mon, 14 Dec 2026 15:56:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQCaKO6A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B51A1F00936;
+	Mon, 14 Dec 2026 15:57:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263774;
-	bh=ZG5RBFvluGVFz+lSGtX8dCN86pRMPMTJ+yUIMFCVBBs=;
+	s=k20260515; t=1797263850;
+	bh=KdL3fx+RPj9Hg2Bcl6l5LQzYS6RlX68smztFyFgYI+0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LgUjtCI+DGpz/NF+Zx3PBeaBZWLZ3oCYX/rD+H9gamAVEU2gSkw/t0lDOmyKoS9qi
-	 kIfMqM+ZicC9NHB+DFhcRFvmKs+6JcYZIlWlV4ekGFkS22cYYbzUTpDzkJitC8dFip
-	 6LO1Nk5xieo9mwgJQv17DxRm9OqCSs6CrKCEuCjbIjJUz6OIZfEw0xL1NzNJnRA9Qg
-	 jacB35lYWGxucNduvoJEOyc44fdM+2NCDbcoW/hR+KJngDjBe6p1jMeErg09rqV1Sv
-	 E7p0aG8Dk0JWvhHWOe7lapFIX/O+gKOWsWpy45y1MvqqVnzVRNVRopzGU9hM+Fy4l4
-	 uBI0p6e+FSQxQ==
-Message-ID: <sashiko-outbox-268938@kernel.org>
+	b=aQCaKO6A2awJXEEXzogE5pme+oPWXxPHSYq3xa41lezr6cNYKFlSYgMkhB76x0ASb
+	 C2IxzQ210KL8UPX3h9OETZE65/jQbagccYe3xpYH0n3bAIXy4dbMsjUJbIDfDVHlab
+	 fbKVbzANdE2KM299tJncuLw99UVUWYLbH1Zyv2jYKXuTe7jig+kF/np8ddLsBdVZlR
+	 6HJBnVcK14WbA2FPwWZiUVdceMCP7mIOUkoe03kIY8nY7BAU0bHOdGU6ZaQ5e96ts6
+	 pjFCROYAlvu2+RfCDLK6EmrjKj16ghWDTYauPL4JRvklWTbxGmeqbOqM2oIMNNAll4
+	 tGKyE1HdzNiTg==
+Message-ID: <sashiko-outbox-268940@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/6] firmware: smccc: lfa: Add auto_activate sysfs
- file
+Subject: Re: [PATCH v3 2/2] reset: add Synaptics SL2610 reset controller
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andre Przywara" <andre.przywara@arm.com>
+To: "Jisheng Zhang" <jszhang@kernel.org>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214150734.984329-5-andre.przywara@arm.com>
-References: <20261214150734.984329-1-andre.przywara@arm.com>
- <20261214150734.984329-5-andre.przywara@arm.com>
+In-Reply-To: <20261214151910.16693-3-jszhang@kernel.org>
+References: <20261214151910.16693-1-jszhang@kernel.org>
+ <20261214151910.16693-3-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,280 +61,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:56:13 +0000
+Date: Mon, 14 Dec 2026 15:57:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] firmware: smccc: lfa: leak in activate_pending_components()
-  on partial OOM
-- [Medium] firmware: smccc: lfa: skip cleanup work on
-  add_new_fw_components() failure
-- [Medium] firmware: smccc: lfa: data race on comp->activation_pending
-  across sysfs and notify
-- [Medium] firmware: smccc: lfa: pending_version_show() suppresses
-  KOBJ_CHANGE uevents
-- [Medium] firmware: smccc: lfa: race across prime_fw_component() and
-  activate
-- [Low] firmware: smccc: lfa: unused activate_pending_components() when
-  !CONFIG_ACPI
-- [Low] firmware: smccc: lfa: unsynchronized data race and TOCTOU on
-  comp->auto_activate
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] reset: sl2610_reset_assert() returns -ENOTSUPP on shared
+  pulse lines
 --
 
-commit 3b87f091d00901abc48df38d7a63296e3729a477
-Author: Andre Przywara <andre.przywara@arm.com>
+commit 81e724acaaf7cf2ea4417338ad86671c0c5ee03d
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-firmware: smccc: lfa: Add auto_activate sysfs file
+reset: add Synaptics SL2610 reset controller support
 
-This patch adds a per-component auto_activate sysfs attribute (defaulting to
-false) and gates automatic firmware activation in
-activate_pending_components() on that flag.
+This commit adds a reset controller driver for Synaptics SL2610 SoC and
+MCU system controllers, supporting both pulse resets and sticky
+assert/deassert resets via the parent syscon regmap.
 
-> diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa=
-_fw.c
-> index 49a380fdf7111..067747c3a320c 100644
-> --- a/drivers/firmware/smccc/lfa_fw.c
-> +++ b/drivers/firmware/smccc/lfa_fw.c
+> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+> new file mode 100644
+> index 0000000000000..c5b65a176d5b8
+> --- /dev/null
+> +++ b/drivers/reset/reset-sl2610.c
 
 [ ... ]
 
-> @@ -858,6 +861,28 @@ static ssize_t cancel_store(struct kobject *kobj, st=
-ruct kobj_attribute *attr,
->  	return count;
->  }
-> =20
-> +static ssize_t auto_activate_store(struct kobject *kobj,
-> +				   struct kobj_attribute *attr,
-> +				   const char *buf, size_t count)
+> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+> +			       unsigned long id)
 > +{
-> +	struct fw_component *comp =3D kobj_to_fw_component(kobj);
-> +	int ret;
+> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
 > +
-> +	ret =3D kstrtobool(buf, &comp->auto_activate);
-> +	if (ret)
-> +		return ret;
+> +	if (!cfg->sticky)
+> +		return -ENOTSUPP;
 > +
-> +	return count;
+> +	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
 > +}
 > +
-> +static ssize_t auto_activate_show(struct kobject *kobj,
-> +				  struct kobj_attribute *attr, char *buf)
+> +static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
+> +				 unsigned long id)
 > +{
-> +	struct fw_component *comp =3D kobj_to_fw_component(kobj);
+> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
 > +
-> +	return sysfs_emit(buf, "%d\n", comp->auto_activate);
+> +	if (!cfg->sticky)
+> +		return 0;
+> +
+> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
 > +}
 
-[Severity: Low]
-Can concurrent sysfs writes to auto_activate race with auto_activate_show()
-and activate_pending_components()?
-
-auto_activate_store() passes &comp->auto_activate directly to kstrtobool()
-without locking or WRITE_ONCE(), while auto_activate_show() and
-activate_pending_components() read comp->auto_activate with plain loads.
-This causes a data race under KCSAN.
-
-In addition, activate_pending_components() checks comp->auto_activate once
-under locks to decide whether to queue the component, then re-reads it
-unlocked after sending KOBJ_CHANGE.  A component queued only to emit the
-uevent can therefore still be activated if userspace flips auto_activate
-right after the uevent.  Parsing into a local bool with WRITE_ONCE()/
-READ_ONCE() and snapshotting the flag alongside need_uevent would avoid bot=
-h.
-
-[ ... ]
-
-> @@ -901,11 +927,11 @@ static void clean_fw_components_tree(void)
-> =20
->  /*
->   * Iterate over all FW components and trigger activation of all activati=
-ble and
-> - * pending components.
-> - * Since we would need to re-enumerate the list of all components after a
-> - * successful activation, and this could trigger infinite loops if a fir=
-mware
-> - * component still appears as pending, we create an array of update cand=
-idates
-> - * first, then activate each one of them.
-> + * pending components, but only if automatic activation for that compone=
-nt is
-> + * allowed. Since we would need to re-enumerate the list of all componen=
-ts
-> + * after a successful activation, and this could trigger infinite loops =
-if a
-> + * firmware component still appears as pending, we create an array of up=
-date
-> + * candidates first, then activate each one of them.
->   */
->  static void activate_pending_components(void)
->  {
-
-[Severity: Low]
-Does activate_pending_components() trigger an unused-function build failure
-when CONFIG_ACPI is disabled?
-
-ARM_LFA in drivers/firmware/smccc/Kconfig does not depend on ACPI, and at
-this commit the only caller of activate_pending_components() is
-lfa_acpi_notify_handler() inside #ifdef CONFIG_ACPI.  Building this commit
-with CONFIG_ACPI=3Dn and CONFIG_WERROR=3Dy fails, breaking git bisect.  Lat=
-er
-in this series, commit "firmware: smccc: lfa: Register DT interrupt" adds an
-unconditional caller and resolves the build error.
-
 [Severity: Medium]
-Can activate_pending_components() leak all_comps or need_uevent on a partial
-allocation failure?
+Does returning -ENOTSUPP from sl2610_reset_assert() for non-sticky lines
+break shared reset consumers?
 
-drivers/firmware/smccc/lfa_fw.c:activate_pending_components() {
-	...
-	all_comps =3D kmalloc_array(list_count_nodes(&lfa_kset->list),
-				  sizeof(*all_comps), GFP_NOWAIT);
-	need_uevent =3D kmalloc_array(list_count_nodes(&lfa_kset->list),
-				    sizeof(bool), GFP_NOWAIT);
-	if (!all_comps || !need_uevent) {
-		spin_unlock(&lfa_kset->list_lock);
-		up_read(&smc_lock);
-		pr_warn("automatic activation failed: -ENOMEM\n");
-		return;
-	}
-	...
-}
+sl2610_reset_deassert() returns 0 for pulse lines, so acquiring a shared
+deasserted reset leaves deassert_count at 1.  __reset_control_assert()
+only treats a NULL ops->assert as a shared no-op, so here it decrements
+rstc->deassert_count to 0 and returns -ENOTSUPP without rolling it back.
 
-If one GFP_NOWAIT allocation succeeds and the other returns NULL under memo=
-ry
-pressure, the error path returns without freeing the buffer that succeeded.
-Calling kfree() on both pointers before returning avoids the leak.
+For a shared consumer like dw_wdt on RST_SOC_APBWDT, dw_wdt_suspend()
+fails suspend with -ENOTSUPP, and a later suspend retry or driver unbind
+via devm_reset_control_release_deasserted() hits
+WARN_ON(atomic_read(&rstc->deassert_count) =3D=3D 0).
 
-[ ... ]
-
-> @@ -941,10 +967,12 @@ static void activate_pending_components(void)
->  		ret =3D _update_fw_component_pending(comp);
->  		if (!ret && comp->activation_capable &&
->  		    comp->activation_pending) {
-> -			kobject_get(&comp->kobj);
-> -			all_comps[nr_comps] =3D comp;
-> -			need_uevent[nr_comps] =3D !before;
-> -			nr_comps++;
-> +			if (!before || comp->auto_activate) {
-> +				kobject_get(&comp->kobj);
-> +				all_comps[nr_comps] =3D comp;
-> +				need_uevent[nr_comps] =3D !before;
-> +				nr_comps++;
-> +			}
->  		}
->  	}
->  	spin_unlock(&lfa_kset->list_lock);
-
-[Severity: Medium]
-Can concurrent reads of activation_pending or pending_version race with
-activate_pending_components() and firmware activation on
-comp->activation_pending?
-
-CPU0                                CPU1
-pending_version_show()              activate_fw_component()
-  down_read(&smc_lock)
-  arm_smccc_1_2_invoke(...)
-    /* pending still true */
-  up_read(&smc_lock)
-                                      down_write(&smc_lock)
-                                      update_fw_components()
-                                        comp->activation_pending =3D false
-                                      up_write(&smc_lock)
-  comp->activation_pending =3D true   <-- overwrites cleared state
-
-pending_version_show() updates comp->activation_pending and
-comp->pending_version after releasing smc_lock, and activation_pending_show=
-()
-reads comp->activation_pending unlocked and updates it under only a shared
-read lock.  Since both sysfs files are world-readable (mode 0444), concurre=
-nt
-reads can trigger KCSAN data races, lose KOBJ_CHANGE transitions, or leave a
-stale activation_pending value cached after activation completes.
-
-[Severity: Medium]
-Can reading /sys/firmware/lfa/<UUID>/pending_version suppress the
-KOBJ_CHANGE uevent for a newly staged firmware update?
-
-drivers/firmware/smccc/lfa_fw.c:pending_version_show() {
-	...
-	up_read(&smc_lock);
-	if (regs.a0 =3D=3D LFA_SUCCESS) {
-		comp->activation_pending =3D !!(regs.a3 & BIT(1));
-	...
-}
-
-Because pending_version is mode 0444 and updates comp->activation_pending
-without emitting KOBJ_CHANGE, any unprivileged read after firmware stages an
-update flips activation_pending to true.  When activate_pending_components()
-later runs with auto_activate left at its new default of false, before is
-already true, so (!before || comp->auto_activate) evaluates to false and
-daemons listening for KOBJ_CHANGE never receive the notification.
-
-[ ... ]
-
-> @@ -956,6 +984,11 @@ static void activate_pending_components(void)
->  		if (need_uevent[i])
->  			kobject_uevent(&comp->kobj, KOBJ_CHANGE);
-> =20
-> +		if (!comp->auto_activate) {
-> +			kobject_put(&comp->kobj);
-> +			continue;
-> +		}
-> +
->  		ret =3D prime_fw_component(comp);
->  		if (ret) {
->  			pr_warn("LFA: LFA_PRIME failed for component %s\n",
-
-[Severity: Medium]
-Can concurrent calls to activate_pending_components() or activate_store()
-interleave across prime_fw_component() and activate_fw_component() on the
-same component?
-
-CPU0                                CPU1
-activate_pending_components()       activate_store()
-  prime_fw_component(comp)
-    down_read(&smc_lock)
-    arm_smccc_1_2_invoke(PRIME)
-    up_read(&smc_lock)
-                                      prime_fw_component(comp)
-                                        ...
-                                        /* timeout or error */
-                                        lfa_cancel(comp)  <-- cancels CPU0
-  activate_fw_component(comp)
-
-kacpi_notify_wq uses WQ_PERCPU, so back-to-back ACPI 0x80 notifications can
-also run activate_pending_components() concurrently on multiple CPUs, and
-neither path holds a mutex across the prime-and-activate sequence.  Because
-smc_lock is dropped between retries and between prime and activate, a
-concurrent caller that fails or times out can cancel an in-flight primed
-activation, or two callers can activate the same component back-to-back.
-
-[Severity: Medium]
-Does update_fw_components() leave invalidated component directories orphaned
-in sysfs when add_new_fw_components() fails?
-
-drivers/firmware/smccc/lfa_fw.c:update_fw_components() {
-	...
-	remove_items =3D update_existing_fw_components(&new_list, uuids, kset);
-
-	ret =3D add_new_fw_components(&new_list, uuids, kset);
-	kfree(uuids);
-	if (ret)
-		return ret;
-	...
-	if (remove_items)
-		queue_work(fw_comps_update_wq, &fw_comps_update_work);
-	...
-}
-
-After activate_fw_component() succeeds, update_existing_fw_components() mar=
-ks
-removed components with fw_seq_id =3D -1 and sets remove_items to true.  If
-add_new_fw_components() then fails, the early return skips queueing
-fw_comps_update_work, and activate_fw_component() only logs the error and
-returns 0, leaving stale sysfs directories that return -ENODEV until driver
-removal or a future inventory update removes another component.
+Since ops->assert does not know whether the reset is shared, either
+__reset_control_assert() needs to treat -ENOTSUPP from ops->assert as 0
+for shared resets, or pulse lines need a separate controller without
+ops->assert.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150734.9843=
-29-1-andre.przywara@arm.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214151910.1669=
+3-1-jszhang@kernel.org?part=3D2
