@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234417;
-	b=ya72PYClE49n2okPT+DCdzVgQlJfkZxYEFC6f5UXhVa5vD3yrKldKkO3m9NASKi0dCHz
-	 ePOQHXEhMePJt1MiRcV1nQYqAIgaQricZl9gWVId9+XobiAbf4kJDaS9zGAr/I6vkY+q0
-	 mz7RMVcFeI8lzF10jJV0KkC6zTJ6mpDE0T37N6A1Q6aXC25gC1ddhG805jAS0QA/g+C//
-	 nyQI5Fw1kVgz321/+5R8t5TEo/vhEP7LHgKY1JiRH4ucHnvwyxEZfJA7ewxsqTk8Pwz6f
-	 GOItY2ATqbxZWVl/78la0Y3WQlllDd3oHEPqgk3bZVHQLfL4LMRWWP5c03sJciHv3ng==
+	t=1797234429;
+	b=2HiB+BKVwdPgLQo2zfTykbMYBiD5x0JQM52CBs6DYz7e9W9qR3+Z0ulWz5VwojFJawBh
+	 a0Crxj9PWycXMdLHEPfqTg8e0GU9aWPy5NW8fBd9UqdGxTVfvSkHL9v/mi37neYMyj0FN
+	 70JdfPeHjDKYS9lezkjNA+Z59aSp3h7c4xO8p3AdO5biblhtMgtXLaLvP6fELQD704/Zg
+	 xCXFmaCmGQkM5P/ZxF581KNSJUnmeR/ASLGZYUlGBgouVgEV+PKsJbOClwgAyEH7a+dcJ
+	 nDZ07zCIWwKy9l1t2TwrZxkCWwa+lDDYDFLFGKQmF4oRm9DrCMMsi8CGdGHtGtecqaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
-	b=Z32Qdj/+HDRHkvkPignShiRn0L/zBAzh+SAY+4e9r3Sn51P+EtjhyF6AxYNd9DcNbRZO
-	 IIjYtPNmHNxvMH02ZyuxM0AqziaWNON6tDxmdl2SowPuh3TO2r9xDY2l3UT/CpjCH8UTc
-	 hVUNEAJS+11P7W3wFE3x/qYp9NQPdAMD8yat/rmToxA7N1aV4ca/S4su06xhOHxyIXnOq
-	 /7ebek+T8exQBwg1PaDa4+YyxVGDD5lHMqoFuaacevuAFO7+dhUjY9VQR3uh4nFeBL/U5
-	 s4IwauApDC0MPAtrZU4S01E8uNbR+FsXORP3FgnI27G3IXs6GJjrpH37L2hOP6vrngQ==
+	bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
+	b=E+rhpUFwJUwVkZ8ppqU0F73Y4A4wOytJf5hb1XoES4hXra6vx+e80OxJjgRka90AsoI1
+	 2Fou0Tml5Gv42TXukubU4lopt858Fla+RPTJPU/E9Gs9wAOWt4q5J77H5WOuCJMTFfYS0
+	 17L220sQ7S/MMrFln+N4OobojlauMK/cldAvOEhngECVn+K6IIbls0L2enh/BqPVzQGou
+	 zhl5nMaU0FlsWdImZguelTZ7NheJPjCDHXZb0oYDjaUo58P8vD+Si7pajro8vOst7gWf0
+	 rhkwW8rXcpf35JpfYUmCrbHj9qkTs+Lw1BK7QFxOrJz0ImcPCUq4crc9sKc50w8djOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeBX52cD;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVPnKdFr;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CE4606A329
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CE4606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD99606A33E
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD99606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeBX52cD
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1747254f8f.1
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 23:46:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVPnKdFr
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso32289175e9.0
+        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 23:47:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234416; x=1797839216; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797234428; x=1797839228; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
-        b=ZeBX52cD19WyoovBO1/TZdkGgtdSfhH+Hmp62JvMatQbxVap5RHsmD9a+uB7pvtBIi
-         UB4ajFKxh4I1FY472R32Tkg46olqMxBYwFilT4JekydHBtZsaVsSJks190MrR28Nk3xO
-         n6EIdQy/MPNAuD6dOAYxH1kLr4m+sKJmpilocKnxlZ19lnrd0gtjuyNENY4LyqNQc/1L
-         yFtYD9NEGRwWhE/E5tka0kvXsirBCPZ/O+PFixfLCtLl7n41xQO2ysgwL8K7g87vruz9
-         jjfgCpo+JM7tgJl2tvg+p96w2wxOteW4tNu4zAfcJeYNGLLMi6PVRcai7hnyO73Ciis+
-         /IlA==
+        bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
+        b=IVPnKdFrjiDHzYl/qdw8rA99zcsKX+OlU/OxgJC7N7zsEe9Nsvwn3qhczTUACliUdc
+         OVz9lD0X6acJ1LgYO8j1AkDj2n1CKzPB8Cw2oa1N1G6SrMwLxr9mSKQPmKf1oeGbMQqG
+         HRQCcGIvxGU6X1ERH9X61u5MrbQv8/RJyeosGccYB10m1AvGaP4nTNKnSwjq780mwdgd
+         cwhflvud92MrzIy5Pz1B+3iBRpflAHyx+PvbqZLVpAMTBCHlzw1X5U4drM2Bm4L1n8Cn
+         mSujjVmU6BqsLLx8vxP2PGAK+l5pW95jgo7SMLqeSNPn+jKcn1+nP31d6paEeyFOLZ/u
+         +e7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234416; x=1797839216;
+        d=1e100.net; s=20260707; t=1797234428; x=1797839228;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2YWNMSIisU6VqHQXYGeH+peVHcsTinhl2ze8QDKIRWw=;
-        b=O7m0yvZ8STkjLsk16j6/VWNKBW65vxxO9cdIyK79oCnxw7hItabPOWLi6Z/s2Epk12
-         q4I3JqutA+uH+ks7tRP2O2LzkQMrcmaiDXlIdZDgrzUImD/EyC4fcqNDBdt9p7K34A9U
-         4UxWG7Prb6XhIgFbDmrfGjfQaoGjrht3B+IUi9pw8hwV2xrQoaZgV1tZEOajioQcTmPR
-         0OafY+A0SuKR4ykmgbVj58L//RSLbrjOPPYD93zunqwuPSIIl0z2I5PyLJ+B8+F8XtSL
-         PQaPAxRC7+hhKdQUBk9uDZoEW4T+bPpB/Qzz9hDYMRwshQMuiF9MM8C7tPqBN01DU8PV
-         m3mg==
-X-Forwarded-Encrypted: i=1; AL+hErHi5LiN3SLJu+0288E1tlhtWfT4YIc+0v1tHWlsCIGs1AdHLzu8FAqUXyxa5a5tp2lmKduv4tfXEvIM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqA9Dc69nSdL4UIz4itE8Y5XmZdhMDwIXqUQpEj9up10ZLxPLr
-	exww/UpZGoufg41Y+aZXYsNw6ODlEALzKZy+GVI2GzkU3cEXQc6IC7On
-X-Gm-Gg: AZFdTZef4xsyC5u//Y54q7/OVxoiYRs6qrl6V+JbVwoahe01Vmfki0YoOvZpjJnqkfe
-	9R6eGUcQk+opioUZTsxdsEjMqOsc4iAEBFaQxpnRSeGaUB9AjhEM7mwHVThyBidOCWdmdh0ZE5y
-	z7Q6whdkpuLddfWjKXvqpXYFkY+s7n7Lr7oq4eo8G3e5kTaemW8M4a6wfh39a2NoCr/tOEAFlkv
-	cVUA67GRCIhG47ywYzCyPRnHD7p3vrC8DeenYpCfu/pntjyChfGyHCDpIWmuBbK0dcdATh2TPen
-	/eUJd4Ca5mEw7ffCNDOKe8aBbi8vQ9gJU0eFSIO5RAvlyv0H1w+rln392GpxVix4oPSaK3Ij122
-	OB5tBWIF3eF/YaRRjC0wL+YJyUnxC06BBsr7ZpxM/AjjWrvi/QYxrkh6t8bLoE+vJtM51YzQwL1
-	83RDaFCQ6Caa47jLpaE6CIKBUDQPTfYL6Hu7ElHJ0tOTazUmQsZyauMpz9IrSi62OBB+24nFfxZ
-	j2U7JzOL28AT5X+XYttH7YFCTUVi2JO5niwwUJUHEP1WAkNVBjkvJ23pHpgYmk9voyjxAFVRSLu
-	lubs7EeZLuqBTQpE+s0oiCRg26WRXr9rUokU+TLhue445gQSgeG2KCdWBrPDVAA7nXx8s7cG4hM
-	kcaLE2AFPwock7mJDZ5/pNsfDIkfJfUzkYgLVMLXQiAk0d6J0zUicmecD95Ru2n/2iRGnfzSEEd
-	taPm1QDM8fnb/5TUoo
-X-Received: by 2002:a05:6000:2995:20b0:4b2:1d92:211b with SMTP id ffacd0b85a97d-4e4b56192c9mr9157256f8f.17.1797234415594;
-        Sun, 13 Dec 2026 23:46:55 -0800 (PST)
+        bh=cqaVX7a5vBOAV6aP9ELJ6itcztj7RIrLNccWo3YgYyM=;
+        b=du1/ng63SjXP+k6jNt9myD4IlaYAOJuvmVnRH1cz83qTvZxvl+0d34bb0PKU4JlNYI
+         zsTBb+hjbC61MHAqropjpcauTirG6xDzFtVattDOjIpsvrM0LiZWEW9dNe8AEeRB/hs1
+         Me5VjucvFopJ030Vq27VfCFYIaLNK7hLEGedSYEVg4D18cNXULSQ6hIJQruOAe4gFTvf
+         bAg6xyo2OIG1o7zsz4tVzI1lvMC9saSHWKlZUk+TKyckI7KfBfAy3tG0TFuofDWCU3IT
+         z22yyULxdaDBDLQlT+R2I5kHIp03/bkBjC8W3hDSITggpzJ4zeb4dbb4NM4tmtKrEk7L
+         nXrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZEAJDslkhQXxsMAEt+L100B/RY5P7DJtG3lWoiQ9XdEpSNnvkUrsfvtO5T/Yoher3lalusRQ3uIXI@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ji8MQNI21dA6RkWjbqpdV94YpPnkJ59nN44Lx4cHLzNMuW2+V
+	Z+s18ETquUS0zrhksUALZbdcHItPB7/QFIP9xcMZTdAOZAmkcT5q334d
+X-Gm-Gg: AZFdTZc/umqeLj/Whhd9ctsJ/QTbsvsxtShX1pL+CZ88W5D/tOHzc+cJvD3DRDaEo4C
+	8iHmzuyKgNrICKu0gjcL2XS19dDfWpeZa5AIW6BjwcW1dNokCTJ9Ypvfnm+PX6P1v77R1BiLudB
+	gvXX3hy40UOS34zQzKs5J0fLAr9xFXgO2CNbToBFQEO5wh8Vf0eTLPKeTpMkijC+P5s+py5tv5p
+	MD0fwsIhXnx7uyIP/rzSpauxM0CvULrV2YxMk4556ZDf38WdVPsAv2OSflsyUTbFnyJd0GtqYTv
+	59srPsSyL8xsRkxDuwJaHxos2s4CmuXcJIpvrMyEv6Nk5xMymCNdImYuETVbmQ84HhYUvsvJLy5
+	8Lt2bQYUuU2X3EoWfhQCJ7cCM4CHksODFN9/gabvosaeaOBrIg+rGGrlLbj/1Uau56tR3PAOLpR
+	asybhBi1cYuUtr6m6df0atV4Qv74c2pUIB6+JrHlrlfQmYrGNyPRZ884Ea9v8uIjZ8Z3upi9G1r
+	w3StdA5b36HV+WaD57+hzjgYQLga0wQ8X1PF86QCZeAS+ajc4l53XrCzSJMlMFkO6sEzjrxRz8U
+	XZwWWy/mn09/kZKZFDqXw9MpLkVlMxwdDhwlYH7DdbRN+x5Vfu/YQUxZ5sUJa/nV21Xz11RKt5s
+	j5zZqgfL2eJ/0ZYDGsO0/Y9l9zU7u4XHZ2WjdRnn5qF7xcDecjG4ayeN8QCCbjDDiyx3sHTo6uT
+	lMAPT7nVXXIcFLXRLj
+X-Received: by 2002:a05:600c:4e89:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bc368a6145mr93517895e9.28.1797234427681;
+        Sun, 13 Dec 2026 23:47:07 -0800 (PST)
 Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97cfsm8417955f8f.27.2026.12.13.23.46.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm220062245e9.15.2026.12.13.23.47.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:46:55 -0800 (PST)
+        Sun, 13 Dec 2026 23:47:07 -0800 (PST)
 From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	krzk@kernel.org,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-clk@vger.kernel.org,
+To: Linus Walleij <linusw@kernel.org>
+Cc: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Mon, 14 Dec 2026 07:46:54 +0000
-Message-ID: <20261214074654.1277033-1-ghahramani.navid@gmail.com>
+	linux-kernel@vger.kernel.org,
+	arnd@arndb.de,
+	linux@armlinux.org.uk,
+	robh@kernel.org,
+	krzk@kernel.org
+Subject: Re: [PATCH 09/24] gpio: Add ZTE ZX279128S GPIO driver
+Date: Mon, 14 Dec 2026 07:47:06 +0000
+Message-ID: <20261214074706.1277649-1-ghahramani.navid@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-5-ghahramani.navid@gmail.com> <P2sItgLkRqGZa4OOeZAnJw@gmail.com>
+In-Reply-To: <CAD++jL=TeOkPDq+xwGdUHdvJx31VtvGR9X53wJS0r0J9s2yLqw@mail.gmail.com>
+References: <20261010130024.177503-1-ghahramani.navid@gmail.com> <20261010130024.177503-10-ghahramani.navid@gmail.com> <aV_PM_GzRW6aLmK6NF7ttw@gmail.com> <CAD++jL=TeOkPDq+xwGdUHdvJx31VtvGR9X53wJS0r0J9s2yLqw@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,28 +107,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Stefan,
+Hi Linus, Stefan,
 
-I tested the LSP0 timer2 resets on the H3600 with the v7.4-rc1
-console-only RAM image. Timer2 is not used, and its control and load
-registers read 0 and 0xffffffff. I wrote 0x22 and 0x12345678 into them
-as markers, so a reset would show.
+The interrupt registers of the old zx GPIO driver work on the
+zx279128s. I tested it on my H3600 on v7.4-rc1, booted from RAM.
 
-Clearing bit 3 at LSP0 offset 0x0c reset the register side: control
-went back to 0 and load to 0xffffffff. Then I started the timer and
-cleared bit 4. Control, load and enable kept their values, but the
-counter went to 0xffffffff and stayed there until bit 4 was set again.
+First by hand on all banks. With a level interrupt armed that matches
+the current level of a line, its bit shows up in MIS at 0x30 and the
+GIC sees the bank's interrupt pending. Banks 0 to 3 are GIC SPI 14 to
+17, one interrupt per bank. Writing the bit to IC at 0x34 clears both.
+Banks 4 and 5 read as zero and ignore writes, so they do not seem to
+exist on this chip.
 
-For comparison, clearing the timer work-clock gate, bit 1, froze the
-current count and resumed from that count when re-enabled. It did not
-reset it to 0xffffffff. So bits 3 and 4 look like two resets, one for
-the registers and one for the counter, and not like two more clock
-gates. All changed words were restored after the experiment.
+Then I ported the irq_chip part of gpio-zx.c onto the gpio-generic
+based driver, as an immutable irq_chip with the interrupt optional in
+the binding. With gpio-keys on interrupts instead of polling, the WPS
+and LED buttons on bank 0 and the Wi-Fi button on bank 3 each gave one
+press and one release event.
 
-I am still looking at the other unnamed LSP bits and will not give them
-names until I know what they do. Once I know which reset bits belong to
-which device, the lsp0crpm and lsp1crpm bindings get #reset-cells and
-the reset IDs.
+That will be in the GPIO series after the base series, so the next
+version of the GPIO driver keeps gpio-generic and adds the interrupts
+on top.
 
 Best regards,
 Navid
