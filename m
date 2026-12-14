@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250254;
-	b=O4UyXdczWod0wAXcRgmALaxAh5urqC5aOv63dO0NaFkdFE/L0LNfUtFLtD77XCN6Tdo+
-	 MTDUt4jft6JC92ZgeMgBaWRzZeTS5uzc6BPQoVjxMcnVPfO2rS/p0p5m52RPxD39atkGS
-	 /foKt/2GXnqXEl0cS4+syrU13jIjziLARvXAAzI3oFwH4+FswNt4rFTv4rY24zbDGte55
-	 zDsxKbJBOr481G9Tyzy31NE5GamSCdZ4ICaB7IIFzAYS9qz0Ln33o7Esf4AcIedj2EP3m
-	 uk5SOqRaOeIvJisPETOA8sMbd/EbV8f7p9rWoQxgtDY6c2dUjtWhya8YoJmWdDYt+xg==
+	t=1797250306;
+	b=fbB3MdJJc0BTEb2ips/j6IaqcCnKVIkNU/bv7/FdGBQtXByEzX6+n22DGsOawzeGOOlA
+	 CiJIz/6M1oKET4FMSG/GD28EDoqMAq85n13KbXjGey0jA+IdEFFLb1/Mvn2bBJ8trK9ne
+	 RBP1UV86QMiICRW16ZKYhJtiDfG/U3a+cbUOCmzhz/6zFJg3IvZI3eqVOMTlPk90KEvAq
+	 +vwSfeBR+caL5ocYVzDtMDBMSgVa1uGxqCBOZp9SQaDqfLWKDcmCiuUrlI1GoqRCl93/f
+	 ihkEAxtApUdP45occp/EzpeOs19Xaa0KiFRqEit1mOVIUlVnivgrd9bmeZ86Wz6gtSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250306;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gGqUJPOPyCEh265peTswLJl8e3dUtvf/otP1KTVeuls=;
-	b=3GJYjF3VZm3ilrVNbKLg5heHI5x6Aapj6EBHaSklggVOB3JuLdUUaaDYUaUlucdZ5rzk
-	 7l9WWmESFhxM/98fj4bbXnjLyUMD7rCDM7axQ3l6vduYKZZBHeg9uF2yeB5/kyXfmh97/
-	 EQYPFjB7DMnUyu3IhfYUe1rxGNkLlhuSRpi3SktbtGodhVkogSabETq2dGF+wr5uqcqte
-	 C912WASASb9XvWIwqO9ewhDVhjkiun9yXnPcboTuysS4WILFr+CAsEeRKFLiuMharndCy
-	 ICXXxxAN0p/gUqK+aS8mln9Y8HrA3r2EY6XjsUmh+oi85vktjOGKDyN0R4jSuJsmWDw==
+	bh=vbGn0dZPGn3khr9mc4m7yY5tQQB8HFQIVtct3rX+fLI=;
+	b=KIdAqXHpILKrzAMfcE2daLuCxSSiFLGC5EK00cPTNG84+xK/zgUUmGnDmxZR7iU4KEdJ
+	 cbm4iCbgqQboc0ybMKOweHNFnnDB66bz0GBnWPf8w9lpW9HBCNhw3OVu32OgFiI+q2cun
+	 K4roL5w7xyoTl5YBa10vdklkLFDWBkCmfG3L2aPdCyabbL5D8CwCU2BsGrGC8y7fH0O1T
+	 UO8+mY2Z9Y4dfPzucaSsS1hBYv6uAh46toCH5WggTzqbwiTiRnoVIQR8MJMLSZDiB8Hr2
+	 OYaK79ytywGSvvyNVEbrR45b2b4LjSvn+0/49zw3ZeqKKg+K1kk6Mg7OEg73dbnKyZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gmv/EUAe";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIrbUIR3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B739606A6AA
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6F5606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmv/EUAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CF31F00936;
-	Mon, 14 Dec 2026 12:10:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIrbUIR3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7021F00936;
+	Mon, 14 Dec 2026 12:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250253;
-	bh=gGqUJPOPyCEh265peTswLJl8e3dUtvf/otP1KTVeuls=;
+	s=k20260515; t=1797250306;
+	bh=vbGn0dZPGn3khr9mc4m7yY5tQQB8HFQIVtct3rX+fLI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gmv/EUAeIoc+89kPRsGiCOwDdfhIY36ZitTJs34/uJEDbqmFzssaG6IMrg++sf+dX
-	 QIomUF+1CU3cMC/iSRIt+ofouudGIO/D7E8S5/yxFEQIld77dqxvg3I4SadLkdMvXx
-	 ZtsJM+0AHkymsGw5hx8tAfpIpo2yp8bLhdOu0ktS+/Qd8IMbVIasvpEbGB/HS8DKI2
-	 f0AfancFStWVCt3Rncv8oKNQC3nAcgxKlKzBx4nidr+9Ndj0j+AjQ4dGBk/TG4uGOw
-	 7sHU+EydfFJRyp211C8HcM1/6c5aw57J2nrhC10LKd0KYp0HJbqmlBQ+saJZjdGjvS
-	 4kTZAbXVOcMrw==
-Message-ID: <sashiko-outbox-268512@kernel.org>
+	b=BIrbUIR3HplcLfdHYjlnUVP+DfPT/nlIlCv5tJO5dHsisluxGSAtvVdMIbeZbdWLu
+	 V6HZbg8hvEaCq41jkEOrBtAGbfaTgcKUHM2eV3gDFtHuh8JDaPmJhx86wUrO0/iJA6
+	 yXqKUgk4yEPFRJZ5AKsXIQTN/AoHZSaZ+cWQZQEUHbpMTYURVR1C5nwfx1UP9sKoyu
+	 vJK9b1qqeL/lhi0v4Er5L8r2tFUPrLEMfOnYyN/yWqAkkdIb9SYX8M19A0shPG6HEK
+	 VlTz4pYn/8B8AyycxIaOfE0a9VX2XvfDBfUCOQ1JYlHK7AN3tjoYwb02DqqAqfLQ3E
+	 4xyUfKZQnHYzA==
+Message-ID: <sashiko-outbox-268514@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: interrupt-controller: Add MediaTek
- VDisp IRQ Crossbar
+Subject: Re: [PATCH v2 2/2] irqchip: Add support for the MediaTek VDisp
+ Interrupt Crossbar
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214115902.1974147-2-angelogioacchino.delregno@collabora.com>
+In-Reply-To: <20261214115902.1974147-3-angelogioacchino.delregno@collabora.com>
 References: <20261214115902.1974147-1-angelogioacchino.delregno@collabora.com>
- <20261214115902.1974147-2-angelogioacchino.delregno@collabora.com>
+ <20261214115902.1974147-3-angelogioacchino.delregno@collabora.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,123 +61,246 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 12:10:53 +0000
+Date: Mon, 14 Dec 2026 12:11:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Medium] dt-bindings: mediatek,mt8196-vdisp-irq omits parent interrupt
-  line mapping
-- [Medium] dt-bindings: mediatek,mt8196-vdisp-irq omits required
-  power-domains property
-- [Low] dt-bindings: mediatek,mt8196-vdisp-irq leaves #interrupt-cells
-  undocumented
+- [High] irqchip/mtk-vdisp: mismatched hwirq namespaces corrupt domain
+  revmap
+- [High] irqchip/mtk-vdisp: missing parent GICv3 flags and shutdown on
+  irq_chip
+- [High] irqchip/mtk-vdisp: use-after-free on unbind or module unload
+- [High] irqchip/mtk-vdisp: runtime PM enabled with zero usage count in
+  probe
+- [High] irqchip/mtk-vdisp: syscore PM accesses unpowered MMIO and skips
+  s2idle
+- [Medium] irqchip/mtk-vdisp: signed left shift overflow in
+  irq_mtk_vdisp_resume()
+- [Medium] irqchip/mtk-vdisp: unchecked device_get_match_data() in
+  irq_mtk_vdisp_probe()
+- [Low] irqchip/mtk-vdisp: missing -EPROBE_DEFER when parent domain is
+  absent
+- [Low] irqchip/mtk-vdisp: register offset multiplies by SLOTS_PER_REG
 --
 
-commit 9a332b4bffbf018f3fc9f78d894a1c07b7a1ac10
+commit e66c08ef538f9858118a58fe59d1476603abdc20
 Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-dt-bindings: interrupt-controller: Add MediaTek VDisp IRQ Crossbar
+irqchip: Add support for the MediaTek VDisp Interrupt Crossbar
 
-This commit adds a Device Tree binding schema for the MediaTek VDisp
-Interrupt Crossbar on MT8196, which routes multimedia hardware interrupts to
-the main interrupt controller.
+This commit adds a hierarchical irqchip driver for the MediaTek VDisp
+interrupt crossbar, initially supporting MT8196, to route multimedia
+subsystem peripheral interrupts to parent GIC SPI lines.
 
-> diff --git a/Documentation/devicetree/bindings/interrupt-controller/media=
-tek,mt8196-vdisp-irq.yaml b/Documentation/devicetree/bindings/interrupt-con=
-troller/mediatek,mt8196-vdisp-irq.yaml
+> diff --git a/drivers/irqchip/irq-mtk-vdisp.c b/drivers/irqchip/irq-mtk-vd=
+isp.c
 > new file mode 100644
-> index 0000000000000..c41f8ed5efb6d
+> index 0000000000000..619a1f4fc9bfb
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8=
-196-vdisp-irq.yaml
-> @@ -0,0 +1,55 @@
+> +++ b/drivers/irqchip/irq-mtk-vdisp.c
+> @@ -0,0 +1,398 @@
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: mediatek,mt8196-vdisp-irq
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  '#interrupt-cells':
-> +    const: 2
+> +static void irq_mtk_vdisp_program_hw_slot(struct irq_mtk_vdisp *vdisp,
+> +					  int irq_slot, u32 src_id)
+> +{
+> +	unsigned int bit =3D (irq_slot % SLOTS_PER_REG) * BITS_PER_SLOT;
+> +	unsigned int reg =3D irq_slot / SLOTS_PER_REG;
+> +	unsigned int offset =3D reg * SLOTS_PER_REG;
 
 [Severity: Low]
-Should '#interrupt-cells' document the meaning of both specifier cells?
+Should offset multiply reg by 4 (or sizeof(u32)) rather than SLOTS_PER_REG?
+SLOTS_PER_REG happens to equal 4 on MT8196, but it counts slots per register
+rather than register stride, and irq_mtk_vdisp_resume() and
+irq_mtk_vdisp_domain_init() already use i * 4.
 
-For a crossbar, a 2-cell specifier is not self-evident because other mux
-bindings use cell 1 for either trigger flags or an output channel index.
+[ ... ]
 
-In commit "irqchip: Add support for the MediaTek VDisp Interrupt Crossbar",
-irq_mtk_vdisp_domain_alloc() expects cell 0 to be the 8-bit hardware source=
- ID
-(1..255, rejecting 0 as unrouted) and cell 1 to be standard IRQ trigger fla=
-gs.
-Documenting both cells and the valid source ID range avoids ABI ambiguity.
+> +static struct irq_chip mtk_vdisp_irqchip =3D {
+> +	.name		=3D "mediatek-vdisp",
+> +	.irq_startup	=3D irq_chip_startup_parent,
+> +	.irq_mask	=3D irq_chip_mask_parent,
+> +	.irq_unmask	=3D irq_chip_unmask_parent,
+> +	.irq_eoi	=3D irq_chip_eoi_parent,
+> +	.irq_retrigger	=3D irq_chip_retrigger_hierarchy,
+> +	.irq_set_type	=3D irq_chip_set_type_parent,
+> +	.irq_set_affinity =3D IS_ENABLED(CONFIG_SMP) ? irq_chip_set_affinity_pa=
+rent : NULL,
+> +};
+
+[Severity: High]
+Does mtk_vdisp_irqchip need the parent GICv3 chip flags and an irq_shutdown
+callback?
+
+Genirq checks irq_chip->flags only on the top-level chip, never on parent
+chips.  Without IRQCHIP_SET_TYPE_MASKED, __irq_set_trigger() calls
+gic_set_type() -> gic_configure_irq() to write GICD_ICFGR while the SPI is
+still enabled.
+
+Without IRQCHIP_MASK_ON_SUSPEND, suspend_device_irq() leaves non-wakeup GIC
+SPIs unmasked in hardware across suspend and early resume.  Without
+IRQCHIP_SKIP_SET_WAKE (or .irq_set_wake), enable_irq_wake() fails with
+-ENXIO.  Pairing .irq_startup with .irq_shutdown =3D irq_chip_shutdown_pare=
+nt
+also avoids asymmetric shutdown behavior when a parent implements it.
 
 > +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupt-controller
-> +  - '#interrupt-cells'
+> +static int irq_mtk_vdisp_domain_translate(struct irq_domain *d, struct i=
+rq_fwspec *fwspec,
+> +					  unsigned long *out_hwirq, unsigned int *out_type)
+> +{
+> +	/* Only SPI supported, PPIs cannot be routed by crossbar */
+> +	if (fwspec->param_count =3D=3D 3 && fwspec->param[0] !=3D GIC_SPI)
+> +		return -EINVAL;
 > +
-> +additionalProperties: false
+> +	return irq_domain_translate_twothreecell(d, fwspec, out_hwirq, out_type=
+);
+> +}
+> +
+> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigne=
+d int virq,
+> +				      unsigned int nr_irqs, void *arg)
+> +{
+
+[ ... ]
+
+> +	ret =3D irq_domain_set_hwirq_and_chip(domain, virq, slot_idx,
+> +					    &mtk_vdisp_irqchip, vdisp);
+
+[Severity: High]
+Does passing slot_idx to irq_domain_set_hwirq_and_chip() corrupt the domain
+revmap?
+
+irq_mtk_vdisp_domain_translate() returns hw_src_id (1..255) as out_hwirq,
+which irq_create_fwspec_mapping() passes to irq_find_mapping().  Storing
+slot_idx (0..25) in data->hwirq causes irq_domain_insert_irq() to key
+domain->revmap_tree by slot_idx instead of hw_src_id.
+
+If slot 1 is assigned to hw_src_id 50, a later consumer requesting hw_src_id
+1 will hit irq_find_mapping(domain, 1) and silently receive the virq wired
+to source 50.  Mapping the same hw_src_id twice also misses the revmap and
+allocates a duplicate crossbar slot, and an invalid hw_src_id of 0 hits slot
+0 once occupied, bypassing the validation in alloc().
+
+Recording hw_src_id in irq_domain_set_hwirq_and_chip(), validating source ID
+bounds in translate(), deriving slot_idx from data->parent_data->hwirq (or
+chip_data) in irq_mtk_vdisp_domain_free(), and setting domain_info.hwirq_max
+to the source ID space rather than hwdata->num_irqs keeps both sides in the
+same namespace.
+
+[ ... ]
+
+> +		for (unsigned int j =3D 0; j < num_reg_slots; j++) {
+> +			struct irq_mtk_vdisp_slot *slot =3D &vdisp->slots[base_reg_slot + j];
+> +
+> +			if (slot->in_use)
+> +				val |=3D slot->hw_src_id << (j * BITS_PER_SLOT);
+> +		}
 
 [Severity: Medium]
-Does omitting power-domains with additionalProperties: false break runtime =
-PM
-for the crossbar?
+Can this shift overflow a signed int when j =3D=3D 3 and hw_src_id >=3D 128?
 
-In commit "irqchip: Add support for the MediaTek VDisp Interrupt Crossbar",
-irq_mtk_vdisp_probe() calls devm_pm_runtime_set_active_enabled() to keep the
-crossbar registers accessible, and irq_mtk_vdisp_resume() notes that cutting
-power resets them to defaults.
+slot->hw_src_id is a u8, which promotes to signed int before shifting left
+by 24 bits.  Valid source IDs up to REG_SLOT_MASK (255) shift a 1 into bit
+31, triggering undefined behavior and a UBSAN shift-out-of-bounds warning
+during resume.  Casting slot->hw_src_id to u32 before shifting avoids this.
 
-Because MT8196 display and multimedia power domains are switchable, a DTS n=
-ode
-without power-domains will not attach a genpd in genpd_dev_pm_attach(), so
-genpd_power_off() can power down the domain.  Meanwhile, a DTS node that
-declares power-domains will fail dtbs_check.
+[ ... ]
 
-Adding power-domains to the schema (and clocks if the crossbar MMIO block a=
-lso
-requires a gated clock) would match the driver's runtime PM design.
+> +	vdisp->syscore.ops =3D &irq_mtk_vdisp_syscore_ops;
+> +	vdisp->syscore.data =3D vdisp;
+> +	register_syscore(&vdisp->syscore);
+
+[Severity: High]
+Can registering syscore ops instead of noirq dev_pm_ops access unpowered
+registers and break suspend-to-idle?
+
+During PM_SUSPEND_TO_IDLE, suspend_enter() skips syscore_suspend() and
+syscore_resume() while still running dpm_suspend_noirq() and
+dpm_resume_noirq(), leaving the crossbar un-restored if VDISP power is cut.
+
+During suspend-to-RAM with a switchable genpd domain, dpm_suspend_noirq()
+powers off the domain before syscore_suspend() runs and dpm_resume_noirq()
+powers it back on only after syscore_resume() finishes, so both syscore
+callbacks write MMIO while the block is powered down.  Using
+NOIRQ_SYSTEM_SLEEP_PM_OPS on the platform driver covers both s2idle and
+genpd ordering.
+
+[ ... ]
+
+> +	domain_info.parent =3D irq_find_host(parent_node);
+> +	of_node_put(parent_node);
+> +	if (!domain_info.parent)
+> +		return dev_err_probe(dev, -ENODEV, "Cannot find IRQ parent domain\n");
+
+[Severity: Low]
+Should this return -EPROBE_DEFER instead of -ENODEV when irq_find_host()
+returns NULL?  If the parent DT node exists but its controller has not
+registered its domain yet, -ENODEV permanently aborts probing instead of
+retrying later.
 
 > +
-> +examples:
-> +  - |
-> +    interrupt-controller@3e800000 {
-> +        compatible =3D "mediatek,mt8196-vdisp-irq";
-> +        reg =3D <0x3e800000 0x100>;
-> +        interrupt-parent =3D <&gic>;
-> +        interrupt-controller;
-> +        #interrupt-cells =3D <2>;
-> +    };
+> +	hwdata =3D device_get_match_data(dev);
+> +	vdisp =3D devm_kzalloc(dev, struct_size(vdisp, slots, hwdata->num_irqs)=
+, GFP_KERNEL);
 
 [Severity: Medium]
-Can this binding describe which parent GIC SPI lines are wired to the cross=
-bar
-outputs?
+Can hwdata be NULL here?  If the driver is bound via driver_override to an
+OF platform device whose compatible string is not in
+irq_mtk_vdisp_of_match, device_get_match_data() returns NULL and
+hwdata->num_irqs causes a NULL pointer dereference.
 
-The example links the crossbar to the parent GIC via interrupt-parent, but =
-the
-schema enforces additionalProperties: false without any property (such as
-interrupts, interrupt-map, or an interrupt-ranges property) describing the
-upstream parent interrupt lines.
+[ ... ]
 
-Because this is an M-to-N crossbar rather than a 1:1 passthrough, omitting =
-the
-parent wiring hides GIC SPI ownership (SPIs 450 through 475 on MT8196) from=
- DT
-consumers and forces irq_mtk_vdisp_mt8196 in the companion driver to hardco=
-de
-the parent GIC SPI count and starting offset per SoC.
+> +	/* Make sure the crossbar registers are accessible */
+> +	ret =3D devm_pm_runtime_set_active_enabled(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Cannot enable Runtime PM\n");
+
+[Severity: High]
+Does devm_pm_runtime_set_active_enabled() leave the device able to runtime
+suspend immediately after probe?
+
+devm_pm_runtime_set_active_enabled() marks the device active without
+resuming parents or taking a usage reference (usage_count stays 0).  Right
+after probe returns, __driver_probe_device() calls pm_request_idle(dev),
+transitioning the device to RPM_SUSPENDED and allowing an attached genpd to
+power off while the crossbar is live.
+
+Subsequent MMIO accesses in irq_mtk_vdisp_program_hw_slot() and
+irq_mtk_vdisp_domain_exit() then run without a runtime PM reference, and
+pm_runtime_set_active() also fails with -EBUSY if a runtime-PM-enabled
+parent is suspended at probe time.  Using devm_pm_runtime_enable() with
+pm_runtime_resume_and_get() (and a matching put on teardown) keeps the
+controller powered while the domain is active.
+
+[ ... ]
+
+> +static struct platform_driver irq_mtk_vdisp_driver =3D {
+> +	.probe =3D irq_mtk_vdisp_probe,
+> +	.driver =3D {
+> +		.name =3D "irq-mtk-vdisp",
+> +		.of_match_table =3D irq_mtk_vdisp_of_match,
+> +	},
+> +};
+> +module_platform_driver(irq_mtk_vdisp_driver);
+
+[Severity: High]
+Can unbinding the device or unloading the module trigger a use-after-free?
+
+Because CONFIG_MEDIATEK_VDISP_IRQ is tristate and .suppress_bind_attrs is
+not set, unbind or rmmod triggers devm_irq_domain_remove() ->
+irq_domain_remove() while consumer IRQ mappings are still present in
+domain->revmap_tree (desc->owner is NULL and consumers do not dispose
+mappings on unbind).
+
+irq_domain_remove() warns and frees the domain, devres frees vdisp, and
+rmmod unmaps mtk_vdisp_irqchip.  Reading /proc/interrupts afterwards in
+irq_seq_show() dereferences the freed desc->irq_data.chip pointer.  Setting
+.suppress_bind_attrs =3D true and making the driver built-in (or using
+IRQCHIP_PLATFORM_DRIVER_END) prevents this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214115902.1974=
-147-1-angelogioacchino.delregno@collabora.com?part=3D1
+147-1-angelogioacchino.delregno@collabora.com?part=3D2
