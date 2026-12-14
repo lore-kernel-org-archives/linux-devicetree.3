@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242942;
-	b=5QeTYK5qwoxcwgU4e6cU4my4B0heI7nQ91uBPYali49cdXXYzbubzgpO+J66/ML70wc6
-	 CNf/P0KXa+PkYmgp5bDOpqWsMwYEeFWCUexgUfBwhcqHdfWOptYq1dXpOYiNFRphDC2sC
-	 fP1uEJe4TnPeaJ6ofCYS/YrezoMt9k6T1i1+sWiqfTYw/2cI7xoEopYakNb3ai5V1EK44
-	 imiRkojWuQ3w5y5nUEH5BGExnTfU9xvWA+8dLHBWkrAUF5NF5l5RgiShiOvdMLAFSzkH6
-	 7eP0pjuzklRNlVqeyOzq7gMQljSYdeSG+ZeXxq90JSid2ct/6ak52NZM7YUjV9ju/Vw==
+	t=1797243063;
+	b=oA7bcT5r0odfXIGcT9nNJvAKxYAnQQjsOGDzG+UvQ1tg2t5ZXtK8ZgISBKeczxee1GOc
+	 sGN+LajrtilM/9mxi9LIsZn47f35lTWPnzL9//LuL4K2xxrsWlrKL+JhtwqCdyFPZG/uM
+	 fv6Rxrv8BGwzjgokIT/UoLWBcmHBQtSrbI3IxmwUDeIaYSPvD3ApgO4XafEljE2aUv7Mb
+	 m/cgTBUFHOKpw18vQsU9E6I9xwGgjhNhvUGtz5vvWRCba0Q8JX8I61TY9kNDC4mvi7Nqg
+	 CKbAi9KYptN9cbgYH25TJ1SO4TqIXXQPN8PKAKC+i0i16oqoDcj3fNsDXUDp1Eap6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243063;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zG66yXnJuQNwoNKMIFH0X1xx2HPxbPuXlvkvTNDydaM=;
-	b=SDYU7ltPOco6deLWi8XIpRRK1ckPs55vFPCC68yzMGxMQQGXEbJXDguz2MwpsC/KsMSy
-	 a+7xziDn4+BsPYX9fNfPp/MHYfpSJhsSuTuGak/Wn4Be6Y63H6NaQeMRp+YvADvl6QBpQ
-	 PQ8MQPotlbPiLcuYYLPVAG5ZNyBSmpeDcWhzZrTrW5VnUYBEuYL56JPITAFKELIIgjQAz
-	 O9pIfy7RM8pf1n7mJgGN8sBRXJGXnpdVgyqiSfQdVVIX0e2GmHbxZsg7dtYG44qY5qdJn
-	 9CC37TcTPZVnR8blG1W0dC2SiA1za462FrBnJ0b7FVcO/XJCPczgiM+ACAfhrvSbYDw==
+	bh=IwnVqKO5Ci7KHLKDIUDgDM1t9w0QQxu/QnBRvi4Cggw=;
+	b=grSlBm66oT8byBqOIGTXfw5buEUV2fWiEBnE3C7laPE32aZZL/sZOphRjU/HKocTs2I+
+	 QCCiyn0NjEzOgrJRMOmizC/CDa2f9cTDjJ+JFM1ALoSDGH33F0T17qL0lc68TMWko8kox
+	 dW8krt4F0wKcV87wY1JBCFqkU3IfgrOZqSyjCZlF+g6PBF4PrQQltzJNCMwLAZTQNbyIY
+	 If/2ct1QPsy0irSWIIkr7a5kCngAKQ4VKZI/v/OajbMTlULqKJavmzn1hiBXanjgVqLKi
+	 ZpX+1PxcEBKSVIJIaoRjclNXNDxAL2OTo5MwT23yajbAQ4wli19c6JKGtaA5Sz9U1yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WJS0ymD/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6ykYlkC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A25606A336
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCD6606A338
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJS0ymD/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8321F01567;
-	Mon, 14 Dec 2026 10:09:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6ykYlkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A5D1F00936;
+	Mon, 14 Dec 2026 10:11:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242942;
-	bh=zG66yXnJuQNwoNKMIFH0X1xx2HPxbPuXlvkvTNDydaM=;
+	s=k20260515; t=1797243063;
+	bh=IwnVqKO5Ci7KHLKDIUDgDM1t9w0QQxu/QnBRvi4Cggw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WJS0ymD/Vh+POXZsfPr1ZtWDiWvGMIcFjJ7VcrXaWvZbBmOjaztB0h36MkLnPnohF
-	 H4af/GKe5D9MxMwJG4Ka+iOU3z/lVTCnJE2TZ3oNkIBKsD3Tu+EMujA0UEuzAzMos2
-	 UlewYsye5ID9lKKlicEocQ2uN5Cq9YTcqvWUvyUnzmFrpLtCiBOM56FnSpEKAglCS9
-	 2rxYwaaUeyWrW+JvcrSy1r6QlXPmDcCZ0optgFkWKsJj92rwDGjC0BMNY16TN3uKHG
-	 wPYihMuKlfM14F/etyCR2QEFIgZPwpdZ+ZPYVLt0+JtX9GaQ8M1m1oDKc5mFF56aeR
-	 AEVh7ZBGuUoqw==
-Message-ID: <sashiko-outbox-268266@kernel.org>
+	b=S6ykYlkC1SiUzZGcm1gbfP4PdwkBLOmrJ5Dvl0VkhA/JQPN2QdbkO/sBG0HFz1kCv
+	 CxMXbac35SkKKrXpZPtEIHy6a/pv4xU1HdL4CPMUOGalCWAm4ZmoSVb+2x5ZW8SY4i
+	 kOCJgb1wz5tmQjGewYNgLNziid0ODN37ElVNiHhn0jmSe4Si0Cfah/s8mMRk2XSLrs
+	 4SSTjRzJcuiN+yyEAklKS5o5QiHtaSlEeaaUrW3ceELN8yFfDtiYO8/riZqxtHffMz
+	 3qyr9R8JtJcOxO/hJKI8nEePe1LdB78kbRlOXA4+kGaWURScsXSDpsCz4WyicWJw3p
+	 2gGca4hpj3kOA==
+Message-ID: <sashiko-outbox-268269@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] clocksource/drivers/timer-riscv: Mark the clock
- event device as per-CPU
+Subject: Re: [PATCH RESEND v3 6/6] arm64: dts: qcom: sm8250-hdk: Add PM8150b
+ LEDs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
+To: "ShiTou Hong" <redstone.dcity@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-b4-sg2042-stimer-v1-3-1b6fd4be939c@iscas.ac.cn>
-References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
- <20261214-b4-sg2042-stimer-v1-3-1b6fd4be939c@iscas.ac.cn>
+In-Reply-To: <20261214100225.2115624-7-dc_redstone@outlook.com>
+References: <20261214100225.2115624-1-dc_redstone@outlook.com>
+ <20261214100225.2115624-7-dc_redstone@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,32 +61,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:09:01 +0000
+Date: Mon, 14 Dec 2026 10:11:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clocksource/timer-riscv: missing Fixes trailer for commit
-  62b019436814
+- [High] arm64: dts: qcom: Author and Signed-off-by email address
+  mismatch
 --
 
-commit 924ba8de69ff45fef0a11ce1715cfa1ed3867033
-Author: Han Gao <gaohan@iscas.ac.cn>
+commit 5a2a860ff1d451a662a3782242d8eebfaded06a8
+Author: ShiTou Hong <redstone.dcity@gmail.com>
 
-> clocksource/drivers/timer-riscv: Mark the clock event device as per-CPU
+> arm64: dts: qcom: sm8250-hdk: Add PM8150b LEDs
 >
-> The clock event device only programs the timer of its own CPU. Set
-> CLOCK_EVT_FEAT_PERCPU so that it does not become the broadcast device
-> when another device replaces it.
+> There are 2 LEDs controlled by PM8150b on sm8250-hdk
+> which are not added in the dts file.
+> The LED1 is for heartbeat indicator,
+> the LED2 is for wifi activity.
 >
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> Enable the LED controller of PM8150b,
+> add the LED nodes with proper triggers into it.
+>
+> Signed-off-by: ShiTou Hong <dc_redstone@outlook.com>
 
-[Severity: Low]
-This looks like a bug fix for riscv_clock_event omitting
-CLOCK_EVT_FEAT_PERCPU when the driver was introduced.  Should this
-include:
+[Severity: High]
+Should the Author email address (redstone.dcity@gmail.com) and the
+Signed-off-by email address (dc_redstone@outlook.com) match?
 
-  Fixes: 62b019436814 ("clocksource: new RISC-V SBI timer driver")
+Kernel patch submission rules expect the From/Author address and the
+author's Signed-off-by address to be the same, and checkpatch warns when
+they differ.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-sg2042-=
-stimer-v1-0-1b6fd4be939c@iscas.ac.cn?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214100225.2115=
+624-1-dc_redstone@outlook.com?part=3D6
