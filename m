@@ -1,68 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242156;
-	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
-	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
-	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
-	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
-	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
+	t=1797242178;
+	b=qV6xUzqC+GBv27w1AdEyWLCNBHvNV4SRts6AgOiuIuOJv7XZs2Xxc2NBrPGLx7JsJxur
+	 6oJCHWBJQCOxzM6i/esvM2mZcyvT7GwvqP7H373EPiyUGTVEIcCws7LbnIpalNTLwUb0h
+	 +LVhIwnzDKN22n+M8ccbcfigVZg/PuZdbXisLy7UL1794g7dylmKrUaf/31kV50vw485a
+	 edBJPMe0SOxRplTElzIvzU7izjfufHAUBpaW3dPewxU584nOL1UUpFEkFeOm2teJnhsAf
+	 /PAgNRqJxYwT+xVTZBT5WKlCwHxUAglrQ1O8MW+uvRwy6NpQjiXfDqFbDhLvaYJjF3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242178;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
-	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
-	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
-	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
-	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
-	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
+	bh=IQIuMY5YdEW+r8mAaRCuKtimDPW/xJQe/sphzFfL3Dc=;
+	b=zTm/9vExOoDVUpUoRVWOu97Gf6XKktE4QTN0xI6m4eTy3BPpZcWdoSQX7LhjpJI17ahz
+	 7aB0lJSrmm1axzSdxQkyHbD2NaxSm2DIiS0OongqxVVUvPHU600wDmulHsKHlRdVM3dP8
+	 48P9P3e/Wn2NHd0t8PsQi1sTbBuVZ2VxPmK0wrEhawFxAsiXEcM0jJg/TzTGgEN8e85Fz
+	 69kxOwPvgz/PgHHDA+faKiOq+0eKTqeFqOXaX+8BCM3EUBq7Iq0eusQ8S6dGJqltJVPsu
+	 dBuTGl/B6UpO9FcU7CbLFywGX0PKx9CbEGFdDimGYpyDBWsIq/PoeZAas+S+ubktSzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QStn7WbT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B82606A31D;
+	Mon, 14 Dec 2026 09:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
-	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QStn7WbT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928AF1F00936;
+	Mon, 14 Dec 2026 09:56:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242155;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	s=k20260515; t=1797242178;
+	bh=IQIuMY5YdEW+r8mAaRCuKtimDPW/xJQe/sphzFfL3Dc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
-	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
-	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
-	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
-	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
-	 6Kk6Cb2d6QQnA==
-Date: Mon, 14 Dec 2026 10:55:46 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+	b=QStn7WbTOZ6dySSr3gI8GPM7Wi/10X96wpgrLzfFfF3JJOGMfj2owl/Pc8e4eqLBp
+	 mKCKrkEGz3CHBRTcAjUIS8IO17vSLPd9+te8/z6TogLb878bxIq2SyL3JYpma/HswP
+	 PBUo/ZYeMyHeZ4Bz7TKwAkfqv9dsqXJiOAsJi11I9TMeqfbqEDqMHHTVdPQcKh4CyV
+	 YgyHXXoV3aZNLjdmgezfPAQNrBjDYrIXP6ak4cGy8U7xpte/9ydCVm58a9buVaSxrI
+	 rj17ydeWS2EmfmK8OGU9TVUCBfhHCOaRbpyoi6eqriwB1I8ALMcO4zUgIp1CXVyuSB
+	 L8MzI1d/98AcA==
+Date: Mon, 14 Dec 2026 10:56:14 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v15 0/4] Add Cortina Systems CS7542 NAND controller
+ support
+Message-ID: <20261214-screeching-dolphin-of-peace-1cc9fe@quoll>
+References: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,99 +61,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+In-Reply-To: <20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com>
 
+On Sat, Dec 12, 2026 at 09:34:31AM +0300, Fil Dunsky wrote:
+> This series adds programmed I/O support for the CS7542 NAND controller.
+> The driver supports a single 8-bit target on either chip select,
+> on-host Hamming ECC in the existing Almond+ layout, software ECC and
+> raw data. It uses the NAND operation parser to issue complete transfers.
+> 
+> This revision is for review on top of the two MTD core changes in [1].
+> In particular, the controller relies on the MTD owner reference covering
+> both device callbacks. The unregister change in that RFC concerns a
+> separate error path. Please consider the dependency when reviewing the
+> driver. The common API is still under discussion.
+> 
+> Changes in v15
+> - Translate the NOR window through both levels of ranges. NOR and
+>   serial flash remain in the binding. Use a single example showing
+>   the CPU address translation for NOR chip select zero.
+> - Use nand_get_data_buf() to invalidate the cache at detach.
+> - Leave binding and unbinding enabled. Stop new operations and retain
+>   chip state for existing MTD users without private module references.
+> - Add module author information.
+> 
+> The series was built for ARM and the binding was checked with valid
+> and invalid DT examples. On a Securifi Almond+ a RAM kernel found the
+> 512 MiB S34ML04G1. Unbinding removed all 16 read-only partitions and
+> rebinding restored them. The first 16 KiB of the U-Boot and calibration
+> partitions matched the samples taken before unbind.
+> 
+> These tests used the local board DT and providers. The final RAM run
+> also included a separate experimental fw_devlink change to avoid
+> redundant proxy links when the NVMEM provider returns. An earlier run
+> without it restored the partitions but logged device link errors for
+> already bound network devices. Neither the driver nor the binding
+> requires that change. No writes or open-file teardown were exercised
+> in the board rebind test. Virtual concatenation was disabled.
+> 
+> OpenAI Codex helped review the v14 feedback, draft the changes and
+> this cover letter, check the binding and run the board tests.
+> 
+> [1] https://lore.kernel.org/all/20261212-mtd-callbacks-v1-0-66268d573fdc@gmail.com/
+> Link to v14: https://lore.kernel.org/all/20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com/
 
---wzd7rtqapn2zxogp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-MIME-Version: 1.0
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+You are sending three bigger patchsets every day. I started ignoring
+them and will ignore. Just way too much noise.
 
-Hi Bartosz, Kees,
+If you need DT acks, please reduce this ping pong to reasonable amounts
+(e.g. by iterating with Sashiko ONLY ONE patchset, not three or five!)
 
-> Date: 2026-12-14 09:47:32+0100
-> From: Bartosz Golaszewski <brgl@kernel.org>
->
-> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
-> > Ping^2
-> >=20
-> > Hi Kees, Andy, Steven,
-> >=20
-> > Are there any issues with the patch set?  Or is it just lack of
-> > maintainer/reviewer's time?
-> >=20
-> > I wouldn't normally be concerned with my patch taking time to get
-> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-> > about it (I don't want to be blocking Bartosz's work).
-> >
->=20
-> I think it's not clear from the cover letter what the merging strategy
-> is for this series.
+Best regards,
+Krzysztof
 
-I don't know about merging strategies.  I've only contributed a few
-patches here and there in the kernel.
-
-> I'd suggest an Ack from Kees and have it go through
-> the driver core tree but it's not explicitly said anywhere.
-
-Thanks!!  I'll resend the series with that information, adding
-driver-core@.
-
-Kees, would you mind reviewing the patch set?
-
-
-Have a lovely day!
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---wzd7rtqapn2zxogp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
-wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
-2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
-U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
-PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
-GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
-3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
-3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
-+ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
-zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
-YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
-TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
-=qbqk
------END PGP SIGNATURE-----
-
---wzd7rtqapn2zxogp--
