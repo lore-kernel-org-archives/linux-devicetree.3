@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797207504;
-	b=BjlREiQLjnxwoGh0uIAZHLs5t9KG9X4VNOldfU3y5YgkxYDYKH+NM0E68reXC0siID5W
-	 uv7BTMgGUppoWIAlbp5L4Ib80GNCco0L9RZ+oivocmP0U5aX80u0StpNSDnPBguhw6pTh
-	 I64cOKZzNOiVliv1XBZn0CduofEJpWa2z9wTKsZosN/xFzVn3GOLtnZT60vQxZB4alGzY
-	 5L62UzkQW5GbIJRTgGVNYtQRft2y7NFFNGekYHeayOD9ww8B6q7Z2xfX29yLay7M+U6bn
-	 YpOlF5yMzkvlzYoVWq3C+wEKEwfNVPjlTJ3BORQRk484fjJoToMC69rKMypPvb8wAXg==
+	t=1797208339;
+	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
+	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
+	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
+	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
+	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797207504;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JkFdKZCmPav5iUkkISnZW4+EVRvKUKKtCzItrFlMGng=;
-	b=KWC19Z2AFf2ffYP3m6K4XtVJvbXiswYbrequySEeApFM8bAv54n5/mL04kUPdjvKXSdy
-	 3So7lHehrUwtBgZnGAtcY/CDFJOIt1RoekQ1OMEnOo8dIQzlIkPPMaFVaqwMLbyIru1V/
-	 fK9t2zvhDBc1G6wKy/2LpxUmtD1lg996L/CWXdY/0z0CiQqA0gnMq0s4zhyoCmki0kIDW
-	 9MjiAblHEBSGn/gzcNLbQSWYzI28DgfmGp5usCoKqN4cXAq3SfTSUUPQVHeSpNLEH3XgH
-	 JYuE5zgEgsUjhO8l663K2U8m82wUsxptL7MllgCA5Eak+ANL0d49JXtjriEH5h1ZKwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
+	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
+	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
+	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
+	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWLyv9Jt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FE2606A32E
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 00:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
+	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWLyv9Jt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2E41F01563;
-	Mon, 14 Dec 2026 00:18:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
+	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797207503;
-	bh=JkFdKZCmPav5iUkkISnZW4+EVRvKUKKtCzItrFlMGng=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QWLyv9JtJuNWL2+6dvEUaSu8/OLsg8OJxHE2AOYri5zYYKV28fdPu3FIYfZ4A4iYs
-	 yoLgvM0kXAPRDcLpt6X3GYGKzGgSoYzp+XMXjtdk3gIvqVZ+DCxxwVvY+kvUgElzPs
-	 r4X8LG2F6YCmSa4QVos4u2pTqUV3Wh68K5muuz8TljUYA8RvEop/pEJifsEmJ9BcV3
-	 4etmLAumetDWN+mZbLCDnIDbPNhujVsbtnSfsw3P6cvl2iAXiCIOBSUX44w/Rl+Ll4
-	 to0RCzCRmdfbuESk+jf3sP1U9jY/xIGD6qrAo7WWZUFP5qLWKOeaLfmqmQZ9kB+BvD
-	 mWGsOEzLuHc9A==
-Message-ID: <sashiko-outbox-267508@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v5 6/6] net: ethernet: mtk_eth_soc: report
- MT7620 CPU GDM1 statistics
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gleb Pesin" <dormancygrace@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261213-mt7620-ethernet-rfc-20261208-v5-6-a301d5ab45d2@gmail.com>
-References: <20261213-mt7620-ethernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com>
- <20261213-mt7620-ethernet-rfc-20261208-v5-6-a301d5ab45d2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797208338;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
+	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
+	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
+	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
+	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
+	 w7HIvybT6CeTw==
+Date: Mon, 14 Dec 2026 00:32:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
+In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,109 +73,202 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 00:18:23 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: mtk_eth_soc: mt7620_stat_ops omits basic packet and byte
-  qstats
-- [Medium] net: mtk_eth_soc: mtk_get_stats64() adds forwarded csum
-  errors to rx_errors
---
+On Sun, 13 Dec 2026 22:20:57 +0530
+Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-commit 9835fce7e024e0958c0503e6968a86a7a4421b2c
-Author: Gleb Pesin <dormancygrace@gmail.com>
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
+> the charger input, battery and system voltages, the input and battery
+> currents, the USB Type-C pin voltages, the battery NTC and the die
+> temperature.
+> 
+> The scales are the ones of the MediaTek downstream driver.
 
-net: ethernet: mtk_eth_soc: report MT7620 CPU GDM1 statistics
+Ideally have a Link tag for that downstream driver source if it
+is somewhere you an point at.
 
-This patch polls MT7620 CPU GDM1 clear-on-read hardware counters into the
-driver's 64-bit stats and exposes them through rtnl_link_stats64, ethtool
-MAC stats, and netdev_stat_ops.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Link: https://w.electrodragon.com/w/images/5/51/MT7620_ProgrammingGuide_201=
-21101.pdf
+Just a few comments. In general this seems to be in a good state.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 1218fdfcd66e5..02061c9cee73d 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> @@ -1255,7 +1281,24 @@ static void mtk_get_stats64(struct net_device *dev,
->  	unsigned int start;
-> =20
->  	if (MTK_HAS_CAPS(mac->hw->soc->caps, MTK_SOC_MT7620)) {
-> +		u64 checksum_errors;
+> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> new file mode 100644
+> index 000000000000..732a75518998
+> --- /dev/null
+> +++ b/drivers/iio/adc/mt6375-adc.c
+> @@ -0,0 +1,313 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
+> + * Type-C pins, die temperature), battery thermistor and reference voltages.
+> + */
 > +
->  		dev_get_tstats64(dev, storage);
-> +		do {
-> +			start =3D u64_stats_fetch_begin(&hw_stats->syncp);
-> +			checksum_errors =3D hw_stats->rx_checksum_errors;
-> +			storage->collisions =3D hw_stats->tx_collisions;
-> +			storage->tx_aborted_errors =3D hw_stats->tx_skip;
-> +			storage->rx_over_errors =3D hw_stats->rx_overflow;
-> +			storage->rx_crc_errors =3D hw_stats->rx_fcs_errors;
-> +			storage->rx_length_errors =3D hw_stats->rx_short_errors +
-> +						    hw_stats->rx_long_errors;
-> +		} while (u64_stats_fetch_retry(&hw_stats->syncp, start));
-> +		storage->tx_errors +=3D storage->tx_aborted_errors;
-> +		storage->rx_errors +=3D checksum_errors +
-> +				      storage->rx_over_errors +
-> +				      storage->rx_crc_errors +
-> +				      storage->rx_length_errors;
->  		return;
->  	}
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/errno.h>
+> +#include <linux/fwnode.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/mod_devicetable.h>
 
-[Severity: Medium]
-Should checksum_errors be excluded from storage->rx_errors here?
+The platform_device header should contain includes that mean we don't
+need this.  If we do there are more specific includes now and this
+file is going away.
 
-GDM1 forwards packets with a bad IP, TCP, or UDP checksum to the stack,
-where mtk_poll_rx() counts them in rx_packets via
-dev_sw_netstats_rx_add().
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
 
-Adding hw_stats->rx_checksum_errors to storage->rx_errors double-counts
-those delivered packets as both good packets and link-layer receive
-errors, while they are already reported as rx-csum-bad via netdev qstats.
-
-[ ... ]
-
-> @@ -4995,7 +5051,44 @@ static u16 mtk_select_queue(struct net_device *dev=
-, struct sk_buff *skb,
->  	return queue;
->  }
-> =20
-> +static void mt7620_get_base_stats(struct net_device *dev,
-> +				  struct netdev_queue_stats_rx *rx,
-> +				  struct netdev_queue_stats_tx *tx)
+> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
+> +			       unsigned int request, int *val)
 > +{
-> +	struct mtk_mac *mac =3D netdev_priv(dev);
-> +	struct mtk_hw_stats *hw =3D mac->hw_stats;
-> +	unsigned int start;
+> +	unsigned int msb;
+> +	__le16 raw;
+> +	int ret;
 > +
-> +	do {
-> +		start =3D u64_stats_fetch_begin(&hw->syncp);
-> +		rx->csum_bad =3D hw->rx_checksum_errors;
-> +	} while (u64_stats_fetch_retry(&hw->syncp, start));
+> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
+> +	if (ret)
+> +		return ret;
+> +
+> +	fsleep(1000);
+> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
+> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
+> +	return IIO_VAL_INT;
 > +}
 > +
-> +static const struct netdev_stat_ops mt7620_stat_ops =3D {
-> +	.get_base_stats	=3D mt7620_get_base_stats,
-> +};
+> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
+> +{
+> +	unsigned int addr, regval;
+> +	__be16 be_val;
+> +	int ret, err;
+> +
+> +	guard(mutex)(&adc->lock);
+> +
+> +	if (chan == MT6375_ADC_BATON)
+Seems like a switch statement might be more natural way of expressing
+the various paths in here.
 
-[Severity: Medium]
-Should mt7620_get_base_stats() also populate rx/tx packets and bytes?
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
+> +					   MT6375_BATON_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_BIF_VREF)
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
+> +					   MT6375_VREF_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_VBATMON) {
+> +		/* The battery voltage monitor runs on its own, not one-shot */
+> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				      MT6375_VBATMON_EN_MASK);
+> +		if (ret)
+> +			return ret;
+> +		fsleep(2 * MT6375_ADC_CONV_US);
+> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
+> +				      &be_val, sizeof(be_val));
+> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +					MT6375_VBATMON_EN_MASK);
+> +		if (ret || err)
+> +			return ret ?: err;
+> +	} else {
+> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					 MT6375_ONESHOT_MASK,
+> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
+> +		if (ret)
+> +			return ret;
+> +		fsleep(MT6375_ADC_CONV_US);
+> +
+> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					       regval,
+> +					       !(regval & MT6375_ONESHOT_MASK),
+> +					       MT6375_ADC_POLL_US,
+> +					       MT6375_ADC_TIMEOUT_US);
+> +		if (ret)
+> +			return ret;
+> +
+> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
+> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	*val = be16_to_cpu(be_val);
+> +	return IIO_VAL_INT;
+> +}
 
-Because mt7620_stat_ops defines no per-queue callbacks and only sets
-rx->csum_bad here, netdev_nl_stats_by_netdev() emits a qstats-get entry
-for the interface without tx-packets, tx-bytes, rx-packets, or rx-bytes.
 
-This fails tools/testing/selftests/drivers/net/stats.py (pkt_byte_sum),
-which expects every device returning qstats to report those four basic
-counters matching rtnl_link_stats64.  They can be filled from dev->tstats
-via dev_get_tstats64().
+> +
+> +static void mt6375_adc_disable(void *data)
+> +{
+> +	struct mt6375_adc *adc = data;
+> +
+> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
+> +}
+> +
+> +static int mt6375_adc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct mt6375_adc *adc;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	adc = iio_priv(indio_dev);
+> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
+> +	if (!adc->regmap)
+> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
+> +
+> +	ret = devm_mutex_init(dev, &adc->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable the ADC with only one-shot conversions */
+> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
+> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
+> +			       &(__le16){ 0 }, sizeof(__le16));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
+This only seems to undo the effect of the first of the two calls above.
+Would it make more sense a few lines up, so immediately after that?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-mt7620-eth=
-ernet-rfc-20261208-v5-0-a301d5ab45d2@gmail.com?part=3D6
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "mt6375-adc";
+> +	indio_dev->info = &mt6375_adc_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = mt6375_adc_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+
