@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256438;
-	b=ee8V1v/dDMv8l6W4ItjmGepJmrdSJr8qTiFkwO/DK6Md5pVbTn8Td2iVHILJpfo6Vg8+
-	 KdfJM8d/OqNq6cEIHZ13sP3En1Q5UyhH1UN5zyaKf1+zicjLgZxy8x5H8HaR0rmCcfyMj
-	 juUzmuz9j5qL1S6D5jZQpX5r0N1kkXqFINK8k9oXtHsS35oMiDlXgUrIEgjQx7mS4tBEI
-	 g45BkSQJwroujmdvwYo6PrccZtLDPtKgiD43+y2/O0tPGOL6y0Tivz2ByTePbuInXJ0j5
-	 WEIkxg0H1Fl0erbZ6NJZq/xIDyMAZ/TWKnvd6e68dPVWL3tN17KYmyMizSZHK7lwgBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256438;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=alA4ngZWsjy2G2YE4KdKOf4orxW15PhRrA66ubYXGks=;
-	b=r1ck03pcQtsNghexGdJOcJuYC8pCdMVVBm4xhnIsU+FqUoGr+OjvI/6POMH23NbswUf8
-	 GksglqS2yJh4rgB72lwL6/yWLTg1+0l4PZfEvzugbwMSVrDkgvFYz3jfCeYBzgXSS45bL
-	 8XB9cR21m18VoLofZqmaPA3DsQUILJQszkF3P1a7svFKJHXjddPBgo2uAAfbY+KUXhgG5
-	 9or9mL1PEvx/7C7Fh0QxMh8syjVlAJvp2z2CfqE7NdoD9AsqFfeZp47K00RSR5vema0vx
-	 MEaOZjEm3zZ/HqwKBLI8/dVqZE5hCb9cuBV8o+gMRMrN4JE6bY6OqBHzxbmw7Oyrbpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV7fmlz/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797256434;
+	b=mTgTWbUX4mJ7YXu+7K4KNqxMCY1Qvmo2wPHnwt6Fe1Y67uDN9/a8RdYpEjbpqvOYS2kx
+	 jAj5MaDovpjtKqzgVgZxNgXXhjCXGm8NnuT4Vx6/XpRaBfHdZHPefQuE2xtxf4XEDsZDj
+	 aUYLlB9y8olnqXB3/tQhe0uLmMuO/ROrA3a4Df2/rRAA68h56zENhBGjDH0ZAswULQZA1
+	 DuubqKJwdk5ZKmNQOgWieTpqE3T+xWO3Zp4dw0aQtBLJmUxjaMntTX32+d5pagYdzFYMQ
+	 6Ridt5nTMkXuBw1qspNFHsw4B3tLmK5VwUvZfi3JUaE9+IMBkhIa7rsB5ZnmHeJudUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256434;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=;
+	b=ASdgBRfcqaHZK6WijQNDPlauhZ1EtOQ9+tNFghcPhVtMKSv/oC8xcFduxjvDRhrR6IL5
+	 DQO8rjcrBIW5Q7RL/OLGBgH4KrKugaTmEgmv4jKNBY7U6f1vZBOqAuq8dPCqoXL1O4MLH
+	 mYn9qfSVsPIPZdrnm0VC7nULtKBAfHhy30J/kLuSTN33H1fhJc8XbrB09EsfG67EvFu3P
+	 OybVaFL8Wpdr+t7BibUiqOqfwOxgBU+l2FznduV7OFHLg/P3MFCuaGNjAyOu6HWL70BUo
+	 RWyQQC6XU5Ym3fED2oe2TJgPAn29UTPWg+m+NrdW40XAObsgYjGLH1/rSZRl36TEr8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AE+YAb+e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.17
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013017.outbound.protection.outlook.com [52.101.83.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21E5606A330
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C10606A31D;
+	Mon, 14 Dec 2026 13:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49C10606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV7fmlz/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F781F01565;
-	Mon, 14 Dec 2026 13:53:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256437;
-	bh=alA4ngZWsjy2G2YE4KdKOf4orxW15PhRrA66ubYXGks=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iV7fmlz/H2oJblzI78X4nCfh+b71pS3ZfN4fya7Rk+RYRTRusHulFVUacrL0v0ghH
-	 3SMPt4cdxVx9nTcALWllwmOAhiJHzQLWJBN4WfNMZNnYp7V/IXPwgpOC41fvWCefcS
-	 oN+/OvID98wwtoUTrzxUOaus2HIXZpnFUdUg5nqCyJXsrBvGbf5wO60MEaiwxgamWP
-	 94vRxIdeIcJ2AS6U38c7Q0lrHB52EWQB525m5Meql2nQ4+e4WsMTxpbA+DAumNOozF
-	 ueDuXZUXwGTuBGSQAZX/EAOgYIaSnM1iywo0lvx515wiKUt0cj2wy4rg24TYgyk1YQ
-	 cUPrufKfO0C4g==
-Message-ID: <sashiko-outbox-268653@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 2/2] regulator: Add support for MediaTek MT6373 SPMI
- PMIC Regulators
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214133710.2161662-3-angelogioacchino.delregno@collabora.com>
-References: <20261214133710.2161662-1-angelogioacchino.delregno@collabora.com>
- <20261214133710.2161662-3-angelogioacchino.delregno@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AE+YAb+e
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b3aJqvoOZ3K4LwAejSucd89rY6H5blXrJcoKIGJydREDniXDvCpEfRpBw5JI3apcN1YKGNxyq+zi26e3X+ccoXJo5kPtNDIlgNhiHyWD8jxJEXNWwUUcr8XYcL+2PTnmi1G6qdgcTwMEfqsyM3MjFuUYwLzxnI+LJN46Z6GQ8ZFZLBmPVNRV2rAZPtBJwm4qZOd8oQF7Ac/mBuacoH+EGexK1UGoSBg8tyArlrshbqeifEM1VkhDC8lGzKVFvI/LDQna6mlAKafwzbF2cbQdCr5grVsm+NoGz2+fTxzngej9ejSbNbXucj+Tc6KuRiUyz1VkbuhiU6M3iauOQSulhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=;
+ b=tgyOhi7Mgn4Uub9imonU4Q51dpzOhrFhMF9WRC06dp2a3PKj8eXfIBKSfA8JORfxMJpihPcjShlySHovKZntNK9ZSf1AIhSe1oHNAKkGHzL1gzwsOx9TE/Voi46fONYsRsDUd6PtKooE8+UneruyBO0X9jD76Nsc46iiiIbqNW46UuXacpRw2fd1iPUIMDdyxbDYiiv+71wNlhmZAxqGrnxpacDeMEOESW9wIaW3mLRw7K2E9RthVNoIG0u9qYTPOS3VKff3InELnKiG0qwuU5kGNREuJvCFfK+OGiXRrHVUCGxxsXMHjCGmI0BB3zhaGmwNSfbso7k9ZqdyItq9Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KSaFZ1nFA49wnri4n3zh0+pysX6mmj+8OwYLVM5XmE8=;
+ b=AE+YAb+eMN9s0F02cEV/POyOx2Lz1+StncliqxbUJznyPR7ui1LrQTtYU4JTZ6ITYX6SPoEG9bk9D8tmwmi6hRWWj2UoP5jhBCnCMHf4n1q8pqC7XhBDn5s4skHPGcpWdgRgLc4Bzsi1kF7KzlCXORBbqZxi5Hjttsu3mUTkHwoXwymjFGG39N6GGdwly+5MhA6OxGJxxs0nlTbapcwff/PUy3xgv+XIOGomsEgIgbSp7B2a7pJJ9mKc4vWYpode7mblBipYidEHOPSNe8K8xULUVJSkIBImDNnfx0fU0S775KXIPQkBuYe4W+NZEb5zBHqkL4sKTy8BiCutCSGY1A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ GVQPR04MB658120.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
+ 13:53:49 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 13:53:48 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"Jiwei . Fu" <jiwei.fu@nxp.com>,
+	LnxRevLi@nxp.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] arm64: dts: imx93: extend NPU SRAM to 384 KiB
+Date: Mon, 14 Dec 2026 15:53:37 +0200
+Message-ID: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR3P281CA0024.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:1c::15) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,369 +102,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:53:57 +0000
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|GVQPR04MB658120:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 50b8a2bf-b2aa-4649-b139-dbd8e0ad7314
+request-id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Office365-Filtering-Correlation-Id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|18002099003|261102123227099003|261021121427099003|261022075727099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	DMgKKKCzcRl3+SjVMd5X0Xh+MxbxNgOO2S+rOk+hpUBLx9CTpF/ROi0uMYutrm6E0wvnaodoPYy+ebcgz9x++guMLzMg1H+Tzr+PuuvcJqo7jVy0pbrw1wKp7SOdiSWZ31BH4cnQkKQTdT5oZQ0vWI9FDQFfHW3kACc4p1xWlfZ0CUlwx4HFY7rG4QBerfraQlKqIY6IqtczY6wrn9XFeaUPitoLJeWHOb0AehdvP9sY7VCXZC2w50K7ST8gNIlfuIEUQl1uqrU0xy5fYNKLwrvjmVb+FQdr0pN9ivG/T21MvX3Tb7bLJcvlHIoWQWJoVEgRGt2qQrb4hIrjuYDpB1XT+13G6SqFwCNgVU/XwPlg+n70NvpbnrA26TM0rYmsnFnDEAyqixvTsgy+kOoMrqU6IRefbXX8Q+mGr7WhnkhGafvrYqWarBvgZBsGIG+LMxlsMWcCQrdu+exKRdQBfuquIB9XTDmoPrdHIJ5j3EPS1TevpVh522cbZcESTpNI8lDcNTkpKjk06eykaGd8SqjjKlqCQAox1ktsHCVKyj3wyl3gPfGr8lCpWu5GZxro1uLZnX6VSEzsQkV8XsgbiBWE2S5aYReE2xgwQ8wpVmMIebMaV4c05t5gv5a2Bu6/BOTITS6ztDxBc95jiffgBvlxygrRSHncwP8MhOn30u8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?p44ribK0IFA+x9f/VNkOZ/x1T8g0T+O3HmiwIWBJL0/VcxLxwAQiiWIeLvkU?=
+ =?us-ascii?Q?EhAotAtDutoBSCDngAwVQT7FoDI62l7aban6lfPnP9lnkDY7O8O4IIc+7PqY?=
+ =?us-ascii?Q?iUi9oU9D52TsaJrlu//bNwqEvZUrNjMig4gNARODpcJ/Gk68egAUNiKq/tJ2?=
+ =?us-ascii?Q?UD35J3R56D9XlwduJYwdYSnIRFfQbpQMCAIq1HZfdv7LgJq4yL62Ee0sY9dJ?=
+ =?us-ascii?Q?VIS+7iCgwk/0N4ILBnxLWwv+mM+O9c7LTnaJ11U/Sp+31T059wm7NA2dOX9N?=
+ =?us-ascii?Q?CxcJqZ0efzadw5f/BJ1U+IGvj2CYCju0I2Re8rlRcKanqmLW50+YNirOpPG+?=
+ =?us-ascii?Q?apFuOcwkDDoKLbPG3GNho99zRM15sHc+O7SZ5+mrQz02099LXw6GTiljOQ8M?=
+ =?us-ascii?Q?eH4NZ3+ed9MMP2YLi2DnTNX5cb0qub2NsZCz9UBBYKcEG15uvNyGimSS5qjo?=
+ =?us-ascii?Q?E/X2zpjtwpfr6mMiXCUrgAOt3R7ELXQrNWF/5Gc3EQDFvEfNFMdgZ4lU7Exx?=
+ =?us-ascii?Q?rpwZ1eRky/68R8yPlncYiOQFA7VFQaYL4s8C7+Ul1Nsnp/3tMTcOpY1NFc51?=
+ =?us-ascii?Q?Z5LizqhpDOXnqJMJzA7jRj4wUHDfill+4gwZPTppaP2xp3RNGos6moce0Ox3?=
+ =?us-ascii?Q?9OOaBjmsi3oer7oXR/+UycZ8pmu5PnW9QbcCL3NT9FjanWYVStkDeXfob1lG?=
+ =?us-ascii?Q?+CfFoOo/MTI/ZvgWoguLmz2DmmMnaoXe1pomOyJNjuz1jNMYEkLdbdRnNCCZ?=
+ =?us-ascii?Q?oSC27p6NaKsfeh8TTUYID6lCmhpTuHxXk5v/50oL+fVlBe5ZGUwRgFCcqZQj?=
+ =?us-ascii?Q?0xdGdGedUV0wBUasxMEKg9JwybVvBzK5C4IjanUtrfciJZsYM39zoWstt4Il?=
+ =?us-ascii?Q?9I/GXXhLFzKGigEMct4murN/Gk2Q/7NIvSTq1qcuVMHNbMUd1Qm4GoExrvaE?=
+ =?us-ascii?Q?DX0fdckQBluXG4y2zocqFoWUFeJblC7afRuJ8sO7H/3joeu5H4UK0+vLYpe8?=
+ =?us-ascii?Q?YV6WyDRt5ILK54zgW8wmzKabL9lP6ZP6WQBEc7lSNbthTtlmHMZg+I//ZxnW?=
+ =?us-ascii?Q?RzYHtr5Z0Sgbm1HnZ65eQHXeLJTdV4hqxPTIeTHiHKpTqcPkbRIy7BeW22tE?=
+ =?us-ascii?Q?3TfKJWztx7Fbm8gBYcrdqVHdQdXEaD9IegGXs+lno32vldWRyZCWVs7HtREs?=
+ =?us-ascii?Q?IQQwOMbMonEJYQG+PPbXE1VBkLrPd/t97FCKYOf4RPh/xKw+QynQpdD6ELJ8?=
+ =?us-ascii?Q?jh+2vs17xRRcfgINkaw+Z27nwHyQlrjXkplon+b2/HHL5xdh3xsCMSI4o5ml?=
+ =?us-ascii?Q?nIBcigkDjLAF1/Sp7bG5EmL96fAOEQtemleL6rzx896QYthf6arFwlaPyZ38?=
+ =?us-ascii?Q?GFJGDX9gVj8/QFQsVwpv9tKyOr3PQz+mSDofMFesM69UD5uxbGvLWidr0rkv?=
+ =?us-ascii?Q?VAwCVb3Eo2NiIU4Jio69bOfJcXSh8hK20zPcytrQIhakGAmBEc5YTSQZXhn6?=
+ =?us-ascii?Q?X51LJsS+LcjgQUTK7tr5LMsofBesq7icLjrqM/BinKXgPYVh1+fhuzWOibvI?=
+ =?us-ascii?Q?4B8JHU8KzwheF1AtZd1YoNPqHoT0kntUBBIc2s8gGcbHn3nVYI3kRQeQG2V0?=
+ =?us-ascii?Q?UQPwo+AyKMUU8ht0NYIQ+JC+dkFH5HPRSFbCnCLTaS9c7OyIDoOuOgskj3WQ?=
+ =?us-ascii?Q?OWCEb9NTOI2hYjaAgm7PysCbzuhdACQpsev3oNvF9llNJjsQNJhVjGGXWOu2?=
+ =?us-ascii?Q?a9nVOUoA5g=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 50cc4702-ce71-48f6-649a-08df59e9ad65
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:53:48.3063
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sQPGz0YqMLn4591I8dRLq9QJHkh1N9CVSjaFAOMQbSeV2sIagBbV5d6lqCWhFLh6mZfvverfSfj2Ep61QASCvg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVQPR04MB658120
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] regulator: mt6373: OCP IRQ mapping fails probe with -EBUSY on
-  mt8196-spmi
-- [High] regulator: mt6373: wrong 16-bit regmap val_bits and 9-bit buck
-  VOSEL mask
-- [High] regulator: mt6373: stack OOB read and endian bug in
-  mt6373_buck_unlock()
-- [High] regulator: mt6373: mt6373_regulator_set_mode() breaks same-mode
-  and errors
-- [High] regulator: mt6373: NULL dereference from IS_ERR() on
-  irq_find_host()
-- [High] regulator: mt6373: premature enable_irq() in mt6373_set_ocp()
-  before request
-- [High] regulator: mt6373: overly wide BUCK VOSEL and LDO VOCAL/VOSEL
-  bitmasks
-- [Medium] regulator: mt6373: probe fails when optional OCP interrupt
-  parent is absent
-- [Medium] regulator: mt6373: vmch_eint ops write VMCH_ADDR twice
-  instead of EINT
-- [Medium] regulator: mt6373: unconditional OCP IRQ helper spawns 31
-  dormant threads
-- [Medium] regulator: mt6373: probe() mutates global static
-  mt6373_regulators[]
---
+From: "Jiwei.Fu" <jiwei.fu@nxp.com>
 
-commit f6faf7bdc04788755e960d6ef9c1543140bfbd6c
-Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+The i.MX93 has 640 KiB of OCRAM at 0x20480000. The sram node used by
+the Ethos-U65 NPU only describes the first 96 KiB, which is the boot ROM
+reserved area shown in the reference manual. The ROM data there can be
+reused once boot has completed.
 
-regulator: Add support for MediaTek MT6373 SPMI PMIC Regulators
+TF-A places BL31 at 0x204e0000 and its TRDC configuration grants the
+non-secure world access to the first 24 OCRAM blocks of 16 KiB, i.e.
+0x20480000 - 0x204dffff. That is 384 KiB that Linux can use without
+overlapping the secure firmware.
 
-This commit adds a regulator driver and register definitions for the
-MediaTek MT6373 SPMI PMIC, supporting 10 buck converters and 21 LDOs.
+Extend the sram node to 0x60000 so the NPU can use the whole region.
 
-> diff --git a/drivers/regulator/mt6373-regulator.c b/drivers/regulator/mt6=
-373-regulator.c
-> new file mode 100644
-> index 0000000000000..780c51f2f4f86
-> --- /dev/null
-> +++ b/drivers/regulator/mt6373-regulator.c
+Signed-off-by: Jiwei.Fu <jiwei.fu@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ arch/arm64/boot/dts/freescale/imx93.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[ ... ]
+diff --git a/arch/arm64/boot/dts/freescale/imx93.dtsi b/arch/arm64/boot/dts/freescale/imx93.dtsi
+index e926b6360a9d1..a6d4c391e6e57 100644
+--- a/arch/arm64/boot/dts/freescale/imx93.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93.dtsi
+@@ -62,10 +62,10 @@ npu@4a900000 {
+ 
+ 	sram: sram@20480000 {
+ 		compatible = "mmio-sram";
+-		reg = <0x0 0x20480000 0x0 0x18000>;
++		reg = <0x0 0x20480000 0x0 0x60000>;
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+-		ranges = <0x0 0x0 0x20480000 0x18000>;
++		ranges = <0x0 0x0 0x20480000 0x60000>;
+ 	};
+ };
+ 
+-- 
+2.53.0
 
-> +	ret =3D regmap_set_bits(rdev->regmap,
-> +			      MT6373_PMIC_RG_LDO_VMCH_ADDR,
-> +			      rdesc->enable_mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regmap_set_bits(rdev->regmap, rdesc->enable_reg, rdesc->enable_m=
-ask);
-> +}
-> +
-> +static int mt6373_vmch_eint_disable(struct regulator_dev *rdev)
-> +{
-> +	const struct regulator_desc *rdesc =3D rdev->desc;
-> +	int ret;
-> +
-> +	ret =3D regmap_clear_bits(rdev->regmap,
-> +				MT6373_PMIC_RG_LDO_VMCH_ADDR,
-> +				rdesc->enable_mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Wait for VMCH discharging */
-> +	usleep_range(1500, 1600);
-> +
-> +	return regmap_clear_bits(rdev->regmap, rdesc->enable_reg, rdesc->enable=
-_mask);
-> +}
-
-[Severity: Medium]
-Do mt6373_vmch_eint_enable() and mt6373_vmch_eint_disable() write
-MT6373_PMIC_RG_LDO_VMCH_ADDR twice instead of toggling the EINT register?
-
-MT6373_LDO_VT_OPS sets rdesc->enable_reg to MT6373_PMIC_RG_LDO_VMCH_ADDR,
-so both calls target BIT(0) of 0x1c81 while never enabling or disabling
-EINT in MT6373_PMIC_RG_LDO_VMCH_EINT_ADDR.
-
-[ ... ]
-
-> +static int mt6373_buck_unlock(struct regmap *map, bool unlock)
-> +{
-> +	u16 buf =3D unlock ? MT6373_BUCK_TOP_UNLOCK_KEY : 0;
-> +
-> +	return regmap_bulk_write(map, MT6373_BUCK_TOP_KEY_PROT_LO, &buf, 2);
-> +}
-
-[Severity: High]
-Does regmap_bulk_write() read 2 bytes past the end of buf on the stack?
-
-regmap_bulk_write() takes val_count in units of map->format.val_bytes.
-With mt6373_regmap_config.val_bits set to 16, passing val_count =3D 2 reads
-4 bytes from the 2-byte stack variable buf, leaking 2 stack bytes onto the
-SPMI bus and overwriting registers 0x13fc..0x13fd.
-
-Even after val_bits is fixed to 8, buf is a host-endian u16 rather than
-__le16 initialized with cpu_to_le16(), which swaps the unlock key bytes on
-big-endian hosts.
-
-[ ... ]
-
-> +	prev_mode =3D mt6373_regulator_get_mode(rdev);
-> +	if (prev_mode < 0)
-> +		return prev_mode;
-> +
-> +	switch (mode) {
-> +	case REGULATOR_MODE_FAST:
-> +		ret =3D mt6373_buck_write_secure(regmap, info->modeset_reg,
-> +					       info->modeset_mask, info->modeset_mask);
-> +		break;
-> +	case REGULATOR_MODE_NORMAL:
-> +		/*
-> +		 * Switching to normal means clearing FAST and/or IDLE, which is
-> +		 * always done at the end of this function.
-> +		 */
-> +		ret =3D 0;
-> +		break;
-> +	case REGULATOR_MODE_IDLE:
-> +		ret =3D regmap_set_bits(regmap, info->lp_mode_reg, info->lp_mode_mask);
-> +		break;
-> +	default:
-> +		ret =3D -EINVAL;
-> +	}
-> +
-> +	if (ret) {
-> +		dev_err(&rdev->dev, "Failed to set mode %u: %d\n", mode, ret);
-> +		return ret;
-> +	}
-> +
-> +	switch (prev_mode) {
-> +	case REGULATOR_MODE_IDLE:
-> +		/* This can happen for IDLE->FAST and IDLE->NORMAL */
-> +		ret =3D regmap_clear_bits(regmap, info->lp_mode_reg, info->lp_mode_mas=
-k);
-> +		if (ret =3D=3D 0)
-> +			usleep_range(100, 200);
-> +		break;
-> +	case REGULATOR_MODE_FAST:
-> +		/* ...and this can happen for FAST->IDLE and FAST->NORMAL */
-> +		ret =3D mt6373_buck_write_secure(regmap, info->modeset_reg, info->mode=
-set_mask, 0);
-> +		break;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return 0;
-
-[Severity: High]
-What happens when mt6373_regulator_set_mode() is called with the mode the
-regulator is already in?
-
-There is no early return when prev_mode =3D=3D mode.  During boot,
-set_machine_constraints() invokes ops->set_mode() without checking
-ops->get_mode(); if regulator-initial-mode matches the current hardware
-IDLE or FAST mode, the second switch clears the mode bit just set and
-reverts the regulator to REGULATOR_MODE_NORMAL.
-
-The trailing return 0 also discards any SPMI write error stored in ret
-from clearing the previous mode bit.
-
-> +static int mt6373_set_ocp(struct regulator_dev *rdev, int lim, int sever=
-ity, bool enable)
-> +{
-> +	struct mt6373_regulator_info *info =3D rdev_get_drvdata(rdev);
-> +
-> +	/* MT6373 supports only enabling protection and does not support limits=
- */
-> +	if (lim || severity !=3D REGULATOR_SEVERITY_PROT || !enable)
-> +		return -EOPNOTSUPP;
-> +
-> +	/* If there is no OCP interrupt, there's nothing to set */
-> +	if (info->virq <=3D 0)
-> +		return -EINVAL;
-> +
-> +	/* Enable IRQ so that the OCP event can be propagated */
-> +	enable_irq(info->virq);
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Is enable_irq(info->virq) called here before devm_regulator_irq_helper()
-has requested the interrupt?
-
-In mt6373_regulator_probe(), devm_regulator_register() runs before
-devm_regulator_irq_helper(), and synchronously calls
-set_machine_constraints() -> mt6373_set_ocp() when DT enables over-current
-protection.  Calling enable_irq() on an unactivated IRQ triggers
-WARN_ON_ONCE(!irqd_is_activated(d)) in __irq_startup() and unmasks the
-line; the subsequent request_threaded_irq() with IRQF_NO_AUTOEN then
-resets desc->depth to 1 without masking it, so disable_irq_nosync() in
-regulator_notifier_isr() skips irq_disable() and can cause a level-high
-IRQ storm.
-
-Because mt6373_set_ocp() does not track whether the IRQ was already
-enabled, repeated set_machine_constraints() calls can also trigger an
-unbalanced enable_irq() warning.  Recording a requested flag here and
-registering the IRQ helper after devm_regulator_register() only when
-requested avoids both issues.
-
-[ ... ]
-
-> +/* The array is indexed by id(MT6373_ID_XXX) */
-> +static struct mt6373_regulator_info mt6373_regulators[] =3D {
-
-[Severity: Medium]
-Can probing more than one MT6373 instance race on and corrupt the global
-mt6373_regulators[] array?
-
-mt6373_regulator_driver sets PROBE_PREFER_ASYNCHRONOUS, and
-mt6373_regulator_probe() mutates VBUCK4's uV_step and n_voltages,
-info->virq, and info->irq_desc.data directly in this static array without
-locking.  Because mt6373_irq_remove() is registered with &info->virq,
-tearing down one instance can call irq_dispose_mapping() on another active
-instance's virq.  Making the table const and duplicating it per device
-with devm_kmemdup() would avoid sharing mutable state.
-
-[ ... ]
-
-> +static int mt6373_regulator_probe(struct platform_device *pdev)
-> +{
-> +	struct regmap_config mt6373_regmap_config =3D {
-> +		.reg_bits =3D 16,
-> +		.val_bits =3D 16,
-> +		.max_register =3D 0x1f90,
-> +		.fast_io =3D true,
-> +	};
-
-[Severity: High]
-Should val_bits be 8 instead of 16 for this byte-addressed SPMI register
-map?
-
-The registers in mt6373-regulator.h are 8-bit registers at consecutive
-1-byte offsets, matching drivers/regulator/mt6363-regulator.c which sets
-val_bits =3D 8.  With val_bits =3D 16, every single-register transfer spans
-reg and reg + 1: for example, disabling VBUCK0..VBUCK7 writes 2 bytes at
-0x212..0x213, overwriting MT6373_PMIC_RG_BUCK1_EN_ADDR with 0x00 and
-turning off VBUCK8 and VBUCK9.
-
-[ ... ]
-
-> +	interrupt_parent =3D of_irq_find_parent(dev->of_node);
-> +	if (!interrupt_parent)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Should missing OCP interrupts fail probe here instead of leaving OCP
-disabled?
-
-Documentation/devicetree/bindings/regulator/mediatek,mt6373-regulator.yaml
-documents OCP interrupts as optional and does not require
-interrupt-parent, and mt6373_set_ocp() already checks for info->virq <=3D 0.
-Aborting probe with -EINVAL here (and when irq_create_fwspec_mapping()
-returns 0) breaks valid Device Trees that omit optional OCP interrupts.
-
-> +	domain =3D irq_find_host(interrupt_parent);
-> +	of_node_put(interrupt_parent);
-> +	if (IS_ERR(domain))
-> +		return PTR_ERR(domain);
-> +
-> +	fwspec.fwnode =3D domain->fwnode;
-
-[Severity: High]
-Can domain->fwnode cause a NULL pointer dereference when irq_find_host()
-fails?
-
-irq_find_host() returns NULL rather than ERR_PTR() when no matching domain
-is registered yet, so IS_ERR(domain) is false.  Because the driver sets
-PROBE_PREFER_ASYNCHRONOUS, this can crash during boot before the parent
-SPMI interrupt controller registers its domain instead of returning
--EPROBE_DEFER.
-
-[ ... ]
-
-> +		fwspec.param[1] =3D info->hwirq;
-> +		info->virq =3D irq_create_fwspec_mapping(&fwspec);
-> +		if (!info->virq)
-> +			return dev_err_probe(dev, -EINVAL,
-> +					     "Failed to map IRQ%d\n", info->hwirq);
-> +
-> +		ret =3D devm_add_action_or_reset(dev, mt6373_irq_remove, &info->virq);
-> +		if (ret)
-> +			return ret;
-
-[Severity: High]
-Does mapping per-regulator OCP interrupts directly against the SPMI
-controller domain fail probe with -EBUSY on MT8196/MT6991?
-
-On mediatek,mt8196-spmi, mtk_spmi_rcs_irq_translate() ignores intspec[1]
-and maps all interrupts for a USID to a single hwirq:
-
-drivers/spmi/spmi-mtk-pmif.c:mtk_spmi_rcs_irq_translate() {
-    ...
-	*out_hwirq =3D intspec[0];
-	*out_type =3D intspec[2] & IRQ_TYPE_SENSE_MASK;
-    ...
-}
-
-Every iteration therefore resolves to the same virq, and
-devm_regulator_irq_helper() requests it without IRQF_SHARED, failing on
-vbuck1 with -EBUSY.  During the resulting LIFO devres unwind, vbuck1's
-mt6373_irq_remove() calls irq_dispose_mapping() on that shared virq before
-vbuck0's devm_regulator_irq_helper() frees its threaded IRQ handler.  Even
-with IRQF_SHARED, regulator_irq_map_event_simple cannot tell which of the
-31 regulators hit overcurrent without a dedicated PMIC IRQ chip/domain.
-
-[ ... ]
-
-> +		hrc =3D devm_regulator_irq_helper(&pdev->dev, &info->irq_desc,
-> +						info->virq, IRQF_NO_AUTOEN,
-> +						REGULATOR_ERROR_OVER_CURRENT,
-> +						NULL, rdev_arr, 1);
-
-[Severity: Medium]
-Does calling devm_regulator_irq_helper() unconditionally in the probe loop
-spawn up to 31 permanently dormant IRQ kthreads?
-
-regulator_irq_helper() calls request_threaded_irq(), which creates a
-dedicated kthread even with IRQF_NO_AUTOEN, while
-ops->set_over_current_protection is only ever invoked from
-set_machine_constraints() during registration.  Any rail without DT OCP
-constraints keeps its IRQ mapping and kthread idle for the lifetime of the
-system; requesting the helper only when OCP is enabled by constraints
-avoids this overhead.
-
-> diff --git a/include/linux/regulator/mt6373-regulator.h b/include/linux/r=
-egulator/mt6373-regulator.h
-> new file mode 100644
-> index 0000000000000..e9f69acf17d49
-> --- /dev/null
-> +++ b/include/linux/regulator/mt6373-regulator.h
-
-[ ... ]
-
-> +#define MT6373_PMIC_RG_BUCK_VBUCK8_VOSEL_ADDR	0x224
-> +#define MT6373_PMIC_RG_BUCK_VBUCK9_VOSEL_ADDR	0x225
-> +#define MT6373_PMIC_RG_BUCK_VOSEL_MASK		GENMASK(8, 0)
-
-[ ... ]
-
-> +#define MT6373_PMIC_RG_VRF09_AIF_VOSEL_ADDR	0x1f59
-> +#define MT6373_PMIC_RG_LDO_VT_VOCALSEL_MASK	GENMASK(7, 0)
-
-[Severity: High]
-Are MT6373_PMIC_RG_BUCK_VOSEL_MASK and MT6373_PMIC_RG_LDO_VT_VOCALSEL_MASK
-wider than their hardware fields?
-
-The buck VOSEL registers (0x21c..0x225) are 8-bit registers with 192
-voltages (selectors 0..191), so GENMASK(8, 0) exceeds the register width;
-combined with val_bits =3D 16, bit 8 spills into bit 0 of the adjacent
-buck's VOSEL register, corrupting its voltage on writes and returning
--EINVAL on reads when the next buck has an odd selector.
-
-Similarly, the pickable-range LDO VOCAL and VOSEL fields only use 4-bit
-selectors (0..10 and 0..15, matching MT6363's GENMASK(3, 0)); using
-GENMASK(7, 0) causes regulator_get_voltage_sel_pickable_regmap() to fail
-with -EINVAL if bits [7:4] are non-zero and clears those upper bits on
-writes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214133710.2161=
-662-1-angelogioacchino.delregno@collabora.com?part=3D2
