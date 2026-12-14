@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236542;
-	b=TrboUBK1AcAMuUCS8vToMs4s9CcspDgb+23FqEfGEK+5BLRxj/FeMREClVtgl2cxicZy
-	 Xss1PDlzEsxduRgasuli0A7y8QqXR8/Tt/WSQj5J23iQCjW5hSbQuUKQGQJUE/i/LSUQa
-	 TNsYVrprlzkuLy1GOFDMdGMCh4Clh/+SL5lUXrXQQHs0LuHhXWzPgcBeD/OOZj8htuoKo
-	 KEHzRuF7tpNgvYheqLirsrsN+m6aqL+Ze+8/6LicdIWEqWO0lAYPFeGwvsxe5jLs6TPln
-	 acYubFgBXp3kyUdJEm6WcN9SWyIXaYhaHQI/+NXAPp6YryV2aBQ7eW6IhuIi4niGpHw==
+	t=1797236594;
+	b=xoUMDq4ARd8eRddc6zdDsT1qcaHR4sOH0oBWNuKmnFvDCgrUwdOvIkUrTEV+Ykn6MTjP
+	 PVcx0nMjTX8mQ7NmxZmtQRUW0dC+zUMGBpctbcfDfZU5WmbUSUUpYEOqweyu/h6CFqPwp
+	 4Aoe7XDG6CtJPmiEQLtuyTwNx9rzg1fJvv14tTivF55oRVoe2jludRmGEwsgnIIkQWwsM
+	 MeWqWQ9T/rcbKdGYSLItQthyPDmi4zQ7qbTbtXBj0IBE+iYdmKu7kxlV5e2n/1jsYuOBv
+	 j537qMNBY1SDdHYRWn5xBnxwtOI79f2RVw4wgotDk2gch0fBrybxc44/hRTziatKZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T/plLcWwUEeFcZvbsqwc8CBMw351+qus0EJ/36UWfQ4=;
-	b=bsnhUX9/XO/gO7IPaVS1j3QvivSKjxuIdVrkDFmkyuMucefoOndzKEsBkQQGjU7116gM
-	 mi61AMTft8RRA7y5mFv/3kPMJ8t92EpKHqgBGZb+2qrhBs7vr8LXjIdKZ8FKcSYlI+n9W
-	 PYifw/l/U/1dRrC/QevIKXNiUA6UG6ry54bXFU8PsnlphpvwjhVqDXmgkWgFIhy+Vjx3H
-	 qqX4rWwBOIvsv5SfQlWGTvKqjmgQ7AN2eJeTVDMXnIN0D3w0Q0y2XhbLudiKydFaqgt4a
-	 cCZnIe1Rdbcyb+fLXDoykm1o0BlUlWazKUJLmitBhLDWOHWP2XX+fs823os+SFUkJYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236594;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=t3dZHEbflI4R8fX62XYR8hEWS64oDFrjZs61csSczds=;
+	b=zOPBs3blmW7AOcvnsa6Ek17AvWnmHnwyJMbQsKKsfqfDjkmAWcUd56S5aMbX8tuHOQkp
+	 mlYM6M+4pEfhB/ygvKWwSTrnDENNumLQGVF1g8BcZpfwMCiyzGCscCbX2r5rGY8ogNbY4
+	 PEl89AwUfAIhtaTAr0QkjP54j3KGhkoOTnqNKQsehmhONqg1ie5nPR+i1B2F3txr7xvUI
+	 2NlwoT+9ijEsx2qdemjawRA3mwOLCKBoHmrOdHy8v/r053FviHOkOAeEifQ+6AZXo94kK
+	 fjwEguh+ufXxfgmj7iSz9i2Yn+VGqqBy8skRK6yR95w8ZWiKGfERQOmBJ86LlIxmcGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="EbB4ifV/";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW;
+	arc=none smtp.remote-ip=91.218.175.96
+Received: from mta0.migadu.com (out-96.mta0.migadu.com [91.218.175.96])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7948D606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:22:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7948D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B1AA606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B1AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EbB4ifV/
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a358881793so1800280f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 00:22:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797236541; x=1797841341; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T/plLcWwUEeFcZvbsqwc8CBMw351+qus0EJ/36UWfQ4=;
-        b=EbB4ifV/MPBLBvcq2es00oj4M6Eor1qfJXQZ90NqXSND/AqrmY0/rvd9ZijWnARENS
-         iZmV9sjnWFdiWjEUPd3qfSktePdlQ33dC+NseFpinMgK8V2NF3ijrWRlYC+3WWGi4J5L
-         6sqT5/sPZ5KPCXDXMwUZ8mD5b4ZhJw2fIthGbiXp6hUl7EJuh5ieHHSkeRYfR2HfiEbd
-         ec2zpDJml3RPmQNGtooh8Io1tqAICWGoEoBuzSPfuoiwiQg96dFWRUB0zL/gchMfjJMD
-         FezRmYtvmLmRkeYr3BSbiU3ExHk/DCNj+CSxZ4UfJ6BWZ4ldvkDHDXlXCub5ouFjgODs
-         licg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236541; x=1797841341;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T/plLcWwUEeFcZvbsqwc8CBMw351+qus0EJ/36UWfQ4=;
-        b=1XewsI42b08FGrYevn/oTtJZ/MvOqFWADq4cGWG3UlZnfMYwqRCBrlGuQgzSC5kMb8
-         YK450u2Mn/wboZWE0ekyvqTnrwtjl6tL43dKeXxSmQt39z3HrmmoSJRRS+2xxYiEqZx/
-         8jZimhiP2TZnBCs7wnVPfGG4dvTZrRssGgcTC3mnz+2tMGNVP33F/L3XfaHGkuek08bN
-         SsF3SzRAmSl5FqEb1F3LT4Uq3DEYVChaXfcDL3Q2zPXn/OXEvJgvjyPZsUABAm7zEYOS
-         2phYLz/epGAKQTLYngW/dTE9xIgdet39QLN+/89uSW4b/VHeifqa9UzwhVJi8s1tQi6l
-         OuOA==
-X-Forwarded-Encrypted: i=1; AL+hErGIXjJxWmVqI9oor6ycQpf9HIW4BNZuD7WjwQHXii5F1nQ8ye7w5IaFXhR68z4ENId0w8SKTXodI8qv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLjvkqcoingUy+Bbu3ebK20uZrHklVGrMXD2esmwCX9YVLMl0U
-	qz8zl3bS9UyNIpdCeM14HG4jDp8y1kly0ACgB1VmeXMJXNH5pDLY6/FQNuaTwt1UJLU=
-X-Gm-Gg: AZFdTZdugNQ6gaaQhsK9dXsJxfm6fwNIzx+yypP+hS2nxyLaut0rOXW5ws6KF0pRGjx
-	lT7GIVpklUHvm59mcmq813Lcwn3bKF7LPZKsCnVzieXZWZLFpqpFlZG3x5w1qZDEh7E13M8BZ/N
-	tjYivid53FnaggObiRADMGMuTQI4fzAQruweLYnWK3D24/qO/aJrQUi7KCWCB52BVnZGXu2P898
-	YYU/F04550ufGnoRmF2gN4MRRJN646EZNF7j6WRpJU3koMGtZCchFXRSNuW1Gq1ZoXuxk6yKr1C
-	Tx4HMlMGyZ8E3hrYaShaHyOsKdBt6bkMc9oZlKlkD6uDYPtI6LKP5QCveTihC82wOBlPYegzptS
-	f+D+e70PmeJeDT6NcuSj/Lq1/mmlkcG+2/xZsD7dmauH9otr1cB5EfPDT1oG32CI27XYVz/Ya87
-	7bF2HLPK+MuyZ75nkJtHcl1s2Tc51VBl+EHm7pFzYybD2o4swJBn+ft1hRysAb2KkGTXZPNpH+G
-	Cxek/YnOmBnrOAFf9i5jCqA3wfc2e1SjIfAFJKLfjTCsx4bdf3X/vbSC+oFyH4ITv2dMJZZYY0v
-	6ZnJp7Z4gkg2ppRRkZLudLknMIf9A2hSDNefAxEhO6aub96qYycnQeKsB1WiIwZ+DUVQBXXRaJ5
-	J27x7Gq1mS9Zw244eyzv00tCHb2rIVgh02T1esA==
-X-Received: by 2002:adf:e19e:0:b0:491:3fdd:af42 with SMTP id ffacd0b85a97d-4e4e57720b7mr10239268f8f.37.1797236540904;
-        Mon, 14 Dec 2026 00:22:20 -0800 (PST)
-Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm7866159f8f.13.2026.12.14.00.22.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:22:20 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:22:18 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZUTZXXrW
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7GK9uPqH/jeBK/Tiy56Mv1w5VfdRp1G+qDZY0tD0364=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797236591; v=1; x=1797841391;
+ b=ZUTZXXrWCtA99VwpCPMazEUQpt9rY6wpLYQkj2ZfAS/KflkrAPJm1TTDeD9HIolBmv1UivWv
+ Zo4pEAiyGdJJmz1dlpRXN3mlyEYdcHrXhGiydkMfxsVhoJYjMvZhlmsxgrGdzDiaVjEmVPcYBmY
+ F3W64CWD0/8YgyfgGZ2DBHoc=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7a3e7145037a4522;
+	Mon, 14 Dec 2026 08:23:11 +0000
+X-Mizu-Trace-ID: 7a3e7145037a4522
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 09:23:04 +0100
+From: Richard Leitner <richard.leitner@linux.dev>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Daniel Palmer <daniel@thingy.jp>, Romain Perier <romain.perier@gmail.com>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] pinctrl: Add MStar/SigmaStar pin controller driver
-Message-ID: <ax-m6-23pnLpF2uR@monoceros>
-References: <20261211171601.2032235-1-angelo.compagnucci@gmail.com>
- <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Message-ID: <ax-m3WTVaPInnMgk@bombadil>
+References: <20261210-vc-mipi-ctrl-v2-0-3c9b6ee2c497@linux.dev>
+ <20261210-vc-mipi-ctrl-v2-2-3c9b6ee2c497@linux.dev>
+ <7213805.lOV4Wx5bFT@steina-w>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,43 +70,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xhb6qjr3svpxziri"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211171601.2032235-3-angelo.compagnucci@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7213805.lOV4Wx5bFT@steina-w>
 
+Hi Alexander,
 
---xhb6qjr3svpxziri
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 2/2] pinctrl: Add MStar/SigmaStar pin controller driver
-MIME-Version: 1.0
+thanks for the feedback!
 
-On Fri, Dec 11, 2026 at 06:16:01PM +0100, Angelo Compagnucci wrote:
-> +#include <linux/mod_devicetable.h>
+On Fri, Dec 11, 2026 at 04:16:20PM +0100, Alexander Stein wrote:
+> Hi Richard,
+> 
+> thanks for the patch.
+> 
+> Am Donnerstag, 10. Dezember 2026, 17:15:56 Mitteleuropäische Normalzeit schrieb Richard Leitner:
+> > Vision Components MIPI camera modules feature an FPGA-based controller
+> > between the module connector and the image sensor. The controller sits
+> > on the host I2C bus and forwards I2C transactions addressed to the
+> > sensor onto a separate, sensor-facing I2C bus. It also provides the
+> > sensor clock, derived from an oscillator on the module, and switches
+> > the on-module sensor supplies.
+> > 
+> > This binding describes this FPGA-based controller as a single, generic
+> > compatible. All VC MIPI modules use the same controller with the same
+> > register interface regardless of the attached sensor.
+> > 
+> > This stability "guarantee" is based on information from the vendor and
+> > on about a decade of experience with these modules. Differences
+> > observed so far come from FPGA bitstream revisions that fix bugs. They
+> > do not change the register interface, are not tied to a sensor type and
+> > cannot be distinguished by a sensor-specific compatible.
+> > 
+> > Should a module ever expose an incompatible interface a more specific
+> > compatible can be added then.
+> > 
+> > Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> > ---
+> >  .../vision-components,mipi-module-controller.yaml  | 101 +++++++++++++++++++++
+> >  MAINTAINERS                                        |   7 ++
+> >  2 files changed, 108 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
+> > new file mode 100644
+> > index 0000000000000..feb40edb2389e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-module-controller.yaml
 > [...]
-> +#include <linux/platform_device.h>
+> > +examples:
+> > +  - |
+> > +    i2c {
+> > +        #address-cells = <1>;
+> > +        #size-cells = <0>;
+> > +
+> > +        vc_mipi_ctrl: controller@10 {
+> > +            compatible = "vision-components,mipi-module-controller";
+> > +            reg = <0x10>;
+> > +            vcc-supply = <&cam_3v3>;
+> > +
+> > +            #clock-cells = <0>;
+> > +            clock-frequency = <37125000>;
+> > +
+> > +            i2c-tunnel {
+> > +                #address-cells = <1>;
+> > +                #size-cells = <0>;
+> > +
+> > +                vc_mipi_sensor: camera@60 {
+> 
+> No need for a label here.
+> 
+> > +                    compatible = "ovti,ov9281";
+> > +                    reg = <0x60>;
+> > +
+> > +                    clocks = <&vc_mipi_ctrl>;
+> > +
+> > +                    avdd-supply = <&vc_mipi_ctrl>;
+> > +                    dvdd-supply = <&vc_mipi_ctrl>;
+> > +                    dovdd-supply = <&vc_mipi_ctrl>;
+> > +
+> > +                    port {
+> > +                        ov9281_ew_out: endpoint {
+> > +                            remote-endpoint = <&mipi_csi_0_in>;
+> > +                            data-lanes = <1 2>;
+> > +                            link-frequencies = /bits/ 64 <400000000>;
+> > +                        };
+> > +                    };
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> > +...
+> > +
+> 
+> Superfluous newline at the end.
 
-Please don't include <linux/platform_device.h>.
-<linux/mod_devicetable.h> already gives you of_device_id without pulling
-in several more *_device_id, so just drop <linux/mod_devicetable.h>.
+Sure. Will fix both (and the relevant part of the sashiko review) in v3.
 
-Thanks
-Uwe
+regards;rl
 
---xhb6qjr3svpxziri
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfpzcACgkQj4D7WH0S
-/k4rDwgAsGCOJJQS63ue84OnPqLqwmgjowKKsWCdMYx2iRQ50UGjVDFVyv0L97yU
-rQdlhHLufYIX4tfuKvLcI71EPRqPQA05PtgSJaIrCoqAhOUzGYjvTCDWzWYw0rdN
-3AoTgsWT6Ent5df4WeGEa0aMF46ouVFRbFYDi0kxnc8l4xxZ9iqfgZ1BVM9OpnDc
-FXIpWU7spbvhmNknGBPyx0zeelABt21wrDza0t4iqyZ0DDMV132oijXYODlbe9b8
-yzM0Aw5dJfoiwk8QrekezTxGYdeWovnvb+C0Px0QHhHRoFxRHdaxtBOOAUIk1s3w
-wHzCYcikoywI1OQh51Gr1AVvrE0smA==
-=0mrq
------END PGP SIGNATURE-----
-
---xhb6qjr3svpxziri--
+> 
+> 
+> Best regards
+> Alexander
+> -- 
+> TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+> Amtsgericht München, HRB 105018
+> Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+> http://www.tq-group.com/
+> 
+> 
