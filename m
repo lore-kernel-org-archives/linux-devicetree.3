@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273881;
-	b=kJY8nEMmhTvohKDH1OSz4LbgQ0fEA2yIrzoQ4YiEcb6ps9DgoK3QhDkTVcH81F2E0J/h
-	 aRcXUBO+Zbzpp0L8NXJwT1bPvCA8EKldUyP2tmokClefunFNAT3btadejAjel04KcdGNB
-	 0fQkXqBA0CaJQ5xvrRt85XeMwtyDSWyMNZU61TZR/L7vPGjlZO3QzIaPrbLrhwn4ZAS4I
-	 HoZLNSNlO0+x0nI4RgroLgFq/09gyPvnzQJCiYarKO96SdPyJAgkq5U4Yi/68rIH4A+kS
-	 oYWN3ex0DOL02iyU4SWA6xameJmAMb45iQsyqOUGiG968ZZFaKT9nv5KsFE4YgqkFXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273881;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EIiZgdZyR5bomcxCAeFO7G3E074Sk3THCbssnq5HsT8=;
-	b=xrz5wKBWhXhZeXgtgZKHT45zL+jYLkeUpW0UFmhnQXQV3EIw9sJ/teD2NQUm2VXZkGRm
-	 3DzviD+OJ19+Y3C8lPxGVGOfoFLYnQQhEslo5Kam5DND/8MFJA+dQbydpNIc9q1T2Jhc9
-	 +xm6P8K2mkbproS8fpQn8QzRdrtmIyX403neRW6CN5Vmzr21Ol2CEteQx2E8TTlX7qSzo
-	 93YbXuLDYeRRe8fwAkBI6JsTH3EqgXQS21rrCHM9v9RNNeq84HdE5A/3F8rbR6F0p0Fhg
-	 YKvOHejFXQ+IKnQukHQxr1pWgEhqY33+9WEF5AtkR9EVkxGdx6ueDHur5pjOrwQKANg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUXBqlCZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797273990;
+	b=Sd1SGdHcQbvJQ5J6nlixggkju9mWpn6TL5O3LMOBKmUWKrZS38/iSK/u5V+E2Fzm0/pV
+	 IwbfD/kG1NZdOTceD0+EZJRlIjJ98SVbUpJcB7eKzZjja/qN24PM0Yo39r5NJoodM4GjX
+	 /UKxK7fBHMuR18cDql/dcpD9LckbtoA5YopE1yxHW/IeUjF9/e/MzgNuWXvESZ9pI9Ge1
+	 SmnKLXygWMGGa2zc1FQ722dLZ0ZcWf+qmpkPNd8FV6kZYRzr3oU/+FFKA9xmkKb48QE4e
+	 PFalsa8wDUoX+JmqKKD6zL+2btezZx4HFCMneFfEOf2DgU+WTZIOqxXLBoxMAkXaBYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273990;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=9LN3hgUNQ8KxpM9S3/BscIulU/5xljs9DSt/JeLiRrI=;
+	b=FWW0+SrbFF7OABezwGjZXLEGlK0PwfsJw372sY0uGNXq4mWfOFfiZilEpP5Q2MC5ETGE
+	 UetJlrbJ0eQjhBnkykb9jmlCHTHRxNt/DC0PAEKjn/1HlqKzQ2joUd57Na3JcF7dawLy3
+	 X+lZlJSTMI3PPFN24tZhD7PUwMQRo8vnJjv/9XA9VkjKGPbBFUxJlyTMhnZxcfQFnJaHV
+	 gZNMnYagI85rg2S1vHaqc5ugqvbHEuRIohUX1CoP7bQMDKp/4zDiRd3D0xf4AU4Sk36ET
+	 o/2p27Sl/g6Qc7YuYbyqCG2i1GK0PLMJcf3x9DseD4Qpd7d5nKleA+2Bnl57JjsN7EA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=QFIn7bO5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869AF606A33B
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 18:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFFE606A31F;
+	Mon, 14 Dec 2026 18:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFFE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUXBqlCZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336A81F01567;
-	Mon, 14 Dec 2026 18:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273881;
-	bh=EIiZgdZyR5bomcxCAeFO7G3E074Sk3THCbssnq5HsT8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZUXBqlCZt0IxawQWZjyVQHKv4frzZ/EX3ybILLixg61gY5esP10AjGoMWC5ABoKqj
-	 XBUA4GiRLjTgx3JbF3hPRwaV8ewH0T3gUECQdvI3lbN5/01YF0AKfxO2zKQwxauQHY
-	 Tv1PWcN9RIkWoo7fHeYjRYJQmdLj9QBLbH4UfVFRKqs4R0JmpEZ+rPHti5gb/maLAA
-	 K4FVAB+a2PZ+UWazc++V942U0BzUUSQGVayKTQ7dpMHHWTc8aBGnOEN6tOS9l/gsG0
-	 PRWNhCetmcwruHealgfY06t0pdnvDLqhWIA2eribifZ5Qiyoveb3gEv17cIfssEx5H
-	 h3Yk6LzNhxIwA==
-Message-ID: <sashiko-outbox-269283@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: display: bridge: Add Rockchip RK628
- video interface bridge
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214183334.133780-2-gianfranco.mariotti94@gmail.com>
-References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
- <20261214183334.133780-2-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=QFIn7bO5
+ARC-Seal: i=1; a=rsa-sha256; t=1797273971; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=DraIN0a9Rwb3UlEMf/NdB8OVTXmVXEkp9FEmI6z2KDfWc5rz+2bA4jLxxijf0L4p+6VBl1U/Ozh/OgifYZV0Em9N9x17SPz3L+ZsalaJg+p6Tjp7iBlk9FV/MwatyykhzGducgHy1/rUNTOWg0xWNWcCGIkJxSkgmBKo2CrWpwc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797273971; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9LN3hgUNQ8KxpM9S3/BscIulU/5xljs9DSt/JeLiRrI=; 
+	b=M4quXPD7YHrETr9D9jhdk0dmnFB3ydXRMbLyn+pHC1qwpHBBpVvhZvMqbX/HeElBIxE1YsOAVE2h9xsa3PVLPL/PWeyVyIG05iW20UztQBWLmW6+6aOymXfLDAzRVYsi6dK2I5cuvzzQBPmnQq0gcVbOzk8xFlmlAK/0taDquCo=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=QFIn7bO54g4UHELIlBwoIxoxPz9V1VkRSxnsf4JtxyvKQdHBw+AAoacIGbe1D3gLanbMBSYpMS6rzwo6dXTYl6KmpWoDuCyZjiViz4hO9dr0ooPIrV1HVqG2Hl34uP50XUDSBP2vM0EodLy6Osk7hy9Aat/eQkGSzbzIF9tn9Ro=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=9LN3hgUNQ8KxpM9S3/BscIulU/5xljs9DSt/JeLiRrI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797273970367846.4321230383684;
+	Tue, 15 Dec 2026 00:16:10 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v2 0/3] remoteproc: qcom: pas: Add Camano remoteproc
+ support
+Date: Mon, 14 Dec 2026 18:45:40 +0000
+Message-Id: <20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,108 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:44:40 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Oyw6CMBBFf4V0bU1bHkFX/odhUdpBxoQWp4VoC
+ P9uQRN3Ls/k3ntmYQEIIbBztjCCGQN6l0AdMmZ67W7A0SZmSqhKKllwowftPCcYfISRvOGtPeV
+ FV9aVtDVLvZGgw+e+eW0+HKb2DiZuQ98EwWNKsviL9Riip9f+ySy36z/pLLngrdbKVmXSG3tB1
+ wE5L1QujuhYs67rGz1MM4TeAAAA
+X-Change-ID: 20261214-camano-remoteproc-bd934f5861d8
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Luca Weiss <luca.weiss@fairphone.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: rk628: MIPI DSI0/DSI1 outputs lack DSI host
-  child-node schema
-- [Low] dt-bindings: rk628: port@1 8-lane GVI conflicts with Channel A
-  and port@2
---
+Document the ADSP, CDSP, MPSS and WPSS Peripheral Authentication Services
+on the Qualcomm Camano SoC (e.g. SM7550) and add driver data for the CDSP.
 
-commit d91a0197376d85c9279f46ac2ad104d1d3c32aba
-Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+The ADSP falls back to SM8550 and the MPSS and WPSS fall back to Milos;
+only the CDSP, which uses the MXC power domain instead of MX, needs its
+own driver data.
 
-dt-bindings: display: bridge: Add Rockchip RK628 video interface bridge
+Tested on the OnePlus Nord CE 4: the ADSP, CDSP, WPSS and MPSS all boot.
 
-This commit adds the Device Tree binding schema and MAINTAINERS entry for
-the Rockchip RK628D/RK628F video interface bridge, describing its power
-supplies, clock, interrupt, reset GPIO, and OF graph video ports.
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Changes in v2:
+- Add the Camano ADSP to the sm8550-pas allOf block that allows 6
+  interrupts and 2 memory regions (Sashiko)
+- Drop the dependency on the interconnect series, it was not needed and
+  broke dt_binding_check for the DT bot (Rob)
+- Link to v1: https://patch.msgid.link/20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in
 
-> diff --git a/Documentation/devicetree/bindings/display/bridge/rockchip,rk=
-628.yaml b/Documentation/devicetree/bindings/display/bridge/rockchip,rk628.=
-yaml
-> new file mode 100644
-> index 0000000000000..5186a20da7124
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/bridge/rockchip,rk628.yaml
-> @@ -0,0 +1,253 @@
+---
+Aditya Choudhury (3):
+      dt-bindings: remoteproc: qcom,sm8550-pas: Add Camano ADSP
+      dt-bindings: remoteproc: qcom,milos-pas: Add Camano CDSP, MPSS and WPSS
+      remoteproc: qcom: pas: Add Camano CDSP support
 
-[ ... ]
+ .../bindings/remoteproc/qcom,milos-pas.yaml        | 57 +++++++++++++++++-----
+ .../bindings/remoteproc/qcom,sm8550-pas.yaml       |  2 +
+ drivers/remoteproc/qcom_q6v5_pas.c                 | 21 ++++++++
+ 3 files changed, 67 insertions(+), 13 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261214-camano-remoteproc-bd934f5861d8
 
-> +      port@1:
-> +        $ref: /schemas/graph.yaml#/$defs/port-base
-> +        unevaluatedProperties: false
-> +        description:
-> +          Combo TX PHY Channel A output port (TX0..TX4), configurable as
-> +          single-link LVDS, dual-link LVDS Channel A, MIPI DSI0, MIPI CS=
-I-2 TX,
-> +          or GVI.
-> +
-> +        properties:
-> +          endpoint:
-> +            $ref: /schemas/media/video-interfaces.yaml#
-> +            unevaluatedProperties: false
-> +
-> +            properties:
-> +              data-lanes:
-> +                minItems: 1
-> +                maxItems: 8
-> +                uniqueItems: true
-> +                items:
-> +                  minimum: 1
-> +                  maximum: 8
-> +                description:
-> +                  Active serial data lanes when operating in MIPI DSI (1=
-..4),
-> +                  MIPI CSI-2 TX (1..4), or GVI (1..8) mode.
-> +
-> +      port@2:
-> +        $ref: /schemas/graph.yaml#/$defs/port-base
-> +        unevaluatedProperties: false
-> +        description:
-> +          Combo TX PHY Channel B output port (TX5..TX9), configurable as
-> +          dual-link LVDS Channel B or MIPI DSI1.
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
 
-[ ... ]
-
-> +    dependencies:
-> +      port@2: [port@1]
-
-[Severity: Low]
-Does 8-lane GVI on port@1 conflict with Channel A (TX0..TX4) and port@2?
-
-port@1 is described as the 5 pairs of Channel A, so 5..8 GVI lanes spill
-into Channel B (TX5..TX9).  Since dependencies does not forbid port@2 when
-port@1 uses more than 4 data lanes, the schema accepts a device tree that
-assigns 8 lanes on port@1 and 4 on port@2, double-allocating Channel B.
-
-In addition, video-interfaces.yaml uses 0-based data-lanes indices when no
-dedicated clock lane is present, so enforcing minimum: 1 imposes 1-based
-numbering on clockless GVI without documenting the mapping to TX0..TX9.
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Medium]
-Can a device tree attach a MIPI DSI panel or downstream DSI bridge when
-additionalProperties: false forbids DSI child nodes and subnodes?
-
-mipi_dsi_host_register() enumerates DSI peripherals from child nodes with
-reg under host->dev->of_node.  Without referencing dsi-controller.yaml (with
-unevaluatedProperties: false) or defining DSI host subnodes, any DT
-attaching a DSI panel or bridge fails dtbs_check.
-
-Exposing both DSI0 (port@1) and DSI1 (port@2) on one flat bridge node also
-cannot disambiguate which host a panel@0 child or
-of_find_mipi_dsi_host_by_node() lookup targets.
-
-Adding dsi-controller.yaml at the root later would also conflict with its
-^dsi(@.*)?$ nodename pattern against bridge@50 and bridge@51, so defining
-separate DSI host subnodes up front avoids a future DT ABI break.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214183334.1337=
-80-1-gianfranco.mariotti94@gmail.com?part=3D1
