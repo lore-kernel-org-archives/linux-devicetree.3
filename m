@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247459;
-	b=qFeAEoPlgV8Iq0nEjWTFacTUQRPaMkvJGRVJdnmBAIjHCT+0Uee7Te6BLtkRAfE1A45s
-	 ljbIOpA6GItwjCnqyI3OvpMANcpjwFRwbI8sHI4Y2jzNS44r0BR0S3a+mBiJigAOPF113
-	 /PirIpW22+Y+r+u4gJexBNzwsF1w/4dAMU9znx2sfgGCHIx111Yjtf13sFK+y2RbXdVnO
-	 uto1CPvE1AU5ShTW+tH+x4iYJuROCDxMiAY13LSVm+7rUJlX4o0upZniFRAmZ/1KeN51/
-	 1jPIkVFAAVuMCB7gqWKu+nb02IqWSDO6exzSRSNC078WIE/qT2NZOO2IYq9pASfcVYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247459;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LqvgkdCVkoL4RjaWTbizOmt5d8mC3u/1nknD12cgUwM=;
-	b=bYX4aK9NmyZ8TPFTV81qmi4fhNgrGWwA6PysI1HghzljrnM95oz2E3CaYVOvUEqmD7s5
-	 2yydsBFCWAxCjxeRzpI0aQzQx8oOJPSGaqLlrIgWcBiKh2vrd7vwnESVpmYpLg0gpX+D5
-	 vYLytNOcGxgvElhzPUNqNiJ9w6hE6MNG7QBRaNtiCzOoneNpzImoP9LOkUL5tXjj3BeHu
-	 v7ASh+tKAwej2zIlyfCDw/FsRfa/M+YdbwzHm3fBC9G2pEfs1IYjmwtuoQQ2K4PHpNInC
-	 XdqtaygUMHS5jLrmbEVat/VBb6SglIL7bAwX5J1jx2UIlmkklDx0KmZCF564rtT8bTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dj1vaMaz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247515;
+	b=WQemkPQ/6m8sSZgRMlHzNdy9s84jwOISYg9uS/yQI9qQdLmek0ryNkACDvHWkuIH2/E7
+	 lrPIDcnUBDZ3aIlh3WZk0y/upUEC7DaE0KZdfZOvW8oRdGUoIxaKc8NFY5E/qxebpimLa
+	 L5LIc34u40SD6UtAergKdipdzmAI89KC13yNLEHTs7mMO9JuFNYfKaIb9W7e24NIc4p/v
+	 YFgb3g3/lbGyR19yLUuS/oBeHSKppPuP3d0Yx6FwAjBbKwh46ZE0ki0sa64dxN2pjGcXF
+	 6zz2LsHWCzaiuMRecpKp2GQtbgajBstF8hP00+c1+plH9QfQYCRh0rknpxm9Tm8TNVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+	b=LTEQMa7k/8kq0YZqyTwNhVO1ulnEmkr7CDL2M90BOTBPQ7FqShtAXjfXNI45OTD+RokS
+	 qtrl4odnL6/C752S9PkwuvwDSvBWk9YlMXolvfOyS+ljFPrfgj/7iXxlR6AaRwxmBiUGI
+	 BxDpB2m7uSiN1S7rVpdnlMwr3IM6gB+OI5b2CkauhthhP1GgagDY2n3/sVijlsEINCLO3
+	 eF7Ou43hgpJKhReEplPTsTFMHH2yrbAKMkXdGo9iRtSh+Gng2wYPxsT4wGlmCrGkuUZek
+	 kMIul5KMik1oEY/+mRJUi77ohX9Oq1cM3Nh9X3Zadl9H9oy0txMU9WqvD0Sdv5+DX4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F515606A33C;
-	Mon, 14 Dec 2026 11:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25467606A329
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25467606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dj1vaMaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 576CF1F00936;
-	Mon, 14 Dec 2026 11:24:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247459;
-	bh=LqvgkdCVkoL4RjaWTbizOmt5d8mC3u/1nknD12cgUwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dj1vaMaz/fj5QjpSwrUIZD66TmkvW9Y1h4PtUcU76U2roIkM6GQ/9G2e19q3GwL8m
-	 IIxrQ9g8fzOjfpb9o1xaS7hfttC4wElU7+mQEAlAjufb2olJTOtsrpRPaxKiacGcBl
-	 e1H3xs6AWaTWwuZW//yOK3JjIARIZ0DrJruYYNnptqGjtTznQ1x8XWFS3A2VfFnQD1
-	 F5Ua5n07lY8av5qtuy461LmZ9Z2rv1QrJZlCopk126GATqqobW/0rnIFAuOU+wUH+L
-	 CWQ9Y4Ye3Lo+pyxRU9MefVq+X12XBd7b4GoF+vBPnP+oISeiGn5fah2ADAsXABoT6O
-	 l8KFwwXdWeYmA==
-Message-ID: <sashiko-outbox-268429@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 22/22] arm64: dts: qcom: Add OnePlus Nord CE 4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-22-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-22-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QPv3ZJCQ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f05b465cd1so18165385ad.3
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:25:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797247514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U7cGY4y5nObzi3KdmBBp7yGXk/sopiXyAEFK8WFAUt80WlmYUJlgFJuoXWeeLxFjwu
+         gjT/Mif36N6IhW4CVrMZcfmmEDTpTQAIicNqIPLJZDXZSS7yXstSbxvCw4xpmD2z3cLY
+         b/BKP98xlTCcfWMs4v9MvhY1QJ1YKdmBDU5/0TWQiwpEHyHo5e6UL03G7WQaREVcIf9p
+         u1H93DpbklWkL722H5MfwIGUklfGFGTXq6CrzJ6AHdI5rAsOI+TzHzE/KIiSTq3J4btt
+         pvtdfUM4VnqSLffMbjJQJ6ujD6+7C4MFokjC1W4OF/U13NEWLmKHwoSv2am3Rsk+XiPn
+         TrHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        fh=lowllA28HH59pR7x2xHOaW2Adyrn7h2VMZy8LDTU5eI=;
+        b=fTMd2lbeJTVeZLmyz9WoZskr+cwqcwdzCCa17aHn2PaZZmJurLIdbTiZnPJR5A2VRO
+         GlPEl3X+HHOAxwvUZ5wIuysLoXyjeCAWyZAzXCzXmSPoHhQAu2h3omKMGmlJz02QKlwC
+         6PD/uZqf3UrHQHB999/5Qq1pq2SFMLAW2K2V7dKemlXJZp3SFPBZolwiGU/k75eEo0QO
+         kWnvbEVwTNXmjR6NmqkySZpoalqppSXTOmEjcM9eFSsNC3p0367A4Dy0QGsq4Kik4cmQ
+         JepMEnK5M5c8TZWg4J7Y6wXD4TBWEvH6NdSO7CVdpvEm/CQoj9IXgvj5FnO4qe7Hj8Rl
+         BEew==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797247514; x=1797852314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        b=QPv3ZJCQiBRflBvqGpgj5GqWC8LF7nnJ8EPJ0g3ubkQM8ePh0hOc9WoRObYR5x6zIh
+         2dVqTgvfgVgSMDDL1aFXnkAzM7mO6A5G1QZNSiwRUfqqgIvnGEQjwseSaqK4H5PT2nNY
+         3UBR3Wa6rK5/sLaLpn0+5IIENqnLCb34GRpEbeQsVOLjOLqdQKEOB/5rRxQ3ReoSnvAL
+         UeZ2F1IDn63daerTomD8ajCvLfQrQCNVVY6sx7hN8B4viO+mZKIRm8GdVjRijnlokKF8
+         /XCllb3EmhzL2Ftaov9IyYIM4qSlR8juIbBKfLrPjcblodF1Vmuy83C7XdMkpjAQXqR3
+         vr+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247514; x=1797852314;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P3D1LWG7qQxUIFdIWFNyHfPfhZZvRObyIqNf+PrqeZI=;
+        b=mtTj5rTL/IG+XM6gs76oFxBgTkRhCyH5Fg9rFnImT8QcSsw1qPwIB/3LQGLxrKKOqp
+         4XPKl1KpBkO4LpL7Dea8lID5Mkpf2cXsMha8gMWuX3Ab1px0ipx9MQ1i4hZxxgmFuZE3
+         0bFBLWFGzDvSIgORSazMFMDEdZR64pmtxGDt8ObzBAGAwkcKu3UIvTkZukV8UGe6kZPX
+         qsSdvIi1i2i/F7nqFBT5AyOKJt/dt2JamsHScFvsgVU1AdK4Smmvs7JMVhKX1lg05IhJ
+         UHaJTBhmQcRWLRIGWxOPP5x4mrY03NQnc46KKaqM+9btKZIpyH30n4PkavrSRTJ6Kotl
+         QwoA==
+X-Forwarded-Encrypted: i=1; AL+hErGDAd1/N+9R+eFw60tSSZZbwLMFXW/I8w98KOCKc8C/eDAm0hKHiTebX26ClpbhxcZRcsrLHbqFeGHv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOFW0Jhf9rxxXfS819XrMU46lo3KaTA2OuaM7yzzy3E5iSMXpm
+	xDtaGpNZ+of2Y2YlQvY9JVGB8UIccJL7qpyXFy+SRhx6r5rEXZWr1y0Peid1hC4IoRWz/ACg2DK
+	v6ndb2rYxysfAGznhpS6Vw+YE/rImm8o=
+X-Gm-Gg: AZFdTZdwAY3haRdlVT/sTBKiBiKaXs3abm1GgxTg9luvEC3qp7WgqrJ8gP6D0mX8C4G
+	CNjSEuPgBDf29JBXmuKv4xYqPC6BS+QoYdlnhLSADyxPc83zka0sJaf60kL5Z5L2q+GlqMuwkze
+	KzxHIejERS0wcaqIEH4rHCRLPgbMFuj0CLqt/jebPE5KGRS5JArsah0o03z/eFPLYt1EwV9LHhr
+	RwD1cexU+B7ce54fH5fijVcGz9QB9yudT+BuNhinlfwxRCkjYJWXnAkI8wfd3b3XpDljrfDK4XD
+	0fbs+dGdArxJ2EdocDT0aBjwx2PknlvsU4BmFS40MirhRC98dfFPdl+3RunbghYK9ZvBlCtVJ2m
+	zaBLNv127Qn/3z4+vq4FT35mQsX4SCfG48DFb75ej39HIjKMaWn0hOmj9ArG1Ezc6SRnxXXZ/pT
+	FU8Dx63OC5ADl2
+X-Received: by 2002:a17:902:ce8c:b0:2f1:950d:f7ef with SMTP id
+ d9443c01a7336-2f49f53cb42mr49620815ad.34.1797247514395; Mon, 14 Dec 2026
+ 03:25:14 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,126 +104,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:24:16 +0000
+References: <20261210182619.377618-1-pmazzini@gmail.com> <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+In-Reply-To: <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Mon, 14 Dec 2026 11:25:07 +0000
+X-Gm-Features: Aa3M54rqMHittXI4yqsGSM592jWvU50Unfhd5UfQFjJz1HnJEj1R-UI9LkKsGII
+Message-ID: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: PM8010 vdd-l5-supply voltage below
-  vreg_l5m_2p8 output
-- [Medium] arm64: dts: qcom: PM7550 vdd-l1-supply max voltage below
-  vreg_l1b max
-- [Medium] arm64: dts: qcom: PM8550VS NLDO supplies wired to vph_pwr
-  instead of SMPS
---
+On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+> And how does driver going to behave with older DTB?
 
-commit 98c846f7c958bea9a87f823219ef9130f3132061
-Author: Aditya Choudhury <mail@inferno0230.in>
+DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
+Their PA interrupt was added to work around the off-by-one numbering
+this series fixes.
 
-arm64: dts: qcom: Add OnePlus Nord CE 4
+> I see no driver patch (#1) so impossible to say.
 
-This commit adds devicetree support and the Makefile entry for the OnePlus
-Nord CE 4 smartphone based on the Qualcomm Camano/SM7550 SoC.
+Sorry, you were not on Cc for it: "pinctrl: sunxi: dt: number the IRQ
+banks from the first one that has IRQs",
+<20261210182619.377618-2-pmazzini@gmail.com>.
 
-> diff --git a/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts b/arch/arm6=
-4/boot/dts/qcom/camano-oneplus-benz.dts
-> new file mode 100644
-> index 0000000000000..7cfa9af91edc9
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts
+> Please start using b4 to send patches correctly
 
-[ ... ]
-
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm7550-rpmh-regulators";
-
-[ ... ]
-
-> +		vdd-l1-supply =3D <&vreg_s3b_0p88>;
-
-[ ... ]
-
-> +		vreg_l1b: ldo1 {
-> +			regulator-name =3D "vreg_l1b";
-> +			regulator-min-microvolt =3D <880000>;
-> +			regulator-max-microvolt =3D <1200000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Can vreg_l1b regulate up to 1.20V when its parent vdd-l1-supply is
-vreg_s3b_0p88 (capped at 1.04V)?
-
-PM7550 ldo1 is a pmic5_nldo515 linear step-down LDO and cannot boost a
-0.88V-1.04V input to 1.20V.  If vdd-l1-supply is physically fed by a
-higher-voltage SMPS, enabling vreg_l1b will vote on vreg_s3b_0p88 instead
-of the real parent rail and risk a brownout; otherwise the 1.20V max is wro=
-ng.
-
-[ ... ]
-
-> +	regulators-1 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "c";
-
-[ ... ]
-
-> +	regulators-2 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		vdd-l2-supply =3D <&vph_pwr>;
-> +		vdd-l3-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "d";
-
-[Severity: Medium]
-Should vdd-l1-supply, vdd-l2-supply, and vdd-l3-supply on the PM8550VS
-regulators be wired to their upstream SMPS rails rather than vph_pwr?
-
-PM8550VS ldo1-ldo3 are pmic5_nldo515 low-voltage NMOS LDOs.  Wiring their
-supplies to the always-on 3.7V vph_pwr rail bypasses enable voting on their
-real upstream SMPS rails, risking a UFS VCCQ brownout on ufs_mem_hc
-(vreg_l2d) if other consumers drop their votes during runtime PM or suspend.
-
-[ ... ]
-
-> +	regulators-4 {
-> +		compatible =3D "qcom,pm8010-rpmh-regulators";
-> +		vdd-l1-l2-supply =3D <&vreg_s1b_1p8>;
-> +
-> +		vdd-l3-l4-supply =3D <&vreg_bob1>;
-> +		vdd-l5-supply =3D <&vreg_s1b_1p8>;
-> +		vdd-l6-supply =3D <&vreg_bob1>;
-> +		vdd-l7-supply =3D <&vreg_bob1>;
-> +		qcom,pmic-id =3D "m";
-
-[ ... ]
-
-> +		vreg_l5m_2p8: ldo5 {
-> +			regulator-name =3D "vreg_l5m_2p8";
-> +			regulator-min-microvolt =3D <2700000>;
-> +			regulator-max-microvolt =3D <2900000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Can vreg_l5m_2p8 output 2.70V-2.90V when vdd-l5-supply is wired to
-vreg_s1b_1p8 (1.80V-2.04V)?
-
-PM8010 ldo5 is a pmic5_pldo502 linear step-down LDO and cannot boost a
-1.80V-2.04V input to 2.8V.  Enabling vreg_l5m_2p8 will vote on vreg_s1b_1p8
-instead of a >=3D3.0V supply such as vreg_bob1 (like ldo3/4/6/7), risking a
-rail brownout when vreg_bob1 has no other active consumers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D22
+Will do.
