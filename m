@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260077;
-	b=ECaZcTM8gOZrz4TMuY7SFL4+ZI4VO7cBuE1bfdnQnww1r7iwy04O6xBcrsNJbgAE81D5
-	 C8Sa89VCdAGnMQcIOPxjXFQbCPqJMdnYSk7kDsbKWVVK1QyK69vk/CEbqRx8HzbZcCDlr
-	 YLpietgKzCZggklCjGnJqOylM2xI9sriRJx83slPJeup8K1ACja+HLsB4H9xzUHWLXR8K
-	 LGn21XTzDzBw19WDyr4r7ydYqJeD9woOdTlk3ajsojkEB1Rau6byx/ErMRvGKmGCsWIIf
-	 /HMVdRPjFZ3/QE8JIwN9BUiuw3GgyAdJHI7cI3o6SlebBzg8vPYHUHXq9GN0fAp8+qA==
+	t=1797260081;
+	b=3lfUAZapIdN+MEeI4glasPEOlu8Auq4K7hxXe3GWheF/NgMw1zcC7xoB4nQHaoD+EKCt
+	 GJXWb5HOOJJa0nXDW1VpI14HM2UJ6Afj515pgLcuqsfanzjPtMlzOJUy8lNTWLPwpsy5m
+	 TE60hW1UzXStf/jqhIQ9rZ4y4JI3PQDyrnRx8A7hO96S1TH9Jo37m6/OyOlhLolBZvoPQ
+	 LA1KiOtQi0bZhBA4uB6IMsZwuhsqi8cEzGYS+8SF3oPq9RMd92NKNYeFASqmpO6s94in9
+	 AZ0Ywyb6Cp3+cbI5LTOuCPfZwM0UyhSJ/H2bHIVVFArbyc6A4SR+ACs77hMFpkVcDtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260077;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rQaRULVwz4xk5NKNH8H9ZGYUdq7yQZ5hs6ztVzeI58E=;
-	b=N3K25ia1KFhpqW9XV89IFAtQZt1lEubM08R4eZvefI7VWMBMxDOxMogk5nxCTKsPrIDP
-	 VfrMKXGOovGJVNEM+c+Txu9Jdp3xpeCmJFMLqO8/Y5YlcPhwiYWiYTNnievYXyfzTmvtB
-	 /u9kLXHf06GvDzSJjjXt9NFnPiL57HZDjevWyqM7YRtJYD4FNk7QlC2uATVQtPFemgy7l
-	 qlsYLWK9kzKdvf1sIOjfiHajYdncMRDzNADLzAHMku4PZpv8f+eoPN3Jj8A52R8T+0ga+
-	 h5aAERnpg49Y6ENz61EUa0/msBHMvYfieiEU2yuvmD/85Nd9Xw8eYSra97U5O1rVN7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260081;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=d2PrnLrnRhP3mTGhU3wpkStIGmQ8rQ+oRWpLy9EY0bE=;
+	b=Vvo1xeYWYJ5ARRk2T01e5aGLF9FL0MsD5y/UVvZDgKTiZJzjC6//cfwgyh/qDxKS3W6v
+	 vfrfCY5PMGxo/3NNkSbdAdkCDae/rjOXbCmRDH+T+jTCCYkcXmsmO/uu6LyH+mUDRXkLn
+	 dGVsWlNhGIY4wL2eMtEPJGTadfwrxFoItR3fJMKECAY1hSVUVYIWqSb5CVXUGbwOuCR70
+	 dlpjifQHANDhoSNq6+1RDwptVKQNRSbh1s2hH531kNsvK6ptTMT84ej6my8+akJySnf8t
+	 rmDXSY2uH/hd62OlMM8kPVWuWLHAmtQzrHQW+xe8+o8q47bHIp1ziH7h40W23zJKWaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXn0B6cS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gZgalRBj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GUCiju3U;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AE2606A6B9;
-	Mon, 14 Dec 2026 14:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08F8606A327
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08F8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXn0B6cS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACA21F01565;
-	Mon, 14 Dec 2026 14:54:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260077;
-	bh=rQaRULVwz4xk5NKNH8H9ZGYUdq7yQZ5hs6ztVzeI58E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TXn0B6cSz/5G16Eiz2+AVt3obg8kgezqKNbkIh2LvIm4AuV9VTOnIo5YhlMlMskT2
-	 MUo1X8Y6VKD5ZxdxE+nxxcmIoFaEzskXVcAQqB5VKuYjDT1yWJ6/s4bPO4glLCgeeb
-	 1N3i4zL6TrTShv6y8vI90I3/SNWntyYsLlICIPb+0MddHXidu7ats7vS53YEkdsvMD
-	 BIp8SGjPfS5h7Km1HvuTr6bWWxZPsxDmRxeBXrw8iELZTqxVnv06g5jkEL1zu6EnDL
-	 /nNeeU9o0ApIMCxr9uUFqIwGOronf3NNZn2TX0RfB1pXWq3tqdIJwxvpgY7HjTTV17
-	 bJRgy2HMr9DFw==
-Message-ID: <sashiko-outbox-268782@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/10] hwmon: (pmbus/lm25066) Add support for LM5066H1
- and LM5066H2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SnVsaWVuIFBhbmlzIChUSSk=?= <jpanis@baylibre.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gZgalRBj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GUCiju3U
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjs0S2324247
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:54:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	d2PrnLrnRhP3mTGhU3wpkStIGmQ8rQ+oRWpLy9EY0bE=; b=gZgalRBjIfjMRzCb
+	2mf24R3F72rt48xYj1Ki7gdYvZaRzFG8tNqej3E0zVS9QHGEU7w9EbfM3roogWNd
+	BvWtCfwh9DzUsDvikmNO+GbJ7y1e0opIMEr/9xNiC/ciYZWJmWJC4Cl1iV+K1RAf
+	4KGFh23XAl6LA+Cv2Mnb9IoipLcYU7SusGuSXUTTgBfdEbsrhu7Xfn8v9BWFpndG
+	RoWzlkqzclSzzBpe57ptBwVHfeYXS/uS0RFTC50aap0LpulG+S7x0YKbTpTXcYwJ
+	YmDnKfZP7tt1XOiYOY8H3OmHXI6qrySgHHXgrYI7zmMwMPZ+zuwrijpONRmY3IZg
+	wVy22w==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw1fxk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:54:40 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so1608243a91.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:54:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797260080; x=1797864880; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d2PrnLrnRhP3mTGhU3wpkStIGmQ8rQ+oRWpLy9EY0bE=;
+        b=GUCiju3U8jQuJkYD52ykm9aAEzfOXV9ACjVbUK7Gfs7uUHlPQKrJ6B8zii1kVBNwpy
+         Y2eccfRZqukpIdwkgR65iRDO7bW5rLXzmRpyuMeFfWDDM4T845cNKgZGAkqCB3it2Gvn
+         o0zuZeuQ/ou37MppO8eGUQKF35w0N0Tz+ogIkek08ftH7OD1na7/UYoeRXGff3QbyBK5
+         IKXDlgwrG+v8gCv1ZcfY3MJ5jGUtDedSu6BODo3/aOjc0+hCWjZGihOGwZSz29+ub0at
+         GBO+sAa9jVhHq7XlgJ2DL28TP1Mn62o6cjDPU4BquogoQaL4t+yj0Td7lde09RtVnkov
+         9XEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797260080; x=1797864880;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d2PrnLrnRhP3mTGhU3wpkStIGmQ8rQ+oRWpLy9EY0bE=;
+        b=OxMRhH4B/XUBhWaFIdRgOoQGSZc2wu2wmoCU7FifgQH9e+n1V0Kq+kaazSln+vb1yc
+         5y9Ysy2LsaxHixkGBLCPqxg/UjzLDtSCCnwQXSbPv6r4qfmlJNa/lcw+Oa3qqDQT2DHy
+         S+Q5RMpgOq2KVgEfOEkYdvv29LJAFJmLbl2VJynCh4Hi7TiOQCqJHGeVTLZ+zbNjSFXF
+         5N7zUc4CbtJmzV0pnAG1jzXqCV/ZdLgnThKdCAtM0stIwlQpxSrqXMZne9PaedvmgtdK
+         isIv1nZdi55Z1iBZIbejFEjeyRYx595cvFl9jHbWmTOTzh/j0BPFaqAWpUlB27YmNmfA
+         wgTA==
+X-Forwarded-Encrypted: i=1; AL+hErEq0TpTYmwJPfxeE4+x71jl/cuM3+SStpubFsRw1ByqUGxjrekecONq57CHXTK4iSR7GeqV9R11TZkj@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4bwW1blu8y269cCPYkh0Mej6tMwp1KMHHxdi7fp2P99mRLANC
+	9tBd0GFvTHBl4IqgcOHD9/5SeAFStKgAeyYMj09fN7vi+L7hEQXvV1PXw43Qe9YkVERh04jqv96
+	qx+SMhnjeIGl4xpg0kavo3PRicrFZoivFf0I3vi2jV9cmZXD8RiZtpbd1DZIcekXT
+X-Gm-Gg: AZFdTZdK4N26LVhdI+BXvvAaF8jC9IaNQWKuSgnaIxGWUF9/ooh4in7pvtto7phmh0Y
+	AzXK9yL+/7xqQQ8t2NddjYwhRtj4ZimsMFwhzk8dp+BPGIoIp7Nar9hiFNwW/3JIYWbxbEm7t1h
+	+iowv62xy9duvMIBdPqJPffIEgNpTE+IM3f/EZkq8x/fMguZN0gRQOVZn3TOUDQMtgiV2IigOvw
+	ZE82kaEBNDNMMR8vn3QKLLBEi1CNgBeqY5XJ3M89oC3qRvpFPF43TDgnqAYCHOOMMktO/QaZSN9
+	BJ36ZmdnyZDpo9/rfTTP3KMCVUHlpFsH/63SykOJ93QnyHVLIE5fyQaFPAy6vPisO4HqmNZw+Lo
+	bHct1Rp322gRqt6qypVDsi39xwvG6/AxQtFNW7xIFshs7N8FjCz3bMBa/6cNDrqrmhvSSJsL9BL
+	MMTf8=
+X-Received: by 2002:a17:90b:5788:b0:3b4:97f:8fc7 with SMTP id 98e67ed59e1d1-3b8ea010227mr5287614a91.12.1797260079480;
+        Mon, 14 Dec 2026 06:54:39 -0800 (PST)
+X-Received: by 2002:a17:90b:5788:b0:3b4:97f:8fc7 with SMTP id 98e67ed59e1d1-3b8ea010227mr5287593a91.12.1797260078910;
+        Mon, 14 Dec 2026 06:54:38 -0800 (PST)
+Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.54.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:54:38 -0800 (PST)
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 20:23:16 +0530
+Subject: [PATCH net-next v5 09/10] net: stmmac: qcom-ethqos: add Shikra
+ EMAC support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,171 +117,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:54:36 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+In-Reply-To: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=2927;
+ i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
+ bh=+j6tfZ7EAHoRCVu41rJua9cKtiL7rQjTy3QLwBuFbdU=;
+ b=QjoKw2EDYU5uHehzjDflJsiMfFTx5l4hQK8EPFP4TloNwEnFDh9yB0ppk8GJsmbIAh2FWzP4Z
+ c3Oq1LBMlK1CckHZ17j0G8XyGUD8k09ljBKEXZFD2HS+Hmuj1New2n9
+X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
+ pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
+X-Proofpoint-GUID: y8nlykYYhzKVbRFxYSRIiR53vYqlhX7a
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b200330 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=vJG1We8OY9V4yim2nlIA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: y8nlykYYhzKVbRFxYSRIiR53vYqlhX7a
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX6ZJqmyB6QDn7
+ KUqUxoxPM9gJOFIYpCKUG8v0Y/PwiiB9ylmAo5YhLRmv89oZIczm8EyAdQbiyL746ibz1t6B3mm
+ IOjb3esgF6hFIHB/0ph+CEV/2wsuwGZVwZA8LZTAO5yqUja/NMBebw/5tFuRzcpySpVrNLZJ/hE
+ vqBhbTjsMq38uYGI1OlWL0aGJDaytUQq7Ks+3hkB96+NCwaMCSePBsb7m/obe2hSvuVimsqwyTg
+ NEweTCJjgv/m6szvZUB0r/g38Pm49wsQktODsB+uSE6P5qZSTTlzQN48+xgzXI3hw+CyQHIrGB2
+ o+8TAdD0noPkKOoEhF9zizSzVoW/O3MOYJEBXJ7QQUDw1yry2vEVrumjeHwsj9KvkzZbMSMr+8O
+ fEPl1S8rAeI6xskrb3p5JTBphQFw4vdtDuepNDz3Go3tiEEMh7FNqyCCwe1l2KypNmMR8UEjyHV
+ LjB0WxzhcoMgJmYCeOw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX1RN0kpAEI8aT
+ oDIOLSGqQoTJNriqiBEDcQyamW+qnCi12/3j7VcLDRRDVD5Kw8nRIgUTWmbY7ibYBxvYz7FzZ1V
+ WUj+fmlS48qBiIJC6QbbeUgbjfi7hc0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140059
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] hwmon: (pmbus/lm25066) unscaled b offset in lm5066h_pin_coeff
-  for 10/12.5 mV
-- [Medium] hwmon: (pmbus/lm25066) 0xa0-0xa4 collision in
-  lm5066h_read_word_data()
-- [Medium] hwmon: (pmbus/lm25066) wrong write order in
-  lm5066h_set_current_limit()
-- [Low] hwmon: (pmbus/lm25066) lm5066h_setup() writes registers before
-  DT validation
-- [Low] hwmon: (pmbus/lm25066) missing Kconfig update for LM5066H1 and
-  LM5066H2
---
+Shikra integrates two Qualcomm ETHQOS controllers based on the Synopsys
+GMAC IP, similar to previous platforms. Register qcom,shikra-ethqos
+backed by a new shikra_data descriptor that enables the three NOC clocks
+required for DMA memory access (stmmaceth, axi-noc, pcie-tile-axi-noc),
+and the 36-bit DMA address width.
 
-commit bd790abae4761912cfb4201a1d9127d6061f41ed
-Author: Julien Panis (TI) <jpanis@baylibre.com>
+Set the NOC clock rates through an OPP table to ensure proper voting of
+the VDD_CX power domain. The stmmac core enables stmmaceth before the
+glue driver applies the OPP vote, both at probe and on resume. The
+glue driver selects the OPP before enabling its link and NOC clocks,
+and releases it after disabling those clocks.
 
-hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
+Shikra's rgmii-id configuration supplies both TX and RX delays in the
+PHY. Therefore, enable phy_managed_delays to select the DLL-bypass
+sequence. This descriptor supports RGMII_ID; no POR table is needed
+for that bypass operation. Other RGMII modes produce the shared probe
+warning and are not supported by this descriptor.
 
-This commit adds PMBus support for the TI LM5066H1 and LM5066H2 hot-swap
-controllers to the lm25066 driver, including their conversion coefficients,
-min/peak/average telemetry registers, and device tree properties for current
-limit and ADC full-scale range.
+Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+---
+v5: describe the OPP sequence in detail in the commit message and clarify
+the implemented RGMII_ID support to address queries raised by Sashiko.
 
-> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
-> index e6617f47ca84e..8f0fba02fe469 100644
-> --- a/drivers/hwmon/pmbus/lm25066.c
-> +++ b/drivers/hwmon/pmbus/lm25066.c
+v4: set phy_managed_delays to true for Shikra and reworded the commit
+message to clarify concerns raised by Sashiko.
+---
+ .../net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-[ ... ]
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+index 1da727fb8c59..0201ba2e3158 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+@@ -333,6 +333,24 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data = {
+ 	.setup = ethqos_scmi_setup,
+ };
+ 
++static const char * const shikra_noc_clk_names[] = {
++	"stmmaceth",
++	"axi-noc",
++	"pcie-tile-axi-noc",
++	NULL,
++};
++
++static const struct ethqos_emac_driver_data shikra_data = {
++	.dma_addr_width = 36,
++	.has_emac_ge_3 = true,
++	.noc_clk_names = shikra_noc_clk_names,
++	.num_noc_clks = ARRAY_SIZE(shikra_noc_clk_names) - 1,
++	.rgmii_config_loopback_en = false,
++	.phy_managed_delays = true,
++	.dwmac4_addrs = &ethqos_dwmac4_addrs,
++	.setup = ethqos_hlos_setup,
++};
++
+ static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
+ {
+ 	struct device *dev = &ethqos->pdev->dev;
+@@ -1109,6 +1127,7 @@ static const struct of_device_id qcom_ethqos_match[] = {
+ 	{ .compatible = "qcom,sa8255p-ethqos", .data = &emac_v4_0_0_scmi_data},
+ 	{ .compatible = "qcom,sa8775p-ethqos", .data = &emac_v4_0_0_data},
+ 	{ .compatible = "qcom,sc8280xp-ethqos", .data = &emac_v3_0_0_data},
++	{ .compatible = "qcom,shikra-ethqos", .data = &shikra_data},
+ 	{ .compatible = "qcom,sm8150-ethqos", .data = &emac_v2_1_0_data},
+ 	{ }
+ };
 
-> +/* Input and output power, indexed by ADC full scale range and current l=
-imit */
-> +static const struct __coeff lm5066h_pin_coeff[2][LM5066H_CL_COUNT] =3D {
-> +	/* ADC full scale range =3D 1 x VCL */
-> +	{
-> +		[LM5066H_CL_10MV]  =3D { .m =3D  4256, .b =3D 6690, .R =3D -3 },
-> +		[LM5066H_CL_12MV5] =3D { .m =3D  3404, .b =3D 8003, .R =3D -3 },
-> +		[LM5066H_CL_15MV]  =3D { .m =3D 28370, .b =3D 4699, .R =3D -4 },
+-- 
+2.34.1
 
-[Severity: Medium]
-Should b be scaled down by 10 (669 and 800) for these two R =3D -3 entries?
-
-pmbus_reg2data_direct() computes (Y * 10^-R - b) / m, so changing R from -4
-to -3 requires dividing both m and b by 10.  Compare the 2x FSR entries at
-R =3D -4, where b is 6692 and 7998.  Leaving b unscaled inflates the offset=
- by
-10x, shifting power readings down by about 1.4 W (10 mV) or 2.1 W (12.5 mV)
-on a 1 mOhm shunt and shifting written power limits up by 6 to 7 counts.
-
-[ ... ]
-
-> +	case PMBUS_VIRT_RESET_VIN_HISTORY:
-> +	case PMBUS_VIRT_RESET_VOUT_HISTORY:
-> +	case PMBUS_VIRT_RESET_IIN_HISTORY:
-> +	case PMBUS_VIRT_RESET_TEMP_HISTORY:
-> +		ret =3D 0;
-> +		break;
-> +	default:
-> +		ret =3D lm25066_read_word_data(client, page, phase, reg);
-> +		break;
-> +	}
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should lm5066h_read_word_data() return -ENXIO for PMBUS_MFR_VIN_MIN through
-PMBUS_MFR_VOUT_MIN (0xa0..0xa4)?
-
-Those command codes collide with LM5066H_READ_VIN_MIN through
-LM5066H_READ_VOUT_MIN.  Falling through to -ENODATA lets pmbus_do_probe() ->
-pmbus_add_limit_attrs() read 0xa0..0xa4 directly and succeed, creating five
-bogus *_rated_{min,max} sysfs attributes that cache a one-time snapshot of
-live min/peak telemetry.
-
-With CONFIG_SENSORS_LM25066_REGULATOR enabled,
-pmbus_regulator_get_low_margin() also reads 0xa4 and caches the historical
-minimum VOUT as the regulator low-voltage margin.
-
-[ ... ]
-
-> @@ -510,6 +790,8 @@ static const struct i2c_device_id lm25066_id[] =3D {
->  	{ .name =3D "lm5064", .driver_data =3D lm5064 },
->  	{ .name =3D "lm5066", .driver_data =3D lm5066 },
->  	{ .name =3D "lm5066i", .driver_data =3D lm5066i },
-> +	{ .name =3D "lm5066h1", .driver_data =3D lm5066h },
-> +	{ .name =3D "lm5066h2", .driver_data =3D lm5066h },
->  	{ }
->  };
-
-[Severity: Low]
-Should drivers/hwmon/pmbus/Kconfig (SENSORS_LM25066 and
-SENSORS_LM25066_REGULATOR) also be updated to list LM5066H1 and LM5066H2?
-Documentation/hwmon/submitting-patches.rst asks for Kconfig help text to be
-kept up to date when adding new chips to an existing driver.
-
-[ ... ]
-
-> +	if (new2 !=3D *setup2) {
-> +		ret =3D i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP2,
-> +						new2);
-> +		if (ret < 0)
-> +			return ret;
-> +		*setup2 =3D new2;
-> +	}
-> +
-> +	if (new1 !=3D *setup1) {
-> +		ret =3D i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP1,
-> +						new1);
-> +		if (ret < 0)
-> +			return ret;
-> +		*setup1 =3D new1;
-> +	}
-
-[Severity: Medium]
-Can writing DEVICE_SETUP2 before DEVICE_SETUP1 transiently activate a stale
-current limit on a live rail?
-
-When LM25066_DEV_SETUP_CL_CFG is already set with a 10..22.5 mV threshold in
-DEVICE_SETUP2 and probe reconfigures to 25 mV or 50 mV, clearing
-LM5066H_DEV_SETUP2_CL first immediately exposes the old LM25066_DEV_SETUP_CL
-bit until DEVICE_SETUP1 is written (or permanently if that second write
-fails).  For example, switching to 50 mV with a stale 25 mV bit can trip
-overcurrent protection on a live rail.
-
-When *setup1 has LM25066_DEV_SETUP_CL_CFG set and new2 clears
-LM5066H_DEV_SETUP2_CL, writing DEVICE_SETUP1 first while DEVICE_SETUP2 still
-overrides it avoids the intermediate state.
-
-[ ... ]
-
-> +		ret =3D lm5066h_set_current_limit(client, cl, &setup1, &setup2);
-> +		if (ret < 0)
-> +			return ret;
-> +	} else {
-> +		cl =3D lm5066h_get_current_limit(setup1, setup2);
-> +	}
-> +
-> +	if (!of_property_read_u32(client->dev.of_node,
-> +				  "ti,adc-full-scale-ratio", &val)) {
-> +		int new2 =3D adc2;
-> +
-> +		if (val =3D=3D 2)
-> +			new2 |=3D LM5066H_ADC_CONFIG_2_FSR_2X;
-> +		else if (val =3D=3D 1)
-> +			new2 &=3D ~LM5066H_ADC_CONFIG_2_FSR_2X;
-> +		else
-> +			return dev_err_probe(&client->dev, -EINVAL,
-> +					     "invalid ADC full scale ratio: %u\n",
-> +					     val);
-
-[Severity: Low]
-Should both DT properties be parsed and validated before writing hardware
-registers?
-
-If ti,current-limit-microvolt is valid and ti,adc-full-scale-ratio is not,
-lm5066h_setup() returns -EINVAL after lm5066h_set_current_limit() has alrea=
-dy
-modified DEVICE_SETUP1 and DEVICE_SETUP2 without rolling them back.
-Similarly, if the second write in lm5066h_set_current_limit() fails, the fi=
-rst
-register write is left modified on the device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-lm5066h-su=
-pport-v1-0-d8d49ec150d3@baylibre.com?part=3D7
