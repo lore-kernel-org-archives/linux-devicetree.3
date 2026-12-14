@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217678;
-	b=WSWJlbqQwjaLJd7dfmxk02wtelM2mWEtw3bQPrQnZXyEhyv7YEBpRz3G94J9VuCCDRRi
-	 eRe78NAOEFp+d5rDEFcBcFmQlCOxvcDvlN8dMaMRl+8eh2wP9TA0IEyZVhmRXWMeuFCaK
-	 LKbGuQ6qrmuS75aNngb7CSWuoy8KkGuok5l1z4vUfB+T85W6X8ZvJg+XEiSfgE15Rwcz2
-	 y2VS6ki4YQo4gTNpod8B1BkC2l7dofQaG85G83VmaL/9+I12YhxDeNdcbx/dhdTs8hAOx
-	 x2h0MeCmgz4Fy7FQpXvb0evV+mzV59D46o7EKjdhuGGDyFE4pGHmBy4bG5sF60XL2XQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217678;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dBaiHd/biTYKtD4fG2lGQqxkW2eGY0ncoBuetss2qDM=;
-	b=lsCm2Ii88othP0+dZbU5s3lcHkG04zb78aOkUTQEtMVIUFja9uFW4QmKfzFuDeoOpUUe
-	 Za2FPgL6uDpfUf50SE2IbDbqoIowN0TgW1P8Upf9WAToO5qqefSA7iCG7QfatYX/sZdiZ
-	 DSHFjYHJ5ZFHgcsMEIewBc00mMaHExFV8iLGaqkaRwWYWd5GBQwX21xqSRwgUrcPDnryr
-	 ou8pekmeKFerZs/2cVdsrW84yzbsbe4VI3TimhQfKNE35qVIUoASrHb7y2tFYbYl2aMPO
-	 2QCEge0zCsnzbUMibU6jHu6EHZV7+yqXri2XDbghna4jix2HLu5LlfuMD81YM/yMINg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTxuhagQ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797218030;
+	b=x3kzlzLomVO84YlZRQ2DbDl7ySdSaiznRgkr9tp6xMQmlkjnu9Y6OQoOmMdI13HrG+37
+	 ImJOKs9AKzZCfuPVLQPyzHwM/THD52pm+bOAUZNEfmYA9rTRH5SvRiCU+WqhseZxAqnjN
+	 DHof1V9q2yPHgvVU7dxryEgwlj77mAfozrDFYAMIA9xP/Vz8KC4nBX3kLH20bpf93oGpx
+	 BmKDY49ztwsqGP1+Bq9qKOuKngAMEcafVwRu+7m3dqQSAIyc77j1upwXP2/7EghuZiMuQ
+	 G8ZXAf+vN5nDAsxD7jGnK7vd6GT59k0VX/tBo58ZI+S+NMLGNQ7ogsSbIKX69u8V66A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218030;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
+	b=WvaEzg/nSOi9c+sN6jU0vJhNDvXvg1L5YQ7SofgtmthwuU23kucxwLrjyCvJG5eFGkqm
+	 XoohDZzmfgDWm9IJuTVkmN+ubRcaUJWHSAx3mtz+W3TY3qhCWYmjRB4VhVwKQ1TWWEdcE
+	 Tjb/D3/sGzRXbmF8snYU4UcbR57EsQlOey5ZPPZOuY4w+s/Tm3KckzXNTdHTMf8xrvbsB
+	 0lNzx4vTxnPf0z7fo6WgPQD/l//U6mhISIwaW7W9QrOX5UtdS29C+n5Nz3YAPKAq5w1l2
+	 4YvgNSo8CYrsIYZwcpHjcYjMhlX+8gsLBLmE6c36jMhlRhvM8I0fNzcr+WN8VU2ZlWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKOQpjo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E14606A31D;
-	Mon, 14 Dec 2026 03:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960A0606A31D;
+	Mon, 14 Dec 2026 03:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTxuhagQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27561F01563;
-	Mon, 14 Dec 2026 03:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVKOQpjo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797218030;
+	b=nF7ViPprNx0wEAQ329aJPi+pNOslIXdZ6rtsAH07RhChGWqYP+LhSg2MOVBDCZkvxlMQ
+	 OcLdX4w6YaCX1v3qkKhnktt9FjRYrZ5zkrhhmz5HMg3XCS5uMofdi4MoHXnXZJeH2IcKq
+	 qaVa1WmC3ujZtG75EcdXpSnYGiYLs3d4JUg1EramkU42TKWAsT+Egv78L1ulNLwEk/ir5
+	 zeYNIPE6PZkdAQzRpHZWdZQLzfJpUc83XOoGImoG1rXYEeVXYewA78ExC6Cq2wIx3ug7k
+	 cXI9gBrbCS4inV4THtW5jC/cOQD3xKCJ0psozNjHqY2DrbQKJ3N+WzPdRsY/wPCtdtw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797218030;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
+	b=kpOQvBbjmFRgV6oVsKtk0w0r2H44GiJoQsTQBapOKGw5YlmrhCwr6GhG6V3Km+FXfiR2
+	 EKv3SMekxShpsulPFC036RRdwwh1T8gdKToB70f+7OKym7JWAa1YlsXWtKAbF/BU6rY2f
+	 HeD9CU5QRGVzXye4ga9NqjOsA9IINvSvXOUXikGrUhJasztE14wxuqfgjzBtC/f7aMvPb
+	 Xxr1zFNDLoVbmUd9QDrQBZR5R24ba/3aoSv+BVoCR4x2MjxKt7ZjIv7V+r446Fb+2P3mE
+	 lP9GKIbOyQGGUusxDJ0biEshz6v1Lb9aB71JJ/GT6brQzsyG6JOiKjiUxrGRb4q4zzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BAFEC1F01563;
+	Mon, 14 Dec 2026 03:13:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797217677;
-	bh=dBaiHd/biTYKtD4fG2lGQqxkW2eGY0ncoBuetss2qDM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PTxuhagQSr8Y1SeXPJESNsu9j8AE/BB9jaYhNJHGscDcetUYPtnVkvRRKG3HNka3J
-	 sesX5ZHpUPzAUvgTfuhwdJKT7AJU2gSi3Cs1xgq7t0iGKWhpY0SqmuSwybHuDryuvt
-	 OiTOcY+00/Re1vuIPPmz4NrY3dwLqlGnkpyzRmHQgP36t5K58nFIOrAwpciuL7mjRE
-	 RUbbmuMOAHPjtPMFpZdAK2zht7QRH2PnTuwSn1XxdPSZT/JP3ZWBSY2NVnkl4BE06i
-	 c5iq+ee7A2qCxPz0kBCD/BhJOQNJtta6jyABzs5H1WnQVUKBC5p3u+qZBpmISjYw7k
-	 xlE8fMsi7VbFA==
-Date: Mon, 14 Dec 2026 03:07:50 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: robertijtsma@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@intel.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 2/2] iio: light: add ams OSRAM TCS3430 XYZ and
- ambient light sensor driver
-Message-ID: <20261214030741.38385070@jic23-hlaptop>
-In-Reply-To: <328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
-References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
-	<20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
-	<328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797218030;
+	bh=VzadT75NFTEwFx0wPmCm6R+FxTKb0HZtmao4xlfwy2o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mVKOQpjopVae1KiurMm1l/OgSG2+cbzSpuBs7ISIHkdbxocf3Nur7nPBNpp8cIm9y
+	 5wzTchnSdBDfg0rWACueb+nKUf9nL/YLWHRJXJReThrfVfPqWhaMGNno3NgSFHKkLP
+	 sT7XTFtHETZHjhBtLWKvErb8Dd4BJUSW/oW+vb/OhvUyg2FV6cymwvwiFBESc6PxUp
+	 rik+qA068EKhifiIvk4jUPKaObLYbBdAen/UrUB3XDKk+wyaM3gY0SplzpLXIhdpE0
+	 XSVFicm5tyWI6rZpFISfePuRtko+RtYzWC86zJ6Vp4i85iyke1Qxl58bY5dUkl5W8t
+	 iQV/5vpCsd4Rg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4A6B4538A2;
+	Mon, 14 Dec 2026 03:13:49 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 22:13:28 -0500
+Subject: [PATCH 1/2] dt-bindings: iio: accel: add the Bosch BMA530 and
+ BMA580
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,49 +83,115 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-bma530-v1-1-4fc743693cef@gmail.com>
+References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+In-Reply-To: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797218028; l=2146;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=gHGTDIweRf9ujyPMofpmaZzqj8i+HA5FWy8QXB+evhA=;
+ b=K0+frq19kDTDCJJuEZUSegZ17K2VIpaSNoA+mhqLFMTcA2OAWgYW8xsMxJ5fLrflQo4bXeiQc
+ 86tMjI+KDd1DPTMF2+llfMEPzfSOFHxDAqzp75r3RrlWrOIfiDkEZob
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Reply-To: jimmie.lin@gmail.com
 Content-Transfer-Encoding: 7bit
 
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-> > +
-> > +static int tcs3430_apply_gain(struct tcs3430_data *data, u8 gain_sel)
-> > +{
-> > +	struct regmap *map = data->regmap;
-> > +	int ret;
-> > +
-> > +	/* 128x is AGAIN = 64x plus HGAIN, which is only valid at AGAIN = 64x */
-> > +	if (gain_sel == 4) {
-> > +		ret = regmap_write(map, TCS3430_REG_CFG1,
-> > +				   FIELD_PREP(TCS3430_CFG1_AGAIN_MASK, 3));
-> > +		if (ret)
-> > +			return ret;
-> > +
-> > +		ret = regmap_write(map, TCS3430_REG_CFG2,
-> > +				   TCS3430_CFG2_DEFAULT | TCS3430_CFG2_HGAIN);
-> > +		if (ret) {
-> > +			if (data->gain_sel < 3)
-> > +				regmap_write(map, TCS3430_REG_CFG1,
-> > +					     FIELD_PREP(TCS3430_CFG1_AGAIN_MASK,
-> > +							data->gain_sel));
-> > +			return ret;
-> > +		}
-> > +	} else {
-> > +		/* Clear HGAIN before AGAIN can drop below 64x */
-> > +		ret = regmap_write(map, TCS3430_REG_CFG2, TCS3430_CFG2_DEFAULT);
-> > +		if (ret)
-> > +			return ret;  
-> 
-> nit: If this for some reason gets delayed to the next cycle, and if you 
-> need to re-spin, please consider using the regmap_clear_bits() to make 
-> this more obvious. (With no regmap cache it probably causes an extra 
-> transaction on bus though. I still doubt setting gain is performance 
-> critical? Unless there is something I don't see here - which is quite 
-> often the case. :) )
+The BMA5 family with BMA530/BMA580 are 16-bit triaxial accelerometers
+with I2C, I3C and SPI interfaces.
 
-Let's consider that as a possible follow up.  Whilst this is getting
-delayed to the next cycle anyway.  I'd like to clear the decks a little
-before the holiday season so applied to the testing branch of iio.git.
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+ .../bindings/iio/accel/bosch,bma530.yaml           | 65 ++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-Thanks,
+diff --git a/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml b/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml
+new file mode 100644
+index 000000000000..67eadc98e742
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/accel/bosch,bma530.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/accel/bosch,bma530.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Bosch BMA530 and BMA580 Triaxial Acceleration Sensors
++
++maintainers:
++  - Haipeng Lin <jimmie.lin@gmail.com>
++
++description: |
++  BMA5 family of 16-bit triaxial accelerometers with I2C, I3C, and SPI
++  interfaces.
++
++  Specifications about the sensor can be found at:
++    https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma530-ds000.pdf
++    https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma580-ds000.pdf
++
++properties:
++  compatible:
++    enum:
++      - bosch,bma530
++      - bosch,bma580
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    minItems: 1
++    maxItems: 2
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - enum: [INT1, INT2]
++      - const: INT2
++
++  vdd-supply: true
++
++  mount-matrix:
++    description: an optional 3x3 mounting rotation matrix.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        accelerometer@18 {
++            compatible = "bosch,bma530";
++            reg = <0x18>;
++            vdd-supply = <&vdd>;
++            mount-matrix = "-1", "0", "0",
++                           "0", "1", "0",
++                           "0", "0", "1";
++        };
++    };
++...
 
-Jonathan
+-- 
+2.56.1
+
+
