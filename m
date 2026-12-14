@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275213;
-	b=L7cIWEbcXjLvba1emJIdLg2MrvkxJVPPCe9WtgHGJ8FTB/+OZNKyA7xB36pTxVvdtxo8
-	 30QGdokHTqqGXw92N8EZBRMkX+QxkHJo8PZabVmOgvERIKEnDV0psO/NtuMUEz0syHfmo
-	 9/yNoykbIITBU515ZiJtZkFqGLzh+5r4/r1Rx8cKe4SS8S39PCUJwE+ab+mfvkt003Mf5
-	 mxE/aNgZQOikoEXUU+MCbKHRK0ZJz/YT/kGv3yKXVkWGytXMw6RjBQQrIsKudM8wgDDKu
-	 osqWgFxRRaBeITPnMtAPb1Lmlj/sL5XtjVlJIeQkxLZKtUecTUMInnFPEZM+nQFL08A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275213;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
-	b=wpGygfZWDzHa/N1vaSGoO+4EUvCihTjGYsAel3tYuhcQmU+7j++wCeN73eUjY1Pg9Rfa
-	 IxqJgVKJ8arkYBskiguHLSaOq0bSjSs41TivJXII2IdCEzF3zUx0snl3pd34+5xP24Ene
-	 zoJ/rjFRINy74rTM00qtRwvn0LxZzR7/KVJceGoxqIGj6g8TWQ/n/29FGfGHEiOR2s3Uj
-	 SdGG6B2nELi3MNXTictnHSWZm0iF63RWz8A1Ca2XmolunBrkGFvB37P1t1TK2SjlGVtg8
-	 7xqgCPYuFDD9FccjfkkO1K8ZbyCCGhL6rZPLYUxwXECSSRI+swBxVJhWatm8rDvZ+zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797275233;
+	b=B0QEp4694IlQ5HD1FZM1isP1JVSCDrpk+BdK/Slq0m0HNGk9DMRXljqEqE2RGLHKlW7A
+	 CA//FpnUFwUSsxw9jYiEugJTQ0qN0HOENW2k9xYxcjmQLTUhKsAfHYXLHFdTR0zFjmClC
+	 Ho5KfvsiVRtAV4plnZh0/lAB36vY6y5uEVDFhEvmDPazCN6I+gIpiDcHSYkBx/dOyrOan
+	 AcA++pHrLiafL2drRWyGyRV1DlWmEeJcsndMT3IzHaSj9KBv8P7Vc7oIO1mrN09YQUorZ
+	 6WSF/cBjvaWwoHjeL4In/x6JCId5eyv5xCRjlp154ecpPy1tMb376uKvCWzjSfbo3Aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275233;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qfTnHt5LBrilE3PgHhZ93fMtL9/7BvTfQFHVThgm+KY=;
+	b=0CZysBKnX/lFzEeFB+FbJr2JxCe5lhzthV2+QY3dJ7/kdDxWgXb8wHQ97h+kdmL2e6mu
+	 OPuk4iUmPfNgazt5UnmftDKdp2NiMYVcWt1wBmDYHGZOLn40mTlKeJstCvxQHTMewWdi4
+	 tSd9/GxwKHE5jUCaFYCN8IEB3pAjL8X8sUufOLbemKxsdHHFe63GM+wdUUU3RCs5p2tfM
+	 Eer91aMCwFaYRsse71Ws/Og7BftFNPfmsPKtJufzl3cx9OwmPp+nvrvrHcPxbwGVutXJT
+	 lnOdBpdICmi5HAs6F5135TvHwNcom2dQ0SpIpfCBdarGd8tSty0ajZS9sHNpvlYTXDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVIDKAKl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D59606A31D;
-	Mon, 14 Dec 2026 19:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26D4606A324;
+	Mon, 14 Dec 2026 19:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsSKeXQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8301F00936;
-	Mon, 14 Dec 2026 19:06:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVIDKAKl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797275232;
+	b=TqajzRuv1KwmTWaGWVh/6rtKZxbAUw2YYij119sjXyWlOMTqkaKEZiQXvjBmPYn24AW8
+	 PaK2770olcCYpU9YSJBWLp2V7pht+fg2yOlsk9fD2YxTJACqX35rEPpYtk61RckHv58fQ
+	 a7jDO3vCs10Qh6GfCb3cHNF6sRWQSF1uH1j3t2AnAhP5CIp0D90zIdO0mbgipBfZiRWmL
+	 JoYlVbekFZ+tn8p10DLASMLaJcgj1YwhNG1E5mse2Pl5CTDuZDhzTNPo/djEe0A9nh3dt
+	 yW/6i5BOX7JxzySCRvnJdM1+gVybIvDOflV9JJ0gUnF1l4REzaavUJnfUNaTBoLw9LA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797275232;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qfTnHt5LBrilE3PgHhZ93fMtL9/7BvTfQFHVThgm+KY=;
+	b=ABCosnDLAUPYunYMfGUgOTdT8AmIrxZTg2HiHlIeoHzS75pTsZqBfe916mSylAO9vNPN
+	 GQ6aDgIGZHlXCR55+25G3l/h2ysEiGPgWa9OFNXAETzJVZ8WQq3RwylRQVYwc4cVy+K+o
+	 rZe6owIrqhenJjmIoE4z53DsQZVVfxA/ugOwUWWOGqGDbB4IrFry3g5Hq8fnVmBmBTvcD
+	 Dmodocrb4+Y4UGKlZM7YykM29hpsfoO/AXwnnIv/7Rxjq+FohmVX1DC43W16gd6JznBnT
+	 srfx8xmTkh3aPGk820mQLWndCQ/LjvvqVYU3g6Q24oNxgX05z+tyAdV7WQL7jEVHprA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DCCE41F01565;
+	Mon, 14 Dec 2026 19:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797275212;
-	bh=iy0Y7pudZ63od84Fu8M+WagP1HI/WLfsPXiIGwe/SUk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nsSKeXQPghaGcacjGA1S3MZi5iY4Yu87mZwCeFRqlMG77r1izJylXXV1/ujtfXBzh
-	 29USxAsw4leAgX5+ouh4DUsjQRJT7xJvOycn44FVc/CBa9Ua6Lwe+Tb1ZYjzkY/yRA
-	 68scKD5srdy15+ka+gTRhAfpmavMmsghMv+Z/9GV8EwmrfTBmfLTKBruQgwMMD2zp7
-	 dX7XjfzMOIo+iy53H8OFfl2/VUJqnvegNYC8AAPSbJ2/+YHNMTBcZ5mMOkzKXTGaC/
-	 K9zc2hkJ/s8VPRJyRnGvyafmNUnJVFPibR51oXBgYh01Olorn7XPzChr7pnkNV0PMZ
-	 StNR8KJ/TIz1A==
-Subject: Re: [PATCH net-next 1/4] dt-bindings: net: dsa: lan9303: document LED
- subnodes
-From: netdev-bot+sashiko@kernel.org
-To: paul.louvel@bootlin.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, lee@kernel.org,
- pavel@kernel.org, griffin@kroah.com, linusw@kernel.org, brgl@kernel.org,
- woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
- maxime.chevallier@bootlin.com, miquel.raynal@bootlin.com,
- thomas.petazzoni@bootlin.com, pascal.eberhard@se.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Date: Mon, 14 Dec 2026 19:06:50 +0000
-Message-ID: <179727521065.3136.1006271780151528748@kernel.org>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797275232;
+	bh=qfTnHt5LBrilE3PgHhZ93fMtL9/7BvTfQFHVThgm+KY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hVIDKAKl7U++TJO34/LCmeUBwVHA2mGr2whG80B6OhhhUyYaWE87Fee7izDrVnORz
+	 WeTzwZbtof1Q38A+245XkDNROhekR3L1f/rTGYdUOemxq5oioLY76X/P3s7fqH6VVD
+	 FB3mQkU2q/fTxjpTt9bfj/A5AnxCsrFF2GMPP2IHMnztfjn1BcNwOLbzc1IKpx4Efh
+	 TyLX/FzXmeRTas2wGLOz8Q+s9IKR4JtpiZ8lZNelbcBp3XtAQeNKzdxfHREDjZhCw2
+	 DtEH3UwwfxM8RTHrGDx3bSB7tjTwICnpkBWOlh6YInG/VmN8VB4Vd6UtF/w4VyS6mF
+	 CIjOKNiUrxaNQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F37153CCB;
+	Mon, 14 Dec 2026 19:07:11 +0000 (UTC)
+From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
+Date: Mon, 14 Dec 2026 20:08:12 +0100
+Subject: [PATCH] arm64: dts: qcom: x1-asus-zenbook-a14: Enable the IR flash
+ LED
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,185 +83,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-a14-ir-led-v1-1-4ad85c24edcb@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAJs+IGsC/x2MywqAIBAAfyX23IKKJfUr0cHHVgthoRCB+O9Jp
+ 2EOMwUyJaYMc1cg0cOZr9hE9h34w8adkENzUEKNUkmNTqNt4IQnBTTCeTJqGkyQ0Jo70cbv/1v
+ WWj+yAAcCXwAAAA==
+X-Change-ID: 20261214-b4-a14-ir-led-70bce72957d1
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797275291; l=1671;
+ i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
+ bh=dfDiK0Umz1W3yp21hgAAt4pGLc+XTfbtEaonAftyNOw=;
+ b=QM30XZqNGVskTqt10A567FWEZ0cXbXHMm98+kw7fDr9SS6U9vgqO72IvRXteaIIP61ccpTZCy
+ cYEg/v6oOEaCOjEAqXssuQK5dlXwqHUmSTAnRNcGczlGS7o/MvQogsE
+X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
+ pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
+X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
+ auth_id=147
+X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Reply-To: serdeliuk@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-Low priority / nit picks for your consideration:
+The Zenbook A14 has an IR LED next to the IR camera. It is connected to
+the flash controller of the PM8550. Enable it.
 
-- [Low] The new per-port schema in
-  Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml only…
-- [Low] The binding limits the per-port LED index (`^led@[0-2]$`, `reg:
-  enum: [0, 1, 2]`) but never says what an index means on the…
-- [Low] Through leds/common.yaml, the binding allows `active-
-  high`/`active-low` on every `led@N`, and the example sets `active-…
-- [Low] dt-bindings: net: dsa: inconsistent 2-space indent in 4-space DTS
-  example
+The LED needs channels 1 and 4 together. With only one of them it does
+not light.
 
---
+The flash current limit is 700 mA, same as in Windows.
 
-dt-bindings: net: dsa: lan9303: document LED subnodes
+Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+---
+Tested on my UX3407QA (x1p42100). With the LED at 250 mA the image from
+the IR camera is much brighter. I did not test the flash at 700 mA,
+which is the value Windows uses.
 
-This adds a per-port schema to the smsc,lan9303 binding. It describes an
-optional leds subnode with up to three led@N children, each referencing
-leds/common.yaml. The MDIO managed mode example gets LED nodes on port@1
-and port@2.
+The UX3407RA uses the same dtsi, but I do not have one, so it is not
+tested there.
+---
+ arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-> diff --git a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> index 42f8473538a07..afb67b03823fa 100644
-> --- a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> +++ b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
-> @@ -47,6 +47,42 @@ unevaluatedProperties: false
->  allOf:
->    - $ref: dsa.yaml#
->  
-> +patternProperties:
-> +  "^(ethernet-)?ports$":
-> +    type: object
-> +    additionalProperties: true
-> +    patternProperties:
-> +      "^(ethernet-)?port@[1-2]$":
-> +        type: object
-> +        description: Ethernet switch ports
-> +
-> +        $ref: dsa-port.yaml#
+diff --git a/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi b/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi
+index ceda30b1f2545f652e1625b6128d2fff6aa19545..93376a08934a3175bcbfea8f325d30f062be7469 100644
+--- a/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi
++++ b/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi
+@@ -1118,6 +1118,19 @@ &pcie6a_port0 {
+ 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
+ };
+ 
++&pm8550_flash {
++	status = "okay";
++
++	ir_led: led-0 {
++		function = LED_FUNCTION_FLASH;
++		color = <LED_COLOR_ID_IR>;
++		led-sources = <1>, <4>;
++		led-max-microamp = <250000>;
++		flash-max-microamp = <700000>;
++		flash-max-timeout-us = <1280000>;
++	};
++};
++
+ &pm8550_gpios {
+ 	rtmr0_default: rtmr0-reset-n-active-state {
+ 		pins = "gpio10";
 
-[Severity: Low]
-Should this pattern also cover port@0?
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261214-b4-a14-ir-led-70bce72957d1
 
-The binding references dsa.yaml# and not dsa.yaml#/$defs/ethernet-ports.
-The ports object here also has additionalProperties: true. As a result,
-port@0 only matches the bare type: object rule from ethernet-switch.yaml.
-port@0 is the CPU port, and it carries the ethernet phandle in both
-examples and in imx53-kp-hsc.dts.
-
-Ports 1-2 are now checked against dsa-port.yaml with
-unevaluatedProperties: false. On port@0, these would still pass
-dt_binding_check and dtbs_check:
-
-  - a misspelled ethernet, phy-mode or fixed-link property
-  - a leds node with any led@N
-
-With the later driver patch, a leds node on port@0 would be silently
-ignored. lan9303_leds_setup() only walks dsa_switch_for_each_user_port(),
-and lan9303_led_setup() rejects port_num < 1.
-
-Other DSA bindings cover every port, for example renesas,rzn1-a5psw.yaml
-(port@[0-4]) and the $defs/ethernet-ports block in dsa.yaml
-(port@[0-9a-f]+).
-
-Could port@[0-2] be matched against dsa-port.yaml, with the leds child
-forbidden on port@0 if that is intended? The in-tree imx53-kp-hsc.dts
-only uses reg, label and ethernet on its ports.
-
-The commit message says "Describe the LEDs in the Device Tree bindings".
-It doesn't mention that validation of the user ports gets stricter while
-the CPU port is left out.
-
-> +
-> +        properties:
-> +          leds:
-> +            type: object
-> +
-> +            properties:
-> +              '#address-cells':
-> +                const: 1
-> +              '#size-cells':
-> +                const: 0
-> +
-> +            patternProperties:
-> +              "^led@[0-2]$":
-> +                type: object
-> +                $ref: /schemas/leds/common.yaml#
-> +                properties:
-> +                  reg:
-> +                    enum: [0, 1, 2]
-
-[Severity: Low]
-Could the binding say what the LED index means on this device?
-
-Neither leds nor led@N has a description. ethernet-controller.yaml says
-the reg index is "really driver dependent", so the device binding seems
-like the place to define it.
-
-In the later driver patch, lan9303_led_pin() maps reg N on port P to the
-physical pin LED((P-1)*3+N). That gives LED0-2 for port 1 and LED3-5 for
-port 2:
-
-    (port_num - 1) * LAN9303_NBR_LEDS_PER_PORT + led_num
-
-The binding doesn't describe this mapping. It also doesn't say that each
-pin's hardware function comes from one chip-global LED_FUN preset, or that
-the pins are shared with GPIO/strap functions.
-
-As it stands, a reader can't tell from the binding which physical pins
-reg = <0> and reg = <2> in the example refer to.
-
-> +                required:
-> +                  - reg
-> +                unevaluatedProperties: false
-
-[ ... ]
-
-> @@ -112,11 +149,50 @@ examples:
->                  port@1 {
->                      reg = <1>;
->                      label = "lan1";
-> +
-> +                    leds {
-> +                      #address-cells = <1>;
-> +                      #size-cells = <0>;
-> +
-> +                      led@0 {
-> +                        reg = <0>;
-> +                        color = <LED_COLOR_ID_GREEN>;
-> +                        function = LED_FUNCTION_LAN;
-> +                        linux,default-trigger = "netdev";
-> +                        active-high;
-
-[Severity: Low]
-The rest of this example uses four-space indentation at every nesting
-level: mdio, switch@0, ports, and each port@N.
-
-The new leds nodes under port@1 and port@2 switch to two-space
-indentation. That covers #address-cells, #size-cells, the led@0 and
-led@2 nodes, and their properties.
-
-There is no runtime impact. However, binding examples are expected to
-use a consistent four-space indent, and indentation style checks on
-the bindings will flag the mismatch. The mix also makes the nesting
-under port@N harder to read.
-
-Could both leds blocks be re-indented to match the surrounding
-example?
-
-[Severity: Low]
-How does active-high relate to the reset strap on these pins?
-
-leds/common.yaml allows active-high and active-low on every led@N. The
-later driver patch reads the property in lan9303_led_setup():
-
-    led->active_low = !fwnode_property_read_bool(fwnode, "active-high");
-
-That value is only used in software/GPIO mode, via lan9303_gpio_set().
-Once the netdev trigger offloads the LED to hardware, the comment in
-lan9303_hw_control_set() says:
-
-    * If the LED is offloaded to hardware, open-drain/open-source depends
-    * upon the strap value sampled at reset.
-
-If active-high doesn't match the board strap on that pin, the LED would
-be inverted whenever it moves between hardware offload and software
-control. dt_binding_check can't catch that.
-
-Could the binding document that the DT polarity has to match the strap?
-It could also note that the driver defaults to active-low when neither
-property is set.
-
-> +                      };
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-lan9303-leds-feature-v1-0-9919377d2b93%40bootlin.com
+Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+
+
