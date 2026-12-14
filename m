@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246205;
-	b=ruGE61UrnQqPvP47BsYjXLhV5e1PspxqRAZJHmiAG7U+2Rt7Z+kr6n9Wvd5y9TLjjGkc
-	 oBV7oxAheaE+cRk3xwr0GtIVJRw9dn0whXXi1ZXlIg5RXmkBmjShFt9L/yAPXWo1N+kBR
-	 OxewysLDpWBps2u9OCpxJQ48O5aFYfeS4x0ItMh5DKDB0w7S5rGVK2Xywb5X2DrdVRwTh
-	 yEnJ1sq0Y7LDLyAxuHQr9kYPfVgem5QYTqdz1Hopqb+Xon6PznUejJtG5AxnMJZalmYWL
-	 eeBv7re556Ef6Y0gnXnr7x04YS/LlP56PYF4Ng/R5NAggnUbc5pOHBFquH47q8Ue06Q==
+	t=1797246216;
+	b=z5vQ4NzwYT9Hcasf3Vfw26Ys9mh0DRSjrCi8AwyIDfqm9aMmBJyzyx1Ftpl2eFEsQbdR
+	 D2GlF808AJfT3Ex7G1V+WHr01cCxhvEwWpANhbBErcsN/a2l5StXPuOZpByK4tNlzKg7Q
+	 3htrGycqX1L0wklH6MYjGFNZ9Ap09JNPOnNN2TvRkVcLZF7gCMdG9leoIig0yg48bw8uI
+	 BR6XxMWZh5Sr4rS3AaXjt9+/iFAPPC750QbCY0hgQiPbfh/fBk5i1W/XQ/9Td4oCqsiCn
+	 Abw4tnvZRkL/t3DPk4xlZ+JM3J5FBhBt8B1JF18qK+sjOR/U9wCbw4S8YVj/xGsvusA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246216;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lZ27KpbnNu0nagBdBXY85vA2+Eij59Hln3KoMCX4WZ8=;
-	b=5P7FjvET1U9+KAqLSsr6bRRUiLmIMFNVGN2XP7SKzB5SSZrlD6HLo49Ku5bWPFfKTKa5
-	 8//PUP313ZPOh/rOgU65TRK8tNV0VMeWbqkoCtQ3zQcZRfnqluH2mcRBQgcVPnkb+INwu
-	 KTP0MYZFiRzUVPwEbO6p0UXLBUyXtnsrfzQcDd3hQ3xZYBueTS7glBS6TWj9NdmeJL/VV
-	 7bnHCHzKHe5MbJPhDtVqCZOMiOiemryjnzuLx33Xy0TcmleO6Tonsomp4xnt/WmYJ3NpI
-	 WtfK9P4KP7dMALmCkZw7SDk34Oi1nMWhHs+QVaIQqPa2GG44exR85gorjUzUKhxy7vA==
+	bh=mtSMbFJHnT6eUn6/j15Hxy5ZEzRmYrUwfmCnA2TS4L4=;
+	b=pQbEtLxSLVTktiXMCyo1aineKvapIvtnR8if28NkcawwXtD56u9sV9vKc3Vekr1cgOD4
+	 6qXy//7ruwwjKrpY1q9whaxbh/NeuVNwkOUtrpecveE1SgpFB12Vd12qB8JR1fjjEOIHe
+	 DcNK9ESjQRGdc2QuVQV5IFbxovDyq8GwSxwiRx5eLrORS7eEm9UuyHgAUxgVNUwZ+3GYf
+	 ljpvssiZZYZWBuPrBoNcEl6O+qmY3dOfipZtvRJTaFMegwyCxWNl0ovXu7UB0Zg5aSeK1
+	 fE2a/1sO1RQ30ki0zlAD9J8NveDnNrsDRggLgDu3RAkIttkfEqqDyYe3POTTtxcYgCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mC4txwZ0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrp4Od4I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9491606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ADA606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mC4txwZ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37ECF1F01564;
-	Mon, 14 Dec 2026 11:03:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrp4Od4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0C8A1F01563;
+	Mon, 14 Dec 2026 11:03:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246205;
-	bh=lZ27KpbnNu0nagBdBXY85vA2+Eij59Hln3KoMCX4WZ8=;
+	s=k20260515; t=1797246216;
+	bh=mtSMbFJHnT6eUn6/j15Hxy5ZEzRmYrUwfmCnA2TS4L4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mC4txwZ0ynNN2EI+3ggneaGv7jWM1KM/ZT6LfhQenHwPGWu1cwvmWbfPNeUop8F68
-	 mS65B9SBYAbVKpn48Igra70WFGsZQ9my8U7Z75ajQuXDzFR9DayvsYCTIweShnN997
-	 QnuZrecRobQPKdVZcMNTAPDEIXzt+cOFIRIUxXnMiq2maGsJsH6L5S/ATlPCsefLUS
-	 zfF2sjbCmpRF6FPmTChGoDiuE87zSnnBIXagVn4Ruoi+aQYWP1p4dKyW8pDhyUn2bE
-	 asXEayjBIjrSDhrQ0O9QhWt0N1NBdNiNDUTmbDLP6V3usc6YKIcLi2Q4USFgOROsl3
-	 aJZnXJDejaD0A==
-Message-ID: <sashiko-outbox-268371@kernel.org>
+	b=mrp4Od4I3XMyzq4XCqv6yoLJpE9qoufvi9mjiMcJpCAfcWXzO1RJcUvQdigE9kE7N
+	 cKdQ+/cWm9Z4Rs2mTQSfnGK2GQiaYXWKncRlijTjpsAqvT0mlNNFHeo8pSYZAjEeBh
+	 +/WzHatGLrtUaVEvULsdIuI3jxtzTXpAipLQa+yahfkJig19kGCDuX/5w6EWfC0Luf
+	 2VDvEUjSLUsfkBri4x1t9zFB5fioOJijgUN2PLkz2K1eLexT0tAIt+a3A/ZuejMfZY
+	 Mf3YuKwaxaWwpooTIzXRt8Lj6X+8+miVlqMkVKBA64srtpUMn1GPH03Yj3z/XLM0iF
+	 IbecJG1JAAMpQ==
+Message-ID: <sashiko-outbox-268373@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 3/8] coresight: tmc: add a function to switch the
- ETR to a free etr_buf
+Subject: Re: [PATCH v25 2/8] coresight: tmc: add create/clean functions for
+ etr_buf_list
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jie Gan" <jie.gan@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-3-3b2a3b132149@oss.qualcomm.com>
+In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-2-3b2a3b132149@oss.qualcomm.com>
 References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
- <20261214-enable-byte-cntr-for-ctcu-v25-3-3b2a3b132149@oss.qualcomm.com>
+ <20261214-enable-byte-cntr-for-ctcu-v25-2-3b2a3b132149@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,180 +61,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:03:24 +0000
+Date: Mon, 14 Dec 2026 11:03:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] coresight: tmc: ETR_MODE_CATU not rejected at list creation
-  breaks byte-cntr
-- [Medium] coresight: tmc: tmc_etr_switch_buf_node() fails to check
-  etr_buf after shutdown
-- [Medium] coresight: tmc: full-buffer DMA sync held under
-  raw_spin_lock_irqsave on switch
-- [Medium] coresight: tmc: missing dma_sync_single_for_device() on ETR
-  buffer switch
-- [Low] coresight: tmc: data race on drvdata->sysfs_buf in
-  tmc_etr_get_sysfs_buffer()
+- [Medium] coresight: tmc_create_etr_buf_list() allows unsupported
+  ETR_MODE_CATU buffers
+- [Low] coresight: unmarked data race on drvdata->etr_mode in
+  tmc_create_etr_buf_list()
 --
 
-commit f9f70b99950611fe67e68683b24fb82a35dcb85a
+commit 9cc8bf89f346305ccc7c4b4a6aa55152697e24ac
 Author: Jie Gan <jie.gan@oss.qualcomm.com>
 
-coresight: tmc: add a function to switch the ETR to a free etr_buf
+coresight: tmc: add create/clean functions for etr_buf_list
 
-This commit adds tmc_etr_switch_buf_node() to stop the ETR, switch to a
-free buffer in drvdata->etr_buf_list, and restart the ETR under
-drvdata->spinlock so the switched-out buffer can be read while tracing
-continues.
+This commit adds tmc_create_etr_buf_list() and tmc_clean_etr_buf_list() to
+manage multiple ETR buffers for byte-cntr tracing, while blocking generic
+sysfs reads and buffer replacement while the list is active.
 
 > diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hw=
 tracing/coresight/coresight-tmc-etr.c
-> index 03eead4176d25..774f02898545a 100644
+> index 361a433e6f0c5..03eead4176d25 100644
 > --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
 > +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-> @@ -1224,6 +1224,77 @@ static void __tmc_etr_disable_hw(struct tmc_drvdat=
-a *drvdata)
 
 [ ... ]
 
-> +struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata)
+> @@ -1918,6 +1920,196 @@ const struct coresight_ops tmc_etr_cs_ops =3D {
+
+[ ... ]
+
+> +static int tmc_etr_check_live_buf(struct tmc_drvdata *drvdata)
 > +{
-> +	struct etr_buf_node *nd, *curr_node =3D NULL, *picked_node =3D NULL;
-> +	unsigned long flags;
-> +
-> +	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-> +	if (coresight_get_mode(drvdata->csdev) !=3D CS_MODE_SYSFS)
-> +		goto out;
-
-[Severity: Medium]
-Can this run after tmc_shutdown() has cleared drvdata->etr_buf?
-
-tmc_shutdown() calls tmc_etr_disable_hw(), which disclaims the device and
-sets drvdata->etr_buf to NULL, but leaves csdev->mode at CS_MODE_SYSFS and
-drvdata->sysfs_buf non-NULL:
-
-CPU0                              CPU1
-tmc_shutdown()
-  raw_spin_lock(&drvdata->spinlock)
-  tmc_etr_disable_hw()
-    drvdata->etr_buf =3D NULL
-  raw_spin_unlock(&drvdata->spinlock)
-                                  tmc_etr_switch_buf_node()
-                                    raw_spin_lock_irqsave(...)
-                                    __tmc_etr_disable_hw()
-                                      tmc_etr_sync_sysfs_buf()
-                                        WARN_ON(sysfs_buf !=3D etr_buf)
-                                        tmc_etr_free_sysfs_buf() <-- sleeps
-
-Because tmc_etr_free_sysfs_buf() frees the buffer via dma_free_noncoherent()
-or vunmap() while raw_spin_lock_irqsave() is held, this sleeps in atomic
-context with IRQs disabled.  It also leaves curr_node->sysfs_buf dangling
-when curr_node is returned (causing a use-after-free on read and a double
-free in tmc_clean_etr_buf_list()) and re-enables the disclaimed ETR during
-shutdown.
-
-Checking drvdata->etr_buf !=3D drvdata->sysfs_buf under drvdata->spinlock
-before switching would avoid this.
-
-> +	list_for_each_entry(nd, &drvdata->etr_buf_list, link) {
-> +		if (nd->sysfs_buf =3D=3D drvdata->sysfs_buf)
-> +			curr_node =3D nd;
-> +		else if (!picked_node && nd->free && !nd->reading)
-> +			picked_node =3D nd;
-> +	}
+> +	/*
+> +	 * The sysfs_buf is in use by a sysfs read session, or the list is owned
+> +	 * by another session.
+> +	 */
+> +	if (drvdata->reading || !list_empty(&drvdata->etr_buf_list))
+> +		return -EBUSY;
 > +
 > +	/*
-> +	 * The CATU is only programmed with the etr_buf of the CATU mode when t=
-he
-> +	 * path is enabled, so the ETR can't be switched to another one.
+> +	 * The sink enable path reuses or frees the sysfs_buf of a sink which
+> +	 * isn't enabled, so only wrap it while the sink is enabled in sysfs mo=
+de.
+> +	 * The mode of the buffer may have been changed since the sink was enab=
+led.
 > +	 */
-> +	if (!curr_node || !picked_node ||
-> +	    curr_node->sysfs_buf->mode =3D=3D ETR_MODE_CATU ||
-> +	    picked_node->sysfs_buf->mode =3D=3D ETR_MODE_CATU) {
-> +		curr_node =3D NULL;
-> +		goto out;
-> +	}
+> +	if (coresight_get_mode(drvdata->csdev) !=3D CS_MODE_SYSFS ||
+> +	    !drvdata->sysfs_buf || drvdata->sysfs_buf->mode =3D=3D ETR_MODE_RES=
+RV)
+> +		return -EINVAL;
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Should ETR_MODE_CATU be rejected when building drvdata->etr_buf_list rather
-than only at switch time?
+Should tmc_etr_check_live_buf() and the allocation loop in
+tmc_create_etr_buf_list() also reject ETR_MODE_CATU buffers?
 
-tmc_etr_check_live_buf() and tmc_create_etr_buf_list() currently only reject
-ETR_MODE_RESRV.  On a CATU-equipped ETR using the default ETR_MODE_AUTO,
-tmc_alloc_etr_buf() can select ETR_MODE_CATU, so tmc_create_etr_buf_list()
-succeeds and populates drvdata->etr_buf_list instead of returning -EINVAL
-to fall back to generic sysfs reads.  With a non-empty list blocking
-generic sysfs reads in tmc_read_prepare_etr(), every subsequent read()
-calls tmc_etr_switch_buf_node(), gets NULL, and returns EOF with no trace
-data.
+catu_alloc_etr_buf() assigns every ETR_MODE_CATU buffer the fixed
+CATU_DEFAULT_INADDR and a distinct per-buffer translation table (sladdr),
+while catu_enable_hw() programs CATU_MODE and CATU_SLADDR only once when
+the helper is enabled.  As a result, CATU buffers cannot be switched
+through etr_buf_list.
 
-Separately, the loop above picks the first free non-reading node before
-checking ETR_MODE_CATU, so in a mixed-mode list with three or more nodes a
-CATU node ahead of a valid free node causes every switch to abort.
+Under ETR_MODE_AUTO on a CATU-equipped ETR, tmc_alloc_etr_buf() can select
+ETR_MODE_CATU for the live buffer or for newly allocated nodes.  Accepting
+those buffers here prevents the byte-cntr open path from falling back to
+generic sysfs read, wastes DMA allocations, and causes subsequent reads to
+fail when buffer switching rejects ETR_MODE_CATU.
 
-> +	__tmc_etr_disable_hw(drvdata);
+[ ... ]
 
-[Severity: Medium]
-Does calling __tmc_etr_disable_hw() here hold raw_spin_lock_irqsave() across
-a full-buffer DMA sync while the ETR stays stopped?
-
-__tmc_etr_disable_hw() calls tmc_etr_sync_sysfs_buf() -> etr_buf->ops->sync=
-()
-before the ETR is restarted on picked_node.  On non-coherent platforms with
-multi-megabyte flat or ETR-SG buffers, dma_sync_single_for_cpu() (along with
-the SG offset scans and up to three 100 us udelay(1) polls across disable
-and enable) keeps hard IRQs and preemption disabled for hundreds of
-microseconds to milliseconds on every switch and widens the trace blackout
-window.
-
-Capturing rrp, rwp, and TMC_STS, switching to picked_node, and restarting
-the ETR under drvdata->spinlock, then syncing curr_node->sysfs_buf after
-dropping the lock would avoid both.
-
-> +	/* The switched out buffer is free again once it has been read */
-> +	curr_node->free =3D true;
-> +	curr_node->pos =3D 0;
-> +	curr_node->reading =3D true;
-> +	picked_node->free =3D false;
-> +	drvdata->sysfs_buf =3D picked_node->sysfs_buf;
+> +int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes)
+> +{
+> +	struct etr_buf_node *nodes;
+> +	struct etr_buf *sysfs_buf;
+> +	LIST_HEAD(new_list);
+> +	unsigned long flags;
+> +	size_t size;
+> +	int i, ret;
+> +
+> +	/* We don't need a list if there is only one node */
+> +	if (num_nodes < 2)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * All the etr_buf of the reserved mode are mapped to the same reserved
+> +	 * region, so they can't be used as separate buffers of the list.
+> +	 */
+> +	if (drvdata->etr_mode =3D=3D ETR_MODE_RESRV)
+> +		return -EINVAL;
 
 [Severity: Low]
-Can updating drvdata->sysfs_buf here without coresight_mutex race with
-tmc_etr_get_sysfs_buffer()?
+Is this unlocked read of drvdata->etr_mode an unmarked data race?
 
-When a second sysfs source enables the same active ETR sink,
-tmc_etr_get_sysfs_buffer() sees CS_MODE_SYSFS under drvdata->spinlock,
-releases the lock, and reads drvdata->sysfs_buf unlocked on return:
-
-CPU0                              CPU1
-tmc_etr_switch_buf_node()
-  raw_spin_lock_irqsave(...)
-                                  tmc_etr_get_sysfs_buffer()
-                                    raw_spin_lock_irqsave(...)
-                                    /* CS_MODE_SYSFS -> goto out */
-                                    raw_spin_unlock_irqrestore(...)
-  drvdata->sysfs_buf =3D ...        return drvdata->sysfs_buf; <-- data race
-  raw_spin_unlock_irqrestore(...)
-
-Snapshotting sysfs_buf =3D drvdata->sysfs_buf before dropping
-drvdata->spinlock in tmc_etr_get_sysfs_buffer() would prevent this data
-race.
-
-> +	drvdata->etr_buf =3D picked_node->sysfs_buf;
-> +
-> +	if (__tmc_etr_enable_hw(drvdata)) {
-
-[Severity: Medium]
-Is picked_node->sysfs_buf missing a dma_sync_single_for_device() before
-__tmc_etr_enable_hw() starts ETR DMA into it?
-
-Newly allocated flat buffers from dma_alloc_noncoherent() are zeroed on the
-CPU without a device sync, and overflowed flat or ETR-SG buffers have
-16-byte barrier packets written by tmc_etr_buf_insert_barrier_packet() after
-dma_sync_single_for_cpu().  On non-coherent arm64 platforms, those dirty
-cache lines can evict to DRAM while the ETR is actively writing trace data,
-corrupting the captured trace and triggering CONFIG_DMA_API_DEBUG warnings.
+buf_mode_preferred_store() updates drvdata->etr_mode without holding a lock
+(and buf_mode_set_resrv() writes it under drvdata->spinlock) without
+WRITE_ONCE().  Reading drvdata->etr_mode here without READ_ONCE() can
+trigger a KCSAN warning if buf_mode_preferred is written concurrently in
+sysfs, even though each allocated buffer's mode is re-checked afterwards.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-enable-byt=
-e-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com?part=3D3
+e-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com?part=3D2
