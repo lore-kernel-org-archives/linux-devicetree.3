@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280988;
-	b=1NtUbsJBuj4Gw/Pc8EFrwnQIv9Aal5CspE9+y/CmFURmHdBJJ2CpzfkNKf7MB7Ki3/6E
-	 aEsrBJlPR7AUKFwuNiTMsab8zTdmXIRWdtvnFV77BtSqiODlKr9FOoV+pd7cgMwD1EePq
-	 vuaJ/6Ru8TBwU1W1wvR+Fk7OiggqRkjUu0tacjz6chL+TCDwe1qY7UEwa1CNfjXNx6lCu
-	 6VR3z+sk3KDbN1aPGvqIIw+QrmDYfonyuLZ/0OSblwDTZptWfuAKwXBAPmrhQmeqANZTH
-	 HL6H5Er4FVGSaJ8vDKISFA1EJk6L3AXBhnzP4a7LBGoS3csYK3OXLhWYG3TenbvHhgA==
+	t=1797280992;
+	b=Af2QNeU7728UN/utI/vpjSVONZ/jFRl8jNk+kfzd5JKH2HxmRhTYaLZSWcxjUZwmUChE
+	 iNxZ1zO07d5xuShvKiTk5zaB9t+mjj8Gpl5JdoUjCNR4MUkwoluzYWddSSdJxBSgdVCxn
+	 RRlmg3e0NY+0a4Y9V5oM6IltR4ALFa0Gbf5BwZCV+hKf7Ah6ibeSOsa0uWvZGs8wagQDt
+	 MGy24iIP0cssfpjEw72eXA6I/JQD3k2ptQ22hTedjsgCqycw9hL9P0TgkALEy2P/Fe8wR
+	 IfV+tHbDW3SbARA4/HdejxzpQ6Rq44fbsmyRv9vECimGv1pOxeatYHvWOmGUDfeuxLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280988;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=k6oCPOGdZPCllTOrsETPjK22QrGeexDkUmbYXLbK638=;
-	b=RBszcKf0zi3PVOv7BgCoU9orOXkAXC4DpmOn/gqowNlQV56kNXjHAjYd/82U/0YZz3sC
-	 /gEXO639SwaMEntfsnUCrmesa5q98ZU00uAlKYXEmVKSQPNxJl6CCsSmQhYd40uYsU/Jt
-	 JUC8t6QjL3Ti6/9w0Unc5ag2aHVlqKTIQjeTEttWkWqQDSIDDqr+GdvzhaPBqAnVF+BM6
-	 iWeQ7Oj8DbVhdg0PhAVOPmTUNk34+fO1J+lfbdONnWbGx8UuIHogyVAXUd1/B2k0FzoXM
-	 K4M18pL/KbfCHc/CzqkLmSQcaYtN7OC5yS1tjZW1wSXEKq3VjJr1I4pXnqbIVJCpuNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280992;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pOG6gc/E6atgcolBU8/54ZvpW88SDe45M3zwvBiKfJ8=;
+	b=XNqqO+emjjlC5tfQAylJNyWrlTuol4lfAFv/SH5lcvmPc8azbxZXGkrSGqcaVIgYicVM
+	 w2peP5ZIt4v/mhjWb/ruzJgLa9vSejaqE3ZVf6LT9KSZgPBKQkRbzpIGZHGgrv8XDYst0
+	 QfcGIkhDJYeT/d7Px+TSM+tm3XntkXbPnh0KWezJkG5WM4kv8iAv664/KOkuBcZcpTYc7
+	 FKECFuMuTCkKeIUPDV+7KP0E9DijQWcxwAZU3cEcD5OG3XSBx27Oa/YNe5hzkiInJyVql
+	 XhT/dT1pqlQg479W058ucE9FPauvSF4Yej9/CFzLJh5xNSLQG1dSmVxJ6uoLJaK7lQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXwL1Pp1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KVYF0MQf;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54B6606A324;
-	Mon, 14 Dec 2026 20:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752DC606A326;
+	Mon, 14 Dec 2026 20:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752DC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXwL1Pp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905E21F01564;
-	Mon, 14 Dec 2026 20:43:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280988;
-	bh=k6oCPOGdZPCllTOrsETPjK22QrGeexDkUmbYXLbK638=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XXwL1Pp1xDbVA9Y40gugy1j6ZUxCyRdGRtvzq0sN7GE0gyjYz+NXHWqBpuANXwnMS
-	 w91gMUuA0fy7FKVXP9/QTk0SkPGmTWPTLPT3L0kGA9AWqudY6KasfMDvZg/LIpOxsM
-	 2Gp960auCZFy1WdpG3YGDZdmpr6VYHxPK52j5Muryq0R7Vs7nEYFpNV1w5A1CBuXNK
-	 WcEoj/BvqdBRggcU8IcWKieH3ifJGFd7knn5MIYtFMr8hy8oY7LJtZGBhPY7erFkQK
-	 DMoSw0Uifzg3gRFsqFqLiqwx7NztWkb1T4bOF1OXaYr5bty6TTKVAO/GxLjuTJX0oZ
-	 QTZYT1WLMzVJA==
-Subject: Re: [PATCH net-next v3 5/8] net: ethernet: qualcomm: ppe: Add IPQ5332
- QM configuration
-From: netdev-bot+sashiko@kernel.org
-To: mail@tk154.de
-Cc: netdev@vger.kernel.org, jie.luo@oss.qualcomm.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, quic_leiwei@quicinc.com, quic_suruchia@quicinc.com,
- quic_pavir@quicinc.com, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Mon, 14 Dec 2026 20:43:07 +0000
-Message-ID: <179728098716.3136.5518791277180849108@kernel.org>
-In-Reply-To: <20261210193823.1419650-6-mail@tk154.de>
-References: <20261210193823.1419650-6-mail@tk154.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KVYF0MQf
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJUMbe812371;
+	Mon, 14 Dec 2026 20:42:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=pOG6gc/E6atgcolBU
+	8/54ZvpW88SDe45M3zwvBiKfJ8=; b=KVYF0MQfbYtyV9hb2lZlXSFl8GCAmohct
+	O1w4ijguQu6xHYG++mW4vWYyKN+Mg5oK43DAW8t8KxXi6T+IhB/XF9gjUR/8eLmO
+	fnyNzSCLhbFjrGIuO4kupwZtgOf5YiEUGJAF9NLbVYGAnvM/X3vWouiSmPmBTCxw
+	71pKqX5hHHyq+QZy1U6FdPO0J80LQDFW/bO6xcHB2PP8o3EHBqj0+hO11VfpGdwD
+	e1y3Pz4zXwLXHz51NK6UCEaPiz+iq5gzQpNZ4oXPpgoeaAQQJ1QfR7vD8wd/DJAM
+	DZO2qujNKqVQDdkJkuzp0CFFDsVRBrC6qUKkRxZo+JIJhcDUZS+OA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyembhd0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 20:42:59 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJJbMw2794729;
+	Mon, 14 Dec 2026 20:42:58 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjpnsq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 20:42:58 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEKg3J125363036
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 20:42:03 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9AE8B58061;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6CC025803F;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: from tuxmaker.boeblingen.de.ibm.com (unknown [9.87.85.9])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 14 Dec 2026 20:42:56 +0000 (GMT)
+Received: by tuxmaker.boeblingen.de.ibm.com (Postfix, from userid 55390)
+	id 35F45161427; Mon, 14 Dec 2026 21:42:55 +0100 (CET)
+From: Sven Schnelle <svens@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
+        Sven Schnelle <svens@linux.ibm.com>, devicetree@vger.kernel.org
+Subject: [PATCH v3 2/3] dt-bindings: firmware: ibm,sfa: add yaml documentation
+Date: Mon, 14 Dec 2026 21:42:45 +0100
+Message-ID: <20261214204250.1165227-3-svens@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261214204250.1165227-1-svens@linux.ibm.com>
+References: <20261214204250.1165227-1-svens@linux.ibm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,94 +106,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfXxES6ID41gPxq
+ VcCSTcc9gvXxZDCLgNAtQkbyKibyg2VvSqjRjmNVgmwSyBa2kLjFl3nic0NnzVUCXivpXvRyNIn
+ nU+Mjfj6Zc049+RXxhLR3o5sIOzUW0g=
+X-Proofpoint-GUID: lgwnzWazXXJ6yodKsXPJKuhcOy6MsDYb
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2054d3 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=gEfo2CItAAAA:8 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
+ a=vpC_0J7dbEeA0dUlcLAA:9 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: lgwnzWazXXJ6yodKsXPJKuhcOy6MsDYb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MSBTYWx0ZWRfX73y0G5vOUgvj
+ 895VjRzMELY2bycyS4CWfcKQ4xoZKOEFuIKo6hqXL91EwU6BqU3Tg+cSlofL2H+LZN3exl/dcUQ
+ TZx842L/NVuaWBdrgsPBG/ixQWWnqzwvb30oZiLLbJ41f75oWYYO8NBhe5Cpq01pZwhjnY+rIrf
+ nLPnWsNkVDerNXt1zKRP2BzJ/5l6wizfFZzPS4K4POr086a2kzXD6qwH5HvUTaMi5XLLh/JvJkt
+ Qv1f8Q/5mf+uByULXeqijsqDaAUo5x4I9lM5x03ZFZCM4Trz1vQry13hmdpoE2te4jxPhT85GL3
+ hQBLuFHgtsQlirVpZzbfozwu46kUxBvP80jbfL7se64riOUz/tWa+RlAJsidgGynq3BvXRt0k/s
+ Ihu2Cg/MAN3GnHkX5j4qYJhg5qWCrIXuLDWQEEx5Jg5v1QprMvsd7LNT9P+uhIyoLfMFeFWaSm4
+ yK+QxjtMKPfDvqap31A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140081
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+ARM guests on s390 provide a memory region which can be used to
+perform cryptographic/compression acceleration. Add the yaml file
+describing ibm,sfa. Also add the file to MAINTAINERS.
 
-Low priority / nit picks for your consideration:
+Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
+---
+ .../devicetree/bindings/firmware/ibm,sfa.yaml | 37 +++++++++++++++++++
+ MAINTAINERS                                   |  6 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
 
-- [Low] The IPQ5332 QM table added by this patch
-  (ipq5332_ppe_qm_queue_config[1] in…
-
---
-
-net: ethernet: qualcomm: ppe: Add IPQ5332 QM configuration
-
-This patch adds IPQ5332 QM settings to ppe_config_qm(). Group0 gets 500
-buffers, unicast queues get a ceiling of 300 and multicast queues get a
-ceiling of 50, both with a resume offset of 18.
-
-> diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-> index 1b69c94e095e9..4bc6eab376fd4 100644
-> --- a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-> +++ b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
-> @@ -376,6 +376,33 @@ static const struct ppe_qm_queue_config ipq5424_ppe_qm_queue_config[] = {
-
-[ ... ]
-
-> +	{
-> +		/* QM settings for multicast queues 256 to 299. */
-> +		.queue_start	= 256,
-> +		.queue_end	= 299,
-> +		.prealloc_buf	= 0,
-> +		.ceil		= 50,
-
-[Severity: Low]
-Should this multicast entry end at 279 instead of 299?
-
-The driver gives each PPE port its own multicast queues. Port 0 gets
-PPE_P0_MULTICAST_QUEUE_NUM (16) and every other port gets
-PPE_MULTICAST_QUEUE_NUM (4). In ppe.c, IPQ5332 is defined with three
-ports:
-
-    /* 2 physical ports and 1 EDMA FIFO. */
-    #define IPQ5332_PPE_PORT_MAX		3
-
-That works out to 16 + 2 * 4 = 24 multicast queues, 256 to 279.
-
-The IPQ5424 table just above already follows this rule:
-
-    /* Multicast queues are dedicated per PPE port. IPQ5424 has only 3 physical
-     * PPE ports, versus IPQ9574's 6 PPE ports, so multicast queues 284 to 299
-     * are not available on IPQ5424, ...
-
-The IPQ5332 scheduler resource table added later in the series ("net:
-ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource configuration")
-agrees. Its last port ends at 279:
-
-    .ucastq_start	= 160,
-    .mcastq_start	= 276,
-    .mcastq_end	= 279,
-
-With queue_end = 299, ppe_config_qm() still runs over queue IDs 280 to
-299. For each of those queues it enables multicast admission control,
-attaches the queue to group0 and clears the enqueue and dequeue disable
-bits:
-
-    PPE_AC_MULTICAST_QUEUE_SET_EN(multicast_queue_cfg, true);
-    PPE_AC_MULTICAST_QUEUE_SET_GRN_GRP_ID(multicast_queue_cfg, 0);
-    ...
-    reg = PPE_ENQ_OPR_TBL_ADDR + PPE_ENQ_OPR_TBL_INC * queue_id;
-    ret = regmap_clear_bits(ppe_dev->regmap, reg, PPE_ENQ_OPR_TBL_ENQ_DISABLE);
-
-The result is 20 multicast queues programmed for ports 3 to 7, which
-IPQ5332 does not have. They are static and have prealloc_buf = 0, so
-there may be no visible effect. Is the 500-buffer group0 limit sized on
-the assumption that those queues exist?
-
-If IPQ5332 really uses the full 256 to 299 range, could the commit
-message explain why it differs from the per-port rule? Otherwise, should
-queue_end be 279 and the comment updated to match? The end of the series
-still has queue_end = 299.
-
-> +		.weight		= 0,
-> +		.resume_offset	= 18,
-> +		.dynamic	= false,
-> +	},
-> +};
-
-[ ... ]
-
+diff --git a/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+new file mode 100644
+index 000000000000..9acb334496a8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/firmware/ibm,sfa.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: IBM Platform acceleration for ARM guests
++
++description:
++  A memory region available on s390 in ARM guests used to perform hardware
++  acceleration functions.
++
++maintainers:
++  - Sven Schnelle <svens@linux.ibm.com>
++
++properties:
++  compatible:
++    enum:
++      - ibm,sfa-v1.0-cpacf
++      - ibm,sfa-v1.0-dfltcc
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    accelerator@0 {
++        compatible = "ibm,sfa-v1.0-cpacf";
++        reg = <0x0 0x10000>;
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c6..d34cae326141 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24745,6 +24745,12 @@ F:	drivers/cpuidle/cpuidle-s390.c
+ F:	drivers/s390/
+ F:	drivers/watchdog/diag288_wdt.c
+ 
++S390 ARM GUEST ACCELERATION DRIVER
++M:	Sven Schnelle <svens@linux.ibm.com>
++L:	linux-s390@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/firmware/ibm,sfa.yaml
++
+ S390 COMMON I/O LAYER
+ M:	Vineeth Vijayan <vneethv@linux.ibm.com>
+ M:	Peter Oberparleiter <oberpar@linux.ibm.com>
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210193823.1419650-1-mail%40tk154.de
+2.56.1
+
