@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797232092;
-	b=QB2W2DLlh1lNdZSN8t32axVqD4j3+13V9yENXVONFG3weEMiEEKCYRyI2v/Im6zTicIQ
-	 pOpys8D4byEVNYj1F9hd6iEXSZUeVT162Lzwcd1ltGI8FDy/PKM2WVodzpseI5Rhsq/kY
-	 FQ31l70oN1SY+AgSpKoej1+BO/6SYDJqypBRBpbXrkBJXkKBjaRCCY503YyRxRVlh4C8H
-	 cX7Ydjnu1eUxKq2CHI2DaRS/x1tmuHTPp2oPniCS9bVBI0UT4esZJNYKOp1MwE8efR2pB
-	 8DLD/7atsBQ0sWnpoD+26kpU7fn8MGipsQmIYDw/El+ip1BLwxbguYdhBFVVpARYHvQ==
+	t=1797232675;
+	b=aWzBrznGxnBfs6bR6bAvCTByMrjncOSnTldeZ8D8w928wDG6mu+HyOvQafV8QZcU6zqf
+	 Yd5QQ8ywxtoKwW2jROsZwH+m9BQl8F/MXhfQC8WrY46QeWZzIScP1SLA/NYUw0YwKhu7x
+	 xDS06mjpKT/qDO4DKUAkN96SARdDMgyUyyTDe1OOeYiBcG5wLQzt8x73WtNt9Wo7N93kU
+	 94EGYdVQ4QsKeM2pGH6vgf704bBQa99o8WFl9z8QpLett06buvLHRqaQJUvlCWsQfd7tZ
+	 l9Ua0Ft0hdGQHgLDwL+TVMf3HgTH6ykfrldl8+77p8jn0aw4slcGbBGLAkyx3/T5gOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232675;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=HcF3ab6dQkDB02oVzepkzq8fXLdjhYw9yHkB2bMAT38=;
-	b=l+/FwiztQPs/+8WAwcVSHCRBgiwMsh55XhF4zLcTDLTyPlWTFfLaELIQx72Y3lVH1+fR
-	 9Gm579DieuSJcISnJI14fbQ916Ywn3mT4PYym9TXi816qkpt07y3mXj9i9km4PknZxnQw
-	 20QA/lTLaetAN/AmOMm7HWbT7l0rKFYLhgFPE4iJbA+xbF6f7HWuzAgEXdQ5TtS5RsFML
-	 UuBFsmj94GAtIQ24dVGSWJxmpCty0BLOr4RKHZc+igNKgKbzPxI1jdLpC2ALYtLaMUyME
-	 2kT9fGV4F7by/A+PJtaxdyieciXBhlHAPsl5f4cWZ2MMQg9RM84Z/L05S55d6CCfrkg==
+	bh=ttWFBJvwv5mg4tTkRT20hxB59KKh9phXKOMzUtqPB2M=;
+	b=kiIas50ax6Mp7AKJolqVihuoWtz/79C0SdpDYJoUhlJz6rBlF7CLKWpm+9+XvUsEYCSt
+	 0IaGja3U0m7CBwAUfo3EccdpwDkErN0aSIP6Ub0KTLRpeiZNsnK89KXnISvoqSzSfqwou
+	 RaDP0d3pDwks7Vm2SvaGryEJKTLigFJDFKdfE/P6OYY5YzVebc1i0wjDOsxozZeuXEy0c
+	 XSfm4RiH8tpF4DohKyjdTKCwRxsCvoBBt1MZc+flpB8zvXZT5wYtEwrgusex4CShSvWKY
+	 WFj0VUYeYuyTIATiSLgYzFKkfKTPpLrBpbccoMPTy2DUjpIIi4O19+CGRtogCTDI3lA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Wp4Dwm6W;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=dHO9fU53;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
 Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96FB606A686;
-	Mon, 14 Dec 2026 07:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A96FB606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10495606A31D;
+	Mon, 14 Dec 2026 07:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10495606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Wp4Dwm6W
-ARC-Seal: i=1; a=rsa-sha256; t=1797232064; cv=none; 
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=dHO9fU53
+ARC-Seal: i=1; a=rsa-sha256; t=1797232650; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=c4UKMg0EzYx2Bm5pyuRbVp15ryInXPZBTXWwzwq++xQYnrM+HvZJMmWsJaiRYH+lBfx7ujpRBeNWAwLf+Y6VlMbsygRMz8su6guPmN2VFOAuf9gLxBmoTH2Ua2/fidKc1mGeEp72Fc605aBepJ/AvJCc38XcwWeKAZGFCx7skWQ=
+	b=ejgJRB0hJoz7edLq9oOnSKkF0ingtOB5gZVUsfs8Flrhcr2f4v6d/Uku66j5ZZ6PwJg10XBZe2Jl09glkAgLC1nihXRfJOE90t/SArgp2Lh+DX4NPVh1bozH1LlYn9CaNo/NOjU+VqTqyDEfqSinHBv1iZ+l6ArXBYMhIzPA4yQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797232064; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=HcF3ab6dQkDB02oVzepkzq8fXLdjhYw9yHkB2bMAT38=; 
-	b=Doi1PAy3Xvt+JMEHZVghIqvK64R5LbHznpaHVCyjMOQ2Atdydl0n8sLjT2cjeqvlRXycor5s2che5TiAtpv088h9CifQ3I/CPnjoNcyBUGGarQdVMS48IIEm0y5Aw0atLaa4wo8Xv0Rgk2n5JhrlcLoYlDLMv5e9bDVr3d0qz/U=
+	t=1797232650; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ttWFBJvwv5mg4tTkRT20hxB59KKh9phXKOMzUtqPB2M=; 
+	b=bUxnQgOiMxpVq4ZxP5NQHc5netU8jKD17xQkgnNjjUZn+JPfUS9zOHCsoY5Ht8BrdphN2C0lAWqjtXoAzJQWMaxEiDVmnEMKEeAhGAwpHRLdoAwivq84vM2zLj96w4+fDo8p/VF+3PMvaKuyy0rZTvCKHH9ojJIyOME3vxhvIUk=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=Wp4Dwm6W4QX7ZAYgl2kxJqbwJL6JZE6d4yX1N873J+5/1Rerco0T39lSm/CJzdnsdrLeaS2lHWjNSPMwddbSOc1eFDqYtKKD5/YhfHCbW67/eB+0cFXsjPWRiAhe4fGyoC8ZixgGQeeKahIPhFd4AqS4heVeSPyBFPdv2iB59Og=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=HcF3ab6dQkDB02oVzepkzq8fXLdjhYw9yHkB2bMAT38=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797232062376769.8781966442991;
-	Mon, 14 Dec 2026 12:37:42 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=dHO9fU53+uCtqCiw5F0PaKi1IQeozNa9c2C9yE2+bWTADWVf7s3xSRv+PgzqZ1SlkuJmcxGvqSkYKv1ncbeaSTLWE5I5b2ngYxd3SsTDzHF8UfiQp+v9JcX+Gzvsg5s+MQrrGdqyy/+jT1Dyc0BBwVIjnVfjnq0GS3AK4HI7hEM=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ttWFBJvwv5mg4tTkRT20hxB59KKh9phXKOMzUtqPB2M=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797232649345723.6083441992731;
+	Mon, 14 Dec 2026 12:47:29 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Mon, 14 Dec 2026 07:06:21 +0000
-Subject: [PATCH 2/2] pinctrl: qcom: Add Camano pinctrl driver
+Date: Mon, 14 Dec 2026 07:17:19 +0000
+Subject: [PATCH 1/5] dt-bindings: clock: qcom: document the Camano Global
+ Clock Controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,1527 +62,334 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-camano-pinctrl-v1-2-f73c206b7553@inferno0230.in>
-References: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
-In-Reply-To: <20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in>
-To: Bartosz Golaszewski <brgl@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+Message-Id: <20261214-camano-clk-v1-1-46819cc1f5fb@inferno0230.in>
+References: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
+In-Reply-To: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Aditya Choudhury <mail@inferno0230.in>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Add pinctrl driver for TLMM block found in the Camano SoC.
+Add bindings documentation for the Camano (e.g. SM7550) Global Clock
+Controller.
 
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- drivers/pinctrl/qcom/Kconfig.msm      |    9 +
- drivers/pinctrl/qcom/Makefile         |    1 +
- drivers/pinctrl/qcom/pinctrl-camano.c | 1461 +++++++++++++++++++++++++++++++++
- 3 files changed, 1471 insertions(+)
+ .../devicetree/bindings/clock/qcom,camano-gcc.yaml |  70 +++++++
+ include/dt-bindings/clock/qcom,camano-gcc.h        | 222 +++++++++++++++++++++
+ 2 files changed, 292 insertions(+)
 
-diff --git a/drivers/pinctrl/qcom/Kconfig.msm b/drivers/pinctrl/qcom/Kconfig.msm
-index 467a2eb56f7a..4f2c878dd2a8 100644
---- a/drivers/pinctrl/qcom/Kconfig.msm
-+++ b/drivers/pinctrl/qcom/Kconfig.msm
-@@ -17,6 +17,15 @@ config PINCTRL_APQ8084
- 	  This is the pinctrl, pinmux, pinconf and gpiolib driver for the
- 	  Qualcomm TLMM block found in the Qualcomm APQ8084 platform.
- 
-+config PINCTRL_CAMANO
-+	tristate "Qualcomm Camano pin controller driver"
-+	depends on ARM64 || COMPILE_TEST
-+	default ARCH_QCOM
-+	help
-+	  This is the pinctrl, pinmux, pinconf and gpiolib driver for the
-+	  Qualcomm Technologies Inc TLMM block found on the Qualcomm
-+	  Technologies Inc Camano platform.
-+
- config PINCTRL_ELIZA
- 	tristate "Qualcomm Eliza pin controller driver"
- 	depends on ARM64 || COMPILE_TEST
-diff --git a/drivers/pinctrl/qcom/Makefile b/drivers/pinctrl/qcom/Makefile
-index 8ea242225d1f..77fac857cb19 100644
---- a/drivers/pinctrl/qcom/Makefile
-+++ b/drivers/pinctrl/qcom/Makefile
-@@ -3,6 +3,7 @@
- obj-$(CONFIG_PINCTRL_MSM)	+= pinctrl-msm.o
- obj-$(CONFIG_PINCTRL_APQ8064)	+= pinctrl-apq8064.o
- obj-$(CONFIG_PINCTRL_APQ8084)	+= pinctrl-apq8084.o
-+obj-$(CONFIG_PINCTRL_CAMANO)	+= pinctrl-camano.o
- obj-$(CONFIG_PINCTRL_ELIZA)	+= pinctrl-eliza.o
- obj-$(CONFIG_PINCTRL_GLYMUR)	+= pinctrl-glymur.o
- obj-$(CONFIG_PINCTRL_HALLIDAY)	+= pinctrl-halliday.o
-diff --git a/drivers/pinctrl/qcom/pinctrl-camano.c b/drivers/pinctrl/qcom/pinctrl-camano.c
+diff --git a/Documentation/devicetree/bindings/clock/qcom,camano-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,camano-gcc.yaml
 new file mode 100644
-index 000000000000..81f887fccfc7
+index 000000000000..c5f76735c117
 --- /dev/null
-+++ b/drivers/pinctrl/qcom/pinctrl-camano.c
-@@ -0,0 +1,1461 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/Documentation/devicetree/bindings/clock/qcom,camano-gcc.yaml
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/qcom,camano-gcc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Global Clock & Reset Controller on Camano
++
++maintainers:
++  - Aditya Choudhury <mail@inferno0230.in>
++
++description: |
++  Qualcomm global clock control module provides the clocks, resets and power
++  domains on Camano
++
++  See also: include/dt-bindings/clock/qcom,camano-gcc.h
++
++properties:
++  compatible:
++    const: qcom,camano-gcc
++
++  clocks:
++    items:
++      - description: Board XO source
++      - description: Sleep clock source
++      - description: PCIE 0 Pipe clock source
++      - description: PCIE 1 Pipe clock source
++      - description: PCIE 1 Phy Auxiliary clock source
++      - description: UFS Phy Rx symbol 0 clock source
++      - description: UFS Phy Rx symbol 1 clock source
++      - description: UFS Phy Tx symbol 0 clock source
++      - description: USB3 Phy wrapper pipe clock source
++
++  power-domains:
++    items:
++      - description: CX power domain
++
++required:
++  - compatible
++  - clocks
++  - power-domains
++  - '#power-domain-cells'
++
++allOf:
++  - $ref: qcom,gcc.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,rpmh.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++    clock-controller@100000 {
++        compatible = "qcom,camano-gcc";
++        reg = <0x00100000 0x001f4200>;
++        clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>,
++                 <&pcie0_phy>,
++                 <&pcie1_phy>,
++                 <&pcie_1_phy_aux_clk>,
++                 <&ufs_mem_phy 0>,
++                 <&ufs_mem_phy 1>,
++                 <&ufs_mem_phy 2>,
++                 <&usb_1_qmpphy>;
++        power-domains = <&rpmhpd RPMHPD_CX>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++        #power-domain-cells = <1>;
++    };
++
++...
+diff --git a/include/dt-bindings/clock/qcom,camano-gcc.h b/include/dt-bindings/clock/qcom,camano-gcc.h
+new file mode 100644
+index 000000000000..aa58c5673934
+--- /dev/null
++++ b/include/dt-bindings/clock/qcom,camano-gcc.h
+@@ -0,0 +1,222 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
 +/*
-+ * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2023, Qualcomm Innovation Center, Inc. All rights reserved.
 + * Copyright (c) 2026, Aditya Choudhury <mail@inferno0230.in>
 + */
 +
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+
-+#include "pinctrl-msm.h"
-+
-+#define REG_SIZE 0x1000
-+
-+#define PINGROUP(id, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11) \
-+	{					        \
-+		.grp = PINCTRL_PINGROUP("gpio" #id,	\
-+			gpio##id##_pins,		\
-+			ARRAY_SIZE(gpio##id##_pins)),	\
-+		.funcs = (int[]){			\
-+			msm_mux_gpio, /* gpio mode */	\
-+			msm_mux_##f1,			\
-+			msm_mux_##f2,			\
-+			msm_mux_##f3,			\
-+			msm_mux_##f4,			\
-+			msm_mux_##f5,			\
-+			msm_mux_##f6,			\
-+			msm_mux_##f7,			\
-+			msm_mux_##f8,			\
-+			msm_mux_##f9,			\
-+			msm_mux_##f10,			\
-+			msm_mux_##f11 /* egpio mode */	\
-+		},				        \
-+		.nfuncs = 12,				\
-+		.ctl_reg = REG_SIZE * id,		\
-+		.io_reg = 0x4 + REG_SIZE * id,		\
-+		.intr_cfg_reg = 0x8 + REG_SIZE * id,	\
-+		.intr_status_reg = 0xc + REG_SIZE * id,	\
-+		.mux_bit = 2,			\
-+		.pull_bit = 0,			\
-+		.drv_bit = 6,			\
-+		.egpio_enable = 12,		\
-+		.egpio_present = 11,		\
-+		.oe_bit = 9,			\
-+		.in_bit = 0,			\
-+		.out_bit = 1,			\
-+		.intr_enable_bit = 0,		\
-+		.intr_status_bit = 0,		\
-+		.intr_target_bit = 5,		\
-+		.intr_target_kpss_val = 3,	\
-+		.intr_raw_status_bit = 4,	\
-+		.intr_polarity_bit = 1,		\
-+		.intr_detection_bit = 2,	\
-+		.intr_detection_width = 2,	\
-+	}
-+
-+#define SDC_QDSD_PINGROUP(pg_name, ctl, pull, drv)	\
-+	{					        \
-+		.grp = PINCTRL_PINGROUP(#pg_name,	\
-+			pg_name##_pins,		\
-+			ARRAY_SIZE(pg_name##_pins)),	\
-+		.ctl_reg = ctl,				\
-+		.io_reg = 0,				\
-+		.intr_cfg_reg = 0,			\
-+		.intr_status_reg = 0,			\
-+		.mux_bit = -1,				\
-+		.pull_bit = pull,			\
-+		.drv_bit = drv,				\
-+		.oe_bit = -1,				\
-+		.in_bit = -1,				\
-+		.out_bit = -1,				\
-+		.intr_enable_bit = -1,			\
-+		.intr_status_bit = -1,			\
-+		.intr_target_bit = -1,			\
-+		.intr_raw_status_bit = -1,		\
-+		.intr_polarity_bit = -1,		\
-+		.intr_detection_bit = -1,		\
-+		.intr_detection_width = -1,		\
-+	}
-+
-+#define UFS_RESET(pg_name, offset)				\
-+	{					        \
-+		.grp = PINCTRL_PINGROUP(#pg_name,	\
-+			pg_name##_pins,		\
-+			ARRAY_SIZE(pg_name##_pins)),	\
-+		.ctl_reg = offset,			\
-+		.io_reg = offset + 0x4,			\
-+		.intr_cfg_reg = 0,			\
-+		.intr_status_reg = 0,			\
-+		.mux_bit = -1,				\
-+		.pull_bit = 3,				\
-+		.drv_bit = 0,				\
-+		.oe_bit = -1,				\
-+		.in_bit = -1,				\
-+		.out_bit = 0,				\
-+		.intr_enable_bit = -1,			\
-+		.intr_status_bit = -1,			\
-+		.intr_target_bit = -1,			\
-+		.intr_raw_status_bit = -1,		\
-+		.intr_polarity_bit = -1,		\
-+		.intr_detection_bit = -1,		\
-+		.intr_detection_width = -1,		\
-+	}
-+
-+static const struct pinctrl_pin_desc camano_pins[] = {
-+	PINCTRL_PIN(0, "GPIO_0"),
-+	PINCTRL_PIN(1, "GPIO_1"),
-+	PINCTRL_PIN(2, "GPIO_2"),
-+	PINCTRL_PIN(3, "GPIO_3"),
-+	PINCTRL_PIN(4, "GPIO_4"),
-+	PINCTRL_PIN(5, "GPIO_5"),
-+	PINCTRL_PIN(6, "GPIO_6"),
-+	PINCTRL_PIN(7, "GPIO_7"),
-+	PINCTRL_PIN(8, "GPIO_8"),
-+	PINCTRL_PIN(9, "GPIO_9"),
-+	PINCTRL_PIN(10, "GPIO_10"),
-+	PINCTRL_PIN(11, "GPIO_11"),
-+	PINCTRL_PIN(12, "GPIO_12"),
-+	PINCTRL_PIN(13, "GPIO_13"),
-+	PINCTRL_PIN(14, "GPIO_14"),
-+	PINCTRL_PIN(15, "GPIO_15"),
-+	PINCTRL_PIN(16, "GPIO_16"),
-+	PINCTRL_PIN(17, "GPIO_17"),
-+	PINCTRL_PIN(18, "GPIO_18"),
-+	PINCTRL_PIN(19, "GPIO_19"),
-+	PINCTRL_PIN(20, "GPIO_20"),
-+	PINCTRL_PIN(21, "GPIO_21"),
-+	PINCTRL_PIN(22, "GPIO_22"),
-+	PINCTRL_PIN(23, "GPIO_23"),
-+	PINCTRL_PIN(24, "GPIO_24"),
-+	PINCTRL_PIN(25, "GPIO_25"),
-+	PINCTRL_PIN(26, "GPIO_26"),
-+	PINCTRL_PIN(27, "GPIO_27"),
-+	PINCTRL_PIN(28, "GPIO_28"),
-+	PINCTRL_PIN(29, "GPIO_29"),
-+	PINCTRL_PIN(30, "GPIO_30"),
-+	PINCTRL_PIN(31, "GPIO_31"),
-+	PINCTRL_PIN(32, "GPIO_32"),
-+	PINCTRL_PIN(33, "GPIO_33"),
-+	PINCTRL_PIN(34, "GPIO_34"),
-+	PINCTRL_PIN(35, "GPIO_35"),
-+	PINCTRL_PIN(36, "GPIO_36"),
-+	PINCTRL_PIN(37, "GPIO_37"),
-+	PINCTRL_PIN(38, "GPIO_38"),
-+	PINCTRL_PIN(39, "GPIO_39"),
-+	PINCTRL_PIN(40, "GPIO_40"),
-+	PINCTRL_PIN(41, "GPIO_41"),
-+	PINCTRL_PIN(42, "GPIO_42"),
-+	PINCTRL_PIN(43, "GPIO_43"),
-+	PINCTRL_PIN(44, "GPIO_44"),
-+	PINCTRL_PIN(45, "GPIO_45"),
-+	PINCTRL_PIN(46, "GPIO_46"),
-+	PINCTRL_PIN(47, "GPIO_47"),
-+	PINCTRL_PIN(48, "GPIO_48"),
-+	PINCTRL_PIN(49, "GPIO_49"),
-+	PINCTRL_PIN(50, "GPIO_50"),
-+	PINCTRL_PIN(51, "GPIO_51"),
-+	PINCTRL_PIN(52, "GPIO_52"),
-+	PINCTRL_PIN(53, "GPIO_53"),
-+	PINCTRL_PIN(54, "GPIO_54"),
-+	PINCTRL_PIN(55, "GPIO_55"),
-+	PINCTRL_PIN(56, "GPIO_56"),
-+	PINCTRL_PIN(57, "GPIO_57"),
-+	PINCTRL_PIN(58, "GPIO_58"),
-+	PINCTRL_PIN(59, "GPIO_59"),
-+	PINCTRL_PIN(60, "GPIO_60"),
-+	PINCTRL_PIN(61, "GPIO_61"),
-+	PINCTRL_PIN(62, "GPIO_62"),
-+	PINCTRL_PIN(63, "GPIO_63"),
-+	PINCTRL_PIN(64, "GPIO_64"),
-+	PINCTRL_PIN(65, "GPIO_65"),
-+	PINCTRL_PIN(66, "GPIO_66"),
-+	PINCTRL_PIN(67, "GPIO_67"),
-+	PINCTRL_PIN(68, "GPIO_68"),
-+	PINCTRL_PIN(69, "GPIO_69"),
-+	PINCTRL_PIN(70, "GPIO_70"),
-+	PINCTRL_PIN(71, "GPIO_71"),
-+	PINCTRL_PIN(72, "GPIO_72"),
-+	PINCTRL_PIN(73, "GPIO_73"),
-+	PINCTRL_PIN(74, "GPIO_74"),
-+	PINCTRL_PIN(75, "GPIO_75"),
-+	PINCTRL_PIN(76, "GPIO_76"),
-+	PINCTRL_PIN(77, "GPIO_77"),
-+	PINCTRL_PIN(78, "GPIO_78"),
-+	PINCTRL_PIN(79, "GPIO_79"),
-+	PINCTRL_PIN(80, "GPIO_80"),
-+	PINCTRL_PIN(81, "GPIO_81"),
-+	PINCTRL_PIN(82, "GPIO_82"),
-+	PINCTRL_PIN(83, "GPIO_83"),
-+	PINCTRL_PIN(84, "GPIO_84"),
-+	PINCTRL_PIN(85, "GPIO_85"),
-+	PINCTRL_PIN(86, "GPIO_86"),
-+	PINCTRL_PIN(87, "GPIO_87"),
-+	PINCTRL_PIN(88, "GPIO_88"),
-+	PINCTRL_PIN(89, "GPIO_89"),
-+	PINCTRL_PIN(90, "GPIO_90"),
-+	PINCTRL_PIN(91, "GPIO_91"),
-+	PINCTRL_PIN(92, "GPIO_92"),
-+	PINCTRL_PIN(93, "GPIO_93"),
-+	PINCTRL_PIN(94, "GPIO_94"),
-+	PINCTRL_PIN(95, "GPIO_95"),
-+	PINCTRL_PIN(96, "GPIO_96"),
-+	PINCTRL_PIN(97, "GPIO_97"),
-+	PINCTRL_PIN(98, "GPIO_98"),
-+	PINCTRL_PIN(99, "GPIO_99"),
-+	PINCTRL_PIN(100, "GPIO_100"),
-+	PINCTRL_PIN(101, "GPIO_101"),
-+	PINCTRL_PIN(102, "GPIO_102"),
-+	PINCTRL_PIN(103, "GPIO_103"),
-+	PINCTRL_PIN(104, "GPIO_104"),
-+	PINCTRL_PIN(105, "GPIO_105"),
-+	PINCTRL_PIN(106, "GPIO_106"),
-+	PINCTRL_PIN(107, "GPIO_107"),
-+	PINCTRL_PIN(108, "GPIO_108"),
-+	PINCTRL_PIN(109, "GPIO_109"),
-+	PINCTRL_PIN(110, "GPIO_110"),
-+	PINCTRL_PIN(111, "GPIO_111"),
-+	PINCTRL_PIN(112, "GPIO_112"),
-+	PINCTRL_PIN(113, "GPIO_113"),
-+	PINCTRL_PIN(114, "GPIO_114"),
-+	PINCTRL_PIN(115, "GPIO_115"),
-+	PINCTRL_PIN(116, "GPIO_116"),
-+	PINCTRL_PIN(117, "GPIO_117"),
-+	PINCTRL_PIN(118, "GPIO_118"),
-+	PINCTRL_PIN(119, "GPIO_119"),
-+	PINCTRL_PIN(120, "GPIO_120"),
-+	PINCTRL_PIN(121, "GPIO_121"),
-+	PINCTRL_PIN(122, "GPIO_122"),
-+	PINCTRL_PIN(123, "GPIO_123"),
-+	PINCTRL_PIN(124, "GPIO_124"),
-+	PINCTRL_PIN(125, "GPIO_125"),
-+	PINCTRL_PIN(126, "GPIO_126"),
-+	PINCTRL_PIN(127, "GPIO_127"),
-+	PINCTRL_PIN(128, "GPIO_128"),
-+	PINCTRL_PIN(129, "GPIO_129"),
-+	PINCTRL_PIN(130, "GPIO_130"),
-+	PINCTRL_PIN(131, "GPIO_131"),
-+	PINCTRL_PIN(132, "GPIO_132"),
-+	PINCTRL_PIN(133, "GPIO_133"),
-+	PINCTRL_PIN(134, "GPIO_134"),
-+	PINCTRL_PIN(135, "GPIO_135"),
-+	PINCTRL_PIN(136, "GPIO_136"),
-+	PINCTRL_PIN(137, "GPIO_137"),
-+	PINCTRL_PIN(138, "GPIO_138"),
-+	PINCTRL_PIN(139, "GPIO_139"),
-+	PINCTRL_PIN(140, "GPIO_140"),
-+	PINCTRL_PIN(141, "GPIO_141"),
-+	PINCTRL_PIN(142, "GPIO_142"),
-+	PINCTRL_PIN(143, "GPIO_143"),
-+	PINCTRL_PIN(144, "GPIO_144"),
-+	PINCTRL_PIN(145, "GPIO_145"),
-+	PINCTRL_PIN(146, "GPIO_146"),
-+	PINCTRL_PIN(147, "GPIO_147"),
-+	PINCTRL_PIN(148, "GPIO_148"),
-+	PINCTRL_PIN(149, "GPIO_149"),
-+	PINCTRL_PIN(150, "GPIO_150"),
-+	PINCTRL_PIN(151, "GPIO_151"),
-+	PINCTRL_PIN(152, "GPIO_152"),
-+	PINCTRL_PIN(153, "GPIO_153"),
-+	PINCTRL_PIN(154, "GPIO_154"),
-+	PINCTRL_PIN(155, "GPIO_155"),
-+	PINCTRL_PIN(156, "GPIO_156"),
-+	PINCTRL_PIN(157, "GPIO_157"),
-+	PINCTRL_PIN(158, "GPIO_158"),
-+	PINCTRL_PIN(159, "GPIO_159"),
-+	PINCTRL_PIN(160, "GPIO_160"),
-+	PINCTRL_PIN(161, "GPIO_161"),
-+	PINCTRL_PIN(162, "GPIO_162"),
-+	PINCTRL_PIN(163, "GPIO_163"),
-+	PINCTRL_PIN(164, "GPIO_164"),
-+	PINCTRL_PIN(165, "GPIO_165"),
-+	PINCTRL_PIN(166, "GPIO_166"),
-+	PINCTRL_PIN(167, "UFS_RESET"),
-+	PINCTRL_PIN(168, "SDC2_CLK"),
-+	PINCTRL_PIN(169, "SDC2_CMD"),
-+	PINCTRL_PIN(170, "SDC2_DATA"),
-+};
-+
-+#define DECLARE_MSM_GPIO_PINS(pin) \
-+	static const unsigned int gpio##pin##_pins[] = { pin }
-+DECLARE_MSM_GPIO_PINS(0);
-+DECLARE_MSM_GPIO_PINS(1);
-+DECLARE_MSM_GPIO_PINS(2);
-+DECLARE_MSM_GPIO_PINS(3);
-+DECLARE_MSM_GPIO_PINS(4);
-+DECLARE_MSM_GPIO_PINS(5);
-+DECLARE_MSM_GPIO_PINS(6);
-+DECLARE_MSM_GPIO_PINS(7);
-+DECLARE_MSM_GPIO_PINS(8);
-+DECLARE_MSM_GPIO_PINS(9);
-+DECLARE_MSM_GPIO_PINS(10);
-+DECLARE_MSM_GPIO_PINS(11);
-+DECLARE_MSM_GPIO_PINS(12);
-+DECLARE_MSM_GPIO_PINS(13);
-+DECLARE_MSM_GPIO_PINS(14);
-+DECLARE_MSM_GPIO_PINS(15);
-+DECLARE_MSM_GPIO_PINS(16);
-+DECLARE_MSM_GPIO_PINS(17);
-+DECLARE_MSM_GPIO_PINS(18);
-+DECLARE_MSM_GPIO_PINS(19);
-+DECLARE_MSM_GPIO_PINS(20);
-+DECLARE_MSM_GPIO_PINS(21);
-+DECLARE_MSM_GPIO_PINS(22);
-+DECLARE_MSM_GPIO_PINS(23);
-+DECLARE_MSM_GPIO_PINS(24);
-+DECLARE_MSM_GPIO_PINS(25);
-+DECLARE_MSM_GPIO_PINS(26);
-+DECLARE_MSM_GPIO_PINS(27);
-+DECLARE_MSM_GPIO_PINS(28);
-+DECLARE_MSM_GPIO_PINS(29);
-+DECLARE_MSM_GPIO_PINS(30);
-+DECLARE_MSM_GPIO_PINS(31);
-+DECLARE_MSM_GPIO_PINS(32);
-+DECLARE_MSM_GPIO_PINS(33);
-+DECLARE_MSM_GPIO_PINS(34);
-+DECLARE_MSM_GPIO_PINS(35);
-+DECLARE_MSM_GPIO_PINS(36);
-+DECLARE_MSM_GPIO_PINS(37);
-+DECLARE_MSM_GPIO_PINS(38);
-+DECLARE_MSM_GPIO_PINS(39);
-+DECLARE_MSM_GPIO_PINS(40);
-+DECLARE_MSM_GPIO_PINS(41);
-+DECLARE_MSM_GPIO_PINS(42);
-+DECLARE_MSM_GPIO_PINS(43);
-+DECLARE_MSM_GPIO_PINS(44);
-+DECLARE_MSM_GPIO_PINS(45);
-+DECLARE_MSM_GPIO_PINS(46);
-+DECLARE_MSM_GPIO_PINS(47);
-+DECLARE_MSM_GPIO_PINS(48);
-+DECLARE_MSM_GPIO_PINS(49);
-+DECLARE_MSM_GPIO_PINS(50);
-+DECLARE_MSM_GPIO_PINS(51);
-+DECLARE_MSM_GPIO_PINS(52);
-+DECLARE_MSM_GPIO_PINS(53);
-+DECLARE_MSM_GPIO_PINS(54);
-+DECLARE_MSM_GPIO_PINS(55);
-+DECLARE_MSM_GPIO_PINS(56);
-+DECLARE_MSM_GPIO_PINS(57);
-+DECLARE_MSM_GPIO_PINS(58);
-+DECLARE_MSM_GPIO_PINS(59);
-+DECLARE_MSM_GPIO_PINS(60);
-+DECLARE_MSM_GPIO_PINS(61);
-+DECLARE_MSM_GPIO_PINS(62);
-+DECLARE_MSM_GPIO_PINS(63);
-+DECLARE_MSM_GPIO_PINS(64);
-+DECLARE_MSM_GPIO_PINS(65);
-+DECLARE_MSM_GPIO_PINS(66);
-+DECLARE_MSM_GPIO_PINS(67);
-+DECLARE_MSM_GPIO_PINS(68);
-+DECLARE_MSM_GPIO_PINS(69);
-+DECLARE_MSM_GPIO_PINS(70);
-+DECLARE_MSM_GPIO_PINS(71);
-+DECLARE_MSM_GPIO_PINS(72);
-+DECLARE_MSM_GPIO_PINS(73);
-+DECLARE_MSM_GPIO_PINS(74);
-+DECLARE_MSM_GPIO_PINS(75);
-+DECLARE_MSM_GPIO_PINS(76);
-+DECLARE_MSM_GPIO_PINS(77);
-+DECLARE_MSM_GPIO_PINS(78);
-+DECLARE_MSM_GPIO_PINS(79);
-+DECLARE_MSM_GPIO_PINS(80);
-+DECLARE_MSM_GPIO_PINS(81);
-+DECLARE_MSM_GPIO_PINS(82);
-+DECLARE_MSM_GPIO_PINS(83);
-+DECLARE_MSM_GPIO_PINS(84);
-+DECLARE_MSM_GPIO_PINS(85);
-+DECLARE_MSM_GPIO_PINS(86);
-+DECLARE_MSM_GPIO_PINS(87);
-+DECLARE_MSM_GPIO_PINS(88);
-+DECLARE_MSM_GPIO_PINS(89);
-+DECLARE_MSM_GPIO_PINS(90);
-+DECLARE_MSM_GPIO_PINS(91);
-+DECLARE_MSM_GPIO_PINS(92);
-+DECLARE_MSM_GPIO_PINS(93);
-+DECLARE_MSM_GPIO_PINS(94);
-+DECLARE_MSM_GPIO_PINS(95);
-+DECLARE_MSM_GPIO_PINS(96);
-+DECLARE_MSM_GPIO_PINS(97);
-+DECLARE_MSM_GPIO_PINS(98);
-+DECLARE_MSM_GPIO_PINS(99);
-+DECLARE_MSM_GPIO_PINS(100);
-+DECLARE_MSM_GPIO_PINS(101);
-+DECLARE_MSM_GPIO_PINS(102);
-+DECLARE_MSM_GPIO_PINS(103);
-+DECLARE_MSM_GPIO_PINS(104);
-+DECLARE_MSM_GPIO_PINS(105);
-+DECLARE_MSM_GPIO_PINS(106);
-+DECLARE_MSM_GPIO_PINS(107);
-+DECLARE_MSM_GPIO_PINS(108);
-+DECLARE_MSM_GPIO_PINS(109);
-+DECLARE_MSM_GPIO_PINS(110);
-+DECLARE_MSM_GPIO_PINS(111);
-+DECLARE_MSM_GPIO_PINS(112);
-+DECLARE_MSM_GPIO_PINS(113);
-+DECLARE_MSM_GPIO_PINS(114);
-+DECLARE_MSM_GPIO_PINS(115);
-+DECLARE_MSM_GPIO_PINS(116);
-+DECLARE_MSM_GPIO_PINS(117);
-+DECLARE_MSM_GPIO_PINS(118);
-+DECLARE_MSM_GPIO_PINS(119);
-+DECLARE_MSM_GPIO_PINS(120);
-+DECLARE_MSM_GPIO_PINS(121);
-+DECLARE_MSM_GPIO_PINS(122);
-+DECLARE_MSM_GPIO_PINS(123);
-+DECLARE_MSM_GPIO_PINS(124);
-+DECLARE_MSM_GPIO_PINS(125);
-+DECLARE_MSM_GPIO_PINS(126);
-+DECLARE_MSM_GPIO_PINS(127);
-+DECLARE_MSM_GPIO_PINS(128);
-+DECLARE_MSM_GPIO_PINS(129);
-+DECLARE_MSM_GPIO_PINS(130);
-+DECLARE_MSM_GPIO_PINS(131);
-+DECLARE_MSM_GPIO_PINS(132);
-+DECLARE_MSM_GPIO_PINS(133);
-+DECLARE_MSM_GPIO_PINS(134);
-+DECLARE_MSM_GPIO_PINS(135);
-+DECLARE_MSM_GPIO_PINS(136);
-+DECLARE_MSM_GPIO_PINS(137);
-+DECLARE_MSM_GPIO_PINS(138);
-+DECLARE_MSM_GPIO_PINS(139);
-+DECLARE_MSM_GPIO_PINS(140);
-+DECLARE_MSM_GPIO_PINS(141);
-+DECLARE_MSM_GPIO_PINS(142);
-+DECLARE_MSM_GPIO_PINS(143);
-+DECLARE_MSM_GPIO_PINS(144);
-+DECLARE_MSM_GPIO_PINS(145);
-+DECLARE_MSM_GPIO_PINS(146);
-+DECLARE_MSM_GPIO_PINS(147);
-+DECLARE_MSM_GPIO_PINS(148);
-+DECLARE_MSM_GPIO_PINS(149);
-+DECLARE_MSM_GPIO_PINS(150);
-+DECLARE_MSM_GPIO_PINS(151);
-+DECLARE_MSM_GPIO_PINS(152);
-+DECLARE_MSM_GPIO_PINS(153);
-+DECLARE_MSM_GPIO_PINS(154);
-+DECLARE_MSM_GPIO_PINS(155);
-+DECLARE_MSM_GPIO_PINS(156);
-+DECLARE_MSM_GPIO_PINS(157);
-+DECLARE_MSM_GPIO_PINS(158);
-+DECLARE_MSM_GPIO_PINS(159);
-+DECLARE_MSM_GPIO_PINS(160);
-+DECLARE_MSM_GPIO_PINS(161);
-+DECLARE_MSM_GPIO_PINS(162);
-+DECLARE_MSM_GPIO_PINS(163);
-+DECLARE_MSM_GPIO_PINS(164);
-+DECLARE_MSM_GPIO_PINS(165);
-+DECLARE_MSM_GPIO_PINS(166);
-+
-+static const unsigned int ufs_reset_pins[] = { 167 };
-+static const unsigned int sdc2_clk_pins[] = { 168 };
-+static const unsigned int sdc2_cmd_pins[] = { 169 };
-+static const unsigned int sdc2_data_pins[] = { 170 };
-+
-+enum camano_functions {
-+	msm_mux_gpio,
-+	msm_mux_aoss_cti,
-+	msm_mux_atest_char,
-+	msm_mux_atest_char_start,
-+	msm_mux_atest_usb,
-+	msm_mux_audio_ext_mclk0,
-+	msm_mux_audio_ref_clk,
-+	msm_mux_cam_mclk,
-+	msm_mux_cci_async_in0,
-+	msm_mux_cci_i2c_scl,
-+	msm_mux_cci_i2c_sda,
-+	msm_mux_cci_timer,
-+	msm_mux_cmu_rng,
-+	msm_mux_coex_uart1_rx,
-+	msm_mux_coex_uart1_tx,
-+	msm_mux_cri_trng,
-+	msm_mux_dbg_out_clk,
-+	msm_mux_ddr_bist_complete,
-+	msm_mux_ddr_bist_fail,
-+	msm_mux_ddr_bist_start,
-+	msm_mux_ddr_bist_stop,
-+	msm_mux_ddr_pxi0,
-+	msm_mux_ddr_pxi1,
-+	msm_mux_dp0_hot,
-+	msm_mux_edp0_hot,
-+	msm_mux_edp0_lcd,
-+	msm_mux_egpio,
-+	msm_mux_gcc_gp1,
-+	msm_mux_gcc_gp2,
-+	msm_mux_gcc_gp3,
-+	msm_mux_host2wlan_sol,
-+	msm_mux_i2s0_data0,
-+	msm_mux_i2s0_data1,
-+	msm_mux_i2s0_sck,
-+	msm_mux_i2s0_ws,
-+	msm_mux_ibi_i3c,
-+	msm_mux_jitter_bist,
-+	msm_mux_mdp_vsync,
-+	msm_mux_mdp_vsync0_out,
-+	msm_mux_mdp_vsync1_out,
-+	msm_mux_mdp_vsync2_out,
-+	msm_mux_mdp_vsync3_out,
-+	msm_mux_mdp_vsync_e,
-+	msm_mux_nav_gpio0,
-+	msm_mux_nav_gpio1,
-+	msm_mux_nav_gpio2,
-+	msm_mux_pcie0_clk_req_n,
-+	msm_mux_phase_flag,
-+	msm_mux_pll_bist_sync,
-+	msm_mux_pll_clk_aux,
-+	msm_mux_prng_rosc0,
-+	msm_mux_prng_rosc1,
-+	msm_mux_prng_rosc2,
-+	msm_mux_prng_rosc3,
-+	msm_mux_qdss_cti,
-+	msm_mux_qdss_gpio,
-+	msm_mux_qlink0_enable,
-+	msm_mux_qlink0_request,
-+	msm_mux_qlink0_wmss,
-+	msm_mux_qlink1_enable,
-+	msm_mux_qlink1_request,
-+	msm_mux_qlink1_wmss,
-+	msm_mux_qspi0_clk,
-+	msm_mux_qspi0_cs0_n,
-+	msm_mux_qspi0_cs1_n,
-+	msm_mux_qspi0_data0,
-+	msm_mux_qspi0_data1,
-+	msm_mux_qspi0_data2,
-+	msm_mux_qspi0_data3,
-+	msm_mux_qup0_se0,
-+	msm_mux_qup0_se1,
-+	msm_mux_qup0_se2,
-+	msm_mux_qup0_se3,
-+	msm_mux_qup0_se4,
-+	msm_mux_qup0_se5,
-+	msm_mux_qup0_se6,
-+	msm_mux_qup0_se7,
-+	msm_mux_qup1_se0,
-+	msm_mux_qup1_se1,
-+	msm_mux_qup1_se2,
-+	msm_mux_qup1_se3,
-+	msm_mux_qup1_se4,
-+	msm_mux_qup1_se5,
-+	msm_mux_qup1_se6,
-+	msm_mux_qup1_se7,
-+	msm_mux_resout_gpio_n,
-+	msm_mux_sd_write_protect,
-+	msm_mux_sdc1_clk,
-+	msm_mux_sdc1_cmd,
-+	msm_mux_sdc1_data,
-+	msm_mux_sdc1_rclk,
-+	msm_mux_sdc2_fb_clk,
-+	msm_mux_tb_trig_sdc1,
-+	msm_mux_tb_trig_sdc2,
-+	msm_mux_tgu_ch0_trigout,
-+	msm_mux_tgu_ch1_trigout,
-+	msm_mux_tmess_prng0,
-+	msm_mux_tmess_prng1,
-+	msm_mux_tmess_prng2,
-+	msm_mux_tmess_prng3,
-+	msm_mux_tsense_pwm1,
-+	msm_mux_tsense_pwm2,
-+	msm_mux_uim0_clk,
-+	msm_mux_uim0_data,
-+	msm_mux_uim0_present,
-+	msm_mux_uim0_reset,
-+	msm_mux_uim1_clk_mir_a,
-+	msm_mux_uim1_clk_mir_b,
-+	msm_mux_uim1_data_mir_a,
-+	msm_mux_uim1_data_mir_b,
-+	msm_mux_uim1_present_mir_a,
-+	msm_mux_uim1_present_mir_b,
-+	msm_mux_uim1_reset_mir_a,
-+	msm_mux_uim1_reset_mir_b,
-+	msm_mux_usb0_hs,
-+	msm_mux_usb0_phy_ps,
-+	msm_mux_vfr_0,
-+	msm_mux_vfr_1,
-+	msm_mux_vsense_trigger_mirnat,
-+	msm_mux__,
-+};
-+
-+static const char *const gpio_groups[] = {
-+	"gpio0", "gpio1", "gpio2", "gpio3", "gpio4", "gpio5", "gpio6", "gpio7",
-+	"gpio8", "gpio9", "gpio10", "gpio11", "gpio12", "gpio13", "gpio14",
-+	"gpio15", "gpio16", "gpio17", "gpio18", "gpio19", "gpio20", "gpio21",
-+	"gpio22", "gpio23", "gpio24", "gpio25", "gpio26", "gpio27", "gpio28",
-+	"gpio29", "gpio30", "gpio31", "gpio32", "gpio33", "gpio34", "gpio35",
-+	"gpio36", "gpio37", "gpio38", "gpio39", "gpio40", "gpio41", "gpio42",
-+	"gpio43", "gpio44", "gpio45", "gpio46", "gpio47", "gpio48", "gpio49",
-+	"gpio50", "gpio51", "gpio52", "gpio53", "gpio54", "gpio55", "gpio56",
-+	"gpio57", "gpio58", "gpio59", "gpio60", "gpio61", "gpio62", "gpio63",
-+	"gpio64", "gpio65", "gpio66", "gpio67", "gpio68", "gpio69", "gpio70",
-+	"gpio71", "gpio72", "gpio73", "gpio74", "gpio75", "gpio76", "gpio77",
-+	"gpio78", "gpio79", "gpio80", "gpio81", "gpio82", "gpio83", "gpio84",
-+	"gpio85", "gpio86", "gpio87", "gpio88", "gpio89", "gpio90", "gpio91",
-+	"gpio92", "gpio93", "gpio94", "gpio95", "gpio96", "gpio97", "gpio98",
-+	"gpio99", "gpio100", "gpio101", "gpio102", "gpio103", "gpio104",
-+	"gpio105", "gpio106", "gpio107", "gpio108", "gpio109", "gpio110",
-+	"gpio111", "gpio112", "gpio113", "gpio114", "gpio115", "gpio116",
-+	"gpio117", "gpio118", "gpio119", "gpio120", "gpio121", "gpio122",
-+	"gpio123", "gpio124", "gpio125", "gpio126", "gpio127", "gpio128",
-+	"gpio129", "gpio130", "gpio131", "gpio132", "gpio133", "gpio134",
-+	"gpio135", "gpio136", "gpio137", "gpio138", "gpio139", "gpio140",
-+	"gpio141", "gpio142", "gpio143", "gpio144", "gpio145", "gpio146",
-+	"gpio147", "gpio148", "gpio149", "gpio150", "gpio151", "gpio152",
-+	"gpio153", "gpio154", "gpio155", "gpio156", "gpio157", "gpio158",
-+	"gpio159", "gpio160", "gpio161", "gpio162", "gpio163", "gpio164",
-+	"gpio165", "gpio166",
-+};
-+
-+static const char *const aoss_cti_groups[] = {
-+	"gpio40", "gpio41", "gpio42", "gpio43",
-+};
-+
-+static const char *const atest_char_groups[] = {
-+	"gpio69", "gpio78", "gpio79", "gpio88",
-+};
-+
-+static const char *const atest_char_start_groups[] = {
-+	"gpio80",
-+};
-+
-+static const char *const atest_usb_groups[] = {
-+	"gpio6", "gpio7", "gpio8", "gpio9", "gpio10",
-+};
-+
-+static const char *const audio_ext_mclk0_groups[] = {
-+	"gpio59",
-+};
-+
-+static const char *const audio_ref_clk_groups[] = {
-+	"gpio58",
-+};
-+
-+static const char *const cam_mclk_groups[] = {
-+	"gpio64", "gpio65", "gpio66", "gpio67", "gpio68",
-+};
-+
-+static const char *const cci_async_in0_groups[] = {
-+	"gpio77",
-+};
-+
-+static const char *const cci_i2c_scl_groups[] = {
-+	"gpio71", "gpio73", "gpio75", "gpio77",
-+};
-+
-+static const char *const cci_i2c_sda_groups[] = {
-+	"gpio70", "gpio72", "gpio74", "gpio76",
-+};
-+
-+static const char *const cci_timer_groups[] = {
-+	"gpio123", "gpio124", "gpio125", "gpio126",
-+};
-+
-+static const char *const cmu_rng_groups[] = {
-+	"gpio38", "gpio39", "gpio40", "gpio41",
-+};
-+
-+static const char *const coex_uart1_rx_groups[] = {
-+	"gpio112",
-+};
-+
-+static const char *const coex_uart1_tx_groups[] = {
-+	"gpio111",
-+};
-+
-+static const char *const cri_trng_groups[] = {
-+	"gpio64", "gpio65", "gpio77",
-+};
-+
-+static const char *const dbg_out_clk_groups[] = {
-+	"gpio88",
-+};
-+
-+static const char *const ddr_bist_complete_groups[] = {
-+	"gpio50",
-+};
-+
-+static const char *const ddr_bist_fail_groups[] = {
-+	"gpio48",
-+};
-+
-+static const char *const ddr_bist_start_groups[] = {
-+	"gpio49",
-+};
-+
-+static const char *const ddr_bist_stop_groups[] = {
-+	"gpio47",
-+};
-+
-+static const char *const ddr_pxi0_groups[] = {
-+	"gpio6", "gpio7",
-+};
-+
-+static const char *const ddr_pxi1_groups[] = {
-+	"gpio8", "gpio9",
-+};
-+
-+static const char *const dp0_hot_groups[] = {
-+	"gpio60",
-+};
-+
-+static const char *const edp0_hot_groups[] = {
-+	"gpio19",
-+};
-+
-+static const char *const edp0_lcd_groups[] = {
-+	"gpio18",
-+};
-+
-+static const char *const egpio_groups[] = {
-+	"gpio132", "gpio133", "gpio134", "gpio135", "gpio136", "gpio137",
-+	"gpio138", "gpio139", "gpio140", "gpio141", "gpio142", "gpio143",
-+	"gpio144", "gpio145", "gpio146", "gpio147", "gpio148", "gpio149",
-+	"gpio150", "gpio151", "gpio152", "gpio153", "gpio154", "gpio155",
-+	"gpio156", "gpio157", "gpio158", "gpio159", "gpio160", "gpio161",
-+	"gpio162", "gpio163", "gpio164", "gpio165", "gpio166",
-+};
-+
-+static const char *const gcc_gp1_groups[] = {
-+	"gpio32", "gpio35",
-+};
-+
-+static const char *const gcc_gp2_groups[] = {
-+	"gpio33", "gpio36",
-+};
-+
-+static const char *const gcc_gp3_groups[] = {
-+	"gpio34", "gpio37",
-+};
-+
-+static const char *const host2wlan_sol_groups[] = {
-+	"gpio38",
-+};
-+
-+static const char *const i2s0_data0_groups[] = {
-+	"gpio62",
-+};
-+
-+static const char *const i2s0_data1_groups[] = {
-+	"gpio63",
-+};
-+
-+static const char *const i2s0_sck_groups[] = {
-+	"gpio60",
-+};
-+
-+static const char *const i2s0_ws_groups[] = {
-+	"gpio61",
-+};
-+
-+static const char *const ibi_i3c_groups[] = {
-+	"gpio0", "gpio1", "gpio4", "gpio5", "gpio32", "gpio33", "gpio36",
-+	"gpio37",
-+};
-+
-+static const char *const jitter_bist_groups[] = {
-+	"gpio8",
-+};
-+
-+static const char *const mdp_vsync_groups[] = {
-+	"gpio18", "gpio19", "gpio121", "gpio122",
-+};
-+
-+static const char *const mdp_vsync0_out_groups[] = {
-+	"gpio122",
-+};
-+
-+static const char *const mdp_vsync1_out_groups[] = {
-+	"gpio122",
-+};
-+
-+static const char *const mdp_vsync2_out_groups[] = {
-+	"gpio121",
-+};
-+
-+static const char *const mdp_vsync3_out_groups[] = {
-+	"gpio121",
-+};
-+
-+static const char *const mdp_vsync_e_groups[] = {
-+	"gpio17",
-+};
-+
-+static const char *const nav_gpio0_groups[] = {
-+	"gpio98",
-+};
-+
-+static const char *const nav_gpio1_groups[] = {
-+	"gpio99",
-+};
-+
-+static const char *const nav_gpio2_groups[] = {
-+	"gpio100",
-+};
-+
-+static const char *const pcie0_clk_req_n_groups[] = {
-+	"gpio79",
-+};
-+
-+static const char *const phase_flag_groups[] = {
-+	"gpio23", "gpio24", "gpio25", "gpio26", "gpio27", "gpio28", "gpio29",
-+	"gpio30", "gpio31", "gpio44", "gpio45", "gpio46", "gpio47", "gpio48",
-+	"gpio49", "gpio50", "gpio52", "gpio53", "gpio54", "gpio55", "gpio60",
-+	"gpio61", "gpio62", "gpio63", "gpio69", "gpio71", "gpio72", "gpio73",
-+	"gpio74", "gpio75", "gpio76", "gpio77",
-+};
-+
-+static const char *const pll_bist_sync_groups[] = {
-+	"gpio6",
-+};
-+
-+static const char *const pll_clk_aux_groups[] = {
-+	"gpio7",
-+};
-+
-+static const char *const prng_rosc0_groups[] = {
-+	"gpio66",
-+};
-+
-+static const char *const prng_rosc1_groups[] = {
-+	"gpio68",
-+};
-+
-+static const char *const prng_rosc2_groups[] = {
-+	"gpio76",
-+};
-+
-+static const char *const prng_rosc3_groups[] = {
-+	"gpio74",
-+};
-+
-+static const char *const qdss_cti_groups[] = {
-+	"gpio20", "gpio24", "gpio25", "gpio26", "gpio27", "gpio44", "gpio47",
-+	"gpio91",
-+};
-+
-+static const char *const qdss_gpio_groups[] = {
-+	"gpio45", "gpio46", "gpio52", "gpio53", "gpio64", "gpio65", "gpio66",
-+	"gpio67", "gpio68", "gpio69", "gpio70", "gpio71", "gpio72", "gpio73",
-+	"gpio74", "gpio75", "gpio76", "gpio77", "gpio138", "gpio139",
-+	"gpio140", "gpio141", "gpio149", "gpio150", "gpio155", "gpio156",
-+	"gpio157", "gpio158", "gpio159", "gpio160", "gpio161", "gpio162",
-+	"gpio163", "gpio164", "gpio165", "gpio166",
-+};
-+
-+static const char *const qlink0_enable_groups[] = {
-+	"gpio93",
-+};
-+
-+static const char *const qlink0_request_groups[] = {
-+	"gpio92",
-+};
-+
-+static const char *const qlink0_wmss_groups[] = {
-+	"gpio94",
-+};
-+
-+static const char *const qlink1_enable_groups[] = {
-+	"gpio96",
-+};
-+
-+static const char *const qlink1_request_groups[] = {
-+	"gpio95",
-+};
-+
-+static const char *const qlink1_wmss_groups[] = {
-+	"gpio97",
-+};
-+
-+static const char *const qspi0_clk_groups[] = {
-+	"gpio114",
-+};
-+
-+static const char *const qspi0_cs0_n_groups[] = {
-+	"gpio119",
-+};
-+
-+static const char *const qspi0_cs1_n_groups[] = {
-+	"gpio120",
-+};
-+
-+static const char *const qspi0_data0_groups[] = {
-+	"gpio115",
-+};
-+
-+static const char *const qspi0_data1_groups[] = {
-+	"gpio116",
-+};
-+
-+static const char *const qspi0_data2_groups[] = {
-+	"gpio117",
-+};
-+
-+static const char *const qspi0_data3_groups[] = {
-+	"gpio118",
-+};
-+
-+static const char *const qup0_se0_groups[] = {
-+	"gpio0", "gpio1", "gpio2", "gpio3",
-+};
-+
-+static const char *const qup0_se1_groups[] = {
-+	"gpio4", "gpio5", "gpio6", "gpio7",
-+};
-+
-+static const char *const qup0_se2_groups[] = {
-+	"gpio6", "gpio7", "gpio8", "gpio9", "gpio10", "gpio11",
-+};
-+
-+static const char *const qup0_se3_groups[] = {
-+	"gpio12", "gpio13", "gpio14", "gpio15", "gpio20", "gpio21", "gpio22",
-+};
-+
-+static const char *const qup0_se4_groups[] = {
-+	"gpio16", "gpio17", "gpio18", "gpio19", "gpio30", "gpio31",
-+};
-+
-+static const char *const qup0_se5_groups[] = {
-+	"gpio20", "gpio21", "gpio22", "gpio23",
-+};
-+
-+static const char *const qup0_se6_groups[] = {
-+	"gpio24", "gpio25", "gpio26", "gpio27",
-+};
-+
-+static const char *const qup0_se7_groups[] = {
-+	"gpio28", "gpio29", "gpio30", "gpio31",
-+};
-+
-+static const char *const qup1_se0_groups[] = {
-+	"gpio32", "gpio33", "gpio34", "gpio35",
-+};
-+
-+static const char *const qup1_se1_groups[] = {
-+	"gpio36", "gpio37", "gpio38", "gpio39",
-+};
-+
-+static const char *const qup1_se2_groups[] = {
-+	"gpio38", "gpio39", "gpio40", "gpio41", "gpio42", "gpio43",
-+};
-+
-+static const char *const qup1_se3_groups[] = {
-+	"gpio44", "gpio45", "gpio46", "gpio47", "gpio48", "gpio49", "gpio50",
-+};
-+
-+static const char *const qup1_se4_groups[] = {
-+	"gpio48", "gpio49", "gpio50", "gpio51", "gpio54", "gpio55",
-+};
-+
-+static const char *const qup1_se5_groups[] = {
-+	"gpio52", "gpio53", "gpio54", "gpio55",
-+};
-+
-+static const char *const qup1_se6_groups[] = {
-+	"gpio56", "gpio57", "gpio58", "gpio59",
-+};
-+
-+static const char *const qup1_se7_groups[] = {
-+	"gpio128", "gpio129", "gpio130", "gpio131",
-+};
-+
-+static const char *const resout_gpio_n_groups[] = {
-+	"gpio51",
-+};
-+
-+static const char *const sd_write_protect_groups[] = {
-+	"gpio8",
-+};
-+
-+static const char *const sdc1_clk_groups[] = {
-+	"gpio121",
-+};
-+
-+static const char *const sdc1_cmd_groups[] = {
-+	"gpio123",
-+};
-+
-+static const char *const sdc1_data_groups[] = {
-+	"gpio124", "gpio125", "gpio126", "gpio127", "gpio128", "gpio129",
-+	"gpio130", "gpio131",
-+};
-+
-+static const char *const sdc1_rclk_groups[] = {
-+	"gpio122",
-+};
-+
-+static const char *const sdc2_fb_clk_groups[] = {
-+	"gpio120",
-+};
-+
-+static const char *const tb_trig_sdc1_groups[] = {
-+	"gpio18",
-+};
-+
-+static const char *const tb_trig_sdc2_groups[] = {
-+	"gpio19",
-+};
-+
-+static const char *const tgu_ch0_trigout_groups[] = {
-+	"gpio24",
-+};
-+
-+static const char *const tgu_ch1_trigout_groups[] = {
-+	"gpio25",
-+};
-+
-+static const char *const tmess_prng0_groups[] = {
-+	"gpio73",
-+};
-+
-+static const char *const tmess_prng1_groups[] = {
-+	"gpio72",
-+};
-+
-+static const char *const tmess_prng2_groups[] = {
-+	"gpio70",
-+};
-+
-+static const char *const tmess_prng3_groups[] = {
-+	"gpio69",
-+};
-+
-+static const char *const tsense_pwm1_groups[] = {
-+	"gpio56",
-+};
-+
-+static const char *const tsense_pwm2_groups[] = {
-+	"gpio56",
-+};
-+
-+static const char *const uim0_clk_groups[] = {
-+	"gpio85",
-+};
-+
-+static const char *const uim0_data_groups[] = {
-+	"gpio84",
-+};
-+
-+static const char *const uim0_present_groups[] = {
-+	"gpio87",
-+};
-+
-+static const char *const uim0_reset_groups[] = {
-+	"gpio86",
-+};
-+
-+static const char *const uim1_clk_mir_a_groups[] = {
-+	"gpio115",
-+};
-+
-+static const char *const uim1_clk_mir_b_groups[] = {
-+	"gpio89",
-+};
-+
-+static const char *const uim1_data_mir_a_groups[] = {
-+	"gpio114",
-+};
-+
-+static const char *const uim1_data_mir_b_groups[] = {
-+	"gpio88",
-+};
-+
-+static const char *const uim1_present_mir_a_groups[] = {
-+	"gpio117",
-+};
-+
-+static const char *const uim1_present_mir_b_groups[] = {
-+	"gpio91",
-+};
-+
-+static const char *const uim1_reset_mir_a_groups[] = {
-+	"gpio116",
-+};
-+
-+static const char *const uim1_reset_mir_b_groups[] = {
-+	"gpio90",
-+};
-+
-+static const char *const usb0_hs_groups[] = {
-+	"gpio56",
-+};
-+
-+static const char *const usb0_phy_ps_groups[] = {
-+	"gpio83",
-+};
-+
-+static const char *const vfr_0_groups[] = {
-+	"gpio63",
-+};
-+
-+static const char *const vfr_1_groups[] = {
-+	"gpio99",
-+};
-+
-+static const char *const vsense_trigger_mirnat_groups[] = {
-+	"gpio6",
-+};
-+
-+static const struct pinfunction camano_functions[] = {
-+	MSM_GPIO_PIN_FUNCTION(gpio),
-+	MSM_PIN_FUNCTION(aoss_cti),
-+	MSM_PIN_FUNCTION(atest_char),
-+	MSM_PIN_FUNCTION(atest_char_start),
-+	MSM_PIN_FUNCTION(atest_usb),
-+	MSM_PIN_FUNCTION(audio_ext_mclk0),
-+	MSM_PIN_FUNCTION(audio_ref_clk),
-+	MSM_PIN_FUNCTION(cam_mclk),
-+	MSM_PIN_FUNCTION(cci_async_in0),
-+	MSM_PIN_FUNCTION(cci_i2c_scl),
-+	MSM_PIN_FUNCTION(cci_i2c_sda),
-+	MSM_PIN_FUNCTION(cci_timer),
-+	MSM_PIN_FUNCTION(cmu_rng),
-+	MSM_PIN_FUNCTION(coex_uart1_rx),
-+	MSM_PIN_FUNCTION(coex_uart1_tx),
-+	MSM_PIN_FUNCTION(cri_trng),
-+	MSM_PIN_FUNCTION(dbg_out_clk),
-+	MSM_PIN_FUNCTION(ddr_bist_complete),
-+	MSM_PIN_FUNCTION(ddr_bist_fail),
-+	MSM_PIN_FUNCTION(ddr_bist_start),
-+	MSM_PIN_FUNCTION(ddr_bist_stop),
-+	MSM_PIN_FUNCTION(ddr_pxi0),
-+	MSM_PIN_FUNCTION(ddr_pxi1),
-+	MSM_PIN_FUNCTION(dp0_hot),
-+	MSM_PIN_FUNCTION(edp0_hot),
-+	MSM_PIN_FUNCTION(edp0_lcd),
-+	MSM_GPIO_PIN_FUNCTION(egpio),
-+	MSM_PIN_FUNCTION(gcc_gp1),
-+	MSM_PIN_FUNCTION(gcc_gp2),
-+	MSM_PIN_FUNCTION(gcc_gp3),
-+	MSM_PIN_FUNCTION(host2wlan_sol),
-+	MSM_PIN_FUNCTION(i2s0_data0),
-+	MSM_PIN_FUNCTION(i2s0_data1),
-+	MSM_PIN_FUNCTION(i2s0_sck),
-+	MSM_PIN_FUNCTION(i2s0_ws),
-+	MSM_PIN_FUNCTION(ibi_i3c),
-+	MSM_PIN_FUNCTION(jitter_bist),
-+	MSM_PIN_FUNCTION(mdp_vsync),
-+	MSM_PIN_FUNCTION(mdp_vsync0_out),
-+	MSM_PIN_FUNCTION(mdp_vsync1_out),
-+	MSM_PIN_FUNCTION(mdp_vsync2_out),
-+	MSM_PIN_FUNCTION(mdp_vsync3_out),
-+	MSM_PIN_FUNCTION(mdp_vsync_e),
-+	MSM_PIN_FUNCTION(nav_gpio0),
-+	MSM_PIN_FUNCTION(nav_gpio1),
-+	MSM_PIN_FUNCTION(nav_gpio2),
-+	MSM_PIN_FUNCTION(pcie0_clk_req_n),
-+	MSM_PIN_FUNCTION(phase_flag),
-+	MSM_PIN_FUNCTION(pll_bist_sync),
-+	MSM_PIN_FUNCTION(pll_clk_aux),
-+	MSM_PIN_FUNCTION(prng_rosc0),
-+	MSM_PIN_FUNCTION(prng_rosc1),
-+	MSM_PIN_FUNCTION(prng_rosc2),
-+	MSM_PIN_FUNCTION(prng_rosc3),
-+	MSM_PIN_FUNCTION(qdss_cti),
-+	MSM_PIN_FUNCTION(qdss_gpio),
-+	MSM_PIN_FUNCTION(qlink0_enable),
-+	MSM_PIN_FUNCTION(qlink0_request),
-+	MSM_PIN_FUNCTION(qlink0_wmss),
-+	MSM_PIN_FUNCTION(qlink1_enable),
-+	MSM_PIN_FUNCTION(qlink1_request),
-+	MSM_PIN_FUNCTION(qlink1_wmss),
-+	MSM_PIN_FUNCTION(qspi0_clk),
-+	MSM_PIN_FUNCTION(qspi0_cs0_n),
-+	MSM_PIN_FUNCTION(qspi0_cs1_n),
-+	MSM_PIN_FUNCTION(qspi0_data0),
-+	MSM_PIN_FUNCTION(qspi0_data1),
-+	MSM_PIN_FUNCTION(qspi0_data2),
-+	MSM_PIN_FUNCTION(qspi0_data3),
-+	MSM_PIN_FUNCTION(qup0_se0),
-+	MSM_PIN_FUNCTION(qup0_se1),
-+	MSM_PIN_FUNCTION(qup0_se2),
-+	MSM_PIN_FUNCTION(qup0_se3),
-+	MSM_PIN_FUNCTION(qup0_se4),
-+	MSM_PIN_FUNCTION(qup0_se5),
-+	MSM_PIN_FUNCTION(qup0_se6),
-+	MSM_PIN_FUNCTION(qup0_se7),
-+	MSM_PIN_FUNCTION(qup1_se0),
-+	MSM_PIN_FUNCTION(qup1_se1),
-+	MSM_PIN_FUNCTION(qup1_se2),
-+	MSM_PIN_FUNCTION(qup1_se3),
-+	MSM_PIN_FUNCTION(qup1_se4),
-+	MSM_PIN_FUNCTION(qup1_se5),
-+	MSM_PIN_FUNCTION(qup1_se6),
-+	MSM_PIN_FUNCTION(qup1_se7),
-+	MSM_PIN_FUNCTION(resout_gpio_n),
-+	MSM_PIN_FUNCTION(sd_write_protect),
-+	MSM_PIN_FUNCTION(sdc1_clk),
-+	MSM_PIN_FUNCTION(sdc1_cmd),
-+	MSM_PIN_FUNCTION(sdc1_data),
-+	MSM_PIN_FUNCTION(sdc1_rclk),
-+	MSM_PIN_FUNCTION(sdc2_fb_clk),
-+	MSM_PIN_FUNCTION(tb_trig_sdc1),
-+	MSM_PIN_FUNCTION(tb_trig_sdc2),
-+	MSM_PIN_FUNCTION(tgu_ch0_trigout),
-+	MSM_PIN_FUNCTION(tgu_ch1_trigout),
-+	MSM_PIN_FUNCTION(tmess_prng0),
-+	MSM_PIN_FUNCTION(tmess_prng1),
-+	MSM_PIN_FUNCTION(tmess_prng2),
-+	MSM_PIN_FUNCTION(tmess_prng3),
-+	MSM_PIN_FUNCTION(tsense_pwm1),
-+	MSM_PIN_FUNCTION(tsense_pwm2),
-+	MSM_PIN_FUNCTION(uim0_clk),
-+	MSM_PIN_FUNCTION(uim0_data),
-+	MSM_PIN_FUNCTION(uim0_present),
-+	MSM_PIN_FUNCTION(uim0_reset),
-+	MSM_PIN_FUNCTION(uim1_clk_mir_a),
-+	MSM_PIN_FUNCTION(uim1_clk_mir_b),
-+	MSM_PIN_FUNCTION(uim1_data_mir_a),
-+	MSM_PIN_FUNCTION(uim1_data_mir_b),
-+	MSM_PIN_FUNCTION(uim1_present_mir_a),
-+	MSM_PIN_FUNCTION(uim1_present_mir_b),
-+	MSM_PIN_FUNCTION(uim1_reset_mir_a),
-+	MSM_PIN_FUNCTION(uim1_reset_mir_b),
-+	MSM_PIN_FUNCTION(usb0_hs),
-+	MSM_PIN_FUNCTION(usb0_phy_ps),
-+	MSM_PIN_FUNCTION(vfr_0),
-+	MSM_PIN_FUNCTION(vfr_1),
-+	MSM_PIN_FUNCTION(vsense_trigger_mirnat),
-+};
-+
-+static const struct msm_pingroup camano_groups[] = {
-+	[0] = PINGROUP(0, qup0_se0, ibi_i3c, _, _, _, _, _, _, _, _, _),
-+	[1] = PINGROUP(1, qup0_se0, ibi_i3c, _, _, _, _, _, _, _, _, _),
-+	[2] = PINGROUP(2, qup0_se0, _, _, _, _, _, _, _, _, _, _),
-+	[3] = PINGROUP(3, qup0_se0, _, _, _, _, _, _, _, _, _, _),
-+	[4] = PINGROUP(4, qup0_se1, ibi_i3c, _, _, _, _, _, _, _, _, _),
-+	[5] = PINGROUP(5, qup0_se1, ibi_i3c, _, _, _, _, _, _, _, _, _),
-+	[6] = PINGROUP(6, qup0_se1, qup0_se2, pll_bist_sync, _,
-+		       vsense_trigger_mirnat, atest_usb, ddr_pxi0, _, _, _, _),
-+	[7] = PINGROUP(7, qup0_se1, qup0_se2, pll_clk_aux, _, atest_usb, ddr_pxi0, _, _, _, _, _),
-+	[8] = PINGROUP(8, qup0_se2, sd_write_protect, jitter_bist, atest_usb,
-+		       ddr_pxi1, _, _, _, _, _, _),
-+	[9] = PINGROUP(9, qup0_se2, atest_usb, ddr_pxi1, _, _, _, _, _, _, _, _),
-+	[10] = PINGROUP(10, qup0_se2, _, atest_usb, _, _, _, _, _, _, _, _),
-+	[11] = PINGROUP(11, qup0_se2, _, _, _, _, _, _, _, _, _, _),
-+	[12] = PINGROUP(12, qup0_se3, _, _, _, _, _, _, _, _, _, _),
-+	[13] = PINGROUP(13, qup0_se3, _, _, _, _, _, _, _, _, _, _),
-+	[14] = PINGROUP(14, qup0_se3, _, _, _, _, _, _, _, _, _, _),
-+	[15] = PINGROUP(15, qup0_se3, _, _, _, _, _, _, _, _, _, _),
-+	[16] = PINGROUP(16, qup0_se4, _, _, _, _, _, _, _, _, _, _),
-+	[17] = PINGROUP(17, qup0_se4, mdp_vsync_e, _, _, _, _, _, _, _, _, _),
-+	[18] = PINGROUP(18, qup0_se4, tb_trig_sdc1, mdp_vsync, edp0_lcd, _, _, _, _, _, _, _),
-+	[19] = PINGROUP(19, qup0_se4, tb_trig_sdc2, mdp_vsync, edp0_hot, _, _, _, _, _, _, _),
-+	[20] = PINGROUP(20, qup0_se5, qup0_se3, _, qdss_cti, _, _, _, _, _, _, _),
-+	[21] = PINGROUP(21, qup0_se5, qup0_se3, _, _, _, _, _, _, _, _, _),
-+	[22] = PINGROUP(22, qup0_se5, qup0_se3, _, _, _, _, _, _, _, _, _),
-+	[23] = PINGROUP(23, qup0_se5, _, phase_flag, _, _, _, _, _, _, _, _),
-+	[24] = PINGROUP(24, qup0_se6, tgu_ch0_trigout, _, phase_flag, qdss_cti, _, _, _, _, _, _),
-+	[25] = PINGROUP(25, qup0_se6, tgu_ch1_trigout, _, phase_flag, qdss_cti, _, _, _, _, _, _),
-+	[26] = PINGROUP(26, qup0_se6, _, phase_flag, qdss_cti, _, _, _, _, _, _, _),
-+	[27] = PINGROUP(27, qup0_se6, _, phase_flag, qdss_cti, _, _, _, _, _, _, _),
-+	[28] = PINGROUP(28, qup0_se7, _, phase_flag, _, _, _, _, _, _, _, _),
-+	[29] = PINGROUP(29, qup0_se7, _, phase_flag, _, _, _, _, _, _, _, _),
-+	[30] = PINGROUP(30, qup0_se7, qup0_se4, _, phase_flag, _, _, _, _, _, _, _),
-+	[31] = PINGROUP(31, qup0_se7, qup0_se4, _, phase_flag, _, _, _, _, _, _, _),
-+	[32] = PINGROUP(32, qup1_se0, ibi_i3c, gcc_gp1, _, _, _, _, _, _, _, _),
-+	[33] = PINGROUP(33, qup1_se0, ibi_i3c, gcc_gp2, _, _, _, _, _, _, _, _),
-+	[34] = PINGROUP(34, qup1_se0, gcc_gp3, _, _, _, _, _, _, _, _, _),
-+	[35] = PINGROUP(35, qup1_se0, gcc_gp1, _, _, _, _, _, _, _, _, _),
-+	[36] = PINGROUP(36, qup1_se1, ibi_i3c, gcc_gp2, _, _, _, _, _, _, _, _),
-+	[37] = PINGROUP(37, qup1_se1, ibi_i3c, gcc_gp3, _, _, _, _, _, _, _, _),
-+	[38] = PINGROUP(38, qup1_se1, qup1_se2, host2wlan_sol, cmu_rng, _, _, _, _, _, _, _),
-+	[39] = PINGROUP(39, qup1_se1, qup1_se2, cmu_rng, _, _, _, _, _, _, _, _),
-+	[40] = PINGROUP(40, qup1_se2, aoss_cti, cmu_rng, _, _, _, _, _, _, _, _),
-+	[41] = PINGROUP(41, qup1_se2, aoss_cti, cmu_rng, _, _, _, _, _, _, _, _),
-+	[42] = PINGROUP(42, qup1_se2, aoss_cti, _, _, _, _, _, _, _, _, _),
-+	[43] = PINGROUP(43, qup1_se2, aoss_cti, _, _, _, _, _, _, _, _, _),
-+	[44] = PINGROUP(44, qup1_se3, _, _, phase_flag, qdss_cti, _, _, _, _, _, _),
-+	[45] = PINGROUP(45, qup1_se3, _, _, phase_flag, qdss_gpio, _, _, _, _, _, _),
-+	[46] = PINGROUP(46, qup1_se3, _, phase_flag, qdss_gpio, _, _, _, _, _, _, _),
-+	[47] = PINGROUP(47, qup1_se3, ddr_bist_stop, _, phase_flag, qdss_cti, _, _, _, _, _, _),
-+	[48] = PINGROUP(48, qup1_se4, qup1_se3, ddr_bist_fail, _, phase_flag, _, _, _, _, _, _),
-+	[49] = PINGROUP(49, qup1_se4, qup1_se3, ddr_bist_start, _, phase_flag, _, _, _, _, _, _),
-+	[50] = PINGROUP(50, qup1_se4, qup1_se3, ddr_bist_complete, _, phase_flag, _, _, _, _, _, _),
-+	[51] = PINGROUP(51, qup1_se4, resout_gpio_n, _, _, _, _, _, _, _, _, _),
-+	[52] = PINGROUP(52, qup1_se5, _, phase_flag, qdss_gpio, _, _, _, _, _, _, _),
-+	[53] = PINGROUP(53, qup1_se5, _, phase_flag, qdss_gpio, _, _, _, _, _, _, _),
-+	[54] = PINGROUP(54, qup1_se5, qup1_se4, _, phase_flag, _, _, _, _, _, _, _),
-+	[55] = PINGROUP(55, qup1_se5, qup1_se4, _, phase_flag, _, _, _, _, _, _, _),
-+	[56] = PINGROUP(56, qup1_se6, usb0_hs, tsense_pwm1, tsense_pwm2, _, _, _, _, _, _, _),
-+	[57] = PINGROUP(57, qup1_se6, _, _, _, _, _, _, _, _, _, _),
-+	[58] = PINGROUP(58, qup1_se6, audio_ref_clk, _, _, _, _, _, _, _, _, _),
-+	[59] = PINGROUP(59, qup1_se6, audio_ext_mclk0, _, _, _, _, _, _, _, _, _),
-+	[60] = PINGROUP(60, i2s0_sck, dp0_hot, _, phase_flag, _, _, _, _, _, _, _),
-+	[61] = PINGROUP(61, i2s0_ws, _, phase_flag, _, _, _, _, _, _, _, _),
-+	[62] = PINGROUP(62, i2s0_data0, _, phase_flag, _, _, _, _, _, _, _, _),
-+	[63] = PINGROUP(63, i2s0_data1, vfr_0, _, phase_flag, _, _, _, _, _, _, _),
-+	[64] = PINGROUP(64, cam_mclk, cri_trng, qdss_gpio, _, _, _, _, _, _, _, _),
-+	[65] = PINGROUP(65, cam_mclk, cri_trng, qdss_gpio, _, _, _, _, _, _, _, _),
-+	[66] = PINGROUP(66, cam_mclk, prng_rosc0, qdss_gpio, _, _, _, _, _, _, _, _),
-+	[67] = PINGROUP(67, cam_mclk, qdss_gpio, _, _, _, _, _, _, _, _, _),
-+	[68] = PINGROUP(68, cam_mclk, prng_rosc1, qdss_gpio, _, _, _, _, _, _, _, _),
-+	[69] = PINGROUP(69, tmess_prng3, _, phase_flag, qdss_gpio, atest_char, _, _, _, _, _, _),
-+	[70] = PINGROUP(70, cci_i2c_sda, tmess_prng2, qdss_gpio, _, _, _, _, _, _, _, _),
-+	[71] = PINGROUP(71, cci_i2c_scl, _, phase_flag, qdss_gpio, _, _, _, _, _, _, _),
-+	[72] = PINGROUP(72, cci_i2c_sda, tmess_prng1, _, phase_flag, qdss_gpio, _, _, _, _, _, _),
-+	[73] = PINGROUP(73, cci_i2c_scl, tmess_prng0, _, phase_flag, qdss_gpio, _, _, _, _, _, _),
-+	[74] = PINGROUP(74, cci_i2c_sda, prng_rosc3, _, phase_flag, qdss_gpio, _, _, _, _, _, _),
-+	[75] = PINGROUP(75, cci_i2c_scl, _, phase_flag, qdss_gpio, _, _, _, _, _, _, _),
-+	[76] = PINGROUP(76, cci_i2c_sda, prng_rosc2, _, phase_flag, qdss_gpio, _, _, _, _, _, _),
-+	[77] = PINGROUP(77, cci_i2c_scl, cci_async_in0, cri_trng, _, phase_flag,
-+			qdss_gpio, _, _, _, _, _),
-+	[78] = PINGROUP(78, _, atest_char, _, _, _, _, _, _, _, _, _),
-+	[79] = PINGROUP(79, pcie0_clk_req_n, _, atest_char, _, _, _, _, _, _, _, _),
-+	[80] = PINGROUP(80, _, atest_char_start, _, _, _, _, _, _, _, _, _),
-+	[81] = PINGROUP(81, _, _, _, _, _, _, _, _, _, _, _),
-+	[82] = PINGROUP(82, _, _, _, _, _, _, _, _, _, _, _),
-+	[83] = PINGROUP(83, usb0_phy_ps, _, _, _, _, _, _, _, _, _, _),
-+	[84] = PINGROUP(84, uim0_data, _, _, _, _, _, _, _, _, _, _),
-+	[85] = PINGROUP(85, uim0_clk, _, _, _, _, _, _, _, _, _, _),
-+	[86] = PINGROUP(86, uim0_reset, _, _, _, _, _, _, _, _, _, _),
-+	[87] = PINGROUP(87, uim0_present, _, _, _, _, _, _, _, _, _, _),
-+	[88] = PINGROUP(88, uim1_data_mir_b, dbg_out_clk, atest_char, _, _, _, _, _, _, _, _),
-+	[89] = PINGROUP(89, uim1_clk_mir_b, _, _, _, _, _, _, _, _, _, _),
-+	[90] = PINGROUP(90, uim1_reset_mir_b, _, _, _, _, _, _, _, _, _, _),
-+	[91] = PINGROUP(91, uim1_present_mir_b, qdss_cti, _, _, _, _, _, _, _, _, _),
-+	[92] = PINGROUP(92, qlink0_request, _, _, _, _, _, _, _, _, _, _),
-+	[93] = PINGROUP(93, qlink0_enable, _, _, _, _, _, _, _, _, _, _),
-+	[94] = PINGROUP(94, qlink0_wmss, _, _, _, _, _, _, _, _, _, _),
-+	[95] = PINGROUP(95, qlink1_request, _, _, _, _, _, _, _, _, _, _),
-+	[96] = PINGROUP(96, qlink1_enable, _, _, _, _, _, _, _, _, _, _),
-+	[97] = PINGROUP(97, qlink1_wmss, _, _, _, _, _, _, _, _, _, _),
-+	[98] = PINGROUP(98, nav_gpio0, _, _, _, _, _, _, _, _, _, _),
-+	[99] = PINGROUP(99, nav_gpio1, vfr_1, _, _, _, _, _, _, _, _, _),
-+	[100] = PINGROUP(100, nav_gpio2, _, _, _, _, _, _, _, _, _, _),
-+	[101] = PINGROUP(101, _, _, _, _, _, _, _, _, _, _, _),
-+	[102] = PINGROUP(102, _, _, _, _, _, _, _, _, _, _, _),
-+	[103] = PINGROUP(103, _, _, _, _, _, _, _, _, _, _, _),
-+	[104] = PINGROUP(104, _, _, _, _, _, _, _, _, _, _, _),
-+	[105] = PINGROUP(105, _, _, _, _, _, _, _, _, _, _, _),
-+	[106] = PINGROUP(106, _, _, _, _, _, _, _, _, _, _, _),
-+	[107] = PINGROUP(107, _, _, _, _, _, _, _, _, _, _, _),
-+	[108] = PINGROUP(108, _, _, _, _, _, _, _, _, _, _, _),
-+	[109] = PINGROUP(109, _, _, _, _, _, _, _, _, _, _, _),
-+	[110] = PINGROUP(110, _, _, _, _, _, _, _, _, _, _, _),
-+	[111] = PINGROUP(111, coex_uart1_tx, _, _, _, _, _, _, _, _, _, _),
-+	[112] = PINGROUP(112, coex_uart1_rx, _, _, _, _, _, _, _, _, _, _),
-+	[113] = PINGROUP(113, _, _, _, _, _, _, _, _, _, _, _),
-+	[114] = PINGROUP(114, qspi0_clk, uim1_data_mir_a, _, _, _, _, _, _, _, _, _),
-+	[115] = PINGROUP(115, qspi0_data0, uim1_clk_mir_a, _, _, _, _, _, _, _, _, _),
-+	[116] = PINGROUP(116, qspi0_data1, uim1_reset_mir_a, _, _, _, _, _, _, _, _, _),
-+	[117] = PINGROUP(117, qspi0_data2, uim1_present_mir_a, _, _, _, _, _, _, _, _, _),
-+	[118] = PINGROUP(118, qspi0_data3, _, _, _, _, _, _, _, _, _, _),
-+	[119] = PINGROUP(119, qspi0_cs0_n, _, _, _, _, _, _, _, _, _, _),
-+	[120] = PINGROUP(120, qspi0_cs1_n, sdc2_fb_clk, _, _, _, _, _, _, _, _, _),
-+	[121] = PINGROUP(121, sdc1_clk, mdp_vsync, mdp_vsync2_out, mdp_vsync3_out,
-+			 _, _, _, _, _, _, _),
-+	[122] = PINGROUP(122, sdc1_rclk, mdp_vsync, mdp_vsync0_out, mdp_vsync1_out,
-+			 _, _, _, _, _, _, _),
-+	[123] = PINGROUP(123, sdc1_cmd, cci_timer, _, _, _, _, _, _, _, _, _),
-+	[124] = PINGROUP(124, sdc1_data, cci_timer, _, _, _, _, _, _, _, _, _),
-+	[125] = PINGROUP(125, sdc1_data, cci_timer, _, _, _, _, _, _, _, _, _),
-+	[126] = PINGROUP(126, sdc1_data, cci_timer, _, _, _, _, _, _, _, _, _),
-+	[127] = PINGROUP(127, sdc1_data, _, _, _, _, _, _, _, _, _, _),
-+	[128] = PINGROUP(128, sdc1_data, qup1_se7, _, _, _, _, _, _, _, _, _),
-+	[129] = PINGROUP(129, sdc1_data, qup1_se7, _, _, _, _, _, _, _, _, _),
-+	[130] = PINGROUP(130, sdc1_data, qup1_se7, _, _, _, _, _, _, _, _, _),
-+	[131] = PINGROUP(131, sdc1_data, qup1_se7, _, _, _, _, _, _, _, _, _),
-+	[132] = PINGROUP(132, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[133] = PINGROUP(133, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[134] = PINGROUP(134, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[135] = PINGROUP(135, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[136] = PINGROUP(136, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[137] = PINGROUP(137, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[138] = PINGROUP(138, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[139] = PINGROUP(139, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[140] = PINGROUP(140, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[141] = PINGROUP(141, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[142] = PINGROUP(142, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[143] = PINGROUP(143, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[144] = PINGROUP(144, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[145] = PINGROUP(145, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[146] = PINGROUP(146, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[147] = PINGROUP(147, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[148] = PINGROUP(148, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[149] = PINGROUP(149, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[150] = PINGROUP(150, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[151] = PINGROUP(151, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[152] = PINGROUP(152, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[153] = PINGROUP(153, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[154] = PINGROUP(154, _, _, _, _, _, _, _, _, _, _, egpio),
-+	[155] = PINGROUP(155, _, qdss_gpio, _, _, _, _, _, _, _, _, egpio),
-+	[156] = PINGROUP(156, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[157] = PINGROUP(157, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[158] = PINGROUP(158, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[159] = PINGROUP(159, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[160] = PINGROUP(160, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[161] = PINGROUP(161, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[162] = PINGROUP(162, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[163] = PINGROUP(163, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[164] = PINGROUP(164, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[165] = PINGROUP(165, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[166] = PINGROUP(166, qdss_gpio, _, _, _, _, _, _, _, _, _, egpio),
-+	[167] = UFS_RESET(ufs_reset, 0xb4000),
-+	[168] = SDC_QDSD_PINGROUP(sdc2_clk, 0xac000, 14, 6),
-+	[169] = SDC_QDSD_PINGROUP(sdc2_cmd, 0xac000, 11, 3),
-+	[170] = SDC_QDSD_PINGROUP(sdc2_data, 0xac000, 9, 0),
-+};
-+
-+static const struct msm_gpio_wakeirq_map camano_pdc_map[] = {
-+	{ 0, 107 }, { 3, 67 }, { 4, 54 }, { 6, 48 }, { 7, 53 }, { 8, 52 },
-+	{ 9, 51 }, { 11, 49 }, { 15, 50 }, { 16, 68 }, { 17, 87 }, { 19, 59 },
-+	{ 21, 119 }, { 22, 60 }, { 23, 71 }, { 24, 62 }, { 27, 63 }, { 28, 64 },
-+	{ 29, 65 }, { 30, 66 }, { 31, 55 }, { 32, 56 }, { 34, 97 }, { 35, 78 },
-+	{ 36, 110 }, { 37, 72 }, { 39, 69 }, { 40, 74 }, { 43, 70 }, { 44, 81 },
-+	{ 47, 77 }, { 48, 75 }, { 50, 125 }, { 51, 126 }, { 52, 76 }, { 53, 82 },
-+	{ 55, 83 }, { 56, 84 }, { 57, 85 }, { 58, 86 }, { 59, 134 }, { 60, 88 },
-+	{ 61, 79 }, { 63, 80 }, { 69, 128 }, { 76, 92 }, { 77, 93 }, { 79, 94 },
-+	{ 80, 95 }, { 81, 96 }, { 82, 73 }, { 83, 124 }, { 87, 133 }, { 91, 57 },
-+	{ 92, 135 }, { 95, 102 }, { 113, 103 }, { 114, 104 }, { 115, 105 },
-+	{ 116, 106 }, { 117, 47 }, { 118, 108 }, { 119, 109 }, { 120, 61 },
-+	{ 121, 111 }, { 122, 112 }, { 123, 113 }, { 124, 114 }, { 125, 115 },
-+	{ 126, 116 }, { 127, 117 }, { 128, 118 }, { 129, 58 }, { 130, 120 },
-+	{ 131, 121 }, { 133, 122 }, { 136, 123 }, { 143, 98 }, { 144, 89 },
-+	{ 145, 90 }, { 148, 127 }, { 149, 91 }, { 150, 129 }, { 151, 130 },
-+	{ 153, 131 }, { 155, 132 }, { 158, 99 }, { 159, 100 }, { 161, 101 },
-+	{ 162, 136 }, { 163, 137 }, { 164, 138 }, { 166, 139 },
-+};
-+
-+static const struct msm_pinctrl_soc_data camano_tlmm = {
-+	.pins = camano_pins,
-+	.npins = ARRAY_SIZE(camano_pins),
-+	.functions = camano_functions,
-+	.nfunctions = ARRAY_SIZE(camano_functions),
-+	.groups = camano_groups,
-+	.ngroups = ARRAY_SIZE(camano_groups),
-+	.ngpios = 168,
-+	.wakeirq_map = camano_pdc_map,
-+	.nwakeirq_map = ARRAY_SIZE(camano_pdc_map),
-+	.egpio_func = 11,
-+};
-+
-+static int camano_tlmm_probe(struct platform_device *pdev)
-+{
-+	return msm_pinctrl_probe(pdev, &camano_tlmm);
-+}
-+
-+static const struct of_device_id camano_tlmm_of_match[] = {
-+	{ .compatible = "qcom,camano-tlmm", },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(of, camano_tlmm_of_match);
-+
-+static struct platform_driver camano_tlmm_driver = {
-+	.driver = {
-+		.name = "camano-tlmm",
-+		.of_match_table = camano_tlmm_of_match,
-+	},
-+	.probe = camano_tlmm_probe,
-+};
-+
-+static int __init camano_tlmm_init(void)
-+{
-+	return platform_driver_register(&camano_tlmm_driver);
-+}
-+arch_initcall(camano_tlmm_init);
-+
-+static void __exit camano_tlmm_exit(void)
-+{
-+	platform_driver_unregister(&camano_tlmm_driver);
-+}
-+module_exit(camano_tlmm_exit);
-+
-+MODULE_DESCRIPTION("QTI Camano TLMM driver");
-+MODULE_LICENSE("GPL");
++#ifndef _DT_BINDINGS_CLK_QCOM_GCC_CAMANO_H
++#define _DT_BINDINGS_CLK_QCOM_GCC_CAMANO_H
++
++/* GCC clocks */
++#define GCC_GPLL0						0
++#define GCC_GPLL0_OUT_EVEN					1
++#define GCC_GPLL4						2
++#define GCC_GPLL7						3
++#define GCC_GPLL8						4
++#define GCC_GPLL9						5
++#define GCC_AGGRE_NOC_PCIE_AXI_CLK				6
++#define GCC_AGGRE_UFS_PHY_AXI_CLK				7
++#define GCC_AGGRE_USB3_PRIM_AXI_CLK				8
++#define GCC_BOOT_ROM_AHB_CLK					9
++#define GCC_CAMERA_AHB_CLK					10
++#define GCC_CAMERA_HF_AXI_CLK					11
++#define GCC_CAMERA_SF_AXI_CLK					12
++#define GCC_CAMERA_XO_CLK					13
++#define GCC_CFG_NOC_PCIE_ANOC_AHB_CLK				14
++#define GCC_CFG_NOC_USB3_PRIM_AXI_CLK				15
++#define GCC_CNOC_PCIE_SF_AXI_CLK				16
++#define GCC_DDRSS_GPU_AXI_CLK					17
++#define GCC_DDRSS_PCIE_SF_QTB_CLK				18
++#define GCC_DISP_AHB_CLK					19
++#define GCC_DISP_HF_AXI_CLK					20
++#define GCC_DISP_XO_CLK						21
++#define GCC_GP1_CLK						22
++#define GCC_GP1_CLK_SRC						23
++#define GCC_GP2_CLK						24
++#define GCC_GP2_CLK_SRC						25
++#define GCC_GP3_CLK						26
++#define GCC_GP3_CLK_SRC						27
++#define GCC_GPU_CFG_AHB_CLK					28
++#define GCC_GPU_GPLL0_CLK_SRC					29
++#define GCC_GPU_GPLL0_DIV_CLK_SRC				30
++#define GCC_GPU_MEMNOC_GFX_CLK					31
++#define GCC_GPU_SNOC_DVM_GFX_CLK				32
++#define GCC_PCIE_0_AUX_CLK					33
++#define GCC_PCIE_0_AUX_CLK_SRC					34
++#define GCC_PCIE_0_CFG_AHB_CLK					35
++#define GCC_PCIE_0_MSTR_AXI_CLK					36
++#define GCC_PCIE_0_PHY_RCHNG_CLK				37
++#define GCC_PCIE_0_PHY_RCHNG_CLK_SRC				38
++#define GCC_PCIE_0_PIPE_CLK					39
++#define GCC_PCIE_0_PIPE_CLK_SRC					40
++#define GCC_PCIE_0_PIPE_DIV2_CLK				41
++#define GCC_PCIE_0_PIPE_DIV2_CLK_SRC				42
++#define GCC_PCIE_0_SLV_AXI_CLK					43
++#define GCC_PCIE_0_SLV_Q2A_AXI_CLK				44
++#define GCC_PCIE_1_AUX_CLK					45
++#define GCC_PCIE_1_AUX_CLK_SRC					46
++#define GCC_PCIE_1_CFG_AHB_CLK					47
++#define GCC_PCIE_1_MSTR_AXI_CLK					48
++#define GCC_PCIE_1_PHY_AUX_CLK					49
++#define GCC_PCIE_1_PHY_AUX_CLK_SRC				50
++#define GCC_PCIE_1_PHY_RCHNG_CLK				51
++#define GCC_PCIE_1_PHY_RCHNG_CLK_SRC				52
++#define GCC_PCIE_1_PIPE_CLK					53
++#define GCC_PCIE_1_PIPE_CLK_SRC					54
++#define GCC_PCIE_1_PIPE_DIV2_CLK				55
++#define GCC_PCIE_1_PIPE_DIV2_CLK_SRC				56
++#define GCC_PCIE_1_SLV_AXI_CLK					57
++#define GCC_PCIE_1_SLV_Q2A_AXI_CLK				58
++#define GCC_PCIE_RSCC_AHB_CLK					59
++#define GCC_PCIE_RSCC_XO_CLK					60
++#define GCC_PCIE_RSCC_XO_CLK_SRC				61
++#define GCC_PDM2_CLK						62
++#define GCC_PDM2_CLK_SRC					63
++#define GCC_PDM_AHB_CLK						64
++#define GCC_PDM_XO4_CLK						65
++#define GCC_QMIP_CAMERA_NRT_AHB_CLK				66
++#define GCC_QMIP_CAMERA_RT_AHB_CLK				67
++#define GCC_QMIP_DISP_AHB_CLK					68
++#define GCC_QMIP_GPU_AHB_CLK					69
++#define GCC_QMIP_PCIE_AHB_CLK					70
++#define GCC_QMIP_VIDEO_CV_CPU_AHB_CLK				71
++#define GCC_QMIP_VIDEO_CVP_AHB_CLK				72
++#define GCC_QMIP_VIDEO_V_CPU_AHB_CLK				73
++#define GCC_QMIP_VIDEO_VCODEC_AHB_CLK				74
++#define GCC_QUPV3_WRAP0_CORE_2X_CLK				75
++#define GCC_QUPV3_WRAP0_CORE_CLK				76
++#define GCC_QUPV3_WRAP0_QSPI0_CLK				77
++#define GCC_QUPV3_WRAP0_S0_CLK					78
++#define GCC_QUPV3_WRAP0_S0_CLK_SRC				79
++#define GCC_QUPV3_WRAP0_S1_CLK					80
++#define GCC_QUPV3_WRAP0_S1_CLK_SRC				81
++#define GCC_QUPV3_WRAP0_S2_CLK					82
++#define GCC_QUPV3_WRAP0_S2_CLK_SRC				83
++#define GCC_QUPV3_WRAP0_S3_CLK					84
++#define GCC_QUPV3_WRAP0_S3_CLK_SRC				85
++#define GCC_QUPV3_WRAP0_S3_DIV_CLK_SRC				86
++#define GCC_QUPV3_WRAP0_S4_CLK					87
++#define GCC_QUPV3_WRAP0_S4_CLK_SRC				88
++#define GCC_QUPV3_WRAP0_S5_CLK					89
++#define GCC_QUPV3_WRAP0_S5_CLK_SRC				90
++#define GCC_QUPV3_WRAP0_S6_CLK					91
++#define GCC_QUPV3_WRAP0_S6_CLK_SRC				92
++#define GCC_QUPV3_WRAP0_S7_CLK					93
++#define GCC_QUPV3_WRAP0_S7_CLK_SRC				94
++#define GCC_QUPV3_WRAP1_CORE_2X_CLK				95
++#define GCC_QUPV3_WRAP1_CORE_CLK				96
++#define GCC_QUPV3_WRAP1_QSPI0_CLK				97
++#define GCC_QUPV3_WRAP1_S0_CLK					98
++#define GCC_QUPV3_WRAP1_S0_CLK_SRC				99
++#define GCC_QUPV3_WRAP1_S1_CLK					100
++#define GCC_QUPV3_WRAP1_S1_CLK_SRC				101
++#define GCC_QUPV3_WRAP1_S2_CLK					102
++#define GCC_QUPV3_WRAP1_S2_CLK_SRC				103
++#define GCC_QUPV3_WRAP1_S3_CLK					104
++#define GCC_QUPV3_WRAP1_S3_CLK_SRC				105
++#define GCC_QUPV3_WRAP1_S3_DIV_CLK_SRC				106
++#define GCC_QUPV3_WRAP1_S4_CLK					107
++#define GCC_QUPV3_WRAP1_S4_CLK_SRC				108
++#define GCC_QUPV3_WRAP1_S5_CLK					109
++#define GCC_QUPV3_WRAP1_S5_CLK_SRC				110
++#define GCC_QUPV3_WRAP1_S6_CLK					111
++#define GCC_QUPV3_WRAP1_S6_CLK_SRC				112
++#define GCC_QUPV3_WRAP1_S7_CLK					113
++#define GCC_QUPV3_WRAP1_S7_CLK_SRC				114
++#define GCC_QUPV3_WRAP_0_M_AHB_CLK				115
++#define GCC_QUPV3_WRAP_0_S_AHB_CLK				116
++#define GCC_QUPV3_WRAP_1_M_AHB_CLK				117
++#define GCC_QUPV3_WRAP_1_S_AHB_CLK				118
++#define GCC_SDCC1_AHB_CLK					119
++#define GCC_SDCC1_APPS_CLK					120
++#define GCC_SDCC1_APPS_CLK_SRC					121
++#define GCC_SDCC1_ICE_CORE_CLK					122
++#define GCC_SDCC1_ICE_CORE_CLK_SRC				123
++#define GCC_SDCC2_AHB_CLK					124
++#define GCC_SDCC2_APPS_CLK					125
++#define GCC_SDCC2_APPS_CLK_SRC					126
++#define GCC_UFS_PHY_AHB_CLK					127
++#define GCC_UFS_PHY_AXI_CLK					128
++#define GCC_UFS_PHY_AXI_CLK_SRC					129
++#define GCC_UFS_PHY_ICE_CORE_CLK				130
++#define GCC_UFS_PHY_ICE_CORE_CLK_SRC				131
++#define GCC_UFS_PHY_PHY_AUX_CLK					132
++#define GCC_UFS_PHY_PHY_AUX_CLK_SRC				133
++#define GCC_UFS_PHY_RX_SYMBOL_0_CLK				134
++#define GCC_UFS_PHY_RX_SYMBOL_0_CLK_SRC				135
++#define GCC_UFS_PHY_RX_SYMBOL_1_CLK				136
++#define GCC_UFS_PHY_RX_SYMBOL_1_CLK_SRC				137
++#define GCC_UFS_PHY_TX_SYMBOL_0_CLK				138
++#define GCC_UFS_PHY_TX_SYMBOL_0_CLK_SRC				139
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK				140
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK_SRC				141
++#define GCC_USB30_PRIM_MASTER_CLK				142
++#define GCC_USB30_PRIM_MASTER_CLK_SRC				143
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK				144
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK_SRC			145
++#define GCC_USB30_PRIM_MOCK_UTMI_POSTDIV_CLK_SRC		146
++#define GCC_USB30_PRIM_SLEEP_CLK				147
++#define GCC_USB3_PRIM_PHY_AUX_CLK				148
++#define GCC_USB3_PRIM_PHY_AUX_CLK_SRC				149
++#define GCC_USB3_PRIM_PHY_COM_AUX_CLK				150
++#define GCC_USB3_PRIM_PHY_PIPE_CLK				151
++#define GCC_USB3_PRIM_PHY_PIPE_CLK_SRC				152
++#define GCC_VIDEO_AHB_CLK					153
++#define GCC_VIDEO_AXI0_CLK					154
++#define GCC_VIDEO_AXI1_CLK					155
++#define GCC_VIDEO_THROTTLE_CORE_CLK				156
++#define GCC_VIDEO_XO_CLK					157
++#define GCC_AGGRE_UFS_PHY_AXI_HW_CTL_CLK			158
++#define GCC_UFS_PHY_AXI_HW_CTL_CLK				159
++#define GCC_UFS_PHY_ICE_CORE_HW_CTL_CLK				160
++#define GCC_UFS_PHY_PHY_AUX_HW_CTL_CLK				161
++#define GCC_UFS_PHY_UNIPRO_CORE_HW_CTL_CLK			162
++
++/* GCC resets */
++#define GCC_CAMERA_BCR						0
++#define GCC_DISPLAY_BCR						1
++#define GCC_GPU_BCR						2
++#define GCC_PCIE_0_BCR						3
++#define GCC_PCIE_0_LINK_DOWN_BCR				4
++#define GCC_PCIE_0_NOCSR_COM_PHY_BCR				5
++#define GCC_PCIE_0_PHY_BCR					6
++#define GCC_PCIE_0_PHY_NOCSR_COM_PHY_BCR			7
++#define GCC_PCIE_1_BCR						8
++#define GCC_PCIE_1_LINK_DOWN_BCR				9
++#define GCC_PCIE_1_NOCSR_COM_PHY_BCR				10
++#define GCC_PCIE_1_PHY_BCR					11
++#define GCC_PCIE_1_PHY_NOCSR_COM_PHY_BCR			12
++#define GCC_PCIE_PHY_BCR					13
++#define GCC_PCIE_PHY_CFG_AHB_BCR				14
++#define GCC_PCIE_PHY_COM_BCR					15
++#define GCC_PCIE_RSCC_BCR					16
++#define GCC_PDM_BCR						17
++#define GCC_QUPV3_WRAPPER_0_BCR					18
++#define GCC_QUPV3_WRAPPER_1_BCR					19
++#define GCC_QUSB2PHY_PRIM_BCR					20
++#define GCC_QUSB2PHY_SEC_BCR					21
++#define GCC_SDCC1_BCR						22
++#define GCC_SDCC2_BCR						23
++#define GCC_UFS_PHY_BCR						24
++#define GCC_USB30_PRIM_BCR					25
++#define GCC_USB3_DP_PHY_PRIM_BCR				26
++#define GCC_USB3_DP_PHY_SEC_BCR					27
++#define GCC_USB3_PHY_PRIM_BCR					28
++#define GCC_USB3_PHY_SEC_BCR					29
++#define GCC_USB3PHY_PHY_PRIM_BCR				30
++#define GCC_USB3PHY_PHY_SEC_BCR					31
++#define GCC_VIDEO_BCR						32
++#define GCC_VIDEO_AXI0_CLK_ARES					33
++#define GCC_VIDEO_AXI1_CLK_ARES					34
++
++/* GCC power domains */
++#define PCIE_0_GDSC						0
++#define PCIE_0_PHY_GDSC						1
++#define PCIE_1_GDSC						2
++#define PCIE_1_PHY_GDSC						3
++#define UFS_PHY_GDSC						4
++#define UFS_MEM_PHY_GDSC					5
++#define USB30_PRIM_GDSC						6
++#define USB3_PHY_GDSC						7
++
++#endif
 
 -- 
 2.56.1
