@@ -1,61 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.107.17.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243206;
-	b=U77J11RpG+DxyxdKj89S/IDnj4RyKe9pCcZGSgAsEidF42qeHlb1gra5xycLzoman/Xt
-	 SsQrXvTUYmylHWE+TDY9JBi2HkEj1prhiDCeFudH7YmzYM2KthBOWKk3YvTdWN5Rzd+Qn
-	 V68qPqwhTfq9jtEx8cd7DuCDBH3vNIlF0vDU4Va9EBcSqi27suA/gNQq7iT+YXm6e13aK
-	 F5SeCHZtcnVNSY1hOnFXWVH5VHnPRb1k+Vah6wZgmskOABLtGHtuP9y39+kWMzhkEZe4j
-	 vi+QxKanp8x7QWvc63h2vTWVGsvbuRB8rhDQZAeksLpSB89N/Vcn+Zb8Gv4g1JSUkcQ==
+	t=1797243217;
+	b=BLRhJpvcyzuqF+ROs7jKdtxhdcnMqDSeJf4RV1jEJSewh7kb0r/p/GCY4nplJ1NdnM7q
+	 9lOf8ENw1HJ3n/pyPlY1oa5M76wCLLmbPDVrI7Aw6o2HVV63/6s/X5VThgBzQZjPG9Vh5
+	 C8zxNeoUHQS30eBDuH1p2ophFPg6zRmRMm2ZPjQ/355cA5SReVUpdqpr5jFN7RiWPdv58
+	 y1vp/ZvIBXbqe/J4x5B62SfdhxTA/KhV64T9d0LS0bBPtrEieG8NXudgjJ8kCSIkrRjIm
+	 jGEFJilASowksoRtsE0njx74oqIWGAEAbhyOLJ4Me5M0ZrZ7Qyjt1KlrDS9on2GDhRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xBbGy1qjvPRAVEDyn8CoPvZA276wzE6z1LenngJGB+Y=;
-	b=5UERhMWhPB15/w6SRY8v7x5j/39DFtroPOhJBe60gDU5KHxp072YwI/JflxmRDMaJHH9
-	 wfSsXzH9Gx+R/lXoUC61NHlC+uyc7vAqW+G0UuzLAgJtnpPY5F9JxluWYImheXTwAbmD8
-	 myPmSrW2SwXBxpxQgUlsnPBixoZQVTSoWkj5yDOx+zd+Gbb1iWcYsHvrlDZKkQql776v5
-	 nu4bMPi1KsQ60JB0flKHOg/LYGBeyJ3bsqr/fh/PLjlGEOdhCWH1LA46nIUyD0YnkEXD8
-	 OC0EF4mZXlrLRYMinnJdrlNvnWO2Zsupvly8btXSQVBbkhSMf5F/66bdw3thE2mLvwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243217;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vYKXepqumfYqMAK1OHPr4dogMTEm7h5tqAKgQlXFBVA=;
+	b=tZKR1McYnD16m6cA9nJuKV25erKD7x+s4Bhmrj4tnpHX+VsW/4uEe411gZk1en/Cu54w
+	 1WE7/vBCGUmQ7g9vPHyI2NL1xhlun7hWE1ngBAmWmorUgKPKrn9+LcuhKn+wP2Tfb9QGI
+	 ErAftXkRHQh0D2zM6jFHYPSK0G0fycDo6Gy9j3BZG7zhNwnzJVhoejJdku6WxHxNO4Ixm
+	 RCJ+JhHi21/a4kxo7rb8TzWbze+60T7asWWd6Av8T5dKQQ+Waa83Y3leIoF5eN17MiQb0
+	 B3qIW9ns62+87lt5kj4kIA/docBMcazbfLfcXFhUIQd2TjMozfsS4wlgsxYbyHaZotg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMAl+dh0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=altlinux.org;
+	spf=pass smtp.mailfrom=altlinux.org;
+	dkim=pass header.d=altlinux.org header.i=@altlinux.org header.a=rsa-sha256 header.s=team-smtp-2026 header.b=qQk6PKBa;
+	arc=none smtp.remote-ip=194.107.17.70
+Received: from team-smtp.altlinux.org (team-smtp.altlinux.org [194.107.17.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C34A606A31D;
-	Mon, 14 Dec 2026 10:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB14B606A336;
+	Mon, 14 Dec 2026 10:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB14B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altlinux.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMAl+dh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696D71F01565;
-	Mon, 14 Dec 2026 10:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243206;
-	bh=xBbGy1qjvPRAVEDyn8CoPvZA276wzE6z1LenngJGB+Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QMAl+dh0vBwKtXY1YGDL5ZoOFUEcktsnS62dUs8TPleW6PHQexleb2O4QeJqXnetj
-	 D4sYRT6rnxRWDxh47YX78jUpNqw1kjwsZsLilS55kanalXhWz+hlG/jkC0WHFeKn0P
-	 Q7I7BxRHlESGdAbJ9XreNNOlnhqOBhnW2ZHxq5B6+9o21AOTPBf9s8M7AOiyqh3aim
-	 USgcvgmfXZsmO60ImDiDqn4XS6bKz54SLNOaI6LZkvbiwfrLP4AUxXihj/0V21bD/u
-	 KhzhZn0ve/TPNSpKnKeIQEG7B3F8MeTONXle4Fim4WHOLiQbnxYdRzzeTzL9EEPyD0
-	 s1mBBxDSRzf7A==
-Date: Mon, 14 Dec 2026 11:13:23 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hefei <3066883572@qq.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
-	linux-fbdev@vger.kernel.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com, 
-	airlied@gmail.com, simona@ffwll.ch, maarten.lankhorst@linux.intel.com, 
-	mripard@kernel.org, tzimmermann@suse.de, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, danielt@kernel.org, 
-	jingoohan1@gmail.com, pavel@kernel.org, griffin@kroah.com, rydberg@bitmath.org, 
-	deller@gmx.de
-Subject: Re: [PATCH v7 3/6] dt-bindings: backlight: add VIEWE 7KF82 I2C
- backlight
-Message-ID: <20261214-daffy-righteous-skunk-d5382a@quoll>
-References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
- <20261211032431.586-1-3066883572@qq.com>
- <tencent_387E145A897CE311E63CC9FF86A18E8C970A@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=altlinux.org header.i=@altlinux.org header.a=rsa-sha256 header.s=team-smtp-2026 header.b=qQk6PKBa
+Received: from [172.18.0.9] (unknown [213.176.17.252])
+	by team-smtp.altlinux.org (Postfix) with ESMTPSA id 61F9960034;
+	Mon, 14 Dec 2026 10:13:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altlinux.org;
+	s=team-smtp-2026; t=1797243207;
+	bh=vYKXepqumfYqMAK1OHPr4dogMTEm7h5tqAKgQlXFBVA=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=qQk6PKBaA0kJWNxSV49mdzZdTYf1Yc5UpyoIYMIgwV/S/wCRAWHmKH03NF8alXWx6
+	 Zb863eMXdZxYo5QfjZCuKPsr8Gz4bZXsJRDWQwgsl1FmM6qGPyj7/BLh9dPIK0wPtC
+	 B2qzl/n+Tw6SbzArCJOfvpQkrnC1fRFGBrxnXLiinY4hN2ojoc39sZ3L+Ub3DpLCMh
+	 bHJP/GTcjusPwR1h9q/3R+OcdasDsgnnSoxDU8E2KLfaTfyZ0sfk6C2KQTT7q6Z9Ve
+	 BT0IE7Za00g5xhTIZ8wDpMC781zq50YtpqUfEgIj7+7H2yX2Hn7WXgyFOz7fpOA3fM
+	 rEMkfORO2SGgw==
+Message-ID: <a00b9a86-8a47-4e9d-a1a4-74cb414e5c12@altlinux.org>
+Date: Mon, 14 Dec 2026 13:13:26 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,44 +57,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <tencent_387E145A897CE311E63CC9FF86A18E8C970A@qq.com>
+User-Agent: Mozilla Thunderbird
+From: Vasiliy Doylov <neko@altlinux.org>
+Subject: Re: [PATCH 2/2] media: i2c: Add driver for LC89821x VCM
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Frieder Hannenheim <git@fhannenheim.net>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ David Heidelberg <david@ixit.cz>, David Sultaniiazov <x1z53@altlinux.org>,
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht,
+ Vasiliy Doylov <nekocwd@mainlining.org>
+References: <20261212-lc89821x-v1-0-6cf5f1e1f5e0@altlinux.org>
+ <20261212-lc89821x-v1-2-6cf5f1e1f5e0@altlinux.org>
+ <ax-mKmMKs_F8lZta@monoceros>
+Content-Language: en-US
+In-Reply-To: <ax-mKmMKs_F8lZta@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:24:28AM +0800, Hefei wrote:
-> Document the I2C backlight MCU on the VIEWE 7KF82 module
-> (address 0x45, register 0x86, brightness 0..255).
-> 
-> Signed-off-by: Hefei <3066883572@qq.com>
-> ---
->  .../leds/backlight/viewe,7kf82-backlight.yaml | 46 +++++++++++++++++++
->  MAINTAINERS                                   |  6 +++
->  2 files changed, 52 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> new file mode 100644
-> index 0000000..e65aa4c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-> @@ -0,0 +1,46 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/leds/backlight/viewe,7kf82-backlight.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: VIEWE 7KF82 I2C panel backlight
-> +
-> +maintainers:
-> +  - Hefei <3066883572@qq.com>
-> +
-> +description: |
+On 12/14/26 11:20 AM, Uwe Kleine-König wrote:
 
-Do not need '|' unless you need to preserve formatting.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
+> On Sat, Dec 12, 2026 at 11:04:07PM +0300, Vasiliy Doylov wrote:
+>> +#include <linux/i2c.h>
+>> [...]
+>> +#include <linux/mod_devicetable.h>
+> Please don't include <linux/mod_devicetable.h>, <linux/i2c.h> already
+> gives you the *_device_id you need, so just drop
+> <linux/mod_devicetable.h>. (<linux/mod_devicetable.h> pulls in several
+> unneeded definitions and so increases the amount of build depdendencies
+> for your driver without benefit. As there is no good use of that header,
+> I'm working on removing it.)
+Thank you. Will remove it in next version
