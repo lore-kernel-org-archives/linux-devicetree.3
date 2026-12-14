@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245706;
-	b=IcMKsuP0HifDzS8znNZm/hBAa+jas3K8rxIZyp+ViLYWZIeiKenkpEUoCVMzvs6x06A+
-	 QtcKefUaJ5XBfcgTKh74Ov7eQsW5Yirky4/8Nzyxw+vqkoeCtDvSbprRbkDgsbleAgFpN
-	 5ie/eAui95LbKCTthranl4yPf4bwXggaYhsjXkb4I2x44tjQCz+zZq8E4mNWmyiKaKQJZ
-	 8Hw/r+xyn6EQLumBRXdx1wr3zeH9dpX7sTlvWf5rLK3iwcIieohoz3RZxyDlO7vlmmr5w
-	 oufxY0Wms9GXQm7Rcbl0tpCqSGFGuwXpQ6lsahoxzakdTqtsblbKYvZlMuruStxAK3Q==
+	t=1797245737;
+	b=VBbhik2xSuLUEtiR8Ho6DX6EL+RdB/ItajQXyB0tIdemkZc0qilyILkvqbyygLLs3sn0
+	 2WwQMWTABiWb3mi6DVyN5gxHvSfEySbqxgSw9uSsxQ9nOw025EYMxReiFOGXXuu8t+qyS
+	 m4k7bdWB12u6Heiv1mW/ft6LKFhGhfJuhBa8qQVN5iH5vbuE5yZ8tf6E/2/wlWUv3e0pb
+	 xcR+JNNWWlxzPRg0EEoZJ6zzUnrqFK4ngmu7d9UnI9aK83+kHrNpi/1B5c94I7Bg25RB3
+	 lJztBqmj3bWNN/f3ciDti4y0yZvDIZvib0B9CQNuaguwiN2CzrDoRHwAVyOpkK574hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245737;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kRsEhw+TQVrjATpCI19trp5bG4sfejjhJMXz8Fb3iGk=;
-	b=2bruJP1OAUVZQY+ytcr670P469xFOBBdPR8b4F9MZYULcEsJFmlcw8aVPldPgP2E1A5P
-	 lrFmvDukBKzAU+vMSAOaJx2SSXkkYbO+IEnhY5j5gxvMFSHCJQjJx8mvFz2Lu5xeCFYkN
-	 78WQHKXIWxkvMVEG+BduSCONBzUeTzozhTmA+zf3vUWDptPzGCoI7qPg6gGZbJw1ysIWB
-	 H5lx+4myEb7fJCdG3/5VcIq9QTkRMgmJHz9r0r1hmdMvlP1ck+oZoXCriYEKoO9a+XoXJ
-	 LORRaCeDbpgvgZOWw+o+wOWvepHhtk4WRhewXm4uZrmcqdp/rRYJFHm5pvfKlaeSLTQ==
+	bh=5RVbK7nxpYk5PGC3j9E/bz54ka/PBMzhOr3y82BEh1U=;
+	b=ofcWQvF6dsEWtyYjf780+OFDTpg40jhLIz9HqDcE0rwD0PiXURPMs18rFgoucXS/b7Mg
+	 aHGFj/OcaljtRGy7uSDdF1fDKq8LUeia5sJguE2+e0CWt1N3onaky6HzKwAifzo8sdjpc
+	 DrFDHZziCgP55ogvVAsFxuFN4d3ds0AE7q8XTqc4+/x6Hip5Q8hdY7sd2QhWuotnARv/L
+	 GsyqtDdz7a/2QqoCMRXbammWrgNJxwB0kqnJQrQV7sT6rok2QxQAq0KMss9H7PRRgrnZW
+	 Aqy68kco5LSZrr4lsUZ2r+r1atX7252DRonvMNa93YRRFxIUFcSEfjkQmqChlUt2ZIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaQlujut;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImC72V7R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01749606A31D;
-	Mon, 14 Dec 2026 10:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2890A606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 10:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaQlujut
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E5D1F00936;
-	Mon, 14 Dec 2026 10:55:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImC72V7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F901F00936;
+	Mon, 14 Dec 2026 10:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245705;
-	bh=kRsEhw+TQVrjATpCI19trp5bG4sfejjhJMXz8Fb3iGk=;
+	s=k20260515; t=1797245736;
+	bh=5RVbK7nxpYk5PGC3j9E/bz54ka/PBMzhOr3y82BEh1U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IaQlujut+DKw93D9YjqfZGDe15Fx4Rk8coTvVkrQ+WVnbOE/8KlG3uBwKmTUYek2a
-	 UcgjlVUmcplGd2j8q0CrruJlRudOGVYJGGxXGhB/pepd5lx0aFWqaC9Lqcn35NLkU+
-	 ROpggGsCew3dXwGRzhzIS3qr3u3kHROXsxWmBJJG1ZIXT7dDKAvMecUQkDlz0s2KdE
-	 MxFcAFCcRzyv4grVDeOM7FKRBOEGhd6Lu95euU3Wcb/GPpcmxz8x8ZyjLrVcM1ejzZ
-	 oDdg/ArSsF8CtMm/PAHEU6TFuyEN77M41MEVbym+gfb/PW9HO2On4NgQ0NPG+LpELS
-	 mrxx0r2IezUHw==
-Message-ID: <sashiko-outbox-268346@kernel.org>
+	b=ImC72V7Rci4j1pzmdjYVY6KseofY9ITQADU28ShXw+x1HSzBiG4MHANBBKHaAwOA/
+	 0TgQDTLaX1xvdLSCgPsCUKzz0hS0YWEEwi8wTM4jN/Eh29z5nMbaijJDzqAwJWYpQd
+	 TwM/s/61k1NfCx9mz2Az1LXd9nBjVaRMb8CE7bmrohFbynZEtjg+oXpvicF31dRj20
+	 Mhtmpg/pJS7Lz5KyIzTI77pGJTryuTbvFyzUjzsAoSyTe+YGmYDKUSpNN2WusIovqj
+	 ex0K3pLeaVxa62O1Mk2tk+/Ffev8GJqdwVReKPOp7fBkRxTx3KG7QN5YjykETD4upn
+	 TfTwFeUPavr8g==
+Message-ID: <sashiko-outbox-268347@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 3/4] rtc: pcf8525: Add watchdog support
+Subject: Re: [PATCH v25 1/8] coresight: core: refactor ctcu_get_active_port
+ and make it generic
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261214104116.8216-4-shivprakash.gupta@nxp.com>
-References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
- <20261214104116.8216-4-shivprakash.gupta@nxp.com>
+To: "Jie Gan" <jie.gan@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-1-3b2a3b132149@oss.qualcomm.com>
+References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
+ <20261214-enable-byte-cntr-for-ctcu-v25-1-3b2a3b132149@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,103 +61,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:55:03 +0000
+Date: Mon, 14 Dec 2026 10:55:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] rtc: pcf8525: spurious watchdog IRQ on resume in
-  pcf8525_wdt_restore()
-- [Medium] rtc: pcf8525: premature watchdog registration in
-  pcf8525_probe()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] coresight: commit message omits NULL-deref and bounds-check bug
+  fixes
 --
 
-commit 45e34404a00e7ee5458543967fa83c9d2593cf2d
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+commit 62d1169fd2c5205b631ac33ead4e4085237278ad
+Author: Jie Gan <jie.gan@oss.qualcomm.com>
 
-rtc: pcf8525: Add watchdog support
+> coresight: core: refactor ctcu_get_active_port and make it generic
+>
+> Remove ctcu_get_active_port from CTCU module and add it to the core
+> framework.
+>
+> The port number is crucial for the CTCU device to identify which ETR
+> it serves. With the port number we can correctly get required parameters
+> of the CTCU device in TMC module.
+>
+> Reviewed-by: Mike Leach <mike.leach@arm.com>
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 
-This commit adds optional alarm-only watchdog support to the NXP PCF8525
-RTC driver using the INTB interrupt pin and a 1/4 Hz counter, keeping the
-counter running across suspend while masking INTB.
+[Severity: Low]
+Should the commit message mention the two bug fixes bundled with this
+refactor, or should they be split into a separate fix commit?
 
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> index 2075f44d6820c..4b975ea54ac08 100644
-> --- a/drivers/rtc/rtc-pcf8525.c
-> +++ b/drivers/rtc/rtc-pcf8525.c
+coresight_get_in_port() adds a NULL check on pdata->in_conns[i] before
+dereferencing src_dev, avoiding a NULL pointer dereference when
+coresight_remove_conns() leaves sparse entries.
 
-[ ... ]
+ctcu_set_etr_traceid() also adds a port_num >=3D ETR_MAX_NUM check before
+__ctcu_set_etr_traceid(), preventing out-of-bounds indexing into
+drvdata->atid_offset[] and drvdata->traceid_refcnt[].
 
-> +/* Re-enable the output of a running watchdog; never stop it. */
-> +static int pcf8525_wdt_restore(struct pcf8525 *pcf8525)
-> +{
-> +	struct regmap *regmap =3D pcf8525->regmap;
-> +	int ret, route_ret;
-> +
-> +	lockdep_assert_held(&pcf8525->io_lock);
-> +
-> +	pcf8525->wdt_rearm_pending =3D true;
-> +
-> +	ret =3D pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_WDTF, 0);
-> +	if (!ret)
-> +		ret =3D pcf8525_wdt_reload(&pcf8525->wdd);
-> +	if (!ret)
-> +		ret =3D regmap_set_bits(regmap, PCF8525_REG_WD_CTL,
-> +				      PCF8525_WD_CTL_WD_CD);
-> +
-> +	route_ret =3D regmap_clear_bits(regmap, PCF8525_REG_INTB_MASK1,
-> +				      PCF8525_MASK1_WD_CD);
-> +	if (!ret)
-> +		ret =3D route_ret;
-> +	if (!ret)
-> +		pcf8525->wdt_rearm_pending =3D false;
-> +
-> +	return ret;
-> +}
+Describing these changes or splitting them out with:
 
-[Severity: Medium]
-Can pcf8525_wdt_restore() trigger a spurious watchdog expiration interrupt
-on resume?
+  Fixes: f78d206f3d73 ("Coresight: Add Coresight TMC Control Unit driver")
 
-pcf8525_suspend() masks INTB while leaving the counter running, and this
-clears PCF8525_CTRL2_WDTF before pcf8525_wdt_reload() writes WD_VAL.  If
-the counter ticks from 2 to 1 in between, hardware re-latches WDTF, and
-unmasking INTB_MASK1 then fires a spurious IRQ on enable_irq().
-
-If pcf8525_update_ctrl2() fails while WDTF is latched from suspend,
-regmap_clear_bits() also unmasks PCF8525_REG_INTB_MASK1 unconditionally
-instead of leaving INTB masked until the next keepalive retries.
-
-Reloading WD_VAL (with WD_CD set) before clearing WDTF, and unmasking
-INTB_MASK1 only on success, avoids both cases.
-
-[ ... ]
-
-> @@ -1050,6 +1449,10 @@ static int pcf8525_probe(struct i2c_client *client)
->  	if (ret)
->  		return ret;
-> =20
-> +	ret =3D pcf8525_watchdog_init(dev, pcf8525);
-> +	if (ret)
-> +		return ret;
-> +
->  	/* Wakeup must be set up before registering so wakealarm is exposed. */
->  	ret =3D pcf8525_init_wakeup(client, irq, wakeup);
->  	if (ret)
-
-[Severity: Medium]
-Should pcf8525_watchdog_init() run at the end of pcf8525_probe(), after
-pcf8525_unmask_irqs_inta()?
-
-Calling it here clears PCF8525_CLKOUT_CLKOE and exposes /dev/watchdogN
-before fallible or deferrable steps such as pcf8525_init_wakeup() and
-devm_rtc_register_device().  If a later step fails or returns
--EPROBE_DEFER, CLKOUT stays disabled.
-
-With CONFIG_WATCHDOG_NOWAYOUT, if userspace opens /dev/watchdogN before
-probe fails, devm_watchdog_unregister_device() cannot stop the counter.
-pcf8525_wdt_cleanup() then skips masking PCF8525_REG_INTB_MASK1, leaving
-the watchdog running and routed to INTB after irq_intb is freed.
+would keep them visible to reviewers and stable backport selection.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
--1-shivprakash.gupta@nxp.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-enable-byt=
+e-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com?part=3D1
