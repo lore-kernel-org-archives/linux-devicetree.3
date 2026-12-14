@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268752;
-	b=K4Q6EPaqR+ZebP/HQGNcwqsG/E7cp+5mvONh/TXt6Us/VF6Zs4h/kfLvTz3fWsFyttUC
-	 bb2P0tZN5lVaSfOXSlZlmOcOapI3nFe+0qxdffiAPvIOpDsI1q66fgdiIoGPD+trcvtxi
-	 kwwWgwnKVyWre6/MhzyiR4oXt07O3ZccpkquNK4z1cZp9tVcfyFfjxOERbbKeWqH6UcOE
-	 szWsmtBotx255J35v+Zs1X5xah1d7Z86uO7gJRh5wb8bcXEqe4OAL5s0ZYuYbdLkl62g1
-	 9UlLdRIevm7KahQ/aWVpYuav6lPkNJp73qOTteJDca4+wyjU36kZ1HaOul2Gmy4a6nA==
+	t=1797268924;
+	b=XRAELkrh+XMCLD8WKs0x1oLa7nH06b2YigcCdwDTjn4fpRRCe+ZhMyW5zMn2ZdFaYBHP
+	 anBIHOf8aYd1IHDRXDPTe3t22Qqbb6c9CjkmC++Fo5AIjTCy0MdFvApFNzteVn5HY3baT
+	 e2OE/KRgi6/h7MZnIBEkj4pttQ9y2RwXrjU85baKPm/zMun59JWMNgdDUzZTFKae54NVf
+	 TvRQW7wJ1ICvLNCbZTMgl2JNsLu5D82forEqUT37htuglDml2CaUqC0PpICrUkbeSJ1Od
+	 s+wavy4rlSbEUXUxkVdZkABwk59hZRRnLXZlN2bVIr51Kp6cko2UnisOfJFVWyCNkfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268752;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=Rjk7wo87y6S0076R3Pv0yIvl2bCpr69jKRaRWFDQRTY=;
-	b=f7vYgTZvKAFgMH9jFxCcY8yjFtkAa59kKbDY8jcZnB5g7zFWelPgOsBxrGWcmeJDEXU8
-	 z4nOrjnppEhQpcsDhQds9kqAKbM1HxfsuOUK5l8zNil4wvx+5bbrdaAGomQIfLADXnFvN
-	 2gW9BsEE3NmMdxcFh+MJu5dEH4nIiYRFJvJzfdTFy3C1HuQ1H+pypRGrdshmskJOm2R5t
-	 vI5WGLWHh+YkhOSJvWRTrPyKVwQbkOV7oleYLry3WiPu871n135MAkAa2Wqs76puLpZn8
-	 U2+f/V3VbzK1JiwZ/QSkADq+gyH9X7wuKIFr6PeIbkFQne6eN16nJJcRWqC2iwbY0Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268924;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=4EKitWmUnu+mMQZe535drUA430ZYXy4TtmF+t6yv34o=;
+	b=pozuU1o2tgBQZ7YUywgTAm9XsyEOhX85kXO5UN3fyFtaYkJG5aDyrTRk98OCjwRVjeUz
+	 QcPEhgDfzfWVxCK33KYogIf9t70tMAGrP7pesijiGc3u1bzzZSFeI1wH6ueOaDEVina6f
+	 ALrlMG2zxqINVEZIXhwISb1GEquwGCgw3awPaY3Z4NH5XjEUn05DlK/zhj4F7mt+8ZbYE
+	 CMzGvfLLWQEKnzrlXEUBYFus7oGS8Jri/VeK8fQBGXaI0FvO+ZrHn2vepcnZhXlSBfbtm
+	 uSUgE+ELP+sOd224/VrhqSbkDaDTR87GlfbCA0WuRWxOH9B5ZrPVmxIYWawGDOaKgJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HhwfkNI6;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dClQRVGY;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E5060A2603
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E5060A2603
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B3E606A31D;
+	Mon, 14 Dec 2026 17:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HhwfkNI6
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 7B39D4E419B3;
-	Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3F36060223;
-	Mon, 14 Dec 2026 17:19:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 441DF103C1BE6;
-	Mon, 14 Dec 2026 18:19:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797268747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Rjk7wo87y6S0076R3Pv0yIvl2bCpr69jKRaRWFDQRTY=;
-	b=HhwfkNI63KqVDjs4HPHeDenYmWt+xvE+v8qhuW9uciuyven+FfPpXLbW38RW+3lHSBdyUx
-	HsSyEQzFWaC5usLgN1PXMgTppmmQHSImf/V25OMFPtM8Qb62YiZzDJSV6Zh/dlN9UgI7aB
-	VOamtRJgKF1HmozIyG8IKLg4yMDP7FOxFf0L/0GMVv0KsPhI2/XIQA5QzXm7wb/aGQ7J1y
-	7BppY1aYCDZA3z/KlGNCNcXVFURYzWydTIFIILhcjXxqZpIVUgbJ4qLm6vy2pKc3KYDyt+
-	peiGgR9FCxFxdcvY27kWsFx+Am06pZEqAUS9GQSWDGMuc+NexGjccu9toErBqg==
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dClQRVGY
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jp6Rq3QPDzMlFg;
+	Mon, 14 Dec 2026 18:21:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797268919;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4EKitWmUnu+mMQZe535drUA430ZYXy4TtmF+t6yv34o=;
+	b=dClQRVGYdcHzDof/w4u2Yk/Ba65nOjHHbovb8ucUvv3XGaT50gsR7y7Q4MVqHI2fhNXGfp
+	qCmnvCNOHzZyzVyETveq+Ynic17SCObNliZS82M689li4IeWbll5VrOM8CououiWm4ackN
+	wgmmtTfYUvILT5QHrM7/uXhOVwZVLN4tDEGwSME9knLklE5ps7KQvAiYnXQKaTVTW5GmTh
+	lB6DF98irVEWujzg08nKLr0uGph7pOUBhxjUshRSt59QYgNi3jaZe39G18W/5r41EVmiVp
+	i99bB9JdStBrrp3PjPl2/++d9nxFQiAzfNG9m04Mg1hw8TbMXeNdRycRJCJZEg==
+Message-ID: <ff13bf73-f775-4084-9aaa-e8d2a35b6d2e@mailbox.org>
+Date: Mon, 14 Dec 2026 18:21:56 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,122 +62,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce
+ IRQ with AER IRQ on R-Car Gen5
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Rob Herring <robh@kernel.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+References: <20261214164511.GA2436152@bhelgaas>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <20261214164511.GA2436152@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
- two-lane configuration
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
-References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
- <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
- <sashiko-outbox-256926@kernel.org>
- <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
-Date: Mon, 14 Dec 2026 18:19:04 +0100
-Message-Id: <179726874485.265576.1906484425266749163.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-MBO-RS-META: u3wqfdztsxs4bcb4uqq4yemka8tf3buq
+X-MBO-RS-ID: 8c13bb1b23ac94fa22c
 
-Hi Köry,
+On 12/14/26 5:45 PM, Bjorn Helgaas wrote:
+> On Sat, Dec 12, 2026 at 07:02:59PM +0100, Marek Vasut wrote:
+>> On 11/5/26 5:38 PM, Marek Vasut wrote:
+>>
+>> Hello one more time,
+>>
+>>>> On Mon, 26 Oct 2026 23:44:18 +0100, Marek Vasut wrote:
+>>>>> dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
+>>>>> AER IRQ on R-Car Gen5
+>>>>
+>>>> Applied, thanks!
+>>>>
+>>>> [1/1] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
+>>>> AER IRQ on R-Car Gen5
+>>>>         commit: d0373ae3a85d8bfe3f2e96f2d8acd2774b079660
+>>>
+>>> Can you please make sure this lands in 7.4, so the bindings in 7.4 won't
+>>> be divergent ?
+>>
+>> I am a bit worried this didn't make it into 7.4 . Is there still a chance to
+>> include it in 7.4 ?
+> 
+> Yes.  It looks like maybe your request to put it in v7.4 didn't make
+> it to the mailing list?
 
-On 2026-12-09 10:29:38+01:00, Kory Maincent wrote:
-> On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
->
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
-> >    2-lane panels to 4
-> > - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
-> >    in probe
-> > --
-> >
-> > commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
-> > Author: Kory Maincent <kory.maincent@bootlin.com>
-> >
-> > drm/panel: ilitek-ili9881c: Add support for two-lane configuration
-> >
-> > This commit adds two-lane DSI support to the ILI9881C panel driver by
-> > programming page 1 register 0xB7 when configured for two lanes, and reads
-> > the lane count from the remote endpoint's data-lanes property with the
-> > panel descriptor as a fallback.
-> >
-> >
-> > [ ... ]
-> >
-> >
-> > [Severity: Medium]
-> > Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
-> >
-> > drm_of_get_data_lanes_count_remote() only returns 3 when the remote
-> > endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
-> > back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
-> > -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
-> >
-> > Also, since port and data-lanes are optional in the binding, valid device
-> > trees that omit them will log "No or wrong devicetree lanes number" on
-> > every boot.
->
-> Yes but either we report nothing if there is something wrong, or we
-> report it every times it's not described. There is no way to differ
-> between no data-lanes property or a wrong one.
+Hmmmmm, odd, I also don't see it in lore.
 
-We shouldn't all of a sudden start logging something when the property is
-missing, which was silent so far. And there are ways to differentiate
-missing-property from invalid-value, just not from the
-drm_of_get_data_lanes_count_remote() API. Unless another API does that,
-you'd have to check for property existence and correctness separately.
+I also cannot find the aforementioned commit 
+d0373ae3a85d8bfe3f2e96f2d8acd2774b079660 in pci.git , but maybe that was 
+some intermediate commit . I do see it in next as commit 2fcb7513361b 
+("dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with AER IRQ 
+on R-Car Gen5") .
 
-Also a probe should be silent in the "probe OK" cases, so dev_info() should
-be used rarely.
+> I'd like to tweak the commit log to connect it more directly with
+> 5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
+> PCIe4 compatible") to help explain to non-R-Car experts why it's
+> important for v7.4.  For example, something like this?
+> 
+>    dt-bindings: PCI: rcar-gen4-pci-host: Fix R-Car X5H PCIe4 interrupt-names
+> 
+>    5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
+>    PCIe4 compatible") added a new renesas,rcar-gen5-pcie4 'compatible'
+>    that inherited the (msi, dma, sft_ce, app) interrupt-names used by
+>    existing PCIe hosts.
+> 
+>    But renesas,rcar-gen5-pcie4 does not have a dedicated sft_ce IRQ and
+>    does have a dedicated AER interrupt.
+> 
+>    Correct this so the (msi, dma, sft_ce, app) interrupt-names apply
+>    only to renesas,rcar-gen4-pcie, and add (msi, dma, app, aer)
+>    interrupt-names to renesas,rcar-gen5-pcie4 (e.g., X5H).
 
-I think the right thing to do here is:
-
-  if (property not present)
-      use ctx->desc->lanes
-  else if (property value absent or illegal)
-      log an error, use ctx->desc->lanes (*)
-  else if (property value > ctx->desc->lanes)
-      log an error, use ctx->desc->lanes (*)
-  else
-      use property value
-
-(*) in principle here we should dev_err() and return an error; but if there
-    are dts files around with such values, that would create a probe
-    regression; I think it would be OK if all in-tree dts are legal, though
-
-Unrelated to your patch, but out of a quick look I think the
-drm_of_get_data_lanes_count_remote() kdoc is wrong. It says [0]:
-
-  | * Return:
-  | * * min..max - positive integer count of "data-lanes" elements
-  | * * -EINVAL - the "data-lanes" property is unsupported
-  | * * -ENODEV - the "data-lanes" property is missing
-
-But it actually returns -EINVAL if the property is missing, via
-drm_of_get_data_lanes_count -> of_property_count_u32_elems [1].
-
-Can you double check whether I'm correct, and if I am send a patch fixing
-the kdoc?
-
-[0] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/drm_of.c#L548-L551
-[1] https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/of.h#L1240-L1241
-
->
-> >> +	} else {
-> >
-> > [Severity: Medium]
-> > Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
->
-> Yes, but I think the devicetree should prevail on the driver config.
-> As data-lanes parameter devicetree was not parsed until now I don't
-> think will be a lots of it in the devicetree.
-
-If the dts declares more lanes than the driver claims as supported, it
-looks like either a bug in the dts or in the driver. So, as said above,
-either erroring out or at least logging an error would be the right thing
-to do.
-
-Luca
-
+Please do, thank you.
