@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287858;
-	b=fwx29xx0xfw5ZpNjwItDDvwAif8g43R2NL/cFYvRVmnWdemvQbyKTcxhgwHwr8Eu3udG
-	 XrnDfvXiqLgJGHRddZYMyPas9JkPkSEVvv4eHFQh+h1b2SughuZvGOu31iVlreMBLGKi6
-	 +Oqj4sqigmLsKc64bZv3G7/0uQWhTFCg5C0fqgIuwVUmS6E5gMzIs9doKi7rzu5H3o5M5
-	 OFGGL0aR0YMdwHL8XXPei6vqtM89Dk/pJdEZkleGmBx4Vksy1SUnM8cqHS0BLsLqj5pOr
-	 9W4yI5AEHXixmnHRwqkejcdDRFXfrNMSL0ibkp7Gual1CCsy7wTY8ngTG9byU2Plwfg==
+	t=1797287984;
+	b=TsXGipL8KogqLApem8cmX93XDSwB9elt6ya1ZVtlf1QSY8bRudGL54afvje/JpnmWezp
+	 FNSBCORKdyzE0umCZtr7n29ngpCxC6HWcq0P67gnVLawy+3UByIlfzeqyAQv4b6y4kH+H
+	 o589cBWIyQrKIIEiuy67QfMlcf5+mvqiUlV4mmegqrRtOgUhJOTbizc0JkZtTQFqFcY8s
+	 5TVYepwNlKO/kLwFMscEGRFl1nZQG8iKtJzaFNgrKae9vDD228iDQIJmj/CnF9//RyoMZ
+	 xHf5/AA754UJur+oB7CQmMAdlJe6HnhWtYZZEum4yKUt5r9BwkPl4S4RLDDriK7YFpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287984;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=x+Irbk9r5v6zcG2X8BuXCgHnKDItuSVM9kSGkTgW1iM=;
-	b=w4O93l6SLk3fIwtkb1ptu396OnDh47W6CalOvQkjoiheiBeq07ZaFHamjtWPZRsOXttM
-	 IWSscXaPm1JTmvMvvxoT8/zndh6VqgIqVpBiNdi1kJT7Iqzg07scSygwjlJEOLI7gH7PR
-	 0JYxcDgN+QIf7GXFOMcitdkQ0BVgrltjVMKTOEpbEhgcRRAgB8cy6KP1gQPh2xPDewF9v
-	 scKlpOlM/2/801QtkiNZvhHoW0AlmXztfNcV9HXljnMp/9Aicr78XyWTn2D4v0yMXxGA5
-	 Nq0hdyqvo4ExroaAQB4jGms/l06G2T0lU7VP2iKcPc16JN+pCFty9+EEWU0JwFVnXyQ==
+	bh=ImCv3ieFfuKTWlkX0frMHQ9EOSkjsnP4BDlW+v+lI/E=;
+	b=Py6rnM8mK2KAn665p/QVWCS3RCWHlTG+y8IlxmLot6dn2wjs4uhQZiKcODLzhD7KCJDC
+	 Ik/vd5R2wL+ZXQRuiAOWuiamKIKjL3nWXO54St1sE5cn8clUiHl8RrahFxFFj3oTrt8sV
+	 NEIREJYEuGZPPVkN41lqz/BdWZA+oNnRes9nf4I608xk7b38dXVIc6BFHGa0tdNf3zlMc
+	 9d8p1DVDUqhvQTnC1Mml8WdRFWiFFjQXEbpV+1khEKOi/Z+Uqwy26K1NH6cBvmW0gmdIY
+	 ji2oBLKpH+13h39quh8Q3xpORx38fk8avIsizh7TuUnDufiJF+84gQl/lauvnnjJL5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggwjPu/p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ptMJmF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B43606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 22:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3223606A31F
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 22:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggwjPu/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2DF1F01564;
-	Mon, 14 Dec 2026 22:37:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8ptMJmF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559EA1F00936;
+	Mon, 14 Dec 2026 22:39:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287857;
-	bh=x+Irbk9r5v6zcG2X8BuXCgHnKDItuSVM9kSGkTgW1iM=;
+	s=k20260515; t=1797287984;
+	bh=ImCv3ieFfuKTWlkX0frMHQ9EOSkjsnP4BDlW+v+lI/E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ggwjPu/pN72Ufu4UCipzDHQNqzOaW8IUKUV5d21DDow4FTzmBsQkKoMNJqyiBzUAR
-	 zypd+HFfZ2GVIqguxIDFoQWI5nbqr81mTtQiEv/v0sbiw7i/DDLaGq1xMuxt1gVt4L
-	 8ymKlb3MYnQz4peItGtG99LtJ/x15o9BXYkvnUAq6AaKni9Qw6OoPGqkLGlj2vhdUJ
-	 C1VRKxM2vYPZEHsJcEiawJhTPIGiQEY4bVOwpE03tzOKD8C9clROzbJdCZ4saq3uNh
-	 3pRRZcXFQ8WaFaSJmr1H6zAWMMU5cmixz2MbD9kEuucMclI+mA0USAFp+eh+473ijD
-	 YyGb4hMyBTclA==
-Message-ID: <sashiko-outbox-269552@kernel.org>
+	b=D8ptMJmFwmyPMGM/iN4e2OPIKppW13UFoOjvg6wtRKfI/heFrMXVb6gTTh+GYQkeA
+	 98t35G7rkcWVy9SeOSxKfOAXd0l8+8dO7I7nx2IS75ClIfeNXSBuMbjrEErxAC5oM0
+	 Qhdn7vSW4W57EEx7CgrEm5pXoeeStGFkRGqIiNVRkWpv3kC54VwpLp+OkuM3ht3RpS
+	 tEhv0guYT5J3DT5XvuSSXergvzSmHSh4ZSAnZgKzF9lzBEi2ARfJ32+lKrSuqi/I9g
+	 8QovjNDU2qnmKkZpoCD5waWLy95ecTJXZhNNTnJk8rAemWXtbHCXeB5VoMKSEX5POW
+	 UfD+biFhiI28w==
+Message-ID: <sashiko-outbox-269562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] arm64: dts: qcom: maili-mtp: enable audio
- playback and capture
+Subject: Re: [PATCH v2 1/4] arm64: dts: qcom: hawi: add LPASS audio
+ subsystem nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Prasad Kumpatla" <prasad.kumpatla@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214222601.1920473-5-prasad.kumpatla@oss.qualcomm.com>
+In-Reply-To: <20261214222601.1920473-2-prasad.kumpatla@oss.qualcomm.com>
 References: <20261214222601.1920473-1-prasad.kumpatla@oss.qualcomm.com>
- <20261214222601.1920473-5-prasad.kumpatla@oss.qualcomm.com>
+ <20261214222601.1920473-2-prasad.kumpatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,117 +61,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:37:37 +0000
+Date: Mon, 14 Dec 2026 22:39:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: maili-mtp commit message contradicts board
-  and VDD_PX rail
-- [Medium] arm64: dts: qcom: wsa-playback-dai-link cpu uses rx-mask for
-  AIF_TDM_RX_1
-- [Low] arm64: dts: qcom: q6apmbedai dai@40 unit-address mismatches
-  AIF_TDM_RX_1
+- [Medium] arm64: dts: qcom: hawi: swr2 wakeup IRQ bypasses PDC
+  interrupt controller
+- [Low] arm64: dts: qcom: hawi: use generic clock-controller name for
+  lpass_va_csr
+- [Low] arm64: dts: qcom: hawi: keep soc@0 LPASS nodes sorted by unit
+  address
+- [Low] arm64: dts: qcom: hawi: drop deprecated din/dout-ports on swr1
+  and swr2
 --
 
-commit 46bea8e6fbc280d5d5336eb6a37c6bbcd2315db6
+commit d821962a11fd29176b6d28e38843a0cdc54dabc5
 Author: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-> arm64: dts: qcom: maili-mtp: enable audio playback and capture
->
-> Wire up the audio use cases on the Maili MTP board on top of the LPASS
-> nodes added to the SoC dtsi, mirroring the Maili QRD board.
->
-> Add the sound card with the TDM playback, WCD playback/capture and VA
-> DMIC capture DAI links and the associated audio routing. Describe the
-> WCD9395 codec, enable the RX and TX SoundWire controllers with their
-> WCD RX/TX satellite ports, and add the WSA8855 speaker amplifier on
-> i2c3. Configure the VA macro DMIC supply and the required TLMM pin
-> states (WCD reset, WSA IRQ, WSA shutdown).
->
-> The MTP and QRD boards share the same SoC and PMIC rails, so the same
-> regulators (vreg_l2d_1p8, vreg_l4g_1p2, vreg_l15b_1p8, vreg_bob1,
-> vreg_l1g_1p2, vreg_l10b_1p8) and the pmh0110_f_e0_gpios speaker
-> shutdown GPIO from the shared pmh0110-kaanapali.dtsi apply unchanged.
->
-> Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+arm64: dts: qcom: hawi: add LPASS audio subsystem nodes
 
-[Severity: Medium]
-Does this commit message match the patch and the Maili MTP hardware?
+This commit adds the LPASS audio subsystem device tree nodes for Hawi,
+including GPR (q6apm and q6prm), RX/TX/VA macro codecs, SoundWire
+controllers, VA CSR clock provider, and LPI TLMM pinctrl.
 
-There is no Maili QRD devicetree in the tree, and the patch never uses
-vreg_l1g_1p2 for audio; instead, wcd939x sets vdd-px-supply to
-vreg_l3f_1p2 (1.2V-2.0V).  Which 1.2V rail physically supplies WCD9395
-VDD_PX on Maili MTP?
-
-The second paragraph also describes WSA shutdown as a TLMM pin state,
-whereas wsa885x_spkr_sd_n is defined under pmh0110_f_e0_gpios.
-
-> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
-/qcom/maili-mtp.dts
-> index a5d6f4107290b..7c5bee318d5c8 100644
-> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
+> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
+m/hawi.dtsi
+> index 77d704fa6cf74..d70d8dc0c8a0b 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
 
 [ ... ]
 
-> @@ -126,6 +156,94 @@ pmic_glink_dp_out: endpoint {
-> +		wsa-playback-dai-link {
-> +			link-name =3D "WSA Playback";
-> +
-> +			codec {
-> +				sound-dai =3D <&wsa885x>;
-> +				dai-tdm-slot-num =3D <2>;
-> +				dai-tdm-slot-width =3D <32>;
-> +				dai-tdm-slot-rx-mask =3D <1 1>;
-> +			};
-> +
-> +			cpu {
-> +				sound-dai =3D <&q6apmbedai AIF_TDM_RX_1>;
-> +				dai-tdm-slot-num =3D <2>;
-> +				dai-tdm-slot-width =3D <32>;
-> +				dai-tdm-slot-rx-mask =3D <1 1>;
-> +			};
-
-[Severity: Medium]
-Should the cpu subnode use dai-tdm-slot-tx-mask instead of
-dai-tdm-slot-rx-mask?
-
-AIF_TDM_RX_1 is 181 (odd), and both q6tdm_set_tdm_slot() and
-sc8280xp_be_hw_params_fixup() select the slot mask with:
-
-sound/soc/qcom/qdsp6/q6apm-lpass-dais.c:q6tdm_set_tdm_slot() {
-	...
-	case AIF_TDM_RX_0 ... AIF_TDM_TX_12:
-		slot_mask =3D (dai->id & 0x1) ? tx_mask : rx_mask;
-	...
-}
-
-With dai-tdm-slot-tx-mask unset, tx_mask is 0 and the DT slot mask is
-discarded.  q6tdm_set_tdm_slot() stores cfg->slot_mask =3D 0 (falling back
-to topology module->slot_mask in audioreach_audio_if_set_media_format())
-and sc8280xp_be_hw_params_fixup() skips deriving channels from DT.
+> @@ -3850,6 +3852,316 @@ compute-cb@8 {
 
 [ ... ]
 
-> @@ -953,6 +1113,15 @@ &pon_resin {
->  	status =3D "okay";
->  };
-> =20
-> +&q6apmbedai {
-> +	dai@40 {
-> +		reg =3D <AIF_TDM_RX_1>;
-> +		clocks =3D <&q6prmcc LPASS_CLK_ID_QAIF_IF1_IBIT
-> +			  LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
-> +		clock-names =3D "bclk";
-> +	};
-> +};
+> +		swr1: soundwire@72d0000 {
+
+[ ... ]
+
+> +			qcom,din-ports =3D <1>;
+> +			qcom,dout-ports =3D <11>;
 
 [Severity: Low]
-Should this node be named dai@b5 instead of dai@40?
+Can qcom,din-ports and qcom,dout-ports be dropped from swr1 and swr2?
 
-AIF_TDM_RX_1 is defined as 181 (0xb5) in qcom,q6dsp-lpass-ports.h, so
-dai@40 triggers a dtc W=3D1 and dtbs_check unit_address_vs_reg warning.
+Both properties are marked deprecated in
+Documentation/devicetree/bindings/soundwire/qcom,soundwire.yaml, and
+qcom_swrm_get_port_config() already reads the port counts from
+SWRM_COMP_PARAMS.
+
+[ ... ]
+
+> +		swr2: soundwire@7e90000 {
+
+[Severity: Low]
+Should swr2 (soundwire@7e90000) through lpass_tlmm (pinctrl@7f60000) be
+placed after lpass_lpicx_noc (interconnect@7c20000)?
+
+The other soc@0 child nodes in hawi.dtsi are sorted in ascending order by
+unit address, and these four nodes currently sit before the lower-addressed
+lpass_lpiaon_noc (0x7c00000) and lpass_lpicx_noc (0x7c20000) nodes.
+
+> +			compatible =3D "qcom,soundwire-v3.1.0";
+> +			reg =3D <0x0 0x7e90000 0x0 0x10000>;
+> +			interrupts =3D <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
+> +			interrupt-names =3D "core", "wakeup";
+
+[Severity: Medium]
+Should the swr2 wakeup interrupt be routed through &pdc instead of directly
+to &intc?
+
+In hawi.dtsi, pdc maps pins 0..195 to GIC_SPI 256..451 via qcom,pdc-ranges,
+putting GIC_SPI 296 on PDC pin 40.  During boot, pdc_setup_pin_mapping()
+disables every pin in qcom,pdc-ranges, so bypassing &pdc leaves PDC pin 40
+disabled.
+
+When swr2 autosuspends in swrm_runtime_suspend(), enable_irq(ctrl->wake_irq)
+would arm PDC pin 40 via qcom_pdc_gic_enable().  Without it, in-band
+SoundWire wakeups cannot wake the APSS once it enters deep domain idle
+(domain_ss3) and the GIC is off.
+
+Switching to interrupts-extended with <&intc GIC_SPI 272 IRQ_TYPE_LEVEL_HIG=
+H>
+and <&pdc 40 IRQ_TYPE_LEVEL_HIGH> would route the wakeup IRQ through PDC.
+
+[ ... ]
+
+> +		lpass_va_csr: va-csr@7ee0000 {
+> +			compatible =3D "qcom,hawi-lpass-va-csr";
+> +			reg =3D <0x0 0x07ee0000 0x0 0xe000>;
+> +			clocks =3D <&q6prmcc LPASS_HW_LPR_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+> +				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
+> +			clock-names =3D "lpr",
+> +				      "audio";
+> +			#clock-cells =3D <0>;
+> +		};
+
+[Severity: Low]
+Should this node use the generic name clock-controller@7ee0000 instead of
+va-csr@7ee0000?
+
+Devicetree conventions expect generic node names for clock providers, which
+also matches the example in
+Documentation/devicetree/bindings/clock/qcom,hawi-lpass-va-csr.yaml and the
+other clock-controller nodes in hawi.dtsi.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214222601.1920=
-473-1-prasad.kumpatla@oss.qualcomm.com?part=3D4
+473-1-prasad.kumpatla@oss.qualcomm.com?part=3D1
