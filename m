@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247188;
-	b=hZV2bI5IA6DQRE769iT7eQvVN8BCQRcMXu0dy7PT378zRHxh+6vxQu8CoHRHPzW9ui9g
-	 NQ04sodemcEnt+nViQwFgGbmGX6W0TGIxiKr++XKDa9WFiWJlB/8OrGgU6apMjRHRxgOI
-	 rOcqmSAf94fWP+zVsQOIXc5XJ+R0B68Y7CIlS+Ypnyd89/aI9NzVi3VJBWiaKD4oqL96R
-	 MVRk8hte4YqsvVtpXpdHLg3TwUzedJxbnywesEB5kuZWONP9xWR0VEwHBDQYtKHvKxwim
-	 cvGLsLJW5aqHIUYxA5GAWVONfJEeLTGT8IhYorsqBTDaLZ2NGXy6mKT9ULtpB9Bf/+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247188;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sriuNvNA92wF7JnRaOs1J/PgMRMilIdXnLvJ7Bi/2F0=;
-	b=nWbzj+DP4/ajPHappCkKMWQe3plFHbNkNiCoJliv+61OMqIHoqcMh86i/fHjfPXby7aK
-	 yjftWT/715NxOkaxDhU+y1xb8tU9BZlzla21CvxjF0fU0xwnVdl0pPXNp8WHfI0A3ubkL
-	 eoC2x1c6y3bWrHtvxKST5dSYRj4HRE9dbinNopLrOqYHQ6uStRDFFJeQjX+JZKydkRqnv
-	 VzIf2QE5viVTMuzgXgr6aZLIhhbGdjf7d1jA/fr58JcULrlbxEVZ3doU2TBJndZ9h3Hie
-	 m4OM0C3HElN1UCkpHqWAx5Z/MC/EZ7XJnyib+taALvcXkDmCM+4wLpLL5l/jIxKaOOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBSAbA5B;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797247216;
+	b=se6H8VR90mVxZRgFkfeQr0iMljAwQDTJ49L0ytPE6y8bOXxZQZQLebicOKvscyzR3ctR
+	 zdYmPKfACDtHd9w1VBUJDHGrdYdUqqPy3zYiIUIA4HGOiw0ZMqpFQ8yJ0tcKUGuZKnqiz
+	 i/gTIHxjV9Tz/S8SiX2FFPYoQzYdpK7ae/x+3r0OFoHX22AI1FiHcOrWJWvFyl9dgPYMu
+	 AOr0IHbab9ovIhPzO1k917Rw3/89gK15pemRQisWs+aH50vLy15Po1TWfNVSyQN/p4yPJ
+	 eb9chGNWvMgIOoUd94WBk91rjxZgWhFxuIbD2106rEy8QRCuEAbOrgCw9wb3GdjPMGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247216;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	b=NMQFdw2UaiedRh8E96GCuAETtbkafRYjy1LyVY3qAYdXcPaKxhv9aT4crOV8hhOrB7a6
+	 IZpj3gTkz30GCPzbUQp7bG9OfU/7uYWgm2LZMCP7sTrILjtogtMvdtY0sgzDgX62L3xbe
+	 jVtK2SnC1op3U03a6vSr4YZWHrC6f+ZBZTcirHPM/ry9X9lpQ7JgIszBnNWrSxxyVWvg7
+	 DvwT837QfDveeVvTrqyO9lPfddWoTWIFDwW1KzmSUBzpZkKy+57IUmCfce0qNj4JAK4JG
+	 bZpGmG9vohWwU7xajzj1H9jrbgtVLf0uxEqgA84rprnANVAx0UrQ00cgluLXeBBO7RA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXI11Iz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8B1606A33B;
-	Mon, 14 Dec 2026 11:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA841606A6A7;
+	Mon, 14 Dec 2026 11:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBSAbA5B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47DEC1F01564;
-	Mon, 14 Dec 2026 11:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXI11Iz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797247216;
+	b=I0lRqsjYboyT+fcIdmtsTCcPAvDFVOHGP7NfgHXXt1iVBBUojM1HeXZWWOYptsLC0EYj
+	 9OyRrycXExHgq+ALoqi5+WcEPHGfCJwHzNI3tQ/sdUgkEgs5UDA9nhsJvvs9PsYai3LUS
+	 EFQPwSgtLhX+XH89NJDMPBYmHuopmO2akb7T0XvX4Z4mo1wJnHvzWsbvxaiwVGOmRl3p7
+	 cOYyjEPYhkWP5uDbwqTE0uhrx/TkFOxff2JKnGQNld9gGt+Sn0kIc6haqhwq1M2jJMdSO
+	 wgojLe0TACpFa8Lh1OzpHO8TPQXAEPqCVoghvhggl3z3yXscoFwbrG6A5eQ21vsVOMA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797247216;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	b=ITvvaN2SuwbOS6jrrsyu5I/yPJt88G4Am5TZ2YOpGkJhqvM6pVfdcoCxk9xaoJs6UGiR
+	 DmiCxklT60azJLYGIQQjLZVxdqMkSmbjMib/n0OwH1uk1EGmZ/o/agbmWrxmQTAZGdErJ
+	 Z2xpZosu7tT5hCWJEUHMlhcHT/uFN49A3g/EmO2rwkqJdqZMoAO1dkLo5vnY3KVIhCoKp
+	 cua4BxFpKWwHW+HzU99sy9FVGrQm+cl3vEKRKXh4iuM7S5vGcHYzi8mqPbkgkeMerxtGK
+	 20pmURwApbvOEP8bUTURIMbDBW3rFqRD8exIEbuCgFqOo8dzXJyehbnjM5D9H2P1dvg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FB161F00936;
+	Mon, 14 Dec 2026 11:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247188;
-	bh=sriuNvNA92wF7JnRaOs1J/PgMRMilIdXnLvJ7Bi/2F0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XBSAbA5BZBnXgc/vR7sul2/dlg807YgVkUfqPILlu9VAv9sQX67YABYOwCyRfV8Fj
-	 ffTqIkm+XLrtuCZCNZIgGLne0jKUws+UTVisAliQVr4HWevqKCtFYi9v5SPcUbqwkk
-	 LgirPJHnoNiN3p6LLo9ydTS4uT6mqCsNKOBjJKYlKqlD3qs+8Ji6qdEDqJN/JJt6GY
-	 K2VHpm7WyS/n0cthIXAhfKTaclKqXTmHTjVxYdE05F7oSXZvHsXRkkfkjQYeUxQH9O
-	 lfTGYhG1ZVtXWgRtcG1ZqHSsgIm8GkLmcQxnmqeS3Rn6eN/ptow9y31nHDZ5RspqtU
-	 31Fing34ZcRHg==
-Message-ID: <sashiko-outbox-268424@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/22] dt-bindings: firmware: qcom,scm: document
- Camano SCM Firmware Interface
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-10-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-10-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797247216;
+	bh=63YGjAZgpoCwu8J7aPkujb04QFMsRAXogGAmpGWqvbQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gLXI11IzcUiV1BEoiGcrxvTrCrjQ+m5kTQwCgJ9Zk1RDm0ewRC5TbB2PpyyPCM5iF
+	 lknYrnQQWCU3ilA75DZxjcgCfIAGojd5kFmdKN2SQC8J6si+KJ9+NR5vCTBPDPseVa
+	 7TUu13uYk1QBQfItB7/GCvmQYWPkWsXhqhlUINqjd2uFheXzu6Y7jiL975FXc5fRWJ
+	 MtA26m0HOL8Z7qVjyO6WzSfDgf4TSQ2aA7QJPtqOq5rNgOF+WBio0GCVsrhEPRbOlj
+	 uEfxqvo2xQseoYbETrcJrO/eA+tVN5hHTTl7A9keABSKGXJG4SILSiqK6th76emQfL
+	 +ElMdE7mKZdcA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD09653B30;
+	Mon, 14 Dec 2026 11:20:15 +0000 (UTC)
+From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
+Subject: [PATCH 0/2] clk: hisilicon: Add Hi3516CV610 CRG driver
+Date: Mon, 14 Dec 2026 19:20:14 +0800
+Message-Id: <20261214-b4-hi3516cv610-clk-v1-0-037f7a57bbb3@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,48 +83,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:19:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO7QH2sC/yXMQQqDMBBA0avIrB1wYhqsV5Eu4jjWqUUlaaUg3
+ t1ol2/x/wZRgkqEOtsgyKpR5ymB8gx48NNTULtkMIVxZMhia3HQ8kaOV0cF8ntEtv7uqRLTVyW
+ kcAnS6++aNo+/47d9CX/OE+z7ASkO99V2AAAA
+X-Change-ID: 20261214-b4-hi3516cv610-clk-c4a9a18e2f83
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797247214; l=1227;
+ i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=6wBw8pABhlt7FGQ6ATMOw2Ie7YZsJmHu2TCuhqWUBt0=;
+ b=n0PF3adLNdl2SPKQj7O5lsSG/1u5P0KFhMnbOZHIczRaRkozurv9ptXfLi7IcbOJM2gpmBYyS
+ GfWa/3V+x/yBtmnEfTT2ryOk+0PY9yvcSXrz7h/IWenecXYfYhjKooT
+X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
+ pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
+X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
+ auth_id=1873
+X-Original-From: Liu Yufei <lyf98405@gmail.com>
+Reply-To: lyf98405@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: qcom,scm: qcom,scm-camano omitted from interrupts
-  allowlist
---
+This series adds the Devicetree bindings and Clock and Reset Generator
+(CRG) driver for the HiSilicon Hi3516CV610 SoC.
 
-commit 16b14170de6e14fb9cf812aa7909421b3ff13679
-Author: Aditya Choudhury <mail@inferno0230.in>
+Patch 1 adds the CRG Devicetree binding schema and clock/reset IDs.
+Patch 2 implements the Hi3516CV610 CRG clock and reset controller driver.
 
-dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
+Tested on a HiSilicon Hi3516CV610 DEMB board: booted Linux 7.3 into an
+initramfs shell over PL011 ttyAMA0 wired to the CRG clock, and verified
+the clock tree via /sys/kernel/debug/clk/clk_summary (CPU at 950 MHz,
+UART0 at 24 MHz).
 
-This commit adds the qcom,scm-camano compatible string to the Qualcomm SCM
-firmware binding schema.
+Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+---
+Liu Yufei (2):
+      dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG bindings
+      clk: hisilicon: Add Hi3516CV610 CRG driver
 
-> diff --git a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml b/D=
-ocumentation/devicetree/bindings/firmware/qcom,scm.yaml
-> index fb3da66443ed7..7bd1dc1b11a1f 100644
-> --- a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
-> +++ b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
-> @@ -23,6 +23,7 @@ properties:
->        - enum:
->            - qcom,scm-apq8064
->            - qcom,scm-apq8084
-> +          - qcom,scm-camano
->            - qcom,scm-eliza
->            - qcom,scm-glymur
->            - qcom,scm-halliday
+ .../clock/hisilicon,hi3516cv610-clock.yaml         |  53 ++
+ drivers/clk/hisilicon/Kconfig                      |  11 +
+ drivers/clk/hisilicon/Makefile                     |   1 +
+ drivers/clk/hisilicon/clk-hi3516cv610.c            | 537 +++++++++++++++++++++
+ include/dt-bindings/clock/hi3516cv610-clock.h      |  84 ++++
+ 5 files changed, 686 insertions(+)
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261214-b4-hi3516cv610-clk-c4a9a18e2f83
 
-[Severity: Low]
-Should qcom,scm-camano also be added to the interrupts allowlist in allOf?
+Best regards,
+--  
+Liu Yufei <lyf98405@gmail.com>
 
-The inverted allOf rule sets interrupts: false for every compatible omitted
-from that enum, so dtbs_check will reject a Camano SCM node that specifies
-the optional wait-queue interrupt.
 
-Every other SM8450+ mobile SoC in this schema (such as qcom,scm-sm8550 and
-qcom,scm-milos) is in the allowlist, and qcom_scm_probe() falls back to
-platform_get_irq_optional() when wait-queue IRQ discovery fails.  Because
-Camano is SM7550, omitting it leaves the schema inconsistent with siblings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D10
