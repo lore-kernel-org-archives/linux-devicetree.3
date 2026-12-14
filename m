@@ -1,52 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279155;
-	b=Bc7XnlKrE6B5YE0Htc3GUpaKLChtSC2Zro+SqrCrk7yjZk8dtYxI7CaxnbekPzTa8YF2
-	 +/81NdYjJHQRlIF77emioaBsEIPjltY98zH5N8A91nOlxZPKjwEqzag4H9iOcLJlZc6gW
-	 syO3+cA3Dbtf1E+PHG32YnIkcA689XjYQauzd2XqEs4eAVqikYJan1x8RyXk2mk7aTHmL
-	 HfPSwYaxbx+Coq4VM7M+B77yUAJATZz4MZV0Xnf9i13N6hLoIqYsJSSN4c+cgBN0Bp4NY
-	 6wUeZg6DZPV+u5RsG5Wp9Vg25tAOODftxMxCG+2AfBd3L4zvvl+QEtScV//g+CKPnQw==
+	t=1797279343;
+	b=A5e2511onJGKXUHxjV9SULS9ahYd5EZri8zU3I46gn6CeubBox1lyOf9WZLOCNAhemCY
+	 pE1S1RdkAVLpEM5FnWMgf14RV1NyxL4hXGMqLsTXIv20RQw51PB4LjrLDL9YOmy9Ipsm1
+	 TE0uM5eASne8JsdG0IjLL8oanVJu1PQsXLwVHfz88wRC50RtrNanvmvLV97wn0MVE2q6M
+	 +iL12cklyTQWZu39IBs0amcFSYp7GG3V0Zpc08jJYbtXfL1Fre6HONNv9XCw6UpqEfUGT
+	 JWv1r2N2Rx6b52+Mgpag1oOn8vyb0oHmqxGavswqvDIoq6hTiYlYGVdlsrD0cfpOjNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279155;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=;
-	b=LgoiYZhLU543tvGDB9sm6QuFG9MPtLTTGSd9XnBfP3L1cr/ueZ1sTHr6mRJ/LPXmo+F+
-	 BZ2pWdmzrf/ekXpq3BqXBUUADkqVpxYUcnZren57uKRy9gmQZt9V+D+AdFmLhxjHZMd3G
-	 3s09RyX6BlxK+r7DxVF2AlivzLDfLef9iKYLwfiRpRBSZq+WOfqu2n6xBvXA2wwnrRKYq
-	 Q/ntFUx07DpdcqY/Yazmutzgj+aqGYx5/Ezo4PeTxHtnTRcYJEbDznNPZdaiI4FtRwBff
-	 z2ZDSNd5bCegklYjc6nXOrsXS4Hk3yqp4XS+V6Urfcnjjjwcd14pFm7f+ThgPhguVFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279343;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
+	b=dbFfUT3a4UEiLTp6ff5h3aYuQ43BRGIZYpxRATkpSI5Qpzt72Z23m8+H4iG9Nebc6JUa
+	 otPEyMz3m9XWfLUX6FLISt5Ef5C4aIv+Lv9/KtV2TDaSHY0Cu6Lb755x3yOhZx7w8opzz
+	 T+cFvVDVUlGsMmsLFiGar8K62E7EPsoX9x0VTc70QhIw+dl9yabgZA33wbfpyXXTfiglZ
+	 02Za/J1Gfbdy18GWfdY9YV0bYVh/Jha9/ef4/57lpUJFbomZyDaqhRYwyxDF0YP0G7Nww
+	 3J1kZoh7gJ/cv45EwML8iqqitjvdrC2jsYMxBeF8pJw3+GUbf+O66eMorhVPjXS/UkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JBOSCdw2;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2646606A31D;
-	Mon, 14 Dec 2026 20:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2646606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD3606A322
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CD3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=JBOSCdw2
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 97F5A10215E;
-	Mon, 14 Dec 2026 21:12:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797279142;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=AUwJot2oXOZ4ydL8g0mEI4NHgz97TkO9vgj/DuKZ0/w=;
-	b=JBOSCdw2EzRmUC1Fgeolm1902XyfpgK/gubzmpKGLzKzsm5p3Rp5TGPm9VEKFsiinM4FIp
-	UQCw1hma7p/Qupd/yGYJ6jXgLDkjB0m8G6Ak69Yxmwmu/rAtw37xahFQni1PcBCJyRih08
-	Z7W8rSZt943bkt7C1sZqY41Sq6V29hgzX+eSK7ELfD1e8b8MKn02UvZGG6pJBObSZrIEFl
-	RhlsIyxLGnofZ2qKzOLUwiATQMLlIR/hjhhyJRCWRfY2thRi2zJf4VpUOXrL/V8a75ib1j
-	XqppfUW5uk3f0HD/qeMw0AMUDCI2e+Ya9LEyHjxqJPOUK5UHjmFQkEa8KTcnWg==
-Message-ID: <bcfc94f1-e59a-44d6-be56-ec953382d997@nabladev.com>
-Date: Mon, 14 Dec 2026 21:12:16 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F4F4C0A2BE;
+	Mon, 14 Dec 2026 20:15:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8074B60223;
+	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C5B3103C1A31;
+	Mon, 14 Dec 2026 21:15:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797279334; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
+	b=ucyfvGv1bUDSYz14ToYiunGXlXdBWdRQcjXVdqV7d5Qmu4LHk/EI15/iB9Ht8UILeWpCaF
+	EDUhw+JKIwtmC23htWYklDL8Z1ZZ3XUk1ZQ+J2aphSp66aJmHlraNkCMUSqdv2fyawEs25
+	r1Qjfb6QfZ5VHu8qnof3BBgn1pV9ht/fjndoHLgTXKDc4GZI3nZzYKpiF6CPn5wjDDTppY
+	AGhTZvPJitraWtu7w6tc3lD2lTu4bZeMwJmxb/CRkE6b3Y3fZvEBOQSFpW1TDhEwIxG6HZ
+	GRE5/AsRpe2xqaRLYTJpWMW6tItD6iCb/RKczq536aa1I5gBGddlpUn+P6qw+Q==
+Date: Mon, 14 Dec 2026 21:15:27 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	"tbevis@amazon.com" <tbevis@amazon.com>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
+ dt-bindings: i3c: Document generic bus timing properties
+Message-ID: <202612142015278a7a867e@mail.local>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+ <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
+ <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
+ <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
+ <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
+ <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,69 +86,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261212180851.160666-1-marex@nabladev.com>
- <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
-
-Hello Fabrice,
-
->> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
->> +{
->> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
->> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
->> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +	u32 val = 0;
->> +	int ret;
->> +
->> +	if (mode == PHY_MODE_USB_HOST) {
->> +		if (submode != USB_ROLE_NONE)
->> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
->> +	} else if (mode == PHY_MODE_USB_DEVICE) {
->> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +		if (submode != USB_ROLE_NONE)
->> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +	} else {
->> +		return -EINVAL;
->> +	}
->> +
+On 14/12/2026 15:04:47-0500, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 08:48:38AM +0100, Shulzhenko, Oleksandr wrote:
+> > On 12/11/2026 8:34 PM, Frank Li wrote:
+> > > On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
+> > > > On 12/11/2026, Shulzhenko, Oleksandr wrote:
+> > > > > Hi, would you mind submitting this binding separately?
+> > > >
+> > > > Sure. I'll post it on its own, with Frank's Reviewed-by and the
+> > > > description style fix he asked for, and Cc you. The AST2700 series will
+> > > > then depend on it.
+> > >
+> > > Needn't post it single one if not other person depend on that.
+> > >
+> > > Frank
+> > >
+> >
+> > Hi Frank,
+> >
+> > I would like to submit the patchset for implementing the same properties in
+> > the DW master driver. Since this particular binding was reviewed, and HCI
+> > submission may take more time I asked Billy to submit the binding
+> > separately.
+> >
+> > Would you prefer that the binding remain part of the original HCI patchset,
+> > or is submitting it separately appropriate in this case?
 > 
-> Hi Marek,
-> 
-> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
-> fixed ?
+> I think alex can handle it this time. Next time, combined in HCI patch set.
+> Alex can take partial if need.
 
-I have seen the wall of generated text, I didn't have the willpower to 
-read any of it, maybe next week.
+Either are fine, but it is still missing an ack of the DT maintainers.
+
 
 -- 
-Best regards,
-Marek Vasut
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
