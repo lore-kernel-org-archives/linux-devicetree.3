@@ -1,105 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280764;
-	b=JB0/4S9sxqCSrkhlbokb83y+K2VK51TSNH5WJ43WOm+7utIoXglbyvzyDLutnv5jw99g
-	 95Ue6WkDKypB40ciMqXdK+OjzvbxTRYgWTiVlcVRKzBTFxjfK1cQqeGWCcHeXtNU9OTFS
-	 rHwmu1qY0KciU7jdN5WUPIyV0ZPLohAlGPB2TbY8MBcBKdmc0sv7BiFQFf+b66U4qjKXK
-	 NLLd8cgTldtnadeVqmvmeVJcZ0yHxNFqSTREWq2HgYdPMYJ2VpnD1fOD0cfjrGms9/llF
-	 Jz3KSVVKQIpEdMaM+G7nN8k1/UYPNip0Li5haOOd8aWIMPd8HM+POAULytx2Rl96BVA==
+	t=1797280985;
+	b=3XAyhIU0xuViZ+ObPZV4CYn0Lbrh53cNwLaHJI0S2NKJee4yBnYEYgA7JgIGEy5z3UZ+
+	 JJMcRPI1T0+lgOBQvSzlLFDHVMl0vM4037yOAOLG49oWDEwV6OOYl24dew/3O4341fslW
+	 hibGzE9YJTRnvLs/PDkZWOqu/e9egB78kHHhXkCPKneP/YvcamJWfB1mXM1wLX0y1Ytv5
+	 RB9WPcBFxhZ2hHI80dL51ehFrL6pNeJjWuuA/uXgilyUdf7AfY9LPnxrfA85gG+mfC2Pe
+	 ifdyzd0QD4SGqeJiHoF5bMp/YT3jTxuWsFkrNj+5vAQiNH6Wxz8yyVaJAmK04BPwr6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
-	b=oJHVv9WzlZVLNpKKUwOIp77484Sm/KI9radSK9VmOJT5hlbki12np8JIFKhQyEI/icxB
-	 9k6QQDO8b5aB1j2MCc9JVcQce3TrIIdJHWo6HWZfAe+yW03AIaJefo9uXE1a7tD7ekwAI
-	 AEPbn1/EPEZC8i0hXz/pOUnXGkNoctkVe3fuouvHeT08HURh0EfyjhhNf2k1XB30sO0c2
-	 80Od6JGQ2UUPqEpyGBjRg19KnzML8SxtRapnFfgbGlt2cG9QJpWrQ/QK7gXF6cu53USCd
-	 837NiGM4xRADFcviP62jgSAZFQbzI9UdX++ow5cSbfrTH1PSkhtBBvM5OvdQsX/KpUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280985;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IWSOR5HL3Pld39l9dhfp6botkMasZbhhrPkkguHLeU4=;
+	b=uRN9FLQ83zvMbJel1Dfh8urDqt8aIMXG1RMyB/KYwGLdqmc+g3jOb8Z0uyo2fnOMS5pS
+	 JzCiz8jiIizKGTOSycGC0TuPpguCHu68ds5v2S75mtu3uBWXSl8B5qM85WOHCWFaxxwH3
+	 Wlxyggu6fcwU1oUPicE0D7ZhLCkvg7z/5XNvr7pXCqEhv4lRVHHtRHJZa6sXK8+ErgopF
+	 xvfAZn/rtZiZwV8QpMsEAS99KH6YqLGq62iyFRv8gPD8Rbt6evSn5ysCYjhiMRaC7bFhw
+	 9IDtBvJv6etsXt+lTjCCj0eozXIhx19YbY2nHOiCBF6prJAz4ODeobzg37q+Y2QfJiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdILQ9nV;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNJ54jGx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4523F606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4523F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0B3606A31F;
+	Mon, 14 Dec 2026 20:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdILQ9nV
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd84544573so425455e9.0
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:39:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797280763; x=1797885563; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
-        b=AdILQ9nVh7a7yS8+HJUVK5hqoEyZCErU4oUKlNUgjfofW4k5dJeUbpeluXxmJ3DtSL
-         3FAGC1GZCqVtvHlkTiBstBDbyoYY1RDWKU6Ug7xV6gJwvq/YxZ6khmKzXpg0k7/IMrcb
-         K1Ui604FcoCr2vMUNuyekuJDOWA8fecqY0W9c6G/BwuWNgYbnnValEly+zjvmsQ4BcOg
-         HlfDzYqOfrc2Q8Wq9wXa2AWJcBntPb0DRUaXzAvs3RunEnXda6B+ILrkR8GecXtL3ZbU
-         QGjcv4UbN163hGoymCn60USh2h7QHMB95XV3lEcvamaz4maiiKEzpl8imZPeRBB9XdPc
-         fuOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797280763; x=1797885563;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SQtcO4W6aah7hAMaJXURSog2nJCZQHGlNU48WTwJbRk=;
-        b=cgvB3KZyzCZf7dKaOJzLCP+o/lhdMSmHRYxvbmnK4vmtTzjW1nhvvbrF19PBbjmXR4
-         LiTdQgkBCLAHmo3LtHtxVMrFR9mEGgOTpF2qB2lt8ScVJVO/URL6I4Hh/rOiFMmFBp0w
-         JGp0vWRnznw+CoC1oys7I9L7RkkoeEBQz9vKhWDFPiyDuM1r9aALDsuCq1SP2qfkjI9F
-         7rAIuGXCggrPkFtH2z86FpuknTVKZBwpmhTKR1rGEJz0U/OHAtUB7MUhxsxXD5iShufu
-         tWXvd5Hx7w2BH8DXVv8VfJ+VJ0riv3/sxnV8QiODeQ2zUnDjapkh3b2m47WwE2NK6WSA
-         bDtA==
-X-Forwarded-Encrypted: i=1; AL+hErFTbKpp5KHIFAPp7xvHLK7ImFQRlysJkXa3Qg6v7JufvWLmd2F6HFJ7rH3/h7PclJQrjz4f22eM4wa1@vger.kernel.org
-X-Gm-Message-State: APuU4Z9faFTCheR9BTNUdGzD/2ut9dm2x0aBG7fj4U2ydIEw/Le3AfiM
-	dYzgDK3CtfjfCJV4t3Opft+BG0YQbYxSJDG5zAFY9CgbVUBxXP7EbGc=
-X-Gm-Gg: AZFdTZc0OufynI4Y8h5Sni5fWwjNCCdE6yLR1SlJolLjOgPJ33rZA8bCCpXfqGVhHjt
-	dfsm0rLwYEcwYk+Dw+Hbyli2PpTQFD3qpg4CCTlPE/ecNhsKeAw3HQDQF2C0zBJHkMHQ+p7dkKK
-	c6gHGckWEDnCqUZDw3TpQqvnaSOyqUDmsdENkKFtdKK7yFcSq5oL0zBgYNL2pFs558zuhzdtKM2
-	un3lJTIyM3208V6e1vTVomiSxHMDeVhrO7XkQPpjwYOnxUpaKyeuFxVTyQiQkhQVX+ZOHm0M+4u
-	ikKPRi/T2Pl6f/vzDXeh1S60V81Hz53SAPsRgob40DbQzukOv2AhRac7ftREuQchq7UWIDMDfFe
-	j9CJwUXci2X8DUGvH7DPPw0fDbSi6TMC+9+92PgvFSaBCI9NGtn+fKuqCdObgVBLWPgdvORP8o1
-	JN41DLF0RVzD62frfnLf4u8qpw9Nt4Crqj0AL8v23apzI8Q7y5WDOxOIjq7nXY8Rqvj19M9QJFw
-	oB/FDaMc5SxgE2AdYoCJ5Vaz4ccBvh2zRmsAN+f87slMCLXrgL/+NbpCtkK6QCtXFmpXoVovuaN
-	s6vdNtZZBSinxqpPi5VVSOJ8xnbJKsh+X8yxlAbq4t+nhUrqsueWnd4FZEERtsBgQYRYPlep
-X-Received: by 2002:a05:600c:8b12:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bc34d2cca6mr152510695e9.12.1797280762559;
-        Mon, 14 Dec 2026 12:39:22 -0800 (PST)
-Received: from gm-5411 ([193.207.92.227])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8ba914e7sm3116865e9.2.2026.12.14.12.39.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:39:22 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: andy.shevchenko@gmail.com
-Cc: brgl@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	emanuele.ghidoli@toradex.com,
-	francesco.dolcini@toradex.com,
-	francesco@dolcini.it,
-	gianfranco.mariotti94@gmail.com,
-	krzk+dt@kernel.org,
-	linusw@kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mwalle@kernel.org,
-	robh@kernel.org
-Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and disable burst transfers
-Date: Mon, 14 Dec 2026 21:39:13 +0100
-Message-ID: <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-2-gianfranco.mariotti94@gmail.com> <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNJ54jGx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035FC1F00936;
+	Mon, 14 Dec 2026 20:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797280985;
+	bh=IWSOR5HL3Pld39l9dhfp6botkMasZbhhrPkkguHLeU4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XNJ54jGxEawFBRP0NzRGmTgtPuRbQ62Sqh4IAmvKzQzztF9Rzb+6NmU7FqQJdoyOK
+	 PXpQqgtAMXHWN9tGaCTixDUzZzdxaYKDb4pEmGpdtzjTnyJhWfLXIBaOlTMAFuROIv
+	 +K9NZ62daNTrYhndwMAdI6HUOFQLewiizPdifov65sMS/l3DkQwVVwL3XRRqESK4es
+	 Etf6Rfoxq2nmaXSmNvIdHws08yeCV3oPXrzYl9RuQH7BJbms/Ct0FtwQX6hnJHzTJ0
+	 qdajt/4s0vOY/iWlwHey0aipaziz2JilaMhWvdEZcxM2kdPffyiCG6b/W+EKeHjsII
+	 d8jIxkDIhn0fA==
+Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: qcom,ipq9574-ppe: Add
+ IPQ5332 support
+From: netdev-bot+sashiko@kernel.org
+To: mail@tk154.de
+Cc: netdev@vger.kernel.org, jie.luo@oss.qualcomm.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, willemb@google.com,
+ horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, quic_leiwei@quicinc.com, quic_suruchia@quicinc.com,
+ quic_pavir@quicinc.com, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Mon, 14 Dec 2026 20:43:03 +0000
+Message-ID: <179728098351.3136.12066268117115432043@kernel.org>
+In-Reply-To: <20261210193823.1419650-2-mail@tk154.de>
+References: <20261210193823.1419650-2-mail@tk154.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,60 +67,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Hello Andy,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On Mon, Dec 14, 2026 at 07:27:25PM +0200, Andy Shevchenko wrote:
-> On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
-> <gianfranco.mariotti94@gmail.com> wrote:
-> >
-> > All valid registers on the FXL6408 are at odd addresses (0x01..0x13),
-> > while all even addresses (0x02..0x12) are marked Reserved in the
-> > datasheet. In addition, the FXL6408 datasheet explicitly states that I2C
-> > burst read and write modes are not supported.
-> >
-> > Currently rd_range and wr_range specify { FXL6408_REG_IO_DIR,
-> > FXL6408_REG_OUTPUT } (0x03..0x05), exposing the reserved register 0x04
-> > and causing REGCACHE_MAPLE to group 0x03..0x05 into a contiguous block
-> > that regcache_sync() attempts to restore with a multi-byte raw I2C write
-> > on resume. Meanwhile, the read/write OUTPUT_HIGH_Z register (0x07) was
-> > omitted from rd_range, and setting num_reg_defaults_raw without
-> > reg_defaults_raw causes regcache_hw_init() to issue raw reads across all
-> > addresses 0x00..0x13 (bypassing rd_table and volatile_table) and to
-> > snapshot pre-existing register values as hardware defaults, which skips
-> > restoring OUTPUT_HIGH_Z on resume if it was already 0 at probe time.
-> 
-> I read this, I saw in the cover letter that you have a real HW, but I
-> still didn't get it. Does any of this (except maybe Hi-Z case) doesn't
-> work or work in an unexpected way?
-> 
-> > List only valid odd registers in rd_range and wr_range, include
-> > FXL6408_REG_OUTPUT_HIGH_Z in rd_range, enable use_single_read and
-> > use_single_write, and drop num_reg_defaults_raw so the Maple cache is
-> > populated on access (priming FXL6408_REG_OUTPUT during probe) and synced
-> > unconditionally on resume.
-> 
-> Yes, yes, but no reason why. Datasheet may list reserved registers and
-> so on, but is it not working?
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Yes, multi-byte writes actually fail on the hardware with -EIO because
-the chip NACKs after the first data byte:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  # i2ctransfer -f -y 6 w4@0x43 0x03 0x08 0x00 0x08
-  Error: Sending messages failed: Input/output error
-  # i2cget -f -y 6 0x43 0x03
-  0x08
-  # i2cget -f -y 6 0x43 0x05
-  0x00
+- [Medium] The new qcom,ipq5332-ppe `then` block in
+  Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml fixes…
 
-So when regcache_sync() tries to sync 0x03..0x05 as a block on resume,
-only 0x03 is written and regcache_sync() aborts with -EIO before
-restoring 0x05.
+--
 
-I will include this in the commit message for v3 so the actual failure
-is clear.
+dt-bindings: net: qcom,ipq9574-ppe: Add IPQ5332 support
 
-Thanks,
-Gianfranco
+This adds a qcom,ipq5332-ppe compatible to the IPQ9574 PPE binding. It
+adds per-SoC constraints for clocks (a new GCC sleep clock on IPQ5332),
+interconnect paths, EDMA interrupt counts and ring names, and port
+numbers. IPQ5332 gets four interconnect paths and 49 EDMA interrupts.
+
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+> index 96e9b9420892b..f3708a33ce47f 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ipq9574-ppe.yaml
+
+[ ... ]
+
+> @@ -233,6 +245,49 @@ required:
+>  
+>  allOf:
+>    - $ref: ethernet-switch.yaml
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,ipq5332-ppe
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 5
+> +        clock-names:
+> +          minItems: 5
+> +        interconnects:
+> +          items:
+> +            - description: Bus interconnect path leading to PPE switch core function
+> +            - description: Bus interconnect path leading to PPE register access
+> +            - description: Bus interconnect path leading to QoS generation
+> +            - description: Bus interconnect path leading to timeout reference
+> +        interconnect-names:
+> +          items:
+> +            - const: ppe
+> +            - const: ppe_cfg
+> +            - const: qos_gen
+> +            - const: timeout_ref
+
+[Severity: Medium]
+Does this list leave out the path EDMA uses to reach DDR on IPQ5332?
+
+None of these four entries goes from the NSS NoC to system memory. On
+IPQ9574 the same binding requires three such paths for EDMA traffic:
+nssnoc_memnoc, memnoc_nssnoc and memnoc_nssnoc_1.
+
+IPQ5332 has no MEM_NOC link. include/dt-bindings/interconnect/qcom,ipq5332.h
+defines no MEM_NOC IDs. In icc_ipq5332_hws in drivers/clk/qcom/gcc-ipq5332.c,
+the only NSSNOC links to the system NoC are these:
+
+    { MASTER_NSSNOC_SNOC_0, SLAVE_NSSNOC_SNOC_0, GCC_NSSNOC_SNOC_CLK },
+    { MASTER_NSSNOC_SNOC_1, SLAVE_NSSNOC_SNOC_1, GCC_NSSNOC_SNOC_1_CLK },
+
+gcc_nssnoc_snoc_clk and gcc_nssnoc_snoc_1_clk are plain clk_branch2_ops
+gates. They have only CLK_SET_RATE_PARENT set, not CLK_IS_CRITICAL. No
+DTS under arch/arm64/boot/dts/qcom enables them, and there is no IPQ5332
+nsscc driver that would keep them on.
+
+Since the items list is fixed at four entries, a DTS that adds the
+NSSNOC->SNOC paths would fail dt_binding_check. Later in the series, the
+driver patch "net: ethernet: qualcomm: ppe: Add platform support for
+IPQ5332" follows the binding. ipq5332_ppe_icc_data in
+drivers/net/ethernet/qualcomm/ppe/ppe.c requests only ppe, ppe_cfg,
+qos_gen and timeout_ref.
+
+If EDMA descriptor and packet DMA on IPQ5332 does go through
+NSSNOC->SNOC, nothing votes for those gates. clk_disable_unused or icc
+sync_state could then turn them off. Would the TX/RX rings then stop
+advancing, with no error that points to the cause?
+
+I couldn't confirm the SoC topology from the code alone. The existing
+IPQ5424 binding has a similar GCC topology with no SNOC path. However,
+there is no IPQ5424 PPE DTS node in the tree to show that the path is
+not needed.
+
+The commit message says:
+
+    IPQ5332 uses the same PPE architecture as IPQ9574, but has two front
+    panel ports instead of six and four interconnect paths instead of seven.
+
+Is the count of four based on IPQ5332 documentation? It looks like the
+three IPQ9574 memnoc paths were dropped without adding an IPQ5332
+equivalent.
+
+> +        ethernet-dma:
+> +          properties:
+> +            interrupts:
+> +              maxItems: 49
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210193823.1419650-1-mail%40tk154.de
