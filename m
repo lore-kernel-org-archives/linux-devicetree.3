@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246588;
-	b=25SrjYzj9KUJaUqLp9B0cMAHIb2tjVueTVduLgfWS8jGH8gej4GYKy4ecl2Lxg+RDZOF
-	 I52a5vtpILh6OJjNVlPD3SuCZTO52F6R+SDv4o0Vbs2Gn6LfXBIl5/KE3aYQip/hl/NZw
-	 eOCwt6Cg3bODRcd3GPdG43G6jJtN3wCYEXRBp3g7TDCre1ZCD2hV0h1LJp8YusJGVI4Md
-	 f0JMhWHxdDZJkoKnl8w72euLSCAq3OZgrNBrB7/CqKYyqpADLaBZr8RtX1dC4jPQAUDZ4
-	 Y3hOVChcDvY0DVfPvcNs3M3x1YymP+Tq8gnDra6N4UlW3yIAO8RHR6vBpV6a7APEk9Q==
+	t=1797246639;
+	b=xNblf7o+6lY9AERn9Sgbouei45V4sb4HIRqqNVjSTcnrItOBG2HYfIG4wll78WCmEO0c
+	 iBY7HsPJpuDDxcSuuLiRMoDoVbacarhVJXpsQNrre36pRwOnxhPnc/WqdEnK/GgOFaBiM
+	 6Tne2wo+drayV3AskYlWmItfpf16ZPaMqTcCkJ+4Nw3y2PA//VvLDeiZ6xDTGXcB9/tu+
+	 PQXUqw10Ni5xZxYJu82dhcwmuPs4bEvhFpHgGJa5aI/Luy5tuvjuZSV54gHXEDZQytXnC
+	 cDdLVZRJxSGqFSMKZb/1bXTUVpHe7HFnfDcUyPSxaXYuw0NDbnuqvLyNIk6VtA4ULfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246639;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Mta+0z0FqamhVJdf29IE2IQpPABND4WdihCk9oLVGBw=;
-	b=JjdtIY+BfxaAT1UXiuu8VBlU2FaERlzKVCgIcI0HIEMsTkQ7SYNX31OULpquFP9w9VQn
-	 1K5vsyLQmhIFvNS8xFeNhXX3vyb83LuDn3Mnnc4lml5hbSfd9yWHF9mmLT2e9uQNIrJyT
-	 vIt4jUjlVxXp/B7CwzB0e9iy3Rzn2XeTfL9b1SVytOoSjP5WSxsdEccYKTuTyUtevZEij
-	 WLhL98snUfJbxvrhcnaMLv1ldcKi11zD+6X+xEZqPhM2PmqNE5gEm5QltKcd+0Q8pby4S
-	 pzgu2XL/tyipkaO7lZAdw1PXnaIYzgzDtTDN2VLiGwbQeIBOm7j1XRtH2wXGk79v/ig==
+	bh=/dSOHgcxU8bAzM0d9mX+37Ew3Pq4Wj/6Q6B7TUXIa8M=;
+	b=IALTFnlFERJKYuzsWKRjxtGXFzeK+wYGhWE5mBy9d1giuq61bdqdRcqp2cC3gApoDXar
+	 acYciQUUeHiYgZGjvcmkXig+7wB2Iq9d6fAh7IB8B0GnwuR2DUSa8uW83dEMfj++p8XTH
+	 dXI+BeaVJbfMy2kMbHofEWYwLfR8d17BmVR7a9V8EZ0KioY5VsU4lHuoV2j13CQCy9P2G
+	 vfTjiRFVVi4tZUp9Y8dpeo47abQl7CgYYrPcgmfM7BhAIznVyKo2bt9pKv5vjej6ED5vn
+	 TRM3LyViXPOdZeRKcsZcgkoucQS7jKnXpycgZdk+ix/PFWXyJG64Pf48vf1yiMeNhEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+9OP6ml;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEEO0Wq0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C0D606BB60
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AC7606A6A1;
+	Mon, 14 Dec 2026 11:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+9OP6ml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFBA61F01564;
-	Mon, 14 Dec 2026 11:09:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEEO0Wq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63AD31F01563;
+	Mon, 14 Dec 2026 11:10:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246587;
-	bh=Mta+0z0FqamhVJdf29IE2IQpPABND4WdihCk9oLVGBw=;
+	s=k20260515; t=1797246639;
+	bh=/dSOHgcxU8bAzM0d9mX+37Ew3Pq4Wj/6Q6B7TUXIa8M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J+9OP6mlNCqtO1sVJRsnE8khWGw6/AWTonsOvf8RirSewZfKUCSQ6nbQfc+AyHsXM
-	 RYxW0l3o0ypyX3MkDc7sB+DS+B9NiVI4aA8wwEy3TpGIGLtaElDuFTd9Vw3NCtEezI
-	 /rgMJ4UViT3LdWGmalM7PbIbrXmL1MpRIUiYCYidRsElJwRwRnTj4WfAtYeX7LNTKI
-	 JOtsJdMd+Q2SXHtMIsEXqNTdgYzUhFi8gZknFUys+P5mXic6QrYgF6WXQVGxHtYR/O
-	 mX1bLfX7MoS5L3R/Glh6DHiTBmEA70qLCYaZHfS8BnpNn5A3Ev2y6jk8f1ByKgVcmK
-	 XwkXwZxmgLC3Q==
-Message-ID: <sashiko-outbox-268387@kernel.org>
+	b=WEEO0Wq0GKXdTiakLAfjl1j6hK3bDCfCpUGrq5MMbQlCsvcvdP5+FFhxsW1vfHqPF
+	 Fru5qQ2FLcOIEQfKv4J+GYurK9lsepP9eZ6xTpdqB3bl5ZHlUAQSvlbf2/+j7u/Mwi
+	 xMk/s9m8OnLwNvvwW7MdnMjBe+wmUtGPgQXuriL6fuLs0+kZXvKlj5cBLdwZgtILms
+	 VVYbT3sQep5nm7NSA7x3+WWVjX6WeUhHyw8f5zKamWzHYmpEWxoS92ZA9BqccIBn3/
+	 EvuOhA/n4qML4kiCoaylBKsY7wLExnPxidYk7Gg0sKuD0HLNw2S53hEfDA6nblJq9c
+	 DQnuihlX2L+yA==
+Message-ID: <sashiko-outbox-268389@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 5/8] coresight: etr: add a new function to retrieve
- the CTCU device
+Subject: Re: [PATCH v8 11/15] dmaengine: arm-dma350: Configure peripheral
+ transfers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jie Gan" <jie.gan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-enable-byte-cntr-for-ctcu-v25-5-3b2a3b132149@oss.qualcomm.com>
-References: <20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com>
- <20261214-enable-byte-cntr-for-ctcu-v25-5-3b2a3b132149@oss.qualcomm.com>
+To: "Jelly Jia" <jelly.jia@cixtech.com>
+Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261214105632.1938335-12-jelly.jia@cixtech.com>
+References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
+ <20261214105632.1938335-12-jelly.jia@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,91 +61,142 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:09:47 +0000
+Date: Mon, 14 Dec 2026 11:10:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] coresight: missing lock and refcount in
-  tmc_etr_get_ctcu_device()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] dmaengine: arm-dma350: device_config() misinterprets non-zero
+  addr_width
+- [Medium] dmaengine: arm-dma350: missing min_burst and max_burst
+  capability reporting
+- [Low] dmaengine: arm-dma350: d350_device_config() mixes goto and
+  scoped_guard()
 --
 
-commit ed59266d1d0acb261d3e336973e7b4ad50b8489c
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+commit 75cb4ead635002455a6dc5b3ea9e63a49036cf8c
+Author: Jelly Jia <Jelly.Jia@cixtech.com>
 
-coresight: etr: add a new function to retrieve the CTCU device
+dmaengine: arm-dma350: Configure peripheral transfers
 
-This commit adds and exports tmc_etr_get_ctcu_device() to look up a CTCU
-helper device connected to a TMC ETR output port.
+This commit adds peripheral slave configuration, per-channel capability
+reporting, reference-counted resource address mapping, and OF request-line
+translation for Arm DMA-350.
 
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hw=
-tracing/coresight/coresight-tmc-etr.c
-> index 774f02898545a..0e98709063863 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-> @@ -865,6 +865,30 @@ tmc_etr_get_catu_device(struct tmc_drvdata *drvdata)
->  }
->  EXPORT_SYMBOL_GPL(tmc_etr_get_catu_device);
-> =20
-> +/*
-> + * TMC ETR could be connected to a CTCU device, which can provide ATID f=
-ilter
-> + * and byte-cntr service. This is represented by the output port of the =
-TMC
-> + * (ETR) connected to the input port of the CTCU.
-> + *
-> + * Returns	: coresight_device ptr for the CTCU device if a CTCU is found.
-> + *		: NULL otherwise.
-> + */
-> +struct coresight_device *
-> +tmc_etr_get_ctcu_device(struct tmc_drvdata *drvdata)
+Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
+
+> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+> index 0144b6ed8f8d2..67a101bed2362 100644
+> --- a/drivers/dma/arm-dma350.c
+> +++ b/drivers/dma/arm-dma350.c
+
+[ ... ]
+
+> @@ -267,10 +305,160 @@ static void d350_desc_free(struct virt_dma_desc *v=
+d)
+
+[ ... ]
+
+> +static void d350_device_caps(struct dma_chan *chan, struct dma_slave_cap=
+s *caps)
 > +{
-> +	struct coresight_device *etr =3D drvdata->csdev;
-> +	union coresight_dev_subtype ctcu_subtype =3D {
-> +		.helper_subtype =3D CORESIGHT_DEV_SUBTYPE_HELPER_CTCU
-> +	};
+> +	struct d350_chan *dch =3D to_d350_chan(chan);
+> +	u32 widths =3D d350_chan_widths(dch);
 > +
-> +	if (!IS_ENABLED(CONFIG_CORESIGHT_CTCU))
-> +		return NULL;
-> +
-> +	return coresight_find_output_type(etr->pdata, CORESIGHT_DEV_TYPE_HELPER,
-> +					  ctcu_subtype);
+> +	caps->src_addr_widths &=3D widths;
+> +	caps->dst_addr_widths &=3D widths;
+> +	if (!d350_slave_supported(dch))
+> +		caps->directions &=3D ~(BIT(DMA_MEM_TO_DEV) | BIT(DMA_DEV_TO_MEM));
 > +}
-> +EXPORT_SYMBOL_GPL(tmc_etr_get_ctcu_device);
 
 [Severity: Medium]
-Can tmc_etr_get_ctcu_device() hit a use-after-free on etr->pdata->out_conns
-or return a dangling CTCU device pointer?
+Should min_burst and max_burst be reported in dma_slave_caps (or on
+dmac->dma in d350_probe())?
 
-coresight_find_output_type() walks etr->pdata->out_conns without holding
-coresight_mutex, which is not exported.  In commit "coresight: ctcu: enable
-byte-cntr for TMC ETR devices", tmc_read_prepare_byte_cntr() calls this from
-/dev/tmc_etr* file operations with no lock held and no active trace path:
+d350_check_slave_config() enforces a 1..16 burst limit, while min_burst
+and max_burst remain 0 in dma_get_slave_caps().  Clients that derive
+burst lengths from caps.max_burst, such as drivers/spi/spi-stm32-ospi.c,
+end up passing 0 or a value above 16 and fail with -EINVAL.
 
-CPU0                              CPU1
-tmc_open()
-  ...
-  tmc_etr_get_ctcu_device()
-    coresight_find_output_type()
-      reads pdata->out_conns
-                                  cti_probe()
-                                    ...
-                                    coresight_add_helper()
-                                      mutex_lock(&coresight_mutex)
-                                      coresight_add_out_conn()
-                                        devm_krealloc_array(...)
-                                          /* frees old out_conns */
-      pdata->out_conns[i]  <-- use-after-free
+> +static int d350_check_slave_config(struct d350_chan *dch,
+> +				   struct dma_slave_config *config)
+> +{
 
-Concurrent rmmod of a sibling helper module (such as coresight-cti) also
-runs coresight_unregister() under coresight_mutex, clearing conn->dest_dev
-and freeing the helper while coresight_find_output_type() dereferences
-conn->dest_dev->type without locking or READ_ONCE().
+[ ... ]
 
-Returning the CTCU coresight_device without get_device() also leaves callers
-exposed to a use-after-free if the CTCU device is removed concurrently.
-Locking coresight_mutex in a coresight-core lookup helper and taking a
-get_device() reference (dropped with put_device()) would close these races.
+> +	if ((config->src_addr_width && !config->src_maxburst) ||
+> +	    (config->dst_addr_width && !config->dst_maxburst))
+> +		return -EINVAL;
+> +
+> +	return 0;
+> +}
+> +
+> +static int d350_device_config(struct dma_chan *chan,
+> +			      struct dma_slave_config *config)
+> +{
+
+[ ... ]
+
+> +	if (config->src_addr_width) {
+> +		new->src_dma =3D dma_map_resource(dma->dev, config->src_addr,
+> +						config->src_addr_width,
+> +						DMA_TO_DEVICE, 0);
+> +		if (dma_mapping_error(dma->dev, new->src_dma))
+> +			goto err_free_config;
+> +	}
+> +	if (config->dst_addr_width) {
+> +		new->dst_dma =3D dma_map_resource(dma->dev, config->dst_addr,
+> +						config->dst_addr_width,
+> +						DMA_FROM_DEVICE, 0);
+> +		if (dma_mapping_error(dma->dev, new->dst_dma))
+> +			goto err_unmap_src;
+> +	}
+
+[Severity: High]
+Does treating any non-zero src_addr_width or dst_addr_width as a
+peripheral endpoint reject valid slave configurations and map physical
+address 0?
+
+In struct dma_slave_config, src_addr is unused for DMA_MEM_TO_DEV and
+dst_addr is unused for DMA_DEV_TO_MEM, while clients may still populate
+the memory-side width with maxburst =3D=3D 0 (as in dw_spi_dma_config_tx()
+in drivers/spi/spi-dw-dma.c), causing -EINVAL here.
+
+Clients that set both widths and maxbursts while leaving the memory-side
+address at 0 (such as starfive_aes_dma_init() in
+drivers/crypto/starfive/jh7110-aes.c) pass validation and call
+dma_map_resource() on physical address 0.
+
+That installs an IOMMU mapping for physical page 0 in the DMA-350 domain
+(and trips CONFIG_DMA_API_DEBUG if PFN 0 is RAM, or fails with -ENOMEM
+when dma-ranges excludes address 0).
+
+> +	new->slave =3D *config;
+> +	kref_init(&new->ref);
+> +
+> +	/* Prepared descriptors retain the mappings of their configuration. */
+> +	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
+> +		old =3D dch->config;
+> +		dch->config =3D new;
+> +	}
+> +	d350_config_put(old);
+> +
+> +	return 0;
+> +
+> +err_unmap_src:
+> +	if (config->src_addr_width)
+> +		dma_unmap_resource(dma->dev, new->src_dma,
+> +				   config->src_addr_width, DMA_TO_DEVICE, 0);
+> +err_free_config:
+> +	kfree(new);
+> +	return -ENOMEM;
+> +}
+
+[Severity: Low]
+This isn't a bug, but d350_device_config() mixes goto-based error
+unwinding with scoped_guard() in a new function.  Cleanup API
+conventions prefer either spin_lock_irqsave() / spin_unlock_irqrestore()
+with the goto labels, or converting the function to scope-based cleanup.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-enable-byt=
-e-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214105632.1938=
+335-1-jelly.jia@cixtech.com?part=3D11
