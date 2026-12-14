@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238324;
-	b=dGz8xLUMdur/by9a5XQgx6Q2vOKoI3FPV6+nemiSbp0E2lGKXIpcT/SsSiSUFoheQK53
-	 JHRiHLNwgfvug4cnHNlcGg6yAH2/5mkdhJbSHI16qhgXh7+lyeHNZAHApRmh8P0PaUCTB
-	 KNJ7k+KfiJ0tPBMOQyvYtyFQ1bn2VqHZsnpg+JhMg82X4riPxu8M/BmVoa5nsm7nzhHYY
-	 bTsRRfd8z0MNdfbZeNW5wrykcZJzGls3EotXweHdo14WEBXH7nTkTB74kC0kPuFEdhCdp
-	 WUbFR0CxfZFmGCYZraEBsKlF3w7PfFp+OSg75iHkU3eRm/XvsFOLS0sKaGXAJO1e8Nw==
+	t=1797238337;
+	b=WKKc5XIqE2LockS0UmJSfgeAM+Jnmf/XCa96rn0et9s5cWbLWNMXmVMyUrgXD3VMpaSY
+	 idgIloKdUqmGfOJ/KXeWhj5f+PEKRisPTOw3GcKyx2sK0A3zeEkIWTx1C4fDz8NuHtrVs
+	 mu31N2HL7OLM2nv6fhBN7c+l3K/B4sQN228lbu1PHQk9USWIZ2JfwMbrW9SHdlP5iFAG8
+	 pATSO6bdhc4Om08WB/gf/Z/VhPZ2VzwWDs4Mk96yDScBAfRMq3Pz1wj+MMVHRi/965Qz6
+	 +Rw7iCeV+ONnXHo+Q9o+dxPCVS9/6T3Hbmk+ufunvW2+slv93P/OMpKH2eqmFhkwqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238337;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
-	b=Zitwm32YdWbAPntBYd6KgP19WQP5QbqCdRyAxFOcC+rpv1vejwGXUCgViPkqaCuRAfi2
-	 kxi7FTgPrfuj1YX4rwhFbfGU211jJGtxSKwTd/Hhog0sTe15GGl4DgeN+SQ7Lz70xo0LT
-	 Vej0kfufaVNOr087qHj7HGC6hwuCcmiMdAGOsYtnyVGr/tJqv5KHmQNp9WBy2drEwLww2
-	 a37rTjv1fm9076Eeh+mVooznKxjzqViX7K0Npr9SlIVT8W3LyevbW5jwscY/+Jsslbh5p
-	 Y0cVQrVMyociCxybf7OuqOlAaUv+vYaTPVAbuh/m5rYRLldggbbA2OenEO5DVS4LSMA==
+	bh=vhlRQy0L6WGydX73wBgc1oqdDSNPZKraK+6zK8uRYD8=;
+	b=Y+oYHYUnRNf2YOIqPZiKNwQWUaa/mg+0UHB25vL7reyHErnUXexdG0yCEwmesVa4p8DK
+	 T6BX20F7NVsyYlQuhtrGmvl/+m3fYI/6DbNxi7gUC4II4VtEJrFyqhtFPUvhvossPN61h
+	 R0nAu9C+seMZE5Dxr01xTOCIr3HEAZHtlTiJFxg8TiHH7lTlf9J8lykzDhhMA5GRhphX+
+	 2jM5pl3GerZJpUwiGgVwrg7CJY77wk/7U9sffv8LQeErIZ+YTOK+8Y29A5Ui+DJnM2l63
+	 5GE2g5HqkuB6zFSsnfvflJftUhB/FeHPplQPbf5yuuu7WB1sWmNzpXJyQVHqjqHOQqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHIr2gZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5E7606A33C;
-	Mon, 14 Dec 2026 08:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FE8606A327;
+	Mon, 14 Dec 2026 08:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARD231w5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84841F01567;
-	Mon, 14 Dec 2026 08:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHIr2gZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120571F01564;
+	Mon, 14 Dec 2026 08:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238324;
-	bh=koXDUj4Gi9n1JVqimfVLWuSm37rZK9qIWih0wSQyf4Q=;
+	s=k20260515; t=1797238337;
+	bh=vhlRQy0L6WGydX73wBgc1oqdDSNPZKraK+6zK8uRYD8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ARD231w5VSu1/eYefZ68awWR5Sf45DWIxKLlbusPW59VJ5ztKfjEtmR3gLfQH2ITw
-	 75Pyr1NAjonzpG/PatAXJ4xrDqGboRyMHmvxj67U8KVwYbhi6zDzpQUHRutyzPZOIG
-	 s5JaHew77hnYlOwubQNMLlGpu1UanOSTFXHahGIYtxPZxKhAoQW5yS76h+kbEGSuKv
-	 z4RM0yM4qUL8ARCw+LSKJOr5ePbFAxFcjyPHaJqq5zuYbJDU+mFr937saibBCZDjtG
-	 aZpmh/tQTF03nmnEubHZbcYXKyC+BIzhuREdoSHNleMJ1uxt0ESAr3yhGrOktVo/Hr
-	 nQIUAGMLKsgBw==
-Message-ID: <c115e689-f39a-4a7c-951a-37a8906b2726@kernel.org>
-Date: Mon, 14 Dec 2026 09:51:55 +0100
+	b=ftHIr2gZjm02dGUZl5HYUiuf2nalY5uC7ACBUSywhMV0y8zjmdTczST9AEocWW+7y
+	 fxEJ1d5ZHb0CueOKWWVHs3poebKP4mDRUBXI57xaVNaAViwHvw3ULJfUuAf+QOp/la
+	 wi2Mm+HaiXfUD2JiwYS4+zgRiHeOhBRulY90B2npAF6Ss2xmeZkyb4PhsReXxMIsE2
+	 NEGkmHhrdc6XdrrlP1A2XrwpD9qRW9tzVeAZhuB18UyvRqvgCxYFmo+ViNOidescTj
+	 zB6/mqHl6bNwjDcq5kz57s970enUzsMlm2Ry+fYPbna17xhMzNdAzWGyDlmN9GHzEz
+	 UXknHnrR0T/aA==
+Message-ID: <27c8208b-a565-465f-8867-158e9a54039e@kernel.org>
+Date: Mon, 14 Dec 2026 09:52:12 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,17 +52,14 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/2] drm/msm/dsi: reparent the DISPCC link clocks at
+Subject: Re: [PATCH v2] arm64: dts: qcom: reparent the DSI link clocks at
  runtime
-To: Yong Zhang <zy349931@163.com>, robin.clark@oss.qualcomm.com,
- lumag@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, abhinav.kumar@linux.dev,
- jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
- airlied@gmail.com, simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org,
+To: Yong Zhang <zy349931@163.com>, andersson@kernel.org,
+ konradybcio@kernel.org
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
  conor+dt@kernel.org, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261213232043.9933-1-zy349931@163.com>
+References: <20261213220821.14011-1-zy349931@163.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -108,39 +105,28 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261213232043.9933-1-zy349931@163.com>
+In-Reply-To: <20261213220821.14011-1-zy349931@163.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 00:20, Yong Zhang wrote:
-> This series makes the DISPCC byte and pixel RCGs reparent to the DSI PHY
-> PLLs at runtime instead of through assigned-clock-parents, which are
-> applied at probe time while the PLLs are not running.
+On 13/12/2026 23:08, Yong Zhang wrote:
+> The DISPCC byte and pixel RCGs are reparented at runtime now, after the
+> DSI PHY PLLs have been enabled, because the mux update cannot complete
+> while the PLLs are off.  Drop the assigned-clock-parents from the DSI
+> nodes of sm8550, sm8650 and sar2130p and pass the PHY PLL clocks and the
+> RCG clocks to the DSI host instead.
 > 
-> Patch 1 moves the reparenting into the DSI driver, after the PHY has been
-> enabled.  The link clocks are not enabled yet at that point, so the
-> driver prepares the PLLs around the mux update and the rate changes and
-> drops the reference afterwards; the link clock enable takes its own
-> reference.  Patch 2 drops assigned-clock-parents from the DTS and passes
-> the PLL and RCG clocks to the DSI hosts; a bonded slave takes the master
-> PHY PLL clocks.
+> The bonded dual-DSI board that pointed the slave's link clocks at the
+> master PHY (sm8650-ayaneo-pocket-s2) provides the master PHY PLL clocks
+> for its slave host now, which the DSI driver picks up through the
+> per-host clocks.
 > 
-> The clocks are fetched optionally, so platforms that still assign the
-> parents in DT are not affected.  The new DT requires a kernel with the
-> runtime reparenting; the DTB and the kernel are shipped together.
+> Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clocks
+> work as before.
 > 
-> The dsi-controller binding update that allows the additional clocks was
-> posted separately.
-> 
-> Tested on the Xiaomi Pad 6S Pro (sm8550): the display and its clock tree
-> work, and no RCG update or PLL lock failure is logged.
-> 
-> Yong Zhang (2):
->   drm/msm/dsi: reparent the DISPCC link clocks at runtime
->   arm64: dts: qcom: reparent the DSI link clocks at runtime
+> Signed-off-by: Yong Zhang <zy349931@163.com>
 
-NAK to all patches from you till you slow down and read the docs or
-tutorials how to submit patches upstream.
+NAK
 
 Best regards,
 Krzysztof
