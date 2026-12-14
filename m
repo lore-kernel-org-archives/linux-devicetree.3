@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234008;
-	b=R56kYu6XoiskT0ERJ3QC8ai2T0Xbjh0X37yWKalvQiapqXgq2FsURqTcrh0t8PKhqPdU
-	 BF5p1BIacrJ7TqRN1t1HBQn4NDohC1s3EPPKOOoUGr6/NMTIc2OIl/yHOizDgjjhNe6DJ
-	 B/npRKe9Osizf6Hwyt+NIMuAHLAtxtxfjmzcq6dw7KoSE+KOOSLFz9o53Cu7wZi3ldxCp
-	 f2wEcoUlJ+niK7XDPGe9NzPs3k/wssg7JDPN3Ooxykm6psaKp/gbAbHVMppiJAEYWaXCo
-	 wL2chpnUVebxM60BltvLIYOW0Fv6DM8uEBByiBGJtGowwfPk8gnwodDC5Swzd9pufjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234008;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
-	b=PP1tz/4M3gpjDc5jyqyBo2pME1WHov4BZ/BzaIy9wxRUbJdW5vEkznak4jNjZeq4fIQk
-	 eVVvzqAA86consFTE0cEqMjHwLgXznLIY5ALx9+3YpF0OSSVCcEaAhHWttOzxVj0MDNvi
-	 dHZ0mJaG2zy85OFFEE2I1aaZiRCwRlOYh0g3RXooCBuP8K8rz+ZftIOLFzK1Wj7pwWL06
-	 p4wLihW2Em31BLCE5jGCZHTRKGbdIwwBrKxybq7HHcPr+nZ/fxWwYx2uOmCsSTR+q6reh
-	 rBpoXF0HZhxBJd09yYt4/SbZVDgDa+XhEP35Dnq4IOK82RH0wGS2Zrm71fqpwFChqgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="d/NPWX0s";
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797234383;
+	b=U6qO9JuRolG5m1w5sWyrXyuZBef3L7R7Hjchrv8i7bna1W9friThU1huNWPxtUWOWGWQ
+	 F8phcSqInIuIUEFCTSbQyUUBgRF8ZMxOuSek3jCZIDOgg7i7wcMMhkx/wrTaRr04T8zQ+
+	 KxsH+xnOGeXELlz/er0Idws3uggxCUcvgSlCDQt4Aq94mFRva6WNm8qwXw2V879Ijf4Or
+	 e7SgKHrLfdFw/uFbd+SAc9M9IagTbBtHOdgWvApsJwnG3ujgZaROeDxg277sIhfj9hskk
+	 NrJgl00anf7FpXaY6nclnHgpT1FnThpJ78qyAbssd7mZncbg6am2YJMw+dZV9SBUoGg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234383;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=Q2WSqSBILgTnrQJ96yYi6I/XMFhJLO5fOrEIuEDWe3A=;
+	b=1FMYlQKQzGzF/bjDFJXw7/XjUkYI8OognpiMVl6HUmqzkZM53MocaTSy9aQdcwl+6eZJ
+	 JFehCfjnkEFYniO0XS4JRAPiQ3VVCso+Memyl/35T9xqLwI4jlaF2/zIb7NpOlnZzbl/P
+	 GHFYxhHTzNeMJyOYcbYdrh5D+Hu3AsIVtR8GUkTaKnGn6/dEucfwQdvLaSDolILeXKToe
+	 v+9K2GZbAC8/x6yIhR/UgeBATqH85Wj1l2dWpf2aRTazPHE/WzzX+o93Kc5PciN2psjn1
+	 +rD1vwPwjfsfsrfsOUIa0KGDB+5uqlPMFI7dt3bnB89Q+XsuzS2yIZk+dKb9vUVhgyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HeBf5hVQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75C1606A31D;
-	Mon, 14 Dec 2026 07:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A75C1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900F4606A31D;
+	Mon, 14 Dec 2026 07:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 900F4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=d/NPWX0s
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=K7YmPqcHy5GXInC2346HsC6Fi3mOtY8rbczaPsLLr8Y=;
-	b=d/NPWX0sx1e64lAA3g0TFdAiaTZf81B7OfcE/W0UUR1zittViVf+Uh0PmKEV+rj9qnHJe5nJt
-	DJu9ZIZy/kpRqsXtT4cJME4uVBjEBcyXIZ8OoyKkJLZz03He8q6EMJpmRJLb+hYbq6AI1cCK2CH
-	bEeSv3StZs0q4WIBJjyLUGw=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jnsVK4vhlzmV8P;
-	Mon, 14 Dec 2026 15:38:17 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id A3FC040563;
-	Mon, 14 Dec 2026 15:39:55 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:39:53 +0800
-Message-ID: <c032d860-c712-44e6-94fc-99915aa3f4ee@huawei.com>
-Date: Mon, 14 Dec 2026 15:39:52 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HeBf5hVQ
+ARC-Seal: i=1; a=rsa-sha256; t=1797234372; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=FB2MzRJTYiJSZWTMd2lB3cFlIxZkl5anDhGb8ecrokG45b3Tcx8Ouq2Kv5yjk7b29VG3HL/2Jyy1d+SfUuAml4S2tGcRkLNAYF5AHUnEA7Cu1CuK9Yvj0BuNhxb5aZU/2d6Dj0hTO8d1Dkt7U2KJNffNpkBd7SJaF283lu/iXMM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797234372; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Q2WSqSBILgTnrQJ96yYi6I/XMFhJLO5fOrEIuEDWe3A=; 
+	b=M0Zee1/CsmLtsUUkOqWZgNXO5aeO3YKaDDIYPRdktflhmenXFQeUA4Gcu7AOqqdN5IuCZfDYDzGUMDMlXTGejkwvNX+CVgjPrTDNbLdrjXDZribfdcnOWfvIk9Zz5ruUVdqQJvN820ilGexWQJawm9303W5KFz8QUDjxMrku12g=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=HeBf5hVQpNqEOsK3Wokw3j+B+nrMKZhA8MhJZfv5/4zeIsiFJz8rbaElkHRPFVUl0/8ck+dGG+wSs/vyYQrZFXGaxN1ZZyrykyhtFVY0Qd2tuHkzoBgddgK3weKcbkbAGcd8tJZsUgbkYUpJY5HCHHN+4yyBi4leLmzAXJdM4Ic=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=Q2WSqSBILgTnrQJ96yYi6I/XMFhJLO5fOrEIuEDWe3A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797234371498643.9578174455883;
+	Mon, 14 Dec 2026 13:16:11 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH 0/2] interconnect: qcom: Add Camano interconnect provider
+ driver
+Date: Mon, 14 Dec 2026 07:46:01 +0000
+Message-Id: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,141 +61,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
- retries
-To: Mike Rapoport <rppt@kernel.org>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-11-ruanjinjie@huawei.com>
- <179717188471.3624414.10906911884708599352.b4-review@b4>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188471.3624414.10906911884708599352.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12OzU7DMBAGXyXyGSP/JbYjhHgP1IO93YWlxAE7r
+ ZCqvjtuy4njSN/Ozlk0rIxNzMNZVDxx47V00A+DgPdU3lDyvrMwykzaaCchLamskgFk1D65YEf
+ aoxP94Ksi8c9N9rq7czvmD4TtavhbVPw+9i/bfSZyaihhXRbe5kFBIh8skbbkvTMU9KSip5gx5
+ WBVb0hjDPaqWrC1dMubh6f/dfB5kCctlXRT0BFA00j5hQthLasyVj1yeRa7y+UXvmMUIQABAAA
+ =
+X-Change-ID: 20261214-camano-icc-917a4835fde4
+To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
+Add the RPMh Network-On-Chip interconnect binding and provider driver for
+the Qualcomm Camano SoC (e.g. SM7550).
 
+The binding example uses the GCC header from the Camano clock series.
 
-在 2026/12/13 22:24, Mike Rapoport 写道:
-> Hi Jinjie,
+Tested on the OnePlus Nord CE 4.
 
-Hi Mike,
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+Aditya Choudhury (2):
+      dt-bindings: interconnect: document the RPMh Network-On-Chip Interconnect in Qualcomm Camano SoC
+      interconnect: qcom: Add Camano interconnect provider driver
 
-> 
->> The file-based kexec system call places segments with kexec_add_buffer(),
->> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
->> copying the payload at kexec time.
->>
->> When load_other_segments() cannot place the initrd or the DTB, the
->> segments of the attempt are dropped but their CMA pages are leaked.
->> Release them with kexec_rollback_segments() in the retry loop and in the
->> error path of load_other_segments().
->>
->> The loop makes progress by advancing buf_min past a segment placed by the
->> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
->> segment are released, the next attempt can get the same region again and
->> the retry makes no progress.  Disable CMA for the retry.
->>
->> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
->> raise the walk's lower bound close to the top of memory and leave the
->> retry with too little space for the initrd and DTB, failing with
->> -EADDRNOTAVAIL.  Only advance buf_min for segments found by the walk.
->>
->> Tested with a non-crash kexec_file_load() on QEMU virt, 1 GiB RAM and
->> cma=64M, which places CMA at the top of RAM.
->>
->> Before the fix:
->> 	The retry leaks the CMA pages and kexec_file_load() returns
->> 	-EADDRNOTAVAIL even though RAM below CMA is free.
->>
->> After the fix:
->> 	The kernel and initrd are placed below CMA and the second
->> 	kernel boots.
->>
->> Fixes: 07d24902977e ("kexec: enable CMA based contiguous allocation")
->> Cc: Catalin Marinas <catalin.marinas@arm.com>
->> Cc: Will Deacon <will@kernel.org>
->> Cc: Breno Leitao <leitao@debian.org>
->> Cc: Pratyush Yadav <pratyush@kernel.org>
->> Cc: Andrew Morton <akpm@linux-foundation.org>
->> Cc: Yeoreum Yun <yeoreum.yun@arm.com>
->> Cc: Baoquan He <bhe@redhat.com>
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
->> ---
->>  arch/arm64/kernel/kexec_image.c        | 12 ++++++++----
->>  arch/arm64/kernel/machine_kexec_file.c |  2 +-
->>  2 files changed, 9 insertions(+), 5 deletions(-)
->>
->> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
->> index a2a7c283b3318..1cbb3c73c6e95 100644
->> --- a/arch/arm64/kernel/kexec_image.c
->> +++ b/arch/arm64/kernel/kexec_image.c
->> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
->>  			break;
->>  
->>  		/*
->> -		 * We couldn't find space for the other segments; erase the
->> -		 * kernel segment and try the next available hole.
->> +		 * kexec_alloc_contig() ignores buf_min and always returns
->> +		 * CMA memory, so disable it and keep buf_min.
->>  		 */
-> 
-> "always returns CMA memory" is not quite right, kexec_alloc_contig() can
-> fail and we fall back to the walk. The point is that it ignores buf_min
+ .../bindings/interconnect/qcom,camano-rpmh.yaml    |  136 ++
+ drivers/interconnect/qcom/Kconfig                  |   11 +
+ drivers/interconnect/qcom/Makefile                 |    2 +
+ drivers/interconnect/qcom/camano.c                 | 1860 ++++++++++++++++++++
+ .../dt-bindings/interconnect/qcom,camano-rpmh.h    |  143 ++
+ 5 files changed, 2152 insertions(+)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261214-camano-icc-917a4835fde4
+prerequisite-message-id: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
+prerequisite-patch-id: 6b773a8c720213a48612200afca8e92bc2a54f45
+prerequisite-patch-id: e269bd21662f9796ef2d3efb5e2ddd69fc9e4d8a
+prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
+prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
+prerequisite-patch-id: 93c14a6e995fd728c4c2cf7538ff815981fd7d89
 
-You are absolutely right; the current comment is inaccurate and needs to
-be corrected.
-
-> and buf_max, so advancing buf_min past a CMA segment does not prevent
-> getting the same pages again.
-> 
->> -		image->nr_segments -= 1;
->> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
->> +		if (image->segment_cma[kernel_segment_number])
->> +			image->no_cma = true;
-> 
-> image->no_cma is set from KEXEC_FILE_NO_CMA, and here it becomes
-
-Indeed it is.
-
-> internal state that disables CMA for the rest of this load, including
-> the initrd and DTB on the next attempt. That's fine, but please say so
-
-Yes, you are right!
-
-> in the comment so nobody mistakes it for a user-only flag later.
-
-Fine to expain it.
-
-Thanks,
-Jinjie
-
-> 
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
 
