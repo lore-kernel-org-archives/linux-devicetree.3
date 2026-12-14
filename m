@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234432;
-	b=LlpL82RMyRYxOYCiVtwNJEiDlULX0evfIKxN7QbTcQS7W0JIuJ8U35QiUU4w5JWoZetF
-	 0hT4ZwqJgX/0yqOJHDdiIazbuMoDa8/CGr+3mR6WDVKWx4FrDLZBfVNcO0SgNuxDO3AaV
-	 OOEaCLgAVVL3kW3hNPS/t/QbqZueEVCjqHphmoNllHiBrmjIJYemaBoSK/tysppP6oslN
-	 tIregCu0Zi6Lo7D2GQNgwo+EOuM2h/ErU4tTR8WZbhf5WlGPhbr7GQej2UFZdphtmUxC8
-	 af5UWUh/QrSoOKneezNJchO1JO2WfTcI/f7ivZBpa1KDmlzfs4IooOm/YsMcsi2fl6A==
+	t=1797234467;
+	b=dF8zu8RtMbYN91BqvvyKRpWkWHZEeVcPXlU/chXiPG3U2Ip5fS0F1tawzCmFYGRzf4sH
+	 1C9kobGr4PHijePmCp3Qez6uv735LiogJtZhoecjFReXK750CZmF/Hom1TXJL23yW9Kdp
+	 OrCVZFnQX7bKXPiHbQcie5FiI88eZMWW/pTgYlUt/kQx/4lMpCsR35pkgUlq1EmUFt2b/
+	 6Lz8lJ6XcRFGVIWGsBJbJqUqvxxTMq3vEg2k6cBF8XRTD1JvAUg08DAviC2fLdHUtspZ5
+	 1tlL6dvNDXp31sX0HSWZWNX+dBmPQc23nDcXLfALhIKZWfEV8Ob+e5XCzo3P0YO1gtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234432;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
-	b=xOCqKNVqXsNQI/QGHgvcaOocqxkLF3h3ZhZTWwITXVwrUIV/g2D220Kgqnd0QaK5YmUt
-	 OCZvvZ1H5c88vrrAKv7HY36hB5P2Z7ogjbP45VsxvzHHKM4qQ0Jf1rY9euRIV6uWh7ra4
-	 TOpnpu58vVimq5V10ATNwRslPxDdPTPeKxT7oHz7M4veFKCeRht0RPbrNrLZfelyRLexz
-	 UwvpnyJUVHMnpCExH1uM0PbgyBiFkHGyK/jzTegBN5yS5VZKxZ8OXQ/Z30idoPWyWIBam
-	 XXTZvM8O9md4iKrkMujBhXVm+72zXqNPoWl3NG4uKOcdegod1vUDT97ZLUZz2RWg7iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234467;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=MXlBGJkaBXsEMNTcOocLQI3LrmrBi9HOf3AD0ksjRVf3clFHL24IxqL3INbDH9a6s68W
+	 8vBBZoe8Zg8QzVnLm2WzpB8JbD79iaeILAh0HhncehWZ6vDNnoooUt62hPUsgD6KJIZTr
+	 AFICgv7/oKSGteNzuZjMGO0Rlo1ImwVwHmJIozXeLEwgAaNNSULwn58Qef+5u2e3FlQOB
+	 kHFAQC71YURL4WsjwH6sQkgQU73OBjM9UkM7EdSROFdcDYM9hFC7CWlLLdRDvEUQZT7sm
+	 qY8euJ/V87ncgE+bALi8+u1poAogdF6wiYQOuGenrdKcJWL3Uror0DR0xxu3Ny4e3UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="q/QtNexx";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D437606A33B;
-	Mon, 14 Dec 2026 07:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D437606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6FE606A31D;
+	Mon, 14 Dec 2026 07:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Rrc76Vmh
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=V6n7Ax5TFQwDipuRoK4hFmbWs+LdmGVxdbimFqntPC8=;
-	b=Rrc76VmhNO8GXzxZl6PM8B4TUpwyeBD/ClIUAohRt25kXbwsUCNVLpAX++L57Hk5wzK6zz3iH
-	Zrvo+kFcy3toF9bE7ZxgPNSoZzBNkI0uadK1XivSZHnyA+5JaVXxdTztGEohK70loZ8SbJKV8QY
-	BlBOpo3qHfmznXjyilCNpYk=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnsfW1ByGzcb1P;
-	Mon, 14 Dec 2026 15:45:23 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 82C1E4057D;
-	Mon, 14 Dec 2026 15:47:03 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:46:59 +0800
-Message-ID: <e49c49f1-c63d-4c93-b19f-5a93e96b7b45@huawei.com>
-Date: Mon, 14 Dec 2026 15:46:58 +0800
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=q/QtNexx
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=BUH5eY+56ODFJEnJocPqZh/VlyI6xA06FCgrtQXzkSE=;
+	b=q/QtNexxXZSWbX5Uowa2cg6j8WzNK7kcisnvI9MvXZpXOczTBQntqhDKlhZNbywL3sPZtCR/em4IYV7rtKSo7kcrlNvjGloickykz4zYqZI3BcAnJp0ZK/HypNh9PNyJLT4ciQPmAZPTsGcz2LpkwDMw190/G5uq+Mf9WHcnS2o=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:02f35516-021b-4825-9809-32822b2b03f1,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:92d3c5cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
+	ent:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a3a1d396f79211f1a7aecdb2598be72c-20261214
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1972405136; Mon, 14 Dec 2026 15:47:40 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 15:47:39 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 14 Dec 2026 15:47:39 +0800
+Message-ID: <f52dcc63abb3497de3097c8cd2bd676cd15481fb.camel@mediatek.com>
+Subject: Re: [PATCH v13 01/15] ufs: core: Return a negative errno from WLUN
+ suspend/resume
+From: Peter Wang <peter.wang@mediatek.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, Asutosh Das
+	<quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, Pedro Sousa
+	<pedrom.sousa@synopsys.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>, Chaotian Jing
+	<chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro
+ Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>,
+	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang
+	<baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>,
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+CC: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-msm@vger.kernel.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-renesas-soc@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+	<imx@lists.linux.dev>, <devicetree@vger.kernel.org>, <eballetb@redhat.com>
+Date: Mon, 14 Dec 2026 15:47:39 +0800
+In-Reply-To: <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+References: <20261211-b4-ufs-s32n7-v13-0-9c196a0a00a8@oss.nxp.com>
+	 <20261211-b4-ufs-s32n7-v13-1-9c196a0a00a8@oss.nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,96 +106,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] kexec: Rework segment loading and fix CMA
- retries
-To: Mike Rapoport <rppt@kernel.org>
-CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@Red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <179717188470.3624414.12619726060857444333.b4-review@b4>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <179717188470.3624414.12619726060857444333.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-MTK: N
 
+On Fri, 2026-12-11 at 10:41 +0100, Larisa Grigore wrote:
+> __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a positive
+> result
+> code, e.g. from ufshcd_link_startup() when DME link startup fails
+> while
+> restoring the link.
+>=20
+> The runtime PM core treats any non-zero value as a failure of the
+> WLUN,
+> but rpm_get_suppliers() only checks for a negative value. The LUs
+> consuming the WLUN are thus reported as resumed and receive I/O while
+> the WLUN is still suspended.
+>=20
+> Convert positive values to -EIO, as ufshcd_init() already does.
+> Do the same in __ufshcd_wl_suspend() for consistency, so that callers
+> always get a negative errno.
+>=20
+> Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for
+> wlun")
+> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
+> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+> ---
 
-
-在 2026/12/13 22:24, Mike Rapoport 写道:
-> Hi Jinjie,
-
-Hi Mike,
-
-> 
->> ARM64, LoongArch, RISC-V, x86 and Powerpc build the elf core header
->> and place it together with the initrd and the DTB with almost identical
->> code.
->>
->> This series reworks that path into common helpers that the architectures
->> reuse, and fixes the CMA page and elf core header leaks in the arm64
->> and LoongArch placement retry loops.
->>
->> The patch organization is as follows:
->>
->> - Patch 1 moves the release of the elf core header into the generic
->>   post-load cleanup, so that the architectures no longer free it
->>   themselves.
->>
->> - Patch 2 adds the common helpers for reuse.
->>
->> - Patches 3-7 convert arm64, LoongArch, RISC-V, X86 and Powerpc to
->>   reuse the common helpers
->>
->> - Patches 8-11 fix the CMA pages leaked by the retry loops and
->>   the loop that makes no progress
->>
->> Tested with kexec_file_load() on arm64, LoongArch, RISC-V, X86 and
->> Powerpc under QEMU, including the CMA retry paths, loading a crash
->> kernel and booting the second kernel, with the agent help.
->>
->> This series is also available at:
->>         https://github.com/ruanjinjie-eng/linux/tree/kexec_rework_cma_bugfx_v9
-> 
-> I didn't dig into all the details yet, but the approach seems good to
-> me.
-> 
-> There are a few nits in some patches and they are still missing acks
-> from arch maintainers.
-
-In my opinion, the main issue is the inaccurate bugfix no_cma comments.
-The discussion in v8 has determined that the elf core header reservation
-keeps in architecture (generalize it when do ARM64 crash hotplug). I
-will chase the arch maintainer to give some acks.
-
-Link: https://lore.kernel.org/all/awgmlnibFRpjgG2a@kernel.org/
-
-Thanks,
-Jinjie
-
-> 
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 
