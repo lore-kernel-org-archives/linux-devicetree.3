@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249076;
-	b=q2mtz9OGlPNoeEzREuob7wOus43rucFOXK8AFVhl9UPO1/E/m0/9fCzoAsjU2+O4g5e9
-	 yGBU1OnYhGsER9YvKL1yYMTbg28joBpje9BT5Vw01hYyv9xNjoD23WA5W3eLxT+IPUD2v
-	 tOUDzp5TF1c9zd2daqEPsNSE6L5H3qwawOtPBHXfLzrVSwjnYm/6LQ/WK0skVjqTdys1I
-	 C6nIKbcfHpqMtEWuIi1p0c9i25HYN+rK7wLAScQ1fjs2COyLV2M5Peg93krLDhvHzcMtM
-	 HNLRWQNv9Ctgkb+XLNFYu/n9GeApSSmhDqYtYS1naSRIfxEOXJOTZYU7GHMl6OJuv/g==
+	t=1797249169;
+	b=YfiVMFFLeY67lZuaMo5WlJlg+bGFTA55JVjLHLHBT5b4/8xturwSCqvlm46Bfxrpirid
+	 Aq1Ye5zYZPdz3I5GawMj4rIrzGeJ3V50vpvSKaEmHYCoKUVyIS/GU51/NzvOgvrJk2+lS
+	 ZIgrIdPxSuk7AF+AM1hxvGme59HWnQcCamL5oP30Aq5jMZRGyxdt6AHyKPzKquUkO37qj
+	 SMkosY+kiXGvn0oAu2XPi917oq+eqo1EYCC1JHMEbG0waSU/CtOPfO5hSgAhiK/xlBbtY
+	 r0tY1B+byybW3VEGD9L9g2JvfP2jg9umQxwvjay8iBNRlcnsSBpbeglrSK90ohNw+3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tLysUPoAETtycdbMDCntvMiKO74cmyEHnC5rBG+VhQw=;
-	b=mRkxpkvz/iv0AE6mcds8SDsunRTYtpKwHIw9KFIi/3iKCED1zPb/sGR/gQuO7Wbl08nR
-	 2ArjzaHMoGBuatJoLvK0kj5ctP35CW+PQ+1on5BKrJDGejAWf4wGFQuwKECqD3r3IRd1M
-	 +AAZyottgMSnWEHgKLPc/BgiZpU0a6+1XlIIy9sVYP/7ywyBdzD0hAPrERIMdfI7bcc3L
-	 cWli06/5eeNB+T2zMZPI/pyNTIHGAMzcFPydn8Mkg+jbU9v9MKpVxkjws6tWrwLIxl8c1
-	 gfrhwVBIM2rgHT0zfHcNoUTlwc5foLSOXa4kbNqOW7ptENWeboFtYPCBsdOEf6OZlVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249169;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
+	b=fhxBzXX3T5Xmp314i5+qqf9jQQuZCicTxi+tgO7Qba5W7ZS+7AMUEbZzT9f/PdlVdSKM
+	 XH+fj++uf0tUfHEQV/doprWLRd03GKslSeZ/cjUR57zggQOlNxH0p51J5Km8mD8bLBgoi
+	 2eKD1WsIuw4GQ68/2qS8aLK6MCjM8Q5IcnwcWDJOsRbwKtctgtEavuOtsyVvUmhz8IaqG
+	 qClzTdq9GISKnr+nsEwDThNiATPJXOHr64jjsVmpHfKO0NOMxw9xCcAKdcnie6CPIAvQm
+	 c6yn3SREs1tTMBdksEWM8Er6JQHLqMjjWv/so0L5k4AcvpeurcqbUZeUrgLlC4dZzfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMtQigPe;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFC2606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFC2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984F6606A31D;
+	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMtQigPe
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2137155f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:51:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797249074; x=1797853874; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tLysUPoAETtycdbMDCntvMiKO74cmyEHnC5rBG+VhQw=;
-        b=iMtQigPe9Ox1Mj3ts6ppFbjssYfnhth8AgyoG8X8cl9sxp7OCXKkfKMiEetFTSdgrJ
-         NSq+yQw6kR8MbvhIcpo7i8kLrWiPjo6RRHH+WAQyoI7OUGyF1RtFl2jXPZnQMzF4GGSG
-         9SkKqCN4Rb/8dS1Wy68pqtqXE5sYZTvTOnA75bVrYkmlNcaDkDkhc7EvPlShsTUhTBS3
-         ad9fcCeuojy9OoTUPnbwJnEJi53LYiXMeWqYx1Kcbzib089E8Diu6QGlkBbiZ/OAgzBa
-         LTjWdfOixzUoN9eqHkXjosIOM6L9Ht+mNP573cf7CoM927E/Gs2jKA/PhniJ9Udb8bsG
-         Miuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249074; x=1797853874;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tLysUPoAETtycdbMDCntvMiKO74cmyEHnC5rBG+VhQw=;
-        b=fDXuXQvY58fKWW9v6fOQe+cYK19vrKLc+E0szGkIGpcYmRkF/Nq+U2Vklc03Zn5OPO
-         ulESJsRBM3B7UtdQMA9VF7lEK4Qvag9AQAZQLseVy+QUxqeNuwrRYz0ukHEklNxl+pkV
-         E6MCka6PONwtJeCSZe9SKK0TqgdcVIlw7Yb5kLIcZQ43lwsuJLVFx5XLpfEea2jeqcvX
-         ahgRKD1xY5ncnnHVyMl8pRhtsyBS6Q5IeXy74lHTILJYuKdUQW7xBc8XgRM1JdRz1uk2
-         jEoJONK36hxhbR+loOvoK90g8L6ttsDdXg6alUxvOSaheFAaWxf4I0yywxfEHsuS6Tvi
-         gjeA==
-X-Forwarded-Encrypted: i=1; AL+hErGV04b3/mpw1MSz2TfMDaHPgw1V71VlsI1zuAmyreUV8I+YWWUB+pDQla26RBNoyKVJZvFhE2tGZs/y@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z8+mATZjoJH6J68zRt9BsIRxke2CUmZej/fKF8iH24ohiomim
-	oaadaXzdvbhnETnOtk3kmWxRGml2BoueNneGeIpMIkDgymEIKmJ6VDvc
-X-Gm-Gg: AZFdTZeF08f1aRJFrRPwYWGxvQ6kYSQF0AlKVl6R7M4KsApvoc3y2Sr1mMy/QUjQJ+W
-	p1a0dj8kvpesos5VyqkfECw1z+4wfRzy8yFTy6DQ1pK5zcJluhVBfK9l+RAz0o9857ivd4pLVj5
-	erIJ35Rp1DklYXxCwKdOEwCXSq3NXws5qASMA/KZIzfPGxL0POf9E+Zv0zZifzr9wHC7GL+ZAIk
-	b87GjfYmwCoku1SVDGXh7ggLThhtcSM4nx79TXyrXnDHkoJmrGwsurYYmlS+HEhImEP4YXjuXXG
-	ibn81+o/APsRWxLBj4naDM7osUeUsJDt7nvQe7KljKnUhUuwd7FCy+S4Ump6uyG7/QS2PmFaGEk
-	fgChqpYMbeLQcqjHc74puGkRYG5mOnGmH2WkXtufoXTR8yVlyE8cCd6DUNevCQmxcjqRX4C789V
-	PDmW3a+E+FD2C7u8QzpjQwAQ62FDtCV38SfereCVLNCjy8LtvyHjhHegKP/+6EXN1841wWhq8W1
-	K6lB1rhXpxjinvlgNJg2dcf7zUqd5TtTxjEXq364HKDN24x8T+H16GDO0cb1Ebgq/UejXBBeqNv
-	U4ueVFTl8ggZHCgCBW9bjASRrCXONk6y5EyJj3NcRM/djXRkmxBiT5GHsrTFug==
-X-Received: by 2002:a05:600c:8a18:b0:4bd:848b:553c with SMTP id 5b1f17b1804b1-4bd848b56ddmr27713595e9.8.1797249074194;
-        Mon, 14 Dec 2026 03:51:14 -0800 (PST)
-Received: from [172.24.138.145] ([137.71.226.102])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd815efcf1sm89018135e9.4.2026.12.14.03.51.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:51:13 -0800 (PST)
-Message-ID: <159be00e-828e-4b61-a199-cb5d680aa7b7@gmail.com>
-Date: Mon, 14 Dec 2026 12:51:11 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4558A1F00936;
+	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797249169;
+	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ih7ThFx27QV0K/ew7q0QAl+PdNd79RKgbNbI+NTMClPchHR5yHoHLUeTsvop5/GfJ
+	 mBpgniTrDrMnjP6QIki0AFYlQoMb0iLnUouTp164immH8HrFSp74Lr8UEsE9NOxa7H
+	 8VcL7Hq9MKq/Do49XfoNrG6VRhgKqfotk9FwnsU8LGncEP88/exUBvKj6tpQ8A4zCm
+	 FaIDDmFi55G9BEgS4a2NHchVrDXSTPRNFdn08x9EyzbMeb+iWhKGZSowPub5V/kFri
+	 mBMEirzKeT23TS7wpKOQQHJjnrlWju1rPeHZI6NE99IjXLt3f/OdG11EZ/2rNshdoo
+	 eMfHLf53w6qHA==
+Message-ID: <sashiko-outbox-268488@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 07/12] riscv: dts: zhihe: add A210 core support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
+References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
+ <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,88 +60,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/18] iio: adc: ad4170-4: Fix output data rate on
- AD4190-4 and AD4195-4
-To: Janani Sunil <janani.sunil@analog.com>,
- Marcelo Schmitt <marcelo.schmitt@analog.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org
-References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
- <20261210-ad419x-release-v2-7-f51041539ebe@analog.com>
-Content-Language: en-US
-From: Janani Sunil <jananisunil.dev@gmail.com>
-In-Reply-To: <20261210-ad419x-release-v2-7-f51041539ebe@analog.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 11:52:48 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] riscv: dts: zhihe: missing TH1520 mailbox header, binding, and
+  driver support
+- [Low] riscv: dts: zhihe: use generic timer node name for CLINT in
+  a210.dtsi
+--
 
->
-> @@ -2471,7 +2476,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
->   
->   	if (!ext_clk) {
->   		/* Use internal clock reference */
-> -		st->mclk_hz = AD4170_INT_CLOCK_16MHZ;
-> +		st->mclk_hz = AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
->   		st->clock_ctrl |= FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
->   					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
->   
-> @@ -2498,6 +2503,8 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
->   				     st->mclk_hz);
->   	}
->   
-> +	st->mclk_hz /= st->chip->clock_div;
+commit 55ae447c181c100103a081cc3af64c59d3aef97c
+Author: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+
+riscv: dts: zhihe: add A210 core support
+
+This commit adds the core devicetree include for the Zhihe A210 SoC
+along with its SCMI clock and reset ID headers.  It describes the CPU
+clusters, PLIC, CLINT, pad controllers, E902 mailbox, and SCMI firmware
+interface.
+
+> diff --git a/arch/riscv/boot/dts/zhihe/a210.dtsi b/arch/riscv/boot/dts/zh=
+ihe/a210.dtsi
+> new file mode 100644
+> index 0000000000000..ea80728b53156
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/zhihe/a210.dtsi
+> @@ -0,0 +1,463 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Copyright (C) 2021 Alibaba Group Holding Limited.
+> + */
 > +
->   	return 0;
->   }
->   
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/mailbox/thead,th1520-mbox.h>
 
-[Severity: Medium]
+[ ... ]
 
-Does writing st->clock_ctrl to AD4170_CLOCK_CTRL_REG clear the hardware
+> +	firmware {
+> +		scmi {
+> +			compatible =3D "arm,scmi";
+> +			/* E902 takes no ACK interrupt. SCMI marks TX done itself. */
+> +			mboxes =3D <&mbox_e902 0 (TH1520_MBOX_REMOTE_POLL_ACK |
+> +						TH1520_MBOX_LOCAL_POLL_ACK)>,
+> +				 <&mbox_e902 2 (TH1520_MBOX_REMOTE_POLL_ACK |
+> +						TH1520_MBOX_LOCAL_POLL_ACK)>;
+> +			mbox-names =3D "tx", "rx";
 
-CLOCKDIV reset default on AD4190-4 and AD4195-4?
+[ ... ]
 
-ad4170_clock_select() divides st->mclk_hz assuming CLOCKDIV keeps its
+> +		mbox_e902: mailbox@320000 {
+> +			compatible =3D "zhihe,a210-mbox-ap";
+> +			reg =3D <0 0x00320000 0 0x4000>,
+> +			      <0 0x00311000 0 0x1000>,
+> +			      <0 0x00312000 0 0x1000>,
+> +			      <0 0x00313000 0 0x1000>;
+> +			reg-names =3D "local", "remote-icu0", "remote-icu1",
+> +				    "remote-icu2";
+> +			clocks =3D <&mbox1_pclk>, <&mbox0_pclk>, <&mbox0_pclk>,
+> +				 <&mbox0_pclk>;
+> +			clock-names =3D "clk-local", "clk-remote-icu0",
+> +				      "clk-remote-icu1", "clk-remote-icu2";
+> +			interrupt-parent =3D <&intc>;
+> +			interrupts =3D <336 IRQ_TYPE_LEVEL_HIGH>;
+> +			#mbox-cells =3D <2>;
+> +		};
 
-divide-by-2 reset default, but st->clock_ctrl is zero-initialized and only
+[Severity: High]
+Are the prerequisite TH1520 mailbox header, binding, and driver updates
+missing from this tree and series?
 
-gets the 2-bit CLOCKSEL field set.
+dt-bindings/mailbox/thead,th1520-mbox.h does not exist in the tree, and
+TH1520_MBOX_REMOTE_POLL_ACK and TH1520_MBOX_LOCAL_POLL_ACK are undefined,
+so compiling any board DTB that includes a210.dtsi fails in preprocessing.
 
-Right after ad4170_clock_select() returns, ad4170_parse_firmware() calls
+In addition, thead,th1520-mbox.yaml only permits compatible
+"thead,th1520-mbox" and #mbox-cells =3D <1>, and mailbox-th1520.c only
+matches "thead,th1520-mbox", so dtbs_check fails and no driver binds to
+mbox_e902, leaving SCMI and its clock and reset consumers deferred.
 
-regmap_write(st->regmap, AD4170_CLOCK_CTRL_REG, st->clock_ctrl), zeroing
+The current mailbox-th1520.c driver is also incompatible with this node:
+th1520_mbox_probe() subtracts 0x4000 from the 0x1000 remote-icu0 size,
+th1520_mbox_xlate() rejects 2-cell specifiers and channel 0, and
+txdone_irq =3D true blocks SCMI from marking TX done itself.
 
-bits 15..2 (including CLOCKDIV).  ad4170_sel_clk() performs the same
+th1520_mbox_send_data() also dereferences data unconditionally, which
+would fault when SCMI clears the channel with NULL.
 
-16-bit write in the clock provider callbacks.
+[ ... ]
 
-Clobbering CLOCKDIV leaves st->mclk_hz mismatched with the hardware ADC
+> +		clint0: clint@1c000000 {
+> +			compatible =3D "zhihe,a210-clint", "thead,c900-clint";
 
-clock, halving reported output data rates and doubling settling timeouts
+[Severity: Low]
+Should this node use the generic name timer@1c000000 instead of
+clint@1c000000 to match Devicetree node-naming conventions and
+Documentation/devicetree/bindings/timer/sifive,clint.yaml?
 
-(or programming a reserved divider encoding).
-
-Using regmap_update_bits() with AD4170_CLOCK_CTRL_CLOCKSEL_MSK in both
-
-places, or explicitly programming CLOCKDIV in st->clock_ctrl, would keep
-
-the hardware divider and st->mclk_hz in sync.
-
--- 
-
-Sashiko AI review · https://sashiko.dev/#/patchset/20261210-ad419x-release-v2-0-f51041539ebe@analog.com?part=7
-
-
-
-CLOCKDIV[5:4] resets to 0b00, which translates to divide by 2 on the device. The full CLOCK_CTRL writes in the ad4170_parse_firmware() and the ad4170_sel_clk() writes 0b00 to that field. The hardware therefore uses the divide by 2 configuration to determine the sampling rate and for the settling time calculations.
-
-
-Best Regards,
-Janani Sunil
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-a210-scmi-=
+v5-0-11697f355c38@iscas.ac.cn?part=3D7
