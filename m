@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218982;
-	b=UYTE6Hb/ThRIJDh5QNAsT4THwIrPdCx/DpUqIon4+NvBSfPnhAyRUiGosnKVJzaX899/
-	 r4b08rAeWW13vWGm/ZpZ2bj3wIarq2+ZMAK926hivPeAKo1+8mYi8y4keKC1ewCbB9Cc+
-	 UIdDoyCJlNP0xG2lmlzxcskMOBbQAuN7pCaKmd6OxENAdY2AH25LqXJegc1GMZfI1mWvC
-	 O+HAUVZ8k/7tuwzdAdGu12Ho0C3A4reZBl4EyWlwEVbM8VgabymwWex8LxRIUtNJqrOFs
-	 wozwK1YHug6sPxrA5ZxO5GDi6LrN0l5c66RCGcrAmlmoZ/eRy5P8h061jGnAbEFeuMg==
+	t=1797220113;
+	b=ciuDBeunalhroH7Lu/xfM6BFGq3lcfwUku+2ljdvOpVS6rYdb/pnK/o2Je6/ZOKM7avC
+	 FjebVkZP5AbAbEjDtDiyjkBtgeOJit2Gm6h4GJ5XBXJfOVSNNQHgC2NM8Dx2Ew3+pwMiZ
+	 fTAU3JCWm//70GqXw95bQvYQXt5rYmOE8IR6bK5l8RW7yB3Eu9hoxk+VOSIu0phtzOxoS
+	 9NFroj8agsAhD6Qx6xYtAQ1LBbVs88DZU2To1x96y1X+4dSOoDzoM/Kc+x/WouiE9Kljs
+	 0EqR+VeXIuzeeYmIYd3ePpCV3BOYX2xAjaVKuuPctX2YT5ThFZq9l6RxoMV/qtM0DlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218982;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-	b=Tl72Nnr+YUPaxhEk3A655cAWaDep9WnN2MhJeRaUbwlBhX5GqvIwoU36PQvYgKrksbB8
-	 i6Oo6Vr+tSTrIWspsaWJHVYmBED/NKWS94bs1Zq0jS32eLl2P86N40TEjf9yC/1y1rtAu
-	 kH5HgqKOXOuOlqH7uWMBSj6dxsUm5GaFJ46LCcbakNOFxKo0HZU7e8JBuYyqQGLLsOj+Y
-	 1Y2V4ZvPmzew83s34U1wozpZ63YDfpUlsGP1K7a8DhGhd15Z+x3cT2wf+8Gkvkx0ZNwIH
-	 Xgf0VjXz2mMmXy0MZfWHB+sXnUaVgA9OyUez/aw6x7kLwj9hYhXzTS7+yfhzUuvFHKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220113;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
+	b=Hf/CNsa+UnLSR075lPnpc+VDsqtPXxjNFrRVB231uVVsAWgFTz47K78jqfX7UOlbl62T
+	 r7HLV6+lIDvyf4il+kixsE6qoYFa+ovzqIm8DOZIutRmM9oeG2OTpjDy//qb9rO/7YHq+
+	 x0DyT5f3PcsPBGy89rTYEVXM07PCokdfV2OCFkom8SlHBxgzkPeWntx74xYACiq+Dljcu
+	 UoE6cGsqqTDuPdadeAyldFsWdqCkr8Ui2u/sMSJu2OZ6EjThBC1rNjsmYUQ3GVp62K3db
+	 hU18i7Vjz+3yEXTASlI3xiAKHADxzZqLma5JEqSuPpGH1uHa8YpICIjWip7JZcb2xiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="adUpz4r/";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5CC606A32E
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C5CC606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1259606A31D;
+	Mon, 14 Dec 2026 03:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adUpz4r/
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso5294400eec.0
-        for <devicetree@vger.kernel.org>; Sun, 13 Dec 2026 19:29:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797218981; x=1797823781; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-        b=adUpz4r/FgaGFdzPu+8CYpJXN+tkuUHJUZ9dBKxkcomceJ7P9lvPT0OICABuXnzepJ
-         W0BjerABskYt7HHTEhLbF1FWibAsSxwwtJEHWRpw9uJXKrjjcth1CYgLeL40wUwbUXvs
-         Zl7mA/HGq9MjTlbGCP7ysMXXSrsE2hdH+FACVpUg+y4QM+qvjSplBwvwvhJK93ZCISxK
-         nlpttc6Cm2TrADyYT4qZ9kC9mGlrIkyQYXXK/flhjaaFbXNL8/zBT11uSL+hXXh7lSNI
-         wjsG+JiL29mCM5CV6Zn1UkEeHWAdI8Dt379ghXzviDxIaehTr9+dtu6u/RfEJ1sC09yk
-         85/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218981; x=1797823781;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eVxNWHBZWEGTEbgJKM9kNR4juYd/bx1G7/axFZuUyaQ=;
-        b=ihau1aj8ML6Y+Vbgk16LPh3bcxETHfBpFSXKeA0PZsoKL8nKha8rh+XEpm4LwV2XYh
-         AKbtVhrwUcywTzPo4fnHIlDFkpcBmKgjv5v2S13i9h2xLOpWnHlABKvS/C8tbq8QR3Vm
-         /ZVN6I0Y3zE9nmHHujDi/jpCWt5S0tOX7R40ZzWMIvK98v/1hzcBAepDRVphxZLlxmRN
-         OL5ts2yzYPrSLwmii25xiRVCVKRp/BgUYWnw7lk1jfU5xnWGYBBimFjtx6zg/7tyKouV
-         m0uWXmsxLaFPdojlw7FkBGKyK9WIaV9iq7k4SgozlZQmvaMQ6Msj47Hl2VDxyMrhWQ80
-         fTAw==
-X-Forwarded-Encrypted: i=1; AL+hErE1wlt+XMOKc5Xcgqqq4VMW/cfesloxcY9T9rPC3UZ1EtHrPawkyjMfSRIQF4Il6CRh08lNAoMNZBg6@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeibjhe3Diiv7k8AKmMwSUCE3741f2JnvfFNQaX+QSddFJ6k6d
-	jIDfioECsiq3FYdAHqUj/vOyY+A8wYe4NU0zMiX1em/qE+3UgsLPF60E
-X-Gm-Gg: AZFdTZcZr/lrtIDmEozNI/uUpV7OXA05RwsSRww7eva4XojJy/V2tTwuPu2ljgvqAI0
-	t6WhdfLQv1vtNSst2TD9gRaWOzQp5sPqD3nwr/MQ40mNvkInMsmmaAgZbtmly+E1xb0W3t/M7Lm
-	UucxqJubsjmdNcQQ/CKR9r1cj/tGYFfB8XYTuyz+VYIIpMbBAJPuvyxtR842D9nAUaKaqc+efB6
-	VmPYlAnPhc5fLeL1oXZDYBrJHaWmysjw3ivorkxl0yF+wqoDyJMMmbRRftAp+0wD3ddRFeDuMm6
-	/9d8ZbdzN7v6duk0YruZyzubqUHaUP4l9QKloyNs0dthls/Vh/Zyy9whalqfSpsBUjPnJiEgC6y
-	r34geIMF0k9zgJwK1NiLrUOESePWSdpdpBIDCgyfgKav6ZjA2cGSgd35QbVWlcmqBOHKxI6bW7Y
-	w2+4F2wNqM+NoeyDUhNSsMQRqGY/MRrPr1ND3scezRS7gOsmqpXnZ0/mQ4xwTMKok714EvVu/tp
-	/sirFWUnd5A4oeqh6En+6JM5yOPbNPDWNX+dwLRM4TaOd57oH0u3MiTLjvLdiD1Kf7TKo1CiESU
-	pxpGJgJqf0m+euPwL68rRskFIrc8TvLW/VhF9sE7+8qwPVzPZWjSeSi2cWAFVjztVgou
-X-Received: by 2002:a05:7300:ec09:b0:386:b950:6ed with SMTP id 5a478bee46e88-389f6479526mr7600831eec.38.1797218981314;
-        Sun, 13 Dec 2026 19:29:41 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm26598971eec.7.2026.12.13.19.29.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:29:39 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:29:39 -0800
-Message-ID: <5e37b9c6194e0ad82890e401e72f5e85@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Job Noorman <job@noorman.info>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8481F00936;
+	Mon, 14 Dec 2026 03:48:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797220113;
+	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mBF2vXUBKLtiF1Rjr5VIZpdKLnyaMzE/ogLTpFhFKWtFPyLu1bEwmac77QG3PN283
+	 aPReHfJg67DXW8qyICnziVxdmsgdS/BwLb8lyImqyFD+zWEf2FV+LTVxh+ezm/t/yC
+	 UE3Z9rwvzpMQUAQNuYVIMcGYBaLzyuGK/g3S2Q1QEGLL6ssipIXfqO76p1izE4nmTH
+	 ZCRI9DhqZtXPbd93rvFqyRVriZFUQw4mvG7dI8ZXGQxN2x8G/+sLTAk9q9UtJKFEkm
+	 oUuna4wF6qFNhvVSfZBjjFrJ6SEatVwrpuaUUlCAxzZ8o+GRomb+ooIm1XvAGsa45Y
+	 pn+AznbpICELQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
-	linux-input@vger.kernel.org,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Sreeshankar K <sreeshankar0910@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/3] Input: himax_hx83112b - Add HX83112A support
-In-Reply-To: <20260821-fp4-hx83112a-v1-2-474941bd8860@fairphone.com>
-References: <20260821-fp4-hx83112a-v1-0-474941bd8860@fairphone.com> <20260821-fp4-hx83112a-v1-2-474941bd8860@fairphone.com>
+	linux-pm@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Petr Vorel <pvorel@suse.cz>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Sun, 13 Dec 2026 21:48:27 -0600
+Message-ID: <179722005695.1366814.4337619772375882019.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
+References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,60 +84,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Luca,
 
-On Fri, Aug 21, 2026 at 09:12:19AM +0200, Luca Weiss wrote:
-> The HX83112A touch controller works nearly identical to other supported
-> chips, we just need a small dance before we can start using the
-> touchscreen.
->
-> For that a new 'init' callback is introduced to facilitate that.
->
-> Assisted-by: Gemini:gemini-3.1-pro
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-...
-> +static int hx83112a_init(struct himax_ts_data *ts)
-> +{
-> +	int error;
-> +	u32 buf[2];
-> +
-> +	/*
-> +	 * By default, the chip boots into safe mode. We clear the FW ISR
-> +	 * register and perform a second hardware reset to boot normally.
-> +	 */
-> +	buf[0] = 0x9000005c;
-> +	buf[1] = 0x00000000;
-> +	error = regmap_bulk_write(ts->regmap, HIMAX_AHB_ADDR_BYTE_0, buf, 2);
-> +	if (error)
-> +		return error;
-> +
-> +	himax_reset(ts);
-> +
-> +	/* Give the MCU time to reload firmware */
-> +	msleep(100);
-> +
-> +	/* Enable the touch algorithm */
-> +	buf[0] = 0x1000748c;
-> +	buf[1] = 0xa55aa55a;
-> +	error = regmap_bulk_write(ts->regmap, HIMAX_AHB_ADDR_BYTE_0, buf, 2);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
+On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
+> This patchset introduces foundational upstream support for the Qualcomm SM7250
+> SoC (internally codenamed Lito).
+> 
+> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+> and 6x Silver Cortex-A55) and Adreno 620 GPU.
+> 
+> [...]
 
-Could you please add a small himax_bus_write() helper alongside
-himax_bus_read() and define symbolic names for these register addresses
-and the magic value?
+Applied, thanks!
 
-Also, does the controller stay powered across system suspend, or does it
-need this init sequence again on resume?
 
-Thanks.
+[1/8] dt-bindings: clock: Add SM7250 global clock controller                                                                                                          ▕
+      commit: e0c8b7ba8cdac9cfd28a96139d2061d70c28726b
+[2/8] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      commit: ed1e900a76e022c96be0cbd9254bec998db1fdd3
 
+Best regards,
 -- 
-Dmitry
+Bjorn Andersson <andersson@kernel.org>
