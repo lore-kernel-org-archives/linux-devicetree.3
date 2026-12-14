@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797245815;
-	b=k0kbvZ0nyXYfPGIvdZyPYXML1qsJvXrv+7okuDr20bmI7nNJPBqe+uL9y5Orr+lDwzvE
-	 cyy767nyRg7Ch/N3X6dlxVEzGeYTNoF+g3Ff1HmVoeSrUsntp2rvxXtq7SpPeKrmr/zXV
-	 8HmIa78p0d7CicdFa7xHwLWwSP3/DkDGMWzIrp6M4zqfhRgJOicvLClpg0gW8YKcnDjGc
-	 BUWByRwh7wPVvu7jCkHA5TVYL1BQ5stfyC4nc2uKkvfmHSoTqDFJK13K7Duy3V7t0Y9M5
-	 IQgMbsukWTDFMB7SEBDrCB+UD7IMCRFAuasmd9mUVGzsDPveglQuX61wc6rNfoYwUPw==
+	b=aV+67yMPVwzZQvc3dYwzyX2yEKL9yCOVU9CKJS/4JMjz0Fbq4UybBODzaBs7BD/zc6nV
+	 rOM+GHnMxDoYSkmu5ZeEQUDV7/bmAjsiOrtOjp+NkcxTqV13uC88+3z2BrOfWbnEXfsA+
+	 80GkesaDERODvu43dwQoGV4+ZvWhvQWf0IZaJZTnOZif1Z9pam5llLc0GEkYHeV5e6kiC
+	 bZIif6FdzmqgKbXfhbRfxSadn0tswgfAdaUah7BU1Aw042ARO9CXAngwTD6Mnlk4yMkyq
+	 XyGRT9dl5eGdmFXvYFCgvHd6zxDt5gyxF5+CNb1epR+Sws6Qh0lVcCdM7MSb/aqGMNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TZDmMByXBwrJzk7pimgic0LgtbgaUnfHUZH5tI9DSAo=;
-	b=Wkr182tD+Zk3+86n8VarbewbdCqT1GlMHedA9TM+SSX8rGg3aVTyaow6hOsRw42T1jhN
-	 K8ST/AtWiJ5KVumy9rkKLWFl6JaoGp0TOAlvJ5eXvtfu/3A1oyZwSzFwyDwGf4V7pdBuI
-	 dbvFHN5lXwR/ker8PM154H38X5E8Ew2JQdYCKGnaaWcIN9Jp1nEKQ2IWxRaNiGV1XaEbV
-	 7NpZ6aUcNS0EUCVv6pju57whNgvqLqPKQP1/1KFisVj1W9fhMsK5WmtX/4lZJvG4IFKZE
-	 +I084/FLEIqvmEE5DlS0ygCeOYVrOogxKCoo9foZsj7h0baim30GKeOI1atKaPDqzAg==
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
+	b=VludROGJXCGNkAh7EVUSkuzst8AqJths9XO4C+Hs7L2C3uiQJtg8nzg+skAzMUr+9JxX
+	 SgQ7Zovj+L86VCAJ9oobiVx5GaKBGUYsOar9Fs6ZuKz4PsP4TkTGhqEUyV7l4op5zA0TO
+	 K1Kcn9V+6GL9y/KOkvuT4ZvygpKMYi9kLlIbr7kJCVmgTLNEqCVSwtv1ZwtwVVt+iUE8j
+	 nEwhyJCECWVD+HtBjwOeIoT/N+l1C6Zy1aPF+Lo2fE/0eqG1HSU3bUnEnnC53N5SU68f0
+	 9u8GS58/7GKOO81yGDu/QhR05PpkdIdoepwr9LOebPcZX0W41ZFQ3lQSFoWVX1u9uvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BLIEK1pn;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2zY4n/N";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB6A606A6B9;
-	Mon, 14 Dec 2026 10:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB6A606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDA560A2603;
+	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BLIEK1pn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245919;
-	bh=TZDmMByXBwrJzk7pimgic0LgtbgaUnfHUZH5tI9DSAo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BLIEK1pnrMaBAVsrn2+YQTzzGktgaY25OxCISUoyMYrPC1HmI84xIvVz7e4bcXkQW
-	 ikm2E8pZCKInOjAANsSnNIitdcCKquQBBGAuGKdvxoFLjafsK6+Yj78NEwPU+afK2D
-	 jy1IiRi6kNX0rbJdoV5ypYRgnLRNQnj3EAL8q+DJsSrcPBHenCYkGGKZu6CVAfUYn5
-	 6+tnhXsfUw51eFogYVUuOeIIoylV06jGEr1Lldy879K3VoB/I+7G0KN2xNmm0VqmRp
-	 klAEv20biWoDlbhA5lNneNZMd+kvHyJb4tJNVypycY92qQkh2Rl8WFslrEJQXAytT7
-	 mud+Jr2uoi7UA==
-From: Jelly Jia <jelly.jia@cixtech.com>
-To: vkoul@kernel.org,
-	Frank.Li@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.murphy@arm.com
-Cc: devicetree@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	jelly.jia@cixtech.com
-Subject: [PATCH v8 05/15] dmaengine: arm-dma350: Serialize IRQ and termination state
-Date: Mon, 14 Dec 2026 18:56:22 +0800
-Message-ID: <20261214105632.1938335-6-jelly.jia@cixtech.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2zY4n/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AB51F01563;
+	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245815;
+	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=i2zY4n/NydQDA/JtyiPVpvPXA94YVa2/HNcXx/lj0BqbSOvFr1HxCVu6eIb2RB5qx
+	 ZrsmSXHI9PfGjfYn6Xj5iQSRLfyz5gNbkz6PfC8E8zLKq2NIFkfXRUlBg1DZd5c1Ux
+	 zPNk6pyvh9RdZOnImppfqkD5LNTwkMdxUSIwttKDHc/8tLB99NvZJ4nrbrmWXCnlIi
+	 k3+flWR9URSgQ50knCovi+TRmVkUIYOwZTAHwchL2nh2Mk1eYnxs8n/I6WFyZ7ZMY+
+	 NG0kIUov/wjYG93xUqRstpKgYLkAFjYHs+w17nn/XBPdBqDnkCilreGC4M266YqnH7
+	 Xz4fBIpXktftA==
+Message-ID: <sashiko-outbox-268353@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261214104116.8216-3-shivprakash.gupta@nxp.com>
+References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
+ <20261214104116.8216-3-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,189 +60,144 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 10:56:54 +0000
 
-From: Jelly Jia <Jelly.Jia@cixtech.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] rtc: pcf8525_set_time() discards return value of CTRL1_STOP
+  clear retry
+- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
+  private fields
+- [Low] rtc: pcf8525_rtc_ioctl() reads 2 calendar bytes instead of full
+  7-byte transfer
+--
 
-The interrupt handler samples status before locking and assumes an active
-descriptor, while termination can detach that descriptor concurrently.
-Completion can also leave a stale active pointer or overwrite the status of
-a failed cookie with another transfer.
+commit e28ababfbfbabd66459555c060340237caefed69
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-Pair status sampling and descriptor handling under the channel lock,
-acknowledge only the W1C completion/error status, and detach completed
-descriptors. Preserve errors until termination resets the channel state.
-Use a bounded STOPCMD wait and synchronize the IRQ before releasing
-terminated descriptors, including when channel resources are freed.
+rtc: pcf8525: Add NXP PCF8525 RTC driver
 
-Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
-Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
----
- drivers/dma/arm-dma350.c | 86 +++++++++++++++++++++++++++++++---------
- 1 file changed, 68 insertions(+), 18 deletions(-)
+This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, aging
+offset, backup power switchover, and sysfs attributes for external
+timestamp capture and the last calendar write.
 
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 78253460d241..cf3fa821b770 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -6,6 +6,7 @@
- #include <linux/dmaengine.h>
- #include <linux/dma-mapping.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/of.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-@@ -47,6 +48,8 @@
- #define CH_CMD_CLEAR		BIT(1)
- #define CH_CMD_ENABLE		BIT(0)
- 
-+#define D350_STOP_TIMEOUT_US	10000
-+
- #define CH_STATUS		0x04
- #define CH_STAT_RESUMEWAIT	BIT(21)
- #define CH_STAT_PAUSED		BIT(20)
-@@ -351,19 +354,39 @@ static int d350_terminate_all(struct dma_chan *chan)
- 		if (dch->status != DMA_ERROR)
- 			vchan_terminate_vdesc(&dch->desc->vd);
- 		dch->desc = NULL;
--		dch->status = DMA_COMPLETE;
- 	}
-+	dch->status = DMA_COMPLETE;
- 	vchan_get_all_descriptors(&dch->vc, &list);
- 	list_splice_tail(&list, &dch->vc.desc_terminated);
-+
- 	spin_unlock_irqrestore(&dch->vc.lock, flags);
- 
- 	return 0;
- }
- 
-+static int d350_wait_for_stop(struct d350_chan *dch)
-+{
-+	u32 cmd;
-+	int ret;
-+
-+	/* STOPCMD clears only after the channel has stopped using commands. */
-+	ret = readl_poll_timeout(dch->base + CH_CMD, cmd,
-+				 !(cmd & CH_CMD_STOP), 10,
-+				 D350_STOP_TIMEOUT_US);
-+	if (ret)
-+		dev_warn(dch->vc.chan.device->dev,
-+			 "channel %d failed to stop\n", dch->vc.chan.chan_id);
-+
-+	return ret;
-+}
-+
- static void d350_synchronize(struct dma_chan *chan)
- {
- 	struct d350_chan *dch = to_d350_chan(chan);
- 
-+	/* A stop timeout must not skip IRQ or callback synchronization. */
-+	d350_wait_for_stop(dch);
-+	synchronize_irq(dch->irq);
- 	vchan_synchronize(&dch->vc);
- }
- 
-@@ -405,6 +428,10 @@ static void d350_start_next(struct d350_chan *dch)
- {
- 	u32 hdr, *reg;
- 
-+	/* Preserve the failed cookie's status until the channel is terminated. */
-+	if (dch->status == DMA_ERROR)
-+		return;
-+
- 	dch->desc = to_d350_desc(vchan_next_desc(&dch->vc));
- 	if (!dch->desc)
- 		return;
-@@ -469,17 +496,38 @@ static void d350_issue_pending(struct dma_chan *chan)
- static irqreturn_t d350_irq(int irq, void *data)
- {
- 	struct d350_chan *dch = data;
--	struct device *dev = dch->vc.chan.device->dev;
--	struct virt_dma_desc *vd = &dch->desc->vd;
-+	struct virt_dma_desc *vd;
-+	struct d350_desc *desc;
-+	u32 residue;
- 	u32 ch_status;
-+	u32 irq_status;
-+	u32 errinfo = 0;
-+
-+	/* Keep the sampled status paired with the active descriptor. */
-+	spin_lock(&dch->vc.lock);
- 
- 	ch_status = readl(dch->base + CH_STATUS);
--	if (!ch_status)
-+	irq_status = ch_status & (CH_STAT_INTR_DONE | CH_STAT_INTR_ERR);
-+	if (!irq_status) {
-+		spin_unlock(&dch->vc.lock);
- 		return IRQ_NONE;
-+	}
-+
-+	/* INTR bits are read-only; clearing W1C STAT_ERR also clears ERRINFO. */
-+	if (irq_status & CH_STAT_INTR_ERR)
-+		errinfo = readl_relaxed(dch->base + CH_ERRINFO);
- 
--	if (ch_status & CH_STAT_INTR_ERR) {
--		u32 errinfo = readl_relaxed(dch->base + CH_ERRINFO);
-+	writel_relaxed(ch_status & (CH_STAT_DONE | CH_STAT_ERR),
-+		       dch->base + CH_STATUS);
-+
-+	desc = dch->desc;
-+	if (!desc) {
-+		spin_unlock(&dch->vc.lock);
-+		return IRQ_HANDLED;
-+	}
- 
-+	vd = &desc->vd;
-+	if (irq_status & CH_STAT_INTR_ERR) {
- 		if (errinfo & (CH_ERRINFO_AXIRDPOISERR | CH_ERRINFO_AXIRDRESPERR))
- 			vd->tx_result.result = DMA_TRANS_READ_FAILED;
- 		else if (errinfo & CH_ERRINFO_AXIWRRESPERR)
-@@ -487,22 +535,20 @@ static irqreturn_t d350_irq(int irq, void *data)
- 		else
- 			vd->tx_result.result = DMA_TRANS_ABORTED;
- 
--		vd->tx_result.residue = d350_get_residue(dch);
--	} else if (!(ch_status & CH_STAT_INTR_DONE)) {
--		dev_warn(dev, "Unexpected IRQ source? 0x%08x\n", ch_status);
--	}
--	writel_relaxed(ch_status, dch->base + CH_STATUS);
--
--	spin_lock(&dch->vc.lock);
--	vchan_cookie_complete(vd);
--	if (ch_status & CH_STAT_INTR_DONE) {
-+		residue = d350_get_residue(dch);
-+		vd->tx_result.residue = residue;
-+		dch->status = DMA_ERROR;
-+		dch->residue = residue;
-+		dch->desc = NULL;
-+		vchan_cookie_complete(vd);
-+	} else {
- 		dch->status = DMA_COMPLETE;
- 		dch->residue = 0;
-+		dch->desc = NULL;
-+		vchan_cookie_complete(vd);
- 		d350_start_next(dch);
--	} else {
--		dch->status = DMA_ERROR;
--		dch->residue = vd->tx_result.residue;
- 	}
-+
- 	spin_unlock(&dch->vc.lock);
- 
- 	return IRQ_HANDLED;
-@@ -524,7 +570,11 @@ static void d350_free_chan_resources(struct dma_chan *chan)
- 	struct d350_chan *dch = to_d350_chan(chan);
- 
- 	writel_relaxed(0, dch->base + CH_INTREN);
-+	d350_terminate_all(chan);
-+	d350_wait_for_stop(dch);
-+
- 	free_irq(dch->irq, dch);
-+	vchan_synchronize(&dch->vc);
- 	vchan_free_chan_resources(&dch->vc);
- }
- 
--- 
-2.54.0
+> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+> new file mode 100644
+> index 0000000000000..2075f44d6820c
+> --- /dev/null
+> +++ b/drivers/rtc/rtc-pcf8525.c
+> @@ -0,0 +1,1115 @@
 
+[ ... ]
+
+> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
+> +{
+
+[ ... ]
+
+> +	ret2 =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
+> +				 PCF8525_CTRL1_STOP);
+> +	/* Retry once to avoid leaving the clock stopped on a transient error. =
+*/
+> +	if (ret2)
+> +		regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
+> +				  PCF8525_CTRL1_STOP);
+> +
+> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
+> +	if (!ret && pcf8525->otp_pending) {
+> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
+> +
+> +		if (!otp_ret)
+> +			pcf8525->otp_pending =3D false;
+> +		if (!ret2)
+> +			ret2 =3D otp_ret;
+> +	}
+> +
+> +	if (ret)
+> +		return ret;
+> +
+> +	return ret2;
+> +}
+
+[Severity: Medium]
+Should the retry of regmap_clear_bits() update ret2?
+
+If the first attempt fails with a transient I2C error and the retry
+succeeds, ret2 still holds the stale error.  pcf8525_set_time() then
+returns failure despite restarting the clock, and when otp_pending is
+set, the !ret2 check masks any error from pcf8525_otp_refresh().
+
+> +
+> +static int pcf8525_rtc_ioctl(struct device *dev, unsigned int cmd,
+> +			     unsigned long arg)
+> +{
+> +	struct pcf8525 *pcf8525 =3D dev_get_drvdata(dev);
+> +	unsigned int flags =3D 0;
+> +	unsigned int val;
+> +	u8 status[2];
+> +	int ret;
+> +
+> +	switch (cmd) {
+> +	case RTC_VL_READ:
+> +		scoped_guard(mutex, &pcf8525->io_lock) {
+> +			ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
+> +			if (ret)
+> +				return ret;
+> +
+> +			if (val & PCF8525_CTRL3_BF)
+> +				flags |=3D RTC_VL_BACKUP_SWITCH;
+> +
+> +			ret =3D regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS,
+> +					       status, sizeof(status));
+> +			if (ret)
+> +				return ret;
+> +
+> +			if (status[0] & PCF8525_SC_OSF)
+> +				flags |=3D RTC_VL_DATA_INVALID;
+> +			if (status[1] & PCF8525_MN_VLF)
+> +				flags |=3D RTC_VL_ACCURACY_LOW;
+> +		}
+
+[Severity: Low]
+Is a 2-byte read from PCF8525_REG_SECONDS safe here?
+
+pcf8525_probe() checks single-transfer support for PCF8525_CAL_READ_LEN
+(7 bytes) for calendar access, and pcf8525_set_time() reads all 7 bytes
+even though it only inspects PCF8525_SC_OSF.  If the hardware requires a
+full calendar read, RTC_VL_READ should read PCF8525_CAL_READ_LEN bytes.
+
+[ ... ]
+
+> +/* Apply the start-year offset as the RTC core does for the calendar. */
+> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
+t ts)
+> +{
+> +	struct rtc_device *rtc =3D pcf8525->rtc;
+> +	time64_t range_max =3D rtc->range_max;
+> +
+> +	if (!rtc->offset_secs)
+> +		return ts;
+> +
+> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
+> +	    (rtc->start_secs < rtc->range_min &&
+> +	     ts <=3D rtc->start_secs + (range_max - rtc->range_min)))
+> +		return ts;
+> +
+> +	return ts + rtc->offset_secs;
+> +}
+
+[Severity: Low]
+Can this use a shared RTC core helper instead of reading internal
+struct rtc_device fields directly?
+
+No other RTC driver reads rtc->offset_secs or rtc->start_secs; both are
+private to drivers/rtc/class.c and rtc_add_offset() in
+drivers/rtc/interface.c.  Casting range_max to time64_t only here also
+diverges from calendar reads if the expanded range ends before 1970.
+
+Fixing the arithmetic in rtc_add_offset() and exporting a shared helper
+would avoid duplicating the logic and keep both paths consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
+-1-shivprakash.gupta@nxp.com?part=3D2
