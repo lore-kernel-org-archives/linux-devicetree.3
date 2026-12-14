@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244459;
-	b=zsV1NKMb7JGPd5W/v0DIBTmYwmbNRGljJA13UeIBYC5G53NNi4me/HxRWcK7OwBuqw8s
-	 HFyCyhKyHRzrWpXnomwWCNMhymMlbufYTOdRzLWW5VN7PoUdZ5Wx1kl/psEpPYywRcgSk
-	 /owlIao4UlnoNwXDwzSLTIh1V6TdWkMqnl2f4FKC7BTZG9HqT//GJLIhzJb5I61YP8pFp
-	 +HBh6uAWZYuCSedAM5z96TuiduaUL6eu9JUz1liDY5ZI/xch5D8ATeL3VVAI5yGGyKXb9
-	 SSZ2vTxyM+gKfw2O9Unm3A8QxhO8MERwyu1TPuKcDVGXr/Lejs0WL0UkZ6+UrDH+3Mw==
+	t=1797244505;
+	b=x43FF9fScFGvEJ0Rns62TcCGFswr/0dxbyI6i69+EaPRZuRSZAtE5LzmfNMUJM26gQHU
+	 Raddce7GBj7agMUM6cll1tXnxPoo9im4rIKin5OxBQBou7ezVlxc31FIyDpzjq6i/ZX0i
+	 bxnJnMH8wSvSXAxpxQAcE4ACKK/mPM3H4PBy/BZFqGn+bR2RsP5fOLhYCeiye49177HDP
+	 BkpX3MmmM4sRcRvYP7Y5ym/uRx/uWvZVSeEeV7R/s2sBw4fRv96ne++VUecLItMPa6KxN
+	 giq/OlGurvFk2OzgJqapnN5duy/Pyj2aJRSSNgDoJfh6Py8Zzb6Xk9XKPWyXY6zs8uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244505;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XToW/O2CkiHdURKzWpI6M05MNqBQvCJZgXnH4NVUWSY=;
-	b=lpZY1ZZ+zy9D+kXrtNb71A3aXSpOuqdqHV4Y/bwmhB4xjiV07S1UrdjNf9GQXXxvv9xv
-	 SXuwkaP0AeRvP94n+i8okALFQyIB3sXuDTkZpjdGXUrY2qOfwqZEQ91C64IvxK94UJGEj
-	 Wf4piuRZzAOSJO1dNQZw9Y9d2KFBwC4HHA51Aq+Dl151AOcUcc2abHA+cUea74D5rQvs0
-	 06KDyYaJteNZY6/Ch4CM37i7JASuDLDwXVF9IcDtcMzrFLs9/tkGE63/u4z3AIaMH1/Wd
-	 n8/Oa+qCqmnpt8Ugw2YBu3ZJdHpqpcF6lhielWtUSQzYnvuwGwTTWPj+dte6E99K81Q==
+	bh=3s0geLEeI3erTnGGQTcVj0br8rRb5bi3yZrBI6il3bo=;
+	b=d16HJ3T+MBmFuyYs2VS9x6OeUOJ9tzVVxnRg2podmtpSL4ew4BZ2eSuCxPWqt4BiA7Og
+	 EjFzi6cIl2q4TAgrk3szOaTaONwPZ2fjkb71RVuz/tG3POfyeE5PnE6YlD3Wk9noMAUqc
+	 aA3BdiI8Riws7dTibhzqioPNArCyPUmEjMEowm0EyUAE+KXIU3X6LFlEO28p06JAMBgVb
+	 FrcaadgvxNnuw+ziVQ/asPfrH4z54T3JV9L6PzeEIbEZ6dyWYXs2db28xeR5+bqdkegyy
+	 bYsLqvtjYBe/kXYb5mJFUOWbs/gF9Xff8cN6MPMPX/6IG6mhnPrvSHenLqNQ+gMHFdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCo1sCOO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0RhLb4K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E93606A32E;
-	Mon, 14 Dec 2026 10:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4976606A327;
+	Mon, 14 Dec 2026 10:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCo1sCOO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7DD1F00936;
-	Mon, 14 Dec 2026 10:34:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0RhLb4K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1371F01565;
+	Mon, 14 Dec 2026 10:35:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244459;
-	bh=XToW/O2CkiHdURKzWpI6M05MNqBQvCJZgXnH4NVUWSY=;
+	s=k20260515; t=1797244504;
+	bh=3s0geLEeI3erTnGGQTcVj0br8rRb5bi3yZrBI6il3bo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jCo1sCOOPnBxbs+uojCPHMpr0RHbzldzeOKVBc972IPfM1Jh8wsVnE7YiTJWtjc8S
-	 V/ZswednYxl8paPtiRnB/hDwOt50E4UmvJVp5YwIFFortH0SczOvdVHdIcT3rl8eYQ
-	 zilEVMhxev3VL2q8F6okQIv0DTg/zu+uFUHlx3ctMcH8dvz47OyRVVMjhejX3iOSEN
-	 hBKx5E40NGIwzkTK05E0zg3xuOeRzdKNlFd8OCm9SMe4lKVhUpnElZDtwbpUrG4yzA
-	 mgmyRSwW0VRI3kvDJ/ab+ShWWnVnS1JmVtuWXPg300DGInlMDqFAIcf49YAz6UOLiv
-	 gRVCHlVCzZPPA==
-Date: Mon, 14 Dec 2026 11:34:16 +0100
+	b=l0RhLb4K9fh/s935y8K0cL5u3TsR54bJHQp/3Q8FUaYi9VYUiC75pkxfK53abnJub
+	 OIAlK7+FaoeX+JNdqlbAc70haIbbmbzIq9wK7+Fl4XPG2OM3jZnhvqLeEKxj+tnZAz
+	 +A7WkHTpHNPcRC42KNjEv1byb22IAILwDOe45IBpy5keJ2NIyBiYdxbj8UCy5x9zcY
+	 0iNa8U6q7uIikkDo98lhUxpF7ChrbqFNii6xvq7MFR9cxyJaNJ9Ahhe2azOYHwM6iF
+	 0tw0cCpKrNPL3vEI4byQtXBwL721zAJTYN90DPmqYJybraRsfUXv2N2oicLsd92np6
+	 QoJuLas+OyiTQ==
+Date: Mon, 14 Dec 2026 11:35:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
 Cc: Manivannan Sadhasivam <mani@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, Rama Krishna <rama.krishna@oss.qualcomm.com>, 
-	Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>, Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>, 
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Add
- compatible for SA8797P PCIe
-Message-ID: <20261214-daffy-bouncy-carp-36aad6@quoll>
-References: <20261211-nord-pcie-fw-dt-v4-0-f32bd46fb9dd@oss.qualcomm.com>
- <20261211-nord-pcie-fw-dt-v4-1-f32bd46fb9dd@oss.qualcomm.com>
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v4] scsi: ufs: dt-bindings: Add compatible for Seca
+ SA8787P UFS Host Controller
+Message-ID: <20261214-magnetic-supportive-ostrich-5fc7fd@quoll>
+References: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,61 +64,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-nord-pcie-fw-dt-v4-1-f32bd46fb9dd@oss.qualcomm.com>
+In-Reply-To: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
 
-On Fri, Dec 11, 2026 at 04:13:14PM +0530, Mrinmay Sarkar wrote:
-> SA8797P is the automotive variant of the Nord SoC. Its PCIe root
-> complex is compatible with the SA8255P PCIe controller, so add
-> "qcom,pcie-sa8797p" with "qcom,pcie-sa8255p" as a fallback compatible
-> and reuse the existing binding.
+On Fri, Dec 11, 2026 at 06:29:06PM +0530, Yadu M G wrote:
+> Document the UFS host controller on the Qualcomm Seca SA8787P SoC,
+> where it is managed by firmware over SCMI and is compatible with the
+> SA8255P controller.
 > 
-> Allow up to three "ranges" entries to accommodate configurations that
-> expose an I/O window in addition to the non-prefetchable and
-> prefetchable memory windows.
-> 
-> Allow an optional ninth "global" interrupt in addition to the existing
-> MSI interrupts.
-> 
-> Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 > ---
->  .../devicetree/bindings/pci/qcom,pcie-sa8255p.yaml        | 15 +++++++++++----
->  1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> index 1f2d098b8638..36209aaedd31 100644
-> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> @@ -16,7 +16,12 @@ description:
->  
->  properties:
->    compatible:
-> -    const: qcom,pcie-sa8255p
-> +    oneOf:
-> +      - const: qcom,pcie-sa8255p
-> +      - items:
-> +          - enum:
-> +              - qcom,pcie-sa8797p
-> +          - const: qcom,pcie-sa8255p
->  
->    reg:
->      description:
-> @@ -30,15 +35,16 @@ properties:
->      description:
->        As described in IEEE Std 1275-1994, but must provide at least a
->        definition of non-prefetchable memory. One or both of prefetchable Memory
-> -      may also be provided.
-> +      and IO Space may also be provided.
->      minItems: 1
-> -    maxItems: 2
-> +    maxItems: 3
->  
->    interrupts:
->      minItems: 8
-> -    maxItems: 8
-> +    maxItems: 9
+> Seca is a Qualcomm automotive SoC. The Seca SoC and board device
 
-I don't get why existing device gets its interrupt, but it needs then
-its own commit with own explanation WHY.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
