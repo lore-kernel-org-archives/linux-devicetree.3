@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235108;
-	b=JsWRXRRCA88NG5ggT80bWkdH37ANKPBrGhrQN6gzrK/3KjkOJ9WOO/nhZH/Zr9lMsMV1
-	 kizRgvSxWLcj25MuPXXFHG2rgMrF2v+5bTH1TpKndEMfYYxGVED2E11q0XuEEi0uqRqR6
-	 BlHBxHsGjjRqe+izSeOjH+4+U1UWkmZ3X40PzYYMISVdVjlaTYB7UZj6yVHnPRYJqTLIM
-	 peU3MUyqvjPqj8oeLrj7uQLbRN5ge8R2mzz/T9Al+2kaeM15lqZBG1QXHK7aM9c+dhN0D
-	 k6nWM8xC4CoiyB9I9tvCf6S65j/EHTYomYqPb8w23U015a/sA3gyzMPtXlP1SuB7ayg==
+	t=1797235161;
+	b=wyZ30C+MkxALJxklY12vD3f65n5qSMzLAj3B66qQFb40R9shLkwjeRpdQ4rIMLqh6phJ
+	 5CSVdofbs/tL9krc+NfUgRpf3MyQGms19ThfSvWMlxiyLexGuwJtGNUe9X/4vTF1jddL8
+	 7fj3vuQ8/qGCvuJwcmQ4bN7MnD77xqJvLHsa4tVq+fQFgKkSreOKJJXosSNRCs4cD6obH
+	 UzcmwA14NeitApjnPqSHWYTp9S+6vD1p3j9kO1NrWG4PImRUK0C/xTqXNC31gmwpv3MUS
+	 nlykYqqPc2lAJLChGOi2DdMegsOe8zK8XzBvmte0NDHpPd92/fe3LaQt7u5SdpeOs+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235108;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
-	b=qLiyje9C9uTYpL0WiGFkK7MIVX4oaUt/h3Q8EYM1tSgcMF7KCaOIjTNX8dGsVGGv2xE0
-	 u68F3KPUjM0jF+GWDX6xxTqhJUjQqVFK+6mPJNaks28vD1BMxGBj9W7awl5qGCF0CJ74R
-	 YrKF855ujHqPo2HSPlLZww363XFV9uThj14vWiTQuoyi4k1SOS1XfDbFCS4rwifxX3xoz
-	 YZlj0BENxtzelyjiXC0WnvJjX4mEZu7F02wOwA/Q6+azhHLloPg0DOA6dZTdAl/WyTMB7
-	 Bvw4KU4zLf0dufpvYP8RTAjN4hDP6ba97BHuYiRpwTJIab8CzUBpiOyteTrITHy90+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235161;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ILM5fifmv5GyQeO4uEYK8vq3++p8ROrOTFKJM61ySzM=;
+	b=aL59P01htC8Nabl/X1xbK54YPisdjd7ka84EdQoai/IrDlkLmA6BCJwZsKUlq7Wa+JQg
+	 LxF+OjNuRMT8x8vb/1NKkZeRgxBGIFaHZVIfVvydPLvI84XFauXfp2e1oS4aT/R+5Mueh
+	 M6qtSP0IjofgrC18vPBtfeuu0eojwdkkYEg+AwDvsIzU7gqcw5ZKR0xKuE8fml7mY101n
+	 yVQCyQvwUwUHyUwKA3jFWUx269sLDpvXbxfQe/3La7JW0lDz9O5Ltfz2DpvlLyaQeVteX
+	 0LnstT43giSxIxXahAp8AEAAmdIdpyMKth6cail1chp56XEobX17pOcH4EYlhus1GPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L93T77G+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1DE606A31D;
-	Mon, 14 Dec 2026 07:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BE0606A31D
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 07:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bXPGFLSD
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=+UDmAN3ScUom9UT78wdzc8yq5WCBPa2CnImIEtL302g=;
-	b=bXPGFLSDvEXeQ4kQV9e7z9uC0l40zrncMeOtu53/zZGYekRSLhMdg/0iigjApROA70E5tN1zv
-	8Pt3TRfFCVKhgr1n9qQwbk/HcQRnadVnjV+QwDLooSWl4oDXXTYNtUpDGqTXsLqDuefOk4/p395
-	VdWfZmNEBxpiX2JGittv2sM=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnsvY5KwyzLlTP;
-	Mon, 14 Dec 2026 15:56:41 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4B51040563;
-	Mon, 14 Dec 2026 15:58:19 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 15:58:16 +0800
-Message-ID: <c66454ea-9572-4dcd-8394-9750f1c6fcc2@huawei.com>
-Date: Mon, 14 Dec 2026 15:58:16 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L93T77G+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE0C1F00936;
+	Mon, 14 Dec 2026 07:59:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797235160;
+	bh=ILM5fifmv5GyQeO4uEYK8vq3++p8ROrOTFKJM61ySzM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=L93T77G+UEROAdYQH5w4ccERlTAvhIFN887hKVDS2bb1IIuRZxJihYoXXHZkzH3NB
+	 ObTXhNtAlSUcnCZjbSgnBeY+ZBObYpFCcdYyrUVfAZTMFJUn1ApYivD//d3ME929Lx
+	 cgxzp4B+c5arK7/Co9z4KEdkg4+b2vizhbJv29P5wjzcr9UXHS/LTyzc01JSi5iYEN
+	 Vo5XqCev1hM3/qqTW49dNsC91ebEHktOWq5Hn9zGQCPowhLWxgMLFw5uEEt6iS9lRN
+	 YLYtD/9totcWiVUC30I+T14IuhAehm5c0BbwY0IDJETb9ozCz7aaGKPFRGrCRWsCEh
+	 sV3ap/ZgaA7uQ==
+Message-ID: <sashiko-outbox-268050@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] interconnect: qcom: Add Camano interconnect
+ provider driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-camano-icc-v1-2-c033a3a011a0@inferno0230.in>
+References: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
+ <20261214-camano-icc-v1-2-c033a3a011a0@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,229 +61,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 03/11] arm64: kexec_file: Load the other segments with
- common helpers
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
-	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
-	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
-	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
-	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
-	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
-	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-4-ruanjinjie@huawei.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261127100925.3019877-4-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Date: Mon, 14 Dec 2026 07:59:20 +0000
 
-Hi Catalin, Breno,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] interconnect: qcom: camano: missing qos_requires_clocks on
+  clock-gated NoCs
+- [Low] interconnect: qcom: camano: regmap max_register set to MMIO
+  region size
+--
 
-Do you agree with this refactoring direction? As Mike pointed out, your
-acked-by and reviewed-by are very much needed.
+commit fd1b576d5318fe95c33a8681a60792237a3b0f71
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-Thanks,
-Jinjie
+interconnect: qcom: Add Camano interconnect provider driver
 
-在 2026/11/27 18:09, Jinjie Ruan 写道:
-> Use the common segment helpers to load the elf core header, the initrd
-> and the DTB instead of open coding them.  The initrd and the command line
-> come from the image.
-> 
-> Cc: Catalin Marinas <catalin.marinas@arm.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  arch/arm64/include/asm/kexec.h         |  4 +-
->  arch/arm64/kernel/kexec_image.c        |  3 +-
->  arch/arm64/kernel/machine_kexec_file.c | 81 ++++++--------------------
->  3 files changed, 20 insertions(+), 68 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kexec.h b/arch/arm64/include/asm/kexec.h
-> index 0be042ec22c1..f844fb5fe3ef 100644
-> --- a/arch/arm64/include/asm/kexec.h
-> +++ b/arch/arm64/include/asm/kexec.h
-> @@ -127,9 +127,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image);
->  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
->  
->  extern int load_other_segments(struct kimage *image,
-> -		unsigned long kernel_load_addr, unsigned long kernel_size,
-> -		char *initrd, unsigned long initrd_len,
-> -		char *cmdline);
-> +		unsigned long kernel_load_addr, unsigned long kernel_size);
->  #endif
->  
->  #endif /* __ASSEMBLER__ */
-> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
-> index f4ad22447259..a2a7c283b331 100644
-> --- a/arch/arm64/kernel/kexec_image.c
-> +++ b/arch/arm64/kernel/kexec_image.c
-> @@ -104,8 +104,7 @@ static void *image_load(struct kimage *image,
->  		/* Try to load additional data */
->  		kernel_segment = &image->segment[kernel_segment_number];
->  		ret = load_other_segments(image, kernel_segment->mem,
-> -					  kernel_segment->memsz, initrd,
-> -					  initrd_len, cmdline);
-> +					  kernel_segment->memsz);
->  		if (!ret)
->  			break;
->  
-> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
-> index 097ee397e949..dff2cd613f87 100644
-> --- a/arch/arm64/kernel/machine_kexec_file.c
-> +++ b/arch/arm64/kernel/machine_kexec_file.c
-> @@ -68,54 +68,33 @@ int arch_crash_populate_cmem(struct crash_mem *cmem)
->   * valid locations, this function will undo changes to the image and return non
->   * zero.
->   */
-> -int load_other_segments(struct kimage *image,
-> -			unsigned long kernel_load_addr,
-> -			unsigned long kernel_size,
-> -			char *initrd, unsigned long initrd_len,
-> -			char *cmdline)
-> +int load_other_segments(struct kimage *image, unsigned long kernel_load_addr,
-> +			unsigned long kernel_size)
->  {
-> -	struct kexec_buf kbuf = {};
-> +	unsigned long initrd_load_addr = 0, orig_segments = image->nr_segments;
-> +	struct kexec_buf kbuf = {
-> +		.image = image,
-> +		/* not allocate anything below the kernel */
-> +		.buf_min = kernel_load_addr + kernel_size,
-> +		.buf_max = ULONG_MAX,
-> +	};
->  	void *dtb = NULL;
-> -	unsigned long initrd_load_addr = 0, dtb_len,
-> -		      orig_segments = image->nr_segments;
->  	int ret = 0;
->  
-> -	kbuf.image = image;
-> -	/* not allocate anything below the kernel */
-> -	kbuf.buf_min = kernel_load_addr + kernel_size;
-> -
->  #ifdef CONFIG_CRASH_DUMP
->  	/* load elf core header */
-> -	void *headers;
-> -	unsigned long headers_sz;
->  	if (image->type == KEXEC_TYPE_CRASH) {
-> -		ret = crash_prepare_headers(true, &headers, &headers_sz, NULL);
-> -		if (ret) {
-> -			pr_err("Preparing elf core header failed\n");
-> +		ret = kexec_prepare_elf_core_header(image, true, NULL);
-> +		if (ret)
->  			goto out_err;
-> -		}
->  
-> -		kbuf.buffer = headers;
-> -		kbuf.bufsz = headers_sz;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		kbuf.memsz = headers_sz;
->  		kbuf.buf_align = SZ_64K; /* largest supported page size */
-> -		kbuf.buf_max = ULONG_MAX;
->  		kbuf.top_down = true;
-> +		kbuf.memsz = image->elf_headers_sz;
->  
-> -		ret = kexec_add_buffer(&kbuf);
-> -		if (ret) {
-> -			vfree(headers);
-> +		ret = kexec_add_elf_core_header(image, &kbuf);
-> +		if (ret)
->  			goto out_err;
-> -		}
-> -
-> -		vfree(image->elf_headers);
-> -		image->elf_headers = headers;
-> -		image->elf_load_addr = kbuf.mem;
-> -		image->elf_headers_sz = headers_sz;
-> -
-> -		kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -			      image->elf_load_addr, kbuf.bufsz, kbuf.memsz);
->  
->  		ret = crash_load_dm_crypt_keys(image);
->  		if (ret)
-> @@ -124,56 +103,32 @@ int load_other_segments(struct kimage *image,
->  #endif
->  
->  	/* load initrd */
-> -	if (initrd) {
-> -		kbuf.buffer = initrd;
-> -		kbuf.bufsz = initrd_len;
-> -		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -		kbuf.memsz = initrd_len;
-> +	if (image->initrd_buf) {
->  		kbuf.buf_align = 0;
->  		/* within 1GB-aligned window of up to 32GB in size */
->  		kbuf.buf_max = round_down(kernel_load_addr, SZ_1G)
->  						+ (unsigned long)SZ_1G * 32;
->  		kbuf.top_down = false;
->  
-> -		ret = kexec_add_buffer(&kbuf);
-> +		ret = kexec_add_initrd(image, &kbuf);
->  		if (ret)
->  			goto out_err;
->  		initrd_load_addr = kbuf.mem;
-> -
-> -		kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -			      initrd_load_addr, kbuf.bufsz, kbuf.memsz);
->  	}
->  
->  	/* load dtb */
-> -	dtb = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
-> -					   initrd_len, cmdline, 0);
-> -	if (!dtb) {
-> -		pr_err("Preparing for new dtb failed\n");
-> -		ret = -EINVAL;
-> -		goto out_err;
-> -	}
-> -
-> -	/* trim it */
-> -	fdt_pack(dtb);
-> -	dtb_len = fdt_totalsize(dtb);
-> -	kbuf.buffer = dtb;
-> -	kbuf.bufsz = dtb_len;
-> -	kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> -	kbuf.memsz = dtb_len;
->  	/* not across 2MB boundary */
->  	kbuf.buf_align = SZ_2M;
->  	kbuf.buf_max = ULONG_MAX;
->  	kbuf.top_down = true;
->  
-> -	ret = kexec_add_buffer(&kbuf);
-> +	ret = of_kexec_add_fdt(image, &kbuf, initrd_load_addr,
-> +			       image->cmdline_buf, &dtb);
->  	if (ret)
->  		goto out_err;
->  	image->arch.dtb = dtb;
->  	image->arch.dtb_mem = kbuf.mem;
->  
-> -	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> -		      kbuf.mem, kbuf.bufsz, kbuf.memsz);
-> -
->  	return 0;
->  
->  out_err:
+This commit adds the Qualcomm RPMh interconnect provider driver for
+Camano-based platforms, along with its Kconfig and Makefile entries.
 
+> diff --git a/drivers/interconnect/qcom/camano.c b/drivers/interconnect/qc=
+om/camano.c
+> new file mode 100644
+> index 0000000000000..4f34e1b8d66f5
+> --- /dev/null
+> +++ b/drivers/interconnect/qcom/camano.c
+
+[ ... ]
+
+> +static const struct regmap_config camano_aggre1_noc_regmap_config =3D {
+> +	.reg_bits =3D 32,
+> +	.reg_stride =3D 4,
+> +	.val_bits =3D 32,
+> +	.max_register =3D 0x14400,
+> +	.fast_io =3D true,
+> +};
+
+[Severity: Low]
+Should max_register be 0x143fc here, and similarly reduced by reg_stride
+across the other five regmap_config structs in camano.c?
+
+In regmap, max_register is inclusive, whereas 0x14400 is the byte length
+of the MMIO region in the DT binding.  Dumping registers through regmap
+debugfs calls regmap_read() at offset max_register, performing a 4-byte
+out-of-bounds MMIO read past the declared window.
+
+> +
+> +static const struct qcom_icc_desc camano_aggre1_noc =3D {
+> +	.config =3D &camano_aggre1_noc_regmap_config,
+> +	.nodes =3D aggre1_noc_nodes,
+> +	.num_nodes =3D ARRAY_SIZE(aggre1_noc_nodes),
+> +};
+
+[Severity: Medium]
+Is .qos_requires_clocks =3D true missing from camano_aggre1_noc,
+camano_aggre2_noc, and camano_pcie_anoc?
+
+The Camano DT binding requires clocks for these three NoCs, and all three
+define QoS boxes.  In qcom_icc_rpmh_probe(), QoS setup is only skipped
+when num_clks is 0 if qos_requires_clocks is set.
+
+If a DTB omits the clocks property, qcom_icc_rpmh_configure_qos() will
+perform unclocked MMIO accesses and risk an external abort or bus hang
+during boot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-camano-icc=
+-v1-0-c033a3a011a0@inferno0230.in?part=3D2
