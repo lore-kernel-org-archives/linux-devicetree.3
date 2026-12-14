@@ -1,112 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224094;
-	b=q1jG1HGvjmO2DNTZRG6sK57So0Yt+6eU5JUgsnlQdmK+Gm6/LB3RmhlD3Fm01/pCc/WV
-	 cKDpfoy7LRywXxcb4kR/7dxCYYn/WahG8P92W4SB1NiKrRU77nPcAo/c29tZdmBRhYWeb
-	 FD+D4jV2JKogLQMqUuKqVSKc8KWWorEywczUcpRJ3DMGeQWa664Xw/UYEBxNyrfolGWWR
-	 rmAdeYe9WFVQiKB+RSwlSkON5OWslFCCE1xmJWznfZBvLlos9iSUAjpZIplmOliyiebz3
-	 QKvLq/nist/ZurVbVKAWyE5tNyh+g6Pq34J78RbjrMfutUKsch6lIJObAjx3l9NGqQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224094;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ppuN5OnmJLIWeGVDZG3CaG9N+WbzebdsPk9y1XGFn4M=;
-	b=33MgAQcSwgduGjojUQAI/M/s72I+MZXQRKYRkMEN3a0M+fkrIKwfNsXSiy4dsXKnDZqt
-	 a5/sRZPnpC+rjthSiZo5AH033yLFgGWRDCDVkSKF+zM2ggbnXKLAJq60zADmxYFzS/RCE
-	 uzDiBpZSJnTYOZsBhp8Zkn0SQsncs42Djrp1qOyaQJAj/wiw3gPBvYtFH/Y8eTbisKdfz
-	 ghviOIb/czRNLHCaztQAfb+xFBtqJXhnp3AWgIJHVi36r3k8SYsGU9uSvDvncr0Lr7Y/Q
-	 X8inVSYqYto+AFwFdBuHlmcWjr6fpxSWcelIPhNuY2RyNU5/2vR8LS7KM6dEzyWbwPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=QcMU5BIY;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=S1CyWBRU;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797224760;
+	b=UDFSSSU+Z7O/y17t9hKaJWeY/6rIrEq1pUZatfnyyLwmhHWFQc0QgnRMBC9PBH4Mzvjj
+	 cQA1nHhsWZgzBMVPAh2cFe7vMuUO1YQefitxCX0q52XkRLsGLItGDIoj6FzESXGyOnziY
+	 ihZ+d6JroKwmaKu9S6Bgo+3i8G4sjJR6Nt+aS/2GhzmY2yxn9UAInacFlnc8G5p4y+bed
+	 Qkkw2DaV9JZpa6YIl6BEfa70qXmCZ1uvi7PmsqSBlPKoJKyR2GPcBjBSWyXgTZVGeh0ml
+	 bAkA21nsF1DEVA2b95o3MdILsP4l+lf8/WcDnxzIKos1yYk6uz29ufXL9BBHqvY2xTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224760;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	b=bF12SIMbVxMzlUKa8m6JgW66b/Xe0rsISIJM19PQWYDqs9e92iIV4WVpg89j2Nouy9g5
+	 kHI+QGRnsd6r9b1NtpQg0IEICPOQ31z9OHnKTdElDgjJ1mwPG5r2XZBOoDak78n0HV3aU
+	 Uv+FiWkAct3kKhU2jrSYhNMMDp2XOunHT17nOryf9xoFb6cz56rflDBTTqcMONN2BzsM0
+	 kNd1NRtM06OKlmx6dAZgzeDE+0KtFARkAkOHm9emHtVoI7FAuTtXCEoOVhKsWTxrZEErm
+	 neav8dDgc0E55PJlx7r5zaiVfOqCbOxL/mPfpOv+fszSLmL1CK2X+29z9CWKknH8dGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F94606A31D;
+	Mon, 14 Dec 2026 05:05:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlEcsy4j
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797224759;
+	b=Rffc0uR9RxNULw0ZrcrNVHWx7bfTA3RaI7HBUUN6fNmX1BdaEESmRLzW1WnRxyUC42Wm
+	 YWElCzSOb+RUG5/4tgeSsNL0H71DnkzlabzpVNK6UEOkqUoVdertZYrdjuUxnMp379PJa
+	 VyVflIJCtBU3AosbvvjDX1l4CoA66e/I1K3me/9aFKprZDnFJFBtaYzAIDVKOlH6iaC0M
+	 txrEs5xUNq7mRFWciSp2o8Xm8pvGkbCxRbSbvlAPd194vfIpejMBO272dcLXwoXwUSuwC
+	 wc0nO2sxfrDeKZVQJ9JlhmydG9NdV6HypGALFof5FhBv0Fnuchq3h1KW7Iljco8NKYA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797224759;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	b=E/Rb2koxZUG59pGQS/YFwz9hgUsrg1ZN00TNIraWbYeDYh28JXz9jfm3ub8SxF5zHrDL
+	 hDaujrpsCur33RnEz0biAk6IXdOArngG3SRYpt4Ut8b9EPbLZ/ulrMNe2h/9C0bv2vCy0
+	 gBJn/4GxF0X7YdW4eV/M9ewOqXipMTCBOFclZYL+z5a8YmNvDG/jlx3JbwNi5HfWgiiH5
+	 5mT/9KWAucFq+5WV5oP8wwgtELCy1qoOoGIgjWQtcgDMs/ezM0YMW+rVSTb7IqdpdWbGV
+	 8BGD7HZDQdirB7ulDFCVO/n6yq0j59yqLeEaoCRWQh8b6DfOnoADe/dl+q28s8e5ifw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CEE606A31D;
-	Mon, 14 Dec 2026 04:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=QcMU5BIY;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=S1CyWBRU
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797224090; bh=ppuN5OnmJLIWeGVDZG3CaG9
-	N+WbzebdsPk9y1XGFn4M=; b=QcMU5BIYhcm4rS5P59mTGI9aEYD6x+6FLjpLeATHE0mruVk5QG
-	6B0NJc9V5qm92N7Odet9ZsZoomPx/RkjItCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1797224090; bh=ppuN5OnmJLIWeGVDZG3CaG9
-	N+WbzebdsPk9y1XGFn4M=; b=S1CyWBRUnwtlJKxoPJRLVhfhopnv9pZ7cXsy4DoNq+n1aokP/y
-	5k4TW2fOsZU+tQHhdf6wYBgYvuZf+S2VmlScA5teag//ANNbyn2ZF9uCvU+FkD3H2n3lO1E2+SG
-	RwabMMT/GM2r/I37wJEWeRrN4LH91XiYscuHjFT1oGbbcmhAy5uar9Y4y6jcvD8OcYtrqrYI+2O
-	c42Zk+i8haeU29aCrj64Gj/ioz+EbIK29S4dqumtssALYVV6vhz5uiMxxAjyPI0NTyT2cJEFTqM
-	SJ1TFwBUXr30h0Nb+HTen1ElX2pgPj07/36SuCzKd/g8YKpwl5l7QJlwY/cGiuu4X3A==;
-Message-Instance: m=1; h=sha256:11qvhdzcS4VTmUP81Fu9HHtdtBDteyOPcjomPUZP
-	zQA=:XlPD1T4Y7J7OB9rboMolDmd4YmUOzrQXYt87lOr3W1Y=;
-DKIM2-Signature: i=1; m=1; t=1797224090; d=mainlining.org; mf=PGJhcm5hYmFz
-	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVy
-	c3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtl
-	cm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PGRldm9w
-	ZW5tQHByb3Rvbi5tZT4=,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFy
-	bS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:ed25519-sha256:Ia+P
-	5lrbDQ/b9aAFAWd0nsQujwi07vxQMJrfyK+5yCG9Xk0baaNCx94jFb/kzJCM507z1Ykbt+T4
-	uqcU9GaVAA==|v2-mldsa44-20261206:mldsa44:o622THHh/NwxeMO+CEd6peAI0N3vTIb6
-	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
-	AAAAAAAAAAAAAAAAAAAAAA0dLTw=|v2-rsa-20261206:rsa-sha256:JeCot7cNhid3TYbD
-	uliXAl5Le9+xRuICTmPd+7E1dEL3CpQWTNzE5n4aJGIEqHHA0XpbKMXnTjfTH50l+Bla119z
-	fasvw2oIq5w+c6qfbDwqCBJX/XjGebKzBx67hpXimbqc7b/JcCN1YQWXFjliWtDbNR0u7wwk
-	LsNmRixmMkcV5kYPCDXVdlRiybuJ90MzrWzoHAl3MuqBf915gd6g0stkl+MV9q+YZb4saHTA
-	uzFHgcdMgshlmvSB13/cbljs9x/QCCYksJusYfQyUIC11BTU1zSEp4Ukdu2Y7mAC3oGxgwOY
-	EJ6488pj72koeTwUvNmtxRGCTVsIPRuE+u23Cg==;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F7D31F01564;
+	Mon, 14 Dec 2026 05:05:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797224759;
+	bh=V2FTtpSe7s6+RFOD7c8Cpni5gwPMoo7DieMsKVjVKqs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jlEcsy4jNr6gRO33cbqmdfZJaX2qymLs8cod78Axf/SD8Igc5iH7ruHlkusOTIM3Z
+	 oS7Aq0VcXDoolrBliFJm4rWN2tZNvJE9AA+dj9qEm5DEmtns/ZQCnf5gt6wRsEt+X4
+	 LGpw2mEKuJm8GIsO25dyRitQhIk66C6gs+osNYBmT5Ube2PXv5CZvGQHozGHBenZJr
+	 WmMWaF2WVPA+rqYsVzoJ5Y+GjwhtmGlNu2TYFAKV+1TAAgxgh5bZqo2vHA+Fce96HY
+	 ohIDJVr9YeH+Mey4B21PDKP+Mr9Yotmww+gg8ma84oLU6UGgMUtF9MVLNzJ1bZ1fnr
+	 g0Ei7WOJ3r7CA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5F1A53949;
+	Mon, 14 Dec 2026 05:05:57 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v11 00/10] ARM: Add support for Cortina Systems CS75xx and
+ Securifi Almond+
+Date: Mon, 14 Dec 2026 08:05:55 +0300
+Message-Id: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,48 +84,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:54:50 +0100
-From: =?UTF-8?Q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?=
- <barnabas.czeman@mainlining.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio
- <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Abel Vesa
- <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: Add Motorola Moto G5S (montana)
-In-Reply-To: <V8Q7Hev-AXhjLsLnYFuvcPyXiKTdT2ktDgFEFZ8-rXSVGdfsSq-xEKWbATk2vcK6_yI_HSU94kyCYal0tmxrUAtJjfJZMBcsKUOgtvZV7uU=@proton.me>
-References: <20261212-b4-montana-dts-v2-0-df7648bf1c51@proton.me>
- <20261212-b4-montana-dts-v2-2-df7648bf1c51@proton.me>
- <f05fb2b4cfa79492b21f20646d368e4a@mainlining.org>
- <V8Q7Hev-AXhjLsLnYFuvcPyXiKTdT2ktDgFEFZ8-rXSVGdfsSq-xEKWbATk2vcK6_yI_HSU94kyCYal0tmxrUAtJjfJZMBcsKUOgtvZV7uU=@proton.me>
-Message-ID: <622b69a45f59f45a8784b76771795cd3@mainlining.org>
-X-Sender: barnabas.czeman@mainlining.org
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XPzU7DMAzA8VeZcibIjpM64cR7IA753Iq2dWpLN
+ TTt3UmH0ErRjo78+1u5iCH3bR7Ey+Yi+jy1Q9sd64D4tBFx54/bLNtUH4QC1YAjkEHLOLA5nyU
+ QeRVBswEr6v6pz6U932Jv7z/z8Bk+chznwLyxa4ex679u1yaa925dBFSL7kQSJGRIyB6cjeV1e
+ /Dt/jl2BzF3J/1Q6ipTUQaSA2qsWkuzlLSUpkqdWXlPlhK5tWweyqZK4mwLucYFjmvJd4mol5K
+ rtAW5kLUKg15Lu5Dqzz9tlaY4xgApNu7fTfdQuiqxRAwOQgLHa4lwpwrcrzvt/Vi6/iDrwlwwH
+ Jkgsde4LFyv12+YACvYUwIAAA==
+X-Change-ID: 20260930-b4-cs75xx-033a2c047508
+To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Jason Li <jason.li@cortina-access.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ soc@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224756; l=3764;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=W+UNVn5ZmEic+3jY8UyKFGGVAYTK+RQyZBYbtuMBzLA=;
+ b=uB9d+nS/1/Q6dD62W2Uo5BleGQplIXsW/FmAxdIG4cVGwvQ+fbGUaCS7rNYw0Dc5v30xs02zF
+ 9pdXKfwoPzQCGj8214n8ZcZiuXCmKzwGNeIp7duDAgXN/04mznT3D63
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-On 2026-12-13 19:42, Devon Openheim wrote:
->> +/ {
->> +	model = "Motorola Moto G5S (montana)";
->> Is this booting without lk2nd, should not be at least qcom,msm-id
->> necessary?
-> 
-> This boots via lk2nd, which matches the DTB using the standard
-> compatible string rather than qcom,msm-id / qcom,board-id (same as
-> other upstream MSM8937/MSM8917 boards like msm8937-xiaomi-land.dts).
+This series brings up the Cortina CS7542 on the Securifi Almond+.
+It includes SMP support, a UART driver and early console support.
+Please take the serial changes through the SoC tree together with
+the platform and binding patches.
 
-It should boot without it, these devicetrees should be usable for u-boot
-also.
-As far as i know motorolas in MSM8937 family needs qcom,msm-id and
-model property to make the vendor bootloader happy.
-> 
->> +&usb {
->> +	dr_mode = "peripheral";
->> +	usb-role-switch;
->> nitpick: one empty line here
->> +	status = "okay";
-> 
-> Will add the blank line in v3.
-> 
-> Thanks.
+Changes since v10
+- Keep the MMIO resources and FIFO depth fixed.
+- Send a pending XON or XOFF when the TX FIFO has space again.
+- Serialize probe and removal, and keep polling RX available on close.
+- Use the baud rate selected by the divider for the timeout and
+  termios. Preserve B0 and the hardware sampling point.
+- Suppress overrun markers when both IGNBRK and IGNPAR are set.
+- Add module authorship and rebase on v7.4-rc7.
+
+On v7.4-rc7 I built the ARM UART driver with and without console
+polling, the module object and the Almond+ DTB. A host test using
+serial core and TTY helpers covered the receive masks and three
+input clock rates.
+
+On an earlier build I tested the fixed resources, queued XON/XOFF,
+polling RX and rebinding on the Almond+ with the console detached.
+
+I tested this driver on the Almond+ in a v7.4-rc6 RAM boot with both
+CPUs online and the console on the LCD. With a 150 MHz input clock,
+I checked the divider, RX sample point, frame time and TCGETS2 speeds
+at seven rates and across a B0 transition. I also checked the receive
+masks for all 16 combinations of IGNBRK, IGNPAR, INPCK and CREAD.
+These checks used the local board DT and a read-only test module.
+I did not inject a physical RX overrun.
+
+OpenAI Codex assisted with the changes and tests.
+
+Previous revision: https://lore.kernel.org/all/20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com/
+
+---
+Fil Dunsky (10):
+      dt-bindings: vendor-prefixes: Add Securifi
+      dt-bindings: arm: Add Cortina Systems CS7542 and Securifi Almond+
+      dt-bindings: arm: cpus: Add Cortina Systems CS7542 enable method
+      ARM: goldengate: Add support for the CS75xx SoC family
+      ARM: debug: Add Cortina Systems CS75xx UART0 support
+      dt-bindings: serial: Add Cortina Systems CS7542 UART
+      tty: serial: Add Cortina UART driver
+      ARM: dts: cortina: Add CS7542 SoC and Securifi Almond+ board
+      ARM: multi_v7_defconfig: Enable Cortina Systems CS75xx support
+      MAINTAINERS: Add entry for Cortina Systems CS75xx
+
+ Documentation/devicetree/bindings/arm/cortina.yaml |  31 +
+ Documentation/devicetree/bindings/arm/cpus.yaml    |   2 +
+ .../bindings/serial/cortina,cs7542-uart.yaml       |  52 ++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |  11 +
+ arch/arm/Kconfig                                   |   2 +
+ arch/arm/Kconfig.debug                             |  16 +-
+ arch/arm/Makefile                                  |   1 +
+ arch/arm/boot/dts/Makefile                         |   1 +
+ arch/arm/boot/dts/cortina/Makefile                 |   3 +
+ .../dts/cortina/cs7542-securifi-almondplus.dts     |  46 ++
+ arch/arm/boot/dts/cortina/cs7542.dtsi              | 127 ++++
+ arch/arm/configs/multi_v7_defconfig                |   3 +
+ arch/arm/include/debug/cs75xx.S                    |  37 ++
+ arch/arm/mach-goldengate/Kconfig                   |  19 +
+ arch/arm/mach-goldengate/Makefile                  |   2 +
+ arch/arm/mach-goldengate/platsmp.c                 |  72 +++
+ drivers/tty/serial/Kconfig                         |  24 +
+ drivers/tty/serial/Makefile                        |   1 +
+ drivers/tty/serial/cortina-uart.c                  | 644 +++++++++++++++++++++
+ 20 files changed, 1094 insertions(+), 2 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20260930-b4-cs75xx-033a2c047508
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
+
