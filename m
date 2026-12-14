@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258848;
-	b=JtwkVtMI+04dY0j7lJgA6MluCLLdOLstwSP/jrM/GeiZdnBdpP+xC8Xa1ZGZL0zSs3mX
-	 noUC4fZnrBcCzqOl9wF9KGIbJ+j8zdy1qfpV1BBAn/+NDFwB4mHizBqFfc3mRvjXl+H9a
-	 pKTNlaTbCF9shuXKhd8mFw9ZsD/cqeSmdo8LQ6cVbv8AbfV+00FeuWDIrQp9UUvprGETw
-	 sX0C4w9NMgLR0MYE4cQUnZ9hShiaThKIWV/84kv4PPklUzAcLdD5c9StLssn9DRrSg0tA
-	 JRNwSySWj9lpJ9fUzMGnFV/qWyPiVpaXz6WhKzdvvYSCC6/X9cxq/IYicflZZmK/dzw==
+	t=1797258849;
+	b=Ks7teBJ34mUPsHMFDH+21MD1dujPrnJ51RuMKUtMizwAAuBreSK6atjIN6Vu3yAJVuk3
+	 YQ14IpeamTEoOhR4VNVYPJF+w0efR0gmwo+n4NYEl7iI30cVWGS1u4wuTXoWSZkyxz/BV
+	 ELLzoFp/scQzPN3M+3Ye3u74hfgOYzETYCfJKRukPaPhV/tJAKgQZzJdJnPNViKLFQSRF
+	 Wpe0MZBtybvv2bx1gC/tWtRK3CuP2nqRInvBLi7NVXLuUWFjO0cDv/kednMh9/XxYQFqU
+	 lO184/w7HRfCboS9mGi/FUqH85aZY++QUhH/Diaj7uj4ixr7jknPcDlKkKu81wMAjng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
-	b=cLwsviE3MUDElB6sIk58FatT+AZWe3tHkzaPbio2V70gl5IPa38LzEeb4/y4IhYoLOhN
-	 co1WJ7KfpLlQCMhm0yL6VFf4bEvSOuMGAB8IeSiMeRowkHzp+AxrehYBgY6TcNmcVwsAS
-	 ZjWFOpR6EGbSxi4PGSbL87LaXGItAySt7FXCLrXZpzk3yfshNVofs1+P67DNfRVWBfeIy
-	 m6HrPDwBs/GwR2Z7fngXLSjb2f85oihGURQS3wllWUjnXaYG9U3I3ZLiYXPEBmapdvTWC
-	 ylk2a5KxjqKs4TCq6YUfP6HOT+Bb6qDDRZEDY5GbTb7CWjyPQg0DR3BUi/Y4cvLMrZA==
+	bh=VKBpoqz7HotZ1G+/MpL7EJjO1hOzrNB09e/U7RnEh4k=;
+	b=mJGdFt5JE7/3jAljK9hI4O/RJyWyseYr0piPJtOuCXAAuc+xE8snYqbFDMlOA5zNhRAI
+	 sI0OyE9OAZGLCi6lhlyuTFLwVaesfbcnCD9cy6x3lJU1kiJlx0XlRBR0USz8muTn8EApl
+	 S2o+/qjg6tfExArBtKf3heU5VwIDkiCQ67blVPEfB5NkR7T7Sg+DBdqHp3rSE+/Ch6Szs
+	 hUIuGiz+BiEA6TmJRIx1u5aWSuevbISxxbPTrOgdwhhGtclPz09NMUz0hPiRXzlLU78vL
+	 EekiYtAH2x9lTOjfc+RIsjzLgxVNX2KZJ+i825Z5brHZioW/ni9BKI+HAJshLDqZzKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldbvhNB7;
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MifQ+5kw;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93EB606A32E
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93EB606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA52606A33F
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA52606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldbvhNB7
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so27986961fa.3
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:34:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MifQ+5kw
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so2054686e87.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:34:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797258846; x=1797863646; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797258847; x=1797863647; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
-        b=ldbvhNB7Z4eMCwe6wA7/3Qi+puzHTgyaEKHGlC0vBJnTxiJOiYV/p7qoqxWripsc1l
-         mpZGz+zQL1Vehbb/bX53Aq6VTdH2rghWhQrdPQHbDDwXouhRnj4Z7qXnAkqNbqtk1Q9J
-         +cIdeJgMs58PyBFEgaX+Nl5Gu5sIMZHF6izLcaii+0qGvzg3WSP7W2pcD2EgbwC72Y/T
-         gpL4kNyNcjlkTgTPyyt/4BVmRePlpG7REGFJJkn15yHeJRlUczUoH8/PYBM2PmREy72b
-         oqam3KcDO09qCxHp19ygchJyoPmMZuJ8q/x/O2ZEBKODgJCPX5eNMrNcTHINsPsvbEDD
-         HFRg==
+        bh=VKBpoqz7HotZ1G+/MpL7EJjO1hOzrNB09e/U7RnEh4k=;
+        b=MifQ+5kwZTot1ZAIkue0IccU77JSZoetBAyXwGR8YkX9UvT/xzYOX/gruDoGXDo5F4
+         +ucCVPIETod85aoQc0seKP2vHeFjLp3dMF++ZYpdm65sK+fO9FD0FgbmRpPe4lJn4WaF
+         Csu9rrCZehcsLF5CE9I+/3vhJULSzXeJKVfxBzcypG0VF6WUWoJ/t6eifAPyi6f+50GY
+         NgMPjzenQnrTF5IAxjOfxnlyhGwtIf4J3/2YoU2d2MiVcAjXgaDfJZYayp4eMfBWUJ31
+         HQZWyWhrx2bEXeEomiL9EvsQF6GFzt4ASPyz6pDa3YJWwgRh+nX+iJ2MOgZ5/tSyRyQY
+         4OYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258846; x=1797863646;
+        d=1e100.net; s=20260707; t=1797258847; x=1797863647;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
-        b=wbU4z86ZiDPssnMtiKxFzye9Zts37Jz18AzVqzEqXVDEh3/CdWb0noa3JkgcrTvq71
-         nQ2iWrpMMt9GkbaeVsOqO+DQI4xJ8OW6ox97TBAdxDw6LJ92OPwVFNOT4XXjbR2PT0AY
-         Py+oSwBwrlfjLDvQ1yIx0V8EwROzSucBe90TRQSGQMQdsPvlKuLlNv8uB0Cs+I8G7lVk
-         hUWtlgBFJgxl0mrzkXEtgV20jeU/l2LbwMRYtrihyUXC2Dc2W/G1gLEMsGMMgNkByz4s
-         kS6+Iq9Bj8s5tR15i3v0V/2egv59acozrtvsiup4WSCLpXTNZ13mjf2uKLuOi5noeeme
-         btCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjP54iHNo9i+W3E3ag3xcqf8ZdkrnCeajOu/wt3pcNn6x/JgywFnIIDUwWNgQKK7MAhxNU7SuHva4m@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5tWpuUXwIimAZ877/i2VRcW3u48+CiXmb8Xp7pYA2Cg6lFL4v
-	ja8ZODSQe357lii8kitZmq6YiHQXjH29+b0H1ZIdurgi6ShV1toA7XhY
-X-Gm-Gg: AZFdTZcMuZFNtf+HkcqufkXF12hHvz/4RPOWMTqslOjtR4xSTAKGTr0uRa5YI1MTBoN
-	VXCxxv4lgxirH1uzrzOLfiAnJzc0bNLNjJMXa+IXF8WkiTLZgXz45oCSn00A0JvqPaYXIY9xnag
-	Gk0++a/cuZP8MqsG20agid3pXPBFJyU/SnGUv+tJBBgL+soeSbdE+44egTnBZwwR1OoQSR+Us4g
-	w/du2p4nadEAbzYEL/3SkoqW8pRUA28dfJrWWmFg43eVoI+z0rv9E9FPdvMjp9tqu56ZzUjKKi8
-	504vO0ENUvO5jebaxZpARMSaVna0prijMJSqNfWeHvPRWMggWS7tvT+Dr3Kgvp8PZkJS4PKYJsl
-	+dDFy7OyWnDknRcrB2Kd6hJxN3vFlOrqTIii8Q+2CtwnCEsLW/05fKH1DpVt1Zt/CIU6msULPD8
-	Kjg9aIxn08jJlsb+9EZvy6JGS11OxPDFbcnKsZQCMGwPOuvRmgLaUgOxUAMfamuZHGSl7jf653s
-	LPLbfEZQD3X0DyvTz8cUfjZZMQRkl9016b3UKduF3KfpdTKa+EOHBa8gqYaAm12L8HVuwSO3sr4
-	c/NpO51+gdB1PmqFRLsZCIfyTvi++Ei84kSDnNGa7IJAOVeybNNUcjcRHsaZOv7EGRHMQTeH7yy
-	RlsEOtDPjwn58xDiPKCZjEugnC6S291b3Qur30jJPhg6txSGlls3SPhwpzSTXL9Goa3Zp9XBxMa
-	qHgeVfyRilO7QaVjdmEzhoLB1zav92Vo6dzbX0J1sSCG458OOzvi6A
-X-Received: by 2002:a05:6512:250c:b0:5c3:a4ef:df16 with SMTP id 2adb3069b0e04-5c51609565cmr1713707e87.11.1797258845775;
-        Mon, 14 Dec 2026 06:34:05 -0800 (PST)
+        bh=VKBpoqz7HotZ1G+/MpL7EJjO1hOzrNB09e/U7RnEh4k=;
+        b=PXeO0iVWblexVutN5FRw6htd4ql/Lerers+uutooM9azJ0W9AerOkkt8Po98llfOFf
+         aTOFmLATI+rZHmaIH8L4+j507F9sKP3rsbhF7F18go5mQWOB3HL0WIcdIfcNmZTAhpzs
+         w4jBf9eDbboCeBscPUOY1u2D7fz/qP67yKSVz6JeHUbHVjyJvYZS/9aXpiFkXh4tEqaY
+         ub+GnFxY/UCzpXIdgtgWQhGH/Q+TJI2FUhFVgClIsehMfUwTDeatTYsPy35eKtobsPDn
+         d7LSYziFA11CvNMW5X5XkaUGalcdZ4v7qSzhYeUujlm/W9d8lVwmPcGK9QwLnYqYJJ2E
+         zvjw==
+X-Forwarded-Encrypted: i=1; AL+hErHQlbQMLe8w/ggzyHy0B+rHEMi/W5vnunubpbhcgzOlhSaEhWoMA90O65MI0hdXELTUc1qNuHZtXgI2@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnOrnATJzVHtJHUbVw1tAWKpM4oUciLnbT/myAB8UKWz3M74Iq
+	Qurrk/ya8ndaBfrQ5omqzbMCroVKAsI4gXU++2q+X0cR6VzOvCasN45G
+X-Gm-Gg: AZFdTZdOcLMLoFZe13QMxzzt9ISTJOUrlSiHsRVz2UBCzX8paoylyohnMKs5a2VMdzN
+	fJ/enjLd12XiHPtHkRwFKL4x39UgYekD+8xE7D2wgUcIhni/8OMe+IbgtejNJZjyC1ZXsbfl815
+	ubEsjfq83+i6dM1YjcYdkos/uKPt5LCm58LLh3Er7KEEXvw0wjjznjOGdSl7WbwPFczka6Ksyzg
+	V+sPzFTRUwxprAr5+a+Rh9bcEJDOX/mZ9qJsIYuhj98MIM9DV/xxtWFnThh8ASIedEPCLLWab6l
+	jxty8gAwhmXaXo2YIOEoUwZ/IExhUjTjU3/hHl5Qqq2UOoZfVnPuNzE7/QO0xnPjaE2efq0XD0/
+	FxwORnXgcMvkCEw1yPau0mY9QkqwBa0eVIzOeNvijUMNjrUR+3CRejEy3bYp9sqqhR1aE5IBGuf
+	nmL4apbE6eJ+33GJs67DDz5phcAqdUCFtbVf4AoN+Q9Qu4ROBPP3jSj4zE/9VF2LToJ3iB5D3bw
+	EL89uNbakr3JYtpIAHQjUauicR44u8YapF+uTyShMK+t9+x43Yy0YhavU7PWRC/5R80MzydrxlH
+	ZPQ52qHciYnvQrMzjPZHUJ41Tg6jX9azoIall9OWIGQTAFL64DQWKNMads4vec7GP8mdCRD6VoM
+	3yF2Rwx+iz5pX/eh4Z+VGDfbyxqVGJKgZhOBaajpdK2J8bCv8FJfhH1SYpBvbmPgoJua9LNUR9E
+	2vctsIyeVZo1KZOfaLzoeGJo4gJEJGDEcYLIVI0SdwDBFx/Xtd0mg3
+X-Received: by 2002:a05:6512:3410:b0:5c3:a5f0:f607 with SMTP id 2adb3069b0e04-5c51897d393mr1533089e87.53.1797258846764;
+        Mon, 14 Dec 2026 06:34:06 -0800 (PST)
 Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89b67sm1464436e87.21.2026.12.14.06.34.04
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51af89b67sm1464436e87.21.2026.12.14.06.34.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:34:05 -0800 (PST)
+        Mon, 14 Dec 2026 06:34:06 -0800 (PST)
 From: Andrey Derkach <gabin278@gmail.com>
 To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -96,9 +96,9 @@ Cc: Sumit Semwal <sumits@kernel.org>,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	phone-devel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: display: novatek,nt36672a: Add Tianma TL062FVMC32-01
-Date: Mon, 14 Dec 2026 16:33:50 +0200
-Message-ID: <20261214143351.94173-2-gabin278@gmail.com>
+Subject: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
+Date: Mon, 14 Dec 2026 16:33:51 +0200
+Message-ID: <20261214143351.94173-3-gabin278@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214143351.94173-1-gabin278@gmail.com>
 References: <20261214143351.94173-1-gabin278@gmail.com>
@@ -113,26 +113,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
+Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
+based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
 (lenovo-sprout).
+
+The init and power-off sequences and the timings come from the vendor
+device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
+Poco F1 Tianma panel but uses different values, so it gets its own
+sequence.
 
 Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 ---
- .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
- 1 file changed, 1 insertion(+)
+ .../gpu/drm/panel/panel-novatek-nt36672a.c    | 152 ++++++++++++++++++
+ 1 file changed, 152 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
-index a2222eb6add0..05fc1e350206 100644
---- a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
-@@ -23,6 +23,7 @@ properties:
-           - shenchao,fhdplus-video
-           - tianma,fhd-video
-           - tianma,tl060fvxs16-00
-+          - tianma,tl062fvmc32-01
-           - tianma,tl063fvmc43-02
-           - tianma,tl063fvmca01-00
-           - txdkj,txdi600yanpa-43v3
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+index a5c1b1b8113b..7550810be019 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36672a.c
+@@ -710,6 +710,124 @@ static void txd_x00td_deinit_cmds(struct mipi_dsi_multi_context *dsi_ctx)
+ 	mipi_dsi_msleep(dsi_ctx, 120);
+ }
+ 
++static void tianma_sprout_init_cmds(struct mipi_dsi_multi_context *dsi_ctx)
++{
++	u8 reg;
++
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x22);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x00, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x01, 0x54);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x02, 0x5a);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x03, 0x60);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x04, 0x66);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x05, 0x6a);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x06, 0x6c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x07, 0x6c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x08, 0x68);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x09, 0x62);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0a, 0x5b);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0b, 0x53);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0c, 0x4d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0d, 0x48);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0e, 0x44);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x0f, 0x41);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x10, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x11, 0x50);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x12, 0x60);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x13, 0x70);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x14, 0x58);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x15, 0x68);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x16, 0x78);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x17, 0x77);
++	for (reg = 0x18; reg <= 0x20; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x21, 0x45);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x22, 0x49);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x23, 0x50);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x24, 0x55);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x25, 0x5b);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x26, 0x5e);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x27, 0x5c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x28, 0x4e);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x2d, 0x00);
++	for (reg = 0x2f; reg <= 0x3b; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x3d, 0x40);
++	for (reg = 0x3f; reg <= 0x52; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x53, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x54, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x55, 0xff);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x56, 0x77);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x58, 0x5d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x59, 0x63);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5a, 0x5d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x5b, 0x56);
++	for (reg = 0x5c; reg <= 0x6e; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x50);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x6f, 0x56);
++	for (reg = 0x70; reg <= 0x73; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x74, 0x06);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x75, 0x0c);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x76, 0x03);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x77, 0x09);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x78, 0x0f);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x79, 0x68);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x7a, 0x88);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x7f, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x80, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x81, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x83, 0x00);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb7, 0x76);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb8, 0x76);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb9, 0x05);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xba, 0x0d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbb, 0x14);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbc, 0x0f);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbd, 0x18);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbe, 0x1f);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xbf, 0x05);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc0, 0x0d);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc1, 0x14);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc2, 0x03);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc3, 0x07);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc4, 0x0a);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc5, 0xa0);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc6, 0x55);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc7, 0xff);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc8, 0x39);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xc9, 0x44);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xca, 0x12);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xcd, 0x80);
++	for (reg = 0xe5; reg <= 0xf6; reg++)
++		mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, reg, 0x40);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x10);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x81);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x25);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x18, 0x96);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0x19, 0x0b);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x10);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0, 0x01);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_SET_DISPLAY_BRIGHTNESS, 0xff);
++	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0x24);
++	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
++	mipi_dsi_dcs_exit_sleep_mode_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 70);
++}
++
++static void tianma_sprout_deinit_cmds(struct mipi_dsi_multi_context *dsi_ctx)
++{
++	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 20);
++	mipi_dsi_dcs_enter_sleep_mode_multi(dsi_ctx);
++	mipi_dsi_msleep(dsi_ctx, 120);
++}
++
+ static const struct drm_display_mode tianma_fhd_video_panel_default_mode = {
+ 	.clock		= 161331,
+ 
+@@ -888,6 +1006,39 @@ static const struct nt36672a_panel_desc txd_x00td_panel_desc = {
+ 	.send_deinit_cmds = txd_x00td_deinit_cmds,
+ };
+ 
++static const struct drm_display_mode tianma_sprout_mode = {
++	.clock		= (1080 + 133 + 20 + 22) * (2246 + 10 + 2 + 8) * 60 / 1000,
++
++	.hdisplay	= 1080,
++	.hsync_start	= 1080 + 133,
++	.hsync_end	= 1080 + 133 + 20,
++	.htotal		= 1080 + 133 + 20 + 22,
++
++	.vdisplay	= 2246,
++	.vsync_start	= 2246 + 10,
++	.vsync_end	= 2246 + 10 + 2,
++	.vtotal		= 2246 + 10 + 2 + 8,
++
++	.width_mm	= 68,
++	.height_mm	= 142,
++
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static const struct nt36672a_panel_desc tianma_sprout_panel_desc = {
++	.display_mode = &tianma_sprout_mode,
++
++	.width_mm = 68,
++	.height_mm = 142,
++
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
++		      MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM,
++	.format = MIPI_DSI_FMT_RGB888,
++	.lanes = 4,
++	.send_init_cmds = tianma_sprout_init_cmds,
++	.send_deinit_cmds = tianma_sprout_deinit_cmds,
++};
++
+ static int nt36672a_panel_add(struct nt36672a_panel *pinfo)
+ {
+ 	struct device *dev = &pinfo->link->dev;
+@@ -947,6 +1098,7 @@ static const struct of_device_id panel_nt36672a_match[] = {
+ 	{ .compatible = "shenchao,fhdplus-video", .data = &shenchao_lavender_panel_desc },
+ 	{ .compatible = "tianma,fhd-video", .data = &tianma_fhd_video_panel_desc },
+ 	{ .compatible = "tianma,tl060fvxs16-00", .data = &tianma_jasmine_panel_desc },
++	{ .compatible = "tianma,tl062fvmc32-01", .data = &tianma_sprout_panel_desc },
+ 	{ .compatible = "tianma,tl063fvmc43-02", .data = &tianmaplus_e7t_tulip_panel_desc },
+ 	{ .compatible = "tianma,tl063fvmca01-00", .data = &tianma_lavender_panel_desc },
+ 	{ .compatible = "txdkj,txdi600yanpa-43v3", .data = &txd_x00td_panel_desc },
 -- 
 2.53.0
 
