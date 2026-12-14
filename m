@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271221;
-	b=LpPKCJKMaYjb+xyIJ3KNe0E1JfOeHuGitAljZBx1uDoikWkKPuayplGUg0vJtHq0ggVi
-	 Q5TxhhZfbxIpMYhcb5vh9AGos+OluAZdQ1T7tnPLExoHSJYPHesDoLyT62wxoTMVwfVnE
-	 18KMF/IbnGH7eSTnL7mh726jnFhAFa8esEz5XZ38XX6I/q4No9kZrOI/XrEUCy2ZcW1AT
-	 /EQZgfwMEZXaYMsLoF2giOZZ5lv38PFiYen8FW1rq0lINPrEaOPXQfS1ArXD6NlXAX30Q
-	 ufjU4NwHTaBRoIB8f62DKQlswzHcSgEVf0QuGqtXtiNjOrYgT0TGuEpnBdeJCzEexKw==
+	t=1797271397;
+	b=T9YwedQep/PCW/f6MAQ5uFGrTccOsDZABMEgIcABQVqTRykDllMMMLb24suWUh+bD1HM
+	 xxGGwAS49zPDfD14jUqsy/uOcMj4wCz/BNh/3VuxU1MkqYbpWmdxADFKanibtY2nIAdLP
+	 38UBjNWVAGz41Dz1+A3HUvuWpgVoi9Z5a3PcOo8JuaOtcp7QF62doqh9zj7lfT76hW/pe
+	 9oBBHHF9BrNF4Q+VZgiqvNTacsUW+5obsIo9LSqfSIGsFMbomxT6NvDn5A41AGj4lrpCF
+	 rql8Lp4O8e3gNZMmNwxHBdrdF8K1BH/Ss4UCV3KMwiK9Eb7liOCt1o9C1EolH3UfEwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271221;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=;
-	b=Lj9RSnXkTp0CwE9cZgQiwPgzOpLfms21HpTc/INEJ4F2Jp4+lpHX8xTrh50WyMqm4efn
-	 hSUUxfArAg9CTLn5JsqmJo0toyRZpvAXShslpd841LApCFZZ+w5nWBDf7vY0Ab3iDXPFZ
-	 PzSPbl5qia+LSwIuSMWSCaOGnNCdtXCnsoJ/eallmTbYovxj3ibKg63rkOAWYNs7kLFle
-	 BCaTk77OaImZxLxj8SDJXRLTOc/HhpdMuEKK4qysu36xVrYbiSskwZJV766zl5e/7vj9I
-	 JnPWHgPgR91SeetLtXKtuhTxMBEJq889Q3Ta74eYd/OVUyvh+fiiiQeE7Ic0ss4PpbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271397;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=frECFAb29tJtYU2J1DUjstLAXYwE+cyMWXYdE/BjTPQ=;
+	b=g/ORI8yy2RuSJZki0cHoWWYe7774nlcP2EXRZHCFnkuDFAlNsGWQX+sINmeJADPd37FO
+	 P6F9x91CInkHqaM6nhGCMcNoupEUrMLb3u0e7cQ8ajnV/kGzezyOSpQA9gnKPKXTxy5Zc
+	 /bpeOM2HRgtqnA+i2IVNKTUL7Mfk+ozjttzXwpXJRqyZOZXN41anIGLtZe4o6TqTlZ6/E
+	 D2pA6oC+66cu03DyPcn2u1gQzsnoDjA+7UK9t5SMzW4NIyJtBD2ucJLV2rnhpKqtMbAx+
+	 HTPRXHBx0difywQhPOmGXyDFhkNnWgXWGY0htJfx+DlHsnJ5zRTVXg0CPLcV5/3S1PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="V/z5/DtN";
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmnYakHz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5275606A31D
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 18:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5275606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C03606A31D;
+	Mon, 14 Dec 2026 18:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=V/z5/DtN
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id d9Mzx40kJAR1idALUxPU3t; Mon, 14 Dec 2026 18:00:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dALTxEHshdTimdALUxr2ST; Mon, 14 Dec 2026 18:00:20 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b202eb4
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=IpJZQVW2AAAA:8 a=cSAr89xWK6P6ZLBlDc4A:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=; b=V/z5/DtNBb5B
-	E3aFeOzkNhgiiswywFY4ePII2TQrsmO6uij6OqOPurjT2J5SMWu6RE7I/EOYwB86w70iMPMQhixSU
-	dxYWf04tLV3b8ZBkCV5MnrzEOl/F9ItRJFuvW2JzkncYcKo8aMr0aFj0AfFFBUm+R0t/kmOpOjgOD
-	1AsPpDJoutNHt+0yBZhg+5+0iHxcVPe1nPv4ZouCtykwf8r/UiucvG9dfFJTUCJZwSkjjyhPMtkSg
-	opBdjPtbx2nUvTbAOivByfNTTDCsd1d6JssYh0hwyVL4+2IRhG2v9gqLdyENKFHQx+g7iC5AOb5Rh
-	sVBcOSvdSTvq90VRYk//mw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49216)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdALT-000000032O1-1yWB;
-	Mon, 14 Dec 2026 23:30:19 +0530
-Message-ID: <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
-Date: Mon, 14 Dec 2026 10:00:18 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmnYakHz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55A971F01565;
+	Mon, 14 Dec 2026 18:03:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797271396;
+	bh=frECFAb29tJtYU2J1DUjstLAXYwE+cyMWXYdE/BjTPQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TmnYakHz0+xQxLUiLC0vuOB24AwDuhx5Oeno8fiCL99ug6tGA6LYrFbPXyC636kW9
+	 Z7DouUsdiQDrLCI3nI6+QqVAHy4Hv+V3ZybkI4eJVSE/ndop2lAMMpWzfluj1nsJw1
+	 fh0B7829DdnpUay6VwUAptuzEFD3YG5e5I+SM4Z3fIVMSd1CjtmSDa5L1jkBS74Jkx
+	 IXy4Jb/gNn2JKwnSnRuPfWLFoWm7FNvgD+uNV36EAE6oMw5KpouUxl1Ugibr7sB/TN
+	 +LDGsoeF6w8ncxQ2f09Q6RpwA6db4WzhJD3dB1NuGZY/ywOa6O4C76kaqlRLMLtAxT
+	 TUI72PHYcibEw==
+Message-ID: <sashiko-outbox-269221@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] clk: qcom: add SM8650 LPASS core & audio clock
+ controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-topic-sm8650-el2-clks-v5-2-02f2fde714b7@linaro.org>
+References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
+ <20261214-topic-sm8650-el2-clks-v5-2-02f2fde714b7@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,162 +61,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
- actions to debugfs
-To: sashiko-reviews@lists.linux.dev, "Julien Panis (TI)" <jpanis@baylibre.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268780@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-268780@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdALT-000000032O1-1yWB
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:49216
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHXXYQ4MX/LQpuDIXaxHq2xXmalKv6cB5Izmp7hLHudom336z1lFMGJOaSJsJI+asGyM+ishiCGwaTsrOIHBKluI+ag9RDsXMetOJUsnY8WPcnJ/MU8g
- bG1FSiBMa2949zXE4Tkkaf25P/E2qpsjMV7KUcX4su0qiF6Pi9BB0PUu/z9wNJD3A3fLD7/rCugdAW8Pzesy3CO4qUhxa7QA+gCVSbHBYQN7UzJnMUzoBJ8Q
+Date: Mon, 14 Dec 2026 18:03:15 +0000
 
-On 12/14/26 06:53, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] hwmon: pmbus: stale coefficients and limit cache after
->    lm5066h debugfs writes
-> - [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
->    address
-> --
-> 
-> commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
-> Author: Julien Panis (TI) <jpanis@baylibre.com>
-> 
-> hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
-> 
-> This commit exports LM5066Hx manufacturer-specific configuration
-> registers, send-byte action commands, and black box block reads through
-> debugfs.
-> 
->> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
->> index 1100d30fdcea0..59bcc9b4f2561 100644
->> --- a/drivers/hwmon/pmbus/lm25066.c
->> +++ b/drivers/hwmon/pmbus/lm25066.c
-> 
-> [ ... ]
-> 
->> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
->> +{
->> +	struct lm5066h_debugfs_entry *entry = data;
->> +
->> +	if (val > U8_MAX)
->> +		return -EINVAL;
->> +
->> +	guard(pmbus_lock)(entry->client);
->> +
->> +	return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
->> +}
-> 
-> [ ... ]
-> 
->> +/* Writing any value to an action attribute executes the command */
->> +static int lm5066h_debugfs_exec(void *data, u64 val)
->> +{
->> +	struct lm5066h_debugfs_entry *entry = data;
->> +
->> +	guard(pmbus_lock)(entry->client);
->> +
->> +	return pmbus_write_byte(entry->client, 0, entry->reg);
->> +}
-> 
-> [Severity: Medium]
-> Can writing device_setup1, device_setup2, or adc_config_2, or triggering
-> restore_factory_defaults or restore_user_all, leave the driver's scaling
-> coefficients and limit cache out of sync with the chip?
-> 
-> lm5066h_setup() computes the shunt-scaled direct-format current and power
-> coefficients in data->info once at probe time from those three registers.
-> Changing them via debugfs without refreshing data->info mis-scales hwmon
-> current and power reads by up to 10x and writes wrong limit thresholds.
-> 
-> In addition, restore_factory_defaults and restore_user_all do not call
-> pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
-> values until they are rewritten.
-> 
-> [ ... ]
-> 
->> +	LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
-> 
-> [Severity: Medium]
-> Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
-> writable?
-> 
-> Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
-> updating client->addr or coordinating with i2c-core, which breaks
-> subsequent driver transfers to the stale address and can collide with
-> another device on the bus.
-> 
-I don't see the value of this attribute in the first place. The device
-I2C address seems obvious.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] clk: qcom: AB-BA deadlock between prepare_lock and pm_clk in
+  lpassaudiocc
+- [Low] clk: qcom: lockdep recursive clock_mutex in nested lpassaudiocc
+  pm_clk
+--
 
-Guenter
+commit 36bd1beeb6444923f2b48518faf1a6d6749df337
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
+clk: qcom: add SM8650 LPASS core & audio clock controllers
+
+This commit adds the SM8650 LPASS HM, core, audio, and AON clock controller
+drivers, using pm_clk runtime PM to manage the iface clocks for the audio a=
+nd
+AON controllers.
+
+> diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lp=
+assaudiocc-sm8650.c
+> new file mode 100644
+> index 0000000000000..194ca16350ae4
+> --- /dev/null
+> +++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
+> @@ -0,0 +1,762 @@
+
+[ ... ]
+
+> +static int lpass_cc_sm8650_probe(struct platform_device *pdev,
+> +				 const struct qcom_cc_desc *desc)
+> +{
+> +	struct clk *iface;
+> +	int ret;
+> +
+> +	ret =3D devm_pm_clk_create(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	iface =3D clk_get(&pdev->dev, "iface");
+> +	if (IS_ERR(iface))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(iface),
+> +				     "failed to get iface clock\n");
+> +
+> +	ret =3D pm_clk_add_clk(&pdev->dev, iface);
+> +	if (ret) {
+> +		clk_put(iface);
+> +		return ret;
+> +	}
+> +
+> +	/*
+> +	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
+> +	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
+> +	 * iface clock, which can deadlock against a concurrent runtime
+> +	 * suspend. Same issue as the other pm_clk based clock controllers.
+> +	 */
+> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D pm_runtime_resume_and_get(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D qcom_cc_probe(pdev, desc);
+> +
+> +	pm_runtime_put_sync(&pdev->dev);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Can this wiring of pm_clk and runtime PM cause an ABBA deadlock with the
+clock framework's global prepare_lock?
+
+Both iface clocks lack a .disable op (lpass_core_cc_core_clk uses
+clk_branch2_aon_ops and lpass_aon_cc_main_rcg_clk_src uses clk_rcg2_ops), so
+clk_is_enabled_when_prepared() returns true.  pm_clk_acquire() therefore
+marks them enabled_when_prepared, causing both pm_clk_suspend() and
+pm_clk_resume() to take psd->clock_mutex and call clk_disable_unprepare() or
+clk_prepare_enable(), which acquire prepare_lock.
+
+Because devm_pm_runtime_enable() runs before qcom_cc_probe(), every clock
+registered by these controllers gets core->rpm_enabled =3D true and calls
+clk_pm_runtime_get() under prepare_lock.  A runtime suspend (such as the
+trailing pm_runtime_put_sync() after qcom_cc_probe() publishes the provider)
+or resume racing with a clock operation then deadlocks:
+
+CPU0                                CPU1
+----                                ----
+rpm_suspend() [RPM_SUSPENDING]
+  pm_clk_suspend()
+    mutex_lock(&psd->clock_mutex)
+                                    clk_prepare()
+                                      clk_prepare_lock()
+                                      clk_pm_runtime_get()
+                                        rpm_resume()
+                                          wait(dev->power.wait_queue)
+    clk_disable_unprepare(iface)
+      clk_prepare_lock()
+
+ *** DEADLOCK ***
+
+Even though the TOFIX comment notes this for suspend, both pm_clk_suspend()
+and pm_clk_resume() hit this deadlock on a newly added driver, permanently
+wedging both threads and stalling all subsequent clock prepare, unprepare,
+and rate changes system-wide.
+
+> +
+> +static int lpass_audio_cc_sm8650_probe(struct platform_device *pdev)
+> +{
+> +	return lpass_cc_sm8650_probe(pdev, &lpass_audio_cc_sm8650_desc);
+> +}
+> +
+> +static const struct dev_pm_ops lpass_cc_sm8650_pm_ops =3D {
+> +	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+> +};
+
+[Severity: Low]
+Will lpass_audio_cc_sm8650_probe() trigger a lockdep recursive-locking splat
+on psd->clock_mutex when booted without DL_FLAG_PM_RUNTIME device links?
+
+When booted with CONFIG_LOCKDEP and fw_devlink=3Don, permissive, or off,
+rpm_get_suppliers() does not pre-resume lpass_aon_cc before
+pm_clk_resume(lpass_audio_cc) runs.  Because both controllers' iface clocks
+are enabled_when_prepared, pm_runtime_resume_and_get() in
+lpass_cc_sm8650_probe() nests both devices' psd->clock_mutex acquisitions:
+pm_clk_resume(lpass_audio_cc) -> mutex_lock(&audio_psd->clock_mutex) ->
+clk_prepare_enable(lpass_aon_cc_main_rcg_clk_src) -> clk_pm_runtime_get() ->
+pm_clk_resume(lpass_aon_cc) -> mutex_lock(&aon_psd->clock_mutex).
+
+Since pm_clk_init() gives every device's psd->clock_mutex the same lockdep
+class and pm_clk_op_lock() uses plain mutex_lock(), this triggers a lockdep
+possible-recursive-locking warning and disables lockdep for the rest of the
+boot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-topic-sm86=
+50-el2-clks-v5-0-02f2fde714b7@linaro.org?part=3D2
