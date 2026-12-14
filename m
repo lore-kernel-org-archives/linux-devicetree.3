@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246810;
-	b=IqDXDPYCNehe0uXWNWpN9SzpGmS6Jz/Qzx2a2ZKOAxrYnmyTedgkq7qgTPrJDVnx6x4y
-	 3yuEM8YpT75NRI+sYA4X7qXz2mV2bwGtAfbND5bqSxqIoKEvUy58bSMpiekOB7tkVNhES
-	 QM9S7Qg/DCrF6D88kOqjyMP6iCi4toB62EQZ60Niw0Pe0MFjA/Jx5xHg8cj54ycbXdBDy
-	 f6YtBDIlXUwc1YX2LmvHTGtjNdOS15nr8W0WMPUbYY0VkKTFbl19l40FJo2AFNd6L/UrC
-	 Zvi8cFbOPiTuMRNODMKOmqYn8oSCfeekU5WwgCfUc0EPFeFdD0lRkwCEyJF9hE2P3KA==
+	t=1797246825;
+	b=jbZ03qj/2JZ02VRWl73brY/7psHK5ziwPhyaDlgvyeKpBDUQIY53VcK8lpdjUSHnd1Dz
+	 4XJNzRTALVqU94MKZdck9dxPJyTad8CiBimhpgJZ0YDoSHjZpp09XpyhKoOPB2ItZNnTq
+	 6lxRDwKyi5Lb4HhEKL0vB+MReUzcD9GBrzHwl+T8ch/XpiSU53D/87GODX2r+PnA8ONhK
+	 syPNGMk4vRDIpPbTEGkP/vi1SBPE3GAwcnWF6BcUDgSugq1VmACUiDLufwoLajLg37/YL
+	 D9HIajvGoYQYl+eZnRmk2n8XhXbYYlWzjywruXEIMfibdWzmQP3NKar34Sni0FiqjdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246810;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LOyT3XOMbSOamYg03kRnVXCYhB7tJlVmb3sR8LtKflc=;
-	b=1tCPKcoYqb3i8/9ezMhxNp/hRXFL7Biyi/jm5nxSgcgmb6NhKPRcxbCG1DEfRJ+3/FnI
-	 cXSNioPihZs+b1zQjJ7mYSBTRGjVupje+eN+aSSyDqNo/crKhOwDmXPFSsF4nwqTn8aLV
-	 QCP7VRyREGlbbKdzQu7XiXjFGLlYxA1wT6wfKMSdkrattO7Gdq1HxZmLrlS2XFWRzOFyb
-	 /icwoD3Ud2/zUgi2tiFELVcZVha+rnSiH6mBjXMZQJZGHvNTCUQice2jCbrBIP1fqqBv6
-	 E7kbvwVgNyQKTk8R/BlXz/FjSxYqbv4ZsLSYjXqKDXCrTmYlJH2vPbgmIJNm8NeGteA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246825;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=;
+	b=MqAG4pkqPTPgMWnFVqoKzrEov7B2wci8HSgfbrCiWDEH1Iq8is//tYeE+IiKgglGgnED
+	 mSjeV55XgTfdCirRyOenoiR+Hz6OFvgMFbc6A5RSGbo8RaTGCiKiTyaQnquCn3c9BdnI4
+	 ADEXNl00NAzU74keN3BNq5yqvvGFqnNOleK1kDpuKPUi2sh+tZRpkyNB64wYQW2vQCPWq
+	 SijuLdDGN8IMVukwhEcTP4RQ8ohRFntSLsFpmKaV/uBjYdYAWKUzZgxkIwSZMhAbGdrMa
+	 qjOq5eWdXjyjsYpiPbys2HGfzjIYEGfvZ6AKXcTVZJJVwvPbX8fqYAceMxZ3sFbLItg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYMB5acd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kp9VZ8Ha;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OLIjVrMM;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AD7606A688;
-	Mon, 14 Dec 2026 11:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144E2606A6A2
+	for <Devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144E2606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RYMB5acd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54231F01563;
-	Mon, 14 Dec 2026 11:13:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246810;
-	bh=LOyT3XOMbSOamYg03kRnVXCYhB7tJlVmb3sR8LtKflc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RYMB5acd7vPN6XUbf8oaL2yO6xdGOgdn7bmPpK0WAd6J2FUGOw4krAAtHjfhbQoSD
-	 qQEXj63v+9Y09itJT06CJq0n9VZshp4QCVIPjH9taVGT88noT9MrgVzo6ypxGSpjn9
-	 H4gAnlX2QOJMgqXSJ6hrKxolFuIoCt8j1nANJ+g7acrNZ7GwWPg8rZT7rFx1KQoVZc
-	 Ynggd9Ylf7wBb1esNKZKRrG/i51ZsbkAPNqDe7KiJjBM3qnq+0+Yx8gEVfawFJjbkr
-	 iqwm1AUvNo+NndfME0wsWQCb7NBzgdSDOO/jxRUVDbPDX+aYORRdXP/qrcpIg6X9aD
-	 Ffz5rpi5em+aA==
-Message-ID: <sashiko-outbox-268406@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 12/15] dmaengine: arm-dma350: Add slave
- scatter-gather transfers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jelly Jia" <jelly.jia@cixtech.com>
-Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261214105632.1938335-13-jelly.jia@cixtech.com>
-References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
- <20261214105632.1938335-13-jelly.jia@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kp9VZ8Ha;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OLIjVrMM
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAh6Zr4154835
+	for <Devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:13:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=; b=kp9VZ8HabGxDZRuS
+	CJ6kwK5YIZwTwAcnpSt6ToZeJ8B1MynaSX1wOgPpHbmbZPLZrl1tyHNE0ZP+hyBU
+	sJ5tF7pEpv28pvr/6zbVITl+0dOJX/G6EiukmmQykyWo4eZncKs7eoCo3qysAWpk
+	DtXDQhmf+2svW/Z3XfBxGybz39TojfGxnYFpkrzWmR3qsPWw8d0ktYzI802z7Rhr
+	mWO6hOmCCxY8P86UmDFCs/ahDtTUsc+tUw0B1VGLn3eCZo2tdiPwL+rkGm9djOLS
+	wKoYPNMLPaljC7uBBtNH6600EHd9swzH8UKagHyQ80LuBvLsM2C8X5sWZy+WxhKo
+	Zv95RA==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjda2gjea-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <Devicetree@vger.kernel.org>; Mon, 14 Dec 2026 11:13:41 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f01e2352aeso76479e0c.0
+        for <Devicetree@vger.kernel.org>; Mon, 14 Dec 2026 03:13:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797246820; x=1797851620; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=;
+        b=OLIjVrMMbfKyHv2RX54dhaxS3KWnzy3S4+87jfhozvFWVavPgGCBorrlbiGR7YgM1G
+         ZZ4AiFssoDDSkN97zbjKXdsj+8NmKKvazgzTHRIux/LhnKJPoRIq9NkyXLn/+Ya/ALa9
+         J8SXgsacLoyCLkamQpB3p6lNbNnWw6JcZrSpc7HKMGjdFlbnBKDF8WIE8JyPqidzxwcD
+         tXaMp0/zpew9syJakqjv0oUNsrQn+OI9TpL9ighy1t4UmLB+n/oBKHdA0cC/D7VhlnbC
+         Ji3ahuGYkfUUq2/49nEgam7S+b2TDhzMFfAsHOZmDtmLrrjXeLEIPeMWcJb7Pp4+/wvd
+         t5RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797246820; x=1797851620;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wr2D6hDT0Olo8ILy1egZLE+GSjMdgw6qtBJ3N5YK/A4=;
+        b=ilAP8ojpKzsDboj10wZEZG3cjz/RinF7EplA/bABrE7O0pXDVUpP2K5c8BZsVdLfTi
+         Dg1tcOB0O+wMEmk1hXvhJ8Z6/7XAwp1Xwts6AvC7+8xQS7JVdjurmdH9bxvXZr1fJ1x/
+         OW+9mCi2qcRIvkIZB0yQcNwOHYqDaysXg4HaLAKtbaT2HB8N7bI4GIx8w6blAUUMpTsB
+         Xu9b/cJoFkdS00qRkZGAbJ5iXUzK8D5V+mG1sdmzKVS64p3ufUrw5BGWz1hM96H2J3r1
+         bjMq8gUZGrjv90ts8ozQKa+rhypl+UkpspsxrCV7Xqe4iDlakW/maD4IQzQHl+xvcG/I
+         PteA==
+X-Forwarded-Encrypted: i=1; AL+hErEiFVOfYVfJiAeIpgOjDtpYjvAVvESlZFaxD0iXq6Z/HZc2W2eALMFoC93tPCNZX5S4ZMJ2GPPUYNqa@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtmkoFnVS5yEEi1y4T2csNfD9P8RmBZ1kwACbT6YF5sNXKbWxV
+	lO9d2/cCnX5sI/gEmheZIJpNSfnwZn6pV7VzNCFxGixjls+dbKbJczVWwVI6bBktpKabtG0TRhH
+	yTISWpDzh84XTU25pM0XQZh4s5odbeJ/fXBND95JBS+MKvLb+FIhsQ9U8X+bLxnhi
+X-Gm-Gg: AZFdTZdZFYDn+uwyVsL4TjxtI6oTv2f89Dmi2xylRQcaco6GeT3SYeGgh7Jh5DOQOAx
+	Z2a2YTgmpJYP6v2GhAnzqzCvUtLFZY7DA27svTXKMo19DLMxX7O+zopv5rtPgWkGGzmFeXeGwMg
+	9WFQxAyYWRhhaAZ6DVn5xrUjWCSLGQx0Z7kLfaKr0K5Z65v/KbJb8qgn9yu9KYkqvtF3avPCQNT
+	1HKfkK06NT4JTQD4C06ou9skJNwXBCvrN8yV3QnlHKG57wSaP7S9nY6SHPisnAz9OSCZKIWZbTZ
+	9b3c29MZGttgKhi0krrP/um5gLWoYq1JraAOeu/ILhxECSbTBHXNffNg4DglOz630KO0mfLrayf
+	WW5T/sZZry2shPc44cuZZC2NDbSF4yq7PoyU9/78TKz6VLq+0FL8ygN3qePMhbHMeERWo7GY=
+X-Received: by 2002:a05:6122:c107:b0:5f0:3828:11f with SMTP id 71dfb90a1353d-5f17c966a52mr3191110e0c.2.1797246820049;
+        Mon, 14 Dec 2026 03:13:40 -0800 (PST)
+X-Received: by 2002:a05:6122:c107:b0:5f0:3828:11f with SMTP id 71dfb90a1353d-5f17c966a52mr3191093e0c.2.1797246819583;
+        Mon, 14 Dec 2026 03:13:39 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6d35sm169988766b.52.2026.12.14.03.13.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:13:38 -0800 (PST)
+Message-ID: <716a7ff2-b4cb-4d5e-b23c-7417d66cfdc5@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 12:13:36 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,205 +115,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:13:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
+ sc7180-trogdor.fitconfig FIT config file
+To: Doug Anderson <dianders@chromium.org>, Michal Simek <michal.simek@amd.com>
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
+        Julius Werner <jwerner@chromium.org>,
+        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+        linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>,
+        Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org,
+        Tudor Ambarus <tudor.ambarus@linaro.org>,
+        Chen-Yu Tsai <wenst@chromium.org>, Will Deacon <will@kernel.org>,
+        Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org,
+        Saravana Kannan <saravanak@kernel.org>,
+        Brian Norris <briannorris@chromium.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        cros-qcom-dts-watchers@chromium.org
+References: <20261113210918.356261-1-dianders@chromium.org>
+ <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid>
+ <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
+ <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=L/mI0OT8 c=1 sm=1 tr=0 ts=6b1fcf65 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=cm27Pg_UAAAA:8 a=jDBUbZaDFEpTUDD5nVEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-ORIG-GUID: FZnQCL36fQttQUJ62JzMlrC3INwcRUtz
+X-Proofpoint-GUID: FZnQCL36fQttQUJ62JzMlrC3INwcRUtz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX5oe7sWhOLsPf
+ 4B6VKaGwBDuwu6/KZTdPI9ymAXnRI3HmBmTNuMo66HBZ/R2NOyjWfO9jxYuP+EglT9OjNvWl+zl
+ lMgRUN4zgTLjMsJQewYTCqEynV9nsEnb8F52A7hnQ9GsiObXwwI2LvbwNsXH9crTU+W/MezpeWo
+ //IFbO+A377H8Nyns4z0Ssfccj6r1wxlBKu241xp/iOdoYctRTcb3U/p9nKj55gs8WpIWyMvszR
+ u+lMl2hJI+NDzlFX001qc7RXsyO8jky6mhu15lYVN3acK36aLpuDHOs371FKNwc4AGDyug2BYaD
+ wCB0JmpAk++PdBruTm5hUs6mzyS6xaH4Mr3R3Y/X4C4DtPxg+OAXA1ld2x0lOYskbbHhcypk5rZ
+ oCXN27AeDXC4jcJyuy8y8XCCG4p7H04Wd9jHs5r8TVpZGeVX4pZjzWeZHES8C81pR687cFPHohu
+ 6K2U6KugnTV9q73Jy2A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfXztbH5+jvs87c
+ qVV1/oNRYAf168mR8n9clf1N+3jjeU+vMFrw3f9WAAFjGb312fETCzP3i7M95NMgYUrsVRUsZ3G
+ Coev0/yHMwilWVQrDlsu2ROWFELYtjA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140044
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] dmaengine: arm-dma350: d350_fill_slave_cmd() ignores
-  slave_config.device_fc
-- [Medium] dmaengine: arm-dma350: d350_get_sg_residue() double-counts
-  cmds[cmd+1]
-- [Medium] dmaengine: arm-dma350: d350_get_sg_residue() returns stale
-  residue
-- [Medium] dmaengine: arm-dma350: O(N) uncached coherent reads in
-  d350_get_sg_residue()
-- [Low] dmaengine: arm-dma350: torn CH_LINKADDR read in
-  d350_get_sg_residue()
-- [Low] dmaengine: arm-dma350: shared cmd_pool lock contention across
-  channels
-- [Low] dmaengine: arm-dma350: unused coherent cmds[0] block in
-  d350_prep_slave_sg()
---
+On 11/30/26 11:48 PM, Doug Anderson wrote:
+> Konrad,
+> 
+> On Fri, Nov 27, 2026 at 4:13 AM Konrad Dybcio
+> <konrad.dybcio@oss.qualcomm.com> wrote:
+>>
+>> On 11/13/26 10:09 PM, Douglas Anderson wrote:
+>>> Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
+>>> SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
+>>> FIT image to be built with:
+>>>
+>>>   make \
+>>>     FIT_CONFIG=qcom/sc7180-trogdor.fitconfig \
+>>>     FIT_COMPRESSION=lz4 \
+>>>     FIT_FACTOR_DTBS=1 \
+>>>     image.fit
+>>>
+>>> Having an in-tree `.fitconfig` configuration file for Trogdor produces a
+>>> FIT image matching what downstream ChromeOS build scripts
+>>> programmatically generate, makes it easy to use `fdtfactor` on the
+>>> Trogdor kernel image, serves as a template for future Chromebooks (which
+>>> could encode board/SKU matching metadata in configuration match subnodes
+>>> rather than combinatorial `compatible` strings), and helps community
+>>> users building upstream kernels for `sc7180-trogdor` devices.
+>>>
+>>> Signed-off-by: Douglas Anderson <dianders@chromium.org>
+>>> ---
+>>
+>> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> 
+> Thanks for the Ack! One thing I just realized is that I messed up and
+> totally disregarded Michal's feedback from v1 [1], where he said:
+> 
+>> I would consider in this case to put it to any folder. There are a lot of
+>> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO better
+>> structure.
+> 
+> I don't have a strong opinion either way. Do you? If I put it in a
+> sub-folder, do you have an opinion of what you'd like it called?
 
-commit e38a4679fcf577b41d83640a0d290ffa378bc28d
-Author: Jelly Jia <Jelly.Jia@cixtech.com>
+I'm not quite sure what's the subfolder supposed to do here - just
+hold the ITS file?
 
-dmaengine: arm-dma350: Add slave scatter-gather transfers
-
-This commit adds peripheral scatter-gather transfer support to the Arm
-DMA-350 driver, using linked commands allocated from the coherent pool
-for multi-entry transfers and computing residue from CH_LINKADDR and
-CH_XSIZE.
-
-Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
-
-> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 67a101bed2362..dea89099aa3f6 100644
-> --- a/drivers/dma/arm-dma350.c
-> +++ b/drivers/dma/arm-dma350.c
-
-[ ... ]
-
-> @@ -310,6 +327,26 @@ static void d350_desc_free(struct virt_dma_desc *vd)
->  	kfree(desc);
->  }
-> =20
-> +static int d350_alloc_cmds(struct dma_chan *dchan, struct d350_desc *des=
-c,
-> +			   size_t ncmds)
-> +{
-> +	struct d350 *dmac =3D d350_chan_to_dmac(to_d350_chan(dchan));
-> +	size_t i;
-> +
-> +	desc->ncmds =3D ncmds;
-> +	for (i =3D 0; i < ncmds; i++) {
-> +		desc->cmds[i].cmd =3D dma_pool_alloc(dmac->cmd_pool, GFP_NOWAIT,
-> +						   &desc->cmds[i].dma);
-
-[Severity: Low]
-Will sharing a single dmac->cmd_pool across all channels cause lock
-contention under concurrent multi-channel SG workloads?
-
-Every dma_pool_alloc() here and dma_pool_free() in d350_free_cmds() takes
-the controller-wide pool->lock with IRQs disabled, serializing up to 64
-channels 2 * sg_len times per transfer.  Per-channel dma_pools or a
-contiguous command array per descriptor would avoid cross-channel
-contention.
-
-[ ... ]
-
-> +	trigcfg =3D FIELD_PREP(CH_TRIGINCFG_BLKSIZE, maxburst - 1) |
-> +		  FIELD_PREP(CH_TRIGINCFG_MODE, CH_TRIGINCFG_MODE_PERIPH_FC) |
-> +		  FIELD_PREP(CH_TRIGINCFG_TYPE, CH_TRIGINCFG_TYPE_HW) |
-> +		  FIELD_PREP(CH_TRIGINCFG_SEL, dch->req);
-
-[Severity: High]
-Should trigcfg select CH_TRIGINCFG_MODE_PERIPH_FC vs
-CH_TRIGINCFG_MODE_DMA_FC based on desc->config->slave.device_fc?
-
-This hardcodes CH_TRIGINCFG_MODE_PERIPH_FC even though enum
-ch_trigincfg_mode defines CH_TRIGINCFG_MODE_DMA_FC and most slave DMA
-clients leave device_fc false for DMA flow control.  Peripherals that rely
-on DMA-controlled CH_XSIZE termination rather than peripheral LAST
-handshaking can stall or terminate early as a result.
-
-[ ... ]
-
-> +	if (sg_len > 1 && d350_alloc_cmds(dchan, desc, sg_len))
-> +		goto err_free_desc;
-
-[Severity: Low]
-Why allocate sg_len coherent pool entries when cmds[0].dma is never
-referenced by hardware?
-
-Command 0 is always loaded by the CPU via MMIO in d350_load_slave_cmd()
-while holding dch->vc.lock in hardirq context, and link_addr only points
-to cmds[1..sg_len - 1].dma.  Using the embedded cacheable desc->slave for
-the first segment would save one pool block, two pool->lock acquisitions,
-and 10 uncached reads on non-coherent platforms per multi-entry transfer.
-
-[ ... ]
-
-> +	/* The channel may step the link pointer between the two reads */
-> +	hi_new =3D readl_relaxed(dch->base + CH_LINKADDRHI);
-> +	do {
-> +		linkaddrhi =3D hi_new;
-> +		linkaddr =3D readl_relaxed(dch->base + CH_LINKADDR);
-> +		hi_new =3D readl_relaxed(dch->base + CH_LINKADDRHI);
-> +	} while (linkaddrhi !=3D hi_new && --retries);
-> +
-> +	next_cmd =3D (linkaddr & ~CH_LINKADDR_EN) | ((u64)linkaddrhi << 32);
-> +
-> +	if (!next_cmd) {
-> +		cmd =3D desc->ncmds - 1;
-
-[Severity: Low]
-Can this hi-lo-hi loop return a torn 64-bit link address when DMA
-addresses are above 4GB?
-
-In struct d350_slave_cmd, CH_LINKADDR (BIT(30)) precedes CH_LINKADDRHI
-(BIT(31)), so hardware writes the low word before the high word during a
-link fetch.  Reading hi, lo, hi can therefore observe (old_hi, new_lo,
-old_hi) and exit with a torn pair, and it also falls through with a
-mismatched pair if retries reaches 0.
-
-Separately, stripping CH_LINKADDR_EN and testing !next_cmd instead of
-!(linkaddr & CH_LINKADDR_EN) misclassifies a torn 4GB-boundary link
-(old_hi =3D 0, new_lo =3D CH_LINKADDR_EN) as the final command, dropping all
-remaining segments from the residue.
-
-[ ... ]
-
-> +	residue =3D d350_get_residue(dch);
-
-[Severity: Medium]
-Can d350_get_sg_residue() double-count cmds[cmd + 1] during a command-link
-fetch?
-
-In struct d350_slave_cmd, xsize and xsizehi precede link_addr by six
-32-bit words, so hardware reloads CH_XSIZE/CH_XSIZEHI for cmds[k + 1]
-before overwriting CH_LINKADDR/CH_LINKADDRHI:
-
-DMA-350 hw                        CPU (d350_get_sg_residue)
-fetch cmds[k + 1]
-  write CH_XSIZE/CH_XSIZEHI
-                                  read CH_LINKADDR -> cmds[k + 1].dma
-                                  cmd =3D k
-                                  d350_get_residue() -> cmds[k + 1] size
-                                  re-read CH_LINKADDR (unchanged)
-                                  sum cmds[k + 1 .. ncmds - 1]
-                                    <-- cmds[k + 1] counted twice
-  write CH_LINKADDR/CH_LINKADDRHI
-
-Because CH_LINKADDR has not changed yet, the post-read check passes and
-the reported residue jumps backwards (potentially exceeding desc->bytes or
-wrapping u32).  The same happens in d350_irq() if an AXI read error halts
-the link fetch between CH_XSIZE and CH_LINKADDR.
-
-> +	/*
-> +	 * If the channel stepped to the next command while CH_XSIZE was read,
-> +	 * the size belongs to the command which just finished and the sum below
-> +	 * would count the bytes left in it twice. Keep the residue from the la=
-st
-> +	 * completion in that case.
-> +	 */
-> +	hi_new =3D readl_relaxed(dch->base + CH_LINKADDRHI);
-> +	lo_new =3D readl_relaxed(dch->base + CH_LINKADDR);
-> +	if (hi_new !=3D linkaddrhi || lo_new !=3D linkaddr)
-> +		return dch->residue;
-
-[Severity: Medium]
-Should this retry sampling instead of returning dch->residue when
-CH_LINKADDR changes?
-
-Intermediate SG commands use CH_CTRL_DONETYPE_NONE and raise no
-interrupts, so dch->residue still holds the initial full desc->bytes set
-in d350_start_next() rather than the residue from a previous completion.
-Returning it when a status query overlaps a segment transition reports an
-arbitrarily stale residue.
-
-> +	for (i =3D cmd + 1; i < desc->ncmds; i++) {
-> +		const struct d350_slave_cmd *cmd =3D desc->cmds[i].cmd;
-> +		u32 count;
-> +
-> +		count =3D FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsize));
-> +		count |=3D FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsizehi)) << 16;
-> +		residue +=3D (u64)count << desc->tsz;
-> +	}
-
-[Severity: Medium]
-Is it necessary to read xsize/xsizehi back from coherent pool memory under
-dch->vc.lock with IRQs disabled?
-
-d350_tx_status() holds dch->vc.lock with IRQs disabled, and on
-non-coherent platforms dma_pool pages are mapped non-cacheable, so this
-loop performs up to 2 * (ncmds - 1) uncached reads while blocking
-d350_irq().  In addition, the earlier linear scan over desc->cmds[].dma
-runs inside the CH_LINKADDR/CH_XSIZE snapshot window, widening the window
-for a link step.  Precomputing suffix byte counts in cacheable
-desc->cmds[] during d350_prep_slave_sg() and finishing the hardware reads
-before scanning would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214105632.1938=
-335-1-jelly.jia@cixtech.com?part=3D12
+Konrad
