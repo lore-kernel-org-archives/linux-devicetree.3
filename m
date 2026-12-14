@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235369;
-	b=dyD/GF2s7LV/5d55lr2DwZmd2OOmXEFsHrDR6hwTeuxeE9ISHuV+ZDc+I2RZhvBSrdNN
-	 t1SxGsKLoAVQqI8cM0Igv2UQbMY2mjly3bfDQ6ZvpMRLs1cCWiG8ew9RH7KUMjRsoTEXZ
-	 Pk//eVxbOL7jzQ5/Xw5/to3qmUPBLGbcelTKB2ecjeCw2mmYIpV4jK+Q4hswSpnvX9nB8
-	 K0qSya7GYUXV2T5LWJZtGRN+BUnXBVGbiATGExBF2cbPhyeT/LpIIQzTk2dBg6VDoLTiv
-	 pipZQt8/yotwGz9NsNm1Zbq1CAzXnpYn8ibT8so9xaaLbjur+73m7BPUsELaZxoguFA==
+	t=1797235416;
+	b=b0IbHkGEW7HjDfY1jFB7rb5T0iqwO3reOMQg+yg6qjMze+Xui1ajMrX9fB6iZYRNxYpC
+	 nmp6phmsf584J7sV8CzSxRBfnGc0leeWgrVeTZBy6/GCW8poi/k0wKRcWkybSxrH7w/Y0
+	 Qm9bVx5f6HhKG3Vj8rHBjqTVXZQDsaGZpcxiT9f77HnF0inKUu2VDpWZbpTZ9HYClF5Xd
+	 eGf22LtOKkSNvmyl3vDa5s3YGRnFn/zudtb6kV81aEk08dihBf0V8zDU5ZOV/eWZZdB9z
+	 RBud6X5q1buO5JN2To5aotvVnCLhMZ66IdDe0/4fwtSyZKhQQukn243LsLgLODbnzIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-	b=VaB3qrdmNcilaZWt2nE82LBExupEjIeyHDQWoa+cqyM9lwG4GG710fvFvv8yjn8QALDs
-	 oiwHJ6Weq+dtl5EiiCoKVs0vWucDJv2wvvL+AXBWvTGPGL5LEzRE9tsooxLCSDrnshOHS
-	 TR1Q2T+16XmPfiAXCKfz064HPDUAzRxcgxdzIhUIhLzo7GREpRdWFPBBk7O0djRQi02hV
-	 FEieeTd7U7I8E5P1cri7id+HDcKBvPJPtbTsUddXX/RdhuhM1XNTQOygl4emcsM3FJ9Ik
-	 Fv3lD6taz3OO/xYnG+d9vC4X/1+ZtmVYp3J/Mc3yqPbJBdjw/yyhVJubBYPxSMI2ujA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235416;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=U6K1TlVaHdYEDABUNmwKlc3NvfFTuc/5tSgl+rRGtg0=;
+	b=Mix93lwbfS3eVfQjbjAQhP5kaEdSFyYS2ff2+sZlrvK6l8+0h7KWsYJC5Mj+flr/9YM6
+	 ybriP1SSla7rO5SCj35xBytEyYvCn82a0mD1D7MlcLq2pljSGT5nZpdySb0gNEzuB7X3t
+	 qogAkFYnWIMyy/koqmhl65QaHu6pqBHrspVUTZNd3bQH6EC5mwTDmttu7GBmSWT0UwhRb
+	 BAtTmGR+EbOpAX7pZTiiIu4wxjhCADRo2uhdA5iffdpzta85MYJeHCJaAaHR1Bf4QVg7x
+	 bH6n0b4vptEzdZstuFxlkZQDsZpW7Dyb62fQ3rm6qOaX5dkpOILOuj4lU4BZ4241akw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lsoqj6WU;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=We6ymBP6;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF588606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF588606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0146606A31D;
+	Mon, 14 Dec 2026 08:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0146606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lsoqj6WU
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1615911f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 00:02:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797235367; x=1797840167; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-        b=lsoqj6WUf2rwMPkJMRfz7ouRVuRvC/0+AnRITsOaPzdlc9mXJxj6mRUcP00G+H2HOu
-         dSHZw6GHhQJlrFZuNg1UcIXpgug/ABShoQxnVSRvVazduY3eeMNxOudtnxxFVqoR6NL0
-         uJTH2nZ4W83ZfHtrVWLdGVjlbF51ai8w7a9y7InHrvyYo9Yarl9kVIEDtebCsxsfwXrR
-         yMKfbxaW1QlBwq9uyIjCsMblcwzQc7MkEfpzRvUlWGPvnEXbd3SIUSRHxeN0uPFuUth2
-         aboFmcHoyxfFfPWP2kd9bmUKldbXjYrR94YOE/y1fAMJgkqX/+lWZye7TFgtWyxuXzmp
-         VYTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235367; x=1797840167;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y2XhQwBvS3YZklNT/WUJZ093UVcnR1DATcP0m/lwAl0=;
-        b=lKsrVdALXWx0oRkihfB6d9RQn4zm+hV4XDZbWRa966N5TUsezV+xaLV4U8vJl+HSlZ
-         7Ud3L+slpw1dMn4lki8iBBE3OtYeocMS9mkVkQWXE68kcSLSigEt4htQfak9UO3Gb7at
-         aAjiqaIGJlCpMe2px9uRhkkISoVVZc8LupVhENAU5a46JGMk5UhfDrnvhlCbLdEPfsvT
-         vohKtpMyw8ROecBJSiNGeTLWU8PAMber74LbWpLmy/lCQVUYcAbNEDSHt58tdWnz+zRz
-         56IPW7srxuHens9m2bvxI0y70b76or5zi2BuI/DeSTwwUrAK1m5DP96BbjB34C8Zf+TA
-         5vFA==
-X-Forwarded-Encrypted: i=1; AL+hErEa1QnylKDkc8HQnNZlpKaS3dZiQ8x3Zsq/a3RBglyFgPUZkgSFgeQYj2Jwb5u8D61Klci2zBMd9mp4@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cBLXrmjHtkoX6aci0jyiFg7pBIdMWJ+HyKCYCJJWL7T7WsH3k
-	E5Hc7+L4vKK6Hj/JeIkfBLp4dbCOvjIrM+WnR10dCyQyi1OwuiAjF1lFWvOabCInZls=
-X-Gm-Gg: AZFdTZeUglzLC0pE8EPAA/jAPiCW9YZlZA0/utgGdN39UR36pAUkcrbQHhYuXiMjEnY
-	sujM/wpz3TuHjba4D1O0UKODnw0FE6bHLAEYMquMRv2xDno40DaMQGJRll/ADzbrQ0l2Gp+Ersd
-	z//JEzNOJdO8N1fOa0mLvpwlWxsyx/9FDWyqCAwABn6BJ8LmuNqJbggjZQ3vRT9d2xdXdPC4bC/
-	Xbm/0bu9T0TSzwDIMzPypvwfuXeiWOM8ghgs0l3UMZ6YYfy4eIzBdVrj93YfAp9haav8SXYPbHu
-	GDimUQgsTxeXr8oDeZSMppkq2o9GA31d9/BVGLS0sTg4UaQbqwEIrUj8A42v2c/MAQQxw1ppp7T
-	f5mwxSwPdLSaMDoyIY8zgj0SQodnZy26KyTB0j8J2Ljoqi26gw1zsVrn12Wql4/DYZPkQnPqloo
-	H4Rb7LavK6vKmjsFc+vPzSdD65duVsMbfN0Cb1D/W9wp1wwao6B7JlzGgAKd0Uf9Cawi1OzW/ZK
-	tkxVfG6fxcBVWKtSxwW9T8v3i6cVMdFfbZJ5opC8cYXBihbpCnRYnbTJilQZFaJ8n+mgQ1Hvlan
-	YVj7D7KUOwzhgRrEP7AMpuUhpLDCtHWFreMV63LlnDQX4lQRjUTJDAOKRrtJnrWzz2vPBPgGEtd
-	/8o1RoBR5hKuZxtx5yTTxFVH33jxuojr8C6VcBbR+c2WWu7nWTfYskSs7MY/U
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr57152335e9.26.1797235367230;
-        Mon, 14 Dec 2026 00:02:47 -0800 (PST)
-Received: from localhost (p200300f65f125a0831d83aaa8f12df2e.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:31d8:3aaa:8f12:df2e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7824d4sm224379535e9.7.2026.12.14.00.02.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:02:46 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:02:45 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Daniel Palmer <daniel@thingy.jp>, Romain Perier <romain.perier@gmail.com>, 
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
-Message-ID: <ax-gSPRxs7ciTZ1M@monoceros>
-References: <20261211153336.1657776-1-angelo.compagnucci@gmail.com>
- <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=We6ymBP6
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=U6K1TlVaHdYEDABUNmwKlc3NvfFTuc/5tSgl+rRGtg0=;
+	b=We6ymBP65BlFuK4XTS9WzhsBELi2SU59nh2CNapd0emn6F1a+JnBqCPlKkGW/hmviMx5MrKze
+	9hoNjxQqm3WaTKUy9JpeRxE6ZIbebxIf6rnvmB3mrWntxdRL4PvhdHk45bBmlbBemTdlDOLGana
+	zbPzsmMdBDsJu+In0O6MN80=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jnt1Q1hg8z12LcN;
+	Mon, 14 Dec 2026 16:01:46 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id E4670202E6;
+	Mon, 14 Dec 2026 16:03:24 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 16:03:22 +0800
+Message-ID: <235dbaf3-0b8c-450d-a283-e96fd1dd9aba@huawei.com>
+Date: Mon, 14 Dec 2026 16:03:21 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,159 +62,131 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cc6cfdivsyxy7bhp"
-Content-Disposition: inline
-In-Reply-To: <20261211153336.1657776-2-angelo.compagnucci@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 11/11] LoongArch: kexec_file: Fix CMA segment placement
+ retries
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@Red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-12-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261127100925.3019877-12-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
+Hi Huacai, Xuerui,
 
---cc6cfdivsyxy7bhp
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 2/2] clk: mstar: Add SigmaStar SSD20xD CLKGEN driver
-MIME-Version: 1.0
+What do you think about the fix?
 
-Hello,
+Thanks,
+Jinjie
 
-On Fri, Dec 11, 2026 at 04:33:36PM +0100, Angelo Compagnucci wrote:
-> Add a driver for the clock generator (CLKGEN) of the SigmaStar SSD201
-> and SSD202D. The register layout comes from the SigmaStar vendor kernel.
->=20
-> - Each clock is a gate and a mux in a 16-bit register. Register it as a
->   composite of the generic mux and gate.
-> - The gate bit is set to stop the clock.
-> - Some mux inputs are MPLL outputs divided by a fixed factor inside the
->   block. Register them as fixed factor clocks.
-> - Two or three clocks share each register, so one lock covers all of
->   them.
->=20
-> The CPU, bus and memory clocks of the block are not registered. The
-> boot loader sets them up, and gating them would hang the SoC.
->=20
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+在 2026/11/27 18:09, Jinjie Ruan 写道:
+> The file-based kexec system call places segments with kexec_add_buffer(),
+> which takes them from CMA when kexec_alloc_contig() succeeds, to avoid
+> copying the payload at kexec time.
+> 
+> When load_other_segments() cannot place the initrd, the segments of the
+> attempt are dropped but their CMA pages are leaked.  Release them with
+> kexec_rollback_segments() in the retry loop and in the error path of
+> load_other_segments().
+> 
+> The loop makes progress by advancing buf_min past a segment placed by the
+> walk.  kexec_alloc_contig() ignores buf_min, so once the pages of a CMA
+> segment are released, the next attempt can get the same region again and
+> the retry makes no progress.  Disable CMA for the retry.
+> 
+> A CMA segment can be anywhere in RAM, so moving buf_min to its end can
+> raise the walk's lower bound close to the top of memory and leave the
+> retry with too little space for the initrd, failing with -EADDRNOTAVAIL.
+> Only advance buf_min for segments found by the walk.
+> 
+> Tested with a non-crash kexec_file_load() on QEMU virt, 2 GiB RAM and
+> cma=64M@0xe8000000, which leaves only 64 MiB above the CMA area.
+> 
+> Before the fix:
+> 	The retry leaks the CMA pages and kexec_file_load() returns
+> 	-EADDRNOTAVAIL even though RAM below CMA is free.
+> 
+> After the fix:
+> 	The kernel and initrd are placed below CMA and the second
+> 	kernel boots.
+> 
+> Fixes: 55d990f0084c ("LoongArch: Add EFI binary support for kexec_file")
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> Cc: Youling Tang <tangyouling@kylinos.cn>
+> Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> Cc: Sourabh Jain <sourabhjain@linux.ibm.com>
+> Cc: Kees Cook <kees@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Link: https://sashiko.dev/#/patchset/20260729031235.2840255-1-ruanjinjie%40huawei.com
 > ---
->  drivers/clk/mstar/Kconfig              |   8 ++
->  drivers/clk/mstar/Makefile             |   1 +
->  drivers/clk/mstar/clk-ssd20xd-clkgen.c | 192 +++++++++++++++++++++++++
->  3 files changed, 201 insertions(+)
->  create mode 100644 drivers/clk/mstar/clk-ssd20xd-clkgen.c
->=20
-> diff --git a/drivers/clk/mstar/Kconfig b/drivers/clk/mstar/Kconfig
-> index b9bcb5e028141..b9e9194263559 100644
-> --- a/drivers/clk/mstar/Kconfig
-> +++ b/drivers/clk/mstar/Kconfig
-> @@ -14,3 +14,11 @@ config MSTAR_MSC313_MPLL
->  	help
->  	  Support for the MPLL PLL and dividers block present on
->  	  MStar/Sigmastar SoCs.
+>  arch/loongarch/kernel/kexec_efi.c          | 12 ++++++++----
+>  arch/loongarch/kernel/machine_kexec_file.c |  2 +-
+>  2 files changed, 9 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/kexec_efi.c
+> index 4824c47907ac..1fbd0ee1deb6 100644
+> --- a/arch/loongarch/kernel/kexec_efi.c
+> +++ b/arch/loongarch/kernel/kexec_efi.c
+> @@ -82,11 +82,15 @@ static void *efi_kexec_load(struct kimage *image,
+>  			break;
+>  
+>  		/*
+> -		 * We couldn't find space for the other segments; erase the
+> -		 * kernel segment and try the next available hole.
+> +		 * kexec_alloc_contig() ignores buf_min and always returns
+> +		 * CMA memory, so disable it and keep buf_min.
+>  		 */
+> -		image->nr_segments -= 1;
+> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+> +		if (image->segment_cma[kernel_segment_number])
+> +			image->no_cma = true;
+> +		else
+> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
 > +
-> +config SSTAR_SSD20XD_CLKGEN
-> +	bool "SigmaStar SSD20xD CLKGEN driver"
+> +		kexec_rollback_segments(image, kernel_segment_number);
+>  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+>  	}
+>  
+> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
+> index 00940f20b45e..adf7416ff49f 100644
+> --- a/arch/loongarch/kernel/machine_kexec_file.c
+> +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> @@ -190,7 +190,7 @@ int load_other_segments(struct kimage *image,
+>  	return 0;
+>  
+>  out_err:
+> -	image->nr_segments = orig_segments;
+> +	kexec_rollback_segments(image, orig_segments);
+>  	kfree(modified_cmdline);
+>  	return ret;
+>  }
 
-This cannot be tristate?
-
-> +	depends on ARCH_MSTARV7 || COMPILE_TEST
-> +	default ARCH_MSTARV7
-> +	help
-> +	  Support for the clock generator of the SigmaStar SSD201 and
-> +	  SSD202D. It makes the clocks of most peripherals.
-
-s/makes/provides/ ?
-
-> [...]
-> diff --git a/drivers/clk/mstar/clk-ssd20xd-clkgen.c b/drivers/clk/mstar/c=
-lk-ssd20xd-clkgen.c
-> new file mode 100644
-> index 0000000000000..d857861601c40
-> --- /dev/null
-> +++ b/drivers/clk/mstar/clk-ssd20xd-clkgen.c
-> @@ -0,0 +1,192 @@
-> [...]
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/clk-provider.h>
-> +#include <linux/device.h>
-> +#include <linux/err.h>
-> +#include <linux/io.h>
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/overflow.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/spinlock.h>
-
-Please don't include <linux/mod_devicetable.h>,
-<linux/platform_device.h> already gives you of_device_id with less
-unused build dependencies.
-
-> +#include <dt-bindings/clock/sstar,ssd20xd-clkgen.h>
-> +
-> +/* Input clocks, in the order of the binding */
-> +enum {
-> +	IN_XTAL,
-> +	IN_MPLL_432,
-> +	IN_MPLL_288,
-> +	IN_MPLL_216,
-> +	IN_MPLL_172,
-> +	IN_MPLL_144,
-> +	IN_MPLL_123,
-> +	IN_MPLL_86,
-> +};
-> +
-> +/* Fixed dividers of the block */
-> +enum {
-> +	DIV_MPLL_288_2,
-> +	DIV_MPLL_288_4,
-> +	DIV_MPLL_216_2,
-> +	DIV_MPLL_216_4,
-> +	DIV_NUM
-> +};
-
-For my gusto these names are too generic.
-drivers/spi/spi-amlogic-spisg.c also has a DIV_NUM, so looking at a line
-
-	struct clk_hw *div_hws[DIV_NUM];
-
-makes me wonder if DIV_NUM is a global constant and jumping to its
-definition might also confuse your (or my) editor and pick up the spi
-one. If you ask me, add a driver specific prefix to all these names.
-Also applies to P_IN, UART_PARENTS et al below.
-
-> +struct ssd20xd_div {
-> +	const char *name;
-> +	u8 parent;
-> +	u8 div;
-> +};
-> [...]
-> +static struct platform_driver ssd20xd_clkgen_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "ssd20xd-clkgen",
-> +		.of_match_table =3D ssd20xd_clkgen_of_match,
-> +		.suppress_bind_attrs =3D true,
-
-IMHO setting .suppress_bind_attrs =3D true should always have a comment
-about why this is set. None of the few reasons I'm aware applies here.
-
-> +	},
-> +	.probe =3D ssd20xd_clkgen_probe,
-> +};
-> +builtin_platform_driver(ssd20xd_clkgen_driver);
-
-Best regards
-Uwe
-
---cc6cfdivsyxy7bhp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsfoqEACgkQj4D7WH0S
-/k6ypgf/b5ZmKxDkI6WuH7z1+pmXS728JFp5BL8plVf0EA1nHohYp/5c+TIi0uZU
-GsQEUmGg3Q+9Pm/sxcDIWXZmNNM9evd3Ze/d1sTMvthHe8ATrI1AihHMN/Dd/62f
-PDpkvAVRDfZL7mdsloNGwi8Z5H+uy6YFM+g3q1tH8oTID8ysr9dl0FigIcp5eSk1
-Frn5I0J6thOiRvZh4mK6uKj8xYDpq2IE0lYPz2MekaxkBBIjJ89ILBwXUqxmPsv7
-BEBwpjNIuVGQd2IH8gICqnspEXxaeHCHSpWCWliJ0AUdLax93SNhLc1yn2bMyJC1
-ak0Eu1x67py6NtjXeiDQSaPJArymxA==
-=khLs
------END PGP SIGNATURE-----
-
---cc6cfdivsyxy7bhp--
