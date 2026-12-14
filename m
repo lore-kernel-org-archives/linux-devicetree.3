@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256879;
-	b=iK9mwPCFaXZ3KEHt7VqwiIVBFPO0imhVcyTFs3WYKB3EXrlurGzkmT/Vn639eGMBFEs7
-	 4Mbm21jBCsHxFD7x7ohW5ifFQEySJlpjg3FklwmHWA0lTUHTgLIzDREiACRKije9upoCQ
-	 0eXVNQcS/xdQqgRGpp4RAmfRb0JqMgy4btIpIi8tW1nCykk66s3wEZPgj4GmnKV0hQbzR
-	 hLXMaC9Fcqxkvkwq4Ika7s8R5Z3Xh/kY6DWsN9qgKMUVC50SInAbqJY030Td9Em/9gT2i
-	 UT9Rkx7p0nVhqZzDyrncy3AAyPOEcr30bA3bkHbV04TCtICpoJy+Tly/dwkmpHZJZ5Q==
+	t=1797256981;
+	b=095GY/CTJxL+0PKrZpF+989oMxWqjd+DPAHTDPhdJQLuABnq2efD5+/YgbwQdedJx+N9
+	 RDmszsH97bGRnIGKDBlUTfgIBB3I/fq4uesf7Vot4MAYNWlGqHMV//5iJcSkSTHktLqtF
+	 wVgQn3zntAdQEMkEE1gSeNe2iwmLG6+0r33LhCY20qwUJdMLAAP8ujgwOwKvB/Wcd6uNz
+	 gELnwRcE6vaOqsdJhTLF+OKupbBOpIOBnz8u2/FAaOI69HBPFrtFdaadz+Gs9O+30IXGW
+	 IZyzWL9h/AB5jucD/y40t/+/CPjMa+b8C+o1H8fxOG6bpSRXNZJ3Myf9/o6coxth72w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
-	b=cqS9DgcKRsEKUcy+41Tzq+XYbeRi9T016LM8enSxwLvOcF6cMfus9HT9k+eyQUKL6qyR
-	 Wqgy2hqpaVAj8cYAX/j3mJWrAg5G2E0Uoll9D4W7Prmu35kq2ybGO3NZ7gFKsp22MOiun
-	 K2TNfbfJAxys5IdyDUbYRE027oSv3/VJ63EkUo4QRVm9HWazVcLKTIJXKXBW1GzJSDKBl
-	 eiRuaXndhKf6ETrqrftdxC4UpQVRiykc4YERS3aWsTeX0U1vUadiwZ+iEg8Vk44y8XA0G
-	 PRcC6mghzNJdBAQXDEt7hSvWUQWuA0gozSYqpjBKEZm6rNG59toiwbsflJUQC3igitw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256981;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hDtpQRpmFj39PP+/YUY9TA1JSHsFwEp8FGH94Reih/Y=;
+	b=ZWt26a8BHn49iAiLWJ1yeYqfCkbS4lrejP30i35s/26UAlJhT9OLkE/HLCh1Y0iqeSKT
+	 cG0aYOdlUxZT4p622YnDHS3HPeBYYrAsidbFiKl/4CI301HIVMANlpHgKfhCFCpyDpFXr
+	 9LU5YNAnPr7OPID3u9yTLRM84A3SETTs8Cksai8sEcUO/g321JOZMSj/l4MzRRqaB+qhO
+	 JnmOi5PCkFjQBECloLnT2sIABv3/91Jjn9Q/Klyu7Hb1VYKZ8QFTzt6F44XDa2dbH8rwR
+	 RO5292taitmLg5KJNmGpJ7YzgdTt7VeT5UIQzCYka3PhYRxZsrAh1bKeWJWxu7WEKAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOtdGjRM;
-	arc=none smtp.remote-ip=74.125.227.199
-Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxqpDMZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D50C606A327
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D50C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264E7606A31D;
+	Mon, 14 Dec 2026 14:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOtdGjRM
-Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-ce1babedddaso432619a12.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 06:01:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797256878; x=1797861678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
-        b=rOtdGjRMry/7+SkYIxegDHglhdW3K8Uj2HCIRVhLKSFIrkoDuRCN8XdHyw6Xo5lq4v
-         Scg8RYr85jObVq3UacTJ4EDlpPNDfnpr4cAnWSAO/J763TU5lFrmGxJP6SJIhAeW5d3F
-         OV2TiGG/oQ6aXA6AgqJMdQR+gkLgdIrZ2WVY9coi1fqeU92WUx1CT5MlK294CnKMIRLq
-         8glu4SuC8aA6jQyIu4K9Rj6tkQlGF8z2Lc8VSPSQzPCzLlG9W/bTIsDzYiR8AY0P8jxH
-         nOvfOwyBxUfuCDCV7yEwCDTC5Dc5ejDNSS7djukawIcL/OIiFGQGej2vUIZt+Iail4jP
-         kkLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256878; x=1797861678;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
-        b=wyEXDSCXb7FMVCE9nfl5P6e2OQ+ZjuXaNH1N7yxABdX2nxmBIfXnM4vI06KawWaOWY
-         zRnq69YzoBGi12XcGlDghc4e6J3AUpJHwk1qjwgqKEKELjJske9H2IGyIRx/hYgSMrrq
-         YO51/JTMfv7IgfITplb64ekwUAk5GzZ1rgpKkX5vSgl1xqCs7zn+FZCTNY9Sb5DZOo84
-         ivVViU+V6X1fN+ta7933GEph5EIvwCSx/M7NyzhFIMxG4fzxR/cKgznf/qc+fo4zkBby
-         nyCl63+oApc5wkvvEARr58h9FFnKb3Apls2qVAAiD9fpXmiVjNAGS1K+lHAxLkexkvR8
-         h1sg==
-X-Forwarded-Encrypted: i=1; AL+hErFx6YJbXAuQHSzmQ5z3aPAnjeInXmRtfLY/1PX/NvhMGT7+H12zJNfWYVLn6Gn7ZpRK/73+Fq3Ht2Q9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpuIxSY6KBA0/CTCPUb8yf7yuXdedAolT1Xh9KXlWZxy03Nshc
-	u4sk4xsy6zzoEAyvy+BfzI9O09yy9Q9KTDyR/HL3QAJ5+qX8xmaNZPmL
-X-Gm-Gg: AZFdTZeGF4aNgR6+4jezdzKOu3LHLhzA00CaZqaWKEKnUQf8IxaMFqxzY0GyxRckfaP
-	P5Rx1sWsiGs0WoZNNzNwNbOILWggxNJLShPaNiGHA9gI9YNZFbBQBQHxzMKADfmJEaD3DWpqgnF
-	sqk+vi1GAnmbgi8N0XkQbk8PaCsyg32CWaJDV+zmv7fhXGpafnYDLKzY0JdVfvLiW3/ttdvjLfc
-	/pj6xkozupYcDGpUSTGBajj7hdQ/oIOUizFk7qSeejQ8tvXT6RwgWsY/4MB/ZgypiMtYe81wLYa
-	+g6LJngEoMJP1CkLp8xCL/uMtU2gPtctHdlnswCMkGJaumnAykORjTTCV/SwRcY4lQ1N1afKR0A
-	pPXpHCv3NAuwpbPGC88AhGNiVXXDVr/v+9lvfE7V8ucQNphK3Ss2SpuHjCnGAyt490dxxB68qhs
-	MDT4ZaYjQUxgho1ZDodELl7lKjGJRhjmtbNm07FAvQZFHn1ueUgFOB3IU54X0AozEFxpvpvAG4q
-	msD/d0J1dsyeh27tWqMtL8KyXCB+LfjE0Ma0+0q62tD5Lbr0Oy/TQM9msuW7EyqgBDidksDb8M6
-	1toBgs7lfxifY899aYUyH3kEgqUhKuKpV35s+SvA9Eo/TjZtCfs=
-X-Received: by 2002:a05:6a00:2e93:b0:8e1:3062:d2c2 with SMTP id d2e1a72fcca58-8e9e97178dbmr4532808b3a.27.1797256878237;
-        Mon, 14 Dec 2026 06:01:18 -0800 (PST)
-Received: from [0.0.0.0] ([129.126.71.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea451741d2sm3645516b3a.34.2026.12.14.06.01.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 06:01:17 -0800 (PST)
-Message-ID: <d0ae66b8-582b-4bfa-9e92-ef25d5e04cf2@gmail.com>
-Date: Mon, 14 Dec 2026 22:01:08 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxqpDMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680431F0156C;
+	Mon, 14 Dec 2026 14:03:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797256980;
+	bh=hDtpQRpmFj39PP+/YUY9TA1JSHsFwEp8FGH94Reih/Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZlxqpDMZCwwtwdPayz/Hl1cRx48CDwW5zhkp/n8rre9/h4dD+dRhGxK4dCPVzJj4t
+	 ShVnsTy7LnJ0K3DSq/XY+14g7dE5P35TZP8fCOF6fbiFBLasfT0yExY6lZealahULk
+	 JBjszuyj8d9fGcJ3YlxsHOD6PMsjbHboDDMXcdT+JWOvXPS7ga8NYb7CsDh1wmTjwe
+	 dKj24Trks3N5ipCNkSP5LUd1+SgxIa3RE4vSimaKA/zMVok5O4pi1qFx+IIkxC5zux
+	 mSOaXphcr7HEh9hoKSgiv7sNqI43EtfmzBRw+GukeIcmu1vCwKY0G/H7mvKGgqibfY
+	 jo0KGTC8dCsjA==
+Message-ID: <sashiko-outbox-268661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: imx93: extend NPU SRAM to 384 KiB
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
+References: <20261214135337.2117379-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,106 +59,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC/RFT v2 02/18] clk: meson: pll: add support for
- fractional mode enable bit
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
-From: Chuan Liu <chuan.liu686@gmail.com>
-In-Reply-To: <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 14:02:59 +0000
 
-Hi Ronald,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: imx93: unconfirmed TF-A/TRDC access for 384 KiB NPU
+  SRAM
+--
 
-On 12/13/2026 4:44 AM, Ronald Claveau wrote:
-> Some Amlogic PLLs require an explicit enable bit to be set when the
-> fractional divider is used.
-> 
-> Add a new `frac_mode` parameter to `struct meson_clk_pll_data` and
-> update `meson_clk_pll_set_rate()` to set or clear it depending on
-> whether the calculated `frac` value is non-zero.
-> 
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> ---
->   drivers/clk/meson/clk-pll.c | 3 +++
->   drivers/clk/meson/clk-pll.h | 1 +
->   2 files changed, 4 insertions(+)
-> 
-> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-> index c7ef84c8a23f..2caca36f7105 100644
-> --- a/drivers/clk/meson/clk-pll.c
-> +++ b/drivers/clk/meson/clk-pll.c
-> @@ -490,6 +490,9 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
->   	if (MESON_PARM_APPLICABLE(&pll->frac)) {
->   		frac = __pll_params_with_frac(rate, parent_rate, m, pll);
->   		meson_parm_write(clk->map, &pll->frac, frac);
-> +
-> +		if (MESON_PARM_APPLICABLE(&pll->frac_mode))
-> +			meson_parm_write(clk->map, &pll->frac_mode, !!frac);
+commit a29fce187cb7f3d1a21875764a88e0bbeb399095
+Author: Jiwei.Fu <jiwei.fu@nxp.com>
 
-For additional context:
-   1. On older Amlogic SoCs, DCO-based PLLs supporting fractional 
-division or Spread Spectrum (SS) typically have an explicit control bit 
-to enable the fractional functionality. Newer SoCs have generally moved 
-to VCO-based PLL designs, which do not have this control bit.
-   2. The frac_mode bit enables the fractional functionality, which is 
-needed in two scenarios:
-     - To achieve finer PLL output frequency resolution.
-     - To enable Spread Spectrum for EMI reduction, where the fractional 
-value is dynamically modulated.
+arm64: dts: imx93: extend NPU SRAM to 384 KiB
 
-Since our PLL ops do not currently implement set_spread_spectrum() [0], 
-setting frac_mode based on whether frac is non-zero is sufficient for 
-the current implementation.
+This commit extends the sram@20480000 node in imx93.dtsi from 96 KiB
+(0x18000) to 384 KiB (0x60000) so the Ethos-U65 NPU can use the full
+non-secure OCRAM region below BL31.
 
-However, once SS support is added, this logic will need to be extended 
-to account for the SS enable state as well. The condition would be 
-conceptually similar to:
+> diff --git a/arch/arm64/boot/dts/freescale/imx93.dtsi b/arch/arm64/boot/d=
+ts/freescale/imx93.dtsi
+> index e926b6360a9d1..a6d4c391e6e57 100644
+> --- a/arch/arm64/boot/dts/freescale/imx93.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx93.dtsi
+> @@ -62,10 +62,10 @@ npu@4a900000 {
+> =20
+>  	sram: sram@20480000 {
+>  		compatible =3D "mmio-sram";
+> -		reg =3D <0x0 0x20480000 0x0 0x18000>;
+> +		reg =3D <0x0 0x20480000 0x0 0x60000>;
+>  		#address-cells =3D <1>;
+>  		#size-cells =3D <1>;
+> -		ranges =3D <0x0 0x0 0x20480000 0x18000>;
+> +		ranges =3D <0x0 0x0 0x20480000 0x60000>;
+>  	};
+>  };
 
-if (MESON_PARM_APPLICABLE(&pll->frac_mode) &&
-     (frac || (MESON_PARM_APPLICABLE(&pll->ss_en) &&
-               meson_parm_read(clk->map, &pll->ss_en))))
-         meson_parm_write(clk->map, &pll->frac_mode, 1);
+[Severity: Low]
+Could older or alternate deployed i.MX93 TF-A / TRDC firmware
+configurations restrict non-secure CPU access to any part of
+0x20498000 - 0x204dffff?
 
-In other words, frac_mode must remain enabled when either fractional 
-division is in use or SS is enabled.
+This rests on an external firmware detail that cannot be confirmed from
+the kernel source, and commit d213404642af ("arm64: dts: freescale:
+imx93: Add Ethos-U65 NPU and SRAM nodes") previously stated that 96 KiB
+was all that was available to the non-secure world.
 
-[1] 
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/clk-provider.h#L293
+If TRDC restricts any block in 0x20498000 - 0x204dffff, sram_probe()
+maps the full 384 KiB with devm_ioremap_resource_wc() and ethosu_reset()
+unconditionally zeroes it with memset_io() on runtime-PM resume, which
+will trigger a bus fault or SError panic.
 
->   	}
->   
->   	/* If the pll is stopped, bail out now */
-> diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
-> index 1100bd795056..c8ca0a037413 100644
-> --- a/drivers/clk/meson/clk-pll.h
-> +++ b/drivers/clk/meson/clk-pll.h
-> @@ -24,6 +24,7 @@ struct meson_clk_pll_data {
->   	struct parm en;
->   	struct parm m;
->   	struct parm frac;
-> +	struct parm frac_mode;
->   	struct parm l;
->   	struct parm rst;
->   	struct parm current_en;
-> 
-
--- 
-Best regards,
-Chuan
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214135337.2117=
+379-1-stefan.ghetu@nxp.com?part=3D1
