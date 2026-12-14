@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797245815;
-	b=aV+67yMPVwzZQvc3dYwzyX2yEKL9yCOVU9CKJS/4JMjz0Fbq4UybBODzaBs7BD/zc6nV
-	 rOM+GHnMxDoYSkmu5ZeEQUDV7/bmAjsiOrtOjp+NkcxTqV13uC88+3z2BrOfWbnEXfsA+
-	 80GkesaDERODvu43dwQoGV4+ZvWhvQWf0IZaJZTnOZif1Z9pam5llLc0GEkYHeV5e6kiC
-	 bZIif6FdzmqgKbXfhbRfxSadn0tswgfAdaUah7BU1Aw042ARO9CXAngwTD6Mnlk4yMkyq
-	 XyGRT9dl5eGdmFXvYFCgvHd6zxDt5gyxF5+CNb1epR+Sws6Qh0lVcCdM7MSb/aqGMNA==
+	b=JeBJV91Jtu219JgAXXLNMCAY2p3uUAlsXEBCWW25uFDAAfH2mbRgQl85dD5EjW3YytVd
+	 dHau2l3iADw8HiDK0kRMHQKFpb023/N2cv9Cd7aqE2Ygq5HSLhV89rv1G1jx2wejn+ZEE
+	 Jtt1x/VOHA9VLAiXJnVZTRkGnGwSAwWOgalDh4zVxC3WmNU5flz+LhQPti11RHAWZ0I5N
+	 TxoBnGK5qMOnfPGWqrYdMoj2yfvr3grFy8RyPsvfKHoCJ3KInI69EoOKWPOZ4ZJdhHwfa
+	 +4vhv3TBC8Wls8SYRYAKHAc0JhdBmxqqkU7vhl+77Zuj742haZtYrYgfBRhcYHQ82DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	b=VludROGJXCGNkAh7EVUSkuzst8AqJths9XO4C+Hs7L2C3uiQJtg8nzg+skAzMUr+9JxX
-	 SgQ7Zovj+L86VCAJ9oobiVx5GaKBGUYsOar9Fs6ZuKz4PsP4TkTGhqEUyV7l4op5zA0TO
-	 K1Kcn9V+6GL9y/KOkvuT4ZvygpKMYi9kLlIbr7kJCVmgTLNEqCVSwtv1ZwtwVVt+iUE8j
-	 nEwhyJCECWVD+HtBjwOeIoT/N+l1C6Zy1aPF+Lo2fE/0eqG1HSU3bUnEnnC53N5SU68f0
-	 9u8GS58/7GKOO81yGDu/QhR05PpkdIdoepwr9LOebPcZX0W41ZFQ3lQSFoWVX1u9uvA==
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UdxsPQPH0+AACvaXsxEhVLtARYihk2E/iDgixZgrNBU=;
+	b=N5cChQjgxFQT49P1j1ZOsY4TIzeT9QEwaHTKylK7gJC9xRn7rFwe6iyU/ZrEdSEOAtWz
+	 soaKAuPT7AYCrJagBcRg8wot4HUH2am/BfiLf5Uu9HFXdKAH9efCd0P6mQRpFjqI3LN4W
+	 +qFCXIJNmXb+IrPzvKqRO7qbhcA64OXPCIAYuydeTQm3qCC/Yxfdu0zB1/4iVLB5Yi0GO
+	 4PTqI+CZQqzI8eCm9IG52v99fYKY6EO9ntey0NyBCm6NH39Uge6UUzVllJJnA+b/4Tyhd
+	 ogh3ZWq5owVBHliXLdKVFEBXzZZOiZpF7Lep1jFsucp3uraicS30FVYPi02qjk9klew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2zY4n/N";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=YBSPJDEY;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDA560A2603;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB2C606A6B8;
+	Mon, 14 Dec 2026 10:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB2C606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2zY4n/N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AB51F01563;
-	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245815;
-	bh=xsX5/LGwwh/5yNgK6zycDdPwCQXNLAEhblUjseYo4y0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i2zY4n/NydQDA/JtyiPVpvPXA94YVa2/HNcXx/lj0BqbSOvFr1HxCVu6eIb2RB5qx
-	 ZrsmSXHI9PfGjfYn6Xj5iQSRLfyz5gNbkz6PfC8E8zLKq2NIFkfXRUlBg1DZd5c1Ux
-	 zPNk6pyvh9RdZOnImppfqkD5LNTwkMdxUSIwttKDHc/8tLB99NvZJ4nrbrmWXCnlIi
-	 k3+flWR9URSgQ50knCovi+TRmVkUIYOwZTAHwchL2nh2Mk1eYnxs8n/I6WFyZ7ZMY+
-	 NG0kIUov/wjYG93xUqRstpKgYLkAFjYHs+w17nn/XBPdBqDnkCilreGC4M266YqnH7
-	 Xz4fBIpXktftA==
-Message-ID: <sashiko-outbox-268353@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-References: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
- <20261214104116.8216-3-shivprakash.gupta@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=YBSPJDEY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797245923;
+	bh=UdxsPQPH0+AACvaXsxEhVLtARYihk2E/iDgixZgrNBU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=YBSPJDEYtx1O80wZBqhAJmP7x7RgCfaSf74FpI4H8SrAMZtjDfVP/w6B9lFJ27JQM
+	 ZaaPznLOto9pkzbvrlFMs+V6FkxnVhU4XMSTF1uuOn3YXtkJKLGyK75w535Vr4Wf1K
+	 ww8MOpXR0UMJu6tOP1mbNexz4j0E80yt1Kd9ghfcptXaCEAkCTmcf5tJlDBmmM0STj
+	 I6UU39h2Xo8qrVPIab5r3W9vPiDPD+E/a5GIxRiPUeg35g8NWDVq3tBlPpaL0969Qp
+	 PPcxhKI23r42M1dO/3k+dHXI7S07uQ70d7KYphWrpur+um8/uyMC22yGlN1xlA3x+m
+	 G6/E/Z5sDskOA==
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	jelly.jia@cixtech.com
+Subject: [PATCH v8 07/15] dmaengine: arm-dma350: Track descriptor byte lengths explicitly
+Date: Mon, 14 Dec 2026 18:56:24 +0800
+Message-ID: <20261214105632.1938335-8-jelly.jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
+References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,144 +71,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rtc: pcf8525_set_time() discards return value of CTRL1_STOP
-  clear retry
-- [Low] rtc: pcf8525_ts_apply_offset() duplicates rtc_add_offset() via
-  private fields
-- [Low] rtc: pcf8525_rtc_ioctl() reads 2 calendar bytes instead of full
-  7-byte transfer
---
+From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-commit e28ababfbfbabd66459555c060340237caefed69
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Keep the total transfer length in the descriptor instead of deriving it
+from memcpy/memset-specific size fields. This allows the queued-status and
+start paths to report the total length for linked peripheral work.
 
-rtc: pcf8525: Add NXP PCF8525 RTC driver
+Use local size fields when constructing existing memcpy/memset commands.
+Keep these CPU-consumed command words and their MMIO loader in CPU byte
+order; little-endian pool storage is introduced with peripheral support.
 
-This commit adds an I2C RTC driver for the NXP PCF8525 with alarm, aging
-offset, backup power switchover, and sysfs attributes for external
-timestamp capture and the last calendar write.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ drivers/dma/arm-dma350.c | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> new file mode 100644
-> index 0000000000000..2075f44d6820c
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf8525.c
-> @@ -0,0 +1,1115 @@
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index cf3fa821b770..1dae0f104a76 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -179,8 +179,7 @@ enum ch_cfg_memattr {
+ struct d350_desc {
+ 	struct virt_dma_desc vd;
+ 	u32 command[16];
+-	u16 xsize;
+-	u16 xsizehi;
++	size_t bytes;
+ 	u8 tsz;
+ };
+ 
+@@ -225,15 +224,18 @@ static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
+ {
+ 	struct d350_chan *dch = to_d350_chan(chan);
+ 	struct d350_desc *desc;
++	u16 xsize;
++	u16 xsizehi;
+ 	u32 *cmd;
+ 
+ 	desc = kzalloc_obj(*desc, GFP_NOWAIT);
+ 	if (!desc)
+ 		return NULL;
+ 
++	desc->bytes = len;
+ 	desc->tsz = __ffs(len | dest | src | (1 << dch->tsz));
+-	desc->xsize = lower_16_bits(len >> desc->tsz);
+-	desc->xsizehi = upper_16_bits(len >> desc->tsz);
++	xsize = lower_16_bits(len >> desc->tsz);
++	xsizehi = upper_16_bits(len >> desc->tsz);
+ 
+ 	cmd = desc->command;
+ 	cmd[0] = LINK_CTRL | LINK_SRCADDR | LINK_SRCADDRHI | LINK_DESADDR |
+@@ -248,8 +250,8 @@ static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
+ 	cmd[3] = upper_32_bits(src);
+ 	cmd[4] = lower_32_bits(dest);
+ 	cmd[5] = upper_32_bits(dest);
+-	cmd[6] = FIELD_PREP(CH_XY_SRC, desc->xsize) | FIELD_PREP(CH_XY_DES, desc->xsize);
+-	cmd[7] = FIELD_PREP(CH_XY_SRC, desc->xsizehi) | FIELD_PREP(CH_XY_DES, desc->xsizehi);
++	cmd[6] = FIELD_PREP(CH_XY_SRC, xsize) | FIELD_PREP(CH_XY_DES, xsize);
++	cmd[7] = FIELD_PREP(CH_XY_SRC, xsizehi) | FIELD_PREP(CH_XY_DES, xsizehi);
+ 	cmd[8] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
+ 	cmd[9] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
+ 	cmd[10] = FIELD_PREP(CH_XY_SRC, 1) | FIELD_PREP(CH_XY_DES, 1);
+@@ -263,15 +265,18 @@ static struct dma_async_tx_descriptor *d350_prep_memset(struct dma_chan *chan,
+ {
+ 	struct d350_chan *dch = to_d350_chan(chan);
+ 	struct d350_desc *desc;
++	u16 xsize;
++	u16 xsizehi;
+ 	u32 *cmd;
+ 
+ 	desc = kzalloc_obj(*desc, GFP_NOWAIT);
+ 	if (!desc)
+ 		return NULL;
+ 
++	desc->bytes = len;
+ 	desc->tsz = __ffs(len | dest | (1 << dch->tsz));
+-	desc->xsize = lower_16_bits(len >> desc->tsz);
+-	desc->xsizehi = upper_16_bits(len >> desc->tsz);
++	xsize = lower_16_bits(len >> desc->tsz);
++	xsizehi = upper_16_bits(len >> desc->tsz);
+ 
+ 	cmd = desc->command;
+ 	cmd[0] = LINK_CTRL | LINK_DESADDR | LINK_DESADDRHI |
+@@ -284,8 +289,8 @@ static struct dma_async_tx_descriptor *d350_prep_memset(struct dma_chan *chan,
+ 
+ 	cmd[2] = lower_32_bits(dest);
+ 	cmd[3] = upper_32_bits(dest);
+-	cmd[4] = FIELD_PREP(CH_XY_DES, desc->xsize);
+-	cmd[5] = FIELD_PREP(CH_XY_DES, desc->xsizehi);
++	cmd[4] = FIELD_PREP(CH_XY_DES, xsize);
++	cmd[5] = FIELD_PREP(CH_XY_DES, xsizehi);
+ 	cmd[6] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
+ 	cmd[7] = FIELD_PREP(CH_XY_DES, 1);
+ 	cmd[8] = (u8)value * 0x01010101;
+@@ -392,7 +397,7 @@ static void d350_synchronize(struct dma_chan *chan)
+ 
+ static u32 d350_desc_bytes(struct d350_desc *desc)
+ {
+-	return ((u32)desc->xsizehi << 16 | desc->xsize) << desc->tsz;
++	return desc->bytes;
+ }
+ 
+ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie,
+-- 
+2.54.0
 
-[ ... ]
-
-> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
-> +{
-
-[ ... ]
-
-> +	ret2 =3D regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				 PCF8525_CTRL1_STOP);
-> +	/* Retry once to avoid leaving the clock stopped on a transient error. =
-*/
-> +	if (ret2)
-> +		regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +				  PCF8525_CTRL1_STOP);
-> +
-> +	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
-> +	if (!ret && pcf8525->otp_pending) {
-> +		int otp_ret =3D pcf8525_otp_refresh(pcf8525);
-> +
-> +		if (!otp_ret)
-> +			pcf8525->otp_pending =3D false;
-> +		if (!ret2)
-> +			ret2 =3D otp_ret;
-> +	}
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return ret2;
-> +}
-
-[Severity: Medium]
-Should the retry of regmap_clear_bits() update ret2?
-
-If the first attempt fails with a transient I2C error and the retry
-succeeds, ret2 still holds the stale error.  pcf8525_set_time() then
-returns failure despite restarting the clock, and when otp_pending is
-set, the !ret2 check masks any error from pcf8525_otp_refresh().
-
-> +
-> +static int pcf8525_rtc_ioctl(struct device *dev, unsigned int cmd,
-> +			     unsigned long arg)
-> +{
-> +	struct pcf8525 *pcf8525 =3D dev_get_drvdata(dev);
-> +	unsigned int flags =3D 0;
-> +	unsigned int val;
-> +	u8 status[2];
-> +	int ret;
-> +
-> +	switch (cmd) {
-> +	case RTC_VL_READ:
-> +		scoped_guard(mutex, &pcf8525->io_lock) {
-> +			ret =3D regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (val & PCF8525_CTRL3_BF)
-> +				flags |=3D RTC_VL_BACKUP_SWITCH;
-> +
-> +			ret =3D regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS,
-> +					       status, sizeof(status));
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (status[0] & PCF8525_SC_OSF)
-> +				flags |=3D RTC_VL_DATA_INVALID;
-> +			if (status[1] & PCF8525_MN_VLF)
-> +				flags |=3D RTC_VL_ACCURACY_LOW;
-> +		}
-
-[Severity: Low]
-Is a 2-byte read from PCF8525_REG_SECONDS safe here?
-
-pcf8525_probe() checks single-transfer support for PCF8525_CAL_READ_LEN
-(7 bytes) for calendar access, and pcf8525_set_time() reads all 7 bytes
-even though it only inspects PCF8525_SC_OSF.  If the hardware requires a
-full calendar read, RTC_VL_READ should read PCF8525_CAL_READ_LEN bytes.
-
-[ ... ]
-
-> +/* Apply the start-year offset as the RTC core does for the calendar. */
-> +static time64_t pcf8525_ts_apply_offset(struct pcf8525 *pcf8525, time64_=
-t ts)
-> +{
-> +	struct rtc_device *rtc =3D pcf8525->rtc;
-> +	time64_t range_max =3D rtc->range_max;
-> +
-> +	if (!rtc->offset_secs)
-> +		return ts;
-> +
-> +	if ((rtc->start_secs > rtc->range_min && ts >=3D rtc->start_secs) ||
-> +	    (rtc->start_secs < rtc->range_min &&
-> +	     ts <=3D rtc->start_secs + (range_max - rtc->range_min)))
-> +		return ts;
-> +
-> +	return ts + rtc->offset_secs;
-> +}
-
-[Severity: Low]
-Can this use a shared RTC core helper instead of reading internal
-struct rtc_device fields directly?
-
-No other RTC driver reads rtc->offset_secs or rtc->start_secs; both are
-private to drivers/rtc/class.c and rtc_add_offset() in
-drivers/rtc/interface.c.  Casting range_max to time64_t only here also
-diverges from calendar reads if the expanded range ends before 1970.
-
-Fixing the arithmetic in rtc_add_offset() and exporting a shared helper
-would avoid duplicating the logic and keep both paths consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104116.8216=
--1-shivprakash.gupta@nxp.com?part=3D2
