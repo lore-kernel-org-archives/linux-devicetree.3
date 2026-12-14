@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286301;
-	b=NUdpdId5jS9K6RvPoQEcK7SpTUPsfGe52dbSs/piGZ0x+ryzGOHC/m0Ycep7HSQrvt7k
-	 HfYb/lfdd8p/k+SHNm99QeI+gzHXWG63O+wiS1YDugC/j4eUH/meKwxA3rYkF9Glqrkvm
-	 f5Em/kmBxx0KQzpPNKOaLpmCMoS62Vnmycd8BrrDFt1yyrx1vBdO9i2q4SstzH4mnFNiN
-	 IAHbqnwGxMH4lsDBQ7J9PpUEhsOnp+HeAP1pawIf3Yh8yGVpQk11mO3xTMwlxKX7Vq+l0
-	 fowZ7X0vNp/JmVO7TZaR1U6jWFOKTtAZD6MeP7JKNZ8Ob8iLZOuhs72yuCceU2KAIiQ==
+	t=1797286404;
+	b=rUb91TCk6+mtiPClDA2Ka+MfEwR4moP45gnWjrw6At0qZybZcNi1JXD3UmmKZJvAX22p
+	 Oe58v9cWSnCnrw6OnEbH6WakLeHN1btqIvByc14hbGCLh80DwU+2JbeVtFqq5J4ccGxnx
+	 MZCnC0wKZE1mHL0nH8TsPXcgCg48DpRvHKPRHTcAqvjeFQEtakoVn3SslSU8uxBI5aePL
+	 WguBs1O/N1Lvf+Kz+bpmL1zOtGdgcCQ/Qt1naEBue+oUfWs1QBra40AVGpBV9HJClT+CK
+	 upvyUMZo8L5QDMXA3Av5POdfXhtr4V+COmcljWdMrROCTmlEDWIRpY88bbBx4MK4jmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-	b=OVKe5reD5Ti4r78Um6jV45i1MLzPzy5Qy9ndBpisxb9ixXEWX2CdXqLAqkz2PtjIuD5a
-	 ut8RESia4E4umPYfHFY58/rekVXOAb+ruHXg5oYYQD4ySpbFZ7gftoCVJ5mQ87l0vr8mR
-	 ulhjd5bZHf29X2cikeIbBD+UMxmShhREdH7p5eytph4rV+x9qkWgqRStkAYXFRczDVzLY
-	 0S8Ca5EpXM/36cAizEPjQpK5/1CiEBc7EWbFlMPI9ph8n0OYOksoAzsdG0gScyZcBqiai
-	 OSPi/7bxyb4HVF56WdSBobjGGVUa4XyhkTUj/AnnufsV7rG/BkhgJqbuS4wWaz8lzxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286404;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=os5kNroNBMiiWtqfN0Zqey06ETSNFAVQno1r2F12dYk=;
+	b=OrxdzyJtdFwzbIu0Ea9Wo3zF0YhnYWpUtLxtIZ71/WFgLeEOCujDyAIjHg+VkmY2/sdd
+	 0RrmLI6QJJqqzteJTI73SiBQcrw92/wvkUwjh+my+tnRsSmxt6N7vnFpUzUPnw4Ksd9Wh
+	 u/bMnjuHzdVxZ6ZlGGhL/aL7lDkm5Jd4dWXT3uf39jOMvhFpzx6yGwo1nFVB4wUoOKwoc
+	 QGJnGxvd1TMmLyx4u3ARRALmjSvi8sqPB/qyITyLI48vl7mWvBV/6RPBnmP8UnZ5PEcfg
+	 2wJbnMPxiwWyNpX61paBb0c6O/4oiP4J7HISYNbjOWJO8nibd1DmIepvj/NNX7imGGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yiDKPCf9;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="fSzUJC3/";
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61B1606A321
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 22:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61B1606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BA6606A31D;
+	Mon, 14 Dec 2026 22:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BA6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yiDKPCf9
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b546061d58so204864c88.1
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 14:11:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797286300; x=1797891100; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-        b=yiDKPCf9yt/mLitX+7+g5zp6x7p2UOdHIjyA0l06iNDPanLLdXqy+gJ8ATIYvbsDIC
-         vefehiIhK0t1mXIF12ypL6X0EPuqIFo2jOvcA87JU1RiCfLK1mbSQlu/yAjL2XOsqMXk
-         DlH4ak/Q/wmCMB+RM9gQu5BEFS8zI2FgFOsL7ZCnyWMaXR3F/6jSuxqLUmSsB0OEIiKH
-         auBRiwszEzGJ1ow40n4S0cyhHa4yPmWBBYR4Ty2vlFfSZLhiziSTMoJ6gvqOL19B9Kle
-         CoAS/ZtjJXeeKXyde6O2ijqwFUZDb/BDvvyM/0s1E+mGtP4SqmGjWLCHpxna9RsBfnVS
-         BoDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797286300; x=1797891100;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-        b=TVYZdtuvhWQNqRWMQGDg5waqxCgCmDxiWy0nASIWwpheerQP8nP5XQ1t8wZ3Oen3gu
-         Vqrr1iFej3qODL6emryLgibgznbpkvb2GVQpfgZQaCqjdpPkzaTQemPfVyKxS/izDCBX
-         pbaCot8ZRq9dXsTa98eAgNA4odI4w8GfB8+YyiDpcqOwTeXOW1VBuDeNh5auyKGR4NyE
-         0tc5KynQMftY8FkOnz5QcM+v77jsZmZpgePeZM1fBPAD3Rb8qtsmOnaXDVwET4P3Y4gz
-         qH455Idgu2Av5dy/QgIMuphDcOFOCB37FrME6t7yXMb7BaXtcARStmvIlXnBi4Biffu4
-         f6dA==
-X-Forwarded-Encrypted: i=1; AL+hErEFdFpejnoV1L0KCJqaB39UTJVcX6JK7uNa6ymcqEdl5/6p3wO40HUlctLhVYXn7KDmRE01jlVBMDfb@vger.kernel.org
-X-Gm-Message-State: APuU4Z84OMjpP9MbJVQ58mqIyYNv0Y0mXwnmzSunT1+7+uwjU02gOPFI
-	6W9pEMrpjI+DL//7Qfne6Eoj+Gi7eVo4QroY5IFqyw7v3lXiu8SYot0Z
-X-Gm-Gg: AZFdTZfRfinxYCUy/KeL+EdXHMUNBUGwuHW6bNE5Lv8b27pTAjahP8j+H3Eu9F+izyK
-	OjhtYNffu41AoHVqNcx34HjuZbgYXEKdVw2Wq7UZ3pymV6QFZiAcz9WxHj8zhEjp5a5LMy5DI1B
-	RJ+mdohx/wRT3C1ogDFSOprs068cbfSc3jKzfosf9ivzWWxa5J8fgsgA2FlqTFhiYBp7GTW75JU
-	7ujMlLkfwIZVQMQkNwZKTEgRp1K/AQ0XYmfZZBELF/4qb4xJa75c4EEUW16zlzVEcXsCLG+4ZBW
-	nH6qj1fxXNVhp6A5sfCFCxHDvot0MCuE6bqqfJW4+V0TWnuX3Wm30C4cPWX9VkpV90tEK/vynQ2
-	fC2IcmGcc8nYzNU7fzgFI4xUacse+Onu4YPfW8WjYsKTcU2MXmS59pGrF3utv+t7qxw4ck4jsUZ
-	zH6A1ppQawjws9lbNlvEXE3RUu0oTLSQnQ/9edVMcWTg66QI9pBIRmm0E5Ki+X0cPbnES8B3bqr
-	Pm6Q60swgWBBlHbGG2YXheS6FlEofiLV9omiQ9JbXs55RL/G+OJ2FN83IR56pWysjGyBSHeNVoN
-	a9KDPytyyPUj9Un7pf/0RgBZcLzw4vVHfvzWkysmpvK7+Adr0jT6u6eszViwzThnutvrAGKN9R0
-	R4UEjdMaxYbuGrmeXEO1teQ==
-X-Received: by 2002:a05:701b:465f:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b62529ee36mr5553551c88.19.1797286299802;
-        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm27162302c88.2.2026.12.14.14.11.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
-Date: Mon, 14 Dec 2026 19:11:38 -0300
-Message-ID: <20261214221138.17409-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=fSzUJC3/
+Received: from [192.168.0.21] (ip-095-090-243-030.vkd79.pools.vodafone-ip.de [95.90.243.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5ECCB4C5E4F565;
+	Mon, 14 Dec 2026 23:12:56 +0100 (CET)
+Message-ID: <9d7ecfe9-c436-4b6f-ba50-b8d80a7b628a@molgen.mpg.de>
+Date: Mon, 14 Dec 2026 23:12:54 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,58 +51,115 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/2] Add USB support for Exynos7885 and enable USB and
+ FG on gta3xllte
+To: Umer Uddin <umer.uddin@mentallysanemainliners.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Henri Ommer <henri@ommer.net>, David Virag <virag.david003@gmail.com>
+References: <20261125-gta3xllte-usb-battery-v3-0-2ef962bf5423@mentallysanemainliners.org>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261125-gta3xllte-usb-battery-v3-0-2ef962bf5423@mentallysanemainliners.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797286377; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=os5kNroNBMiiWtqfN0Zqey06ETSNFAVQno1r2F12dYk=; 
+	b=fSzUJC3/W4r9pwRFEmU99Zi78iPLK0pcMx8FRRhhmD/r7PT+7aCuDh8eh7UIwPCQcSjbe3fnYw3j
+	LnEpyiq4qqP1xP2avUaJkFCgxTFFyWN2YKr/vWe4ctEbxm6UEGZwxlJIHW74FKIl0e92dZ4UD/WxK8
+	nOK10KRubagbMIiuKZRDVCmyH/vQH4nbMLiPbzO4gpDvuSKfdE1ScU9L57MOvYzY5RX5wTHBX/QcCb
+	YyXXXwmoeM/dwTaduiSPSFiQuUjCMkF0uem2NpESaSC8ifwaDTMPDGLq7CCcto72K2PBkYeg52v/VA
+	45JfGcW2u3KH8hnGfffH/PV034s4kh2w==
 
-Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
-from the vendor BSP device tree. The vendor driver programs this block
-with the same register layout as the A523 watchdog (control 0x0c, config
-0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
+Dear Umer,
 
-Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
-board keeps running while the watchdog is pinged with a 10 s timeout,
-and it resets 9-10 s after the pings stop.
 
-Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-Assisted-by: Claude:claude-opus-5-5 [Claude Code]
----
-The compatible was added to the binding by Nguyen Minh Tien's patch,
-applied by Guenter Roeck for the watchdog tree:
-https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog
-Without it, dtbs_check reports the compatible as undocumented; with it
-applied locally, dtbs_check shows no warning for this node.
+Thank you for the series.
 
-The same node (address, interrupt, clocks) is in the A733 dtsi of
-Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
+Am 25.11.26 um 17:12 schrieb Umer Uddin via B4 Relay:
+> Hi guys, this patch series enables USB and FG on gta3xllte. All is tested.
 
-Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
-this board needs. Patch based on sunxi/dt-for-7.5.
+I do not have the SM-T515, but its Wi-Fi sibling, the SM-T510 
+(gta3xlwifi), which has the same SoC, S2MU005 and battery. I booted 
+exynos7885-gta3xllte.dtb with both patches on it (next-20261202 with 
+David’s USB v3 [1] and the .n_phy_cfg fix from my reply there, through 
+uniLoader; the only additions to the device tree are the bootargs, with 
+clk_ignore_unused and pd_ignore_unused, two reserved-memory regions for 
+the bootloader’s log buffers, and a test log console):
 
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
- 1 file changed, 9 insertions(+)
+- USB: the gadget enumerates high-speed on a host as an ACM + NCM 
+composite, and an SSH session and a TCP transfer of 256 MiB (275 Mbit/s) 
+work over it.
+- Fuel gauge: s2mu005-fuel-gauge probes on 13830000.i2c and reports 
+Charging, 4259 mV, 560 mA and 93 %. LineageOS on the same tablet, two 
+minutes later, logs a raw state of charge of 93.0 % (shown as 96 %, 
+scaled with capacity_max 960).
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e22223797..1bb30bd6d 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
- 			#reset-cells = <1>;
- 		};
- 
-+		wdt: watchdog@2050000 {
-+			compatible = "allwinner,sun60i-a733-wdt",
-+				     "allwinner,sun55i-a523-wdt";
-+			reg = <0x02050000 0x20>;
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&hosc>, <&rtc CLK_OSC32K>;
-+			clock-names = "hosc", "losc";
-+		};
-+
- 		uart0: serial@2500000 {
- 			compatible = "allwinner,sun60i-a733-uart",
- 				     "snps,dw-apb-uart";
+For both patches:
 
-base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
--- 
-2.54.1
+Tested-by: Paul Menzel <pmenzel@molgen.mpg.de> # SM-T510 (gta3xlwifi)
+
+Our gta3xlwifi DTS carries the same nodes, so a common 
+exynos7885-gta3xl.dtsi seems natural; I’ll write about that separately.
+
+
+Kind regards,
+
+Paul
+
+
+> DT changes were tested with make dtbs_check W=1, and the dt styling check
+> scripts with --mode strict flags, both of which returned no warnings.
+> 
+> Please note this patch now depends on David Virag's changes for USB[1].
+> 
+> Best regards,
+> Umer
+> 
+> [1] https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.david003@gmail.com/T/#t
+> 
+> Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
+> ---
+> Changes in v2:
+> - Drop patches that are being picked up updated and corrected by David
+> - Link to v1: https://patch.msgid.link/20261119-gta3xllte-usb-battery-v1-0-0cf5f763522e@mentallysanemainliners.org
+> 
+> Changes in v3:
+> - Change dependency link
+> - Move define maximum-speed on board
+> - Link to v2: https://lore.kernel.org/linux-samsung-soc/20261124-gta3xllte-usb-battery-v2-0-80bdcb1753bb@mentallysanemainliners.org/T/#t
+> 
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Peter Griffin <peter.griffin@linaro.org>
+> To: Alim Akhtar <alim.akhtar@samsung.com>
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-samsung-soc@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Henri Ommer <henri@ommer.net>
+> Cc: David Virag <virag.david003@gmail.com>
+> 
+> ---
+> Umer Uddin (2):
+>        arm64: dts: exynos: exynos7885-gta3xllte: Enable USB support
+>        arm64: dts: exynos: exynos7885-gta3xllte: Enable FuelGauge support
+> 
+>   .../arm64/boot/dts/exynos/exynos7885-gta3xllte.dts | 56 ++++++++++++++++++++++
+>   1 file changed, 56 insertions(+)
+> ---
+> base-commit: 7ed7d0761cca220e521c66f87b48def6c5a8edf7
+> change-id: 20261125-gta3xllte-usb-battery-a87417f69267
+> 
+> Best regards,
+> --
+> Umer Uddin <umer.uddin@mentallysanemainliners.org>
+> 
 
