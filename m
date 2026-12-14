@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269250;
-	b=MJXl3mSMWNsPhC8Z2z/0Jbrr8zw/WZk8hV9DLSoLPk4O2NiFC30e0hLKrefkw5Kj1pRD
-	 ID4M1EA95TxVDcQSMtwXwpCzDZKuQ90PN9uqZbe1NdO8N6juFnQXGZalxgtL2mZwrwpiT
-	 Bcu7kGHlN+e9L7tL3fFi2kqjuAkxFM78TCWfrgfrMO4yabFo7oMHYhmjvohlr6qGZ8mkJ
-	 2GO34/TuZ9KjwgTNTVZUvVDu8YMCfsjPmoIDcFJPwiTDsDFKRkBf7u+bMdRtsGpIV0/cU
-	 Ur+OZqr+gPJr1TG19G1oNvcNlQjmHNtnHn/Bw304pCWhC0Qotp9p2ivEOyEBXO3XM0w==
+	t=1797269251;
+	b=kiVkP0AB97vCq6rCJy9PkcoNqr/66k+y+RJ8mYO3c9j0Ng82qX2h+lHAbPZLx29arY+x
+	 CsJVETSylR2YsCua8jg3+JM4FsYx7A/poQsPU79/d5uCss/vLO857/AJ8d5aC4hpK4UFn
+	 ZdU1bB31JjmjjBpoApZcNngwS4Bs3zszEZfaUefh7/bfaT8Fc3LuZXX1Mv98B/JJYk4BY
+	 gHgvLEJo3qXKhOC2VhzCvb7i0NiVdav9HKdxV+ZWImblHHXTh3+YZtFI68WOZpjg1uJ/1
+	 ryqWiGYr+4UQ1lPRGLC8jMcMFHkvz3u2M/uVyns+X136Ao2lgMPaZSBz4OqAO9z9KzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=72Xf2YglPkejIexD1O9cdH3zu73f+2lvsd/rCtkLucw=;
-	b=JPmixyjv6pe1r085NjdRm84urf9v+jjw4gt16dW5H4IcNSWtQjgmD1mpq6wNK43FDT4f
-	 T6pUFw2FHZ4QhJ57jjxcV4iWGm+ZaLcduojWwe8ZBUaena4FayYsdhP+TOigJw/aKhomZ
-	 D5whyXrTV3uk1Nj6DIqTpRTNa8Qz8bekkRJde0953rioHkbaY9/GGZRSXLT3S+S/r9AMj
-	 hfsTUASHKChzNEQ+D9T6OtX/coXurLXp0BlkQXPNfTwS+2kkbOVMdY1GfyFyBSX85OY6s
-	 lnPcAzN3TSyZhY0DHOKaKUWcP4s9zHidSytxw2saZAmWiSfpjhATzWnD2pHo47Nbw9w==
+	bh=yYNOzdaJ4buZIUvFPNO3btk6k6TSlRhHK0xjlj/jmTY=;
+	b=F54vQVcfMOQR9VsVMUrBa2/A6j4hWt2b9Nq2ahve7N32vojfsJS+kPS30cN+6kU6hchb
+	 qvatiLy1QRIIlw+EbVhUOjHd+5x2bfgHN/yT7PloqC82piaGBZRWD1RHRw7AKKeynwJNX
+	 EzJ4pxl8Qj2X/oUlBs2GlQkL1H2i0eMszQmtCi7acfp8eslSnWcqu5osuvf27Vl/X7uDG
+	 BNXybtHkD+uN3yT7xRyo6mDhp9CqPmYH9HjM4LlBi4XWWOnUGN6rzRsgtblLRYzbYmVEK
+	 ZIXEoSlpUSmuBEdL/E0JT8wa4otfZTM5VSXAML3/TJlDT4q9dtLuaD2z2Cmhe7+kDTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbDLZgrL;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7jbvD2x;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CE5606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC548606A33C
 	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21CE5606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC548606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbDLZgrL
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55d67e5a29so549047466b.3
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:27:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7jbvD2x
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c554563b826so51192766b.1
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 09:27:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269248; x=1797874048; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797269249; x=1797874049; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=72Xf2YglPkejIexD1O9cdH3zu73f+2lvsd/rCtkLucw=;
-        b=MbDLZgrLjX36Ld0I+Iqq2A6pRhJMNmuu4bomWqQxaLS8KZtAdCsNQvL0OQjpglqxZ5
-         BHFw82fA5b/FxILihAFbj4Z3TremlQgoHVYidLddOyndOgAGhUaZLm9BcSvVU8/EnZQI
-         mjNq7XkiLaBhHsR8GslUM/yKfl128RhhMeIBNDRSKHlCjcLkHVQveTQ/W2wDqApsZJxI
-         ivOUiaBK6QE67Z6sITAdvwY4XebzYilxW5FJ3nEECymEGcLQ534/QXlPdyX2Gq1py09b
-         hW9FmPbRUEbksvGjOk4ZLe5A9cuyX0YDXtXiJJHB4t0Mqepbk/+2khy+NSul4p6sb197
-         B9NQ==
+        bh=yYNOzdaJ4buZIUvFPNO3btk6k6TSlRhHK0xjlj/jmTY=;
+        b=z7jbvD2x8vPgmeh5oeQ3fRAFGfFNtVBJIRwqexPmy2EVlMacG+p5Xxa5UCeGgHks7j
+         +qrRVkhEsJoBC+KrBOqbAf7rb2aZRKZ8TbzC2kINCxXc7acL6EIxff+TxcDwEuGfU+9r
+         34CSUCkD4ISd/RRa5I8plLZyGhsz8Wt9LoWEZkB7Zm/8lub1sAl+JyF0AEAhu85CQUll
+         WOo/TdCuF9qy51Cf+ZtXcRMyd4yjMlu2nRxGsmzBq5g3PLsuAL5KOC2H8hGHrRXnOf4O
+         QUDwDc1MeBZGOexHtxCRA70n/dU+sqouj+K/4imGYYGQuOo4bgwdsGozW5jPZGOU2kNW
+         uDIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269248; x=1797874048;
+        d=1e100.net; s=20260707; t=1797269249; x=1797874049;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=72Xf2YglPkejIexD1O9cdH3zu73f+2lvsd/rCtkLucw=;
-        b=NvvGNn7CUFm5BSm7Qz3aoGldzbq25GEalyF60UP6Q8qnLyB0VZ1/JAuhmBTx1LL7ZB
-         aU3eCAiQ62K0FHZlZhkl8vAawkHcdhGzER4cHyozb+oTqvySuIY82Bn8tEuQyYZVFnW9
-         jjt7jGcim5D85zUFIcR1U8TJuDvtflFdbjP5n4eeR225NHsmJIfBhI28MhbDd3KzyKWf
-         e8ABItaC2YHHy+IQfLiQNs2hql1FciRMF+MkLXe8gMGRbVd7ka/kzuVgzfdPL5G312AA
-         ZZRCWEV6dKeMlZO1rT5EghKS9yPmqlyXc3HDJPO5vs3OasyYFf0mpHJQF7M/EMeld68M
-         l9Xw==
-X-Gm-Message-State: AB4q+uEP+kwZ2fvlEMcjb4RT2fiqyfNqatPKvNyO2EjxD4i/0bG1Ps7+
-	cKDg7bWA52G/XJjUUKCHEX10pvyry7QD3/a0ZMewMN/Nu2mnmu69xVgbuELtYvSc
-X-Gm-Gg: AZFdTZdn8DyasEx5SBecWmMGaZ/Q2kSAbBY4YJrtTs7UYLkLBIa9vC9WZ6B4F+SJFDG
-	d3j4S6M/Fb3fuRRnO7RCQzVtpGcyod1Zv3iQiBS6FXKKCaK9r8L+/36TkIgrIL7PyKNJEJYFMGL
-	ULiSprYbahdzcSDe7kD/nQF8IgxLoFBlCyTCo2/8eFREtckGokE8gORO0FpwzicCNGvKPlSg+qt
-	ZEGKd1hEXN265udruM0aadWGTqIDegNEZuGSOrffGx7Xu3r5jijoS9KxtJPm31+Pb9eKSWdsSRs
-	oLIjCIhPG8w0OcC2T9ujVBWZF71fG3WZEg5CRK7wMGuBLiRAOzll2sspHUmBzs7H5RMHjFAlxhV
-	uKWoVysslJ+LSJOX9J9wh1uHJv91lLZJLBsZwTLptgEVXTT+G//7f7ujTjFNxsp/IGX4VgI5bDu
-	JvC+TVjR+pBbfJkGeSTyt0KvDXGjUnI6IpBA6pU1cxiQeQueIpO7hXU86YygLKV05B/N/JI7xIN
-	yMhGnSWVWqFelL9+tVHYJV3srBJPcHmIQFqDCKsZPukqC3OyYqqo3cMztoy+J2nJx4Cybs97b2p
-	WtDK5jVCjS1kRGAdQClM+lbEmwA0AlAO6MeIFPJFmiGiwPTphnOtspmNmFd9seeLsO8I14glqj9
-	tJedLx+3MT3Z7HY+OvsjBmxho08/2Zz4zzFZKtiwSkvrFcvH9PQ==
-X-Received: by 2002:a17:907:3d93:b0:c55:677c:aa17 with SMTP id a640c23a62f3a-c55edb4dd29mr491074566b.32.1797269248283;
-        Mon, 14 Dec 2026 09:27:28 -0800 (PST)
+        bh=yYNOzdaJ4buZIUvFPNO3btk6k6TSlRhHK0xjlj/jmTY=;
+        b=Od4YnPh0dEuDQwUA4UJei/C7ncLbxvmGMOaIvN7D6mKDBFrM+7Bdw/p+U1APnguvXn
+         iJBjBjt06Dw5aIVqQWtsMDBJuef3z+yVaG6/EnRQQ2sO2VnqxaGqdaSjGgQBz8XWMlOL
+         f1tjGywXZV+VTbTC10VCisr3nYFNgmkZAtSuYaMP4rInOoQWEyQJv8kD1CItIOSQkv6Y
+         LgGRmX79vIxM63BRZVkz6kh5PdI+Sq/nfa17upkGt6F7Y3RslHfT/PHnktgeONJr8SFV
+         IsDZF8y7/VfADoWJmuFBz/khpZq53W961EAC4uUK+Z82ysnij/o+mXVVmp1+7PDNcXC+
+         TouQ==
+X-Gm-Message-State: AB4q+uGmYrHUNkJJCA9wDw3AXE4PfHLVtbul/wpVv3ouEnVBz4fYT6YI
+	ioEY0EtyOFxCPg02KqfAyv6QkRYGg4wzXwSkbAQ3YslM0qpQyWw9+QSu6NiIjQzj
+X-Gm-Gg: AZFdTZcgH6zvR9uvccVaAJcTvbZqAuR8lajH7YqGOlUwz9j9KIMBYuCZ+UbFrgLR2MK
+	V+CqharsrjiOLvd73PcHK6e7rQNYc6PXj39UuEpKjyzdqREg1mWgW/3ua0huGLPyzLpDhNZRdQ4
+	XnXsZ68SjpLZdSh8ziXgHb3HCFRX4nMnMxIhmqiHUFPV9gaoKE03H0knt5X/SJ7p7I4TQjKvSxw
+	mWYQsexqH73fSYUX2skxl/JqCx0ZFPCCiWE4tyLB1tXMriBBC1fe9VenEr+zXl010Cl1K17gAt9
+	Teue9866By3rTT2l4bO1mGSeKEtcCBg+cPK9LExWfq0HZ0kpmFKUCasJq09JYe51DmGac+5Vg7e
+	gyf2x/NNEUOBLNkB6YUV4BPjb5yIYBtYG1G9YRwllTj1Z8h2a2b8oBa8Cn3Xd+TCbwJvrZTVEYE
+	GyCZRrLbTnvqZtYZkOZqvUa9k2rTHL3dilgDFXju67JYix1Z20wzh8dGKiJvOiBmb8EvFzbZd/i
+	dLGUNn5rcih2po+PiyaLZ6VorNCBRnnCKwAfI24hMABDyeGD07DyW3pnC7zsXKVGhVpnP6+NTz6
+	vj3CuMMi8Izz7aMMaXgbQ7vvokd5xvvnc0c9wpRq53fWqfzRhPYBsSMlrZ2vi+bi6STVodls6DC
+	kRhJFlT9pVd8ZOKLm1JrW59AYP5VF7bI1it+MT0vPqfL57ksiFw==
+X-Received: by 2002:a17:906:6451:b0:c52:7255:54b5 with SMTP id a640c23a62f3a-c5639bd2e20mr64358166b.9.1797269249061;
+        Mon, 14 Dec 2026 09:27:29 -0800 (PST)
 Received: from workstation.home (44-134-210-87.ftth.glasoperator.nl. [87.210.134.44])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017f96d8sm206798766b.66.2026.12.14.09.27.27
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017f96d8sm206798766b.66.2026.12.14.09.27.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:27:27 -0800 (PST)
+        Mon, 14 Dec 2026 09:27:28 -0800 (PST)
 From: Stanislav Zaikin <zstaseg@gmail.com>
 To: devicetree@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org,
@@ -89,9 +89,9 @@ Cc: linux-arm-msm@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	phone-devel@vger.kernel.org,
 	Stanislav Zaikin <zstaseg@gmail.com>
-Subject: [PATCH 1/4] arm64: dts: qcom: sm7325-xiaomi-taoyao: Add SPMI ADC channels and thermal nodes
-Date: Mon, 14 Dec 2026 18:27:20 +0100
-Message-ID: <20261214172723.674944-2-zstaseg@gmail.com>
+Subject: [PATCH 2/4] arm64: dts: qcom: sm7325-xiaomi-taoyao: Add PM8350C flash LEDs
+Date: Mon, 14 Dec 2026 18:27:21 +0100
+Message-ID: <20261214172723.674944-3-zstaseg@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214172723.674944-1-zstaseg@gmail.com>
 References: <20261214172723.674944-1-zstaseg@gmail.com>
@@ -106,249 +106,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the SPMI ADC channels for the PMK8350 and PM7325 PMICs and
-describe the corresponding thermal nodes.
+The PM8350C flash LED controller drives the rear flash LED, connected to
+channels 1 and 4, and the front flash LED, connected to channels 2 and
+3. Enable the controller and describe both LEDs.
 
 Signed-off-by: Stanislav Zaikin <zstaseg@gmail.com>
 ---
- .../boot/dts/qcom/sm7325-xiaomi-taoyao.dts    | 213 ++++++++++++++++++
- 1 file changed, 213 insertions(+)
+ .../boot/dts/qcom/sm7325-xiaomi-taoyao.dts    | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts b/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
-index 2d19101f3a51..b47d3cfcb0f1 100644
+index b47d3cfcb0f1..c99d90c38625 100644
 --- a/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
 +++ b/arch/arm64/boot/dts/qcom/sm7325-xiaomi-taoyao.dts
-@@ -218,6 +218,106 @@ rmtfs_mem: rmtfs@e7d00000 {
- 		};
- 	};
- 
-+	thermal-zones {
-+		cam-flash-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 2>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		pa-2g-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 6>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		pa-4g-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 5>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		quiet-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 1>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		sdm-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 3>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		wide-rfc-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 4>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		xo-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pmk8350_adc_tm 0>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+	};
-+
- 	wcn6750-pmu {
- 		compatible = "qcom,wcn6750-pmu";
- 		pinctrl-0 = <&hst_bt_en>,
-@@ -659,10 +759,123 @@ key_vol_up: key-vol-up-n-state {
+@@ -759,6 +759,30 @@ key_vol_up: key-vol-up-n-state {
  	};
  };
  
-+&pmk8350_adc_tm {
++&pm8350c_flash {
 +	status = "okay";
 +
-+	xo-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
++	led-0 {
++		function = LED_FUNCTION_FLASH;
++		color = <LED_COLOR_ID_WHITE>;
++		led-sources = <1>, <4>;
++		led-max-microamp = <1000000>;
++		flash-max-microamp = <1425000>;
++		flash-max-timeout-us = <1280000>;
++		function-enumerator = <0>;
 +	};
 +
-+	quiet-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	cam-flash-therm@2 {
-+		reg = <2>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	sdm-skin-therm@3 {
-+		reg = <3>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	wide-rfc-therm@4 {
-+		reg = <4>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM4_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	pa-4g-therm@5 {
-+		reg = <5>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM5_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	pa-2g-therm@6 {
-+		reg = <6>;
-+		io-channels = <&pmk8350_vadc PM7325_ADC7_GPIO3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
++	led-1 {
++		function = LED_FUNCTION_FLASH;
++		color = <LED_COLOR_ID_WHITE>;
++		led-sources = <2>, <3>;
++		led-max-microamp = <600000>;
++		flash-max-microamp = <600000>;
++		flash-max-timeout-us = <1280000>;
++		function-enumerator = <1>;
 +	};
 +};
 +
- &pmk8350_rtc {
+ &pmk8350_adc_tm {
  	status = "okay";
- };
  
-+&pmk8350_vadc {
-+	status = "okay";
-+
-+	channel@44 {
-+		reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pmk8350_xo_therm";
-+	};
-+
-+	channel@144 {
-+		reg = <PM7325_ADC7_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_quiet_therm";
-+	};
-+
-+	channel@145 {
-+		reg = <PM7325_ADC7_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_cam_flash_therm";
-+	};
-+
-+	channel@146 {
-+		reg = <PM7325_ADC7_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_sdm_skin_therm";
-+	};
-+
-+	channel@147 {
-+		reg = <PM7325_ADC7_AMUX_THM4_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_wide_rfc_therm";
-+	};
-+
-+	channel@148 {
-+		reg = <PM7325_ADC7_AMUX_THM5_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_pa_4g_therm";
-+	};
-+
-+	channel@14c {
-+		reg = <PM7325_ADC7_GPIO3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pm7325_pa_2g_therm";
-+	};
-+};
-+
- &pon_pwrkey {
- 	status = "okay";
- };
 -- 
 2.55.0
 
