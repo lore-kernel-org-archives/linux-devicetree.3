@@ -1,98 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283609;
-	b=vwOZQYyBIU9b9ef4VoBVnTE2eXHiLFyUVmCI/faxyQiOQI7tyW6wY/XPMW7kUK2GTWf8
-	 QF3TEpjuSnq89QytIn8EGmlsAjQHw/+ojSVbkRogxxh7II/WuBdgdVqwfs4Ww4UPMdLeH
-	 fdYVKzGCUhWxCWlMAlIQM+zFp/FI18hcDxUfrXP1zeAnqbVYPftdMCzCyy5WE4Usobca9
-	 H7OqpH5vY6/dbF97z/rMthGs8QZuIHrhIssOo+eTW90jaoo+aE3kjl2eSb7SMtHnjLGpQ
-	 ExuTtGFNDqJCXj85scepBnXlxfCLx7IockGxVnWV2FcyR7QOpq+7LhrQX/RCzQsO/mw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283609;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797284111;
+	b=tPlVgwbnOf8BQUV4fkbSZH5Ltt17LdxlmSTIrcUVYVuhuUUQPMVWHfZDpMObcaEvqKqc
+	 M4yIaEOtQipn1DHDnloJDEZKpP7+rSpmFCdda+UtITdlqZBp50HSeGDqRiJAdN9ArYD61
+	 mpne1syiHo7RDN47GBhwaF1h3/jVz8sB15thewtWQbQ+MqHnVo9v3ZRLirTSjvYZsGVii
+	 G2kf7Uvp2T8NHSv9YMDORhzN+EWWDE3KfOeEFZFEChSWrosaFOAbqQkmm3pjavF4RVGno
+	 0avO+kR0ZPBjf8CQw8P0pA+7SvM9u5D6tkE0VFQPIiyV+0aZ1niIW3Z+ledb0RInc4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T4HQHMgdeW8wVsDai/FkK4yb+fCxOWxgJXeam0rZzG8=;
-	b=WAuJp/M0DW24y/IG5yvt9f7QpNXxWd5nUSpiOPLpJX5cdIV9zCAqGhwBr9NjK+vq9tWP
-	 karVLIgiwOLGaWZk9oB9O2GZitfr4TBBEUQrkuCLYGkkqAzKV64GDWcv/Gbf5/RGWcxzY
-	 OglyV8wew+n6hApWYR15/JLS1xSVvAEFp+CnYablqsUucxoRAC2Sd7SuMmWAg/2eTQ8W0
-	 IirLY6FeQxcYfiHfEnL0+jBI4RkpdyN9Ht/OlQBAbUU9oeJAPLAyW9DBYgdlPxFQQxg2y
-	 Rhx9SI9o8v0LqMtn+2ibqYNcapV03RLW3OwihnK4wrKZiz1FrNq5IT1NLGDctyQzmFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+	b=cL2IxS/qNq9D4ZThLvs7cVeQyIqt8Ihn9ZaUSuLEs9h0jEl7wzk3LzSLxZsiAO58ZskC
+	 QKLW4qv3zEltFQQ29Ifm6dDetdN0Mcvdk7jKEJ0Lkc6L8M8ws/pcrtIFAoVxtZMuG97XE
+	 hwgk6WRdBwYu3WmJkpNSgGREWVAuX7cfbjC2LoaEk//62uCCC+wYqgSG2nxE9QD+jaZM8
+	 xkAqtsdkpED+EdrsJLT0v3kz0YOK0HxwDIn9j4VSgbBHM39hHTys6JGF4i/xkLxNm+/3x
+	 Njshq7utaKzMnaPEmiyF+HzL1LEmbVaJUhpMmW4CQBCLa4uo39aqq/ZRQdnsINem5xg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU78sKr7;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9143E606A31F
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9143E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6DF606A6AE
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6DF606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU78sKr7
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso868095e9.2
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:26:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso964701fa.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 13:35:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797284109; cv=none;
+        d=google.com; s=arc-20260327;
+        b=puUHXBBNObC9Ut4xm+8M2jimdvbBQ7A+955zFvXD/Gqg7+UtYdS1jiSwAg/eAA8Lef
+         1ad8x1f9WECBBtc6DKpoJsdx1JcMIvNImpWreD8hpNhFA/Ci+BmcwVt7maMOFOg2p26H
+         mgFgFj5MuinsoPK5yCFCgcnhEPYbtUjGguYxd27hOao0v2Y5Ao3vvVLVAwmhZjv8V7br
+         T9s2sBoO4AAQSqn2fj8Af+LxdkjFwyLAUDnPK0WajK0Qfqb9erGy7ONZVvruj3CLK0PA
+         fUsbFrXGAFCu70wf2OK/zmizH+UtrmhwiQHmSfCEuVd50tyrw38d3tgDbxDL6LVRwrrn
+         e8HA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        fh=u/UfA0hZdhbaj9TU+C81yFQdBYH78m5JEV2FhZqJg1g=;
+        b=lpkqfeT7iMhE2nPm2ET4kGc7NGoSmB1XA5DGRbAoWZswXvR/Jreqkh9kP2MzvhRorL
+         y1lLah9jiyli3tndNpIFMZWezMGmvG7LnRikXTWNg2CO9RSEIWpZVdo4+15kXV8Jvw/d
+         No1gP9ZEkaFu874gRLSBInhlMhfYxsftOXAqU9SKgpnxSKvrpRvRE8lLKG499Bh4jTzC
+         KGA1WNMvVY7qcXtXqi9CIlww1RBKdfIB+hwk4cE2aHz+fmsUCvHA+j5QC/E3y/RSVAFr
+         JSof96hAmlxi1ZzuA7TRfmsMpVd5Q/kj+alRav/hnSuLE1uvEANP/siXbuqqNYX7fWuY
+         07vA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283608; x=1797888408; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T4HQHMgdeW8wVsDai/FkK4yb+fCxOWxgJXeam0rZzG8=;
-        b=OU78sKr7gmHFknohGAdUmc9upOp6RLAxwPxz//umqIXNLgnOEk7JYq6K6w06KS+arc
-         Ee1AsHkZd4/lufluEMXDlqleGi1ayZbHJluhLCOHsV/KlCqVhBb4HacRG622jl6gmGmZ
-         Zi4SLUWfy+r+Ol3N/gcMRnvAbmVXeseqyF82FuGmZB60pIdIT7/I/3uometJMOR24+UQ
-         nTC4HVKXgfJHUBflKkBdWQALLV8YgRZCxRAuBAzVnM2JO4wFtv+mYVs7ArMg5HZU3c5o
-         cFvOOcZc2SZYyCoxY8cUfxaiIqQMnxVGH+YuXrS8qtxHSdglUj7xkprE6UFylEww7WhB
-         fV+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283608; x=1797888408;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797284109; x=1797888909; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T4HQHMgdeW8wVsDai/FkK4yb+fCxOWxgJXeam0rZzG8=;
-        b=DrYQE5lBq5zDrLUjOCRGd87ey2y3oe7xYEssyWrwFm8r61jLgxR88OBeLqYb5lpvB1
-         YDypIAbuLUZHoC276cI/5bP0Wgf1ea02peSE7Epwtx6OFsX1iqJqdA1ZvyKMl2SmNe8A
-         wMTdJpAnx+4lyw4mM2ogWMyJUQhNrh0It5D7+npOCLQpaQBavFWlLsl0UzfjbMiiVjZk
-         3MzitOLRTDnIgov0GH/1Kqv9VFkz+Da0rVe9sTyBrKHwDw/etqyWqKaGS07owLFDKNhA
-         M46rf3EM6P2aLm2e2pyryOoJ/3yS9a+NmzZk8tjpNX9eqnI4uAN9t3GitAxxaWn52lAa
-         m+TA==
-X-Forwarded-Encrypted: i=1; AL+hErFMFEMsEy9gc/E4wr3Na41JLhTEcto4e2wYf1Opp4QZS/GojO1nwmOl/vd7IlBcGRh7oawsjCDdFzez@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aYLZCPwsl955xqoNJxz58HXtQDYnIYAy/0vG4Drk+ZdFWFwkf
-	n2eLyZ8LBJ9x9ZNyAvlpVg6jXXDywNO78kHdHtYm0bcAbm3jiybTC5Y=
-X-Gm-Gg: AZFdTZewjzGebrBpWZW0BaTfQgOAD4UYncduYl3icXAA4731Z4BKJWIg/stqLLePuvd
-	6iWG6hjk7UPPCoxAsclt2t1oXTK4TsBftrxGb/KR1CZYf2tx/SxsIBep9tSHbzNEEcAywPARf6n
-	jnhZyMDyO32UNroTmbdZXxHCyp9kFJTfMtg+nC4/HYE4xYOOgXWFumQhwlKB2B+ruX9YUP2aw/k
-	dki75ih7fPExGgmRW5j5Ray8sIQY4Z+Wtq1EB8usZD1dwCMasAvGySc6DvnEgFJ4LNr6heyWfl9
-	LlUwWFu8tLwyFQFbtc1X4pYmBm1TzCF59n+vhZ5g85hVvXR1xZlNSat65HVuu4mb0Xo5EopTT72
-	TzQ/z+HHNBfnYbw7OXCiACgcgQ7vL/qbsDEwpV5UOJudt8HT12D49aL0UUbPcG8Sak3korLrVDo
-	gaEgvQy6Blpn16Bb7Snb0S0sBBuph+mgrTZ+2HNSDz5Sg8wSa6hijeLrUhsRd1TjYVcK+Tbi7/I
-	yyBo/UUyRrHf31k3Ao/U7K+wOZws5aF7CQee0C84X3SRrH2pE455daXDSH6rIipRAfuPH17dYcP
-	tVgy78te2XmwtLlv9BN1ihBgUv9Db8IAc/EKOoZeQjxT8yLCgutkEQR3wAdMaA/x3GTJ+Q==
-X-Received: by 2002:a05:600c:8b55:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bd81fab14cmr79466555e9.20.1797283607825;
-        Mon, 14 Dec 2026 13:26:47 -0800 (PST)
-Received: from gm-5411 ([94.32.51.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm906045e9.14.2026.12.14.13.26.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:26:47 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	gianfranco.mariotti94@gmail.com,
-	robh@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-Date: Mon, 14 Dec 2026 22:26:35 +0100
-Message-ID: <20261214212635.149556-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-269313@kernel.org>
-References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com> <20261214183334.133780-3-gianfranco.mariotti94@gmail.com> <sashiko-outbox-269313@kernel.org>
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        b=JvPJDFQWF3iqRks30N0mTJdqnt2cU/Vo2nJuHkbXeyg2BpzE16Ac5jxc2M+VhdcBIN
+         i1C8IPVXLJv6RCinoGLgqHJ0KBGx3n9V2+jyTSyyp6xWedpPuon8GhKhiGnfVS6erdXC
+         0+HCGO+30x5zETYXCEnhXHcNt9WoLwGeVgL4KDFihWsrCjSTmZJf5lAlkNU3xBUA8ypR
+         2he5dUV8e0nqSzE79uk8KXHnZ4AcaMv6mGLUI4neGiy5YtQLwzAHww7FlpWOjNjuJOzh
+         3gYpnnp6pHeuVtzV901PUKo5oHjCCbJ7O4KSPl2h0466iHDEcDM/8PUYcbGBB8Gz7T0z
+         st1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797284109; x=1797888909;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        b=sXbEcjIU0gCmU/wqlpfCxSyY8MT80vvbjeredvjnPqH3Nt2hSdkYrRszcp6IvtV/IG
+         ThqBjDldJyY2Cy04lzEYJKQksnQxgSYgwEsKF1Afj9a6APyFmvzP9WCkPTN94lsr6Run
+         VKZLLZmSWSLb39RCLC8g0+5sHsozWZL2P5HGsPtX5dfUL3KSyrr9AgStzaCkXZihrD1w
+         iFXfjHL9qzQMfysij0rZXHJ9tA49qesNsn9icQBixFDYBhVjq1qZjR7mjK1LRR+seUrU
+         CTem8MXLoThD8p7J5GuiUzL8AcG68CP6yNjQIom7p37fhzXtxBqX8R/KtA+tYb3YmYhL
+         QFkQ==
+X-Forwarded-Encrypted: i=1; AL+hErGoG7SAK2ayx/43mXzF3ZhZ+GiLs7z6RHUSmPSe1ZwEbz8QyYdJMPGSOlOY//fQZvu9v6aEOxQc4C50@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIVr+VbOAW7qCoa60ocFHGdxbaMwBSVM9VCgwMywpQpK071Dup
+	k0g77ISE/JXsxu3I0QaBJD4aUVN3VPW/KDiOuy+fq1TSwLPWAF2dZhbKxhRGfPPIN7dKCqDezZQ
+	TExglM1Z0BcsSeuK98jDsD86+3k9UvHE=
+X-Gm-Gg: AZFdTZeiIg+QbwSS6qT+XqlIOz+yEY9Mu/Lbvi/zAOJLo+m9VKQQ3JQsG6eGh6YlZZp
+	6islc8RNdOu/d/t0xd/FeKQ+jw79SUs0xGFg59dE7RBK+tyyKNcccU4QMN9gkE95tCHuQ2HFIUi
+	h4us5j7o5+ljqDgIiqTLoB5leLdCSAehiQ1RgccU5YM4Tyq9/EhnC0URJ8O3vxUhOIF+A+EyNmI
+	Kc/j/HseNrY90HUL23M6hOrMoBOrePyA1Fk1f8kDGq2VIzvQ7nsYAECKiOz2asm8Fop6O37cQMm
+	bFcJ7hup/sXG7xUoAT8h2/38mvSjmDIr3Tn9i59qXt1mZZznxX/5p+cZCOoQ9pkbFElTUHjyUre
+	f5Si6TAmwU92l6coBAhmJHr0hyjqkgYMHj8AqTMvc1TysCGK+9GpdwGGOpxFzXc/6Z1+89PYkp8
+	FbFrTuMeDYYbN4ryqu5uydN8ZHCh6tqvETznhHPb0=
+X-Received: by 2002:a05:651c:a334:b0:3b0:2ea:3cf4 with SMTP id
+ 38308e7fff4ca-3b4c1ab98f3mr21024441fa.8.1797284108813; Mon, 14 Dec 2026
+ 13:35:08 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 16:35:08 -0500
+In-Reply-To: <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
+References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+ <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com> <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,79 +109,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Mon, 14 Dec 2026 16:35:08 -0500
+X-Gm-Features: Aa3M54p4-zmYIVXdAawFnigwYG4fD3oPzdKDMRUA172jyxgLo3PqSg0u2uXYOOY
+Message-ID: <CAPcTEm8BeLLXMx-svT-Sb0UE0Z8C2r1oBfh5JfEv6gChnLb6mA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, robertijtsma@gmail.com, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>, 
+	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-i2c@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026 at 06:54:48PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Is it safe to power down and reprogram CPLL while CLK_CPLL_MODE in
-> CRU_MODE_CON00 is still in normal PLL mode?
->
-> On RK628F, CLK_CPLL_MODE resets to 1 and rk628_cru_init() leaves it in
-> normal mode, so powering down CPLL here can glitch or halt CPLL-sourced
-> clocks (and stall I2C/APB access if pclk_logic runs on CPLL).  For the
-> same Rockchip PLL layout, rockchip_rk3036_pll_set_params() switches the
-> PLL to slow mode before changing parameters and restores normal mode only
-> after PLL_LOCK asserts.
->
-> In addition, regmap_write() to the non-hiword-masked CRU_CPLL_CON2
-> overwrites bits 31:24 instead of updating only PLL_FRAC_MASK with
-> regmap_update_bits().  Also, PLL_PD(1) is written before the divider
-> search loop, so if no divider matches, the function still programs
-> fbdiv = 0 and clears PLL_PD instead of aborting before touching hardware.
+On Tue, Dec 08, 2026 at 06:50:27PM -0800, Vijay Kumar Tumati wrote:
+> > +			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+> Does CCI require CAMNOC AXI clock on this target for any specific reason?
+> > +				 <&camcc CAM_CC_CPAS_AHB_CLK>,
+> > +				 <&camcc CAM_CC_CCI_0_CLK>;
 
-pclk_logic is clocked from GPLL, not CPLL, and Rockchip's rk628_cru.c
-reprograms CPLL without touching CRU_MODE_CON00. Moving PLL_PD(1) after
-the divider loop and masking CRU_CPLL_CON2 with PLL_FRAC_MASK makes
-sense though.
+Hi Vijay,
 
-> [Severity: Medium]
-> Does rk628f_hdmirx_phy_write() need to wait for the internal I2CM transfer
-> to complete before returning?
->
-> Writing 1 to HDMI_RX_I2CM_PHYG3_OPERATION starts an asynchronous I2C
-> master transaction to the Gen3 PHY.  Without polling for completion (as
-> dw_hdmi_phy_i2c_write() does), back-to-back calls or the immediate
-> GRF_SW_HDMIRXPHY_CRTL write in rk628f_hdmirx_phy_power_on() can overtake
-> an in-flight transfer on a fast host I2C bus and leave the HDMI RX PHY
-> misconfigured.
+Unlike downstream (where a separate cam-cpas driver manages
+TITAN_TOP_GDSC and cam_cc_camnoc_axi_clk on behalf of CCI), upstream
+i2c-qcom-cci attaches TITAN_TOP_GDSC directly and enables its own
+clocks during standalone I2C transfers (such as sensor probe while
+qcom-camss is unbound or runtime-suspended). I followed the existing
+3-clock Titan entries in qcom,i2c-cci.yaml (sm6150, sa8775p, sm8550,
+sm8650, x1e80100, and similarly sdm845/sm8250/sc8280xp), which include
+camnoc_axi alongside cpas_ahb and cci while TITAN_TOP_GDSC is active.
 
-This is the same sequence as hdmirx_phy_write() in Rockchip's driver,
-which doesn't poll either. Each register write already goes over the
-external 400 kHz I2C bus (~300 us for the three writes), so the internal
-PHYG3 access finishes long before the next I2C transaction arrives.
+That said, I noticed newer entries (sm8750, kaanapali, glymur) only
+take cpas_ahb and cci. Since Andi has already queued v2 in i2c/i2c, if
+Titan 175 does not actually need CAM_CC_CAMNOC_AXI_CLK running for
+standalone CCI transactions or clean TITAN_TOP_GDSC collapse, please
+let me know and I will gladly test dropping it on Surface Pro X SQ2.
 
-> [Severity: Medium]
-> Should the RK628F YCbCr path also set SW_Y2R_EN(1) and clear SW_R2Y_EN(0)
-> in GRF_CSC_CTRL_CON?
->
-> GRF_CSC_CTRL_CON is hiword-masked, and the RGB path in this function
-> explicitly clears SW_R2Y_EN(0), SW_Y2R_EN(0), and SW_FROM_CSC_MATRIX_EN(0).
-> Because this write omits bits 0 and 4, SW_Y2R_EN remains 0 after reset or
-> after an RGB mode, which can leave YCbCr-to-RGB conversion bypassed and
-> produce wrong colors on LVDS output.
-
-SW_Y2R_EN and SW_R2Y_EN are only used for the fixed CSC on RK628D. On
-RK628F, SW_FROM_CSC_MATRIX_EN(1) enables the programmable 13-bit matrix
-instead (see rk628_post_process.c in Rockchip's 6.12 tree).
-
-> [Severity: High]
-> Can unbinding the I2C device while the bridge is attached cause a
-> use-after-free of regmap and the other devm-managed resources?
->
-> struct rk628 is allocated via devm_drm_bridge_alloc(), so it stays alive
-> while attached to an encoder after I2C unbind.  However, regmap, supplies,
-> ref_clk, reset_gpio, and rk628_power_off_action() are tied to the I2C
-> device devres.  devm_drm_bridge_add() only calls drm_bridge_remove() on
-> unbind rather than drm_bridge_unplug(), and the atomic bridge callbacks do
-> not guard hardware access with drm_bridge_enter()/drm_bridge_exit():
-
-Most I2C bridge drivers currently just use devm_drm_bridge_add(),
-though I can switch to drm_bridge_add() + drm_bridge_unplug() on remove
-and guard the hardware callbacks with drm_bridge_enter()/exit() if
-preferred by the maintainers.
-
-I'll address the remaining findings in v3.
-
-Best regards,
-Gianfranco
+Thanks,
+Robert
