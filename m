@@ -1,52 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236883;
-	b=r0txyxFytDi/HNsWevhVqF2XwdGbQxxIlSgyZr4LEiEt3201aicGL4ATnmh/PlWNIYhd
-	 ARV2jWfduHcVeahJs3VwjWtWxlgYrhuokIUv8DbqifKdALu0NkFlk+ykg1ABiLyTAHsFh
-	 GP2q89AwAMaTIglQ0pCm9kjSBdDxeV9Wdl5acUUJesf+FcRRHjLR1i+HgTe++3kPT/wEe
-	 YGdjessmcu4N1aMhGHASJiYbtYecznyYqV9jq7obuVsWNJCJzCy9x/gF92sZ4swxWzaH1
-	 XtFxRUZi1GPaT/OMyvEJYiGnsKk0hUmouE7pYvG77bnMCgLWPu81bawN2zPN2cory1g==
+	t=1797236914;
+	b=f42WoRGCESMM1X394CcRN3muhNT6hFWGFDYqXoTpeMXCXEh3sUI1aV4CUulwyRLVVQrO
+	 bHV602aFgB3hyQrYHbgBzM0TtojMwCBXSJXmceUTWd4pG9g4b0eq5szyMYvySIrFnG0Qc
+	 IpafBZEwzUuUdMrfnbaFeAydGtNHgzMKH2hCrVGj/JFQQRf1zk/cpprDBnrDYGwYakNXm
+	 +M4C7Yqd6s7+9xVFWJP8/2VOAEDF+Qi2MIGP5TDclEQmhLUQs1lkRFAuDK7F0rvcevz5K
+	 4+HUjlhaUQL4IcA3B+fYAAnTzozGKAfbq7OjAATWg0L6WZS2LsT0w+CKNdgfU5ZLZig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236914;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nzV/kh1IgKgkrpni8iKsC4RvzZaCIBCs/p0xOV6Ni5k=;
-	b=e3DHwiC5oMtvvsrQac1cZQBN18rIpeT7L2J/52pBK9jLMX10fVihzTLWOlNDNzPyzVFT
-	 bb/4O6kpG2OZAciVtjkXiILiZRDorHk49OuNyK5hQ5C5YiHVJMrWkughtNI661e6TCSB8
-	 cQe+edBEKapNPpG94UTm2d7UZ3eLwpk+mKnn+gVjq+GLcHWWSi1eIoTqJw5ADSZMGvl27
-	 j9JPETh3UPtzqZX0AeGxCosb43Wg2OiCmEuZs7HXEEDj/oEQy9MvPRFWoT/rBBNMVE95F
-	 1JNo4BI66tQKhThzN79W2ImBdW50CS0qbJF8ITFKRYJoQv4hPOrQA748Z9fw5Sxq+NA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l9x07graDWFbOYWFyR0g1HAt8ARJrB8EGjanviLnBzk=;
+	b=FN5moagm5n8dH6M4GVjjQ7etClZSNC3I+Mya/Ao19d2ovdVSxpfHkphJC5yfjDXhNofH
+	 hQQR0yvOlWZ4t1i3ReVzBFi6VmHQmZ4I0LF0ji2YMV2sImjhlHGXA7WpheuUHh4MG8aH4
+	 eBIY0v2tSITw7iu5/fcdfkUjLGxo8ReEVIrUhqbM8W/K3gwY2Rj4S12sg5whYjTpwTOBU
+	 vHyQT+gggeoX2FOR6Ybca1YoaDUTfLAIur3t4ZyRGhcbFglkw9l2VVmSrvt8Gu7lKWyHi
+	 jkb5gp0/eqgT/sTMaunfdcLc2TZcD9m4gxGqjceaK0cQkG9oqNCyaFTp3/U46pARm5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m;
-	arc=none smtp.remote-ip=91.218.175.215
-Received: from mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NdB1s9Xu;
+	arc=none smtp.remote-ip=95.215.58.126
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5150B606A329
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5150B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CD3606A329
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 08:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CD3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=swNXp41m
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NdB1s9Xu
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
+DKIM-Signature: a=rsa-sha256; bh=4VeJ6G2G3QZ2JxIRQvtCmL0q52exanxwzxwIlaAnqdA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797236881; v=1; x=1797841681;
- b=swNXp41mPEKzfTEkSDeIArlfMPYTWFV0P2BNt5SZy2UnZc9/Us//fO/v0IHsAE5uSD8yAxkp
- l4gDNjjKdAp6idC+uZbqxeq3hZGvc5oblUHvmstQWZILVVZ+K8n/54wCJcJRHlSvBuPFVsE3X47
- lcOKnwO7TElz6j0tgDajaNhg=
+ t=1797236911; v=1; x=1797841711;
+ b=NdB1s9XumS89OPBWarhKD670YvqSTpPFmHjn+vJqOb53Xb/UOdlvOapsTpoWpYTYWhpHL0Gl
+ YssFrUXRzVboz/auDBiGoXbdlrST2A0ZpQ9xOX1QmwMdt20wrVu19xNGQSPtdi2A+bb+cTq/8sR
+ ER4lbsqb5/Isfj2N8dZKVcxE=
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce9481106faeeb11;
-	Mon, 14 Dec 2026 08:28:01 +0000
-X-Mizu-Trace-ID: ce9481106faeeb11
+Received: by smtp.migadu.com with ESMTPS id 9454f55fcb4e0b5f;
+	Mon, 14 Dec 2026 08:28:30 +0000
+X-Mizu-Trace-ID: 9454f55fcb4e0b5f
 X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 16:28:12 +0800
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: Stefan Wahren <wahrenst@gmx.net>
+Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
+	Andrea della Porta <andrea.porta@suse.com>, Phil Elwell <phil@raspberrypi.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
+	Jonathan Bell <jonathan@raspberrypi.com>
+Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
+Message-ID: <20261214155220.1137@ccyhp.duckdns.org>
+References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+ <20261213171954.86438-1-cheng-yang.chou@linux.dev>
+ <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,65 +71,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] iio: accel: add a driver for the Bosch BMA530 and
- BMA580
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Siratul Islam <siratul.islam@linux.dev>
-Cc: Haipeng Lin <jimmie.lin@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <179723614277.1816.13837966147431726003.b4-review@b4>
-References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
- <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
- <179723614277.1816.13837966147431726003.b4-review@b4>
-Date: Mon, 14 Dec 2026 14:27:55 +0600
-Message-Id: <179723687568.15002.9963691466804287467.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797236877; l=1085;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=oS8hf9DMMWAIlpy/i5hsAXWrPpbk8CAPDxBEXbRLFKE=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QJV++5gc1BUmGQThPqAXqmWsEaS8N4RzYyYBdTu4OUDIEPab0cz7LmC2qg+FctRrgdjfVKDbc6F
- xLpgALZvzggU=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
 
-On 2026-12-14 14:15:42+06:00, Siratul Islam wrote:
-> > Add a basic I2C driver for the BMA5 family of accelerometers with raw
-> > acceleration and temperature read on demand with selectable range and
-> > output data rate in continuous mode, and a mount matrix.
-> > 
-> > Feature engine and FIFO are not implemented and left unused.
-> > 
-> > Add MAINTAINERS entry for the driver and dt binding.
+Hi Stefan,
+
+On Sun, Dec 13, 2026 at 09:16:59PM +0100, Stefan Wahren wrote:
+[...]
+> > +++ b/Documentation/hwmon/rp1-adc.rst
+> > @@ -0,0 +1,35 @@
+> > +.. SPDX-License-Identifier: GPL-2.0
+> > +
+> > +Kernel driver rp1-adc
+> > +=====================
+> > +
+> > +Supported chips:
+> > +
+> > +  * Raspberry Pi RP1 (on the Raspberry Pi 5)
+> > +
+> > +    Prefix: 'rp1_adc'
+> > +
+> > +    Datasheet: https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf
+> > +
+> > +Authors:
+> > +
+> > +  - Phil Elwell <phil@raspberrypi.com>
+> > +  - Stanimir Varbanov <svarbanov@suse.de>
+> > +
+> > +Description
+> > +-----------
+> > +
+> > +The RP1 I/O controller contains a successive-approximation ADC with 12-bit
+> > +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external inputs and an
+> > +internal temperature sensor. Each reading starts a single conversion, scaled
+> > +by the voltage of the vref supply.
+> > +
+> > +Sysfs entries
+> > +-------------
+> > +
+> > +======================= ======================================================
+> > +in[0-3]_input		Voltage of ADC input ain0 to ain3 in millivolts
+> > +in[0-3]_label		"ain0" to "ain3"
+> It would be nice to document somewhere if and to which signal ain0 ... 3 is
+> connected on a Raspberry Pi 5.
+
+Well, i couldn't find this in any public document. On my rpi5, ain0 and
+ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
+as if they were not connected.
+
+Phil, or other rpi folks, do you know what ain0 and ain1 are connected
+to? If that can be shared, i will add it to doc, thanks.
+
+[...]
+> > @@ -0,0 +1,243 @@
+> > +// SPDX-License-Identifier: GPL-2.0+
+> > +/*
+> > + * Driver for the RP1 ADC and temperature sensor
+> > + *
+> > + * Copyright (C) 2023 Raspberry Pi Ltd.
+> > + * Copyright (c) 2025, SUSE.
+> nit: please decide for one variant of (C)
+
+Ack, will use (C) for both in v3.
+
+> > + */
+> > +
+> > +#include <linux/clk.h>
+> > +#include <linux/err.h>
+> > +#include <linux/hwmon.h>
+> > +#include <linux/io.h>
+> > +#include <linux/iopoll.h>
+> > +#include <linux/math64.h>
+> > +#include <linux/mod_devicetable.h>
+> > +#include <linux/module.h>
+> > +#include <linux/platform_device.h>
+> > +#include <linux/pm.h>
+> > +#include <linux/regulator/consumer.h>
+> > +
+> > +#define RP1_ADC_CS			0x00
+> > +#define RP1_ADC_RESULT			0x04
+> > +#define RP1_ADC_INTE			0x18
+> > +
+> > +#define RP1_ADC_RWTYPE_SET		0x2000
+> > +#define RP1_ADC_RWTYPE_CLR		0x3000
+> > +
+> > +#define RP1_ADC_CS_AINSEL_MASK		0x7
+> > +#define RP1_ADC_CS_AINSEL_SHIFT		12
+> > +#define RP1_ADC_CS_ERR_STICKY		0x400
+> > +#define RP1_ADC_CS_ERR			0x200
+> > +#define RP1_ADC_CS_READY		0x100
+> > +#define RP1_ADC_CS_START_ONCE		0x4
+> > +#define RP1_ADC_CS_TS_EN		0x2
+> > +#define RP1_ADC_CS_EN			0x1
+> nit: these 6 defines looks like bits and the BIT( .. ) would make it easier
+> to read
+
+Ack.
+
+> > +
+> > +#define RP1_ADC_TEMP_CHAN		4
+> > +#define RP1_ADC_RAW_MAX			0xfff
+> > +
+> > +struct rp1_adc_data {
+> > +	void __iomem		*base;
+> > +	struct clk		*clk;
+> > +	int			vref_mv;
+> > +};
+> > +
+> > +static int rp1_adc_read(struct rp1_adc_data *rp1, int channel, int *mv)
+> > +{
+> > +	u32 regval;
+> > +	int ret;
+> > +
+> > +	writel(RP1_ADC_CS_AINSEL_MASK << RP1_ADC_CS_AINSEL_SHIFT,
+> > +	       rp1->base + RP1_ADC_RWTYPE_CLR + RP1_ADC_CS);
+> > +	writel(channel << RP1_ADC_CS_AINSEL_SHIFT,
+> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
+> > +	writel(RP1_ADC_CS_START_ONCE,
+> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
+> > +
+> > +	ret = readl_poll_timeout(rp1->base + RP1_ADC_CS, regval,
+> > +				 regval & RP1_ADC_CS_READY, 10, 1000);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	/* Asserted if the completed conversion had a convergence error */
+> > +	if (readl(rp1->base + RP1_ADC_CS) & RP1_ADC_CS_ERR)
+> > +		return -EIO;
+> > +
+> > +	regval = readl(rp1->base + RP1_ADC_RESULT);
+> > +	*mv = rp1->vref_mv * regval / RP1_ADC_RAW_MAX;
+> Is it safe to use the whole 32 bit regval? No masking with RP1_ADC_RAW_MAX
+> necessary?
+
+The result is in bits 11:0. The upper bits read as 0 on my board, but
+nothing documents them, so i'll just mask the value.
+
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int rp1_adc_read_temp(struct rp1_adc_data *rp1, long *val)
+> > +{
+> > +	int ret, mv;
+> > +
+> > +	writel(RP1_ADC_CS_TS_EN, rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
+> This looks like enabling the temperature sensor for every read operation.
 > 
-> Remove it from this commit
-By it I meant the binding entry**
-> 
-> > Register layout based on datasheets.
-> > +	switch (val) {
-> > +	case BMA530_CHIP_ID_XT2575:
-> > +	case BMA530_CHIP_ID:
-> > +		indio_dev->name = "bma530";
-> > +		break;
-> > +	case BMA580_CHIP_ID:
-> > +		indio_dev->name = "bma580";
-> > +		break;
-> > +	default:
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "unexpected chip ID 0x%02x\n", val);
-> 
-> Don't fail here. Since the register mapping is the same, we don't need
-> to confirm which one it is. Just continue with a dev_info().
-> Or you cant just use client->name.
-Sorry for the typo. I meant you can just use client->name.
+> So we cannot move this into rp1_adc_hw_init(), rp1_adc_resume(), ...?
 > 
 
+Ah, thanks for pointing it out. We can. Nothing clears TS_EN after a
+temperature read, so the sensor stays on from then on anyway. I'll fix
+this in v3.
 
+[...]
+> > +static int rp1_adc_probe(struct platform_device *pdev)
+> > +{
+> > +	struct device *dev = &pdev->dev;
+> > +	struct rp1_adc_data *rp1;
+> > +	struct device *hwmon;
+> > +	int ret;
+> > +
+> > +	rp1 = devm_kzalloc(dev, sizeof(*rp1), GFP_KERNEL);
+> > +	if (!rp1)
+> > +		return -ENOMEM;
+> > +
+> > +	rp1->base = devm_platform_ioremap_resource(pdev, 0);
+> > +	if (IS_ERR(rp1->base))
+> > +		return PTR_ERR(rp1->base);
+> > +
+> > +	rp1->clk = devm_clk_get_enabled(dev, NULL);
+> > +	if (IS_ERR(rp1->clk))
+> > +		return dev_err_probe(dev, PTR_ERR(rp1->clk), "can't get clock\n");
+> > +
+> > +	ret = clk_set_rate(rp1->clk, 50000000);
+> > +	if (ret)
+> > +		return dev_err_probe(dev, ret, "can't set clock rate\n");
+> > +
+> > +	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
+> > +	if (ret < 0)
+> > +		return dev_err_probe(dev, ret, "can't get vref voltage\n");
+> > +
+> > +	rp1->vref_mv = DIV_ROUND_CLOSEST(ret, 1000);
+> > +
+> > +	platform_set_drvdata(pdev, rp1);
+> > +
+> > +	rp1_adc_hw_init(rp1);
+> > +
+> > +	hwmon = devm_hwmon_device_register_with_info(dev, "rp1_adc", rp1,
+> > +						     &rp1_adc_chip_info, NULL);
+> > +	return PTR_ERR_OR_ZERO(hwmon);
+> > +}
+> > +
+> > +static int rp1_adc_suspend(struct device *dev)
+> > +{
+> > +	struct rp1_adc_data *rp1 = dev_get_drvdata(dev);
+> > +
+> > +	clk_disable_unprepare(rp1->clk);
+> Shouldn't we disable the regulator here?
+
+vref is a fixed regulator that is always on, so disabling it wouldn't
+change anything. But as Sashiko pointed out [1], the ADC and the
+temperature sensor stay powered in suspend. In v3, suspend will clear
+CS.EN and CS.TS_EN before it gates the clock, and unbind will do the
+same.
+
+[1] https://lore.kernel.org/all/sashiko-outbox-267092@kernel.org/
+
+Thanks.
+
+-- 
+Cheers,
+Cheng-Yang
