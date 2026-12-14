@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279343;
-	b=A5e2511onJGKXUHxjV9SULS9ahYd5EZri8zU3I46gn6CeubBox1lyOf9WZLOCNAhemCY
-	 pE1S1RdkAVLpEM5FnWMgf14RV1NyxL4hXGMqLsTXIv20RQw51PB4LjrLDL9YOmy9Ipsm1
-	 TE0uM5eASne8JsdG0IjLL8oanVJu1PQsXLwVHfz88wRC50RtrNanvmvLV97wn0MVE2q6M
-	 +iL12cklyTQWZu39IBs0amcFSYp7GG3V0Zpc08jJYbtXfL1Fre6HONNv9XCw6UpqEfUGT
-	 JWv1r2N2Rx6b52+Mgpag1oOn8vyb0oHmqxGavswqvDIoq6hTiYlYGVdlsrD0cfpOjNQ==
+	t=1797279972;
+	b=pp9dP2kDXceTVu23aGa/6hMgUc536mmJ0T80P14xeUITDBo7Bs5ubMoOLaZxce2FnIR/
+	 smbCcMdVdQG/oBGFVkWf8g+HYx1frfJcJNVNtaRRV96ec/hL6SGhYs7NUhuNXcjv8zr0A
+	 0I+g+fM2DoVTq7oNzK63192l/WFdQ1YBXtekkeHemO+8QEjKJU6IasFqu3o1sA5ZussYK
+	 h2/XqaFk35deSHDb11jYAfR32Fr1jIJcWbeO6745DyxlhOHa/+eD+ee5Jgzs3P+jFa2sG
+	 nsmkvweW47bG6g7n63XYzkikQgCl/Qj8DBO53fgRg1lXp7efQYiUoNaYvOifuw71+pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279343;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
-	b=dbFfUT3a4UEiLTp6ff5h3aYuQ43BRGIZYpxRATkpSI5Qpzt72Z23m8+H4iG9Nebc6JUa
-	 otPEyMz3m9XWfLUX6FLISt5Ef5C4aIv+Lv9/KtV2TDaSHY0Cu6Lb755x3yOhZx7w8opzz
-	 T+cFvVDVUlGsMmsLFiGar8K62E7EPsoX9x0VTc70QhIw+dl9yabgZA33wbfpyXXTfiglZ
-	 02Za/J1Gfbdy18GWfdY9YV0bYVh/Jha9/ef4/57lpUJFbomZyDaqhRYwyxDF0YP0G7Nww
-	 3J1kZoh7gJ/cv45EwML8iqqitjvdrC2jsYMxBeF8pJw3+GUbf+O66eMorhVPjXS/UkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279972;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
+	b=UPo4kbKSggf0eOD1KW2yr1zEm6Ttlj0cfMD/WD5W8fLPotcjcx6TnCGsooEQ7Zuwveo+
+	 pRVtfShN8x0z6LAU/VqMGDNEhqC5SDqi7Yam8THcddnInzjS7wbXYBGdzabReIU/rONkl
+	 fnD+7ptgmvrs1TSWG/O8nR2JBhTlmNO4Ve0BWo/2KqffoM13g5b0sl9DnYwwGQlQViKJI
+	 N4Km9GefagFlcNXDESsrplcgKBWFzf+CtjEqtrQ5zFEJgUPTnFdxUltf0SzX+NPWm8NF6
+	 6xizV4bK4HZ88kGSPfcDS0rSexMWFvrCZP3ouTmln37bRAVepUnATcm4PtG2ws8l2Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J63CCt7U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD3606A322
-	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CD3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC6E606A326
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:26:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ucyfvGv1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F4F4C0A2BE;
-	Mon, 14 Dec 2026 20:15:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8074B60223;
-	Mon, 14 Dec 2026 20:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3C5B3103C1A31;
-	Mon, 14 Dec 2026 21:15:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797279334; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=0fHI3O/taLLU8cAcc2C52szSuOz6SQhzxYmxcc5/Dlo=;
-	b=ucyfvGv1bUDSYz14ToYiunGXlXdBWdRQcjXVdqV7d5Qmu4LHk/EI15/iB9Ht8UILeWpCaF
-	EDUhw+JKIwtmC23htWYklDL8Z1ZZ3XUk1ZQ+J2aphSp66aJmHlraNkCMUSqdv2fyawEs25
-	r1Qjfb6QfZ5VHu8qnof3BBgn1pV9ht/fjndoHLgTXKDc4GZI3nZzYKpiF6CPn5wjDDTppY
-	AGhTZvPJitraWtu7w6tc3lD2lTu4bZeMwJmxb/CRkE6b3Y3fZvEBOQSFpW1TDhEwIxG6HZ
-	GRE5/AsRpe2xqaRLYTJpWMW6tItD6iCb/RKczq536aa1I5gBGddlpUn+P6qw+Q==
-Date: Mon, 14 Dec 2026 21:15:27 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	"tbevis@amazon.com" <tbevis@amazon.com>,
-	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: =?utf-8?B?5Zue6KaGOiBbUEFUQ0ggdjMgMDEv?= =?utf-8?B?MTBd?=
- dt-bindings: i3c: Document generic bus timing properties
-Message-ID: <202612142015278a7a867e@mail.local>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
- <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
- <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
- <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J63CCt7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C191F01570
+	for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:26:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797279972;
+	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=J63CCt7UanJUevSppciie9huVK0tUDhAjiE78apfVQTF6NOiMkKWuePZp/tu2q/4L
+	 5dGEw3rtzJbxvJhTWLoZEgpmBioDQ+dC9SPamJqNR1PDO8B9ese0EjJpy0i9G8VvD1
+	 UlF2VutTGLdc7BwnwWbp4JErML2cFgqX4KrWQiglP35JMM0wUquFbaIXgsNWDh9TWa
+	 GTsl6QT6Ju66+dknq689f8W41qsHeds1twKnDHtSyyIDjSZo0RNBX2tbZceWiDPO54
+	 aji8lG92SbgPRBmnLQZAhqMg4UswoLYIf1xwD+DHb6VwLncfC9m9r1GmhOhejD1dIF
+	 IW29IJ6dbXLHw==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso2696106e87.2
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 12:26:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFh9jrbEht/l18k3Bu7Tvvg/UscL6mzMJcUL1ydHu+dWiZBv3c4yEUUEp/BRprWDY5mWejG8+s9FL52@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUSxtaoleEUAdyHh6meoUP9slNjvZ4AAlRdfqHoYRICzm/DsmW
+	48GLwQhQE/nnRUlY3bxR6rWC4e5hhhPhpJNAxBs6pabWI/L1ZFMa+yOYhV8+BIPQ0JyWDhgzB3c
+	w4HGnS75XWoHt/P8BTSlwjASYGGwnXLI=
+X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
+ 2adb3069b0e04-5c51836048bmr2052237e87.4.1797279970722; Mon, 14 Dec 2026
+ 12:26:10 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,44 +59,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayBL30oxLQaQpgiw@lizhi-Precision-Tower-5810>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+ <20261213173918.1574091-1-sashal@kernel.org>
+In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 14 Dec 2026 21:25:58 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
+X-Gm-Features: Aa3M54pL6mtZd5kbhpq1xxwhhSwt5JqGtflS5RvFM_qj55bRC36T-EsFWG5Y_rc
+Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Sasha Levin <sashal@kernel.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>, Han Gao <gaohan@iscas.ac.cn>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, Norman Herms <dockseed@proton.me>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	linux-next@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 14/12/2026 15:04:47-0500, Frank Li wrote:
-> On Mon, Dec 14, 2026 at 08:48:38AM +0100, Shulzhenko, Oleksandr wrote:
-> > On 12/11/2026 8:34 PM, Frank Li wrote:
-> > > On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
-> > > > On 12/11/2026, Shulzhenko, Oleksandr wrote:
-> > > > > Hi, would you mind submitting this binding separately?
-> > > >
-> > > > Sure. I'll post it on its own, with Frank's Reviewed-by and the
-> > > > description style fix he asked for, and Cc you. The AST2700 series will
-> > > > then depend on it.
-> > >
-> > > Needn't post it single one if not other person depend on that.
-> > >
-> > > Frank
-> > >
-> >
-> > Hi Frank,
-> >
-> > I would like to submit the patchset for implementing the same properties in
-> > the DW master driver. Since this particular binding was reviewed, and HCI
-> > submission may take more time I asked Billy to submit the binding
-> > separately.
-> >
-> > Would you prefer that the binding remain part of the original HCI patchset,
-> > or is submitting it separately appropriate in this case?
-> 
-> I think alex can handle it this time. Next time, combined in HCI patch set.
-> Alex can take partial if need.
+On Sun, Dec 13, 2026 at 6:39=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+te:
 
-Either are fine, but it is still missing an ack of the DT maintainers.
+> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
+>
+>         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+>                 IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>
+> That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
+> the IRQ registers end up 0x200 too high. It should be:
+>
+>         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+>                hw_bank * IRQ_MEM_SIZE;
 
+Ooops, fixed it up.
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Yours,
+Linus Walleij
