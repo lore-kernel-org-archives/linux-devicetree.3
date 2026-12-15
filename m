@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346900;
-	b=lcFxPKpFfEIqndyuj/E1az/yxIFV7m6LmN2hZNmRlGg/wweAmYS0KGPWnCuYSxkWXutY
-	 cbDfmxEEh1XF02P1hbHe90waYFaLk2NdMkm2cT52rYvgvr0xvu++G8c6OJtH+wCbghk1L
-	 nePwnzzkP/Lt4Nipf18huh3Z9RBebOO67jMF2G58kW3WmW/lDCaVw0xhCmS3ZY+PEyAJ2
-	 L4Tg6CCqwb3MjJlLAsujXVtG8S7yHDenpSJlZHYOpe0jIPwJ+5mbdRoPQ8HhzGEmfeC66
-	 vNKWzQs8Vl18Hxywc3dOG7aVjshn94Nzxz81HcpQ8mB0p7MEoZCtozKhflgFpQUNTmg==
+	t=1797346982;
+	b=jcVAZ2bdlULE657CJptppwvSm09q3yyv2UE1L3zEChGmoDfm6iYkkUWSsHZdSAjyIkr1
+	 527wTBUTzlG8Ojsa6Law+QfBqJ/Ok0SMn+DadGVgulaMH474UpIATfa9QXlbJYYNgjafv
+	 hawTVboy4oTOjfDJ+4RE36kc/zWG6ZnkvhZLV2Yg8WVtfgk/oU78p5Kn9wl9GJ2yV5yMP
+	 YBkY3vHr5KuAIl5iDvvpdsGnnGqE3dXglL9iyl+a4ucjEx303pmYfBOz3XMjJZIQN8GAi
+	 i71H7PUwjY5UodNFYiONrgNyiiKQjz3pljN4/sVPuCeqiKN+PA1D9w8RmudVrWQLwJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346982;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UQW8eIPG0IqD9WfC8hyy+cFNxKFIHDQK1PIUsYUUVTU=;
-	b=rnda2IgCgMnO/SlkFVCa9GpRGy/uuXAohnAB469lI/FI1NAQdCLzZV9kkdzOYdgb+7nR
-	 5YM/RQo1lMw3z2Tsu9OUABUgUGB0RAWhHKKelipKxfXDCD54TRvCbqZvREgyPJzIKhz0P
-	 tnoL0mVS3QJwJHaC5f8PI1EUmwTscc8g+JreWDJepylTzKiHAGL2UMwSR3RiLAVO2dI1F
-	 htEuFeKb/iMMxkhIUXs1qj/L42Siq5QRoprQZHlNBVwX6tk5fbWb+leBx7TgKuyLs/L/4
-	 nS5h7AIhckr/l700aBuL4EFlYKBfGpVBjk0SRyRoc5GFEBSAKM1MkGC5/bqDqDzOVoQ==
+	bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
+	b=cTMCK53aR5JSchZceRZXCtuHlLhtEZcMd2IQbCq9J1PnzM3gEcIdZcoDijJFYbWpruaJ
+	 ZJPH9dr/mKfW+EDL4J95qk8w2o03f69qUNJE2jMokeoq3OBzVSkA4tnmQVYqKRhDp7OvZ
+	 goLTf30QNXuucsi6s017v+B2cciSxrkUzLVVacT4XfVY5mar1lzc8ESqHTQx4NrSNVULq
+	 jiUp9QCd9adK5VfRcNQ7rbIqMDcQqhE7fajURGmQLGgt6416+1gqXGc5+Il5Coq4CDQZF
+	 YSLoosxsKjqqdCwc/DIOPBH6akO0ttqzSx6n2mzEJyMyXctI40slJChgAbmspNsN0PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mQfM1T3E;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bVTKsgu7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j8q5++13;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NyNONrLT;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE17606A321
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:01:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE17606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2910C606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2910C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mQfM1T3E;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bVTKsgu7
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1Aov3191751
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:01:38 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j8q5++13;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NyNONrLT
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1f6G4091060
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:03:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UQW8eIPG0IqD9WfC8hyy+cFNxKFIHDQK1PIUsYUUVTU=; b=mQfM1T3EX5uJSldl
-	y0nLCBSFRopw/HsVMpBS3AbFzIq8FbAZtCh9e7AwDdoSyFqAxRuEOTqewXzQjCSx
-	HrxwDjLmCkLEBLydRlPozNb3alSwboo5CboN/3xnlmwxbqSFRc3an4SMSI4yHSOU
-	C9rt7nYivgwcYqHdKcpeLxtZoUkwzPoRMidyPgjLK1B37Q/NWdq7THv3qiKBakMo
-	Z5J/PMLyruhSmyUp13n1XXxcrtsrcgofKuSVRCIjJApk3q9sSwEOW1elAHr5vooq
-	AfjQ2FMRUfojQ7UVPtw1/xDOU5t8Fg0EGSBcPJ0la7Rk7dcQz6huIhgQt5vAhod0
-	KeV1tA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1yf6-1
+	nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=; b=j8q5++1379I6sIpi
+	rbBm646YYAsIoT4lCZtFtKxK76Fgjj/YN90DYbe14VbuRVBVpXdkeLmZUsQJ9V5Z
+	acU1bDaRj8X/5Q+hB7A0H73TKGT2ZnW5DLguwQHa1DXApgR+XbKDkTmDnWVb6klI
+	2f3/+maqZ+/ta4NSb0OTrm1Ed204B8PF6nE7FCToOmXubsnj2GXlAwVY95KcAD/f
+	L+LCRFCCNDUmbG5sLkt6IkwvIsjJTn7QPhrdQ8V5y75RpoRAbu6HdLXCoxMjVvxq
+	0x6sFXy83ihhERq6hVXUK0h0I6FHFzMdzdtbWsTWMTqDaPUREAiGwRFvTXPz53Tf
+	WQYhGQ==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sbyha-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:01:38 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2ca2a4489so109139137.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:01:37 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:03:00 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0f756c8d0so744515b3a.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:03:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797346897; x=1797951697; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797346980; x=1797951780; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UQW8eIPG0IqD9WfC8hyy+cFNxKFIHDQK1PIUsYUUVTU=;
-        b=bVTKsgu7mpKyKj13Bl2pMznSpRhd1vX+mCHpaq9/qDZ0KIORr75qT+2BHsjMNkpAd7
-         ztv8QARloewBJT419Ae6uPjegZrmE/kXSGeap0lkvKigp7wRVbyseqjfLYvoMKkesaOJ
-         vqCZPH0gnk4pKNdhfmpRgMqnpau7A+sjpB/Cbj7YlIdN2GqNv7koy73km8pS9sSM6Jjj
-         +u/jDm/hAEpKD0HQP6HbX7QAKqyJ7rntnDQZHM6q9jQv5RHVTp+Fdn0GNC54ohXE9B57
-         QLplb1pKC0DrzOhpq50X3AbiWYW58t4YDjudP8bXL1G0x6QS90JjVm9fHKvSUDgY4cgW
-         2dEQ==
+        bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
+        b=NyNONrLTEQAglK4AjGr44L0XgOJhN3/35BGW77ESqCM32FIMxhwd7OuvBT32IiGiBW
+         u2IOftPMucXYW+A2VVEBppfzPJrkCPWlu4VPqn+1XR0NIzja03rn+KHSB3Gx5C3Eno0G
+         l/0KNCul7O8nVkmKk9eSYIBZpzXyWNUUN6/vYBB2aHzZXVlBDGoEPHi4OilpSbAP7NxM
+         UUKFRR5bHui9HNhimYu1CivZ5TY95/hK/MIfBaZDtWN8WtTPQlnwSxPptohFZCf4WEuO
+         eX0ZOGOaNQbR9EXfh86hoHkNjofGH2edi6ve9EVSIqrhi/vuNDA5Z0rue5c3zDKlx2Rp
+         pbMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346897; x=1797951697;
+        d=1e100.net; s=20260707; t=1797346980; x=1797951780;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UQW8eIPG0IqD9WfC8hyy+cFNxKFIHDQK1PIUsYUUVTU=;
-        b=B+CsiHdjMmqZOAE89gTSdVEWLUTgMN55BVa+qA41zFRFGAtC+pq6XwrcInJpN48fWi
-         oX1Ckhki1Q1uIdk7Q9wf+PmcICbLO0xU84pQdCRewHjVkLknTH6NPS14ZrgzX25J6cq1
-         xIT5a/Xjrk2cHdvyJbCDkoKw0oV/2+dY1ByHjaLQyqR3+F7Pd+ry9LRuu0s0m0oS0xTl
-         Q6h8ax5URJZX2Sj08BcTZGYDQ04AgZBHjW/M5Qse+cbPHpMiqamktIrL2g5h1Ow+jFSz
-         xcg/1aeLYozyzvFZVdlPf8Zcr39XcTNo5GPZLfQHDdOv0uwjNG4ZofMmW0cCR4gBNPCz
-         B+zg==
-X-Forwarded-Encrypted: i=1; AL+hErE1rN+s++WhVkfmMfEsACt8vqWxsVt8sUV+RxUEnm/pakCX8nyxHavL4scOZVtxGo+/CjO/ZAaKdZDJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAnyWmvjmI3CNn73ISE/s2adFpKdaJV4v6M08hHl5tDlCAlkTh
-	owXhT48VjnN2isQMZbMAYW7rFB8aLkPfEhZhTPftcFFQGUzesdCZm4pckxx97T/IodcgH/naboo
-	5JSv4crB3T0IWrDsD8pusosk0xZ3uSUqiWcCwg8OURW0qAsMoF0REo6UYL/sLf9Bo
-X-Gm-Gg: AZFdTZfu7PuUvGpyku9b7Zf+eiJDo2bY09O47txAlX9A6Ohr9Vo1hxqK8YhvdqFPo1P
-	VP8Q3vjnQO8OizAk5g84N06wXSV+hEf2n4noGZ9UTiNe8R0EJV8C/14XWtDlXZRTpK0FzgMqvRg
-	vNZe5VoQMR2kwFCTfO9tNu73kXfKv/f6/d00x5Ekr4GdoqBiY9hKRYMrLaEYKH69PiJhqTABp30
-	CzxjPcNG69gs3hZaS01QVzq90aFGvWOIMrwrlgWhPsa4abT5jVaxBIggS+kT1CPZQ1rz6KhclNs
-	IhLgs/ePQJyxyo+WEJK/VggF3CuFrZhZiQP2Y82EHjAjIkf8LpvELV9uNnTx0hn6V3Q897Dy7mP
-	mCHb5eLanPNLMEwcbK91F6DzKgY+sOvc9NMvYFF+HygPPYkZxB1CwVmvPWCZn+DV5j/1zx+jYK8
-	9F/199tkAIIL64aktrBx4zJ9tFO3/RTjJ2nHo=
-X-Received: by 2002:a05:6102:390e:b0:7db:177e:826a with SMTP id ada2fe7eead31-7db8df42fa6mr4605387137.15.1797346896879;
-        Tue, 15 Dec 2026 07:01:36 -0800 (PST)
-X-Received: by 2002:a05:6102:390e:b0:7db:177e:826a with SMTP id ada2fe7eead31-7db8df42fa6mr4605292137.15.1797346896174;
-        Tue, 15 Dec 2026 07:01:36 -0800 (PST)
-Received: from [192.168.10.120] (146725694.box.freepro.com. [130.180.211.218])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm104421795e9.4.2026.12.15.07.01.34
+        bh=nc6dfUphQWtHoj8hBTP9wJ9FOaz8CDhYonZmhnZ2EnA=;
+        b=HYYP7LdiGxmsSh+hPzc3P2U/oy7r09UqEG3rztgHedbEhruCJTHCg1Xy+ylsv9TnyO
+         IbPENm5CmfzKEz+mHeZsFHRWRRMhpNbhiMuhHV2sUiGhU7LDm8EosQNk71BjyQnBRZVT
+         nTff8tN1uSkxegJi1aYNWBffPDt+Wi/VZZp9yEVjhzGYwPmSv/c5/z6qHQPgHesZHrsT
+         QPhUxzj4ooFqEzQw9cLdE3ZSGHvlM1cqIBTtORmfdRBJYuu/6IuL7fWDcRzBkKFPWVyG
+         phXLXkIJJFPl5HfVV+O55J8Op3wxoeb/GOxhGlEc0z4AhYyHQjfOZyQ1uCi7Q4u5kbRN
+         1+4A==
+X-Forwarded-Encrypted: i=1; AL+hErGTUc3Fun4E07DEObUfvnia06hKJPLQUR/WUKj0OqZvRZwzWAYDbhvBc2u6TOUKcvD+I4/9k8f2ZM73@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkn/502U9fZDSG0hrU559qOzxy29Nnf0LKv5XE+/qRoTwxQ3CF
+	0ZxJl9lkMAXYWAmGkaWKXlm7lDHKc/Fpgg2PHnmEcisxpjeyPA+zawTakwKvA2HgOjvULeiHPkr
+	YIkgPoWoZEUc/sfYIhgWB4KuqIyHUvfX1s7dI0wvwSCYIMfGLDU3HYbyc2Z0dthGK
+X-Gm-Gg: AZFdTZe+b+S3z5D9R6kg42ggiiCGd/d60dwpXh0obdKOUwRYL3+t77NouvJ/IRxGKpY
+	kUy8AFJ6KhNuIrv6Y84IhacFCyzStPjxgeKFqNf924Wy8pqjR59a9AFZunlYW23ik1APfiBBMOn
+	4QrrgTn1jxJD6/ccgUSdai+HExneBH6OKPuJB/cgy85wmpzCYfA9CpJo0d9Xy3XVYUWV0FnYTsf
+	ra7u8pFgyCvVTMiPCckO86Q06SPvyaIY7/Bv5HfUPA9CX5Mzjiw7LR1rJWFFMD62m0DBOfoW5SQ
+	0GMHjqppl/eRMBLZupjh7FQNmwkipd/gurmwRsNmsQSso1AsJ451JJL7gLDJWBlC7zyDjN7bLqz
+	AF2K9Od2p29w/+T/eLraGw414VhGbEDCHBrDAqEa1DBWvD3ZJFYlYR0xJjLUI2ZjKy0S4uhLBC7
+	7GHz6jBA==
+X-Received: by 2002:a05:6a00:1d8e:b0:8b7:a925:6f with SMTP id d2e1a72fcca58-8ef3c886104mr1743299b3a.15.1797346979750;
+        Tue, 15 Dec 2026 07:02:59 -0800 (PST)
+X-Received: by 2002:a05:6a00:1d8e:b0:8b7:a925:6f with SMTP id d2e1a72fcca58-8ef3c886104mr1743163b3a.15.1797346977111;
+        Tue, 15 Dec 2026 07:02:57 -0800 (PST)
+Received: from [10.218.37.21] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f03e7d273esm221175b3a.52.2026.12.15.07.02.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:01:35 -0800 (PST)
-Message-ID: <a1d67d77-cc12-4b37-a9ec-c1b73751b7e4@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:01:34 +0100
+        Tue, 15 Dec 2026 07:02:56 -0800 (PST)
+Message-ID: <029226b5-2df3-4b77-81da-0ee5aefdab3d@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 20:32:51 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,153 +118,107 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
-To: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Troels Vognbjerg <hekatombe@gmail.com>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-pm@vger.kernel.org,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
- <ax5K6IAd_gZAVVxU@hekasnap.home.hekalab.eu>
- <d8006251-f784-4a4f-af8d-1a2cb2de83e2@oss.qualcomm.com>
- <7f3d7b5f-e081-47d0-9b53-e9d13dc46d21@oss.qualcomm.com>
+ <ob3igj6zwau4ktbae5sdmxb5b4rx73bdhbafevaeovfd5vs6tc@e7npn6muwroh>
 Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <7f3d7b5f-e081-47d0-9b53-e9d13dc46d21@oss.qualcomm.com>
+From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+In-Reply-To: <ob3igj6zwau4ktbae5sdmxb5b4rx73bdhbafevaeovfd5vs6tc@e7npn6muwroh>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX5uF+MxYf7gO+
- K/M/VhLMUrImrSyJ6cwFNAM6kwDchu7l/NWEnZvebOZGtmoT5+9yI/udtr/p+zHy10O+4fLEaUe
- CVyMaweS8SKc4vdu9lY1MGnmsHEqqb0=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b215652 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=uw/3876vWhRnNVL35W6mqQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXzIEi1WN9iZLy
+ pVQ7+0uausXENQj61tqCVwMqjgvE/Vo3volrDkxeA/+Zb/eCivQAdf+5CV6Lv4/1Ht8xJsOn+1O
+ BCnNIjALwXhirUVj7KvTJWAFbnk/Ie4=
+X-Proofpoint-GUID: SKLKGSYMYEVK-q0Ouw7P85agbehvSzkN
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b2156a4 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=oksX2AK4rizoCuQK20gA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-ORIG-GUID: pWEvSd7T6YISoqeGxLxmEX6IHmgRIVhC
-X-Proofpoint-GUID: pWEvSd7T6YISoqeGxLxmEX6IHmgRIVhC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX7HBZSS6jo6CZ
- nVQdb0z4jp4EY5x/OKlbBvb4/hGOIKHpShg0bWsKthwYpZYoeKi4gzw+FsX10jZll7KLqlDgc02
- QNHNl1wuhCyzArWa7YyZDWNCmuErv4aK5rWQHN4BSY4JsEUFz9Otw1A9XJofnle/HaN9c8A68dH
- aqt2Td6Wd+/4GmhnjCCz9X8LT3To/1ZSDjKpddvllKjIzbowC5HvbvXiB+8029dIvGOxXzYtNF+
- a06xMbgOc/c5ob1C1679NNGCPh5XDgjaQ+8qFKWB+J4cX35R4g84ukZc54L2AQmQxNqEgAK3OS6
- HthJeMEwexDm9BFLl4G77RDVTb935YlxL34tyLllGtd/ALYyc9U00BQ1jA7hodaZt4YDhRYVbRK
- nxAwPKs1Lqx3RUdlcYqOXo8I4uTfZhvFg4Mw0c0ddnQhsT1g5Liltef2Azh0EGOnLjbiJ6Jkv4f
- 5CTBAj9tTQ57Wwy0eqQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KEZy3PHDGEmtLbLSZy4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-ORIG-GUID: SKLKGSYMYEVK-q0Ouw7P85agbehvSzkN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX+wgU4reaaxFp
+ 1ZRh72+voimzSfPnAcOp30yLNAUeUZkuqlu93jL1PRZpqZhAjfsVM11N2XTheUHEscTLdP3hVER
+ rg68QjT7TgE4p+IVRJeC1Nq9WUF+z1w8j278qet1eE80CG9Y+L63+IBBBVLNNeZuSGE9J7aaAqs
+ gu0COg2w3Zfo5gIWkEUdfblyIuWC8bayXMaaNeyptEigckrfbRIKrVPeq2AEZBKEsXiJR8rngEq
+ bAsRIUlLcrGHY9tX7pvAJAyqB76F4VYPCfgUsQ5EQeItD0ATHvZiIWGKy9JNyvSrXF6yMJknw3y
+ Zd+8Z2zf9/NB4UXSALAFaH3oiZW2fCSDC6MBtJhZXkrM19EPOkCMkq2Po26VzZfAasgHuoLuIe+
+ tk/VUlog8JiaKaomtkpg6V4sXVa8+1nPox2PZF8E3nref8C+u9nnCuU7j05V3BVCvKXQxHDOWD8
+ FhbrChPYh6IR43I7qyQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 
+Hi Abel,
 
 
-Le 15/12/2026 à 16:00, Manaf Meethalavalappu Pallikunhi a écrit :
+On 12/14/2026 6:20 PM, Abel Vesa wrote:
+> On 26-12-11 19:48:46, Manaf Meethalavalappu Pallikunhi wrote:
+>> This patch series introduces support for Qualcomm's SPEL (SoC Power
+>> and Electrical Limits) hardware, which provides power monitoring and
+>> limiting capabilities for various power domains in Qualcomm SoCs.
+>>
+>> The SPEL hardware enables:
+>> - Real-time energy consumption monitoring across multiple power domains
+>> - Hardware-enforced power limits with configurable time windows
+>> - Support for up to 4 power limits (PL1-PL4) per domain
+>> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
+>>
+>> The driver integrates with the Linux powercap framework, exposing SPEL
+>> capabilities through standard sysfs interfaces. This allows userspace
+>> applications and thermal management daemons to monitor energy consumption
+>> and configure power limits for optimal power/performance balance.
+>>
+>> This series is based on top of the powercap hierarchy patchset [1], which
+>> is already part of linux-next.
+>>
+>> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
+>>
+>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
 > 
-> Hi
+> Tested on Lenovo ThinkPad T14s Gen 7 (X2 Elite, Mahua, 22A8S0070W), v7.4-rc6 based, SPEL as
+> module. All 13 zones register and read fine; cl2/nsp/mdm/dgpu read 0 as expected on Mahua.
 > 
-> On 12/15/2026 4:46 PM, Daniel Lezcano wrote:
->>
->> Hi Troels,
->>
->> Le 13/12/2026 à 08:57, Troels Vognbjerg a écrit :
->>> On Fri, Dec 11, 2026 at 19:48:46 +0530, Manaf Meethalavalappu 
->>> Pallikunhi wrote:
->>>> This patch series introduces support for Qualcomm's SPEL (SoC Power
->>>> and Electrical Limits) hardware, which provides power monitoring and
->>>> limiting capabilities for various power domains in Qualcomm SoCs.
->>>>
->>>> The SPEL hardware enables:
->>>> - Real-time energy consumption monitoring across multiple power domains
->>>> - Hardware-enforced power limits with configurable time windows
->>>> - Support for up to 4 power limits (PL1-PL4) per domain
->>>> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
->>>>
->>>> The driver integrates with the Linux powercap framework, exposing SPEL
->>>> capabilities through standard sysfs interfaces. This allows userspace
->>>> applications and thermal management daemons to monitor energy 
->>>> consumption
->>>> and configure power limits for optimal power/performance balance.
->>>>
->>>> This series is based on top of the powercap hierarchy patchset [1], 
->>>> which
->>>> is already part of linux-next.
->>>>
->>>> [1] https://lore.kernel.org/all/ 
->>>> cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
->>>>
->>>> Signed-off-by: Manaf Meethalavalappu Pallikunhi 
->>>> <manaf.pallikunhi@oss.qualcomm.com>
->>>
->>> Hi,
->>> I was trying out this patch set on Asus Zenbook A16 laptop (UX3607OA 
->>> - Glymur) and the
->>> wlan power readings seems high to me.
->>> What is covered by the "wlan" power zone?
->>> Are the numbers I am seeing expected?
->>>
->>> Measurements  and calculations:
->>>     # for d in /sys/class/powercap/qcom-spel:*; do printf "%s - %s - 
->>> %d \n" \
->>>     "$(cat $d/name)" "$(date +%s.%N)" "$(cat $d/energy_uj)"; done
->>>     sys - 1797146497.399841265 - 1574556640
->>>     soc - 1797146497.403290791 - 416479492
->>>     cl0 - 1797146497.406641410 - 38297851
->>>     cl1 - 1797146497.409338061 - 128548828
->>>     cl2 - 1797146497.412391228 - 144178710
->>>     igpu - 1797146497.415738461 - 13119140
->>>     nsp - 1797146497.418881837 - 475585
->>>     infra - 1797146497.422992987 - 86732421
->>>     mmcx - 1797146497.425857661 - 5271484
->>>     dram - 1797146497.429378074 - 55445312
->>>     wlan - 1797146497.432394156 - 836980468
->>>     mdm - 1797146497.435532064 - 0
->>>     dgpu - 1797146497.439200864 - 0
->>>     # for d in /sys/class/powercap/qcom-spel:*; do printf "%s - %s - 
->>> %d \n" "$(cat $d/name)" \
->>>     "$(date +%s.%N)" "$(cat $d/energy_uj)"; done
->>>     sys - 1797146508.899871381 - 1931773437
->>>     soc - 1797146508.902295060 - 527566406
->>>     cl0 - 1797146508.904701186 - 40932617
->>>     cl1 - 1797146508.907538777 - 171462890
->>>     cl2 - 1797146508.909714640 - 188040039
->>>     igpu - 1797146508.912117120 - 16180664
->>>     nsp - 1797146508.914704291 - 475585
->>>     infra - 1797146508.917318285 - 104117187
->>>     mmcx - 1797146508.919815611 - 6354492
->>>     dram - 1797146508.921845378 - 68367187
->>>     wlan - 1797146508.923840874 - 1009947265
->>>     mdm - 1797146508.926073561 - 0
->>>     dgpu - 1797146508.928714065 - 0
->>>
->>> Time delta for wlan readings: 11.491 s
->>> Energy delta (uJ) for wlan: 172966797uJ = 172.966797 J
->>> Effect: 172.966797 J / 11.491 s = 15W.
->>> Wifi card: Qualcomm Technologies, Inc QCC2072 Wi-Fi 7(802.11be) 
->>> 320MHz [FastConnect C7700] (rev 01)
->>
->> Actually, the 'wlan' label is misleading because it is a legacy from 
->> the hardware documentation where the register reading the power of 
->> this line is called 'wlan' but it is not the wlan only but also more 
->> M.2 devices, 3v3 connected devices, or anything a SoC integrator wants 
->> to connect to.
->>
->> TBH, I don't like this name given its multi-purpose, I suggest to drop 
->> 'wlan', 'mdm' and 'dgpu'. Keep 'soc' which is 100% correct regarding 
->> what is measures and its purpose vs the powercap framework.
->>
->> Let's add the other nodes after clarifying their purpose in a separate 
->> series while having the base for the SoC power capping.
+> Same wlan observation as Troels/Daniel, idle, Wi-Fi associated @5.5 GHz (10x 1 s averages):
 > 
-> ACK, I will update powercap zones as mentioned in V6.
+> ┌──────┬───────┬─────────┐
+> │      │ AC    │ battery │
+> ├──────┼───────┼─────────┤
+> │ sys  │ 9.7 W │ 6.7 W   │
+> ├──────┼───────┼─────────┤
+> │ soc  │ 2.2 W │ 1.4 W   │
+> ├──────┼───────┼─────────┤
+> │ wlan │ 5.0 W │ 3.4 W   │
+> └──────┴───────┴─────────┘
+> 
+> On battery, qcom-battmgr power_now reports 5.8–6.1 W for the whole laptop (display included),
+> which is less than SPEL's sys alone, so the wlan (and sys) energy looks overestimated rather
+> than real WCN785x consumption.
+> 
+> Also: max_energy_range_uj reads -1 on all zones, and reading wlan's constraint_0_power_limit_uw
+> returns -ENODATA.
 
-Thanks !
+Thanks for testing it, looks like these issues are in older version of 
+series. It is already fixed in V5.
+
+Thanks,
+Manaf
+
+> 
+> Tested-by: Abel Vesa abel.vesa@oss.qualcomm.com # ThinkPad T14s Gen 7
+
