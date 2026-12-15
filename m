@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342391;
-	b=qV4L85HPhPhGDT70GZAQF/EXuR/phYzbQsUARzwP+ZWEfwwD6Cu04hdX7AwbMFGK2pTJ
-	 myv1CxQdDHFVPc54fA/4r0UFEGb3keffR3frfrL1tDvql4pJJEmkaQGf82s8Ovc0Bs58P
-	 8OzAbLsZacasVhHiFnRthAmepp2AZ60tAKSyjLsnkOIVxeDcRszTyjcS9U3CpwPniBh1y
-	 EyFc2w4kPI+eaIIY6/WJ7oYqUqvXJ/W0undma0s9/NVIt18r6W/KO0DgDYWvZEI6sWwF8
-	 ZhnzbB/nNKpQER6KqscTf1CPorJ+8E5YzqSeL1WgA5ntF1Ne8xsuhgFGmqx2sS2nOfA==
+	t=1797342554;
+	b=GIYFodApTq5SZIUHLL/YEGuZ8gfhgVrH5u6o9kblkIL9HXVofrtw6HzcuGkWmkiiV8Ux
+	 0kA0XiEQVAFYJIvu8lU9kGlOjk6uPZ5pDRHdiYiU7TC536YxDpXD41OdIlVsoZ8y3yJ9L
+	 A6DHlMGj8WFXo0OzlJIsSna4j3gpKsY7E2lSsugzC3itotrD7FEMwbxN33eSDpf1T7K60
+	 qfLIGxdTuK8TWjGDNpvmMKWFc3mdRGL7gdFLs8qL4cjxM7oIVvQwDuPSVIWqGPpR5/AXH
+	 EGSmQv2e5YJQQ6RJ9G0fdDrPLIhCThyr9atFL/bI8NtFl78wcTbsESldlwXnR/uV9eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342554;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vsF/HdtsBb3fK33fYaDb8vQuOLgnx+oL2A6G130N8CY=;
-	b=QklNjNnhrXqZC3pSrdj6rHwrgpgjDyVTolUmjdUOjXlP0GE3njC024mc0o2nMH9ON1AA
-	 QDQgvnJzq0gIRwwip+wLc1xJuYQSEXPXNSfWoIx1i/enrRtYezLpuZACeMijC0QeugiMt
-	 16YWittIIHGy+wwKMl488tNaoI5Ta09yZZTQHWRTH4IgMy/4HM0Q3kV5SwXEcWwxw2sVt
-	 W+PIczMb/w3AtXn87IRujF36TpcaN9WW5a00XTDZs4EOzEgYvA+yvZN1GEwT0faboiYu0
-	 W6S/anXpxMNnTuqqY23ey6BPwHw2zuiiI+NTb0aq7BFD/3fQtIJjlanys577kbVS2PA==
+	bh=SawT8H2KBhWonvgbQswq4YblCfuKJIRwqSIYQYLFuG8=;
+	b=3GCSvheKhflWiq4TalqNsW1GrHtdgS1Gw4J5/fciXy10tFMZvQZVpL2E3Hfdtze0t1H5
+	 JO3vuAXVCPIU1nPcxw8ODMwQzvpxoFpmelHyXpYHYv6BcJB5LY37TbJLd6W37e2xaAwH9
+	 vdFC90z4jUegn85bjBQ01GPzkKpeJKBEQ7iV31yZNg/wnGKonn5/JRFlaX8XAmwYI0Z5h
+	 oa7VpkLrZjo6lqQ5zxBynTrZ5Wk5F0aRWost+dfO7Nued2JrTuTCY2mCRkDzeqbn1omWs
+	 /VCfxe44HC4XyPshIbpncBt4lVxC3F9xPhlQIuA0Bmjta+nV6bUKf97C8yco3AsGIoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+DH0hbu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S17/7f+w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EAE606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CD5606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+DH0hbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A17F1F01564;
-	Tue, 15 Dec 2026 13:46:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S17/7f+w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2FD11F00936;
+	Tue, 15 Dec 2026 13:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342390;
-	bh=vsF/HdtsBb3fK33fYaDb8vQuOLgnx+oL2A6G130N8CY=;
+	s=k20260515; t=1797342554;
+	bh=SawT8H2KBhWonvgbQswq4YblCfuKJIRwqSIYQYLFuG8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R+DH0hbuLNkjyyns2vLd7iwTafOaso3u5Ec/K+Oo36HqLMuzrAGR6xhvaa9ivUcsT
-	 9TNCwmjuMKYt6DLJ9Q0ZkDp6zTaIGh+eJS/tfMRtyhK115qX0pW5uBe8RFDI4cHB1Q
-	 AzIS4kG4hUNT+e6hbHXiBYlrcyQj+iuQpdxF0AoPQY1lJmHQfZDT6mx4vGLwmPCcak
-	 CAErvOCojWgzf9fQ+zfyj+/q76T+qfGUI6a2okSPXBXTAtDVFbI8okPs/oZyD21oAx
-	 hQOkQNRgH2m9Xr/sPhllW/BXD2JrFtneqV6fJrvzVrWpWwHfJddOvIFlhGEY24uCST
-	 iqLLRBJRDbGrA==
-Message-ID: <sashiko-outbox-270717@kernel.org>
+	b=S17/7f+wxAGlph4lolmoS8Ig0yI8akpjLt3fIf+RN8Vy0fLYLktQxYXT1VyQ8Fr4o
+	 KL+tunX3beF47+33sDhmJ+20LWsAhRPKwewsWsNzp3eGketQR6XQjF0dP2OcHJ71IN
+	 Cpb3qb/43H8lA9Ri7aZ/tpKT1wxJTIshvKpT6Y0AQkvgZZPnSD+B9Id26bj+Q8C4Sb
+	 8dfVQBax6KrdG3aLqMAb3oad7fUjEgofe6VNGe0H3kgm9yrwpYQUnBlKuthMhsfw3y
+	 B/YgWDpik80CK9ryel9LHiObSrft4/n59lxgXa3rHHVMgzU91Nk08SLVO5SSTicAw0
+	 t/F1z7Wl3aR8A==
+Message-ID: <sashiko-outbox-270719@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/23] media: mali-c720: Add register access helpers
- and hardware identification
+Subject: Re: [PATCH v2 20/23] media: uapi: Add parameter structs to
+ mali-c720-config.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-4-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-20-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
- <20261215-b4-initial-upstream-candidate-v2-4-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-20-b8bde344bd84@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,83 +61,182 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:46:30 +0000
+Date: Tue, 15 Dec 2026 13:49:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] media: mali-c720: inconsistent mali_c720_write_raw() signature
-  and semantics
-- [Low] media: mali-c720: redundant shift field duplicates
-  field_get()/field_prep()
+- [Medium] media: uapi: MALI_C720_PARAM_BLOCK_MAX breaks extensible enum
+  ABI
+- [Medium] media: uapi: decompander enable field overlaps v4l2_isp
+  header.flags
+- [Medium] media: uapi: inverted Square-A black level ranges in
+  params_square
+- [Low] media: uapi: missing kernel-doc on mali_c720_params_*_mask enums
 --
 
-commit 1ee60e21cb1568a50eaf8d477de079959e5ee904
+commit 4955f5e10c0f5376e70312b49c8a413fd5e30b61
 Author: Anthony McGivern <Anthony.McGivern@arm.com>
 
-media: mali-c720: Add register access helpers and hardware identification
+media: uapi: Add parameter structs to mali-c720-config.h
 
-This commit adds register-field and indexed-group definitions, MMIO and
-in-memory context register access helpers, and hardware identification
-and register-map selection for the Mali-C720 ISP.
+This commit adds the UAPI parameter block structures and the
+V4L2_CID_MALI_C720_PARAM_CAPABILITIES control ID for the Mali-C720 ISP.
 
-> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-register-acce=
-ss.c b/drivers/media/platform/arm/mali-c720/mali-c720-register-access.c
-> new file mode 100644
-> index 0000000000000..a7df7761be8cd
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-register-access.c
-> @@ -0,0 +1,205 @@
+> diff --git a/include/uapi/linux/media/arm/mali-c720-config.h b/include/ua=
+pi/linux/media/arm/mali-c720-config.h
+> index e66fcb1127ee5..8ce9d4aca6b2f 100644
+> --- a/include/uapi/linux/media/arm/mali-c720-config.h
+> +++ b/include/uapi/linux/media/arm/mali-c720-config.h
 
 [ ... ]
 
-> +void mali_c720_write_raw(struct mali_c720 *mali_c720, const struct mali_=
-c720_reg_field *field,
-> +			 u32 val)
-> +{
-> +	mali_c720_write_reg_raw(mali_c720, field->offset, val);
-> +}
-
-[Severity: Low]
-Should mali_c720_write_raw() take a u32 addr instead of a reg_field
-pointer?
-
-Every other raw accessor (mali_c720_read_raw(), mali_c720_ctx_read_raw(),
-and mali_c720_ctx_write_raw()) takes a u32 addr, while this helper ignores
-field->mask and field->shift and writes the full 32-bit word.  A caller
-passing a sub-register field would silently overwrite sibling bitfields.
-
-Exposing the u32 addr version directly (with mali_c720_reg_addr() at call
-sites) would keep the raw API symmetric.
+> @@ -180,6 +182,563 @@ struct mali_c720_stats_histogram {
 
 [ ... ]
 
-> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-registers.h b=
-/drivers/media/platform/arm/mali-c720/mali-c720-registers.h
-> new file mode 100644
-> index 0000000000000..c1697d19b2290
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-registers.h
-> @@ -0,0 +1,84 @@
-
-[ ... ]
-
-> +struct mali_c720_reg_field {
-> +	u32 offset;
-> +	u32 mask;
-> +	u8 shift;
+> +enum mali_c720_param_block_type {
+> +	MALI_C720_PARAM_BLOCK_DIGITAL_GAIN_INP,
+> +	MALI_C720_PARAM_BLOCK_HISTOGRAM_INP,
+> +	MALI_C720_PARAM_BLOCK_AWB_GAINS_HV,
+> +	MALI_C720_PARAM_BLOCK_HISTOGRAM_HV,
+> +	MALI_C720_PARAM_BLOCK_HISTOGRAM_HV_IRIDIX,
+> +	MALI_C720_PARAM_BLOCK_COLOR_STATS_HV,
+> +	MALI_C720_PARAM_BLOCK_BLACK_LEVEL_HV,
+> +	MALI_C720_PARAM_BLOCK_SQRT_INP,
+> +	MALI_C720_PARAM_BLOCK_SQUARE_A_HV,
+> +	MALI_C720_PARAM_BLOCK_SQUARE_B_HV,
+> +	MALI_C720_PARAM_BLOCK_SQRT_HV,
+> +	MALI_C720_PARAM_BLOCK_DECOMPANDER_INP,
+> +	MALI_C720_PARAM_BLOCK_MAX,
 > +};
 
+[Severity: Medium]
+Should MALI_C720_PARAM_BLOCK_MAX be kept out of this UAPI enum?
+
+Its numeric value will shift whenever new ISP parameter blocks are appended,
+breaking userspace that sizes buffers or bounds-checks against it.  Userspa=
+ce
+already discovers supported blocks via V4L2_CID_MALI_C720_PARAM_CAPABILITIE=
+S.
+
+Sibling V4L2 ISP UAPI headers such as mali-c55-config.h and rppx1-config.h
+omit _MAX sentinels from their block-type enums; any driver-internal count
+belongs in a private header.
+
+[ ... ]
+
+> +enum mali_c720_params_digital_gain_mask {
+> +	MALI_C720_PARAMS_DIGITAL_GAIN_MASK_GAIN,
+> +	MALI_C720_PARAMS_DIGITAL_GAIN_MASK_OFFSET,
+> +};
+> +
+> +/**
+> + * struct mali_c720_params_digital_gain - Digital gain settings
+> + *
+> + * This struct configures the digital gain and a common black level for =
+all
+> + * color channels.
+> + *
+> + * Set header.type to the target from &enum mali_c720_param_block_type.
+> + * See &enum mali_c720_params_digital_gain_mask for the @updated_mask bi=
+t positions.
+
 [Severity: Low]
-Is the shift member needed in struct mali_c720_reg_field?
+Should all seven mali_c720_params_*_mask enums have kernel-doc comments?
 
-linux/bitfield.h provides runtime field_get() and field_prep() for
-non-constant masks, and mali-c720-id.c already uses field_get() directly
-on field->mask.
+All eight parameter structs cross-reference them with &enum, and
+Documentation/userspace-api/media/v4l/metafmt-arm-mali-c720.rst pulls this
+header into Sphinx via kernel-doc.  Without kernel-doc on the enums, those
+references become unresolved :c:type: targets in nitpicky media doc builds.
 
-Storing a separate u8 shift pads every static descriptor from 8 to 12
-bytes, duplicates bitfield packing in mali-c720-register-access.c, and
-risks mask/shift mismatches as new hardware revisions are added.
+The updated_mask bit positions are also omitted from the generated UAPI doc=
+s,
+including enum mali_c720_params_square_sqrt_mask where BL_IN and BL_OUT map
+differently to black_level_linear and black_level_sqrt across the sqrt and
+square structs.
+
+[ ... ]
+
+> + * @black_level_linear: Output black level, [0..4095] for Square-A or
+> + *                      [0..16777215] for Square-B
+> + * @black_level_sqrt: Input black level, [0..16777215] for Square-A or
+> + *                    [0..4095] for Square-B
+> + * @normalization: Normalization coefficient applied after squaring,
+> + *                 in Q1.16 format [0..131071]; 65536 =3D 1.0
+> + * @reserved: Reserved; set to zero
+> + */
+> +struct mali_c720_params_square {
+> +	struct v4l2_isp_block_header header;
+> +	__u64 updated_mask;
+> +	__u32 black_level_linear;
+> +	__u32 black_level_sqrt;
+> +	__u32 normalization;
+> +	__u8 reserved[4];
+> +};
+
+[Severity: Medium]
+Are the Square-A black level ranges inverted here?
+
+Every other sqrt/square module in the driver uses 24-bit linear and 12-bit
+square-root black levels, and Square-A converts HV square-root Bayer back to
+the 24-bit linear stream fed to square_root_b.  Yet square_a swaps the two
+register masks relative to square_b:
+
+drivers/media/platform/arm/mali-c720/mali-c720-registers-modules.c:
+static const struct mali_c720_square_regs square_a =3D {
+	.black_level_in =3D { .offset =3D 0x0, .mask =3D GENMASK(23, 0), .shift =
+=3D 0 },
+	.black_level_out =3D { .offset =3D 0x4, .mask =3D GENMASK(11, 0), .shift =
+=3D 0 },
+	...
+};
+
+static const struct mali_c720_square_regs square_b =3D {
+	.black_level_in =3D { .offset =3D 0x0, .mask =3D GENMASK(11, 0), .shift =
+=3D 0 },
+	.black_level_out =3D { .offset =3D 0x4, .mask =3D GENMASK(23, 0), .shift =
+=3D 0 },
+	...
+};
+
+If Square-A hardware actually matches Square-B (12-bit sqrt input and 24-bit
+linear output), this locks the wrong ranges into the UAPI and causes the
+driver to truncate valid Square-A output black levels above 4095.
+
+[ ... ]
+
+> + * @header: The generic V4L2 ISP block header
+> + * @updated_mask: Mask of configuration fields to update
+> + * @enable: Enable decompanding: 0 =3D bypass, 1 =3D enabled
+> + * @reserved: Reserved; set to zero
+> + * @lut_x: 33 input pixel intensities, unsigned 24-bit [0..16777215]
+> + * @lut_y: 33 corresponding output pixel intensities, using the encoding=
+ above
+> + */
+> +struct mali_c720_params_decompander {
+> +	struct v4l2_isp_block_header header;
+> +	__u64 updated_mask;
+> +	__u8 enable;
+> +	__u8 reserved[7];
+> +	__u32 lut_x[MALI_C720_NUM_DECOMPANDER_LUT_ELEMENTS];
+> +	__u32 lut_y[MALI_C720_NUM_DECOMPANDER_LUT_ELEMENTS];
+> +};
+
+[Severity: Medium]
+Does the payload enable field here overlap with v4l2_isp_block_header.flags?
+
+Unlike every other processing block in this header,
+mali_c720_params_decompander exposes its own enable/bypass field alongside
+V4L2_ISP_PARAMS_FL_BLOCK_ENABLE and V4L2_ISP_PARAMS_FL_BLOCK_DISABLE, witho=
+ut
+defining how the two interact.
+
+Because mali_c720_alloc_context() initializes pipeline->bypass_inp_decompan=
+der
+to 1, setting enable =3D 1 without V4L2_ISP_PARAMS_FL_BLOCK_ENABLE silently
+leaves decompanding bypassed.  Should enable be dropped in favor of
+header.flags, or their interaction be explicitly specified?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
--upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D4
+-upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D20
