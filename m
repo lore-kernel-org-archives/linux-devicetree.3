@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332713;
-	b=Q0nX1c7wMJs8nSLWxoOughGCbBT0TsSQRR6cKfzT/Yy/pXCsnooBElsrchPTdRqlaEFp
-	 JyOgQHlRGfXXMSEkAGEIUXfduAQC2ZPf9uoKSeV8jA0mv5/7JqVl8ajdcjioLIQw5lZAo
-	 p0y6vbF3jay20FJNzD1hkS0haChbfSVpaTkwepW/PXf0EY2o7vVTisKrIDUKAQYckKD/X
-	 i8noL9mmUpafCH2p6Kb0Z3iVUzQDZzFv5Gvc1d9ZJPVvqUMRAPknfFy01bhsmopYVPlXP
-	 RlGNOTz8r38UlsBWAIEQ0df3dmYDRLFiJNKJTT1PwP760SIDIXUX4/mHeiAMQHVg3hQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332713;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b40tq4Rd4Hc3owg4EpcIxHVWwKUwiCH/IajP7INv0tI=;
-	b=p05VHuwQzz/ddS8LxUg8WPfK1t1mUZ1HTd3YmjMQ+Pt9/I+wA/dHyuN76JMDpN2xz5NR
-	 S5WlQpEoOx4o0aT9bOc6R/hx8WVpGTlqPsKnBD7RxgJaJ+E7KW4udi3jv8GyVeV/G375o
-	 Jwxoz59pU4C0/HsxMraOX8lJyhw/360552znV+yoJx5HnzqBWiXHQ+t7+DiJPCqx+rHgs
-	 DZDpJGi+h4eJ7E8QWOIrThRa9w09voohlO/PA3KLg8oZJlFmgZQr6BWWaG7t+44K9cmAv
-	 YI8Zj57eIUR9NJ39Lkial8P1MXSOxTZtuTzLhjaSVsML7iG1ZANJg8c+r3ymJ6MrMcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSAfRGsi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797332721;
+	b=r0oEJ17QmtJggllrBB5qbqyNGWB5617bQTU/N3JTOMgGsMXiiFcPKY9gIQ9CX/kS9W97
+	 yYbU52fBDM2N0YaWZQVGeA2SBBF7YXoIWaag1Hj9wQEKuU4jxH4E4Jch4TcOBGcdO5kAB
+	 NM73qYObSLZgp3y2Arx0nXy2kNZ0Xo8arMygzEhmqeQQAvbUk9ailTNJD7pIMduND16e0
+	 sUy6NCxwr/ZQqVUrMD+pn0WD9AzlOAQtMw9R8l6E2iYDQuvxOAnFCj4zOWAbiYT8NJWFK
+	 5BhklUG1tJzVuaMgh22gXQfMCb/o/PnKIhjKwibcLCfj8VleeRVaLvMAAEoUp1qPXoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=OV9LVEnQoQWuYHX85D1Ml0kV+W+Pzu6UpBBcB4TglUQ=;
+	b=PCYVnYLGf2Acu1g2M33J7dthYSyeHhwHixWCFzeC6eEgWjPk0SfppNwo7PPOPrSg9cKa
+	 2hh+rbI7hBMlzpT0dofd4shWgMACbA75WwD2GTFMHO+ywyGj2jwCHvBcSX+hb0Sr+HusU
+	 Kl06voBvUQdrSQ7UGCKWFqlF29XNEBUr1tVsIHjSTS1mV04g0SqZ/qIerL00GEjgtlzuA
+	 6fpxLeBNXb70cPSy8WRrn0oqYsAJMkHTTNvUax7GkGTokBa2hnvzEwwhM+21MzOSt9ycr
+	 vz0RUA15bFBy8Ln+o5PgOT503npcRDIeA/Xa13VcNKl/ndIdwu8GdBgdHCF50wo25sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IgV7nCcs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD721606A69C
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:05:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1540606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1540606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSAfRGsi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD031F0156C;
-	Tue, 15 Dec 2026 11:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332713;
-	bh=b40tq4Rd4Hc3owg4EpcIxHVWwKUwiCH/IajP7INv0tI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XSAfRGsiCufDPmIwul1//tbvKpAZDdtiHCHAH0VKn54+c526XGKB/m6k0gDVc7+uM
-	 lW37eRzqGtdxkiItaYIe+Rs7/2YNh5/6EMiCPnmBVTw0vOPTI16JXefed7K0lpd0Nq
-	 GqZXiB1woT1T26QI/BZ5RMkcZ+Fvz6hj2n619jnW3FJnMiIVK0l03WZjvPDMJBTHp8
-	 5qw8D3fyOA6B4697ua9NWfTVKLVrOCitDUKeMSgEvH/1bK73NODZimr8+/l+ob7C3u
-	 azlA0Vto5kzkLfJsVYx8+BMeEOWoEp9kMLI4/xrkBE8zMy6CZLOqiudOaieOrbm5S0
-	 Xqy/fKRytHlRg==
-Message-ID: <sashiko-outbox-270453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/15] accel: rocket: Keep GEM buffer pages below 4 GiB
- on 32-bit NPU SoCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215104332.1959585-14-midgy971@gmail.com>
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-14-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IgV7nCcs
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f05bc71e01so3796345ad.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 03:05:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797332720; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MAy5+wzM6fHpSjNIKXJYfwpXU+i5KIfRdou1y1VwuPfGKQ8i44o4jF70vHrsxNYyT9
+         L7WahtjfaQYDdSUNx4X/8olVyfEYVdOB0awx0V/H0B2LAOcfUYdlLWnH2L99F5KoZPga
+         BGzLYIbae+yHBxgZ08jPNjpucjmlu7F02Bpb3H8FqngX9nK4zMsxKhXkDTTaU80Fsf4H
+         1p+IkVJEK8q0vp7IIaw5kse2YW8izZaaukaAuNW81FROoxdMLE5nDWohH6kTADbxrmpn
+         eIg4OcwP/Qf2XbP4NGokgFB2PEmdtRMg1IuEIQ8xFZS4ZLTH9uBVWqBp3Vhx1OaGz2jl
+         H4Kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=OV9LVEnQoQWuYHX85D1Ml0kV+W+Pzu6UpBBcB4TglUQ=;
+        fh=LRxfAkPp9Ga4/uRgONrFG3yqZ9WpO+0Z7rQEx3ujnVc=;
+        b=rdFyY0oNzYimLri724V1CT4hNk+WiLbDyjIAQ446zuKgYMt7Us9QsvDz9s5iIi2VcB
+         1pHrGcfK1OhrqeZasgMnGRAmSOABt1dCqFSuS38EWkxK32HGbusP33hl12izcZYUxJEo
+         mVWNp4wx0laUMpO7PCqzNPyRZPSTdv9XzTphLrD/DRAIuGYXOnHrSFx4hYNOyEVLJydW
+         KiCjAWHaVKoI4BqwQRLoUB2G890iWevQ118p4KIeVTmKshCGTC4appqLFwK5OOQs4uO4
+         wsXRgz3Pbog2raP64ksNAy0qA/4zBqFnLay/tHLJSZWRydSIboFVAAV6PfL3ENR8vE7b
+         3z9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797332720; x=1797937520; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OV9LVEnQoQWuYHX85D1Ml0kV+W+Pzu6UpBBcB4TglUQ=;
+        b=IgV7nCcsE3iSi8DxkQG5RSpS09jSy05xnJEZqcuTCTdK8Bf2T8G8UUs71xxw123aUz
+         FxPIlWm+S2lq4dMidHanxiaW9wELuEjRVf3tKVj4QoA6QL0WI/q1w0w/3WgS2q9g8gj7
+         kEeYF8EHMrLi3Sr4/qrk54N82litINjek3GUnC4hatOpkUZnjyXP4+pHN1q2fT9MT6wB
+         k127Sh823nuvl0oIT4Od1nkECRK0ubxQYVnrlwmYf8ic8vE7rQaarVwYYMIwK7eKJPOt
+         /csqp+QSsL/7lHmFV60RAEZXtSgsEjvYlZuWYStlX8Q7jIl/oxkQU+4TS6YlSegh2yXx
+         Pp3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797332720; x=1797937520;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OV9LVEnQoQWuYHX85D1Ml0kV+W+Pzu6UpBBcB4TglUQ=;
+        b=NmUugmc0HZ2LHN/n2w9QE4fC8mwjNAg/6BqIUifyXscvGXqvvmqghdlRYPv1Lv6SKG
+         +TbNlUyK162JFjlpIA3qPUvsbduPIKMWkJPAZJIxjxnpnr9y7kh6hpEJMXwrACKafUj0
+         by/cF7l4/apcnJx3EUtxwB1VMWYpeyFtDMpB12e5uglPPG1fF/k/VJ+KyRKkpgXYpD6c
+         Ke9m3W2/S4uZDb6ajItEg6teDn15NNQrFFMg7q8+o7rZg4EGTJw0vLjQc8Yc1KHLpSVV
+         ssmhmNEf49OYOQmsVGP3HfeHpYd4a8BRDPmWIitfgai3UJVfVXVKq9ckv25BR5dBavu8
+         Cr1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHY8edCAworJ/y8VMcEK+o9X8TGLxG0nz7vkwKb02PZhyQaLiXY9+h5Ys2/uAx8XYJmPy1MLcDx8E58@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTJdudoBaZx+en3pZKOF14rlb+F6acSSaSPn5DV3QhgbRDQ+8+
+	0M1v9SqZ6oLXhe4hvKiM6ukMdKrFkmJkECQoh7z4GM7b8GvBDQSrrKEEmbHmkzBAfjUsizGCGCy
+	OQ4epcvMJjzvUA41m8tNRy+72dcyRDeONtaZ6KpGwyA==
+X-Gm-Gg: AZFdTZehSvY0GA5FYfQ2Zh4DfSMKRHWTf8HyilRjGhX4T63hHd8agh5Bgkx5N4WUP2o
+	d+9UzQbW4AnxTq7ujhJ7Lf/qzTC6PKlNIlinIEFOwXFK6vBIoVFUrkXUFQwPb0ejvF9q1e8hAQj
+	X61rsb8Rsp82FIMLjeMmHvIHgQQfIDQfpLCsE8tSqQikbiHqtpecgIrXHWWffdJiw9lmFkLxLqP
+	4akybfalX5qftHtzOs2OlBrBAbRbwbLCIf3Q9Cq9sYQnLsghCnhhgR+SiNuWP5MZt0lvI/wCXG1
+	b7OFIw1jNfyFuop4c0T9A1nyq6voukmIliadt2IO+vOj3rE5GLjRnjOPqTsuutNtZYuq+4tgnfQ
+	YVCUlb1nYbJuZd2YdB1+J9P0IALfqQlAqZQrfqDchHIXYYDoMv5Ddq/32
+X-Received: by 2002:a17:902:da86:b0:2e2:d09f:d770 with SMTP id
+ d9443c01a7336-2f4a92cf467mr82361575ad.26.1797332720264; Tue, 15 Dec 2026
+ 03:05:20 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,117 +103,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:05:12 +0000
+References: <20261117-mt8196-smmu-wrapper-v1-0-229f04d9f693@baylibre.com>
+ <20261117-mt8196-smmu-wrapper-v1-2-229f04d9f693@baylibre.com> <87pkvlovl5.ffs@fw13>
+In-Reply-To: <87pkvlovl5.ffs@fw13>
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Date: Tue, 15 Dec 2026 12:05:09 +0100
+X-Gm-Features: Aa3M54qx6g0D-TiSEE50J3VGtW9JhUz_0kk3h1FVu5-svJNqwBhSUZhmILWrkvU
+Message-ID: <CAFGrd9rpU+HN4V9jQ1ZM4yCJt-X_ewMWsOuvvPMqJcz7CCgjJA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] irqchip: Add MediaTek SMMU wrapper driver
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Radu Rendec <radu@rendec.net>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] accel/rocket: UAF of devm rdev->cores in
-  rocket_ioctl_create_bo() on unbind
-- [Medium] accel/rocket: NULL deref of cores[0].soc_data in
-  rocket_ioctl_create_bo()
-- [Medium] accel/rocket: GFP_DMA32 falls back to ZONE_NORMAL when
-  ZONE_DMA32 disabled
---
+Hi Thomas,
 
-commit b35436c401606be0d854cc430b440a983654621e
-Author: Midgy BALON <midgy971@gmail.com>
+On Tue, Dec 01 2026 at 16:43, Thomas Gleixner wrote:
+> On Tue, Nov 17 2026 at 17:31, Alexandre Mergnat wrote:
+>> +config MTK_SMMU_WP
+[...]
+> Please put this next to the existing MTK entry.
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+Done for v2.
 
-This commit restricts GEM shmem page allocations to GFP_DMA32 in
-rocket_ioctl_create_bo() when the SoC's dma_bits is at most 32, keeping
-backing pages below 4 GiB for 32-bit NPU AXI masters such as RK3568.
+>> +static const struct irq_chip mtk_smmu_wp_chip = {
+>> +    .name           = "mtk-smmu-wp",
+>> +    .irq_ack        = mtk_smmu_wp_irq_ack,
+>> +};
+>
+> How are interrupts in this domain masked?
 
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 8f802df3e0f14..3a81ebf09765c 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
+They are not. The wrapper has no known mask or enable register: the
+interrupt handler of the MediaTek downstream driver only uses the
+status, ack and ack counter registers.
 
-[ ... ]
+The sources are latched edges, so the driver relies on handle_edge_irq():
+a source firing while disabled is acked and marked pending, then resent
+on enable. I do not see another way to handle it, but I am open to
+any suggestion.
 
-> @@ -72,6 +74,21 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
-d *data, struct drm_file *
->  	if (IS_ERR(shmem_obj))
->  		return PTR_ERR(shmem_obj);
-> =20
-> +	/*
-> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
-> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
-> +	 * the NPU fetches them through the IOMMU and truncates addresses
-> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
-> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.
-> +	 */
-> +	if (to_rocket_device(dev)->cores[0].soc_data->dma_bits <=3D 32) {
+>> +    chained_irq_enter(chip, desc);
+>
+>       guard_chained_irq()
 
-[Severity: Medium]
-Can cores[0].soc_data be NULL here during initial probe?
+Done for v2.
 
-rocket_device_init() allocates a zeroed rdev->cores array and calls
-drm_dev_register() before rocket_core_init() assigns cores[0].soc_data.
-rocket_probe() also sets cores[0].dev and increments rdev->num_cores
-before calling rocket_core_init().
-
-In that window, rocket_open() can succeed (drm_sched_entity_init() only
-warns and still returns 0 when the scheduler is uninitialized) and a
-subsequent DRM_IOCTL_ROCKET_CREATE_BO dereferences NULL:
-
-CPU0                                 CPU1
-rocket_probe()
-  rocket_device_init()
-    rdev->cores =3D devm_kzalloc_objs(...)
-    drm_dev_register()
-  rdev->cores[0].dev =3D &pdev->dev
-  rdev->num_cores++
-                                     rocket_open() -> returns 0
-                                     rocket_ioctl_create_bo()
-                                       cores[0].soc_data->dma_bits
-                                         <-- NULL pointer dereference
-  rocket_core_init()
-    core->soc_data =3D ...
-
-Storing soc_data or dma_bits directly on struct rocket_device in
-rocket_device_init() before drm_dev_register() would avoid this race.
-
-[Severity: High]
-Can rdev->cores[0] be a use-after-free if the driver is unbound while an
-fd is still open?
-
-rdev stays alive via drm_device refcounting while any drm_file is open,
-but rdev->cores is devm-allocated and freed by devres_release_group() in
-rocket_remove() when the last core is removed.
-
-Because rocket_device_fini() calls drm_dev_unregister() instead of
-drm_dev_unplug(), drm_ioctl() keeps allowing DRM_IOCTL_ROCKET_CREATE_BO
-on existing open fds, causing a use-after-free read of rdev->cores[0].
-
-Storing soc_data or dma_bits in struct rocket_device would tie its
-lifetime to drm_device refcounting.
-
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +
-> +		mapping_set_gfp_mask(mapping,
-> +			(mapping_gfp_mask(mapping) &
-> +			 ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DMA32);
-> +	}
-
-[Severity: Medium]
-Does GFP_DMA32 still keep pages below 4 GiB when CONFIG_ZONE_DMA32 is
-disabled?
-
-DRM_ACCEL_ROCKET does not depend on ZONE_DMA32, and arm64 allows
-disabling CONFIG_ZONE_DMA32 under CONFIG_EXPERT.  Without
-CONFIG_ZONE_DMA32, OPT_ZONE_DMA32 resolves to ZONE_NORMAL, so
-shmem_read_folio_gfp() can return pages above 4 GiB.
-
-drm_gem_get_pages() then hits BUG_ON(mapping_gfp_constraint(mapping,
-__GFP_DMA32) && (folio_pfn(folio) >=3D 0x00100000UL)) and panics on 4 KiB
-pages, while 16 KiB or 64 KiB pages above 4 GiB bypass the check and get
-truncated by the 32-bit NPU AXI master.
-
-Should DRM_ACCEL_ROCKET depend on ZONE_DMA32, or fall back to GFP_DMA
-when CONFIG_ZONE_DMA32 is disabled?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
-585-1-midgy971@gmail.com?part=3D13
+Thanks,
+Alexandre
