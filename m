@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341783;
-	b=Fb71U0scX+043wm49sb5r3ln68M+uPI1el8LbB5CF+/UqGSr/9giHnV7pQz0d+Er47to
-	 fs3xBxFDiP5u1s0q7bnbmzHA6Pfe8U8eUO/VzbJnjZmsv/AXCyfJJVxfeoXD/7ZZDGUg3
-	 NuNto2EtWYnk5TLqYrzjiYSfg6ZQoVnrxlyqwuh89oyJBa6+W+6jD6aAQ9+cF4X5uQ1xF
-	 LwMsPBpbk9htzIi++MhyYh8QSXLGkoTyv4+eHpWhdNSILlroj69gItX6PTENpj7vOKnGc
-	 6Z/pg/UdvN8zXGEQxjyOjaxOZwhiSIp1RdC440dJzXyY2fRQ77WtV3VNtw7DnM2Cfqg==
+	t=1797341792;
+	b=AjWKddOBe7n6p/jyA0pAUJNItJ+vZAI51X+MrRuN+ucXXrgpLUU/8Jq3X12qme1anGud
+	 Vj0BsFBrtOf62v+/6Rx90wOKPcODNFP7Vw2rIGBGRGAce7ZIpfT1HSG7mgkJ/XCcWooom
+	 sx5ibcGHeLyX5G/ZMuWkhNTs63IEoBsVH7aXGhxe6rm77JaCoDZeHTe07I2FmtZpsIvfK
+	 L8IBaryJ9HVKpaedhUg2g/37DOzplNBI5Y0b5g6BCybaNV/smq+rnl86MibjpFJcx8Dfs
+	 Mqo790SvOoTnHJMcbw6LYhwxcQ9aDk57QMyqMqPfS1+BxPSOtH7hiZHdEJu7OjFwbbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341783;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
-	b=V+5syLcyGF/I4MR4mHOlF6lI6YK0sBa5KDV3cnWd/Z1OIwByRxQ1j53b9ER3hj3MIZML
-	 heAGzUzlj2A4x6Hzr0dkgRYgakFEuN9a2XZrseCWUY1D9XSXa84jYEXrOFGBfRDs6MrK1
-	 0rTiH26QQZghSf+Q5gtHXrqt8USUxgQSSQ/2ouKvywetclDO5+XVW146KnSs6GruzeuPy
-	 3lGXF5yrIR/CySc7A/Po1BbCQtmMQEMMDMoA0clWPns6v+h/HmLc+7VpS03i53aNlY0Q/
-	 TJqTkDBLWf59c7N+6hJlPXiX/yA9k/OLoHjptYfI205WILHEWAmPer69DEzfTwAj76w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341792;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=busDAL7tmRA8vNfC4jbqLTC57/7ok4K5LJjY0kf7d6E=;
+	b=S8z7szIFE6kYBWB0tk1PXeGLScmqBF1Ff/DMssp8XKtXT17QY4JJkU8MpWXqoTArOK7s
+	 cFSqIb+RHh0mxkofD+fGNn0vawHikJYnrbw8F2xmT28hEtb+gWA5MfDHLQspRxxtOubFs
+	 3WpINi8AM7gDEQgzUOILZNEZ63N0Nv+19+PfDod/lun2tZnvyvK6BcnnangGZI4+NBzZs
+	 owydLPzgQet7XA/7Lb0FZ6DBEZqXTSZ0VTF4aBLLABlkQbIVSfyrHPmJXGFy8FOBEjcjC
+	 HZ+qjh/atFXISYjpw+A0u05kRgdD1tghin0fvoNtGdfhJnF7mu5HdSQV1L3J+6awKyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyVmOpwJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDED0606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDED0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD170606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 7DC8A4E419C9
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:36:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 534B960080;
-	Tue, 15 Dec 2026 13:36:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 90308103C1BAB;
-	Tue, 15 Dec 2026 14:36:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797341776; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
-	b=zAn8gZ8cDlRi+iprOkqiJvDGVOv5jPIX1f6CDeaKSAqn+AA+QUSOKrZY+pJN0KqAmmLEPs
-	+WaoygmhiNlN6WO5JOoqo+Vqo11A6iqJDFJe/z82jJyZoKNmF3LE4iyfq2TAIe+Hvd5Aq+
-	w4VqovqGgt+p9iRdkN0MMc9M2tol9N15IHL75HRrTYqdXSlwIkAHOJdRjEGQG/ao+ooPwt
-	cTrF3sGfalkQPOBYn7uOTz7FAaiLxJAjCCxwRBMId6TrDP2EMImAe6xxuZC/zfZCothTiV
-	9NoiIJZzw28bKa6jBxAfTOKBH8N/efOEctMFkJ4LWsvInjjttGO1m/DB8M3KMA==
-From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-Subject: Re: [PATCH v2 3/4] clk: metanoia: add MT2824 PLL driver
-Date: Tue, 15 Dec 2026 14:36:14 +0100
-Message-ID: <zW9OJuGQT2W71_DGKbjbBA@bootlin.com>
-In-Reply-To: <sashiko-outbox-268931@kernel.org>
-References:
- <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
- <20261214-mt2824-clk-v2-3-ef58d51270ff@bootlin.com>
- <sashiko-outbox-268931@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyVmOpwJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802931F00936;
+	Tue, 15 Dec 2026 13:36:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341792;
+	bh=busDAL7tmRA8vNfC4jbqLTC57/7ok4K5LJjY0kf7d6E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZyVmOpwJC8dQq2c0FYquENI70J8ap19kcQ3hKsQG9WX9gtomBa3bk90ytsRnrECvH
+	 3fG8ZM6LArHVXsluVxsVm2bdcDkm7ORW9mBsw3fjzdDwFkunA2sAdwE7+8z1MZvz5W
+	 +fYoDA8HYnuv2HBoszI8fzzorWgvoCQTeZUcuQ8QmrrLcyzbM32xt1UY5ZjH5PA5aT
+	 q5hBBNzz84UArqmDDRuVvc19yx+6Rw2QqdQuQJfqTwZCBtDR3O8Nf1Ca3u4jTl2Kxr
+	 ig7u7Z8lAioTaxh4AfZQxN6pyd/WKtE3gLlZW3jb1KbDAX7dRkoV4VjhHgJQRwJ91R
+	 /GSqgFDL9NczA==
+Message-ID: <sashiko-outbox-270686@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 02/23] media: dt-bindings: Add Arm Mali-C720 ISP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,91 +60,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Tue, 15 Dec 2026 13:36:32 +0000
 
-On Monday, 14 December 2026 at 16:50:50 CET, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] clk: metanoia/ inserted out of lexicographical order in
->   drivers/clk/Makefile
-> - [Low] clk: metanoia: mt2824_pll_recalc_rate() drops remainder before
->   DSM addition
-> --
->=20
-> commit 1e5be472718ce7d9e9d7fcac91345ab3e69828af
-> Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
->=20
-> clk: metanoia: add MT2824 PLL driver
->=20
-> This commit adds the read-only PLL clock provider driver for the Metanoia
-> MT2824 SoC, reporting pclk, pclk/2, pclk/4, and pll-out3 rates from
-> hardware registers.
->=20
-> > diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-> > index 52d138d4ffc88..c42ca55035cc1 100644
-> > --- a/drivers/clk/Makefile
-> > +++ b/drivers/clk/Makefile
-> > @@ -142,6 +142,7 @@ obj-y					+=3D imx/
-> >  obj-y					+=3D ingenic/
-> >  obj-y					+=3D keystone/
-> >  obj-y					+=3D mediatek/
-> > +obj-y					+=3D metanoia/
-> >  obj-$(CONFIG_ARCH_MESON)		+=3D meson/
-> >  obj-y					+=3D microchip/
-> >  ifeq ($(CONFIG_COMMON_CLK), y)
->=20
-> [Severity: Low]
-> Should metanoia/ go after meson/ here?  This section of drivers/clk/Makef=
-ile
-> asks to stay sorted lexicographically by directory path name.
->=20
-Ok I will fix that (letters are hard...)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: media: non-canonical property ordering in
+  arm,mali-c720.yaml
+- [Low] dt-bindings: media: DTS example fails dt-check-style strict mode
+--
 
-> [ ... ]
->=20
-> > diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metano=
-ia/clk-mt2824-pll.c
-> > new file mode 100644
-> > index 0000000000000..108216babbb70
-> > --- /dev/null
-> > +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
->=20
-> [ ... ]
->=20
-> > +static unsigned long mt2824_pll_recalc_rate(struct clk_hw *hw,
-> > +					    unsigned long parent_rate)
-> > +{
->=20
-> [ ... ]
->=20
-> > +	fvco =3D div_u64((u64)parent_rate * fbdiv, refdiv);
-> > +
-> > +	if (FIELD_GET(MT2824_PLL_DSMEN, cr1)) {
-> > +		u32 frac =3D FIELD_GET(MT2824_PLL_FRAC_MASK, cr2);
-> > +
-> > +		fvco +=3D div_u64((u64)parent_rate * frac, refdiv << 24);
-> > +	}
->=20
-> [Severity: Low]
-> Can truncating these two divisions separately under-report fvco by 1 Hz?
->=20
-> When MT2824_PLL_DSMEN is enabled with refdiv > 1, the remainders dropped =
-by
-> the integer and fractional divisions can add up to 1 Hz, propagating into
-> the output rate.  For example, parent_rate =3D 25 MHz, refdiv =3D 3,
-> fbdiv =3D 100, frac =3D 0x800000 yields 837499999 Hz instead of 837500000=
- Hz.
->=20
-> Capturing the first remainder with div_u64_rem() and adding (u64)rem << 24
-> to the fractional dividend avoids the precision loss.
->=20
-Good point, I will handle the remainder of the first division.
+commit 5afd2f0a8cf91553727e595f1f8869f9f159ea45
+Author: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Best regards,
-=2D-=20
-Beno=C3=AEt
+media: dt-bindings: Add Arm Mali-C720 ISP
 
+This commit adds the Device Tree binding schema for the Arm Mali-C720 Image
+Signal Processor.
 
+> diff --git a/Documentation/devicetree/bindings/media/arm,mali-c720.yaml b=
+/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+> new file mode 100644
+> index 0000000000000..8cfc728f534a9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
 
+[ ... ]
+
+> +  interrupts:
+> +    description: |
+> +      ISP main and fault interrupts. The fault interrupt is used for saf=
+ety
+> +      applications and may be omitted if it is not connected by the inte=
+gration.
+> +    minItems: 1
+> +    items:
+> +      - description: ISP main interrupt
+> +      - description: ISP fault interrupt
+> +
+> +  interrupt-names:
+> +    minItems: 1
+> +    items:
+> +      - const: isp
+> +      - const: fault
+> +
+> +  iommus:
+> +    items:
+> +      - description: Input front-end stream
+> +      - description: Output back-end stream
+> +      - description: Configuration DMA stream
+> +
+> +  clocks:
+> +    items:
+> +      - description: ISP main processing clock
+> +      - description: Timestamp reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: vclk
+> +      - const: refclk
+
+[Severity: Low]
+Should clocks and clock-names be listed before interrupts and interrupt-nam=
+es
+in properties and required?  DT binding schemas conventionally follow the
+sequence compatible, reg, clocks, clock-names, interrupts, interrupt-names,
+power-domains, matching the order already used in the example node below.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    isp@400000 {
+> +      compatible =3D "arm,mali-c720";
+> +      reg =3D <0x400000 0x200000>;
+> +      clocks =3D <&clk 0>, <&clk 1>;
+> +      clock-names =3D "vclk", "refclk";
+> +      resets =3D <&resets 0>;
+> +      memory-region =3D <&isp_reserved>;
+> +      interrupts =3D <0>, <1>;
+> +      interrupt-names =3D "isp", "fault";
+> +      power-domains =3D <&power 0>;
+> +
+> +      ports {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        port@0 {
+> +          reg =3D <0>;
+> +          isp_in: endpoint {
+> +            remote-endpoint =3D <&csi2_rx_out>;
+> +          };
+> +        };
+> +      };
+> +    };
+
+[Severity: Low]
+Does this example pass scripts/dtc/dt-check-style in strict mode?  It uses
+2-space indentation instead of the 4-space indentation required for YAML
+binding examples.
+
+Inside port@0, there is also no blank line between reg =3D <0>; and the chi=
+ld
+endpoint node, and the isp_in label is unused.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
+-upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D2
