@@ -1,61 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340979;
-	b=gF+FIxzFK2x8fKay7lZMS6fHkp2eQck8NymZDvmjFKbmGe+gPCa+8SnJDro5EeJLE0QR
-	 VkMH/YhYF/aZCROwOb6b2JmdOlRfSrbPZY3dugML9Pwfc0qRJjsb2ODPabL8a7q5kStsE
-	 8ky7rW4xMdbaiMOArjLVchLsUEPRSWPH+XI7XVW2L1CfUDExAOpp2soF2AMYwp5aFznqL
-	 17xipALcaIWXj7TNeTIB1Xsw2wQsDxAM2xwMlANe8wa0V8nSqmozJmHKIR8SR6ycd0qOM
-	 g3BGL8QWd0lgS6k4h4EMKXu9huIUzMSbobdL30dp3iGLzqa1RxhQka5fRN9I4vXTA8w==
+	t=1797341171;
+	b=MQLLhBF5Hg3bxevHxPyPScPKpf4OPnsZilovPzhu5tAx7KdJ8PoTA2PZXWWjZ1IJgV7U
+	 qmiEaX/vaUR5/MUqiWm+dTwoLyyLzoXW8vUiMSggxevQKYKZq7tmziW3T1y7zsMm0j7BQ
+	 ADkPU9vteIywcTrmwO7RmIN2+J6vFtbB7oMh4bO/7PE+D1hzFpUbNTfJQw0h/FtXoiWZX
+	 ZkqYqbx5Og+YA3t9SXkkX6LlJpAbNO0bRel594bXHGJobUPlhhddeIVBeEfRyYAsxDcsX
+	 EnkCTr8t9JKO671Fv8DVnjIH2gDl/95hu2CjkyfUgpWpiMAQ0u9UnzhS6Oq0kVJTvIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340979;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k0lH/LbhwbWW0rOFellPSEzUBsYxrieIN3KhSEzlMjE=;
-	b=rAkH+jMNfR786uUTHZqBAAGdxTwtVAP/XfiLA3jeoNYJE+7XiwfAZe0/6EE1dZuDaxRA
-	 5y80FE8Lf9nGiR6CVQDLb4LUbshbUKrjQ/PpFW2YfPbFTNvE+8MVO8Gcyn/50Wpo6iNLJ
-	 u3lKi0HkxXf7gvZmTr7M9HFOsev+90RRL2jJ4+1qFIGub3I8FlrnlAOFqYsfRSE5hhO83
-	 zkKKzjGXbY4l8Dnun8VTWlqS1Ia90vRv1mmiR0n2CCe0w+jhjdkImlfwmdUTa8+V6zrLi
-	 KGOYktvmJDFeD9NkfoawAkfnWfFzO4TB3k9C2Ic+d0NWc8el19BGSAZ/1xyzYOJdipw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341171;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=43pdakCegAeiaTLgB9kERhE40+t9DHTMaUADdotf0sw=;
+	b=A7uCQL2+WG6BpSq7TC3WPysXwrgW6WAEbKx/1lv2uist0vhhDm/5m9R7P7ruaz9q8oDe
+	 jj0mPXuHrr47CC8R9rZ8g5eHBjoYn97IM9b92AuFVqTQ//9qgDcSDa3xGwHTIU+wKQEXD
+	 4CtxsCMIFL6Q4guwxeWKCyrpr14iD0NtRcYadiEGimzPjBIgD5xnXFWqusqD7ADrUrrYh
+	 7PMcqe00jnBUh2MnOe4j6jvuV8C/ggsLFIEspZR0fQXGmiUiBaK59gN1tySyB8MqyV++S
+	 PDsTSxOU5pJ5vJXBjs0pR1+TGUgi5tc1Y45iCnumTprEfqXDD64oVs7R9ktaZ31VTkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fEZdA/Sd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDGQPDDq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B3196606A31D;
-	Tue, 15 Dec 2026 13:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC65606A31D;
+	Tue, 15 Dec 2026 13:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEZdA/Sd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 942321F00936;
-	Tue, 15 Dec 2026 13:22:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDGQPDDq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F83F1F00936;
+	Tue, 15 Dec 2026 13:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340979;
-	bh=k0lH/LbhwbWW0rOFellPSEzUBsYxrieIN3KhSEzlMjE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fEZdA/SdWwcZO/LTQ95L5fz3t6ANGcrJxT3MfeMjCuo8WQ1pyzS2CxiCylsHUhMO2
-	 eJmSeyxE+/0noz6mhVhuzZICVrWv8ITT7l/AbpCQZHqpwinkEzXUKw5jHdFjwdhVHd
-	 SDs7sVbgZMb3tzOmPWnCsezrZsJiHwtwMasOacUUJ9GfosGJlt7GWvggJTQX8XOpgC
-	 K9pcwC+SZgiUWQFpBNtLF0CNggjBZ1q8M9AImL0CWNSufnrmV68NLuXG50HGH3W9Ir
-	 JgbI72fY3B9PqlnYElO54YqAtsCe2OWZp94HeT3m6lTLHar5GHfUdsVyBdG2Yd2sqG
-	 V7tI4+VGsOKWg==
-Date: Tue, 15 Dec 2026 14:22:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Sridhar Kovuri <skovuri@qti.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v3 3/4] arm64: dts: qcom: nord-rrd: Enable USB ports
-Message-ID: <nlmvpgdzup4tny6c4rjyrewpp4kxt2fpqww4mnq7v3t4fqaw5o@4viomfzrlol7>
-References: <20261013-nord-usb-dwc-dts-v3-0-bcaaf3faae24@oss.qualcomm.com>
- <20261013-nord-usb-dwc-dts-v3-3-bcaaf3faae24@oss.qualcomm.com>
- <ayEwQDyMEHBOSlkZ@QCOM-aGQu4IUr3Y>
- <4aa62555-cc45-4d64-a494-f8dd8053fc2f@oss.qualcomm.com>
- <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+	s=k20260515; t=1797341171;
+	bh=43pdakCegAeiaTLgB9kERhE40+t9DHTMaUADdotf0sw=;
+	h=From:To:Cc:Subject:Date;
+	b=bDGQPDDqeRfwYwxgJ/kGD41FW0Kgb1Z719tQc/vZUatRwFRyev8PK9tPID4meaGp+
+	 iK04QO7aawYXd+Y6I6reDk3UK6GIN8lNWV0K6rtG/XDjx3oUCDMMg2S8BPwGIdtNiD
+	 h2ZPVNPzG8vWZCJ5Ax8CE6YprguOg3Ui6846/vhMMjHAaPtChjMek9U370Dhp0uNb2
+	 RKtqEfdDEdi5aKL11XuSmtNnsC44vsc/L/6eaS88NfJpObROe8m6qjpfpaWQ0tSwvf
+	 aFN6xudVKtlNjNPgTus8g8zKWV+FJaOX3UXdaopPu5CRlnN99UCzFJC3mIIjRHsiu7
+	 YMX9ZJNC10aZQ==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	richard.genoud@bootlin.com
+Subject: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
+Date: Tue, 15 Dec 2026 21:05:39 +0800
+Message-ID: <20261215130541.17085-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,65 +72,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 08:31:00PM +0800, Shawn Guo wrote:
-> On Tue, Dec 15, 2026 at 01:22:52PM +0100, Konrad Dybcio wrote:
-> > On 12/15/26 1:19 PM, Shawn Guo wrote:
-> > > + Sridhar
-> > > 
-> > > On Tue, Oct 13, 2026 at 01:34:48PM +0200, Bartosz Golaszewski wrote:
-> > >> From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > >>
-> > >> Describe the RRD USB topology. Enable i2c9 and add the two NXP PTN3222
-> > >> eUSB2 repeaters for USB_0 and USB_1, supplied from vreg_l3l_1p8 and a new
-> > >> fixed 3.3 V pre-regulator, and reset through pmau0102_i GPIOs 9 and 10.
-> > >>
-> > >> Add the onsemi FUSB15201 Type-C controller at 0x50 with its interrupt and
-> > >> pinctrl state on pmau0102_i gpio8. Unlike RIDE, only port A of
-> > >> the controller is wired on this board, to USB_0, so a single
-> > >> usb-c-connector is described and port B is left out. USB_0 is configured
-> > >> for OTG with usb-role-switch and its HS and SS endpoints are linked to
-> > >> the dwc3 HS endpoint and the QMP combo PHY SS output.
-> > >>
-> > >> USB_1 is a fixed host port feeding an on-board Genesys Logic GL3590 USB
-> > >> 3.1 hub. Add the HS and SS hub pair as children of USB_1, linked with
-> > >> peer-hub, with the HS half reset via TLMM GPIO 170 and the SS half
-> > >> additionally supplied by a fixed 1.2 V rail.
-> > >>
-> > >> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> > >> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > >> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > >> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> > >> Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > >> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > > 
-> > > Hi Bartosz,
-> > > 
-> > > We found that only USB-C port 0 works on the new RRD board (v1.1), and
-> > > all other 3 ports behind GL3590 Hub are broken. Sridhar identified a fix
-> > > that is to drive GL3590 VBUS detect pin (GPIO 169) high explicitly.
-> > > 
-> > > 	usb1-hub-vbus-det-hog {
-> > > 		gpio-hog;
-> > > 		gpios = <169 GPIO_ACTIVE_HIGH>;
-> > > 		output-high;
-> > > 		line-name = "usb1-hub-vbus-det";
-> > > 	};
-> > > 
-> > > Could you fold the fix into v4?
-> > 
-> > Make the driver request the GPIO instead, please
-> 
-> The level never changes. usb_1 is dr_mode = "host" and the hub is
-> soldered to the board, so the line only stands in for a host that
-> is always connected. No driver has a reason to toggle it. So hog should
-> be a good fit?
->
+This series add Synaptics SL2610 ethernet support.
 
-Yes, I think a hog should be enough here unless there are objections.
-Thanks for the report.
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-Bart
+since v7:
+  - update the description to address the latest netdev-bot+sashiko
+    issues.
+
+since v6:
+  - collect Acked-by tag
+  - update the fallback compatible to snps,dwmac-5.40a, which reflects
+    the real IP version.
+  - fix the latest netdev-bot+sashiko issues:
+    add description to dt-binding to say how RGMII TXC or RMII REF_CLK
+    is generated.
+
+    address the issue in syna_dwmac_probe() if the MAC has no MDIO
+    child, no phy-handle and no fixed-link.
+
+    add a comment about bit4 of PHY interface selector
+
+
+since v5:
+  - fix the latest sashiko issues:
+    Disabled legacy MDIO auto-probing without an enabled mdio child.
+
+    Made ownership and routing checks use plat->mdio_bus_data,
+    matching stmmac registration.
+
+    Moved offset validation into probe for both MACs.
+
+    Updated Kconfig and binding descriptions.
+
+  - collect Reviewed-by tags
+
+since v4:
+  - fix sashiko issues
+  - address Rob's review comments
+
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
+
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
+
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 134 ++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 175 ++++++++++++++++++
+ 5 files changed, 325 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
