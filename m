@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343453;
-	b=2nPdb8hEW/aKPpm+C4j71cir9TBm2nYfRPGmqpo/lxNbTqu/rD82iI+/FDLjsZYFsJwQ
-	 WFbqgbcR1x08mzDs6/iGmQJUgqWCq1Rs3skZCmmibid7Vh6FVvYuhD5ydsMGHqbk34ggm
-	 H2frtEDg67ipdwhUqmLeM5fQ7+BaOoewYYMoLcqroG3qVcTUiUdyQ+V+ZSWfwzDKEyxwW
-	 t7hko+cyAMwwgJ1OOzhgd2RQ+rNK9iUGhvvQJEV6AalHlJLHesH7MC28I/YCs5y6dgLhx
-	 4QOumaGJ3lfc/7eQdwH20JTUjcMIz0nXBqkrNg4xxg7Vb7n4uYfl2IzoFtF79CFug9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343453;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xsgFyj3GXm/2KXHw0cbMqpcaW353aE11ds7SIfOaUEo=;
-	b=GeZ/9Ix4M5t+fDINqYlS8zYDj2oSIBkWpD17YLeTMUxXeeWbgZwRLxTjpzoK4f3FoLfU
-	 M509Qwn3kfnom5ka0eRWhzwhtQ+hYRzkrxSsH9C5eq7GwH/Fq3xYn36PqjX578cv0jcjn
-	 5/nXo9IcpO9qCO7yfERJx44A9RWtybyfP/g9/dWWhhR8mdrtrS0UeiqZ5IQCTR+BCNiHu
-	 hskcZrBqH+ptjoiR+dkMiUQA9O4LYIHf/LbInyaFFU8TmFdlpvVF7b8TDEX+sOACAw4v+
-	 KAGFU6ICI7ByZIutHm0Oca4SogSgcsF2pd5QuY0UTTRTsleWh8TZ/Pg2zvVWNw09Rmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEKHlgnt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797343511;
+	b=4Wtm9TYwHMTXKimQY5XNXZXEMa8NDQlywcBHmEJ1PetsjObM/eNJ3DeBeRjrc4VAYJbp
+	 WLkRncvFLCW38J89bcp5ZCNs6uX1Asovg9QEEeIPxxhKSuoyK9/W1OJ/MLCk9PbLGrK2h
+	 fs1yWMqNig5t2yenvdEHwCbe6SRQk10VbmsQvEl8jt7Fv/m4sO9+oE9tdFATWqSbzMAt9
+	 CI6WU9o2nBEZsPuYa6SiHvVHr0L9FxAju6iAPPBjLw4BVBy6GUfoYeCEqggJ3Ul8dstwS
+	 Db7CMwR4LSjsF/wpe4FQQ3y5mOwRyyiSNE8YyhjmRf9u5oTWeWeEYvtPjUDXPQDJ3ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343511;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=;
+	b=1pbIAuM+TUhythcaXBZrAP4GiQMYVOk4T9numFtZgnanWAbbHBwmLmBYWLpPuAJXhn3S
+	 7guw/LnvKSuvt9JkIFZo97YF06BkMnmfsM2eGdrXCedfIwmigzxCldJj6i6UpZy24kdhB
+	 eh2bUIv7QU1xuFFZaREEiv/4PPY3aUrselui20kc3pBz4nDqaF0pQfNY3D203XwFRSjsQ
+	 jWaEOyyXk0XdMPbOCGZZerrItjwURXSPXXDn6EEG9sQYhsJB4/ZcRMt0i2Djp6y2muy3w
+	 hBTE0pLi0OK/2W/ZYnbnrCxYVBZJjQsBmxKnv+ncfy61VMEudsrK+X7cPNYX4x1Ur1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73303606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C69606A31F;
+	Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEKHlgnt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2515E1F00936;
-	Tue, 15 Dec 2026 14:04:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343453;
-	bh=xsgFyj3GXm/2KXHw0cbMqpcaW353aE11ds7SIfOaUEo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gEKHlgntftGUNAHtHsoYlj1NzVyQAyCEoy6ClTvJ1vAOo0PopsfWxrNGf7i6aSRol
-	 fca9KCDyoyb/d7VBwzam7PAlk8Vxm6fKbp9QqVsWhVjhSTPcgjsHl+HvJViUD6halA
-	 U5Gn+/2JeKTyvVojyMM1OP5DSaU5+Z/XPi09VhBZRCPU6zFKbmW5LOaqgb11LoVkso
-	 s/uidCwEMOBMQMohbLl9l0znSTWm5CHlolopjvVLRqQoGfkKYLmMyiSiqxd97eEBJO
-	 4eWt4QjEN5a7qt2dwVeEMGGnx4dch+vBe8rDD2GbUl2JWAiwuS2mowT/i9WOq2+992
-	 xhLFm7slx7OFg==
-Message-ID: <sashiko-outbox-270762@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/4] soc: ti: k3-socinfo: Use device managed
- allocations and unregistration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Moteen Shah" <m-shah@ti.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215135147.1094419-3-m-shah@ti.com>
-References: <20261215135147.1094419-1-m-shah@ti.com>
- <20261215135147.1094419-3-m-shah@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
+ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
+	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
+	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
+Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+Date: Tue, 15 Dec 2026 17:03:50 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,101 +58,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:04:12 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: Ricardo Pardini <ricardo@pardini.net>,
+ Igor Paunovic <royalnet026@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+ <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] soc: ti: UAF of soc_dev_attr in k3_chipinfo_unregister() vs
-  soc_device_match()
---
+On 12/15/26 15:36, Ricardo Pardini wrote:
+> On 21/07/2026 08:41, Igor Paunovic wrote:
+>> Add a shared simple-audio-card routing the receiver I2S DAI to
+>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+>> the receiver as bitclock and frame master.
+> 
+> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+> 
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+> 
+> About the cold-start issue from your v3 testing note (EIO until a
+> video stream has been started once): the driver sets AUDIO_ENABLE but
+> never resets the audio domain, while the vendor driver writes
+> AUDIO_SWRESETREQ right after it. Doing the same in
+> hdmirx_audio_setup() fixes it here: capture works right after boot
+> and after each replug, without any video stream. I'm sending that as
+> a separate fix to linux-media eventually.
+> 
+> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+> anything else for those? Sorry for pestering, let me know.
 
-commit c66f2a9e1a48812a9e4b29b2850b8200cdbae4ff
-Author: Moteen Shah <m-shah@ti.com>
+Thanks for the testing. Feel free to send fixes.
 
-soc: ti: k3-socinfo: Use device managed allocations and unregistration
+Heiko, could you please apply the device-tree patches?
 
-This commit switches the SoC attribute and revision allocations in
-k3_chipinfo_probe() to devm helpers and registers a devm action to call
-soc_device_unregister().
-
-> diff --git a/drivers/soc/ti/k3-socinfo.c b/drivers/soc/ti/k3-socinfo.c
-> index 48dbef3acceb4..55580dd7e44e2 100644
-> --- a/drivers/soc/ti/k3-socinfo.c
-> +++ b/drivers/soc/ti/k3-socinfo.c
-
-[ ... ]
-
-> @@ -158,6 +158,11 @@ static const struct regmap_config k3_chipinfo_regmap=
-_cfg =3D {
->  	.reg_stride =3D 4,
->  };
-> =20
-> +static void k3_chipinfo_unregister(void *data)
-> +{
-> +	soc_device_unregister(data);
-> +}
-> +
->  static int k3_chipinfo_probe(struct platform_device *pdev)
->  {
->  	struct device_node *node =3D pdev->dev.of_node;
-> @@ -198,20 +203,20 @@ static int k3_chipinfo_probe(struct platform_device=
- *pdev)
->  	partno_id =3D (jtag_id & CTRLMMR_WKUP_JTAGID_PARTNO_MASK) >>
->  		 CTRLMMR_WKUP_JTAGID_PARTNO_SHIFT;
-> =20
-> -	soc_dev_attr =3D kzalloc_obj(*soc_dev_attr);
-> +	soc_dev_attr =3D devm_kzalloc_obj(dev, *soc_dev_attr);
-
-[ ... ]
-
->  	soc_dev =3D soc_device_register(soc_dev_attr);
-> -	if (IS_ERR(soc_dev)) {
-> -		ret =3D PTR_ERR(soc_dev);
-> -		goto err_free_rev;
-> -	}
-> +	if (IS_ERR(soc_dev))
-> +		return PTR_ERR(soc_dev);
-> +
-> +	ret =3D devm_add_action_or_reset(dev, k3_chipinfo_unregister, soc_dev);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can unbinding k3-chipinfo cause a use-after-free of soc_dev_attr and
-soc_dev_attr->revision while another CPU is running soc_device_match()?
-
-k3_chipinfo_driver does not set suppress_bind_attrs, so sysfs unbind runs
-devres_release_all().  k3_chipinfo_unregister() calls
-soc_device_unregister(), which reaches bus_remove_device() and calls
-klist_del() rather than klist_remove().
-
-Because klist_del() does not wait for active bus_for_each_dev() iterators,
-soc_device_unregister() returns while soc_device_match() still holds a
-reference to soc_dev.
-
-CPU0                              CPU1
-soc_device_match()
-  bus_for_each_dev()
-    klist_next() /* pins dev */
-                                  sysfs unbind
-                                    devres_release_all()
-                                      k3_chipinfo_unregister()
-                                        soc_device_unregister()
-                                          ...
-                                          bus_remove_device()
-                                            klist_del() /* non-blocking */
-                                      kfree(soc_dev_attr->revision)
-                                      kfree(soc_dev_attr)
-    soc_device_match_one()
-      soc_device_match_attr()     <-- use-after-free
-
-devres then immediately frees soc_dev_attr->revision and soc_dev_attr
-while CPU0 is still reading them in soc_device_match_attr(), which can
-oops or misidentify SoC revision quirks in K3 drivers.
-
-Keeping soc_dev_attr and its revision string alive until soc_dev is
-released would avoid this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215135147.1094=
-419-1-m-shah@ti.com?part=3D2
+-- 
+Best regards,
+Dmitry
