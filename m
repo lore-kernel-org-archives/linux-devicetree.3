@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797339835;
-	b=f2xdWS5/1GOEtR/8IYYDdfCJ995oD7P4REJ/PG6W0+JHVarFgtds6WgOBUv5kXIvVWjX
-	 TttCTeikdW2+7fGBsCyvWLRCmpFp040egXQtIprLM5W/wq89e2gSLsofE2e+icsECPCta
-	 3z3LxeKdhdpajCyt13tHiLeQ/9hzB00nsB4n46nzkN/5TZweRiH+z2VDq/eHBTm3/rsTP
-	 PpIzFxPvaHsdd2PHt65w0ZNHiMULYIRBB4Vi+vBHZg642EIv10RFC3wvSSQLJaLtJXUBR
-	 RWqd4en6hDMxHYcPBig1LSRHB3HMT5Yt7sB4ex5/0FhlRQ/8IWB188IdD1+jglco1zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339835;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/sf3QGKD4IV5NFGdySQ/JU/KWtgu4JKRTpXZWMFUU9w=;
-	b=R54oMUg0FZEEfD4Vd21qw2PJd6wozFxc74aWsHCdf1qge+ZIBlTAmMbemd9DYWIZXdUg
-	 HbvewpRnfHg61tv5Ydp7zuMzq78OmS+DSYZg1D2ezxQ5IPVsCMtT6Hm1TJFlk7NQWFLMs
-	 VZ0XhwH9prib/F2+BfkNMeNlwdBkcfsF2J+NYaaGj9t2sQPA9rheH+rwppjOZDRi4AdwX
-	 M7fAO527Oxi/EjbiWGt6ggaIRknwP66JHzGcd1M975+uemV9m9AkTo9c2mLcNHrpUasgV
-	 QZKiQTPINc3V1EoJudWa4GZHI5gWDX1c4bx/ms/1tyJUy+vikyXotf8MKl43uve39DA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vaw+y/ld";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797339980;
+	b=WBvyHMyVFFzJbuLPt0/uUraxGvdeGvVeVOoLWEW9UGA+0HpxWzCfLij4WnSOw+QVNiFg
+	 /aoxLZCG9Lbxjq2DofJSofqOwCLiYSqOD5FtyxML5mR4X3o0bTrw+vZ0obRlnqSu3VrZY
+	 5IzRw6TsAkrLc7GT1dbQK+FWdH+nIjeCyGe4/bYtdWPwRCoaAAu9uQbkja4ebO7Sb/rUj
+	 MLKKgx3iFdp08HKoubrkWva+9fQZpDfZvaoPfR4IO1TaTD1sMKGLAi1Bs121kIVw/QMjl
+	 lBr1oWD7uWUIG0IGg/ibeZXVxJm9gePKi4eGBOAOEI3vN1v17H/tOhPWfaC+4tQPqQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339980;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k6aE7F3NgFG34PGfkvP/NXnNT21nXPrxBwTEWOWPEmM=;
+	b=25Con5KDIiPTv/eLcONbim9vQ+UbM/pPCRQHa4FVhd9uQbw4so6b3VsZXGyA+U5e7i9a
+	 WSFsXbST6zXxFZAF9oKttLXmHrHJA3ttc3iU9k4k1tWrAl42zzIR6vKS6goVf6TlP9Jzw
+	 6USM4AIi84o21/7/sYNO8aBnEbMcpxUN3CSCXzx+XMGFAB0ctTKIWMoucicKWbqMxLbnT
+	 PO6AzVD1cNXyLrutoR906HGuMEN4ODQMOOgk1ADTQvJzZAuEFRDeB4d/vt2eoFDy3vENd
+	 lDmGcAPPumDPwvWH7SkeiyAnSilp6oWe0Aidt/Y6M6Ip6zPHPj1moVZ9t7nzhQeKV8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6Mg8l42;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1E6606A324
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D1E6606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DAAB606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaw+y/ld
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-716c0217635so665240eaf.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:03:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797339834; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Sm05aViegDd7uV7rPN84b166KQJjrcja9Q2sM1QPSa1RyxldkLeBc7S6HjYLDZuxmH
-         +2YcVGzu6L/dYPVaKP1h1xelyfLNKZ/p7ERdsIbkxzkReCBOhRhIisoRQZCtgmhOpGEr
-         SKv8DrE1Sq9TA3qUOu3BdU2Aj8hZYBASKMOJ1Cu5hc9HZ9skhdOnjtpH1YkUSgsREuUc
-         NBC7PfFNOKyMEBY8zt8pk+sH0fZvsQh9z22xK/pycjU2dBVLaaTtzV242+Sfw/GbkJa+
-         a7jUr2l3iXBq/tlswE4PUQrQohlcga2qqKCjZMCW0SptCDhM/OE/e/79Sn1a9wKvQRje
-         IE5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/sf3QGKD4IV5NFGdySQ/JU/KWtgu4JKRTpXZWMFUU9w=;
-        fh=U1qLtmS1IG7VpK2MIuKp6eMwn69e1ZCOhfVmoNHMbUk=;
-        b=RaHxJapqNYYk+BFd8pZdsw9UaOMpqzlIpGH+hfHZspdHsK6DmQrmVSu9Hm48ASMKmJ
-         TuQLEVM9Wub1WWjg8uezH+wP164EjCiIJ2tIFKOSgfP7fcL0Ox82n5tB4omiSK5ZRUAc
-         svaXZNPoLKKmADF+LwZaa+KwdZKAUgo2u2j++rea45z8KYiiXt5GNGmGF4+KHbB2cs+V
-         08Sk8sVymZFLyKuJBvQolXgUYffDseMXCeuL5QSBBh08pXZSa9WvM0s7Wzu3Xc1X5bou
-         dSmPhrSHRKGB5WCdM1gQhjSwkmKVy1cFVKP5JkJ0x1uoXOp7XyrjtfAaUu2BJgBKDeau
-         SfQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797339834; x=1797944634; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/sf3QGKD4IV5NFGdySQ/JU/KWtgu4JKRTpXZWMFUU9w=;
-        b=vaw+y/ld9ZI1d7ZOWlxrzIhKK+BUyH677TqFDbyKjeBCaC6jCaLjy2IAWHkDJvOCW/
-         Fg6J9UPhR+cAU3TpvwsgkrYAwQ97R5NUo8bS+4PGYLw8tT8+6q1WDVdJrX+z24BLPQlk
-         DbUJlXAi9B0KohRnD/foNpAJ62Mu7t8VoayVv6ACBbBHmIY7iZRMg5texwZuTFcAVd0U
-         u+n9/bsCOKLe/Ind+Nq3anUAg+oWksH59OmfgpfvycNECK0E+agEXMSD5G2x8Qpc4KuX
-         eCv/pXwRVyJNc5viCmO9BC6WuR4LTCh6sJBOmfSOcdrG5sOlrESqU8tlBxTTLjS5mwLm
-         zQGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339834; x=1797944634;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/sf3QGKD4IV5NFGdySQ/JU/KWtgu4JKRTpXZWMFUU9w=;
-        b=e/gqVaDuVhuYIHxoTnmj107JmD/QsojHtnKkjs1XtbBMZ0NfKkID3vthuT7ESee8cD
-         Uw7Wla/zKyMBLY6GtlrVYaM/gHRBEKAgDyYscj0w0wWsQp58cT/MrgEd/qO74iIKleI+
-         FQU7kCPF8PezljzUGPfiUMHo8u4Vi8szhUAaiqgAnGTYavag5iMDrall68rRpf/KPwsp
-         /tnOW2oFNtJgznEqp+5SEmpI21dhP8h/O4hMC7R0+ZHSspLL+iy0MD5rbsVKr7uwkH7o
-         cHZ3A83m8Ppr7YKUYYMViEHSx7z9MpC2J3ckZgTvg5ZmwN4OceKpHytsTF+qCcRVdE8Y
-         FMXA==
-X-Forwarded-Encrypted: i=1; AL+hErGu0Gh8X0AA+hXQhUoudOdVGJ9Uw1pmLnVCBj9xV4df1qcrcUD8+tdk3kmqRXDBkxritfgVwZu71Q/O@vger.kernel.org
-X-Gm-Message-State: APuU4Z/arMXrY3g1e6eJ6TfZFIHR3oH0royGMBC7ecAv6llZP8wIw/Na
-	gPa9r/AgCqorZcSYKZ8HHzqmFmrA6bA5HMdTp1q9TNYfycUy6uXv2ybBikvjEa/+93bOICAGzTy
-	ixXGQxBRhFygfp3NIU+bTqcPjpCKirtE=
-X-Gm-Gg: AZFdTZf110XRyrgrU3h7CDF29hgkrDVXXl2sEhEevdaD++fkQsPK3wHCQKRd+pk4NOI
-	Si9nKV6pEBxs8oqvjq4K6c92OZnWEmHFIttJLroWdvxtgEG2g8tzP+e0ArMGhL3LLTuCDIimKk9
-	ra73ZDbmMpZAATwSNpXQYIQJd48j2Wqu1+tLJuxvZUFs6smXJJ0JEa7AzzvUB2GHJuWXqHOb3Td
-	qrnyZ8TEEEyVA7IVTRkC/Y9rBoeCnTleY5CtAVFBFRAccGSG+1NaAvWlRuG8baS89Ey1vlKKEaI
-	9xPNwiE/m8y42UkwgxrjjXkA9mM3eeUQZ0wOpw9ZCw6VxH/gV2ky6qsv5zXfJFyewUkhsAwP/A5
-	CEGCPSD0EfDcCRgJHZFRJZgedrZTcSWgMQF37JIdpDM9M4qkQWL4wBwcv+RlYu/7x1xE8SkGYjG
-	EskPJiGwR4DvcyxW7P/9e7rxFKFQ==
-X-Received: by 2002:a05:6820:1508:b0:71d:fb1f:be3d with SMTP id
- 006d021491bc7-71dfb1fbf3amr1170093eaf.49.1797339834046; Tue, 15 Dec 2026
- 05:03:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6Mg8l42
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E526A1F01564;
+	Tue, 15 Dec 2026 13:06:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797339980;
+	bh=k6aE7F3NgFG34PGfkvP/NXnNT21nXPrxBwTEWOWPEmM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A6Mg8l42mEfpNMGv4vRHcDeMF4iVMrEfdWGlhNy+VKNxmT/0X/zxeFQ1nIskWLH5f
+	 wZq/PMQ8QG0MhPX1uGFUfr3mZkPvFlrDSuWkCzEdOGL9K/VUl+XjXdbNaCwQyW9Jdo
+	 Ozweq1sLt5vNH8WyWr6jfEPee9Is+iGnyWYw1H0kBNaymBNT/aU132/Fnkb/v68iDX
+	 zUUCfUJgSS7Ss1V+OBKn7nxrTGXhmkUnltXLzPNBu7hkOsfsmxHry31TTz6itmZbmj
+	 JovVaRrehH1/Aph5VkG38TiUBYC9GaJ4jt/JM5sEEMSUlshUcydwnlCWhV0CeVd2mS
+	 XHZd2s7fY/gIg==
+Message-ID: <sashiko-outbox-270637@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: nord: add CDSP FastRPC extended
+ context bank
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anandu Krishnan E" <anandu.e@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
+References: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,48 +60,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-5-kyle.switch@motor-comm.com>
-In-Reply-To: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
-From: David Yang <mmyangfl@gmail.com>
-Date: Tue, 15 Dec 2026 21:03:15 +0800
-X-Gm-Features: Aa3M54qqBKRwNr0i8E2XD0qszJ85gTdwCjv9t-RbtYfJpoXGrV5bxsENRrxvLNM
-Message-ID: <CAAXyoMOV5sZ_kEuZa4tpcvZTkUrddovuq2eVQP3b_S41dBgL=w@mail.gmail.com>
-Subject: Re: [PATCH net-next v19 4/6] dt-bindings: net: dsa: add Motorcomm YT9224
-To: Kyle Switch <kyle.switch@motor-comm.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
-	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 13:06:19 +0000
 
-On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
-.com> wrote:
->
-> Add a device tree binding for the Motorcomm YT9224, a member of the
-> YT922x Ethernet switch family. It has 4 internal 2.5GbE PHYs on ports 4-7
-> and 2 SerDes ports on ports 0 and 8. Any port can be used as the CPU
-> port.
->
-> The YT9224 port layout differs from the YT921x family described by
-> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
-> give it its own binding instead of extending the existing one. This
-> also avoids the dt_binding_check failure caused by yt921x.yaml
-> declaring compatible as a const for motorcomm,yt9215.
->
-> Also add the new binding file to the Motorcomm YT921x switch driver
-> MAINTAINERS entry so that it is covered by get_maintainer.pl.
->
-> Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
-> ---
->  .../bindings/net/dsa/motorcomm,yt9224.yaml    | 140 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 141 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/dsa/motorcomm,y=
-t9224.yaml
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: 4-cell compute-cb reg makes fastrpc_cb_init()
+  parse sid 0
+- [Medium] arm64: dts: qcom: iommu-ranges violates schema and 34-bit
+  CDSP DMA mask
+--
 
-I think sashiko is correct, add compatible to motorcomm,yt921x.yaml
-and fix the descriptions for mdio[-external].
+commit 563696916020f55c3e18d5c9ea5f50318d9ac09b
+Author: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+
+arm64: dts: qcom: nord: add CDSP FastRPC extended context bank
+
+This commit adds iommu-ranges to compute-cb@13 on each of the four Nord
+CDSP FastRPC nodes and updates #address-cells, #size-cells, and every
+compute-cb reg property to 64-bit cells.
+
+Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-1-fa9e14=
+900313@oss.qualcomm.com/ [1]
+Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-2-fa9e14=
+900313@oss.qualcomm.com/ [2]
+
+> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
+m/nord.dtsi
+> index ed6ef7bdc4961..444ad54f9b2c9 100644
+> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+> @@ -3071,12 +3071,12 @@ fastrpc {
+>  						     "qcom,kaanapali-fastrpc";
+>  					qcom,glink-channels =3D "fastrpcglink-apps-dsp";
+>  					label =3D "cdsp";
+> -					#address-cells =3D <1>;
+> -					#size-cells =3D <0>;
+> +					#address-cells =3D <2>;
+> +					#size-cells =3D <2>;
+> =20
+>  					compute-cb@1 {
+>  						compatible =3D "qcom,fastrpc-compute-cb";
+> -						reg =3D <1>;
+> +						reg =3D <0x0 0x1 0x0 0x0>;
+
+[Severity: High]
+Does rewriting reg to four cells with a leading 0x0 cell cause
+fastrpc_cb_init() to parse sid =3D 0 for every compute-cb on cdsp0 through
+cdsp3?
+
+In drivers/misc/fastrpc.c, fastrpc_cb_init() reads the session ID with
+of_property_read_u32(dev->of_node, "reg", &sid), which only reads the
+first 32-bit cell and ignores #address-cells.  With sctx->sid set to 0,
+fastrpc_get_args() falls back to fastrpc_remote_heap_alloc() on the
+parent rpmsg device instead of the SMMU-attached compute-cb device, and
+consolidated IOVAs sent to CDSP firmware lose their SID bits [63:56],
+breaking per-session SMMU separation.
+
+Changing #address-cells and #size-cells here also breaks DT ABI
+backwards compatibility for qcom,nord-fastrpc / qcom,kaanapali-fastrpc
+and diverges from the ADSP fastrpc node in nord.dtsi, which uses the
+same compatibles with #address-cells =3D <1> and #size-cells =3D <0>.
+
+[ ... ]
+
+> @@ -3184,10 +3184,11 @@ compute-cb@12 {
+> =20
+>  					compute-cb@13 {
+>  						compatible =3D "qcom,fastrpc-compute-cb";
+> -						reg =3D <13>;
+> +						reg =3D <0x0 0xd 0x0 0x0>;
+>  						iommus =3D <&apps_smmu_2 0x030d 0x0000>,
+>  							 <&apps_smmu_2 0x034d 0x0020>,
+>  							 <&apps_smmu_2 0x036d 0x0020>;
+> +						iommu-ranges =3D <0x4 0x0 0xfc 0x0>;
+>  						dma-coherent;
+>  					};
+>  				};
+
+[Severity: Medium]
+Does adding iommu-ranges here fail make dtbs_check and conflict with the
+current FastRPC driver?
+
+Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml fixes
+#address-cells to 1, #size-cells to 0, reg to maxItems 1, and sets
+additionalProperties: false on compute-cb nodes without defining
+iommu-ranges.
+
+Nothing in the kernel currently parses iommu-ranges.  In
+drivers/misc/fastrpc.c, qcom,kaanapali-fastrpc sets
+dma_addr_bits_cdsp =3D 34, so fastrpc_cb_init() caps compute-cb@13 to
+below 16 GiB, which has no overlap with the [16 GiB, 1 TiB) window
+declared by iommu-ranges =3D <0x4 0x0 0xfc 0x0>.
+
+fastrpc_session_alloc() also hands out compute-cb@13 as a normal session
+rather than a dedicated extended bank, so this DTS change needs to wait
+for the prerequisite binding, IOMMU, and FastRPC driver support to land.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-nord-exten=
+ded-mapping-v1-1-48ce24037036@oss.qualcomm.com?part=3D1
