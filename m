@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346705;
-	b=uOfLODnQVSKdbT2Jq16W6pTUZUDED6v3DEhHMTWG/TfZZt/WuDOqxgZUB1ezODXuKrxR
-	 N3PBGscfIapofTnEO648A61CyRhzR5OUC/3CE793M7CGCzMTPg6hqMI7rfDOVQVFLspvG
-	 ahINvAPbxQr1/DY4bo8KPLBGSk6YuOAjFuAVNwc6Z6ichTCaCpBtCEKTHop/wY+PkPOZZ
-	 IET4mjP644aDxh4vWMSwgJkQISg10B5V/5n0WZxXt4Izaq/L3EfM0Rqvbu2Ei0NdpnoWu
-	 y4X1b9f1lvDDUIewGRvn4+OdhmfZWfv6Mg5CKa4uYsPxyA/uJBaDhNHkYX0E8aiNjWQ==
+	t=1797346782;
+	b=DQFsFuY+KF5fPPCHm2fOAjYtJOUSB6hxWlo+GyGAjo6zTH8mkEB+i3LXN9ej+RZO2rei
+	 DphrkZTzKO5PFfziQnHujEX1zrGJ0lV0mmPcaHV3bqvlwdUPeD30nti63lFkXORMG54Hd
+	 xEm9IosNJP7S6M+P84e7DePTkQGLNOX7r8DWbhD3lACgrXFCEbujWP8v4cE6tagpNwG0s
+	 zCDg90Mb/Z6T0rxbl1jpIPOnBlz8aKjA08sSAoepd7p82iz+lKEAAdLt7ujgJ4fUHDGO/
+	 3ilAza9TtOSjdrzRZhrgDnOmeqMoA4bm5Mk4m5+y7qIyzzDi0iDUNS2rk26j9UmZskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346705;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-	b=foeviWRFca/HMqx18Henrlw+/09pQwjmFXnBwvvIw4FjY3ELBh88SOGqBEsWeiWssHWw
-	 RlG5j769kNXcm4kNOMOa6nZSMghZPUrr+8T9AvM248+GFliumBLngIs/nUsUCLnq06uD0
-	 qVbt1rtRtmtw+Nr72Pbq5MImbtfdmPJWsyYFsBFhlByXPQISuLUJGaqqk8/5tgl5RD3Mv
-	 vZvKGTP145lAftYeysVAH0EFp4CPqOojPKOvHQ12DInnPUBUJf/LP9z3Gqb6/opY+ySmp
-	 Q7QWPe5nr/+bVqkhZYahDk2oIcsxL1AvvSj/eInx36tFQ7wNKJnYDKHmCOs2RCyaqyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346782;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
+	b=en4M0TOgoC31TJ6ficTg3yUSydxj4NC5qX/Bws8EFWSQhzhB9e2n/Lwym8qE7fNRELBS
+	 w09VgSbgvWSi8nXqvJZr43brRQhg1Rj3ZxuFmQsysJLESlm8mPGV9HpeAKKJz+54Rcsex
+	 lgctHm7Ygd/QaKKVF284xWKxRmK6LRoV5RZ3WqQNDW02ermFu0Sw/nmYmyKMvI+lLVc0K
+	 ujrPwbA/nhucjq0E8ks7n1Ya/aTlZEaDSZXbpDe+Ny5E2KNzIajWfmZliqQ4mbZDdJZH7
+	 wZhpqvWXNpR0lZIH6du6+iLxeZdd3iIAjHpgbL+XiKfkUajdzOPr9hQjigx1Z95AsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330E4606A31F;
-	Tue, 15 Dec 2026 14:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54492606A31D;
+	Tue, 15 Dec 2026 14:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797346705; x=1828882705;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-  b=L3lpkD3bppF6chWYsfak04/v94iKJqO3VZFH/a0GCnNg0NHDDYgqpA+c
-   cqwzc51nB0SlhXTxK8JzSO1jD3gTR9yl3xfpoIidmOWqMdETfJbD9aZVW
-   fEs7c93jRZJU+hMWoEV1v8pHfvJbaSlpjchpQq02fSSs7V8bHX+2Y8XQF
-   t7LrOktu4NybwGIt7GlBIenb5C2TJgxUS7f3wWIbk34fw8gxIzBIQxs9i
-   5iHHj+rPLKTo1WBVzWD7EJhq1yXtPqTua00CzHCgvvD5p79Tw2yz2RIJX
-   Kye83atV946CwDeOUE3fnqqOY3xdZe/IJ7lHaPl966nIawBrtnEFmWcV0
-   A==;
-X-CSE-ConnectionGUID: 8s2J7vPCSJOSKCoIFOYZHw==
-X-CSE-MsgGUID: 09n7L4MtShSyvRNcSTh7Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6356231"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6356231"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:58:24 -0800
-X-CSE-ConnectionGUID: uCMSY5x/TzSgP2VbIH7ryQ==
-X-CSE-MsgGUID: 1MacUerMQrONMqZM3EmQGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18762527"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 06:58:19 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdTyq-00000000JFD-1fi0;
-	Tue, 15 Dec 2026 14:58:16 +0000
-Date: Tue, 15 Dec 2026 22:57:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kyle Switch <kyle.switch@motor-comm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com
-Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
- 2.5GbE phy
-Message-ID: <20261215224433.cPSNiw6U-lkp@intel.com>
-References: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037B31F00936;
+	Tue, 15 Dec 2026 14:59:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346782;
+	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BgBTAY+9sWs+hVwUVkYdd0WqmQU/W84zIvsDfE87v/zeHGS1UYG6U5+Njs3EzXg3F
+	 N5nvpfVyFEK/UnlKqZdbiH44a/SHFaFQWG6VTnHDfgyFKCOQ7EpObnn/Mm1TALQibG
+	 L6Xr+oF3d8h91iRAF4fkenCLxC//5hJX+VHIo7/UHYR729T3D/BOBCfYpzoklZH7/O
+	 8nplD6Rx4nxYQfzYRisRyFyng3n7d1yxTG68yJ6xbo+k+qs0m7SKK2Khnas15V1BC9
+	 MChkVFRr7bYKHDs/gn4iN34tFzSZtuHcqHvZX6E7EjW1wHQP7WHHqUHQGmQ1o+qVnN
+	 vp9mRu8NaN09g==
+Date: Tue, 15 Dec 2026 14:59:38 +0000
+From: Lee Jones <lee@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
+Message-ID: <20261215145938.GC4353@kernel.org>
+References: <20261204060605.20688-1-clamor95@gmail.com>
+ <20261204060605.20688-4-clamor95@gmail.com>
+ <sashiko-outbox-249210@kernel.org>
+ <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,33 +60,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
 
-Hi Kyle,
+On Sat, 05 Dec 2026, Svyatoslav Ryhel wrote:
 
-kernel test robot noticed the following build warnings:
+> пт, 4 груд. 2026 р. о 08:26 <sashiko-bot@kernel.org> пише:
+> >
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
+> > - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
+> >   dependency
+> > --
+> >
+> > commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
+> > Author: Svyatoslav Ryhel <clamor95@gmail.com>
+> >
+> > mfd: aat2870: Convert to use OF bindings
+> >
+> > This commit converts the AAT2870 MFD core, regulator, and backlight drivers
+> > to use Device Tree bindings and gpiod helpers, removing platform data
+> > support and the MFD cell registration table.
+> >
+> > > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> > > index c7ff8997beb15..889155282b82f 100644
+> > > --- a/drivers/mfd/Kconfig
+> > > +++ b/drivers/mfd/Kconfig
+> > > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
+> > >       select MFD_CORE
+> > >       depends on I2C=y
+> > >       depends on GPIOLIB || COMPILE_TEST
+> > > -     depends on GPIOLIB_LEGACY
+> > >       help
+> > >         If you say yes here you get support for the AAT2870.
+> > >         This driver provides common support for accessing the device,
+> >
+> > [Severity: Low]
+> > Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
+> > (or OF || COMPILE_TEST)?
+> >
+> > The driver no longer uses the MFD core API after switching to
+> > devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
+> > devm_of_platform_populate() compiles to a stub that unconditionally
+> > returns -ENODEV, causing aat2870_i2c_probe() to always fail.
+> >
+> > > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> > > index 5d43fd1da96e9..f5409dd91efb3 100644
+> > > --- a/drivers/mfd/aat2870-core.c
+> > > +++ b/drivers/mfd/aat2870-core.c
+> >
+> > [ ... ]
+> >
+> > > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *client)
+> >
+> > [ ... ]
+> >
+> > > +     ret = devm_of_platform_populate(&client->dev);
+> > > +     if (ret) {
+> > > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
+> > > +             return dev_err_probe(&client->dev, ret, "Failed to populate cells\n");
+> > >       }
+> >
+> > [Severity: Medium]
+> > Can this populate the root Device Tree node and leak child devices if
+> > client->dev.of_node is NULL?
+> >
+> > Because aat2870_i2c_driver retains .id_table, an I2C client can still bind
+> > without a Device Tree node (for example via sysfs new_device).  When root
+> > is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
+> > and populates top-level DT nodes under &client->dev.
+> >
+> > On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
+> > NULL, leaking any devices populated during probe.  Dropping .id_table or
+> > returning an error when client->dev.of_node is NULL would prevent this.
+> >
+> 
+> Should I drop .id_table? Since this driver was set for removal due to
+> lack of in-kernel users I see no benefit in keeping .id_table. The new
+> device using this driver (LG Optimus 2X P990) I am going to upstream
+> relies on device tree.
 
-[auto build test WARNING on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Kyle-Switch/dt-bindings-net-Document-Motorcomm-YT8824-PHY-package/20261214-184252
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261214104254.2019202-4-kyle.switch%40motor-comm.com
-patch subject: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215224433.cPSNiw6U-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/net/phy/motorcomm.c:4175 expecting prototype for yt8521_write_page(). Prototype was for yt8824_soft_reset() instead
+No complaints from me.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Lee Jones
