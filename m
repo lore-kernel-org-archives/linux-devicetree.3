@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336792;
-	b=hZwrtGK/9jhcdnHW2v5p/odmJj8T9xxO6IZt0u/tzR+lYd8At+OurU3oTkynoYnfuiDn
-	 RL25WkWASf1WYdnGL8P0nhrD3bcLimukr5cRuIBUPCH/lrZD32M1nGTolLk7FT9tKNvH6
-	 ZcQtiagJXVRcMSaxN4cE/9gvrvIX0fY7H9nbV91AJo7/QM4j5gFo9TJrnfLqh4kfbsWbt
-	 lWf/YcDibDnCIM6+uPm7OrQXWj08Rp3YZc4ROg+HDAvLJJZkdCEEm6FqKpHzfKS18eoAx
-	 Iubh2rQIfiJMhJ2lyNITSq+D7bvz/XKcdnbzIEiMTaMXJaNROyQcF0NPhQJOo/oBljQ==
+	t=1797336953;
+	b=xd2MC7vrRrxZkQYSHu6ETpc23dkD4UHmU0ft8fVy30Rk+Xn1vVN6LwotyxyPPNzYhLcf
+	 ar6uGEfFCkUMTI5mFE7cfPdHPgn45LP6XoRC6ziIP1wuwy5a0UR4H2Bpd6g9Ejv/QsW1L
+	 aKf68eflJJhdO+X+euKDoqKeMj3MPkt4pkVZQQq6GkoyuDZVnUEAlfiKGlsgWoHlDZIz/
+	 AILz1+cfezc6w9nEEvYHLVIzp0WcusoZmwI6czTz2vpYIeELwGYDJj+Y85z7D4bMu6awy
+	 PRDQ4A/tyCB72K4z+62o6i/zogDiF2QESfiE7G+TJMVJ8QF6up4KvFOZzOTcV1iQytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336792;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=vAdrcSjUUxoLPtBIlH6q12fASnkyV7VuGG2sC2n7TMM=;
-	b=vfx1vOWNj04avZtnxkf/nIGjon4uCLQeUD/L1z0UaKo6eVDY0sTYwq7W6Ga4fzYUOH9S
-	 WgrPP40KmFMzrrmbD4DNpZETFoN07RH/xQ5eCe/zDP98Kt43LJm+n4Uh5yRKZZGflNLWh
-	 gN6BYRpuoNwThKXD+3v1fWLm9VXZXq9fZ4Tush+P1xicXHb1hCl7SPLZ5WqnxkX8iUJEv
-	 +splxt5FSrZdjt99dTSr6bsUPYgEDnjG2A9+SMza4Lpa5gkY86TzeGYvbv9y1QeoIey1T
-	 7RFk6BZsE9XjYbD0+f51ty50kO6a4FKauw9VyNeuNHULl2js+A/9ujYpUsWUy3bImdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336953;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=MOTnfhH3ACUZqAdu8TE54jGiiaNqi4UzsUSKAkZOHqE=;
+	b=hXMdxm24DIzvP4VeC3o07GC0S0WgLVAXws3MXq/G7n8MMqzwBIg6TFM+yJt2PM9Ma/+v
+	 46UEIgOdD+HeWZGhnmCQGgFNCBH5BTSsU3wAfh7Cu22T+IxdqWdT/yQt0HdxTF9DvcnB5
+	 NQeHdZKlcxsg8uryylz9aj0qj93aCPmTtHCjpmmcCfYRFhwIJwJ9iKOokvHJvM02HGS4M
+	 uckoq3ad0RIdWQ6umsnRWBP7xw0lAzjD5mdjrsj+VFcivMGqK9xTGiVWGxHsLa5upaRme
+	 /HC80exBEu5o3Bm+UydSpCNuXC81+1TMnS+Yya71gwTcUQwTS9oevDSLweZfRPnSlBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TMhJAhVi;
-	arc=none smtp.remote-ip=160.236.53.126
-Received: from mail-m16023653126.xmail.ntesmail.com (mail-m16023653126.xmail.ntesmail.com [160.236.53.126])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="QhmPhIs/";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8576606A329;
-	Tue, 15 Dec 2026 12:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8576606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DDC606A31D;
+	Tue, 15 Dec 2026 12:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24DDC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TMhJAhVi
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71031ec0c;
-	Tue, 15 Dec 2026 20:12:52 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QhmPhIs/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3E6CF4E419C4;
+	Tue, 15 Dec 2026 12:15:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F0A8660080;
+	Tue, 15 Dec 2026 12:15:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 079B0103C1208;
+	Tue, 15 Dec 2026 13:15:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797336943; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=MOTnfhH3ACUZqAdu8TE54jGiiaNqi4UzsUSKAkZOHqE=;
+	b=QhmPhIs/ivcLQWThwhI0f0Dya8r3tXrjDvoetzKK9ZE0qBkowS/DQ+WvCxTBrrLcdV93nf
+	tciNC7rl5oYu2eKWsvWHOwGa/Ohn+3NUkNgW3xmXnGl5xEnLz0MRt+skgdlfCMkLtGcKn+
+	WTLAMhhXy/cVUN340lqXeW6GZ4P66GCe2Dv1GxGl6MKwkPO9VCll46gC82qKJUMXUuehe8
+	I7LUQXI7ei9xMDkOm5iOw0/6/HUJj33eimgX1dYCf8Hms/4zBlWCyINJgKUvA+dNw5y+Ml
+	7bIMLnj/OUvVtFxRYHzAfSEpKJy35+Y8HMxcJobHTYhsNlSM9YZyfBrmKV441Q==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 4/5] counter: Add rockchip-pwm-capture driver
-Date: Tue, 15 Dec 2026 20:12:34 +0800
-Message-Id: <20261215121235.3176738-5-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215121235.3176738-1-damon.ding@rock-chips.com>
-References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v10 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Tue, 15 Dec 2026 13:15:20 +0100
+Message-ID: <20261215121521.63446-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,661 +79,140 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2799eafdd03a8kunm1405f894429a58
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ01MVkwfHxofSxlISkoYS1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=TMhJAhViBj7/yUK+gquDv1U1VP/wr8WwpY4pgSA+wFL8yCLrsuOx4mJLEWl/XHnMEOhkPxw9Le9yESJ+WGVlGreHVZ5jxKCMUAekveVDNUNMnd12FmfPc2cqP/FtOPTsfhEw3hEh4/jWtXrrL5uLrDlufsMfQRmrmpS4W/GhT7k=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=vAdrcSjUUxoLPtBIlH6q12fASnkyV7VuGG2sC2n7TMM=;
-	h=date:mime-version:subject:message-id:from;
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+From: George Cherian <gcherian@marvell.com>
 
-The PWMv4 capture function measures the duration of the high and low
-levels of an input waveform in PWMv4 working clock cycles.
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-Add a counter driver exposing the captured HPC/LPC counts and capture
-events to userspace. It binds to the capture MFD cell of the PWMv4
-core device and uses the shared regmap, clocks and interrupt. Only one
-function can be active per channel, so capture is selected by setting
-"rockchip,pwm-mode" to "capture" in the channel node.
-
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
 
-Changes in v9:
-- Read the enable state from the ENABLE and CTRL registers instead of
-  caching it, matching PWMV4_CTRL_CAP_FLAGS, so enable_read() works in
-  hardirq context without a mutex and count_read() always returns the
-  latched hardware values.
-- Pulse PWMV4_CTRL_UPDATE_EN when enabling capture, so the capture mode
-  written to PWM_CTRL is latched. (Sashiko)
-- Implement .events_configure() to unmask the capture interrupts only
-  for watched channels, clearing stale capture status first. (Sashiko)
-- Reject enable writes with -ENODEV once removal started, so a
-  concurrent sysfs write cannot re-enable the channel after remove()
-  quiesced it. (Sashiko)
-- Add suspend/resume callbacks that stop capture before the PWMv4 state
-  is lost and reprogram the channel on resume. (Sashiko)
+v10: Add Krzysztof's R-b
 
-Changes in v8:
-- Quiesce capture before requesting the shared IRQ, and only handle
-  interrupts that are actually enabled, so stale firmware state cannot
-  raise spurious events. (Sashiko)
-- Publish the enabled state before unmasking interrupts, stop the
-  channel before clearing the status, synchronize with the handler when
-  disabling, and use READ_ONCE()/WRITE_ONCE() for the enabled flag
-  accesses that are not covered by the mutex. (Sashiko)
-- Deassert the shared interrupt line before freeing the IRQ in
-  remove(), and unregister the counter before releasing the clocks.
-  (Sashiko)
-- Avoid mixing guard() based locking with goto based unwinding.
-  (Sashiko)
-- Add a platform MODULE_ALIAS so the counter driver can be autoloaded.
-  (Sashiko)
+v9:
+- Put 'device_type' before reg/ranges
 
-Changes in v7:
-- Bind to the PWMv4 core's "rockchip-pwm-v4-capture" MFD cell device
-  instead of an OF compatible, following the single-node binding
-  rework. (Conor)
-- Serialize the enable/disable transitions with a mutex, and clear
-  stale interrupt status and set the enabled flag before unmasking the
-  capture interrupts. (Sashiko)
-- Register the counter with counter_add() and free the interrupt
-  before counter_unregister() in remove, so that sysfs, the interrupt
-  handler and the counter core are torn down in a safe order. (Sashiko)
-- Return IRQ_HANDLED once the capture interrupts have been handled;
-  other status bits belong to other functions of the channel. (Sashiko)
-- Set the counter parent device, add a function_read callback, and add
-  a watch_validate callback rejecting unsupported watches. (Sashiko)
-- Push COUNTER_EVENT_CAPTURE instead of COUNTER_EVENT_CHANGE_OF_STATE.
-- Drop the adoption of a capture left running by firmware.
+v8:
+- Rework IP description message
+- Only use "pci177d,a067" compatible string. The other ones did not add
+  any value.
+- Moved the DT example's reg/ranges property before #address-cells and
+  #size-cells.
 
-Changes in v6:
-- Bind to the "rockchip,rk3576-pwm-capture" function child instead of
-  relying on the MFD core to create a platform device.
-- Obtain the shared registers, clocks and interrupt from the PWMv4 core
-  device.
-- Use regmap_read()/regmap_write() instead of the removed
-  readl()/writel() helpers.
-- Keep the APB clock enabled while capture is running, as the capture
-  interrupts require it.
-- Enable the functional clock and take the rate lock before programming
-  the capture registers, and release them after stopping capture.
-- Model the PWM clock and PWM input as separate Signals, use a rising
-  edge action for the clock and none for the input, and implement
-  action_read().
-- Drop the redundant double negation in the enable comparison.
+v7:
+- Drop part of the description which was too implementation-specific
+- Reference /schemas/pci/pci-device.yaml and set unevaluatedProperties: false
+- Rename top-level node in example to pcie@0 and add device_type = "pci"
+- Use "pci177d,a067" as the base compatible string
+
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
+
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
+
+v3-v4: No change
+
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
 ---
- MAINTAINERS                            |   1 +
- drivers/counter/Kconfig                |   7 +
- drivers/counter/Makefile               |   1 +
- drivers/counter/rockchip-pwm-capture.c | 512 +++++++++++++++++++++++++
- 4 files changed, 521 insertions(+)
- create mode 100644 drivers/counter/rockchip-pwm-capture.c
+ .../bindings/mailbox/marvell,mhu.yaml         | 61 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
 
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..fa77ef639615
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  The AP-SCP Message Handling Unit (MHU) provides the mailbox communication
++  mechanism to the system, and is generally used to provide an implementation
++  of SCMI.
++
++properties:
++  compatible:
++    const: pci177d,a067
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie@0 {
++        device_type = "pci";
++        reg = <0x0 0x0>;
++        ranges = <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "pci177d,a067";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 4fb199892c6f..d18be46108a3 100644
+index aaa778b95277..0d575f85283b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -24357,6 +24357,7 @@ L:	linux-iio@vger.kernel.org
+@@ -16187,6 +16187,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
  S:	Maintained
- F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
- F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-+F:	drivers/counter/rockchip-pwm-capture.c
- F:	drivers/mfd/rockchip-pwm-v4.c
- F:	drivers/pwm/pwm-rockchip.c
- F:	include/linux/mfd/rockchip-pwm-v4.h
-diff --git a/drivers/counter/Kconfig b/drivers/counter/Kconfig
-index d30d22dfe577..c070e5da3345 100644
---- a/drivers/counter/Kconfig
-+++ b/drivers/counter/Kconfig
-@@ -90,6 +90,13 @@ config MICROCHIP_TCB_CAPTURE
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called microchip-tcb-capture.
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
  
-+config ROCKCHIP_PWM_CAPTURE
-+	tristate "Rockchip PWM Counter Capture driver"
-+	depends on MFD_ROCKCHIP_PWM_V4
-+	help
-+	  Generic counter framework driver for the PWM capture functionality
-+	  of Rockchip's PWMv4 controllers.
-+
- config RZ_MTU3_CNT
- 	tristate "Renesas RZ/G2L MTU3a counter driver"
- 	depends on RZ_MTU3
-diff --git a/drivers/counter/Makefile b/drivers/counter/Makefile
-index fa3c1d08f706..2bfcfc2c584b 100644
---- a/drivers/counter/Makefile
-+++ b/drivers/counter/Makefile
-@@ -17,3 +17,4 @@ obj-$(CONFIG_FTM_QUADDEC)	+= ftm-quaddec.o
- obj-$(CONFIG_MICROCHIP_TCB_CAPTURE)	+= microchip-tcb-capture.o
- obj-$(CONFIG_INTEL_QEP)		+= intel-qep.o
- obj-$(CONFIG_TI_ECAP_CAPTURE)	+= ti-ecap-capture.o
-+obj-$(CONFIG_ROCKCHIP_PWM_CAPTURE)	+= rockchip-pwm-capture.o
-diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/rockchip-pwm-capture.c
-new file mode 100644
-index 000000000000..615cf8e6453b
---- /dev/null
-+++ b/drivers/counter/rockchip-pwm-capture.c
-@@ -0,0 +1,512 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Copyright (c) 2025 Collabora Ltd.
-+ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
-+ *
-+ * A counter driver for the PWM capture function of Rockchip's PWMv4 hardware
-+ * block. It allows for measuring the high and low cycles of a PWM signal
-+ * through the generic counter framework.
-+ *
-+ * The shared registers, clocks and interrupt are owned by the PWMv4 core
-+ * driver; this function driver obtains them from its parent device.
-+ *
-+ * Authors:
-+ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-+ *     Damon Ding <damon.ding@rock-chips.com>
-+ */
-+
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/counter.h>
-+#include <linux/interrupt.h>
-+#include <linux/list.h>
-+#include <linux/mfd/rockchip-pwm-v4.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/regmap.h>
-+
-+struct rockchip_pwm_capture {
-+	struct rockchip_pwm_v4 *v4;
-+	struct counter_device *counter;
-+	struct mutex lock;
-+	u32 int_en;
-+	bool enabled;	/* capture state saved across suspend */
-+	bool removing;
-+};
-+
-+enum rkpwmc_signal_id {
-+	RKPWMC_SIGNAL_CLOCK = 0,
-+	RKPWMC_SIGNAL_INPUT = 1,
-+};
-+
-+static struct counter_signal rkpwmc_signals[] = {
-+	{
-+		.id = RKPWMC_SIGNAL_CLOCK,
-+		.name = "PWM Clock"
-+	},
-+	{
-+		.id = RKPWMC_SIGNAL_INPUT,
-+		.name = "PWM Input"
-+	},
-+};
-+
-+static const enum counter_synapse_action rkpwmc_clock_actions[] = {
-+	COUNTER_SYNAPSE_ACTION_RISING_EDGE,
-+};
-+
-+static const enum counter_synapse_action rkpwmc_input_actions[] = {
-+	COUNTER_SYNAPSE_ACTION_NONE,
-+};
-+
-+static struct counter_synapse rkpwmc_pwm_synapses[] = {
-+	{
-+		.actions_list = rkpwmc_clock_actions,
-+		.num_actions = ARRAY_SIZE(rkpwmc_clock_actions),
-+		.signal = &rkpwmc_signals[RKPWMC_SIGNAL_CLOCK]
-+	},
-+	{
-+		.actions_list = rkpwmc_input_actions,
-+		.num_actions = ARRAY_SIZE(rkpwmc_input_actions),
-+		.signal = &rkpwmc_signals[RKPWMC_SIGNAL_INPUT]
-+	},
-+};
-+
-+static const enum counter_function rkpwmc_functions[] = {
-+	COUNTER_FUNCTION_INCREASE,
-+};
-+
-+static int rkpwmc_hw_get_clocks(struct rockchip_pwm_capture *pc)
-+{
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	int ret;
-+
-+	/*
-+	 * Capture interrupts require the APB clock to stay enabled, so keep a
-+	 * reference for as long as capture is running.
-+	 */
-+	ret = clk_enable(v4->pclk);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_enable(v4->core);
-+	if (ret)
-+		goto err_pclk;
-+
-+	ret = clk_rate_exclusive_get(v4->core);
-+	if (ret)
-+		goto err_core;
-+
-+	return 0;
-+
-+err_core:
-+	clk_disable(v4->core);
-+err_pclk:
-+	clk_disable(v4->pclk);
-+
-+	return ret;
-+}
-+
-+static void rkpwmc_hw_put_clocks(struct rockchip_pwm_capture *pc)
-+{
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+
-+	clk_rate_exclusive_put(v4->core);
-+	clk_disable(v4->core);
-+	clk_disable(v4->pclk);
-+}
-+
-+static int rkpwmc_hw_enable(struct rockchip_pwm_capture *pc)
-+{
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	int ret;
-+
-+	ret = rkpwmc_hw_get_clocks(pc);
-+	if (ret)
-+		return ret;
-+
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
-+	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
-+	regmap_write(v4->map, PWMV4_REG_INTSTS, PWMV4_CAPTURE_INT_MASK);
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(true) | PWMV4_CLK_EN(true));
-+
-+	return 0;
-+}
-+
-+static void rkpwmc_hw_disable(struct rockchip_pwm_capture *pc)
-+{
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(false));
-+
-+	synchronize_irq(v4->irq);
-+	regmap_write(v4->map, PWMV4_REG_INTSTS, PWMV4_CAPTURE_INT_MASK);
-+}
-+
-+static int rkpwmc_hw_is_enabled(struct rockchip_pwm_capture *pc, bool *enabled)
-+{
-+	u32 val;
-+	u32 ctrl;
-+	int ret;
-+
-+	ret = regmap_read(pc->v4->map, PWMV4_REG_ENABLE, &val);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(pc->v4->map, PWMV4_REG_CTRL, &ctrl);
-+	if (ret)
-+		return ret;
-+
-+	*enabled = (val & PWMV4_EN_BOTH_MASK) == PWMV4_EN_BOTH_MASK &&
-+		   (ctrl & PWMV4_CTRL_COM_MASK) == PWMV4_CTRL_CAP_CONF;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_enable_read(struct counter_device *counter,
-+			      struct counter_count *count,
-+			      u8 *enable)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	bool enabled;
-+	int ret;
-+
-+	ret = rkpwmc_hw_is_enabled(pc, &enabled);
-+	if (ret)
-+		return ret;
-+
-+	*enable = enabled;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_enable_write(struct counter_device *counter,
-+			       struct counter_count *count,
-+			       u8 enable)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	bool enabled;
-+	int ret;
-+
-+	guard(mutex)(&pc->lock);
-+
-+	if (pc->removing)
-+		return -ENODEV;
-+
-+	ret = rkpwmc_hw_is_enabled(pc, &enabled);
-+	if (ret)
-+		return ret;
-+
-+	if (enable == enabled)
-+		return 0;
-+
-+	if (enable)
-+		return rkpwmc_hw_enable(pc);
-+
-+	rkpwmc_hw_disable(pc);
-+	rkpwmc_hw_put_clocks(pc);
-+
-+	return 0;
-+}
-+
-+static struct counter_comp rkpwmc_ext[] = {
-+	COUNTER_COMP_ENABLE(rkpwmc_enable_read, rkpwmc_enable_write),
-+};
-+
-+enum rkpwmc_count_id {
-+	RKPWMC_COUNT_LPC = 0,
-+	RKPWMC_COUNT_HPC = 1,
-+};
-+
-+static struct counter_count rkpwmc_counts[] = {
-+	{
-+		.id = RKPWMC_COUNT_LPC,
-+		.name = "Low Polarity Capture",
-+		.functions_list = rkpwmc_functions,
-+		.num_functions = ARRAY_SIZE(rkpwmc_functions),
-+		.synapses = rkpwmc_pwm_synapses,
-+		.num_synapses = ARRAY_SIZE(rkpwmc_pwm_synapses),
-+		.ext = rkpwmc_ext,
-+		.num_ext = ARRAY_SIZE(rkpwmc_ext),
-+	},
-+	{
-+		.id = RKPWMC_COUNT_HPC,
-+		.name = "High Polarity Capture",
-+		.functions_list = rkpwmc_functions,
-+		.num_functions = ARRAY_SIZE(rkpwmc_functions),
-+		.synapses = rkpwmc_pwm_synapses,
-+		.num_synapses = ARRAY_SIZE(rkpwmc_pwm_synapses),
-+		.ext = rkpwmc_ext,
-+		.num_ext = ARRAY_SIZE(rkpwmc_ext),
-+	},
-+};
-+
-+static int rkpwmc_count_read(struct counter_device *counter,
-+			     struct counter_count *count, u64 *value)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	u32 val;
-+	int ret;
-+
-+	switch (count->id) {
-+	case RKPWMC_COUNT_LPC:
-+		ret = regmap_read(v4->map, PWMV4_REG_LPC, &val);
-+		break;
-+	case RKPWMC_COUNT_HPC:
-+		ret = regmap_read(v4->map, PWMV4_REG_HPC, &val);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	*value = val;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_action_read(struct counter_device *counter, struct counter_count *count,
-+			      struct counter_synapse *synapse, enum counter_synapse_action *action)
-+{
-+	if (synapse->signal->id == RKPWMC_SIGNAL_CLOCK)
-+		*action = COUNTER_SYNAPSE_ACTION_RISING_EDGE;
-+	else
-+		*action = COUNTER_SYNAPSE_ACTION_NONE;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_function_read(struct counter_device *counter,
-+				struct counter_count *count,
-+				enum counter_function *function)
-+{
-+	*function = COUNTER_FUNCTION_INCREASE;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_watch_validate(struct counter_device *counter, const struct counter_watch *watch)
-+{
-+	if (watch->event != COUNTER_EVENT_CAPTURE)
-+		return -EINVAL;
-+
-+	if (watch->channel >= ARRAY_SIZE(rkpwmc_counts))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_events_configure(struct counter_device *counter)
-+{
-+	struct rockchip_pwm_capture *pc = counter_priv(counter);
-+	struct counter_event_node *event_node;
-+	u32 int_en = PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false);
-+	bool requested = false;
-+
-+	list_for_each_entry(event_node, &counter->events_list, l) {
-+		if (event_node->event != COUNTER_EVENT_CAPTURE)
-+			return -EINVAL;
-+
-+		switch (event_node->channel) {
-+		case RKPWMC_COUNT_LPC:
-+			int_en |= PWMV4_INT_LPC_W(true);
-+			requested = true;
-+			break;
-+		case RKPWMC_COUNT_HPC:
-+			int_en |= PWMV4_INT_HPC_W(true);
-+			requested = true;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+	}
-+
-+	WRITE_ONCE(pc->int_en, int_en);
-+	if (requested)
-+		regmap_write(pc->v4->map, PWMV4_REG_INTSTS, PWMV4_CAPTURE_INT_MASK);
-+
-+	regmap_write(pc->v4->map, PWMV4_REG_INT_EN, int_en);
-+
-+	return 0;
-+}
-+
-+static const struct counter_ops rkpwmc_ops = {
-+	.function_read = rkpwmc_function_read,
-+	.action_read = rkpwmc_action_read,
-+	.count_read = rkpwmc_count_read,
-+	.events_configure = rkpwmc_events_configure,
-+	.watch_validate = rkpwmc_watch_validate,
-+};
-+
-+static irqreturn_t rkpwmc_irq_handler(int irq, void *data)
-+{
-+	struct rockchip_pwm_capture *pc = data;
-+	u32 intsts;
-+	u32 inten;
-+	u32 clr = 0;
-+	int ret;
-+
-+	ret = regmap_read(pc->v4->map, PWMV4_REG_INTSTS, &intsts);
-+	if (ret)
-+		return IRQ_NONE;
-+
-+	ret = regmap_read(pc->v4->map, PWMV4_REG_INT_EN, &inten);
-+	if (ret)
-+		return IRQ_NONE;
-+
-+	intsts &= inten & PWMV4_CAPTURE_INT_MASK;
-+	if (!intsts)
-+		return IRQ_NONE;
-+
-+	if (intsts & PWMV4_INT_LPC) {
-+		clr |= PWMV4_INT_LPC;
-+		counter_push_event(pc->counter, COUNTER_EVENT_CAPTURE, 0);
-+	}
-+
-+	if (intsts & PWMV4_INT_HPC) {
-+		clr |= PWMV4_INT_HPC;
-+		counter_push_event(pc->counter, COUNTER_EVENT_CAPTURE, 1);
-+	}
-+
-+	if (clr)
-+		regmap_write(pc->v4->map, PWMV4_REG_INTSTS, clr);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int rkpwmc_suspend(struct device *dev)
-+{
-+	struct rockchip_pwm_capture *pc = dev_get_drvdata(dev);
-+	bool enabled;
-+	int ret;
-+
-+	guard(mutex)(&pc->lock);
-+
-+	ret = rkpwmc_hw_is_enabled(pc, &enabled);
-+	if (ret)
-+		return ret;
-+
-+	pc->enabled = enabled;
-+
-+	if (!enabled)
-+		return 0;
-+
-+	rkpwmc_hw_disable(pc);
-+	rkpwmc_hw_put_clocks(pc);
-+
-+	return 0;
-+}
-+
-+static int rkpwmc_resume(struct device *dev)
-+{
-+	struct rockchip_pwm_capture *pc = dev_get_drvdata(dev);
-+
-+	guard(mutex)(&pc->lock);
-+
-+	regmap_write(pc->v4->map, PWMV4_REG_INT_EN, READ_ONCE(pc->int_en));
-+
-+	if (!pc->enabled)
-+		return 0;
-+
-+	return rkpwmc_hw_enable(pc);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(rkpwmc_pm_ops, rkpwmc_suspend, rkpwmc_resume);
-+
-+static int rockchip_pwm_capture_probe(struct platform_device *pdev)
-+{
-+	struct rockchip_pwm_capture *pc;
-+	struct rockchip_pwm_v4 *v4;
-+	struct counter_device *counter;
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	counter = devm_counter_alloc(dev, sizeof(*pc));
-+	if (!counter)
-+		return -ENOMEM;
-+
-+	pc = counter_priv(counter);
-+	pc->counter = counter;
-+	mutex_init(&pc->lock);
-+
-+	v4 = dev_get_drvdata(dev->parent);
-+	if (!v4)
-+		return dev_err_probe(dev, -ENODEV, "missing parent PWMv4 core data\n");
-+
-+	pc->v4 = v4;
-+
-+	counter->parent = dev;
-+	counter->name = pdev->name;
-+	counter->signals = rkpwmc_signals;
-+	counter->num_signals = ARRAY_SIZE(rkpwmc_signals);
-+	counter->ops = &rkpwmc_ops;
-+	counter->counts = rkpwmc_counts;
-+	counter->num_counts = ARRAY_SIZE(rkpwmc_counts);
-+
-+	platform_set_drvdata(pdev, pc);
-+
-+	regmap_write(v4->map, PWMV4_REG_INT_EN, PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-+	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(false));
-+	regmap_write(v4->map, PWMV4_REG_INTSTS, PWMV4_CAPTURE_INT_MASK);
-+
-+	ret = devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED, pdev->name, pc);
-+	if (ret)
-+		return ret;
-+
-+	ret = counter_add(counter);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "Failed to add counter\n");
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void rockchip_pwm_capture_remove(struct platform_device *pdev)
-+{
-+	struct rockchip_pwm_capture *pc = platform_get_drvdata(pdev);
-+	struct rockchip_pwm_v4 *v4 = pc->v4;
-+	bool was_enabled = false;
-+
-+	mutex_lock(&pc->lock);
-+
-+	pc->removing = true;
-+
-+	if (rkpwmc_hw_is_enabled(pc, &was_enabled))
-+		dev_warn(&pdev->dev, "failed to read enable state\n");
-+
-+	/* Deassert the shared interrupt line before freeing the IRQ. */
-+	regmap_write(v4->map, PWMV4_REG_INT_EN,
-+		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-+
-+	rkpwmc_hw_disable(pc);
-+
-+	mutex_unlock(&pc->lock);
-+
-+	devm_free_irq(&pdev->dev, v4->irq, pc);
-+	counter_unregister(pc->counter);
-+
-+	if (was_enabled)
-+		rkpwmc_hw_put_clocks(pc);
-+}
-+
-+static struct platform_driver rockchip_pwm_capture_driver = {
-+	.probe = rockchip_pwm_capture_probe,
-+	.remove = rockchip_pwm_capture_remove,
-+	.driver = {
-+		.name = "rockchip-pwm-v4-capture",
-+		.pm = pm_sleep_ptr(&rkpwmc_pm_ops),
-+	},
-+};
-+module_platform_driver(rockchip_pwm_capture_driver);
-+MODULE_ALIAS("platform:rockchip-pwm-v4-capture");
-+
-+MODULE_AUTHOR("Nicolas Frattaroli <nicolas.frattaroli@collabora.com>");
-+MODULE_AUTHOR("Damon Ding <damon.ding@rock-chips.com>");
-+MODULE_DESCRIPTION("Rockchip PWM Counter Capture Driver");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("COUNTER");
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
 -- 
-2.34.1
+2.47.3
 
