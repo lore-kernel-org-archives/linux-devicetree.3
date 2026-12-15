@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330780;
-	b=CW2yxwCF20WRXcF32BcEx5Bn+jMp7tAQGM/8OA+EUvWStcsMWMpnZop7C+hDF2zv+49C
-	 DGt7UllJeNsmCPiVaRwfvZlvl32cZgD7hSRnmBEnF3Ez4b44+NwFjlnfFrTGix0J1xdDT
-	 HFtFrZcOHxV8LawOUHssSZDYHYfS77B75eC9WIaSD8XX2h/IfN/AdtgAdO6OUFO7OwVkf
-	 OicPHtRPgKtk0aL10tTsyYRHCGPw3JBIIx4JJnguJ6Mdqkj0ENkBYjc5n9z6vk79QkxRS
-	 dSsVHI6JYUCHQcqvgxxKBPt4u4RgiaWpCJ90BTWq3LrRCT9176EseM0j/VKfkxRmS7Q==
+	t=1797330910;
+	b=e5RI7IkuMW7gLeV6opfPDDNenn5vxHyml7v/oUPAdG3Pf3jFAnNE4NzuVrA57ecFrYFw
+	 utavfofz1o8ObSzQjHEdM41YOjM5/kCTuKGZgnvk6PNcMiuL++hK0ns2owLlXB5C2ijOX
+	 UimT1S9M7nXeCBjofax7gN5HEVVwX/t9R3TWyyFiPeKP7BRzz2B0JSiSCyW5iP0e56cRj
+	 bbO30crP+WkQDbLTzj4LOUQ8oT/Wha6AlWgdpPOxvzBAL4N+noEIdjpK4WJ2l6QKZdSy4
+	 BskEc8sVBUdUDXUMKlB4vxoCb17U8AGAW4Uw3NGigv9G90sRilCbttScotJz1tMnVaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330780;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=z8uHT74HdvRmBmT3N+NmRM4rJgIKQfFnM5cvrORNtAI=;
-	b=hd3NGDshwsOdLxQFcAxC9Z7LQYplrMDQ6tkXxpMBvW+ukgbiJ4iX0hp2pgfsS4oyvG0P
-	 iLmtG0Y9EhYkpcQjpYuKcf6CEyi2YiVp7WQCB7CqHT83UKfYU8vFDKB621ODjS4AT1TtC
-	 0pgwuJY2RjeVjStnR7lY5SQSV5+bL1pRgpxNsTU761G4kcmVZ0FVdlR3h1XFcib71v9OU
-	 KqLIhIa/QBcdbSENpsDzrcoXL4bRWATYyyrNRgRzHxPuEdxnpIX6/bgrZOJNjBRiF4tFq
-	 o5T7xj4DfCchPmwvbqOgwl+5puuPCieZuOK1TDT55Ff6z3PHqwLucH1eJgUO1UwW7xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FQCVlgt/G34jJwgBskVbirhldNIs6m/vCD1Xn8qqGPA=;
+	b=ABaTD0KBlxtCNpb6z60pMBuG0ptrTQN3OIP/p6Si6ZQqdZL+4ne9g+YfZECpgh9xDmR3
+	 m76ZwFoaCEiTDAzUgKrTGwdWGNf9gixx/9OHK7v5Empplvu/+RQ/3iAyUb8z5F4841hX0
+	 dldx2zfwn4AYNWbWCi1fLC5yA1++t+vZVOF+mgzE/vmgqRHTvFq/HjdBRmlwq1J+qZmHm
+	 my0zkRBfUTEDUDvR0FAcbaCcujOJ8tYyxk4gBwpv66vVKPNPtXSbyrmtQN4+/2DsSfQBy
+	 uYAqqhxX1LfHrDAVcRzanMfl0TIrMMdLnHATNotm8rXgkZiImc01CHI5p6sPW14rY5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=15ejeQt+;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIAY7HFF;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD77606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFB7606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AFB7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=15ejeQt+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797330780; x=1828866780;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=TdUcHp/rZ5iSzmM5SYac2BBIBlFAeQIQuYb9U0AAXTQ=;
-  b=15ejeQt+0GvG3aCthKXvkPn9uLKPHGVHn/XqvXDA17MmKpdLqxa5GBoU
-   l9FPoHHaWpb79008For3WdkU88k80/Z0gk0K/ERCMB/uL+v4acbVHR9wr
-   2kJCSMxgalKVUuA+hg6wcvOYeV6q9cUPe781qZZ86kPQrLeKZBHZTT88/
-   Hwx/sgavHGTQeUwDr/IpxqPPuEOOkL+hfD6N70YY0AALy69LnDQsl8a6v
-   3m2b/rtg+tXo969OiOrAmgLvPDuJMQkLC+hpac8Ty337rwpmts7RHDdEt
-   f/g1JYL8hh8kuv9xx9RNFKdVbguC0gbzp0U4lcacXVYzUgnd8653ffT+V
-   g==;
-X-CSE-ConnectionGUID: UelDdg4jR4GN9oDAMRno0g==
-X-CSE-MsgGUID: 1GhOpajzQGeDj1JxOO8NzQ==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="299342918"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 03:32:59 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 03:32:58 -0700
-Received: from hyd-ld-i35088.microchip.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Tue, 15 Dec 2026 03:32:55 -0700
-From: shravan kumar <shravan.chippa@microchip.com>
-To: <conor.dooley@microchip.com>, <valentina.fernandezalanis@microchip.com>,
-	<daire.mcnamara@microchip.com>
-CC: <robh@kernel.org>, <krzk+dt@kernel.org>, <pjw@kernel.org>,
-	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <praveen.kumar@microchip.com>,
-	<shravan.chippa@microchip.com>, <linux-riscv@lists.infradead.org>,
-	<devicetree@vger.kernel.org>
-Subject: [PATCH 2/2] dts: riscv: microchip: add initial DT for Motor Control Kit
-Date: Tue, 15 Dec 2026 16:02:42 +0530
-Message-ID: <20261215103242.1039298-3-shravan.chippa@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215103242.1039298-1-shravan.chippa@microchip.com>
-References: <20261215103242.1039298-1-shravan.chippa@microchip.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIAY7HFF
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so4292395e9.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:35:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797330908; x=1797935708; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FQCVlgt/G34jJwgBskVbirhldNIs6m/vCD1Xn8qqGPA=;
+        b=WIAY7HFFg6Wr5eKqJ0i1VbzBFWHom02RgndcZ4qbp5ziCl2GyX3+mXPC59CuSnYG6N
+         rYUmUXyeUAE6lHGWh4XgtoWKgLe35Q413fFl+DjjoiIXMYbBmuirEgzgcD2L4jlKOv5Q
+         ywzbJB/CM3W7f5hUxehIxWIFMDQ54i88d3hONkg1/t6xZjTbCqoKc380/7MvH+5Im7p+
+         bKLoTow7lR/1a+mHtCLxizxACQrObbajD/0QLc++ORoWCD6A6E5Dh78P4TgPi5cDZ/g/
+         y22Xl8Yph+WsxvgBXJPhlbZ74XfkQgZDWxTvjH0OQDJHa+bnxg7BW/wrVRNc7KYWca8L
+         zZyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797330908; x=1797935708;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FQCVlgt/G34jJwgBskVbirhldNIs6m/vCD1Xn8qqGPA=;
+        b=qkEnhp+KdT1vo7Tdv7KBRAd5STkyNRd0IvWt0GcCnKlplWrBa3VeZMC6ta3Appi/pA
+         I9fVIlpiyFLz08B6KhmzaQ8zZfPW+HwVwcQsAKLVbW3ybTmLTRJUybmaAQgNxG91Kmae
+         N1xUXIfGlq/Kxjn8xSLa85vJYV7pSAGoymQHCkBq61lNMbE2cCe6QxF2FZ0dy2eAslTt
+         VLL6dP+5DqIFguZWjopOur5XamWXAtVsaJa+Is3NEniw9OwF3tHx5m3YNK+W1Im3kzy7
+         uCNxt+71KxAC2ZvnQm1PvqENVcEh+M1vybye+IHYWQ9pL2T/k21OGXNFe/4hthn0/eKL
+         RQbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO6j4O4jj9+wM2ieDBmaLJnKxCkyBLbPnH8HFhusXwLsU9fnURBqJhZnTEFlRfIc/QWDXWG5aVeMCk@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TGKjA/lwjR5lQhp4QOK2xJqWKqmZVeSXieUQLOScJL+250K9G
+	0JshH1XHYCgSxSrjUNEHd3Q6vUUvud/kmx4ESkbvw3g4qW5Ir/2SazWWPi7i0RI=
+X-Gm-Gg: AZFdTZdgH1i1C1KzsmN/+59Pbz27UDz+ly+nU16ypeoV4KlU+Xsa3mXXF0Hn/WLrXXQ
+	UKHkyI9qsSJlx55Rit7GXV9+plMWoNUNXSP98WdOX13eU3vRNRRhQ/C2kGlTvKASugWCHzczm98
+	1k0aMNfeV8JZjJtB+Se873AeqXJA0fIkAzvq32Hgzw0R6qn2ZImWWmxxuJRVc1rikrMrAeU6say
+	o6nxeV0p5c84xJc1gkfRBhra7KSxlD9iaB1tXB/HMn70W3iEiDmw4Z6qw2Y4zDyb22yEhPz3kl1
+	4GpCHgS7Jfhk8+ncAAJP3Ks2ucWklw/wdiT7OPWfjW29O9fw2Inr7bwTnCkeErmySnCGOBO/v2/
+	MNxENKPNGmnl5zjeAhnqWppRnbMZOwz3R8dYU+KrhvHlW0aqp7uP+eaRmumzP/viboh33m+Dh80
+	8XtCroDQoTKg+bhSVvIlqEN3ig+zXZGqVgOdPpvXncO+jCo/LKNma3z4vCBDVYgfT+zPXIedimP
+	q0lGlGRGZZJcDKEiiy4yZIVRLJu2UOWg1hoL2VGQ2x3HlZeK4MnGKFALpQnA4CvTUtsMFmtM/qI
+	XQuMOyLKBVmPVMg3DKD6BCA5IkLbxQikuJ0U/6rD+G60f70kW6P2TiTaQA1iLENnEN5HqZWs46A
+	MciCvYs+vJ3KbaGuQssN6M04USHRYz45dyc8PVWg9
+X-Received: by 2002:a05:600c:1d1e:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bd8c4ee649mr28520235e9.26.1797330908353;
+        Tue, 15 Dec 2026 02:35:08 -0800 (PST)
+Received: from gm-5411 (host-94-89-17-99.business.telecomitalia.it. [94.89.17.99])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm2726550f8f.44.2026.12.15.02.35.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:35:07 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: francesco@dolcini.it
+Cc: andy.shevchenko@gmail.com,
+	brgl@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com,
+	francesco.dolcini@toradex.com,
+	gianfranco.mariotti94@gmail.com,
+	krzk+dt@kernel.org,
+	linusw@kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mwalle@kernel.org,
+	robh@kernel.org
+Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and disable burst transfers
+Date: Tue, 15 Dec 2026 11:35:03 +0100
+Message-ID: <20261215103503.10580-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261215060043.GA6383@francesco-nb>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-2-gianfranco.mariotti94@gmail.com> <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com> <20261214203913.140479-1-gianfranco.mariotti94@gmail.com> <20261215060043.GA6383@francesco-nb>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,240 +110,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-From: Shravan Chippa <shravan.chippa@microchip.com>
+Hi Francesco,
 
-Add Device Tree Source files for the Microchip PolarFire SoC Motor
-Control Kit development board based on the MPFS095 SoM. This includes:
+On Tue, Dec 15, 2026 at 07:00:43AM +0100, Francesco Dolcini wrote:
+> On Mon, Dec 14, 2026 at 09:39:13PM +0100, Gianfranco Mariotti wrote:
+> > Yes, multi-byte writes actually fail on the hardware with -EIO because
+> > the chip NACKs after the first data byte:
+> > 
+> >   # i2ctransfer -f -y 6 w4@0x43 0x03 0x08 0x00 0x08
+> >   Error: Sending messages failed: Input/output error
+> >   # i2cget -f -y 6 0x43 0x03
+> >   0x08
+> >   # i2cget -f -y 6 0x43 0x05
+> >   0x00
+> > 
+> > So when regcache_sync() tries to sync 0x03..0x05 as a block on resume,
+> > only 0x03 is written and regcache_sync() aborts with -EIO before
+> > restoring 0x05.
+> > 
+> > I will include this in the commit message for v3 so the actual failure
+> > is clear.
+> 
+> For what is worth the original FXL6408 chip this driver was written for
+> just works. It seems something specific of the new (not-so)-compatible
+> chip you are working on.
 
-- mpfs095-som.dtsi: SoM-level definitions covering memory layout,
-  reserved memory regions, eMMC/SD, USB, RTC, system controller,
-  and QSPI flash.
-- mpfs-motor-control-kit.dts: Top-level board DTS enabling UART,
-  CAN, I2C, GPIO LEDs, and selecting the SoM
+I tried the same command on another board we have with an actual FXL6408
+at 1-0044 and got the exact same result:
 
-Signed-off-by: Shravan Chippa <shravan.chippa@microchip.com>
----
- arch/riscv/boot/dts/microchip/Makefile        |   1 +
- .../dts/microchip/mpfs-motor-control-kit.dts  |  66 ++++++++++
- .../riscv/boot/dts/microchip/mpfs095-som.dtsi | 124 ++++++++++++++++++
- 3 files changed, 191 insertions(+)
- create mode 100644 arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
- create mode 100644 arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+  # i2cget -f -y 1 0x44 0x03
+  0x1b
+  # i2cget -f -y 1 0x44 0x05
+  0x1a
+  # i2ctransfer -f -y 1 w4@0x44 0x03 0x08 0x00 0x08
+  Error: Sending messages failed: No such device or address
+  # i2cget -f -y 1 0x44 0x03
+  0x08
+  # i2cget -f -y 1 0x44 0x05
+  0x1a
 
-diff --git a/arch/riscv/boot/dts/microchip/Makefile b/arch/riscv/boot/dts/microchip/Makefile
-index 43f91cbf338b..63905a9bdc76 100644
---- a/arch/riscv/boot/dts/microchip/Makefile
-+++ b/arch/riscv/boot/dts/microchip/Makefile
-@@ -8,3 +8,4 @@ dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-polarberry.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-sev-kit.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-tysom-m.dtb
- dtb-$(CONFIG_ARCH_MICROCHIP) += pic64gx-curiosity-kit.dtb
-+dtb-$(CONFIG_ARCH_MICROCHIP) += mpfs-motor-control-kit.dtb
-diff --git a/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
-new file mode 100644
-index 000000000000..5d76b167d19e
---- /dev/null
-+++ b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/* Copyright (c) 2026 Microchip Technology Inc */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+#include "mpfs.dtsi"
-+#include "mpfs095-som.dtsi"
-+
-+/ {
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	model = "Microchip PolarFire-SoC Motor Control Kit";
-+	compatible = "microchip,mpfs-motor-control-kit-base-rtl-v2601",
-+		     "microchip,mpfs-motor-control-kit",
-+		     "microchip,mpfs095-som",
-+		     "microchip,mpfs";
-+
-+	aliases {
-+		serial0 = &mmuart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-1 {
-+			gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			label = "led1";
-+		};
-+
-+		led-2 {
-+			gpios = <&gpio2 1 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			linux,default-trigger = "heartbeat";
-+			label = "heartbeat";
-+			default-state = "off";
-+		};
-+	};
-+};
-+
-+&gpio2 {
-+	status = "okay";
-+};
-+
-+&i2c1 {
-+	status = "okay";
-+};
-+
-+&mmuart0 {
-+	status = "okay";
-+};
-+
-+&mmuart1 {
-+	status = "okay";
-+};
-+
-+&can1 {
-+	status = "okay";
-+};
-+
-diff --git a/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
-new file mode 100644
-index 000000000000..e1c4d24fb788
---- /dev/null
-+++ b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
-@@ -0,0 +1,124 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/* Copyright (c) 2026 Microchip Technology Inc */
-+
-+/* Clock frequency (in Hz) of the rtcclk */
-+#define RTCCLK_FREQ		   1000000
-+
-+/ {
-+	compatible = "microchip,mpfs095-som", "microchip,mpfs";
-+
-+	cpus {
-+		timebase-frequency = <RTCCLK_FREQ>;
-+	};
-+
-+	ddrc_cache_lo: memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x0 0x40000000>;
-+	};
-+
-+	ddrc_cache_hi: memory@1040000000 {
-+		device_type = "memory";
-+		reg = <0x10 0x40000000 0x0 0x40000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		hss_payload: region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x400000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&i2c0 {
-+	status = "okay";
-+	clock-frequency = <400000>;
-+	eeprom@51 {
-+		compatible = "atmel,24c64";
-+		reg = <0x51>;
-+		status = "okay";
-+	};
-+};
-+
-+&irqmux {
-+	interrupt-map = <0 &plic 13>, <1 &plic 14>, <2 &plic 15>,
-+			<3 &plic 16>, <4 &plic 17>, <5 &plic 18>,
-+			<6 &plic 19>, <7 &plic 20>, <8 &plic 21>,
-+			<9 &plic 22>, <10 &plic 23>, <11 &plic 24>,
-+			<12 &plic 25>, <13 &plic 26>,
-+
-+			<32 &plic 27>, <33 &plic 28>, <34 &plic 29>,
-+			<35 &plic 30>, <36 &plic 31>, <37 &plic 32>,
-+			<38 &plic 33>, <39 &plic 34>, <40 &plic 35>,
-+			<41 &plic 36>, <42 &plic 37>, <43 &plic 38>,
-+			<44 &plic 39>, <45 &plic 40>, <46 &plic 41>,
-+			<47 &plic 42>, <48 &plic 43>, <49 &plic 44>,
-+			<50 &plic 45>, <51 &plic 46>, <52 &plic 47>,
-+			<53 &plic 48>, <54 &plic 49>, <55 &plic 50>,
-+
-+			<64 &plic 53>, <65 &plic 53>, <66 &plic 53>,
-+			<67 &plic 53>, <68 &plic 53>, <69 &plic 53>,
-+			<70 &plic 53>, <71 &plic 53>, <72 &plic 53>,
-+			<73 &plic 53>, <74 &plic 53>, <75 &plic 53>,
-+			<76 &plic 53>, <77 &plic 53>, <78 &plic 53>,
-+			<79 &plic 53>, <80 &plic 53>, <81 &plic 53>,
-+			<82 &plic 53>, <83 &plic 53>, <84 &plic 53>,
-+			<85 &plic 53>, <86 &plic 53>, <87 &plic 53>,
-+			<88 &plic 53>, <89 &plic 53>, <90 &plic 53>,
-+			<91 &plic 53>, <92 &plic 53>, <93 &plic 53>,
-+			<94 &plic 53>, <95 &plic 53>;
-+};
-+
-+&mmc {
-+	bus-width = <4>;
-+	disable-wp;
-+	cap-sd-highspeed;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	sd-uhs-sdr12;
-+	sd-uhs-sdr25;
-+	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	status = "okay";
-+};
-+
-+&refclk {
-+	clock-frequency = <125000000>;
-+};
-+
-+&usb {
-+	status = "okay";
-+	dr_mode = "otg";
-+};
-+
-+&rtc {
-+	status = "okay";
-+};
-+
-+&mbox {
-+	status = "okay";
-+};
-+
-+&syscontroller {
-+	microchip,bitstream-flash = <&sys_ctrl_flash>;
-+	status = "okay";
-+};
-+
-+&syscontroller_qspi {
-+	status = "okay";
-+
-+	sys_ctrl_flash: flash@0 { // W25Q64JWSSIQ
-+		compatible = "jedec,spi-nor";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		spi-max-frequency = <20000000>;
-+		spi-rx-bus-width = <1>;
-+		reg = <0>;
-+		status = "okay";
-+	};
-+};
-+
--- 
-2.43.0
+The FXL6408 datasheet also says under "Register Write / Read" that the
+chip does not support burst read or write modes.
 
+With the driver as it is today you do not hit this because normal GPIO
+accesses are single-byte, and on resume regcache_mark_dirty() skips
+0x04 since its value still matches the initial num_reg_defaults_raw
+read, which splits 0x03 and 0x05 into two single-byte writes. Once we
+drop num_reg_defaults_raw so pre-configured pins are not mistaken for
+reset defaults and skipped on resume, regcache_sync() tries to write
+0x03..0x05 in one transfer and fails on both chips.
+
+Best regards,
+Gianfranco
