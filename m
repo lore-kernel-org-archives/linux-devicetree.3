@@ -1,100 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308860;
-	b=cqg6aeAO6SUjBnLKWupcB6Gej+5ep91MBIKixQ/iOlzVZi0dCrhSbTDTt69/+NdFDu6L
-	 VQiqQjOwrWtFUahquuG156isO8+Oodqikolc1F3/FebnJv7L1k3DZO1I4cH3Gz996khWB
-	 zVR8FGHqs7YN8NiKXHN9yggkEmkAtLDR75MMGWLpQ3Q8f6jniSLxHLJWOI8jjnXqC8mo4
-	 4ky4o6NkeZgBp+goA2rbj6yHBVftAsS8dA+xuECahAFZUqYfUXP6TeGvP6chtm9NdJ+7N
-	 1Nz0mV6UIfa5OA6iPCBjeGD8erI0V5JrxbOSc9VgTEbyNvpuTu0e8XZtL9IshmkvU+g==
+	t=1797309154;
+	b=kh5vUnX5n3ULyao/8Akn7ljJzJ5MdEMB8WvEl779Ao1hWOXvW3Y85T2kptlHKpy2mNSM
+	 odVOHvFy/CfBR5Nh0mUrKjvIo2qVDib1PODbFiz7uYhN92L3oMEQj2bAG77zVPALNSeXL
+	 0EfQgWEAqMLTOBOGIAUYZNnBbUbcI4fLsDzjcjBu59S9OhF4L77WVNeBQuYSznlqdQR1/
+	 6P7o1KNvISyEa3vpkQ14479I5RBSJzavCRVOIoeb5tb55CLfa0pTtAW67vFfaSFAJYzKc
+	 +RvWsMiJm73HDiA4CRPWMzW8c5i0Zch2u1O6WXgjaobyqcRgRgWg6ofJQGTTgSP4cdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hNKyju1j2Y80cRuVGT2JtsUHa5S+PDYiiY1u9ZOdIcU=;
-	b=HQQIVEp7ENjfRJqPtptSiJ8jWyA8UQUB3aHb1qmjeguarSXoa/S0BpxjaNZsLJqe52YP
-	 fXi/0dKvMUoeyHj/NQ8s0ONXtwEPIJPePA0kG+F6AXUZgRetByzRtEXeV5WWZO74ibCG3
-	 LC5d161ejeIZ7iAn/02Dl+P+1xHOaWfI97uI5o87ywA8gzkCi/RQ5MlAFIYFE0ehZ9mup
-	 hFYC49HLlSMVR23mzEUIPUMKucQ+3xzMtmVF4BR4r1HRSrCYXI2L1qpgbYIWOAtR0kjM4
-	 Mc9QYkjm5Q3Ybo1PyRKhRAEM6yE6MgXKEje+nOdzxuUnXAiXyHvv/5zrb2eoEg6H/Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309154;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wASjD5vfpTbmMcjRtJsqxJk9m74j0hZs/senTQngPik=;
+	b=xoa8vakw9aRGHRnQfV7fkep//Wuo6NUuBr2CGYjiJceb8mV3a7I2ldytTgmvXinX6VcQ
+	 DWcOD9txC39rf6PaVx0iVV+IUsaw/HiLjucqIxUZF5/LrpIedbKrPHCyZO7wLEvI1Y6VT
+	 CCez1s8eQXZTnX6U2BO1OLDiDem+R9FrH1fizXWwmFJPRDdsUMUo21lLjjGl6SgIEcHaJ
+	 843jNHAbnwFbgHaUlHtyqqs/z4aZfg4QYYns4QusboU09ek6qxN2P3DpLNuYNLuNVSXZS
+	 V/AECUwcvoXIOe40MDhKaqGXxBO1FAt4izqWOW75o+aSJJ0ZDboXmTS876Rg1F8LcMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ol6MO5Fn;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NjRApCzW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fA1HBey4;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F29A606A6B7
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F29A606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CFE606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ol6MO5Fn
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e09aa5264so178929f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:27:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NjRApCzW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fA1HBey4
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GRo63215759
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:32:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wASjD5vfpTbmMcjRtJsqxJk9m74j0hZs/senTQngPik=; b=NjRApCzWwIEqoT+n
+	p/4dOcvziSM2I4W9vRrmkm9x7CLV0MDzlMoFzFk4ngxqXFHGloZISWvYQ3C8budH
+	qBUsv6u5F2wToNDc+kzZB2aZd+c6OiSdLct8lN8v/yDnio+YPblbLTczi7VnQegw
+	9lceaIg7Petsx08kq5yoVWCieLFiOYS/QPoHK/kPoPq4JqezNmz2B06oXxSV6utY
+	Zkj0daYapChUGXvXmceerdYA18B5I0g4gOSnmHtdnnu0I0ADZr2+h0zKELe4PryD
+	6ZFcT+BWMv4dm72GMso9S1yH6oDbHRJgRbCzBJKVU7vPS46x9OoRNkxL+c1+IiDW
+	+4QCqA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr6gsaw4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:32:33 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0717e54b0so4046505ad.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 20:32:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797308858; x=1797913658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hNKyju1j2Y80cRuVGT2JtsUHa5S+PDYiiY1u9ZOdIcU=;
-        b=ol6MO5Fn/T9YCSBBTsk44kqr9JPESSFnQGuXYxptKz2iB6o+RgqXjLgH+A//SNEeYQ
-         IMZWv2UwyUp2CR5ectg92N6CXJ8EQ7oPm/BFRhQoxiQ4e+Ne9me408Nd2n2EpftRZPQq
-         ch2Y8PnfhGa2I/jF5VOpHymClo290TtNUVNfXzbpaGHuyM80v0iyk8+9/rehseGszs41
-         6v9G8crPh8GVlzW9jtFTDKZ1qNp8s6Y4jSEfj5B1ijOjLnK/W+ZbGvp4MZktv8CN4KTZ
-         PpUhf0yyB/3An0s32PBBdQESqymLZyrFFSvbEyFSxJabgrKN2IjljKY2mZA3eqqYK0Jg
-         RRSw==
+        d=oss.qualcomm.com; s=google; t=1797309152; x=1797913952; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wASjD5vfpTbmMcjRtJsqxJk9m74j0hZs/senTQngPik=;
+        b=fA1HBey4oogEEwtjhdq6/s/eg955KvGqBSuCHUxgt7kP/TDQ/EGsuHT2wziauWH/a0
+         08MR9vEbsv6E/69/bDfVmvlNCJmznW1y10nFJZga0jTWAk3TqGlhobjYE7b2rAgAEwMW
+         wAHx0hNh7T1EACZ3ss1+GhEy+GqLBsN9DAN9B8u/MehaY5le3FAfBPiwZ3kILYeqwG5b
+         8zcsBgWPD6z1g2rWMw/C1/5dt/HEYL+EshMkXqJzktQyTYOTltSCVfeNwNnPICxocTn+
+         iugGmoNgjYsfr9NzoA0rpIwPKanCzSjpp9+eTnYYZzuhXzFBFP+o2EdjPe+VBdNqZr/e
+         P77Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797308858; x=1797913658;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hNKyju1j2Y80cRuVGT2JtsUHa5S+PDYiiY1u9ZOdIcU=;
-        b=dJc3qORjG51YPicUb3XkdV03YeJmczmcA3RPIqMgvZVGv1z4c/fi00cz8X+wwaqkSG
-         8Efgf0XiJ/I/Yif9CueeDPBK3qCHRcD4bTCh1de9tTqotQb3fGYLYM1do9GnBZ4O6SX/
-         U/hwVAwTe9tiJ2ZxTyE4EMCDLg/WeQ4rDWtQWmtGcP9UIGtmwI3vQclF48sYjQIw+YdP
-         CrbSVTaLQE9s+AgtPiZnyndHI2iNDDA9F9JjGPoNOPmWMnXGyugY5FYmH2yODUPmoTDv
-         +KcQv3voiVY/4moIfhbMutp79c1tiDl2FHTGu1CdwzMyLXaUgBhxqd4Jzzye9h3u7dXR
-         6dZQ==
-X-Gm-Message-State: AB4q+uGx4QcTV4oqyJRq7B2LJ+H90dEcRPzEHmfe4Ys+JyThnhFoK8ai
-	cYh2ZXSp2c18pwBZzZ5e9TF9NpXmoz1NSLT1+wl81YFi5I6Cbs3WfDer
-X-Gm-Gg: AZFdTZdlMd4Pa+iKCsqVkiZ4Zbt+KwbSDICVvLwr6LPAB9CyggTgvyn3pYiQIJ9WXmL
-	1sUEPOjYgWogCG5iwIFLoRV6RGxMDZO09Fi2q+ZkYsAUngNgJ1ZZre/r4lTDasuQEwf0xrpjTBY
-	S3gQPWROG2ps5F37rqCuYdh4g1PWWQUKTQPbiXGTIRK4bDcraKY3n+R1J2H5gMS2sjpSrOsXtib
-	KKkN3nyn1Klt04r1NObWLtg0kGg75VueP7LPlabdD7/HLGiWNEljQcmtATO6myD7WPUU+hKAKM0
-	lfa9Y9HsEPGP5Q02M9qFnhFo/yjsdUDcxb+IvVufYhM6zQkoDFHz5wfJv5s6FuekgymjoD5AwHS
-	jfr5IX1MJkAEJ+xk9fagIDuo3NNo452UXcBuZfTEhHpUwDzkHK0lH+d450R+mySrhlmYlM/7ni/
-	YXRAWhvv6qLulR1GOZjaWnCoj6A3HeimWGSknyX2z/Y4+uu3KzQhPocmLoKhIuQ6ttXkkVymWFm
-	ukDALQrIkxYcklmHNLiXPWnKaYp711/RQR2dutC9aQSbKNSRD3w5d0iZpgm6kIzPTysl/QPRJE5
-	hfHO9b3clr3lChW4E1N9hJ+bniscJPyC+oi0dy9w5hxYeEje9WOAyBUTaG3wH8MvYK91YGOvzdM
-	OdH727CsNRxb/GMnqUF9Qo9k=
-X-Received: by 2002:a05:6000:430b:b0:492:820d:1e with SMTP id ffacd0b85a97d-4e557c7fbacmr13749572f8f.11.1797308857894;
-        Mon, 14 Dec 2026 20:27:37 -0800 (PST)
-Received: from DESKTOP-BJ3EVC4.lan (89-148-89-96.pool.digikabel.hu. [89.148.89.96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9636ce9cbsm644756f8f.11.2026.12.14.20.27.36
+        d=1e100.net; s=20260707; t=1797309152; x=1797913952;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wASjD5vfpTbmMcjRtJsqxJk9m74j0hZs/senTQngPik=;
+        b=fffhnniSHHxH63IRhWIaT1V5eAnydTUWtnIHduONWu9y+AOuwHWoCdNi+IZ1ucfQd6
+         Vn9aRcVmBnSNEy/JLqnM4XQnOZUijQGVEcMiY+0N6gP/pp6rxFOGXuD7EXg3+Wb2RlbW
+         mqS99RvVKzg6Ase9gPwOniswFBQC1/n/FiKukHAmIaXVulm4bC8n1PqIeENgtZ4Trq5h
+         YyiwMqZRab+CBrgR4lbcMH9E+QRnB1Bg6HD4QCzTtxutaM8xioWvFZOM/NmVmw32Lr8O
+         ndDmJCxmdnArKAigmRsUnyLTYzxwhs3LcfWr+xRH85O908ga7JM5Kp1C9Q7lW6/EE+1n
+         JW1g==
+X-Gm-Message-State: APuU4Z8CuPNxqJ3rDFCjAIO2K38Ci23ovlACmzxhrLPECyPnnPs5nxcY
+	RQep7mjvk/oBIEKw5XisCXMceYAJi5fQgoqMSUDI9W9pcYxwGogLlPW5cIoqfBxownQDVJRRBT8
+	PO+I939SU1VURfNamIETAnsQaxSNTEzOlcCvDxDklQT9nNXuOl8BT50syEd2IetWUcWMoMkZh
+X-Gm-Gg: AZFdTZc1/nzw02WqBu1XS0JotFmJcOm5Y0TxBXUw+Acd8v1xHX6AQkife0Xrhf7Gv73
+	FNZDaej+oU1uproIbqhEIpQ6OjkFa4KWXWlM4iSdgPu4oogAWRkyzaKei6jwi5ZzuOR5JOnFuws
+	wL/tVfNt55fRCT8ebpxY3mx/b/A1LK6TtS70ea2wiAuh2xzLYRx6aGEZKo+pphqOz5swaIjYyNV
+	MkvGkjPVaKGZEUBM0kpVIpFc7WH8EHf8Hm+iV4OiDfjH2iB4iw8cvGBGl+yMj7XvrLQUB5kAbwB
+	ov9hfl47uKnK4nx2I9OKelgznFWLHj8Z4I6mCRh+OYukI8HHt/wfBOjUxFTSDoat8sURxdrf+Nj
+	zsHiyX/MtxJoCxYAMllrzpendC6vhkMxp7koGIT208YXhCBuSbZzsPoXQ04vXNMyEFzFKcTIu33
+	w=
+X-Received: by 2002:a17:903:26c5:b0:2f0:7f99:e46b with SMTP id d9443c01a7336-2f4a93e0380mr66090575ad.47.1797309152420;
+        Mon, 14 Dec 2026 20:32:32 -0800 (PST)
+X-Received: by 2002:a17:903:26c5:b0:2f0:7f99:e46b with SMTP id d9443c01a7336-2f4a93e0380mr66090375ad.47.1797309151921;
+        Mon, 14 Dec 2026 20:32:31 -0800 (PST)
+Received: from hu-raryan-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc6a99sm4756445ad.60.2026.12.14.20.32.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:27:37 -0800 (PST)
-From: Abdur Rofik <rofikcoga@gmail.com>
-To: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	dri-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abdur Rofik <rofikcoga@gmail.com>
-Subject: [PATCH v8 6/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
-Date: Tue, 15 Dec 2026 05:27:26 +0100
-Message-Id: <20261215042726.73674-7-rofikcoga@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261215042726.73674-1-rofikcoga@gmail.com>
-References: <20261215042726.73674-1-rofikcoga@gmail.com>
+        Mon, 14 Dec 2026 20:32:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:02:27 +0530
+From: Raj Aryan <raj.aryan@oss.qualcomm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: Add PMIC thermal support for Agatti
+ QRB2210-RB1 platform
+Message-ID: <ayDC26cqsLuvOaVb@hu-raryan-hyd.qualcomm.com>
+References: <20261029-pm4125-adc-thermal-v2-1-8f405d9dac96@oss.qualcomm.com>
+ <sashiko-outbox-189462@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,900 +120,179 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-189462@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxNyBTYWx0ZWRfX0jDewvwMWQxf
+ 5XUb97A3SWuloVQyhUh46s+GwwLhgEHHXL9f8igGDa1y1LJuy87J9xidUNPJDF5vsbRYwg8BoaM
+ tVSBbjOXcnL88Az/mMYF/ekSIyaRVRY=
+X-Proofpoint-ORIG-GUID: 4tehC2yHc21Vnhu7HK0N0RdI8SWwm6mv
+X-Proofpoint-GUID: 4tehC2yHc21Vnhu7HK0N0RdI8SWwm6mv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxNyBTYWx0ZWRfXwaq5EDEUIXeN
+ BBQuSEP7wUWvgjCuaC3sJ0uoUteiZV9VgBNydvw3rcfDbRCkGSyLXRuk1BNkXToFWvZqm+nTKio
+ 80GqMTEk+08LuJHyRgsSrB5ay0kMQTIbFLHdkDPhBJyqYv+vanGYLOpZH7P9loXok7f9KG6w0hB
+ 5GCgmc/RdxmVcsrjnQKh/Kbvxp2aEt6gzEoovuO8rAb3LeUrPpG04tnpPBypUbqKQC3hzBlWmsY
+ cu+i0AwxKSV6EJinu3v2Dita070OTCb3sdar9Qc6KlnxVRGl7JpbeV3gdbP/SfIPJ6U8+Ce6mOb
+ 3k6aY6BnEXLb4EhyFtODQnV0DEO78mVFDk3E7YPvgLfjSJ1IfiaYucHuyNKlfzxFJWzNbBARPFs
+ xPpNCJ/P+rzrAC3xnQNvGaVXNDNDMMyrCVs96jD4w0naf77AGKhz4D/2ltAg3TXACiDfD3w+DhY
+ jjK/AXes4a/YgfUujDQ==
+X-Authority-Analysis: v=2.4 cv=QsbLTlyd c=1 sm=1 tr=0 ts=6b20c2e1 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=je25A29KG8k0jPZxrgsA:9
+ a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=uG9DUKGECoFWVXl0Dc02:22
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0
+ priorityscore=1501 spamscore=0 adultscore=0 impostorscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150017
 
-Add device tree for the LG V60 ThinQ 5G (timelm), an SM8250-based
-smartphone released in 2020.
+On Thu, Oct 29, 2026 at 02:02:18PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
+> - [High] arm64: dts: qcom: missing polling-delay on qrb2210-rb1 ADC thermal zones
+> --
+> 
+> commit 38fb45777755ec6c570eb782acfb19540ef209d8
+> Author: Raj Aryan <raj.aryan@oss.qualcomm.com>
+> 
+> arm64: dts: qcom: Add PMIC thermal support for Agatti QRB2210-RB1 platform
+> 
+> This commit adds PM4125 ADC channels, generic-adc-thermal bridge nodes, and
+> thermal zones for the msm, quiet, and xo thermistors on the Agatti
+> QRB2210-RB1 platform.
+> 
+> > diff --git a/arch/arm64/boot/dts/qcom/qrb2210-rb1.dts b/arch/arm64/boot/dts/qcom/qrb2210-rb1.dts
+> > index bf6fb12ad9906..17bc2b984c75f 100644
+> > --- a/arch/arm64/boot/dts/qcom/qrb2210-rb1.dts
+> > +++ b/arch/arm64/boot/dts/qcom/qrb2210-rb1.dts
+> 
+> [ ... ]
+> 
+> > @@ -33,6 +34,68 @@ clk40m: can-clk {
+> >  		};
+> >  	};
+> >  
+> > +	msm_therm_bridge: msm-therm-bridge {
+> > +		compatible = "generic-adc-thermal";
+> > +		io-channels = <&pm4125_adc ADC5_AMUX_THM3_100K_PU>;
+> > +		io-channel-names = "sensor-channel";
+> > +		#thermal-sensor-cells = <0>;
+> > +	};
+> > +
+> > +	quiet_therm_bridge: quiet-therm-bridge {
+> > +		compatible = "generic-adc-thermal";
+> > +		io-channels = <&pm4125_adc ADC5_AMUX_THM2_100K_PU>;
+> > +		io-channel-names = "sensor-channel";
+> > +		#thermal-sensor-cells = <0>;
+> > +	};
+> > +
+> > +	xo_therm_bridge: xo-therm-bridge {
+> > +		compatible = "generic-adc-thermal";
+> > +		io-channels = <&pm4125_adc ADC5_XO_THERM_100K_PU>;
+> > +		io-channel-names = "sensor-channel";
+> > +		#thermal-sensor-cells = <0>;
+> > +	};
+> > +
+> > +	thermal-zones {
+> > +		msm-thermal {
+> > +			polling-delay-passive = <2000>;
+> > +			thermal-sensors = <&msm_therm_bridge>;
+> > +
+> > +			trips {
+> > +				active-config0 {
+> > +					temperature = <80000>;
+> > +					hysteresis = <2000>;
+> > +					type = "hot";
+> > +				};
+> > +			};
+> > +		};
+> > +
+> > +		quiet-thermal {
+> > +			polling-delay-passive = <2000>;
+> > +			thermal-sensors = <&quiet_therm_bridge>;
+> > +
+> > +			trips {
+> > +				active-config0 {
+> > +					temperature = <80000>;
+> > +					hysteresis = <2000>;
+> > +					type = "hot";
+> > +				};
+> > +			};
+> > +		};
+> > +
+> > +		xo-thermal {
+> > +			polling-delay-passive = <2000>;
+> > +			thermal-sensors = <&xo_therm_bridge>;
+> > +
+> > +			trips {
+> > +				active-config0 {
+> > +					temperature = <80000>;
+> > +					hysteresis = <2000>;
+> > +					type = "hot";
+> > +				};
+> > +			};
+> > +		};
+> > +	};
+> 
+> [Severity: High]
+> Will the msm-thermal, quiet-thermal, and xo-thermal zones ever be polled at
+> runtime without a polling-delay property?
+> 
+> Each zone is bound to a generic-adc-thermal bridge node, and gadc_thermal_ops
+> in drivers/thermal/thermal-generic-adc.c only provides .get_temp without
+> .set_trips or interrupt-driven trip support:
+> 
+> drivers/thermal/thermal-generic-adc.c:
+> static const struct thermal_zone_device_ops gadc_thermal_ops = {
+> 	.get_temp = gadc_thermal_get_temp,
+> };
+> 
+> When thermal_of_zone_register() calls thermal_of_monitor_init() in
+> drivers/thermal/thermal_of.c, omitting polling-delay sets *delay to 0
+> (leaving tz->polling_delay_jiffies = 0):
+> 
+> drivers/thermal/thermal_of.c:thermal_of_monitor_init() {
+> 	...
+> 	ret = of_property_read_u32(np, "polling-delay", delay);
+> 	if (ret == -EINVAL) {
+> 		*delay = 0;
+> 	}
+> 	...
+> }
+> 
+> In monitor_thermal_zone() in drivers/thermal/thermal_core.c, periodic polling
+> is only scheduled if tz->passive > 0 or tz->polling_delay_jiffies is
+> non-zero:
+> 
+> drivers/thermal/thermal_core.c:monitor_thermal_zone() {
+> 	if (tz->passive > 0 && tz->passive_delay_jiffies)
+> 		thermal_zone_device_set_polling(tz, tz->passive_delay_jiffies);
+> 	else if (tz->polling_delay_jiffies)
+> 		thermal_zone_device_set_polling(tz, tz->polling_delay_jiffies);
+> }
+> 
+> Because these three thermal zones only define trips with type = "hot" and no
+> passive trips, tz->passive remains 0 and polling-delay-passive is never
+> activated. As a result, after the initial registration check, tz->poll_queue
+> is never queued and the active-config0 hot trips at 80000 mC cannot be
+> detected.
+> 
+> Should these thermal zones define polling-delay (or set polling-delay-passive
+> to <0> and use polling-delay = <2000>) so the ADC channels are periodically
+> sampled?
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261029-pm4125-adc-thermal-v2-1-8f405d9dac96@oss.qualcomm.com?part=1
 
-The description enables:
-- Memory reservations for bootloader and firmware log regions
-- Simple framebuffer continuous splash reservation
-- Volume Down and Assistant keys via PM8150 GPIOs
-- Volume Up key via PM8150 RESIN
-- RPMh power supplies across PM8150, PM8150L, and PM8009
-- Storage via UFS 3.0 and SD card via SDHC2 with pinctrl states
-- Graphics via Adreno 650 GPU with GMU and ZAP shader firmware
-- High-Speed USB and SuperSpeed QMP PHY
-- Console output on GENI UART12
-- SW43103 FHD+ AMOLED display panel via MDSS DSI0
-- SW42902 touchscreen via GENI I2C13
-- USB Type-C CC logic via PM8150B with USB-C connector and orientation
-  switching
-- Bluetooth HCI via GENI UART6 and QCA6390 power sequencer
+When we enable the cooling-map for this zone, we will add polling-delay 
+as well.
 
-Describe the display clocks and the MDSS power domain for the
-simple-framebuffer node, so clk_disable_unused() cannot gate the
-bootloader-programmed display before the MSM DRM driver takes over.
-
-Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts | 844 ++++++++++++++++++
- 2 files changed, 845 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 88230c4e00ea9..84ed4bf513960 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -409,6 +409,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lg-timelm.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-new file mode 100644
-index 0000000000000..eca195b29e3a4
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-@@ -0,0 +1,844 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026 Abdur Rofik <rofikcoga@gmail.com>
-+ * Device Tree for LG V60 ThinQ 5G (timelm / LM-V600)
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include <dt-bindings/usb/pd.h>
-+#include "sm8250.dtsi"
-+#include "pm8150.dtsi"
-+#include "pm8150b.dtsi"
-+#include "pm8150l.dtsi"
-+
-+/ {
-+	model = "LG V60 ThinQ 5G";
-+	compatible = "lg,timelm", "qcom,sm8250";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial0 = &uart12;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		framebuffer@9c000000 {
-+			compatible = "simple-framebuffer";
-+			reg = <0x0 0x9c000000 0x0 (1080 * 2460 * 4)>;
-+			width = <1080>;
-+			height = <2460>;
-+			stride = <(1080 * 4)>;
-+			format = "a8r8g8b8";
-+			/*
-+			 * Keep the bootloader-programmed display alive until the
-+			 * MSM DRM driver takes over; otherwise clk_disable_unused()
-+			 * gates these and the splash freezes.
-+			 */
-+			clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_DISP_HF_AXI_CLK>,
-+				 <&gcc GCC_DISP_SF_AXI_CLK>,
-+				 <&dispcc DISP_CC_MDSS_VSYNC_CLK>,
-+				 <&dispcc DISP_CC_MDSS_MDP_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_INTF_CLK>,
-+				 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_ESC0_CLK>;
-+			power-domains = <&dispcc MDSS_GDSC>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&volume_down_state>, <&assist_state>;
-+
-+		key-vol-down {
-+			label = "Volume Down";
-+			gpios = <&pm8150_gpios 6 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEDOWN>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+
-+		key-assistant {
-+			label = "Assistant";
-+			gpios = <&pm8150_gpios 1 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_ASSISTANT>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+	};
-+
-+	qca6390-pmu {
-+		compatible = "qcom,qca6390-pmu";
-+
-+		vddaon-supply = <&vreg_s6a_0p95>;
-+		vddpmu-supply = <&vreg_s6a_0p95>;
-+		vddrfa0p95-supply = <&vreg_s6a_0p95>;
-+		vddrfa1p3-supply = <&vreg_s8c_1p35>;
-+		vddrfa1p9-supply = <&vreg_s5a_1p9>;
-+		vddpcie1p3-supply = <&vreg_s8c_1p35>;
-+		vddpcie1p9-supply = <&vreg_s5a_1p9>;
-+		vddio-supply = <&vreg_s4a_1p8>;
-+
-+		wlan-enable-gpios = <&tlmm 20 GPIO_ACTIVE_HIGH>;
-+		bt-enable-gpios = <&tlmm 21 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&bt_en_state>, <&wlan_en_state>;
-+		pinctrl-names = "default";
-+
-+		regulators {
-+			vreg_pmu_rfa_cmn: ldo0 {
-+				regulator-name = "vreg_pmu_rfa_cmn";
-+			};
-+
-+			vreg_pmu_aon_0p59: ldo1 {
-+				regulator-name = "vreg_pmu_aon_0p59";
-+			};
-+
-+			vreg_pmu_wlcx_0p8: ldo2 {
-+				regulator-name = "vreg_pmu_wlcx_0p8";
-+			};
-+
-+			vreg_pmu_wlmx_0p85: ldo3 {
-+				regulator-name = "vreg_pmu_wlmx_0p85";
-+			};
-+
-+			vreg_pmu_btcmx_0p85: ldo4 {
-+				regulator-name = "vreg_pmu_btcmx_0p85";
-+			};
-+
-+			vreg_pmu_rfa_0p8: ldo5 {
-+				regulator-name = "vreg_pmu_rfa_0p8";
-+			};
-+
-+			vreg_pmu_rfa_1p2: ldo6 {
-+				regulator-name = "vreg_pmu_rfa_1p2";
-+			};
-+
-+			vreg_pmu_rfa_1p7: ldo7 {
-+				regulator-name = "vreg_pmu_rfa_1p7";
-+			};
-+
-+			vreg_pmu_pcie_0p9: ldo8 {
-+				regulator-name = "vreg_pmu_pcie_0p9";
-+			};
-+
-+			vreg_pmu_pcie_1p8: ldo9 {
-+				regulator-name = "vreg_pmu_pcie_1p8";
-+			};
-+		};
-+	};
-+
-+	reg_ts_vcl: regulator-ts-vcl {
-+		compatible = "regulator-fixed";
-+		regulator-name = "reg_ts_vcl";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pm8150_gpios 8 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reg_ts_vdd: regulator-ts-vdd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "reg_ts_vdd";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		gpio = <&pm8150_gpios 9 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reserved-memory {
-+		res_xbl_uefi_log_region: memory@80880000 {
-+			reg = <0x0 0x80880000 0x0 0x14000>;
-+			no-map;
-+		};
-+
-+		memory@9c000000 {
-+			reg = <0x0 0x9c000000 0x0 0x1200000>;
-+			no-map;
-+		};
-+
-+		dfps_data_mem: memory@9e300000 {
-+			reg = <0x0 0x9e300000 0x0 0x100000>;
-+			no-map;
-+		};
-+
-+		ramoops: ramoops@b0000000 {
-+			compatible = "ramoops";
-+			reg = <0x0 0xb0000000 0x0 0x280000>;
-+			record-size = <0x40000>;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x40000>;
-+			pmsg-size = <0x100000>;
-+			no-map;
-+		};
-+	};
-+
-+	vreg_s6c_0p88: smpc6-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vreg_s6c_0p88";
-+		regulator-min-microvolt = <880000>;
-+		regulator-max-microvolt = <880000>;
-+		regulator-always-on;
-+	};
-+
-+	vph_pwr: vph-pwr-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm8150-rpmh-regulators";
-+		qcom,pmic-id = "a";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-s9-supply = <&vph_pwr>;
-+		vdd-s10-supply = <&vph_pwr>;
-+		vdd-l1-l8-l11-supply = <&vreg_s6c_0p88>;
-+		vdd-l2-l10-supply = <&vreg_bob>;
-+		vdd-l3-l4-l5-l18-supply = <&vreg_s6a_0p95>;
-+		vdd-l6-l9-supply = <&vreg_s8c_1p35>;
-+		vdd-l7-l12-l14-l15-supply = <&vreg_s5a_1p9>;
-+		vdd-l13-l16-l17-supply = <&vreg_bob>;
-+
-+		vreg_s4a_1p8: smps4 {
-+			regulator-name = "vreg_s4a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s5a_1p9: smps5 {
-+			regulator-name = "vreg_s5a_1p9";
-+			regulator-min-microvolt = <1900000>;
-+			regulator-max-microvolt = <2040000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s6a_0p95: smps6 {
-+			regulator-name = "vreg_s6a_0p95";
-+			regulator-min-microvolt = <950000>;
-+			regulator-max-microvolt = <1128000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1a_0p88: ldo1 {
-+			regulator-name = "vreg_l1a_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2a_3p1: ldo2 {
-+			regulator-name = "vreg_l2a_3p1";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3a_0p8: ldo3 {
-+			regulator-name = "vreg_l3a_0p8";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5a_0p88: ldo5 {
-+			regulator-name = "vreg_l5a_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6a_1p2: ldo6 {
-+			regulator-name = "vreg_l6a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7a_1p7: ldo7 {
-+			regulator-name = "vreg_l7a_1p7";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9a_1p2: ldo9 {
-+			regulator-name = "vreg_l9a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10a_1p8: ldo10 {
-+			regulator-name = "vreg_l10a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12a_1p8: ldo12 {
-+			regulator-name = "vreg_l12a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13a_ts: ldo13 {
-+			regulator-name = "vreg_l13a_ts";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l14a_1p8: ldo14 {
-+			regulator-name = "vreg_l14a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15a_1p8: ldo15 {
-+			regulator-name = "vreg_l15a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l16a_2p7: ldo16 {
-+			regulator-name = "vreg_l16a_2p7";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l17a_3p0: ldo17 {
-+			regulator-name = "vreg_l17a_3p0";
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18a_0p9: ldo18 {
-+			regulator-name = "vreg_l18a_0p9";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8150l-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-l1-l8-supply = <&vreg_s4a_1p8>;
-+		vdd-l2-l3-supply = <&vreg_s8c_1p35>;
-+		vdd-l4-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-l11-supply = <&vreg_bob>;
-+		vdd-l9-l10-supply = <&vreg_bob>;
-+		vdd-bob-supply = <&vph_pwr>;
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <4000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_s8c_1p35: smps8 {
-+			regulator-name = "vreg_s8c_1p35";
-+			regulator-min-microvolt = <1350000>;
-+			regulator-max-microvolt = <1400000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1c_1p8: ldo1 {
-+			regulator-name = "vreg_l1c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3c_1p2: ldo3 {
-+			regulator-name = "vreg_l3c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4c_1p7: ldo4 {
-+			regulator-name = "vreg_l4c_1p7";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5c_1p8: ldo5 {
-+			regulator-name = "vreg_l5c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c_2p9: ldo6 {
-+			regulator-name = "vreg_l6c_2p9";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7c_2p85: ldo7 {
-+			regulator-name = "vreg_l7c_2p85";
-+			regulator-min-microvolt = <2856000>;
-+			regulator-max-microvolt = <3104000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c_1p8: ldo8 {
-+			regulator-name = "vreg_l8c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c_2p9: ldo9 {
-+			regulator-name = "vreg_l9c_2p9";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10c_3p3: ldo10 {
-+			regulator-name = "vreg_l10c_3p3";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11c_3p0: ldo11 {
-+			regulator-name = "vreg_l11c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8009-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vreg_bob>;
-+		vdd-l2-supply = <&vreg_s8c_1p35>;
-+		vdd-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-supply = <&vreg_s4a_1p8>;
-+
-+		vreg_s1f_1p2: smps1 {
-+			regulator-name = "vreg_s1f_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s2f_0p5: smps2 {
-+			regulator-name = "vreg_s2f_0p5";
-+			regulator-min-microvolt = <512000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2f_1p3: ldo2 {
-+			regulator-name = "vreg_l2f_1p3";
-+			regulator-min-microvolt = <1304000>;
-+			regulator-max-microvolt = <1304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5f_2p8: ldo5 {
-+			regulator-name = "vreg_l5f_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6f_2p8: ldo6 {
-+			regulator-name = "vreg_l6f_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7f_1p8: ldo7 {
-+			regulator-name = "vreg_l7f_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&cdsp {
-+	firmware-name = "qcom/sm8250/LG/timelm/cdsp.mbn";
-+	status = "okay";
-+};
-+
-+&gmu {
-+	status = "okay";
-+};
-+
-+&gpi_dma0 {
-+	status = "okay";
-+};
-+
-+&gpi_dma1 {
-+	status = "okay";
-+};
-+
-+&gpi_dma2 {
-+	status = "okay";
-+};
-+
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/sm8250/LG/timelm/a650_zap.mbn";
-+};
-+
-+&i2c13 {
-+	clock-frequency = <400000>;
-+	status = "okay";
-+
-+	touchscreen@48 {
-+		compatible = "lg,sw42902";
-+		reg = <0x48>;
-+
-+		interrupts-extended = <&tlmm 39 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&ts_int_default>;
-+		pinctrl-names = "default";
-+
-+		reset-gpios = <&tlmm 38 GPIO_ACTIVE_LOW>;
-+		vcl-supply = <&reg_ts_vcl>;
-+		vdd-supply = <&reg_ts_vdd>;
-+
-+		touchscreen-size-x = <1080>;
-+		touchscreen-size-y = <2460>;
-+	};
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dsi0 {
-+	vdda-supply = <&vreg_l9a_1p2>;
-+	status = "okay";
-+
-+	panel@0 {
-+		compatible = "lg,sw43103";
-+		reg = <0>;
-+
-+		vddi-supply = <&vreg_l14a_1p8>;
-+		vpnl-supply = <&vreg_l11c_3p0>;
-+
-+		reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
-+		enable-gpios = <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
-+
-+		port {
-+			panel_in: endpoint {
-+				remote-endpoint = <&mdss_dsi0_out>;
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dsi0_out {
-+	remote-endpoint = <&panel_in>;
-+	data-lanes = <0 1 2 3>;
-+};
-+
-+&mdss_dsi0_phy {
-+	vdds-supply = <&vreg_l5a_0p88>;
-+	status = "okay";
-+};
-+
-+&pm8150_gpios {
-+	assist_state: assist-state {
-+		pins = "gpio1";
-+		function = "normal";
-+		input-enable;
-+		bias-pull-up;
-+		power-source = <0>;
-+	};
-+
-+	volume_down_state: volume-down-state {
-+		pins = "gpio6";
-+		function = "normal";
-+		input-enable;
-+		bias-pull-up;
-+		power-source = <0>;
-+	};
-+};
-+
-+&pm8150b_typec {
-+	vdd-pdphy-supply = <&vreg_l2a_3p1>;
-+	status = "okay";
-+
-+	connector {
-+		compatible = "usb-c-connector";
-+
-+		power-role = "dual";
-+		data-role = "dual";
-+		self-powered;
-+
-+		op-sink-microwatt = <15000000>;
-+
-+		source-pdos = <PDO_FIXED(5000, 3000,
-+					 PDO_FIXED_DUAL_ROLE |
-+					 PDO_FIXED_USB_COMM |
-+					 PDO_FIXED_DATA_SWAP)>;
-+		sink-pdos = <PDO_FIXED(5000, 3000,
-+				       PDO_FIXED_DUAL_ROLE |
-+				       PDO_FIXED_USB_COMM |
-+				       PDO_FIXED_DATA_SWAP)
-+				       PDO_VAR(5000, 9000, 3000)>;
-+
-+		vbus-supply = <&pm8150b_vbus>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				pm8150b_hs_in: endpoint {
-+					remote-endpoint = <&usb_1_dwc3_hs_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				pm8150b_typec_mux: endpoint {
-+					remote-endpoint = <&usb_1_qmpphy_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&pm8150b_vbus {
-+	regulator-min-microamp = <500000>;
-+	regulator-max-microamp = <3000000>;
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	status = "okay";
-+	linux,code = <KEY_VOLUMEUP>;
-+};
-+
-+&qupv3_id_0 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_1 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_2 {
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	status = "okay";
-+
-+	pinctrl-names = "default", "sleep";
-+	pinctrl-0 = <&sdc2_default_state>, <&sdc2_card_det_n>;
-+	pinctrl-1 = <&sdc2_sleep_state>, <&sdc2_card_det_n>;
-+
-+	cd-gpios = <&tlmm 77 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&vreg_l9c_2p9>;
-+	vqmmc-supply = <&vreg_l6c_2p9>;
-+	bus-width = <4>;
-+	no-sdio;
-+	no-mmc;
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <40 4>, <52 4>;
-+
-+	bt_en_state: bt-enable-state {
-+		pins = "gpio21";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	sdc2_card_det_n: sd-card-det-n-state {
-+		pins = "gpio77";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	sdc2_default_state: sdc2-default-state {
-+		clk-pins {
-+			pins = "sdc2_clk";
-+			drive-strength = <16>;
-+			bias-disable;
-+		};
-+
-+		cmd-pins {
-+			pins = "sdc2_cmd";
-+			drive-strength = <16>;
-+			bias-pull-up;
-+		};
-+
-+		data-pins {
-+			pins = "sdc2_data";
-+			drive-strength = <16>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	ts_int_default: ts-int-default-state {
-+		pins = "gpio39";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-pull-up;
-+	};
-+
-+	wlan_en_state: wlan-enable-state {
-+		pins = "gpio20";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-pull-up;
-+	};
-+};
-+
-+&uart6 {
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "qcom,qca6390-bt";
-+
-+		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
-+		vddaon-supply = <&vreg_pmu_aon_0p59>;
-+		vddbtcmx-supply = <&vreg_pmu_btcmx_0p85>;
-+		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
-+		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
-+		vddrfa1p7-supply = <&vreg_pmu_rfa_1p7>;
-+	};
-+};
-+
-+&uart12 {
-+	status = "okay";
-+};
-+
-+&ufs_mem_hc {
-+	status = "okay";
-+
-+	vcc-supply = <&vreg_l17a_3p0>;
-+	vcc-max-microamp = <800000>;
-+	vccq-supply = <&vreg_l6a_1p2>;
-+	vccq-max-microamp = <800000>;
-+	vccq2-supply = <&vreg_s4a_1p8>;
-+	vccq2-max-microamp = <800000>;
-+};
-+
-+&ufs_mem_phy {
-+	status = "okay";
-+
-+	vdda-phy-supply = <&vreg_l5a_0p88>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+};
-+
-+&usb_1_dwc3_hs_out {
-+	remote-endpoint = <&pm8150b_hs_in>;
-+};
-+
-+&usb_1_hsphy {
-+	status = "okay";
-+
-+	vdda-pll-supply = <&vreg_l5a_0p88>;
-+	vdda18-supply = <&vreg_l12a_1p8>;
-+	vdda33-supply = <&vreg_l2a_3p1>;
-+};
-+
-+&usb_1_qmpphy {
-+	status = "okay";
-+
-+	vdda-phy-supply = <&vreg_l18a_0p9>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pm8150b_typec_mux>;
-+};
--- 
-2.39.5
-
+Thanks & Regards
+Raj Aryan
