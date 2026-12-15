@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295986;
-	b=KnD0ClDX2CfyTrNBtAhaWRtc6vTI/0j8lFkrei1xseWvKpSLNIXkIlInt5Xr0HAtPT6h
-	 bCjs7W0KFKTxBtTcNrmG5VfRBQXDQORHNVyirnkwNF9VtzGNOOaaaLkrl/MGlqJQEUlm0
-	 xxoi1Swd9EoBekeO3GfVBpQOzza81Gtz5zRkdkens9dEiG/b0pvV99ZIWrrG5+AyJZOND
-	 eZRVECsJbI5tjzlNWEYGqKI88HDiYkSyLHWuhI+hW/CokHUXp17aL9z4mS5FV0ppIHoVB
-	 LLFcW5RLFycgbmuZXC3BygBYQVXAes//9hEkaN9M8Hp4aDAR9SPtH9l3LNAgnE4RpYQ==
+	t=1797296276;
+	b=JTPukr6xtUl6sat97l/Ar1Mha09GXy/WNfLd4OvyE6Rhe0+AmeHi1XahFDi0OSp5ivx8
+	 l/S1Y7n7qXsyX+IaVab15EJiVZ7GdM1AvDqs+Q/wsLKmZhgpCTmizmXpE82V6lEUlF8jO
+	 hU0jPVrdoeHsrLDSP+SwPDaeCBg5Yyx2DYzBkhnMXz8vY7YpUtpqeQhf03xQsmZUj4EjU
+	 SHUuyMeGWk4DXfPYpXVvR77J4SqLbttPoTjapRoG+zbWNM22eZd96f1g2LijpajKaQBjq
+	 5vX4hLf8CeL5mLfrbISBcNHkgJz/sXUs5k5XIc30k8gT7YmTSqSRmYjp7snE5FNbnUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295986;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/TKs4Z33zQD59KQrjCVXZlxNaYlLW53+rHMVedlfRZs=;
-	b=LEK68oLZL9qTpCJDZu+MsIIcWtRaTGwmDCxRCkwRv97CuoaxD1GQtUi4hs1oDA3HMzU3
-	 TnowHdzguLvmh5FkeqgptY44jOfjh/D4B9seusSRDqOdQReb63iJhHgUWnn0sNKbfjH5F
-	 JMlMYYl6x/9aGBxyy19qTlgtIxARDdLEfygrIwWXMn+57J0+HZz6/3DoemcqjyJNvSWNE
-	 SIJVHffaiJ/gRnzp3Q4XdsCWr9VxTX8xJTwq2RnbB1GlBfVFIwY7oapieTQ3pkYiK7nXz
-	 HJAUt5VZ7oqYnN7zAUTuAlASFLDIi0YD+DInUEV0xwHa+MY4QEwhoTonQgQlAYVcXHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296276;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
+	b=CjXeq7XKi2m34qA0hnIN4JgL+0j1mSEnxTI6qq8FviijxyPgSgPwjz4Y1npQKxYCgifV
+	 148a88fIIWcLYb/w7dzW8g/Syj0uEps4DJGa2Fqj69Cd6q7HG8rZbd66RU8USOOHSmpXY
+	 SujbBb/R8ReP/OQi4Pb3V4lMUePvWfgBPKupqYU5ip29EzLzsUEEGdNwse06h7BTJhBk3
+	 BafcMPIkeDE/gcDsA+FausQ/xbwYQEYbBY1B1ZzrB0IzFw7c2+h+Fw+pkXfb/oPREHRbP
+	 cdQPaEwr+6Un5Qg7pMeRM2EK/BgmqIPCNBB27ptiv5OOPiixMZes+1nc7XuWIxPd/KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsoN4jId;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68CE606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 00:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D3F606A31D;
+	Tue, 15 Dec 2026 00:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsoN4jId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BB2C1F01564;
-	Tue, 15 Dec 2026 00:53:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295986;
-	bh=/TKs4Z33zQD59KQrjCVXZlxNaYlLW53+rHMVedlfRZs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XsoN4jId1NKegRoKuoSc59TS3HHKClkSm0UT3GTOnFbqxkExzFUllq2odOBR4NiBO
-	 RnF6HOwoludapf2FuW0DDHAoJnb57YqNhbKOIfvALcmx5QJ4z3bxX5gZ41J5NLawL7
-	 fEZvHVt3H7s/G5K1bItmEgP9LVRBZj/4Lnb1KLojTT2wEYvZA4+HPyLuyMITGdGLwT
-	 nmxwANTjvUARxVrxLIM6R0Z/36HqyGSZaHTh7sSZ4WBqole7eEcyhc+u8mgvqffVVZ
-	 MouuTa+Y1MUS8h13ob8VHIqvndqmC3czPSIEiFxW/Y0Jx+9fQYn8rp78i/3UxT8XSP
-	 weFmTBcKQk0Eg==
-Message-ID: <sashiko-outbox-269725@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861
- fallback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261215004321.1557673-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jpJYk2SvwzMllw;
+	Tue, 15 Dec 2026 01:57:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797296266;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
+	b=U6FfdmBYPhDoGs0c44bMDBH5KLe033WpJiqW8UuRsTiQ1mlP2rB2LhWAMN6N6DrVN1nbcc
+	qh5oGZgiyIVmvrD6pv7ZoDWhcYY7mMDE2qfKnfpS/Z71bygCGx3zhmx6U6zCWghkpASkRf
+	HtiH/TeG7uPCTZVPmiju67zXw1y5dLpPsnuQWh8Vy5epO7oCKnfepmUHNxWV9ucJEheO47
+	WhDE6WMQu8XdQuz2GXi7tAAN66NMmytql6YlZ54Z6NSeY9/Jdkjm6Iuts/M0joGOTRaL0F
+	4Zc+o2EFVSWr07F88KpMss1jbfeQT9L3mTTuD1ZiEDCSIX1aP8nJsfXDTmImfw==
+Message-ID: <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
+Date: Tue, 15 Dec 2026 01:57:02 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,85 +62,137 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:53:05 +0000
+User-Agent: Mozilla Thunderbird
+From: Marek Vasut <marek.vasut@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
+ Gen5 DWC3 xHCI USB controller
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+ <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+ <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+Content-Language: en-US
+In-Reply-To: <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 252ec934662d955bd46
+X-MBO-RS-META: 4qsnhx4qzi1xfod7ow1is5hkgkyd383t
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: qcom,wcn7850-bt: fake fallback with mandatory
-  firmware-name
---
+On 12/14/26 9:25 AM, Geert Uytterhoeven wrote:
 
-commit ff76f9dbcdcf23232f4a8cd00e1b7c25e1325aae
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Hello Geert,
 
-Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+> On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
+>> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+>>>> +  clocks:
+>>>> +    maxItems: 1
+>>>
+>>> According to the documentation, there are four clock inputs: two bus
+>>> clocks (which are always-on, so can be ignored?), the programmable
+>>> USB suspend clock, and the external reference clock input.
+>>>
+>>> Missing clock-names: "usbssp" and "usbrefclk"?
+>>
+>> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests
+>> [bus_early, ref, suspend] , but SCMI does not provide any of those
+> 
+> DWC3 on R-Car X5H has separate AXI and APB bus clocks.
+> OK, so "ref" and "suspend" for the other two.
+> 
+>> clocks, it provides the abstract SCMI clock 336..339, one for each
+>> controller instance.
+> 
+> SCMI is not hardware description, and those abstract clocks don't even
+> map to the real bus and suspend clocks inside the firmware, so Linux
+> will happily disable the suspend clock as it seems unused...
 
-This commit adds qcom,wcn7861-bt as a compatible with qcom,wcn7850-bt as
-a fallback and requires a two-entry firmware-name property for WCN7861.
+I know, and ... that leads me to a follow up question, do we want to 
+retain the plain SCMI support (with single clock) or support only the 
+remap (with four clocks)? I think the later is better?
 
-> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850=
--bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.=
-yaml
-> index 8108ef83e99b9..ad811ed28c4f4 100644
-> --- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+>> With the remap driver now in place, I think I can send a follow up
+>> update to this binding document which models four clocks ?
+> 
+> Yes please!
+> 
+>>>> +  power-domains:
+>>>> +    maxItems: 1
+>>>
+>>> There are actually 4 power domains (one for each interface?).
+>>>
+>>> Missing power-domain-names.
+>>
+>> Does this make sense even for bindings which model one power domain ?
+> 
+> No.
+> 
+> Oh, IC... there are four instances, not one instance with four interfaces?
 
-[ ... ]
+That is correct, there are literally four independent controllers in the 
+SoC . See R19UH0244EJ0072 Rev.0.72 , 94.1.2 Block Diagram , page 3024 ; 
+and Table 94.4 USB Base Address , page 3026 .
 
-> @@ -13,8 +13,14 @@ maintainers:
-> =20
->  properties:
->    compatible:
-> -    enum:
-> -      - qcom,wcn7850-bt
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,wcn7861-bt
-> +          - const: qcom,wcn7850-bt
-> +
-> +      - enum:
-> +          - qcom,wcn7850-bt
+>>>> +  resets:
+>>>> +    maxItems: 1
+>>>
+>>> There are actually 4 resets (one for each interface?).
+>>>
+>>> Missing reset-names.
+>>
+>> Does this make sense even for bindings which model one reset ?
+> 
+> No.
+> 
+> Oh,IC...  there are four instances, not one instance with four interfaces?
 
-[ ... ]
+Correct.
 
-> @@ -73,6 +79,17 @@ allOf:
->    - $ref: bluetooth-controller.yaml#
->    - $ref: qcom,bluetooth-common.yaml
->    - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,wcn7861-bt
-> +    then:
-> +      properties:
-> +        firmware-name:
-> +          minItems: 2
-> +      required:
-> +        - firmware-name
+>>>> +examples:
+>>>> +  - |
+>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>> +
+>>>> +    usb@c8800000 {
+>>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>>>> +        reg-names = "dwc3", "glue";
+>>>> +        clocks = <&scmi_clk 336>;
+>>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>>>> +        phy-names = "usb2-phy", "usb3-phy";
+>>>> +        power-domains = <&scmi_devpd 16>;
+>>>> +        resets = <&scmi_reset 336>;
+>>>
+>>> The SCMI clocks, power-domains, and resets do not match the hardware.
+>>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+>>> clock :-(
+>>
+>> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+> 
+> Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
+> r8a78000: Add MP-PHY clocks" sent by PM).
 
-[Severity: Medium]
-Should qcom,wcn7861-bt be a standalone compatible instead of using
-qcom,wcn7850-bt as a fallback with a mandatory firmware-name?
+It seems we might have a problem with the remap driver though. In case 
+of the remap driver, the module clock gating is handled in the power 
+domain, while in the aforementioned example case, the module clock 
+gating is handled in the clocks. The dwc3 driver requires the module 
+clock to be ungated early in probe, which it achieves by enabling the 
+clocks in its probe function ; but with clocks ungated via power domain, 
+I think the driver needs to be patched to force-enable the power domain 
+early on too ? Is there some mechanism to achieve this (we cannot enable 
+and use runtime PM since not all of the components used in runtime 
+resume are initialized yet) ?
 
-WCN7861 cannot run with the WCN7850 default firmware, so pairing it with
-qcom,wcn7850-bt and requiring firmware-name to avoid a driver match entry
-goes against Documentation/devicetree/bindings/writing-bindings.rst.
+Thank you for your help !
 
-Existing qcom,wcn7850-bt drivers prior to commit 30209aeff75f ("Bluetooth:
-qca: Expand firmware-name to load specific rampatch") will bind to the
-fallback, ignore the second firmware-name entry, and try to load the
-incompatible WCN7850 rampatch (qca/hmtbtfw%02x.tlv).
+[...]
 
-Requiring hardcoded firmware-name strings in DT also bypasses runtime
-rom_ver selection in qca_uart_setup() (and boardid selection when an
-extension is included), locking that workaround into the DT ABI.
-
-Listing qcom,wcn7861-bt as a standalone compatible and keeping
-firmware-name optional would let the driver select chip defaults from the
-compatible.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215004321.1557=
-673-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
+-- 
+Best regards,
+Marek Vasut
