@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348731;
-	b=awXyDpjSqc5isFK6/RkQcxT04XdudRni0IH6eW62E/TErPWlEFerwKqnFOUL/YtLqanp
-	 xvxx67h1xG8nyUnCvCmTI9B4D8QrMFGv7rlsrCGki9kFcFud2Pv+1DWU5nQc1fHZ3DalR
-	 3MkMjTfWWi1umVhOp/RXxbPoaspVzbGpHPbNIi7cMD1UNC0vncmNEPtK1fB2wOdobS/v0
-	 0m/ATekwSzovUG0iup1OG9+Jv04RHspk3+BffuWCGcLrkb/dve8HhaSO/QqcjJIvHDMO5
-	 3nA5P+fuofCRu/FoXh4dEj5N1K+HxmbIb11cHWi6cNmsmt29WJaksLWVg3cOAETT4+w==
+	t=1797349146;
+	b=FMAknqHacL6H1dzpluNBGBTqtfEE9Yb1BL/J6IzYvLkBG35Q5ReBG04KQeGEfT8mDGDI
+	 pdQEpGrKmj6Fa+tmLZcb2C83REkC2Wj2ikm4r+QkHsVDdWnUR7e+LZ94irVPMyR4uEmuq
+	 EpWxLrs15Y2ymyXPz5cVjuteYI+1jj4FRdwRA0iRvrQfmTSzJSUKcRuj3Jp+7F/bSwvso
+	 qf3lZwKQjmtU1CBHg5lB76JLHOXzLy0e892EUByfK/2Q/pnHry/t7OqncHq5XKZkKfIHx
+	 0/H4T9WBdKbCnWLJ+c7WXLCWf3cFnQLShFaYJMamVu9Li+OAfK01r43KxpVe0qfC0Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348731;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gAImMfukq7WjO+gggn6HXzXTdminz8SC3Od14B9tfvc=;
-	b=s0jtnsTG6yfikhrcZh54Amd+4D6H3FpbIuMLfd8mtz3VrBmRcHpqkkCGV6BqsPR9Di2r
-	 BwQWmgkKXfUWQK8M52Zy/lK7AbBiKjcKUf8hSjMGH/vtF2wFku4TJ6nN1MhQzwUJDFovB
-	 K3deLcCKCVXY6jBLRA8qSU6KSfisQVWTexkQpaKHLBILwjRrX8nszNvfm1gAYwfzadJH2
-	 EZfbubt3CVXVwL6HTjDmGK6l21HT//jXaEkR4Vox5OTCUM282vLg4bob7j8oqCon3i8Rw
-	 MIdEAZoTg7HVS7rfCbHq8KuWgEANzcDC6G0PYn0DO2SYnfqdiyOiPzKjcAYHnL4idDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349146;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=n9SbmRiFrqK4awSCG96WR/h9Wk1i1YCInzHfz5RGD5w=;
+	b=cQRQWJazZfi4StPJVzj/bZYlGmfVUHfoGzYalE4dzHfQJnOgbiNYDsIXKMwgaoqyQXyv
+	 YCfILnBmeIZVqs2R2K42NoCKugiujLeY7lqnxK4kGORIYbCTlXCqBJmLX9sKxYStHvFf6
+	 EX051PehbIks+/e51I5vPT946dhNlhFOfsWr9S7xYG84KBMOb/T4HVn60wyYvB0dZ+5Y2
+	 jLVqPC4nyIkCqcbTDWTs5KyFqpixzFMRDuyDd+pxBqtYc8cpV0ZWRia0QdY1LUWjXRlqB
+	 jPD77DM/kZjSQwz0pyhKMFnrkg6CA/qwEDM9prAUpYAMXcFgdacQgzfuTAowgzKA+UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/OqXsdC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Vfp6kXQP;
+	arc=none smtp.remote-ip=185.136.65.228
+Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF7B606A31D;
-	Tue, 15 Dec 2026 15:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBD5606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBD5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/OqXsdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAA21F01564;
-	Tue, 15 Dec 2026 15:32:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348731;
-	bh=gAImMfukq7WjO+gggn6HXzXTdminz8SC3Od14B9tfvc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L/OqXsdCwO35DL2V7nrVzRaNmZJqJArCTzN//UfwzJdoED/wYWYUQ6eutqFIC1kPa
-	 NmYMxa8gM1En8OvNelG4x9GDI3QEG/p9ZTXTF0bXK9CQObVDUclRH1N6gdga6+X6FA
-	 DiXIIs2GQXOv1KzpWFthpiXg1Y6QJ27iN4il0xt2WLJ6mIQNR/IFGq8OWjKtg/msj+
-	 9bjN6mmRfAsavd3OtvqC7zvrZYljJ2Z2eKaMMW2Bmu3CumUjBlwciiadTXqbsrAQ1H
-	 oUomysyRu9vY8zJb+qGS/SkYrEzivdQ2dbD8VFhO08pco4XEhErUdWWzoWJ3lbc5QE
-	 XhB2wW4JGxozg==
-Subject: Re: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
- controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 15:32:10 +0000
-Message-ID: <179734873034.3136.2886018986054571639@kernel.org>
-In-Reply-To: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
-References: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Vfp6kXQP
+Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 202612151538545d3d9b0151000207df
+        for <devicetree@vger.kernel.org>;
+        Tue, 15 Dec 2026 16:38:55 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alessandro.zini@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=n9SbmRiFrqK4awSCG96WR/h9Wk1i1YCInzHfz5RGD5w=;
+ b=Vfp6kXQPlfU2Omoqx4rR/LzYI6X6kXZ3JMWZsQ1jO8zYUiDmfiDZShanZgcQNxgk31R4/s
+ Nee5smgUN7hrvW091rdWrMIixwZX8Y1KUZBV+qUbFxi01/n5LZvHrrRJh660/qGlJKi91PXF
+ QXEMgeZZfBfkxWmsfyQDizETb3kqLeeS0lDnHUFTy9amlpQpw+aHtN0OzMmpPWYUA3D0aQgM
+ 53Os+59buI9xK934CSV5G+bDf61n1IOR0BoqT60NduRCxhqPiVU+E6aNskHwdQpw0IaB3Ted
+ t9G6pb9zFXcsxPaaGuc9DZ7iyjAFdRERohpjCBn6Ibis1qnnRs8hPhuA==;
+From: Alessandro Zini <alessandro.zini@siemens.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	thierry.reding@gmail.com,
+	sam@ravnborg.org,
+	victor.liu@nxp.com,
+	miquel.raynal@bootlin.com,
+	maudspierings@gocontroll.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alessandro Zini <alessandro.zini@siemens.com>
+Subject: [PATCH 0/2] drm/panel: simple: Add optional reset GPIO
+Date: Tue, 15 Dec 2026 16:38:38 +0100
+Message-ID: <20261215153840.352578-1-alessandro.zini@siemens.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,84 +76,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1327013:519-21489:flowmailer
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+panel-simple ignores reset-gpios although its bindings accept it. One
+in-tree board already describes it (GOcontroll Moduline Display, BOE
+AV101HDT-A10); with this series its reset gets driven for the first
+time. Two panels we are adding need it as well: the Goworld TFM19048B
+[1] and the Techshine TS-P0700031A [2] have a global reset input on the
+panel connector (active low), and our boards wire it to a GPIO.
 
-Low priority / nit picks for your consideration:
+Reset in panel-simple was tried in 2019 [3]. Sam asked which simple
+panel needs a reset pin (that one turned out to be on a bridge); Maxime
+suggested holding the panel in reset at probe and releasing it on
+prepare, like enable-gpios. Patch 2 does that. v2 [4] got no reply.
 
-- [Low] In the clock-frequency property of the new binding, the
-  description says the value must be nonzero ("Desired nonzero MDIO bus…
+None of these datasheets gives reset timing, so reset is held a fixed
+10 ms after power-up, then released before delay.prepare. I can turn
+that into a panel_desc field if preferred. With hardware state readout
+[5], the reset GPIO would need the same treatment as the enable GPIO.
 
---
+[1] https://lore.kernel.org/dri-devel/20261207150206.561354-1-alessandro.zini@siemens.com/
+[2] https://lore.kernel.org/dri-devel/20261204151201.515408-1-alessandro.zini@siemens.com/
+[3] https://lore.kernel.org/dri-devel/20191213181325.26228-1-miquel.raynal@bootlin.com/
+[4] https://lore.kernel.org/dri-devel/20191224142134.22902-1-miquel.raynal@bootlin.com/
+[5] https://lore.kernel.org/dri-devel/20261201092651.240295-3-maximpedraza@gmail.com/
 
-dt-bindings: net: Add Cortina CS7542 MDIO controller
+Alessandro Zini (2):
+  dt-bindings: display: simple: Mention the reset GPIO
+  drm/panel: simple: Add optional reset GPIO
 
-This adds a YAML binding for the Cortina CS7542 Clause 22 MDIO controller.
-The controller takes an APB clock that feeds a 16-bit MDC divider. The
-binding documents how the optional clock-frequency property works with the
-divider that firmware leaves set, and it disallows suppress-preamble.
+ .../bindings/display/panel/panel-simple-dsi.yaml |  2 +-
+ .../panel/panel-simple-lvds-dual-ports.yaml      |  2 +-
+ .../bindings/display/panel/panel-simple.yaml     |  2 +-
+ drivers/gpu/drm/panel/panel-simple.c             | 16 ++++++++++++++++
+ 4 files changed, 19 insertions(+), 3 deletions(-)
 
-Link: https://lore.kernel.org/all/96af4cef-4028-4681-b7d1-f7874af9c272@lunn.ch/
 
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-> new file mode 100644
-> index 0000000000000..bdf8941702563
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-
-[ ... ]
-
-> +  clocks:
-> +    maxItems: 1
-> +    description: APB input clock
-> +
-> +  clock-frequency:
-> +    description:
-> +      Desired nonzero MDIO bus clock frequency in Hz. The lowest achievable
-> +      frequency depends on the APB clock and the 16-bit MDC divider. If
-> +      omitted, a nonzero divider configured by firmware is retained. If the
-> +      divider is zero, the default is the fastest rate at or below 2.5 MHz.
-
-[Severity: Low]
-The description says the value has to be nonzero, but nothing in the
-schema enforces that. Should this have a "minimum: 1"?
-
-The clock-frequency property in the referenced mdio.yaml only has a
-description and no range:
-
-Documentation/devicetree/bindings/net/mdio.yaml:
-  clock-frequency:
-    description:
-      Desired MDIO bus clock frequency in Hz. Values greater than IEEE 802.3
-      defined 2.5MHz should only be used when all devices on the bus support
-      the given clock speed.
-
-So a cortina,cs7542-mdio node with clock-frequency = <0> passes
-dt_binding_check, even though this binding's own text forbids it.
-writing-bindings.rst asks for device-specific constraints to be written
-in the schema, not only in the prose.
-
-The driver added later in the series rejects zero at runtime in
-cs75xx_mdio_probe():
-
-drivers/net/mdio/mdio-cs75xx.c:cs75xx_mdio_probe() {
-    ...
-	if (ret || !freq)
-		return dev_err_probe(dev, -EINVAL, "invalid MDC clock rate\n");
-    ...
-}
-
-That means there is no divide-by-zero. The bad value just shows up as a
-probe failure at boot, when it could have been caught at schema-check
-time.
-
-> +
-> +  suppress-preamble: false
-> +
-
-[ ... ]
-
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-mdio-v9-0-a51569316896%40gmail.com
+2.56.1
+
