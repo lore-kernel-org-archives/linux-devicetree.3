@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356745;
-	b=ONsQIDpn4mOgGCgxdcRMrD0ambwrJiGrVu5mwvkwPc9CnJIR0LYE3yK1dmYa5qVs6s4k
-	 Z82WY4e2XP8iWNn4slQliw2w4Z8/Zzj6xfyYxQyplkaka4PPtjXZ57cMgRGxAd+0v0iMt
-	 bibbD+x5iwQpnAkbSo2BNTwP1UaolnTupfsJRV4+Z6IjCBCo36awICdUrZjwAiSFl8t2N
-	 nPdyQkwnJENnTRVZVhBIG31K0W6MqbAaOhPxL3w9DdJuMEDA2X+orf+fsBhdE8Plsn1io
-	 lqFem+/zTyd17p4uXZUKsJ1Nqw2ec+EPqgmKbcKF4SVorf0SF2cEHqsVAHg/GvnXIPg==
+	t=1797357018;
+	b=G2azuW3eO2Y9HbTV0C9+I7SjLMU1S1RElDtTKu/OdMDCBX6AcymfOfBn16wdyQzV9D64
+	 Yu9VsPIXtyLrYzEBO6CHh+rbnX0txMrPEZvaTKynEGzk5jsFgPsujEbeYaY7IlRENzYuT
+	 I8dPnktxcouZnqmHT8nFB+teAli38wQS+LBoIta68n+fEavaLAVfwyjPYtoCw5RkQhNFS
+	 DJXlmCvnnaz4kDqAX4H93VLZhKNpVyIrEix7fH6nRKP0lHfKP6dm0QoMPXqbxcNlWarHk
+	 X3n20TNwE0XCezdxif01VCwItGe2kwh81c2R7+PmAqal5O2QMwgsDuUk+QJHPSbDvig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356745;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=G8f7jGb8JH5yimr5GQpcnZdvcG5heih1stfrHrShaus=;
-	b=MCn/vh+KEbTZ/8/l1roAY7VS115gu1Zjz841MTN0Jd77NzosVKAqKopYbCmtgJKJyxpy
-	 YS23pob3uGsLCMxUKlQ5Ca+YY/WSxYJs7zT16Co1vB/Au91C1K54oV11tw9D0s7eanB3m
-	 rNzkURfickERbmEsvDoeMuQWAJiqYsGRC54J9mya9LqDYYwA6BW/aG7b/dVmcIZyLLj9o
-	 wixXLqIeZniRGkYwjYiX6nL8nFkgbZSZo1GM3n244ygMHnRzaxcAmT8cPd1hY23MlKewE
-	 k/Eo5Xz0Mh1+AsZubCPRsUOikvJtp57OKGBF8UMjrc4vrUucyvoiyC2njDXgbMIt6dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357018;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=e+wH2BTJ0LYf6M9C3sWbLctXG8WPHrXW4nm8n20WNlU=;
+	b=DM3di6oojIvqQ5GvCuDY1FeRoyNy4GiLkJ994acaYxtBx0jkcbh2ok5u+QmP0GBa1WNe
+	 +rM7HFKUuJAWY+Y0Y0L6SkUgmSlsKzleKA/6YxGeKixMKrxXuO9AYZpIFZWhRc4E/5c8r
+	 6UAfbFI4QQl+4xAMfW/CL3zvrDhKM/VxwZXy090b9MFPXPJgRXcy2ehriDs4Iu2sFGw+A
+	 PA+Cvn0gvSKQjOpbIN9nFeod7XvGbAwWIWom9F4KzzgrnMAKmSz0Yp6kAVaibzgvPwYMb
+	 +VMOntfKkQg/3Q4sMe1vj6te6z7KxeKB4vr5z8BdajUnAerXq4CSwG6L8CDlqFJtP5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpnXRhQX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQ+c7wDj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0E2606A31D;
-	Tue, 15 Dec 2026 17:45:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E674606A31D;
+	Tue, 15 Dec 2026 17:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpnXRhQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B342C1F00936;
-	Tue, 15 Dec 2026 17:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQ+c7wDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2751F00936;
+	Tue, 15 Dec 2026 17:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356744;
-	bh=G8f7jGb8JH5yimr5GQpcnZdvcG5heih1stfrHrShaus=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SpnXRhQXNnyqrOwtrw99MQjwbohMS0fd6vwH3/FzTfrxTHN8r+aK4KK/tmMpZQY60
-	 2+SvRbc+BkKBD75l3YVR+N2Ffew8aFOFlwuhcMacVRxNtUFDgVX5UYqEy6j19DUEt1
-	 PkklVm1YswuR/ZDokGEPzy0+FmROfI1q/fuiqKh69P8A7R1xERyhtg2nIkrdKa7TGk
-	 wLAV5UMp+FvDauP3Ug0FJZMBy/S9VNGyB4GHQewxAr2c2wLB5DTSEguFGUHYBnEPDZ
-	 SqQYkOyZmLTJdcsTKtA1KNsGtwJ2w2TrelfoO+MBf/cA5n8THuzmkHTiW0jEm413vZ
-	 na6p4nCkHaKgQ==
-Date: Tue, 15 Dec 2026 17:45:39 +0000
-From: Lee Jones <lee@kernel.org>
-To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
-	Navid Ghahremani <ghahramani.navid@gmail.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Message-ID: <20261215174539.GE87716@kernel.org>
-References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
- <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
- <20261202171205.GB98551@kernel.org>
- <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
+	s=k20260515; t=1797357018;
+	bh=e+wH2BTJ0LYf6M9C3sWbLctXG8WPHrXW4nm8n20WNlU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KQ+c7wDjSFvMhuDkLEr3NFklNog3SaWnwxPuK+yQYIxqqikvVNcj1Je7MzRSBnbon
+	 vAQ0Zi54ha255LZyqzPXvbV+XSKM3gYCe0d7Jkm6r8nh+ycL00QYsL7bMOAlA9Zo0A
+	 UpH1VsEDotmAffuj3YkKm3pC6xW2la6o6rVTTkz3CtkH5NZD6+NzCx1cXnxu6qP7/r
+	 T5PeQdn4F0z6XemLXSNtVnIazNGuXgxKq5IBv/A4s9H9m/vwY8S8hG+qPM9oHir2oj
+	 FPo8AAzwJy8DWV5tW8bjcUkrX3ejysJQtCw6Ct7YpE8yG2XlSW9f+C4/iYT3Jp1Yrw
+	 fhq6I8jyaNb2Q==
+Message-ID: <sashiko-outbox-271183@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 05/12] iio: adc: stm32-mdf: add digital filter device
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Olivier Moysan" <olivier.moysan@foss.st.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-upstream_mdf_v2-v3-5-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-5-62589170d6fd@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,36 +61,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
+Date: Tue, 15 Dec 2026 17:50:17 +0000
 
-On Mon, 07 Dec 2026, Stefan Dösinger wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iio: adc: stm32-mdf: unvalidated st,cic-mode causes OOB array
+  read
+- [Low] iio: adc: stm32-mdf: missing bounds checks on st,sitf stream and
+  st,delay
+--
 
-> Am Mittwoch, 2. Dezember 2026, 20:12:05 Ostafrikanische Zeit schrieb Lee 
-> Jones:
-> 
-> > > +static const struct mfd_cell zx297520v3_socsys_cells[] = {
-> > > +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
-> > > +	MFD_CELL_NAME("zx297520v3-socsys-power"),
-> > > +};
-> > 
-> > Where are the drivers for these?
-> 
-> The power driver is in the next patch ("pmdomain: zte: Add a zx297520v3 power 
-> domain driver"). I'll mention it in the patch notes in v2.
-> 
-> The reset part isn't there yet, I plan to submit it in a patchset that adds 
-> support for the Ethernet controller. I can do one of three things:
-> 
-> 1) Simply mention this fact in the patch notes
-> 2) Remove it here, at the cost of an extra patch for adding the line in the 
-> Ethernet patchset, spread across kernel subtrees
-> 3) Send the reset driver in this patchset - although that will just move the 
-> unused-for-now code from one place to the other
+commit 14a5ea48ecb568159eb805b0cec8880c6a28dec2
+Author: Olivier Moysan <olivier.moysan@foss.st.com>
 
-Either 2 or 3 is fine.  1 is not fine.
+iio: adc: stm32-mdf: add digital filter device support
 
--- 
-Lee Jones
+This commit introduces the STM32 MDF digital filter platform driver, its
+register map, and Devicetree property parsing for filter configuration and
+bitstream matrix (BSMX) routing.
+
+> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-=
+adc.c
+> new file mode 100644
+> index 0000000000000..e906bf7272573
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-adc.c
+
+[ ... ]
+
+> +static int stm32_mdf_get_filters_config(struct device *dev, struct stm32=
+_mdf_adc *adc)
+> +{
+> +	int i, ret;
+> +	u32 val;
+> +
+> +	ret =3D device_property_read_u32(dev, "st,cic-mode", &val);
+> +	if (ret) {
+> +		dev_err(dev, "Could not get cic filter mode: %d\n", ret);
+> +		return ret;
+> +	}
+> +	adc->cicmode =3D val;
+
+[Severity: Medium]
+Should st,cic-mode be range-checked here before storing it in adc->cicmode?
+
+The binding limits st,cic-mode to 0..5.  Later in commit "iio: adc:
+stm32-mdf: configure cic filters and sample rates",
+stm32_mdf_adc_get_cic_decim() indexes the 6-element array
+stm32_mdf_cic_max_decim_sitf[] with adc->cicmode, reading out of bounds.
+
+[ ... ]
+
+> +	if (device_property_present(dev, "st,delay")) {
+> +		ret =3D device_property_read_u32(dev, "st,delay", &val);
+> +		if (ret) {
+> +			dev_err(dev, "Could not get filter delay: %d\n", ret);
+> +			return ret;
+> +		}
+> +		adc->delay =3D val;
+> +	}
+
+[ ... ]
+
+> +	stream =3D args.args[0];
+> +
+> +	/* Retrieve SITF data from the firmware node. */
+> +	ret =3D stm32_mdf_get_sitf(dev, adc, sitf_node);
+> +	fwnode_handle_put(sitf_node);
+> +	if (ret)
+> +		return ret;
+> +
+> +	bsmx =3D adc->sitf->id * 2 + stream;
+> +
+> +	dev_dbg(dev, "Digital filter [%d] linked to sitf [%d]\n", adc->fl_id, a=
+dc->sitf->id);
+> +
+> +	/* Only support BSMX filter source right now */
+> +	adc->datsrc =3D STM32_MDF_DATSRC_BSMX;
+> +
+> +	/* Configure BSMXCR */
+> +	ret =3D regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSE=
+L_MASK,
+> +				 FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+
+[Severity: Low]
+Should the st,sitf stream argument be checked against 0..1 before
+computing bsmx?
+
+An out-of-range stream value silently selects a different serial
+interface's bitstream in adc->sitf->id * 2 + stream, or truncates in
+FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx).
+
+Similarly, st,delay above 127 (FIELD_MAX(MDF_DLYCR_SKPDLY_MASK)) is
+accepted here and silently truncated when written to MDF_DLYCR_REG.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
+df_v2-v3-0-62589170d6fd@foss.st.com?part=3D5
