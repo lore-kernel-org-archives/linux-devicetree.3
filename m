@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345928;
-	b=PYbC5t/Lvl0lyYKPDRHoEliec3JvPnZ8C3rABLZvkyrVSj0QlIwqpQgJjs+wNPZi7nZw
-	 fsiqSnYc3qVM6AYIka6CC1/UnDCbxbKV/MIKC2vzKBNLMpfKp9YP3gEgTZDmtGq+NHcZF
-	 K6yrEkmBbMHGnY4RXHlG/NpI2D2XIAE86ToNZ03NWmw19sk9ZoLaGVOaS/xnXawKSTUwt
-	 3kNdjzEvCyB5L8jv+mYjdyegIFBOTeWs5Ybxp8YOfawrBx6yBhZ5F3BdocDZoiDg9EVC7
-	 qGc5fDakAqGRrZUOEkiummITsuMSYFAdQZhW2nm0CFJchqkk0+ccBYyEBm3RXlvHh4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345928;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
-	b=4U6aPe21uRz+REr3n7mdnXjvvmqG4j66/XuLPfD6pv0kM/4uDmP0sFiN5IYw+dJzASY2
-	 9Wf6vce8TEp5BEXi/87i0MwQrs0DKUjLfLQ5cq2utMcZYvpxSUma5vvnu2TU5+7Iy5Fsy
-	 ymfn68Ic6dzkNLOtXpXhNa6oO77IRbv5yUB02COU0sBuqQSogIjGTPXsQEO7ZjGYNB+hj
-	 m3srfyVog/dSCAR6+nYx7EISnQGPuJI78DY5b6hufP5jCdFvDIn1mh/n1lLQbq+EnFopz
-	 n7OvhqvAhW7N+gVlNm3fMMiILAXg+bYjh+mBk+BjCljuQhPciOvbcJo79I6IUZIjsPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxsw.ie;
-	spf=pass smtp.mailfrom=nxsw.ie;
-	dkim=pass header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b="TjODeWL/";
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797345967;
+	b=Vfwq3gzrTHFAw2HhvC1ErlfT4NXRX9mHkeprzEAauAPO2unVbb//EYlPGsKKQkn3dWF9
+	 g0h2LSgzgUPmrHjKFIRczdz9lkcpsitrYlQmjKY0kltIE62R0RBcYdfO+3qkCEsumJbgc
+	 +KerhIIoVjuF/bvOp/+33w19o4t1WMCn5sCaIZzqCKpzGO52WnaPXwapwMX5BTPsaePd1
+	 bIPIC+IiCDFxPoRPl1EATtWaXBdq7KooJZNNDNvdEYtCNVeEYJPn/EiLVhbB++ZXXnc07
+	 QEw+YWO/WQHRakaftmN0+ezo/DLVTIxT/Kh4CK834OhD/2DNN7mDydh9vI/WOtkl76Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345967;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=;
+	b=uANB8qo3oz2ASMlJsZw854KJmKZGINpmc8offGtcHLJH/HCIBWbkovrekK+2DRgWrXmU
+	 WuPusyqhh+z9IDt3fM8R/AiWRuv6kQOjESNbL3T+FAVY5KeTyEGrZ5inHfWBD13GF8mhL
+	 rYWzW8FtjkPyDEEMbVLaJVS6mFUCJl1Q8z+hn6UXhug7QoJjn+V00Z6uCRm6tuBNahvj3
+	 nT0xSR9bq9/m9VfQAHtJyhUXKz+rJeMY3qqq4xnL3FiLSXcMRZtMciFLUMN9/2cODsosb
+	 /73XlLJHKZow3QEKn2SVdnWkgiLaRpWLIOzp6VrYTnPVr6QhOVWrTD3h/Ux0mWQ0hng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkT53gxx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FCE606A681;
+	Tue, 15 Dec 2026 14:46:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkT53gxx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797345966;
+	b=3PWDyuYN0/r7B9MLFJF2d4Wa4nWIM1cDXXr4XY+1SOyhgnnLQPXTN3R9SvX+3f+m6LQ8
+	 f/gNPE9vClKzLDNWlMIGuHoH/DOmlFkSvk2JG3ELBjfWvQ4g3u+/R/2bzx5h8WD6ZlJiA
+	 VswKHYBUFEVEaDUi45Qi+oakfY3/S6Y3ydkEZC7LwXUBqoMgPgfaQH9+J6Y2nfa2l/Dvo
+	 kmpF2+zDfsAo+/F8qMC9O0nEW2VDbyMUni7RYCM1L7U5CImLwPjpih0ZTZREPssR75hak
+	 dsuXzCaG0lqsVwAAWOlEJ13VPaQfW2it2JcJrsfRuYu1QeyyVnHg3wofNgKnhtJRJDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797345966;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=;
+	b=tuqLBrrefSKwYdrREx6MhfhPoARL47953JfZhM6VgywNZSaV8gp3TXSaGr1pCMrJNiND
+	 8czzyaggcDlOthAFs7Bwj1a1LFiZLk/7vUtnSuxv1uMHmS/Scxl7k/T+I8G4SlrRFEycI
+	 y/ei1kGjmLb2gEcooiihLGHtzqnXgXuTAY7Q18nZspwQaFwbseJ7DGHUyac8pREVLGVmX
+	 qeaxKrOz57zvR6oxuy+OS0Tqjm6QRtjM/O3noYM1OnKq5vNWNOOHEk6tXGKdrhlefu7OT
+	 MKlfKB44GZY4ZbsbNrGyx7+9chZtivXGY2r/vXOdM3BVhaqqvXKEVB5HtHDJRfJjKCA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CA8606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6CA8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nxsw.ie
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxsw.ie
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxsw.ie header.i=@nxsw.ie header.a=rsa-sha256 header.s=protonmail2 header.b=TjODeWL/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxsw.ie;
-	s=protonmail2; t=1797345912; x=1797605112;
-	bh=xRQcIrJ9/qrN+ubHSPqfEG6nlKRS4j4iaGC0hd+GnsU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=TjODeWL/E61kZQHL7/QB0fcnIFQS8Ak/jPLVo9gcdnKc8/ZUJiR2RHuwuLbgDZZqa
-	 z5XUm2JRXZA8A5kd37KKyU6TEWJw6uHTjw+sE7tRZPDrPF95M3GdQyaxYZrYnOmwS+
-	 V0+3SJfs9S2QWgTZdynQIPqBsh9wLCWZ1gJ1hvQam6kBMNnf9ZX8iCaotYSN+DcP2Z
-	 XCTjJPWeNQwS8tZsdulj7f8LL6oT/j6LXaPpLkTqlBeGroI/ivK+YDmH8gGLzgKGCE
-	 rqze4UzwvsJXaL+uWMppppugWgn7a2GL4PZ0qzrKhn6UvEAaeus6yf8wjY6mQlFRoL
-	 v27HPDZk1+AAg==
-Date: Tue, 15 Dec 2026 14:45:03 +0000
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Todor Tomov <todor.too@gmail.com>, Jacopo Mondi <jacopo@jmondi.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-From: Bryan O'Donoghue <bod.linux@nxsw.ie>
-Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: sdm845-db845c-navigation-mezzanine: add the OV7251 camera
-Message-ID: <e800fea5-1353-44c0-a48b-22d8a5ce70ae@nxsw.ie>
-In-Reply-To: <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
-References: <20261215-ov7251-fixes-v1-0-b7811cf701f2@oss.qualcomm.com> <20261215-ov7251-fixes-v1-3-b7811cf701f2@oss.qualcomm.com>
-Feedback-ID: 136405006:user:proton
-X-Pm-Message-ID: 124ac88a18f247c41ae69df94d72358212d1aa35
+	by smtp.kernel.org (Postfix) with ESMTPS id 47BB01F01565;
+	Tue, 15 Dec 2026 14:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797345966;
+	bh=h6xPHk2bm3v6UR23YwHfQr2b8WrchnPRmjRnElAfJa4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NkT53gxxxeW2VeyG0bkVuBFCsaAy/Csuz0aun2BO+L27078p4sLr5wBumvlJ5aubv
+	 5RT7ksLqjMlPJ61Po93abtUMgyz1Ffnp90u2haOnKyzFwV8cVJTjXkMRySL2aJYz2N
+	 xweI6KfK79Rkm/CD00GC9t9tX3SmhcAxaOmMsnhSerOCg9Tt1M2LRxFKGYI0fE6vNa
+	 xNXufgpKeINxUiZqfihNbFwVO+oH/EUbrKW6HvSzKLSVCJdQah9A4G98BfjtIJIcjg
+	 HxCZq/H0z68XGb5hWK1WignrAUtzL1yAuq174qG9C/hJLYJ3rLpdxLanON4w4TidFs
+	 PjJONJ8txyJyA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D2B4541D6;
+	Tue, 15 Dec 2026 14:46:05 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Subject: [PATCH v6 0/3] Add T7 PWM bus clock support
+Date: Tue, 15 Dec 2026 15:45:44 +0100
+Message-Id: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,85 +83,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJhSIWsC/33QwWrDMAyA4VcpPs9DUuzE6WnvMXawI3k1y9pil
+ 2yl5N3n9rCFEHb8BfoEuqkiOUlR+91NZZlSSadjjfZpp4aDP76LTlxbEVALPRntmfWl0+Va9Pn
+ rUw/jh44gMToMIoSqLp6zxPT9QF/fah9SuZzy9XFjwvv0X25CDRps6FFcF8H3L35MMj7HrO7aR
+ EvBbgpUhUiNJwodejushGYpdJtCUwV03LY+iDeMK8H8CgiAm4KpghOmgAIDR1kJ9k8g3P6DrUJ
+ HCI6lYTZLYZ7nH3e+OBu7AQAA
+X-Change-ID: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3618;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=/3mKik8d0MkBBitBcruQ4LGN+TSEwAwM21HbT/QF9DE=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7Zi0IqITVfYf7hbn9vrbpzuErrjiZNzSfr6X08FmHccX
+ Ddrcf3xjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAiPDUM/xN+5BdXiP1Wzpsj
+ n+Q+44Ku9znfuX8865RvLQ9zOPrLPZjhD6cB2/ZJYvwNC5ue/nPqK3UNEHJ//fronze/dZ5oH9q
+ Wxw0A
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
 
-On 15/12/2026 14:01, Dmitry Baryshkov wrote:
-> The navigation mezzanine on Qualcomm RB3 has an OV7251 tracking camera,
-> connected to CCI I2C bus 1 and to CSIPHY3 with a single data lane.
-> Commit 80b47f14d543 ("arm64: dts: qcom:
-> sdm845-db845c-navigation-mezzanine: remove disabled ov7251 camera") has
-> dropped the description for the camera because it wasn't complete (it
-> lacked CSIPHY connection).
->=20
-> Describe the camera and its link to CSIPHY3.
->=20
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->   .../qcom/sdm845-db845c-navigation-mezzanine.dtso   | 40 +++++++++++++++=
-+++++++
->   1 file changed, 40 insertions(+)
->=20
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.=
-dtso b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> index 678a17c805f7..76d8d1ced3ec 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-db845c-navigation-mezzanine.dtso
-> @@ -27,6 +27,15 @@ csiphy0_ep: endpoint {
->   =09=09=09=09remote-endpoint =3D <&ov8856_ep>;
->   =09=09=09};
->   =09=09};
-> +
-> +=09=09port@3 {
-> +=09=09=09reg =3D <3>;
-> +
-> +=09=09=09csiphy3_ep: endpoint {
-> +=09=09=09=09data-lanes =3D <0>;
-> +=09=09=09=09remote-endpoint =3D <&ov7251_ep>;
-> +=09=09=09};
-> +=09=09};
->   =09};
->   };
->=20
-> @@ -74,3 +83,34 @@ ov8856_ep: endpoint {
->   =09=09};
->   =09};
->   };
-> +
-> +&cci_i2c1 {
-> +=09#address-cells =3D <1>;
-> +=09#size-cells =3D <0>;
-> +
-> +=09camera@60 {
-> +=09=09compatible =3D "ovti,ov7251";
-> +=09=09reg =3D <0x60>;
-> +
-> +=09=09/* CAM3_RST_N */
-> +=09=09enable-gpios =3D <&tlmm 21 GPIO_ACTIVE_HIGH>;
-> +=09=09pinctrl-names =3D "default";
-> +=09=09pinctrl-0 =3D <&cam3_default>;
-> +
-> +=09=09clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
-> +=09=09clock-names =3D "xclk";
-> +=09=09assigned-clocks =3D <&clock_camcc CAM_CC_MCLK3_CLK>;
-> +=09=09assigned-clock-rates =3D <24000000>;
-> +
-> +=09=09vdddo-supply =3D <&vreg_lvs1a_1p8>;
-> +=09=09vdda-supply =3D <&cam3_avdd_2v8>;
-> +
-> +=09=09port {
-> +=09=09=09ov7251_ep: endpoint {
-> +=09=09=09=09data-lanes =3D <1>;
-> +=09=09=09=09link-frequencies =3D /bits/ 64 <240000000>;
-> +=09=09=09=09remote-endpoint =3D <&csiphy3_ep>;
-> +=09=09=09};
-> +=09=09};
-> +=09};
-> +};
->=20
-> --
-> 2.47.3
+The PWM controllers on the Amlogic S4 SoC have a system clock that
+controls access to the controller, in addition to the two input
+clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+this third clock too.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+It is currently not described in the device tree, so it is neither
+referenced nor enabled by the driver.
+
+This series adds support for it:
+
+  - patch 1 extends the binding with a third "bus" clock for
+    amlogic,meson-s4-pwm, and makes clock-names required for it;
+  - patch 2 makes the driver get and enable the optional "bus"
+    clock, leaving existing DTS' unaffected;
+  - patch 3 describes the system clock in the A1-C3-S4-T7
+    device tree for all the PWM controllers.
+
+`dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml` test is ok
+
+W=1 dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  LINT    /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  STYLE   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
+  DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+
+Process finished with exit code 0
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+
+---
+Changes in v6:
+- Patch 2: Handle "bus" clock at any position in clock-names, acquired
+           once. (Sashiko)
+- Link to v5: https://patch.msgid.link/20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr
+
+Changes in v5:
+- Rebase onto next-20261201
+- Patch 2: Manage "bus" clk retrieval with recently added
+  devm_clk_bulk_get_all(). Uwe's feedback.
+- Link to v4: https://patch.msgid.link/20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr
+
+Changes in v4:
+- PATCH 1-2-3: Replace clock name "core" to "bus". Thanks to Chuan's feedback.
+- PATCH 1: Remove unnecessary duplicated example. Thanks to Conor's feedback.
+- Link to v3: https://lore.kernel.org/r/20260927-add-t7-sys-pwm-clk-v3-0-18d66abea4d1@aliel.fr
+
+Changes in v3:
+- PATCH 1: Require the third clock for S4 and all SoC which fallback to it.
+- PATCH 3: Add the third clock to A1, C3 and S4.
+- Link to v2: https://lore.kernel.org/r/20260925-add-t7-sys-pwm-clk-v2-0-f23a22b71a5c@aliel.fr
+
+Changes in v2:
+- PATCH 1: Permits to use "core" clock on S4 SoC and all the ones that fallback to it.
+           Rename "clk_a" and "clk_b" to "channel-a" and "channel-b". Thx to Conor's feedback.
+- PATCH 3: Rename channel clock-names as done on patch 1.
+- Link to v1: https://lore.kernel.org/r/20260924-add-t7-sys-pwm-clk-v1-0-05b91e87f0a9@aliel.fr
+
+---
+Ronald Claveau (3):
+      dt-bindings: pwm: amlogic: Add bus clock for S4 like
+      pwm: meson: Add optional bus clock for S4 PWM
+      arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes
+
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 13 +++++--
+ arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi        | 28 +++++++++++----
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        | 28 +++++++++++----
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi          | 12 +++++--
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 20 ++++++++---
+ drivers/pwm/pwm-meson.c                            | 40 +++++++++++++++++-----
+ 6 files changed, 108 insertions(+), 33 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+
+Best regards,
+--  
+Ronald Claveau <linux-kernel-dev@aliel.fr>
 
 
