@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301356;
-	b=LH72tmTnjzYzGEY0a1aZTRjvWqsK8A8IA9mYrZhDjZtDvggyb97lXV+sdiiQ/CrvNBRM
-	 gIwtznBf0iGKwayekoU6KAAjA5DH1iluRPsx4fNR8eMUyK+cCdUSrFWvFpfFiveXCF18q
-	 YMFR2HLX1FFLJXm03R5SXOLwlX/DzfhDFaCLKbZYuNZ4SP8CpMomeNWynmXDCSkYDCUBh
-	 QkkxIOlYSz3ozRFfFo+r5wQuqyGPCDxLujgYhiK+VzGX8QPkwRwpngIEAV6iX1isfiLp1
-	 88xs2KpLdGhW4R1JIuv/23KxjQyXc/6KBpu3lS2TB5xC6eO6wjJ+QRAmqusm/c+Y66w==
+	t=1797301691;
+	b=q3dgCQjmoILkhugzzjLoNwPWk9CukB3T0dj+9N2W77NkeRRP8bXpT7dq2DMU5fMLRVNz
+	 spqxxq8fTdDm41B4o3vEsJvy3ipNlQ4GKZ8KavuNDsluTLwqNPGbsTcmZXKSWZ1GDBZDk
+	 jslwSG4w8Ym80IkBR/rG0897zGEmooiHiy5xVF8SUuADgJsPgND7vuuGLAhhg9ezLuvOk
+	 lJ0c9/eD4qvqtDE5BkxSJYq4l/NDl3dnNhxrSTraP6yRIhdx/xNIIZZZ3Swn4M6wcZZWJ
+	 hfuHlDGTf71c3mtmbtZ1QNGgUQc+t4Ftr14tw1mMRnwcBXUllZhrcDe+vOKZzU8x3FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301356;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=JFo3Ng2WgyJUnpsoZklTGxK2/J68YhTAqdbX4+PcKAE=;
-	b=jeIMDoJWWhGALLAQHbjtdyLrct7PEaCLhTh9fm8jpfnYvUpBVddkPU3QGoqruWO1NVcq
-	 ye4IJlI6XI64JCMAfMuiHw0xdu+nFxUrD8w512+ZQ1xoowqh48FwtnionG8COMNQA3N4a
-	 se/k+ZZai4UKnaIqnVqez7opDurDVhKLziRK9R3IYjUbfc6kLuGjk2wyOxBtVsfkQvwjn
-	 7n3FP5RQc7t1xSNu+pdSLkZxKHAv17ROiZP6dCAw8+hJAbyIvja0xZd47NY4NpFVkroCZ
-	 5vwMnNfYW+EZl7iML5fvwufIzwfIrRTqIHyCOPHO3w4/JoruI+NtqLBdkSqsMkXireA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301691;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TDdWuLVpFkRXMK9NcvybRcUkXgyK4b/2Jp5ZZ501b4E=;
+	b=OjVmEV/c1IrCsskTY56eGFifrN0QgJIr9TOsYw+8VF7QjyyAzq2VbZnqBHC8HuCf4CyD
+	 6/dyfd+8PVX+luU4z/7V1uLBRhaj7YcY4kqmb6JUeonRoQuxMxh7N6vMMgDwmsQXIWLd8
+	 F8A/SrVL/3Pa0QEcA1kgAipeMWYfPIn+oFmJ3wM/bk7Dvk5yRmW6A6NOnGukC+SKN8PmS
+	 54PdJKV2579nRYn1aNn0R3WHx8cY2Y1beddhnzKg47yGXTqY/GTGCx1L77Y8Y1xl3neZM
+	 9U4+nl8k63viG8czH6Xse+VQF/zRkS/RKQkySWyqsks2GKPIY2XQGsKXQpmEgThnsUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PdrO1FhY;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=jwnPDvDE;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A50B606A31D;
-	Tue, 15 Dec 2026 02:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A50B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FF5606A68E;
+	Tue, 15 Dec 2026 02:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FF5606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PdrO1FhY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=JFo3Ng2WgyJUnpsoZklTGxK2/J68YhTAqdbX4+PcKAE=; b=PdrO1FhYUj4GlmYv5ToMSv132S
-	4SRCiO0yDfkG+wl3MBYd8i17R7eleQpg44ss6kqCNPDfaHDwvA86t2jTBxx1xuOrxLTWDk5Mjypp9
-	3idsF38KCcpHDQ9fuRFgGi4+GH6ELaEy9qreGFIJ0qV16ZkNbOgBoC9ZolQwn2+6wZK4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdIBW-005CGG-8j; Tue, 15 Dec 2026 03:22:34 +0100
-Date: Tue, 15 Dec 2026 03:22:34 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: dormancygrace@gmail.com
-Cc: sashiko-reviews@lists.linux.dev, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH RFC net-next v4 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
-Message-ID: <27949000-4afd-4dd6-8ea2-b15aa857fabd@lunn.ch>
-References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-1-a2e0513944e9@gmail.com>
- <sashiko-outbox-267295@kernel.org>
- <CAKb52UThG71yVm8Us3GFn0n8FzxUUhoQPCphEn_H84KNeYivww@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=jwnPDvDE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=TDdWuLVpFkRXMK9NcvybRcUkXgyK4b/2Jp5ZZ501b4E=; b=jwnPDvDE7Gvq97uFwpQ70xqKfT
+	jdydiUqkMbhxwyIBPldtCKWCxEwfD02W6G80ggYllwgDzMrgh1dzbdRiFGPcrn8PwR5uNF27Z5Ti8
+	9fzgSoI2pbksVk/QZn4sDPEZhCTQoWxM2OORNn17FPwjAgxdciLzXmkh8M2m3Em0gT/8=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xdIGi-0000000GC9g-0hWp;
+	Tue, 15 Dec 2026 05:27:56 +0300
+Message-ID: <46e0e811-1ed2-49e0-b3a0-4c7408f820c0@minlexx.ru>
+Date: Tue, 15 Dec 2026 05:27:55 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,25 +58,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAKb52UThG71yVm8Us3GFn0n8FzxUUhoQPCphEn_H84KNeYivww@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
+ Lenovo S5 Pro
+To: Andrey Derkach <gabin278@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Sumit Semwal <sumits@kernel.org>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261214143351.94173-1-gabin278@gmail.com>
+ <20261214143351.94173-3-gabin278@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20261214143351.94173-3-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 03:53:56PM -0800, dormancygrace@gmail.com wrote:
-> Hi,
+On 12/14/26 17:33, Andrey Derkach wrote:
+> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
+> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+> (lenovo-sprout).
 > 
-> > Can a transient MDIO error in mt7620_ephy_init_shared() permanently
-> > lock out all five MT7620 PHYs?
+> The init and power-off sequences and the timings come from the vendor
+> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
+> Poco F1 Tianma panel but uses different values, so it gets its own
+> sequence.
 > 
-> Yes, for the lifetime of the PHY package. In v4 the once flag is set
-> before programming starts, and subsequent calls return the cached
-> error.
+> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+> ---
+>   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 152 ++++++++++++++++++
+>   1 file changed, 152 insertions(+)
+> 
 
-But you want it to deadlock. Transient MDIO errors don't happen. If
-they do, something is seriously broken. So you want it to be very
-clear something bad has happened. You don't want to silently recovery,
-or hide there is a problem. You want to know about it.
+Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 
-The LLM is wrong about this. Consider MDIO error as fatal.
-
-   Andrew
+--
+Regards,
+Alexey Minnekhanov
