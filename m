@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332391;
-	b=xW+27FuOUr9+aXzwonNIDGhZeL1I5P58TbG/0773j2QyqYxukbKiaI3dcnTD6fWUza5k
-	 rTY0VHG6DSmt0u+/Nrq9EQYHcKR7XCw+z+Oz7ovvVOQbtrb8ynkfqCoBluDNySMvCLqx5
-	 9w2htC8sxo8KEP1VPLbATGldSWg/FMTyH3S4FnYEw3mo2Vqt3u1geuqwQbj2Y/PmY7NTg
-	 dgMBWkPlT4O1NMNClmgY4nBSHdADSvRNKYbhpuIqDjbMtJGs2CtGI7EKWGdw1VbEHUYLe
-	 VGYFM90ZncpoV4M55dnfd8Zvwt+JHNEvREkrp5u5lKayAJ1DdOU7EA4rTrSaTVHQArA==
+	t=1797332434;
+	b=gHLmejv92jw2zVoeoOEy0Qb7EDLSY8Fb4C+DeAFFkkhtqq2UWX28G3rM9kZteOjTQFwG
+	 sb3o8hrDxQpSOJ3dozY5xDpBb4Ujuy4VpRp35UdN91I54dlfYq6nlSrPvKgiM88itzeh2
+	 Ijrc2LjY1YYGDghGclaw+rEKFSY36ZJi65CgO3mb6yYPgcwD+aUMTbbGu+cC6ZKcxKVYq
+	 Ds+w4LalOHykiODKP5JZXI5j+U2WqXaIfgRqvnJxa8Tazhth4XVF4yxKOmEHWtWJpsa/c
+	 XidTWNRUBbLf/yb/NdBAyMiF0yZwvnGxr9V1l3kagGViFVYH4vEZMWFIas/11bxdxxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-	b=0tYf6aKXdyAbFpZH8Xsq4qoRC0K/qdjrp0yp/JDYNVU0hnNJO+hOUxmnJVIsee8Z/3Yb
-	 LOptJ0wLgAhNRacVpGivpL2qqO7Ujpcc0vhoogMBa0nK/3rmP4/Ny8+QNTM7dyEveAov3
-	 EkvyEPbFk6A3JSieGbcnGiG/EAkBlhxDuzei7SqJpnmak642XOA/xWRbDChtFRRTnVEn5
-	 UrFfXrhVpzt1vesejlFOoPUAU/eLcwdMnAyE9CQImiLVcsf/PTnZreocVPgleOcozXbfO
-	 vceMgaBtDWMP+8/2BvZVQ8xGlPOgYp2otZ8nrmefinn6o4KArDOSuyaXviF34ZeG0+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332434;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GISD+ofBGHGUmQXijaTsH6WBdFqtAvWNWY9bTKh0R7w=;
+	b=w8LV0dPyJlmavy7Svck2omgtw+1XkBX5LhE78yKc4lTF0R1k5w/BvkpaX/1QaWu8Tjyw
+	 ZFSEh1puStXECvoMHS4z4HHURvxznckMOEpuIO+xYMFau89DVAY2T3Q220dDC4DPVGQCD
+	 KLv1RO0yGMgvUf9YiF4QNnSBZ3e6uQULvkhl9acMF25Fx57Qchoa34dijPpybjCqN1coN
+	 054QIzh8c3LhJXKJb5+AGGKsqM/anUZYH9HkKVbIj0bCuDzjIU8hsD0+fFf3QKvZ+t3iP
+	 rSx9IHTJzUbwYSMzpWMiKKYbIDqf4mrDF42uEFp65V5LjW0YZ9SrxnzaeFxBJ576hXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uFIGHxsB;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B9Hmv7H/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCED5606A32F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCED5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72464606A324
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:00:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uFIGHxsB
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03920c477so5025575ad.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:59:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797332390; x=1797937190; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-        b=uFIGHxsBe0BTMv9WNxqCNT+NN7Ge8ImGEgjG/Nuaa/RR27QzlWRMmq05sRCuHcVZIN
-         /EcoG9QbSMw+xXkYKy7RkJ5GQ9Ulo8Q8rs1/gU7ZOAynQkM8S+w2sH50SaKUnBv6n/90
-         UjSl3LtBv9a44lyc+cZauTEf7KNkV2/hEEMnp+uQhTuC6kKNIuPORSXFj0Qu2WkhVnNb
-         cHW4mSguwWu08MxtpdFHncqt2m3ECBoOuiHomxHckS+NNwN1GkYe5LtoYwIDusd8aS+k
-         YL7V1wfmHNfsgNnLE5tSVZTxzCHOoMi8hw17WIncLKP20xfpKWtxXMqTPUJwRh4ab/8T
-         ew6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332390; x=1797937190;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=akHbtq8MpnW/BViCi03udCmapEbNddsvHWqbrak+ybE=;
-        b=xhaiiPmwC33UpZIc/rRHp8tN7i+RGDVKWs5dySSYvdEwxlmzQ5/HnlZYRzOM/sSDZL
-         p5Hce3Btw3sZ45aLNllW6njlBT9ftpuGbmK/q1iwYPw93fuaaHg24sUNn3Uzc48rW6N0
-         /Jnk2SVWA5jZUE4t1Yv1NekatY7jImPTqoQ3hn16VyZ8RY9y7SOPPl4e8GBQLzn8V4F3
-         jTKGUmiMKgOCIEedbtK909h6fv2mLZFk7FIbtfT29qnYz/2c+/I8+S4+RRxtDS3aolpB
-         2Zqjy873+bAd3ccnfUlmiGS5EoQRFgeYUPmAWZlXI60QoYTARzBnlbHlVyi3S7fsGajj
-         wLYg==
-X-Forwarded-Encrypted: i=1; AL+hErFOvbiqHNEXS+8YdE5NJVcAC5y85K3KohbveTB4cT+Z20h0E5ebjtUE5mVDX4/lCzCd6IPtxa8X5xNd@vger.kernel.org
-X-Gm-Message-State: AB4q+uHki8iQmuJzuwJTHHP/Gd8LeadziR3ccJlBI3x1lTfeoUAXSfFc
-	EuWHjKhkx70wiuyYDagpKXFeVqiiUCjjpkXU2DxUEc3pxccNOjkmGVMu
-X-Gm-Gg: AZFdTZc8N5tNf9cAmwIfkeUIX37+KVh2DehGF9I3sUSvkLhqLj0elzk2jw2nSgQgrDV
-	ibApXvy9DS/2qpL/rsweDOsZhsVnbOUDPkakq23O4N4UsfiveD4bShxOIq+HL8yXzY5kfL8y3BP
-	vzY9ki3T/yzxCgDWlTFaZzNWA4k3d9sKiiU7PHT4j98RKVCc0shdyhbqmUCbjkhXeNFkpkKSLUF
-	m894LBE14OsN2QUZ5A1QOu6UscEqRBwA5RDIhq6/Ssh2PqSiajfUSNU9MuBDAw1khoXE6u5Go0W
-	MEJqby5MXqKZMfMcKYRKNLCFoeJ6/J+JZdehie8pZH10TgALw2Iep3z+mAJE2fmA+MXkBndCirG
-	q21XN/WtIQSvDsiYOkPOQzUMRQ/40qWmMvJjCwkFWq3GEfPUB7malR5TQqb58mEeey0yszrfibM
-	uNWknkhyMlOzwJn2P68Haiy5Tbk2pGqksP3BWr5hLjveIfXJioB5pLd+aPsKtr6h3hOvAc3YblY
-	ZFX+MR+qy1rgg0ET1LarXTb7vQjp/ckl5OxIPMeZ7kHcfeBcCq/yWwHhlJoz4EoV787UTQ6gdmZ
-	4apKwb8Ky3odLOGMsCvflUkYRoS5gWkiSNhTp0t1ceFXU2Zdqih4PJVTag==
-X-Received: by 2002:a17:903:1b0c:b0:2e9:66f6:7894 with SMTP id d9443c01a7336-2f4a92d0b59mr76615785ad.40.1797332390292;
-        Tue, 15 Dec 2026 02:59:50 -0800 (PST)
-Received: from SMW032656.wbi.nxp.com ([165.85.218.237])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm15338875ad.54.2026.12.15.02.59.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:59:50 -0800 (PST)
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>
-Cc: linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 2/2] ASoC: fsl-asoc-card: handle MR-NAVQ95 quirk
-Date: Tue, 15 Dec 2026 12:58:11 +0200
-Message-ID: <20261215105811.704-3-laurentiumihalcea111@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
-References: <20261215105811.704-1-laurentiumihalcea111@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Hmv7H/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CB21F00936;
+	Tue, 15 Dec 2026 11:00:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797332434;
+	bh=GISD+ofBGHGUmQXijaTsH6WBdFqtAvWNWY9bTKh0R7w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B9Hmv7H/lgTzggTlOBW/fAMgZPs2GJcr0ZRazzk4WaoL1FjFuyVQi5syOtW00NvaC
+	 B8OoF0XaPyGWFtWN8mtPHwSLnKd6/Ehbl4nlHVCJt8Ym5etUx1NZPGeflkf5nFH14N
+	 Mm1uL3jDlOTHgqKxw89jiu1/4iu0M9zSCkWR+v3oMSTgoeOypy4I+G865dp3DBJrZo
+	 r7YX6/9z6f3ge1PVKmiGG8rMvpTpzO3zufzpXty/vrcKDCOhuiK8ihrSBj5pEAXBRY
+	 tTRdIjGW6sHAOLGznJwQrIm0Wzj/4f2qzYYyHa9f2byO5shUb1cWTGaR0rRYdqntM/
+	 JljsWVkfPKBdg==
+Message-ID: <sashiko-outbox-270443@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/15] arm64: dts: rockchip: rk356x: Use the RK3568
+ IOMMU compatible for the NPU MMU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-12-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-12-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,54 +61,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 11:00:33 +0000
 
-From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] accel/rocket: use-after-free of unreferenced
+  core->attached_domain
+- [High] arm64: dts: rockchip: missing Signed-off-by after
+  Co-developed-by
+--
 
-As opposed to other NXP WM8962-based boards, the WM8962 codec on the
-MR-NAVQ95 board has an external XTAL tied to the XTI/MCLK pin. As such,
-the PLL ID should be that of the XTAL and not the MCLK.
+commit 18932e9ac7203a4bdfbf5548fbd3f2725b6ca2bf
+Author: Midgy BALON <midgy971@gmail.com>
 
-Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
----
- sound/soc/fsl/fsl-asoc-card.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU=
+ MMU
+>
+> The NPU's MMU is the same v2 IOMMU as the other RK356x MMUs, which all
+> use "rockchip,rk3568-iommu". With the generic "rockchip,iommu" it binds
+> the v1 ops and their 32-bit DMA mask, so on a board with more than
+> 4 GiB a page above 4 GiB is mapped at the wrong address.
+>
+> Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-index c21bd0da145a..e0153dbc0b17 100644
---- a/sound/soc/fsl/fsl-asoc-card.c
-+++ b/sound/soc/fsl/fsl-asoc-card.c
-@@ -744,6 +744,22 @@ static const struct fsl_asoc_card_pdata fsl_asoc_wm8962_pdata = {
- 	.num_dapm_routes     = ARRAY_SIZE(audio_map),
- };
- 
-+/*
-+ * MR-NAVQ95 quirk: codec uses external XTAL for clock generation.
-+ * Otherwise, same configuration as the generic "fsl,imx-audio-wm8962".
-+ */
-+static const struct fsl_asoc_card_pdata fsl_asoc_navq95_wm8962_pdata = {
-+	.codec_dai_name      = "wm8962",
-+	.dai_fmt             = DAI_FMT_BASE | SND_SOC_DAIFMT_CBP_CFP,
-+	.codec_mclk_id       = WM8962_SYSCLK_MCLK,
-+	.has_pll             = true,
-+	.codec_fll_id        = WM8962_SYSCLK_FLL,
-+	.codec_pll_id        = WM8962_FLL_OSC,
-+	.exclude_format      = SNDRV_PCM_FMTBIT_S20_3LE,
-+	.dapm_routes         = audio_map,
-+	.num_dapm_routes     = ARRAY_SIZE(audio_map),
-+};
-+
- static const struct fsl_asoc_card_pdata fsl_asoc_wm8960_pdata = {
- 	.codec_dai_name      = "wm8960-hifi",
- 	.dai_fmt             = DAI_FMT_BASE | SND_SOC_DAIFMT_CBP_CFP,
-@@ -1405,6 +1421,7 @@ static const struct of_device_id fsl_asoc_card_dt_ids[] = {
- 	{ .compatible = "fsl,imx-audio-nau8822",        .data = &fsl_asoc_nau8822_pdata },
- 	{ .compatible = "fsl,imx-audio-wm8904",         .data = &fsl_asoc_wm8904_pdata },
- 	{ .compatible = "fsl,imx-audio-spdif",          .data = &fsl_asoc_spdif_pdata },
-+	{ .compatible = "fsl,imx95-navq-wm8962",        .data = &fsl_asoc_navq95_wm8962_pdata },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, fsl_asoc_card_dt_ids);
--- 
-2.53.0
+[Severity: High]
+Co-developed-by: denotes authorship and must be immediately followed by a
+matching Signed-off-by: from the co-author, per
+Documentation/process/submitting-patches.rst.  Here Jiaxing Hu's
+Co-developed-by: is followed by Midgy BALON's Signed-off-by:.
 
+Either add Jiaxing Hu's Signed-off-by: immediately after Co-developed-by:,
+or drop Co-developed-by: if Jiaxing Hu did not provide signed-off code.
+
+> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/b=
+oot/dts/rockchip/rk356x-base.dtsi
+> index d10934c477c10..31e020ecfdc3a 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
+> @@ -600,7 +600,7 @@ rknn_core_0: npu@fde40000 {
+>  	};
+> =20
+>  	rknn_mmu_0: iommu@fde4b000 {
+> -		compatible =3D "rockchip,iommu";
+> +		compatible =3D "rockchip,rk3568-iommu";
+>  		reg =3D <0x0 0xfde4b000 0x0 0x40>;
+>  		interrupts =3D <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
+>  		clock-names =3D "aclk", "iface";
+
+[Severity: Critical]
+With rknn_mmu_0 wired to the rockchip-iommu driver, can
+core->attached_domain cause a use-after-free of the IOMMU domain once a
+DRM file descriptor is closed?
+
+Earlier in this series, commit "accel: rocket: Keep the IOMMU domain
+attached across jobs" changed rocket_job_run() to cache job->vm->domain
+without taking a reference on job->vm:
+
+drivers/accel/rocket/rocket_job.c:rocket_job_run() {
+	...
+	if (core->attached_domain !=3D job->vm->domain) {
+		if (core->attached_domain)
+			iommu_detach_group(NULL, core->iommu_group);
+
+		ret =3D iommu_attach_group(job->vm->domain, core->iommu_group);
+		if (ret < 0)
+			goto err_put_pm;
+
+		core->attached_domain =3D job->vm->domain;
+	}
+	...
+}
+
+Job completion and rocket_job_close() do not detach core->iommu_group, so
+closing the DRM fd frees vm->domain in rocket_postclose() ->
+rocket_vm_destroy() -> iommu_domain_free() while core->attached_domain
+and the rockchip IOMMU still point to it.
+
+An unprivileged local user with access to /dev/accel/accel0 can submit a
+job, close the fd, and submit another job so iommu_detach_group() ->
+rk_iommu_identity_attach() locks rk_domain->iommus_lock and runs
+list_del_init(&iommu->node) on the freed rk_iommu_domain.
+
+Separately, if iommu_attach_group() fails after iommu_detach_group()
+already ran, core->attached_domain is left pointing to the detached
+domain instead of being cleared to NULL.
+
+Holding a reference on job->vm while it is attached (or detaching before
+rocket_vm_destroy() frees vm->domain) and clearing core->attached_domain
+right after iommu_detach_group() would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D11
