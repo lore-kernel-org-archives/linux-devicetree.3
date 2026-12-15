@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314304;
-	b=OL0YOFYIzV432bK9isA5t6sw69/Utoh9geapOQWj1TnK0b7Y3N6PEfyYKq9PTCX9sGct
-	 oH221tixX2OC/Rzyk+cY8N6QubksBBtNDpodxJ/9HF0FcTxTlylzWKvjKesCIROQ78SBD
-	 NeTUvJfhRdztFcHnORZbgmU1LrQsO5Q4XZmGLeEw7kn+YfGjf5BGQTHkArjm8OSbG9gZp
-	 bzHENU6fBgytKav94TJrRY8erTw/kLlzgDbHs0DmwQ2uDR246n5CPfQ5mL6wuraXRPXfa
-	 n05c0oGEwXig6nZZRlIoHo0k8IRc/kmgblhemLriWrTTEZ2jz+/CmWccjKZRQALtAJw==
+	t=1797314360;
+	b=E+Mkh4aJkTkMp2C15P3adxhK4agT4ix8JybFhAdstRNS7NREX1J94FZsO2b5woP0+2wH
+	 wGxehXp5rHztq9rvfqlNMUEh8dyF6XvXa5HMX8Vy8pSZGqkY++H+r+d8DQjqWeR9GtKCY
+	 EHpTGRT+Fe8mYE5X7LVQ0ldRz/ZiOCfPwN3ZwDSH8qlK32F2uNFbBobgTPBf7vEB7MqET
+	 3s4Kbu9+WIbovKGEwMtKABhv3AXNlovkVqQ32kkJ62zCMRnrRjFtSN9Ru60aH105Hm7pB
+	 NT2vPg0dqJ2MbVfbXkjNpTNOnG1zh2XS6EkLMGIWkfw9baqljHHkHUf5FlX1LhmrmEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314304;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=v1X6rdCWvo08aTbzg2EEFgu9XJIdGAGcRfOaVeGwpY8=;
-	b=zIpKyqRcirYhFZGhcNpRh1gZDyk2mkdpgTd4iIQZ4II/5FPiNCZnaPfhVp0R7wL4cPkz
-	 2dYccP59IsGvXCH7c8lFB6l21aAmXMyOflyr+5W5ZR0OXJjZSoWOrC6Ss7Wx1+Q6cQBrU
-	 YfT2nNKxsSKBm9iJNPrWOUu/AZjrrLL4xkaTypDmoBngsbhFq0/RKFi/cBKx4JmyYDvkI
-	 ckMn+L3s6M414/lDsfqz0xxgp5bRDx3vsFUKoQosEFEUsMq+sbDT8co+qbfwFgTKRvjFg
-	 A6+lIItH9Rfs8UC/mikfg4bKMWvquJbOanTvBqY44pLR6b2aQEb3HVqzOsMpnVHuXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314360;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/cCM1eyyutxjI6N95HBWJRbja821YMCLn3IoMu61Pts=;
+	b=iTG4u0RbPzsE+OadSpT7met8zyTdHqYpgABPAa2dgSmmoAk4B/+AH5cyRkGcJTwm9Soa
+	 s+J4Cd80GAGBn/4f1v4S1ZekRfU0YDfR6k3PZwkN5GUv6qIztIH32MfQEG1/b6D3DiSte
+	 a17uTmmsj77avqlhjQnQwkJl5JzCgZ+56eiIYSn6x72Kr+2UR+llvcAnLdrvo1BJx4kS/
+	 LK7jw25Y6fIqGXgyGOQVAr/WtnTf3d9FIU9SMvinkkwBlUMC4lCf87gRPqJHZmEdH5WLL
+	 fh1IcQmCB9XGDm3mSUAzPHJiLOTY4puI6YhfuaVLNEgdd+zzSPD5w9ny6z+dqcQixYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOf7Ra2e;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=gibson.dropbear.id.au;
+	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=by6Mz5UE;
+	arc=none smtp.remote-ip=150.107.74.76
+Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E70606A321
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E70606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD1D606A31D;
+	Tue, 15 Dec 2026 05:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD1D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOf7Ra2e
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id dBQ3xmyiyV16IdLYMxkcF0; Tue, 15 Dec 2026 05:58:22 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dLYLxnyF4YsqSdLYMxH3Zy; Tue, 15 Dec 2026 05:58:22 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b20d6fe
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=cFklN-HvRv1V4D7ma7wA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=v1X6rdCWvo08aTbzg2EEFgu9XJIdGAGcRfOaVeGwpY8=; b=lOf7Ra2eaVon
-	aNBqe2UtYmYLhp98I7k2ZJVi00vSf4XkqEHuywwvwvmD2m+YhZk5zh2gZaXtXBkMqm5wusdI1XRCy
-	ysHlIelVcx6mdjOD7Jaihu3f0SpdaI6Hb4igptW4BLo7HpIbfk7ja7bgha/ysFxF/ifI/fVs/ynhw
-	G92HMmsZOSYCcz5JmUazk4FNC+7LSLg3vWONjVLGqPHiRPeNWYWBzmWHDoxS+r2LpgQgS2TWKiPsZ
-	P2m49304u1UUQ158IV3hgfzdOaY0LIwkC6Dd+dfpGbEUFa7G0pVEKnW88yFPMA4OCz7Ajgwazetsp
-	nJDpCNqQKr13XHRicpl9UA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47406)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdLYL-00000004EZe-2Fpl;
-	Tue, 15 Dec 2026 11:28:21 +0530
-Message-ID: <fde0375e-fb32-4f55-8279-995a20303988@roeck-us.net>
-Date: Mon, 14 Dec 2026 21:58:20 -0800
+	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=by6Mz5UE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=gibson.dropbear.id.au; s=202612; t=1797314358;
+	bh=/cCM1eyyutxjI6N95HBWJRbja821YMCLn3IoMu61Pts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=by6Mz5UExLDeSt+q+gzrm0hukjGXjbErEFsnm0VlWMGCnsQlflE8c7M/OXKUFE/8O
+	 /NcCyg3mQn15n6aRAn4zmYbpxozdzjWmjYlnO78Wk05Rz20syV1M5u6WQjstlopz3m
+	 K9tkHsQsevMxtteCmL3BbhTaorsbU/NWynhCKuTrLVjQxWXQL+sTzFLN96rzP34FSV
+	 eO39Cx3MKgaE0R6th9mn0CaSan2XImryK6KeyOiqqX4lGYSrTgTdL6WclACaIoVVqj
+	 qaTvWddyu9Lgp2zy4hQbrmPTtpxpECqNTMxwZM7EIAfE8O/cZTZixZtHgQzeoeVlPZ
+	 vxoVEjBSeLpFg==
+Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
+	id 4jpRFf0lfJz4wJG; Tue, 15 Dec 2026 16:59:18 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 16:59:12 +1100
+From: David Gibson <david@gibson.dropbear.id.au>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
+	Ayush Singh <ayush@beagleboard.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
+	Hui Pu <hui.pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 03/22] tests: Don't assume the root node is available
+ at offset 0
+Message-ID: <ayDXJCJk8LzBdwLL@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+ <20261126112239.636284-4-herve.codina@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,111 +75,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] hwmon: (ds1621) convert to hwmon info API and add DT
- support
-To: sashiko-reviews@lists.linux.dev, Miao Tianzhong <3514767322@qq.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261215-ds1621-v1-v1-0-eefe242a5fb8@qq.com>
- <20261215-ds1621-v1-v1-2-eefe242a5fb8@qq.com>
- <sashiko-outbox-270023@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-270023@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdLYL-00000004EZe-2Fpl
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47406
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEJqmZHMyZfTJmoTDGxbWNexeiBT/8OliMVOr5EBgGvlXmQEOSZkao3uPWvEVlUwEOk3FihOyb96aub0I4PPPFcgLZ33Sgn5p/PFO/sGTE2E0pegFWNX
- VzhEf8V90an2UgvCCH0vqFKECovb1myvXc7deJ5hqsEAZYoLBK9VWgHrp0yFR+6Vd0q6V3rO6zsvNtY1n014qmrjJ49jlblLpwe0tkCGqqnkOkbl9Ls4KwE5
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="blODXwCE9zYKAHZd"
+Content-Disposition: inline
+In-Reply-To: <20261126112239.636284-4-herve.codina@bootlin.com>
 
-On 12/14/26 21:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [Medium] hwmon: (ds1621) overwriting data->conf drops latched
->    transient alarms
-> - [Medium] hwmon: (ds1621) unlocked read of data->zbits in
->    ds1621_write()
-> - [Medium] hwmon: (ds1621): fixed EEPROM sleep skips NVB polling and
->    REG_CONF writes
-> - [Low] hwmon: (ds1621) partial cache overwrite on I2C error in
->    ds1621_update_client()
-> - [Low] hwmon: (ds1621) extra_groups and private mutex kept in hwmon
->    info conversion
-> - [Low] hwmon: (ds1621) mixes API conversion, DT support, and bug fixes
->    in one patch
-> - [Low] hwmon: (ds1621): unconditional 10-15 ms sleep under locks in
->    ds1621_write()
-> --
+--blODXwCE9zYKAHZd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-All of those are real problems. Not looking into details,
-I specifically do not see the point of keeping "alarms" and
-"update_interval" unconverted, and I don't see the point of
-keeping a local mutex.
+On Thu, Nov 26, 2026 at 12:22:20PM +0100, Herve Codina wrote:
+> Several tests use offset 0 as the offset of the root node. Either to
+> check the offset returned by tested functions or to directly manipulate
+> the root node retrieved using fdt_offset_ptr(fdt, 0, ...).
+>=20
+> The root node is not always at offset 0. Indeed, an FDT_NOP tag can be
+> present at offset 0. fdt_root_offset() returns the offset of the root
+> node taking care of possible FDT_NOP tags.
+>=20
+> Use fdt_root_offset() to get the offset of the root node and use this
+> value whenever the offset of the root node is expected.
+>=20
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
 
-Also, local caching should be replaced by converting the driver
-to use regmap.
+Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 
-Thanks,
-Guenter
+> ---
+>  tests/node_offset_by_compatible.c |  4 +++-
+>  tests/node_offset_by_prop_value.c | 11 +++++++----
+>  tests/path_offset.c               | 13 +++++++++----
+>  tests/root_node.c                 |  9 +++++----
+>  4 files changed, 24 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/tests/node_offset_by_compatible.c b/tests/node_offset_by_com=
+patible.c
+> index a9e67835..1278a562 100644
+> --- a/tests/node_offset_by_compatible.c
+> +++ b/tests/node_offset_by_compatible.c
+> @@ -39,12 +39,14 @@ static void check_search(void *fdt, const char *compa=
+t, ...)
+>  int main(int argc, char *argv[])
+>  {
+>  	void *fdt;
+> +	int root_offset;
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> +	root_offset =3D fdt_root_offset(fdt);
+>  	subnode1_offset =3D fdt_path_offset(fdt, "/subnode@1");
+>  	subnode2_offset =3D fdt_path_offset(fdt, "/subnode@2");
+>  	subsubnode1_offset =3D fdt_path_offset(fdt, "/subnode@1/subsubnode");
+> @@ -54,7 +56,7 @@ int main(int argc, char *argv[])
+>  	    || (subsubnode1_offset < 0) || (subsubnode2_offset < 0))
+>  		FAIL("Can't find required nodes");
+> =20
+> -	check_search(fdt, "test_tree1", 0, -FDT_ERR_NOTFOUND);
+> +	check_search(fdt, "test_tree1", root_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subnode1", subnode1_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subsubnode1", subsubnode1_offset, -FDT_ERR_NOTFOUND);
+>  	check_search(fdt, "subsubnode2", subsubnode2_offset, -FDT_ERR_NOTFOUND);
+> diff --git a/tests/node_offset_by_prop_value.c b/tests/node_offset_by_pro=
+p_value.c
+> index 48ab1d93..329409b9 100644
+> --- a/tests/node_offset_by_prop_value.c
+> +++ b/tests/node_offset_by_prop_value.c
+> @@ -64,12 +64,14 @@ static void check_search_str(void *fdt, const char *p=
+ropname,
+>  int main(int argc, char *argv[])
+>  {
+>  	void *fdt;
+> +	int root_offset;
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> +	root_offset =3D fdt_root_offset(fdt);
+>  	subnode1_offset =3D fdt_path_offset(fdt, "/subnode@1");
+>  	subnode2_offset =3D fdt_path_offset(fdt, "/subnode@2");
+>  	subsubnode1_offset =3D fdt_path_offset(fdt, "/subnode@1/subsubnode");
+> @@ -79,19 +81,20 @@ int main(int argc, char *argv[])
+>  	    || (subsubnode1_offset < 0) || (subsubnode2_offset < 0))
+>  		FAIL("Can't find required nodes");
+> =20
+> -	check_search_cell(fdt, "prop-int", TEST_VALUE_1, 0, subnode1_offset,
+> -			  subsubnode1_offset, -FDT_ERR_NOTFOUND);
+> +	check_search_cell(fdt, "prop-int", TEST_VALUE_1, root_offset,
+> +			  subnode1_offset, subsubnode1_offset, -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_cell(fdt, "prop-int", TEST_VALUE_2, subnode2_offset,
+>  			  subsubnode2_offset, -FDT_ERR_NOTFOUND);
+> =20
+> -	check_search_str(fdt, "prop-str", TEST_STRING_1, 0, -FDT_ERR_NOTFOUND);
+> +	check_search_str(fdt, "prop-str", TEST_STRING_1, root_offset,
+> +			  -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_str(fdt, "prop-str", "no such string", -FDT_ERR_NOTFOUND);
+> =20
+>  	check_search_cell(fdt, "prop-int", TEST_VALUE_1+1, -FDT_ERR_NOTFOUND);
+> =20
+> -	check_search(fdt, "no-such-prop", NULL, 0, -FDT_ERR_NOTFOUND);
+> +	check_search(fdt, "no-such-prop", NULL, root_offset, -FDT_ERR_NOTFOUND);
+> =20
+>  	PASS();
+>  }
+> diff --git a/tests/path_offset.c b/tests/path_offset.c
+> index ad8db833..62574842 100644
+> --- a/tests/path_offset.c
+> +++ b/tests/path_offset.c
+> @@ -84,11 +84,16 @@ int main(int argc, char *argv[])
+>  	void *fdt;
+>  	int subnode1_offset, subnode2_offset;
+>  	int subsubnode1_offset, subsubnode2_offset, subsubnode2_offset2;
+> +	int root_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> -	check_path_offset(fdt, "/", 0);
+> +	root_offset =3D fdt_root_offset(fdt);
+> +	if (root_offset < 0)
+> +		FAIL("fdt_root_offset() failed: %s", fdt_strerror(root_offset));
+> +
+> +	check_path_offset(fdt, "/", root_offset);
+> =20
+>  	subnode1_offset =3D check_subnode(fdt, 0, "subnode@1");
+>  	subnode2_offset =3D check_subnode(fdt, 0, "subnode@2");
+> @@ -106,8 +111,8 @@ int main(int argc, char *argv[])
+> =20
+>  	/* Test paths with extraneous separators */
+>  	check_path_offset(fdt, "", -FDT_ERR_BADPATH);
+> -	check_path_offset(fdt, "//", 0);
+> -	check_path_offset(fdt, "///", 0);
+> +	check_path_offset(fdt, "//", root_offset);
+> +	check_path_offset(fdt, "///", root_offset);
+>  	check_path_offset(fdt, "//subnode@1", subnode1_offset);
+>  	check_path_offset(fdt, "/subnode@1/", subnode1_offset);
+>  	check_path_offset(fdt, "//subnode@1///", subnode1_offset);
+> @@ -116,7 +121,7 @@ int main(int argc, char *argv[])
+>  	/* Test fdt_path_offset_namelen() */
+>  	check_path_offset_namelen(fdt, "/subnode@1", -1, -FDT_ERR_BADPATH);
+>  	check_path_offset_namelen(fdt, "/subnode@1", 0, -FDT_ERR_BADPATH);
+> -	check_path_offset_namelen(fdt, "/subnode@1", 1, 0);
+> +	check_path_offset_namelen(fdt, "/subnode@1", 1, root_offset);
+>  	check_path_offset_namelen(fdt, "/subnode@1/subsubnode", 10, subnode1_of=
+fset);
+>  	check_path_offset_namelen(fdt, "/subnode@1/subsubnode", 11, subnode1_of=
+fset);
+>  	check_path_offset_namelen(fdt, "/subnode@2TRAILINGGARBAGE", 10, subnode=
+2_offset);
+> diff --git a/tests/root_node.c b/tests/root_node.c
+> index 37e6f059..7c2033af 100644
+> --- a/tests/root_node.c
+> +++ b/tests/root_node.c
+> @@ -19,18 +19,19 @@ int main(int argc, char *argv[])
+>  {
+>  	void *fdt;
+>  	const struct fdt_node_header *nh;
+> +	int root_offset;
+> =20
+>  	test_init(argc, argv);
+>  	fdt =3D load_blob_arg(argc, argv);
+> =20
+> -	nh =3D fdt_offset_ptr(fdt, 0, sizeof(*nh));
+> +	root_offset =3D fdt_root_offset(fdt);
+> +	if (root_offset < 0)
+> +		FAIL("fdt_root_offset() returns %d", root_offset);
+> =20
+> +	nh =3D fdt_offset_ptr(fdt, root_offset, sizeof(*nh));
+>  	if (! nh)
+>  		FAIL("NULL retrieving root node");
+> =20
+> -	if (fdt32_to_cpu(nh->tag) !=3D FDT_BEGIN_NODE)
+> -		FAIL("Wrong tag on root node");
+> -
+>  	if (strlen(nh->name) !=3D 0)
+>  		FAIL("Wrong name for root node, \"%s\" instead of empty",
+>  		     nh->name);
+> --=20
+> 2.56.1
+>=20
+>=20
 
+--=20
+David Gibson (he or they)	| I'll have my music baroque, and my code
+david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
+				| around.
+http://www.ozlabs.org/~dgibson
+
+--blODXwCE9zYKAHZd
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1yQACgkQzQJF27ox
+2GcRgA/+JWqeT+0Mzwk+g6UrQErgAlpwqSqr851DigY4Ct/pMTXMy4DNgRnLPXgA
+kL3A3Zzx+8qWXsAwo6p04rnWnVgPQU/LFT49fDAvbtRNFZapT/AmM2+GJVZmRUXY
+WCBg/+/rdijHJGiVcUvXsLaHIImFaYXRNbi+j3sn/JoeqDJdSGT3ajOxXkOyVBt1
+pfx9/C5TVtFxcrGBcI0+EQ7MN6oroxR8+11POb2YgGy9Lv/yx5Xz7mUpIO60ibA7
+79ukRK0mKAGCwuoBCwXINgsmO2lntKoYhPJJGfAmd9srwr5gLZWFnjc1HdV6Am8C
+rRWANdUcjBn7+cfhfHyx4YySgcEYuN7eRzbaGPSOz7CJcnvMvLArlK7/uPVe2lRL
+9XTrD6WnKFn0Cuu0jdeEiYmONi6cT2ruePdYzP2fThsPp3ZR4lnqRdwr8FL7K+ab
+3ZRyVwUJkFPuPrd7tDlllrO0HT+cQ/xqZVdPH9bpFPif+iRSqtbP7wabR4WFVE7E
+3m4jpbIYHS8ppTSRX/0e5wNZh+pscbc5DH638eYHo45+RPLy9OYordk744x0IBNu
+d2hDMXfPsoBIDkDG3NJQ2zFrhDJTltN18lZserijGoMbf95zRJUIGe/RQzzaYhAu
+ScvXFIUuJ5HpECc692cFNwwyMXTuAV4Ap67gnYd/6aTGE8nNbzs=
+=VPyE
+-----END PGP SIGNATURE-----
+
+--blODXwCE9zYKAHZd--
