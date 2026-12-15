@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337810;
-	b=cphBvEe6/y+qMhjEWmset1HdAI+6r0sLaQGg//te6l6l+vri3bcjCvyYxXJgeltBGzrM
-	 9PegAQJhCYRah479Dn1UWmjUIQ6INtpQ03iAtRbniHoUUJtVuD1QyxRsDFAu0kR2yNffU
-	 gNZCZsy3mv2fEjIX7m4JWYq2m8rnYUTSgD17tpkWr28YCuvX6zVPq7HWaXqo1yu1VnDoC
-	 3kVmqGPdHkAH7oao5seoT34cpMM4Qaxf1HY53FhhrAxjVMbwW5P5Ln3HBpUC1X2SpVKQl
-	 daSS4qsWHHacAGdNijRso1KdpcOD1F0hUJrQ8jYTbZuUHfS9b71hcPohBY3o63wLeKA==
+	t=1797337834;
+	b=XI+/yKnp5WZ3IQD/HS0gtoy4q3DbnsJkCrN6mQ+575hZU0rvYe0WxjbZV4XWZFy97rSM
+	 PfOINhAp6lOb3IIj9ero6ldQlHN2+/bDt4X3cVo/Z9yqujDkc5faBxaebTMyyi5i0e4Bj
+	 ukpKVM8Gui2T4YWp6+HjAXR+GmYoqzcwqY0pp03rd2o1tNJ+6y4sM01K8Yw0eFg9drSoq
+	 GCDnJN05T2UjMK7fIDcKhP7k8ba28u2LvErzhf/IEeNbz2vJb4NluIeKR7prY5JbEGMO4
+	 cHRxi7qhvoq+g1m186tIXT6Zm+KQSa5/0rbz8KyXQ6+C53ypgIwr6JdmzROofPBQ/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9txFQ39ziYf0yTzwwgVKIo4rzscd/xUt/PEVtnTvHb4=;
-	b=eyoC9+3NZG8zs7S4NFROszx5ns01xHP8Yx1nRGah5GmE0tQOZGEPSSGqGEm0tKQxknqg
-	 50Prn23wnWh0KKx0SlHHhFIXGMR3c3IZq+SVO6VysjUhyf7GDCveNtHyN9hUgs/npgBfu
-	 kcyzXqxGcs41Y1v3IHNtpc0gH9pAOnLOBLBM069O2eVRATURHq74VdOAfGJKOD/4zpJwn
-	 cG4zerVYH4zQLKMdCcY3x6W4nwbBK8vuyE0hOJE+7Qc7no0KHFolR0tAYSuf5D4LscNFt
-	 z72jo5QW7UEv9aoRCA55jzU/2X6X9kBLWU6VRpfoenbzTX3+zgGvlL6DJX7/+IbQXpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337834;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rryHJeKUrPbpaenS6ADuhdzf5ToD7le7wg6hfns9VzU=;
+	b=tjHHC11mm2sejY+tzowmWWbYG0NHUychSgR3qjr3mO1CSj/Z4V4uGBibp5xMQ06ZKOEh
+	 QLx6sn0EyRfpEzJOBftLT43MQQTSBCZX5rWbCY13Nh++wHpdGA2shA6OopqO6FBT+sw0H
+	 teZfDa8aCGZervjBKQd707lU65JB0+MEV7LV3AAjdOuKJEtja+qAcIyezk9WxOCbnubtQ
+	 x5tcdOxkeprG3Z532UAmpzQRd9w1fzXpsG1FejVIBwBwTBgxtajLpZw2p5OXXWCzP82gM
+	 jVu28PjRDLV+LNMlxbDBkdlt1gVp4IinJN8ZdTGJVq+SpyxN+lCMlIAnt6AnmahZWyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=teslabs.com;
-	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=F7SHDeEU;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdW9sp8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1967606A322
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1967606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE87606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=F7SHDeEU
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so594024f8f.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:30:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1797337808; x=1797942608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9txFQ39ziYf0yTzwwgVKIo4rzscd/xUt/PEVtnTvHb4=;
-        b=F7SHDeEUEMYJMXQv2j6b41zklYRudra/nz9I3AgqRLnu3J5XHXmcouqqZHdX4ZBmEx
-         zGbvRT9yI6J9Y7U8Wyz2UT9qgddjZs5mihXetpM9catzseAUTAt2IX6lHZtNiiqncoJS
-         nDWlR536Ti8Rz3zRCqv87rnNtNuo6kvhqRrkJr0cUDd808YeXsaM7wp7LQhCsS1E+uuy
-         Eez7LOnhCzedYZ9FNwVkuVs3vg+14jgwircL+WVtjMlWrFQQQF7syQRW6uRjclom2EKC
-         d6MSQEbCTjUVx5z5Ifj9lKuiipNuv7IWCi8aUq1HPbWkkDQgkRY7gdTiyP5PpIyh1S3u
-         1hkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337808; x=1797942608;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9txFQ39ziYf0yTzwwgVKIo4rzscd/xUt/PEVtnTvHb4=;
-        b=Haq92ix417KD8V8Xqp4qXj9pEw8iXYWOx3AvsAgLSw0znIi/fKgwqkL4OT90Mc28dP
-         qczYAk2ygoAfx44bNN/3YwCuC4ZVq1ZPYH90+y4Zom/L3Wc4TgKZsTbSi4JbIObEqTJP
-         IHmpA/gLTxnUa4S3qUdf+v65XjuBBpElGvLQkH9uvflFgiXvDJfcCCaQ5qnGC3iEG2ZV
-         bV5mTMy37E2MMhsx6Fv/BcS58+DFWuY35HHTcHh5dq2FAPueRRR+NvAlOMqcm4qbLQkL
-         cmoASLsj9qgwzP+/uVZEG/MQuJnp6bJp2FwxWss37OsoM+dHk5px65DXqzmeVPveUcA7
-         sW1A==
-X-Forwarded-Encrypted: i=1; AL+hErFey0asUPAInB62Bb5S7AzYuw1Y8XeRGYjnL4EXPiyRLPV2ZT2JTy0lzfNQjuueOf3UhmTV1cRWJPGk@vger.kernel.org
-X-Gm-Message-State: AB4q+uHda+B/d0Xy+JCYBtXrkeQJMpHfkrfbIpUzl+WOIAgKnbqZGLTW
-	FGcZV8mTkeOsX6dSS8xGMA9uLE1qmRWujOKRmzPJwXLBd+ZyiiQWNPtYBakHhV7tq5s=
-X-Gm-Gg: AZFdTZdVkjC/tC1vDFEp6ysfhO+PL1aHFXD79yXDgZVJrNygyFYJirWQ6Z31U7gh2Zq
-	oh0Yad7J3EFKb4fHaRAJmPoGWqGZrPzq3zUecm5+22TpNXacA/JRXUJmxjJw9OOTLQOSBQTH9Xy
-	szv3VcCPkp6HiN9qDcHAyfobqHCsqhmq8hX+5JzEoFvKz9g0jLvvnc00k1x4gX9GfeCsqBqs5mc
-	JQpPYC2kW3Pi+nVB/GHYVfz35IINSeXpiaH31SWI4gBY110JEwN76wHtJR/VhOaNOCj1O0PDgRC
-	WAk3nbFMEiz4PZTv3FWqiV1g5L1d1lQ4cdtvF+nClGub2K+c4pwyO+Nkd27gIXW1oLr/RhMs31G
-	k9HeLvPSTzPo8xZWvCArg41UZspbY9J050HT5RxTN4vVX9jGNrbAqSCo4D9nL8EmaApzY/Jlz/J
-	GvNFsbxhjG7UQS/FzDo9ki0ir/vsuWc1fqYplHQKNy7u2ITVMAQCCw9ZJQAU8/feHkM4EUPf+ji
-	A2hZ4hkSt6kKa/59DQQLld90dxLY+TN0P1q2CLo+ibACT27q6yvtI83Qwibi15wgNN/DFMl/jfI
-	nN2DyzSCfyPxMcBcXvEeajhAUJZvGCJzRNW5y27enX6ylqvOBNkT/I+jMc1k7QS2dz2GAU2sZe9
-	TfWl5eRhaOAbT4zZpPM9GMEl3ES+pjSU=
-X-Received: by 2002:a05:6000:2990:20b0:4e4:5e8c:5270 with SMTP id ffacd0b85a97d-4e55aca4b33mr12310568f8f.45.1797337808342;
-        Tue, 15 Dec 2026 04:30:08 -0800 (PST)
-Received: from localhost.localdomain ([139.47.122.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9e96d4347sm605128f8f.9.2026.12.15.04.30.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 04:30:08 -0800 (PST)
-From: Gerard Marull-Paretas <gerard@teslabs.com>
-To: jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH] dt-bindings: iio: imu: bosch,bmi160: Allow both interrupt pins
-Date: Tue, 15 Dec 2026 13:30:06 +0100
-Message-ID: <20261215123006.81937-1-gerard@teslabs.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdW9sp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981781F01564;
+	Tue, 15 Dec 2026 12:30:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797337834;
+	bh=rryHJeKUrPbpaenS6ADuhdzf5ToD7le7wg6hfns9VzU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iGdW9sp8SdzEtpr3V7EEKlpLGR1D5BnUEuTDDixNfrNLb4VKLiShJ+J6OR6UMg/cu
+	 cgzluyqa6IGTw3bOOx+dBDoOEw6FHh7x9X+EQKDd4Xk/PXIDc83mR6gt+kaTY/An8W
+	 xxtfEW7OCbLylnvy+UZRpAkxChJ/l1Pwm5W6Q62SdE8XKWc1dSEAaCPNAN2sCswZEf
+	 YUDgKIiTNhFUhqBTZt19lBafYZQjtTDVgzC874rq0wFBP3tFHKackBOz+9VvmWVVLF
+	 n6MB6htTaLhwjguN4uiOjzMsQOFOjlWIqdihXzy3u2+/XiZizBUlaHhP5EQqm29Yxb
+	 nzlZQEU1z26vQ==
+Message-ID: <sashiko-outbox-270592@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215121521.63446-2-paul.cercueil@bootlin.com>
+References: <20261215121521.63446-1-paul.cercueil@bootlin.com>
+ <20261215121521.63446-2-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,54 +60,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 12:30:32 +0000
 
-The BMI160 has two interrupt pins, INT1 and INT2, and boards may wire
-both to the host, e.g. to have the FIFO and the motion interrupts on
-separate lines. The binding allows only one interrupt, named after the
-pin it is on.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mailbox: marvell-mhu: mrvl_mhu_send_data() writes raw kernel
+  pointer to MMIO
+- [Low] mailbox: marvell-mhu: disable_irq() before HW disable in
+  mrvl_mhu_shutdown()
+- [Low] mailbox: marvell-mhu: unquiesced HW IRQ before MSI-X in
+  mrvl_mhu_probe()
+--
 
-Allow up to two interrupts, each named after its pin, as bosch,bmi088
-does. The Linux driver looks up INT1 first and falls back to INT2, so it
-keeps working when both are listed.
+commit 5620a46d3034021796077d2433f08ecee2e4de89
+Author: George Cherian <gcherian@marvell.com>
 
-This binding is also used by PebbleOS, which is where the need came
-from.
+mailbox: marvell-mhu: add Marvell MHU driver
 
-Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
----
- .../bindings/iio/imu/bosch,bmi160.yaml           | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+This commit adds a PCI mailbox controller driver for the Marvell Message
+Handling Unit on OcteonTx and OcteonTx2 platforms, providing a single
+shared-memory channel between the AP and SCP.
 
-diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-index 2cf8a0c7eb4c..a4a724a2bd03 100644
---- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-+++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-@@ -26,15 +26,17 @@ properties:
-     maxItems: 1
- 
-   interrupts:
--    maxItems: 1
-+    minItems: 1
-+    maxItems: 2
- 
-   interrupt-names:
--    enum:
--      - INT1
--      - INT2
--    description: |
--      set to "INT1" if INT1 pin should be used as interrupt input, set
--      to "INT2" if INT2 pin should be used instead
-+    description: Specify which interrupt pins are in use.
-+    items:
-+      enum:
-+        - INT1
-+        - INT2
-+    minItems: 1
-+    maxItems: 2
- 
-   drive-open-drain:
-     type: boolean
--- 
-2.45.2
+> diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
+> new file mode 100644
+> index 0000000000000..5a4f47d594bf3
+> --- /dev/null
+> +++ b/drivers/mailbox/marvell_mhu.c
+> @@ -0,0 +1,208 @@
 
+[ ... ]
+
+> +static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
+> +{
+> +	struct mrvl_mhu *mhu =3D chan->con_priv;
+> +
+> +	/* signal SCP */
+> +	writeq((uintptr_t)data, mhu->base + scp_ap0(DEV_TO_XCP_MBOX));
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should mrvl_mhu_send_data() write the raw (uintptr_t)data pointer into
+DEV_TO_XCP_MBOX?
+
+SCMI's mailbox_send_message() passes a heap-allocated struct scmi_xfer *
+pointer, so every SCMI transmit leaks a kernel heap address to SCP
+firmware.  In addition, mailbox_clear_channel() passes NULL, which writes
+0 instead of a non-zero doorbell signal.
+
+This also contradicts mrvl_mhu_rx_interrupt(), which passes a pointer to
+the 64-bit register value (&val) to mbox_chan_received_data(), breaking
+clients that pass a pointer to a payload rather than a pointer value.
+
+[ ... ]
+
+> +static void mrvl_mhu_shutdown(struct mbox_chan *chan)
+> +{
+> +	struct mrvl_mhu *mhu =3D chan->con_priv;
+> +
+> +	disable_irq(mhu->irq);
+> +	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1C));
+> +}
+
+[Severity: Low]
+Can an interrupt arrive between disable_irq() and the write to
+XCP_TO_DEV_MBOX_INT_EN_W1C, leaving a stale pending interrupt?
+
+pci_msix_template has no .irq_disable callback, so disable_irq() uses
+lazy disabling and leaves the MSI-X vector unmasked.  An SCP interrupt
+arriving in that window sets IRQS_PENDING and replays a spurious IRQ_NONE
+when mrvl_mhu_startup() later calls enable_irq().
+
+The posted PCIe write to XCP_TO_DEV_MBOX_INT_EN_W1C is also unflushed on
+return before devres tears down the IRQ and BAR0 on detach.  Disabling
+and flushing with readq() before disable_irq() avoids both issues.
+
+[ ... ]
+
+> +	mhu->base =3D pcim_iomap_region(pdev, 0, DRIVER_NAME);
+> +	if (IS_ERR(mhu->base))
+> +		return PTR_ERR(mhu->base);
+> +
+> +	/* Configure IRQ from SCP to AP */
+> +	ret =3D mrvl_mhu_setup_irq(mhu, pdev);
+
+[Severity: Low]
+Does mrvl_mhu_probe() need to disable and clear the MHU interrupt before
+calling mrvl_mhu_setup_irq()?
+
+If firmware or a prior kexec kernel (mrvl_mhu_driver has no .shutdown
+callback) left XCP_TO_DEV_MBOX_INT_EN enabled, an interrupt while MSI-X
+is masked latches the read-only PBA bit.  Clearing XCP_TO_DEV_MBOX_INT
+in mrvl_mhu_startup() does not clear PBA, so enable_irq() fires IRQ_NONE.
+
+Quiescing XCP_TO_DEV_MBOX_INT_EN_W1C and XCP_TO_DEV_MBOX_INT and flushing
+with readq() before mrvl_mhu_setup_irq() prevents this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215121521.6344=
+6-1-paul.cercueil@bootlin.com?part=3D2
