@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375421;
-	b=X8vzaZSfvVnXnkQYYqz6c/GDweKGBqKNRolCqy7mXrfZIDJNz7u4zQKnLIVwYndHFGIF
-	 YCupnzUvD1itUM8VIl8Z4HB8TL6x5AlqIl6gb22ia6yCmG1sr0nS68Yy41cT54J4R44Li
-	 zuLCEYS7MB0QW+u0+j1Szxb5Mh+BAW6ednnvNF42MTo0AhJm1l9mTRvEzWmC32yjruF7x
-	 ZH58sRUKmu5ZLv9hfKjGpLSSi2Yhb9o1kDdbedPVJaC52aAa/mOmHUs5y2Miko2HEeyxL
-	 pl1Gs/3EAQpE884Sgl68eLBqLkL1BnB3JIYlFazNUsr8jOmnODgpuTpmLZ/bjGUW+Sg==
+	t=1797375498;
+	b=TJcyCwf1GD+BHJS87CZBoMapyuV7aDNPNdQjbn/Zy8FRCNNrIDXVjCAmEdx4Cnjx6AIW
+	 EFtf0712+YlNZkRuZKIDjx/Q0PbqpNDNSHnc5dwGWZLgDKJUqgvKw+GyMM40CvC8K/nMo
+	 PI5JiWYcr5cEqi6bBo8Y7Nk1ukX5bF6hgH+5H2AAwCccNLH1KeWesjb3MI0shQECmKVxt
+	 BQSgVk2Qmzd9oHLUgbSFrtMWUH1ieK5HCSviOKnOnSHx8/x+MiseT/xqMtEeaYskIJUOd
+	 4KKDx4ybsqqz/9s8qk6cHDoai7xQ9FW3Q7h58uO8UD0M8cXYEEx1HiXPsIyWf0dPvnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375498;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CHtNHDNBDiA1mmgLuf2YS2K+Oxp+IVrWi6SnMndeRQM=;
-	b=hfEyTJ3QOqpblGCa9vFAdmMMQgRhl6/3z2dN6BT0dbEW8Hkp1Trgr3NjrTF9FDTLPgUY
-	 aN43RicqcitZyR72YmmGnDjJ8880/ePZJKSKf/AwvuDR0av/O8kLXwMcOjqU2Dkl+2U+p
-	 AmeK3QpHrqCNjmFrfAQjJbEMbfFNEyNVfPvlRd+Oa00L2qk7sOtSEdTzyZiCmY7C1OzJq
-	 aoxF0JNaSkabQDbn+Q3xaFPvzOCErANyiL/aLkwLrsUjdy6RhZphJdKVueHJAa4wQQtYs
-	 44bK/17mCZ61XvrPrpI0ZTHsCKOZMe3IscYmC92UG4JnJsIwfEQhj+YZHQ9/gG1wnnA==
+	bh=tgHRWgP9IdmKOrxi9sLknOhS/K+rBICVdKVLatVvHj0=;
+	b=YUZEnI0i7qQciPy/TKkaSMpcSrhSaNCf+LPsrYvaPg2D2B4mXCvcgn0/Q6yIPjzRx0Xe
+	 4WF2AL2RtJeg3JWA4blrlRKP4DnI07ISuKfGlOuPYgpx8MO7cFNc9+S5alN0HJZRgM2fJ
+	 AC8PfLyboW3jZI7EnAnvlx03B7OxdNZ5KxUPlZ/uuRhs1AcphmNzu3xO3vBr2vNs8gWT0
+	 R1CtrMjikZpstq/FHeEwGRlcgjzYD15nxc5KPlQR8u6wXnWQxeD4aSVAHtNs0bpECyvfJ
+	 ak8u6WQ4Kqm/hcRpuIUx5kfVdT6uSnw8BbL2ctgAPcsDHlRq+UkKO1LhJS3NuhiAv6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y++NIyMI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI5VsrUN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045E4606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B04606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y++NIyMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75AD81F00936;
-	Tue, 15 Dec 2026 22:57:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI5VsrUN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D151F01565;
+	Tue, 15 Dec 2026 22:58:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375420;
-	bh=CHtNHDNBDiA1mmgLuf2YS2K+Oxp+IVrWi6SnMndeRQM=;
+	s=k20260515; t=1797375498;
+	bh=tgHRWgP9IdmKOrxi9sLknOhS/K+rBICVdKVLatVvHj0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y++NIyMIrWh9UotX7z0xP8PxdBZ05UtYDUq5MVol/+RtYgqCYDOAt3HlOjn7EjQWB
-	 UxnxNHwPqX7uzUxN5pJO432YpqutT0UZnNbZ6DbluPMq4zhNmBcowNXrGoD1yhU7ul
-	 u0UZ5QrmSVizgpeDkOyMndpns+6kOF7dARbAFHj8gr4OVE998YHctXzqyH+MPYleOm
-	 aLRNv/+ISdKhQT6gHcVUoUu89N9cRbz38sQAexgJAvFMRvlh2HQ8vWANhMrnniB1ch
-	 rQP/XIcxfKjPHMiuFHKvmWikeZyAmi7zzvM6WYjiQauzEm1eXdrRG3OlOkKKGg1P9p
-	 zvdJZ+1zaPaKA==
-Message-ID: <sashiko-outbox-271555@kernel.org>
+	b=EI5VsrUNdicILanP91wRiIV8nxJTu/fTnPbmcLPPjxBcIYlMXMKo6PXV4OhM8b0Yj
+	 kwL/NeEzOpHojVCsKnUjdoZnTq4k+XfwhpDFHGKSUooH5ZiDFhXMDxJSoQwGjzUULT
+	 qZ6R1IpLRgkGGetBYLq0KZzAUGk+GtlUVUChF3GQdHnt9jtC1ijV6Z5OhCHrspa3jb
+	 m0mEQLQbb91SbakjoW7IMEYnrrx82X1626vpM40hRCX7RFL/upXLF7kmoKLylXU8Ni
+	 JSIafoXmcLwj8m7Zlb/wVADAXAlZlfFO5CIeUca466rDta3zOy7HSYD/vpWndzcS94
+	 I2J/GQ3AJlMvQ==
+Message-ID: <sashiko-outbox-271556@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] mmc: meson-gx: support HS400 on the T7
+Subject: Re: [PATCH v5 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261215224031.292008-3-tanure@linux.com>
-References: <20261215224031.292008-1-tanure@linux.com>
- <20261215224031.292008-3-tanure@linux.com>
+To: "Wadim Mueller" <wafgo01@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215224738.191955-4-wafgo01@gmail.com>
+References: <20261215224738.191955-1-wafgo01@gmail.com>
+ <20261215224738.191955-4-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,108 +60,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:56:58 +0000
+Date: Tue, 15 Dec 2026 22:58:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mmc: meson-gx: meson_mmc_set_hs400() modifies SD_EMMC_CLOCK
-  while ungated
-- [Low] mmc: meson-gx: unlocked SD_EMMC_IRQ_EN RMW and IRQ_EN_CMD_SETUP
-  clobber
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: dts: broadcom: missing nand-on-flash-bbt in RT-AX56U
+  nandcs node
 --
 
-commit caefb8fa816a25ec406fa672d1354887546231cc
-Author: Lucas Tanure <tanure@linux.com>
+commit 84c86382cdba55ed922e4d28fd1464f1ee58fe8d
+Author: Wadim Mueller <wafgo01@gmail.com>
 
-mmc: meson-gx: support HS400 on the T7
+ARM: dts: broadcom: Add ASUS RT-AX56U
 
-This commit enables eMMC HS400 mode on the Amlogic T7 by configuring the
-data strobe, clock phase, and TX delay registers and adding HS400 data
-strobe shift tuning.
+This commit adds the devicetree source for the ASUS RT-AX56U router based on
+the Broadcom BCM6755 SoC and adds it to the Broadcom ARM Makefile.
 
-> diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-=
-mmc.c
-> index d2b9b5df9596c..9c5ace8475862 100644
-> --- a/drivers/mmc/host/meson-gx-mmc.c
-> +++ b/drivers/mmc/host/meson-gx-mmc.c
-
-[ ... ]
-
-> @@ -575,6 +583,89 @@ static int meson_mmc_resampling_tuning(struct mmc_ho=
-st *mmc, u32 opcode)
->  	return -EIO;
->  }
-> =20
-> +static void meson_mmc_set_hs400(struct meson_host *host, bool enable)
-> +{
-> +	u32 val;
+> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/=
+arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> new file mode 100644
+> index 0000000000000..329b79bbcb1ce
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> @@ -0,0 +1,150 @@
 
 [ ... ]
 
-> +	val =3D readl(host->regs + SD_EMMC_IRQ_EN);
-> +	if (enable)
-> +		val |=3D IRQ_EN_CMD_SETUP;
-> +	else
-> +		val &=3D ~IRQ_EN_CMD_SETUP;
-> +	writel(val, host->regs + SD_EMMC_IRQ_EN);
-
-[Severity: Low]
-Can this unlocked read-modify-write of SD_EMMC_IRQ_EN race with
-meson_mmc_irq() and lose updates to IRQ_SDIO or IRQ_EN_CMD_SETUP?
-
-All other runtime updates to SD_EMMC_IRQ_EN go through
-__meson_mmc_enable_sdio_irq() under host->lock, including from hardirq
-context in meson_mmc_irq() whenever MMC_CAP_SDIO_IRQ is set:
-
-meson_mmc_set_hs400()
-  val =3D readl(SD_EMMC_IRQ_EN)
-  <hardirq>
-    meson_mmc_irq()
-      spin_lock(&host->lock)
-      __meson_mmc_enable_sdio_irq(..., 0)
-        writel(IRQ_EN_MASK, SD_EMMC_IRQ_EN)  <-- clears IRQ_EN_CMD_SETUP
-      spin_unlock(&host->lock)
-  writel(val | IRQ_EN_CMD_SETUP, SD_EMMC_IRQ_EN)  <-- clobbers IRQ_SDIO
-
-Even without the race, __meson_mmc_enable_sdio_irq() writes IRQ_EN_MASK
-directly instead of preserving other bits, so a T7 host with both
-cap-sdio-irq and HS400 enabled loses IRQ_EN_CMD_SETUP when IRQ_SDIO
-fires.
-
-Taking host->lock with spin_lock_irqsave() here and having
-__meson_mmc_enable_sdio_irq() update only IRQ_SDIO would fix both.
-
-[ ... ]
-
-> +	val =3D readl(host->regs + SD_EMMC_CLOCK);
-> +	val &=3D ~(CLK_CORE_PHASE_MASK | CLK_TX_DELAY_MASK(host));
-> +	if (enable) {
-> +		val |=3D FIELD_PREP(CLK_CORE_PHASE_MASK, CLK_PHASE_0);
-> +		val |=3D CLK_HS400_TX_DELAY << __ffs(CLK_TX_DELAY_MASK(host));
-> +	} else {
-> +		val |=3D FIELD_PREP(CLK_CORE_PHASE_MASK, CLK_PHASE_180);
-> +	}
-> +	writel(val, host->regs + SD_EMMC_CLOCK);
+> +&nandcs {
+> +	brcm,nand-ecc-use-strap;
+> +
+> +	/* stock layout */
+> +	partitions {
 
 [Severity: Medium]
-Can writing CLK_CORE_PHASE_MASK and CLK_TX_DELAY_MASK in SD_EMMC_CLOCK
-here glitch the bus clock?
+Should &nandcs set nand-on-flash-bbt?
 
-meson_mmc_set_ios() calls meson_mmc_check_resampling() before
-meson_mmc_prepare_ios_clock(), so meson_mmc_set_hs400() flips the core
-clock phase by 180 degrees and jumps the TX delay between 0 and 16 while
-the clock is still running.
+Without nand-on-flash-bbt, nand_dt_init() leaves NAND_BBT_USE_FLASH unset
+and brcmnand_attach_chip() skips NAND_BBT_NO_OOB.  nand_create_bbt() then
+falls back to scanning OOB bad-block markers into RAM on every boot instead
+of reading CFE's on-flash bad block table.
 
-The same happens in reverse during retuning: mmc_hs400_to_hs200() lowers
-the clock to 52 MHz before switching timing to MMC_TIMING_MMC_DDR52, at
-which point host->ddr and host->req_rate are unchanged and
-meson_mmc_clk_set() bails out without gating the clock at all.
+This causes Linux to ignore worn blocks recorded only in the on-flash BBT,
+risking reads from bad blocks, and would desynchronize bad-block tracking
+from CFE if partitions are later made writable.
 
-Such glitches on a live clock risk command or CRC errors during HS400
-entry and retuning downgrades.  Updating the HS400 clock settings inside
-meson_mmc_clk_set() while the clock is gated and CFG_STOP_CLOCK is set,
-and checking host->hs400 in its early-return condition, would avoid this.
+Every other BCMBCA board DTS enabling nandcs (including bcm947622.dts) sets
+nand-on-flash-bbt, and this partition table leaves the final 1 MiB of the
+256 MiB NAND unpartitioned for it.  If stock CFE uses an incompatible BBT
+layout, a short comment here would clarify why it is omitted.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215224031.2920=
-08-1-tanure@linux.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215224738.1919=
+55-1-wafgo01@gmail.com?part=3D3
