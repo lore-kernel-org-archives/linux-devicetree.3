@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313776;
-	b=HbjQ6k4lsb5fviLrbXbqhcEpWMnwUylgY9N8eKkyd+aQw36mX40VJS+jxZf5lFv3DYuW
-	 GGhtKNPfiyyoXpCS8vGCTy3RF2IwUvVDOhMaVkPmMT8rKgyJdB8tiJ4+8D1vAZwnWAajC
-	 yd+aLw3F7jqPyZh+Q0bx+hmB3zBgLxEEdHCXp/wEfrs6wYctndfXjF7eOA/lu5xkTBlXt
-	 oPnT5/ianALJ/Md1bEusFDo0M+5bspxzAJfLK6CcGSPwCAEVbbzZXegFxyfy0lk9IrLhb
-	 4bEAst9N4EZJzYo3y+5JqHmwhFRGaQXy1eOIZ0OSmxVCtrTZ0aH9IMt92WLDSLtQsmw==
+	t=1797313921;
+	b=bhhc6otAr+N2F3sTDEeqTEDe4kxF56zk1PvyNLPtYpaRomvezKkhPhpnB70L4UE9jIkf
+	 txzcdtJXlvCudZsGMixnpk3h44ro5PFCOiZRuPWluVgXhxmZe7j35DsX6SmTgjM1Ue9fb
+	 fKV7TtSHi9qhVo5+qFuuCtwN710VQqsdVtKKmsl21u8pkpuWSNPy3prUxL2rw71LklsvO
+	 utVQcDhjBTrP2hx9oNWM0+977YzXRnqhCZHvozextPHo8R82nZ+0E8/bb32rT2vJjwMzT
+	 6Qm50iDGdyFOXqhXSBjvpSh7aD/soXrx8dAjJNUlnGY4zI4MFAKckH8s+2KCxGQLd+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-	b=b1lttwqPJwD408xe4XBemswvUPEI1/ZUCOJyKMhgUy+W2yXPAny6CHQZ0Ygf2qrpEzXm
-	 rOe1pY7DOyLhFgXtH9pHHmZz9CVpb1Is93zwALwmNy8pCzPv8FqC9KxeeCUCC+7/bfAyW
-	 1cyssrG42CZ3C+TOFnkzqQKdZ76nQ502APsJO/JSlhdFbRYfB3rA4/ekvGWPdgDy1ix2m
-	 c0usaJ0W2NaKnz8HfqmZrhfC7cSvw/mnwPvMDlwqxiylLIux4hDsEOkKDlX/BT2bafrGr
-	 qMc4XKbXFUiqRiRiG2+OdZABstZP+CxH4f9XzOKJy/i3mdzebjZXilxBq/kA81lKeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313921;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WmqIqLzw/uxdsD5g8FeRvJbn10lbzfd3kUVSZ7CTOAo=;
+	b=jzyiJbZUJ0jvWh/vL8z9xIGPa8jnNZqORZ6OWCpsUNveOFonlu4VqKB0Dx6JZyTeQy1t
+	 Tl29nHGAgDMtgT06Sqqz0ISbLcpnNf6Y7eUpoCDREmMICx5pMGI2xe38CARH7KNAaLe6R
+	 5+WG5BG0uWLs+p02dW65gXxJi1ZEes8bDIzH8qcxGtj6p2ByJrpx5fae3yh6ofapNzy5z
+	 M2pSS4RF6vSDTSGAgxkNzZx+rn2sk180sWgWf+tdQIHo2ZG3HgeB3nmjKk7ssVb/4dMGy
+	 6kmPYGs/GvK3vPqoTle7c6L1uDJJ9jXaRKvm3q+gc5Ec7D3v22LMEfHZf0nUzV11fYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xeTjHvBW;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9218D606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9218D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Ir4/Rf5i";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39DB3606A31D;
+	Tue, 15 Dec 2026 05:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xeTjHvBW
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0481b35c9so2692005ad.0
-        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 21:49:35 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ir4/Rf5i
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797313775; x=1797918575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=xeTjHvBWA8Rpra7ZYTCvzHSHaqaT3Mx40PEjfLdZHKcMoHzdlEGYdoRE0TuPohJpc5
-         6UEaxwS0Buu3gzuJO5aBR6YxFFLTqoKskof6sJFs5uqIZhU3XTvobHKdmmox93uWxkZc
-         dPqd2LUTV9iaYYIECnf1JI4eFVPfuZI1JviCY0CxDhEYpZ4Tsx4unSmPzUDgZnLM0UQn
-         XAPeELf3wZIYFhY8RuB6rzkbELcU1DMD0y3iFKmxL8LM46BFBfDnE3kRXA+2O/nxeNwx
-         VQM6JB8Lo1ZZhHuspuYVsPbz1WumH2xjZIwvBsrBGpou3RDdpwMrTmbBXGYccP7t5e1X
-         9zTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797313775; x=1797918575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=SvTyg2CGmM17YO3bNYo2TZq9+1RfBEnV6UPnREHEBidfaDBaN0JPOVcM5q3wHir2vz
-         HPcF109+36EQq7PStXN1N/kwsRn4DvUETzVnsZlDoyssZPJaZsYo63Ozcfl0ib/3Hb3D
-         +Ld0816WATiIPA7A5W/wiLhA6yEQshLUD5gkVFTMq3/clOoJ00HfFpX0CIOhkh7RPg7T
-         QH9lbQYO3UTasG5RX+T4E6Ykvs4UGQRWcPrX7aNa1gTnvFbtd70pfamOX5HUuG3XqCzD
-         o1MJ22dXkdscexV0T51Y9itz85bGxCeNTMkClCD2yh0M3pgQg+nfId/WGGk7wyE5YDj5
-         8DgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHm6QlVK7kZU8ARPnSVDrwapdPElSvjOb6o/A0YkWogKUfzl8YGHq8iA0hlI+q4lThBAeIelNw7lmYs@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjz4EAcg6tFGC2E4pqpKywGMM5OfffbnY9yk5sCp3GbqnvU4yx
-	0r+DOJJg7+f73MKY1JxJZmDL7BeyWTOMiRTRfGY1C0fToVM9vcwGeQzujUbVLQ==
-X-Gm-Gg: AZFdTZdrKIxYUGD2znOVcuR3mrtTtNshtG/+kz/eRAxMl4euU9Fwim6MOj3ysvhirhY
-	YnbLrtBngCiXhuk7SGqVFyDkDD2UXOQUCX6j8BxP1sI2hbWIOgVib+CvQRdNwkb6LF0bZggkUJ9
-	TVXj4HjJsaeRb/j4W0j8A0saLNd3IwtvRPqdx2VVzZjn5VX2Rq1dx/u1BYzxkUoJ3jkANZykdtL
-	VwPnU5b4E0Bwf0YTmtZuBl6qSyvY4HIjjVtDpMh0BKMd1RB0lEuphPh/pa65r8XpCvEGcOoe9Dl
-	Jb9KniLTeXJSQLNdj8D0s5PDHSj6jc7DAEFH+YoWk1+IDWfSvAittP2UnwDDXMNS8zyZn2yHSQL
-	D71OS8iN1Q8GYnTI4Ld49LEnqwwR1gVwR5tVmRpxhvIfaShM7Gh1xNLh1auyGCEfcHd3SzACuJU
-	3PkGXes22buvQtYdypUAh94/iQpNxMQ9UYpuUCpUJZvgh77jPxpFBx11nFMK72QxS+xrsZzL7Ye
-	LTSxJA1NGVYzZZ1YeqVKGtsfsXz74uJ9Y/0MWWe1yJZoH4PUVtvdQf4XV9wM0fOoRgkWusly7lg
-	SAxIpgg7fY1DhF+HaE/jFWX1nghSgeOecVftVGWa/FL2I4IGD4eREHTSXd4EN5FrG0kE4Ad6WLZ
-	JF1rH5NVSoCahhguO8EoljBYMbmWHHJw=
-X-Received: by 2002:a17:903:2b04:b0:2f0:6055:33e8 with SMTP id d9443c01a7336-2f5047b977dmr7823435ad.64.1797313774836;
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ce8f6esm6623755ad.68.2026.12.14.21.49.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Message-ID: <3b4d3edb-c57f-4ac0-a4ca-76e163b05fbe@gmail.com>
-Date: Tue, 15 Dec 2026 13:49:29 +0800
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WmqIqLzw/uxdsD5g8FeRv
+	Jbn10lbzfd3kUVSZ7CTOAo=; b=Ir4/Rf5ic3F+p/Lvkb7FO/P67iIGbE2L97eyj
+	1T+lAND3AoS8DZukOz3Ht253eQzoc++KvDFm0VrMY84swNflWMrqMnZH7cefQbaM
+	joMdG3Ow7A0YmdPJXBjwJU9ue3V+no1t/eKXcSA/R+289L+AitRGFhcJP+D2bsoN
+	88K3Es=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3bzR11SBrfQllAQ--.258S2;
+	Tue, 15 Dec 2026 13:51:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
+ abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Date: Tue, 15 Dec 2026 13:51:48 +0800
+Message-ID: <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
+In-Reply-To: <20261215-married-asp-of-artistry-bc5aed@quoll>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261215-married-asp-of-artistry-bc5aed@quoll>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,51 +68,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
- name
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
- <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Language: en-US
-From: Jacky Huang <ychuang570808@gmail.com>
-In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:3pYKCgD3bzR11SBrfQllAQ--.258S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrJF45GryfKFyrCr4fZF4fZrb_yoWxArbE93
+	W2qr4vga93XrWvgw1rKrWavF4jk398ZFykZayFq3WIg3s8GF15Ca4vk39Y9F1UZwsrZr9r
+	GF1akF4a9a4aqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU2XdbUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCUFzQA8sz
 
+> Some platforms provide more than one reset for the MDSS hardware block.
 
-> The clock-output-names property is not useful since there is only one
-> output clock, and the naming of that clock would already be clock-hxt
-> after the node name if we were not providing that property (so very
-> similar). Just drop it.
->
-> Clean this name so that both HXT and LXT are defined in a similar
-> fashion (since from a description point of view they are identical).
->
-> Another solution could have been to rename it "hxt", which would have
-> been more aligned with the other clock names. Sashiko complained that
-> this could break DT compatibility with an -EEXIST error because of
-> the colliding names.
->
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-> ---
->   arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
->   arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
->   2 files changed, 2 deletions(-)
+Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
 
-Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
+> Only some? But you change it for everyone. You need to restrict such
+> properties per each variants.
 
-Best regard,
-Jacky Huang
+The shared mdss-common schema describes one or two resets, and each
+variant states its own bound: the other 28 platform schemas set
+maxItems: 1 and SM8750 sets minItems: 2.  dt_binding_check passes, and
+dt-validate rejects two resets on sm8650 and one or three on sm8750.
+This is in the next revision; it is not posted yet.
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
