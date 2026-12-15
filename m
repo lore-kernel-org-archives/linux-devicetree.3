@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333807;
-	b=YcGaT5W0Nmc7c1j7JzJmfxTM0WLXD7UpyU5BkfQEhelkBsptP8fCowt3y01OKFK3sQWd
-	 D2zot6K4nWX4p8FWNeM2iGYdM4kiUctoR/mQ1dTGC1A8xVhyqpCQtpvwSreDohGRewgYT
-	 ahXBPl+766AAqCg/3ZjIhATO8DrrxPKs89sPwIi9pMGsgED3Vx7EcsLYVjugJnPDt9OHh
-	 yyEolWB1MJLP9sTFb6nQnFhqF5/bm8MEOqJju22F50G1PFQUfKbj+4mHXGuz6Q4P7ISwU
-	 mIgFNEaI9a1T71mjXmDOFB2+TNCLcETSyR8cX+/+LMEmA4KJyBwHiKZgT+yarI9KGCg==
+	t=1797333852;
+	b=4PM9MaXMDsipvauCHFJT9BTY7q/A8CxoxikolhQALFKTnAL3We4qFCnj0S5ipKK3ENwF
+	 kfuPDl/bkRxZUzWlrge4+ifY3kxfOmsGBKdsBy+W5HO36cxtvfbCiRwjqo4T682G0yCZI
+	 vZnFQzbvHTUvAuDsAgZU/Fm4qtO97cwLONFHRWj74HYghLncfpJYuHLVHpNsjdhVblsdS
+	 azAjvxb/nIpY378r+BmG3aWS+MQBlpd+ROpYVw/TcnaBhHAfsQNP5P04TRU7pvUASP2OB
+	 BY2eUbVO3jG1T0L2ZnTRvD4RGFsGDBsaimxLD6t2QYPYNaZKlaCq/QcG75CrlJfNN4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333807;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yy4tkluEA7h+pf60h4rmUTuKbexdNykwWQ1Cw82W4QE=;
-	b=nzeO22zI8VmkxJaCxKe2+ktDkBLQcR3wRbOZTXAUtG33MvTapWvwUIK6v4uSV7urHySF
-	 w/EkER4jgtNhmc1aodiXDUjNlx6+imzHmjMTqZzdkww/LFyJP7mI2u85x0aNqFiwQejGX
-	 7+OZXhGWksSpOTZh98zsMonrgv0tso8qfvwhJP63Llgn9BfP6H5uy6M92gbYGjh/ZV0RE
-	 nbPpcQxmfhA8CCZsrYU1hJSW57Y0UR/RXlPvBClpi4f91fuSap/dAlGWzDDkrNQ+pOQ6z
-	 IA25TMJ4pRtSOQWJJwp/taJ1+fWR4Bf78YZy21UounhhZBT9FElxVfqlvLyCln4EaZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333852;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mcrmZv23YrUh/GJuL2pNJQ/GgjnesQT7t+f1eMSCNsE=;
+	b=vuoiXX8+VPMd5+sSrIQ6rn2My7Gyu5sJeDcQ4Md4R6LoK1fBA8o6jjLTEfzhfKm7UPfE
+	 5AzZcIh6soK43YlTSpcrIzIeQ5cCpX3C4zVv57WL+G8a/Rvwwfo7MUDy4HWenSLJEkH0p
+	 VnbUlaB6VM/OR9cSV+TCTT2bbW0lcuR/khJQ0N+QJvrppJrhKSwahL9Jn8L28STnO4hRQ
+	 KefwN/uS96kSJFm6zE8oF5cKoAIKK4q4vj4bsdilqKPoy19SHUZkOZv/hCQvhTtQ/bxSh
+	 +OO1Lc36kRRnJRfuPOAN8NzKE4+eKfJ7O1Zuds3xvBPZZ2Z1jM3cBtje3I+KtpyK60w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/LBimF2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbNVEhDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E25F2606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235E9606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/LBimF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40BC1F0156A
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:23:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbNVEhDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC70A1F00936;
+	Tue, 15 Dec 2026 11:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333806;
-	bh=yy4tkluEA7h+pf60h4rmUTuKbexdNykwWQ1Cw82W4QE=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=B/LBimF2Tm6KSq67u1Hv9o+mfzrAKf4LzSItaBqouzsyzsUnrYi2EhR1Fbsy+N+0e
-	 zWdH5CchhTJ3TFCL3ngYrdz8C7CAFvO1rcjP6HLqKVpXz/0CU+ZjdvyrmjnAuMKi/y
-	 JAh2r3PdOAsj+dvoxyBPCu17G6qmT3W5HHsJAghoA+f8Iq5sT+zcIB6sgSg3t7muV7
-	 KNYSz4O8OmpAwFCZiN4dMjuFVfsWLQFOnziVIO+SDdG7QAe6jQfXo9xxp2zyNy5bHz
-	 bfnTAmzFToiu37pV0WAKMQvgCidUn/nX2oLfn51ce+SVbsdY6l0gB48ghNACMkzJZ3
-	 irTffUHBYUxUQ==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b03b687d6fso5580831fa.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 03:23:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEIlmTvZ24zCebokh0Fm2MVQJot2VH2Ou7VxqT0Z3jl6q/j759ByLIcPvH+lSkMgDjNB7/0JUGr3ATE@vger.kernel.org
-X-Gm-Message-State: AB4q+uE83vWCk9N3YPZw96ayqfSkJtt6f7z8mRj5PvSAz3XvaVvd/gNU
-	L4U64uo8wXXnXpo3lIjJNLPgfQfhidZslzcmf1Tle30eaxyBcLB5y+rVaaRILZtPwSsKFJrRkgt
-	Z0KY6pHdbCBpgQjPd/8sUSFv+oj6wExU=
-X-Received: by 2002:a05:651c:1468:b0:3ae:6450:ba8a with SMTP id
- 38308e7fff4ca-3b4c208b6aamr23992291fa.10.1797333805081; Tue, 15 Dec 2026
- 03:23:25 -0800 (PST)
+	s=k20260515; t=1797333852;
+	bh=mcrmZv23YrUh/GJuL2pNJQ/GgjnesQT7t+f1eMSCNsE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TbNVEhDAthLaMuHDYo1t7U1m8e77RLd5CZvp+2w+t5zkZmaKv4A842RDag44QRSUL
+	 R+2F1xYX0wgvah++qLZRP+ZwLpNZ7GKj7woBtUjriTOq8SS74QfeN/vW0NPaCN7/Q9
+	 avAgtuh7bw0l2l8yGiDJMHvflPPMM4k1msvDEjeA+L5pntIJ1kM/z4H1AmDtwz0DuA
+	 BBzrpVGlqMIZCmoG4VQWsfqE8GRMKCRVkJBfBRWjJrksaBXX2cboAqs5C2XuSUibIu
+	 If0qVaLQkCXPD89NLQ3HV3xVEeJoyh3a/NmVcdqXSz/zgJuKqLf/0cE644sC270re6
+	 YNtnBlYoKCmIg==
+Message-ID: <sashiko-outbox-270487@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Freimut Diener" <f.diener@pengutronix.de>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,94 +60,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
-In-Reply-To: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 15 Dec 2026 19:23:12 +0800
-X-Gmail-Original-Message-ID: <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
-X-Gm-Features: Aa3M54rc_seKgWI3yTBM6FOHdrFp7D5gjOxcaI9c7sTJk5tWsxmYHZcTFjFtP0U
-Message-ID: <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-To: Freimut Diener <f.diener@pengutronix.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 11:24:11 +0000
 
-On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
-x.de> wrote:
->
-> Remove the DMA properties inherited from the SoC device tree
-> to avoid unnecessary DMA setup for the designated serial console.
->
-> UART2 is routed to the debug UART pins on the GPIO header of
-> these boards and selected as the serial console via the
-> stdout-path property in the chosen node.
->
-> The 8250 driver deliberately disables DMA for kernel console
-> ports, resulting in the following warning during boot on the
-> ROCK 5T:
->
->   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: rockchip: deleting uart2 dmas breaks non-console
+  DMA offload
+- [Low] arm64: dts: rockchip: duplicate uart2 override in
+  rk3588-rock-5b-5bp-5t.dtsi
+--
 
-You are pushing the operating system's decision into the device tree.
-Doesn't seem right.
+commit 97360315dce1e51fd6c3810d4dc365c0034c1146
+Author: Freimut Diener <f.diener@pengutronix.de>
 
+arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
 
-ChenYu
+This commit removes the inherited dmas and dma-names properties from
+uart2 in rk3588-rock-5b-5bp-5t.dtsi to disable DMA on the default serial
+console.
 
-> Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
-> ---
-> While UART2 is designated as the serial console in the board
-> device tree, it can also be repurposed as a regular UART, in
-> which case the DMA properties would need to be restored to
-> make use of DMA.
->
-> Is the designated use of UART2 sufficient justification for
-> removing its DMA properties at board level, or should these
-> resources remain described regardless of its intended use?
->
-> Avoiding the warning requires the separately submitted 8250_dw
-> patch [1], which is currently under review.
->
-> Tested on the ROCK 5T with both patches applied.
->
-> [1] https://lore.kernel.org/r/20261214-8250_dw-skip-undescribed-dma-v1-1-=
-6557b6dd6617@pengutronix.de/
-> ---
->  arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi | 6 ++++++
->  1 file changed, 6 insertions(+)
->
 > diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi b/ar=
 ch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-> index b8d90936fc20..44770b2b6b37 100644
+> index b8d90936fc204..44770b2b6b371 100644
 > --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
 > +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
 > @@ -1013,6 +1013,12 @@ &u2phy3_host {
->         status =3D "okay";
+>  	status =3D "okay";
 >  };
->
+> =20
 > +&uart2 {
-> +       /* Disable DMA for the default serial console */
-> +       /delete-property/ dmas;
-> +       /delete-property/ dma-names;
+> +	/* Disable DMA for the default serial console */
+> +	/delete-property/ dmas;
+> +	/delete-property/ dma-names;
 > +};
-> +
->  &usbdp_phy0 {
->         mode-switch;
->         orientation-switch;
->
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261210-rock5x-remove-uart-from-console-87affcf4b125
->
-> Best regards,
-> --
-> Freimut Diener <f.diener@pengutronix.de>
->
->
+
+[Severity: Medium]
+Should board-level DT delete the dmas and dma-names properties from
+uart2?  In rk3588-base.dtsi, uart2 is physically wired to dmac0 channels
+10 and 11, and that hardware connection remains present on ROCK 5B,
+ROCK 5B+, and ROCK 5T.
+
+When UART2 on the GPIO header is repurposed as a non-console serial port
+(for example by overriding console=3D), removing these properties causes
+serial8250_request_dma() to return -ENODEV.  That logs "failed to
+request DMA" and forces PIO instead of working PL330 DMA offload.
+
+This also saves no console DMA setup and still emits "forbid DMA for
+kernel console" on the current tree: dw8250_probe() sets up->dma
+whenever fifosize is non-zero, and serial8250_do_startup() already skips
+serial8250_request_dma() for consoles.  This belongs in the 8250 driver.
+
+[Severity: Low]
+Does this add a duplicate &uart2 override in rk3588-rock-5b-5bp-5t.dtsi?
+This file already defines an &uart2 block earlier (with pinctrl-0,
+pinctrl-names, and status), so any changes to &uart2 should go into the
+existing block rather than splitting it across two blocks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-rock5x-rem=
+ove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de?part=3D1
