@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309357;
-	b=J1CYG4JWQpN0zemmeJoX/N74nGXhjMl3Cix34tUB5yuHS8B7Xy67vcCmpb+K55LaI9m2
-	 f02muMAG1AsedVAcGkdI+h6+85XixTBwjGltzVy6m5P25UfuGjDVtTBFWEfNjOzQtYzZv
-	 QWcRYaojrqCQnHhl5yKuCVrAayIvnVIOuWWdKq1Aedk3qWJ+NVQT/VFaxaugjP6tSDrPg
-	 Kq3xbSYuF7rFQrB6mhUwho83IvgMW+e3BmdTDPcBgzNXR0/AF9Q7BrjK2j7ZqS35kM08e
-	 DqW3lnEaMa0l2+ZeBGMuCwvZ9H03cGLml4cvvTQRAU/jIgloujI1QQy9p5nEOGKjFvA==
+	t=1797309581;
+	b=tkYKmpiUSB4XMtWNcEOaScZKch/qh3bacHNFgrbtHrAI6S0fHdk6FaI2A9cJ8z0KCbC5
+	 9TOfHLb98VVJ+0PF1ymnBmDZpMEzmXwp7eYRurQ9kGzgxD1Q1QZ5sdYkBfb1rNBGGQogi
+	 +0fMyMsuxQ2KfLS+xsx9/Vy1Dhf5/e7R2D/nTli5nIuTRrF5uD6SbS0XRKgsE6oPXywjv
+	 5lqksS7npJVnVRtEBLOlVe+G8q83ZFIE7ntFGv4zpZXOx+KoggWM/tdyVH7W26XIstxGT
+	 6YN+M2zTdX5sTgvlnrqOIBEZTPwHEpwjI758DD7iUX0fXo9YjFnWhWYetAOFj2oCaag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309357;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K6Rhm800YNAfJ+9nqrR37u75/ytXVunEACt94RysDwM=;
-	b=DeC/rdPkbQEgIoVdTOu5T1p5Cm7vU7kZ+Mxje5C8m9DbatSHQ9uWfe1Ih3T6EFYMuNDm
-	 wxF8DzRCCd53yOx8fJ2hjBk0EcA5hA6oFz1OTHoNd6jT7lWpVwUncm99pnk39rAN/XEJe
-	 hoaocvK67XTgpZVjjx+sjBJ6r+cwbyhG8YbC+kpGs2Iy7tBF1UoG0iMcz0H5G50j5lIrq
-	 6pUs7hSbsnXKVadq/kqYC97c3Tc27rjdWxvdwFok8z2sZTwYe/JgwJVBXXLtBgVu8YLEP
-	 vlxOVTaGiLuUDLW/9PjiSyN/X2serKViRopq5yoTnX7AZcJUeYJJFUcTMVAagkKaiIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fQibUNP1lUrTzODMavZGojOraPC+JvT/PtYIL6BqfRs=;
+	b=oQtp9GRm25rT1TOU9sJGxdoXk2WY/bLIyhI9PZsR5h7oI1kf+n2ltri86JH2VITnI7QW
+	 oqI548pwiR6sb1BTzbGG7npouRVGPcMDj+PpxOtDf8OFcyRlySzjrKECkgt3sIP0H0SrJ
+	 11lXwqiK+4N+Q4+8Mynv29kYysqzM3JT2qabaK9BNksBQnlSynk9eQEIyx4akEK8vCdWl
+	 rSu8ShIJ8Qo1KjF+kFyUEo3BG+9dPPIOrJlMkHJAtoIU7+/MHaylLkvHLrtzgbJAaZR7N
+	 lf5VrAXGmpkY7sTLFBPo3rIjYOT0b/hMmESUemwZl/DXLsvTjAVwLUXbj1u4FezdNRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+mtsKpH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN4LdgLy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBBE606A31D;
-	Tue, 15 Dec 2026 04:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BEC606A31D;
+	Tue, 15 Dec 2026 04:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+mtsKpH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CDD11F00936;
-	Tue, 15 Dec 2026 04:35:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN4LdgLy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239C71F00936;
+	Tue, 15 Dec 2026 04:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309356;
-	bh=K6Rhm800YNAfJ+9nqrR37u75/ytXVunEACt94RysDwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f+mtsKpHsu7OqZtoQW/V+MMipQhB3MdoL/36/JROiK8W6xvMfuqA3cYfFYWWNUHDS
-	 z7aHpYh+7beIz0IgzB3LodQTsd0+W1320mss5+iDqKK88swbjm2wAw8mWJWwne7xxl
-	 7EPqH1SqvvT4nEljMbG5h9kyZjrFYy72LHZn0PmuAfFpCwQBIM/UulUllqQq76tU/q
-	 tRBVzKKJZJcMLGmQq+nEEayAlx2Ikf7cTxAxuuKwD+nNdz3E4ZYTox190QGIehI9mu
-	 5Gy1Zq92TWJ43MvWJx6S1pqvHqP4PtMI/jwEBOudO/GXOgejvQ+nWa0gZQxTrPH7rg
-	 9PXHlo8fLAifg==
-Message-ID: <sashiko-outbox-269985@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/6] Input: touchscreen: add LG SW42902 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abdur Rofik" <rofikcoga@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215042726.73674-6-rofikcoga@gmail.com>
-References: <20261215042726.73674-1-rofikcoga@gmail.com>
- <20261215042726.73674-6-rofikcoga@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797309581;
+	bh=fQibUNP1lUrTzODMavZGojOraPC+JvT/PtYIL6BqfRs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JN4LdgLytNxTn8ydbi+VIq2DNrkNGmYywXwxgXcmT/gYobH0jqcxcJ9ImyJNg64Qp
+	 i0cToenjJN7ueRCi1NWDtz2UqFEAbqCA9PMtaBDl2mPKnArhSMFMGWBbZ7xg1VUbZ3
+	 ksvWszswuT0sR2MClTXqtHRQ/IYCsbY/4dxt44LxTbCJOKdDWzIM8m+VpYPj9uC3JX
+	 9UOs9UfWa5nqCAuX4WnfnNOWmgtliWKXroBbf0nbVnGyEYIAmrMYncJGP4Ptm9yYfB
+	 pQn1275S8tbcBQRsNjPGaz6E0K7VwnbM4Of65zWWfJOCoGQSjV1WsISd5BCsybf2ur
+	 ab44cb/YKnJng==
+Date: Tue, 15 Dec 2026 05:39:37 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jonas Jelonek <jonas@jonasjelonek.de>
+Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/5] dt-bindings: i2c: realtek,rtl9301-i2c: add support
+ for RTL9330 family
+Message-ID: <20261215-hallowed-tactful-basilisk-94d9df@quoll>
+References: <20261214103439.870334-1-jonas@jonasjelonek.de>
+ <20261214103439.870334-5-jonas@jonasjelonek.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,46 +60,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 04:35:56 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214103439.870334-5-jonas@jonasjelonek.de>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Input: touchscreen: TOUCHSCREEN_SW42902 Kconfig omits
-  COMPILE_TEST
---
+On Mon, Dec 14, 2026 at 10:34:38AM +0000, Jonas Jelonek wrote:
+> +            const: realtek,rtl9330-i2c
+> +    then:
+> +      allOf:
+> +        - $ref: /schemas/i2c/i2c-controller.yaml#
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: Offset of this master's MST_CTRL_0 register.
+> +              items:
+> +                - enum: [0x1004, 0x1008, 0x100c, 0x1010]
+> +        clock-frequency:
+> +          enum: [50000, 100000, 400000]
+> +          default: 100000
+> +        realtek,scl: false
+> +      patternProperties:
+> +        '^i2c@[0-9ab]$': false
+> +    else:
+> +      patternProperties:
+> +        '^i2c@[0-9ab]$':
+> +          $ref: /schemas/i2c/i2c-controller.yaml
+> +          unevaluatedProperties: false
 
-commit 97f06c6eaba82774accfbc3322928eea5c7c8705
-Author: Abdur Rofik <rofikcoga@gmail.com>
+It seems you are stuffing together completely different devices.
 
-Input: touchscreen: add LG SW42902 support
+>  
+> -    properties:
+> -      reg:
+> -        description: The SDA line number associated with the I2C bus.
+> -        maxItems: 1
+> +          properties:
+> +            reg:
 
-This commit adds an I2C multitouch touchscreen driver for the LG SW42902
-controller, along with its Kconfig, Makefile, and MAINTAINERS entries.
+> +              description: The SDA line number associated with the I2C bus.
+> +              maxItems: 1
+>  
+> -    required:
+> -      - reg
+> +          required:
+> +            - reg
+>  
+> -allOf:
+>    - if:
+>        properties:
+>          compatible:
+> @@ -101,7 +132,7 @@ required:
+>    - compatible
+>    - reg
+>  
+> -additionalProperties: false
+> +unevaluatedProperties: false
+>  
+>  examples:
+>    - |
+> @@ -117,3 +148,23 @@ examples:
+>          #size-cells = <0>;
+>        };
+>      };
+> +  - |
+> +    syscon@2000000 {
+> +      compatible = "syscon", "simple-mfd";
 
-> diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscree=
-n/Kconfig
-> index 9b9ae8ac3f7fd..6a70a20383ffa 100644
-> --- a/drivers/input/touchscreen/Kconfig
-> +++ b/drivers/input/touchscreen/Kconfig
-> @@ -1299,6 +1299,19 @@ config TOUCHSCREEN_SURFACE3_SPI
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called surface3_spi.
-> =20
-> +config TOUCHSCREEN_SW42902
-> +	tristate "LG SW42902 touchscreen"
-> +	depends on I2C
-> +	depends on GPIOLIB
+This is not allowed and testing your DTS would tell you.
 
-[Severity: Low]
-Should this be "depends on GPIOLIB || COMPILE_TEST"?
+Best regards,
+Krzysztof
 
-sw42902.c only uses devm_gpiod_get() and gpiod_set_value_cansleep(), both of
-which have inline stubs in include/linux/gpio/consumer.h when CONFIG_GPIOLIB
-is disabled.  Omitting COMPILE_TEST prevents compile-testing the driver in
-configurations without GPIOLIB, unlike the other GPIOLIB-dependent entries =
-in
-drivers/input/touchscreen/Kconfig.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215042726.7367=
-4-1-rofikcoga@gmail.com?part=3D5
