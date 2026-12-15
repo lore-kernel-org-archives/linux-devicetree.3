@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340956;
-	b=kNuNMwRMsLp913n2xjnAqhS3vdIkMr5xN7QHiPbtrHbJ39sATN5Ati4BXjXTsZGD/kIF
-	 D4HXBm/gr5nhPxUUREcXqLgG0qyEa7BCjhYYVXWwhZ+6hS7keSF9Pl2lSOeE4Kb9nzkgn
-	 fT4DvuEKwP66snezEiWIj7earK/Sq3Fk4QvB1K9SXr3dUXEorhEwtfvLbrqdVcbDDgwMe
-	 BzymGAWMFmVa8tVb4yvcZ3uf8xmaIw9LdfgWQjseYDjKL7Az9rcJU3w7cXUc1KmbC8Z2a
-	 Z45OreuuEflG51RcG476uqMJFUn5XsWxMRODyaxwPsZJa/IopQTNX/RotqMxa4QlNhA==
+	t=1797340958;
+	b=0aM5fYeOoSFzGKsIXS8INw1T6RJl3cqZvisSCwMqdEmGz2Fo7tKlaKlr7xZ7/rokshUf
+	 +XtwqYHrDit8Rf45Zc8UpqA13hirPNs9Wo8DPtxahX0EtytAoqRDkJTV2K0qLk4yIFCsn
+	 N4UOpJegz4I1SHQqSwo/2GTRuNMklTEec/eoFcZC/ed8Mx2v6rZ8eX5yFytLEDHLBMqVq
+	 3Q3Hf8VIVi/RpNO9pYFRVWXtu3JzOYvxIoDvchGJK8KPdzVWiqMpGFOq6a7dD8H3GswTf
+	 be4h9imwBzDWgZVNPLbZW7gvGbXC/kbFbXocBYEJBu7Iu6SEjcrmmOTqUFZKSe2fQHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ykzj8O7bKpvNYiaiQsLHdO3xZ4nT82iKN46jSw/lkfg=;
-	b=uEr9IBIlEE4rzgoOS5dVrQn6Bcq/CU/3eqDnFQiVupoDiJeLmG1k10O/j09wN1cQBHTl
-	 3O1ewKVDsDNM5KE9H19zSsuHZ2O1C94g6wufA53DE+Y11kOKK0UnCPU+xKfLC1xVD/8pG
-	 335yKy98HRHyHfMpGJ/kG4bScCIx4/fsadgogdtBTHcnpGuV4Yy/mzWf2seQ2brG0kqzm
-	 LDb/x2V2RgfzEXRVqfF2cnU1VTd/27B1ja8zLdmX+KkKiZegvqP1lkinSo+Ueo5Ei+vBy
-	 bnDYNBOfno6wgSJf1ljlfRBNdoshaKnAXA1ncN/slHquaB/CtqeCWnmL3+GJEJtTb8Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
+	b=huzC5J+atOkqSW8ptvK4fCuwPP9cgTVGR4jS2I6cvU6BT7Sbp6UDFSKWI4SWOCB2zuNs
+	 YPWnH4IU/CPPkIZLRNwsg6MxhTjgiDNwD+Q1qQPe7JlIaLkqyjPXjm1yZ3TiDphjByLrf
+	 XTZprFex4F8QhbylWOnqRve5TunFg/D8LZfwYyT6KETRMLy+gGyIKfqMF39Dr4zdew9FU
+	 HdIEtGdcF9NJhzUyZ6S5ioDNevslgzIO/29cobxr806asbWR+PRqNcAj5QqK8Dz2QgdhL
+	 uvwXI1qQKVyuiIm+PX2N2rC0Aoux8a+dOdXJc7F6UENjeKOsgCbxWC+aBYASZD4DeDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l8rodQUp;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hLBPdNrV;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270E5606A322
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270E5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794E6606A329
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794E6606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=l8rodQUp
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd65070d3feso464689a12.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:22:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hLBPdNrV
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b58410c467so985353a91.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797340955; x=1797945755; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ykzj8O7bKpvNYiaiQsLHdO3xZ4nT82iKN46jSw/lkfg=;
-        b=l8rodQUpK+60INguI3OX6nehpAByIpMqr2Kcm4wOwdSp96eZel49anMt8lQLT+s7Dk
-         j7esC1AJk6eLPPFi8M/QObR3eXXJnMg68pPt+M3XtYXkHhyvFCxexDVTN7e86LKxG1Ti
-         ywTJFV1RnW3rgqF+KQqJ4gPDdS/hFz89NOjOP6ueGhIXesR/W0znrRWR9Nw0S+D8nUoH
-         3LUXlfgSCwvsGiB1VI/G0NnIHB3n0O6memqUzjU4JWL+yBMH4xftUkJ7cFqBDkUkUON2
-         fFNloox2YzS7HxxXJWTXTrTflm8DmK1DQ7czLqfJFCyy2a1Gdwa2GoY37yMXubt8jG94
-         QhPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340955; x=1797945755;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797340957; x=1797945757; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ykzj8O7bKpvNYiaiQsLHdO3xZ4nT82iKN46jSw/lkfg=;
-        b=mQGNiNxgATkjE9aapKveWdA9NmEEvvw+D5n8EUFEeHx4zYycUXxHPH21crb1uJ6oyn
-         ypNLEGsRhCCY4MQC61tfOu/k1eHZJgg30jI5dHrYchpOGhWrarsImCUp/dPKerkYpSp2
-         rJSezU0tRoxO3HLbb9c+NfvKqJYC4UgCWJupdsa2q3mAKHmCAO0enrtNF7+jectqY6Hs
-         a8plNp8fVq/3J6U9n9B+W7yEA2TfHnhW55X9G5/Uj5yEVT2zpaoVmcrr5YoNtvFPJ4ba
-         XW0ImcdR7k9n8RBvyJScDV9c2O1CokyEofEjVoMqcl15tQiXTOw6pAaY6WYSIgF3+B0A
-         FkPA==
-X-Forwarded-Encrypted: i=1; AL+hErEM/CwD1Rf69GoQwdpbgCAx/he1wO+sXwzR8pHXnILBqCZH76AVv2ktOGZnTnb8YmeYTzoh/ynfACxh@vger.kernel.org
-X-Gm-Message-State: AB4q+uH06a1OphgONiaktKrBYOAmcayzLpFpB/yo4DCBkT9YdQcFoDaz
-	hURENzqUvCsPRetwP28y8zkhyiSJL04MpTv4s3G4npIGL/KaJge7O2MrBfk6xUvfw2ZyjiAd9Q+
-	mgThcT0GXJgyEx+hhdHM8hg==
-X-Received: from pgvc25.prod.google.com ([2002:a65:6199:0:b0:ce1:cd5c:2b87])
+        bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
+        b=hLBPdNrVbJi2QnPNISQ75P0VCC9TzucjVd0Zk/8WR2KY1WJBskD/LfHX4H+vMeQvcd
+         g9Hesrl3XZyI5hDKVHGO6/9l4eXBV2CweJgohC9Be2nAJeb0dnESjojA3/jw+crHvQTS
+         mEa3v8WUN8onIwskfZN/tzzwg+XYu/d7QLYXQUJ6lmE1Ny1RK69qtfQxWTgRaGSvIBkI
+         vykK4GwtLIuZgf7rsfTRUUKGch2rz09t/DQPsNkxMkHGJorvQ9geDeQroFfny3lvGx+L
+         g3pfygSThf7f+ZoAqmwkbbwsLaLEJduBdHnAJRkph0IVUo6u5nKoDtpviXQJX9j2wtN0
+         8BCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797340957; x=1797945757;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JpHU9Uot7FP81ah8BZ4cjm+vwJcgyzPIOwDfapgUMxQ=;
+        b=Z84JOHbz2Xd5++RBBjLEKhMFBqjDTeRjZUoT347kiXFcAf0Y/70LR5igEQ9VBJF1XK
+         aqY3e8SdsQOYjepbuQSDbrc898UMzHWoYBD4bs11B/G/BsJKSaRqd9pkDu7LCFEDVVxW
+         Sttw8/MohVVJLQF3nTLaRFp9njlfvyYmAsscY/DJSA2mPKYv6Xb0r3BK4h1oslVpWbJw
+         5qzHh5UZI3jC5n7TZFmtSBrg1gtqBEoYoJrfsqj45miVOUuz9Lw/z75dSQKrGonRhCUa
+         z6wHyjQohoTAzhPYORxqmILaWPMijIVPciew0MgBxJceE5dfwBytJO4Kn9msKbQAEVv3
+         QUjg==
+X-Forwarded-Encrypted: i=1; AL+hErH19KusjJtWCv3s1QHkWA1PBdpXXOyRL565PmqkF5avf9EhTDit5N/W4dKiV+Tt40qpZcLVHORgT+1v@vger.kernel.org
+X-Gm-Message-State: AB4q+uECOdv7n2oGQC74BYkgOVIdxJKkDLrLggNtnhoO8j6Ve33NqfUZ
+	p1fk6/gHyIr8oxWBW7vhry/+HaIFSpn2LAStHzEo6zIZvs2+s1TjFXH72+cjkpJ50CsBXjofH7j
+	3he+jfKEzESX1BUaEjA8Qrg==
+X-Received: from pjbhi4.prod.google.com ([2002:a17:90b:30c4:b0:3b4:119b:5833])
  (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:4309:b0:3e2:28f0:b360 with SMTP id adf61e73a8af0-426df0d17f9mr1809441637.0.1797340955116;
- Tue, 15 Dec 2026 05:22:35 -0800 (PST)
-Date: Tue, 15 Dec 2026 13:22:30 +0000
+ 2002:a17:90b:5185:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b8e9d2cc65mr9162904a91.9.1797340956727;
+ Tue, 15 Dec 2026 05:22:36 -0800 (PST)
+Date: Tue, 15 Dec 2026 13:22:31 +0000
+In-Reply-To: <20261215132233.3017967-1-ericchancf@google.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261215132233.3017967-1-ericchancf@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215132233.3017967-1-ericchancf@google.com>
-Subject: [PATCH v2 0/3] coresight: tmc: Add Embedded Trace Streamer (ETS) support
+Message-ID: <20261215132233.3017967-2-ericchancf@google.com>
+Subject: [PATCH v2 1/3] dt-bindings: arm: coresight-tmc: Document ETS configuration
 From: Eric Chan <ericchancf@google.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
 	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Rob Herring <robh@kernel.org>, 
@@ -89,52 +93,32 @@ Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
 	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series adds support for the Embedded Trace Streamer (ETS)
-configuration of the Arm CoreSight Trace Memory Controller (TMC,
-DEVID[7:6] = 0b11).
+Document the Embedded Trace Streamer (ETS) configuration alongside ETB,
+ETF, and ETR in the Arm CoreSight TMC binding description. Like the
+other TMC configurations, ETS uses the existing arm,coresight-tmc
+compatible and is discovered from DEVID at probe time.
 
-Unlike ETB, ETF, and ETR, ETS has no internal SRAM or system memory
-buffer; it formats incoming ATB trace data and streams it directly to an
-external output port (such as a USB trace bridge).
+Signed-off-by: Eric Chan <ericchancf@google.com>
+---
+ Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-- Patch 1 documents the ETS configuration in the existing
-  arm,coresight-tmc DT binding (no schema change).
-- Patch 2 extracts the common TMC sink enable sequence (TMC_FFCR,
-  TMC_TRG, tmc_enable_hw()) into tmc_enable_hw_sink() in
-  coresight-tmc-core.c.
-- Patch 3 adds ETS sink support in coresight-tmc (sysfs mode, no
-  miscdev, omitting buffer_size) using tmc_enable_hw_sink().
-
-Changes in v2 (thanks to James Clark for the review):
-- Extract the common TMC_FFCR / TMC_TRG / tmc_enable_hw() sequence from
-  ETB, ETR, and ETS into tmc_enable_hw_sink() in coresight-tmc-core.c
-  (new Patch 2/3).
-- Use guard()/scoped_guard(raw_spinlock_irqsave) in
-  tmc_enable_ets_sink_sysfs() and tmc_disable_ets_sink() to avoid goto
-  and manual unlocks.
-- Fold buffer size and max_burst_size initialization into the existing
-  switch (drvdata->config_type) in __tmc_probe(), and generalize the
-  buffer_size ABI doc description from TMC-ETR to TMC.
-- Keep tmc_shutdown() matching the existing ETR pattern as discussed on v1.
-
-v1: https://lore.kernel.org/all/20261211191316.1122535-1-ericchancf@google.com/
-
-Eric Chan (3):
-  dt-bindings: arm: coresight-tmc: Document ETS configuration
-  coresight: tmc: Extract common sink enable helper
-  coresight: tmc: Add support for Embedded Trace Streamer (ETS)
-
- .../testing/sysfs-bus-coresight-devices-tmc   |   3 +-
- .../bindings/arm/arm,coresight-tmc.yaml       |   5 +-
- drivers/hwtracing/coresight/Makefile          |   2 +-
- .../hwtracing/coresight/coresight-tmc-core.c  |  55 ++++++-
- .../hwtracing/coresight/coresight-tmc-etf.c   |  10 +-
- .../hwtracing/coresight/coresight-tmc-etr.c   |  11 +-
- .../hwtracing/coresight/coresight-tmc-ets.c   | 141 ++++++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc.h   |   6 +
- 8 files changed, 205 insertions(+), 28 deletions(-)
- create mode 100644 drivers/hwtracing/coresight/coresight-tmc-ets.c
-
+diff --git a/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml b/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
+index 9dc096698c65..90946d07d99a 100644
+--- a/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
++++ b/Documentation/devicetree/bindings/arm/arm,coresight-tmc.yaml
+@@ -21,8 +21,9 @@ description: |
+   sink.
+ 
+   Trace Memory Controller is used for Embedded Trace Buffer(ETB), Embedded Trace
+-  FIFO(ETF) and Embedded Trace Router(ETR) configurations. The configuration
+-  mode (ETB, ETF, ETR) is discovered at boot time when the device is probed.
++  FIFO(ETF), Embedded Trace Router(ETR) and Embedded Trace Streamer(ETS)
++  configurations. The configuration mode (ETB, ETF, ETR, ETS) is discovered at
++  boot time when the device is probed.
+ 
+ # Need a custom select here or 'arm,primecell' will match on lots of nodes
+ select:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
