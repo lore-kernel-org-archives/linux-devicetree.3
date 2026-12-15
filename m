@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331616;
-	b=EFzfL01aJ0kWHJPY/BPEs+cCAqvQpLTssrLOc2jq8uOfjOD8EAuhf8N5UNYVGoI3Gc17
-	 yPgMpLYprvbfXBRQz7wegxc7QMqsywcm38JJIA7XEYQTHjcAJYIWiH8c7gGwwc2zpOaWm
-	 TjeOm29wfnO6A1ys6b9XPB9PHvsxjXJL2Ry83QIDv/FalAZ2c3+eRPAhq4xemmuqEeHFr
-	 C/zY8wH8qAUPALCNg2934jwLQ8hjaxa/nPp0xQkl5Hz8OdnPZZKJbClCgpxNcnVPO5A6T
-	 6J2v4RODPJeker6KGOn8xsGR/4gnZ7C7CkHinSIbeJ3ZoUzdc8FSvAEvVf4DgjEYzLQ==
+	t=1797331709;
+	b=xScfTsn2UpH9unI/uVgrH9/cVuLsa5AP23mR/REwv18M9tth17CVFxH+V4ozKeD13Qov
+	 cJwSXsN5xcYPrWpwFVae8CoYGqhlWtegu5oE8y4zRXJ8TYxBVe/cTUmBzRz1UBCQjUHQl
+	 Owy4jyeQBAiL9Og79rUIxtZ4nJehhVL1bT0u61NZkYBxz8L3yy43vH1az5f+S3ihz6htY
+	 Kbr0s9WgpJx/3yKIvP6Flg0JMldFSpUTMpVResdneHXNXHbukRR0BO8IX1m9aASnmL6iq
+	 A3ivzKokFs0/3eYsrDSguyyo3bYUdUhrC6dmXs+NFJG95wFXU6yPYGlt+vR6Jn4qahQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-	b=NpvmN2j2E+u5Q5e3fTOZdHCv9xNCBmG3BjWHQIPs/qoasigdRUtqy212J98av6nbBXxE
-	 qbo/pYtLsofRxMDMvfV5nykeTnDRfiMT9EkfgWILnjPGnsiK/vOsgE6o/JTBpBrzg4yGu
-	 7v2/dS6p1hV5ub0gNsMxyA5P0+9dvPN8AkFsxekopOuTOa2Z5jhGgAQFRxTsXbLomKCbv
-	 R2b+04J/wyqZkdWLuOJi0z5SeO6gRYNA+arhqZvJi/in3rwTD1Ny7nyUO+GCSB22+aTfb
-	 gPz2jppjY/0INT/hmKJKZilxxWMumvvkCxbE9nldX3Y/XZzLKAod9e2IV7GWNebkPKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331709;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=huRrg2WiBjJj5GcYAdU82fLaUXhKxypreyZ9C5jZqdA=;
+	b=or0c50HV6T/7lfYH3RlpQzsTbpjOXvIwNb26EK4IawuUwVkUJRkCZJVfZQFsXrMXXTL6
+	 B2Z451ZKLfFQf0gTRAn3vvOVZ+34AagWSegKmWgn5Sdw6BweaEwG9r/vUfriNdONLj1dM
+	 /f9chPvYnr4E01rHU1R1DkTwPW/HFd9WTiWzwEEDVskdpjpoIxakqWIGOZyXRD6wvOokz
+	 UMGuE6B04dXgpRUVDNfeYG/Qxr+4kaWuD8OJp01QCeqDza6cEX0e940jbjDN26+Yy/GJC
+	 OnI2e/Ob5ldt0W4OEjPCHAMj8AeCh2RimfYIkUSV5yz5cXgCyD4OJ3WiYaPfMWQrGrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VqBf3gub;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J+NzOrf/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECBB606A329
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECBB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5265C606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VqBf3gub
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so514999f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:46:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797331614; x=1797936414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-        b=VqBf3gub0QEVsbVf8ciT4l028EeASnMuiygjvdEaBo0ffvON6SLk3sKzippBWOQXyT
-         uaeaOnuDxZmpRyZIgxm5hjMDMbRruRQkLAW1PpYExL2ssdRdUMyhh9ArLNwjukiDw5Gs
-         x92YUkrxSidpYELfRRQpe5zPv88gEqjPC53I5p9Xuo7XstL7VQpQjen3vT76gLuFL9Dk
-         RCI21XLu/MxejVShF1h2v5g0BetXdpiLU2fBAZPjuwe+gtjMtUXH+gwNkABRXcRLTAMs
-         93vKwnFEYzLdopO3sO1ik0iIt3dJuyW97tTjK9CPnLnZLDmlahIaPeOnPSZRdo/50DoP
-         /cuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331614; x=1797936414;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-        b=GmnNzvnSwyXCwo1cnnJ/nyyBw6qijSdbDe56b7fQ76Hze4UgCBsYPLK9LKUb7Ug2d0
-         cLrQE6dvgK+MmtJnpFsiLvgURffQi2/LJLRZ0eCsMhopcVKCp4UPMYgRPUZleSjfYOmO
-         N0E1I7BkaI/kl5F3wiObzqy1UDhzrBYIQ126cSzQq94VgDWkBDbgWo8DkMOG7DKixBYK
-         9hJkwmzOwrxK9NYHbkwpVYJn7QJ8BQk737fruk5QQmlzQYzmAgQx9eHEMUkoyCbRaF6L
-         UKUrHqWjGgYuKONrCnH2qzvkJo7QNw5WqvE/6CSp/FFZuQK1FOvOc+72UHLBgiz/pq/M
-         m3Eg==
-X-Forwarded-Encrypted: i=1; AL+hErGM5q0T7JP+Rjguodk4GI/ycwaIVJ3zZ5Djt7YDR38IiPbGVWD3POUWN09dniotcPWuDd+GgrT8JKtF@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtPJ+6Gank9csitSoE2vX9idRahQJKdbJsLD+mSa3LMo5iWOGg
-	GB4VarDGoMbHyHday4y511zM9zZtM9+x/dsxl+HiBSG5rwt/DDaJz1zreXMw3pnP8ls=
-X-Gm-Gg: AZFdTZeciMkU11xWbl9k+Np2QGAMvBlgqCGIhqseipX22U0TDnGNmN9W1MFrdl2dthR
-	8J2M9ICs6qx8tUOVeIyGHkhpuzmB2OY50gDT5ZxfSChNtX8Ynop3LjWjCjc3ARMXXS1fGpmFXOP
-	dPr4RJBux8asum8Dc7S1xnMZYiBgeTy1ewKV+3gZTtPCQxAMXUB74N9SmtK053COX8GXQGjrhrv
-	TpjXBFxCyzq8Ru7S8S+1VELygRJRfzbodfRQDM41O+Pl4HWs+D9uBHUaxmYZT1HOJTXtg5GHPPF
-	BzKi7Zqf0pSTsQtel4Jkcqh+EeXiFfQVOqglWpoOIRWuFPr4RuolmUIUQdJamOqKeMOICrOLiAN
-	D9RJUEXSUr4ODwSjGA55SUCf294LIOY3VFyfo0XSe3U0h2oreqdc3hCaRiWFq5x5HeVlr9Z+Pjw
-	SUAAPJdM8/8FQzdBkZ33/K7YO80vqh9VlbXB0KLH5I3k/tFzZNfVTDGGqHqUGUBj0DZYPZ2Fsfp
-	iqY2s+yfY998P9vxJLMzI8Av6kFnLsFbUWfQC2fUINEj9bV8TbMPuQMoO4JqNufRy0/zVZUVRIE
-	eFJPIYv6AG6jexmTRP4=
-X-Received: by 2002:a05:6000:1a86:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4e92468c6d9mr2817494f8f.31.1797331612235;
-        Tue, 15 Dec 2026 02:46:52 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b65sm2884349f8f.12.2026.12.15.02.46.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:46:51 -0800 (PST)
-Message-ID: <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-Date: Tue, 15 Dec 2026 10:46:50 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+NzOrf/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0486F1F01564;
+	Tue, 15 Dec 2026 10:48:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331709;
+	bh=huRrg2WiBjJj5GcYAdU82fLaUXhKxypreyZ9C5jZqdA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J+NzOrf/bxY4Ban0WKDxL1FBGNbSgXhTBMSyzs3IPmyB7GFvqKU0xQGC/4Or0VLdU
+	 eyfupMA9WGfXWR/jth0lmepFcFWft5M6SnnrxvdA4ODpKXHjS/ErzlumWl8BPbxAKB
+	 TPETorbe8jPBejKAB21V+YgxOPFV5voBTVb2pCcQmdUHqF10p56aJNFl9bUtXf412S
+	 +zwvnrlx1EaERRFGaVf7mh2NRShDDEvB/pwu15nTU2YCoUk32umE5Sir/tVUpFpDgX
+	 1sVpk/g9kAXKvoMlGietUaHvteJz2RdRX324b1hsw0ly/QSKZUsMpJGygP1Sa/7MQz
+	 WllzkmINzwXaw==
+Message-ID: <sashiko-outbox-270421@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: glymur: Fix PDC extended SPI mapping
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Troels Vognbjerg" <hekatombe@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
+References: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,79 +59,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-To: Eric Chan <ericchancf@google.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>,
- Mike Leach <mike.leach@arm.com>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com>
- <sashiko-outbox-264408@kernel.org>
- <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 10:48:28 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: qcom: glymur: shifting PDC ESPI base breaks DT ABI
+  compatibility
+--
 
+commit 1c5b08f7e6578f9a83b67ef121234091b74f792b
+Author: Troels Vognbjerg <hekatombe@gmail.com>
 
-On 12/12/2026 04:00, Eric Chan wrote:
-> On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
->> [Severity: Medium]
->> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
->> ETS device twice during kexec?
->>
->> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
->> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
->> kexec, device_shutdown() runs before machine_shutdown() offlines
->> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->>
->> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
->> csdev->mode were already CS_MODE_DISABLED.  The second
->> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
->> claim tag") in coresight_disclaim_device_unlocked().
->>
->> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
->> the hardware disable in tmc_disable_ets_sink() when already disabled
->> would avoid the double disclaim.
-> 
-> Hi Suzuki, Leo, James,
-> 
-> I verified this Sashiko report and it is a real issue during arm64
-> kexec: device_shutdown() -> tmc_shutdown() runs before
-> machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
-> 
-> Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
-> tmc_shutdown() (skipping the second hardware disable in
-> tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
-> concurrent enables on still-online CPUs cannot re-enable the sink after
-> tmc_shutdown().
-> 
-> While auditing this path, I noticed ETR appears to have the same
-> pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
-> re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
-> mode) after tmc_etr_disable_hw() has already disclaimed the device and
-> cleared drvdata->etr_buf.
-> 
-> Would you prefer that I:
-> 1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
->     for ETS) and send a separate fix patch for ETR, or
-> 2. Include the ETR shutdown fix as a preceding patch in v2?
-> 
-> Thanks,
-> Eric
+arm64: dts: qcom: glymur: Fix PDC extended SPI mapping
 
-I think because this is a pre-existing issue and it only happens when 
-kexec is used while a session is also active, it's not necessary to fix now.
+This commit updates the extended SPI base in glymur.dtsi's qcom,pdc-ranges
+from 4104 to 4136.
 
-I wouldn't even fix the shutdown path for ETS, I'd just use the same 
-pattern as ETR and then both can be fixed at the same time later.
+> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/q=
+com/glymur.dtsi
+> index 2e347c7e8f432..6e19447ea5763 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+> @@ -6099,7 +6099,7 @@ pdc: interrupt-controller@b220000 {
+>  					  <130 717 12>,
+>  					  <142 251 5>,
+>  					  <147 796 16>,
+> -					  <171 4104 36>;
+> +					  <171 4136 36>;
+>  			#interrupt-cells =3D <2>;
+>  			interrupt-parent =3D <&intc>;
+>  			interrupt-controller;
 
+[Severity: High]
+Does changing the ESPI base from 4104 to 4136 in qcom,pdc-ranges break
+Devicetree ABI compatibility in both directions?
+
+Qualcomm DTS files encode qcom,pdc-ranges as INTID - 32 because
+qcom_pdc_alloc() passed GIC_SPI and gic_irq_domain_translate() added 32.
+Commit d793f5346645 ("irqchip/qcom-pdc: Handle ESPIs in qcom,pdc-ranges")
+dropped that +32 offset for GIC_ESPI, shifting ESPI PDC pins down by 32.
+
+Compensating in glymur.dtsi leaves existing DTBs with 4104 broken on
+newer kernels.  Booting a DTB with 4136 on a kernel predating that commit
+shifts all 36 ESPI-backed PDC pins up by 32 into INTIDs 4168..4203,
+colliding with gpi_dma0 (GIC_ESPI 76..91).
+
+It also mixes INTID - 32 for SPI entries with raw INTID for ESPI entries
+in qcom,pdc-ranges, and leaves kalambo.dtsi broken.  Fixing the offset in
+drivers/irqchip/qcom-pdc.c:qcom_pdc_alloc() instead, by adding 32 before
+comparing against 4096, would preserve DT ABI compatibility for all boards.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-glymur-esp=
+i-fix-v1-1-a2681f511ba4@gmail.com?part=3D1
