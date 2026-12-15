@@ -1,140 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797342796;
-	b=EbYJ5zyhEKzZRumtsbW76Pnoe6pyGgagDMOr/zQgLBFNcrTruNPIjAT+0DcxDAVIrNOB
-	 3u8wui1oy/qvD0im7EZVS0be4Cn8Wf+j/hXu51DsEPor87iC1y5gQ75C9Jo/czfF6oT5Y
-	 MrqAhugvBOnoT7aim29m7/x4JpJCSlfD05gKqrX6M9A6tTaDmJUplG9lD7SGQUCKgujar
-	 w1KGXdSMFEm+3UkQqUHYEQiXxEVmY0fA1n190ib8QWtJc2uXopUTHm0EZx2UM40prmtXH
-	 6teLvrXHZruYoFdbsqoNV8zxBBVd75GC/E71kSelp6XacbodTASYXQf/dHto+58cUTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342796;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+OTenZrkfC7cV/8ww0sYFyEeWLpvH9IhTmlZBATQW6c=;
-	b=tCrq4uWOlbl/8Bw9f9bUDwXV9o2tx9w8NejRHCrQhlnC+LzKQkDvFEBF+L3NKWZvzBoA
-	 2+z3RC466GKO7OMic1nT59TxwiIhPQmLEa800AxBoj5n3eWKAW3e4eW4BbjegKMuEVF4P
-	 VNVHd2KGSiluC4GJadZx5on779VP8qKTGxuTq73MSA3RaCfBhkJBGC3/N4n/hQk88EnOI
-	 yH83bJC309AXupk+18bOzMP78bMksvlv2DZdhijVmrVVvCbiMmzPvhcL8sICuEJ/pWeCt
-	 BcN9L4fowS9jzVQRKSW13ATEMAGup4FsMNoEbso+jAX8b88uqN7GPAfLLG6FDBl83aQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=m+qB7W1c;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQbShHM0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797342816;
+	b=mdGUDsznNSC6Je6hlj2LbbZYWqnZjiTCxncZ7AsABzBKCvnIFGQZaamoDeeuOFwHPN+1
+	 g/XCVCf2yqMRPqNhoY/1Sou3b1XFim1B1XF/kEK4RRdEq9xBTaw0iFak3q7wFcrwyh2/F
+	 GfuelRq6hVk1LVvq74EA1v8Vi20hTFd12pmTtiH/hTwDilrHfLN7I5k8ru7HUwbWcZ4sl
+	 i/0UwwGN15IxkaaaxYbiY+EYQvDWIBSa7V97Z5Vp4wP0HpH0tHqxs9W+07bFcyZz/GLUd
+	 sELwZjFjsI9D+ob4XnBZ4azkvtvc/vO5+WioZJwUXhNkA98tl9PEYt8od2Ufwgg4PgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342816;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DMhTu33tw1D7pRdBMBlADIGgQfHTQz3vMpJ4OsjBQvM=;
+	b=s6jpmxMnm73/aF553ZmdVH302Y36kiIOcpiNpwJjHYLylo4BblftX+C2SgwZwZcjfLVN
+	 pkFbnnbdkS4XxBU2qFJpn1dmrGCQ+EQqQeDJL0XejsuKQiFjjvubRgRn+kZc35300xP/8
+	 v8FEorODt1vCGb/zqfTHThsYW95msbU8tk3fSnwJEOM4NvCbsI8zKUai7VlP5dCCi4w95
+	 sm0yOQQzgk5N/SzAgfv7sEh+AsL0H4GKrOSGbbzji7HTExZSleicqE2BEmu1XgcEKgAmz
+	 WK5vScx6urM5YqTue9dSkkK2jhivX3tRlUXP768BPJVCgA+55LF/MQ09uau3ex4T00Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM7s+KEE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC22606A31D;
-	Tue, 15 Dec 2026 13:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC22606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEB2606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=m+qB7W1c;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQbShHM0
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1RSx760990;
-	Tue, 15 Dec 2026 07:53:10 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=+OTenZrkfC7cV/8ww0sYFyEeWLpvH9IhTmlZBATQW
-	6c=; b=m+qB7W1crxIQO1v7sDG/xYdLEuuXE9S6YCoOC454kbtiAoDU4WsBzdTBt
-	t73/F7kZE1V/WNT7fmxxr23BmFkRqKzF5U+eVSrvpjZ3fMi5TehyCITIIDyiAa59
-	S18+5q/+ETV/Xr5yWsUxxzkFghhwZuaE0MPUYDv9+aM2uYxeOESM2cHEWJ/Uyi6Q
-	QNe1IpbxZBpTRXCVo/VdrjpzUu3cGuZW52hWIkLo18psicbUojp9IJUvFRbPE1wm
-	p0xbtw46e8cDeAtwtE/YvyXglqL1efyLP6g9IPoV08haDYO+xoS0Uvm0WVxonoaM
-	4rnaAHemaxsIrz+V5emanpBN73H4g==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010021.outbound.protection.outlook.com [52.101.46.21])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jjyr7t8da-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 07:53:10 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FVReOnK3IfIg3cAtJUlZGRYvdyZuW+UQPFN1nh+s5lZB9Wc+zL5S0JtlfU//iitT05v/EUhvRhNX4A4pDwM2XTxFrGpKDUD103RrN9aN4uP6tQ4W5+sDJZx7QERZ3veCo3KikJJ06ruWMxsIE7qt55+h3sJVkx0+lUJXL3x2izGoApdPdZYMjsXZ2bzMBkDpnkun9VNjrQimdUGTiYwzqrY9bcsfzj+09uDKxDY2COKJf1hmAEc+gv5Ve0/tnY9MbnD+E3JM5NHv6S1cLIHLC4z0RHre6GdbmjAOKsRwQB/+tIh0qjBqANqNVf9NJ84irpwVPHI3WlGrIPIgjlGu4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+OTenZrkfC7cV/8ww0sYFyEeWLpvH9IhTmlZBATQW6c=;
- b=RGH7JOCGiYv6ZVTQWnOmLARiymbHdA2V+pJZlm28xpnNUmaDkFRpQ2HXkWzd7iTySBn9ae6M+Iij5IVI2XRsVEZQ05CReU+8T2lxUksukx4qgKtf8HB7MaEKq7DKQ4TfaO9+JoJ45QmyfpVBd4JlB3/LxSWYtphX7XQbwvjFyXOFzgQffuYIOQzIuD/BOwPmYhdv/Trre9WijZ9941vsX9D4kYN/lR5F79vJ+9kRQSfSb9y50+jEOenF+jxFdEPuTOuC8dbkN4rklp/2snnkeirnQlExp1KRZ0XlcwAX7ufw3g3bFJmnbkvMn2+QZLpXMHKhBrM+mAZ+ZWNgQFn0vg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+OTenZrkfC7cV/8ww0sYFyEeWLpvH9IhTmlZBATQW6c=;
- b=eQbShHM0K8vmudV/Q1E+hrEDtTDpWb1lvY964SaRlRD7/5XlSWIVSLEgeBtym34irAYO78PurbXusq3x2yCROr1LmRfx39ojowOtmXlqE/Un4gbmqhnJlfGmRWX8PE0Y3auVpJr3Qb5aqiK13paxxzaYhSGJJnj28C0fEc7XSts=
-Received: from BY3PR05CA0048.namprd05.prod.outlook.com (2603:10b6:a03:39b::23)
- by SN4PR10MB5797.namprd10.prod.outlook.com (2603:10b6:806:204::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 13:53:02 +0000
-Received: from MW1PEPF0001888D.namprd03.prod.outlook.com
- (2603:10b6:a03:39b:cafe::51) by BY3PR05CA0048.outlook.office365.com
- (2603:10b6:a03:39b::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Tue, 15
- Dec 2026 13:53:02 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- MW1PEPF0001888D.mail.protection.outlook.com (10.167.249.164) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 13:53:00 +0000
-Received: from DFLE204.ent.ti.com (10.64.6.62) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
- 2026 07:52:08 -0600
-Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE204.ent.ti.com
- (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 15 Dec
- 2026 07:52:08 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE210.ent.ti.com
- (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 15 Dec 2026 07:52:08 -0600
-Received: from moteen-ubuntu-desk.dhcp.ti.com (moteen-ubuntu-desk.dhcp.ti.com [10.24.50.20])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BFDplQp2482685;
-	Tue, 15 Dec 2026 07:52:03 -0600
-From: Moteen Shah <m-shah@ti.com>
-To: <conor+dt@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-        <nm@ti.com>, <ssantosh@kernel.org>
-CC: <u-kumar1@ti.com>, <gehariprasath@ti.com>, <m-shah@ti.com>,
-        <vigneshr@ti.com>, <afd@ti.com>, <a-limaye@ti.com>,
-        <y-abhilashchandra@ti.com>, <johan@kernel.org>, <kees@kernel.org>,
-        <jm@ti.com>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH v5 3/4] soc: ti: k3-socinfo: Export SoC registration helper
-Date: Tue, 15 Dec 2026 19:21:46 +0530
-Message-ID: <20261215135147.1094419-4-m-shah@ti.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215135147.1094419-1-m-shah@ti.com>
-References: <20261215135147.1094419-1-m-shah@ti.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EM7s+KEE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5701F00936;
+	Tue, 15 Dec 2026 13:53:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342816;
+	bh=DMhTu33tw1D7pRdBMBlADIGgQfHTQz3vMpJ4OsjBQvM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EM7s+KEEjj/ex0F3ndinh/nfZsm7G+SUtkesP4QXA8yp6huKz6wJPShWeo6HaQeyZ
+	 ujnJKixBB7lqlRl6tlVRlsugqYin+A0uwJmK++XzPBQTwrE5ecS7oZwHSxEyveyjyM
+	 YzjZFJJwYBmB9fzhXPzHzjxWdP0gu8BZAz19XE8DvUgR2y5/x+KsMnj9TvYkF/6BWz
+	 gpHswBVbbP3zhSHR6n4d2swQkt+ciMJLz7uh3cUGs6htWiAYk+BU4v5LbfLbA78EZV
+	 iYT6mlKZ10CRXqDgDQ7HH3GwHNVzdDmXRCRCJF62rgzwlPxAlC0Q+ZK3k5nLO94+eg
+	 gBaVQAQylAAYA==
+Message-ID: <sashiko-outbox-270729@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 11/23] media: mali-c720: Add video capture nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-11-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-11-b8bde344bd84@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -144,226 +60,275 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW1PEPF0001888D:EE_|SN4PR10MB5797:EE_
-X-MS-Office365-Filtering-Correlation-Id: b887e91f-09a7-4e4f-08d0-08df5ab2bb83
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|82310400026|36860700016|1800799024|261021121427099003|261021123027099003|261026140227099003|261022113327099003|261022105027099003|261009221227099003|261009223027099003|3023799007|261026121527099003|18002099003|22082099003|56012099006|261028144727099003|261102130727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	gMOqVKw+RBNzQIZMbRxX2loCDYX12NZlD8Nbjhq85jJrSivmmcV7PX7ndNSabkwree9+M6yRWmM14LNVvuH+X5JaZUrWi+yL0/q3pZ+6cNGjU4EuJKVjC+SxlJWw1JvQNO3/ZC142/lEnjKU7l9RbencSFOk90cAdX3e/fs5VI4hKqsGe3VhukvOcSyWuiiDQHLU99gVQasMYtZeOVDAef4+7XjA/6UQ6nL/ZZZAR8fcYd+hiMyD8ynkbOnazG7mSWik6W1NSiFFCNGJcllDXqeSRVZ0k9zYjVNWu+DJut7LByxbjybuW4Nk0xtIXb96XlmGnakus1Icnlm4I88qh3q8eFTpEVXNiiWqanABD+4T7i4wWOAnEtliOT0bmHphZ0EeSSBusxBTuDy/OpBJnJ/v2/OJW624bTBiBQkoTsd76dVQRpJAcImE8kBH/qtkv8ZA2oqA6sQYpEVH2yYkHjQg0r0J6cYixKWpRsAoycjDBlZKJshjVvmnBZZ/B0MmukXxDa0HKQEoxW+y/c2WxYq1KTpUo5hHXcaFniUN3GLqnt8jr5qV4qm2DupS56df6FyrDpYne/tn1DzIWM58TE0XCwNFzRsfDo0BuxWkpHaPIAEgjspqSnJVYLU0FlWnl7oNo+7gPA7GD+7TMsDbUw==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(36860700016)(1800799024)(261021121427099003)(261021123027099003)(261026140227099003)(261022113327099003)(261022105027099003)(261009221227099003)(261009223027099003)(3023799007)(261026121527099003)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102130727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	2jkiSo23Z2ElwpESim5loVoDWYnJRQsAx4ngo7WQ4XXMEoMbrJxJv0peFfNesjnarZthdaqtAptirueMok+bZXfD+ZiBbnm7H7ZClY9BJ5wMUNfWKkw/cV6Med/57D2rGvk6aGDjy+PahNdXKap2dUrgor6vCzWvw/TXFbkRXi/8YBXxxwp9BpHsHFKwdxxBK0VS6zvhJlrGhikghq76lM8x/ofsSNF7IxYZL0x/Yinmn4C/SJAdKnK3TyeK5PyYYTS9DQRcaRyudt0IMMsnqHZqzjFyccDIQb3f9WrEl1T7GcNKdRV1mNjDCTyw7qlsxZ7cV7WGPGfLnIn4qePDqkoVrtAH+DO5anQU2mm/wocDvIbjjJC++KhG5m0a+r2r6uZRaFf4IMEXIAKQUPCBnufFL1Eun9stP0Erc9T8cS9y3i0xwoA8s3AyEYzEfFoc
-X-Exchange-RoutingPolicyChecked:
-	FzuaE1trsMVUZ/YOipDl9Somw21xElVHJZW31HPoVA2FSbYb3gFY/qt54zeDGtkqPeSATwAzjk91UWU8bHZALbujRn0ERL7FW3EyykfXHbtYwdKq8w/axfTtj6dzzz0qw8KEuKtkPYP3caxY2QLWVs9BL/bb4fT1FTGBuOoBqqTkM4FHMgqHg72/H9nRXESNTHTwEI3suHdlyzeXeUyWUIF95yT0O/JMo6dl1iYgq6N8gW1011Y9//PsbU95CAxyoAc0l72lPMmflFOBuipD/4D95RyCfvP+FABxfY+UuY9xLXeZe3w8BAUXLhOimH1l1qs+qjbdA01KMfxLHRQCQw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 13:53:00.5120
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b887e91f-09a7-4e4f-08d0-08df5ab2bb83
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MW1PEPF0001888D.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR10MB5797
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX5ceIC314PGps
- NzMDaNeQ+QCMVEOG8adfgvahdPV+/TcqQBlmGhQ+gsxQgQQJ7XeDds5idjR+b/aTb4RA+p8pZ2T
- oOIUz0oWE8kPgBs+XyKZRdb0GPIR0Twr/EEEGTCDfkAS/uNLlrvbfrHfQW73cI5OJBq6c6aMYc9
- po1j0Y2sYTv7HJYhe9Lxhk2Ssf314PQif2Kc2QKFxfrLG0ofqgy1bXglRP/2rHlgipdlsM3a+U1
- uV1GzXT9qntanNUk6ey+uyhTUtDGvx6u/Bu3jPk6suO3UcadLCxzA8Sjap2L8PE/YPAHxPMf3Rl
- 3dA6g7F3z2poZgMSo2ZoA32PQriUmzDcSWAtFLOHzVASFKXXzFNH+QnjCiN7i+V+7O6m3/BH3nd
- Evwh6GleIWxq6dD/+al6wMJzCj7ZnHnY2njWp1YW+TlEY8M9QYyn7/PF+2oWza5uj3AnUK0D/hZ
- WmfVsjOMTIZSBDRYSrQ==
-X-Authority-Analysis: v=2.4 cv=ZKNCCn7b c=1 sm=1 tr=0 ts=6b214646 cx=c_pps
- a=ReLZl+GdXdFt35wSL8r9Ug==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
- a=sozttTNsAAAA:8 a=MppJNvndz3xZZ7pgNAYA:9 a=+jEqtf1s3R9VXZ0wqowq2kgwd+I=:19
-X-Proofpoint-GUID: N0SKx0xbtUd2hOvz-AHwhuiAjNN8PS3H
-X-Proofpoint-ORIG-GUID: N0SKx0xbtUd2hOvz-AHwhuiAjNN8PS3H
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX0LZGtCaKsNd1
- atnDyUL504eXnqqZhT2hOOgmy82T2q83lu8AM9UisXquye/0s1AZk2yGKOKTced9YBDheVS3m83
- Cy8anYjKTKOw5DM/+0ow0oPGsGNtpbQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 priorityscore=1501 phishscore=0 suspectscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150055
+Date: Tue, 15 Dec 2026 13:53:35 +0000
 
-The k3-socinfo driver reads the JTAG ID through a dedicated MMIO region and
-then decodes it and registers the SoC device.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] media: mali-c720: mali_c720_try_fmt() leaves pix_mp->flags
+  uncleared
+- [Medium] media: mali-c720: mali_c720_try_fmt() populates plane_fmt[1]
+  with num_planes=3D1
+- [Medium] media: mali-c720: release of buffer pool before q->streaming
+  cleared
+- [Medium] media: mali-c720: race between s_fmt and
+  mali_c720_link_validate()
+- [Medium] media: mali-c720: IRQ-off atomic MMIO polling in
+  cap_dev_buffer_done()
+- [Low] media: mali-c720: mali_c720_vb2_start_streaming() mixes guard()
+  and goto
+- [Low] media: mali-c720: redundant pm_runtime_mark_last_busy() call
+--
 
-Newer TI SoCs like TDA54 use a different path for accessing the JTAG ID
-register, but the decoding of the JTAG ID into the SoC information remains
-the same.
+commit b6aae4d3295a829108f4f21ba9abea97f2693c50
+Author: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Split the decode and registration part out of k3_chipinfo_probe() into
-devm_k3_socinfo_register() and export it, so that other drivers can
-register the SoC device once they have read the JTAG ID through their own
-access path. The registration is managed by the calling device, so callers
-need no unregister counterpart.
+media: mali-c720: Add video capture nodes
 
-Signed-off-by: Moteen Shah <m-shah@ti.com>
----
-Changes since v4:
-- Rename the helper to devm_k3_socinfo_register(), since its registration is
-  managed by the calling device.
+This commit adds RGB and YUV video capture device nodes for the Mali-C720
+FR0 output subdevice and wires per-capture-device buffer completion into
+the context manager.
 
-Changes since v3:
-- Add the missing k3-socinfo public header declaring the helper.
+> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-capture.c b/d=
+rivers/media/platform/arm/mali-c720/mali-c720-capture.c
+> new file mode 100644
+> index 0000000000000..f356c1127f4ed
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-capture.c
 
-Changes since v2:
-- Split out the devm related changes into a new patch (see PATCH 2/4).
+[ ... ]
 
- drivers/soc/ti/k3-socinfo.c       | 70 ++++++++++++++++++++-----------
- include/linux/soc/ti/k3-socinfo.h | 11 +++++
- 2 files changed, 57 insertions(+), 24 deletions(-)
- create mode 100644 include/linux/soc/ti/k3-socinfo.h
+> +static int mali_c720_vb2_start_streaming(struct vb2_queue *q, unsigned i=
+nt count)
+> +{
+> +	struct mali_c720_cap_dev *cap_dev =3D q->drv_priv;
+> +	struct mali_c720 *mali_c720 =3D cap_dev->mali_c720;
+> +	struct mali_c720_context *ctx =3D mali_c720_get_active_context(mali_c72=
+0);
+> +	int ret;
+> +
+> +	guard(mutex)(&mali_c720->device_lock);
+> +
+> +	if (!media_devnode_is_registered(mali_c720->media_dev.devnode)) {
+> +		ret =3D -ENODEV;
+> +		goto err_return_buffers;
+> +	}
 
-diff --git a/drivers/soc/ti/k3-socinfo.c b/drivers/soc/ti/k3-socinfo.c
-index 55580dd7e44e2..3fd925b51fdee 100644
---- a/drivers/soc/ti/k3-socinfo.c
-+++ b/drivers/soc/ti/k3-socinfo.c
-@@ -5,6 +5,8 @@
-  * Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com
-  */
- 
-+#include <linux/device.h>
-+#include <linux/export.h>
- #include <linux/mfd/syscon.h>
- #include <linux/nvmem-consumer.h>
- #include <linux/of.h>
-@@ -12,6 +14,7 @@
- #include <linux/regmap.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
-+#include <linux/soc/ti/k3-socinfo.h>
- #include <linux/string.h>
- #include <linux/sys_soc.h>
- 
-@@ -152,43 +155,32 @@ k3_chipinfo_variant_to_sr(struct device *dev, unsigned int partno,
- 	return -ENODEV;
- }
- 
--static const struct regmap_config k3_chipinfo_regmap_cfg = {
--	.reg_bits = 32,
--	.val_bits = 32,
--	.reg_stride = 4,
--};
--
- static void k3_chipinfo_unregister(void *data)
- {
- 	soc_device_unregister(data);
- }
- 
--static int k3_chipinfo_probe(struct platform_device *pdev)
-+/**
-+ * devm_k3_socinfo_register() - Decode a JTAG ID and register the SoC device
-+ * @dev: device on whose behalf the SoC device is registered
-+ * @jtag_id: raw JTAG ID register value read by the caller
-+ *
-+ * The registration is managed by @dev: the SoC device is unregistered and its
-+ * attributes are released automatically when @dev is unbound, so callers need
-+ * no matching unregister call.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+int devm_k3_socinfo_register(struct device *dev, u32 jtag_id)
- {
--	struct device_node *node = pdev->dev.of_node;
-+	struct device_node *node;
- 	struct soc_device_attribute *soc_dev_attr;
--	struct device *dev = &pdev->dev;
- 	struct soc_device *soc_dev;
--	struct regmap *regmap;
--	void __iomem *base;
- 	u32 partno_id;
- 	u32 variant;
--	u32 jtag_id;
- 	u32 mfg;
- 	int ret;
- 
--	base = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(base))
--		return PTR_ERR(base);
--
--	regmap = devm_regmap_init_mmio(dev, base, &k3_chipinfo_regmap_cfg);
--	if (IS_ERR(regmap))
--		return PTR_ERR(regmap);
--
--	ret = regmap_read(regmap, CTRLMMR_WKUP_JTAGID_REG, &jtag_id);
--	if (ret < 0)
--		return ret;
--
- 	mfg = (jtag_id & CTRLMMR_WKUP_JTAGID_MFG_MASK) >>
- 	       CTRLMMR_WKUP_JTAGID_MFG_SHIFT;
- 
-@@ -237,6 +229,36 @@ static int k3_chipinfo_probe(struct platform_device *pdev)
- 
- 	return 0;
- }
-+EXPORT_SYMBOL_GPL(devm_k3_socinfo_register);
-+
-+static const struct regmap_config k3_chipinfo_regmap_cfg = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+};
-+
-+static int k3_chipinfo_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct regmap *regmap;
-+	void __iomem *base;
-+	u32 jtag_id;
-+	int ret;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	regmap = devm_regmap_init_mmio(dev, base, &k3_chipinfo_regmap_cfg);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	ret = regmap_read(regmap, CTRLMMR_WKUP_JTAGID_REG, &jtag_id);
-+	if (ret < 0)
-+		return ret;
-+
-+	return devm_k3_socinfo_register(dev, jtag_id);
-+}
- 
- static const struct of_device_id k3_chipinfo_of_match[] = {
- 	{ .compatible = "ti,am654-chipid", },
-diff --git a/include/linux/soc/ti/k3-socinfo.h b/include/linux/soc/ti/k3-socinfo.h
-new file mode 100644
-index 0000000000000..fc361639cf697
---- /dev/null
-+++ b/include/linux/soc/ti/k3-socinfo.h
-@@ -0,0 +1,11 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __LINUX_SOC_TI_K3_SOCINFO_H__
-+#define __LINUX_SOC_TI_K3_SOCINFO_H__
-+
-+#include <linux/types.h>
-+
-+struct device;
-+
-+int devm_k3_socinfo_register(struct device *dev, u32 jtag_id);
-+
-+#endif /* __LINUX_SOC_TI_K3_SOCINFO_H__ */
--- 
-2.34.1
+[Severity: Low]
+This isn't a bug, but mali_c720_vb2_start_streaming() mixes guard(mutex)
+with goto-based error unwinding.  The cleanup API convention is to either
+use explicit mutex_lock()/mutex_unlock() with the goto labels or use
+scope-based cleanup consistently within a function.
 
+[ ... ]
+
+> +static void mali_c720_vb2_stop_streaming(struct vb2_queue *q)
+> +{
+> +	struct mali_c720_cap_dev *cap_dev =3D q->drv_priv;
+> +	struct mali_c720 *mali_c720 =3D cap_dev->mali_c720;
+> +	struct mali_c720_context *ctx =3D mali_c720_get_active_context(mali_c72=
+0);
+> +	struct mali_c720_isp *isp =3D &mali_c720->isp;
+> +	struct v4l2_subdev *isp_sd =3D &isp->mdev.sd;
+> +
+> +	guard(mutex)(&mali_c720->device_lock);
+> +
+> +	v4l2_subdev_disable_streams(isp_sd, MALI_C720_ISP_PAD_SOURCE_HV,
+> +				    BIT(0));
+> +	v4l2_subdev_disable_streams(cap_dev->src_sd, cap_dev->src_pad,
+> +				    BIT(0));
+> +	mali_c720_cap_dev_release_buffer_pool(cap_dev);
+> +	mali_c720_cap_dev_return_buffers(cap_dev, VB2_BUF_STATE_ERROR);
+> +
+> +	mali_c720_free_context(ctx);
+> +
+> +	video_device_pipeline_stop(&cap_dev->vdev);
+
+[Severity: Medium]
+Can mali_c720_cap_dev_set_next_buffer() overwrite a sibling capture node's
+live hardware buffer descriptor here?
+
+__vb2_queue_cancel() clears q->streaming only after ops->stop_streaming()
+returns.  In the window after mali_c720_vb2_stop_streaming() releases
+pool->pool_id and drops mali_c720->device_lock, another thread can start
+streaming on the sibling node and reuse that descriptor index:
+
+CPU0 (stop FR0_YUV)                 CPU1 (start FR0_RGB)
+__vb2_queue_cancel()
+  mali_c720_vb2_stop_streaming()
+    release_buffer_pool() (id 0)
+    video_device_pipeline_stop()
+    unlock(device_lock)
+                                    reconfigure links, VIDIOC_STREAMON
+                                    mali_c720_vb2_start_streaming()
+                                      alloc buffer pool -> reuses id 0
+                                      mali_c720_try_schedule_frame()
+                                        set_next_buffer(FR0_RGB) -> id 0
+                                        set_next_buffer(FR0_YUV)
+                                          vb2_is_streaming() =3D=3D true
+                                          update_buffer(NULL)
+                                            <-- clears live id 0 desc
+  q->streaming =3D 0
+
+Because cap_dev->buffers.pool still holds the released pool_id and the
+input list is empty, mali_c720_cap_dev_set_next_buffer() falls through to
+mali_c720_ctx_mgr_update_buffer(ctx, pool, NULL, 0), zeroing the base
+address of FR0_RGB's active descriptor.  Tracking a driver-owned streaming
+flag under cap_dev->buffers.lock and clearing it before releasing the
+buffer pool would close this window.
+
+> +
+> +	pm_runtime_put_autosuspend(mali_c720->dev);
+> +	pm_runtime_mark_last_busy(mali_c720->dev);
+> +}
+
+[Severity: Low]
+Is this pm_runtime_mark_last_busy() call redundant?
+
+pm_runtime_put_autosuspend() already calls pm_runtime_mark_last_busy()
+before dropping the runtime PM usage count, so calling it again afterwards
+is unnecessary and happens after the reference has already been released.
+
+[ ... ]
+
+> +static void mali_c720_try_fmt(struct mali_c720_cap_dev *cap_dev,
+> +			      struct v4l2_pix_format_mplane *pix_mp)
+> +{
+
+[ ... ]
+
+> +	pix_mp->field =3D V4L2_FIELD_NONE;
+> +	if (cfg->type & (MALI_C720_FORMAT_RGB | MALI_C720_FORMAT_YUV))
+> +		pix_mp->colorspace =3D V4L2_COLORSPACE_SRGB;
+> +	else
+> +		pix_mp->colorspace =3D V4L2_COLORSPACE_RAW;
+
+[Severity: Medium]
+Should mali_c720_try_fmt() clear pix_mp->flags?
+
+The V4L2 core only zeroes bytes after fmt.pix_mp.xfer_func in v4l_try_fmt()
+and v4l_s_fmt(), leaving pix_mp->flags untouched for drivers to validate or
+clear.  Without pix_mp->flags =3D 0, arbitrary or unsupported flag bits
+passed by userspace are echoed back as accepted and persisted into
+cap_dev->format.pix_mp by mali_c720_set_format().
+
+[ ... ]
+
+> +	/* Only contiguous multi-planar formats are supported. */
+> +	pix_mp->num_planes =3D 1;
+> +	memset(pix_mp->plane_fmt, 0, sizeof(pix_mp->plane_fmt));
+> +
+> +	y_plane =3D &pix_mp->plane_fmt[0];
+> +	y_plane->bytesperline =3D clamp(requested_stride,
+> +				      DIV_ROUND_UP(info->bpp[0] * pix_mp->width, 8),
+> +				      65504U);
+> +	y_plane->bytesperline =3D ALIGN(y_plane->bytesperline, 32);
+> +	y_plane->sizeimage =3D y_plane->bytesperline * pix_mp->height;
+> +
+> +	for (i =3D 1; i < info->comp_planes; i++) {
+> +		plane =3D &pix_mp->plane_fmt[i];
+> +
+> +		plane->bytesperline =3D y_plane->bytesperline;
+> +		plane->sizeimage =3D DIV_ROUND_UP(plane->bytesperline * pix_mp->height,
+> +						info->vdiv);
+> +
+> +		y_plane->sizeimage +=3D plane->sizeimage;
+> +	}
+> +}
+
+[Severity: Medium]
+Does this loop violate the V4L2 multi-planar UAPI by populating
+pix_mp->plane_fmt[1] while pix_mp->num_planes is 1?
+
+For contiguous multi-component formats such as V4L2_PIX_FMT_NV12 (the
+fr0-yuv default), num_planes is 1 and only plane_fmt[0] is valid;
+plane_fmt[1..] should remain zeroed as in v4l2_fill_pixfmt_mp_aligned().
+Computing the extra component-plane sizes in local variables here and
+deriving req->line_offset[i] and req->plane_size[i] from info in
+mali_c720_set_format() would avoid leaking non-zero plane_fmt[1] values to
+userspace.
+
+[ ... ]
+
+> +static int mali_c720_s_fmt_vid_cap_mplane(struct file *file, void *fh,
+> +					  struct v4l2_format *f)
+> +{
+> +	struct mali_c720_cap_dev *cap_dev =3D video_drvdata(file);
+> +
+> +	if (media_entity_is_streaming(&cap_dev->vdev.entity))
+> +		return -EBUSY;
+> +
+> +	if (vb2_is_busy(&cap_dev->queue))
+> +		return -EBUSY;
+> +
+> +	mali_c720_set_format(cap_dev, &f->fmt.pix_mp);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can mali_c720_s_fmt_vid_cap_mplane() race with mali_c720_link_validate() on
+a sibling capture node?
+
+When both FR0 capture links are enabled, starting the pipeline on one node
+calls mali_c720_link_validate() on the sibling before setting pad->pipe and
+without holding the sibling's cap_dev->lock:
+
+CPU0 (VIDIOC_STREAMON FR0_RGB)      CPU1 (VIDIOC_S_FMT FR0_YUV)
+lock(FR0_RGB->lock)                 lock(FR0_YUV->lock)
+lock(device_lock)
+video_device_pipeline_start()       media_entity_is_streaming() =3D=3D false
+  __media_pipeline_start()          vb2_is_busy() =3D=3D false
+    mali_c720_link_validate(FR0_YUV)
+      reads FR0_YUV->format         mali_c720_set_format(FR0_YUV)
+    pad->pipe =3D pipe                  overwrites FR0_YUV->format
+                                        <-- data race & validation bypass
+
+This creates both a data race on cap_dev->format and a TOCTOU bypass: if
+CPU1 overwrites FR0_YUV's format after link validation passes, a subsequent
+VIDIOC_STREAMON on FR0_YUV sees pipe->start_count !=3D 0 in
+__media_pipeline_start(), skips re-validation, and programs hardware output
+descriptors for the mismatched format.  Holding mali_c720->device_lock in
+mali_c720_s_fmt_vid_cap_mplane() would serialize both paths.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c b/d=
+rivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
+> index 8b305ee2437e1..e0b92d9d15f9f 100644
+> --- a/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
+> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-ctx-mgr.c
+> @@ -1265,7 +1265,13 @@ void mali_c720_ctx_mgr_prepare_frame(struct mali_c=
+720_context *ctx)
+> =20
+>  void mali_c720_ctx_mgr_buffer_done(struct mali_c720_context *ctx, bool s=
+uccess)
+>  {
+> +	struct mali_c720 *mali_c720 =3D ctx->mali_c720;
+> +	unsigned int i;
+> +
+>  	lockdep_assert_held(&ctx->state_lock);
+> +
+> +	for (i =3D 0; i < MALI_C720_MAX_NUM_CAP_DEVS; i++)
+> +		mali_c720_cap_dev_buffer_done(&mali_c720->cap_devs[i], success);
+>  }
+
+[Severity: Medium]
+Can this loop busy-poll MMIO for up to 1 ms per capture device with local
+interrupts disabled?
+
+mali_c720_ctx_mgr_stop_context() calls mali_c720_ctx_mgr_buffer_done()
+under spinlock_irq on ctx->state_lock.  When an in-flight output buffer is
+not in MALI_C720_BUFFER_STATE_SW_FULL, mali_c720_cap_dev_buffer_done()
+calls mali_c720_ctx_mgr_check_output_buffer_status() ->
+mali_c720_ctx_mgr_buffer_request(), which runs poll_timeout_us_atomic() for
+up to 1000 us per device while both ctx->state_lock (IRQs off) and
+cap_dev->buffers.lock are held, causing hard-IRQ and scheduling latency
+spikes.
+
+In addition, mali_c720_cap_dev_buffer_done() holds cap_dev->buffers.lock
+across vb2_buffer_done(); detaching the buffer from
+cap_dev->buffers.processing first avoids holding the spinlock during buffer
+completion.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
+-upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D11
