@@ -1,92 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.113
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797318163;
-	b=rzT6+j97ZCYgICcVDZUwPZuBToYjUA4nDG2/WxTnd0Skfw7FDxhwtr74CNXtnSBGqqhL
-	 TtfsxMWlVkQuW3XQbPMOhm+AfU8zuW0yWynJ5VgJLx+kXg5OPx1xDEcgNl0qqlwXP6kK8
-	 BPuaDYPnojFvC/FoHooi3WO/mTuuQAGiLjbGRNC6JqkQx/o6Xk+75dvqaziAOPQwiRHNN
-	 D9iCjuZl5rinMbkUr3/OielVLQM6XZ4tAwP3ByC2AfqJryBEHN4MqwfWqqAwFLJK3XQTM
-	 nWirIutIKJ9RvLsSvCYfk8dkc1vAphHilcreJFKl5D9Q8DtLuLltZCQK34HPpn9uZgA==
+	t=1797318224;
+	b=FTYW0BG36R4UTp6jXbHkLVa94QLNPHqhhDfOfQbP4leiVvsSa6TKcIaisABTlagr4stx
+	 jI2lkYqAVWKUMEVw5VHbQlyqk6/xYnBfA9bIdgO9Yr3GhzK1Me+wMhWG74v7xFRC1NMUG
+	 pc9vHRvne+E/q+RaZ1lQJIszIIP5KZUJ179g/zSpTUrqXefMLEu2io59ePoUjovVE1v3a
+	 I5ib3n1A+RGpDbyN93kjUg7Py6Nf/VTCPmLEfkSB/pIHvnAcnc/v69LMYWl8jBgxzj7Zz
+	 NEmYSTR9BgY0XaSbdL+wRT96FtQtKHpD+owU6jJeIeTFqW6HLc82Ez9cM6CmqKkwPRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318163;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318224;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-sharedmailbox-routingagent-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YwupZ1FMg9ilCDmxbCtlYAPyUaP+xFIf3se0mvOPiYo=;
-	b=Z2YSaEyI51YP2PHpXLb2ZjiZp5Eh2IjGcdn6WzqZo0nzqG0aDYewW74W8q0acqUpuysn
-	 /WkhRLu3symGodh7L9cJpaUA8ZfXiog5KN9T3AuyEVvaNN4ESHAbPL2M7rnCNaLiciqex
-	 dyN5fNYVxZFJpQZi9McCtOv2W+IvxoeKnnkLB8IrAWTJ6oW2qtFrprCnMN/GPtdabYUGw
-	 c86A6aKpOPa+NwXowvEvFh/FsJhRah4p+iVaOHejWTYhqSd8rtuwiq2a50ALZQP4G6F9x
-	 +QGBy2w5Ah0byMEHWpNDhSLq5mMogyresQa592iYVbeYB/oCd0Ud6IJtGzvEHuyFlZg==
+	bh=WNQaU1d2hAhGvv28wOEBw28gdSrHWCYJ9KST2pXRjLk=;
+	b=k37F3f6qyWWB2nvX1j8XgXe0VnARC+BqP43NsgP5LVLBMKzaJKNB/dFR4kIXyxDnqaTv
+	 ZoQoTseiKyF4AvBvE+fthql/QjbMkwAoBbh04FAowIzKXwEOADlu1kZ1HF3qbn+6mP1WA
+	 ELo7/NPtC9b71IpMuH0Zy1onRYJVcItHLEyOim3UpxEMm1KHLNxjw0DJHt6Ke5hRiHlM1
+	 QECqRUhGg6fPa/uLu2zRv5a4NkF2m8y5qqtB+9kZEs+/Xh7QMhJXeljHx7RrUq9fMRIiF
+	 jcaRJXU6dRX4GgEz99XbbaH8KU21kXXUo9HZq5Y6AQ3yQc0DZ5pcOMcAWr5jllNlNhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b="StzRQU7/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.113
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022113.outbound.protection.outlook.com [52.101.126.113])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="D/96idBO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.51
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010051.outbound.protection.outlook.com [52.101.84.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC2C6606A33B;
-	Tue, 15 Dec 2026 07:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC2C6606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CDA606A33C;
+	Tue, 15 Dec 2026 07:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9CDA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=StzRQU7/
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D/96idBO
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DDfwQhg2Of12mfdS6LvhoPH8m7Tl9cwsF6B7On7TnVpLo7rJMOUu63Dki5Em24n1Zh3p1ZkKQgLrpN/q/Mw31vCOn4qdteFYILC4YFUBIwWiGMM5Kfe3EJRNVNY3ldj1A4qhqtKTU1LCTqs4JqSp0syGT/vmkl4hm3yrEV23KV6vPnUKhly7CiPvjYUQaZ6ikwNjnW02blaRUps163jHqhZW5FghOudiD1lSjknVYZ8mYhqr7iY69+jFUAK+bO4NN+3b5J6J4jxaF7mbmsOt4/YoAIM/lvg8xhvYh/BN0PbyykjFjEPSY9/584IPOoGjpxpZwL+7ISD18+Slo2TeMw==
+ b=dyvXYkc9mqk4mBsKn4VocMEAMs86Y2WJlxnAhIXDvi48VO3T5qRDp110DdtAeiCKFzxu8G8Wb8GkS/CBhhsLkkOSC8HmDLAKtjVdqkuLQHSTXE2RyZe7IQIBI5NXE+N5x4QhaM8GmdnZBtBT47b8acB66Rsht2G6jkraq7bcfaFwLGcpcjulQDNebPk+b/kbQt2mLgkK8RU1fVjoTG+8Ahlyu2tp9Eqlv3CCJ2hsxbW1sh1x+/DzWDjgye+eRWLWlX1i4PAY+1N4WFl1Ym6pfK8kd2xCi1tW2B1IChNPR4y/xBjl61egU0AV2jglJScyskI+5uiaheLsCZBIpuOMXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YwupZ1FMg9ilCDmxbCtlYAPyUaP+xFIf3se0mvOPiYo=;
- b=t+L7n4sS3Jv52mCqtgEU/jIvOEJvLiGJ6FwOSfqDp/I15+gyHstWs+OCV+bULnmXq1DsATfQBDCHCMFQOHkB6avQzNvLQ/K+nqtY1JOhMdYTZqdZaH5SGKyjPh0jmin1kM7SsTFLGF8ORB+pbKBUPKEAgh/MnUHOF8o36XKWReL3AnKZKhmtMSMKKUz5nkQBU2dMRHPg903I/fBfYlJVt0YU1n8LJk7toRfla7NSQtT676n7NWs4G6IZeEWzCXwQk0QvmgSdfk0Bvon85oSH16DLq7Pc+TCQwG5dW0NVsIHwkF3tNQGe0mG0sKcF+OFoFgOKfq8RZG7q+cLweT1HHg==
+ bh=WNQaU1d2hAhGvv28wOEBw28gdSrHWCYJ9KST2pXRjLk=;
+ b=N7ev7j2qXDg9zEf0Xg9bZwWPQEA3FBX5ZsBMbN0SGAQObzhr/Ea9davuDtRer1UcMKUz3vI504HZFijYX/jbb4FIIpOQKIORRavZZ8rjjR8+DLcnSQLt6juBshgNMDOTel1OIyY1F4naDhDdJhU+ufN0Uy5ZF2Jd5sa8x/Qkxjsir4m71meiCMYUN7KyWMdQdEZ/c9U2eBue6QxddMSEKX+WadJScFIr9HiksKttCgI22UIQoi9hvL8h6DEWU8DIfrZWbiRIuqHNpnZvqUB+SvEGrrNhRhFYonpsuYXCFvpjBqCY37dqVU2OBJyTmyyjcolHkiM3Rawwu6jA0dhZWg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YwupZ1FMg9ilCDmxbCtlYAPyUaP+xFIf3se0mvOPiYo=;
- b=StzRQU7/kMKTmkc0gdY6sWA2PQW5Kk8cxpQ1UsKdzLYsJEENPk/3crR5bIq7++98X1KTpkEeBaxjecVOUDfYI3q66mnlCpkc66NUIilDCJ8E6biaAzua44/8O/I4Ub6A08Cg3RcXn62f/RCzZnZ6A59In0yIKpbl33Q6SK7J/3Ic6cAOS8Mk8mlH3rmSmzCn/rIgJrO6gXRBasto4kvEg5MHjpkLuCduUjTPmYVLcCCheYJNi+zsrpUC3m2wU64KZ/cWh7Ejr+Ui9iPvqL8ClyI6aW28T8a0cAHVrhM+N1kkHROc6k84gRn46jUJSVsdfrCa+HKmoDPWzMMKJpW8lw==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by KU4PR03MB9855.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 07:02:39 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 07:02:38 +0000
-Message-ID: <fde46c78-9ace-4ea1-ab36-7d8bf6396130@amlogic.com>
-Date: Tue, 15 Dec 2026 15:02:37 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v4 05/14] clk: meson: axg: Model the PLL pre-divider
- as a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-5-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260941@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-260941@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI3PR03CA0014.apcprd03.prod.outlook.com
- (2603:1096:4:297::15) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+ bh=WNQaU1d2hAhGvv28wOEBw28gdSrHWCYJ9KST2pXRjLk=;
+ b=D/96idBOPNm+60tsb/DTCY0IDN9R0/b0sexg7A3CS14PHbnFpJVjBcNUo+ELEVS4a4LqIs1C5yYoVvTmjpETlVpR+f04EKK51NxjbBUPvIZ8m4GdSO9cYt0pxseM9rv5AxJr3wr/kC4pqpO3tRt35Rm3KuDmXpDSxbpKdtpEpdzvwp0ryasaCJpdCMy8CVomTM8ToW9FXgUohEZ9c5/uxYCDXvHJK7h4FI1SBPfMN1Hkb446TkU2hvW48YD+3MVvt6wYYRCHfpOSjVoDX1XfdkUDITV3MQP2mksQMbPcwaEhfm1YJj4mlHR9ijLJaPYlJ4wvy0vrnIP3ii+PEVbmOg==
+Received: from ZR6PR04MB587880.eurprd04.prod.outlook.com
+ (2603:10a6:910:e5::15) by GV2PR04MB12101.eurprd04.prod.outlook.com with HTTP
+ via P2P; Tue, 15 Dec 2026 07:03:39 +0000
+Received: from ZR6PR04MB587880.eurprd04.prod.outlook.com
+ ([fe80::2452:9c28:cc23:daeb]) by ZR6PR04MB587880.eurprd04.prod.outlook.com
+ ([fe80::2452:9c28:cc23:daeb%3]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 07:03:39 +0000
+From: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+To: Frieder Schrempf <frieder.schrempf@kontron.de>, "Clark Wang (OSS)"
+	<xiaoning.wang@oss.nxp.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta
+ (OSS)" <daniel.baluta@oss.nxp.com>, Wei Fang <wei.fang@nxp.com>, Rob Herring
+	<robh@kernel.org>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Clark Wang <xiaoning.wang@nxp.com>
+Subject: RE: [PATCH net-next V3 0/7] net: enetc: add i.MX952 NETC v4.6 support
+Thread-Topic: [PATCH net-next V3 0/7] net: enetc: add i.MX952 NETC v4.6
+ support
+Thread-Index: AQHdhi1BGjuTlfzFwEahH1TY29aLKrdS1ToAgArjOSA=
+Date: Tue, 15 Dec 2026 07:03:39 +0000
+Message-ID:
+ <ZR6PR04MB58788012623763D6F09DFF810EF35F2@ZR6PR04MB587880.eurprd04.prod.outlook.com>
+References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+ <cc58bfca-86d0-408f-aaba-c8f3f2d6524d@kontron.de>
+In-Reply-To: <cc58bfca-86d0-408f-aaba-c8f3f2d6524d@kontron.de>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: ZR6PR04MB587880:EE_|GV2PR04MB12101:EE_
+x-ms-publictraffictype: Email
+client-request-id: 90354907-c80e-4132-abef-cd92def91451
+request-id: 89cfbeeb-fff3-48ea-46ca-08df5a798bfa
+x-ms-office365-filtering-correlation-id: 89cfbeeb-fff3-48ea-46ca-08df5a798bfa
+x-ms-exchange-sharedmailbox-routingagent-processed: True
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|19092799006|366016|22082099003|38070700021|18002099003|10067099003|261022105027099003|261022113327099003|261026140227099003|261028144727099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ LMJxsfIg1n3Ex65dmacVeYyexAJf8oa4uMgv4v5eVHhvAr/XuzuLOiBL5/S1GcjHsdPkn3vLD4VLrxnsvChiIDgibtd7HEnhkWyGhC6A8nXAFhUQvmE0igyu0VXkFcIj3rcs0IUp5D5YCfpMJHMX4I1P/Ruv9ImYl+x6gUOu8nheeZapSGLNBsY2A7D41gqVB+dQ+eSSiPjVbzoh0ws29fqgOERyhaBHbERI8xe+TK4TVeIDmkOfFUXf7nFeAKexnEu1HMBjgN4g99Y8faFmTemS+BI/SnC5129IgnRbo7AdiYzx9AnhpnzVUdMHBqu8t4YHk0BJCN+BOgZGuQlcnVStiW6ECApRQxp27zy7OwwGY1U71xcz/ALN3tTy8YfsEAC3ae4B4gYtpcHiSZGdgSSXBn6wGiKgzHwCGXbH/vsqWw07nisjxi+L94pEgrpfNkStoHKgYhbn19Ur+NBPOczE37+ktrHZWRYl/R4m7vsGHfYLJVMdcQkcrQ+HOpGBnnuYhHqGe7tJiZHGmejs9f3GYb3Olu+X0dYtoGwteR0UjlP5UW5eP5DEYt7rM0fMW30YmxES8YllpTVmygNF/lVtSLtCiXjyW62kWqhdcjGykvhvRcXx1EKe7SCy9AB0nHULzfCm84Z7yQwKSaNVxb7i5yL4dcBb3EOcmESzDGciLA1L383bV/LNbZJwPehRn0kmByCIqS4OSHuNCnA8Cy3xCo0ldJw/qastZdFHFck=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(19092799006)(366016)(22082099003)(38070700021)(18002099003)(10067099003)(261022105027099003)(261022113327099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?d2duZExWQU4vMFlXUDJLMGVDd1d3RXF3TGJMS0Z5aWlzWTZ3VXZnZ1o0bVR3?=
+ =?utf-8?B?YWJZTHJpODB4Z0U0cXZseWdQVkJ0WEZGRDVHODJVcCtXYkk4OFNMMUZIZjZL?=
+ =?utf-8?B?cmlseFdWeitWTFcyMEh5Mkd0eGUvejM4Z0JiVG1xdFBPOUFKODBTQVgrOGNL?=
+ =?utf-8?B?YnU4NXpoRUI2NHR1Z0tWSlVkdXBoaGswTEozUjlNUlBMV2hMVkVOQmZMMXp5?=
+ =?utf-8?B?L0w0MU9lbGVTd0JqQXlDakdnT3l5SGtIWHlKNzN2SllYckhKeVI3VGRGclJS?=
+ =?utf-8?B?clY0bHNBdzBPMUtlVGFIemROWXRBOVpGUEM2bWJhYkpZU2FmS25STEp2Ymc4?=
+ =?utf-8?B?d3RHbzNkNkFmSjRuTlIxNUlsWjRjeEd0NW96Vk1mVkhBQ01nRzFKMHVmYzdN?=
+ =?utf-8?B?K3dEQmVzK1ZoUlVERFRCUnRtQ1JEUTVSbExHV0Zwd1N6TzEvWUYrMlRJQzRp?=
+ =?utf-8?B?cjkxdVplWE9lRUtoaTcxWjFvVEFPT1NpRStOd0YwaEFiL2NsSDFvRFdjQXhn?=
+ =?utf-8?B?N3REMUNPWGdpSkg1MGppK0lRUFNBc2s0L0hua2h2YTEwS1F4TU96dkdEZ0M4?=
+ =?utf-8?B?YzNPbHF3K2VEKzczMzJVejlMNHdkcnJ3aDB3eEVWNDVQbDdobmpNWHFVR28w?=
+ =?utf-8?B?Ri8vWHphemZDcXFWakc3MmlaK0pBQmhwZ2NLZEFGVnFFaGU4Q0xHcVE1SjFu?=
+ =?utf-8?B?NUVXQUxKR251SnBDQi9SV3R5SStqaU83VERrbk92YXFNbis2QzRjd0NUcDJ3?=
+ =?utf-8?B?aGRVZWRaYlpBQTdpckxqSkhhZDFETVhJNFZUcjEvZmVHM3J2UHVBQjJBZG1I?=
+ =?utf-8?B?bUtRQU9CQ0VZWkZNNGZ5UGhhNDlVeWttSEdTRmtLRy9YTFNsTTRlVjJrWm4v?=
+ =?utf-8?B?WWFXRkFkM29Gc1JPVU9uNEpzVVNadHNyTWp0VnFnRDROQWp2RElyby92TXpN?=
+ =?utf-8?B?TXVMSjUxeUpUVjZ6UC8vbmR4ekFhM3BDU01aajNhU0VKN1lRVXYvNGZkanUr?=
+ =?utf-8?B?dmxseVdqQUlSMkZENHN4ZzBDSmN6cUVvbGZ6WVRUQ1h6amczTFdNc0NkWllu?=
+ =?utf-8?B?UjlUeVlKVEZkNDFiUE9WbzhsVGtIK1M2NHI4RlZwN1VKY1JxN2RiclZvdEN6?=
+ =?utf-8?B?NkpHaTFZc0pWSXEzeVREUXJHbTAwVFZDdWczRnFnU28ySlpPTlpqakRXWjF4?=
+ =?utf-8?B?bjVLbVB4RWR6aHlhdW53UU04MjFYQ1F6WmRaU0I3Wkh2bjhzZ09DYkNNVEdU?=
+ =?utf-8?B?MVY5dDFseHFQYXV4enZTWU5RTFd1cVhIdFEvM2p2UmlWeFlhcThpeU4yTDla?=
+ =?utf-8?B?S0tHajJZRkhpYitWd29IMVJCV2NpZGNJaXlTa3ZlNlNGSHJaS0g0bzRHRGdx?=
+ =?utf-8?B?TkdUU3Y0SVNqdSt1YkV2NkNkS0F6WUU5blZHQTh6aVBJREp4eHVQNTU5QWZz?=
+ =?utf-8?B?U2R5OGlScGZOTXRLNDNzbWZBeFNKd2RzOWRiUUZXVXh0VjAxZ01Xd29Rb0th?=
+ =?utf-8?B?ajVxM3ZaQ3FkMytxSDZJSWxTYlZUd21xMmVYakpzVHE0cjM5N0dEWFY5eDVP?=
+ =?utf-8?B?M1hjUjFZUXd0dzdFenE4b1F6N28rQjhoZWdCZDJuRnNaVkxDRmVRZkg0SXNN?=
+ =?utf-8?B?WDdHTHYwdFF0ZEE0RWZrb0FqK2ZCMTlIcnh4ZUZFVW5UNFhWQWFzT3JvTWw2?=
+ =?utf-8?B?U2ZwOUdsS1BPQUlMdzFLcHBhamZQNWwvR0w3cE9xY2V0RnBpSDczbTZBMnoy?=
+ =?utf-8?B?OEUra3pCaUw2bjBQcklJRVk4dng3MVdMdk1oTUhCRFlKZ1M5bFdUWmZCZ0d3?=
+ =?utf-8?B?c082cVhhek1uYk9yRnNsM1hoUTVnZG1KK1hmK0o0dklGNm1yOGZIZmlpZkhz?=
+ =?utf-8?B?anlVbFFFMU1VY2JSRk4ybHBqZjJwWHhndnIzYW9DSEFkSGpURjY2QWJWZG1l?=
+ =?utf-8?B?SHRBWUQyS1NvYjJaNm80RHhQTWlVZzBLTnVJZHRvYlkyZ0JsQUR6c3M1OGR5?=
+ =?utf-8?B?a24yVTBWSlJnb3FrUjE5SS94eDh3V0dnTDArM2FYRE5oWGMwQ0YwOUppQUVP?=
+ =?utf-8?B?Q09Oa3FSdWFZRmRhTXEvUVhWMXRVMHBTK00zY1dXTVRNUy83M0gzbS9GS3FI?=
+ =?utf-8?B?RFAwMGVsUDJMaFlaMHlZYlE0cVprR3VhcTdEQmNpZ0JDTUFHS09JZzNmRzR2?=
+ =?utf-8?B?ZzJCTmYrdHNKYks3QVJQQWVxWm15UEtxQVRTY3NZdTFDcU1pVTliT2ZEMGtP?=
+ =?utf-8?B?RlZXVDJQamIrK2pYZUExdWtuQ1dXZEVuZWZxTWFJejY5YURmTU5FMENKeXVZ?=
+ =?utf-8?B?Q3RMakpvRWxNYnRHcUx1OGlvZVF0a2trOTVoV1hzSHBybmM5b2U1dz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,269 +170,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KU4PR03MB9855:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 4eaf26ab-21cc-4791-a487-04b3fad89984
-request-id: 36070eb5-e7a2-4ba6-489f-08df5a7967a8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|10067099003|56012099006|261102123227099003|261028144727099003|261009223027099003|261022075727099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261026140227099003|261026121527099003|6133799003|22082099003|18002099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	ph+o19YcjBcgzmbIsTdeRPCfS+n0u/2228oq6MyaEUuG2DFBNsowhgUwpXhM8Yj0smpqWccbDA6saCn3/723pthda0Wf+7t8oGRShS00aL7UXNbrmMoR40PItc/hWKczz7HE1u/CDnRo4026p4VptmFHPLwQs5c6+0jzr7UNEhGqjc1cm9kH3MLNYBj1okAjZORnWWUAa9uEmiQhoBn9zBOwuiQm2nc/mQFTxGdR0mBzNBIkuQ95LqEyr6pUMuGV5Dw5GadHZB142fT+0jh2L8ty0Etghsjbqrl2zEY1UcF9uhrYREumhur7YdBN6VKxQSEMNBDtJgNMKS08gzpw6WhgDpCKIWaVRG1oyR4O0gJWhpydR0BCFEL+AVkZUJOVw5bp5aXkwc/J/JcVpnilIRUAMcv7JQTuAOPJ0x7JR/ue4p4k4PDwx1Ouh6lAFTEoRD/AJ/VLMXc/9gwj3PdAryKhXNoRRNnrZbTBpJc/UQrjTLgYIe71zDRI32pn2+TU2peoa26DlFB1oHqIXWAQIOWEdyzQbSbUGtQM+42KHvslHKqOgsE+WqCYbpQd5th7wOMOVGix5TFRsXWOcuuB8HcpAnBTwKlg2ZXE0GqpbXQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261026140227099003)(261026121527099003)(6133799003)(22082099003)(18002099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Tm1lOFBPS3hlWHNXYXVhaTUyUmVtM3hnOVN3bFZzMWNueWgrcm1pN2RrZU1F?=
- =?utf-8?B?bVM5M3pMTzF4MDNSeFlDSzZ1VlRhdDFXTGw4NnZDbS9hMFVlaEpnSnBvTC9o?=
- =?utf-8?B?VzlVa1B1RmdYVlZ1WE5MZk44V1pOVWx2QXJ4Y3R6VkJMUHB4WkNsTUdDQlRa?=
- =?utf-8?B?c0FwSHFmeUxoWjBNVHJHUEVPNVdYVXpuU3Q0bUtUQy9na0JldE80aFNIMGg5?=
- =?utf-8?B?eHNTMFpZUHpadmRvckMzQ1A4S3RLaXl5OExaYzAyWXNWd2RFTWpqeTByMDk3?=
- =?utf-8?B?b2JnMGxkRkpsYnV2MzNpb09XVlU0UkN6NzgyamVNenZ2SGVYTi85NUZyTGRj?=
- =?utf-8?B?UmRMWk1DRUdoa3RjM0wrTm15WnM2bDhSM1lNT0hVQWVmbng0M2Vha3JTdzg0?=
- =?utf-8?B?NVN1c0M3WGFTbGlPTktyOTRrcXo3akltdVE5RUZRakVia0VnL1JqNnRQM3dq?=
- =?utf-8?B?SlAvaEN0Z0IzL3oxbmZTbVY2eFdhNUhOeFNMM0dwUnVaR09ybU9aZ21rbEFH?=
- =?utf-8?B?UnVUMytiQVBJR2E2VHFUMUhYMGtkTURSclFZOGVsbnIyc3FjY2Y5cjVmS3ZB?=
- =?utf-8?B?dlFhWDhpb1ZLd3N2UFpSUHlGS0hRNjkvcUxSZEZsK25lak54WnRkTmJVcmJy?=
- =?utf-8?B?YlA4L2hwTjBRZVg0TFI0R3ZGMCsza1dUWWYrNDk0d1M1R3dqZWtNWW1nWGxU?=
- =?utf-8?B?b3k0S3VJR2pTRzJEdnlYa1VpVGt0aEkxLzl2SnIralNSbUlSbVltaWJnYTZj?=
- =?utf-8?B?d1Y0STd2UWRzNkQySitvZ2t2WHgweCtKd3djb3U1NzlrWGxvQmExMzNCRjg4?=
- =?utf-8?B?Y0JPQUtQbkprRzZQQ1JuZThFN0RwMDBSb0ZmUWlKbDlVR0RNMkp2d1g0WllK?=
- =?utf-8?B?eWE1bzNEV3h6SDJnMU96anlxWlp1cS9uZjE0YXZSSWJnNS8yNmcvTVFqV3lB?=
- =?utf-8?B?a24wYlFVT2xQSXNTM2YxcGxyTkUwMTN4ZTJJYmpqNTFZdmQwZU85Lzg2cTNB?=
- =?utf-8?B?WVFzeUpjOUtSWmhHbmNoQ3RIYnBtTkl0S244cmNET2t5bzZyYzFzVUZFWlNQ?=
- =?utf-8?B?R1k1SWR4UWZnNXdsem1McTZkS05uWGZLOENWZ1ZBN21nQWlYV3RjNlpZVVpT?=
- =?utf-8?B?ZTU3cUt5RFRjaG8rKzJyZjRsaWxUWjlEMmloeTZkSFlodkVVU0Q1d1N4ZG1Z?=
- =?utf-8?B?RFhxL1hIOFdtM1Y4WGc1OGhwSmxMQStmOUhOK051eVNQamo2Q3QvU0RDWHkw?=
- =?utf-8?B?NTM4S2dCZFZKOEMrT1pHZURqQWFDOTQ0dHVKbFBCVEppWXFEUW5TbTNKT3Nw?=
- =?utf-8?B?elZkeTRvWHp6NmNFVFdwSXVLZEJkdldIQ3FHWTE2VFJUOXFZMzU3WWNQYVhi?=
- =?utf-8?B?cWVlUU5vVGlQTmhhMVROdEo5OHpQTnhSZnp1elBSZzB3cjNJOTZOWHFvcmJk?=
- =?utf-8?B?OEhLZkxkR1h2MUN1dGxnZ3F1U25EWEVRNjUvZERCemZTS1NtQTZGZDczekFY?=
- =?utf-8?B?THFCRlBaT1luWWRsQkVERzlYWHBHR0dVSVBWMENVNGxCRFNlZXJUb3lPZ0gw?=
- =?utf-8?B?dUE3OG1FeXVoeTMxUGdHLzFsdm1vck8xY3dxNnpzK0pTZXpUSXRBOHhxYjR0?=
- =?utf-8?B?NFh3VC9FRkNkSERxMk43T2FZejdJNHdNZ3BqMDVySTFlYm1sZjg0eTJWK3pQ?=
- =?utf-8?B?VExoRTQxc0dPcnNEN2w4Y0E4Y2xlVjh1WXFjcnNYeTFaSmZuTW9PbzhVK0U1?=
- =?utf-8?B?bE1NcVg3ZXNRQ0FqeUI4TkpmMXZRVVBKU1ZDdG9xODJLRFBGMy9CTGVKNk1h?=
- =?utf-8?B?QU0xL04zdDdXa3RuQWNmZ0UrTFIxUVRZdU5nb2dMQU9OS1RIOFU4SmtQZDRu?=
- =?utf-8?B?NHN4d1pJcWxVdmVtSlk3SEZJNVhwT1JxdHN1elVoQmovdWRkRVFMZXZvdmRU?=
- =?utf-8?B?OHp6NXdtTFRhdkUweC9Eb0ZDU25OdDk5OFIzQ1NTdmo2UEdQRlZrRzlza0RK?=
- =?utf-8?B?aVRaY0ZsOHF0dkpUdjNoMmVnajFLRkQ4cThtL0dxVXpCTU5CZGZIZGtoa1Yr?=
- =?utf-8?B?WWFXU0dIWUdJeEZkLzZKZlpwTnZrSDJrTldldEgyVzJITHN2VHU2RkRBY1Rr?=
- =?utf-8?B?aUpmNE9kN0N0ckpEKzZYK0FJYWZWVnArbytoU0docXdGQ2lvUUhpd2NBSHZU?=
- =?utf-8?B?d3kzb3ZqUnEvZWxoaFliemdrcUJpa1VyV25DOFlhYVlEbkRkZjdmNjB2NkZ4?=
- =?utf-8?B?UU5WRzNldGhJRW9paWlnc0toZk5xNDZYTEkxMW05R0hxcmlsNHVWajF1dWY5?=
- =?utf-8?B?dDNSYXZTaWtoVXZPQlRYU1NsK1lDUmJsY3h6czl6dXdQYWg2cGcwZz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36070eb5-e7a2-4ba6-489f-08df5a7967a8
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-OriginatorOrg: oss.nxp.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:02:38.8373
+X-MS-Exchange-CrossTenant-AuthSource: ZR6PR04MB587880.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 89cfbeeb-fff3-48ea-46ca-08df5a798bfa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 07:03:39.5546
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HETpQ7HXFuATIOVf5/gt7IrLUyu5OSBjPsVkkTp5PIKQzMjD/eA3ph0I4xAOpIj3j8QNSw+q7/Z4f/CSISn8EQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU4PR03MB9855
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nw/HzTIWUc7CqgTaB1wuYOum+SEE9n3LGysWgv02nEcdQymUth7q93tV9DEKPSlnYHcr5kNwLO8+wpq72DCPsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12101
 
-
-On 12/10/2026 7:46 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] clk: meson: axg: meson_clk_pll_determine_rate() breaks prediv
->    propagation
-> - [Medium] clk: meson: axg: prediv set_rate() writes N before PLL
->    disable/reset
-> - [Low] clk: meson: axg: omit CLK_DIVIDER_INVALID_ZERO on fixed and sys
->    pre-dividers
-> - [Low] clk: meson: axg: single-entry prediv table misreports non-1 N as
->    0 Hz
-> --
->
-> commit 2cf3160c63669c814f5d382146d35b22e06c1fad
-> Author: Jian Hu <jian.hu@amlogic.com>
->
-> clk: meson: axg: Model the PLL pre-divider as a divider clock
->
-> This commit models the AXG PLL pre-dividers as standalone clk_regmap divider
-> clocks and reparents the PLL DCO clocks to them instead of using the
-> dedicated n parameter.  It also replaces the GP0 PLL parameter table with a
-> multiplier range and sets n to 1 in the PCIe PLL table.
->
->> diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
->> index 280842e9cb371..9f916a86d3f74 100644
->> --- a/drivers/clk/meson/axg.c
->> +++ b/drivers/clk/meson/axg.c
->> @@ -107,6 +107,24 @@
->>   #define HHI_DPLL_TOP_I                       0x318
->>   #define HHI_DPLL_TOP2_I                      0x31C
->>
->> +static struct clk_regmap axg_fixed_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_MPLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             /* Fixed PLL pre-divider: divide by 1, 24 MHz input, 2 GHz PLL */
->> +             .flags  = CLK_DIVIDER_ONE_BASED,
->> +     },
-> [Severity: Low]
-> Should axg_fixed_prediv and axg_sys_prediv also set CLK_DIVIDER_INVALID_ZERO?
->
-> If firmware leaves the 5-bit pre-divider field at 0 (for example in
-> HHI_SYS_PLL_CNTL when SCP firmware manages CPU DVFS), divider_recalc_rate()
-> emits a WARN(1) during clock registration and returns the undivided 24 MHz
-> parent rate instead of 0 Hz.
->
-> divider_ro_determine_rate() similarly warns and substitutes a divisor of 1
-> instead of returning -EINVAL, whereas meson_clk_pll_recalc_rate() previously
-> returned 0 cleanly for n == 0.
->
-> [ ... ]
-
-
-Agreed.
-
-It is currently assumed that the firmware has already initialized the 
-fixed PLL and the
-
-sys PLL, adding CLK_DIVIDER_INVALID_ZERO is indeed a safer approach.
-
-
-It also can reflect the meaning of `prediv` being equal to 0 or 1.
-
-The same applies to the other prediv clocks.
-
->> +/* Force the pre-divider at 1 to minimize PLL jitter */
->> +static const struct clk_div_table axg_pll_prediv_div_table[] = {
->> +     { .val = 1, .div = 1 },
->> +     { /* sentinel */ }
->> +};
->> +
->> +static struct clk_regmap axg_gp0_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_GP0_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             .table  = axg_pll_prediv_div_table,
->> +             .flags  = CLK_DIVIDER_INVALID_ZERO,
->> +     },
-> [Severity: Low]
-> Will a single-entry divider table with CLK_DIVIDER_INVALID_ZERO cause
-> axg_gp0_prediv and axg_hifi_prediv to misreport valid bootloader rates as
-> 0 Hz?
->
-> Neither axg_gp0_init_regs nor axg_hifi_pll_init_regs writes HHI_GP0_PLL_CNTL
-> or HHI_HIFI_PLL_CNTL.  If firmware leaves bits [13:9] in 2..31, table lookup
-> fails and divider_recalc_rate() reports 0 Hz until clk_set_rate() writes
-> N = 1, whereas meson_clk_pll_recalc_rate() previously handled 1..31.
-
-
-For most Amlogic PLLs, the parameter `n` can take the values ​​0 or 1:
-
-0 corresponds to the reset state, while 1 corresponds to the operational 
-state,
-
-a state designed to minimize jitter in the phase-locked loop (PLL).
-
-
-Here, `n` is intentionally fixed at 1.
-
-The firmware will not set N to any other value.
-
->> +     .hw.init = &(struct clk_init_data){
->> +             .name = "gp0_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "xtal",
->> +             },
->> +             .num_parents = 1,
->> +     },
->> +};
-> [Severity: Medium]
-> Can clk_regmap_div_set_rate() update the pre-divider in HHI_GP0_PLL_CNTL or
-> HHI_HIFI_PLL_CNTL while the PLL is still enabled and out of reset?
->
-> Previously meson_clk_pll_set_rate() called meson_clk_pll_disable() before
-> writing pll->n.  With axg_gp0_prediv and axg_hifi_prediv as separate parents,
-> clk_change_rate() runs clk_regmap_div_set_rate() top-down before descending
-> to meson_clk_pll_set_rate().
->
-> If firmware left the PLL enabled with N in 2..31, the first clk_set_rate()
-> writes N = 1 into the live PLL before disabling and resetting it, transiently
-> multiplying the PFD reference frequency and risking VCO overshoot or glitches
-> to downstream consumers.
->
-> [ ... ]
-
-
-N is typically fixed. When the PLL is enabled, N is already configured 
-as expected,
-
-and rate changes only touch DCO and output divider without modifying N.
-
-N is only programmed to its fixed value in set_rate when the PLL is  
-disabled.
-
-
-Since there is no path that writes N while the PLL is running.
-
-So the situation you describe does not exist.
-
-
-Also N is always fixed at 1, the firmware will not set N to any other value.
-
->> @@ -300,17 +317,18 @@ static struct clk_regmap axg_gp0_pll_dco = {
->>                        .shift   = 29,
->>                        .width   = 1,
->>                },
->> -             .table = axg_gp0_pll_params_table,
->> +             .range = &axg_gp0_pll_mult_range,
->>                .init_regs = axg_gp0_init_regs,
->>                .init_count = ARRAY_SIZE(axg_gp0_init_regs),
->>        },
->>        .hw.init = &(struct clk_init_data){
->>                .name = "gp0_pll_dco",
->>                .ops = &meson_clk_pll_ops,
->> -             .parent_data = &(const struct clk_parent_data) {
->> -                     .fw_name = "xtal",
->> +             .parent_hws = (const struct clk_hw *[]) {
->> +                     &axg_gp0_prediv.hw
->>                },
->>                .num_parents = 1,
->> +             .flags = CLK_SET_RATE_PARENT,
->>        },
->>   };
-> [Severity: Medium]
-> Does removing .n and relying on CLK_SET_RATE_PARENT here (and on
-> axg_hifi_pll_dco and axg_pcie_pll_dco) break clk_set_rate() until
-> meson_clk_pll_determine_rate() negotiates the parent rate?
->
-> At this commit, meson_clk_pll_determine_rate() passes req->best_parent_rate
-> unchanged to meson_clk_get_pll_settings() without querying
-> req->best_parent_hw, so clk_calc_new_rates() never propagates rate changes to
-> the pre-divider parent.
->
-> When HHI_HIFI_PLL_CNTL[13:9] starts at 0 out of reset, divider_recalc_rate()
-> returns 0 Hz.  On clk_set_rate() (e.g. assigned-clock-rates for
-> CLKID_HIFI_PLL in meson-axg-s400.dts), rounding fails with -EINVAL and
-> clk_core_set_rate_nolock() silently returns 0 without programming hardware.
->
-> A subsequent clk_enable() then enables the PLL with N = 0 and busy-waits
-> 100 ms with IRQs disabled in meson_clk_pll_wait_lock() before failing with
-> -EIO.
->
-> This regression is fixed later in the series by commit "clk: meson: pll:
-> Remove the dedicated n parameter", so adding parent-rate negotiation in
-> clk-pll.c before migrating the SoC drivers would preserve git bisect.
-
-
-Ok, I will split the final patch into two: one for negotiating the 
-parent and one
-
-for removing N; I will also place the patch for negotiating the parent 
-before the
-
-SoC patch.
-
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=5
+PiA+DQo+ID4gVGhpcyBzZXJpZXMgYWRkcyBFdGhlcm5ldCBzdXBwb3J0IGZvciB0aGUgTlhQIGku
+TVg5NTIsIHdob3NlIE5FVEMgaXMNCj4gPiByZXZpc2lvbiA0LjYuIEl0cyBORVRDIGludGVncmF0
+aW9uIGRpZmZlcnMgZnJvbSBpLk1YOTUgYW5kIGkuTVg5NCBpbg0KPiA+IHRoZSBmb2xsb3dpbmcg
+d2F5czoNCj4gPiAgLSB0aGVyZSBhcmUgdHdvIHN0YW5kYWxvbmUgRU5FVENzIGFuZCBubyBzd2l0
+Y2g6IEVORVRDIDAgb24gUENJZSBidXMgMA0KPiA+ICAgIChSTUlJL1JHTUlJKSBhbmQgRU5FVEMg
+MSBvbiBQQ0llIGJ1cyAxIChSTUlJL1JHTUlJL1NHTUlJKSwgcGx1cyBhDQo+ID4gICAgc2luZ2xl
+IElFRUUgMTU4OCB0aW1lcjsNCj4gPiAgLSB0aGUgTkVUQyBzeXN0ZW0gY2xvY2sgaXMgMTMzIE1I
+eiBpbnN0ZWFkIG9mIDMzMyBNSHo7DQo+ID4gIC0gdGhlIHJlc2V0IHZhbHVlIG9mIHRoZSBFTkVU
+QyAwIFR4IGJ5dGUgY3JlZGl0IHJlZ2lzdGVycyBpcyB0b28gc21hbGwNCj4gPiAgICBmb3IganVt
+Ym8gZnJhbWVzLg0KPiA+DQo+ID4gVGhlIERUUyBwYXRjaCBzZXQgd2lsbCBiZSBzZW50IHNlcGFy
+YXRlbHkgYWZ0ZXIgdGhpcyBzZXJpZXMgaXMgYXBwbGllZC4NCj4gPg0KPiBUZXN0ZWQgb24gdGhl
+IGkuTVg5NTIgRVZLIHdpdGggRU5FVEMwIChSR01JSSwgUlRMODIxMUYpLiBFTkVUQzEgYW5kIFZG
+cyBub3QNCj4gdGVzdGVkLg0KPiANCj4gVGVzdGVkLWJ5OiBGcmllZGVyIFNjaHJlbXBmIDxmcmll
+ZGVyLnNjaHJlbXBmQGtvbnRyb24uZGU+ICMgaS5NWDk1MiBFVksNCg0KVGhhbmtzIGZvciB5b3Vy
+IHdvcmshDQpWNCBoYXMgc29tZSBjaGFuZ2VzIGFjcm9zcyBtdWx0aXBsZSBwYXRjaGVzLCBzbyBJ
+IGRpZG7igJl0IGFkZCB5b3VyIHRhZy4NCklmIHlvdSBoYXZlIHRpbWUsIHlvdSBjYW4gdHJ5IGl0
+IGFnYWluLiBUaGFuayB5b3UhIA0KDQpCZXN0IFJlZ2FyZHMsDQpDbGFyayBXYW5nDQo=
