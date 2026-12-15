@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314748;
-	b=q96ZE7BAA5FL5vYPRl46z3FCS8ZJJ673ygTVOOxFc0t+8V4Y16WsbD5bz1vETgNPT3wh
-	 WaouAJYYgpAgzw7iq/UnLiRnBKoPByXAoggHutucmKlvyMhUqHGm8VUlIPuwDPBOfZa/w
-	 5Xoo4uIdnCSCui0efwOvp/PqAT/An/zeak4wxBcrtlPrm6WRLzMLbfe3UGe1RyXtHC2Y9
-	 x3Ho+VtfKRgzu4TJ4Ryw8cwshJW1wF0ceSVNB5je5n39pt3ot12EJ4S6fuXPOmvWDxa36
-	 NQ3cpA6M34GN2Ug5h5gbmZGQYraBTPncsBzDAw7E+SXKlNTiEJzZFr+y0v5/2iF+GyA==
+	t=1797314890;
+	b=Fp13QEXsnEGR55ik/ad6EUbe8zOex2XWlV/f1NQZl9+0VmhSOr03UZOpn9c5txNanYhY
+	 aDzNBE+noaB2SaVPQKHPmCJR0a2g8r7Q99J5ukPuUdAsV+WEjd0H2ayPezX1OtOMks8Jh
+	 cfWou71EYHcPUk9v3gTzQN77DF35qIuMHu+mgOYQz3raDgFIPYDATWtS3er45EXPhKT86
+	 DhL4uxcucNIMkRTl0AhCUM+6HVS0QQycRe2y0qMEn5n3l8jEsrJvPestychiGlO0k1x4D
+	 gqqsAmEGugxSMJtOg+km6rRvnxxPIoWSiW9vCQMQueslhWu87FO1L0LtxwO/eh+Z9PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314890;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=3hPXbcbGa5HTi7VcsiFreANsdEavr1HonulEC4hWnZs=;
-	b=gVksuqH2raNVd55ydxxOOKEBdqq4aiCzHUbaErBILFkrWBDRjq6fCY4Mbk8aUd3cCD+7
-	 6IBXaHCAN67SmSd0s2d56bqqTGU0z+1w+DIDzluP1h/ZWUriYC2HRfXnKQbJqB2jc/Q04
-	 y5jdtl7Kzes3sGfpQL45LCwSTYAq+HjjAD1z3/onlM4LMX3t47O585sZr1E1mFA+loI5d
-	 KK8Ym45Ln7F4W+Vv6sjOOKmFrZn6s0CLPjQq+LYXue7aaqRw+63776wKd9HvioU9bmIVx
-	 fWeg2zciLGmkirtil+LYhbl2aBnZTP0vkN5rIJNCTaOWqMfNAe8+Rlw/2mS4bIaxd2A==
+	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
+	b=U4PoDGMXvmipdPQNstoZts0LYGwCnLdbyRPMq6xYPdMj6/DQ9/eayr9SlUE/i6eqvoCk
+	 HgBJBm0kqPApBNo/LzjoZNKXw96UK5vjIhI+F5Ck6pqghB2VEUgErl6K4rxLBGS5z2f3b
+	 Ok9CzhAhgPZcIzc+ytiRFlPotLU5NSDiSo7p70fsC8gnrRif5lBaovMH93rcnMNIDjfCW
+	 lKZpi8h4XIoDRoZL2Va07EgdPnf4xGwPLkd2FSBmmMtWcf68ylKClEReLiw2h83V3rqrD
+	 8vJ3FN4v/vJkPPAT/HHtNvu11IyeMixHDBH7BtPan41L+n/YCv+w9GGZoo8KWgbzJ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gibson.dropbear.id.au;
 	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=OcH86xV4;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC;
 	arc=none smtp.remote-ip=150.107.74.76
 Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A08606A31F;
-	Tue, 15 Dec 2026 06:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A08606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821CE606A6A5;
+	Tue, 15 Dec 2026 06:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821CE606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=OcH86xV4
+	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797314746;
-	bh=3hPXbcbGa5HTi7VcsiFreANsdEavr1HonulEC4hWnZs=;
+	d=gibson.dropbear.id.au; s=202612; t=1797314881;
+	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OcH86xV4qA71J9POiY8vWvSA752wlEmHRl60onswZ4HpVbebnyG/Icd7mmxjmPmvR
-	 Bd7I6pQIhbpmMiknB1Pds/rkKoCZT2phYbbPnCTzps59hvOqS9ZKiF80/NLJuPzdEC
-	 32tBuNXO2NBpctS41ij2H3ToPuQsePEYRiU/FCCzrh6rUE9YxIDuglImDZvO00DFiQ
-	 IhVDeLIJNhMUrqUQqtyFhJLVQTBT2gpAkQHEAFoymN4DsUjyl0rStx/PT4jk1J1qwY
-	 vrgk8OPzePiVM6J+VyLwbaWIV1JeYSR3o8ez7oFcFOf16e/rKbqWVAgbM4wD4Gaplv
-	 X7ifrCbFJbE3A==
+	b=pXGhitTC8dXJKra2FMyBS89AFmk5mLXb8zDu7AQOJN2O/mEhqP3E+jE3WSXq6MiDE
+	 kNRA1f+QJ6lohvrY2ndnXktqOwY0MseQrD1XGBMtG1fdsrjwo85L0V9FOxsSYtOBRX
+	 RfjUdjShDDP8mono9wEdWCb9ZsbQxjIucSVB1x63pSbXquz7XEDySVWeeGha4lKU+J
+	 b49u5vgSV/9jOqV68X/EIWWJNcdMXDU4cvZbf0HxN5IqKtMRtSenZvS4SrpEe9YYY7
+	 Btvxr05XdJxO0koO0qPpC/uSNy29Y1+BaMBr+gyChh6UxWSwKbyHWpJUVOPLsXKNzE
+	 ACEjX9zcqvrBA==
 Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpRP62hSNz4wC0; Tue, 15 Dec 2026 17:05:46 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 17:05:42 +1100
+	id 4jpRRj6msBz4wJL; Tue, 15 Dec 2026 17:08:01 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 17:07:57 +1100
 From: David Gibson <david@gibson.dropbear.id.au>
 To: Herve Codina <herve.codina@bootlin.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
@@ -61,11 +61,10 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Ian Ray <ian.ray@gehealthcare.com>,
 	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 06/22] dtc: Skip possible FDT_NOP before the root node
- and before FDT_END tag
-Message-ID: <ayDYtQFfs3CGWVs5@gractus.seuss>
+Subject: Re: [PATCH v4 09/22] util.h: Add missing <stdio.h>
+Message-ID: <ayDZPLBQVICzVPgY@gractus.seuss>
 References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-7-herve.codina@bootlin.com>
+ <20261126112239.636284-10-herve.codina@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,87 +75,42 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fxg2H8PqcN8IBBqz"
+	protocol="application/pgp-signature"; boundary="G5RXF63m/HH6Ywpf"
 Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-7-herve.codina@bootlin.com>
+In-Reply-To: <20261126112239.636284-10-herve.codina@bootlin.com>
 
---fxg2H8PqcN8IBBqz
+--G5RXF63m/HH6Ywpf
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:22:23PM +0100, Herve Codina wrote:
-> dtc assumes that the root offset (i.e. the first FDT_BEGIN_NODE tag) is
-> present at offset 0 of the structure block.
+On Thu, Nov 26, 2026 at 12:22:26PM +0100, Herve Codina wrote:
+> util.h defines static inline functions which use fprintf() and similar
+> functions.
 >=20
-> This assumption is not correct. FDT_NOP tags can be present at offset 0
-> and this is a legitimate case.
->=20
-> Also it assumes that the FDT_END tag is present right after the last
-> FDT_END_NODE tag. Here also FDT_NOP tags can be present after the last
-> FDT_END_NODE tag and before the FDT_END tag.
->=20
-> Handle those possible FDT_NOP tags.
+> In order to include util.h without the need to include stdio.h before
+> util.h, add the missing stdio.h directly to util.h.
 >=20
 > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
 
+Sensible independent of the rest of the series, so I've applied it.
+
 > ---
->  flattree.c         | 11 ++++++++---
->  tests/run_tests.sh |  5 +++++
->  2 files changed, 13 insertions(+), 3 deletions(-)
+>  util.h | 1 +
+>  1 file changed, 1 insertion(+)
 >=20
-> diff --git a/flattree.c b/flattree.c
-> index 14546f96..b7d81d60 100644
-> --- a/flattree.c
-> +++ b/flattree.c
-> @@ -909,14 +909,19 @@ struct dt_info *dt_from_blob(const char *fname)
+> diff --git a/util.h b/util.h
+> index 800f2e2c..3e2ebaab 100644
+> --- a/util.h
+> +++ b/util.h
+> @@ -6,6 +6,7 @@
+>  #include <stdarg.h>
+>  #include <stdbool.h>
+>  #include <getopt.h>
+> +#include <stdio.h>
 > =20
->  	reservelist =3D flat_read_mem_reserve(&memresvbuf);
-> =20
-> -	val =3D flat_read_word(&dtbuf);
-> -
-> +	/* Skip possible FDT_NOP available before the root node */
-> +	do {
-> +		val =3D flat_read_word(&dtbuf);
-> +	} while (val =3D=3D FDT_NOP);
->  	if (val !=3D FDT_BEGIN_NODE)
->  		die("Device tree blob doesn't begin with FDT_BEGIN_NODE (begins with 0=
-x%08x)\n", val);
-> =20
->  	tree =3D unflatten_tree(&dtbuf, &strbuf, "", flags);
-> =20
-> -	val =3D flat_read_word(&dtbuf);
-> +	/* Skip possible FDT_NOP available before FDT_END */
-> +	do {
-> +		val =3D flat_read_word(&dtbuf);
-> +	} while (val =3D=3D FDT_NOP);
->  	if (val !=3D FDT_END)
->  		die("Device tree blob doesn't end with FDT_END\n");
-> =20
-> diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-> index 65ea5894..a9be92a9 100755
-> --- a/tests/run_tests.sh
-> +++ b/tests/run_tests.sh
-> @@ -597,6 +597,11 @@ dtc_tests () {
->      tree1_tests_rw dtc_tree1.test.dtb
->      run_test dtbs_equal_ordered dtc_tree1.test.dtb test_tree1.dtb
-> =20
-> +    # Check that FDT_NOP are well skipped and not present in the generat=
-ed dtb
-
-Nit: either s/well/correctly/ or drop it entirely, "well skipped"
-reads strangely in English.
-
-> +    run_test nopulate dtc_tree1.test.dtb
-> +    run_dtc_test -I dtb -O dtb -o dtc_out_noppy.dtc_tree1.test.dtb  nopp=
-y.dtc_tree1.test.dtb
-> +    run_test dtbs_equal_ordered --noskip-nop dtc_out_noppy.dtc_tree1.tes=
-t.dtb dtc_tree1.test.dtb
-> +
->      run_dtc_test -I dts -O dtb -o dtc_escapes.test.dtb "$SRCDIR/propname=
-_escapes.dts"
->      run_test propname_escapes dtc_escapes.test.dtb
-> =20
+>  /*
+>   * Copyright 2011 The Chromium Authors, All Rights Reserved.
 > --=20
 > 2.56.1
 >=20
@@ -168,24 +122,24 @@ david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
 				| around.
 http://www.ozlabs.org/~dgibson
 
---fxg2H8PqcN8IBBqz
+--G5RXF63m/HH6Ywpf
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2LUACgkQzQJF27ox
-2GeMsw//Wu7uIN08dYm9tlFj8KOuizkFMWzHCrkUCTxEuCDArqqzPd2kXSGNlPZq
-MmGiDoNiGAuVU0D0GKERCn3n7M3GH3v9MJjR9BSfpuY82ies56Nl1/az29aPCNQ1
-qiMSLoWfybgQuqgZoSc5k4qhf52m0E3kfux5Z1rvt9acFb3aKhaBL8pGZzykgKRQ
-vZ8UuY2yJYw/8XaBSUOxg+edOJzidGgWJLOWWvllYKadUosBBO4ydAOrYss3TozE
-2wxZSOMM6hYxkzzm/22xlAMdUUr2xuofRoqqJ3UZoJtV8eKnLTtHeBZ+52SOL3Gu
-QjlQ9ErUVVmbQNkLJsQrr4KyDl1tVU4WFrs9gjp5udhmhOghzQlof1/L93C+yoAf
-gMa5rexN9dmhj/JXAM+BX7WjCNRgIFk6v4WTqFPDEa432IOPdgfiAcbRtEztmlUi
-Zb5XNEVQ5NZBDW+cjaV/ESHIqVXKZf8/DW5D99K9AwRBsqLNRtKLyfQcgR/6ja4u
-YjrRQY1FoymLrXhh2++1jjUGDBccUiGZtejfO2E3CWfGAt5bSdUYDszYkbstbaqV
-xg004L83yDm163jRtz8esDSnuE58G/AHcLp9Pz/CHlJ4tsc0G+4xpajeXBBUOO9Z
-n+G1k8Cg9pLfhH8XpjJO9pdG/JXcoGd01Uc7xjRGElupY3c68D8=
-=ukAY
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2TwACgkQzQJF27ox
+2GcR1g//c+KncUgyMHAe3Cm9mgA91M4H6wB/mtTCUB9biLhkZSD4JgtxiqU9yJ0c
+OEXeDfsu17eD+bLLFnGu0M6j7Fbv0J8IaWrZxZzDM9l+GREEg+ePssxNAeT7wxyH
+ImYe081H+Vox7g3mWii0085BkNmrTc/KNhrsokaTb/BQulkZ451SrD8uAXcX4mmi
+Hwxj2Rgwje6J9y5FvPzhrtBnkkeEE0OQltH8F6rL6u4yN5cdzS/piXcliVcs80az
+8MHl3jlA/+8Xz8wjpB5EBT1vD/K2GBhDq8c9t3fbxqr2HQTcMW/r1h4A4SxPviyU
+mnDA80qhJZi5Yvmc3PaxNlHsfKwHxJxrCPgx7jSQx65sDDmh6FOJwTGrE6HH1o6J
+fVoz/C0mqnn0AZ7sLQojdzJCRjB+eswpYgPvJQEbNMiz5ejn9PndayNS8FRsBOSM
+49Gwwt/J/T+/ClS0rq51TkK6nOHElTFiyhiiEgmred/tAJf46JFcm6ugjYErG3Ly
+t+HipGTkuBSGAUUkpc2BwxtlYr2HRH04gTeFK6ybc5JZZg3gl8aIMn60N6OJVIl2
+FxQbqLcXQAo2qjolojbTppM4JLJ64/kggPtK5MGP9cNIr0Tqn++O4sLkPq+Z2rNE
+PvPq7n/c1MeAzxJHFyY/TgM4ynsRc6wkYZZoy9VXsyMKoFmM+3I=
+=a84U
 -----END PGP SIGNATURE-----
 
---fxg2H8PqcN8IBBqz--
+--G5RXF63m/HH6Ywpf--
