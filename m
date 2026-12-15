@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346489;
-	b=hCfzFcVsdvR/Of6D0UJhl21QGlZXSJCIbBW83TjoJD4D4K0Z75gCXeNMiFhrNJfVk7Gw
-	 ttCSTn9PhBet/kT5DfOwEsGEtd1d3Wcms6mi2vyvek6OXMhfUeh71hW6fPJFV40Wv7ere
-	 +C5Ft0vkxpmGa4qLilzxd9HK/2bjZTkixnFUQkS77QYKsN3T272gMPTfm9pl9Gzg/eY2h
-	 D5DyJojYhgpNaImloosvNUQYbNICyccA9aOfClkN2/iZfSPSz8I1IP+KNfhOY4s4Wniyy
-	 GvTNMtjmoU25+K/Avn6KTLaCnouXqCKeSbEylBqXFpogH6/Mp4jMfBViqstmconaxaQ==
+	t=1797346493;
+	b=PmFX4bzn0AVdfrf/zKqodM2/K75x3zKQC2zsN3FluDSKhdx58pFDqdanDnoePqoTpLXa
+	 2elwRc3sB5LWQDFm0L1TEvnBL5QhVTF90ytJoELr55g+66LoxT830M2iPjjhFPxJ+APMw
+	 TQS4OP01nRoZlaQLxTg2LjNfNnnQqLJIps4NJU7y+JfW/wZNuGmIviVNXr6fB1LrygXZ+
+	 Ewns24K7HgmyetFAX235S/oUSM3EKfdzdRYK56nN68vAMLMXuixYAlnsm9KMKn1bbXHS6
+	 QOV8cijcaeTD+i4/NSv7T9jn3GlMCf8JNmd59uzfMBwAqIljtMzwqI+hm9TA7/T3/Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-	b=GDR26XYSDbroWxIwcT5f1nWj/mFvN2HJbB+gzDI1mpx8c5E1NxOHqT30uha2WOzEA7h8
-	 YVCNNLj1e09W1AQLP74kIyd45ppQmwG+kjJVNc0XeXeqqKGv60de7v9xALXHUttdtJamq
-	 UooEEhPstiZVgmODkzyUcyeh2SrHt1ZZIMuJ8tPAeL/SOiyuxxvBMiEENJV/lImTCF7YV
-	 fvF6FKB6v9YKdTdS1YXOVRiReKqwd3/tI/bN4fvznuLQUWQdma0aMvfP/AgQuCaLluNJA
-	 9r0rPAj06nq2+DP8AaJe/2WEdaip3hY5DcaliAvrR1Rv6nXDAHGqZdJG5zu9HOwLvew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346493;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S96GKRfVBOe20PJG+fYarK/aS9+dbNFqRkRKGVFRa7Q=;
+	b=lR9kYNloUnrIHjoVvdtWsjxDg6Ohkmp082PwNQJlnFlXeMu+NBh8BVUojgYyH5T4M/BE
+	 5g8+HshN+80ITHpOtalxzsSbHGgvL4yD8axYIK5JvC+GpOJgQKQhl825786AIQjY8Tciq
+	 BHHv4G5Fgr0xdnvYmnSU8v1SLF+9DjYffGf6WkdhqNNQTSdMa14k9Y/ezZlEEL9Fqa+eH
+	 hE2aOrwzfMMFeEFp2LVITXi0CQCsSgEKuoDHaWASvsE4BKDGo3GDYQqTSMRt/eHFZmqB2
+	 4I3N6UCtdzC1Pr0arnMsa7NANhhVG7l9WBNZVe/nHOOVZu7APuOaWTS60thn1Ot9Tdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Zm5Yq3bP;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ2xhhYT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0D8606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBC5606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:54:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Zm5Yq3bP
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490d59c3edaso592363f8f.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 06:54:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797346486; x=1797951286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-        b=Zm5Yq3bPwVupshmaTZ+KFPONGRLFXLofjb0eDCdArq9Q+/a/1W73NWvJ5f8f+8VLFS
-         ozj9+7oZ8oHN25J/Q7SlI+SnMZpjtE9AXPJKtdeED2UfSpQlwMtdoB/C5SjnqTj4n952
-         uKmNv+2vRUU1XRE88np/yPCxO/pokB9Cr90NSpTegm/lcO96KiK550dbLbhQuRx/lIPG
-         BpXcTZqpo3bZ1aCB4o4DxokkIYUDi3h6jkM+Q0XNM203v5lPahHsNZmSI7a2mwkXbyk/
-         j8Hi39+aQGjjhOWiuH8cF8hufdEsVv3jzaM/ksxTmVQw1CxAFFJ9c8J4OAHXWmvvXdCV
-         vHpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346486; x=1797951286;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-        b=x+ZsB0tobY/SHAR+JngaZgpnHRqr/3Orx72oZtTWz3gKHtkiGtHsi1LgydNLvIDZeZ
-         fxZUGkjzjhYcCtujqJS8tod2Mj4DxaaVEoDrwlcR+WFoe9qkm4yjqgWac2fUZLkMw+pg
-         IlvE+jwOLyQvd5OXys5LeZOXK4f+i1j9mdu6pvODpjPULyR604cxSNuApxgknm0AjmmU
-         dkZWZhjduBJ7ZdSY3T1LkHUCxZoQh7yKyvzWW/jCG9K1MvfCefBFIc5oSV9GjCxmpvF6
-         H05zoDXKc7lC7YWyKZs2a0vrRSZYrzrCez7bLbtUAspzZR3G4X7yQvJ5VzW9zZ4E43Qr
-         DCSQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9Vy8M5dhxCiv8/09woWoAlbbZDnuLevAY5BogwN3N70L1iuKzrf1nrey4MOJZPJsTXfB9GOJTtpTF@vger.kernel.org
-X-Gm-Message-State: AB4q+uFI3z+CvqZHYi+//+/PI9eMowamOwza7Lb5d7AZjE+Fi0WCiCWy
-	kMsLM0u6dUkKzo7yxkgh/DtV2j5nMCIBS70JYPHmAgz1RrpA2fHL8exhtW26TSevioCu1yD6hI5
-	6hJ0G
-X-Gm-Gg: AZFdTZexTu/HaKGNIsXd9KrrzIlpEcAxw9SEnbmt+xpk9ULLwtNrEF2OUl/sn2//bW7
-	8Mbbe+zKfN5OpWTleTsk2vsIzfvLOGTEatdDEeCkcXT5B7eZXIpdRjyphOvWASXGhaFW9153Jiv
-	pA5NKjLaQ0cIJLsTDGEs7K7mNpOtygTA4qXHGUxUpTtv5z4pFnEiqlvbIKCvHO1p9TOIFPXGjet
-	KJ9zK4s7U/Qe8ACk7pLIvjSr4kt/shz2mDJw1cPNNX0nZeLC/IDnq7stxSW2mFfjtWK/nXQBvwC
-	AcTIWvUgiE/jQg3aWzFnWEMEpepsOEllyt0tyYfpvtN3UnmnsBMfsB+pxFbburFhqAZ1AcLjj5F
-	JjJC3SX29O8yk3Rkiu03OiUfH57lcOH6Oil3WMORGP9f/I5g4gHk3g5/+oWVmKlJI6ToAxyHKfZ
-	c/j7I/JFmxVHgFnTvrlfTPdaqIsg6ZFR9wLh6NkH+ekY+W6Z2GuFx8G9fh4uyQdEZAd9tVinfj8
-	YRUAVhjbXINV2cc/m47zY2cO4L7fEX6jfewlvAHUZbhIT65OS8AW9bdi157dIJ2BkRaILW0s3Md
-	4paknnw3MbRLqfHaJJbEvlSIkbThPR3uvQp3OCnVRVPJED3z3vzof0HpxDiB4jI4z5a6WgEUliG
-	4UaS34SmwFH+C8ZyyNT0KXQo4Kn9TfCgDVuPc+bBhOsdwK9tOmQGo0lrn4ObHONq0klaLZkagEf
-	NI1lxOs62z
-X-Received: by 2002:a05:6000:603:b0:491:cd7:e96b with SMTP id ffacd0b85a97d-4e90502fa22mr5728417f8f.15.1797346486525;
-        Tue, 15 Dec 2026 06:54:46 -0800 (PST)
-Received: from ?IPV6:2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c? (2a02-842a-aa82-f701-d0cf-8b55-c45a-2d6c.rev.sfr.net. [2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59aasm4199649f8f.30.2026.12.15.06.54.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:54:45 -0800 (PST)
-Message-ID: <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
-Date: Tue, 15 Dec 2026 15:54:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ2xhhYT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764441F00936;
+	Tue, 15 Dec 2026 14:54:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346493;
+	bh=S96GKRfVBOe20PJG+fYarK/aS9+dbNFqRkRKGVFRa7Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QJ2xhhYTpqIj87XtuQp80I+a5umskM6JEoXUbBpeKJbQhikUftRYN11aF/Nq6lb8j
+	 MsqB0usQ5A8KjC/DC7E8S8JHhFxivzb0ikW7MiZWlOPi7yczcaPWV2uLTht7Qq/jWy
+	 cfaOYxLhkxEMs/M4j/7dci2/aS63xM7NLFFXGJqxofidk+lsPdPJ2VdF6v3IiAMfr4
+	 f7NEoQwzdllDSrGfgVH0CC35ShjwEQb1xfW9p7imEf3lf+fgGCV01+fpJjeeILvyF4
+	 ajoGnrmqTa2+RnHByEc3jH0yYPVdjOYSUo9upCA4zXfiHOUxLQAiAhW44DKJ0+gIsc
+	 pP7mgpsCsXTjw==
+Message-ID: <sashiko-outbox-270889@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 05/10] net: stmmac: qcom-ethqos: add
+ DLL-bypass for PHY-managed RGMII delays
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohd Ayaan Anwar" <mohd.anwar@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+ <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,184 +61,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/10] hwmon: (pmbus/lm25066) Add support for LM5066H1 and
- LM5066H2
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268782@kernel.org>
-Content-Language: en-US
-From: Julien Panis <jpanis@baylibre.com>
-In-Reply-To: <sashiko-outbox-268782@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 14:54:53 +0000
 
-On 12/14/26 15:54, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] hwmon: (pmbus/lm25066) unscaled b offset in lm5066h_pin_coeff
->    for 10/12.5 mV
-> - [Medium] hwmon: (pmbus/lm25066) 0xa0-0xa4 collision in
->    lm5066h_read_word_data()
-> - [Medium] hwmon: (pmbus/lm25066) wrong write order in
->    lm5066h_set_current_limit()
-> - [Low] hwmon: (pmbus/lm25066) lm5066h_setup() writes registers before
->    DT validation
-> - [Low] hwmon: (pmbus/lm25066) missing Kconfig update for LM5066H1 and
->    LM5066H2
-> --
->
-> commit bd790abae4761912cfb4201a1d9127d6061f41ed
-> Author: Julien Panis (TI) <jpanis@baylibre.com>
->
-> hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
->
-> This commit adds PMBus support for the TI LM5066H1 and LM5066H2 hot-swap
-> controllers to the lm25066 driver, including their conversion coefficients,
-> min/peak/average telemetry registers, and device tree properties for current
-> limit and ADC full-scale range.
->
->> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
->> index e6617f47ca84e..8f0fba02fe469 100644
->> --- a/drivers/hwmon/pmbus/lm25066.c
->> +++ b/drivers/hwmon/pmbus/lm25066.c
-> [ ... ]
->
->> +/* Input and output power, indexed by ADC full scale range and current limit */
->> +static const struct __coeff lm5066h_pin_coeff[2][LM5066H_CL_COUNT] = {
->> +	/* ADC full scale range = 1 x VCL */
->> +	{
->> +		[LM5066H_CL_10MV]  = { .m =  4256, .b = 6690, .R = -3 },
->> +		[LM5066H_CL_12MV5] = { .m =  3404, .b = 8003, .R = -3 },
->> +		[LM5066H_CL_15MV]  = { .m = 28370, .b = 4699, .R = -4 },
-> [Severity: Medium]
-> Should b be scaled down by 10 (669 and 800) for these two R = -3 entries?
->
-> pmbus_reg2data_direct() computes (Y * 10^-R - b) / m, so changing R from -4
-> to -3 requires dividing both m and b by 10.  Compare the 2x FSR entries at
-> R = -4, where b is 6692 and 7998.  Leaving b unscaled inflates the offset by
-> 10x, shifting power readings down by about 1.4 W (10 mV) or 2.1 W (12.5 mV)
-> on a 1 mOhm shunt and shifting written power limits up by 6 to 7 counts.
->
-> [ ... ]
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: stmmac: qcom-ethqos: DLL-bypass omits POR reset and
+  INTF_SEL clear
+- [Medium] net: stmmac: qcom-ethqos: rgmii_setmask() sets all 15 bits of
+  RSVD_CONFIG15
+- [Medium] net: stmmac: qcom-ethqos: probe warns instead of rejecting
+  non-rgmii-id mode
+- [Low] net: stmmac: qcom-ethqos: probe dev_warn() repeats on deferred
+  probes
+--
 
-The values are the datasheet's, verbatim: SNVSCT1A lists m = 4255.5 x
-RSNS, b = 6690, R = -3 for 10 mV and m = 3404.4 x RSNS, b = 8003, R = -3
-for 12.5 mV, consistently in the READ_PIN, READ_PIN_PEAK and READ_POUT
-tables. I agree they look odd: they are the only entries with an offset
-of 6 to 8 counts, all the others are below one count.
+commit 7abacb06a170af744a1eb24b1fd8f9d898274e7f
+Author: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-I checked them on an LM5066H1EVM (250 uOhm shunt, 48 V, 4.5 A load),
-comparing READ_PIN with READ_VIN x READ_IIN converted from the same raw
-readings, at every 1 x VCL current limit:
+net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
 
-     current limit      PIN / (VIN x IIN)           PIN / (VIN x IIN)
-                                 published b                    b / 10
-     10 mV                0.981                    1.018
-     12.5 mV             0.967                  1.022
-     15-25 mV          0.942 to 0.977 (0.958 on average)       -
+This commit adds a DLL-bypass configuration path and 100M/10M link clock
+rate handling for RGMII_ID on platforms with PHY-managed delays, guarded by
+a new phy_managed_delays flag.
 
-With the published offsets, the 10 and 12.5 mV points line up with the
-other thresholds. With b / 10 they would sit about 6 % above them. The
-board only develops about 1.1 mV across the shunt at 4.5 A, far below
-the datasheet test conditions, so this is not conclusive, but it does
-not support changing the datasheet values either. I will keep them in
-v2 and ask the datasheet owners to confirm; I will send a fix if they
-turn out to be a typo.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index f2428f0467bbb..d14bfbcabbdff 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 
->> +	if (new2 != *setup2) {
->> +		ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP2,
->> +						new2);
->> +		if (ret < 0)
->> +			return ret;
->> +		*setup2 = new2;
->> +	}
->> +
->> +	if (new1 != *setup1) {
->> +		ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP1,
->> +						new1);
->> +		if (ret < 0)
->> +			return ret;
->> +		*setup1 = new1;
->> +	}
-> [Severity: Medium]
-> Can writing DEVICE_SETUP2 before DEVICE_SETUP1 transiently activate a stale
-> current limit on a live rail?
->
-> When LM25066_DEV_SETUP_CL_CFG is already set with a 10..22.5 mV threshold in
-> DEVICE_SETUP2 and probe reconfigures to 25 mV or 50 mV, clearing
-> LM5066H_DEV_SETUP2_CL first immediately exposes the old LM25066_DEV_SETUP_CL
-> bit until DEVICE_SETUP1 is written (or permanently if that second write
-> fails).  For example, switching to 50 mV with a stale 25 mV bit can trip
-> overcurrent protection on a live rail.
->
-> When *setup1 has LM25066_DEV_SETUP_CL_CFG set and new2 clears
-> LM5066H_DEV_SETUP2_CL, writing DEVICE_SETUP1 first while DEVICE_SETUP2 still
-> overrides it avoids the intermediate state.
->
-> [ ... ]
+[ ... ]
 
-There is an intermediate state, but it can not trip the rail: it only
-exists when moving from a DEVICE_SETUP2 threshold (10 to 22.5 mV) to the
-25 or 50 mV setting of DEVICE_SETUP1, and the stale DEVICE_SETUP1 setting
-that shows through is then 25 or 50 mV, i.e. always above the old
-threshold. In the example, the threshold goes from at most 22.5 mV to
-25 mV and then 50 mV. What can happen is the opposite: going from
-22.5 mV to 25 mV with a stale 50 mV bit briefly loosens the limit to
-50 mV.
+> @@ -515,6 +528,58 @@ static void ethqos_rgmii_macro_init(struct qcom_ethq=
+os *ethqos, int speed)
+> +static void ethqos_rgmii_id_macro_init(struct qcom_ethqos *ethqos, int s=
+peed)
+> +{
 
-Still, there's no reason to allow either, so v2 will write first whichever
-register does not select the threshold yet: DEVICE_SETUP1 first when
-moving from a DEVICE_SETUP2 threshold under register control to 25 or
-50 mV, DEVICE_SETUP2 first otherwise. Your suggestion alone would not be
-enough: coming from pin control with a stale DEVICE_SETUP2 field (it can
-be stored in the EEPROM), writing DEVICE_SETUP1 first would enable
-register control with that stale, possibly lower, threshold. Writing
-DEVICE_SETUP2 first is the right order in that case.
+[ ... ]
 
->
->> +		ret = lm5066h_set_current_limit(client, cl, &setup1, &setup2);
->> +		if (ret < 0)
->> +			return ret;
->> +	} else {
->> +		cl = lm5066h_get_current_limit(setup1, setup2);
->> +	}
->> +
->> +	if (!of_property_read_u32(client->dev.of_node,
->> +				  "ti,adc-full-scale-ratio", &val)) {
->> +		int new2 = adc2;
->> +
->> +		if (val == 2)
->> +			new2 |= LM5066H_ADC_CONFIG_2_FSR_2X;
->> +		else if (val == 1)
->> +			new2 &= ~LM5066H_ADC_CONFIG_2_FSR_2X;
->> +		else
->> +			return dev_err_probe(&client->dev, -EINVAL,
->> +					     "invalid ADC full scale ratio: %u\n",
->> +					     val);
-> [Severity: Low]
-> Should both DT properties be parsed and validated before writing hardware
-> registers?
->
-> If ti,current-limit-microvolt is valid and ti,adc-full-scale-ratio is not,
-> lm5066h_setup() returns -EINVAL after lm5066h_set_current_limit() has already
-> modified DEVICE_SETUP1 and DEVICE_SETUP2 without rolling them back.
-> Similarly, if the second write in lm5066h_set_current_limit() fails, the first
-> register write is left modified on the device.
->
+> +	if (speed =3D=3D SPEED_1000)
+> +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONF=
+IG2);
+> +	else
+> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONF=
+IG2);
 
-Agreed for the first part: v2 will parse and validate both properties
-before any register access, so an invalid device tree leaves the chip
-untouched.
+[Severity: Medium]
+Should this set all 15 bits of RGMII_CONFIG2_RSVD_CONFIG15 at 100M and
+10M?
 
-For the second part I will not add a rollback. A failed SMBus write at
-probe time means the bus or the device is not working, so a rollback
-write would most likely fail as well, and probe fails anyway. The next
-successful probe rewrites both registers from the device tree. With the
-new write order (see the previous point), the first write alone never
-changes the active threshold to something else than the old or the new
-one either.
+RGMII_CONFIG2_RSVD_CONFIG15 is GENMASK(31, 17), so rgmii_setmask() writes
+0x7fff across all 15 reserved bits.  If the hardware expects a specific
+bit or value via FIELD_PREP() rather than all ones, setting the remaining
+reserved bits risks undefined behavior on 10M/100M links.
 
+[ ... ]
+
+> +static void ethqos_configure_rgmii_id(struct qcom_ethqos *ethqos, int sp=
+eed)
+> +{
+> +	ethqos_set_func_clk_en(ethqos);
+> +
+> +	/* For rgmii-id mode, the PHY should add the required delays.
+> +	 * Therefore, power down the DLL and program it in bypass mode.
+> +	 * Program the IO_MACRO as per the settings recommended by the
+> +	 * programming guide for bypass mode. This will ensure that the
+> +	 * MAC core doesn't add any additional delays.
+> +	 */
+> +	rgmii_setmask(ethqos, SDCC_DLL_CONFIG_PDN, SDCC_HC_REG_DLL_CONFIG);
+> +	rgmii_setmask(ethqos, SDCC_USR_CTL_DDR_BYPASS, SDCC_USR_CTL);
+> +
+> +	ethqos_rgmii_id_macro_init(ethqos, speed);
+> +}
+> +
+>  static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
+>  				       phy_interface_t interface, int speed,
+>  				       unsigned int mode)
+> @@ -524,6 +589,12 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_pri=
+v,
+>  	unsigned int i;
+>  	u32 val;
+> =20
+> +	if (ethqos->data->phy_managed_delays &&
+> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_RGMII_ID) {
+> +		ethqos_configure_rgmii_id(ethqos, speed);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Can ethqos_configure_rgmii_id() leave active IO_MACRO mode and clock bits
+misconfigured after kexec or firmware initialization?
+
+This early return skips the rgmii_por reset loop, and
+ethqos_rgmii_id_macro_init() does not clear RGMII_CONFIG_INTF_SEL (unlike
+ethqos_rgmii_macro_init()) or the clock-selection bits
+RGMII_CONFIG2_RGMII_CLK_SEL_CFG and RGMII_CONFIG2_CLK_DIVIDE_SEL.
+
+Unlike the bypassed DLL and DDR delay fields, those bits are in the active
+RGMII datapath, so non-POR values left by a bootloader or prior kernel
+would break link bringup.  It also leaves SDCC_DLL_CONFIG_DLL_EN and
+SDCC_DLL_CONFIG_CK_OUT_EN untouched.
+
+[ ... ]
+
+> @@ -908,6 +979,12 @@ static int qcom_ethqos_probe(struct platform_device =
+*pdev)
+>  	data =3D of_device_get_match_data(dev);
+>  	ethqos->data =3D data;
+> =20
+> +	if (data->phy_managed_delays &&
+> +	    phy_interface_mode_is_rgmii(ethqos->phy_mode) &&
+> +	    ethqos->phy_mode !=3D PHY_INTERFACE_MODE_RGMII_ID)
+> +		dev_warn(dev, "Only rgmii-id is supported with PHY-managed delays; con=
+figured %s\n",
+> +			 phy_modes(ethqos->phy_mode));
+> +
+>  	if (WARN_ON(!data->setup))
+>  		return -EINVAL;
+
+[Severity: Medium]
+Should qcom_ethqos_probe() return -EINVAL here instead of warning and
+continuing?
+
+Allowing probe to succeed lets a non-rgmii-id DT fall through to the
+legacy DLL path in ethqos_fix_mac_speed_rgmii() without a POR reset table
+and doubles 100M/10M clock requests to 50/5 MHz in
+ethqos_set_clk_tx_rate().  On platforms whose RGMII clock table lacks a
+5 MHz entry (such as gcc-shikra.c), the 10M request silently rounds up to
+25 MHz.
+
+[Severity: Low]
+Can this dev_warn() repeat on every deferred probe?
+
+data->setup(), devm_phy_optional_get(), and devm_stmmac_pltfr_probe() all
+run after this check and can return -EPROBE_DEFER, re-emitting the warning
+on each attempt despite the commit message saying it warns once.  Using
+dev_warn_once() (if this is not rejected with -EINVAL) would avoid the
+duplicate log lines.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-shikra_eth=
+ernet-v5-0-ea0221089a80@oss.qualcomm.com?part=3D5
