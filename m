@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344391;
-	b=lPeji7aYI+mUk/eKgAlweU61j1cUsv933g0FEcRe3lONosPS8YhQjpnWayar/NV5tWZj
-	 6oKZ7RL6MnIvuNZ89fVq+Vj1SLnFluMWbNw8uXkaLCNeAC+DTFk7ewBuNSTtibR1sSuI4
-	 HVoSvxpLIZI/BpKFWlfr72dvca1Vtq3WypoMLvmk1LEaRnp7oynHPHxLq27voKH+nGRHo
-	 RLivPd1nmo0079j6L//ysADINrQXzkRFID8iYs2NSeazey0xUHYnDkbpUxcMLZcsomvRB
-	 80RmapdYg/Sour2r9kaFkE+BFhrgWa+vN3zeTHfBb5IdJQKrUL34UFJjA9o81URUc9g==
+	t=1797344838;
+	b=FrlmsfQfkCAjPwAv8HbpRQ62520MsG92is/BPUWBIU6+0TignxKbbS59SevJzEo3mGmc
+	 50a5NxvQl0jg9TJUBCJtIKz8TTfep9aF2VzhoJHLhyuxcUpvbRw7bndRUrSHBkymTteq0
+	 WD/WuKaEOgf5BNmnmS5kigUJN83pu8JSBf/F/27RTeVzRALOY6KIKobeNS+LM6iX1eDeN
+	 9hO1OfgnPvWzeF7h5XtggGGN3qU3b2Qu6yycDb5zTmpAHt8oJ6rJNMwtPvymM3lzoqD1g
+	 IKioO4+bQk99u9kzh+/lVnVeO/C2JjXf98fp8x94y9ggBs9g/bIJOedxynOukrPJ/yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344391;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6x7e/z4TWb4nypPT1743rk/mL5ONn12Dkqg3z6k0Sj0=;
-	b=DOGKJ+1xOAW4mqFM6rGVYxHrODmnm+zQtTAoeWA/w8kKBNc2bq98GaSLqXZm3Rjzf4WZ
-	 3PPJY84Kc7XniSvsbcd3nVguWuPkmHcSvEoRFkhyKFHAefyfF8b+nY0H1NmPzz7tU6jjY
-	 r049bz+ktuEMNhYrfDPCg4stClv4y01vqxAiqYqpSc1n4psaaQt4nbXWMZLzXqHHhSBrH
-	 4kuNUhCvSYDEoChPRHgNAaxqgrxF5GDIEDK2i3ZJUW75oYX6Cf5FFJnw5YhM4NexuDDPz
-	 Zok7bXi4DLBTRiEJ/jkTOO8ZAdrfva70yRmPCCzMGQDDpdTgqXzXQ7/A75Pq5RJFRHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344838;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4NBzmeBEa5t6HHt7E2VH3RYr4WqtCnE0mUT8lOOxVKk=;
+	b=BJrtgH+FEkkbCqtyHF2LRvte9VABnOf/ZwY6Nfz6rwk5yGHDUX6wyOgJThlUbdVVMdOG
+	 CVdN+VWcjqSRslYnqn1ti9iG/G8ic/+N3Nt0UX+NlV+J/7z2Kvjah+ClQg6FsO3ADsCwi
+	 n8zXkUqmLgaKYYpgIExOfJNM+U5Kx8cxDAIMjiFtuXczH42WBBFFQ3qGmpI+A0cqA7kRH
+	 WBPOBfRjXf6TtT64M/Wl4eYbEt2yqCG5+4UUCUxZENJXUHAiLgs/SPzmWRwBzk+6OfaWP
+	 JtVg5D3jl8HbMhRHlmhBQuH6hGM9hSLI2a8sU8E1N0flCS4ZDKJrdkgBfLd+3uKNG/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAlBngTL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irPEbrEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263D0606A329;
-	Tue, 15 Dec 2026 14:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FDC606A31D;
+	Tue, 15 Dec 2026 14:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAlBngTL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38DD1F01572;
-	Tue, 15 Dec 2026 14:19:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irPEbrEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954601F00936;
+	Tue, 15 Dec 2026 14:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344391;
-	bh=6x7e/z4TWb4nypPT1743rk/mL5ONn12Dkqg3z6k0Sj0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kAlBngTL7gTdysQeBii5Az5eV7OpSccmVPiBxl0Rg2eZ+fwJEMwwYJePw8D4fxvvG
-	 BqPlSXZxRjmrwBjRpV6nCPsPwMYzhyDt0YYtKx7Lk/27x767KN6YGfZYn6fMnZ776l
-	 omR6LjHQl5ol8kUA/7hSENJaUUXhQUKmN0UwxZzDFq7KrCaPv3kIdku1E5q3t24B0Z
-	 8Gwe6bdAvaiFYXoNTnaiqMxC8VQweDgZV5YT6nnvOfEfdeJvRHy6UY7pPsZOPkp8vA
-	 A9ylEf/ywwrosSOXTwKK2eF2JYMGBGl6c9/tWGSgNOkOKqlzh5zd4P4uKLP/EO2Zaz
-	 UncEpwcNq/S9A==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Daniel Palmer <daniel@thingy.jp>, 
- Romain Perier <romain.perier@gmail.com>, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
-References: <20261211204902.2497797-1-angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH 0/2] spi: Add MStar/SigmaStar SPI flash controller
-Message-Id: <179727980660.34690.4208373318237993219.b4-ty@b4>
-Date: Mon, 14 Dec 2026 20:23:26 +0000
+	s=k20260515; t=1797344837;
+	bh=4NBzmeBEa5t6HHt7E2VH3RYr4WqtCnE0mUT8lOOxVKk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=irPEbrEpmY0iQ2LM6VG4YwlGWeQnyCztVWDqhguw1mSoIM8G23mLR2jSdIfC+E2pn
+	 x1IOkSoWpriSzCFrBd9mZBllYuNIn0YAls/AwOAD3OEl4kiXf5GT68wNKMr+M6G9iN
+	 yF/d7mYu89+/pzE3l3Ig2Qkup6grmcDruLGMkLnmI21E8Uv5XJBdwzdb8Fd9MSvPfo
+	 CnPbHQhovxBN+abBLeydQqejqsAynvV0eGWmo/OZbxqawQfddYjE2O/nfcyb+Rtp4m
+	 zmR2/8o1W4o8ono2qbxj+dbN6f234pqMdL2ibB2EvhhZXp3RIyG9HXyFK/1ejyA+J8
+	 kyVNCfO4wwTiw==
+Message-ID: <sashiko-outbox-270808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG
+ voltage range support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jun Yan" <jerrysteve1101@gmail.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261215141210.617139-6-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-6-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,61 +61,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1768; i=broonie@kernel.org;
- h=from:subject:message-id; bh=lleVVJyHQuSwzo5ASKE/JCFs+ipMfSCBk+Q322EIXRs=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVfZo8jx4NX6rrOSldsd9lRaX0VJkaFR2zim074mOnJ
- zxIzr/YUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgJvcysjwOiZBxPGe0yK1W2+2
- nBW2LhN/s4ThUHVd8uIPHb5VdxIyGf7wd3+fzT//xtrZr/4qnJFdPVvHp+Ol+qlNATEFLezaxpH
- 8AA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Tue, 15 Dec 2026 14:27:17 +0000
 
-On Fri, 11 Dec 2026 21:49:00 +0100, Angelo Compagnucci wrote:
-> spi: Add MStar/SigmaStar SPI flash controller
-> 
-> This series adds a spi-mem driver for the controller of the boot SPI
-> flash of the SigmaStar SSD201 and SSD202D. No driver for this
-> controller is in mainline or was posted before.
-> 
-> The controller has two parts that the driver uses:
-> - FSP, a command engine: up to 15 bytes out, then up to 10 bytes in,
->   per command. The driver uses it on one line.
-> - A memory-mapped window for reads. The read opcode, the address length
->   and the data bus width (1, 2 or 4 lines) are set in the QSPI
->   registers.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] regulator: bq257xx: unclamped 12-bit DAC field in
+  sc8886_vbus_get_voltage()
+- [Low] regulator: bq257xx: inaccurate comment on high-to-low range
+  switch voltage
+--
 
-Applied to
+commit 556c70cbff70381b2dc1cc77a45633d7abb7b301
+Author: Jun Yan <jerrysteve1101@gmail.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
 
-Thanks!
+This commit adds two-range OTG voltage getter and setter callbacks and
+regulator descriptors for the SC8886 and SC8886S chargers in the bq257xx
+regulator driver.
 
-[1/2] dt-bindings: spi: Add SigmaStar SSD20xD QSPI
-      https://git.kernel.org/broonie/spi/c/c2e5c613b800
-[2/2] spi: Add MStar/SigmaStar SPI flash controller driver
-      https://git.kernel.org/broonie/spi/c/5e184658110a
+> diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq=
+257xx-regulator.c
+> index 577b277efd7fc..f45c149703320 100644
+> --- a/drivers/regulator/bq257xx-regulator.c
+> +++ b/drivers/regulator/bq257xx-regulator.c
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[ ... ]
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> @@ -73,6 +75,142 @@ static int bq25703_vbus_disable(struct regulator_dev =
+*rdev)
+>  	return regulator_disable_regmap(rdev);
+>  }
+> =20
+> +/*
+> + * The SC8886/SC8886S OTG voltage DAC has an extra range-select bit:
+> + * depending on it, the programmed value either maps directly to the out=
+put
+> + * voltage or is offset by a fixed DC voltage. The setter translates the
+> + * regulator selector to the DAC field; the getter returns the actual ou=
+tput
+> + * voltage.
+> + */
+> +static int sc8886_vbus_get_voltage(struct regulator_dev *rdev)
+> +{
+> +	struct regmap *regmap =3D rdev_get_regmap(rdev);
+> +	unsigned int field, option3;
+> +	int ret;
+> +
+> +	ret =3D regmap_read(regmap, BQ25703_OTG_VOLT, &field);
+> +	if (ret)
+> +		return ret;
+> +	field =3D FIELD_GET(SC8886_OTG_VOLT_MASK, field);
+> +
+> +	ret =3D regmap_read(regmap, BQ25703_CHARGE_OPTION_3, &option3);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The low range stores the voltage directly in DAC steps; the high
+> +	 * range stores it relative to the fixed offset.
+> +	 */
+> +	if (option3 & SC8886_OTG_RANGE_LOW)
+> +		return field * SC8886_OTG_VOLT_STEP_UV;
+> +
+> +	return SC8886_OTG_VOLT_OFFSET_UV +
+> +	       field * SC8886_OTG_VOLT_STEP_UV;
+> +}
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[Severity: Low]
+Should sc8886_vbus_get_voltage() clamp the DAC voltage to
+[SC8886_OTG_VOLT_MIN_UV, pdata->otg_low_max_uv] before adding
+SC8886_OTG_VOLT_OFFSET_UV?
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+SC8886_OTG_VOLT_MASK spans 0 to 32.76 V, wider than the 3.00-19.52 V
+(SC8886) and 3.00-22.72 V (SC8886S) low-range limits.  If BQ25703_OTG_VOLT
+holds an out-of-range code from reset or firmware, this reports a value
+outside the regulator range and can trigger reprogramming during probe.
 
-Thanks,
-Mark
+[ ... ]
 
+> +	/*
+> +	 * Moving to the low range: change the range bit first so the
+> +	 * intermediate voltage is below the target as well.
+> +	 */
+> +	ret =3D regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
+> +				 SC8886_OTG_RANGE_LOW,
+> +				 SC8886_OTG_RANGE_LOW);
+
+[Severity: Low]
+Is this comment accurate about the intermediate voltage staying below the
+target?
+
+Setting SC8886_OTG_RANGE_LOW first drops the output to V_old - 1.28 V
+while BQ25703_OTG_VOLT still holds old_field.  Whenever V_old exceeds
+V_new + 1.28 V (e.g. 5.00 V to 3.00 V passes through 3.72 V), that
+intermediate voltage is above the target.
+
+The write order keeps the intermediate voltage below V_old to avoid
+overshooting rather than below the target; the commit message has the
+same wording.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141210.6171=
+39-1-jerrysteve1101@gmail.com?part=3D5
