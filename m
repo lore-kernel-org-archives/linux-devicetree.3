@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300809;
-	b=vbQu2aa5QLaQMizrHxwTef370c/19VQgN18+cF26f8hbS38/2hhGNeVNhyB+2RREJxuk
-	 jwhVU0NUVWK9HeZ5oKgoM39fgyDr/7Nugr3IPUrOEbSTSHKanB4TaywW7plBWaF9Hy7Tp
-	 0XAK/nSxAUWOzZNYVbDp1qoaHenUrUZYsUR2isrkEjuNj/zwdaM3WaiOwkITnI/8Nabl6
-	 mGGwTKgphf5LOztGJiZWx9pn+WG9LQbi44ClebGFRvcQNjHb8NmnKqlplmMw+TbH3AN+G
-	 jlr+mOuWOZP2uC6+qDIr3MTcYAEQK2oKF1fl2pOvy+RO5GhQMJE8rirb0O3whPb8mZw==
+	t=1797301255;
+	b=nRMYG5VEsOhRnLkWJo49i3lE6Bby81rIgxqKhcBu7XAkNF09j/PF4kpXG0Z8YpOXtvWK
+	 RUz/M1wGXAzGE7sDr76FqMG4K8jQhRH5/XgXAYm8RSIlUUlC4LXosbLGMxeoXpgjrONSA
+	 ZpZLCVIEGK1y+hlSdZwm1OpYeovRoV976UPW4llk75yStbcnOW6/I+lkedzy5/tDqOItz
+	 M5F+7u7N3LDHybudZjIv5mViA4+0ETFNvNjkeEE6b08I/gkimHAulXu0Sd6AqbgaSxYcZ
+	 yMfdN/KJC6xEH3Xs5c5fP5VBmc7+WStSRttaxvmvs44HpjDyP2g5GK7t5GKtaddQvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301255;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=P8aAEb+UiRC9xT5MlniuMKUnVQuRII5v1yT7wiO0pVQ=;
-	b=g+GzbHtaaTSaRkHp3kuKB0PkKTBfyDrDvy7lh041L7gmMQVJFgUMOID7IwfrmUg1NlD3
-	 Ya2tLGvbxwfI3hfHI0HOfH3VWFDEw/UIKEZmTKjpxlJeQxrw33Gz5cKe+qjCgmjMCCYvb
-	 oZTS+idacWC7uvPRtD8rbCkF8HxQe/m8lyi9SocvQBSM2463aKp1g8w993nvV4hk30gxh
-	 u0o015BS6o6Zvf7z86t25CI1ZMRD8oGeRuEQENuEpboL6ou9qdMLK1mTXopEgsUOBn9L+
-	 iUTm4CjNCjWF0Vobsn4QJkpptFhMVKpO20dPN8nQ9Oa5uyYyPj0F8rqCLDJZMzpH+Wg==
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	b=2mp3ww3T7bppnkTMm/AbFrM/AwEsqWwbbGhuhqfEYsCT2XU07j9n3zbjdoZMG4lketHr
+	 FtLHpUnUZ/3Pw+C8oG1hRLBGkkB8VrkNsknGVppBsXZMyb2hbTZ9aabu4/szj7xMxaHnI
+	 Y5DnfijLuLdirTfduy8xPCyEceyf6WfNZXiQi0cV4tPLnZFtIG+Q+M3Si14KSTi7JTKZJ
+	 yYQ4SnT/rl3DM5lqcLOmGYvcwGUKLUhqSUIaj388bn9iIWq7Yuzimokdl8ypHVPWIIjuJ
+	 j5jtjvvdIMd8Uxt1JzKe7gX3Nc8csLgR7GfoS3zUI4/Ue8XuMC4npPuZDk4zD0ggAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nCs/Q4Bc";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A84B606A31D;
-	Tue, 15 Dec 2026 02:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A7606A322;
+	Tue, 15 Dec 2026 02:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCs/Q4Bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A354E1F00936;
-	Tue, 15 Dec 2026 02:13:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91CF1F00936;
+	Tue, 15 Dec 2026 02:20:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300809;
-	bh=P8aAEb+UiRC9xT5MlniuMKUnVQuRII5v1yT7wiO0pVQ=;
+	s=k20260515; t=1797301255;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nCs/Q4Bci6lQWaXCcjDz+AGOmtqfjjR0OaxgwUecaYHfwakPNY15cH0oYuuRRnuxS
-	 uSE96UKDk6fUJ/9jbwzWmyuFbxcM4blbYlYTtEJ4VDsGl2CXC+Jyx6gGyxOyoFD4vI
-	 McPUM3W4DVkvS5tOLSqYE+PtiAfM7v0RGVZ7XJDv7RsjbtStB4gHXWr72G6Rl8mXuj
-	 UEsN+oEoxErw7sAVk7GvTFXyC+uRr6iZMj34PuPUz2oh+V9GiC/6HGwGHGcdtTeFMP
-	 +lLPir3cWu7FUdv/IrzdL9Yb2kqBWtZ7v8xCMEXfdQgrFdNhRVHbBf2vC6Ymiu3Tuk
-	 Gop80cdZdtwIA==
-Message-ID: <c2877d3d-0f1a-4c89-b2a6-4dedcfc7dfcb@kernel.org>
-Date: Tue, 15 Dec 2026 03:13:18 +0100
+	b=GzVmafv0esMlhMFv/NMDFYGCUoXJ/LAt3W99ZhiD2vd95ejotV8p8Ntcn0it8znNn
+	 8Jy3maqq2IUOV8ngys5c2lVUDLY9Xbuj5iFqFSOygo9rVu4LBkZNpH0M+f8li1uQF6
+	 rtv4jjDZtcoi5bGzfb27106qu437F3VZnnM1IkMh5i2jkyUW7cicITALydEVElX6I4
+	 qvK4QDB7DJFN7sEakcw73jk0pqjyXwLwqy99W7Xhtf+AJ1skNdLLbpUets1+sB+nn2
+	 ho0nvnRTfuC61hKL8MkIdnQTaFsiLT0ct6JziV5XtlnVA+nw1yoXR5819aW+1GEjMN
+	 QwMQ87eLjCtrg==
+Message-ID: <8d4c2dc0-a720-4e9e-a37a-ee005b5ae9f6@kernel.org>
+Date: Tue, 15 Dec 2026 03:20:48 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,28 +52,22 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
- <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Alastair D'Silva
+ <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>,
+ Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+ <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+ <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -119,47 +113,19 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
+In-Reply-To: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 14:40, Konrad Dybcio wrote:
-> On 12/7/26 6:00 AM, Krzysztof Kozlowski wrote:
->> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
->> additional INTR registers.  The device clocks look different comparing
->> to last variant of HDMI from MSM8998.
->>
->> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> ---
+On 14/12/2026 12:25, Pablo Mazzini wrote:
+> On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+>> And how does driver going to behave with older DTB?
 > 
-> [...]
-> 
-> 
->> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->> @@ -206,6 +206,21 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
->>  		MDP_INTF_REV_7xxx_INTR_EN(8),
->>  		MDP_INTF_REV_7xxx_INTR_STATUS(8)
->>  	},
->> +	[MDP_INTF9_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
->> +		MDP_INTF_REV_7xxx_INTR_EN(9),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(9)
->> +	},
->> +	[MDP_INTF10_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
->> +		MDP_INTF_REV_7xxx_INTR_EN(10),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(10)
->> +	},
->> +	[MDP_INTF11_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(11),
->> +		MDP_INTF_REV_7xxx_INTR_EN(11),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(11)
->> +	},
-> 
-> cf. https://lore.kernel.org/linux-arm-msm/112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com/
+> DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+> DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
 
-IOW, this here is better as it covers all of them?
+That's not good and should have been clearly expressed in the commit msg
+of bindings and driver.
 
 Best regards,
 Krzysztof
