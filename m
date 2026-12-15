@@ -1,88 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339457;
-	b=Tnf/6/dNE+Zrn0oIanZNGh+d/MO6apghsEA/qds1JwuE83jyUjGkel0vOmz+1VxB4Cgv
-	 mdukYVEAHCM5eLqOxjvZDfahF5baNGwW2mrz33Y1z7xlTzekueUk/myLltd+AmP1/oAiM
-	 aETCPLi9tGwuBj4s+2simdJ/+SiW5ItwLpH7YEAvR3Hl9EN6lBu3iCgIXZuhsxdi9TOQp
-	 PnUVJ59n9n2czRK1rmsh2vWvu74VZnniPE8XP9BaGn9+xK+/IQJF9o8bXr/IyotNLd6mO
-	 SxgswFhPFG8jManV7A14u0/+FLK81iig5PiUtlf/zjtTePe5Fo70UA3TxXh7ksA8aXQ==
+	t=1797339462;
+	b=hmmQYKupWK7iN4YndfbBo6oXRXPaWlYfms1WZuy0g6VXZWj/tYb3Sh9gUX4HhpB2gDLu
+	 /HoDZ7UPFY5CUnGfA69QrrFGYcMBQX1Vqc2HPjLayqjxobN6vY5Lee0SYVXsoeImeUrWL
+	 C1CCnXYRrogLUuTmebuKlp3QDGCEt81lB2zmBm6GPzw6+6m0mawsGgdD7nsdhLXtTLq0t
+	 rB2rejw2CKoByxh/U8n9SmprKVp1v+mq+urLOz6mPTZ5NuAHVHd6zdwKM8Qn2GbugHN4M
+	 3mC8f3M3Fn1VkgZPHiMcw5lv2zUTa54fEnGmCJfhfI6lAFD23cadVK+SRLtUFuHbYbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339457;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=YdUTiugIIo7sYl9zBMVRvjT3SxaI8nmoKkQE0df553E=;
-	b=xxtHMkT5V3y241YgoLzW1VIy8i9WGTwbk1mG5RowmyGnJQfpZwseckucZzbVHf3497Wg
-	 I9FRskBjFUp50gl1qX4einTvfvEVwEfkXL4Pk1gB3cjd/iINWfF6SQd4191y8wrdzQWrH
-	 YuD55wXANPSMoMizyaP6crLkrvkhfebk/IWjz0XmRu865vVopuvd+zljgRCkl/5EMSX3b
-	 SH4ky7Um4OwyPfntRQLop3TKL7lt1Z/q6xd0++1kEZ/qtpc/k2sXvtFJkgdbQDgOfHTaR
-	 eJZtqQgZxLkkn7vsTq0d90rR6+JnlersOdMEJCGmXN/x3uukgC639JWaBcIGq5sq3uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339462;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=UCqPlSkESQ50TRXGvztyLf8WqdUeIScEqAyOZH+VQ2g=;
+	b=DSNdJjQNdTSA1uvyEOr2Vd6Tn24pZ7lZ9k5f7ZmDsLfy8V6qeVChIkg4EyBVysOmYPjC
+	 kiXOWEsn0q8c4Ww2t6I0x8g+mfg397SRxfkwMLCQ+nM1s6EdVa3lg1enuMGD8hBbXvnz9
+	 TYxG3iIVvNjSE89sBw4L96op65Y3VoTpAzNWGJoaV+Ebt6gphm7560YYgKQDMMiAXYHeu
+	 mdTr/uJxKg8Yu1oBGAR7+sSYgp2l1uHrIU9mjxotkCZi2x/7ewkyrfXRiHSoXxcNXH81M
+	 k6y1l1LSXfd2xwjG2KBiviaY98eBZbLH9j7sdn+/3sluZbdiW1N6wTT75NMIyYBZaHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fGomDqTU;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="GDOig/AR";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gHHK+E7D;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4C6606A6B9
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4C6606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728DF606A33A
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 728DF606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fGomDqTU
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so964717a12.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:57:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GDOig/AR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gHHK+E7D
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFA7tVC144709
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=UCqPlSkESQ50TRXGvztyLf
+	8WqdUeIScEqAyOZH+VQ2g=; b=GDOig/AR1g3ZA+IS1uMgOmsBxB3fDLxvDnes0z
+	GCtktZ1SKUdQ9sydVEx8dz+Xmxq02uhHW+rkJYOeGs3F2U4QeVRBN+H1uIu/Rqur
+	Fwo3KnDj1KE3qynWLh9hiSWUb4rQUh2iQssqvZZJZCfaKGhZ8EsD3Wc4mKAKldmN
+	xTPTMcu1Y921+S/og/pwUpcjhXSiRKbcRzGasixGJgg27G8gIDC5ER0a5jYDHgJa
+	sx6WM1FjdBDVodgcpT05KMx8TGqnrCpIuskzbrwYLeLIg+uhVab9Yr8xoI8LvNKV
+	sG0B/LM96Ff3OXuZUzXaaEV7z/pky73e4ZkrFkpjn5J9egQg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mj0ky-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:40 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso692228a91.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:57:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797339455; x=1797944255; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YdUTiugIIo7sYl9zBMVRvjT3SxaI8nmoKkQE0df553E=;
-        b=fGomDqTUiwJ0B0u7GLkx8S+xZYEqg4UsMhSQvmRp3HYXC9CuNr2cCpHS2ghM1XH4B1
-         qxqbBCo1uqtwEiape7cQ2HgVKyvZsJrX9em6cMZKy/uVkmupP1oqEwAWqBB71ou3S829
-         G6TZkrajUlX1Z0E1XAxoRmgldc6nDAtKin67g4Ul+6bWrkuNUhBANaDDXhFUATLqYsKa
-         vVfr81kmpG3X2mEn65YC3S4zB7/CKnMSu2b7UrOX8i2jb6Z2i0WrzBp3TV4Ea79JmciQ
-         LNeqAIBviT5z8nRp5bZRhbt7To3IFFrD+qHp/jfbqfJ2pHF4WKXuUpcQp6Ej4OLRaT/W
-         Q3Kw==
+        d=oss.qualcomm.com; s=google; t=1797339459; x=1797944259; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UCqPlSkESQ50TRXGvztyLf8WqdUeIScEqAyOZH+VQ2g=;
+        b=gHHK+E7DPNMJu/TLe6droe41XAZugVDtNA52suhKd2BG5graA/02ln8GhOmCLv7W+K
+         QE3xWu0X5CNm6vpOETf2ZniqimOkJKhmHpWx4JPE6kBuNLynCR/uqB1aYr0734xuncX1
+         rjeSo95bAr3Aoou9Gmd5f/OczewtdkFyq34b24a1dW6df24SgnrhkiitbMhI3Mjek32W
+         voskeyttl6NXOFd9ycp8avwYe5Xvemcb7ln306L7NGP1LaBfUr3mLS7AjTydmGKkNSsz
+         b3k3v38QFUroQpmaCnr108cDjbtM3tMZ97ruRXZuMBuflevSHA0IZeyYx5qC477KQtfS
+         +XYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339455; x=1797944255;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YdUTiugIIo7sYl9zBMVRvjT3SxaI8nmoKkQE0df553E=;
-        b=KJXMEHzXQf9nvhm+an6XZZnqZqXDdUHTAwDKyRCo6l8Dcxrva9TFjKQP8gz3+dWnzw
-         SQmBd6BkXDBtrk5wN9wZb/JSAHShoVkXtOY8eIqhvOg4GZ5pUb2opCTroVA60rDuM6Pj
-         nUiyqo8yfdFqFCYA0BBus7vlmXAD8Pgv0WrellPWF6Y7cjEJeSXZuCVP3oaQ0VMN0BjX
-         EqmEiWT9uyy3PvNHP6bIczV6liko1eqZhl57fxvK9BQiZWmb396nP51FfTo5Cc5W09Va
-         KMGI4SUq/rmTr28zOvU2p1BG0V5ZIC5rDZ0qb3iw2BhjT8/yHpEG52JJL46ZLtIN6rVT
-         vd0A==
-X-Forwarded-Encrypted: i=1; AL+hErFooVAy/wqdYVb7fkSbyxmyeK2Lcay1zwYjnJBDFxmyXd48Q8perOzocCwZKhdyYhU2MQ0CyOdUU1yx@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7Pw3cl7F9bYY+8M81Gs2dt3Y/oTEWqEANWDSoorCR/SbZ49LZ
-	eAo3OEO9Jrm9/QQDpqLeginwDh2bbzyY2H5obXTkS2DVioxRtEAO5VUJJLJsJg2+/bc=
-X-Gm-Gg: AZFdTZfi/Upgw2OgCuxLCqe1sny1ZyjHEAXk53ksAJSDGGT6lBDqvwCfO5PAfsrC1qj
-	49E6W/5b7cZuBzu+FeEEugtj58MyaRZs53UqEAmI0S8xZOMLiS+ieoFhjOUMCuBmi2BSkZwkMhH
-	CxR+ZWtC8ekiv4Z3l4hjZEOwPvfStGhA8ycZCOF9EoHZA5dgtJbcANuu/IBpWOfsIiSvCMAS7ma
-	HrpzV6wOrvLM3oAazVF1oC+Ayps1xdENBoAavV6EPGsJh4nYvV26q67no3hNDNr44DADOvV6TMF
-	GdgaZqSmhbcAqshPwn+SOGY/sivXY+Xf/m0eHjNVzyyWwIboLn+1tJRYjzdKF6e99mICk0BRfyn
-	CUeNT4o3Byu6wOLG7K9oob5AfTceBxXKm+rgg7usS+F40KvIAmQZQEmHUs+lDv9kH/CC/WmHKnq
-	NS2MIW75Bto8b8jT0ADorDBM0zTnuFh6zbXZW7V6Y6p0gJCDGPyI5YlNnWt5Z2Wx2IsEMAmM4D3
-	Jy/5F0t6eigy5bBF+Hnvj45tQVfYV6XH/QuK/xVD82QtbVd56INYpnAHiQZROl4pKB8utImZzFV
-	eIAktN4pnEcnqqLw3mP2m49yoBIRF6l9qTIxKLjGKqWVyP55E522xSM3TzXvlRA+yqMWh+BlQPy
-	u2I8p8RgpPQDDVg3u5GvNjxz7oSW8I+cGPCoDVYY=
-X-Received: by 2002:a05:6402:1f0b:b0:6bc:df72:a575 with SMTP id 4fb4d7f45d1cf-6c7f96f6bbemr1260862a12.12.1797339455026;
-        Tue, 15 Dec 2026 04:57:35 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.34
+        d=1e100.net; s=20260707; t=1797339459; x=1797944259;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=UCqPlSkESQ50TRXGvztyLf8WqdUeIScEqAyOZH+VQ2g=;
+        b=nSKFFjlTPASG1uQts7p9i5JZfeeYFDabPs2LDD9VP8nKIavGWmBnYtau965AHQ1Qap
+         93upyo3qaLjyU69pYXz2gzn3hQJfvyS0JDD+1R8wNw1VgVVnI3OmzlEDKpeUPvq+bA2n
+         uUvas+kfUiqyx/A8p0TpsVDosoCViyS2x4JEHQj0e3ZGZyzmSxHjuXoqg/HVFlQV7Wpv
+         zJmwT2AeMLqcMjPnQHWF6k3rRYmtjXaeTtJmCxhmLr01htFietoioB4/TarUehRL1Pc5
+         KA6SBZjf2DpYRxU3X6Wrlk3y8jNSnkXRY9GEgrf/glVPbH3cwG0gw8ZKaiRi86iYi2f1
+         Qt4g==
+X-Forwarded-Encrypted: i=1; AL+hErFqv9Js5+KrsUC2W8fiS+c5sdmCgUViZYGlMPAxa4w0nUq7c+cTddiTtawl8zr0YjZZNzSR370WZkcX@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ1L43Bxeq+nOPdriftCM4ZWAh8k4Z95xhZDJ9LwLi6xHpKPX/
+	VGNtb3H966CUn7P5ZcYjg5c0ibyzQv2r5CMIk9+IKPF6WqsPosIPnRWt8t5dNv8hV6ceKZyLDIw
+	lgxltC8qymPWtIMH4fHD9TU1CU/hx+Ki1xBleVj9gpamKwDfaiaLZNj7a7cX7tUOS
+X-Gm-Gg: AZFdTZcbX75dD58mZmi13GJzgSlSos07+4+bC8G28ChSKDAuBErW16RbnrAYl8n1d5t
+	SUNEGIPYf3CCT5mwXuADu3h5U1Qjj8yjsZQ9JjjwH/hYMb8Kgb1R69zPyEX8+/X36paTUvLOQQ6
+	rzBqLzCIFY0P+vhh7ESIT3yEZXXWF0HJ0DXWnkpdXOQUO7KUi5/sNZJRHaqSlGEQsglJ0SkH6Fm
+	KjrI1jXW2yEX2k34R3saWh28yoqEF/Yj4j8LUmG+EpW+jCgFCL+g/y5MRDO7GEBIaRQUozLaexh
+	GtCOngPmjp+Zvzylc8KWfyR/d9D48wKLQizVDn82OiTwDiBbk/L+J05Tp6lEdOqHbMqrFq+tozB
+	l9ZPtsmdNyZpb7of88SrJjuf5PmjcwZRPi9nZqokW2068VGC4sBY6i75y0DwIJEGArz0Ncg==
+X-Received: by 2002:a17:90b:4b0e:b0:3b5:32db:11c with SMTP id 98e67ed59e1d1-3b93135c47fmr2253076a91.12.1797339458831;
+        Tue, 15 Dec 2026 04:57:38 -0800 (PST)
+X-Received: by 2002:a17:90b:4b0e:b0:3b5:32db:11c with SMTP id 98e67ed59e1d1-3b93135c47fmr2253047a91.12.1797339458205;
+        Tue, 15 Dec 2026 04:57:38 -0800 (PST)
+Received: from [10.213.99.236] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352f1945sm3734515a91.14.2026.12.15.04.57.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:57:34 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 12:57:31 +0000
-Subject: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+        Tue, 15 Dec 2026 04:57:37 -0800 (PST)
+From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 18:27:33 +0530
+Subject: [PATCH] arm64: dts: qcom: nord: add CDSP FastRPC extended context
+ bank
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,590 +114,598 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable+noautosel@kernel.org
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-nord-extended-mapping-v1-1-48ce24037036@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIADw5IWsC/yXMQQ6CMBBG4auQWTuJHZWAVzEuKv3BMXFoWjQkh
+ LtbYfkt3lsoIykyXauFEr6adbQCd6ioe3obwBqKSY5SO3EXtjEFxjzBAgK/fYxqA7enRvpGzmh
+ 9TaWNCb3O2/d2350/jxe66T+jdf0BnIwP53kAAAA=
+X-Change-ID: 20261215-nord-extended-mapping-9382f824e9a6
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Bharath Kumar <quic_bkumar@quicinc.com>,
+        Chenna Kesava <quic_chennak@quicinc.com>,
+        Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Proofpoint-GUID: 3s4bGZ3eHs_rSg0E27Ie6_aUlrzIc_Cn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX98z3cva588Nb
+ xmrh+3I4Notwi3vNc+xyKuKYvRd5zjBTywio6TdkFSIEuzoob1+G+WBDu/nufRHEiNb848+qHN/
+ f5bBJGTtoIu0PEEAHxs5Y299RqynEEap3XuQcn0/Ka62Y96WCB4UX0/FICbw3DjvMOE0Sl4MrWw
+ oflb3w34rCkY/jNxkNMDnuXrir0SFVc/8J8Sgtp7QQ0RUBA7XjdNkSSfQA8L3iG/yytHcvB2mSO
+ D4Mo/q0/iF6YIE2X8NC0bQkJ15dsxuE12lkyuR7mhWQodyBRjc+Lv9Ae/yrkW7upka2MSxW1/4g
+ Om1rS21OZG5rUF+6kgRB5IgMfM0ATZV2ozl3bZL4NekCo2wEaa5IT+v81QK+PlL4lKVY3YnZIdR
+ b5spAzLc7pIE2z0TO2j4f7tiDCqKPkfbz84U514exbLmPmq71nV4teI46JHhvjAtLTH6OBu+p2I
+ cBVqdLgu0v1DsndRIhA==
+X-Proofpoint-ORIG-GUID: 3s4bGZ3eHs_rSg0E27Ie6_aUlrzIc_Cn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX3qiPmPtceok4
+ E5jDquvR1687vRtI0yqQ2KwI0Vs+nX4L8VQ04ClV8CsMtsOx0LkZCs8qzvMhYKl9H6redJDhdEx
+ XGhJranYmGPIqEDX3ZuaCtZ1PlQhM8E=
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b213944 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=T6BNXQJcnjFuMx09a58A:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
+ suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150051
 
-The driver raises a continuous stream of interrupts whenever a thermal
-zone is inside its [low, high] trip window or at or above its hot trip.
-On Pixel 6, 8 s of load on the two Cortex-X1 cores under power_allocator
-cause up to 2650 TMU interrupts, each of which makes the thermal core
-evaluate the zone again.
+Wire up the last compute-cb on each of nord's four CDSP instances
+(compute-cb@13 on cdsp0, cdsp1, cdsp2 and cdsp3) as a dedicated
+extended IOVA context bank by adding iommu-ranges = <0x4 0x0 0xfc 0x0>,
+restricting allocations on that bank to the extended 40-bit range
+(16GiB base, ~1TiB size).
 
-Three properties of the hardware and the firmware cause this:
+Bump the fastrpc node's #address-cells/#size-cells to <2> on each CDSP
+instance to accommodate 64-bit iommu-ranges values, and update every
+compute-cb reg property accordingly.
 
-1. ACPM_TMU_INTEN enables both the rising (BIT(i)) and the falling
-   (BIT(i + 16)) comparator of each slot i in the mask, with
-   FALL[i] = threshold[i] - hysteresis[i] and a default hysteresis of
-   5 K. With low in slot 0 and high in slot 1, both RISE[0] (at low)
-   and FALL[1] (at high - 5 K) sit inside the window and fire
-   repeatedly while the zone operates there.
-2. All three GS101 CPU sensor groups consist of several probes (5, 2
-   and 2). Dumping raw 16-byte ACPM_TMU_READ_TEMP replies on Pixel 6
-   (rx.temp at byte 7 and per-probe values in rx.data[] from byte 9)
-   showed that probes differed in 3220 of 3315 unique replies and
-   rx.temp equalled max(rx.data[]) in all 3315. Each probe has its own
-   INTPEND register on the shared IRQ line while ACPM_TMU_INTEN applies
-   one mask to the group. A cooler probe can therefore fire a falling
-   interrupt at low while the zone remains above low: in a single-slot
-   test (RISE[0] = high, FALL[0] = low), the zone read 2-10 K above low
-   (81-101 °C) right after 32 of 35 sampled FALL[0] interrupts.
-3. The firmware always sets BIT(8) in the interrupt enable register,
-   whatever mask is requested. BIT(8) was only seen pending around the
-   slot 7 threshold (zone readings of 98-105 °C with the threshold at
-   100 °C), where it fires repeatedly. thermal_zone_device_update()
-   runs for any pending bit.
+This mirrors the extended context bank support added for kaanapali [1]
+and glymur [2].
 
-Use slot 0 alone for the window: program RISE[0] = high (rounded up with
-DIV_ROUND_UP() so fractional-degree thresholds do not fire immediately
-at the truncated degree) and set hysteresis[0] = high via
-set_hysteresis(). The firmware then parks FALL[0] at its lowest code
-(0x0a4, roughly 10 °C extrapolated from 30-100 °C; behaviour with
-probes colder than ~10 °C is untested). Give slot 7 the hot trip's
-hysteresis, and unused slots 0 K so their falling comparators do not
-wrap to the highest code. The thermal core has no callback for a
-changed hysteresis, so a new hysteresis of the hot trip takes effect
-the next time the thresholds are programmed.
-
-Cache the programmed thresholds, hysteresis, interrupt mask, rise_high
-and whether the zone is unpolled (!thermal_zone_is_polled(tz)) in
-struct acpm_tmu_hw_state under sensor->lock. Clear INTEN first when
-disabling interrupts so an unused slot 0 at 0 °C is never exposed with
-RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
-fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
-when restoring a disabled state so a failed enabling IPC that still took
-effect in firmware cannot leave RISE[0] enabled on 0 °C); if rollback
-fails or no prior state exists, disable interrupts and clear
-has_hw_state.
-
-Handle pending interrupts under one sensor->lock acquisition in
-acpm_tmu_handle_irq(). Ignore interrupts until has_hw_state is set, and
-notify the thermal core when RISE[0] (BIT(0)) is pending with
-sensor->hw.inten non-zero, ignoring BIT(8) and parked FALL[0]. Because
-clear_tz_irq()
-clears every pending bit of the group, including any crossing latched
-after the regmap_field_read() loop, read the temperature on an unpolled
-zone when only other bits were pending and notify if the read fails or
-the zone is at or above rise_high (polled zones pick it up on the next
-poll).
-
-Consequently, .set_trips() ignores low and relies on polling to detect
-cooling below low. While a zone with polling-delay = <0> is not polled,
-the thermal core does not learn that it cooled below low;
-"thermal/drivers/samsung: acpm-tmu: honour low if unpolled" addresses
-that.
-
-This does not stop the BIT(8) interrupts themselves: while a zone sits
-at its hot trip, every probe still raises BIT(8) each time it rises
-above the slot 7 threshold (about 100 interrupts per second with the
-hot trip lowered to 85 °C under load). The handler clears BIT(8) and
-does not wake the thermal core on a polled zone.
-
-Pixel 6, non-debug kernel on next-20261208, 250 ms polling, 115 °C
-critical trips, one boot each, on top of
-"thermal/drivers/samsung: acpm-tmu: add .get_trend()" (3 step_wise and 2
-power_allocator runs per cell). Columns are TMU interrupts, peak
-big-cluster temperature and busy loop throughput in M iter/s.
-
-Both Cortex-X1 cores loaded for 8 s:
-
-          step_wise                    power_allocator
-  before  56-123  98-99 °C   1.01-1.11  208-1304  84-91 °C  0.27-0.52
-  after   2-21    94-100 °C  0.98-1.09  28        80-82 °C  0.44
-
-Under power_allocator the CPU time of the IRQ thread drops from 80-465 ms
-to 15 ms and that of the kworkers from 32-164 ms to 35 ms. Without
-sustainable-power, power_allocator keeps throttling the big cluster to
-851-984 MHz.
-
-All eight cores loaded for 60 s under step_wise (2 runs each):
-
-  before  75-252   95-97 °C   0.61-0.65
-  after   35-65    100-101 °C 0.59-0.63
-
-The zone settles at 89-91 °C in both rows. With 250 ms polling it peaks
-at 100-101 °C (3 samples >= hot trip each run at startup before settling)
-instead of 95-97 °C (0). With the 10 ms polling and sustainable-power of
-"arm64: dts: exynos: gs101: tune CPU thermal zones", both governors drop
-to 4-11 interrupts per run with 0 hot-trip hits.
-
-Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver GS101")
-Cc: stable+noautosel@kernel.org # depends on new ACPM/thermal APIs and OR pending bits
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-1-fa9e14900313@oss.qualcomm.com/ [1]
+Link: https://lore.kernel.org/all/20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com/ [2]
+Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
 ---
- drivers/thermal/samsung/acpm-tmu.c | 324 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 282 insertions(+), 42 deletions(-)
+Add extended IOVA context bank support for nord's CDSP cores,
+mirroring the kaanapali [1] and glymur [2] extended-mapping series.
+Each of nord's four CDSP instances gets its last compute-cb
+(compute-cb@13) designated as the extended context bank.
+---
+ arch/arm64/boot/dts/qcom/nord.dtsi | 124 +++++++++++++++++++------------------
+ 1 file changed, 64 insertions(+), 60 deletions(-)
 
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index 00e43746945d..8930c09929ec 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -12,6 +12,9 @@
- #include <linux/err.h>
- #include <linux/firmware/samsung/exynos-acpm-protocol.h>
- #include <linux/interrupt.h>
-+#include <linux/limits.h>
-+#include <linux/lockdep.h>
-+#include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/mod_devicetable.h>
- #include <linux/module.h>
-@@ -42,6 +45,7 @@
- #define ACPM_TMU_NUM_THRESHOLDS		8
- /* Threshold 7 throttles the CPUs in hardware, regardless of the INTEN mask. */
- #define ACPM_TMU_HW_TRIP_THRESHOLD	7
-+#define ACPM_TMU_INTPEND_RISE0		BIT(0)
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index ed6ef7bdc496..444ad54f9b2c 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -3071,12 +3071,12 @@ fastrpc {
+ 						     "qcom,kaanapali-fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "cdsp";
+-					#address-cells = <1>;
+-					#size-cells = <0>;
++					#address-cells = <2>;
++					#size-cells = <2>;
  
- enum {
- 	P0_INTPEND,
-@@ -68,12 +72,22 @@ struct acpm_tmu_sensor_group {
- 	u8 id;
- };
+ 					compute-cb@1 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <1>;
++						reg = <0x0 0x1 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0301 0x0040>,
+ 							 <&apps_smmu_2 0x0341 0x0040>,
+ 							 <&apps_smmu_2 0x0361 0x0000>;
+@@ -3085,7 +3085,7 @@ compute-cb@1 {
  
-+struct acpm_tmu_hw_state {
-+	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS];
-+	u8 hysteresis[ACPM_TMU_NUM_THRESHOLDS];
-+	u8 inten;
-+	int rise_high;
-+	bool unpolled;
-+};
-+
- struct acpm_tmu_sensor {
- 	const struct acpm_tmu_sensor_group *group;
- 	struct thermal_zone_device *tzd;
- 	struct acpm_tmu_priv *priv;
- 	struct mutex lock; /* protects sensor state */
- 	enum thermal_device_mode mode;
-+	struct acpm_tmu_hw_state hw;
-+	bool has_hw_state;
- 	bool enabled;
- 	/* Protected by the thermal zone lock */
- 	int low;
-@@ -259,17 +273,174 @@ static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
- 	return 0;
- }
+ 					compute-cb@2 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <2>;
++						reg = <0x0 0x2 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0302 0x0040>,
+ 							 <&apps_smmu_2 0x0342 0x0040>,
+ 							 <&apps_smmu_2 0x0362 0x0000>;
+@@ -3094,7 +3094,7 @@ compute-cb@2 {
  
--static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
--				      u8 thresholds[ACPM_TMU_NUM_THRESHOLDS],
--				      u8 inten)
-+/*
-+ * Put the previous thresholds back after a failed update. If that is not
-+ * possible, disable the interrupts of the zone, so that none stays enabled
-+ * on a mix of old and new values.
-+ */
-+static void acpm_tmu_reset_hw_state(struct acpm_tmu_sensor *sensor)
-+{
-+	lockdep_assert_held(&sensor->lock);
-+
-+	sensor->has_hw_state = false;
-+	sensor->hw = (struct acpm_tmu_hw_state){
-+		.rise_high = INT_MAX,
-+	};
-+}
-+
-+static void acpm_tmu_disable_interrupts(struct acpm_tmu_sensor *sensor)
-+{
-+	struct acpm_tmu_priv *priv = sensor->priv;
-+	struct acpm_handle *handle = priv->handle;
-+	const struct acpm_tmu_ops *ops = &handle->ops->tmu;
-+	int ret;
-+
-+	acpm_tmu_reset_hw_state(sensor);
-+
-+	ret = ops->set_interrupt_enable(handle, priv->mbox_chan_id,
-+					sensor->group->id, 0);
-+	if (ret)
-+		dev_err(priv->dev, "Failed to disable sensor interrupts: %d\n",
-+			ret);
-+}
-+
-+static void acpm_tmu_restore_hw_state(struct acpm_tmu_sensor *sensor,
-+				      bool restore_thresholds,
-+				      bool restore_hysteresis,
-+				      bool restore_inten)
- {
- 	struct acpm_tmu_priv *priv = sensor->priv;
- 	struct acpm_handle *handle = priv->handle;
- 	const struct acpm_tmu_ops *ops = &handle->ops->tmu;
- 	unsigned int mbox_chan_id = priv->mbox_chan_id;
- 	u8 acpm_sensor_id = sensor->group->id;
--	bool was_enabled;
-+	int ret;
-+
-+	lockdep_assert_held(&sensor->lock);
-+
-+	if (!sensor->has_hw_state) {
-+		acpm_tmu_disable_interrupts(sensor);
-+		return;
-+	}
-+
-+	/*
-+	 * Clear INTEN before restoring a disabled state's thresholds (slot 0
-+	 * at 0 C) so RISE[0] is never left enabled on an unused slot if a
-+	 * failed enabling set_interrupt_enable() still took effect in firmware.
-+	 */
-+	if (restore_inten && !sensor->hw.inten) {
-+		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
-+						acpm_sensor_id, 0);
-+		if (ret) {
-+			dev_err(priv->dev,
-+				"Failed to restore sensor interrupts: %d\n",
-+				ret);
-+			acpm_tmu_reset_hw_state(sensor);
-+			return;
-+		}
-+	}
-+
-+	if (restore_thresholds) {
-+		ret = ops->set_threshold(handle, mbox_chan_id, acpm_sensor_id,
-+					 sensor->hw.thresholds,
-+					 ACPM_TMU_NUM_THRESHOLDS);
-+		if (ret) {
-+			dev_err(priv->dev,
-+				"Failed to restore sensor thresholds: %d\n",
-+				ret);
-+			acpm_tmu_disable_interrupts(sensor);
-+			return;
-+		}
-+	}
-+
-+	if (restore_hysteresis) {
-+		ret = ops->set_hysteresis(handle, mbox_chan_id, acpm_sensor_id,
-+					  sensor->hw.hysteresis,
-+					  ACPM_TMU_NUM_THRESHOLDS);
-+		if (ret) {
-+			dev_err(priv->dev,
-+				"Failed to restore sensor hysteresis: %d\n",
-+				ret);
-+			acpm_tmu_disable_interrupts(sensor);
-+			return;
-+		}
-+	}
-+
-+	if (restore_inten && sensor->hw.inten) {
-+		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
-+						acpm_sensor_id,
-+						sensor->hw.inten);
-+		if (ret) {
-+			dev_err(priv->dev,
-+				"Failed to restore sensor interrupts: %d\n",
-+				ret);
-+			acpm_tmu_disable_interrupts(sensor);
-+		}
-+	}
-+}
-+
-+static int acpm_tmu_write_thresholds(struct acpm_tmu_sensor *sensor,
-+				     const struct acpm_tmu_hw_state *next)
-+{
-+	struct acpm_tmu_priv *priv = sensor->priv;
-+	struct acpm_handle *handle = priv->handle;
-+	const struct acpm_tmu_ops *ops = &handle->ops->tmu;
-+	unsigned int mbox_chan_id = priv->mbox_chan_id;
-+	u8 acpm_sensor_id = sensor->group->id;
-+	int ret;
-+
-+	lockdep_assert_held(&sensor->lock);
-+
-+	/*
-+	 * Clear INTEN before writing thresholds when disabling interrupts so
-+	 * an unused slot 0 at 0 C is never exposed with RISE[0] enabled.
-+	 */
-+	if (!next->inten) {
-+		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
-+						acpm_sensor_id, 0);
-+		if (ret) {
-+			acpm_tmu_restore_hw_state(sensor, false, false, true);
-+			return ret;
-+		}
-+	}
-+
-+	ret = ops->set_threshold(handle, mbox_chan_id, acpm_sensor_id,
-+				 next->thresholds, ACPM_TMU_NUM_THRESHOLDS);
-+	if (ret) {
-+		acpm_tmu_restore_hw_state(sensor, true, false,
-+					  !next->inten && sensor->hw.inten);
-+		return ret;
-+	}
-+
-+	ret = ops->set_hysteresis(handle, mbox_chan_id, acpm_sensor_id,
-+				  next->hysteresis, ACPM_TMU_NUM_THRESHOLDS);
-+	if (ret) {
-+		acpm_tmu_restore_hw_state(sensor, true, true,
-+					  !next->inten && sensor->hw.inten);
-+		return ret;
-+	}
-+
-+	if (next->inten) {
-+		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
-+						acpm_sensor_id, next->inten);
-+		if (ret) {
-+			acpm_tmu_restore_hw_state(sensor, true, true, true);
-+			return ret;
-+		}
-+	}
-+
-+	sensor->hw = *next;
-+	sensor->has_hw_state = true;
-+
-+	return 0;
-+}
-+
-+static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
-+				      const struct acpm_tmu_hw_state *next)
-+{
-+	struct acpm_tmu_priv *priv = sensor->priv;
- 	int ret, restore_ret;
-+	bool was_enabled;
+ 					compute-cb@3 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <3>;
++						reg = <0x0 0x3 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0303 0x0040>,
+ 							 <&apps_smmu_2 0x0343 0x0040>,
+ 							 <&apps_smmu_2 0x0363 0x0000>;
+@@ -3103,7 +3103,7 @@ compute-cb@3 {
  
- 	guard(mutex)(&sensor->lock);
+ 					compute-cb@4 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <4>;
++						reg = <0x0 0x4 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0304 0x0040>,
+ 							 <&apps_smmu_2 0x0344 0x0040>,
+ 							 <&apps_smmu_2 0x0364 0x0000>;
+@@ -3112,7 +3112,7 @@ compute-cb@4 {
  
-@@ -281,12 +452,7 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 			return ret;
- 	}
+ 					compute-cb@5 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <5>;
++						reg = <0x0 0x5 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0305 0x0000>,
+ 							 <&apps_smmu_2 0x0345 0x0020>,
+ 							 <&apps_smmu_2 0x0365 0x0020>;
+@@ -3121,7 +3121,7 @@ compute-cb@5 {
  
--	ret = ops->set_threshold(handle, mbox_chan_id, acpm_sensor_id,
--				 thresholds, ACPM_TMU_NUM_THRESHOLDS);
--	if (!ret) {
--		ret = ops->set_interrupt_enable(handle, mbox_chan_id,
--						acpm_sensor_id, inten);
--	}
-+	ret = acpm_tmu_write_thresholds(sensor, next);
+ 					compute-cb@6 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <6>;
++						reg = <0x0 0x6 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0306 0x0040>,
+ 							 <&apps_smmu_2 0x0346 0x0040>,
+ 							 <&apps_smmu_2 0x0366 0x0000>;
+@@ -3130,7 +3130,7 @@ compute-cb@6 {
  
- 	if (was_enabled) {
- 		restore_ret = acpm_tmu_op_tz_control(sensor, true);
-@@ -300,18 +466,24 @@ static int acpm_tmu_update_thresholds(struct acpm_tmu_sensor *sensor,
- 	return ret;
- }
+ 					compute-cb@7 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <7>;
++						reg = <0x0 0x7 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0307 0x0040>,
+ 							 <&apps_smmu_2 0x0347 0x0040>,
+ 							 <&apps_smmu_2 0x0367 0x0000>;
+@@ -3139,7 +3139,7 @@ compute-cb@7 {
  
--struct acpm_tmu_hot_trip {
-+struct acpm_tmu_trips {
- 	const struct thermal_trip *updated;
--	int temperature;
-+	int hot_temp;
-+	int hot_hyst;
- };
+ 					compute-cb@8 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <8>;
++						reg = <0x0 0x8 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0308 0x0040>,
+ 							 <&apps_smmu_2 0x0348 0x0040>,
+ 							 <&apps_smmu_2 0x0368 0x0000>;
+@@ -3148,7 +3148,7 @@ compute-cb@8 {
  
--static int acpm_tmu_get_hot_temp(struct thermal_trip *trip, void *arg)
-+static int acpm_tmu_collect_trips(struct thermal_trip *trip, void *arg)
- {
--	struct acpm_tmu_hot_trip *hot = arg;
-+	struct acpm_tmu_trips *trips = arg;
+ 					compute-cb@9 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <9>;
++						reg = <0x0 0x9 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0309 0x0040>,
+ 							 <&apps_smmu_2 0x0349 0x0040>,
+ 							 <&apps_smmu_2 0x0369 0x0000>;
+@@ -3157,7 +3157,7 @@ compute-cb@9 {
  
--	if (trip->type == THERMAL_TRIP_HOT && trip != hot->updated &&
--	    trip->temperature != THERMAL_TEMP_INVALID)
--		hot->temperature = min(hot->temperature, trip->temperature);
-+	if (trip == trips->updated || trip->temperature == THERMAL_TEMP_INVALID)
-+		return 0;
-+
-+	if (trip->type == THERMAL_TRIP_HOT &&
-+	    trip->temperature < trips->hot_temp) {
-+		trips->hot_temp = trip->temperature;
-+		trips->hot_hyst = trip->hysteresis;
-+	}
+ 					compute-cb@10 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <10>;
++						reg = <0x0 0xa 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x030a 0x0040>,
+ 							 <&apps_smmu_2 0x034a 0x0040>,
+ 							 <&apps_smmu_2 0x036a 0x0000>;
+@@ -3166,7 +3166,7 @@ compute-cb@10 {
  
- 	return 0;
- }
-@@ -321,36 +493,60 @@ static int acpm_tmu_program_thresholds(struct thermal_zone_device *tz,
- {
- 	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
- 	struct device *dev = sensor->priv->dev;
--	struct acpm_tmu_hot_trip hot = { trip, INT_MAX };
--	u8 thresholds[ACPM_TMU_NUM_THRESHOLDS] = {};
--	int low = sensor->low, high = sensor->high;
--	u8 inten = 0;
-+	struct acpm_tmu_trips trips = { trip, INT_MAX, 0 };
-+	int high = sensor->high;
-+	struct acpm_tmu_hw_state next = {
-+		.rise_high = high,
-+	};
- 	int ret;
+ 					compute-cb@11 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <11>;
++						reg = <0x0 0xb 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x030b 0x0040>,
+ 							 <&apps_smmu_2 0x034b 0x0040>,
+ 							 <&apps_smmu_2 0x036b 0x0000>;
+@@ -3175,7 +3175,7 @@ compute-cb@11 {
  
- 	/* Exclude the trip being updated until the proposed value is considered. */
--	for_each_thermal_trip(tz, acpm_tmu_get_hot_temp, &hot);
--	if (temp != THERMAL_TEMP_INVALID)
--		hot.temperature = min(hot.temperature, temp);
--	thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] =
--		clamp_val(hot.temperature / MILLIDEGREE_PER_DEGREE, 0, 255);
--
--	/* If a valid lower bound exists, set the threshold and enable its interrupt */
--	if (low > -INT_MAX) {
--		thresholds[0] = clamp_val(low / MILLIDEGREE_PER_DEGREE, 0, 255);
--		inten |= BIT(0);
-+	for_each_thermal_trip(tz, acpm_tmu_collect_trips, &trips);
-+	if (trip && temp != THERMAL_TEMP_INVALID &&
-+	    trip->type == THERMAL_TRIP_HOT && temp < trips.hot_temp) {
-+		trips.hot_temp = temp;
-+		trips.hot_hyst = trip->hysteresis;
- 	}
+ 					compute-cb@12 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <12>;
++						reg = <0x0 0xc 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x030c 0x0040>,
+ 							 <&apps_smmu_2 0x034c 0x0040>,
+ 							 <&apps_smmu_2 0x036c 0x0000>;
+@@ -3184,10 +3184,11 @@ compute-cb@12 {
  
--	/* If a valid upper bound exists, set the threshold and enable its interrupt */
-+	if (trips.hot_temp < INT_MAX) {
-+		u8 hot_c = clamp_val(trips.hot_temp / MILLIDEGREE_PER_DEGREE,
-+				     0, U8_MAX);
-+
-+		next.thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = hot_c;
-+		next.hysteresis[ACPM_TMU_HW_TRIP_THRESHOLD] =
-+			clamp_val(trips.hot_hyst / MILLIDEGREE_PER_DEGREE,
-+				  0, hot_c);
-+	} else {
-+		next.thresholds[ACPM_TMU_HW_TRIP_THRESHOLD] = U8_MAX;
-+	}
-+
-+	/*
-+	 * ACPM enables both RISE[i] and FALL[i] per bit in inten, and probes
-+	 * fire independently. Track whether the core is polling so IRQ
-+	 * handling knows when BIT(8) may have masked a cleared RISE[0].
-+	 */
-+	next.unpolled = !thermal_zone_is_polled(tz);
-+
-+	/*
-+	 * Park FALL[0] at its minimum code (threshold - hysteresis = 0) so
-+	 * cooler probes do not raise falling interrupts inside the window; the
-+	 * core detects cooling via passive polling.
-+	 */
- 	if (high < INT_MAX) {
--		thresholds[1] = clamp_val(high / MILLIDEGREE_PER_DEGREE, 0, 255);
--		inten |= BIT(1);
-+		u8 high_c = DIV_ROUND_UP(clamp(high, 0,
-+					       U8_MAX * MILLIDEGREE_PER_DEGREE),
-+					 MILLIDEGREE_PER_DEGREE);
-+
-+		next.thresholds[0] = high_c;
-+		next.hysteresis[0] = high_c;
-+		next.inten = BIT(0);
- 	}
+ 					compute-cb@13 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <13>;
++						reg = <0x0 0xd 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x030d 0x0000>,
+ 							 <&apps_smmu_2 0x034d 0x0020>,
+ 							 <&apps_smmu_2 0x036d 0x0020>;
++						iommu-ranges = <0x4 0x0 0xfc 0x0>;
+ 						dma-coherent;
+ 					};
+ 				};
+@@ -3235,12 +3236,12 @@ fastrpc {
+ 						     "qcom,kaanapali-fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "cdsp1";
+-					#address-cells = <1>;
+-					#size-cells = <0>;
++					#address-cells = <2>;
++					#size-cells = <2>;
  
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret)
- 		return ret;
+ 					compute-cb@1 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <1>;
++						reg = <0x0 0x1 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0701 0x0040>,
+ 							 <&apps_smmu_2 0x0741 0x0040>,
+ 							 <&apps_smmu_2 0x0761 0x0000>;
+@@ -3249,7 +3250,7 @@ compute-cb@1 {
  
--	ret = acpm_tmu_update_thresholds(sensor, thresholds, inten);
-+	ret = acpm_tmu_update_thresholds(sensor, &next);
+ 					compute-cb@2 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <2>;
++						reg = <0x0 0x2 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0702 0x0040>,
+ 							 <&apps_smmu_2 0x0742 0x0040>,
+ 							 <&apps_smmu_2 0x0762 0x0000>;
+@@ -3258,7 +3259,7 @@ compute-cb@2 {
  
- 	pm_runtime_put_autosuspend(dev);
+ 					compute-cb@3 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <3>;
++						reg = <0x0 0x3 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0703 0x0040>,
+ 							 <&apps_smmu_2 0x0743 0x0040>,
+ 							 <&apps_smmu_2 0x0763 0x0000>;
+@@ -3267,7 +3268,7 @@ compute-cb@3 {
  
-@@ -375,12 +571,12 @@ static int acpm_tmu_set_trip_temp(struct thermal_zone_device *tz,
- 		return 0;
+ 					compute-cb@4 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <4>;
++						reg = <0x0 0x4 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0704 0x0040>,
+ 							 <&apps_smmu_2 0x0744 0x0040>,
+ 							 <&apps_smmu_2 0x0764 0x0000>;
+@@ -3276,7 +3277,7 @@ compute-cb@4 {
  
- 	if (temp != THERMAL_TEMP_INVALID &&
--	    (temp < 0 || temp > 255 * MILLIDEGREE_PER_DEGREE))
-+	    (temp < 0 || temp > U8_MAX * MILLIDEGREE_PER_DEGREE))
- 		return -EINVAL;
+ 					compute-cb@5 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <5>;
++						reg = <0x0 0x5 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0705 0x0000>,
+ 							 <&apps_smmu_2 0x0745 0x0020>,
+ 							 <&apps_smmu_2 0x0765 0x0020>;
+@@ -3285,7 +3286,7 @@ compute-cb@5 {
  
- 	/*
--	 * The core can skip .set_trips() when the window is unchanged and has
--	 * not committed trip->temperature yet. Substitute the proposed value.
-+	 * The core calls .set_trip_temp() before updating trip->temperature,
-+	 * and may skip .set_trips() when the hot trip is outside [low, high].
- 	 */
- 	return acpm_tmu_program_thresholds(tz, trip, temp);
- }
-@@ -428,7 +624,7 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
- 	int i, ret;
- 	u32 val;
+ 					compute-cb@6 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <6>;
++						reg = <0x0 0x6 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0706 0x0040>,
+ 							 <&apps_smmu_2 0x0746 0x0040>,
+ 							 <&apps_smmu_2 0x0766 0x0000>;
+@@ -3294,7 +3295,7 @@ compute-cb@6 {
  
--	guard(mutex)(&sensor->lock);
-+	lockdep_assert_held(&sensor->lock);
+ 					compute-cb@7 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <7>;
++						reg = <0x0 0x7 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0707 0x0040>,
+ 							 <&apps_smmu_2 0x0747 0x0040>,
+ 							 <&apps_smmu_2 0x0767 0x0000>;
+@@ -3303,7 +3304,7 @@ compute-cb@7 {
  
- 	for_each_set_bit(i, &mask, EXYNOS_TMU_SENSORS_MAX_COUNT) {
- 		ret = regmap_field_read(priv->regmap_fields[i], &val);
-@@ -453,6 +649,47 @@ static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
- 	return pending;
- }
+ 					compute-cb@8 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <8>;
++						reg = <0x0 0x8 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0708 0x0040>,
+ 							 <&apps_smmu_2 0x0748 0x0040>,
+ 							 <&apps_smmu_2 0x0768 0x0000>;
+@@ -3312,7 +3313,7 @@ compute-cb@8 {
  
-+static bool acpm_tmu_handle_irq(struct acpm_tmu_sensor *sensor, bool *notify)
-+{
-+	struct acpm_tmu_priv *priv = sensor->priv;
-+	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
-+	int temp = 0, ret;
-+	u32 pending;
-+
-+	*notify = false;
-+
-+	guard(mutex)(&sensor->lock);
-+
-+	pending = acpm_tmu_clear_pending_irq(sensor);
-+	if (!pending)
-+		return false;
-+
-+	if (!sensor->has_hw_state)
-+		return true;
-+
-+	if ((pending & ACPM_TMU_INTPEND_RISE0) && sensor->hw.inten) {
-+		*notify = true;
-+		return true;
-+	}
-+
-+	/*
-+	 * Ignore BIT(8) (forced enabled by firmware for slot 7) and parked
-+	 * FALL[0]. clear_tz_irq() clears every pending bit of the group,
-+	 * including any crossing latched after the regmap_field_read() loop,
-+	 * so on an unpolled zone check the temperature to catch a cleared
-+	 * RISE[0].
-+	 */
-+	if (sensor->enabled && sensor->hw.unpolled &&
-+	    sensor->hw.rise_high < INT_MAX) {
-+		ret = ops->read_temp(priv->handle, priv->mbox_chan_id,
-+				     sensor->group->id, &temp);
-+		*notify = ret ||
-+			  temp * MILLIDEGREE_PER_DEGREE >= sensor->hw.rise_high;
-+	}
-+
-+	return true;
-+}
-+
- static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
- {
- 	struct acpm_tmu_priv *priv = id;
-@@ -468,14 +705,16 @@ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
+ 					compute-cb@9 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <9>;
++						reg = <0x0 0x9 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0709 0x0040>,
+ 							 <&apps_smmu_2 0x0749 0x0040>,
+ 							 <&apps_smmu_2 0x0769 0x0000>;
+@@ -3321,7 +3322,7 @@ compute-cb@9 {
  
- 	for (i = 0; i < priv->num_sensors; i++) {
- 		struct acpm_tmu_sensor *sensor = &priv->sensors[i];
-+		bool notify;
+ 					compute-cb@10 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <10>;
++						reg = <0x0 0xa 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x070a 0x0040>,
+ 							 <&apps_smmu_2 0x074a 0x0040>,
+ 							 <&apps_smmu_2 0x076a 0x0000>;
+@@ -3330,7 +3331,7 @@ compute-cb@10 {
  
--		if (!sensor->tzd || !acpm_tmu_clear_pending_irq(sensor))
-+		if (!sensor->tzd || !acpm_tmu_handle_irq(sensor, &notify))
- 			continue;
+ 					compute-cb@11 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <11>;
++						reg = <0x0 0xb 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x070b 0x0040>,
+ 							 <&apps_smmu_2 0x074b 0x0040>,
+ 							 <&apps_smmu_2 0x076b 0x0000>;
+@@ -3339,7 +3340,7 @@ compute-cb@11 {
  
- 		handled = true;
+ 					compute-cb@12 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <12>;
++						reg = <0x0 0xc 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x070c 0x0040>,
+ 							 <&apps_smmu_2 0x074c 0x0040>,
+ 							 <&apps_smmu_2 0x076c 0x0000>;
+@@ -3348,10 +3349,11 @@ compute-cb@12 {
  
--		thermal_zone_device_update(sensor->tzd,
--					   THERMAL_EVENT_UNSPECIFIED);
-+		if (notify)
-+			thermal_zone_device_update(sensor->tzd,
-+						   THERMAL_EVENT_UNSPECIFIED);
- 	}
+ 					compute-cb@13 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <13>;
++						reg = <0x0 0xd 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x070d 0x0000>,
+ 							 <&apps_smmu_2 0x074d 0x0020>,
+ 							 <&apps_smmu_2 0x076d 0x0020>;
++						iommu-ranges = <0x4 0x0 0xfc 0x0>;
+ 						dma-coherent;
+ 					};
+ 				};
+@@ -3399,12 +3401,12 @@ fastrpc {
+ 						     "qcom,kaanapali-fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "cdsp2";
+-					#address-cells = <1>;
+-					#size-cells = <0>;
++					#address-cells = <2>;
++					#size-cells = <2>;
  
- 	pm_runtime_put_autosuspend(dev);
-@@ -562,6 +801,7 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		mutex_init(&sensor->lock);
- 		sensor->group = &data->sensor_groups[i];
- 		sensor->priv = priv;
-+		sensor->hw.rise_high = INT_MAX;
- 		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
- 		sensor->temp = THERMAL_TEMP_INVALID;
+ 					compute-cb@1 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <1>;
++						reg = <0x0 0x1 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b01 0x0040>,
+ 							 <&apps_smmu_2 0x0b41 0x0040>,
+ 							 <&apps_smmu_2 0x0b61 0x0000>;
+@@ -3413,7 +3415,7 @@ compute-cb@1 {
+ 
+ 					compute-cb@2 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <2>;
++						reg = <0x0 0x2 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b02 0x0040>,
+ 							 <&apps_smmu_2 0x0b42 0x0040>,
+ 							 <&apps_smmu_2 0x0b62 0x0000>;
+@@ -3422,7 +3424,7 @@ compute-cb@2 {
+ 
+ 					compute-cb@3 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <3>;
++						reg = <0x0 0x3 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b03 0x0040>,
+ 							 <&apps_smmu_2 0x0b43 0x0040>,
+ 							 <&apps_smmu_2 0x0b63 0x0000>;
+@@ -3431,7 +3433,7 @@ compute-cb@3 {
+ 
+ 					compute-cb@4 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <4>;
++						reg = <0x0 0x4 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b04 0x0040>,
+ 							 <&apps_smmu_2 0x0b44 0x0040>,
+ 							 <&apps_smmu_2 0x0b64 0x0000>;
+@@ -3440,7 +3442,7 @@ compute-cb@4 {
+ 
+ 					compute-cb@5 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <5>;
++						reg = <0x0 0x5 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b05 0x0000>,
+ 							 <&apps_smmu_2 0x0b45 0x0020>,
+ 							 <&apps_smmu_2 0x0b65 0x0020>;
+@@ -3449,7 +3451,7 @@ compute-cb@5 {
+ 
+ 					compute-cb@6 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <6>;
++						reg = <0x0 0x6 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b06 0x0040>,
+ 							 <&apps_smmu_2 0x0b46 0x0040>,
+ 							 <&apps_smmu_2 0x0b66 0x0000>;
+@@ -3458,7 +3460,7 @@ compute-cb@6 {
+ 
+ 					compute-cb@7 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <7>;
++						reg = <0x0 0x7 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b07 0x0040>,
+ 							 <&apps_smmu_2 0x0b47 0x0040>,
+ 							 <&apps_smmu_2 0x0b67 0x0000>;
+@@ -3467,7 +3469,7 @@ compute-cb@7 {
+ 
+ 					compute-cb@8 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <8>;
++						reg = <0x0 0x8 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b08 0x0040>,
+ 							 <&apps_smmu_2 0x0b48 0x0040>,
+ 							 <&apps_smmu_2 0x0b68 0x0000>;
+@@ -3476,7 +3478,7 @@ compute-cb@8 {
+ 
+ 					compute-cb@9 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <9>;
++						reg = <0x0 0x9 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b09 0x0040>,
+ 							 <&apps_smmu_2 0x0b49 0x0040>,
+ 							 <&apps_smmu_2 0x0b69 0x0000>;
+@@ -3485,7 +3487,7 @@ compute-cb@9 {
+ 
+ 					compute-cb@10 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <10>;
++						reg = <0x0 0xa 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b0a 0x0040>,
+ 							 <&apps_smmu_2 0x0b4a 0x0040>,
+ 							 <&apps_smmu_2 0x0b6a 0x0000>;
+@@ -3494,7 +3496,7 @@ compute-cb@10 {
+ 
+ 					compute-cb@11 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <11>;
++						reg = <0x0 0xb 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b0b 0x0040>,
+ 							 <&apps_smmu_2 0x0b4b 0x0040>,
+ 							 <&apps_smmu_2 0x0b6b 0x0000>;
+@@ -3503,7 +3505,7 @@ compute-cb@11 {
+ 
+ 					compute-cb@12 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <12>;
++						reg = <0x0 0xc 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b0c 0x0040>,
+ 							 <&apps_smmu_2 0x0b4c 0x0040>,
+ 							 <&apps_smmu_2 0x0b6c 0x0000>;
+@@ -3512,10 +3514,11 @@ compute-cb@12 {
+ 
+ 					compute-cb@13 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <13>;
++						reg = <0x0 0xd 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0b0d 0x0000>,
+ 							 <&apps_smmu_2 0x0b4d 0x0020>,
+ 							 <&apps_smmu_2 0x0b6d 0x0020>;
++						iommu-ranges = <0x4 0x0 0xfc 0x0>;
+ 						dma-coherent;
+ 					};
+ 				};
+@@ -3563,12 +3566,12 @@ fastrpc {
+ 						     "qcom,kaanapali-fastrpc";
+ 					qcom,glink-channels = "fastrpcglink-apps-dsp";
+ 					label = "cdsp3";
+-					#address-cells = <1>;
+-					#size-cells = <0>;
++					#address-cells = <2>;
++					#size-cells = <2>;
+ 
+ 					compute-cb@1 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <1>;
++						reg = <0x0 0x1 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f01 0x0040>,
+ 							 <&apps_smmu_2 0x0f41 0x0040>,
+ 							 <&apps_smmu_2 0x0f61 0x0000>;
+@@ -3577,7 +3580,7 @@ compute-cb@1 {
+ 
+ 					compute-cb@2 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <2>;
++						reg = <0x0 0x2 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f02 0x0040>,
+ 							 <&apps_smmu_2 0x0f42 0x0040>,
+ 							 <&apps_smmu_2 0x0f62 0x0000>;
+@@ -3586,7 +3589,7 @@ compute-cb@2 {
+ 
+ 					compute-cb@3 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <3>;
++						reg = <0x0 0x3 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f03 0x0040>,
+ 							 <&apps_smmu_2 0x0f43 0x0040>,
+ 							 <&apps_smmu_2 0x0f63 0x0000>;
+@@ -3595,7 +3598,7 @@ compute-cb@3 {
+ 
+ 					compute-cb@4 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <4>;
++						reg = <0x0 0x4 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f04 0x0040>,
+ 							 <&apps_smmu_2 0x0f44 0x0040>,
+ 							 <&apps_smmu_2 0x0f64 0x0000>;
+@@ -3604,7 +3607,7 @@ compute-cb@4 {
+ 
+ 					compute-cb@5 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <5>;
++						reg = <0x0 0x5 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f05 0x0000>,
+ 							 <&apps_smmu_2 0x0f45 0x0020>,
+ 							 <&apps_smmu_2 0x0f65 0x0020>;
+@@ -3613,7 +3616,7 @@ compute-cb@5 {
+ 
+ 					compute-cb@6 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <6>;
++						reg = <0x0 0x6 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f06 0x0040>,
+ 							 <&apps_smmu_2 0x0f46 0x0040>,
+ 							 <&apps_smmu_2 0x0f66 0x0000>;
+@@ -3622,7 +3625,7 @@ compute-cb@6 {
+ 
+ 					compute-cb@7 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <7>;
++						reg = <0x0 0x7 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f07 0x0040>,
+ 							 <&apps_smmu_2 0x0f47 0x0040>,
+ 							 <&apps_smmu_2 0x0f67 0x0000>;
+@@ -3631,7 +3634,7 @@ compute-cb@7 {
+ 
+ 					compute-cb@8 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <8>;
++						reg = <0x0 0x8 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f08 0x0040>,
+ 							 <&apps_smmu_2 0x0f48 0x0040>,
+ 							 <&apps_smmu_2 0x0f68 0x0000>;
+@@ -3640,7 +3643,7 @@ compute-cb@8 {
+ 
+ 					compute-cb@9 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <9>;
++						reg = <0x0 0x9 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f09 0x0040>,
+ 							 <&apps_smmu_2 0x0f49 0x0040>,
+ 							 <&apps_smmu_2 0x0f69 0x0000>;
+@@ -3649,7 +3652,7 @@ compute-cb@9 {
+ 
+ 					compute-cb@10 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <10>;
++						reg = <0x0 0xa 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f0a 0x0040>,
+ 							 <&apps_smmu_2 0x0f4a 0x0040>,
+ 							 <&apps_smmu_2 0x0f6a 0x0000>;
+@@ -3658,7 +3661,7 @@ compute-cb@10 {
+ 
+ 					compute-cb@11 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <11>;
++						reg = <0x0 0xb 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f0b 0x0040>,
+ 							 <&apps_smmu_2 0x0f4b 0x0040>,
+ 							 <&apps_smmu_2 0x0f6b 0x0000>;
+@@ -3667,7 +3670,7 @@ compute-cb@11 {
+ 
+ 					compute-cb@12 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <12>;
++						reg = <0x0 0xc 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f0c 0x0040>,
+ 							 <&apps_smmu_2 0x0f4c 0x0040>,
+ 							 <&apps_smmu_2 0x0f6c 0x0000>;
+@@ -3676,10 +3679,11 @@ compute-cb@12 {
+ 
+ 					compute-cb@13 {
+ 						compatible = "qcom,fastrpc-compute-cb";
+-						reg = <13>;
++						reg = <0x0 0xd 0x0 0x0>;
+ 						iommus = <&apps_smmu_2 0x0f0d 0x0000>,
+ 							 <&apps_smmu_2 0x0f4d 0x0020>,
+ 							 <&apps_smmu_2 0x0f6d 0x0020>;
++						iommu-ranges = <0x4 0x0 0xfc 0x0>;
+ 						dma-coherent;
+ 					};
+ 				};
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-nord-extended-mapping-9382f824e9a6
+
+Best regards,
+--  
+Anandu Krishnan E <anandu.e@oss.qualcomm.com>
 
