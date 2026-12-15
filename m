@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350499;
-	b=ZuEfK4KE5gJWmGD8GS5l5ud8sIVNfne5lpF6ua2briGqeSAtcUyNLu5XQfGEkhZYicpc
-	 O0hoPv3MekO+1glOK63ZTPL9RnpIKS+8k/yRnu42f60x2YYqLJIYgw6ROyCCTXPXEo9VP
-	 bAMhzOpz99u39F1Aq1+moZp7DZ8nt0ggL5hwd4/B6VIZiJdfMFszwOpEKV3OtAIdvtM2Q
-	 obICthSO5uPUdgaxKYxcH/7OVLggWIv8vAP/IjQbLh3+JBZ47EkJgHK7c7qz+hYrCSg+0
-	 +6066yTifKAXIPOaRjQXlVVx+mMyRhohg/44Rgib6xwV8IGt7pLvHXB89nHqc/CSA4A==
+	t=1797350997;
+	b=m6v6v193BZL56bJrl6dHOWP5eQTch7s82mzFIv8D3DQSlnfwM4pl+BGIH3sfnvwtWUVY
+	 za8iTQxy87ACrFnHh2ApSfS8G6zftHSOMmoovNtc2C0h1y61Lnc5LPTUsL6tGsGxRsz2T
+	 znTGjo+i1L8T+vF9JhBLwFy8d0to0EEaghytW4er0yQlieB8UMblxQDRn0wUcAEMiBqS0
+	 ZpmYqb84el2YCAaMKZpHeDTABtE23WT1zMxVMhWVVIe68LlOlZX3E3eSIVhCc3PuYl3EK
+	 qiLy+5xzVmdzvkUu+K9zGaOfZaV+nNLBJScvv4/yKdk1XfCum0K5mK84iggxjAtP3qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350499;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+1yfz7KrdxzGF2Cqg2ElxxCu4gQC3sgl9wf4jIwxuyA=;
-	b=VMUZdXZjjwHIkX8eLb/zk0QDg8FGb2ite7spRDjZarwezOTwY/Y2qXVcf2e3VovWI3cI
-	 0Ogf+XktsV4AICJo24fa0GN6Hg0H+j0ZbA3NVM3kpVRf5gqPVUuiOsJlAAKRnPn98M3BD
-	 dgqyONqGskatN3KUYPiaSLIKQpz6ciS3V8qkeBqokp+hiuKS91Y4AsauVSJrb2TkHllgR
-	 fnDGJ9mAvarJOsxKgavqMQZF3nbpRqI5V1pKJ717g6/P52n/+o1u7m+g3m8CB1aEPZwro
-	 Xo5qRvGlThvnTZ3xkAixp5r3SHKRgUXq5Cw8IOpgp+LQ5+uUkz09JiqnmarrYYB7N6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350997;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
+	b=eZ8SaPwdkVpqdPC8YOoQ0O5AUV82kzUr9VsAtgt77FEmo8QOjJR/DO6zgy7hyt0e+VaB
+	 WWUmsQxrxYR2n/IInaNbMWBgTZ4llx+SWmux15jV8fWNUvvZq9/aB3kxjQC55/4+0qeOy
+	 8I+pS2rnSyE5DAR33jzTysiQUNDwrXZEXEd1ncS0gFC1CxisIta8P1kwEvr9m91Vyjs50
+	 xNKQ6nVyPnn1h74bpoLa2M6quiV5yGJJF8ruGRrAx+K5gLXW3IS5ctTzIHVa70V5gtYhm
+	 BzStToiNfoQ1JM+gIgRz3SHvQuGz1eXA5S0anahkqkxU8emViK+7ar+QIjEyPeUGr+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd6EcS6p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/oWQZCg";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485C3606A68B;
-	Tue, 15 Dec 2026 16:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07259606A326
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 16:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07259606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd6EcS6p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A361F01565;
-	Tue, 15 Dec 2026 16:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350499;
-	bh=+1yfz7KrdxzGF2Cqg2ElxxCu4gQC3sgl9wf4jIwxuyA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fd6EcS6p8IpbnsYmFvUUFpRVtPSGxyJZWpFexf3uz2nIRHueXYM1JRRe8dAw38k7s
-	 B8dWi2VLsPX2C01+B16JglIE4PjVqSURzf2SvGZit+ZaRi4DRDa13RAYuenw7eubHt
-	 gqv9/By6mt1y9YlakLmEnGakQVMuxD1lML7eAX9fcePDSYlVzvsnqK1VunUj+TvCyc
-	 CaI0JXh+EVLf6usM0RltaHKMtwW48tvOa9Cv4NROOVin3gyLftT8u1zRnH8pvGX17q
-	 mLHSV7upcmGq3RED9O2H9Qut4cn+nVckdyO4WNt/zDlX95iXpzdUeHk4I6aZlNJDAx
-	 Kj1QD3E0tonaA==
-Message-ID: <sashiko-outbox-271033@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/oWQZCg
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so740792f8f.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 08:09:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797350995; x=1797955795; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
+        b=y/oWQZCgDtGfNl3iMRWkWGb2ZmZf5RxFpNzb6ygf0d5o99KVtvdXU7RLrMgKvPsKGe
+         gfCgg1I+bIVCzKebWCOHTP+EK8GvUtfFJe9+En2z4niqeQok4k0J/hVAms1kUj6aZDQs
+         tZZtyY6CYsfuCSUOsu10k0hR99E3rFGGyJSLVCXpYl+SQmtuefVzkpNGh0Tu/SEkI48K
+         HPQQSjaSm3RUzFKW6eKHpZ0wsM8y4m0dxu3ypxCkm+oGEVnD3/3dQx901hNpjy+tKdbE
+         Sdkyxwz2Jun68f3h/5czb+kxfV137kjF23KeNW4RxvrWzk5EZg3k32nQ931LZuajTygT
+         8xqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797350995; x=1797955795;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xOKjsfu/OZJNc9ocH9B0lsaK4IavOfm7lpNtWe2dl9Q=;
+        b=hLFid1OQaInzRUj8/8mcGUrQOnRqC6G6iHEA65y7MFprjN5lnV6ma/BH2t33lSxtiU
+         0SzCLSog1QI2+/AWftUSmUaxurtUJGtzGAbEQkXjYmzoz2dk5HqRIQiCA2875zKbx11p
+         fA1XY+CNRcrV+kYDYxnSqogRS1vY94Qf0I5YFo8rzDq/KTwK7/bjvRNP/PCOtNXtsLmg
+         x+jKRmVWrlSKjunTYvANdNvVPYDDfG60MQWMJ+m311lGpK1M/kEr+x7j6RC4AyIHDD/d
+         k75PBzuHA2cMyUDZEJpRFA1IPecZER+JtFKvXB1NBV0YF0X1QSgg7Bd45UGO9bw4xTRv
+         Ju1A==
+X-Forwarded-Encrypted: i=1; AL+hErGa9fT3lqSs81yXPtudqWK3kIe0v7vFETRudDTl/JHZsNeCqP+yXiDF0qO+MoYPfIcIa1UwIU5LO5US@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJ3Awg46meLlBQ/6CUQRTasb99+Pn0uCvBgMGyqADT5h9eGzyf
+	YD9MC/3wKTdgP5EN6NXatXdwrznuYUZ5u3JEtWTrI6L0/B02DBaJ8u1Q
+X-Gm-Gg: AZFdTZeyfIzkubLOLsmfwU4GkWhqpNvkoaVQVJtzRssL6Yv1kLb+tWV9+07Fnceew7q
+	9ighfdLRd79O4ixP4tBjnhtDaCLwFK0L9JU03tKNHoNBaNqwYkJpwD4YppudxkPapL+i6XO0Enr
+	gmqXsl3BaHpH16uf5TKpwtw1sT/OORLEL38E0rFI4d1EpkdhR+txLZB1bZNQDs531Yj4SXGjwBv
+	K4tz0E80YU1MlxzuG5WF2L4aJysNS3FXBRhVimN4Jmz+bPXDRh9hS9qnRLVlly5Sz8T1P0QmHJ1
+	D6nTHN5JK98203Xt43CWeYcFbS5IXmSainHKvn/p0GQtlypczEw9vg/+iQ53yCot0kWnOPmTlF5
+	q7QtM6EOsSkhItQmW2hvAnhEyk7tSGRToEAu+PEMNuItHyzD6/jR+GUsfqbx/oO+P/VgYg+eVE9
+	RexvUQanJiMHBwdmBESo4mOOwgUz+2sUxmk0NTzUXTos4wTh6OgzeQwWK5GFqVyv+IiwfmOGEX3
+	O9KaHeyiG8rhiR5C/TDJfFG6epqTR2OtDESmiAUejmWNbuDIoufaIjjUnMfzZswrIpvT7a4998A
+	KOZYTC6cC0r6YBjsbicDkzQVwKaeXaiSm+69TN/4eKlQ1qmie9v67seCj7ld9zEzPc10yObl2e/
+	eZHWrbrk8jKSUkSROC/dQT9AHZ7CzlCrRYKGqojl6k38RhSvYc2xYvdIvTbgmIWf+Y6r3Bu4Zjq
+	OnT+ORUBPIZ/G8iGKQ
+X-Received: by 2002:a5d:6f15:0:b0:495:5c83:51b9 with SMTP id ffacd0b85a97d-4e925da2584mr5216404f8f.50.1797350995186;
+        Tue, 15 Dec 2026 08:09:55 -0800 (PST)
+Received: from navid-pc ([2a01:4b00:a856:6220::a10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9e96d4347sm1598211f8f.9.2026.12.15.08.09.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:09:54 -0800 (PST)
+From: Navid Ghahremani <ghahramani.navid@gmail.com>
+To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	arnd@arndb.de,
+	krzk@kernel.org,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
+Date: Tue, 15 Dec 2026 16:09:49 +0000
+Message-ID: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215081450.828949-1-ghahramani.navid@gmail.com>
+References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <P2sItgLkRqGZa4OOeZAnJw@gmail.com> <20261214074654.1277033-1-ghahramani.navid@gmail.com> <nSura5MsSLGCgD7f9h5mUA@gmail.com> <20261215081450.828949-1-ghahramani.navid@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,118 +110,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:01:38 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: adc: s2mpg10-meter: missing platform_device_id match
-  table
-- [Medium] iio: adc: s2mpg10-meter: shutdown race allows restarting
-  meter
---
+Hi Stefan,
 
-commit dd94512f855297afe7a400d9e8e6b4680c55580d
-Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+One correction to my mail from this morning, and a heads-up about v3.
 
-iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+I wrote:
+> The boot value of the word is 0x218, so timer2 starts with both clocks
+> off.
 
-This commit adds an IIO driver for the power meters in the Samsung S2MPG10
-and S2MPG11 PMICs, exposing regulator outputs, external shunt rails, and
-voltage inputs for single-shot and triggered buffered capture.
+That was wrong. 0x218 is what is left after Linux has switched off the
+unused clocks. I have now read the words in U-Boot, and there timer2 has
+0x21b, so it starts with both clocks on. It is the same for all the
+other LSP devices that have both clock gates.
 
-> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
-ter.c
-> new file mode 100644
-> index 0000000000000..08e5405bbce7b
-> --- /dev/null
-> +++ b/drivers/iio/adc/s2mpg10-meter.c
+So clk_disable_unused() switches these clocks off on every boot, and
+nothing guarantees that it does the work clock first. Today it does,
+but only because of the order in which the clocks are registered.
 
-[ ... ]
+For v3 I have a small patch for the shared code in drivers/clk/zte. It
+adds a gate type for work clocks that names the register clock gate of
+the same device. The register clock stays on while the work clock is
+used, and when neither has a user any more, both bits are cleared in
+one write. I tested it on timer2: turning off the register clock first,
+which locked up the board before, worked 200 times in a row. Your
+zx297520v3 tables do not use it and their gates behave as before.
 
-> +static void s2mpg1x_meter_shutdown(struct platform_device *pdev)
-> +{
-> +	struct s2mpg1x_meter *st =3D platform_get_drvdata(pdev);
-> +
-> +	cancel_delayed_work_sync(&st->resume_work);
-> +	cancel_delayed_work_sync(&st->refresh_work);
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	st->buffered =3D false;
-> +	WRITE_ONCE(st->running, false);
-> +	s2mpg1x_meter_stop(st);
-> +	s2mpg1x_meter_dsm_trim_restore(st);
-> +}
+As it is your code, please tell me if you would rather have this solved
+in another way. And do you know if the zx297520v3 locks up too when bit
+0 is cleared while bit 1 is set? If it is like the zx279128s, the router
+freezes and you need to power cycle it to make it alive again.
 
-[Severity: Medium]
-Can concurrent or subsequent IIO operations restart the power meter after
-s2mpg1x_meter_shutdown() stops it?
+I plan to send v3 when 7.5-rc1 is out.
 
-device_shutdown() only holds device_lock() and does not freeze userspace or
-unregister indio_dev.  Because s2mpg1x_meter_shutdown() neither sets a
-shutdown flag nor unregisters indio_dev, a buffer enable or direct read can
-re-enable the hardware after shutdown returns:
-
-CPU0                                CPU1
-s2mpg1x_meter_shutdown()
-  cancel_delayed_work_sync(...)
-  guard(mutex)(&st->lock)
-  st->running =3D false
-  s2mpg1x_meter_stop(st)
-  s2mpg1x_meter_dsm_trim_restore(st)
-  /* releases st->lock */
-                                    s2mpg1x_meter_postenable()
-                                      guard(mutex)(&st->lock)
-                                      s2mpg1x_meter_start(...)
-                                      st->running =3D true
-                                      schedule_delayed_work(
-                                        &st->refresh_work, ...)
-                                      <-- meter restarted after shutdown
-
-s2mpg1x_meter_postenable() can also re-queue st->refresh_work in the window
-between cancel_delayed_work_sync() and acquiring st->lock, and
-s2mpg1x_meter_read_single() can similarly restart the meter and issue ACPM
-regmap transfers during reboot or kexec.
-
-Tracking a shutdown flag under st->lock (rejecting new starts and canceling
-or disabling the delayed works afterward) or unregistering indio_dev on
-shutdown would prevent this.
-
-[ ... ]
-
-> +static const struct of_device_id s2mpg1x_meter_of_match[] =3D {
-> +	{ .compatible =3D "samsung,s2mpg10-meter", .data =3D &s2mpg10_meter_inf=
-o },
-> +	{ .compatible =3D "samsung,s2mpg11-meter", .data =3D &s2mpg11_meter_inf=
-o },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, s2mpg1x_meter_of_match);
-> +
-> +static struct platform_driver s2mpg1x_meter_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "s2mpg1x-meter",
-> +		.of_match_table =3D s2mpg1x_meter_of_match,
-> +		.pm =3D pm_sleep_ptr(&s2mpg1x_meter_pm_ops),
-> +	},
-> +	.probe =3D s2mpg1x_meter_probe,
-> +	.shutdown =3D s2mpg1x_meter_shutdown,
-> +};
-
-[Severity: Medium]
-Should s2mpg1x_meter_driver provide a platform_device_id table for
-"s2mpg10-meter" and "s2mpg11-meter"?
-
-In drivers/mfd/sec-common.c, the MFD cells are named "s2mpg10-meter" and
-"s2mpg11-meter".  When a DTB omits the optional power-monitor subnode (such
-as existing Pixel 6 DTBs), mfd_add_device() still registers these platform
-devices with dev.of_node set to NULL.
-
-Without a platform_device_id table, MODULE_DEVICE_TABLE(platform, ...), and
-a fallback to platform_get_device_id(pdev)->driver_data in
-s2mpg1x_meter_probe(), the driver fails to autoload and bind, leaving all
-internal regulator channels and VBAT inaccessible.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-s2mpg1x-od=
-pm-v1-0-4e28d6b77caf@linaro.org?part=3D7
+Best regards,
+Navid
