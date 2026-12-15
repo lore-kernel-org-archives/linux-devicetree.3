@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331306;
-	b=HUndizUeuP6OelEIUoafw22TdLLjGMbTkENkXPujtdLJzd8AhA8sZ9/0cAY6c/ekoZmD
-	 o6oSzSHc6+yNxYHP8L0resz+2pav9fWt9lw17ZdL1i3IyrAQN7uxrM9a2wqo4k7REIrWG
-	 lL73tP2kwT7KAJwi1ctRlNfKjNHF+eEgg4/SwxkUpOsRSs8LdlfwHHufJoqXE8jLeHhik
-	 GOp2Dzfhe7afOyl5cDzO9w2/vLbfgVbV0r6wu8YyJBGRflgeAnNg0S8/mDzD8XxkfT95v
-	 C6jXRU+5ugRhEATxp3yxh51r96PTHhTbzhnFkmlK+Dkd6pDvDmj5saHqoAxVjHXb9xQ==
+	t=1797331398;
+	b=oLQBloLeNWpi6o8jkaEJf8nhgiSg7hVj0pGOKueZ5926VDp2ABNKuTsmYDZu6zmeUxXy
+	 8BSTfmWc1CG5xwzO0IEGTWxXWFKFjp7oE6iaDgk9L8T2/GBm6zQ10Z56MABlcU+0jI40v
+	 R73I8KRk1jZKGVLFS2OQ3RUVkgqKQlc1xR0PjPIYuIt+3a91QPE6bHNTX1aMb/YsWgQ3y
+	 h9jawssr8sdo/890H7FGAiEuI81/dMQeYDQa5VVYabd+SxqbQ5LvgmO37tIR3FZwVQC3R
+	 fYdCyJOMllWy1mP6e1iotZ/JeCv3rTP8TsmmFsSTsXvqDTDL0RFGegQ6bf3NSVbtZ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331398;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=t9Yw2AakZVulqcWNTFdCloKDLzVJ+0jYYCw/k+9dQkI=;
-	b=VNzPa2o5JlEU1px8PD3/l4jvestThF5RhitOKdV5LCj3NmJIarolDnYeQZLtLwLKhXEq
-	 J8pkI6o6mGahWMNJ1FuRRy0GSi30QdyYfwpu+re91t92Vu8EFr3lfzsAka5YkeGAUC74E
-	 GncRJkvAD8v1qLAeH/2TLaRBqOlxZstrs46OwQxgVBPM2hgMiZ/rpoBL3CpD2pBZ5ANLU
-	 rPUQzjDVPMJqWmdJVwcEIVS/BRwbaNAz4M+jAQijMc5J644GhovZRo+kX4RiC+kxhGCa7
-	 1/cnW6j8uIRKz/w/ljpOkC9Mc59iBKXp/r+zqQZ+33pe2yaun+aWdkqizQaShiR8yLg==
+	bh=Xbc8RHWq8w/w1k1xoVsebPBsBE6+myfQZss5JZvrBFE=;
+	b=LXvX3W3pZt2fD1Q+XTRhJXJxIZyNgimUW3Q6FVxxXhfgR6uCWpNUgwQJIt8ihzrU63pE
+	 797DfMS4KeoaBmLzF5JBw0M/uPD61NvsDkhXtjfprD2/xxvwfISPQ7Yv4PlRtDR0CFNCo
+	 BbfRGVZC83sFDuQEwNXgbYt4WU+LeSh4UE2ClmBMVzi5pRsv58138A6631lMfmlbAEtjz
+	 CVXVeEt1mHfW9f2Dqickkw/OgCIxPIQlmXm5t91yIe+LknCier+8DkGSvrx1HWn0+nJMe
+	 upvsA/XHzm6Cbz9cv5Gbly8cta9pkLAaKuOUZr48O7e2mMzgjakNCBUU5Bt/uGklR+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1F0MtAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nri+BZRs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765B9606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D77C606A68E
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1F0MtAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32CE1F00936;
-	Tue, 15 Dec 2026 10:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nri+BZRs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E120A1F01564;
+	Tue, 15 Dec 2026 10:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797331306;
-	bh=t9Yw2AakZVulqcWNTFdCloKDLzVJ+0jYYCw/k+9dQkI=;
+	s=k20260515; t=1797331398;
+	bh=Xbc8RHWq8w/w1k1xoVsebPBsBE6+myfQZss5JZvrBFE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A1F0MtAGvDOHZewk1eWA6+TT2g5VLZ80dozp3qBo0lNTgWog2ZZlddzsOUpOGQVCJ
-	 U2Mee7zPzoOYppX2Kyn5Zv4lsbU661g92pvnWK0Ah40wOlYI2ieiN2hTM4til00Tqo
-	 KHnkZx79LOFzAU9KpHyYYAW4RG0cP9xSKrrBnfzCjOpQS1Sj4YDjrI428Rv5+cgrae
-	 dTdrOcB8i38k5ogdX/RQ+JKRTLdnetDjF+RsKQM8FwRBvQTxdxidrhLC5EzCr/9mlb
-	 3npTBHFUKv5UpXHUa9RK1NBCTbyks+Kxu+oChxqq48LPiOtJ9xyIfo+7E9KqfGsTnZ
-	 CHf+qStQNb0ww==
-Message-ID: <sashiko-outbox-270401@kernel.org>
+	b=Nri+BZRsG6AriDNuHwqGtI1CIbk+tbBaMTHYOT2YZvRrTfsJOjUDcX0OtQ3P/N1Gk
+	 UmbswHItTc2FryPDWkXXESyq1coGeQTy4vfDs05SRtJ+qXifS29PhjuQpkNDpx5obu
+	 am4a+JB9YesSfFn7YpPPcHLBn9yKy/Px+fW7N7AQaCzA+SrfYoXLgSOUU/f98LSwzH
+	 1pBYEtg9pZqFlx3kR14xQbJGHyWGHhg4OlOY43nVp1IRHe35vAi97IH1NT3sSJUx88
+	 IG0KPMEZCxXq9/cK4rhTV+MInfBcrqFN1qcdfuZI6/dJQmo7c6b8HIx2Xyj8XUV5Fz
+	 Q701BSc6wPITA==
+Message-ID: <sashiko-outbox-270404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] dts: riscv: microchip: add initial DT for Motor
- Control Kit
+Subject: Re: [PATCH net-next v30 1/3] dt-bindings: net: Document Motorcomm
+ YT8824 PHY package
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "shravan kumar" <shravan.chippa@microchip.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215103242.1039298-3-shravan.chippa@microchip.com>
-References: <20261215103242.1039298-1-shravan.chippa@microchip.com>
- <20261215103242.1039298-3-shravan.chippa@microchip.com>
+To: "Kyle Switch" <kyle.switch@motor-comm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214104254.2019202-2-kyle.switch@motor-comm.com>
+References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
+ <20261214104254.2019202-2-kyle.switch@motor-comm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,154 +61,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:41:45 +0000
+Date: Tue, 15 Dec 2026 10:43:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] riscv: dts: microchip: deprecated LED label causes color to
-  be ignored
-- [Low] riscv: dts: microchip: deprecated #address-cells/#size-cells on
-  flash@0
-- [Low] riscv: dts: microchip: redundant status okay and mpfs.dtsi
-  properties
-- [Low] riscv: dts: microchip: mpfs-motor-control-kit.dtb unsorted in
-  Makefile
-- [Low] riscv: dts: microchip: DTS override/property ordering and EOF
-  blank lines
+- [Low] MAINTAINERS: adding co-maintainer to MOTORCOMM PHY DRIVER
+  without Acked-by
+- [Low] dt-bindings: net: non-canonical property order in
+  motorcomm,yt8824 example
+- [Low] dt-bindings: net: missing child reg maximum in yt8824 10g-qxgmii
+  branch
 --
 
-commit 58a113c7c84eb7625fb97a8531fce14e60369df9
-Author: Shravan Chippa <shravan.chippa@microchip.com>
+commit 1b7e84362fde431a6c45d4c13d1156c1a2a954ce
+Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-dts: riscv: microchip: add initial DT for Motor Control Kit
+dt-bindings: net: Document Motorcomm YT8824 PHY package
 
-This commit adds devicetree files for the Microchip PolarFire SoC Motor
-Control Kit and its MPFS095 SoM, and wires the new DTB into the Microchip
-Makefile.
+This commit adds a devicetree binding for the Motorcomm YT8824 four-port
+Ethernet PHY package and updates the Motorcomm PHY driver entry in
+MAINTAINERS.
 
-> diff --git a/arch/riscv/boot/dts/microchip/Makefile b/arch/riscv/boot/dts=
-/microchip/Makefile
-> index 43f91cbf338bb..63905a9bdc765 100644
-> --- a/arch/riscv/boot/dts/microchip/Makefile
-> +++ b/arch/riscv/boot/dts/microchip/Makefile
-> @@ -8,3 +8,4 @@ dtb-$(CONFIG_ARCH_MICROCHIP) +=3D mpfs-polarberry.dtb
->  dtb-$(CONFIG_ARCH_MICROCHIP) +=3D mpfs-sev-kit.dtb
->  dtb-$(CONFIG_ARCH_MICROCHIP) +=3D mpfs-tysom-m.dtb
->  dtb-$(CONFIG_ARCH_MICROCHIP) +=3D pic64gx-curiosity-kit.dtb
-> +dtb-$(CONFIG_ARCH_MICROCHIP) +=3D mpfs-motor-control-kit.dtb
-
-[Severity: Low]
-Should mpfs-motor-control-kit.dtb be inserted alphabetically between
-mpfs-m100pfsevp.dtb and mpfs-polarberry.dtb instead of appended at the
-end?  The rest of the list is sorted alphabetically, and appending to the
-end increases merge conflicts when other boards are added.
-
-> diff --git a/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts b/a=
-rch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml =
+b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 > new file mode 100644
-> index 0000000000000..5d76b167d19e2
+> index 0000000000000..8b547e1be6343
 > --- /dev/null
-> +++ b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 
 [ ... ]
 
-> +	leds {
-> +		compatible =3D "gpio-leds";
-> +
-> +		led-1 {
-> +			gpios =3D <&gpio2 0 GPIO_ACTIVE_LOW>;
-> +			color =3D <LED_COLOR_ID_GREEN>;
-> +			label =3D "led1";
-> +		};
-> +
-> +		led-2 {
-> +			gpios =3D <&gpio2 1 GPIO_ACTIVE_LOW>;
-> +			color =3D <LED_COLOR_ID_GREEN>;
-> +			linux,default-trigger =3D "heartbeat";
-> +			label =3D "heartbeat";
-> +			default-state =3D "off";
-> +		};
-> +	};
+> +  - if:
+> +      properties:
+> +        motorcomm,package-mode:
+> +          const: 10g-qxgmii
+> +    then:
+> +      properties:
+> +        reg:
+> +          minimum: 4
+> +          maximum: 31
 
-[Severity: Medium]
-Do led-1 and led-2 lose their color property at runtime because of the
-deprecated label property?
+[Severity: Low]
+Should this 10g-qxgmii branch also cap child ethernet-phy reg values at 30?
 
-In led_parse_fwnode_props(), when label is present the LED core returns
-immediately before parsing color.  That leaves color =3D <LED_COLOR_ID_GREE=
-N>
-unused and exposes legacy sysfs names (led1 and heartbeat) instead of
-standard color:function naming on a new board.  Replacing label with
-function (such as LED_FUNCTION_STATUS and LED_FUNCTION_HEARTBEAT) avoids
-locking in the deprecated sysfs naming.
+In 10g-qxgmii mode the four member PHYs occupy base through base + 3 while
+the package reg is base + 4 (at most 31), so no member PHY can reside at
+MDIO address 31.  Without a patternProperties constraint here, the
+inherited ethernet-phy.yaml range allows an invalid reg =3D <31> child node.
 
 [ ... ]
 
-> +&mmuart1 {
-> +	status =3D "okay";
-> +};
+> +        ethernet-phy-package@9 {
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +            compatible =3D "motorcomm,yt8824-package";
+> +            reg =3D <9>;
 > +
-> +&can1 {
-> +	status =3D "okay";
-> +};
-> +
+> +            motorcomm,package-mode =3D "internal";
 
 [Severity: Low]
-Should &can1 be moved before &gpio2 to keep the phandle overrides in
-alphabetical order, and the trailing blank line at the end of the file
-removed?
+Should compatible and reg come before #address-cells and #size-cells in
+this example node?  Documentation/devicetree/bindings/dts-coding-style.rst
+places compatible and reg first, ahead of standard properties such as
+#address-cells and #size-cells.
 
-The same coding-style issues appear in mpfs095-som.dtsi: &usb, &rtc, and
-&mbox are out of both alphabetical and mpfs.dtsi order, &i2c0 and &usb
-place status before other properties, flash@0 places reg after the spi-*
-properties, and the file ends with an extra trailing blank line.
-
-> diff --git a/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi b/arch/riscv/=
-boot/dts/microchip/mpfs095-som.dtsi
-> new file mode 100644
-> index 0000000000000..e1c4d24fb788c
-> --- /dev/null
-> +++ b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
-
-[ ... ]
-
-> +&syscontroller {
-> +	microchip,bitstream-flash =3D <&sys_ctrl_flash>;
-> +	status =3D "okay";
-> +};
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0675dbf094ac6..482068f54184b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -18931,8 +18931,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-mot=
+orcomm.c
+> =20
+>  MOTORCOMM PHY DRIVER
+>  M:	Frank <Frank.Sae@motor-comm.com>
+> +M:	Kyle Switch <kyle.switch@motor-comm.com>
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+> +F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>  F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
+>  F:	drivers/net/phy/motorcomm.c
 
 [Severity: Low]
-Can status =3D "okay" be dropped from &syscontroller?  syscontroller is
-never disabled in mpfs.dtsi, and commit 3869417f8996 ("riscv: dts:
-microchip: remove redudant enabling of syscontroller") removed it across
-the other Microchip boards.
+Does adding a co-maintainer to this entry need an Acked-by from Frank?
 
-There are a few similar redundancies in these files: newly created child
-nodes eeprom@51 and flash@0 do not need status =3D "okay", cpus
-timebase-frequency =3D <RTCCLK_FREQ> duplicates the 1000000 value already
-in mpfs.dtsi, and #address-cells/#size-cells on the root node of
-mpfs-motor-control-kit.dts are already inherited from mpfs.dtsi.
-
-> +
-> +&syscontroller_qspi {
-> +	status =3D "okay";
-> +
-> +	sys_ctrl_flash: flash@0 { // W25Q64JWSSIQ
-> +		compatible =3D "jedec,spi-nor";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
-> +		spi-max-frequency =3D <20000000>;
-> +		spi-rx-bus-width =3D <1>;
-> +		reg =3D <0>;
-> +		status =3D "okay";
-> +	};
-> +};
-
-[Severity: Low]
-Should #address-cells and #size-cells be removed from flash@0?  The node
-has no children, and the MTD binding (mtd.yaml, referenced by
-jedec,spi-nor.yaml) marks both properties as deprecated on flash nodes.
+This section also covers drivers/net/phy/motorcomm.c and
+motorcomm,yt8xxx.yaml, and listing a maintainer here grants netdev pw-bot
+patch-management authority over all files in the entry (see
+Documentation/process/maintainer-netdev.rst).  Because Frank is still
+active on the driver, adding a co-maintainer should either carry Frank's
+Acked-by or be split into a separate MAINTAINERS patch acked by Frank.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215103242.1039=
-298-1-shravan.chippa@microchip.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104254.2019=
+202-1-kyle.switch@motor-comm.com?part=3D1
