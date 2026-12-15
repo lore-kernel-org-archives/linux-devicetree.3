@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330757;
-	b=XHMk/aZjmE7epoPLKSl+a0hGfOPVRUkisZcOvQJAzxhDclDq2TDjEUX/SoohAl4JHq3u
-	 mncpCVZ86Mz1clWX7gfN8iP6qcYU4rWi5y6h30J0HU3PacCi5iKXfzOjqEQpz7R3MA7VR
-	 od4QA9a/oU6iGuXlCX5WBJj337yivCzlpg9hCxh8DlSBMqj20xh01m833CKdzPziDdAgP
-	 D/WxwVZXR9mn5msJlepMtL8ozLpAKYN8C/7x6WmCPGev1kR3bvlkaWBej5LIETbDCobct
-	 0yLV5e1wCNGHndh/XbnjH1F4rNtCqpvJc+eKNCHuqiax5p62RO2OVR3MljkDMjytyIA==
+	t=1797330772;
+	b=A270muAozWf+gDed3Qvo4gncMsQAq4bBQXYVvjzPOc90rS4EDde4zyogmCIQj0boTMkI
+	 Pn+bVRDPjw1HDxZFgZsnND6M4iPwGU18dACtQUAEKRwSRDoAaLfoItqo6WtJL9Tpp69FV
+	 KaJsqCPbr1b4stM3RNjMkAA6GsWZXb3DEzqfLseoNevHP1sye7CjExNSk8i03xIsn53Pk
+	 yjBsLQv3x0Kgnfq0oyHWIqp2IlQsdqiLSNomH45HCfJTP/keNEpZL+MQAKmb+SkQ0bEJH
+	 9E1J35ptgpiRIqnG2QE6JlhY6a38eotzONEWbCdzuflPCYuo7I2wAHEgAiKHz6o/xEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330757;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1FrMvznTWGXwLxF+UTLETl2JcnNHTxCsdhwjcfvfgsw=;
-	b=n6HITvSS2RV4e7LurA/zWNAEqrGXEYiWrlHQPVtjj+tXniu1IASb376WbpyJRTmMmw3Q
-	 iEb+oUYMf+vTvKGoT8Ijnbie3NESKexv2mYWrKMz9sj07p6rKUEavWbawv/PF6i7EKOcU
-	 cd/pvf7XJoz3a/Ik95s/AhNUSxsQvfGvycxOBM5rEFYXHz+IgJwuDLhMp6QgitCQ+iTj/
-	 Og80BaME2VRIWXaHMW8PqWlCsLhAgWc3twDaGUx5ENOMadh0Jd9BwZfZ81h3SrjYj1Jce
-	 wNPRvaZ9TWwsGJ2DJVjpxDOzjMlAFL3hRtXdvSKkSoPAT6/hceCnaFP2yr8MbAzN0CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330772;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=YbtQ0nzO8Xau3Ya1LUF741INXzdPklP1vfzsyCaveAc=;
+	b=jwC5m4r4T15VTLSW5jrU7Qrs1SRx4zjbxeRcqCc4Jtp8IAeNIm869w5AFHHxji+srde1
+	 HnlR5qbldZM0lDLunDYyTjgcj+d70S/0Sftbtmseb2N0UzZcVOqxq+YKv2RvNaQgy0okw
+	 aYzlzrVbTK4YHHIwDtStlBkpWhMJhyhHVjVqXDNhHvSC9jkFeK5xfyUCj/xGVbdnI/ufv
+	 pq4JoDBcx5lGtpZSDJ3SL0M3KUz1ZXDwCRR3YrQrB8qKw49WCeTMgVLkU/8vfcSYeRhUK
+	 brAHQzCqgfKORk4mI+C+3f1A8JlDi928xl5McAfpHVr+5BfsOQb4zWGbl0ndjJHEwPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTN3zCgK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QeWzKcbg;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAED606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF39A606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:32:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF39A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTN3zCgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B671F00936;
-	Tue, 15 Dec 2026 10:32:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330757;
-	bh=1FrMvznTWGXwLxF+UTLETl2JcnNHTxCsdhwjcfvfgsw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TTN3zCgK+dQAIReqrILb4YD9YPJA7lrox5UOHduvg6XHTqmHN3tz2S+knpalhF108
-	 j7rISqOVS5du3ttG5UiXk0ViWg1NkWgoj87gi6igA7UCQXpUP5Md3ARXOT4mLVJc9v
-	 FsnotHPK6/llraaNaFVtJz86bIvfQdlsxjhfSz3nBWYlyRJ/yB+AgMoMeEmAc0FZH9
-	 G6SVheXmqKPJwwy4Ugy2Du+0f4poFepTkeL3Me9vojqzHLwaKGASTYLWgU1qIf75qb
-	 8L13TAOYCb0EFZBYIUEjbDwwXHjwrbAwn2Z7e24vLOsu7snhcZhCcCbdh5FHHO6RAn
-	 isYlJcYuOjvMw==
-Message-ID: <sashiko-outbox-270385@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
- Edition
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gopikrishna Garmidi" <gopikrishna.garmidi@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-mahua-surface-laptop-v6-1-5bf094f9e0df@oss.qualcomm.com>
-References: <20261215-mahua-surface-laptop-v6-1-5bf094f9e0df@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=QeWzKcbg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797330772; x=1828866772;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Zjv5DZGsaQ59INeaxHolKiuZPELFDDgSWkpiqmy72HQ=;
+  b=QeWzKcbgX2wEPf0JCxLK/7i8LyXFEZNJ2tljV+yULqHPfqI7FdxsbtaH
+   RdGka4gjqScNdxwXA0x64dOb+82qbSkzlbe3MX8mkYY3NVGYR9PrX+amE
+   rWmuSKLYk1KvYGttchyM1pJtpqP3reF+3AF6T6pRtouLMKTQyqk+eTs3f
+   sAkgHQgSUzHh9eBgNbYdfv9jNPIzMPwcwVo9gXcTkZCez5ZrD2C72YVfL
+   7SJsTuG8kE1hIfdxiMD98Ybv35gpm+3yJ4SN0Q7q9EFM9glfJxlQOsoFj
+   tmOu7V7N/8+kTWCQIRG3Vpy6Q/yCT5kV88IAQZbLp/bJInrfy2DuPfDgc
+   w==;
+X-CSE-ConnectionGUID: 6QOLEHCkQXSQTc+n5U2ObQ==
+X-CSE-MsgGUID: ZZjhjwdURIa/V0GDNnlpsw==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
+   d="scan'208";a="299342906"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 03:32:51 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Tue, 15 Dec 2026 03:32:50 -0700
+Received: from hyd-ld-i35088.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Tue, 15 Dec 2026 03:32:46 -0700
+From: shravan kumar <shravan.chippa@microchip.com>
+To: <conor.dooley@microchip.com>, <valentina.fernandezalanis@microchip.com>,
+	<daire.mcnamara@microchip.com>
+CC: <robh@kernel.org>, <krzk+dt@kernel.org>, <pjw@kernel.org>,
+	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <praveen.kumar@microchip.com>,
+	<shravan.chippa@microchip.com>, <linux-riscv@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, svc-fpga-sol <svc-fpga-sol@microchip.com>
+Subject: [PATCH 0/2] riscv: dts: microchip: add Motor Control Kit support
+Date: Tue, 15 Dec 2026 16:02:40 +0530
+Message-ID: <20261215103242.1039298-1-shravan.chippa@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,82 +81,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:32:36 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: touchscreen reset gpio48 left undriven
-  without output-high
-- [Medium] arm64: dts: qcom: missing qcom,uefi-rtc-info on pmk8850_rtc
-  breaks UEFI RTC
---
+From: svc-fpga-sol <svc-fpga-sol@microchip.com>
 
-commit c31dfb58d65f5120601740a9bba6b752d93e8d7c
-Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+This series adds initial device tree support for the Microchip PolarFire
+SoC Motor Control Kit development board, which is built on the MPFS095
+SoM.
 
-arm64: dts: qcom: Add Microsoft Surface Laptop 8th Edition
+  - mpfs095-som.dtsi: SoM-level description covering the memory layout,
+    reserved memory regions, eMMC/SD, USB, RTC, system controller, QSPI
+    flash.
+  - mpfs-motor-control-kit.dts: top-level board DTS that selects the SoM
+    and enables UART, CAN, I2C, and GPIO LEDs.
+  - Makefile: adds the new board DTB to the build.
 
-This commit adds the device tree for the Mahua-based Microsoft Surface
-Laptop 8th Edition (13.8 inch) and adds it to the Qualcomm arm64
-devicetree Makefile.
+Shravan Chippa (2):
+  dt-bindings: riscv: microchip: document Motor Control Kit
+  dts: riscv: microchip: add initial DT for Motor Control Kit
 
-> diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13=
-p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
-> new file mode 100644
-> index 0000000000000..635b99f5909ee
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+ .../devicetree/bindings/riscv/microchip.yaml  |   6 +
+ arch/riscv/boot/dts/microchip/Makefile        |   1 +
+ .../dts/microchip/mpfs-motor-control-kit.dts  |  66 ++++++++++
+ .../riscv/boot/dts/microchip/mpfs095-som.dtsi | 124 ++++++++++++++++++
+ 4 files changed, 197 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+ create mode 100644 arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
 
-[ ... ]
+-- 
+2.43.0
 
-> +&pmk8850_rtc {
-> +	qcom,no-alarm;
-> +};
-
-[Severity: Medium]
-Should pmk8850_rtc also set qcom,uefi-rtc-info?
-
-Commit d3daf22e99cd ("firmware: qcom: scm: Allow QSEECOM on Surface Laptop
-8th Edition") allowlisted this board for QSEECOM so Linux can access the
-UEFI RTC offset, and pmk8850.dtsi sets neither nvmem-cells nor
-qcom,uefi-rtc-info.
-
-Without qcom,uefi-rtc-info, pm8xxx_rtc_probe_offset() leaves
-rtc_dd->use_uefi false and rtc_dd->offset at 0, so pm8xxx_rtc_read_time()
-returns the unadjusted PMIC counter and pm8xxx_rtc_set_time() fails with
--ENODEV.
-
-[ ... ]
-
-> +	ts_default: ts-default-state {
-> +		int-n-pins {
-> +			pins =3D "gpio43";
-> +			function =3D "gpio";
-> +			bias-disable;
-> +		};
-> +
-> +		reset-n-pins {
-> +			pins =3D "gpio48";
-> +			function =3D "gpio";
-> +			drive-strength =3D <2>;
-> +			bias-disable;
-> +		};
-> +	};
-
-[Severity: Medium]
-Does omitting output-high on reset-n-pins leave the active-low touchscreen
-reset line (gpio48) undriven?
-
-touchscreen@41 has no reset-gpios property, so i2c_hid_of_probe() gets
-NULL from devm_gpiod_get_optional() and never touches gpio48.  Without
-output-high, msm_config_group_set() clears any pull via bias-disable
-without enabling output, while vreg_ts power-cycles the touchscreen rail.
-
-Unless boot firmware preserves gpio48 high across that power cycle, the
-touchscreen can float or stay held in reset and fail to probe.  Since the
-generic hid-over-i2c binding forbids reset-gpios, either retain
-output-high here or use a device-specific compatible with reset-gpios.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-mahua-surf=
-ace-laptop-v6-1-5bf094f9e0df@oss.qualcomm.com?part=3D1
