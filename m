@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797337793;
-	b=nTttuPI9gKIw8819P1H2OI3yf4sDs/fxC11+wF2I2L8PXclRd+Dtw8MQxI7A0jPD1Kej
-	 Ck6aRvcVF+e3n5I7KJTQtUoFkWpwyEQsNnK8edNGxiKE6WNe2PEIelZGqnfueUX9hhEU8
-	 YrHY3eH58A8FlXl8Y3kK8D8QZvMxvQIaDbOIlQWfhHl4gvCWqvpePishw/QUfvZgcjSmq
-	 lf/sIkAgnVsC45MW0MIZWuQ/Vh087iBjHpm+a1D6T2BCopQI7+IfIAvnVMOAI7MjPAiVy
-	 ocTTz8bDMmkFodOPudNVjg29h2PNr9ltyI1dw0Zf+OrO12k/ovsrX6jGemSiEs9fBMQ==
+	b=f3SX6baml9ijwpc64Pr6NzLQllfGQfayGCaq6SaajS/dsh0D4hw9sKjoFDVSdN7zFwX/
+	 tdJtLYkmrbbVRityIX6ugNqXPUJW8PCZROykGm1JmYkwJ5QpSa0p0c32G/ttsLy+IoPtH
+	 kd3S2tiyzVrxeKBzV3dxavW6LLcg08liiKEoB7Cq/0iXPneI+2ka1vW925flp4afcCdH1
+	 VKIjhNXBKooMIomHegstLodEoAA/3MEvDOtCZkjE9vctLjx4OAp04atT3IPl2rorrgLpR
+	 Ozkiw5dSTGjtYlIx5WKremjV0GRM5fwQ85xDQqkZIQzy7eoB3gKKkfcRHk3LuCG31Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797337793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mwnKEWcpb94eYKHj83eHeHJPrRd11zhmreNyq/oQMuk=;
-	b=3dZOg9a0AIpkZatNMqiBzS/hyigoVs/M2TxXXffh3ihJTVbuZojzZAzgxC0lVujQnDvN
-	 QkaWl34QMIabg/c0439gW3o5uq1FZNcj3H9+k+vNv6qVRmwbYI6OIFP63uEbyxENDQhXs
-	 W4XWeAeSMpCCzWzhttLyAbWt1IZKqtpzIwaayDspQOHjzWTLAtRmLQAmPemqsfThv1YPC
-	 Tbrtr3q1aRyWcMfwJTSYFDtMDgVU0NHap/btqMU+9PtrLlcr7mOBA2IL7FrTgMOM9TCad
-	 6AYrXwTnbcORxVO+O1ydlZ5uJLbhuIJ0WP1SSBWzPt4RcYHXvltgcY9Bff09hgD317g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iqB7/U/pEBtWNrcz1/fNiYA+VHeGAXiXLVQq9GW7R54=;
+	b=4/J5j4hCHip2sH7QChhVMcU5DLYweZ6z4PT98txLIp86ggeh8WYOKVdxpPy3YFuvleoz
+	 jvUlehEbj9m///X6OKYivQ26Wa6nrvhV0obbzlpBpt1vv9vUUb2M3VmI9LzXiShhw7WX7
+	 G6SKQTFySlr7k8taU8K+lMVmU8QsZucz1mb89VexpIWDHKY3sNCsdkyGn9Jg7rlLXCfOL
+	 o4fiAK0Gflv/KCUPa6ibtljz9/EpSlcRVJaUodQ2y0javrj/vGLyd9yFnJMNyP2CTxUnK
+	 VtJT+d1YYG972FZGvqD1WwZC/1lv8W0doGDkU2QKuboOH4UaxIw+NrZQYKY6tAcN72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=teslabs.com;
 	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z9r5BdUF;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UFjgkgXR;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B74606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:29:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B74606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECE2606A329
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ECE2606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z9r5BdUF
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a32576da88so469281f8f.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:29:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UFjgkgXR
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so556287f8f.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:29:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1797337791; x=1797942591; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mwnKEWcpb94eYKHj83eHeHJPrRd11zhmreNyq/oQMuk=;
-        b=Z9r5BdUFX5UpBJdQ4+UQEOBgpxyPke68IKJgQHV20VapY+r/1GaINU4DoKtE68sYS1
-         WRHonDqLJwMaUYo9VYkemzWdUUrbK72EVwik4yGcpJ12o09M8m/OUuQLQCtpD+CLwkgN
-         CpDYm89cVUUYmZ0haOEfzfoklrIFzkWQyg2z1EKz5fWS8kjRAUIZV/bupxm2i8HpyY8h
-         o2NxI4g/Z5mnbD73FrWTxWn4/lyESjLDpjOPmWGo1gl0bX2JVvwifJ2VLZgDQ26rxkEh
-         TFc6zMvDBk8GEc03KtgwtVWmvcBKeF3oXUPu9HLfE3ZmpU8uuYHcH4apQGhF3ooCDUvN
-         831A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337791; x=1797942591;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1797337792; x=1797942592; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mwnKEWcpb94eYKHj83eHeHJPrRd11zhmreNyq/oQMuk=;
-        b=jp4PJDNNj4+scKedLihQgapPBq4LHaaK9LATGWuR46qSliL/TfMoS0gJECGrkv4uaK
-         hM81pZ0xUUle42ulewny0iz2fYpEvVdPBM60ee0YMyKBGcSSrJ54a8Bo3R+7G/fjzCNO
-         psHCzfTJuRHHy05/8rPQhdVVh26+MW2SFpLNKklhzNrXc+LNJmLtzvG+ialOKrYLoN0C
-         AjW0dYf8q3O12GjYlsdZdqf+cKIkiOhgD4XOgnPPR4Lpk5zI04B6QiK9siNn0GMz7Z+/
-         uGrC5Gtq4F7AtuauRtr2T1EWHiUOnaA9tQxjw5xOCP07PllZ5WgpcwnLVgJYvcR9MpRV
-         4OSQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVmDLdqgDpW7Ykx2oAaPP+TL/Q+BjsWkgnSzyBOXKzIvBkMfDE3vlwq8Dvpx6LG/ZEpzvu1VZOrCDz@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQe0qspRu7Sb9DnMAIuftYM2XWNiZoxqClqcu6XTtQQzNCyfbO
-	exQpe3HrtTXqTQ+GWam9yPpQ2+vJemHCFs+lYTzYN1Yle5fvvIzN/III2bYn94m+g7w=
-X-Gm-Gg: AZFdTZfzORoFdRIGjeyCwUuCK9IgieimAHd3NQeRFnmvJixp++DZyGWFss1hFKJKkKT
-	i3RKx98fUWtTkMTy1fpZ8pcv5hiaQ2fF8XSvQ1dYyc49jLkymRHnXbbzdmjp+wGWkzEeGpZNCF+
-	EE2O8VoKw1+TQIxy5d1C08cjYdMn/1rVVylocEVQOFhobcW2vrm1cdvTtazCIopskn2rCbyn1h9
-	GL35L7ZhxqI/H9QWlaMiCaaKvzHsSEJj9tG5u2Io5nO4Y43xcZJ2iOiVbMqJ+ivPUkn7Tu2Mx9t
-	VzsKCz6yx8cSwHNgTuYTmlMyy/CBa9uY3+KCuSOHPtLBm+6GIrYHtgipaajKcUTbX2Wg+8Q2s+L
-	Iar2jD2VYUrVJrwvUthqqqRthtDYRXPYFfvr9HU9fmZo0abKKD13gsJ8jHssOZYlZcnq0Il4txM
-	BI1agw3CqQ4Ibs9oBRmsPvq6q8uRP1VOPl3LXjvOn60H+E+Abtja7OlE6xg7lpHuRE3MFONQJzn
-	4DBan3WT9Y9EFxvMMT56JAfBis68xHZleJiPSju8DQNsHYIM3xoi1xfosudLOYAopqWQQqoEyDn
-	zhnS8WN1i5NOL8Z7CT1gzB/yMCe9n/eoVdVJa+9vPli08ohgH6fBwt7EQG9PitOi5agCp86FMBD
-	9u4D9nazDQXJdTeXWzzvfWzj+1uAo66c=
-X-Received: by 2002:a5d:5c05:0:b0:4e7:365e:2819 with SMTP id ffacd0b85a97d-4e7365e28ffmr11007531f8f.26.1797337790484;
-        Tue, 15 Dec 2026 04:29:50 -0800 (PST)
+        bh=iqB7/U/pEBtWNrcz1/fNiYA+VHeGAXiXLVQq9GW7R54=;
+        b=UFjgkgXReyYkxsshWfa4InERZYUxHso/WycUbGoUbzKV0lzG7UzeEteizySINQ078l
+         cUyuVlNqx+vaLGOZcwdVmkUdnFCHRMjnw3AgxSrnLj6GoF71GtHwzE81ZLyyvOkMytfE
+         c7IGEM2OmUP1gcE1aDH8Qa+zqW9k3qu/NdfZ8mvLhjiIf8pwnJGX0/4Yz0X9IF9BcWPs
+         TYsTWX5ek0x1X3dceP0KXlXcZI2ecnLs55HY+krtgbv3wK8AtaUa/iJskPUoHKE0odt6
+         7b8OEhZ727Bc5qZ1W4u4Zarq63upQJP/fgU2DVbd0+aQaCz5NNXPmhZY0zWRvn98LRuD
+         7dAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797337792; x=1797942592;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iqB7/U/pEBtWNrcz1/fNiYA+VHeGAXiXLVQq9GW7R54=;
+        b=o0pUEBjWKb28IFyU4lXGl/Il0jFBhdE77BvK+ZDGhdOLxIUhj097dNSpHyu1xjpuRA
+         XPLxmnnfJlmbGzQEyudcaVxQE9n8MW08+XB+lOx9gCzkKWnVwhX7FfffQk1BHgsjn8yh
+         t+tefsDjTWGOUfWEfzYacLzkFdU7tT2hTbY5jjAt6sMOS7yTvkv/J2eBko0ofR0KCJMM
+         P+TUftqdJdT0IPX+Io9Ip/1XviUJv9HNkq4jFGqxIL9wyn3QvPUJoWv9+RWwAKvQJaIS
+         4XEk8K3uRfTwJglUFcLZ0vbBFrH8FKNOkqAOhB9D6dhaJ2GX3+D+s1tZKzevW02ZKdPB
+         GTjg==
+X-Forwarded-Encrypted: i=1; AL+hErEqa0FoPySTrAv6BInvAbVuj/UkGH/dWPI4lMIBunbsTvVLSZZcxB9fzV4hkNDrrBdMAC66eHKorWJn@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvcXPA2bDL1dJ+r4rFCs+YPaKfEdNKMthVKFoXIUaGHHd3+OcC
+	xoFZE8cQxCjIAoIcTBXp4XJuNZ8uA6KCV5KH6cuHXfkBa0b4wAxdvKHzV7vU0S7IFYA=
+X-Gm-Gg: AZFdTZeUxcEvFZUmr7TiuXfH1KtLaPOc1xi26INVZ4o69lORsPfeJ8wr3QmMn7509jS
+	W8X+Pl6u+LH4VJn2S+wKJuLA2VB/pteOt4guLzDAO5H9RiV9wId92Hqm0ceQ4kTQrAzA+OU7ZIW
+	OsjAW26ll9OJoQhJ3In1IsGWazvv6Qe1oRAhQLQUKV3H9wtTFe1DihUfy7r+EHRH26kNlef+/6p
+	a/h4M850W2qdGFwxl0mtrZxPv/wtM+0C10mlUOx84wwuc1fhSDp1y9jQQgt0riRJ5thpdv47fE7
+	P5DCxeXVLth2qvewgqMDKO0LphtPK/bmgkbqAn/DsGNlGJqdSjfaJ8HWTtxSaErbUmDd1xRDkaX
+	aWAUCfwTOBCH6s4/jV++XgEtq3G230jqvMTVA/0RYt7IS/1mv5H/jZFPBKSyA1oZ+OKlvkTC17+
+	pVyOcDdzo402T+WpPNyxeDFShpQSuHjmQdWkQ62JGoKCAYSiMWYnVKiljCNZK0gwCO7poEwGGmo
+	24aiAaUHThXSUPACdnsGXn0EIHIU60KLcbwTGUGfUnMtbW/qM4TAzTw51m6oSAI2m9W46SiK4Rj
+	yn6t12CzxIh6kWdJZIx6p1DkxCLBvhoYSx119zHhpyRclehhcj3ceaSpC+i62fYbSiH9iu2rPED
+	fPOoO7k4nz9xnXQAO6SfNV42YmTZQKCY=
+X-Received: by 2002:a05:6000:420d:b0:4e2:9ee6:1124 with SMTP id ffacd0b85a97d-4e5572ea5a3mr18504591f8f.2.1797337791613;
+        Tue, 15 Dec 2026 04:29:51 -0800 (PST)
 Received: from localhost.localdomain ([139.47.122.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e97176e7b5sm2344923f8f.20.2026.12.15.04.29.49
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e97176e7b5sm2344923f8f.20.2026.12.15.04.29.50
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 04:29:50 -0800 (PST)
+        Tue, 15 Dec 2026 04:29:51 -0800 (PST)
 From: Gerard Marull-Paretas <gerard@teslabs.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -88,10 +89,12 @@ Cc: dlechner@baylibre.com,
 	conor+dt@kernel.org,
 	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 0/2] iio: magnetometer: mag3110: Mount matrix
-Date: Tue, 15 Dec 2026 13:29:46 +0100
-Message-ID: <20261215122948.81882-1-gerard@teslabs.com>
+Subject: [PATCH 1/2] dt-bindings: iio: magnetometer: fsl,mag3110: Add mount-matrix
+Date: Tue, 15 Dec 2026 13:29:47 +0100
+Message-ID: <20261215122948.81882-2-gerard@teslabs.com>
 X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261215122948.81882-1-gerard@teslabs.com>
+References: <20261215122948.81882-1-gerard@teslabs.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,22 +106,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Boards may mount the MAG3110 rotated with respect to the device it is
-in. Patch 1 allows the mount-matrix property in its binding, which is
-also used by PebbleOS, where the need came from. Patch 2 reads the
-matrix in the driver and exposes it to user space.
+The MAG3110 measures the field along its own axes, and boards may mount
+it rotated with respect to the device it is in, so its axes need mapping
+to the device frame. Allow the optional mount-matrix property, as other
+magnetometer bindings do.
 
-I have no board running Linux with this sensor, so patch 2 is only
-compile tested (W=1); feel free to take only patch 1 if you prefer.
+This binding is also used by PebbleOS, which is where the need came
+from.
 
-Gerard Marull-Paretas (2):
-  dt-bindings: iio: magnetometer: fsl,mag3110: Add mount-matrix
-  iio: magnetometer: mag3110: Add mount matrix support
+Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+---
+ .../devicetree/bindings/iio/magnetometer/fsl,mag3110.yaml      | 3 +++
+ 1 file changed, 3 insertions(+)
 
- .../iio/magnetometer/fsl,mag3110.yaml         |  3 +++
- drivers/iio/magnetometer/mag3110.c            | 21 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
-
+diff --git a/Documentation/devicetree/bindings/iio/magnetometer/fsl,mag3110.yaml b/Documentation/devicetree/bindings/iio/magnetometer/fsl,mag3110.yaml
+index fbe8c2eb0857..92559b974e3e 100644
+--- a/Documentation/devicetree/bindings/iio/magnetometer/fsl,mag3110.yaml
++++ b/Documentation/devicetree/bindings/iio/magnetometer/fsl,mag3110.yaml
+@@ -23,6 +23,9 @@ properties:
+ 
+   vddio-supply: true
+ 
++  mount-matrix:
++    description: An optional 3x3 mounting rotation matrix.
++
+ additionalProperties: false
+ 
+ required:
 -- 
 2.45.2
 
