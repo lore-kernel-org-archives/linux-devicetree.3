@@ -1,90 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338178;
-	b=3CqmPSBUnfqeMBTzUKqNXtJ5127WY5xJBN2bOQ1rIbNa0Wn52eSxRAvEYR0c9joGt6wo
-	 JUlUQA7mUi2FKWTCAPw2DfPEgcR1Vse4jlU69cFlbFp+CaUj/tHwY4Ut/g6F7o6vaPDsH
-	 p6YYtZfuYjsd0WYK9F3vgLipNavMC7IgNBO0pCJyspn6w775bCMeWlfDsyiX+GKzE8y9z
-	 uOMYGvyRQ9JJAUNXyVf8cQREe+mKes/Qxhoki+iyfr/4l4rjz0+udGhx1uiFeEUH4MKJB
-	 JkjoLQ+yvhl7Z7JuiI8TEhhCccLtwl3mxUDoGB1VKLvosmmgnZDBBtITtcKRZVyVQPQ==
+	t=1797338272;
+	b=sjL+w05pypOurpXqFSfwVBvewFyXhzxiVtauNaYkSYi2BiGpo2IAxgAOaKbLYEsYBYu6
+	 XRcLTjBM+hDFsolbHfo7RfI6mFt+Ip+IRN0c6Yni7Dm1e6lu74cikEP4dUuwvzBXWRTHo
+	 AV1SFQXBYV6OIUhfFGc73SL4Y5pVZNYj2nvs1YtD18VBKeJDvjNSXhLC4b3D+Ev6Bu2oR
+	 jqCsvljxKdysDh/6MXSKliwEKNB0ICOwwSq1YjxietbMRK1TZn47Ptt20aCD6CJtIWuDN
+	 A9ZsSRuGGRiJeN1RlDvF44Z5/b1sAqCHz682AmgMTDK0hoJFjVmt1B8wAjNXg29mGHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-	b=exZKsiFal+Ki7lZpr4k8VjtbUbBJ7uzXvWYFaQm7juCos/W7CguVvztIQU6DTlJCrcNQ
-	 XqDfmfINKAP0yLQuOjz1gUAeuh4YHHu0JWEWGxhT34CJQc/Ml3aHBMzd+dGWFG31VZopb
-	 F87glO4V6M+jRSKwDams95LHSVkPiMDuAfBvUPfL70MUcs5ugJpV9yEx+UCSq+6pXlSn4
-	 kiXU6VoZSa2e0Q1+69zHCfD46bVNAPJwXl7eSHEeoAjbddsVfnU9f9HTUcp6mpiwA5Q3s
-	 2aI7Bf40+HWIKJ2LHrMeq2897DQq7YQWBtkjgd2VhNW52jxn+Zz9SgRYXTPwAdv5WkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338272;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
+	b=OY7zmZejZqj9YJyI1OKvUbvDVdeLXxqH4gG4SRAf4tG4c/4hpa1n1hB0hlwWbGArLTxu
+	 aFrBq+h8u7OCUeetjqcZB642KYFhUHJUJnd2k+yXHCloZdCwiumXOStzp3pm2TH5cElod
+	 lrsSZbnSrqJ8UaT9wh1K8cKsOpbuUqw6Z7fW7TWwU4Tnv7L+jCi+pmZwKaJZYiIkUP+Pp
+	 dKVcl0fisbXoqLRSQiD+nwIHNWEqt+daDNYcvZ6bkwdsq4apcn+1IDaRIGMxuyrCq5bQb
+	 RxkHholTHj7TcffqzwAaeDhiPz6gegUuAEsaFScWYsaYtP5F0ijwie9oj1QqB7lWHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24857606A33C
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24857606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00367606A31D;
+	Tue, 15 Dec 2026 12:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55ee895fc8so105305166b.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:36:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1797338176; x=1797942976; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-        b=K+ceuBLPhVUZ6CImK6EjaUscZKrbNvgtrFc/KHJrPK2mCiBhLlX5mqPp1oXCI7vVWy
-         8UqVFPvUE44ZgXzDVJpmsdKiHs6i/N5KCQLsvDicIbGQlmrCbNxieLzW/IMyoU7QX17t
-         JB/Hc34TPUaEzC5oJuaDFcsgDne3EmsNfekKIfbrNXqiKHhSLgQblX2TGjemkoqHmrG0
-         tzT2V0npirF9G7z56XTD+p8RnfTgJt/FSc1BSkGdneslBjd+9LREUpCUhpv/c563i3rI
-         no+AdSs+ahQU7F2h7Uw9PHoG/0V4OJ871BB38wefMW9UO8HkV24dnOs5XTCwJD0XoSVL
-         GpPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338176; x=1797942976;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
-        b=wgnypS9/lRBKEKFn9D8qTaHujv87yRcU7HNmJnsbvQMUun/oSfp/VFwbKIw9jk2ZwR
-         pWwBcu7mwlyRrvVx9twNCOzdn3o9sNqvn5HgWC7wR5j94HpJLhtzZPADAg8JTzc8QMnV
-         hmN7cL1elnTzNCndCxHNoYKbH6K6cUiUWymTHIp6lNc6Wq1pf3zlkHfmrMrHkMCn1hK3
-         cNYiOBRtxPCgZp9/mVCFJeRoWrNCeQJ7fxyXMwPH9CQeoftgFzFgfcpkKCHgQXj2Dkxs
-         rqgbQ0uOi5rFOIHCKAZYxIMwicjzPp/2A0gcwSgi3QcQ1lLyLMuwp47Qc8sI6klM6mFu
-         aQvw==
-X-Forwarded-Encrypted: i=1; AL+hErGbygtCXH17kLxSbOpREyz2R3JxCzKgSx3Qpcxb2sBL7fZNB8RWHhojKUwl74oEQVJ2h6Rac4gQ2Rzg@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QztVUA5R/irw+wmJfZKwa3JkILCwWrHvV9QbIgOo6rsS0vWhW
-	N7VbAr+hxZDNPJHDSnB7jUW2xTRb/clIBJTCc2DrBY+ebKkMiOIX0NuUSHnx63utGA==
-X-Gm-Gg: AZFdTZfaiYGLG5Uo/zc5AVTan13gPpW0tat/nUEQ6EwGXjg5ET1oo1erQmMTM/mHhCs
-	y/rbrHghDg5cqfk9y7xrzHfHQTCXPGrvTccXHXO5b1VFY0mMO9U5Mwzysne4smKRip76D6Q0TTN
-	cAtZvt0iLhIAaywBg/ckhsjdf3QV2KHAd+Ieso7E9Wp8G8HVV3FDz/sv8PBn58t5t8P3G1sTicr
-	SBf7TTmx+X+v+bqF+XVlS5pY0t+401j8jo9YQFn5mnm8Fhpm4jKLDj0J6FOpdCO+s01SW/92zjf
-	sulO5nTpM3g1n+cRrxyNPurMrOuuG8ryq+JWb1op1kRcFpwsi2I3y83PJvM1BTFCik7TsPZ4p/c
-	UPm+Ji+G8AwEbQ7Yhfi3gAzUf7ObRr2/duXt9F2bvSyvAIH+i4deTUK9QylfipassNXYi1UUv2+
-	22RD3x5T2tbqTRZVwjVjgsMOiy8JEdcaVVLxumF2Vtf7j/2Q7WwVuZFJWv1ZZVDED4lDL3JZBvr
-	zYDIqkUel/cMkuZryTWUfmFswG2xIo8xnzSybP40jSKzD3L0CNz9WGbVYET0ff/j5Os1Jn05ORh
-	FL4YpNs5/LaL/PulHZloK/qRvYWrXcriJW22bLfuyMS0QYH/LSwz6I4dmd2t7pXAmFeWid+n0+j
-	i+bfTFeMteJxPbPoLICuOff/jkLuzc0MuePDpIHZUZ1zab5utQ5ehOxq3R+6X8j2Sf7zpz1Nvd/
-	wp4f1FHY/Eor3blBVRyhDqTw==
-X-Received: by 2002:a17:907:6091:b0:c55:7351:eedb with SMTP id a640c23a62f3a-c55f384cf92mr689233966b.22.1797338176307;
-        Tue, 15 Dec 2026 04:36:16 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:708b:b0b8:18f7:2be9? (2a02-a466-4d7a-0-708b-b0b8-18f7-2be9.fixed6.kpn.net. [2a02:a466:4d7a:0:708b:b0b8:18f7:2be9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee46sm54009466b.44.2026.12.15.04.36.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:36:15 -0800 (PST)
-Message-ID: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Date: Tue, 15 Dec 2026 13:36:15 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36671F01566;
+	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797338271;
+	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=PIBQpFTo3aEZ6UxcuhQSzSGTLEZXfH3WgjIKz5Ctu69S7/eWjvF4nvHu8To4PLGfK
+	 A7w5sWEgwq6jZ5re3CMe3W3BOgObmCcutHEu5dgm6fsfx67Otku30q18k7PMRPdkb3
+	 8SYBbPUCMbpBMMlWvqO5NrYYNQxTMyfUYLZ8vSiXHt1Uw5XbNaY8TwamKLXbzKtibi
+	 KhvYt8BzqzvM7sWXF7IyVNGybqpebsTtGJqMZ4dgMumtfDlW1yMR077GMAA3qYqijm
+	 NRfwDHxz0WqxRozstoNzz1uGIsmXMtU9ggJ+I/5itu9ie016O/GS4a68X2ev15BVYJ
+	 dSEihhEsdQqDA==
+From: Vinod Koul <vkoul@kernel.org>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ dmaengine@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>, 
+ Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
+ loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
+ Keguang Zhang <keguang.zhang@gmail.com>
+In-Reply-To: <cover.1792986696.git.zhoubinbin@loongson.cn>
+References: <cover.1792986696.git.zhoubinbin@loongson.cn>
+Subject: Re: [PATCH v3 0/2] Add Loongson-2K0300 APB DMA mux support
+Message-Id: <179733826749.276377.6540028360975865599.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:47 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,50 +63,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: Igor Paunovic <royalnet026@gmail.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, kernel@collabora.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-On 21/07/2026 08:41, Igor Paunovic wrote:
-> Add a shared simple-audio-card routing the receiver I2S DAI to
-> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
-> the receiver as bitclock and frame master.
 
-Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+On Mon, 26 Oct 2026 12:33:04 +0800, Binbin Zhou wrote:
+> Loongson-2K0300 integrates a CMC DMA controller with 8 physical
+> channels. Peripheral DMA requests are not hard-wired to these channels;
+> they are routed through the CHIP_CTRL13/14/15 DMA_MAP fields.
+> 
+> This series adds support for that DMA request router.
+> 
+> Patch 1 adds the DT binding constants for the peripheral request IDs
+> and yaml file for the DMA mux.
+> Patch 2 adds the driver, Kconfig symbol and Makefile entry.
+> 
+> [...]
 
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+Applied, thanks!
 
-About the cold-start issue from your v3 testing note (EIO until a
-video stream has been started once): the driver sets AUDIO_ENABLE but
-never resets the audio domain, while the vendor driver writes
-AUDIO_SWRESETREQ right after it. Doing the same in
-hdmirx_audio_setup() fixes it here: capture works right after boot
-and after each replug, without any video stream. I'm sending that as
-a separate fix to linux-media eventually.
+[1/2] dt-bindings: dma: Document DMA mux support for Loongson-2K0300
+      commit: 05ccef110a722deeca7ec9196daaec68c57ca9a2
+[2/2] dmaengine: loongson: Add Loongson-2K0300 APB DMA mux driver
+      commit: 1fd90981c779cbaaa53fb330efcda4f423a2f97d
 
-Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-anything else for those? Sorry for pestering, let me know.
+Best regards,
+-- 
+~Vinod
 
-Thanks,
-Ricardo
+
