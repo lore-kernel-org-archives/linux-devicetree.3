@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417302;
-	b=VeqUiLyg3+zebnyiTky7PZ50j4ZwZgpYP8wEpSTkArgfxW2qvXuvk4CPK/r3TZJ8hYng
-	 Od8hX15/i8DrH7WudXAhAtA9YerFZIPr9TQezVySgkMRvdASQMJBV4/VAoowT7EyBg2T4
-	 SDHFyQQCAZ3xcqwJr0+O+FxSk78weqNHK3beP7KL+YnEG5773ZwitTUXx2iJNDt7GvHrr
-	 DLsDuqnIqaBhZAOzJxR26GrUtEznbpD4euZGHnRPA7jiiDTedex6kL0vRH9PcOlUwQ7ru
-	 oD82k7Y5v4W8xVzNNz8+IEQycW/dAPJx3JNYrjtkZuotGtsBqKghPnm0eG03OljP1ng==
+	t=1797417311;
+	b=ZHvyCR0ji7CX0RgGRqPw/nj0n8LDfmTeaxf2fMYso+NaIS/CDVkYNQ2eugG18DtgYjVi
+	 3EtGjJsbNh6bQEpLN3f+Hjkny2KfiyZU9YbAwPJpSd/SW0XzNKatXqJyrJ5UCIq+2wmGt
+	 /Qz/ZesNO6xwFH3XILP4ScOyUd6r1FEunHZVKRqjn4ixZEf+q4dfwdz8kEtQPNQ1QvSJz
+	 WRd2EIKnLT4fHwzz4yoRXvgEQ3QMl7laxMHqMzA1GkZe5JmzH1qZSvZGaznjt9VtryW8N
+	 niKvYesPNQPNcxYQ/SQbozA8r8HIOIDS2YPnubFbDFWtiKfSACGQ3Zpj5r9VX656xhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417311;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EhRmlf9frxFJVTSw3QBr7IquwapnTzRnrd0VaRPam6w=;
-	b=TE5XydhumUpSZdM1gMadL36cEfQzUhFVj+KIkrgqLlIuxYox9sGDjiF6XEyE2Nc7NVW2
-	 FojbJfZJVf4u/Oq75Y75yBDIZWJtV0YisEbmXadOCFwKV0LvFpm7WTKiXXOh+xGRZh8J2
-	 I7uqHrf8u5TY5xx17u/95c1j1rFZOuPfcVYUpUzQROVrGuvG+YEJyh89pQZX8Gv+s3bJ2
-	 Lmms3KkZA8hmiB/PsztsRlunTtj8zTxVZNPGMIZ5UEAx4Tj5UIuv2Yxv4RZ3DKHn45I0L
-	 dD/666y8ImRvxNNI7cVbhBJUGfhKhY7x+K19TSFHymn9s33hsJ0Wu59lkvbLnk+XOEw==
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
+	b=dPUpw/+7QOOqfSnzzbOAOvHC/fuIwF6di8BtpECLupGr39npPaFXyHjVQFG1GH+A/j1S
+	 D1LIU8VyozC2MRAEktuVGeIlR1LwPSjiCBMzuDlHVpA5Tunhegh/oA1C/PktGeY7IbmSq
+	 3iBurTMO+DmtnlxGIQJd8zVb+hHGXkY/8E/38a1N4mmJnNVAPzEzYaF8JjvMGEvgf1wmt
+	 oABCq4I4zZRHHatApMfiqSRvonNahta+dKCrqdWWP7DPWykDSYVqZsd6CrhDfObudb2Y7
+	 plrovg/fplPWGSruvPXTtxTADrceATKTZTEgFkT/2S/j4vl0GnSftLjPzSYPqnDOC/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKUiHzBP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9044A606A31F;
-	Wed, 16 Dec 2026 10:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD173606A31F;
+	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKUiHzBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458E91F01565;
-	Wed, 16 Dec 2026 10:34:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
+	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417302;
-	bh=EhRmlf9frxFJVTSw3QBr7IquwapnTzRnrd0VaRPam6w=;
+	s=k20260515; t=1797417311;
+	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OKUiHzBPGYxaTh01J0nKnuiAK+0S74QnaOts+ZoB+CxXIhSTCNBtUTsfK30Amdjj0
-	 5h15hynnaH7A4C1wU8b/UZ4VP4Gwjp64F7wutkTCVBYXYkEgUpyqXwJjmaCaYZtGPS
-	 rw6sbJ8aN7Qc5DHaR8ld6Vw/3nNsLIQX6OMLiXY1JEJaMRJb8A3GfDDAUfafBT3vcM
-	 giRXJTAq9ymISrmQ2QNCgnLVf7nf8uBrgJv/PS6croKeeqE3aY/79LmZSPzKDtHdJQ
-	 gjxBN8vN4J8ea8BLX0KNilzQasesHOViSO4SpP8hUGrshMxUgwg3JWrak5WNbOnpU9
-	 50Wk3kW1+SDNQ==
+	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
+	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
+	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
+	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
+	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
+	 aL4/D1DVfXGig==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: SignKirigami <prcups@krgm.moe>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <20261211-topic-pm6450-v1-0-ae42ffce37d0@oss.qualcomm.com>
-References: <20261211-topic-pm6450-v1-0-ae42ffce37d0@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] RPMH regulator support for PM6450
-Message-Id: <179733688456.5619.7773040202731433733.b4-ty@b4>
-Date: Tue, 15 Dec 2026 12:14:44 +0000
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Leilk Liu <leilk.liu@mediatek.com>, 
+ Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
+Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:27:25 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,30 +67,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1278; i=broonie@kernel.org;
- h=from:subject:message-id; bh=XRTxU3UQ060Tp57rq8KdB56b0sYc/YCm6FDtZaLuoVg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMoOynbLY37UqpgkG5yV5RnhOF+RaoxvS/DC68j3zL
- t+dUjYdpSwMYlwMsmKKLHFZ3C/rS16v4Tu4sA1mDisTyBAGLk4BmIi1NyPDM92J/94+vvuKSXXL
- W9UdEuZiyTdVtzC8WTL12J8/G45472L4py+5Oae6KujG19t57751rFNKdmFzOczNmXK/sfmrpec
- SZgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
+ SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
+ 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
+ kAgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 11 Dec 2026 11:25:39 +0100, Konrad Dybcio wrote:
-> RPMH regulator support for PM6450
-> 
-> Compile-tested only, validated against the datasheets.
+On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
+> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/2] regulator: dt-bindings: qcom,rpmh: Add PM6450
-      https://git.kernel.org/broonie/regulator/c/0a240e622c5c
-[2/2] regulator: qcom-rpmh: Add PM6450 support
-      https://git.kernel.org/broonie/regulator/c/5016e11342b3
+[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
+      https://git.kernel.org/broonie/spi/c/7abc43161585
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
