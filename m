@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357225;
-	b=UmFlFe6sU+P6qWUVDb64gMxjyD9ofYHPRGHpzJaADpYZrjqxM9jgy4i6XlWLlTyyKt2d
-	 4NhAd+3JFnjC8LJ2HSlPFRLQPuiUY6c53BMn8Icgfst8cwjvLrtma8/fS4ACZ73r5IesK
-	 rrXFbzB8sRfNi8xylM3RyydMDMRkSt0W3lKsCoY42BRAMsn2wO/rlFk/cZ/vqK+8aDPrn
-	 X/0NwbDaBu+TVYSdXruH53ZUSqTqhFHDR54H4XA1uZjodTBmmWUnUwxOnylhREZME3c/7
-	 BFg/ADL05rCuBcDvZMsSP1G5rBD1a1+yewQwOvOdwYY06weK3b7WkLY0rZXCu9K1LSw==
+	t=1797357226;
+	b=Z9joP/VP9ASIu3R7PvR4a18+/NkWRnToPZhso6S7yvRwwczMujyIDW/t+JakekXNiQx3
+	 hNNqxpgH8/FIB5apPKeGoughhKJA+FaZnQq9yFqDD8ev0/ssAzrHIdgpmjeix6WKyUrwE
+	 m7HykWd/DCEYICBJyGSbqd87nHvqeL2LFxDG4NN6XEcUgbGGl/tYuWuPQQMaslEwGQdqC
+	 X+M3uXaJmksLbNGcqKvQvom3mSdjTcm4kk0/0XiC8rUTXSVPFazda/iUIAJns727rmWPB
+	 KlSjJrPQrOQn+wyeF1e/mi0WUSFQAofA/oAAqGty/Xf299w1UWPwP07cMhAUkDh/yDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357225;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=TVm14bYK+HfrqRrbaq6TMkxhEbBkZImdEkzywbLF2Ps=;
-	b=IkTSlT4mLPg/0W5yLLKv9wkU25jc3169BwOTCedte2wqZx8SvAn4d1z4Ku7osvTjFTYY
-	 ULdkPrLYTxdLQ1bsmBlTUxPe54RmqpOmJf9Bt1TiLArHnJNW1Vk2I1wBhPdPyREq9kIjG
-	 QZSVKRA5Tc4KeIiMMDc1QiZ/JygRan2L48go3YTdxm5uT+rGnrmOOkAmNGmGz0DQgEVdt
-	 RzDCF1G4Szm7D2Sk+uNucw3r+yAPgJ9TBhBiWPNQ2iP8yj1X56LrWP5fIIFb9ZhcLSHcc
-	 PH9fPHjPcSROmR22+Nu0tVfNRgSUlgQlwZybhqYaZArZ6/XdAavQKce6QnfPaZEQhtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357226;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XGAHI11ew5PZkqGoP8bAPOoaLM4EKGFkVT8Uok4tedc=;
+	b=zDGMPk7J4UO3VB0VQIRCHdU1x6NvH+h2nNgsoAs71VMK12M+UMbPXj65bJo3Jo7+fwZF
+	 8/5ji/TVg//y0goeCDwFIT7GaDypI3XwE9egmDza6YXuJe2jSBicgnNU87NP3wRs17Qrn
+	 cjBvbqcwIxydeq5OiVYijh7XsI/u7lPFEoL19tCZxsH+So0R20AS2OfA0rD3/rXrz5cI/
+	 Y4UAHmnW2jimRlF6TWFTwudziqHlls+56ErY6BQLQoNSOaOOqh2as4Z9ovTfkSf68phPH
+	 mz4X1rZcMMTjjhQW1wre9Mh39zSPQL1ttoxjf3v1moeJNwjV+RvsY+VjeeU4bRU+2lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyqCYLR7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D5D606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D5D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso547233241.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:53:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797357224; x=1797962024;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TVm14bYK+HfrqRrbaq6TMkxhEbBkZImdEkzywbLF2Ps=;
-        b=fy2baYBBhUWUm3rm60XUkjq5KTnuC30cfu+TStO15BZWuyMD+ARRlfabdGiw0VnBEl
-         Kh/D/y59cSwYOSZHBgIXmv1K/CRg8phxI9vDIyulMfnRWh/3jyG0fzkVR+DBzXKCZRnE
-         0n7Pezh5Z8Jx+luKJNSYHiPFfvkYAhzOBwh/LeOOY+fD34Wulb1Xec/mwf0vITToDtsI
-         KFKYoFRGA1dYrm4sOxYQFpHNwWYQ8XgCQ0xDULiC+Gh1CGtED3e2HA0RTumj7TeCEZ2A
-         73ROg5ObHZn3K06SGrrKJK0FGsmD/u/j9F+epQZwE+FrI3dePGwe6v8jE8+TxS26g9Mh
-         Teaw==
-X-Forwarded-Encrypted: i=1; AL+hErGA/RNUi+MPCqMNoAjXifD8ZsFM4FnBgkNfy+x1sbxhGAUrBZXPApOfrueg6nRQNHIIvuwLfCIYWxtY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdNBIH0pKz7N1ylnyBrriZMrrD2mn2x26wnJSPp9ll7iHn9Pzg
-	Neibdu/qpEcYTSka98AmLphZ3XuPJfc34eUNWlWopfa0Nz6arIkYLrNwdgFJQrVu
-X-Gm-Gg: AZFdTZcNjPKQDmYysG3cD3i4viVMbPHRf2o97JqWXvNtYnQhHevFLO0klkNQVLidtVL
-	w0m3MA6V3dCQoZkqAnJ/woLCipHCvndziJrrvvqb1t/VAvPoL+3Le3A1v6exAhxN3fPIJqULt1q
-	xr/gX3y0nrvi+Fgmn+/Jr2DjIXDvqNBo+CFZ7a8k7QWHs+XLlkrWCxY7szx8FIJupAiuk1Aiixq
-	wShC3lISmNUfKz3ZIua/WBdYY+jMm/fgCluoI7bo9Q+W9t5ZUGos1dfWT769vEhRmBzUZ8cOSvY
-	bKJHEK91Bv1/L74/3Q9PAL/YVyydPHSat1umYUsxnn66wN/ZJ+h9/AnFsechPDfHOHERQQSd8Xw
-	4pJPqEWjdNW4kibMcJbYPms2IUlTklrxjuoiv62A0n7cbyeyF6UJSe6wTbSjwtRAixHnRX6HM1w
-	ac1PCwU7aXZ0cxr17z20Kd6fyRAuOJJW+/Faat4YkwI+a4Qnb8flpA7NmgcznmZg7gfuj9yNuZ1
-	eZZJi8274IvMVpMlsP8U9zjBG1FLzHpQH41FZKoB22P4a/vC6ZRDd7n518CcdhIFVAx/eiEPzyf
-	+brTwIGdhB8UVMq5zXl3VaLbO1Th15JHr9rvAJ74EEM1mBXObdoJrhI9gVe9jxqvKDVB1Xw3GXl
-	I1hC4QoU/Z9uI
-X-Received: by 2002:a05:6102:3751:b0:7d0:6cf3:d8f0 with SMTP id ada2fe7eead31-7dbd01e5a21mr167025137.18.1797357223617;
-        Tue, 15 Dec 2026 09:53:43 -0800 (PST)
-Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com. [209.85.217.47])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a16ff5a32dsm1010248241.0.2026.12.15.09.53.42
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 09:53:42 -0800 (PST)
-Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7d2bf046d7fso503187137.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:53:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHsfThRwOWHWX2/GvQYR6dFu+p5L6eZzeDXfvTqZDliRioSjYAZZCUtGGkq4qa6Mt2eVAe1SBe9UIRW@vger.kernel.org
-X-Received: by 2002:a05:6102:5490:b0:7d5:c1e0:2482 with SMTP id
- ada2fe7eead31-7dbd01a0f30mr175036137.11.1797357222525; Tue, 15 Dec 2026
- 09:53:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D95C606A334;
+	Tue, 15 Dec 2026 17:53:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyqCYLR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7694E1F00936;
+	Tue, 15 Dec 2026 17:53:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797357225;
+	bh=XGAHI11ew5PZkqGoP8bAPOoaLM4EKGFkVT8Uok4tedc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DyqCYLR7WUKh8vloQTvajGpB9OANLFw3LoXXaDcw09cV/Mt5O/WZi8R/Y2T5wSe8f
+	 S1XCZgbgCo+tOekeLQmZc8A6cY/iWuomgC+gc+6E/pebN3Q4SyLtWA+mYwK1tssv88
+	 dRQwKrA0h+qXMP3duhK2bjXSGqmGZbWWVUEA9nNtQ0Y33mkA1S7JoFdAu3RVHhVjgs
+	 1wuJL17WKqKF/XeEW1cSa2RvWnMxZZ8xdM1Fppo6YlISHs4C0mqTqjw7Lc4hEQCRDu
+	 xVsQj2JEyiTEPT0DH0vOhp1+tO53q2cmw9kC0gJ9BOYr7X/M3XnKl3PhaKwcJ3krbF
+	 J/SEGp7Ek2KJQ==
+Message-ID: <sashiko-outbox-271187@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Olivier Moysan" <olivier.moysan@foss.st.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+ <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,105 +60,428 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209141839.1235590-1-elder@riscstar.com> <20261209141839.1235590-4-elder@riscstar.com>
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 15 Dec 2026 18:53:31 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
-X-Gm-Features: Aa3M54rgRmWjPYZY3hWKtKtDQT5XzAKLzTMlNfGxx4g3av--TcujzoLl7yQ7P9c
-Message-ID: <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-To: Alex Elder <elder@riscstar.com>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org, 
-	abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com, 
-	alexandre.torgue@foss.st.com, marex@nabladev.com, 
-	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 15 Dec 2026 17:53:45 +0000
 
-Hi Alex,
+Thank you for your contribution! Sashiko AI review found 13 potential
+issues to consider:
+- [High] iio: adc: stm32-mdf: static global clk_hw structs corrupt
+  multi-instance state
+- [High] iio: stm32-mdf: CCK clocks registered before
+  pm_runtime_enable() in probe
+- [Medium] iio: adc: stm32-mdf: NULL deref on duplicate
+  clock-output-names entries
+- [Medium] iio: adc: stm32-mdf: unpopulated clk_data->hws left NULL
+  instead of -ENOENT
+- [Medium] iio: adc: stm32-mdf: stm32_mdf_core_get_cck() returns zero or
+  stale rate
+- [Medium] iio: adc: stm32-mdf: stm32_mdf_core_restore_cck() skips
+  divider restoration
+- [Medium] iio: stm32-mdf: clock provider published before setting
+  CCK0DIR and CCK1DIR
+- [Medium] iio: stm32-mdf: unprotected PROCDIV/CCKDIV writes while clock
+  gen is active
+- [Medium] iio: adc: stm32-mdf: race between kclk rate lock and
+  MDF_CKG_CKGDEN
+- [Low] iio: stm32-mdf: unlocked read of cck_freq_actual in
+  stm32_mdf_core_get_cck()
+- [Low] iio: stm32-mdf: strncmp prefix match and NULL clk_name log in
+  clock setup
+- [Low] iio: stm32-mdf: undisclosed st,interleave activation in core
+  probe
+- [Low] iio: adc: stm32-mdf: STM32_MDF_CCK0/1 macros collide with DT
+  binding
+--
 
-On Wed, 9 Dec 2026 at 15:18, Alex Elder <elder@riscstar.com> wrote:
-> Define a new platform driver that manages clocks implemented by the
-> Toshiba TC9564 SoC.  There are 21 gate clocks that can be enabled
-> and disabled, but currently only the clocks that are (or will soon be)
-> used are defined to be controllable.  The I2C and PCIE clocks marked
-> as CRITICAL to prevent their state from ever changing.
->
-> Two registers in an MMIO region manage the state of the clocks.  The
-> region is provided via a BAR on one of the PCI functions embedded in
-> the TC9564 SoC.
->
-> This driver creates an auxiliary device responsible for managing the
-> reset controller implemented within the SoC.  Definitions found in
-> <linux/soc/qcom/tc9563.h> specify the interface between this driver
-> and the reset auxiliary driver.
->
-> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> Signed-off-by: Alex Elder <elder@riscstar.com>
+commit b2604ba9fc4cd88931fb27b7ecb4d8d862b94c74
+Author: Olivier Moysan <olivier.moysan@foss.st.com>
 
-Thanks for your patch!
+iio: adc: stm32-mdf: provide cck clocks
 
-> --- a/drivers/clk/Kconfig
-> +++ b/drivers/clk/Kconfig
-> @@ -186,6 +186,16 @@ config COMMON_CLK_CDCE706
->         help
->           This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
->
-> +config COMMON_CLK_TC9564
-> +       tristate "Toshiba TC9564 clock support"
-> +       select AUXILIARY_BUS
-> +       imply RESET_TC9564
-> +       help
-> +         This enables support for the clock controller embedded in the
-> +         Toshiba TC9564 SoC.  It is also required to support the embedded
-> +         reset device, which is represented as an auxiliary device created
-> +         by the clock controller driver.
+This commit registers the MDF CCK divider and CCK0/CCK1 gate clocks with
+the common clock framework and exposes helpers for child drivers to query
+and restore the CCK clock configuration.
+
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf=
+-core.c
+> index 3a66a86f0aef3..766ed5780c409 100644
+> --- a/drivers/iio/adc/stm32-mdf-core.c
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
+
+[ ... ]
+
+> @@ -195,6 +216,20 @@ int stm32_mdf_core_trigger(struct stm32_mdf *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_trigger, "stm32-mdf-adc");
+> =20
+> +/**
+> + * stm32_mdf_core_get_cck() - Get the configured CCK frequency
+> + * @mdf: MDF instance
+> + *
+> + * Return: The actual CCK frequency, in Hz.
+> + */
+> +unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv =3D to_stm32_mdf_priv(mdf);
 > +
->  config COMMON_CLK_TPS68470
->         tristate "Clock Driver for TI TPS68470 PMIC"
->         depends on I2C
+> +	return priv->cck_freq_actual;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_get_cck, "stm32-mdf-adc");
+> +
 
-> --- a/drivers/misc/Kconfig
-> +++ b/drivers/misc/Kconfig
-> @@ -574,6 +574,7 @@ config TC9564_PCI
->         tristate "Toshiba TC9564 PCI function support"
->         depends on PCI_DYNAMIC_OF_NODES
->         depends on PCI_QUIRKS
-> +       imply COMMON_CLK_TC9564
+[Severity: Medium]
+Can stm32_mdf_core_get_cck() return zero or a stale rate?
 
-This conflicts with commit 50116671ec4397e3 ("irqchip: Introduce
-TC9564 SoC MSIGEN support") in irqchip/irq/drivers, which already added
-"imply TC9564_MSIGEN".
+priv->cck_freq_actual is zero-initialized and only written inside
+stm32_mdf_core_cck_divider_set_rate().  Before any divider change, or when
+clk_set_rate() bails out early because the requested rate already matches
+the current recalculated rate, .set_rate() is skipped and this returns 0.
 
->         default m
->         help
->           This enables support for two PCI functions implemented by the
+When parent priv->kclk changes rate, clk_change_rate() ignores errors from
+.set_rate() and updates core->rate via clk_recalc(), leaving
+priv->cck_freq_actual stale if .set_rate() fails, or overwriting it with
+the drifted rate if .set_rate() succeeds.  Querying the live rate via
+clk_hw_get_rate() (and storing any expected target rate separately if drift
+detection is needed) avoids this divergence.
 
-Surely all these TC9564 Kconfig symbols (TC9564_MSIGEN, TC9564_PCI,
-COMMON_CLK_TC9564, RESET_TC9564, ...) should depend on some common
-gatekeeper symbol, so people who configure a kernel without TC9564
-support aren't faced with a bunch of question about it?
+[Severity: Low]
+Is this read of priv->cck_freq_actual a data race with
+stm32_mdf_core_cck_divider_set_rate()?
 
-Perhaps TC9564_PCI can be that gatekeeper?
-As that symbol already implies the other symbols, perhaps the other
-symbols can just be made visible depending on COMPILE_TEST?
+stm32_mdf_core_cck_divider_set_rate() writes priv->cck_freq_actual under
+the CCF prepare_lock, while stm32_mdf_core_get_cck() reads it without any
+lock or READ_ONCE()/WRITE_ONCE().  Querying CCF directly or synchronizing
+the accesses would avoid the KCSAN data race.
 
-Thanks!
+[ ... ]
 
-Gr{oetje,eeting}s,
+> @@ -234,6 +269,33 @@ void stm32_mdf_core_unlock_kclk_rate(struct stm32_md=
+f *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_unlock_kclk_rate, "stm32-mdf-ad=
+c");
+> =20
+> +/**
+> + * stm32_mdf_core_restore_cck() - Restore the MDF kernel clock rate
+> + * @mdf: MDF instance
+> + *
+> + * Set the kernel clock to the rate recorded when the MDF core was probe=
+d.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv =3D to_stm32_mdf_priv(mdf);
+> +	struct device *dev =3D priv->dev;
+> +	int ret;
+> +
+> +	ret =3D clk_set_rate(priv->kclk, priv->kclk_rate_hz);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to change kernel clock rate from [%lu]Hz to [%lu]=
+Hz: [%d]\n",
+> +			clk_get_rate(priv->kclk), priv->kclk_rate_hz, ret);
+> +		return ret;
+> +	}
+> +
+> +	dev_dbg(dev, "MDF kernel clock rate changed to [%lu]Hz.\n", priv->kclk_=
+rate_hz);
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_restore_cck, "stm32-mdf-adc");
+> +
 
-                        Geert
+[Severity: Medium]
+Can stm32_mdf_core_restore_cck() silently overclock CCK above
+STM32_MDF_MAX_CCK_RATE or leave it at the wrong frequency?
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+This only restores priv->kclk without adjusting PROCDIV or CCKDIV.  When
+kclk is raised while MDF_CKGCR_REG holds smaller dividers, clk_calc_subtree=
+()
+recalculates the child rate without calling .determine_rate(), and
+clk_change_rate() ignores the -EINVAL returned by
+stm32_mdf_core_cck_set_rate() if the resulting rate exceeds 25 MHz.  The
+call still returns 0 with MDF_CKGCR_REG unchanged and priv->cck_freq_actual
+stale.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+[Severity: Medium]
+Can stm32_mdf_core_restore_cck() race with MDF_CKG_CKGDEN enable/disable in
+stm32_mdf_core_start_mdf() and stm32_mdf_core_stop_mdf()?
+
+stm32_mdf_core_start_mdf() sets MDF_CKG_CKGDEN before calling
+clk_rate_exclusive_get(priv->kclk), and stm32_mdf_core_stop_mdf() calls
+clk_rate_exclusive_put(priv->kclk) before clearing MDF_CKG_CKGDEN.  Because
+stm32_mdf_core_restore_cck() does not hold priv->state_lock, a concurrent
+call can change priv->kclk while the clock generator is active:
+
+CPU0                                    CPU1
+stm32_mdf_core_start_mdf()
+  regmap_set_bits(..., MDF_CKG_CKGDEN)
+                                        stm32_mdf_core_restore_cck()
+                                          clk_set_rate(priv->kclk, ...)
+                                            <-- kclk changes while active
+  clk_rate_exclusive_get(priv->kclk)
+
+Calling clk_rate_exclusive_get() before setting MDF_CKG_CKGDEN (releasing
+it on error) and clk_rate_exclusive_put() after clearing MDF_CKG_CKGDEN
+closes both windows.
+
+[ ... ]
+
+> +static int stm32_mdf_core_cck_divider_set_rate(struct stm32_mdf_priv *pr=
+iv, unsigned long rate,
+> +					       unsigned long parent_rate)
+> +{
+> +	struct device *dev =3D priv->dev;
+> +	unsigned long procdiv;
+> +	unsigned int cckdiv;
+> +	int ret;
+> +
+> +	ret =3D stm32_mdf_core_cck_dividers(dev, rate, parent_rate, &procdiv, &=
+cckdiv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Configure CKGCR register */
+> +	dev_dbg(dev, "Set MDF dividers: CCKDIV [%u], PROCDIV [%lu]\n", cckdiv, =
+procdiv);
+> +	ret =3D regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				 MDF_CKG_CCKDIV_MASK | MDF_CKG_PROCDIV_MASK,
+> +				 FIELD_PREP(MDF_CKG_CCKDIV_MASK, cckdiv - 1) |
+> +				 FIELD_PREP(MDF_CKG_PROCDIV_MASK, procdiv - 1));
+> +	if (!ret)
+> +		priv->cck_freq_actual =3D DIV_ROUND_CLOSEST(parent_rate, procdiv * cck=
+div);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can an external consumer reprogram PROCDIV and CCKDIV while the MDF clock
+generator is active?
+
+stm32_mdf_core_start_mdf() calls clk_rate_exclusive_get(priv->kclk), but
+CCF's clk_core_rate_protect() only propagates upward to parents, not
+downward to child clk_cck.  A clk_set_rate() call on cck0 or cck1 therefore
+reaches stm32_mdf_core_cck_divider_set_rate() while MDF_CKG_CKGDEN and
+MDF_CKG_ACTIVE are set, glitching live fproc/cck clocks or desynchronizing
+the REGCACHE_FLAT cache from hardware if divider writes are ignored while
+active.
+
+Because stm32_mdf_core_start_mdf() holds priv->state_lock across
+clk_rate_exclusive_get() (which acquires CCF prepare_lock), clk_cck_ops
+must not take priv->state_lock; rate-protecting clk_cck itself (which also
+propagates up to kclk) or rejecting updates while MDF_CKG_CKGDEN/ACTIVE is
+set avoids an ABBA deadlock.
+
+[ ... ]
+
+> +static struct clk_mdf_cck clk_cck;
+
+[ ... ]
+
+> +static struct clk_cckx_gate clk_cck0 =3D {
+> +	.map_offset =3D MDF_CKGCR_REG,
+> +	.bit_idx =3D 1,
+> +};
+> +
+> +static struct clk_cckx_gate clk_cck1 =3D {
+> +	.map_offset =3D MDF_CKGCR_REG,
+> +	.bit_idx =3D 2,
+> +};
+> +
+> +static int stm32_mdf_core_register_clock_provider(struct platform_device=
+ *pdev,
+> +						  struct stm32_mdf_priv *priv)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct device_node *node =3D dev_of_node(dev);
+> +	struct clk_hw_onecell_data *clk_data;
+> +	struct property *prop;
+> +	const char *clk_name;
+> +	u32 ckgcr =3D 0;
+> +	int index =3D 0, ret, clk_id;
+> +	struct clk_hw *mdf_hw[] =3D { &clk_cck0.hw, &clk_cck1.hw };
+> +	struct clk_cckx_gate *gate;
+> +
+> +	clk_cck.hw.init =3D CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_=
+data, &clk_cck_ops, 0);
+> +	clk_cck0.hw.init =3D CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_c=
+ckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +	clk_cck1.hw.init =3D CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_c=
+ckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +
+> +	clk_cck.priv =3D priv;
+> +
+> +	ret =3D devm_clk_hw_register(dev, &clk_cck.hw);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
+
+[Severity: High]
+Can probing a second MDF instance corrupt the first instance's clocks and
+cause a use-after-free?
+
+clk_cck, clk_cck0, and clk_cck1 are file-scope globals with hardcoded CCF
+names.  When a second instance probes, it overwrites clk_cck.priv and
+hw.init on the live first instance before devm_clk_hw_register() fails with
+-EEXIST on the duplicate name.  On that error path, __clk_register() clears
+hw->clk and hw->core to NULL on the shared struct, and devres frees the
+second instance's priv.  Subsequent CCF callbacks on the first instance
+then dereference the freed priv (use-after-free), and unbinding the first
+instance silently skips clk_unregister(NULL), leaking its clk_core.
+
+Concurrent probes also race unsynchronized on these globals.  Even with a
+single instance, assigning CLK_HW_INIT_HW() before the loop leaves a
+dangling stack compound-literal pointer in global hw.init if cck0 or cck1
+is omitted from clock-output-names.  Allocating clk_mdf_cck and
+clk_cckx_gate per device with device-scoped names and initializing hw.init
+just before registration avoids all three issues.
+
+> +	clk_data =3D devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX=
+_CCK), GFP_KERNEL);
+> +	if (!clk_data)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Set num to max number of clock. This allows any clocks indice below =
+maximum in
+> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
+> +	 */
+> +	clk_data->num =3D STM32_MDF_MAX_CCK;
+
+[Severity: Medium]
+Should unpopulated slots in clk_data->hws[] be initialized to
+ERR_PTR(-ENOENT)?
+
+Because devm_kzalloc() leaves unused entries NULL while clk_data->num is
+STM32_MDF_MAX_CCK, a consumer looking up an omitted cck0 or cck1 gets NULL
+from of_clk_hw_onecell_get() -> clk_hw_create_clk().  Consumers checking
+IS_ERR() then treat it as a valid dummy clock instead of reporting a
+missing clock.
+
+> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name)=
+ {
+> +		if (index >=3D STM32_MDF_MAX_CCK) {
+> +			dev_err(dev, "Too many cck providers defined\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		if (!strncmp(clk_name, "cck0", 4)) {
+> +			clk_id =3D 0;
+> +		} else if (!strncmp(clk_name, "cck1", 4)) {
+> +			clk_id =3D 1;
+> +		} else {
+> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
+> +			return -EINVAL;
+> +		}
+> +
+> +		gate =3D to_clk_cckx_gate(mdf_hw[clk_id]);
+> +		gate->map =3D priv->regmap;
+> +
+> +		ret =3D devm_clk_hw_register(dev, mdf_hw[clk_id]);
+
+[Severity: Medium]
+Can duplicate entries in clock-output-names trigger a NULL pointer
+dereference in __clk_register()?
+
+If clock-output-names lists two entries mapping to the same clk_id (such as
+"cck0", "cck0"), the first devm_clk_hw_register() clears hw->init to NULL,
+and the second call dereferences init->name unconditionally in
+__clk_register().  Checking whether clk_data->hws[clk_id] is already
+populated and returning -EINVAL prevents this.
+
+[ ... ]
+
+> +	ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_dat=
+a);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
+> +			clk_name ? clk_name : "", ret);
+> +		return ret;
+> +	}
+
+[Severity: Low]
+Will clk_name always be NULL here?
+
+The of_property_for_each_string() loop has no break, so it exits only when
+clk_name is NULL and this error message always prints an empty name.  Also,
+using strcmp() instead of strncmp(..., 4) in the loop above would reject
+invalid suffixed names like "cck0_bad".
+
+> +	/* Configure CKGCR register */
+> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
+> +}
+
+[Severity: Medium]
+Should MDF_CKG_CCK0DIR and MDF_CKG_CCK1DIR be configured before calling
+devm_of_clk_add_hw_provider()?
+
+of_clk_add_hw_provider() immediately publishes the provider and calls
+of_clk_set_defaults() to apply DT assigned-clocks, so consumers can
+configure and enable CCK0/CCK1 while the pins are still in their reset
+input direction.  Programming MDF_CKGCR_REG first also avoids leaving a
+published provider if the register update fails.
+
+[ ... ]
+
+> @@ -412,6 +733,13 @@ static int stm32_mdf_core_probe(struct platform_devi=
+ce *pdev)
+>  		return ret;
+> =20
+>  	priv->kclk_rate_hz =3D clk_get_rate(priv->kclk);
+> +	ret =3D stm32_mdf_core_register_clock_provider(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D stm32_mdf_core_configure_interleave(priv);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does registering the CCK clocks before pm_runtime_enable(dev) disable CCF
+runtime PM management for them?
+
+__clk_register() -> clk_pm_runtime_init() checks pm_runtime_enabled(dev)
+once at registration time.  Because pm_runtime_enable(dev) runs later in
+stm32_mdf_core_probe(), core->rpm_enabled stays false and
+clk_pm_runtime_get() becomes a no-op.  Once probe calls pm_runtime_put(dev),
+subsequent clock operations access MDF_CKGCR_REG via priv->regmap while the
+MDF device and its power domain may be runtime-suspended.  Enabling runtime
+PM before registering the clocks lets CCF manage it properly.
+
+[Severity: Low]
+Does the call to stm32_mdf_core_configure_interleave() belong in commit
+"iio: adc: stm32-mdf: add core registration" instead?
+
+The commit message only describes CCK clock registration and helpers, yet
+this also activates st,interleave DT parsing and MDF_GCR_ILVNB_MASK
+programming for a static function that was left unused in the preceding
+commit.
+
+> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+> index 7e1056ad2d079..f870d9c811699 100644
+> --- a/drivers/iio/adc/stm32-mdf.h
+> +++ b/drivers/iio/adc/stm32-mdf.h
+> @@ -177,6 +177,9 @@
+> =20
+>  #define STM32MP25_MDF_IPIDR_NUMBER 0x00110032
+> =20
+> +#define STM32_MDF_CCK0 "clk_cck0"
+> +#define STM32_MDF_CCK1 "clk_cck1"
+> +
+
+[Severity: Low]
+Do STM32_MDF_CCK0 and STM32_MDF_CCK1 collide with the integer clock ID
+macros in include/dt-bindings/clock/st,stm32mp25-mdf.h?
+
+Commit "dt-bindings: iio: adc: add stm32mp2 mdf filter" defines those exact
+macro names as 0 and 1, so any source file including both headers would hit
+redefinition errors and mismatched expansions.  Using distinct names such
+as STM32_MDF_CCK0_NAME and STM32_MDF_CCK1_NAME avoids the collision.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
+df_v2-v3-0-62589170d6fd@foss.st.com?part=3D3
