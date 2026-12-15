@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797346495;
-	b=3sdANh9ieEvzLaVRx5vG+C05qkbyZEs/lTQ7kWWLCEJTN5wzo6bjP4Zpdu5QnmvOlFY9
-	 wRibGsX+KiLTsihCGv9MiZ03BdxQxfOx54D2+liYHPb/HtI/03f4ioMAIQNIK0KtKz08C
-	 tm3JkBrSy9rLHifAgsf8qt5NTAVflFMLuzHSIM9rUe5/QDomQBMSRthdPeZWoQb4XZUzR
-	 ttVIlAT48SH24mZR54Igmy4JwyGT0hbWX7GL5DZQlvA9SMURS3rDxc7gDX6kXHItvFTZt
-	 JXqVD1VluqxEhk7CUCsZ6+3p5u8htRDxFVlVZ66EQtjc77nBcikMN5aYXtXQ1NBP6dw==
+	b=zAk+nmI+F8YFP/cFUHPW6sJM8zpzAnqLcUfaIlZGqUMpNDq6km0DesCVSBn4jbOenGZ7
+	 2qSCC8KXKtKlMV5MEr6zf7CXkkq69Nc0s/RE6dbfs5EKLydNX5ePI5GpVLE4QvE+BFtod
+	 TKjdLPHoUPgLbKeRdDIYvfJwpNqSxdLTS8LRBjE/yxdKKCfeznKgDSGV8RzYKQL0sz1GV
+	 Wb9l/aCMu9SLR6Q1pP1LmrOd128frYXjC2Ww5o7+2GxUGE+H0xtCqJo/kjs17ioenKfem
+	 w7z2C5uRtzQ9VEtY9dRDl+mHAY+ANCGIi9VzESHD9hgLq42u0IZgv4l7vqL2x3BH2vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797346495;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WW1lK1RDzWCbd5AOSXZTnAI69rTe34e4jfH2/BopNUY=;
-	b=uwyzH8Kh5AjtCecA14Qvim8lHlL1jZLFsYouVkAfqLbO4oOdamhSNsyMoI7Qtk8ndh30
-	 x/dLO3rl7Nz6AfkuxN+HzJrEBsKMd1PYH7cjgCeFVcU5zwzxBg8+6TidBZSS7K3vEBVW1
-	 rhi4hdoT0sz3XHI2CLMbHrQrN/6bprHLLrqPFlXxtseLlA+rxr75gS8CGKqvTXrLKLpau
-	 SxqVqiST9wESdbw0f+zB77erN7i5CxktOq0wwN5YONjPV1Qg1XxFmAaT8Buw4e4KTcIj7
-	 nlGeFAaS28rq3OWLybw847DHIKLNhTSKkS2+Y6odnEmbPSq1TinJwVPIoHH+MzGvv+Q==
+	bh=TkW6C6m8jpEmiQ/K1r9LbNFx5kFQavWcSIxsKXE/spk=;
+	b=MiJQHK5Mzt5e0n0Hw3Ldz8er+9ezT3RRkOy8d2iysCdBEWhybMf0CLwDIHnbg9qVxo1c
+	 EIEbPqAF6R7DIJqJMg6SP5OAUaChU4X0XbUI7TBYA+p53pteP0bwXBg93pnWGdlrAaSV8
+	 z2qQjQpoBzwYqu0z/qNujWUXOZYBiJAd1AU6yyyRhV1Omhnq1ld7aNjcnpezXpwS9kaHq
+	 e/9qoAPV3SnlsQE1Gs6vwdqGbDFmb/io63vPM8abzURjCZxuYZW+HAoQos4kAx4LzJVxl
+	 x57JV/CeaPuFN9aziHAWHy5nCwHy7VMCyWTIlWnlCf/aOc6Bl6GUm53gAG7eHtUe0TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpNFQde1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYqqOxk+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06127606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0115606A31F
 	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpNFQde1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B07881F01565;
-	Tue, 15 Dec 2026 14:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYqqOxk+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530E11F00936;
+	Tue, 15 Dec 2026 14:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346494;
-	bh=WW1lK1RDzWCbd5AOSXZTnAI69rTe34e4jfH2/BopNUY=;
+	s=k20260515; t=1797346495;
+	bh=TkW6C6m8jpEmiQ/K1r9LbNFx5kFQavWcSIxsKXE/spk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TpNFQde17Zo8+Yk45Dn5HhyYG2j+RwAbM9ViTV3wqHnMciMZdxzPT0zcJkG/pOjP5
-	 uo08T0jACCgzCvZ0BNEHsnGVKFX+mfoc/tARYUOjSJPJIhqobDz4vCUOoocBLSYd61
-	 D91e8eSpih93oDdMcPnasQevMMROsAfSejjy/fn12LZG3FsVxHn3/cqsysXAUGP4an
-	 7GFeE5jRT5yFSDtsIAaG1MadECfPLbhM9Lk35u60majrGBT6Pp7wObrYIzij7a3UwY
-	 6SW5M5B43Caz40gsSliE0WbSa0+vMxDzY/PZdzOHMyChkrmEz1X5xSg/yYe85i3cGn
-	 W0o6vF0J8ATlQ==
-Message-ID: <sashiko-outbox-270893@kernel.org>
+	b=dYqqOxk+KAVIoTeinBrA3tWnfN3aVM4pNuDE/Tdop0QTWUf4HKEDsWAnS0JIJyt5I
+	 vOL2Q/qMcckRV04vHiMvZDCHYcLOtrDFq013xfLCU0ZQfvqkHSmau9aa5yaSOtGnVK
+	 lh4i+4k+1Bgos76ImNaubht8WWYXn6R/goN1Jtk7HYzCkMkYZ1KhCkKVxoIvF3QY6c
+	 3+zPy8naFOT/M+HXWxK+/wWHd4htdcRmmm4oiEuPVHg/t2lQ2KQ5ni1IToal9ygoqu
+	 lJeRPMdOmcAbIFCJQ6Mk1rbuyG4TOJFAHcBbH2TzlPjzsPAO8X1PgOY1p/1IGoQPto
+	 IDt/XB3UylszQ==
+Message-ID: <sashiko-outbox-270894@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 09/10] net: stmmac: qcom-ethqos: add Shikra
+Subject: Re: [PATCH net-next v5 10/10] net: stmmac: qcom-ethqos: add QCS615
  EMAC support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mohd Ayaan Anwar" <mohd.anwar@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
+In-Reply-To: <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
 References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
- <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
+ <20261214-shikra_ethernet-v5-10-ea0221089a80@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,94 +63,62 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 14:54:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] stmmac: qcom-ethqos: stmmaceth enabled before VDD_CX OPP vote
-  on resume/probe
-- [Medium] stmmac: qcom-ethqos: devm teardown drops VDD_CX OPP before
-  disabling stmmaceth
-- [Low] stmmac: qcom-ethqos: shikra_data allows unsupported phy-modes to
-  probe
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: stmmac: qcom-ethqos: qcs615_data omits rgmii_por for
+  non-rgmii-id
 --
 
-commit df5bb6f7a0126e7196f5898d1ea81d61f38b6817
+commit f3a1a7eaf82187df50c43aa29d8bf019ca7e537a
 Author: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-net: stmmac: qcom-ethqos: add Shikra EMAC support
+net: stmmac: qcom-ethqos: add QCS615 EMAC support
 
-This commit adds the qcom,shikra-ethqos compatible and shikra_data
-descriptor to enable Shikra EMAC support with 36-bit DMA, OPP-scaled NOC
-clocks, and PHY-managed RGMII delays.
+This commit adds a dedicated qcom,qcs615-ethqos match entry and
+qcs615_data descriptor with phy_managed_delays enabled so QCS615 uses
+the DLL-bypass path for rgmii-id.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
 ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 1da727fb8c592..0201ba2e3158e 100644
+> index 0201ba2e3158e..d6dd0d510f09c 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -333,6 +333,24 @@ static const struct ethqos_emac_driver_data emac_v4_=
-0_0_scmi_data =3D {
->  	.setup =3D ethqos_scmi_setup,
+> @@ -251,6 +251,13 @@ static const struct ethqos_emac_driver_data emac_v2_=
+3_0_data =3D {
+>  	.setup =3D ethqos_hlos_setup,
 >  };
 > =20
-> +static const char * const shikra_noc_clk_names[] =3D {
-> +	"stmmaceth",
-> +	"axi-noc",
-> +	"pcie-tile-axi-noc",
-> +	NULL,
-> +};
-
-[Severity: High]
-Does including stmmaceth in shikra_noc_clk_names cause it to be clocked at
-its OPP rate before VDD_CX is voted?
-
-The stmmac core manages stmmaceth separately as plat_dat->stmmac_clk.  On
-runtime resume, stmmac_bus_clks_config() enables plat_dat->stmmac_clk before
-calling plat_dat->clks_config(), which is where ethqos_clks_config() votes
-VDD_CX via qcom_ethqos_set_opp().
-
-On Shikra, gcc_emac0_axi_clk_src and gcc_emac1_axi_clk_src use
-clk_rcg2_shared_ops at 75-240 MHz, so clk_rcg2_shared_enable() unparks the
-RCG back to its cached OPP rate on that first enable.  When VDD_CX is below
-SVS, this can cause CBCR halt-check timeouts, timing violations, or NOC han=
-gs.
-
-> +
-> +static const struct ethqos_emac_driver_data shikra_data =3D {
-> +	.dma_addr_width =3D 36,
-> +	.has_emac_ge_3 =3D true,
-> +	.noc_clk_names =3D shikra_noc_clk_names,
-> +	.num_noc_clks =3D ARRAY_SIZE(shikra_noc_clk_names) - 1,
-> +	.rgmii_config_loopback_en =3D false,
+> +static const struct ethqos_emac_driver_data qcs615_data =3D {
+> +	.rgmii_config_loopback_en =3D true,
 > +	.phy_managed_delays =3D true,
-
-[Severity: Low]
-Should unsupported phy-modes fail probe with -EINVAL when phy_managed_delays
-is set without an rgmii_por table?
-
-qcom_ethqos_probe() only warns and continues for non-RGMII_ID RGMII modes,
-and accepts SGMII/2500BASE-X without warning.
-
-In a non-RGMII_ID RGMII mode, ethqos_hlos_setup() requests a 5 MHz clock
-that rounds up to 25 MHz on Shikra, and ethqos_fix_mac_speed_rgmii() skips
-the bypass path and empty POR loop to run legacy DLL initialization and a
-1-second atomic lock poll on un-reset registers.
-
-> +	.dwmac4_addrs =3D &ethqos_dwmac4_addrs,
+> +	.has_emac_ge_3 =3D false,
 > +	.setup =3D ethqos_hlos_setup,
 > +};
 
 [Severity: Medium]
-Can devm teardown drop the VDD_CX OPP vote while stmmaceth is still enabled?
+Does omitting rgmii_por from qcs615_data break non-rgmii-id RGMII modes
+on QCS615?
 
-ethqos_hlos_setup() registers ethqos_clks_disable() with
-devm_add_action_or_reset() after devm_stmmac_probe_config_dt() has already
-enabled plat->stmmac_clk and registered devm_stmmac_remove_config_dt().
+QCS615 previously matched the qcom,qcs404-ethqos fallback
+(emac_v2_3_0_data), which supplied emac_v2_3_0_por.  With this match
+entry, qcom_ethqos_probe() only logs a warning for non-rgmii-id modes
+and still binds the device.
 
-On driver unbind, stmmac_dvr_remove() leaves the clocks active, so LIFO
-teardown runs ethqos_clks_disable() first.  clk_bulk_disable_unprepare()
-only decrements stmmaceth from 2 to 1, and dev_pm_opp_set_rate(dev, 0) drops
-VDD_CX while stmmaceth stays running until devm_stmmac_remove_config_dt().
+On link up, ethqos_fix_mac_speed_rgmii() skips
+ethqos_configure_rgmii_id() and falls through into the legacy DLL and
+RGMII macro path, running zero iterations of the POR reset loop because
+num_rgmii_por is 0.
+
+ethqos_rgmii_macro_init() assumes POR cleared SDCC_HC_REG_DDR_CONFIG to
+0, so switching between 1000M and 100M/10M leaves both
+SDCC_DDR_CONFIG_PRG_DLY_EN and SDCC_DDR_CONFIG_EXT_PRG_RCLK_DLY_EN set
+simultaneously, along with stale DLL and divider bits.
+
+Populating rgmii_por with emac_v2_3_0_por would leave rgmii-id
+unaffected since it returns early before the POR loop, while keeping
+other RGMII modes working as they did via the qcom,qcs404-ethqos
+fallback.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-shikra_eth=
-ernet-v5-0-ea0221089a80@oss.qualcomm.com?part=3D9
+ernet-v5-0-ea0221089a80@oss.qualcomm.com?part=3D10
