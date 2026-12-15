@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797331398;
-	b=oLQBloLeNWpi6o8jkaEJf8nhgiSg7hVj0pGOKueZ5926VDp2ABNKuTsmYDZu6zmeUxXy
-	 8BSTfmWc1CG5xwzO0IEGTWxXWFKFjp7oE6iaDgk9L8T2/GBm6zQ10Z56MABlcU+0jI40v
-	 R73I8KRk1jZKGVLFS2OQ3RUVkgqKQlc1xR0PjPIYuIt+3a91QPE6bHNTX1aMb/YsWgQ3y
-	 h9jawssr8sdo/890H7FGAiEuI81/dMQeYDQa5VVYabd+SxqbQ5LvgmO37tIR3FZwVQC3R
-	 fYdCyJOMllWy1mP6e1iotZ/JeCv3rTP8TsmmFsSTsXvqDTDL0RFGegQ6bf3NSVbtZ/w==
+	b=gxIwrVbykxv/kT/RSbVu4+URTQuGwJOnJZ7ssVNMH5j5dpUo2kmUnxqX2Xk8blKCcLxv
+	 2GViZf4Uf2QRyNCGt6Ptt64BGJ/RrXp4RzUuYWXAEZjNlOXz/YvPhKAx9I4n2G0ZUhNkA
+	 vGD4PboTATskqgv5MaL4aNUaXo+69fYeglZV2aau1ZALExcqQTRVZQEZxSURMu7bSnmOZ
+	 XPZBaAQffIHkqx80gV5Bm7Ihdjy+QEEN4DnNSatQJsXIPcCd7Nr8gZLQrXe74kMM0EbN5
+	 M8J7+JxpShZYFcLuBLOxZyiCgcVqg0h5t5h5spTOBi2OVvaHdFGVrVv484VqO1n2hsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797331398;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Xbc8RHWq8w/w1k1xoVsebPBsBE6+myfQZss5JZvrBFE=;
-	b=LXvX3W3pZt2fD1Q+XTRhJXJxIZyNgimUW3Q6FVxxXhfgR6uCWpNUgwQJIt8ihzrU63pE
-	 797DfMS4KeoaBmLzF5JBw0M/uPD61NvsDkhXtjfprD2/xxvwfISPQ7Yv4PlRtDR0CFNCo
-	 BbfRGVZC83sFDuQEwNXgbYt4WU+LeSh4UE2ClmBMVzi5pRsv58138A6631lMfmlbAEtjz
-	 CVXVeEt1mHfW9f2Dqickkw/OgCIxPIQlmXm5t91yIe+LknCier+8DkGSvrx1HWn0+nJMe
-	 upvsA/XHzm6Cbz9cv5Gbly8cta9pkLAaKuOUZr48O7e2mMzgjakNCBUU5Bt/uGklR+A==
+	bh=MpjuOjaRkctKNdJ4b6/gIzFqkhPzq1XSZVPh9HxZAmU=;
+	b=Wcbv5XY28OJxkMgz1I6xqnw0rSX8+hQgN63oFmqmYQ2hTcDbiCNj0c+HiQTai6C7uEek
+	 BrG6ns4G8NDX4BM9NZQcS4pW5h5NJlTzK6Ewp1TSBIzg5ZP6Ck3pCgIjr6zesq9ZdZeKV
+	 WQRdYNl8H0b8/8qVyaoUrkvWOlAk5v0NKqNby77FUXmiV0AqHOjdVG1n7yUHvqyuCObpM
+	 cZ/kLBVB4OrOov2IpdAi3QIxRPyTavZQ0h6zJLGQQDhilguY3xQAx9c+U2WSbEeRVFKFK
+	 FBbTmQdsED3Kap3JLGmsznGD4uluH5rpCbOfV3RfkLpgrQ5icRkf5zUv8bbCI65340Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nri+BZRs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZGQc3BC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D77C606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF884606A33C
 	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nri+BZRs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E120A1F01564;
-	Tue, 15 Dec 2026 10:43:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZGQc3BC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856721F01565;
+	Tue, 15 Dec 2026 10:43:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797331398;
-	bh=Xbc8RHWq8w/w1k1xoVsebPBsBE6+myfQZss5JZvrBFE=;
+	bh=MpjuOjaRkctKNdJ4b6/gIzFqkhPzq1XSZVPh9HxZAmU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nri+BZRsG6AriDNuHwqGtI1CIbk+tbBaMTHYOT2YZvRrTfsJOjUDcX0OtQ3P/N1Gk
-	 UmbswHItTc2FryPDWkXXESyq1coGeQTy4vfDs05SRtJ+qXifS29PhjuQpkNDpx5obu
-	 am4a+JB9YesSfFn7YpPPcHLBn9yKy/Px+fW7N7AQaCzA+SrfYoXLgSOUU/f98LSwzH
-	 1pBYEtg9pZqFlx3kR14xQbJGHyWGHhg4OlOY43nVp1IRHe35vAi97IH1NT3sSJUx88
-	 IG0KPMEZCxXq9/cK4rhTV+MInfBcrqFN1qcdfuZI6/dJQmo7c6b8HIx2Xyj8XUV5Fz
-	 Q701BSc6wPITA==
-Message-ID: <sashiko-outbox-270404@kernel.org>
+	b=GZGQc3BCu9AqPWzylc4uegZNk4HeuWzNltQxXogcrAgsVq5f7h1qPPYVEMXiJjVQh
+	 2Z0Yf0e4pFMz0d+lMpSGf4eHNdpp0SMZq+yJkF7RYiNxiVecHFsxNNNtQsfgzmSZFZ
+	 Os54IkN9m/7JTiNCoum0myteYiWnGoChqFVXs2hoRVB6vC4JqpDQPbmmfkj4TUCovP
+	 vi9IzTU+/MQwtVEIUUKbWltimNxpbZ+qZYMkQ9v/UXhFoEa6n1MqW9IGXQPiKuc4gw
+	 LwLN4ZtXVX8/v0iBQMvpvBonX6h+ZyLEAT1neOOsC2pW04h+eCkYA5o/mBkZTc6pMo
+	 qIQxM5Ls9NBnA==
+Message-ID: <sashiko-outbox-270405@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v30 1/3] dt-bindings: net: Document Motorcomm
- YT8824 PHY package
+Subject: Re: [PATCH net-next v30 2/3] net: phy: add
+ genphy_c45_pma_test_mode() helper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyle Switch" <kyle.switch@motor-comm.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214104254.2019202-2-kyle.switch@motor-comm.com>
+In-Reply-To: <20261214104254.2019202-3-kyle.switch@motor-comm.com>
 References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
- <20261214104254.2019202-2-kyle.switch@motor-comm.com>
+ <20261214104254.2019202-3-kyle.switch@motor-comm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,96 +61,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:43:17 +0000
+Date: Tue, 15 Dec 2026 10:43:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] MAINTAINERS: adding co-maintainer to MOTORCOMM PHY DRIVER
-  without Acked-by
-- [Low] dt-bindings: net: non-canonical property order in
-  motorcomm,yt8824 example
-- [Low] dt-bindings: net: missing child reg maximum in yt8824 10g-qxgmii
-  branch
+- [Low] net: phy: genphy_c45_pma_test_mode() allows freq bits outside
+  Test Mode 4
+- [Low] net: phy: expose unused MDIO_PMA_10GBT_TESTFREQ_RESERVED macros
+  in uAPI
 --
 
-commit 1b7e84362fde431a6c45d4c13d1156c1a2a954ce
+commit 5bd39fb87305c4c4c3ed2b5bd56f0a833f2c9523
 Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-dt-bindings: net: Document Motorcomm YT8824 PHY package
+net: phy: add genphy_c45_pma_test_mode() helper
 
-This commit adds a devicetree binding for the Motorcomm YT8824 four-port
-Ethernet PHY package and updates the Motorcomm PHY driver entry in
-MAINTAINERS.
+This commit adds the exported genphy_c45_pma_test_mode() helper to
+program the 10GBASE-T PMA test mode control register (1.132), along with
+the corresponding MDIO_PMA_10GBT_TESTMODE_* and
+MDIO_PMA_10GBT_TESTFREQ_* uAPI definitions.
 
-> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml =
-b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> new file mode 100644
-> index 0000000000000..8b547e1be6343
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-
-[ ... ]
-
-> +  - if:
-> +      properties:
-> +        motorcomm,package-mode:
-> +          const: 10g-qxgmii
-> +    then:
-> +      properties:
-> +        reg:
-> +          minimum: 4
-> +          maximum: 31
-
-[Severity: Low]
-Should this 10g-qxgmii branch also cap child ethernet-phy reg values at 30?
-
-In 10g-qxgmii mode the four member PHYs occupy base through base + 3 while
-the package reg is base + 4 (at most 31), so no member PHY can reside at
-MDIO address 31.  Without a patternProperties constraint here, the
-inherited ethernet-phy.yaml range allows an invalid reg =3D <31> child node.
+> diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
+> index 828af4c4e9d4c..e88b57979ab36 100644
+> --- a/drivers/net/phy/phy-c45.c
+> +++ b/drivers/net/phy/phy-c45.c
 
 [ ... ]
 
-> +        ethernet-phy-package@9 {
-> +            #address-cells =3D <1>;
-> +            #size-cells =3D <0>;
-> +            compatible =3D "motorcomm,yt8824-package";
-> +            reg =3D <9>;
+> + * @test_mode must be one of the MDIO_PMA_10GBT_TESTMODE_* values. For
+> + * modes other than Test Mode 4, bits 12:10 are left unchanged. Test
+> + * Mode 4 requires a valid frequency selector to be OR'ed in, using one
+> + * of MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1..5; the reserved encodings
+> + * 000, 011 and 111 are rejected.
+> + *
+> + * Return: 0 on success, -EINVAL for an invalid mode or frequency
+> + * selector, or a negative error code on register access failure.
+> + */
+> +int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
+> +{
+> +	u16 mode =3D test_mode & MDIO_PMA_10GBT_TESTMODE_MASK;
+> +	u16 freq =3D test_mode & MDIO_PMA_10GBT_TESTFREQ_MASK;
+> +	u16 mask =3D MDIO_PMA_10GBT_TESTMODE_MASK;
+> +	u16 val;
 > +
-> +            motorcomm,package-mode =3D "internal";
+> +	/* Reject bits outside the two supported fields. */
+> +	if (test_mode & ~(MDIO_PMA_10GBT_TESTMODE_MASK |
+> +			  MDIO_PMA_10GBT_TESTFREQ_MASK))
+> +		return -EINVAL;
+> +
+> +	if (freq) {
+> +		switch (freq) {
+> +		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1:
+> +		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2:
+> +		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3:
+> +		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4:
+> +		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5:
+> +			break;
+> +		default:
+> +			return -EINVAL;	/* 011 or 111 */
+> +		}
+> +		mask |=3D MDIO_PMA_10GBT_TESTFREQ_MASK;
+> +	} else if (mode =3D=3D MDIO_PMA_10GBT_TESTMODE_4) {
+> +		return -EINVAL;		/* Test Mode 4 needs a frequency */
+> +	}
+> +
+> +	val =3D mode | freq;
+> +
+> +	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
+> +			      mask, val);
+> +}
 
 [Severity: Low]
-Should compatible and reg come before #address-cells and #size-cells in
-this example node?  Documentation/devicetree/bindings/dts-coding-style.rst
-places compatible and reg first, ahead of standard properties such as
-#address-cells and #size-cells.
+Should genphy_c45_pma_test_mode() reject a non-zero freq when mode is not
+MDIO_PMA_10GBT_TESTMODE_4?
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 0675dbf094ac6..482068f54184b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -18931,8 +18931,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-mot=
-orcomm.c
-> =20
->  MOTORCOMM PHY DRIVER
->  M:	Frank <Frank.Sae@motor-comm.com>
-> +M:	Kyle Switch <kyle.switch@motor-comm.com>
->  L:	netdev@vger.kernel.org
->  S:	Maintained
-> +F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
->  F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
->  F:	drivers/net/phy/motorcomm.c
+Both the commit message and kernel-doc state that modes other than Test
+Mode 4 leave bits 12:10 unchanged, but the if (freq) branch does not check
+mode.  Passing a bare MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_* constant
+without OR'ing MDIO_PMA_10GBT_TESTMODE_4 decodes as
+MDIO_PMA_10GBT_TESTMODE_NORMAL (0x0000), overwrites bits 12:10, and
+returns 0 instead of -EINVAL.
+
+Checking mode =3D=3D MDIO_PMA_10GBT_TESTMODE_4 first and returning -EINVAL =
+in
+an else if (freq) branch would enforce the documented behavior.
+
+> diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
+> index 2806f60ed1054..9b6f3e7b1dab0 100644
+> --- a/include/uapi/linux/mdio.h
+> +++ b/include/uapi/linux/mdio.h
+
+[ ... ]
+
+> +/* PMA 10GBASE-T Transmitter test frequencies (valid in Test Mode 4) */
+> +#define MDIO_PMA_10GBT_TESTFREQ_MASK		0x1C00
+> +#define MDIO_PMA_10GBT_TESTFREQ_RESERVED_0	0x0000	/* 000 =3D Reserved */
+> +#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1	0x0400	/* 001: 47 / 53   */
+> +#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2	0x0800	/* 010: 101 / 103 */
+> +#define MDIO_PMA_10GBT_TESTFREQ_RESERVED_3	0x0C00	/* 011 =3D Reserved */
+> +#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3	0x1000	/* 100: 179 / 181 */
+> +#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4	0x1400	/* 101: 277 / 281 */
+> +#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5	0x1800	/* 110: 397 / 401 */
+> +#define MDIO_PMA_10GBT_TESTFREQ_RESERVED_7	0x1C00	/* 111 =3D Reserved */
 
 [Severity: Low]
-Does adding a co-maintainer to this entry need an Acked-by from Frank?
+Is it necessary to expose the unused MDIO_PMA_10GBT_TESTFREQ_RESERVED_0,
+_3, and _7 macros in the uAPI header?
 
-This section also covers drivers/net/phy/motorcomm.c and
-motorcomm,yt8xxx.yaml, and listing a maintainer here grants netdev pw-bot
-patch-management authority over all files in the entry (see
-Documentation/process/maintainer-netdev.rst).  Because Frank is still
-active on the driver, adding a co-maintainer should either carry Frank's
-Acked-by or be split into a separate MAINTAINERS patch acked by Frank.
+Because include/uapi/linux/mdio.h is permanent userspace ABI, these names
+cannot be removed later if a future IEEE 802.3 amendment assigns meanings
+to those encodings.
+
+Defining MDIO_PMA_10GBT_TESTFREQ_RESERVED_0 as 0x0000 also aliases
+omitting the frequency selector in the single-u16 test_mode bitmask, so
+OR'ing it with a non-Mode-4 mode succeeds while _RESERVED_3 and
+_RESERVED_7 return -EINVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104254.2019=
-202-1-kyle.switch@motor-comm.com?part=3D1
+202-1-kyle.switch@motor-comm.com?part=3D2
