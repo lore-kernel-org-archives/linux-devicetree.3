@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797349467;
-	b=IgEDE5H3bFuJjj2oaMCqV0CkCVeH/QxQ6k2vD3tmLoUMEntMSoUHASsJlzsVhJSKvXBW
-	 XlQ+t+VbfoEaYE9n9amW9Kt41lDmBMmUsNKHCtLd8tUrh4nAVOP1rDdqKe+sl/I1XUXap
-	 T/E35GuE2EZcGXwloDGtlhJwg+/XxqMSuncQmkjUD8BsAG4xk/vCAjbCrF2Yhqm3EPSIW
-	 I1eEpvZcwE3IQ8CIfCWFpD40ouAp5UU7BQrNZoTL3H/ckX31NxOil/pKfVoPoaqkeM67W
-	 qg58juZObidt5y4R7ciWKKM//tHx8JkGmMm9rYyLZ+wFTMfenuu2H3beeObJ3mXylNg==
+	b=n33IZqNJ8PbXvvHE6mXcCsLoW90BIBDqepdDiym13vPkTLeF/cAJLz7UzsEZvYX9Kp1q
+	 IcP/FfDWqH/D3aymuw0f6pBeAMVS9NM+48JfIsfdPgGWQUor5cqXod1wYocgRqDCrpy2s
+	 U1URd7KAXq87E29ODFQEoxG0+rfriw5+o9WAv0vmrgdeZq6YVwsUTe3SZ2xcHagcqxyYI
+	 5slAAMv9kCVjnMVD7XJ/w0yNPNKlUAixI05FlyxKSJeT52Ao8+U/Bz9nShu7uQ+4COy6q
+	 /PyRlTXrCbHZ7UhXChCD2ugrsRENepW5PRIiHV4xgCY9H5atdrY1Kd/uXVxFhfJCvrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797349467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
-	b=WhsPPJg6EnlHQjwOnDh5WbzER+cU1tOv27/xNgMfrUVE4TgIYmO3hg0PSBHadG8KfMum
-	 WhB2b23AD7TZWJridMt435U5QhEnjoCM1ulXnIi5YV0JVr/GJWmsXhX6Fj2JbieNdCifS
-	 /jcr9+4ofr64yrcyUfOODb3Sp5cHt+Eq+Sqw7zjNWth37tuv4o4wu3dtYW33wCodPhGN3
-	 jUUIVFy15BasUJNbqovNw/FWAhGN0sNlWNDijT2cnclaO8CQqoJpSMWpmkEdhQ6LAl2M3
-	 fY5w9EADDSGJJ+sX1qqf3qv8TWqm86I7HxQYk+kZ5/hCjK9w5WGffZ+GDOdu8E7Hlvw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=n/Z1idUwY/sNqG32PdCk/3AURffxPQA+v8ghUaJOIEY=;
+	b=NHyrZOwwOdWjkMS6hlos4j5HPf1bbPY5zcg5Ep/5eI3UsSB1sxWPrHUTLzpFQYFsSwxn
+	 73MU5flff8A8g/U8rTNzlphKQmRzJlzmB831WG23Pfon35R4kp7At4z3VsbGE2mSsieY3
+	 eVN6XffNl7Hqw5Sb5qSTrCLMZRpBPLhuiUb8t05hE4OpB+IIPwnpvolA3zoGQYj4T3VM6
+	 OZChrbTEKUi1gphHgzVWAW3UROTC6M4M60hFtTI0cx4cQsMZvVvmOaebQbYp+1c/oSNRE
+	 9+v57q5a9U/F8t/QLGxL/nDibXindmaxMSwKu7YJRQ+Or1pp6yx5XLAo+Y1iT6vExVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PIVQOUT8;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84D1606A326
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D84D1606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F543606A332
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F543606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55e785b41fso146715366b.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:44:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PIVQOUT8
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c530a7692bcso133676366b.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:44:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797349465; x=1797954265; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
-        b=xUVb8JXa88yEFRGs5KIlPPV7bqEcW2JsmKvNhyd9eLEXDOtdiyoIy3stpoT5Lgm3s8
-         HqUMgAnPYdrJ4UOfL3+A/s6AXj5ovtxFG3WPE/ryyuosjLQ2PboItuBe/umkKaB/6uRM
-         CAHPb+WVXgUmGausmBZZa3SqLfPo7MiL1npg4dYu2m/hVlvT7Xmo9IVnoeEWd6K2NJJN
-         A0dDFdkuUp2NA4kRrXBd5liYWAmb9oyn0vFpvWJiMS10CHb3YgQq6YrU8HuNyB7lQCwR
-         ujTbj/mttSwHf6kp92pC//O714PNQ+fnkQ/V3uFB/07skvXyJIHTdvWKwPCv7M3FxIfo
-         hhxQ==
+        d=linaro.org; s=google; t=1797349466; x=1797954266; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n/Z1idUwY/sNqG32PdCk/3AURffxPQA+v8ghUaJOIEY=;
+        b=PIVQOUT8RAfd5cenY8aR8/WM2nb4Ze0aHYmxPwHW/ERsNjRvWa0/ntWvBQ7jyXC2oo
+         5jAB4RWHiJx3vcuFbd4am92XRbuE6stlF1Cgl54SSRnKOoAtXBJ4PWfcG07WQJssc+HL
+         +ds0ZmEmpQ6vMu7H/rWbP55P1moV0OKjbC88UWiUH7hcPe9BBkTcCkYVS2ozwZugO06L
+         QqMy3ghYnStPTkShITzvNEQopaEmjsRsEbifG8KNvlqlgPQ0xrj6OyywjMPjiJtAfSHE
+         XuTQ6ZX3xDwdWBRG8pjgDCX1Lka3mnFpDfttG2EWyxPuUnetkqmegBZxJpXy2TTu2uUo
+         5I7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349465; x=1797954265;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
-        b=B/8RgqGRtjysYtgkUNgMPCUdl1Bm8kBWb6EfqjPq+zO8tmgfUTPnyoh3ffeEB7hhPU
-         1zmRgvyDmXN4oNFEVIMu6VuUDsi1a2HfXcW09XoU6amEV6H3TvdGVNgDyBsuiejsWPWM
-         FAgQK5oiwf5FeA/lz9zAjWFaXSRA3smnSj+bLtqQkq0r0VuvsF9UwQovXCNcdxKuCNBG
-         vOIakQI9xERvKTa9RycVf2P5PRQqIZl7yvx6fumk0di0E1rx2CsvHVOXgNrnWYOVMNPR
-         6xWW2qsJ4pr1A9mXZ8Nj3qAlX5qtHifuk/l05LD5blYYQ9j7nvvEgT1HJ7LL/ALZ0iOY
-         En6Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6FirR3hL1eobYr8Nlo3Q9IlLYAlqQRJ3GJ8BkwAUpSnbLrRdLqwwCyEcm3IR95UyCa3b+U018JSyw@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQULjrtSfq+7KoUY3V2Wt5A0Re7zi2B9wTRUtAkiAs3W0F3B1h
-	pJg36m9Yu7hlF0hIXe3N9YsjxDsQeJsWMSl/3M43Sd60ax4JEkPue57Fh+bMsfCGYMQ=
-X-Gm-Gg: AZFdTZdj9LyYnb4FVzSy8nlNN+5cI/fz2X0FnJAgcoS6aItHGFLQyPv17yINjDg2x5g
-	c6b6G5KxzQodtPkG299ZKn62tPn7eSivQ599/TFOiOYYlzCem0M+VFv07ii7Ah02sqyIpAFqaJt
-	JaB9vs6Fn0swPz8GErXD6Obzwz2WBh3z2+NyGgnjV2bI4igg9nOr2qQCBjfOOaJsqkCBBLzZWWQ
-	muHyxZBwzdr4rIU1IIB1+WAVL/EFspl82levOkErpJkvw4Y7k2kjZZr43aK0bcZcWc1KZ8d2JA9
-	uPMh/CgFcIf8aqNaG9o2mNSKxHCFq4x9uQ0gDOC1r0I5iGw7BoOFWYlqzQ4k77rvi1FFo9BmDpC
-	NLOtZMosN/ge7/ijy3YIXGHRV9fWkYAddH6iMZSmmlbSRE2pQOGivHCi0glQRyq52Gw5T+srUOM
-	cYEiEF1WPGjLkq1v0G7XmNg5TQdtxs+LgzsN6MKCdzieI59+Pc1LR8STuUVUbaKddPTNDin1DCZ
-	ww48FfOZc5D+t4jDhAd1togimYMuFiGl/y/vWfSY+0VzFMIRDrFagS7QXDotG1LvJuJ9nSdL7bg
-	3yvl7BSrvOqJl49PuTtgD8lDiJe+w5owAPiH6baYm6pdMUK/nKmMRWeYzJa5Y732SQkZ8LXGe6Z
-	qouN+Ase+3oibML++ESUoDEbM6hmG/n0QEdGzqsE=
-X-Received: by 2002:a17:906:c103:b0:c55:93b8:9deb with SMTP id a640c23a62f3a-c564b34fd93mr260638666b.20.1797349465045;
+        d=1e100.net; s=20260707; t=1797349466; x=1797954266;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n/Z1idUwY/sNqG32PdCk/3AURffxPQA+v8ghUaJOIEY=;
+        b=KWKMnJTZKqU5rfQity4fN08R9VYnMyFLAT2shW6wq+4cFfTgIdVOUV6MmX0pWY2T5O
+         M3s/0T7/2fIHh03MTRkiPo9pRoE9l8MaihYpON3xOrvTY5/ibHsj57DSA7P7k0bYwu3B
+         01o3PROaF0EJkty2KZxIMd3XxzI80TtFOjBlkOb7x6OVAmAMjN8jmk5m0uGEKXYn+8Qy
+         MhEzXniM9+QviloiMYeqG9bzyjNMII+VEMrETvu+4jPdu4zPnf5U7AubIjjkD8syv+TO
+         c13QkqaD3QuJkggz1cVPfuC96VJ9Cx+1NXdEpgvxqwxIcO14NvfpH5P2ub5v4fTDybZR
+         F24w==
+X-Forwarded-Encrypted: i=1; AL+hErHH2mfTSz4Te3PNpN8MUraBFYLJPo5u6GrZ/KG8vEcu3VsqFsBFiE0K4LYOuRYBbANrPL1QD8iEqjhN@vger.kernel.org
+X-Gm-Message-State: APuU4Z9i4sQLx95CEKt+3PRCVqsizg1FMHZ/QgGZ0WGkXpAPyyNeDtMs
+	NhuIj+l3Kon3sAmuO/c+2AyslU0iPfGtJim+orGLdcw+EDBiqyTPB0i4q9lJKeX12vw=
+X-Gm-Gg: AZFdTZcGfU1qO2foS125vzJFzfrzIVrMchZIBJL7owCFSFCY4ZXp07Auv9p/iJqUBq8
+	XNRMXqG/NF37UcTuBO/9wMfJ10OJyXXi28WuqFWDvhfYSHzSUwlVvZg6MntDuD1G2e6hgVomu4c
+	5nB92qRuahgEoJwcajT+zZ061Izn+g7GEC7bzfSYYyEDP38X0iBkdhaTvjUcK35Z+ezt0pKBOa8
+	AMg1rSe41SMWNFt5upJFLll53U7Efsk3G7TUqYc+Pzge7tHhxEYc1ayjyboUgnCdWYsyLAVvF63
+	CuB9fgfuGBSPDMy+c7TfX3DaQ5xOK8E/QNQvXgfFZslgKtTKILfAhy1c8NGXsS6IRanF2xHzxQS
+	c/mbLL4xQ9CDYReh2PcoQNdtRral1Yq77NDetghWSquGdbH2c3Jfe1L0tHm6BZ7w4TAwmiyz2aL
+	VbXFSJlPgR86nOQQyBiE6Chitih5LlQQRzEuU8gp34nuVhBIaeXUHN9A7vfI6umRhSwO6wtnncm
+	rSpzvC17ibcz+w5D6EEfS3G5HXynQZ2gbPHcuen07g+eqxrRyuXPJDS3CFK35ZaRh97u5QWE0fg
+	MusgsKxR1g/HjfW0qrftJ+OuGqcHUph1kGj27N295MsTwJ0Y1c8QpQXA1aNc62Z2eldMd7FthLQ
+	0UFvG3t2AiC3qneyj+URg2hteNzdb1mcbonu812k=
+X-Received: by 2002:a17:907:d40e:b0:c50:5d6f:df2 with SMTP id a640c23a62f3a-c55f3c07568mr647341366b.45.1797349465653;
         Tue, 15 Dec 2026 07:44:25 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.24
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:44:24 -0800 (PST)
+        Tue, 15 Dec 2026 07:44:25 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH 00/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-Date: Tue, 15 Dec 2026 15:44:10 +0000
-Message-Id: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
+Date: Tue, 15 Dec 2026 15:44:11 +0000
+Subject: [PATCH 01/11] mfd: sec: Mark s2mpg1x METER_CTRL2 as volatile
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAEpgIWsC/x2MQQqAMAzAviI9W+gqDvQr4kG0zh7cxgYiiH+3e
- EwgeaBKUakwNg8UubRqigaubWA9lhgEdTMGJvaOqcPKZw7uxrTlE7kzz56GhXqwJBfZ9f530/y
- +HziiHLReAAAA
-X-Change-ID: 20261203-s2mpg1x-odpm-232022609a05
+Message-Id: <20261215-s2mpg1x-odpm-v1-1-4e28d6b77caf@linaro.org>
+References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
+In-Reply-To: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -116,107 +115,77 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
 
-The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
-and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
-measures the power or current of up to eight of its buck converter and
-LDO outputs, and of three external rails sensed across shunt resistors,
-using a multiplexed 12-bit ADC, and accumulates the power samples.
+The meter regmaps of the S2MPG10 and S2MPG11 cache the METER_CTRL2
+register. METER_CTRL2 contains the ASYNC_RD and ONESHOT_RD bits though.
+Setting one of them makes the PMIC transfer measurement data into the
+readable data registers, and the PMIC clears the bit afterwards.
 
-This series adds DT bindings, an IIO driver, and Pixel DT support for
-the power meters, providing:
-  * single-shot power and current readings for all regulator outputs
-    and the external rails described in DT, the voltage of the external
-    rails, and the battery voltage;
-  * a triggered buffer with up to eight inputs and the accumulated
-    energy of each buffered rail;
-  * hwmon support through iio-hwmon nodes in the Pixel DT.
+With the register cached, regmap doesn't notice that the PMIC has
+cleared the bit: it skips the write when the bit is set a second time,
+and reads return the stale cached value. Measurement data can therefore
+be latched only once.
 
-Some behaviour is not covered by the datasheets and was measured on
-oriole and raven; the driver patch has the details:
-  * The PMIC sample clocks are several percent off nominal (between
-    -5.9 % and +7.7 % on the six PMICs of two oriole and one raven), so
-    the energy uses the sample counter and the time between accumulator
-    snapshots instead of the nominal sample period.
-  * External rails read differently when only one external channel is
-    enabled, so all three are enabled whenever one is measured.
-  * The datasheets only give the maximum measurable shunt voltage as at
-    least 30 mV. The driver uses a 32.5 mV full scale, as the downstream
-    driver does; measurements against the battery fuel gauge favour at
-    least that.
+Mark METER_CTRL2 as volatile.
 
-lm-sensors shows the power, current and voltage of a rail with the
-rail's label and their units. A sensors.conf can name them differently
-where wanted, e.g.:
-
-  chip "iio_hwmon_s2mpg10-*"
-      label in1    "vsys_pwr_modem voltage"
-      label curr7  "vsys_pwr_modem current"
-      label power7 "vsys_pwr_modem power"
-
-Merging and dependencies:
-  * Patch 1 is a fix for an existing MFD commit and is marked for
-    stable. The driver needs it: without it, measurement data can be
-    latched only once.
-  * Patches 2-4 are the DT bindings. The MFD bindings in patches 3 and 4
-    reference the meter binding from patch 2.
-  * Patch 5 adds compatibles to the MFD meter cells. Until the DT has
-    the power-monitor nodes, the MFD core warns once per PMIC that it
-    failed to locate the node; nothing else changes at runtime.
-  * Patches 6 and 7 add the IIO ABI documentation and the driver. The
-    driver includes the binding header from patch 2 and binds through
-    the compatibles from patch 5.
-  * Patches 8-11 describe the meters and hwmon nodes in the Pixel DT and
-    need the binding header from patch 2 to build.
-  One way to merge this: patches 1-7 through the MFD tree with acks from
-  the IIO and DT maintainers (or patches 1-5 through MFD as an immutable
-  branch for IIO), and patches 8-11 through the Samsung SoC tree once
-  the bindings are in linux-next.
-
-A fix for a NULL pointer dereference in iio_read_channel_label(), found
-while testing unbinding with iio-hwmon, is sent separately [1].
-
-Tested on oriole and raven: single-shot and buffered capture, energy
-against the sampled power at 62.5 to 1000 Hz, accumulator overflow
-handling over 20 minutes, device suspend and resume (pm_test=devices)
-with an active buffer, driver unbind and rebind with iio-hwmon
-consumers, KASAN, kmemleak, lockdep.
-
-Link: https://lore.kernel.org/r/20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org [1]
+Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
+Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
+Cc: stable@vger.kernel.org
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-André Draszik (11):
-      mfd: sec: Mark s2mpg1x METER_CTRL2 as volatile
-      dt-bindings: iio: adc: add samsung,s2mpg10-meter
-      dt-bindings: mfd: samsung,s2mpg10-pmic: Add meter
-      dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
-      mfd: sec: Add compatibles to s2mpg1x meter cells
-      iio: ABI: add power, current and energy attributes
-      iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-      arm64: dts: exynos: gs101-pixel-common: add power meters
-      arm64: dts: exynos: gs101-pixel-common: add s2mpg10 power hwmon
-      arm64: dts: exynos: gs101-oriole: add power meter and hwmon
-      arm64: dts: exynos: gs101-raven: add power meter and hwmon
+ drivers/mfd/sec-acpm.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
- Documentation/ABI/testing/sysfs-bus-iio            |   15 +
- .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    |  123 ++
- .../bindings/mfd/samsung,s2mpg10-pmic.yaml         |   29 +
- .../bindings/mfd/samsung,s2mpg11-pmic.yaml         |   29 +
- MAINTAINERS                                        |    3 +
- arch/arm64/boot/dts/exynos/google/gs101-oriole.dts |   51 +
- .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  342 ++++
- arch/arm64/boot/dts/exynos/google/gs101-raven.dts  |   38 +
- drivers/iio/adc/Kconfig                            |   13 +
- drivers/iio/adc/Makefile                           |    1 +
- drivers/iio/adc/s2mpg10-meter.c                    | 1705 ++++++++++++++++++++
- drivers/mfd/sec-acpm.c                             |   18 +-
- drivers/mfd/sec-common.c                           |    4 +-
- .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |   74 +
- 14 files changed, 2439 insertions(+), 6 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261203-s2mpg1x-odpm-232022609a05
+diff --git a/drivers/mfd/sec-acpm.c b/drivers/mfd/sec-acpm.c
+index dfba9e08e09e..b62372235a88 100644
+--- a/drivers/mfd/sec-acpm.c
++++ b/drivers/mfd/sec-acpm.c
+@@ -187,6 +187,11 @@ static const struct regmap_range s2mpg10_meter_ro_registers[] = {
+ 	regmap_reg_range(0x40, 0x8a), /* Meter data */
+ };
+ 
++static const struct regmap_range s2mpg10_meter_volatile_registers[] = {
++	regmap_reg_range(0x01, 0x01), /* METER_CTRL2 (self-clearing bits) */
++	regmap_reg_range(0x40, 0x8a), /* Meter data */
++};
++
+ static const struct regmap_access_table s2mpg10_meter_wr_table = {
+ 	.yes_ranges = s2mpg10_meter_registers,
+ 	.n_yes_ranges = ARRAY_SIZE(s2mpg10_meter_registers),
+@@ -200,8 +205,8 @@ static const struct regmap_access_table s2mpg10_meter_rd_table = {
+ };
+ 
+ static const struct regmap_access_table s2mpg10_meter_volatile_table = {
+-	.yes_ranges = s2mpg10_meter_ro_registers,
+-	.n_yes_ranges = ARRAY_SIZE(s2mpg10_meter_ro_registers),
++	.yes_ranges = s2mpg10_meter_volatile_registers,
++	.n_yes_ranges = ARRAY_SIZE(s2mpg10_meter_volatile_registers),
+ };
+ 
+ static const struct regmap_config s2mpg10_regmap_config_meter = {
+@@ -336,6 +341,11 @@ static const struct regmap_range s2mpg11_meter_ro_registers[] = {
+ 	regmap_reg_range(0x40, 0x9c), /* Meter data */
+ };
+ 
++static const struct regmap_range s2mpg11_meter_volatile_registers[] = {
++	regmap_reg_range(0x01, 0x01), /* METER_CTRL2 (self-clearing bits) */
++	regmap_reg_range(0x40, 0x9c), /* Meter data */
++};
++
+ static const struct regmap_access_table s2mpg11_meter_wr_table = {
+ 	.yes_ranges = s2mpg11_meter_registers,
+ 	.n_yes_ranges = ARRAY_SIZE(s2mpg11_meter_registers),
+@@ -349,8 +359,8 @@ static const struct regmap_access_table s2mpg11_meter_rd_table = {
+ };
+ 
+ static const struct regmap_access_table s2mpg11_meter_volatile_table = {
+-	.yes_ranges = s2mpg11_meter_ro_registers,
+-	.n_yes_ranges = ARRAY_SIZE(s2mpg11_meter_ro_registers),
++	.yes_ranges = s2mpg11_meter_volatile_registers,
++	.n_yes_ranges = ARRAY_SIZE(s2mpg11_meter_volatile_registers),
+ };
+ 
+ static const struct regmap_config s2mpg11_regmap_config_meter = {
 
-Best regards,
 -- 
-André Draszik <andre.draszik@linaro.org>
+2.56.1.987.g2ec0ab4260-goog
 
