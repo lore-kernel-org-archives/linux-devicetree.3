@@ -1,222 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.156.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797377834;
-	b=S82oyO0pLqZpMjRE/ay9RZQtVcZ6JOEsPX0mjnivxrR4KyxY5JUV0+s+kCAgGl4J5XWg
-	 tF+v9IFm89WmFXZCkykg3T2i4+Nn7kWwQzMBXhMTB6aJ7/THb34/l0FGWtlCc+2c35r/u
-	 88bjPpSUhe9IcExmlMZM/bezoYOCjym2dvd//gQO3qYmUHi748Me6ZqOLm67DHGoPTh80
-	 wHdiDgae0LT82ynUTxl7ubpPOswwYwE6M3j4czW06ijodhQrJ/+JiMgtloOkk/lww+4Du
-	 NzRmm82TCd1Rd/h8K3BnOlCth2THVXkA53c5h203BYyLNSjbE1FR1ndTVGq18Kq55uQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377834;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:Received:DKIM-Signature:Received:Received:
-	 X-SNPS-Relay:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YHR4mTjwOk4Nb1rzFZeVdlKYBKM5/c4ROzhowqD6sS0=;
-	b=iDoCt5UyTBVsk5KSW2IwgJ8dvq59E7ouCnmcHKFaRKv5PFQeJDVypapSN/5sbt5wX3Uo
-	 LD0jCM4cuJMXgMFNcRpukpgBGIg2QF7pIiidGdNn+RDu0PgxvO0X/RiE6XWEJrfpQZVaU
-	 VIxMzv14cWNQC3UGoKs1ocoQO0HmFOLNd12RUzpx6I3NXiemG2hL7nKvw92BcLBDxVOC0
-	 KB3v5RG7iLAEKzfthQ5XAXJAoH9yfrT1JLim4GFHjQAQxP8Iy0vgsyyDRSAmYINwsWQuZ
-	 HKkPx/51BCQM+dFS8PrXbQNmjKf2wvo4OaspdnLBVOKo372KZyApy/AKZ0S3qAjiurw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=synopsys.com;
-	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=QN3wtwaR;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=RS1TXI47;
-	dkim=fail reason="signature verification failed" header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=hMszwa47;
-	arc=fail smtp.remote-ip=148.163.156.19
-Received: from mx0a-00230701.pphosted.com (mx0a-00230701.pphosted.com [148.163.156.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797377933;
+	b=mVOIIARyNxnI+xVeTTltW52hdHqTGXUiJs4xlP5ZeExVehYFz56RDU/zG51WkCKjLPST
+	 WyXQVROfrbQn8RyHUg8czCfyFYggkEEiKMSM1GXiIWqK4xTCg57w3ov62e8KjoIW5ZDQZ
+	 CX/28DGVeZV1qd2UZIh2NNKkbYLzzJ8vk2YUU6tVlCTgaNlpaluXumr3P0wGg+4bQTZA3
+	 emseFtMyCjUgraMWZmAMtBK0u1Hh4dgs0pk4NjvUE6Paa/pJS7XBQxPsbLj9lTISV+bYq
+	 Za3o8H3UpgjOQ7ybljkNDdMZJH+GLoTANSfEjKlMVN9UKJ64mgtuvu+HHWe5MDNdwHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377933;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bLPe4LL+DlRtTLB8MGAHIMrV5pYG4Z41SJj/q5oliPY=;
+	b=l3g4f1UNDQH/qB7jSbJPv4Q5NmLe6Gea5zUGEmrSFk6bonxuHBCmZlDXKW62zKDr71Nc
+	 ns45ncIm1kgVNwil9BhbhtqCz2AyHzw/Lt3eJfXF7ZL1YHa01Qw+d/ZENKrrmVhomiBiC
+	 EdyCS26LnG78QJtbv9QcqlBacXLiSsTTWxI2Tud7t93BzGAqn1Ih0s/HW5AYN3yzj99N4
+	 r4MjHlGaIewbyWvrifYvjDYXrORSZ1ETkxki0w9iHbFqmYAWq5yv+n5dR1cuVb1O59swG
+	 xu+Lwt6w3rzVEnUPUmPKwXdF/VaQG1sLaBkQrO4f7uKBakJXcgs+5uXblvQzlnyP5wQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqo97FRr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158F4606A31D;
-	Tue, 15 Dec 2026 23:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DD6606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=QN3wtwaR;
-	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=RS1TXI47;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=hMszwa47
-Received: from pps.filterd (m0098571.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFNPHSo058489;
-	Tue, 15 Dec 2026 15:37:03 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	pfptdkimsnps; bh=YHR4mTjwOk4Nb1rzFZeVdlKYBKM5/c4ROzhowqD6sS0=; b=
-	QN3wtwaRQcxCcKgxgoiClK/2YfVzEQyZYuuQUMu479pyrduyzjMj+Ua5X5pHCcyQ
-	cPsvQgNu2aaUzF9EE2FrAaCOtbRp8JDuit3JUl6V2C0+1wJe3PKsGk/9uIem+ynP
-	yviOmfoc6tS0OhDdx11xR2g+PkEsb4zsIYryWY0iwjs5ZGVKmFQSLWwtZGLe3YYc
-	y9obDdq8K3MCUIMtTteciRYlo6jxT6Gph287EL5YYOp4V85WHp6QG5YtvXBqUbXG
-	Wg8lPsTQvBlLWPyG9+rNZEY15Pa+csDSJSIRB1detk6cfBQjOZ2jNYqCo0ddJgIX
-	ULhtvgCvMT0ma0AoA2hAkg==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jkf7301pg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:37:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1797377822; bh=YHR4mTjwOk4Nb1rzFZeVdlKYBKM5/c4ROzhowqD6sS0=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
-	b=RS1TXI477rTAnNPoy6WAXs6FoQ+y+rCy+ldecJfjNbYM/Xea6jwog0f+b2zM74nno
-	 YSLh1m+uDjDLKm5szmtJGFFtZzozMrZnGJachAQAbJ3an9mkSUY87uc+nShfqTAV3C
-	 E5F1HAFJv0JzaYOenR/H6qWnhZhfvmgE9KkbNI1StyChHkcgneMt5JJJkJEQmAC2cC
-	 iKAkj/ODSjw9ViH6UhuVzc+0b4yJD2hHlRVjCWvztNXUfBiX+csiab+D6S0VXQB9d6
-	 +SIk7k8tjtwIsqBhwofLlvScs0qjY25RfWxsvx97i0hIylY4B2n9tMJkXFSdeZ69Tt
-	 4zWvYw3BB0NWA==
-Received: from mailhost.synopsys.com (sv2-mailhost2.synopsys.com [10.205.2.134])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 16C2240561;
-	Tue, 15 Dec 2026 23:37:00 +0000 (UTC)
-Received: from o365relay-in.synopsys.com (us03-o365relay3.synopsys.com [10.4.161.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
-	by mailhost.synopsys.com (Postfix) with ESMTPS id 759AEA0802;
-	Tue, 15 Dec 2026 23:36:55 +0000 (UTC)
-Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com;
-	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=hMszwa47;
-	dkim-atps=neutral
-Received: from CO1PR08CU001.outbound.protection.outlook.com (mail-co1pr08cu00106.outbound.protection.outlook.com [40.93.10.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
-	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
-	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
-	by o365relay-in.synopsys.com (Postfix) with ESMTPS id 55261401AC;
-	Tue, 15 Dec 2026 23:36:52 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CWkuGyXpY4QQb6cJIkFNOpVvUwl5OoCEMnrPmpDWfuDVNF2WencRI89vQzmBkpfIvDVSsLW0WcDlNOdgHfaSOcw+dCp9fhSxdinKiRm5+GJ+y6hCmPMYF6imcAGRuYkd8CPykbzRAvJVsTPMYkNFlI4wI6REuWYx5w7aYATaeld22hG5rCeqLek5U3kN7EW08WzFZTavDrHO5C8qR0dHaIoxvkkJEtUVzVoEcvzZXK9xQveL6nOfgF8Uf9uHGl80ckeTLNiR3be46QYRITcJ6XBjf3wWQP+nTbmLonDudt5ABjvhtgfdq1eGcPZd6voBktCfnFJlW6X9kMB7M6B4cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YHR4mTjwOk4Nb1rzFZeVdlKYBKM5/c4ROzhowqD6sS0=;
- b=xqmyWGGcKHjvnKwaj3S974jwc2jhfupiiruVh823OtcnX2lhYddzpdrKjOnUzu4FOm+d7We6IHdSLA2VVJrVLmVZyBJc0UptFsUwEEgrLbM0NQUppcm07Td1xTozrD4UB47EyyaRY0f+3XwNNH0r98nlBHeIZfrkfqyYFpkqL0dREfvrS09Mx5TPs3l5su2ALR1NUN1tRsTEEnp68EUfOcRc78U84NrSO1DXdV56fBTJXP2RzFmOIdK4WUpfYkm/AbBu3qg/+5d6JgITgb4CYD+QvXeKxM/ai1ygXImH0fGZIzbkTsThSVLEI5yRWbXbZEAwi48LgLXzexr6+UHutQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
- dkim=pass header.d=synopsys.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YHR4mTjwOk4Nb1rzFZeVdlKYBKM5/c4ROzhowqD6sS0=;
- b=hMszwa473M+s0I7TjZJN6R3SbXey+1EueAcG2FOMRh/hwWOqvWX8YzSxUfkAuYx9I/VXLqv/8jtvP34Av5vVVvYha1cFfl3vZPLhIM7+qCbPy7+l/ozUMejrAKCIg73DivHSEdoTZDJMKRLApTXQf4JCw8qGxcxP7rAQ6yJCbWg=
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
- by CY5PR12MB6106.namprd12.prod.outlook.com (2603:10b6:930:29::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 23:36:46 +0000
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4%5]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
- 23:36:44 +0000
-X-SNPS-Relay: synopsys.com
-From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-CC: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-        "robh@kernel.org" <robh@kernel.org>,
-        "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
-        "conor+dt@kernel.org" <conor+dt@kernel.org>,
-        "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-        "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one HS
- data bus
-Thread-Topic: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one HS
- data bus
-Thread-Index: AQHdgGnQEvA+1LbzyU6IrAVgp4MTRrde2XMA
-Date: Tue, 15 Dec 2026 23:36:44 +0000
-Message-ID: <ayHJ_BFwMt5vPJWV@vbox>
-References: <20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>
-In-Reply-To: <20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=synopsys.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|CY5PR12MB6106:EE_
-x-ms-office365-filtering-correlation-id: 13c7dc90-427f-4400-0696-08df5b04478a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|22082099003|18002099003|38070700021|10067099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|56012099006|11063799006;
-x-microsoft-antispam-message-info:
- dt/g1FrRtKNED5KVRUsFroCC7MMDKcuvU+QQ3Y7oYei9W4tPum8tRYZ7Lm1d5NvaQFE5msKUUF32dzblZA3xUvWgeHB+CB0kQ2JMtGvskqxeGtSI5UPtmxofs9QEpccm6AJwUVVqthjfm0sqAoERhG4z/JQ9jjrj1xcR9AtAqAst89nFxuRrm02vkKgBbOKoiuxrIkmSWIi8ecYX0ukVd0JdDT7kGskIJ30li8jkIvRKvrRFm5KDMp5o7k6IjLmNXijeGy6OvSsr2IcBKz6HiEiS2q99HblFvPdOFL0Qvrx0UUwMW5Yha/6JUniCZe09iRsx+RtC2Z9YwLTXiMWMnnvnGadJlXjSZEc8ZMXdddJj7AK2yjlo9fD4fTrJITlfMla75mIW6KFND4RzJ//VLAJvOLe7KAVpGtZ8C6wB4tIa0v7gA3rZUzwMD7OMpVZ5GbmMw2FBqaHdhwTPl3U14Ht7X/pXVAClWfvNxBhwXt9HekBf1O9LxcECX6SKWkGneKi1DYmfb9PLvlDZXl9rkdqHAaNo66Xhxxwavo7mS9VDjNjUTWQovvQw3DWaq4/Jk6unktHMivYI4z62rUpYVIULSqYo57ubLleB0HaZtojV6SojBMggaIW96Z9mOaOdgXjyFISyR6md/3iZQnXd0tVYAapPAVLfYA1Evvf+9PGnl1rMTi+O06M/wTFNHX41e2oe4xEn4NNt+BewN2mlXW/mp0R9scvTrQwJiQF2Mms=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cE1oNWN1eWgvZ1lRQjlzM2FuSWFnZENhaHU1SE9vWTBrblloOVlRVEpUeHha?=
- =?utf-8?B?WXFxRGkzN2lldG1PemY1SmJXZkhJMHdIU0hiZ0tYeGl6eTA3MUVPbkVJY3Y5?=
- =?utf-8?B?TTVwM21UZlZla2RzQVJRL1Y0UStGQ2RFT3R1L3BRK3o2SndpVGpJK1gzRXRI?=
- =?utf-8?B?V2NqUlVEYWRDczViVlN1eUI3QXdlcGVFdGhZVjZkL2YxcWk4QTM1SGd5VVpK?=
- =?utf-8?B?dEcvb1JxTHJVRXB6VkVjTExxcUFRUWV0SWlsMkRtMUNVeTQvOWxvZzVUNHFu?=
- =?utf-8?B?cVZtd0dWcitmNkJ1SElTS1VkUmp0SWFuOUNwenlHWEpwYjVMOWFJcDNwWnhR?=
- =?utf-8?B?YldGekZ1NzVGZmJjSlRveGREQWtKQ083OFFQa2ZWYURuN0ZsNFdWMW9LYnhp?=
- =?utf-8?B?STRXN2NmQkVxOXdvN1JJdW5XZmNkYXFtazhuUkFZV3F0ME05RFprQjVkMU5k?=
- =?utf-8?B?MHhJTDlmNU5xWkdHcS9ZT0JKRTBIU2VJN3R1emVieFFtaFlBaXM3am1ZUDhB?=
- =?utf-8?B?bkY2K1g2TnV5SkxsMHM0NE9GWjc1enhkSlZCSWdLUWN6eGhDNUh5SVJ5OEdQ?=
- =?utf-8?B?bzNaanUwaW5vdEpYeWJPQ2RVMXRDVnArS3p3aC9pSG5KR2pyaWd2RFY4WU84?=
- =?utf-8?B?NU5xemZnMUpVTWtRRmtkVzhYSTBQb203akJaWmR3bS9IWmJRcUV6Z1RhSFpI?=
- =?utf-8?B?YlErL0hmWjVmS0tWdGx6WllzaGtiMmV6QmVLK2Y0aGVYZ1RQWXFUOXdHdytq?=
- =?utf-8?B?bzRTYk5EeVI0NWpCNkg3YnUzOWxaMFhkdC9wV1NOd0huRjBiVysyU2tjU1kz?=
- =?utf-8?B?Rk9CZk9uUGtLQUwyemRPeUlZSGN3TmljVzBaZGNBVkswZzdtcUg1ZFJ6R1ZR?=
- =?utf-8?B?Zk5uV05wZnFMcU4wQzNmdStMdTRaWTdyaW95OWhnTFEwRjFuR3J5eUI4bExu?=
- =?utf-8?B?T0lRZGViYUY3VFM3K3RWYVhTUVI1SFNsYWlKZitqZUNGTTZCZ1pWSHJyQUtR?=
- =?utf-8?B?by9hTmV5WEVnRnVyM2tOVjJRYUc3V0I5YjBlck5odTVNVTJFdWFDK0VhSDlv?=
- =?utf-8?B?dWV0OWRneGRSWFJHOHIrYmZDa1NjZVcya0JMRXNMT0lLQklWL2VydjhpbzI3?=
- =?utf-8?B?TW5LUlpPU3puOVc5bzhXbnNKVzJhY1gvR24xejlZN3pTa2Y0VGVLVFBQYThP?=
- =?utf-8?B?S2JxU0JybWNnY2o4OHArMy9WNGJZWlQ1bm0xclRSaVNQZHcydVFia214bGs2?=
- =?utf-8?B?RXFQeTZHMzZSQWJKWlcvMFJ4ZVdlZkJIYWhRNFU1eHFrOEhJTzh1V2g4MlRD?=
- =?utf-8?B?dk1nTWJEZEUvQTU5Znk2UjdLVTJXakprOG1TZlplQiszQ0d4K1JscW4rN0Jv?=
- =?utf-8?B?NEM0c0NheUpMV2cxTSsxaW8yNWFhQ1ovOUc3K3I3WE9UR2JNams4UVZUclhn?=
- =?utf-8?B?dEVaVm13SW5Jdnp3NHg1NjR2NHpOeUV1SzZ5WEJJc0xvUVV4cFZOMmNMNHg5?=
- =?utf-8?B?VzFaQ3BVM0JhQXRvWElzckVqNS95cUFDbFdDakJXSkdGOGpPQkVaM0tTTEtQ?=
- =?utf-8?B?bGtvdnl6bWVUS3NRcnY3VVdKVC9laDlnMXRhdzA0NER1UHRyeXJHMStlOUlj?=
- =?utf-8?B?V2lqdnIwWWs5SkFhSjRmWFowYnF6OWpGZ1lVa2RncjFUd05lL1Zpakx1d1g0?=
- =?utf-8?B?a0kyekNiTDdWTWVLRytYR2NrL1FoRjVVTlZyaGNhaThpNzdLSDhPclV0Ymdn?=
- =?utf-8?B?ckM3bDE1UHlOeDhvL1FsNWg4Zi9Zd0ZZWTh0S2N2L1BiZ01GWWhMK2ltT0lY?=
- =?utf-8?B?Qm1oZ3JJM0szZzVQKzVZRitkUHROWjBXWlNraW1RdXpBT0tDL1N0ZHhUMmdk?=
- =?utf-8?B?N1ZHWEp0eXRWVVU2MTU0bGJwMUw2Zk9WRXcrMFdMQnZKVXZ4WWsvcE9IS3N1?=
- =?utf-8?B?SFNka1UvRVZPK2RyRUYzcnFwT1p1SkhjbVVlL2ZHeDJkaG9JSktnWDJsVlJn?=
- =?utf-8?B?T1JpOVJOZlpvck9mK00zUmRYeHZmOUVyU2hlQVVyK1ZKRVRWZE5MZlBXRXhi?=
- =?utf-8?B?OHBuRTVrcHFTbUxTMElnR1ByNzRwVWhvNTl2UW13S0dPc3BKdE4yNHZZWmI1?=
- =?utf-8?B?UzQvMThsM3o0Qi93SkRRc0d1MzQzcHovSDEzRGwxL21EaU9LRC9LenBDdExo?=
- =?utf-8?B?TzV6dHE3d1dFSjlUV0NYLzBvTm10N1lyZ0FhWS9XL2VyNm9pZXpvbytEQW9p?=
- =?utf-8?B?TmFDOEU1cTZYSjZWZnIwSlR4a3BtTHNTNW0vcldMSlFuSW9qYjJoREhHdHFF?=
- =?utf-8?B?TCszaytiWjlsckdxams2OUY5SnFpM3lneGZBNmpPQ0sxaDR4SG5mQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <DF786A86E9F3EA4FA298463C07135B4A@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqo97FRr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C182D1F00936;
+	Tue, 15 Dec 2026 23:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377933;
+	bh=bLPe4LL+DlRtTLB8MGAHIMrV5pYG4Z41SJj/q5oliPY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cqo97FRrvQXcuoxpQSmwUmVPQlrEiXEnhll78XmHztIdde4hqcV2+JGMRgpoezFr2
+	 D9GBJinDW29pv9tVBLdSdG2cX2OBGD/H+MeglBbVY+wr3qRXl7EYpWusMfQTrAaj/d
+	 9loKVgve+B1OiINAqSIA9SMGCikjKjUUqkjKrRIg3Beq4XF3QTADPn6DX8jVl/+ZNh
+	 7eIGcZJQ+Y9odGJaDaJ1buYvVLzlhrzKuUf+snJ2veJ6Jk/uhj8XzB+1q6qwFjGtvy
+	 6hxu5TGRqPhg8VYoz5YMnWT8KZbUTjW0S5+p37MlD9TPMSMyDDmt07IA1wEml5rfFZ
+	 onyZG6MqPiDrQ==
+Message-ID: <sashiko-outbox-271615@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v14 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Selvamani Rajagopal" <Selvamani.Rajagopal@onsemi.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+ <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -226,69 +61,290 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	j0/Lt4OBV+uikOztWAAZQTAuV//6vRIH+T4ghFbbUNOON4MTJn9YtdJ3aos1sUBEhxKH4+5ieqC8I0WFGXIG/dwTd8KcL8hVGBMBdF8wUDX40jGsP+qv2JzxB2hOPWF/qKxyTqDZ1u4rd/Mm7b9+qXvnEE25esPtq9yvFmLhAMYjoAcqhjWGRGl1kxva1waN4qMBwDVuVocTKyKv0opaNys0Y1MYje7U506eALyhSGAbS5BOiHP0IHQ+LzfBk3LNKWXLX6C9M6tp2ZJR4PjpemIqjCpfCMEFNHvBIvxISnpDOourNmYda5lWDgVjPCNZjVW3i9C3SolT2JMeChvhuw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	p7SoWHCtZiRMsrqGyh2ykUjY0QBkQtGfBz9yBJXpemb3D+emMKeZs7TvyMgKm72WtFYAG1DvphGksrtSgs/Diks7NxTXb0T9SqPal1FcecPsmM+S52yX+VYPDfJKLOVkcu1ALAws/ciCJZjSwpwj1CHxB3qsG6VAb+fgz3zu+QekINRdfBzef7/TD2lPcWEA5wH5H2EM4marEclPHbqzqlfVmry9LQaiqdlx3uxHZP9D/Os1itQa7s+BLS1hAf6fEO73d8c2WLqJ3kHTH0rkECFpIg/1HCcYxZh+z8V0XAP0dREgq+0mHKArAPtp1h7iVBEej/EvZPuyvYqVjcIGB5y7yBFUpUBdn7l/4hiCtr9tVTqcxJaZQiMlJSwwUt+04qWGz/Ed0WEqjjF9MLhUcA+TNEQCfmEXpMQLjT+2rqAZWWb2ayRLcjlEHWtcmJQHX3ow5e7lX7cL86705j0u224snzCkB45prz+8gxniRf4MJdhJ8EhcOb/U5C75A+VGIKaBt1E3iBtVFB3f9QpcHyDHwEiE2Vu/9NwVSPHXFecO090ln5O135hoJYSL1psASciMJabg+gm/t+BzqyiaoqlCOlorU+rIn96OiIzroQ8ugWHrQL9qOX95QOhBtbZPTpjlz5NQuP6zL+IwxLfmww==
-X-OriginatorOrg: synopsys.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 13c7dc90-427f-4400-0696-08df5b04478a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 23:36:44.7759
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: isYsSFW1RsdTVod/xt7kvRKU10MGSsNR5tuuM2Ptuo8gnXeiPPf0/WWHRemlIR9bFvMSIoowqg1tlBg7Vv3mzg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6106
-X-Proofpoint-GUID: pH9HxNDlJ_hIjMfjD_jVDej2m9p250iA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5NCBTYWx0ZWRfX2z+Pk9ESqF9d
- cJlOFOyLDb8JVZJMOHSPYAUW+RwQwng2X5YkZJEDhEuYWe991vpwmk2Tq1h3pQKB2T6DUeccxQr
- h55j0BLD6IW5aHFehYEG3elgAK5rxXq90NGBgMZmzdgPu/fL4QHqlS0HjsA2q1vu6cuVm5jgr3F
- VGQF5oi0Eg0jESnFRE9rzJEjnqdt99nL60KM6AnPHiRFIJdQfV5vinm1OjErpztTo4VF6sI65vb
- 8ldXH5n1+wa38c3P0jovezatcPXBj8E5R/qOaCDHrVvBC8cucCYSiJnk1XSzIeeGTQpN4PCr3gP
- LZuEZqB9Hj/6wGOAoXsTmTm2vX76kcWj4tclQ0h6uF7Z+mYr56Xr0/09RXwWsNpFcdRIV2pR+Yl
- ry7yj6kBQGbNMoHtnsB8okKHD6hKVeJH4I9nKxuh8JDKcPTx+XikMlqtCLTOdLVFNqtmXp2po0P
- tqare3WLjeTd69tu1Lw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5NCBTYWx0ZWRfX4TlAeMWtGuKT
- C/e/hS2SEW4UC9oc2hvWuArZHVCSE4p+ri+UspG3oFwQURhZXZKWQrcDsBtWzq4wmKnhH/kurM8
- aQhjnJBii0jVI4AoNVLpnnYfV7hsd+0=
-X-Authority-Analysis: v=2.4 cv=Ccidd7rl c=1 sm=1 tr=0 ts=6b21cf1e cx=c_pps
- a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=xKlp24NoqlmsZ8y70KjX:22
- a=G3rUsSigc9ouLwnlRIQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: pH9HxNDlJ_hIjMfjD_jVDej2m9p250iA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 lowpriorityscore=0 clxscore=1011
- priorityscore=1501 phishscore=0 adultscore=0 spamscore=0 bulkscore=0
- malwarescore=0 suspectscore=0 impostorscore=0 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612150094
+Date: Tue, 15 Dec 2026 23:38:52 +0000
 
-SGksDQoNCk9uIE1vbiwgTm92IDMwLCAyMDI2LCBRaWFuaHVpIFh1IHdyb3RlOg0KPiBUd28gVVNC
-IFR5cGUtQyByZWNlcHRhY2xlcyBjYW4gc2hhcmUgb25lIEhpZ2ggU3BlZWQgRCsvRC0gcGFpciBp
-ZiBhDQo+IG11bHRpcGxleGVyIHNlbGVjdHMgd2hpY2ggb2YgdGhlbSBkcml2ZXMgdGhlIGNvbnRy
-b2xsZXIuICBUaGlzIHNlcmllcw0KPiBkZXNjcmliZXMgdGhhdCBpbiB0aGUgRFdDMyBiaW5kaW5n
-LCBhZGRzIHRoZSBlbmRwb2ludC1zY29wZWQgcm9sZS1zd2l0Y2gNCj4gbG9va3VwIHRoZSBjb25u
-ZWN0b3JzIG5lZWQsIGFuZCBkcml2ZXMgdGhlIHNoYXJlZCBkYXRhIHBhdGggZnJvbSB0aGUgRFdD
-Mw0KPiBtb2RlIHdvcmtlciB0aHJvdWdoIHRoZSBtdXggY29udHJvbGxlciBBUEkuDQo+IA0KPiAi
-Tm90IHRlc3RlZCIgYW5kICJLbm93biBnYXBzIiBiZWxvdyBhcmUgdGhlIHYxNS92MTYgdGV4dCwg
-dW5jaGFuZ2VkOyB0aGUNCj4gaGFyZHdhcmUgc2VjdGlvbiBub3cgc2F5cyBleHBsaWNpdGx5IHRo
-YXQgdGhlIHJlY29yZGVkIHJ1biBwcmVkYXRlcyB0aGlzDQo+IHJlYmFzZS4NCj4gDQoNClBsZWFz
-ZSBkb24ndCBwb3N0IGFuIExMTSB3YWxsIG9mIHRleHQuIE11Y2ggb2YgdGhpcyBjYW4gYmUgdHJp
-bW1lZCB0bw0KbWFrZSBpdCBlYXNpZXIgdG8gcmVhZC4NCg0KVGhlcmUgYXJlIHNldmVyYWwgY29u
-Y2VybnMgaGVyZToNCg0KMSkgZHdjMyBzaG91bGQgbm90IGhhbmRsZSB0aGUgcmVjZXB0YWNsZSBt
-dXguIFRoaXMgc2hvdWxkIGJlIGRvbmUgYnkgYQ0KICAgc2VwYXJhdGUgZHJpdmVyIGZvciB0aGUg
-bXV4IGFuZCB0aGUgMiBjb25uZWN0b3JzLg0KDQoyKSBUaGUgbXV4IHNob3VsZCBiZSBpbiBpdHMg
-b3duIG5vZGUsIG5vdCBwYXJ0IG9mIGR3YzMuDQoNCjMpIFdoeSByZWluaXRpYWxpemUgdGhlIGNv
-bnRyb2xsZXIgd2hlbiBvbmx5IHRoZSBwb3J0IGNoYW5nZXMgYW5kIHRoZQ0KICAgcm9sZSBzdGF5
-cyB0aGUgc2FtZT8NCg0KNCkgU3dpdGNoaW5nIGJldHdlZW4gdGhlIDIgcG9ydHMgd2FzIG5ldmVy
-IHRlc3RlZC4gUGxlYXNlIGRvbid0IHN1Ym1pdA0KICAgdW50ZXN0ZWQgcGF0Y2hlcywgZXNwZWNp
-YWxseSBvbmVzIHRoaXMgaW52b2x2ZWQuDQoNCkFsc28sIHBsZWFzZSByZWJhc2Ugb24gR3JlZydz
-IHVzYi10ZXN0aW5nLg0KDQpUaGFua3MsDQpUaGluaA0K
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] net: oa_tc6: unreclaimed TTSC bits wedge TX timestamping and
+  TX_OFF
+- [Medium] net: oa_tc6: per-chunk 14-reg SPI reads on EXST bursts in
+  threaded IRQ
+- [Medium] net: oa_tc6: unsynchronized ERR_PTR publication in
+  oa_tc6_ptp_register()
+- [Medium] net: oa_tc6: race and dangling ptp_clock in
+  oa_tc6_ptp_unregister()
+- [Medium] net: oa_tc6: early return skips INT_MASK0 restore on CONFIG0
+  rollback error
+- [Low] net: oa_tc6: commit message omits dropping waiting TX skb on
+  NETDEV_DOWN
+- [Low] net: oa_tc6: plain writes to ts_cfg_req race with READ_ONCE()
+--
+
+commit d85183b6ea3df633da66405784ad3970e9e38f43
+Author: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+
+net: ethernet: oa_tc6: Support for hardware timestamp
+
+This commit adds hardware timestamping and PTP clock registration support to
+the OPEN Alliance TC6 MAC-PHY framework, including RX/TX timestamp handling,
+ethtool timestamp info and stats helpers, and threaded-IRQ-driven hwtstamp
+configuration.
+
+> A netdevice notifier registered in oa_tc6_init() releases the skbs
+> waiting for a TX timestamp when the interface goes down.
+
+[Severity: Low]
+Does this commit message omit that oa_tc6_netdev_event() also drops any
+queued normal TX skb (waiting_tx_skb) and increments netdev->stats.tx_dropp=
+ed
+on NETDEV_DOWN?
+
+Because tc6->netdev_nb is registered unconditionally in oa_tc6_init(), this
+behavioral change affects all OA TC6 drivers, including those without a PTP
+clock.  It is currently noted only in the v13 changelog below the ---
+separator.
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethe=
+rnet/oa_tc6/oa_tc6_main.c
+> index 341d13c97f91f..3bb274d0f647d 100644
+> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+
+[ ... ]
+
+> +/* Pause new timestamp requests while an off request is pending. */
+> +static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *s=
+kb)
+> +{
+> +	u8 tsc;
+> +
+> +	lockdep_assert_held(&tc6->tx_skb_lock);
+> +
+> +	if (!skb || !(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP))
+> +		return;
+> +
+> +	if (tc6->ts_cfg.tx_type !=3D HWTSTAMP_TX_ON ||
+> +	    (tc6->ts_cfg_req &&
+> +	     tc6->ts_cfg_new.tx_type !=3D HWTSTAMP_TX_ON))
+> +		return;
+> +
+> +	tsc =3D tc6->ttsc_current_id;
+> +	if ((tc6->ttsc_pending | tc6->ttsc_held) &
+> +	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+> +		tc6->tx_hwtstamp_err++;
+> +		return;
+> +	}
+> +
+> +	tc6->ttsc_pending |=3D BIT(tsc - OA_TC6_TTSCA_REG_ID);
+> +	tc6->ttsc_current_id =3D oa_tc6_next_tsc(tsc);
+
+[Severity: Medium]
+As reported by Willem de Bruijn on v13 [1], what frees a capture register
+bit in tc6->ttsc_pending or tc6->ttsc_held if the MAC-PHY never raises its
+STATUS0 TTSCAx event?
+
+On interface down, ndo_stop() (for example lan865x_net_close()) disables the
+PHY and MAC TX before NETDEV_DOWN invokes oa_tc6_netdev_event().  Any
+buffered timestamped frame will never complete on the wire, yet
+oa_tc6_cleanup_tx_tstamp_skbs(tc6, true) latches its bit into tc6->ttsc_held
+with no timeout or reset path.  A MAC TX abort on a half-duplex link can
+similarly leave a bit permanently set in tc6->ttsc_pending.
+
+Because oa_tc6_req_tx_hwtstamp() only checks tc6->ttsc_current_id without
+advancing or probing the other two capture registers, one stuck bit wedges
+all subsequent TX timestamp requests.  It also causes
+oa_tc6_hwtstamp_req_process() to refuse HWTSTAMP_TX_OFF so
+oa_tc6_hwtstamp_set() permanently fails with -ETIMEDOUT, pins unacknowledged
+skbs on tc6->ttsc_skb_list, and leaves a bit stuck in tc6->ttsc_held if
+oa_tc6_cleanup_ongoing_tx_skb() later drops ongoing_tx_skb (which clears
+only tc6->ttsc_pending).
+
+[ ... ]
+
+> @@ -685,15 +952,25 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *t=
+c6)
+> =20
+>  static int oa_tc6_process_extended_status(struct oa_tc6 *tc6)
+>  {
+> +	u32 regs[OA_TC6_STATUS0_TTSC_REG_COUNT];
+> +	bool ts_valid =3D !!tc6->ptp_clock;
+>  	u32 value;
+>  	int ret;
+> =20
+> -	ret =3D oa_tc6_read_register(tc6, OA_TC6_REG_STATUS0, &value);
+> +	/* Only STATUS0 is read without a PTP clock. With a PTP clock, the
+> +	 * registers up to TTSCC_LOW are read in the same transaction. That
+> +	 * is cheaper than a second SPI transaction when a capture is pending,
+> +	 * and costs extra register reads otherwise.
+> +	 */
+> +	ret =3D oa_tc6_read_registers(tc6, OA_TC6_REG_STATUS0, regs,
+> +				    ts_valid ?
+> +				    OA_TC6_STATUS0_TTSC_REG_COUNT : 1);
+
+[Severity: Medium]
+Can this trigger redundant 14-register SPI control reads for every remaining
+chunk in a multi-chunk burst?
+
+oa_tc6_process_spi_data_rx_buf() calls oa_tc6_process_rx_chunk_footer() ->
+oa_tc6_process_extended_status() for each chunk whose already-received
+footer has EXST set.  Because the MAC-PHY keeps EXST set in every remaining
+chunk footer of an in-flight SPI data transfer until STATUS0 is cleared
+afterward, a single TX timestamp capture causes the first matching chunk to
+read 14 registers and clear STATUS0, and every subsequent chunk in the same
+buffer to perform another synchronous 14-register spi_sync() read just to
+see regs[0] =3D=3D 0.
+
+Gating on !!tc6->ptp_clock also incurs the 14-register read on RX buffer
+overflows when TX timestamping is disabled.  Tracking whether STATUS0 was
+already cleared during the current oa_tc6_process_spi_data_rx_buf() pass and
+only reading TTSC registers when TX timestamping is active or pending would
+avoid the redundant SPI traffic.
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c b/drivers/net/ether=
+net/oa_tc6/oa_tc6_ptp.c
+> new file mode 100644
+> index 0000000000000..6b6f2205a0617
+> --- /dev/null
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c
+
+[ ... ]
+
+> +	tc6->ptp_clock =3D ptp_clock_register(info, &tc6->spi->dev);
+> +	if (IS_ERR(tc6->ptp_clock)) {
+> +		ret =3D PTR_ERR(tc6->ptp_clock);
+> +		tc6->ptp_clock =3D NULL;
+> +		dev_err(&tc6->spi->dev, "Registration of %s failed\n",
+> +			info->name);
+> +		return ret;
+> +	}
+
+[Severity: Medium]
+Can this expose a transient ERR_PTR in tc6->ptp_clock to the threaded IRQ
+handler?
+
+oa_tc6_init() requests and wakes the threaded IRQ before returning tc6, so
+the IRQ thread can already be running when oa_tc6_ptp_register() is called:
+
+CPU0                            CPU1 (IRQ thread)
+oa_tc6_init()
+  devm_request_threaded_irq()
+  irq_wake_thread()
+oa_tc6_ptp_register()
+  tc6->ptp_clock =3D ERR_PTR(...)
+                                oa_tc6_process_extended_status()
+                                  ts_valid =3D !!tc6->ptp_clock; <-- true
+  if (IS_ERR(tc6->ptp_clock))
+    tc6->ptp_clock =3D NULL;
+
+Storing the return value of ptp_clock_register() in a local variable,
+checking IS_ERR() before publishing with WRITE_ONCE(), and pairing with
+READ_ONCE() in oa_tc6_process_extended_status() avoids both the transient
+ERR_PTR and the data race.  Documenting that oa_tc6_ptp_register() must be
+called before register_netdev() would also prevent a caller from exposing
+tc6->ptp_clock to oa_tc6_get_ts_info() prematurely.
+
+[ ... ]
+
+> +void oa_tc6_ptp_unregister(struct oa_tc6 *tc6)
+> +{
+> +	if (tc6->ptp_clock) {
+> +		ptp_clock_unregister(tc6->ptp_clock);
+> +		tc6->ptp_clock =3D NULL;
+> +	}
+> +}
+
+[Severity: Medium]
+Does calling ptp_clock_unregister() before clearing tc6->ptp_clock leave a
+dangling pointer visible to the active threaded IRQ handler?
+
+The threaded IRQ stays enabled until oa_tc6_exit() calls disable_irq():
+
+CPU0                           CPU1 (IRQ thread)
+oa_tc6_ptp_unregister()
+  ptp_clock_unregister(...)
+                               oa_tc6_process_extended_status()
+                                 ts_valid =3D !!tc6->ptp_clock;
+                                   <-- dangling pointer / data race
+  tc6->ptp_clock =3D NULL;
+oa_tc6_exit()
+  disable_irq(...)
+
+Detaching tc6->ptp_clock into a local variable and clearing it with
+WRITE_ONCE(tc6->ptp_clock, NULL) before calling ptp_clock_unregister()
+avoids the data race and dangling pointer window.  Documenting the required
+teardown ordering relative to unregister_netdev() would also prevent
+oa_tc6_get_ts_info() from calling ptp_clock_index() on a freed clock.
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/et=
+hernet/oa_tc6/oa_tc6_tstamp.c
+> new file mode 100644
+> index 0000000000000..8ad9767df87e1
+> --- /dev/null
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
+
+[ ... ]
+
+> +	ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
+> +	if (!ret) {
+> +		ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
+> +		if (!ret) {
+> +			spin_lock_bh(&tc6->tx_skb_lock);
+> +			tc6->ts_cfg =3D *ts_cfg;
+> +			spin_unlock_bh(&tc6->tx_skb_lock);
+> +
+> +			return 0;
+> +		}
+> +
+> +		dev_err(&tc6->spi->dev, "Failed to write CONFIG0\n");
+> +
+> +		cfg0 =3D regs[OA_TC6_CFG0_VAL_OFFSET];
+> +		restore_ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0,
+> +						    cfg0);
+> +		if (restore_ret) {
+> +			dev_err(&tc6->spi->dev,
+> +				"Failed to restore CONFIG0: %d\n",
+> +				restore_ret);
+> +			return ret;
+> +		}
+> +	} else {
+> +		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0\n");
+> +	}
+> +
+> +	irqm =3D regs[OA_TC6_IRQM_VAL_OFFSET];
+> +	restore_ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0,
+> +					    irqm);
+
+[Severity: Medium]
+Does this early return skip restoring OA_TC6_REG_INT_MASK0 when the CONFIG0
+restore fails?
+
+OA_TC6_REG_INT_MASK0 was already modified before the CONFIG0 write failed,
+so returning here leaves the hardware TTSC interrupt mask out of sync with
+tc6->ts_cfg.  Dropping the early return lets it fall through to attempt the
+INT_MASK0 restore as well.
+
+[ ... ]
+
+> +	tc6->ts_cfg_new =3D *ts_cfg;
+> +	tc6->ts_cfg_req =3D true;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +	irq_wake_thread(tc6->spi->irq, tc6);
+> +
+> +	if (!wait_for_completion_timeout(&tc6->ts_cfg_done, wait)) {
+> +		spin_lock_bh(&tc6->tx_skb_lock);
+> +		if (tc6->ts_cfg_req) {
+> +			tc6->ts_cfg_req =3D false;
+
+[Severity: Low]
+Should the writes to tc6->ts_cfg_req use WRITE_ONCE()?
+
+oa_tc6_hwtstamp_req_process() reads tc6->ts_cfg_req locklessly via
+READ_ONCE(), so plain stores under tc6->tx_skb_lock here (and in
+oa_tc6_hwtstamp_req_process() and oa_tc6_hwtstamp_req_abort()) are a data
+race under KCSAN.
+
+[1] https://lore.kernel.org/r/willemb.175d27d088f61@google.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-s2500-mac-=
+phy-support-v14-0-75475944266b@onsemi.com?part=3D7
