@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355804;
-	b=vqz0M53RzyliUkjv1GjSAnWXZQQSVjQkO443xuWVM+cvOA8P8B674PJbsJzVizMjq3yU
-	 jJHfDEo48cmgjLncQRkxhA2k2A3Y3Cw/TYgn1yFODL6+PcWs3nB0VnLKQkOnMdyUr1tHF
-	 jNn0f5JVKqSLZLkFcFTwpDNXC8cLvdAnbQAbBOYpuEt3BNpxe/ItGcoh6UZXYIqy0pWiT
-	 LSmj2oRF/mwsEUioywFQzZLMO5F3EinTM8csrgRDzRFhC8DdFZbVhNT97UmcUy7mtSF7O
-	 kb8qhu+eFdSZcywLhkARY39a/tIQ714sSgMiCnaOebKJrkzndP0DSXqwt/4leOP8/hg==
+	t=1797355899;
+	b=4DrBqlxKDO2kCZWDZ2fjHganGqzRUJ8rq1ddJhJw00JG6qtiJphCIvycnl34tvexItTS
+	 jDX/JB1jTTv+kYVNxWs26CDt96HL1PkKTjj+etSC8dBSIKAKli1LjV+ukroYUXwVnLWSE
+	 +whgFrYWJyk5sOGWiEUYshbaGApOpEoktnzcsjMZ107lp/uiZXymHXuqiTUxjiz7dzOpr
+	 ooI2PDXz1nQOx9aG3bUilD+JtL6EOOPe0P+j+agRdETTVEVR/bElhJBNgqZS7t8OjlW+E
+	 u+JrF8kyQkQ+dDQ7246HenRcQ7SSY2mm2exjSiM9YncHpmNkatVI4QLJW0PDDWcRVYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355899;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VwL54Yc5XPZWLKjHtp4wv811HRmiWGxeyQv8BHCMuTY=;
-	b=kiDBqWgc3XjwjeStpB/Ddu8cgoWinx1AMWw3sJTTEDcBGEPr0y3TzDcMOou4hfpsnMwf
-	 jLTpnIXFiXt6l9pm1UfMV7NOOIBf+NOTnsnUrokIuT63GMgvMD4Gs9blHRt3zayghMuuo
-	 JZIA6ALCmF5nTbog1bOi12C3rfVF6VwZVkW6ezteazPXze8KyGqpzsNRfysWhxLivgNBG
-	 xACGfy9+/2IfaSnqGLgn+Np6cZX+sCg2QjTlRv7u2Q7BwVmgeLQHMzKLo7LFbB4ntxKLt
-	 n+J9WutxhZawVklZRCqCLJn/uv8dz19ym00/W7IyTSbsJt5UwRLMr7hac9OoEbJ40gg==
+	bh=yHgQUWQlbqOx/9JuaPE2hWjKGyrX34F4AShtLxeXjxU=;
+	b=VYKDwIuDrnWxOZq13i/a1keofip8y/oEFtjuY+jC9DTu+ywT1xvwZgrCjTu2u9Vi1fnY
+	 zBF87+304TKWwANU17FjhgjeQf2MWXjd6gu/5fCvULUvsd7VfPYcwM9UgqfL/3dHTWuMz
+	 nEGLrf+oMOf0uTWs7GHP+UU93Nv6bptLXios8WyUJasfE7Uwjo4RN4PT+j1FTQdFwdvsV
+	 migXd11f1SFG4VzDjVlEHUP8o9Sv/Ur7om35KIcy7BZMm8D6g2vokHmRTiumvE938hdcE
+	 ZyCG8A84/w0FzQ/nh2+GFmOJTHMRG4brUa4XnulYC+weRT5D9p880vV385Ozg0+jCVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AC44yMAX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuxZjShl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DED606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF26606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AC44yMAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA321F0156A;
-	Tue, 15 Dec 2026 17:30:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuxZjShl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BFFE1F01564;
+	Tue, 15 Dec 2026 17:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355803;
-	bh=VwL54Yc5XPZWLKjHtp4wv811HRmiWGxeyQv8BHCMuTY=;
+	s=k20260515; t=1797355899;
+	bh=yHgQUWQlbqOx/9JuaPE2hWjKGyrX34F4AShtLxeXjxU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AC44yMAXARHeHy+chhOQvVYkI33MS4nrnPFkHybEAjbPsFWSW8YGKabfjaIOT/t4u
-	 buMlcu+MwV+YpMRg/QmMsO+Wnks+w7cauceNfWKRx5xTVxRuqS6ndtdAhnr60VWOcD
-	 Z8eiERDIc7HxBC9dRHlDMdw6KyIUDbRYIUd2QVyf40vG9omOTeqiEiF98hUFv/pvhW
-	 Ijgas963Hc6JIooEFXyPXb3grTt3PotDtQTDv5AskjgTltWAqvIN/NtgPaANX7IS6T
-	 W1k3yf00pZnj6St++vl8fXOBiTNDzWxj+P+Id2Vz/3Wvzo+srmyGGrLVpNoV5iE/c/
-	 CbwfV1OBlw03Q==
-Message-ID: <sashiko-outbox-271162@kernel.org>
+	b=OuxZjShlSQnt93XVRj5iUc75b3WwMBs+nTZNr/ZS4kfYTLRnRmHeB73PnqO49DMCd
+	 87HHzkN+ZK4DEg+kjQUxhPLdqyoxFzdVqUjxxvt8Wg/q7uZ9v97xB8WyaDAlKzuoXV
+	 TI6namtVR8l+/eeRDto3Tnh8j5vExzWCeiupHSMkFQic1HXbYPetyIx/D+R75LiZh1
+	 z4G6O85rr1/q7gxcyXd7IV516O3nnIz+NJIgO7GIOsNUV22HsOxoUEj5ZXiLleBXZo
+	 bDmzrbLoUIkDKdolfxQAg3aK1eLhW5j2jk4daCLWj3Fw0e65UG21qbI9RlSlD4A93O
+	 M6ibewc3nkqFg==
+Message-ID: <sashiko-outbox-271165@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/14] dt-bindings: phy: qcom,ipq806x-usb-phy-ss: add
- MSM8974 SS PHY
+Subject: Re: [PATCH v2 01/14] dt-bindings: phy: qcom,ipq806x-usb-phy-hs:
+ document the MSM8974 HS PHY
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261215-msm8974-usb3-v2-2-355309fd8af2@oss.qualcomm.com>
+In-Reply-To: <20261215-msm8974-usb3-v2-1-355309fd8af2@oss.qualcomm.com>
 References: <20261215-msm8974-usb3-v2-0-355309fd8af2@oss.qualcomm.com>
- <20261215-msm8974-usb3-v2-2-355309fd8af2@oss.qualcomm.com>
+ <20261215-msm8974-usb3-v2-1-355309fd8af2@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,50 +61,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:30:02 +0000
+Date: Tue, 15 Dec 2026 17:31:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: phy: omit resets for MSM8974 GCC_USB3_PHY_BCR
+- [Medium] dt-bindings: phy: qcom,msm8974-usb-phy-hs omits regulator
+  supply properties
 --
 
-commit 1dbded577f9a9b1dc703061534c6519cd82184e7
+commit 71a4de473038da14c66a781725b96f798b060603
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: phy: qcom,ipq806x-usb-phy-ss: add MSM8974 SS PHY
+dt-bindings: phy: qcom,ipq806x-usb-phy-hs: document the MSM8974 HS PHY
 
-This commit adds the qcom,msm8974-usb-phy-ss compatible string to the
-IPQ806x USB SuperSpeed PHY devicetree binding.
+This commit adds the qcom,msm8974-usb-phy-hs compatible to the
+qcom,ipq806x-usb-phy-hs Devicetree binding schema and updates the title.
 
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-s=
-s.yaml b/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-ss.yaml
-> index 6cf5c6c06072c..67f86521c5806 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-ss.yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-ss.yaml
+> diff --git a/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-h=
+s.yaml b/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-hs.yaml
+> index 35296c588e783..de6f94997d5e2 100644
+> --- a/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-hs.yaml
+> +++ b/Documentation/devicetree/bindings/phy/qcom,ipq806x-usb-phy-hs.yaml
+
+[ ... ]
+
 > @@ -16,7 +16,9 @@ description:
 > =20
 >  properties:
 >    compatible:
-> -    const: qcom,ipq806x-usb-phy-ss
+> -    const: qcom,ipq806x-usb-phy-hs
 > +    enum:
-> +      - qcom,ipq806x-usb-phy-ss
-> +      - qcom,msm8974-usb-phy-ss
+> +      - qcom,ipq806x-usb-phy-hs
+> +      - qcom,msm8974-usb-phy-hs
+> =20
+>    "#phy-cells":
+>      const: 0
 
-[Severity: Low]
-Should this binding also define a resets property for qcom,msm8974-usb-phy-=
-ss?
+[Severity: Medium]
+Should qcom,msm8974-usb-phy-hs also allow regulator supply properties for
+the MSM8974 analog USB PHY rails?
 
-MSM8974 GCC provides a dedicated GCC_USB3_PHY_BCR reset alongside
-GCC_USB_30_BCR (in gcc_msm8974_resets and
-include/dt-bindings/reset/qcom,gcc-msm8974.h).  The DWC3 controller binding
-(Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml) only allows a
-single reset, which is used for GCC_USB_30_BCR.
+This schema has additionalProperties: false and no *-supply properties,
+since IPQ806x uses fixed USB PHY rails.  On MSM8974, the analog rails
+(1.8V l6 and 3.075V l24) are software-managed PMIC regulators, and boards
+like qcom-msm8974-samsung-hlte.dts do not mark them always-on or boot-on.
 
-Because this schema enforces additionalProperties: false, MSM8974 devicetre=
-es
-cannot describe GCC_USB3_PHY_BCR on the SS PHY node without failing
-dtbs_check.
+Without supply properties in the binding, MSM8974 device trees cannot
+describe these rails without failing dtbs_check, so the DWC3 HS PHY can be
+left unpowered or turned off by regulator_init_complete() unless another
+consumer holds them on.
+
+Allowing the analog supply properties for qcom,msm8974-usb-phy-hs, similar
+to qcom,usb-hs-28nm.yaml, would let MSM8974 boards describe these rails.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8974-us=
-b3-v2-0-355309fd8af2@oss.qualcomm.com?part=3D2
+b3-v2-0-355309fd8af2@oss.qualcomm.com?part=3D1
