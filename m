@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346346;
-	b=q2eRUgb+5AI9mO+UKjxLy5S0EZKHiK7SaKUK6mI5uVWZZtQ6xFf6SMtPkHEHYaiYU6Z+
-	 uPIej+2Vt8VQ04n6EVctFwWIUmKF/2CnoOKFCWXPOPZRXyBjSO6FupeuTpYhr9zXTXb+j
-	 S2V01Jjhw5DggfJI4FCVVDe5vnkK3jVH3q92iAKPr5lp8J63NmFVlooy57grdWSCsCP/1
-	 5c1mDco+A12jD2C2X+kTRZ5CL+74u5Pws2n+rlnE9+CsJqnWD0XFjM7r8xjM0eHTBu9p2
-	 kRrUGBltAUzUhV90wp7lq090fLHELZUW+wHlwWJHm/fIsmWyPCOMxNgQ826fJ9SERtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346346;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Oo7DSP0B5toX1ZyyJG63RPnjZ3JOZvk95eYrEBzIoTk=;
-	b=0DKbALviPCJdnhr4gGvVLotsX1Uh3cNSGm8GK4ipiANu24i1EclXJsYecBFuMblW9aRy
-	 hnVqb1zj5RIuKPc2yMfLEtfEHEacCYTBW+xxJkALBCiI5oTBJF5xc1Tp5aqtW+p7prUpi
-	 8XgHK1OUrakRzxNWeAigOj0pV0r1B1Y5ocUvKBAbc72Mue0OtMVtNgkMbSzO1J48uzb5s
-	 09Se5uIejTNlDxTxv0jXGGUEydut57F3ak1c8C7vAPJrOw/8HfwTZPvRCYcZR2Yy4MTJU
-	 /exScWrneIqj5TsOGXiY/rOgCGc6/a0y0f0hsY9aN4Vg0mlgy2bVxynTDT5Z19qCXAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="bSSIqgG/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.52
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012052.outbound.protection.outlook.com [52.101.66.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797346383;
+	b=JSLlEi73Qf8xd3WICadFwlQ+szvfS6EQOCDYZJQQvzgt4mCnVHqa3K9HbvHOUdMzIhmK
+	 zd3xn+n/O1ZvEK1y52UzEeeU/0rtsA0qeSFmELEoJ0R5DWoSTWptV0khJJC7oYsODfDDE
+	 f9cy/Ap+Z1xPISozwG7g0MocEKWUgmxoMI6s40PjpK7UBStD7ylVU+1pyQ+RjA4JZ7qzF
+	 osUzD+fI6zAzlCyu/XCqfSXmEmwpYiCrsfP5y18hAD0MkYRz1x6LUd1DlgZf1jcJWIqNc
+	 ycQD5eXq3Ia58BjEfp8PXSOBf4pJhem3+/5DwANMVnVRbl8i1cGvuXwSSQ6dFJVsj5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346383;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sXaBLpDZavyJPj9gQd1WVkvtscwqGG43s5m093wCvVA=;
+	b=CoQuRdHrg/MiAhF2B7ickIWIRvZsbHVKs8i42xxRT9FVkmFV/h7FWC409IxEw3F7bt07
+	 YBWrLxYdZg9vAtwsO44XfqpAFyIST9+c5AxuDZkDVALO/D7dALJgV8hwEMlHOfDvc2ee8
+	 rP/nFlfKXohBjZYU+BmFoUwJxd3+4DsTkW8y/orAL7rAKlITlrPDa8GSLQcwJuAwsy9Ox
+	 NlThll1i1Yxq+E/LA31QddBrYn6BSxd7K35a8s/NmLezOgAKEsCROmZUYAr9bPptCOXWr
+	 vTt0XbKy4XTGLHnV+ydO5kDaGLeffkNMWpwvC2t8i/xbHF+c8WbyT+kxtKT2+u9K4tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfWlqobm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAAA606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAAA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8FE606A31D;
+	Tue, 15 Dec 2026 14:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=bSSIqgG/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M9nMWmU+si3Zu0lPig3/FM8+cCXFp82x1oWNDX7DqpyKJMFxBR1z5v+CsmCf/4DCi2+RTi0gtsEHIX5IWuw58p7sXyv4iqe01g96A2fx7lJaEFByGxNq6NZ4slfl0RRlzSlCr4QseH0Xc4y5vFrhyNEjhejrWzpFsOd+/OAnSv2UGQjSM/L1KfCoL9hKH9GgyQaNtPi3wgxMaGDwVw5H830gixWQ++0Ie/VGZb7S1Id62ZXGhht3WSNtQq1cPX4PM01abCXHE1kOPcFIaLMUBwBJ5jeWgCPYpaijSwoD4ghpLVPqzvSKzCL6sTcttCrb8wNQmXwwV7y7WfC6A/aebA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Oo7DSP0B5toX1ZyyJG63RPnjZ3JOZvk95eYrEBzIoTk=;
- b=fYwAzLLXUjRBttNscunjuuWt6dYwp0du0eNbmUDNbi0Ny3EBn3lBRADFaxgJ+9Wq3fdQUJr6q97ALnwRoMl/reQcbgVCGFOk3I/AymbcDsuf5zIlNwRhU7LOPI3P/2HDEeB33V37qa5OTozKgPcmOuxf9ao3bYGXC+PRTvUsxjdEtTR+5PdeLhPRZgB7k4LK5xWVJQmi0/OzBtMx9zjxwYPkcL6wfBPKA5NxKR5G/ggChyvRX8BD82RpkNbamDJ3H4N6QGgkmMdw5q2lhbnT78W0J3Vv1jXUxh/6ZJv2FO1/aTpt+nhTPfk6S0cL/yxGWEjdCudg/xee9sPoLlqi0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Oo7DSP0B5toX1ZyyJG63RPnjZ3JOZvk95eYrEBzIoTk=;
- b=bSSIqgG/WK9of9OXcr0Mh4YdIaTQOw8Vq5KmC9HEXzFva0fyR1PgeG5G0R5abKEOQjOdfP5UJuXzlZi2hr29ZbpgFi4QLSPqy6ALneA4oHui3RhsQA1cT0XLaeWf29LtdGSCiBG8sHN0T4DqoxFJ170Rb3MC5mfzcOKC9JuvM/PRZfXf65MKgl278SSNQN59ADUcUH8abQr1f+SL3MwI8YXNuNMqKYedSzektN7/hscvKnDlimgIaoOd/f0IjOfVjIPezgf21XnA40AVFRrLvhbV9uUU+RBF1A1yr1zAzZg3fw1XJPU2NM6G88sYTu5YFOljNXxeXmVuhoSKO7EHGQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VE1PR04MB7311.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 14:52:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 14:52:21 +0000
-Date: Tue, 15 Dec 2026 08:52:14 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Marek Vasut <marex@nabladev.com>
-Cc: linux-arm-kernel@lists.infradead.org, Fedor Ross <fedor.ross@ifm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: Re: [PATCH] arm64: dts: imx8mn: Increase KSZ8794 RGMII TXC DSE on
- ifm VHIP4 EvalBoard
-Message-ID: <ayFUHj_b-iigrYSF@SMW015318>
-References: <20261215144632.172160-1-marex@nabladev.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215144632.172160-1-marex@nabladev.com>
-X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfWlqobm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6CAD1F00936;
+	Tue, 15 Dec 2026 14:53:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346383;
+	bh=sXaBLpDZavyJPj9gQd1WVkvtscwqGG43s5m093wCvVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QfWlqobmv3BBzJtaHPBRYgv4wNAN1Tg8tGSWAOCyy1Gqvt36+9LbUWl13kLLc+zYj
+	 ipZ4t8o5SmLUw6QmMEDRg8Jt8QLv93nn9XMAF6Kb7+4a/EI3w0hW4Qq9n2otWByx0Q
+	 OfqzpANH9aAWX+A6xpOj6PdKWoO2lLtPuYyhbieZVKvZTizO5AATvznLpLiMtrZqwO
+	 EYpB8CiOuyeZdkRQJP/orUHUxvmoo4+Y4C4dWziwriXSywtQipFPLkiRIigOnxqE8w
+	 IM+kqj4FhP4ENAzboTAQAxtFHCvzjG0UOgQNV9QL1O5ZdAguIOS5pMDRzmow87+ebl
+	 2r8DQnPDWD/xQ==
+Message-ID: <sashiko-outbox-270884@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/3] arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock
+ to PWM controller nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr>
+References: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
+ <20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,107 +61,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VE1PR04MB7311:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0d632743-ac1c-4a76-8115-8368ac0ce389
-request-id: ed7de959-ac21-4070-2279-08df5abb05bd
-X-MS-Office365-Filtering-Correlation-Id: ed7de959-ac21-4070-2279-08df5abb05bd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|19092799006|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NjobFq54llbEWYAwyetplQQULKJrHDTNXZXDJaK7dqycH3p1pbJqHeXtm1VzdylYDduOtZR34r+u7ordR/p2FoowQ4maeoAkVwMbJp2l7HGo5cWCgcxt/2sXSMmVY5/du9UbDNGmZVEfag1STT1XPMfhzgHD5vBGAvSx3ifLQcqTF2SUpCAvm+wqn67KmNJIFrFw/g50BxcOIgGfHCdJ2s/4+ztpK/SnfJZk0leu6TdNvMxp4JNNAWKxoxfRioCkLtdx37BUPT3/IMzAjA2nhZvkKCWkcOmjEf9Qb7oAtg21tsAobZGHiNlfhusJLb3lXAZjRLa8cGVRBM+owdzX1sm9LHDj/MKvGHuJtNaq6GcXg5+2GU92BJ209wFhMhLhuB6kiEpeVdDW8S1CsRI/09HxG9qbUZ+XcelfOp4q6Noyv1eJlrZjt/x5NLuv3eGfeVMYeW6BJgUtFOy3yaE95mRElsgaw0vdydH2hb0mF6uxw2QT8H2ruh9DOBro8RzrXukDG60WC8z3yP1anEprVRuk6Pg2MGBa2dycsuiqSgH1qNYMigGdtA61tP9tAE19ExqhitwKyxU57910xonqFt7VBIA1S284l+l1GFdKRUuqHYILcCfBQW/5nZsLBJyHsad0UKx6+42OPB7UgcJILZnHLcz/0J2d4H4gTadPDlw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?PjRar0JhV9UNiTeROGBY73sw+gPC0/ROleWShNeoxrUr9ckPZE0bdt9yDcQ/?=
- =?us-ascii?Q?O4l4G28bYvCnV6nv0vviZLvy1yAOW/e73xdramyuBb3d2XVz55txKw8294J8?=
- =?us-ascii?Q?Ttk807ZcY7S2sfXp+oEiC8cQPrNCtWreXAWJw5LiXdYH7HI3fQ1kehVl3LV4?=
- =?us-ascii?Q?WEEy/ExTQFr5oA3+EkIHErjoyGqFlB2AQJRUtD6SNzNdF4BVcUkbHIA0gp5o?=
- =?us-ascii?Q?yc6gLc8RQo3XHoGGJNZQxppG9sWAt+PFulnXb3Qk6WV6eE4nSb4uD0eOEAVG?=
- =?us-ascii?Q?xYtiGUe8fg9401BS2nvDeNqXSrhpAi44yqee+mlHLRA0NAOaFae6bAd1/UEz?=
- =?us-ascii?Q?NLL3x4H+aUNXPKe3I4scchTcVI/xZlkWK5vo6Ncj0v8B6kJyis9XtLFloc5R?=
- =?us-ascii?Q?tTJdPD8xFUhqzlCa2ReTO3gmvSLptDJfeQGm04qwTnxCih9smmxsOggBdzze?=
- =?us-ascii?Q?CFie/nnrCKE/T48PYZhXlOhjEySVLRkImdrK/E8keIdG6vvkByfwwdGiUE2o?=
- =?us-ascii?Q?XG/ETHSvlsWlJAEqfyaJ+eB56TDCTH/pNU0mnnGmQl8L+gLtaUHDL+TPJbYS?=
- =?us-ascii?Q?4hm9VI5EGJr+QQ6wmYhNs032MeRtxsg2AiEQ9n14tLnOUlbAfK9WtBz23f2n?=
- =?us-ascii?Q?eG5nrzG9WlzX7nvIszgUJIvpTiSgpdeuIePry78CJWBsQQQTUMYwpH0jLexO?=
- =?us-ascii?Q?MEQeC4RNk5cV3iN3skOudCWcICDM5u8pbQvxl+IX16WwwgVtX1It9vMa9hMA?=
- =?us-ascii?Q?iqXZRF66uzhFJfsQ8pluDAbM6LVfKzKF1S5lCaxVWguLlsbn2jxQVNfo6I5u?=
- =?us-ascii?Q?7ETlsA0YXoaTntbpgIHLwU8Vk+rPtsIGaRUYIFMGxHTIJsA/P/ATXviEeXAK?=
- =?us-ascii?Q?UxevZ7/ow+pCdvwbgmyGIh8zjGVurcEDoKFOsK+393sHfFovIh5AERItd3A3?=
- =?us-ascii?Q?bx9nRD/gUVpNPBQhkidkLofiZzgQthZQlIRJgsCPZ/gWf6qdrpgwxhp9oJNH?=
- =?us-ascii?Q?HafoEJGFFJza0z3kbqq9gZZ35kF/s/RYVeSW39P38KYwGsu7iiLQMGs461uK?=
- =?us-ascii?Q?Z0yWS8wTvVNgAYv/QiPgF/gE+mqz4XATydjxPQCQMLWPCTn3CSyclWXSbC6v?=
- =?us-ascii?Q?DO2wmWBzNLGauzsSdVG5PJic3uNXuNj1m22un4lqI+BAxquvBuuUfapn+pwW?=
- =?us-ascii?Q?6mB/n45o5TYC9FTKumOuPIwRjTn1NhcRDxY7VAjqI2jgrUjmTSRrBZyruBaE?=
- =?us-ascii?Q?u1PIny7wPPEbMmjb7LuuSoF7JJ7m40IMvg4qzb1kGfRxr1s5JuEbU1xDRUxd?=
- =?us-ascii?Q?UWrOLj5+1XsXCS0gznbj+I/o1EQfZh/VwvFJagQFrRNdlJYsQRSqVIHT2O8L?=
- =?us-ascii?Q?jnDyyLvnUkIjpTBm1aN85iae7ySEYmQI8XpN3Rj+X/jZhBMZduIVuio8a2hB?=
- =?us-ascii?Q?iA8YONkJePLDKDSfVo7WXe6kBsVPtvpbSJipV6IO1ukv+Qbxa/qTx9lDrYjy?=
- =?us-ascii?Q?6/uLW7VztLlIqtN06i1qXUkaQLzkBvmnsI60UOI2TxwAoK8Ebjj6HNz0gRUT?=
- =?us-ascii?Q?jJOUZ05sU9bzU8vAyvZTxpnEm41arw3NM/I1PGUsoQR89kOpagr8LpkKsScM?=
- =?us-ascii?Q?YXNQOLKfOOi8ceHKxHGejsh0riKDq1jSm/Vn4vYDZQY5PMu7+DA5fm8G2jp9?=
- =?us-ascii?Q?hFkdKlAkE9vJ2Cp7IWBxdjKenfFj1Dr+xCL46riRzGqsPBnqwkmbe1Y1gXZD?=
- =?us-ascii?Q?Q6c3W7MSJc8gQtPjnks6jYodSKEEvpwrfJSvL8bFhuqXHS89B3X1?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed7de959-ac21-4070-2279-08df5abb05bd
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:52:21.3776
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lCOIoalxKsbrYf/hXW7tPOYnxBlKyMgfX7lJf4LjjNtvjsXULbg/zXURCDilYn5sWa159XbfUouyc/nd+eZeyedQSxYuvLvUAprZOgkOg9TzYF1F07vpPd2AmHKW/Nf1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR04MB7311
+Date: Tue, 15 Dec 2026 14:53:02 +0000
 
-On Tue, Dec 15, 2026 at 03:46:16PM +0100, Marek Vasut wrote:
-> The drive strength on the TXC pad was set to the lowest value possible.
-> This was a workaround for U-Boot. Because of the missing driver in U-Boot
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: amlogic: third PWM clock breaks pwm-meson without
+  driver update
+--
 
-Does this dts shared with uboot?
+commit 8722c578d35a6798dc3bdaee5afe819ecd75de8e
+Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Frank
-> it was not possible to add reasonable clock delays, which could lead to
-> non functional Ethernet. This workaround is not needed in Linux because
-> there is a suitable driver for the KSZ8794 PHY. Set back DSE on TXC to
-> the default value.
->
-> Fixes: 5eb7405db99b ("arm64: dts: imx8mn: Add ifm VHIP4 EvalBoard v1 and v2")
-> Reported-by: Fedor Ross <fedor.ross@ifm.com>
-> Signed-off-by: Marek Vasut <marex@nabladev.com>
-> ---
-> Cc: Conor Dooley <conor+dt@kernel.org>
-> Cc: Fabio Estevam <festevam@gmail.com>
-> Cc: Frank Li <Frank.Li@nxp.com>
-> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> Cc: devicetree@vger.kernel.org
-> Cc: imx@lists.linux.dev
-> Cc: linux-arm-kernel@lists.infradead.org
-> ---
->  .../dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi    | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
-> index c1a98ec2f4382..3ff939afa63f3 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
-> @@ -81,7 +81,7 @@ MX8MN_IOMUXC_ENET_RD3_ENET1_RGMII_RD3		0x96
->  			MX8MN_IOMUXC_ENET_RD2_ENET1_RGMII_RD2		0x96
->  			MX8MN_IOMUXC_ENET_RD1_ENET1_RGMII_RD1		0x96
->  			MX8MN_IOMUXC_ENET_RD0_ENET1_RGMII_RD0		0x96
-> -			MX8MN_IOMUXC_ENET_TXC_ENET1_RGMII_TXC		0x10
-> +			MX8MN_IOMUXC_ENET_TXC_ENET1_RGMII_TXC		0x16
->  			MX8MN_IOMUXC_ENET_RXC_ENET1_RGMII_RXC		0x96
->  			MX8MN_IOMUXC_ENET_RX_CTL_ENET1_RGMII_RX_CTL	0x96
->  			MX8MN_IOMUXC_ENET_TX_CTL_ENET1_RGMII_TX_CTL	0x16
-> --
-> 2.53.0
->
->
+arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes
+
+This commit adds the peripheral bus clock as a third entry in clocks and
+adds clock-names ("channel-a", "channel-b", "bus") to the PWM controller
+nodes in the Amlogic A1, C3, S4, and T7 device trees.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/=
+dts/amlogic/meson-s4.dtsi
+> index a0b47c505ab53..8f6bc50ad25cb 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
+
+[ ... ]
+
+> @@ -721,7 +729,9 @@ pwm_ij: pwm@60000 {
+>  				compatible =3D "amlogic,meson-s4-pwm";
+>  				reg =3D <0x0 0x60000 0x0 0x24>;
+>  				clocks =3D <&clkc_periphs CLKID_PWM_I>,
+> -					 <&clkc_periphs CLKID_PWM_J>;
+> +					 <&clkc_periphs CLKID_PWM_J>,
+> +					 <&clkc_periphs CLKID_PWM_IJ>;
+> +				clock-names =3D "channel-a", "channel-b", "bus";
+>  				#pwm-cells =3D <3>;
+>  				status =3D "disabled";
+>  			};
+
+[Severity: Medium]
+Does adding a third clock to the A1, C3, S4, and T7 PWM nodes break
+meson_pwm_probe() on kernels without the companion driver change?
+
+Since 6da6d8beb27e ("pwm: meson: Use bulk API for per-channel clocks"),
+meson_pwm_init_channels_per_channel_clk() calls devm_clk_bulk_get_all() and
+fails probe with -EINVAL when the clock count differs from chip->npwm (2):
+
+drivers/pwm/pwm-meson.c:meson_pwm_init_channels_per_channel_clk() {
+    ...
+	if (num !=3D chip->npwm)
+		return dev_err_probe(dev, -EINVAL,
+				     "expected %u clocks, got %d\n",
+				     chip->npwm, num);
+    ...
+}
+
+Because arch/arm64/boot/dts/amlogic/ changes normally merge separately from
+drivers/pwm/, applying this patch without commit "pwm: meson: Add optional
+bus clock for S4 PWM" already present causes all 22 modified PWM nodes to
+fail probe, breaking consumers like the always-on vddcpu pwm-regulator.
+
+Should this DTS update be deferred until the driver change is in a released
+kernel, or have the cross-tree dependency documented in the commit message?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-add-t7-sys=
+-pwm-clk-v6-0-1424cd414ba5@aliel.fr?part=3D3
