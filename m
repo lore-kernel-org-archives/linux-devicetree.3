@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360919;
-	b=xNnAY63aBOk1gOJUNuRzZVBVtBLgUNCZfu1Mz2u0ekeV+ekW6EnM25U0HD0DMb0AYYk7
-	 ixWOr8SO+AORbH1p+9H4/1bPNECv7LAXCsQv/vMnzb/TgNnlcjYSmBbGw3JL3o9SpeusB
-	 Qok19/1eUA+Mu82702DCrBrBmtN8Gl/TluZ/GPpMSeClukwAqHLcPb4Ncev1k/koSEtpD
-	 9RUYPVzJC/ewKqPQEI5wZR4euSDbkU49lqBDB6SNf3iicT+qow5I6w4sNyQnVpZAc+3/h
-	 HYx7c+iWcvAsMii83EDQiqD9zG14sdaqZ9Bj4moNREhe4dWnUSEQMH0sYLWxSkyoU4Q==
+	t=1797360999;
+	b=X2KNwQw37xB0MaOeohx8jm6oc/8W5+ba1BI3R3YqU9EdTz+k8DveEyUYB0CzXDDA3MNq
+	 dMZ5ViMdwGqGuZA1qdGrJKVd4GN3VkyybIMD9d1R6qAKS6edmJZvpkc7BieXWQ32tUSX7
+	 ws8Pvg9YXgGdzU/cnlr1uJCpqBTRSV8GZtGwta8WOw22Kzp5YPnfQfQt/elqxESyxB0iq
+	 RhFVmQDDSVBQhrmohIV1CPFurBf9I1KE/QOUP7+01WVBclAqPy4aAows+TwBJhyX3otLm
+	 dafWw4GjPUz2gL0XcFSEs/kLgpZgAgmEiL2JucmKECpc5pzyfouDVggFsU9SyAhVGmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360999;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PnbkQ6xE8qFC3cIJv1OhHRmfsOkBPNFFsgK7XsO2IiY=;
-	b=UucbsiNpLs7K0p61MDvGoV50/RDgn2r6Rfvgx7PZQk5GViFTaQTNCeXU8OFBRk52+M9n
-	 OF50G2GHqfOkHgEsEyge/Eq1QdzsJThLvSlG7CKsjhqSnGMSMpfTdwb1WLq9Ca4l6NKqU
-	 FLY2Dwqck364ySJRGRIqbgPMwGyaDmUxZTlLnIcdK9UoE/6o5gHnEohVXj2lEXOX6kC43
-	 Es6iIcV6svDrSKdaVFPZTJWcg1g7KtiBYZpw7CE65JdE60mp0dnFYyWbiPCJfJPIb6yWh
-	 1BA1/f4Qfd393Kr2/ehQruF7HmHO7f6okhVO5ngw+geshJbbvnjvM1QDHRc46UvtYPg==
+	bh=5+HktItFYLjoLXrsCFtRHZsZB7FOHZ4V+5+0J0hOn30=;
+	b=esOQ3f8JuQvYmh30b6Nz+bTrHvzDbQciyhL89kMYA9Kajq7rKbaBSLXZ6uXpuz5c7fR9
+	 1v672LYscNRrqBEKwrTGjpPSFwd5UUWoUnkohjGPf9MfhmFNhU9wB90UUKBoqbCPMpVXz
+	 XU1tomsg6kJtKwi9TtuNzAD8rqSUkQMpkyyXdbh4tfcaTytKFWs45ZoA5169oXHW/QBe1
+	 x3Z+fWablk1zGrYEFl5qQtLYazsSv/WSmmUamxeXI3miUeRmMlUvYxdb9RmVUXUGuv7YA
+	 8k90HfBRFluO6bycxdD8dpVGApJmm/h0L22A/xnWmQGwK8wY3NG+zDJ625Zvi8SfJTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYs8NLo4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXYcqJrk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C161D606A680;
-	Tue, 15 Dec 2026 18:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B33A606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 18:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYs8NLo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69AE81F00936;
-	Tue, 15 Dec 2026 18:55:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXYcqJrk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09181F00936;
+	Tue, 15 Dec 2026 18:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360919;
-	bh=PnbkQ6xE8qFC3cIJv1OhHRmfsOkBPNFFsgK7XsO2IiY=;
+	s=k20260515; t=1797360999;
+	bh=5+HktItFYLjoLXrsCFtRHZsZB7FOHZ4V+5+0J0hOn30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XYs8NLo4yni0sTb+bORgGsGTb6wMUDIa+pxMm8uiO+qObEbGVVuL9E2A22rjPOL9i
-	 qNBsLwA3gBCOp0PT0oZwrTZwWV2iLPPCN/GVeErQGw2oCTGYEqo9YRQRRISBwATeQ3
-	 rOJPUOI8jBf3vn7KEoqGJNKL8ZlpAuD4eQ6ZNql/mnRUfbn347C3bsQtBLZaiBg2Ko
-	 heiZpmoT3sgifZRz1PUz6GQOhrNkGKJFXpghyk2q4DnlGDrR6+DPA7QnAoAtZo0lwl
-	 3R9Djv9ArZQa3FaDLf9y/66qUjovgjz652Clx2gYrpg/8FFIbRZwgmr1SoF62BDGOq
-	 8G+wKuDnktx8Q==
-Message-ID: <sashiko-outbox-271286@kernel.org>
+	b=OXYcqJrkiE3kUfrVA4DFl2nQT3XIunhA2iy7O3FlfBWlENCooVUx91rPenmoQV5wc
+	 V9RvG5bSqgxp/kSRpB8IeuWdxS54Aiy59o4HkUAqj+AYEN1j1UfW8rYlhIZkaUvQiX
+	 WPAJZILdnQIbBxkYqWYg22NVU9UHxJVS4LK3SZKmk3hscGKcN1ejEqVDrx+GshYKVd
+	 RDb7sjw6xC+BFfXFpFf0jo9WRZcqHxFm/+lxV3Mw0dHUbaN3qCE771jPjMyV9Hxr5Q
+	 dCeDVAGENpjlqGi2Ps01Fc8ucNoHwoqops04OhfYqAkxDDuNSVedakedpvHmcZgSn8
+	 1EMSNKr+qbP5Q==
+Message-ID: <sashiko-outbox-271290@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 5/5] arm64: dts: qcom: msm8952: Add General Mobile
- Shamrock
+Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas
+ Multi-Protocol PHY driver for R-Car X5H
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muzaffer Kadir" <muzafferkadir@mainlining.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-msm8952-initial-support-v10-5-47ac8807958b@mainlining.org>
-References: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
- <20261215-msm8952-initial-support-v10-5-47ac8807958b@mainlining.org>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,122 +61,124 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:55:19 +0000
+Date: Tue, 15 Dec 2026 18:56:38 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: lab/ibb regulators unreferenced by
-  simple-framebuffer
-- [Low] arm64: dts: qcom: missing vdd_s5-supply on
-  pm8950_spmi_regulators
-- [Low] arm64: dts: qcom: missing vin-supply on sgmicro,sgm3140
-  flash-led-controller
+- [Medium] dt-bindings: phy: undefined R8A78000 CPG clock macros in
+  example
+- [Low] dt-bindings: phy: ref-clock arrays allow invalid PHY4/PHY(-1)
+  states
+- [Low] dt-bindings: phy: renesas,phy-type allows invalid PCIe/USB3
+  indices
 --
 
-commit e47ff4a915d27a04b659404e8b98397f1a31d043
-Author: Muzaffer Kadir <muzafferkadir@mainlining.org>
+commit 47ed8ec38d078df16e20c4cd728e6008a8465007
+Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-arm64: dts: qcom: msm8952: Add General Mobile Shamrock
+dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
 
-This commit adds the devicetree for the General Mobile GM 5 Plus (shamrock)
-smartphone based on the Qualcomm MSM8952 SoC, and wires it into the qcom
-DTB Makefile.
+This commit adds the Device Tree binding schema for the Renesas R-Car
+Generation 5 Multi-Protocol PHY found in the R-Car X5H (R8A78000) SoC.
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts =
-b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
+> diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpph=
+y.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 > new file mode 100644
-> index 0000000000000..d9ffdcf246344
+> index 0000000000000..a4927dbf8d121
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
-> @@ -0,0 +1,442 @@
+> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 
 [ ... ]
 
-> +	chosen {
-> +		stdout-path =3D "serial0:115200n8";
+> +  renesas,phy-type:
+> +    description: PHY multiplexing configuration for each PHY within the =
+MP-PHY.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      items:
+> +        - description: PHY mode (PCIe, USB, Ethernet)
+> +          enum: [2, 4, 7]
+> +        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet=
+ 0..3)
+> +          minimum: 0
+> +          maximum: 3
+
+[Severity: Low]
+Should the second cell of renesas,phy-type be constrained to 0..1 for
+PCIe and USB3 modes?  With minimum: 0 and maximum: 3 applied uniformly,
+dtbs_check accepts invalid indices 2 and 3 for PCIe (2) and USB3 (4)
+even though only two controllers of each exist in hardware.
+
+Using oneOf on the inner items to pair enum [2, 4] with enum [0, 1] and
+const 7 with 0..3 would enforce the documented limits.
+
 > +
-> +		framebuffer {
-> +			compatible =3D "simple-framebuffer";
-> +			memory-region =3D <&cont_splash_mem>;
+> +  renesas,external-ref-clock:
+> +    description: |
+> +      PHY external reference clock select for each PHY within the MP-PHY.
+> +      In case PHYn clock input is supplied from external pad, set positi=
+on
+> +      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
+> +      clock inside the MP-PHY, set position n to 0.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      enum: [0, 1]
 > +
-> +			width =3D <1080>;
-> +			height =3D <1920>;
-> +			stride =3D <(1080 * 3)>;
-> +			format =3D "r8g8b8";
+> +  renesas,output-repeat-ref-clock:
+> +    description: |
+> +      PHY repeat reference clock select for each PHY within the MP-PHY.
+> +      In case PHYn clock input is tied to ground, and PHYn clock should
+> +      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
+> +      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
+> +      inside the MP-PHY.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      enum: [0, 1]
+
+[Severity: Low]
+Can renesas,external-ref-clock and renesas,output-repeat-ref-clock accept
+invalid boundary values and contradictory forwarding states?
+
+With enum [0, 1] on all four positions, external-ref-clock[3] =3D 0 selects
+a repeated clock from a non-existent PHY4, and output-repeat-ref-clock[0]
+=3D 1 repeats a clock toward a non-existent PHY(-1).
+
+Splitting the single PHY(n+1) to PHYn forwarding link across two offset
+arrays also allows schema-valid but contradictory settings, such as
+external-ref-clock[n] =3D 0 with output-repeat-ref-clock[n+1] =3D 0, leaving
+PHYn unclocked.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
+> +    #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
+> +    #include <dt-bindings/phy/phy.h>
 > +
-> +			power-domains =3D <&gcc MDSS_GDSC>;
+> +    phy@c9a00000 {
+> +        compatible =3D "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpph=
+y";
+> +        reg =3D <0xc9a00000 0x100000>;
+> +        #phy-cells =3D <2>;
 > +
-> +			clocks =3D <&gcc GCC_MDSS_AHB_CLK>,
-> +				 <&gcc GCC_MDSS_AXI_CLK>,
-> +				 <&gcc GCC_MDSS_VSYNC_CLK>,
-> +				 <&gcc GCC_MDSS_MDP_CLK>,
-> +				 <&gcc GCC_MDSS_BYTE0_CLK>,
-> +				 <&gcc GCC_MDSS_PCLK0_CLK>,
-> +				 <&gcc GCC_MDSS_ESC0_CLK>;
-> +		};
-> +	};
+> +        clocks =3D <&cpg R8A78000_CPG_S0D8_HSCN_PCI4>,
+> +                 <&cpg R8A78000_CPG_USBSSPCLK_HSCN_PCI4>;
 
 [Severity: Medium]
-Should simple-framebuffer reference the display bias regulators (such as
-lab-supply and ibb-supply)?
+Does this example break make dt_binding_check?
 
-pmi8950.dtsi enables lab and ibb without regulator-always-on, and
-qcom-labibb-regulator reports their live enable state.  If
-CONFIG_REGULATOR_QCOM_LABIBB is enabled and the panel uses LAB/IBB,
-regulator_late_cleanup() will disable both rails after 30s and blank it.
-
-If pm8950_l6 is also shared with the panel VDDIO, a failed probe of
-touchscreen@5d (for example on units with the Himax touchscreen) would
-similarly vote it off unless framebuffer holds a supply reference.
-
-> +
-> +	/* Front Flash */
-> +	flash-led-controller {
-> +		compatible =3D "sgmicro,sgm3140";
-> +
-> +		enable-gpios =3D <&tlmm 33 GPIO_ACTIVE_HIGH>;
-> +		flash-gpios =3D <&tlmm 128 GPIO_ACTIVE_HIGH>;
-> +
-> +		pinctrl-0 =3D <&front_flash_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		front_flash_led: led {
-> +			function =3D LED_FUNCTION_FLASH;
-> +			color =3D <LED_COLOR_ID_WHITE>;
-> +			flash-max-microamp =3D <1000000>;
-> +			led-max-microamp =3D <625000>;
-> +			flash-max-timeout-us =3D <1280000>;
-> +		};
-> +	};
-
-[Severity: Low]
-Should flash-led-controller specify vin-supply (e.g. <&vph_pwr>)?
-
-sgm3140_probe() requests the non-optional vin regulator via
-devm_regulator_get(), so omitting vin-supply logs a dummy-regulator
-fallback warning on every boot.  If VIN is wired to a switchable rail
-rather than vph_pwr, the flash LED would also stay unpowered when strobed.
-
-[ ... ]
-
-> +&pm8950_spmi_regulators {
-> +	/* PM8950 S5 + S6 =3D VDD_APC supply */
-> +	pm8950_s5: s5 {
-> +		regulator-min-microvolt =3D <1050000>;
-> +		regulator-max-microvolt =3D <1350000>;
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-> +};
-
-[Severity: Low]
-Is vdd_s5-supply =3D <&vph_pwr> missing from &pm8950_spmi_regulators?
-
-pm8950_regulators[] in qcom_spmi-regulator.c expects a vdd_s5 supply for
-s5, so without it regulator_resolve_supply() binds pm8950_s5 to
-dummy_regulator_rdev instead of vph_pwr.  Other PM8950 boards (for example
-msm8976-longcheer-l9360.dts) set vdd_s5-supply =3D <&vph_pwr> here.
+include/dt-bindings/clock/renesas,r8a78000-cpg.h currently only defines
+five clock IDs (0..4), and neither R8A78000_CPG_S0D8_HSCN_PCI4 nor
+R8A78000_CPG_USBSSPCLK_HSCN_PCI4 is defined in the tree.  Both remain
+unexpanded during preprocessing, causing dtc to fail with a syntax error.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8952-in=
-itial-support-v10-0-47ac8807958b@mainlining.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215184723.3320=
+83-1-marek.vasut+renesas@mailbox.org?part=3D1
