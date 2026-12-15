@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332537;
-	b=hMmlaCN4Rf6EOGXdx01Z0X12s50A/K8RvA/33atXhzwGbpZHO8KMukeULegt45fW8Vxh
-	 zVo9fZX6dcgqjSLqFX9o77do2AvNe3m2xWybTf3Y9irBTFI995xB89iCk8r2U8FaIgaED
-	 MKASgL+jD+dGI0Ulue2d89KwZE13SaeJjWjML0B9HSWgvHj0XD2njYaybb3xgjizeHKw9
-	 8LA0qvYlvScklSy8LvJKmvSO4wQiStEqLa86ViLn/INiimyPiDPP2NRa72kacEYw7T/wx
-	 x+uwsgWfd9QPdUySVnIIGxmJDBKGyrWm4GY7lFNhb2UjS1z5pKJMMhD+NTz+1gJ3GFQ==
+	t=1797332613;
+	b=vld4Z32Ub5RT+uYMLeb61xb/pAz074awjUmIqbYqSRMcRqxECWE9I9eQkiS/JGIHxISC
+	 TVsSpP3GZle/5JJEccTasNhVxsR+QVFy0++jX2Nqim7UHKa4iwdenAbfFKbyxbv2fehIH
+	 N3xI1w8g49N1Y4IB+XMYfks2lhfN9fif2kJ5tLlQHTzZ48FMsod1EzeStqNAxGmm3MnMP
+	 niezsDE+19ENYOGotuLrfGqtPlx5LP/uEx102ACLchXauqOpPLdbgVhDOzo7iY1J9hQUk
+	 Po/JrAVj0Djn5ZSbWXhfa6MJXg1661uwHzx1ZgFE0KGYprYtOEeMoPoyNYYHQfBmNvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332537;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jxMLgqZs/iJs2R6eZ+2WHoa5Cs2Dy71MEE0b1GXAtzA=;
-	b=PCw3XIqxrT+V5M/w08Ab8sR3aq0ygCriwJlsy8FELcba+GTHbWCkGVYM6q0j9004MjpH
-	 9XPzdxeFN9klB/mPev1QVRIaRiobeKea13WnxmAIjSvrYqykxVA+CtG3dHnONDtxZuDeT
-	 UreQ2cTseeJCqLvMj+snhphGvP+rHvjYbny5VEkhM1ssbEC6OOfPlz3qx4sD3o/IBMEHy
-	 v36jewtwgzYln9wHDv2xnXp3NVqKPGHxdG+FuiUnPvESpCLQEcXDPJKVss/x1JY3xZ23N
-	 AKfUPUs7J830WaFsdw2QbpOndhGJLbGVVZVN7fxc2zE9lonJKfl0Mx+eGxvgKodXE5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332613;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p4CGfts9pWHDAcC/8YEoPiudl/vE5Q0mQbyo++ERfXw=;
+	b=OL/yAeJU2dhTPQ2s3EPVqIqdbmPRIY1U2rb+d+2I276WFlXb6UjdSXDp4sO3ipP/ytVz
+	 dtxFMRZym10Efe2NGWXdsdNoExnZDSfCHDqwJTJWHMTF1iUiC5DMAulTr0RL5FyKIR3hY
+	 HdOJN39VXDxzQHTb/kCz9tTO4PrcjpNqlAj7jQ+XhGYcTZtjUhvcbY609WPUutK3te4bl
+	 93YN9CmAKASdPo9HLSwT/taz79tTuu2Fez18iYoEWAhVw8c8Vct5C6G7X7D0mgI84nMn9
+	 kFh1A8liOv0FyLaQx7GRE86y06Lk24C3JC7MPyO/aRS43KIL9zXdG4RqIg/5q0Rc4VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hBDT3Zzq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92791606A31D;
-	Tue, 15 Dec 2026 11:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92791606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6aXZG1h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC95E606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:03:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hBDT3Zzq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 432E2143D;
-	Tue, 15 Dec 2026 03:02:13 -0800 (PST)
-Received: from [10.57.34.6] (unknown [10.57.34.6])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 246853F86F;
-	Tue, 15 Dec 2026 03:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797332535; bh=M/4Wximbo0NEnMQi3JbpJ9FOIhFArERX9p5C06kTsHk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=hBDT3Zzq+IHn/aXVfmiGU0qreoFZPllf7+sc94yUjyi1O69xyqS5WTpwF6E1hWF93
-	 mgkXl/Gc/95RW30yIKsMnMhhdevof3koh/eDJuVXB9uxCvZkXkgi+pHOaOkiDBb6w3
-	 K8pBHTafGyJut+G0w8QA8lCt3ca3MkXPc2ExvzgY=
-Message-ID: <b05cd9dd-f6c8-4b9d-937b-5d6d1765a14a@arm.com>
-Date: Tue, 15 Dec 2026 11:02:12 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6aXZG1h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111421F00936;
+	Tue, 15 Dec 2026 11:03:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797332613;
+	bh=p4CGfts9pWHDAcC/8YEoPiudl/vE5Q0mQbyo++ERfXw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D6aXZG1hc9jS2z7G+zETe/aJGfj2USt+y20mmNBbf7gxre8UMsAHbtm0iAO/ht0tR
+	 8RlCYPHkzukVAnJLHB6ASnYfVomL+Bix+/UMntpblTkAre6m/EW5X3+xyt6SdCHQ4i
+	 hcMv4effZ1RWXbMGh2b1e5uoMRUW+HLr3LrJkLd4jr25lQdSmp8HdiDqmpomzc0hJ1
+	 nhzOLEMXDFDZUXqm80L234oibgA6ABiGsnfG5pXnLPFXvHcPOwzw6rMUMMlvci6qOB
+	 m2PONvym1zqOyqifbyyRbb0727LZT9ZVpAtGA3tZG1wdxlmFVz8M/NgwDnYnFE6RBK
+	 f1QpJb8D77jgg==
+Message-ID: <sashiko-outbox-270448@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/15] arm64: dts: rockchip: rk3568-rock-3b: Enable the
+Reply-To: sashiko-reviews@lists.linux.dev
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-9-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-9-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,84 +60,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-Content-Language: en-GB
-To: James Clark <james.clark@linaro.org>, Eric Chan <ericchancf@google.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>, Mike Leach <mike.leach@arm.com>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com>
- <sashiko-outbox-264408@kernel.org>
- <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
- <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 11:03:32 +0000
 
-On 15/12/2026 10:46, James Clark wrote:
-> 
-> 
-> On 12/12/2026 04:00, Eric Chan wrote:
->> On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
->>> [Severity: Medium]
->>> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
->>> ETS device twice during kexec?
->>>
->>> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
->>> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
->>> kexec, device_shutdown() runs before machine_shutdown() offlines
->>> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->>>
->>> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
->>> csdev->mode were already CS_MODE_DISABLED.  The second
->>> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
->>> claim tag") in coresight_disclaim_device_unlocked().
->>>
->>> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
->>> the hardware disable in tmc_disable_ets_sink() when already disabled
->>> would avoid the double disclaim.
->>
->> Hi Suzuki, Leo, James,
->>
->> I verified this Sashiko report and it is a real issue during arm64
->> kexec: device_shutdown() -> tmc_shutdown() runs before
->> machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
->>
->> Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
->> tmc_shutdown() (skipping the second hardware disable in
->> tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
->> concurrent enables on still-online CPUs cannot re-enable the sink after
->> tmc_shutdown().
->>
->> While auditing this path, I noticed ETR appears to have the same
->> pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
->> re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
->> mode) after tmc_etr_disable_hw() has already disclaimed the device and
->> cleared drvdata->etr_buf.
->>
->> Would you prefer that I:
->> 1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
->>     for ETS) and send a separate fix patch for ETR, or
->> 2. Include the ETR shutdown fix as a preceding patch in v2?
->>
->> Thanks,
->> Eric
-> 
-> I think because this is a pre-existing issue and it only happens when 
-> kexec is used while a session is also active, it's not necessary to fix 
-> now.
-> 
-> I wouldn't even fix the shutdown path for ETS, I'd just use the same 
-> pattern as ETR and then both can be fixed at the same time later.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: rockchip: undisclosed vdd_npu boot-on and min-uV
+  changes
+- [Medium] arm64: dts: rockchip: missing vdd_npu enable ramp delay for
+  pd_npu
+- [Low] arm64: dts: rockchip: commit subject line split across a blank
+  line
+--
 
-Ack
+commit 5f2016e7c9dfc5ec833025334cb61a033c5dab8a
+Author: Midgy BALON <midgy971@gmail.com>
 
-Suzuki
+arm64: dts: rockchip: rk3568-rock-3b: Enable the
+
+This patch enables the NPU and its IOMMU on the Radxa ROCK 3B, wires
+vdd_npu as the NPU power domain supply, and updates the vdd_npu
+regulator properties.
+
+> arm64: dts: rockchip: rk3568-rock-3b: Enable the
+>
+>  NPU
+
+[Severity: Low]
+An accidental blank line splits the commit subject in half, leaving
+"NPU" as an indented paragraph in the commit body.  It should be
+rejoined onto one line as "arm64: dts: rockchip: rk3568-rock-3b: Enable
+the NPU".
+
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64=
+/boot/dts/rockchip/rk3568-rock-3b.dts
+> index b9f09087b1766..fe5350f2fc255 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+> @@ -383,8 +383,9 @@ regulator-state-mem {
+> =20
+>  			vdd_npu: DCDC_REG4 {
+>  				regulator-name =3D "vdd_npu";
+> +				regulator-boot-on;
+>  				regulator-initial-mode =3D <0x2>;
+> -				regulator-min-microvolt =3D <500000>;
+> +				regulator-min-microvolt =3D <825000>;
+>  				regulator-max-microvolt =3D <1350000>;
+>  				regulator-ramp-delay =3D <6001>;
+
+[Severity: Medium]
+Are the regulator-boot-on addition and the regulator-min-microvolt bump
+on vdd_npu intentional?  Neither change is mentioned in the commit
+message.
+
+Per Documentation/devicetree/bindings/regulator/regulator.yaml,
+regulator-boot-on is only for regulators whose enable state software
+cannot read back, whereas RK809 DCDC_REG4 supports readback via
+rk8xx_is_enabled_wmsk_regmap().
+
+Setting it makes set_machine_constraints() enable vdd_npu at PMIC probe
+even when pd_npu is off or the NPU driver is not loaded, which works
+against genpd managing the rail via domain-supply.
+
+Raising regulator-min-microvolt to 825000 also causes
+machine_constraints_voltage() to actively raise DCDC_REG4 to 825 mV at
+probe if it started lower, and blocks future OPP tables from using
+voltages between 500 mV and 825 mV.
+
+> @@ -852,3 +853,17 @@ vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
+>  		remote-endpoint =3D <&hdmi_in_vp0>;
+>  	};
+>  };
+> +
+> +&pd_npu {
+> +	domain-supply =3D <&vdd_npu>;
+> +};
+
+[Severity: Medium]
+Does vdd_npu need regulator-enable-ramp-delay now that pd_npu power
+cycles it dynamically?
+
+In drivers/regulator/rk808-regulator.c, rk809_reg for DCDC_REG4 has no
+.enable_time and rk817_buck_ops_range provides no .enable_time callback.
+Because vdd_npu only sets regulator-ramp-delay (used for voltage
+changes, not enabling from off), _regulator_get_enable_time() returns 0.
+
+As a result, _regulator_do_enable() calls fsleep(0) and
+rockchip_pd_power_on() runs rockchip_pd_power(pd, true) right after the
+I2C enable write, risking a power-domain timeout or unstable NPU
+bring-up if DCDC_REG4 has not finished ramping from 0 V.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D8
