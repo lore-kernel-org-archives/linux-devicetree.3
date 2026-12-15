@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360822;
-	b=Rsv2gIHEpMEky4Z/zXnvLTQ2IxdfUze5LMuwzTEN0TdOa8Hje6g7i/6w2pfKEjvXwSZp
-	 0Wf/lo8gWyWMD5zbu9rj4t+AMSmUE1TeHUEzxyUhkCfjKcYaOypiUbLdqsldM2ND7OP4/
-	 AsNQwUi/j5Z0xYmi/wPX6nxW3tnMPw6z+0GLaPgOoDR2YlcEaI2I9Ssq+M+wHDXyO2wT2
-	 KQJ2RkRm0tXYqKavJbhvLvOcAxwHsle8G3PKhydTTWiGHaT06owmSgIPfYKoDAveALEYN
-	 XDFER2M5cbZYeMnSbotwkBAojwpEzKCaz6J7MzGBD5E4OqyXspg/UC7i6rj4SWZq+Tg==
+	t=1797360866;
+	b=t1JrtN4pju9o4MKVnEsknCuyIrVCt6rgTi+m9T/HPWBnuo96GnXP3hLH8bsdYUMcWFoY
+	 uezDqBQ+axtkVOSqZUh6sp7UUx99KO5W98qQaY5S+/XWEEMHOEmNO5kldLZe0hdXR9rIV
+	 BhB1L6VLnBgDjEoFOhT07bSFyYj2F/4wPadHc2caXGxxxsWjn0VzXDg2P4OECm6o/HlHy
+	 z+HiMih+gM3NgwQJPhxY4e2K9H3EwCgEP+nu32wWh3IO5lhnYRZJfQ9ZQH643o/F59LzX
+	 AuFCahPaIMf1ClxsT+uGIqDMKeX0Er5GJJYKXGdSEi+Oe/LUIiZu9/MPdodgPyKisTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360866;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kYWkRMwrPhSQbTy+e1z6flI6XEUEPiE8LXkv5TgpRrs=;
-	b=4oGQudpu9LynDDweJjAlUySRX3asPKK57T2mRSrkSZyN1pzXI0FzzSsresmQewRjm1NO
-	 ZMFmKB9/RCRq1jnvyHGhXeEC4hupFQ1M+rEljjOzdGTqlnaxNIBN5b0Qy7D2utpJtN5Mr
-	 SM0QUBm6cETHcSqzngrySbpMzOluAi/PBJxk69Mr0g1Pv7Fwt4fX1q9bWxvWF7RoPw5zs
-	 +EYetRGdGIKzlyz5RIh2rkInu0/3oOSmXdmd4JjDtQCKEkyYaDtOApvdUpkKar7ZJ6pK6
-	 9p3iafofwfSYvMUV5lFsU3RJzkH8sE7VDY/pueSZvW/VcmFtqI5pRgw8N4d0n49Hksw==
+	bh=175jL6JAID8TKBMDtfEi38gFDFit7+7If0q2R358iD8=;
+	b=MYM94GJsMJLZ1l011QkcXtc6mqrtrBeZIxS2Vd2onsqgbjy78J1txw6/oncIausmPKm7
+	 KLNsV0X+p2bWu0WTPU3SxBS4x9IIvuIpzXjgWtc8MOyip4q9Sb/yLlW469o+JBKByuxz6
+	 0Erl1n8dvqzlywULRSket1kKZM4jcoPyqfRE1m0VLeORt4H1ddYBFNeIcr30LeEFsxknP
+	 cFY2fhCo9LJn4wBPL9rO9jc/XJPd4bskf8xmWswQuwmHq0o/++vuLudRyvsUG5yJeidmm
+	 DAe4DmEod1Y8ZvGpdkRKN0T/c8SLUm7e/2cMXLUYzlnYi2m40RHtSxJGvOoFMikBlQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8byZ9kb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgd8CMvm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BE1606A31D;
-	Tue, 15 Dec 2026 18:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C350606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 18:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8byZ9kb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22671F00936;
-	Tue, 15 Dec 2026 18:53:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xgd8CMvm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F911F01564;
+	Tue, 15 Dec 2026 18:54:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360822;
-	bh=kYWkRMwrPhSQbTy+e1z6flI6XEUEPiE8LXkv5TgpRrs=;
+	s=k20260515; t=1797360866;
+	bh=175jL6JAID8TKBMDtfEi38gFDFit7+7If0q2R358iD8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m8byZ9kbCh8Y+SnFQEWNJfp0etBzyLT8iaupHmLa1nTYZlnfudcirmKAoyDMlF8WM
-	 0miseBe+H4VH3q+Zkqz28oc1qzLZQ8/9g8hdWnWvH6bezGJHWUfkpAi7wabz66w+1D
-	 lVioxejfAJdy96fmGoXgD6l4biClmNoNzfQA21Th1/+Drp/6zgmGsJfbXpv0uKZAcy
-	 icQ88x7APvsHY/IqH4R7+MS4q2PstmaV4DxORfD6hnXcGhVKLrGvn0NAZMtfqQDNT9
-	 YRKhsqtTdB9ILialgqPJrykdbcsJFozdQnnQ+jQbrUEXyx0N/S/S4IsrC4QTpjWJSF
-	 3miuRcjfSqPZw==
-Message-ID: <sashiko-outbox-271280@kernel.org>
+	b=Xgd8CMvm7sSkzfS6JpO0aAugzzw4rTk4NOblLEH4ysMMfc4+/L3QXJL7gqKsD5Mix
+	 btuWYDm9vgJz+XyaU97JpzS5QtTmqrB38aycva1cGd1xxf0oogXCjz/eicO6MRgqtZ
+	 zX36B3HtTW1JfiFCWJjUK2V5qzzb2MlaJf2aSc1rr+LwEVcj7b4TDiCqJMxssVM+dR
+	 9+5ATaF3305w8r3NzJR6AM85yujsDn/e7yc8N53A0LDnwtINED5PcTil/3DripzOWq
+	 kLAyDXFpHLyLzVX/X06BXXZ1nb0Z5Iknfx+wfsvJFgjT5QoNgBjY/ND7PlBJcQGUn3
+	 gfBBFMgUcWVXg==
+Message-ID: <sashiko-outbox-271285@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] usb: chipidea: host: calibrate the PHY after
- starting the host
+Subject: Re: [PATCH v4 3/3] phy: renesas: rcar-gen5-mpphy: Document how to
+ obtain firmware
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-msm8974-hsic-chipidea-v2-4-0e15b4f3ce6c@oss.qualcomm.com>
-References: <20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com>
- <20261215-msm8974-hsic-chipidea-v2-4-0e15b4f3ce6c@oss.qualcomm.com>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261215184723.332083-4-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-4-marek.vasut+renesas@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,89 +61,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:53:41 +0000
+Date: Tue, 15 Dec 2026 18:54:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: chipidea: host: missing phy_calibrate() on
-  suspend/resume and bus resume
-- [Medium] usb: chipidea: host: ignored phy_calibrate() return value in
-  host_start()
-- [Low] usb: chipidea: commit message inaccurately claims dwc3 calls
-  phy_calibrate()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: renesas: rcar-gen5-mpphy doc keeps 0x prefix before xxd -r
+  -p
 --
 
-commit 62b0824060f64accbee5bfedf5efb8bc56d527bc
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 1ff74d973fc9d0d10ef8355505c55a5600f31f68
+Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-usb: chipidea: host: calibrate the PHY after starting the host
+phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
 
-This commit calls phy_calibrate() on ci->phy in host_start() after
-usb_add_hcd() succeeds so PHYs that require post-init programming after the
-host controller is running can perform it.
+This commit adds documentation explaining how to extract and convert the
+Renesas R-Car X5H Multi-Protocol PHY firmware from the datasheet
+spreadsheet into a binary file.
 
-> ... The generic PHY framework
-> provides phy_calibrate() for exactly this kind of post-init fixup and
-> dwc3 already calls it; the chipidea host does not, leaving no place
-> for such PHY work.
+> diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmwar=
+e.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+> new file mode 100644
+> index 0000000000000..ce2fba03de0da
+> --- /dev/null
+> +++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+> @@ -0,0 +1,33 @@
+[ ... ]
+> +.. code-block:: sh
+> +
+> +	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4=
+p01a_patch0a.xlsx
+> +	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d ","=
+ -f 3 | \
+> +		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
 
 [Severity: Low]
-Is the reference to dwc3 calling phy_calibrate() still accurate?
+Should the sed replacement strip the 0x prefix instead of keeping it
+before piping to xxd -r -p?
 
-Commit a0a465569b45 ("usb: dwc3: remove generic PHY calibrate() calls")
-removed direct phy_calibrate() calls from dwc3 and moved generic host PHY
-calibration into USB HCD core via usb_phy_roothub_calibrate().
+Plain reverse mode expects raw hex digits without 0x prefixes.  Keeping
+0x only works on Vim's xxd because it drops a single hex digit followed
+by a non-hex character.  On other implementations such as Toybox xxd,
+the leading 0 is consumed as a nibble, corrupting the binary output.
 
-ChipIdea bypasses that path because host_start() sets
-hcd->skip_phy_initialization =3D 1 when ci->phy or ci->usb_phy is present,
-leaving hcd->phy_roothub NULL.
-
-> diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-> index 3862aebccb231..6b75f90709ebc 100644
-> --- a/drivers/usb/chipidea/host.c
-> +++ b/drivers/usb/chipidea/host.c
-
-[ ... ]
-
-> @@ -192,6 +193,8 @@ static int host_start(struct ci_hdrc *ci)
->  			(ci->platdata->flags & CI_HDRC_IMX_IS_HSIC))
->  			ci->platdata->notify_event
->  				(ci, CI_HDRC_IMX_HSIC_ACTIVE_EVENT);
-> +
-> +		phy_calibrate(ci->phy);
->  	}
-> =20
->  	return ret;
-
-[Severity: Medium]
-Does ci->phy also need to be recalibrated on system resume and root-hub
-bus resume?
-
-Because host_start() sets hcd->skip_phy_initialization =3D 1,
-hcd->phy_roothub stays NULL and hcd_bus_resume()'s call to
-usb_phy_roothub_calibrate() is a no-op.
-
-On system resume with power loss, ci_resume() tears down and re-initializes
-the PHY via ci_usb_phy_exit() and ci_usb_phy_init(), then calls
-ci_hdrc_host_resume() -> ehci_resume() without re-running host_start() or
-phy_calibrate().  ci_ehci_hc_driver also does not override bus_resume.
-
-Any PHY relying on phy_calibrate() will lose its calibrated state across
-suspend/resume, leaving attached devices undetected until a full host
-restart.  Calling phy_calibrate(ci->phy) in ci_hdrc_host_resume() and a
-bus_resume override would match what HCD core does for managed PHYs.
-
-[Severity: Medium]
-Should host_start() check the return value of phy_calibrate(ci->phy)?
-
-If phy->ops->calibrate() fails (for example, a ULPI viewport timeout in
-ci_ulpi_write()), host_start() logs nothing, returns 0, and leaves the HCD
-registered and early VBUS enabled against an uncalibrated PHY.
-
-Checking the error and unwinding usb_add_hcd() via usb_remove_hcd() and the
-existing cleanup path would match usb_add_hcd()'s handling of
-usb_phy_roothub_calibrate().
+Changing the command to sed 's@0x\(..\)\(..\)@\2\1@' produces the same
+binary on Vim xxd and works across other xxd implementations.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8974-hs=
-ic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215184723.3320=
+83-1-marek.vasut+renesas@mailbox.org?part=3D3
