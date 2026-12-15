@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342863;
-	b=KWNUUurUQ1A+TLrr6nQJ06i/QQ4pWL2r7cwLqdqbPHHJyZ9NzEH27vWuKT71kZUNiobV
-	 bMPEbqgD+h87gt5dK7c+Js6WP3hae+H6JalIEZ91Oz9xwUhgA0rVM9BCu6BUQWdzduUkn
-	 fG2GQpxclJXkbt9Iwo0HXUyHsJd4VbFL9rC+jtgz9ivl9yTJETmcBgx//VslY+7JaV2PG
-	 XiKomfYoAndxt1GEmBnAvz37x8UVikcVp3PzT0A6caDf330DmNsemkg+ggnwzch62wRuw
-	 fj2Y0k+ul6dAmAKN0ZX0GGKWkkZwCpQnLFvCCUwiqVRwnGzlaCL3NiUA3LCgzC/qspQ==
+	t=1797342919;
+	b=mdL/TavnYEW85V2dX6LX6EsmVE2MzeizWFlP4abWUapjS5AiCn8At3CVmxyJiRygDz5E
+	 66ecYK3BFst18Jzuew/AtQLcuvOPCV//W4uNZDuKok+G8s07EQvXfaPmATGJZi8hP5p3C
+	 OE8ZUexZUmJSagzXhVHt3DxFXRD7TRYkshkW7miZwbr/Sdp4q6UMJFXeM5232JlrLKDQ8
+	 XD8OzgQ3NJPk+BQoplHScB9+QVCnjS+hCiBrviC0MHhhxmeaeQNZaJ7dq0oG54F/Zi7NE
+	 4SouYAhdXMDg9jlBjH7jFFCQnDIFbXemYiStlv8T4ZzDcHNkDPb12fkbQ056eScBvew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342863;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6n9zIrzgl4+GYD2RmhhcH88BLKFD8xYtSUmGq85jDvI=;
-	b=VhjSDlTNWaLq0XHT/Qs9jj8RUC6ETAnQG75uSyy8ZgFJM8MhKF+hTSN2/Ew3XekLI05G
-	 XPUgllT7g45wti3Gv+7gr1LzivJOijwVdCXiRTqtyH8xh4OvW9pqWFznpcj7yRjznfRB4
-	 MuX1vNCtt8ttMyFpXWAE4vgQPaanp/Ce2T1EWfGl4qL2YHIBGz2tRqGhjxZUaZSdbtSTl
-	 zAldz0W/SWzqd6jNfEKgsEeBnAQ8jfyicqVxIenn27cJn5QqSWz9a3UYyY2JtJAN10X5Y
-	 mG54LCnGSaxvFesdQmg3xvdt2Mta9YSFv6hAm3jCbXKJcgH+nuwWq/Uqom6Y8Bn1ycw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342919;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CZ9KjKGW880P/+8s29fmlk0bn+4uhIQOGp5LvYapt+4=;
+	b=gAy/XbwMzrCLr+tQkITtMtbakU5oNQUWj4pK6AKgFlUhCC2iOIb2OknyOsz2AI66weYQ
+	 S6EU9m2OJBinHfvNxcR0UdPQ0s74DoR1XyPIydaqrdQ+ulnDWx9swdhpD4ZbyIy7HzTEB
+	 5R52AH2tYXWDbCP/32a9mGqXnBPWypdX0bfmNx3biV9MVQHbuoFCBQw+Y3h74AQ+jEvZP
+	 xEFQVqq+E8/wsxJ0faHrkYW/ZfOdWAt+rdLJ8Z5XF8hHLiV833Kkpo893mxZx+3xsjnMa
+	 jrdc8LylxXKoAj4diLt/LCuoUOH/oMoFOowofxgii8U3QQlilJaO6St+oL5DE1ZuVHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbeZ72AN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dj/5CWi0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BF6606A31D;
-	Tue, 15 Dec 2026 13:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C69606A321;
+	Tue, 15 Dec 2026 13:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbeZ72AN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8F11F00936;
-	Tue, 15 Dec 2026 13:54:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj/5CWi0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851441F01564;
+	Tue, 15 Dec 2026 13:55:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342862;
-	bh=6n9zIrzgl4+GYD2RmhhcH88BLKFD8xYtSUmGq85jDvI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EbeZ72ANM05TAUB20CoW+hudkLGzL/Xct9iss9wmMzvgr2lcOPV484SvCVRCO6Rdz
-	 L7O74rJS5IVxu+HO3E3sIFcXhfuzI7kmwiUp/+JyQgpIJmVPD960bDj15FVkzMI3wY
-	 gp4AxdB+dmbX4tQK+u4BZvsUbuCwji33UFeAVsqzTa4v/KfDEGRe2KEJ1TN+Z9nbSw
-	 q2WHwLRmv9+GNdpEYjw9gRQ0nRV1BR+GeIWs5tnGTDPrMfQJMXRhEfKbo3/9lTb01q
-	 T9c9K/A5ivqy8+7BDqDfe0Q6U/ml96H+gY1BEcgs//7vVRN9zqFXSs5bqqLsJlXNep
-	 DPmBzdNTeJYYQ==
-Message-ID: <sashiko-outbox-270731@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/17] arm64: dts: qcom: maili: Add GPU support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhil P Oommen" <akhilpo@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-hawi-gpu-v2-15-25da554ab8bb@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-15-25da554ab8bb@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797342918;
+	bh=CZ9KjKGW880P/+8s29fmlk0bn+4uhIQOGp5LvYapt+4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dj/5CWi0O8jTGL3TD6zqE5CKK1l1kcCFZVq6pBTlcmS6HweXR/kbxVRHq+uplPppc
+	 DLToAA/uXPMQo5jb6OL6I9fgkpwH1ekDiEk5wItFXbKMk1m4i8/vLfQY3mCJ8tcgFe
+	 nRPk/wnOE1z9Nr63hy1CnaSLDaOKkADPFEJ0uts0MKVoF5jY78dW9Rn7XXlF2hsfyM
+	 xgLEPn7JZWW91mjEhIZ3uSrv3C0nBNcILFUbyjLGk8VHPgoDmQJ2hYXeQuroKZ9Aav
+	 dl87z4jQtAwmIS3vUcjBKyiQNFqffp+C03GcFw1OuoHslxZCDcyDRkO4C594/rmF5P
+	 0GfH0yo2VNjWQ==
+Subject: Re: [PATCH net-next v14 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 13:55:17 +0000
+Message-ID: <179734291706.3136.14285035369014399005@kernel.org>
+In-Reply-To: <20261211-b4-cs7542-ethernet-v14-1-2952383cd640@gmail.com>
+References: <20261211-b4-cs7542-ethernet-v14-1-2952383cd640@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,81 +66,138 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:54:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: maili: uniform 0x0f opp-supported-hw
-  disables speedbinning
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The binding example in
+  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
+- [Low] The binding makes the vendor phandle 'cortina,global-syscon'
+  mandatory (properties line 87-89, required line 119), but the commit…
+- [Low] Rejected (baseline false).
+- [Low] In the '^ethernet-port@[0-2]$' subnode schema, 'reg' is
+  constrained only by 'maxItems: 1' (lines 98-99).
+
 --
 
-commit 76db0a47beeba0f6345cf4028fb31a2ba5928ea5
-Author: Bhaskar Reddy Valluru <bvalluru@qti.qualcomm.com>
+dt-bindings: net: Add Cortina CS7542 network engine
 
-arm64: dts: qcom: maili: Add GPU support
+This adds a YAML binding for the Cortina CS7542 network engine. It covers
+the seven register windows, three per-GMAC receive interrupts, seven
+resets, the reserved queue manager memory region, up to three
+ethernet-port subnodes and a required cortina,global-syscon phandle.
 
-This commit adds the GPU and GMU device tree nodes for the Maili SoC,
-including register maps, interrupts, clocks, power domains, IOMMU,
-interconnects, and OPP tables.
+Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
 
-> diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qc=
-om/maili.dtsi
-> index 081cf052c77ac..2305ca2753deb 100644
-> --- a/arch/arm64/boot/dts/qcom/maili.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
-> @@ -3753,6 +3753,250 @@ tcsrcc: clock-controller@3b13040 {
->  			#reset-cells =3D <1>;
->  		};
-> =20
-> +		gpu: gpu@3d00000 {
-> +			compatible =3D "qcom,adreno-44041400", "qcom,adreno";
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> new file mode 100644
+> index 0000000000000..6389f8bd5ca5c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> @@ -0,0 +1,162 @@
 
 [ ... ]
 
-> +			nvmem-cells =3D <&gpu_speed_bin>;
-> +			nvmem-cell-names =3D "speed_bin";
+> +  cortina,global-syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: Global control syscon for network drive strength and status.
 
-[ ... ]
+[Severity: Low]
+The commit message says the binding describes "the register windows,
+interrupts, resets, GMACs and reserved queue-manager memory". It doesn't
+mention this vendor property, but the property is also in the top-level
+required list. Could the commit message mention it and explain why it is
+needed?
 
-> +			gpu_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2-adreno",
-> +					     "operating-points-v2";
+In the driver added later in this series, cs_ne_ni_init() in
+drivers/net/ethernet/cortina/cs752x_ne.c uses the syscon like this:
+
+    ret = regmap_update_bits(ne->global, GLOBAL_IO_DRIVE_STRENGTH,
+                             GMAC_DS_MASK, GMAC_DS_MASK);
+
+The driver also writes 0 to GLOBAL_NETWORK_ENGINE_INTENABLE_0 through the
+same regmap. That is an interrupt-enable write, not a status read, so
+"drive strength and status" doesn't seem to match how the property is used.
+
+Pad drive strength is pin configuration, and bindings usually describe it
+through pinctrl. Is there a reason pinctrl can't be used here? Once the
+property is required, it and its tie to the global control register
+layout become ABI.
+
 > +
-> +				opp-1450000000 {
-> +					opp-hz =3D /bits/ 64 <1450000000>;
-> +					opp-level =3D <RPMH_REGULATOR_LEVEL_TURBO_L3_1>;
-> +					opp-peak-kBps =3D <20832031>;
-> +					opp-supported-hw =3D <0x0f>;
-> +					qcom,opp-acd-level =3D <0x88295ffd>;
-> +				};
+> +patternProperties:
+> +  "^ethernet-port@[0-2]$":
+> +    type: object
+> +    $ref: ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+> +
+> +    properties:
+> +      reg:
+> +        maxItems: 1
+
+[Severity: Low]
+Should reg also be limited to the three GMAC indices, for example with
+"maximum: 2"? As written, a node such as:
+
+    ethernet-port@1 {
+        reg = <7>;
+        ...
+    };
+
+passes schema validation. The bad index only shows up as -EINVAL at probe
+time, from the id >= CS_NE_PORTS checks in cs_ne_cache_addresses() and
+cs_ne_probe_port() in the driver later in this series.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
+
+[ ... ]
+
+> +        resets = <&global CS7542_RESET_NI>,
+> +                 <&global CS7542_RESET_FE>,
+> +                 <&global CS7542_RESET_TM>,
+> +                 <&global CS7542_RESET_SCH>,
+> +                 <&global CS7542_RESET_QM>,
+> +                 <&global CS7542_RESET_DMA>,
+> +                 <&global CS7542_RESET_NI_XRAM>;
 
 [Severity: Medium]
-Does setting opp-supported-hw =3D <0x0f> on every OPP in gpu_opp_table
-disable speedbin frequency capping?
+Can this example build under make dt_binding_check?
+include/dt-bindings/reset/cortina,cs7542-reset.h is not in the tree at
+this commit or at the end of this series. The only Cortina reset header
+there is cortina,gemini-reset.h, so cpp would fail on the missing include.
 
-During probe, a6xx_set_supported_hw() reads the speed_bin fuse and maps
-it in fuse_to_supp_hw() using the Adreno 845 (0x44041400) catalog entry:
+Even with the include removed, none of the CS7542_RESET_* macros used in
+resets is defined anywhere, so dtc would reject the property.
 
-drivers/gpu/drm/msm/adreno/a8xx_catalog.c:a8xx_gpus {
-    ...
-		.speedbins =3D ADRENO_SPEEDBINS(
-			{ 0, 0 },
-			{ 0xd8, 0 },
-			{ 0x11c, 1 },
-		),
-    ...
-}
+The &global provider used by resets and cortina,global-syscon also has no
+binding in the tree. Nothing documents its #reset-cells, the reset ID
+values or its register layout.
 
-This passes BIT(0) (0x01) or BIT(1) (0x02) to
-devm_pm_opp_set_supported_hw().  Because all 26 OPPs from 125 MHz up to
-1450 MHz set opp-supported-hw =3D <0x0f>, both speedbins match every OPP
-and no upper frequencies are filtered out.
+The dependency on the "Cortina CS7542 global-controls series v7" is only
+noted below the --- line, so git am drops it. Could this patch be applied
+only after that series lands in the same tree, or could the dependency be
+recorded in the commit message?
 
-Lower-binned Maili SKUs can then scale up to 1450 MHz beyond their rated
-Fmax, risking GPU hangs or instability.  The upper OPPs should narrow
-opp-supported-hw to restrict each speedbin to its supported maximum
-frequency.
+> +        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
+> +        memory-region = <&qm_reserved>;
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +        cortina,global-syscon = <&global>;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-hawi-gpu-v=
-2-0-25da554ab8bb@oss.qualcomm.com?part=3D15
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-ethernet-v14-0-2952383cd640%40gmail.com
