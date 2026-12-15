@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314210;
-	b=wX8g8X0QdlxMe1MSqGuFuzhNpXXf4f7lvFDUZyOh3DKzs/tEHhzHbiQ0UzLdZoTn4b/O
-	 zy5WldFGZA84EwWC0u0ugwuscbK4gUCOpCq0wt9VrmpBwRXATlzeaheNF0XOslGtEt1f+
-	 90fhq/BOD9GDb0UPSnHgVNli3g9S0rm90oaVSWRMF/26GIYaTS0ZMnYxbmTiRC9yogSh3
-	 La2h1LQ00K8PaOlx4h+KIu/A5dZSvkUFA5YfnohEZ0NRkOMtHJ8v7jeZmFcJ+SScqRgKs
-	 rxRGiBrb37rVw7mwOhf3xxPv/dCPwfZOdSTLIuZR9cc47jVBiJz2/0SvFRbYXFR6xSA==
+	t=1797314304;
+	b=OL0YOFYIzV432bK9isA5t6sw69/Utoh9geapOQWj1TnK0b7Y3N6PEfyYKq9PTCX9sGct
+	 oH221tixX2OC/Rzyk+cY8N6QubksBBtNDpodxJ/9HF0FcTxTlylzWKvjKesCIROQ78SBD
+	 NeTUvJfhRdztFcHnORZbgmU1LrQsO5Q4XZmGLeEw7kn+YfGjf5BGQTHkArjm8OSbG9gZp
+	 bzHENU6fBgytKav94TJrRY8erTw/kLlzgDbHs0DmwQ2uDR246n5CPfQ5mL6wuraXRPXfa
+	 n05c0oGEwXig6nZZRlIoHo0k8IRc/kmgblhemLriWrTTEZ2jz+/CmWccjKZRQALtAJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314210;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
-	b=3GbC3Ayfch1zaVDqs/51nXT0aA5mBCRKU5NLB0W+olocCFw6N4n405DHC9xu+Ur4xEKS
-	 jghY8YK0TeHBipQbNzUB+7sBEvyN5AO1BOGKw8Nhj36EbcHQHWZNLbUyIIxTQ5D0QpH2F
-	 oS3Ju1jNK/GP+UJ47FzU2C9l7bS9hY9NJKojFUkTxotYgrITSa6Mpid1dHAcn/e6UKB1k
-	 0zcuHWTSgOTeA+0V1TJAs6s7BLWPJrIQc0+rPoevxjX4YkWqfBC+a8o+wNfU6GCT8H3UK
-	 GE0kcQ/Wvca72Ui9Crl2aXYM/WGiBf3rT5AK5UQRIyHwoEgZ3/8M7ICeLUqt5e42RCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314304;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=v1X6rdCWvo08aTbzg2EEFgu9XJIdGAGcRfOaVeGwpY8=;
+	b=zIpKyqRcirYhFZGhcNpRh1gZDyk2mkdpgTd4iIQZ4II/5FPiNCZnaPfhVp0R7wL4cPkz
+	 2dYccP59IsGvXCH7c8lFB6l21aAmXMyOflyr+5W5ZR0OXJjZSoWOrC6Ss7Wx1+Q6cQBrU
+	 YfT2nNKxsSKBm9iJNPrWOUu/AZjrrLL4xkaTypDmoBngsbhFq0/RKFi/cBKx4JmyYDvkI
+	 ckMn+L3s6M414/lDsfqz0xxgp5bRDx3vsFUKoQosEFEUsMq+sbDT8co+qbfwFgTKRvjFg
+	 A6+lIItH9Rfs8UC/mikfg4bKMWvquJbOanTvBqY44pLR6b2aQEb3HVqzOsMpnVHuXkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gibson.dropbear.id.au;
-	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq;
-	arc=none smtp.remote-ip=150.107.74.76
-Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOf7Ra2e;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E33F606A31D;
-	Tue, 15 Dec 2026 05:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E33F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E70606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E70606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=cIjTJTzq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797314207;
-	bh=1GGJy8lPxeK8heOLN/MUxqCGcTdC7KOLklETcsqMspE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=cIjTJTzqTcDtgQm3vdT4W8Z+VlKIM7r4RMACdnC7JthBvyWDPgdFnGmCTeiEY74jI
-	 lEEfAr7fa4Q2dhsMHQEUgdW3ebkYSTH17QPPnQBmWfR4nSK69a8GbH1mJXaKxW1YZH
-	 wByTjKIbkd5Kr5i/2t57XyGshtzzDpkjL7eA4FyCm6FJ6loVJHI0OCv2162PaPtp00
-	 ceOdw4i2C6jC4v4hxID43FNEpo83dsmqML2F4cbXs6o5LRtRxFJuKPelvN3LaSvRt7
-	 ER81sxY16vO86B+c7UKvICdCt/E7eK/KNs5Qkna+p98sLFuzuBQntWjeLhUK7KbXsk
-	 ROA4UL4Sl82kw==
-Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpRBl5NbXz4wJG; Tue, 15 Dec 2026 16:56:47 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 16:56:39 +1100
-From: David Gibson <david@gibson.dropbear.id.au>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
-	Ayush Singh <ayush@beagleboard.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
-	Hui Pu <hui.pu@gehealthcare.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
-Message-ID: <ayDWirKCgxXvlJNW@gractus.seuss>
-References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-3-herve.codina@bootlin.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOf7Ra2e
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id dBQ3xmyiyV16IdLYMxkcF0; Tue, 15 Dec 2026 05:58:22 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dLYLxnyF4YsqSdLYMxH3Zy; Tue, 15 Dec 2026 05:58:22 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b20d6fe
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=cFklN-HvRv1V4D7ma7wA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=v1X6rdCWvo08aTbzg2EEFgu9XJIdGAGcRfOaVeGwpY8=; b=lOf7Ra2eaVon
+	aNBqe2UtYmYLhp98I7k2ZJVi00vSf4XkqEHuywwvwvmD2m+YhZk5zh2gZaXtXBkMqm5wusdI1XRCy
+	ysHlIelVcx6mdjOD7Jaihu3f0SpdaI6Hb4igptW4BLo7HpIbfk7ja7bgha/ysFxF/ifI/fVs/ynhw
+	G92HMmsZOSYCcz5JmUazk4FNC+7LSLg3vWONjVLGqPHiRPeNWYWBzmWHDoxS+r2LpgQgS2TWKiPsZ
+	P2m49304u1UUQ158IV3hgfzdOaY0LIwkC6Dd+dfpGbEUFa7G0pVEKnW88yFPMA4OCz7Ajgwazetsp
+	nJDpCNqQKr13XHRicpl9UA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47406)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdLYL-00000004EZe-2Fpl;
+	Tue, 15 Dec 2026 11:28:21 +0530
+Message-ID: <fde0375e-fb32-4f55-8279-995a20303988@roeck-us.net>
+Date: Mon, 14 Dec 2026 21:58:20 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,250 +75,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="T3zE+98w8eLxAp7Z"
-Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-3-herve.codina@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] hwmon: (ds1621) convert to hwmon info API and add DT
+ support
+To: sashiko-reviews@lists.linux.dev, Miao Tianzhong <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261215-ds1621-v1-v1-0-eefe242a5fb8@qq.com>
+ <20261215-ds1621-v1-v1-2-eefe242a5fb8@qq.com>
+ <sashiko-outbox-270023@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-270023@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdLYL-00000004EZe-2Fpl
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47406
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 5
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfEJqmZHMyZfTJmoTDGxbWNexeiBT/8OliMVOr5EBgGvlXmQEOSZkao3uPWvEVlUwEOk3FihOyb96aub0I4PPPFcgLZ33Sgn5p/PFO/sGTE2E0pegFWNX
+ VzhEf8V90an2UgvCCH0vqFKECovb1myvXc7deJ5hqsEAZYoLBK9VWgHrp0yFR+6Vd0q6V3rO6zsvNtY1n014qmrjJ49jlblLpwe0tkCGqqnkOkbl9Ls4KwE5
 
---T3zE+98w8eLxAp7Z
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/14/26 21:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [Medium] hwmon: (ds1621) overwriting data->conf drops latched
+>    transient alarms
+> - [Medium] hwmon: (ds1621) unlocked read of data->zbits in
+>    ds1621_write()
+> - [Medium] hwmon: (ds1621): fixed EEPROM sleep skips NVB polling and
+>    REG_CONF writes
+> - [Low] hwmon: (ds1621) partial cache overwrite on I2C error in
+>    ds1621_update_client()
+> - [Low] hwmon: (ds1621) extra_groups and private mutex kept in hwmon
+>    info conversion
+> - [Low] hwmon: (ds1621) mixes API conversion, DT support, and bug fixes
+>    in one patch
+> - [Low] hwmon: (ds1621): unconditional 10-15 ms sleep under locks in
+>    ds1621_write()
+> --
 
-On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
-> The fdt_root_offset() function has been recently introduced.
->=20
-> Add a specific test for this function.
+All of those are real problems. Not looking into details,
+I specifically do not see the point of keeping "alarms" and
+"update_interval" unconverted, and I don't see the point of
+keeping a local mutex.
 
-One nit noted below.  This can be folded into the first patch.
+Also, local caching should be replaced by converting the driver
+to use regmap.
 
->=20
-> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> ---
->  tests/.gitignore     |  1 +
->  tests/Makefile.tests |  4 ++--
->  tests/meson.build    |  2 ++
->  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
->  tests/run_tests.sh   |  3 +++
->  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
->  6 files changed, 101 insertions(+), 2 deletions(-)
->  create mode 100644 tests/root_offset.c
->=20
-> diff --git a/tests/.gitignore b/tests/.gitignore
-> index 69693129..914699be 100644
-> --- a/tests/.gitignore
-> +++ b/tests/.gitignore
-> @@ -56,6 +56,7 @@ tmp.*
->  /references
->  /relref_merge
->  /root_node
-> +/root_offset
->  /rw_tree1
->  /rw_oom
->  /set_name
-> diff --git a/tests/Makefile.tests b/tests/Makefile.tests
-> index dfb2fe52..f6b22fbd 100644
-> --- a/tests/Makefile.tests
-> +++ b/tests/Makefile.tests
-> @@ -1,5 +1,5 @@
->  LIB_TESTS_L =3D get_mem_rsv \
-> -	root_node find_property subnode_offset path_offset \
-> +	root_node root_offset find_property subnode_offset path_offset \
->  	get_name getprop get_prop_offset get_phandle \
->  	get_path supernode_atdepth_offset parent_offset \
->  	node_offset_by_prop_value node_offset_by_phandle \
-> @@ -44,7 +44,7 @@ TESTS =3D $(LIB_TESTS) $(DL_LIB_TESTS)
->  TESTS_TREES_L =3D test_tree1.dtb bad_node_char.dtb bad_node_format.dtb \
->  	bad_prop_char.dtb ovf_size_strings.dtb truncated_property.dtb \
->  	truncated_string.dtb truncated_memrsv.dtb unterminated_memrsv.dtb \
-> -	two_roots.dtb named_root.dtb bad_proplen.dtb
-> +	two_roots.dtb named_root.dtb root_offset_12.dtb bad_proplen.dtb
->  TESTS_TREES =3D $(TESTS_TREES_L:%=3D$(TESTS_PREFIX)%)
-> =20
->  TESTS_TARGETS =3D $(TESTS) $(TESTS_TREES)
-> diff --git a/tests/meson.build b/tests/meson.build
-> index 97fb15a6..3d16ae23 100644
-> --- a/tests/meson.build
-> +++ b/tests/meson.build
-> @@ -17,6 +17,7 @@ treegen_dtb =3D custom_target(
->      'unterminated_memrsv.dtb',
->      'two_roots.dtb',
->      'named_root.dtb',
-> +    'root_offset_12.dtb',
->      'bad_proplen.dtb',
->    ]
->  )
-> @@ -76,6 +77,7 @@ tests =3D [
->    'references',
->    'relref_merge',
->    'root_node',
-> +  'root_offset',
->    'rw_oom',
->    'rw_tree1',
->    'set_name',
-> diff --git a/tests/root_offset.c b/tests/root_offset.c
-> new file mode 100644
-> index 00000000..029f84b6
-> --- /dev/null
-> +++ b/tests/root_offset.c
-> @@ -0,0 +1,45 @@
-> +// SPDX-License-Identifier: LGPL-2.1-or-later
-> +/*
-> + * libfdt - Flat Device Tree manipulation
-> + *	Basic testcase for fdt_root_offset()
-> + *
-> + * Copyright (C) 2026 Bootlin.
-> + *
-> + * Authors:
-> + *   Herve Codina <herve.codina@bootlin.com>
-> + */
-> +
-> +#include <stdlib.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <stdint.h>
-> +
-> +#include <libfdt.h>
-> +
-> +#include "tests.h"
-> +#include "testdata.h"
-> +
-> +int main(int argc, char *argv[])
-> +{
-> +	int expected_root_offset;
-> +	int root_offset;
-> +	void *fdt;
-> +
-> +	if (argc !=3D 3)
-> +		CONFIG("Usage: %s <expected root offset> <dtb file>", argv[0]);
-> +
-> +	test_init(argc, argv);
-> +	expected_root_offset =3D strtol(argv[1], NULL, 0);
-> +	fdt =3D load_blob(argv[2]);
-> +
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		FAIL("fdt_root_offset() fails (%d - %s)",
-> +		     root_offset, fdt_strerror(root_offset));
-> +
-> +	if (root_offset !=3D expected_root_offset)
-> +		FAIL("fdt_root_offset() returns %d, expected %d",
-> +		     root_offset, expected_root_offset);
-> +
-> +	PASS();
-> +}
-> diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-> index 1d3e79ac..65ea5894 100755
-> --- a/tests/run_tests.sh
-> +++ b/tests/run_tests.sh
-> @@ -435,6 +435,9 @@ check_tests () {
->  ALL_LAYOUTS=3D"mts mst tms tsm smt stm"
-> =20
->  libfdt_tests () {
-> +    run_test root_offset 0 test_tree1.dtb
-> +    run_test root_offset 12 root_offset_12.dtb
-> +
->      tree1_tests test_tree1.dtb
-> =20
->      run_dtc_test -I dts -O dtb -o addresses.test.dtb "$SRCDIR/addresses.=
-dts"
-> diff --git a/tests/treegen.c b/tests/treegen.c
-> index 3e7a6f24..c9bf5711 100644
-> --- a/tests/treegen.c
-> +++ b/tests/treegen.c
-> @@ -701,6 +701,53 @@ static struct buf make_named_root(void)
->  	return b;
->  }
-> =20
-> +/* Tree with the root node at the offset 12 */
-> +static struct buf make_root_offset_12(void)
-> +{
-> +	struct buf b =3D buf_init();
-> +	size_t hdr;
-> +	size_t p_int, p_sn_int;
-> +
-> +	hdr =3D emit_fdt_header(&b);
-> +	emit_align(&b, 8);
-> +
-> +	emit_rsvmap_empty(&b, hdr);
-> +	emit_rsvmap_empty(&b, hdr);
+Thanks,
+Guenter
 
-Why two calls to emit_rsvmap_empty()?
-
-> +	{
-> +		size_t ss =3D start_block(&b);
-> +
-> +		emit_u32(&b, FDT_NOP);
-> +		emit_u32(&b, FDT_NOP);
-> +		emit_u32(&b, FDT_NOP);
-> +
-> +		emit_begin_node(&b, "");
-> +			p_int =3D emit_prop_u32(&b, 0, 0x1);
-> +
-> +			emit_begin_node(&b, "subnode");
-> +				p_sn_int =3D emit_prop_u32(&b, 0, 0x2);
-> +			emit_end_node(&b);
-> +		emit_end_node(&b);
-> +
-> +		finish_struct_block(&b, hdr, ss);
-> +	}
-> +
-> +	{
-> +		size_t strs =3D start_block(&b);
-> +		size_t s;
-> +
-> +		s =3D emit_string(&b, "prop-int");
-> +		fill_prop_name(&b, strs, p_int, s);
-> +		fill_prop_name(&b, strs, p_sn_int, s);
-> +
-> +		finish_strings_block(&b, hdr, strs);
-> +	}
-> +
-> +	finish_totalsize(&b, hdr);
-> +
-> +	return b;
-> +}
-> +
->  static struct buf make_bad_proplen(void)
->  {
->  	struct buf b =3D buf_init();
-> @@ -751,6 +798,7 @@ static struct {
->  	TREE(unterminated_memrsv),
->  	TREE(two_roots),
->  	TREE(named_root),
-> +	TREE(root_offset_12),
->  	TREE(bad_proplen),
->  };
-> =20
-> --=20
-> 2.56.1
->=20
->=20
-
---=20
-David Gibson (he or they)	| I'll have my music baroque, and my code
-david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
-				| around.
-http://www.ozlabs.org/~dgibson
-
---T3zE+98w8eLxAp7Z
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1ooACgkQzQJF27ox
-2Gfc0RAAivW7UF74utx7V0VnGdm1cVKfvABRlhv2WaB+qPuXdJfPoawFEWmVdl2D
-0HY2bz0zcBXOvu2ujLl7xzYNSz+/DertN7cx1wjjf+seK1cJakfp3tcf/qlmpDtx
-PI/c+3n/oS68PHCAPrw/GsJ4r+CkFc57uwD5OEco68gs6lg91sxG2ekpzWEiW3f9
-7l8PT2cKrPl94YDGwuXsE6F2cwKCxvr6cC8ViqHzKpIcjiP4en7pM3QLQTLvw0Ry
-s5lDJ4FE1M0ddm73t/+ralsPYtas1E/80rajCJUqYD2+gLYtffGmsCaSrDFN0rFg
-aIoGWTbMxjCyiNHk8vHwpSnN/DlL4xwihHhKY9J7+kZezYYCcv7+HdnDlHVBmky5
-VuNKczl3T9L+EpLiG2wpVMpJWWwO1h8gr1CKRB2D7XRpzWbxs9Rg0yltvy62NVDX
-C51xLywt4fRjdED2kVmvie4l8iTlnhKZ37yi88JxsjY++Vst9zIhOeMmotqS1Hsh
-HLNk38oMXupy2RbLkFnFTwMd1UlKDHhM3UzeJ6ZMmugdYrrJQn31IjpnjsRaPH2h
-dA1AgraUu/XcTeLunIzI+F6Tk8yPj7GOr7UDwghgDw39pDt3UQ+eu90Ej4Lr4Ydw
-9vfDCZze+gcagrh6lNGcwdci3NRo6XvxJUBUsSj8umprxr5KQKA=
-=Vqjv
------END PGP SIGNATURE-----
-
---T3zE+98w8eLxAp7Z--
