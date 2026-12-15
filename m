@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367899;
-	b=ce6rjZyOsjRi9mXFUKQrnGkuAn71PDV302IVmjRXsk0VPuWJFhzKf93eRIq6nmsrfqwe
-	 ckJmbtk56nB3wHLvyWQpKNGnEjFdaka4r3S+rOLhBcQOpXrEUocKGbrjM9J5XdHPSKf3o
-	 vz2LGtaaLIKfqObeXbmgqo/Jlxtumzh3cuqJg8DWYIkIYIFUNS7jxAX4rjDqdb9A/OGEf
-	 2DfkRNQxMirDFAsj+enfz6ZshuqQsDbiGNZhefigaFSPULh2QdpDwpHqCKuDcSsM3HkCP
-	 UUgFrMN0eewdixcDm9VRn1Zqa8gjeStpOSY8XymYiaYop8GjghachN73KXdxV6AYo3Q==
+	t=1797368036;
+	b=18ob+B4ogYwAKILC6VaqjuvUeE14F7cyxe6NmMRv1nCedlnyBIDMkmw9rkZAZkI/cpCh
+	 98HqQpPhmggP156fqb+vk7dyeZWweh9jJCc6XyhAcSkU/PzWLTuhNTwLeXCaGce3dXr5n
+	 eO0n+TeBu0FaqEqG0LEhld8nMa7LAkE6gsJRFiy0GOgHR57tuhh9vqEP9Bz+rxWBuonA+
+	 cm7T2CqCJXKf07Zgy0BKpOz7VgaEQmxXKwNb1BJarFPO8wd0xL+iA4aGAm5FjSKg3BF59
+	 TiiG+JOTIqIeL9UszGkYYk2l9IfxvFrToJGhKxSZqyit5giR5Z4+fvOReV6knj2iEhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368036;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k86IdardMtV05IZFIkIcA7JmkiUOGvjbRb7rDYTEUTY=;
-	b=X+GePdQFWFE67ZEFir0pdyRDgu4mKpT3E11bXXWUQE5+FcSsmZfrSt2LK96TcLdYqqYE
-	 O1BNLkEV0DuPitBEGZGb1l8nqoCxEjaqpGYhaU+XxNCYW8axa4BxVJYVFBIbGdE/kiJDN
-	 pomK+CrL3oK29Lwz4iYCOwT/rQxXYwzaQuep0UMbXNXqNuGYT3grF+l+8CpQM4wv5pPLe
-	 IWxMPNWLiid/hwAYLknaUQUrlQR6bvix/gmBwPm7SVdfOOIn9jTmlSCe7sp4RHUIPAlwq
-	 blmniYGIvXFaIH6qVp+/gPYK0RySDMfdGHewfoRiZKr5se1p8hhznFoAF9TyO1P+2KA==
+	bh=o7GEqI18c3+IvZN2q+jC+53BgHJAmeou1hqO8TOx1DA=;
+	b=jmday77EXVdD5WUmpW6yxuOzTV+gJ1Nx7zCXYck+Zo2F5Fo3IG/y9xwIPkNqk7yUI+d7
+	 7Mt4EalpFRlwLpOYB8gSTKtKGNX1h3taE8j3HDOm6uYF+Xj9Qd78FTfDU6oI8vo6Wcw7o
+	 AdXfq7VGvwNxNiT8whw3NXLYYfrqsKZE3sqgTHjYRq2opLFjTmBk9kQ+Fr9HKpRR1nS2O
+	 5MEgQ9BEwH98BKr0TdafpqD1XNTrUaFeemtUyEZv9vRzEbt8kvDdXqP6LvZlu00sEGhlo
+	 yEeaO995jBpvuxWNu4qMuAJoKYcVM4G7rsnsGGqawjU+enegvjjbz4maWrqfaiFFHjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igodD2px;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZJEO6py;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36493606A31F;
-	Tue, 15 Dec 2026 20:51:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B550660A3839;
+	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igodD2px
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82DF1F01565;
-	Tue, 15 Dec 2026 20:51:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZJEO6py
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DB51F0156A;
+	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367899;
-	bh=k86IdardMtV05IZFIkIcA7JmkiUOGvjbRb7rDYTEUTY=;
+	s=k20260515; t=1797368036;
+	bh=o7GEqI18c3+IvZN2q+jC+53BgHJAmeou1hqO8TOx1DA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=igodD2pxxco3nlT0KVTXajzP3RVOIi4YaEySjkSjUONaS5N3aB/hRwH5JKtKojuaH
-	 poc5oSIaqCEiSUa5u33OKDMQC7BdkhZK4iykJ3+77TP3jutDmqLXBSSnjCK4Koz2So
-	 kKeX7MWRlLc+Rfw1iR6If0CuUoARre7Aj2aP5ffkJknsyXEOBrZkrJs0XynqXuPfGN
-	 JS2i/PRbeMPUTN26WNGrcFKSzv1x9BEVW5HBUOJ/Vx/t0ksDBFyMrY63f0wble6tJP
-	 RtmqcPvue4asgggtjMnvZxQ5Ml1/PducBu+AnaU8BJ/aQgyebNJBMYj48k5l0BAgBs
-	 FB29yUZxAUzkA==
-Date: Tue, 15 Dec 2026 14:51:37 -0600
-From: Rob Herring <robh@kernel.org>
-To: Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	b=KZJEO6pyyFboW7nZhOo7oDyj+I+DSYSKvgPT9tPCayQe6SvL5hXZhNQUI1VBWQfQi
+	 fLBM1FHs3d91NqTLhwvbR0NS2Bzny/j9xcawpxUG22mmIsXIU2Q8Zr+FXq5uMbEgq5
+	 txb+r5LtwmWPfPjXVyBwIs6fwyyV5fZfazoE3Ky4Oyf8A19OOsjGwLBCfqU6NKsToQ
+	 gcP7HjaYMDanIB9ZIR2s8E//EFSFuEdJdFigw6pwYr98OMh7EOHFxVNtVwKpqKspIy
+	 /c7ZzL4ed0RuncrcFmanlLsH4Bm8kr5K/6QznZHQWq3DADn4ajNIP6YFSa6ei3oOp1
+	 4vmtLefpD/jlQ==
+Date: Tue, 15 Dec 2026 14:53:54 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Stanimir Varbanov <svarbanov@suse.de>, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Jonathan Bell <jonathan@raspberrypi.com>,
-	Stefan Wahren <wahrenst@gmx.net>
-Subject: Re: [PATCH v2 1/3] dt-bindings: interrupt-controller:
- brcm,bcm2712-msix: Allow multiple ranges
-Message-ID: <20261215205137.GA3833161-robh@kernel.org>
-References: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
- <20261204-nb-bcm2712-mip-msi-ranges-v2-1-d3f31e52429d@tipi-net.de>
+	devicetree@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
+ support
+Message-ID: <179736803409.63484.6716526019441377748.robh@kernel.org>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,17 +67,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-nb-bcm2712-mip-msi-ranges-v2-1-d3f31e52429d@tipi-net.de>
+In-Reply-To: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
 
-On Fri, Dec 04, 2026 at 10:18:21PM +0100, Nicolai Buchwitz wrote:
-> The MIP outputs are not wired to one contiguous block of GIC SPIs, so a
-> single msi-ranges entry cannot describe all of them. Define how several
-> entries map to the outputs. Allow the legacy brcm,msi-offset only with
-> a single entry, which is the only case the driver has handled.
+
+On Sat, 05 Dec 2026 16:56:29 +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 > 
-> Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+> Document the serial communication interface (RSCI) found on the Renesas
+> RZ/T2N (R9A07G076) SoC.
+> 
+> The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but its
+> serial clock (SCK) is not a fixed bus clock. It is fed by a CPG mux that
+> selects between the PLL1/PLL4 dividers and an external clock input. Since
+> the clock topology and the resulting clock handling differ from RZ/T2H,
+> add a separate compatible instead of reusing the RZ/T2H one.
+> 
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 > ---
->  .../bindings/interrupt-controller/brcm,bcm2712-msix.yaml | 16 +++++++++++++++-
->  1 file changed, 15 insertions(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+
