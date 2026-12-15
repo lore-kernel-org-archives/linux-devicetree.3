@@ -1,92 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.107
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797336605;
-	b=tguYGCY3BFyIbOnil49w1YI/wtzxNUWlOGBMx1+MgZw2nSFbJZb3lqbdoaiTjV+S/M5K
-	 zgbGS6NTncy+RDTOEc0c58Vi+GmWSsIGoX4DR8YWQpHJVX1tRFYuPbZoOGv13CmRLygfr
-	 kzLnxgrwixs8LCWZlM/66w2wolcmC3OU/uBWXzkFM2q2bZ6Iq8xKVQpR9LSjJqxRDnMmK
-	 xOI9tjSm9bNhEinD9veSrm4YLG9Ktim+j0iFS3EXaornA8j00EGPVjRhUSPPtGDapnZIm
-	 KxM6F+74pwjccpUyEIFsAIhS5xbLmhv675f1hnQqEI+8BvCwnmzHP3zxHgHHzXZDKrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336605;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
-	b=FsCh6VHuZVJyREQDsU1EN6262DH6YRfX4NQbQKbSJ9IpZ+MdBBFLIXhqCOwIZfhPoRSz
-	 5pKobCxxm/b7wXJqD7m2wfX5qpqp9cpvtcgJ38jBLLUrrsTu4o+uNdG/EIzKkUqe/Bo24
-	 Jzys2sdVGL8Digu/gXf5DoIC6pOefmAkvwO7I0h3BSm0YIt6HVoYp+F1p+okDvkzmsjtH
-	 AIon86bFiZQIyQyMnSGH/XTqx1imVX3cIkTRsxvHZs+EXdp5G6Z8vZBgZYJ/qBBEeFWh6
-	 sWbpalAm22bSHllHXommYNUexzWxjJXc52RBwe5W5FvLas1MI10sZDqklXWL1SrOyUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=UAxub72z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.107
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023107.outbound.protection.outlook.com [40.107.44.107])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797336616;
+	b=JpaowBGiF/Oqg1xCjyM9/ctd1JmZkTge3TEK5Z+U0C9WjzmNOPs2BkVehyb1TeXyZJZJ
+	 ldYTi/H6hritPQ7AvKbzaP7Iwv/sm4TgsDdXzx/2g8eRcGuGFN0sLfSFuBw5S9H/Gloxv
+	 Ss1dGKLDthVikuiF23qUnIZ3O/NxEqs1hl2l5D/YwCvcWsyXGXLVo/9MamIBNwHNQpARj
+	 FEfGCP2p32ivddXgNbCHed9RvtZ8C8F3bVN/8A+QJQCG5EVN1JtBX19HhKm0P9LUpTCIp
+	 aQ+nNnNaJ/O8/RcmhCjBB8g0XP6s+fVkLe+lN7yFAH5povqrgXbwoiMmG8z+O2cnlJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336616;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
+	b=n26EFmkPiYTOxMcdcdpZ/kY0D+2Q2C/S3PLxygMs9go6rod/Uej2I28NRifOOrFY0Ezm
+	 QMU6h2+vKv2MOT085xVhuquHnBss710nLGwJLNzmIQb8BMgPajnsnhS9ADY8gDOlS0Nn/
+	 egE7aDfZYQv8jS/GZpto2o9Uj8aOp/SH/W6CbUVLGRKncAzYACbuyXd+in8BzPEO0Aq04
+	 j//1xFAhxbLeDy3mD7rreAtzEVc1WvmysPyNAoPClGY0CrweWSlZrn4nXP4/SoJfDZwFF
+	 NPL+tncJG1sTXoqMUokOgwp6zrb+ZqMfteNOogEOinazIS7dGVAoYkuEh5R1Ik5IcVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177D606A31F;
-	Tue, 15 Dec 2026 12:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98364606A326
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98364606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=UAxub72z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bNkHSQQB/e+OtXJOV6OZz0HOlZT8xklLPzsbOCKQmU258Gr1kncuKs0vjdXOvTXRNPzHv8TlsLVLAu5Q+tZ6n4KRK5e2ovFXjuQT/kljGr2UBCXdOFAzRMEAbzMRWiLm9V2EVImSg6e28JTRvxWMRLvh8ugGtL6MzFdyQlJ8oRax2eyWAJWRC2fz42dH0sDUObgkJ7KheFOUiSCPB0HsC0Z8gdJDuez4n/C1sDg9Mfklv/zUAdbeFa5c9NmLLLqSthcFw59Ra2q9psF7xkwZY96AFbiJ/tEUHzdcg8QZvZFLsHjWZL9u5YmI+qHmlMbGJarzJcFLXu6Hskg0RjAXvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
- b=lw9RKloY22RPgD5pd+IoKX4v/AYoaH5+aiTp3M4RzndX/qOKwDSzyvEV46zkyex7ed0qHlPHa8xVouzBns1YKK/zZtdGlsvCAnM3M8XK8cMa/FM1iESo/RpE0Ykug8FMNwedOfRLbMmCML7Zt9y36oXlScIMeXfRPYsZTHv85sCPVJUM+iqTPy0XbITW3s8NqwjCAbImssv/FK8dzmtZmlR/muYVOE0/dt4pm0+qv1FQ6WHNrIVnktHCVU+MXas0rIeJeQ1sNlMK2clTpxAn9hbfP3iXDy/ENBH/xBMwGMmFvwWAVX95B1W6toONCRiWg4KHFupwZKPY7Pg8N/ANtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
- b=UAxub72zJJ+JRbaL81PxIZgZdSJJe0H1O3Frd8sIPUIG8kWoWV1nKkkILVyg3rANIsoGYmZmEDUq2YJUl4jTyfoPiVJ1ZEPn/RzT3zZwDTbPYe/vBjkX9NtFx7udTm0oXn7gVRUEwHAHUWzblDmZHs7+nC3BxnuxJRTR8iKeXctDra9os3Jz245I3IqvcWEySjhQL2N/YB/A+6kx3jgNZwzaRYI9YD/jQT7RcxEYMS3IiA2dHE4UofgfFOT5sskp3H1s7iGjjzMP9r6KFyTvbURDD3KZA/fXiyWZZxlMKnsEcbUtnmJf1pPTj0CJkcBxKUMYxqdVzeN3G7vwFol8Sg==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by SEYPR03MB9485.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 12:09:59 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 12:09:59 +0000
-Message-ID: <e070be0d-3166-4ceb-9203-4ca028bed7da@amlogic.com>
-Date: Tue, 15 Dec 2026 20:09:56 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v4 13/14] clk: meson: t7: Model the PLL pre-divider as
- a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-13-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260967@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-260967@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0013.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:117::8) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e3b22e971so437979f8f.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:10:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797336614; x=1797941414; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
+        b=X3B+asiJLW25zdn7/DcB8vitxiPbIxyHp/Qo8eHBlxj3MFfG24WUc7OEu9qOW17mQT
+         NyckVVhZHK/9QfAXR7avUoKh9rWV8O8kKpZvE8FlPc7Nsql8TnvPa5H9QdmfybXEOyzS
+         kzF1WKt6cxTeAp9xQxMKWR++9FRVnotoPQbEQEDA86fH7XgwhD7jIXojno2XDZMLwF/s
+         htqLYds7swmYXr708kkrm+TLz50UWImiMdv+WvuWXaAult4UuxW/WKy0vvTUqeG9DZ4v
+         hSj1O1bjVtTWsU8ICJr+vkH3MOjX/cJ5Pe0qoDhYxGybpohu1YSTcYt2lj5A8RjugVHI
+         imcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797336614; x=1797941414;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
+        b=XFpSWcaiIy0b065sIna5hJHkkdAxpHnKfCQTrd3NSzFJ0x0ALjz3mUqhFMYdSl5vch
+         7wzdLFoKFppXjx8XbAnFF+hmCHKLqUmSZ++G+keFHZQu12tHa8+9nj2m7Squ5aK/NhX/
+         38zNilNMYCRTnH3APUEX+rdvKjqEOonMaFLv451cqDKaF6iiWsSCsTptnTSoJVVHIWe2
+         zufg8f/C+EIohgdLC2X3ArhQ7OWq+8paflS3nyTDu9AYbfZGjOczU3RLHQ3tlDAhI/ML
+         7CsScA6oDrDWkjK2N5oms7mvUYPbOaJFv8leWyhoHjRMQa0Wyaga8GqtO4f87/t62TAO
+         v5zg==
+X-Forwarded-Encrypted: i=1; AL+hErEsRS5fpeQzc7QE/9Hb2OszpVdoHZQgcFD4SkxdWftYn5HMar7tcg4MF8Gk1SVldrgaMp3aIBQ+sScH@vger.kernel.org
+X-Gm-Message-State: AB4q+uG18VR1LIN5wIxTlM4HPfJE7G0ePaL5LcmVF0P5cqPIrEPn1E67
+	Khwb8tbrtAZSs7zfrVSxyxdQNYGtafrPuGCjFNFlkoKO8GZKb2xaVzP/mGgoMZwyxA==
+X-Gm-Gg: AZFdTZf6K0nleteWIRIemZas6hbQnSXWebaazXkSzKRA2ntS1KqQdbcmORC2gxQ3rrK
+	3koyux4qh37+lsIZqkrbl7FQg+OJ0unhm0IZ31oWfrljqx2xcId3L1+h3P73juRGigev0XRyrCI
+	7bKobtePXdVTJvLRmD/iRIsCBfiRaOAH7e8MPzdhmDNKQK1U0pktlLQP0Ls6u/zUxYz5q9KFaWe
+	GIIMTGH+9txkNKGWJg8FCere6jmL/nyBMXnFunWPCHXuE3TdmYVNZW2V9R9xi1120UpvdKdEP9R
+	YcITjQaqVpXRPFp+G2SvoZDgsIEcEVBogCeOoflW0Yrlp1Xv+d1gIKq4ZbW9Zb+uaNdNjqGGu+W
+	PuCFdtmQ38N0sqb38o4dg/jRB84ayKaOV4LWa438ogYUIuOGvHpT2y5FTbtoQm38JlnQEurpKe9
+	eMhi1BhnuOGZmsDSAdqZBO5G3dGBauS+eaaigXCyIHLcjnCcl0PpUDiKa9wXRxJmf+sIzhLsyhF
+	p7fRQkMJIzbfOabsJDQ726jZmANHDyjpXP/TuGmK/BDR21nRg50UZZL0yihwP2LdC14TuZw9miA
+	gDXVhNjRFH43HHY93ZzFukZYEOQgi3kcgdQ=
+X-Received: by 2002:a05:6000:983:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4e924c51b2amr3746645f8f.11.1797336613620;
+        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9636ce9cbsm3041792f8f.11.2026.12.15.04.10.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,188 +87,175 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEYPR03MB9485:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f9418851-5afb-45dd-89b9-51cc0cf12a06
-request-id: 9646dfee-2628-4886-81d6-08df5aa45723
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|18002099003|22082099003|10067099003|261028144727099003|261022113327099003|261026140227099003|261022105027099003|261021123027099003|261009223027099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	sxiOsYS0JXP1NSDuSXIix4OAORAECG8RMnIOryMSrZBD2nOt/pGduL7/YmrhKiOkX4tyOcRRnn1RI5Z2ZmPxGpuTBYCFFJCPxs/pTp1ezy8OD2djA6HNs7OjnmI2XDZLQ8qU4V1Sw1hfwlY9GUwYmKUgpL0Fu9o3df8GqOLvSKxX5cnsjXpXqq+3T1j7mO2iLpny0An/BK7WnIBAljjcKbY5sxtCbcxGLd+RmqmKtE9nMscyfjeffnpctH8KeZ1ZGPcDhFYpdGHUewwAoJynZjfbUuwsvwgpiGQjTRqU2ahl53FjM2h3yk7mQ0zXAB6KdMi2dwut30Tf6jposYdecJdM0AlEee+seNwz9qaBIkSjraKioHhTVHBAY7MuT5aBWX49olV8uNooCo9kg9e6INUkxQ2WafPLsUddaXUJkIZ54Gq8YtL1goyapw085cMg6z3ky9j4eBber985xB9oVwoCRsDrjG4vrgV3jzxpWM25VDvtT3r0jroZtxH9bPrwpJPo+jNQun7GzSJw2RuWD09D9EKc5tChFB6dJkUlt6L7RCOMS7QfbRnZui2l3B8QjMHDx1WPuJ7sllVm01WDee/V4bgafZLB/njBW7kNyN0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022113327099003)(261026140227099003)(261022105027099003)(261021123027099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VFp6MHVuU2xpQ01FMGg2aVZ3Zk8yb0FkV1M5WVFXNUZMSFR0b1hyNEVsZlE2?=
- =?utf-8?B?ckZyL2VCL0llcDJEVHU3THovWWk4T0xHYkZFaExXdUVZcjF5bGJ1cEM1RjlS?=
- =?utf-8?B?K0dGTEV3WTVYcWhaZXM3YU5qMHRNQ1U1d1VFSnJhM1V6N2VrZWVxNkcvZndU?=
- =?utf-8?B?RlYyVU9ZUCtOYS9EMi9RQ1dncndmUG43NEY3SUVWa2NzSzh5WGlERFRCWGMx?=
- =?utf-8?B?OGF5aEg4WXJIOWFyc0FlMVE4WUw3aFk2VVlzWnhvclY5T0dFc3Z2cWpGUjk5?=
- =?utf-8?B?eWYySEIyV2ZzVGhGa254S1JuWHFURnBLYkFBMUE0U0E3aXFEMVRlTmpKamtD?=
- =?utf-8?B?SGtYK3U1dlhQVEZUM0p4MG81RVYrQjVWbXpOMmJLREV2aVhZc3dva2xMR3NH?=
- =?utf-8?B?eVhXOThnbzJSYTN4Y1EwMHU3eFJzOTM3R1RxUmsvamJST296S0JxYlhGd1Zh?=
- =?utf-8?B?b3YvaDRzQXBlSkcycVo5NVlGdE55d2dsU3BnZkFyL0k4dEVKOGgySDNkWEk2?=
- =?utf-8?B?K0hYMTJXSXdibnZBQ09GcG1ERU1ZMVVOT0VrUFBLbmRKeXNqUkJFdW9sZVRH?=
- =?utf-8?B?SjlaOHdnalEvUGVLMUlJYnV3WVhQOGxnbm90V1dKNmE1Rm5wVXgzRTkvNHFE?=
- =?utf-8?B?MVpFajRZcml5MkxYNHhVdFpFVHJFbi9sSE02WXN5aWtTRy9zSVlScVVXY29l?=
- =?utf-8?B?OXRvTHYvY0p6aWI0ZjhidnRoMk1DV2NYM2hkaGUyQ1B0bzFWbWYrRVh2TDh1?=
- =?utf-8?B?dGo5ektydjZCdU52cHUxRFpBUFNXK2pESXA1Z2djSGNOTEtQUExuVXozTTFW?=
- =?utf-8?B?aldHWnlmOGVBSDBtWjdrdnZ6dmVMZmhEVFdPVU9iNXJYOWllU2p0SVpXdUlJ?=
- =?utf-8?B?LzR6bzFobWplRmhJODNRaXBoSm5WWXlWR29rbGZGRGZIa09SQitXZVVPR2hs?=
- =?utf-8?B?NmJVeU9TN3FxTWl1azc0cXVMRlA4d3JIbVJDSFVHeG1mcUQ2a2dvOTdrck5R?=
- =?utf-8?B?U2twR0lTTmFJeFRyZjlEWlE3UjZMUE9XdGtFNlZNRjJhMWRYeUxUSlRUdk15?=
- =?utf-8?B?L1BpRHhXSklCZXhiSDE1bENuaWU1ek9odHpTUytVZWVrRVJDRWxONlZtYWF1?=
- =?utf-8?B?dTF3elh5TU16UUN4K0htK2JQMGpNN3JGd01hRnNSWUZGS3BMTUpiUEg3RVpp?=
- =?utf-8?B?UU9pazZJRUF6R0tZQW40bVdPazhwenFjZkc3NVc3QytQRlpHaEp6SFdNTmda?=
- =?utf-8?B?MUxkRG5jWHlmWmIvUnY0VS9lQ1Y5aURlSnIrK0pQZTFyM0NxZFVMY1pGUksx?=
- =?utf-8?B?djhaUmZmMU1IVHgxblp3eGtsSVFzMUtiby9acWVFU2UrWFNCckx6Mm40aGpQ?=
- =?utf-8?B?MUREbXVudVJpZldnSHJtcnM2YlZ3SFI2Mk9xWndTNjNKbGE2VDlJbnp3RnpG?=
- =?utf-8?B?YkZzSWhzd2FUS0h5aGlHaFVoYW0vZ0t1R1FMSHBTSDYzUSs4ajN3S2VVRS9U?=
- =?utf-8?B?KzduaDBjWEJPOUY1R3Z4RDBCM0F6dlpOWmFYWm0zcW9WQWFIMUZiQjBrMS84?=
- =?utf-8?B?UHhsTU9vYU56cUxrNTRKc3dpa1ZSQkdoVkw5akoyMzVYVDc5R1NndjlRNUZ5?=
- =?utf-8?B?Q2dPQi9PSGFSQ1JZK3djWUFPRDBwU01MMyt0YXZDZEluSUtoU1p3V2M5Wk9Q?=
- =?utf-8?B?Z2tYUm9YZGp2Q1JiUmQvemJUUEJ6Ni9kRnFaSXh4bkhLZGlXWFc3RGsybkkx?=
- =?utf-8?B?eldMMlVxbXFjNHkxajMvM2RqU0EzYVZsd0didUVUemY5bmtVZU80K0ttaE9K?=
- =?utf-8?B?Z2hqZjcrWG1RZVdiaUE0SW5CSGlKZENlaWZXRHRUTzBBSHdkdGZCRzdXL2lw?=
- =?utf-8?B?MXZMeDRFbHowRDdCSnJRbUdmdGpFendjNnZYTUpueE44ZFFSM21wNGhzTkNa?=
- =?utf-8?B?Z0YwaHNzQzFGYVBzWXpUcGRqN0JQNWw1U0t2RlBnemQ2Q1lXZXg5d25iQ0NN?=
- =?utf-8?B?VlpxWTVlMW1BMldvVDh0aS9HclkwMk1UYWZSaDNUWExZQVJLUy9RdEdJdnFL?=
- =?utf-8?B?TWkxb1I5OU1kcnFCNkhINlNmbysxZ1NEUFEvNEFDVW5PZVdyRzJqRXpKeW9Y?=
- =?utf-8?B?RGM3Wml2VVNPcU9hWkZyUUM1Snp4YjBZQUc2U0s0cEREbWNESy9RSndoN0ZD?=
- =?utf-8?B?bHd0YXZmdVMwUnF2aks1R1FXaUsrcGRmZFQ2ODRmamZYL2pYRjgwZG9VQVB3?=
- =?utf-8?B?QjEwOU5ReDVLbnkvTEtDRVRmOEorOWxZSnd3N20wUmpSYjhsQk9nSTFVWjJU?=
- =?utf-8?B?Qmc4M1EzZG5GbUhKVzFmTVRqRzRzL09mNW1RcWo3NFMrdTBBM2xlUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9646dfee-2628-4886-81d6-08df5aa45723
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:09:59.4084
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: julxUsm+3RZ9VgobuXXuWv9QSroH7ZcAKjIG4kXshkqTQt+5bgKaPpEP9rtMKA/cRVJ4MWGdy134PeGWNtRtQg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB9485
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 13:10:11 +0100
+Message-Id: <DNLANKE7UPIW.3CXCY57L3WKG4@9elements.com>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v2 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261210-umac-v2-3-a046cb62323c@9elements.com>
+ <179729471997.3136.2198034614285024440@kernel.org>
+In-Reply-To: <179729471997.3136.2198034614285024440@kernel.org>
 
-
-On 12/10/2026 8:00 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: meson: t7: stale 0 Hz rate on t7_pcie_prediv without
->    CLK_GET_RATE_NOCACHE
+On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential issu=
+e(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The binding sets up a dependency between the two UMACs but
+>   never documents it, and the schema cannot describe every board that=E2=
+=80=A6
+>
 > --
 >
-> commit 475385efb759c7c0a82344aa98201ea403b5eccd
-> Author: Jian Hu <jian.hu@amlogic.com>
+> dt-bindings: net: add HPE GXP UMAC Ethernet controller
 >
-> clk: meson: t7: Model the PLL pre-divider as a divider clock
+> This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
+> MDIO bus, which is the BMC NIC in HPE ProLiant Gen10 and Gen11 servers. O=
+ne
+> UMAC uses an external SGMII PHY through an internal SGMII PCS. The other
+> UMAC uses NC-SI.
 >
-> This commit replaces the PLL n pre-divider parameter on Amlogic T7 PLLs
-> with standalone divider clocks and makes each pre-divider the parent of
-> its PLL DCO.
+>> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
+ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> new file mode 100644
+>> index 0000000000000..9cde099faaea9
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> @@ -0,0 +1,156 @@
 >
->> diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
->> index 0a622f45fa368..ac6a3c0340488 100644
->> --- a/drivers/clk/meson/t7-pll.c
->> +++ b/drivers/clk/meson/t7-pll.c
 > [ ... ]
 >
->> @@ -292,6 +340,24 @@ static struct clk_regmap t7_hifi_pll = {
->>        },
->>   };
->>
->> +static struct clk_regmap t7_pcie_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = PCIEPLL_CTRL0,
->> +             .shift  = 10,
->> +             .width  = 5,
->> +             .table  = t7_pll_prediv_div_table,
->> +             .flags  = CLK_DIVIDER_INVALID_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data) {
->> +             .name = "pcie_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "in0",
->> +             },
->> +             .num_parents = 1,
->> +     },
->> +};
->> +
->>   /*
->>    * The T7 PCIE PLL is fined tuned to deliver a very precise
->>    * 100MHz reference clock for the PCIe Analog PHY, and thus requires
+>> +allOf:
+>> +  - $ref: ethernet-controller.yaml#
+>> +  - if:
+>> +      required:
+>> +        - use-ncsi
+>> +    then:
+>> +      properties:
+>> +        phy-mode: false
+>> +        phy-handle: false
+>> +        pcs-handle: false
+>> +    else:
+>> +      required:
+>> +        - phy-mode
+>> +        - phy-handle
+>> +        - pcs-handle
+>
 > [ ... ]
 >
->> @@ -345,10 +406,11 @@ static struct clk_regmap t7_pcie_pll_dco = {
->>        .hw.init = &(struct clk_init_data){
->>                .name = "pcie_pll_dco",
->>                .ops = &meson_clk_pcie_pll_ops,
->> -             .parent_data = &(const struct clk_parent_data) {
->> -                     .fw_name = "in0",
->> +             .parent_hws = (const struct clk_hw *[]) {
->> +                     &t7_pcie_prediv.hw
->>                },
->>                .num_parents = 1,
->> +             .flags = CLK_SET_RATE_PARENT,
->>        },
->>   };
+>> +  resets:
+>> +    maxItems: 1
+>> +    description:
+>> +      Reset line of the UMAC block. The line also includes UMAC's MDIO =
+controller.
+>
 > [Severity: Medium]
-> Can t7_pcie_prediv stay stuck at a cached rate of 0 Hz after the PCIe PLL
-> is enabled?
+> Can this schema describe every board that the PCS layout in the example
+> implies?
 >
-> t7_pcie_pll_dco uses meson_clk_pcie_pll_ops, which runs meson_clk_pll_init()
-> only on enable rather than at probe time.  If PCIEPLL_CTRL0 bits [14:10]
-> start at their reset value of 0, CLK_DIVIDER_INVALID_ZERO makes
-> t7_pcie_prediv cache a 0 Hz rate at probe.
+> In the example, the PHY-attached UMAC points at a PCS on the NC-SI UMAC's
+> MDIO bus:
 >
-> When meson_clk_pcie_pll_enable() later writes t7_pcie_pll_init_regs
-> (setting PCIEPLL_CTRL0 to 0x140c04c8) directly to hardware, cached rates
-> are not refreshed.  Without CLK_GET_RATE_NOCACHE on t7_pcie_prediv, its
-> rate stays 0 Hz and t7_pcie_pll_dco and its children recalculate to 0 Hz.
+>     ethernet@c0004000 {
+>         resets =3D <&gxp_rst 2>;
+>         pcs-handle =3D <&int_pcs0>;
+>         ...
+>     ethernet@c0005000 {
+>         resets =3D <&gxp_rst 7>;
+>         use-ncsi;
+>         mdio {
+>             int_pcs0: ethernet-pcs@0 {
+>
+> The then branch sets pcs-handle: false, so the second UMAC never uses tha=
+t
+> PCS itself. It hosts the PCS MDIO bus for the first UMAC.
+>
+> The if/else only allows two shapes. A UMAC either has use-ncsi, or it has
+> phy-mode, phy-handle and pcs-handle. How would a board without NC-SI wiri=
+ng
+> describe the second UMAC?
 
+Hypothetical question, there are no boards that use GXP SoCs with PHY
+UMAC only.
 
-Correct.
+>
+> The use-ncsi description says the property must not be set in that case.
+> So the node would have to be disabled, or it would need placeholder
+> phy-handle and pcs-handle values.
+>
+> If the node is disabled, its MDIO bus is never registered. Then
+> umac_setup_phy() in the driver added later in this series ("net: ethernet=
+:
+> add HPE GXP UMAC driver") would defer forever on the first UMAC:
+>
+> 	umac->pcs_phy =3D of_mdio_find_device(pcs_np);
+> 	of_node_put(pcs_np);
+> 	if (!umac->pcs_phy)
+> 		return -EPROBE_DEFER;
+>
+> Could the binding allow a UMAC that only hosts the MDIO bus, or describe
+> the PCS in some other way?
+>
+> On resets, the description says the reset line also covers the MDIO
+> controller. If so, the first UMAC's PCS access depends on gxp_rst 7. With
+> maxItems: 1, the first UMAC has no way to reference that line.
+>
+> The driver asserts that line for 10-20ms in umac_drop_tx(). It is called
+> from the NC-SI UMAC's open-failure, stop and TX-timeout paths:
+>
+> 	mutex_lock(&umac->reset_lock);
+> 	ret =3D reset_control_assert(umac->rst);
+> 	if (!ret) {
+> 		usleep_range(10000, 20000);
+> 		ret =3D reset_control_deassert(umac->rst);
+> 	}
+> 	mutex_unlock(&umac->reset_lock);
+>
+> So "ip link set <ncsi-if> down" would reset the MDIO controller that the
+> other netdev uses to reach its PCS. Should the binding document this rese=
+t
+> coupling? It also doesn't say whether this reset clears the PCS registers=
+.
+>
+> The ethernet-pcs pattern is also accepted under either UMAC's mdio node, =
+so
+> a DT that puts the PCS under the wrong bus still passes validation. Which
+> bus actually reaches the PCS blocks? And how do PCS addresses 0 and 1 map
+> to the UMAC instances? Nothing in the example references ethernet-pcs@1.
+>
+> The commit message only says:
+>
+>     The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
+>     accessed through a Clause 22 register on a UMAC MDIO bus.
+>
+> Could it say that this bus belongs to the other controller, and that the
+> two controllers' resets are coupled?
 
-The pcie_pll_dco init callback is clk_regmap_init, not meson_clk_pll_init.
+It follows from what I wrote in the cover letter. I can mention it explicit=
+ly
+in the commit message though.
 
-The N value in init_regs will not be written in DCO clock registration.
-
-The PCIe prediv's rate is caches as 0 HZ when t7_pcie_prediv is registered.
-And read 0 via debugfs after enables t7_pcie_pll_dco.
-
-registering DCO -->registering prediv --> .enable PCIe pll--> cat clk_summay
-
-I will add CLK_GET_RATE_NOCACHE back to t7_pcie_prediv, as it was
-in v3, so that reading the pre-divider refreshes it.
-
-The G12A and AXG PCIe pre-dividers will get the same treatment for
-consistency.
-
-> In addition, CLK_SET_RATE_PARENT on t7_pcie_pll_dco has no effect because
-> meson_clk_pcie_pll_ops defines no .set_rate callback and t7_pcie_pll_dco
-> has neither .range nor .table.
-
-
-Correct.
-
-meson_clk_pcie_pll_ops has no .set_rate and t7_pcie_pll_dco has neither 
-.range
-
-nor .table, so its determine_rate() always fails and the flag has no effect.
-
-I will drop the flag from t7_pcie_pll_dco.
-
-The G12A and AXG PCIe pre-dividers will get the same treatment for
-consistency.
-
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=13
-
---
-
-Jian
+>
+> The binding file is not changed by any later patch in the series.
 
