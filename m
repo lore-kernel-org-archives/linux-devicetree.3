@@ -1,56 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319440;
-	b=4142EdQgsYO2iRJsKquKSy9bF9ECsFkkQDYkY/1gxEbWEXOfEJRY1/foc5Ahik/PSTUy
-	 Mh7q9sXKzvKP2s/n9g5tqu2aeeURDKslu4XSPU89RloYP8/UTAnyakUkaYXVfE4cz1Cjo
-	 5WUl/ljosDbUWnMTHQgocLrOe6aat/V6tfsoJAyCQfq5Ymm9jsRYK8PcvBTbEfs+xhX0d
-	 Fw+Mi4O3+zdn+ac1THalR4gQgO2/CQ75pCI4nIWVK5veENZwMNh2RIOjhIsbeXf2VNAXi
-	 bjD4X2rglfMhJW128eVMZe1VSPu9q4SOzdTdL6/kBnVE/wIb5POy1VmWyByB3JaENWg==
+	t=1797319830;
+	b=uiwZoUeTUycovZnJt+I8PfmN6A9Np1ybY5cPT44dY9pGq7pKGim+VACdaMyg/0Z9NO6a
+	 KLAnL58CleIa/BGImOHx4OC3xHbKFHMPej+noJu16b/bT92lLrcs4GVBnue374yHyW2kk
+	 zWBdNiJQCmnFeFmiJ54Pa9b8ZSbXkr/huZS+cFafx6BKSdU7cxMOfPnyupRbXduNnlvBi
+	 aISdMfb6htFx+00Jv7HRYJVBg1c/tythQnjgAW1bORWp/dOT4JGvQTPabnU6Lck7GYZA+
+	 mfasKBGCGybRmQuEWJpuiaMcqkOCwDN97DRuKgKG6sCAR9f5Mdkj2UTfZEUGf0UaDnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319440;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZpaF3jM4gNyWeXqkH+FZcE2VEhz0HTBmN6AbTX25nvk=;
-	b=FuAhrwLNe8SOBtQ/GruZUz73SPeZ3Qv1MIzIHgMD4GscS+i5psmUAGZVvFDT/9MWUU9q
-	 0QyVqTbhLz5BzK0gMW52NBDviO0XUNuJR0v6ZFMCYPoPnCQxiOEgVbrpPKZPDCLu1A8UM
-	 dXSl69zOUuUYEKpXKibEJJxQQdteV0WEejzE828XP6woHfWgGzNHHot+ygpwUJHtDaf3b
-	 0Df95Dsj2EkVQr4L57gNHss5QceC7/2uyWR+wPF8itmkr4XCPsXlNGAfqcqAxdhVYukW6
-	 Voewb5IvxrGo9HO6Hp4ZNPfh0kr6x9U4mysGpsSj362qQrTbhcaG5E33Noyk+sYyyLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319830;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+	b=yev9MbtZD2b26LZyZ+2Robtt6GEwq4kSPlruMoUj/wAiea+1mKyQGA4WMYDtXWpNZvey
+	 mZvdT0D+FCw5vSVXYEfjCQM+7Y78/L3OIL4IYMSc9fUFSOTEUwjwfhz9A4Yi/x/CcS2Pe
+	 Ou4fYW9tntG92/cJgYigPwaIiJvag3VsCFqzP5Yuj5Gq+nakt7pjYEh2LpWtlIR6t0YAA
+	 F+HVeXggBCjniKN6ITHyG77rWs3/ghULPS6bteOM2l6XAdnUJQ2r3VWQizk3ekuc495Xt
+	 LveuV/asy+AGX9cUPEuOnOZRPH88/Oxgeyz/5Y7T670YVuXongGvmjyJVwWR1GsL+2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj9djBmG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vxYuJYSF;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3403A606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2B2606A324
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2B2606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fj9djBmG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CD01F00936;
-	Tue, 15 Dec 2026 07:23:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319439;
-	bh=ZpaF3jM4gNyWeXqkH+FZcE2VEhz0HTBmN6AbTX25nvk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fj9djBmGyoSdZczCIWWO8Om7yO4+1YRiDtlt9pnU6ZK2Wqf73F+AeMzQxpFyyELMV
-	 YQO9YSWlto7G+EOyvuvKLZB2ZLp5szPy4a1/IIMBdEk40detWLU3IG9vBxs7Xy5nmE
-	 VVMu31+2j3qrR9M1wVlFjjuemCy4+lxNoDzwGsPUVLADDHgSlcN+yVkFRBU957TJ4Q
-	 /IIOQkDe590i013ODKR9Lir5+Wxe8hJguOG4VzRJ9CN31EqXgkj/0OfLCYrI+8+LXb
-	 I1fPeZxqp9qZ2dF8mfGQBvBFtNllzDvlzAU3VhkQzpb4Ja15njsmEziu/OGWPA/w+x
-	 MUmfbK8lVT7qw==
-Message-ID: <sashiko-outbox-270126@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] drm/bridge: Add a driver for the Parade PS195
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-mahua-hdmi-v3-2-be6111fdcc8e@oss.qualcomm.com>
-References: <20261215-mahua-hdmi-v3-0-be6111fdcc8e@oss.qualcomm.com>
- <20261215-mahua-hdmi-v3-2-be6111fdcc8e@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vxYuJYSF
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso207882a12.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 23:30:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797319829; x=1797924629; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+        b=vxYuJYSFRxlNWbBvuwrs+cBSRPkDW+Uu12e7k+nJ48V0o9AF+5cBat+CoxVa4Ms8eY
+         RPOzHcNBayDTGandlmL76gKYf5abcLICX5AKqKwU+n0+niH9rvNJCpT4NmJw0d+Qnway
+         QYcShlTN7P7LBJi57bnYWLEK6dvvdYdfdv3Zd4czAEcIoXc+0mxC1BVsURRSAfRlrGFn
+         9HSZDDMOOlNB8aybf2TeuKUqRMv+QcaLRsoJ2t6p3g27OW92U8CPdO0a/Jbyyjc51P3n
+         fB8Wmwz44qtpFG/enSYrt98WEdAVrbUXCmvS9AKTC9fAJKhB/awm5wVizL6XPoKt1bXL
+         si2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319829; x=1797924629;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+        b=KzlrVa6aBtpGTqcrubFt/sSZ7klvXgvv9DWk2H19hVV0uxwMr5Mrhhh5czPvBp5Bcv
+         6LylSNvk6AHN4mVA/bR2QeBK/by2N+t5pCyh7kdCbMPZcV6MEdQXqDWbCIhIfTfLZqnQ
+         dM4F//VQKX6gTuoysRJK+PZo9BhsnanEQeiDGTImbQes5im8QVIM/qn1PbUee9hvTESb
+         tbDbYl6FNBPlKSp6p8XACTcjIy/J95UAzAGs+7Oa+J93J35v9fmJjfdwPVU+AO995ZQ8
+         8k8lhu35FWmeW7PVPPNQskr/BQZtsIKsOXSa1NCvqUhR1/S74nh5Cwd5MRZNFbEq7rbB
+         4eww==
+X-Forwarded-Encrypted: i=1; AL+hErHHk1hUwR6B+hsc0cDfLpaWOFC7bqnuqAK7MtC1HgFzY10Ykg/N5alVqyYp7VAwYCjY09zGESetKDSM@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Bc3mHc7ac2bHIEB86r1UKvDTYdNstgGYA/RkNavWgcjsKsNpk
+	2Z1OmUGLERH2yPxPzwnUILG16zt3dAUgpnvyNPv03NYYLkuuWFzg//7h
+X-Gm-Gg: AZFdTZdwiuRAQZTpHAPRjrkZmJtkHv13krMhfXv/KeHTcKtAKdjP/fFxYWeeCDMOEUL
+	xiFYBesFwUdT8vclC4Wn/gwiB/quxMIXNRb7C7KZ1bg4WxBO2Q7r43WyaottA/ei8nXnRDmDhRh
+	gDMB3pdD2xzTjcynbMlN3zwN5XsKaNS4G+RAswLNyElpniPFWj7s0VE7qixYF97wk0x+20/XxCX
+	2YGChpErU91jKEj909c58n9wMLaVdO7PI0ckPaFXybDC2zgVVMb4wNflI7bX+ao4HxJ1ND9Pt8u
+	T1/ZkgnuO/JY7ZlVKrZKi84Nmwf3cR+i6pTyllzITEP9BgzOwS58MgtPFA84T/R8v3ykeXOCQL/
+	ocPiNG/woZ9X3xOcEUvPwxEkrHhpViRshrM8X2s+eTn3TjU040vco+nfYMAIwAEKN8anMlU95kD
+	3esWWLmjS1sgXdgS8v8nAw7DRF3jm4mufCoyY1wXgInrgJGvHM4k/JxxGugDrigskHky38FTsXn
+	Q7NbfdeOoCd18DA87uwaNEvBPA0fvsX+u1zT+Z2RAUUg0rVvzv/KmcgMzK7sic/BfIdrMvrs90E
+	beBjrwVsXIz53Ua+weeVR7XqhdFJu6vvg27CvYujQBPqbj0p8gOPo5A74+AxMGxItdpRznqwPMN
+	YYNRpz18gF8ev4qaOq1JuSIcvtCkkiKQLb8YYV2pLE0iru87fHU+FIkwh7QnUupa9n6+G5hbuL4
+	f72t6rkToP1eWQxHxblqe1Jx2VppQdl0pSKAi60KW2PPw1CvTVv6CYBj+2ZpWATHEl3Q==
+X-Received: by 2002:a05:6372:458d:b0:3eb:b9e1:4341 with SMTP id adf61e73a8af0-42707bff512mr1427093637.67.1797319828965;
+        Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+Received: from lcwang-Precision-3630-Tower.. (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c83c89d2sm840244a12.1.2026.12.14.23.30.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+From: LiangCheng Wang <zaq14760@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: "Thakkar, Devarsh" <devarsht@ti.com>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Menon, Nishanth" <nm@ti.com>,
+	"Raghavendra, Vignesh" <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	"SAHU, JEEVAN KUMAR" <j-sahu@ti.com>,
+	"Hegde, Yogesh" <y-hegde@ti.com>,
+	"Sadik, Shaik Mahammed" <s-sadik@ti.com>,
+	"Bajjuri, Praneeth" <praneeth@ti.com>
+Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper display controllers
+Date: Tue, 15 Dec 2026 15:30:03 +0800
+Message-Id: <20261215073003.3145228-1-zaq14760@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <ax-zZGuTCiZkyrHR@houat>
+References: <20261019213726.4145532-1-devarsht@ti.com> <xlv1o6bweu88.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb> <avMWcdpHuf8CX41p@houat> <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com> <ax-zZGuTCiZkyrHR@houat>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,105 +118,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:23:58 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/bridge: ps195_probe() leaves interlace_allowed and
-  ycbcr_420_allowed unset
-- [Medium] drm/bridge: ps195_pm_ops uses late/early sleep ops after
-  suppliers suspend
-- [Low] drm/bridge: ps195_i2c_ids uses positional initializer instead of
-  .name
---
+On Mon, Dec 14, 2026 at 01:26:39PM +0100, Maxime Ripard wrote:
+> I guess part of that issue is that you don't have a compositor that
+> always run, and maybe that's your issue right there. Having one always
+> running would solve both of these issues.
 
-commit d39fc09018a450b4b049905876cdfd3ee287d86f
-Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Hi Maxime, Devarsh,
 
-drm/bridge: Add a driver for the Parade PS195
+I'd like to share some experience that supports this.
 
-This commit adds an I2C DRM bridge driver for the Parade PS195
-DisplayPort to HDMI converter to sequence its power supplies and optional
-reset GPIO across probe and system sleep.
+I previously wrote a standalone DRM driver for the Mayqueen
+PIXPAPER-426M (SSD1677) [1]. As discussed in that thread, the plan is
+to fold support for this panel into Devarsh's SSD16xx driver.
 
-> diff --git a/drivers/gpu/drm/bridge/parade-ps195.c b/drivers/gpu/drm/brid=
-ge/parade-ps195.c
-> new file mode 100644
-> index 0000000000000..6f92681497bef
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/parade-ps195.c
+Using a downstream version of that driver, I brought the panel up as
+the primary display of an RK3588 board running Android 14, with
+drm_hwcomposer and without any custom KMS properties. Since the driver
+uses GEM SHMEM, drm_hwcomposer imports the ClientTarget through its
+regular PRIME path. (The slides also mention a CPU-copy workaround in
+drm_hwcomposer; it was only needed with GEM DMA and is no longer
+used.)
 
-[ ... ]
+SurfaceFlinger acts as an always-running compositor, so the DRM master
+never changes; apps starting and exiting are handled entirely in
+SurfaceFlinger. Screen off/on simply disables and re-enables the CRTC.
 
-> +static int ps195_suspend(struct device *dev)
-> +{
-> +	ps195_power_off(i2c_get_clientdata(to_i2c_client(dev)));
-> +	return 0;
-> +}
-> +
-> +static int ps195_resume(struct device *dev)
-> +{
-> +	return ps195_power_on(i2c_get_clientdata(to_i2c_client(dev)));
-> +}
-> +
-> +static const struct dev_pm_ops ps195_pm_ops =3D {
-> +	/* Keep AUX and HPD available until the display controller suspends. */
-> +	LATE_SYSTEM_SLEEP_PM_OPS(ps195_suspend, ps195_resume)
-> +};
+The main kernel-side gap was not a property but the vblank and commit
+completion events. The panel has no scanout or vblank, and a refresh
+takes several seconds, so the demo driver fakes a vblank (downstream
+only) and sends the commit event only once the refresh has finished.
+drm_hwcomposer waits for the previous present fence before the next
+commit, so the pipeline throttles itself to the panel's speed.
 
-[Severity: Medium]
-Can ps195_suspend() and ps195_resume() fail when a supply or reset GPIO
-depends on a normal-phase PM supplier?
+The driver currently always does a full refresh with 1-bit monochrome
+output.
 
-ps195_power_off() and ps195_power_on() call gpiod_set_value_cansleep(),
-regulator_disable(), and regulator_enable() from suspend_late and
-resume_early.  Normal .suspend callbacks have already completed before
-dpm_suspend_late() runs, normal .resume callbacks run after
-dpm_resume_early(), and device_suspend_late() disables runtime PM.
+I presented this at OSS Japan 2026; the slides are at [2].
 
-Device links only order callbacks within the same PM phase, so they
-cannot keep a normal-phase supplier (such as pinctrl-msm, gpio-pca953x,
-or i2c-qup) active across phases.  If power-on fails on resume, the
-bridge is left unpowered or held in reset, breaking HDMI output.
+[1] https://lore.kernel.org/all/20260529-bar-v3-0-5c2ac1c751ee@gmail.com/
+[2] https://ossjapan2026.sched.com/event/2YNRL/
 
-Using SYSTEM_SLEEP_PM_OPS() and relying on device links for ordering
-relative to the display controller would avoid running across PM phases.
-
-[ ... ]
-
-> +	ps195->bridge.of_node =3D dev->of_node;
-> +	ps195->bridge.type =3D DRM_MODE_CONNECTOR_HDMIA;
-> +
-> +	return devm_drm_bridge_add(dev, &ps195->bridge);
-> +}
-
-[Severity: Medium]
-Should ps195_probe() set interlace_allowed and ycbcr_420_allowed on
-ps195->bridge?
-
-drm_bridge_connector_init() clears connector->interlace_allowed and
-connector->ycbcr_420_allowed if any bridge in the chain leaves them
-false.  That causes drm_mode_validate_ycbcr420() to prune YCbCr
-4:2:0-only HDMI modes (such as 4K@60Hz modes requiring 4:2:0) with
-MODE_NO_420, and filters out interlaced modes.
-
-Even when upstream and downstream bridges support these modes (such as
-msm_dp_bridge_init() on platforms with CDM), leaving both flags false
-here disables them for the whole chain.  Unless the PS195 hardware
-forbids them, setting both flags to true like aux-bridge.c avoids
-overriding the rest of the chain.
-
-[ ... ]
-
-> +static const struct i2c_device_id ps195_i2c_ids[] =3D {
-> +	{ "ps195" },
-> +	{ }
-> +};
-
-[Severity: Low]
-This isn't a bug, but new struct i2c_device_id entries should use named
-initializers, i.e. { .name =3D "ps195" }.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-mahua-hdmi=
--v3-0-be6111fdcc8e@oss.qualcomm.com?part=3D2
+Best regards,
+Liang-Cheng Wang
