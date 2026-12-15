@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349360;
-	b=hcRPN2cheI1g0WhK7ppIsjA6fzVrGW+k+LTIgN90DQ7bz7ueErrjPJmyv8z+auHr9ULp
-	 ofZcTFVsGnYrqjQC5Gg/XHUvVB5uQqlMGaw/u12v+b+V9sTgP1H4Gd5UYV3ALyQhEYfK+
-	 iAp7ms6z1NEIYdU2yVgrjKsJyic5NUICnh6YaaH4bAq+dF1Wh0x7DyyYQwRDGws9Wc7qE
-	 SRWk8Zq2wOa5VckDFHscWDsjqk7WG4IWOzzSnQ9gxsLDIPiCL0L5dHeSnuOJKjhSKGxp7
-	 iHCsJFpq/mh09ctHXPYlIquwV8iP8EpA5+wJVAshgG/NQGUmaY38XGq5+pggHvnkW8A==
+	t=1797349467;
+	b=IgEDE5H3bFuJjj2oaMCqV0CkCVeH/QxQ6k2vD3tmLoUMEntMSoUHASsJlzsVhJSKvXBW
+	 XlQ+t+VbfoEaYE9n9amW9Kt41lDmBMmUsNKHCtLd8tUrh4nAVOP1rDdqKe+sl/I1XUXap
+	 T/E35GuE2EZcGXwloDGtlhJwg+/XxqMSuncQmkjUD8BsAG4xk/vCAjbCrF2Yhqm3EPSIW
+	 I1eEpvZcwE3IQ8CIfCWFpD40ouAp5UU7BQrNZoTL3H/ckX31NxOil/pKfVoPoaqkeM67W
+	 qg58juZObidt5y4R7ciWKKM//tHx8JkGmMm9rYyLZ+wFTMfenuu2H3beeObJ3mXylNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349360;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iJzHVocfHmToBz8Nzz+zcVYpd6fnrT3WWrwIH1KULiM=;
-	b=UyicgOUyizX228etF/ZysOXY20fRAsAbmgkhcqefJFmbelGo2FHVOGntCdpiLifT32Ie
-	 TiOF/iULrfomKT7W+bxzUdQUET0XI4+k72TQ9WzB9ytYumQ17N/bo64xvdvI3blJYs5ol
-	 CdRHLLkolmR4uD863pRtzDyR3IKL8AS7fOZ+a4dJBDrNh47T91RmZxMc9RIqcuDsd7fl2
-	 wZ9p7iRg3UIkfCpj7Zku0B8jyHPHC8SxJ3fVFH1qa9nJDw8qKmz4kNrHN3yv3bPeqwmen
-	 q/O3ePItPB6XUAv3g7fi28DdTrUAEcVoG+1Yz5plfxKZdLvDJPwapLODkxjKmFY6XPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+	b=WhsPPJg6EnlHQjwOnDh5WbzER+cU1tOv27/xNgMfrUVE4TgIYmO3hg0PSBHadG8KfMum
+	 WhB2b23AD7TZWJridMt435U5QhEnjoCM1ulXnIi5YV0JVr/GJWmsXhX6Fj2JbieNdCifS
+	 /jcr9+4ofr64yrcyUfOODb3Sp5cHt+Eq+Sqw7zjNWth37tuv4o4wu3dtYW33wCodPhGN3
+	 jUUIVFy15BasUJNbqovNw/FWAhGN0sNlWNDijT2cnclaO8CQqoJpSMWpmkEdhQ6LAl2M3
+	 fY5w9EADDSGJJ+sX1qqf3qv8TWqm86I7HxQYk+kZ5/hCjK9w5WGffZ+GDOdu8E7Hlvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J31iz1hI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cpohncGD;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548D4606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84D1606A326
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D84D1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J31iz1hI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cpohncGD
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1A7G1238340
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:42:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	iJzHVocfHmToBz8Nzz+zcVYpd6fnrT3WWrwIH1KULiM=; b=J31iz1hItGzccXpO
-	oF27UsPerLzqS6I6S2KgqifM3Yd96IRdeG1VoN35XKt32fEjidzUAfjR4tJRpEsf
-	r9/FyYA+CZ5tkC1uoLIEIZQCsuK1fl0MpL51xz0PSDhvSkZOtrLecvtEJpWhGZT/
-	J3pfJPRStNgO5mLIUQ6ak6TV/BMoxKGIJTgPWithUzfx+VuROrg006ckaYQhydSJ
-	WZ2dITu23kZF4IdDT6IAdXAadMn7Ckr2bKCqnpiFZzX/uiqBiLqD0uMGP3C4NNLC
-	l5bI0ilTPoyq3K7bL9jXvc/OsWghCumC9ZRERlt1kL/H7yxfQn9R6aiOGqCNOMsi
-	EY999w==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mjpw3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:42:39 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db02f5350aso16033137.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:42:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xUVb8JXa
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55e785b41fso146715366b.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:44:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797349359; x=1797954159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iJzHVocfHmToBz8Nzz+zcVYpd6fnrT3WWrwIH1KULiM=;
-        b=cpohncGDnw+FNkC8Hlx1ungwL+CdvfQ85p8OJavt5dUDTYZ/TZnBGVkQBOQeyS89UD
-         ilpOo3rfP5C1GtjXdMZdu6NYbQaDYQyUYizF6sHXhXT4wSTnDCaiYXRw8U9UF+pMQszM
-         Cp/iLGRjeISAQVQITj/IF2POoiHuWUOp9ksnwCFdlSb4L/kakr/6DM/hd3vL/TDDAfLx
-         thReHf1T+eoC/ZDdIAfdM8ule1k7jl8OzOyxZ+K88ll1uWllDc5i6dK1pBP5K+4MHiYL
-         8Uick3Mzo4sENprSoynKTTOr+4JvIG3SQPlnNjOqB7COrKLbw7HLD9K2FOQO0Y55U5bz
-         cEtQ==
+        d=linaro.org; s=google; t=1797349465; x=1797954265; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+        b=xUVb8JXa88yEFRGs5KIlPPV7bqEcW2JsmKvNhyd9eLEXDOtdiyoIy3stpoT5Lgm3s8
+         HqUMgAnPYdrJ4UOfL3+A/s6AXj5ovtxFG3WPE/ryyuosjLQ2PboItuBe/umkKaB/6uRM
+         CAHPb+WVXgUmGausmBZZa3SqLfPo7MiL1npg4dYu2m/hVlvT7Xmo9IVnoeEWd6K2NJJN
+         A0dDFdkuUp2NA4kRrXBd5liYWAmb9oyn0vFpvWJiMS10CHb3YgQq6YrU8HuNyB7lQCwR
+         ujTbj/mttSwHf6kp92pC//O714PNQ+fnkQ/V3uFB/07skvXyJIHTdvWKwPCv7M3FxIfo
+         hhxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349359; x=1797954159;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iJzHVocfHmToBz8Nzz+zcVYpd6fnrT3WWrwIH1KULiM=;
-        b=YjHSgLPsnR/KRgDregRjNGPkpdMHpG648WFiAdEm2iWqsoYAezxbVFmRBLqHA6M5i6
-         8d4mMahAykfJwl0ndXb0YJOW//tR2x3meRY41BOnlwlOq8EUzV7ednF1j+KNylBahwlm
-         Hx7b4jBPIG1MSTw8+frYC4giU3xbcbZ8ukgpVyuumPQcNuAN/Xm8bNWKc2iOstz7J+BJ
-         K6hNkKP1D6t+5u5/27WvHM9oaq4iEsZjbt1JHj/j2HocTR4nDPjphxWn8k5Qh5VoiCil
-         z3BxZ175nvtbArV32hIdhgnYbads37bwpzMhv79LjzPUilGqBZR97N17ldy+mojrdAkm
-         jCQw==
-X-Forwarded-Encrypted: i=1; AL+hErGUvjrRAlRkD9EQ/0VC/p6VKHzMjfeG2HYYVW+WqGkJ90SLmAE8tiApQWQV36lBvw7rGQLnVlPGiEJx@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqPI8gCnknrQc4uLOaD/XpLvz2cD73zqBp5yzR4hLVmWIynmb0
-	mv+gvspGxkEEBTIH1odhNyA1v1h0K4IU1AQZ0+gaLLs/3Lb0WIOWwei5ykZn+3UbIKuDrRWF4Jy
-	JkoSV4k1rQFWIXmwzxMoxWYX14bgU+103ZU0IytcZGroQ/jbvjnlWOebZY2JFrXPX
-X-Gm-Gg: AZFdTZf/TiPMf1MLYz95otbLdNAdgJhmCae5b4RZz7W74SAs+GRxvzdAYEA1lE4Xt+Y
-	+sa7ywqcMX6U82SNcQrf598bjfWDG6SjicGos7+lOrhYjoKmsb/MifTbL3696KnopRs+IggiF4D
-	XVX6E7H9QZfB4kJcme77pLsSQsi7A7+8cdxqXO+imIXBaOJz3p0gM3pJrYlfYzaf9FMq10aHbqm
-	aXv8MdmQ8ULDPKYSzMQYKdjHGb5iyfSXEfw0Yj64Mvlaq0HeoQsKf1yAYMXv4qnhqANOo826bli
-	+Rn4MpuX8d0o52zRjFYU0H71MJgu50xIPkiAEUsWLcyJIWymZhdVRhl3yzdsMwQ0LwcKvquNulP
-	PykDva34xJAsHljHe0pxX1LIyBUJ0d2m//j7/cCtNPHmsHqejaT1IufGCIw7ytqkFSuAc9EQ=
-X-Received: by 2002:a05:6102:818d:10b0:7db:bbe5:8ec0 with SMTP id ada2fe7eead31-7dbbf31d6famr1102390137.3.1797349358646;
-        Tue, 15 Dec 2026 07:42:38 -0800 (PST)
-X-Received: by 2002:a05:6102:818d:10b0:7db:bbe5:8ec0 with SMTP id ada2fe7eead31-7dbbf31d6famr1102364137.3.1797349358136;
-        Tue, 15 Dec 2026 07:42:38 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650e85sm794696a12.6.2026.12.15.07.42.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:42:37 -0800 (PST)
-Message-ID: <33c75507-a34c-445e-ac41-5159305151cb@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:42:31 +0100
+        d=1e100.net; s=20260707; t=1797349465; x=1797954265;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZOaqTCQfBkNE/aSMriMIxlw6Dv1tKlKkUgSVZHna37E=;
+        b=B/8RgqGRtjysYtgkUNgMPCUdl1Bm8kBWb6EfqjPq+zO8tmgfUTPnyoh3ffeEB7hhPU
+         1zmRgvyDmXN4oNFEVIMu6VuUDsi1a2HfXcW09XoU6amEV6H3TvdGVNgDyBsuiejsWPWM
+         FAgQK5oiwf5FeA/lz9zAjWFaXSRA3smnSj+bLtqQkq0r0VuvsF9UwQovXCNcdxKuCNBG
+         vOIakQI9xERvKTa9RycVf2P5PRQqIZl7yvx6fumk0di0E1rx2CsvHVOXgNrnWYOVMNPR
+         6xWW2qsJ4pr1A9mXZ8Nj3qAlX5qtHifuk/l05LD5blYYQ9j7nvvEgT1HJ7LL/ALZ0iOY
+         En6Q==
+X-Forwarded-Encrypted: i=1; AL+hErH6FirR3hL1eobYr8Nlo3Q9IlLYAlqQRJ3GJ8BkwAUpSnbLrRdLqwwCyEcm3IR95UyCa3b+U018JSyw@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQULjrtSfq+7KoUY3V2Wt5A0Re7zi2B9wTRUtAkiAs3W0F3B1h
+	pJg36m9Yu7hlF0hIXe3N9YsjxDsQeJsWMSl/3M43Sd60ax4JEkPue57Fh+bMsfCGYMQ=
+X-Gm-Gg: AZFdTZdj9LyYnb4FVzSy8nlNN+5cI/fz2X0FnJAgcoS6aItHGFLQyPv17yINjDg2x5g
+	c6b6G5KxzQodtPkG299ZKn62tPn7eSivQ599/TFOiOYYlzCem0M+VFv07ii7Ah02sqyIpAFqaJt
+	JaB9vs6Fn0swPz8GErXD6Obzwz2WBh3z2+NyGgnjV2bI4igg9nOr2qQCBjfOOaJsqkCBBLzZWWQ
+	muHyxZBwzdr4rIU1IIB1+WAVL/EFspl82levOkErpJkvw4Y7k2kjZZr43aK0bcZcWc1KZ8d2JA9
+	uPMh/CgFcIf8aqNaG9o2mNSKxHCFq4x9uQ0gDOC1r0I5iGw7BoOFWYlqzQ4k77rvi1FFo9BmDpC
+	NLOtZMosN/ge7/ijy3YIXGHRV9fWkYAddH6iMZSmmlbSRE2pQOGivHCi0glQRyq52Gw5T+srUOM
+	cYEiEF1WPGjLkq1v0G7XmNg5TQdtxs+LgzsN6MKCdzieI59+Pc1LR8STuUVUbaKddPTNDin1DCZ
+	ww48FfOZc5D+t4jDhAd1togimYMuFiGl/y/vWfSY+0VzFMIRDrFagS7QXDotG1LvJuJ9nSdL7bg
+	3yvl7BSrvOqJl49PuTtgD8lDiJe+w5owAPiH6baYm6pdMUK/nKmMRWeYzJa5Y732SQkZ8LXGe6Z
+	qouN+Ase+3oibML++ESUoDEbM6hmG/n0QEdGzqsE=
+X-Received: by 2002:a17:906:c103:b0:c55:93b8:9deb with SMTP id a640c23a62f3a-c564b34fd93mr260638666b.20.1797349465045;
+        Tue, 15 Dec 2026 07:44:25 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783eeccsm74907666b.39.2026.12.15.07.44.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:44:24 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH 00/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+Date: Tue, 15 Dec 2026 15:44:10 +0000
+Message-Id: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,86 +92,131 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-        Haritha S K <haritha.k@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: xZIvmfURrn9z0rB1XO9qLvCEtvKo2eXh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfXwvc3Zw3+XdxG
- dC7SATh30UOAnAU9qoIAw9jSzW5D+HU0F0rjc7uQo6VsaxYNw8Y+BZ/I1vUYb3g3PuJZisLQGGC
- 8nsvk/KSHP6VwNEuWA1Rxlnj3oxwynlxbS8mdHnVOiwZv3hIZVwA4wsoxViQ+Yi6QbUd4dgYbWh
- ra0+WpQxkvKZz5sltpZCPcspNUoWFNsODYHiFkkajFv3gzuWlKl79IvBWjHplY5A+c2a1yjTMCr
- 6oshDPG1gv4sd0p/yUHavHRCr8BWTe57ImEAjM3q5Yt4AzjJE07q5FuVTwAy+e9L2SGczu4WwlC
- aEziCHOsdQ5H2ccshvj6A17JtuAI+GrpjOkWp1R7JhhFBA5p9WXjiBbA56s333xLyjPuwGuVlfO
- FkGUj5SCkDcTUAGNwovi31Ip7Ipf3uyZqbNi1qr3wtyKtATQMHteYyJKzQBEBMmSOz23CAt6hq+
- RfmLqSNOf9eLrR1STTw==
-X-Proofpoint-ORIG-GUID: xZIvmfURrn9z0rB1XO9qLvCEtvKo2eXh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfX9NODvlLZ6WCI
- GH3QQi6twsCC0g/NgPH05eG1KaaC7qVBYTwyrbaVp/WpR9H2hLBXChq6MzIQ0ozcEzLX8Jjz2J9
- CHzp6gs63+o8uEmojJ9O1i63ONwbG1s=
-X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b215fef cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=3W1yRxDTcY_M_aWfLUwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150062
+X-B4-Tracking: v=1; b=H4sIAEpgIWsC/x2MQQqAMAzAviI9W+gqDvQr4kG0zh7cxgYiiH+3e
+ EwgeaBKUakwNg8UubRqigaubWA9lhgEdTMGJvaOqcPKZw7uxrTlE7kzz56GhXqwJBfZ9f530/y
+ +HziiHLReAAAA
+X-Change-ID: 20261203-s2mpg1x-odpm-232022609a05
+To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-On 12/15/26 2:30 PM, Akhil P Oommen wrote:
-> From: Haritha S K <haritha.k@oss.qualcomm.com>
-> 
-> Unlike the CPU, the GPU does not throttle its speed
-> automatically when it reaches high temperatures.
-> 
-> Set up GPU cooling by throttling the GPU speed
-> when reaching 105°C.
-> 
-> Introduce a passive polling delay to ensure more than one "passive"
-> thermal point is considered when throttling the GPU thermal zones.
-> 
-> Signed-off-by: Haritha S K <haritha.k@oss.qualcomm.com>
-> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-> ---
+The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
+and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
+measures the power or current of up to eight of its buck converter and
+LDO outputs, and of three external rails sensed across shunt resistors,
+using a multiplexed 12-bit ADC, and accumulates the power samples.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This series adds DT bindings, an IIO driver, and Pixel DT support for
+the power meters, providing:
+  * single-shot power and current readings for all regulator outputs
+    and the external rails described in DT, the voltage of the external
+    rails, and the battery voltage;
+  * a triggered buffer with up to eight inputs and the accumulated
+    energy of each buffered rail;
+  * hwmon support through iio-hwmon nodes in the Pixel DT.
 
-Konrad
+Some behaviour is not covered by the datasheets and was measured on
+oriole and raven; the driver patch has the details:
+  * The PMIC sample clocks are several percent off nominal (between
+    -5.9 % and +7.7 % on the six PMICs of two oriole and one raven), so
+    the energy uses the sample counter and the time between accumulator
+    snapshots instead of the nominal sample period.
+  * External rails read differently when only one external channel is
+    enabled, so all three are enabled whenever one is measured.
+  * The datasheets only give the maximum measurable shunt voltage as at
+    least 30 mV. The driver uses a 32.5 mV full scale, as the downstream
+    driver does; measurements against the battery fuel gauge favour at
+    least that.
+
+lm-sensors shows the power, current and voltage of a rail with the
+rail's label and their units. A sensors.conf can name them differently
+where wanted, e.g.:
+
+  chip "iio_hwmon_s2mpg10-*"
+      label in1    "vsys_pwr_modem voltage"
+      label curr7  "vsys_pwr_modem current"
+      label power7 "vsys_pwr_modem power"
+
+Merging and dependencies:
+  * Patch 1 is a fix for an existing MFD commit and is marked for
+    stable. The driver needs it: without it, measurement data can be
+    latched only once.
+  * Patches 2-4 are the DT bindings. The MFD bindings in patches 3 and 4
+    reference the meter binding from patch 2.
+  * Patch 5 adds compatibles to the MFD meter cells. Until the DT has
+    the power-monitor nodes, the MFD core warns once per PMIC that it
+    failed to locate the node; nothing else changes at runtime.
+  * Patches 6 and 7 add the IIO ABI documentation and the driver. The
+    driver includes the binding header from patch 2 and binds through
+    the compatibles from patch 5.
+  * Patches 8-11 describe the meters and hwmon nodes in the Pixel DT and
+    need the binding header from patch 2 to build.
+  One way to merge this: patches 1-7 through the MFD tree with acks from
+  the IIO and DT maintainers (or patches 1-5 through MFD as an immutable
+  branch for IIO), and patches 8-11 through the Samsung SoC tree once
+  the bindings are in linux-next.
+
+A fix for a NULL pointer dereference in iio_read_channel_label(), found
+while testing unbinding with iio-hwmon, is sent separately [1].
+
+Tested on oriole and raven: single-shot and buffered capture, energy
+against the sampled power at 62.5 to 1000 Hz, accumulator overflow
+handling over 20 minutes, device suspend and resume (pm_test=devices)
+with an active buffer, driver unbind and rebind with iio-hwmon
+consumers, KASAN, kmemleak, lockdep.
+
+Link: https://lore.kernel.org/r/20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org [1]
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+André Draszik (11):
+      mfd: sec: Mark s2mpg1x METER_CTRL2 as volatile
+      dt-bindings: iio: adc: add samsung,s2mpg10-meter
+      dt-bindings: mfd: samsung,s2mpg10-pmic: Add meter
+      dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
+      mfd: sec: Add compatibles to s2mpg1x meter cells
+      iio: ABI: add power, current and energy attributes
+      iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+      arm64: dts: exynos: gs101-pixel-common: add power meters
+      arm64: dts: exynos: gs101-pixel-common: add s2mpg10 power hwmon
+      arm64: dts: exynos: gs101-oriole: add power meter and hwmon
+      arm64: dts: exynos: gs101-raven: add power meter and hwmon
+
+ Documentation/ABI/testing/sysfs-bus-iio            |   15 +
+ .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    |  123 ++
+ .../bindings/mfd/samsung,s2mpg10-pmic.yaml         |   29 +
+ .../bindings/mfd/samsung,s2mpg11-pmic.yaml         |   29 +
+ MAINTAINERS                                        |    3 +
+ arch/arm64/boot/dts/exynos/google/gs101-oriole.dts |   51 +
+ .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  342 ++++
+ arch/arm64/boot/dts/exynos/google/gs101-raven.dts  |   38 +
+ drivers/iio/adc/Kconfig                            |   13 +
+ drivers/iio/adc/Makefile                           |    1 +
+ drivers/iio/adc/s2mpg10-meter.c                    | 1705 ++++++++++++++++++++
+ drivers/mfd/sec-acpm.c                             |   18 +-
+ drivers/mfd/sec-common.c                           |    4 +-
+ .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |   74 +
+ 14 files changed, 2439 insertions(+), 6 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261203-s2mpg1x-odpm-232022609a05
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
