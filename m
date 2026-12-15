@@ -1,56 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337834;
-	b=XI+/yKnp5WZ3IQD/HS0gtoy4q3DbnsJkCrN6mQ+575hZU0rvYe0WxjbZV4XWZFy97rSM
-	 PfOINhAp6lOb3IIj9ero6ldQlHN2+/bDt4X3cVo/Z9yqujDkc5faBxaebTMyyi5i0e4Bj
-	 ukpKVM8Gui2T4YWp6+HjAXR+GmYoqzcwqY0pp03rd2o1tNJ+6y4sM01K8Yw0eFg9drSoq
-	 GCDnJN05T2UjMK7fIDcKhP7k8ba28u2LvErzhf/IEeNbz2vJb4NluIeKR7prY5JbEGMO4
-	 cHRxi7qhvoq+g1m186tIXT6Zm+KQSa5/0rbz8KyXQ6+C53ypgIwr6JdmzROofPBQ/fQ==
+	t=1797337870;
+	b=mJTTRHT42SxmuqSKDDR84uInM2MwFPuXz/GP0X+99AgRKhJT5woAERk7sJVXOIIyUot/
+	 s2ZvQLcA1zXwZCJa/03zmhHFAqL1FwnyZz+mpyPaDNgQzyqqZLtaXnihbZBAeIm0NodqE
+	 Oa3aKHj0piYra1tr6FOFvIlHhRDuP2J/JxeF4s3gGCaHLDrC6ETElJ+CpYHjwn9CLjRKY
+	 fPMjtzbtN/WfcZ2piSSuEzx32fpRCZK2z33ixSrGuRUECRzCfAeskpYjj+4gjMMObP2yt
+	 K0n9TPPqAFqerTMTUadEV0ldbOeDLy6FwU/TZCTOJhN83K3i26+LaWJGHUB7olgS7WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337834;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rryHJeKUrPbpaenS6ADuhdzf5ToD7le7wg6hfns9VzU=;
-	b=tjHHC11mm2sejY+tzowmWWbYG0NHUychSgR3qjr3mO1CSj/Z4V4uGBibp5xMQ06ZKOEh
-	 QLx6sn0EyRfpEzJOBftLT43MQQTSBCZX5rWbCY13Nh++wHpdGA2shA6OopqO6FBT+sw0H
-	 teZfDa8aCGZervjBKQd707lU65JB0+MEV7LV3AAjdOuKJEtja+qAcIyezk9WxOCbnubtQ
-	 x5tcdOxkeprG3Z532UAmpzQRd9w1fzXpsG1FejVIBwBwTBgxtajLpZw2p5OXXWCzP82gM
-	 jVu28PjRDLV+LNMlxbDBkdlt1gVp4IinJN8ZdTGJVq+SpyxN+lCMlIAnt6AnmahZWyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337870;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+sUKG9D+iZgPAgAql0HGGWlo5yMKzQsDlme4/pHvl48=;
+	b=Pe1H/viufulxOS7xwncbpjmYJ5jP+0n63dt5bekM8OBZc/J8Y3G+JqfJZg3lQZFFnRRa
+	 Ubl0IsbbSoNLFSagVuPoeSGg0p1mQAVnC7rQvGwL96xYE2Bq5GVcpUPpQgUH4bGXKa0od
+	 lgYftxzWE6z0JOyXpphyInzIg+VpG+Xq3qHEl7tvvABDw/5juJMO2D06ugD0ZLqs1tPPe
+	 T1ZWvHY5RhDXD7WE4WpOhCfvIB4+S5UmmYtsEnEsrqeO4vOHjf9R5DgIVUhAP/e1aeaiH
+	 yc7nyTPUFfExbyeDoFW/ZgUeUSXJx0S7hfJvV85QpEHkCnIdgfIlJBIn41NtQyywGaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdW9sp8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mo8z0OXe;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SRW3bO1n;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE87606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44735606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44735606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdW9sp8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981781F01564;
-	Tue, 15 Dec 2026 12:30:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797337834;
-	bh=rryHJeKUrPbpaenS6ADuhdzf5ToD7le7wg6hfns9VzU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iGdW9sp8SdzEtpr3V7EEKlpLGR1D5BnUEuTDDixNfrNLb4VKLiShJ+J6OR6UMg/cu
-	 cgzluyqa6IGTw3bOOx+dBDoOEw6FHh7x9X+EQKDd4Xk/PXIDc83mR6gt+kaTY/An8W
-	 xxtfEW7OCbLylnvy+UZRpAkxChJ/l1Pwm5W6Q62SdE8XKWc1dSEAaCPNAN2sCswZEf
-	 YUDgKIiTNhFUhqBTZt19lBafYZQjtTDVgzC874rq0wFBP3tFHKackBOz+9VvmWVVLF
-	 n6MB6htTaLhwjguN4uiOjzMsQOFOjlWIqdihXzy3u2+/XiZizBUlaHhP5EQqm29Yxb
-	 nzlZQEU1z26vQ==
-Message-ID: <sashiko-outbox-270592@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Cercueil" <paul.cercueil@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215121521.63446-2-paul.cercueil@bootlin.com>
-References: <20261215121521.63446-1-paul.cercueil@bootlin.com>
- <20261215121521.63446-2-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mo8z0OXe;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SRW3bO1n
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U6262434169
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:31:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=+sUKG9D+iZgPAgAql0HGGWlo
+	5yMKzQsDlme4/pHvl48=; b=mo8z0OXeNSSxtvHkRYA6aZ64nu2LFxa138AjhJGp
+	i5TZL2H3BIckzCIYeOklVuP8/BISl+KLk/J6U2gs1BjtIFziJPlFCbKahSsB/fQh
+	U+RvuTulT8UYqyOZnCFWzpdjfayBR7zTjPyO7LoFkA31GyfyIq1FYwMkKzLpGT4G
+	yQCUi2de58Z1vY1yfaCzIamm2DnrraUtumjjxjgXO+320bPgRe4AJ160jp0GpeRt
+	w8Jmv6nvAzla3VDg53T8WYa8Xji1U3+8/K+XmjYTnSuGeVJmccU7zR9aHBf8xmSm
+	Hfv2LYO2ngpl5KbnOx/Y8vK0x2w1on0KjUmTIqB/Tlw3SA==
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1cn2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:31:09 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f81059so609942c88.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:31:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797337869; x=1797942669; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+sUKG9D+iZgPAgAql0HGGWlo5yMKzQsDlme4/pHvl48=;
+        b=SRW3bO1ns8Hj3mB00dP9WffELa4KCaFdWpD3km6UmLdZJzZ0lTEcLCzLGtXGjvRf0U
+         z/oqZ2ehItJ+jq7s8NGd1ILnU4o8XCKp2yzxzFo0O8x3SdGXMEj9EZGVePbb41kHzBk3
+         RH86FAI0wEeUFg9pG0VOIAP5htbXiactovA9yz39gfWjYW7tqJIbRI5ErWxshYQ+JD3B
+         t5dF/iX9BM5kWe29S0k7Ns/LCKGGwgXaNqPxP2NXoFiEuEeN02zPPaxXruHO82WwAXdZ
+         CaWzwoTyK+OwqvaCR9XeCTypFnZXa1v+mIZVxsmeWXQx7K2xZ4hDAMuUE3x5DTSvyjHz
+         f84g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797337869; x=1797942669;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+sUKG9D+iZgPAgAql0HGGWlo5yMKzQsDlme4/pHvl48=;
+        b=IVHgfxLUUMHPdMZSyFm1m3rTTEEM8GKjoxBINv9St+W+FwBS0ahytPCIeao5wMb7V6
+         00TmiBY15WzJ7SvJbX5u7rMRs3aiKP0EDGQIAMZTEP9IL8AyooiUKX4MwXlzr3nauYeY
+         DcXd+9OMT5sTE5fAtI2NYo8aQvOUfQwgcE1Tp+djrYw8QogU7q7vOmPlek18zejgbPVe
+         UCKg81Cyve7PzJtfXxJ/WV3qfUA0H3G6F6sF287FxHEoqkExGBgXPMgrhSvLF8M7hoV/
+         K2jdMWOH6fV28B5kayxVR1uKaDP9wfWXoBPPd0H05KD1fIfiQ8Ntn5yzZWA56LvOeoiJ
+         z0vQ==
+X-Forwarded-Encrypted: i=1; AL+hErGh3NEMpVbPp/UWaw9byBqoE9td9LFVo5HdE1GuZs2zzcWIIwSAMlLR1DGZJIqaGYt06Y/p5MX4aZJ/@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPlCDgr4PLps1w3oGDOwG4vXMUw+kfvF21oBBGyfniZlCh9ed4
+	pL/vBD40aTI0K4mvEeh0o7KcVmBujujT6dquiiSjZivig3OtJ5R36r5XK+bd7muHqsF/vwpgIa4
+	m+BblRFDpTuAW1uAPchH1nNYpYqpd2AkKFr/Ff40vp6j9WToS7xSUCNJzjlfaQDLW
+X-Gm-Gg: AZFdTZe7+ZFNtAfgYllSyCBYyYnFRVP2YiTidsVVEVSTnOd0qoCTLbYSR/L/xGOp9a0
+	rbbajKISkR7vsKyU7qFnZyGbB6SGWdtioPysu+xAQqlbN2z74iL2OlF07zHziO2ygPxzetOXK7k
+	EhF3aZPNzbzs8nAXsNqDSx7CAXh4iYs5/8auK4HEpgfMzLsT5aOO5dLQCJI4vkAHwuMGtAQYylo
+	h6HLGHjBOqSGHIuau05S1G2JSI4Ua0OjHh4+vzJEOOCrtTdkjRazU9CHhQlXCuYri3TqlBLJXR5
+	HAxVZAWgJM8tGctBxakbEGQFnxufPFjqEUIrlEQy+dXeEfeOZWJuVBSvJwiWK6tsx1zfC/GHJjM
+	ERtyh87UUKWFmAuBuZQom6MffmCESWXzi0Yoj32K+GgRr2ain7362JG+ehhj9jwbkVdCTea9gJy
+	Zzg3Y2mNlN+KTvdXm/aJflqlC8mQ==
+X-Received: by 2002:a05:701a:698e:20b0:1b5:3878:a9d2 with SMTP id a92af1059eb24-1b783c0345dmr1736777c88.20.1797337868626;
+        Tue, 15 Dec 2026 04:31:08 -0800 (PST)
+X-Received: by 2002:a05:701a:698e:20b0:1b5:3878:a9d2 with SMTP id a92af1059eb24-1b783c0345dmr1736731c88.20.1797337867916;
+        Tue, 15 Dec 2026 04:31:07 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm3943671c88.7.2026.12.15.04.31.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:31:07 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:31:00 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Sridhar Kovuri <skovuri@qti.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, brgl@kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: [PATCH v3 3/4] arm64: dts: qcom: nord-rrd: Enable USB ports
+Message-ID: <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+References: <20261013-nord-usb-dwc-dts-v3-0-bcaaf3faae24@oss.qualcomm.com>
+ <20261013-nord-usb-dwc-dts-v3-3-bcaaf3faae24@oss.qualcomm.com>
+ <ayEwQDyMEHBOSlkZ@QCOM-aGQu4IUr3Y>
+ <4aa62555-cc45-4d64-a494-f8dd8053fc2f@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,103 +130,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:30:32 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4aa62555-cc45-4d64-a494-f8dd8053fc2f@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX/VOkGAly6ZJW
+ b6qXjwS8SRNmSjSO5MbKWHMjYxYNtOxqdqZpdW+UObj8EmPrfKbbPO8ZAF8AefXcroeg5TNwWQ+
+ gCli7AyrFD1FjYCYlsDbk1Pl+iuuyIM=
+X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b21330d cx=c_pps
+ a=JYo30EpNSr/tUYqK9jHPoA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=E3cW9c3PFCIBueLjEPkA:9 a=CjuIK1q_8ugA:10
+ a=Fk4IpSoW4aLDllm1B1p-:22
+X-Proofpoint-ORIG-GUID: 4W0ttFapiZyTVZ3fghNG4WidpG9Frxe6
+X-Proofpoint-GUID: 4W0ttFapiZyTVZ3fghNG4WidpG9Frxe6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX1HS0K8XpbOcu
+ mLjrQskE6MF71HzKDvgz0FBWPGIJsWAAdhl7SXDB++bfa8THiloFXdyBS9NwQ4GkpLzjUQNXdUA
+ gM0zyRk8qQnsdmHnXkwTZASTYt4OQmx5vDoERX5EzgxMhowpidkJ7l/LDWjUQNf4gPQiVu2Fk4u
+ mw3VpsSCdaIdx8BiOJNtpbrbhJguA84+EsjnfEnlbcYvrEgn4/mZ6O866p4Bgh8DjL5tORXDvLm
+ 1epTWhulm0vXJ5vCOum/nugsOnyOKV6vkkixdE94X6IAVu2UVYbYQwQWXCxgLiHgmTZTMWBCNlU
+ KUWzZNubIVLwIldxnhFVFY9GIPw4beYF/BWHb8tGPq7LopetDKK9IaVtcEy06eNFXw1VF9UpTar
+ 7Axs/5dI41fRPma/7+s6UxHC+IM0hXfzBYynbzt4o+SSnWnx/r7KSRiEstSvjpnnW4ISdc6Fky9
+ BJpB4hMQ+zySgXHC4kg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150049
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mailbox: marvell-mhu: mrvl_mhu_send_data() writes raw kernel
-  pointer to MMIO
-- [Low] mailbox: marvell-mhu: disable_irq() before HW disable in
-  mrvl_mhu_shutdown()
-- [Low] mailbox: marvell-mhu: unquiesced HW IRQ before MSI-X in
-  mrvl_mhu_probe()
---
+On Tue, Dec 15, 2026 at 01:22:52PM +0100, Konrad Dybcio wrote:
+> On 12/15/26 1:19 PM, Shawn Guo wrote:
+> > + Sridhar
+> > 
+> > On Tue, Oct 13, 2026 at 01:34:48PM +0200, Bartosz Golaszewski wrote:
+> >> From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> >>
+> >> Describe the RRD USB topology. Enable i2c9 and add the two NXP PTN3222
+> >> eUSB2 repeaters for USB_0 and USB_1, supplied from vreg_l3l_1p8 and a new
+> >> fixed 3.3 V pre-regulator, and reset through pmau0102_i GPIOs 9 and 10.
+> >>
+> >> Add the onsemi FUSB15201 Type-C controller at 0x50 with its interrupt and
+> >> pinctrl state on pmau0102_i gpio8. Unlike RIDE, only port A of
+> >> the controller is wired on this board, to USB_0, so a single
+> >> usb-c-connector is described and port B is left out. USB_0 is configured
+> >> for OTG with usb-role-switch and its HS and SS endpoints are linked to
+> >> the dwc3 HS endpoint and the QMP combo PHY SS output.
+> >>
+> >> USB_1 is a fixed host port feeding an on-board Genesys Logic GL3590 USB
+> >> 3.1 hub. Add the HS and SS hub pair as children of USB_1, linked with
+> >> peer-hub, with the HS half reset via TLMM GPIO 170 and the SS half
+> >> additionally supplied by a fixed 1.2 V rail.
+> >>
+> >> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> >> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> >> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> >> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >> Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> >> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> > 
+> > Hi Bartosz,
+> > 
+> > We found that only USB-C port 0 works on the new RRD board (v1.1), and
+> > all other 3 ports behind GL3590 Hub are broken. Sridhar identified a fix
+> > that is to drive GL3590 VBUS detect pin (GPIO 169) high explicitly.
+> > 
+> > 	usb1-hub-vbus-det-hog {
+> > 		gpio-hog;
+> > 		gpios = <169 GPIO_ACTIVE_HIGH>;
+> > 		output-high;
+> > 		line-name = "usb1-hub-vbus-det";
+> > 	};
+> > 
+> > Could you fold the fix into v4?
+> 
+> Make the driver request the GPIO instead, please
 
-commit 5620a46d3034021796077d2433f08ecee2e4de89
-Author: George Cherian <gcherian@marvell.com>
+The level never changes. usb_1 is dr_mode = "host" and the hub is
+soldered to the board, so the line only stands in for a host that
+is always connected. No driver has a reason to toggle it. So hog should
+be a good fit?
 
-mailbox: marvell-mhu: add Marvell MHU driver
-
-This commit adds a PCI mailbox controller driver for the Marvell Message
-Handling Unit on OcteonTx and OcteonTx2 platforms, providing a single
-shared-memory channel between the AP and SCP.
-
-> diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-> new file mode 100644
-> index 0000000000000..5a4f47d594bf3
-> --- /dev/null
-> +++ b/drivers/mailbox/marvell_mhu.c
-> @@ -0,0 +1,208 @@
-
-[ ... ]
-
-> +static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
-> +{
-> +	struct mrvl_mhu *mhu =3D chan->con_priv;
-> +
-> +	/* signal SCP */
-> +	writeq((uintptr_t)data, mhu->base + scp_ap0(DEV_TO_XCP_MBOX));
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should mrvl_mhu_send_data() write the raw (uintptr_t)data pointer into
-DEV_TO_XCP_MBOX?
-
-SCMI's mailbox_send_message() passes a heap-allocated struct scmi_xfer *
-pointer, so every SCMI transmit leaks a kernel heap address to SCP
-firmware.  In addition, mailbox_clear_channel() passes NULL, which writes
-0 instead of a non-zero doorbell signal.
-
-This also contradicts mrvl_mhu_rx_interrupt(), which passes a pointer to
-the 64-bit register value (&val) to mbox_chan_received_data(), breaking
-clients that pass a pointer to a payload rather than a pointer value.
-
-[ ... ]
-
-> +static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-> +{
-> +	struct mrvl_mhu *mhu =3D chan->con_priv;
-> +
-> +	disable_irq(mhu->irq);
-> +	writeq(1ul, mhu->base + scp_ap0(XCP_TO_DEV_MBOX_INT_EN_W1C));
-> +}
-
-[Severity: Low]
-Can an interrupt arrive between disable_irq() and the write to
-XCP_TO_DEV_MBOX_INT_EN_W1C, leaving a stale pending interrupt?
-
-pci_msix_template has no .irq_disable callback, so disable_irq() uses
-lazy disabling and leaves the MSI-X vector unmasked.  An SCP interrupt
-arriving in that window sets IRQS_PENDING and replays a spurious IRQ_NONE
-when mrvl_mhu_startup() later calls enable_irq().
-
-The posted PCIe write to XCP_TO_DEV_MBOX_INT_EN_W1C is also unflushed on
-return before devres tears down the IRQ and BAR0 on detach.  Disabling
-and flushing with readq() before disable_irq() avoids both issues.
-
-[ ... ]
-
-> +	mhu->base =3D pcim_iomap_region(pdev, 0, DRIVER_NAME);
-> +	if (IS_ERR(mhu->base))
-> +		return PTR_ERR(mhu->base);
-> +
-> +	/* Configure IRQ from SCP to AP */
-> +	ret =3D mrvl_mhu_setup_irq(mhu, pdev);
-
-[Severity: Low]
-Does mrvl_mhu_probe() need to disable and clear the MHU interrupt before
-calling mrvl_mhu_setup_irq()?
-
-If firmware or a prior kexec kernel (mrvl_mhu_driver has no .shutdown
-callback) left XCP_TO_DEV_MBOX_INT_EN enabled, an interrupt while MSI-X
-is masked latches the read-only PBA bit.  Clearing XCP_TO_DEV_MBOX_INT
-in mrvl_mhu_startup() does not clear PBA, so enable_irq() fires IRQ_NONE.
-
-Quiescing XCP_TO_DEV_MBOX_INT_EN_W1C and XCP_TO_DEV_MBOX_INT and flushing
-with readq() before mrvl_mhu_setup_irq() prevents this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215121521.6344=
-6-1-paul.cercueil@bootlin.com?part=3D2
+Shawn
