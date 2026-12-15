@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337292;
-	b=Kt/mUiLDxPHeEvU0uh99pU9ORdbIBuyDGssMZFxMotU++ZCvFouFneO0pXpHsIAc9etq
-	 LJQJNdbeSY4DYosLU6KHbR1cH+0J4s/QsldJCeIN0/dfXjCeppgAib6eTop2P3P0o+tEw
-	 v8ObrZ67wkHpMPgcjXp/wkLs7dTeQk307eeV5H9nSvw6jU9G3z0g2z1yp6thKdEDXnbyQ
-	 erBlKHYKlJFpXYZffMSvlqy8JS7RFk0lAhNthhz1HmVP4IStRJvazCb578irdrd7YNenS
-	 qom7wPFH+iKnwvHo5BvlqVEB64RidiP45Tl9YSDS+hjrhDNYBoXe/Y4CL/TUeiLvXNg==
+	t=1797337358;
+	b=UPXo3c23ftL1pfL28kUPxFNA8tViQE00NMDO7bMspsURZbjlqzxT/+/8C4/RWDDItUW6
+	 EmFzMyhGrotbKqgS25pOQB1fotC0MPKTuKAveSH6Q8n7OoK2Q6YTRJ2GGuCTkig/7veS6
+	 nLJVW6cgh/ABthwL2qQh1iDbv806/Kg1YN/BrMMw5iRkmVddb42IQCdORctCgOm6UuhmL
+	 X8dQFmY8KGazaqslILy1sp8UFharC/9AbRowUXcBBirB6lABKNVbhTvUJHLNPei5EQMUy
+	 P/y/bkurr3HMhtNZNmZ2z9YfL1ion4/o/gtaMf1FfSqUixtmOpwgz8JWVhCPWeMv+Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337358;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CIj6PPUqEKWiHainBQtjgDXNrgFx3vPLhBMVqrLVUd4=;
-	b=U2rhC65wezuY2Z6yolqG/IhY7pJjGwTdWXuCTFZNecLDy09PyZPJ+vVmlhrzwZyVUMHB
-	 IBll7hkqVYAVMm7kTX/mgxKbnFvYSZa1OiGbzZHxYHn9X8/qwjMrpzt+QdvLCHb0r0ltb
-	 7U1aIQZ5U2PzZ1M3O12LBFiuK4/WAjzyoGHNDqO/I3tMwUzXfeePvzKiFdTK9qlFw3Y2g
-	 K95nepkpZiMQ+3re28ynkWdFuvG5UNiXBriI8RI92ZGK4HcrFrREDf4QFLVJaPuryO4TE
-	 o0VXdnhVGc2Pp7a0QZGze9ZDNsdALCvSEpq3lgpNyHmEWYXY0XFDVTLHPb4W/XK7E2A==
+	bh=o5QC+bEkY+rB8ethUiIOm0E7IMB4jX0VYf/r70qRUII=;
+	b=kCNhHDMuNidF7ZxHjEnWZX9sDs0e+/6UPsfrqG+PfYuw2b1RfMqyvo8fc0kNVcjGJtEe
+	 QR0W4C12T4OVng5tSQO27erfs2RUIBlm7f34modOGeqmFyi95N7+jxIEXBOpExJ7EspT6
+	 THnas1T0VSoKLhFyFUEzVs6/slvGiZhj1Td9+eGERPWt0tQGlv379ehNjkd8hsnOldcth
+	 CcSUCzCqFX+udRSZxt+0cLeQkR7M9gjg0zFAGYrz8bWmFfN7FbTSTEg0NNDGN+L5EjYq7
+	 dSZlTIlJPvDK2EQbtNI8JX4gB2NR/+s+XSFEMHxaQx+xO+VhG9yE1WeWi/oQC7N6Y+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMQdcD9W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0e4pnI7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB89606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91571606A332;
+	Tue, 15 Dec 2026 12:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMQdcD9W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612511F00936;
-	Tue, 15 Dec 2026 12:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0e4pnI7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BCCC1F00936;
+	Tue, 15 Dec 2026 12:22:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797337292;
-	bh=CIj6PPUqEKWiHainBQtjgDXNrgFx3vPLhBMVqrLVUd4=;
+	s=k20260515; t=1797337358;
+	bh=o5QC+bEkY+rB8ethUiIOm0E7IMB4jX0VYf/r70qRUII=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PMQdcD9W/BrJcj7DgQyZonBgh2nibN/IWDK5SYCRicfQRHoWTx4FmOooqQnSqPspa
-	 GKV8b+wUCoz8B85Nnf7KAxSrYND7a1HgMh0BqJsTxMz8NxAgXqpM0WjvwzUKlUQrkH
-	 KfWtCjkFP6jMM6cmxCB8FJGvYpJEOmx0fJzJd+wOCGQXf7KcYAArZkBTVpTTkSA+j8
-	 BH/6JXlEaWw9ys6Sr742ky6NPCRDId9cuV7Tbmuh0y7QIYv+ssYSjDHpc6gKbcgeWY
-	 jbWQHrF16rRp0xSYed5PpWzA/d/FKvG4AWb/a6jT9jCc/0W9PgbHonQRPBTzpuaosc
-	 QmDnE3WNZ5Rbg==
-Message-ID: <sashiko-outbox-270577@kernel.org>
+	b=c0e4pnI7kO6QP+1wYVDpoKRs5ZFt+My4YBktKtiIeA7jD+jtsM1YSepO5rbrKlRwM
+	 rA4vcO+ByADyf1DCo6twVn8CtfT4A+E2g0S30YTWduNwzl+CWTgrmgDXImRtkG4SLQ
+	 rVc4ktfQ32aZHhzX+Ht//Kq6CUZ70gRZ2xJYyjnRjMsn96xhuosi81mSFFKdWWkTFp
+	 hP2dbH4yAOXxRpU6k52V9j/mdcO/loyWC8xAxVfaTggYPR0+rKHmRWDgnu0sLU3Vm2
+	 PebX/2Z02Tc6C9vK1aDBt+5IccjbRaRlNVX6oDNFIdZg3BuyyQfh/Rv0TpxFfupo9Z
+	 SzaDOdOR6lqQg==
+Message-ID: <sashiko-outbox-270578@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/9] arm64: dts: qcom: maili: Add CAMSS and CSIPHY nodes
- for Maili
+Subject: Re: [PATCH v9 5/5] arm64: dts: rockchip: add PWM nodes to RK3576
+ SoC dtsi
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nihal Kumar Gupta" <nihal.gupta@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-hawi-maili-camss-dts-v1-6-7ab989575adb@oss.qualcomm.com>
-References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
- <20261215-hawi-maili-camss-dts-v1-6-7ab989575adb@oss.qualcomm.com>
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261215121235.3176738-6-damon.ding@rock-chips.com>
+References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
+ <20261215121235.3176738-6-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,77 +61,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:21:31 +0000
+Date: Tue, 15 Dec 2026 12:22:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: maili: undocumented CAMSS/CSIPHY
-  compatibles lack drivers
-- [Medium] arm64: dts: qcom: maili: camss references unregistered
-  camnoc_dcd_xo clock
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: rockchip: RK3576 PWM rc clocks orphaned with 0 Hz
+  rate
 --
 
-commit 5aad507cd746b39e5bde7fb80d382852505aaf20
-Author: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+commit 9a92e35693542d494719664506b5a57a73325983
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-arm64: dts: qcom: maili: Add CAMSS and CSIPHY nodes for Maili
+arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
 
-This commit adds the CAMSS node, five CSIPHY nodes, and the shared CSIPHY
-OPP table to maili.dtsi.
+This commit adds 16 PWMv4 channel nodes across the PWM0, PWM1, and PWM2
+controllers to the RK3576 SoC devicetree.
 
-> diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qc=
-om/maili.dtsi
-> index 242e6336496f8..e8c2871fc2a4b 100644
-> --- a/arch/arm64/boot/dts/qcom/maili.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
-
-[ ... ]
-
-> @@ -4038,6 +4060,343 @@ lpass_ag_noc: interconnect@8f40000 {
->  			qcom,bcm-voters =3D <&apps_bcm_voter>;
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/d=
+ts/rockchip/rk3576.dtsi
+> index 9d9e9d7868a0b..aedd655b5609c 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> @@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
+>  			status =3D "disabled";
 >  		};
 > =20
-> +		camss: isp@900b000 {
-> +			compatible =3D "qcom,maili-camss", "qcom,hawi-camss";
+> +		pwm0_2ch_0: pwm@27330000 {
+> +			compatible =3D "rockchip,rk3576-pwm";
+> +			reg =3D <0x0 0x27330000 0x0 0x1000>;
+> +			clocks =3D <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
+> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
+> +			clock-names =3D "pwm", "pclk", "osc", "rc";
 
 [Severity: Medium]
-Are "qcom,maili-camss", "qcom,hawi-camss", and the "qcom,maili-csi2-phy" /
-"qcom,hawi-csi2-phy" compatibles on csiphy0..csiphy4 missing their DT
-bindings and driver support?
+Can the "rc" clock source work on these RK3576 PWM nodes without a register=
+ed
+parent for clk_pvtm_clkout?
 
-None of these four strings appear in Documentation/devicetree/bindings/,
-camss_dt_match[] in drivers/media/platform/qcom/camss/camss.c, or
-phy_qcom_mipi_csi2_of_match_table[] in
-drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c.
+In drivers/clk/rockchip/clk-rk3576.c, CLK_PMU1PWM_RC, CLK_RC_PWM1, and
+CLK_RC_PWM2 all declare "clk_pvtm_clkout" as their parent, but nothing in t=
+he
+kernel registers a clock by that name, leaving all three orphaned with a ra=
+te
+of 0 Hz.
 
-This breaks dtbs_check validation and leaves all of the new camera and
-CSI2 PHY nodes unable to bind to any in-tree driver.
+If a board DT sets rockchip,clk-src =3D "rc" on any of these channels,
+rockchip_pwm_v4_set_clk_src() selects rc_clk as the core clock and
+rockchip_pwm_v4_round_wf_tohw() rejects every non-zero waveform with -EINVAL
+because clk_get_rate() returns 0.
 
-[ ... ]
-
-> +			clocks =3D <&camcc CAM_CC_CAMNOC_NRT_AXI_CLK>,
-> +				 <&camcc CAM_CC_CAMNOC_RT_AXI_CLK>,
-> +				 <&camcc CAM_CC_CAMNOC_DCD_XO_CLK>,
-
-[ ... ]
-
-> +			clock-names =3D "camnoc_nrt_axi",
-> +				      "camnoc_rt_axi",
-> +				      "camnoc_dcd_xo",
-
-[Severity: Medium]
-Should camss reference CAM_CC_CAMNOC_DCD_XO_CLK when qcom,maili-camcc does
-not register it?
-
-cam_cc_hawi_clocks[] in drivers/clk/qcom/camcc-hawi.c leaves the
-CAM_CC_CAMNOC_DCD_XO_CLK slot NULL and only enables register 0x21308 once
-via cam_cc_hawi_critical_cbcrs[].
-
-When a consumer looks up camnoc_dcd_xo, qcom_cc_clk_hw_get() returns NULL
-and clk_hw_create_clk() hands back a NULL struct clk, turning all clock
-operations on it into silent no-ops.  Either register
-CAM_CC_CAMNOC_DCD_XO_CLK in cam_cc_hawi_clocks[] or omit camnoc_dcd_xo.
+Registering a fixed-clock provider for clk_pvtm_clkout or fixing the parent
+in clk-rk3576.c would allow the rc clock source to function.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-hawi-maili=
--camss-dts-v1-0-7ab989575adb@oss.qualcomm.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215121235.3176=
+738-2-damon.ding@rock-chips.com?part=3D5
