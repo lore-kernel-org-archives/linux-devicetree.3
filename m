@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376093;
-	b=D+Kc0jXfMV7VBoA9aTCnFkQ++eukFHDBUbThvOCXcDBNmo5hMEJfloNxQWUYu0G+c3us
-	 xnWKlzf3MX23NYcypsNxcdOePeFKlwC+156MM7SHACgiR8FHy1b7z2TQbjbV6O+6LAUO9
-	 YUW6h6i2vc52d3Ukhdk777TTkDZMsoM99UwcpKCiVSHQIZTAmS2+PL9M0aw5IWem1t0Tb
-	 o5S5rbWoE1GQ1EjkRC6W/ANVSKDrFRcldpEkC1a6NpUctfNpfL21Jeh/xe0/MH4qirjKX
-	 y/lgekRj26LdNwKk2wM14H21RS4e7Zfqz25o0SerNGevBjEwrMGx5H7jrF1zsda/Tzg==
+	t=1797376148;
+	b=eTcrev8ZJ09J05dgfcaCip/u1Yl0aNXimfWmksfE6lrHC4po9hsV2wRX4VSBsCRN7K12
+	 hlafnHJH5l0btde8oIGpqhwkCqFNc8INAHby7Ln+Pa6GSoWKISBLRbmpfurD5WMGbbXO6
+	 UC0ik555f/0Jcu9P5BQbNGAfZadn7VM0+/2lRjv7XbpTy+s4f5n6tcr3rV9Aza0DKEuEK
+	 lLt3BXuKUhP7nBwWZN6TF9x2TU/lHtB+1R1O1K2/4f5rxKF1FAuBU2VVfI8HE7wz95qEb
+	 gZSTpASsgu49RxrPBJxQaNgUy/M3bKB3EzOWBnctnk/h7ZkP0pu9iLFvX/opJJ5BA+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376093;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=;
-	b=zipL+8YLymnCmwuu5gsC4rm0WaBGbfVqRCBjGJRt3XLsYfJvLMplq0/fuI//XpNw5GXt
-	 4BRaLAWjUxT9iDuAFxof9a6TLsUozZxTWOO/lavb689U4QKz8xi4nXqr0sSs+OdXTKRPu
-	 hFBxcsDfRWWoAWFOVOMkT09YKa944aCx1TUGQgzoa2k+Cy4hhjWiLgh44hhrUJkABvp0z
-	 FJ50re9SUlnZXjFfh1qTE/CHKqEDR/2OhR6rfzN558EoZ2flHnGnnTO4wBrGI14qDtecH
-	 Bbc8i0X0kf7vsmsq3Oj+JjbqKKt+T2AAlOjLGUxsHMe4fnrKJy3wuICmvA7MSNEgSMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376148;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yB+tjGyIzACvC1K+igcEYu8HewM1kxjSIiDAdqFYVIk=;
+	b=M3nM4xrzmEb/v33RY0sETlpMfT8oC0z9A32CUlWOikbygCU5MnANW28M5dqYyze8lcqM
+	 tc4k63rSu0/CVMNUiXbElmZSBkxg9YlWIYTTdaCV7udRGExCtDMubFdTNyFf9pjbbHk2m
+	 lVJGfz3yASTIOKUGDp5E3Bz4QlZzzmgC5EsVzJNsPGuHTLE4OPuHdGjMN163JOvm7N8g4
+	 tTRw3p4S8qKaA+yBdwbkTaBY6kuewTfo1yyIuU8bSlQX7dpSjpQgEQZrgVaHaLMbm1aaL
+	 hGeQRsisIJFnQ05BlnhZ9svPMIz0ViwXHkf/DkYPcSfJ2omXiOSYGgzRXTIfiiUsYdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRFlRcuc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BFA606A31D;
-	Tue, 15 Dec 2026 23:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BFA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C5E606A326;
+	Tue, 15 Dec 2026 23:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=; b=5WlP7iAnCLkeyEa2YsXOkSFOsC
-	Fm1q8O1FBO0Bl7hlulWeqj2GYxqX4weTFXeXHh9wsrmLvPjRYdRX3mebUJtz5XPItaTm54oNx9J66
-	eosjgCccPbPG58ChXztpMA1U94FlcCSEJgGX9bo6ui5FJUIWDrMZ+PGV6d16x6lygIYQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdbci-005Mek-LR; Wed, 16 Dec 2026 00:07:56 +0100
-Date: Wed, 16 Dec 2026 00:07:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
- for RTL9607C tag variant
-Message-ID: <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRFlRcuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FB1F00936;
+	Tue, 15 Dec 2026 23:09:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797376148;
+	bh=yB+tjGyIzACvC1K+igcEYu8HewM1kxjSIiDAdqFYVIk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GRFlRcucR/m2zIKrkEljC+zncJngUqAkBDrfFTGzPHS7V16CJ0RvPKJ0m5vP8nbHH
+	 2wISEIhgTVWDh6Q5kj5pdOv2mE5Hdx9TiRHGCs7ZC5vd7QBd6ZFBXgydpgzH7DEeah
+	 Bl03WvQyZNZClApiJuwt1JARa44wiub+1rgGixwfSZBEiXO1AgSB4dW58rl1c/q/yj
+	 t36TGqLs2KcXK3EneaO5Pcf1R2xA1EGjXOnCz/dEbD0F5MVSYs6QtumYzr2glWIiWG
+	 Y1Ivne/ZtxJ3GH2JF0LUzqMt9oZE5NXSJZaF7sY66DpGg1eFjJjXFQ0YwuRQAYB7XW
+	 XpkHbhdzZhbKw==
+Message-ID: <sashiko-outbox-271566@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7/7] arm64: dts: amlogic: t7: khadas-vim4: enable the
+ M.2 slot
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lucas Tanure" <tanure@linux.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261215230037.460215-8-tanure@linux.com>
+References: <20261215230037.460215-1-tanure@linux.com>
+ <20261215230037.460215-8-tanure@linux.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,17 +61,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18f875f55868396d0849392ec30c5b47@disroot.org>
+Date: Tue, 15 Dec 2026 23:09:07 +0000
 
-> Oh yes... i found about this soon after from sashiko review. Clearly i
-> shouldn't have blindly trusted myself to spot all build issues without
-> compile testing it first. I spent some time yesterday trying to make
-> backporting this patch series work on OpenWrt so i can actually build
-> instead going back and forth with local files like it was originally.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: meson: silent T7 DMA failure when
+  CONFIG_DMA_RESTRICTED_POOL is off
+--
 
-Ideally, you should be testing net-next. Are there other things
-missing from the kernel which stops you running OpenWrt with net-next?
+commit 7f73f72429c86d46ce4d9267615bbf59bab86bdc
+Author: Lucas Tanure <tanure@linux.com>
 
-	Andrew
+arm64: dts: amlogic: t7: khadas-vim4: enable the M.2 slot
+
+This commit enables PCIe A and its PHY for the M.2 slot on the Khadas
+VIM4, reserving a 64 MiB restricted DMA pool below 4 GiB for it.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
+s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> index 91f81f7949bf8..99f4425997378 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+> @@ -43,6 +43,13 @@ secmon_reserved_bl32: secmon@5300000 {
+>  			reg =3D <0x0 0x05300000 0x0 0x2000000>;
+>  			no-map;
+>  		};
+> +
+> +		pcie_dma_pool: pcie-dma-pool {
+> +			compatible =3D "restricted-dma-pool";
+> +			size =3D <0x0 0x4000000>;
+> +			alignment =3D <0x0 0x400000>;
+> +			alloc-ranges =3D <0x0 0x0 0x0 0xe0000000>;
+> +		};
+>  	};
+
+[ ... ]
+
+> @@ -354,6 +361,16 @@ map {
+>  	};
+>  };
+> =20
+> +&pcie_a {
+> +	memory-region =3D <&pcie_dma_pool>;
+> +	reset-gpios =3D <&gpio GPIOH_3 GPIO_ACTIVE_LOW>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Can PCIe endpoint DMA silently fail here when CONFIG_DMA_RESTRICTED_POOL
+is disabled?
+
+PCI_MESON in drivers/pci/controller/dwc/Kconfig does not select or depend
+on DMA_RESTRICTED_POOL.  When it is off, fdt_init_reserved_mem_node()
+still registers pcie-dma-pool, so meson_pcie_t7_open_dma_window() (from
+commit "PCI: meson: add T7 support") succeeds and probe completes.
+
+When endpoints then enumerate, of_dma_set_restricted_buffer() returns
+early because CONFIG_DMA_RESTRICTED_POOL is off.  Endpoints use the
+unrestricted DMA pool, so DMA outside the 64 MiB firmware window is
+silently dropped by the T7 memory controller and commands time out.
+
+Should PCI_MESON select DMA_RESTRICTED_POOL, or should
+meson_pcie_t7_open_dma_window() fail probe when restricted DMA pools are
+disabled?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215230037.4602=
+15-1-tanure@linux.com?part=3D7
